@@ -1,5 +1,7 @@
 # City Kit Builder
 
+[Tsonac](cities/tsonac/) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) · [Connected plan](cities/tsonac/blocks/) · [Current reviews](cities/tsonac/progress/)
+
 [Thorn and Fort Thornmoth](cities/thorn/STATUS.md) · [Plan](cities/thorn/study.png) · [Game brief](cities/thorn/game.md) · [Regional architecture](cities/thorn/evidence.md) · [Image prompts](cities/thorn/reference.md)
 
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.

@@ -23,3 +23,9 @@ python -B cities/tsonac/workshop/review01/compare.py work/firstpairs
 This rebuilds and verifies the three sets of twelve study pairs. The program checks the source camera and hashes before cropping. Keep the generated copies outside the repository.
 
 [Updated model and export checks](../stone/) · [Closer view](../stone/revised/detail.jpg)
+
+[Second comparison](revised.json) uses the same source with a wider view of the real piece. Every row was examined at increased scale in grey, near and forced mid. The issue thread shows both iterations. Run this to reproduce the second set.
+
+~~~sh
+python -B cities/tsonac/workshop/review01/compare.py work/secondpairs --revised
+~~~
