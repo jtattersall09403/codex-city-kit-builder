@@ -78,6 +78,8 @@ def survey(b,source):
 
 class Cell(housing.Dwelling):
     """Keep the homestead structure, return stair, deck cuts and load leaf."""
+    open_guard = True
+
     def programme(self):
         W,D = self.W,self.D
         self.trade = service = self.spec['trade']
@@ -156,8 +158,14 @@ class Cell(housing.Dwelling):
             for floor,z in enumerate((.017,H+.009)):
                 for sign in (-1,1):
                     i=4*floor+(2 if sign>0 else 0)
-                    bed('watch bunk '+str(i+1),sign*3.15,-2.45-.02*floor,z,.956)
-                    bed('watch bunk '+str(i+2),sign*3.15,-.55,z,-.93)
+                    # Leave another 200 mm on each side of the lower
+                    # aisle for the turn past the projecting bottom newel.
+                    # Set the rear pair 80 mm away from the stair foot.
+                    # Centre lower access stations in the 1.03 m wake aisle.
+                    x = sign*(3.15 if floor else 3.35)
+                    offset = 0 if floor else .08
+                    bed('watch bunk '+str(i+1),x,-2.45-.02*floor,z,.956 if floor else .91)
+                    bed('watch bunk '+str(i+2),x,-.55-offset,z,-.93 if floor else -.91)
             bed('guest bunk',0,-2.39,H+.009,1.03)
             self.spec['condition']={'guest bunk':'free if captain trusts player or (MN13 Reel-Ka and no local bounty)'}
             self.views['Bunks']=[[-.43,-.13,1.52],[3.21,-1.31,.87],18]

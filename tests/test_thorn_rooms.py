@@ -77,6 +77,12 @@ class ThornRooms(unittest.TestCase):
         roles={name:{r['role']:r['position'] for r in room['reserves']} for name,room in rooms.items()}
         self.assertTrue({'watch bunk '+str(j) for j in range(1,9)} <= roles['barracks'].keys())
         self.assertIn('guest bunk',roles['barracks'])
+        for i in range(1,9):
+            bed=roles['barracks']['watch bunk '+str(i)]
+            self.assertAlmostEqual(abs(bed[0]),3.35 if i<=4 else 3.15)
+            if i<=4:
+                self.assertAlmostEqual(bed[1],-.63 if i%2==0 else -2.45)
+                self.assertAlmostEqual(roles['barracks']['watch bunk '+str(i)+' access'][1],-1.54)
         condition=rooms['barracks']['programme']['condition']['guest bunk']
         self.assertIn('trusts',condition)
         self.assertIn('or (MN13 Reel-Ka and no local bounty)',condition)

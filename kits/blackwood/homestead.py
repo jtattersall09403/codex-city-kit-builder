@@ -8,6 +8,7 @@ import settled_flags
 H=3.4
 
 class House:
+ open_guard=False
  def __init__(self,k,spec):
   self.k=k;self.spec=spec;self.name='Tenement '+k if k.isdigit() else k;self.shell='Home'+k
   masks=spec['walls']
@@ -113,7 +114,7 @@ class House:
      for start,end in [(-W+.069,self.left+(.907 if self.n==2 else 0)),(self.right,W-.069)]:
       shopfloor.deck(f,start,end,self.stairy,D-.067,0)
     if j+1<self.levels:
-     with f.at(self.left,self.stairy):stair(f,*self.flight,self.depth,j+2==self.levels)
+     with f.at(self.left,self.stairy):stair(f,*self.flight,self.depth,j+2==self.levels,open_guard=self.open_guard)
   shopfloor.deck(f,-W+.069,W-.069,-D+.067,D-.067,self.levels*H,ceiling=True)
 
   self.fitting(f)
@@ -309,7 +310,7 @@ def bay(f,c,m,w=3.2,rank=1,brace=False):
    if not f.lod:
     for z in (1.184,2.288):f.beam('iron',(s*(r+.049),.185,z),(s*(r+.049),.205,z),.032,rounds=7)
 
-def stair(f,n,run,depth,top):
+def stair(f,n,run,depth,top,*,open_guard=False):
  B=f.box;step=H/n;tread=run/(n-1)
  for j in range(n-1):
   x=(j+.5)*tread;z=(j+1)*step
@@ -321,7 +322,7 @@ def stair(f,n,run,depth,top):
  B('oak',run+.021,depth/2,H-step*.5,.055,depth+.033,step+.062,.008)
  short=run<4.7
  start=.865 if short else .123
- shopfloor.rail(f,start,step+start*.711,run-.71,H-.54,.004)
+ shopfloor.rail(f,start,step+start*.711,run-.71,H-.54,.004,open_guard=open_guard)
  if not short:
   for h in (.11,.224):B('oak',start,.004,h,.172,.168,.134,.009)
   f.beam('oak',(-.008,.017,.059),(.601,.017,.463),.151,.111,.011)
@@ -330,10 +331,10 @@ def stair(f,n,run,depth,top):
    z=step*(j+1)
    for t in (.113,depth-.119):f.turn('iron',tread*(j+.287),t,[(z-.005,.013),(z+.001,.014)],6)
  corner=.855 if run!=4.727 else 0
- shopfloor.rail(f,corner,H,run-.553,H,.015)
+ shopfloor.rail(f,corner,H,run-.553,H,.015,open_guard=open_guard)
  if top:
-  with f.at(corner,.015,H,pi/2):shopfloor.rail(f,0,0,depth-.015,0,0,start=False)
- B('oak',run/2,-.056,H-.164,run+.192,.137,.271,.008)
+  with f.at(corner,.015,H,pi/2):shopfloor.rail(f,0,0,depth-.015,0,0,start=False,open_guard=open_guard)
+ B('oak',run/2,-.056,H-.164,run+.192,.137,.271,.008,hit=open_guard)
 
 def houses():
  for k,spec in site_plan('homestead.json').items():yield House(k,spec)

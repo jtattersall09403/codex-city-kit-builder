@@ -55,19 +55,33 @@ def bay(f,kind,material):
   B('oak',s*1.52,.403,1.632,.147,.173,3.26,.009)
  B('oak',0,.415,3.173,3.2,.214,.22,.012)
 
-def rail(f,x0,z0,x1,z1,y,start=True,end=True):
+def rail(f,x0,z0,x1,z1,y,start=True,end=True,*,open_guard=False):
  from worked import newel,spindle,handrail
  # The lower shoulder clears the raked handrail and newels are shared
  # where the top flight meets a horizontal guard.
  for x,z,other in ([(x0,z0,z1)] if start else [])+([(x1,z1,z0)] if end else []):
   shoulder=z+1.002+.09*max(0.,other-z)/abs(x1-x0)
   newel(f,'oak',x,y,z-.179,shoulder,.115,bands=(z+.215,z+.721))
+  if open_guard:
+   f.hit(x,y,(z-.179+shoulder)/2,.115,.115,shoulder-z+.179)
+   f.hit(x,y,shoulder+.062,.139,.139,.124)
  f.beam('oak',(x0,y,z0+.089),(x1,y,z1+.089),.065,.099,.007)
  handrail(f,x0,z0,x1,z1,y)
  count=ceil(abs(x1-x0)/.183)
  for t in np.arange(1,count)/count:
   x=x0+t*(x1-x0);z=z0+t*(z1-z0)
   spindle(f,'oak',x,y,z+.089,z+.901,.047)
+  if open_guard:
+   f.hit(x,y,z+.495,.044,.044,.812)
+   # Two turned beads, centred 120 mm from the ends.
+   for h in (.209,.781):f.hit(x,y,z+h,.075,.075,.087)
+ if open_guard:
+  # The lower rail is sawn square to its rake. The handrail is swept
+  # plumb, so its 121 mm vertical section projects onto the beam normal.
+  cosine=abs(x1-x0)/hypot(x1-x0,z1-z0)
+  f.hit_beam((x0,y,z0+.089),(x1,y,z1+.089),.065,.099)
+  f.hit_beam((x0,y,z0+.9145),(x1,y,z1+.9145),.121*cosine,.094)
+  return
  # Rotate a guard collision slab to follow the rake.
  v=unit(np.array([x1-x0,0,z1-z0]));left=np.array([0,np.sign(v[0]),0])
  with f.at((x0+x1)/2,y,(z0+z1)/2+.477,axes=np.stack([v,left,np.cross(v,left)],1)):
