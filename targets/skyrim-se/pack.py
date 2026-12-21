@@ -46,7 +46,7 @@ DEFAULT=dict(
  # radius is a planning reach in game units until the downstream light record exists.
  # floor is the smallest radius proposed for a lamp: below it a wall lamp no longer lights the frontage it hangs on.
  # cut lists the grids tried, smallest first, for a large unmerged part still over limit. [] keeps every part whole.
- lights=dict(socket='light',pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4,cut=[2,3,4]),
+ lights=dict(socket='light',roles={},pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4,cut=[2,3,4]),
  # Downstream docs/design/lod.md: the 90th percentile LOD4 and LOD8 object blocks of Skyrim, and the size below which
  # nothing gets object LOD. massing lists [face directions beyond the six axes, split depth] options per level, best first.
  lod=dict(objectlod.DEFAULT),
@@ -176,12 +176,31 @@ def worse(before,after,rule):
  """Rows where a camera rises by more than it is allowed, for triangles or shapes."""
  return after-before>allowed(before,rule)
 
+def lamp_sockets(site,pol):
+ """Per-stock overrides select an emitter role or null for an aperture."""
+ pattern=re.compile(pol['pieces'])
+ roles=pol.get('roles',{})
+ if not isinstance(roles,dict) or any(not isinstance(k,str) or not k.strip() or
+     (v is not None and (not isinstance(v,str) or not v.strip())) for k,v in roles.items()):
+  raise ValueError('Expected lights.roles mapping stock names to socket names or null')
+ unknown=set(roles)-site.lib.keys()
+ if unknown:raise ValueError('Unknown light stock: '+str(sorted(unknown)))
+ for i,row in enumerate(site.rows):
+  k=row[0]
+  role=roles.get(k,pol['socket'] if pattern.search(k) else None)
+  if role is None:continue
+  found=False
+  for tag,X,Y,Z,_ in site.lib[k]['sockets']:
+   if tag==role:
+    found=True
+    yield i,row,(X,Y,Z)
+  if not found and k in roles:raise ValueError('Missing emitter socket '+role+' on '+k)
+
 def lamps(site,pol):
- pattern=re.compile(pol['pieces']);points=[]
- for i,(k,x,y,z,a,g,u,v,w) in enumerate(site.rows):
-  if not pattern.search(k):continue
+ points=[]
+ for i,row,xyz in lamp_sockets(site,pol):
   R,t=site.frame(i)
-  points+=[R@[X,Y,Z]+t for role,X,Y,Z,_ in site.lib[k]['sockets'] if role==pol['socket']]
+  points.append(R@xyz+t)
  return np.array(points).reshape(-1,3)
 
 def reach(points,lo,hi,radius):
@@ -304,6 +323,9 @@ def economies(site,groups,pol,points,radius=None):
 def plan(site,pol,views,motifs=None):
  """Group, then split every group that makes a camera worse or newly crowds a shape with lamps."""
  rows,lib=site.rows,site.lib
+ for i,row,_ in lamp_sockets(site,pol['lights']):
+  if row[0] in pol['lights'].get('roles',{}) and row[0] not in pol['separate']:
+   raise ValueError('Keep explicit emitter host separate: '+row[0])
  groups=consolidate.assemble(rows,lib,list(site.anchor),pol['limit'],pol['span'],separate=pol['separate'],motifs=motifs,
                              member=pol['member'],dense=pol['dense'],total=pol['total'])
  groups=sorted(groups,key=min)
@@ -388,8 +410,8 @@ def measure(site,groups,pol,views,trace):
  over={name:[c for _,_,c in trace['lit'][name] if c>limit] for name in ('planning','uncut','modular','packed')}
  points,radius=trace['points'],trace['radius']
  eco=economies(site,groups,pol,points,radius)
- lamprows=[(i,r) for i,r in enumerate(rows) if re.search(pol['lights']['pieces'],r[0])
-           for role,*_ in lib[r[0]]['sockets'] if role==pol['lights']['socket']]
+ lamprows=[(i,row) for i,row,_ in lamp_sockets(site,pol['lights'])]
+ if len(lamprows)!=len(points):raise ValueError('Light selection changed after planning')
  cast=shadows(points,radius,pol['lights']['shadows'])
  proposals=[dict(row=i,piece=r[0],section=r[5],position=[round(float(c)*UNIT,2) for c in p],radiusUnits=round(float(q)*UNIT,1),shadow=bool(c))
             for (i,r),p,q,c in zip(lamprows,points,radius,cast)]

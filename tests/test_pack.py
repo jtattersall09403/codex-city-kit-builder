@@ -279,6 +279,31 @@ class ObjectLod(unittest.TestCase):
                 self.assertEqual(back['triangles'],level['triangles'])
 
 class Lamps(unittest.TestCase):
+    def test_fitted_emitter_roles(self):
+        with tempfile.TemporaryDirectory() as temp:
+            rows=[['WallLamp',0,0,0,0,'Gate',1,1,1],
+                  ['Bollard',1,2,3,np.pi/2,'Quay',2,3,1]]
+            root=site(Path(temp)/'court',rows,{'WallLamp':[['light',0,0,0,0]],
+                      'Bollard':[['wick',1,0,0,0],['wick',0,1,0,0],['light',0,0,0,0]]})
+            policy=root/'pack.json'
+            policy.write_text(json.dumps(dict(separate=['Bollard'],
+                lights=dict(roles={'WallLamp':None,'Bollard':'wick'}))))
+            rules=pack.policy(policy)
+            scene=pack.Site(root)
+            np.testing.assert_allclose(pack.lamps(scene,pack.DEFAULT['lights']),[[0,0,0]])
+            result=pack.survey(root,[0,0],rules)[4]
+            lamps=result['lights']['proposals']
+            self.assertEqual([(p['row'],p['piece']) for p in lamps],[(1,'Bollard')]*2)
+            np.testing.assert_allclose([p['position'] for p in lamps],[[70,280,210],[-140,140,210]])
+            self.assertEqual(scene.lib['Bollard']['sockets'][0][0],'wick')
+            rules['separate']=[]
+            with self.assertRaisesRegex(ValueError,'separate'):
+                pack.plan(scene,rules,{})
+            for bad in ({'Bollard':'wrong'},{'Absent':None},{'WallLamp':''},[]):
+                with self.assertRaises(ValueError):
+                    pack.lamps(scene,dict(rules['lights'],roles=bad))
+
+
     def test_radius_proposals_relieve_crowded_shapes(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
         rows=[['Kerb',float(10+2.1*i),2,0,0,'Quay',1,1,1] for i in range(6)]

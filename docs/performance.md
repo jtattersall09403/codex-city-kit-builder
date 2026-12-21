@@ -174,3 +174,15 @@ Read `Review/pack.json`. `fails` names each gate. `cameras.worst` lists the larg
 Stage the packed export. Rebuild navigation and world LOD. Walk the temple entry, streets, stairs and docks with a follower. Check doors, lighting, collision, seams and cell transitions in both directions. Repeat a fixed route under the same hardware, save, weather, vegetation and shader settings for packed and modular. Record CPU and GPU frame times, high-percentile stalls and peak memory during travel and combat.
 
 See the Creation Kit guides to [statics](https://ck.uesp.net/wiki/Static) and [visibility and optimization](https://ck.uesp.net/wiki/Bethesda_Tutorial_Optimization).
+
+## Fittings carried by an arch or landing
+
+The optional `lights.roles` map selects the exact socket role by stock name. A null entry identifies a non-emitting marker such as a sill. Unlisted pieces keep the existing name and socket rules. Supply the names used in this atlas. Keep each selected host in `separate` so its independent placement survives the merge. Unknown stock and missing roles on placed emitters stop planning. The same selector supplies positions and the rows in the proposal report.
+
+For example, in a sample with an arch carrying hanging lamps, a landing with fire bowls and an aperture named WindowLight, use the following overrides.
+
+```json
+{"separate":["Arch","Landing"],"lights":{"roles":{"Arch":"light","Landing":"brazier","WindowLight":null}}}
+```
+
+Count each installed fitting individually. Check transformed positions, including scaled and rotated hosts. Reconcile the saved packed references with the original sockets, read back the actual shapes and test light intersections with neighbouring fixtures on. Keep the unmodified planner as a control. The supplied roles only assign proposed light sources. The game project owns actual light records and runtime tests.
