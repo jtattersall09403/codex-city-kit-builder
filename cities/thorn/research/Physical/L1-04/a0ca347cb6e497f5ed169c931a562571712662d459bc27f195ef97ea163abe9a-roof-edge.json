@@ -1,0 +1,98 @@
+{
+ "script": "d7754843641959e531bc3e92c9f66196866b054b1d997c61f4138fe5a3c18dc7",
+ "control": {
+  "model": "69e68748482d008bc660e43016b5b075c0353da42b888b3b8a1ed8ce6e71d9b2",
+  "pose": [
+   [
+    -89,
+    -118,
+    1.62
+   ],
+   [
+    -82,
+    -110,
+    2.5
+   ],
+   23
+  ],
+  "width": 320,
+  "reedPixels": 6356,
+  "hits": [
+   {
+    "pixel": [
+     102,
+     21
+    ],
+    "piece": [
+     "TmSheaf2Stop",
+     "rush"
+    ],
+    "triangle": 7930,
+    "point": [
+     -85.58026885986328,
+     -110.60105895996094,
+     6.218502044677734
+    ],
+    "frontReed": {
+     "distance": 9.493213653564453,
+     "extraMM": 134.5205307006836
+    },
+    "frontRoof": {
+     "distance": 9.493213653564453,
+     "extraMM": 134.5205307006836
+    },
+    "firstFront": [
+     "TmSheaf2Stop",
+     "rush"
+    ]
+   },
+   {
+    "pixel": [
+     150,
+     49
+    ],
+    "piece": [
+     "TmSheaf2Run",
+     "rush"
+    ],
+    "triangle": 5872,
+    "point": [
+     -84.3511734008789,
+     -112.14263153076172,
+     4.907923698425293
+    ],
+    "frontReed": {
+     "distance": 8.259880065917969,
+     "extraMM": 90.99006652832031
+    },
+    "frontRoof": {
+     "distance": 8.259880065917969,
+     "extraMM": 90.99006652832031
+    },
+    "firstFront": [
+     "TmSheaf2Run",
+     "rush"
+    ]
+   }
+  ]
+ },
+ "current": {
+  "model": "7b87cf4a3ca5fc56462c9a7fe465004958558b96abffd049b481d53b84cca920",
+  "pose": [
+   [
+    -89,
+    -118,
+    1.62
+   ],
+   [
+    -82,
+    -110,
+    2.5
+   ],
+   23
+  ],
+  "width": 320,
+  "reedPixels": 6428,
+  "hits": []
+ }
+}

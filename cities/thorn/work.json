@@ -347,6 +347,42 @@
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6-registration.json": "eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 72245332. Four returned reed roof cuts changed. Same dimensions at attachment, sockets, hulls, material sets, placement frames and 74 DDS hashes. Matched near views retain the loose ends, binding and ridge. Corrected back faces at the Weir. All 52 room exports agree, as do both route reports except for input hashes. Keep the distant depth and cost discrepancies under L1-04.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "5423fa8a6884bda7a72fb89ac480bc859e25e98c63839e8c7921cb6d583f3a34",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259-README.md": "9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259",
+      "Review/Physical/L1-04/7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1-change.json": "7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1",
+      "Review/Physical/L1-04/b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773-master.json": "b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773",
+      "Review/Physical/L1-04/4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c-master-grey.jpg": "4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c",
+      "Review/Physical/L1-04/f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932-master-colour.jpg": "f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932",
+      "Review/Physical/L1-04/687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8-roof-street.jpg": "687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8",
+      "Review/Physical/L1-04/04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995-roof-street.json": "04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995",
+      "Review/Physical/L1-04/a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a-roof-edge.json": "a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a",
+      "Review/Physical/L1-04/ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b-through.json": "ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7-registration.json": "96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7"
+     }
     }
    ]
   },
@@ -602,6 +638,37 @@
       "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6-registration.json": "eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 72245332. Four returned reed roof cuts changed. Same dimensions at attachment, sockets, hulls, material sets, placement frames and 74 DDS hashes. Matched near views retain the loose ends, binding and ridge. Corrected back faces at the Weir. All 52 room exports agree, as do both route reports except for input hashes. Keep the distant depth and cost discrepancies under L1-04.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "5423fa8a6884bda7a72fb89ac480bc859e25e98c63839e8c7921cb6d583f3a34",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259-README.md": "9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259",
+      "Review/Physical/L1-04/7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1-change.json": "7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1",
+      "Review/Physical/L1-04/b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773-master.json": "b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773",
+      "Review/Physical/L1-04/4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c-master-grey.jpg": "4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c",
+      "Review/Physical/L1-04/f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932-master-colour.jpg": "f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932",
+      "Review/Physical/L1-04/687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8-roof-street.jpg": "687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8",
+      "Review/Physical/L1-04/04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995-roof-street.json": "04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995",
+      "Review/Physical/L1-04/a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a-roof-edge.json": "a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a",
+      "Review/Physical/L1-04/ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b-through.json": "ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7-registration.json": "96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7"
      }
     }
    ]
@@ -894,6 +961,48 @@
       "Review/Physical/L1-04/87be8460c3daee3a5b9b4c9792356456eb97daf0d5fa5e2b45a4b70e47fae1cc-without-beam.json": "87be8460c3daee3a5b9b4c9792356456eb97daf0d5fa5e2b45a4b70e47fae1cc",
       "Review/Physical/L1-04/19fd45ca60d7c904ac351073281620c77f406bc2c90a286e47aba2f767236c59-without-beam.png": "19fd45ca60d7c904ac351073281620c77f406bc2c90a286e47aba2f767236c59"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 72245332. Four returned reed roof cuts changed. Same dimensions at attachment, sockets, hulls, material sets, placement frames and 74 DDS hashes. Matched near views retain the loose ends, binding and ridge. Corrected back faces at the Weir. All 52 room exports agree, as do both route reports except for input hashes. Keep the distant depth and cost discrepancies under L1-04.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "5423fa8a6884bda7a72fb89ac480bc859e25e98c63839e8c7921cb6d583f3a34",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259-README.md": "9946956c8631ff244da185686ab31fba4eea5bcd86ec935272e3376a8793b259",
+      "Review/Physical/L1-04/7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1-change.json": "7bd88816dfdffddc4f55f2f4c7062e67ed11a968ae7ca4a08e508155a36536a1",
+      "Review/Physical/L1-04/563554f8b1e9af02a0a79a5ce19812976e6abba96becbc5f0c8328cbdbdea432-envelope.json": "563554f8b1e9af02a0a79a5ce19812976e6abba96becbc5f0c8328cbdbdea432",
+      "Review/Physical/L1-04/7ac65fa4f6c0ed8002796b5a31bf4ec865e1b4ce36e176a2ae308a8d8bb6cc93-fans.jpg": "7ac65fa4f6c0ed8002796b5a31bf4ec865e1b4ce36e176a2ae308a8d8bb6cc93",
+      "Review/Physical/L1-04/d57d1ab0b4368be271082f53fcdeb1dbd93c9fa331abf11210e030956a7251d6-fans.json": "d57d1ab0b4368be271082f53fcdeb1dbd93c9fa331abf11210e030956a7251d6",
+      "Review/Physical/L1-04/298b826f52b1ee2bb4988eef89a691fad6d885fe501b3ff7f5a603674c6bc588-inventory.json": "298b826f52b1ee2bb4988eef89a691fad6d885fe501b3ff7f5a603674c6bc588",
+      "Review/Physical/L1-04/f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932-master-colour.jpg": "f7d65ad52c953be7a11c356b7a8e4b9caaa20e08b81333d7b04c06c24a217932",
+      "Review/Physical/L1-04/4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c-master-grey.jpg": "4fac23b748a95ff83cb456209835c1bfc98d99a04f4773497fc19bf9f0bcf08c",
+      "Review/Physical/L1-04/b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773-master.json": "b4cb8e2a0be022a8647e72009099b16dabe60a6e759510136c7abdfbaf860773",
+      "Review/Physical/L1-04/3eb9cd721bcb2e3fe9bd219065f814f72ea4cc6fea27a3b6efb62aded5a7acce-meshes.json": "3eb9cd721bcb2e3fe9bd219065f814f72ea4cc6fea27a3b6efb62aded5a7acce",
+      "Review/Physical/L1-04/153f3488f8abbb9bc050ce0c5aa5cec08e767f3e014969af49750b9e1de70a92-outside.json": "153f3488f8abbb9bc050ce0c5aa5cec08e767f3e014969af49750b9e1de70a92",
+      "Review/Physical/L1-04/96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7-registration.json": "96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7",
+      "Review/Physical/L1-04/f143d8107c878a5421d0fcee59f5367ebbecfa1012739b035813485d87b60e91-rejected.jpg": "f143d8107c878a5421d0fcee59f5367ebbecfa1012739b035813485d87b60e91",
+      "Review/Physical/L1-04/a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a-roof-edge.json": "a0ca347cb6e497f5ed169c931a562571712662d459bc27f195ef97ea163abe9a",
+      "Review/Physical/L1-04/687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8-roof-street.jpg": "687a91d9f75c335e8aaeb2cdac5752cfa155fcd456ae7b38bab60f37a9e19af8",
+      "Review/Physical/L1-04/04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995-roof-street.json": "04f641f88385acbe0ea4981408e772fceee0f19bd7c0eaf2cbe69f555b5d4995",
+      "Review/Physical/L1-04/01fc3252a840f23cf0a1c86ae1e2c59e5dd766b790a34a78f0c73fdd9fafb35f-stock-count.json": "01fc3252a840f23cf0a1c86ae1e2c59e5dd766b790a34a78f0c73fdd9fafb35f",
+      "Review/Physical/L1-04/bc2f48eaad3da385a4eb5937682828e06274328b11216a59eb46335f40eb1eb5-thorn-walks.json": "bc2f48eaad3da385a4eb5937682828e06274328b11216a59eb46335f40eb1eb5",
+      "Review/Physical/L1-04/ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b-through.json": "ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b",
+      "Review/Physical/L1-04/c0355a62f67ab19daafeaf8e22e6b1e960e2060f141cec51ddcc9548071d1b95-visibility.json": "c0355a62f67ab19daafeaf8e22e6b1e960e2060f141cec51ddcc9548071d1b95",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2"
+     }
     }
    ]
   },
@@ -903,7 +1012,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Compare paired returned roof sections at West Forge and the Weir. Retain crown, open fringe, corner seats and underside coverage. Check packet ladder collision and new guard costs alongside the remaining switch trials. See research/Physical/L1-04/guards/README.md. Recheck after contact and closure, qualify timing and live gameplay.",
+   "next": "Compare exposed hip courses and eave seats at street height and above. Check bridge paving, lamp edge, shield and counter relief, Packet ladder, guard collision and actual switch costs. Recheck the Forge underside and far tooth spacing in motion. See research/Physical/L1-04/reeds/README.md. Recheck after contact and closure and qualify in game.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -917,24 +1026,25 @@
    "evidence": [
     "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open.",
     "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work.",
-    "21 December 2026. 22 stair guards and two holds rebuilt. The largest sampled guard opening is 140 mm. Across 10,410,906 stair samples, invisible blocks fell from 4,477,713 to 101,382. Ship side errors over 100 mm with early collision fell from 149,419 to 9,175. Corrected barracks access with all nine bunks reserved. 219 occupied stations clear in both streams. Additional 52,248 room collision triangles and remaining ladder mismatch need in-game checks."
+    "21 December 2026. 22 stair guards and two holds rebuilt. The largest sampled guard opening is 140 mm. Across 10,410,906 stair samples, invisible blocks fell from 4,477,713 to 101,382. Ship side errors over 100 mm with early collision fell from 149,419 to 9,175. Corrected barracks access with all nine bunks reserved. 219 occupied stations clear in both streams. Additional 52,248 room collision triangles and remaining ladder mismatch need in-game checks.",
+    "21 December 2026. Rebuilt 93 reed sections. Saved 124,765 near triangles and added 37,572 distant. Paired the cheeks after two culling misses at Two Lanterns. No front misses over 1 mm in the twelve current frames. Switch depth p95 decreased in five of six views and rose from 208 to 211 mm beneath West Forge. Eight isolated export files changed. All 52 room readbacks and both route checks pass. Distant cost and in-game behaviour remain open."
    ],
    "links": [
     {
-     "label": "Guard cuts",
-     "href": "L1048ca9054c165a.jpg"
+     "label": "Street pairs",
+     "href": "L104687a91d9f75c.jpg"
     },
     {
-     "label": "Holds",
-     "href": "L1044445e11887a9.jpg"
+     "label": "Grey cuts",
+     "href": "L1044fac23b748a9.jpg"
     },
     {
-     "label": "Room comparison",
-     "href": "L1043ef5de64a02f.jpg"
+     "label": "Reed bindings",
+     "href": "L104f7d65ad52c95.jpg"
     },
     {
-     "label": "Earlier beam",
-     "href": "L104f1f8f5049d1e.jpg"
+     "label": "Edge views",
+     "href": "L1047ac65fa4f6c0.jpg"
     }
    ]
   },
