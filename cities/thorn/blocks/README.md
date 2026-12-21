@@ -1,5 +1,9 @@
 # Thorn · the stepped city
 
+![Generated interpretation of the larger plan](../concepts/district-study.png)
+
+[Study prompt](../concepts/district-study.txt) · Images supplied in order were the massing below, the selected overview, merchant street and daylight market. The generator moves the stele across the stair axis, crowds the eastern channel and changes the water edge. Use the measured plan for position and preserve the broad layered palace in the selected overview.
+
 ![Oblique massing from the revised ground plan](massing.png)
 
 [Owner's overview](../concepts/overview.png) · [Merchant street](../concepts/merchants.png) · [Daylight finish](../concepts/day-market.png) · [Physical market trial](../research/Physical/restart/)
