@@ -16,7 +16,7 @@ Each image is a generated visual target. Each input was copied to a SHA-256 dire
 
 [Market beam](Soffit.json) · [Niche and rib](Undercroft.json) · [Rush blind](Blind.json) · [Raft and steps](Berth.json) · [Forge](Fireback.json)
 
-Each of the five trials has twelve explicit pixel rectangles, a named camera, three image fingerprints per camera and findings. The paired review requires the same projection, sun, placement and dimensions for grey, colour and forced mid. It also checks that the grey and colour use the same underlying geometry. Material appearance and installation need their own checks.
+Each reviewed trial has twelve explicit pixel rectangles, a named camera, three image fingerprints per camera and findings. The paired review requires the same projection, sun, placement and dimensions for grey, colour and forced mid. It also checks that the grey and colour use the same underlying geometry. Material appearance and installation need their own checks.
 
 From the repository root, replace Berth with any study identifier above. Use a new scratch folder to rebuild native crops. The second command validates the checked-in records without retaining any duplicate images.
 
@@ -30,3 +30,7 @@ python -B cities/tsonac/workshop/studies/compare.py Berth --check
 [Counter view](CounterView.png) · [Sources](CounterView.sha256) · [Prompt](CounterView.txt). Inside the market return the blind leaves a gap over the sales surface. Check both the serving and the private versions.
 
 [Sap seller](SapSign.png) · [Sources](SapSign.sha256) · [Prompt](SapSign.txt). The woven disc uses a bowl and drop. The trade register controls the eventual asset and the real hanger controls its height.
+
+[Quay crane](Crane.png) · [Sources](Crane.sha256) · [Prompt](Crane.txt). Check the swing and block clearance against the occupied landing.
+
+[Return measurements](MarketReturn.json) · [Private setting](CounterView.json)

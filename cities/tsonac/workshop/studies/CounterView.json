@@ -1,0 +1,152 @@
+{
+ "folder": "shade",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left support",
+   "main",
+   [
+    155,
+    87,
+    164,
+    151
+   ],
+   "Bent left knee supports the projecting pole. The binding lacks the close coils and picks up little light."
+  ],
+  "B1": [
+   "Suspension",
+   "main",
+   [
+    283,
+    56,
+    175,
+    124
+   ],
+   "Tie loops up and around the rod. The ceiling beam remains distinct above. Highlights vanish in shade."
+  ],
+  "C1": [
+   "Cords",
+   "main",
+   [
+    425,
+    32,
+    196,
+    150
+   ],
+   "Fibre line crosses the pole in both cuts. Upper reeds merge into a smooth field at mid."
+  ],
+  "D1": [
+   "Right pin",
+   "main",
+   [
+    591,
+    8,
+    170,
+    157
+   ],
+   "Pin projects from the right seat. Small heads disappear at mid and the base has a straighter silhouette."
+  ],
+  "A2": [
+   "Left stop",
+   "main",
+   [
+    188,
+    211,
+    138,
+    164
+   ],
+   "Widening places the edge past the jamb and occludes the slot. Left contour stays hard at mid."
+  ],
+  "B2": [
+   "Reeds",
+   "main",
+   [
+    321,
+    159,
+    142,
+    186
+   ],
+   "Raised reed ribs retain alternating bands of light, diffuse streaks dominate the reduced cut."
+  ],
+  "C2": [
+   "Glancing light",
+   "main",
+   [
+    466,
+    156,
+    148,
+    198
+   ],
+   "Diagonal shaft of light reveals cord shadow. Broad horizontal colour bands replace strand highlights at mid."
+  ],
+  "D2": [
+   "Right margin",
+   "main",
+   [
+    588,
+    125,
+    144,
+    270
+   ],
+   "Hem aligns to the stop. The edge remains closed at both distances, wall joints have much lower contrast."
+  ],
+  "A3": [
+   "Rolled end",
+   "main",
+   [
+    168,
+    342,
+    176,
+    171
+   ],
+   "Roll projects over the left corner. Window stays dark beneath the roll where the sales version has a slot."
+  ],
+  "B3": [
+   "Sill",
+   "main",
+   [
+    294,
+    372,
+    148,
+    171
+   ],
+   "Single stone shelf under the rolled mat. Lower lip is rough and pale but loses the glancing highlight."
+  ],
+  "C3": [
+   "Corbel",
+   "main",
+   [
+    427,
+    403,
+    171,
+    195
+   ],
+   "Corbel projects from the recess under the shelf. Visible mortar and two offsets replace the study’s solid base."
+  ],
+  "D3": [
+   "Pull",
+   "main",
+   [
+    584,
+    345,
+    146,
+    194
+   ],
+   "Pull clears the right corner in both versions. End becomes a narrow stick at mid and the sill corner loses facets."
+  ]
+ },
+ "images": {
+  "near": "17bf96abededdab14a4e7fc352d0d61ad7f8c0de6f80f75f60a4636f26e6127d",
+  "grey": "ff37a762b7c286d489f1615598ee1e557e0df02ede74cda71ed17b2f17045bbe",
+  "mid": "7bfda1f6394024b7791bfe4cd89080492fe38617e826eb0f19909688415c2da1"
+ },
+ "source": "483b74264c2c9ab5dd90cd9d591ad5f1fa63da919d2ccf6898ca2fb28e286072",
+ "missing": []
+}
