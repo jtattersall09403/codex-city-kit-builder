@@ -1,0 +1,172 @@
+{
+ "A1": {
+  "feature": "Arch over the left shop",
+  "image": "east.jpg",
+  "rect": [
+   0,
+   0,
+   0.27,
+   0.45
+  ],
+  "note": "Stone frames the upturned eave.",
+  "defects": [
+   "Bare skyline behind the end bay, missing foliage."
+  ]
+ },
+ "B1": {
+  "feature": "Amber gable and grille",
+  "image": "east.jpg",
+  "rect": [
+   0.192,
+   0.088,
+   0.325,
+   0.371
+  ],
+  "note": "Crossed finials and horizontal rails are visible.",
+  "defects": [
+   "Heavy diagonal framing across the lit triangle. Check mid switch."
+  ]
+ },
+ "C1": {
+  "feature": "Palace above the arch",
+  "image": "east.jpg",
+  "rect": [
+   0.455,
+   0.025,
+   0.31,
+   0.382
+  ],
+  "missing": true,
+  "note": "Open sky across the lintel.",
+  "defects": [
+   "Test tower visibility through a setback at Vicecanons."
+  ]
+ },
+ "D1": {
+  "feature": "Shrine crowns",
+  "image": "east.jpg",
+  "rect": [
+   0.731,
+   0.038,
+   0.269,
+   0.37
+  ],
+  "missing": true,
+  "note": "The raised end of the arch clears the shop roof.",
+  "defects": [
+   "The dome and towers are absent."
+  ]
+ },
+ "A2": {
+  "feature": "Entry lantern and bracket",
+  "image": "lamp.jpg",
+  "rect": [
+   0.192,
+   0.024,
+   0.568,
+   0.825
+  ],
+  "note": "Reverse view isolates the scrolls and diamond glazing bars.",
+  "defects": [
+   "No lit wick. Mid drops the curls, bottom knob and pane diamonds."
+  ]
+ },
+ "B2": {
+  "feature": "Trading porch",
+  "image": "east.jpg",
+  "rect": [
+   0.166,
+   0.348,
+   0.384,
+   0.377
+  ],
+  "note": "Upper shutters, paired posts and tiled canopy are legible.",
+  "defects": [
+   "Bare counters and no high planting."
+  ]
+ },
+ "C2": {
+  "feature": "Through arch and stair",
+  "image": "east.jpg",
+  "rect": [
+   0.518,
+   0.378,
+   0.258,
+   0.333
+  ],
+  "note": "Stair appears left of the centreline. Small lamps flank its approach.",
+  "defects": [
+   "A strip of sky escapes below the floating cheek."
+  ]
+ },
+ "D2": {
+  "feature": "Turned eastern shops",
+  "image": "east.jpg",
+  "rect": [
+   0.746,
+   0.293,
+   0.254,
+   0.389
+  ],
+  "note": "The new angle shows the end pier and receding shop windows.",
+  "defects": [
+   "Daylight gap at arch. Thin projecting shades and bare thresholds."
+  ]
+ },
+ "A3": {
+  "feature": "Rill under the arch",
+  "image": "east.jpg",
+  "rect": [
+   0,
+   0.594,
+   0.351,
+   0.384
+  ],
+  "note": "Kerb continues through the cast shadow.",
+  "defects": [
+   "Channel is dry with no visible silt."
+  ]
+ },
+ "B3": {
+  "feature": "Paving beside the bend",
+  "image": "east.jpg",
+  "rect": [
+   0.237,
+   0.618,
+   0.353,
+   0.379
+  ],
+  "note": "Joints and stone variation continue around the curve.",
+  "defects": [
+   "Missing local patches, muddy joints and wet edge."
+  ]
+ },
+ "C3": {
+  "feature": "Separate basin seat",
+  "image": "east.jpg",
+  "rect": [
+   0.506,
+   0.619,
+   0.241,
+   0.22
+  ],
+  "note": "The stone back and turn are visible against the basin.",
+  "defects": [
+   "Seat needs actor and approach tests in the new site."
+  ]
+ },
+ "D3": {
+  "feature": "Masks and rim",
+  "image": "east.jpg",
+  "rect": [
+   0.624,
+   0.503,
+   0.335,
+   0.297
+  ],
+  "note": "The raised lip, opening and warm mask separate in daylight.",
+  "defects": [
+   "Jade spouts, falling water and trailing flowers still missing."
+  ]
+ }
+}

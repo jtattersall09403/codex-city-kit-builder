@@ -39,9 +39,11 @@ The sample writes and decodes 25 near and 25 mid modular NIFs in temporary stora
 | Omit window markers | 0 | 303 | 286 | 0 | Diagnostic only |
 | Eight lanterns and four braziers | 12 | 339 | 303 | 0 | Local plan passes both cameras |
 
-The shared selector treated sill markers on two window types as point lights while missing embedded fittings. Keeping the real hosts independent and selecting their actual sockets reduced splits from 651 to 17. The street camera drops from 514 to 306 planned shapes while triangles rise from 484,823 to 506,774. The high camera drops from 492 to 240 shapes and rises from 397,431 to 397,815 triangles. These are estimates before occlusion. The default check still fails. The trial changes only a temporary copy.
+The shared selector treated sill markers on two window types as point lights while missing embedded fittings. Keeping the real hosts independent and selecting their actual sockets reduced splits from 651 to 17. The street camera drops from 514 to 306 planned shapes while triangles rise from 484,823 to 506,774. The high camera drops from 492 to 240 shapes and rises from 397,431 to 397,815 triangles. These are estimates before occlusion. The default check still fails. The first trial changed a temporary copy. The current cost report uses the explicit socket roles and includes the subsequent mid repair.
 
-**Next check.** Give aperture and emitter sockets distinct roles through a reusable rule. Replay existing cities, require all twelve real positions, keep lighting limits, and decode the packed output against the modular control. Recheck the worst cameras with neighbouring buildings. Validate the stained and compressed materials, foliage cutouts, full district packing, world LOD, in-game shadows and measured CPU and GPU frame times before claiming performance.
+**Follow-up.** [Decoded mesh checks, original failure and mid repair](../lamps/) record the export with all twelve actual fittings.
+
+**Original next check.** Give aperture and emitter sockets distinct roles through a reusable rule. Replay existing cities, require all twelve real positions, keep lighting limits, and decode the packed output against the modular control. Recheck the worst cameras with neighbouring buildings. Validate the stained and compressed materials, foliage cutouts, full district packing, world LOD, in-game shadows and measured CPU and GPU frame times before claiming performance.
 
 ## Replay
 

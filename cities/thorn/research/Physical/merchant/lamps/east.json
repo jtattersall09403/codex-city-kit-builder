@@ -1,0 +1,348 @@
+{
+ "scope": "L1 test only. Three linked Factor facades, closed Shutter leaves and provisional rear rectangles. No district edits. Convex hull over both mesh plans. All 24 prior anchors tested at quarter metre steps x 18.5..22.5, y -7..0 in the hall frame. Rotation delta -44..20 degrees in 2 degree steps. Depth measured from wall face. Counts are poses, not independent sites.",
+ "control": {
+  "straight": 129,
+  "folded": 226,
+  "corePhysical": 24,
+  "withEastRow": 0,
+  "firstRiser": 24,
+  "bothAtApprovedHeight": 0
+ },
+ "localAfterApproaches": 3801,
+ "perEye": [
+  {
+   "eye": [
+    -93.0,
+    -108.0
+   ],
+   "screen": 297,
+   "3.2": 15,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -108.0
+   ],
+   "screen": 291,
+   "3.2": 21,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.0,
+    -108.0
+   ],
+   "screen": 294,
+   "3.2": 26,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -91.5,
+    -108.0
+   ],
+   "screen": 301,
+   "3.2": 28,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -95.0,
+    -107.5
+   ],
+   "screen": 336,
+   "3.2": 11,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -94.5,
+    -107.5
+   ],
+   "screen": 358,
+   "3.2": 16,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -94.0,
+    -107.5
+   ],
+   "screen": 383,
+   "3.2": 22,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.5,
+    -107.5
+   ],
+   "screen": 409,
+   "3.2": 28,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.0,
+    -107.5
+   ],
+   "screen": 373,
+   "3.2": 33,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -107.5
+   ],
+   "screen": 367,
+   "3.2": 34,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.0,
+    -107.5
+   ],
+   "screen": 369,
+   "3.2": 39,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -94.5,
+    -107.0
+   ],
+   "screen": 444,
+   "3.2": 38,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -94.0,
+    -107.0
+   ],
+   "screen": 474,
+   "3.2": 44,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.5,
+    -107.0
+   ],
+   "screen": 501,
+   "3.2": 51,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.0,
+    -107.0
+   ],
+   "screen": 467,
+   "3.2": 48,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -107.0
+   ],
+   "screen": 456,
+   "3.2": 51,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.0,
+    -107.0
+   ],
+   "screen": 442,
+   "3.2": 51,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -94.0,
+    -106.5
+   ],
+   "screen": 589,
+   "3.2": 63,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.5,
+    -106.5
+   ],
+   "screen": 608,
+   "3.2": 69,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.0,
+    -106.5
+   ],
+   "screen": 563,
+   "3.2": 65,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -106.5
+   ],
+   "screen": 536,
+   "3.2": 64,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -93.0,
+    -106.0
+   ],
+   "screen": 662,
+   "3.2": 81,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -106.0
+   ],
+   "screen": 626,
+   "3.2": 81,
+   "6.4": 0
+  },
+  {
+   "eye": [
+    -92.5,
+    -105.5
+   ],
+   "screen": 714,
+   "3.2": 97,
+   "6.4": 0
+  }
+ ],
+ "total": {
+  "screen": 10860,
+  "3.2": 1076,
+  "6.4": 0
+ },
+ "choice": "Retain the prior eye. Step each bay depth from 6.4 down to 3.2 by 0.4 m. Prefer >=0.1 m clearance then greatest minimum and total depth, then clearance.",
+ "eye": [
+  -92.5,
+  -106.0
+ ],
+ "localMiddle": [
+  22.25,
+  0.0
+ ],
+ "turnDelta_deg": -30.0,
+ "localYaw_deg": -120.0,
+ "worldYaw_deg": -165.8749,
+ "depthByBay_m": [
+  6.4,
+  5.6,
+  4.0
+ ],
+ "doors": [
+  [
+   -58.1145,
+   -106.9193
+  ],
+  [
+   -64.321,
+   -108.4812
+  ],
+  [
+   -70.5275,
+   -110.043
+  ]
+ ],
+ "approachHardGaps_m": [
+  1.2999,
+  5.7798,
+  8.9484
+ ],
+ "groundAtDoors_m": [
+  2.4,
+  2.4,
+  2.4
+ ],
+ "deck_m": 4.0148,
+ "eastBed_m": [
+  2.3058,
+  3.0691
+ ],
+ "eastCutFill_m": [
+  0.0,
+  1.7091
+ ],
+ "eastBounds": [
+  -73.8754,
+  -114.703,
+  -53.4494,
+  -104.9032
+ ],
+ "eastSouthGap_m": 0.297,
+ "coreGap_m": 0.1625,
+ "eastHardGap_m": 0.9032,
+ "eastRayPlanGap_m": [
+  7.5769,
+  18.2862
+ ],
+ "combinedPlots_m2": {
+  "Canal26": 49.16,
+  "StoneMarket": 129.91,
+  "Canal04Return1": 74.37,
+  "Canal27": 67.12,
+  "Canal11": 0.74
+ },
+ "combinedSpaces_m2": {
+  "Market": 214.33,
+  "GableRow": 25.46,
+  "Petitioners": 49.41,
+  "StepsWest": 57.39
+ },
+ "open": "Resolve the listed uses, Vicecanons skyline, actual rear walls and roof, foundations and walkable street links on the relief. The measured doorway sweeps assume level paving.",
+ "approaches": {
+  "render": [
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   },
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   },
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   }
+  ],
+  "collision": [
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   },
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   },
+   {
+    "clearToClosed": true,
+    "openPassage": true,
+    "closedStops": true
+   }
+  ]
+ }
+}

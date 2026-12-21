@@ -2,15 +2,15 @@
 
 [Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)
 
-**2026-12-21 12:56 UTC** · Compared 12 close-ups in grey and colour. Restored the five bars on the amber gable at distance. Read back 50 modular Skyrim meshes. The default light assignment fails both cameras. A trial with eight lanterns and four braziers passes the sample plan.
+**2026-12-21 13:16 UTC** · The three eastern shops fit inside the south edge with stepped backs in plan. Verified all 12 fittings on the original street. Five mid-distance paving shapes exceeded four lights. Splitting them cleared the box and vertex tests. Street connections, skyline and runtime checks remain open.
 
-![Latest workshop render](../research/Physical/merchant/return/spout.jpg)
+![Latest workshop render](../research/Physical/merchant/lamps/east.jpg)
 
 **Next checks**
 
-- L1-01 · Recheck the 12 actual light fittings in the packed export. Step the rear foundations and turn the eastern shops north. Test a setback at Vicecanons with every affected use, both stair and tower sightlines and protected routes intact.
+- L1-01 · Build stepped eastern shop backs and connect the landing across the 1.615 m rise. Test a Vicecanons setback for views to both stair and tower. Retain all nine affected uses and repeat both mesh and lighting checks.
 
-[DETAIL.md](../research/Physical/merchant/return/DETAIL.md) · [zooms.jpg](../research/Physical/merchant/return/zooms.jpg) · [cost.json](../research/Physical/merchant/return/cost.json) · [pairs.json](../research/Physical/merchant/return/pairs.json) · [switch.jpg](../research/Physical/merchant/return/switch.jpg) · [detail.json](../research/Physical/merchant/return/detail.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [spout.jpg](../research/Physical/merchant/return/spout.jpg)
+[Lamps](../research/Physical/merchant/lamps/README.md) · [zooms.jpg](../research/Physical/merchant/lamps/zooms.jpg) · [east.json](../research/Physical/merchant/lamps/east.json) · [packed.json](../research/Physical/merchant/return/packed.json) · [before.json](../research/Physical/merchant/lamps/before.json) · [views.json](../research/Physical/merchant/lamps/views.json) · [pairs.json](../research/Physical/merchant/lamps/pairs.json) · [cost.json](../research/Physical/merchant/return/cost.json) · [east.jpg](../research/Physical/merchant/lamps/east.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -22,7 +22,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/return/DETAIL.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/lamps/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -58,6 +58,12 @@ The previous design earned three milestones. These stay separate until reassesse
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 13:16 UTC** · 0/22 at target
+
+The three eastern shops fit inside the south edge with stepped backs in plan. Verified all 12 fittings on the original street. Five mid-distance paving shapes exceeded four lights. Splitting them cleared the box and vertex tests. Street connections, skyline and runtime checks remain open.
+
+[Lamps](../research/Physical/merchant/lamps/README.md) · [zooms.jpg](../research/Physical/merchant/lamps/zooms.jpg) · [east.json](../research/Physical/merchant/lamps/east.json) · [packed.json](../research/Physical/merchant/return/packed.json) · [before.json](../research/Physical/merchant/lamps/before.json) · [views.json](../research/Physical/merchant/lamps/views.json) · [pairs.json](../research/Physical/merchant/lamps/pairs.json) · [cost.json](../research/Physical/merchant/return/cost.json) · [east.jpg](../research/Physical/merchant/lamps/east.jpg)
 
 **2026-12-21 12:56 UTC** · 0/22 at target
 

@@ -459,7 +459,7 @@
    "nearTriangles": 536133,
    "nearShapes": 339,
    "distantTriangles": 66846,
-   "distantShapes": 303
+   "distantShapes": 324
   },
   "planningLampRows": {
    "TilePass": 4,
@@ -613,13 +613,25 @@
    }
   ],
   "lightLimits": {
-   "socket": "courtEmitter",
-   "pieces": "^(TilePass|CourtEntry|Landing)$",
+   "socket": "light",
+   "roles": {
+    "TilePass": "light",
+    "CourtEntry": "light",
+    "Landing": "brazier",
+    "TmDresLight": null,
+    "TmPalaceLight": null
+   },
+   "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
    "radius": 512,
    "floor": 256,
    "limit": 4,
    "shadows": 4,
    "cut": [
+    2,
+    3,
+    4
+   ],
+   "midCut": [
     2,
     3,
     4

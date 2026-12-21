@@ -31,22 +31,21 @@ def digest(path):
         return sha256(stream.read()).hexdigest()
 
 
+def fitted_rules(rules):
+    """Explicit emitters for this trial only. Preserve all original sockets."""
+    rules = deepcopy(rules)
+    hosts = {'TilePass': 'light', 'CourtEntry': 'light', 'Landing': 'brazier'}
+    rules['separate'] = sorted(set(rules['separate']) | set(hosts))
+    rules['lights']['midCut'] = [2, 3, 4]
+    rules['lights']['roles'] = {**rules['lights'].get('roles', {}), **hosts,
+                                'TmDresLight': None, 'TmPalaceLight': None}
+    return rules
+
+
 def packing(root, rules, views, *, fittings=False):
     site = pack.Site(root)
     if fittings:
-        # This copy lives only in memory. Preserve the built sockets and
-        # meshes on disk. The planner accepts one socket role per trial.
-        hosts = {'TilePass': ('light', 4), 'CourtEntry': ('light', 4),
-                 'Landing': ('brazier', 2)}
-        rules = deepcopy(rules)
-        rules['separate'] = sorted(set(rules['separate']) | set(hosts))
-        rules['lights'].update(pieces=r'^(TilePass|CourtEntry|Landing)$', socket='courtEmitter')
-        for name, (role, expected) in hosts.items():
-            matches = [s for s in site.lib[name]['sockets'] if s[0] == role]
-            if len(matches) != expected:
-                raise ValueError(('Recheck fitted lights', name, matches))
-            for socket in matches:
-                socket[0] = 'courtEmitter'
+        rules = fitted_rules(rules)
     groups, trace = pack.plan(site, rules, views)
     result = pack.measure(site, groups, rules, views, trace)
     lights = result['lights']

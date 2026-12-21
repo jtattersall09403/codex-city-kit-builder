@@ -1,0 +1,217 @@
+{
+ "study": "4e2ae1c35a7438815d19b49e4368f813a50dad08824905123850b217d4337370",
+ "assignments": "f5dc7ff0561f3c49858eff9a9eb8370e3e52e2f13fa3e8bdfd190028c22d0ab9",
+ "frames": {
+  "lamp-grey.jpg": "6ab11baca06a2141b89e296e1d3f2b314f6554ea72beb031ab130b33f34ccd99",
+  "lamp.jpg": "a58a5ae9dbde18ef91b17b3425de5f68f2588fcc94415f858277f17289810e19",
+  "lamp-mid.jpg": "0830085c5c82bab80592b6d1e87e51370e7e541300ba17450df52ca6c82bf3ef",
+  "east-grey.jpg": "5e2671b3a7f8c1e8f1e3ff896501f4101eddcc8755f0be037339d4fe257ae02d",
+  "east.jpg": "4be3b77b4ef03526fb392f2a1ee7f38927c50de5a14b2ca94c57d0f16452879e"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    0,
+    303,
+    378
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    215,
+    73,
+    580,
+    386
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "C1": {
+   "status": "missing",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    509,
+    21,
+    857,
+    342
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "D1": {
+   "status": "missing",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    818,
+    31,
+    1120,
+    343
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    153,
+    14,
+    608,
+    510
+   ],
+   "finish": "lamp.jpg",
+   "grey": "lamp-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    185,
+    292,
+    616,
+    609
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    580,
+    317,
+    870,
+    598
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    835,
+    246,
+    1120,
+    573
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    0,
+    498,
+    394,
+    822
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    265,
+    519,
+    661,
+    838
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    566,
+    519,
+    837,
+    705
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    698,
+    422,
+    1075,
+    672
+   ],
+   "finish": "east.jpg",
+   "grey": "east-grey.jpg"
+  }
+ }
+}
