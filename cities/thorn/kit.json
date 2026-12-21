@@ -1,5 +1,11 @@
 {
-  "libraries": ["blackwood", "thornmarsh"],
+  "libraries": [
+    "blackwood",
+    "thornmarsh"
+  ],
+  "materialRecipes": [
+    "gilt"
+  ],
   "driver": "thorn_site",
   "sourceFolders": [
     "workshop/site",
@@ -7,6 +13,7 @@
     "workshop/construction",
     "workshop/finishes",
     "workshop/export",
-    "workshop/access"
+    "workshop/access",
+    "workshop/palace"
   ]
 }

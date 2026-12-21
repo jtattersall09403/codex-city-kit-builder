@@ -12,7 +12,7 @@
    "title": "Resolve Dres, Warden, Imperial and Barsaebic evidence",
    "area": "Cultural references and scale",
    "finding": "Regional references and source distinctions in evidence.md and game.md. Establish measured comparisons.",
-   "next": "Complete measured merchant west cap, palace ornament and shrine gilt stages; verify Fort stock actual Skyrim readback, Dres fixed reading desk and reusable support anchors. Apply already-tested cistern, sheltered link and roofing variants together in one sample and recheck exact route, light, readback and plan fit. Build lined overflow and gravity feed from the trial cistern into the rill about 7.84m from centre, survey excavation under the graded city and verify openings, contact, paths and runtime handoff; correct full palette, carving and mid switches. Recheck remaining culture families with fresh studies before Level 2.",
+   "next": "Fix visibly flattened roof tile ribs and stair tread contrast at forced mid using separate fresh studies, retain actual near/collision/socket data and test alternate run. Rebuild combined court, retest actual paths, roof contacts, rays, pack/light limits and plan. Cistern overflow direct connection to shallow rill is geometrically impossible under existing deck: trial screened port and lower collector with explicit excavation, head and outlet. Refine carved shrine, palace and counter, test separate fort gate apertures, cultural reed/water and other room/merchant families, retain evidence and current-grade boundary.",
    "accept": "Dated references and scaled samples account for each indoor and outdoor family. Assumptions are labelled.",
    "status": "active",
    "requires": [],
@@ -30,7 +30,8 @@
     "21 Dec 2026 wide physical sample and exact revised plan. See research/Physical/merchant/wide/review.md, report.json, packed.json (failure), packed-grid6.json (readback pass), revised-plan.json, native pairs and study. Both mesh streams pass sampled routes/rays; 574.1648 m² actual sample fits revised perimeter and protected spaces. Four planned setback volumes clear finite rays; actual city geometry, all nine placements, other culture families and runtime remain open.",
     "21 Dec 2026 relocated waterfront hall and measured shade/porter court. See blocks/README.md, alternatives/shore-hall.json, alternatives/shore-wide-fit.json, eastern.png and eastern-review. Identical merchant mesh and all reservations clear; hall and route remain to be built. New Velothi crown and shaft trial in research/Physical/velothi/README.md: three scales, both cuts and collision, measured roof bearing and approach; material, detailed carving, site fit and runtime open.",
     "21 Dec 2026 additional palace, sheltered link and Dres interior proof. See research/Physical/palace/tier/README.md, research/Physical/merchant/sheltered/review.md, research/Physical/L1-01/Indoor/DresReveals/README.md. Eleven palace routes and six stock tests; 48 actual opening/shade checks with 51.2mm clearance; 132 interior jambs and 1,862 floor material hits pass, ten unchanged default Gideon stock cases and SSE readback. All three comparison rounds opened; no grade, detail, west cap, site, furniture and game remain.",
-    "21 Dec 2026 Fort tower recessed slit and cistern open spouts, forced-mid belt repair. See research/Physical/fort-stock/README.md and research/Physical/merchant/cistern/REPORT.md. Fort game-profile 1247 aperture rays per gate/stream/variant, 153 keyed bearing samples, three tests. Cistern nine clear bore probes per outlet and 60-segment trajectory per cut, 576 mid triangles restored, 14 near stills exact, all measured routes unchanged in independent widened sample. Water markers in handoff.json remain unbound; drainage and game verification open."
+    "21 Dec 2026 Fort tower recessed slit and cistern open spouts, forced-mid belt repair. See research/Physical/fort-stock/README.md and research/Physical/merchant/cistern/REPORT.md. Fort game-profile 1247 aperture rays per gate/stream/variant, 153 keyed bearing samples, three tests. Cistern nine clear bore probes per outlet and 60-segment trajectory per cut, 576 mid triangles restored, 14 near stills exact, all measured routes unchanged in independent widened sample. Water markers in handoff.json remain unbound; drainage and game verification open.",
+    "21 Dec 2026 measured combined market proof and palace and fixed interior detail: research/Physical/merchant/combined/README.md, merchant/link-cap/review.md, palace/tier-detail/README.md, L1-01/Indoor/DresCounter/README.md. Combined routes and sightlines pass, west roof bearing corrected, 86→47 packed refs with all sockets and lights. Palace seven tests and 11 routes retained; standing counter measured in two rooms, current native bindings unbound. Mid roof and stair details, skyline and site still open."
    ],
    "links": [
     {
@@ -614,7 +615,8 @@
    "evidence": [
     "Five shell cases, two high gable fits, tested 40 grid combinations, plus four garrison variants.",
     "18 packed cases, 36,178,434 exterior wall and roof probes with zero misses. Near and distant room enclosure from 252 eyes each. The 86 comparative frames include 20 isolated hip controls. See research/Physical/L1-02/joints.md for remaining bearing and wear tests.",
-    "21 December 2026. See research/Physical/L1-02/bearing.md. 3,870 valley sections, 750 transverse sections through metal seats, 115,192 tie samples and 48 raking frames. Zero leaks in the full enclosure replay."
+    "21 December 2026. See research/Physical/L1-02/bearing.md. 3,870 valley sections, 750 transverse sections through metal seats, 115,192 tie samples and 48 raking frames. Zero leaks in the full enclosure replay.",
+    "21 Dec 2026 actual sheltered link variant and combined roof bearing: research/Physical/merchant/link-cap/review.md and merchant/combined/README.md; zero roof crossings, near/mid gap 76.5/68.9mm, collision 110.9mm, all 126 active west bearings. Other envelopes and actual full site still open."
    ],
    "links": [
     {
@@ -1081,7 +1083,8 @@
    "evidence": [
     "39 substrates, 5,098,319 measured triangles, 1,010 raw half UV failures resolved by the actual packer. Six compressed material coupons.",
     "21 December. 53 atlases, 5,119,232 measured triangles. 1,012 raw half UV losses resolved. Reduced edge warnings from 95,743 to 88,063. Residual exact duplicate pairs hidden from all 22,064 trial rays. The opaque leaf trial preserved coverage. Six installed weave views cover 292,969 pixels. See research/Physical/L1-03/dec21/README.md.",
-    "21 December 2026. See research/Physical/L1-03/finish/finish.md. Repaired the four reed lip variants and four installed sale covers. Audited 39 complete DDS pairs, 53 packed atlases, 25 matched poses across two cuts and nine light angles. 77 regression tests passed."
+    "21 December 2026. See research/Physical/L1-03/finish/finish.md. Repaired the four reed lip variants and four installed sale covers. Audited 39 complete DDS pairs, 53 packed atlases, 25 matched poses across two cuts and nine light angles. 77 regression tests passed.",
+    "21 Dec 2026 warm gilt optional recipe and four Velothi scales, actual DDS/NIF readback, 74 focused tests and 44/21 existing profile/recipe equivalence. research/Physical/velothi/gilt/README.md and regression/. 14 errors/failures in 1248 suite reproduced prior; palace folder fixed separately. Other material/LOD and runtime proof outstanding."
    ],
    "links": [
     {
@@ -1682,7 +1685,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Review the quartermaster counter and packet upper rail, cabin side grille and Imperial arch. Check the ladder edge maxima, hatch activation, moving lamp, guards, Forge, Nine, deck and fort switches in game. Keep both approaches and the eastern coping end open. See research/Physical/L1-04/ladders/README.md. Repeat affected checks after contact and closure.",
+   "next": "Preserve the distinct native gate/bar reference; verify shape-aware world LOD on both gate sizes with aperture and crenellation coverage, cell budgets, decoded NIFs and near/mid equivalence. Run actual in-game tests downstream. Re-evaluate all inherited affected stock and costs before rating.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -1702,7 +1705,8 @@
     "21 December 2026. Twelve grain bridge beds retain 80 cambered stones and nine bars per drain at distance. Backed open joints and consolidated kerb collision after the first trial increased large discrepancies. Six installed views improve near to far p95 depth. The 1,175,391 tread probes improve from 23.524 to 6.963 mm at p95. Four decoded cut orders have zero deep or missing kerb samples inside the shoulders. Full boundary scan retains the east terminal discrepancy. Adds 1,656 near and 11,184 distant triangles. All 52 room exports match. Frame costs, game switches and end closure remain open.",
     "21 December 2026. Tenoned both practice shields at Thornmoth, restored four pins on the distant arms board and revised collision after two edge misses. Across six installed views p95 depth differences fall. Measured p95 radial change on both iron rims falls to 2.5 mm. Both cuts have zero frontal metal misses on the decoded grid. Collision may stand up to 99 mm proud. Saves 1,946 near triangles, adds 1,560 distant and 312 collision. All room exports match. Upper lattice, leaf rings, strike tests and runtime cost remain open.",
     "21 December 2026. Restored distant boards, rings and pin heads to all fifty paired entrances. Seated all ten fanlight bars at eight Imperial entries. Leaf depth p95 on the frontal grid falls from 35.36 to 0.346 mm. The decoded comparison isolates 53 changed files in 682 paths. Adds 41,904 distant triangles, unchanged near count. Both decoded room streams pass. Retain the angular arch, glass edge cases, cabin side grille and interaction at the closed proxy for review.",
-    "21 December 2026. Fitted both load ladders and their handholds and hatch framing. All 240,000 inset gap rays clear, all 139,200 inset tread rays blocked. Packet side peak still 1,035 mm at a tread edge. Two of 682 NIF paths changed, adding 216 collision triangles apiece. All 23 occupied hold stations pass. Two Lanterns masks match on 2,226 near and 2,054 distant lamp pixels. Actual activation, motion and cost remain open."
+    "21 December 2026. Fitted both load ladders and their handholds and hatch framing. All 240,000 inset gap rays clear, all 139,200 inset tread rays blocked. Packet side peak still 1,035 mm at a tread edge. Two of 682 NIF paths changed, adding 216 collision triangles apiece. All 23 occupied hold stations pass. Two Lanterns masks match on 2,226 near and 2,054 distant lamp pixels. Actual activation, motion and cost remain open.",
+    "21 Dec 2026 Fort game stock actual 14 NIF readbacks and DDS pairs, separate two bar pose stock and failed world LOD aperture projection measured; research/Physical/fort-stock/export/README.md. Native bar operation/packing and more accurate world silhouette pending, no runtime claim."
    ],
    "links": [
     {

@@ -26,6 +26,7 @@ assign('drift',.96,.67,1.21,.26,6,.29,9,65)
 assign('endgrain greycross',.97,.73,1.11,.22,5,.24,8,52)
 assign('iron',.72,.32,.84,.44,31,.73,53,182,.75)
 assign('bronze',.62,.24,.73,.51,52,.9,79,215,.84)
+assign('gilt',.65,.24,.60,.51,52,.9,70,220,.86)
 assign('freestone ivory',.89,.63,1.07,.37,10,.35,14,66)
 assign('ashlar oldstone',.94,.67,1.04,.32,8,.33,12,65)
 assign('basalt',.82,.49,1.14,.38,15,.46,21,96)
@@ -135,7 +136,9 @@ def refreshed_fields():
  return ('freestone','ivory','basalt','leaf','amber','glaze','madder','shadow','moss','ashlar','flags')
 
 def check_roughness(key):
- if key not in refreshed_fields():return
+ # Gilt has a separate optional sheet recipe, outside base_fields.generate.
+ # Validate its cached finish too without changing stock_refresh's base set.
+ if key not in refreshed_fields() and key!='gilt':return
  from PIL import Image
  path=Path('materials')/(key+'_r.png')
  expected,_=roughness(key)

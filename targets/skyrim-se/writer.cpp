@@ -85,6 +85,7 @@ int main(int argc,char** argv){
   shader->SetGlossiness(response[0]);
   shader->SetSpecularStrength(response[1]);
   if(mat=="bronze")shader->SetSpecularColor(Vector3(1.0f,0.714f,0.394f));
+  if(mat=="gilt")shader->SetSpecularColor(Vector3(1.0f,0.82f,0.52f));
   tris+=nt;
  }
  unsigned boxes=num(cin);
@@ -123,6 +124,10 @@ int main(int argc,char** argv){
   auto expected=finishes.at(idx++);
   if(!response || response->GetGlossiness()!=expected.first ||
      response->GetSpecularStrength()!=expected.second)return 12;
+  if(s->name.get().rfind("gilt",0)==0){
+   auto c=response->GetSpecularColor();
+   if(c.x!=1.0f||c.y!=0.82f||c.z!=0.52f)return 19;
+  }
   auto* alpha=check.GetAlphaProperty(s);
   bool mask=cutouts.at(idx-1);
   if(response->IsDoubleSided()!=mask || (alpha!=nullptr)!=mask

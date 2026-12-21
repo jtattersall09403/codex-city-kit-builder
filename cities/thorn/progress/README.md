@@ -6,15 +6,18 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:44 UTC** · Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
+**2026-12-21 14:55 UTC** · Combined merchant court passes physical, route, light and NIF checks; palace detail, gilt/legacy regression, counter fixture and fort export measured. World gate LOD and roof/stair mid detail fail; connected drainage, native fitting and final grading remain open.
 
-![Latest workshop render](../research/Physical/merchant/cistern/water.jpg)
+![Latest workshop render](../research/Physical/merchant/combined/street.jpg)
 
 **Next checks**
 
-- L1-01 · Complete measured merchant west cap, palace ornament and shrine gilt stages; verify Fort stock actual Skyrim readback, Dres fixed reading desk and reusable support anchors. Apply already-tested cistern, sheltered link and roofing variants together in one sample and recheck exact route, light, readback and plan fit. Build lined overflow and gravity feed from the trial cistern into the rill about 7.84m from centre, survey excavation under the graded city and verify openings, contact, paths and runtime handoff; correct full palette, carving and mid switches. Recheck remaining culture families with fresh studies before Level 2.
+- L1-01 · Fix visibly flattened roof tile ribs and stair tread contrast at forced mid using separate fresh studies, retain actual near/collision/socket data and test alternate run. Rebuild combined court, retest actual paths, roof contacts, rays, pack/light limits and plan. Cistern overflow direct connection to shallow rill is geometrically impossible under existing deck: trial screened port and lower collector with explicit excavation, head and outlet. Refine carved shrine, palace and counter, test separate fort gate apertures, cultural reed/water and other room/merchant families, retain evidence and current-grade boundary.
+- L1-02 · Check moving antialiasing at the lamp, inaccessible slivers and actual switch distances. Recheck only affected bearings after finish and cost work.
+- L1-03 · Retain the opaque stock. Check the tower hip, bridge paving, iron grille, pin heads, wet stones and woven highlights at actual game switches and under moving light. Alpha foliage needs separate qualification before any adoption.
+- L1-04 · Preserve the distinct native gate/bar reference; verify shape-aware world LOD on both gate sizes with aperture and crenellation coverage, cell budgets, decoded NIFs and near/mid equivalence. Run actual in-game tests downstream. Re-evaluate all inherited affected stock and costs before rating.
 
-[REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
+[Combined](../research/Physical/merchant/combined/README.md) · [Tier Detail](../research/Physical/palace/tier-detail/README.md) · [Gilt](../research/Physical/velothi/gilt/README.md) · [Drescounter](../research/Physical/L1-01/Indoor/DresCounter/README.md) · [Export](../research/Physical/fort-stock/export/README.md) · [street.jpg](../research/Physical/merchant/combined/street.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,10 +29,10 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/cistern/REPORT.md) | Study | [90%](../research/Physical/L1-01/) |
-| L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
-| L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
-| L1-04 · Export and collision | Pending | — |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-02/) |
+| [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-03/) |
+| [L1-04 · Export and collision](../research/Physical/merchant/combined/README.md) | Study | — |
 | L1-05 · Harbour and land | Pending | — |
 | L1-06 · Masonry, dressed work and metal | Pending | — |
 
@@ -62,6 +65,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 14:55 UTC** · 0/22 at target
+
+Combined merchant court passes physical, route, light and NIF checks; palace detail, gilt/legacy regression, counter fixture and fort export measured. World gate LOD and roof/stair mid detail fail; connected drainage, native fitting and final grading remain open.
+
+[Combined](../research/Physical/merchant/combined/README.md) · [Tier Detail](../research/Physical/palace/tier-detail/README.md) · [Gilt](../research/Physical/velothi/gilt/README.md) · [Drescounter](../research/Physical/L1-01/Indoor/DresCounter/README.md) · [Export](../research/Physical/fort-stock/export/README.md) · [street.jpg](../research/Physical/merchant/combined/street.jpg)
 
 **2026-12-21 14:44 UTC** · 0/22 at target
 
@@ -128,9 +137,3 @@ Built the merchant hall, arch and cistern at full scale. Both meshes reach all n
 Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
 
 [Restart](../research/Physical/restart/README.md) · [Blocks](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
-
-**2026-12-21 11:30 UTC** · 0/22 at target
-
-Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
-
-[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [Authority](../authority/README.md)

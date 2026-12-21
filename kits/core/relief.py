@@ -19,7 +19,7 @@ families={
  'wood':(*WOOD,'endgrain','shadow','signpaint','greyoak','greycross'),
  'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
  'hearth':('clay','umber','ochre','plaster','fired','smoked'),
- 'forged':('bronze','iron'),
+ 'forged':('bronze','iron','gilt'),
  'glass':('glaze','quarry','amber'),
  'fibre':('rush','leaf','moss','straw','madder','brocade','cord','lozenge','wicker')}
 lookup={m:k for k,items in families.items() for m in items}

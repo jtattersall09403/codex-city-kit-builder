@@ -1,0 +1,190 @@
+{
+  "writerRows": [
+    [
+      "ARGGidDresReadingCounter",
+      7,
+      10584,
+      9202,
+      264,
+      1.4138640835881233e-06,
+      357802
+    ],
+    [
+      "ARGGidDresReadingCounter_lod_0",
+      7,
+      1484,
+      708,
+      0,
+      1.823902130126953e-05,
+      48599
+    ],
+    [
+      "ARGGidDresLedgerCounter",
+      7,
+      9052,
+      7783,
+      264,
+      1.4138640835881233e-06,
+      306392
+    ],
+    [
+      "ARGGidDresLedgerCounter_lod_0",
+      7,
+      1367,
+      700,
+      0,
+      1.823902130126953e-05,
+      45275
+    ]
+  ],
+  "meshes": {
+    "ARGGidDresReadingCounter.nif": {
+      "sha256": "9c508f499df67ece707ba6c68ef7440b458c72698e222da34261fe502d0b89f9",
+      "bytes": 357802,
+      "triangles": 9202,
+      "shapes": 7,
+      "vertices": 10584,
+      "collisionTriangles": 264,
+      "materials": [
+        "patina",
+        "freestone",
+        "bronze",
+        "glaze",
+        "cedar",
+        "endgrain",
+        "oak"
+      ],
+      "actualTextures": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds",
+        "textures/Argonia/Gideon/cedar.dds",
+        "textures/Argonia/Gideon/cedar_n.dds",
+        "textures/Argonia/Gideon/endgrain.dds",
+        "textures/Argonia/Gideon/endgrain_n.dds",
+        "textures/Argonia/Gideon/freestone.dds",
+        "textures/Argonia/Gideon/freestone_n.dds",
+        "textures/Argonia/Gideon/glaze.dds",
+        "textures/Argonia/Gideon/glaze_n.dds",
+        "textures/Argonia/Gideon/oak.dds",
+        "textures/Argonia/Gideon/oak_n.dds",
+        "textures/Argonia/Gideon/patina.dds",
+        "textures/Argonia/Gideon/patina_n.dds"
+      ],
+      "supportSamples": 165,
+      "maxSupportDeltaMetres": 5.960464477539063e-08,
+      "atlas": "a2f81e3cf9af9de192c763d8691f498d29e349505d1847bc0fae7bc63ed91983",
+      "mesh": "727e94b45a674d584c94216317f16bb82e061b004da85626e13c897eb5d0943c"
+    },
+    "ARGGidDresReadingCounter_lod_0.nif": {
+      "sha256": "3659d81a06fac1d4ed3fca797d0b65b1ce52c9497feaed23d46e878feaa16c57",
+      "bytes": 48599,
+      "triangles": 708,
+      "shapes": 7,
+      "vertices": 1484,
+      "collisionTriangles": 0,
+      "materials": [
+        "patina",
+        "freestone",
+        "bronze",
+        "glaze",
+        "cedar",
+        "endgrain",
+        "oak"
+      ],
+      "actualTextures": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds",
+        "textures/Argonia/Gideon/cedar.dds",
+        "textures/Argonia/Gideon/cedar_n.dds",
+        "textures/Argonia/Gideon/endgrain.dds",
+        "textures/Argonia/Gideon/endgrain_n.dds",
+        "textures/Argonia/Gideon/freestone.dds",
+        "textures/Argonia/Gideon/freestone_n.dds",
+        "textures/Argonia/Gideon/glaze.dds",
+        "textures/Argonia/Gideon/glaze_n.dds",
+        "textures/Argonia/Gideon/oak.dds",
+        "textures/Argonia/Gideon/oak_n.dds",
+        "textures/Argonia/Gideon/patina.dds",
+        "textures/Argonia/Gideon/patina_n.dds"
+      ],
+      "supportSamples": 165,
+      "maxSupportDeltaMetres": 5.960464477539063e-08,
+      "atlas": "a2f81e3cf9af9de192c763d8691f498d29e349505d1847bc0fae7bc63ed91983",
+      "mesh": "6516e70cbebd12c792fbbd6db86720231bba3685f8006ad91245bfc81cebcf1d"
+    },
+    "ARGGidDresLedgerCounter.nif": {
+      "sha256": "07de62824fd05459fb7614cfc4f6795e7e3ed48f4b289a8096981ef191c25e05",
+      "bytes": 306392,
+      "triangles": 7783,
+      "shapes": 7,
+      "vertices": 9052,
+      "collisionTriangles": 264,
+      "materials": [
+        "patina",
+        "freestone",
+        "bronze",
+        "glaze",
+        "cedar",
+        "endgrain",
+        "oak"
+      ],
+      "actualTextures": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds",
+        "textures/Argonia/Gideon/cedar.dds",
+        "textures/Argonia/Gideon/cedar_n.dds",
+        "textures/Argonia/Gideon/endgrain.dds",
+        "textures/Argonia/Gideon/endgrain_n.dds",
+        "textures/Argonia/Gideon/freestone.dds",
+        "textures/Argonia/Gideon/freestone_n.dds",
+        "textures/Argonia/Gideon/glaze.dds",
+        "textures/Argonia/Gideon/glaze_n.dds",
+        "textures/Argonia/Gideon/oak.dds",
+        "textures/Argonia/Gideon/oak_n.dds",
+        "textures/Argonia/Gideon/patina.dds",
+        "textures/Argonia/Gideon/patina_n.dds"
+      ],
+      "supportSamples": 165,
+      "maxSupportDeltaMetres": 5.960464477539063e-08,
+      "atlas": "85754f1f5ec6a4884a625ed626dbf0a1e54220bd869c4d7e253eeeddd0e99285",
+      "mesh": "31aa7bad01178a5000622fb9d5f41f28bc511c5b0d9dc7d43e30e65dd6422661"
+    },
+    "ARGGidDresLedgerCounter_lod_0.nif": {
+      "sha256": "0ab0b763734745c28b90701dd74e59a816421af7183b7d0fbda636f3c5863244",
+      "bytes": 45275,
+      "triangles": 700,
+      "shapes": 7,
+      "vertices": 1367,
+      "collisionTriangles": 0,
+      "materials": [
+        "patina",
+        "freestone",
+        "bronze",
+        "glaze",
+        "cedar",
+        "endgrain",
+        "oak"
+      ],
+      "actualTextures": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds",
+        "textures/Argonia/Gideon/cedar.dds",
+        "textures/Argonia/Gideon/cedar_n.dds",
+        "textures/Argonia/Gideon/endgrain.dds",
+        "textures/Argonia/Gideon/endgrain_n.dds",
+        "textures/Argonia/Gideon/freestone.dds",
+        "textures/Argonia/Gideon/freestone_n.dds",
+        "textures/Argonia/Gideon/glaze.dds",
+        "textures/Argonia/Gideon/glaze_n.dds",
+        "textures/Argonia/Gideon/oak.dds",
+        "textures/Argonia/Gideon/oak_n.dds",
+        "textures/Argonia/Gideon/patina.dds",
+        "textures/Argonia/Gideon/patina_n.dds"
+      ],
+      "supportSamples": 165,
+      "maxSupportDeltaMetres": 5.960464477539063e-08,
+      "atlas": "85754f1f5ec6a4884a625ed626dbf0a1e54220bd869c4d7e253eeeddd0e99285",
+      "mesh": "559569d54ac098fb11e6b04f4c8828b995b833abdc2c7d3e0ac7639bf56a34cc"
+    }
+  }
+}
