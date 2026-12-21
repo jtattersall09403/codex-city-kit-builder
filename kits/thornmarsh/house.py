@@ -174,7 +174,7 @@ def _roof(f, depth, reed, end):
         for side in (-1,1):
             h = z(x, run-.591)-.088
             f.box(wood,(x+X)*.5,side*(run-.791),h/2-.029,X-x,.41,h+.058,.014)
-            if not f.lod:
+            if not f.lod or (reed and f.profile=="game"):
                 n=max(1,round((X-x)/.52))
                 for j in range(n):
                     u=x+(j+.5)*(X-x)/n

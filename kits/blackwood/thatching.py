@@ -66,7 +66,10 @@ def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False,retu
             heel = f.sheet if returned else f.face
             heel('rush',[K,L,d,e],shift)
     for side,(p,l,b,u,t) in enumerate((profiles[0],profiles[-1])):
-        f.face(mat,[p,l,b][::1 if side else -1],shift)
+        # A gap between two overlapping bunches can expose either side
+        # of the triangular cheek, even high on the slope.
+        cheek = f.sheet if returned else f.face
+        cheek(mat,[p,l,b][::1 if side else -1],shift)
     # Tear narrow splints from actual cut points. Vary the drop, width,
     # rake and fibre tint without making rectangular patches.
     for j,(A,_,P,m,t) in enumerate(profiles):
@@ -334,6 +337,7 @@ def hem(f):
 def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
     """Dress a bay of pitched or lean-to roofing, supported on existing poles."""
     skin = f.sheet if returned else f.face
+    compact = returned and f.profile=="game"
     count=round(width/.255)
     pitch=width/count
     step=(foot-head)/rows
@@ -352,6 +356,10 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
                 reach=(.143 if edge else .085)+rng.uniform(-.036,.042)
                 crest=(.173 if edge else .143)+rng.uniform(-.024,.021)
                 cut=rng.uniform(-.183,-.039) if edge else -.04
+                if compact and edge:
+                    # End the continuous mat higher. Loose ends below it
+                    # must expose the gaps in the silhouette.
+                    cut*=.62
                 toe=pt(u,v+reach+(rng.uniform(-.105,.019) if edge else -.018),cut)
                 nose=pt(u,v+reach,crest)
                 headlap=pt(u,v-step-lap,.021)
@@ -364,6 +372,17 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
                 for i in (1,0):
                     skin('rush',[left[i],right[i],right[i+1],left[i+1]],phase,
                            [L[i],R[i],R[i+1],L[i+1]])
+            if compact and edge:
+                # Root every tooth on the toe segment. Keep the original
+                # draws for all higher courses, including the ridge.
+                fringe=Random(str(phase))
+                for i,((left,_),(right,_)) in enumerate(zip(stations,stations[1:])):
+                    a,b=np.array(left[0]),np.array(right[0])
+                    splits=(0.,fringe.uniform(.19,.46),fringe.uniform(.56,.88),1.)
+                    for lo,hi in zip(splits,splits[1:]):
+                        u=width*((i+fringe.uniform(lo,hi))/n-.5)
+                        tip=pt(u,v+fringe.uniform(.154,.236),fringe.uniform(-.214,-.131))
+                        skin('rush',[a+(b-a)*lo,tip,a+(b-a)*hi],phase)
             continue
         if f.lod:
             outline=[pt(-width/2,v+.097,.123),pt(width/2,v+.097,.123),
@@ -376,6 +395,16 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
             reach=rng.uniform(.022,.107)+.039*cos(3.19*x+j)
             _bundle(f,pt,x,pitch,v,head if j==rows-1 else v-step-.086,reach,
                     .173 if edge else .148,1,rng,edge=edge,returned=returned)
+    # Combine each pair of cross bindings into a low folded ridge.
+    # Both skirts run back into the mat to seat it on the flared verge.
+    if compact and f.lod:
+        for t in (.244,.731):
+            v=foot-(foot-head)*t
+            for i in range(3):
+                a,b=(width*(k/3-.5) for k in (i,i+1))
+                for s in (-1,1):
+                    skin('drift',[pt(a,v,.207),pt(b,v,.207),
+                                  pt(b,v+s*.061,.002),pt(a,v+s*.061,.002)])
     if f.lod:return
     # Cut reed ends wrap over the rain stop at the foot of each bay.
     for i in range(ceil(width/.031)):
@@ -389,8 +418,13 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
         tip=pt(x+rng.uniform(-w,w),v+.049,h)
         m='straw' if rng.random()<.134 else 'rush'
         phase=(rng.random(),rng.random())
+        # Retain all three folds and the closed point. A single root
+        # under the bunch replaces the two broad shoulder quads.
         for j in range(2):
-            skin(m,[base[j],fold[j],fold[j+1],base[j+1]],phase)
+            if compact:
+                skin(m,[base[1],fold[j],fold[j+1]],phase)
+            else:
+                skin(m,[base[j],fold[j],fold[j+1],base[j+1]],phase)
             skin(m,[fold[j],tip,fold[j+1]],phase)
         skin('rush',[fold[2],tip,fold[0]],phase)
     # External battens compress the reed mat. At every crossing a figure-eight
@@ -400,14 +434,14 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
     for x in anchors:
         path=[pt(x+.009*sin(i*1.4),head+(foot-head)*i/(2*rows),.118)
               for i in range(2*rows+1)]
-        _reed(f,'drift',path,.041,6)
+        _reed(f,'drift',path,.041,5 if compact else 6)
     n=round(width/.119)
     for t in (.244,.731):
         v=foot-(foot-head)*t
         for side in (-1,1):
             path=[pt((i/n-.5)*(width+.012),v+side*.028+.014*cos(i*1.9)*side,
                      .179+.016*sin(i*1.9)*side) for i in range(n+1)]
-            _reed(f,'cord' if side<0 else 'drift',path,.029,5)
+            _reed(f,'cord' if side<0 else 'drift',path,.029,4 if compact else 5)
         for x in anchors:
             for sign in (-1,1):
                 path=[pt(x+.098*k,v+.095*k*sign,.231-.113*k*k) for k in (-1,-.6,0,.6,1)]
