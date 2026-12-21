@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 16:41 UTC** · Regional architectural identity requirement, compact shelf exact independent rooms and visual review with contact defect, physical dry-bank quay native seams verified. Dedicated new room construction, decorative embed, full quay and current terrain remain.
+**2026-12-21 17:21 UTC** · The first Dres vault at Canal25 clears four reserved spaces. The end supports cross the shell by 197 mm and ceiling collision misses by up to 530 mm. Fit both and retest. Riana needs a narrower survey.
 
-![Latest workshop render](../research/Physical/quay/join-near.jpg)
+![Latest workshop render](../research/Physical/dres-section/review-20261221/Control-0-grey.jpg)
 
 **Next checks**
 
-- L1-01 · Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
+- L1-01 · Repair the Canal25 end capitals and fit rib and vault collision. Recast 36,531 ceiling probes, recheck opening, supports and occupancy in both streams and decode game meshes. Review all twelve cells with matching grey, textured and mid cameras, Gideon and Riana controls. Riana needs a new narrower Hearing-facing survey. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[CULTURAL-IDENTITY.md](../CULTURAL-IDENTITY.md) · [Compact](../research/Physical/L1-01/Indoor/DresLedgerShelf/compact/README.md) · [Quay](../research/Physical/quay/README.md) · [join-near.jpg](../research/Physical/quay/join-near.jpg)
+[Review 20261221](../research/Physical/dres-section/review-20261221/README.md) · [ceiling-first.json](../research/Physical/dres-section/review-20261221/ceiling-first.json) · [plan-audit.txt](../research/Physical/dres-section/review-20261221/plan-audit.txt) · [attachments.json](../research/Physical/dres-section/review-20261221/attachments.json) · [Control-0-grey.jpg](../research/Physical/dres-section/review-20261221/Control-0-grey.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../CULTURAL-IDENTITY.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/dres-section/review-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 17:21 UTC** · 0/22 at target
+
+The first Dres vault at Canal25 clears four reserved spaces. The end supports cross the shell by 197 mm and ceiling collision misses by up to 530 mm. Fit both and retest. Riana needs a narrower survey.
+
+[Review 20261221](../research/Physical/dres-section/review-20261221/README.md) · [ceiling-first.json](../research/Physical/dres-section/review-20261221/ceiling-first.json) · [plan-audit.txt](../research/Physical/dres-section/review-20261221/plan-audit.txt) · [attachments.json](../research/Physical/dres-section/review-20261221/attachments.json) · [Control-0-grey.jpg](../research/Physical/dres-section/review-20261221/Control-0-grey.jpg)
 
 **2026-12-21 16:41 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Moved StoneMarket beside the eastern stilt deck, authored court and protected ex
 Corrected the district and blueprint to the exact owner-selected 440bac5 overview, expanded the palace and waterfront, retained separate hill fort and all named uses; exact widened sample and revised protected contacts pass. Grid-six scoped pack passes readback with unchanged lights and geometry. Skyline, actual terrain joins, nine displaced uses and other cultural/indoor families remain open.
 
 [Blocks](../blocks/README.md) · [district.json](../blocks/district.json) · [development-study.txt](../blocks/development-study.txt) · [development-input.png](../blocks/development-input.png) · [district.png](../blocks/district.png) · [massing.png](../blocks/massing.png) · [review.md](../research/Physical/merchant/wide/review.md) · [revised-plan.json](../research/Physical/merchant/wide/revised-plan.json) · [packed-grid6.json](../research/Physical/merchant/wide/packed-grid6.json) · [attachments.json](../research/Physical/merchant/wide/attachments.json) · [street.jpg](../research/Physical/merchant/wide/street.jpg)
-
-**2026-12-21 13:58 UTC** · 0/22 at target
-
-Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
-
-[REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
