@@ -7,7 +7,7 @@ KIT="$HOME/codex-city-kit-builder"
 python "$KIT/tools/finish_items.py" thorn --bindings "$HOME/.argonia/thorn-bindings.json"
 ~~~
 
-**Current scope is two containers in HomeThorn_Ulvarys.** [Authored request](items.json) · [Trial](fit_trial/) · [Usable objects](USABLE.md) · [Ownership](authority/). The command stages proposed edits. Read the scope in the receipt before reporting coverage. Neither the old shells nor a proxy fit authorises installation in the revised city.
+**Current scope is two containers in HomeThorn_Ulvarys.** [Authored request](items.json) · [Trial](fit_trial/) · [Working container audit](CONTAINERS.md) · [Usable objects](USABLE.md) · [Ownership](authority/). The command stages proposed edits. Read the scope in the receipt before reporting coverage. Neither the old shells nor a proxy fit authorises installation in the revised city.
 
 ## Prepare once on the asset machine
 
