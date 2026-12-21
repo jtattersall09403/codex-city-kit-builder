@@ -1,0 +1,843 @@
+{
+ "scope": "Proxy containers only. No assets, contents, lid animation, locks or game writes.",
+ "shell": "HomeThorn_Ulvarys",
+ "placements": [
+  {
+   "role": "letter chest",
+   "id": "LAYD6BD55A73FPLACE",
+   "kind": "container",
+   "size_m": [
+    1.2,
+    0.64,
+    0.76
+   ],
+   "seated_m_rad": [
+    -6.4,
+    -3.8,
+    0.0157,
+    3.1416
+   ],
+   "roundtrip_max_mm": 0.0143
+  },
+  {
+   "role": "factor strongbox",
+   "id": "LAY24F1288C8CPLACE",
+   "kind": "container",
+   "size_m": [
+    0.66,
+    0.46,
+    0.44
+   ],
+   "seated_m_rad": [
+    -4.54,
+    -3.8,
+    0.0171,
+    3.1416
+   ],
+   "roundtrip_max_mm": 0.0429
+  }
+ ],
+ "verdict": "clear",
+ "walking": {
+  "status": "every station reached",
+  "issues": [],
+  "stations": 16,
+  "detail": {
+   "triangles": 162729,
+   "spans": 101094,
+   "public": {
+    "islands": 9,
+    "arrivalSpans": 61368
+   },
+   "ok": true,
+   "corridors": {
+    "rise0": {
+     "continuous": true,
+     "spans": 3188,
+     "worst": [
+      2.364,
+      3.553,
+      3.318
+     ],
+     "offset": 0.1086
+    },
+    "quiet": {
+     "continuous": true,
+     "spans": 3840,
+     "worst": [
+      -3.92,
+      -2.89,
+      0.017
+     ],
+     "offset": 0.0422
+    },
+    "escape": {
+     "continuous": true,
+     "spans": 3840,
+     "worst": [
+      -3.92,
+      -2.89,
+      0.017
+     ],
+     "offset": 0.0422
+    },
+    "exposed": {
+     "continuous": true,
+     "spans": 6353,
+     "worst": [
+      2.144,
+      -0.21,
+      0.017
+     ],
+     "offset": 0.0418
+    },
+    "westPatrol": {
+     "continuous": true,
+     "spans": 1912,
+     "worst": [
+      -2.375,
+      0.62,
+      0.017
+     ],
+     "offset": 0.0266
+    },
+    "eastPatrol": {
+     "continuous": true,
+     "spans": 2258,
+     "worst": [
+      1.18,
+      0.62,
+      0.017
+     ],
+     "offset": 0.0338
+    }
+   },
+   "direct": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "foot0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -3.0845,
+      3.5525,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0151
+    },
+    "landing0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      3.0845,
+      3.5525,
+      3.4
+     ],
+     "missing": 0,
+     "floorError": -0.0014
+    },
+    "centre": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      0.0,
+      0.0,
+      0.018
+     ],
+     "missing": 0,
+     "floorError": -0.018
+    },
+    "factor access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -6.4,
+      -2.59,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.017
+    },
+    "seller access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      6.4,
+      -3.89,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.017
+    },
+    "buyer access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      6.4,
+      -2.07,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.017
+    },
+    "loft": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      0.0,
+      -3.39,
+      3.4
+     ],
+     "missing": 0,
+     "floorError": 0.0024
+    },
+    "archive access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -6.4,
+      -2.88,
+      3.409
+     ],
+     "missing": 0,
+     "floorError": -0.0113
+    },
+    "strongbox access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -4.54,
+      -2.71,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0077
+    },
+    "watch west access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -1.85,
+      0.62,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0066
+    },
+    "watch east access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      2.05,
+      0.62,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0052
+    },
+    "wait until close": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -2.27,
+      -3.22,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0028
+    },
+    "factor room": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -5.42,
+      -2.58,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0018
+    },
+    "letters user 1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -6.4,
+      -2.9629,
+      0.0145
+     ],
+     "missing": 0,
+     "floorError": -0.0145
+    },
+    "gold user 1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      -4.54,
+      -3.0529,
+      0.0131
+     ],
+     "missing": 0,
+     "floorError": -0.0022
+    },
+    "route/foot0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 122,
+     "worst": [
+      -3.0857,
+      3.2,
+      0.0351
+     ],
+     "missing": 0,
+     "floorError": -0.0351
+    },
+    "route/landing0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 188,
+     "worst": [
+      2.3429,
+      3.5429,
+      3.4429
+     ],
+     "missing": 0,
+     "floorError": -0.221
+    },
+    "route/centre": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 69,
+     "worst": [
+      2.2857,
+      -3.2,
+      0.0429
+     ],
+     "missing": 0,
+     "floorError": -0.0429
+    },
+    "route/factor access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 60,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/seller access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 58,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/buyer access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 70,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/loft": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 261,
+     "worst": [
+      2.3429,
+      3.2571,
+      3.4429
+     ],
+     "missing": 0,
+     "floorError": -0.2214
+    },
+    "route/archive access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 308,
+     "worst": [
+      2.3429,
+      3.2571,
+      3.4429
+     ],
+     "missing": 0,
+     "floorError": -0.2214
+    },
+    "route/strongbox access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 47,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/watch west access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 91,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/watch east access": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 58,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/wait until close": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 26,
+     "worst": [
+      -2.2857,
+      -3.2,
+      0.0429
+     ],
+     "missing": 0,
+     "floorError": -0.0429
+    },
+    "route/factor room": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 53,
+     "worst": [
+      -5.4286,
+      -2.8,
+      0.0429
+     ],
+     "missing": 0,
+     "floorError": -0.0429
+    },
+    "route/letters user 1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 63,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "route/gold user 1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 44,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "line/rise0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 59,
+     "worst": [
+      2.3635,
+      3.5525,
+      3.318
+     ],
+     "missing": 0,
+     "floorError": 0.1102
+    },
+    "line/quiet": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 55,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "line/escape": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 55,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "line/exposed": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 81,
+     "worst": [
+      0.0,
+      -3.628,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "line/westPatrol": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -1.7312,
+      0.62,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0069
+    },
+    "line/eastPatrol": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 12,
+     "worst": [
+      2.38,
+      0.62,
+      0.017
+     ],
+     "missing": 0,
+     "floorError": -0.0062
+    }
+   }
+  },
+  "routes": {
+   "arrival": {
+    "error": 0.0331,
+    "connected": true,
+    "at": [
+     0.0,
+     -3.6,
+     0.0143
+    ]
+   },
+   "foot0": {
+    "error": 0.0439,
+    "connected": true,
+    "at": [
+     -3.0857,
+     3.5429,
+     0.0429
+    ]
+   },
+   "landing0": {
+    "error": 0.0173,
+    "connected": true,
+    "at": [
+     3.0857,
+     3.5429,
+     3.4143
+    ]
+   },
+   "centre": {
+    "error": 0.0249,
+    "connected": true,
+    "at": [
+     0.0,
+     0.0,
+     0.0429
+    ]
+   },
+   "factor access": {
+    "error": 0.0188,
+    "connected": true,
+    "at": [
+     -6.4,
+     -2.5714,
+     0.0143
+    ]
+   },
+   "seller access": {
+    "error": 0.0051,
+    "connected": true,
+    "at": [
+     6.4,
+     -3.8857,
+     0.0143
+    ]
+   },
+   "buyer access": {
+    "error": 0.0131,
+    "connected": true,
+    "at": [
+     6.4,
+     -2.0571,
+     0.0143
+    ]
+   },
+   "loft": {
+    "error": 0.0234,
+    "connected": true,
+    "at": [
+     0.0,
+     -3.3714,
+     3.4143
+    ]
+   },
+   "archive access": {
+    "error": 0.0235,
+    "connected": true,
+    "at": [
+     -6.4,
+     -2.8571,
+     3.4143
+    ]
+   },
+   "strongbox access": {
+    "error": 0.0355,
+    "connected": true,
+    "at": [
+     -4.5143,
+     -2.6857,
+     0.0143
+    ]
+   },
+   "watch west access": {
+    "error": 0.0232,
+    "connected": true,
+    "at": [
+     -1.8286,
+     0.6286,
+     0.0143
+    ]
+   },
+   "watch east access": {
+    "error": 0.0115,
+    "connected": true,
+    "at": [
+     2.0571,
+     0.6286,
+     0.0143
+    ]
+   },
+   "wait until close": {
+    "error": 0.0363,
+    "connected": true,
+    "at": [
+     -2.2857,
+     -3.2,
+     0.0429
+    ]
+   },
+   "factor room": {
+    "error": 0.0286,
+    "connected": true,
+    "at": [
+     -5.4286,
+     -2.5714,
+     0.0429
+    ]
+   },
+   "letters user 1": {
+    "error": 0.0086,
+    "connected": true,
+    "at": [
+     -6.4,
+     -2.9714,
+     0.0143
+    ]
+   },
+   "gold user 1": {
+    "error": 0.0354,
+    "connected": true,
+    "at": [
+     -4.5143,
+     -3.0286,
+     0.0143
+    ]
+   }
+  },
+  "marks": {
+   "arrival": [
+    0.0,
+    -3.63,
+    0.03
+   ],
+   "foot0": [
+    -3.08,
+    3.55,
+    0.0
+   ],
+   "landing0": [
+    3.08,
+    3.55,
+    3.4
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    0.02
+   ],
+   "factor access": [
+    -6.4,
+    -2.59,
+    0.02
+   ],
+   "seller access": [
+    6.4,
+    -3.89,
+    0.02
+   ],
+   "buyer access": [
+    6.4,
+    -2.07,
+    0.02
+   ],
+   "loft": [
+    0.0,
+    -3.39,
+    3.4
+   ],
+   "archive access": [
+    -6.4,
+    -2.88,
+    3.41
+   ],
+   "strongbox access": [
+    -4.54,
+    -2.71,
+    0.02
+   ],
+   "watch west access": [
+    -1.85,
+    0.62,
+    0.02
+   ],
+   "watch east access": [
+    2.05,
+    0.62,
+    0.02
+   ],
+   "wait until close": [
+    -2.27,
+    -3.22,
+    0.02
+   ],
+   "factor room": [
+    -5.42,
+    -2.58,
+    0.02
+   ],
+   "letters user 1": [
+    -6.4,
+    -2.96,
+    0.01
+   ],
+   "gold user 1": [
+    -4.54,
+    -3.05,
+    0.01
+   ]
+  }
+ },
+ "overlaps": [],
+ "users_blocked": [],
+ "sha256": {
+  "items.json": "cae585ad165e303e2cebcde1a0e05bcde75263f46464de6a8ccb677704c65ba5",
+  "finish_items.py": "873e8c2ff1aa3083e63f52c259890c033ea80ee624b1c94a374163b6fc976fbe",
+  "layout.py": "8f46da02e3bd07179e4565264f121b93f572932544a514c422217c051bc4ae21",
+  "layout_kit.py": "c052f7058fcfe608429aa89f30dd10ecea043e9a523e4fee0740bc3c8c6b07c9",
+  "clearance.py": "29ecc225f11c1815efe2e5c71c69a5c8fb8d19420b0ea599bf1b610b4fc55a91",
+  "roomcheck.py": "3f3dcf8be265faf29ca78ac4c416bb3eca9d5893b1a8f4b60e2cb48839ef544f",
+  "headroom.py": "5a4bd3d89efd305b86d7b292ceed90464fa99a5764fe44ebb053e331db8ce808",
+  "room.json": "0da9920819a0bdd72f34164188a2e52d5f82176747067e6f03e0d9cec06697ca",
+  "city.json": "07695e4c2f9acfb57dcea1b0a740d2c471cc5e88708ae7e34d5e9865e806e0d6",
+  "city0.bin": "76eeb64ffa82c8d53c70f7f2f48fa82e42015c69321c601b45a71b64d1c929ff",
+  "city1.bin": "e27e639a1649c5670a086e802162be8fe3e27927b1c3d0308084167781839c9f"
+ }
+}

@@ -10,6 +10,8 @@ The owner approved the seven views with changes to mood, elevation, fort separat
 
 Current design work covers a 2D plot partition, a regional terrain patch and a field network. No revised city meshes or game deployment yet. Start with L1-01, including Tsonac stone, Dres civic work, Velothi towers, reed waterfront, darker materials, field engineering and garrison. On every substantive loop generate a fresh matched study, inspect all twelve cells against grey and textured cameras, correct the owning generator, measure, test and rerender. Show images in chat. Update [the history](progress/guide.md) each run. Preserve the 90% gate for each subject in order and check both sites. No old score transfers automatically.
 
+[Comparison of the three new studies](concepts/review.md) · [Finishing command for game integration](ITEMS.md) · [Counting-house placement trial](fit_trial/). The counting-house draft uses a 16 m frontage. The two containers were checked in the **previous** shell with stand-ins, with all 16 stations reached. Next match actual frontages and shells and obtain game-side model bindings. Continue following the approved new direction in the first section.
+
 ## Previous build and evidence
 
 ![Actual combined atlas from the inlet](research/Physical/L3-03/court/Inlet-1.jpg)
@@ -82,7 +84,7 @@ All 49 building cells and the Saltrice Queen cabin share the exterior door in bo
 
 The Saltrice Queen and packet now use individual tread, collar, handhold and hatch frame collision. All twelve gaps are open at a 5 mm inset. The packet side grid retains a 1,035 mm peak at a tread edge. Both occupied holds pass at 23 stations. Each shell gains 216 collision triangles. All visible geometry is unchanged. The earlier single-pixel lamp discrepancy varies with sample position. Mesa raster coverage agrees between packed and decoded stock in both cuts.
 
-## Next working pass
+## Previous build commands and historical handoff
 
 1. Continue [L1-04](research/Physical/L1-04/ladders/README.md). Check the quartermaster counter, packet upper rail, cabin side grille and arch. Retest ladder edges, hatch and door activation, lamp motion, guard cost and live switches including the Forge underside and Nine corner. The clean diagnostic meshes use legacy names and must stay in isolation. Keep the award open through L1-05 and L1-06.
 2. At L1-05 verify tide, hull, mooring, root and field contact. Use the trial terrain for diagnosis. Seek the pinned height window before accepting grade-dependent results.

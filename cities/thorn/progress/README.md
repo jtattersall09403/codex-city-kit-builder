@@ -1,12 +1,12 @@
 # Thorn & Fort Thornmoth
 
-<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/inlet.png"><img src="../concepts/inlet.png" width="128" alt="Inlet concept"/></a>
+<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/rain-inlet.png"><img src="../concepts/rain-inlet.png" width="128" alt="Inlet concept"/></a>
 
 Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)
 
-**2026-12-21 11:14 UTC** · The new direction is approved. The first terrain, block and field layouts are ready for comparison with the artwork. All three earlier milestones await review.
+**2026-12-21 11:30 UTC** · Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
 
-[sections.png](../terrain/revision/sections.png) · [plan.png](../blocks/plan.png) · [network.png](../fields/network.png)
+[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [README.md](../authority/README.md)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -18,7 +18,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| L1-01 · Cultural references and scale | Pending | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../concepts/review.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -54,6 +54,12 @@ The previous design earned three milestones. These stay separate until reassesse
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 11:30 UTC** · 0/22 at target
+
+Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
+
+[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [README.md](../authority/README.md)
 
 **2026-12-21 11:14 UTC** · 0/22 at target
 

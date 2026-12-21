@@ -5,7 +5,7 @@
 <text x="26" y="40" font-size="22" fill="#f2c08a" text-anchor="start">THORN   /   FORT THORNMOTH</text>
 <text x="594" y="40" font-size="21" fill="#8ad9c1" text-anchor="end">0 of 22 at 90%</text>
 <text x="26" y="92" font-size="21" fill="#f6edd9" text-anchor="start">1   Physical stock</text>
-<rect x="227.0" y="74" width="40.0" height="20" fill="#395058" rx="3"/>
+<rect x="227.0" y="74" width="40.0" height="20" fill="#8aafd0" rx="3"/>
 <rect x="273.5" y="74" width="40.0" height="20" fill="#395058" rx="3"/>
 <rect x="320.0" y="74" width="40.0" height="20" fill="#395058" rx="3"/>
 <rect x="366.5" y="74" width="40.0" height="20" fill="#395058" rx="3"/>
@@ -36,7 +36,9 @@
 <text x="594" y="247" font-size="18" fill="#bcd2d4" text-anchor="end">Share at target</text>
 <path d="M32 267 H588" stroke="#47616a"/>
 <path d="M32 343 H588" stroke="#47616a"/>
+<polyline points="32.0,343.0 588.0,343.0" stroke="#8ad9c1" stroke-width="3" fill="none"/>
 <circle cx="32.0" cy="343.0" r="5" fill="#8ad9c1"/>
+<circle cx="588.0" cy="343.0" r="5" fill="#8ad9c1"/>
 <text x="26" y="376" font-size="17" fill="#f6edd9" text-anchor="start">21 Dec 11:14</text>
-<text x="594" y="376" font-size="17" fill="#f6edd9" text-anchor="end">First update · UTC</text>
+<text x="594" y="376" font-size="17" fill="#f6edd9" text-anchor="end">21 Dec 11:30 UTC</text>
 </g></svg>

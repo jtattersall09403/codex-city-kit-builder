@@ -116,7 +116,7 @@ def page(doc, history, baseline):
             return 'Pending'
         return ('Recheck' if m.get('recheck') else '🟢' if passed(m) else '🟠') + f" {m['score']}%"
     lines = ['# Thorn & Fort Thornmoth', '',
-        '<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/inlet.png"><img src="../concepts/inlet.png" width="128" alt="Inlet concept"/></a>', '',
+        '<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/rain-inlet.png"><img src="../concepts/rain-inlet.png" width="128" alt="Inlet concept"/></a>', '',
         'Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)', '',
         f"**{latest['at'][:16].replace('T',' ')} UTC** · {latest['note']}", '', links(latest), '',
         f'![{count(marks)} of {len(marks)} subjects at 90%](track.svg)', '',

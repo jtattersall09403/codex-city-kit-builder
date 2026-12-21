@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "place": "thorn",
+  "scope": "Ulvarys counting-house pilot, two separate containers. Refit on revised room delivery.",
+  "assets": {
+    "correspondence": {"use":"open","type":"CONT","words":["chest"]},
+    "cash": {"use":"open","type":"CONT","words":["strongbox"]}
+  },
+  "spaces": {
+    "HomeThorn_Ulvarys": {
+      "things": [
+        {"id":"letters","asset":"correspondence","fills":"letter chest","users":["front"],"front":"-y",
+         "owner":"House Ulvarys","why":"Read the factor's correspondence at night.",
+         "after":"Bind the safe house disclosure for gold, the great roll's location at Julo and the Vicecanon's refusal. Mark the room. Non-respawning."},
+        {"id":"gold","asset":"cash","fills":"factor strongbox","users":["front"],"front":"-y",
+         "owner":"House Ulvarys","why":"The factor keeps cash in a separate strongbox.",
+         "after":"Place 400 gold once. Preserve theft and quest rules. Non-respawning."}
+      ]
+    }
+  }
+}

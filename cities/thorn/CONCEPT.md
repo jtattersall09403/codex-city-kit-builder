@@ -4,6 +4,16 @@
 
 The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) take precedence over depicted distances and locations. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
 
+## Approved direction in the wet season
+
+![Thorn and the separate western fort](concepts/rain-inlet.png)
+
+[Overall prompt](concepts/rain-inlet.txt) · Inputs were the dry southern aerial, the wet market and the new counting-house. [Review all three new studies](concepts/review.md) for corrections to the depicted geography, road, signs and access.
+
+![The Ulvarys counting-house on the quay](concepts/ulvarys.png)
+
+[Counting-house prompt](concepts/ulvarys.txt) · Inputs were the wet market and the merchant row. The household and the separate quest containers are recorded in [the integration pilot](ITEMS.md).
+
 ## Overall composition
 
 ![From the south over saltrice fields, with the fort on the left and the island quay on the right](concepts/inlet.png)
