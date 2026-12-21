@@ -1,0 +1,26 @@
+--- a/kits/blackwood/paving.py
++++ b/kits/blackwood/paving.py
+@@ -36,11 +36,9 @@
+     else:B(material,x,y,z-.079,b-a-.007,.394,.158,.012)
+  for s in [-1,1]:
+   if laid:
+-   # Back the open mortar joints beneath the coping. A wider low
+-   # tongue also closes the outer lip at the start of each section.
+-   B('oldstone',s*2.99,-.021,.122,.37,4.,.108)
+-   B('oldstone',s*2.99,-2.,-.078,.418,.062,.13)
+-   f.hit(s*2.99,0,.024,.39,4.,.378)
++   # A single stone tongue crosses the entry joint, below the
++   # arrises of both coping blocks and clear of the drainage channel.
++   B('oldstone',s*2.99,-2.,.093,.387,.062,.166)
+   # Rain escapes under the coping, between the returns of the fascia.
+   # Leave the same open throat under the distant grating.
+   for a,b in [(-2.,-1.023),(-.577,2.)]:
+@@ -50,7 +48,7 @@
+   B('basalt',s*3.055,-.8,-.185,.692,.495,.064,.008)
+   for j in range(5):
+    y=(j-2)*.8
+-   B('patina',s*2.99,y,.057 if j==1 else .024,.39,.796,.312 if j==1 else .378,.021,not laid)
++   B('patina',s*2.99,y,.057 if j==1 else .024,.39,.796,.312 if j==1 else .378,.021,True)
+    if j==1:
+     # Continuous iron seat down both sides. Each bar bears on both.
+     for x in (2.454,2.761):B('iron',s*x,y,-.045,.056,.802,.077,.006)
