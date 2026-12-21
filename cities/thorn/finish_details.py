@@ -39,8 +39,14 @@ def run(scratch, out):
                 receipt[tag]=info
                 np.savez(out/(tag+'.npz'),**attrs,**{'mat_'+k:v for k,v in groups.items()})
                 print(tag,key,info['materials'],flush=True)
+    # Follow the actual named roof stocks. Older atlases used clay and umber
+    # at distance. The paired tower now keeps its fired and smoked substrates.
+    roof=receipt['details-3-1']['materials']
+    tiles=('clay','umber') if 'clay' in roof else ('fired','smoked')
+    if any(roof.get(k,0)<1000 for k in tiles):
+        raise ValueError(('Belvedere coverage',roof))
     counts={k:sum(v['materials'].get(k,0) for v in receipt.values())
-            for k in ('glaze','lozenge','clay','umber','straw')}
+            for k in ('glaze','lozenge',*tiles,'straw')}
     if min(counts.values())<1000:
         raise ValueError(counts)
     (out/'views.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')

@@ -16,9 +16,28 @@ def joint(f, length):
     f.box('ivory', 0, -.79, 8.03, length, .69, .14, .01)
 
 
+def belvedere(f):
+    """Use the near clay substrates on the distant tower's bed and hip caps."""
+    from base_stock import lib
+    if not f.lod or f.profile!='game':
+        return lib['Belvedere'](f)
+    previous=getattr(f,'distant_ceramic',None)
+    f.distant_ceramic='fired'
+    try:
+        lib['Belvedere'](f)
+    finally:
+        if previous is None:
+            del f.distant_ceramic
+        else:
+            f.distant_ceramic=previous
+    # The tower has one umber surface, the dark sheathing under the caps.
+    f.faces['smoked'].extend(f.faces.pop('umber'))
+
+
 def curtain(lib, put, points, gates):
     from base_stock import lib as blackwood
-    for name in ('Throat', 'Curtain', 'Bastion', 'Belvedere'):
+    lib['Belvedere']=belvedere
+    for name in ('Throat', 'Curtain', 'Bastion'):
         lib[name] = blackwood[name]
     def wide(f):
         from base_stock import fit_defences
@@ -100,7 +119,8 @@ def _sale_cover(f):
     from fibre_stock import skin, master
     from math import sin, cos, tau
     rows = []
-    steps, spans = (8,12) if master(f) else (4,6)
+    # Retain the crest and trough of every dye band at distance.
+    steps, spans = (8,12) if master(f) else ((2,3) if f.lod else (4,6))
     for i in range(9*steps+1):
         u = i/steps
         x = (u-4.5)*.31

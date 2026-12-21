@@ -56,6 +56,7 @@ class MarkTest(unittest.TestCase):
             sale(f)
             self.assertIn(['attendant',0.,1.12,0.,0.],f.sockets)
             data = f.pack(json.loads((ROOT/'kits/materials/scales.json').read_bytes()))
+            self.assertLessEqual(sum(map(len,data.values()))//3,(3597,1136)[level])
             stats = measure({m:b[:,:3].reshape(-1,3,3) for m,b in data.items()})
             print(level,stats)
             self.assertEqual(stats[0],0)
