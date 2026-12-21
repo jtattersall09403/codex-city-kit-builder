@@ -2,6 +2,10 @@
 
 [Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)
 
+**Current approved design: 0/22 subjects at 90% or above.**
+**Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
+The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
+
 **2026-12-21 13:16 UTC** · The three eastern shops fit inside the south edge with stepped backs in plan. Verified all 12 fittings on the original street. Five mid-distance paving shapes exceeded four lights. Splitting them cleared the box and vertex tests. Street connections, skyline and runtime checks remain open.
 
 ![Latest workshop render](../research/Physical/merchant/lamps/east.jpg)
@@ -16,7 +20,7 @@
 
 Each segment is one subject. Green means at least 90% at review, amber means below target or due for recheck. Blue has a linked study and grey awaits work. Scores describe reviewed quality. Pending work has no numerical grade.
 
-The previous design earned three milestones. These stay separate until reassessed. The trend covers up to 24 updates. Refresh this page after each published run.
+The trend covers up to 24 updates of the current design. Refresh this page after each published run.
 
 ## 1 · Physical materials and pieces
 

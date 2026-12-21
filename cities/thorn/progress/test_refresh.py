@@ -67,6 +67,8 @@ class Progress(unittest.TestCase):
         history = [dict(marks=self.marks,at='2026-12-21T11:00:00+00:00',
                         evidence=['work.json'],subjects=['L1-01'],note='trial')]
         page = r.page(self.doc,history,self.base)
+        self.assertIn(f'Current approved design: 0/{len(self.marks)} subjects',page)
+        self.assertIn(f'Earlier design: {r.count(self.base)}/{len(self.marks)} subjects',page)
         for key in self.marks:
             self.assertIn(key,page)
         for n in (1,2,100):

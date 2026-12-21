@@ -78,7 +78,7 @@ def chart(doc, history):
     def label(x,y,t,size=19,colour='#f6edd9',anchor='start'):
         lines.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{colour}" text-anchor="{anchor}">{t}</text>')
     label(26,40,'THORN   /   FORT THORNMOTH',22,'#f2c08a')
-    label(594,40,f'{count(marks)} of {len(marks)} at 90%',21,'#8ad9c1','end')
+    label(594,40,f'{count(marks)} of {len(marks)} current at 90%',17,'#8ad9c1','end')
     for level, name in enumerate(('Physical stock','Reusable kits','Both sites'), 1):
         y = 92 + (level-1)*54
         ids = [r['id'] for r in doc['items'] if r['level'] == level]
@@ -145,6 +145,9 @@ def page(doc, history, baseline):
         return ('Recheck' if m.get('recheck') else '🟢' if passed(m) else '🟠') + f" {m['score']}%"
     lines = ['# Thorn & Fort Thornmoth', '',
         '[Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)', '',
+        f"**Current approved design: {count(marks)}/{len(marks)} subjects at 90% or above.**",
+        f"**Earlier design: {count(baseline)}/{len(marks)} subjects reached 90% or above in recorded reviews.**",
+        'The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.', '',
         f"**{latest['at'][:16].replace('T',' ')} UTC** · {latest['note']}", '']
     picture=next((h['render'] for h in reversed(history) if h.get('render')),None)
     if picture:
@@ -157,7 +160,7 @@ def page(doc, history, baseline):
     lines += [links(latest), '',
         f'![{count(marks)} of {len(marks)} subjects at 90%](track.svg)', '',
         'Each segment is one subject. Green means at least 90% at review, amber means below target or due for recheck. Blue has a linked study and grey awaits work. Scores describe reviewed quality. Pending work has no numerical grade.', '',
-        'The previous design earned three milestones. These stay separate until reassessed. The trend covers up to 24 updates. Refresh this page after each published run.', '']
+        'The trend covers up to 24 updates of the current design. Refresh this page after each published run.', '']
     for level, name in doc['levels'].items():
         rows = [r for r in doc['items'] if str(r['level']) == level]
         lines += [f'## {level} · {name}', '', '| Subject | Revised | Earlier |', '|:---|:---|:---|']
