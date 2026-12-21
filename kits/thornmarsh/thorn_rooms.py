@@ -214,7 +214,7 @@ class Cell(housing.Dwelling):
                 homestead.screen(f,D,.63)
         if self.trade in COUNTERS or self.trade=='quartermaster':
             with f.at(W-1.6,-D+1.778,0,math.pi):
-                homestead.counter(f,[(-.563,1.126,1.061),(.563,1.126,1.061)],True)
+                homestead.counter(f,[(-.563,1.126,1.061),(.563,1.126,1.061)],True,single_bud=True)
         if self.trade=='ulvarys':
             counting_house(f)
         if self.trade=='vicecanons':

@@ -655,7 +655,7 @@ def dyehouse(f,*,hand=1):
    f.turn('bronze',channel(xx),yy,[(.041,.017),(.054,.015)],6)
  f.socket('kettle',.108,.871,.339)
 
-def sprig(f,x,y,z,size=.39):
+def sprig(f,x,y,z,size=.39,*,single_bud=False):
  # Small leaf and bud insets on the two faces of the merchant's dado.
  if f.lod:return
  for side in (-1,1):
@@ -666,10 +666,13 @@ def sprig(f,x,y,z,size=.39):
    for k in (-1,0):
     for a,b in zip((.024,.237,.524,.77),(.237,.524,.77,.998)):
      f.face('moss',[xy(a,k),xy(a,k+1),xy(b,k+1),xy(b,k)])
-  for i in range(3):f.beam('smoked',(x+.024*i*side,y,z+size*.687+i*.021),
+  # At i=0 both ends lie on the axis. Emit one copy on new counters.
+  # Preserve the original stream for already packed sites.
+  first = 1 if single_bud and side==1 else 0
+  for i in range(first,3):f.beam('smoked',(x+.024*i*side,y,z+size*.687+i*.021),
                          (x+.036*i*side,y-.014,z+size*.712+i*.021),.022,rounds=6)
 
-def counter(f,sections,decorated):
+def counter(f,sections,decorated,*,single_bud=False):
  B=f.box
  for x,w,h in sections:
   B('ochre',x,0,(h-.095)/2,w,.448,h-.095,.016,True)
@@ -679,7 +682,7 @@ def counter(f,sections,decorated):
   B('cedar',x,-.291,h-.072,w+.026,.042,.086,.006)
   if decorated:
    for z in (.287,h-.267):B('moss',x,-.225,z,w,.019,.026,.004)
-   for i in range(3):sprig(f,x+(i-1)*w/3,-.236,.32,.34)
+   for i in range(3):sprig(f,x+(i-1)*w/3,-.236,.32,.34,single_bud=single_bud)
   for s in (-1,1):f.beam('bronze',(x+s*w*.377,-.316,h-.077),(x+s*w*.377,-.299,h-.077),.028,rounds=6)
 
  # The stencilled plaster wraps onto the exposed ends. Return the
@@ -687,7 +690,7 @@ def counter(f,sections,decorated):
  for side,(x,w,h) in ((-1,sections[0]),(1,sections[-1])):
   with f.at(x+side*.5*w,0,0,side*pi/2):
    for z in (.287,h-.267):B('moss',0,-.002,z,.458,.019,.025,.003)
-   sprig(f,0,-.014,.32,.357)
+   sprig(f,0,-.014,.32,.357,single_bud=single_bud)
    B('cedar',0,-.014,h-.071,.581,.031,.081,.005)
    for i in (-1,1):
     B('oak',i*.202,-.011,h*.5,.042,.052,h-.18,.004)
