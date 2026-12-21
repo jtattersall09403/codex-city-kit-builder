@@ -1,0 +1,80 @@
+{
+ "meshes": {
+  "ARGGidTmFortBay.nif": {
+   "sha256": "eaef50373ac8053378f400b6cc91fe41bdc6998d7c4709a5c2c611b5db8c7eb2",
+   "bindings": {
+    "ashlar": "Gideon/ashlar",
+    "patina": "Gideon/patina"
+   },
+   "triangles": 1096
+  },
+  "ARGGidTmFortBay_lod_0.nif": {
+   "sha256": "7f8cf4c1ef685d39067b13d6db374cac04a72fcc92e02564465c5e22010ed33d",
+   "bindings": {
+    "ashlar": "Gideon/ashlar",
+    "patina": "Gideon/patina"
+   },
+   "triangles": 60
+  },
+  "ARGGidTmFortReturn.nif": {
+   "sha256": "418b34b1d3e9a391c55bb081e0f322b2e763c395f33dcea26a5047f095abe878",
+   "bindings": {
+    "freestone": "Gideon/freestone"
+   },
+   "triangles": 440
+  },
+  "ARGGidTmFortReturn_lod_0.nif": {
+   "sha256": "dbfd5162b655eae55095c192e701c57fcc49f58f3f01e45096a2176d2e1751d0",
+   "bindings": {
+    "freestone": "Gideon/freestone"
+   },
+   "triangles": 36
+  },
+  "ARGGidArnesianFront_soil_tsonac__g3ff6b851eb851eb8.nif": {
+   "sha256": "e3300886cab97866a0f6c274015bbd3613129dbe3c199c4b542e564d8ad442a8",
+   "bindings": {
+    "patina": "Tsonac/patina",
+    "basalt": "Gideon/basalt",
+    "malachite": "Tsonac/freestone",
+    "ironred": "Tsonac/freestone",
+    "freestone": "Tsonac/freestone"
+   },
+   "triangles": 7953
+  },
+  "ARGGidArnesianFront_soil_tsonac__g3ff6b851eb851eb8_lod_0.nif": {
+   "sha256": "4c62d1e460f5e724963504c3801b1dc06fac29843e5d992fda3d7685f97d8517",
+   "bindings": {
+    "patina": "Tsonac/patina",
+    "basalt": "Gideon/basalt",
+    "malachite": "Tsonac/freestone",
+    "ironred": "Tsonac/freestone",
+    "freestone": "Tsonac/freestone"
+   },
+   "triangles": 1452
+  }
+ },
+ "textures": {
+  "textures/Argonia/Gideon/ashlar.dds": "2880bc9518f2976dddb3e2f7c388d85e4bc7e386bbb0ed0c35c9c06a4c0961c1",
+  "textures/Argonia/Gideon/ashlar_n.dds": "4976a8ef35248b2528e37dfd17bad095cdfddff3cbddf412ac2a6632f7241109",
+  "textures/Argonia/Gideon/patina.dds": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+  "textures/Argonia/Gideon/patina_n.dds": "1e46ffdf3e0b73da9b11b1e3e7960d946ec400cc655444f8ed59ea759f7e6350",
+  "textures/Argonia/Gideon/freestone.dds": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+  "textures/Argonia/Gideon/freestone_n.dds": "b6b91a6e24fd2bc1d8be668304fc292cbef2d3a120ea271b1b1a96f8b7fb17c1",
+  "textures/Argonia/Tsonac/patina.dds": "4e4ebb12d4e00d3ffffb3489f2e591d0792703e30418d4dfe2770a9f9ceece0e",
+  "textures/Argonia/Tsonac/patina_n.dds": "6b7725736dc6c775d73d25650348cf5e2a81f55ea9a14d6beee8cfe2d4968955",
+  "textures/Argonia/Gideon/basalt.dds": "eafe56138c1af943c50ca3c51649dc459b7b229e5699ce6a48b6aa52d7f51900",
+  "textures/Argonia/Gideon/basalt_n.dds": "5e63dde906c79aabfd9a5c5b7bf2caf8792cdb1676dd14dd793bb676cc275559",
+  "textures/Argonia/Tsonac/freestone.dds": "cdf3067decd2e836977856f01e60b46143cc77aa78a71dc2ec7abaa1696b3003",
+  "textures/Argonia/Tsonac/freestone_n.dds": "21f4ac5b99420ec68f127f0b6c818655153ebb316d0098ccd3211c78f86896dc"
+ },
+ "unchangedThornMeshes": 4,
+ "unchangedSharedDDS": 8,
+ "newMipBytes": 16777296,
+ "inputs": {
+  "coexist.py": "b63adfa723e1f543dbcc8a3623a6a3ec39e75786d494ec4b95dc239bd7378e4b",
+  "locale_bindings.py": "5ae528c176e1e5de360783099f0f33dfc30c9bef0f0937317cad992fdc718daf",
+  "nifwrite": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+  "audit.json": "c336045b05ddbfe7c9a99ecf8d82bc19f2ea8f12f20c86ec15d816d7c841a57e",
+  "weathered.json": "720c2d79378f5b424eefebeb3ddfd5233f446c4b3d8532a2735930fd23e752bf"
+ }
+}

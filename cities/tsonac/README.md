@@ -29,3 +29,15 @@ python -B cities/tsonac/progress/publish.py --check
 
 Keep work on `codex/tsonac`. Read the latest [diary post](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) and [progress instructions](progress/) before a new run. Use scratch storage for native exports, recreated comparisons, texture bakes and intermediate scenes. Keep full approved images, their inputs and review evidence traceable by digest. Pin historical links before retiring superseded previews.
 
+
+## Current physical checks
+
+| Subject | Evidence |
+|---|---|
+| Market | [Carved doorway](workshop/patina/) · [Service screen](workshop/screens/) · [Five comparisons](workshop/studies/) |
+| Smith | [Workstation clearance and ash drains](workshop/forge/) |
+| Council | [Velothi niche and Ayleid ribs](workshop/undercroft/) |
+| Landing | [Raft, moorings and water tests](workshop/landing/) |
+| Hist Square | [Owned-asset reservation trial](workshop/roots/) |
+| Furnishing | [Integration routes and refusals](workshop/fixtures/) |
+| Game packaging | [Repeat costs and lighting](workshop/budget/) · [Coexistence with Thorn](workshop/bindings/) |

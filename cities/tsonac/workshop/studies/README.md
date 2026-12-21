@@ -24,3 +24,9 @@ From the repository root, replace Berth with any study identifier above. Use a n
 python -B cities/tsonac/workshop/studies/compare.py Berth work/BerthCheck
 python -B cities/tsonac/workshop/studies/compare.py Berth --check
 ~~~
+
+## Working fixtures
+
+[Counter view](CounterView.png) · [Sources](CounterView.sha256) · [Prompt](CounterView.txt). Inside the market return the blind leaves a gap over the sales surface. Check both the serving and the private versions.
+
+[Sap seller](SapSign.png) · [Sources](SapSign.sha256) · [Prompt](SapSign.txt). The woven disc uses a bowl and drop. The trade register controls the eventual asset and the real hanger controls its height.
