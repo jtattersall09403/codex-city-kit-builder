@@ -14,6 +14,7 @@ for folder in ('kits/core', 'kits/materials', 'kits/blackwood', 'kits/thornmarsh
                'review', 'cities/thorn/workshop/construction'):
     sys.path.insert(0, str(ROOT / folder))
 
+import daylight
 import dres_control
 import dres_section
 import dres_workbay
@@ -28,7 +29,7 @@ class WorkBay(unittest.TestCase):
         paths = {'survey/plan.json': SITE/'plan.json',
                  '../../cities/thorn/blocks/district.json': SITE/'blocks/district.json'}
         with patch.object(dres_control, 'read', side_effect=lambda p: roomkit.read(paths[p])):
-            self.plot, self.band, self.builders = dres_workbay.section()
+            self.plot, self.band, self.builders = dres_workbay.section(west_rim=True)
         self.options = dict(expected=dres_section.WestRim.schedule, cell_type=dres_section.WestRim)
 
     def test_actual_band_and_default_room(self):
@@ -67,6 +68,22 @@ class WorkBay(unittest.TestCase):
             self.assertEqual(sum(s[0] == 'daylight' for s in shell['sockets']), 4)
             for level in ('0', '1'):
                 self.assertTrue({'dreslime', 'dresochre'} <= {m for m, *_ in shell[level]})
+            front, panes = daylight.glass(root/'band/atlas', exterior=True)
+            self.assertEqual(set(panes), {'TmDresLight'})
+            outside = list(daylight.placed(front, daylight.plates(panes)))
+            survey = daylight.record(record, folder/'atlas', outside)
+            self.assertEqual(len(survey['openings']), 4)
+            for row in survey['openings']:
+                self.assertEqual(row['state'], 'paired')
+                self.assertFalse(row['emit'])
+                candidate, = row['exteriorCandidates']
+                self.assertEqual(candidate['material'], 'amber')
+                self.assertLess(candidate['offAxisM'], .001)
+                self.assertLess(abs(candidate['depthM']), .001)
+            # A gable of the same material must not become an extra light.
+            front['pieces']['TmDresLight']['sockets'] = []
+            with patch.object(daylight, 'read', return_value=front):
+                self.assertFalse(daylight.glass(root/'band/atlas', exterior=True)[1])
             self.assertEqual(record['enclosure']['escaped'], 0)
             self.assertEqual(roomkit.read(folder/'clearance.json')['status'], 'clear')
 

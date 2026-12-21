@@ -19,7 +19,7 @@ BAY, RISE = 3.2, 3.4
 STYLES = ('dres', 'reed', 'imperial', 'temple', 'palace')
 
 
-def _window(f, reed, *, compact=False):
+def _window(f, reed, *, compact=False, west_rim=False):
     b = f.box
     f.socket('light', 0, 0, 1.01)
     if reed:
@@ -30,11 +30,15 @@ def _window(f, reed, *, compact=False):
         for k in range(4):
             b('wicker', 0, .115, 1.171+k*.35, 1.173, .066, .117, .008)
         return
-    pane(f, 0, .184, 1.73, 1.16, .046, 1.44, shift=(.11, .34), bed=.029)
-    for x in (-.29, 0, .29):
-        b('oak', x, .111, 1.73, .053, .114, 1.44, .006)
-    for h in (1.42, 1.99):
-        b('oak', 0, .067, h, 1.18, .091, .071, .006)
+    if west_rim:
+        from dres_section import light
+        light(f, domestic=True, exterior=True)
+    else:
+        pane(f, 0, .184, 1.73, 1.16, .046, 1.44, shift=(.11, .34), bed=.029)
+        for x in (-.29, 0, .29):
+            b('oak', x, .111, 1.73, .053, .114, 1.44, .006)
+        for h in (1.42, 1.99):
+            b('oak', 0, .067, h, 1.18, .091, .071, .006)
     # The shutters fold back past both jambs. The pintles register on
     # their outer edges and the braces bear towards the lower pintle.
     for s in (-1, 1):
@@ -55,8 +59,8 @@ def _window(f, reed, *, compact=False):
         f.beam('oak', (x-.21*s, -.151, 1.19), (x+.21*s, -.151, 2.264), .071, .056, .008)
 
 
-def _bay(f, family, door):
-    _wall(f, family, door)
+def _bay(f, family, door, *, west_rim=False):
+    _wall(f, family, door, west_rim=west_rim)
     # A recessed bed under the next lift. The two shell faces and lintel
     # are independently worked and can retreat several mm at a course end.
     # Carry the bearing slightly past the bay ends. Keep all openings clear.
@@ -72,9 +76,11 @@ def _reed_bed(x,y,z):
     return abs(abs(x)-1.47)<.12 and .035<y<.17 and 2.80<z<3.01
 
 
-def _wall(f, family, door):
+def _wall(f, family, door, *, west_rim=False):
+    if west_rim and (door or family != 'dres'):
+        raise ValueError('WestRim requires a Dres light')
     compact = not door and not f.lod and f.profile=='game'
-    if not door:
+    if not door and not west_rim:
         # Fixed windows. A shot cannot penetrate the grille into an empty shell.
         f.hit(0, .227 if family == 'reed' else .173, 1.73, 1.16, .087, 1.44)
     if family == 'imperial':
@@ -123,7 +129,7 @@ def _wall(f, family, door):
     else:
         b(m, 0, .19, low/2, 2*half, .38, low, hit=True)
         b(timber, 0, -.025, .943, 1.614, .469, .136, .018)
-        _window(f, reed, compact=compact and family=='dres')
+        _window(f, reed, compact=compact and family=='dres', west_rim=west_rim)
     b(timber, 0, .031, top+.048, 2*half+.381, .387, .113, .012)
     if not reed:
         rise = .624 if door else .443

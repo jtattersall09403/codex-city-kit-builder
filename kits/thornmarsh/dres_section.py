@@ -20,6 +20,23 @@ def hook(f, side):
     f.loft('madder',rings,wrap=False)
 
 
+def light(f, *, domestic, exterior=False):
+    """One pane and common bar axes. The weather bars face out across the same bed."""
+    plane = .041
+    def depth(y):
+        return 2*plane-y if exterior else y
+
+    f.box('amber' if domestic else 'quarry', 0, plane, 1.73, 1.2, .038, 1.47, hit=True)
+    for i in range(-2, 3):
+        f.box('oak', i*.194, depth(.088), 1.74, .037, .084, 1.46, .004)
+    # The sixth oak member must not reseed the two shutters or the arch.
+    state = f.r.getstate() if exterior else None
+    for z in ((2.145,) if domestic else (1.482,1.96)):
+        f.box('oak', 0, depth(.114), z, 1.18, .068, .042, .004)
+    if exterior:
+        f.r.setstate(state)
+
+
 def opening(f, kind, *, domestic=False):
     door = kind == 'D'
     r, base, head = (.75, 0, 2.29) if door else (.58, 1.01, 2.45)
@@ -43,24 +60,28 @@ def opening(f, kind, *, domestic=False):
             B('madder',sign*1.354,.137,1.845,.024,.013,1.668)
             hook(f,sign)
         if kind=='N':
-            # Blind amber field, upper arch and stepped imposts.
+            # Keep the household hanging local to this surveyed return.
             # The projecting sill clears the separate ledger.
-            B('umber',0,.144,1.855,1.37,.045,1.427,as_course=False)
+            B('ochre',0,.144,1.787,1.37,.045,1.29,as_course=False)
+            from dres_tally import tally
+            with f.at(0,.1665,1.49):
+                tally(f)
             for sign in (-1,1):
                 x=sign*.765
                 for i in range(5):
-                    B('freestone',x,.192,.246+i*.493,.215,.204,.49,.006,as_course=False)
+                    B('freestone',x,.192,.231+i*.463,.215,.204,.46,.006,as_course=False)
                 B('patina',x,.194,.135,.298,.245,.27,.006,as_course=False)
-                f.hit(x,.192,1.232,.215,.204,2.464)
+                f.hit(x,.192,1.156,.215,.204,2.312)
                 for i in range(3):
-                    B('freestone',sign*(.765-i*.053),.207,2.405+i*.077,
-                      .258+i*.076,.217,.08,.006,as_course=False)
-                B('glaze',x,.319,2.48,.099,.027,.05)
+                    B('freestone',sign*(.765-i*.053),.207,2.300+i*.067,
+                      .258+i*.076,.217,.071,.006,as_course=False)
+                B('glaze',x,.319,2.367,.099,.027,.05)
             B('freestone',0,.224,1.165,1.398,.26,.09,.006,True,as_course=False)
-            B('patina',0,.183,2.59,1.5,.182,.102,.007,True,as_course=False)
-            f.arch('freestone',0,.19,2.56,.703,.097,.198,11,.182)
-            for m,w,y in [('patina',.195,.298),('bronze',.147,.32),('glaze',.121,.341)]:
-                f.slab(m,[(0,2.633-w),(w,2.633),(0,2.633+w),(-w,2.633)],y,.03)
+            # Both heels land inside the upper courses. The crown and key
+            # must clear the bronze line under the vault rib at z=2.736.
+            f.arch('freestone',0,.19,2.391,.686,.099,.20,11,.117,key=False)
+            for m,w,y in [('patina',.121,.287),('bronze',.096,.309),('glaze',.077,.33)]:
+                f.slab(m,[(0,2.551-w),(w,2.551),(0,2.551+w),(-w,2.551)],y,.031)
         return
     for s in (-1, 1):
         pier(s*(1.6+r)/2, 1.6-r, 0, H)
@@ -91,11 +112,7 @@ def opening(f, kind, *, domestic=False):
     else:
         pier(0, 2*r, 0, base)
         f.socket('daylight', 0, .254, 1.73)
-        B('amber' if domestic else 'quarry', 0, .041, 1.73, 1.2, .038, 1.47, hit=True)
-        for i in range(-2, 3):
-            B('oak', i*.194, .088, 1.74, .037, .084, 1.46, .004)
-        for z in ((2.145,) if domestic else (1.482,1.96)):
-            B('oak', 0, .114, z, 1.18, .068, .042, .004)
+        light(f, domestic=domestic)
         B('freestone', 0, .215, .98, 1.42, .25, .108, .009, True, as_course=False)
     thorn_rooms.dres_reveal(f, kind)
 

@@ -1,4 +1,5 @@
 """Survey the WestRim household section independently from the legacy city."""
+from functools import partial
 from pathlib import Path
 from math import atan2, cos, sin
 import sys
@@ -13,7 +14,7 @@ def solid(f):
         f.socket('left' if x<0 else 'right',x,0,0)
 
 
-def section():
+def section(*, west_rim=False):
     original = next(p for p in control.read('survey/plan.json')['buildings'] if p['id']=='Canal25')
     district=control.read('../../cities/thorn/blocks/district.json')
     parcels=district['plots']
@@ -29,6 +30,8 @@ def section():
     b=dict(original,x=float(centre[0]),y=float(centre[1]),z=parcel['z'],a=a)
     rows=[]
     lib={'TmDresSolid':solid}
+    if west_rim:
+        lib['TmDresLight']=partial(house._bay, family='dres', door=False, west_rim=True)
 
     def put(key,u,v,h=0,yaw=0,section=None):
         if key=='TmDresLight' and round(yaw*2/np.pi)%4 in (1,2):
@@ -44,7 +47,7 @@ def section():
 if __name__=='__main__':
     root=Path(sys.argv[1])
     root.mkdir(exist_ok=False,parents=True)
-    b,source,builders=section()
+    b,source,builders=section(west_rim='--matched' in sys.argv[2:])
     control.write(root/'wall-layout.json',source)
     meta=control.read('../../kits/materials/scales.json')
     cls=dres_section.WestRim

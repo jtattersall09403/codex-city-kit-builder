@@ -15,7 +15,7 @@ import correspondence
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('review',choices=['review-20261221','fit-20261221','stone-20261221','stone-20261221/hook','bay-20261221'])
+    cli.add_argument('review',choices=['review-20261221','fit-20261221','stone-20261221','stone-20261221/hook','bay-20261221','tally-20261221'])
     cli.add_argument('destination',type=Path)
     args = cli.parse_args()
     folder = Path(__file__).resolve().parent/args.review

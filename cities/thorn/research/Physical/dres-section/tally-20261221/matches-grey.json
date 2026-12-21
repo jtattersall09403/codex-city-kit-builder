@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Upper band",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   0.303125,
+   0.3861111111111111
+  ],
+  "note": "The rib is deeper than the study and the hairline cuts through the ochre beside two red strokes.",
+  "missing": false,
+  "defects": [
+   "Test a bonded plaster seam."
+  ]
+ },
+ "B1": {
+  "feature": "Diamond and rail",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.24270833333333333,
+   0.0,
+   0.3072916666666667,
+   0.3736111111111111
+  ],
+  "note": "The rib clears the key and stepped shoulder. The bronze shaft reads dark beside the jade.",
+  "missing": false,
+  "defects": [
+   "Check the metal highlight in daylight."
+  ]
+ },
+ "C1": {
+  "feature": "Spring and bracket",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.453125,
+   0.0,
+   0.2947916666666667,
+   0.3763888888888889
+  ],
+  "note": "Three grey steps show against the rib. Above the red line the plaster has very little grit.",
+  "missing": false,
+  "defects": [
+   "Check fine floats in native maps."
+  ]
+ },
+ "D1": {
+  "feature": "Window arch",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.703125,
+   0.0,
+   0.296875,
+   0.36944444444444446
+  ],
+  "note": "Grey reveals consistent radial joints. The warm upper panel appears unusually flat.",
+  "missing": false,
+  "defects": [
+   "Compare against a deeper bowed lintel."
+  ]
+ },
+ "A2": {
+  "feature": "Red returns",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.2388888888888889,
+   0.32708333333333334,
+   0.4444444444444444
+  ],
+  "note": "Slender curls end above the cap. The ochre is less luminous and smooth over the join.",
+  "missing": false,
+  "defects": [
+   "Vary the plaster finish by hand contact."
+  ]
+ },
+ "B2": {
+  "feature": "Tally mat",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.259375,
+   0.2125,
+   0.303125,
+   0.44722222222222224
+  ],
+  "note": "Three straps support the teal panel, with four madder crests and space over the lip. Grey catches the raised cords. Stitch contrast is low.",
+  "missing": false,
+  "defects": [
+   "Check the shadow between warp and wall and the hand approach."
+  ]
+ },
+ "C2": {
+  "feature": "Corner",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.4375,
+   0.24583333333333332,
+   0.32083333333333336,
+   0.43194444444444446
+  ],
+  "note": "One plain pier faces the carved jamb. Grey shows the horizontal sill is well clear of desk.",
+  "missing": false,
+  "defects": [
+   "Check darker staining around the working corner."
+  ]
+ },
+ "D2": {
+  "feature": "Pane and jamb",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.6791666666666667,
+   0.20972222222222223,
+   0.32083333333333336,
+   0.4652777777777778
+  ],
+  "note": "The transom, bars and copper returns correspond. Pane lacks the rippled backlight.",
+  "missing": false,
+  "defects": [
+   "Test the correct game light and glass."
+  ]
+ },
+ "A3": {
+  "feature": "Lower joint",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.5652777777777778,
+   0.36875,
+   0.43472222222222223
+  ],
+  "note": "Three courses and narrow red border hold. Dark vertical stains repeat.",
+  "missing": false,
+  "defects": [
+   "Localise moisture."
+  ]
+ },
+ "B3": {
+  "feature": "Left foot",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.27291666666666664,
+   0.5388888888888889,
+   0.29791666666666666,
+   0.46111111111111114
+  ],
+  "note": "Both faces carry a copper step and jade inset. The grey cap meets the apron but its corners are unworn.",
+  "missing": false,
+  "defects": [
+   "Check wear at the front edge."
+  ]
+ },
+ "C3": {
+  "feature": "Right plinth",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.4239583333333333,
+   0.5263888888888889,
+   0.3416666666666667,
+   0.4736111111111111
+  ],
+  "note": "The foot clears the window jamb and separates from it in grey. Pale paving and green field still dominate.",
+  "missing": false,
+  "defects": [
+   "Compare toned repair blocks."
+  ]
+ },
+ "D3": {
+  "feature": "Skirting",
+  "image": "game/Bay-0-grey.jpg",
+  "rect": [
+   0.6635416666666667,
+   0.5458333333333333,
+   0.33645833333333336,
+   0.45416666666666666
+  ],
+  "note": "Blue tablet survives on the corbel. Grey course continues to the jamb foot. Toe course has very little edge polish.",
+  "missing": false,
+  "defects": [
+   "Check directional wear at the foot."
+  ]
+ }
+}

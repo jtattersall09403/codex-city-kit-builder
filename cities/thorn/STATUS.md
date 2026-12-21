@@ -12,6 +12,12 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [replanned district](blocks/district.json) and matching [blueprint](blocks/blueprint.json) use the exact owner-selected composition. The measured allocation covers 16,391.36 m² with 45 blocks, 64 envelopes and 51 named outdoor spaces. The palace now has 462.02 m² of occupied podium, 299.43 m² of gallery and 179.28 m² of upper tier. Two pylons crown the nested terraces; the east shore has a linked stilt frontage. The second [waterfront revision](blocks/eastern.png) locates StoneMarket within 3.42 m of the stilt deck and preserves the existing WaterGate, with an authored balance/porter/rain court and 2 m reserved public approach. The same 48 identities and all protected paths remain. The [repeat fit](blocks/alternatives/shore-wide-fit.json) confirms unchanged physical merchant geometry and reservation. The dry southern approach, field network and detached western hill fort follow the measured terrain. See [plan, massing and remaining discrepancies](blocks/README.md). This is the working allocation; matching physical geometry, room and furnishing proofs remain open.
 
+### 21 December · Citywide exterior direction and mounted tally mat
+
+[Citywide visual review](research/Physical/city-identity-20261221/) · [Mounted mat and native readback](research/Physical/dres-section/tally-20261221/) · [Alternate counter](research/Physical/dres-section/tally-20261221/island/)
+
+The owner wants broad parallel sweeps, frequent illustrated chat updates and fully integrated Dunmer, Dres, Velothi and Argonian exteriors throughout the city. Of 64 plotted parts, 31 share a hip proxy routine including 23 outside the Imperial group. Check the whole skyline and adjoining ranges in grey. Keep the approved layout and western hill fort. The new city image is a study only. The matched windows reduced near disagreement from 9,048 to 456 rays. The household hanging fits beneath the corrected arch. Rear edges fail at two angles. Correct and recheck while sweeping the whole stock inventory, city and rooms. No grade. L1-01 remains open, 0/22 current acceptances.
+
 ### 21 December · Canal25 writing bay and room-specific wall furnishing
 
 [Writing bay](research/Physical/dres-section/bay-20261221/) · [Decoded NIFs](research/Physical/dres-section/checks/workbay/) · [Wall directions](research/Physical/wall-use-20261221/)
