@@ -98,7 +98,7 @@
       "title": "Check fixed fittings and interfaces for usable items",
       "area": "Fixtures and household craft",
       "finding": "Crane parts, lamp seats, forge hardware, woven sign discs, sockets and interior furniture have different owners and interaction volumes.",
-      "next": "Test the quay crane and kitchen. At integration fit native signs, retest lighting, room access, activation and idle poses.",
+      "next": "Resolve Bank Walk and cargo swing. Check working crank and kitchen, game signs, seating, lighting and their movement.",
       "accept": "Stationary detail, native item allowances, working clearances, lamp positions and variation survive measured repetitions and material changes.",
       "status": "active",
       "requires": [
@@ -111,7 +111,8 @@
         "91,160 rays per cut at the opaque mat. The near tassel simplifies to one line at mid. Edge sightlines around this free test panel need a fitted recess.",
         "33 requests classified. Seven support roles need a measured room-local use and transfer. No game bindings or poses signed off.",
         "Private setting blocked 3,880,800 rays in the angular sweep per cut. Sales setting open at 32 of 35 angles. Reviewed 12 counter details against both cuts and grey.",
-        "Seven measured sign and lamp pins. Raising the test carrier to 3.06 m clears a ±15 degree swing. Five lights reach ten shapes in the 512 unit stress case."
+        "Seven measured sign and lamp pins. Raising the test carrier to 3.06 m clears a ±15 degree swing. Five lights reach ten shapes in the 512 unit stress case.",
+        "Empty crane export checked. A 1.20 × 0.84 m stone at 5° swing clears the buyer by 212 mm on the measured northern arc. The straight public route intersects the transfer."
       ],
       "links": []
     },
@@ -121,7 +122,7 @@
       "title": "Read back the game cuts and measure repeat costs",
       "area": "SSE stock and collision",
       "finding": "Shared source geometry alone cannot demonstrate the installed surface, route or performance.",
-      "next": "Wire the isolated materials into the actual pack manifest. Verify the remaining collision leads, dense lights and mid transitions in motion.",
+      "next": "Check shoulder contacts, per-part bounds, light overlap and cost on the shared export. Inspect all new bindings.",
       "accept": "Independent NIF and DDS readback, matching pose comparisons and navigation probes preserve material, silhouette, contact and actual openings within documented budgets.",
       "status": "active",
       "requires": [
@@ -137,7 +138,8 @@
       "tested": true,
       "evidence": [
         "12 weathered lintels cost 60 shapes per cut and 95,436 near triangles. 1,528 front rays hit collision over 100 mm early.",
-        "Tsonac and Thorn share the basalt pair. All eight shared DDS and four other NIFs preserved. Four private DDS add 16,777,296 payload bytes."
+        "Tsonac and Thorn share the basalt pair. All eight shared DDS and four other NIFs preserved. Four private DDS add 16,777,296 payload bytes.",
+        "23 boxes trim front contacts over 100 mm early from 1,528 to 107. Mean vertical error on 50,960 points fell to 3.942 mm. Late edge hits increased."
       ],
       "links": []
     },

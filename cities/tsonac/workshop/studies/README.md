@@ -36,3 +36,9 @@ python -B cities/tsonac/workshop/studies/compare.py Berth --check
 [Return measurements](MarketReturn.json) · [Private setting](CounterView.json)
 
 [Sap disc, receiver and lamp](SapSign.json) · [Wall and swing measurements](../trade-sign/)
+
+[Crane comparisons](Crane.json) · [Working load and path limits](../crane/)
+
+[High Gate](HighGate.png) · [Sources](HighGate.sha256) · [Prompt](HighGate.txt). The drawing turns the stair uphill. The Tselan road arrives at the upper landing and descends towards the square.
+
+[Quay House hearth](Hearth.png) · [Sources](Hearth.sha256) · [Prompt](Hearth.txt). The model takes the stepped metal hood from the generated study. Keep the mouth free for native cooking.
