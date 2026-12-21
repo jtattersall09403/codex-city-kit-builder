@@ -1,0 +1,38 @@
+{
+  "triangles": 112027,
+  "placed": 2,
+  "culled": 0,
+  "atlas": "fb3086dd7b7ca6d2f3ed90ddeeca97f3e566ebf5e1aa7403e2374ad57ee733b2",
+  "mesh": "3adfb4157c33811b44e60cf2206ee1c6ab0372c8eea66b1407e6eafd3aa21c94",
+  "view": [
+    [
+      -1,
+      1.1,
+      1.55
+    ],
+    [
+      -4.66,
+      0,
+      1.55
+    ],
+    26
+  ],
+  "width": 1440,
+  "height": 1080,
+  "level": 0,
+  "grey": true,
+  "covered": 1555200,
+  "reverse": 0,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 7,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+  "sunDirection": [
+    0.4333500266075134,
+    -0.5993138551712036,
+    0.6730755567550659
+  ],
+  "image": "da195f77a44af829b9b05fb4b081fa9c09518d1c70d5c732a049c3904e2346bb"
+}

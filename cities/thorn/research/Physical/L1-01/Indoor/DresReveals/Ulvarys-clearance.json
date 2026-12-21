@@ -1,0 +1,213 @@
+{
+ "root": "/tmp/thorn-room14/Review/.room-build-pm7l_gvo",
+ "revision": "c0610e9d4a707f829f9263b7dca7fb74fdc58bba97d7caf59b92022a208dc744",
+ "name": "Ulvarys",
+ "slots": [
+  {
+   "id": "reserves/0",
+   "role": "letter chest",
+   "position": [
+    -6.4,
+    -3.8000000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    1.56,
+    1.1,
+    1.53
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/1",
+   "role": "factor access",
+   "position": [
+    -6.4,
+    -2.5900000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/2",
+   "role": "seller access",
+   "position": [
+    6.4,
+    -3.8900000000000006,
+    0.017,
+    0.0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/3",
+   "role": "buyer access",
+   "position": [
+    6.4,
+    -2.0700000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/4",
+   "role": "till",
+   "position": [
+    6.98,
+    -3.0220000000000007,
+    1.069,
+    0.0
+   ],
+   "extent": [
+    0.417,
+    0.338,
+    0.4
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/5",
+   "role": "private container",
+   "position": [
+    -6.4,
+    -3.9750000000000005,
+    3.409,
+    0.0
+   ],
+   "extent": [
+    1.33,
+    0.74,
+    1.06
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/6",
+   "role": "archive access",
+   "position": [
+    -6.4,
+    -2.880000000000001,
+    3.409,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/7",
+   "role": "factor strongbox",
+   "position": [
+    -4.54,
+    -3.8,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.83,
+    0.58,
+    0.68
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/8",
+   "role": "strongbox access",
+   "position": [
+    -4.54,
+    -2.71,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/9",
+   "role": "watch west access",
+   "position": [
+    -1.85,
+    0.62,
+    0.017,
+    0.0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/10",
+   "role": "watch east access",
+   "position": [
+    2.05,
+    0.62,
+    0.017,
+    0.0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  }
+ ],
+ "pairs": [],
+ "streams": {
+  "collision": {},
+  "render": {}
+ },
+ "status": "clear",
+ "blocked": [],
+ "advisory": []
+}

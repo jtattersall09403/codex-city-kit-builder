@@ -1,0 +1,32 @@
+{
+ "/tmp/thorn-awning15/stage/kits/thornmarsh/dres_bay.py": {
+  "expected": "b537f14a8e68506285e03320e03b945bbbeaa54b1d1725ce2ca68af738b9a7ff",
+  "current": "b537f14a8e68506285e03320e03b945bbbeaa54b1d1725ce2ca68af738b9a7ff",
+  "same": true
+ },
+ "kits/thornmarsh/factor_link.py": {
+  "expected": "e9e6f62ed3c56b0e32c1d273814ee1b9a8a22d38b557a2355036f62a93226ddd",
+  "current": "e9e6f62ed3c56b0e32c1d273814ee1b9a8a22d38b557a2355036f62a93226ddd",
+  "same": true
+ },
+ "kits/thornmarsh/dres_bay.py": {
+  "expected": "9155636b0155a8bf7df5f1680e68d191e9b75e829669e48ea2f68309f98a6da8",
+  "current": "9155636b0155a8bf7df5f1680e68d191e9b75e829669e48ea2f68309f98a6da8",
+  "same": true
+ },
+ "cities/thorn/workshop/market/widen_build.py": {
+  "expected": "d07eea65cf8ec1e4d5e6b70c5c9b98fd623281fc5275b9c9221f496a7f90ec39",
+  "current": "d07eea65cf8ec1e4d5e6b70c5c9b98fd623281fc5275b9c9221f496a7f90ec39",
+  "same": true
+ },
+ "/tmp/thorn-awning15/stage/cities/thorn/workshop/market/sheltered_review.py": {
+  "expected": "9ceb520613bb89be9f8ce1792cc64cefe04cb94d6153aedb00d8a7b071f6399c",
+  "current": "9ceb520613bb89be9f8ce1792cc64cefe04cb94d6153aedb00d8a7b071f6399c",
+  "same": true
+ },
+ "/tmp/thorn-awning15/stage/cities/thorn/workshop/market/triangle_gap.py": {
+  "expected": "3ff89167312c937b34d530706ac31a9abfbe9e359f757d43fb54efe050252967",
+  "current": "3ff89167312c937b34d530706ac31a9abfbe9e359f757d43fb54efe050252967",
+  "same": true
+ }
+}

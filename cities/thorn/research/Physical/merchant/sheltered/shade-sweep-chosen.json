@@ -1,0 +1,542 @@
+{
+ "49": {
+  "0": [
+   {
+    "span": 0.64,
+    "projection": 1.12,
+    "crossings": 264,
+    "counts": [
+     152,
+     24,
+     64,
+     24
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.241,
+    "crossings": 266,
+    "counts": [
+     156,
+     22,
+     66,
+     22
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.0,
+    "crossings": 272,
+    "counts": [
+     152,
+     26,
+     72,
+     22
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.241,
+    "crossings": 280,
+    "counts": [
+     162,
+     28,
+     66,
+     24
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.12,
+    "crossings": 282,
+    "counts": [
+     158,
+     30,
+     64,
+     30
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.0,
+    "crossings": 300,
+    "counts": [
+     150,
+     40,
+     70,
+     40
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.86,
+    "crossings": 316,
+    "counts": [
+     174,
+     32,
+     78,
+     32
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.74,
+    "crossings": 346,
+    "counts": [
+     188,
+     40,
+     78,
+     40
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.62,
+    "crossings": 370,
+    "counts": [
+     204,
+     38,
+     90,
+     38
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.86,
+    "crossings": 414,
+    "counts": [
+     216,
+     52,
+     94,
+     52
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.74,
+    "crossings": 450,
+    "counts": [
+     214,
+     68,
+     100,
+     68
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.62,
+    "crossings": 450,
+    "counts": [
+     196,
+     78,
+     102,
+     74
+    ]
+   }
+  ],
+  "1": [
+   {
+    "span": 0.64,
+    "projection": 0.86,
+    "crossings": 368,
+    "counts": [
+     112,
+     112,
+     72,
+     72
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.74,
+    "crossings": 368,
+    "counts": [
+     112,
+     112,
+     72,
+     72
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.74,
+    "crossings": 368,
+    "counts": [
+     112,
+     112,
+     72,
+     72
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.62,
+    "crossings": 368,
+    "counts": [
+     112,
+     112,
+     72,
+     72
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.62,
+    "crossings": 380,
+    "counts": [
+     128,
+     128,
+     62,
+     62
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.86,
+    "crossings": 384,
+    "counts": [
+     120,
+     120,
+     72,
+     72
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.0,
+    "crossings": 474,
+    "counts": [
+     176,
+     122,
+     102,
+     74
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.12,
+    "crossings": 488,
+    "counts": [
+     184,
+     122,
+     108,
+     74
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.0,
+    "crossings": 494,
+    "counts": [
+     204,
+     122,
+     94,
+     74
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.241,
+    "crossings": 526,
+    "counts": [
+     204,
+     130,
+     110,
+     82
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.12,
+    "crossings": 528,
+    "counts": [
+     226,
+     122,
+     98,
+     82
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.241,
+    "crossings": 542,
+    "counts": [
+     228,
+     122,
+     110,
+     82
+    ]
+   }
+  ]
+ },
+ "51": {
+  "0": [
+   {
+    "span": 0.64,
+    "projection": 0.62,
+    "crossings": 66,
+    "counts": [
+     54,
+     0,
+     12,
+     0
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.86,
+    "crossings": 88,
+    "counts": [
+     62,
+     0,
+     26,
+     0
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.74,
+    "crossings": 88,
+    "counts": [
+     60,
+     0,
+     28,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.62,
+    "crossings": 90,
+    "counts": [
+     66,
+     0,
+     24,
+     0
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.0,
+    "crossings": 96,
+    "counts": [
+     68,
+     0,
+     28,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.74,
+    "crossings": 98,
+    "counts": [
+     64,
+     0,
+     34,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.86,
+    "crossings": 112,
+    "counts": [
+     78,
+     0,
+     34,
+     0
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.12,
+    "crossings": 116,
+    "counts": [
+     88,
+     0,
+     28,
+     0
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.241,
+    "crossings": 122,
+    "counts": [
+     96,
+     0,
+     26,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.241,
+    "crossings": 124,
+    "counts": [
+     92,
+     0,
+     32,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.12,
+    "crossings": 126,
+    "counts": [
+     94,
+     0,
+     32,
+     0
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.0,
+    "crossings": 142,
+    "counts": [
+     96,
+     0,
+     46,
+     0
+    ]
+   }
+  ],
+  "1": [
+   {
+    "span": 0.64,
+    "projection": 1.241,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.12,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 1.0,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.86,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.74,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.64,
+    "projection": 0.62,
+    "crossings": 56,
+    "counts": [
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.241,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.12,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 1.0,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.86,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.74,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   },
+   {
+    "span": 0.68,
+    "projection": 0.62,
+    "crossings": 112,
+    "counts": [
+     28,
+     28,
+     28,
+     28
+    ]
+   }
+  ]
+ }
+}

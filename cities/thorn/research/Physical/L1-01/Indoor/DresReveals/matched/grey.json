@@ -1,0 +1,217 @@
+{
+ "A1": {
+  "feature": "Left return arch, wall tie and ceiling grain",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0,
+   0,
+   0.27,
+   0.355
+  ],
+  "note": "The same adjacent window arch and timber ceiling are present. The study has a broader stepped capital and somewhat richer relief; actual arch joint and tie are readable.",
+  "defects": [
+   "The old tie has less irregular grain and heavier dark value than the study."
+  ],
+  "measurements": {},
+  "missing": false,
+  "unavailable": false
+ },
+ "B1": {
+  "feature": "Left capital and arch spring under tie",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.27,
+   0,
+   0.25,
+   0.355
+  ],
+  "note": "The engaged jamb now carries the segmental arch at the measured spring. The header retains its true opening; the study capital is more deeply sculpted and detailed.",
+  "defects": [
+   "Study capital uses deeper carved shoulders and warmer weathered stone."
+  ],
+  "measurements": {
+   "springMetres": 2.655,
+   "sampledSpringGapMetres": 0
+  },
+  "missing": false,
+  "unavailable": false
+ },
+ "C1": {
+  "feature": "Voussoir crown and right impost",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.5,
+   0,
+   0.225,
+   0.355
+  ],
+  "note": "The stone arch and right-bearing capital correspond. The actual restrained teal inset and single gold-brown rim are smaller than the study relief.",
+  "defects": [
+   "Broader segmental arch ornament and fine bronze line continuity remain open."
+  ],
+  "measurements": {
+   "springMetres": 2.655
+  },
+  "missing": false,
+  "unavailable": false
+ },
+ "D1": {
+  "feature": "Right timber post and lime plaster upper edge",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.715,
+   0,
+   0.285,
+   0.355
+  ],
+  "note": "The actual post and horizontal narrow plaster strip retain shell age and variation. The study shows richer locally reparative finish and a warmer material balance.",
+  "defects": [
+   "Study timber/grain contrast and surface weathering differ from the ray renderer."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "A2": {
+  "feature": "Adjacent window bars, jamb relief and plaster band",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0,
+   0.31,
+   0.27,
+   0.37
+  ],
+  "note": "Existing leaded glazing and timber frames preserved; adjacent masonry jamb adds stepped inlay. Real small gold-brown faces are incomplete in places; the primary patina stepped pattern reads clearly.",
+  "defects": [
+   "Complete inlay continuity and add small worn carved steps at capitals."
+  ],
+  "measurements": {
+   "openingClearWidthMetres": 1.16
+  },
+  "missing": false,
+  "unavailable": false
+ },
+ "B2": {
+  "feature": "Left stone shaft, stepped motifs and glazing",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.315,
+   0.31,
+   0.205,
+   0.37
+  ],
+  "note": "Broad freestone shaft carries a readable cool glaze square and mirrored low-relief steps. Study shows finer relief/chisel marks and a more varied stone surface.",
+  "defects": [
+   "Fine inset lines partially lost; carved step relief currently thin planar inlay."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "C2": {
+  "feature": "Right stone shaft with leaded panes",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.51,
+   0.31,
+   0.2,
+   0.37
+  ],
+  "note": "The same window frame and right column align; inlay square and stepped motifs sit in a structural shaft. Study warmer and richer in accents.",
+  "defects": [
+   "Current planar inlay lacks deeply carved step edges; fine gold line discontinuity."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "D2": {
+  "feature": "Wet wall plaster beside structural oak",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.71,
+   0.31,
+   0.29,
+   0.37
+  ],
+  "note": "Ochre plaster, brick repairs, post depth and running trim remain. The study has more coherent humidity streaks; actual texture has patchier large stains.",
+  "defects": [
+   "Improve humidity gradients and material variation in a future indoor finish pass."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "A3": {
+  "feature": "Adjacent sill corbel, plinth, timber base and clay floor",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0,
+   0.64,
+   0.27,
+   0.36
+  ],
+  "note": "The window corbel and masonry floor contact are now clear. Stone skirting ends at oak post and floor planes stay continuous.",
+  "defects": [
+   "Study corbels have deeper stepped silhouettes and more intricate profile."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "B3": {
+  "feature": "Lower left plinth and actual supporting stone corbel",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.3,
+   0.64,
+   0.22,
+   0.36
+  ],
+  "note": "A stacked floor-founded plinth and masonry brackets replace the first trial's intersecting timber brackets; actual clay tile repairs retain color across cuts.",
+  "defects": [
+   "Study plinth has weathered chips and warmer highlights; actual form is simple."
+  ],
+  "measurements": {
+   "maximumCoursingGapMetres": 0.004
+  },
+  "missing": false,
+  "unavailable": false
+ },
+ "C3": {
+  "feature": "Right corbel and stepped base, worn tile",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.51,
+   0.64,
+   0.205,
+   0.36
+  ],
+  "note": "Sill supported on stepped stone brackets, right pillar now reaches the floor and ties into the base band. Study ornament and weathering are denser.",
+  "defects": [
+   "Corbel inlays remain shallow; plaster from original shell is patchy."
+  ],
+  "measurements": {
+   "maxFloorCutHeightDeltaMetres": 0.000253
+  },
+  "missing": false,
+  "unavailable": false
+ },
+ "D3": {
+  "feature": "Post foot, skirting and clay tile transition",
+  "image": "Reveals-0-grey.jpg",
+  "rect": [
+   0.715,
+   0.64,
+   0.285,
+   0.36
+  ],
+  "note": "Actual dark stone band abuts wooden post, terminating at the door datums elsewhere. Reduced cut keeps clay/smoked materials at matching floor datums.",
+  "defects": [
+   "Tile joints and plinth weather layer need richer local wear."
+  ],
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ }
+}

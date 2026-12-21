@@ -95,8 +95,18 @@ def _shade(f, z):
             f.beam('bronze',l[-1],r[-1],.016,.014)
 
 
-def factor(f):
-    """DresFactor, two lifts with blind crest, ready for streets.leaf."""
+def factor(f, *, sheltered=()):
+    """DresFactor, two lifts with blind crest, ready for streets.leaf.
+
+    Sheltered selects party sides next to a load-bearing link arch.
+    Omit both loose shades at that side, because the masonry occupies the
+    projected shade volume. The window, door, frame and party-wall geometry
+    retain their dimensions. Callers must independently confirm a dry, passable
+    join and clearance against the actual surrounding triangles.
+    """
+    sheltered=tuple(sheltered)
+    if any(s not in (-1,1) for s in sheltered) or len(set(sheltered))!=len(sheltered):
+        raise ValueError("Sheltered factor sides must be unique -1 or +1")
     _wall(f,-HALF,HALF,HEAD)
     f.socket('load',0,.455,0)
     # Bed into both jambs and meet street and inner landing at z=0.
@@ -121,8 +131,9 @@ def factor(f):
         with f.at(2.127*s):
             _lancet(f,0,.92,.577,1.914,.72,.111)
             _lancet(f,0,3.95,.517,4.914,.91,.114)
-            _shade(f,3.359)
-            _shade(f,6.234)
+            if s not in sheltered:
+                _shade(f,3.359)
+                _shade(f,6.234)
         # Tapered plaster wind-cheeks at party lines.
         f.loft('ochre', [[(x*s,y,z) for x,y in [(a,b),(3.18,b),(3.18,b+.49),(a,b+.49)]][::s]
                          for z,a,b in [(.632,2.713,-.145),(6.795,2.854,.461)]])

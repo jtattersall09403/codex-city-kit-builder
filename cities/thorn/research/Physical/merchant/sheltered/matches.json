@@ -1,0 +1,170 @@
+{
+ "A1": {
+  "feature": "Left awning, wall brackets and pointed lancet",
+  "image": "apron.jpg",
+  "rect": [
+   0.0,
+   0,
+   0.32,
+   0.31
+  ],
+  "note": "Brackets physically meet wall and canopy; cloth ends before link.",
+  "defects": [
+   "Actual canvas lacks loose scallops, detailed plate bolts and folded edging; visible timber cross section is simple."
+  ]
+ },
+ "B1": {
+  "feature": "Short awning and upper lancet at spring",
+  "image": "detail.jpg",
+  "rect": [
+   0.22,
+   0.0,
+   0.38,
+   0.43
+  ],
+  "note": "Upper opening and two protected zones are represented.",
+  "defects": [
+   "Generated extra short awning has zero sampled viable positions; four intentional omissions provide arch/ window clearance. Upper sill has weaker bevel and patina."
+  ]
+ },
+ "C1": {
+  "feature": "Stone arch crown, courses and soffit",
+  "image": "apron.jpg",
+  "rect": [
+   0.53,
+   0,
+   0.39,
+   0.33
+  ],
+  "note": "Actual span and stone segmentation match shape.",
+  "defects": [
+   "Missing contrasting voussoirs, lichen and deep course articulation; some dark undersurface joints regular."
+  ]
+ },
+ "D1": {
+  "feature": "Opposite spring onto wall or pier",
+  "image": "apron.jpg",
+  "rect": [
+   0.83,
+   0.0,
+   0.17,
+   0.4
+  ],
+  "note": "Actual crown lands on continuing western masonry.",
+  "defects": [
+   "Original upper west bearing deficit remains; more accurate corbel/profile needed."
+  ]
+ },
+ "A2": {
+  "feature": "Left lancet lattice, sill and trim",
+  "image": "apron.jpg",
+  "rect": [
+   0.0,
+   0.1,
+   0.23,
+   0.42
+  ],
+  "note": "Physical lancet, mullions and projecting sill reproduce rhythm.",
+  "defects": [
+   "Recesses are black, glazing/warmed interior light and finer window profiles absent."
+  ]
+ },
+ "B2": {
+  "feature": "Pointed plank entry, strap hinges and rings",
+  "image": "apron.jpg",
+  "rect": [
+   0.21,
+   0.11,
+   0.27,
+   0.54
+  ],
+  "note": "Pointed opening, four strap hinge members, paired ring handles and planks exist.",
+  "defects": [
+   "Study bolts, plank irregularity and realistic wood edge distress exceed actual; actual lacks recessed trim depth."
+  ]
+ },
+ "C2": {
+  "feature": "Two unawned sheltered lancets under the link",
+  "image": "other.jpg",
+  "rect": [
+   0.21,
+   0.4,
+   0.7,
+   0.6
+  ],
+  "note": "New measured clearances separate the arch and jambs; bearing landing readable from reverse.",
+  "defects": [
+   "Stone should show chipped course edges and a more deliberate impost; some remaining aperture is featureless black."
+  ]
+ },
+ "D2": {
+  "feature": "Outer door, surviving outer shade, pot and wall edge",
+  "image": "apron.jpg",
+  "rect": [
+   0.69,
+   0.23,
+   0.31,
+   0.43
+  ],
+  "note": "Outer shade remains independent of link with adjacent door and planted vessel.",
+  "defects": [
+   "Pot/plant lacks fine botanical complexity, wood lacks scallop, brass edge and bolt articulation."
+  ]
+ },
+ "A3": {
+  "feature": "Stepped stone approach and plinth end",
+  "image": "apron.jpg",
+  "rect": [
+   0,
+   0.5,
+   0.25,
+   0.5
+  ],
+  "note": "Physical stepped approach and slab face visible.",
+  "defects": [
+   "Study irregular rounded nosings, eroded corner and puddling absent; grey edge profile is too uniform."
+  ]
+ },
+ "B3": {
+  "feature": "Planar sill of occupied frontage and facade feet",
+  "image": "apron.jpg",
+  "rect": [
+   0.15,
+   0.45,
+   0.47,
+   0.43
+  ],
+  "note": "Dirty green-grey base and pronounced retaining courses survive assembly.",
+  "defects": [
+   "Generated narrow jade-gold frieze and fine joints missing; study base stone worn in pockets, actual stripes pronounced."
+  ]
+ },
+ "C3": {
+  "feature": "Lower wet retaining masonry and coping",
+  "image": "apron.jpg",
+  "rect": [
+   0.45,
+   0.6,
+   0.34,
+   0.4
+  ],
+  "note": "Actual vertical streaking and course breaks exist.",
+  "defects": [
+   "Joint depth/irregularity and moss distribution too repetitive; flood marks and damp variation less fine."
+  ]
+ },
+ "D3": {
+  "feature": "Continuation of coping, retaining end and grade",
+  "image": "apron.jpg",
+  "rect": [
+   0.72,
+   0.58,
+   0.28,
+   0.42
+  ],
+  "note": "Coping continues across row, visible end not covered by water.",
+  "defects": [
+   "At lower edge sample scope exposes empty backing; actual terrain and distant space await construction. Study paving/stone modules more varied."
+  ]
+ }
+}

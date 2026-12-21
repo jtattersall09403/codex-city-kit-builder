@@ -1,0 +1,191 @@
+{
+ "A1": {
+  "feature": "Upper range coping, arch and projecting eaves",
+  "image": "hearing.jpg",
+  "rect": [
+   0.075,
+   0.325,
+   0.385,
+   0.275
+  ],
+  "note": "Real upper room and sky silhouette, both occupied storeys read from human height.",
+  "defects": [
+   "Study has additional return, small woody foliage and roof treatments; no plant arrangement here.",
+   "Roof platform above gallery has enclosure but access to subsequent district tier remains to be designed."
+  ],
+  "missing": false
+ },
+ "B1": {
+  "feature": "Canopy capitals, plaster and upper aperture",
+  "image": "hearing.jpg",
+  "rect": [
+   0.15,
+   0.39,
+   0.308,
+   0.15
+  ],
+  "note": "Actual four-post supported canopy with joists and timber capitals, upper window and door.",
+  "defects": [
+   "Study has draped cloth, deeper carving, lanterns and later planting.",
+   "Upper pointed fanlight reads black; missing radial division or glazing."
+  ],
+  "missing": false
+ },
+ "C1": {
+  "feature": "Pylon crest, stone cap and stepped frieze",
+  "image": "crest.jpg",
+  "rect": [
+   0.05,
+   0.04,
+   0.9,
+   0.78
+  ],
+  "note": "Existing authorized bronze crest reused unchanged; structural pylon crown in true dimensions.",
+  "defects": [
+   "Generated study invented a larger turquoise crest; retain the original bronze one.",
+   "Stone frieze scale and weathering are less articulated."
+  ],
+  "missing": false
+ },
+ "D1": {
+  "feature": "Second skyline pylon",
+  "image": "crest.jpg",
+  "rect": [
+   0.05,
+   0.04,
+   0.9,
+   0.78
+  ],
+  "note": "Single lower tower shown; alternative second pylon dimensions independently tested but no second tower in this coupon.",
+  "defects": [
+   "Tiered composition and second tower belong to actual district assembly."
+  ],
+  "missing": true
+ },
+ "A2": {
+  "feature": "Terrace open rail and canopy join",
+  "image": "hearing.jpg",
+  "rect": [
+   0.014,
+   0.405,
+   0.45,
+   0.4
+  ],
+  "note": "Solid posts and lattice return, conservative blocking collision, supported lower and upper terrace protections.",
+  "defects": [
+   "Study has more massive stone balusters and planted urns; no planting or lantern fixtures here.",
+   "End water outlet shown, but connection to roof waterway pending."
+  ],
+  "missing": false
+ },
+ "B2": {
+  "feature": "Bonded corner, cornice, recessed lower openings",
+  "image": "hearing.jpg",
+  "rect": [
+   0.002,
+   0.55,
+   0.49,
+   0.235
+  ],
+  "note": "Actual plaster battered face, corner bond, two real masonry jambs, pointed door and arcade; collision bores verified.",
+  "defects": [
+   "Study has stronger jamb plinths/quoins and darker, irregular plaster loss.",
+   "Existing near window head appears empty black; glazing/division needed."
+  ],
+  "missing": false
+ },
+ "C2": {
+  "feature": "Deep pointed pylon opening",
+  "image": "roof.jpg",
+  "rect": [
+   0.04,
+   0.015,
+   0.96,
+   0.96
+  ],
+  "note": "Real 5.7m deep arch supports actual crown; on upper datum 22.6m, with protected front edge. Generated ground-level tower conflicts with approved measured plan.",
+  "defects": [
+   "Study has interior rafters, hanging lanterns, stone cladding through reveal; these are absent.",
+   "Pylon reveals have extensive plain plaster and a pale outer strip; richer construction needed."
+  ],
+  "missing": false
+ },
+ "D2": {
+  "feature": "Pylon foot, solid terrace seat and adjoining guard",
+  "image": "side.jpg",
+  "rect": [
+   0.16,
+   0.29,
+   0.81,
+   0.52
+  ],
+  "note": "Actual crown bears above lower continuous piers, terrace guards and verified stair turn. Held alternate upper tower fit tested separately.",
+  "defects": [
+   "Reference contains more layered skyline and planters; site-scale assembly outstanding."
+  ],
+  "missing": false
+ },
+ "A3": {
+  "feature": "Public stair cheek, bronze bowl and stair joint",
+  "image": "main-stair.jpg",
+  "rect": [
+   0.0,
+   0.407,
+   0.45,
+   0.593
+  ],
+  "note": "Actual eight-metre civic flight and connected upper landing. Reused civic stair cheek, stone courses, steps and bronze bowl; actual held-back human-eye view.",
+  "defects": [
+   "Bowl has simpler profile and surface than study; step edges and stone base stains weaker.",
+   "No drain between building foot and paved landing yet."
+  ],
+  "missing": false
+ },
+ "B3": {
+  "feature": "Stone step nosings and supported approach",
+  "image": "main-stair.jpg",
+  "rect": [
+   0.23,
+   0.564,
+   0.55,
+   0.436
+  ],
+  "note": "Actual stair treads, stone edges and bond in front of protected upper terrace. This compares the stair construction rather than the unrelated window.",
+  "defects": [
+   "Study shows building-foot drain grating and wet base; no connection yet present in this coupon.",
+   "Study stone detail sharper and more uneven."
+  ],
+  "missing": false
+ },
+ "C3": {
+  "feature": "Paving and stair arrival",
+  "image": "hearing.jpg",
+  "rect": [
+   0.355,
+   0.79,
+   0.63,
+   0.2
+  ],
+  "note": "Continuous supported flag apron with reused heritage public stair outside first frame; side stair actually visible and measured separately.",
+  "defects": [
+   "Reference shows public steps closer to foreground; camera sees upper landing.",
+   "Actual flag joints and muddy accumulations need more contrast and authored repair variation."
+  ],
+  "missing": false
+ },
+ "D3": {
+  "feature": "Public stair end bowl and approach",
+  "image": "main-stair.jpg",
+  "rect": [
+   0.69,
+   0.435,
+   0.31,
+   0.565
+  ],
+  "note": "Actual bronze bowl and supported side cheek with 8m clear stair. Planted urn and participant are future dressing, no dressing credit here.",
+  "defects": [
+   "Bowl lacks carved floral or angular relief; study planted urn remains missing."
+  ],
+  "missing": false
+ }
+}

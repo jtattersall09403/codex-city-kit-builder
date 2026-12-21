@@ -1,0 +1,854 @@
+{
+ "study": "1961478662b7613fcb434d61736b4862bbbfc7dfc61bb18c5f98d740d2181ecf",
+ "assignments": "a7f71306305b313120de97f9a698a03c3aebf631ca45539039a0a34a8d79bffc",
+ "frames": {
+  "apron-grey.jpg": "465d5667589eb234e1f638e94abe095c12ce2cd9cd03706f99af926645c71fcb",
+  "apron.jpg": "52cf0b167efd97b480dab81e0f1767cc2c43befde40f3232eb717d05636184d3",
+  "apron-mid.jpg": "d0ecfbbfa8c45e65b10999913eaee9fcc3e7350e6051d552168bd778593c47e3",
+  "detail-grey.jpg": "55bc7ad429da1c8dbc801e2c53c1e293e420b2e92b8c2a028a2b5cfdf66e04c9",
+  "detail.jpg": "20efb6ef8b9185c055af4ec800ccebdc614b56ee9d30aeec39b07ffc50ebfc44",
+  "other-grey.jpg": "a58e10a63d062a3f79029a4fdd3d82166b0860114261628fae00be1019c4310c",
+  "other.jpg": "ccf37c55fbfc28df5e922cf76b1faadbc22b13e9e81bf95952ec0416eb9b1aaa",
+  "street-grey.jpg": "3ee85c4daba08e2416b5ac97f4d366f4af489fd43a5e867430d90fc927862589",
+  "street.jpg": "2b52b0af0bab40fbf655c2b94fff41343669eedce0d47832eaa72c38633477a5",
+  "street-mid.jpg": "65180b57063ecc746ab897ca108eaeb5c6201734e8d9c860b06ba7d6ddbe8269"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    0,
+    359,
+    261
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "45c016e82cf2e62245efb708b78df018767efc0e302d47c06088a342e1d0bcb0"
+    },
+    "actualTile": {
+     "file": "actual/A1.png",
+     "size": [
+      359,
+      261
+     ],
+     "sha256": "92f8be55403f86d508a0fff90022f2f72da53cb4bde48945c239709e9322d404"
+    },
+    "zoom": {
+     "file": "grid/A1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "999fc8f8ebdd76089930f59a0790f048bceee7c12724143106f70932dce78dbf"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "45c016e82cf2e62245efb708b78df018767efc0e302d47c06088a342e1d0bcb0"
+    },
+    "actualTile": {
+     "file": "actual/A1.png",
+     "size": [
+      359,
+      261
+     ],
+     "sha256": "7db1c9cdb4c472475b1213033faddc4d4bb728e3ef6bd63c744085f32901e0fa"
+    },
+    "zoom": {
+     "file": "grid/A1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "543d6bca14446fd9230571d0f8d3dbe198354ccea1f019a1bd5d3605f36f29d1"
+    }
+   }
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    246,
+    0,
+    672,
+    362
+   ],
+   "finish": "detail.jpg",
+   "grey": "detail-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "17a3c503fc9fe1229e213efef086f56b0edcc957b0584b31aedbb1ce215042e2"
+    },
+    "actualTile": {
+     "file": "actual/B1.png",
+     "size": [
+      426,
+      362
+     ],
+     "sha256": "8a78c34669df402209880278f67ebd0864f844d98d96c3ea009f42d3bf8f7f20"
+    },
+    "zoom": {
+     "file": "grid/B1.jpg",
+     "size": [
+      2625,
+      1138
+     ],
+     "sha256": "d18c604ede6d31c3bb7c82c550a3ca42d4f99415fe6e0639909b13824fd2e37b"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "17a3c503fc9fe1229e213efef086f56b0edcc957b0584b31aedbb1ce215042e2"
+    },
+    "actualTile": {
+     "file": "actual/B1.png",
+     "size": [
+      426,
+      362
+     ],
+     "sha256": "d79f012e8e3c24fdf2ab1b7e4f32f2e94837b5ee69bfa975d977e0d750640c88"
+    },
+    "zoom": {
+     "file": "grid/B1.jpg",
+     "size": [
+      2625,
+      1138
+     ],
+     "sha256": "0d3d89f2048f1a1254cf9364a005ad1f0edef52d356bfce44e797826e0045b0f"
+    }
+   }
+  },
+  "C1": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    593,
+    0,
+    1031,
+    278
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "d61dcdef3fad53e9809f5d9f79e85d5e0ead05de37ebac815833b433ab0b4e40"
+    },
+    "actualTile": {
+     "file": "actual/C1.png",
+     "size": [
+      438,
+      278
+     ],
+     "sha256": "87aa7c0cd6c84a139aff302ec62dd62fc90f80c985b268077b09f50f77210961"
+    },
+    "zoom": {
+     "file": "grid/C1.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "cd8c60555f86f849881e2456b0d899097bc88b62f4d3dabd5aa60fa23e7c6606"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "d61dcdef3fad53e9809f5d9f79e85d5e0ead05de37ebac815833b433ab0b4e40"
+    },
+    "actualTile": {
+     "file": "actual/C1.png",
+     "size": [
+      438,
+      278
+     ],
+     "sha256": "2c298f1b94d2a82d4abc69d7e43d4a1b24a7454da99b9769efe6574c22f727b0"
+    },
+    "zoom": {
+     "file": "grid/C1.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "6261845d60f368da0ab59350361f34468f5db1cfc99d746ad5ea43bdfcadb5c1"
+    }
+   }
+  },
+  "D1": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    929,
+    0,
+    1120,
+    336
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "4217b91d2d8ca482e093451a59855940e552f37399bd99c5530a4cae4d635228"
+    },
+    "actualTile": {
+     "file": "actual/D1.png",
+     "size": [
+      191,
+      336
+     ],
+     "sha256": "1863e8ba9340fa620113129a92a465c646c90dd0ccbcf684910bae93302d3535"
+    },
+    "zoom": {
+     "file": "grid/D1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "e451635c6f1fa5d3e2bb4aa228b0dda4c9e41f0fa7ba5557cfbd089306545190"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "4217b91d2d8ca482e093451a59855940e552f37399bd99c5530a4cae4d635228"
+    },
+    "actualTile": {
+     "file": "actual/D1.png",
+     "size": [
+      191,
+      336
+     ],
+     "sha256": "79657c5aee76a2c188c3c2425aa1d22ba5688b099cb4eded05bc03a1db283e78"
+    },
+    "zoom": {
+     "file": "grid/D1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "9fb3fe03105bffa41cb32a7fc7faa4976cb51b14e22c0b747f00b13911e2c286"
+    }
+   }
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    0,
+    84,
+    258,
+    437
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "1822850515859fce9a7664f49f2c5163afd9459c736d66ce679eb80870187554"
+    },
+    "actualTile": {
+     "file": "actual/A2.png",
+     "size": [
+      258,
+      353
+     ],
+     "sha256": "8cc8fb52cab5d95fb32d32ed1cf43bf9ecc29a864f3cfccb056ba878de8f4494"
+    },
+    "zoom": {
+     "file": "grid/A2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "cc235f57d4f39c1917814bee5d9170348267e75b5d72364a93f8f2f112d537af"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "1822850515859fce9a7664f49f2c5163afd9459c736d66ce679eb80870187554"
+    },
+    "actualTile": {
+     "file": "actual/A2.png",
+     "size": [
+      258,
+      353
+     ],
+     "sha256": "3b4d70a3c3bbda7de104286e811bdbf7822076c6da3614ff2af18f8ce1da83be"
+    },
+    "zoom": {
+     "file": "grid/A2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "9c42dcbb2d822dd092f9a9878babfb798937b28665a011331bb55d208cae2df5"
+    }
+   }
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    235,
+    92,
+    538,
+    546
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "73cf54e428659d02b9d18380aaea05afa6ede6456f2c332a845a42614150708e"
+    },
+    "actualTile": {
+     "file": "actual/B2.png",
+     "size": [
+      303,
+      454
+     ],
+     "sha256": "802a14dd657945da38512497fcac042baa0b34b39659b56629927b9874b87019"
+    },
+    "zoom": {
+     "file": "grid/B2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "5939a8de1bfc938d62acbca90dc3e96975bf2f20413491df50d1d3eb0387a874"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "73cf54e428659d02b9d18380aaea05afa6ede6456f2c332a845a42614150708e"
+    },
+    "actualTile": {
+     "file": "actual/B2.png",
+     "size": [
+      303,
+      454
+     ],
+     "sha256": "0dc54cfa1030dbb63bf62ee56f55e4ac43ccc079e80a9971b4938a6e9da3af53"
+    },
+    "zoom": {
+     "file": "grid/B2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "08e3674fdef7f010aa809c80a6a3e51df2793d73c3c24fdaf58abac6547e1c5d"
+    }
+   }
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    235,
+    336,
+    1020,
+    840
+   ],
+   "finish": "other.jpg",
+   "grey": "other-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "c9ccb4a73c10db1fa261ce584ecc93f33ba7603fe156f755bc57726822edb258"
+    },
+    "actualTile": {
+     "file": "actual/C2.png",
+     "size": [
+      785,
+      504
+     ],
+     "sha256": "9c286e272c1e9ca3cc50adbab7612204fa4b599d1f31a4199a436c21c642420d"
+    },
+    "zoom": {
+     "file": "grid/C2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "52dab152fe307abb9218eb004630af44eae4f1b6b5afc739ffb76ec44d7d1008"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "c9ccb4a73c10db1fa261ce584ecc93f33ba7603fe156f755bc57726822edb258"
+    },
+    "actualTile": {
+     "file": "actual/C2.png",
+     "size": [
+      785,
+      504
+     ],
+     "sha256": "ac05c077aed0cad31490f37c4accfe55dfcd64ed49cff510a94f899ed57a1a76"
+    },
+    "zoom": {
+     "file": "grid/C2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "d693d843bc1f557eefc3e0f0ba0808593fb8fe1485122abe537fad4d2196a467"
+    }
+   }
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    772,
+    193,
+    1120,
+    555
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "68e0c34f20e75ead871ba6293a8c6ae45d68edbea27bd2de43c7f56335218b05"
+    },
+    "actualTile": {
+     "file": "actual/D2.png",
+     "size": [
+      348,
+      362
+     ],
+     "sha256": "bd74f630c9e7ca8340e35f1e25bb0fc8a4ce8933258b73d4246e3e9717b8dddd"
+    },
+    "zoom": {
+     "file": "grid/D2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "0a482f8a4cdc9965fb1c7e128747732e9ce9760cdf6b4349f20ce4061c3f8aed"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "68e0c34f20e75ead871ba6293a8c6ae45d68edbea27bd2de43c7f56335218b05"
+    },
+    "actualTile": {
+     "file": "actual/D2.png",
+     "size": [
+      348,
+      362
+     ],
+     "sha256": "f1a8c9c9cf5fb252f015e69e2a262fae810fb8e45ac7652d80e7adac53ab0dd0"
+    },
+    "zoom": {
+     "file": "grid/D2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "ce3cb363a7167560b934040692ad7d4d8f86a23ba5845293f9b7cdc8d360a705"
+    }
+   }
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    0,
+    420,
+    280,
+    840
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "56a0b3d0f4291b74310652562e69b0c6e7dd6ffc8fb6b7be98b9d62e037fa213"
+    },
+    "actualTile": {
+     "file": "actual/A3.png",
+     "size": [
+      280,
+      420
+     ],
+     "sha256": "f14da171a7fa07995ab01ab2f3834aa8249766022a15d8b960c3524d7227ed3a"
+    },
+    "zoom": {
+     "file": "grid/A3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "da3e64f4b4906022b2e90af80db2e48eca9e11501928862b11764153787aeea1"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "56a0b3d0f4291b74310652562e69b0c6e7dd6ffc8fb6b7be98b9d62e037fa213"
+    },
+    "actualTile": {
+     "file": "actual/A3.png",
+     "size": [
+      280,
+      420
+     ],
+     "sha256": "9f44f9d41c198c0c534eb080e479157f94f20ac36f5d8a0f5e2bf45cbbe752e4"
+    },
+    "zoom": {
+     "file": "grid/A3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "feb95a159e33495cf33fd3d21254de70560ee16e1d2c9a66f11360844eaeb94a"
+    }
+   }
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    168,
+    378,
+    695,
+    740
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "6d769bf09d9238a84235434b6ef5d8f34d7c86e49bc2532496ae3f3629a116f2"
+    },
+    "actualTile": {
+     "file": "actual/B3.png",
+     "size": [
+      527,
+      362
+     ],
+     "sha256": "fe7819ce1b16eedfb4adcfc658939be62db7b907640b026699adb8cac4585d21"
+    },
+    "zoom": {
+     "file": "grid/B3.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "6c4681e0000577ed579d2eba6f05c850bfb490b324990979bf44e9234bacff96"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "6d769bf09d9238a84235434b6ef5d8f34d7c86e49bc2532496ae3f3629a116f2"
+    },
+    "actualTile": {
+     "file": "actual/B3.png",
+     "size": [
+      527,
+      362
+     ],
+     "sha256": "e6af2bcf89538c87cf2f1829b6e1a5801311073e57558718f90ddcbd5a5e50f6"
+    },
+    "zoom": {
+     "file": "grid/B3.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "57690de4073475d0d18be3ef5ee8303dad652c4ffda30b04ad3f8d8cf4f7edb8"
+    }
+   }
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    504,
+    504,
+    885,
+    840
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "468758faf30a5fe6a579d04ad338b80d0ea0a496fb67ea2b043315f812e53060"
+    },
+    "actualTile": {
+     "file": "actual/C3.png",
+     "size": [
+      381,
+      336
+     ],
+     "sha256": "12c59a870b5cabd1cc6a7cf85f0bcc7ffa4182e86df5e1c95c61692e79f8bae1"
+    },
+    "zoom": {
+     "file": "grid/C3.jpg",
+     "size": [
+      2355,
+      1138
+     ],
+     "sha256": "3676ab0ff11bbaba047923d3f65da78072d0423cafabcc172082b01c5fc8a6c0"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "468758faf30a5fe6a579d04ad338b80d0ea0a496fb67ea2b043315f812e53060"
+    },
+    "actualTile": {
+     "file": "actual/C3.png",
+     "size": [
+      381,
+      336
+     ],
+     "sha256": "0e6381aadc3eb9ad648938de21b76c43904f3ce51626c38023dbe921cbf5faf3"
+    },
+    "zoom": {
+     "file": "grid/C3.jpg",
+     "size": [
+      2355,
+      1138
+     ],
+     "sha256": "e98ecb1c931cd93377016692ca9300d45878074e05f67d160deef848d21057ca"
+    }
+   }
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    806,
+    487,
+    1120,
+    840
+   ],
+   "finish": "apron.jpg",
+   "grey": "apron-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "a10532641bb3a9c1d48b221d0965e9d95e6debe277b828c42bcf5aebfe165a6b"
+    },
+    "actualTile": {
+     "file": "actual/D3.png",
+     "size": [
+      314,
+      353
+     ],
+     "sha256": "15aef64b1ea2ebe3aad2e03311b69e25c6df86c7ac8f327bf63c6a6fde511375"
+    },
+    "zoom": {
+     "file": "grid/D3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "e0f86ebc0e06ee2a2b1819ee07f75ab1864a9963add4faa041afd9e9d55e4504"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "a10532641bb3a9c1d48b221d0965e9d95e6debe277b828c42bcf5aebfe165a6b"
+    },
+    "actualTile": {
+     "file": "actual/D3.png",
+     "size": [
+      314,
+      353
+     ],
+     "sha256": "105f7b34e48a5b8f39257f77d42b0cea71d620edd6eca6844f046417ede16a6a"
+    },
+    "zoom": {
+     "file": "grid/D3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "e5fea5dc80b379da3452f9ebc5e20dfc6b4ce1f6dc5206401bfb41bb58f88dae"
+    }
+   }
+  }
+ },
+ "finishCounts": {
+  "matched": 12
+ },
+ "finishArchiveSha256": "e56e81d9e09ef0f12dd013c867a100d161abd86cd5334cd9a1a14c8e1f0b6c19",
+ "greyCounts": {
+  "matched": 12
+ },
+ "greyArchiveSha256": "2a6cd30141c45cb2fd7974e312510124fdd4fc5a837dfeb43ba6490ef65a94ef"
+}

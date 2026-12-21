@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:24 UTC** · Moved StoneMarket beside the eastern stilt deck, authored court and protected existing WaterGate route, retained all mapped roles; exact merchant mesh recheck and plan tests pass. First reusable Velothi crown/drum trial passes near/mid/collision routes and roof probes at three scales; surface finish, deeper carvings, site and runtime still open.
+**2026-12-21 14:33 UTC** · Proved the first occupied palace tier and pylon with eleven walking destinations, repaired the sheltered merchant link with actual 51.2mm window clearance and preserved pack checks, and built floor-founded Dres interior jambs plus matched near/mid clay pavement. Three room variants and Gideon default stock regressions pass. Further detailing, western link cap, actual district, furnishings and runtime remain open.
 
-![Latest workshop render](../research/Physical/velothi/front-near.jpg)
+![Latest workshop render](../research/Physical/palace/tier/main-stair.jpg)
 
 **Next checks**
 
-- L1-01 · Continue occupied palace tier and pylon bearing and integrate the measured Velothi crown variants, with richer carved masonry and aged gold/brass finish. Prove the new eastern hall podium and route via existing WaterGate, retaining functions and the dry approach. Fix merchant awning/link contact, water emitters, rill drainage and actual grade connection; build four setback volumes retaining nine use roles. Repeat native visual comparisons, geometry, both mesh streams, near/mid/far and export checks across all cultural and indoor families.
+- L1-01 · Refine palace pylon belts, carved gallery rail/fanlights and actual upper tier; shrine gold finish and physical dome edging; fix sheltered link west upper bearing while retaining 51 mm clearance and route/pack tests. Furnish representative Dres counter and other actual room families, preserving reservations and verified native bindings. Complete the cistern through open spouts and water/rill handoff, grade joins, setback volumes and nine uses. Repeat native comparisons, actual geometry, contact, routes and near/mid/far/export checks across all cultures and both sites.
 
-[Blocks](../blocks/README.md) · [eastern.png](../blocks/eastern.png) · [matches.json](../blocks/eastern-review/matches.json) · [shore-wide-fit.json](../blocks/alternatives/shore-wide-fit.json) · [Velothi](../research/Physical/velothi/README.md) · [receipt.json](../research/Physical/velothi/receipt.json) · [attachments.json](../research/Physical/velothi/attachments.json) · [front-near.jpg](../research/Physical/velothi/front-near.jpg)
+[Tier](../research/Physical/palace/tier/README.md) · [receipt.json](../research/Physical/palace/tier/receipt.json) · [attachments.json](../research/Physical/palace/tier/attachments.json) · [review.md](../research/Physical/merchant/sheltered/review.md) · [bearings.json](../research/Physical/merchant/sheltered/bearings.json) · [attachments.json](../research/Physical/merchant/sheltered/attachments.json) · [Dresreveals](../research/Physical/L1-01/Indoor/DresReveals/README.md) · [measurements-assertions.json](../research/Physical/L1-01/Indoor/DresReveals/measurements-assertions.json) · [attachments.json](../research/Physical/L1-01/Indoor/DresReveals/attachments.json) · [main-stair.jpg](../research/Physical/palace/tier/main-stair.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../blocks/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/palace/tier/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 14:33 UTC** · 0/22 at target
+
+Proved the first occupied palace tier and pylon with eleven walking destinations, repaired the sheltered merchant link with actual 51.2mm window clearance and preserved pack checks, and built floor-founded Dres interior jambs plus matched near/mid clay pavement. Three room variants and Gideon default stock regressions pass. Further detailing, western link cap, actual district, furnishings and runtime remain open.
+
+[Tier](../research/Physical/palace/tier/README.md) · [receipt.json](../research/Physical/palace/tier/receipt.json) · [attachments.json](../research/Physical/palace/tier/attachments.json) · [review.md](../research/Physical/merchant/sheltered/review.md) · [bearings.json](../research/Physical/merchant/sheltered/bearings.json) · [attachments.json](../research/Physical/merchant/sheltered/attachments.json) · [Dresreveals](../research/Physical/L1-01/Indoor/DresReveals/README.md) · [measurements-assertions.json](../research/Physical/L1-01/Indoor/DresReveals/measurements-assertions.json) · [attachments.json](../research/Physical/L1-01/Indoor/DresReveals/attachments.json) · [main-stair.jpg](../research/Physical/palace/tier/main-stair.jpg)
 
 **2026-12-21 14:24 UTC** · 0/22 at target
 

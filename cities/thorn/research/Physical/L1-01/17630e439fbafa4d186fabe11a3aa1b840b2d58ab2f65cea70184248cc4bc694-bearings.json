@@ -1,0 +1,203 @@
+{
+ "scope": "Recheck the eastern and western link bearing using both honest host masks.\n\nThis supplements the immutable initial sheltered trial report. The first\nbaseline bearing audit selected only FactorShelter hosts, which do not exist\nin the prior atlas. This tool rechecks both exact bakes including Factor.\n",
+ "report": "9a9de952b34c9f47be6e1a969c7c0c0d4dae0d91d824d1e2f6e567043fdf468f",
+ "source": "d962b43a044fe9ba84f6638c5cced5052b0ca71c2057e0fdf428436278376f89",
+ "results": {
+  "prior": {
+   "hashes": {
+    "city.json": "29a17c3f7286ca68f028cee9fbcb7c2b52c91982e3ab2ab700235e13dd094896",
+    "city0.bin": "31231547a80ce9e4723587e79220b9d03969fc341e5b428796a550d7399db4d4",
+    "city1.bin": "610eb5e967521af09dcb7a886f2967c9cabb003b6cbcb2a7a6e4821a05982646"
+   },
+   "ends": [
+    [
+     17.33,
+     0.52
+    ],
+    [
+     21.368801085141083,
+     -3.1862812921102037
+    ]
+   ],
+   "thickness_m": 0.7,
+   "bearing": {
+    "TilePass": {
+     "hosts": [
+      "TilePass"
+     ],
+     "atEnd": 58,
+     "endTotal": 65,
+     "minEmbedByHeight_m": [
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.105,
+      0.0,
+      0.0
+     ],
+     "heights_m": [
+      0.2,
+      0.55,
+      1.1,
+      1.7,
+      2.25,
+      2.5,
+      3.0,
+      3.5,
+      4.1,
+      5.0,
+      5.9,
+      6.8,
+      7.12
+     ],
+     "median_m": 0.35000000000000003
+    },
+    "Factor": {
+     "hosts": [
+      "Factor",
+      "Factor",
+      "Factor"
+     ],
+     "atEnd": 65,
+     "endTotal": 65,
+     "minEmbedByHeight_m": [
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.28,
+      0.13
+     ],
+     "heights_m": [
+      0.2,
+      0.55,
+      1.1,
+      1.7,
+      2.25,
+      2.5,
+      3.0,
+      3.5,
+      4.1,
+      5.0,
+      5.9,
+      6.8,
+      7.12
+     ],
+     "median_m": 0.35000000000000003
+    }
+   }
+  },
+  "candidate": {
+   "hashes": {
+    "city.json": "9037026d068e4bcce419f7fdc53dc37f19d3a6b6336a2bc8d8e13081c25c0441",
+    "city0.bin": "d8b4d2154657e35794c0499b1687c5dc6cc8570da7cac83ae12a9ef9b505d0e1",
+    "city1.bin": "b652a4a5c61aebb3d47bad54fb2d7b46c1a275f3e192a663a78954fb3957fdbe"
+   },
+   "ends": [
+    [
+     17.33,
+     0.52
+    ],
+    [
+     21.296301085141085,
+     -3.3118549756589473
+    ]
+   ],
+   "thickness_m": 0.58,
+   "bearing": {
+    "TilePass": {
+     "hosts": [
+      "TilePass"
+     ],
+     "atEnd": 58,
+     "endTotal": 65,
+     "minEmbedByHeight_m": [
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.0,
+      0.0
+     ],
+     "heights_m": [
+      0.2,
+      0.55,
+      1.1,
+      1.7,
+      2.25,
+      2.5,
+      3.0,
+      3.5,
+      4.1,
+      5.0,
+      5.9,
+      6.8,
+      7.12
+     ],
+     "median_m": 0.35000000000000003
+    },
+    "Factor": {
+     "hosts": [
+      "Factor",
+      "FactorShelterPlus",
+      "FactorShelterMinus"
+     ],
+     "atEnd": 65,
+     "endTotal": 65,
+     "minEmbedByHeight_m": [
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.35000000000000003,
+      0.19,
+      0.135
+     ],
+     "heights_m": [
+      0.2,
+      0.55,
+      1.1,
+      1.7,
+      2.25,
+      2.5,
+      3.0,
+      3.5,
+      4.1,
+      5.0,
+      5.9,
+      6.8,
+      7.12
+     ],
+     "median_m": 0.35000000000000003
+    }
+   }
+  }
+ }
+}

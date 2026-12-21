@@ -1,0 +1,792 @@
+{
+  "study": {
+    "path": "/tmp/thorn-room14/evidence/study.jpg",
+    "sha256": "14f0e0ebdb8413812449880fd30dcf7df1dd3d1bbcdd6d40f375d32dcbc9c68b",
+    "file": "sources/14f0e0ebdb8413812449880fd30dcf7df1dd3d1bbcdd6d40f375d32dcbc9c68b.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thorn-room14/pairs/finish.json",
+    "file": "matches.json",
+    "sha256": "8433c1753d4b9d5b7cfd90856b130dd66120b1425474de7c449214dba0a891ab"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Left return arch, wall tie and ceiling grain",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0,
+        0,
+        0.27,
+        0.355
+      ],
+      "note": "The same adjacent window arch and timber ceiling are present. The study has a broader stepped capital and somewhat richer relief; actual arch joint and tie are readable.",
+      "defects": [
+        "The old tie has less irregular grain and heavier dark value than the study."
+      ],
+      "measurements": {},
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "81fb6f4e79658339c379e644121f7bed4deef0a0c713882f9b028d59c7aaedf3"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        389,
+        384
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          389,
+          384
+        ],
+        "sha256": "2f42ea28608be17f392667125c4e14fcc5efe38a0e093b27899b9e427dc3d838"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2403,
+          1138
+        ],
+        "sha256": "701e67defd9f39b94dac5fe701fc50014ba709510e49ce302eda14d2d4c3bd4d"
+      }
+    },
+    "B1": {
+      "feature": "Left capital and arch spring under tie",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.27,
+        0,
+        0.25,
+        0.355
+      ],
+      "note": "The engaged jamb now carries the segmental arch at the measured spring. The header retains its true opening; the study capital is more deeply sculpted and detailed.",
+      "defects": [
+        "Study capital uses deeper carved shoulders and warmer weathered stone."
+      ],
+      "measurements": {
+        "springMetres": 2.655,
+        "sampledSpringGapMetres": 0
+      },
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "07561cd75a6a5a3a64472a641ee6ebee6606cdf333c44da3f85698668ac87b58"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        388,
+        0,
+        749,
+        384
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          361,
+          384
+        ],
+        "sha256": "6cc879a64b3cfa1e4ba7fcc6c64d71ddf09be688cd141a4e51827083e3a9b1e0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "54c92c664e33984327fc6a895e84fabe3e21d3313a066941ed83f657f3850757"
+      }
+    },
+    "C1": {
+      "feature": "Voussoir crown and right impost",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.5,
+        0,
+        0.225,
+        0.355
+      ],
+      "note": "The stone arch and right-bearing capital correspond. The actual restrained teal inset and single gold-brown rim are smaller than the study relief.",
+      "defects": [
+        "Broader segmental arch ornament and fine bronze line continuity remain open."
+      ],
+      "measurements": {
+        "springMetres": 2.655
+      },
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5e21779265a147e8a5ac027ec69b20d971e6346e5e4679683a7e6c255396cea2"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        720,
+        0,
+        1044,
+        384
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          324,
+          384
+        ],
+        "sha256": "5029ac2323b7f2e0d46f4987c6538501b97f50eca7825c62c60922e36aa5cb6f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4dc94f2f98b390437966a96e1cb7391fc2fd0517bd9bf1b44d7c8899142e824f"
+      }
+    },
+    "D1": {
+      "feature": "Right timber post and lime plaster upper edge",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.715,
+        0,
+        0.285,
+        0.355
+      ],
+      "note": "The actual post and horizontal narrow plaster strip retain shell age and variation. The study shows richer locally reparative finish and a warmer material balance.",
+      "defects": [
+        "Study timber/grain contrast and surface weathering differ from the ray renderer."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c5668e6ff3dc04f9e320b178de08aca51a4faac70589cb74dd0c7b63793c0ddb"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1029,
+        0,
+        1440,
+        384
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          411,
+          384
+        ],
+        "sha256": "d44ac44ed6c5f0ae065b273f01edf02ea24c31d67afd798c0a3355078d5de431"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2535,
+          1138
+        ],
+        "sha256": "10050b59565fc1cdcadcc365a56eb8aca358118e0436a8f6dd6cbd5a84bc713a"
+      }
+    },
+    "A2": {
+      "feature": "Adjacent window bars, jamb relief and plaster band",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0,
+        0.31,
+        0.27,
+        0.37
+      ],
+      "note": "Existing leaded glazing and timber frames preserved; adjacent masonry jamb adds stepped inlay. Real small gold-brown faces are incomplete in places; the primary patina stepped pattern reads clearly.",
+      "defects": [
+        "Complete inlay continuity and add small worn carved steps at capitals."
+      ],
+      "measurements": {
+        "openingClearWidthMetres": 1.16
+      },
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "bec6f1882448d7ea8dbd213de47d1d60143462c995a606427359078281e47e0a"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        0,
+        334,
+        389,
+        735
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          389,
+          401
+        ],
+        "sha256": "8744ad770bf35e0e1bbc88a7001c9e8df9697774c44a55c8b8a6efc146b6580c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2403,
+          1138
+        ],
+        "sha256": "37fcf9c7ecd12dec654f7674982bbabbc28f3592bedee8b837e071e45e51e4b7"
+      }
+    },
+    "B2": {
+      "feature": "Left stone shaft, stepped motifs and glazing",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.315,
+        0.31,
+        0.205,
+        0.37
+      ],
+      "note": "Broad freestone shaft carries a readable cool glaze square and mirrored low-relief steps. Study shows finer relief/chisel marks and a more varied stone surface.",
+      "defects": [
+        "Fine inset lines partially lost; carved step relief currently thin planar inlay."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "dc597e8c5496654b6dff49f0cc34866e1a9f573698342aeff3d58579e64610c7"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        453,
+        334,
+        749,
+        735
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          296,
+          401
+        ],
+        "sha256": "3d94f94230510c5718fffb96b0a76b5fe6d328c9d8f70bf23c4c9f53b08e78c8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "8a4b5ef9027ee797960c6d5a5e99917d089bd787a3dd0aa49fb35cb94b3bb311"
+      }
+    },
+    "C2": {
+      "feature": "Right stone shaft with leaded panes",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.51,
+        0.31,
+        0.2,
+        0.37
+      ],
+      "note": "The same window frame and right column align; inlay square and stepped motifs sit in a structural shaft. Study warmer and richer in accents.",
+      "defects": [
+        "Current planar inlay lacks deeply carved step edges; fine gold line discontinuity."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "ff22ad411dd19d8329dc2242959c35b7964c43bf3be373ef23d558b270559b16"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        734,
+        334,
+        1023,
+        735
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          289,
+          401
+        ],
+        "sha256": "ca5c9dd8344153f4421bf3b6b5959e3a3d11b9897bb0ab5873590c776645f9d5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "e69b8a99b20449ad256adb2242c0faa3402fca9bd170b660924eb5c8316e4c56"
+      }
+    },
+    "D2": {
+      "feature": "Wet wall plaster beside structural oak",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.71,
+        0.31,
+        0.29,
+        0.37
+      ],
+      "note": "Ochre plaster, brick repairs, post depth and running trim remain. The study has more coherent humidity streaks; actual texture has patchier large stains.",
+      "defects": [
+        "Improve humidity gradients and material variation in a future indoor finish pass."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "2f451b8b93a657f93de954fac6f4debda2657b8c8371b638746177df6c5ecd33"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1022,
+        334,
+        1440,
+        735
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          418,
+          401
+        ],
+        "sha256": "eb15be9fddc3ba28babbe3a62519337666cc9c3fb3429772b23599e0197ee002"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2577,
+          1138
+        ],
+        "sha256": "cbbedb1c434e5cd20a236a59e4a76529370c003624df09e34d6494a4e49cb74c"
+      }
+    },
+    "A3": {
+      "feature": "Adjacent sill corbel, plinth, timber base and clay floor",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0,
+        0.64,
+        0.27,
+        0.36
+      ],
+      "note": "The window corbel and masonry floor contact are now clear. Stone skirting ends at oak post and floor planes stay continuous.",
+      "defects": [
+        "Study corbels have deeper stepped silhouettes and more intricate profile."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "ff4baf3620484f7662e8c1eec1b13add84dc92f4f730f251bc228fb1548340f2"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        0,
+        691,
+        389,
+        1080
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          389,
+          389
+        ],
+        "sha256": "9c40f90571d0afcbb3882587bf4ce0da3cf437163dc5876c14d5816da767e975"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2403,
+          1138
+        ],
+        "sha256": "d20b7893c51e7d9a4bf2e5fd00e619f54c13941120fdfc7d8847c653b6cb7f0e"
+      }
+    },
+    "B3": {
+      "feature": "Lower left plinth and actual supporting stone corbel",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.3,
+        0.64,
+        0.22,
+        0.36
+      ],
+      "note": "A stacked floor-founded plinth and masonry brackets replace the first trial's intersecting timber brackets; actual clay tile repairs retain color across cuts.",
+      "defects": [
+        "Study plinth has weathered chips and warmer highlights; actual form is simple."
+      ],
+      "measurements": {
+        "maximumCoursingGapMetres": 0.004
+      },
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "edd5301f80cc3e934befc7b0e5a9e37c9288e87aab60e35b1a5a5ccfd19b8d7b"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        432,
+        691,
+        749,
+        1080
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          317,
+          389
+        ],
+        "sha256": "dfb456970c26a2c3f6a5f7ca23f546f09c98c8f9e42130f07683e9dce85be025"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "3c4be849948d04009bf00403113504f4f2554033b0ad73fe0978fb75a157039d"
+      }
+    },
+    "C3": {
+      "feature": "Right corbel and stepped base, worn tile",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.51,
+        0.64,
+        0.205,
+        0.36
+      ],
+      "note": "Sill supported on stepped stone brackets, right pillar now reaches the floor and ties into the base band. Study ornament and weathering are denser.",
+      "defects": [
+        "Corbel inlays remain shallow; plaster from original shell is patchy."
+      ],
+      "measurements": {
+        "maxFloorCutHeightDeltaMetres": 0.000253
+      },
+      "missing": false,
+      "unavailable": false,
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "790f36e1252c0ac7df5757e99b9bb6454688367199d0b41904317cf66af0197e"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        734,
+        691,
+        1030,
+        1080
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          296,
+          389
+        ],
+        "sha256": "20207eac099a091e59576c6ad9c4e111317755c8ecf622d211f1df55a91396ab"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "cbcc781714e439e1d43e6e4e015d62cf1e4cf73640c7a2e08132541d8271a906"
+      }
+    },
+    "D3": {
+      "feature": "Post foot, skirting and clay tile transition",
+      "image": "Reveals-0.jpg",
+      "rect": [
+        0.715,
+        0.64,
+        0.285,
+        0.36
+      ],
+      "note": "Actual dark stone band abuts wooden post, terminating at the door datums elsewhere. Reduced cut keeps clay/smoked materials at matching floor datums.",
+      "defects": [
+        "Tile joints and plinth weather layer need richer local wear."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "7e615c192a18bec32ddecb217325a609d92af98834ea2388fb500339fc038870"
+      },
+      "source": {
+        "path": "/tmp/thorn-room14/evidence/Reveals-0.jpg",
+        "sha256": "3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567",
+        "file": "sources/3c0d000d0115d3eff6ebf3a25beb73d1f98f79da1fb01eaf9713c52a0efb9567.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1029,
+        691,
+        1440,
+        1080
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          411,
+          389
+        ],
+        "sha256": "00d06ab40b41b39361cb14435e991fdd1358c2ee403a15a8b56191b107fae1d7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2535,
+          1138
+        ],
+        "sha256": "544ba77996978e7ff4c634893a60d91d27e630551b66dec3296f9e2b0acf5de5"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

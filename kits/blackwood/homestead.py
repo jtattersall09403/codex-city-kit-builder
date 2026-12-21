@@ -104,11 +104,13 @@ class House:
       for l,c in enumerate(m):
        with f.at((l-(len(m)-1)/2)*3.2,0):
         if i==2 and getattr(self,'rear',None) and self.rear(f,j,l,c,mat):continue
-        bay(f,c,mat,rank=self.spec['rank'],brace=i==0)
+        bay(f,c,mat,rank=self.spec['rank'],brace=i==0,
+            wooden_sill_brackets=getattr(self,'wooden_sill_brackets',True))
     for x in np.arange(-W+3.2,W-.1,3.2):
      far=self.stairy if j+1<self.levels else D-.083
      B('oak',x,(far-D)/2,3.026,.191,far+D-.193,.213,.011)
-    if j==0:paving(f,W,D,self.spec['paving'])
+    if j==0:paving(f,W,D,self.spec['paving'],
+                   stable_mid=getattr(self,'stable_paving_mid',False))
     else:
      shopfloor.deck(f,-W+.069,W-.069,-D+.067,self.stairy,H*0)
      for start,end in [(-W+.069,self.left+(.907 if self.n==2 else 0)),(self.right,W-.069)]:
@@ -247,7 +249,7 @@ class House:
   if self.spec['rank']>=2 and not self.thin and self.n>2:
    with f.at(1.596 if self.trade=='herbs' else -1.537,0,H):screen(f,D,1.327)
 
-def bay(f,c,m,w=3.2,rank=1,brace=False):
+def bay(f,c,m,w=3.2,rank=1,brace=False,wooden_sill_brackets=True):
  B=f.box
  door=c in 'DC'
  def wall(x,z,a,h):B(m,x,.067,z,a,.134,h,hit=True)
@@ -302,11 +304,12 @@ def bay(f,c,m,w=3.2,rank=1,brace=False):
   for z in (1.268,2.183):B('iron',0,.186,z,1.249,.054,.073,.007)
  if c in ('W','G'):
   for s in (-1,1):
-   B('oak',s*r*.787,.173,.855,.109,.136,.181,.008)
-   f.beam('cedar',(s*r*.787,.142,.606),(s*r*.787,.234,.891),.071,.102,.006)
-   if rank>1:
-    for j in (-1,1):
-     with f.at(s*r*.787+j*.036,.185,.753,j*pi/2):shopfloor.bloom(f,0,0,0,.088,.112,'patina')
+   if wooden_sill_brackets:
+    B('oak',s*r*.787,.173,.855,.109,.136,.181,.008)
+    f.beam('cedar',(s*r*.787,.142,.606),(s*r*.787,.234,.891),.071,.102,.006)
+    if rank>1:
+     for j in (-1,1):
+      with f.at(s*r*.787+j*.036,.185,.753,j*pi/2):shopfloor.bloom(f,0,0,0,.088,.112,'patina')
    if not f.lod:
     for z in (1.184,2.288):f.beam('iron',(s*(r+.049),.185,z),(s*(r+.049),.205,z),.032,rounds=7)
 
@@ -361,24 +364,34 @@ def knee(f,rank):
   for s in (-1,1):
    with f.at(.087*s,.172,2.687,s*pi/2):shopfloor.bloom(f,0,0,0,.147,.148,'patina')
 
-def paving(f,W,D,m):
+def paving(f,W,D,m,*,stable_mid=False):
  B=f.box
  B('flags',0,0,-.094,W*2,D*2,.188,hit=True)
- if f.lod:return
+ if f.lod and not stable_mid:return
  p=.4 if m=='clay' else .5333333333333333
  nx=round(W*2/p);ny=round(D*2/p)
  for j in range(ny):
   for i in range(nx):
-   v=f.r.random();x=(i+.5)*p-W;y=(j+.5)*p-D
+   # Use a keyed tile draw in the opt-in family; changes to former
+   # frame/detail RNG consumption never change the floor pattern across cuts.
+   q=random.Random(f'{f.key}:paving:{i}:{j}') if stable_mid else f.r
+   v=q.random();x=(i+.5)*p-W;y=(j+.5)*p-D
+   def tile_face(mat,u,v,w,d,z):
+    f.face(mat,[(u-w/2,v-d/2,z),(u+w/2,v-d/2,z),
+                (u+w/2,v+d/2,z),(u-w/2,v+d/2,z)])
    if v<.041:
     # A salvaged line of old bricks in lieu of a cracked paving tile.
     for a in (-1,1):
      for b in (-1,0,1):
-      B('clay' if a*b!=1 else 'umber',x+a*p*.249,y+b*p/3,-.009,p*.5-.007,p/3-.006,.042,.006)
+      mat='clay' if a*b!=1 else 'umber'
+      u=x+a*p*.249;v=y+b*p/3;w=p*.5-.007;d=p/3-.006
+      if f.lod:tile_face(mat,u,v,w,d,.012)
+      else:B(mat,u,v,-.009,w,d,.042,.006)
    else:
     tile=m if v>.267 else ('umber' if m=='clay' else 'basalt' if m=='damp' else 'flags')
-    z=f.r.uniform(-.013,-.007)
-    settled_flags.fitted(f,tile,(i,j),x,y,z,p-.007,p-.007,.044,.007)
+    z=q.uniform(-.013,-.007)
+    if f.lod:tile_face(tile,x,y,p-.007,p-.007,z+.022)
+    else:settled_flags.fitted(f,tile,(i,j),x,y,z,p-.007,p-.007,.044,.007)
 
 def hearth(f,run,cross,levels,bread):
  # Wall-frame +Y faces into the room. Cross is measured towards local -X.

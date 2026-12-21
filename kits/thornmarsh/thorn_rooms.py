@@ -81,6 +81,16 @@ class Cell(housing.Dwelling):
     """Keep the homestead structure, return stair, deck cuts and load leaf."""
     open_guard = True
 
+    @property
+    def wooden_sill_brackets(self):
+        # Only the Dres lining supplies its own bonded stone corbels.
+        return self.spec['tradition'] != 'dres'
+
+    @property
+    def stable_paving_mid(self):
+        # Keep the clay floor's fired/reclaimed pattern in the reduced cut.
+        return self.spec['tradition'] == 'dres'
+
     def programme(self):
         W,D = self.W,self.D
         self.trade = service = self.spec['trade']
@@ -247,6 +257,8 @@ class Cell(housing.Dwelling):
             import reedrooms
             with f.at(y=.122):
                 reedrooms.border(f,2.93,2.819,.272,'straw',mounted=True)
+        elif style=='dres':
+            dres_reveal(f,c)
         elif style!='imperial':
             # Matching curved inner relieving arch against the plaster return.
             door = c=='D'
@@ -255,6 +267,85 @@ class Cell(housing.Dwelling):
                    2.49 if door else 2.655,radius,.123,.134,11,.321)
             for sign in (-1,1):
                 f.box('bronze',sign*(radius+.056),.152,2.463 if door else 2.627,.19,.154,.059,.008)
+
+
+def dres_reveal(f,c):
+    """Measured Dres bay lining. Preserve the leaf, glazing, stairs and sockets.
+
+    Inner frame and arch sit on engaged jambs backed by the shell wall.
+    The maximum rigid projection is 0.288 m, 24 mm beyond the original sill.
+    The engaged piers lie outside the opening. Their geometric envelope
+    and simplified collision remain stable in both cuts.
+    """
+    door = c == 'D'
+    if c not in ('D','W'):
+        return
+    radius = .861 if door else .704
+    spring = 2.49 if door else 2.655
+    centre = radius + .095
+    B = f.box
+    def inlay(material,x,y,z,w,h):
+        # A flat inlay has no projecting silhouette. Keep just the
+        # exposed inset face on the measured underlying stone front.
+        f.face(material,[(x-w/2,y,z-h/2),(x-w/2,y,z+h/2),
+                         (x+w/2,y,z+h/2),(x+w/2,y,z-h/2)])
+    for sign in (-1,1):
+        x = sign*centre
+        # Founded on paving and seated 39 mm into the masonry lining.
+        B('patina',x,.187,.143,.344,.184,.286,.009,True,as_course=False)
+        B('patina',x,.184,.315,.318,.166,.059,.007,True,as_course=False)
+        B('freestone',x,.163,.364,.288,.154,.050,.006,True,as_course=False)
+        # One continuous collision pier. Stone courses share a 3 mm joint.
+        bottom,top=.386,spring-.220
+        f.hit(x,.166,(bottom+top)/2,.278,.148,top-bottom)
+        n=math.ceil((top-bottom)/.46)
+        for j in range(n):
+            z0=bottom+j*(top-bottom)/n
+            z1=bottom+(j+1)*(top-bottom)/n
+            B('freestone',x,.166,(z0+z1)/2,.278,.148,z1-z0-.003,.006,as_course=False)
+        # Muted green stone square and stepped bronze/ochre geometric
+        # inlay; moulded geometry is kept in the mid cut as shallow relief.
+        z=(bottom+top)/2
+        B('glaze',x,.243,z,.087,.015,.092,.003,as_course=False)
+        inlay('bronze',x,.251,z+.046,.104,.007)
+        inlay('bronze',x,.251,z-.046,.104,.007)
+        for edge in (-1,1):
+            inlay('patina',x+edge*.115,.2412,(bottom+top)/2,.012,top-bottom-.042)
+        for direction in (-1,1):
+            # An explicitly partitioned stepped band avoids a concave fan.
+            for x0,x1,z0,z1 in ((-.063,-.031,.105,.28),(-.063,.033,.28,.311),
+                                (.002,.033,.311,.444),(.002,.067,.444,.475)):
+                u=x+sign*direction*(x0+x1)/2
+                v=z+direction*(z0+z1)/2
+                inlay('patina',u,.242,v,x1-x0,z1-z0)
+            if not f.lod:
+                for x0,x1,z0,z1 in ((-.055,-.047,.114,.289),(-.055,.025,.289,.297),
+                                    (.017,.025,.297,.451),(.017,.059,.451,.459)):
+                    u=x+sign*direction*(x0+x1)/2
+                    v=z+direction*(z0+z1)/2
+                    inlay('bronze',u,.2428,v,x1-x0,z1-z0)
+        # Three stepped bearing courses, plus a small flush green inset.
+        for z0,z1,w,d,mat in ((spring-.222,spring-.169,.317,.156,'freestone'),
+                              (spring-.169,spring-.076,.289,.166,'freestone'),
+                              (spring-.076,spring+.006,.349,.189,'freestone')):
+            B(mat,x,.179,(z0+z1)/2,w,d,z1-z0,.006,True,as_course=False)
+        B('glaze',x,.265,spring-.123,.118,.021,.056,.003,as_course=False)
+        if not f.lod:
+            inlay('bronze',x,.277,spring-.15,.123,.009)
+    f.arch('patina',0,.157,spring,radius,.123,.171,11,.321)
+    # Stone footing band, continuous between bay ends and doorway stops.
+    if door:
+        for sign in (-1,1):
+            B('patina',sign*1.155,.176,.075,.670,.118,.15,.005,True,as_course=False)
+    else:
+        B('patina',0,.176,.075,2.98,.118,.15,.005,True,as_course=False)
+        # Square stepped ledge corbels replace the optional wooden brackets.
+        for sign in (-1,1):
+            x=sign*.457
+            B('freestone',x,.190,.878,.205,.196,.172,.006,True,as_course=False)
+            B('freestone',x,.172,.736,.166,.165,.129,.005,True,as_course=False)
+            B('patina',x,.145,.655,.142,.116,.069,.005,True,as_course=False)
+            inlay('glaze',x,.2555,.735,.077,.061)
 
 
 def bond(f):

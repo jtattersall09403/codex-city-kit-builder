@@ -1,0 +1,226 @@
+{
+ "study": "2ea1df25b594f314df7aff27ee768f71ebd08cd39c63da414a4d9a59751dba6f",
+ "assignments": "4197b2861a292c6ff5f54d1d7caeb566d5a68f875c86d15970bb3ca738754844",
+ "frames": {
+  "hearing-grey.jpg": "4451ac44faad01602e8a5462afc27b51b8826a948f833cdb00ed8612bac9c45f",
+  "hearing.jpg": "39af4828d4a885204216cdb25331a93e41efbbd3d36a8fb30556f0aa1dcba3c0",
+  "hearing-mid.jpg": "56b00381e0fb415e6b79d693003fbb3c1788da0e4604f0d99df3b74ae8f2f9a9",
+  "side-grey.jpg": "07ac8da8338b07afaa85e886856b6f7aeb0d9bfa11610e6d00442c4e453a2110",
+  "side.jpg": "59b4ed7298e586511311be88bb95824a3a0fc8c354a8d82493bb6c70d89e7d0b",
+  "roof-grey.jpg": "a26cce63a43c6ec0f0a43323aa791049ca42149b7559ab8f4ab960686437603c",
+  "roof.jpg": "8d715968e15b0b17530991cbd4c18cfdb2c475c1f0cd3643f0b45a6e5c7dda7f",
+  "arcade-grey.jpg": "70ce53526fbb4c0f05c6b6cea5cfd84060de0458cccfa87302276c149612989c",
+  "arcade.jpg": "179bd9ff428e7ad6b4d7c93a06e4a5308ad5b2a68fc80e0e709155766161d6cb",
+  "crest-grey.jpg": "d5003e6af1f0c7fff314560e9f7e6f61065750cca5f5e2a1ceec734073fa09da",
+  "crest.jpg": "232714b662067cc3c559f123188cc5b3660e183f1a2094f8d4a7cf6dfb9ba4f4",
+  "crest-mid.jpg": "da0066c107f6551005886220a17cbed3db9f91be77fc835772e6a5bbb64257c3",
+  "main-stair-grey.jpg": "10648c017fe56f6ff231659dceb687689da6e255726becfe9187f3b364fdc019",
+  "main-stair.jpg": "c9ef3990d6a20960dd91373dcb2b7a6b1aa887e8e831a5385c2e6c95457fe2ce"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    84,
+    273,
+    516,
+    504
+   ],
+   "finish": "hearing.jpg",
+   "grey": "hearing-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    168,
+    327,
+    513,
+    454
+   ],
+   "finish": "hearing.jpg",
+   "grey": "hearing-grey.jpg"
+  },
+  "C1": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    56,
+    33,
+    1064,
+    689
+   ],
+   "finish": "crest.jpg",
+   "grey": "crest-grey.jpg"
+  },
+  "D1": {
+   "status": "missing",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    56,
+    33,
+    1064,
+    689
+   ],
+   "finish": "crest.jpg",
+   "grey": "crest-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    15,
+    340,
+    520,
+    677
+   ],
+   "finish": "hearing.jpg",
+   "grey": "hearing-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    2,
+    462,
+    552,
+    660
+   ],
+   "finish": "hearing.jpg",
+   "grey": "hearing-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    44,
+    12,
+    1120,
+    819
+   ],
+   "finish": "roof.jpg",
+   "grey": "roof-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    179,
+    243,
+    1087,
+    681
+   ],
+   "finish": "side.jpg",
+   "grey": "side-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    0,
+    341,
+    504,
+    840
+   ],
+   "finish": "main-stair.jpg",
+   "grey": "main-stair-grey.jpg"
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    257,
+    473,
+    874,
+    840
+   ],
+   "finish": "main-stair.jpg",
+   "grey": "main-stair-grey.jpg"
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    397,
+    663,
+    1104,
+    832
+   ],
+   "finish": "hearing.jpg",
+   "grey": "hearing-grey.jpg"
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    772,
+    365,
+    1120,
+    840
+   ],
+   "finish": "main-stair.jpg",
+   "grey": "main-stair-grey.jpg"
+  }
+ }
+}
