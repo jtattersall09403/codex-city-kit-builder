@@ -35,7 +35,7 @@
       "title": "Prove dry and damp masonry and indoor returns",
       "area": "Profiles, bearings and joints",
       "finding": "Clean bearing planes must survive wear on the visible stone, especially around corners, soffits, rebates and stair nosings.",
-      "next": "Improve separation around the service door. Retest mortar, flanking repeats and drain shape under wet moving light.",
+      "next": "Verify repeat length, worn edge joins and rear movement on final stock. Check wider mid joints.",
       "accept": "Measurements in millimetres and enlarged front, reverse and underside pairs show supported, closed joints and intentional wear through the switch.",
       "status": "active",
       "requires": [
@@ -47,7 +47,8 @@
       "tested": true,
       "evidence": [
         "1,798 contact probes per cut at the market beam. Minimum measured overlap 4.392 mm near, 4.596 mm mid.",
-        "Sixteen shop meshes reloaded. Four approach and turn volumes cleared the two cuts and collision. Headroom at least 2.248 m. Twelve matched entrance features inspected."
+        "Sixteen shop meshes reloaded. Four approach and turn volumes cleared the two cuts and collision. Headroom at least 2.248 m. Twelve matched entrance features inspected.",
+        "66,079 paired wall samples, two distinct masonry bonds. Service contrast 17.41 to 38.71 near, 18.61 to 35.66 mid. Twenty reopened meshes passed the turn."
       ],
       "links": []
     },
@@ -101,7 +102,7 @@
       "title": "Check fixed fittings and interfaces for usable items",
       "area": "Fixtures and household craft",
       "finding": "Crane parts, lamp seats, forge hardware, woven sign discs, sockets and interior furniture have different owners and interaction volumes.",
-      "next": "Resolve Bank Walk and cargo swing. Check working crank and kitchen, game signs, seating, lighting and their movement.",
+      "next": "Fit the measured game appliance and sign assets to registered rooms, add guards and check use poses and lighting.",
       "accept": "Stationary detail, native item allowances, working clearances, lamp positions and variation survive measured repetitions and material changes.",
       "status": "active",
       "requires": [
@@ -115,7 +116,8 @@
         "33 requests classified. Seven support roles need a measured room-local use and transfer. No game bindings or poses signed off.",
         "Private setting blocked 3,880,800 rays in the angular sweep per cut. Sales setting open at 32 of 35 angles. Reviewed 12 counter details against both cuts and grey.",
         "Seven measured sign and lamp pins. Raising the test carrier to 3.06 m clears a ±15 degree swing. Five lights reach ten shapes in the 512 unit stress case.",
-        "Empty crane export checked. A 1.20 × 0.84 m stone at 5° swing clears the buyer by 212 mm on the measured northern arc. The straight public route intersects the transfer."
+        "Empty crane export checked. A 1.20 × 0.84 m stone at 5° swing clears the buyer by 212 mm on the measured northern arc. The straight public route intersects the transfer.",
+        "Kitchen passed both widths and turning checks. 31,320 join rays and 9,581 hood rays measured. Nine working spaces clear using the Thorn provisional reserve."
       ],
       "links": []
     },
@@ -125,7 +127,7 @@
       "title": "Read back the game cuts and measure repeat costs",
       "area": "SSE stock and collision",
       "finding": "Shared source geometry alone cannot demonstrate the installed surface, route or performance.",
-      "next": "Check shoulder contacts, per-part bounds, light overlap and cost on the shared export. Inspect all new bindings.",
+      "next": "Address crane, landing and forge cost. Apply texture drift correction, rerun all bindings, verify grouped lamp and room costs.",
       "accept": "Independent NIF and DDS readback, matching pose comparisons and navigation probes preserve material, silhouette, contact and actual openings within documented budgets.",
       "status": "active",
       "requires": [
@@ -142,7 +144,8 @@
       "evidence": [
         "12 weathered lintels cost 60 shapes per cut and 95,436 near triangles. 1,528 front rays hit collision over 100 mm early.",
         "Tsonac and Thorn share the basalt pair. All eight shared DDS and four other NIFs preserved. Four private DDS add 16,777,296 payload bytes.",
-        "23 boxes trim front contacts over 100 mm early from 1,528 to 107. Mean vertical error on 50,960 points fell to 3.942 mm. Late edge hits increased."
+        "23 boxes trim front contacts over 100 mm early from 1,528 to 107. Mean vertical error on 50,960 points fell to 3.942 mm. Late edge hits increased.",
+        "29 independent pieces at 42 display placements. 152,109 / 28,638 unique triangles, 289 boxes, 82 sockets. All 58 SSE files and 46 DDS reopened and re-exported identically. Three pieces above advisory."
       ],
       "links": []
     },

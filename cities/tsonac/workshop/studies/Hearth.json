@@ -1,0 +1,154 @@
+{
+ "folder": "hearth/trial",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left iron course",
+   "main",
+   [
+    132,
+    110,
+    150,
+    118
+   ],
+   "Iron step profiles stay intact but fastenings vanish at mid. Surrounding window light belongs to the inn."
+  ],
+  "B1": [
+   "Flue",
+   "main",
+   [
+    240,
+    58,
+    180,
+    137
+   ],
+   "Lip projects above the neck. Camera too low for the open flue. Inspect the high rim camera for the throat."
+  ],
+  "C1": [
+   "Iron turn",
+   "main",
+   [
+    368,
+    76,
+    158,
+    144
+   ],
+   "Three sloping plates and two breaks remain. Scale and rust are much darker, the seams almost disappear."
+  ],
+  "D1": [
+   "Prep wall cap",
+   "main",
+   [
+    527,
+    179,
+    214,
+    118
+   ],
+   "Cap and red boundary terminate the backing. The room return is missing from this isolated section."
+  ],
+  "A2": [
+   "Pier plate",
+   "main",
+   [
+    122,
+    218,
+    136,
+    239
+   ],
+   "Applied plate and corner nails show on the pale left course. Spiral reads dark, ashlar joints disappear at mid."
+  ],
+  "B2": [
+   "Hook and back",
+   "main",
+   [
+    207,
+    197,
+    156,
+    206
+   ],
+   "Green hook returns just short of the central diamond. Dark bricks carry little white ash or soot variation."
+  ],
+  "C2": [
+   "Other jamb",
+   "main",
+   [
+    355,
+    197,
+    200,
+    231
+   ],
+   "Twin diamonds replace the final strip. The working face is clear. Fireback retains its dark joints on reduction."
+  ],
+  "D2": [
+   "Tile band",
+   "main",
+   [
+    534,
+    191,
+    214,
+    196
+   ],
+   "Small malachite tiles collapse into a single green strip at mid. Backing has no horizontal block joints."
+  ],
+  "A3": [
+   "Left bed",
+   "main",
+   [
+    108,
+    436,
+    143,
+    180
+   ],
+   "Basalt bed runs under the foot. Profile retains the toe at mid with less rounding at the arris."
+  ],
+  "B3": [
+   "Firepad",
+   "main",
+   [
+    216,
+    408,
+    182,
+    215
+   ],
+   "Pad meets the staggered fireback without a bright slit. Surface is flatter and shows fewer light flecks."
+  ],
+  "C3": [
+   "Return",
+   "main",
+   [
+    376,
+    415,
+    175,
+    216
+   ],
+   "Base is engaged on the right with the outer corner simplified at mid. Front plate survives behind the arris."
+  ],
+  "D3": [
+   "Work shelf",
+   "main",
+   [
+    518,
+    374,
+    234,
+    206
+   ],
+   "Cold stone rests on two stepped supports. Applied diamonds vanish at mid. The side wall is reserved for the actual room."
+  ]
+ },
+ "images": {
+  "near": "8bb8cfc3001a1a84595e80209be039f61b98c6b5d518b12900e5b434ea025b0b",
+  "grey": "fb9e168cc8aa7cf3fb57b3027bc99f9e136f0ce5abd57d298f9d14066b63a875",
+  "mid": "554e06a0741dc7351bd027fd0295ab6249f0fe7a552fb28af6689e076d724b97"
+ },
+ "source": "d1d30326e18255ffc9ad4368bfd8d760507a16f0a65f2da4ab5bd5431f6745fe",
+ "missing": [
+  "D1"
+ ]
+}

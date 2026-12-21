@@ -44,3 +44,5 @@ python -B cities/tsonac/workshop/studies/compare.py Berth --check
 [Quay House hearth](Hearth.png) · [Sources](Hearth.sha256) · [Prompt](Hearth.txt). The model takes the stepped metal hood from the generated study. Keep the mouth free for native cooking.
 
 [Gate comparisons](HighGate.json) · [Tselan section](../high-gate/)
+
+[Quay House comparison](Hearth.json) · [Cook and prep measurements](../hearth/)

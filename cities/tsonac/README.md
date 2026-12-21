@@ -1,6 +1,6 @@
 # Tsonac · Arnesian Jungle
 
-[Live workshop for the owner](https://tsonac-workshop.quietoleander19.chatgpt.site) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) · [Work by level](work.json) · [Update procedure](progress/)
+[3D inspector](https://tsonac-workshop.quietoleander19.chatgpt.site/inspect.html) · [Camera overlays](https://tsonac-workshop.quietoleander19.chatgpt.site/scale.html) · [Live workshop for the owner](https://tsonac-workshop.quietoleander19.chatgpt.site) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) · [Work by level](work.json) · [Update procedure](progress/)
 
 ![Tsonac, seen from the water](concepts/Tsonac-Discovery.png)
 
@@ -35,7 +35,9 @@ Keep work on `codex/tsonac`. Read the latest [diary post](https://github.com/jta
 | Subject | Evidence |
 |---|---|
 | Tselan road | [Watch gate, shoulders and stair flight](workshop/high-gate/) |
-| Market | [Colour and wear](workshop/light/) · [Carved doorway](workshop/patina/) · [Joined return](workshop/returns/) · [Private counter](workshop/shade/) · [Matched details](workshop/studies/) |
+| Market | [Colour and wear](workshop/light/) · [Carved doorway](workshop/patina/) · [Joined return](workshop/returns/) · [Staggered flanks](workshop/return-finish/) · [Private counter](workshop/shade/) · [Matched details](workshop/studies/) |
+| Quay House | [Hearth, work surface and service corridor](workshop/hearth/) |
+| Combined export | [Physical stock](workshop/pack/) · [Independent readback](workshop/stock-transfer/) |
 | Smith | [Workstation clearance and ash drains](workshop/forge/) |
 | Council | [Velothi niche and Ayleid ribs](workshop/undercroft/) |
 | Landing | [Raft, moorings and water tests](workshop/landing/) · [Shore and road trial](workshop/ground-fit/) · [Cargo crane](workshop/crane/) · [Bypass](workshop/shore/) |
