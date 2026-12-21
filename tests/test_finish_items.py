@@ -22,7 +22,7 @@ class Finish(unittest.TestCase):
         self.cat = {s: dict(type="CONT", model=s+".nif", edid=s, plugin="fixture")
                     for s in ("chest", "strongbox")}
         self.cat["fake"] = dict(type="STAT", edid="chest", model="chest.nif")
-        self.session = SimpleNamespace(catalogue=lambda: self.cat, markers=lambda _: [])
+        self.session = SimpleNamespace(catalogue=lambda: self.cat, markers=lambda _: [], verify=Mock())
         self.locks = {k: v[0] for k, v in f.discover(self.doc, self.cat, {}).items()}
         self.solver = SimpleNamespace(RELATIONS=("on","fills","at"), to_thing=lambda t:t,
                                       ref_id=lambda tag, k:tag+k, session_ops=lambda p:[], check=self.check)
@@ -50,6 +50,15 @@ class Finish(unittest.TestCase):
         self.assertEqual(["chest","strongbox"], [o["ref"]["base"] for o in r["ops"]])
         self.assertEqual(r["bindings"][1]["owner"], "House Ulvarys")
         self.assertIn("400",r["bindings"][1]["after"])
+
+    def test_changed_mesh_cannot_be_staged(self):
+        self.session.verify.side_effect = ValueError("changed nif_sha256")
+        self.solver.check = Mock()
+        with self.assertRaisesRegex(ValueError, "nif_sha256"):
+            self.stage()
+        self.session.verify.assert_called_once_with(self.locks, self.cat)
+        self.solver.check.assert_not_called()
+        self.assertFalse((self.out / "review.json").exists())
 
     def test_stale_override(self):
         self.cat["chest"]["plugin"] = "override"

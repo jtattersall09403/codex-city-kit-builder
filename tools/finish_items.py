@@ -133,7 +133,9 @@ def review(full, ops, room, request, solver):
 def stage(doc, locks, solver, output, session, room_file):
     """One solve per whole space, serial for memory. Publish only complete batches."""
     place = doc["place"]
-    inputs = bind(doc, locks, session.catalogue(), session.markers)
+    catalogue = session.catalogue()
+    session.verify(locks, catalogue)
+    inputs = bind(doc, locks, catalogue, session.markers)
     before = digest(solver.session_ops(place))
     require(not (output / "review.json").exists(), "use a fresh run folder")
     batch = []
@@ -213,7 +215,12 @@ def main():
             write(out / "choices.json", options)
             print("Review local records and save the chosen rows by asset in the bindings file.")
             return 0 if a.discover and all(options.values()) else 2
-        session = SimpleNamespace(catalogue=draft_bundle.catalogue, markers=use_space.markers)
+        try:
+            from tools.places import kit_bindings
+        except ImportError as exc:
+            raise ValueError("install the game-side tools.places.kit_bindings module before staging") from exc
+        session = SimpleNamespace(catalogue=draft_bundle.catalogue, markers=use_space.markers,
+                                  verify=kit_bindings.verify)
         stage(doc, json.loads(bindings.read_text()), layout, out, session, kit_intake.room_dir)
         print("Review staged geometry, ownership and activation in", out / "review.json")
     return 0

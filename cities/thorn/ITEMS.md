@@ -13,8 +13,15 @@ python "$KIT/tools/finish_items.py" thorn --bindings "$HOME/.argonia/thorn-bindi
 
 1. Use the project's normal catalogue build and kit intake. Stage the exact matching work folder, Python environment and registered rooms. Set `KIT` above to that checkout. Run `python -m tools.places furniture_kit build` if measured examples are useful. Keep the cache local. Refresh after load-order, model or source changes.
 2. Run the command above with `--discover`. Read the printed directory's `choices.json`. Search words are for discovery. Review the winning record, text, mesh, forward side, interaction, dimensions, animation, use markers and collision against each authored need. For each asset copy **one selected choice object** under its alias into the local bindings JSON. Retain its `base` and `record` digest. The same approved alias can serve many placements. A stale winner requires reapproval. If the options are wrong, refine the request or provide a reviewed variant. Never fall back to a scenery lookalike.
-3. Preserve and check the correct native ownership, contents, keys and activation separately. A geometry binding chooses a base. For these two references the story inventory belongs on the actual authorised container records. Use the game's normal stock process. Do not grant both a default treasure roll and the specified reward.
-4. When expanding the manifest, include all contents of a space in the same request. Keep each room's unique role and asset ID stable. The [inventory](fit_trial/requirements.json) lists historical requirements to reconcile against the new shells. Check every service separately. This file came from `python cities/thorn/fit_trial/inventory.py work/Thorn`. Keep Thornmoth under its own place identity. The exterior currently needs one common registered survey box in game units with a valid terrain transform. Split or corrected surveys need further support.
+3. With [game-side measurement](https://github.com/jtattersall09403/skyrim-argonia/commit/2589308339187aa43bcaa71a7ccac192957b0e7f) available, run the following from the game root. Choose a new output path when renewing the file. Inspect model bounds in metres, use markers and access directions. Keep both files local. The staging command repeats verification before solving. A change to the winning mesh bytes, placement triangles, catalogue record or markers stops the batch. Measuring a lid does not prove that it opens clear of a wall.
+
+   ~~~sh
+   python -m tools.places.kit_bindings selected.json --out "$HOME/.argonia/thorn-bindings.json"
+   python -m tools.places.kit_bindings "$HOME/.argonia/thorn-bindings.json" --check
+   ~~~
+
+4. Preserve and check the correct native ownership, contents, keys and activation separately. A geometry binding chooses a base. For these two references the story inventory belongs on the actual authorised container records. Use the game's normal stock process. Do not grant both a default treasure roll and the specified reward.
+5. When expanding the manifest, include all contents of a space in the same request. Keep each room's unique role and asset ID stable. The [inventory](fit_trial/requirements.json) lists historical requirements to reconcile against the new shells. Check every service separately. This file came from `python cities/thorn/fit_trial/inventory.py work/Thorn`. Keep Thornmoth under its own place identity. The exterior currently needs one common registered survey box in game units with a valid terrain transform. Split or corrected surveys need further support.
 
 ## Routine run
 
