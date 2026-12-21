@@ -1,0 +1,47 @@
+{
+  "origin": [
+    -61,
+    -98.5,
+    2.4
+  ],
+  "run": 36,
+  "climb": 16.8,
+  "risers": 96,
+  "landingCount": 3,
+  "source": "8606aa4ed39dd9c32719106f97b722588e3db09f8c94d071871ef26efda8e014",
+  "pinned": false,
+  "treadAndLandingRays": 3132,
+  "lanes": [
+    -3.45,
+    0,
+    3.45
+  ],
+  "streams": {
+    "render": {
+      "triangles": 56386,
+      "sweeps": 21,
+      "maxErrorMm": 9.909,
+      "landDepthSampleMetres": [
+        0.1684,
+        1.1711
+      ]
+    },
+    "collision": {
+      "triangles": 2520,
+      "sweeps": 21,
+      "maxErrorMm": 0.001,
+      "landDepthSampleMetres": [
+        0.175,
+        1.1699
+      ]
+    }
+  },
+  "trianglesNearFar": [
+    56386,
+    5448
+  ],
+  "hashes": [
+    "facd918320925cd5a35d77b2c8da6a3e743501ef1a11e6db892e0127cd99ffc1",
+    "a6e54a8d9dd2f4d66c0f63b79ef016a980ea870c3a5fa086fdef9ad7b1a5fc50"
+  ]
+}

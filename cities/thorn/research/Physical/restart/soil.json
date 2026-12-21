@@ -1,0 +1,148 @@
+{
+  "forecast": {
+    "estimatedBytes": 73748374,
+    "estimatedCleanBytes": 60997543,
+    "estimatedOverheadPercent": 20.9,
+    "geometryScalePairs": 237,
+    "method": "metadata",
+    "presets": {
+      "clean": 80,
+      "dres": 17,
+      "fort": 39,
+      "paving": 42,
+      "port": 27,
+      "reed": 17,
+      "street": 25
+    },
+    "variants": 247
+  },
+  "lanes": {
+    "cuts": {
+      "0": {
+        "cornersWithinField": {
+          "Bund": 207,
+          "Field Walk": 276,
+          "Hearings": 145,
+          "Loom Row": 249,
+          "Old Ferry": 309,
+          "Salt Way": 403,
+          "Sluice": 467,
+          "Thornmoth": 252
+        },
+        "darkenedCorners": {
+          "setts": 4386,
+          "wash": 10995
+        },
+        "maxDeltaRGB8": 1,
+        "maxLinearDelta": 1.8775463104248047e-05,
+        "roundedMismatches": 1,
+        "sharedPositionsByMaterial": {
+          "setts": 123,
+          "wash": 244
+        }
+      },
+      "1": {
+        "cornersWithinField": {
+          "Bund": 207,
+          "Field Walk": 276,
+          "Hearings": 145,
+          "Loom Row": 249,
+          "Old Ferry": 309,
+          "Salt Way": 403,
+          "Sluice": 467,
+          "Thornmoth": 252
+        },
+        "darkenedCorners": {
+          "setts": 4386,
+          "wash": 10995
+        },
+        "maxDeltaRGB8": 1,
+        "maxLinearDelta": 1.8775463104248047e-05,
+        "roundedMismatches": 1,
+        "sharedPositionsByMaterial": {
+          "setts": 123,
+          "wash": 244
+        }
+      }
+    },
+    "gradeMetres": 0,
+    "verifiedTileOrigins": 42
+  },
+  "meanLinearTransmission": {
+    "DresFactor": {
+      "at_180cm": [
+        0.84029,
+        0.84178,
+        0.8293
+      ],
+      "at_3cm": [
+        0.49538,
+        0.5001,
+        0.46066
+      ],
+      "material": "ochre",
+      "preset": "dres",
+      "section": "Dres"
+    },
+    "TmImperialEntry": {
+      "at_180cm": [
+        0.78357,
+        0.78352,
+        0.77131
+      ],
+      "at_3cm": [
+        0.46983,
+        0.46969,
+        0.43978
+      ],
+      "material": "plaster",
+      "preset": "fort",
+      "section": "MothBarracks"
+    },
+    "TsonacPorch": {
+      "at_180cm": [
+        0.76691,
+        0.79229,
+        0.77845
+      ],
+      "at_3cm": [
+        0.39016,
+        0.45658,
+        0.42035
+      ],
+      "material": "oldstone",
+      "preset": "tsonac",
+      "section": "Tsonac market"
+    }
+  },
+  "placements": {
+    "clean": 471,
+    "dres": 306,
+    "fort": 339,
+    "paving": 42,
+    "port": 93,
+    "reed": 616,
+    "street": 174
+  },
+  "scope": "Flat Thorn atlas. Export vertex colours before NIF writing. Vertical coupons sample material responses independently of installed meshes.",
+  "sha256": {
+    "city.json": "565b16fde016000d65d30b1062301e73e978987ac571c9d0833cfae72e80d901",
+    "city0.bin": "83631d5e5af47d2955c6077f1be271d7d2917952f50e2c8caf2add5e5ac4a960",
+    "city1.bin": "14d70e0fee76f9153ac2a31f8cb2deb5f259691bba843db08062363dd2905133",
+    "export.py": "7e6c45adb132d226aed35ba15ab94e3db937328f727f2c39d3d5159f46d0e382",
+    "leaf_transfer.py": "0f07182f00cc7b6799470ae55ba8dde8ee340c1777c79d32ca991c67e42b6a52",
+    "roads.json": "31777396c235ccd2ec273ebaea950e8dc952222157e6769c85834b623a314746",
+    "soil-beds.json": "4d4826f75eba1f309a1a823cd64271cb0ebd140074852dd3c80a7f694aab2540",
+    "soil-fields.json": "4fe7b83cc5d41540fbff117abb3de73fca74dcf897ecebdc654f43c435eb1f64",
+    "soil.json": "3baa1d934c0ec50234cc434872a38396475e18929c6c2d89af83122c3b46a0b5",
+    "soil_beds.py": "4e0594b5224f9bbf9134be48551c263bf298e75fa866ce065d49602b4b62d8b9",
+    "soil_check.py": "114f8d1927e23af236f2f415ad9ba3ee0b80c34c84358d37cec7d40c61d5c73a",
+    "soiling.py": "2319769d66a2f7891ab8f2bcd7c3dae540fa310ebb03f69c3aafde922cbbd440"
+  },
+  "streetEdgeCoupons": {
+    "materials": 6,
+    "maxLinearDelta": 0.0,
+    "pairs": 4,
+    "samplesPerEdge": 241
+  }
+}

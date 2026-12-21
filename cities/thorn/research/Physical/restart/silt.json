@@ -1,0 +1,119 @@
+{
+  "profile": "game",
+  "footprintMetres": [
+    8,
+    6
+  ],
+  "wheelGaugeMetres": 1.372,
+  "openChannelWidthMetres": 0.21,
+  "samplePitchMM": 20,
+  "results": [
+    {
+      "variant": 0,
+      "lod": 0,
+      "triangles": 6808,
+      "byMaterial": {
+        "wash": 96,
+        "patina": 1814,
+        "basalt": 912,
+        "setts": 96,
+        "earth": 3890
+      },
+      "collisionBoxes": 1,
+      "rays": 120000,
+      "visibleHits": {
+        "wash": 35235,
+        "patina": 7625,
+        "basalt": 5450,
+        "setts": 30866,
+        "earth": 40824
+      },
+      "visualMinusCollisionMM": [
+        -61.995,
+        51.714
+      ]
+    },
+    {
+      "variant": 0,
+      "lod": 1,
+      "triangles": 518,
+      "byMaterial": {
+        "wash": 32,
+        "patina": 32,
+        "basalt": 48,
+        "setts": 32,
+        "earth": 374
+      },
+      "collisionBoxes": 1,
+      "rays": 120000,
+      "visibleHits": {
+        "wash": 36597,
+        "patina": 7627,
+        "basalt": 4000,
+        "setts": 33961,
+        "earth": 37815
+      },
+      "visualMinusCollisionMM": [
+        -59.124,
+        50.226
+      ]
+    },
+    {
+      "variant": 1,
+      "lod": 0,
+      "triangles": 6849,
+      "byMaterial": {
+        "wash": 96,
+        "patina": 1829,
+        "basalt": 922,
+        "setts": 96,
+        "earth": 3906
+      },
+      "collisionBoxes": 1,
+      "rays": 120000,
+      "visibleHits": {
+        "wash": 35312,
+        "patina": 7665,
+        "basalt": 5270,
+        "setts": 30040,
+        "earth": 41713
+      },
+      "visualMinusCollisionMM": [
+        -61.55,
+        50.969
+      ]
+    },
+    {
+      "variant": 1,
+      "lod": 1,
+      "triangles": 500,
+      "byMaterial": {
+        "wash": 32,
+        "patina": 32,
+        "basalt": 48,
+        "setts": 32,
+        "earth": 356
+      },
+      "collisionBoxes": 1,
+      "rays": 120000,
+      "visibleHits": {
+        "wash": 36593,
+        "patina": 7725,
+        "basalt": 4000,
+        "setts": 34140,
+        "earth": 37542
+      },
+      "visualMinusCollisionMM": [
+        -61.618,
+        48.892
+      ]
+    }
+  ],
+  "equalEndProfiles": 8,
+  "checks": [
+    "XYZ translated to join",
+    "normal",
+    "UV modulo repeat"
+  ],
+  "scope": "Directly packed kit triangles and box supports. No game traversal test."
+}

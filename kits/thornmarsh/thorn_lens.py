@@ -37,7 +37,7 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def scene_at(atlas, level, eye, aim, lens, margin):
+def scene_at(atlas, level, eye, aim, lens, margin, *, coats=None):
     """Let Embree store world XYZ. Keep UVs and normals mapped once per prototype."""
     index = atlas/'city.json'
     model = json.loads(index.read_bytes())
@@ -47,6 +47,10 @@ def scene_at(atlas, level, eye, aim, lens, margin):
     axis = unit(aim-eye)
     spread = math.atan(22.5/lens)  # circumscribed circle for 36 x 27 mm
     report = dict(triangles=0, placed=0, culled=0, atlas=digest(index), mesh=digest(mesh_path))
+    if coats is not None:
+        report.update(coats.settings())
+        near = mesh if level==0 else np.memmap(atlas/'city0.bin',mode='r',dtype='<f4').reshape(-1,8)
+        bounds = {}
     for name,x,y,z,a,*rest in model['layout']:
         if name not in cache:
             batches = []
@@ -75,7 +79,16 @@ def scene_at(atlas, level, eye, aim, lens, margin):
         for mat,data in batches:
             xyz = data[:,:,:3] @ (rot*scale).T + pos
             objects.append(TriangleMesh(scene,np.ascontiguousarray(xyz)))
-            tags.append((mat,data,rot/scale,rot*scale))
+            tag = (mat,data,rot/scale,rot*scale)
+            if coats is not None:
+                if name not in bounds:
+                    # Same local bounds as export.local_bounds at both LODs.
+                    parts = [near[i//32:i//32+n,:3] for _,i,n in model['pieces'][name]['0'] if n]
+                    if not parts:
+                        parts = [b[:,:,:3].reshape(-1,3) for _,b in batches]
+                    bounds[name] = (np.min([b.min(0) for b in parts],0),np.max([b.max(0) for b in parts],0))
+                tag += (name,bounds[name],coats.by_place[name,rest[0]])
+            tags.append(tag)
             report['triangles']+=len(data)
         report['placed']+=1
     if not tags:
@@ -83,7 +96,17 @@ def scene_at(atlas, level, eye, aim, lens, margin):
     return scene,objects,tags,report
 
 
-def pixels(tags,hits,keep,rays):
+def corner_rgb(coats, name, bounds, preset, mat, rows):
+    # Reproduce SSE's byte quantisation before barycentric interpolation.
+    rgb = coats.shader.rgb(mat,rows[:,:3],rows[:,3:6],bounds,preset,coats.strength,key=name)
+    if mat in finish.STAINS:
+        rgb = rgb * finish.pigment(mat,rows[:,6:8])
+    if not np.isfinite(rgb).all() or np.any(rgb<0) or np.any(rgb>1):
+        raise ValueError((name,mat,preset,'invalid vertex colours'))
+    return np.rint(rgb*255).astype('u1')
+
+
+def pixels(tags,hits,keep,rays,*,coats=None,multipliers=None):
     """Interpolate just the visible pixels. No full-city tangent buffer."""
     ids = hits['geomID'][keep]
     prim = hits['primID'][keep]
@@ -97,7 +120,12 @@ def pixels(tags,hits,keep,rays):
     groups = defaultdict(list)
     order = np.argsort(ids)
     for ix in np.split(order,np.flatnonzero(np.diff(ids[order]))+1):
-        mat,data,normal,world = tags[ids[ix[0]]]
+        mat,data,normal,world,*extra = tags[ids[ix[0]]]
+        if coats is not None:
+            unique,back = np.unique(prim[ix],return_inverse=True)
+            corners = corner_rgb(coats,*extra,mat,data[unique].reshape(-1,8))
+            rgb = corners.reshape(-1,3,3).astype('f')[back]/255
+            multipliers[ix] = rgb[:,0]+np.einsum('ij,ijk->ik',weights[ix],rgb[:,1:]-rgb[:,:1])
         groups[mat].append(ix)
         q = data[prim[ix]]
         d = q[:,1:]-q[:,:1]
@@ -134,7 +162,7 @@ def filtered(image, uv, footprint):
     return out
 
 
-def surface(root,groups,uv,footprint,N,T,B,report):
+def surface(root,groups,uv,footprint,N,T,B,report,*,pigment=True):
     colour=np.empty_like(N)
     for mat,runs in groups.items():
         key=finish.substrate(mat)
@@ -161,22 +189,29 @@ def surface(root,groups,uv,footprint,N,T,B,report):
                 if profile:
                     slope[:,:2]*=profile.normal
                 N[i]=unit(T[i]*slope[:,:1]+B[i]*slope[:,1:2]+N[i]*slope[:,2:3])
-        if mat in finish.STAINS:
+        if pigment and mat in finish.STAINS:
             colour[i]*=finish.pigment(mat,uv[i])
     return colour
 
 
-def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,sun_direction=(.47,-.65,.73)):
+def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,soiled=False,sun_direction=(.47,-.65,.73)):
     eye,aim,focal=view
     eye,aim=np.asarray(eye,'f'),np.asarray(aim,'f')
-    scene,objects,tags,report=scene_at(atlas,level,eye,aim,focal,margin)
+    coats=None
+    if soiled and not grey:
+        from soil_render import Coats
+        coats=Coats(json.loads((atlas/'city.json').read_bytes()))
+        if coats.force=='clean' or not coats.settings():
+            raise ValueError('Requested weathering without active soil profiles')
+    scene,objects,tags,report=scene_at(atlas,level,eye,aim,focal,margin,coats=coats)
     height=width*3//4
     rays=camera(eye,aim,focal,width,height)
     hits=scene.run(np.tile(eye,(len(rays),1)),rays,output=1)
     keep=hits['geomID']>=0
     if not np.any(keep):
         raise ValueError('No visible triangles')
-    groups,uv,density,face,N,T,B,reverse=pixels(tags,hits,keep,rays)
+    rgb=np.empty((int(keep.sum()),3),'f') if coats else None
+    groups,uv,density,face,N,T,B,reverse=pixels(tags,hits,keep,rays,coats=coats,multipliers=rgb)
     report.update(view=view,width=width,height=height,level=level,grey=grey,
                   covered=int(keep.sum()),reverse=reverse,materials={},missing=[],
                   opaque=True,ambientSamples=ao,frustumPaddingMetres=margin,
@@ -197,7 +232,9 @@ def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,sun_direction=(
         ambient+=np.where(hit['geomID']<0,1.,np.clip(hit['tfar']/1.1,0,1))
         angle+=2.399963
     footprint = hits['tfar'][keep]*density*36/(focal*width)
-    colour=.43 if grey else surface(root,groups,uv,footprint,N,T,B,report)
+    colour=.43 if grey else surface(root,groups,uv,footprint,N,T,B,report,pigment=coats is None)
+    if coats:
+        colour*=rgb
     sky=(.5+.5*N[:,2:3])*[.26,.31,.37]+[.146,.132,.117]
     direct=(np.maximum(0,N@sun)*lit)[:,None]*[1.36,1.195,.988]
     field=colour*(sky*(.25+.75*ambient[:,None]/ao)+direct)
@@ -233,6 +270,7 @@ def main():
     p.add_argument('--width',type=int,default=960)
     p.add_argument('--level',type=int,choices=(0,1),default=1)
     p.add_argument('--sea',type=float,help='Review plane Z in the surveyed frame')
+    p.add_argument('--soiled',action='store_true',help='Apply the current SOIL_PLAN at packed vertices')
     p.add_argument('--grey',action='store_true')
     p.add_argument('--ao',type=int,default=5)
     p.add_argument('--margin',type=float,default=20.,help='Shadow caster margin in metres')
@@ -240,8 +278,8 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_-]+',a.view) or not 32<=a.width<=2048 or not 1<=a.ao<=64 or a.margin<0:
         p.error('Expected safe view name, width 32..2048, AO 1..64 and nonnegative margin')
     view=json.loads(a.views.read_text())[a.view]
-    image,report=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin,a.sea)
-    dest=a.output/(a.view+'-'+str(a.level)+('-grey' if a.grey else ''))
+    image,report=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin,a.sea,soiled=a.soiled)
+    dest=a.output/(a.view+'-'+str(a.level)+('-grey' if a.grey else '-soil' if a.soiled else ''))
     a.output.mkdir(parents=True,exist_ok=True)
     image.save(dest.with_suffix('.jpg'),quality=95,subsampling=0)
     report['image']=digest(dest.with_suffix('.jpg'))

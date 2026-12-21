@@ -1,0 +1,96 @@
+{
+  "profile": "game",
+  "piece": "TsonacPorch",
+  "passageMetres": [
+    3.2,
+    4.4,
+    2.7
+  ],
+  "hulls": 8,
+  "sockets": [
+    [
+      "passage",
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "passage",
+      0.0,
+      2.4,
+      0.0,
+      3.141592653589793
+    ]
+  ],
+  "trianglesNearFar": [
+    9044,
+    1104
+  ],
+  "hashes": {
+    "city0.bin": "438797ff797025b96b41c998ae1e191e6afd25bb5ee150a32d72c74f40110ec1",
+    "city1.bin": "18ebac88b4364760ff683b2cadb592610d8a6d34c786a3f567d19abd534f25b3"
+  },
+  "streams": {
+    "render": {
+      "bounds": [
+        [
+          -3.1962,
+          -0.8866,
+          -0.1156
+        ],
+        [
+          3.1958,
+          2.438,
+          6.6038
+        ]
+      ],
+      "triangles": 9044,
+      "contacts": 0,
+      "pierLintelControls": [
+        1269,
+        578
+      ]
+    },
+    "collision": {
+      "bounds": [
+        [
+          -3.18,
+          -0.205,
+          -0.098
+        ],
+        [
+          3.18,
+          2.43,
+          5.89
+        ]
+      ],
+      "triangles": 96,
+      "contacts": 0,
+      "pierLintelControls": [
+        8,
+        6
+      ]
+    },
+    "distant": {
+      "bounds": [
+        [
+          -3.1959,
+          -0.8869,
+          -0.1157
+        ],
+        [
+          3.1958,
+          2.4376,
+          6.6041
+        ]
+      ],
+      "triangles": 1104,
+      "contacts": 0,
+      "pierLintelControls": [
+        52,
+        34
+      ]
+    }
+  }
+}

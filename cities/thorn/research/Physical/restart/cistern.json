@@ -1,0 +1,214 @@
+{
+  "sockets": [
+    [
+      "water-level",
+      0.0,
+      0.0,
+      0.431,
+      0.0
+    ],
+    [
+      "water-out",
+      0.8916616510762363,
+      -0.8916616510762364,
+      1.023,
+      0.7853981633974483
+    ],
+    [
+      "water-out",
+      -0.8916616510762365,
+      -0.8916616510762362,
+      1.023,
+      -0.7853981633974485
+    ],
+    [
+      "seat",
+      -3.98,
+      -1.7,
+      0.48,
+      1.97
+    ],
+    [
+      "seat-access",
+      -3.178407398613486,
+      -1.3618442645726656,
+      0.0,
+      1.97
+    ],
+    [
+      "seat",
+      2.04,
+      -3.63,
+      0.48,
+      -2.63
+    ],
+    [
+      "seat-access",
+      1.6140770520608585,
+      -2.8713896636488325,
+      0.0,
+      -2.63
+    ]
+  ],
+  "placement": [
+    [
+      "TsonacCistern",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "TrialFloor",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "TsonacSeat",
+      -3.98,
+      -1.7,
+      0,
+      1.97
+    ],
+    [
+      "TsonacSeat",
+      2.04,
+      -3.63,
+      0,
+      -2.63
+    ]
+  ],
+  "trianglesNearFar": [
+    9220,
+    2934
+  ],
+  "note": "Dry stone trial with temporary floor. Water and native furniture bindings pending.",
+  "renderAccessClear": 2,
+  "collisionAccessClear": 2,
+  "cistern-grey.jpg": {
+    "triangles": 9220,
+    "placed": 4,
+    "culled": 0,
+    "atlas": "c801028d3e0dcc02e9fba10261097966bffb017a2dd280fbda3a64713386ec50",
+    "mesh": "c42079c5c21ce0ea142d661c1afea0a3c843ef7dd82a7b0650e3fddd3db61b36",
+    "view": [
+      [
+        0.55,
+        -10.3,
+        3.01
+      ],
+      [
+        0,
+        -0.43,
+        0.96
+      ],
+      33
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 382552,
+    "reverse": 0,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 5,
+    "frustumPaddingMetres": 10,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.4333500266075134,
+      -0.5993138551712036,
+      0.6730755567550659
+    ],
+    "output": "71b745167a7c300b5775d0bcbf866dad9babd9a84bc5fdb74e25fb390598cab6"
+  },
+  "cistern.jpg": {
+    "triangles": 9220,
+    "placed": 4,
+    "culled": 0,
+    "atlas": "c801028d3e0dcc02e9fba10261097966bffb017a2dd280fbda3a64713386ec50",
+    "mesh": "c42079c5c21ce0ea142d661c1afea0a3c843ef7dd82a7b0650e3fddd3db61b36",
+    "soil": {
+      "force": null,
+      "profiles": {
+        "tsonac": 3
+      },
+      "sha256": "c0aa9e779521a899317a6dc775f7064e377dbf22578d7da02b986fbf729fe97e"
+    },
+    "view": [
+      [
+        0.55,
+        -10.3,
+        3.01
+      ],
+      [
+        0,
+        -0.43,
+        0.96
+      ],
+      33
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 382552,
+    "reverse": 0,
+    "materials": {
+      "splash": {
+        "pixels": 23119,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      },
+      "patina": {
+        "pixels": 58191,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "basalt": {
+        "pixels": 24068,
+        "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+        "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "bronze": {
+        "pixels": 5193,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "quarry": {
+        "pixels": 5376,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "oldstone": {
+        "pixels": 7854,
+        "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      },
+      "shadow": {
+        "pixels": 190,
+        "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+        "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      },
+      "flags": {
+        "pixels": 258561,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 5,
+    "frustumPaddingMetres": 10,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.4333500266075134,
+      -0.5993138551712036,
+      0.6730755567550659
+    ],
+    "output": "2d10379880fd1d4e3c61449fe31509f700c4854e63ba247ee3a57b54b4c25c53"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "profile": "game",
+  "sockets": [
+    [
+      "load",
+      0.0,
+      0.455,
+      0.0,
+      0.0
+    ],
+    [
+      "left",
+      -3.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "right",
+      3.2,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "hulls": 17,
+  "generator": "9155636b0155a8bf7df5f1680e68d191e9b75e829669e48ea2f68309f98a6da8",
+  "materialIndex": "b75ca5a2f104b2c5d3086a4c7c038cc838166b210bd7a85601e8a574ce5fb884",
+  "withLeafTriangles": [
+    10164,
+    1952
+  ],
+  "cuts": {
+    "0": {
+      "triangles": 7628,
+      "sections": 9,
+      "bounds": [
+        [
+          -3.2035,
+          -1.2931,
+          -0.1171
+        ],
+        [
+          3.2034,
+          1.1866,
+          7.4386
+        ]
+      ]
+    },
+    "1": {
+      "triangles": 1868,
+      "sections": 9,
+      "bounds": [
+        [
+          -3.2035,
+          -1.2932,
+          -0.1171
+        ],
+        [
+          3.2027,
+          1.1869,
+          7.4387
+        ]
+      ]
+    }
+  },
+  "passage": {
+    "render": {
+      "throughClearMetres": [
+        1.45,
+        2.22
+      ],
+      "acrossClearMetres": [
+        0.9142857142857143,
+        1.8285714285714285
+      ],
+      "sillAtZeroProbes": 15,
+      "centreBlockedWithLeaf": true,
+      "jambAndHeaderDetected": true
+    },
+    "collision": {
+      "throughClearMetres": [
+        1.45,
+        2.22
+      ],
+      "acrossClearMetres": [
+        0.9142857142857143,
+        1.8285714285714285
+      ],
+      "sillAtZeroProbes": 15,
+      "centreBlockedWithLeaf": true,
+      "jambAndHeaderDetected": true
+    }
+  }
+}

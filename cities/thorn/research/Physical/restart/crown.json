@@ -1,0 +1,73 @@
+{
+ "generator": "e38a8a8c67595ad13247801065945ddff3be9d0be473df8ecd5df4db58daa463",
+ "profile": "game",
+ "triangles": [
+  5586,
+  2348
+ ],
+ "hulls": 48,
+ "sockets": [
+  [
+   "street",
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "court",
+   0.0,
+   4.8,
+   0.0,
+   3.141592653589793
+  ]
+ ],
+ "bounds": [
+  [
+   [
+    -3.0036,
+    -0.3563,
+    -0.1816
+   ],
+   [
+    3.0001,
+    5.1554,
+    11.6718
+   ]
+  ],
+  [
+   [
+    -3.0036,
+    -0.3563,
+    -0.1816
+   ],
+   [
+    3.0001,
+    5.1554,
+    11.6718
+   ]
+  ]
+ ],
+ "passage": {
+  "render": {
+   "clearWidth": 2.9,
+   "height": 2.78,
+   "axialClearance": [
+    0.76,
+    5.8
+   ],
+   "floorProbes": 15,
+   "jambsAndPeakDetected": true
+  },
+  "collision": {
+   "clearWidth": 2.9,
+   "height": 2.78,
+   "axialClearance": [
+    0.76,
+    5.8
+   ],
+   "floorProbes": 15,
+   "jambsAndPeakDetected": true
+  }
+ }
+}
