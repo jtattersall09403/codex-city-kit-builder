@@ -1,0 +1,164 @@
+{
+ "script": "40ba607572d73d318c96e26f315870fa3368aea7536a9a500fb36f78a83f3c02",
+ "atlas": "b8f2e9cfeb06981970d51bbec2dbc6281c056a3fc1efd1050b962f6a9364124d",
+ "binaries": [
+  "964c57913019efae9652b47b2d0cc6d3af26df1eea14ab5d73a5c44f219a71c1",
+  "b41b735a4e4884c7176e9ffffc6125b2bd94f85c0e5dfc606ed0de755d0da8a7"
+ ],
+ "hosts": {
+  "SaintRoris": {
+   "render": {
+    "sections": 516,
+    "failed": 0,
+    "minMm": 340,
+    "medianMm": 455.0,
+    "maxMm": 600,
+    "worstX": -0.005,
+    "perBoardMm": [
+     455,
+     390,
+     410,
+     380,
+     355,
+     340,
+     345,
+     395,
+     380,
+     410,
+     385,
+     460
+    ]
+   },
+   "far": {
+    "sections": 516,
+    "failed": 0,
+    "minMm": 335,
+    "medianMm": 430.0,
+    "maxMm": 535,
+    "worstX": -0.375,
+    "perBoardMm": [
+     425,
+     370,
+     415,
+     400,
+     335,
+     365,
+     365,
+     335,
+     395,
+     415,
+     365,
+     430
+    ]
+   },
+   "collision": {
+    "sections": 516,
+    "failed": 0,
+    "minMm": 275,
+    "medianMm": 385.0,
+    "maxMm": 415,
+    "worstX": -0.005,
+    "perBoardMm": [
+     315,
+     375,
+     375,
+     380,
+     370,
+     275,
+     275,
+     370,
+     380,
+     375,
+     375,
+     315
+    ]
+   }
+  },
+  "ThornPalace": {
+   "render": {
+    "sections": 774,
+    "failed": 0,
+    "minMm": 310,
+    "medianMm": 487.5,
+    "maxMm": 725,
+    "worstX": 0.005,
+    "perBoardMm": [
+     490,
+     505,
+     455,
+     435,
+     440,
+     390,
+     370,
+     370,
+     320,
+     310,
+     375,
+     375,
+     395,
+     435,
+     430,
+     455,
+     505,
+     490
+    ]
+   },
+   "far": {
+    "sections": 774,
+    "failed": 0,
+    "minMm": 310,
+    "medianMm": 450.0,
+    "maxMm": 605,
+    "worstX": 0.005,
+    "perBoardMm": [
+     460,
+     490,
+     420,
+     445,
+     390,
+     400,
+     345,
+     370,
+     320,
+     310,
+     370,
+     355,
+     405,
+     390,
+     440,
+     425,
+     495,
+     460
+    ]
+   },
+   "collision": {
+    "sections": 774,
+    "failed": 0,
+    "minMm": 295,
+    "medianMm": 430.0,
+    "maxMm": 485,
+    "worstX": -0.005,
+    "perBoardMm": [
+     365,
+     455,
+     440,
+     430,
+     425,
+     420,
+     410,
+     410,
+     295,
+     295,
+     410,
+     410,
+     420,
+     425,
+     430,
+     440,
+     455,
+     365
+    ]
+   }
+  }
+ }
+}

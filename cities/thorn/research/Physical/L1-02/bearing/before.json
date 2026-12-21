@@ -1,0 +1,164 @@
+{
+ "script": "40ba607572d73d318c96e26f315870fa3368aea7536a9a500fb36f78a83f3c02",
+ "atlas": "89de7378e35cb29362282ffe70cab1d5ce9c8f7781d53a77bc7a4699cd511414",
+ "binaries": [
+  "635c6a487a59c461903c0e0b963dea85acdcd4fcedd6c5834831f7bb78312784",
+  "4dfbf5427d4fff3fc3e48e477041ccf1f33d3d477110148f44dd26b2615eae12"
+ ],
+ "hosts": {
+  "SaintRoris": {
+   "render": {
+    "sections": 516,
+    "failed": 0,
+    "minMm": 340,
+    "medianMm": 455.0,
+    "maxMm": 600,
+    "worstX": -0.005,
+    "perBoardMm": [
+     455,
+     390,
+     410,
+     380,
+     355,
+     340,
+     345,
+     395,
+     380,
+     410,
+     385,
+     460
+    ]
+   },
+   "far": {
+    "sections": 516,
+    "failed": 0,
+    "minMm": 335,
+    "medianMm": 430.0,
+    "maxMm": 535,
+    "worstX": -0.375,
+    "perBoardMm": [
+     425,
+     370,
+     415,
+     400,
+     335,
+     365,
+     365,
+     335,
+     395,
+     415,
+     365,
+     430
+    ]
+   },
+   "collision": {
+    "sections": 516,
+    "failed": 304,
+    "minMm": 0,
+    "medianMm": 2.5,
+    "maxMm": 320,
+    "worstX": -2.215,
+    "perBoardMm": [
+     0,
+     45,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     45,
+     0
+    ]
+   }
+  },
+  "ThornPalace": {
+   "render": {
+    "sections": 774,
+    "failed": 0,
+    "minMm": 310,
+    "medianMm": 487.5,
+    "maxMm": 725,
+    "worstX": 0.005,
+    "perBoardMm": [
+     490,
+     505,
+     455,
+     435,
+     440,
+     390,
+     370,
+     370,
+     320,
+     310,
+     375,
+     375,
+     395,
+     435,
+     430,
+     455,
+     505,
+     490
+    ]
+   },
+   "far": {
+    "sections": 774,
+    "failed": 0,
+    "minMm": 310,
+    "medianMm": 450.0,
+    "maxMm": 605,
+    "worstX": 0.005,
+    "perBoardMm": [
+     460,
+     490,
+     420,
+     445,
+     390,
+     400,
+     345,
+     370,
+     320,
+     310,
+     370,
+     355,
+     405,
+     390,
+     440,
+     425,
+     495,
+     460
+    ]
+   },
+   "collision": {
+    "sections": 774,
+    "failed": 568,
+    "minMm": 0,
+    "medianMm": 0.0,
+    "maxMm": 385,
+    "worstX": -3.775,
+    "perBoardMm": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

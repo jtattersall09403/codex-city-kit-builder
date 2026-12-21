@@ -1,0 +1,20 @@
+{
+ "HomeThorn_MothBond": {
+  "collision": {
+   "closedPaths": {
+    "west gate": false,
+    "east gate": false,
+    "bond gate": false
+   },
+   "revision": "9f92995a21ef4afc9c0f445d7c0a8b1e8a315bd480348871c6b37c67279b8466"
+  },
+  "render": {
+   "closedPaths": {
+    "west gate": false,
+    "east gate": false,
+    "bond gate": false
+   },
+   "revision": "9f92995a21ef4afc9c0f445d7c0a8b1e8a315bd480348871c6b37c67279b8466"
+  }
+ }
+}
