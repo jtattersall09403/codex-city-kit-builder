@@ -83,6 +83,17 @@ def test_metal_keeps_its_two_halves_apart():
     assert metal.half(0)[1] < .5 < metal.half(1)[0]
 
 
+@pytest.mark.parametrize('look', [metal.IRON, metal.BRONZE, metal.of(metal.IRON, rust=.6), metal.of(metal.BRONZE, green=.6)])
+def test_metal_takes_light_as_skyrims_does(look):
+    c, h, shine, _ = metal.metal(look, 512)
+    lum = c @ np.array([.2126, .7152, .0722])
+    low, mid, top = np.percentile(shine, (25, 50, 97)) * 255
+    assert mid < 65 and top > 60 and top > 2 * mid                          # dull nearly everywhere, bright where rubbed
+    assert np.corrcoef(lum.ravel(), shine.ravel())[0, 1] > .6               # and it is the bright metal that shines
+    a, b = [int(v * 512) for v in metal.ROWS['strap']]
+    assert shine[a:a + 5].mean() > 1.4 * shine[a + 30:b - 30].mean()        # a strap's edge is its brightest part
+
+
 @pytest.mark.parametrize('weave', ['twill', 'plain', 'lozenge'])
 def test_fibre(weave):
     r = fibre.fibre(fibre.Fibre(weave=weave, dye=(120, 50, 40), wet=.4), 256)
