@@ -1,5 +1,7 @@
 # Thorn and Fort Thornmoth
 
+**The exterior is built:** [status](STATUS.md) · [counts](BUDGET.md) · [hand-over](draft/handover.md) · [pictures](progress/gallery/) · [code](build/). What follows below is the earlier workshop record.
+
 [**Progress and latest build**](progress/) · [**Illustrated diary**](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [Build status and next checks](STATUS.md)
 
 [![New regional massing including the hill fort](research/Physical/rebuild-20261221/regional.png)](research/Physical/rebuild-20261221/)

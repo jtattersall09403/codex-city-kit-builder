@@ -81,9 +81,9 @@ ROLE = dict(Market=('market', 'the market about the stele', 'Vicecanons'), Heari
 def spaces(p, B):
     """What each open space offers to be dressed with (docs/spaces-for-dressing.md)."""
     d = district(); out = []; stalls = defaultdict(list)
-    for n, at, yaw, sc, own in p.refs:
-        if n.startswith('Stall'): stalls[own.split(':')[-1] if own.startswith('stall:') else 'Market' if own == 'square' else 'StoneQuay' if at[1] < -100 and at[0] > -22 else 'ShipQuay'].append((n, at, yaw))
     polys = {k: shape(s['footprint']) for k, s in d['spaces'].items()}; joined = lambda a, b: polys[a].buffer(.25).intersection(polys[b].buffer(.25)); lv = lambda q: float(plan.street_level(*q))
+    for n, at, yaw, sc, own in p.refs:
+        if n.startswith('Stall'): stalls[min(polys, key=lambda k: polys[k].distance(sh.Point(at[:2])))].append((n, at, yaw))
     for k, g in polys.items():
         use, why, holder = ROLE.get(k, ('street', d['spaces'][k].get('focus', ''), 'the ward')); c = np.array(g.representative_point().coords[0]); ways_in = []; ring = sh.orient_polygons(g if g.geom_type == 'Polygon' else max(sh.get_parts(g), key=lambda q: q.area))
         for o in polys:
@@ -133,6 +133,21 @@ def choose_lights(p, lamps):
     L = [l for l in lamps if l['light']]; A = np.array([l['at'] for l in L]); R = np.array([l['radius'] for l in L]); return len(L), int(n.max()), max(int((np.linalg.norm(A-q, axis=1) < R).sum()) for q in A)
 
 
+def occluders(B, count=64):
+    """Upright planes wholly inside solid walls, longest first: the curtain and the biggest house rows."""
+    import walls; out = []
+    for w in walls.runs():
+        if w['L'] < 6: continue
+        a, b = (np.array(w[k])-np.array(w['n'])*1.1 for k in 'ab'); e = (b-a)/w['L']; a, b = a+e*.6, b-e*.6; z0, z1 = w['low']-.4, w['crest']-1.6; out.append((a, b, z0, z1, 'curtain'))
+    for b_ in B.values():
+        for l in b_['lots']:
+            g = Polygon([e['a'][:2] for e in l['edges']]).buffer(-.6); c = g.centroid if g.geom_type == 'Polygon' else None
+            if c is None or g.is_empty: continue
+            best = max((sh.get_parts(sh.LineString([(c.x-30*math.cos(t), c.y-30*math.sin(t)), (c.x+30*math.cos(t), c.y+30*math.sin(t))]) & g) for t in np.arange(12)*math.pi/12), key=lambda q: max((v.length for v in q), default=0)); v = max(best, key=lambda q: q.length); a, b = np.array(v.coords[0]), np.array(v.coords[-1]); out.append((a, b, l['floor']+.1, l['eave']-.4, l['id']))
+    out = [o for o in out if o[3]-o[2] > 2.4 and np.hypot(*(o[1]-o[0])) > 4]; out.sort(key=lambda o: -np.hypot(*(o[1]-o[0]))*(o[3]-o[2]))
+    return [dict(at=world([*(a+b)/2, (z0+z1)/2]), turn=turn(math.atan2(*(b-a)[::-1])), wide=round(float(np.hypot(*(b-a)))*U, 1), high=round((z1-z0)*U, 1), inside=k) for a, b, z0, z1, k in out[:count]]
+
+
 def far(p):
     """Far cuts of what is over 512 units long."""
     with coarse.mode():
@@ -150,8 +165,9 @@ def run(models=False):
     t = time.time(); OUT.mkdir(exist_ok=True); p = scene.assemble(); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
     hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
     lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; lit, most, spot = choose_lights(p, lamps); save('lamps.json', lamps); print(lit, 'of', len(lamps), 'lamps cast light; most on one model', most, ', at one spot', spot)
+    occ = occluders(B); save('occluders.json', occ)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
-    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases)-1, placements=len(refs)-1, planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
+    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases)-1, placements=len(refs)-1, planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), occluders=len(occ), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
     save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
     if models:
         import files; files.write(p, lod, bases)

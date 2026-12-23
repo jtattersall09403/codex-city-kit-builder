@@ -143,7 +143,8 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
                 for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86)
-            if pointed and fl and k % 3 == 1 and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .55: balcony(m, f, s, y+.05)
+            if pointed and fl and k % 2 == (len(mid) > 1) and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .85:
+                balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
     if L > .5: panel(m, f, wall, holes, tint=tint)
     pent = seen and st in ('tile', 'timber') and l['storeys'] > 1 and L > 2.6 and h > 2.7 and np.ptp(e['ground']) < .7
     if pent: pentice(m, f, h-.02); awn = []

@@ -1129,20 +1129,6 @@
     {
      "role": "stall",
      "at": [
-      208311.3,
-      163517.2,
-      168.0
-     ],
-     "turn": 0.0,
-     "size": [
-      3.2,
-      1.8
-     ],
-     "frame": "ARGThoStallRust"
-    },
-    {
-     "role": "stall",
-     "at": [
       207685.51,
       162814.3,
       168.0
@@ -12011,7 +11997,22 @@
      "for": "carts"
     }
    ],
-   "pitches": [],
+   "pitches": [
+    {
+     "role": "stall",
+     "at": [
+      216466.3,
+      164182.2,
+      168.0
+     ],
+     "turn": 4.71319,
+     "size": [
+      3.2,
+      1.8
+     ],
+     "frame": "ARGThoStallOchre"
+    }
+   ],
    "walls": [
     {
      "a": [
@@ -12331,20 +12332,6 @@
     {
      "role": "stall",
      "at": [
-      216466.3,
-      164182.2,
-      168.0
-     ],
-     "turn": 4.71319,
-     "size": [
-      3.2,
-      1.8
-     ],
-     "frame": "ARGThoStallOchre"
-    },
-    {
-     "role": "stall",
-     "at": [
       217222.3,
       166982.2,
       168.0
@@ -12355,6 +12342,34 @@
       1.8
      ],
      "frame": "ARGThoStallRust"
+    },
+    {
+     "role": "stall",
+     "at": [
+      217208.3,
+      165687.2,
+      168.0
+     ],
+     "turn": 4.71319,
+     "size": [
+      3.2,
+      1.8
+     ],
+     "frame": "ARGThoStallIndigo"
+    },
+    {
+     "role": "stall",
+     "at": [
+      217194.3,
+      167472.2,
+      168.0
+     ],
+     "turn": 4.71319,
+     "size": [
+      3.2,
+      1.8
+     ],
+     "frame": "ARGThoStallOchre"
     }
    ],
    "walls": [

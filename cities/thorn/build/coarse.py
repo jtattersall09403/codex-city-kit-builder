@@ -6,8 +6,8 @@ import contextlib
 import numpy as np
 from lite import mesh, parts
 
-FINE = ('opening', 'band', 'fin', 'ringstrip', 'sill', 'board', 'balcony', 'strip', 'rail', 'stub', 'pentice', 'pier', 'finial', 'spiral', 'post')
-DROP = {'leaf', 'cloth', 'openings', 'relief', 'bark', 'weave'}
+FINE = ('band', 'fin', 'ringstrip', 'sill', 'board', 'balcony', 'strip', 'rail', 'stub', 'pentice', 'pier', 'finial', 'spiral', 'post')
+DROP = {'leaf', 'cloth', 'relief', 'bark', 'weave'}
 
 
 @contextlib.contextmanager
@@ -17,12 +17,18 @@ def mode():
     old = []; K, N = props.kit(), nature.kit()
     def swap(o, k, v): old.append((o, k, getattr(o, k))); setattr(o, k, v)
     swap(props, 'kit', lambda: K); swap(nature, 'kit', lambda: N); M = mesh.Mesh; box, beam, lathe, grid = M.box, M.beam, M.lathe, M.grid
+    tall = lambda o: np.ptp(np.asarray(o)[:, 1]) > 3.2; full, cut = parts.panel, parts.opening          # an arch you see sky or a gateway through stays open
+    def opening(m, f, o, *a, **q):
+        if tall(o): cut(m, f, o, *a, **q)
     def panel(m, f, mat, holes=(), h0=None, h1=None, s0=None, s1=None, tint=None):
+        keep = [o for o in holes if tall(o)]
+        if keep: return full(m, f, mat, keep, h0, h1, s0, s1, tint)
         h0, h1, s0, s1 = 0 if h0 is None else h0, f.H if h1 is None else h1, 0 if s0 is None else s0, f.L if s1 is None else s1; P = [f.at(s0, h0), f.at(s1, h0), f.at(s1, h1), f.at(s0, h1)]; m.quad(mat, *P, None, tint(np.array(P)) if callable(tint) else 1.)
     for mod in (shell, landmarks, walls, harbour):
         for k in FINE:
             if hasattr(mod, k): swap(mod, k, lambda *a, **q: None)
         if hasattr(mod, 'panel'): swap(mod, 'panel', panel)
+        if hasattr(mod, 'opening'): swap(mod, 'opening', opening)
     swap(M, 'box', lambda self, mat, c, size, *a, **q: box(self, mat, c, size, *a, **q) if max(size) > 2. else None)
     swap(M, 'beam', lambda *a, **q: None)
     def far_lathe(self, mat, c, profile, n=12, col=1., *a, **q):

@@ -39,6 +39,19 @@
    148
   ]
  },
+ "ARGThoShrub": {
+  "edid": "ARGThoShrub",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoShrub.nif",
+  "obnd": [
+   -64,
+   -47,
+   0,
+   53,
+   55,
+   92
+  ]
+ },
  "ARGThoDoorDres_130_250": {
   "edid": "ARGThoDoorDres_130_250",
   "sig": "DOOR",
@@ -78,32 +91,6 @@
    490
   ]
  },
- "ARGThoBloomBush": {
-  "edid": "ARGThoBloomBush",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoBloomBush.nif",
-  "obnd": [
-   -67,
-   -77,
-   0,
-   90,
-   71,
-   111
-  ]
- },
- "ARGThoShrub": {
-  "edid": "ARGThoShrub",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoShrub.nif",
-  "obnd": [
-   -64,
-   -47,
-   0,
-   53,
-   55,
-   92
-  ]
- },
  "ARGThoHouse_Canal01Return1_1": {
   "edid": "ARGThoHouse_Canal01Return1_1",
   "sig": "STAT",
@@ -123,11 +110,24 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal02_0.nif",
   "obnd": [
    -499,
-   -491,
+   -427,
    -1,
    498,
    425,
    780
+  ]
+ },
+ "ARGThoBloomBush": {
+  "edid": "ARGThoBloomBush",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoBloomBush.nif",
+  "obnd": [
+   -67,
+   -77,
+   0,
+   90,
+   71,
+   111
   ]
  },
  "ARGThoHouse_Canal02Return1_0": {
@@ -148,10 +148,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal02Return1_1.nif",
   "obnd": [
-   -488,
+   -533,
    -338,
    0,
-   488,
+   505,
    324,
    913
   ]
@@ -164,7 +164,7 @@
    -218,
    -436,
    0,
-   217,
+   235,
    436,
    932
   ]
@@ -201,7 +201,7 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal03Return1_0.nif",
   "obnd": [
    -333,
-   -384,
+   -400,
    0,
    333,
    383,
@@ -227,10 +227,10 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal04_0.nif",
   "obnd": [
    -441,
-   -377,
+   -391,
    -1,
    441,
-   377,
+   409,
    698
   ]
  },
@@ -257,7 +257,7 @@
    0,
    169,
    395,
-   476
+   560
   ]
  },
  "ARGThoHouse_Canal04Return1_1": {
@@ -331,11 +331,11 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal05Return1_0.nif",
   "obnd": [
    -244,
-   -308,
+   -332,
    0,
-   244,
-   308,
-   636
+   260,
+   315,
+   642
   ]
  },
  "ARGThoHouse_Canal05Return1_1": {
@@ -356,10 +356,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal06_0.nif",
   "obnd": [
-   -291,
+   -297,
    -292,
    -1,
-   291,
+   368,
    358,
    880
   ]
@@ -369,10 +369,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal06_1.nif",
   "obnd": [
-   -432,
-   -401,
+   -435,
+   -335,
    -1,
-   432,
+   435,
    334,
    911
   ]
@@ -422,10 +422,10 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal08_0.nif",
   "obnd": [
    -420,
-   -446,
+   -430,
    -1,
    363,
-   418,
+   433,
    849
   ]
  },
@@ -434,11 +434,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal08Return1_0.nif",
   "obnd": [
-   -428,
-   -434,
+   -437,
+   -431,
    -1,
-   510,
-   399,
+   502,
+   402,
    682
   ]
  },
@@ -673,7 +673,7 @@
    -1,
    441,
    497,
-   523
+   646
   ]
  },
  "ARGThoHouse_Canal17Stilt_0": {
@@ -694,11 +694,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal18_0.nif",
   "obnd": [
-   -224,
-   -308,
+   -231,
+   -315,
    -1,
-   224,
-   307,
+   248,
+   377,
    622
   ]
  },
@@ -840,8 +840,8 @@
    -207,
    -220,
    0,
-   207,
-   219,
+   216,
+   232,
    623
   ]
  },
@@ -877,10 +877,10 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal23_1.nif",
   "obnd": [
    -344,
-   -293,
+   -300,
    -1,
-   304,
-   371,
+   360,
+   363,
    744
   ]
  },
@@ -928,10 +928,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal25_0.nif",
   "obnd": [
-   -522,
-   -521,
+   -518,
+   -457,
    0,
-   452,
+   456,
    457,
    890
   ]
@@ -1518,7 +1518,7 @@
    -1,
    344,
    264,
-   515
+   605
   ]
  },
  "ARGThoHouse_ResinShopReturn1_1": {
@@ -1713,7 +1713,7 @@
    -1,
    311,
    494,
-   476
+   582
   ]
  },
  "ARGThoHouse_TwoLanterns_0": {
@@ -3627,19 +3627,6 @@
    214
   ]
  },
- "ARGThoStallRust": {
-  "edid": "ARGThoStallRust",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoStallRust.nif",
-  "obnd": [
-   -133,
-   -107,
-   0,
-   133,
-   107,
-   214
-  ]
- },
  "ARGThoStallWine": {
   "edid": "ARGThoStallWine",
   "sig": "STAT",
@@ -3657,6 +3644,19 @@
   "edid": "ARGThoStallIndigo",
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoStallIndigo.nif",
+  "obnd": [
+   -133,
+   -107,
+   0,
+   133,
+   107,
+   214
+  ]
+ },
+ "ARGThoStallRust": {
+  "edid": "ARGThoStallRust",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoStallRust.nif",
   "obnd": [
    -133,
    -107,

@@ -166,7 +166,9 @@ def street_green(p, B):
                 spots = [t+g*(1.55/e['length']) for t in door for g in (-1, 1)]+[.6/e['length'], 1-.6/e['length']]
                 for t in spots:
                     if not .4/e['length'] < t < 1-.4/e['length'] or r.random() > .5 or any(abs(t-d)*e['length'] < 1.2 for d in door): continue
-                    q = a+(c-a)*t+n*.52; k = ['PotPalm', 'PotPalm', 'BloomBush', 'Shrub'][int(r.integers(4))]; p.put(k, (*q, float(plan.street_level(*q))-.02), float(r.uniform(0, 6)), float(r.uniform(.6, .85)), l['id']+'.pots')
+                    q = a+(c-a)*t+n*.52
+                    if np.ptp([float(G(q[0]+x_, q[1]+y_)) for x_, y_ in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .22: continue          # nothing stands on steps
+                    k = ['PotPalm', 'PotPalm', 'BloomBush', 'Shrub'][int(r.integers(4))]; p.put(k, (*q, float(plan.street_level(*q))-.02), float(r.uniform(0, 6)), float(r.uniform(.6, .85)), l['id']+'.pots')
 
 
 MARKETS = dict(Market=7, GableRow=4, SaltCourt=6, Coldbrine=4, Hearing=3, WeighYard=3, Petitioners=3, FortRoad=5, Cistern=2, GrainYard=2, RushWalk=2, BarrackWalk=2, TempleWalk=2)
@@ -208,7 +210,7 @@ def bloom(p, B):
                 if (i+j) % 3 == 1: continue
                 a = j*math.pi/2; o = np.array([math.sin(a), -math.cos(a)]); p.put('BloomHang', (x+o[0]*d*s+o[1]*.5*s, y+o[1]*d*s-o[0]*.5*s, z+h*s), a, k*s, 'monument')
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square')
-    for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre'), (-69.5, -103.5, 'Rust')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
+    for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
     for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
     for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
 
