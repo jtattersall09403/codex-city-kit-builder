@@ -45,14 +45,10 @@ class Unput(ValueError):
 
 
 def table(path=None):
-    """The held pieces, and beside them the pieces the cities made themselves (made/<city>.json, in the same form)."""
-    t = json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
-    for f in sorted(Path(__file__).with_name('made').glob('*.json')) if path is None else ():
-        for word, piece in json.loads(f.read_text())['pieces'].items():
-            if word in t['pieces']:
-                raise ValueError(f'{f.name}: the table has a "{word}" already')
-            t['pieces'][word] = piece
-    return t
+    T = json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
+    if path is None:                                   # and what each city's kit has made for itself, measured off its models
+        for p in sorted(Path(__file__).with_name('made').glob('*.json')): T['pieces'].update(json.loads(p.read_text())['pieces'])
+    return T
 
 
 def goods_run(row):
@@ -84,7 +80,12 @@ class Boxes:
         """How far from each point to the first solid along d; `most` where there is none. A point inside a box reads 0."""
         o, d = np.asarray(o, float).reshape(-1, 3), np.asarray(d, float)
         out = np.full(len(o), most)
-        for c, h, R in zip(self.c, self.h, self.R):
+        if not len(o):
+            return out
+        r = np.einsum('nij,nj->ni', np.abs(self.R), self.h) + 1e-6
+        lo, hi = o.min(0) + np.minimum(d * most, 0), o.max(0) + np.maximum(d * most, 0)      # only what the whole sheaf of rays could meet
+        for n in np.flatnonzero(((self.c - r <= hi) & (self.c + r >= lo)).all(1)):
+            c, h, R = self.c[n], self.h[n], self.R[n]
             p, v = (o - c) @ R, d @ R
             with np.errstate(divide='ignore', invalid='ignore'):
                 a, b = (-h - p) / v, (h - p) / v
@@ -239,9 +240,11 @@ class Room:
         which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
         c, edge, hs = np.array(spot[:2], float), float(np.abs(d) @ half), np.linspace(.5, 1.7, 7)
         L = float(np.abs((d[1], d[0])) @ half)
-        q = self.stands(d, spot, half, np.linspace(.5, 1.7, 5), np.arange(-L + .05, L, .1))
-        q = q[q > -1]
-        if len(q) and max((np.abs(q - v) < .02).mean() for v in q) > .3:      # square to the room for a third of its length: a door or a window in its middle says nothing else
+        us = np.arange(-L + .05, L, .1)
+        q = self.stands(d, spot, half, np.linspace(.5, 1.7, 5), us)
+        us, q = us[q > -1], q[q > -1]
+        share = lambda k: max(((np.abs(q - k * us - v) < .02).mean() for v in q - k * us), default=0)
+        if share(0) > max(.3, *(share(k) for k in np.tan(np.radians([*range(-40, -3, 4), *range(4, 41, 4)])))):      # square to the room for a third of its length: a door or a window in its middle says nothing else
             return d
         fan = [turned(d, q) for q in np.radians(np.arange(-40, 41, 2.))]
         for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
