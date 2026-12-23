@@ -42,6 +42,11 @@ def place(lib,put,at,roads):
  # cuts round those joints, after the surveyed chords so roof seats keep their
  # indices. The lower North Rise flank beside the east joints stands on its own cheek wall.
  trace.extend(fan(chords,[(-31.77,-13.81),(25.54,-17.764),(30.71,-15.73),(34.642,-9.531)]))
+ # The north-east shoulder, from the head of the rise round to the north run. It is surveyed after the rest so
+ # every chord above keeps its index. The custody house stands with its back corner against it.
+ joint=(35.42,28.15);east=[]
+ parapet(A,[(38.83,19.63,11.3),(*joint,11.3),(28.5,32.04,11.3)],(),trace=east,ivy=False)
+ trace.extend(east);trace.extend(fan(east,[joint]))
  return trace
 def service(at):
  """Fixed fittings of the working back alleys under the service roofs.
