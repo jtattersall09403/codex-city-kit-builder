@@ -2,6 +2,14 @@
 
 For every city built after Gideon, outside and inside. Owner of this page: the kits lane.
 
+## Starting a kit
+1. Find its row: `python tools/register.py show <kit>`, or [every kit](kits.md). No row: add one to `kits/register.json` (its look in one line, its family, its branch, its folders, the places it builds) and push that first, so nobody starts the same kit twice.
+2. Take what each level gives. **a. Code**: all of `kits/core/lite`; a second mesh, model writer, packer, shade or viewer fails the check. **b. Recipes**: a painter from `kits/core/sheets` for each material, with your own settings. **c. Methods**: joinery, gear, roofs, openings, rooms and weather. **d. Family**: the `parts` of a family your row lists. [Materials and methods](materials-and-methods.md) says which file does what.
+3. Write in `own` what will give this place its outline and character. No other kit may use those pieces, and you may use nobody else's. Gideon's crane stays in Gideon.
+4. Use held pieces for what is held: every Hist tree, every loose thing a player can take, and any other piece that already looks right.
+5. Before each push: `python tools/register.py check <kit> --here` (seconds). When a piece is exported, write its measured cost and `state` in the row.
+6. `python tools/register.py uptake <kit>` lists what you still make yourself that a shared recipe does. When you make something that another city will want, put it in `kits/core` on main and say so in `lessons.md`.
+
 ## 1. The one mesh and the one export
 - The mesh is `kits/core/lite/mesh.py` (Thorn's). `kits/core/lean.py` stays valid where it is used, because the export takes plain data and not a class: `{material: (P [n,3,3] metres, UV [n,3,2], RGB [n,3,3] 0 to 1, N [n,3,3])}`, boxes `(centre, size, yaw)`, and convex hulls as point lists.
 - The export is `kits/core/lite/nif.py`. **[thorn-interior] writes it and puts it on main in a small commit today**, before anything else uses it. **[tsonac-interior] leaves `targets/skyrim-se/writer.cpp` as it is** (it belongs to Gideon's chain) and uses this one.

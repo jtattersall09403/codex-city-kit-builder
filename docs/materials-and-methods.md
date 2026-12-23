@@ -4,7 +4,7 @@ Read this page before you paint a sheet, write a mesh helper or set up a render.
 
 This page owns the craft. [Skyrim asset methods](skyrim-asset-methods.md) owns what Skyrim itself does and costs. [The light kit](light-kit.md) owns the order of work, the budgets and the hand-over to the mod.
 
-It was made on 23 December 2026 by painting every sheet of the four city sessions and Gideon side by side at the same scale, under the same light. The pictures are linked in each row.
+[Every kit](kits.md) lists the kits there are and what each may take from the others. It was made on 23 December 2026 by painting every sheet of the four city sessions and Gideon side by side at the same scale, under the same light. The pictures are linked in each row.
 
 ## Sharing the code without sharing the look
 
@@ -17,9 +17,17 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Problem | Use | Why this one | Cost |
 | --- | --- | --- | --- |
 | Timber: boards, beams, cut ends | `kits/core/sheets/wood.py`, `timber(Wood(...))` | Gideon's growth rings, knots and drying cracks were the most convincing of five attempts ([compared](images/materials/compare-wood.jpg)). Here they share one sheet, so a timber house is one draw | 1 sheet of 1024, 6 to 17 s to paint |
-| Dressed stone in courses | `kits/core/sheets/stone.py`, `_masonry` and `ashlar` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)) | 1 sheet of 2048 |
-| Rubble, flagstones, basalt, comb-chiselled slabs | The same file: `rubble`, `flags`, `basalt`, `slab` | As above | 1 sheet each |
-| Plaster and limewash | `plaster` in the same file | Close grain and a slow change of tone. Large worn patches with hard edges are what makes a wall read as blotchy: put big stains in vertex colour instead ([compared](images/materials/compare-plaster.jpg)) | 1 sheet of 2048 |
+| Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs | 1 sheet of 2048, 14 to 21 s |
+| Plaster and limewash | `plaster(Plaster(...))` in the same file | Close grain and a slow change of tone. Large worn patches with hard edges are what makes a wall read as blotchy: put big stains in vertex colour instead ([compared](images/materials/compare-plaster.jpg)) | 1 sheet of 2048, 10 to 12 s |
+| Iron, bronze, brass, lead | `kits/core/sheets/metal.py`, `pair(IRON, BRONZE)` | From Gideon's forge work: hammer blows that overlap, dark skin left in the hollows, bright metal where hands and ropes rub, rust or green where water sits. Two metals share one sheet, so a crane's fittings are one draw | 1 sheet of 1024, 4 to 11 s |
+| Thatch, reed, matting, wicker, rope, bark | `kits/core/sheets/fibre.py`, `fibre(Fibre(...))` | Every strand is its own, in one sheet with a row for each | 1 sheet of 1024, 1 to 3 s |
+| Roof tiles, scales, slates | `kits/core/sheets/roof.py`, `roof(Roof(...))` | Four shapes, with glaze, broken tiles and moss in the laps | 1 sheet of 1024, 1 to 2 s |
+| Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Five patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night | 1 sheet with its light, 1 to 4 s |
+| Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, with colour carried under the cut so no pale rim shows | 1 cut-out sheet, 1 to 2 s |
+| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, so all of a street's green is one draw | 1 cut-out sheet, 4 to 7 s |
+| Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 18 a pin's head |
+| Cranes, wells, winches, wheels, pulleys | `kits/core/lite/hoist.py` | A rope that meets each wheel at a tangent and runs round it ([three cranes](images/materials/cranes.jpg)) | 4,000 to 9,000 triangles a crane |
+| Damp, rain runs, soot, moss, tide lines, sun | `kits/core/lite/weather.py`, `apply` | Written into vertex colour from your climate, so it adds no texture and no draw | Seconds |
 | Painted friezes, carved bands, fret | `kits/core/sheets/trim.py`, `trim` and `relief` | Paint worn off the raised edges, with the carving in the normal map. A whole city's bands fit on one sheet | 1 sheet of 2048 |
 | Packing sheets for the game | `kits/core/lite/dds.py`, `pack` | Averages colour in linear light, keeps leaves from thinning with distance, and turns the normal map the right way up | 16 s for a city of 11 sheets, 2048 mostly |
 | Pieces as meshes with materials | `kits/core/lite/mesh.py`, `parts.py` | Metres, UVs, vertex colour, collision boxes and hulls in one type | None |
@@ -28,11 +36,28 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Looking at the work | `kits/core/lite/show.py` outside, `inside.py` in rooms, `zoom.py` for close tiles | One light and one exposure, so two cities can be judged together. Leaves and cloth let light through | Seconds a view |
 | Writing the game's models | `kits/core/lite/nif.py` | Owned by the light kit | None |
 
+## What makes a made thing look made
+
+Gideon's dock cranes are the best made things we have. We took them apart to see why. None of it depends on Gideon's shapes, so it works for any people's crane, gate, cart, loom or well. **Take the method and design your own machine.** [The picture](images/materials/cranes.jpg) shows Gideon's crane, Tsonac's before and after its session rebuilt it, and two made by this method in `tools/cranes_proof.py`: a stone lifter with a tread wheel for Tsonac, and a merchants' crane with a bent jib for Thorn. Gideon's costs 39,370 triangles. The two new ones cost 8,092 and 7,596.
+
+1. **Design the work first.** Decide what is lifted and how high. Then draw the rope's whole way from the hook to the drum. Every turn needs a wheel, every wheel a pin, and every pin something to carry it. Then decide who turns the drum and where they stand. Then the frame that carries the pull to the ground, with a weight behind.
+2. **Use real sizes.** Posts and arms that carry weight are 0.3 to 0.45 m thick, and braces a little less. Boards that only close a gap are 25 to 40 mm. Thin posts are what made the first Tsonac crane look like a toy.
+3. **Round every edge a little.** 3 mm on wood, 6 mm on stone, 1.5 mm on iron, and up to 20 mm on rough old timber. The narrow face catches the light. `craft.member` does it for 16 more triangles than a plain box.
+4. **Explain every joint.** Each place where two timbers meet has a band, a strap, a lashing or wedges. A pin goes through both, and its head shows on each side. Pick one way and make it the city's own: iron straps in Gideon, rope and wedges in Tsonac, bronze collars and chain in Thorn.
+5. **Let metal stand proud.** A band is wider than the wood by about 6 % of its width, and never less than 8 mm. A pin's head is set 3 mm into what it holds, so no gap can show.
+6. **Keep timber off wet stone.** It stands in a metal shoe or on a pad of harder stone, and the pad is wider than the post by a hand.
+7. **Give the grain a direction and an end.** The grain runs along each timber and round each wheel, and cut ends show their rings.
+8. **Never let a rope stop in the air.** It is tied, wrapped, hooked or runs out of sight. Rope on a drum lies in separate turns, side by side.
+9. **Do not repeat exactly.** Slide the grain, lean a band by one degree, turn a beam end for end. The helpers do this from a seed.
+10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
+11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
+
 ## Lessons that cost somebody time
 
 * **Wood grain runs along the member.** Up a post, along a beam, along a board. Wrapping boards round a post is the first thing an eye rejects. In `wood.py` the grain always runs along U.
 * **Cut ends need their own picture.** Side grain on the end of a beam looks like cardboard. Use the `end` row.
 * **Green runs down in the game's normal maps.** Measured on 271 of Skyrim's own: 242 run down, 23 up, and 6 could not be told. Blender wants the opposite. A sheet packed the wrong way is lit from below and every joint stands out like a ridge. `dds.pack` now measures which way your folder was painted and turns it for you. It stops if a folder mixes the two.
+* **Rain runs go down the wall.** In `field.noise`, a `stretch` above 1 draws marks up and down, and one below 1 draws them sideways. Look at the sheet on an upright wall before you trust it.
 * **An even dark outline round every stone reads as a cartoon.** Vary the joint's width, let some stones touch, and break the corners.
 * **Put weather in vertex colour where it belongs to the building.** Damp at the foot, soot over a hearth and a run below a sill all have a place, and a tiling sheet does not know it. Put only what is true of every metre in the sheet: grain, pores, small chips.
 * **Leaves that look black are lit from one side only.** Let the material pass light through in the render, and point leaf normals up and outward from the plant.
@@ -42,7 +67,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 
 ## How a lesson gets here
 
-1. Each city keeps one file on its own branch, `cities/<city>/lessons.md`. Add a row the moment something works after it first failed, or when you find you are writing something another city must also need.
+1. Each session keeps one file on its own branch, `lessons.md` in its own build folder (such as `cities/thorn/build/lessons.md` and `cities/thorn/interior/lessons.md`). Add a row the moment something works after it first failed, or when you find you are writing something another city must also need.
 
    ~~~md
    | Date | Problem | What failed | What worked | File and function | Cost | Picture |

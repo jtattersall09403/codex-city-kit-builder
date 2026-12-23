@@ -128,13 +128,16 @@ def cavity(h, s=6):
     return np.clip(c / (2.5 * c.std() + 1e-9), -1, 1)
 
 
-def save(folder, name, colour, height_m, shine, metres, alpha=None):
-    """colour linear 0..1, shine 0..1 becomes the specular amplitude."""
+def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None):
+    """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    c = np.clip(colour, 0, 1)
-    c = np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
-    rgb = np.rint(c * 255).astype('u1')
+    def ink(c):
+        c = np.clip(c, 0, 1)
+        return np.rint(np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055) * 255).astype('u1')
+    rgb = ink(colour)
+    if glow is not None:
+        Image.fromarray(ink(glow)).save(folder / f'{name}_g.png', compress_level=1)
     if alpha is not None:
         rgb = np.dstack([rgb, np.rint(np.clip(alpha, 0, 1) * 255).astype('u1')])
     Image.fromarray(rgb).save(folder / f'{name}_d.png', compress_level=1)

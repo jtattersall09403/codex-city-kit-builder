@@ -9,6 +9,10 @@ Start with an illustration, a map, a written brief or a combination. Produce a f
 
 **Work in broad parallel sweeps.** Start each level with a complete inventory and an illustrated comparison across its families. Use the [batch procedure](references/evidence.md) to generate many related pieces together, group failures by cause, repair shared operators and replay all affected cases. Include [furniture and wall dressing](references/interiors.md) from the first stock pass. Keep the ordered level gates and individual evidence requirements.
 
+## Start from what every kit shares
+
+Before anything else follow "Starting a kit" in [the light kit](../../docs/light-kit.md): find or add the kit's row in the register, take the shared code, recipes and methods with this culture's own settings, and declare what is its own. Read [materials and methods](../../docs/materials-and-methods.md) before painting a surface or joining two pieces. Write what you learn in the city's `lessons.md` as it happens.
+
 ## Start a city with its streets
 
 From the first brief and generated panorama, design the ordinary joined houses and the outdoor spaces together. Show continuous runs turning corners around full blocks, a readable hierarchy of streets, occupied backs and deliberate openings. Give each open space its own use, focal feature, dressing and study, down to the rear lanes. Derive kit roles for making these joins and spaces as well as for the landmarks. Follow [concept review](references/evidence.md) before committing to a plan. Where the client requests approval, present the overall views first and wait before dimensioning or building.
