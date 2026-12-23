@@ -572,13 +572,17 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
             u0, u1 = u1, u0
         off = y - .02 - (.12 + .04 * (i % 2) if reach < 1 else .05 * (i % 3))
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
+        tint, bow = m.r.uniform(.8, 1.15), m.r.uniform(.10, .2) * min(1, cw / .7)
         rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .13, .0), (.0, 0, .12), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
             va, vb = va * reach * (.82 if c % 4 == 1 else 1), vb * reach * (.82 if c % 4 == 1 else 1)       # a bush grows at the foot of that strip
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
-            p = [E.at(x + dx - cw / 2, off + yb - tilt, z + .06 - zb * cl), E.at(x + dx + cw / 2, off + yb + tilt, z + .06 - zb * cl),
-                 E.at(x + dx + cw / 2, off + ya + tilt, z + .06 - za * cl), E.at(x + dx - cw / 2, off + ya - tilt, z + .06 - za * cl)]
-            m.poly('vine', p, [(u0, vb), (u1, vb), (u1, va), (u0, va)], (E.A @ (0, -.8, .6)), np.array([(1, 1, 1.)] * 4) * m.r.uniform(.8, 1.15))
+            g = np.array([(1, 1, 1.)] * 4) * tint
+            um = (u0 + u1) / 2
+            for a, b, ua, ub in ([(-1, 1, u0, u1)] if m.lod else [(-1, 0, u0, um), (0, 1, um, u1)]):       # bowed outward, so it has a body from the side
+                at = lambda s, yy, zz: E.at(x + dx + s * cw / 2, off + yy + tilt * s - (bow * (.3 + .7 * min(1, zz * 2)) if s == 0 else 0), z + .06 - zz * cl)
+                nn = lambda s: E.A @ np.array((.62 * s, -.72, .45)) / .95
+                m.poly('vine', [at(a, yb, zb), at(b, yb, zb), at(b, ya, za), at(a, ya, za)], [(ua, vb), (ub, vb), (ub, va), (ua, va)], [nn(a), nn(b), nn(b), nn(a)], g)
 
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):

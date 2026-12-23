@@ -690,16 +690,17 @@ def borders(city, m, r, z, bed=False):
 def streets(city):
     for name in T.FLATS:
         m = city.new('Street_' + name)
+        own = sum(ord(c) * (i + 1) for i, c in enumerate(name))
         for q in T.FLATS[name]:
             r = T.m2(q)
 
-            def tone(x, y, z, a=hash(name) % 7):
+            def tone(x, y, z, a=own % 7):
                 v = 1. + .15 * sin(x * .37 + a) * sin(y * .29 + a * 2) + .09 * sin(x * .83 + y * .61 + a)
                 return (v, v, v * .99)
             g = box(*r)
             if name == 'Quay':
                 g = g.difference(Point(*T.RING[:2]).buffer(T.RING[2] - .3, quad_segs=6))
-            m.floor('flags', g, q[4], 4., grid=0 if city.lod else 3 * U, rgb=tone)
+            m.floor('flags', g, q[4], 4., grid=0 if city.lod else 3 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
             for t in constrained_delaunay_triangles(g).geoms:
                 m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
             borders(city, m, r, q[4])

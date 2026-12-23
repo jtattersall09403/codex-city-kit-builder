@@ -119,7 +119,7 @@ def stones():
     w = Stone(base=(150, 137, 110), pale=(178, 166, 136), joint=(48, 43, 32), others=(((126, 113, 86), .28), ((176, 158, 122), .16), ((134, 128, 110), .12)), grain='rock_08', high=(.40, .72), long=(.50, 1.50), split=.30,
               gap=.016, deep=.022, proud=.010, tilt=.007, rough=.0050, corner=.040, crooked=.010, chips=.42, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
     return dict(wall=w, wallwet=of(w, base=(112, 106, 84), pale=(142, 138, 112), others=(((96, 90, 70), .3), ((132, 124, 98), .15)), moss=.62, runs=1., wet=.35, seed=2),
-                flags=of(w, lay='slabs', slabs=26, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(146, 136, 113), split=0, tool='none', gap=.022, deep=.014, proud=.004, tilt=.003, rough=.0030, corner=.03, vary=.7, moss=.24, runs=0, wet=1., worn=.45, seed=3),
+                flags=of(w, lay='slabs', slabs=26, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(146, 136, 113), split=0, tool='none', gap=.022, deep=.014, proud=.004, tilt=.003, rough=.0030, corner=.03, vary=.42, moss=.24, runs=0, wet=1., worn=.45, seed=3),
                 roof=of(w, lay='slabs', slabs=22, base=(130, 119, 97), others=(((120, 110, 90), .3),), pale=(160, 150, 124), split=0, tool='none', gap=.016, deep=.010, proud=.003, tilt=.002, rough=.0030, corner=.03, vary=.5, moss=.42, runs=0, wet=.25, worn=0, seed=4))
 
 
@@ -498,8 +498,24 @@ def vine(out, n=1024):
     N = n * s
     col, mask, hgt = Image.new('RGB', (N, N), (54, 66, 28)), Image.new('L', (N, N), 0), Image.new('L', (N, N), 90)
     dc, dm, dh = ImageDraw.Draw(col), ImageDraw.Draw(mask), ImageDraw.Draw(hgt)
+    lean = Image.new('RGB', (N, N), (128, 128, 0))
+    dl = ImageDraw.Draw(lean)
     r = np.random.default_rng(9)
     w = N / 4
+
+    def leaf(pts, g, a, z, r):
+        """A leaf folded at its rib: two halves that lean their own ways, so no two take the light alike."""
+        tip = np.array((np.cos(a), np.sin(a))) * r.uniform(.05, .5)
+        for sg, half in ((1, pts[:5]), (-1, [pts[0]] + pts[4:])):
+            t = tip + sg * np.array((-np.sin(a), np.cos(a))) * r.uniform(.22, .5) + r.normal(0, .12, 2)
+            t = t / max(1, np.hypot(*t) / .75)
+            lit = 1 + .42 * (-.35 * t[0] - .94 * t[1])          # the sky is above
+            dc.polygon(half, fill=tuple(int(max(0, min(255, v * lit))) for v in g))
+            dl.polygon(half, fill=(int(128 + 127 * t[0]), int(128 + 127 * t[1]), 0))
+        dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.35) for v in g), width=s)
+        dm.polygon(pts, fill=255)
+        dh.polygon(pts, fill=int(60 + 190 * z))
+    tilt = np.random.default_rng(10)
     for c in range(4):
         x0 = c * w
         dens, reach = [(.9, .98), (1.0, .80), (1.2, .92), (.5, .98)][c]
@@ -533,10 +549,7 @@ def vine(out, n=1024):
                 t *= 1.5
             hue = r.uniform(-1, 1)
             g = (int((56 + 18 * hue) * t), int((76 + 5 * hue) * t), int((27 - 6 * hue) * t))
-            dc.polygon(pts, fill=g)
-            dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.25) for v in g), width=s)
-            dm.polygon(pts, fill=255)
-            dh.polygon(pts, fill=int(60 + 190 * z))
+            leaf(pts, g, a, z, tilt)
     # under the short curtain, a bush that stands up from the foot of the sheet
     for z in np.sort(r.random(260)):
         x, y = w * (1.5 + r.normal(0, .19)), N * (1 - .165 * r.random() ** 1.3)
@@ -549,10 +562,7 @@ def vine(out, n=1024):
         if min(p[0] for p in pts) < w + 6 or max(p[0] for p in pts) > 2 * w - 6 or min(p[1] for p in pts) < N * .834:
             continue
         g = tuple(int(v * (.42 + .75 * z)) for v in (58, 78, 27))
-        dc.polygon(pts, fill=g)
-        dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.25) for v in g), width=s)
-        dm.polygon(pts, fill=255)
-        dh.polygon(pts, fill=int(60 + 190 * z))
+        leaf(pts, g, a, z, tilt)
     col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
     A = np.asarray(mask)
     rgb = np.asarray(col, 'f4')
@@ -560,8 +570,13 @@ def vine(out, n=1024):
     solid = A > 127
     idx = nd.distance_transform_edt(~solid, return_distances=False, return_indices=True)
     rgb = rgb[idx[0], idx[1]]
-    finish('vine', out, nd.gaussian_filter(np.asarray(hgt, 'f4') / 255, 1) * .02, rgb, .12, 2., ao=.35)
+    finish('vine', out, nd.gaussian_filter(np.asarray(hgt, 'f4') / 255, 1) * .02, rgb * (1.02, 1.12, .92), .05, 2., ao=.35)
     Image.fromarray(np.dstack((np.asarray(Image.open(out / 'vine.png').convert('RGB')), A))).save(out / 'vine.png')
+    t = np.asarray(lean.resize((n, n), Image.LANCZOS), 'f4')[idx[0], idx[1], :2] / 127.5 - 1
+    old = np.asarray(Image.open(out / 'vine_n.png'))
+    v = np.dstack((t, np.ones((n, n), 'f4'))) + (old[..., :3] / 127.5 - 1) * (.5, .5, 0)
+    v /= np.linalg.norm(v, axis=2, keepdims=True)
+    Image.fromarray(np.dstack((np.rint((v * .5 + .5) * 255).astype('u1'), old[..., 3]))).save(out / 'vine_n.png')
 
 
 def cloth(out, n=1024):
