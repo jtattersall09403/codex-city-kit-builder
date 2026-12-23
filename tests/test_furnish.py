@@ -142,8 +142,11 @@ class Furnish(unittest.TestCase):
         from types import SimpleNamespace as N
         from furnish.check import fullness
         room = N(things={}, walked=718.)
-        self.assertLess(fullness(room, 'hall')[1], 200)
+        self.assertAlmostEqual(fullness(room, 'hall')[1], 718 * .13)       # a palace's great hall is thinner than a longhouse
+        room.walked = 248.
+        self.assertEqual(fullness(room, 'hall')[1], 62.)
         self.assertLess(fullness(room, 'temple')[1], fullness(room, 'hall')[1])
+        self.assertLess(fullness(room, 'ring')[1], fullness(room, 'temple')[1])
         room.walked = 60.
         self.assertEqual(fullness(room)[1:], (30., 45.))
 

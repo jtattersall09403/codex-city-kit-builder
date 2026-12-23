@@ -106,19 +106,22 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
 
-| `kind` | The check asks for | Counted in |
-| --- | --- | --- |
-| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
-| the same, 80 to 150 m² | 0.45 to 0.65 | every lived-in room of that size, 0.47 to 0.67 |
-| the same, larger | 0.35 to 0.45 | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
-| `inn` | 0.3 to 0.45 | Bannered Mare 0.48, Sleeping Giant 0.41, Four Shields 0.40 |
-| `hall` | 0.25 to 0.4 | Dawnstar's White Hall 0.37, Jorrvaskr 0.30, the jarl's rooms in Dragonsreach 0.26. Dragonsreach's great hall alone has 0.14 |
-| `office` | 0.2 to 0.55 | three company houses, 0.18 to 0.56 |
-| `guard` | 0.2 to 0.4 | Dawnstar's barracks 0.36, its jail 0.19 |
-| `temple` | 0.1 to 0.2 | Temple of Kynareth 0.11, Hall of the Dead 0.17 |
-| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | four warehouses, seven mills and breweries |
-| `hold` | 0.6 to 1.0 | the Katariah 0.66, the Red Wave 1.05 |
-| `ring` | 0.05 to 0.15 | no arena was among the rooms counted: this is the open middle of Dragonsreach's hall, a floor left free on purpose |
+| `kind` | The check asks for | Loose goods beside them | Counted in |
+| --- | --- | --- | --- |
+| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 0.6 to 1.15 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
+| the same, 80 to 150 m² | 0.45 to 0.65 |  | every lived-in room of that size, 0.47 to 0.67 |
+| the same, larger | 0.35 to 0.45 |  | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
+| `inn` | 0.3 to 0.45 | 0.5 to 0.6 | 15 inns without their cellars, middle half 0.31 to 0.41: Bannered Mare 0.47, Candlehearth Hall 0.31 |
+| `hall` up to 600 m² | 0.25 to 0.45 | 0.25 to 0.5 | 11 halls: White Hall 0.36, Mistveil Keep 0.38, Castle Dour 0.30, Highmoon Hall 0.28, Falkreath 0.25 |
+| the same, larger | 0.13 to 0.26 | 0.15 to 0.3 | Dragonsreach 0.13, Palace of the Kings 0.14, Blue Palace 0.22, the jarl's rooms in Dragonsreach 0.26 |
+| `office` | 0.2 to 0.55 | 0.1 to 0.2 | three company houses, 0.18 to 0.56 |
+| `guard` | 0.2 to 0.4 | 0.1 to 0.4 | 11 barracks and jails: Mistveil 0.33, Falkreath 0.32, Dawnstar 0.36; jails 0.18 to 0.19 |
+| `temple` | 0.1 to 0.3 | 0.15 to 0.4 | the Divines in Solitude 0.39, Mara 0.26, Dibella 0.21, Kynareth 0.11, Talos 0.09 |
+| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | 0.1 to 0.8 | four warehouses, seven mills and breweries |
+| `hold` | 0.6 to 1.0 |  | the Katariah 0.66, the Red Wave 1.05 |
+| `ring` | 0.05 to 0.15 | 0.1 | Cragslane Cavern 0.10: pit wolves in cages, a crowd that watches, a bar |
+
+Loose goods are cups, food, books, tools and the like, to a square metre: our code lays them from your `goods` rows, so write enough of those.
 
 A great room is full where people are and bare between. Put the pieces at its walls, its tables and its high seat, and say in `left_free` what the open floor is for.
 
