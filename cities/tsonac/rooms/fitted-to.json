@@ -7241,6 +7241,12 @@
    "use": "awnings, red and green stripe"
   },
   {
+   "name": "hide",
+   "metres": 1.7,
+   "pixels": 1024,
+   "use": "two scraped skins, cut out"
+  },
+  {
    "name": "glow",
    "metres": 1,
    "pixels": 256,

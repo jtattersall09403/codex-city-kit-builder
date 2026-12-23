@@ -16,13 +16,13 @@ from sheets.masonry import Plaster, Stone, of, plaster, stone      # noqa: E402
 
 WALL = Stone(base=(129, 117, 100), pale=(168, 156, 136), joint=(58, 50, 40), others=(((116, 105, 89), .28), ((147, 133, 112), .16)), grain='rock_08',
              high=(.30, .52), long=(.48, 1.15), split=.10, gap=.013, deep=.012, proud=.006, tilt=.004, rough=.0032, corner=.030, crooked=.007,
-             chips=.40, pits=.75, tool='peck', vary=.55, shine=.14, seed=11)
+             chips=.50, pits=.75, tool='peck', tooled=.45, belly=.006, stain=.4, vary=.55, shine=.14, depth=.75, seed=11)
 STONES = dict(
     ashlar=WALL,
     rubble=of(WALL, base=(126, 113, 93), others=(((112, 100, 82), .3), ((144, 128, 104), .15)), joint=(116, 103, 84), grain='quarry_wall', high=(.18, .33), long=(.24, .66), split=0, gap=.018, deep=.016,
               proud=.012, tilt=.008, rough=.0045, corner=.045, crooked=.012, chips=.6, pits=.3, tool='none', flush=.15, shine=.08, seed=12),
     flags=of(WALL, base=(126, 113, 92), pale=(164, 150, 126), others=(((115, 104, 86), .3),), grain='rock_05', high=(.57, .92), long=(.65, 1.40), split=0, gap=.011, deep=.008, proud=.0025, tilt=.0022, rough=.0014, corner=.026,
-             chips=.35, pits=.3, tool='none', vary=.5, worn=.75, shine=.2, seed=13),
+             chips=.35, pits=.3, tool='none', vary=.5, worn=.75, shine=.2, depth=.5, seed=13),
     basalt=of(WALL, base=(103, 100, 94), pale=(128, 124, 116), joint=(40, 38, 33), others=(((92, 91, 88), .3),), grain='dark_rock', high=(.39, .65), long=(.5, 1.25), split=0, gap=.020, deep=.015, proud=.010, tilt=.006,
               rough=.0050, corner=.040, crooked=.010, chips=.5, pits=.4, tool='none', vary=.35, moss=.26, mosscolour=(58, 62, 38), wet=.35, seed=14),
     ivory=of(WALL, base=(181, 181, 174), pale=(200, 200, 192), joint=(88, 84, 74), others=(), grain='rock_01', high=(.62, .70), long=(1.1, 1.25), split=0, gap=.005, deep=.003, proud=.001, tilt=.0006, rough=.0009, corner=.010,
@@ -58,10 +58,10 @@ def slab(seed=51):
     y, x = np.mgrid[0:N, 0:N].astype('f4')
     comb = np.sin(2 * np.pi * (x * 84 + y * 60) / N + 1.6 * noise(seed + 4, 3, 22))
     comb *= ease(noise(seed + 6, 2, 14), -.3, 1.2)
-    h = .0024 * hd + .00055 * comb
+    h = .0024 * hd + .00030 * comb
     pits = ease(-noise(seed + 30, 60, 420, .7), 1.4, 2.3)
     h -= .0022 * pits
-    c *= (1 - .42 * pits + .05 * comb)[..., None]
+    c *= (1 - .42 * pits + .02 * comb)[..., None]
     return c, h.astype('f4'), .16, 4.0
 
 
@@ -81,7 +81,7 @@ def rock(seed=111):
     return c * 1.35, h.astype('f4'), .10, 4.0
 
 
-OWN = dict(slab=slab, rock=rock)
+OWN = dict(slab=(slab, .35), rock=(rock, .75))      # and how far each is brought to the depth of the game's own stone
 ALL = {**{k: ('stone', v) for k, v in STONES.items()}, **{k: ('plaster', v) for k, v in PLASTERS.items()}, 'timber': ('timber', TIMBER),
        'slab': ('own', None), 'rock': ('own', None), **{k: ('trim', None) for k in trim.SHEETS}}
 USES = dict(stone=('masonry.py',), plaster=('masonry.py',), timber=('wood.py',), own=(), trim=('trim.py', 'carve.py'))
@@ -95,7 +95,10 @@ def mark(name):
 def one(job):
     out, name = job
     kind, look = ALL[name]
-    r = dict(stone=stone, plaster=plaster, timber=wood.timber)[kind](look) if look else (OWN if kind == 'own' else trim.SHEETS)[name]()
+    r = dict(stone=stone, plaster=plaster, timber=wood.timber)[kind](look) if look else (OWN[name][0] if kind == 'own' else trim.SHEETS[name])()
+    if kind == 'own':
+        shine = r[2] if np.ndim(r[2]) else np.full(r[1].shape, r[2], 'f4')
+        r = (*field.develop(np.asarray(r[0], 'f4').clip(0, 1), r[1], shine, r[3], 'stone', OWN[name][1]), r[3])
     field.save(out, name, *r[:4], alpha=r[4] if len(r) > 4 else None)
     (Path(out) / f'{name}.key').write_text(mark(name))
     return name
