@@ -315,6 +315,8 @@ def roof(m, r, R, inner=True, posts=True):
         for s in 'SENW':
             E = edge(q, s)
             K.course(m, E, 0, E.len, R - .03, .44, 0, .72, CAP, (1.0, 2.1), 'bd', jit=.03, chamfer=.05)
+            if a > 2.4:         # three roofs in five wear a painted line
+                K.band(m, E, .1, E.len - .1, R + .10, .22, 'red' if a > 4.6 else 'teal', .03, ends=False, bottom=False)
         m.floor('roof', box(q[0] + .5, q[1] + .5, q[2] - .5, q[3] - .5), R + .32, 4., grid=0 if m.lod else 2., rgb=tone)
     m.slabs.append(np.array([[(x0, y0, R), (x1, y0, R), (x1, y1, R)], [(x0, y0, R), (x1, y1, R), (x0, y1, R)]]))
 
@@ -488,16 +490,80 @@ def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
     city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .32, z + .05).round(3).tolist()))
 
 
+def reed_shade(m, o, A, L, W, h=2.2):
+    """Four posts, two rails and a sloping roof of woven reed laid in overlapping strips, its ends uneven."""
+    f = lambda x, y, z: o + A @ (x, y, z)
+    v0, v1 = [q / 2 for q in K.WOOD['weave']]
+    zs = lambda y: h + .20 - .42 * (y / W + .5)
+    if not m.lod:
+        for y in (-W / 2 + .12, W / 2 - .12):
+            for x in (-L / 2 + .12, L / 2 - .12):
+                K.timber(m, f(x, y, 0), f(x, y, zs(y)), .10, chamfer=0)
+                tie(m, f(x, y, zs(y) - .10), .13, .13, A, 3, .014)
+            K.timber(m, f(-L / 2 - .15, y, zs(y) + .01), f(L / 2 + .15, y, zs(y) + .01), .08, chamfer=0)
+    n = 1 if m.lod else max(4, round(L / .46))
+    for i in range(n):          # bundles laid down the slope, each lapping the next, ends uneven
+        a, b = -L / 2 - .22 + (L + .44) * i / n, -L / 2 - .22 + (L + .44) * (i + 1) / n + (.05 if i < n - 1 else 0)
+        ya, yb = -W / 2 - .22 - m.r.uniform(0, .10), W / 2 + .28 + m.r.uniform(0, .20)
+        za, zb = .075 + .03 * (i % 2), .075 + .03 * (i % 2)
+        p = [f(a, ya, zs(ya) + za), f(b, ya, zs(ya) + zb), f(b, yb, zs(yb) + zb), f(a, yb, zs(yb) + za)]
+        u = m.r.random()
+        uv = [(u, v0), (u, v1), (u + (yb - ya) / 2, v1), (u + (yb - ya) / 2, v0)]
+        c = np.full(3, m.r.uniform(.78, 1.))
+        m.poly('wood', p, uv, None, c)
+        m.poly('wood', p[::-1], uv[::-1], None, c * .5)
+
+
+def roof_tank(city, m, o, A, L, W):
+    """A rain cistern let into the roof: a stone rim with a painted band, and still water a hand below it."""
+    for q, s in (((0, -W / 2 + .15), (L, .30)), ((0, W / 2 - .15), (L, .30)), ((-L / 2 + .15, 0), (.30, W - .6)), ((L / 2 - .15, 0), (.30, W - .6))):
+        m.block('trim', o + A @ (*q, 0), A, (*s, .60), STONE1, .03, .012, 'd')
+        m.block('trim', o + A @ (*q, .60), A, (s[0] + .06, s[1] + .06, .12), CAP, .03, .012, 'd')
+    for s in range(4):
+        B, l, w = A @ axes(s * pi / 2), (L if s % 2 == 0 else W), (W if s % 2 == 0 else L)
+        K.band(m, Edge((o + B @ (-l / 2, -w / 2, 0))[:2], (o + B @ (l / 2, -w / 2, 0))[:2]), .05, l - .05, o[2] + .24, .26, 'fret', .012, ends=False, bottom=False)
+    p = np.array([o + A @ (x * (L / 2 - .28), y * (W / 2 - .28), .30) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    m.poly('flags', p, p[:, :2] / 4, (0, 0, 1), (.16, .24, .22))
+    m.hit(o + Z * .36, (L, W, .72), axes=A)
+    size = np.abs(A[:2, :2]) @ (L - .56, W - .56)
+    city.reserve.append(dict(kind='water', pos=(o + Z * .50).round(3).tolist(), size=size.round(2).tolist(), note='a rain cistern on a roof'))
+
+
+def drying_line(m, o, A, L):
+    """Two poles and a rope of skins or cloth drying."""
+    if m.lod:
+        return
+    a, b = o + A @ (-L / 2, 0, 0), o + A @ (L / 2, 0, 0)
+    for p in (a, b):
+        K.timber(m, p, p + Z * 2.05, .10, chamfer=0)
+        tie(m, p + Z * 1.93, .13, .13, A, 3, .014)
+    P = [a + (b - a) * i / 4 + Z * (1.93 - .16 * 4 * (i / 4) * (1 - i / 4)) for i in range(5)]
+    for p, q in zip(P, P[1:]):
+        K.pole(m, p, q, .015, 3, 'rope', rgb=(1, 1, 1))
+        if m.r.random() < .85:
+            hide(m, (p + q) / 2 + Z * .02, A[:, 0], A[:, 1], min(.8, L / 4), m.r.uniform(1.0, 1.4))
+
+
 def on_roof(city, m, name, r, R, v):
     """What people built up there: a stairhead, a shade frame, a garden bed. No two neighbours carry the same set."""
     busy = [T.m2(u) for u in v['up']] + ([(v['flue'][0] * U - .8, v['flue'][1] * U - .8, v['flue'][0] * U + .8, v['flue'][1] * U + .8)] if v['flue'] else [])
-    kinds = ['shade', 'hatch', 'bed', 'bed']
     i = sorted(T.BUILD).index(name)
-    kinds = kinds[i % 3:] + kinds[:i % 3]
+    kinds = (['reed', 'bed', 'line', 'hatch'], ['tank', 'shade', 'bed', 'bed'], ['line', 'reed', 'tank', 'bed'], ['hatch', 'bed', 'reed', 'line'], ['shade', 'tank', 'bed', 'line'])[i % 5]
+    for j, u in enumerate(v['up']):         # the upper roofs are used too, wherever there is room to stand
+        u = T.m2(u[:4])
+        w, d = u[2] - u[0] - 1.6, u[3] - u[1] - 1.6
+        A, L, W = (axes(0), w, d) if w >= d else (axes(pi / 2), d, w)
+        o = np.array(((u[0] + u[2]) / 2, (u[1] + u[3]) / 2, R + v['up'][j][4]))
+        if W > 1.6 and L > 2.6 and (i + j) % 3 != 2:
+            reed_shade(m, o + A @ (L / 2 - 1.25, 0, 0), A, 2.5, min(W, 2.2), 2.0)
+            if L > 5:
+                planter(city, m, o + A @ (-L / 2 + .8, 0, 0), A, 1.5, min(W, 1.2), .5)
+        elif W > 1.2 and L > 2.4:
+            planter(city, m, o, A, min(L, 3.2), min(W, 1.5), .5)
     # the raised middle of the roof, on a half-metre lattice
     x0, y0, x1, y1 = r[0] + 2.1, r[1] + 2.1, r[2] - 2.1, r[3] - 2.1
     for kind in kinds:
-        w, d = dict(shade=(3.0, 2.3), hatch=(1.7, 1.5), bed=(2.6, 1.3))[kind]
+        w, d = dict(shade=(3.0, 2.3), hatch=(1.7, 1.5), bed=(2.6, 1.3), reed=(3.0, 2.3), tank=(2.6, 1.8), line=(3.4, .8))[kind]
         turn = m.r.random() < .5
         if turn:
             w, d = d, w
@@ -512,6 +578,12 @@ def on_roof(city, m, name, r, R, v):
         L, W = (d, w) if turn else (w, d)
         if kind == 'bed':
             planter(city, m, o, A, L, W, .55)
+        elif kind == 'reed':
+            reed_shade(m, o, A, L, W)
+        elif kind == 'tank':
+            roof_tank(city, m, o, A, L, W)
+        elif kind == 'line':
+            drying_line(m, o, A, L)
         elif kind == 'hatch':
             for j, h in enumerate((.55, .55)):
                 m.block('trim', o + Z * j * .55, A, (L - .08 * j, W - .08 * j, h), STONE2 if j else STONE1, .04, .015, 'd')
@@ -739,14 +811,25 @@ def xanmeer(city):
         K.beam(m, E, Rt, 0, E.len, 1., 1, 1)
         k = 4 if s in 'EW' else 3
         for j in range(k):
-            K.pier(m, E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT - .02), E.A, H - under_() + .02, 1.24, 'pierA' if j % 2 else 'pierB')
+            K.pier(m, E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT - .02), E.A, H - under_() + .02, 1.24)
             if not city.lod:            # heron and fern look in on the calendar
                 o, L = E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT + 1.0), E.A @ np.diag((-1., -1., 1.))
                 m.block('trim', o + L @ (0, -.60, 0), L, (.80, .16, 1.62), CAP, .025, .01, 'b')
                 K.sign_quad(m, 12 + j % 2, o + Z * .07, L, .68, 1.47, y=-.688)
         K.vines(m, E, 1.2, Rt + .4, 2.4, 3.6, 1) if s in 'EN' else None
     roof(m, r, Rt)
-    m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.5, down=True)
+    m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.62, down=True)
+    if not city.lod:            # great beams from pier to pier, joists between, and a painted sun over the calendar
+        cx, cy, w, h = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, r[2] - r[0] - 1.8, r[3] - r[1] - 1.8
+        for t in (-1, 1):
+            K.timber(m, (cx + t * 2.15, cy - h / 2, Rt - 1.22), (cx + t * 2.15, cy + h / 2, Rt - 1.22), .40, .44, chamfer=.03)
+            K.timber(m, (cx - w / 2, cy + t * 2.15, Rt - 1.18), (cx + w / 2, cy + t * 2.15, Rt - 1.18), .36, .36, chamfer=.03)
+        for i in range(8):
+            y = cy - h / 2 + h * (i + .5) / 8
+            for a, b in ((cx - w / 2, cx - 2.15), (cx - 2.15, cx + 2.15), (cx + 2.15, cx + w / 2)):
+                if abs(y - cy) > 2.4 or abs((a + b) / 2 - cx) > 1:
+                    K.timber(m, (a, y, Rt - 1.10), (b, y, Rt - 1.10), .20, .20, chamfer=.015)
+        K.carve_quad(m, 'medal', np.array((cx, cy + 1.94, Rt - 1.06)), np.array(((1., 0, 0), (0, 0, -1.), (0, 1., 0))), 3.9, 3.9)
     m.hit(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, Rt - .5), (r[2] - r[0], r[3] - r[1], 1.))
     c = np.array(((r[0] + r[2]) / 2, yc, SUMMIT))
     ts_street.calendar(city, m, c, SUMMIT)
@@ -815,7 +898,7 @@ def portal(city, m, yc):
         for s in (-1, 1):
             m.block('trim', E.at(c0 + s * (dw / 2 + o - t / 2), y + .2, dz), E.A, (t, .5, dh + o), STONE1, .035, .012, 'bd')
         m.block('trim', E.at(c0, y + .2, dz + dh + o - t + .02), E.A, (dw + 2 * o + .14, .54, t), CAP, .04, .012, 'b')
-    m.poly('trim', [E.at(c0 - dw / 2 - .7, .64, dz), E.at(c0 + dw / 2 + .7, .64, dz), E.at(c0 + dw / 2 + .7, .64, dz + dh + .5), E.at(c0 - dw / 2 - .7, .64, dz + dh + .5)], [(0, .5), (.5, .5), (.5, .4), (0, .4)], (1, 0, 0), .18)
+    m.poly('trim', [E.at(c0 - dw / 2 - .7, .64, dz), E.at(c0 + dw / 2 + .7, .64, dz), E.at(c0 + dw / 2 + .7, .64, dz + dh + .5), E.at(c0 - dw / 2 - .7, .64, dz + dh + .5)], [(0, .5), (1.2, .5), (1.2, .35), (0, .35)], (1, 0, 0), .18)
     city.doors.append(dict(name='Xanmeer', building='Xanmeer', side='E', pos=E.at(c0 - dw / 2 + .32, .42, dz), yaw=E.yaw, wall=(E.a.tolist(), E.b.tolist()), x=c0, sill=dz, size=[dw - .64, dh - .36], double=True))
     m.floor('roof', box(*r), top, 4., grid=4.)
     m.hit(((r[0] + r[2]) / 2, yc, S + H / 2), (r[2] - r[0], W, H))
@@ -1183,7 +1266,7 @@ def hide(m, o, d, n, w, h):
     if m.lod:
         rows = rows[::3] + rows[-1:]
     t = np.array((1.06, .96, .84)) * m.r.uniform(.72, 1.2)
-    lean, bow = m.r.uniform(-.05, .05), m.r.uniform(.05, .12) * m.r.choice((-1, 1))
+    lean, bow = m.r.uniform(-.05, .05), m.r.uniform(.10, .20) * m.r.choice((-1, 1))
     v0, v1, u0 = .69, .98, m.r.random()
     P, C, UV = [], [], []
     for v, x in rows:

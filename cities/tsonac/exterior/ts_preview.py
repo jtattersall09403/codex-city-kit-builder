@@ -228,6 +228,10 @@ def scene(city, land):
                 if kk == T.RASTER.BED and hypot(x - 9.8 * -T.U, y + 18.8 * T.U) > 2.6:
                     rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.8, 2.1))
     lamps = Mesh('lanterns')
+    for q in city.reserve:
+        if q['kind'] == 'water' and 'roof' in q.get('note', ''):
+            (x, y, z), (w, d) = q['pos'], q['size']
+            lamps.poly('water', [(x - w / 2, y - d / 2, z), (x + w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z), (x - w / 2, y + d / 2, z)], [(0, 0), (.4, 0), (.4, .4), (0, .4)], (0, 0, 1))
     for l in city.lamps:
         if l['kind'] == 'fire':
             for j in range(9):

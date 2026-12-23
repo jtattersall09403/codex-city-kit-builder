@@ -31,7 +31,7 @@ def stone_uv(row='stone', span=4.):
         # the long way of the stone follows U; the short way stays inside its row
         k7 = (k * 7.13) % 1
         if f in 'lr':
-            x += .37
+            k += .37
         if h > (b - a) * 4 and w <= h:
             x, y, w, h = y, x, h, w
         t = min(1., (b - a) * 4 / max(h, .01))
@@ -176,7 +176,8 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
                 band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb)
         return
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
-    m.poly('trim', p, [(u0 + x0 / 4, b), (u0 + x1 / 4, b), (u0 + x1 / 4, a), (u0 + x0 / 4, a)], E.A @ (0, -1, 0), rgb)
+    g = 4 * max(1., h / ((b - a) * 4)) if row == 'panels' else 4        # figures keep their shape when a band is drawn taller than its row
+    m.poly('trim', p, [(u0 + x0 / g, b), (u0 + x1 / g, b), (u0 + x1 / g, a), (u0 + x0 / g, a)], E.A @ (0, -1, 0), rgb)
     if bottom and proud > .03:
         s, t = TRIM.rows['stone']
         p = [E.at(x0, y, z), E.at(x1, y, z), E.at(x1, f, z), E.at(x0, f, z)]
@@ -580,7 +581,7 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
     v0 = 1 / 3 if green else 0.
     for i in range(n):
         a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-        sag = 0 if m.lod else .05 * (1 if i % 2 else -1)
+        sag = 0 if m.lod else .11 * (1 if i % 2 else -1)
         for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5 - .07, .22)), ((-out * .5, -drop * .5 - .07, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
             sa, sb = (sag, -sag)
             hang = 0 if ya == 0 else .5      # a fold runs on from strip to strip, so the cloth never splits

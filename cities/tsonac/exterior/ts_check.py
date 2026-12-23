@@ -17,6 +17,22 @@ def winding(c):
     return bad
 
 
+def smeared(c):
+    """Square metres of stone or timber whose picture is squeezed into almost nothing, so it shows as streaks."""
+    out = {}
+    for k, m in c.mesh.items():
+        for mat, v in m.arrays().items():
+            s = dict(trim=4, wall=4, wallwet=4, flags=4, roof=4, wood=2, soil=3).get(mat)
+            if s:
+                p, t = v[..., :3], v[..., 6:8] * s
+                a = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2
+                d, e = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+                bad = a[(a > .02) & (abs(d[:, 0] * e[:, 1] - d[:, 1] * e[:, 0]) / 2 < .08 * a)].sum()
+                if bad > 2:
+                    out[k, mat] = round(float(bad), 1)
+    return out
+
+
 def doors(c):
     """A level landing at each threshold."""
     out = []
@@ -41,5 +57,6 @@ if __name__ == '__main__':
     c = B.city()
     print('triangles', sum(m.count() for m in c.mesh.values()))
     print('winding', winding(c))
+    print('smeared', smeared(c))
     print('doors', len(c.doors), doors(c))
     print('materials over 10', {k: len(m.arrays()) for k, m in c.mesh.items() if len(m.arrays()) > 10})

@@ -50,6 +50,7 @@ class Built(unittest.TestCase):
         c = B.city()
         self.assertEqual(ts_check.winding(c), {})
         self.assertEqual(ts_check.doors(c), [])
+        self.assertEqual(ts_check.smeared(c), {})
         n = sum(len(m.arrays()) for m in c.mesh.values())
         self.assertLess(n, 600)
 

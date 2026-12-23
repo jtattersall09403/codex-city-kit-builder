@@ -481,8 +481,8 @@ def wood(out, n=1024):
     C = _srgb(c)
     spec = .06 + .3 * shine
     from sheets import fibre as F
-    c, h, sh, _ = F.fibre(F.Fibre(straw=(150, 128, 84), cane=(140, 116, 72), rope=(158, 132, 88), age=.35, wet=.2, weave='plain', strand=.032, lay=.075, seed=3), n)
-    for row, name in (('rope', 'rope'), ('weave', 'mat')):
+    c, h, sh, _ = F.fibre(F.Fibre(straw=(196, 160, 98), cane=(140, 116, 72), rope=(158, 132, 88), age=.35, wet=.2, weave='plain', strand=.032, lay=.075, seed=3), n)
+    for row, name in (('rope', 'rope'), ('weave', 'thatch')):
         a, b = [int(v * k) for v in WOOD[row]]
         p, q = [int(round(v * n)) for v in F.rows()[name]]
         q = q if row == 'rope' else p + b - a

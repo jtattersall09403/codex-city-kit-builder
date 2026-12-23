@@ -24,6 +24,17 @@
 "along": "y"
 },
 {
+"inside": "MarketHomes",
+"at": [
+126665.0,
+142752.0,
+624.0
+],
+"wide": 1046,
+"high": 312,
+"along": "x"
+},
+{
 "inside": "CarversHomes",
 "at": [
 123817.0,
@@ -483,17 +494,6 @@
 ],
 "wide": 252,
 "high": 347,
-"along": "x"
-},
-{
-"inside": "RaftStore",
-"at": [
-130953.0,
-147104.0,
-624.0
-],
-"wide": 278,
-"high": 312,
 "along": "x"
 }
 ]
