@@ -56,7 +56,7 @@ def stall(city, m, o, yaw, w=2.7, green=False):
         K.timber(m, f(-w / 2 - .22, y, z), f(w / 2 + .22, y, z), .09)
     K.awning(m, Edge(f(-w / 2 - .15, .95)[:2], f(w / 2 + .15, .95)[:2]), 0, w + .3, o[2] + 2.84, out=2.35, drop=.56, green=green, posts=False)
     m.hit(f(0, -.55, .43), (w + .1, .78, .86), axes=A)
-    city.lamps.append(dict(building='stall', pos=f(w / 2 - .3, -.75, 2.0).round(3).tolist(), kind='lantern'))
+    city.lamps.append(dict(building='stall', pos=f(w / 2 - .3, -.75, 2.0).round(3).tolist(), kind='lantern', yaw=yaw, hang=.30))
     city.reserve.append(dict(kind='stall goods', pos=f(0, -.55, .87).round(3).tolist(), size=[round(w - .2, 2), .6]))
     city.reserve.append(dict(kind='stall keeper', pos=f(0, .25).round(3).tolist(), yaw=yaw))
 

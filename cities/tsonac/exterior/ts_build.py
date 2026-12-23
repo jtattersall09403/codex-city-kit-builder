@@ -240,7 +240,7 @@ def plain(city, m, name, E, F, R, sp, ends=(1, 1), foot=None, y=0., crown=True, 
             Ey = Edge(E.at(0, y)[:2], E.at(L, y)[:2])
             K.door(m, Ey, x, z, city.doors, name)
             city.doors[-1].update(side=name, building=name)
-            city.lamps.append(dict(building=name, pos=Ey.at(x + 1.05, -.35, z + 2.0).round(3).tolist(), kind='lantern'))
+            city.lamps.append(dict(building=name, pos=Ey.at(x + 1.05, -.35, z + 2.0).round(3).tolist(), kind='lantern', yaw=Ey.yaw, wall=.35))
         elif k == 'arch':
             arch_trim(m, E, x, z, w, h, .5, y)
             lit(m, E, x, z, w, h, y + .46)
@@ -372,7 +372,7 @@ def house(city, name):
                     face(m, E, box(f[0], f[3] - (.5 if f[2] else 3), f[1], F - .02), 0, foot=f[3])
         for i in range(n):
             if i % 2 == (0 if n > 2 else i % 2):
-                city.lamps.append(dict(building=name, pos=E.at(E.len * (i + .5) / n, 1.25, under - .55).round(3).tolist(), kind='lantern'))
+                city.lamps.append(dict(building=name, pos=E.at(E.len * (i + .5) / n, 1.25, under - .55).round(3).tolist(), kind='lantern', yaw=E.yaw, hang=.55))
         if name == 'LowerMarket':
             for i in range(n):
                 if (i + 'SEN'.find(s)) % 2 == 0:
@@ -1106,12 +1106,12 @@ def crane(city, o):
         last, r = hoist.drum(g, w - Y * .56, w + Y * .56, .20, WOODS, 'beam', ROPE, 5, .036, .33, 10, .45)
         for s in (-1, 1):
             at = w + Y * s * (W + .42)
-            hoist.wheel(g, at, Y, .86, WOODS, 'beam', .13, .10, 8, .085, (.15, .34), 14, turn=.12 + .2 * s, col=.80)
+            hoist.wheel(g, at, Y, .86, WOODS, 'beam', .13, .10, 8, .085, (.15, .34), 16, turn=.12 + .2 * s, col=.80)
             for i in range(8):                      # the hand spokes, worn pale
                 a = .12 + .2 * s + i * pi / 4
                 d = V(cos(a), 0, sin(a))
                 craft.pin(g, at + d * .79, at + d * .79 + Y * s * .052, .016, *IRON, sides=5, heads=(False, True))
-                craft.member(g, at + d * .84, at + d * 1.22, .055, .055, WOODS, 'beam', arris=0, taper=.7, col=.98, seed=i)
+                craft.member(g, at + d * .84, at + d * 1.22, .044, .044, WOODS, 'beam', arris=0, taper=.75, col=.98, seed=i)
     else:
         craft.turned(g, w - Y * .56, Y, [(0, .22), (1.12, .22)], WOODS, 'beam', 6)
         for s in (-1, 1):
@@ -1153,10 +1153,12 @@ def yard_stone(city):
     for cx, cy, layers in ((25.4, 2.35, ((4, 3), (3, 2), (2, 1))), (22.3, 4.9, ((3, 2), (2, 1)))):
         z = Zq
         for nx, ny in layers:
-            for i in range(nx):
-                for j in range(ny):
-                    w, d, h = r.uniform(.70, 1.06), r.uniform(.70, 1.0), .68 - (.0 if z < Zq + .1 or nx * ny > 4 else r.uniform(0, .16))
-                    o = np.array((cx * U + (i - (nx - 1) / 2) * 1.12 + r.uniform(-.07, .07), cy * U + (j - (ny - 1) / 2) * 1.08 + r.uniform(-.07, .07), z))
+            for j in range(ny):
+                cut = np.cumsum([0] + [r.choice((.62, .85, 1.0, 1.55)) for _ in range(nx)]) if nx > 1 else np.array((0, 1.))
+                cut = cut / cut[-1] * nx * 1.12
+                for a0, a1 in zip(cut, cut[1:]):
+                    w, d, h = a1 - a0 - r.uniform(.05, .16), r.uniform(.70, 1.0), .68 - (.0 if z < Zq + .1 or nx * ny > 4 else r.uniform(0, .16))
+                    o = np.array((cx * U + (a0 + a1) / 2 - nx * .56, cy * U + (j - (ny - 1) / 2) * 1.08 + r.uniform(-.07, .07), z))
                     m.block('trim', o, axes(r.uniform(-.12, .12)), (w, d, h), STONE1 if r.random() < .5 else STONE2, .055, .05, 'd', rgb=np.array((1.0, .97, .90)) * r.uniform(.70, 1.02))
             z += .68
         nx, ny = layers[0]
@@ -1275,6 +1277,9 @@ def city(lod=0):
     ts_street.fixed(c)
     ts_street.signs(c, edge, OPEN)
     links(c)
+    for l in c.lamps:
+        if l['kind'] == 'lantern':
+            K.lantern(c.mesh['Street_Fixed' if l['building'] == 'stall' else l['building']], l['pos'], axes(l['yaw']), l.get('wall'), l.get('hang', .32))
     K.door_leaf(c.new('Leaf'))
     return c
 

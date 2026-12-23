@@ -11,6 +11,7 @@ set of heights so any two meet:
     foot + .46         plinth, proud .09
 """
 from math import atan2, hypot, pi, sin, cos, ceil
+import random
 import numpy as np
 from shapely import Polygon, LineString, Point
 from lean import Mesh, axes, Z
@@ -244,15 +245,45 @@ def pier(m, o, A, h, w=.84, carved=None, hit=True):
         m.block('trim', o + A @ (s, r.uniform(-.012, .012), z), A, (w * t + r.uniform(-.015, .015), w * t + r.uniform(-.015, .015), hh), STONE1, .024, .010, 'du', taper=.006,
                 rgb=np.full(3, r.uniform(.78, 1.10)))
         z += hh
+    pick = random.Random(int(abs(o[0]) * 97 + abs(o[1]) * 131))        # no two piers in a row carry the same signs
     for f in range(4):
         B = A @ axes(f * pi / 2)
         E = Edge((o + B @ (-w * .47, -w * .47, 0))[:2], (o + B @ (w * .47, -w * .47, 0))[:2])
         band(m, E, 0, E.len, o[2] + z, .20, 'fret', .0, ends=False, bottom=False)
-        if carved:
-            carve_quad(m, carved, o + Z * .62, B, w * .66, min(1.5, body * .72), y=-w * .475)
+        sign = pick.choice((carved, carved, 'pierA', 'pierB', 'slabA', 'slabB', 'disc', None, None, None)) if carved else None
+        if sign:
+            tall = w * .62 if sign == 'disc' else min(1.5, body * .72) * pick.uniform(.86, 1.)
+            up, k = .16 + (body * .5 if sign == 'disc' else pick.uniform(0, .12)), .065 * w / body         # it leans back with the shaft
+            carve_quad(m, sign, o + Z * (.46 + up), B @ np.array(((1, 0, 0), (0, 1, k), (0, 0, 1.))), w * .62, tall, y=-w * .5 - .010 + k * up)
     m.block('trim', o + Z * (z + .20), A, (w + .16, w + .16, .34), CAP, .045, .015, '')
     if hit:
         m.hit(o + Z * h / 2, (w + .06, w + .06, h), axes=A)
+
+
+def lantern(m, p, A=np.eye(3), wall=None, hang=.32):
+    """Tsonac's lantern: a reed cage that widens upward under a stepped lid, like the Xanmeer turned over. p is its middle.
+    wall: how far behind it the wall stands, for one on a bracket; else it hangs from above on a rope. About 90 triangles."""
+    if m.lod:
+        return
+    p, dark = np.asarray(p, float), (.62, .56, .50)
+    a, b, z0, z1 = .080, .125, -.17, .15
+    for i in range(4):
+        B = A @ axes(i * pi / 2)
+        q = [p + B @ v for v in ((-a, -a, z0), (a, -a, z0), (b, -b, z1), (-b, -b, z1))]
+        m.poly('glow', q, [(.36, .72), (.64, .72), (.70, .30), (.30, .30)], B @ (0, -1, 0))
+        u, v = p + B @ (-a - .008, -a - .008, z0), p + B @ (-b - .008, -b - .008, z1)
+        d = (v - u) / np.linalg.norm(v - u)
+        x = np.cross(B @ (0, 1, 0), d); x /= np.linalg.norm(x)
+        m.block('wood', u, np.stack((x, np.cross(d, x), d), 1), (.030, .030, np.linalg.norm(v - u)), timber_uv, 0, 0, 'du', rgb=np.array(dark))
+    m.block('wood', p + Z * (z0 - .035), A, (.22, .22, .035), timber_uv, 0, 0, '', rgb=np.array(dark))
+    m.block('wood', p + Z * z1, A, (.36, .36, .04), timber_uv, 0, 0, '', rgb=np.array(dark) * 1.1)
+    m.block('wood', p + Z * (z1 + .04), A, (.22, .22, .05), timber_uv, 0, 0, 'd', rgb=np.array(dark) * 1.1)
+    top = p + Z * (z1 + hang)
+    pole(m, p + Z * (z1 + .08), top, .013, 3, 'rope', rgb=(1, .95, .85))
+    if wall:
+        q = lambda y, z: p + A @ (0, y, z1 + hang + z)
+        m.block('wood', q(wall, .03), A @ np.array(((1, 0, 0), (0, 0, -1), (0, 1, 0.))), (.075, .085, wall + .10), timber_uv, .01, 0, 'd', rgb=np.array(dark))
+        timber(m, q(wall, -.30), q(.08, .0), .05, chamfer=0)
 
 
 def beam(m, E, R, x0, x1, deep=.74, ext0=0., ext1=0.):
@@ -522,13 +553,12 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
         for i in range(n):
             cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
     if not m.lod:       # and a bush standing on the edge, so its top is never a ruled line
-        for i in range(max(2, round(w / .6))):
+        for i in range(max(3, round(w / .36))):
             c = E.at(x + m.r.uniform(-.5, .5) * w, y + m.r.uniform(.12, .42), z - .06)
-            t, h, b = m.r.uniform(-.7, .7), m.r.uniform(.30, .75), m.r.uniform(.45, .8)
+            t, h, b = m.r.uniform(-.6, .6), m.r.uniform(.24, .52), m.r.uniform(.65, 1.05)
             d = E.A @ np.array((cos(t), sin(t), 0)) * b / 2
             up = Z * h + E.A @ np.array((0, m.r.uniform(-.35, .1), 0)) * h
-            u0 = ((k + i) % 4) / 4 + .02
-            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(u0, .02), (u0 + .21, .02), (u0 + .21, .36), (u0, .36)], (E.A @ (0, -.5, .85)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
+            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], (E.A @ (0, -.5, .85)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
     for i, (dx, cw, cl, c, reach) in enumerate(cards):
         u0 = (c % 4) / 4 + .004
         u1 = u0 + .242
@@ -538,7 +568,7 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
         rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.16, .24, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
-            va, vb = va * reach, vb * reach
+            va, vb = va * reach * (.82 if c % 4 == 1 else 1), vb * reach * (.82 if c % 4 == 1 else 1)       # a bush grows at the foot of that strip
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
             p = [E.at(x + dx - cw / 2, off + yb - tilt, z + .06 - zb * cl), E.at(x + dx + cw / 2, off + yb + tilt, z + .06 - zb * cl),
                  E.at(x + dx + cw / 2, off + ya + tilt, z + .06 - za * cl), E.at(x + dx - cw / 2, off + ya - tilt, z + .06 - za * cl)]
@@ -560,7 +590,12 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
             m.poly('cloth', p[::-1], uv[::-1], rgb=.6)
     if posts:
         for x in (x0 + .06, x1 - .06):
-            pole(m, E.at(x, -out + .05, z - drop - 2.35), E.at(x, -out + .05, z - drop + .04), .045)
+            q = E.at(x, -out + .05, z - drop - 2.35)
+            timber(m, q, q + Z * 2.40, .13)
+            m.hit(q + Z * 1.2, (.16, .16, 2.4), axes=E.A)
+            if not m.lod:
+                m.block('trim', q - Z * .3, E.A, (.38, .38, .66), STONE2, .035, .012, 'd')
+        timber(m, E.at(x0 - .12, -out + .05, z - drop - .02), E.at(x1 + .12, -out + .05, z - drop - .02), .09)
 
 
 def pole(m, a, b, r, sides=6, row='beam', cap=False, rgb=(.8, .76, .7)):

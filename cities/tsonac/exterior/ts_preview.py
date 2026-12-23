@@ -140,16 +140,6 @@ def leaf_maps(out):
     Image.merge('RGBA', (*c.split(), a)).save(out / 'blade.png')
 
 
-def lantern(m, p):
-    """Where the game's own lantern will hang."""
-    A = axes(0)
-    uv = lambda f, x, y, w, h, k: (x, y)
-    m.block('flame', p - Z * .15, A, (.17, .17, .26), uv)
-    m.block('bark', p + Z * .11, A, (.26, .26, .06), uv)
-    m.block('bark', p - Z * .20, A, (.24, .24, .05), uv)
-    m.block('bark', p + Z * .17, A, (.03, .03, .5), uv)
-
-
 def scene(city, land):
     import ts_plan as T
     from ts_build import ROADS, natural, _o as CITY, S
@@ -239,8 +229,6 @@ def scene(city, land):
                     rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.8, 2.1))
     lamps = Mesh('lanterns')
     for l in city.lamps:
-        if l['kind'] == 'lantern':
-            lantern(lamps, np.array(l['pos']))
         if l['kind'] == 'fire':
             for j in range(9):
                 a = np.array(l['at']) + (g.uniform(-.45, .45), g.uniform(-.2, .2), 0)

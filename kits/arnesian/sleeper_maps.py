@@ -537,6 +537,22 @@ def vine(out, n=1024):
             dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.25) for v in g), width=s)
             dm.polygon(pts, fill=255)
             dh.polygon(pts, fill=int(60 + 190 * z))
+    # under the short curtain, a bush that stands up from the foot of the sheet
+    for z in np.sort(r.random(260)):
+        x, y = w * (1.5 + r.normal(0, .19)), N * (1 - .165 * r.random() ** 1.3)
+        lift = (N - y) / (N * .165)
+        if abs(x / w - 1.5) > .46 * np.sqrt(max(0, 1 - lift ** 2)) + .02:
+            continue
+        q, a = s * r.uniform(13, 22), -np.pi / 2 + (x / w - 1.5) * 2.2 + r.normal(0, .5)
+        ux, uy = np.cos(a), np.sin(a)
+        pts = [(x + q * (u * ux - v * uy), y + q * (u * uy + v * ux)) for u, v in ((0, 0), (.12, .46), (.55, .56), (1.05, .36), (1.7, 0), (1.05, -.36), (.55, -.56), (.12, -.46))]
+        if min(p[0] for p in pts) < w + 6 or max(p[0] for p in pts) > 2 * w - 6 or min(p[1] for p in pts) < N * .834:
+            continue
+        g = tuple(int(v * (.42 + .75 * z)) for v in (58, 78, 27))
+        dc.polygon(pts, fill=g)
+        dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.25) for v in g), width=s)
+        dm.polygon(pts, fill=255)
+        dh.polygon(pts, fill=int(60 + 190 * z))
     col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
     A = np.asarray(mask)
     rgb = np.asarray(col, 'f4')

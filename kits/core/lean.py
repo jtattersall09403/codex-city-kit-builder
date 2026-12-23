@@ -265,7 +265,7 @@ def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed
             me.tri[m] = [flat.reshape(-1, 3, 11)]
 
 
-def warm(meshes, lamps, reach=5., strength=1.25, colour=(1., .62, .27)):
+def warm(meshes, lamps, reach=6., strength=1.7, colour=(1., .62, .27)):
     """The glow of lamps written into vertex colour, so a street is warm at every lamp though few of them cast light.
     lamps: (n, 3) positions. Only surfaces that face a lamp and are not cut off from it take its colour."""
     import embreex.rtcore_scene as rtcs

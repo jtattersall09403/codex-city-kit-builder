@@ -7,6 +7,7 @@
 - The summit calendar: twelve carved months of the Argonian year about the oath stone.
 - All stone, timber, rope and iron painted with the shared recipes in Tsonac's own colours and working.
 - 31 named spots for quests, services and law, and the needs each building and space serves.
+- 107 lanterns of Tsonac's own design, built into the buildings and stalls at no extra draw.
 - 30 doorways with 31 leaves. Each leaf was designed with its building.
 - Collision of boxes and convex solids. The walk test reaches every street, stair and door, and the summit.
 - Models, textures, far cuts, ground patch and draft records, made in about half a minute.

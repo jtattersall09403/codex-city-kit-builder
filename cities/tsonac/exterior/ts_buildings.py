@@ -54,7 +54,8 @@ def main():
         world_anchor=dict(x=127017, y=145408, units_per_metre=70, water_z=0), grid=dict(plan_unit=round(U, 5), storey=round(STOREY, 5), riser=round(T.RISE, 5), wall_thickness=.6),
         door=dict(clear=[*B.K.DOOR], leaf=[*B.K.LEAF], rule='one leaf for the whole city; the Xanmeer has a pair; each leaf is part of its building'),
         districts=DISTRICT, buildings=out,
-        links=[dict(id=k, hosts=t['hosts'], rect=r3(T.m2(t['rect'])), underside=round(t['z0'], 3), top=round(t['z1'], 3), note='a room over the lane, reached from the upper room of the first host') for k, t in T.LINKS.items()],
+        links=[dict(id=k, hosts=t['hosts'], rect=r3(T.m2(t['rect'])), underside=round(t['z0'], 3), top=round(t['z1'], 3), windows=[dict(wall=SIDE_OF_YAW(w['yaw']), centre=r3(w['pos'][:2]), width=w['size'][0], sill=round(w['pos'][2], 3), head=round(w['pos'][2] + w['size'][1], 3)) for w in c.windows if w['building'] == 'Link_' + k],
+                    note='a room over the lane, reached from the upper room of the first host') for k, t in T.LINKS.items()],
         streets={k: [dict(rect=r3(T.m2(q)), z=round(q[4], 3)) for q in rs] for k, rs in T.FLATS.items()},
         stairs=[dict(street=s[0], rect=r3(T.m2(s[1:5])), uphill=s[5], foot=round(s[6], 3), head=round(s[7], 3)) for s in T.STAIRS],
         materials=[dict(name=n, metres=m, pixels=px, use=u) for n, m, px, u in (
