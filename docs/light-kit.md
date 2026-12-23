@@ -31,6 +31,7 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 6. `land.npz` (height, weight, x, y) or the patch over our heightmap, with the heightmap build it was cut from, and ground paint strokes.
 7. `lod/`: an outside model over 512 units long has a far cut (about one seventh of its triangles or fewer).
 8. `handover.md`: the commit, the commands, minutes, and the expected counts: placements, models, textures, doors, boxes, rooms. What is built that differs from our records, by thing, count and spot. Cost against the budget.
-9. Collision on every wall, floor, stair, bridge, quay and deck. Nothing Nordic. No held asset copied into the repository.
+9. A Hist tree is a stand-in only, in `reservations` with role `hist`: position, footprint, height. Our intake places the held Hist model there. No kit Hist is exported or counted; roots and arches of the kit's own are not Hist trees.
+10. Collision on every wall, floor, stair, bridge, quay and deck. Nothing Nordic. No held asset copied into the repository.
 
 Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Disagree here if a rule stops something you need.
