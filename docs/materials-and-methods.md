@@ -42,7 +42,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 
 ## How a lesson gets here
 
-1. Each city keeps one file on its own branch, `cities/<city>/lessons.md`. Add a row the moment something works after it first failed, or when you find you are writing something another city must also need.
+1. Each session keeps one file on its own branch, `lessons.md` in its own build folder (such as `cities/thorn/build/lessons.md` and `cities/thorn/interior/lessons.md`). Add a row the moment something works after it first failed, or when you find you are writing something another city must also need.
 
    ~~~md
    | Date | Problem | What failed | What worked | File and function | Cost | Picture |

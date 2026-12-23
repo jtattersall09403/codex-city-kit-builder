@@ -1,4 +1,16 @@
 {
+ "bamboo_wall": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bamboo_wall/bamboo_wall_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bamboo_wall/bamboo_wall_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/bamboo_wall",
+  "licence": "CC0"
+ },
+ "bamboo_wall_02": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bamboo_wall_02/bamboo_wall_02_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bamboo_wall_02/bamboo_wall_02_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/bamboo_wall_02",
+  "licence": "CC0"
+ },
  "clay_plaster": {
   "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
   "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_disp_2k.jpg",
@@ -15,6 +27,18 @@
   "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_diff_2k.jpg",
   "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_disp_2k.jpg",
   "page": "https://polyhaven.com/a/dark_wooden_planks",
+  "licence": "CC0"
+ },
+ "grey_plaster_03": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/grey_plaster_03",
+  "licence": "CC0"
+ },
+ "patterned_clay_plaster": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_clay_plaster/patterned_clay_plaster_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_clay_plaster/patterned_clay_plaster_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/patterned_clay_plaster",
   "licence": "CC0"
  },
  "plastered_wall_04": {
@@ -59,6 +83,12 @@
   "page": "https://polyhaven.com/a/sandstone_cracks",
   "licence": "CC0"
  },
+ "thatch_roof_angled": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/thatch_roof_angled",
+  "licence": "CC0"
+ },
  "white_plaster_rough_01": {
   "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_rough_01/white_plaster_rough_01_diff_2k.jpg",
   "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_rough_01/white_plaster_rough_01_disp_2k.jpg",
@@ -69,6 +99,12 @@
   "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks_dirt/wood_planks_dirt_diff_2k.jpg",
   "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks_dirt/wood_planks_dirt_disp_2k.jpg",
   "page": "https://polyhaven.com/a/wood_planks_dirt",
+  "licence": "CC0"
+ },
+ "yellow_plaster_02": {
+  "d": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_plaster_02/yellow_plaster_02_diff_2k.jpg",
+  "h": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_plaster_02/yellow_plaster_02_disp_2k.jpg",
+  "page": "https://polyhaven.com/a/yellow_plaster_02",
   "licence": "CC0"
  }
 }

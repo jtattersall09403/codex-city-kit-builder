@@ -1,0 +1,343 @@
+"""How made things are put together: timber, iron, rope and stone, each joined the way a workman would have to.
+
+These are the methods behind Gideon's dock cranes, gates and roofs (kits/blackwood/cranelift.py, kits/core/worked.py,
+metalstock.py, polish.py), brought to the light kit's cost. They are methods, not pieces: a city sets its own sections,
+bindings, heads and spacing, and must not copy Gideon's crane.
+
+    S = craft.Stock('wood', wood.rows(), 2.)            # which sheet, its rows, metres it covers
+    craft.member(m, a, b, .20, .24, S, 'beam0')         # hewn timber: grain along it, worn arrises, cut ends
+    craft.hoop(m, at, axis, .20, .24, .09, IRON, 0)     # an iron band round it
+    craft.pin(m, p, q, .016, IRON, 1)                   # a pin right through, with a head at each end
+    craft.rope(m, path, .02, FIBRE, 'rope')
+
+What makes a made thing look made
+1. Real sizes. A crane post is 0.44 m thick, its arm 0.35 by 0.42, the brace a little less, the straps 0.18 wide. Things
+   that carry weight are thick. Things that only close a gap are thin: 25 to 40 mm.
+2. No sharp corner. Every arris is worn: 3 mm on wood, 6 mm on stone, 1.5 mm on iron, never more than a fifth of the
+   thickness. The narrow face catches the light. `member` keeps the wide faces flat and rolls only the arris, by its
+   normals, so it costs 16 triangles more than a box and no texture.
+3. Every joint is explained. Where two timbers meet there is a band, a strap or a lashing, and a pin THROUGH both, whose
+   head shows on both sides. A pin's head overlaps its plate and is seated 1 to 5 mm into it, so no gap can show.
+4. Iron stands proud of the wood it holds: 6 % of the timber's width, at least 8 mm.
+5. Timber never stands straight on wet stone. It sits in an iron shoe, or on a pad of harder stone, with the pad wider
+   than the post by a hand (Gideon: 1.64 m plate under a 1.84 m plinth, posts inset 40 mm).
+6. Rope goes where the load goes, touches every wheel at a tangent, and its laid strands follow it round. The end is
+   whipped, tied off or buried. It is never a cylinder that stops in the air.
+7. Things that repeat are not identical: turn a beam end for end, slide the grain, lean a band 1 degree. `seed` does it.
+8. Spend triangles on the outline and at eye height. A pin above 4 m is two triangles of picture or nothing.
+"""
+from dataclasses import dataclass
+import math
+import numpy as np
+
+ARRIS = dict(wood=.0031, stone=.0061, iron=.0014, bronze=.0014, glass=.0008)
+
+
+@dataclass
+class Stock:
+    """Where a material's picture is. rows: {name: (v0, v1)} from the sheet's TOP; metres: what the sheet covers."""
+    mat: str
+    rows: dict
+    metres: float = 2.
+    kind: str = 'wood'
+
+    def v(self, row, t):
+        a, b = self.rows[row]
+        return 1 - (a + (b - a) * np.asarray(t, float))     # the light kit's v runs up
+
+    def tall(self, row):
+        a, b = self.rows[row]
+        return (b - a) * self.metres
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / max(np.linalg.norm(v), 1e-12)
+
+
+def frame(a, b, up=(0, 0, 1)):
+    """Along, across and up for a bar from a to b."""
+    f = unit(np.subtract(b, a))
+    up = np.asarray(up, float)
+    if abs(f @ up) > .95:
+        up = np.array([1., 0, 0]) if abs(f[0]) < .95 else np.array([0, 1., 0])
+    r = unit(np.cross(f, up))
+    return f, r, np.cross(r, f)
+
+
+def _chance(seed, p):
+    q = np.floor(np.asarray(p, float) * 50).astype(int)
+    return np.random.default_rng([abs(int(seed)), *(int(v) & 0xffffffff for v in q)])
+
+
+def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1., seed=0, taper=1., ends=(True, True)):
+    """A squared timber or a dressed stone bar. w across, h along `up`. arris=0 for what is never seen close: 12 triangles."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f, r, q = frame(a, b, up)
+    L = np.linalg.norm(b - a)
+    e = min(ARRIS.get(stock.kind, .003) * 2 if arris is None else arris, .22 * min(w, h))
+    g = _chance(seed, a)
+    u0 = g.random()
+    k = stock.metres
+    cut = lambda W, H: [(-W, -H), (W, -H), (W, H), (-W, H)]
+    N = [-q, r, q, -r]
+    P = []
+    for c, s in ((a, 1.), (b, taper)):
+        W, H = w * s / 2, h * s / 2
+        P.append([(c + r * x + q * y) for x, y in cut(W, H)])
+    for i in range(4):
+        j = (i + 1) % 4
+        t = r if i % 2 == 0 else q
+        s = 1 if i in (0, 1) else -1
+        d = t * s * e
+        wide = w if i % 2 == 0 else h
+        lay = min(1., wide / stock.tall(row))               # a face wider than its row is squeezed into it
+        v0 = g.random() * (1 - lay)
+        va, vb = stock.v(row, v0), stock.v(row, v0 + lay)
+        u1 = u0 + .37 * i
+        uv = [(u1, va), (u1 + L / k, va), (u1 + L / k, vb), (u1, vb)]
+        A, B, C, D = P[0][i], P[1][i], P[1][j], P[0][j]
+        _quad(m, stock.mat, [D - d, C - d, B + d, A + d], [uv[3], uv[2], uv[1], uv[0]], col, [N[i]] * 4)
+        if e:                                               # the rolled arris takes the two faces' own normals
+            n = N[j]
+            t2 = q if i % 2 == 0 else r
+            d2 = t2 * (1 if j in (0, 1) else -1) * e
+            v2 = vb + (vb - va) * .02
+            _quad(m, stock.mat, [D + d2, C + d2, C - d, D - d], [(u1, v2), (u1 + L / k, v2), uv[2], uv[3]], np.asarray(col) * 1.06 if np.ndim(col) == 0 else col, [n, n, N[i], N[i]])
+    if end in stock.rows:
+        size = stock.tall(end) / k
+        for on, (c, s, n) in zip(ends, ((a, 1., -f), (b, taper, f))):
+            if not on:
+                continue
+            i = P[0] if n is not f else P[1]
+            uu = math.floor(g.random() / size) * size       # one whole cut end out of the row
+            fit = .98
+            ring = [(uu + size * (.5 + fit * x), stock.v(end, .5 + fit * y)) for x, y in ((-.5, .5), (.5, .5), (.5, -.5), (-.5, -.5))]
+            if e:                                           # eight corners, so the end meets the arrises
+                pts, uvs = [], []
+                for z in range(4):
+                    y, x = i[z - 1], i[(z + 1) % 4]
+                    for o, z2 in ((y, z - 1), (x, (z + 1) % 4)):
+                        t = e / max(np.linalg.norm(o - i[z]), 1e-9)
+                        pts.append(i[z] + (o - i[z]) * t)
+                        uvs.append(np.asarray(ring[z]) * (1 - t) + np.asarray(ring[z2]) * t)
+            else:
+                pts, uvs = list(i), ring
+            P2 = np.array(pts)
+            fwd = np.cross(P2[1] - P2[0], P2[2] - P2[1]) @ n
+            if fwd < 0:
+                pts, uvs = pts[::-1], uvs[::-1]
+            for z in range(1, len(pts) - 1):
+                m.tris(stock.mat, [pts[0], pts[z], pts[z + 1]], [uvs[0], uvs[z], uvs[z + 1]], np.asarray(col) * .92 if np.ndim(col) == 0 else col)
+    return f, r, q
+
+
+def _quad(m, mat, P, uv, col, N):
+    """A quad wound to face the way its normals point."""
+    if np.cross(np.subtract(P[1], P[0]), np.subtract(P[2], P[0])) @ np.sum(N, 0) < 0:
+        P, uv, N = P[::-1], uv[::-1], N[::-1]
+    m.quad(mat, *P, uv, col, N)
+
+
+def hoop(m, at, axis, w, h, tall, stock, row, up=(0, 0, 1), gauge=None, seed=0, col=1.):
+    """An iron band round a squared timber: four faces and a rolled lip each side. 24 triangles. Stands proud by the rule."""
+    at = np.asarray(at, float)
+    f, r, q = frame(at, at + np.asarray(axis, float), up)
+    gauge = gauge or max(.008, .058 * min(w, h))
+    g = _chance(seed, at)
+    lean = g.normal(0, .012, 2)
+    f = unit(f + r * lean[0] + q * lean[1])
+    lip = min(.35 * gauge, .2 * tall)
+    u0 = g.random()
+    k = stock.metres
+    lay = min(1., (tall + 2 * gauge) / stock.tall(row))
+    v0 = g.random() * (1 - lay)
+    W, H = w / 2 + gauge, h / 2 + gauge
+    C = [(-W, -H), (W, -H), (W, H), (-W, H)]
+    N = [-q, r, q, -r]
+    for i in range(4):
+        j = (i + 1) % 4
+        L = w if i % 2 == 0 else h
+        p, o = [at + r * x + q * y for x, y in (C[i], C[j])]
+        back = -N[i] * (gauge + .002)
+        for s0, d0, s1, d1, n0, n1 in ((-tall / 2, back, -tall / 2 + lip, 0 * back, -f, N[i]), (-tall / 2 + lip, 0 * back, tall / 2 - lip, 0 * back, N[i], N[i]), (tall / 2 - lip, 0 * back, tall / 2, back, N[i], f)):
+            va, vb = [stock.v(row, v0 + lay * (s / tall + .5)) for s in (s0, s1)]
+            _quad(m, stock.mat, [o + f * s0 + d0, p + f * s0 + d0, p + f * s1 + d1, o + f * s1 + d1], [(u0 + L / k, va), (u0, va), (u0, vb), (u0 + L / k, vb)], col, [n0 * .5 + N[i] * .5, n0 * .5 + N[i] * .5, n1 * .5 + N[i] * .5, n1 * .5 + N[i] * .5])
+
+
+def pin(m, a, b, r, stock, row, sides=6, heads=(True, True), head=1.6, col=1.):
+    """A pin through the work from a to b. Only its heads are made: the shank is out of sight. 18 triangles a head."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f, x, y = frame(a, b)
+    for on, c, n in zip(heads, (a, b), (-f, f)):
+        if not on:
+            continue
+        A = np.linspace(0, math.tau, sides, endpoint=False) * (-1 if n is f else 1)
+        ring = lambda R, z: [c + (x * math.cos(t) + y * math.sin(t)) * R + n * z for t in A]
+        g = _chance(3, c)
+        u, v = g.random(), stock.v(row, .5)
+        s = r * head / stock.metres
+        low, top = ring(r * head, -.003), ring(r * head * .72, r * .55)
+        tip = c + n * r * .75
+        flat = [(u + s * math.cos(t), v + s * math.sin(t)) for t in A]
+        for i in range(sides):
+            j = (i + 1) % sides
+            o = [unit(low[i] - c), unit(low[j] - c)]
+            _quad(m, stock.mat, [low[i], low[j], top[j], top[i]], [flat[i], flat[j], (flat[j][0] * .7 + u * .3, flat[j][1] * .7 + v * .3), (flat[i][0] * .7 + u * .3, flat[i][1] * .7 + v * .3)], col, [o[0], o[1], unit(o[1] + n), unit(o[0] + n)])
+            m.tris(stock.mat, [top[i], top[j], tip], [flat[i], flat[j], (u, v)], col, [unit(o[0] + n), unit(o[1] + n), n])
+
+
+def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
+    """A turned or cast piece: profile is (distance along the axis, radius), in order. Bosses, wheels, drums, collars."""
+    at = np.asarray(at, float)
+    f, x, y = frame(at, at + np.asarray(axis, float))
+    A = np.linspace(0, math.tau, sides, endpoint=False)
+    P = np.array(profile, float)
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    big = P[:, 1].max()
+    rings = [[at + f * z + (x * math.cos(t) + y * math.sin(t)) * r for t in A] for z, r in P]
+    # The picture runs round the piece along U, and across it in V within the row.
+    us = np.linspace(0, max(1, round(math.tau * big / stock.metres * 4)) / 4, sides + 1)
+    vs = stock.v(row, (run / max(run[-1], stock.tall(row))).clip(0, 1))
+    R = np.array(rings)
+    R = np.concatenate([R, R[:, :1]], 1)
+    m.grid(stock.mat, R, np.stack(np.broadcast_arrays(us[None], vs[:, None]), -1), col, True, flip=True)
+    if cap:
+        for i, n in ((0, -f), (-1, f)):
+            c = at + f * P[i, 0]
+            ring = rings[i][::-1] if n is f else rings[i]
+            s = P[i, 1] / stock.metres
+            v = stock.v(row, .5)
+            uv = [(.5 + s * math.cos(t), v + min(s, stock.tall(row) / stock.metres * .48) * math.sin(t)) for t in A]
+            for j in range(1, sides - 1):
+                m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [uv[0], uv[j], uv[j + 1]], col)
+
+
+def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., seed=0, edge=1.1):
+    """A steamed or grown timber: a squared section carried along a curve, the grain following it. 16 triangles a step, 12 for the
+    ends. w across, h in the plane of the bend. taper: how much of the section is left at the far end."""
+    P = np.asarray(path, float)
+    d = np.diff(P, axis=0)
+    s = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
+    T = np.array([unit(unit(d[max(i - 1, 0)]) + unit(d[min(i, len(d) - 1)])) for i in range(len(P))])
+    g = _chance(seed, P[0])
+    side = unit(np.cross(T[0], up)) if abs(unit(up) @ T[0]) < .99 else np.array([0, 1., 0])
+    R = []
+    for t in T:
+        side = unit(side - t * (side @ t))
+        R.append(np.stack([side, np.cross(side, t)]))
+    e = min(arris, .22 * min(w, h))
+    k = stock.metres
+    u = g.random() + s / k
+    size = 1 - (1 - taper) * s / s[-1]
+    face = [((-1, -1), (1, -1), (0, -1)), ((1, -1), (1, 1), (1, 0)), ((1, 1), (-1, 1), (0, 1)), ((-1, 1), (-1, -1), (-1, 0))]
+    at = lambda i, x, y: P[i] + R[i][0] * x * size[i] + R[i][1] * y * size[i]
+    nn = lambda i, n: R[i][0] * n[0] + R[i][1] * n[1]
+    for z, (a, b, n) in enumerate(face):
+        a, b, n = np.array(a) * (w / 2, h / 2), np.array(b) * (w / 2, h / 2), np.array(n, float)
+        t = unit(b - a)
+        n2 = np.array(face[(z + 1) % 4][2], float)
+        lay = min(1., np.linalg.norm(b - a) / stock.tall(row))
+        v0 = g.random() * (1 - lay)
+        va, vb = stock.v(row, v0), stock.v(row, v0 + lay)
+        for i in range(len(P) - 1):
+            j = i + 1
+            _quad(m, stock.mat, [at(i, *(a + t * e)), at(j, *(a + t * e)), at(j, *(b - t * e)), at(i, *(b - t * e))], [(u[i] + .37 * z, va), (u[j] + .37 * z, va), (u[j] + .37 * z, vb), (u[i] + .37 * z, vb)], col, [nn(i, n), nn(j, n), nn(j, n), nn(i, n)])
+            q = b - n * e
+            _quad(m, stock.mat, [at(i, *(b - t * e)), at(j, *(b - t * e)), at(j, *q), at(i, *q)], [(u[i] + .37 * z, vb), (u[j] + .37 * z, vb), (u[j] + .37 * z, vb + .003), (u[i] + .37 * z, vb + .003)], np.asarray(col) * edge, [nn(i, n), nn(j, n), nn(j, n2), nn(i, n2)])
+    if 'end' in stock.rows:
+        big = stock.tall('end') / k
+        for i, sg in ((0, -1), (len(P) - 1, 1)):
+            uu = math.floor(g.random() / big) * big
+            c = [(x * (w / 2 - e * a), y * (h / 2 - e * b)) for x, y, a, b in ((-1, -1, 1, 0), (1, -1, 1, 0), (1, -1, 0, 1), (1, 1, 0, 1), (1, 1, 1, 0), (-1, 1, 1, 0), (-1, 1, 0, 1), (-1, -1, 0, 1))]
+            pts, uv = [at(i, *q) for q in c], [(uu + big * (.5 + .94 * x / w), stock.v('end', .5 - .94 * y / h)) for x, y in c]
+            if np.cross(pts[1] - pts[0], pts[3] - pts[1]) @ (T[i] * sg) < 0:
+                pts, uv = pts[::-1], uv[::-1]
+            for z in range(1, 7):
+                m.tris(stock.mat, [pts[0], pts[z], pts[z + 1]], [uv[0], uv[z], uv[z + 1]], np.asarray(col) * .9)
+    return P, T
+
+
+def smooth_path(points, step=.16):
+    """Points closer than `step` metres along a line, so a rope bends and its strands read. Corners given are kept."""
+    out = [np.asarray(points[0], float)]
+    for p, q in zip(points, points[1:]):
+        p, q = np.asarray(p, float), np.asarray(q, float)
+        n = max(1, math.ceil(np.linalg.norm(q - p) / step))
+        out += [p + (q - p) * i / n for i in range(1, n + 1)]
+    return out
+
+
+def sag(a, b, drop, n=8):
+    """A slack line between two points."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    t = np.linspace(0, 1, n + 1)[:, None]
+    return list(a + (b - a) * t - np.array([0, 0, 1.]) * 4 * drop * t * (1 - t))
+
+
+def rope(m, path, r, stock, row='rope', sides=6, col=1., tail=True):
+    """A laid rope along a path. The strands are in the picture: 12 triangles a step at six sides. Steps of 0.1 to 0.4 m."""
+    P = np.asarray(path, float)
+    d = np.diff(P, axis=0)
+    L = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
+    T = [unit(d[max(i - 1, 0)] / max(np.linalg.norm(d[max(i - 1, 0)]), 1e-9) + d[min(i, len(d) - 1)] / max(np.linalg.norm(d[min(i, len(d) - 1)]), 1e-9)) for i in range(len(P))]
+    up = np.array([0, 0, 1.]) if abs(T[0][2]) < .9 else np.array([1., 0, 0])
+    R = []
+    A = np.linspace(0, math.tau, sides + 1)
+    for p, t in zip(P, T):                                  # the section is carried along, so it never twists at a bend
+        up = unit(up - t * (up @ t))
+        x = np.cross(t, up)
+        R.append([p + (up * math.cos(a) + x * math.sin(a)) * r for a in A])
+    around = max(1, round(math.tau * r / stock.tall(row)))  # a thick rope shows more strands, each the same size
+    vs = [stock.v(row, (j / sides * around) % 1 if j < sides or around > 1 else 1.) for j in range(sides + 1)]
+    m.grid(stock.mat, np.array(R), np.stack(np.broadcast_arrays((L / stock.metres)[:, None], np.array(vs)[None]), -1), col, True)
+    if tail:
+        v = stock.v(row, .5)
+        for i, flip in ((0, True), (-1, False)):
+            ring = R[i][:-1][::-1] if flip else R[i][:-1]
+            for j in range(1, sides - 1):
+                m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [(.1, v), (.1 + r / stock.metres, v), (.1, v + r / stock.metres)], .7 * np.asarray(col))
+
+
+def lashing(m, at, axis, w, h, turns, r, stock, row='rope', up=(0, 0, 1), col=1.):
+    """Turns of rope round a squared timber, or round several together. Each turn is a half round strip: 48 triangles a turn."""
+    at = np.asarray(at, float)
+    f, x, y = frame(at, at + np.asarray(axis, float), up)
+    k = stock.metres
+    for i in range(turns):
+        c = at + f * (i - (turns - 1) / 2) * r * 1.92
+        ring = []
+        W, H, e = w / 2, h / 2, .16 * min(w, h)
+        base = [(-W + e, -H), (W - e, -H), (W, -H + e), (W, H - e), (W - e, H), (-W + e, H), (-W, H - e), (-W, -H + e)]
+        out = [unit(np.array(p) / (W, H)) for p in base]
+        run = 0.
+        for (px, py), o, nxt in zip(base + base[:1], out + out[:1], base[1:] + base[:2]):
+            ring.append((px, py, o, run))
+            run += math.dist((px, py), nxt)
+        rows, uv = [], []
+        for s, d, t in ((-1, .45, .02), (-.52, 1.5, .27), (.52, 1.5, .73), (1, .45, .98)):
+            rows.append([c + x * (px + o[0] * r * d) + y * (py + o[1] * r * d) + f * s * r for px, py, o, _ in ring])
+            uv.append([(u / k + .13 * i, stock.v(row, t)) for *_, u in ring])
+        m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(np.array([.55, 1., 1., .55])[:, None], len(ring), 1) * (.94 + .06 * (i % 2)) * col, True)
+
+
+def chain(m, path, stock, row, link=.09, bar=.012, col=1.):
+    """Links set square to each other along a path. Each is a ring of eight, three sided: 48 triangles. Beyond 6 m away use a card."""
+    P = np.asarray(path, float)
+    d = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    L = np.r_[0, np.cumsum(d)]
+    n = max(1, round(L[-1] / (link * .74)))
+    at = lambda s: np.array([np.interp(s, L, P[:, i]) for i in range(3)])
+    A = np.linspace(0, math.tau, 9)
+    for i in range(n):
+        c, t = at((i + .5) * L[-1] / n), at(min(L[-1], (i + .5) * L[-1] / n + .02)) - at(max(0, (i + .5) * L[-1] / n - .02))
+        f, x, y = frame(c, c + t)
+        if i % 2:
+            x, y = y, -x
+        rows, uv = [], []
+        for z in range(4):
+            a = z * math.tau / 3
+            rows.append([c + f * math.cos(b) * (link / 2 + bar * math.cos(a) * .7 - bar / 2) + x * math.sin(b) * (link * .33 + bar * math.cos(a) * .7 - bar / 2) + y * bar * .7 * math.sin(a) for b in A])
+            uv.append([(b * link * .4 / stock.metres + .1 * i, stock.v(row, .1 + .25 * z)) for b in A])
+        m.grid(stock.mat, rows[::-1], uv[::-1], col, True)
+    return n
