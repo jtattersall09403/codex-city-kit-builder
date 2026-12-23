@@ -35,6 +35,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Shade in corners and under eaves | `kits/core/lite/shade.py`, `place` | Written into vertex colour, so it adds no texture and no draw. It remembers its work and asks again only for pieces that changed | Seconds |
 | Collision | `kits/core/lite/collide.py` | Convex solids made from the real shape, not from its bounding box | A few solids a piece |
 | Looking at the work | `kits/core/lite/show.py` outside, `inside.py` in rooms, `zoom.py` for close tiles | One light and one exposure, so two cities can be judged together. Leaves and cloth let light through | Seconds a view |
+| Fires, lamps and candles | `kits/core/lite/fire.py` | You say where a fire burns and how wide its bed is; the game's own flame goes there. `draw` puts a flame in your pictures ([fire](fire-kit.md)) | None: no flame is ever exported |
 | Writing the game's models | `kits/core/lite/nif.py` | Owned by the light kit | None |
 
 ## What makes a made thing look made

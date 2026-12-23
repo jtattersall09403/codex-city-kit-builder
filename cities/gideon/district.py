@@ -229,10 +229,11 @@ def build(lib,put):
  import roadway
  outbound=('east','south','Watch track')
  span_width=lambda name:width({'Causeway':'Blackwood Way','Watch Track':'Watch track','South Road':'south'}.get(name,'east'))
- # The lower North Rise shoulder stands on a cheek wall above the level court and hill walk, west side only.
+ # North Rise stands on a cheek wall on both sides: west above the level court and hill walk as far as the terrace,
+ # east from its foot to the plateau, where the terrace wall takes over.
  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
  # No wall may stand in another carriageway or shoulder where two routes meet.
- retain={'North Rise':dict(stations=cheek(),crossings=(),least=.3,skip=[sh.LineString(np.array(cheek())[:,:2]).buffer(-12,single_sided=True)]),
+ retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,skip=[sh.LineString(np.array(rising()[2:])[:,:2]).buffer(12,single_sided=True)]),
          **{k:{} for k in outbound},'Castle Road':dict(stations=roads['Castle Road'][4:])}
  # The walls wait for the streets, which take the span cut.
  works=roadway.install(lib,put,crossings,sample,width=width,span_width=span_width,network=roads,retain=retain,later=True)

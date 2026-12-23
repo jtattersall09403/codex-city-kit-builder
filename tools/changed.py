@@ -1,0 +1,61 @@
+"""Export only what a change to a city's own code changed, without a whole rebuild.
+
+    cd <a copy of work/<City>'s src, survey and plans, its materials linked> && \\
+    PYTHONPATH=<work>/project python <repo>/tools/changed.py <the built work/<City>>
+
+The street plan is composed again with the changed `src` (a few minutes), each ground, lane and new piece is made and
+compared byte for byte with the built atlas, and only what differs is written: models in `Data`, and `changed.json` =
+{made: [models], gone: [placements], new: [placements], loose: [...]}. Drains, covers and lamps bedded on the paving are
+placed later in a whole build; `loose` lists every thing that stands where the ground moved, to be looked at."""
+import json,os,sys,time
+from collections import Counter
+from pathlib import Path
+import numpy as np
+built=Path(sys.argv[1]).resolve();here=Path.cwd();sys.path.insert(0,str(here/'src'));sys.argv=['build.py']
+os.environ.setdefault('NIF_WRITER',str(built.parent/'scratch/nifwrite'))
+LATER=('DrainShell','CoverRound','DrainSlot','CoverGrid','WallLamp','StoneSeat','RubPost','RubStone','RingBitt','QuayScupper')
+def main():
+ t=time.time()
+ import build,finish,finish_choice
+ from district import build as compose
+ from kit import Fabric
+ lib,scene=build.lib,build.scene;compose(lib,build.put)
+ print('composed',round(time.time()-t),'s',flush=True)
+ old=json.loads((built/'atlas/city.json').read_bytes());meta=json.loads(Path('materials/index.json').read_bytes())
+ finishes=finish_choice.validate(json.loads(Path('plans/finishes.json').read_bytes()),lib,meta)
+ row=lambda r:(r[0],*[round(float(v),3) for v in (*r[1:5],*r[6:9])],r[5])
+ was,now=Counter(map(row,old['layout'])),Counter(map(row,scene))
+ gone=[r for r in (was-now).elements() if r[0] not in LATER];new=set((now-was).elements())
+ keys={r[0] for r in new}|{k for k in lib if k.startswith(('Yard','Lane'))}
+ stream={l:np.memmap(built/f'atlas/city{l}.bin',mode='r',dtype='u1') for l in (0,1)}
+ out={l:open(f'atlas/city{l}.bin','wb') for l in (0,1)};pieces={};made=[]
+ for k in sorted(keys):
+  info={};same=k in old['pieces']
+  for l in (0,1):
+   f=Fabric(k,l);lib[k](f);build.fit_defences(k,f);packed=finish_choice.apply(k,f.pack(meta),finishes);groups=[]
+   for m,data in packed.items():
+    groups.append([m,out[l].tell(),len(data)]);out[l].write(data.tobytes())
+   if same:same=[(m,stream[l][i:i+n*32].tobytes()) for m,i,n in old['pieces'][k][str(l)]]==[(m,d.tobytes()) for m,d in packed.items()]
+   info[str(l)]=groups
+   if not l:info.update(hulls=f.hulls,sockets=f.sockets)
+  if not same:made.append(k)
+  pieces[k]=info
+ for f in out.values():f.close()
+ meta.update(finish.surfaces(meta,[m for m in finish.STAINS if finish.substrate(m) in meta]))
+ layout=[r for r in scene if r[0] in made or row(r) in new]
+ Path('atlas/city.json').write_text(json.dumps(dict(pieces=pieces,layout=layout,surfaces=meta),default=float))
+ import export
+ variants,refs=export.plan();wanted={r['mesh'] for r in refs};done=[]
+ for name,(k,s,preset) in variants.items():
+  if name in wanted:
+   for l in (0,1):
+    if export.bake(k,s,l,preset):done.append(name+('_lod_0' if l else ''))
+ fresh=[r for r,q in zip(refs,layout) if row(q) in new]
+ a,b=np.load(built/'survey/height.npy'),np.load('survey/height.npy');moved=np.abs(b-a)>.05
+ from land import x0,y1
+ at=lambda r:(round((y1-r[2])*2),round((r[1]-x0)*2))
+ loose=[r for r in old['layout'] if all(0<=i<n for i,n in zip(at(r),a.shape)) and moved[at(r)]]
+ Path('changed.json').write_text(json.dumps(dict(made=done,changed=made,gone=gone,new=fresh,loose=loose),indent=1,default=float))
+ print(len(keys),'pieces compared,',len(made),'differ:',' '.join(made))
+ print(len(done),'models written,',len(gone),'placements gone,',len(fresh),'new,',len(loose),'things where the ground moved,',round(time.time()-t),'s')
+main()
