@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
-from furnish.check import check
+from furnish.check import check, loose
 from furnish.put import facing, turned
 
 I = np.eye(3)
@@ -114,12 +114,38 @@ class Furnish(unittest.TestCase):
             self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
             self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
 
+    def test_leaning_hull(self):
+        """Goods and casks stand against a ship's side, which leans out from its foot, clear of it at every height."""
+        lean = np.radians(20)
+        turn = np.array([[1, 0, 0], [0, np.cos(lean), np.sin(lean)], [0, -np.sin(lean), np.cos(lean)]])
+        from furnish.put import Boxes, Room, table
+        hull = [((2.5, 2, -.1), (6, 6, .2), I), ((2.5, 3.5, 1), (6, .1, 3), turn)]
+        room = Room(dict(arrival=[2.5, 1, 0, 0], uses=[dict(use='side', at=[2.5, 2.4, 0], size=[3, 1.4])]), Boxes(hull), table()['pieces'])
+        for row in (dict(id='sacks', role='goods', goods='stores', owner='x', wide=1., put={'against': 'n', 'in': 'side', 'along': 'left'}),
+                    dict(id='cask', piece='store barrel', put={'against': 'n', 'in': 'side', 'along': 'right'})):
+            t = room.put(row)
+            foot = 3.5 - np.tan(lean) - .05 / np.cos(lean)        # where the hull's inner face meets the floor
+            self.assertLess(t.middle()[1] + t.half(np.array([0, 1.])), foot + .04)
+            self.assertGreater(t.middle()[1] + t.half(np.array([0, 1.])), foot - .1)
+
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
         r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
         faults, room = tried(room=r)
         self.assertEqual(faults, [])
         self.assertTrue(np.allclose(np.abs(room.things['bed'].way('+x')), (1, 0), atol=1e-3))
+
+    def test_a_landing_hides_no_floor(self):
+        """With a landing between two storeys, the upper storey's ways are still walked."""
+        from furnish.check import Floors
+        from furnish.put import Boxes, Room, table
+        solid = [((3, 2, z - .1), (6, 4, .2), I) for z in (0, 3.4)] + [((8, 2, 1.6), (2, 4, .2), I)]
+        spots = {'hall': (1, 2, 0), 'landing': (8, 2, 1.7), 'left': (1, 2, 3.4), 'right': (5, 2, 3.4)}
+        rec = dict(arrival=[1, 1, 0, 0], uses=[dict(use=k, at=list(p), size=[1.2, 1.2]) for k, p in spots.items()])
+        room = Room(rec, Boxes(solid), table()['pieces'])
+        floors = Floors(room, {k: (np.array(p, float), .6) for k, p in spots.items()})
+        self.assertEqual(floors.z, [0., 1.7, 3.4])
+        self.assertTrue({'left', 'right'} <= floors.home[2][0])
 
     def test_boards_with_gaps(self):
         """A floor of boards with narrow gaps is level."""
@@ -130,6 +156,14 @@ class Furnish(unittest.TestCase):
         for own in ('+x', '-y'):
             from furnish.put import OWN
             self.assertTrue(np.allclose(turned(OWN[own], facing(own, (0, 1))), (0, 1)))
+
+    def test_a_made_thing_a_player_would_take_is_sent_back(self):
+        made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
+        self.assertEqual(len(loose({}, made())), 1)
+        self.assertEqual(loose({}, made(fixed='mortared into the shelf')), [])
+        self.assertEqual(loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
+        refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInFireBowl105'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
+        self.assertEqual([i for i, _ in loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
 
 
 if __name__ == '__main__':

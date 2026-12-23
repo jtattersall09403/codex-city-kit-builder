@@ -35,6 +35,10 @@ def noise(seed, lo=2, hi=64, beta=1.6, stretch=1.0, shape=(N, N)):
 
 
 def blur(a, s):
+    if s > 12 and a.ndim == 2:                          # the same bell, a hundred times cheaper when it is wide
+        h, w = a.shape
+        k = np.exp(-2 * (np.pi * s) ** 2 * (np.fft.fftfreq(h)[:, None] ** 2 + np.fft.rfftfreq(w)[None] ** 2))
+        return np.fft.irfft2(np.fft.rfft2(a) * k, s=a.shape).astype(a.dtype)
     return ndi.gaussian_filter(a, (s, s) + (0,) * (a.ndim - 2), mode='wrap')
 
 
@@ -128,15 +132,19 @@ def cavity(h, s=6):
     return np.clip(c / (2.5 * c.std() + 1e-9), -1, 1)
 
 
-# What Skyrim's own sheets measure, the middle of each kind (78 stone, 47 wood, 8 plaster, 29 roof, 16 thatch and basket):
+# What Skyrim's own sheets measure, the middle of each kind (78 stone, 47 wood, 9 plaster, 29 roof, 16 thatch and basket):
 # contrast (deviation over mean of brightness), relief (mean sideways lean of the normal), and the brightest middle tone to use.
-LIKE = dict(stone=(.38, .28, 112), wood=(.39, .26, 95), plaster=(.15, .16, 155), roof=(.39, .29, 105), fibre=(.45, .31, 105))
+LIKE = dict(stone=(.38, .28, 112), wood=(.39, .26, 95), plaster=(.26, .21, 158), roof=(.39, .29, 105), fibre=(.45, .31, 105))
 
 
 # Relief by size in 30 of Skyrim's wall sheets: slope of the normals at 40 to 120, 120 to 400 and 400 to 1500 mm. There is no
 # parallax and no height map on any of 1,957 wall shapes read, and the walls have 1.5 to 6 triangles a square metre, so
 # these slopes ARE the depth a player sees. Painted by eye, ours had half of it at the size of a block and a fifth above.
 WALL = ((40, 120, .30), (120, 400, .32), (400, 1500, .19))
+
+
+# The same for its plastered walls (Solitude and Whiterun, outside and in), 12 to 40 mm first: a coat has its depth finer than a stone has.
+COAT = ((12, 40, .22), (40, 120, .15), (120, 400, .08), (400, 1500, .025))
 
 
 def swell(height_m, metres, depth=1., bands=WALL):
@@ -164,8 +172,8 @@ def develop(colour, height_m, shine, metres, kind, depth=1.):
     if not depth:
         return colour, height_m, shine
     want, lean, cap = LIKE[kind]
-    if kind == 'stone':
-        height_m = swell(height_m, metres, depth)
+    if kind in ('stone', 'plaster'):
+        height_m = swell(height_m, metres, depth, WALL if kind == 'stone' else COAT)
     h, w = height_m.shape
     px = w / metres / 1000                                      # texels a mm
     def high(mm):
@@ -185,7 +193,7 @@ def develop(colour, height_m, shine, metres, kind, depth=1.):
         got = np.exp(g * t + k * hollow)
         if float(got.std() / got.mean()) >= goal:
             break
-        k, g = (k + .035, g) if k < most else (min(1.7 * most, k + .015), min(2., g + .09))
+        k, g = (k + .035, g) if k < most else (min(1.7 * most, k + .015), min(1.3 if kind == 'plaster' else 2., g + .09))        # and a stained wall is stained by its painter, or each mark turns black
     out = np.clip(low * np.exp(g * t + k * hollow), 0, .96)
     lin = np.where(out <= .04045, out / 12.92, ((out + .055) / 1.055) ** 2.4)
     colour = (colour * (lin / lum)[..., None]).clip(0, 1).astype('f4')

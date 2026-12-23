@@ -5,7 +5,7 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
-import json, sys, time
+import json, re, sys, time
 from math import cos, sin
 from pathlib import Path
 import numpy as np
@@ -25,6 +25,8 @@ WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept ope
 WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
 TALL = 1.83                                            # how tall a walker is
 STAND, STAND_DEEP = .215, .172                          # and of someone getting onto a seat or a bed: half as wide, half as deep
+STEP, CLEAR = .857, .61                               # a door's walk-through point is this far in from it, and the game's rooms are judged with this much clear all round it
+LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
 SKIN = .025                                            # outlines are drawn outside: this deep a crossing is a touch
 MOST = 6                                               # lights reaching one spot, the room's own and the furnishing's
 REACH = 3.7                                            # how far a hung or standing lantern lights
@@ -62,8 +64,14 @@ def cells(poly, step=.05):
 
 def lamps(record):
     """What lights the room before it is furnished, as `kind`, `at` and `radius`: its `lights`, and its `fires` that give light. A room built for
-    the renderer gives a light's `position`, and a `direction` where it is daylight, and no reach: it counts as reaching as far as a lantern."""
-    out = [l if 'at' in l else dict(kind='daylight' if 'direction' in l else 'lamp', at=l['position'], radius=REACH) for l in record.get('lights') or []]
+    the renderer gives a light's `position`, and a `direction` where it is daylight, and no reach: it counts as reaching as far as a lantern. A small
+    cool light behind a pane is daylight too, and a glow of a few watts reaches as much less far as it is weaker."""
+    out = []
+    for l in record.get('lights') or []:
+        if 'at' not in l:
+            red, _, blue = l.get('color', [1, 1, 0])
+            l = dict(kind='daylight' if 'direction' in l or blue > red else 'lamp', at=l['position'], radius=REACH * min(1, (l.get('watts', 56) / 56) ** .5))
+        out.append(l)
     return out + [dict(kind=f['kind'], at=f.get('light_at') or f['at'], radius=KINDS[f['kind']].get('reach', REACH)) for f in record.get('fires') or [] if f.get('light') and f['kind'] in KINDS]
 
 
@@ -109,7 +117,11 @@ class Floors:
     def __init__(self, room, spots, meant=()):
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
-        self.z = storeys(room)
+        z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
+        self.z = []
+        for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
+            if not self.z or q - self.z[-1] > .35:
+                self.z.append(q)
         lo = np.min([p['at'][:2] - np.array(p['size']) / 2 for p in room.parts.values()], 0) - .3
         hi = np.max([p['at'][:2] + np.array(p['size']) / 2 for p in room.parts.values()], 0) + .3
         self.lo = lo
@@ -126,6 +138,7 @@ class Floors:
         self.spots, self.seen = spots, {}
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
+        self.narrow = sorted(set().union(*(h[0] for h in (self.start(i, m) for i, m in enumerate(self.maps(()))))) - set().union(*(h[0] for h in self.home)))
 
     def under(self, t, q, shape):
         """The cells of a storey a thing stands on or hangs low over, read once."""
@@ -211,6 +224,26 @@ class Floors:
         return True
 
 
+# What a player expects to pick up, eat, wear, read or carry off. These are the game's own items, laid as `goods`, never a model of ours.
+LOOSE = set(('bottle book bread broom bucket candlestick cheese cleaver coin coins cup dagger dish fish flagon food fruit goblet hammer hide hides ingot jug knife ladle loaf mallet meat mortar mug '
+             'needle pail pan pelt pestle plate platter pouch purse quill saw scroll scrolls shears spoon sword tankard tongs tool tools tray vase axe bowl').split())
+LAMPS = 'ARGTsoInBowl', 'ARGTsoInFireBowl'               # bronze oil lamps, burning, on a ledge or a stand: nobody takes one for a dish
+
+
+def loose(record, furnish):
+    """Models of ours that read as a thing to pick up: [(id, words)]. `fixed` on a `made` row says what holds it to the building."""
+    out = []
+    for r in furnish['things']:
+        got = LOOSE & set(re.findall(r'[a-z]+', f"{r['id']} {r.get('made')}".lower().split(', tried')[0])) if r.get('made') and not r.get('fixed') else ()
+        if got:
+            out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
+    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
+        got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
+        if got and not k.startswith(LAMPS) and k not in (furnish.get('fixed') or {}):
+            out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
+    return out
+
+
 def check(record, furnish, solids, pieces=None, drawn=None):
     """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
     T = pieces or table()
@@ -239,6 +272,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             how = 'wall' if 'hung' in w else 'floor' if set(ROWS) & set(w) else 'top'
             if 'goods' in T and r.get('goods') and (lies is None or how not in lies):
                 say(r['id'], f"no goods of that kind lie there: {dict(top='on a top', floor='on the floor along a wall', wall='on a wall')[how]} go {', '.join(k for k, v in T['goods'].items() if how in v)}")
+    faults += loose(record, furnish)
     world = Boxes(solids) if drawn is None else Drawn(drawn, solids)
     room, why = lay(record, [r for r in rows if r.get('put')], world, P)
     for i, w in why.items():
@@ -280,6 +314,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             zs = np.arange(a + .03, max(b - .02, a + .04), .1)
             zs = zs[(zs < t.hi - .35) | (t.t.piece['kind'] != 'over')]        # it is tied to a beam, and a fire's logs are round a pot's foot
             zs = zs[(zs > t.lo + .12) | (t.t.on not in room.parts)]
+            zs = zs[(zs > t.lo + .07) | (not t.t.piece.get('run'))]            # goods along a wall are laid one by one, over a hold's battens too
             if not len(zs):
                 continue
             hit = world.inside(np.array([[x, y, z] for x, y in xy for z in zs]), .005)
@@ -294,7 +329,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 if gap.any():
                     down[gap] = np.minimum(down[gap], world.cast(np.column_stack((xy[gap] + q, np.full(gap.sum(), t.lo + .2))), [0, 0, -1]))
             off = np.abs(down - .2)
-            if (off > .03).mean() > .1:
+            if (off > (.07 if t.t.piece.get('run') else .03)).mean() > .1:
                 say(i, f'its foot has no level floor under it ({off.max():.2f} m off)')
         elif t.t.on in L:
             fit = L[t.t.on].t.piece.get('bears')
@@ -318,7 +353,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     doors = [p for k, p in room.parts.items() if k.startswith('door-')]
     arrive = [d['arrival'][:3] for d in record.get('doors') or [dict(arrival=record['arrival'])]]
     for d, a in zip(doors, arrive):                    # the door and the step in from it
-        way = LineString([d['at'][:2], a[:2]]).buffer(.45, cap_style='flat')
+        o, v = np.array(d['at'][:2], float), np.array(d['look'], float)
+        way = LineString([o, a[:2]]).buffer(.45, cap_style='flat').union(Point(o + v * STEP).buffer(CLEAR))
         for i, t in L.items():
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
@@ -336,6 +372,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     solid = [t for t in L.values() if t.lo < t.t.pose[2] + 1.9]
     floors = Floors(room, spots, [t for t in solid if 'fills' in (t.t.row.get('put') or {})])
     room.walked = float(sum((labs[-1] > 0).sum() for labs in floors.first) * CELL ** 2)      # the bare room's floor, less what is hard by a wall
+    furnish['narrow'] = floors.narrow                  # come to past a bed on its own built spot, by less than 1.0 m: skyrim-argonia's walk is told
     lost, now = floors.lost(solid)
     if lost:                                           # said of the thing in the way, where one is
         found = False
@@ -348,6 +385,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
+    leaves = [Point(d['at'][:2]).buffer(LEAF) for d in doors]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
@@ -373,6 +411,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
                            and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
+                if by is None and any(leaf.intersects(body) for leaf in leaves):
+                    by = "the door's leaf"
                 if by is None:
                     xs = cells(body.buffer(-.02), .1)
                     if world.inside(np.array([[x, y, z + h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any():

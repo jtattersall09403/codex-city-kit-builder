@@ -190,48 +190,4 @@ def stone(look=Stone(), n=2048):
     return *develop(c.clip(0, 1), h.astype('f4'), np.clip(shine, 0, 1).astype('f4'), METRES, 'stone', look.depth), METRES
 
 
-@dataclass(frozen=True)
-class Plaster:
-    """Lime, clay or mud over a wall. Big stains are NOT here: a stain belongs to a place, so it goes in vertex colour."""
-    base: tuple = (212, 196, 168)
-    under: tuple = (158, 134, 106)      # the coat or the wall that shows where it has rubbed through
-    grain: str = 'grey_plaster_03'      # white_plaster_rough_01 rough, clay_plaster coarse, patterned_clay_plaster swept in arcs
-    relief: float = .0014               # depth of the grain
-    drift: float = .06                  # slow change of tone
-    wave: float = .003                  # how uneven the wall is
-    lost: float = .3                    # flaked patches
-    cracks: float = .4
-    brush: float = 0.                   # limewash brushed on in streaks
-    ribs: float = 0.                    # ridges drawn by hand, 0 to 1
-    shine: float = .07
-    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
-    seed: int = 1
-
-
-def plaster(look=Plaster(), n=2048):
-    s, S = look.seed * 1000 + 500, (n, n)
-    f = lambda k, lo, hi, beta=1.5, **q: noise(s + k, lo, min(hi, n // 2), beta, shape=S, **q)
-    det, hd = _grain(look.grain, n)
-    c = lin(look.base) * np.clip(det, .55, 1.45)[..., None] ** 1.15
-    c = c * (1 + look.drift * f(0, 2, 16)[..., None] * np.array((1, .75, .4), 'f4'))
-    h = look.relief * hd + look.wave * .6 * f(2, 2, 14, 1.8)
-    if look.brush:
-        b = f(3, 2, 300, 1.0, stretch=5.)
-        c *= (1 + .05 * look.brush * b)[..., None]
-        h += .0002 * look.brush * b
-    if look.ribs:
-        y = np.arange(n, dtype='f4')[:, None] / n
-        r = np.sin(2 * np.pi * y * 18 + .8 * f(4, 2, 9)) * ease(f(5, 2, 12), -1.2, .8)
-        h += .0055 * look.ribs * r
-        c *= (1 + .10 * look.ribs * r)[..., None]
-    loss = f(6, 4, 260, 1.15)
-    top = 3.1 - 1.5 * look.lost                             # 0.3 loses about one part in two hundred
-    gone, rim = ease(loss, top - .30, top), ease(loss, top - .9, top - .2)
-    if look.lost:
-        c = mix(c * (1 - .07 * rim)[..., None], lin(look.under) * np.clip(det, .5, 1.5)[..., None], .85 * gone)
-        h = h - .0045 * gone
-    if look.cracks:
-        k = (1 - ease(np.abs(f(7, 4, 26, 1.2)), .003, .016)) * ease(f(8, 2, 8), .7 - .9 * look.cracks, 1.6 - .9 * look.cracks) * look.cracks
-        c *= (1 - .55 * k)[..., None]
-        h = h - .0018 * k
-    return *develop(c.clip(0, 1), h.astype('f4'), np.full(S, look.shine, 'f4') * (1 - .5 * gone), METRES, 'plaster', look.depth), METRES
+from .plaster import Plaster, plaster  # noqa: E402,F401   plaster has a file of its own; its old address still answers
