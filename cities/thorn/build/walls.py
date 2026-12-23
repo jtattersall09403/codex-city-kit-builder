@@ -3,7 +3,7 @@ import math
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape, Polygon, Point, LineString
-import skins
+import skins, plan
 from skins import TRIM, OPEN, RELIEF, cell
 from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, walled, ringstrip, fin
@@ -19,7 +19,7 @@ def line():
 
 
 def outside(p, n):
-    q = p+n*2.2; return float(max(relief()(*q), .4))
+    import scene; q = np.array([p+n*o for o in (.5, 2.2)]); return float(max(scene.height(*q.T).min(), .4))
 
 
 def runs():
@@ -31,6 +31,23 @@ def runs():
         n = np.array([(b-a)[1], -(b-a)[0]])/L; t = np.linspace(.05, .95, 9)[:, None]; q = a+(b-a)*t
         zi = G(*(q-n*(THICK+.7)).T); zo = np.array([outside(v, n) for v in q]); out.append(dict(i=i, a=a, b=b, n=n, L=L, inner=float(zi.max()), low=float(zi.min()), foot=float(min(zo.min()-.8, zi.min()-1.)), crest=max(11.2, float(zi.max())+4.2)))
     return out
+
+
+def fallen(m, F, holes, tint, key, y0, head=1.2, many=1., foot=True):
+    """Where a great wall has lost its lime: along its foot, down its corners, under its painted band, and in broad falls that show the rubble core."""
+    from shell import flake
+    r = plan.rnd('lime', *key); taken = [sh.box(o[:, 0].min()-.5, o[:, 1].min(), o[:, 0].max()+.5, o[:, 1].max()+.5) for o in holes]; top = F.H-head
+    if foot: t = r.uniform(1.1, 1.7); flake(m, F, 'foot', F.L/2, y0, F.L, t, holes, tint, u0=r.random())
+    if F.L > 5 and r.random() < .6: t = r.uniform(.5, .9); w = F.L*r.uniform(.35, .7); flake(m, F, 'head', r.uniform(w/2, F.L-w/2), top-t, w, t, holes, tint, u0=r.random())
+    for s in (0, 1):
+        if r.random() < .75: t = min(r.uniform(3., 5.5), top-y0-1.5); w = t*.42; t > 1.5 and flake(m, F, ('corner1', 'corner2')[int(r.integers(2))], F.L-w/2 if s else w/2, y0+r.uniform(0, max(.1, (top-y0-t)*.6)), w, t, holes, tint, bool(s))
+    for _ in range(max(1, round(F.L*(top-y0)/38*many))):
+        for _ in range(12):
+            j = int(r.integers(1, 5)); w, t = ((1.76, 1.08), (.96, 1.4), (.76, .68), (.76, .68))[j-1]; z = r.uniform(1.3, 2.5); w, t = w*z, t*z
+            if F.L < w+.6 or top-y0 < t+1: continue
+            s, y = r.uniform(w/2+.2, F.L-w/2-.2), y0+(top-y0-t)*r.uniform(.05, .95)**1.4; g = sh.box(s-w/2, y, s+w/2, y+t)
+            if any(g.intersects(q) for q in taken): continue
+            taken.append(g.buffer(.6)); flake(m, F, f'blob{j}', s, y, w, t, holes, tint, bool(r.random() < .5)); break
 
 
 def run(r, coarse=False):
@@ -45,6 +62,7 @@ def run(r, coarse=False):
             o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[.9, 1.1], backmat='plaster', inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
         else: fin(m, F, s+1.6, 1.3, 1.0, 0, H-1.5, .18, col=np.array([.55, .55, .98, .98]))
     panel(m, F, 'plaster', holes, tint=tint)
+    if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), y0-.35, 1.3)
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
     def bar(p, q, z0, z1, d, st):
         o = n*d; v0, v1 = TRIM[st][:2]; u = L/k; m.quad('trim', [*(p+o), z0], [*(q+o), z0], [*(q+o), z1], [*(p+o), z1], [(0, v0), (u, v0), (u, v1), (0, v1)]); m.quad('trim', [*(p+o), z1], [*(q+o), z1], [*q, z1], [*p, z1], [(0, v1-.02), (u, v1-.02), (u, v1), (0, v1)]); m.quad('trim', [*p, z0], [*q, z0], [*(q+o), z0], [*(p+o), z0], [(0, v0), (u, v0), (u, v0+.02), (0, v0+.02)], .5)
@@ -99,6 +117,7 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
             for y in (.45, .68):
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
         panel(m, F, 'plaster', holes, tint=tint)
+        if H > 7: fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), foot+.3, 1.1*cap, .9, foot=not (arch and holes))
         if glyph:
             y = foot+body*.86
             for dx in (-1, 0, 1):

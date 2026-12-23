@@ -1,0 +1,192 @@
+{
+ "room": "ShipQuay",
+ "about": "saltrice goes out, everything else comes in",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: river and sea fish, mudcrab legs, clam meat, kwama eggs"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "tools",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: hooks, knives, leather strips, lanterns"
+  },
+  {
+   "id": "stall-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: salt piles, fire salts, dried herbs, mortar and pestle"
+  },
+  {
+   "id": "stall-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4"
+   },
+   "goods": "kitchen",
+   "owner": "the ship masters",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the ship masters",
+   "why": "what they use through the day, kept by them",
+   "owner": "the ship masters",
+   "contents": "food",
+   "lock": 0
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-2"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-3"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-4"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-5-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-5"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-6-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-6"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-7-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-7"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-8-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-8"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-2"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-3"
+   },
+   "goods": "stores",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the Queen's gangplank"
+  }
+ ]
+}

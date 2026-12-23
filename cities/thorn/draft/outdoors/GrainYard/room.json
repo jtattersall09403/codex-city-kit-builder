@@ -1,0 +1,210 @@
+{
+ "shell": "GrainYard",
+ "title": "GrainYard",
+ "outdoors": true,
+ "world": [
+  211661.5,
+  165486.3,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the grain porters",
+ "arrival": [
+  -4.123,
+  -12.667,
+  0.005,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "WeighYard",
+   "kind": "way in",
+   "position": [
+    -4.432,
+    -13.618,
+    0.005,
+    0.0
+   ],
+   "arrival": [
+    -4.123,
+    -12.667,
+    0.005,
+    0.0
+   ]
+  },
+  {
+   "slot": "TempleWalk",
+   "kind": "way in",
+   "position": [
+    -6.762,
+    -4.522,
+    0.663,
+    0.0
+   ],
+   "arrival": [
+    -5.931,
+    -3.966,
+    0.663,
+    0.0
+   ]
+  },
+  {
+   "slot": "BlueArcade",
+   "kind": "way in",
+   "position": [
+    -2.404,
+    8.488,
+    0.771,
+    0.0
+   ],
+   "arrival": [
+    -2.131,
+    7.526,
+    0.771,
+    0.0
+   ]
+  },
+  {
+   "slot": "EastWalk",
+   "kind": "way in",
+   "position": [
+    4.001,
+    13.81,
+    0.345,
+    0.0
+   ],
+   "arrival": [
+    3.723,
+    12.849,
+    0.345,
+    0.0
+   ]
+  },
+  {
+   "slot": "LowerRim",
+   "kind": "way in",
+   "position": [
+    1.565,
+    -9.936,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    1.409,
+    -8.948,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    4.024,
+    -6.22,
+    0.812,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    3.977,
+    4.851,
+    0.812,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "small-table-1-spot",
+   "position": [
+    6.063,
+    8.117,
+    0.0,
+    1.5716
+   ],
+   "extent": [
+    0.97,
+    0.9099999999999999,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    5.875,
+    12.589,
+    0.005,
+    1.5716
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.77,
+    -13.63,
+    0.0
+   ],
+   "hi": [
+    6.49,
+    14.02,
+    4.0
+   ],
+   "floor": 279.7,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the grain porters",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the grain porters",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the grain porters",
+   "at": "small-table-1-stool",
+   "side": "front",
+   "does": "writes"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "shell": "FortYard",
+ "title": "FortYard",
+ "outdoors": true,
+ "world": [
+  196026.3,
+  168312.2,
+  720.3
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "Fort Thornmoth",
+ "arrival": [
+  18.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "FortToll",
+   "kind": "way in",
+   "position": [
+    19.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    18.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "the world road",
+   "kind": "way in",
+   "position": [
+    -19.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -18.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "FortJetty",
+   "kind": "way in",
+   "position": [
+    19.0,
+    13.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    18.175,
+    12.435,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    6.453,
+    17.809,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "crates-1",
+   "position": [
+    13.039,
+    -17.84,
+    0.485,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-2",
+   "position": [
+    17.84,
+    -10.015,
+    0.485,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-3",
+   "position": [
+    -17.84,
+    3.21,
+    0.485,
+    4.7124
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-4",
+   "position": [
+    -15.43,
+    14.857,
+    0.485,
+    3.1416
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "firewood-1-spot",
+   "position": [
+    3.418,
+    -10.988,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.04,
+    0.48,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.0,
+    -18.0,
+    0.0
+   ],
+   "hi": [
+    18.0,
+    18.0,
+    4.0
+   ],
+   "floor": 1296.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

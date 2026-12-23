@@ -1,0 +1,31 @@
+{
+ "room": "GableRow",
+ "about": "a covered bend of small rich shops, their best outside",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the shops of the row",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -4.151,
+    4.875,
+    0.068,
+    5.9971
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

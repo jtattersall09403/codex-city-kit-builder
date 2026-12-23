@@ -13,7 +13,7 @@ from skins import LEAF, cell
 from lite.mesh import Mesh
 from ground import district, SITE
 
-BLOCK = 58.514286/2
+BLOCK = 58.514          # one game cell: a bed of rice is seen across a field, never by itself
 
 
 def curtain():

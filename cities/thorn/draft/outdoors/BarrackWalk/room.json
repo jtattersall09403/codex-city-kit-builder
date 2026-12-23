@@ -1,0 +1,159 @@
+{
+ "shell": "BarrackWalk",
+ "title": "BarrackWalk",
+ "outdoors": true,
+ "world": [
+  202626.6,
+  165020.1,
+  229.6
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the watch",
+ "arrival": [
+  7.38,
+  -11.604,
+  -0.555,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "SmithYard",
+   "kind": "way in",
+   "position": [
+    7.917,
+    -12.448,
+    -0.555,
+    0.0
+   ],
+   "arrival": [
+    7.38,
+    -11.604,
+    -0.555,
+    0.0
+   ]
+  },
+  {
+   "slot": "FortRoad",
+   "kind": "way in",
+   "position": [
+    -3.345,
+    15.212,
+    0.634,
+    0.0
+   ],
+   "arrival": [
+    -3.13,
+    14.235,
+    0.634,
+    0.0
+   ]
+  },
+  {
+   "slot": "ForgePass",
+   "kind": "way in",
+   "position": [
+    1.24,
+    -1.688,
+    -0.048,
+    0.0
+   ],
+   "arrival": [
+    0.648,
+    -0.882,
+    -0.048,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltSteps",
+   "kind": "way in",
+   "position": [
+    -3.169,
+    2.503,
+    0.202,
+    0.0
+   ],
+   "arrival": [
+    -2.384,
+    1.883,
+    0.202,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -1.601,
+    13.589,
+    0.596,
+    1.7291
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "crates-1",
+   "position": [
+    0.001,
+    3.746,
+    0.72,
+    1.7291
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-2",
+   "position": [
+    3.85,
+    -11.3,
+    0.055,
+    5.6636
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.63,
+    -14.25,
+    0.0
+   ],
+   "hi": [
+    10.45,
+    16.32,
+    4.0
+   ],
+   "floor": 127.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

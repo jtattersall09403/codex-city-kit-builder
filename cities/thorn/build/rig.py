@@ -9,9 +9,10 @@ import skins
 from lite import craft, hoist
 from lite.craft import Stock
 from lite.mesh import Mesh
-from sheets import fibre, metal, wood
+import skins
+from sheets import metal, wood
 
-W = Stock('timber', wood.rows()); I = Stock('metal', {k+str(i): v for i in (0, 1) for k, v in metal.rows(i).items()}, metal.METRES, 'iron', whole=[k+str(i) for i in (0, 1) for k in metal.EDGED]); F = Stock('fibre', fibre.rows(), 2., 'fibre'); BRASS, IRON, HOOP, BAND = (I, 'plate0'), (I, 'plate1'), (I, 'strap0'), (I, 'strap1')          # brass and iron: open face, and the row with worn edges for bands
+W = Stock('timber', wood.rows()); I = Stock('metal', {k+str(i): v for i in (0, 1) for k, v in metal.rows(i).items()}, metal.METRES, 'iron', whole=[k+str(i) for i in (0, 1) for k in metal.EDGED]); F = Stock('wares', dict(rope=tuple(1-v for v in skins.WARES['rope'][::-1])), 4., 'fibre'); BRASS, IRON, HOOP, BAND = (I, 'plate0'), (I, 'plate1'), (I, 'strap0'), (I, 'strap1')          # brass and iron: open face, and the row with worn edges for bands
 Z = np.array([0, 0, 1.])
 
 

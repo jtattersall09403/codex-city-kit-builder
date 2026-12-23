@@ -1,0 +1,79 @@
+{
+ "shell": "ReedEnd",
+ "title": "ReedEnd",
+ "outdoors": true,
+ "world": [
+  207416.0,
+  160405.7,
+  175.7
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the field people",
+ "arrival": [
+  0.696,
+  3.709,
+  -0.039,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "RushWalk",
+   "kind": "way in",
+   "position": [
+    0.881,
+    4.692,
+    -0.039,
+    0.0
+   ],
+   "arrival": [
+    0.696,
+    3.709,
+    -0.039,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -1.91,
+    -3.818,
+    0.008,
+    4.5325
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.76,
+    -4.7,
+    0.0
+   ],
+   "hi": [
+    2.74,
+    5.07,
+    4.0
+   ],
+   "floor": 36.3,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

@@ -1,0 +1,73 @@
+{
+ "room": "Coldbrine",
+ "about": "field baskets come in here every evening",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "kitchen",
+   "owner": "the gate watch",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the gate watch",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the gate watch",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    3.787,
+    -1.467,
+    0.01,
+    3.9338
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the gate watch",
+   "why": "what they use through the day, kept by them",
+   "owner": "the gate watch",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    1.481,
+    -3.731,
+    0.027,
+    3.9338
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

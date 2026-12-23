@@ -1,0 +1,25 @@
+{
+ "room": "FortToll",
+ "about": "goods held at the toll",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "Fort Thornmoth",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "where a cart stops"
+  }
+ ]
+}

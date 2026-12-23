@@ -1,0 +1,182 @@
+{
+ "shell": "SaltCourt",
+ "title": "SaltCourt",
+ "outdoors": true,
+ "world": [
+  206861.6,
+  162139.6,
+  170.1
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the salt traders",
+ "arrival": [
+  -12.623,
+  3.571,
+  -0.03,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Cistern",
+   "kind": "way in",
+   "position": [
+    -13.585,
+    3.843,
+    -0.03,
+    0.0
+   ],
+   "arrival": [
+    -12.623,
+    3.571,
+    -0.03,
+    0.0
+   ]
+  },
+  {
+   "slot": "Coldbrine",
+   "kind": "way in",
+   "position": [
+    35.223,
+    -8.873,
+    -0.015,
+    0.0
+   ],
+   "arrival": [
+    34.253,
+    -8.629,
+    -0.015,
+    0.0
+   ]
+  },
+  {
+   "slot": "GableRow",
+   "kind": "way in",
+   "position": [
+    -32.004,
+    18.428,
+    0.344,
+    0.0
+   ],
+   "arrival": [
+    -31.137,
+    17.929,
+    0.344,
+    0.0
+   ]
+  },
+  {
+   "slot": "RushWalk",
+   "kind": "way in",
+   "position": [
+    -6.453,
+    -0.424,
+    -0.022,
+    0.0
+   ],
+   "arrival": [
+    -5.455,
+    -0.358,
+    -0.022,
+    0.0
+   ]
+  },
+  {
+   "slot": "MillAlley",
+   "kind": "way in",
+   "position": [
+    14.217,
+    -6.297,
+    -0.012,
+    0.0
+   ],
+   "arrival": [
+    13.303,
+    -5.892,
+    -0.012,
+    0.0
+   ]
+  },
+  {
+   "slot": "OldMill",
+   "kind": "way in",
+   "position": [
+    -29.612,
+    8.434,
+    0.243,
+    0.0
+   ],
+   "arrival": [
+    -28.65,
+    8.16,
+    0.243,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "small-table-1-spot",
+   "position": [
+    22.959,
+    -10.388,
+    -0.003,
+    6.2824
+   ],
+   "extent": [
+    0.97,
+    0.9099999999999999,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    33.119,
+    -10.497,
+    -0.008,
+    6.2824
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -34.49,
+    -11.02,
+    0.0
+   ],
+   "hi": [
+    36.88,
+    19.23,
+    4.0
+   ],
+   "floor": 302.2,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the salt traders",
+   "at": "small-table-1-stool",
+   "side": "front",
+   "does": "writes"
+  }
+ ]
+}

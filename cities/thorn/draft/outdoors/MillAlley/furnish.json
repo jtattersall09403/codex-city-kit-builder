@@ -1,0 +1,45 @@
+{
+ "room": "MillAlley",
+ "about": "the broken stone still leans where it was dropped",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the millers",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the millers",
+   "why": "what they use through the day, kept by them",
+   "owner": "the millers",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -1.455,
+    -0.788,
+    0.027,
+    1.3406
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

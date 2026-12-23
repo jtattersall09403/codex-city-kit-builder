@@ -1,0 +1,383 @@
+{
+ "shell": "Market",
+ "title": "Market",
+ "outdoors": true,
+ "world": [
+  208716.6,
+  163044.7,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the stall's own seller",
+ "arrival": [
+  2.266,
+  9.361,
+  0.001,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ClaimsStair",
+   "kind": "way in",
+   "position": [
+    2.501,
+    10.333,
+    0.001,
+    0.0
+   ],
+   "arrival": [
+    2.266,
+    9.361,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "slot": "Coldbrine",
+   "kind": "way in",
+   "position": [
+    11.824,
+    -8.973,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    11.027,
+    -8.368,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "GrainBend",
+   "kind": "way in",
+   "position": [
+    16.712,
+    -0.158,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    15.712,
+    -0.149,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "GableRow",
+   "kind": "way in",
+   "position": [
+    -16.926,
+    0.906,
+    0.047,
+    0.0
+   ],
+   "arrival": [
+    -15.927,
+    0.853,
+    0.047,
+    0.0
+   ]
+  },
+  {
+   "slot": "Votive",
+   "kind": "way in",
+   "position": [
+    16.017,
+    4.998,
+    0.01,
+    0.0
+   ],
+   "arrival": [
+    15.062,
+    4.7,
+    0.01,
+    0.0
+   ]
+  },
+  {
+   "slot": "MillAlley",
+   "kind": "way in",
+   "position": [
+    -9.595,
+    -9.681,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -8.891,
+    -8.971,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "keeper": [
+   7.33,
+   6.47,
+   0.0
+  ],
+  "show": [
+   9.56,
+   2.61,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    -11.31,
+    3.15,
+    0.812,
+    3.1416
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    -6.26,
+    -8.85,
+    0.812,
+    3.1416
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-3",
+   "position": [
+    0.24,
+    -10.35,
+    0.812,
+    3.1416
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-4",
+   "position": [
+    15.309,
+    -0.231,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-5",
+   "position": [
+    14.31,
+    -2.221,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-6",
+   "position": [
+    7.551,
+    5.032,
+    0.812,
+    3.6652
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "bench-1-spot",
+   "position": [
+    -13.698,
+    -5.578,
+    0.0,
+    5.4978
+   ],
+   "extent": [
+    2.32,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "bench-2-spot",
+   "position": [
+    3.31,
+    -9.033,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.32,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    9.56,
+    8.921,
+    0.0,
+    2.6012
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "rugs-1",
+   "position": [
+    -6.505,
+    -1.806,
+    0.02,
+    4.986
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "rugs-2",
+   "position": [
+    -8.585,
+    4.484,
+    0.02,
+    4.2313
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "rugs-3",
+   "position": [
+    0.239,
+    -4.276,
+    0.02,
+    0.0522
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -17.29,
+    -11.75,
+    0.0
+   ],
+   "hi": [
+    16.71,
+    11.25,
+    4.0
+   ],
+   "floor": 635.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the stall's own seller",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the stall's own seller",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the stall's own seller",
+   "at": "stall-3-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the stall's own seller",
+   "at": "stall-4-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the stall's own seller",
+   "at": "stall-5-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "Ervyn Cardruhn",
+   "at": "stall-6-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

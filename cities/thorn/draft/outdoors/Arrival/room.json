@@ -1,0 +1,204 @@
+{
+ "shell": "Arrival",
+ "title": "Arrival",
+ "outdoors": true,
+ "world": [
+  216571.3,
+  164182.2,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the boatman",
+ "arrival": [
+  7.191,
+  3.558,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ShipQuay",
+   "kind": "way in",
+   "position": [
+    8.087,
+    4.001,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    7.191,
+    3.558,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "HideYard",
+   "kind": "way in",
+   "position": [
+    -5.5,
+    4.002,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -4.691,
+    3.414,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "Bridge",
+   "kind": "way in",
+   "position": [
+    -11.502,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -10.502,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "stand": [
+   9.2,
+   3.6,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    -0.4,
+    -0.531,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    -1.271,
+    -3.093,
+    0.0,
+    0.0221
+   ],
+   "extent": [
+    1.55,
+    0.62,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    6.759,
+    -3.469,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "cargo-1",
+   "position": [
+    2.852,
+    -3.54,
+    0.445,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-2",
+   "position": [
+    10.312,
+    -3.331,
+    0.445,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-3",
+   "position": [
+    -4.07,
+    -3.54,
+    0.445,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.5,
+    -4.0,
+    0.0
+   ],
+   "hi": [
+    11.5,
+    4.0,
+    4.0
+   ],
+   "floor": 184.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the boatman",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "cooks and sells"
+  }
+ ]
+}

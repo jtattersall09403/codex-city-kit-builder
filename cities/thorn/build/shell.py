@@ -107,6 +107,12 @@ def fallen(m, l, f, holes, tint, r, h0):
             taken = taken | g; flake(m, f, f'blob{j}', s, y, w, t, holes, tint, bool(r.random() < .5)); break
 
 
+def scab(m, q, x0, x1, y0, y1, k, flip=False, tint=1., out=.012):
+    """One piece of the `worn` sheet on a leaning face q (foot left, foot right, top right, top left), at shares of its width and height."""
+    q = np.array(q, float); n = np.cross(q[1]-q[0], q[3]-q[0]); n = n/np.linalg.norm(n)*out; at = lambda x, y: (q[0]*(1-x)+q[1]*x)*(1-y)+(q[3]*(1-x)+q[2]*x)*y+n; a, b, c, d = WORN[k]; a, c = (c, a) if flip else (a, c)
+    m.quad('worn', at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1), [(a, b), (c, b), (c, d), (a, d)], np.array([[.80, .77, .70], [.80, .77, .70], [1.05, 1.03, .98], [1.05, 1.03, .98]])*tint)
+
+
 def corners(m, a, b, l, r, ha=(), hb=()):
     """The stone of a corner where its lime has gone, seen on both walls. a ends at the corner, b starts there."""
     if rnd(l['id'], 'way').random() < .12: return
@@ -261,7 +267,8 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if all(o[:, 1].max() < y-.05 or o[:, 1].min() > y+.4 for o in holes): m.quad('trim', *q, [(0, a_), (L/4, a_), (L/4, b_), (0, b_)], .92)
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
-            fins.append(s); fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour)
+            fins.append(s); fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour); g = rnd(l['id'], 'fin', f'{s:.1f}'); h_ = [f.at(s-.31, l['base']-l['floor']-.5, .42), f.at(s+.31, l['base']-l['floor']-.5, .42), f.at(s+.22, f.H-1.35, .12), f.at(s-.22, f.H-1.35, .12)]; y = g.uniform(.22, .55)
+            if g.random() < .6: scab(m, h_, 0, 1, y, min(.95, y+g.uniform(.9, 1.3)/(f.H-l['base']+l['floor'])), ('blob2', 'blob3')[int(g.integers(2))], bool(g.random() < .5))
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
             for s in np.arange(L/2 % .7+.12, L-.3, .7):
@@ -311,6 +318,9 @@ def pier(m, P, i, z0, H, lean, col, deep=.5):
     q = lambda h, k, out: [np.append(P[i]+(-a*x+b*y)+np.array([a[1], -a[0]])*u*0+(a*out if x == 0 else 0)*1.-(b*out if y == 0 else 0)+(b-a)*lean*h, z0+h) for x, y, u in ((k, 0, 0), (0, 0, 0), (0, k, 0))]
     L, T = q(-deep, 1.15, .34), q(H, .7, .05)
     for u, v in ((0, 1), (1, 2)): m.quad('plaster', L[u], L[v], T[v], T[u], None, np.array([.62, .62, 1, 1])[:, None]*col)
+    g = rnd('pier', f'{P[i][0]:.1f}', f'{P[i][1]:.1f}'); y0 = (deep+g.uniform(.05, .7))/(H+deep); y1 = min(.96, y0+g.uniform(1.3, 2.4)/(H+deep))          # its lime goes first at the corner itself, on both faces
+    if g.random() < .8:
+        for u, v in ((0, 1), (1, 2)): scab(m, (L[u], L[v], T[v], T[u]), .22 if u == 0 else 0, 1 if u == 0 else .78, y0, y1, ('corner1', 'corner2')[int(g.integers(2))], u == 0)
     m.quad('plaster', np.append((P[i]-a*1.15), z0-deep), L[0], T[0], np.append(P[i]-a*.7+(b-a)*lean*H, z0+H), None, .8*col); m.quad('plaster', L[2], np.append(P[i]+b*1.15, z0-deep), np.append(P[i]+b*.7+(b-a)*lean*H, z0+H), T[2], None, .8*col); m.poly('plaster', [T[0], T[1], T[2], np.append(P[i]+(b-a)*(lean*H+.1), z0+H)], None, col)
 
 

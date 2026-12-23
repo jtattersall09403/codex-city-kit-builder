@@ -1,7 +1,7 @@
 """Dress every open space of Thorn from ../dress.json. Each set is offered to the free ground found on the drawn triangles: a wall at its back,
 level paving under it, nothing in its volume, and a way left past it. Doors, stairs, channels, stall fronts and every named spot stay clear.
 
-Our own wares (wares.py) become one mesh a space and half cell, all on one sheet. The game's own things are written as rows for its outdoor code.
+Our own wares (wares.py) become one mesh a half cell, all on one sheet. The game's own things are written as rows for its outdoor code.
 """
 import json, math, time
 from collections import Counter
@@ -19,6 +19,11 @@ CARTS = {'FortRoad', 'Coldbrine', 'WaterGate', 'GrainBend', 'Market', 'WeighYard
 FRUIT = ['peach', 'plum', 'gourd', 'greens', 'roots', 'shell']
 
 
+# The game's own pieces that stand on the ground: only their size is known here (kits/core/furnish/table.json), so the ground is kept for them.
+HELD = {k: v['size'] for k, v in json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces'].items() if k in ('bench', 'back bench', 'small table', 'store barrel', 'tall jar', 'wide basket', 'firewood')}
+HELD['small table'] = [HELD['small table'][0], HELD['small table'][1]+.55, HELD['small table'][2]]          # with its stool before it
+
+
 def pick(r, a): return a[int(r.integers(len(a)))]
 
 
@@ -28,6 +33,7 @@ def group(name, r):
     def row(ms, gap=.06, y=None):
         nonlocal w
         for m in ms: lo, hi = m.bounds(); T.append((m, w-lo[0], (y if y is not None else hi[1]+f(.02, .07)), f(-.12, .12))); w += hi[0]-lo[0]+gap
+    if name in HELD: w, d, h = HELD[name]; return [], w+.04, d+.04, h
     if name == 'jars':
         n = int(r.integers(2, 5)); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*f(.30, .36), s(), r.random() < .3) for h in [f(.45, 1.02) for _ in range(n)]]); r.random() < .5 and T.append((W.jar('earth', .38, .15, s()), w*.5, .72, 0))
     elif name == 'pots': row([W.jar('sea', .9, .29, s()), W.bowlset('earth', s()), W.jar('earth', .7, .24, s()), W.jar('sea', .5, .19, s())]); T += [(W.jar(k, h, h*.36, s()), x, .72, 0) for k, h, x in (('earth', .36, .35), ('sea', .32, .8), ('earth', .42, 1.25))]
@@ -42,10 +48,10 @@ def group(name, r):
     elif name == 'hiderack': row([W.rack('cloth', 6, 2.0, 1.8)], y=.42)
     elif name == 'rugs': row([W.rug(1.9, 1.0)], y=.55); T += [(W.bolts(6, s()), .42, .42, f(-.1, .1)), (W.bowlset('sea', s()), 1.25, .5, f(0, 3)), (W.jar('sea', .42, .16, s()), 1.6, .3, 0), (W.tray('petals', .2, s()), 1.5, .74, 0)]
     elif name == 'bales': row([W.bale(s()), W.bale(s())]); T.append((_up(W.bale(s()), .44), .7, .36, f(-.2, .2)))
-    elif name == 'crates': row([W.crate(fill=pick(r, [None, 'gourd', 'roots', None]), seed=s()), W.crate(.62, .5, .42, None, s())]); r.random() < .7 and T.append((_up(W.crate(.58, .46, .38, None, s()), .42 if T[1][0].bounds()[1][2] < .5 else .48), 1.08, .32, f(-.2, .2)))
-    elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, 'fish', 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22, 3), w*.5, .8, 0))
-    elif name == 'cargo': row([W.crate(.8, .56, .5, None, s()), W.bale(s()), W.barrel(.86, .29, s())]); T += [(_up(W.crate(.6, .46, .4, None, s()), .52), .42, .33, f(-.2, .2)), (W.coil(.24, 3), .5, .90, 0), (W.sack(None, .6, .24, s()), 1.2, .88, 0)]
-    elif name == 'coil': row([W.coil(f(.24, .32), 4)]); r.random() < .6 and row([W.coil(.2, 3)])
+    elif name == 'crates': row([W.crate(fill=None, seed=s()), W.crate(.8, .56, .44, None, s())]); T.append((_up(W.crate(.58, .46, .38, None, s()), .48), .36, .31, f(-.2, .2)))
+    elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, 'fish', 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22), w*.5, .8, 0))
+    elif name == 'cargo': row([W.crate(.8, .56, .5, None, s()), W.bale(s()), W.barrel(.86, .29, s())]); T += [(_up(W.crate(.6, .46, .4, None, s()), .52), .42, .33, f(-.2, .2)), (W.coil(.24), .5, .90, 0), (W.sack(None, .6, .24, s()), 1.2, .88, 0)]
+    elif name == 'coil': row([W.coil(f(.24, .32))]); r.random() < .6 and row([W.coil(.2)])
     elif name == 'nets': row([W.netting(s())]); r.random() < .7 and row([W.basket('shell', .25, .3, True, s())])
     elif name == 'salt': row([W.crate(fill='salt', seed=s()), W.barrel(.8, .28, s(), 'salt'), W.sack('salt', .5, .25, s())])
     elif name == 'coal': row([W.basket('coal', .32, .4, True, s()), W.basket('coal', .30, .36, True, s()), W.barrel(.8, .29, s())])
@@ -84,15 +90,15 @@ def stock(trade, r):
     m = Mesh(); s = lambda: int(r.integers(999)); C = .812; g = 1 if r.random() < .5 else -1; on = lambda q, x, y=-1.1, a=0., k=1.: m.add(q, (g*x, y, C), a, k); at = lambda q, x, y, a=0.: m.add(q, (g*x, y, 0), a)
     A = dict(cloth=(['bowls', 'sea'], None), spice=(['saffron', 'madder', 'indigo', 'sea', 'salt'], ['madder', 'greens']), produce=(['peach', 'plum', 'gourd', 'greens', 'roots'], ['greens', 'madder']), fish=(['shell', 'fish', 'salt'], 'fish'), pots=(['sea', 'earth', 'bowls'], None), grain=(['rice', 'roots', 'rice'], ['greens']), salt=(['salt', 'salt', 'sea'], None), rope=(['shell', 'earth'], None),
              cook=(['bowls', 'roots', 'greens', 'plum'], ['madder', 'fish', 'greens']), flowers=(['petals', 'sea', 'petals', 'saffron'], ['petals', 'greens']), stone=(['earth', 'bowls'], None), relics=(['sea', 'earth', 'bowls'], None), general=(['sea', 'peach', 'saffron', 'bowls', 'earth'], ['greens', 'petals']))[trade]
-    if trade == 'cloth': m.add(W.rack('cloth', s(), 2.5, 1.9), (0, .95, 0)); [on(W.bolts(6, s()), x, -1.1, math.pi/2*0) for x in (-.95, -.15)]
-    elif trade == 'rope': [m.add(W.coil(.28, k), (x, .9, 0)) for x, k in ((-1., 5), (-.3, 4), (.45, 5))]; on(W.coil(.2, 4), -.9); on(W.coil(.17, 3), -.35); at(W.netting(s()), 1.1, .7)
+    if trade == 'cloth': m.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0)); [on(W.bolts(6, s()), x, -1.1, math.pi/2*0) for x in (-.95, -.15)]
+    elif trade == 'rope': [m.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; on(W.coil(.2), -.9); on(W.coil(.17), -.35); m.add(W.netting(s()), (1.35, -.3, 0))
     elif trade == 'stone': m.add(_stones(s()), (-.5, .8, 0)); on(W.bowlset('earth', s()), -.8)
-    else: m.add(W.steps(A[0], 2.3, 3, s()), (0, .86, 0))
-    if trade in ('spice', 'produce', 'grain', 'flowers', 'general', 'fish', 'cook', 'salt'): [on(W.tray(k, .22, s()), x, y) for k, x, y in zip([pick(r, [q for q in A[0] if q in W.HEAPS]) for _ in range(6)], (-1.35, -.88, -.41, -1.35, -.88, -.41), (-1.29, -1.28, -1.29, -.93, -.92, -.93))]
+    else: m.add(W.steps(A[0], 1.9, 3, s()), (-.62, .86, 0))
+    if trade in ('spice', 'produce', 'grain', 'flowers', 'general', 'fish', 'cook', 'salt'): [on(W.tray(k, .22, s()), x, y) for k, x, y in zip([pick(r, [q for q in A[0] if q in W.HEAPS]) for _ in range(4)], (-1.32, -.82, -1.33, -.83), (-1.29, -1.28, -.92, -.93))]
     if trade in ('pots', 'relics', 'salt'): [on(W.jar(pick(r, ['sea', 'earth']), h, h*.36, s()), x, -1.02) for x, h in ((-1.4, .44), (-1.1, .34), (.1, .38))]; on(W.bowlset('sea', s()), -.6, -1.08, 0, .9)
     if A[1]: m.add(W.string(A[1], 3.0, .26, s(), .10), (0, -1.36, 2.44))
     [at(q, x, y, a) for q, x, y, a in ((W.sack(pick(r, ['rice', 'roots']), .5, .23, s()) if trade not in ('cloth', 'pots', 'relics', 'stone') else W.jar('sea', .8, .27, s()), 1.45, -.45, 0), (W.basket(pick(r, FRUIT), .24, .3, True, s()) if trade in ('produce', 'general', 'cook') else W.crate(.6, .46, .4, None, s()), -1.42, -.42, 1.5))]
-    m.hulls, m.boxes = [], []; m.solid((0, .86, .42), (2.4, .85, .84)); [m.solid((g*x, -.45, .3), (.5, .5, .6)) for x in (-1.42, 1.45)]; return m
+    m.hulls, m.boxes = [], []; m.solid((-.62, .86, .42), (1.95, .85, .84)); [m.solid((g*x, -.45, .3), (.5, .5, .6)) for x in (-1.42, 1.45)]; return m, g
 
 
 class Ground:
@@ -105,6 +111,7 @@ class Ground:
 
 
 OPEN = {'field-hist': 1.2, 'FieldShelter': .3, 'QuestBerth': .3, 'SaltriceQueenDeck': .5, 'ShipQuay': .6, 'StoneQuay': .6, 'Arrival': .6, 'FortJetty': .3, 'PublicBerth': .3, 'Bridge': .3, 'GrainYard': .5, 'EastWalk': .4}          # how far in from its edge
+SQUARE = {'Market', 'SaltCourt', 'WeighYard', 'GrainYard', 'ShipQuay', 'StoneQuay', 'Hearing', 'Cistern', 'FortYard'}; MATS = {'rugs', 'produce', 'sacks', 'bales', 'pots', 'spices', 'clothrack', 'crates', 'cargo', 'casks', 'sackpile', 'salt', 'handcart', 'stoneblocks', 'quaytimber', 'bench'}          # what sellers and porters set down away from a wall
 LOOSE = {'jars', 'pots', 'produce', 'sacks', 'petalstray', 'bowls', 'traywork', 'coal', 'casks', 'coil', 'nets', 'salt'}          # sets of single things, each standing on its own bit of a sloping street
 
 
@@ -117,18 +124,19 @@ def slim(T):
 
 def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
     """The best free place for a set among these feet of walls: (how far from its like, centre, along, out, sampled feet, their heights, outline)."""
-    best = None; tries = 0; room = poly.buffer(.35); sh.prepare(room); tol = .34 if name in LOOSE else .09 if w < 2 else .14
+    best = None; tries = 0; room = poly.buffer(.35); sh.prepare(room); tol = .018 if name in HELD else .34 if name in LOOSE else .09 if w < 2 else .14
     for P, N in spots:
         if tries > 60 or (best and best[0] > 5): break
         u = np.array([-N[1], N[0]]); c = np.array([P[0], P[1]]); box = Polygon([c+u*a+N*b for a, b in ((-w/2-.05, 0), (w/2+.05, 0), (w/2+.05, dp+.1), (-w/2-.05, dp+.1))])
         if not room.contains(box) or clear.intersects(box) or (near.size and sh.distance(near, box).min() < .22): continue
         tries += 1; S = np.linspace(-w/2, w/2, max(3, int(w/.35)+1)); zz = P[2]
         if not free:
-            O = np.array([[*(c+u*a+N*1.6), zz+h] for h in (.14, .42) for a in S]); back = 1.6-g.far(O, (-N[0], -N[1], 0), 3.).min()
+            O = np.array([[*(c+u*a+N*1.6), zz+h] for h in ((.14, .42, .7, .95) if name in HELD else (.14, .42)) for a in S]); back = 1.6-g.far(O, (-N[0], -N[1], 0), 3.).min()
             if back > .24 or back < -.1: continue
             c = c+N*(max(back, 0)+.03)
         X, Y = np.meshgrid(S, np.linspace(.05, dp, max(3, int(dp/.2)+1))); B = np.column_stack((c+X.ravel()[:, None]*u+Y.ravel()[:, None]*N, np.full(X.size, zz))); fl = zz+.5-g.far(B+[0, 0, .5], (0, 0, -1), 3.)
         if np.ptp(fl) > tol or abs(np.median(fl)-zz) > .25: continue
+        if name in HELD and abs(np.median(fl)-fl.max()) > .02: continue
         if (g.far(np.column_stack((B[:, :2], fl+.06)), (0, 0, 1), hi+.1) < hi+.04).any(): continue
         E = np.array([[*(c+u*a+N*(dp+.02)), zz+h] for h in (.35, 1.2) for a in S]); f = LineString([c+N*dp, c+N*(dp+way)]).buffer(w/2, cap_style='flat')
         if g.far(E, (N[0], N[1], 0), way+.2).min() < way or (near.size and sh.intersects(near, f).any()): continue
@@ -150,37 +158,41 @@ def place(p, height, only=None):
     kept += [Point(v['metres'][:2]).buffer(.75 if v['kind'] != 'thing' else 1.1) for v in uses.spots(p, height, world, lambda a: a)]
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
+    import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
     meshes = {}
-    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault((k, c), Mesh()).add(m, at, yaw)
+    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
     for k, row in BOOK['spaces'].items():
         if k not in area or (only and k not in only): continue
         r = rnd('dress', k); poly, flat = area[k]; poly = poly if poly.geom_type == 'Polygon' else max(sh.get_parts(poly), key=lambda q: q.area); stalls = [x for x in p.refs if x[0].startswith('Stall') and poly.buffer(1.).contains(Point(x[1][:2]))]; trades = row.get('stalls') or ['general']
         for i, x in enumerate(stalls):
             card = np.hypot(*(np.array(x[1][:2])-uses.CARD[0][:2])) < .5; food = np.hypot(*(np.array(x[1][:2])-uses.FOOD[0][:2])) < .5; tr = 'general' if card else 'cook' if food else trades[i % len(trades)]
-            lay(k, stock(tr, r), x[1], x[2]); out.append(dict(space=k, id=f'{k}.stall{i+1}', set='stall:'+tr, holder='Ervyn Cardruhn' if card else 'the cook' if food else row['holder'], at=x[1], yaw=x[2], size=[3.6, 3.0], goods=dict(BOOK['loose'][tr], on='counter', owner='Ervyn Cardruhn' if card else row['holder']))); count['stall'] += 1
+            m, g_ = stock(tr, r); lay(k, m, x[1], x[2]); lo, hi = (.38, 1.58) if tr in ('cloth', 'pots', 'relics', 'salt', 'rope', 'stone') else (-.52, 1.58); c_, s_ = math.cos(x[2]), math.sin(x[2]); q_ = np.array([g_*(lo+hi)/2, -1.1]); free = [float(x[1][0]+c_*q_[0]-s_*q_[1]), float(x[1][1]+s_*q_[0]+c_*q_[1]), float(x[1][2]+.812), float(x[2]), hi-lo, .7]; out.append(dict(space=k, id=f'{k}.stall{i+1}', set='stall:'+tr, holder='Ervyn Cardruhn' if card else 'the cook' if food else row['holder'], at=x[1], yaw=x[2], size=[3.6, 3.0], free=free, goods=dict(BOOK['loose'][tr], on='counter', owner='Ervyn Cardruhn' if card else row['holder']))); count['stall'] += 1
         # every spot of wall in the space: from open ground, look round for something that stands upright
-        x0, y0, x1, y1 = poly.bounds; n = int(np.clip(poly.area*3, 80, 1800)); Q = r.uniform((x0, y0), (x1, y1), (n*3, 2)); Q = Q[sh.contains_xy(poly, *Q.T)][:n]; z = np.array([lvl(*q) if flat is None else flat for q in Q]); z = z+1.5-g.far(np.column_stack((Q, z+1.5)), (0, 0, -1), 4.); A = r.uniform(0, math.tau, len(Q)); C = []
+        x0, y0, x1, y1 = poly.bounds; n = int(np.clip(poly.area*3, 80, 1800)); Q = r.uniform((x0, y0), (x1, y1), (n*3, 2)); Q = Q[sh.contains_xy(poly, *Q.T)][:n]; z = np.array([lvl(*q) if flat is None else flat for q in Q]); z0 = z; z = z+1.5-g.far(np.column_stack((Q, z+1.5)), (0, 0, -1), 4.); real = np.abs(z-z0) < .45; Q, z = Q[real], z[real]; A = r.uniform(0, math.tau, len(Q)); C = []
         for turn_ in range(6):
             a = A+turn_*math.pi/3; D = np.stack([np.cos(a), np.sin(a), 0*a], 1); h, dist = g.hit(np.column_stack((Q, z+.3)), D); ok = (h >= 0) & (dist < 9); N = g.N[np.maximum(h, 0)]; N = np.where(((N*D).sum(1) > 0)[:, None], -N, N); ok &= np.abs(N[:, 2]) < .35; P = np.column_stack((Q, z))+D*dist[:, None]; C += [(P[i], N[i, :2]/np.hypot(*N[i, :2])) for i in np.nonzero(ok)[0]]
-        C = [C[i] for i in r.permutation(len(C))]; way = 2.6 if k in CARTS else 1.25; edge = []; here = []; clear = sh.union_all([q for q in kept if q.distance(poly) < 3] or [Polygon()]); sh.prepare(clear)
+        C = [C[i] for i in r.permutation(len(C))]; way = 2.6 if k in CARTS else 1.25; edge = []; here = []; clear = sh.union_all([q for q in kept if q.distance(poly) < 3]+[lanes.get(k, Polygon())]); sh.prepare(clear)
         ring = poly.exterior; step = np.arange(0, ring.length, .5)                                      # where no wall serves: along the edge of the open ground, facing in
         if k in OPEN:
-            e0 = sh.get_coordinates(sh.line_interpolate_point(ring, step)); e1 = sh.get_coordinates(sh.line_interpolate_point(ring, (step+.2) % ring.length)); s_ = 1 if ring.is_ccw else -1; v = (e1-e0)/(np.hypot(*(e1-e0).T)[:, None]+1e-9); nn = np.stack([-v[:, 1], v[:, 0]], 1)*s_; ee = e0+nn*OPEN[k]; zz = np.array([lvl(*q) if flat is None else flat for q in ee]); zz = zz+1.5-g.far(np.column_stack((ee, zz+1.5)), (0, 0, -1), 4.); edge = [(np.array([*ee[i], zz[i]]), nn[i]) for i in r.permutation(len(ee))]
-        want = [w for q in row['built'] for w in [q.split('*')[0]]*int(q.split('*')[1])]; want.sort(key=lambda w: {'handcart': 0, 'quaytimber': 0, 'stoneblocks': 0, 'jarcart': 0, 'clothrack': 1, 'fishrack': 1, 'herbrack': 1, 'wash': 1, 'dye': 1, 'hiderack': 1, 'shelf': 1, 'cargo': 2}.get(w, 3))
+            e0 = sh.get_coordinates(sh.line_interpolate_point(ring, step)); e1 = sh.get_coordinates(sh.line_interpolate_point(ring, (step+.2) % ring.length)); s_ = 1 if ring.is_ccw else -1; v = (e1-e0)/(np.hypot(*(e1-e0).T)[:, None]+1e-9); nn = np.stack([-v[:, 1], v[:, 0]], 1)*s_; ee = e0+nn*OPEN[k]; zz = np.array([lvl(*q) if flat is None else flat for q in ee]); z0 = zz; zz = zz+1.5-g.far(np.column_stack((ee, zz+1.5)), (0, 0, -1), 4.); edge = [(np.array([*ee[i], zz[i]]), nn[i]) for i in r.permutation(len(ee)) if abs(zz[i]-z0[i]) < .45]
+        i = r.permutation(len(Q))[:400] if k in SQUARE else []; c0 = np.array(poly.centroid.coords[0]); mid = [(np.array([*Q[j], z[j]]), (c0-Q[j])/(np.hypot(*(c0-Q[j]))+1e-9)) for j in i]          # out on the square, facing its middle
+        want = [w for q in row['built'] for w in [q.split('*')[0]]*int(q.split('*')[1])]; want += [w for q in row.get('pieces', []) for w in [q.split('*')[0]]*int(q.split('*')[1])]; want.sort(key=lambda w: {'handcart': 0, 'quaytimber': 0, 'stoneblocks': 0, 'jarcart': 0, 'clothrack': 1, 'fishrack': 1, 'herbrack': 1, 'wash': 1, 'dye': 1, 'hiderack': 1, 'shelf': 1, 'cargo': 2, 'bench': 0, 'back bench': 0, 'small table': 1, 'store barrel': 1}.get(w, 3))
         for j, name in enumerate(want):
             T, w, dp, hi = group(name, r); best = None; near = np.array([q for q in taken if q.distance(poly) < 5], object)
-            for go, spots_ in enumerate((C, edge, C)):                                                   # whole against a wall; whole at an open edge; its front row only, against a wall
-                if go == 2:
+            for go, spots_ in enumerate((C, edge, mid if name in MATS else [], C)):                                                   # whole against a wall; whole at an open edge; out on the square; its front row only, against a wall
+                if go == 3:
                     T, w, dp, hi = slim(T)
                     if T is None: break
-                best = find(g, spots_, name, w, dp, hi, poly, clear, near, here, way, go == 1)
+                best = find(g, spots_, name, w, dp, hi, poly, clear, near, here, 1.25 if go == 2 else way, go in (1, 2))
                 if best: break
             if best is None: short[f'{k}:{name}'] += 1; continue
             _, c, u, N, B, fl, box = best; yaw = math.atan2(N[1], N[0])+math.pi/2; here.append((*c, name)); taken.append(box); count[name] += 1
             for m, x, y, a in T:
                 q = c+u*(x-w/2)*1.+N*y; i = int(np.argmin(np.hypot(*(B[:, :2]-q).T))); lay(k, m, (*q, float(fl[i])-.004), yaw+a)
-            out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
-    for (k, c), m in meshes.items(): p.world(f'Dress_{k}_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
+            t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, .42, .8), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
+            if t_ and len(T) > 1: q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
+            out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
+    for c, m in meshes.items(): p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
     p.dressing = out; print('dressed', len(out), 'sets', sum(m.count for m in meshes.values()), 'triangles in', len(meshes), 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
 
 

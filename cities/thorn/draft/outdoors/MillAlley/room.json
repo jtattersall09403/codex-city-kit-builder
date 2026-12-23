@@ -1,0 +1,134 @@
+{
+ "shell": "MillAlley",
+ "title": "MillAlley",
+ "outdoors": true,
+ "world": [
+  207744.3,
+  161257.6,
+  168.7
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the millers",
+ "arrival": [
+  4.033,
+  14.884,
+  -0.01,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Market",
+   "kind": "way in",
+   "position": [
+    4.295,
+    15.849,
+    -0.01,
+    0.0
+   ],
+   "arrival": [
+    4.033,
+    14.884,
+    -0.01,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltCourt",
+   "kind": "way in",
+   "position": [
+    1.607,
+    6.303,
+    0.008,
+    0.0
+   ],
+   "arrival": [
+    1.36,
+    5.334,
+    0.008,
+    0.0
+   ]
+  },
+  {
+   "slot": "RushWalk",
+   "kind": "way in",
+   "position": [
+    -0.943,
+    -4.171,
+    0.048,
+    0.0
+   ],
+   "arrival": [
+    -0.722,
+    -3.196,
+    0.048,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    -0.46,
+    -5.143,
+    0.851,
+    3.9765
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -1.455,
+    -0.788,
+    0.027,
+    4.4822
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.71,
+    -4.53,
+    0.0
+   ],
+   "hi": [
+    2.67,
+    4.88,
+    4.0
+   ],
+   "floor": 30.7,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the millers",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

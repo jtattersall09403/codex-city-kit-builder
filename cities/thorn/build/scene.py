@@ -32,13 +32,18 @@ def land():
     w_, h_ = 12.6, 5.2; d = np.hypot(np.maximum(np.abs(X-uses.SHIP['at'][0])-w_, 0), np.maximum(np.abs(Y-uses.SHIP['at'][1])-h_, 0)); z = np.where(d < 4, np.minimum(z, -2.6+(d/4)**1.5*3.2), z)          # the ship's berth, dredged so she floats
     f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z)
     inside = sh.contains_xy(main.buffer(-2.7), X, Y); o = np.linspace(-1.3, 1.3, 7); z = np.where(inside, np.min([G(X+i, Y+j) for i in o for j in o], 0)-.3, z)          # the lowest paving near each post of the grid, so no slope of land comes up through a stair foot
-    edge = sh.contains_xy(main.buffer(.9), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
+    edge = sh.contains_xy(main.buffer(-1.2), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
     for b in plan.buildings().values():          # and none through a house whose back stands in the hill
         if b['district'] in ('FortThornmoth', 'Island', 'StiltRow'): continue
         for l in b['lots']:
             q = sh.Polygon(l['poly']); m = sh.distance(q, sh.points(X, Y)) < 1.5; m &= sh.contains_xy(main.buffer(.4), X, Y); z = np.where(m, np.minimum(z, l['floor']-.3), z)
     isl, _ = harbour.island(); z = np.where(sh.contains_xy(isl.buffer(-1.5), X, Y), 2.1, z)
     q = sh.Polygon(harbour.QUAY); z = np.where(sh.contains_xy(q.buffer(-1.), X, Y), harbour.QUAY_Z-.35, z)
+    far = sh.distance(main, sh.points(X, Y)); out = far > 0; move = out & (far < 16); step = .55*abs(r.east[1]-r.east[0])          # outside the wall no bank steeper than 29 degrees: the high side gives way
+    for _ in range(60):
+        q = np.where(out, z, 99.); n = np.full_like(z, 99.); n[1:] = np.minimum(n[1:], q[:-1]); n[:-1] = np.minimum(n[:-1], q[1:]); n[:, 1:] = np.minimum(n[:, 1:], q[:, :-1]); n[:, :-1] = np.minimum(n[:, :-1], q[:, 1:]); q = np.where(move, np.minimum(z, n+step), z)
+        if (q == z).all(): break
+        z = q
     global _rice; _rice, z = paddies.cells(X, Y, z)
     for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
         q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)

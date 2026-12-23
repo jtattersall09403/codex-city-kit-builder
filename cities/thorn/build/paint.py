@@ -77,7 +77,7 @@ def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
 
 # ---------------------------------------------------------------- walls, ground and timber, by the shared recipes
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'kits/core'))
-from sheets import roof as roofs, cloth as cloths, field, masonry, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
+from sheets import roof as roofs, cloth as cloths, field, masonry, stone, metal as metals, wood as woods          # noqa: E402
 
 
 def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=None):
@@ -91,7 +91,7 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 def plaster(o):
     """Warm limewash trowelled in broad sweeps. Stains belong to the building, so they are vertex colour, not here."""
     m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
-    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.09*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
+    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.055*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
     h = .0012*hd+.0042*q(6, 3, 18, 1.8)+.0008*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
     keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .49, .345), kind='plaster', depth=.7)
 
@@ -440,11 +440,8 @@ def metal(o):
     c, h, s, m = metals.pair(metals.of(metals.BRONZE, base=(122, 80, 32), bright=(214, 156, 70), skin=(58, 46, 26), green=.18, rub=.6, seed=7), metals.of(metals.IRON, base=(58, 56, 56), rub=.25, rust=.12, blows=13, seed=7)); keep(o, 'metal', c, h, s, m, tuple(c.mean((0, 1))))
 
 
-def fibre(o):
-    c, h, s, m = fibres.fibre(fibres.Fibre(straw=(178, 144, 88), cane=(156, 118, 70), rope=(158, 132, 90), dye=(38, 62, 120), weave='twill', age=.2, seed=7)); keep(o, 'fibre', c, h, s, m, tuple(c.mean((0, 1))))
 
-
-ALL = dict(timber=timber, metal=metal, fibre=fibre, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
+ALL = dict(timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
 BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx
