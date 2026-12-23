@@ -130,7 +130,10 @@ class Room:
         self.parts = {}
         for q in record.get('zones') or []:
             lo, hi = np.array(q['lo']), np.array(q['hi'])
-            self.parts[f"zone:{q['zone']}"] = dict(at=[*((lo + hi) / 2)[:2], lo[2]], size=(hi - lo)[:2].tolist())
+            name = f"zone:{q['zone']}"
+            while name in self.parts:                  # the same letter on the next floor up: `zone:A 2`
+                name = f"zone:{q['zone']} {int(name.rpartition(' ')[2]) + 1 if ' ' in name else 2}"
+            self.parts[name] = dict(at=[*((lo + hi) / 2)[:2], lo[2]], size=(hi - lo)[:2].tolist())
         for u in record.get('uses') or []:
             self.parts[u['use']] = dict(at=u['at'], size=u['size'])
         for q in record.get('reserves') or []:

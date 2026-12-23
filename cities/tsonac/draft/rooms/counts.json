@@ -238,11 +238,11 @@
    "faults": 0
   },
   "CaravanHouse": {
-   "triangles": 12986,
+   "triangles": 10872,
    "draws": 146,
    "solids": 88,
    "placed": 64,
-   "models": 47,
+   "models": 46,
    "sheets": 9,
    "textureMB": 43.3,
    "lights": 8,
@@ -452,6 +452,12 @@
   "ARGTsoInBeamLog9Wave0": {
    "triangles": 10,
    "corners": 20,
+   "shapes": 1,
+   "solids": 1
+  },
+  "ARGTsoInBeamLog9Wave0Soot29": {
+   "triangles": 110,
+   "corners": 95,
    "shapes": 1,
    "solids": 1
   },
@@ -1619,7 +1625,7 @@
    "shapes": 3,
    "solids": 1
   },
-  "ARGTsoInFirepit55": {
+  "ARGTsoInFirepit56": {
    "triangles": 277,
    "corners": 513,
    "shapes": 1,
@@ -4211,16 +4217,16 @@
    "shapes": 3,
    "solids": 7
   },
-  "ARGTsoInStairwall35236670FretLamp": {
-   "triangles": 348,
-   "corners": 664,
-   "shapes": 3,
-   "solids": 7
-  },
   "ARGTsoInStairwall35236670FretMaze": {
    "triangles": 408,
    "corners": 756,
    "shapes": 4,
+   "solids": 7
+  },
+  "ARGTsoInStairwall35236670FretNiche": {
+   "triangles": 348,
+   "corners": 664,
+   "shapes": 3,
    "solids": 7
   },
   "ARGTsoInStairwall35236670FretShelf": {
@@ -4694,12 +4700,6 @@
   "ARGTsoInWallLined40": {
    "triangles": 212,
    "corners": 402,
-   "shapes": 3,
-   "solids": 1
-  },
-  "ARGTsoInWallLined40Soot7": {
-   "triangles": 2426,
-   "corners": 1829,
    "shapes": 3,
    "solids": 1
   },

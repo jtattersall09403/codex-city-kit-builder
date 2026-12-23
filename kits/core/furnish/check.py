@@ -81,6 +81,15 @@ class Laid:
         return deep
 
 
+def storeys(heights):
+    """The floors among the heights of a room's parts. A shelf between two floors is neither, and hides neither."""
+    out = []
+    for z in heights:
+        if not out or z - out[-1] > 2:
+            out.append(z)
+    return out
+
+
 class Floors:
     """The open floor of each storey as a walker's width passes through it, bare and with things on it. A way up or down is not
     walked here: each storey is entered where the bare room has its own spots joined."""
@@ -88,7 +97,7 @@ class Floors:
     def __init__(self, room, spots):
         W, self.lo = room.world, None
         z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-        self.z = [q for i, q in enumerate(z) if not i or q - z[i - 1] > 2]
+        self.z = storeys(z)
         lo = np.min([p['at'][:2] - np.array(p['size']) / 2 for p in room.parts.values()], 0) - .3
         hi = np.max([p['at'][:2] + np.array(p['size']) / 2 for p in room.parts.values()], 0) + .3
         self.lo = lo
@@ -163,7 +172,8 @@ class Floors:
         i = self.floor(p)
         for wide in (0, 1):
             k = 'the room' if 'the room' in self.home[i][wide] else next(iter(sorted(self.home[i][wide])), None)
-            if k is None or not self.at(self.first[i][wide], p, r):
+            bare = 0 if k is None else self.at(self.first[i][wide], p, r)
+            if not bare or bare != self.at(self.first[i][wide], *self.spots[k]):        # the bare room is not joined there at this width either
                 continue
             v = self.at(now[i][wide], p, r)
             return bool(v) and v == self.at(now[i][wide], *self.spots[k])
@@ -364,7 +374,7 @@ def plan(room, record, path, px=90):
     x0, y0 = np.array(record['bounds']['lo'][:2]) if 'bounds' in record else (W.c - W.h).min(0)[:2]
     x1, y1 = np.array(record['bounds']['hi'][:2]) if 'bounds' in record else (W.c + W.h).max(0)[:2]
     floors = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-    floors = [z for i, z in enumerate(floors) if not i or z - floors[i - 1] > 2]
+    floors = storeys(floors)
     w, h = int((x1 - x0) * px), int((y1 - y0) * px)
     im = Image.new('RGB', (w * len(floors) + 12 * (len(floors) - 1), h), (24, 24, 26))
     dr = ImageDraw.Draw(im)

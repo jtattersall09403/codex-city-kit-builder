@@ -753,7 +753,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
     """The wall on the open side of a flight: it follows the treads up and stands as the guard of the floor above. Head at y 0.
 
     Its room side (+x) has a foot course and a quoin at the high end. cut makes more of it: lamp, shelf, or the name of a carved panel."""
-    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}-{m}' + (f'-{cut}' if cut else ''))
+    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}-{m}' + (f"-{'niche' if cut == 'lamp' else cut}" if cut else ''))
     t = w
     full, run = run, run - foot                      # foot leaves the first treads open to the side
     a = [(0, .02, -rise), (0, .02, guard), (0, -.55, guard), (0, -run - .1, -rise + .80 + foot * .9), (0, -run - .1, -rise)]

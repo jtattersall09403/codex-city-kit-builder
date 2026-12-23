@@ -167,6 +167,8 @@ def main(names):
     for n in names or [*ROOMS, *HELD]:
         r = rooms.ROOMS[n]()
         rec = export.record(n, r, [], {})
+        if hasattr(r, 'other'):
+            rec['states'] = [dict(id=r.other['id'])]
         needs.mark(n, rec)
         f, faults, room, _ = furnish(n, r, rec)
         out = ROOT.parent / f'work/tsonac/shots/{n}-plan.png'

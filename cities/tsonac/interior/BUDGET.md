@@ -4,12 +4,12 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 
 **The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 5.
 
-**Middle room:** 14,005 triangles and 121 draws. **Pieces:** 830 models, middle 201 triangles, most 3,111.
+**Middle room:** 14,005 triangles and 121 draws. **Pieces:** 830 models, middle 200 triangles, most 3,111.
 
 | Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |
 |---|---|---|---|---|---|---|---|
 | ApothecaryStores | 8,041 | 79 | 32 | 23 | 10 | 43.3 | 5 |
-| CaravanHouse | 12,986 | 146 | 64 | 47 | 9 | 43.3 | 8 |
+| CaravanHouse | 10,872 | 146 | 64 | 46 | 9 | 43.3 | 8 |
 | CartStore | 5,991 | 84 | 32 | 21 | 8 | 26.7 | 5 |
 | CarversHomes | 35,970 | 220 | 85 | 68 | 9 | 43.3 | 12 |
 | CarversYard | 2,768 | 41 | 17 | 15 | 6 | 30.0 | 2 |
