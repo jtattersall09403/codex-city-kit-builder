@@ -91,8 +91,8 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1.):
 def plaster(o):
     """Warm limewash trowelled in broad sweeps. Stains belong to the building, so they are vertex colour, not here."""
     m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
-    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.04*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
-    h = .0012*hd+.0022*q(6, 3, 18, 1.8)+.0004*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
+    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.09*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
+    h = .0012*hd+.0042*q(6, 3, 18, 1.8)+.0008*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
     keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.545, .428, .275), kind='plaster', depth=.7)
 
 
@@ -350,7 +350,7 @@ def leaf(o):
         else: b = G((206, 34, 110), (255, 112, 168))*r.uniform(.72, 1.); [blade(c, k, x, y, .034, .012, a+r.uniform(-.3, .3), np.clip(b, 0, 255), r.uniform(.5, .9)) for a in (0, 2.1, 4.2)]
     k = 'ivy'; c = A[k]
     for i in range(14):
-        x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.45, .98); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
+        x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.38, .90); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
         for x_, y_ in P: [blade(c, k, x_, y_, r.uniform(.04, .07), .016, r.uniform(-2.9, -.2), G((58, 84, 30), (134, 148, 60)), r.uniform(.3, .8)) for _ in range(3)]
     c = A['pot']; [c.rect(-.02, y/20-.05, 1.02, y/20+.06, col=np.array([44, 78, 128])*r.uniform(.86, 1.12)*(1 if y % 9 else .7), a=255, h=.4) for y in range(-1, 22)]; [c.rect(x, 0, x+.012, 1, col=(66, 104, 150), a=255, h=.45) for x in r.random(9)]
     c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)

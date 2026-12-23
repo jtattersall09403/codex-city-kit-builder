@@ -36,6 +36,9 @@ def door(name):
 def tinted(m, c): return Mesh().add(m, tint=np.array(c)) or m
 
 
+BED = .85          # metres across a fire bowl's bed
+
+
 def plate(m, z, w, h):
     """The brass back of a bracket on the wall, pointed at both ends."""
     P = [(0, -h/2), (w/2, -h/2+w/2), (w/2, h/2-w/2), (0, h/2), (-w/2, h/2-w/2), (-w/2, -h/2+w/2)]; m.poly('gilt', [(x, -.025, z+y) for x, y in P], None, .75)
@@ -66,7 +69,8 @@ def kit():
     m = Mesh(); plate(m, -.12, .12, .42); arm(m, [(0, 0, -.02), (0, -.14, .1), (0, -.3, .15), (0, -.42, .12), (0, -.42, .02)], .026); arm(m, [(0, 0, -.26), (0, -.1, -.18), (0, -.17, -.02), (0, -.16, .1)], .018); lantern(m, (0, -.42, -.46)); K['WallLamp'] = m
     m = Mesh(); m.beam('gilt', (0, 0, 0), (0, 0, -.7), .03, .03, .5); lantern(m, (0, 0, -1.25), 1.3); K['HangLamp'] = m
     m = Mesh(); m.box('ashlar', (0, 0, 0), (.7, .7, .5), 0, .85, .85, 'b'); m.box('wood', (0, 0, .5), (.2, .2, 2.6), 0, .9, .85, 'b'); m.beam('wood', (-.5, 0, 3.0), (.5, 0, 3.0), .12, .14, .9, ends=True); lantern(m, (-.42, 0, 2.42), 1.25); lantern(m, (.42, 0, 2.42), 1.25); m.solid((0, 0, 1.4), (.5, .5, 2.8)); K['LampPost'] = m
-    m = Mesh(); m.box('glyph', (0, 0, 0), (.95, .95, .9), 0, .9, .82, 'b'); m.lathe('gilt', (0, 0, .9), [(.16, 0), (.3, .14), (.52, .36), (.56, .46), (.46, .44)], 8, np.array([.45, .5, .6, .8, .4])); m.box('openings', (0, 0, 1.24), (.72, .72, .03), .4, 1., 1., 'bsenw', cell(OPEN['win_amber'], SQ)); m.solid((0, 0, .7), (.9, .9, 1.4)); K['FireBowl'] = m
+    m = Mesh(); m.box('glyph', (0, 0, 0), (.95, .95, .9), 0, .9, .82, 'b'); m.lathe('gilt', (0, 0, .9), [(.16, 0), (.3, .14), (.52, .36), (.56, .46), (.46, .44)], 8, np.array([.45, .5, .6, .8, .4])); m.poly('openings', [(BED*.54*math.cos(a), BED*.54*math.sin(a), 1.26) for a in np.arange(8)*math.tau/8], cell(OPEN['dark'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(8)*math.tau/8]), .9);          # a bare bed of ash: the game's flame lies on it
+    m.solid((0, 0, .7), (.9, .9, 1.4)); K['FireBowl'] = m
     for c in ('wine', 'ochre', 'indigo', 'rust'):
         for s in (3, 5):
             m = Mesh(); w = s/2; cloth(m, [(-w, -.02, .2), (w, -.02, .2), (w, -1.7, -.45), (-w, -1.7, -.45)], c, .12)

@@ -29,7 +29,7 @@ def runs():
         b = P[(i+1) % len(P)]; L = np.hypot(*(b-a))
         if L < 3: continue
         n = np.array([(b-a)[1], -(b-a)[0]])/L; t = np.linspace(.05, .95, 9)[:, None]; q = a+(b-a)*t
-        zi = G(*(q-n*(THICK+.7)).T); zo = np.array([outside(v, n) for v in q]); out.append(dict(i=i, a=a, b=b, n=n, L=L, inner=float(zi.max()), low=float(zi.min()), foot=float(zo.min())-.8, crest=max(11.2, float(zi.max())+4.2)))
+        zi = G(*(q-n*(THICK+.7)).T); zo = np.array([outside(v, n) for v in q]); out.append(dict(i=i, a=a, b=b, n=n, L=L, inner=float(zi.max()), low=float(zi.min()), foot=float(min(zo.min()-.8, zi.min()-1.)), crest=max(11.2, float(zi.max())+4.2)))
     return out
 
 

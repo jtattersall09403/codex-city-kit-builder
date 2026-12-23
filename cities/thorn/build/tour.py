@@ -12,7 +12,9 @@ def eyes(d, p, keep=()):
     solid = sh.union_all([shape(q['footprint']) for q in d['plots'].values()]+[shape(d['wall'])]+[Polygon([e['a'][:2] for e in l['edges']]) for b in plan.buildings().values() for l in b['lots']]+[Point(*r[1][:2]).buffer(3.4 if r[0].startswith('Stall') else 9. if r[0] == 'GreatGate' else 1.5) for r in p.refs if r[0].startswith(('Stall', 'Tree', 'Shrub', 'Bloom', 'Pot', 'Stele', 'Well', 'GreatGate', 'Bench', 'LampPost', 'FireBowl', 'Pergola', 'Pavilion', 'Crane', 'Planter', 'Pot'))]); free = sh.union_all([shape(s['footprint']).buffer(.1) for s in d['spaces'].values()]).buffer(-.85); sh.prepare(free); out = {}; r = np.random.default_rng(2)
     T = np.concatenate([p.pieces[r[0]].parts and back._put(q[0], r) for r in p.refs for k_, rows in p.pieces[r[0]].parts.items() if k_ not in ('leaf', 'cloth') for q in rows]); S = back._scene(T)
     def seen(P):          # an eye that meets the backs of things stands inside a wall, not in a street
-        e = np.column_stack((P, plan.street_level(*P.T)+1.7)); ok = back.clear(S, T, e); return np.array([(np.abs(ok-q).sum(1) < 1e-9).any() if len(ok) else False for q in e])
+        e = np.column_stack((P, plan.street_level(*P.T)+1.7)); ok = back.clear(S, T, e); ok = np.array([(np.abs(ok-q).sum(1) < 1e-9).any() if len(ok) else False for q in e]); t = np.arange(12)*np.pi/6
+        for z in (0., -.6): O = np.repeat(e+[0, 0, z], 12, 0).astype('f4'); D = np.tile(np.column_stack((np.cos(t), np.sin(t), 0*t)), (len(e), 1)).astype('f4'); ok &= S.run(O, D, query='DISTANCE').reshape(-1, 12).min(1) > .75          # room to stand: no bowl or post at the elbow
+        return ok
     def reach(o, u):          # metres to the first thing ahead and to each side, measured on the real triangles
         D = np.array([[np.cos(np.arctan2(u[1], u[0])+w), np.sin(np.arctan2(u[1], u[0])+w), 0] for w in (0, -.55, .55)], 'f4'); O = np.repeat([[*o, float(plan.street_level(*o))+1.7]], 3, 0).astype('f4'); h = S.run(O, D, query='DISTANCE'); return np.minimum(h, 42)
     for k, s in d['spaces'].items():

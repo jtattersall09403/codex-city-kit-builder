@@ -119,8 +119,8 @@
 {"id":"thorn-4ea1c64fc97ef1","key":"ARGThoShrub","pos":[216382.3,165604.6,166.6],"turn":5.9341,"scale":0.664,"cell":[52,40],"section":"DockTavern.1.pots"}
 {"id":"thorn-78772034894c31","key":"ARGThoShrub","pos":[216728.8,165604.6,166.6],"turn":5.73996,"scale":0.603,"cell":[52,40],"section":"DockTavern.1.pots"}
 {"id":"thorn-54663a8526d208","key":"ARGThoShrub","pos":[216858.3,165604.6,166.6],"turn":5.63287,"scale":0.683,"cell":[52,40],"section":"DockTavern.1.pots"}
-{"id":"thorn-3045e7527b6285","key":"ARGThoPotPalm","pos":[211872.35,164562.27,166.6],"turn":5.82177,"scale":0.739,"cell":[51,40],"section":"GatePier.0.pots"}
-{"id":"thorn-f41cf779f6516d","key":"ARGThoPotPalm","pos":[212046.04,164692.56,166.6],"turn":2.66328,"scale":0.848,"cell":[51,40],"section":"GatePier.0.pots"}
+{"id":"thorn-3045e7527b6285","key":"ARGThoPotPalm","pos":[211957.1,164625.85,166.6],"turn":2.66328,"scale":0.848,"cell":[51,40],"section":"GatePier.0.pots"}
+{"id":"thorn-f41cf779f6516d","key":"ARGThoPotPalm","pos":[212060.33,164703.28,166.6],"turn":5.82177,"scale":0.739,"cell":[51,40],"section":"GatePier.0.pots"}
 {"id":"thorn-d2efb667502446","key":"ARGThoPotPalm","pos":[210482.71,163664.21,166.6],"turn":2.48279,"scale":0.779,"cell":[51,39],"section":"GuildGranary.0.pots"}
 {"id":"thorn-9bd6f5e4b6dd14","key":"ARGThoShrub","pos":[210565.36,163506.54,166.6],"turn":2.85771,"scale":0.797,"cell":[51,39],"section":"GuildGranary.0.pots"}
 {"id":"thorn-0abfad3f34ca9b","key":"ARGThoPotPalm","pos":[210626.41,164495.8,166.63],"turn":6.05484,"scale":0.763,"cell":[51,40],"section":"GuildGranary.1.pots"}
@@ -324,6 +324,11 @@
 {"id":"thorn-c6bc7408d8eb05","key":"ARGThoShrub","pos":[210467.3,166517.72,630.0],"turn":2.0944,"scale":0.9,"cell":[51,40],"section":"shrine"}
 {"id":"thorn-5893e7b8dffe24","key":"ARGThoShrub","pos":[210806.82,167450.54,630.0],"turn":4.88692,"scale":0.9,"cell":[51,40],"section":"shrine"}
 {"id":"thorn-94a2790e052802","key":"ARGThoShrub","pos":[211105.39,166630.24,630.0],"turn":0.69813,"scale":0.9,"cell":[51,40],"section":"shrine"}
+{"id":"thorn-9a555d1d144200","key":"ARGThoTreeRing","pos":[205616.3,163202.2,168.0],"turn":1.18585,"scale":1.0,"cell":[50,39],"section":"square"}
+{"id":"thorn-27ad55b13660da","key":"ARGThoTreeRing","pos":[205791.3,162502.2,168.0],"turn":4.96904,"scale":1.0,"cell":[50,39],"section":"square"}
+{"id":"thorn-f0582fb162e076","key":"ARGThoTreeRing","pos":[207996.3,162922.2,168.0],"turn":4.88496,"scale":1.0,"cell":[50,39],"section":"square"}
+{"id":"thorn-92eacc85b12589","key":"ARGThoTreeRing","pos":[209501.3,162572.2,168.0],"turn":2.23452,"scale":1.0,"cell":[51,39],"section":"square"}
+{"id":"thorn-2eb5367e202cbf","key":"ARGThoTreeRing","pos":[209676.3,163377.2,168.0],"turn":6.0177,"scale":1.0,"cell":[51,39],"section":"square"}
 {"id":"thorn-ca5c4b5f18510e","key":"ARGThoTreeWide","pos":[205616.3,163202.2,164.5],"turn":1.18585,"scale":0.85,"cell":[50,39],"section":"square"}
 {"id":"thorn-20c43551c0dd53","key":"ARGThoTreeWide","pos":[205791.3,162502.2,164.5],"turn":4.96904,"scale":0.85,"cell":[50,39],"section":"square"}
 {"id":"thorn-5893bf43d1d76b","key":"ARGThoTreeWide","pos":[207996.3,162922.2,164.5],"turn":4.88496,"scale":0.85,"cell":[50,39],"section":"square"}

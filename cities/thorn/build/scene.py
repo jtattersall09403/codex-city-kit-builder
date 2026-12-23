@@ -3,7 +3,7 @@ import json, math, sys, time
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape
-import skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses
+import props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString
@@ -29,8 +29,14 @@ def land():
     r = relief(); X, Y = np.meshgrid(r.east, r.north); z = r.z/70.; main = field()[3]
     # Open water in front of the hall's quay, and the fort's level yard.
     basin = sh.Polygon([(4, -97), (4, -124), (-2, -131), (10, -136), (34, -124), (40, -97)]); d = sh.distance(basin, sh.points(X, Y)); z = np.where(d < 9, np.minimum(z, -1.9+(d/9)**1.5*3.4), z)
+    w_, h_ = 12.6, 5.2; d = np.hypot(np.maximum(np.abs(X-uses.SHIP['at'][0])-w_, 0), np.maximum(np.abs(Y-uses.SHIP['at'][1])-h_, 0)); z = np.where(d < 4, np.minimum(z, -2.6+(d/4)**1.5*3.2), z)          # the ship's berth, dredged so she floats
     f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z)
-    inside = sh.contains_xy(main.buffer(-2.7), X, Y); z = np.where(inside, G(X, Y)-.35, z)
+    inside = sh.contains_xy(main.buffer(-2.7), X, Y); o = np.linspace(-1.3, 1.3, 7); z = np.where(inside, np.min([G(X+i, Y+j) for i in o for j in o], 0)-.3, z)          # the lowest paving near each post of the grid, so no slope of land comes up through a stair foot
+    edge = sh.contains_xy(main.buffer(.9), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
+    for b in plan.buildings().values():          # and none through a house whose back stands in the hill
+        if b['district'] in ('FortThornmoth', 'Island', 'StiltRow'): continue
+        for l in b['lots']:
+            q = sh.Polygon(l['poly']); m = sh.distance(q, sh.points(X, Y)) < 1.5; m &= sh.contains_xy(main.buffer(.4), X, Y); z = np.where(m, np.minimum(z, l['floor']-.3), z)
     isl, _ = harbour.island(); z = np.where(sh.contains_xy(isl.buffer(-1.5), X, Y), 2.1, z)
     q = sh.Polygon(harbour.QUAY); z = np.where(sh.contains_xy(q.buffer(-1.), X, Y), harbour.QUAY_Z-.35, z)
     global _rice; _rice, z = paddies.cells(X, Y, z)
@@ -122,7 +128,7 @@ def merge(p, B):
     lots = {l['id'] for b in B.values() for l in b['lots']}; home = {r[4]: r for r in p.refs if r[0].startswith(('House_', 'Mark_'))}; keep = []; p.lamps = []
     for r in p.refs:
         own = r[4].split('|')[0]; own = own[:-5] if own.endswith('.roof') else own
-        if 'Lamp' in r[0] or r[0] == 'FireBowl': p.lamps.append((r[0], r[1], own))
+        if 'Lamp' in r[0] or r[0] == 'FireBowl': p.lamps.append((r[0], r[1], own, r[3]))
         if own in home and '|' not in r[4] and not r[4].endswith('.pots') and r[0].startswith(HOUSEHOLD): h = home[own]; p.pieces[h[0]].add(p.pieces[r[0]], np.array(r[1])-h[1], r[2], r[3])
         else: keep.append(r)
     p.refs = keep
@@ -237,7 +243,7 @@ def bloom(p, B):
             for j in range(4):
                 if (i+j) % 3 == 1: continue
                 a = j*math.pi/2; o = np.array([math.sin(a), -math.cos(a)]); p.put('BloomHang', (x+o[0]*d*s+o[1]*.5*s, y+o[1]*d*s-o[0]*.5*s, z+h*s), a, k*s, 'monument')
-    for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square')
+    for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square'); p.put('TreeRing', (x, y, 2.4), x, 1., 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
     for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
     for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
@@ -250,6 +256,15 @@ VIEWS = dict(
     Merchants=dict(eye=(-61.5, -112.8, 4.3), aim=(-77, -94, 7.6), lens=20), Head=dict(eye=(-61, -84, 14.2), aim=(-61, -44, 29), lens=20), Court=dict(eye=(-45.5, -56.5, 21), aim=(-74, -50, 27), lens=18), Climb=dict(eye=(-61, -108, 4.1), aim=(-61, -50, 21), lens=26))
 
 
+def fires(p):
+    """A row for every bowl and lamp, in metres: where it burns and how wide. The flame itself is the game's (docs/fire-kit.md)."""
+    out = []
+    for i, (n, at, own, k) in enumerate(p.lamps):
+        k = float(np.max(k)); bowl = n == 'FireBowl'; q = np.array(at, float)+np.array([0, 0, 1.27 if bowl else 2.7 if n == 'LampPost' else -.9 if n == 'HangLamp' else -.25])*k; own_ = n in ('FireBowl', 'LampPost')
+        out.append(dict(kind='brazier' if bowl else 'lantern', at=q, fixture=n, belongs=own, **(dict(width=round(props.BED*k, 2)) if bowl else {})))
+    return out
+
+
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
     from lite.show import Stage
     s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.5); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
@@ -258,6 +273,7 @@ def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag='')
         if g: s.piece(k, g)
     for k, at, yaw, sc, _ in p.refs:
         if k in s.data: s.place(k, at, yaw, sc)
+    from lite import fire; fire.draw(s.b, fires(p), scene=s.s)
     for v in views: q = dict(VIEWS[v]) if isinstance(v, str) else dict(v); name = q.pop('name', v if isinstance(v, str) else 'view'); s.shoot(f'{out}/{name}{tag}.jpg', size=size, spp=spp, **q)
 
 

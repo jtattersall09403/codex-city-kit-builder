@@ -14,7 +14,6 @@ from lite.mesh import Mesh
 
 PRE = 'ARGTho'; U = 70.; CELL = 4096; OUT = SITE/'draft'; WORK = SITE.parents[1]/'work/Thorn'
 ANCHOR = np.array(json.loads((SITE/'terrain/trial.json').read_text())['anchor_units'])
-RADIUS = dict(FireBowl=420, LampPost=340)
 PLANT = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Reeds')
 STAND_IN = ('Hist',)
 
@@ -123,15 +122,17 @@ def pools(p):
 
 
 def choose_lights(p, lamps):
-    """Every lamp glows; one casts a light only while no model near it would take more than four."""
+    """Every lamp glows; one casts a light only while no model near it would take more than four. The reach is the shared table's."""
+    from lite import fire; near = lambda l: fire.lights([{**l, 'light': True}], U, outside=True)[0]['radius']*U
     B = []
     for r in p.refs:
         if planting(r) or r[0] in STAND_IN: continue
         lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); X = np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])]) @ np.array([[c, s], [-s, c]])*r[3]+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*r[3]]), *world([*X.max(0), r[1][2]+hi[2]*r[3]])))
-    B = np.array(B); n = np.zeros(len(B), int); rank = dict(FireBowl=0, LampPost=1)
-    for l in sorted(lamps, key=lambda l: (rank.get(l['key'][6:], 2), l['at'])):
-        q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < l['radius']; l['light'] = bool((n[hit] < 4).all()); n[hit] += l['light']
-    L = [l for l in lamps if l['light']]; A = np.array([l['at'] for l in L]); R = np.array([l['radius'] for l in L]); return len(L), int(n.max()), max(int((np.linalg.norm(A-q, axis=1) < R).sum()) for q in A)
+    B = np.array(B); n = np.zeros(len(B), int); rank = {PRE+'FireBowl': 0, PRE+'LampPost': 1}
+    for l in sorted(lamps, key=lambda l: (rank.get(l['fixture'], 2), l['at'])):
+        q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < near(l); l['light'] = bool((n[hit] < 4).all()); n[hit] += l['light']
+        if not l['light']: l['why'] = 'four lights already reach a wall beside it; its panes glow'
+    L = [l for l in lamps if l['light']]; A = np.array([l['at'] for l in L]); R = np.array([near(l) for l in L]); return len(L), int(n.max()), max(int((np.linalg.norm(A-q, axis=1) < R).sum()) for q in A)
 
 
 def occluders(B, count=64):
@@ -166,7 +167,7 @@ def far(p):
 def run(models=False):
     t = time.time(); OUT.mkdir(exist_ok=True); p = scene.one_sided(scene.assemble()); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
     hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
-    lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; lit, most, spot = choose_lights(p, lamps); save('lamps.json', lamps); print(lit, 'of', len(lamps), 'lamps cast light; most on one model', most, ', at one spot', spot)
+    lamps = [dict(id=wid('fire', f['fixture'], *np.round(f['at'], 2)), kind=f['kind'], at=world(f['at']), **({'width': f['width']} if 'width' in f else {}), fixture=PRE+f['fixture'] if f['fixture'] in ('FireBowl', 'LampPost') else 'built in', belongs=f['belongs']) for f in scene.fires(p)]; lit, most, spot = choose_lights(p, lamps); save('fires.json', lamps); print(lit, 'of', len(lamps), 'fires cast light; most on one model', most, ', at one spot', spot)
     sp_ = uses.spots(p, scene.height, world, turn); save('spots.json', sp_); occ = occluders(B); save('occluders.json', occ)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
     n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases)-1, placements=len(refs)-1, planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), spots=len(sp_), pitches=sum(len(s['pitches']) for s in sp), occluders=len(occ), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))

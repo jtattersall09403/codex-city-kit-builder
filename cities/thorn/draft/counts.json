@@ -6,20 +6,20 @@
  "units_per_metre": 70.0,
  "bases": 347,
  "placements": 597,
- "planting": 656,
+ "planting": 661,
  "doors": 133,
  "lamps": 165,
- "lights": 76,
+ "lights": 61,
  "spaces": 61,
  "spots": 65,
  "pitches": 30,
  "occluders": 64,
- "far_models": 196,
- "far_share": 0.089,
+ "far_models": 194,
+ "far_share": 0.084,
  "ground_strokes": 257,
  "land": {
-  "changed": 16773,
-  "steepest_step": 992.0,
+  "changed": 17217,
+  "steepest_step": 1000.0,
   "limit": 1016.0,
   "cut_from": {
    "source": "skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
@@ -27,7 +27,7 @@
   }
  },
  "collision": {
-  "boxes": 470,
-  "hulls": 2504
+  "boxes": 469,
+  "hulls": 2743
  }
 }
