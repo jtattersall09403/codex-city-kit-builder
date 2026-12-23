@@ -20,6 +20,7 @@ CORNICE, FRIEZE, FILLET, PLINTH = .34, .78, .14, .46
 WALL_T = .5
 DOOR = (1.24, 2.36)          # clear opening
 LEAF = (1.20, 2.32, .09)
+PAINT = dict(frieze='frieze')   # which of the two friezes the building now under way wears
 
 
 def stone_uv(row='stone', span=4.):
@@ -174,22 +175,23 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
     h = FRIEZE if frieze == 'frieze' else .36
     p = .07
     low = R - CORNICE
-    band(m, E, x0 - ext0 * p, x1 + ext1 * p, low - h, h, frieze, p, y, ends=False, bottom=False)
+    frieze_ = PAINT['frieze'] if frieze == 'frieze' else frieze
+    band(m, E, x0 - ext0 * p, x1 + ext1 * p, low - h, h, frieze_, p, y, ends=False, bottom=False)
     if not (ext0 and ext1):
         for x, e in ((x0, ext0), (x1, ext1)):
             if not e:
-                band(m, E, x - (.001 if x else 0), x + (0 if x else .001), low - h, h, frieze, p, y, bottom=False)
+                band(m, E, x - (.001 if x else 0), x + (0 if x else .001), low - h, h, frieze_, p, y, bottom=False)
     if frieze == 'frieze':
         band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False)
     # butt joint: this side runs past the first corner and stops against the next side at the second
     course(m, E, x0 - ext0 * .16, x1 - ext1 * .38, low, CORNICE, .16, .54, CAP, y=y, lens=(1.0, 2.0), hide='bd' + ('r' if ext1 else ''))
 
 
-def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.34, y=.02, hit=True):
+def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.46, y=.02, hit=True):
     x1 = E.len if x1 is None else x1
     if x1 - x0 < .3:
         return
-    course(m, E, x0, x1, z - .02, h, 0, t, STONE2, (.8, 1.7), 'd', y=y + .10, jit=.02)
+    course(m, E, x0, x1, z - .02, h, 0, t, STONE2, (.9, 1.9), 'd', y=y + .10, jit=.035, chamfer=.05)
     if posts:
         n = max(1, round((x1 - x0) / 4.6))
         for i in range(n + 1):
@@ -463,20 +465,27 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
 
 
 def vines(m, E, x, z, w, L, k=0, y=-.27):
-    """A curtain of growth spilling over an edge: three crossed cards, bellied out from the wall."""
-    n = 1 if m.lod else 2
-    for i in range(n):
-        u0 = ((k + i) % 4) / 4 + .004
+    """Growth spilling over an edge: a bush of short strings at the head, then a few long ones, no two alike."""
+    if m.lod:
+        cards = [(0, w, L * .7, 0)]
+    else:
+        n = max(2, round(w / .75))
+        cards = [(0, w * 1.05, min(L, 1.0), 2)]
+        for i in range(n):
+            cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i))
+    for i, (dx, cw, cl, c) in enumerate(cards):
+        u0 = (c % 4) / 4 + .004
         u1 = u0 + .242
-        off = y - .05 - i * .10
-        dx = (i - .5) * .2 if n > 1 else 0
-        rows = [(0, .30, .0), (.03, 0, .0), (.35, -.10, .3), (1., .02, 1.)]
-        if m.lod:
-            rows = [(0, 0, 0), (1, 0, 1)]
+        if (k + i) % 2:
+            u0, u1 = u1, u0
+        off = y - .02 - (.13 if i == 0 else .05 * (i % 3))
+        tilt = 0 if m.lod else m.r.uniform(-.06, .06)
+        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.22, .42, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
-            p = [E.at(x + dx - w / 2, off + yb, z + .06 - zb * L), E.at(x + dx + w / 2, off + yb, z + .06 - zb * L), E.at(x + dx + w / 2, off + ya, z + .06 - za * L), E.at(x + dx - w / 2, off + ya, z + .06 - za * L)]
-            c = np.array([(1, 1, 1.)] * 4) * m.r.uniform(.85, 1.1)
-            m.poly('vine', p, [(u0, vb), (u1, vb), (u1, va), (u0, va)], (E.A @ (0, -.8, .6)), c)
+            za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
+            p = [E.at(x + dx - cw / 2, off + yb - tilt, z + .06 - zb * cl), E.at(x + dx + cw / 2, off + yb + tilt, z + .06 - zb * cl),
+                 E.at(x + dx + cw / 2, off + ya + tilt, z + .06 - za * cl), E.at(x + dx - cw / 2, off + ya - tilt, z + .06 - za * cl)]
+            m.poly('vine', p, [(u0, vb), (u1, vb), (u1, va), (u0, va)], (E.A @ (0, -.8, .6)), np.array([(1, 1, 1.)] * 4) * m.r.uniform(.8, 1.15))
 
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):

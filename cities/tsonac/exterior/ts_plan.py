@@ -71,9 +71,9 @@ GATES = dict(Tselan=dict(at=(-12.75, 25.2), z=C, clear=3.3, h=5.4, w=1.5), Thorn
 BUILD = {}
 
 
-def b(name, rect, floor, title, use, who, district, enter=True, storeys=1, up=(), roof=None, flue=None, frieze=None, hearth=(), **sides):
+def b(name, rect, floor, title, use, who, district, enter=True, storeys=1, up=(), roof=None, flue=None, frieze=None, paint=None, hearth=(), **sides):
     BUILD[name] = dict(rect=rect, floor=floor, title=title, use=use, who=who, district=district, enter=enter, storeys=storeys, up=list(up),
-                       roof=roof or floor + WALL + (.15 if frieze else 0), flue=flue, frieze=frieze, hearth=hearth, sides={k: sides.get(k, dict(k='wall')) for k in 'SENW'})
+                       roof=roof or floor + WALL + (.15 if frieze else 0), flue=flue, frieze=frieze, paint=paint or ('frieze' if frieze or enter and sum(map(ord, name)) % 5 < 2 else 'panels'), hearth=hearth, sides={k: sides.get(k, dict(k='wall')) for k in 'SENW'})
 
 
 def porch(d=1.25, **k): return dict(k='porch', d=d, **k)
@@ -104,7 +104,7 @@ b('MasonWest', (-8, 6.5, -1, 11.5), S, "Mason's House", 'Mason household; workbe
 b('Forge', (1, 6.5, 8.5, 11.5), S, "Gam-Meesh's Forge", 'Open forge, trade counter and smithing teacher', 'Gam-Meesh, the mason-smith', 'masons', enter=False,
   S=opened(3.), E=opened(1.75), W=wall(win=0), up=[(1.4, 9.8, 3.7, 11.2, UP - 1.)], flue=(5., 10.2), hearth=[(5., 9.5, 'S')], frieze=1.05, roof=S + WALL + .45)
 b('QuarryHouse', (-10.5, 14, -2.5, 18), A, "Quarrymen's House", "The quarry crew's lodge on the splitting yard", 'The Kaochalit quarry crew', 'masons',
-  S=porch(1.25, door=[4.]), E=arcade(1.), W=wall(arch=1))
+  S=porch(1.25, door=[4.], awn=[(.3, 3., 0)]), E=arcade(1.), W=wall(arch=1))
 b('MasonEast', (2, 14, 7, 18), A, "Mason's House", "The rival mason's household", 'Mason family B', 'masons',
   S=wall(door=[1.4], arch=1), W=wall(win=2), E=wall(win=1), up=[(2.3, 16., 6.7, 17.7, UP - .9)])
 b('GamMeeshHouse', (8, 14, 13, 18), A, "Gam-Meesh's House", "The smith's home", "Gam-Meesh's household", 'masons', storeys=2,
@@ -116,11 +116,11 @@ b('CookRow', (-3, 20.5, 4, 24.5), B, 'Cook Row', 'Shared kitchens and roof ovens
 b('HuntersHouse', (5, 20.5, 11, 25.5), B, "Hunters' House", 'Hunters and hide preparation', 'The hunters', 'hill',
   S=wall(door=[1.5], arch=1, awn=[(2.6, 5.4, 1)]), E=porch(1.), N=wall(arch=2), up=[(5.3, 23.4, 9.4, 25.2, UP - .8)])
 b('CartStore', (16, 16, 20.5, 20), S, 'Cart Store', 'Caravan tools and tack', 'The caravan owners', 'quay',
-  S=porch(1., door=[2.2]), W=wall(win=1), E=wall(win=1))
+  S=porch(1., door=[2.2], awn=[(.3, 2.2, 1)]), W=wall(win=1), E=wall(win=1))
 b('SmokeHouse', (21.5, 16, 26.5, 20.5), S, 'Smokehouse', 'Hides, drying racks and smoke lofts', 'The hunters', 'quay', roof=S + WALL + 1.7,
   S=wall(door=[1.4], awn=[(2.3, 4.6, 0)]), E=wall(win=1), flue=(24, 19))
 b('Wheelwright', (27.5, 16, 32, 20), S, 'Wheelwright', 'Axle bench and wheel shop', 'The wheelwright', 'quay',
-  S=porch(1.25, door=[3.4]), E=porch(1.))
+  S=porch(1.25, door=[3.4], awn=[(.3, 2.4, 0)]), E=porch(1.))
 b('RaftStore', (29.5, 10.5, 33, 15), S, 'Raft Store', 'Pole and rope loft', 'The raft-master', 'quay', storeys=2,
   W=wall(door=[2.2]), S=arcade(1.), E=arcade(1.), up=[(30.2, 12.4, 32.7, 14.7, UP)])
 b('CarversYard', (19.5, 6.5, 26, 11), WORK, "Carvers' Yard", 'Open cutting and amulet pavilion with its hearth; lockable stock bay', 'The carver family', 'quay',
@@ -136,7 +136,7 @@ b('FruitReturn', (4.5, -23, 11.5, -18), M, 'Fruit Arcade', 'Loading arcade and f
 b('LowWatch', (15.5, -24, 19, -20.5), M, 'Low Watch', 'Stone watch shelter and communal cistern', "The elders' watch", 'market',
   W=wall(door=[1.75]), S=wall(arch=1), up=[(16.3, -23.7, 19.2, -20.8, UP + .5)])
 b('ApothecaryStores', (18.5, -20, 24, -16), M, 'Resin Stores', 'Potter and resin workrooms', "The sap-seller's household", 'market',
-  N=porch(1., door=[3.6]), E=arcade(1.))
+  N=porch(1., door=[3.6], awn=[(.3, 2.6, 1)]), E=arcade(1.))
 b('SapSeller', (18, -14, 24, -8), Q, 'The Sap-Seller', 'Apothecary, home and alchemy lab', 'The sap-seller', 'market',
   E=porch(1.25, shop=True, awn=[(.4, 5.6, 0)]), N=wall(door=[2.2], arch=1), S=wall(win=0))
 

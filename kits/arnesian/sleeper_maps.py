@@ -14,16 +14,16 @@ from scipy import ndimage as nd
 from lean import Trim
 from lean_maps import noise, blocks, finish, sat, step, mix, blur
 
-STONE = np.array((186, 173, 150.))
-PALE = np.array((216, 200, 170.))
-DARK = np.array((104, 92, 74.))
+STONE = np.array((172, 164, 147.))
+PALE = np.array((212, 203, 182.))
+DARK = np.array((78, 74, 64.))
 MOSS = np.array((84, 92, 44.))
-RED = np.array((184, 58, 34.))
-TEAL = np.array((40, 128, 112.))
-CREAM = np.array((222, 200, 156.))
+RED = np.array((160, 66, 45.))
+TEAL = np.array((56, 114, 103.))
+CREAM = np.array((204, 188, 152.))
 
 # metres from the top of the 4 m sheet
-_ROWS = dict(frieze=.62, fret=.34, red=.13, teal=.11, stone=.60, stone2=.60, stair=.47, cap=.42, glyph=.50)
+_ROWS = dict(frieze=.62, fret=.34, red=.13, teal=.11, stone=.60, stone2=.60, stair=.47, cap=.42, panels=.50)
 GUT = .021
 
 
@@ -56,8 +56,8 @@ def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, mo
     tx, ty = r.normal(0, 1, k)[ident], r.normal(0, 1, k)[ident]
     pits = sat(noise(n, 1.1, seed + 9, 30, 220) - 1.15)
     h = body * (.030 + lift) - chip * .020 + mid * rough * .55 + fine * rough * .22 - pits * .006 + big * .002
-    t = r.normal(0, tone, k)[ident]
-    warm = r.normal(0, 1, k)[ident]
+    t = r.normal(0, tone, k).clip(-1.7 * tone, 1.5 * tone)[ident]
+    warm = r.normal(.25, .8, k).clip(-.55, 1.6)[ident]
     rgb = base * (1 + t + big * .045 + mid * .045 + fine * .035)[..., None]
     rgb = rgb + warm[..., None] * np.array((5.0, 1.0, -5.5))
     rgb = mix(rgb, PALE * (1 + fine * .05)[..., None], sat((mid + .5 * fine - 1.25) * .8) * .55)
@@ -69,38 +69,72 @@ def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, mo
     return h, rgb, g, body
 
 
+def split(ident, dist, U, V, span, seed, share=.3):
+    """Some stones are two: one laid on the other, or a small one let into a corner."""
+    r = np.random.default_rng(seed)
+    n = len(ident)
+    k = ident.max() + 1
+    cut = np.where(r.random(k) < share, r.uniform(.38, .62, k), 9)[ident]
+    # stone height in metres from the gradient of V inside it
+    hh = np.zeros(k, 'f4')
+    np.maximum.at(hh, ident.ravel(), (dist * 2).ravel())
+    d = np.abs(V - cut) * hh[ident]
+    return np.where(V > cut, ident + k, ident), np.where(cut < 2, np.minimum(dist, d), dist)
+
+
+def slabs(n, span, count, seed, gap=.0):
+    """Irregular flagstones: relaxed cells, square enough to have been cut, never in rows. Same returns as blocks."""
+    from scipy.spatial import cKDTree
+    r = np.random.default_rng(seed)
+    p = r.random((count, 2)) * span
+    c = (np.arange(n) + .5) / n * span
+    X, Y = np.meshgrid(c, c)
+    wx, wy = noise(n, 1.6, seed + 1, 2, 30) * .016, noise(n, 1.6, seed + 2, 2, 30) * .016
+    G = np.column_stack(((X + wx).ravel() % span, (Y + wy).ravel() % span))
+    small = np.random.default_rng(1).random((24000, 2)) * span
+    for _ in range(7):
+        i = cKDTree(p, boxsize=span).query(small, p=5)[1]
+        d = (small - p[i] + span / 2) % span - span / 2
+        w = np.bincount(i, minlength=count).clip(1)
+        p = (p + np.column_stack([np.bincount(i, d[:, a], count) / w for a in (0, 1)])) % span
+    dd, ii = cKDTree(p, boxsize=span).query(G, k=2, p=5, workers=4)
+    a = ((G - p[ii[:, 0]] + span / 2) % span - span / 2) / .5 + .5
+    return ii[:, 0].reshape(n, n), ((dd[:, 1] - dd[:, 0]) / 2).reshape(n, n).astype('f4'), a[:, 0].reshape(n, n), a[:, 1].reshape(n, n)
+
+
 def streaks(n, seed, amount):
     s = noise(n, 1.2, seed, 2, 120, aspect=(1, 7))
     return sat((s - .3) * .55) * amount
 
 
 def wall(out, wet=False, n=2048):
-    ident, dist, U, V = blocks(n, 4., [.46, .36, .42, .32, .48, .38, .44, .34, .42, .38], (.50, 1.15), 31 if wet else 11, warp=.006)
-    base = STONE * (.74 if wet else 1)
-    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, moss=.66 if wet else .27, base=base, wear=1.25)
+    ident, dist, U, V = blocks(n, 4., [.62, .44, .70, .50, .40, .66, .68], (.50, 1.55), 31 if wet else 11, warp=.012)
+    ident, dist = split(ident, dist, U, V, 4., 33)
+    base = STONE * (.70 if wet else 1)
+    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.004, bevel=.026, tone=.15, moss=.66 if wet else .30, base=base, wear=1.9, rough=.0048)
     # a few stones carry a pecked spiral or key, the masons' habit
-    s = streaks(n, 77, .5 if not wet else .9)
-    rgb = rgb * (1 - .34 * s)[..., None]
+    s = streaks(n, 77, .85 if not wet else 1.)
+    rgb = rgb * (1 - .46 * s)[..., None]
     finish('wallwet' if wet else 'wall', out, h, rgb, .16 + .22 * wet + .05 * g, 4.)
 
 
-def flags(out, n=1024):
-    ident, dist, U, V = blocks(n, 4., [.62, .48, .70, .55, .58, .66, .41], (.55, 1.35), 51, warp=.010)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.006, bevel=.022, moss=.16, base=np.array((164, 144, 118.)), rough=.0026, tone=.07)
-    big = noise(n, 2.0, 68, 1, 14)
-    wet = step(-1.0, .5, big + .5 * (1 - body))
-    rgb = rgb * (1 - .16 * wet)[..., None]
-    h = h - .5 * wet * (h - blur(h, 9)) * .8
-    finish('flags', out, h, rgb, .34 + .60 * wet, 4.)
+def flags(out, n=2048):
+    ident, dist, U, V = slabs(n, 4., 30, 51)
+    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.10, base=np.array((146, 138, 122.)), rough=.0034, tone=.13, wear=1.5)
+    big, mid = noise(n, 2.0, 68, 1, 14), noise(n, 1.5, 69, 6, 60)
+    wet = step(-.55, .55, big + .35 * mid + .8 * (1 - body))
+    rgb = rgb * (1 - .30 * wet)[..., None]
+    h = h - .7 * wet * (h - blur(h, 14)) * .8
+    finish('flags', out, h, rgb, .22 + .72 * wet, 4.)
 
 
 def roof(out, n=1024):
-    ident, dist, U, V = blocks(n, 4., [.8, .8, .8, .8, .8], (1.1, 2.1), 71, warp=.012)
-    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.010, bevel=.02, moss=.30, base=np.array((172, 158, 134.)), rough=.003, tone=.08)
+    ident, dist, U, V = slabs(n, 4., 17, 73)
+    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.008, bevel=.03, moss=.36, base=np.array((150, 144, 130.)), rough=.0034, tone=.10, wear=1.4)
     big = noise(n, 2.0, 88, 1, 12)
-    wet = step(.1, 1.3, big)
-    rgb = rgb * (1 - .30 * wet)[..., None]
-    finish('roof', out, h, rgb, .18 + .45 * wet, 4.)
+    wet = step(-.4, .9, big)
+    rgb = rgb * (1 - .28 * wet)[..., None]
+    finish('roof', out, h, rgb, .18 + .62 * wet, 4.)
 
 
 class Paint:
@@ -213,12 +247,16 @@ def trim(out, n=2048):
         e = np.minimum(y, y[-1] - y)
         return h + (step(0, w, e) * depth - depth)[:, None]
     p = Paint(4, _ROWS['frieze'], k)
-    serpent(p, 0, 4, .06, .50, 4 / 3)
+    serpent(p, 0, 3.12, .06, .50, 1.56)
+    p.rect(3.12, 0, 4, .62, 0)
+    p.rect(3.16, .05, 3.96, .57, 5)
+    p.stroke(spiral(3.38, .31, .17, 1.7, 0), .045, 4)
+    p.stroke(spiral(3.74, .31, .17, 1.7, np.pi, -1), .045, 4)
     for y in (0, .565):
         p.rect(0, y, 4, y + .055, 5)
     # vertical joints of the blocks the frieze is cut on
-    h, c = relief(p.get(), 101)
-    for x in (.03, 1.12, 2.05, 3.17):
+    h, c = relief(p.get(), 101, wear=.52)
+    for x in (.06, 1.02, 2.05, 3.12):
         i = int(x * k)
         h[:, i - 3:i + 3] -= .012
         c[:, i - 3:i + 3] *= .55
@@ -254,42 +292,52 @@ def trim(out, n=2048):
     big, mid, fine = noise(n, 1.8, 161, 1, 20)[:m], noise(n, 1.4, 162, 8, 180)[:m], noise(n, .8, 163, 60)[:m]
     y = np.arange(m)[:, None] / k                 # 0..0.29 tread from back to nosing, then riser
     h = mid * .0022 + fine * .0007 + big * .002
-    c = np.array((204, 186, 156.)) * (1 + .07 * big + .06 * mid + .045 * fine)[..., None]
+    c = np.array((176, 170, 154.)) * (1 + .09 * big + .06 * mid + .045 * fine)[..., None]
     nose = np.exp(-((y - .28) / .028) ** 2)
     c = mix(c, PALE * 1.05, (nose * sat(.65 + .3 * mid)) * .55)
     back = np.exp(-(y / .05) ** 2) + np.exp(-((y - .47) / .035) ** 2)
-    c = mix(c, DARK * .8, sat(back * .75))
+    c = mix(c, DARK * .8, sat(back * .62))
     c = mix(c, MOSS * .95, sat(back * .8 + .3 * big - .35) * .7)
     under = step(.292, .33, y) * (1 - step(.33, .40, y))
-    c = c * (1 - .28 * under)[..., None]
-    for x in np.cumsum([.4, .9, .7, 1.05, .8]):
+    c = c * (1 - .20 * under)[..., None]
+    for x in np.cumsum([.4, .9, .7, 1.05, .8]):      # each step its own run of stones
+        x += .02
         i = int((x % 4) * k)
         c[:, i - 2:i + 2] *= .5
         h[:, i - 2:i + 2] -= .01
     put('stair', h, c, .22 + .25 * sat(big)[:m])
-    p = Paint(4, _ROWS['glyph'], k)
-    p.rect(0, .0, 4, .5, 0)
-    r = np.random.default_rng(5)
-    for i in range(8):
-        x = i * .5 + .03
-        p.rect(x, .05, x + .44, .45, 5)
-        cx, cy = x + .22, .25
-        j = i % 4
-        if j == 0:
-            p.stroke(spiral(cx, cy, .15, 1.8, 0), .035, 4)
-        elif j == 1:
-            for rr in (.15, .09):
-                p.disc(cx, cy, rr, 4)
-                p.disc(cx, cy, rr - .03, 5)
-            p.disc(cx, cy, .03, 4)
-        elif j == 2:
-            for t in (0, .12, .24):
-                p.stroke(np.column_stack((np.linspace(x + .06, x + .38, 90), .13 + t + .035 * np.sin(np.linspace(0, 6.28 * 1.5, 90)))), .03, 4)
+    # second frieze: cut panels, teal ground, red frames, divided by bare stone
+    p = Paint(4, _ROWS['panels'], k)
+    x = 0
+    for i, (w, kind) in enumerate(((1.08, 'key'), (.62, 'eye'), (1.20, 'wave'), (.50, 'curl'), (.60, 'bare'))):
+        if kind == 'bare':
+            p.rect(x + .02, .03, x + w - .02, .47, 5)
+            for j in range(3):
+                p.rect(x + .1, .12 + j * .11, x + w - .1, .155 + j * .11, 4)
+            x += w
+            continue
+        p.rect(x + .02, .02, x + w - .02, .48, 1)
+        p.rect(x + .055, .055, x + w - .055, .445, 3)
+        p.rect(x + .075, .075, x + w - .075, .425, 2)
+        cx = x + w / 2
+        if kind == 'key':
+            for s_ in (-1, 1):
+                pts = [(.06, .37), (.42, .37), (.42, .14), (.16, .14), (.16, .27), (.31, .27)]
+                for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
+                    p.stroke(np.column_stack((cx + s_ * np.linspace(a0, a1, 70), np.linspace(b0, b1, 70))), .05, 5)
+        elif kind == 'eye':
+            for rr, c_ in ((.165, 3), (.145, 1), (.09, 3), (.06, 4)):
+                p.disc(cx, .25, rr, c_)
+        elif kind == 'wave':
+            t = np.linspace(0, 1, 260)
+            q_ = np.column_stack((x + .12 + (w - .24) * t, .25 + .085 * np.sin(t * 6.283 * 2)))
+            p.stroke(q_, .115, 3)
+            p.stroke(q_, .085, 1)
         else:
-            for a, b in (((x + .06, .12), (x + .38, .15)), ((x + .06, .12), (x + .09, .38)), ((x + .06, .35), (x + .30, .38)), ((x + .27, .2), (x + .30, .38))):
-                p.rect(*a, *b, 4)
-    h, c = relief(p.get(), 171)
-    put('glyph', h, c)
+            p.stroke(spiral(cx, .25, .15, 1.8, 1.), .055, 3)
+        x += w
+    h, c = relief(p.get(), 171, wear=.5)
+    put('panels', h, c)
     finish('trim', out, H, C, S, 4.)
 
 
@@ -479,11 +527,11 @@ def vine(out, n=1024):
     w = N / 4
     for c in range(4):
         x0 = c * w
-        dens, reach = [(1.0, .98), (1.1, .62), (1.5, .86), (.55, .95)][c]
+        dens, reach = [(.9, .98), (1.0, .80), (1.2, .92), (.5, .98)][c]
         strands = []
         for i in range(int(13 * dens) + 4):
             x = x0 + w * r.uniform(.12, .88)
-            L = N * reach * r.uniform(.45, 1) * (1 - .35 * abs((x - x0) / w - .5) * 2)
+            L = N * reach * r.uniform(.12, 1) ** 1.25 * (1 - .45 * abs((x - x0) / w - .5) * 2)
             strands.append((x, L, r.uniform(0, 6)))
         leaves = []
         for x, L, ph in strands:
@@ -495,8 +543,8 @@ def vine(out, n=1024):
             for t in range(int(L / (13 * s))):
                 y = r.uniform(0, L) ** 1.0
                 k = np.interp(y, ys, xs)
-                size = s * r.uniform(11, 20) * (1.15 - .45 * y / N)
-                leaves.append((r.random(), k + r.normal(0, w * .045), y, size, r.uniform(.4, 2.74)))
+                size = s * r.uniform(9, 17) * (1.15 - .5 * y / N)
+                leaves.append((r.random(), k + r.normal(0, w * .03), y, size, r.uniform(.4, 2.74)))
         for i in range(int(130 * dens)):           # a full head where it spills over the stone
             leaves.append((r.random(), x0 + w * r.uniform(.07, .93), r.uniform(0, N * .10), s * r.uniform(10, 19), r.uniform(.3, 2.84)))
         for z, x, y, q, a in sorted(leaves):
@@ -505,7 +553,9 @@ def vine(out, n=1024):
             pts = [(x + q * (u * ux - v * uy), y + q * (u * uy + v * ux)) for u, v in shape]
             if min(p[0] for p in pts) < x0 + 6 or max(p[0] for p in pts) > x0 + w - 6:
                 continue
-            t = .55 + .6 * z
+            t = .42 + .75 * z
+            if r.random() < .07:
+                t *= 1.5
             hue = r.uniform(-1, 1)
             g = (int((84 + 26 * hue) * t), int((112 + 8 * hue) * t), int((36 - 8 * hue) * t))
             dc.polygon(pts, fill=g)
@@ -543,9 +593,9 @@ def glow(out, n=256):
     lat = np.maximum(step(.36, .42, a), step(.36, .42, b))
     f = noise(n, 1.8, 601, 1, 8)
     light = (1 - lat) * (.75 + .2 * f + .25 * (1 - y))
-    C = np.array((120, 88, 50.)) * lat[..., None] + np.array((225, 138, 52.)) * sat(light)[..., None]
+    C = np.array((120, 88, 50.)) * lat[..., None] + np.array((190, 112, 44.)) * sat(light)[..., None]
     finish('glow', out, lat * .012, C, .08, 1., ao=.2)
-    Image.fromarray(np.rint((np.array((255, 150, 60.)) * sat(light)[..., None]).clip(0, 255)).astype('u1')).save(out / 'glow_g.png')
+    Image.fromarray(np.rint((np.array((235, 128, 46.)) * (sat(light) * (.35 + .65 * step(1.0, .2, np.maximum(abs(x - .5), abs(y - .5)) * 2)))[..., None]).clip(0, 255)).astype('u1')).save(out / 'glow_g.png')
 
 
 def soil(out, n=1024):

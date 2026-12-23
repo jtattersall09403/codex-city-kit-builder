@@ -290,20 +290,20 @@ def roof(m, r, R, inner=True, posts=True):
     m.floor('roof', box(*r), R, 4., grid=4.)
     for s in 'SENW':
         E = edge(r, s)
-        K.parapet(m, E, R, 0, E.len, h=.40, posts=False)
+        K.parapet(m, E, R, 0, E.len, h=.36, posts=False)
         if posts:
-            K.post(m, E.at(.32, .30, R - .02), E.A, .95, .52)
-            n = round(E.len / 5.5)
+            K.post(m, E.at(.42, .42, R - .02), E.A, .74 if m.r.random() < .7 else 1.15, .84)
+            n = round(E.len / 6.5)
             for i in range(1, n):
-                K.post(m, E.at(E.len * i / n, .30, R - .02), E.A, .72, .44)
+                K.post(m, E.at(E.len * i / n + m.r.uniform(-.5, .5), .35, R - .02), E.A, .62, .66)
     x0, y0, x1, y1 = r
     if inner and min(x1 - x0, y1 - y0) > 4.4:
         d = 1.25
         q = (x0 + d, y0 + d, x1 - d, y1 - d)
         for s in 'SENW':
             E = edge(q, s)
-            K.course(m, E, 0, E.len, R - .03, .30, 0, .5, CAP, (1.0, 1.9), 'bd', jit=.02)
-        m.floor('roof', box(q[0] + .4, q[1] + .4, q[2] - .4, q[3] - .4), R + .26, 4., grid=4.)
+            K.course(m, E, 0, E.len, R - .03, .34, 0, .62, CAP, (1.0, 2.1), 'bd', jit=.03, chamfer=.05)
+        m.floor('roof', box(q[0] + .5, q[1] + .5, q[2] - .5, q[3] - .5), R + .24, 4., grid=4.)
     m.slabs.append(np.array([[(x0, y0, R), (x1, y0, R), (x1, y1, R)], [(x0, y0, R), (x1, y1, R), (x0, y1, R)]]))
 
 
@@ -313,6 +313,7 @@ def house(city, name):
     r = T.m2(v['rect'])
     F, R = v['floor'], v['roof']
     K.FRIEZE = v.get('frieze') or .80
+    K.PAINT['frieze'] = v['paint']
     m.tint = np.ones(3) * m.r.uniform(.95, 1.06) * np.array((1 + m.r.uniform(-.02, .03), 1, 1 - m.r.uniform(-.01, .04)))
     sp = v['sides']
     d = {s: sp[s]['d'] * U if sp[s]['k'] in OPEN else 0. for s in 'SENW'}
@@ -427,7 +428,7 @@ def house(city, name):
         E = Edge((hx * U - 2, hy * U), (hx * U + 2, hy * U))
         hearth(city, m, name, E, 2., F)
     greenery(city, m, name, r, R, v)
-    K.FRIEZE = .80
+    K.FRIEZE, K.PAINT['frieze'] = .80, 'frieze'
     return m
 
 
@@ -504,7 +505,7 @@ def planter(city, m, o, A, w=1.6, d=.9, h=.5):
 def drop_wall(m, E, x0, x1, low, top, water=False, coping=True):
     face(m, E, box(x0, low - (3.2 if water else .5), x1, top - .24), foot=max(low, 0), mat='wallwet' if low < 1.2 else 'wall')
     if coping and top - low > 2.3 and x1 - x0 > 2:
-        K.band(m, E, x0, x1, top - .26 - K.FRIEZE, K.FRIEZE, 'frieze', .05)
+        K.band(m, E, x0, x1, top - .26 - .55, .55, 'panels', .05)
         for i in range(round((x1 - x0) / 4)):
             if m.r.random() < .75:
                 K.vines(m, E, x0 + 1.2 + (x1 - x0 - 2.4) * m.r.random(), top + .1, m.r.uniform(1.4, 2.4), min(top - low, m.r.uniform(1.4, 3.2)), i, y=-.10)
@@ -774,8 +775,8 @@ def serpent(m, o, yaw):
 def hist_ring(city):
     """Four carved rings of steps round an open root bed. The tree is the game's own."""
     m = city.new('HistRing')
-    n = 14 if city.lod else 32
-    rr = [6.4, 5.55, 4.7, 3.9]
+    n = 14 if city.lod else 40
+    rr = [8.7, 7.7, 6.7, 5.7]
     step = 2 * RISE
     a, b = TRIM.rows['frieze']
     c0, c1 = TRIM.rows['cap']
@@ -871,6 +872,10 @@ def quay(city):
         for z in (.52, .61, .70):
             K.pole(m, (X + .3, y, T.Q + z), (X + .3, y, T.Q + z + .08), r + .04, 8, 'rope', rgb=(1, 1, 1))
         m.hit((X + .3, y, T.Q), (.42, .42, 2.6))
+    for y0, y1 in ((-17.6, -13.6), (-7.6, -3.6), (5.6, 9.8)):
+        P = [np.array((X + .3, y0 + (y1 - y0) * t, T.Q + .95 - 1.6 * t * (1 - t))) for t in np.linspace(0, 1, 7)]
+        for p, q_ in zip(P, P[1:]):
+            K.pole(m, p, q_, .035, 5, 'rope', rgb=(1, 1, 1))
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
     for i in range(9):
         y = -11.6 + i * .42
@@ -890,8 +895,8 @@ def crane(city, o):
     for y, z in ((-1.1, 1.1), (1.25, 1.1)):
         K.timber(c, o + (-1.1, y, z), o + (1.1, y, z), .18)
     head = o + (0, .1, 4.5)
-    tip = o + (4.9, -2.2, 6.3)
-    tail = head - (tip - head) * .38
+    tip = o + (7.6, -2.6, 6.6)
+    tail = head - (tip - head) * .30
     K.timber(c, tail, tip, .3)
     K.timber(c, tail + (0, 0, -.45), tail + (0, 0, .35), .7)
     w = o + (0, .1, 1.25)
@@ -906,10 +911,79 @@ def crane(city, o):
     hook = tip + (-.15, .08, -3.6)
     for a, b in ((tip + (-.15, .08, 0), hook), (w + (0, 0, .1), head), (head, tip + (-.15, .08, .1))):
         K.pole(c, a, b, .03, 5, 'rope', rgb=(1, 1, 1))
-    c.block('trim', hook - Z * .75, axes(.4), (1.0, .7, .6), STONE1, .04, .03)
+    c.block('trim', hook - Z * .75, axes(.4), (1.1, .8, .7), STONE1, .04, .03)
     c.hit(o + (0, .2, 1.4), (2.6, 4.0, 2.8))
     for x, y in ((22., 5.), (22.4, 3.9), (26.6, 2.6)):
         city.reserve.append(dict(kind='stone stack', pos=[x * U, y * U, T.Q], size=[2.4, 1.8]))
+
+
+def yard_stone(city):
+    """The carvers' stone: squared blocks as the raft leaves them, and three great slabs under the chisel. Too heavy to be goods."""
+    m = city.new('CarversStone')
+    r = m.r
+    Zq = T.Q
+    for cx, cy, layers in ((25.9, 2.2, ((3, 2), (2, 1))), (22.3, 4.9, ((3, 1), (1, 1)))):
+        z = Zq
+        for nx, ny in layers:
+            for i in range(nx):
+                for j in range(ny):
+                    w, d, h = r.uniform(.86, 1.02), r.uniform(.80, .98), .68
+                    o = np.array((cx * U + (i - (nx - 1) / 2) * 1.12 + r.uniform(-.05, .05), cy * U + (j - (ny - 1) / 2) * 1.08 + r.uniform(-.05, .05), z))
+                    m.block('trim', o, axes(r.uniform(-.09, .09)), (w, d, h), STONE1, .035, .02, 'd', rgb=np.full(3, r.uniform(.9, 1.12)))
+            z += .68
+        nx, ny = layers[0]
+        m.hit((cx * U, cy * U, Zq + .34), (nx * 1.12, ny * 1.08, .68))
+        nx, ny = layers[1]
+        m.hit((cx * U, cy * U, Zq + 1.02), (nx * 1.12, ny * 1.08, .68))
+    for x, y, yaw, name in ((22.1, 10.35, 0, 'slabA'), (25.3, 10.45, .12, 'slabB'), (24.2, 8.6, -.7, 'slabA')):
+        A = axes(yaw)
+        a = -.16
+        L = A @ np.array(((1, 0, 0), (0, cos(a), -sin(a)), (0, sin(a), cos(a))))
+        o = np.array((x * U, y * U, T.WORK))
+        m.block('trim', o + A @ (0, 0, 0), A, (1.5, .9, .22), STONE2, .03, .01, 'd')
+        m.block('trim', o + Z * .2, L, (1.24, .34, 1.9), STONE1, .05, .03, 'd', taper=.08)
+        K.carve_quad(m, name, o + Z * .26, L, 1.02, 1.7, y=-.175)
+        m.hit(o + Z * 1.05, (1.4, .8, 2.1), axes=A)
+
+
+def hide_frame(city, name, a, b, z, seed=0):
+    """Two shear-leg stands and a line of hides between them. It stands for good; the hides are part of it."""
+    m = city.mesh.get('Frames') or city.new('Frames')
+    a, b = np.array((*a, z)), np.array((*b, z))
+    d = (b - a) / np.linalg.norm(b - a)
+    n = np.array((-d[1], d[0], 0))
+    H = 3.0
+    for p in (a, b):
+        for s in (-1, 1):
+            K.timber(m, p + n * s * .85, p - n * s * .10 + Z * (H + .25), .13)
+        K.timber(m, p + n * .5 + Z * 1.1, p - n * .5 + Z * 1.1, .09)
+        m.hit(p + Z * 1.3, (.3, 1.5, 2.6), axes=np.stack((d, n, Z), 1))
+    L = np.linalg.norm(b - a)
+    k = max(4, round(L / 1.0))
+    sag = lambda t: H - .35 * 4 * t * (1 - t)
+    P = [a + d * L * i / k + Z * sag(i / k) for i in range(k + 1)]
+    for p, q_ in zip(P, P[1:]):
+        K.pole(m, p, q_, .02, 4, 'rope', rgb=(1, 1, 1))
+        if m.r.random() < .86:
+            w = m.r.uniform(.60, .82)
+            c = (p + q_) / 2
+            h0, h1 = m.r.uniform(1.0, 1.55), m.r.uniform(1.0, 1.55)
+            v = .5 if m.r.random() < .4 else 0
+            t = np.array((1., .86, .7)) * m.r.uniform(.8, 1.2)
+            o = n * m.r.uniform(-.08, .08)
+            Q_ = [c - d * w / 2 - Z * h0 + o, c + d * w / 2 - Z * h1 + o, c + d * w / 2 + Z * .02, c - d * w / 2 + Z * .02]
+            uv = [(0, v + .02), (0, v + .02 + w / 3), (h1 / 1.5, v + .02 + w / 3), (h1 / 1.5, v + .02)]
+            uv = [(h0 / 1.5, v + .03), (h1 / 1.5, v + .40), (0, v + .40), (0, v + .03)]
+            m.poly('cloth', Q_, uv, rgb=t)
+            m.poly('cloth', Q_[::-1], uv[::-1], rgb=t * .8)
+    city.reserve.append(dict(kind='hide frame', building=name, pos=((a + b) / 2).round(3).tolist()))
+
+
+def frames(city):
+    hide_frame(city, 'SmokeHouse', (22. * U, 13.2 * U), (26.4 * U, 13.2 * U), S)
+    hide_frame(city, 'HuntersHouse', (12.9 * U, 21.0 * U), (12.9 * U, 23.2 * U), T.B)
+    hide_frame(city, 'LowerMarket', (14.2 * U, -15.2 * U), (14.2 * U, -11.6 * U), T.M)
+    hide_frame(city, 'QuarryHouse', (-10.4 * U, 12.4 * U), (-6.6 * U, 12.4 * U), T.A)
 
 
 def gates(city):
@@ -947,6 +1021,8 @@ def city(lod=0):
     mud_ring(c)
     quay(c)
     pots(c)
+    yard_stone(c)
+    frames(c)
     gates(c)
     links(c)
     K.door_leaf(c.new('Leaf'))

@@ -75,7 +75,7 @@ def material(name, group):
     g = M / f'{name}_g.png'
     if g.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
-        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 2.2
+        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.1
     return mat
 
 
@@ -121,16 +121,16 @@ w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']
 sky = w.node_tree.nodes.new('ShaderNodeTexSky')
 sky.sky_type = 'NISHITA'; sky.sun_disc = False
-sky.sun_elevation = radians(4 if dusk else 38); sky.sun_rotation = radians(100)
+sky.sun_elevation = radians(4 if dusk else 24); sky.sun_rotation = radians(100)
 sky.air_density = 1.3; sky.dust_density = 2.5
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
-bg.inputs[1].default_value = .10 if dusk else .22
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 6.4; sun.color = (1, .86, .66); sun.angle = .02
+bg.inputs[1].default_value = .10 if dusk else .17
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 8.5; sun.color = (1, .80, .54); sun.angle = .02
 so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
-so.rotation_euler = Vector((-.62, .46, -.50)).to_track_quat('-Z', 'Y').to_euler()
+so.rotation_euler = Vector((-.66, .52, -.36)).to_track_quat('-Z', 'Y').to_euler()
 if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
-        l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 95; l.color = (1, .56, .22); l.shadow_soft_size = .12
+        l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 190; l.color = (1, .56, .22); l.shadow_soft_size = .12
         o = bpy.data.objects.new('l', l); o.location = p; S.collection.objects.link(o)
 S.render.engine = 'CYCLES'
 S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True

@@ -157,7 +157,9 @@ def scene(city, land):
     prepare(CITY)
     g = np.random.default_rng(12)
     m = Mesh('preview')
-    hist(m, (0, 0, S + 1.4))
+    h = Mesh('hist')
+    hist(h, (0, 0, 0))
+    m.add(h, (0, 0, S + 1.45), .6, (1.55, 1.55, 1.5))
     # a few jungle trees, used many times
     kinds = []
     for i in range(6):
@@ -184,6 +186,19 @@ def scene(city, land):
         taken.append((x, y))
         s = g.uniform(.75, 1.25) if d > 10 else g.uniform(.5, .8)
         where.append((k % 6, x, y, z, g.uniform(0, 6.28), s * (1.5 if d > 60 and k % 5 == 0 else 1), 1))
+    # undergrowth, so no bare floor shows between the trunks
+    for i in range(2):
+        t = Mesh('u%d' % i)
+        crown(t, (0, 0, .5), 1.5, 60, 300 + i, .55, tone=(.75, .95, .7), size=.55)
+        kinds.append(t)
+    for i in range(5200):
+        a, r = g.uniform(0, 2 * pi), 40 + 190 * g.random() ** .6
+        x, y = r * cos(a), r * sin(a)
+        if CITY.distance(Point(x, y)) < 5 or any(rd.distance(Point(x, y)) < 3.4 for rd in ROADS):
+            continue
+        z = land(x, y) if r < 109 else float(natural(np.array([max(-154, min(153, x))]), np.array([max(-154, min(153, y))]))[0]) + max(0, r - 150) * .22 * (x < 60)
+        if z > .3:
+            where.append((7 + i % 2, x, y, z, g.uniform(0, 6.28), g.uniform(.7, 1.9) * (1 + r / 220), 1))
     rocks = Mesh('rocks')
     boulders = []
     for i in range(5):
@@ -230,7 +245,7 @@ def scene(city, land):
             for j in range(9):
                 a = np.array(l['at']) + (g.uniform(-.45, .45), g.uniform(-.2, .2), 0)
                 lamps.poly('flame', [a - (.1, 0, 0), a + (.1, 0, 0), a + (g.uniform(-.1, .1), 0, g.uniform(.25, .6))], [(0, 0), (1, 0), (.5, 1)], (0, -1, 0))
-    return [m, rocks, lamps], kinds + [big], np.array(where)
+    return [m, rocks, lamps], kinds[:6] + [big] + kinds[6:], np.array(where)
 
 
 def terrain(land):
