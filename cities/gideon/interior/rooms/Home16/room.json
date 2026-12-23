@@ -26,5 +26,5 @@
 {"use":"clothes","at":[5.0,0.7,3.4],"size":[2.2,1.3]},
 {"use":"packing","at":[0.0,-0.8,3.4],"size":[3.0,1.1]},
 {"use":"unsold pieces","at":[-4.6,0.7,3.4],"size":[2.2,1.3]},
-{"use":"dinner table","at":[-4.4,-0.8,3.4],"size":[2.4,1.3]},
+{"use":"dinner table","at":[-5.0,-0.8,3.4],"size":[2.2,1.3]},
 {"use":"digging gear","at":[-5.5,0.0,3.4],"size":[1.3,2.4]}],"serves":["room-home16"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,0.0,0.15],"width":0.86,"light":true,"light_at":[-4.91,0.0,0.8],"shadow":true,"fixture":"built in"}]}
