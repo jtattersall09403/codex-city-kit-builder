@@ -29,7 +29,7 @@
 {"kind":"flame","at":[2.469,0.14,2.05],
 "radius":3.7,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":2,"cost":{"triangles":2606,"draws":39,"solids":18,"placed":17,"models":14,"sheets":6,"textureMB":30.0,"lights":2},"gates":[],
+"mostLightsAtOneSpot":2,"cost":{"triangles":2710,"draws":39,"solids":18,"placed":17,"models":14,"sheets":6,"textureMB":30.0,"lights":2},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/d2acff671e310c19","mesh":"ARGTsoInWallWatch20","type":"STAT","slot":null,"position":[255.997,319.998,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CarversYard"},

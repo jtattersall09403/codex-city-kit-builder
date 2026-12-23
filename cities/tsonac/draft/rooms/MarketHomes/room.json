@@ -87,7 +87,7 @@
 {"kind":"daylight","at":[12.8,-0.1,1.875],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":20180,"draws":188,"solids":81,"placed":69,"models":60,"sheets":11,"textureMB":42.7,"lights":7},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":20792,"draws":188,"solids":81,"placed":69,"models":60,"sheets":11,"textureMB":42.7,"lights":7},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/7436c5661b158d6a","mesh":"ARGTsoInPartyHomeWatch10","type":"STAT","slot":null,"position":[372.799,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/MarketHomes"},

@@ -109,7 +109,7 @@
 {"kind":"flame","at":[11.429,0.14,2.05],
 "radius":2.4,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":35527,"draws":220,"solids":98,"placed":85,"models":68,"sheets":9,"textureMB":42.7,"lights":8},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":35601,"draws":220,"solids":98,"placed":85,"models":68,"sheets":9,"textureMB":42.7,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/52269926da736f4d","mesh":"ARGTsoInOpenHomeElderx3p212Post1222200","type":"STAT","slot":null,"position":[436.8,512.001,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CarversHomes"},

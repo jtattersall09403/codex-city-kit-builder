@@ -1,4 +1,4 @@
-"""python -m sheets.raised   Outlines of what the painted sheets show standing out, so a model can stand it out for real.
+"""main({name: Stone}): outlines of what the painted sheets show standing out, so a model can stand it out for real.
 
 Writes raised.json: for each band, panel and masonry sheet a list of polygons in pixels of its own sheet (2048 across), each
 [outer ring, hole, hole...]. A model extrudes one from its wall with the wall's own texture coordinates, so paint and shape agree.
@@ -9,6 +9,7 @@ import numpy as np
 import shapely
 from shapely.geometry import box
 from .field import N, courses
+from .masonry import METRES, _halve
 from .trim import BANDS, PANELS, draw_relief, draw_trim
 
 OUT = Path(__file__).with_name('raised.json')
@@ -32,17 +33,22 @@ def outlines(m, step=2, tol=2.2, least=500):
     return out
 
 
-def stones(seed, heights, widths, *, warp, corner, share, pad):
-    """The blocks a masonry sheet shows most proud."""
-    ident, d, _, count = courses(seed, heights, widths, warp=warp, round_=corner)
-    g = np.random.default_rng(seed + 90)
-    proud = g.uniform(-1, 1, count)                      # the painter's own draw: a block painted proud is the one that stands out
-    keep = proud > np.quantile(proud, 1 - share)
+def stones(look, share=.42, pad=.018, n=N):
+    """The blocks that a wall painted by masonry.stone(look) shows most proud."""
+    s, ppm = look.seed * 1000, n / METRES
+    ident, d, local, count = courses(s, [v * ppm for v in look.high], [v * ppm for v in look.long], warp=look.crooked * ppm, round_=look.corner * ppm, shape=(n, n))
+    if look.split:
+        ident, d, count = _halve(ident, d, local, count, s + 4, look.split)
+    g = np.random.default_rng(s + 90)
+    g.uniform(.45, 1.5, count)                           # the painter draws each block's fit first
+    proud = g.uniform(-1, 1, count)                      # then how proud it stands: the same draw picks the ones that stand out
+    size = np.bincount(ident.ravel(), minlength=count)
+    keep = proud > np.quantile(proud[size > 0], 1 - share)
     out = []
-    for k in np.nonzero(keep)[0]:
-        m = (ident == k) & (d > pad)
+    for k in np.nonzero(keep & (size > 0))[0]:
+        m = (ident == k) & (d > pad * ppm)
         ys, xs = np.nonzero(m)
-        if not len(xs) or xs.min() < 3 or xs.max() > N - 4 or ys.min() < 3 or ys.max() > N - 4:
+        if not len(xs) or xs.min() < 3 or xs.max() > n - 4 or ys.min() < 3 or ys.max() > n - 4:
             continue                                     # cut by the sheet's edge
         q = outlines(m, 4, 7., 4000)
         if q:
@@ -50,7 +56,7 @@ def stones(seed, heights, widths, *, warp, corner, share, pad):
     return out
 
 
-def main():
+def main(walls):
     R = {}
     m, _ = draw_trim()
     for k in ('wave', 'eye', 'glyph', 'fret', 'ripple', 'scales', 'meander'):
@@ -66,13 +72,9 @@ def main():
         i = 34
         q[y + i:y + h - i, x + i:x + w - i] = up[y + i:y + h - i, x + i:x + w - i]
         R['panel-' + k] = outlines(q, 2, 2.6)
-    R['ashlar'] = stones(11, (150, 262), (240, 560), warp=3.2, corner=16, share=.42, pad=9)
-    R['rubble'] = stones(211, (92, 168), (120, 330), warp=6, corner=24, share=.40, pad=11)
-    R['basalt'] = stones(71, (200, 330), (260, 640), warp=5, corner=22, share=.42, pad=11)
+    for k, look in walls.items():
+        R[k] = stones(look)
     OUT.write_text(json.dumps(R, separators=(',', ':')))
     for k, v in R.items():
         print(k, len(v), 'shapes', sum(len(r) for p in v for r in p), 'corners')
 
-
-if __name__ == '__main__':
-    main()
