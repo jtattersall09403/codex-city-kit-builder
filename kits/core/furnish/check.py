@@ -104,6 +104,15 @@ class Laid:
         return deep
 
 
+def storeys(heights):
+    """The floors among the heights of a room's parts. A shelf between two floors is neither, and hides neither."""
+    out = []
+    for z in heights:
+        if not out or z - out[-1] > 2:
+            out.append(z)
+    return out
+
+
 class Floors:
     """The open floor of each storey as a walker's width passes through it, bare and with things on it. A way up or down is not
     walked here: each storey is entered where the bare room has its own spots joined."""
@@ -350,6 +359,24 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 over = t.layers[0][2].buffer(-.03).difference(Polygon(L[t.t.on].t.world(top['outline'])).buffer(.01)).area / t.layers[0][2].area
                 if over > .12:
                     say(i, f'{over:.0%} of its foot is past the edge of {t.t.on}')
+    for f in record.get('fires') or []:                # nothing hangs or stands in a flame
+        x, y, z = f['at']
+        c = Point(x, y)
+        r = .22 if f['kind'] == 'candle' else f.get('width', .6) / 2 + .15
+        x, y = (f.get('light_at') or f['at'])[:2]      # a flame in a niche wants the air before it too
+        way = LineString([c, (x, y)]).buffer(r) if c.distance(Point(x, y)) > .01 else c.buffer(r)
+        for i, t in L.items():
+            if t.t.piece['kind'] in ('station', 'hearth') or (t.t.on or '').startswith('light'):
+                continue
+            if any(b > z - .02 and a < z + (.55 if f['kind'] == 'candle' else 1.1) and p.intersects(way) for a, b, p in t.layers):
+                say(i, f"it is in the flame of {f['id']}")
+    for q in record.get('reserves') or []:             # nor before shelves built into a wall: they are looked at and reached into
+        if q['role'] == 'top' and str(q.get('id')).startswith('shelf'):
+            (x, y, z, a), (w, d) = q['position'], q['extent'][:2]
+            front = Polygon(turned([(-w / 2 + .1, 0), (w / 2 - .1, 0), (w / 2 - .1, d / 2 + .45), (-w / 2 + .1, d / 2 + .45)], a) + [x, y])
+            for i, t in L.items():
+                if any(b > z + 1.1 and a < z + 1.8 and p.intersects(front) for a, b, p in t.layers):
+                    say(i, f"it is before {q['id']}, which nobody could reach")
     lids = {i: (t.hi, t.hi + t.t.piece['lid'], t.plan.buffer(-.05)) for i, t in L.items() if t.t.piece.get('lid')}
     for i, (a, b, p) in lids.items():                  # a lid swings clear
         for j, o in L.items():
@@ -394,7 +421,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
-    leaves = [Point(d['at'][:2]).buffer(LEAF) for d in doors]
+    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for d in doors]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
@@ -420,7 +447,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
                            and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
-                if by is None and any(leaf.intersects(body) for leaf in leaves):
+                if by is None and any(abs(z - foot) < 1.5 and leaf.intersects(body) for leaf, foot in leaves):      # a loft over a door is not in its swing
                     by = "the door's leaf"
                 if by is None:
                     xs = cells(body.buffer(-.02), .1)
@@ -450,6 +477,11 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         if t.t.piece['kind'] in ('hung', 'over'):
             for l in lamps(record):
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:
+                    say(i, 'it covers a window')
+            for w in (record.get('windows') or []) if t.t.piece['kind'] == 'hung' else []:      # the whole opening, where the room says how big it is
+                c, h = np.array(w['at']), np.array(w['size']) / 2
+                u = np.array([np.cos(w['yaw']), np.sin(w['yaw'])]) * (h[0] - .04)
+                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(.25, cap_style='flat')) and (i, 'it covers a window') not in faults:
                     say(i, 'it covers a window')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
@@ -550,7 +582,7 @@ def plan(room, record, path, px=90):
     x0, y0 = np.array(record['bounds']['lo'][:2]) if 'bounds' in record else (W.c - W.h).min(0)[:2]
     x1, y1 = np.array(record['bounds']['hi'][:2]) if 'bounds' in record else (W.c + W.h).max(0)[:2]
     floors = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-    floors = [z for i, z in enumerate(floors) if not i or z - floors[i - 1] > 2]
+    floors = storeys(floors)
     w, h = int((x1 - x0) * px), int((y1 - y0) * px)
     im = Image.new('RGB', (w * len(floors) + 12 * (len(floors) - 1), h), (24, 24, 26))
     dr = ImageDraw.Draw(im)

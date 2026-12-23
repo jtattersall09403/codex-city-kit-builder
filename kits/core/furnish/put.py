@@ -149,7 +149,10 @@ class Room:
         self.parts = {}
         for q in record.get('zones') or []:
             lo, hi = np.array(q['lo']), np.array(q['hi'])
-            self.parts[f"zone:{q['zone']}"] = dict(at=[*((lo + hi) / 2)[:2], lo[2]], size=(hi - lo)[:2].tolist())
+            name = f"zone:{q['zone']}"
+            while name in self.parts:                  # the same letter on the next floor up: `zone:A 2`
+                name = f"zone:{q['zone']} {int(name.rpartition(' ')[2]) + 1 if ' ' in name else 2}"
+            self.parts[name] = dict(at=[*((lo + hi) / 2)[:2], lo[2]], size=(hi - lo)[:2].tolist())
         for u in record.get('uses') or []:
             self.parts[u['use']] = dict(at=u['at'], size=u['size'])
         for q in record.get('reserves') or []:
@@ -208,6 +211,11 @@ class Room:
         """The way the wall itself looks, where it runs aslant behind the part's middle (a round lodge, a splayed bay): the nearest side says
         which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
         c, edge, hs = np.array(spot[:2], float), float(np.abs(d) @ half), np.linspace(.5, 1.7, 7)
+        L = float(np.abs((d[1], d[0])) @ half)
+        q = self.stands(d, spot, half, np.linspace(.5, 1.7, 5), np.arange(-L + .05, L, .1))
+        q = q[q > -1]
+        if len(q) and max((np.abs(q - v) < .02).mean() for v in q) > .3:      # square to the room for a third of its length: a door or a window in its middle says nothing else
+            return d
         fan = [turned(d, q) for q in np.radians(np.arange(-40, 41, 2.))]
         for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
             o = np.array([[*(c + d * start), spot[2] + h] for h in hs])
@@ -281,7 +289,10 @@ class Room:
         edge = float(np.abs(d) @ half)
         near = np.full(len(us), -9.)
         for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
-            o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in hs])
+            o = np.empty((len(us), len(hs), 3))
+            o[..., :2] = (spot[:2] + d * start + np.outer(us, t))[:, None]
+            o[..., 2] = spot[2] + np.asarray(hs)
+            o = o.reshape(-1, 3)
             r = np.where(self.world.inside(o), -9., self.world.cast(o, [*d, 0.]) + start).reshape(len(us), -1).min(1)
             near = np.where(near < -1, r, near)
         return near
@@ -346,8 +357,16 @@ class Room:
         near = self.stands(d, spot, half, hs, us)
         level = self.face(d, spot, half, us, near)
         want = -x0 + .01 + max(free, 0) * v
+        shut = []                                      # a window is no wall to hang a thing on
+        for q in (self.record.get('windows') or []) if 'hung' in w else []:
+            c = np.array(q['at'], float)
+            if abs((c - spot)[:2] @ d - level) < .5 and abs(c[2] - spot[2] - (hs[0] + hs[-1]) / 2) < (q['size'][1] + hs[-1] - hs[0]) / 2:
+                u = float((c - spot)[:2] @ t)
+                shut.append((u - q['size'][0] / 2 - .03, u + q['size'][0] / 2 + .03))
         hull = None
         for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
+            if any(left < b and left + width > a for a, b in shut):
+                continue
             q = near[(us > left - .02) & (us < left + width + .02)]
             if len(q) and abs(q.min() - level) < .14 and (q < q.min() + .12).mean() >= .3 and (q > level + .5).mean() < .1:
                 return left + lo
