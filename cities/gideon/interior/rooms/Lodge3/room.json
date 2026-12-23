@@ -7,4 +7,11 @@
 {"position":[0.413,-0.68,2.693],"color":[1,0.639,0.317],"watts":78,"size":0.511}],"doors":[{"slot":"Saxhleel/entry.3","base":"Leaf","kind":"entry","position":[0,-3.204,0,3.141592653589793],"arrival":[0,-2.107,0.028,0]}],"reserves":[{"role":"berth","position":[0.04,2.282,0.008,3.12413936106985],"extent":[2.06,0.832,0.628],"id":"folding-cot","was":"foldingCot","built":false},
 {"role":"foldingCotAccess","position":[-0.774,1.305,0.037,3.12413936106985],"extent":[0.923,0.923,1.868],"id":"folding-cot-access","was":"foldingCotAccess","built":false},
 {"role":"stitchIdle","position":[0.481,-0.596,0.037,0.3141592653589793],"extent":[0.622,0.746,1.882],"id":"stitch-idle","was":"stitchIdle","built":false},
-{"role":"stitchIdleAccess","position":[0.481,-0.596,0.037,0.3141592653589793],"extent":[0.923,0.923,1.868],"id":"stitch-idle-access","was":"stitchIdleAccess","built":false}],"zones":[{"zone":"A","lo":[-2.99,-3.21,0.0],"hi":[3.01,2.99,4.73],"floor":25.7,"headroom":4.73}],"uses":[],"serves":["room-lodge3"],"walls":[]}
+{"role":"stitchIdleAccess","position":[0.481,-0.596,0.037,0.3141592653589793],"extent":[0.923,0.923,1.868],"id":"stitch-idle-access","was":"stitchIdleAccess","built":false}],"zones":[{"zone":"A","lo":[-2.99,-3.21,0.0],"hi":[3.01,2.99,4.73],"floor":25.7,"headroom":4.73}],"uses":[{"use":"eating side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"dye side","at":[-1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"thread side","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"passage","at":[-1.75,-0.0,0.0],"size":[1.5,1.5]},
+{"use":"cloth store","at":[1.75,0.0,0.0],"size":[1.5,1.5]},
+{"use":"mending rail","at":[0.21,0.44,0.0],"size":[0.8,0.5]},
+{"use":"cutting rack","at":[1.78,1.61,0.0],"size":[0.6,0.6]}],"serves":["room-lodge3"],"walls":[]}

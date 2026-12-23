@@ -9,4 +9,12 @@
 {"role":"seat","position":[1.548,-0.571,0.036,-2.0943951023931953],"extent":[0.552,0.567,1.142],"id":"seat","was":"seat","built":false},
 {"role":"seatAccess","position":[0.842,-1.019,0.036,-2.0943951023931953],"extent":[0.923,0.923,1.868],"id":"seat-access","was":"seatAccess","built":false},
 {"role":"watchMarker","position":[1.626,0.399,0.037,-1.5707963267948966],"extent":[0.6,0.613,1.878],"id":"watch-marker","was":"watchMarker","built":false},
-{"role":"watchMarkerAccess","position":[1.626,0.399,0.037,-1.5707963267948966],"extent":[0.923,0.923,1.868],"id":"watch-marker-access","was":"watchMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.07,-3.21,0.0],"hi":[3.03,2.99,4.77],"floor":28.2,"headroom":4.77}],"uses":[],"serves":["room-lodge4"],"walls":[]}
+{"role":"watchMarkerAccess","position":[1.626,0.399,0.037,-1.5707963267948966],"extent":[0.923,0.923,1.868],"id":"watch-marker-access","was":"watchMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.07,-3.21,0.0],"hi":[3.03,2.99,4.77],"floor":28.2,"headroom":4.77}],"uses":[{"use":"eating side","at":[-1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"chart shelf","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"stores","at":[-1.75,-0.0,0.0],"size":[1.5,1.5]},
+{"use":"sea bag","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"water side","at":[1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"watch side","at":[1.75,0.0,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[-0.0,1.15,0.0],"size":[1.5,1.5]},
+{"use":"channel desk","at":[2.03,-0.81,0.0],"size":[1.4,1.4]}],"serves":["room-lodge4"],"walls":[]}

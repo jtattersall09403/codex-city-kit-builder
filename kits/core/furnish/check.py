@@ -90,7 +90,8 @@ class Floors:
     """The open floor of each storey as a walker's width passes through it, bare and with things on it. A way up or down is not
     walked here: each storey is entered where the bare room has its own spots joined."""
 
-    def __init__(self, room, spots):
+    def __init__(self, room, spots, meant=()):
+        """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
         z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
         self.z = [q for i, q in enumerate(z) if not i or q - z[i - 1] > 2]
@@ -107,7 +108,7 @@ class Floors:
                 ok[ok] = ~W.inside(np.column_stack((g[ok], np.full(ok.sum(), q + h))))
             self.bare.append(ok.reshape(n))
         self.spots = spots
-        self.first = self.maps(())
+        self.first = [[w[0], b[1]] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
 
     def maps(self, things):
@@ -246,6 +247,10 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         if t.t.on is None and t.t.piece['kind'] not in ('hung', 'over'):
             xy = cells(t.layers[0][2])
             down = world.cast(np.column_stack((xy, np.full(len(xy), t.lo + .2))), [0, 0, -1])
+            for q in ((.03, 0), (-.03, 0), (0, .03), (0, -.03)):      # a gap between two boards is no hole
+                gap = down > .23
+                if gap.any():
+                    down[gap] = np.minimum(down[gap], world.cast(np.column_stack((xy[gap] + q, np.full(gap.sum(), t.lo + .2))), [0, 0, -1]))
             off = np.abs(down - .2)
             if (off > .03).mean() > .1:
                 say(i, f'its foot has no level floor under it ({off.max():.2f} m off)')
@@ -281,10 +286,11 @@ def check(record, furnish, solids, pieces=None, drawn=None):
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
              **{u['use']: (u['at'], max(min(u['size']) / 2, .6)) for u in record.get('uses') or []}}
     sat = [t for t in L.values() if t.t.piece['kind'] == 'seat']                 # where a seat stands is come to as a seat, below
-    stations = {q.get('id') for q in record.get('reserves') or [] if q['role'].endswith('station')}
-    spots = {k: v for k, v in spots.items() if k not in stations or not any(t.plan.distance(Point(v[0][:2])) < .3 for t in sat)}
-    floors = Floors(room, spots)
+    held = [np.array(q['position'][:2]) for q in record.get('reserves') or []]       # a check that is itself a reserve's spot, with the seat now on it
+    spots = {k: v for k, v in spots.items() if k == 'the room' or k.startswith('door ') or not any(np.linalg.norm(q - v[0][:2]) < .1 for q in held)
+             or not any(t.plan.distance(Point(v[0][:2])) < .3 for t in sat)}
     solid = [t for t in L.values() if t.lo < t.t.pose[2] + 1.9]
+    floors = Floors(room, spots, [t for t in solid if 'fills' in (t.t.row.get('put') or {})])
     lost, now = floors.lost(solid)
     if lost:                                           # said of the thing in the way, where one is
         found = False
@@ -309,6 +315,9 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         for e in k.get('enter') or k.get('use'):
             v, c = o.way(e['side']), o.middle()
             ref = (base or t).plan
+            if o.on and not base:                      # in a hearth or on a ledge: used from its edge, not from the pot's
+                c0, h0 = room.spot(o.on)
+                ref = shapely.unary_union([ref, shapely.box(*(c0[:2] - h0), *(c0[:2] + h0))])
             g = np.concatenate([np.array(q.exterior.coords) for q in getattr(ref, 'geoms', [ref])])
             xy = c + v * (float((g @ v).max() - c @ v) + (WORK + .05 if works else .36))
             a, first = np.arctan2(v[1], v[0]), None

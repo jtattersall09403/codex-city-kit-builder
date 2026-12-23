@@ -73,6 +73,18 @@ class Furnish(unittest.TestCase):
             self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
             self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
 
+    def test_berth_drawn_end_on(self):
+        """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
+        r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
+        faults, room = tried(room=r)
+        self.assertEqual(faults, [])
+        self.assertTrue(np.allclose(np.abs(room.things['bed'].way('+x')), (1, 0), atol=1e-3))
+
+    def test_boards_with_gaps(self):
+        """A floor of boards with narrow gaps is level."""
+        boards = [((x, 2, -.1), (.23, 4.4, .2), I) for x in np.arange(-.1, 5.2, .25)] + [((2.5, 2, -.3), (5.4, 4.4, .2), I)] + SOLIDS[1:]
+        self.assertEqual(check(ROOM, dict(things=copy.deepcopy(THINGS)), boards)[0], [])
+
     def test_facing(self):
         for own in ('+x', '-y'):
             from furnish.put import OWN

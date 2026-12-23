@@ -362,15 +362,22 @@ class Room:
         p = self.part(w['fills'])
         if 'turn' not in p:
             raise Unput(f"'{w['fills']}' is no reserved spot: `fills` takes a reserve's id")
-        look = np.array([-sin(p['turn']), cos(p['turn'])])      # a reserve looks along its own +y, into the room
-        ways = [e['side'] for e in piece.get('enter', [])] if piece['kind'] == 'bed' else [piece['front']]
+        look, e = np.array([-sin(p['turn']), cos(p['turn'])]), p['extent']      # a reserve looks along its own +y, into the room
+        if piece['kind'] == 'bed' and e[1] > e[0] + .3:        # a berth drawn end on: it is got onto from its long side, the one with more room before it
+            e = [e[1], e[0]]
+            side = np.array([look[1], -look[0]])
+            o = np.array([[*(p['at'][:2] + look * u), p['at'][2] + h] for u in (-.5, 0, .5) for h in (.5, .9, 1.3)])
+            look = max((side, -side), key=lambda v: float(np.median(self.world.cast(o, [*v, 0.]))))
+        ways = [q['side'] for q in piece.get('enter', [])] if piece['kind'] == 'bed' else [piece['front']]
         a = facing(ways[-1 if w.get('head') == 'left' else 0], look)
         t = np.array([look[1], -look[0]])
         W, D = sum(self._extent(piece, a, t)), sum(self._extent(piece, a, look))
-        if W > p['extent'][0] + .12 or D > p['extent'][1] + .12:
-            raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {p['extent'][0]:.2f} by {p['extent'][1]:.2f}")
+        if W > e[0] + .12 or D > e[1] + .12:
+            raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {e[0]:.2f} by {e[1]:.2f}")
         m = turned(piece['middle'], a)
-        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2], a], None
+        o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
+        off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
+        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']
