@@ -5,19 +5,26 @@ and the second layer of stores, hangings and mats. A wish says what, in which pa
 spot of that part and keeps the first that passes the whole furnishing check, so no wish can shut a way or cross a window. Hangings go as far from
 each other as they can, floor things go beside something. dressing.json is then the room: change a row there by hand and it stays.
 --more keeps all of it and only fills the walls and floors still bare.
+
+A run may be stopped at any time and started again: every place found is written to a journal at once (`JOURNAL`, not in the repository), under a key
+made of all it depends on (the room, the check's own code, what already stands there and the wish). The next run reads those back in no time and goes on
+from the first it does not know, so after a change only what follows from the change is searched for again.
 """
-import json, sys, time
+import hashlib, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from math import cos, sin
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[3]
+os.environ.setdefault('OMP_NUM_THREADS', '1')            # four rooms at once on four cores
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
 import numpy as np                                      # noqa: E402
 from furnish.put import Drawn, Unput, goods_run, lay    # noqa: E402
 
 OUT = HERE.with_name('dressing.json')
+JOURNAL = Path(os.environ.get('DRESS_JOURNAL', ROOT / 'work/tsonac-dressing'))
+BIG = 'MasonWest', 'QuayHouse', 'Xanmeer', 'MarketHomes', 'CarversHomes'      # the longest first, so that none is left running alone at the end
 HEIGHT = {'wall shelf': 1.55, 'cloak pegs': 1.55, 'woven panel': 1.5, 'woven star': 1.8, 'flat basket': 1.75, 'feather hanging': 1.65}
 ALONG = (.5, 0, 1, .25, .75, .12, .88, .37, .63)
 
@@ -225,7 +232,6 @@ BARE = {'CarversYard': (('A', 'w', 'its stone shelf and lamp are built into it')
 
 
 # ---- the finder
-SOFT = 'blank for', 'it is bare', 'nothing lies on it'      # what this file is here to mend: not a reason to refuse a thing
 
 
 def shape(p, high):
@@ -271,18 +277,41 @@ def dress(name, more=False):
     wishes = [] if more else WISHES[name]
     P, rows, fits, lost, tried, misses = dict(T['pieces']), body['things'], [], [], {}, 0
 
+    JOURNAL.mkdir(parents=True, exist_ok=True)
+    log, known = JOURNAL / f'{name}.jsonl', {}
+    for line in log.read_text().splitlines() if log.exists() else ():
+        try:
+            q = json.loads(line)
+            known[q['key']] = q
+        except ValueError:                              # the line it was stopped in
+            pass
+    code = b''.join((ROOT / 'kits/core/furnish' / f).read_bytes() for f in ('put.py', 'check.py', 'table.json'))
+
     def ready():
         rec = export.record(name, r, [], {})
         needs.mark(name, rec)
         solid = [(c, s, R) for c, s, R in F.boxes(r)]
         dr = F.drawn(r)
-        return rec, solid, dr, Drawn(dr, solid)
-    rec, solid, dr, world = ready()
+        plain = {k: v for k, v in rec.items() if k != 'refs'}
+        mark = hashlib.sha1(code + json.dumps(plain, sort_keys=True, default=str).encode() + np.round(np.asarray(dr, float), 3).tobytes()).hexdigest()
+        return rec, solid, mark, Drawn(dr, solid)
+    rec, solid, mark, world = ready()
     body['left_free'] = F.spared(name, rec, body)
-    every = lambda more: C.check(rec, dict(body, things=[*json.loads(json.dumps(rows)), *more]), solid, pieces=dict(T, pieces=P), drawn=dr)
-    faults = lambda more: [f for f in every(more)[0] if not any(k in f[1] for k in SOFT)]
+    every = lambda more, full=True: C.check(rec, dict(body, things=[*json.loads(json.dumps(rows)), *more]), solid, pieces=dict(T, pieces=P), drawn=world, full=full)
+    faults = lambda more: every(more, False)[0]
 
     def find(q, row, piece, only=None):
+        ask = json.dumps([mark, rows, {k: v for k, v in q.items() if k != 'why'}, {k: v for k, v in row.items() if k != 'why'}, piece['size'], fits], sort_keys=True, default=str)
+        key = hashlib.sha1(ask.encode()).hexdigest()
+        if key not in known:
+            k, pose = search(q, row, piece, only)
+            known[key] = dict(key=key, put=k and k['put'], pose=pose)
+            with open(log, 'a') as f:
+                f.write(json.dumps(known[key]) + '\n')
+        got = known[key]
+        return (dict(row, put=got['put']), got['pose']) if got['put'] else (None, None)
+
+    def search(q, row, piece, only=None):
         room, _ = lay(rec, [k for k in rows if k.get('put')], world, P)
         L = {i: C.Laid(t) for i, t in room.things.items()}
         kind = piece['kind']
@@ -326,12 +355,12 @@ def dress(name, more=False):
         spot = [q['fit'], q['args'], round(x, 3), round(y, 3), round(z - foot, 3), round(a, 4)]
         fits.append(dict(fit=spot, why=q['why']))
         rooms.stand(r, spot)
-        rec, solid, dr, world = ready()
+        rec, solid, mark, world = ready()
         if faults([]) or [w for w in rec['faults'] if w not in old]:    # the drawn piece, not its outline, has the last word
             lost.append(f"{q['fit']}: {(faults([]) or rec['faults'])[0]}")
             r.items.pop()
             fits.pop()
-            rec, solid, dr, world = ready()
+            rec, solid, mark, world = ready()
     for q in (k for k in wishes if 'piece' in k):
         piece = P[q['piece']]
         kind = piece['kind']
@@ -378,6 +407,8 @@ def dress(name, more=False):
             q = dict(zones=sorted({k for k in room.parts if k.startswith('zone:')} - {q['at'] for q in body['left_free']}), near=())
             row = dict(id=f'floor-{i}', role='goods', put=dict(against='n'), wide=(1.5, 1.0, .7)[min(misses, 2)], goods=kind, owner=HANG[name][0][1], amount='some', why=why)
             only = None
+            if not q['zones']:                          # every part of it is kept open, and says why
+                break
         else:
             break
         k, _ = find(q, row, P[row['piece']] if 'piece' in row else goods_run(row), only)
@@ -403,15 +434,22 @@ def goods_row(id, on, q):
 def main(names):
     from interior import rooms                          # noqa: F401
     more = '--more' in names
-    names = [n for n in names if n != '--more']
+    names = [n for n in names if n != '--more'] or list(WISHES)
+    names.sort(key=lambda n: BIG.index(n) if n in BIG else 9)
+    broken = []
     with ProcessPoolExecutor(4) as ex:
-        for job in as_completed([ex.submit(dress, n, more) for n in names or list(WISHES)]):      # each room is kept the moment it is done
+        for job in as_completed([ex.submit(dress, n, more) for n in names]):      # each room is kept the moment it is done
+            if job.exception():                         # the others are still worth having
+                broken.append(job.exception())
+                continue
             name, got, lost, s = job.result()
             have = json.loads(OUT.read_text()) if OUT.exists() else {}      # read again: a hand may have edited another room since
             have[name] = got
             print(f"{name:17} {len(got['fits'])} fittings, {len(got['things'])} rows, {s} s; no place for: {', '.join(lost) or 'nothing'}", flush=True)
             text = ',\n'.join(f'"{k}": {{"fits": [\n' + ',\n'.join('  ' + json.dumps(q) for q in v['fits']) + '\n ], "things": [\n' + ',\n'.join('  ' + json.dumps(q) for q in v['things']) + '\n ]}' for k, v in sorted(have.items()))
             OUT.write_text('{' + text + '}\n')
+    if broken:
+        raise broken[0]
 
 
 if __name__ == '__main__':

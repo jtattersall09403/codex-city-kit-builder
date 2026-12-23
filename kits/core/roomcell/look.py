@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 AMBIENT = .10
 
 
-def material(name, tex, cutouts=('reed',)):
+def material(name, tex, cutouts=('reed', 'soft')):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     t = m.node_tree

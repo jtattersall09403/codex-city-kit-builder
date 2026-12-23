@@ -335,7 +335,8 @@ class Piece:
             va, vb = (v0 + per * i / n) / s, (v0 + per * (i + 1) / n) / s
             ua, ub = 0, L / s
             if mat == 'timber':                        # round the pole and back, so no seam shows
-                f = lambda k: 1 - (1.01 + .3 * (v0 * 7 % 1 > .5) + .28 * (1 - abs(2 * k / n - 1))) / 2
+                m = (n + 1) // 2                        # turned back at a corner, or an odd pole has one side drawn from a single row
+                f = lambda k: 1 - (1.01 + .3 * (v0 * 7 % 1 > .5) + .28 * (k / m if k <= m else (n - k) / (n - m))) / 2
                 va, vb, ua, ub = f(i), f(i + 1), v0, v0 + L / 2
             uv = [(ua, va), (ua, vb), (ub, vb), (ub, va)]
             if uvw:

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'kits/core'))
 import numpy as np                                      # noqa: E402
-from sheets import field, glass, metal, trim, wood                    # noqa: E402
+from sheets import field, glass, metal, soft, trim, wood      # noqa: E402
 from sheets.field import N, cavity, ease, grain, mix, noise      # noqa: E402
 from sheets.masonry import Plaster, Stone, of, plaster, stone      # noqa: E402
 
@@ -104,8 +104,8 @@ PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((158, 132, 92), .5)
 
 OWN = dict(slab=(slab, .35), rock=(rock, .75))      # and how far each is brought to the depth of the game's own stone
 ALL = {**{k: ('stone', v) for k, v in STONES.items()}, **{k: ('plaster', v) for k, v in PLASTERS.items()}, 'timber': ('timber', TIMBER),
-       'slab': ('own', None), 'rock': ('own', None), **{k: ('trim', None) for k in trim.SHEETS}, 'bits': ('bits', METALS), 'glass': ('glass', PANE)}
-USES = dict(stone=('masonry.py',), plaster=('masonry.py',), timber=('wood.py',), own=(), trim=('trim.py', 'carve.py'), bits=('trim.py', 'metal.py'), glass=('masonry.py', 'glass.py'))
+       'slab': ('own', None), 'rock': ('own', None), **{k: ('trim', None) for k in trim.SHEETS}, 'bits': ('bits', METALS), 'glass': ('glass', PANE), 'soft': ('soft', soft.Soft())}
+USES = dict(stone=('masonry.py',), plaster=('masonry.py',), timber=('wood.py',), own=(), trim=('trim.py', 'carve.py'), bits=('trim.py', 'metal.py'), glass=('masonry.py', 'glass.py'), soft=('soft.py',))
 
 
 def mark(name):
@@ -116,7 +116,7 @@ def mark(name):
 def one(job):
     out, name = job
     kind, look = ALL[name]
-    r = dict(stone=stone, plaster=plaster, timber=wood.timber, bits=lambda _: bits(), glass=lambda k: glass.window(k, 512))[kind](look) if look else (OWN[name][0] if kind == 'own' else trim.SHEETS[name])()
+    r = dict(stone=stone, plaster=plaster, timber=wood.timber, bits=lambda _: bits(), glass=lambda k: glass.window(k, 512), soft=soft.soft)[kind](look) if look else (OWN[name][0] if kind == 'own' else trim.SHEETS[name])()
     if kind == 'own':
         shine = r[2] if np.ndim(r[2]) else np.full(r[1].shape, r[2], 'f4')
         r = (*field.develop(np.asarray(r[0], 'f4').clip(0, 1), r[1], shine, r[3], 'stone', OWN[name][1]), r[3])

@@ -127,8 +127,8 @@ class Floors:
         self.lo = lo
         n = np.ceil((hi - lo) / CELL).astype(int)
         g = np.stack(np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing='ij'), -1).reshape(-1, 2) * CELL + lo + CELL / 2
-        self.bare = []
-        for q in self.z:
+        self.bare = W.memo.setdefault(('floors', tuple(self.z), *lo, *n), [])
+        for q in self.z if not self.bare else ():
             up = np.array([W.cast(np.column_stack((g, np.full(len(g), q + .3))), [0, 0, -1])])[0]
             ok = np.abs(up - .3) < .12
             ok &= W.cast(np.column_stack((g, np.full(len(g), q + .3))), [0, 0, 1]) > TALL - .3       # under the steps of an arch he does not pass
@@ -233,8 +233,9 @@ def loose(record, furnish):
     return out
 
 
-def check(record, furnish, solids, pieces=None, drawn=None):
-    """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
+def check(record, furnish, solids, pieces=None, drawn=None, full=True):
+    """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room. To try many things in one room, give the same `Drawn` each
+    time as `drawn`, which remembers what was measured of the building, and `full=False`, which leaves out whether the room is still bare."""
     T = pieces or table()
     P = T['pieces']
     rows = furnish['things']
@@ -262,7 +263,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             if 'goods' in T and r.get('goods') and (lies is None or how not in lies):
                 say(r['id'], f"no goods of that kind lie there: {dict(top='on a top', floor='on the floor along a wall', wall='on a wall')[how]} go {', '.join(k for k, v in T['goods'].items() if how in v)}")
     faults += loose(record, furnish)
-    world = Boxes(solids) if drawn is None else Drawn(drawn, solids)
+    world = drawn if isinstance(drawn, Boxes) else Boxes(solids) if drawn is None else Drawn(drawn, solids)
     room, why = lay(record, [r for r in rows if r.get('put')], world, P)
     for i, w in why.items():
         say(i, w)
@@ -383,7 +384,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     lost, now = floors.lost(solid)
     if lost:                                           # said of the thing in the way, where one is
         found = False
-        for i, t in L.items():
+        for i, t in L.items() if full else ():
             if t.flat or t.t.on in L:
                 continue
             freed = [k for k in lost if k not in floors.lost([q for q in solid if q is not t and q.t.on != i])[0]]
@@ -455,7 +456,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         if not any(np.linalg.norm(p - l['at']) < l['radius'] for l in lamps(record) if l['kind'] != 'daylight') and not any(
                 np.linalg.norm(p - q) < REACH for q in lit) and u['use'] not in free:
             say(u['use'], 'it is dark at night: no lamp or fire reaches it')
-    for part, side, long, height in blank(record, room):
+    for part, side, long, height in blank(record, room) if full else ():
         if (part, side) not in free and part not in free:
             say(part, f'its {side} wall is blank for {long:.1f} m at eye height: hang something, stand something tall there, or say in `left_free` why it is bare')
     # what the room is for
@@ -469,10 +470,10 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             say(q['id'], f"no bed fills it{', and ' + str(q['sleeper']) + ' sleeps there' if q.get('sleeper') else ''}")
     bare = [i for i, t in room.things.items() if t.piece['tops'] and t.piece['kind'] in ('table', 'shelf') and not any(
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
-    for i in bare:
+    for i in bare if full else ():
         say(i, 'nothing lies on it: give it a `goods` row, or say in `left_free` why it is empty')
     n, least, most = fullness(room)
-    if n < least:
+    if full and n < least:
         say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a room this big: more of what these people own, "
                     'goods along a wall, things hung up')
     for r in furnish.get('left_free') or []:

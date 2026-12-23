@@ -19,6 +19,24 @@ RELATIONS = ('against', 'corner', 'fills', 'at', 'on', 'hung', 'over', 'middle')
 STANDS = .36                                           # from an edge to the middle of whoever stands at it
 
 
+def once(f):
+    """The building stands still while things are tried in it: what was measured of it once is remembered with it, refusals too."""
+    def g(self, *a):
+        memo = self.world.memo
+        key = (f.__name__, *(v.tobytes() if isinstance(v, np.ndarray) else np.asarray(v, float).tobytes() for v in a))
+        if key not in memo:
+            try:
+                memo[key] = f(self, *a), None
+            except Unput as e:
+                memo[key] = None, str(e)
+        got, no = memo[key]
+        if no is not None:
+            raise Unput(no)
+        return got
+    g.__doc__ = f.__doc__
+    return g
+
+
 ROWS = dict(against=(.5, 1.1), corner=(.5, 1.1), hung=(.16, .7))      # how deep and how tall a run of goods is taken to be
 
 
@@ -50,7 +68,7 @@ class Boxes:
     """The room's solids as oriented boxes: rows of (middle, size, turn matrix whose columns are the box's own axes)."""
 
     def __init__(self, rows):
-        rows = list(rows)
+        rows, self.memo = list(rows), {}
         self.c = np.array([r[0] for r in rows], float).reshape(-1, 3)
         self.h = np.array([r[1] for r in rows], float).reshape(-1, 3) / 2
         self.R = np.array([r[2] for r in rows], float).reshape(-1, 3, 3)
@@ -180,6 +198,7 @@ class Room:
         p = self.part(name)
         return np.array(p['at'], float), np.array(p['size'], float) / 2
 
+    @once
     def wall(self, d, spot, width, heights, starts=(0.,)):
         """The wall seen along d from a line `width` wide about a spot: its distance from the spot's middle, and the way it truly looks."""
         d = np.asarray(d, float)
@@ -207,6 +226,7 @@ class Room:
             return None, n
         return float(near.min()), d
 
+    @once
     def true(self, d, spot, half):
         """The way the wall itself looks, where it runs aslant behind the part's middle (a round lodge, a splayed bay): the nearest side says
         which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
@@ -244,10 +264,26 @@ class Room:
         kind = [k for k in RELATIONS if k in w]
         if len(kind) != 1:
             raise Unput(f"`put` gives one of {', '.join(RELATIONS)}: a pose with no relation is not taken")
-        pose, on = getattr(self, '_' + kind[0])(piece, w)
+        how = getattr(self, '_' + kind[0])
+        if kind[0] in ('against', 'hung', 'corner', 'fills') and not any(n in self.things for n in needs(row)):      # placed by the building alone
+            pose, on = self._fixed(kind[0], json.dumps([w, piece['size'], piece['middle'], piece['front'], piece['kind']], sort_keys=True), how, piece, w)
+        else:
+            pose, on = how(piece, w)
         t = Thing(row, piece, [round(float(pose[0]), 3), round(float(pose[1]), 3), round(float(pose[2]), 3), round(float(pose[3]) % (2 * pi), 4)], on)
         self.things[t.id] = t
         return t
+
+    def _fixed(self, kind, key, how, piece, w):
+        memo = self.world.memo
+        if (kind, key) not in memo:
+            try:
+                memo[kind, key] = how(piece, w), None
+            except Unput as e:
+                memo[kind, key] = None, str(e)
+        got, no = memo[kind, key]
+        if no is not None:
+            raise Unput(no)
+        return got
 
     def _extent(self, piece, a, d):
         """How far the piece turned by a reaches both ways along d from its own origin."""
@@ -271,6 +307,7 @@ class Room:
         z0 = [p['at'][2] for p in self.parts.values() if not p.get('door') and p['at'][2] < z + .01]
         return d, np.array([*c, max(z0, default=0.)]), np.abs(np.array([d[1], -d[0]])) * L / 2
 
+    @once
     def run(self, d, spot, half, hs):
         """How far the part's wall goes from its middle to its left and to its right: to what is built across it from top to foot."""
         t = np.array([d[1], -d[0]])
@@ -283,6 +320,7 @@ class Room:
                 out = [max(x, min(L, float(self.world.cast(o, [*v, 0.]).max()))) for x, v in zip(out, (-t, t))]
         return out if sum(out) else [L, L]
 
+    @once
     def stands(self, d, spot, half, hs, us):
         """How far the wall is at each place along it. What is built before the wall is nearer; where nothing can stand it is none."""
         t = np.array([d[1], -d[0]])
@@ -297,6 +335,7 @@ class Room:
             near = np.where(near < -1, r, near)
         return near
 
+    @once
     def face(self, d, spot, half, us, near):
         """How far the wall itself is, seen along d: a ledge or an oven stands before it, a window's bay and the next room behind it. Where the
         zone the spot is in has its edge there, that is the wall; else it is what most of the part has at eye height. Behind a wall that
@@ -382,6 +421,7 @@ class Room:
                     return left + lo
         raise Unput(f'no {width:.2f} m of that wall is free: something is built before every part of it')
 
+    @once
     def leans(self, d, spot, half, us):
         """At which places along it the wall leans out evenly from its foot to the height of an eye, as the side of a ship does, its stringers
         and frames no more than a hand proud."""

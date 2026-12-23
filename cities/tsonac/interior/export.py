@@ -33,10 +33,11 @@ LOOKS = {k: dict(sheet=f'TsoIn_{k}', **v) for k, v in dict(
     ashlar=dict(gloss=40, spec=.5), slab=dict(gloss=55, spec=.7), trim=dict(gloss=40, spec=.5),
     flags=dict(gloss=80, spec=1.), rubble=dict(gloss=30, spec=.4), paving=dict(gloss=70, spec=.8), plaster=dict(gloss=20, spec=.25), bits=dict(**metal.LOOK, solid='metal'),
     timber=dict(gloss=30, spec=.4, solid='wood'), reed=dict(gloss=30, spec=.4, cutout=True, solid='wood'),
+    soft=dict(gloss=12, spec=.12, cutout=True),
     basalt=dict(gloss=60, spec=.7), rock=dict(gloss=30, spec=.4), ivory=dict(gloss=60, spec=.8), velothi=dict(gloss=35, spec=.4),
     glass=dict(gloss=40, spec=.4, glow=1.), sky=dict(gloss=10, spec=0., glow=1.), water=dict(gloss=120, spec=1.4)).items()}
 FLAT = dict(sky=((170, 186, 200), (.80, .90, 1.)), water=((14, 22, 19), None))
-SIZE = dict(ashlar=2048, trim=2048, flags=2048, reed=2048, glass=512)   # every other sheet is 1024
+SIZE = dict(ashlar=2048, trim=2048, flags=2048, reed=2048, soft=2048, glass=512)   # every other sheet is 1024
 
 
 def name_of(key):
