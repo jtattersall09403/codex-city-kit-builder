@@ -4,12 +4,12 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 
 **The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 4.
 
-**Middle room:** 15,548 triangles and 121 draws. **Pieces:** 800 models, middle 221 triangles, most 3,111.
+**Middle room:** 14,005 triangles and 121 draws. **Pieces:** 828 models, middle 206 triangles, most 3,111.
 
 | Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |
 |---|---|---|---|---|---|---|---|
 | ApothecaryStores | 8,041 | 79 | 32 | 23 | 10 | 43.3 | 5 |
-| CaravanHouse | 17,530 | 155 | 64 | 47 | 9 | 43.3 | 9 |
+| CaravanHouse | 13,094 | 148 | 64 | 47 | 9 | 43.3 | 9 |
 | CartStore | 5,991 | 84 | 32 | 21 | 8 | 26.7 | 5 |
 | CarversHomes | 36,186 | 224 | 85 | 68 | 9 | 43.3 | 8 |
 | CarversYard | 2,768 | 41 | 17 | 15 | 6 | 30.0 | 2 |
@@ -18,17 +18,17 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | ElderEast | 25,531 | 133 | 49 | 41 | 10 | 43.3 | 6 |
 | ElderWest | 18,880 | 132 | 49 | 44 | 9 | 43.3 | 7 |
 | FruitReturn | 8,472 | 75 | 36 | 22 | 8 | 32.7 | 6 |
-| GamMeeshHouse | 13,167 | 142 | 53 | 42 | 10 | 45.3 | 7 |
+| GamMeeshHouse | 7,668 | 142 | 53 | 42 | 11 | 47.3 | 6 |
 | HighWatch | 6,885 | 105 | 44 | 30 | 11 | 43.4 | 7 |
-| HuntersHouse | 8,461 | 139 | 61 | 37 | 8 | 35.3 | 8 |
+| HuntersHouse | 8,461 | 139 | 61 | 37 | 8 | 35.3 | 9 |
 | ListeningRoom | 15,548 | 121 | 51 | 39 | 9 | 41.3 | 6 |
 | LowWatch | 3,622 | 74 | 29 | 23 | 8 | 39.3 | 5 |
 | MarketHomes | 21,272 | 196 | 69 | 60 | 11 | 43.4 | 7 |
-| MasonEast | 19,494 | 108 | 44 | 36 | 10 | 45.3 | 5 |
-| MasonWest | 23,698 | 187 | 86 | 64 | 12 | 49.3 | 11 |
+| MasonEast | 13,546 | 108 | 44 | 36 | 10 | 45.3 | 5 |
+| MasonWest | 20,700 | 187 | 86 | 64 | 12 | 49.3 | 11 |
 | QuarryBunks | 14,312 | 113 | 56 | 25 | 11 | 47.3 | 8 |
 | QuarryHouse | 10,604 | 66 | 35 | 24 | 10 | 37.3 | 7 |
-| QuayHouse | 22,920 | 273 | 107 | 70 | 9 | 43.3 | 8 |
+| QuayHouse | 15,046 | 272 | 108 | 71 | 9 | 43.3 | 9 |
 | RaftStore | 14,005 | 91 | 47 | 34 | 10 | 45.3 | 4 |
 | SapSeller | 21,270 | 131 | 54 | 39 | 10 | 45.3 | 6 |
 | SmokeHouse | 22,533 | 118 | 57 | 29 | 10 | 37.3 | 6 |

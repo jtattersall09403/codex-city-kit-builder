@@ -294,7 +294,7 @@ def HighWatch():
     r.beams('log', 2.75, [(0, 3.2, 10, 'x')])
     r.use('eat', 5.6, 1.5, 7.2, 2.5, 'n', h=.8, who='the watch', id='watch-table')
     r.use('store', 8.2, 5.7, 9.8, 6.7, 's', who='the watch', id='pitchers')
-    eye(r, 'door', 9.3, 1.6, 2, 5)
+    eye(r, 'door', 8.6, .7, 3.6, 6)
     eye(r, 'tank', 1.6, 2.6, 6, 6)
     return r
 
@@ -312,7 +312,7 @@ CCCCCCCCCDDDD
 CCCCCCCCCDDDD
 CCCCCCCCCDDDD
 CCCCCCCCCDDDD
-'''.replace('.', ' '), dict(C=Z('home', 'pole', 3.0), D=Z('lined', 'mat', 3.0)))
+'''.replace('.', ' '), dict(C=Z('mason', 'pole', 3.0), D=Z('lined', 'mat', 3.0)))
     r.mark(3, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(9, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(7, 5, 'n', 'niche', 'lamp')
@@ -356,7 +356,7 @@ AAAAAAAAA
 AAAAAAAAA
 AAAAAAAAA
 AAAAAAAAA
-''', dict(A=Z('work', 'plank', 3.05), B=Z('home', 'pole', 3.0), C=Z('home', 'pole', 3.0)))
+''', dict(A=Z('work', 'plank', 3.05), B=Z('mason', 'pole', 3.0), C=Z('mason', 'pole', 3.0)))
     r.mark(5, 3, 'n', 'opening', n=2, w=1.22, h=2.2)
     r.mark(4, 5, 'e', 'opening', n=2, w=1.22, h=2.2)
     start(r)
@@ -405,8 +405,8 @@ AAAAAAA
 AAAAAAA
 AAAAAAA
 AAAAAAA
-''', dict(A=Z('home', 'plank', 3.0)))
-    u = new('GamMeeshHouse', box(7, 5, 'B'), dict(B=Z('home', 'pole', 2.7)))
+''', dict(A=Z('smith', 'plank', 3.0)))
+    u = new('GamMeeshHouse', box(7, 5, 'B'), dict(B=Z('smith', 'pole', 2.7)))
     r.flight(u, 1, 3, 4, 2, 'e', open='r', tread=.235, cut='lamp')
     r.mark(6, 4, 'n', 'niche', 'shelf')
     start(r)
@@ -637,7 +637,7 @@ BBBBCCCC
 BBBBCCCC
 BBBBBBBB
 BBBBBBBB
-''', dict(B=Z('home', 'pole', 2.8), C=Z('home', 'pole', 2.8)))
+''', dict(B=Z('caravan', 'pole', 2.8), C=Z('caravan', 'pole', 2.8)))
     r.zones['A']['wall'] = 'lined'
     r.flight(u, 4, 0, 4, 2, 'w', open='r', tread=.235, cut='lamp')
     start(r)
@@ -683,7 +683,7 @@ WWWWWEEE
 WWWWDDDD
 WWWWDDDD
 WWWWDDDD
-'''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('home', 'pole', 2.8), W=Z('home', 'pole', 2.8), E=Z('home', 'pole', 2.8)))
+'''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('quay', 'pole', 2.8), W=Z('quay', 'pole', 2.8), E=Z('quay', 'pole', 2.8)))
     r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
     r.flight(u, 0, 1, 2, 4, 'n', open='r', tread=.235, cut='shelf')
     start(r)
@@ -692,6 +692,7 @@ WWWWDDDD
     r.free('counter', (3,), 5.2, 5.35, 0, face='scales')
     r.fit('oven', (1.7,), 3, 6, 'n', dx=.6)
     r.free('hangpole', (2.4,), 6.6, 4.6, z=2.3)
+    r.free('lantern', (.8,), 7.6, 1.6, z=2.2)          # over the long table
     r.fit('bench', (3,), 7, 0, 's', dx=-.6)
     r.fit('bench', (3,), 9, 3, 'e', dx=0)
     r.use('sell', 5.4, 5.5, 8, 6.4, 's', fill=0, who='the innkeeper', id='behind-counter')

@@ -116,7 +116,7 @@ def lights(room, most=None):
     lamp = {id(k): near_(k) for k in left}
     want = set(range(len(used)))
     while left:                                        # fires, then a flame for each part used after dark, then whatever shows most that is still dim
-        k = left.pop(0) if left[0]['kind'] in ('fire', 'cold', 'well') else left.pop(max(range(len(left)), key=lambda i: (len(want & lamp[id(left[i])]), (dim & (away[id(left[i])] < .8)).sum(), -i)))
+        k = left.pop(0) if rank[id(left[0])] < 1 else left.pop(max(range(len(left)), key=lambda i: (len(want & lamp[id(left[i])]), (dim & (away[id(left[i])] < .8)).sum(), -i)))
         reach, power, colour, shadow = LIGHTS[k['kind']]
         reach = k.get('reach', reach)
         p = np.array(k['at'])
