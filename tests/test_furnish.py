@@ -63,6 +63,8 @@ class Furnish(unittest.TestCase):
         self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')
         self.says(tried(drop=('panel',)), 'zone:A', 'its e wall is blank')
         self.says(tried(room=dict(ROOM, lights=ROOM['lights'][:1])), 'eat', 'dark at night')
+        fire = dict(ROOM, lights=ROOM['lights'][:1], fires=[dict(id='h', kind='hearth', at=[4.5, 3.5, 0], light=True)])
+        self.assertEqual(tried(room=fire)[0], [])
         self.says(tried(drop=('stores', 'star', 'panel', 'baskets', 'chest')), 'room', 'it is bare')
         rows = [r for r in copy.deepcopy(THINGS) if r['id'] not in ('panel', 'meal')]
         free = [dict(id='a', at='zone:A', wall='e', why='the kiln side'), dict(id='b', at='table', why='she clears it')]
