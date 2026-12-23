@@ -22,7 +22,7 @@ class City:
   if changed:
    changed=Path(changed).resolve();new=json.loads((changed/'atlas/city.json').read_bytes());note=json.loads((changed/'changed.json').read_text())
    self.made=set(note['changed']);self.add(changed,{k:v for k,v in new['pieces'].items() if k in self.made});self.surfaces={**self.surfaces,**new['surfaces']}
-   gone=Counter(row(r) for r in note['gone']);was=Counter(row(r) for r in self.layout);keep=[]
+   gone=Counter(tuple(r) for r in note["gone"]);was=Counter(row(r) for r in self.layout);keep=[]
    for r in self.layout:
     k=row(r)
     if gone[k]:gone[k]-=1
@@ -66,7 +66,7 @@ def shoot(a):
    pieces[name]={'0':g}
  used={m for v in pieces.values() for m,_,_ in v['0']};(stage/'atlas/city.json').write_text(json.dumps(dict(pieces=pieces,layout=layout,surfaces={m:v for m,v in city.surfaces.items() if m in used})))
  (stage/'views.json').write_text(json.dumps({n:views[n] for n in names}))
- subprocess.run(['blender','-b','--factory-startup','--python',str(ROOT/'tools/look_scene.py'),'--',str(stage),str(city.built),str(out),str(a.spp),str(a.width),str(int(a.grey))],check=True,stdout=open(out/'.log','w'),stderr=subprocess.STDOUT)
+ subprocess.run(['blender','-b','--factory-startup','--python-exit-code','1','--python',str(ROOT/'tools/look_scene.py'),'--',str(stage),str(city.built),str(out),str(a.spp),str(a.width),str(int(a.grey))],check=True,stdout=open(out/'.log','w'),stderr=subprocess.STDOUT)
  print(*[out/(n+'.jpg') for n in names],sep='\n')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('built');p.add_argument('views',nargs='?');p.add_argument('out',nargs='?');p.add_argument('--changed');p.add_argument('--only');p.add_argument('--check',action='store_true');p.add_argument('--grey',action='store_true')
