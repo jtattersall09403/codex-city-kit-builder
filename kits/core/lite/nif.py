@@ -5,8 +5,10 @@
 
 parts   {material: (P [n,3,3] metres, UV [n,3,2], RGB [n,3,3] 0..1, N [n,3,3])}. Order (P, UV, RGB, N) as Mesh.merged gives it.
 boxes   [[x, y, z, wide, deep, high, turn], ...] metres, centred. hulls: point lists of convex solids, metres.
-LOOKS   {material: dict(sheet=, gloss=30, spec=.3, tint=(1,1,1), cutout=False, two=False, glow=0., solid='stone')}. sheet
+LOOKS   {material: dict(sheet=, gloss=30, spec=.3, tint=(1,1,1), cutout=False, two=False, glow=0., env=None, solid='stone')}. sheet
         defaults to the material's name; the file holds <folder>\\<sheet>.dds, _n.dds and, with glow, _g.dds.
+        env=('Bronze_e', 1.5) gives metal Skyrim's own reflection map (textures\\cubemaps\\Bronze_e.dds, ShinyDull_e.dds: files the
+        game has, only their names are written) at that strength. Not with glow, and left out of a far cut.
 far     True for a far cut (<model>_lod_0.nif): Skyrim's own far flags, no vertex colour, no collision, no glow.
 A shape over 65,535 corners is split. Corners shared by position, UV, normal and colour are written once.
 Every file is read back by the writer; one that differs from what was asked stops the run.
@@ -58,8 +60,9 @@ def pack(q, folder, looks):
         while a < len(t):
             b = min(a+65000, len(t))
             while len(np.unique(t[a:b])) > 65535: b = a+(b-a)//2
-            i, r = np.unique(t[a:b], return_inverse=True); r = r.reshape(-1, 3).astype('<u2'); flag = bool(L.get('cutout'))+2*bool(L.get('two') or L.get('cutout'))+4*bool(L.get('glow') and not far)+8*far
-            G.append(_s(mat+(f'_{k}' if k else ''))+_s(f"textures\\{folder}\\{L.get('sheet', mat)}")+struct.pack('<I6fII', flag, L.get('gloss', 30.), L.get('spec', .3), *L.get('tint', (1., 1., 1.)), L.get('glow', 0.) or 0., len(i), len(r))+p[i].tobytes()+uv[i].tobytes()+n[i].tobytes()+c[i].tobytes()+r.tobytes()); tris += len(r); verts += len(i); a = b; k += 1
+            i, r = np.unique(t[a:b], return_inverse=True); r = r.reshape(-1, 3).astype('<u2'); flag = bool(L.get('cutout'))+2*bool(L.get('two') or L.get('cutout'))+4*bool(L.get('glow') and not far)+8*far; env = L.get('env') if not far else None
+            if env and L.get('glow'): raise ValueError(f'{mat}: a shape has a reflection map or a glow, not both')
+            G.append(_s(mat+(f'_{k}' if k else ''))+_s(f"textures\\{folder}\\{L.get('sheet', mat)}")+struct.pack('<I6f', flag+16*bool(env), L.get('gloss', 30.), L.get('spec', .3), *L.get('tint', (1., 1., 1.)), L.get('glow', 0.) or 0.)+(_s(f'textures\\cubemaps\\{env[0]}.dds')+struct.pack('<f', env[1]) if env else b'')+struct.pack('<II', len(i), len(r))+p[i].tobytes()+uv[i].tobytes()+n[i].tobytes()+c[i].tobytes()+r.tobytes()); tris += len(r); verts += len(i); a = b; k += 1
     kind = SOLID[max(stuff, key=stuff.get) if stuff else 'stone']; S = []
     for x, y, z, w, d, h, a in q.get('boxes', ()):
         c, s = math.cos(a), math.sin(a); S.append(struct.pack('<II15f', 0, kind, x*HK, y*HK, z*HK, w*HK, d*HK, h*HK, c, -s, 0, s, c, 0, 0, 0, 1))
