@@ -20,7 +20,7 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 ## One row
 
 ```json
-{"room": "PotterEast",
+{"room": "PotterEast", "kind": "home",
  "things": [
   {"id": "bench", "piece": "work table", "role": "table", "put": {"against": "e", "in": "craft", "along": "middle"},
    "user": "the potter", "serves": ["pottery"], "must": true, "why": "under the window, where the light is"},
@@ -95,10 +95,28 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 **What you write, and the check sends the room back without.** Each line of the check says where.
 
 - Something on every table and shelf: a `goods` row, or in `left_free` why it is empty.
-- Stores and goods along the walls, until the room has as much in it as Skyrim's own. The middle half of its homes have 0.52 to 0.74 pieces of furniture, stores, rugs and hangings to each square metre of floor people walk, its shops and apothecaries 0.45 to 0.86. The check asks for 0.5.
+- Stores and goods along the walls, until the room has as much in it as Skyrim's own rooms of its `kind` (the table below). `kind` stands at the head of `furnish.json`; without it the room is read as a home.
 - Something on each wall: more than 2.4 m of blank wall at eye height is sent back. That length is ours, from walls a stranger called blank. A wall meant to be bare is `{"id": "...", "at": "zone:A", "wall": "e", "why": "..."}` in `left_free`.
 - A lamp or a fire wherever people are at night.
 - Nothing asks you for the trade's own signs, and the room is not that person's without them: herbs, strings of resin or fish overhead, the still, the loom, the thing on the wall they are proud of.
+
+**How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
+
+| `kind` | The check asks for | Counted in |
+| --- | --- | --- |
+| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
+| the same, 80 to 150 m² | 0.45 to 0.65 | every lived-in room of that size, 0.47 to 0.67 |
+| the same, larger | 0.35 to 0.45 | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
+| `inn` | 0.3 to 0.45 | Bannered Mare 0.48, Sleeping Giant 0.41, Four Shields 0.40 |
+| `hall` | 0.25 to 0.4 | Dawnstar's White Hall 0.37, Jorrvaskr 0.30, the jarl's rooms in Dragonsreach 0.26. Dragonsreach's great hall alone has 0.14 |
+| `office` | 0.2 to 0.55 | three company houses, 0.18 to 0.56 |
+| `guard` | 0.2 to 0.4 | Dawnstar's barracks 0.36, its jail 0.19 |
+| `temple` | 0.1 to 0.2 | Temple of Kynareth 0.11, Hall of the Dead 0.17 |
+| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | four warehouses, seven mills and breweries |
+| `hold` | 0.6 to 1.0 | the Katariah 0.66, the Red Wave 1.05 |
+| `ring` | 0.05 to 0.15 | no arena was among the rooms counted: this is the open middle of Dragonsreach's hall, a floor left free on purpose |
+
+A great room is full where people are and bare between. Put the pieces at its walls, its tables and its high seat, and say in `left_free` what the open floor is for.
 
 **Stations.** What people use must be the usable piece: the table's `station` kind. A still or an empty pot is dressing beside it. A visitor reaches a shop's alchemy set without going behind the counter.
 

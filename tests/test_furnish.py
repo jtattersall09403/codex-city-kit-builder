@@ -138,6 +138,15 @@ class Furnish(unittest.TestCase):
         with self.assertRaises(Unput):
             room.put(dict(id='c', piece='sleeping pallet', put=dict(fills='berth', back=.5)))
 
+    def test_how_full_follows_the_kind_of_room(self):
+        from types import SimpleNamespace as N
+        from furnish.check import fullness
+        room = N(things={}, walked=718.)
+        self.assertLess(fullness(room, 'hall')[1], 200)
+        self.assertLess(fullness(room, 'temple')[1], fullness(room, 'hall')[1])
+        room.walked = 60.
+        self.assertEqual(fullness(room)[1:], (30., 45.))
+
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
         r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
