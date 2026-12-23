@@ -44,12 +44,5 @@
   {"id": "loose-42", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-f", "pose": [-3.992, 0.317, 1.823, 3.6003], "owner": "the tutor's household"},
   {"id": "loose-43", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [-3.083, 2.551, 0.0, 4.661], "owner": "the couple"},
   {"id": "loose-44", "edid": "GlazedCup01", "record": "MISC", "on": "bed-b", "pose": [0.955, 1.467, 0.0, 1.8654], "owner": "a child or a parent"},
-  {"id": "loose-45", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [3.46, -3.842, 0.0, 1.9431], "owner": "the tutor's household"},
-  {"id": "loose-46", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [3.057, -4.045, 0.0, 3.3831], "owner": "the tutor's household"},
-  {"id": "loose-47", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [3.356, -3.411, 0.0, 2.6631], "owner": "the tutor's household"},
-  {"id": "loose-48", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.868, 0.843, 0.257, 1.8389], "owner": "the tutor's household"},
-  {"id": "loose-49", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.359, 0.914, 0.257, 3.0389], "owner": "the tutor's household"},
-  {"id": "loose-50", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [1.777, 1.249, 0.0, 2.5589], "owner": "the tutor's household"},
-  {"id": "loose-51", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [-0.35, -3.958, 0.0, 0.0551], "owner": "the tutor's household"},
-  {"id": "loose-52", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [-0.836, -3.891, 0.0, 1.2551], "owner": "the tutor's household"}
+  {"id": "loose-45", "edid": "FirewoodPileSmall01", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [2.426, -3.656, 0.014, 6.2604], "owner": "the tutor's household"}
  ]}

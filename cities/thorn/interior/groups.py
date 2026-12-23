@@ -79,17 +79,23 @@ def more(p):
 
 def ledge(p, why, on='household'): i = p.add('ledge', 'wall shelf', 'store', p.cards('hung', (.5, .2, .8, .35, .65, .05, .95), height=1.4)+p.cards('hung', (.5, .2, .8), height=1.7), why); p.goods(i, on, p.folk, 'some', 'small things in daily use')
 def hang(p, why, on=None):
-    """Something of their own on a bare wall. The table's hangings are Saxhleel work: a Dunmer or an Imperial wall waits for its own."""
-    if not p.h.sax: p.wants.append('a Dunmer hanging or tapestry' if p.h.dun else 'a plain Imperial hanging'); return
-    k = p.h.turn(['flat basket', 'woven star', 'woven panel', 'flat basket', 'feather hanging']); a = p.add('sign', k, 'dressing', [q for v in ((1.5, 1.35) if k == 'woven panel' else (1.7, 1.9)) for q in p.cards('hung', (.5, .25, .75, .1, .9, .4, .6), height=v)], why)
+    """Something of their own on a bare wall."""
+    k = p.h.turn(['woven panel', 'flat basket'] if p.hand not in ('reed', 'mixed') else ['flat basket', 'woven star', 'woven panel', 'flat basket', 'feather hanging']); a = p.add('sign', k, 'dressing', [q for v in ((1.5, 1.35) if k == 'woven panel' else (1.7, 1.9)) for q in p.cards('hung', (.5, .25, .75, .1, .9, .4, .6), height=v)], why)
 def herbs(p, why, on=None):
     q = next((q for q in p.here if q['role'] in ('hearth', 'open hearth', 'table', 'counter', 'dresser')), None); p.add('dry', p.h.turn(['drying elves ear', 'drying frost mirriam', 'hanging basket']), 'dressing', [{'over': q['id'] if q else p.zone, 'where': w} for w in ([.2, .5], [.8, .5], [.5, .8], [.5, .2], [.5, .5])], why)
 
 
+def press(p, why, on=None): p.add('press', 'wardrobe' if p.hand != 'reed' else 'scroll chest', 'store', p.cards(at=(.1, .9, .5, .3, .7)), why)
+def wash(p, why, on=None): p.add('wash', 'washstand', 'store', p.cards(at=(.05, .95, .3, .7)), why)
+def smoke(p, why, on=None):
+    if p.hand in ('reed', 'mixed'): p.add('fish', 'drying rack', 'store', [{'at': q['id'], 'side': s, 'gap': g, 'faces': 'same'} for q in p.here if q['role'] in ('hearth', 'open hearth') for g in (.3, .6) for s in ('left', 'right')]+p.cards(at=(.2, .8, .5)), why)
+    else: store(p, 'food for the week')
+
+
 # what else a room of each use has, in turn, until it is as full as its size asks
 REST = dict(
-    bed=[('ledge', 'over the bed, for what is wanted at night'), ('store', 'clothes for the other season'), ('hang', 'brought from the last house'), ('mat', 'warm underfoot'), ('jars', 'water for the night'), ('kit', 'spare bedding')],
-    fire=[('herbs', 'dries in the warmth'), ('store', 'food for the week'), ('ledge', 'within reach of the cook'), ('cask', 'water, carried in each morning'), ('hang', 'the best one, used at feasts'), ('jars', 'oil and pickled greens')],
+    bed=[('press', 'their good clothes'), ('wash', 'filled from the canal each morning'), ('ledge', 'over the bed, for what is wanted at night'), ('store', 'clothes for the other season'), ('hang', 'brought from the last house'), ('mat', 'warm underfoot'), ('jars', 'water for the night'), ('kit', 'spare bedding')],
+    fire=[('herbs', 'dries in the warmth'), ('smoke', 'fish and eels, smoked over days'), ('store', 'food for the week'), ('ledge', 'within reach of the cook'), ('cask', 'water, carried in each morning'), ('hang', 'the best one, used at feasts'), ('jars', 'oil and pickled greens')],
     any=[('store', 'kept here because it is dry'), ('ledge', 'put down here and never moved'), ('hang', 'to cover a bare wall'), ('jars', 'kept cool against the stone'), ('wait', 'somewhere to sit down'), ('cask', 'filled when the boats come')])
 
 

@@ -1,0 +1,110 @@
+"""The last pass over a furnished interior: nothing blank, bare or dark.
+
+furnishing.py calls `enrich` when every planned thing stands. It asks the shared check what is still missing (a wall blank at eye height, less in the
+room than Skyrim has on as much floor, a place people use that no lamp reaches at night) and adds to it: something of theirs on the wall, goods
+along its foot, a lantern. Each addition is tried like any other thing, so none stands in another or in the way. What a wall gets depends on whose
+room it is and what is done there. A wall nothing can hang on is said in `left_free`, with the reason.
+"""
+import numpy as np
+import own
+from furnish import check as C, put as U
+FIRE = {'hearth', 'open hearth', 'kitchen bench'}
+HOLY = {'altar', 'shrine'}
+BARE = {'cell': 'a prisoner is given nothing to pull down', 'strongroom': 'bare walls show at once if anyone has been at them'}
+AT = (.5, .25, .75, .1, .9, .38, .62)
+
+
+def rows_for(p, z, n):
+    """What the walls of this room take, in turn: [(words for the row, what lies on it or None)]. Each entry tries a few heights."""
+    h, roles = p.h, z['roles']; out = []
+    hung = lambda piece, why, hs=(1.6, 1.8), on=None: out.append((dict(k='sign', piece=piece, role='dressing' if on is None else 'store', why=why), [('hung', v) for v in hs], on))
+    goods = lambda kind, why, wide=(1.2, .8): out.append((dict(k='wall', role='goods', goods=kind, owner=z['folk'], amount='some', why=why, wide=wide), [('hung', 1.7), ('hung', 1.9)], None))
+    shelf = lambda on, why: hung('wall shelf', why, (1.5, 1.7), (on, why))
+    if roles & FIRE: goods('kitchen', 'strung up to dry where the smoke reaches it'); shelf('kitchen', 'bowls and jars the cook reaches for')
+    if roles & {'counter', 'pitch', "brokers' table"}: shelf('for sale', 'the better wares, where a buyer cannot finger them'); goods('for sale', 'hung up so it is seen from the door')
+    if z['bench']: goods('tools', 'each tool on its own peg'); shelf('tools', 'small tools and spare parts')
+    if roles & {'desk', 'reading table', 'map table'}: shelf('papers', 'last year\'s papers')
+    if not h.sax and not roles & HOLY: hung('woven panel', 'woven for this wall', (1.6, 1.45, 1.75)); hung('flat basket', 'brought from the old house')
+    if h.sax and not roles & HOLY:
+        hung('flat basket', 'woven by someone in the family'); hung('woven panel', 'keeps the damp of the wall off', (1.5, 1.35)); hung('woven star', 'hung up when a child hatched'); hung('feather hanging', 'moves when somebody comes in')
+    if z['sleep']: hung('cloak pegs', 'clothes for tomorrow', (1.55, 1.7)); shelf('household', 'what is wanted at night')
+    if roles & HOLY: shelf('offerings', 'what the shrine has no more room for'); goods('household', 'thanks for a safe return')
+    goods('household', 'baskets kept off the damp floor'); shelf('household', 'put up here and forgotten')
+    hung('cloak pegs', 'wet things dry here', (1.55, 1.7)); goods('kitchen', 'bought by the bunch, hung to keep'); shelf('household', 'the good things, out of reach')
+    n %= len(out); return out[n:]+out[:n]
+
+
+ALONG = dict(fire=[('stores', 'oil, meal and pickles by the fire'), ('fuel', 'dry wood for a week'), ('kitchen', 'big pots, and what needs washing')], sale=[('for sale', 'stock, within reach of the counter'), ('stores', 'not yet unpacked'), ('for sale', 'more of the same')],
+             work=[('tools', 'the larger tools'), ('stores', 'what the work is made of'), ('stores', 'finished, to be collected')], sleep=[('household', 'their own baskets and bundles'), ('household', 'bedding for the cold months')],
+             any=[('stores', 'kept here because it is dry'), ('household', 'things nobody has found a place for'), ('stores', 'jars and baskets, some of them empty')])
+
+
+def enrich(F, plan, rec, rows, free):
+    """Adds to F and to the rows until the check has nothing to ask for, or no place is left."""
+    ids = {r['id'] for r in rows}; n = {}; zones = {}; H = plan.h; R = rec['rooms']
+    for r in R:
+        Q = [q for q in plan.rec['reserves'] if q['room'] == r['id']]; roles = {q['role'] for q in Q}
+        zones['zone:'+r['id'].split('.', 1)[1]] = dict(roles=roles, folk=plan.h.folk, area=r['area'], floor=r['floor'], sleep=bool(roles & {'berth', 'watch bunk'}), bench=any(q['role'].endswith('station') or 'bench' in q['role'] for q in Q), turn=H.s+len(zones), stands=0)
+    named = {q['at'] for q in free if not q.get('wall')}
+    def name(k):
+        while True:
+            n[k] = n.get(k, 0)+1; i = f'{k}-{chr(96+n[k])}' if n[k] < 27 else f'{k}-z{chr(96+n[k]-26)}'
+            if i not in ids: ids.add(i); return i
+    solid = lambda: [t for t in F.L.values() if not t.flat and t.lo < t.t.pose[2]+1.9]
+    floors = C.Floors.last; shut = set(floors.lost(solid())[0])
+    made = [H.s]
+    def add(row, on=None):
+        row = dict(row); made[0] += 1; row.update({'piece': own.choose(row['piece'], plan.hand, made[0])} if 'piece' in row else {}); row['id'] = name(row.pop('k')); t, why = F.tries(row)
+        if not t: ids.discard(row['id']); return None
+        if 'over' not in row['put'] and set(floors.lost(solid())[0])-shut: del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
+        rows.append(row)
+        if on: rows.append(dict(id=name('goods'), role='goods', put={'on': row['id']}, goods=on[0], owner=H.folk, amount='some', why=on[1]))
+        return row
+    # the walls
+    for turn in range(5):
+        B = [b for b in C.blank(rec, F.room) if b[0] in zones and b[0] not in named and not any(q['at'] == b[0] and q.get('wall') == b[1] for q in free)]
+        if not B: break
+        for z, side, long, _ in B:
+            q = zones[z]; why = next((w for r, w in BARE.items() if r in q['roles']), None); got = None
+            if not why:
+                for row, hs, on in rows_for(plan, q, q['turn']):
+                    wide = row.get('wide'); base = {a: b for a, b in row.items() if a != 'wide'}
+                    for how, v in hs:
+                        for w in wide or (None,):
+                            for a in AT:
+                                got = add(dict(base, put={how: side, 'in': z, 'along': a, 'height': v}, **({'wide': w} if w else {})), on)
+                                if got: break
+                            if got: break
+                        if got: break
+                    q['turn'] += 1
+                    if got: break
+            if not got: free.append(dict(id=name('free'), at=z, wall=side, why=why or 'a stair, a beam or a door leaves nothing on it to hang by'))
+    # the dark
+    lit = lambda p: any(np.linalg.norm(p-l['at']) < l['radius'] for l in C.lamps(rec) if l['kind'] != 'daylight') or any(np.linalg.norm(p-[*t.t.middle(), t.lo+.3]) < C.REACH for t in F.L.values() if t.t.piece.get('light'))
+    for u in rec['uses']:
+        p = np.array(u['at'], float)+(0, 0, 1.)
+        if lit(p): continue
+        z = min((k for k in zones if abs(zones[k]['floor']-u['at'][2]) < 1.2), key=lambda k: np.linalg.norm(np.array(F.room.part(k)['at'][:2])-p[:2]), default=None)
+        for v in ((.5, .5), (.3, .5), (.7, .5), (.5, .3), (.5, .7), (.2, .2), (.8, .8), (.2, .8), (.8, .2)) if z else ():
+            if add(dict(k='lamp', piece='hanging lantern', role='light', put={'over': z, 'where': list(v)}, why='lit at dusk by whoever is last in')) and lit(p): break
+    # the floor along the walls: the emptiest room first
+    for t in F.L.values():
+        z = min((k for k in zones if abs(zones[k]['floor']-t.t.pose[2]) < 2.6 and t.t.pose[2] > zones[k]['floor']-.3), key=lambda k: float(np.maximum(np.abs(t.t.middle()-F.room.part(k)['at'][:2])-np.array(F.room.part(k)['size'][:2])/2, 0).sum()), default=None)
+        if z: zones[z]['stands'] += 1
+    floors_done = set(); F.room.walked = float(sum((l[-1] > 0).sum() for l in floors.first)*C.CELL**2)
+    while len(floors_done) < len(zones):
+        have, least, _ = C.fullness(F.room)
+        if have >= least+1: break
+        z = min((k for k in zones if k not in floors_done), key=lambda k: zones[k]['stands']/max(zones[k]['area'], 1)); q = zones[z]; got = None
+        S = ALONG['fire' if q['roles'] & FIRE else 'sale' if q['roles'] & {'counter', 'pitch', "brokers' table"} else 'work' if q['bench'] else 'sleep' if q['sleep'] else 'any']; kind, why = S[q['turn'] % len(S)]; q['turn'] += 1
+        if not q['roles'] & {'cell'}:
+            for w in (1.5, 1., .6, .4):
+                for a in (.1, .9, .3, .7, .5, .2, .8, 0., 1., .4, .6):
+                    for side in np.roll(list('nesw'), q['turn']):
+                        got = add(dict(k='along', role='goods', goods=kind, owner=q['folk'], amount='some', why=why, wide=w, put={'against': str(side), 'in': z, 'along': a}))
+                        if got: break
+                    if got: break
+                if got: break
+        if got: q['stands'] += round(got['wide']/.5)
+        else: floors_done.add(z)
+    return rows, free

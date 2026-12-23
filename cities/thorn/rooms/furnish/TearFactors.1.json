@@ -1,4 +1,4 @@
-{"room": "TearFactors.1", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "76dabc515169", "wants": ["a Dunmer hanging or tapestry"],
+{"room": "TearFactors.1", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "c0dc935bdfa1", "wants": ["a Dunmer hanging or tapestry"],
  "things": [
   {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the factors of Tear", "serves": [], "must": true, "pose": [-0.012, 1.575, 0.0, 4.7124], "form": "ware:ReedPallet"},
   {"id": "bed-b", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "the factors of Tear", "serves": [], "must": true, "pose": [2.148, 1.575, 0.0, 4.7124], "form": "ware:ReedPallet"},
@@ -10,6 +10,11 @@
   {"id": "kept-a", "piece": "scroll chest", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.9}, "why": "contracts, tied and sealed", "pose": [3.869, 1.159, 0.0, 4.702], "form": "King of the Murkmire.esp:0F26C7"},
   {"id": "kept-b", "piece": "washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.3}, "why": "the lodging is known for it", "pose": [-1.569, 1.598, 0.0, 0.0], "form": "HearthFires.esm:005A1B"},
   {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"middle": ["zone:1.0", "light-1"], "faces": "s"}, "why": "warm underfoot", "pose": [-0.876, 0.906, 0.0, 0.0], "form": "ware:RushRug"},
-  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.05}, "why": "water for the night", "pose": [3.841, 1.727, 0.0, 4.702], "form": "King of the Murkmire.esp:0A3264"}
+  {"piece": "cloak pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.55}, "id": "sign-a", "pose": [-0.015, 1.9, 0.965, 0.0], "form": "ware:CloakRail"},
+  {"piece": "wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-c", "pose": [-1.764, 1.863, 1.347, 0.0], "form": "ware:WallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the factors of Tear", "amount": "some", "why": "what is wanted at night"},
+  {"role": "goods", "goods": "household", "owner": "the factors of Tear", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-c", "pose": [2.158, 1.94, 1.35, 0.0]},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.116, -0.279, 1.952, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [-1.744, -0.219, 2.035, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
  ],
  "left_free": []}

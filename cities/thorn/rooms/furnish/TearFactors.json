@@ -1,4 +1,4 @@
-{"room": "TearFactors", "about": "A common room for traders from Tear, with a keeper who hears every price first.", "table": "76dabc515169", "wants": ["a Dunmer hanging or tapestry"],
+{"room": "TearFactors", "about": "A common room for traders from Tear, with a keeper who hears every price first.", "table": "c0dc935bdfa1", "wants": ["a Dunmer hanging or tapestry"],
  "things": [
   {"id": "table-a", "piece": "small table", "role": "table", "put": {"against": "wall-0.0-1", "along": 0.5}, "why": "near the fire, where it is warm to eat", "user": "the keeper of the lodging", "serves": [], "must": true, "pose": [-3.677, -1.4, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC6"},
   {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the keeper of the lodging", "must": true, "pose": [-2.995, -1.4, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
@@ -8,8 +8,10 @@
   {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the keeper of the lodging", "amount": "few", "why": "fruit and flat bread"},
   {"id": "wait-a", "piece": "back bench", "role": "seat", "put": {"against": "wall-0.0-2", "along": 0.1}, "why": "factors talk here", "user": "whoever waits", "pose": [1.374, -1.829, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"middle": ["zone:0.0", "light-2"], "faces": "n"}, "why": "warm underfoot", "pose": [-1.91, -1.006, 0.0, 3.1416], "form": "ware:RushRug"},
-  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.05}, "why": "water for the night", "pose": [3.689, -1.27, 0.0, 3.6409], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.05}, "why": "water for the night", "pose": [3.691, -1.272, 0.0, 3.6409], "form": "ware:OilJar"},
   {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-0.0-4", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [3.908, 0.308, 1.246, 4.702], "form": "ware:WallShelf"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the keeper of the lodging", "amount": "some", "why": "small things in daily use"}
+  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the keeper of the lodging", "amount": "some", "why": "small things in daily use"},
+  {"piece": "wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [1.701, -2.067, 1.347, 3.1416], "form": "ware:WallShelf"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "the keeper of the lodging", "amount": "some", "why": "put up here and forgotten"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

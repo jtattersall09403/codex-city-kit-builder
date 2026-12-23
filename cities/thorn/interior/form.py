@@ -28,11 +28,12 @@ def turned(P, at, yaw):
     c, s = math.cos(yaw), math.sin(yaw); P = np.asarray(P, float); return P@np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]])+at
 
 
-def cbox(m, mat, x0, x1, y0, y1, z0, z1, col=1., skip='', strip=None, turn=False, c=None, at=(0, 0, 0), yaw=0.):
+def cbox(m, mat, x0, x1, y0, y1, z0, z1, col=1., skip='', strip=None, turn=False, c=None, at=(0, 0, 0), yaw=0., uvf=None):
     """A box by its extents with eased edges. skip: faces nobody sees (s y0, n y1, w x0, e x1, b, t); edges beside them stay square."""
     lo, hi = np.array([x0, y0, z0], float), np.array([x1, y1, z1], float); d = hi-lo; c = min(.022, .16*d.min()) if c is None else c; k = TILE[mat]; o = (x0*.31+z0*.17) % 1; long = int(np.argmax(d)); wood = mat in ('beam', 'boards', 'deck')
     F = {n: (a, s) for n, a, s in (('s', 1, -1), ('n', 1, 1), ('w', 0, -1), ('e', 0, 1), ('b', 2, -1), ('t', 2, 1)) if n not in skip}; kept = {v for v in F.values()}; v = T(strip) if strip else T('plain') if mat == 'trim' else None
     def uv(p, a):
+        if uvf is not None: return uvf(np.asarray(p), a, lo, d)
         p = np.asarray(p); h = p[:, 1] if a == 0 else p[:, 0]; g = p[:, 2] if a != 2 else p[:, 1]
         if v is not None:
             t = (g-lo[2 if a != 2 else 1])/max(d[2 if a != 2 else 1], 1e-6); w = v[1]-v[0] if a != 2 else min(v[1]-v[0], d[1]/k); return np.column_stack((h/k+o, v[0]+t*w))

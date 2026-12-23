@@ -15,11 +15,17 @@ SOLIDS = [((2.5, 2, -.1), (5.4, 4.4, .2), I), ((2.5, 2, 2.9), (5.4, 4.4, .2), I)
 ROOM = dict(shell='Test', arrival=[3.8, .7, 0, 0], doors=[dict(position=[3.8, -.1, 0, 0], arrival=[3.8, .7, 0, 0])],
             zones=[dict(zone='A', lo=[0, 0, 0], hi=[5, 4, 2.8])], uses=[dict(use='eat', at=[3.6, 2.6, 0], size=[2, 2])],
             reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, -np.pi / 2], extent=[2.1, .95, 1.3], sleeper='the potter')],
-            checks={'berth-1': [1.4, 2.85, 0]}, lights=[dict(kind='daylight', at=[2, 4.1, 1.6], radius=4)], serves=['home'])
+            checks={'berth-1': [1.4, 2.85, 0]}, lights=[dict(kind='daylight', at=[2, 4.1, 1.6], radius=4), dict(kind='lamp', at=[4.9, 2, 1.9], radius=3.5)], serves=['home'])
 THINGS = [dict(id='bed', piece='sleeping pallet', role='bed', put=dict(fills='berth-1'), serves=['home'], why='hers'),
           dict(id='table', piece='small table', role='table', put=dict(middle='eat'), why='meals'),
           dict(id='stool', piece='stool', role='seat', put=dict(at='table', side='left'), why='hers'),
-          dict(id='chest', piece='household chest', role='container', owner='the potter', contents='household', put=dict(corner='sw', **{'in': 'zone:A'}, back='s'), why='clothes')]
+          dict(id='chest', piece='household chest', role='container', owner='the potter', contents='household', put=dict(corner='sw', **{'in': 'zone:A'}, back='s'), why='clothes'),
+          dict(id='meal', role='goods', goods='household', owner='the potter', put=dict(on='table')),
+          dict(id='stores', role='goods', goods='stores', owner='the potter', wide=1.2, put=dict({'against': 'n', 'in': 'zone:A'}, along=.95)),
+          dict(id='star', piece='woven star', role='dressing', put=dict({'hung': 's', 'in': 'zone:A'}, along=.75, height=1.7), why='hers'),
+          dict(id='panel', piece='woven panel', role='dressing', put=dict({'hung': 'e', 'in': 'zone:A'}, along=.5, height=1.5), why='her mother wove it'),
+          dict(id='baskets', role='goods', goods='household', owner='the potter', wide=1., put=dict({'hung': 'n', 'in': 'zone:A'}, along=.8, height=1.7)),
+          dict(id='disc', piece='flat basket', role='dressing', put=dict({'hung': 'w', 'in': 'zone:A'}, along=.5, height=1.7), why='over the bed')]
 
 
 def tried(*more, drop=(), room=ROOM, **change):
@@ -51,6 +57,74 @@ class Furnish(unittest.TestCase):
         self.says(tried(dict(id='b2', piece='small table', role='table', put=dict(middle='eat', faces='n'), why='x')), 'table', 'into b2')
         self.says(tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x')), 'w', 'window')
         self.says(tried(dict(id='door', piece='long shelf', role='store', put=dict(at='door-1', gap=.05), why='x')), 'door', 'in the way in')
+
+    def test_bare(self):
+        """What a room is sent back for: nothing on a table, a blank wall, a dark place, too few things; each says what to do."""
+        self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')
+        self.says(tried(drop=('panel',)), 'zone:A', 'its e wall is blank')
+        self.says(tried(room=dict(ROOM, lights=ROOM['lights'][:1])), 'eat', 'dark at night')
+        fire = dict(ROOM, lights=ROOM['lights'][:1], fires=[dict(id='h', kind='hearth', at=[4.5, 3.5, 0], light=True)])
+        self.assertEqual(tried(room=fire)[0], [])
+        self.says(tried(drop=('stores', 'star', 'panel', 'baskets', 'chest')), 'room', 'it is bare')
+        rows = [r for r in copy.deepcopy(THINGS) if r['id'] not in ('panel', 'meal')]
+        free = [dict(id='a', at='zone:A', wall='e', why='the kiln side'), dict(id='b', at='table', why='she clears it')]
+        self.assertEqual(check(ROOM, dict(things=rows, left_free=free), SOLIDS)[0], [])
+
+    def test_goods_runs(self):
+        """A stretch of goods takes its wall like any piece, and only a kind that lies there."""
+        faults, room = tried()
+        self.assertAlmostEqual(room.things['stores'].half((1, 0)), .6, delta=.02)
+        self.says(tried(stores=dict(goods='papers')), 'stores', 'no goods of that kind lie there')
+
+    def test_no_wall_through_a_door(self):
+        """A place wanted where the wall has its door goes to the wall beside it, never to what is seen through the door."""
+        t = tried(star=dict(put=dict({'hung': 's', 'in': 'zone:A'}, along=.24, height=1.7)))[1].things['star']
+        self.assertLess(t.middle()[1], .3)
+        self.assertGreater(t.middle()[1], 0)
+        self.assertTrue(t.middle()[0] < 3.2 or t.middle()[0] > 4.4, t.pose)
+
+    def test_seats(self):
+        """A seat at each side of a table faces it, just clear of its edge."""
+        for side in ('front', 'back', 'left', 'right'):
+            for piece in ('stool', 'back bench'):
+                room = tried(stool=dict(piece=piece, put=dict(at='table', side=side)))[1]
+                s, t = room.things['stool'], room.things['table']
+                to = t.middle() - s.middle()
+                self.assertGreater(s.way(s.piece['front']) @ to / np.linalg.norm(to), .996, (side, piece))
+                d = to / np.linalg.norm(to)
+                self.assertLess(abs(np.linalg.norm(to) - s.half(d) - t.half(-d)), .06)
+    def test_lights_of_a_drawn_room(self):
+        """Lights written for the renderer (a position, no reach) are read too."""
+        lit = [dict(position=[2, 4.1, 1.6], direction=[0, -1, 0], watts=80, size=1), *[dict(position=[3.6, 2.6, 2.5], watts=80, size=.5)] * 6]
+        got = tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x'), room=dict(ROOM, lights=lit))
+        self.says(got, 'w', 'window')
+        self.says(got, 'eat', '7 lights')
+
+    def test_slanted_wall(self):
+        """A piece stands square to the wall of a round lodge, in the middle of it, for each of its twelve sides."""
+        from furnish.put import Boxes, Room, table
+        ring = []
+        for k in range(12):
+            a = k * np.pi / 6
+            ring.append(((3.1 * np.cos(a), 3.1 * np.sin(a), 1.5), (.2, 1.6, 3), np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])))
+        for k, side in enumerate('eennnwwwssse'):
+            a = k * np.pi / 6
+            room = Room(dict(arrival=[0, 0, 0, 0], uses=[dict(use='here', at=[2.1 * np.cos(a), 2.1 * np.sin(a), 0], size=[1.4, 1.4])]), Boxes(ring), table()['pieces'])
+            t = room.put(dict(id='c', piece='household chest', put={'against': side, 'in': 'here'}))
+            self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
+            self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
+
+    def test_berth_drawn_end_on(self):
+        """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
+        r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
+        faults, room = tried(room=r)
+        self.assertEqual(faults, [])
+        self.assertTrue(np.allclose(np.abs(room.things['bed'].way('+x')), (1, 0), atol=1e-3))
+
+    def test_boards_with_gaps(self):
+        """A floor of boards with narrow gaps is level."""
+        boards = [((x, 2, -.1), (.23, 4.4, .2), I) for x in np.arange(-.1, 5.2, .25)] + [((2.5, 2, -.3), (5.4, 4.4, .2), I)] + SOLIDS[1:]
+        self.assertEqual(check(ROOM, dict(things=copy.deepcopy(THINGS)), boards)[0], [])
 
     def test_facing(self):
         for own in ('+x', '-y'):

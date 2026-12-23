@@ -52,7 +52,6 @@ TRADE = {
  'offerings':            ('small', False, [], 'fruit, a candle, a folded prayer', None),
 }
 KEPT = {'work bench', 'spinning', 'boat tackle', 'drying place', 'drying racks', 'drying rack', 'drying rail', 'sorting table', "healer's table", 'repair bench', 'offerings', 'alchemy table', 'quench trough', 'shield rest', 'shelf', 'cell', 'confiscation store', 'evidence and stolen goods', 'strongroom', 'carved stone'}
-TOLD = {'drying': 'a drying rack a hide or a cloth hangs on', 'cloth dryer': 'a drying rack a hide or a cloth hangs on'}
 
 
 def hang(p, over, piece, why):
@@ -72,7 +71,7 @@ def bench(p, q):
         return
     if k == 'shelf': i = p.add('ledge', 'wall shelf', 'store', [{'hung': q['id']+'-wall', 'along': 'middle', 'height': h} for h in (1.4, 1.2)]+p.cards('hung', (.5, .2, .8), height=1.4), q.get('note', ''), serves=p.serves); return
     kind, sits, beside, on, over = TRADE[k]; note = q.get('note') or k; i = None
-    if kind is None: p.wants.append(next(v for t, v in TOLD.items() if k.startswith(t))); p.leave(q['id'], 'the drying rack stands here')
+    if kind is None: p.add('rack', 'drying rack', 'store', [{'middle': q['id'], 'faces': f} for f in 'nesw']+p.spot(q), 'hides and cloth hang here until they are dry', must=True, serves=p.serves)
     elif kind == 'floor':
         i = p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'nsew'], f'the {k} works sitting on the ground')
     else: i = p.add('bench', ['work table', 'small table'] if kind == 'work' else ['small table'], 'table', p.spot(q), f'the {k}\'s bench, in the best light' if q['role'].endswith('station') else note, must=True, user=me, serves=p.serves)
@@ -93,5 +92,5 @@ def still(p, q):
 
 
 def loom(p, q):
-    p.wants.append('an upright loom'); p.leave(q['id'], 'the loom stands here, in light from one side'); p.add('seat', 'stool', 'seat', [{'at': q['id'], 'side': s, 'gap': .05} for s in ('front', 'left', 'right', 'back')], 'whoever weaves sits to the loom', user=p.folk)
+    i = p.add('loom', 'loom', 'station', p.spot(q)+[{'middle': q['id'], 'faces': f} for f in 'nesw'], 'in light from one side', must=True, user=p.folk, serves=p.serves); p.add('seat', 'stool', 'seat', [{'at': i, 'side': 'front', 'gap': g} for g in (-.05, .05, .15)], 'whoever weaves sits to the loom', user=p.folk)
     for n, (a, w) in enumerate(((LB, 'dyed yarn'), (WB, 'yarn to be wound'))): p.add('stock', a, 'store', [{'at': q['id'], 'side': s, 'gap': .08} for s in (('left', 'right') if n else ('right', 'left'))]+p.cards(at=(.1, .9, .5)), w)

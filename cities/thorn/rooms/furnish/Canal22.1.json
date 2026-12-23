@@ -1,10 +1,12 @@
-{"room": "Canal22.1", "about": "A Dunmer widow who lets nobody in and sees everything that happens at the hearings.", "table": "76dabc515169",
+{"room": "Canal22.1", "about": "A Dunmer widow who lets nobody in and sees everything that happens at the hearings.", "table": "c0dc935bdfa1",
  "things": [
-  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the widow over the recess", "serves": ["homes"], "must": true, "pose": [-0.694, 1.09, 0.0, 4.4537], "form": "ware:ReedPallet"},
-  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the widow over the recess", "contents": "household", "lock": 0, "must": true, "pose": [2.116, -1.162, 0.0, 4.7126], "form": "ware:OakChestStore"},
-  {"id": "table-a", "piece": "small table", "role": "table", "put": {"fills": "table-1"}, "why": "near the fire, where it is warm to eat", "user": "the widow over the recess", "serves": ["homes"], "must": true, "pose": [1.2, -0.103, 0.0, 4.515], "form": "King of the Murkmire.esp:08EAC6"},
-  {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the widow over the recess", "must": true, "pose": [0.531, 0.031, 0.0, 4.515], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the widow over the recess", "serves": ["homes"], "must": true, "pose": [-0.693, 1.09, 0.0, 4.4537], "form": "thorn:FurnitureDresBed"},
+  {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the widow over the recess", "contents": "household", "lock": 0, "must": true, "pose": [2.126, -1.162, 0.0, 4.7126], "form": "thorn:FurnitureDresCarvedChest"},
+  {"id": "table-a", "piece": "dres small table", "role": "table", "put": {"middle": "table-1", "faces": "s"}, "why": "near the fire, where it is warm to eat", "user": "the widow over the recess", "serves": ["homes"], "must": true, "pose": [1.2, -0.103, 0.0, 0.0], "form": "thorn:FurnitureDresSmallTable"},
+  {"id": "seat-a", "piece": "dres chair", "role": "seat", "put": {"at": "table-a", "side": "left", "slide": -0.8}, "why": "one each", "user": "the widow over the recess", "must": true, "pose": [0.463, -0.251, 0.0, 1.5708], "form": "thorn:FurnitureDresChair"},
   {"id": "goods-a", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the widow over the recess", "amount": "few", "why": "fish, rice and a jug", "serves": ["homes"]},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-1.701, -0.122, 0.0, 1.3734], "form": "ware:SplitLogs"}
+  {"id": "carpet-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": "table-1", "faces": "s"}, "why": "under the table, to keep the cold of the stone off", "pose": [1.2, -0.102, 0.0, 0.0], "form": "thorn:FurnitureThornRug"},
+  {"id": "wood-a", "piece": "thorn firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-1.716, -0.17, 0.0, 1.3734], "form": "thorn:FurnitureThornFirewood"},
+  {"id": "pegs-a", "piece": "dres pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": 0, "height": 1.55}, "why": "wet clothes", "pose": [1.222, -1.75, 1.053, 3.1416], "form": "thorn:FurnitureDresPegs"}
  ],
  "left_free": []}

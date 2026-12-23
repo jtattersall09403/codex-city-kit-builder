@@ -1,4 +1,4 @@
-{"room": "Nine", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "76dabc515169", "wants": ["a plain Imperial hanging"],
+{"room": "Nine", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "c0dc935bdfa1", "wants": ["a plain Imperial hanging"],
  "things": [
   {"id": "pew-a", "piece": "back bench", "role": "seat", "put": {"fills": "pew-1"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [0.157, -2.555, 0.0, 4.9024], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "pew-d", "piece": "back bench", "role": "seat", "put": {"fills": "pew-4"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [-0.985, -4.854, 0.0, 0.19], "form": "King of the Murkmire.esp:08EAC9"},
@@ -8,9 +8,17 @@
   {"id": "goods-d", "role": "goods", "put": {"on": "shrine-4"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-e", "role": "goods", "put": {"on": "shrine-5"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-f", "role": "goods", "put": {"on": "shrine-6"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
-  {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "lamp oil, rationed", "pose": [-4.8, 9.824, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"corner": "se", "in": "zone:0.0"}, "why": "lamp oil, rationed", "pose": [-0.814, -9.706, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "pew-e", "piece": "back bench", "role": "seat", "put": {"middle": ["zone:0.0", "light-3"], "faces": "e"}, "why": "faces the shrines", "user": "worshippers", "pose": [-1.472, -0.485, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "pew-f", "piece": "back bench", "role": "seat", "put": {"middle": "zone:0.0", "faces": "n"}, "why": "faces the shrines", "user": "worshippers", "pose": [0.035, 0.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"},
-  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"}
+  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.05}, "why": "kept cool against the stone", "pose": [-4.835, 9.765, 0.0, 0.0], "form": "ware:OilJar"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.058, -0.039, 8.664, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [-2.358, -0.06, 9.429, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-d", "pose": [-0.216, -4.116, 10.259, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.2, 0.8]}, "why": "lit at dusk by whoever is last in", "id": "lamp-h", "pose": [-3.303, 6.068, 8.941, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.8, 0.2]}, "why": "lit at dusk by whoever is last in", "id": "lamp-i", "pose": [3.275, -6.135, 8.669, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"role": "goods", "goods": "household", "owner": "the chapel", "amount": "some", "why": "things nobody has found a place for", "wide": 0.6, "put": {"against": "e", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u007f", "pose": [4.522, -5.589, 0.0, 4.7124]},
+  {"role": "goods", "goods": "stores", "owner": "the chapel", "amount": "some", "why": "jars and baskets, some of them empty", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u00ba", "pose": [-0.319, -9.23, 0.0, 3.1416]}
  ],
  "left_free": []}

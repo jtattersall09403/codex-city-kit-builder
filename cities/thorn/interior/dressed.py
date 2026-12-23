@@ -1,7 +1,7 @@
-"""A room's furniture as plain upright shapes, to be looked at in our own pictures: build.py CELL --view all --furnished.
+"""A furnished room for our own pictures: build.py CELL --view all --furnished.
 
-The shapes are the outlines of kits/core/furnish/table.json where furnish.json has put them. The game's own pieces are finer; what these show is
-where things stand, how big they are and whether the room reads as lived in. Never exported.
+Thorn's own furniture is drawn as it is exported (furniture.py). A piece the game or a mod holds has no file here, so a stand-in is drawn at its measured
+size: say so wherever such a picture is shown. Never exported.
 """
 import json
 from pathlib import Path
@@ -14,11 +14,40 @@ OWN = {'crate': 'boards', 'firewood': 'beam', 'tall jar': 'lime', 'wide jar': 'l
 TINT = {'drying elves ear': (.5, .62, .32), 'drying frost mirriam': (.55, .66, .4), 'sleeping pallet': (1.05, .95, .8), 'tall jar': (.95, .5, .32), 'wide jar': (1., .7, .5)}
 
 
+def stand_in(n, p):
+    """A held piece this machine has no file of, drawn as near its measured shape as a few turned and hung forms come. For our pictures alone."""
+    import furniture as W
+    m = Mesh(); w, d, h = p['size']; r = min(w, d)/2; G = np.random.default_rng(len(n))
+    def leaves(col, k=26, top=h):
+        W.round_(m, (0, 0, top-.02), (0, 0, top), .004, 4, 'cloth', ends=False); W.lash(m, (0, 0, top-.12*top), (0, 0, 1), .028, .03)
+        for i in range(k): a = G.uniform(0, 6.28); q = r*G.uniform(.25, .9); z = top*G.uniform(.0, .45); b = np.array([q*np.cos(a), q*np.sin(a), z]); t = np.array([0, 0, top*.88]); s = np.array([-np.sin(a), np.cos(a), 0])*.022; mid = t*.35+b*.65; [m.quad('reeds', *(P if f > 0 else P[::-1]), None, np.array(col)*G.uniform(.7, 1.1)) for f in (1, -1) for P in [[t, mid-s, b, mid+s]]]
+    if n in ('drying elves ear', 'drying frost mirriam'): leaves((.42, .52, .24) if 'elves' in n else (.52, .60, .34))
+    elif n == 'hanging lantern': W.round_(m, (0, 0, h*.75), (0, 0, h), .008, 5, 'bronze'); m.lathe('bronze', (0, 0, 0), [(.02, .0), (.05, .03), (.12, .06), (.12, .08)], 6, smooth=False); m.lathe('lampglass', (0, 0, 0), [(.10, .08), (.10, .36)], 6, smooth=False); m.lathe('bronze', (0, 0, 0), [(.13, .36), (.13, .39), (.05, .50), (.02, .56), (0, .58)], 6, smooth=False); [W.round_(m, (.105*np.cos(a), .105*np.sin(a), .07), (.105*np.cos(a), .105*np.sin(a), .37), .008, 4, 'bronze', ends=False) for a in np.arange(6)*np.pi/3]
+    elif n == 'hanging basket': W.woven(m, (0, 0, 0), [(.05, 0), (.14, .05), (r*.95, .20), (r*.9, .26)], 12); W.coil(m, (0, 0, 0), r*.9, .26, .012); [W.round_(m, (r*.9*np.cos(a), r*.9*np.sin(a), .26), (0, 0, h), .004, 3, 'cloth', ends=False) for a in np.arange(3)*2.09]
+    elif n == 'cooking pot': m.lathe('bronze', (0, 0, 0), [(0, .0), (r*.6, .01), (r*.97, .09), (r*.95, .17), (r*.8, .20), (r*.88, .225), (r*.8, .22), (r*.75, .1), (0, .06)], 14)
+    elif n in ('still', 'alchemy set'):
+        if n == 'alchemy set': W.wood(m, -w/2, w/2, -d/2, d/2, 0, .03)
+        z = .03 if n == 'alchemy set' else 0; m.lathe('bronze', (-w*.2, 0, z), [(.07, 0), (.09, .06), (.08, .13), (.03, .18), (.02, .26), (0, .28)], 10); W.round_(m, (-w*.2, 0, z+.26), (w*.22, 0, z+.12), .012, 6, 'bronze'); m.lathe('lime', (w*.25, 0, z), [(.05, 0), (.07, .05), (.03, .10), (.035, .13)], 9, .3)
+        if n == 'alchemy set': [m.lathe('lime', (x, y, z), [(.03, 0), (.045, .04), (.02, .09), (.025, .12)], 8, .4) for x, y in ((-.3, -.25), (0, -.28), (.3, -.24), (-.05, .26))]; m.lathe('lime', (.05, -.08, z), [(.05, 0), (.085, .05), (.075, .055), (0, .02)], 10, .5)
+    elif n == 'resin strings': [[W.turn(m, 'lime', (x, 0, z), [(0, 0), (.018, .012), (.018, .03), (0, .042)], 6, (.9, .42, .08)) for z in np.arange(.02, h-.1, .055)] for x in (-.07, 0, .07)]; W.round_(m, (-w/2, 0, h-.03), (w/2, 0, h-.03), .01, 5)
+    elif n == 'wind chimes': W.round_(m, (0, 0, h-.4), (0, 0, h), .004, 3, 'cloth'); m.lathe('beam', (0, 0, h-.42), [(.14, 0), (.14, .02), (0, .03)], 10); [W.round_(m, (.11*np.cos(a), .11*np.sin(a), h-.45-.12*(i % 3)-.3), (.11*np.cos(a), .11*np.sin(a), h-.42), .010, 5, 'beam', (.95, .9, .75)) for i, a in enumerate(np.arange(7)*.9)]
+    elif n == 'feather hanging': W.round_(m, (-w/2, .02, h-.03), (w/2, .02, h-.03), .014, 6); [[m.quad('cloth', *(P if f > 0 else P[::-1]), [(.95, .1), (.96, .1), (.96, .2), (.95, .2)], c) for f in (1, -1)] for i in range(18) for x, c, L in [(-w/2+w*(i+.5)/18, [(.9, .85, .7), (.45, .2, .12), (.2, .35, .33)][i % 3], h*(.55+.4*abs(np.sin(i*.55))))] for P in [[[x, .0, h-.04-L], [x+.026, .0, h-.04-L*.5], [x, .0, h-.04], [x-.026, .0, h-.04-L*.5]]]]
+    else: return None
+    return m
+
+
 def mesh(k):
-    m = Mesh(); P = table()['pieces']; f = json.loads((Path(__file__).resolve().parents[1]/f'rooms/furnish/{k}.json').read_text())
+    import build, furniture as W
+    m = Mesh(); P = table()['pieces']; f = json.loads((Path(__file__).resolve().parents[1]/f'rooms/furnish/{k}.json').read_text()); bank = {}
     for r in f['things']:
-        if 'pose' not in r: continue
-        p = P[r['piece']]; mat = OWN.get(r['piece']) or MAT.get(p['kind'], 'beam'); col = np.array(TINT.get(r['piece'], (1., 1., 1.)))
+        if 'pose' not in r or 'piece' not in r: continue
+        n = r['piece']
+        if n not in bank: bank[n] = W.build(n) if n in W.PIECES else stand_in(n, P[n])
+        if bank[n] is not None:
+            x, y, z, a = r['pose']; q = Mesh()
+            for mat, rows in bank[n].parts.items(): q.parts[mat] = list(rows)
+            m.add(q, (x, y, z), a); continue
+        p = P[n]; mat = OWN.get(n) or MAT.get(p['kind'], 'beam'); col = np.array(TINT.get(n, (1., 1., 1.)))
         for lo, hi, outs in Thing(r, p, r['pose']).layers():
             for o in outs:
                 q = Polygon(o).buffer(0).simplify(.012)
@@ -27,23 +56,70 @@ def mesh(k):
                     g = np.array(g.exterior.coords)[:-1]; g = g if Polygon(g).exterior.is_ccw else g[::-1]; hi = max(hi, lo+.012)
                     top = np.c_[g, np.full(len(g), hi)]; m.poly(mat, top, col=col); m.poly(mat, np.c_[g, np.full(len(g), lo)][::-1], col=col*.7)
                     for a, b in zip(g, np.roll(g, -1, 0)): m.quad(mat, [*a, lo], [*b, lo], [*b, hi], [*a, hi], col=col)
-    return loose(m, k)
+    return build.merge_sheets(loose(m, k))
 
 
-CLAY, WOOD, IRON, PALE, FOOD, LEAF, RED = (.78, .42, .28), (.8, .62, .42), (.42, .43, .46), (.95, .9, .8), (.85, .55, .3), (.42, .5, .25), (.55, .16, .14)
-SORT = (('Wooden|Firewood|Spigot|Flute|Lute|Doll|Ladle|Staff|Bow', 'beam', WOOD), ('Silver|Tankard|BasicPlate|Knife|Ingot|Iron|Hammer|Saw|Tongs|Lantern|Lockpick|Sword|Axe|Mace|Dagger|Arrow|Spear|Flagon|Iron|Gold|Coin', 'bronze', IRON), ('Linen|Paper|Scroll|Bone|Pearl|Salt|Shell|Egg', 'lime', PALE), ('Book|Skill', 'boards', RED),
-        ('Elves|Mirriam|Moss|Thistle|Lichen|Leek|Cabbage|Fungal|Grass|Wheat|Canis', 'reeds', LEAF), ('Food|Frog|Snail|Fish|Saltrice|Marsh|Garlic|Bread|Leather|Pelt|Sap|Amber', 'lime', FOOD), ('', 'lime', CLAY))
+# How the loose things are drawn: (word in its name, form, sheet, colour). Forms of turned things are (share of width, share of height).
+JAR = [(.45, 0), (.62, .04), (.95, .35), (1., .52), (.82, .74), (.48, .86), (.46, .93), (.62, .98), (.60, 1.), (.44, .97), (.40, .8)]
+JUG = [(.5, 0), (.72, .05), (.95, .30), (.88, .52), (.48, .76), (.42, .88), (.56, 1.), (.46, .98), (.36, .8)]
+CUP = [(.62, 0), (.68, .04), (.80, .5), (.86, 1.), (.76, .98), (.66, .15), (0, .12)]
+GOB = [(.62, 0), (.60, .05), (.16, .14), (.14, .40), (.60, .52), (.82, .75), (.86, 1.), (.76, .97), (.5, .55), (0, .5)]
+BOWL = [(.42, 0), (.50, .10), (.88, .62), (1., 1.), (.93, .96), (.60, .3), (0, .2)]
+DISH = [(.5, 0), (.62, .15), (1., .85), (1., 1.), (.68, .45), (0, .35)]
+FLASK = [(.62, 0), (.84, .04), (.88, .42), (.68, .58), (.28, .70), (.24, .92), (.34, .94), (.34, 1.), (0, 1.)]
+PAIL = [(.74, 0), (.78, .02), (.96, 1.), (.88, .99), (.74, .2), (0, .2)]
+LUMP = [(0, 0), (.6, .06), (.96, .35), (.90, .68), (.5, .95), (0, 1.)]
+CREEL = [(.66, 0), (.92, .3), (1., .55), (.86, .92), (.80, 1.)]
+CLAY, WOOD, IRON, PALE, LEAF = (.40, .20, .12), (.8, .62, .42), (.50, .50, .52), (.85, .78, .62), (.42, .5, .25)
+FORMS = (('Tankard|Flagon', CUP, 'boards', (.8, .7, .6)), ('SilverGoblet', GOB, 'bronze', (.8, .9, 1.)), ('Goblet', GOB, 'lime', (.10, .20, .19)), ('GlazedCup|Inkwell', CUP, 'lime', (.30, .30, .20)), ('BowlWood|WoodenBowl', BOWL, 'boards', (.95, .8, .65)), ('WoodenPlate', DISH, 'boards', (.95, .8, .65)), ('SilverPlate|BasicPlate', DISH, 'bronze', (.75, .8, .85)), ('GlazedPlate', DISH, 'lime', (.34, .17, .10)),
+         ('Soup|Noodles', BOWL, 'lime', (.42, .22, .12)), ('Bottle|Alto|Restore|Cure|JeelSa|TeeLel', FLASK, 'lime', (.10, .14, .07)), ('Bucket|MeadBarrel', PAIL, 'boards', (.8, .75, .7)), ('Basket0|BasketClosed|ClutterBasket', CREEL, 'basket', (1., 1., 1.)), ('IronPot', BOWL, 'bronze', (.32, .32, .35)), ('Urn0|Pottery04|Pottery03|Jug02', JAR, 'lime', (.30, .16, .09)), ('Glazed02', JAR, 'lime', (.10, .19, .18)), ('Jug', JUG, 'lime', (.20, .20, .10)), ('Pot0|Pottery|ClutterPot', JAR, 'lime', CLAY),
+         ('Garlic$|Egg|Pearl', LUMP, 'lime', (.95, .88, .74)), ('Apple', LUMP, 'lime', (.35, .06, .03)), ('Potato|Bread|Flatbread', LUMP, 'lime', (.55, .33, .15)), ('Cabbage|Pod', LUMP, 'lime', (.22, .32, .12)), ('JazBay|Juniper', LUMP, 'lime', (.10, .05, .14)), ('Cheese', PAIL, 'lime', (.75, .5, .18)), ('SaltPile|BoneMeal', LUMP, 'lime', (.95, .92, .85)), ('Ore|Turtle|Bee|Chitin|Shell', LUMP, 'lime', (.35, .30, .24)), ('Sap', LUMP, 'lime', (.75, .32, .05)))
+
+
+def round_form(prof, mat, c, hx, hy, h, n=10):
+    import furniture as W
+    q = Mesh(); r = max(hx, hy); P = [(a*r, b*h) for a, b in prof]
+    if mat == 'basket': W.woven(q, (0, 0, 0), P, 10, min(hx, hy)/r); W.coil(q, (0, 0, 0), P[-1][0], P[-1][1], .012, 10, min(hx, hy)/r)
+    else: q.lathe(mat, (0, 0, 0), P, n, 1., min(hx, hy)/r); V, U, C, N = q.parts[mat][-1]; q.parts[mat][-1] = (V, U, C*np.array(c), N)
+    return q
+
+
+def small_form(n, hx, hy, h):
+    """A loose thing about its own middle, from its foot."""
+    import re, furniture as W
+    m = Mesh(); L, w = max(hx, hy), min(hx, hy); yaw = 0 if hx >= hy else np.pi/2
+    for word, prof, mat, c in FORMS:
+        if re.search(word, n): return round_form(prof, mat, c, hx, hy, h)
+    q = Mesh()
+    if n.startswith('Book'): c = [(.30, .06, .05), (.07, .14, .13), (.26, .16, .06), (.12, .09, .06)][sum(map(ord, n)) % 4]; q.box('lime', (0, 0, 0), (2*L, 2*w, h*.16), 0, c); q.box('lime', (.004, 0, h*.16), (2*L-.02, 2*w-.02, h*.68), 0, (.85, .76, .58)); q.box('lime', (0, 0, h*.84), (2*L, 2*w, h*.16), 0, c); q.box('lime', (0, -w+.004, 0), (2*L, .010, h), 0, c)
+    elif 'Linen' in n: [W.cushion(q, (0, 0, i*h/3), 2*L, 2*w, h/3*1.15, ('linen', 'ochre', 'linen')[i], 5, 4, seed=i+1) for i in range(3)]
+    elif 'Leather' in n or 'Pelt' in n: W.cushion(q, (0, 0, 0), 2*L, 2*w, h, 'linen', 5, 4, seed=3, col=(.42, .25, .14) if 'Leather' in n else (.28, .32, .18))
+    elif 'PaperRoll' in n or 'Scrolls' in n: K = [(0, 0)] if 'Roll' in n else [(-.8, 0), (0, 0), (.8, 0), (-.4, 1), (.4, 1)]; r = h/2 if 'Roll' in n else h/3.6; [W.round_(q, (-L*.95, a*r*2.4, r+b*r*1.75), (L*.95, a*r*2.4+.01, r+b*r*1.75), r, 8, 'cloth', (1., .9, .7)) for a, b in K]
+    elif 'Firewood' in n: k = 3 if 'Pile' in n else 1; r = h/(2*k); [W.round_(q, (-L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), (L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), r, 7) for i in range(k) for j in range(k-i)]
+    elif re.search('Hanging|fishhang|Elves|Mirriam|Moss|Wheat|Leek|Canis|Lichen', n):
+        G = np.random.default_rng(len(n)); fish = 'fish' in n or 'Rabbit' in n or 'Pheas' in n; garlic = 'Garlic' in n; q = Mesh(); W.round_(q, (0, 0, h*.8), (0, 0, h), .004, 3, 'cloth', ends=False)
+        for i in range(5 if fish else 10 if garlic else 16):
+            if fish or garlic: z = h*(.02+.8*(i/(5 if fish else 10))); x = .35*L*(-1)**i; p = round_form(LUMP, 'lime', (.38, .34, .28) if fish else (.92, .85, .72), .045 if fish else .035, .02 if fish else .035, h*.42 if fish else .06, 7); q.add(p, (x if not fish else x*.8, 0, min(z, h*.55) if fish else z))
+            else: a = G.uniform(0, 6.28); b = np.array([L*.8*np.cos(a), w*.8*np.sin(a), h*G.uniform(0, .45)]); t = np.array([0, 0, h*.86]); s_ = np.array([-np.sin(a), np.cos(a), 0])*.02; mid = t*.35+b*.65; [q.quad('reeds', *(P if f > 0 else P[::-1]), None, np.array(LEAF)*G.uniform(.7, 1.2)) for f in (1, -1) for P in [[t, mid-s_, b, mid+s_]]]
+        return q
+    elif 'WallBasket' in n: p = W.build('reed flat basket'); lo, hi = p.bounds(); q.add(p, (0, 0, 0), 0, 1.); return Mesh().add(q, (0, .02, -float(lo[2])), 0, h/float(hi[2]-lo[2]))
+    elif re.search('Knife|Dagger|Sword|Axe|Mace|club|Hammer|Saw|Tongs|Ladle|Spear|Arrow|Bow|Flute|Lockpick|Quill|Charcoal', n):
+        up = h > 2.2*L; iron = not re.search('Ladle|Flute|Bow|Quill|Bone', n); r = min(.016, w, h/2) if not up else min(.014, L)
+        if up: W.round_(q, (0, 0, 0), (0, 0, h*.8), r*.8, 6); q.box('bronze' if iron else 'lime', (0, 0, h*.75), (2*L, max(2*w, .02), h*.25), 0, IRON)
+        else: W.round_(q, (-L*.98, 0, h/2), (-L*.2 if iron and not re.search('Spear|Arrow|Axe|Mace|club', n) else L*.8, 0, h/2), r, 6); q.box('bronze' if iron else 'lime', (L*(.38 if not re.search('Spear|Arrow|Axe|Mace|club', n) else .8), 0, h*.3), (L*(1.2 if not re.search('Spear|Arrow|Axe|Mace|club', n) else .4), max(min(2*w*.9, .16), .012), max(h*.4, .004)), 0, IRON if iron else PALE)
+    elif re.search('Fish|Salmon|Snail|Frog|Beef', n): p = round_form(LUMP, 'lime', (.42, .30, .20) if 'Cook' in n else (.36, .33, .29), h/2+.004, h/2+.004, 2*L, 7); V, U, C, N = p.parts['lime'][0]; R = np.array([[0, 0, 1.], [0, max(w/(h/2+.004), 1), 0], [-1, 0, 0]]); q._put('lime', V@R.T+[-L, 0, h/2], U, C, N@R.T)
+    elif re.search('Token|Coin|Gold|Gem|Soul', n): q.lathe('bronze' if 'Gem' not in n else 'lime', (0, 0, 0), [(L, 0), (L, h), (0, h)], 8, 1., smooth=False)
+    elif 'Ingot' in n: q.box('bronze', (0, 0, 0), (2*L, 2*w, h), 0, IRON, .75)
+    else: return round_form(LUMP, 'lime', (.50, .36, .22), hx, hy, h, 8)
+    return Mesh().add(q, (0, 0, 0), yaw)
 
 
 def loose(m, k):
-    """The loose things as their own bounds, round where the piece is as wide as it is deep."""
-    import re, goods
-    p = Path(__file__).resolve().parents[1]/f'rooms/loose/{k}.json'
+    """Every loose thing where the record lays it, drawn as a stand-in at its measured size."""
+    import goods
+    p = Path(__file__).resolve().parents[1]/f'rooms/loose/{k}.json'; bank = {}
     for r in json.loads(p.read_text())['loose'] if p.exists() else []:
-        c, hx, hy, _, h = goods.small(r['edid']); mat, col = next((a, b) for w, a, b in SORT if re.search(w, r['edid'])); a = r['pose'][3]; z = r['pose'][2]+goods.SIZE[r['edid']]['from'][2]; mid = np.array(r['pose'][:2])+goods.turned(c, a)
-        t = np.linspace(0, 2*np.pi, 11)[:-1]; own = np.c_[np.cos(t)*hx, np.sin(t)*hy] if abs(hx-hy) < .25*max(hx, hy) and 'Book' not in r['edid'] else np.array([[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]]); bottle = h > 3*max(hx, hy) and h < .6
-        rings = [(z, 1.), (z+h*.6, 1.), (z+h*.78, .4), (z+h, .35)] if bottle else [(z, .7 if 'Plate' in r['edid'] or 'Bowl' in r['edid'] else 1.), (z+max(h, .012), 1.)]; R = [np.c_[goods.turned(own*s, a)+mid, np.full(len(own), zz)] for zz, s in rings]
-        for A, B in zip(R, R[1:]):
-            for i in range(len(own)): j = (i+1) % len(own); m.quad(mat, A[i], A[j], B[j], B[i], col=np.array(col)*.9)
-        m.poly(mat, R[-1], col=np.array(col))
+        c, hx, hy, _, h = goods.small(r['edid']); n = r['edid']; bank.setdefault(n, None); a = r['pose'][3]
+        if bank[n] is None: bank[n] = small_form(n, hx, hy, h)
+        x, y = np.array(r['pose'][:2])+goods.turned(c, a); m.add(bank[n], (x, y, r['pose'][2]+goods.SIZE[n]['from'][2]), a)
     return m

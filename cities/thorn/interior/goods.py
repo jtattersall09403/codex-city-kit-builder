@@ -22,7 +22,7 @@ from shapely.geometry import Polygon, box
 from shapely.affinity import affine_transform
 from shapely.ops import unary_union
 from shapely.prepared import prep
-import furnishing, households as H
+import furnishing, households as H, own
 from furnish import check as C
 from furnish.put import Thing, table, turned
 ROOMS, WORK, ROOT = furnishing.ROOMS, furnishing.WORK, furnishing.ROOT
@@ -181,7 +181,7 @@ class Top:
 
 def tops(k, rec, F, world, on):
     """The levels of what a row of goods lies on."""
-    P = table()['pieces']; T = {r['id']: Thing(r, P[r['piece']], r['pose']) for r in F['things'] if 'pose' in r}; out = []
+    P = table()['pieces']; T = {r['id']: Thing(r, P[r['piece']], r['pose']) for r in F['things'] if 'pose' in r and 'piece' in r}; out = []
     if on in T:
         t = T[on]; L = sorted(t.piece['tops'], key=lambda q: q['z']); along = turned([1, 0], t.pose[3])
         if t.piece['kind'] in ('container',): L = L[-1:]
@@ -218,7 +218,7 @@ def read(text):
 
 def lay(k):
     """[(rows, what found no room)] for one interior."""
-    lot = Lot(k); F = lot.f; world = furnishing.World(np.load(WORK/k/'shell.npy'), C.read_solids(ROOMS/f'solids/{k}.json')); PC = {r['id']: r.get('piece') for r in F['things']}; rows = []; out = []; lots = {}
+    lot = Lot(k); F = lot.f; world = furnishing.World(np.load(WORK/k/'shell.npy'), C.read_solids(ROOMS/f'solids/{k}.json')); PC = {r['id']: {'scroll shelf': 'open shelf', 'drawer shelf': 'open shelf', 'desk': 'work table'}.get(own.like(r.get('piece')), own.like(r.get('piece'))) for r in F['things']}; rows = []; out = []; lots = {}
     def put(got, on, goods, owner):
         for e, at, z, a, hx, hy in got:
             p = at-turned(small(e)[0], a); r = SIZE[e]
@@ -230,9 +230,9 @@ def lay(k):
             text = text.replace('BOOK', b)
         return [q for q in read(text) if q[0] in SIZE]
     for g in F['things']:
-        if g['role'] == 'goods': lots.setdefault(g['put']['on'], []).append(g)
+        if g['role'] == 'goods' and 'on' in g['put']: lots.setdefault(g['put']['on'], []).append(g)
     for r in F['things']:          # a table or a shelf nobody wrote goods for has its owner's things on it all the same
-        if r.get('piece') in ('work table', 'small table', 'open shelf', 'long shelf', 'wall shelf') and r['id'] not in lots: lots[r['id']] = [dict(id=None, put={'on': r['id']}, goods='household', owner=r.get('user') or H.LIFE[k][1], amount='few', why='')]
+        if PC[r['id']] in ('work table', 'small table', 'open shelf', 'long shelf', 'wall shelf') and r['id'] not in lots: lots[r['id']] = [dict(id=None, put={'on': r['id']}, goods='household', owner=r.get('user') or H.LIFE[k][1], amount='few', why='')]
     for on, G in lots.items():
         L = tops(k, lot.rec, F, world, on); room = [prep(t.free) for t in L]; taken = [[] for _ in L]; boards = len(L) if PC.get(on) in ('open shelf', 'long shelf', 'wall shelf') else 0; at = 0
         if not L: out.append((on, 'no flat top was met')); continue
@@ -251,12 +251,37 @@ def lay(k):
                         if got: put(got, on, g['id'], g['owner']); at = l+1; break
                     else:
                         if not again: out.append((on, f'{text}: no room'))
-    floors(k, lot, world, things, put); return rows, out
+    walls(lot, put); floors(k, lot, world, things, put, out); return rows, out
 
 
-def floors(k, lot, world, things, put):
+# ---- what hangs along a stretch of wall. Each piece is one the game or a mod already hangs; HANG says which way it looks and how far its top is under the peg
+STRUNG = dict(sax=['HangingElvesEar01', '01fishhanging', 'HangingGarlicBraid', '01fishhanging2', 'HangingFrostMirriam'], dun=['HangingGarlicBraid', 'HangingFrostMirriam', 'HangingElvesEar01', 'HangingGarlicBraid'], imp=['HangingGarlicBraid', 'HangingRabbit02', 'HangingPheasant01', 'HangingFrostMirriam'])
+WOVEN = ['WallBasket01', 'WallBasketHex04', 'WallBasket03', 'WallBasket04']
+KEYS = ['KeyPegHolder01']
+
+
+def walls(lot, put):
+    """The goods rows that hang: things in a line along the wall, their tops near one height, never quite evenly spaced."""
+    for g in lot.f['things']:
+        if g['role'] != 'goods' or 'hung' not in g['put'] or 'pose' not in g: continue
+        x, y, z, a = g['pose']; w = g['wide']; top = z+.7; S = STRUNG[lot.eat] if g['goods'] == 'kitchen' else WOVEN+KEYS if g['goods'] == 'tools' else WOVEN; along = turned([1, 0], a); out_ = turned([0, -1], a); u = -w/2; got = []
+        while True:
+            e = next((q for q in lot.turn('hang'+g['goods'], S, len(S)) if q in SIZE and small(q)[1]*2 <= w/2-u+.001 and (small(q)[1] < .5)), None); lot.turn('hang'+g['goods'], S, 2)
+            if e is None: break
+            c, hx, hy, low, h = small(e); m = np.array([x, y])+along*(u+hx)-out_*(.08-hy-.005); got.append((e, m, top-h-lot.r.uniform(0, .05), a, hx, hy)); u += 2*hx+lot.r.uniform(.05, .14)
+        if got:          # the line sits in the middle of its stretch
+            spare = (w/2-u)/2+.04; got = [(e, m+along*max(spare, 0), zz, aa, hx, hy) for e, m, zz, aa, hx, hy in got]
+        put(got, 'wall', g['id'], g['owner'])
+
+
+# what a stretch of floor holds, by the kind of its row; else by whose house it is (FLOOR)
+ALONG = dict(fuel=['FirewoodPileSmall01', 'Firewood01*3 Firewood01*2', 'Firewood01*2 Bucket01'], tools=['Bucket02a Bucket01', 'Basket05 Firewood01*2', 'Bucket01 Leather01*3', 'BasketClosed01 Basket04'],
+             kitchen=['CastIronPotMedium01 CastIronPotSmall01', 'Bucket02a Basket04', 'GlazedJugLarge01 CastIronPotSmall01'])
+
+
+def floors(k, lot, world, things, put, out=()):
     """What stands on the floor: a cluster against a wall here and there, never where somebody walks or a use needs the room, and something by each bed."""
-    rec, F = lot.rec, lot.f; P = table()['pieces']; T = [Thing(r, P[r['piece']], r['pose']) for r in F['things'] if 'pose' in r]; kind = 'good' if k in GOOD else lot.eat; Q = {q['id']: q for q in rec['reserves']}; held = {r['put'].get('fills') for r in F['things']}
+    rec, F = lot.rec, lot.f; P = table()['pieces']; T = [Thing(r, P[r['piece']], r['pose']) for r in F['things'] if 'pose' in r and 'piece' in r]; runs = [r for r in F['things'] if r['role'] == 'goods' and 'against' in r['put'] and 'pose' in r]; kind = 'good' if k in GOOD else lot.eat; Q = {q['id']: q for q in rec['reserves']}; held = {r['put'].get('fills') for r in F['things']}
     def spot(at, size, turn, more=0.): x, y = at[:2]; w, d = size[:2]; return Polygon(turned([[-w/2-more, -more], [w/2+more, -more], [w/2+more, d+more], [-w/2-more, d+more]], turn)+[x, y])
     for room in rec['rooms']:
         z = room['floor']; o = Polygon(room['outline']).buffer(0)
@@ -270,7 +295,7 @@ def floors(k, lot, world, things, put):
         keep += [sh.Point(u['at'][:2]).buffer(.6) for u in rec['uses'] if near(u['at'])]+[spot(q['position'], q['extent'], q['position'][3], .1) for i, q in Q.items() if near(q['position']) and i not in held and q['role'] != 'light']
         keep += [sh.Point(np.array(t.middle())+t.way(t.piece['front'])*(t.half(t.way(t.piece['front']))+.35)).buffer(.35) for t in T if abs(t.pose[2]-z) < .6 and t.piece['kind'] not in ('hung', 'over', 'rug')]
         free = bare-unary_union(keep); walk = floor.buffer(-.02)-unary_union([q.buffer(.33) for q in stand]); base = max((q.area for q in getattr(walk, 'geoms', [walk])), default=0)
-        def try_(text, cands, on, owner):
+        def try_(text, cands, on, owner, goods=None, gap=.7):
             nonlocal free, walk, base
             items = things(text)
             if not items or free.is_empty: return False
@@ -289,7 +314,7 @@ def floors(k, lot, world, things, put):
                     if best: _, _, p2, a2 = best; mine.append(rect(p2, a2, hx2, hy2)); got += [(e2, np.array(p2), z+j*h2, a2, hx2, hy2) for j in range(up2)]
                 M = unary_union(mine); after = walk-M.buffer(.33); big = max((g.area for g in getattr(after, 'geoms', [after])), default=0)
                 if big < base-M.buffer(.33).area-.25: continue          # it would shut somebody in
-                put(got, on, None, owner); free = free-M.buffer(.7 if on == 'floor' else .05); walk, base = after, big; return True
+                put(got, on, goods, owner); free = free-M.buffer(gap if on == 'floor' else .05); walk, base = after, big; return True
             return False
         E = []
         ring = np.array(o.exterior.coords)
@@ -304,7 +329,12 @@ def floors(k, lot, world, things, put):
                 m = t.middle(); c = [(m+t.way(w)*(t.half(t.way(w))+.03)+t.way(v)*(t.half(t.way(v))*u), turned(t.way(w), -math.pi/2)) for u in (.7, .45, .85, .2) for w, v in (('+x', '-y'), ('-x', '-y'), ('+y', '-x'), ('-y', '-x'), ('+x', '+y'), ('-x', '+y'), ('+y', '+x'), ('-y', '+x'))]
                 try_(lot.turn('bed', BEDSIDE[lot.eat])[0], c, t.id, t.row.get('user') or who)
         S = FLOOR_OF.get(k) or (FLOOR['good']+FLOOR['sax'][:4]+FLOOR['dun']+FLOOR['imp'][:2] if k == 'ThornPalace' else FLOOR[kind])
-        for _ in range(int(np.clip(round(room['area']/11), 1, 5))): try_(lot.turn('floor', S)[0], C_, 'floor', who)
+        mine = [g for g in runs if abs(g['pose'][2]-z) < .3 and o.buffer(.3).contains(sh.Point(g['pose'][:2]))]
+        for g in mine:          # the stretches of wall furnish.json gives to goods: filled from end to end
+            x, y, _, a = g['pose']; d = -turned([1, 0], a); w = g['wide']; back = np.array([x, y])+turned([0, .25], a); L = ALONG.get(g['goods']); C2 = [(back+d*u, d) for u in np.arange(-w/2+.12, w/2-.1, .06)]; n = 0
+            for _ in range(int(round(w/.5))+2): n += try_(lot.turn('along'+g['goods'], L)[0] if L and lot.r.random() < .7 else lot.turn('floor', S)[0], C2, 'floor', g['owner'], g['id'], .02)
+            if not n: out.append((g['id'], 'nothing found room there'))
+        for _ in range(int(np.clip(round(room['area']/11), 1, 5)) if not mine else 0): try_(lot.turn('floor', S)[0], C_, 'floor', who)
 
 
 def group(t, free, taken, items, share, r, boards):
@@ -336,14 +366,14 @@ def group(t, free, taken, items, share, r, boards):
 
 def faults(k):
     """What is wrong with one interior's loose things, from the committed files alone: a piece nobody measured, one that rests on nothing, two in one place, a book twice, a lived-in room with nothing in it."""
-    d = json.loads((ROOMS/f'loose/{k}.json').read_text())['loose']; F = json.loads((ROOMS/f'furnish/{k}.json').read_text())['things']; rec = json.loads((ROOMS/f'{k}.json').read_text()); P = table()['pieces']; T = {r['id']: Thing(r, P[r['piece']], r['pose']) for r in F if 'pose' in r}; spots = {q['id'] for q in rec['reserves']}; out = []; L = []
+    d = json.loads((ROOMS/f'loose/{k}.json').read_text())['loose']; F = json.loads((ROOMS/f'furnish/{k}.json').read_text())['things']; rec = json.loads((ROOMS/f'{k}.json').read_text()); P = table()['pieces']; T = {r['id']: Thing(r, P[r['piece']], r['pose']) for r in F if 'pose' in r and 'piece' in r}; spots = {q['id'] for q in rec['reserves']}; out = []; L = []
     for r in d:
         if r['edid'] not in SIZE: out.append(f"{r['id']}: {r['edid']} is not in loose.json"); continue
         c, hx, hy, low, h = small(r['edid']); q = rect(np.array(r['pose'][:2])+turned(c, r['pose'][3]), r['pose'][3], hx*.9, hy*.9); z = r['pose'][2]+low; L.append((r, q, z, z+h))
         if r['on'] in T and T[r['on']].piece['kind'] != 'bed':
             t = T[r['on']]
             if not any(abs(z-t.pose[2]-v['z']) < .012 or z > t.pose[2]+v['z'] for v in t.piece['tops']) or not any(Polygon(t.world(v['outline'])).buffer(.03).contains(q.centroid) for v in t.piece['tops']): out.append(f"{r['id']}: {r['edid']} does not lie on {r['on']}")
-        elif r['on'] not in T and r['on'] != 'floor' and r['on'] not in spots: out.append(f"{r['id']}: {r['on']} is not in the room")
+        elif r['on'] not in T and r['on'] not in ('floor', 'wall') and r['on'] not in spots: out.append(f"{r['id']}: {r['on']} is not in the room")
     for i, (a, q, lo, hi) in enumerate(L):
         for b, q2, lo2, hi2 in L[i+1:]:
             if lo2 < hi-.05 and lo < hi2-.05 and abs(lo-lo2) < .02 and q.intersection(q2).area > .12*min(q.area, q2.area): out.append(f"{a['id']} and {b['id']}: {a['edid']} and {b['edid']} are in one place")
@@ -352,7 +382,7 @@ def faults(k):
     return out
 
 
-def key(k): return hashlib.sha1(b''.join(p.read_bytes() for p in (HERE/'goods.py', HERE/'loose.json', ROOMS/f'furnish/{k}.json', ROOMS/f'{k}.json', ROOMS/f'solids/{k}.json', ROOT/'kits/core/furnish/table.json'))).hexdigest()
+def key(k): return hashlib.sha1(b''.join(p.read_bytes() for p in (HERE/'goods.py', HERE/'loose.json', ROOMS/f'furnish/{k}.json', ROOMS/f'{k}.json', ROOMS/f'solids/{k}.json', ROOT/'kits/core/furnish/table.json', own.MADE))).hexdigest()
 
 
 def job(a):

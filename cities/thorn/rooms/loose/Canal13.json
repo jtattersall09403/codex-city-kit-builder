@@ -23,9 +23,13 @@
   {"id": "loose-21", "edid": "SaltriceNoodles", "record": "ALCH", "on": "table-a", "goods": "goods-b", "pose": [2.541, 1.153, 0.932, 3.5898], "owner": "the bead stringers"},
   {"id": "loose-22", "edid": "Shell01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [0.318, 1.018, 1.653, 2.0224], "owner": "the bead stringers"},
   {"id": "loose-23", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "ledge-a", "goods": "goods-c", "pose": [0.697, 1.24, 1.653, 5.5036], "owner": "the bead stringers"},
-  {"id": "loose-24", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-2.304, -1.411, 0.0, 0.078], "owner": "the couple"},
-  {"id": "loose-25", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.39, -2.008, 0.0, 6.2413], "owner": "the bead stringers"},
-  {"id": "loose-26", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.526, -1.429, 0.0, 0.6781], "owner": "the bead stringers"},
-  {"id": "loose-27", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.894, -0.276, 0.257, 3.5683], "owner": "the bead stringers"},
-  {"id": "loose-28", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-2.233, -0.436, 0.0, 5.0083], "owner": "the bead stringers"}
+  {"id": "loose-24", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "sign-a", "goods": "goods-d", "pose": [0.335, -2.289, 1.753, 0.0604], "owner": "the bead stringers"},
+  {"id": "loose-25", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "sign-a", "goods": "goods-d", "pose": [-0.042, -2.288, 1.653, 3.1416], "owner": "the bead stringers"},
+  {"id": "loose-26", "edid": "Leather01", "record": "MISC", "on": "sign-a", "goods": "goods-d", "pose": [-0.5, -2.281, 1.682, 3.1346], "owner": "the bead stringers"},
+  {"id": "loose-27", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-c", "pose": [-2.114, -2.391, 1.577, 3.1416], "owner": "the bead stringers"},
+  {"id": "loose-28", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-2.303, -1.415, 0.0, 0.1116], "owner": "the couple"},
+  {"id": "loose-29", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.394, -2.007, 0.0, 0.114], "owner": "the bead stringers"},
+  {"id": "loose-30", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.526, -1.429, 0.0, 0.834], "owner": "the bead stringers"},
+  {"id": "loose-31", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.894, -0.263, 0.257, 3.5921], "owner": "the bead stringers"},
+  {"id": "loose-32", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-2.233, -0.436, 0.0, 5.0321], "owner": "the bead stringers"}
  ]}

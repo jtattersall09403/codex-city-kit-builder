@@ -24,8 +24,15 @@
   {"id": "loose-22", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [-1.513, -1.433, 1.653, 2.5623], "owner": "the shell drillers"},
   {"id": "loose-23", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [-1.554, -1.486, 1.653, 3.9879], "owner": "the shell drillers"},
   {"id": "loose-24", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "ledge-a", "goods": "goods-c", "pose": [-1.852, -1.595, 1.753, 3.4797], "owner": "the shell drillers"},
-  {"id": "loose-25", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-2.506, 0.213, 0.0, 4.5949], "owner": "the couple"},
-  {"id": "loose-26", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-0.572, -0.685, 0.0, 0.5071], "owner": "the shell drillers"},
-  {"id": "loose-27", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-3.157, -1.906, 0.257, 4.7989], "owner": "the shell drillers"},
-  {"id": "loose-28", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-2.684, -1.764, 0.0, 4.9189], "owner": "the shell drillers"}
+  {"id": "loose-25", "edid": "DollTurtle", "record": "MISC", "on": "sign-c", "goods": "goods-d", "pose": [1.4, 2.462, 1.653, 1.4989], "owner": "the shell drillers"},
+  {"id": "loose-26", "edid": "Leather01", "record": "MISC", "on": "sign-c", "goods": "goods-d", "pose": [1.889, 2.455, 1.682, 0.0], "owner": "the shell drillers"},
+  {"id": "loose-27", "edid": "HangingFrostMirriam", "record": "FLOR", "on": "wall", "goods": "wall-b", "pose": [-1.751, 2.304, 1.918, 0.0], "owner": "the shell drillers"},
+  {"id": "loose-28", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.272, 2.417, 1.062, 0.0], "owner": "the shell drillers"},
+  {"id": "loose-29", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.017, 2.417, 1.106, 0.0], "owner": "the shell drillers"},
+  {"id": "loose-30", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-2.756, -1.687, 0.0, 4.7901], "owner": "the couple"},
+  {"id": "loose-31", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-0.416, -0.66, 0.0, 0.4302], "owner": "the shell drillers"},
+  {"id": "loose-32", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [-0.818, -0.476, 0.0, 1.5102], "owner": "the shell drillers"},
+  {"id": "loose-33", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.994, 2.341, 0.257, 3.1677], "owner": "the shell drillers"},
+  {"id": "loose-34", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.403, 2.332, 0.257, 3.1677], "owner": "the shell drillers"},
+  {"id": "loose-35", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [1.155, 1.945, 0.0, 5.2077], "owner": "the shell drillers"}
  ]}

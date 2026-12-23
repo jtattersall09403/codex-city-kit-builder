@@ -47,11 +47,15 @@
   {"id": "loose-45", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-c", "pose": [0.465, 3.483, 1.667, 2.3457], "owner": "the seller of offerings"},
   {"id": "loose-46", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-b", "goods": "goods-d", "pose": [3.27, -1.738, 1.552, 4.6569], "owner": "the seller of offerings"},
   {"id": "loose-47", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-b", "goods": "goods-d", "pose": [3.23, -2.451, 1.652, 3.0086], "owner": "the seller of offerings"},
-  {"id": "loose-48", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-1.641, 4.009, 0.0, 2.5145], "owner": "the seller, behind a hanging"},
-  {"id": "loose-49", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-3.314, 2.841, 0.0, 4.8015], "owner": "the seller of offerings"},
-  {"id": "loose-50", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [2.141, 1.603, 0.0, 2.5244], "owner": "the seller of offerings"},
-  {"id": "loose-51", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [1.6, 1.856, 0.0, 3.6044], "owner": "the seller of offerings"},
-  {"id": "loose-52", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [1.927, 1.237, 0.0, 4.2044], "owner": "the seller of offerings"},
-  {"id": "loose-53", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [2.969, -0.75, 0.0, 1.4223], "owner": "the seller of offerings"},
-  {"id": "loose-54", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [2.365, -0.856, 0.0, 2.7423], "owner": "the seller of offerings"}
+  {"id": "loose-48", "edid": "GlazedCup01", "record": "MISC", "on": "sign-h", "goods": "goods-e", "pose": [3.235, -1.179, 1.852, 3.9505], "owner": "the seller of offerings"},
+  {"id": "loose-49", "edid": "GlazedCup01", "record": "MISC", "on": "sign-h", "goods": "goods-e", "pose": [3.265, -1.359, 1.852, 2.274], "owner": "the seller of offerings"},
+  {"id": "loose-50", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-h", "goods": "goods-e", "pose": [3.236, -1.934, 1.952, 0.0972], "owner": "the seller of offerings"},
+  {"id": "loose-51", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-h", "goods": "goods-e", "pose": [3.227, -1.932, 2.123, 6.2619], "owner": "the seller of offerings"},
+  {"id": "loose-52", "edid": "Book1CheapBiographyofBarenziahvII", "record": "BOOK", "on": "bed-a", "pose": [-0.507, 2.926, 0.043, 3.9361], "owner": "the seller, behind a hanging"},
+  {"id": "loose-53", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [2.26, 1.518, 0.0, 2.3334], "owner": "the seller of offerings"},
+  {"id": "loose-54", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [1.758, 1.747, 0.0, 3.4134], "owner": "the seller of offerings"},
+  {"id": "loose-55", "edid": "GlazedPot01", "record": "MISC", "on": "floor", "pose": [1.904, 1.183, 0.0, 3.8934], "owner": "the seller of offerings"},
+  {"id": "loose-56", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-3.218, 2.978, 0.0, 4.7379], "owner": "the seller of offerings"},
+  {"id": "loose-57", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [3.078, -0.924, 0.0, 1.4874], "owner": "the seller of offerings"},
+  {"id": "loose-58", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [2.532, -1.003, 0.0, 2.8074], "owner": "the seller of offerings"}
  ]}

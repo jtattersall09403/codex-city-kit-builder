@@ -1,8 +1,8 @@
 {"room": "Canal17Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.409, 2.627, 1.581, 4.6847], "owner": "the stilt-house weaver"},
-  {"id": "loose-2", "edid": "Shell01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.084, 2.593, 1.552, 1.5708], "owner": "the stilt-house weaver"},
-  {"id": "loose-3", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [0.312, 2.628, 1.552, 0.0], "owner": "the stilt-house weaver"},
+  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.937, -0.359, 1.581, 6.2555], "owner": "the stilt-house weaver"},
+  {"id": "loose-2", "edid": "Shell01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.903, 0.134, 1.552, 3.1416], "owner": "the stilt-house weaver"},
+  {"id": "loose-3", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [-1.939, 0.362, 1.552, 1.5708], "owner": "the stilt-house weaver"},
   {"id": "loose-4", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-0.986, -2.479, 0.0, 6.2757], "owner": "the stilt-house weaver"},
   {"id": "loose-5", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.658, 2.53, 0.257, 3.1803], "owner": "the stilt-house weaver"},
   {"id": "loose-6", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [1.236, 2.589, 0.0, 4.3803], "owner": "the stilt-house weaver"},

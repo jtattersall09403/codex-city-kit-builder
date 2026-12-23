@@ -43,12 +43,14 @@
   {"id": "loose-41", "edid": "JazBay", "record": "INGR", "on": "board-a", "goods": "goods-d", "pose": [0.852, 4.826, 0.887, 0.4192], "owner": "the tile painter's household"},
   {"id": "loose-42", "edid": "JazBay", "record": "INGR", "on": "board-a", "goods": "goods-d", "pose": [0.624, 4.949, 0.887, 1.3088], "owner": "the tile painter's household"},
   {"id": "loose-43", "edid": "Pearl", "record": "INGR", "on": "ancestor-niche-1", "goods": "goods-e", "pose": [3.478, 1.015, 0.914, 1.6758], "owner": "the tile painter's household"},
-  {"id": "loose-44", "edid": "GlazedJugSmall01", "record": "MISC", "on": "bed-a", "pose": [3.093, 4.496, 0.0, 3.0636], "owner": "the couple"},
-  {"id": "loose-45", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-b", "pose": [-2.156, -1.405, 0.0, 4.1367], "owner": "a child or a parent"},
-  {"id": "loose-46", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-3.591, -4.888, 0.0, 4.7627], "owner": "the tile painter's household"},
-  {"id": "loose-47", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-3.544, -4.348, 0.0, 5.3627], "owner": "the tile painter's household"},
-  {"id": "loose-48", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [2.344, -0.568, 0.0, 0.6643], "owner": "the tile painter's household"},
-  {"id": "loose-49", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [2.778, -0.279, 0.0, 0.9043], "owner": "the tile painter's household"},
-  {"id": "loose-50", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [0.312, -2.349, 0.0, 0.7091], "owner": "the tile painter's household"},
-  {"id": "loose-51", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [3.148, 3.972, 0.0, 1.576], "owner": "the tile painter's household"}
+  {"id": "loose-44", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-z\u00cc", "pose": [-3.053, -1.395, 1.8, 1.5708], "owner": "the tile painter's household"},
+  {"id": "loose-45", "edid": "Book2CommonRealBarenziahV2", "record": "BOOK", "on": "bed-a", "pose": [3.108, 4.51, 0.043, 4.7041], "owner": "the couple"},
+  {"id": "loose-46", "edid": "GlazedCup01", "record": "MISC", "on": "bed-b", "pose": [-2.151, -1.397, 0.0, 4.1494], "owner": "a child or a parent"},
+  {"id": "loose-47", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-3.577, -4.895, 0.0, 4.6401], "owner": "the tile painter's household"},
+  {"id": "loose-48", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-3.544, -4.348, 0.0, 5.2401], "owner": "the tile painter's household"},
+  {"id": "loose-49", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [0.297, -2.353, 0.0, 0.6827], "owner": "the tile painter's household"},
+  {"id": "loose-50", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [-0.089, -1.975, 0.0, 1.6427], "owner": "the tile painter's household"},
+  {"id": "loose-51", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [2.687, -0.266, 0.0, 0.6543], "owner": "the tile painter's household"},
+  {"id": "loose-52", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [2.322, -0.608, 0.0, 2.2143], "owner": "the tile painter's household"},
+  {"id": "loose-53", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [3.144, 3.98, 0.0, 1.7863], "owner": "the tile painter's household"}
  ]}

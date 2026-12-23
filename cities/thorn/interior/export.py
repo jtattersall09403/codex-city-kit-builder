@@ -10,12 +10,13 @@ Committed: rooms/<cell>.json (the room's record), interior/budgets.json and BUDG
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
 import hashlib, json, math, sys, time
+from functools import lru_cache
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, furnishing, goods, palette, people, programme, room_solids
+import build, furnishing, furniture, goods, own, palette, people, programme, room_solids
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
@@ -59,6 +60,16 @@ def shell(c):
     return np.concatenate(out).reshape(-1, 3, 3).astype('f4')
 
 
+@lru_cache
+def furnishings(): return {n: dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)) for n in furniture.PIECES for m in [build.merge_sheets(furniture.build(n))]}
+
+
+def furniture_model(n):
+    """A piece of Thorn's own furniture as a game model. The rooms name it in furnish.json; its place is worked out there."""
+    m = build.merge_sheets(furniture.build(n)); m.hulls = furniture.solids(n); q = dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{furniture.model(n)}.nif'), name=furniture.model(n), parts=m.merged(), boxes=[], hulls=m.hulls); Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
+    f = nif.pack(q, f'Argonia\\{SPACE}', LOOKS); return furniture.model(n), ('own', f[0], f[1], sorted(m.parts))
+
+
 def job(k):
     c = build.make(build.layout.cells()[k]); models = []; prints = {}; used = {q['piece'] for q in c.refs}
     for p in sorted(used):
@@ -71,16 +82,20 @@ def job(k):
     (ROOMS/'solids').mkdir(parents=True, exist_ok=True); room_solids.write(ROOMS/f'solids/{k}.json', c); (folder/'solids.json').write_text((ROOMS/f'solids/{k}.json').read_text()); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
     np.save(folder/'shell.npy', shell(c))
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
-    row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
     link = folder/'Data'
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
     furnishing.job((k, False)); goods.job((k, False))
+    C = furnishings(); held = [r['piece'] for r in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if 'piece' in r]; mine = [C[p] for p in held if p in C]; loose = len(json.loads((ROOMS/f'loose/{k}.json').read_text())['loose'])
+    row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms), furniture=dict(made=len(mine), held=len(held)-len(mine), loose=loose, triangles=sum(c['triangles'] for c in mine), draws=sum(c['shapes'] for c in mine)))
+    for a, b in (('triangles', 'triangles'), ('draws', 'draws')): row[a] += row['furniture'][b]
+    row['things'] += len(held)+loose; row['sheets'] = len(S | {s for c in mine for s in c['sheets']})
     return k, row, P, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}
 
 
 def main(want):
     t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
     with Pool(4) as p:
+        bank.update(p.map(furniture_model, list(furniture.PIECES)))
         for k, row, P, F in p.imap_unordered(job, ks):
             rows[k] = row; placed[k] = P
             for n, (sig, blob, cnt, mats) in F.items():
@@ -103,7 +118,7 @@ def main(want):
         E = [dict(outside=d['slot'], room=k, at=d['position'][:3], turn=turn(d['position'][3]), arrival=d['arrival']) for k in sorted(placed) for d in json.loads((ROOMS/f'{k}.json').read_text())['doors']]; (D/'doors.json').write_text('[\n'+',\n'.join(json.dumps(e) for e in E)+'\n]\n')
         rows = dict(sorted(rows.items())); tot = dict(cells=len(rows), rooms=sum(r['rooms'] for r in rows.values()), models=len(bank), textures=len(T), texture_mb=round(sum(T.values())/1e6, 1), placements=sum(r['things'] for r in rows.values()), doors=sum(r['doors'] for r in rows.values()), solids=sum(b[2]['solids'] for b in bank.values()), over=bad)
         (HERE/'budgets.json').write_text(json.dumps(dict(totals=tot, cells=rows, pieces={n: dict(triangles=b[2]['triangles'], shapes=b[2]['shapes'], solids=b[2]['solids'], sheets=b[3]) for n, b in sorted(bank.items())}), indent=0)+'\n')
-        L = ['# Thorn interiors: measured cost', '', 'Written by `export.py` from the files it made. Skyrim\'s middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. These rooms are empty of furniture.', '', ' '.join(f'{a} {b}.' for a, b in ((tot['cells'], 'interiors'), (tot['rooms'], 'rooms'), (tot['models'], 'models'), (tot['placements'], 'placements'), (tot['doors'], 'door pairs'), (tot['textures'], f"textures, {tot['texture_mb']} MB"))), '', f'Over budget: {"; ".join(bad) if bad else "nothing"}.', '', '| Interior | Rooms | Floor m² | Triangles | Draws | Things | Models | Sheets | Lights | Most lights on one spot | Collision solids | Heaviest piece |', '| --- |'+' --- |'*11]
+        L = ['# Thorn interiors: measured cost', '', 'Written by `export.py` from the files it made. Skyrim\'s middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn\'s own furniture; of pieces the game or a mod holds, only the number of things.', '', ' '.join(f'{a} {b}.' for a, b in ((tot['cells'], 'interiors'), (tot['rooms'], 'rooms'), (tot['models'], 'models'), (tot['placements'], 'placements'), (tot['doors'], 'door pairs'), (tot['textures'], f"textures, {tot['texture_mb']} MB"))), '', f'Over budget: {"; ".join(bad) if bad else "nothing"}.', '', '| Interior | Rooms | Floor m² | Triangles | Draws | Things | Models | Sheets | Lights | Most lights on one spot | Collision solids | Heaviest piece |', '| --- |'+' --- |'*11]
         L += [f"| {k} | {r['rooms']} | {r['area']} | {r['triangles']:,} | {r['draws']} | {r['things']} | {r['models']} | {r['sheets']} | {r['lights']} | {r['reach']} | {r['solids']} | {r['heaviest'][0]:,} |" for k, r in rows.items()]
         (HERE/'BUDGETS.md').write_text('\n'.join(L)+'\n'); print(json.dumps({k: v for k, v in tot.items() if k != 'over'}))
     print('OVER' if bad else 'inside every budget', *bad[:20], sep='\n  '); print(round(time.time()-t, 1), 's'); return bad

@@ -7,6 +7,7 @@
   {"id": "loose-5", "edid": "SaltriceNoodles", "record": "ALCH", "on": "table-a", "goods": "goods-a", "pose": [0.972, -0.208, 0.932, 4.3584], "owner": "the widow over the recess"},
   {"id": "loose-6", "edid": "TeeLel", "record": "ALCH", "on": "table-a", "goods": "goods-a", "pose": [1.239, -0.424, 0.844, 6.0858], "owner": "the widow over the recess"},
   {"id": "loose-7", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-1.533, 0.729, 0.0, 2.7995], "owner": "the widow over the recess"},
-  {"id": "loose-8", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [2.099, 0.302, 0.0, 1.5197], "owner": "the widow over the recess"},
-  {"id": "loose-9", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [1.977, -0.227, 0.0, 3.3197], "owner": "the widow over the recess"}
+  {"id": "loose-8", "edid": "Bucket02a", "record": "MISC", "on": "floor", "goods": "along-zc", "pose": [1.99, -0.18, 0.0, 1.5795], "owner": "the widow over the recess"},
+  {"id": "loose-9", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-zc", "pose": [2.021, 0.343, 0.0, 1.6559], "owner": "the widow over the recess"},
+  {"id": "loose-10", "edid": "CastIronPotSmall01", "record": "MISC", "on": "floor", "goods": "along-zc", "pose": [1.3, 0.688, 0.0, 2.7359], "owner": "the widow over the recess"}
  ]}

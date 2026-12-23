@@ -17,8 +17,10 @@
   {"id": "loose-15", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.809, -0.027, 1.552, 3.2891], "owner": "the keeper of the lodging"},
   {"id": "loose-16", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.907, 0.687, 1.552, 6.0477], "owner": "the keeper of the lodging"},
   {"id": "loose-17", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.908, 0.837, 1.552, 2.8183], "owner": "the keeper of the lodging"},
-  {"id": "loose-18", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [2.565, -1.83, 0.0, 6.1874], "owner": "the keeper of the lodging"},
-  {"id": "loose-19", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [3.78, 1.619, 0.0, 1.4966], "owner": "the keeper of the lodging"},
-  {"id": "loose-20", "edid": "GlazedPot01", "record": "MISC", "on": "floor", "pose": [3.652, 1.022, 0.0, 3.2966], "owner": "the keeper of the lodging"},
-  {"id": "loose-21", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [3.268, 1.531, 0.0, 2.8166], "owner": "the keeper of the lodging"}
+  {"id": "loose-18", "edid": "GlazedCup01", "record": "MISC", "on": "sign-b", "goods": "goods-d", "pose": [2.17, -2.062, 1.653, 6.2191], "owner": "the keeper of the lodging"},
+  {"id": "loose-19", "edid": "GlazedCup01", "record": "MISC", "on": "sign-b", "goods": "goods-d", "pose": [2.02, -2.062, 1.653, 1.254], "owner": "the keeper of the lodging"},
+  {"id": "loose-20", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-b", "goods": "goods-d", "pose": [1.425, -2.062, 1.753, 1.4764], "owner": "the keeper of the lodging"},
+  {"id": "loose-21", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [2.563, -1.718, 0.0, 0.0211], "owner": "the keeper of the lodging"},
+  {"id": "loose-22", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [3.794, 1.772, 0.0, 1.5568], "owner": "the keeper of the lodging"},
+  {"id": "loose-23", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [3.305, 1.521, 0.0, 2.9968], "owner": "the keeper of the lodging"}
  ]}

@@ -26,6 +26,7 @@ SKINS = dict(
     trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.20, .125, .07), 32, .32),
     beam=(2., (.13, .078, .04), 24, .25), weave=(2., (.42, .28, .13), 16, .15), reeds=(2., (.36, .24, .11), 18, .18),
     dome=(1., (.03, .05, .16), 40, .4),
+    joiner=(2., (.12, .06, .032), 46, .42), cloth=(2., (.25, .05, .04), 8, .05),
     glass=(1., (.9, .5, .15), 40, .4), lampglass=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
 CUTOUT = set()
 # One sheet serves several uses by its shade in vertex colour: name -> (sheet, tint, UV scale).
@@ -36,13 +37,18 @@ SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 b
               dressed='', basalt='', rubble='', flag='stone_pathway',
               redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', 
               weave='bamboo_wall_02', reeds='bamboo_wall', 
-              dome='grey_plaster_03', glass='', lampglass='', boards='', beam='', bronze='rusty_metal_02')
+              dome='grey_plaster_03', glass='', lampglass='', boards='', beam='', joiner='', cloth='', bronze='rusty_metal_02')
 
 # Strips of the trim sheet, bottom to top: (metres tall). TRIM[name] -> (v0, v1, metres).
 STRIPS = [('fret', .40), ('inlay', .30), ('teal', .25), ('wine', .40), ('bluetile', .40), ('mould', .30), ('carved', .30), ('gilt', .10),
           ('voussoir', .35), ('nosing', .20), ('glyph', .50), ('strap', .15), ('lash', .15), ('plain', .20)]
 TRIM = {}; _v = 0.
 for _k, _h in STRIPS: TRIM[_k] = (_v/4, (_v+_h)/4, _h); _v += _h
+# The joiner's sheet, 2 metres square, bottom to top. Strips run the whole width; the panels stand four abreast over them.
+JOIN = {}; _v = 0.
+for _k, _h in (('jplain', .50), ('jfret', .16), ('jteal', .10), ('jstep', .12), ('jlash', .10), ('jstrap', .08), ('jdrawer', .24)): JOIN[_k] = (_v/2, (_v+_h)/2, _h); _v += _h
+PANEL = {k: (i/4, .65, (i+1)/4, 1.) for i, k in enumerate(('arch', 'twin', 'lattice', 'square'))}          # .5 wide, .7 high
+CLOTH = dict(rug=(0, .5, 1, 1), hanging=(0, 0, .325, .5), stripe=(.325, 0, .625, .5), wine=(.625, 0, .75, .5), ochre=(.75, 0, .875, .5), linen=(.875, 0, 1, .5))
 # Cells of the lit window sheet (u0, v0, u1, v1).
 GLOW = dict(amber=(0, 0, .5, .5), lattice=(.5, 0, 1, .5), grille=(0, .5, .5, 1), louvre=(.5, .5, 1, 1))
 
@@ -279,6 +285,86 @@ def trim():
     h, y = size('plain'); put('plain', np.ones((h, N)), lime*np.ones((h, N, 1)), .3)
     H = soft(H, .8); C *= (1-.35*np.clip(-cavity(H, 7)*1.5, 0, 1)+.25*np.clip(cavity(H, 5), 0, 1))[..., None]; dx = (np.roll(H, -1, 1)-np.roll(H, 1, 1))/2; dy = np.zeros_like(H); dy[1:-1] = (H[2:]-H[:-2])/2; k = .012*N/4; nrm = np.stack([-dx*k, -dy*k], -1)+D
     return C[::-1], nrm[::-1], S[::-1]
+
+
+def joiner():
+    """Thorn's furniture wood: the shared log, oiled dark, with the joiner's carving, teal inlay, bronze straps, cord and drawer fronts cut into it."""
+    from PIL import ImageDraw
+    c, n, s = beam(); c = c.transpose(0, 1, 2); l = c.mean(-1); C = np.array((.112, .044, .022))*(np.clip(l/l.mean(), .45, 2.2)**.85)[..., None]; D = n*.55; S = np.full((N, N), .52, 'f4')
+    if np.abs(np.diff(l, axis=1)).mean() > np.abs(np.diff(l, axis=0)).mean(): C = C.transpose(1, 0, 2)[::-1]; D = np.stack([-D[..., 1].T[::-1], D[..., 0].T[::-1]], -1)          # grain lies along the strips
+    C, D = C[::-1].copy(), D[::-1].copy()*np.array([1, 1.]); H = np.zeros((N, N), 'f4'); teal, gold, brass, cord = map(np.array, ((.03, .19, .165), (.50, .30, .085), (.20, .105, .040), (.26, .18, .09))); wear = np.clip(noise(201, 30, 5)*3-1.2, 0, 1)
+    rows = lambda k: slice(round(JOIN[k][0]*N), round(JOIN[k][1]*N)); soft = lambda a, r=1.6: gaussian_filter(a, (r, r), mode=('nearest', 'wrap'))
+    def lay(where, g, col=None, m=None, shine=None, sunk=.45):
+        H[where] = g; k = np.clip(g, 0, 1)[..., None]; C[where] = C[where]*(sunk+(1.12-sunk)*k)
+        if col is not None: m = np.clip(m, 0, 1)[..., None]; C[where] = C[where]*(1-m)+col*m*(.75+.35*k)
+        if shine is not None: S[where] = np.where(m[..., 0] > .5, shine, S[where])
+    def band(k, art, unit, e, inn): a = rows(k); h = a.stop-a.start; y = np.arange(h)[:, None]/h; i = ((y > inn) & (y < 1-inn))[:, 0]; f = np.zeros((h, N), 'f4'); f[i] = key(N, int(i.sum()), unit, art); b = ((y < e) | (y > 1-e))*np.ones((1, N), 'f4'); return a, y, f, b
+    a, y, f, b = band('jfret', 'fret', 128, .10, .18); lay(a, soft(np.maximum(f, b)))
+    a, y, f, b = band('jteal', 'fret', 80, .12, .2); m = (1-np.maximum(f, b))*((y > .12) & (y < .88)); lay(a, soft(.35+.65*np.maximum(f, b), 1.), teal*(1+.3*noise(202, 60, 3)[a])[..., None], soft(m, .8), .95, .9)
+    a, y, f, b = band('jstep', 'step', 102, .10, .16); lay(a, soft(np.maximum(f, b)))
+    a = rows('jlash'); h = a.stop-a.start; y = np.arange(h)[:, None]/h; x = np.arange(N)[None]/N; t = (y*5+x*8) % 1; g = np.sqrt(np.clip(1-(2*t-1)**2, 0, 1))+.12*np.sin((x*180-y*20)*math.tau); lay(a, g, cord*(1+.25*noise(203, 90, 3)[a])[..., None], np.ones((h, N)), .1, .3)
+    a = rows('jstrap'); h = a.stop-a.start; y = np.arange(h)[:, None]/h; X = (x*2 % .125)-.0625; riv = np.sqrt(np.clip(1-(X**2+((y-.5)*.08)**2)/.011**2, 0, 1)); g = np.maximum(.35+.25*((y < .1) | (y > .9)), .4+.6*riv); lay(a, g*np.ones((h, N)), brass*(1-.45*wear[a])[..., None], np.ones((h, N)), .92, .6)
+    a = rows('jdrawer'); h = a.stop-a.start; y = np.arange(h)[:, None]/h*.24; X = (x*2) % .25; d = np.minimum(np.minimum(X, .25-X), np.minimum(y, .24-y)); g = np.interp(d, [0, .008, .011, .030, .036, .05], [.35, .35, 0, .8, .8, 1.]); r = np.hypot(X-.125, y-.105); ring = np.clip(1-np.abs(r-.024)/.0055, 0, 1); knob = np.clip(1-np.hypot(X-.125, y-.133)/.012, 0, 1)**.5; pull = np.maximum(ring, knob); lay(a, np.maximum(g, pull*1.4), brass, pull*3, .95, .4)
+    for name, (u0, v0, u1, v1) in PANEL.items():
+        w, h = round((u1-u0)*N), N-round(v0*N); q = 2; im = Image.new('F', (w*q, h*q), 1.); d = ImageDraw.Draw(im); col = Image.new('L', (w*q, h*q), 0); cd = ImageDraw.Draw(col); px = lambda x, y: (x/.5*w*q, y/.7*h*q)
+        def shape(P, v, on=d): on.polygon([px(*p) for p in P], fill=v)
+        def pointed(cx, y0, hw, top): t = np.linspace(0, 1, 14); spr = y0+(top-y0)*.52; R = [(cx+hw*(1-t_**1.9), spr+(top-spr)*t_) for t_ in t]; return [(cx-hw, y0), (cx+hw, y0)]+R+[(2*cx-x_, y_) for x_, y_ in R[::-1]]
+        if name in ('arch', 'twin'):
+            shape([(.03, .03), (.47, .03), (.47, .67), (.03, .67)], .55)
+            for cx, hw in (((.25, .165),) if name == 'arch' else ((.145, .092), (.355, .092))): shape(pointed(cx, .06, hw+.022, .62), 1.); shape(pointed(cx, .075, hw, .59), .12); shape(pointed(cx, .10, hw-.022, .55), .5)
+            if name == 'arch':
+                for s_ in (-1, 1):
+                    for i in range(4): e = .25+s_*(.205-.0*i); shape([(e-s_*.0, .64-i*.034), (e-s_*(.115-.03*i), .64-i*.034), (e-s_*(.115-.03*i), .618-i*.034), (e, .618-i*.034)], .95)
+                shape([(.25, .30), (.285, .345), (.25, .39), (.215, .345)], .95); shape([(.25, .31), (.276, .345), (.25, .38), (.224, .345)], 255, cd)
+        elif name == 'lattice':
+            shape([(.03, .03), (.47, .03), (.47, .67), (.03, .67)], 0.)
+            for i in range(-12, 24):
+                for s_ in (-1, 1): x0 = i*.07; d.line([px(x0, .03), px(x0+s_*.64*.62, .67)], fill=.8, width=round(.013/.5*w*q))
+            d.rectangle([*px(0, 0), *px(.5, .03)], fill=1.); d.rectangle([*px(0, .67), *px(.5, .7)], fill=1.); d.rectangle([*px(0, 0), *px(.03, .7)], fill=1.); d.rectangle([*px(.47, 0), *px(.5, .7)], fill=1.)
+        else:
+            for i, v in enumerate((.35, .95, .3, 1., .35, .9)): e = .03+.034*i; g_ = .02*i; shape([(e+g_, e), (.5-e-g_, e), (.5-e-g_, e+g_), (.5-e, e+g_), (.5-e, .7-e-g_), (.5-e-g_, .7-e-g_), (.5-e-g_, .7-e), (e+g_, .7-e), (e+g_, .7-e-g_), (e, .7-e-g_), (e, e+g_), (e+g_, e+g_)], v)
+            shape([(.25, .30), (.285, .35), (.25, .40), (.215, .35)], 255, cd)
+        g = np.asarray(im.resize((w, h), Image.BOX)); m = np.asarray(col.resize((w, h), Image.BOX), 'f4')/255; at = (slice(N-h, N), slice(round(u0*N), round(u0*N)+w)); lay(at, gaussian_filter(g, 1.6), teal, m, .95, .12 if name == 'lattice' else .4)
+    C *= (1-.4*np.clip(-cavity(H, 8)*1.4, 0, 1)+.45*np.clip(cavity(H, 5), 0, 1)*(1+wear))[..., None]
+    n = D+slopes(H[::-1], .0045, 2.)[::-1]*np.array([1, 1.]); return np.clip(C, 0, 1)[::-1], n[::-1], S[::-1]
+
+
+def cloth():
+    """Thorn's weaving: a rug with a step-fret border, a wall hanging, a striped blanket, and plain wine, ochre and undyed cloth."""
+    wine, ochre, teal, pale, dark = map(np.array, ((.115, .019, .022), (.30, .150, .042), (.022, .082, .080), (.40, .32, .21), (.036, .016, .016))); C = np.zeros((N, N, 3), 'f4'); y, x = np.mgrid[0:N, 0:N].astype('f4')/N*2
+    def region(k): u0, v0, u1, v1 = CLOTH[k]; return slice(round(v0*N), round(v1*N)), slice(round(u0*N), round(u1*N))
+    def put(k, art): a = region(k); h, w = a[0].stop-a[0].start, a[1].stop-a[1].start; v, u = np.mgrid[0:h, 0:w].astype('f4')/N*2; C[a] = art(u, v, w/N*2, h/N*2)
+    def frame(u, v, W, H, body, lines):
+        out = body.copy(); d = np.minimum(np.minimum(u, W-u), np.minimum(v, H-v)); along = np.where(np.minimum(u, W-u) < np.minimum(v, H-v), v, u)
+        for d0, d1, ground, figure, kind in lines:
+            m = (d >= d0) & (d < d1); out[m] = ground
+            if kind:
+                art = key(1000, 80, 100, kind); un = (d1-d0)*1.25; i = np.clip(((d-d0)/(d1-d0)*80).astype(int), 0, 79); j = ((along/un % 1)*100).astype(int); f = art[i, j] > 0; out[m & f] = figure
+        return out
+    def lozenges(u, v, cu, cv, r, cols, st=.028):
+        out = np.full(u.shape+(3,), -1., 'f4'); q = (np.floor(np.abs(u-cu)/st)+np.floor(np.abs(v-cv)/st))*st
+        for i, k in enumerate(cols): out[q < r*(1-i/len(cols))] = k
+        return out
+    def over(a, b): m = b[..., :1] >= 0; return np.where(m, b, a)
+    def rug(u, v, W, H):
+        b = np.broadcast_to(wine, u.shape+(3,)).copy(); b[(np.floor(u/.05)+np.floor(v/.05)) % 7 == 0] = wine*1.35
+        for i, cu in enumerate((.42, 1., 1.58)): b = over(b, lozenges(u, v, cu, .5, .30 if i == 1 else .24, (ochre, dark, teal*1.3, wine*1.5, pale) if i == 1 else (teal*1.2, dark, ochre, wine, pale)))
+        for cu in (.71, 1.29):
+            for cv in (.24, .76): b = over(b, lozenges(u, v, cu, cv, .09, (ochre*.9, wine*.7)))
+        return frame(u, v, W, H, b, ((0, .03, dark, None, None), (.03, .13, ochre, wine*.8, 'fret'), (.13, .15, dark, None, None), (.15, .18, teal, None, None)))
+    def hanging(u, v, W, H):
+        b = np.broadcast_to(wine*.9, u.shape+(3,)).copy(); b = over(b, lozenges(u, v, W/2, .56, .27, (ochre, dark, wine*1.4, teal*1.2, pale), .022)); b = over(b, lozenges(u, v, W/2, .20, .10, (teal, ochre), .022)); b = over(b, lozenges(u, v, W/2, .86, .09, (teal, ochre), .022)); return frame(u, v, W, H, b, ((0, .02, dark, None, None), (.02, .10, dark*1.2, ochre, 'fret'), (.10, .115, ochre, None, None)))
+    def stripe(u, v, W, H):
+        b = np.broadcast_to(wine*1.05, u.shape+(3,)).copy()
+        for a0, a1, k in ((.06, .10, ochre), (.105, .115, pale), (.20, .36, ochre*.85), (.44, .46, teal*1.2), (.47, .49, pale), (.50, .52, teal*1.2), (.62, .78, ochre*.85), (.86, .87, pale), (.88, .93, ochre)): b[(v >= a0) & (v < a1)] = k
+        z = (np.abs((u/.05) % 1-.5)*.05*1.6); 
+        for v0 in (.28, .70): b[np.abs(v-v0-z+.02) < .010] = wine; b[np.abs(v-v0-z-.02) < .008] = dark
+        return b
+    put('rug', rug); put('hanging', hanging); put('stripe', stripe)
+    for k, q in (('wine', wine), ('ochre', ochre), ('linen', pale)): put(k, lambda u, v, W, H, q=q: np.broadcast_to(q*1.05, u.shape+(3,)).copy())
+    a, b = x/.0085, y/.0085; over_ = (np.floor(a)+np.floor(b)) % 2; warp, weft = np.sqrt(np.clip(1-(2*(a % 1)-1)**2, 0, 1)), np.sqrt(np.clip(1-(2*(b % 1)-1)**2, 0, 1)); H = np.where(over_ > 0, warp, weft); slub = noise(211, 50, 4); fade = np.clip(noise(212, 4, 5)*2, -1, 1); worn = np.clip(noise(213, 10, 6)*3-1.4, 0, 1)
+    C = gaussian_filter(C, (1.3, 1.3, 0)); C = C*(.62+.42*H+.12*slub+.16*fade)[..., None]; C = C*(1-.25*worn[..., None])+.25*worn[..., None]*C.mean(-1, keepdims=True)*np.array((1.3, 1.1, .85))
+    H = H+.8*noise(214, 24, 4); return np.clip(C, 0, 1)[::-1], slopes(H[::-1], .0012, 2.), np.full((N, N), .06, 'f4')
 
 
 def glass(name='glass', tone=(1., 1., 1.)):

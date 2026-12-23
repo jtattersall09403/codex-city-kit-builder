@@ -14,7 +14,9 @@
   {"id": "loose-12", "edid": "Quill01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.141, -2.229, 1.058, 4.8666], "owner": "the keeper of the books"},
   {"id": "loose-13", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.471, -2.144, 0.844, 3.8305], "owner": "the keeper of the books"},
   {"id": "loose-14", "edid": "PaperRoll", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.593, -2.474, 0.873, 6.225], "owner": "the keeper of the books"},
-  {"id": "loose-15", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-1.653, -0.829, 0.0, 3.6815], "owner": "the keeper of the books"},
-  {"id": "loose-16", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.628, 0.614, 0.0, 3.7398], "owner": "the keeper of the books"},
-  {"id": "loose-17", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.192, 0.786, 0.0, 3.8598], "owner": "the keeper of the books"}
+  {"id": "loose-15", "edid": "DollTurtle", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [0.826, -2.561, 1.653, 4.7124], "owner": "the keeper of the books"},
+  {"id": "loose-16", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [0.345, -2.56, 1.682, 1.5212], "owner": "the keeper of the books"},
+  {"id": "loose-17", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.791, 0.62, 0.0, 3.8219], "owner": "the keeper of the books"},
+  {"id": "loose-18", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [1.373, 0.807, 0.0, 3.9419], "owner": "the keeper of the books"},
+  {"id": "loose-19", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.643, -0.846, 0.0, 3.6975], "owner": "the keeper of the books"}
  ]}

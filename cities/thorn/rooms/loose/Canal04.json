@@ -8,8 +8,10 @@
   {"id": "loose-6", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.289, 1.269, 1.753, 4.138], "owner": "a field-owning family"},
   {"id": "loose-7", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.688, -0.947, 4.244, 3.5661], "owner": "a field-owning family"},
   {"id": "loose-8", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.477, -1.067, 4.244, 0.2684], "owner": "a field-owning family"},
-  {"id": "loose-9", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.785, 1.977, 0.257, 1.8664], "owner": "a field-owning family"},
-  {"id": "loose-10", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.829, 1.426, 0.257, 3.7864], "owner": "a field-owning family"},
-  {"id": "loose-11", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.296, 2.04, 0.0, 3.0664], "owner": "a field-owning family"},
-  {"id": "loose-12", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-2.791, 1.914, 3.3, 3.2061], "owner": "a field-owning family"}
+  {"id": "loose-9", "edid": "WallBasket03", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-0.567, 2.213, 4.839, 0.0], "owner": "a field-owning family"},
+  {"id": "loose-10", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.689, 1.942, 0.257, 1.9369], "owner": "a field-owning family"},
+  {"id": "loose-11", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.903, 1.434, 0.257, 3.9769], "owner": "a field-owning family"},
+  {"id": "loose-12", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.211, 2.009, 0.0, 3.1369], "owner": "a field-owning family"},
+  {"id": "loose-13", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-2.798, 1.866, 3.3, 5.7694], "owner": "a field-owning family"},
+  {"id": "loose-14", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [-2.418, 1.615, 3.3, 1.7662], "owner": "a field-owning family"}
  ]}

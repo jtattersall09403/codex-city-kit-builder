@@ -36,14 +36,5 @@
   {"id": "loose-34", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "board-a", "goods": "goods-d", "pose": [0.906, -4.456, 0.844, 3.3156], "owner": "the upper tutor's household"},
   {"id": "loose-35", "edid": "SwampFungalPod01", "record": "INGR", "on": "board-a", "goods": "goods-d", "pose": [0.838, -4.133, 0.901, 3.1416], "owner": "the upper tutor's household"},
   {"id": "loose-36", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [-1.393, 3.409, 0.029, 0.0925], "owner": "the couple"},
-  {"id": "loose-37", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [2.501, -4.407, 0.0, 1.4084], "owner": "the upper tutor's household"},
-  {"id": "loose-38", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [2.092, -4.608, 0.0, 2.8484], "owner": "the upper tutor's household"},
-  {"id": "loose-39", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [2.163, -4.108, 0.0, 2.3684], "owner": "the upper tutor's household"},
-  {"id": "loose-40", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [3.086, 4.493, 0.257, 3.2075], "owner": "the upper tutor's household"},
-  {"id": "loose-41", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [2.585, 4.404, 0.257, 4.5275], "owner": "the upper tutor's household"},
-  {"id": "loose-42", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [3.404, 4.486, 0.0, 3.2075], "owner": "the upper tutor's household"},
-  {"id": "loose-43", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [-2.383, 1.09, 0.0, 4.9726], "owner": "the upper tutor's household"},
-  {"id": "loose-44", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [-2.489, 1.559, 0.0, 5.6926], "owner": "the upper tutor's household"},
-  {"id": "loose-45", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [2.565, -2.6, 0.257, 1.47], "owner": "the upper tutor's household"},
-  {"id": "loose-46", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [2.149, -3.007, 0.257, 3.03], "owner": "the upper tutor's household"}
+  {"id": "loose-37", "edid": "CastIronPotMedium01", "record": "MISC", "on": "floor", "goods": "along-ze", "pose": [2.215, -4.512, 0.0, 6.2481], "owner": "the upper tutor's household"}
  ]}

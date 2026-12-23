@@ -140,9 +140,8 @@ class House:
         return 'what visitors leave: candles, fruit, a coin'
 
     def hanging(self, p, q):
-        """The room's one large bare wall. The Dunmer have no hanging of theirs in the table yet, so theirs is asked for and the wall left."""
-        if self.sax: a = 'woven panel' if 'great field' not in (q.get('note') or '') else None
-        else: a = None
+        """The room's one large bare wall. A Dunmer house hangs its own weaving there."""
+        a = 'woven panel'
         if a and not p.n.get('panel'): p.add('panel', a, 'dressing', [{'hung': q['id']+'-wall', 'along': s, 'height': h} for h in (1.6, 1.4) for s in ('middle', .1, .9)], 'the one large hanging of the house')
         elif a:
             for a in (.2, .8): p.add('tray', 'flat basket', 'dressing', [{'hung': q['id']+'-wall', 'along': b, 'height': 1.6+.12*(a > .5)} for b in (a, .5)], 'serving trays, hung where they dry')

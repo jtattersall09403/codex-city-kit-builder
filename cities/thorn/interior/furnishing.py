@@ -20,6 +20,7 @@ from furnish import check as C
 from furnish import put as U
 import groups
 import households as H
+import own
 import trades as T
 
 SAX, DUN, MIX = 'Saxhleel', 'Dunmer', 'Saxhleel and Dunmer'
@@ -29,7 +30,7 @@ class Plan:
     """The rows of one interior, each with the places it may take, best first."""
 
     def __init__(self, rec):
-        self.rec = rec; self.rows = []; self.n = {}; self.free = []; self.wants = []; self.h = H.of(rec); self.lives = rec['built']['lives']; self.chests = 0
+        self.rec = rec; self.rows = []; self.n = {}; self.free = []; self.wants = []; self.h = H.of(rec); self.lives = rec['built']['lives']; self.chests = 0; self.hand = own.hand(rec); self.turned = 0
         self.res = {}; self.cur = None; self.taken = set()
         for q in rec['reserves']: self.res.setdefault(q['room'], []).append(q)
 
@@ -38,7 +39,7 @@ class Plan:
 
     def add(self, k, piece, role, puts, why, must=False, **f):
         """A row. `piece` may be a list: each is tried in every place before the next."""
-        i = self.id(k); ps = piece if isinstance(piece, list) else [piece]
+        i = self.id(k); self.turned += 1; n = self.h.s+self.turned; ps = [own.choose(q, self.hand, n) for q in (piece if isinstance(piece, (list, tuple)) else [piece])]
         self.rows.append(dict(row=dict(id=i, piece=ps[0], role=role, put=None, why=why, **{a: b for a, b in f.items() if b is not None}, **(dict(must=True) if must else {})), alts=[(p, w) for p in ps for w in puts], room=self.room, spot=self.cur if any(w.get('fills') == self.cur or w.get('hung') == f'{self.cur}-wall' for w in puts) and self.cur not in self.taken else None)); self.taken.add(self.rows[-1]['spot'])
         return i
 
@@ -87,7 +88,7 @@ class Plan:
 # ------------------------------------------------------------------------------------------- what stands on each kind of spot
 def bed(p, q):
     n = q.get('note') or p.folk; two = [{'fills': q['id']}, {'fills': q['id'], 'head': 'left'}]+(p.cards(at=(0., 1., .5, .25, .75)) if q.get('use') != 'hold' and not any(z['role'] == 'cell' for z in p.here) else [])
-    i = p.add('bed', 'sleeping pallet', 'bed', two, p.h.bed(q, p), must=True, user=n, serves=p.serves)
+    first = not p.n.get('bed'); i = p.add('bed', 'sleeping pallet' if first or p.hand == 'dres' and len(p.sleepers) < 3 else 'low bed', 'bed', two, p.h.bed(q, p), must=True, user=n, serves=p.serves)
     if p.h.rug and p.key not in p.h.bare: p.add('mat', 'rush rug', 'dressing', [{'at': i, 'side': s, 'gap': .03} for s in ('left', 'right', 'front', 'back')], 'bare feet in the morning')
 
 
@@ -97,7 +98,7 @@ def chest(p, q):
     if not kind: p.chests += 1; kind = 'household' if p.chests == 1 else 'clothes'
     lock = 4 if 'cash' in n else 3 if kind in ('stolen goods', 'money', 'evidence') else 1 if kind == 'papers' else 0
     why = q.get('note') or {'household': 'money, papers and the good cloth, where the household sleeps', 'clothes': 'their own clothes and small things', 'stock': 'the trade\'s stock, out of a buyer\'s reach'}[kind]
-    p.add('chest', 'household chest', 'container', p.spot(q), why+(f'; {p.h.key} has the key' if lock else ''), must=True, owner=p.who(q) if kind == 'clothes' else p.folk, contents=kind, lock=lock, serves=p.serves if trade or shop else None)
+    p.add('chest', 'strong chest' if kind in ('money', 'stolen goods', 'evidence') else 'household chest', 'container', p.spot(q), why+(f'; {p.h.key} has the key' if lock else ''), must=True, owner=p.who(q) if kind == 'clothes' else p.folk, contents=kind, lock=lock, serves=p.serves if trade or shop else None)
 
 
 # What a store holds, by the word its note uses; else one of the household's own. (piece, role, contents or None, why)
@@ -125,7 +126,7 @@ def stack(p, q):
 
 def dresser(p, q):
     n = (q.get('note') or '').lower(); u = 'papers' if any(w in n for w in ('record', 'log', 'claim', 'book', 'map', 'bounty')) or q.get('use') == 'write' or any(z['role'] == 'desk' for z in p.here) and not any(z['role'] in ('hearth', 'counter') for z in p.here) else 'for sale' if any(z['role'] in ('counter', 'counter') for z in p.here) else 'offerings' if 'vestment' in n else 'kitchen' if any(z['role'] == 'hearth' for z in p.here) else 'household'
-    i = p.add('shelf', ['open shelf', 'long shelf'], 'store', p.spot(q), q.get('note') or {'papers': 'the books and papers in use', 'for sale': 'the wares a buyer sees first', 'kitchen': 'bowls and dry food by the fire', 'household': 'what the house uses every day'}.get(u, 'the good things'), serves=p.serves)
+    i = p.add('shelf', [{'papers': 'scroll shelf'}.get(u) or ('drawer shelf' if u == 'for sale' and p.hand != 'reed' and any(w in p.rec['built']['for'].lower() for w in ('resin', 'apothec', 'alchem', 'herb', 'spice', 'dye')) else 'open shelf'), 'open shelf', 'long shelf'], 'store', p.spot(q), q.get('note') or {'papers': 'the books and papers in use', 'for sale': 'the wares a buyer sees first', 'kitchen': 'bowls and dry food by the fire', 'household': 'what the house uses every day'}.get(u, 'the good things'), serves=p.serves)
     p.goods(i, u, p.folk, p.h.amount(u), q.get('note') or 'in daily use')
 
 
@@ -143,19 +144,22 @@ def seats(p, t, n, users=None, piece='stool', sides=('front', 'back', 'left', 'r
     P = [[{'at': t, 'side': s}, *[{'at': t, 'side': z, 'slide': v} for z in sides for v in (-.8, .8)], *[{'at': t, 'side': z} for z in sides]] for s in sides]
     for k in range(n):
         puts = P[k % len(sides)] if k < len(sides) else [{'at': t, 'side': z, 'slide': v} for z in sides[:2] for v in (-.8, .8, 0)]
-        p.add('seat', piece, 'seat', puts, 'one each' if n > 1 else 'whoever works here sits to it', must=k == 0, user=users[k % len(users)] if users else p.folk)
+        p.add('seat', 'chair' if k == 0 and n > 1 and piece == 'stool' else piece, 'seat', puts, 'one each' if n > 1 else 'whoever works here sits to it', must=k == 0, user=users[k % len(users)] if users else p.folk)
 
 
 def table(p, q):
     n = p.h.at_table(p); w = p.spot(q, False); turned = [{'middle': q['id'], 'faces': f} for f in 'nesw']
     i = p.add('table', ['work table', 'small table'] if q['extent'][0] > 1.3 else 'small table', 'table', w+[x for x in turned if x not in w]+p.cards(), p.h.table, must=True, user=p.folk, serves=p.serves); seats(p, i, n); p.goods(i, 'kitchen', p.folk, 'few', p.h.meal)
+    if p.hand in ('dres', 'hall', 'mixed') and p.key not in p.h.bare: p.add('carpet', ['great rug', 'rush rug'], 'dressing', [{'middle': q['id'], 'faces': f} for f in 'sewn'], 'under the table, to keep the cold of the stone off')
 
 
 def long(p, q, n, why, bench=True, goods=('kitchen', 'few', 'the next meal')):
     """A table longer than one piece: two set end to end, with benches or stools down both sides."""
     a = p.add('table', 'work table', 'table', [{'middle': q['id'], 'faces': f} for f in p.h.long(q)], why, must=True, user=p.folk, serves=p.serves); two = q['extent'][0] > 2.7
     if two: b = p.add('table', 'work table', 'table', [{'at': a, 'side': s, 'gap': g} for g in (.0, .03) for s in ('left', 'right')], 'set end to end with the other')
-    for t in (a, b) if two else (a,): seats(p, t, n//2 if two else n, sides=('front', 'back'))
+    for t in (a, b) if two else (a,):
+        if p.hand == 'watch' and n > 3: [p.add('form', 'bench', 'seat', [{'at': t, 'side': s}, {'at': t, 'side': s, 'gap': .02}], 'room for two', must=s == 'front', user=p.folk) for s in ('front', 'back')]
+        else: seats(p, t, n//2 if two else n, sides=('front', 'back'))
     if goods: p.goods(a, goods[0], p.folk, goods[1], goods[2])
 
 
@@ -164,7 +168,7 @@ def workside(p, q):
 
 
 def desk(p, q):
-    n = q.get('note') or p.who(q); i = p.add('desk', ['small table', 'work table'], 'table', p.spot(q), 'papers and accounts, with the light on them', must=True, user=n, serves=p.serves); seats(p, i, 1, [n], sides=('front', 'left', 'right')); p.goods(i, 'papers', p.folk, 'some', n)
+    n = q.get('note') or p.who(q); i = p.add('desk', ['desk', 'small table', 'work table'], 'table', p.spot(q), 'papers and accounts, with the light on them', must=True, user=n, serves=p.serves); seats(p, i, 1, [n], 'chair', sides=('front', 'left', 'right')); p.goods(i, 'papers', p.folk, 'some', n)
 
 
 def fire(p, q):
@@ -181,7 +185,7 @@ def counter(p, q):
     p.goods(q['id'], *p.h.counter(p, q)); p.leave(q['id'], 'whoever buys or asks stands here')
 
 
-def rack(p, q): i = p.add('rack', 'long shelf', 'store', p.spot(q), 'spears and bows laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order'); p.wants.append('an arms rack that is not Nordic')
+def rack(p, q): i = p.add('rack', 'long shelf', 'store', p.spot(q), 'spears and bows laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order'); p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch')
 def bins(p, q): p.goods(q['id'], 'for sale', p.folk, 'full', 'saltrice, loose in the bin')
 def offer(p, q): p.goods(q['id'], 'offerings', p.folk, 'few', p.h.shrine(q))
 def bare(p, q): p.h.hanging(p, q)
@@ -309,6 +313,7 @@ class Room(U.Room):
 
     def stands(self, *a): return self.once('stands', *a)
     def run(self, *a): return self.once('run', *a)
+    def true(self, *a): return self.once('true', *a)
     def wall(self, d, spot, width, heights, starts=(0.,)): return self.once('wall', d, spot, width, heights, starts)
 
 
@@ -316,11 +321,11 @@ class Floors(C.Floors):
     """The check's floors: the bare room read once, and a storey walked again only when what stands on it changes."""
     keep = {}
 
-    def __init__(self, room, spots):
+    def __init__(self, room, spots, meant=()):
         K = self.keep
-        if 'bare' not in K:
-            super().__init__(room, spots); K['bare'] = {a: getattr(self, a) for a in ('lo', 'z', 'bare', 'first')}
-        self.__dict__.update(K['bare']); self.spots = spots; self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]; Floors.last = self
+        if 'bare' not in K: super().__init__(room, spots); K['bare'] = {a: getattr(self, a) for a in ('lo', 'z', 'bare')}
+        self.__dict__.update(K['bare']); self.spots, self.seen = spots, {}
+        self.first = [w[:1]+b[1:] for w, b in zip(self.maps(meant), self.maps(()))]; self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]; Floors.last = self
 
     def at(self, lab, p, r=.45):
         A = self.keep.setdefault('at', {}); k = (id(lab), *map(float, p), r)
@@ -330,15 +335,15 @@ class Floors(C.Floors):
     def maps(self, things):
         out = []; M = self.keep.setdefault('maps', {}); R = self.keep.setdefault('marks', {})
         for n, (q, m) in enumerate(zip(self.z, self.bare)):
-            on = [t for t in things if not t.flat and t.hi > q+.08 and t.lo < q+1.8]; k = (n, frozenset((t.t.row['piece'], *t.t.pose) for t in on))
+            on = [t for t in things if not t.flat and t.hi > q+.08 and t.lo < q+1.8]; k = (n, frozenset((t.t.row.get('piece') or t.t.row['id'], *t.t.pose) for t in on))
             if k not in M:
                 m = m.copy()
                 for t in on:
-                    r = (n, t.t.row['piece'], *t.t.pose)
+                    r = (n, t.t.row.get('piece') or t.t.row['id'], *t.t.pose)
                     if r not in R:
                         g = [((C.cells(p, C.CELL/2)-self.lo)/C.CELL).astype(int) for a, b, p in t.layers if b > q+.08 and a < q+1.8]; g = np.unique(np.concatenate(g), axis=0) if g else np.zeros((0, 2), int); R[r] = g[((g >= 0) & (g < m.shape)).all(1)]
                     m[R[r][:, 0], R[r][:, 1]] = False
-                far = C.ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]*C.CELL; M[k] = [C.ndi.label(far >= w)[0] for w in (C.WIDE, C.SLIM)]
+                far = C.ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]*C.CELL; M[k] = [C.ndi.label(far >= w)[0] for w in (C.WIDE, C.WALK, C.SLIM)]
             out.append(M[k])
         return out
 
@@ -391,7 +396,7 @@ def settle(rec, plan, solids, tris):
     # what a room cannot do without is placed first, with whatever it stands on or beside, so the rest gives way to it
     kin = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; must = {e['row']['id'] for e in plan.rows if e['row'].get('must')}; more = list(must)
     while more: more = [j for i in more for j in kin.get(i, ()) if j in kin and j not in must]; must |= set(more)
-    plan.rows.sort(key=lambda e: 3 if e['row']['id'] not in must else 0 if e['row']['role'] == 'bed' else 1 if e['row'].get('piece') == 'household chest' else 2)
+    plan.rows.sort(key=lambda e: 3 if e['row']['id'] not in must else 0 if e['row']['role'] == 'bed' else 1 if own.like(e['row'].get('piece')) in ('household chest', 'strong chest', 'reed chest') else 2)
     base = rec; pieces = C.table()['pieces']; world = World(tris, solids) if tris is not None else U.Boxes(solids); first = {e['row']['id']: 0 for e in plan.rows}; need = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; Floors.keep.clear(); Room.keep.clear()
 
     def run(first, rounds=80):
@@ -419,16 +424,16 @@ def settle(rec, plan, solids, tris):
             for i, w in faults:
                 hit = [i]*(i in first)+[j for j in first if j != i and f' {j}' in w.replace(')', ' ').replace(',', ' ').replace(';', ' ')+' ' and j in have]
                 hit = [j for j in hit if j in have and first[j] < len(next(e for e in plan.rows if e['row']['id'] == j)['alts'] or ())]
-                if i == 'room': hit = blame(plan, room, have, rec, first)
+                if i == 'room': hit = blame(plan, room, have, rec, first) if 'no way' in w else []
                 if hit: moved.add(max(hit, key=order.get))
             if not moved: break
             for i in moved: first[i] += 1
-        return rec, f, faults, room, {i: w for i, w in out.items() if i not in have}, first
+        return rec, f, faults, room, {i: w for i, w in out.items() if i not in have}, first, F
 
     best = run(first)
     # A thing that ran out of places while others stood in its way is tried again from its first place, now that the room is settled; what then
     # shuts a way moves on as before. Kept only where the room is the better for it: no new fault, fewer needed things missing.
-    needed = {e['row']['id'] for e in plan.rows if e['row'].get('must')}; score = lambda b: (len(b[2]), len(needed & set(b[4])), len(b[4]))
+    needed = {e['row']['id'] for e in plan.rows if e['row'].get('must')}; ways = lambda b: sum(not later(w) for _, w in b[2]); score = lambda b: (ways(b), len(needed & set(b[4])), len(b[4]))
     for i in [e['row']['id'] for e in plan.rows if e['row']['id'] in needed & set(best[4])]:
         if i not in best[4]: continue
         again = dict(best[5]); again[i] = 0
@@ -436,11 +441,20 @@ def settle(rec, plan, solids, tris):
             if i in need.get(e['row']['id'], ()): again[e['row']['id']] = 0
         b = run(again, 40)
         if score(b) < score(best): best = b
-    return best[:5]
+    # the last pass: nothing blank, bare or dark (dress.py). It works on the room exactly as it was kept, so the ways are read there again.
+    import dress
+    rec, f, faults, room, out, _, F = best; real = C.Boxes, C.Drawn; C.Boxes = C.Drawn = lambda *a: world
+    try:
+        C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free']); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
+    finally: C.Boxes, C.Drawn = real
+    return rec, f, faults, room, out
+
+
+def later(words): return any(w in words for w in ('wall is blank', 'it is bare', 'dark at night'))          # what the last pass sees to
 
 
 def key(k):
-    src = b''.join((HERE/n).read_bytes() for n in ('furnishing.py', 'trades.py', 'households.py', 'groups.py'))+b''.join((ROOT/'kits/core/furnish'/n).read_bytes() for n in ('put.py', 'check.py', 'table.json'))
+    src = b''.join((HERE/n).read_bytes() for n in ('furnishing.py', 'trades.py', 'households.py', 'groups.py', 'dress.py', 'own.py'))+b''.join((ROOT/'kits/core/furnish'/n).read_bytes() for n in ('put.py', 'check.py', 'table.json', 'made/thorn.json'))
     return hashlib.sha1(src+(WORK/k/'room.plan.json' if (WORK/k/'room.plan.json').exists() else ROOMS/f'{k}.json').read_bytes()+(ROOMS/f'solids/{k}.json').read_bytes()).hexdigest()
 
 
