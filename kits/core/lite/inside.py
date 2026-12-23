@@ -4,7 +4,7 @@ from .show import Stage
 
 
 class Inside(Stage):
-    def __init__(self, skins, maps, cutout=(), ambient=.16, tone=(1., .93, .84), grey=False, lit='glow', glow=2.2):
+    def __init__(self, skins, maps, cutout=(), ambient=.16, tone=(1., .93, .84), grey=False, lit='glass', glow=2.2):
         super().__init__(skins, cutout, maps, grey=grey); b = self.b; self.lit = lit; self.glow = glow
         for o in [o for o in b.data.objects if o.type == 'LIGHT']: b.data.objects.remove(o)
         n = self.s.world.node_tree.nodes['Background']; [self.s.world.node_tree.links.remove(l) for l in list(n.inputs[0].links)]; n.inputs[0].default_value = (*tone, 1); n.inputs[1].default_value = ambient; c = self.s.cycles; c.max_bounces = 4; c.diffuse_bounces = 3; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False; c.adaptive_threshold = .06

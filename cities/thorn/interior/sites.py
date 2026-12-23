@@ -17,7 +17,7 @@ ROOMS = {None: (72, 46), 'StoneMarket': (999, 999), 'Nine': (999, 60), 'ThornPal
 def dome(r):
     """Dome on a ring of piers in the widest part of the room; the corners stay low, as side bays."""
     c = sh.maximum_inscribed_circle(r.poly); R = min(c.length-.12, 2.9); o = np.array(c.coords[0]); door = next((r.spot(i, h.s) for i in range(r.n) for h in r.holes[i] if h.kind == 'door'), o+[1, 0]); v = door-o; a0 = math.atan2(v[1], v[0])+math.pi/8
-    r.info['dome'] = dict(at=o, R=R, spring=3.1, top=r.h-.25, turn=a0)
+    r.info['dome'] = dict(at=o, R=R, spring=3.35, cap=2.05, top=r.h-.2, turn=a0)
     r.info['piers'] = [o+R*np.array([math.cos(a0+k*math.pi/4), math.sin(a0+k*math.pi/4)]) for k in range(8)]
 
 

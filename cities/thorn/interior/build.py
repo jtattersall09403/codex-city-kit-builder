@@ -25,7 +25,7 @@ def fabric(c):
     """Every room's own meshes into c.pieces, placed at the cell's origin."""
     P = np.concatenate([r.ring for r in c.rooms]); o = np.array([*((P.min(0)+P.max(0))/2).round(1), min(r.z for r in c.rooms)]); c.origin = o; c.fault = []
     for r in c.rooms:
-        look = programme.look(c, r); r.look = look; name = r.id.replace('.', '_'); q = dict(shells.STYLE[r.style], **look)
+        n0 = len(c.solids); look = programme.look(c, r); r.look = look; name = r.id.replace('.', '_'); q = dict(shells.STYLE[r.style], **look)
         ce, top = shells.ceiling(r, look); spring = top
         if r.info.get('round'): top = r.info['round']['spring']
         w = shells.walls(r, top, look)
@@ -47,7 +47,7 @@ def fabric(c):
         for x, y in r.info.get('guards', []): c.slab(LineString([x-o[:2], y-o[:2]]).buffer(.07, cap_style='flat'), r.z-o[2], r.z+.95-o[2])
         for n, m in (('Walls', w), ('Floor', fl), ('Over', ce), ('Guard', g)):
             if m.count: emit(c, f'{name}_{n}', m, o)
-        solid_room(c, r, top, o)
+        solid_room(c, r, top, o); c.pieces[name+'_Floor'].hulls = c.solids[n0:]      # the room's collision rides on its floor
     for r in c.rooms: doors(c, r, o)
 
 
@@ -73,7 +73,7 @@ def doors(c, r, o):
     for i in range(r.n):
         for h in r.holes[i]:
             if h.kind != 'door': continue
-            arch = shells.STYLE[r.style]['arch']; w, t = round(h.w, 2), round(h.t, 2); kind = 'Great' if w > 1.6 else dict(pointed='Dres', round='Keep').get(arch, 'Plank'); kind = 'Velothi' if r.style == 'velothi' else kind; name = f'Door{kind}_{round(w*100)}x{round(t*100)}'
+            arch = shells.STYLE[r.style]['arch']; w, t = round(h.w, 2), round(h.t, 2); kind = 'Great' if w > 1.6 else dict(pointed='Dres', round='Keep').get(arch, 'Plank'); kind = 'Velothi' if r.style == 'velothi' else kind; name = f'Door{kind}{"" if kind != "Great" else arch.title()}_{round(w*100)}x{round(t*100)}'
             if name not in c.pieces: c.pieces[name] = fittings.door(kind, arch, w, t)
             at = np.append(r.spot(i, h.s, -.26), r.z+h.h0)-o; yaw = r.yaw(i); c.put(name, at, yaw, kind='DOOR', slot=h.ref); a = r.spot(i, h.s, 1.0)
             c.doors.append(dict(slot=h.ref, room=r.id, at=at.round(3).tolist(), yaw=yaw, arrival=[*(np.append(a, r.z)-o).round(3).tolist(), yaw], width=w, height=t))
@@ -88,28 +88,39 @@ def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag=''):
     s = Inside(sheets.SKINS, sheets.MAPS, sheets.CUTOUT, grey=grey); used = {q['piece'] for q in c.refs}
     for k in used: s.piece(k, c.pieces[k].merged())
     for q in c.refs: s.place(q['piece'], q['at'], q['yaw'], q['scale'])
-    for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*2.2, l.get('radius', .12))
+    for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(2.4 if l['kind'] != 'day' else 5.), l.get('radius', .12))
     for r in c.rooms:            # the even light a game cell has everywhere: shadowless, weak
-        p = r.poly.representative_point() if not r.poly.contains(r.poly.centroid) else r.poly.centroid; k = max(1, round(r.poly.area/45)); ax = shells.long_way(r.poly)
-        for t in (np.arange(k)-(k-1)/2)*5: s.lamp([p.x+ax[0]*t-c.origin[0], p.y+ax[1]*t-c.origin[1], r.z-c.origin[2]+r.h*.55], (1., .90, .78), r.poly.area*1.1/k, .6, False)
+        x0, y0, x1, y1 = r.poly.bounds; nx, ny = max(1, round((x1-x0)/4.5)), max(1, round((y1-y0)/4.5)); P = [(x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)]; P = [p for p in P if r.poly.buffer(-.5).contains(Point(p))] or [r.poly.representative_point().coords[0]]
+        if r.info.get('dome'): P.append(tuple(r.info['dome']['at']))
+        for x, y in P: s.lamp([x-c.origin[0], y-c.origin[1], r.z-c.origin[2]+min(r.h, 5)*.55], (1., .93, .84), r.poly.area*1.25/len(P)*max(1, r.h/3.2), .6, False)
     made = []; Path(out).mkdir(parents=True, exist_ok=True)
-    for name, (eye, aim, lens) in (views or eyes(c)).items(): p = Path(out)/f'{c.id}-{name}{tag}.jpg'; s.shoot(p, eye, aim, lens, size, spp, .55); made.append(p)
+    for name, (eye, aim, lens) in (views or eyes(c)).items(): p = Path(out)/f'{c.id}-{name}{tag}.jpg'; s.shoot(p, eye, aim, lens, size, spp, .6); made.append(p)
     return made
 
 
 def eyes(c, n=2):
-    """From inside each street door's corner and back from the far corner, on every room."""
-    V = {}
+    """Two eyes a room, each where most of the room is in view: the first from the door's side."""
+    V = {}; A = np.linspace(0, math.tau, 48, endpoint=False)
     for r in c.rooms:
-        g = r.floor.buffer(-.85); g = biggest(g) if not g.is_empty else r.floor
-        for st in r.stairs: g = biggest(g-st.area.buffer(.3)) if not (g-st.area.buffer(.3)).is_empty else g
-        q = ring_of(g); D = np.hypot(*(q[:, None]-q[None]).transpose(2, 0, 1)); a, b = np.unravel_index(D.argmax(), D.shape); z = r.z-c.origin[2]; e = [q[a], q[b]]
-        d = [np.array(x['arrival'][:2])+c.origin[:2] for x in c.doors if x['room'] == r.id]
-        if d and math.dist(e[1], d[0]) < math.dist(e[0], d[0]): e = e[::-1]
-        mid = np.array(r.poly.centroid.coords[0])
-        for k in range(n):
-            eye = e[k]; aim = e[1-k]*.6+mid*.4; V[f"{r.id.split('.', 1)[1]}{'ab'[k]}"] = ([*(eye-c.origin[:2]), z+1.62], [*(aim-c.origin[:2]), z+1.35], 17)
+        o = c.origin; z = r.z-o[2]; g = r.floor.buffer(-.55); B = [b for b in r.F.block] if hasattr(r, 'F') else [s.area for s in r.stairs]; hard = sh.union_all([b.buffer(.25) for b in B]) if B else Polygon(); g = g-hard
+        if g.is_empty: g = r.floor.buffer(-.3)
+        P = [p for q in sh.get_parts(g) if q.geom_type == 'Polygon' for p in ring_of(q.segmentize(1.2) if hasattr(q, 'segmentize') else q)]; wall = r.poly.exterior; tall = sh.union_all([Point(p).buffer(.3) for p in r.info.get('piers', [])]) if r.info.get('piers') else None; cand = []
+        for p in P[::max(1, len(P)//40)]:
+            D = np.empty(len(A))
+            for k, a in enumerate(A):
+                ray = LineString([p, p+30*np.array([math.cos(a), math.sin(a)])]); h = ray.intersection(wall); D[k] = Point(p).distance(h) if not h.is_empty else 0.
+                if tall is not None and ray.intersects(tall): D[k] = min(D[k], Point(p).distance(ray.intersection(tall)))
+            F2 = np.minimum(D, 11); s = np.array([sum(F2[(k+j) % 48]*(1 if abs(j) < 5 else .7) for j in range(-6, 7)) for k in range(48)]); k = int(s.argmax()); cand.append((s[k], p, A[k], np.sort(F2[(k+np.arange(-6, 7)) % 48])[2]))
+        d = [np.array(x['arrival'][:2])+o[:2] for x in c.doors if x['room'] == r.id]; size = math.sqrt(r.poly.area); first = max(cand, key=lambda x: x[0]*(1-.25*(min(np.hypot(*(x[1]-q)) for q in d)/size if d else 0))); second = max(cand, key=lambda x: x[0]*(.5+.5*min(1, np.hypot(*(x[1]-first[1]))/size)*(1-math.cos(x[2]-first[2]))/2))
+        key = next((q for w in ('altar', 'counter', 'open hearth', 'hearth', 'forge', 'factor\'s bench', 'public balance', 'own wall') for q in c.reserves if q['room'] == r.id and q['role'] == w), None)
+        if key is not None:          # a third eye on what the room is for
+            at = np.array(key['position'][:2])+o[:2]; n = np.array([-math.sin(key['position'][3]), math.cos(key['position'][3])]); good = [(-abs(math.dist(p, at)-min(6.5, size*.9))-2.5*abs(float(np.linalg.det(np.array([n, (p-at)/max(math.dist(p, at), .1)]))))-(4 if (p-at) @ n < .5 and key['wall'] is not None else 0)-3*bool(tall is not None and LineString([p, at]).intersects(tall.buffer(-.12))), i) for i, (_, p, _, _) in enumerate(cand) if r.poly.buffer(-.05).contains(LineString([p, p+(at-p)*.85]))]
+            if good: p = cand[max(good)[1]][1]; V[key_(r)+'c'] = ([*(p-o[:2]), z+1.62], [*(at-o[:2]), z+1.3], 18)
+        for t, (_, p, a, _) in zip('ab', (first, second)): V[key_(r)+t] = ([*(p-o[:2]), z+1.62], [*(p-o[:2]+5*np.array([math.cos(a), math.sin(a)])), z+1.40], 16)
     return V
+
+
+def key_(r): return r.id.split('.', 1)[1]
 
 
 def count(c):

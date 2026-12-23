@@ -20,20 +20,20 @@ LICENCE = 'CC0 1.0, polyhaven.com'
 
 # sheet: (metres a repeat, preview colour, gloss, specular strength)
 SKINS = dict(
-    lime=(4., (.60, .49, .35), 14, .12), ochre=(4., (.52, .33, .15), 14, .12), block=(4., (.46, .37, .25), 22, .2),
-    dressed=(4., (.52, .43, .31), 30, .3), basalt=(4., (.11, .12, .12), 42, .45), rubble=(3., (.30, .29, .27), 20, .2),
-    flag=(4., (.36, .29, .21), 48, .5), paving=(1., (.42, .34, .23), 40, .4), quarry=(3., (.35, .17, .09), 45, .45),
+    lime=(4., (.72, .63, .49), 14, .12), ochre=(4., (.52, .33, .15), 14, .12), block=(4., (.60, .49, .35), 22, .2),
+    dressed=(4., (.52, .43, .31), 30, .3), basalt=(4., (.17, .17, .16), 42, .45), rubble=(3., (.30, .29, .27), 20, .2),
+    flag=(4., (.36, .29, .21), 48, .5), paving=(1., (.42, .34, .23), 40, .4), redtile=(3., (.35, .17, .09), 45, .45),
     trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.16, .095, .05), 26, .28), deck=(2., (.20, .125, .07), 34, .35),
     beam=(2., (.13, .078, .04), 24, .25), weave=(2., (.42, .28, .13), 16, .15), reeds=(2., (.36, .24, .11), 18, .18),
     thatch=(2., (.28, .19, .085), 10, .08), clay=(3., (.40, .20, .10), 16, .12), dome=(1., (.03, .05, .16), 40, .4),
-    glow=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
+    glass=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
 CUTOUT = set()
 
-SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', ochre='patterned_clay_plaster yellow_plaster_02', block='large_sandstone_blocks_01',
+SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', ochre='patterned_clay_plaster yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
               dressed='grey_plaster_03 beige_wall_002', basalt='defense_wall beige_wall_002', rubble='medieval_blocks_05', flag='stone_pathway',
-              paving='beige_wall_002 grey_plaster_03', quarry='brown_floor_tiles', trim='grey_plaster_03 rough_wood', boards='old_planks_02',
+              paving='beige_wall_002 grey_plaster_03', redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', boards='old_planks_02',
               deck='dark_wooden_planks', beam='rough_wood', weave='bamboo_wall_02', reeds='bamboo_wall', thatch='thatch_roof_angled',
-              clay='clay_floor_001', dome='grey_plaster_03', glow='', bronze='rusty_metal_02')
+              clay='clay_floor_001', dome='grey_plaster_03', glass='', bronze='rusty_metal_02')
 
 # Strips of the trim sheet, bottom to top: (metres tall). TRIM[name] -> (v0, v1, metres).
 STRIPS = [('fret', .40), ('inlay', .30), ('teal', .25), ('wine', .40), ('bluetile', .40), ('mould', .30), ('carved', .30), ('gilt', .10),
@@ -109,12 +109,16 @@ def wash(col, crack=.8, seed=1, base='grey_plaster_03', patch=(.40, .30, .19)):
     return c, n, .30-.15*r-.1*worn
 
 
-def lime(): return wash((.60, .485, .335))
+def lime(): return wash((.74, .645, .50), .55, 1, patch=(.60, .50, .37))
 def ochre(): return wash((.50, .30, .125), .9, 11, 'patterned_clay_plaster', (.55, .44, .29))
 
 
 def block():
-    c, n, r, ao = photo('large_sandstone_blocks_01'); c = recolour(c, (.46, .355, .225), .35, .85, 300); c *= (.6+.4*ao)[..., None]; return c, tan(n)*1.0, .32-.2*r
+    # Large smooth stones with thin pale joints, each hollowed a little at its face: indoor masonry, unweathered.
+    c, n, r, _ = photo('grey_plaster_03'); e, m, *_ = photo('beige_wall_002'); h, ids, D = courses([(v, 1.6) for v in (.72, .60, .70, .64, .74, .60)], 23, .01, jitter=.5); R = np.random.default_rng(23)
+    tone = R.uniform(.91, 1.07, ids.max()+1)[ids]; hue = R.uniform(-.05, .05, ids.max()+1)[ids]; h = np.clip((D+noise(27, 40, 4)*.004)/.011-.3, 0, 1); chip = np.clip(noise(28, 20, 5)*4-2.5+np.clip(1-D/.05, 0, 1)*1.7, 0, 1); h = h*(1-.5*chip); pad = np.clip((D-.05)/.03, 0, 1)
+    q = recolour(c, (.60, .49, .345), .3, .9, 200)*recolour(e, (1, 1, 1), .15, .35, 60)*tone[..., None]*(1+hue[..., None]*np.array([1, 0, -1.]))*(1+.07*noise(29, 3, 5))[..., None]; q *= (.62+.38*np.clip(h*1.2, 0, 1))[..., None]
+    return q, tan(n)*.6+tan(m)*.3+slopes(gaussian_filter(h, 1.4, mode='wrap'), .008)-slopes(gaussian_filter(pad, 2, mode='wrap'), .003), .46-.15*r-.2*(1-h)
 
 
 def courses(rows, seed, joint=.012, period=4., jitter=.35):
@@ -140,8 +144,8 @@ def basalt():
     R = np.random.default_rng(9); tone = R.uniform(.75, 1.25, ids.max()+1)[ids]; wob = noise(17, 40, 4); h = np.clip((D+wob*.008)/.022-.3, 0, 1)
     # A sunk panel inside every other stone, the Tsonac mason's mark.
     sunk = np.where((R.random(ids.max()+1) < .33)[ids], np.clip(1-np.abs(D-.09)/.012, 0, 1), 0); h = h-.45*sunk
-    moss = np.clip(noise(18, 5, 6)*3-1.0, 0, 1)*(1-.6*np.clip(D/.2, 0, 1)); q = recolour(c, (.080, .084, .082), .2, 1.4, 90)*tone[..., None]*(1+.2*noise(21, 6, 5))[..., None]
-    q = q*(1-.55*moss[..., None])+np.array([.075, .095, .045])*.55*moss[..., None]; q *= (.35+.65*np.clip(h, 0, 1))[..., None]; edge = np.clip(cavity(h, 5)*2, 0, 1); q += edge[..., None]*.05
+    moss = np.clip(noise(18, 5, 6)*3-1.0, 0, 1)*(1-.6*np.clip(D/.2, 0, 1)); q = recolour(c, (.165, .165, .155), .2, 1.3, 90)*tone[..., None]*(1+.2*noise(21, 6, 5))[..., None]
+    q = q*(1-.55*moss[..., None])+np.array([.11, .14, .06])*.55*moss[..., None]; q *= (.35+.65*np.clip(h, 0, 1))[..., None]; edge = np.clip(cavity(h, 5)*2, 0, 1); q += edge[..., None]*.05
     return q, tan(n)*1.1+slopes(gaussian_filter(h, 1.3, mode='wrap'), .014), .6-.3*moss-.2*(1-np.clip(h, 0, 1))
 
 
@@ -174,7 +178,7 @@ def paving():
     return q*wear, tan(n)*.8*(1-.7*blue[..., None])+slopes(gaussian_filter(h, 1, mode='wrap'), .006, 7.), .45+.45*blue-.25*(1-h)
 
 
-def quarry():
+def redtile():
     c, n, r, ao = photo('brown_floor_tiles'); return recolour(c, (.31, .15, .075), .5, 1.15, 0)*(1+.2*noise(41, 5, 5))[..., None], tan(n), .6-.4*r
 
 
@@ -265,7 +269,7 @@ def trim():
     return C[::-1], nrm[::-1], S[::-1]
 
 
-def glow():
+def glass():
     """Windows as seen from inside by day: warm glass and light behind bars."""
     y, x = np.mgrid[0:N, 0:N].astype('f4'); u, v = x/N*2 % 1, y/N*2 % 1; cx, cy = x < N/2, y >= N/2; out = np.zeros((N, N, 3), 'f4'); H = np.zeros((N, N), 'f4'); sky = np.clip(.75+.35*(1-v)+.35*noise(111, 5, 4), .3, 1.4)
     def lat(k, w, aspect=1.6): a, b = (u*k+v*k*aspect) % 1, (u*k-v*k*aspect) % 1; return np.clip((w-np.minimum(np.minimum(a, 1-a), np.minimum(b, 1-b)))/.03, 0, 1), np.floor(u*k+v*k*aspect)*7+np.floor(u*k-v*k*aspect)*13
@@ -275,7 +279,7 @@ def glow():
     s = (v*11) % 1; b4 = np.clip((.70-s)/.05, 0, 1); lv = np.array([1., .83, .55])*sky[..., None]
     for q, bar, col, tone in (((cx & cy), b1, amber, (.05, .035, .02)), ((~cx & cy), b2, day, (.10, .065, .03)), ((cx & ~cy), b3, gl, (.05, .032, .02)), ((~cx & ~cy), b4, lv, (.15, .095, .045))):
         out[q] = (col*(1-bar[..., None])+np.array(tone)*bar[..., None])[q]; H[q] = bar[q]
-    Image.fromarray((srgb(np.clip(out*(H < .5)[..., None], 0, 1))*255).astype('u1')).save(MAPS/'glow_g.png', compress_level=1)
+    Image.fromarray((srgb(np.clip(out*(H < .5)[..., None], 0, 1))*255).astype('u1')).save(MAPS/'glass_g.png', compress_level=1)
     return np.clip(out*.6, 0, 1), slopes(gaussian_filter(H, 1.5), .012, 2.), .5
 
 

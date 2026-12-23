@@ -37,11 +37,12 @@ def front(x0, x1, y, z0, z1): return Face([x1, y, z0], [x0, y, z0], [x1, y, z1],
 
 def door(kind, arch, w, t):
     """A leaf standing in its opening. Origin at the middle of the sill."""
-    m = Mesh(); f = Face([w/2, 0, 0], [-w/2, 0, 0], [w/2, 0, t], [-w/2, 0, t]); o = outline(arch, w/2, 0, w, t, 4); m.poly('boards', f.at(o[:, 0], o[:, 1], .045), o/2, np.interp(o[:, 1], [0, .5], [.6, 1.])); m.poly('boards', f.at(o[:, 0], o[:, 1], -.045)[::-1], o[::-1]/2)
+    m = Mesh(); f = Face([w/2, 0, 0], [-w/2, 0, 0], [w/2, 0, t], [-w/2, 0, t]); o = outline(arch, w/2, 0, w, t, 4) if arch != 'trapeze' else np.array([(0, 0), (w, 0), (w-min(.18, w*.14), t), (min(.18, w*.14), t)]); m.poly('boards', f.at(o[:, 0], o[:, 1], .045), o/2, np.interp(o[:, 1], [0, .5], [.6, 1.])); m.poly('boards', f.at(o[:, 0], o[:, 1], -.045)[::-1], o[::-1]/2)
     rise = min(t*.72, w*1.35)
     for y in (.30, t*.44, t*.74):
         hw = w/2-.03
         if arch == 'pointed': hw = w/2*(1-max(0., (y+.08-(t-rise))/rise)**1.9)-.03
+        if arch == 'trapeze': hw = w/2-min(.18, w*.14)*(y+.08)/t-.03
         if arch == 'round': u = max(0., y+.08-(t-w/2)); hw = math.sqrt(max(.01, (w/2)**2-u*u))-.03
         x0, x1 = w/2-hw, w/2+hw; v = T('carved' if kind in ('Dres', 'Great') and y > .5 else 'strap'); m.quad('trim', f.at(x0, y-.08, .062), f.at(x1, y-.08, .062), f.at(x1, y+.08, .062), f.at(x0, y+.08, .062), [(0, v[0]), ((x1-x0)/4*1.6, v[0]), ((x1-x0)/4*1.6, v[1]), (0, v[1])])
     if w > 1.6: m.beam('beam', [0, .06, .02], [0, .06, t-(.1 if arch == 'rect' else .3)], .09, .06, .8)
@@ -52,7 +53,7 @@ def door(kind, arch, w, t):
 def hearth(style, H, grand=False):
     """Fireplace against a wall, its breast running up to H."""
     m = Mesh(); k = 1.25 if grand else 1.; w, d, z1 = 1.8*k, .72, 1.22*k; ow, oh = .98*k, .98*k
-    a, skin, slab, strip = dict(dres=('pointed', 'lime', 'dressed', 'fret'), civic=('pointed', 'dressed', 'dressed', 'wine'), velothi=('round', 'block', 'block', 'bluetile'), tile=('rect', 'lime', 'quarry', 'teal'), timber=('rect', 'rubble', 'rubble', None), imperial=('rect', 'dressed', 'dressed', None), reed=('round', 'clay', 'clay', None), tsonac=('trapeze', 'basalt', 'basalt', 'glyph'))[style]
+    a, skin, slab, strip = dict(dres=('pointed', 'lime', 'dressed', 'fret'), civic=('pointed', 'dressed', 'dressed', 'wine'), velothi=('round', 'block', 'block', 'bluetile'), tile=('rect', 'lime', 'redtile', 'teal'), timber=('rect', 'rubble', 'rubble', None), imperial=('rect', 'dressed', 'dressed', None), reed=('round', 'clay', 'clay', None), tsonac=('trapeze', 'basalt', 'basalt', 'glyph'))[style]
     tone = np.array((.66, .68, .72)) if style == 'imperial' else 1.; f = front(-w/2, w/2, d, 0, z1); o = outline(a, w/2, .10, ow, oh, 4) if a != 'trapeze' else np.array([(w/2-ow/2, .1), (w/2+ow/2, .1), (w/2+ow/2-.14, .1+oh), (w/2-ow/2+.14, .1+oh)])
     soot = lambda s, h: np.interp(np.hypot(s-w/2, (h-.6)*.8), [ow*.45, ow*.8], [.45, 1.])[:, None]*np.ones(3)*tone
     zone(m, f, 0, z1, skin, [o], 0., None, soot, corner=0); B(m, skin, -w/2, w/2, 0, d, 0, z1, .85*tone, 'nstb')
@@ -250,9 +251,13 @@ def dais(style, w, d, h=.32):
     m.boxes += [[0, d/2, h/2, w, d, h, 0.], [0, d/2+.16, h/4, w+.64, d+.32, h/2, 0.]]; return m
 
 
-def pier(style, h):
-    """A free pier. Stone: square with stepped foot and cap. Timber: post on a carved stone foot, with braces."""
+def pier(style, h, slim=False):
+    """A free pier. Stone: square with stepped foot and cap, or a round column. Timber: a post on a carved stone foot, with braces."""
     m = Mesh()
+    if slim:
+        mat = 'block' if style == 'velothi' else 'dressed'; r = .19; B(m, mat, -.27, .27, -.27, .27, 0, .30, .8, 'b'); m.lathe('trim', [0, 0, 0], [(.26, .30), (.27, .36), (.22, .42), (r, .44)], 12, .95, wraps=.4); m.lathe(mat, [0, 0, 0], [(r, .44), (r*.96, h-.95)], 12, [.85, 1.], wraps=1)
+        for z, k, t in ((h-.95, 'gilt', .08), (h-.87, dict(velothi='bluetile').get(style, 'fret'), .24), (h-.63, 'gilt', .08)): e = .205; v = T(k); a = np.linspace(0, math.tau, 13); [m.quad('trim', [e*math.cos(p), e*math.sin(p), z], [e*math.cos(q), e*math.sin(q), z], [e*math.cos(q), e*math.sin(q), z+t], [e*math.cos(p), e*math.sin(p), z+t], [(p*e/4*2, v[0]), (q*e/4*2, v[0]), (q*e/4*2, v[1]), (p*e/4*2, v[1])], 1.) for p, q in zip(a, a[1:])]
+        m.lathe(mat, [0, 0, 0], [(.205, h-.55), (.24, h-.47), (.30, h-.36)], 12, [.8, .9, 1.], wraps=1); B(m, mat, -.33, .33, -.33, .33, h-.36, h-.18, .95, 't'); B(m, mat, -.28, .28, -.28, .28, h-.18, h, .9, 't'); m.boxes.append([0, 0, h/2, .42, .42, h, 0.]); return m
     if style in STONE:
         s = tone(style); mat = 'dressed' if style != 'tsonac' else 'basalt'; mat = 'block' if style == 'velothi' else mat; band_ = dict(dres='fret', civic='wine', velothi='bluetile', tsonac='teal').get(style, 'plain')
         B(m, mat, -.36, .36, -.36, .36, 0, .34, .8*s, 'b'); B(m, mat, -.27, .27, -.27, .27, .34, h-.62, .95*s, 'bt'); B(m, 'trim', -.29, .29, -.29, .29, h-.98, h-.66, 1., '', band_)
@@ -263,24 +268,33 @@ def pier(style, h):
     m.boxes.append([0, 0, h/2, .54, .54, h, 0.]); return m
 
 
+def pilaster(style, h):
+    """A flat pier against a wall, from its foot to the springing or the ceiling, its cap stepping out."""
+    m = Mesh(); s = tone(style); mat = dict(velothi='block', tsonac='basalt').get(style, 'dressed'); band_ = dict(dres='fret', civic='wine', velothi='bluetile', tsonac='teal', imperial='mould').get(style, 'mould'); w, d = .25, .16
+    B(m, mat, -w-.07, w+.07, 0, d+.07, 0, .42, .8*s, 'sb'); B(m, 'trim', -w-.09, w+.09, 0, d+.09, .42, .52, 1., 's', 'nosing'); B(m, mat, -w, w, 0, d, .52, h-.5, .97*s, 'sbt')
+    for z in ((h-.86,) if h < 4 else (h-.86, h*.48)): B(m, 'trim', -w-.02, w+.02, 0, d+.02, z, z+.30, 1., 's', band_)
+    for k, e in enumerate((.05, .12, .19)): B(m, mat, -w-e, w+e, 0, d+e, h-.5+k*.167, h-.333+k*.167, (.82+.08*k)*s, 's'+('t' if k < 2 else ''))
+    m.boxes.append([0, d/2, h/2, 2*w, d, h, 0.]); return m
+
+
 def corbel(style):
     """Stepped stone under a rib's springing. Its top is at z = 0."""
     m = Mesh(); s = tone(style); mat = 'dressed' if style != 'velothi' else 'block'
-    for k, (e, d) in enumerate(((.10, .10), (.15, .17), (.20, .25))): z = -.36+k*.12; B(m, mat, -e, e, -.05, d, z, z+.12, (.7+.12*k)*s, 's'+('t' if k < 2 else ''))
+    for k, (e, d) in enumerate(((.10, .09), (.15, .15), (.20, .21), (.25, .28))): z = -.56+k*.14; B(m, mat, -e, e, -.05, d, z, z+.14, (.66+.1*k)*s, 's'+('t' if k < 3 else ''))
     return m
 
 
 def lamp(style):
     """Bronze lantern on a wall arm."""
     m = Mesh(); m.beam('bronze', [0, 0, .12], [0, .22, .16], .03, .03, .8); m.beam('bronze', [0, .20, .16], [0, .20, .05], .02, .02, .8); B(m, 'bronze', -.05, .05, 0, .02, -.02, .2, .9, 's'); c = GLOW['amber'] if style != 'imperial' else GLOW['grille']
-    for i in range(6): a, b = i*math.pi/3, (i+1)*math.pi/3; P = lambda t, z, r=.075: [r*math.cos(t), .2+r*math.sin(t), z]; m.quad('glow', P(a, -.16), P(b, -.16), P(b, .02), P(a, .02), cell(c, [(.1, .2), (.45, .2), (.45, .8), (.1, .8)]))
+    for i in range(6): a, b = i*math.pi/3, (i+1)*math.pi/3; P = lambda t, z, r=.075: [r*math.cos(t), .2+r*math.sin(t), z]; m.quad('glass', P(a, -.16), P(b, -.16), P(b, .02), P(a, .02), cell(c, [(.1, .2), (.45, .2), (.45, .8), (.1, .8)]))
     m.lathe('bronze', [0, .2, 0], [(.02, -.21), (.085, -.18), (.085, -.155)], 6, .9); m.lathe('bronze', [0, .2, 0], [(.09, .015), (.085, .035), (.02, .09), (0, .1)], 6, .9); return m
 
 
 def hanger(style, drop=.9):
     """Lantern on a chain. Its top is the ceiling."""
     m = Mesh(); m.beam('bronze', [0, 0, 0], [0, 0, -drop+.3], .018, .018, .7, up=(1, 0, 0)); c = GLOW['amber'] if style != 'imperial' else GLOW['grille']; z = -drop
-    for i in range(8): a, b = i*math.pi/4, (i+1)*math.pi/4; P = lambda t, y, r=.12: [r*math.cos(t), r*math.sin(t), z+y]; m.quad('glow', P(a, -.05), P(b, -.05), P(b, .22), P(a, .22), cell(c, [(.1, .1), (.5, .1), (.5, .9), (.1, .9)]))
+    for i in range(8): a, b = i*math.pi/4, (i+1)*math.pi/4; P = lambda t, y, r=.12: [r*math.cos(t), r*math.sin(t), z+y]; m.quad('glass', P(a, -.05), P(b, -.05), P(b, .22), P(a, .22), cell(c, [(.1, .1), (.5, .1), (.5, .9), (.1, .9)]))
     m.lathe('bronze', [0, 0, z], [(0, -.12), (.06, -.10), (.135, -.06), (.135, -.045)], 8, .9); m.lathe('bronze', [0, 0, z], [(.14, .215), (.13, .24), (.03, .32), (0, .33)], 8, .9); return m
 
 
@@ -291,14 +305,18 @@ def balance(style='tsonac'):
 
 # piece -> (maker, width, depth, clear floor in front, tall enough to need a wall without a window)
 KIT = dict(hearth=(hearth, 1.95, .8, 1.1, True), oven=(oven, 1.65, 1.05, .9, True), forge=(forge, 2.25, 1.25, 1.2, True), counter=(counter, None, .66, .7, False), press=(press, None, .42, .7, True), bench=(bench, None, .46, .5, False),
-           bunk=(bunk, 2.3, 1.02, .6, False), tiers=(bunk, 2.1, 1.02, .6, True), bins=(bins, None, 1.2, .8, False), worktop=(worktop, None, .7, .8, False), rest=(readingrest, None, .58, .75, False), basin=(basin, 1.0, .6, .6, False), rails=(rails, None, .32, .7, True), niche=(niche, .98, .42, .8, True), altar=(altar, 3.9, 1.75, 1.5, True))
+           bunk=(bunk, 2.3, 1.02, .6, False), tiers=(bunk, 2.1, 1.02, .6, True), bins=(bins, None, 1.2, .8, False), worktop=(worktop, None, .7, .8, False), rest=(readingrest, None, .58, .75, False), basin=(basin, 1.0, .6, .6, False), rails=(rails, None, .32, .7, True), niche=(niche, .98, .42, .8, True), altar=(altar, 3.9, 1.75, 1.5, True), niche9=(niche, 1.5, .42, .9, True), dais=(dais, 3.2, 2.5, 1.5, False))
 
 
 def piece(c, r, kind, w=None):
     """Name and mesh of a fitting in this room's manner; made once, used by every room that asks."""
+    import signs
     st = r.style if r.style in shells.STYLE else 'dres'; H = round((r.h+(.0 if not (r.roof and r.roof != 'flat') else 1.6))*10)/10
-    if kind == 'hearth': name = f'Hearth_{st}_{round(H*10)}'; make = lambda: hearth(st, H)
-    elif kind == 'tiers': name = f'Bunk2_{st}'; make = lambda: bunk(st if st not in ('dres', 'civic', 'velothi') else 'timber', 2.06, 2)
+    if kind == 'hearth': H = r.info['dome']['spring'] if r.info.get('dome') else H; name = f'Hearth_{st}_{round(H*10)}'; make = lambda: hearth(st, H)
+    elif kind == 'niche9': name = 'Shrine_nine'; make = lambda: niche('imperial', 1.5, 3.0)
+    elif kind == 'tiers': name = 'Bunk2'; make = lambda: bunk('timber', 2.06, 2)
+    elif kind == 'dais': name = f'Dais_{st}_{round(w*100)}'; make = lambda: dais(st, w, 2.2)
+    elif kind in signs.SIGNS: w = w or signs.SIGNS[kind][1]; name = f'Own_{kind}_{st if kind in ("ledge", "backrest") else "any"}_{round(w*100)}'; make = lambda: signs.SIGNS[kind][0](st, w)
     elif KIT[kind][1] is None: name = f'{kind.title()}_{st}_{round(w*100)}'; make = lambda: KIT[kind][0](st, w)
     elif kind == 'altar': name = 'Altar_velothi'; make = altar
     else: name = f'{kind.title()}_{st}'; make = lambda: KIT[kind][0](st)
@@ -338,68 +356,149 @@ def tries(r, w, tall, off):
             for s in dict.fromkeys([round(v, 2) for v in ((a+b)/2, a+w/2, b-w/2)]): yield i, s, b-a
 
 
-def put(c, r, F, kind, w, want, role, off=0., note='', d=None, front_=None, tall=None, tag=None, lift=0.):
-    """Place a fitting (kind) or keep an empty stretch of wall and floor (kind None). True when it stands."""
-    K = KIT.get(kind); W = w or (K[1] if K else 1.5); D = d or (K[2] if K else .8); G = front_ if front_ is not None else (K[3] if K else .6); T_ = tall if tall is not None else (K[4] if K else False); best = None; door = [k for i in range(r.n) for h in r.holes[i] if h.kind == 'door' for k in [r.spot(i, h.s)]]; cen = np.array(r.poly.centroid.coords[0]); size = math.sqrt(r.poly.area)
-    space = r.floor.buffer(.05); taken = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon()
-    for i, s, room_ in tries(r, W+.04, T_, off):
-        a, b = r.spot(i, s-W/2, off), r.spot(i, s+W/2, off); m = r.inward(i); foot = Polygon([a, b, b+m*D, a+m*D]); use = Polygon([r.spot(i, s-W*.4, off+D), r.spot(i, s+W*.4, off+D), r.spot(i, s+W*.4, off+D+G), r.spot(i, s-W*.4, off+D+G)])
-        if off: use = use | Polygon([r.spot(i, s-W*.4, .05), r.spot(i, s+W*.4, .05), a+(b-a)*.9, a+(b-a)*.1])
-        if (foot-space).area > .02*foot.area+.01 or foot.intersection(taken).area > .015 or (use-r.floor).area > .15*use.area or use.intersection(sh.union_all(F.block) if F.block else Polygon()).area > .12*use.area: continue
-        mid = (a+b)/2; far = min((np.hypot(*(mid-q)) for q in door), default=size*.6)/size; sc = 0.
-        wk = r.kind[i]; sc += {'back': far*1.3, 'door': -far*1.5, 'any': 0, 'street': 1.*(wk == 'street'), 'party': 1.*(wk in ('party', 'curtain', 'solid', 'open')), 'far': far*2.}.get(want, 0); sc += .5*(wk != 'street') if T_ else 0; sc -= .25*(abs(room_-W) > .3 and abs(s-W/2) > .4 and abs(r.length(i)-s-W/2) > .4 and want != 'mid'); sc += .3*(want == 'mid')*(1-abs(s-r.length(i)/2)/r.length(i)); 
-        if door and want == 'face': v = door[0]-mid; v = v/np.hypot(*v); sc += 1.6*float(v @ m)
-        lit = min((abs(h.s-s) for h in r.holes[i] if h.kind in ('window', 'shop')), default=9); sc += .3*(want == 'light')*(lit < 1.6)+(.8*(want == 'light')*(lit < .6 and not T_))
-        if best is None or sc > best[0]:
-            key = r.spot(i, s, off+D+min(G, .55))
-            if F.joined([foot], [key]): best = (sc, i, s, foot, key)
-    if not best: return False
-    _, i, s, foot, key = best; at = np.append(r.spot(i, s, off), r.z+lift)-c.origin; yaw = r.yaw(i); F.block.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind')
-    if kind: c.put(piece(c, r, kind, w), at, yaw)
-    rec = dict(role=role, room=r.id, position=[*at.round(3).tolist(), round(yaw, 4)], extent=[round(W, 2), round(D, 2), 2.0 if T_ else 1.0], clear=round(G, 2), fitting=piece(c, r, kind, w) if kind else None, note=note, wall=i); c.reserves.append(rec)
+def put(c, r, F, q, within=None):
+    """Stand a fitting against a free wall, or keep that wall and floor for the furnishing. True when it fits."""
+    kind = q['fit']; K = KIT.get(kind); W0 = q['w'] or (K[1] if K else 1.5); D = q['d'] or (K[2] if K else .8); G = q['clear'] if q['clear'] is not None else (K[3] if K else .6); T_ = q['tall'] if q['tall'] is not None else (K[4] if K else (q['h'] or 1.) > 1.45); off = q.get('off', 0.)
+    can = [W0]+([round(W0*f, 1) for f in (.8, .62)] if kind and K[1] is None and W0 > 1.3 else [])
+    for W in can:
+        best = _seek(r, F, q, W, D, G, T_, off, within)
+        if best: break
+    else: return False
+    _, i, s, foot, key, use = best; at = np.append(r.spot(i, s, off), r.z)-c.origin; yaw = r.yaw(i); F.block.append(foot) if D > .2 else F.keep.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind'); name = None
+    if kind: name = piece(c, r, kind, W); c.put(name, at, yaw)
+    mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
+    if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))
+    if q['role'] == 'counter' and off: m = r.spot(i, s, off*.5); c.reserves.append(dict(role='idle', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.91, .91, 1.93], fitting=None, note='who serves here', wall=i, area=None))
     if kind in ('hearth', 'forge', 'oven'): p = np.append(r.spot(i, s, off+(.55 if kind != 'oven' else 1.2)), r.z+(.5 if kind == 'hearth' else 1.2))-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .42, .14), watts=34 if kind != 'oven' else 12, radius=.16, kind='fire', room=r.id))
     return True
 
 
-def middle(c, r, F, w, d, role, kind=None, note='', gap=.75):
-    """Clear floor away from the walls: a table's place, a clay hearth, a bale stack."""
-    g = r.floor.buffer(-(gap+min(w, d)/2))-sh.union_all([b.buffer(gap*.8+min(w, d)/2) for b in F.block]+F.keep) if F.block or F.keep else r.floor.buffer(-(gap+min(w, d)/2)); ax = shells.long_way(r.poly); best = None
+def mark(c, r, q, mid, yaw, size, name, wall, foot, use):
+    A = np.array((foot | use).bounds if use is not None else foot.bounds); o = c.origin
+    c.reserves.append(dict(role=q['role'], use=q['use'], room=r.id, position=[*(np.append(mid, r.z)-o).round(3).tolist(), round(yaw, 4)], extent=[round(size[0], 2), round(size[1], 2), q['h'] or (2.0 if name else 1.)], fitting=name, note=q['note'], wall=wall, area=[round(float(v), 2) for v in ((A[0]+A[2])/2-o[0], (A[1]+A[3])/2-o[1], A[2]-A[0], A[3]-A[1])]))
+
+
+def _seek(r, F, q, W, D, G, T_, off, within):
+    best = None; want = q['where']; door = [r.spot(i, h.s) for i in range(r.n) for h in r.holes[i] if h.kind == 'door'] or [k for k in F.keys[:1]]; size = math.sqrt(r.poly.area)
+    space = (within if within is not None else r.floor).buffer(.05); taken = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon(); solid = sh.union_all(F.block) if F.block else Polygon(); pick = []
+    for i, s, run in tries(r, W+.04, T_, off):
+        a, b = r.spot(i, s-W/2, off), r.spot(i, s+W/2, off); m = r.inward(i); foot = Polygon([a, b, b+m*D, a+m*D]); use = Polygon([r.spot(i, s-W*.4, off+D), r.spot(i, s+W*.4, off+D), r.spot(i, s+W*.4, off+D+G), r.spot(i, s-W*.4, off+D+G)])
+        full = use | Polygon([r.spot(i, s-W*.4, .02), r.spot(i, s+W*.4, .02), a+(b-a)*.9, a+(b-a)*.1]) if off else use
+        if (foot-space).area > .02*foot.area+.01 or foot.intersection(taken).area > .012 or (full-r.floor).area > .12*full.area or full.intersection(solid).area > .10*full.area: continue
+        mid = (a+b)/2; far = min((np.hypot(*(mid-p)) for p in door), default=size*.6)/size; end = min(s-W/2, r.length(i)-s-W/2); wk = r.kind[i]; lit = min((abs(h.s-s) for h in r.holes[i] if h.kind in ('window', 'shop')), default=9); v = door[0]-mid if len(door) else np.zeros(2); v = v/max(np.hypot(*v), 1e-6); face_ = float(v @ m)
+        sc = {'back': far*1.2, 'far': far*2., 'near': -far*1.6, 'corner': 1.4*(end < .3)+far*.8, 'party': 1.*(wk in ('party', 'curtain', 'solid', 'open', 'inner')), 'light': 1.6*(lit < .8 and not T_)+.5*(lit < 1.8), 'face': 1.8*face_+.6*far, 'showy': 1.6*face_+.5*far+.4*(run > W+.6), 'any': 0.}[want]
+        if T_: sc += .3*(wk != 'street')
+        sc -= .5*(.15 < end < .8)+.5*(want not in ('face', 'showy') and end > 1.2 and abs(s-r.length(i)/2) > .5)      # tight to a corner, or in the middle: never an odd gap
+        if want in ('face', 'showy'): sc -= .5*abs(s-r.length(i)/2)/r.length(i)
+        pick.append((sc, i, s, foot, r.spot(i, s, off+D+min(G, .5)) if within is None else None, use))
+    for sc, i, s, foot, key, use in sorted(pick, key=lambda x: -x[0])[:14]:
+        if within is not None or F.joined([foot] if D > .2 else [], [key]+([r.spot(i, s, off*.5)] if off else [])): return sc, i, s, foot, key if key is not None else F.keys[0], use
+    return None
+
+
+def middle(c, r, F, q):
+    """Free floor away from the walls: a table, a clay hearth, a stack to walk round."""
+    w, d = q['mid']; gap = q['gap']; ax = shells.long_way(r.poly); best = []; cen = np.array(r.poly.centroid.coords[0]); g = r.floor.buffer(-(gap*.75+min(w, d)/2))
     if g.is_empty: return False
-    x0, y0, x1, y1 = g.bounds; P = [(x, y) for x in np.linspace(x0, x1, 9) for y in np.linspace(y0, y1, 9)]; cen = np.array(r.poly.centroid.coords[0])
-    for p in P:
-        if not g.buffer(.01).contains(Point(p)): continue
-        for a in (ax, np.array([-ax[1], ax[0]])):
-            q = np.array([-a[1], a[0]]); foot = Polygon([np.array(p)+a*i*w/2+q*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-            if (foot.buffer(gap*.6)-r.floor).area > .05 or any(foot.buffer(gap*.55).intersects(b) for b in F.block): continue
-            sc = -np.hypot(*(np.array(p)-cen))
-            if (best is None or sc > best[0]) and F.joined([foot]): best = (sc, p, a, foot)
+    x0, y0, x1, y1 = g.bounds; solid = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon(); n = 9 if r.poly.area < 90 else 16
+    for x in np.linspace(x0, x1, n):
+        for y in np.linspace(y0, y1, n):
+            p = np.array([x, y])
+            if not g.buffer(.01).contains(Point(p)): continue
+            for a in (ax, np.array([-ax[1], ax[0]])):
+                t = np.array([-a[1], a[0]]); foot = Polygon([p+a*i*w/2+t*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); room_ = foot.buffer(gap, join_style='mitre')
+                if (room_-r.floor).area > .04*room_.area or room_.intersection(solid).area > .03*room_.area or foot.intersects(solid): continue
+                same = [np.array(z['position'][:2])+c.origin[:2] for z in c.reserves if z['role'] == q['role'] and z['room'] == r.id]; sc = -np.hypot(*(p-cen)) if not same else -min(np.hypot(*(p-z)) for z in same)
+                best.append((sc, tuple(p), a, foot, room_))
+    for sc, p, a, foot, room_ in sorted(best, key=lambda x: -x[0])[:10]:
+        if not F.joined([foot]): continue
+        yaw = math.atan2(a[1], a[0]); at = np.append(p, r.z)-c.origin; F.block.append(foot); name = None
+        if q['kind'] == 'firepit': name = f'Firepit_{r.style}'; c.pieces.setdefault(name, firepit(r.style)); c.lights.append(dict(at=(at+[0, 0, .55]).round(3).tolist(), colour=(1., .42, .14), watts=40, radius=.2, kind='fire', room=r.id))
+        elif q['kind'] == 'balance': name = 'Balance'; c.pieces.setdefault(name, balance())
+        if name: c.put(name, at, yaw)
+        mark(c, r, q, np.array(p), yaw, (w, d), name, None, foot, room_); return True
+    return False
+
+
+def cage(c, r, F, q):
+    """A corner of the room shut off by iron bars, with a gateway; what it holds is placed inside it."""
+    w0, d0 = q['cage']; best = None; gate = 1.15; door = [r.spot(i, h.s) for i in range(r.n) for h in r.holes[i] if h.kind == 'door']; solid = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon()
+    for f in (1., .88, .78):
+        w, d = w0*f, d0*f
+        for i in range(r.n):                         # wall i ends where wall i+1 begins: the corner is i's right-hand end seen from the room, s = 0
+            j = (i+1) % r.n; Li, Lj = r.length(i), r.length(j); u = r.inward(i); v = r.inward(j)
+            if abs(u @ v) > .45 or Li < w+.1 or Lj < d+.1: continue
+            for flip in (0, 1):
+                k, s0, t0 = (i, 0., Lj) if True else None
+                a, bw = (w, d) if not flip else (d, w)
+                if Li < a+.1 or Lj < bw+.1: continue
+                P0 = r.ring[j]; P1 = r.spot(i, a); P3 = r.spot(j, Lj-bw); P2 = P1+(P3-P0); poly = Polygon([P0, P1, P2, P3])
+                if (poly-r.floor).area > .02 or poly.intersection(solid).area > .02: continue
+                if any(x < a and what in ('door', 'link', 'stair', 'fitting', 'well', 'behind') for x, y, what in r.claims[i]) or any(y > Lj-bw and what in ('door', 'link', 'stair', 'fitting', 'well', 'behind') for x, y, what in r.claims[j]): continue
+                mid = (P1+P2)/2; o = (P1-P0)/np.hypot(*(P1-P0)); key = mid+o*.6
+                sc = min((np.hypot(*(mid-z)) for z in door), default=1.)
+                if (best is None or sc > best[0]) and F.joined([poly], [key]): best = (sc, i, j, a, bw, [P0, P1, P2, P3], poly, key)
+        if best: break
     if not best: return False
-    _, p, a, foot = best; at = np.append(p, r.z)-c.origin; yaw = math.atan2(a[1], a[0]); F.block.append(foot); name = None
-    if kind == 'firepit':
-        name = f'Firepit_{r.style}'; c.pieces.setdefault(name, firepit(r.style)); c.put(name, at, yaw); c.lights.append(dict(at=(at+[0, 0, .55]).round(3).tolist(), colour=(1., .42, .14), watts=40, radius=.2, kind='fire', room=r.id))
-    elif kind == 'balance': name = 'Balance'; c.pieces.setdefault(name, balance()); c.put(name, at, yaw)
-    c.reserves.append(dict(role=role, room=r.id, position=[*at.round(3).tolist(), round(yaw, 4)], extent=[w, d, 1.2], clear=gap, fitting=name, note=note, wall=None)); return True
+    _, i, j, a, bw, (P0, P1, P2, P3), poly, key = best; o = c.origin; H = round(min(2.4, r.h-.25), 1)
+    def bars(p, z):
+        L = round(float(np.hypot(*(z-p)))*20)/20
+        if L < .25: return
+        n = f'Grille_{round(L*100)}_{round(H*10)}'; c.pieces.setdefault(n, grille(L, H)); t = (z-p)/np.hypot(*(z-p)); c.put(n, np.append((p+z)/2, r.z)-o, math.atan2(t[1], t[0])); F.block.append(LineString([p, z]).buffer(.08))
+    t = (P2-P1)/np.hypot(*(P2-P1)); L = np.hypot(*(P2-P1)); bars(P2, P3); bars(P1, P1+t*(L-gate-.1)); g0, g1 = P1+t*(L-gate-.1), P1+t*(L-.1); F.keys.append(key)
+    c.notes.append(f'{r.id}: gateway of {q["role"]} at {np.round((g0+g1)/2-o[:2], 2).tolist()}, {gate} wide, for a barred gate')
+    mark(c, r, q, np.array(poly.centroid.coords[0]), r.yaw(i), (a, bw), None, i, poly, None); c.reserves.append(dict(role='gate', use=None, room=r.id, position=[*(np.append((g0+g1)/2, r.z)-o).round(3).tolist(), round(math.atan2(t[1], t[0]), 4)], extent=[gate, .15, 2.1], fitting=None, note=f'a barred gate shuts the {q["role"]}', wall=None, area=None))
+    for x in q.get('inside', ()): put(c, r, F, x, poly)
+    F.block.append(poly.buffer(-.1)); r.claim(i, 0, a, 'behind'); r.claim(j, r.length(j)-bw, r.length(j), 'behind'); return True
 
 
 def piers(c, r):
     """The free piers that carry a gallery or a dome."""
     P = r.info.get('piers', [])
     if not P: return
-    H = round(r.info['dome']['spring']+.02 if r.info.get('dome') else r.h, 2); n = f'Pier_{r.style}_{round(H*100)}'; c.pieces.setdefault(n, pier(r.style, H)); ax = shells.long_way(r.poly); yaw = math.atan2(ax[1], ax[0])
+    H = round(r.info['dome']['cap'] if r.info.get('dome') else r.h, 2); slim = bool(r.info.get('dome')); n = f"{'Column' if slim else 'Pier'}_{r.style}_{round(H*100)}"; c.pieces.setdefault(n, pier(r.style, H, slim)); ax = shells.long_way(r.poly); yaw = math.atan2(ax[1], ax[0])
     for p in P:
         if r.info.get('dome'): v = np.asarray(p)-r.info['dome']['at']; yaw = math.atan2(v[1], v[0])
         c.put(n, np.append(p, r.z)-c.origin, yaw)
 
 
+PUBLIC = {'ThornPalace', 'Vicecanons', 'StoneMarket', 'Nine', 'OldKeep', 'SaintRorisReturn1', 'Cardruhn', 'Riana', 'GuildGranary'}
+
+
 def springs(c, r):
-    """Corbels under the ribs that come down on this room's walls."""
+    """What carries the ribs: pilasters to the floor in public rooms, corbels in homes. Tall halls get pilasters between their windows."""
     done = []
+    def stand(i, s, h, w):
+        h = round(h*20)/20; n = f'Pilaster_{r.style}_{round(h*20)*5}'; c.pieces.setdefault(n, pilaster(r.style, h)); c.put(n, np.append(r.spot(i, s), r.z)-c.origin, r.yaw(i)); r.claim(i, s-.3, s+.3, 'fitting')
+    clear = lambda i, s, h: .33 < s < r.length(i)-.33 and not any(a < s+.36 and b > s-.36 for a, b, k in r.claims[i])
+    if r.info.get('dome'):                           # a low hall runs out from the dome: arches step along it
+        o, R, h = r.info['dome']['at'], r.info['dome']['R'], r.info['dome']['spring']; i = max(range(r.n), key=lambda k: r.length(k)); L = r.length(i); u = (r.spot(i, 1)-r.spot(i, 0)); v = r.inward(i); S = np.arange(.5, L-.4, .1); far = [s for s in S if np.hypot(*(r.spot(i, s)+v*1.5-o)) > R+1.2]
+        want = np.linspace(far[0], far[-1]-.9, max(2, round((far[-1]-far[0])/2.9)+1)) if len(far) > 12 else []
+        for t in want:
+            for e in (0, .2, -.2, .4, -.4, .6, -.6, .8, -.8, 1., -1.):
+                s = t+e; p = r.spot(i, s) if .4 < s < L-.4 else None
+                if p is None: continue
+                hit = LineString([p+v*.05, p+v*9]).intersection(r.poly.exterior)
+                if hit.is_empty: continue
+                q = np.array(min(sh.get_coordinates(hit), key=lambda x: math.dist(x, p))); w = math.dist(p, q); j = min(range(r.n), key=lambda k: LineString(r.ends(k)).distance(Point(q))); sj = r.s_of(j, q)
+                if not 1.8 < w < 5.2 or not clear(i, s, 9) or not clear(j, sj, 9) or any(math.dist(p, z) < 1.4 for z in done) or any(b.buffer(.1).intersects(Point(z).buffer(.3)) for b in r.F.block for z in (p+v*.2, q-v*.2)): continue
+                done.append(p); stand(i, s, h-.84, None); stand(j, sj, h-.84, None); n = f'RibArch_{r.style}_{round(w*20)*5}'; c.pieces.setdefault(n, shells.rib_arch(r.style, round(w*20)/20, h)); c.put(n, np.append((p+q)/2, r.z)-c.origin, math.atan2(v[1], v[0])); break
+        return
+    if r.style == 'tsonac' or r.h > 5:
+        for i in range(r.n):
+            L = r.length(i); n = max(1, round(L/3.2))
+            for t in np.linspace(.36, L-.36, n+1):
+                for o in (0, .3, -.3, .6, -.6, .9, -.9):
+                    if clear(i, t+o, r.h) and all(math.dist(r.spot(i, t+o), q) > 1.3 for q in done): done.append(r.spot(i, t+o)); stand(i, t+o, r.info.get('spring', r.h) if r.style != 'tsonac' else r.info.get('low', r.h*.62), None); break
+        return
     for p, w in r.info.get('springs', []):
         if any(math.dist(p, q) < .5 for q in done) or r.info.get('round'): continue
         i = min(range(r.n), key=lambda k: LineString(r.ends(k)).distance(Point(p))); s = r.s_of(i, p)
         if LineString(r.ends(i)).distance(Point(p)) > .35: continue
         if any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t > r.info['spring']-.4 for h in r.holes[i]): continue
-        n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); done.append(p); c.put(n, np.append(np.asarray(p)+np.asarray(w)*.0, r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
+        done.append(p)
+        if r.building in PUBLIC and clear(i, s, 9): stand(i, s, round(r.info['spring'], 2), w); continue
+        n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
 def lights(c, r, F, n):
@@ -410,10 +509,13 @@ def lights(c, r, F, n):
         for s in np.arange(.5, L-.4, .4):
             if any(h.s-h.w/2-.3 < s < h.s+h.w/2+.3 for h in r.holes[i]): continue
             if any(a-.1 < s < b+.1 and k in ('stair', 'well') for a, b, k in r.claims[i]): continue
-            if any(q['wall'] == i and q['room'] == r.id and q['extent'][2] > 1.5 and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
+            if any(q['wall'] == i and q['room'] == r.id and (q['extent'][2] > 1.5 or q['role'] == 'own wall') and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
             cand.append((i, s, r.spot(i, s, .2)-c.origin[:2]))
     for k in range(n):
         if not cand: break
-        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=15, radius=.07, kind='lamp', room=r.id))
+        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=15, radius=.07, kind='lamp', room=r.id)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
     W = sorted([(h.w*h.t, i, h) for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')], key=lambda x: -x[0])
-    for a, i, h in W[:2]: p = np.append(r.spot(i, h.s, .45), r.z+h.h0+h.t*.6)-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .86, .66), watts=26*min(a, 2.), radius=.3, kind='day', room=r.id))
+    much = sum(x.poly.area for x in c.rooms) > 420; day = []
+    for a, i, h in W:
+        if len(day) >= (1 if much else 2) or any(math.dist(r.spot(i, h.s), z) < 3.2 for z in day): continue
+        day.append(r.spot(i, h.s)); p = np.append(r.spot(i, h.s, .95), r.z+h.h0+h.t*.6)-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .93, .84), watts=20*min(a, 2.), radius=.45, kind='day', room=r.id))

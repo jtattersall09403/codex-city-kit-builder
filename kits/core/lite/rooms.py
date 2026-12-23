@@ -259,7 +259,7 @@ def flat(m, mat, g, z, up=True, along=None, col=None, origin=(0, 0)):
         m.poly(mat, P[:i[1]], np.stack([al @ t, al @ w], 1)/k, c, [P[a:b] for a, b in zip(i[1:], i[2:])])
 
 
-def reveal(m, f, o, depth, mat, front=0., splay=0., back=None, backmat='glow', rect=None, col=.85, inner=.6, floor=True, backcol=1.):
+def reveal(m, f, o, depth, mat, front=0., splay=0., back=None, backmat='glass', rect=None, col=.85, inner=.6, floor=True, backcol=1.):
     """The thickness of an opening. splay narrows it towards the light. back: 'fill' closes it with backmat."""
     c = np.array([(o[:, 0].min()+o[:, 0].max())/2, o[:, 1].min()+(np.ptp(o[:, 1]))*.45]); w = np.ptp(o[:, 0]); q = c+(o-c)*(1-2*splay/w) if splay else o; k = TILE.get(mat, 1.); n = len(o); run = 0
     if not floor: q = q.copy(); q[np.abs(o[:, 1]-o[:, 1].min()) < 1e-6, 1] = o[:, 1].min()
@@ -272,7 +272,7 @@ def reveal(m, f, o, depth, mat, front=0., splay=0., back=None, backmat='glow', r
         lo, hi = q.min(0), q.max(0); uv = (q-lo)/(hi-lo); m.poly(backmat, B, rect(uv) if rect else (q/TILE.get(backmat, 1.)), backcol)
 
 
-def shadow(room, i, h, low=.62, high=.72, side=.78):
+def shadow(room, i, h, low=.66, high=.78, side=.84):
     """Corner shade for a wall: darker at the foot, under the ceiling and into its two corners."""
     L = room.length(i)
     return lambda s, y: np.interp(y, [0, .35, 1.1, h-.7, h], [low, .86, 1., 1., high])*np.interp(np.minimum(s, L-s), [0, .4], [side, 1.])
