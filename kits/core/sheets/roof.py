@@ -9,7 +9,7 @@ the verge, where the outline shows (Gideon's lesson, and Thorn's): the rest of t
 """
 from dataclasses import dataclass, replace
 import numpy as np
-from .field import ease, mix, noise
+from .field import develop, ease, mix, noise
 from .masonry import lin
 
 METRES = 4.
@@ -30,6 +30,7 @@ class Roof:
     mosscolour: tuple = (92, 98, 52)
     grime: float = .5                   # black weather under each lip
     shine: float = .14
+    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
     seed: int = 1
 
 
@@ -99,4 +100,4 @@ def roof(look=Roof(), n=1024):
         c = mix(c, lin(look.mosscolour) * (1 + .3 * fine)[..., None].clip(.4, 1.8), .85 * m)
         h = h + .006 * m
         shine = shine * (1 - .7 * m)
-    return c.clip(0, 1), h.astype('f4'), np.clip(shine, 0, 1).astype('f4'), METRES
+    return *develop(c.clip(0, 1), h.astype('f4'), np.clip(shine, 0, 1).astype('f4'), METRES, 'roof', look.depth), METRES

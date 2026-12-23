@@ -53,6 +53,39 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
 
+## Depth: why our surfaces looked flat, and the cure
+
+We stood a wall and four posts of ours beside Skyrim's own, in one light. Ours were pale and flat. The numbers say why. They come from 178 of Skyrim's own sheets, and each figure is the middle one of its kind.
+
+| Kind | Contrast, Skyrim | Contrast, ours before | Relief, Skyrim | Relief, ours before | Middle tone, Skyrim | Middle tone, ours before |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stone | .41 | .13 to .15 | .28 | .19 to .24 | 65 | 72 to 162 |
+| Wood | .40 | .21 to .26 | .27 | .08 to .12 | 70 | 50 to 102 |
+| Plaster | .25 | .04 to .09 | .19 | .05 to .16 | 138 | 159 to 213 |
+
+Contrast is how far the brightness strays from its average. Relief is how far the normals lean. The middle tone runs from 0 to 255.
+
+**Every painter now ends in `field.develop`**, which brings a sheet to those depths. Hollows darken, high parts lift, relief is raised, pale sheets come down, and the shine follows the light. Your colours stay yours. You have nothing to change: merge main and paint your sheets again. A setting named `depth` makes a place smoother (.6) or rougher (1.3), and 0 turns it off. If you paint a sheet of your own, end it with `field.develop(colour, height, shine, metres, 'stone')`.
+
+**Stone needs its depth at the size of a block, not of a grain.** We read 1,957 surfaces on Skyrim's walls. None uses parallax, and the walls have only 1.5 to 6 triangles a square metre, so nearly all the depth is in the normal map. It is strongest at 40 to 400 mm. This is how far those normals lean, by the size of the bump.
+
+| Size of bump | Skyrim, middle of 30 sheets | Solitude's outer wall | Thorn's wall before | Thorn's wall now |
+| --- | --- | --- | --- | --- |
+| 12 to 40 mm | .21 | .33 | .25 | .36 |
+| 40 to 120 mm | .30 | .78 | .22 | .33 |
+| 120 to 400 mm | .32 | .82 | .16 | .32 |
+| 400 to 1500 mm | .19 | .56 | .04 | .16 |
+
+[Tsonac's and Thorn's walls, before and now](images/materials/depth-before-and-now.jpg). The recipe raises each size for you. What it cannot do for you is avoid a pattern, and a pattern is what made Thorn's old wall read as tiles. So:
+
+- **Vary the blocks.** Let the courses differ by half (`high=(.24, .46)`), the lengths by more (`long=(.40, 1.05)`), and split some blocks in two (`split`).
+- **Set the joints back and make them dark.** `deep` is at least 14 mm on an outside wall. `flush` stays near 0 unless the wall is meant to be smeared with lime.
+- **Break the edges** (`chips` from .5) and let blocks swell unevenly (`belly`).
+- **Do not tool every block.** `tooled=.45` leaves the drafted border on under half of them. A border on every one is a tile.
+- **Let the weather cross the joints.** `stain` lays patches a metre or two wide straight across the blocks.
+
+A pale city is still a pale city. Get its paleness from its hue and from its plaster, and let the game's sun do the rest.
+
 ## What makes metal read as metal
 
 Our first metal sheets had good hammer marks and still looked like stone with lichen on it. We measured 61 metal sheets on 1,324 of Skyrim's own models to find out why.
@@ -89,6 +122,7 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Repeat shows at a distance before it shows up close.** Look at any sheet laid three by three before using it. One strong mark, such as a crack or a white stone, gives the repeat away.
 * **Do not judge brightness or window glow in our renders.** Judge shape, material and proportion here. Light is judged in the game.
 * **A Hist tree is never made in a kit.** Leave a stand-in. The mod puts its own Hist there.
+* **A wall's picture never goes on the ground.** Rain runs and drips belong to upright faces. Laid flat, they read as smears. This happened in Gideon's yards. Give the ground its own sheet, with `runs=0`.
 
 ## How a lesson gets here
 
