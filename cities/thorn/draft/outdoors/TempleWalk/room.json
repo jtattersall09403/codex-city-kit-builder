@@ -1,0 +1,198 @@
+{
+ "shell": "TempleWalk",
+ "title": "TempleWalk",
+ "outdoors": true,
+ "world": [
+  210069.0,
+  167847.4,
+  1344.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the shrines",
+ "arrival": [
+  -8.533,
+  -9.61,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Hearing",
+   "kind": "way in",
+   "position": [
+    -9.197,
+    -10.358,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -8.533,
+    -9.61,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "ShrineCourt",
+   "kind": "way in",
+   "position": [
+    11.831,
+    -13.35,
+    -10.2,
+    0.0
+   ],
+   "arrival": [
+    11.168,
+    -12.602,
+    -10.2,
+    0.0
+   ]
+  },
+  {
+   "slot": "WeighYard",
+   "kind": "way in",
+   "position": [
+    15.03,
+    -47.358,
+    -16.69,
+    0.0
+   ],
+   "arrival": [
+    14.727,
+    -46.405,
+    -16.69,
+    0.0
+   ]
+  },
+  {
+   "slot": "StepsEast",
+   "kind": "way in",
+   "position": [
+    13.619,
+    -36.53,
+    -12.616,
+    0.0
+   ],
+   "arrival": [
+    13.27,
+    -35.593,
+    -12.616,
+    0.0
+   ]
+  },
+  {
+   "slot": "BlueArcade",
+   "kind": "way in",
+   "position": [
+    12.132,
+    -14.192,
+    -10.2,
+    0.0
+   ],
+   "arrival": [
+    11.482,
+    -13.432,
+    -10.2,
+    0.0
+   ]
+  },
+  {
+   "slot": "RecordLane",
+   "kind": "way in",
+   "position": [
+    -5.893,
+    -3.989,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -5.065,
+    -3.428,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "CrownLane",
+   "kind": "way in",
+   "position": [
+    4.148,
+    4.584,
+    -4.191,
+    0.0
+   ],
+   "arrival": [
+    3.477,
+    3.843,
+    -4.191,
+    0.0
+   ]
+  },
+  {
+   "slot": "GrainYard",
+   "kind": "way in",
+   "position": [
+    15.988,
+    -38.252,
+    -16.137,
+    0.0
+   ],
+   "arrival": [
+    15.602,
+    -37.329,
+    -16.137,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    -7.112,
+    -4.655,
+    0.812,
+    2.3659
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.25,
+    -10.36,
+    0.0
+   ],
+   "hi": [
+    13.39,
+    6.59,
+    4.0
+   ],
+   "floor": 148.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the shrines",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

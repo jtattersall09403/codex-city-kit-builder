@@ -32,13 +32,18 @@ def land():
     w_, h_ = 12.6, 5.2; d = np.hypot(np.maximum(np.abs(X-uses.SHIP['at'][0])-w_, 0), np.maximum(np.abs(Y-uses.SHIP['at'][1])-h_, 0)); z = np.where(d < 4, np.minimum(z, -2.6+(d/4)**1.5*3.2), z)          # the ship's berth, dredged so she floats
     f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z)
     inside = sh.contains_xy(main.buffer(-2.7), X, Y); o = np.linspace(-1.3, 1.3, 7); z = np.where(inside, np.min([G(X+i, Y+j) for i in o for j in o], 0)-.3, z)          # the lowest paving near each post of the grid, so no slope of land comes up through a stair foot
-    edge = sh.contains_xy(main.buffer(.9), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
+    edge = sh.contains_xy(main.buffer(-1.2), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
     for b in plan.buildings().values():          # and none through a house whose back stands in the hill
         if b['district'] in ('FortThornmoth', 'Island', 'StiltRow'): continue
         for l in b['lots']:
             q = sh.Polygon(l['poly']); m = sh.distance(q, sh.points(X, Y)) < 1.5; m &= sh.contains_xy(main.buffer(.4), X, Y); z = np.where(m, np.minimum(z, l['floor']-.3), z)
     isl, _ = harbour.island(); z = np.where(sh.contains_xy(isl.buffer(-1.5), X, Y), 2.1, z)
     q = sh.Polygon(harbour.QUAY); z = np.where(sh.contains_xy(q.buffer(-1.), X, Y), harbour.QUAY_Z-.35, z)
+    far = sh.distance(main, sh.points(X, Y)); out = far > 0; move = out & (far < 16); step = .55*abs(r.east[1]-r.east[0])          # outside the wall no bank steeper than 29 degrees: the high side gives way
+    for _ in range(60):
+        q = np.where(out, z, 99.); n = np.full_like(z, 99.); n[1:] = np.minimum(n[1:], q[:-1]); n[:-1] = np.minimum(n[:-1], q[1:]); n[:, 1:] = np.minimum(n[:, 1:], q[:, :-1]); n[:, :-1] = np.minimum(n[:, :-1], q[:, 1:]); q = np.where(move, np.minimum(z, n+step), z)
+        if (q == z).all(): break
+        z = q
     global _rice; _rice, z = paddies.cells(X, Y, z)
     for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
         q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)
@@ -72,7 +77,7 @@ def landmesh():
     w = 900.; m.quad('water', (-w, -w, 0), (w, -w, 0), (w, w, 0), (-w, w, 0)); return m
 
 
-def assemble(coarse=False, green=True, shaded=True):
+def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
         for l in b['lots']:
@@ -115,7 +120,8 @@ def assemble(coarse=False, green=True, shaded=True):
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
-    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
+    if dressed and green and not coarse: import dress; dress.place(p, height)
+    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
 
@@ -265,9 +271,17 @@ def fires(p):
     return out
 
 
+KEPT = SITE.parents[1]/'work/Thorn/scene.pkl'
+
+
+def kept():
+    """The last scene shown, whole: for when only sheets, light or the camera changed."""
+    import pickle, __main__; __main__.Place = Place; return pickle.loads(KEPT.read_bytes())
+
+
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
     from lite.show import Stage
-    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.5); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
+    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=1.9, sun=(36, 146)); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
     for k in used:
         g = p.pieces[k].merged()
         if g: s.piece(k, g)
@@ -279,5 +293,6 @@ def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag='')
 
 if __name__ == '__main__':
     import argparse
-    a = argparse.ArgumentParser(); a.add_argument('views', nargs='*'); a.add_argument('--coarse', action='store_true'); a.add_argument('--grey', action='store_true'); a.add_argument('--out', default='/tmp/thorn'); a.add_argument('--maps'); a.add_argument('--spp', type=int, default=16); a.add_argument('--size', default='1500x940'); a.add_argument('--tag', default=''); a = a.parse_args()
-    show(assemble(a.coarse), a.views or ['Overview'], a.out, a.maps, a.grey, tuple(map(int, a.size.split('x'))), a.spp, a.tag)
+    a = argparse.ArgumentParser(); a.add_argument('views', nargs='*'); a.add_argument('--coarse', action='store_true'); a.add_argument('--grey', action='store_true'); a.add_argument('--kept', action='store_true'); a.add_argument('--out', default='/tmp/thorn'); a.add_argument('--maps'); a.add_argument('--spp', type=int, default=16); a.add_argument('--size', default='1500x940'); a.add_argument('--tag', default=''); a = a.parse_args()
+    import pickle; p = kept() if a.kept else assemble(a.coarse); KEPT.write_bytes(pickle.dumps(p))
+    show(p, a.views or ['Overview'], a.out, a.maps, a.grey, tuple(map(int, a.size.split('x'))), a.spp, a.tag)

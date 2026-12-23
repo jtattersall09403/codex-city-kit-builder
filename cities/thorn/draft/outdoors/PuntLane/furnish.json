@@ -1,0 +1,45 @@
+{
+ "room": "PuntLane",
+ "about": "punts are lifted here at night",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the boatmen",
+   "why": "what they use through the day, kept by them",
+   "owner": "the boatmen",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -4.21,
+    -1.469,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the boatmen",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the dark corner where the fence stands"
+  }
+ ]
+}

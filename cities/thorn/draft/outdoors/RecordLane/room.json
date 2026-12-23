@@ -1,0 +1,118 @@
+{
+ "shell": "RecordLane",
+ "title": "RecordLane",
+ "outdoors": true,
+ "world": [
+  210050.1,
+  167478.5,
+  1287.3
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the record keepers",
+ "arrival": [
+  4.435,
+  -1.494,
+  -8.926,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ShrineCourt",
+   "kind": "way in",
+   "position": [
+    5.383,
+    -1.813,
+    -8.926,
+    0.0
+   ],
+   "arrival": [
+    4.435,
+    -1.494,
+    -8.926,
+    0.0
+   ]
+  },
+  {
+   "slot": "TempleWalk",
+   "kind": "way in",
+   "position": [
+    -5.623,
+    1.281,
+    0.81,
+    0.0
+   ],
+   "arrival": [
+    -4.648,
+    1.059,
+    0.81,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    -6.842,
+    0.615,
+    1.622,
+    2.3659
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-1",
+   "position": [
+    -3.333,
+    -0.562,
+    1.271,
+    6.0245
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.96,
+    -3.09,
+    0.0
+   ],
+   "hi": [
+    6.66,
+    2.95,
+    4.0
+   ],
+   "floor": 39.1,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the record keepers",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

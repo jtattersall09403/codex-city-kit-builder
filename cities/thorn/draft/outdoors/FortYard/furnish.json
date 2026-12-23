@@ -1,0 +1,95 @@
+{
+ "room": "FortYard",
+ "about": "stores against the walls, the middle bare for drill",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "Fort Thornmoth",
+   "why": "what they use through the day, kept by them",
+   "owner": "Fort Thornmoth",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    6.453,
+    17.809,
+    0.02,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "Fort Thornmoth",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-2"
+   },
+   "goods": "stores",
+   "owner": "Fort Thornmoth",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-3"
+   },
+   "goods": "stores",
+   "owner": "Fort Thornmoth",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-4"
+   },
+   "goods": "stores",
+   "owner": "Fort Thornmoth",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "firewood-1",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "firewood-1-spot"
+   },
+   "user": "Fort Thornmoth",
+   "why": "fuel for tonight",
+   "pose": [
+    3.418,
+    -10.988,
+    0.02,
+    3.1416
+   ],
+   "form": "ware:SplitLogs"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the drill ground and the let-go spot"
+  }
+ ]
+}

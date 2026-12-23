@@ -1,0 +1,133 @@
+{
+ "shell": "SmithYard",
+ "title": "SmithYard",
+ "outdoors": true,
+ "world": [
+  203586.3,
+  163937.2,
+  189.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the smith",
+ "arrival": [
+  4.587,
+  -1.425,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "GableRow",
+   "kind": "way in",
+   "position": [
+    5.542,
+    -1.722,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    4.587,
+    -1.425,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "BarrackWalk",
+   "kind": "way in",
+   "position": [
+    -5.793,
+    3.022,
+    0.025,
+    0.0
+   ],
+   "arrival": [
+    -4.906,
+    2.559,
+    0.025,
+    0.0
+   ]
+  },
+  {
+   "slot": "ForgePass",
+   "kind": "way in",
+   "position": [
+    3.416,
+    3.503,
+    0.025,
+    0.0
+   ],
+   "arrival": [
+    2.718,
+    2.787,
+    0.025,
+    0.0
+   ]
+  },
+  {
+   "slot": "WagonRest",
+   "kind": "way in",
+   "position": [
+    -3.027,
+    -3.503,
+    0.012,
+    0.0
+   ],
+   "arrival": [
+    -2.373,
+    -2.746,
+    0.012,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "huzei": [
+   -0.2,
+   -0.9,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -1.509,
+    2.969,
+    0.001,
+    3.1416
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.0,
+    -3.5,
+    0.0
+   ],
+   "hi": [
+    7.0,
+    3.5,
+    4.0
+   ],
+   "floor": 98.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

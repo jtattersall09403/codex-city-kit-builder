@@ -1,0 +1,24 @@
+{
+ "room": "StepsWest",
+ "about": "a rest for those who climb",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the ward",
+   "why": "a seat out of the way, its back to the wall"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "a stair's landing"
+  }
+ ]
+}

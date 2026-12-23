@@ -2,17 +2,21 @@
 import math
 import numpy as np
 from shapely.geometry import Polygon, Point
-import skins, rig, plan, walls
+import skins, rig, plan, walls, wares
 from skins import OPEN, TRIM, RELIEF, CLOTH, cell
 from lite.mesh import Mesh, Face, inset
 
 SQ = np.array([(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-def cloth(m, q, c, sag=.25, n=4, valance=.32, col=1.):
-    """Sagging cloth: q = back-left, back-right, front-right, front-left (seen from above, front to -y)."""
-    q = np.asarray(q, float); T = np.linspace(0, 1, n+1); g = np.array([[(1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])-[0, 0, sag*4*s*(1-s)*(.4+.6*t)] for s in np.linspace(0, 1, 5)] for t in (0, .5, 1.)]); uv = np.array([[(s, .98-.8*t) for s in np.linspace(0, 1, 5)] for t in (0, .5, 1)]); U = cell(CLOTH[c], uv); m.grid('cloth', g, U, col, True, False); m.grid('cloth', g-[0, 0, .015], U, .55*col, True, True)
-    f = g[-1]; k = np.stack([f, f-[0, 0, valance]]); V = cell(CLOTH[c], np.array([[(s, .18) for s in np.linspace(0, 1, 5)], [(s, .0) for s in np.linspace(0, 1, 5)]])); m.grid('cloth', k, V, col, True, True); m.grid('cloth', k+[0, .012, 0], V, .6*col, True, False)
+def cloth(m, q, c, sag=.25, n=4, valance=.34, col=1., ties=True):
+    """A heavy cloth: q = back-left, back-right, front-right, front-left (seen from above, front to -y). It bellies between its ties, the free edge swags from tie to tie, and cords hold it down."""
+    q = np.asarray(q, float); wide = float(np.linalg.norm(q[1]-q[0])); k = max(2, round(wide/1.15)); S = np.linspace(0, 1, 3*k+1); T = np.array([0, .3, .65, 1.]); swag = lambda s: np.abs(np.sin(np.pi*s*k)); g0 = lambda s, t: (1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])
+    g = np.array([[g0(s, t)-[0, 0, sag*4*s*(1-s)*(.4+.6*t)*(1-t*.6)+.13*swag(s)*t+.16*math.sin(math.pi*t)] for s in S] for t in T]); L = wide/4; uv = np.array([[(s, .985-.62*t) for s in S] for t in T]); U = cell(CLOTH[c], uv); shade_ = (1.04-.20*swag(S)*T[:, None])[..., None]*np.ones(3)*col
+    m.grid('cloth', g, U, shade_, True, False); m.grid('cloth', g-[0, 0, .015], U, .55*shade_, True, True)
+    f = g[-1]; d = np.array([[0, -.05*math.sin(9*s), -valance*(1+.12*math.sin(7*s+1))] for s in S]); k_ = np.stack([f, f+d*.5+[0, .02, 0], f+d]); V = cell(CLOTH[c], np.array([[(s, v) for s in S] for v in (.365, .18, .0)])); m.grid('cloth', k_, V, shade_[-1][None]*np.array([1., .95, .9])[:, None, None], True, True); m.grid('cloth', k_+[0, .012, 0], V, .6*shade_[-1][None], True, False)
+    if ties:
+        for i in range(k+1): p = g[-1][3*i]; m.beam('wood', p+[0, 0, .03], p-[0, .0, .16], .035, .035, .5)
 
 
 def lantern(m, p, s=1.):
@@ -121,7 +125,7 @@ def boat(L, B, D, rig):
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
     if rig:
         m.poly('wood', [(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
-        a, b = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]); m.beam('wood', a, b, .13, .13, .9); c = np.array([-4.7, 0, 3.]); k = 5; T = np.linspace(0, 1, k+1); G = np.array([[(1-v)*(a+(b-a)*u)+v*(a+(c-a)*u)+[0, .9*math.sin(math.pi*u)*math.sin(math.pi*min(1, v+.15)), 0] for u in T] for v in (0, .35, .7, 1.)]); U = np.array([[(u*2, v*2) for u in T] for v in (0, .35, .7, 1.)]); m.grid('sail', G, U, 1., True, False); m.grid('sail', G-[0, .02, 0], U, .8, True, True); m.beam('wood', (.6, 0, 2.9), c, .1, .1, .9)
+        a, b = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]); m.beam('wood', a, b, .13, .13, .9); c = np.array([-4.7, 0, 3.]); k = 5; T = np.linspace(0, 1, k+1); G = np.array([[(1-v)*(a+(b-a)*u)+v*(a+(c-a)*u)+[0, .9*math.sin(math.pi*u)*math.sin(math.pi*min(1, v+.15)), 0] for u in T] for v in (0, .35, .7, 1.)]); U = np.array([[(u*2, v*2) for u in T] for v in (0, .35, .7, 1.)]); U = wares.band('sack', U[..., 0]*.9+.6, np.clip(U[..., 1]/2, 0, 1)); m.grid('wares', G, U, 1., True, False); m.grid('wares', G-[0, .02, 0], U, .8, True, True); m.beam('wood', (.6, 0, 2.9), c, .1, .1, .9)
         for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
         m.box('wood', (-4.6, 0, D*.42), (2.2, 2.1, 1.25), 0, .9, .95, 'b'); m.box('weave', (2.6, .3, D*.42), (1.4, 1.2, .8), .3, 1., .8, 'b')
     return m

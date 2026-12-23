@@ -1,0 +1,27 @@
+{
+ "room": "TollArch",
+ "about": "toll goods under the arch",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the ward",
+   "why": "what they use through the day, kept by them",
+   "owner": "the ward",
+   "contents": "food",
+   "lock": 0
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the arch's cartway"
+  }
+ ]
+}

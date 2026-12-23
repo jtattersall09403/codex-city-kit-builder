@@ -1,0 +1,95 @@
+{
+ "shell": "LowerRim",
+ "title": "LowerRim",
+ "outdoors": true,
+ "world": [
+  211868.0,
+  164717.0,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the dock hands",
+ "arrival": [
+  -2.343,
+  -2.019,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "WeighYard",
+   "kind": "way in",
+   "position": [
+    -3.101,
+    -2.672,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -2.343,
+    -2.019,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "GrainYard",
+   "kind": "way in",
+   "position": [
+    -1.385,
+    1.054,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.589,
+    0.448,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    2.69,
+    0.443,
+    0.0,
+    0.0126
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.31,
+    -3.14,
+    0.0
+   ],
+   "hi": [
+    3.54,
+    4.75,
+    4.0
+   ],
+   "floor": 32.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

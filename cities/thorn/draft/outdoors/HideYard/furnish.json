@@ -1,0 +1,34 @@
+{
+ "room": "HideYard",
+ "about": "tubs, salt and hanging hides",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the tanners",
+   "why": "what they use through the day, kept by them",
+   "owner": "the tanners",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -3.459,
+    0.094,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "before the working rack"
+  }
+ ]
+}

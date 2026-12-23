@@ -1,0 +1,53 @@
+{
+ "room": "Cistern",
+ "about": "the carriers' jars wait their turn by the water",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the water carriers",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: bowls, jugs, cups, urns"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the water carriers",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: ash yams, comberries, gourds, scathecraw, saltrice loaves"
+  },
+  {
+   "id": "bench-1",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-1-spot"
+   },
+   "user": "the water carriers",
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -2.056,
+    3.109,
+    0.0,
+    3.927
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

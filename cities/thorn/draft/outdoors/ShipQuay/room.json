@@ -1,0 +1,387 @@
+{
+ "shell": "ShipQuay",
+ "title": "ShipQuay",
+ "outdoors": true,
+ "world": [
+  217059.9,
+  166560.8,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the ship masters",
+ "arrival": [
+  1.07,
+  -28.98,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Arrival",
+   "kind": "way in",
+   "position": [
+    1.107,
+    -29.979,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    1.07,
+    -28.98,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "HideYard",
+   "kind": "way in",
+   "position": [
+    -2.282,
+    -11.98,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -2.095,
+    -10.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "PuntLane",
+   "kind": "way in",
+   "position": [
+    -2.282,
+    6.02,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -1.928,
+    5.085,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "sit": [
+   3.57,
+   -28.68,
+   0.5
+  ],
+  "stand": [
+   2.22,
+   -30.38,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    3.22,
+    -18.451,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    3.421,
+    6.999,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-3",
+   "position": [
+    3.22,
+    -13.011,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-4",
+   "position": [
+    3.02,
+    12.489,
+    0.812,
+    4.7116
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -1.749,
+    -27.714,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    0.73,
+    0.72,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "cargo-1",
+   "position": [
+    -8.894,
+    26.302,
+    0.445,
+    3.1194
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-2",
+   "position": [
+    -1.82,
+    10.604,
+    0.565,
+    4.7124
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-3",
+   "position": [
+    3.319,
+    -26.041,
+    0.445,
+    5.0124
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-4",
+   "position": [
+    3.332,
+    -6.8,
+    0.445,
+    4.7124
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-5",
+   "position": [
+    1.185,
+    16.363,
+    0.445,
+    4.7124
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-6",
+   "position": [
+    -1.82,
+    -19.477,
+    0.445,
+    4.7124
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-7",
+   "position": [
+    3.63,
+    -1.66,
+    0.445,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "cargo-8",
+   "position": [
+    3.63,
+    -22.652,
+    0.445,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-1",
+   "position": [
+    2.08,
+    -0.749,
+    0.465,
+    1.3897
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-2",
+   "position": [
+    -7.991,
+    24.679,
+    0.465,
+    3.4706
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-3",
+   "position": [
+    -2.958,
+    24.923,
+    0.465,
+    3.2757
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.48,
+    -29.98,
+    0.0
+   ],
+   "hi": [
+    4.52,
+    26.82,
+    4.0
+   ],
+   "floor": 412.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the ship masters",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the ship masters",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the ship masters",
+   "at": "stall-3-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the ship masters",
+   "at": "stall-4-goods",
+   "side": "back",
+   "does": "cooks and sells"
+  }
+ ]
+}

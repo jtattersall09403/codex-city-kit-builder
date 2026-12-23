@@ -1,0 +1,270 @@
+{
+ "shell": "Hearing",
+ "title": "Hearing",
+ "outdoors": true,
+ "world": [
+  208906.3,
+  166842.2,
+  1344.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the Vicecanons",
+ "arrival": [
+  0.0,
+  -3.001,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ClaimsStair",
+   "kind": "way in",
+   "position": [
+    0.0,
+    -4.001,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -3.001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "Petitioners",
+   "kind": "way in",
+   "position": [
+    -17.755,
+    -1.941,
+    -0.016,
+    0.0
+   ],
+   "arrival": [
+    -16.761,
+    -1.832,
+    -0.016,
+    0.0
+   ]
+  },
+  {
+   "slot": "Votive",
+   "kind": "way in",
+   "position": [
+    16.749,
+    -2.29,
+    -0.033,
+    0.0
+   ],
+   "arrival": [
+    15.758,
+    -2.155,
+    -0.033,
+    0.0
+   ]
+  },
+  {
+   "slot": "TempleWalk",
+   "kind": "way in",
+   "position": [
+    7.413,
+    4.002,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    6.533,
+    3.527,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "PalaceReturn",
+   "kind": "way in",
+   "position": [
+    -17.232,
+    3.286,
+    -0.0,
+    0.0
+   ],
+   "arrival": [
+    -16.25,
+    3.099,
+    -0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "letgo": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    12.282,
+    -1.245,
+    0.68,
+    6.2832
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    -10.474,
+    1.461,
+    0.812,
+    3.1416
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-3",
+   "position": [
+    3.379,
+    1.227,
+    0.812,
+    3.1416
+   ],
+   "extent": [
+    2.1,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "bench-1-spot",
+   "position": [
+    -0.53,
+    3.693,
+    -0.0,
+    3.1416
+   ],
+   "extent": [
+    2.32,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "bench-2-spot",
+   "position": [
+    14.287,
+    3.299,
+    -0.0,
+    3.1416
+   ],
+   "extent": [
+    2.32,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "small-table-1-spot",
+   "position": [
+    9.884,
+    1.381,
+    -0.0,
+    1.5708
+   ],
+   "extent": [
+    0.97,
+    0.9099999999999999,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "rugs-1",
+   "position": [
+    -3.233,
+    2.593,
+    0.02,
+    4.0382
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.0,
+    -4.0,
+    0.0
+   ],
+   "hi": [
+    18.0,
+    4.0,
+    4.0
+   ],
+   "floor": 288.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the Vicecanons",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the Vicecanons",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "cooks and sells"
+  },
+  {
+   "who": "the Vicecanons",
+   "at": "stall-3-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the Vicecanons",
+   "at": "small-table-1-stool",
+   "side": "front",
+   "does": "writes"
+  }
+ ]
+}

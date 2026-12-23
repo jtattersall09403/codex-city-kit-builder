@@ -1,0 +1,64 @@
+{
+ "room": "RushWalk",
+ "about": "rushes are split and woven on the walk",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "few",
+   "why": "what lies ready to hand on the counter: folded cloth, rolled cloth, robes, a sewing basket"
+  },
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the mat weavers",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    10.155,
+    -3.533,
+    0.054,
+    0.358
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "rugs-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-1"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

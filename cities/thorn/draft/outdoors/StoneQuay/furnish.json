@@ -1,0 +1,125 @@
+{
+ "room": "StoneQuay",
+ "about": "stone, timber, pots and clay from the country round",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "tools",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "what lies ready to hand on the counter: chisels, hammers, clay lumps, ingots"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: bowls, jugs, cups, urns"
+  },
+  {
+   "id": "stall-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4"
+   },
+   "goods": "tools",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: hooks, knives, leather strips, lanterns"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the stone market",
+   "why": "what they use through the day, kept by them",
+   "owner": "the stone market",
+   "contents": "food",
+   "lock": 0
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-2"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-3"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-4"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "firewood-1",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "firewood-1-spot"
+   },
+   "user": "the stone market",
+   "why": "fuel for tonight"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ]
+}

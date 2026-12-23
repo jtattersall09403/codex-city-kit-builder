@@ -1,0 +1,143 @@
+{
+ "shell": "ShrineCourt",
+ "title": "ShrineCourt",
+ "outdoors": true,
+ "world": [
+  210866.3,
+  166912.2,
+  630.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the shrine's priests",
+ "arrival": [
+  -7.76,
+  -1.192,
+  2.131,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Votive",
+   "kind": "way in",
+   "position": [
+    -8.748,
+    -1.344,
+    2.131,
+    0.0
+   ],
+   "arrival": [
+    -7.76,
+    -1.192,
+    2.131,
+    0.0
+   ]
+  },
+  {
+   "slot": "TempleWalk",
+   "kind": "way in",
+   "position": [
+    0.441,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.559,
+    -0.013,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "RecordLane",
+   "kind": "way in",
+   "position": [
+    -6.277,
+    6.277,
+    0.464,
+    0.0
+   ],
+   "arrival": [
+    -5.57,
+    5.57,
+    0.464,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "rugs-1",
+   "position": [
+    -0.883,
+    5.114,
+    0.14,
+    3.0107
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "rugs-2",
+   "position": [
+    5.757,
+    0.869,
+    0.02,
+    5.2364
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "tall-jar-1-spot",
+   "position": [
+    5.147,
+    6.685,
+    0.0,
+    2.6436
+   ],
+   "extent": [
+    0.56,
+    0.55,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.0,
+    -9.0,
+    0.0
+   ],
+   "hi": [
+    9.0,
+    9.0,
+    4.0
+   ],
+   "floor": 251.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

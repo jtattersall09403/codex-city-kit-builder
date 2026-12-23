@@ -1,0 +1,95 @@
+{
+ "room": "Arrival",
+ "about": "what came off the last boat",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the boatman",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -1.271,
+    -3.093,
+    0.0,
+    3.1637
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the boatman",
+   "why": "what they use through the day, kept by them",
+   "owner": "the boatman",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    6.759,
+    -3.469,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-2"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-3"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "round the ferry bench: most visitors first set foot here"
+  }
+ ]
+}

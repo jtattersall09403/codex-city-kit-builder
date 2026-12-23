@@ -1,0 +1,127 @@
+{
+ "shell": "StepsEast",
+ "title": "StepsEast",
+ "outdoors": true,
+ "world": [
+  210664.0,
+  165036.9,
+  462.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the tea seller",
+ "arrival": [
+  -19.365,
+  -6.875,
+  0.038,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ClaimsStair",
+   "kind": "way in",
+   "position": [
+    -20.307,
+    -7.21,
+    0.038,
+    0.0
+   ],
+   "arrival": [
+    -19.365,
+    -6.875,
+    0.038,
+    0.0
+   ]
+  },
+  {
+   "slot": "Votive",
+   "kind": "way in",
+   "position": [
+    -8.542,
+    -5.264,
+    -0.077,
+    0.0
+   ],
+   "arrival": [
+    -7.691,
+    -4.739,
+    -0.077,
+    0.0
+   ]
+  },
+  {
+   "slot": "TempleWalk",
+   "kind": "way in",
+   "position": [
+    5.119,
+    3.62,
+    -0.016,
+    0.0
+   ],
+   "arrival": [
+    4.303,
+    3.043,
+    -0.016,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    -2.397,
+    -3.112,
+    -0.002,
+    0.5007
+   ],
+   "extent": [
+    1.55,
+    0.62,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "rugs-1",
+   "position": [
+    0.209,
+    -1.215,
+    0.02,
+    0.7066
+   ],
+   "extent": [
+    0.42,
+    0.8,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.5,
+    -6.08,
+    0.0
+   ],
+   "hi": [
+    7.0,
+    6.08,
+    4.0
+   ],
+   "floor": 51.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

@@ -1,0 +1,127 @@
+{
+ "shell": "GableRow",
+ "title": "GableRow",
+ "outdoors": true,
+ "world": [
+  204840.7,
+  163545.9,
+  193.2
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the shops of the row",
+ "arrival": [
+  37.457,
+  -6.093,
+  -0.313,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Market",
+   "kind": "way in",
+   "position": [
+    38.444,
+    -6.254,
+    -0.313,
+    0.0
+   ],
+   "arrival": [
+    37.457,
+    -6.093,
+    -0.313,
+    0.0
+   ]
+  },
+  {
+   "slot": "Cistern",
+   "kind": "way in",
+   "position": [
+    17.757,
+    -8.151,
+    -0.36,
+    0.0
+   ],
+   "arrival": [
+    16.848,
+    -7.734,
+    -0.36,
+    0.0
+   ]
+  },
+  {
+   "slot": "SmithYard",
+   "kind": "way in",
+   "position": [
+    -12.378,
+    3.868,
+    -0.06,
+    0.0
+   ],
+   "arrival": [
+    -11.424,
+    3.57,
+    -0.06,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltCourt",
+   "kind": "way in",
+   "position": [
+    -3.134,
+    -1.662,
+    0.014,
+    0.0
+   ],
+   "arrival": [
+    -2.251,
+    -1.193,
+    0.014,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    -4.151,
+    4.875,
+    0.068,
+    2.8555
+   ],
+   "extent": [
+    1.55,
+    0.62,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -15.66,
+    -8.31,
+    0.0
+   ],
+   "hi": [
+    13.05,
+    7.37,
+    4.0
+   ],
+   "floor": 156.3,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

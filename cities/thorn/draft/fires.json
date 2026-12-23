@@ -2037,7 +2037,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "four lights already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-3a441643207ef1",
@@ -2049,8 +2050,7 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-d10c1370194e41",

@@ -1,0 +1,34 @@
+{
+ "room": "FortJetty",
+ "about": "the watch boat's line",
+ "table": "c0dc935bdfa1",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "Fort Thornmoth",
+   "why": "what they use through the day, kept by them",
+   "owner": "Fort Thornmoth",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    2.697,
+    0.632,
+    0.0,
+    5.969
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "narrow"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ def count(p, green=True):
     for k, m in p.pieces.items():
         if k not in use: continue
         q = m.merged(); lo, hi = m.bounds(); d = hi-lo; area = sum(np.linalg.norm(np.cross(v[0][:, 1]-v[0][:, 0], v[0][:, 2]-v[0][:, 0]), axis=1).sum()/2 for v in q.values())
-        kind = 'building' if k.startswith(('House_', 'Mark_')) else 'plant' if k.startswith(SMALL) else 'ground' if k.startswith(('Pave', 'Paddy', 'Claims', 'Toll', 'South')) else 'piece'
+        kind = 'building' if k.startswith(('House_', 'Mark_')) else 'plant' if k.startswith(SMALL) else 'goods' if k.startswith('Dress_') else 'ground' if k.startswith(('Pave', 'Paddy', 'Claims', 'Toll', 'South')) else 'piece'
         rows[k] = dict(kind=kind, triangles=m.count, shapes=len(q), size=[round(float(v), 1) for v in d], per_m2=round(m.count/max(area, .01), 1), collision=12*len(m.boxes)+sum(2*(len(h)-2) for h in m.hulls), used=use[k])
     cells = defaultdict(lambda: np.zeros(3, int)); o = anchor(); held = 0
     for r in p.refs:
@@ -27,7 +27,8 @@ def count(p, green=True):
     tot = sum(cells.get((best[0]+a, best[1]+b), np.zeros(3, int)) for a in range(-2, 3) for b in range(-2, 3)); return rows, dict(centre=best, triangles=int(tot[0]), draws=int(tot[1]), placed=int(tot[2]))
 
 
-LIMIT = dict(building=(15000, 40000, 9, 15), piece=(1500, 6000, 4, 8), plant=(1794, 4000, 2, 5), ground=(1500, 6000, 4, 8))
+LIMIT = dict(building=(15000, 40000, 9, 15), goods=(15000, 40000, 1, 2),          # a half cell's fixed goods in one model: some twenty sets of 100 to 1,200 triangles, held to a building's limit
+              piece=(1500, 6000, 4, 8), plant=(1794, 4000, 2, 5), ground=(1500, 6000, 4, 8))
 
 
 def table(p, out=None):
