@@ -8,6 +8,7 @@ from math import pi, hypot, cos, sin, ceil, atan2
 from pathlib import Path
 import numpy as np
 from shapely import box, Polygon, Point, LineString, constrained_delaunay_triangles, unary_union
+from shapely.ops import linemerge
 from shapely.geometry.polygon import orient
 HERE = Path(__file__).resolve().parent
 for p in ('kits/core', 'kits/arnesian'):
@@ -566,7 +567,7 @@ def drying_line(m, o, A, L, skins):
     for p, q in zip(P, P[1:]):
         K.pole(m, p, q, .015, 3, 'rope', rgb=(1, 1, 1))
         if m.r.random() < .85:
-            hide(m, (p + q) / 2 + Z * .02, A[:, 0], A[:, 1], min(.8, L / 4), m.r.uniform(1.0, 1.4), skins)
+            hide(m, (p + q) / 2 + Z * .02, (q - p) / np.linalg.norm(q - p), A[:, 1], min(.8, L / 4), m.r.uniform(1.0, 1.4), skins)
 
 
 def on_roof(city, m, name, r, R, v):
@@ -769,6 +770,31 @@ def streets(city):
         for p in getattr(g, 'geoms', [g]):
             borders(city, m, p.bounds, q[4], bed=True)
             city.reserve.append(dict(kind='planting', pos=[*p.centroid.coords[0], q[4]], bounds=[round(v, 2) for v in p.bounds], area=round(p.area, 1)))
+    seams(city)
+
+
+def seams(city):
+    """Where one paving meets another a row of long dressed stones lies between, as a mason would finish it."""
+    if city.lod:
+        return
+    flat = [(n, box(*T.m2(q)), q[4]) for n in T.FLATS for q in T.FLATS[n]]
+    pairs = [(a, p, z, q) for i, (a, p, z) in enumerate(flat) for b, q, y in flat[i + 1:] if a != b and abs(z - y) < .02]
+    for k, v in T.BUILD.items():
+        for s in 'SENW':
+            if v['sides'][s]['k'] in OPEN:
+                E = edge(T.m2(v['rect']), s); side = LineString([E.at(.5)[:2], E.at(E.len - .5)[:2]]).buffer(.02, cap_style='flat')
+                pairs += [(a, p, z, side) for a, p, z in flat if abs(z - v['floor']) < .02]
+    for a, p, z, q in pairs:
+        l = p.boundary.intersection(q if q.area < 1 else q.boundary)
+        if l.geom_type != 'LineString':
+            l = linemerge(l) if l.geom_type == 'MultiLineString' else l
+            l = max((g for g in getattr(l, 'geoms', [l]) if g.geom_type == 'LineString'), key=lambda g: g.length, default=None)
+        if l is None or l.length < .9:
+            continue
+        m = city.mesh['Street_' + a]; u, w = np.array(l.coords[0]), np.array(l.coords[-1]); d = (w - u) / l.length; n = max(1, round(l.length / 1.25))
+        for i in range(n):
+            c = u + d * l.length * (i + .5) / n
+            m.block('trim', np.array((*c, z - .06)), np.array(((d[0], -d[1], 0), (d[1], d[0], 0), (0, 0, 1.))), (l.length / n - .02, m.r.uniform(.36, .42), .06 + m.r.uniform(.012, .022)), STONE2, .012, .008, 'd', rgb=np.full(3, m.r.uniform(.82, 1.02)))
 
 
 # -- the pyramid ---------------------------------------------------------------------------------------------------
@@ -779,8 +805,8 @@ def xanmeer(city):
     """Three great tiers, two flights that splay like open arms either side of a painted portal, an open temple."""
     m = city.new('Xanmeer')
     yc, x0 = T.PYR['y'], T.PYR['x0']
-    tiers = [((x0, yc - 9 * U, -11.2 * U, yc + 9 * U), S, S + 16 * RISE), ((x0 + 1.1 * U, yc - 7.7 * U, -13.4 * U, yc + 7.7 * U), S + 16 * RISE, S + 32 * RISE),
-             ((x0 + 2.2 * U, yc - 6.4 * U, -29.1, yc + 6.4 * U), S + 32 * RISE, SUMMIT)]
+    tiers = [((x0, yc - 9 * U, -11.2 * U, yc + 9 * U), S, S + 16 * RISE), ((x0 + 1.1 * U, yc - 7.7 * U, -13.75 * U, yc + 7.7 * U), S + 16 * RISE, S + 32 * RISE),
+             ((x0 + 2.2 * U, yc - 6.4 * U, -29.4, yc + 6.4 * U), S + 32 * RISE, SUMMIT)]
     n, go, w = 48, .29, 2.5 * U
     run = n * go
     th = np.radians(17)
@@ -870,7 +896,7 @@ def xanmeer(city):
     m.block('trim', c, axes(0), (1.7, 1.7, .34), CAP, .05, .02, 'd')
     m.block('trim', c + Z * .34, axes(0), (1.3, 1.3, .62), STONE2, .06, .03, 'd')
     for f in range(4):
-        K.sign_quad(m, 14, c + Z * .37, axes(f * pi / 2), .60, .58, y=-.655)
+        K.sign_quad(m, 14, c + Z * .37, axes(f * pi / 2), .60, .58, y=-.70)
     m.hit(c + Z * .48, (1.6, 1.6, .96))
     for x, y in ((-3.6, -5.6), (3.6, 5.6), (3.6, -5.6), (-3.6, 5.6)):
         city.lamps.append(dict(building='Xanmeer', pos=[c[0] + x, c[1] + y, SUMMIT + 2.4], kind='brazier'))
@@ -1082,7 +1108,7 @@ def quay(city):
             K.cheek(m, (X + n * .3, y), (X, y), T.Q - n * RISE, T.Q, .5, .2, posts=(False, False), down=2.4)
     # mooring posts: three trunks bound as one, rope turned about the head, a log fender along the wall between them
     g = Lite()
-    posts = (-17.6, -13.6, -7.75, -3.45, 1.0, 5.55, 9.8)
+    posts = (-17.6, -13.95, -7.3, -3.45, .45, 6.15, 9.8)
     for y in posts:
         H = T.Q + 1.05 + m.r.uniform(-.1, .1)
         for i, (dx, dy, dz, r) in enumerate(((.30, .0, 0, .25), (.62, .20, -.30, .19), (.62, -.20, -.18, .18))[:1 if city.lod else 3]):
@@ -1397,6 +1423,7 @@ def links(city):
 
 
 import ts_street     # noqa: E402  it builds with the helpers above
+import ts_rocks
 
 
 def city(lod=0):
@@ -1420,6 +1447,7 @@ def city(lod=0):
         if l['kind'] == 'lantern':
             K.lantern(c.mesh['Street_Fixed' if l['building'] == 'stall' else l['building']], l['pos'], axes(l['yaw']), l.get('wall'), l.get('hang', .32))
     K.door_leaf(c.new('Leaf'))
+    c.rocks = ts_rocks.place(_o, ROADS, land, T.QUAY_EDGE)
     return c
 
 

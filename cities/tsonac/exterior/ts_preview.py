@@ -1,8 +1,9 @@
-"""Stand-ins for what the game supplies: the Hist, jungle, rocks, water, land. Never exported."""
+"""Stand-ins for what the game supplies: the Hist, jungle, water, land. Never exported."""
 from math import pi, cos, sin, hypot
 import numpy as np
 from shapely import Point
 from lean import Mesh, axes, Z
+import ts_rocks as R
 
 
 def limb(m, pts, radii, sides=7, mat='bark'):
@@ -99,24 +100,6 @@ def fern(m, base, r, seed, red=False):
             m.poly('blade', Q, uv, n * .7 + Z * .4, c)
 
 
-def rock(m, c, r, seed):
-    g = np.random.default_rng(seed)
-    n, k = 18, 11
-    ph = g.uniform(0, 6, (5, 3)); fr = g.uniform(1.2, 4.2, (5, 3))
-    P = np.zeros((k + 1, n + 1, 3))
-    for i in range(k + 1):
-        for j in range(n + 1):
-            t, a = pi * i / k, 2 * pi * (j % n) / n
-            d = np.array((sin(t) * cos(a), sin(t) * sin(a), cos(t)))
-            f = 1 + sum(.16 / (q + 1) ** .5 * abs(np.sin(fr[q] @ d + ph[q].sum())) * (1 if q % 2 else -1) for q in range(5))
-            P[i, j] = np.array(c) + d * (1, .85, .72) * r * f
-    N = P - np.array(c); N = N / np.linalg.norm(N, axis=-1, keepdims=True)
-    for i in range(k):
-        for j in range(n):
-            q = [(i + 1, j), (i + 1, j + 1), (i, j + 1), (i, j)]
-            m.poly('rock', [P[v] for v in q], [(0, 0)] * 4, [N[v] for v in q], (.75, .85, .6) if N[i, j][2] > .55 else (1, 1, 1))
-
-
 def leaf_maps(out):
     """Cut-outs for the stand-in jungle."""
     from PIL import Image, ImageDraw
@@ -152,6 +135,8 @@ def scene(city, land):
     m.add(h, (0, 0, S + 1.45), .6, (1.28, 1.28, 1.35))
     # a few jungle trees, used many times
     kinds = []
+    stood = [(p[0], p[1], R.shapes()[k].reach * s) for k, p, _, s in city.rocks]
+    clear = lambda x, y, d: all(hypot(x - u, y - v) > r + d for u, v, r in stood)
     for i in range(6):
         t = Mesh('t%d' % i)
         tree(t, (0, 0, 0), 16 + i, 6.2 + .5 * i, i + 3, 46)
@@ -171,7 +156,7 @@ def scene(city, land):
         if d < 5 or any(hypot(x - t[0], y - t[1]) < 5.6 for t in taken):
             continue
         z = land(x, y) if r < 150 else float(natural(np.array([max(-154, min(153, x))]), np.array([max(-154, min(153, y))]))[0]) + max(0, r - 150) * .22 * (x < 60)
-        if z < .5 or any(rd.distance(q) < 5 for rd in ROADS):
+        if z < .5 or any(rd.distance(q) < 5 for rd in ROADS) or not clear(x, y, .3):
             continue
         taken.append((x, y))
         s = g.uniform(.75, 1.25) if d > 10 else g.uniform(.5, .8)
@@ -187,12 +172,9 @@ def scene(city, land):
         if CITY.distance(Point(x, y)) < 5 or any(rd.distance(Point(x, y)) < 3.4 for rd in ROADS):
             continue
         z = land(x, y) if r < 109 else float(natural(np.array([max(-154, min(153, x))]), np.array([max(-154, min(153, y))]))[0]) + max(0, r - 150) * .22 * (x < 60)
-        if z > .3:
+        if z > .3 and clear(x, y, .9):
             where.append((7 + i % 2, x, y, z, g.uniform(0, 6.28), g.uniform(.7, 1.9) * (1 + r / 220), 1))
     rocks = Mesh('rocks')
-    boulders = []
-    for i in range(5):
-        t = Mesh('b'); rock(t, (0, 0, 0), 1., i + 50); boulders.append(t)
     plants = []
     for i in range(8):
         t = Mesh('p'); fern(t, (0, 0, 0), 1., i, i % 4 == 0); plants.append(t)
@@ -207,10 +189,9 @@ def scene(city, land):
         z = land(x, y)
         if z < -.6 or (x > T.QUAY_EDGE and -20 < y < 12):
             continue
-        slope = max(abs(land(x + 1, y) - z), abs(land(x, y + 1) - z))
-        if (slope > .55 or z < .4) and g.random() < .42:
-            rocks.add(boulders[i % 5], (x, y, z - .2), g.uniform(0, 6), g.uniform(.6, 2.3))
-        elif z > .2:
+        if not clear(x, y, -.25):
+            continue
+        if z > .2:
             rocks.add(plants[i % 8], (x, y, z), g.uniform(0, 6), g.uniform(.7, 1.9))
         n += 1
         if n > 3400:

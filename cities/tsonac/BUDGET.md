@@ -6,14 +6,14 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 325,763 | 700,000 | 1,000,000 |
-| Draws | 598 | 2,000 | 2,800 |
-| Placed things | 127 | | |
-| Models | 98 | | |
-| Texture files | 29, 62.0 MB | 90, 340 MB | |
+| Triangles | 419,280 | 700,000 | 1,000,000 |
+| Draws | 755 | 2,000 | 2,800 |
+| Placed things | 285 | | |
+| Models | 108 | | |
+| Texture files | 31, 70.0 MB | 90, 340 MB | |
 | Lights that cast | 28 of 129 fittings, none with shadow | 24 to 29 | |
 | Lights reaching one lamp | 1 | 6 | 6 |
-| Far cuts | 88 models, 43,843 triangles (0.13 of full) | 0.14 | |
+| Far cuts | 90 models, 45,491 triangles (0.11 of full) | 0.14 | |
 
 The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figure for the heaviest square is therefore the whole city.
 
@@ -21,122 +21,137 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,645 / 8,818 / 10,366 | 5,000 to 15,000 a building | 40,000 |
+| Triangles a model: middle / nine in ten under / most | 1,367 / 8,805 / 10,530 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 5 / 10 | 9 a building | 15 |
-| Texture pixels a metre: one in ten under / middle / nine in ten | 413 / 459 / 508 | 450 to 650 | 950 |
-| Collision triangles a model: middle / most | 180 / 712 | 400 | 1,500 |
+| Texture pixels a metre: one in ten under / middle / nine in ten | 423 / 465 / 506 | 450 to 650 | 950 |
+| Collision triangles a model: middle / most | 164 / 712 | 400 | 1,500 |
 
 ## Each cell
 
 | Cell | Triangles | Draws | Placed | Collision solids |
 |---|---|---|---|---|
-| 30,34 | 29,834 | 44 | 11 | 113 |
-| 30,35 | 79,679 | 147 | 32 | 311 |
-| 30,36 | 31,695 | 57 | 12 | 156 |
-| 31,34 | 29,039 | 62 | 16 | 144 |
-| 31,35 | 104,852 | 198 | 39 | 636 |
-| 31,36 | 50,664 | 90 | 17 | 215 |
+| 29,34 | 1,558 | 2 | 2 | 6 |
+| 29,35 | 7,960 | 14 | 14 | 29 |
+| 30,34 | 37,319 | 57 | 24 | 146 |
+| 30,35 | 83,655 | 152 | 38 | 322 |
+| 30,36 | 49,647 | 84 | 40 | 223 |
+| 31,34 | 43,109 | 88 | 42 | 200 |
+| 31,35 | 114,335 | 212 | 52 | 653 |
+| 31,36 | 68,502 | 122 | 49 | 290 |
+| 32,34 | 3,224 | 8 | 8 | 18 |
+| 32,35 | 8,671 | 15 | 15 | 34 |
+| 32,36 | 1,300 | 1 | 1 | 3 |
 
 ## Each building and landmark
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoMarketHomes | 10,366 | 6.6 | 10 | 336 | 1242 | 1 |
-| ARGTsoTreeMindersHall | 10,220 | 6.4 | 10 | 420 | 1246 | 1 |
-| ARGTsoFruitReturn | 10,198 | 7.5 | 10 | 420 | 1176 | 1 |
-| ARGTsoQuayHouse | 10,114 | 6.4 | 9 | 384 | 1224 | 1 |
-| ARGTsoLowerMarket | 9,950 | 5.6 | 10 | 492 | 1043 | 1 |
-| ARGTsoQuarryBunks | 9,792 | 5.9 | 9 | 384 | 1396 | 1 |
-| ARGTsoCarversHomes | 9,322 | 6.2 | 8 | 324 | 1134 | 1 |
-| ARGTsoXanmeerNW | 9,246 | 4.4 | 10 | 228 | 1160 | 1 |
-| ARGTsoXanmeerSW | 9,166 | 4.3 | 10 | 384 | 1097 | 1 |
-| ARGTsoMasonWest | 8,867 | 6.4 | 9 | 360 | 1201 | 1 |
-| ARGTsoForge | 8,798 | 6.0 | 9 | 444 | 1031 | 1 |
-| ARGTsoHuntersHouse | 8,419 | 6.3 | 10 | 348 | 1107 | 1 |
-| ARGTsoDreamLodgings | 8,192 | 7.0 | 10 | 324 | 1016 | 1 |
-| ARGTsoQuarryHouse | 8,173 | 6.9 | 10 | 360 | 893 | 1 |
-| ARGTsoHighWatch | 7,782 | 5.6 | 9 | 288 | 1112 | 1 |
-| ARGTsoElderEast | 7,666 | 6.6 | 10 | 360 | 1002 | 1 |
-| ARGTsoCookRow | 7,549 | 6.6 | 9 | 288 | 949 | 1 |
-| ARGTsoSapSeller | 7,546 | 6.7 | 10 | 324 | 914 | 1 |
-| ARGTsoCaravanHouse | 7,337 | 6.4 | 9 | 288 | 845 | 1 |
-| ARGTsoApothecaryStores | 7,290 | 7.5 | 10 | 336 | 838 | 1 |
-| ARGTsoGamMeeshHouse | 7,152 | 6.9 | 9 | 360 | 826 | 1 |
-| ARGTsoElderWest | 7,124 | 6.9 | 9 | 264 | 898 | 1 |
-| ARGTsoXanmeerSE | 6,797 | 3.1 | 10 | 276 | 1011 | 1 |
-| ARGTsoCarversYard | 6,761 | 6.0 | 9 | 336 | 825 | 1 |
-| ARGTsoXanmeerNE | 6,721 | 3.2 | 10 | 156 | 997 | 1 |
-| ARGTsoRaftStore | 6,692 | 6.5 | 9 | 324 | 944 | 1 |
-| ARGTsoWheelwright | 6,552 | 7.0 | 10 | 312 | 660 | 1 |
-| ARGTsoListeningRoom | 5,964 | 7.1 | 10 | 228 | 767 | 1 |
-| ARGTsoCartStore | 5,626 | 7.1 | 10 | 264 | 602 | 1 |
+| ARGTsoMarketHomes | 10,530 | 6.7 | 10 | 360 | 1242 | 1 |
+| ARGTsoFruitReturn | 10,396 | 7.7 | 10 | 420 | 1176 | 1 |
+| ARGTsoTreeMindersHall | 10,224 | 6.5 | 10 | 420 | 1246 | 1 |
+| ARGTsoQuayHouse | 10,160 | 6.4 | 9 | 384 | 1224 | 1 |
+| ARGTsoLowerMarket | 9,768 | 5.7 | 10 | 492 | 1043 | 1 |
+| ARGTsoQuarryBunks | 9,466 | 5.8 | 9 | 384 | 1396 | 1 |
+| ARGTsoXanmeerNW | 9,185 | 4.4 | 10 | 240 | 1171 | 1 |
+| ARGTsoCarversHomes | 9,134 | 6.2 | 8 | 324 | 1134 | 1 |
+| ARGTsoForge | 8,998 | 6.1 | 9 | 432 | 1031 | 1 |
+| ARGTsoXanmeerSW | 8,858 | 4.2 | 10 | 384 | 1101 | 1 |
+| ARGTsoMasonWest | 8,847 | 6.3 | 9 | 348 | 1201 | 1 |
+| ARGTsoHuntersHouse | 8,787 | 6.4 | 10 | 336 | 1107 | 1 |
+| ARGTsoDreamLodgings | 8,778 | 7.1 | 10 | 324 | 1016 | 1 |
+| ARGTsoQuarryHouse | 8,265 | 6.9 | 10 | 360 | 893 | 1 |
+| ARGTsoHighWatch | 8,104 | 5.7 | 9 | 300 | 1112 | 1 |
+| ARGTsoElderEast | 7,856 | 6.7 | 10 | 360 | 1002 | 1 |
+| ARGTsoApothecaryStores | 7,780 | 7.6 | 10 | 336 | 838 | 1 |
+| ARGTsoGamMeeshHouse | 7,684 | 7.0 | 9 | 360 | 826 | 1 |
+| ARGTsoSapSeller | 7,674 | 6.7 | 10 | 324 | 914 | 1 |
+| ARGTsoCookRow | 7,639 | 6.7 | 9 | 288 | 949 | 1 |
+| ARGTsoCaravanHouse | 7,193 | 6.3 | 9 | 288 | 845 | 1 |
+| ARGTsoCarversYard | 6,873 | 6.2 | 9 | 336 | 825 | 1 |
+| ARGTsoXanmeerSE | 6,811 | 3.1 | 10 | 276 | 1007 | 1 |
+| ARGTsoRaftStore | 6,786 | 6.5 | 9 | 324 | 944 | 1 |
+| ARGTsoElderWest | 6,780 | 6.8 | 9 | 264 | 898 | 1 |
+| ARGTsoWheelwright | 6,600 | 7.0 | 10 | 312 | 660 | 1 |
+| ARGTsoXanmeerNE | 6,552 | 3.1 | 10 | 144 | 986 | 1 |
+| ARGTsoListeningRoom | 6,184 | 7.2 | 10 | 228 | 767 | 1 |
+| ARGTsoCartStore | 5,790 | 7.2 | 10 | 264 | 602 | 1 |
 | ARGTsoCrane | 5,612 | 44.9 | 3 | 12 | 104 | 1 |
-| ARGTsoSmokeHouse | 5,558 | 6.6 | 9 | 228 | 704 | 1 |
-| ARGTsoMasonEast | 5,441 | 6.4 | 7 | 240 | 709 | 1 |
-| ARGTsoLowWatch | 4,371 | 5.6 | 6 | 180 | 539 | 1 |
+| ARGTsoSmokeHouse | 5,534 | 6.5 | 9 | 228 | 704 | 1 |
+| ARGTsoMasonEast | 5,339 | 6.3 | 7 | 228 | 709 | 1 |
+| ARGTsoLowWatch | 4,289 | 5.7 | 6 | 180 | 539 | 1 |
 | ARGTsoRaft | 2,202 | 15.2 | 1 | 12 | 88 | 1 |
+| ARGTsoRockFaceA | 1,700 | 11.0 | 1 | 216 | 272 | 1 |
 | ARGTsoMudRing | 1,412 | 7.9 | 2 | 356 | 262 | 1 |
+| ARGTsoRockQuarryA | 1,400 | 15.1 | 1 | 106 |  | 1 |
 | ARGTsoHistRing | 1,334 | 3.9 | 3 | 348 | 336 | 1 |
-| ARGTsoGateThorn | 1,110 | 4.9 | 3 | 36 | 40 | 1 |
-| ARGTsoGateTselan | 1,108 | 5.1 | 3 | 36 | 40 | 1 |
+| ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 8 |
+| ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 6 |
+| ARGTsoGateThorn | 1,108 | 4.9 | 3 | 36 | 40 | 1 |
 | ARGTsoLinkWaterStair | 1,094 | 4.9 | 5 | 72 |  | 1 |
+| ARGTsoGateTselan | 1,080 | 5.0 | 3 | 36 | 40 | 1 |
 | ARGTsoCarversStone | 1,026 | 9.0 | 2 | 96 | 346 | 1 |
+| ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 10 |
 | ARGTsoLinkMasonsLane | 850 | 5.6 | 5 | 72 |  | 1 |
+| ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 25 |
+| ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 23 |
+| ARGTsoRockBoulderC | 479 | 19.9 | 1 | 106 |  | 18 |
 | ARGTsoSisterRing | 434 | 6.1 | 2 | 168 |  | 1 |
+| ARGTsoRockBoulderA | 380 | 21.1 | 1 | 56 |  | 24 |
+| ARGTsoRockCobbleA | 258 | 43.0 | 1 | 166 |  | 42 |
 
 ## Streets, by quarter cell
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoGround84 | 3,540 | 9.0 | 9 | 204 | 479 | 1 |
-| ARGTsoGround47 | 3,006 | 5.5 | 7 | 276 | 740 | 1 |
-| ARGTsoGround95 | 2,587 | 6.5 | 6 | 180 | 217 | 1 |
-| ARGTsoGround96 | 2,587 | 6.8 | 6 | 228 | 203 | 1 |
-| ARGTsoGround94 | 2,520 | 6.3 | 7 | 300 | 599 | 1 |
-| ARGTsoGround78 | 2,412 | 7.2 | 8 | 216 | 460 | 1 |
-| ARGTsoGround86 | 2,385 | 5.4 | 6 | 712 | 904 | 1 |
-| ARGTsoGround57 | 2,375 | 11.9 | 6 | 156 | 237 | 1 |
-| ARGTsoGround37 | 2,269 | 5.3 | 6 | 204 | 671 | 1 |
-| ARGTsoGround73 | 2,219 | 7.8 | 7 | 204 | 391 | 1 |
-| ARGTsoGround75 | 2,198 | 7.8 | 7 | 228 | 271 | 1 |
-| ARGTsoGround87 | 2,101 | 5.7 | 6 | 504 | 658 | 1 |
-| ARGTsoGround85 | 2,003 | 4.5 | 7 | 368 | 603 | 1 |
-| ARGTsoGround48 | 1,844 | 5.0 | 6 | 280 | 619 | 1 |
-| ARGTsoGround97 | 1,844 | 4.9 | 9 | 240 | 447 | 1 |
-| ARGTsoGround77 | 1,447 | 4.4 | 5 | 216 | 484 | 1 |
-| ARGTsoGround24 | 1,306 | 3.8 | 5 | 48 | 362 | 1 |
-| ARGTsoGround49 | 1,193 | 7.4 | 5 | 188 | 162 | 1 |
-| ARGTsoGround25 | 1,167 | 3.3 | 4 | 36 | 244 | 1 |
-| ARGTsoGround63 | 1,153 | 5.6 | 7 | 144 | 277 | 1 |
-| ARGTsoGround67 | 1,105 | 7.2 | 7 | 108 | 148 | 1 |
-| ARGTsoGround74 | 795 | 9.5 | 3 | 60 | 3 | 1 |
-| ARGTsoGround72 | 750 | 8.8 | 2 | 104 | 6 | 1 |
-| ARGTsoGround39 | 697 | 9.2 | 2 | 96 | 4 | 1 |
-| ARGTsoGround68 | 666 | 4.1 | 4 | 156 | 287 | 1 |
-| ARGTsoGround64 | 647 | 6.6 | 5 | 216 | 278 | 1 |
-| ARGTsoGround58 | 630 | 3.6 | 5 | 84 | 218 | 1 |
-| ARGTsoGround46 | 497 | 2.8 | 5 | 84 | 188 | 1 |
-| ARGTsoGround76 | 445 | 4.2 | 5 | 156 | 158 | 1 |
-| ARGTsoGround26 | 425 | 2.1 | 5 | 36 | 60 | 1 |
-| ARGTsoGround81 | 421 | 7.4 | 2 | 80 | 2 | 1 |
-| ARGTsoGround53 | 276 | 2.8 | 4 | 64 | 101 | 1 |
-| ARGTsoGround43 | 269 | 2.8 | 3 | 60 | 109 | 1 |
-| ARGTsoGround93 | 266 | 1.4 | 3 | 36 | 86 | 1 |
-| ARGTsoGround83 | 220 | 3.9 | 4 | 36 | 80 | 1 |
-| ARGTsoGround54 | 218 | 3.6 | 3 | 84 | 80 | 1 |
-| ARGTsoGround56 | 184 | 0.9 | 3 | 48 | 63 | 1 |
-| ARGTsoGround45 | 178 | 2.4 | 3 | 36 | 76 | 1 |
-| ARGTsoGround66 | 170 | 0.9 | 3 | 48 | 57 | 1 |
-| ARGTsoGround36 | 164 | 1.8 | 2 | 48 | 58 | 1 |
-| ARGTsoGround33 | 159 | 6.9 | 3 | 36 | 87 | 1 |
+| ARGTsoGround84 | 3,730 | 9.3 | 9 | 204 | 479 | 1 |
+| ARGTsoGround47 | 3,116 | 5.9 | 7 | 276 | 740 | 1 |
+| ARGTsoGround86 | 2,849 | 6.2 | 6 | 712 | 904 | 1 |
+| ARGTsoGround96 | 2,797 | 7.3 | 6 | 228 | 203 | 1 |
+| ARGTsoGround75 | 2,778 | 9.4 | 7 | 228 | 271 | 1 |
+| ARGTsoGround94 | 2,777 | 6.9 | 7 | 300 | 599 | 1 |
+| ARGTsoGround57 | 2,745 | 13.2 | 6 | 156 | 237 | 1 |
+| ARGTsoGround73 | 2,591 | 8.7 | 7 | 204 | 423 | 1 |
+| ARGTsoGround95 | 2,587 | 6.6 | 6 | 180 | 249 | 1 |
+| ARGTsoGround78 | 2,330 | 7.1 | 8 | 216 | 460 | 1 |
+| ARGTsoGround37 | 2,329 | 5.4 | 6 | 204 | 671 | 1 |
+| ARGTsoGround87 | 2,193 | 5.9 | 6 | 504 | 658 | 1 |
+| ARGTsoGround85 | 2,072 | 4.8 | 7 | 368 | 603 | 1 |
+| ARGTsoGround48 | 1,950 | 5.4 | 5 | 280 | 619 | 1 |
+| ARGTsoGround97 | 1,888 | 5.0 | 9 | 240 | 447 | 1 |
+| ARGTsoGround77 | 1,611 | 4.9 | 5 | 216 | 484 | 1 |
+| ARGTsoGround24 | 1,400 | 3.9 | 5 | 48 | 362 | 1 |
+| ARGTsoGround63 | 1,333 | 6.3 | 7 | 144 | 277 | 1 |
+| ARGTsoGround74 | 1,310 | 13.7 | 4 | 60 | 3 | 1 |
+| ARGTsoGround49 | 1,280 | 7.0 | 5 | 188 | 194 | 1 |
+| ARGTsoGround67 | 1,225 | 7.9 | 7 | 108 | 148 | 1 |
+| ARGTsoGround25 | 1,002 | 3.0 | 4 | 36 | 244 | 1 |
+| ARGTsoGround64 | 942 | 9.0 | 5 | 216 | 278 | 1 |
+| ARGTsoGround58 | 925 | 5.1 | 5 | 84 | 218 | 1 |
+| ARGTsoGround68 | 831 | 5.0 | 4 | 156 | 287 | 1 |
+| ARGTsoGround72 | 748 | 7.2 | 2 | 104 | 6 | 1 |
+| ARGTsoGround39 | 732 | 7.7 | 2 | 96 | 4 | 1 |
+| ARGTsoGround46 | 717 | 4.0 | 5 | 84 | 188 | 1 |
+| ARGTsoGround26 | 683 | 3.4 | 4 | 36 | 60 | 1 |
+| ARGTsoGround54 | 598 | 8.6 | 3 | 84 | 80 | 1 |
+| ARGTsoGround53 | 581 | 5.4 | 4 | 64 | 101 | 1 |
+| ARGTsoGround76 | 580 | 5.3 | 5 | 156 | 158 | 1 |
+| ARGTsoGround81 | 542 | 7.3 | 2 | 80 | 2 | 1 |
+| ARGTsoGround36 | 469 | 4.6 | 2 | 48 | 58 | 1 |
+| ARGTsoGround66 | 455 | 2.3 | 3 | 48 | 57 | 1 |
+| ARGTsoGround56 | 454 | 2.1 | 3 | 48 | 63 | 1 |
+| ARGTsoGround43 | 429 | 4.3 | 3 | 60 | 109 | 1 |
+| ARGTsoGround83 | 320 | 5.5 | 4 | 36 | 80 | 1 |
+| ARGTsoGround33 | 299 | 11.2 | 3 | 36 | 87 | 1 |
+| ARGTsoGround93 | 271 | 1.4 | 3 | 36 | 86 | 1 |
+| ARGTsoGround44 | 236 | 1.7 | 3 | 48 | 39 | 1 |
+| ARGTsoGround45 | 210 | 2.8 | 3 | 36 | 108 | 1 |
+| ARGTsoGround88 | 204 | 8.9 | 3 | 48 | 76 | 1 |
+| ARGTsoGround82 | 187 | 12.6 | 2 | 8 |  | 1 |
 | ARGTsoGround65 | 154 | 0.6 | 3 | 36 | 51 | 1 |
 | ARGTsoGround27 | 149 | 2.1 | 3 | 36 | 65 | 1 |
-| ARGTsoGround44 | 131 | 1.0 | 3 | 48 | 39 | 1 |
-| ARGTsoGround82 | 126 | 15.9 | 2 | 8 |  | 1 |
-| ARGTsoGround88 | 116 | 5.4 | 3 | 48 | 76 | 1 |
-| ARGTsoGround71 | 99 | 12.2 | 2 | 8 |  | 1 |
-| ARGTsoGround98 | 90 | 4.7 | 3 | 24 | 60 | 1 |
-| ARGTsoGround23 | 78 | 8.7 | 2 | 12 |  | 1 |
+| ARGTsoGround98 | 135 | 6.8 | 3 | 24 | 60 | 1 |
+| ARGTsoGround71 | 99 | 9.9 | 2 | 8 |  | 1 |
+| ARGTsoGround23 | 78 | 8.6 | 2 | 12 |  | 1 |
 | ARGTsoGround34 | 75 | 1.1 | 3 | 24 | 26 | 1 |
 | ARGTsoGround69 | 63 | 4.0 | 3 | 36 |  | 1 |
 | ARGTsoGround38 | 35 | 3.2 | 3 | 24 | 24 | 1 |

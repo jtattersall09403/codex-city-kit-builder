@@ -14,7 +14,7 @@ Python 3.12 with numpy, scipy, shapely, embreex, mapbox-earcut and Pillow. A C++
 
 ## Expect
 
-`counts.json` holds every count. In short: 98 models, 29 texture files, 127 placements, 30 door slots with 31 leaves, and one ground patch.
+`counts.json` holds every count. In short: 108 models, 31 texture files, 285 placements, 30 door slots with 31 leaves, and one ground patch.
 
 ## Take it in
 
@@ -25,7 +25,9 @@ python -m tools.places.kit_intake statics work/Tsonac/ProjectDraft --namespace t
 python -m tools.places.kit_intake place work/Tsonac/ProjectDraft tsonac --sections Tsonac/ --namespace tsonac
 ~~~
 
-Both steps were tried by calling the same functions. They gave 99 bases and 128 rows. One of each is the Hist's stand-in `ARGTsoHist`, which has a spot and a height but no model. The intake puts the held Hist there.
+Both steps were tried by calling the same functions. They gave 99 bases and 128 rows, before the rock was added (ten bases, 158 rows).
+
+**Rock.** The city brings its own: `ARGTsoRock*`, statics placed with a size (`scale`, 0.6 to 1.35) as well as a turn. No held rock is needed within 30 m of the walls. Each model is open underneath, and every one is set so the ground covers the opening; if the ground there is changed, run `ts_check.py`, whose `rocks` line lists any that show it. One of each is the Hist's stand-in `ARGTsoHist`, which has a spot and a height but no model. The intake puts the held Hist there.
 
 ## What each file is
 

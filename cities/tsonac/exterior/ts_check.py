@@ -8,7 +8,7 @@ import ts_plan as T
 def winding(c):
     """Every triangle must face the way its normals say."""
     bad = {}
-    for k, m in c.mesh.items():
+    for k, m in (*c.mesh.items(), *B.ts_rocks.shapes().items()):
         for mat, a in m.arrays().items():
             n = np.cross(a[:, 1, :3] - a[:, 0, :3], a[:, 2, :3] - a[:, 0, :3])
             wrong = (n * a[..., 3:6].mean(1)).sum(1) < -1e-7
@@ -30,6 +30,19 @@ def smeared(c):
                 bad = a[(a > .02) & (abs(d[:, 0] * e[:, 1] - d[:, 1] * e[:, 0]) / 2 < .08 * a)].sum()
                 if bad > 2:
                     out[k, mat] = round(float(bad), 1)
+    return out
+
+
+def rocks(c):
+    """Rock on a street or in a wall, or with its open underside showing."""
+    from shapely import MultiPoint
+    out = []
+    for k, p, yaw, s in c.rocks:
+        m = B.ts_rocks.shapes()[k]; one = B.ts_rocks.laid([(k, p, yaw, s)]).arrays()['rock'][..., :3].reshape(-1, 3)
+        foot = MultiPoint(one[:, :2]).convex_hull; into = foot.intersection(B._o).area
+        low = one[one[:, 2] < one[:, 2].min() + .1 * s]; bare = max(float(z - B.land(x, y)) for x, y, z in low[::3])
+        if into > .4 or bare > .1:
+            out.append((k, p, round(into, 2), round(bare, 2)))
     return out
 
 
@@ -58,5 +71,6 @@ if __name__ == '__main__':
     print('triangles', sum(m.count() for m in c.mesh.values()))
     print('winding', winding(c))
     print('smeared', smeared(c))
+    print('rocks', len(c.rocks), rocks(c))
     print('doors', len(c.doors), doors(c))
     print('materials over 10', {k: len(m.arrays()) for k, m in c.mesh.items() if len(m.arrays()) > 10})

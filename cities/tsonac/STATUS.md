@@ -3,6 +3,7 @@
 ## Built
 
 - The whole city on its ground: 29 buildings, the Xanmeer with its two flights and summit shrine, 21 streets and courts, 18 stairs, two gates, two bridging rooms, the raft quay and the carvers' yard.
+- The rock round it: ten sculpted shapes on one sheet, stood 158 times along both river banks, round the hill gate and under the hill houses, each with collision; the big ones have far cuts.
 - Fixed things in the streets: 8 stall frames, 8 fire bowls, 2 drinking basins, 10 benches, 5 carved stones, stone planters, 4 hide frames, 7 sign brackets, the crane, roped mooring posts, the mooring raft, and an awning with a breaking stone where a debt is worked off.
 - The summit calendar: twelve carved months of the Argonian year about the oath stone.
 - All stone, timber, rope and iron painted with the shared recipes in Tsonac's own colours and working.
@@ -22,7 +23,7 @@ Nothing has been loaded in the game.
 ## Remains
 
 - Pictures are still compared with the studies view by view. Faults seen are written under each picture in `progress/gallery/captions.jsonl`.
-- Stand-ins in the pictures, for the intake to place: the Hist, the trees, planting, rocks and water.
+- Stand-ins in the pictures, for the intake to place: the Hist, the trees, planting and water.
 
 ## Not possible here, without the game's files
 

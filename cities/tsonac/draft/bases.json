@@ -4,11 +4,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoTreeMindersHall.nif",
 "obnd": [
--505,
+-507,
 -482,
 -35,
-508,
-411,
+473,
+412,
 616
 ]
 },
@@ -17,11 +17,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoListeningRoom.nif",
 "obnd": [
--379,
--345,
+-380,
+-346,
 -163,
-379,
-345,
+381,
+348,
 470
 ]
 },
@@ -30,10 +30,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoDreamLodgings.nif",
 "obnd": [
--539,
+-540,
 -348,
 -169,
-538,
+540,
 348,
 470
 ]
@@ -43,8 +43,8 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCarversHomes.nif",
 "obnd": [
--538,
--348,
+-572,
+-349,
 -342,
 571,
 418,
@@ -60,7 +60,7 @@
 -348,
 -263,
 674,
-347,
+349,
 518
 ]
 },
@@ -70,10 +70,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoElderWest.nif",
 "obnd": [
 -444,
--347,
+-355,
 -177,
-444,
-346,
+441,
+348,
 489
 ]
 },
@@ -86,7 +86,7 @@
 -347,
 -35,
 412,
-345,
+350,
 588
 ]
 },
@@ -95,11 +95,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoHighWatch.nif",
 "obnd": [
--409,
--378,
+-412,
+-381,
 -437,
-408,
-380,
+411,
+386,
 824
 ]
 },
@@ -109,10 +109,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoMasonWest.nif",
 "obnd": [
 -508,
--379,
+-380,
 -35,
-486,
-380,
+508,
+379,
 673
 ]
 },
@@ -125,7 +125,7 @@
 -380,
 -35,
 540,
-380,
+378,
 529
 ]
 },
@@ -134,10 +134,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoQuarryHouse.nif",
 "obnd": [
--572,
+-571,
 -400,
 -35,
-571,
+570,
 316,
 470
 ]
@@ -147,11 +147,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoMasonEast.nif",
 "obnd": [
--379,
--315,
+-380,
+-314,
 -35,
-378,
-316,
+380,
+315,
 525
 ]
 },
@@ -160,11 +160,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGamMeeshHouse.nif",
 "obnd": [
--378,
+-383,
 -315,
 -35,
-379,
-314,
+380,
+316,
 560
 ]
 },
@@ -174,10 +174,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoQuarryBunks.nif",
 "obnd": [
 -473,
--348,
+-347,
 -436,
-474,
-346,
+478,
+345,
 752
 ]
 },
@@ -187,9 +187,9 @@
 "model": "Argonia\\Tsonac\\ARGTsoCookRow.nif",
 "obnd": [
 -508,
--314,
+-315,
 -437,
-507,
+506,
 316,
 498
 ]
@@ -202,8 +202,8 @@
 -444,
 -450,
 -437,
-444,
-380,
+442,
+388,
 618
 ]
 },
@@ -216,7 +216,7 @@
 -400,
 -210,
 348,
-314,
+316,
 489
 ]
 },
@@ -228,8 +228,8 @@
 -379,
 -418,
 -267,
-378,
-348,
+383,
+346,
 616
 ]
 },
@@ -241,8 +241,8 @@
 -346,
 -400,
 -357,
-346,
-314,
+347,
+313,
 489
 ]
 },
@@ -251,11 +251,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoRaftStore.nif",
 "obnd": [
--281,
--346,
+-291,
+-347,
 -414,
-284,
-346,
+291,
+348,
 560
 ]
 },
@@ -264,11 +264,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCarversYard.nif",
 "obnd": [
--476,
--343,
+-474,
+-347,
 -83,
-476,
-347,
+442,
+348,
 550
 ]
 },
@@ -277,11 +277,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCaravanHouse.nif",
 "obnd": [
--474,
--284,
+-477,
+-283,
 -68,
-473,
-283,
+476,
+286,
 673
 ]
 },
@@ -290,11 +290,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoQuayHouse.nif",
 "obnd": [
--507,
+-508,
 -410,
 -35,
 508,
-411,
+413,
 673
 ]
 },
@@ -307,7 +307,7 @@
 -571,
 -35,
 476,
-570,
+569,
 505
 ]
 },
@@ -317,10 +317,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoFruitReturn.nif",
 "obnd": [
 -507,
--379,
+-380,
 -35,
 505,
-379,
+380,
 489
 ]
 },
@@ -329,11 +329,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoLowWatch.nif",
 "obnd": [
--283,
--284,
+-262,
+-287,
 -206,
-283,
 282,
+283,
 708
 ]
 },
@@ -345,7 +345,7 @@
 -412,
 -316,
 -176,
-410,
+412,
 400,
 489
 ]
@@ -355,8 +355,8 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoSapSeller.nif",
 "obnd": [
+-446,
 -442,
--443,
 -35,
 528,
 444,
@@ -371,9 +371,9 @@
 -842,
 -916,
 0,
-843,
+842,
 915,
-1241
+1261
 ]
 },
 "ARGTsoXanmeerNW": {
@@ -381,12 +381,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNW.nif",
 "obnd": [
--711,
+-694,
 -916,
 0,
-711,
+695,
 915,
-1235
+1232
 ]
 },
 "ARGTsoXanmeerSE": {
@@ -399,7 +399,7 @@
 0,
 842,
 916,
-1239
+1236
 ]
 },
 "ARGTsoXanmeerSW": {
@@ -407,10 +407,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSW.nif",
 "obnd": [
--711,
+-694,
 -915,
 0,
-711,
+695,
 916,
 1232
 ]
@@ -422,10 +422,10 @@
 "obnd": [
 -704,
 -497,
-0,
+-1,
 705,
 498,
-228
+232
 ]
 },
 "ARGTsoGround45": {
@@ -460,11 +460,11 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround54.nif",
 "obnd": [
 -576,
--449,
-0,
+-480,
+-1,
 576,
-449,
-75
+480,
+79
 ]
 },
 "ARGTsoGround55": {
@@ -487,7 +487,7 @@
 "obnd": [
 -640,
 -512,
-0,
+-1,
 640,
 512,
 133
@@ -498,10 +498,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround64.nif",
 "obnd": [
--578,
+-595,
 -450,
 0,
-578,
+594,
 451,
 379
 ]
@@ -526,10 +526,10 @@
 "obnd": [
 -577,
 -512,
-0,
+-1,
 576,
 512,
-129
+133
 ]
 },
 "ARGTsoGround75": {
@@ -539,10 +539,10 @@
 "obnd": [
 -595,
 -576,
-0,
+-1,
 595,
 576,
-199
+203
 ]
 },
 "ARGTsoGround76": {
@@ -550,10 +550,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround76.nif",
 "obnd": [
--513,
+-560,
 -512,
 0,
-512,
+559,
 512,
 344
 ]
@@ -563,12 +563,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround26.nif",
 "obnd": [
--337,
--466,
+-327,
+-476,
 0,
-336,
-466,
-848
+327,
+476,
+847
 ]
 },
 "ARGTsoGround36": {
@@ -578,10 +578,10 @@
 "obnd": [
 -618,
 -321,
-0,
+-1,
 617,
 320,
-34
+38
 ]
 },
 "ARGTsoGround37": {
@@ -616,11 +616,11 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround25.nif",
 "obnd": [
 -148,
--589,
+-609,
 0,
 147,
-589,
-847
+610,
+848
 ]
 },
 "ARGTsoGround34": {
@@ -641,12 +641,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround23.nif",
 "obnd": [
--25,
+-26,
 -82,
 0,
-25,
+27,
 82,
-326
+327
 ]
 },
 "ARGTsoGround33": {
@@ -654,10 +654,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround33.nif",
 "obnd": [
--82,
+-304,
 -339,
 -1,
-83,
+304,
 339,
 124
 ]
@@ -667,10 +667,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround43.nif",
 "obnd": [
--299,
+-529,
 -333,
 0,
-299,
+530,
 334,
 127
 ]
@@ -693,10 +693,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround63.nif",
 "obnd": [
--576,
+-584,
 -483,
 0,
-576,
+583,
 483,
 254
 ]
@@ -719,10 +719,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround48.nif",
 "obnd": [
--464,
+-512,
 -584,
 0,
-465,
+512,
 584,
 650
 ]
@@ -732,12 +732,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround49.nif",
 "obnd": [
--353,
--514,
+-354,
+-517,
 -1,
-353,
-515,
-372
+354,
+517,
+393
 ]
 },
 "ARGTsoGround57": {
@@ -824,10 +824,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround87.nif",
 "obnd": [
 -599,
--514,
+-520,
 -1,
 599,
-513,
+520,
 509
 ]
 },
@@ -837,10 +837,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround97.nif",
 "obnd": [
 -407,
--640,
+-648,
 -1,
-407,
-640,
+408,
+647,
 982
 ]
 },
@@ -850,10 +850,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround88.nif",
 "obnd": [
 -411,
--291,
+-297,
 0,
 411,
-291,
+298,
 254
 ]
 },
@@ -862,12 +862,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround98.nif",
 "obnd": [
--65,
--259,
+-193,
+-267,
 0,
-65,
-259,
-118
+192,
+266,
+117
 ]
 },
 "ARGTsoGround86": {
@@ -916,10 +916,10 @@
 "obnd": [
 -544,
 -704,
-0,
+-1,
 544,
 705,
-230
+233
 ]
 },
 "ARGTsoGround83": {
@@ -927,10 +927,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround83.nif",
 "obnd": [
--224,
+-558,
 -353,
-0,
-225,
+-1,
+558,
 352,
 198
 ]
@@ -953,12 +953,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround94.nif",
 "obnd": [
--288,
--539,
+-304,
+-532,
 0,
-288,
-539,
-707
+305,
+532,
+706
 ]
 },
 "ARGTsoGround93": {
@@ -966,11 +966,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround93.nif",
 "obnd": [
--228,
--261,
+-246,
+-266,
 -1,
-228,
-260,
+246,
+266,
 643
 ]
 },
@@ -980,7 +980,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround95.nif",
 "obnd": [
 -350,
--562,
+-561,
 -1,
 351,
 561,
@@ -1139,7 +1139,7 @@
 -87,
 0,
 240,
-87,
+88,
 641
 ]
 },
@@ -1149,10 +1149,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGateThorn.nif",
 "obnd": [
 -285,
--88,
+-89,
 0,
 285,
-88,
+90,
 627
 ]
 },
@@ -1161,12 +1161,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround39.nif",
 "obnd": [
--471,
--187,
+-473,
+-188,
 -1,
-472,
-188,
-184
+474,
+189,
+209
 ]
 },
 "ARGTsoGround71": {
@@ -1174,12 +1174,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround71.nif",
 "obnd": [
--158,
--126,
+-159,
+-124,
 0,
-159,
-126,
-39
+160,
+125,
+59
 ]
 },
 "ARGTsoGround72": {
@@ -1187,12 +1187,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround72.nif",
 "obnd": [
--239,
--517,
+-238,
+-518,
 -1,
 239,
 518,
-45
+66
 ]
 },
 "ARGTsoGround81": {
@@ -1201,11 +1201,11 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround81.nif",
 "obnd": [
 -342,
--340,
+-339,
 -1,
-343,
-340,
-60
+342,
+339,
+77
 ]
 },
 "ARGTsoGround82": {
@@ -1213,12 +1213,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround82.nif",
 "obnd": [
--201,
--190,
+-204,
+-191,
 -1,
-202,
-190,
-48
+203,
+191,
+68
 ]
 },
 "ARGTsoLinkMasonsLane": {
@@ -1271,6 +1271,136 @@
 55,
 8,
 227
+]
+},
+"ARGTsoRockBoulderA": {
+"edid": "ARGTsoRockBoulderA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockBoulderA.nif",
+"obnd": [
+-87,
+-90,
+-38,
+106,
+82,
+112
+]
+},
+"ARGTsoRockBoulderB": {
+"edid": "ARGTsoRockBoulderB",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockBoulderB.nif",
+"obnd": [
+-77,
+-90,
+-45,
+119,
+85,
+135
+]
+},
+"ARGTsoRockBoulderC": {
+"edid": "ARGTsoRockBoulderC",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockBoulderC.nif",
+"obnd": [
+-161,
+-81,
+-37,
+180,
+118,
+68
+]
+},
+"ARGTsoRockCobbleA": {
+"edid": "ARGTsoRockCobbleA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockCobbleA.nif",
+"obnd": [
+-46,
+-72,
+-20,
+86,
+56,
+49
+]
+},
+"ARGTsoRockCragA": {
+"edid": "ARGTsoRockCragA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockCragA.nif",
+"obnd": [
+-232,
+-188,
+-107,
+261,
+144,
+352
+]
+},
+"ARGTsoRockCragB": {
+"edid": "ARGTsoRockCragB",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockCragB.nif",
+"obnd": [
+-288,
+-159,
+-82,
+279,
+125,
+298
+]
+},
+"ARGTsoRockFaceA": {
+"edid": "ARGTsoRockFaceA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockFaceA.nif",
+"obnd": [
+-328,
+-127,
+-116,
+374,
+183,
+355
+]
+},
+"ARGTsoRockLedgeA": {
+"edid": "ARGTsoRockLedgeA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockLedgeA.nif",
+"obnd": [
+-206,
+-117,
+-58,
+254,
+136,
+158
+]
+},
+"ARGTsoRockQuarryA": {
+"edid": "ARGTsoRockQuarryA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockQuarryA.nif",
+"obnd": [
+-193,
+-134,
+-76,
+276,
+179,
+298
+]
+},
+"ARGTsoRockSplitA": {
+"edid": "ARGTsoRockSplitA",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRockSplitA.nif",
+"obnd": [
+-137,
+-106,
+-56,
+127,
+103,
+149
 ]
 },
 "ARGTsoHist": {

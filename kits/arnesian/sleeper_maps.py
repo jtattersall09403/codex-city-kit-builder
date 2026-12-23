@@ -669,6 +669,30 @@ def soil(out, n=1024):
     finish('soil', out, mid * .012 + fine * .004 + st * .02, c, .10, 3.)
 
 
+def rock(out, n=2048):
+    """The hill the city is cut from, still in the ground: river-dark, split along the grain, freckled with lichen. Four metres."""
+    from sheets import field
+    ease, nz = field.ease, field.noise
+    d1, h1 = field.grain('dark_rock'); d2, h2 = field.grain('quarry_wall')
+    k = ease(nz(811, 2, 9), -.3, .9)
+    def cracks(seed, cells, wide, shake):           # rock breaks in straight runs that meet at corners: the edges of cells, bent a little, most of them healed
+        from scipy.spatial import cKDTree
+        g = np.random.default_rng(seed); P = g.random((cells, 2)); P = np.concatenate([P + (a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)])
+        q = np.linspace(0, 1, n // 2, endpoint=False); Y, X = np.meshgrid(q, q, indexing='ij'); sh = lambda a: a[::2, ::2] * shake
+        d = cKDTree(P * (1., 1.6)).query(np.stack((X + sh(nz(seed + 1, 3, 60, 1.4)), (Y + sh(nz(seed + 2, 3, 60, 1.4))) * 1.6), -1), k=2)[0]
+        e = np.asarray(Image.fromarray((d[..., 1] - d[..., 0]).astype('f4')).resize((n, n), Image.BILINEAR))
+        return (1 - ease(e, 0, wide)) * ease(nz(seed + 3, 2, 9), .0, .9)
+    split, fine = cracks(812, 26, .016, .012), cracks(830, 190, .008, .006)
+    h = .010 * h1 * (1 - k) + .012 * h2 * k + .020 * nz(816, 2, 14, 1.7) - .025 * split - .007 * fine
+    tone = .5 + .20 * nz(817, 2, 10) + .16 * nz(818, 10, 60)
+    c = field.mix(np.array((.030, .029, .026), 'f4'), np.array((.082, .077, .064), 'f4'), tone.clip(0, 1)) * np.clip(d1 * (1 - k) + d2 * k, .4, 1.7)[..., None] ** 1.3
+    lich = ease(nz(819, 26, 160, .9) + .7 * nz(820, 2, 9), 1.5, 2.2); c = field.mix(c, np.array((.15, .155, .12), 'f4'), .5 * lich)
+    c = field.mix(c, np.array((.022, .032, .010), 'f4'), .8 * ease(nz(821, 3, 40, 1.2) - .12 * h / h.std(), .75, 1.5))
+    c = c * (1 - .6 * split - .35 * fine)[..., None]
+    c, h, shine = field.develop(c.clip(0, 1).astype('f4'), h.astype('f4'), .16 + .1 * ease(tone, .4, .9), 4., 'stone', 1.15)
+    finish('rock', out, h, _srgb(c), .08 + .9 * shine, 4., ao=.45)
+
+
 MONTHS = ('Vakka', 'Xeech', 'Sisei', 'Hist-Deek', 'Hist-Dooka', 'Hist-Tsoko', 'Thtithil-Gah', 'Thtithil', 'Nushmeeko', 'Shaja-Nushmeeko', 'Saxhleel', 'Xulomaht')
 
 
@@ -829,7 +853,7 @@ def metal(out, n=512):
     finish('metal', out, h, _srgb(c), .1 + .8 * shine, span, ao=.4)
 
 
-ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, hide=hides, glow=glow, soil=soil)
+ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, hide=hides, glow=glow, soil=soil, rock=rock)
 
 
 def bake(out, only=None):

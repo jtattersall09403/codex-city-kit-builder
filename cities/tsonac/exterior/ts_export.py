@@ -30,7 +30,7 @@ ANCHOR = np.array((127017., 145408., 0.))       # place `tsonac` in skyrim-argon
 CELL, UNIT, NS = 4096, 70., 'tsonac'
 FOLDER = 'Argonia\\Tsonac'
 GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
-LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
+LOOKS = dict(rock=dict(gloss=34, spec=.5), wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
              roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'), hide=dict(gloss=18, spec=.2, cutout=True, solid='cloth'),
              glow=dict(gloss=30, spec=.3, glow=1.1), soil=dict(gloss=18, spec=.2, solid='dirt'))
 
@@ -226,6 +226,14 @@ def main(out=None):
             if s != 'b':
                 doors.append(dict(slot='Tsonac/' + slot, id=ident('door', slot + s), sig='DOOR', base=key, building=d['name'], role='entry', kind='pair' if s else 'entry', partner=ident('door', slot + 'b') if s else None,
                                   hinge='left seen from outside', pos=(ANCHOR + p * UNIT).round(3).tolist(), yaw=round(-yaw, 5), cell=np.floor((ANCHOR + p * UNIT)[:2] / CELL).astype(int).tolist(), project_ref_id=None, space_id=None))
+    # rock: ten shapes, stood many times
+    size, S = {}, B.ts_rocks.shapes()
+    for i, (k, p, yaw, s) in enumerate(near.rocks):
+        size[f'rock/{i}'] = s; refs.append((f'rock/{i}', 'ARGTsoRock' + k, np.array(p), yaw, 'Tsonac/ground'))
+    for k in sorted({r[0] for r in near.rocks}):
+        m, key = S[k], 'ARGTsoRock' + k; parts = merged(m.arrays(), np.zeros(3)); v = parts['rock'][0]
+        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=[], hulls=m.hulls)); bases[key] = dict(edid=key, sig='STAT', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
+        table[key] = dict(area=round(float(np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1).sum() / 2), 1), boxes=0, hulls=len(m.hulls))
     # far cuts, for whatever is over 512 units long
     lod, lodmodels = [], []
     F = pieces(far)
@@ -239,6 +247,10 @@ def main(out=None):
         if a:
             lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', far=True, parts=merged(a, o)))
             lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=int(sum(map(len, a.values())))))
+    for k in sorted({r[0] for r in near.rocks}):
+        key = 'ARGTsoRock' + k; bd = bases[key]['obnd']; a = S[k].far.arrays()
+        if max(bd[3] - bd[0], bd[4] - bd[1], bd[5] - bd[2]) > 512:
+            lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', far=True, parts=merged(a, np.zeros(3)))); lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=len(a['rock'])))
     got = nif.write(models, FOLDER, LOOKS)
     far_got = nif.write(lodmodels, FOLDER, LOOKS)
     print('models', len(models), 'lod', len(lodmodels), round(time.time() - t0, 1), 's', flush=True)
@@ -251,11 +263,11 @@ def main(out=None):
     rows = defaultdict(list)
     for k, key, p, yaw, sec in refs:
         w = (ANCHOR + np.asarray(p) * UNIT).round(4).tolist(); cell = [math.floor(v / CELL) for v in w[:2]]; i = ident(*k.split('/'))
-        rows[cell[1]].append(dict(id=i, base='ArgoniaOwn.esp:' + key, model=bases[key]['model'], cell=cell, x=w[0], y=w[1], z=w[2], pos=w, rx=0, ry=0, rz=round(-yaw, 6), rot=[0, 0, round(-yaw, 6)], scale=1, section=sec, what=k))
+        rows[cell[1]].append(dict(id=i, base='ArgoniaOwn.esp:' + key, model=bases[key]['model'], cell=cell, x=w[0], y=w[1], z=w[2], pos=w, rx=0, ry=0, rz=round(-yaw, 6), rot=[0, 0, round(-yaw, 6)], scale=size.get(k, 1), section=sec, what=k))
     for cy, q in rows.items():
         (out / f'refs/cy{cy:+04d}.jsonl').write_text(''.join(json.dumps(r, separators=(',', ':')) + '\n' for r in sorted(q, key=lambda r: (r['cell'], r['id']))))
     (out.parent / 'survey').mkdir(exist_ok=True)       # the form tools/sse_readback.py reads
-    (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=1, section=sec) for k, key, p, yaw, sec in refs if k != 'Hist']))
+    (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=size.get(k, 1), section=sec) for k, key, p, yaw, sec in refs if k != 'Hist']))
     world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
     (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
     res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), height=r.get('height'), yaw=round(-r['yaw'], 5) if 'yaw' in r else None, bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
@@ -284,7 +296,7 @@ def main(out=None):
             cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
     total = sum(cells.values(), Counter())
     counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs) - 1, standIns=1, doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), points=len(points), lamps=light_count, land=ground_,
-                  heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] for q in lod), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
+                  heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] * sum(bases[r[1]]['model'] == q['model'] for r in refs) for q in lod), rocks=len(near.rocks), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
     (out / 'counts.json').write_text(json.dumps(counts, indent=1))
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'

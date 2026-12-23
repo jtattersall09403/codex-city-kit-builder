@@ -173,7 +173,21 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
                 m.poly('trim', [E.at(a, f + q, z + h - q), E.at(b, f + q, z + h - q), E.at(b, back, z + h - q), E.at(a, back, z + h - q)], uv, (0, 0, 1), .22)
 
 
-def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None):
+def fitted(row, x0, x1, h):
+    """(u0, metres a sheet) so a painted band starts and stops between figures: the serpent on the stone block that parts it, the key on its gap."""
+    a, b = TRIM.rows[row]
+    g = 4 * h / ((b - a) * 4)
+    if row not in ('frieze', 'fret'):
+        return None
+    lead, step = (.215, 1.) if row == 'frieze' else (0., .125)
+    n = max(1, round(((x1 - x0) / g - lead) / step)) * step + lead
+    f = (x1 - x0) / (n * g)
+    if not .72 < f < 1.38:                          # too short for a whole serpent: begin on the block and stop where the wall does
+        f = 1.
+    return 1 - lead - x0 / (g * f), g * f
+
+
+def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None, g=None):
     """A flat painted strip standing proud of the wall."""
     a, b = TRIM.rows[row]
     u0 = (E.a @ E.d) / 4 if u0 is None else u0
@@ -181,13 +195,13 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
     if x1 - x0 > 9:         # a long strip in lengths, so a merged street or pyramid can be cut into pieces
         n = ceil((x1 - x0) / 6)
         for i in range(n):
-            band(m, E, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z, h, row, proud, y, u0, bottom, False, rgb)
+            band(m, E, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z, h, row, proud, y, u0, bottom, False, rgb, g)
         if ends:
             for x, e in ((x0, 0), (x1, 1)):
-                band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb)
+                band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb, g)
         return
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
-    g = 4 * h / ((b - a) * 4) if row in ('panels', 'fret', 'frieze') else 4        # figures keep their shape whatever height a band is drawn at
+    g = g or 4 * h / ((b - a) * 4) if row in ('panels', 'fret', 'frieze') else 4        # figures keep their shape whatever height a band is drawn at
     m.poly('trim', p, [(u0 + x0 / g, b), (u0 + x1 / g, b), (u0 + x1 / g, a), (u0 + x0 / g, a)], E.A @ (0, -1, 0), rgb)
     if bottom and proud > .03:
         s, t = TRIM.rows['stone']
@@ -209,7 +223,8 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
     p = .07
     low = R - CORNICE
     frieze_ = PAINT['frieze'] if frieze == 'frieze' else frieze
-    band(m, E, x0 - ext0 * p, x1 + ext1 * p, low - h, h, frieze_, p, y, ends=False, bottom=False)
+    u0, g = fitted(frieze_, x0 - ext0 * p, x1 + ext1 * p, h) or (None, None)
+    band(m, E, x0 - ext0 * p, x1 + ext1 * p, low - h, h, frieze_, p, y, u0, ends=False, bottom=False, g=g)
     if not (ext0 and ext1):
         for x, e in ((x0, ext0), (x1, ext1)):
             if not e:
@@ -266,7 +281,12 @@ def pier(m, o, A, h, w=.84, carved=None, hit=True):
         if sign:
             tall = w * .62 if sign == 'disc' else min(1.5, body * .72) * pick.uniform(.86, 1.)
             up, k = .16 + (body * .5 if sign == 'disc' else pick.uniform(0, .12)), .065 * w / body         # it leans back with the shaft
-            carve_quad(m, sign, o + Z * (.46 + up), B @ np.array(((1, 0, 0), (0, 1, k), (0, 0, 1.))), w * .62, tall, y=-w * .5 - .010 + k * up)
+            L, d = B @ np.array(((1, 0, 0), (0, 1, k), (0, 0, 1.))), -w * .5 - .034 + k * up
+            carve_quad(m, sign, o + Z * (.46 + up), L, w * .62, tall, y=d)
+            s0, s1 = TRIM.rows['stone']; q = lambda x, y, zz: o + Z * (.46 + up) + L @ np.array((x, y, zz)); a = w * .31
+            for P, nn in (((q(-a, d + .05, 0), q(-a, d, 0), q(-a, d, tall), q(-a, d + .05, tall)), (-1, 0, 0)), ((q(a, d, 0), q(a, d + .05, 0), q(a, d + .05, tall), q(a, d, tall)), (1, 0, 0)),
+                          ((q(-a, d, tall), q(a, d, tall), q(a, d + .05, tall), q(-a, d + .05, tall)), (0, 0, 1))):
+                m.poly('trim', P, [(0, s0), (.0125, s0), (.0125, s0 + tall / 4 * .3), (0, s0 + tall / 4 * .3)] if nn[2] == 0 else [(0, s0), (a / 2, s0), (a / 2, s0 + .0125), (0, s0 + .0125)], B @ nn, .9)
     m.block('trim', o + Z * (z + .20), A, (w + .16, w + .16, .34), CAP, .045, .015, '')
     if hit:
         m.hit(o + Z * h / 2, (w + .06, w + .06, h), axes=A)
@@ -419,11 +439,14 @@ def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.
         g = .006 if not m.lod else 0
         up = np.array((-(z1 - z0) / (x1 - x0), 0, 1)); up /= np.linalg.norm(up)
         for y, s in ((-w / 2, -1), (w / 2, 1)):
-            p = [E.at(x0 + g, y, z0 - rise - down), E.at(x1 - g, y, z1 - rise - down), E.at(x1 - g, y, z1 - .04), E.at(x0 + g, y, z0 - .04)]
-            uv = [(x0 / 4, r1), (x1 / 4, r1), (x1 / 4, r0), (x0 / 4, r0)]
-            if s > 0:
-                p, uv = p[::-1], uv[::-1]
-            m.poly('trim', p, uv, E.A @ (0, s, 0), t * .92)
+            tall = rise + down - .04; k = 1 if m.lod else max(1, round(tall / ((r1 - r0) * 4 * 1.25))); big = max(1., tall / k / ((r1 - r0) * 4))
+            for j in range(k):
+                l0, l1 = tall * (1 - j / k), tall * (1 - (j + 1) / k); o_ = j * .37
+                p = [E.at(x0 + g, y, z0 - .04 - l0), E.at(x1 - g, y, z1 - .04 - l0), E.at(x1 - g, y, z1 - .04 - l1), E.at(x0 + g, y, z0 - .04 - l1)]
+                uv = [(o_ + x0 / 4 / big, r1), (o_ + x1 / 4 / big, r1), (o_ + x1 / 4 / big, r0), (o_ + x0 / 4 / big, r0)]
+                if s > 0:
+                    p, uv = p[::-1], uv[::-1]
+                m.poly('trim', p, uv, E.A @ (0, s, 0), t * (.92 if j % 2 == 0 else .86))
             q = [E.at(x0 + g, y, z0 - .04), E.at(x1 - g, y, z1 - .04), E.at(x1 - g, y - s * .04, z1), E.at(x0 + g, y - s * .04, z0)]
             uv = [(x0 / 4, s1), (x1 / 4, s1), (x1 / 4, s1 - .02), (x0 / 4, s1 - .02)]
             ns = np.array([(0, s, 0), (0, s, 0), up, up], float) @ E.A.T
@@ -569,12 +592,13 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
             cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
     if not m.lod:       # and a bush standing on the edge, so its top is never a ruled line
         for i in range(max(3, round(w / .36))):
-            c = E.at(min(max(x + m.r.uniform(-.5, .5) * w, .5), E.len - .5), y + m.r.uniform(.12, .42), z - .06)
+            c = E.at(min(max(x + m.r.uniform(-.5, .5) * w, .5), E.len - .5), y + m.r.uniform(-.16, .34), z - .10)
             t, h, b = m.r.uniform(-.6, .6), m.r.uniform(.24, .52), m.r.uniform(.65, 1.05)
             d = E.A @ np.array((cos(t), sin(t), 0)) * b / 2
             up = Z * h + E.A @ np.array((0, m.r.uniform(-.35, .1), 0)) * h
-            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], (E.A @ (0, -.5, .85)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
+            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], (E.A @ (0, -.80, .60)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
     for i, (dx, cw, cl, c, reach) in enumerate(cards):
+        lift = 0 if m.lod else m.r.uniform(-.12, .09)
         cw = min(cw, E.len)
         dx = min(max(x + dx, cw / 2), E.len - cw / 2) - x          # never past the end of its wall
         if not m.lod and i in (0, n):
@@ -593,7 +617,7 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
             g = np.array([(1, 1, 1.)] * 4) * tint
             um = (u0 + u1) / 2
             for a, b, ua, ub in ([(-1, 1, u0, u1)] if m.lod else [(-1, 0, u0, um), (0, 1, um, u1)]):       # bowed outward, so it has a body from the side
-                at = lambda s, yy, zz: E.at(x + dx + s * cw / 2, off + yy + tilt * s - (bow * (.3 + .7 * min(1, zz * 2)) if s == 0 else 0), z + .06 - zz * cl)
+                at = lambda s, yy, zz: E.at(x + dx + s * cw / 2, off + yy + tilt * s - (bow * (.3 + .7 * min(1, zz * 2)) if s == 0 else 0), z + .06 + lift - zz * cl)
                 nn = lambda s: E.A @ np.array((.62 * s, -.72, .45)) / .95
                 m.poly('vine', [at(a, yb, zb), at(b, yb, zb), at(b, ya, za), at(a, ya, za)], [(ua, vb), (ub, vb), (ub, va), (ua, va)], [nn(a), nn(b), nn(b), nn(a)], g)
 

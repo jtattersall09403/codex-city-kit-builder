@@ -51,6 +51,8 @@ class Built(unittest.TestCase):
         self.assertEqual(ts_check.winding(c), {})
         self.assertEqual(ts_check.doors(c), [])
         self.assertEqual(ts_check.smeared(c), {})
+        self.assertEqual(ts_check.rocks(c), [])
+        self.assertGreater(len(c.rocks), 100)
         n = sum(len(m.arrays()) for m in c.mesh.values())
         self.assertLess(n, 600)
 

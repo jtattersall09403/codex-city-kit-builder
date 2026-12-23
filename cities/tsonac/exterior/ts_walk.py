@@ -8,6 +8,8 @@ from collections import deque
 import numpy as np
 import ts_build as B
 import ts_plan as T
+import ts_rocks
+from scipy.spatial import ConvexHull
 from ts_plan import U
 STEP, CLIMB, HEAD = .25, .46, 1.9
 
@@ -22,6 +24,8 @@ def soup(c):
             v = np.array([(x, y, z) for z in (-.5, .5) for y in (-.5, .5) for x in (-.5, .5)]) * s
             out.append((v @ np.asarray(A).T + o)[F])
         out += [np.asarray(t) for t in m.slabs]
+    for p in ts_rocks.solids(c.rocks):
+        out.append(p[ConvexHull(p).simplices])
     return np.concatenate(out)
 
 

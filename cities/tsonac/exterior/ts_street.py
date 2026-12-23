@@ -22,7 +22,7 @@ def brazier(city, m, o, name='street'):
     m.block('trim', f(0, 0, .82), A, (.62, .62, .34), STONE2, .05, .014, 'd', taper=-.13)
     for q in range(4):
         B = axes(q * pi / 2)
-        K.band(m, Edge((o + B @ (-.28, -.30, 0))[:2], (o + B @ (.28, -.30, 0))[:2]), 0, .56, o[2] + .42, .24, 'fret', .02, ends=False, bottom=False)
+        K.band(m, Edge((o + B @ (-.28, -.30, 0))[:2], (o + B @ (.28, -.30, 0))[:2]), 0, .56, o[2] + .42, .24, 'fret', .012, y=-.004, ends=True, bottom=False)
     m.poly('soil', [f(-.36, -.36, 1.165), f(.36, -.36, 1.165), f(.36, .36, 1.165), f(-.36, .36, 1.165)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1), (.5, .25, .15))
     m.hit(f(0, 0, .58), (.86, .86, 1.16))
     city.lamps.append(dict(building=name, pos=f(0, 0, 1.75).round(3).tolist(), kind='fire', at=f(0, 0, 1.16).round(3).tolist()))
@@ -118,8 +118,8 @@ def roads(city):
                 L = np.linalg.norm(b - a); u = (b - a) / L
                 v = np.array((-u[1], u[0], 0)); v /= np.linalg.norm(v)
                 for h in range(2):
-                    if m.r.random() > .12:
-                        m.block('trim', a + (b - a) * (h + .5) / 2 - Z * .22, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.33, .41)), STONE2, .04, .02, 'd')
+                    if m.r.random() > .03:
+                        m.block('trim', a + (b - a) * (h + .5) / 2 - Z * .52, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.63, .71)), STONE2, .04, .02, 'd')
 
 
 def calendar(city, m, c, top):

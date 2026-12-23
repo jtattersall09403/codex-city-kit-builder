@@ -37,7 +37,7 @@ def material(name, group):
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1
     L.new(vc.outputs[0], mul.inputs[7])
     L.new(mul.outputs[2], b.inputs['Base Color'])
-    file = M / f'{name}.png'
+    file = M / ('soil.png' if name == 'land' else f'{name}.png')
     if clay:
         mul.inputs[6].default_value = (.55, .53, .5, 1)
         b.inputs['Roughness'].default_value = .9
@@ -61,7 +61,7 @@ def material(name, group):
             L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], mul.inputs[6])
             u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .7; u.inputs['Distance'].default_value = .12
             L.new(n.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
-    nf = M / f'{name}_n.png'
+    nf = M / ('soil_n.png' if name == 'land' else f'{name}_n.png')
     if nf.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(nf)); t.image.colorspace_settings.name = 'Non-Color'
         t.image.alpha_mode = 'CHANNEL_PACKED'

@@ -28,6 +28,7 @@ def main():
     t0 = time.time()
     c = B.city()
     built = [m for k, m in c.mesh.items() if k != 'Leaf'] + [place_doors(c)]
+    stone = V.R.laid(c.rocks)
     cache = OUT / 'nature.pkl'
     if '--land' in sys.argv or not cache.exists():
         V.leaf_maps(OUT / 'maps')
@@ -36,11 +37,11 @@ def main():
         cache.write_bytes(pickle.dumps(([land, *near], kinds, where)))
     nature, kinds, where = pickle.loads(cache.read_bytes())
     print('built', round(time.time() - t0, 1))
-    shade(built, nature[0].arrays()['land'][..., :3])
+    shade(built, np.concatenate((nature[0].arrays()['land'][..., :3], stone.arrays()['rock'][..., :3])))
     lamp, _ = lights(c.lamps)
     warm(built, [l['pos'] for l in lamp])
     out = {}
-    for group, ms in (('city', built), ('nature', nature)):
+    for group, ms in (('city', built + [stone]), ('nature', nature)):
         acc = {}
         for m in ms:
             for k, a in m.arrays().items():
