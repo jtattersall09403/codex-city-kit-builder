@@ -342,22 +342,22 @@ def lowtable(m, k=0):
 def seat(m, k=0):
     """A stone seat, its top worn hollow by those who came before, a folded reed-cloth mat tied over it."""
     for x in (-.17, .17):
-        cut(m, (x, 0, 0), (.17, .42, .34), STONE1, r=.03, chips=3, chip=.05, taper=-.012, belly=-.018, top=False)
-    cut(m, (0, 0, .13), (.24, .16, .12), STONE2, r=.02, chips=0, top=False)
-    cut(m, (0, 0, .33), (.58, .50, .12), CAP, r=.035, seg=.09, chips=8, chip=.06, rough=.004, dish=.022, damp=False)
-    fret(m, -.19, .19, -.249, .352, .07)
+        cut(m, (x, 0, 0), (.17, .42, .30), STONE1, r=.03, chips=3, chip=.05, taper=-.012, belly=-.018, top=False)
+    cut(m, (0, 0, .10), (.24, .16, .12), STONE2, r=.02, chips=0, top=False)
+    cut(m, (0, 0, .29), (.58, .50, .12), CAP, r=.035, seg=.09, chips=8, chip=.06, rough=.004, dish=.022, damp=False)
+    fret(m, -.19, .19, -.249, .312, .07)
     r = m.r                                     # the mat: three folds, each a little askew
     for i in range(3):
-        A, z, w, d = axes(r.uniform(-.06, .06)), .432 + .021 * i, .40 - .008 * i, .33 - .01 * i
+        A, z, w, d = axes(r.uniform(-.06, .06)), .392 + .021 * i, .40 - .008 * i, .33 - .01 * i
         G = [[A @ V(x, y, 0) + Z * (z + h) for x in np.linspace(-w / 2, w / 2, 5)] for y, h in ((d / 2, 0), (d / 2 + .010, .012), (d / 2, .024), (d / 5, .021), (-d / 5, .021), (-d / 2, .024), (-d / 2 - .010, .012), (-d / 2, 0))]
         cloth(m, G, ('sky', 'madder', 'ochre')[k])
         for s in (-1, 1):                       # the open side of the fold
             P = [A @ V(s * w / 2, y, 0) + Z * (z + h) for y, h in ((-d / 2, 0), (d / 2, 0), (d / 2, .024), (-d / 2, .024))]
             out_(m, P, [(.1, .70), (.3, .70), (.3, .712), (.1, .712)], axes(0)[:, 0] * s, np.array(DYE[('sky', 'madder', 'ochre')[k]]) * .72, 'cloth')
     cord = lambda P: tube(m, 'wood', P, .008, lambda L, q: (L / 2, K.WOOD['rope'][0] / 2 + q * (K.WOOD['rope'][1] - K.WOOD['rope'][0]) / 2), 4, 1.)
-    cord([V(-.06, -.18, .425), V(-.06, -.172, .50), V(-.06, 0, .503), V(-.06, .172, .50), V(-.06, .18, .425)])
-    cord([V(-.215, .02, .425), V(-.205, .02, .50), V(-.06, .02, .507), V(.205, .02, .50), V(.215, .02, .425)])
-    m.hit((0, 0, .23), (.56, .48, .46))
+    cord([V(-.06, -.18, .385), V(-.06, -.172, .46), V(-.06, 0, .463), V(-.06, .172, .46), V(-.06, .18, .385)])
+    cord([V(-.215, .02, .385), V(-.205, .02, .46), V(-.06, .02, .467), V(.205, .02, .46), V(.215, .02, .385)])
+    m.hit((0, 0, .225), (.56, .48, .45))
 
 
 def clothrack(m, k=0):
@@ -675,6 +675,7 @@ def table_rows(built=None):
             r['use'] = [dict(side='-y', stand=[0., round(-front - .36, 3)])]
         if kind == 'seat':
             r['enter'] = [dict(side=s, stand=p) for s, p in (('-y', [0., -.45]), ('+x', [.46, 0.]), ('-x', [-.46, 0.]))]
+            r['sit'] = dict(z=.46, at=[[0., 0.]], faces='-y')
         out[n] = r
     return out
 
