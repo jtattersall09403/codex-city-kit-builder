@@ -7247,6 +7247,12 @@
    "use": "awnings, red and green stripe"
   },
   {
+   "name": "lantern",
+   "metres": 0.3,
+   "pixels": 128,
+   "use": "the panes of every lantern and nothing else, lit from inside"
+  },
+  {
    "name": "hide",
    "metres": 1.7,
    "pixels": 1024,

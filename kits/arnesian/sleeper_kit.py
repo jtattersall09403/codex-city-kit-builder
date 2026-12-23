@@ -302,7 +302,7 @@ def lantern(m, p, A=np.eye(3), wall=None, hang=.32):
     for i in range(4):
         B = A @ axes(i * pi / 2)
         q = [p + B @ v for v in ((-a, -a, z0), (a, -a, z0), (b, -b, z1), (-b, -b, z1))]
-        m.poly('glow', q, [(.36, .72), (.64, .72), (.70, .30), (.30, .30)], B @ (0, -1, 0))
+        m.poly('lantern', q, [(.18, .98), (.82, .98), (.98, .02), (.02, .02)], B @ (0, -1, 0))
         u, v = p + B @ (-a - .008, -a - .008, z0), p + B @ (-b - .008, -b - .008, z1)
         d = (v - u) / np.linalg.norm(v - u)
         x = np.cross(B @ (0, 1, 0), d); x /= np.linalg.norm(x)

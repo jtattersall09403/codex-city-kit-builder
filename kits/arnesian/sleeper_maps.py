@@ -658,6 +658,18 @@ def glow(out, n=256):
     Image.fromarray(np.rint((np.array((235, 128, 46.)) * (sat(light) * (.35 + .65 * step(1.0, .2, np.maximum(abs(x - .5), abs(y - .5)) * 2)))[..., None]).clip(0, 255)).astype('u1')).save(out / 'glow_g.png')
 
 
+def lantern(out, n=128):
+    """A lantern's panes, on a sheet nothing else uses so the game can light them: oiled reed paper behind three slats, bright at its middle. One pane to the sheet."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    slat = np.maximum(step(.40, .46, np.abs((x * 4) % 1 - .5)), step(.44, .47, np.abs((y * 3) % 1 - .5)))
+    f = noise(n, 1.8, 611, 1, 12)
+    heart = np.exp(-((x - .5) ** 2 / .10 + (y - .58) ** 2 / .16))
+    light = (1 - slat) * (.42 + .65 * heart + .10 * f)
+    C = np.array((104, 74, 42.)) * slat[..., None] + np.array((168, 104, 46.)) * sat(light)[..., None]
+    finish('lantern', out, slat * .006, C, .08, .3, ao=.2)
+    Image.fromarray(np.rint((np.array((255, 158, 66.)) * sat(light)[..., None]).clip(0, 255)).astype('u1')).save(out / 'lantern_g.png')
+
+
 def soil(out, n=1024):
     """Dark leaf mould with moss and small stones, for beds and root rings."""
     big, mid, fine = noise(n, 1.8, 701, 1, 16), noise(n, 1.3, 702, 8, 160), noise(n, .7, 703, 60)
@@ -853,7 +865,7 @@ def metal(out, n=512):
     finish('metal', out, h, _srgb(c), .1 + .8 * shine, span, ao=.4)
 
 
-ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, hide=hides, glow=glow, soil=soil, rock=rock)
+ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, hide=hides, glow=glow, lantern=lantern, soil=soil, rock=rock)
 
 
 def bake(out, only=None):

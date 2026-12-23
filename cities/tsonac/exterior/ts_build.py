@@ -490,12 +490,12 @@ def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
         face(m, e, box(0, z, e.len, z + r + .75), 0, foot=F - 1)
     m.block('trim', E.at(x, (yf - .06) / 2, z + r + .72), E.A, (w + .06, -yf + .14, .2), CAP, .04, .012, 'b')
     h = r + .25
-    p = [E.at(x - r, yf + .72, z), E.at(x + r, yf + .72, z), E.at(x + r, yf + .72, z + h), E.at(x - r, yf + .72, z + h)]
+    p = [E.at(x - r, yf + 1.1, z), E.at(x + r, yf + 1.1, z), E.at(x + r, yf + 1.1, z + h), E.at(x - r, yf + 1.1, z + h)]
     m.poly('trim', p, [(0, .5), (.4, .5), (.4, .4), (0, .4)], E.A @ (0, -1, 0), (.30, .16, .09))
-    m.poly('soil', [E.at(x - r, yf, z + .04), E.at(x + r, yf, z + .04), E.at(x + r, yf + .72, z + .04), E.at(x - r, yf + .72, z + .04)], [(0, 0), (.5, 0), (.5, .3), (0, .3)], (0, 0, 1), (.5, .3, .2))
+    m.poly('soil', [E.at(x - r, yf, z + .04), E.at(x + r, yf, z + .04), E.at(x + r, yf + 1.1, z + .04), E.at(x - r, yf + 1.1, z + .04)], [(0, 0), (.5, 0), (.5, .4), (0, .4)], (0, 0, 1), (.5, .3, .2))
     m.hit(E.at(x, -d / 2, F + 1.1), (w, d, 2.2), axes=E.A)
-    city.lamps.append(dict(building=name, pos=E.at(x, yf - .1, z + .45).round(3).tolist(), kind='fire', at=E.at(x, yf + .32, z).round(3).tolist()))
-    city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .32, z + .05).round(3).tolist()))
+    city.lamps.append(dict(building=name, pos=E.at(x, yf - .1, z + .45).round(3).tolist(), kind='forge' if name == 'Forge' else 'hearth', at=E.at(x, yf + .56, z + .04).round(3).tolist(), width=1., mouth=True))
+    city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .56, z + .05).round(3).tolist()))
 
 
 def reed_roof(m, f, L, W, zs, rows=1):
@@ -906,7 +906,7 @@ def xanmeer(city):
         K.sign_quad(m, 14, c + Z * .37, axes(f * pi / 2), .60, .58, y=-.70)
     m.hit(c + Z * .48, (1.6, 1.6, .96))
     for x, y in ((-3.6, -5.6), (3.6, 5.6), (3.6, -5.6), (-3.6, 5.6)):
-        city.lamps.append(dict(building='Xanmeer', pos=[c[0] + x, c[1] + y, SUMMIT + 2.4], kind='brazier'))
+        ts_street.brazier(city, m, c + (x, y, 0), 'Xanmeer')
     for i, (r, a, b) in enumerate(tiers[:2]):       # planted terraces
         for s in 'SNW':
             E = edge(r, s)
@@ -982,7 +982,7 @@ def portal(city, m, yc):
     for s in (-1, 1):       # sleeping serpents either side
         o = np.array((p[2] - .75, yc + s * (dw / 2 + 2.6), dz - .02))
         serpent(m, o, pi / 2)
-        city.lamps.append(dict(building='Xanmeer', pos=[p[2] - .2, yc + s * 2.2, dz + 2.1], kind='brazier'))
+        ts_street.brazier(city, m, np.array((p[2] - .5, yc + s * (w / 2 - .5), dz - .02)), 'Xanmeer')
 
 
 def serpent(m, o, yaw):
@@ -1421,7 +1421,7 @@ def links(city):
         roof(m, r, v['z1'], inner=False, posts=False)
         for h in v['hosts']:            # a window this room is built against is not lit
             t = city.mesh[h].tri
-            if 'glow' in t:
+            if 'glow' in t:         # windows only: a lantern's panes are a sheet of their own
                 def blind(q):           # wholly behind the room; one that shows past its end stays lit
                     p = q[..., :3].reshape(-1, 3) + q[0, 0, 3:6] * .75
                     return (p[:, 0].min() > r[0] and p[:, 0].max() < r[2] and p[:, 1].min() > r[1] - .1 and p[:, 1].max() < r[3] + .1

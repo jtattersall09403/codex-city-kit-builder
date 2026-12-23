@@ -23,9 +23,6 @@ def material(name, group):
     mat.use_nodes = True
     N, L = mat.node_tree.nodes, mat.node_tree.links
     b = N['Principled BSDF']
-    if name == 'flame':
-        b.inputs['Emission Color'].default_value = (1, .30, .04, 1); b.inputs['Emission Strength'].default_value = 1.7
-        return mat
     if name == 'water':
         b.inputs['Base Color'].default_value = (.012, .035, .032, 1)
         b.inputs['Roughness'].default_value = .06
@@ -135,6 +132,10 @@ if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
         l = bpy.data.lights.new('l', 'POINT'); l.energy = 420 if dusk else 190; l.color = (1, .56, .22); l.shadow_soft_size = .12
         o = bpy.data.objects.new('l', l); o.location = p; S.collection.objects.link(o)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
+    from lite import fire
+    fire.draw(bpy, json.loads((ROOT / 'fires.json').read_text()))
 S.render.engine = 'CYCLES'
 S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True
 S.cycles.max_bounces = 5; S.cycles.transparent_max_bounces = 12; S.cycles.use_light_tree = True

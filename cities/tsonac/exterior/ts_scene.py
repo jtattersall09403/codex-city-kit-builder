@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import ts_build as B
 from lean import Mesh, shade, warm
-from ts_street import lights
+from ts_street import lights, fires
 import ts_preview as V
 
 OUT = B.HERE.parents[2] / 'work/ts'
@@ -53,6 +53,7 @@ def main():
             out[f'tree{i}:{n}'] = a.astype('f4')
     out['trees'] = where
     np.savez(OUT / 'scene.npz', **out)
+    (OUT / 'fires.json').write_text(json.dumps(fires(lamp)))
     (OUT / 'lamps.json').write_text(json.dumps([l['pos'] for l in lamp if l['light']]))          # only what will cast light in the game
     print('scene', round(time.time() - t0, 1), 's; city', sum(len(v) for k, v in out.items() if k[:4] == 'city'), 'tris')
 

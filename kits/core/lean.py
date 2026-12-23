@@ -272,12 +272,12 @@ def warm(meshes, lamps, reach=6., strength=1.7, colour=(1., .62, .27)):
     from embreex.mesh_construction import TriangleMesh
     from scipy.spatial import cKDTree
     scene = rtcs.EmbreeScene()
-    TriangleMesh(scene, np.concatenate([a[..., :3].reshape(-1, 3, 3) for me in meshes for m, v in me.tri.items() if m not in ('vine', 'cloth', 'hide', 'glow') for a in v]).astype('f4'))
+    TriangleMesh(scene, np.concatenate([a[..., :3].reshape(-1, 3, 3) for me in meshes for m, v in me.tri.items() if m not in ('vine', 'cloth', 'hide', 'glow', 'lantern') for a in v]).astype('f4'))
     lamps = np.asarray(lamps, float)
     tree = cKDTree(lamps)
     for me in meshes:
         for m in list(me.tri):
-            if m == 'glow':
+            if m in ('glow', 'lantern'):
                 continue
             flat = np.concatenate(me.tri[m]).reshape(-1, 11).copy()
             near = tree.query_ball_point(flat[:, :3], reach)

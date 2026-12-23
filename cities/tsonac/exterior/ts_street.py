@@ -4,6 +4,7 @@ from math import cos, sin, pi, hypot, atan2
 import numpy as np
 import ts_plan as T
 from ts_plan import U
+from lite import fire
 from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie, reed_roof
 
 at = lambda x, y: np.array((x * U, y * U, T.RASTER.at(x * U, y * U)[1]))
@@ -25,7 +26,7 @@ def brazier(city, m, o, name='street'):
         K.band(m, Edge((o + B @ (-.28, -.30, 0))[:2], (o + B @ (.28, -.30, 0))[:2]), 0, .56, o[2] + .42, .24, 'fret', .012, y=-.004, ends=True, bottom=False)
     m.poly('soil', [f(-.36, -.36, 1.165), f(.36, -.36, 1.165), f(.36, .36, 1.165), f(-.36, .36, 1.165)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1), (.5, .25, .15))
     m.hit(f(0, 0, .58), (.86, .86, 1.16))
-    city.lamps.append(dict(building=name, pos=f(0, 0, 1.75).round(3).tolist(), kind='fire', at=f(0, 0, 1.16).round(3).tolist()))
+    city.lamps.append(dict(building=name, pos=f(0, 0, 1.75).round(3).tolist(), kind='brazier', at=f(0, 0, 1.165).round(3).tolist(), width=.68))
     city.reserve.append(dict(kind='fire', building=name, pos=f(0, 0, 1.16).round(3).tolist()))
 
 
@@ -237,10 +238,10 @@ def signs(city, edge, open_):
 
 def lights(lamps):
     """Which lamps cast light: fires first, then lanterns kept apart, so no spot has more than six and the heaviest square stays inside Skyrim's own count."""
-    rows = [dict(l, radius=8. if l['kind'] == 'fire' else 6.6) for l in lamps]
+    rows = [dict(l, radius=fire.OUTDOORS.get(l['kind'], fire.KINDS[l['kind']]['reach'])) for l in lamps]
     chosen = []
     for gap in (13., 11., 9.):
-        for i, l in enumerate(sorted(rows, key=lambda l: l['kind'] != 'fire')):
+        for i, l in enumerate(sorted(rows, key=lambda l: l['kind'] == 'lantern')):
             if len(chosen) >= 28:
                 break
             if not any(l is q for q in chosen) and all(math.dist(l['pos'], q['pos']) > gap for q in chosen):
@@ -250,3 +251,18 @@ def lights(lamps):
     P = np.array([l['pos'] for l in chosen]); R = np.array([l['radius'] for l in chosen])
     worst = max(int((np.linalg.norm(P - p, axis=1) < R).sum()) for p in np.array([l['pos'] for l in rows]))
     return rows, dict(fittings=len(rows), lights=len(chosen), mostAtOneSpot=worst)
+
+
+def fires(rows, ident=lambda i: f'fire-{i}', place=lambda p: list(p)):
+    """The rows of docs/fire-kit.md, from what `lights` chose. A lantern's light stands at its own panes."""
+    out = []
+    for i, l in enumerate(rows):
+        q = dict(id=ident(i), kind=l['kind'], at=place(l.get('at') or l['pos']), light=bool(l['light']), fixture='built in', building=l['building'])
+        if 'width' in l:
+            q['width'] = l['width']
+        if l.get('mouth'):
+            q['light_at'] = place(l['pos'])
+        if not l['light']:
+            q['why'] = 'a lit neighbour within 13 m lights this spot'
+        out.append(q)
+    return out

@@ -73,4 +73,4 @@ if __name__ == '__main__':
     print('smeared', smeared(c))
     print('rocks', len(c.rocks), rocks(c))
     print('doors', len(c.doors), doors(c))
-    print('materials over 10', {k: len(m.arrays()) for k, m in c.mesh.items() if len(m.arrays()) > 10})
+    print('materials over 11', {k: len(m.arrays()) for k, m in c.mesh.items() if len(m.arrays()) > 11})

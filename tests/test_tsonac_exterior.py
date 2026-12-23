@@ -30,7 +30,7 @@ class Draft(unittest.TestCase):
         self.assertLessEqual(c['lamps']['lights'], 29)
         self.assertLessEqual(c['lamps']['mostAtOneSpot'], 6)
         for k, v in c['pieces'].items():
-            self.assertLessEqual(v['shapes'], 10, k)
+            self.assertLessEqual(v['shapes'], 11, k)      # lantern glass is a material of its own since 23 December; docs/skyrim-asset-methods.md allows 15
             self.assertLess(v['triangles'], 15000, k)
             if v['triangles'] > 300 and v['area']:
                 self.assertLess(v['triangles'] / v['area'], 45, k)

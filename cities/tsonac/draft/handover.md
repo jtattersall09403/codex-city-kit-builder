@@ -36,7 +36,7 @@ Both steps were tried by calling the same functions. They gave 99 bases and 128 
 | `bases.json`, `refs/` | Models and where each stands, in world units |
 | `interactions.json` | Doors. The Xanmeer's pair is one slot with two leaves; `partner` names the second |
 | `reservations.json` | Things for you to place: the Hist, planting, water, fires, smoke, signs, stall goods, seats |
-| `lights.json` | Every lamp and fire. The lanterns are built into the models, so hang none. Fires and braziers need the game's flames. Only those with `casts` should have a light |
+| `fires.json` | Every lantern, fire bowl, forge and hearth, by `docs/fire-kit.md`. All are built into the models, so hang none; the flames are the game's. Only rows with `light` true cast one |
 | `spaces.json` | Each open space with its ways, pitches, walls, cover and views, and the needs it `serves` |
 | `points.json` | 31 named spots for quests, services and law, each on ground the walk test reaches. Also what each stall sells, the empty pitch `quay-cart` and the rootworm ring |
 | `LAND.npz` | Ground heights with a blend weight |

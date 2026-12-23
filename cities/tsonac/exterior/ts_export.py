@@ -2,7 +2,7 @@
 
     python cities/tsonac/exterior/ts_export.py [OUT]      OUT defaults to work/Tsonac/ProjectDraft
 
-Writes Data/ (models, textures), LOD/, bases.json, refs/, interactions.json, reservations.json, lights.json, LAND.npz,
+Writes Data/ (models, textures), LOD/, bases.json, refs/, interactions.json, reservations.json, fires.json, LAND.npz,
 registration.json, integration.json, counts.json; and copies every record (no model, no texture) to cities/tsonac/draft/.
 Needs nifly built (NIFLY names its folder). About a minute and a half.
 """
@@ -19,7 +19,7 @@ import ts_spaces
 import ts_points
 from ts_walk import walk
 from lean import Mesh, shade, warm, axes
-from ts_street import lights
+from ts_street import lights, fires
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'kits/core'))
@@ -32,7 +32,7 @@ FOLDER = 'Argonia\\Tsonac'
 GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
 LOOKS = dict(rock=dict(gloss=34, spec=.5), wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
              roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'), hide=dict(gloss=18, spec=.2, cutout=True, solid='cloth'),
-             glow=dict(gloss=30, spec=.3, glow=1.1), soil=dict(gloss=18, spec=.2, solid='dirt'))
+             glow=dict(gloss=30, spec=.3, glow=1.1), lantern=dict(gloss=30, spec=.3, glow=1.3), soil=dict(gloss=18, spec=.2, solid='dirt'))
 
 
 def tile(p):
@@ -243,7 +243,7 @@ def main(out=None):
         key = 'ARGTso' + k.replace('_', ''); bd = bases[key]['obnd']
         if max(bd[3] - bd[0], bd[4] - bd[1], bd[5] - bd[2]) <= 512:
             continue
-        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'hide', 'glow', 'wood')} or F[k][1]
+        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'hide', 'glow', 'lantern', 'wood')} or F[k][1]
         if a:
             lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', far=True, parts=merged(a, o)))
             lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=int(sum(map(len, a.values())))))
@@ -269,7 +269,7 @@ def main(out=None):
     (out.parent / 'survey').mkdir(exist_ok=True)       # the form tools/sse_readback.py reads
     (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=size.get(k, 1), section=sec) for k, key, p, yaw, sec in refs if k != 'Hist']))
     world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
-    (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
+    (out / 'fires.json').write_text(json.dumps(fires(lamp, lambda i: ident('fire', i), world), indent=0))
     res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), height=r.get('height'), yaw=round(-r['yaw'], 5) if 'yaw' in r else None, bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
     (out / 'reservations.json').write_text(json.dumps(res, indent=0))
     (out / 'interactions.json').write_text(json.dumps(doors, indent=0)); (out / 'bases.json').write_text(json.dumps(bases, indent=0))
@@ -301,7 +301,7 @@ def main(out=None):
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'
     keep.mkdir(exist_ok=True); shutil.rmtree(keep / 'refs', ignore_errors=True); shutil.rmtree(keep / 'lod', ignore_errors=True)
-    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'fires.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
         shutil.copy(out / f, keep / f)
     shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
     print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')
