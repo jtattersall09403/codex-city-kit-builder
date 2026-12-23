@@ -22,13 +22,13 @@ def sheets(city):
         wall = Stone(base=(158, 146, 122), pale=(200, 190, 166), grain='rock_08', high=(.40, .70), long=(.55, 1.5), split=.3, chips=.9, moss=.32, runs=.75, vary=.9, deep=.016, proud=.009, tilt=.005, gap=.010, pits=.7, seed=1)
         one = of(wall, high=(3.9, 4.1), long=(3.9, 4.1), split=0, vary=.3, tool='peck', moss=.12, runs=.3, rough=.008, seed=6)        # one stone, no joints
         return dict(wood=wood.Wood(base=(112, 90, 64), grey=.55, tool='adze', moss=.3, rings=95, checks=.9, joints=False, seed=3),
-                    metal=(metal.of(metal.IRON, rust=.6, pits=.7, rub=.2, blows=21, dents=1.3, seed=3), metal.of(metal.BRONZE, green=.6, rub=.3, seed=3)),
+                    metal=(metal.of(metal.IRON, rust=.6, pits=.7, rub=.2, blows=15, dents=1.3, seed=3), metal.of(metal.BRONZE, green=.6, rub=.3, seed=3)),
                     fibre=Fibre(straw=(128, 116, 80), cane=(110, 104, 70), rope=(146, 124, 84), age=.45, wet=.35, weave='plain', strand=.034, lay=.08, seed=3), wall=wall,
                     flag=of(wall, lay='slabs', base=(136, 128, 112), split=0, moss=.14, runs=0, wet=.8, worn=.3, deep=.008, corner=.02, rough=.0018, seed=3),
                     block=one)
     wall = Stone(base=(196, 170, 128), pale=(224, 204, 166), joint=(150, 130, 100), others=(((176, 142, 104), .22), ((168, 160, 142), .12)), grain='rock_01', high=(.26, .34), long=(.42, .70), chips=.12, tool='margin', flush=.35, vary=.45, deep=.006, proud=.002, tilt=.001, corner=.010, crooked=.002, gap=.010, pits=.25, rough=.0016, seed=2)
     return dict(wood=wood.Wood(base=(98, 52, 34), smoke=.3, grey=.03, tool='planed', rings=160, joints=False, seed=2),
-                metal=(metal.of(metal.BRONZE, base=(116, 74, 34), bright=(206, 146, 66), rub=.42, skinned=.5, blows=0, fine=4, dents=.5, seed=2), metal.of(metal.IRON, base=(54, 58, 66), skin=(40, 42, 50), rub=.25, blows=11, seed=2)),
+                metal=(metal.of(metal.BRONZE, base=(98, 70, 38), bright=(210, 166, 96), skin=(54, 39, 23), rub=.6, skinned=.35, seed=2), metal.of(metal.IRON, base=(42, 47, 58), bright=(120, 128, 142), skin=(24, 27, 36), rub=.3, blows=8, dents=.6, skinned=.4, seed=2)),
                 fibre=Fibre(rope=(150, 52, 40), dye=(128, 52, 44), weave='lozenge', age=.05, strand=.018, seed=2), wall=wall,
                 flag=of(wall, high=(.50, .62), long=(.5, .95), others=(((120, 64, 48), .12), ((96, 104, 100), .16)), tool='comb', worn=.8, flush=0, joint=(92, 80, 62), seed=4),
                 block=None)
@@ -38,7 +38,7 @@ def stocks():
     from sheets import fibre, metal, wood
     from lite.craft import Stock
     W = Stock('wood', wood.rows())
-    I = Stock('metal', {'a': metal.half(0), 'b': metal.half(1)}, 1., 'iron')
+    I = Stock('metal', {'a': metal.rows(0)['strap'], 'b': metal.rows(1)['strap'], 'worn': metal.rows(0)['worn']}, metal.METRES, 'iron', whole=('a', 'b'))
     return W, I, Stock('fibre', fibre.rows(), 2., 'fibre')
 
 
@@ -211,7 +211,7 @@ def make(out):
         np.savez(d / 'mesh.npz', **{f'{k}|{i}': v[i] for k, v in q.items() for i in range(4)})
 
 
-SKINS = dict(block=(1, (.6, .55, .5), 20, .25), wall=(1, (.5, .5, .5), 20, .25), flag=(1, (.5, .5, .5), 30, .3), wood=(1, (.3, .2, .1), 24, .3), metal=(1, (.1, .1, .1), 90, .8), fibre=(1, (.4, .3, .2), 12, .15))
+SKINS = dict(block=(1, (.6, .55, .5), 20, .25), wall=(1, (.5, .5, .5), 20, .25), flag=(1, (.5, .5, .5), 30, .3), wood=(1, (.3, .2, .1), 24, .3), metal=(1, (.1, .1, .1), 160, 1., ('Bronze_e', 1.5)), fibre=(1, (.4, .3, .2), 12, .15))
 VIEWS = dict(tsonac=dict(whole=((4.6, -10.2, 2.4), (.95, 0, 3.15), 30), near=((3.0, -3.6, 5.2), (.3, .1, 4.7), 30), low=((-1.5, 5.6, 1.9), (-.2, .6, 1.75), 26)),
              thorn=dict(whole=((4.0, -9.4, 2.2), (1.1, 0, 3.35), 30), near=((-2.2, -2.5, 6.3), (.3, 0, 5.3), 30), low=((-2.6, 2.3, 2.5), (-.35, .1, 1.95), 30)))
 

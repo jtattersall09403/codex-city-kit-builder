@@ -19,7 +19,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Its own |
 | --- | --- | --- | --- | --- |
-| ![Imperial frontier](images/kits/imperial-frontier.jpg)<br>**Imperial frontier** | Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls | taken in | 48 | an Imperial city that has given up on the marsh |
+| ![Imperial frontier (the Gideon kit)](images/kits/imperial-frontier.jpg)<br>**Imperial frontier (the Gideon kit)** | Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls | taken in | 48 | an Imperial city that has given up on the marsh |
 | ![Argonian stilt and reed](images/kits/argonian-stilt-reed.jpg)<br>**Argonian stilt and reed** | Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights | planned | 69 | a town that is never on the ground |
 | ![Red-clay mound](images/kits/red-clay-mound.jpg)<br>**Red-clay mound** | Red clay houses shaped out of terraced mounds, bright against the green marsh | planned | 19 | buildings made from the ground they stand on |
 | ![Xanmeer stone](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone** | Stepped pyramids and terraces of pale weathered stone with carved bands, moss and creepers | in work, `build/tsonac-exterior` | 19 | stepped pyramids that the Argonians built themselves |
@@ -69,12 +69,12 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
-| Imperial frontier | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Imperial frontier (the Gideon kit) | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Gideon | none | none | none | none | nothing |
-| Tsonac, outside | dds, nif | mesh, shade, viewer | trim, wood | none | cloth (3); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (1); gear (2); joinery (1); openings (1); roofs (2); weather (2) |
-| Tsonac, inside | dds, nif | viewer | trim | none | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, mesh, nif, shade, show | packer | none | parts | cloth (2); fibre (1); leaves (1); metal (2); noise (1); plaster (1); relief (1); stone (1); tiles (1); timber (2); joinery (1) |
-| Thorn, inside | dds, inside, mesh, nif | none | none | parts | fibre (1); glass (1); metal (1); noise (1); plaster (1); stone (1); timber (1); joinery (1) |
+| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, masonry, metal, trim, wood | craft, hoist | cloth (3); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1); weather (2) |
+| Tsonac, inside | dds, nif | viewer | trim | weather | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | fibre, field, metal, stone, wood | craft, hoist, parts | cloth (2); fibre (1); leaves (1); metal (2); noise (1); relief (1); stone (1); tiles (1); timber (2); joinery (1) |
+| Thorn, inside | dds, inside, mesh, nif | none | wood | parts | fibre (1); glass (1); metal (1); noise (1); plaster (1); stone (1); openings (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
