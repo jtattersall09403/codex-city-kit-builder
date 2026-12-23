@@ -5,6 +5,7 @@ Loose things are never made here: they are the game's own, laid on these by the 
 """
 from math import cos, pi, sin
 
+import numpy as np
 from roomcell.mesh import Piece
 from sheets.trim import PANELS
 
@@ -284,16 +285,22 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
     r = p.rng
     for i in range(n):
         c, w_ = -L / 2 + L * (i + .5) / n + r.uniform(-.05, .05), L / n * r.uniform(.36, .43)
-        tone = r.choice(((.82, .58, .38), (.66, .44, .29), (.92, .72, .50), (.56, .40, .29)))
-        dark = tuple(.72 * v for v in tone)
+        tone = r.choice(((.98, .74, .50), (.82, .58, .40), (1., .86, .64), (.74, .56, .42)))
         for s in (-1, 1):
             d = drop * r.uniform(.72, 1.)
-            ring = [(-.80, 0), (.80, 0), (.84, -.30), (.80, -.58), (1., -.80), (.86, -.92), (.50, -.88), (.14, -1.), (-.14, -1.), (-.50, -.88), (-.86, -.92), (-1., -.80), (-.80, -.58), (-.84, -.30)]
-            q = [(c + x * w_ * (1 if s < 0 else -1), s * (.045 + .03 * abs(z)), z * d + .03) for x, z in ring]
-            m = (c, s * .075, -.42 * d)
-            for k in range(len(q)):
-                a, b = q[k], q[(k + 1) % len(q)]
-                p.face('plaster', [m, b, a], tint=[tone, dark, dark], two=True)
+            # a skin hangs in soft folds: neck and hind legs run long, flanks draw in; one smooth sheet, so no fold is a hard wedge
+            us, ph = np.linspace(-1, 1, 7), r.uniform(0, 6.28)
+            foot = np.array([.89, .95, .93, .96, 1., .95, .88][::r.choice((1, -1))]) * [r.uniform(.99, 1.01) for _ in range(7)]
+            side = (1., 1.02, .95, .93, 1.02)
+            q = np.array([[(c + u * w_ * side[k] * (1 if s < 0 else -1), s * (.045 + .035 * t) + .022 * t * sin(3.1 * u + ph), .03 - t * d * (f if k == 4 else 1)) for u, f in zip(us, foot)] for k, t in enumerate((0, .3, .58, .82, 1.))])
+            du, dv = np.gradient(q, axis=1), np.gradient(q, axis=0)
+            nn = np.cross(dv, du)
+            nn /= np.linalg.norm(nn, axis=2, keepdims=True)
+            tint = lambda k, m: tuple(v * (1 - .16 * (abs(us[m]) > .9) - .12 * (k == 4) - .06 * (k == 0)) for v in tone)
+            for k in range(4):
+                for m in range(6):
+                    at = ((k + 1, m), (k + 1, m + 1), (k, m + 1), (k, m))
+                    p.face('plaster', [tuple(q[a]) for a in at], normals=[tuple(nn[a]) for a in at], tint=[tint(*a) for a in at], two=True)
         p.face('plaster', [(c - .86 * w_, -.045, .03), (c + .86 * w_, -.045, .03), (c + .86 * w_, .045, .03), (c - .86 * w_, .045, .03)], tint=tone, two=True)
     return p
 

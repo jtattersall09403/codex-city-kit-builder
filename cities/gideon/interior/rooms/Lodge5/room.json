@@ -10,4 +10,15 @@
 {"role":"northSeat","position":[1.239,0.612,0.035,-1.5707963267948966],"extent":[0.542,0.56,1.055],"id":"north-seat","was":"northSeat","built":false},
 {"role":"northSeatAccess","position":[1.015,1.628,0.039,-1.5707963267948966],"extent":[0.923,0.923,1.868],"id":"north-seat-access","was":"northSeatAccess","built":false},
 {"role":"southSeat","position":[1.239,-0.391,0.037,-1.5707963267948966],"extent":[0.542,0.56,1.055],"id":"south-seat","was":"southSeat","built":false},
-{"role":"southSeatAccess","position":[1.211,-1.481,0.036,-1.5707963267948966],"extent":[0.923,0.923,1.868],"id":"south-seat-access","was":"southSeatAccess","built":false}],"zones":[{"zone":"A","lo":[-3.01,-3.21,0.0],"hi":[2.99,2.99,4.72],"floor":24.3,"headroom":4.72}],"uses":[],"serves":["room-lodge5"],"walls":[]}
+{"role":"southSeatAccess","position":[1.211,-1.481,0.036,-1.5707963267948966],"extent":[0.923,0.923,1.868],"id":"south-seat-access","was":"southSeatAccess","built":false}],"zones":[{"zone":"A","lo":[-3.01,-3.21,0.0],"hi":[2.99,2.99,4.72],"floor":24.3,"headroom":4.72}],"uses":[{"use":"north place","at":[-0.0,1.75,0.0],"size":[1.5,1.5]},
+{"use":"water side","at":[-0.875,1.516,0.0],"size":[1.5,1.5]},
+{"use":"bowl side","at":[0.875,1.516,0.0],"size":[1.5,1.5]},
+{"use":"root side","at":[1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"fish side","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"wood side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"cook side","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"meal side","at":[-1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"wash side","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"fire","at":[0.0,0.0,0.0],"size":[1.25,1.25]},
+{"use":"cutting table","at":[-2.24,0.36,0.0],"size":[0.6,1.7]},
+{"use":"serving table","at":[1.94,0.06,0.0],"size":[0.6,1.8]}],"serves":["room-lodge5"],"walls":[]}

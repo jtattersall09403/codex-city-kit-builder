@@ -153,9 +153,20 @@ def whole(name):
     return f
 
 
+def spared(name, rec, f):
+    """What is left free on purpose: the rows written by hand, walls meant to be bare, and stores nobody sits in after dark."""
+    from .dress import BARE
+    out = list(f['left_free'])
+    for z, d, why in BARE.get(name, ()):
+        out.append(dict(id=f'bare-{z}{d}', at=f'zone:{z}', **(dict(wall=d) if d else {}), why=why))
+    out += [dict(id=f"unlit-{u['use'].replace(' ', '-')}", at=u['use'], why='things are fetched from it by a carried lamp; nobody sits or sleeps here') for u in rec['uses'] if u['use'].startswith('store')]
+    return out
+
+
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
     f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
+    f['left_free'] = spared(name, rec, f)
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid

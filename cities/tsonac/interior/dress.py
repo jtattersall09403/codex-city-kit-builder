@@ -1,12 +1,13 @@
-"""python cities/tsonac/interior/dress.py [Room...]   Find a free place for everything a room's people would still own, and write it down in dressing.json.
+"""python cities/tsonac/interior/dress.py [--more] [Room...]   Find a free place for everything a room's people would still own, and write it down in dressing.json.
 
 furnish.py and furnish_more.py hold what each room must have, placed by hand. This holds what makes it lived in: the trade's own fittings (fittings.py)
 and the second layer of stores, hangings and mats. A wish says what, in which part of the room, near what, and why; the finder tries every wall and
 spot of that part and keeps the first that passes the whole furnishing check, so no wish can shut a way or cross a window. Hangings go as far from
 each other as they can, floor things go beside something. dressing.json is then the room: change a row there by hand and it stays.
+--more keeps all of it and only fills the walls and floors still bare.
 """
 import json, sys, time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from math import cos, sin
 from pathlib import Path
 
@@ -14,7 +15,7 @@ HERE = Path(__file__).resolve()
 ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
 import numpy as np                                      # noqa: E402
-from furnish.put import Boxes, Drawn, Room, Unput, lay  # noqa: E402
+from furnish.put import Drawn, Unput, goods_run, lay    # noqa: E402
 
 OUT = HERE.with_name('dressing.json')
 HEIGHT = {'wall shelf': 1.55, 'cloak pegs': 1.55, 'woven panel': 1.5, 'woven star': 1.8, 'flat basket': 1.75, 'feather hanging': 1.65}
@@ -187,7 +188,7 @@ WISHES = dict(
         w('wood', FW, 'A', 'for the brazier', 'kit', 'pitcher-3'), w('food', 'store barrel', 'A', 'bread and hard fish', 'kit', 'pitcher-3', owner='the watch', contents='food', lock=0), w('meal', LB, 'A', 'roots', 'food', 'kit'), w('oil', WJ, 'A', 'lamp oil', 'kit', 'table'), w('dippers', TRAY, 'A', 'covers the tank in the dry months'),
         w('shelf', SH, 'A', 'dippers and cups', goods=g('household', 'the watch', 'full', 'dippers, cups and a horn')), w('star', STAR, 'A', 'the last watch made it'), w('straps', PEG, 'A', 'carrying straps'), w('tally', CLOTH, 'A', 'the rains, a stripe for each'), w('mat-1', RUG, 'berth-1', 'by the bed'), w('mat-2', RUG, 'berth-2', 'by the bed'),
         w('mat-t', RUG, 'table kit', 'the floor is always wet'), w('fish', HB, 'table food', 'smoked fish'), w('wait', 'bench', 'A', 'people wait their turn at the water', user='those who come for water'), w('basket', WB, 'A', 'lost cups', 'pitcher-3', 'kit')],
-    Wheelwright=[
+    Wheelwright=[w('apron', PEG, 'A', 'apron and cloak'),
         fit('wheel', (.55, .2), 'A', 'finished, and not paid for'), fit('wheel', (.42, .26, .46), 'A', 'a barrow wheel'), w('wood', FW, 'A', 'offcuts; the shop warms itself', 'spokes', 'glue'), w('planks', TRAY, 'A', 'the pattern for a hub'), w('shavings', WB, 'A', 'shavings, for lighting fires', 'glue', 'own'),
         w('augers', SH, 'A', 'augers by size', goods=g('tools', 'the wheelwright', 'full', 'augers and pegs')), w('mat', RUG, 'berth-2', 'by the bed'), w('supper', HB, 'ledge-1 own', 'supper, off the floor'), laid('axle-1', 'slab-1', 'tools', 'the wheelwright', 'few', 'a mallet'), laid('axle-2', 'slab-2', 'tools', 'the wheelwright', 'few', 'a pot of grease')],
     SmokeHouse=[
@@ -197,7 +198,36 @@ WISHES = dict(
 )
 
 
+# What fills a wall still blank, and a floor still bare, once the wishes are in: runs of goods along it. (kind, whose, why), taken in turn.
+HANG = dict(
+    SapSeller=(('for sale', 'the sap-seller', 'bundles of leaf and bark, hung where a buyer can smell them'), ('tools', 'the sap-seller', 'tapping knives, cups and hooks')),
+    ElderWest=(('household', 'the household', 'baskets and a net bag'),), TreeMindersHall=(('household', 'Akeeta-Sul', 'baskets, gourds and a rain cloak'), ('tools', 'Akeeta-Sul', 'pruning hooks and binding cord')),
+    ListeningRoom=(('household', 'the students', 'what dreamers left behind, hung so that they can find it'), ('clothes', 'dreamers', 'dry cloaks to sleep in')),
+    DreamLodgings=(('clothes', 'guests', 'travelling clothes'), ('household', 'guests', 'packs, slings and a cradle basket')),
+    MasonWest=(('tools', 'the mason', 'saws, lines and mallets'), ('tools', 'the mason', 'chisels by width, the oldest nearest the door'), ('clothes', 'the family', 'aprons white with dust')),
+    MasonEast=(('tools', 'the rival mason', 'tools hung for show, all clean'), ('household', 'the rival family', 'baskets and a child\'s sling'), ('clothes', 'the rival family', 'clothes')),
+    CookRow=(('kitchen', 'three households', 'pans, ladles and strainers'), ('kitchen', 'the first household', 'strung roots and a sieve')),
+    CaravanHouse=(('clothes', 'the guards\' families', 'road cloaks'), ('tools', 'the owners', 'harness and lamp hooks'), ('household', 'the widow', 'baskets')),
+    QuayHouse=(('kitchen', 'the innkeeper', 'jugs on hooks'), ('clothes', 'guests', 'wet cloaks'), ('household', 'guests', 'packs')), RaftStore=(('tools', 'the raft-master', 'hooks, blocks and line'), ('clothes', 'the raft-master', 'oiled coats')),
+    Xanmeer=(('mat', 'the council', 'the mat of one of the eight quarters, hung where its people stand'), ('mat', 'the council', 'an old council mat, its colours gone'), ('household', 'the council', 'gifts to the council, hung where the giver can see them'), ('household', 'the council', 'baskets from each quarter'), ('clothes', 'petitioners', 'cloaks')),
+    GamMeeshHouse=(('tools', 'Gam-Meesh', 'tongs and hammers'), ('clothes', 'the household', 'clothes')), ElderEast=(('household', 'the household', 'baskets and a net bag'),),
+    CarversHomes=(('tools', 'the western household', 'rasps and saws'), ('household', 'the eastern household', 'baskets, more than they need'), ('clothes', 'the eastern household', 'clothes hung where they show')),
+    MarketHomes=(('household', 'the eastern family', 'skeins of dyed thread and baskets'), ('for sale', 'the western family', 'strings of dried fruit'), ('clothes', 'the eastern family', 'clothes for the stall')),
+    QuarryHouse=(('tools', 'the crew', 'picks, wedges and lamps'), ('clothes', 'the crew', 'wet clothes')), QuarryBunks=(('clothes', 'the porters', 'wet clothes'), ('tools', 'the porters', 'straps and hooks')),
+    HuntersHouse=(('tools', 'the hunters', 'traps, line and skinning knives'), ('clothes', 'the hunters', 'hide coats')), ApothecaryStores=(('tools', 'the herbalists', 'sieves and funnels'),),
+    CartStore=(('tools', 'the caravan owners', 'harness, hames and trace chains'),), CarversYard=(('tools', 'the carver family', 'mallets, saws and a square'),), FruitReturn=(('tools', 'the fruit seller', 'baskets, hooks and a picking bag'),),
+    LowWatch=(('tools', 'the watch', 'staves, cord and lamps'), ('clothes', 'the watch', 'rain cloaks')), HighWatch=(('tools', 'the watch', 'line, hooks and lamps'), ('clothes', 'the watch', 'rain cloaks')),
+    Wheelwright=(('tools', 'the wheelwright', 'saws, felloe patterns and a drawknife'),), SmokeHouse=(('tools', 'hide workers', 'scrapers, hooks and cord'), ('for sale', 'the hunters', 'cured skins, rolled')))
+FLOOR = {'*': (('stores', 'jars, sacks and baskets'), ('household', 'baskets and folded things'), ('stores', 'sacks and jars')), 'MasonWest': (('tools', 'blocks marked for the next job, and wedges'), ('stores', 'lime, sand and pegs'), ('household', 'baskets')),
+         'Xanmeer': (('household', 'gifts of the quarters, on the floor before the wall'), ('stores', 'oil and lamp wick'), ('household', 'baskets of offerings')), 'SmokeHouse': (('stores', 'salt, bark and brine'), ('fuel', 'green wood')), 'QuarryHouse': (('tools', 'picks and wedges'), ('stores', 'sacks and jars')),
+         'CartStore': (('tools', 'wheel parts and chain'), ('stores', 'feed')), 'HuntersHouse': (('stores', 'salt and tallow'), ('fuel', 'wood')), 'CookRow': (('kitchen', 'roots, pans and jars'), ('fuel', 'wood'))}
+BARE = {'CarversYard': (('A', 'w', 'its stone shelf and lamp are built into it'),), 'Xanmeer': (('A', 'n', 'windows under the painted band; the stretch between two quarters\' mats is left so that neither claims it'), ('A', 's', 'windows under the painted band; the petitioners wait here and the wall is kept clear for them'), ('F', 's', 'the oldest masonry in the city, and nobody would drive a peg into it'), ('F', 'e', 'the oldest masonry in the city'), ('I', '', 'nobody has touched it, and it should look so'), ('M', '', 'the masons\' cut: raw rock and dust'), ('B', '', 'the sunken floor has steps, not walls'))}
+
+
 # ---- the finder
+SOFT = 'blank for', 'it is bare', 'nothing lies on it'      # what this file is here to mend: not a reason to refuse a thing
+
+
 def shape(p, high):
     """One of our own fittings as the furnishing check reads a piece: its outline, its height, and that its back is at +y."""
     q = np.concatenate([np.reshape([t[0] for t in v], (-1, 3)) for v in p.tri.values()])
@@ -231,13 +261,15 @@ def spots(q, kind, room):
     return out + [{key: d, 'in': zone(z), 'along': a, **high} for z in q['zones'] for d in 'nesw' for a in ALONG]
 
 
-def dress(name):
+def dress(name, more=False):
+    """(name, its fittings and rows, what found no place, seconds). more: keep what the room has and only fill the walls and floors still bare."""
     from interior import export, furnish as F, needs, rooms
     from interior.fittings import MAKERS
     t0, C = time.time(), F.C
-    r = rooms.build(name, False)
-    body, T, old = F.base(name), C.table(), []
-    P, rows, fits, lost = dict(T['pieces']), body['things'], [], []
+    r = rooms.build(name, more)
+    body, T, old = F.whole(name) if more else F.base(name), C.table(), []
+    wishes = [] if more else WISHES[name]
+    P, rows, fits, lost, tried, misses = dict(T['pieces']), body['things'], [], [], {}, 0
 
     def ready():
         rec = export.record(name, r, [], {})
@@ -246,14 +278,18 @@ def dress(name):
         dr = F.drawn(r)
         return rec, solid, dr, Drawn(dr, solid)
     rec, solid, dr, world = ready()
-    faults = lambda more: C.check(rec, dict(body, things=[*json.loads(json.dumps(rows)), *more]), solid, pieces=dict(T, pieces=P), drawn=dr)[0]
+    body['left_free'] = F.spared(name, rec, body)
+    every = lambda more: C.check(rec, dict(body, things=[*json.loads(json.dumps(rows)), *more]), solid, pieces=dict(T, pieces=P), drawn=dr)
+    faults = lambda more: [f for f in every(more)[0] if not any(k in f[1] for k in SOFT)]
 
-    def find(q, row, piece):
+    def find(q, row, piece, only=None):
         room, _ = lay(rec, [k for k in rows if k.get('put')], world, P)
         L = {i: C.Laid(t) for i, t in room.things.items()}
         kind = piece['kind']
-        got = []
+        bare, got = {(z, d) for z, d, *_ in C.blank(rec, room)}, []
         for n, put in enumerate(spots(q, kind, room)):
+            if only and not only(put):
+                continue
             k = dict(row, put=put)
             try:
                 t = room.put(k)
@@ -271,13 +307,14 @@ def dress(name):
             c = np.array([*t.middle(), t.pose[2] + piece['size'][2] / 2])
             others = [np.linalg.norm(c - [*o.t.middle(), (o.lo + o.hi) / 2]) for i, o in L.items() if (o.t.piece['kind'] in ('hung', 'over')) == (kind in ('hung', 'over'))]
             d = min(others, default=3.)
-            got.append((-min(d, 2.5) if kind in ('hung', 'over') else n if 'beside' in put or 'at' in put else 100 + min(d, 4.), n, k, t.pose))
+            blank = 6 if kind == 'hung' and (put.get('in'), put.get('hung')) in bare else 0
+            got.append((-min(d, 2.5) - blank if kind in ('hung', 'over') else n if 'beside' in put or 'at' in put else 100 + min(d, 4.), n, k, t.pose))
         for *_, k, pose in sorted(got, key=lambda v: v[:2])[:24]:
             if not faults([json.loads(json.dumps(k))]):
                 return k, pose
         return None, None
 
-    for i, q in enumerate(k for k in WISHES[name] if 'fit' in k):      # what is built in first: the rest goes round it
+    for i, q in enumerate(k for k in wishes if 'fit' in k):      # what is built in first: the rest goes round it
         p = MAKERS[q['fit']](*q['args'])
         P['built'], foot = shape(p, q['high'])
         q['height'] = foot + P['built']['size'][2] / 2
@@ -295,7 +332,7 @@ def dress(name):
             r.items.pop()
             fits.pop()
             rec, solid, dr, world = ready()
-    for q in (k for k in WISHES[name] if 'piece' in k):
+    for q in (k for k in wishes if 'piece' in k):
         piece = P[q['piece']]
         kind = piece['kind']
         q.setdefault('height', HEIGHT.get(q['piece']))
@@ -310,14 +347,50 @@ def dress(name):
             rows.append(goods_row(f"{q['id']}-goods", q['id'], q['goods']))
     n = len(F.base(name)['things'])
     parts = {t['id'] for t in rows} | {u.get('id') for u in rec['reserves']}
-    for q in (k for k in WISHES[name] if 'on' in k):
+    for q in (k for k in wishes if 'on' in k):
         rows.append(goods_row(q['id'], q['on'], q)) if q['on'] in parts else lost.append(q['id'])
     kinds = {}
     for f in fits:                                      # what lies on the drying trays
         kinds[f['fit'][0]] = kinds.get(f['fit'][0], 0) + 1
-    for i in range(sum(u.get('id', '').startswith('dryer-') for u in rec['reserves'])):
+    if more:
+        fits = json.loads(OUT.read_text())[name]['fits']
+    for i in range(0 if more else sum(u.get('id', '').startswith('dryer-') for u in rec['reserves'])):
         rows.append(goods_row(f'drying-{i + 1}', f'dryer-{i + 1}', DRYING.get(name, DRYING['*'])))
-    return name, dict(fits=fits, things=rows[n:]), lost, round(time.time() - t0)
+    past = len([t for t in rows if t['id'].startswith(('wall-', 'floor-'))]) + 1
+    for i in range(past, past + 40):                                 # walls still blank, then floors still bare
+        fl, room = every([])
+        walls = [(z, d) for z, d, *_ in C.blank(rec, room) if (z, d) not in free(body) and z not in {q.get('at') for q in body['left_free'] if not q.get('wall')}]
+        thin = any('it is bare' in f[1] for f in fl)
+        if not walls and not thin:
+            break
+        walls = [w for w in walls if tried.get(w, 0) < 3]
+        if walls:
+            z, d = walls[0]
+            tried[z, d] = tried.get((z, d), 0) + 1
+            kind, who, why = HANG[name][i % len(HANG[name])]
+            q, wide = dict(zones=[z], near=(), height=1.7), (1.3, .8, .7)[tried[z, d] - 1]
+            row = dict(id=f'wall-{i}', role='goods', put=dict(hung=d), wide=wide, goods=kind, owner=who, amount='some', why=why)
+            if kind == 'mat':                           # a great wall takes a great mat, not a peg rail
+                row = dict(id=f'wall-{i}', piece='woven panel', role='dressing', put=dict(hung=d), why=why)
+            only = lambda put: put.get('hung') == d and put.get('in') == z
+        elif thin and misses < 5:
+            kind, why = FLOOR.get(name, FLOOR['*'])[i % len(FLOOR.get(name, FLOOR['*']))]
+            q = dict(zones=sorted({k for k in room.parts if k.startswith('zone:')} - {q['at'] for q in body['left_free']}), near=())
+            row = dict(id=f'floor-{i}', role='goods', put=dict(against='n'), wide=(1.5, 1.0, .7)[min(misses, 2)], goods=kind, owner=HANG[name][0][1], amount='some', why=why)
+            only = None
+        else:
+            break
+        k, _ = find(q, row, P[row['piece']] if 'piece' in row else goods_run(row), only)
+        if k is None:
+            misses += 1
+        else:
+            rows.append(k)
+    left = [f'{a}: {b[:60]}' for a, b in every([])[0]]
+    return name, dict(fits=fits, things=rows[n:]), lost + left, round(time.time() - t0)
+
+
+def free(body):
+    return {(q.get('at'), q['wall']) for q in body['left_free'] if q.get('wall')}
 
 
 DRYING = {'ApothecaryStores': g('tools', 'the herbalists', 'full', 'roots, bark and flower heads drying'), 'FruitReturn': g('kitchen', 'the fruit seller', 'full', 'sliced fruit drying'), '*': g('kitchen', 'the western family', 'full', 'sliced fruit drying')}
@@ -329,9 +402,12 @@ def goods_row(id, on, q):
 
 def main(names):
     from interior import rooms                          # noqa: F401
-    have = json.loads(OUT.read_text()) if OUT.exists() else {}
+    more = '--more' in names
+    names = [n for n in names if n != '--more']
     with ProcessPoolExecutor(4) as ex:
-        for name, got, lost, s in ex.map(dress, names or list(WISHES)):
+        for job in as_completed([ex.submit(dress, n, more) for n in names or list(WISHES)]):      # each room is kept the moment it is done
+            name, got, lost, s = job.result()
+            have = json.loads(OUT.read_text()) if OUT.exists() else {}      # read again: a hand may have edited another room since
             have[name] = got
             print(f"{name:17} {len(got['fits'])} fittings, {len(got['things'])} rows, {s} s; no place for: {', '.join(lost) or 'nothing'}", flush=True)
             text = ',\n'.join(f'"{k}": {{"fits": [\n' + ',\n'.join('  ' + json.dumps(q) for q in v['fits']) + '\n ], "things": [\n' + ',\n'.join('  ' + json.dumps(q) for q in v['things']) + '\n ]}' for k, v in sorted(have.items()))

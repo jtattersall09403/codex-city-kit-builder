@@ -38,6 +38,41 @@ def _prism(p, mat, q, a, b, tint):
         p.face(m, k, uv=[(o[0] + .2 + .3 * (v[0] - c[0]), o[1] + .2 + .3 * (v[1] - c[1])) for v in k] if o else None, tint=tint)
 
 
+def _run(p, t):
+    """Goods along a wall: things on a peg rail, or jars and baskets on the floor."""
+    w, r = t.piece['size'][0], p.rng
+    with p.at(*t.pose[:3], a=t.pose[3]):
+        if t.piece['kind'] == 'hung':
+            p.box('timber', -w / 2, .02, .60, w / 2, .06, .68, .008, 'Y')
+            n = max(2, round(w / .26))
+            for i in range(n):
+                x, k = -w / 2 + w * (i + .5) / n, r.random()
+                h = r.uniform(.28, .52)
+                p.tube('timber', (x, .05, .62), (x, -.04, .65), .010, n=4)
+                if t.row['goods'] == 'clothes':
+                    for q in (-1, 0, 1):
+                        p.tube('plaster', (x + q * .05, -.01, .60 - h), (x + q * .012, -.01, .62), .036, .014, n=5, tint=r.choice(((.42, .34, .24), (.34, .40, .30), (.55, .30, .22))))
+                elif k < .45:                          # a tool: its haft and its head
+                    p.tube('timber', (x, -.01, .62 - h), (x, -.01, .62), .012, n=5)
+                    p.box('bits', x - .06, -.03, .60 - h, x + .06, .01, .65 - h, .006, tint=(.5, .5, .5))
+                else:
+                    with p.at(x, -.02, .62 - h):
+                        p.lathe('mat' if k < .75 else 'bits', [(.02, 0), (.085, .05), (.09, .14), (.05, .19), (0, .19)], n=8, uv0=(.03, .04), w=.4, tint=STRAW if k < .75 else CLAY)
+                    p.tube('bits', (x, -.02, .80 - h), (x, -.02, .64), .006, n=3, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .3 * a))
+            return
+        x = -w / 2 + .16
+        while x < w / 2 - .1:
+            k, q = r.random(), r.uniform(.13, .19)
+            with p.at(x, .22 - q - r.uniform(0, .05), 0):
+                if k < .4:
+                    p.lathe('bits', [(q * .6, 0), (q, q * 1.2), (q * .8, q * 2.2), (q * .5, q * 2.6), (q * .6, q * 2.8), (0, q * 2.8)], n=11, uv0=(.03, .04), w=.4, tint=r.choice((CLAY, DARK)))
+                elif k < .75:
+                    p.lathe('mat', [(q * .8, 0), (q, q * 1.1), (q * .9, q * 1.7), (0, q * 1.75)], n=11, uv0=(0, 0), w=1., tint=STRAW)
+                else:
+                    p.lathe('plaster', [(q, 0), (q * 1.1, q * .7), (q * .7, q * 1.7), (q * .25, q * 2.), (q * .4, q * 2.3), (0, q * 2.2)], n=9, uv0=(0, 0), w=.5, tint=(.66, .54, .38))
+            x += q * 2 + r.uniform(.03, .10)
+
+
 def furniture(room, record):
     """A Piece to draw for everything the furnishing puts in a room, already where it stands."""
     p = Piece('Standins')
@@ -49,6 +84,9 @@ def furniture(room, record):
             for h in (.35, 1.05, 1.8):
                 p.box('timber', -w, -.03, h, w, .005, h + .14, .012, 'Y', tint=(.7, .6, .5))
     for t in room.things.values():
+        if t.piece.get('run'):
+            _run(p, t)
+            continue
         mat, tint = OF.get(t.row['piece'], ('timber', (.92, .84, .74)))
         ls = t.layers()
         if t.piece['kind'] in ('shelf', 'hung') and (t.piece['tops'] or t.row['piece'] == 'cloak pegs'):     # its boards and posts, not the box round them
@@ -68,8 +106,10 @@ def furniture(room, record):
                         g += .04 * (1 if f[0] == '+' else -1)
                         for k in range(5):              # folds
                             u = c + (k - 2) * hw * .42
-                            a, b = ((g, u, foot + .03 * (k % 2)), (g, c + (k - 2) * .02, h - .08))
-                            p.tube('plaster', a, b, .040, .016, n=6, tint=tone)
+                            v, q = c + (k - 2) * hw * .34, h - .26      # gathered at the peg, out over the shoulder of the cloth, then straight down
+                            at = (lambda e, z: (g, e, z)) if side else (lambda e, z: (e, g, z))
+                            p.tube('plaster', at(v, q), at(c + (k - 2) * .012, h - .08), .034, .012, n=6, tint=tone)
+                            p.tube('plaster', at(u, foot + .05 + .04 * (k % 2)), at(v, q), .036, .034, n=6, tint=tone)
                     continue
                 for z in [o['z'] for o in t.piece['tops']]:
                     p.box('timber', x0, y0, z - .035, x1, y1, z, .006, 'z')

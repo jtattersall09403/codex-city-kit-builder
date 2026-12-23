@@ -1,0 +1,428 @@
+"""The furniture of Gideon's rooms, room by room: python cities/gideon/interior/furnish.py [ROOM...] [--see]
+
+Writes `uses` into each room.json and the whole of furnish.json, then checks every room named (all of them with no name), four at a time. `--see` also
+draws each into work/see/<Room>, with its plan. A room is a short list of groups and what is its own. A group is what comes back from room to room (a
+sleeping corner, a table with its seats, a wall of stores), told who it is for. Nothing here gives a position in the room: a part is named once in
+`uses`, and everything stands by a part or by another thing.
+"""
+import json
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from math import cos, radians, sin
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]
+from furnish import check as fc                                          # noqa: E402
+
+ROOMS = {}
+
+
+def room(fn):
+    ROOMS[fn.__name__] = fn
+    return fn
+
+
+class Fit:
+    """One room as it is furnished: its parts, its things, and who owns what stands in it."""
+
+    def __init__(self, name, about, owner):
+        self.name, self.about, self.owner, self.uses, self.things, self.free, self.side = name, about, owner, [], [], [], {}
+        self.need = f'room-{name.lower()}'
+
+    # ---- parts
+    def use(self, name, at, size=(1.4, 1.4), side=None):
+        self.uses.append(dict(use=name, at=[round(float(v), 3) for v in at], size=[round(float(v), 3) for v in size]))
+        self.side[name] = side
+        return name
+
+    # ---- things
+    def add(self, id, piece, role, put, why, must=False, **more):
+        self.things.append(dict(id=id, piece=piece, role=role, put=put, **more, **(dict(must=True) if must else {}), why=why))
+        return id
+
+    def goods(self, id, on, kind, amount, why, owner=None, within=False):
+        self.things.append(dict(id=id, role='goods', put={'in' if within else 'on': on}, goods=kind, owner=owner or self.owner, amount=amount, why=why))
+
+    def by(self, part, along='middle', key='against', **more):
+        """Its back to the wall of a part, or hung on it."""
+        return {key: self.side[part], 'in': part, **({} if 'beside' in more else dict(along=along)), **more}
+
+    def hang(self, id, piece, part, why, along='middle', height=1.5, role='dressing', **more):
+        return self.add(id, piece, role, self.by(part, along, 'hung', height=height), why, **more)
+
+    def store(self, id, piece, part, why, along='middle', **more):
+        """A store that does not open, or a barrel or chest with an owner and contents."""
+        if piece in ('store barrel', 'household chest'):
+            more = dict(dict(owner=self.owner, contents='food', lock=0), **more)
+            return self.add(id, piece, 'container', self.by(part, along), why, **more)
+        return self.add(id, piece, 'store', self.by(part, along), why, **more)
+
+    def beside(self, id, piece, part, other, to, why, gap=.05, **more):
+        role = 'container' if piece in ('store barrel', 'household chest') else more.pop('role', 'store')
+        if role == 'container':
+            more = dict(dict(owner=self.owner, contents='food', lock=0), **more)
+        return self.add(id, piece, role, self.by(part, beside=other, to=to, gap=gap), why, **more)
+
+    def over(self, id, piece, part, why, where=(.5, .5), foot=None, role='dressing', **more):
+        return self.add(id, piece, role, dict(over=part, where=list(where), **(dict(foot=foot) if foot else {})), why, **more)
+
+    # ---- groups
+    def bed(self, spot, who, why, id='bed', mat=None, side='front', piece='sleeping pallet', **put):
+        """A bed on its reserved spot, and what bare feet meet in the morning."""
+        self.add(id, piece, 'bed', dict(fills=spot, **put), why, must=True, user=who, serves=[self.need])
+        if mat:
+            self.add(f'{id}-mat', 'rush rug', 'dressing', dict(at=id, side=side, gap=.03), mat)
+
+    def table(self, part, seats, meal, why, piece='small table', seat='stool', along='middle', id='table', amount='some', goods='kitchen'):
+        """A table at a part's wall with a seat for each: seats = {side: (who, why)}."""
+        self.add(id, piece, 'table', self.by(part, along), why, must=True, user=self.owner, serves=[self.need])
+        for n, (side, (who, w)) in enumerate(seats.items()):         # 'front<' and 'front>' are the two ends of its front
+            put = dict(at=id, side=side.rstrip('<>'), **({'slide': -1 if side[-1] == '<' else 1} if side[-1] in '<>' else {}))
+            self.add(f'{id}-seat-{n + 1}', seat, 'seat', put, w, must=True, user=who)
+        self.goods(f'{id}-things', id, goods, amount, meal)
+
+    def chest(self, part, why, on=None, along='middle', id='chest'):
+        """The household's one main chest, with what lies on its lid."""
+        self.store(id, 'household chest', part, why, along, contents='household', must=True, serves=[self.need])
+        if on:
+            self.goods(f'{id}-top', id, 'household', 'few', on)
+
+    def shelf(self, id, part, holds, why, kind='kitchen', amount='some', along='middle', height=1.45):
+        """A shelf on the wall and what stands on it."""
+        self.hang(id, 'wall shelf', part, why, along, height, 'store')
+        self.goods(f'{id}-things', id, kind, amount, holds)
+
+    def write(self):
+        d = HERE / 'rooms' / self.name
+        rec = json.loads((d / 'room.json').read_text())
+        rec['uses'] = self.uses
+        # as pack.py writes it, so that only `uses` changes
+        (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
+        (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, about=self.about, things=self.things, left_free=self.free)))
+
+
+# ---------------------------------------------------------------- the reed lodges
+# Twelve sides, 6 m across, the door at the south. A side is told by the hour hand: 12 is north, across from the door, 3 is east.
+def lodge(name, about, owner, **sides):
+    """A lodge with the part of its life each side holds: h1='sleep', h11='stores' and so on."""
+    f = Fit(name, about, owner)
+    for k, part in sides.items():
+        h = int(k[1:])
+        part, slew, wide = part if isinstance(part, tuple) else (part, 0, 1.5)      # degrees round from the side's middle, where a fitting takes half of it
+        a = radians(90 - 30 * h - slew)
+        far = 1.15 if part.startswith('sleeping') else 1.75     # a side a bed fills is come to before the bed
+        f.use(part, (far * cos(a), far * sin(a), 0), (wide, wide), side={11: 'n', 12: 'n', 1: 'n', 2: 'e', 3: 'e', 4: 'e', 5: 's', 7: 's', 8: 'w', 9: 'w', 10: 'w'}[h])
+    return f
+
+
+@room
+def Lodge1():
+    f = lodge('Lodge1', "A guide who lives by knowing the walks. Her route table, with the rope walks laid out on it in pebbles and cord, meets whoever comes in, her night lantern over it. "
+              "The boy's tackle fills the side by the foot of her bed, his own bed is the inner one, and what little they own is kept behind the reed screen.", 'Jeela-Ruus',
+              h5='eating side', h4='bed foot', h7='own things', h9="boy's tackle", h12='bed head', h3='sleeping side')
+    f.use('behind the screen', (-1.95, 1.45, 0), (1, 1), 'w')
+    f.use('route table', (-1.6, -.96, 0), (.8, .8))
+    f.bed('first-mat', 'Jeela-Ruus', 'on the door side of the boy, to hear a stranger call')
+    f.bed('second-mat', 'Paxa', 'the inner bed is the child\'s', id='bed-paxa')
+    f.goods('routes', 'route table', 'tools', 'some', 'pebbles, shells and cord that stand for the walks and the lodges, moved about while she explains')
+    f.over('guide-lantern', 'hanging lantern', 'route table', 'she carries it ahead of strangers after dark; it lights the table meanwhile', role='light')
+    f.table('eating side', {'right': ('Jeela-Ruus', 'hers, by the door'), 'front': ('Paxa', 'his')},
+            'last night\'s bowls and a heel of bread from the cookhouse', 'the light from the window falls on it', amount='few', along=.3)
+    f.add('stranger-seat', 'stool', 'seat', dict(at='bed', side='front', slide=1, faces='same', gap=.1), 'kept by her bed and pulled up to either table when a stranger comes', must=True, user='a stranger')
+    f.shelf('bowl-shelf', 'eating side', 'two bowls, two cups, a spare for a guest', 'over the table, out of the damp', amount='few', height=1.55)
+    f.store('water', 'tall jar', "boy's tackle", 'he fills it at the landing every morning', .2)
+    f.hang('lines', 'flat basket', "boy's tackle", 'his lines are wound round it to dry', .8, 1.5)
+    f.chest('own things', 'by the door, where she can see who goes near it', 'his other shirt, half mended')
+    f.hang('pegs', 'cloak pegs', 'own things', 'her rain cloak and his', height=1.85)
+    f.store('catch-1', 'wide basket', 'bed foot', 'his catch goes to the cookhouse in it', .15)
+    f.hang('star', 'woven star', 'sleeping side', 'her mother\'s weaving, over the bed', height=1.6)
+    f.store('meal', 'wide jar', 'behind the screen', 'root meal, kept from the mice', 'left')
+    f.beside('fish', 'lidded basket', 'behind the screen', 'meal', 'right', 'dried fish')
+    f.hang('panel', 'woven panel', 'bed head', 'the one good thing in the room, seen from the door across his bed', .3, height=1.3)
+    f.hang('hat', 'flat basket', 'bed foot', 'her hat for the sun', height=1.65)
+    f.over('floats', 'hanging basket', 'bed foot', 'floats and rope ends the boy has collected', (.8, .6), 1.96)
+    f.free.append(dict(id='crossing', at='sleeping side', why='the middle of the floor is where she walks a stranger through the route'))
+    return f
+
+
+@room
+def Lodge2():
+    f = lodge('Lodge2', "A maker of net needles, alone, who works from light to dark. The chopping block stands in the middle with his stool at it, reed bundles behind it and the finished needles "
+              "on the bench by the window. Everything that is not needles is pushed against the wall.", 'Hixal',
+              h5=('eating side', 3, 1.5), h4='orders', h7='own things', h1=('bone store', 9, 1.5), h11=('soaking side', -6, 1.1), h10='bed head', h9='sleeping side', h8='bed foot')
+    f.use('block', (0, 0, 0), (.6, .6))
+    f.use('needle bench', (2.33, .21, 0), (.6, 1.6))
+    f.use('bundle rack', (.13, 2.36, 0), (2.1, .4))
+    f.bed('bedroll', 'Hixal', 'the dark side of the lodge: he is asleep before the light goes')
+    f.add('work-seat', 'stool', 'seat', dict(fills='needle-work'), 'he sits to the block here from eight to six', must=True, user='Hixal', serves=[f.need])
+    f.goods('cutting', 'block', 'tools', 'some', 'a blade, a rasp and the needle he is cutting')
+    f.goods('needles', 'needle bench', 'for sale', 'full', 'finished needles by size, bone at one end and reed at the other')
+    f.goods('bundles', 'bundle rack', 'tools', 'full', 'split reed in bundles, the oldest in front')
+    f.table('eating side', dict(right=('Hixal', 'his own'), **{'front': ('a buyer', 'a fisher sits here to try a needle')}), 'one bowl, one cup and three needles somebody has ordered',
+            'he clears it only to eat', amount='few', along=.3)
+    f.hang('patterns', 'flat basket', 'eating side', 'the first mesh he ever knotted is stretched in it', height=1.5)
+    f.hang('mould', 'flat basket', 'bed head', 'a sieve for bone dust', height=1.3)
+    f.chest('own things', 'by the door, where he can see it from the block', 'a folded blanket')
+    f.shelf('cup-shelf', 'own things', 'bowls, a lamp and dried fish', 'over the chest')
+    f.store('soak-1', 'tall jar', 'soaking side', 'reed soaks a week before it will split clean')
+    f.store('soak-2', 'wide jar', 'bed head', 'bone soaks in lye', .85)
+    f.store('bone', 'lidded basket', 'bone store', 'fish bone and eel jaw, sorted', .4)
+    f.store('order', 'crate', 'orders', 'an order for the pier, packed', .3)
+    f.store('food', 'lidded basket', 'bed head', 'smoked fish for the week', 'left')
+    f.store('scraps', 'wide basket', 'bed foot', 'shavings, for the cookhouse fire', .3)
+    f.hang('star', 'woven star', 'sleeping side', 'over the bed, as every lodge has one', height=1.6)
+    f.over('roots', 'hanging basket', 'bed head', 'roots, off the floor', (.1, .6), 1.96)
+    f.over('roots-2', 'hanging basket', 'bone store', 'the drying bone hangs where the smoke would, if he had a fire', (.6, .6), 1.96)
+    return f
+
+
+@room
+def Lodge3():
+    f = lodge('Lodge3', "A mender of canoe cloth. Her long rail of patched sail crosses the whole lodge and everything else gives way to it: she sleeps behind it, eats beside the door, and "
+              "keeps cloth, not food, on her best shelf.", 'Weesha-Tel',
+              h5='eating side', h7='own things', h8='dye side', h10='thread side', h9='passage', h3='cloth store')
+    f.use('mending rail', (.21, .44, 0), (.8, .5))
+    f.use('cutting rack', (1.78, 1.61, 0), (.6, .6))
+    f.bed('folding-cot', 'Weesha-Tel', 'behind the rail, with the cloth for a curtain')
+    f.add('stitch-seat', 'stool', 'seat', dict(fills='stitch-idle'), 'she works along the rail from this end', must=True, user='Weesha-Tel', serves=[f.need])
+    f.goods('stitching', 'mending rail', 'tools', 'some', 'needles, wax, a palm guard and the seam she is on')
+    f.goods('patches', 'cutting rack', 'tools', 'some', 'patches cut and waiting')
+    f.table('eating side', {'right': ('Weesha-Tel', 'hers, by the door'), 'left': ('a boatman', 'whoever brings a torn sail sits here')}, 'a bowl, a cup and a boatman\'s coins',
+            'as far from the cloth as food can be', amount='few', along=.3)
+    f.shelf('bowls', 'eating side', 'bowls and a jar of salt fish', 'over the table', amount='few', height=1.55)
+    f.chest('own things', 'beside the door', 'her own dress, patched like the sails')
+    f.hang('pegs', 'cloak pegs', 'own things', 'two cloaks a boatman has not paid for', height=1.85)
+    f.add('cloth-shelf', 'open shelf', 'store', f.by('cloth store', 'right'), 'whole cloth folded by colour, on the wall under the east window', user='Weesha-Tel', serves=[f.need], must=True)
+    f.goods('cloth', 'cloth-shelf', 'tools', 'full', 'folded cloth, cord and hanks of thread')
+    f.store('dye', 'wide jar', 'dye side', 'tan bark, that keeps rot out of the cloth', .1)
+    f.store('thread', 'lidded basket', 'thread side', 'thread', .75)
+    f.beside('offcuts', 'wide basket', 'dye side', 'torn', 'right', 'offcuts, too good to burn')
+    f.store('torn', 'wide basket', 'dye side', 'torn cloth as it was brought in', .5)
+    f.hang('star', 'woven star', 'passage', 'her pattern for a neat edge', height=1.5)
+    f.hang('trays', 'flat basket', 'thread side', 'thread is coiled on it', height=1.3)
+    f.over('cord', 'hanging basket', 'thread side', 'cord, off the damp boards', (.2, .5), 1.96)
+    return f
+
+
+@room
+def Lodge4():
+    f = lodge('Lodge4', "A pilot who is home for the hours between two tides. His spare paddles hang overhead, the desk under the window holds his channel marks with a lantern over it, "
+              "and things from Soulrest that his neighbours do not have stand about: an oak barrel, a crate, wind chimes to tell him the wind in bed.", 'Seeks-Kesh',
+              h8='eating side', h7='own things', h10='chart shelf', h9='stores', h5='sea bag', h2='water side', h3='watch side', h12='sleeping side')
+    f.use('channel desk', (1.8, -1.1, 0), (1.4, 1.4))
+    f.bed('night-mat', 'Seeks-Kesh', 'under the paddles, his head to the wind')
+    f.add('desk-seat', 'stool', 'seat', dict(fills='seat'), 'he sits here to mark where the bar has moved', must=True, user='Seeks-Kesh', serves=[f.need])
+    f.goods('marks', 'channel desk', 'papers', 'some', 'channel marks on bark paper, a sounding lead and its line')
+    f.over('lantern', 'hanging lantern', 'watch side', 'he leaves before dawn as often as not', (.6, .4), 1.96, role='light')
+    f.table('eating side', {'front': ('Seeks-Kesh', 'his, the door in sight'), 'right': ('a skipper', 'a skipper sits here to fix the hour')}, 'rice, river fish and a cup',
+            'by the door, for a man who eats and goes')
+    f.chest('own things', 'the first thing to hand by the door', 'a dry shirt')
+    f.hang('pegs', 'cloak pegs', 'stores', 'oiled cloaks for the deck', .3, height=1.45)
+    f.add('charts', 'open shelf', 'store', f.by('chart shelf'), 'his own marks for every channel in the harbour', user='Seeks-Kesh', serves=[f.need], must=True)
+    f.goods('chart-rolls', 'charts', 'papers', 'full', 'rolled channel marks, a few clay jars and shells for weights')
+    f.store('barrel', 'store barrel', 'sea bag', 'salt fish from Teth-Kasa, bought for the coaster', .25)
+    f.goods('barrel-top', 'barrel', 'kitchen', 'few', 'a knife and a half eaten fish')
+    f.store('crate', 'crate', 'stores', 'packed for the next run to Soulrest', .95)
+    f.store('water', 'tall jar', 'water side', 'sweet water from upriver', 'left')
+    f.beside('rope', 'wide basket', 'water side', 'water', 'right', 'a new line, still coiled')
+    f.hang('star', 'woven star', 'sleeping side', 'made by his aunt', height=1.6)
+    f.hang('float', 'flat basket', 'own things', 'his sun hat', .5, 1.75)
+    f.hang('tray', 'flat basket', 'sea bag', 'fish are dried on it', .7, 1.55)
+    f.over('chimes', 'wind chimes', 'water side', 'he hears the wind turn without getting up', (.5, .6), 1.96)
+    f.over('food-net', 'hanging basket', 'stores', 'roots', (.2, .7), 1.96)
+    f.free.append(dict(id='turning', at='sleeping side', why='the paddles are lifted down here, and each is two metres long'))
+    return f
+
+
+@room
+def Lodge5():
+    f = lodge('Lodge5', "The one fire of the water district. Everybody eats here, so nothing belongs to one person: one pot, six places round it, bowls for all on one shelf, and fish, roots and "
+              "herbs hung wherever there is a pole.", 'the water district',
+              h12='north place', h11='water side', h1='bowl side', h2='root side', h4='fish side', h5='wood side', h7='cook side', h8='meal side', h10='wash side')
+    f.use('fire', (0, 0, 0), (1.25, 1.25))
+    f.use('cutting table', (-2.24, .36, 0), (.6, 1.7))
+    f.use('serving table', (1.94, .06, 0), (.6, 1.8))
+    f.add('pot', 'cooking pot', 'station', dict(on='fire'), 'it is never off the fire', must=True, user='everyone', serves=[f.need])
+    f.add('place-1', 'stool', 'seat', dict(fills='north-seat'), 'round the fire, near enough to reach the pot', must=True, user='a neighbour')
+    f.add('place-2', 'stool', 'seat', dict(fills='south-seat'), 'round the fire', must=True, user='a neighbour')
+    f.add('place-3', 'stool', 'seat', f.by('cook side', .3), 'the cook\'s own, with the door in reach', must=True, user='whoever cooks')
+    f.add('place-4', 'stool', 'seat', f.by('wood side', .85), 'the child who feeds the fire, by the wood', must=True, user='a neighbour')
+    f.add('place-5', 'stool', 'seat', f.by('north place', .15), 'an elder, facing the fire and the door', must=True, user='an elder')
+    f.add('place-6', 'stool', 'seat', f.by('north place', .7), 'and whoever the elder is teaching', must=True, user='a neighbour')
+    f.goods('cutting', 'cutting table', 'kitchen', 'full', 'fish half cleaned, roots, two knives and a salt dish')
+    f.goods('serving', 'serving table', 'kitchen', 'full', 'bread, bowls set out, a ladle and tonight\'s fruit')
+    f.add('bowls', 'open shelf', 'store', f.by('bowl side'), 'bowls stacked for everyone in the district', must=True, user='everyone', serves=[f.need])
+    f.goods('bowl-stacks', 'bowls', 'kitchen', 'full', 'bowls in stacks, cups, spoons in a jar')
+    f.store('water', 'tall jar', 'water side', 'filled at dawn by whoever wakes first', .3)
+    f.beside('water-2', 'wide jar', 'water side', 'water', 'right', 'rinsing water')
+    f.store('roots', 'wide basket', 'root side', 'roots, as dug', .4)
+    f.beside('greens', 'lidded basket', 'root side', 'roots', 'right', 'water greens under a wet cloth')
+    f.store('fish', 'wide basket', 'fish side', 'this morning\'s fish', .3)
+    f.beside('fish-2', 'lidded basket', 'fish side', 'fish', 'right', 'eels, with the lid tied')
+    f.store('wood', 'firewood', 'wood side', 'every lodge brings its share', 'left')
+    f.add('basin', 'washstand', 'store', f.by('cook side', 'right'), 'hands are washed before anybody sits')
+    f.store('meal', 'store barrel', 'meal side', 'root meal, bought together at the grain store', 'right')
+    f.goods('meal-top', 'meal', 'kitchen', 'few', 'a scoop and a sieve')
+    for n, (part, along, h) in enumerate((('fish side', .5, 1.5), ('root side', .5, 1.5), ('wash side', .7, 1.35))):
+        f.hang(f'tray-{n + 1}', 'flat basket', part, 'fish are split and dried on these', along, h)
+    f.over('herb-1', 'drying elves ear', 'cutting table', 'within the cook\'s reach', (.3, .12))
+    f.over('herb-2', 'drying frost mirriam', 'cutting table', 'within the cook\'s reach', (.6, .8))
+    f.over('herb-3', 'drying elves ear', 'serving table', 'dried and crumbled into the pot', (.8, .1))
+    f.over('net-1', 'hanging basket', 'root side', 'onions', (.8, .5), 1.96)
+    f.over('net-2', 'hanging basket', 'fish side', 'smoked fish', (.8, .4), 1.96)
+    f.over('net-3', 'hanging basket', 'wash side', 'dried pods', (.2, .6), 1.96)
+    return f
+
+
+@room
+def Lodge6():
+    f = lodge('Lodge6', "A man who scrapes reed for the roper, up to his knees in it. Raw reed stands in jars on one side, scraped fibre fills basket after basket on the other, and the hanks for the "
+              "roper hang finished at the back. His bed is the only clear surface.", 'Tsux-Nei',
+              h5='eating side', h7='own things', h11=('steeping side', -6, 1.1), h1=('fibre store', 6, 1.1), h10='raw reed', h2='bed head', h4='bed foot', h3='sleeping side', h12='hank wall')
+    f.use('scraping bench', (-1.48, -.16, 0), (.5, 2.4))
+    f.use('cordage rack', (.02, 2.36, 0), (2, .6))
+    f.bed('sleeping-mat', 'Tsux-Nei', 'on the boards, up out of the scrapings')
+    f.add('scrape-seat', 'stool', 'seat', dict(fills='splicing-idle'), 'he sits to the bench with the light behind him', must=True, user='Tsux-Nei', serves=[f.need])
+    f.goods('scraping', 'scraping bench', 'tools', 'full', 'reed under the blade, a scraper, a heap of wet fibre')
+    f.goods('hanks', 'cordage rack', 'for sale', 'full', 'hanks tied for the roper, and the first arm\'s length of a cord he tried himself')
+    f.table('eating side', {'front': ('Tsux-Nei', 'his'), 'right': ('the roper\'s boy', 'the roper\'s boy waits here on collecting day')}, 'a bowl from the cookhouse to take back, a cup',
+            'the end of the room with no reed in it', amount='few', along=.3)
+    f.hang('eat-tray', 'flat basket', 'eating side', 'what he carries his bowl home on', height=1.5)
+    f.chest('own things', 'by the door', 'his cleaner cloak')
+    f.shelf('shelf', 'own things', 'dried fish, a lamp, a whistle', 'over the chest', 'household', 'few')
+    f.store('steep-1', 'tall jar', 'steeping side', 'reed steeps until the skin slips', .3)
+    f.store('raw-1', 'tall jar', 'raw reed', 'reed cut this week, stood on end', .2)
+    f.store('fibre-4', 'wide basket', 'bed foot', 'skins, for the cookhouse fire', .3)
+    f.store('fibre-1', 'wide basket', 'fibre store', 'fibre, first scraping', .3)
+    f.beside('fibre-2', 'lidded basket', 'fibre store', 'fibre-1', 'right', 'fibre, combed')
+    f.hang('star', 'woven star', 'sleeping side', 'plaited from his own fibre', height=1.6)
+    f.hang('tray-1', 'flat basket', 'raw reed', 'wet fibre is spread on it', .6, 1.3)
+    f.hang('tray-2', 'flat basket', 'bed foot', 'and on this', .5, 1.5)
+    f.over('net', 'hanging basket', 'fibre store', 'food, away from the wet', (.7, .5), 1.96)
+    return f
+
+
+@room
+def Lodge7():
+    f = lodge('Lodge7', "The herb boat's keeper, who also tends the Hist cutting. It smells of leaf: bunches hang from every pole, the rack by the wall holds what is dry and the bench what is being "
+              "weighed. She has the only burner in the lodges beside the cookhouse, because leaf is steeped here. The feathers on the wall say whom she speaks for.", 'Ree-Sheeh',
+              h1='dry store', h5='eating side', h7='brewing side', h11='own things', h9='sleeping side', h10='bed head', h12='cutting wall')
+    f.use('weighing bench', (.06, 1.91, 0), (1.3, .5))
+    f.use('herb rack', (1.81, .04, 0), (.4, 2.1))
+    f.bed('bedroll', 'Ree-Sheeh', 'behind her table, away from the leaf dust')
+    f.add('burner', 'wood burner', 'station', f.by('brewing side', .3), 'leaf is steeped on it, and it is the one fire a lodge has of its own', must=True, user='Ree-Sheeh', serves=[f.need])
+    f.goods('weighing', 'weighing bench', 'tools', 'full', 'scales, a mortar, leaf in heaps')
+    f.goods('racked', 'herb rack', 'for sale', 'full', 'dry leaf, bark and roots for the boat, in bundles')
+    f.add('still', 'still', 'dressing', dict(on='weighing bench', where=[.9, .5]), 'it drips while she weighs')
+    f.table('eating side', {'right': ('Ree-Sheeh', 'hers'), 'front': ('someone with a cough', 'someone with a cough sits here')}, 'a bowl, a cup of something bitter, a root half peeled',
+            'near the door, for those who only want a word', along=.3)
+    f.shelf('remedies', 'eating side', 'small jars for the people who come to the door', 'over the table, in her reach and out of theirs', 'for sale', 'some', height=1.55)
+    f.chest('own things', 'behind the bed', 'a clean shawl for the garden')
+    f.store('bark', 'wide jar', 'dry store', 'bark', .3)
+    f.beside('resin', 'lidded basket', 'dry store', 'bark', 'right', 'resin')
+    f.store('water', 'tall jar', 'bed head', 'rain water, for steeping and for the garden', 'left')
+    f.hang('feathers', 'feather hanging', 'cutting wall', 'only one who tends a Hist hangs these', height=1.62)
+    f.hang('star', 'woven star', 'sleeping side', 'over the bed', height=1.6)
+    f.hang('sieve', 'flat basket', 'own things', 'leaf is sifted through it', height=1.6)
+    f.hang('sieve-2', 'flat basket', 'dry store', 'the finer one', height=1.3)
+    f.over('herb-1', 'drying elves ear', 'herb rack', 'hung as it is cut', (.2, .1))
+    f.over('herb-2', 'drying frost mirriam', 'herb rack', 'hung as it is cut', (.2, .9))
+    f.over('herb-3', 'drying elves ear', 'weighing bench', 'dry enough to weigh', (.1, .6))
+    f.over('herb-4', 'drying frost mirriam', 'dry store', 'turned every day', (.6, .7), 1.96)
+    f.over('herb-5', 'drying elves ear', 'brewing side', 'over the warmth', (.2, .2), 1.96)
+    f.over('net', 'hanging basket', 'bed head', 'her own food', (.2, .7), 1.96)
+    return f
+
+
+@room
+def Lodge8():
+    f = lodge('Lodge8', "A paddle maker with a second love. The shaving horse stands in the middle, the finished paddles on the rack to the left, billets by the door. At the back, where a visitor is "
+              "taken last, are his drawings of the old Kothringi hulls at Pelaxis.", 'Moon-Shell',
+              h11='drawing side', h1='rolled drawings', h5='billet side', h7='own things', h10='food side', h12='hull wall', h3='sleeping side', h4='bed foot')
+    f.use('shaving horse', (.17, -.01, 0), (.4, 1.4))
+    f.use('paddle rack', (-2.16, -.21, 0), (.4, 1.9))
+    f.bed('sleeping-mat', 'Moon-Shell', 'the side the shavings do not fly')
+    f.add('horse-seat', 'stool', 'seat', dict(fills='stool'), 'he turns round on it to sand what he has shaved', must=True, user='Moon-Shell', serves=[f.need])
+    f.goods('shaving', 'shaving horse', 'tools', 'some', 'a draw knife and a blade half shaped')
+    f.goods('racked', 'paddle rack', 'for sale', 'full', 'paddles, short and long')
+    f.table('drawing side', {'right': ('Moon-Shell', 'his'), 'front': ('a boatman', 'a boatman who asks about the drawings is not let go soon')}, 'a hull drawn on bark, a bowl on top of it, a cup',
+            'he eats over his drawings', goods='papers')
+    f.shelf('models', 'hull wall', 'three hulls whittled from offcuts', 'where he sees them from the horse', 'household', 'some', height=1.5)
+    f.store('rolls', 'scroll chest', 'rolled drawings', 'eleven trips to Pelaxis, rolled', 'right')
+    f.chest('own things', 'by the door', 'a blanket')
+    f.store('billets', 'firewood', 'billet side', 'split billets, drying', .4)
+    f.hang('pegs', 'cloak pegs', 'billet side', 'his apron and a cloak', height=1.5)
+    f.store('barrel', 'lidded basket', 'food side', 'fish and meal', .9)
+    f.hang('tray', 'flat basket', 'own things', 'bread comes home on it', .5, 1.75)
+    f.store('shavings', 'wide basket', 'bed foot', 'shavings for the cookhouse', .1)
+    f.hang('star', 'woven star', 'sleeping side', 'over the bed', height=1.6)
+    f.hang('oil-tray', 'flat basket', 'rolled drawings', 'oiled rag is dried on it', height=1.3)
+    f.over('net', 'hanging basket', 'food side', 'roots', (.2, .6), 1.96)
+    f.free.append(dict(id='swing', at='shaving horse', why='a paddle two metres long is swung round here'))
+    return f
+
+
+@room
+def Lodge9():
+    f = lodge('Lodge9', "She writes down the tide. The ledger table and the signal shelf stand in the light and everything points at them; the old ledgers have the best shelf, dry and in order. The rest is "
+              "as bare as a watch hut: one bed, one bowl, one good lantern.", 'Uxith-Tal',
+              h5='eating side', h7='own things', h12='old ledgers', h1='sealed years', h9='water side', h3='sleeping side', h2='bed head')
+    f.use('ledger table', (-1.1, 1.36, 0), (.8, .8))
+    f.use('signal shelf', (-2.17, -1.24, 0), (.6, .6))
+    f.bed('night-berth', 'Uxith-Tal', 'the window beside it looks at the channel')
+    f.goods('ledger', 'ledger table', 'papers', 'some', 'this year\'s ledger, open, a reed pen and a cup of ink')
+    f.over('lantern', 'hanging lantern', 'ledger table', 'she writes the night tides by it, and it is her signal to the boats', role='light')
+    f.goods('signals', 'signal shelf', 'tools', 'some', 'coloured cloths, a horn and a sand glass')
+    f.table('eating side', {'right': ('Uxith-Tal', 'hers, so that she can still see the shelf'), 'front': ('a pilot', 'a pilot sits here to be told the hour')}, 'one bowl, one cup',
+            'she eats when the tide lets her', amount='few', along=.3)
+    f.shelf('cup-shelf', 'eating side', 'dried fish, meal and the pilot\'s cup', 'over the table', height=1.55)
+    f.add('ledgers', 'open shelf', 'store', f.by('old ledgers'), 'the tide for thirty years, by moon', user='Uxith-Tal', serves=[f.need], must=True)
+    f.goods('ledger-rows', 'ledgers', 'papers', 'full', 'ledgers and tied rolls in order')
+    f.store('sealed', 'scroll chest', 'sealed years', 'her teacher\'s ledgers, not to be opened with wet hands', .35)
+    f.chest('own things', 'by the door', 'a folded cloak')
+    f.store('water', 'tall jar', 'water side', 'its level is marked with the hour the last tide turned', .9)
+    f.beside('wet', 'wide basket', 'water side', 'water', 'left', 'wet cloths from the morning signals')
+    f.hang('pegs', 'cloak pegs', 'own things', 'the cloak she wears on the shelf outside', height=1.85)
+    f.hang('star', 'woven star', 'sleeping side', 'over the bed', height=1.6)
+    f.hang('hat', 'flat basket', 'water side', 'her hat', .0, 1.5)
+    f.hang('tray-2', 'flat basket', 'sealed years', 'cloths are dried on it', height=1.3)
+    f.over('chimes', 'wind chimes', 'bed head', 'a west wind holds the tide back an hour', (.6, .6), 1.96)
+    f.free.append(dict(id='pacing', at='sleeping side', why='she goes from the ledger to the shelf and back in the dark, so nothing stands between'))
+    return f
+
+
+# ---------------------------------------------------------------- the run
+def one(job):
+    name, see = job
+    d = HERE / 'rooms' / name
+    ROOMS[name]().write()
+    from io import StringIO
+    from contextlib import redirect_stdout
+    said, out = StringIO(), ROOT / 'work/see' / name
+    out.mkdir(parents=True, exist_ok=True)
+    with redirect_stdout(said):
+        bad = fc.main([str(d), *(['--plan', str(out / 'plan.png')])])
+        if see:
+            import see as eyes
+            eyes.SIZE = (640, 360)                 # to judge by; the gallery's pictures are see.py's own size
+            e = eyes.Eye(d)
+            for v in [*e.record['views'], *(f"top:{z['zone']}" for z in e.record['zones'])]:
+                px = e.top(v[4:]) if v.startswith('top:') else e.view(*e.record['views'][v][:2])
+                eyes.Image.fromarray((np.clip(px, 0, 1) * 255).astype('u1')).save(out / (v.replace(':', '-') + '.jpg'), quality=90)
+    return name, bad, said.getvalue()
+
+
+def main(argv):
+    names = [a for a in argv if not a.startswith('-')] or list(ROOMS)
+    with ProcessPoolExecutor(4) as pool:
+        got = list(pool.map(one, [(n, '--see' in argv) for n in names]))
+    print(''.join(s for _, _, s in got) + f'{sum(not b for _, b, _ in got)} of {len(got)} rooms without a fault')
+    return int(any(b for _, b, _ in got))
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

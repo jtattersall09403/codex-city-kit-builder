@@ -436,7 +436,20 @@ FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86
 def floor(m, nx, ny, px=0, py=0, wet=0):
     p = Piece(f'Floor-{m}-{nx}x{ny}-{px}{py}', (px, py))
     # One quad a two cell square, so a lamp's pool and vertex shade have corners to use.
+    kind = m
     m, tint, turn = FLOORS.get(m, (m, WHITE, 0))
+    if kind == 'earth':                                # a tamped floor is laid over field stones, and feet have worn it down to some of them
+        r = p.rng
+        for _ in range(max(1, round(nx * ny * U * U / 1.1))):
+            x, y, q, a0 = r.uniform(.25, nx * U - .25), r.uniform(.25, ny * U - .25), r.uniform(.07, .21), r.uniform(0, 6.28)
+            n = r.choice((5, 6, 7))
+            ring = [(x + q * k * cos(a0 + 6.283 * i / n), y + q * k * .78 * sin(a0 + 6.283 * i / n)) for i, k in enumerate(r.uniform(.78, 1.12) for _ in range(n))]
+            k = r.uniform(.62, .84)
+            p.face('slab', [(*v, .009) for v in ring], tint=(k, .90 * k, .76 * k))
+            for i in range(n):                         # the earth banked up round it
+                (ax, ay), (bx, by) = ring[i], ring[(i + 1) % n]
+                out = lambda u, v: (x + (u - x) * 1.22, y + (v - y) * 1.22, .001)
+                p.face('plaster', [out(ax, ay), out(bx, by), (bx, by, .009), (ax, ay, .009)], tint=[tint, tint, tuple(.62 * v for v in tint), tuple(.62 * v for v in tint)])
     for i in range(0, nx, 2):
         for j in range(0, ny, 2):
             a, b = min(i + 2, nx), min(j + 2, ny)

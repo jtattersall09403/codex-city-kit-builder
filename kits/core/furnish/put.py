@@ -19,12 +19,31 @@ RELATIONS = ('against', 'corner', 'fills', 'at', 'on', 'hung', 'over', 'middle')
 STANDS = .36                                           # from an edge to the middle of whoever stands at it
 
 
+ROWS = dict(against=(.5, 1.1), corner=(.5, 1.1), hung=(.16, .7))      # how deep and how tall a run of goods is taken to be
+
+
 class Unput(ValueError):
     """A thing whose `put` gives no place, with the reason in words."""
 
 
 def table(path=None):
     return json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
+
+
+def goods_run(row):
+    """The room a run of goods is given along a wall, as a piece of its own: jars and baskets on the floor, or things on pegs. What it is made of
+    is laid out later. None for goods that lie on something."""
+    w = row.get('put') or {}
+    how = next((k for k in ROWS if k in w), None)
+    if row.get('role') != 'goods' or how is None:
+        return None
+    wide = row.get('wide')
+    if not isinstance(wide, (int, float)) or not .3 <= wide <= 6:
+        raise Unput('goods along a wall want `wide`: how many metres of it they take, 0.3 to 6')
+    d, h = ROWS[how]
+    x, y = wide / 2, d / 2
+    return dict(kind='hung' if how == 'hung' else 'store', size=[wide, d, h], middle=[0., 0.], front='-y', tops=[], run=True,
+                layers=[dict(z=[0., h], outlines=[[[-x, -y], [x, -y], [x, y], [-x, y]]])])
 
 
 class Boxes:
@@ -188,10 +207,37 @@ class Room:
             return None, n
         return float(near.min()), d
 
+    def true(self, d, spot, half):
+        """The way the wall itself looks, where it runs aslant behind the part's middle (a round lodge, a splayed bay): the nearest side says
+        which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
+        c, edge, hs = np.array(spot[:2], float), float(np.abs(d) @ half), np.linspace(.5, 1.7, 7)
+        L = float(np.abs((d[1], d[0])) @ half)
+        q = self.stands(d, spot, half, np.linspace(.5, 1.7, 5), np.arange(-L + .05, L, .1))
+        q = q[q > -1]
+        if len(q) and max((np.abs(q - v) < .02).mean() for v in q) > .3:      # square to the room for a third of its length: a door or a window in its middle says nothing else
+            return d
+        fan = [turned(d, q) for q in np.radians(np.arange(-40, 41, 2.))]
+        for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
+            o = np.array([[*(c + d * start), spot[2] + h] for h in hs])
+            if self.world.inside(o).any():
+                continue
+            far = np.array([np.median(self.world.cast(o, [*n, 0.])) for n in fan])
+            n = fan[int(far.argmin())]                 # a flat wall is nearest square to it
+            if n @ d > .995 or far.min() > 3:
+                return d
+            t, us = np.array([n[1], -n[0]]), np.linspace(-.2, .2, 9)
+            o = np.array([[*(c + d * start + t * u), spot[2] + h] for u in us for h in hs])
+            near = np.median(self.world.cast(o, [*n, 0.]).reshape(len(us), -1), 1)
+            k = np.polyfit(us, near, 1)
+            if np.abs(near - np.polyval(k, us)).max() < .03 and abs(k[0]) < .1:
+                n = n - k[0] * t
+                return n / np.linalg.norm(n)
+        return d
+
     # ---- the relations
     def put(self, row):
         """The Thing a row gives. Raises Unput with the reason where the relation gives no place."""
-        piece = self.pieces.get(row.get('piece'))
+        piece = goods_run(row) or self.pieces.get(row.get('piece'))
         if piece is None:
             raise Unput(f"no piece is called '{row.get('piece')}'")
         w = row.get('put') or {}
@@ -251,6 +297,23 @@ class Room:
             near = np.where(near < -1, r, near)
         return near
 
+    def face(self, d, spot, half, us, near):
+        """How far the wall itself is, seen along d: a ledge or an oven stands before it, a window's bay and the next room behind it. Where the
+        zone the spot is in has its edge there, that is the wall; else it is what most of the part has at eye height. Behind a wall that
+        runs aslant to the room its neighbours run off at an angle, so it is the one depth the most of the part shares."""
+        if max(np.abs(d)) < .995:
+            q = near[near > -1]
+            return float(np.median(q[np.abs(q - max(q, key=lambda v: (np.abs(q - v) < .06).sum())) < .06])) if len(q) else -9.
+        for q in self.record.get('zones') or []:
+            lo, hi = np.array(q['lo'][:2], float), np.array(q['hi'][:2], float)
+            if (spot[:2] > lo - .05).all() and (spot[:2] < hi + .05).all():
+                edge = float(max((lo - spot[:2]) @ d, (hi - spot[:2]) @ d))
+                if (np.abs(near - edge) < .14).mean() > .1:
+                    return float(np.median(near[np.abs(near - edge) < .14]))
+        own = self.stands(d, spot, half, rungs(1.2, 2.), us)
+        own = own[(own > -1) & (own < float(np.abs(d) @ half) + .6)]
+        return float(np.median(own if len(own) else near))
+
     def clear(self, p, piece, a, z, tall=None):
         """A spot moved off the walls it would reach into, no further than it must be."""
         p = np.array(p, float)
@@ -290,9 +353,9 @@ class Room:
         free = x0 + x1 - width - .02
         if free < -.02:
             raise Unput(f'the wall is {x0 + x1:.2f} m long there and it is {width:.2f} wide')
-        us = np.arange(-x0 + .01, x1, .03)
+        us, edge = np.arange(-x0 + .01, x1, .03), float(np.abs(d) @ half)
         near = self.stands(d, spot, half, hs, us)
-        level = float(np.median(near))                 # the wall itself; a post, a lamp or an oven stands before it, a door goes behind
+        level = self.face(d, spot, half, us, near)
         want = -x0 + .01 + max(free, 0) * v
         shut = []                                      # a window is no wall to hang a thing on
         for q in (self.record.get('windows') or []) if 'hung' in w else []:
@@ -304,12 +367,19 @@ class Room:
             if any(left < b and left + width > a for a, b in shut):
                 continue
             q = near[(us > left - .02) & (us < left + width + .02)]
-            if len(q) and q.min() > level - .12 and (q < q.min() + .12).mean() >= .3:
+            if len(q) and abs(q.min() - level) < .14 and (q < q.min() + .12).mean() >= .3 and (q > level + .5).mean() < .1:
                 return left + lo
+        for left in sorted(us[us + width < x1], key=lambda q: abs(q - want)):      # else a wall that runs aslant past what is built here; it is turned to below
+            i = (us > left - .02) & (us < left + width + .02)
+            if i.sum() > 3 and near[i].min() > -1 and near[i].max() < edge + 1.1:
+                k = np.polyfit(us[i], near[i], 1)
+                if .1 < abs(k[0]) < .8 and np.abs(near[i] - np.polyval(k, us[i])).max() < .03:
+                    return left + lo
         raise Unput(f'no {width:.2f} m of that wall is free: something is built before every part of it')
 
     def _against(self, piece, w, key='against', heights=None, d0=None):
         d, spot, half = self._side(w, key)
+        d = self.true(d, spot, half)
         for _ in range(3):
             a = facing(piece['front'], -d)
             t = np.array([d[1], -d[0]])
@@ -353,15 +423,22 @@ class Room:
         p = self.part(w['fills'])
         if 'turn' not in p:
             raise Unput(f"'{w['fills']}' is no reserved spot: `fills` takes a reserve's id")
-        look = np.array([-sin(p['turn']), cos(p['turn'])])      # a reserve looks along its own +y, into the room
-        ways = [e['side'] for e in piece.get('enter', [])] if piece['kind'] == 'bed' else [piece['front']]
+        look, e = np.array([-sin(p['turn']), cos(p['turn'])]), p['extent']      # a reserve looks along its own +y, into the room
+        if piece['kind'] == 'bed' and e[1] > e[0] + .3:        # a berth drawn end on: it is got onto from its long side, the one with more room before it
+            e = [e[1], e[0]]
+            side = np.array([look[1], -look[0]])
+            o = np.array([[*(p['at'][:2] + look * u), p['at'][2] + h] for u in (-.5, 0, .5) for h in (.5, .9, 1.3)])
+            look = max((side, -side), key=lambda v: float(np.median(self.world.cast(o, [*v, 0.]))))
+        ways = [q['side'] for q in piece.get('enter', [])] if piece['kind'] == 'bed' else [piece['front']]
         a = facing(ways[-1 if w.get('head') == 'left' else 0], look)
         t = np.array([look[1], -look[0]])
         W, D = sum(self._extent(piece, a, t)), sum(self._extent(piece, a, look))
-        if W > p['extent'][0] + .12 or D > p['extent'][1] + .12:
-            raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {p['extent'][0]:.2f} by {p['extent'][1]:.2f}")
+        if W > e[0] + .12 or D > e[1] + .12:
+            raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {e[0]:.2f} by {e[1]:.2f}")
         m = turned(piece['middle'], a)
-        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2], a], None
+        o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
+        off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
+        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']
@@ -510,7 +587,7 @@ def needs(row):
 
 def lay(record, rows, world, pieces):
     """Every thing put in the order its relations want: (Room, {id: why not})."""
-    room, left, why = Room(record, world, pieces), [r for r in rows if r.get('role') != 'goods'], {}
+    room, left, why = Room(record, world, pieces), [r for r in rows if r.get('role') != 'goods' or set(ROWS) & set(r.get('put') or {})], {}
     ids = {r['id'] for r in left}
     while left:
         ready = [r for r in left if not (set(needs(r)) & ids) - set(room.things)]

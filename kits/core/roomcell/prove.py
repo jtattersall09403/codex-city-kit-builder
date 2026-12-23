@@ -147,7 +147,7 @@ def lights(room, most=None):
     away = {id(k): far(k) for k in left}
     dim = np.ones(len(cells), bool)
     used = [np.array(a['at']) + (0, 0, 1) for a in room.areas if not a['use'].startswith('store')]
-    near_ = lambda k: {i for i, a in enumerate(used) if np.linalg.norm(a - k['at']) < 4.55} if k['kind'] in ('fire', 'flame', 'cold') else set()
+    near_ = lambda k: {i for i, a in enumerate(used) if np.linalg.norm(a - k['at']) < k.get('reach', 4.55)} if k['kind'] in ('fire', 'flame', 'cold') else set()
     lamp = {id(k): near_(k) for k in left}
     want = set(range(len(used)))
     while left:                                        # fires, then a flame for each part used after dark, then whatever shows most that is still dim

@@ -624,7 +624,7 @@ VVVV
     r.berth(0, 5, 'n', .05, 'the one who calls the worm')
     r.use('store', .1, 1.9, .9, 3.5, 'e', who='the raft-master', id='poles-and-paddles')
     eye(r, 'door', .7, 1.4, 3.2, 5, tz=1.7)
-    eye(r, 'corner', .8, 2.2, 2.1, 3.1, tz=2.5, lens=35)
+    eye(r, 'corner', 2.1, .8, .7, 5.4, tz=1.1)
     return r
 
 
@@ -657,7 +657,7 @@ BBBBCCCC
 BBBBBBBB
 BBBBBBBB
 ''', dict(B=Z('caravan', 'pole', 2.8), C=Z('caravan', 'pole', 2.8)))
-    r.zones['A']['wall'] = 'lined'
+    r.zones['A']['wall'] = 'caravan'
     r.flight(u, 4, 0, 4, 2, 'w', open='r', tread=.235, cut='lamp')
     start(r)
     r.free('stub', (2.72,), 4.5, 3.2)
@@ -678,8 +678,8 @@ BBBBBBBB
     u.use('sit', 4.9, 2.4, 6.4, 3.7, 'n', h=.4, fill=0, who='the bereaved', id='mourning-room')
     eye(u, 'upper', 3.5, .7, .4, 4.6)
     r.stack(u)
-    eye(r, 'door', 1.6, .8, 6.4, 5.2)
-    eye(r, 'hearth', .9, 5.2, 7.4, 3)
+    eye(r, 'door', 3.2, .7, 2.2, 5.6, tz=1.1)
+    eye(r, 'hearth', 2.7, 5.05, 7.8, 2.9)
     return r
 
 
