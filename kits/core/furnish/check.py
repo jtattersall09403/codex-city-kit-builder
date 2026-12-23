@@ -27,6 +27,8 @@ WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept ope
 WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
 TALL = 1.83                                            # how tall a walker is
 STAND, STAND_DEEP = .215, .172                          # and of someone getting onto a seat or a bed: half as wide, half as deep
+STEP, CLEAR = .857, .61                               # a door's walk-through point is this far in from it, and the game's rooms are judged with this much clear all round it
+LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
 SKIN = .025                                            # outlines are drawn outside: this deep a crossing is a touch
 MOST = 6                                               # lights reaching one spot, the room's own and the furnishing's
 REACH = 3.7                                            # how far a hung or standing lantern lights
@@ -118,6 +120,7 @@ class Floors:
         self.spots, self.seen = spots, {}
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
+        self.narrow = sorted(set().union(*(h[0] for h in (self.start(i, m) for i, m in enumerate(self.maps(()))))) - set().union(*(h[0] for h in self.home)))
 
     def under(self, t, q, shape):
         """The cells of a storey a thing stands on or hangs low over, read once."""
@@ -299,7 +302,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     doors = [p for k, p in room.parts.items() if k.startswith('door-')]
     arrive = [d['arrival'][:3] for d in record.get('doors') or [dict(arrival=record['arrival'])]]
     for d, a in zip(doors, arrive):                    # the door and the step in from it
-        way = LineString([d['at'][:2], a[:2]]).buffer(.45, cap_style='flat')
+        o, v = np.array(d['at'][:2], float), np.array(d['look'], float)
+        way = LineString([o, a[:2]]).buffer(.45, cap_style='flat').union(Point(o + v * STEP).buffer(CLEAR))
         for i, t in L.items():
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
@@ -317,6 +321,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     solid = [t for t in L.values() if t.lo < t.t.pose[2] + 1.9]
     floors = Floors(room, spots, [t for t in solid if 'fills' in (t.t.row.get('put') or {})])
     room.walked = float(sum((labs[-1] > 0).sum() for labs in floors.first) * CELL ** 2)      # the bare room's floor, less what is hard by a wall
+    furnish['narrow'] = floors.narrow                  # come to past a bed on its own built spot, by less than 1.0 m: skyrim-argonia's walk is told
     lost, now = floors.lost(solid)
     if lost:                                           # said of the thing in the way, where one is
         found = False
@@ -329,6 +334,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
+    leaves = [Point(d['at'][:2]).buffer(LEAF) for d in doors]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
@@ -354,6 +360,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
                            and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
+                if by is None and any(leaf.intersects(body) for leaf in leaves):
+                    by = "the door's leaf"
                 if by is None:
                     xs = cells(body.buffer(-.02), .1)
                     if world.inside(np.array([[x, y, z + h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any():
