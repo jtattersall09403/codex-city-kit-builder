@@ -78,6 +78,8 @@ def place(outline, roads, land, edge):
             return False
         ring = [ground(x + r * .7 * np.cos(a), y + r * .7 * np.sin(a)) for a in np.arange(0, 2 * pi, pi / 3)]; z = ground(x, y)
         low = min(ring); z = min(z, low + m.depth * scale * .42)        # the open underside stays buried on the downhill side
+        if k[:6] == 'Cobble':                                            # small stones lie on steep ground too: bed them by their full reach
+            z = min(z, min(ground(x + r * np.cos(a), y + r * np.sin(a)) for a in np.arange(0, 2 * pi, pi / 4)) + .12 * scale)
         gx, gy = ground(x + 1, y) - ground(x - 1, y), ground(x, y + 1) - ground(x, y - 1)
         down = np.arctan2(-gy, -gx) + pi / 2
         out.append((k, (round(x, 2), round(y, 2), round(z - .06 * scale, 2)), round(float(down + g.uniform(-.5, .5) if yaw is None else yaw), 3), round(float(scale), 2)))

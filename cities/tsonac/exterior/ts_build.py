@@ -1111,7 +1111,7 @@ def mud_ring(city):
                 q = np.array([P_[k] for k in I_])
                 m.poly('soil', q, q[:, :2] / 3., np.array([N_[k] for k in I_]), np.array([tone[k] for k in I_]))
         w_ = np.array([(x + edge * .985 * cos(2 * pi * i / 24), y + edge * .985 * sin(2 * pi * i / 24), W_ - .012) for i in range(24)])
-        m.poly('soil', w_, w_[:, :2] / 900 + .37, (0, 0, 1), (.22, .20, .15))
+        m.poly('soil', w_, w_[:, :2] / 9.5, (0, 0, 1), (.22, .20, .15))
         for _ in range(16):                                  # slow bubbles, standing where the gas comes through
             a, q, b = m.r.uniform(0, 2 * pi), m.r.uniform(0, .95), m.r.uniform(.05, .13)
             o = np.array((x + cx + q * cos(a), y + cy + q * sin(a), W_ - .02))
