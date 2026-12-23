@@ -10,7 +10,7 @@ def main():
     r, p = c['perRoom'], [v['triangles'] for v in c['pieces'].values()]
     mid = lambda k: f"{int(S.median(q[k] for q in r.values())):,}"
     L = ["# What Tsonac's rooms cost", '', 'Written by `budget.py` from the counts the export measured. A room is counted empty, with its fixed fittings, before it is furnished.', '',
-         '**The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 4 lights reach any spot; the game allows 6.', '',
+         '**The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 4.', '',
          f"**Middle room:** {mid('triangles')} triangles and {mid('draws')} draws. **Pieces:** {len(p)} models, middle {int(S.median(p))} triangles, most {max(p):,}.", '',
          '| Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |', '|---|---|---|---|---|---|---|---|']
     L += [f"| {n} | {q['triangles']:,} | {q['draws']} | {q['placed']} | {q['models']} | {q['sheets']} | {q['textureMB']:.1f} | {q['lights']} |" for n, q in sorted(r.items())]

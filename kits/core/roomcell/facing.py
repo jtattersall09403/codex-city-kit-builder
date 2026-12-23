@@ -43,8 +43,7 @@ def turned(room, rays=220, seed=5, where=None):
                 if where is not None:
                     where.append(('nothing there', '', -1, tuple(round(c, 2) for c in v), (0, 0, 0), tuple(round(float(c), 2) for c in e)))
             elif normal.dot(v) > 1e-4:
-                back = tree.ray_cast(at + v * .003, -v)
-                if back[0] is not None and back[1].dot(v) < 0 and back[3] < .007:       # drawn on both sides
+                if any(b[1].dot(v) < -1e-4 for b in tree.find_nearest_range(at, .002)):      # drawn on both sides
                     continue
                 bad[who[i]] += 1
                 if where is not None:

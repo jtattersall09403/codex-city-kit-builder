@@ -31,7 +31,7 @@ Nothing has been loaded in the game.
 
 - Judging light, brightness and frame time in the game.
 - Furnishing the rooms with the game's own things.
-- Placing the Hist. No room holds one of ours.
+- Placing the Hist's root at the masons' cut. Its place is marked and left bare.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 Written by `budget.py` from the counts the export measured. A room is counted empty, with its fixed fittings, before it is furnished.
 
-**The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 4 lights reach any spot; the game allows 6.
+**The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 4.
 
 **Middle room:** 15,132 triangles and 121 draws. **Pieces:** 790 models, middle 207 triangles, most 2,795.
 
