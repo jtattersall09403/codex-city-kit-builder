@@ -1,0 +1,7 @@
+{"shell":"PlaitCabin",
+"title":"Tide-Born cabin","slot":"Tide-Born visitor/entry.1","turns":"counter-clockwise seen from above, radians; a turned thing looks along its own +y","operator":"hold","arrival":[0,1.11,0.03,0],"views":{"Visitor":[[0.064,0.349,1.444],[-0.014,3.291,1.658],17],"VisitorDoor":[[0.255,3.125,1.439],[0,0.144,1.536],18]},"lights":[{"position":[-1.0830000000000002,0.8875,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
+{"position":[-1.0830000000000002,2.6624999999999996,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
+{"position":[1.0830000000000002,0.8875,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
+{"position":[1.0830000000000002,2.6624999999999996,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
+{"position":[0.0,3.256,1.378],"color":[1,0.53,0.252],"watts":56,"size":0.26},
+{"position":[0,1.27,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Tide-Born visitor/entry.1","base":"Leaf","kind":"entry","position":[0,-0.099,0,3.141592653589793],"arrival":[0,1.11,0.03,0]}],"reserves":[],"zones":[{"zone":"A","lo":[-1.2,-0.09,0.03],"hi":[1.2,3.41,3.31],"floor":8.0,"headroom":3.28}],"uses":[],"serves":["room-plaitcabin"],"walls":[]}
