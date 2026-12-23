@@ -1,0 +1,96 @@
+"""Fixed street pieces: doors, lamps, cloths, stalls, cranes, boats, roof terraces."""
+import math
+import numpy as np
+from shapely.geometry import Polygon, Point
+import skins, plan
+from skins import OPEN, TRIM, RELIEF, CLOTH, cell
+from lite.mesh import Mesh, Face, inset
+
+SQ = np.array([(0, 0), (1, 0), (1, 1), (0, 1)])
+
+
+def cloth(m, q, c, sag=.25, n=4, valance=.32, col=1.):
+    """Sagging cloth: q = back-left, back-right, front-right, front-left (seen from above, front to -y)."""
+    q = np.asarray(q, float); T = np.linspace(0, 1, n+1); g = np.array([[(1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])-[0, 0, sag*4*s*(1-s)*(.4+.6*t)] for s in np.linspace(0, 1, 5)] for t in (0, .5, 1.)]); uv = np.array([[(s, .98-.8*t) for s in np.linspace(0, 1, 5)] for t in (0, .5, 1)]); U = cell(CLOTH[c], uv); m.grid('cloth', g, U, col, True, False); m.grid('cloth', g-[0, 0, .015], U, .55*col, True, True)
+    f = g[-1]; k = np.stack([f, f-[0, 0, valance]]); V = cell(CLOTH[c], np.array([[(s, .18) for s in np.linspace(0, 1, 5)], [(s, .0) for s in np.linspace(0, 1, 5)]])); m.grid('cloth', k, V, col, True, True); m.grid('cloth', k+[0, .012, 0], V, .6*col, True, False)
+
+
+def lantern(m, p, s=1.):
+    p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 6, 1., wraps=1); uv = m.parts['openings'][-1]
+    P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, np.broadcast_to([(OPEN['win_amber'][0]+OPEN['win_amber'][2])/2, .62], U.shape).copy(), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.17*s, 0), (.03*s, .16*s)], 6, .8); m.lathe('gilt', p-[0, 0, .04*s], [(.05*s, 0), (.13*s, .05*s)], 6, .7)
+
+
+def door(name):
+    """Unit leaf: 1 wide, 1 high, scaled to its opening; looks to -y."""
+    m = Mesh(); m.quad('openings', (-.5, 0, 0), (.5, 0, 0), (.5, 0, 1), (-.5, 0, 1), cell(OPEN[name], SQ)); m.quad('openings', (.5, .1, 0), (-.5, .1, 0), (-.5, .1, 1), (.5, .1, 1), cell(OPEN[name], SQ), .7); m.solid((0, .05, .5), (1, .1, 1)); return m
+
+
+def kit():
+    K = dict(DoorDres=door('door_dres'), DoorPlank=door('door_wood'), DoorGreat=door('gate'))
+    m = door('gate'); g = Mesh().add(m, (0, 0, 0), 0, (3.4, 1.5, 4.2)); K['GateLeaves'] = g
+    m = Mesh(); m.beam('gilt', (0, 0, 0), (0, -.42, .06), .05, .05, .6); m.beam('gilt', (0, 0, -.25), (0, -.36, .02), .04, .04, .6); lantern(m, (0, -.42, -.46)); K['WallLamp'] = m
+    m = Mesh(); m.beam('gilt', (0, 0, 0), (0, 0, -.7), .03, .03, .5); lantern(m, (0, 0, -1.25), 1.3); K['HangLamp'] = m
+    m = Mesh(); m.box('ashlar', (0, 0, 0), (.7, .7, .5), 0, .85, .85, 'b'); m.box('wood', (0, 0, .5), (.2, .2, 2.6), 0, .9, .85, 'b'); m.beam('wood', (-.5, 0, 3.0), (.5, 0, 3.0), .12, .14, .9, ends=True); lantern(m, (-.42, 0, 2.42), 1.25); lantern(m, (.42, 0, 2.42), 1.25); m.solid((0, 0, 1.4), (.5, .5, 2.8)); K['LampPost'] = m
+    m = Mesh(); m.box('glyph', (0, 0, 0), (.95, .95, .9), 0, .9, .82, 'b'); m.lathe('gilt', (0, 0, .9), [(.16, 0), (.3, .14), (.52, .36), (.56, .46), (.46, .44)], 8, np.array([.45, .5, .6, .8, .4])); m.lathe('openings', (0, 0, 1.25), [(.42, 0), (.36, .25), (.13, .75), (.01, 1.1)], 6, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'] = [(P, np.broadcast_to([.125, .66], U.shape).copy(), C, N)]; m.solid((0, 0, .7), (.9, .9, 1.4)); K['FireBowl'] = m
+    for c in ('wine', 'ochre', 'indigo', 'rust'):
+        for s in (3, 5):
+            m = Mesh(); w = s/2; cloth(m, [(-w, -.02, .2), (w, -.02, .2), (w, -1.7, -.45), (-w, -1.7, -.45)], c, .12)
+            for g in (-1, 1): m.beam('wood', (g*w*.96, -.02, -.75), (g*w*.96, -1.66, -.46), .07, .08, .8)
+            m.beam('wood', (-w, -1.68, -.45), (w, -1.68, -.45), .07, .08, .8); K[f'Awning{c.title()}{s}'] = m
+        m = Mesh(); cloth(m, [(-1.9, 1.5, 3.0), (1.9, 1.5, 3.0), (1.9, -1.5, 2.55), (-1.9, -1.5, 2.55)], c, .22)
+        for x in (-1.8, 1.8):
+            for y, h in ((1.45, 3.05), (-1.45, 2.6)): m.box('wood', (x, y, 0), (.14, .14, h), 0, .85, .9, 'b')
+        m.box('wood', (0, -1.1, .72), (3.2, .75, .09), 0, .9); m.solid((0, -1.1, .4), (3.2, .75, .8))
+        for x in (-1.4, 1.4): m.box('wood', (x, -1.1, 0), (.1, .6, .72), 0, .7, 1., 'bt')
+        K[f'Stall{c.title()}'] = m
+        m = Mesh(); cloth(m, [(-1.7, 1.3, 2.35), (1.7, 1.3, 2.35), (1.7, -1.3, 2.2), (-1.7, -1.3, 2.2)], c, .3)
+        for x in (-1.62, 1.62):
+            for y in (-1.22, 1.22): m.box('wood', (x, y, 0), (.11, .11, 2.4), 0, .85, 1., 'b')
+        K[f'Pergola{c.title()}'] = m
+    m = Mesh()                                      # palace pavilion: two-tier swept cloth roof
+    for x in (-2.2, 0, 2.2):
+        for y in (-1.6, 1.6): m.box('wood', (x, y, 0), (.2, .2, 3.4), 0, .8, .9, 'b')
+    for z, k in ((2.5, 1.), (4.0, .78)):
+        cloth(m, [(-3*k, 0, z+.95), (3*k, 0, z+.95), (3.3*k, -2.4*k, z+.25), (-3.3*k, -2.4*k, z+.25)], 'wine', .25); t = Mesh(); cloth(t, [(-3*k, 0, z+.95), (3*k, 0, z+.95), (3.3*k, -2.4*k, z+.25), (-3.3*k, -2.4*k, z+.25)], 'wine', .25); m.add(t, yaw=math.pi)
+        for x in (-2.2*k, 2.2*k): m.box('wood', (x, 0, z), (.18, .18, 1.05), 0, .8, 1., 'b')
+    K['Pavilion'] = m
+    m = Mesh(); m.box('ashlar', (0, 0, 0), (2.0, 2.0, 1.2), 0, .9, .92, 'b'); m.box('trim', (0, 0, 1.2), (1.95, 1.95, .3), 0, 1., 1., 'b', [(0, .25), (.5, .25), (.5, .375), (0, .375)]); m.box('wood', (0, 0, 1.5), (.7, .7, 5.2), 0, .9, .8, 'b'); m.beam('wood', (1.2, 0, 6.5), (-4.4, 0, 7.6), .36, .42, .95, ends=True); m.beam('wood', (-.2, 0, 3.6), (-3., 0, 7.1), .26, .3, .9); m.beam('wood', (.3, -.9, 1.5), (.1, 0, 5.4), .2, .22, .8); m.beam('wood', (.3, .9, 1.5), (.1, 0, 5.4), .2, .22, .8); m.beam('wood', (0, -.9, 5.9), (0, .9, 5.9), .3, .34, .9, ends=True); m.beam('bark', (-4.1, 0, 7.4), (-4.1, 0, 3.2), .05, .05, 1.); m.lathe('weave', (-4.1, 0, 2.2), [(.2, 0), (.52, .3), (.45, .85), (.06, 1.2)], 7); m.solid((0, 0, 2.5), (1.6, 1.6, 5)); K['Crane'] = m
+    m = Mesh(); m.lathe('bark', (0, 0, 0), [(.2, 0), (.17, 6.4), (.05, 6.5)], 6, np.array([.5, 1., 1.])); m.lathe('weave', (0, 0, 5.7), [(.21, 0), (.24, .1), (.21, .25)], 6); m.solid((0, 0, 3.2), (.36, .36, 6.4)); K['MooringPost'] = m
+    m = Mesh(); m.box('ashlar', (0, 0, -.2), (.42, .42, 1.25), 0, .85, .75, 'b'); K['RoadPost'] = m
+    K['Skiff'] = boat(5.2, 1.35, .55, 0); s = boat(13.5, 4.0, 1.9, 1); K['Ship'] = s
+    m = Mesh(); m.box('ashlar', (0, 0, 0), (1.9, .62, .5), 0, .9, 1., 'b'); m.solid((0, 0, .25), (1.9, .6, .5)); K['Bench'] = m
+    m = Mesh(); m.lathe('ashlar', (0, 0, 0), [(1.05, 0), (.98, .85), (.74, .85), (.74, .1)], 10, np.array([.7, 1, .9, .3])); m.lathe('water', (0, 0, .45), [(.74, 0), (.01, 0)], 10); [m.box('wood', (g*.95, 0, .6), (.16, .16, 1.9), 0, .9, 1., 'b') for g in (-1, 1)]; m.beam('wood', (-1.2, 0, 2.4), (1.2, 0, 2.4), .18, .2, .9, ends=True); m.lathe('weave', (0, 0, 1.2), [(.16, 0), (.2, .32)], 6); m.solid((0, 0, .45), (1.9, 1.9, .9)); K['Well'] = m
+    m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
+    m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m
+    return K
+
+
+def boat(L, B, D, rig):
+    m = Mesh(); n = 9; S = np.linspace(-1, 1, n); w = lambda s: B/2*(1-abs(s)**2.6)**.7; sheer = lambda s: D*(.55+.45*s*s*(1.1 if s > 0 else .9)); keel = lambda s: -.45*D*(1-abs(s)**3); g = lambda s, t: np.array([s*L/2, t*w(s)*(1.0), sheer(s)])
+    for q in (-1, 1):
+        G = np.array([[np.array([s*L/2*(1 if k else .94), q*w(s)*[.0, .72, 1.][k], [keel(s), keel(s)*.35+sheer(s)*.2, sheer(s)][k]]) for k in (0, 1, 2)] for s in S]); U = np.array([[(s*L/4, k*.45) for k in (0, 1, 2)] for s in S]); m.grid('wood', G, U, np.array([[.4, .75, 1.]]*n), True, q < 0); I = G*[.96, .9, 1.]; I[:, 0, 2] += .12; m.grid('wood', I, U, .6, True, q > 0)
+        for a, b in zip(S, S[1:]): m.beam('trim' if rig else 'wood', g(a, q)+[0, 0, .03], g(b, q)+[0, 0, .03], .1+.06*rig, .12+.08*rig, .9, (.38, .42) if rig else None)
+    if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
+    if rig:
+        m.poly('wood', [(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
+        a, b = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]); m.beam('wood', a, b, .13, .13, .9); c = np.array([-4.7, 0, 3.]); k = 5; T = np.linspace(0, 1, k+1); G = np.array([[(1-v)*(a+(b-a)*u)+v*(a+(c-a)*u)+[0, .9*math.sin(math.pi*u)*math.sin(math.pi*min(1, v+.15)), 0] for u in T] for v in (0, .35, .7, 1.)]); U = np.array([[(u*2, v*2) for u in T] for v in (0, .35, .7, 1.)]); m.grid('sail', G, U, 1., True, False); m.grid('sail', G-[0, .02, 0], U, .8, True, True); m.beam('wood', (.6, 0, 2.9), c, .1, .1, .9)
+        for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
+        m.box('wood', (-4.6, 0, D*.42), (2.2, 2.1, 1.25), 0, .9, .95, 'b'); m.box('weave', (2.6, .3, D*.42), (1.4, 1.2, .8), .3, 1., .8, 'b')
+    return m
+
+
+def terrace(h, rng=None):
+    """What stands on a flat roof: cloth shade, planters, green. Returns placements."""
+    P = np.array(h['poly']); A = h['area']; z = h['at'][2]; g = Polygon(P).buffer(0); r = plan.rnd(h['seed'], 'terrace'); out = []; free = g.buffer(-.55)
+    if free.is_empty or A < 9: return out
+    e = max(range(len(P)), key=lambda i: np.hypot(*(P[(i+1) % len(P)]-P[i]))); yaw = math.atan2(*(P[(e+1) % len(P)]-P[e])[::-1]); used = []
+    def put(name, rad, tries=40, sc=1., y=None):
+        x0, y0, x1, y1 = free.bounds; f = free.buffer(-rad*.75)
+        if f.is_empty: return
+        for _ in range(tries):
+            q = np.array([r.uniform(x0, x1), r.uniform(y0, y1)])
+            if f.contains(Point(q)) and all(np.hypot(*(q-p)) > rad+s for p, s in used): used.append((q, rad)); out.append((name, (*q, z), yaw if y is None else y, sc)); return
+    if A > 24 and r.random() < .72: put('Pergola'+['Wine', 'Wine', 'Rust', 'Ochre', 'Indigo'][int(r.integers(5))], 1.75)
+    if A > 60: put('Pergola'+['Wine', 'Rust', 'Ochre'][int(r.integers(3))], 1.75)
+    for _ in range(int(min(7, 1+A/13))): k = ['Shrub', 'BloomBush', 'PotPalm', 'PalmMid', 'TreeSmall', 'Cypress'][int(r.choice(6, p=[.25, .27, .24, .06, .1, .08]))]; put(k, .75, sc=float(r.uniform(.6, .72) if k in ('PalmMid', 'TreeSmall') else r.uniform(.8, 1.1)), y=float(r.uniform(0, 6)))
+    return out

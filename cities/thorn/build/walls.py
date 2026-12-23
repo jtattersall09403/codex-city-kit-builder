@@ -9,7 +9,7 @@ from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, ringstrip, fin
 from ground import G, district, field, relief
 
-GATES = dict(West=dict(at=(-162., -59.76), way=(-.9, .43)), Coldbrine=dict(at=(-73.17, -154.8), way=(-.70, -.71)), Quay=dict(at=(-13., -94.), way=(1., 0.)))
+GATES = dict(West=dict(at=(-162., -59.76), way=(-1., 0.)), Coldbrine=dict(at=(-74.4, -154.8), way=(0., -1.)), Quay=dict(at=(-13., -94.), way=(1., 0.)))
 THICK = 2.15
 
 
@@ -52,10 +52,10 @@ def run(r, coarse=False):
     w = .55; m.quad('trim', [*A, top], [*B, top], [*(B-n*w), top], [*(A-n*w), top], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)])
     m.quad('plaster', [*(B-n*w), walk], [*(A-n*w), walk], [*(A-n*w), top], [*(B-n*w), top], None, .75); m.quad('flags', [*(A-n*w), walk], [*(B-n*w), walk], [*ib, walk], [*ia, walk], None, .9)
     zi = r['low']-.6; m.quad('plaster', [*ib, zi], [*ia, zi], [*ia, walk], [*ib, walk], None, np.array([.6, .6, .95, .95]))
-    # Merlons, low and broad with painted caps.
-    c = int(L/2.6)
-    for j in range(c):
-        q = A+(B-A)*((j+.5)/c)-n*.28; m.box('plaster', [*q, top], (1.15, .55, .55), math.atan2(*(b-a)[::-1]), .95, .93, 'bt'); m.box('trim', [*q, top+.55], (1.13, .56, .13), math.atan2(*(b-a)[::-1]), 1., .95, 'b', [(0, .03), (.28, .03), (.28, .1), (0, .1)])
+    # A smooth banded parapet inside and out; the fort alone has battlements. Banners between the arches.
+    m.quad('trim', [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], [*ia, walk+.62], [*ib, walk+.62], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)]); m.quad('plaster', [*(ia+n*.3), walk], [*(ib+n*.3), walk], [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], None, .85); m.quad('plaster', [*ib, walk-.02], [*ia, walk-.02], [*ia, walk+.62], [*ib, walk+.62], None, .95)
+    if L > 9 and r['i'] % 2 == 0:
+        for q in (.5,) if L < 16 else (.3, .7): m.quad('cloth', F.at(L*q-.55, H-5.2, .2), F.at(L*q+.55, H-5.2, .2), F.at(L*q+.55, H-1.2, .2), F.at(L*q-.55, H-1.2, .2), cell(skins.CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)]))
     d = (A+B)/2-n*(THICK-lean*.8)/2; m.solid((*((a+b)/2-n*THICK/2), (f0+walk)/2), (L, THICK, walk-f0), math.atan2(*(b-a)[::-1])); m.solid((*((A+B)/2-n*.28), top-.3), (L, .55, 2.2), math.atan2(*(b-a)[::-1]))
     return m
 
@@ -150,7 +150,7 @@ def build():
     for k, g in GATES.items():
         z = float(G(*(gates[k]-np.array(g['way'])*2))); w = np.array(g['way'])
         if 'GreatGate' not in out:
-            m = pylon(13.2, 7.4, 17.5, .62, 1.6, arch=(4.6, 7.4), through=True, wings=True, cap=1.25)
+            m = pylon(13.2, 7.4, 17.5, .62, 1.6, arch=(4.6, 7.4), through=True, wings=False, cap=1.25)
             for s in (-1, 1): m.solid((s*4.3, 0, 3), (3.9, 7.0, 9)); 
             m.solid((0, 0, 11.5), (8.5, 5, 6)); out['GreatGate'] = m
         refs.append(('GreatGate', (*(gates[k]-w*1.2), z), math.atan2(w[1], w[0])+math.pi/2, 1.))

@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import shapely as sh
-from shapely.geometry import shape
+from shapely.geometry import shape, Polygon
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import spsolve
 from scipy.ndimage import map_coordinates
@@ -19,14 +19,21 @@ sys.path.insert(0, str(SITE))
 STEP = 1.0
 X0, Y0, X1, Y1 = -172., -166., -6., -12.
 STAIR = dict(x=(-65.8, -56.2), y=(-100., -60.), low=2.4, high=19.2)
-LEVELS = dict(Hearing=19.2, Market=2.4, Cistern=2.4, WeighYard=2.4, WaterGate=2.4, ShrineCourt=9.,
+QUAY_Z = 1.6; HALL = (-12.6, -117.2, .6, -107.2)
+QUAY = [(-13., -97.), (-14.6, -106.), (-20., -120.5), (-13., -124.), (4., -124.), (9.4, -118.), (9.4, -101.), (6., -97.)]
+LEVELS = dict(GrainYard=2.4, Hearing=19.2, Market=2.4, Cistern=2.4, WeighYard=2.4, WaterGate=2.4, ShrineCourt=9.,
               SmithYard=2.7, NineCourt=3.0, GrainBend=2.4,
               StepsWest=6.6, StepsEast=6.6, CourtWest=15., CourtEast=15.)
 
 
 @lru_cache(1)
 def district():
-    return json.loads((SITE/'blocks/district.json').read_text())
+    """The block plan, with the approved overview's waterfront: the carved hall stands outside the
+    curtain on its own low quay south of the bridge, and its old plot is the grain yard."""
+    d = json.loads((SITE/'blocks/district.json').read_text()); box = lambda *b: json.loads(sh.to_geojson(sh.box(*b)))
+    hall = d['plots']['StoneMarket']; d['spaces']['GrainYard'] = dict(d['spaces']['WeighYard'], footprint=hall['footprint'])
+    d['spaces']['StoneQuay'] = dict(d['spaces']['Bridge'], footprint=json.loads(sh.to_geojson(Polygon(QUAY))))
+    hall['footprint'] = box(*HALL); hall['z'] = QUAY_Z+.15; return d
 
 
 @lru_cache(1)

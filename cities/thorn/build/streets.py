@@ -121,7 +121,7 @@ def build():
     d = district(); groups = {}
     for k, s in d['spaces'].items():
         g = shape(s['footprint']).buffer(.02)
-        if g.centroid.x > -13 or k == 'ClaimsStair': continue
+        if g.centroid.x > -13 or k in ('ClaimsStair', 'StoneQuay'): continue
         groups.setdefault(PAVE.get(k, 'setts'), []).append(g)
     out = {}
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
