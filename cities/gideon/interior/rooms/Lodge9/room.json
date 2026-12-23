@@ -7,4 +7,12 @@
 {"position":[0.413,-0.68,2.693],"color":[1,0.639,0.317],"watts":78,"size":0.511}],"doors":[{"slot":"Saxhleel/entry.9","base":"Leaf","kind":"entry","position":[0,-3.204,0,3.141592653589793],"arrival":[0,-2.107,0.028,0]}],"reserves":[{"role":"berth","position":[1.765,0.408,0.035,0.0],"extent":[0.893,2.105,0.64],"id":"night-berth","was":"nightBerth","built":false},
 {"role":"nightBerthAccess","position":[0.681,0.397,0.037,0.0],"extent":[0.923,0.923,1.868],"id":"night-berth-access","was":"nightBerthAccess","built":false},
 {"role":"watchMarker","position":[-1.322,-0.778,0.036,2.0943951023931953],"extent":[0.717,0.593,1.88],"id":"watch-marker","was":"watchMarker","built":false},
-{"role":"watchMarkerAccess","position":[-1.322,-0.778,0.036,2.0943951023931953],"extent":[0.923,0.923,1.868],"id":"watch-marker-access","was":"watchMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.02,-3.21,0.0],"hi":[3.08,2.99,4.81],"floor":27.3,"headroom":4.81}],"uses":[],"serves":["room-lodge9"],"walls":[]}
+{"role":"watchMarkerAccess","position":[-1.322,-0.778,0.036,2.0943951023931953],"extent":[0.923,0.923,1.868],"id":"watch-marker-access","was":"watchMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.02,-3.21,0.0],"hi":[3.08,2.99,4.81],"floor":27.3,"headroom":4.81}],"uses":[{"use":"eating side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"old ledgers","at":[-0.0,1.75,0.0],"size":[1.5,1.5]},
+{"use":"sealed years","at":[0.875,1.516,0.0],"size":[1.5,1.5]},
+{"use":"water side","at":[-1.75,-0.0,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[1.15,0.0,0.0],"size":[1.5,1.5]},
+{"use":"bed head","at":[1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"ledger table","at":[-1.1,1.36,0.0],"size":[0.8,0.8]},
+{"use":"signal shelf","at":[-2.17,-1.24,0.0],"size":[0.6,0.6]}],"serves":["room-lodge9"],"walls":[]}

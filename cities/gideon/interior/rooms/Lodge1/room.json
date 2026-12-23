@@ -9,4 +9,11 @@
 {"role":"berth","position":[1.156,2.006,0.0011,2.6179938779914944],"extent":[2.06,0.832,0.456],"id":"second-mat","was":"secondMat","built":false},
 {"role":"secondMatAccess","position":[0.32,1.36,0.038,2.6179938779914944],"extent":[0.923,0.923,1.868],"id":"second-mat-access","was":"secondMatAccess","built":false},
 {"role":"routeMarker","position":[-0.47,-1.466,0.035,1.0821041362364843],"extent":[0.512,0.408,1.881],"id":"route-marker","was":"routeMarker","built":false},
-{"role":"routeMarkerAccess","position":[-0.47,-1.466,0.035,1.0821041362364843],"extent":[0.923,0.923,1.868],"id":"route-marker-access","was":"routeMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.02,-3.21,0.0],"hi":[2.98,2.99,4.78],"floor":27.0,"headroom":4.78}],"uses":[],"serves":["room-lodge1"],"walls":[]}
+{"role":"routeMarkerAccess","position":[-0.47,-1.466,0.035,1.0821041362364843],"extent":[0.923,0.923,1.868],"id":"route-marker-access","was":"routeMarkerAccess","built":false}],"zones":[{"zone":"A","lo":[-3.02,-3.21,0.0],"hi":[2.98,2.99,4.78],"floor":27.0,"headroom":4.78}],"uses":[{"use":"eating side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"bed foot","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"boy's tackle","at":[-1.75,-0.0,0.0],"size":[1.5,1.5]},
+{"use":"bed head","at":[-0.0,1.75,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[1.15,0.0,0.0],"size":[1.5,1.5]},
+{"use":"behind the screen","at":[-1.95,1.45,0.0],"size":[1.0,1.0]},
+{"use":"route table","at":[-1.6,-0.96,0.0],"size":[0.8,0.8]}],"serves":["room-lodge1"],"walls":[]}

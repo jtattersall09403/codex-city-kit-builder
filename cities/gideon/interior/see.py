@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))       # first: furnish.py here has the package's name
 from embreex import rtcore_scene as rtcs                                 # noqa: E402
 from embreex.mesh_construction import TriangleMesh                      # noqa: E402
 from furnish import check as fc                                         # noqa: E402
