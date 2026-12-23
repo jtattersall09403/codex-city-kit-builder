@@ -160,6 +160,14 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
         t = 1. if m.lod else m.r.uniform(.78, 1.10)
         m.block('trim', E.at((a + b) / 2, y + depth / 2 - proud + dy, z), E.A, (b - a - (0 if m.lod else .008), depth, h + dz), uv, chamfer, jit * .8, hd,
                 rgb=np.full(3, t) if rgb is None else np.asarray(rgb) * t)
+    if n > 1 and not m.lod and not jit > .02:       # a dark bed behind the joints, so no notch between two stones looks into the hollow wall
+        q, f = chamfer + .012, y - proud
+        a, c = TRIM.rows['stone']
+        uv = [(x0 / 4, c), (x1 / 4, c), (x1 / 4, a), (x0 / 4, a)]
+        if 'f' not in hide:
+            m.poly('trim', [E.at(x0 + q, f + q, z), E.at(x1 - q, f + q, z), E.at(x1 - q, f + q, z + h - q), E.at(x0 + q, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .22)
+        if 'u' not in hide:
+            m.poly('trim', [E.at(x0 + q, f + q, z + h - q), E.at(x1 - q, f + q, z + h - q), E.at(x1 - q, f + depth - (0 if 'b' in hide else q), z + h - q), E.at(x0 + q, f + depth - (0 if 'b' in hide else q), z + h - q)], uv, (0, 0, 1), .22)
 
 
 def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None):
@@ -380,6 +388,8 @@ def loggia(m, E, x, z, w, h, seen=None):
     g = min(h, seen or h)           # the lit screen stops where the painted band hides the opening
     p = [E.at(x - w / 2, .42, z), E.at(x + w / 2, .42, z), E.at(x + w / 2, .42, z + g), E.at(x - w / 2, .42, z + g)]
     m.poly('glow', p, [(0, g), (w, g), (w, 0), (0, 0)], E.A @ (0, -1, 0), .8)
+    if not m.lod:           # a lid on the recess: no light comes up through the joints of the coping
+        m.poly('trim', [E.at(x - w / 2, -.02, z + g), E.at(x + w / 2, -.02, z + g), E.at(x + w / 2, .45, z + g), E.at(x - w / 2, .45, z + g)], [(0, TRIM.rows['stone'][0]), (w / 4, TRIM.rows['stone'][0]), (w / 4, TRIM.rows['stone'][1]), (0, TRIM.rows['stone'][1])], (0, 0, 1), .3)
     if m.lod:
         return
     n = max(1, round(w / 1.0) - 1)

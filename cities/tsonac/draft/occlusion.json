@@ -90,6 +90,17 @@
 "along": "x"
 },
 {
+"inside": "QuarryBunks",
+"at": [
+126089.0,
+148384.0,
+1008.0
+],
+"wide": 790,
+"high": 312,
+"along": "x"
+},
+{
 "inside": "Forge",
 "at": [
 127513.0,
@@ -230,6 +241,17 @@
 ],
 "wide": 598,
 "high": 312,
+"along": "y"
+},
+{
+"inside": "LowerMarket",
+"at": [
+127996.2,
+144000.0,
+513.5
+],
+"wide": 534,
+"high": 347,
 "along": "y"
 },
 {
@@ -473,28 +495,6 @@
 "wide": 310,
 "high": 312,
 "along": "y"
-},
-{
-"inside": "FruitReturn",
-"at": [
-127977.0,
-142768.0,
-496.0
-],
-"wide": 310,
-"high": 312,
-"along": "y"
-},
-{
-"inside": "LowerMarket",
-"at": [
-127996.2,
-144000.0,
-513.5
-],
-"wide": 252,
-"high": 347,
-"along": "x"
 }
 ]
 }

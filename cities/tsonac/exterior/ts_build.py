@@ -1364,7 +1364,10 @@ def links(city):
         for h in v['hosts']:            # a window this room is built against is not lit
             t = city.mesh[h].tri
             if 'glow' in t:
-                blind = lambda q: (lambda c: r[0] < c[0] < r[2] and r[1] - .1 < c[1] < r[3] + .1 and v['z0'] - .5 < c[2] < v['z1'] + .8)(q[..., :3].mean((0, 1)) + q[0, 0, 3:6] * .75)
+                def blind(q):           # wholly behind the room; one that shows past its end stays lit
+                    p = q[..., :3].reshape(-1, 3) + q[0, 0, 3:6] * .75
+                    return (p[:, 0].min() > r[0] and p[:, 0].max() < r[2] and p[:, 1].min() > r[1] - .1 and p[:, 1].max() < r[3] + .1
+                            and v['z0'] - .5 < p[:, 2].mean() < v['z1'] + .8)
                 t['glow'] = [q for q in t['glow'] if not blind(np.asarray(q))]
 
 

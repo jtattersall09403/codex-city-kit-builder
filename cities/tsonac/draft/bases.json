@@ -368,11 +368,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNE.nif",
 "obnd": [
--842,
--916,
+-1244,
+-1189,
 0,
-843,
-915,
+1245,
+1189,
 1241
 ]
 },
@@ -381,11 +381,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNW.nif",
 "obnd": [
--711,
--916,
+-1060,
+-1189,
 0,
-711,
-915,
+1060,
+1189,
 1235
 ]
 },
@@ -394,11 +394,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSE.nif",
 "obnd": [
--841,
--915,
+-1255,
+-1190,
 0,
-842,
-916,
+1256,
+1189,
 1239
 ]
 },
@@ -407,11 +407,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSW.nif",
 "obnd": [
--711,
--915,
+-1048,
+-1201,
 0,
-711,
-916,
+1049,
+1201,
 1232
 ]
 },
@@ -589,10 +589,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround37.nif",
 "obnd": [
--620,
+-682,
 -625,
 -1,
-619,
+682,
 624,
 491
 ]
@@ -616,10 +616,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround25.nif",
 "obnd": [
 -148,
--589,
+-1149,
 0,
 147,
-589,
+1149,
 847
 ]
 },
@@ -667,10 +667,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround43.nif",
 "obnd": [
--299,
+-361,
 -333,
 0,
-299,
+362,
 334,
 127
 ]
@@ -706,10 +706,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround47.nif",
 "obnd": [
--640,
+-799,
 -608,
 -1,
-641,
+798,
 609,
 554
 ]
@@ -823,10 +823,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround87.nif",
 "obnd": [
--599,
+-686,
 -514,
 -1,
-599,
+687,
 513,
 509
 ]
@@ -876,10 +876,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround86.nif",
 "obnd": [
 -659,
--552,
+-639,
 0,
 658,
-553,
+639,
 456
 ]
 },
@@ -889,10 +889,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround85.nif",
 "obnd": [
 -576,
--646,
+-820,
 0,
 576,
-645,
+820,
 605
 ]
 },
@@ -980,10 +980,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround95.nif",
 "obnd": [
 -350,
--562,
+-739,
 -1,
 351,
-561,
+739,
 540
 ]
 },
@@ -993,10 +993,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround96.nif",
 "obnd": [
 -609,
--621,
+-799,
 -1,
 609,
-621,
+798,
 722
 ]
 },
@@ -1005,10 +1005,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround27.nif",
 "obnd": [
--328,
+-386,
 -164,
 -1,
-328,
+386,
 163,
 68
 ]
