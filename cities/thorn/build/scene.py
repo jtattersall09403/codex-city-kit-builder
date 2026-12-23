@@ -77,7 +77,7 @@ def assemble(coarse=False, green=True, shaded=True):
         if lots[k][1] not in ('palace', 'shrine'): solid(m, *lots[k])
         p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
-    o, h = streets.build(); hang += h; o['Rills'] = Mesh(); rills(o['Rills']); own = {k: 'streets' for k in o}
+    o, h = streets.build(); hang += h; rills(o); own = {k: 'streets' for k in o}
     for f in (harbour.bridge, harbour.quayside, harbour.fort): q, h = f(); o |= q; hang += h
     for k, f in (('StoneQuay', harbour.lowquay), ('StiltDeck', harbour.stilts), ('GrainYard', harbour.yard)): o[k], h = f(); hang += h
     q, h = harbour.roads(height); o |= q; hang += h
@@ -125,7 +125,7 @@ def merge(p, B):
 RILLS = [((-134, -96), (-104, -108)), ((-61, -101), (-72, -150)), ((-101, -118), (-62, -128)), ((-92, -102), (-84, -62)), ((-24, -93), (-44, -110)), ((-156, -70), (-112, -88))]
 
 
-def rills(m):
+def rills(out):
     """A stone-kerbed water channel down the middle of the wide streets, flush enough to walk over."""
     from scipy.sparse.csgraph import dijkstra
     from scipy.sparse import coo_matrix
@@ -139,7 +139,7 @@ def rills(m):
         while path[-1] != s and prev[path[-1]] >= 0: path.append(prev[path[-1]])
         P = np.column_stack((X.ravel()[path], Y.ravel()[path])); P = gaussian_filter1d(P, 5, axis=0, mode='nearest')[::3]; far = [not done or min(np.hypot(*(np.concatenate(done)-q).T)) > 1.3 for q in P]; stop = next((i for i, f in enumerate(far) if not f), len(P)); P = P[:stop] if stop > 5 else P[next((i for i, f in enumerate(far) if f), 0):]; flat = np.array([np.ptp(G(q[0]+np.array([-.4, 0, .4, 0]), q[1]+np.array([0, -.4, 0, .4]))) < .16 for q in P]); P = P[flat]
         if len(P) < 6: continue
-        done.append(P); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        done.append(P); m = out[f'Rill_{len(done)}'] = Mesh(); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
         prof = [(-.40, -.02, .7), (-.38, .06, 1.), (-.17, .06, .9), (-.15, .02, .4)]; Z = lambda q: np.maximum(np.asarray(G(q[:, 0], q[:, 1])), 0)
         for g_ in (-1, 1):
             R = np.stack([np.column_stack((P+v*o*g_, Z(P+v*o*g_)+h)) for o, h, _ in prof], 1); m.grid('ashlar', R, np.stack(np.broadcast_arrays(np.array([0, .03, .1, .12])[None], S[:, None]/3), -1), np.broadcast_to([c for *_, c in prof], R.shape[:2]), True, g_ > 0)

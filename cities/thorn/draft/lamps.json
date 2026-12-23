@@ -9,7 +9,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -21,7 +22,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -33,7 +35,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -45,7 +48,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -57,7 +61,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -69,7 +74,8 @@
   "belongs": "curtain",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -81,7 +87,8 @@
   "belongs": "OldKeepReturn1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -93,7 +100,8 @@
   "belongs": "OldKeepReturn1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -105,7 +113,8 @@
   "belongs": "OldKeepReturn1.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -117,7 +126,8 @@
   "belongs": "Nine.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -129,7 +139,8 @@
   "belongs": "Nine.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -141,7 +152,8 @@
   "belongs": "NineReturn1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -153,7 +165,8 @@
   "belongs": "NineReturn1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -165,7 +178,8 @@
   "belongs": "NineReturn1.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -177,7 +191,8 @@
   "belongs": "Canal26.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -189,7 +204,8 @@
   "belongs": "Canal26.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -201,7 +217,8 @@
   "belongs": "TwoLanterns.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -213,7 +230,8 @@
   "belongs": "TwoLanterns.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -225,7 +243,8 @@
   "belongs": "TwoLanternsReturn1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -237,7 +256,8 @@
   "belongs": "TwoLanternsReturn1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -249,7 +269,8 @@
   "belongs": "TwoLanternsReturn1.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -261,7 +282,8 @@
   "belongs": "TollClerk.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -273,7 +295,8 @@
   "belongs": "TollClerk.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -285,7 +308,8 @@
   "belongs": "TollClerkReturn1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -297,7 +321,8 @@
   "belongs": "TollClerkReturn1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -309,7 +334,8 @@
   "belongs": "Canal04.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -321,7 +347,8 @@
   "belongs": "Canal04.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -333,7 +360,8 @@
   "belongs": "Canal04Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -345,7 +373,8 @@
   "belongs": "Canal04Return1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -357,7 +386,8 @@
   "belongs": "Canal04Return1.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -369,7 +399,8 @@
   "belongs": "Canal04Return1.3",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -381,7 +412,8 @@
   "belongs": "Canal27.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -393,7 +425,8 @@
   "belongs": "Canal27.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -405,7 +438,8 @@
   "belongs": "Canal11.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -417,7 +451,8 @@
   "belongs": "Canal11.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -429,7 +464,8 @@
   "belongs": "Canal01.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -441,7 +477,8 @@
   "belongs": "Canal01Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -453,7 +490,8 @@
   "belongs": "Canal01Return1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -465,7 +503,8 @@
   "belongs": "Canal02.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -477,7 +516,8 @@
   "belongs": "Canal02Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -489,7 +529,8 @@
   "belongs": "Canal02Return1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -501,7 +542,8 @@
   "belongs": "Canal25.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -513,7 +555,8 @@
   "belongs": "Canal25Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -525,7 +568,8 @@
   "belongs": "Canal25Return2.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -537,7 +581,8 @@
   "belongs": "Canal25Return2.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -549,7 +594,8 @@
   "belongs": "Canal03.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -561,7 +607,8 @@
   "belongs": "Canal03.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -573,7 +620,8 @@
   "belongs": "Canal03Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -585,7 +633,8 @@
   "belongs": "Canal03Return1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -597,7 +646,8 @@
   "belongs": "HideStore.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -609,7 +659,8 @@
   "belongs": "Canal28.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -621,7 +672,8 @@
   "belongs": "Canal28.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -633,7 +685,8 @@
   "belongs": "Canal08.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -645,7 +698,8 @@
   "belongs": "Canal08Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -657,7 +711,8 @@
   "belongs": "Canal05.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -669,7 +724,8 @@
   "belongs": "Canal05Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -681,7 +737,8 @@
   "belongs": "Canal05Return1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -693,7 +750,8 @@
   "belongs": "Canal24.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -705,7 +763,8 @@
   "belongs": "Canal24Return1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -717,7 +776,8 @@
   "belongs": "Canal14.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -729,7 +789,8 @@
   "belongs": "Canal14.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -741,7 +802,8 @@
   "belongs": "Canal12.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -753,7 +815,8 @@
   "belongs": "Canal12.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -765,7 +828,8 @@
   "belongs": "TearFactors.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -777,7 +841,8 @@
   "belongs": "TearFactors.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -789,7 +854,8 @@
   "belongs": "Canal13.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -801,7 +867,8 @@
   "belongs": "Canal13.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -813,7 +880,8 @@
   "belongs": "DockTavern.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -825,7 +893,8 @@
   "belongs": "DockTavern.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -837,7 +906,8 @@
   "belongs": "GuildGranary.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -849,7 +919,8 @@
   "belongs": "GuildGranary.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -861,7 +932,8 @@
   "belongs": "GuildGranary.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -873,7 +945,8 @@
   "belongs": "Canal06.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -885,7 +958,8 @@
   "belongs": "Canal06.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -897,7 +971,8 @@
   "belongs": "Canal07.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -909,7 +984,8 @@
   "belongs": "Canal07.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -921,7 +997,8 @@
   "belongs": "ResinShop.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -933,7 +1010,8 @@
   "belongs": "ResinShop.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -945,7 +1023,8 @@
   "belongs": "ResinShopReturn1.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -957,7 +1036,8 @@
   "belongs": "ResinShopReturn1.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -969,7 +1049,8 @@
   "belongs": "Vicecanons.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -981,7 +1062,8 @@
   "belongs": "Vicecanons.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -993,7 +1075,8 @@
   "belongs": "Canal19.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1005,7 +1088,8 @@
   "belongs": "Canal19.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1017,7 +1101,8 @@
   "belongs": "Canal09.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1029,7 +1114,8 @@
   "belongs": "Canal09.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1041,7 +1127,8 @@
   "belongs": "Cardruhn.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1053,7 +1140,8 @@
   "belongs": "Cardruhn.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1065,7 +1153,8 @@
   "belongs": "WestForge.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1077,7 +1166,8 @@
   "belongs": "WestForge.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1089,7 +1179,8 @@
   "belongs": "Canal15.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1101,7 +1192,8 @@
   "belongs": "Canal15.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1113,7 +1205,8 @@
   "belongs": "Canal16.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1125,7 +1218,8 @@
   "belongs": "Canal16.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1137,7 +1231,8 @@
   "belongs": "Canal17.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1149,7 +1244,8 @@
   "belongs": "Canal18.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1161,7 +1257,8 @@
   "belongs": "Canal18.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1173,7 +1270,8 @@
   "belongs": "Canal18.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1185,7 +1283,8 @@
   "belongs": "Canal18.3",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1197,7 +1296,8 @@
   "belongs": "Canal23.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1209,7 +1309,8 @@
   "belongs": "Canal23.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1221,7 +1322,8 @@
   "belongs": "Canal20.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1233,7 +1335,8 @@
   "belongs": "Canal20.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1245,7 +1348,8 @@
   "belongs": "Riana.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1257,7 +1361,8 @@
   "belongs": "Riana.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1269,7 +1374,8 @@
   "belongs": "Canal21.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1281,7 +1387,8 @@
   "belongs": "Canal21.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1293,7 +1400,8 @@
   "belongs": "Canal10.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1305,7 +1413,8 @@
   "belongs": "Canal10.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1317,7 +1426,8 @@
   "belongs": "Canal22.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1329,7 +1439,8 @@
   "belongs": "Canal22.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1341,7 +1452,8 @@
   "belongs": "GatePier.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1353,7 +1465,8 @@
   "belongs": "MothBarracks.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1365,7 +1478,8 @@
   "belongs": "MothBarracks.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1377,7 +1491,8 @@
   "belongs": "MothCaptain.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1389,7 +1504,8 @@
   "belongs": "MothCaptain.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1401,7 +1517,8 @@
   "belongs": "MothArms.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1413,7 +1530,8 @@
   "belongs": "MothArms.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1425,7 +1543,8 @@
   "belongs": "MothBond.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1437,7 +1556,8 @@
   "belongs": "MothBond.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1449,7 +1569,8 @@
   "belongs": "Canal17Stilt.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1461,7 +1582,8 @@
   "belongs": "Canal18Stilt.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1473,7 +1595,8 @@
   "belongs": "Canal23Stilt.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1485,7 +1608,8 @@
   "belongs": "Canal16Stilt.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1497,7 +1621,8 @@
   "belongs": "OldKeep.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1509,7 +1634,8 @@
   "belongs": "OldKeep.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoHangLamp",
@@ -1521,7 +1647,8 @@
   "belongs": "Ulvarys.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoWallLamp",
@@ -1533,7 +1660,8 @@
   "belongs": "Ulvarys.1",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1545,7 +1673,8 @@
   "belongs": "Ulvarys.2",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoHangLamp",
@@ -1557,7 +1686,8 @@
   "belongs": "MerchantHall.0",
   "radius": 256,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1569,7 +1699,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1581,7 +1712,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1593,7 +1725,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1605,7 +1738,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1617,7 +1751,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1629,7 +1764,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1641,7 +1777,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1653,7 +1790,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1665,7 +1803,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1677,7 +1816,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1689,7 +1829,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1701,7 +1842,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1713,7 +1855,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1725,7 +1868,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1737,7 +1881,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1749,7 +1894,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1761,7 +1907,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1773,7 +1920,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1785,7 +1933,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1797,7 +1946,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1809,7 +1959,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1821,7 +1972,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoLampPost",
@@ -1833,7 +1985,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1845,7 +1998,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1857,7 +2011,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  },
  {
   "key": "ARGThoFireBowl",
@@ -1869,7 +2024,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1881,7 +2037,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1893,7 +2050,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoFireBowl",
@@ -1905,7 +2063,8 @@
   "belongs": "street",
   "radius": 420,
   "shadow": false,
-  "flame": true
+  "flame": true,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1917,7 +2076,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1929,7 +2089,8 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": true
  },
  {
   "key": "ARGThoLampPost",
@@ -1941,6 +2102,7 @@
   "belongs": "street",
   "radius": 340,
   "shadow": false,
-  "flame": false
+  "flame": false,
+  "light": false
  }
 ]

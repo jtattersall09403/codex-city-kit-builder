@@ -30,6 +30,7 @@ def quaywall(m, P, z, foot=-3.2, gaps=(), mat='ashlar', strip='key', parapet=())
             m.quad(mat, [*q(O, t0), foot], [*q(O, t1), foot], [*q(P, t1), z-.7], [*q(P, t0), z-.7], None, [.38, .38, .9, .9])
         v0, v1 = TRIM[strip][:2]; m.quad('trim', [*P[i], z-.7], [*P[j], z-.7], [*P[j], z-.2], [*P[i], z-.2], [(0, v0), (u, v0), (u, v1), (0, v1)], .9)
         C, I = inset(P, -.12), inset(P, .5); m.quad('ashlar', [*C[i], z-.2], [*C[j], z-.2], [*C[j], z+.04], [*C[i], z+.04]); m.quad('ashlar', [*C[i], z+.04], [*C[j], z+.04], [*I[j], z+.04], [*I[i], z+.04]); m.quad('ashlar', [*P[i], z-.2], [*P[j], z-.2], [*C[j], z-.2], [*C[i], z-.2], None, .5)
+        e_ = (P[j]-P[i])/L; b_ = np.array([-e_[1], e_[0]]); m.hull([[*(R+b_*d), h] for R in (P[i], P[j]) for d, h in ((-.33, foot), (0, z), (.5, z), (.5, foot))])
         if i in parapet: low(m, P[i], P[j], z)
 
 

@@ -109,15 +109,27 @@ def spaces(p, B):
     return out
 
 
-def light_load(p, lamps):
-    """Most lamps reaching any one spot, and any one model (six and four at the most, light-kit.md 4.5)."""
-    from scipy.spatial import cKDTree
-    L = np.array([l['at'] for l in lamps]); R = np.array([l['radius'] for l in lamps]); reach = [int((np.hypot(*(L[:, :2]-q[:2]).T) < R).sum()) for q in L]; worst = {}
+def pools(p):
+    """Still water in basins: the held water surface goes at this level."""
+    out = []
+    for r in p.refs:
+        q = p.pieces[r[0]].merged().get('water')
+        if q is None: continue
+        P = q[0]; n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); P = P[n[:, 2] > .9*np.linalg.norm(n, axis=1)]
+        if len(P): v = P.reshape(-1, 3); out.append(dict(role='water', key=PRE+r[0], at=world(np.array(r[1])+[*(v[:, :2].min(0)+v[:, :2].max(0))/2, v[:, 2].max()]), size=(np.ptp(v[:, :2], axis=0)*r[3]).round(2).tolist()))
+    return out
+
+
+def choose_lights(p, lamps):
+    """Every lamp glows; one casts a light only while no model near it would take more than four."""
+    B = []
     for r in p.refs:
         if planting(r) or r[0] in STAND_IN: continue
-        lo, hi = p.pieces[r[0]].bounds(); k = (np.abs(hi)+np.abs(lo)).max() if r[2] else 0; a, b = (np.array(world(np.array(r[1])+lo-k*(r[2] != 0))), np.array(world(np.array(r[1])+hi+k*(r[2] != 0)))); d = np.linalg.norm(np.maximum(np.maximum(a-L, L-b), 0), axis=1); n = int((d < R).sum())
-        if n > 4: worst[r[4]+'/'+r[0]] = n
-    return max(reach), worst
+        lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); X = np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])]) @ np.array([[c, s], [-s, c]])*r[3]+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*r[3]]), *world([*X.max(0), r[1][2]+hi[2]*r[3]])))
+    B = np.array(B); n = np.zeros(len(B), int); rank = dict(FireBowl=0, LampPost=1)
+    for l in sorted(lamps, key=lambda l: (rank.get(l['key'][6:], 2), l['at'])):
+        q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < l['radius']; l['light'] = bool((n[hit] < 4).all()); n[hit] += l['light']
+    L = [l for l in lamps if l['light']]; A = np.array([l['at'] for l in L]); R = np.array([l['radius'] for l in L]); return len(L), int(n.max()), max(int((np.linalg.norm(A-q, axis=1) < R).sum()) for q in A)
 
 
 def far(p):
@@ -127,7 +139,7 @@ def far(p):
     names = {r[0] for r in p.refs if not planting(r) and r[0] not in STAND_IN}; out = {}
     for k in sorted(names):
         lo, hi = p.pieces[k].bounds()
-        if np.ptp(np.stack([lo, hi]), 0).max()*U <= 512 or k not in q.pieces or k.startswith(('Pave', 'Paddy', 'Rills', 'TollRoad', 'SouthRoad')): continue
+        if np.ptp(np.stack([lo, hi]), 0).max()*U <= 512 or k not in q.pieces or k.startswith(('Pave', 'Paddy', 'Rill_', 'TollRoad', 'SouthRoad')): continue
         m = coarse.trim(q.pieces[k])
         if m.count: out[k] = m
     return out
@@ -135,10 +147,10 @@ def far(p):
 
 def run(models=False):
     t = time.time(); OUT.mkdir(exist_ok=True); p = scene.assemble(); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
-    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()]])
-    lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; save('lamps.json', lamps); spot, over = light_load(p, lamps); print('lamps at one spot', spot, '; models over four', len(over), sorted(over.items(), key=lambda v: -v[1])[:12])
+    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
+    lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; lit, most, spot = choose_lights(p, lamps); save('lamps.json', lamps); print(lit, 'of', len(lamps), 'lamps cast light; most on one model', most, ', at one spot', spot)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
-    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), planting=len(green), doors=len(doors), lamps=len(lamps), spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases)))
+    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases)))
     save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
     if models:
         import files; files.write(p, lod, bases)

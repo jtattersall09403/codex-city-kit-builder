@@ -4224,17 +4224,69 @@
    392
   ]
  },
- "ARGThoRills": {
-  "edid": "ARGThoRills",
+ "ARGThoRill_1": {
+  "edid": "ARGThoRill_1",
   "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoRills.nif",
+  "model": "Argonia\\Thorn\\ARGThoRill_1.nif",
   "obnd": [
-   -4560,
-   -2964,
+   -991,
+   -433,
    0,
-   4560,
-   2964,
-   117
+   991,
+   433,
+   36
+  ]
+ },
+ "ARGThoRill_2": {
+  "edid": "ARGThoRill_2",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoRill_2.nif",
+  "obnd": [
+   -759,
+   -1678,
+   0,
+   759,
+   1678,
+   28
+  ]
+ },
+ "ARGThoRill_3": {
+  "edid": "ARGThoRill_3",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoRill_3.nif",
+  "obnd": [
+   -257,
+   -75,
+   0,
+   257,
+   76,
+   7
+  ]
+ },
+ "ARGThoRill_4": {
+  "edid": "ARGThoRill_4",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoRill_4.nif",
+  "obnd": [
+   -644,
+   -580,
+   0,
+   643,
+   579,
+   6
+  ]
+ },
+ "ARGThoRill_5": {
+  "edid": "ARGThoRill_5",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoRill_5.nif",
+  "obnd": [
+   -1482,
+   -760,
+   -1,
+   1483,
+   759,
+   77
   ]
  },
  "ARGThoGateLeaves": {
