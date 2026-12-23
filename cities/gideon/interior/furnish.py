@@ -5,6 +5,7 @@ draws each into work/see/<Room>, with its plan. A room is a short list of groups
 sleeping corner, a table with its seats, a wall of stores), told who it is for. Nothing here gives a position in the room: a part is named once in
 `uses`, and everything stands by a part or by another thing.
 """
+import collections
 import json
 import re
 import sys
@@ -19,9 +20,20 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]
 from furnish import check as fc                                          # noqa: E402
 from furnish.put import needs                                            # noqa: E402
-import standin                                                           # noqa: E402
 
 ROOMS = {}
+KINDS = dict(Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25='office', Home28='inn', Home39='works', BathInn='inn', HomeCompany='office', Dibellaseum='temple', Vesting='store', Custody='guard', Archive='office', HearingHall='hall',
+             CouncilSeat='hall', RuctionHall='ring')                                   # how full a room is meant to be goes by this; the rest are homes
+OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')]}
+PIECES = fc.table()['pieces']
+WORDS = {                                          # the words the rooms are written in: the shared table's, or a run of goods where the thing itself is a loose one
+    'bed': 'narrow bed', 'good bed': 'fine narrow bed', 'good chair': 'fine chair', 'plain stool': 'high stool', 'plain bench': 'long bench', 'settle': 'long bench',
+    'candle': 'table candle', 'table lamp': 'table candle', 'standing lamp': 'candle stand', 'wall lamp': 'wall candle', 'ceiling lamp': 'candle lantern', 'hanging lantern': 'candle lantern',
+    'table': 'square table', 'side table': 'end table', 'low table': 'end table', 'work bench': 'narrow table', 'low cupboard': 'dresser', 'show case': 'fine chest', 'standing shelf': 'mid shelf',
+    'small crate': 'crate', 'large crate': 'crate', 'sack pile': 'sack', 'small barrel': 'store barrel', 'basket': 'deep basket', 'small stove': 'brazier', 'iron pot': 'iron cooking pot', 'slate': 'small hanging',
+    'shield': 'row tools .6 @1.6', 'crossed blades': 'row tools .8 @1.6', 'quern': 'row kitchen .7',
+    'bucket': 'row household .5', 'tub': 'row household .8', 'timber stack': 'row stores 1.6', 'bale': 'row stores .9', 'plant pot': 'row household .5', 'lectern': 'end table', 'easel': 'row household .7',
+    'tool rail': 'row tools 1 @1.5', 'pan rail': 'row kitchen 1 @1.5', 'candle rack': 'row household .8 @1.7', 'hanging cloth': 'row clothes 1 @1.6', 'hanging net': 'row tools 1 @1.6'}
 HOLDS = {'store barrel': 'food', 'cupboard': 'kitchen', 'dresser': 'kitchen', 'wardrobe': 'clothes', 'chest of drawers': 'clothes'}
 SMALLER = {'long table': 'square table', 'square table': 'round table', 'round table': 'end table', 'fine square table': 'fine round table', 'narrow table': 'end table', 'desk': 'end table', 'long bench': 'chair', 'chair': 'high stool',
            'fine chair': 'chair', 'armchair': 'fine chair', 'bookcase': 'low shelf', 'mid shelf': 'low shelf', 'low shelf': 'small low shelf', 'small low shelf': 'wall shelf', 'wardrobe': 'chest of drawers', 'chest of drawers': 'night table',
@@ -137,7 +149,7 @@ class Fit:
             part, what = (q.strip() for q in head.split(mark))
             what, _, lock = what.partition(' #')
             pre, word = what.split(' ', 1) if mark == ' < ' else ('', what)
-            what = f"{pre} {'chair' if word == 'plain stool' and mark == ' < ' else standin.WORDS.get(word, word)}".strip() + (f' #{lock}' if lock else '')
+            what = f"{pre} {'chair' if word == 'plain stool' and mark == ' < ' else WORDS.get(word, word)}".strip() + (f' #{lock}' if lock else '')
             if part in ('walls', 'more'):              # kept for wherever a wall is found blank, or a floor bare
                 self.kept.append((part, what, tail))
                 continue
@@ -155,7 +167,7 @@ class Fit:
                 side, seat = what.split(' ', 1)
                 who, _, why = tail.partition(', ')
                 put = dict(at=first[part], side=side.rstrip('<>'), **({'slide': -.9 if side[-1] == '<' else .9} if side[-1] in '<>' else {}))
-                self.add(new('seat'), seat, 'seat', put, why, must=True, user=who)
+                self.add(new('seat'), seat, 'seat', put, why or f'a place at the {part}', must=True, user=who)
             elif what.startswith('row '):
                 *kind, wide = what[4:].split()
                 height = None
@@ -164,7 +176,7 @@ class Fit:
                 self.row(new('goods'), part, ' '.join(kind), float(wide), tail, along='middle', height=height)
             else:
                 what, _, lock = what.partition(' #')
-                q = standin.table()['pieces'][what]
+                q = PIECES[what]
                 kind, i = q['kind'], new(what)
                 role = 'light' if q.get('light') else {'shelf': 'store', 'hearth': 'station', 'small': 'dressing', 'hung': 'dressing', 'over': 'dressing', 'rug': 'dressing'}.get(kind, kind)
                 more = dict(user=self.owner) if kind in ('station', 'table') and must else {}
@@ -172,7 +184,7 @@ class Fit:
                     more = dict(owner=self.owner, lock=int(lock or 0), contents=HOLDS.get(what, 'household'))
                 if kind == 'seat':
                     who, _, tail = tail.partition(', ')
-                    more = dict(user=who)
+                    more, tail = dict(user=who), tail or f'a seat at the {part}'
                 if kind == 'over':
                     put = dict(over=part, where=[.5, .5])
                 elif kind == 'hung':
@@ -212,7 +224,7 @@ class Fit:
         self.things = [r for r in self.things if r['id'] not in gone and not {r['put'].get(k) for k in ('on', 'at')} & gone]
 
     def lit(self, piece):
-        return bool(standin.table()['pieces'][piece].get('light'))
+        return bool(PIECES[piece].get('light'))
 
     def write(self):
         self.spread()
@@ -228,7 +240,8 @@ class Fit:
         # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
         if self.things:
-            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, about=self.about, things=self.things, left_free=self.free)))
+            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, things=self.things,
+                                                              left_free=[*self.free, *(dict(id=f"{r['id']}-full", at=r['id'], why='its weapons are fixed to it') for r in self.things if r.get('piece') == 'weapon rack'), *OPEN.get(self.name, [])])))
 
 
 # ---------------------------------------------------------------- the reed lodges
@@ -613,17 +626,18 @@ def SaltHold():
 
 # ---------------------------------------------------------------- the houses: what each part is for, until their furniture is in the table
 # Each shape names its places once: (x, y, floor, width, depth, the wall it is against). The stair goes up the north side, the fire is at the west end.
-ROW = dict(fire=(-3.5, -.3, 0, 1.2, 1.6, 'w'), bench=(-3.0, -.7, 0, 2.0, 1.2, 's'), hall=(0, -.7, 0, 2.4, 1.2, 's'), north=(2.3, .7, 0, 2.6, 1.4, 'n'), south=(2.9, -.7, 0, 2.6, 1.4, 's'),
-           end=(3.9, .1, 0, 1.3, 2.4, 'e'), bed=(-3.0, -.5, 3.4, 2.4, 1.7, 's'), head=(-3.9, .5, 3.4, 1.4, 1.6, 'w'), landing=(.2, -.8, 3.4, 3.0, 1.1, 's'), upnorth=(3.4, .7, 3.4, 2.2, 1.3, 'n'),
+# the stair cuts a narrow house in two: what needs room stands in its east part, the bed along the end wall upstairs, and only hung things by the stair
+ROW = dict(fire=(-3.5, -.3, 0, 1.2, 1.6, 'w'), bench=(1.8, .6, 0, 1.7, 1.5, 'n'), hall=(0, -.7, 0, 2.4, 1.2, 's'), north=(3.5, .75, 0, 2.0, 1.3, 'n'), south=(2.9, -.7, 0, 2.6, 1.4, 's'),
+           end=(3.9, .1, 0, 1.3, 2.4, 'e'), bed=(-3.6, -.4, 3.4, 1.9, 1.9, 'w'), head=(-3.0, -.95, 3.4, 1.2, .9, 's'), landing=(.2, -.8, 3.4, 3.0, 1.1, 's'), upnorth=(3.4, .7, 3.4, 2.2, 1.3, 'n'),
            upsouth=(3.6, -.7, 3.4, 2.0, 1.3, 's'), upend=(3.9, 0, 3.4, 1.3, 2.4, 'e'))
 SHAPES = dict(
     row=ROW,
     long={**ROW, 'fire': (-5.1, -.2, 0, 1.2, 1.6, 'w'), 'bench': (-4.2, -.8, 0, 2.6, 1.2, 's'), 'hall': (-1.4, -.8, 0, 2.4, 1.2, 's'), 'north': (2.2, .7, 0, 2.6, 1.4, 'n'), 'south': (4.0, -.8, 0, 2.6, 1.4, 's'),
           'end': (5.5, 0, 0, 1.3, 2.4, 'e'), 'bed': (4.8, -.5, 3.4, 2.4, 1.7, 's'), 'head': (5.0, .7, 3.4, 2.2, 1.3, 'n'), 'landing': (0, -.8, 3.4, 3.0, 1.1, 's'), 'upnorth': (-4.6, .7, 3.4, 2.2, 1.3, 'n'),
           'upsouth': (-5.0, -.8, 3.4, 2.2, 1.3, 's'), 'upend': (-5.5, 0, 3.4, 1.3, 2.4, 'w')},
-    single=dict(fire=ROW['fire'], bench=ROW['bench'], hall=ROW['hall'], west=(-3.2, .8, 0, 2.0, 1.3, 'n'), north=(-.3, .8, 0, 2.8, 1.3, 'n'), bed=(3.0, .5, 0, 2.4, 1.7, 'n'), south=ROW['south'], end=ROW['end']),
-    small=dict(west=(-2.4, -.2, 0, 1.2, 1.8, 'w'), front=(-1.3, -.8, 0, 2.2, 1.2, 's'), sink=(1.4, .1, 0, 1.6, 1.4, 'n'), end=(2.4, 0, 0, 1.2, 2.2, 'e'), bed=(-1.5, -.5, 3.4, 2.4, 1.7, 's'),
-               head=(-2.4, .5, 3.4, 1.2, 1.6, 'w'), upsouth=(1.5, -.8, 3.4, 2.2, 1.2, 's'), upend=(2.4, .3, 3.4, 1.2, 2.0, 'e')),
+    single=dict(fire=ROW['fire'], bench=(-3.0, -.7, 0, 2.0, 1.2, 's'), hall=ROW['hall'], west=(-3.2, .8, 0, 2.0, 1.3, 'n'), north=(-.3, .8, 0, 2.8, 1.3, 'n'), bed=(3.0, .5, 0, 2.4, 1.7, 'n'), south=ROW['south'], end=ROW['end']),
+    small=dict(west=(-2.4, -.2, 0, 1.2, 1.8, 'w'), front=(2.45, .75, 0, 1.2, 1.3, 'e'), sink=(1.3, .3, 0, 1.4, 1.4, 'n'), end=(2.5, -.5, 0, 1.1, 1.3, 'e'), bed=(-2.1, -.4, 3.4, 1.8, 1.9, 'w'),
+               head=(-1.5, -.95, 3.4, 1.2, .9, 's'), upsouth=(1.5, -.8, 3.4, 2.2, 1.2, 's'), upend=(2.4, .3, 3.4, 1.2, 2.0, 'e')),
     square=dict(fire=(-2.1, -1.1, 0, 1.4, 1.8, 'w'), bench=(-1.5, -2.0, 0, 2.2, 1.4, 's'), table=(.6, -.2, 0, 2.2, 2.0, None), east=(2.4, -.2, 0, 1.3, 2.6, 'e'), corner=(2.0, 2.2, 0, 1.9, 1.5, 'n'), door=(2.4, -2.4, 0, 1.2, 1.2, 'e'),
                 bed=(-1.5, -2.0, 3.4, 2.4, 1.9, 's'), head=(-2.4, -.3, 3.4, 1.3, 2.0, 'w'), upsouth=(1.6, -2.2, 3.4, 2.4, 1.5, 's'), upend=(2.4, .4, 3.4, 1.3, 2.8, 'e')),
     deep=dict(fire=(-3.6, -.2, 0, 1.5, 1.8, 'w'), bench=(-3.2, -2.1, 0, 2.4, 1.5, 's'), back=(-3.6, 2.2, 0, 1.8, 1.5, 'n'), table=(-.8, -.4, 0, 2.4, 2.0, None), south=(2.8, -2.2, 0, 2.6, 1.5, 's'), east=(3.9, 0, 0, 1.4, 2.8, 'e'),
@@ -837,8 +851,31 @@ def settle(name):
 
     def look(rows, whole=False):
         fc.blank = blank if whole else lambda *a: []
-        bad, room = fc.check(rec, dict(fit, things=[dict(r, put=dict(r['put'])) for r in rows]), solids, pieces=pieces, drawn=drawn)
-        return [(i, w) for i, w in bad if whole or not any(q in w for q in SOFT) or 'lights reach' in w], room
+        bad, room = fc.check(rec, dict(fit, left_free=[f for f in fit['left_free'] if not f['id'].endswith('-full') or f['at'] in {r['id'] for r in rows}], things=[dict(r, put=dict(r['put'])) for r in rows]), solids, pieces=pieces, drawn=drawn)
+        bad = [(i, w) for i, w in bad if whole or not any(q in w for q in SOFT) or 'lights reach' in w]
+        for i, t in room.things.items():
+            lo, hi = min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
+            if any(lo - .1 < e[2] < hi + .1 and np.linalg.norm(np.maximum(np.abs(np.array(e[:2]) - t.middle()) - [t.half(np.array(d)) for d in ((1., 0), (0, 1.))], 0)) < .35 for e in eyes):
+                bad.append((i, 'a person standing there would have it in their face'))
+            if t.piece['kind'] == 'hung' and hearth is not None and abs(lo - hearth[2]) < 2 and np.linalg.norm(t.middle() - hearth[:2]) < 1.15:
+                bad.append((i, 'it hangs over the mouth of the fire'))
+        return bad, room
+
+    eyes = [v[0] for v in rec['views'].values()]
+    hearth = np.array([*HEARTHS[name], .15]) if name in HEARTHS else None
+
+    def goal(room):
+        """How many things make it as full as a well filled room of Skyrim's, not as its barest."""
+        n, least, most = fc.fullness(room, KINDS.get(name, 'home'))
+        return n, least + .6 * (most - least)
+
+    def bare(rows):
+        """The stretches of wall over 1.5 m with nothing on them, the longest first."""
+        fc.BLANK, was = 1.5, fc.BLANK
+        try:
+            return [(z, side) for z, side, *_ in sorted(blank(rec, look(rows)[1]), key=lambda q: -q[2])]
+        finally:
+            fc.BLANK = was
 
     parts = {u['use']: u for u in rec['uses']}
 
@@ -861,6 +898,14 @@ def settle(name):
             word = SMALLER[word]
             for put in walls(dict(r, piece=word)):
                 yield put, dict(r, put=put, piece=word)
+        if r.get('piece') in ('standing shelf', 'mid shelf', 'low shelf', 'bookcase', 'end table') and 'against' in r['put'] and r['role'] != 'container':
+            hung = {k: v for k, v in r['put'].items() if k in ('in', 'along')}       # no floor for it: a shelf on that wall
+            for put in walls(dict(r, piece='wall shelf', put=dict(hung, hung=r['put']['against'], height=1.5))):
+                yield put, dict(r, put=put, piece='wall shelf')
+        if r['role'] == 'goods' and 'against' in r['put'] and r['goods'] in ('for sale', 'household', 'kitchen', 'tools', 'clothes'):
+            hung = {k: v for k, v in r['put'].items() if k in ('in', 'along')}
+            for put in walls(dict(r, put=dict(hung, hung=r['put']['against'], height=1.55))):
+                yield put, dict(r, put=put, wide=min(r['wide'], 1.))
 
     def lights(rows):
         at = [np.array(l['at']) for l in fc.lamps(rec) if l['kind'] != 'daylight']
@@ -893,9 +938,15 @@ def settle(name):
                                 if abs(at - box['at'][i]) < box['size'][i] / 2 + 1.2:
                                     yield {**rest, key: side, 'in': f"zone:{z['zone']}", 'along': round(float(v), 2), **({'height': w['height']} if w.get('height') else {})}
         if 'fills' in w:
-            for back in (0, .1, .2, .3):
-                for head in ('right', 'left'):
-                    yield {**w, 'back': back, 'head': head}
+            for slide in (0, .3, -.3, .6, -.6):
+                for back in (0, .15, .3):
+                    yield {**w, 'back': back, 'slide': slide}
+            near = min(parts, key=lambda u: np.linalg.norm(np.array(parts[u]['at']) - next(q['position'][:3] for q in rec['reserves'] if q['id'] == w['fills'])))
+            for z in [q['zone'] for q in rec['zones'] if abs(q['lo'][2] - parts[near]['at'][2]) < 1]:
+                for side in 'wesn':
+                    for v in np.linspace(0, 1, 9):
+                        for proud in (0, .12, .22):    # a sill's brackets may stand out over it
+                            yield {'against': side, 'in': f'zone:{z}', 'along': round(float(v), 2), 'berth': w['fills'], **({'off': proud} if proud else {})}
         if 'over' in w:
             for foot in ({}, {'foot': 2.0}):
                 for u in (.5, .2, .8, 0, 1):
@@ -915,7 +966,26 @@ def settle(name):
                 for v in (0, -.6, .6, -1, 1):
                     yield {**w, 'side': q, 'slide': v, **({'faces': 'away', 'gap': .02} if r['piece'] == 'high stool' else {})}      # a round stool is got onto from the room
 
-    laid, out, left = [], [], sorted(fit['things'], key=lambda r: (0 if 'fills' in r['put'] else 1 if r.get('must') and r['role'] != 'seat' else 2 if r['role'] == 'seat' or not r['put'].get('over') else 3) + 2 * (r['role'] == 'light'))
+    laid = []
+
+    def try_(r, parts_):
+        room = Room(rec, world, pieces['pieces'])
+        for q in laid:
+            if q['role'] != 'goods' or set(q['put']) & {'against', 'hung'}:
+                room.put(q)
+        there = [fc.Laid(t) for t in room.things.values()]
+        for part in parts_:
+            for w, q in ways(dict(r, put={**r['put'], 'in': part})):
+                try:
+                    t = fc.Laid(room.put(q))
+                except Unput:
+                    continue
+                if any(o.flat == t.flat and t.t.on != o.t.id and t.crosses(o) > fc.SKIN for o in there):
+                    continue
+                if not look([*laid, q])[0]:
+                    return q
+
+    out, left = [], sorted(fit['things'], key=lambda r: (0 if 'fills' in r['put'] else 1 if r.get('must') and r['role'] != 'seat' else 2 if r['role'] == 'seat' or not r['put'].get('over') else 3) + 2 * (r['role'] == 'light'))
     names = {r['id'] for r in left}
     while left:
         r = next((r for r in left if not {n for n in needs(r)} & names - {q['id'] for q in laid}), None)
@@ -923,7 +993,7 @@ def settle(name):
             out += [f"{r['id']}: what it goes with is not there" for r in left]
             break
         left.remove(r)
-        why, room = None, Room(rec, world, pieces['pieces'])
+        why, said, room = None, collections.Counter(), Room(rec, world, pieces['pieces'])
         for q in laid:
             if q['role'] != 'goods' or set(q['put']) & {'against', 'hung'}:
                 room.put(q)
@@ -949,22 +1019,18 @@ def settle(name):
                 laid.append(q)
                 break
             why = why or '; '.join(f'{i}: {w}' for i, w in bad)
+            said['; '.join(w for _, w in bad)] += 1
         else:
-            out.append(f"{'MUST ' if r.get('must') else ''}{r['id']} left out: {why}")
+            u = parts.get(r['put'].get('in'))
+            q = try_(r, sorted((k for k in parts if k != r['put']['in'] and abs(parts[k]['at'][2] - u['at'][2]) < 1), key=lambda k: np.linalg.norm(np.array(parts[k]['at']) - u['at']))[:3]) if u and set(r['put']) & {'against', 'hung'} else None
+            if q:                                      # no room for it in its own place: the nearest other one on that floor
+                laid.append(q)
+                continue
+            out.append(f"{'MUST ' if r.get('must') else ''}{r['id']} left out: {why} || {said.most_common(2)}")
     more, spare = [], [k for k in fit_.kept if k[2] not in {r.get('why') for r in laid}]
 
-    def try_(r, parts_, far=9):
-        for part in parts_:
-            for w, q in ways(dict(r, put={**r['put'], 'in': part})):
-                try:
-                    Room(rec, world, pieces['pieces']).put(q)
-                except Unput:
-                    continue
-                if not look([*laid, q])[0]:
-                    return q
-
-    for _ in range(12):                                # a blank wall gets the next thing kept for one
-        blanks = [(z, side) for z, side, *_ in blank(rec, fc.check(rec, dict(fit, things=laid), solids, pieces=pieces, drawn=drawn)[1])]
+    for _ in range(16):                                # a blank wall gets the next thing kept for one
+        blanks = bare(laid)
         done = False
         for kept in [k for k in spare if k[0] == 'walls']:
             for z, side in blanks:
@@ -978,7 +1044,7 @@ def settle(name):
                     r = dict(id=f'wall-goods-{n + 1}', role='goods', goods=q_, amount='full', wide=float(wide), owner=fit_.owner, why=kept[2])
                 for v in (.5, .4, .6, .3, .7, .2, .8, .1, .9, 0, 1):
                     q = dict(r, put={'hung' if kind == 'hung' else 'against': side, 'in': z, 'along': v, **({'height': float(high[1:]) if run else HANGS.get(piece, 1.6)} if kind == 'hung' else {})})
-                    if look([*laid, q])[0] or (z, side) in [(a, b) for a, b, *_ in blank(rec, fc.check(rec, dict(fit, things=[*laid, q]), solids, pieces=pieces, drawn=drawn)[1])] and v not in (.3, .7, .2, .8):
+                    if look([*laid, q])[0] or (z, side) in bare([*laid, q]) and v not in (.3, .7, .2, .8):
                         continue
                     laid.append(q)
                     more.append(q)
@@ -993,8 +1059,8 @@ def settle(name):
             break
     for _, what, tail in [k for k in spare if k[0] == 'more']:
         room = look(laid)[1]
-        n, least, _ = fc.fullness(room)
-        if n >= least + 1:
+        n, want = goal(room)
+        if n >= want:
             break
         *kind, wide = what.removeprefix('row ').split()
         height = float(wide[1:]) if wide.startswith('@') else None
@@ -1007,8 +1073,8 @@ def settle(name):
             more.append(q)
     for _ in range(12):                                # fuller, by longer runs of what is kept here already
         _, room = look(laid)
-        n, least, _ = fc.fullness(room)
-        if n >= least + 1:
+        n, want = goal(room)
+        if n >= want:
             break
         grown = False
         for r in [r for r in laid if r['role'] == 'goods' and r.get('wide', 9) < 3.6]:
@@ -1024,7 +1090,7 @@ def settle(name):
             continue
         u = parts[part]
         lamp = dict(id=f"{part.replace(chr(39), '').replace(' ', '-').lower()}-lamp", role='light', why='so that this place can be used after dark')
-        for piece, put in [('wall candle', dict(hung=None, height=1.75, **{'in': part})), ('candle lantern', dict(over=part, where=[.5, .5]))]:
+        for piece, put in [('wall candle', dict(hung=None, height=1.75, **{'in': part})), ('candle lantern', dict(over=part, where=[.5, .5])), ('candle stand', {'against': None, 'in': part})]:
             r = dict(lamp, piece=piece, put=put)
             for w, q in ways(r):
                 try:
@@ -2970,10 +3036,8 @@ def worklog():
             continue
         fit = json.loads(f.read_text())
         bad, room = fc.check(rec, fit, fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)
-        wait = standin.waiting(fit['things'])
-        at = 90 if name in done and not bad and not wait else 80 if not bad and name in looked else 75 if not bad else max(50, 70 - 4 * len(bad))
+        at = 90 if name in done and not bad else 80 if not bad and name in looked else 75 if not bad else max(50, 70 - 4 * len(bad))
         want = [f"{len(bad)} faults: {'; '.join(f'{i}, {w}' for i, w in bad)[:140]}"] if bad else []
-        want += [f"waiting for measured {', '.join(wait)}"] if wait else []
         want += ['to be looked at from its views'] if not bad and name not in looked and name not in done else []
         sha = subprocess.run(['git', 'log', '-1', '--format=%h', '--', str(d)], capture_output=True, text=True, cwd=ROOT).stdout.strip()
         out.append((at, name, '; '.join(want).replace('|', '/') or 'nothing', sha))

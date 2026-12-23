@@ -137,6 +137,19 @@ class Furnish(unittest.TestCase):
         self.assertAlmostEqual(at[0] - at[1], .3, places=3)
         with self.assertRaises(Unput):
             room.put(dict(id='c', piece='sleeping pallet', put=dict(fills='berth', back=.5)))
+        at = [room.put(dict(id=f's{b}', piece='sleeping pallet', put=dict(fills='berth', slide=b))).pose[0] for b in (0, .4)]
+        self.assertAlmostEqual(abs(at[0] - at[1]), .4, places=3)
+        with self.assertRaises(Unput):
+            room.put(dict(id='d', piece='sleeping pallet', put=dict(fills='berth', slide=.7)))
+
+    def test_a_door_swings_on_its_own_floor(self):
+        """A chest where the leaf swings is sent back; one on the storey over that door is not."""
+        solid = [((3, 2.5, z - .1), (6.4, 5.4, .2), I) for z in (0, 3.4)] + [((3, y, 3.4), (6.4, .2, 6.8), I) for y in (-.1, 5.1)] + [((x, 2.5, 3.4), (.2, 5.4, 6.8), I) for x in (-.1, 6.1)]
+        for z, said in ((0., True), (3.4, False)):
+            rec = dict(arrival=[3, 1, 0, 0], doors=[dict(position=[3, 0, 0, np.pi], arrival=[3, 1, 0, 0])], uses=[dict(use='side', at=[4.6, 1, z], size=[1.6, 1.8])])
+            chest = dict(id='chest', piece='household chest', role='container', owner='x', contents='household', why='x', put={'against': 's', 'in': 'side', 'along': 'right'})
+            got = check(rec, dict(things=[chest]), solid)[0]
+            self.assertEqual(any(i == 'chest' and 'leaf' in w for i, w in got), said, (z, got))
 
     def test_how_full_follows_the_kind_of_room(self):
         from types import SimpleNamespace as N

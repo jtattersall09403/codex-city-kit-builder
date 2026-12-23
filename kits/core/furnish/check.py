@@ -338,7 +338,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         for i, t in L.items():
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
-    filled = {r['put'].get('fills') for r in rows if r.get('put')}
+    filled = {r['put'].get('fills') or r['put'].get('berth') for r in rows if r.get('put')}
     spots = {'the room': (arrive[0], .45), **{f'door {n + 2}': (a, .45) for n, a in enumerate(arrive[1:])},
              **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
@@ -365,7 +365,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
-    leaves = [Point(d['at'][:2]).buffer(LEAF) for d in doors]
+    leaves = [(d['at'][2], Point(d['at'][:2]).buffer(LEAF)) for d in doors]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
@@ -391,7 +391,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
                            and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
-                if by is None and any(leaf.intersects(body) for leaf in leaves):
+                if by is None and any(z - 1.8 < foot < z + 2 and leaf.intersects(body) for foot, leaf in leaves):         # a door swings on its own floor
                     by = "the door's leaf"
                 if by is None:
                     xs = cells(body.buffer(-.02), .1)
@@ -431,10 +431,14 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     for n in record.get('serves') or []:
         if n not in served:
             say(n, 'no thing serves this need of the programme')
-    beds = {r['put'].get('fills'): r for r in rows if r.get('put') and r.get('role') == 'bed'}
+    beds = {r['put'].get('fills') or r['put'].get('berth'): r for r in rows if r.get('put') and r.get('role') == 'bed'}
     for q in record.get('reserves') or []:
         if q['role'] in ('berth', 'watch bunk') and not q.get('built') and q['id'] not in beds:
             say(q['id'], f"no bed fills it{', and ' + str(q['sleeper']) + ' sleeps there' if q.get('sleeper') else ''}")
+        elif q['id'] in beds and 'berth' in beds[q['id']]['put'] and beds[q['id']]['id'] in room.things:
+            t = room.things[beds[q['id']]['id']]           # it stands by another wall of the same bay than the drawn spot
+            if abs(t.pose[2] - q['position'][2]) > .3 or np.linalg.norm(t.middle() - np.array(q['position'][:2])) > 1.6:
+                say(t.row['id'], f"it is not where '{q['id']}' was meant: within 1.6 m of it on the same floor")
     bare = [i for i, t in room.things.items() if t.piece['tops'] and t.piece['kind'] in ('table', 'shelf') and not any(
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
     for i in bare:

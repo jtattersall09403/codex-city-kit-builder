@@ -426,7 +426,7 @@ class Room:
         a = facing(ways[-1 if w.get('head') == 'left' else 0], look)
         t = np.array([look[1], -look[0]])
         W, D = sum(self._extent(piece, a, t)), sum(self._extent(piece, a, look))
-        if W > e[0] + .12 or D > e[1] + .12:
+        if W > e[0] + .2 or D > e[1] + .2:            # the check finds what it then runs into
             raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {e[0]:.2f} by {e[1]:.2f}")
         m = turned(piece['middle'], a)
         o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
@@ -434,7 +434,11 @@ class Room:
         back = float(w.get('back') or 0)                       # nearer the wall behind it, for the way past its front
         if not 0 <= back <= .3:
             raise Unput('`back` is 0 to 0.3 m')
-        return [p['at'][0] - m[0] - look[0] * back, p['at'][1] - m[1] - look[1] * back, p['at'][2] - (off if 0 < off < .08 else 0), a], None
+        slide = float(w.get('slide') or 0)                     # and along that wall, to its left as you face the wall or, with a minus, to its right
+        if abs(slide) > .6:
+            raise Unput('`slide` of a reserved spot is -0.6 to 0.6 m')
+        m = m + look * back - t * slide
+        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']
