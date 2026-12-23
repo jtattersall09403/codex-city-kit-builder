@@ -9,4 +9,13 @@
 {"role":"stool","position":[0.149,-1.264,0.036,0.0],"extent":[0.624,0.606,0.644],"id":"stool","was":"stool","built":false},
 {"role":"stoolAccess","position":[-0.873,-1.329,0.037,0.0],"extent":[0.923,0.923,1.868],"id":"stool-access","was":"stoolAccess","built":false},
 {"role":"berth","position":[1.968,-0.071,0.035,0.0],"extent":[0.822,2.043,0.405],"id":"sleeping-mat","was":"sleepingMat","built":false},
-{"role":"sleepingMatAccess","position":[0.987,-0.519,0.036,0.0],"extent":[0.923,0.923,1.868],"id":"sleeping-mat-access","was":"sleepingMatAccess","built":false}],"zones":[{"zone":"A","lo":[-2.98,-3.21,0.0],"hi":[3.02,2.99,4.78],"floor":26.9,"headroom":4.78}],"uses":[],"serves":["room-lodge8"],"walls":[]}
+{"role":"sleepingMatAccess","position":[0.987,-0.519,0.036,0.0],"extent":[0.923,0.923,1.868],"id":"sleeping-mat-access","was":"sleepingMatAccess","built":false}],"zones":[{"zone":"A","lo":[-2.98,-3.21,0.0],"hi":[3.02,2.99,4.78],"floor":26.9,"headroom":4.78}],"uses":[{"use":"drawing side","at":[-0.875,1.516,0.0],"size":[1.5,1.5]},
+{"use":"rolled drawings","at":[0.875,1.516,0.0],"size":[1.5,1.5]},
+{"use":"billet side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"food side","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"hull wall","at":[-0.0,1.75,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[1.15,0.0,0.0],"size":[1.5,1.5]},
+{"use":"bed foot","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"shaving horse","at":[0.17,-0.01,0.0],"size":[0.4,1.4]},
+{"use":"paddle rack","at":[-2.16,-0.21,0.0],"size":[0.4,1.9]}],"serves":["room-lodge8"],"walls":[]}

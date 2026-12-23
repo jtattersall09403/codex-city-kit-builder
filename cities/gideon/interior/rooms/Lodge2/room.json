@@ -7,4 +7,14 @@
 {"position":[0.413,-0.68,2.693],"color":[1,0.639,0.317],"watts":78,"size":0.511}],"doors":[{"slot":"Saxhleel/entry.2","base":"Leaf","kind":"entry","position":[0,-3.204,0,3.141592653589793],"arrival":[0,-2.107,0.028,0]}],"reserves":[{"role":"needleWork","position":[-0.071,-1.127,0.036,0.0],"extent":[0.684,0.713,1.878],"id":"needle-work","was":"needleWork","built":false},
 {"role":"needleWorkAccess","position":[-0.071,-1.127,0.036,0.0],"extent":[0.923,0.923,1.868],"id":"needle-work-access","was":"needleWorkAccess","built":false},
 {"role":"berth","position":[-2.003,0.086,0.019,0.0],"extent":[0.831,2.075,0.442],"id":"bedroll","was":"bedroll","built":false},
-{"role":"bedrollAccess","position":[-1.037,0.088,0.037,0.0],"extent":[0.923,0.923,1.868],"id":"bedroll-access","was":"bedrollAccess","built":false}],"zones":[{"zone":"A","lo":[-3.04,-3.21,0.0],"hi":[3.06,2.99,4.8],"floor":26.2,"headroom":4.8}],"uses":[],"serves":["room-lodge2"],"walls":[]}
+{"role":"bedrollAccess","position":[-1.037,0.088,0.037,0.0],"extent":[0.923,0.923,1.868],"id":"bedroll-access","was":"bedrollAccess","built":false}],"zones":[{"zone":"A","lo":[-3.04,-3.21,0.0],"hi":[3.06,2.99,4.8],"floor":26.2,"headroom":4.8}],"uses":[{"use":"eating side","at":[0.794,-1.559,0.0],"size":[1.5,1.5]},
+{"use":"orders","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"bone store","at":[1.101,1.36,0.0],"size":[1.5,1.5]},
+{"use":"soaking side","at":[-1.029,1.416,0.0],"size":[1.1,1.1]},
+{"use":"bed head","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[-1.15,-0.0,0.0],"size":[1.5,1.5]},
+{"use":"bed foot","at":[-1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"block","at":[0.0,0.0,0.0],"size":[0.6,0.6]},
+{"use":"needle bench","at":[2.33,0.21,0.0],"size":[0.6,1.6]},
+{"use":"bundle rack","at":[0.13,2.36,0.0],"size":[2.1,0.4]}],"serves":["room-lodge2"],"walls":[]}

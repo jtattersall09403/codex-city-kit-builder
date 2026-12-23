@@ -9,4 +9,14 @@
 {"role":"cordageContainer","position":[0.343,2.353,0.754,0.0],"extent":[0.953,0.462,0.777],"id":"cordage-container","was":"cordageContainer","built":false},
 {"role":"cordageContainerAccess","position":[0.267,1.397,0.036,0.0],"extent":[0.923,0.923,1.868],"id":"cordage-container-access","was":"cordageContainerAccess","built":false},
 {"role":"berth","position":[1.844,0.095,0.349,0.0],"extent":[0.833,2.078,0.472],"id":"sleeping-mat","was":"sleepingMat","built":false},
-{"role":"sleepingMatAccess","position":[0.746,0.24,0.038,0.0],"extent":[0.923,0.923,1.868],"id":"sleeping-mat-access","was":"sleepingMatAccess","built":false}],"zones":[{"zone":"A","lo":[-3.0,-3.21,0.0],"hi":[3.0,2.99,4.76],"floor":23.8,"headroom":4.76}],"uses":[],"serves":["room-lodge6"],"walls":[]}
+{"role":"sleepingMatAccess","position":[0.746,0.24,0.038,0.0],"extent":[0.923,0.923,1.868],"id":"sleeping-mat-access","was":"sleepingMatAccess","built":false}],"zones":[{"zone":"A","lo":[-3.0,-3.21,0.0],"hi":[3.0,2.99,4.76],"floor":23.8,"headroom":4.76}],"uses":[{"use":"eating side","at":[0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
+{"use":"steeping side","at":[-1.029,1.416,0.0],"size":[1.1,1.1]},
+{"use":"fibre store","at":[1.029,1.416,0.0],"size":[1.1,1.1]},
+{"use":"raw reed","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"bed head","at":[1.516,0.875,0.0],"size":[1.5,1.5]},
+{"use":"bed foot","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
+{"use":"sleeping side","at":[1.15,0.0,0.0],"size":[1.5,1.5]},
+{"use":"hank wall","at":[-0.0,1.75,0.0],"size":[1.5,1.5]},
+{"use":"scraping bench","at":[-1.48,-0.16,0.0],"size":[0.5,2.4]},
+{"use":"cordage rack","at":[0.02,2.36,0.0],"size":[2.0,0.6]}],"serves":["room-lodge6"],"walls":[]}
