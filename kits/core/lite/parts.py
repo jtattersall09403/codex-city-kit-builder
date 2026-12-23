@@ -1,0 +1,163 @@
+"""Openings, roofs and strips shared by every light city. Cost is set here: read the segment counts."""
+import math
+import numpy as np
+import shapely as sh
+from shapely.geometry import Polygon
+from .mesh import Mesh, Face, TILE, inset, normal
+
+
+def outline(shape, s, h, w, t, seg=4):
+    """Opening outline in face metres, ccw from outside, starting bottom left. t is the full height."""
+    l, r = s-w/2, s+w/2
+    if shape == 'rect': return np.array([(l, h), (r, h), (r, h+t), (l, h+t)])
+    if shape == 'round':
+        k = h+t-w/2; A = np.linspace(0, math.pi, 2*seg+1)
+        return np.array([(l, h), (r, h)]+[(s+w/2*math.cos(a), k+w/2*math.sin(a)) for a in A])
+    # Pointed: two arcs meeting at the crown; the spring is low, so the arch is most of the height.
+    rise = min(t*.72, w*1.35); k = h+t-rise; q = np.linspace(0, 1, seg+1)
+    side = [(s+w/2*(1-u**1.9), k+rise*u) for u in q]
+    return np.array([(l, h), (r, h)]+side+[(2*s-a, b) for a, b in side[-2::-1]])
+
+
+def opening(m, f, o, depth, reveal, back=None, rect=None, backmat='openings', col=.8, inner=.55):
+    """Reveal and back of an opening. rect is the back's atlas cell."""
+    n = len(o); O = f.at(o[:, 0], o[:, 1]); I = f.at(o[:, 0], o[:, 1], -depth); k = TILE.get(reveal, 1.); run = 0
+    for i in range(n):
+        j = (i+1) % n; d = math.dist(o[i], o[j])
+        if d < 1e-4: continue
+        m.quad(reveal, O[j], O[i], I[i], I[j], [((run+d)/k, 0), (run/k, 0), (run/k, depth/k), ((run+d)/k, depth/k)], [col, col, inner, inner]); run += d
+    if back is not False:
+        lo, hi = o.min(0), o.max(0); uv = (o-lo)/(hi-lo)
+        m.poly(backmat, I, rect(uv) if rect else uv, 1.)
+
+
+def band(m, f, o, w, out, mat, strip, skipbase=True, col=1., edge=True):
+    """Raised surround following an outline: front and outer edge. strip = (v0, v1) of the sheet."""
+    pts = o if not skipbase else np.roll(o, -1, 0)      # from bottom right round to bottom left
+    c = o.mean(0); n = len(pts); d = np.zeros((n, 2))
+    for i in range(n):
+        a = pts[max(i-1, 0)] if skipbase else pts[i-1]; b = pts[min(i+1, n-1)] if skipbase else pts[(i+1) % n]
+        t = b-a; t = t/max(np.hypot(*t), 1e-9); d[i] = (t[1], -t[0])
+    q = pts+d*w; k = TILE.get(mat, 1.); v0, v1 = strip
+    if skipbase: q[0, 1] = pts[0, 1]; q[-1, 1] = pts[-1, 1]
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[pts, pts[:1]], axis=0).T))]
+    P, Q, B = f.at(pts[:, 0], pts[:, 1], out), f.at(q[:, 0], q[:, 1], out), f.at(q[:, 0], q[:, 1])
+    for i in range(n-1 if skipbase else n):
+        j = (i+1) % n; a, b = run[i]/k, run[i+1]/k
+        m.quad(mat, P[i], Q[i], Q[j], P[j], [(a, v0), (a, v1), (b, v1), (b, v0)], col)
+        if edge: m.quad(mat, Q[i], B[i], B[j], Q[j], [(a, v1), (a, v1-.02), (b, v1-.02), (b, v1)], .7*col)
+
+
+def panel(m, f, mat, holes=(), h0=None, h1=None, s0=None, s1=None, tint=None):
+    """The wall plane between openings. tint(points) -> vertex colour."""
+    a, b, c, d = (0 if s0 is None else s0), (f.L if s1 is None else s1), (0 if h0 is None else h0), (f.H if h1 is None else h1)
+    rings = [np.array([(a, c), (b, c), (b, d), (a, d)])]+[o[::-1] for o in holes]
+    flat = np.concatenate(rings); P = f.at(flat[:, 0], flat[:, 1]); i = 0; hs = []
+    for r in rings[1:]: hs.append((len(rings[0])+i, len(r))); i += len(r)
+    m.poly(mat, P[:4], f.uv(flat[:, 0], flat[:, 1], mat), 1. if tint is None else tint(P), [P[x:x+y] for x, y in hs])
+
+
+def ringstrip(m, ring, z0, z1, out, mat, strip, flags=None, col=1., top=True, under=True, back=.0):
+    """A projecting moulding round a ring (xy, ccw): front, top and soffit. flags picks edges."""
+    n = len(ring); R = np.asarray(ring, float); O = inset(R, [-out]*n); B = R if not back else inset(R, [back]*n); k = TILE.get(mat, 1.); v0, v1 = strip; run = 0
+    Z0 = np.broadcast_to(z0, n) if np.ndim(z0) == 0 else np.asarray(z0); Z1 = np.broadcast_to(z1, n) if np.ndim(z1) == 0 else np.asarray(z1)
+    for i in range(n):
+        j = (i+1) % n; L = np.hypot(*(R[j]-R[i]))
+        if flags is None or flags[i]:
+            a, b, c, d = [*O[i], Z0[i]], [*O[j], Z0[j]], [*O[j], Z1[j]], [*O[i], Z1[i]]
+            m.quad(mat, a, b, c, d, [(run/k, v0), ((run+L)/k, v0), ((run+L)/k, v1), (run/k, v1)], col)
+            if top: m.quad(mat, d, c, [*B[j], Z1[j]], [*B[i], Z1[i]], [(run/k, v1), ((run+L)/k, v1), ((run+L)/k, v1-.02), (run/k, v1-.02)], col)
+            if under: m.quad(mat, [*R[i], Z0[i]], [*R[j], Z0[j]], b, a, [(run/k, v0), ((run+L)/k, v0), ((run+L)/k, v0+.02), (run/k, v0+.02)], .55*col)
+        run += L
+
+
+def fin(m, f, s, w, base, h0, h1, tip=.12, mat='plaster', col=1.):
+    """Tapering buttress on a wall face."""
+    q = [f.at(s-w/2, h0, 0), f.at(s-w/2, h0, base), f.at(s+w/2, h0, base), f.at(s+w/2, h0, 0)]
+    t = [f.at(s-w*.36, h1, 0), f.at(s-w*.36, h1, tip), f.at(s+w*.36, h1, tip), f.at(s+w*.36, h1, 0)]
+    for i in range(3): m.quad(mat, q[i], q[i+1], t[i+1], t[i], None, np.array([.72, .72, 1, 1])*col if np.ndim(col) == 0 else col)
+    m.quad(mat, t[0], t[1], t[2], t[3], None, col)
+
+
+def planes(poly, gables=(), bands=(0., 1.)):
+    """Roof faces of a convex outline as the lower envelope of its eaves.
+
+    Returns [(edge, polygon xy, distances)] cut at the given eave distances. Edges in gables carry no
+    slope: their ends stand as gable walls. The caller lifts distance to height, so any section works.
+    """
+    p = np.asarray(poly, float); n = len(p); e = np.roll(p, -1, 0)-p; e /= np.linalg.norm(e, axis=1)[:, None]; m = np.stack([-e[:, 1], e[:, 0]], 1)
+    use = [i for i in range(n) if i not in gables]; D = lambda i, q: (q-p[i]) @ m[i]; out = []
+    def clip(q, g):
+        """Keep g(q) <= 0."""
+        v = g(q); r = []
+        for a in range(len(q)):
+            b = (a+1) % len(q)
+            if v[a] <= 1e-9: r.append(q[a])
+            if (v[a] < -1e-9 and v[b] > 1e-9) or (v[a] > 1e-9 and v[b] < -1e-9): r.append(q[a]+(q[b]-q[a])*v[a]/(v[a]-v[b]))
+        return np.array(r).reshape(-1, 2)
+    for i in use:
+        q = p.copy()
+        for j in use:
+            if j != i and len(q) > 2: q = clip(q, lambda x: D(i, x)-D(j, x))
+        if len(q) < 3: continue
+        for a, b in zip(bands, bands[1:]):
+            r = clip(q, lambda x: a-D(i, x)); r = clip(r, lambda x: D(i, x)-b) if len(r) > 2 else r
+            if len(r) > 2: out.append((i, r, np.maximum(D(i, r), 0)))
+    return out
+
+
+def reach(poly, gables=()):
+    """Greatest eave distance on an outline."""
+    return max((d.max() for _, _, d in planes(poly, gables, (0., 1e3))), default=0.)
+
+
+def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thick=.16, soffit='wood', wall=None, col=1., uvflip=False, tails=0.):
+    """Pitched roof on a convex outline. section(d) gives height above the eave at distance d in.
+
+    lift raises the eave corners. tails: metres between rafter ends under the eaves, 0 for none. wall names the material filling the gable ends. Returns ridge height.
+    """
+    p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); R = reach(o, gables)
+    bands = bands or (0., R*.33, R*.66, R+1.); k = TILE.get(mat, 1.); corner = o
+    def up(q, d):
+        c = np.min(np.linalg.norm(q[:, None]-corner[None], axis=2), 1); return z+np.array([section(x) for x in d])+lift*np.clip(1-c/2.2, 0, 1)**2
+    for i, q, d in planes(o, gables, bands):
+        e = (o[(i+1) % n]-o[i]); e = e/np.hypot(*e); s = (q-o[i]) @ e
+        run = np.array([math.hypot(x, section(x)-section(0)) for x in d]); P = np.column_stack((q, up(q, d)))
+        m.poly(mat, P, np.stack([s/k, run/k], 1), np.clip(.78+.22*d/max(R*.5, .1), 0, 1)*col if np.ndim(col) == 0 else col)
+    for i in range(n):
+        j = (i+1) % n; a, b = o[i], o[j]
+        if i in gables:
+            # Verge boards and the gable wall under them.
+            t = np.linspace(0, 1, 9); q = a+(b-a)*t[:, None]; use = [x for x in range(n) if x not in gables]
+            ed = lambda r: np.min([(r-o[x]) @ np.array([-(o[(x+1) % n]-o[x])[1], (o[(x+1) % n]-o[x])[0]])/np.hypot(*(o[(x+1) % n]-o[x])) for x in use], 0)
+            zt = up(q, np.maximum(ed(q), 0))
+            for u in range(8):
+                A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, None, .9*col)
+            if wall:
+                a0, b0 = p[i], p[j]; q0 = a0+(b0-a0)*t[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
+                P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]
+                m.poly(wall, P[np.r_[0, 1, 2:len(P)]])
+        else:
+            L = np.hypot(*(b-a)); v_ = (b-a)/L; w_ = np.array([v_[1], -v_[0]]); l_ = np.hypot(*(p[j]-p[i]))
+            for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
+                q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
+            ts = [0, .5, 1] if lift and L > 3 else [0, 1]
+            for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
+                qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)
+            for u, v in zip(ts, ts[1:]):
+                qa, qb = a+(b-a)*u, a+(b-a)*v; za, zb = up(np.array([qa, qb]), [0, 0])
+                m.quad(soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, .8*col)
+                pa, pb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v
+                m.quad(soffit, [*pa, z+section(over)-thick], [*pb, z+section(over)-thick], [*qb, zb-thick], [*qa, za-thick], None, .5*col)
+    return z+section(R), R
+
+
+def ridges(poly, gables, over, section, z):
+    """Ridge and hip lines of a roof as 3D segments, for caps."""
+    p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); seg = {}
+    for i, q, d in planes(o, gables, (0., 1e3)):
+        for a in range(len(q)):
+            b = (a+1) % len(q)
+            if d[a] < .02 and d[b] < .02: continue
+            key = tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])); seg.setdefault(key, []).append((q[a], d[a], q[b], d[b]))
+    return [([*v[0][0], z+section(v[0][1])], [*v[0][2], z+section(v[0][3])]) for v in seg.values() if len(v) > 1]

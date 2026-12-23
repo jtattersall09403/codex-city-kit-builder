@@ -13,7 +13,7 @@ from .mesh import U
 S = .10
 BODY, HEAD, STEP = .30, 1.85, .30
 # Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
-LIGHTS = dict(cold=(6., 1.2, (.42, .74, 1), 0), fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.1, 1., (1, .56, .25), 0))
+LIGHTS = dict(cold=(5.5, 1.2, (.42, .74, 1), 0), fire=(6.5, 1.6, (1, .53, .22), 1), daylight=(4.8, 1.3, (1, .87, .68), 0), well=(7.5, 2., (.86, .93, 1), 1), flame=(3.7, 1., (1, .56, .25), 0))
 MOST = 4                                               # lights reaching one spot; the game stops at six and the furnishing keeps two
 
 

@@ -120,14 +120,14 @@ def _body(p, s, x0, x1, z0, z1, y=0.):
             x += w + r.uniform(.14, .30)
 
 
-def _courses(p, s, x0, x1, *, foot=True, head=True):
+def _courses(p, s, x0, x1, *, foot=True, head=True, ends='<>'):
     """Plinth and painted bands along a stretch of wall."""
     if x1 - x0 < .01:
         return
     if foot and s['plinth']:
         h, o, m = s['plinth'], s['plinth_out'], s.get('dado', 'slab')
         if FULL[0] and h <= .7:
-            _row(p, m if m != 'ashlar' else 'slab', x0, x1, -o, .01, 0, h, skip='Yz<>', c=.024)
+            _row(p, m if m != 'ashlar' else 'slab', x0, x1, -o, .01, 0, h, skip='Yz' + ends, c=.024)
         elif m in ('slab', 'ashlar') and h <= .7:
             p.strip('trim', B['course'], x0, x1, [(-o, 0), (-o, h - .045), (-o + .03, h), (0, h)])
         else:
@@ -168,7 +168,13 @@ def _field(p, s, x0, x1, holes=()):
             m = s.get('dado', 'slab')
             p.rect(m, a, b, 0, hit[0][2], -s['plinth_out'], cuts=(.3,))
             p.face(m, [(a, -s['plinth_out'], hit[0][2]), (b, -s['plinth_out'], hit[0][2]), (b, 0, hit[0][2]), (a, 0, hit[0][2])])
-        _courses(p, s, a, b, foot=not cut_foot, head=False)
+        _courses(p, s, a, b, foot=not cut_foot, head=False, ends='<' * (not any(abs(h[1] - a) < 1e-6 and h[2] < base for h in holes)) + '>' * (not any(abs(h[0] - b) < 1e-6 and h[2] < base for h in holes)))
+        if s.get('dado') and base > .7:                # the dado's cut end at a way through
+            for h in holes:
+                for x, e in ((h[0], b), (h[1], a)):
+                    if h[2] < base and abs(x - e) < 1e-6 and not cut_foot:
+                        q = [(x, -s['plinth_out'], 0), (x, 0, 0), (x, 0, base), (x, -s['plinth_out'], base - .03)]
+                        p.face(s['dado'], q if e == b else q[::-1])
         t = dict(s, bands=[q for q in s['bands'] if q[1] >= high - .01 or q[1] + B[q[0]][2] <= low + .01])
         _courses(p, t, a, b, foot=False)
 
