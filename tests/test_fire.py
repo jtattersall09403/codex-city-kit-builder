@@ -37,6 +37,7 @@ class Fires(unittest.TestCase):
         self.assertIn('not one of', self.bad([BOWL | dict(kind='bonfire')])[0])
         self.assertIn('suits hearth', self.bad([BOWL | dict(width=2.2)])[0])
         self.assertEqual(self.bad([BOWL | dict(kind='hearth', width=.7, own_logs=True)]), []); self.assertIn('0.85 to', self.bad([BOWL | dict(kind='hearth', width=.7)])[0])
+        self.assertEqual(self.bad([dict(id='o', kind='shut', at=[0, 0, 1], fixture='Oven')]), [])
         self.assertIn('how wide', self.bad([{k: v for k, v in BOWL.items() if k != 'width'}])[0])
 
     def test_lights_in_metres(self):

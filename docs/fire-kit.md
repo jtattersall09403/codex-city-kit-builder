@@ -34,7 +34,7 @@ An inn has 3 fires, 30 candle fixtures, 6 plain lights and 1 or 2 that cast shad
 
 | Field | What it says |
 | --- | --- |
-| `kind` | `hearth`, `brazier`, `cook`, `forge`, `coals`, `candle`, `lantern`, `torch` or `smoke`. `KINDS` in the code says what each is for |
+| `kind` | `hearth`, `brazier`, `cook`, `forge`, `coals`, `candle`, `lantern`, `torch`, `smoke`, or `shut` for an oven nobody can see into. `KINDS` in the code says what each is for |
 | `at` | The middle of the bed, on its surface: not the middle of the flame. For a candle, the wick |
 | `width` | Metres across the bed, inside the rim. It sets the size of the flame. The check gives the widths Skyrim uses for each kind |
 | `light` | `true`. Or `false` with `why`: six lights already reach the spot, or a neighbour lights it |

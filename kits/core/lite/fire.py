@@ -6,7 +6,7 @@ A row of draft/fires.json (outside: world units) or of `fires` in a room's recor
   id       the same on every rebuild
   kind     a word of KINDS
   at       the middle of the bed the fire lies on: the bowl's floor, the hearth's stone, a candle's wick
-  width    metres across that bed, inside its rim. Not for a candle, a lantern, a torch or smoke
+  width    metres across that bed, inside its rim. Not for a candle, a lantern, a torch, smoke or one that is shut
   light    true, or false with `why` (six lights already reach the spot, a store by day)
   light_at where the light stands, when not straight over the flame: before the mouth of a recess
   shadow   true for the few that cast shadows (four at most to a spot)
@@ -37,6 +37,7 @@ KINDS = {
     'candle': dict(high=.23, up=.15, reach=3.7, colour=(.89, .81, .59), say='a candle, a wick in an oil bowl'),
     'lantern': dict(high=0., up=0., reach=3.7, colour=(.89, .81, .59), say='a lamp whose flame is hidden by glass, horn, paper or reed: its panes glow by their _g sheet'),
     'torch': dict(high=.6, up=.1, reach=3.7, colour=(.77, .61, .44), say="a torch in a wall ring: Skyrim's whole iron torch is put there, so model nothing"),
+    'shut': dict(high=0., say='an oven or a stove whose fire nobody can see into. Nothing is put there, and it has no light'),
     'smoke': dict(high=0., say='the head of a chimney or a smoke hole. No light'),
 }
 OUTDOORS = dict(hearth=7.3, lantern=7.3)       # these reach further out of doors: Skyrim's camp fire and street lamp
@@ -168,7 +169,7 @@ def draw(bpy, fires, unit=1., scene=None, seed=3, bright=1.25, lit=False):
     tongues = [light_only(f'preview-flame-{i}', _tongue(seed*10+i), power=bright) for i in range(5)]; wick = light_only('preview-wick', _tongue(seed, .15), power=bright*3)
     for f in fires:
         k = f['kind']; at = np.array(f['at'], float)/unit
-        if k in ('lantern', 'smoke'): continue
+        if k in ('lantern', 'smoke', 'shut'): continue
         V, F, UV, W = [], [], [], []
         def card(c, w, h, a, m):
             d = np.array([math.cos(a), math.sin(a), 0])*w/2; b = len(V); V.extend(map(tuple, (c-d, c+d, c+d+[0, 0, h], c-d+[0, 0, h]))); F.append((b, b+1, b+2, b+3)); UV.extend([(0, 0), (1, 0), (1, 1), (0, 1)]); W.append(m)
