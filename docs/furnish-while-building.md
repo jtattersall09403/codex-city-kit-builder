@@ -41,6 +41,8 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | `why` | One line. It is what whoever reviews the room reads |
 | `made` | In place of `piece`, for something the table does not have: one line on what it is, its size, and what was tried first. It is not checked or placed until it is made and in the table, so do not hang a room on it without asking |
 
+A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
@@ -49,7 +51,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left`. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
@@ -99,6 +101,8 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Something on each wall: more than 2.4 m of blank wall at eye height is sent back. That length is ours, from walls a stranger called blank. A wall meant to be bare is `{"id": "...", "at": "zone:A", "wall": "e", "why": "..."}` in `left_free`.
 - A lamp or a fire wherever people are at night.
 - Nothing asks you for the trade's own signs, and the room is not that person's without them: herbs, strings of resin or fish overhead, the still, the loom, the thing on the wall they are proud of.
+
+**Within reach.** Whoever uses a bed, a seat or a work place stands on the floor it stands on and came there on foot. The check refuses a bed on a plinth, and anything on a dais with no step up to it. A person steps up 0.30 m and no more. Draw a berth on the floor, or make the raised part a floor of its own: deep enough to stand on beside the bed, with a step of 0.23 to 0.30 m before it.
 
 **How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
 
