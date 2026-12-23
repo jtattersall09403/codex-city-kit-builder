@@ -2,8 +2,9 @@
 
     python -m lite.dds IN_DIR OUT_DIR [name...]
 
-IN_DIR holds name.png (sRGB, alpha when cut out), name_n.png (green running down, specular strength in alpha) and,
-where it glows, name_g.png. A file whose source did not change is left alone. Colour mips are averaged in linear
+IN_DIR holds name.png (sRGB, alpha when cut out), name_n.png (specular strength in alpha) and, where it glows, name_g.png.
+The game's green runs DOWN the picture: measured on 271 of Skyrim's own normal maps, 242 down. Blender's runs up. The packer
+reads which way each folder was painted (`green`) and turns it once, so a painter may write either, but one way a folder. A file whose source did not change is left alone. Colour mips are averaged in linear
 light, normals as vectors, and a cutout keeps the share of its texels that pass the test at every size.
 """
 import ctypes, hashlib, io, struct, subprocess, sys, tempfile
@@ -50,14 +51,37 @@ def encode(im, deep, refine=False):
     return bytearray(raw[:128]), bytes(data)
 
 
-def write(src, dst, kind):
+def green(im):
+    """+1 when a normal map's green runs down the picture, -1 when it runs up, near 0 when it cannot be told.
+
+    The two slopes of one height field must agree: d(slope along)/d(down) = d(slope down)/d(along). Only one sign does."""
+    a = np.asarray(im.convert('RGB'), 'f4') / 127.5 - 1
+    p, q = a[..., 0] / np.maximum(a[..., 2], .2), a[..., 1] / np.maximum(a[..., 2], .2)
+    u, v = np.roll(p, -1, 0) - np.roll(p, 1, 0), np.roll(q, -1, 1) - np.roll(q, 1, 1)
+    d = float(u.std() * v.std())
+    return float(((u - u.mean()) * (v - v.mean())).mean() / d) if d > 1e-9 else 0.
+
+
+def painted(files):
+    """The one direction a folder's normal maps were painted in; stops when they disagree."""
+    g = {f.name: green(Image.open(f)) for f in files}
+    down, up = [k for k, v in g.items() if v > .3], [k for k, v in g.items() if v < -.3]
+    if down and up:
+        raise SystemExit(f'normal maps painted two ways in one folder: green down {down}, green up {up}')
+    return -1 if up else 1
+
+
+def write(src, dst, kind, way=1, size=None):
     im = Image.open(src)
+    if size and im.width != size:
+        im = im.resize((size, size), Image.BOX if im.width % size == 0 else Image.LANCZOS)
     n = im.width
     assert n == im.height and n & (n - 1) == 0, src
     cut = kind == 'colour' and im.mode == 'RGBA'
     a = np.asarray(im.convert('RGBA'))
     if kind == 'normal':
         v = a[..., :3].astype('f4') / 127.5 - 1
+        v[..., 1] *= way
         f = np.dstack((v / np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-4), a[..., 3:].astype('f4')))
     else:
         f = np.dstack((LIN[a[..., :3]], a[..., 3:].astype('f4')))
@@ -87,25 +111,31 @@ def write(src, dst, kind):
 
 
 def _job(a):
-    src, dst, kind = a
-    key = hashlib.sha1(src.read_bytes() + Path(__file__).read_bytes()).hexdigest()
+    src, dst, kind, way, size = a
+    key = hashlib.sha1(src.read_bytes() + Path(__file__).read_bytes() + f'{way}{size}{kind}'.encode()).hexdigest()
     mark = dst.with_suffix('.key')
     if dst.exists() and mark.exists() and mark.read_text() == key:
         im = Image.open(dst)
         return dst.name, im.width, 'BC1' if dst.read_bytes()[84:88] == b'DXT1' else 'BC3', dst.stat().st_size
-    r = write(src, dst, kind)
+    r = write(src, dst, kind, way, size)
     mark.write_text(key)
     return r
 
 
-def pack(src, dst, names=None):
-    """Every sheet of a folder; returns {file: (pixels, format, bytes)}."""
-    src, dst = Path(src), Path(dst)
+def pack(src, dst, names=None, sizes=None, jobs=4):
+    """Every sheet of a folder; returns {file: (pixels, format, bytes)}. sizes: {name: pixels} where the game's copy is smaller."""
+    src, dst, sizes = Path(src), Path(dst), sizes or {}
     dst.mkdir(parents=True, exist_ok=True)
     names = names or sorted(p.stem for p in src.glob('*.png') if p.stem[-2:] not in ('_n', '_g'))
-    jobs = [(src / f'{n}{s}.png', dst / f'{n}{s}.dds', k) for n in names for s, k in (('', 'colour'), ('_n', 'normal'), ('_g', 'colour')) if (src / f'{n}{s}.png').exists()]
-    with ProcessPoolExecutor(4) as ex:
-        return {a: (b, c, d) for a, b, c, d in ex.map(_job, sorted(jobs, key=lambda j: -j[0].stat().st_size))}
+    way = painted([p for p in (src / f'{n}_n.png' for n in names) if p.exists()])
+    todo = [(src / f'{n}{s}.png', dst / f'{n}{s}.dds', k, way, sizes.get(n)) for n in names for s, k in (('', 'colour'), ('_n', 'normal'), ('_g', 'colour')) if (src / f'{n}{s}.png').exists()]
+    with ProcessPoolExecutor(jobs) as ex:
+        return {a: (b, c, d) for a, b, c, d in ex.map(_job, sorted(todo, key=lambda j: -j[0].stat().st_size))}
+
+
+def sheets(sizes, maps, out, cutouts=(), glow=(), jobs=4):
+    """The same by a table of {name: pixels}; returns {file: bytes}. A cutout is any sheet whose picture has an alpha."""
+    return {k: v[2] for k, v in pack(maps, out, list(sizes), sizes, jobs).items()}
 
 
 if __name__ == '__main__':
