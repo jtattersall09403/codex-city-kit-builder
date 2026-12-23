@@ -5,8 +5,9 @@ import numpy as np
 import pytest
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
-from lite import dds
-from sheets import cloth, fibre, field, glass, leaf, masonry, metal, roof, wood
+from lite import dds, parts
+from lite.mesh import TILE, Face
+from sheets import cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, wood
 
 
 def seam(a):
@@ -128,7 +129,7 @@ def test_develop_gives_a_flat_pale_sheet_skyrims_depth_and_keeps_its_hue():
         c2, h2, s2 = field.develop(c, h, s, 2., kind)
         y = c2 @ np.array([.2126, .7152, .0722])
         t = 1.055 * np.maximum(y, .0031308) ** (1 / 2.4) - .055
-        assert np.median(t) * 255 <= cap + 2 and t.std() / t.mean() > .45 * want
+        assert np.median(t) * 255 <= cap + 2 and t.std() / t.mean() > (.45 if kind != 'plaster' else .25) * want      # plaster's contrast is its stains, which its painter paints
         assert h2.std() >= h.std() and s2.std() > .01
         assert np.abs(c2 / y[..., None] - c / (c @ np.array([.2126, .7152, .0722]))[..., None]).max() < .02
         assert seam(c2) <= 1.3
@@ -153,3 +154,65 @@ def test_a_tool_mark_can_be_left_on_some_blocks():
     b = masonry.stone(masonry.Stone(tool='margin', tooled=.4, seed=2), 256)[1]
     c = masonry.stone(masonry.Stone(tool='margin', tooled=0, seed=2), 256)[1]
     assert np.abs(a - c).mean() > np.abs(b - c).mean() > 0
+
+
+def test_a_plastered_wall_is_a_wall(monkeypatch):
+    """Its top is the eaves and its foot is the ground; the middle repeats upward; every share is a share of the area."""
+    grains(monkeypatch)
+    P = masonry.Plaster
+    r = plaster.plaster(P(runs=.8, damp=.9, moss=.4), 256)
+    whole(r, 256)
+    assert np.abs(r[0][:, 0] - r[0][:, -1]).mean() <= np.abs(np.diff(r[0], axis=1)).mean() * 1.6          # sideways it still wraps
+    y = r[0] @ np.array([.2126, .7152, .0722])
+    t = 1.055 * np.maximum(y, .0031308) ** (1 / 2.4) - .055
+    assert t.std() / t.mean() > .6 * field.LIKE['plaster'][0]
+    b0, b1 = [round((1 - b) * 256) for b in plaster.BODY]
+    assert np.abs(r[0][b1] - r[0][b0]).mean() < np.abs(r[0][b1] - r[0][8]).mean() * .8                    # upward it repeats between these
+    assert r[0][-12:].mean() < r[0][100:150].mean()                                                      # damp at the foot
+    whole_, broken = [plaster.plaster(P(flaked=0, fallen=q, mends=0, cracks=0, depth=0, seed=5), 256)[1] for q in (0., .10)]
+    assert .05 < (np.abs(whole_ - broken) > .006).mean() < .20
+    monkeypatch.setitem(TILE, 'wallsheet', 4.)
+    for tall, times in ((2., 1), (4.4, 1), (9., 2)):
+        f = Face((0, 0, 0), (6, 0, 0), (0, 0, tall), (6, 0, tall))
+        lay = parts.Lay(f, 'wallsheet')
+        assert lay.uv(0, 0, 0)[1] == pytest.approx(0) and len(lay.rows) >= times
+        assert lay.uv(0, tall, tall)[1] == pytest.approx(1) or tall < 3.2
+        assert .55 < lay.k / 4 < 1.5                                                                      # never stretched past what the eye forgives
+
+
+def test_losses_are_cut_out_with_their_own_edges(monkeypatch):
+    grains(monkeypatch)
+    c, h, s, m, a = plaster.decals(masonry.Plaster(beneath='brick'), 256)
+    assert .05 < (a > .5).mean() < .6 and np.isfinite(c).all()
+    for k, (u0, v0, u1, v1) in plaster.CELLS.items():
+        w, t = plaster.size(k)
+        assert w > 0 and t > 0 and 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1
+        assert (a[round((1 - v1) * 256):round((1 - v0) * 256), round(u0 * 256):round(u1 * 256)] > .5).any(), k
+
+
+def test_a_four_centred_arch_has_round_shoulders():
+    a, b = parts.outline('four', 0, 0, 3., 3.2), parts.outline('pointed', 0, 0, 3., 3.2)
+    wide = lambda o: np.ptp(o[np.abs(o[:, 1] - 2.6) < .35][:, 0])
+    assert a[:, 1].max() == pytest.approx(3.2) and wide(a) > wide(b)
+
+
+def test_gold_leaf_is_dark_paint_and_bright_shine_and_rich_cloth_is_woven_all_over():
+    (c, _, s, *_), (b, _, t, *_) = metal.pair(metal.GILT, metal.GILT, 256), metal.pair(metal.BRONZE, metal.BRONZE, 256)
+    assert b.mean() < c.mean() < .30 and np.quantile(s, .9) > .35
+    plain, rich = [cloth.cloth(cloth.Cloth(cells=dict(a=((116, 30, 48), (204, 152, 74), 'scallop' + k))), 256)[0][:60].std() for k in ('', ':rich')]
+    assert rich > 1.5 * plain
+
+
+def test_four_windows_share_a_sheet_and_leaves_are_chosen():
+    W = glass.Window
+    r, cells = glass.four(dict(a=W(), b=W('slat', (1, 11)), c=W('square', (4, 6)), d=W('round', (4, 4))), 256)
+    whole(r, 256)
+    lit = r[4][:128, 128:].mean((1, 2))
+    assert len(cells) == 4 and (np.diff((lit > lit.mean()).astype(int)) == 1).sum() in (10, 11, 12)          # eleven lines of light
+    look = leaf.Leaf(plants=('broad', 'bloom', 'fern', 'grass', 'palm', 'ivy', 'bush', 'beard'), bloom=(214, 40, 120), flowers=.9)
+    c, _, _, _, a = leaf.leaf(look, 512)
+    for k in ('broad', 'bloom'):
+        u0, v0, u1, v1 = leaf.cells(look)[k]
+        q = np.s_[round(v0 * 512):round(v1 * 512), round(u0 * 512):round(u1 * 512)]
+        assert .15 < (a[q] > .5).mean() < .9, k
+    assert np.subtract(*c[q][a[q] > .5].mean(0)[:2]) > .05                                                  # it is the flowers one sees

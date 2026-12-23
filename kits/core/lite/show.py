@@ -13,9 +13,10 @@ CUBES = dict(Bronze_e=((41, 35, 31), (82, 63, 37), (100, 86, 65)), ShinyDull_e=(
 
 
 class Stage:
-    def __init__(self, skins, cutout=(), maps=None, sun=(38, 205), sky=1.0, grey=False, haze=0.0):
+    def __init__(self, skins, cutout=(), maps=None, hard=(), sun=(38, 205), sky=1.0, grey=False, haze=0.0):
         import bpy
-        self.b = bpy; bpy.ops.wm.read_factory_settings(use_empty=True); self.skins = skins; self.cutout = set(cutout); self.maps = Path(maps) if maps else None; self.grey = grey
+        self.b = bpy; bpy.ops.wm.read_factory_settings(use_empty=True); self.skins = skins; self.cutout = set(cutout); self.hard = set(hard)          # hard: cut-outs of something solid (broken plaster, a crack), lit as the wall is
+        self.maps = Path(maps) if maps else None; self.grey = grey
         s = bpy.context.scene; self.s = s; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 12; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
         s.view_settings.view_transform = 'AgX'
         try: s.view_settings.look = 'AgX - Medium High Contrast'
@@ -39,6 +40,7 @@ class Stage:
             if not self.grey: l.new(t.outputs[0], mix.inputs[6])
             if k in self.cutout:      # thin leaf and cloth: light comes through, as the game's soft lighting does
                 l.new(t.outputs[1], p.inputs['Alpha']); tr = n.new('ShaderNodeBsdfTranslucent'); mx = n.new('ShaderNodeMixShader'); tp = n.new('ShaderNodeBsdfTransparent'); m2 = n.new('ShaderNodeMixShader'); l.new(mix.outputs[2], tr.inputs[0]); mx.inputs[0].default_value = .5; l.new(p.outputs[0], mx.inputs[1]); l.new(t.outputs[1], m2.inputs[0]); l.new(tp.outputs[0], m2.inputs[1]); l.new(tr.outputs[0], m2.inputs[2]); l.new(m2.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], n['Material Output'].inputs[0])
+            if k in self.hard: l.new(t.outputs[1], p.inputs['Alpha'])
             q = self.maps/(k+'_n.png')
             if q.exists():
                 u = n.new('ShaderNodeTexImage'); u.image = b.data.images.load(str(q)); u.image.colorspace_settings.name = 'Non-Color'; nm = n.new('ShaderNodeNormalMap'); nm.inputs[0].default_value = 1.; l.new(u.outputs[0], nm.inputs[1]); l.new(nm.outputs[0], p.inputs['Normal'])
