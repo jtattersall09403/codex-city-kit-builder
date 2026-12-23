@@ -1,0 +1,44 @@
+{"spots": [
+  {"id": "eat-table-spot", "at": [24.9, -14.3], "looks": "e", "size": [1.0, 1.0]},
+  {"id": "pot-ledge-spot", "at": [20.0, -27.85], "looks": "s", "size": [1.85, 0.6]},
+  {"id": "cloth-rack-spot", "at": [24.4, -20.8], "looks": "e", "size": [2.5, 0.95]}
+ ],
+ "things": [
+  {"id": "cloth-rack", "piece": "cloth rack", "role": "store", "put": {"fills": "cloth-rack-spot"}, "owner": "the cloth seller", "must": true, "serves": ["market"], "why": "dyed lengths where everyone from the Thorn road passes them"},
+  {"id": "cloth-goods", "role": "goods", "put": {"on": "counter-cloth"}, "goods": "for sale", "owner": "the cloth seller", "amount": "full", "items": ["King of the Murkmire.esp:08666B", "King of the Murkmire.esp:08666C", "King of the Murkmire.esp:086671", "King of the Murkmire.esp:086672", "King of the Murkmire.esp:0AD638", "Skyrim.esm:034CD6"], "why": "folded lengths and a few made tunics"},
+  {"id": "cloth-basket", "piece": "lidded basket", "role": "store", "put": {"at": "counter-cloth", "side": "back", "slide": 0.9, "gap": 0.1}, "owner": "the cloth seller", "why": "thread and offcuts"},
+  {"id": "tool-goods", "role": "goods", "put": {"on": "counter-tools"}, "goods": "for sale", "owner": "the tool seller", "amount": "full", "items": ["Black Marsh weapons 2K.esp:000D66", "Black Marsh weapons 2K.esp:000D6A", "King of the Murkmire.esp:57AA3C", "King of the Murkmire.esp:57AA3D"], "why": "stone axes, a spear, knives of bone"},
+  {"id": "cook", "piece": "cook stone", "role": "station", "put": {"at": "counter-cooked", "side": "left", "gap": 0.25, "faces": "same"}, "user": "the cook", "must": true, "serves": ["market"], "why": "the midday meal is cooked where people can smell it"},
+  {"id": "cook-wood", "piece": "firewood", "role": "store", "put": {"at": "cook", "side": "back", "slide": -0.95, "gap": 0.08}, "owner": "the cook", "why": "the day's wood, dry under the wall"},
+  {"id": "cook-jar", "piece": "tall jar", "role": "store", "put": {"at": "cook", "side": "back", "slide": 0.8, "gap": 0.08}, "owner": "the cook", "why": "water for the pots"},
+  {"id": "cook-goods", "role": "goods", "put": {"on": "counter-cooked"}, "goods": "for sale", "owner": "the cook", "amount": "full", "items": ["King of the Murkmire.esp:005C43", "King of the Murkmire.esp:005C40", "King of the Murkmire.esp:005C41", "King of the Murkmire.esp:0FD88B", "King of the Murkmire.esp:0FD893", "King of the Murkmire.esp:0FD897", "King of the Murkmire.esp:0009B4"], "why": "bowls of soup and noodles, flat bread, skewered frog"},
+  {"id": "eat-table", "piece": "low stone table", "role": "table", "put": {"fills": "eat-table-spot"}, "must": true, "serves": ["market"], "why": "whoever buys a bowl eats it here"},
+  {"id": "eat-seat-1", "piece": "stone seat", "role": "seat", "put": {"at": "eat-table", "side": "right", "gap": 0.05}, "why": "a place at the table"},
+  {"id": "eat-seat-2", "piece": "stone seat, ochre", "role": "seat", "put": {"at": "eat-table", "side": "left", "gap": 0.05}, "why": "a place at the table"},
+  {"id": "eat-goods", "role": "goods", "put": {"on": "eat-table"}, "goods": "household", "owner": "the cook", "amount": "few", "items": ["King of the Murkmire.esp:005C43", "Skyrim.esm:0B9BCC"], "why": "an empty bowl and half a flat bread"},
+  {"id": "basket-mats", "piece": "rolled mats", "role": "store", "put": {"at": "counter-baskets", "side": "right", "gap": 0.15, "faces": "same"}, "owner": "the basket weaver", "serves": ["market"], "why": "woven mats by the roll"},
+  {"id": "basket-goods", "role": "goods", "put": {"on": "counter-baskets"}, "goods": "for sale", "owner": "the basket weaver", "amount": "full", "why": "baskets one in another, coils of rope"},
+  {"id": "basket-wide", "piece": "wide basket", "role": "store", "put": {"at": "counter-baskets", "side": "back", "slide": 0.9, "gap": 0.1}, "owner": "the basket weaver", "why": "the big ones stand on the ground"},
+  {"id": "basket-lid", "piece": "lidded basket", "role": "store", "put": {"at": "counter-baskets", "side": "back", "slide": -0.9, "gap": 0.1}, "owner": "the basket weaver", "why": "the big ones stand on the ground"},
+  {"id": "pot-jar-1", "piece": "tall jar", "role": "store", "put": {"at": "counter-pots", "side": "left", "gap": 0.14}, "owner": "the potter", "serves": ["market"], "why": "too tall for the counter"},
+  {"id": "pot-jar-2", "piece": "wide jar", "role": "store", "put": {"at": "pot-jar-1", "side": "left", "gap": 0.05}, "owner": "the potter", "why": "too tall for the counter"},
+  {"id": "pot-ledge", "piece": "jar ledge", "role": "store", "put": {"fills": "pot-ledge-spot"}, "owner": "the potter", "why": "the best jars, off the wet paving"},
+  {"id": "pot-ledge-jar", "piece": "wide jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.15, 0.5]}, "owner": "the potter", "why": "one of the best jars"},
+  {"id": "pot-ledge-jar-2", "piece": "wide jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.5, 0.5], "turn": 40}, "owner": "the potter", "why": "one of the best jars"},
+  {"id": "pot-ledge-jar-3", "piece": "lidded basket", "role": "store", "put": {"on": "pot-ledge", "where": [0.9, 0.5]}, "owner": "the potter", "why": "straw for packing them"},
+  {"id": "pot-goods", "role": "goods", "put": {"on": "counter-pots"}, "goods": "for sale", "owner": "the potter", "amount": "full", "items": ["Skyrim.esm:0B9BCC", "Skyrim.esm:0B9BD2"], "why": "glazed bowls and pots"},
+  {"id": "general-table", "piece": "trade table", "role": "table", "put": {"against": "w", "in": "zone:LowerMarket N", "along": 0.5}, "owner": "the general trader", "serves": ["market"], "why": "goods brought out from the Lower Market each morning"},
+  {"id": "general-goods", "role": "goods", "put": {"on": "general-table"}, "goods": "for sale", "owner": "the general trader", "amount": "some", "items": ["King of the Murkmire.esp:098ECC", "King of the Murkmire.esp:0A3267", "King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0B7A9B"], "why": "charms, a flute, dolls"},
+  {"id": "general-crate", "piece": "crate", "role": "store", "put": {"against": "w", "in": "zone:LowerMarket", "along": 0.3}, "owner": "the general trader", "why": "what came up on the last raft"},
+  {"id": "general-barrel", "piece": "store barrel", "role": "container", "put": {"beside": "general-crate", "to": "right", "gap": 0.1, "against": "w", "in": "zone:LowerMarket"}, "owner": "the general trader", "contents": "stock", "lock": 0, "why": "salted fish"}
+ ],
+ "people": [
+  {"who": "the cloth seller", "at": "counter-cloth", "side": "back", "doing": "selling", "when": "day"},
+  {"who": "the tool seller", "at": "counter-tools", "side": "back", "doing": "selling", "when": "day"},
+  {"who": "the cook", "at": "cook", "side": "front", "doing": "cooking", "when": "midday"},
+  {"who": "the basket weaver", "at": "counter-baskets", "side": "back", "doing": "selling", "when": "day"},
+  {"who": "the potter", "at": "counter-pots", "side": "back", "doing": "selling", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "road", "at": "zone:A", "why": "the middle of the market is the road from Thorn; carts and buyers need all of it"}
+ ]}

@@ -89,7 +89,7 @@ def fixed(city):
     for i, (x, y, yaw) in enumerate(((16.7, -15.2, -pi / 2), (16.7, -12.9, -pi / 2), (16.7, -10.6, -pi / 2), (11.2, -2.75, 0), (14.3, -2.75, 0), (7.6, -17.35, pi), (10.2, -17.35, pi), (5.6, 12.1, pi))):
         stall(city, m, at(x, y), yaw, green=i % 3 == 1)
     basin(city, m, at(-17.2, 15.2), 0, 3.6, 1.9)
-    for x, y, yaw in ((-22.6, 9.6, pi / 2), (-20.4, 8.4, -pi / 2), (-17., 6.65, 0), (-24., 6.65, 0), (-5.4, -15.85, 0), (13., 5.2, 0), (4.6, 13.7, 0), (-6., 13.7, 0), (17.35, 2.4, pi / 2), (3.6, 20.2, 0)):
+    for x, y, yaw in ((-22.6, 9.6, pi / 2), (-20.4, 10.15, -pi / 2), (-17., 6.65, 0), (-24., 6.65, 0), (-5.4, -15.85, 0), (13., 5.2, 0), (4.6, 13.7, 0), (-3.75, 13.7, 0), (17.35, 2.4, pi / 2), (3.6, 20.2, 0)):
         bench(city, m, at(x, y), yaw)
     basin(city, m, at(12.25, -19.4), pi / 2, 2.6, 1.2)
     labour(city, m, at(-3.4, 11.62))
@@ -209,7 +209,7 @@ def labour(city, m, o):
         a, r = 2.4 + i * .55, .62 + m.r.random() * .4
         w = m.r.uniform(.16, .36)
         m.block('trim', f(-2.9 + r * cos(a) * 1.2, 1.6 + r * sin(a) * .8, -.03), axes(m.r.uniform(0, 3)), (w, w * .8, w * .7), STONE2, .03, .05, 'd', taper=.05)
-    city.reserve.append(dict(kind='bedroll', pos=f(0, 1.05).round(3).tolist(), yaw=0., size=[1.9, .8], note='under the awning; for whoever is working a debt off'))
+    city.reserve.append(dict(kind='bedroll', pos=f(0, .78).round(3).tolist(), yaw=0., size=[2.1, .92], note='under the awning; for whoever is working a debt off'))
 
 
 SIGNS = dict(TreeMindersHall='ArgoniaSignDiscSpells', Forge='ArgoniaSignDiscSmith', HuntersHouse='00GV_Banner01', SapSeller='ArgoniaSignDiscSap', LowerMarket='ArgoniaSignDiscTrader', QuayHouse='ArgoniaSignDiscLodge', CarversYard='ArgoniaSignDiscTrader')

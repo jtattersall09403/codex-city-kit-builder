@@ -1,0 +1,20 @@
+{"spots": [
+  {"id": "break-sledge-spot", "at": [-16.2, 22.2], "looks": "e", "size": [1.1, 2.1]}
+ ],
+ "things": [
+  {"id": "labour-pallet", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bedroll"}, "user": "the debtor", "must": true, "serves": ["owing-work"], "why": "for whoever is working a debt off"},
+  {"id": "labour-jar", "piece": "wide jar", "role": "store", "put": {"against": "s", "along": 0.36, "in": "zone:A"}, "owner": "the debtor", "serves": ["owing-work"], "why": "the debtor's water"},
+  {"id": "break-offcuts", "piece": "offcuts", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.66}, "owner": "the quarry crews", "serves": ["owing-work"], "why": "what has been broken today"},
+  {"id": "break-blocks", "piece": "great block", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.49}, "owner": "the quarry crews", "why": "what has not been broken yet"},
+  {"id": "break-sledge", "piece": "sledge", "role": "store", "put": {"fills": "break-sledge-spot"}, "owner": "the quarry crews", "why": "empty, for the next load"},
+  {"id": "break-tray", "piece": "tool tray", "role": "dressing", "put": {"beside": "break-blocks", "to": "left", "gap": 0.15, "against": "s", "in": "zone:A"}, "owner": "the quarry crews", "why": "hammers and wedges"},
+  {"id": "crew-jar", "piece": "tall jar", "role": "store", "put": {"against": "QuarryHouse 1", "along": "left"}, "owner": "the quarry crews", "why": "water for the crews"},
+  {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"}
+ ],
+ "people": [
+  {"who": "the debtor", "at": "labour-pallet", "side": "right", "doing": "breaking stone at the block beside it", "when": "day"},
+  {"who": "a quarryman", "at": "built bench 1", "side": "front", "doing": "resting", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "stone", "at": "labour-work", "why": "chips fly here"}
+ ]}

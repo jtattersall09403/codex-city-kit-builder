@@ -1,0 +1,25 @@
+{"spots": [
+  {"id": "fruit-steps-spot", "at": [23.2, -6.3], "looks": "s", "size": [1.45, 1.0]},
+  {"id": "noon-seat-1-spot", "at": [19.8, -12.1], "looks": "n", "size": [0.7, 0.65]},
+  {"id": "noon-herbs-spot", "at": [21.8, -12.2], "looks": "n", "size": [1.7, 0.65]},
+  {"id": "fish-frame-spot", "at": [24.4, -9.9], "looks": "n", "size": [2.4, 1.2]}
+ ],
+ "things": [
+  {"id": "fruit-steps", "piece": "goods steps, ochre", "role": "store", "put": {"fills": "fruit-steps-spot"}, "owner": "the fruit seller", "must": true, "serves": ["market"], "why": "fruit piled low where a child can reach it"},
+  {"id": "fruit-low", "role": "goods", "put": {"on": "fruit-steps"}, "goods": "for sale", "owner": "the fruit seller", "amount": "full", "items": ["Skyrim.esm:064B3F", "Skyrim.esm:064B40", "Skyrim.esm:0669A5", "Skyrim.esm:034D22"], "why": "roots, leeks and cabbages"},
+  {"id": "fruit-goods", "role": "goods", "put": {"on": "counter-fruit"}, "goods": "for sale", "owner": "the fruit seller", "amount": "full", "items": ["King of the Murkmire.esp:1C6F52", "Here There Be Monsters - Curse of Cipactli.esp:02D173", "Here There Be Monsters - Curse of Cipactli.esp:632A8E"], "why": "marsh fruit and leaf"},
+  {"id": "fruit-basket", "piece": "wide basket", "role": "store", "put": {"at": "fruit-steps", "side": "right", "gap": 0.08}, "owner": "the fruit seller", "why": "what is not yet sorted"},
+  {"id": "fish-goods", "role": "goods", "put": {"on": "counter-fish"}, "goods": "for sale", "owner": "the fish seller", "amount": "full", "items": ["Here There Be Monsters - Curse of Cipactli.esp:85C5A2", "Here There Be Monsters - Curse of Cipactli.esp:445196", "Skyrim.esm:0F5ECA", "Skyrim.esm:0F5ECB", "King of the Murkmire.esp:0FD891"], "why": "the night's catch laid on leaves"},
+  {"id": "fish-barrel", "piece": "store barrel", "role": "container", "put": {"at": "counter-fish", "side": "right", "gap": 0.12}, "owner": "the fish seller", "contents": "stock", "lock": 0, "serves": ["market"], "why": "brine"},
+  {"id": "fish-basket", "piece": "wide basket", "role": "store", "put": {"at": "counter-fish", "side": "back", "slide": 0.9, "gap": 0.1}, "owner": "the fish seller", "why": "eels, still wet"},
+  {"id": "fish-frame", "piece": "fish frame", "role": "store", "put": {"fills": "fish-frame-spot"}, "owner": "the fish seller", "why": "split fish in the sun"},
+  {"id": "noon-seat-1", "piece": "stone seat, red", "role": "seat", "put": {"fills": "noon-seat-1-spot"}, "why": "out of the way, facing the stalls"},
+  {"id": "noon-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "noon-herbs-spot"}, "owner": "the innkeeper", "why": "the Quay House kitchen cuts from it"}
+ ],
+ "people": [
+  {"who": "the fruit seller", "at": "counter-fruit", "side": "back", "doing": "selling", "when": "day"},
+  {"who": "the fish seller", "at": "counter-fish", "side": "back", "doing": "selling", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "crossing", "at": "zone:A", "why": "four ways cross here"}
+ ]}

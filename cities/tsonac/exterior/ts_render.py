@@ -155,7 +155,7 @@ if not clay:
     mm = t.nodes.new('CompositorNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .62
     mx.inputs[2].default_value = (.40, .50, .50, 1) if not dusk else (.13, .13, .22, 1)
     t.links.new(rl.outputs['Mist'], mm.inputs[0]); t.links.new(mm.outputs[0], mx.inputs[0]); t.links.new(rl.outputs['Image'], mx.inputs[1]); t.links.new(mx.outputs[0], co_.inputs[0])
-V = json.loads((HERE / 'ts_views.json').read_text())
+V = json.loads(Path(os.environ.get('VIEWS', HERE / 'ts_views.json')).read_text())
 for v in views:
     eye, at, lens = V[v][:3]
     asp = V[v][3] if len(V[v]) > 3 else 1.5

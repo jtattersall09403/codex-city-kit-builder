@@ -1,0 +1,23 @@
+{"spots": [
+  {"id": "back-blocks-spot", "at": [-50.0, -12.0], "looks": "w", "size": [1.35, 0.95]}
+ ],
+ "things": [
+  {"id": "back-slabs", "piece": "slab rack", "role": "store", "put": {"against": "e", "in": "zone:B", "along": 0.6}, "owner": "the masons", "must": true, "why": "carving taken down from the Xanmeer to be recut"},
+  {"id": "back-blocks", "piece": "great block", "role": "store", "put": {"fills": "back-blocks-spot"}, "owner": "the masons", "why": "new stone for the terrace above"},
+  {"id": "back-scaffold", "piece": "scaffold", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.45}, "owner": "the masons", "why": "the lowest course is being repointed"},
+  {"id": "back-tray", "piece": "tool tray", "role": "dressing", "put": {"at": "back-scaffold", "side": "left", "gap": 0.25, "faces": "same"}, "owner": "the masons", "why": "left where the work stopped"},
+  {"id": "back-offcuts", "piece": "offcuts", "role": "store", "put": {"at": "back-blocks", "side": "right", "gap": 0.2, "faces": "same"}, "owner": "the masons", "why": "what came off"},
+  {"id": "back-reeds", "piece": "reed sheaves", "role": "store", "put": {"corner": "sw", "in": "zone:A", "gap": 0.3}, "owner": "the carvers' kin", "why": "drying out of the wind"},
+  {"id": "back-mats", "piece": "rolled mats", "role": "store", "put": {"against": "CarversHomes 1"}, "owner": "the carvers' kin", "why": "finished mats"},
+  {"id": "back-seat", "piece": "stone seat", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.95}, "why": "the mat weaver's place, in the morning sun"},
+  {"id": "back-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.62}, "owner": "the dream lodgings", "why": "the lodgers' pot herbs"},
+  {"id": "back-wash", "piece": "wash stone", "role": "station", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "owner": "the carvers' kin", "why": "the carvers' kin wash here"},
+  {"id": "back-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "along": 0.5, "in": "zone:A"}, "owner": "the carvers' kin", "why": "their washing"}
+ ],
+ "people": [
+  {"who": "a mason", "at": "back-slabs", "side": "front", "doing": "looking over the carving", "when": "day"},
+  {"who": "one of the carvers' kin", "at": "back-seat", "side": "front", "doing": "weaving a mat", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "quiet", "at": "zone:B", "why": "a back way: long bare runs are right for it"}
+ ]}

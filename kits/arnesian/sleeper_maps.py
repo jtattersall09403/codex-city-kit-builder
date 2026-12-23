@@ -4,7 +4,7 @@ wall     coursed grey-tan ashlar, 4 m                       wallwet  the same ha
 trim     friezes, fillets, dressed stone, stair strip, 4 m  carve    portal, gate lintel, pier panels, slabs, 8 m
 flags    worn wet paving, 4 m                               roof     long rubbed roof slabs, 4 m
 wood     boards, beams, rope, woven reed, 2 m               vine     hanging growth, cut out
-cloth    awning cloth and hides                             glow     reed lattice lit from behind
+cloth    awning cloth, plain linen                         glow     reed lattice lit from behind
 """
 from functools import partial
 from pathlib import Path
@@ -589,14 +589,12 @@ def cloth(out, n=1024):
     C[third:2 * third] = np.array((112, 118, 84.))
     band = (np.abs(((y * 12) % 1) - .5) < .11) & (y < 2 / 3)
     C = np.where(band[..., None], CREAM * .8, C)
-    # scraped skin: stretch creases, thin pale places, no weave and no stripe. Its outline and its dark spine are in the mesh.
-    crease = noise(n, 1.6, 506, 4, 60, aspect=(1, 1.6))
-    blot = noise(n, 1.7, 505, 3, 40)
-    hide = np.array((186, 150, 108.)) * (1 + .16 * blot + .07 * crease)[..., None]
-    C = np.where((y >= 2 / 3)[..., None], hide, C)
-    skin = y >= 2 / 3
-    C = C * (1 + .10 * big + np.where(skin, .015, .05) * weave)[..., None]
-    finish('cloth', out, np.where(skin, crease * .0028 + blot * .003, fold * .006 + weave * .0005), C, .04, 1.5, ao=.4)
+    # plain linen, pale and unstriped: any dye is laid over it by vertex colour
+    linen = y >= 2 / 3
+    C = np.where(linen[..., None], np.array((214, 206, 188.)), C)
+    slub = noise(n, .8, 504, 8, 200, aspect=(6, 1))
+    C = C * (1 + .10 * big + .05 * weave + np.where(linen, .05 * slub, 0))[..., None]
+    finish('cloth', out, fold * .006 + weave * .0005, C, .04, 1.5, ao=.4)
 
 
 def hides(out, n=1024):

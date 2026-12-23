@@ -1,0 +1,20 @@
+{"spots": [
+
+ ],
+ "things": [
+  {"id": "fount-wash", "piece": "wash stone", "role": "station", "put": {"against": "n", "in": "zone:A", "along": 0.22}, "must": true, "serves": ["water-wash"], "why": "cloth is washed in what runs over"},
+  {"id": "fount-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.12}, "owner": "the elders' households", "why": "cloth hung where the sun comes first"},
+  {"id": "fount-ledge", "piece": "jar ledge", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.8}, "serves": ["water-wash"], "why": "jars wait their turn for the spout"},
+  {"id": "fount-jar-1", "piece": "wide jar", "role": "store", "put": {"on": "fount-ledge", "where": [0.15, 0.5]}, "owner": "the elders' households", "why": "someone's jar, left in the queue"},
+  {"id": "fount-jar-2", "piece": "wide jar", "role": "store", "put": {"on": "fount-ledge", "where": [0.55, 0.5], "turn": 50}, "owner": "the elders' households", "why": "someone's jar, left in the queue"},
+  {"id": "fount-basket", "piece": "lidded basket", "role": "store", "put": {"at": "fount-wash", "side": "front", "slide": -0.9, "gap": 1.0}, "owner": "the elders' households", "why": "clean cloth"},
+  {"id": "fount-seat-1", "piece": "stone seat", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.45}, "why": "people stay to talk"},
+  {"id": "fount-seat-2", "piece": "stone seat, ochre", "role": "seat", "put": {"beside": "fount-seat-1", "to": "right", "gap": 0.5, "against": "s", "in": "zone:A"}, "why": "people stay to talk"},
+  {"id": "fount-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.85}, "owner": "the elders' households", "why": "watered from the spill"}
+ ],
+ "people": [
+  {"who": "someone washing", "at": "fount-wash", "side": "front", "doing": "scrubbing cloth", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "water", "at": "zone:A", "why": "room to put a jar down and pick it up again"}
+ ]}

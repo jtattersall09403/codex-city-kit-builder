@@ -1,0 +1,20 @@
+{"spots": [
+  {"id": "dream-offering-spot", "at": [1.2, -29.2], "looks": "s", "size": [1.1, 1.1]}
+ ],
+ "things": [
+  {"id": "dream-offering", "piece": "offering stone", "role": "table", "put": {"fills": "dream-offering-spot"}, "must": true, "serves": ["dream-visitors"], "why": "a dream is paid for with something small"},
+  {"id": "dream-gifts", "role": "goods", "put": {"on": "dream-offering"}, "goods": "offerings", "owner": "the tree-minders", "amount": "few", "items": ["King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:0B7A9B"], "why": "carved tokens"},
+  {"id": "dream-seat-1", "piece": "stone seat", "role": "seat", "put": {"at": "built bench 1", "side": "right", "gap": 0.4, "faces": "same"}, "must": true, "serves": ["dream-visitors", "evening-seats"], "why": "those who have come to be listened to"},
+  {"id": "dream-seat-2", "piece": "stone seat, red", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.25}, "serves": ["evening-seats"], "why": "those who have come to be listened to"},
+  {"id": "dream-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "built bench 1", "side": "front", "gap": 0.2}, "why": "the listener sits on the ground"},
+  {"id": "dream-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.06}, "owner": "the tree-minders", "why": "dream-leaf, grown by the pupils"},
+  {"id": "home-basket", "piece": "lidded basket", "role": "store", "put": {"against": "MarketHomes 2"}, "owner": "the stall keepers' households", "why": "a household's washing"},
+  {"id": "home-jar", "piece": "tall jar", "role": "store", "put": {"against": "MarketHomes 1", "along": "right"}, "owner": "the stall keepers' households", "why": "a household's water"},
+  {"id": "home-wood", "piece": "firewood", "role": "store", "put": {"beside": "home-jar", "to": "left", "gap": 0.1, "against": "MarketHomes 1"}, "owner": "the stall keepers' households", "why": "a household's wood"}
+ ],
+ "people": [
+  {"who": "a visitor", "at": "built bench 1", "side": "front", "doing": "waiting to be listened to", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "hush", "at": "zone:A", "why": "kept plain so nobody has to talk over anything"}
+ ]}

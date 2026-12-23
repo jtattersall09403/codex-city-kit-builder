@@ -1,0 +1,21 @@
+{"spots": [
+  {"id": "hearth-cart-spot", "at": [16.4, 22.4], "looks": "w", "size": [1.5, 2.4]},
+  {"id": "hearth-timber-spot", "at": [20.6, 22.2], "looks": "n", "size": [2.95, 1.15]}
+ ],
+ "things": [
+  {"id": "blade-goods", "role": "goods", "put": {"on": "counter-blades"}, "goods": "for sale", "owner": "the smith", "amount": "full", "items": ["King of the Murkmire.esp:57AA3C", "King of the Murkmire.esp:57AA3D", "King of the Murkmire.esp:098EC0", "King of the Murkmire.esp:098EC1", "King of the Murkmire.esp:098EC3", "Skyrim.esm:05ACE4", "Here", "There", "Be", "Monsters", "-", "Curse", "of", "Cipactli.esp:81A1F3"], "why": "knives, nails and bar iron"},
+  {"id": "blade-chest", "piece": "household chest", "role": "container", "put": {"against": "s", "in": "zone:A", "along": 0.12}, "owner": "the smith", "must": true, "contents": "stock", "lock": 2, "serves": ["forge"], "why": "unsold blades overnight"},
+  {"id": "blade-crate", "piece": "crate", "role": "store", "put": {"beside": "blade-chest", "to": "left", "gap": 0.12, "against": "s", "in": "zone:A"}, "owner": "the smith", "why": "bog iron"},
+  {"id": "hearth-cart", "piece": "hand cart", "role": "store", "put": {"fills": "hearth-cart-spot"}, "owner": "the smith", "why": "brings charcoal up from the pass"},
+  {"id": "hearth-wood", "piece": "firewood", "role": "store", "put": {"at": "hearth-timber", "side": "left", "gap": 0.2, "faces": "same"}, "owner": "the smith", "why": "split for the forge"},
+  {"id": "hearth-timber", "piece": "timber stack", "role": "store", "put": {"fills": "hearth-timber-spot"}, "owner": "the smith", "why": "hafts and beams, seasoning"},
+  {"id": "east-basket", "piece": "wide basket", "role": "store", "put": {"against": "MasonEast 1"}, "owner": "mason family B", "why": "a household's roots"},
+  {"id": "meesh-jar", "piece": "tall jar", "role": "store", "put": {"against": "GamMeeshHouse 1"}, "owner": "the smith", "why": "the smith's household water"},
+  {"id": "meesh-herbs", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.97}, "owner": "the smith", "why": "grown by the smith's household"}
+ ],
+ "people": [
+  {"who": "the smith's helper", "at": "counter-blades", "side": "back", "doing": "selling", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "lane", "at": "zone:A", "why": "charcoal and iron are carted through"}
+ ]}

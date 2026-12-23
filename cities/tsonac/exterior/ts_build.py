@@ -1392,7 +1392,7 @@ def hide_frame(city, name, a, b, z, seed=0):
 
 
 def frames(city):
-    hide_frame(city, 'SmokeHouse', (22. * U, 13.2 * U), (26.4 * U, 13.2 * U), S)
+    hide_frame(city, 'SmokeHouse', (22. * U, 12.35 * U), (26.4 * U, 12.35 * U), S)
     hide_frame(city, 'HuntersHouse', (12.9 * U, 21.0 * U), (12.9 * U, 23.2 * U), T.B)
     hide_frame(city, 'LowerMarket', (14.2 * U, -15.2 * U), (14.2 * U, -11.6 * U), T.M)
     hide_frame(city, 'QuarryHouse', (-10.4 * U, 12.4 * U), (-6.6 * U, 12.4 * U), T.A)

@@ -1,0 +1,16 @@
+{"spots": [
+  {"id": "waiting", "at": [-39.85, 19.7], "looks": "s", "size": [1.1, 1.1]}
+ ],
+ "things": [
+  {"id": "wait-seat-1", "piece": "stone seat", "role": "seat", "put": {"at": "wait-table", "side": "left", "gap": 0.05}, "why": "people wait here for hours"},
+  {"id": "wait-seat-2", "piece": "stone seat, ochre", "role": "seat", "put": {"at": "wait-table", "side": "right", "gap": 0.05}, "why": "people wait here for hours"},
+  {"id": "wait-table", "piece": "low stone table", "role": "table", "put": {"fills": "waiting"}, "why": "to set a paper or a child's toy on"},
+  {"id": "wait-goods", "role": "goods", "put": {"on": "wait-table"}, "goods": "papers", "owner": "free", "amount": "few", "items": ["King of the Murkmire.esp:19DFC9"], "why": "a petition and a doll"},
+  {"id": "wait-jar", "piece": "tall jar", "role": "store", "put": {"against": "ElderEast 2", "along": 0.8}, "owner": "the council", "why": "drinking water"}
+ ],
+ "people": [
+  {"who": "a petitioner", "at": "wait-seat-1", "side": "front", "doing": "waiting", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "doors", "at": "zone:A", "why": "both elders' doors are kept in plain sight"}
+ ]}
