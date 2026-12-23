@@ -40,6 +40,7 @@ class Stock:
     rows: dict
     metres: float = 2.
     kind: str = 'wood'
+    whole: tuple = ()           # rows that carry their own two edges: laid across a piece from edge to edge
 
     def v(self, row, t):
         a, b = self.rows[row]
@@ -91,7 +92,7 @@ def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1
         s = 1 if i in (0, 1) else -1
         d = t * s * e
         wide = w if i % 2 == 0 else h
-        lay = min(1., wide / stock.tall(row))               # a face wider than its row is squeezed into it
+        lay = 1. if row in stock.whole else min(1., wide / stock.tall(row))               # a face wider than its row is squeezed into it
         v0 = g.random() * (1 - lay)
         va, vb = stock.v(row, v0), stock.v(row, v0 + lay)
         u1 = u0 + .37 * i
@@ -102,8 +103,11 @@ def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1
             n = N[j]
             t2 = q if i % 2 == 0 else r
             d2 = t2 * (1 if j in (0, 1) else -1) * e
-            v2 = vb + (vb - va) * .02
-            _quad(m, stock.mat, [D + d2, C + d2, C - d, D - d], [(u1, v2), (u1 + L / k, v2), uv[2], uv[3]], np.asarray(col) * 1.06 if np.ndim(col) == 0 else col, [n, n, N[i], N[i]])
+            v2 = vb - (vb - va) * min(1., 1.3 * e / wide)       # its own strip of the same row, slid along: a mirrored knot shows
+            u2 = u1 + .43
+            _quad(m, stock.mat, [D + d2, C + d2, C - d, D - d], [(u2, v2), (u2 + L / k, v2), (u2 + L / k, vb), (u2, vb)], np.asarray(col) * 1.06 if np.ndim(col) == 0 else col, [n, n, N[i], N[i]])
+    if end not in stock.rows and row in stock.whole:        # a metal bar is cut square and dressed: no end grain to show
+        end = 'worn' if 'worn' in stock.rows else row
     if end in stock.rows:
         size = stock.tall(end) / k
         for on, (c, s, n) in zip(ends, ((a, 1., -f), (b, taper, f))):
@@ -150,7 +154,7 @@ def hoop(m, at, axis, w, h, tall, stock, row, up=(0, 0, 1), gauge=None, seed=0, 
     lip = min(.35 * gauge, .2 * tall)
     u0 = g.random()
     k = stock.metres
-    lay = min(1., (tall + 2 * gauge) / stock.tall(row))
+    lay = 1. if row in stock.whole else min(1., (tall + 2 * gauge) / stock.tall(row))
     v0 = g.random() * (1 - lay)
     W, H = w / 2 + gauge, h / 2 + gauge
     C = [(-W, -H), (W, -H), (W, H), (-W, H)]
@@ -198,7 +202,7 @@ def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
     rings = [[at + f * z + (x * math.cos(t) + y * math.sin(t)) * r for t in A] for z, r in P]
     # The picture runs round the piece along U, and across it in V within the row.
     us = np.linspace(0, max(1, round(math.tau * big / stock.metres * 4)) / 4, sides + 1)
-    vs = stock.v(row, (run / max(run[-1], stock.tall(row))).clip(0, 1))
+    vs = stock.v(row, (run / max(run[-1], 0 if row in stock.whole else stock.tall(row))).clip(0, 1))
     R = np.array(rings)
     R = np.concatenate([R, R[:, :1]], 1)
     m.grid(stock.mat, R, np.stack(np.broadcast_arrays(us[None], vs[:, None]), -1), col, True, flip=True)
@@ -319,6 +323,25 @@ def lashing(m, at, axis, w, h, turns, r, stock, row='rope', up=(0, 0, 1), col=1.
             rows.append([c + x * (px + o[0] * r * d) + y * (py + o[1] * r * d) + f * s * r for px, py, o, _ in ring])
             uv.append([(u / k + .13 * i, stock.v(row, t)) for *_, u in ring])
         m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(np.array([.55, 1., 1., .55])[:, None], len(ring), 1) * (.94 + .06 * (i % 2)) * col, True)
+
+
+def turns(m, at, axis, w, h, n, r, stock, row='rope', up=(0, 0, 1), col=1.):
+    """A lashing at a third of `lashing`'s cost: one sleeve that rises over each turn and dips between. 16 a turn, 16 more
+    for the whole. Use it above head height, on light frames and wherever there are many; `lashing` is for one seen close.
+    From Tsonac's exterior (ts_build.turns)."""
+    at = np.asarray(at, float)
+    f, x, y = frame(at, at + np.asarray(axis, float), up)
+    W, H = w / 2, h / 2
+    ring = np.array([(-W, -H), (W, -H), (W, H), (-W, H), (-W, -H)])
+    out = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)]) * .8
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))] / stock.metres
+    rows, uv = [], []
+    for i in range(2 * n + 1):
+        d = r * (1.35 if i % 2 else .35)
+        rows.append([at + x * (px + ox * d) + y * (py + oy * d) + f * (i - n) * r for (px, py), (ox, oy) in zip(ring, out)])
+        uv.append([(u + .13 * (i // 2), stock.v(row, .5 if i % 2 else .02)) for u in run])
+    dark = np.array([1. if i % 2 else .5 for i in range(2 * n + 1)])[::-1, None]
+    m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(dark, 5, 1) * np.asarray(col), True)
 
 
 def chain(m, path, stock, row, link=.09, bar=.012, col=1.):

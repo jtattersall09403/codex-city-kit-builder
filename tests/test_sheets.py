@@ -83,6 +83,17 @@ def test_metal_keeps_its_two_halves_apart():
     assert metal.half(0)[1] < .5 < metal.half(1)[0]
 
 
+@pytest.mark.parametrize('look', [metal.IRON, metal.BRONZE, metal.of(metal.IRON, rust=.6), metal.of(metal.BRONZE, green=.6)])
+def test_metal_takes_light_as_skyrims_does(look):
+    c, h, shine, _ = metal.metal(look, 512)
+    lum = c @ np.array([.2126, .7152, .0722])
+    low, mid, top = np.percentile(shine, (25, 50, 97)) * 255
+    assert mid < 65 and top > 60 and top > 2 * mid                          # dull nearly everywhere, bright where rubbed
+    assert np.corrcoef(lum.ravel(), shine.ravel())[0, 1] > .6               # and it is the bright metal that shines
+    a, b = [int(v * 512) for v in metal.ROWS['strap']]
+    assert shine[a:a + 5].mean() > 1.4 * shine[a + 30:b - 30].mean()        # a strap's edge is its brightest part
+
+
 @pytest.mark.parametrize('weave', ['twill', 'plain', 'lozenge'])
 def test_fibre(weave):
     r = fibre.fibre(fibre.Fibre(weave=weave, dye=(120, 50, 40), wet=.4), 256)
@@ -107,3 +118,38 @@ def test_cut_outs_keep_colour_under_the_cut():
         assert .15 < (a > .5).mean() < .95
         assert np.abs(r[0][a < .5].mean(0) - r[0][a > .5].mean(0)).max() < .15
     assert len(leaf.CELLS) == 8 and all(0 <= v <= 1 for c in leaf.CELLS.values() for v in c)
+
+
+def test_develop_gives_a_flat_pale_sheet_skyrims_depth_and_keeps_its_hue():
+    h = field.noise(3, 4, 60, 1.2, shape=(256, 256)) * .0008
+    c = np.full((256, 256, 3), (.45, .36, .25), 'f4') * (1 + .04 * field.noise(4, 4, 60, shape=(256, 256)))[..., None]
+    s = np.full((256, 256), .13, 'f4')
+    for kind, (want, lean, cap) in field.LIKE.items():
+        c2, h2, s2 = field.develop(c, h, s, 2., kind)
+        y = c2 @ np.array([.2126, .7152, .0722])
+        t = 1.055 * np.maximum(y, .0031308) ** (1 / 2.4) - .055
+        assert np.median(t) * 255 <= cap + 2 and t.std() / t.mean() > .45 * want
+        assert h2.std() >= h.std() and s2.std() > .01
+        assert np.abs(c2 / y[..., None] - c / (c @ np.array([.2126, .7152, .0722]))[..., None]).max() < .02
+        assert seam(c2) <= 1.3
+        assert field.develop(c, h, s, 2., kind, 0)[0] is c
+
+
+def test_stone_gets_its_depth_at_the_size_of_a_block():
+    h = field.noise(5, 2, 100, 1.6, shape=(512, 512)) * .0009
+    out = field.swell(h, 4.)
+    f = np.hypot(np.fft.fftfreq(512, 1 / 512)[:, None], np.fft.rfftfreq(512, 1 / 512)[None]) / 4
+    def lean(a, lo, hi):
+        b = np.fft.irfft2(np.fft.rfft2(a) * ((f > 1000 / hi) & (f <= 1000 / lo)), s=a.shape)
+        return np.sqrt((np.gradient(b, axis=0) ** 2 + np.gradient(b, axis=1) ** 2).mean()) * 512 / 4
+    for lo, hi, want in field.WALL:
+        assert lean(out, lo, hi) >= .95 * lean(h, lo, hi) and lean(out, lo, hi) > min(.6 * want, 2 * lean(h, lo, hi))
+    assert seam(out) <= 1.3
+    assert np.allclose(field.swell(h, 4., 0), h, atol=1e-7)
+
+
+def test_a_tool_mark_can_be_left_on_some_blocks():
+    a = masonry.stone(masonry.Stone(tool='margin', tooled=1, seed=2), 256)[1]
+    b = masonry.stone(masonry.Stone(tool='margin', tooled=.4, seed=2), 256)[1]
+    c = masonry.stone(masonry.Stone(tool='margin', tooled=0, seed=2), 256)[1]
+    assert np.abs(a - c).mean() > np.abs(b - c).mean() > 0

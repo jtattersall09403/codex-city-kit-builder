@@ -1,0 +1,62 @@
+"""Furniture put by relation into a plain room, and the faults the check must find."""
+import copy
+from pathlib import Path
+import sys
+import unittest
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
+from furnish.check import check
+from furnish.put import facing, turned
+
+I = np.eye(3)
+SOLIDS = [((2.5, 2, -.1), (5.4, 4.4, .2), I), ((2.5, 2, 2.9), (5.4, 4.4, .2), I), ((2.5, 4.1, 1.4), (5.4, .2, 2.8), I),
+          ((-.1, 2, 1.4), (.2, 4.4, 2.8), I), ((5.1, 2, 1.4), (.2, 4.4, 2.8), I), ((1.5, -.1, 1.4), (3.4, .2, 2.8), I), ((4.8, -.1, 1.4), (.8, .2, 2.8), I)]
+ROOM = dict(shell='Test', arrival=[3.8, .7, 0, 0], doors=[dict(position=[3.8, -.1, 0, 0], arrival=[3.8, .7, 0, 0])],
+            zones=[dict(zone='A', lo=[0, 0, 0], hi=[5, 4, 2.8])], uses=[dict(use='eat', at=[3.6, 2.6, 0], size=[2, 2])],
+            reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, -np.pi / 2], extent=[2.1, .95, 1.3], sleeper='the potter')],
+            checks={'berth-1': [1.4, 2.85, 0]}, lights=[dict(kind='daylight', at=[2, 4.1, 1.6], radius=4)], serves=['home'])
+THINGS = [dict(id='bed', piece='sleeping pallet', role='bed', put=dict(fills='berth-1'), serves=['home'], why='hers'),
+          dict(id='table', piece='small table', role='table', put=dict(middle='eat'), why='meals'),
+          dict(id='stool', piece='stool', role='seat', put=dict(at='table', side='left'), why='hers'),
+          dict(id='chest', piece='household chest', role='container', owner='the potter', contents='household', put=dict(corner='sw', **{'in': 'zone:A'}, back='s'), why='clothes')]
+
+
+def tried(*more, drop=(), room=ROOM, **change):
+    rows = [dict(r, **change.get(r['id'], {})) for r in copy.deepcopy(THINGS) if r['id'] not in drop] + list(more)
+    return check(room, dict(things=rows), SOLIDS)
+
+
+class Furnish(unittest.TestCase):
+    def test_good_room(self):
+        faults, room = tried()
+        self.assertEqual(faults, [])
+        x, y, z, a = room.things['chest'].pose
+        self.assertAlmostEqual(y - .3, .012, delta=.02)            # its back is at the south wall
+        self.assertAlmostEqual(x - .55, .012, delta=.04)
+        self.assertTrue(np.allclose(room.things['chest'].way('-y'), (0, 1), atol=1e-3))
+        self.assertTrue(np.allclose(room.things['stool'].way('+y'), (-1, 0), atol=1e-3) or np.allclose(room.things['stool'].way('+y'), (1, 0), atol=1e-3))
+
+    def says(self, got, who, words):
+        self.assertTrue(any(i == who and words in w for i, w in got[0]), got[0])
+
+    def test_no_relation(self):
+        self.says(tried(table=dict(put=None, pose=[1, 1, 0, 0])), 'table', 'no relation')
+        self.says(tried(table=dict(put=dict(x=1))), 'table', 'no relation')
+
+    def test_faults(self):
+        self.says(tried(drop=('bed',)), 'berth-1', 'the potter sleeps there')
+        self.says(tried(drop=('bed',)), 'home', 'no thing serves')
+        self.says(tried(dict(id='low', piece='wall shelf', role='store', put=dict(hung='s', along='right', height=.9, **{'in': 'zone:A'}), why='x')), 'chest', 'lid cannot open')
+        self.says(tried(dict(id='b2', piece='small table', role='table', put=dict(middle='eat', faces='n'), why='x')), 'table', 'into b2')
+        self.says(tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x')), 'w', 'window')
+        self.says(tried(dict(id='door', piece='long shelf', role='store', put=dict(at='door-1', gap=.05), why='x')), 'door', 'in the way in')
+
+    def test_facing(self):
+        for own in ('+x', '-y'):
+            from furnish.put import OWN
+            self.assertTrue(np.allclose(turned(OWN[own], facing(own, (0, 1))), (0, 1)))
+
+
+if __name__ == '__main__':
+    unittest.main()

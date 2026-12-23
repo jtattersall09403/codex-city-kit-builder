@@ -46,7 +46,11 @@ lights.
 
 Leave to the furnishing: beds, tables, chairs and stools, chests, cupboards, dressers, shelves on brackets, racks,
 barrels, baskets, tools, rugs, hangings, ware, food, clothes, and lights that stand or hang. A room is delivered
-empty of these. Mark where they are used instead.
+empty of these. Mark where they are used instead. No dyed cloth, mat or wall hanging is part of the shell: what the people
+here can afford decides those.
+
+Whoever builds the room also chooses and relates its main furniture, in `furnish.json`:
+[Furnish a room while you build it](furnish-while-building.md).
 
 A fixed counter or shelf needs a real flat top of 0.25 or deeper. Goods are laid on its triangles.
 

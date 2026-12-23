@@ -128,6 +128,73 @@ def cavity(h, s=6):
     return np.clip(c / (2.5 * c.std() + 1e-9), -1, 1)
 
 
+# What Skyrim's own sheets measure, the middle of each kind (78 stone, 47 wood, 8 plaster, 29 roof, 16 thatch and basket):
+# contrast (deviation over mean of brightness), relief (mean sideways lean of the normal), and the brightest middle tone to use.
+LIKE = dict(stone=(.38, .28, 112), wood=(.39, .26, 95), plaster=(.15, .16, 155), roof=(.39, .29, 105), fibre=(.45, .31, 105))
+
+
+# Relief by size in 30 of Skyrim's wall sheets: slope of the normals at 40 to 120, 120 to 400 and 400 to 1500 mm. There is no
+# parallax and no height map on any of 1,957 wall shapes read, and the walls have 1.5 to 6 triangles a square metre, so
+# these slopes ARE the depth a player sees. Painted by eye, ours had half of it at the size of a block and a fifth above.
+WALL = ((40, 120, .30), (120, 400, .32), (400, 1500, .19))
+
+
+def swell(height_m, metres, depth=1., bands=WALL):
+    """Raise a stone sheet's broad relief to Skyrim's, size by size, without touching its grain."""
+    h, w = height_m.shape
+    f = np.hypot(np.fft.fftfreq(h, 1 / h)[:, None] * w / h, np.fft.rfftfreq(w, 1 / w)[None]) / metres      # waves a metre
+    F, gain = np.fft.rfft2(height_m), np.ones((h, w // 2 + 1), 'f4')
+    size = 1000 / np.maximum(f, 1e-3)
+    for lo, hi, want in bands:
+        q = (size >= lo) & (size < hi)
+        own = np.fft.irfft2(F * q, s=(h, w))
+        slope = float(np.sqrt((np.gradient(own, axis=0) ** 2 + np.gradient(own, axis=1) ** 2).mean()) * w / metres + 1e-9)
+        gain[q] = 1 + depth * (np.clip(want / slope, 1, 3.2) - 1)
+    from scipy.ndimage import uniform_filter
+    return np.fft.irfft2(F * np.where(f < 12, uniform_filter(gain, 5), gain), s=(h, w)).astype('f4')
+
+
+def develop(colour, height_m, shine, metres, kind, depth=1.):
+    """The last step of every painter: bring a sheet to the depth, contrast and level that Skyrim's own sheets have.
+
+    Paint by eye on a bright screen and everything comes out pale and flat: our stone had a third of the game's contrast and
+    our wood a third of its relief, which is most of what made whole streets look basic. Hollows darken, high parts lift, the
+    relief is raised, a pale sheet comes down to a tone the game's sun does not bleach, and the shine follows the light.
+    The hue is the city's and is not touched. depth 0 leaves the sheet as painted; 1 is Skyrim's middle; 1.3 is a rough old place."""
+    if not depth:
+        return colour, height_m, shine
+    want, lean, cap = LIKE[kind]
+    if kind == 'stone':
+        height_m = swell(height_m, metres, depth)
+    h, w = height_m.shape
+    px = w / metres / 1000                                      # texels a mm
+    def high(mm):
+        a = height_m - blur(height_m, max(1., mm * px))
+        return a / max(float(a.std()), 1e-9)
+    near, far = (1., .10) if kind == 'wood' else (.60, .22)     # in timber the grain is the depth, not the tool's long waves
+    hollow = np.clip(near * high(3) + far * high(12) + far * high(45), -2.4, .25 if kind == 'wood' else .7)
+    lum = np.maximum(colour @ np.array([.2126, .7152, .0722], 'f4'), 1e-4)
+    tone = np.where(lum <= .0031308, lum * 12.92, 1.055 * lum ** (1 / 2.4) - .055)
+    mid = float(np.median(tone))
+    low = mid * (min(mid, cap / 255) / mid) ** min(depth, 1)
+    t = np.log(np.maximum(tone / mid, .05))
+    now = float(tone.std() / tone.mean())
+    goal = max(now, now + depth * (want - now))
+    k, g, most = 0., 1., .05 if kind == 'plaster' else .20      # a flaked patch in plaster is pale, not a pit
+    for _ in range(14):                                         # hollows first, then the paint's own contrast
+        got = np.exp(g * t + k * hollow)
+        if float(got.std() / got.mean()) >= goal:
+            break
+        k, g = (k + .035, g) if k < most else (min(1.7 * most, k + .015), min(2., g + .09))
+    out = np.clip(low * np.exp(g * t + k * hollow), 0, .96)
+    lin = np.where(out <= .04045, out / 12.92, ((out + .055) / 1.055) ** 2.4)
+    colour = (colour * (lin / lum)[..., None]).clip(0, 1).astype('f4')
+    n = normal(height_m, metres)
+    lift = np.clip(lean / max(float(np.hypot(n[..., 0], n[..., 1]).mean()), 1e-4), 1, 2.8)
+    shine = np.clip(shine * np.clip((out / low) ** 1.4, .15, 2.6) ** min(depth, 1), 0, 1)
+    return colour, (height_m * (1 + depth * (lift - 1))).astype('f4'), shine.astype('f4')
+
+
 def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None):
     """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out."""
     folder = Path(folder)

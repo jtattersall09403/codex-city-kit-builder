@@ -21,6 +21,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Start a kit, or see what it may take from another | [Every kit](docs/kits.md), then "Starting a kit" in [the light kit](docs/light-kit.md) |
 | Build a new city with the light kit | [One export, one set of sheets, one intake](docs/light-kit.md) |
 | Build a room that code can furnish | [What a room offers and marks](docs/rooms-for-furnishing.md) |
+| Furnish a room while you build it | [The furniture, by relation, checked in seconds](docs/furnish-while-building.md) |
 | Build streets, courts and quays that code can dress | [What a space offers and marks](docs/spaces-for-dressing.md) |
 | Compile stock and textures for Skyrim SE | [Physical stock](docs/physical-stock.md) and [compressed normal audit](docs/bc3.md) |
 | Check reviews and estimated rendering cost | [Field register](docs/register.md), [Skyrim mesh and lighting audit](docs/readback.md) and [performance trials](docs/performance.md) |

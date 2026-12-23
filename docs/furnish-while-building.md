@@ -1,0 +1,92 @@
+# Furnish a room while you build it
+
+You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in a few seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
+
+All sizes are metres. Left and right on a wall are yours as you look at that wall.
+
+## What to do
+
+1. Read who lives and works in the room, and the needs it serves. Decide what a visitor should notice first, and what each person does there from morning to night.
+2. Write `solids.json` once, from the solids your own room check already has:
+   `furnish.check.write_room(folder, room)` for a `roomcell` room. It also writes `shell.npy`, the room's drawn triangles, which git ignores: with it the check meets jambs, skirtings and carving as the game does. Another kit writes the same two: `write_solids(path, rows of (middle, size, turn matrix))` and an array of N x 3 x 3 corners in metres. Do it again whenever the room changes.
+3. Write `furnish.json`. Move a wall, a window or a reserve where the furniture asks for it: the room is still yours to change.
+   Keep `furnish.json` where an export does not delete it.
+4. Run `python kits/core/furnish/check.py ROOM_FOLDER --plan plan.png`. Read the lines and the drawing. Cure each fault by changing the relation, the piece or the room.
+5. Look at the room with its furniture in it. `furnish.check.shapes(room)` gives every piece as plain upright blocks for your own renderer. Judge it from the eyes in `views` as a stranger would.
+6. Push `room.json`, `furnish.json` and `solids.json` together, and the shell they were made with.
+
+The check writes `pose` and `form` into each row. They are its results: a pose you type is replaced.
+
+## One row
+
+```json
+{"room": "PotterEast",
+ "things": [
+  {"id": "bench", "piece": "work table", "role": "table", "put": {"against": "e", "in": "craft", "along": "middle"},
+   "user": "the potter", "serves": ["pottery"], "must": true, "why": "under the window, where the light is"},
+  {"id": "store", "piece": "household chest", "role": "container", "put": {"against": "n", "in": "sleep", "beside": "bed", "to": "right"},
+   "owner": "the potter", "contents": "household", "lock": 0, "must": true, "why": "clothes and money, within reach of the bed"},
+  {"id": "ware", "role": "goods", "put": {"on": "bench"}, "goods": "for sale", "owner": "the potter", "amount": "some", "why": "this week's cups"}],
+ "left_free": [{"id": "wedging", "at": "craft", "why": "she kneels here to work the clay"}]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `id` | Your own short word for it. Other rows are placed by it |
+| `piece` | A word from `kits/core/furnish/table.json`. `suits` there says whose taste it is |
+| `role` | `bed`, `seat`, `table`, `station`, `container`, `store`, `light`, `dressing` or `goods` |
+| `put` | How it stands to the room or to another piece (below) |
+| `user`, `serves` | Who uses it, and which of the room's needs it meets, in the words of `room.json`'s `serves` |
+| `must` | `true` where the room fails without it. A piece without it is left out, and said, when the real shape does not fit |
+| `why` | One line. It is what whoever reviews the room reads |
+| `made` | In place of `piece`, for something the table does not have: one line on what it is, its size, and what was tried first. It is not checked or placed until it is made and in the table, so do not hang a room on it without asking |
+
+## The words of `put`
+
+A row has exactly one of the eight words in bold.
+
+| Word | Also takes | Where it comes to stand |
+| --- | --- | --- |
+| **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
+| **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
+| **`fills`**: a reserve's `id` | `head`: `left` | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
+| **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
+| **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
+| **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
+| **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
+
+`along` is where you want it on the wall. Where a post, a lamp or an oven is in the way it takes the nearest free length.
+
+The parts of a room are the `use` words in `uses`, the `id` of each reserve (a built counter, ledge, shelf or table is a reserve of the role `top`), `zone:A` and so on for its zones, and `door-1` and on for its doors. If you want something in a place that no word here reaches, say so instead of finding numbers that happen to work.
+
+## What the check proves
+
+- The step in from each door is clear. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
+- No piece goes into another or into the building at any height. A piece on the floor has level floor under it, and a piece on a table stands level there: `bears` in the table lists what each table takes. An alchemy set needs the work table or a built ledge.
+- Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
+- Hung things leave windows clear, and no spot has more than six lights with yours counted.
+- Whoever gets onto a bed or a seat does so beside its own marker (`enter` in the table), so a second bed across its end can shut the first.
+- Every need of the room is served, and every sleeper has a bed.
+
+## Rules
+
+**Owners.** Every container and every lot of goods has an `owner`: the person or household whose it is, in the word `room.json` uses for them. What a customer may take without theft has the owner `free`, and that is rare.
+
+**Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Pieces of the kind `store` look like stores and do not open.
+
+**Small things.** Do not list loaves, cups or bottles. Write one `goods` row for each surface or part that has any: what kind (`for sale`, `household`, `kitchen`, `papers`, `tools`, `offerings`), whose, and `few`, `some` or `full`. The code lays them out on the real tops.
+
+**Stations.** What people use must be the usable piece: the table's `station` kind. A still or an empty pot is dressing beside it. A visitor reaches a shop's alchemy set without going behind the counter.
+
+**Seats.** Everyone who lives in a home has a seat at the table, and whoever waits has one.
+
+**Wealth and taste.** Cloth, mats, hangings and lights are furnishing, so the shell has no dyed cloth, mat or wall hanging of its own. Who the people are and what they can afford decides what is there and how much. Two rooms of one trade differ because two different people work in them: say what is different about this one before you start.
+
+**Left free.** A large bare floor or wall reads as unfinished unless there is a reason. Give the reason in `left_free`.
+
+**Beds.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
+
+## The table
+
+`table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
