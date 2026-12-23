@@ -6,7 +6,7 @@ from shapely.geometry import shape
 import props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
-from shapely.geometry import Polygon, LineString
+from shapely.geometry import Polygon, LineString, Point
 from lite.mesh import Mesh
 from lite import shade, collide, faces as backs
 from ground import G, district, relief, field, SITE
@@ -21,6 +21,26 @@ class Place:
     def world(self, name, m, owner=''):
         """A one-off mass authored in city metres: re-centre it so its file is local."""
         lo, hi = m.bounds(); c = np.array([(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, lo[2]]).round(2); q = Mesh().add(m, -c); self.piece(name, q); self.put(name, c, 0., 1., owner)
+
+
+def lane_flags(p, B, lanes=('CrownLane', 'UpperPass', 'EastWalk', 'NineWay', 'SaltSteps', 'LowerPass'), every=6.5):
+    """Lines of small flags from wall to wall over the stair lanes, where nothing may stand on the ground."""
+    lots = [(Polygon(l['poly']), l) for b in B.values() for l in b['lots']]; m = Mesh(); props.bunting(m, (-3, 0, 0), (3, 0, 0), .5); p.piece('LaneFlags', m); n = 0
+    for k in lanes:
+        g = shape(district()['spaces'][k]['footprint']); got = []; X, Y = np.meshgrid(np.arange(*g.bounds[0::2], .7), np.arange(*g.bounds[1::2], .7))
+        for x, y in np.c_[X.ravel(), Y.ravel()]:
+            if not g.contains(Point(x, y)) or any(np.hypot(x-u, y-v) < every for u, v in got): continue
+            best = None
+            for t in np.arange(8)*math.pi/8:
+                e = np.array([math.cos(t), math.sin(t)]); ends = []
+                for s in (-1, 1):
+                    r = LineString([(x, y), (x+s*e[0]*7, y+s*e[1]*7)]); hit = [(r.intersection(q).distance(Point(x, y)), l) for q, l in lots if q.intersects(r)]; ends.append(min(hit, key=lambda h: h[0]) if hit else None)
+                if all(ends) and 2.4 < sum(h[0] for h in ends) < 9.5 and (best is None or sum(h[0] for h in ends) < best[0]): best = (sum(h[0] for h in ends), e, ends)
+            if best is None: continue
+            L, e, ends = best; low = max(float(G(x+e[0]*o, y+e[1]*o)) for o in (-1.2, 0, 1.2)); z = [min(low+4.5+.3*(n % 3), l['eave']-.4) for _, l in ends]
+            if min(z) < low+3.2: continue
+            c = np.array([x, y])+e*(ends[1][0]-ends[0][0])/2; got.append((x, y)); n += 1; p.put('LaneFlags', (*c, min(z)), math.atan2(e[1], e[0]), (L/6+.03, 1., 1.), k)
+    print('lines of flags', n)
 
 
 @lru_cache(1)
@@ -120,6 +140,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
     for a, b in (((-24.6, -30., 32.), (-15.4, -58., 20.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
+    lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
@@ -270,7 +291,7 @@ def bloom(p, B):
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square'); p.put('TreeRing', (x, y, 2.4), x, 1., 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
     for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
-    for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
+    for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); any(Polygon(l['poly']).distance(Point(q)) < 1.3 for b in plan.buildings().values() for l in b['lots']) or p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
 
 
 VIEWS = dict(
@@ -299,7 +320,7 @@ def kept():
 
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
     from lite.show import Stage
-    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=1.9, sun=(36, 146)); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
+    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.6, sun=(36, 146)); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
     for k in used:
         g = p.pieces[k].merged()
         if g: s.piece(k, g)

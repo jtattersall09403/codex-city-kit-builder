@@ -185,21 +185,21 @@ def split_cells(g, size=29.257):
 
 def build():
     """{name: Mesh}: all public ground of the mainland city."""
-    d = district(); groups = {}
+    d = district(); groups = {}; import plan; grand = unary_union([Polygon(l['poly']) for b in plan.buildings().values() if b['kind'] in ('palace', 'shrine') for l in b['lots']]).buffer(.03)
     for k, s in d['spaces'].items():
-        g = shape(s['footprint']).buffer(.02)
+        g = shape(s['footprint']).buffer(.02); g = g | (g.buffer(1.3, join_style=2) & grand)          # paved in under the great walls, which stand a little inside their plots
         if g.centroid.x > -13 or k in ('ClaimsStair', 'StoneQuay'): continue
         groups.setdefault(PAVE.get(k, 'setts'), []).append(g)
     out = {}
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
-    import plan; from ground import field
+    from ground import field
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
     left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
     for mat, gs in groups.items():
         u = unary_union(gs).difference(pool if mat == 'flags' else Polygon()).difference(fall)
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(.4)) if p.area > 4]) & g
-            floor(m, g.difference(s.buffer(-.3)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
+            floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
     for (i, j), g in split_cells(held):

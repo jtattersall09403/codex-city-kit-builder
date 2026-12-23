@@ -88,16 +88,16 @@
  "reserves": [
   {
    "role": "stand",
-   "id": "small-table-1-spot",
+   "id": "firewood-1-spot",
    "position": [
-    7.775,
-    4.595,
+    6.492,
+    2.01,
     0.0,
     0.9808
    ],
    "extent": [
-    0.97,
-    0.9099999999999999,
+    1.04,
+    0.64,
     1.1
    ],
    "built": false
@@ -123,12 +123,5 @@
  "uses": [],
  "serves": [],
  "walls": [],
- "people": [
-  {
-   "who": "the grain porters",
-   "at": "small-table-1-stool",
-   "side": "front",
-   "does": "writes"
-  }
- ]
+ "people": []
 }

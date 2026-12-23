@@ -313,6 +313,13 @@ def pool():
         p, q = a*(R+1.2), b*(R+1.2); za, zb = z(a)-.4*(abs(a) > .99), z(b)-.4*(abs(b) > .99); m.quad('flags', (p, -w, za), (q, -w, zb), (q, w, zb), (p, w, za)); m.quad('plaster', (q, -w, zb-.4), (p, -w, za-.4), (p, w, za-.4), (q, w, zb-.4), None, .6)
         for g in (-1, 1): r = [(p, g*w, za-.4), (q, g*w, zb-.4), (q, g*w, zb+.65), (p, g*w, za+.65)]; m.quad('plaster', *(r if g < 0 else r[::-1]), None, .95); r = [(p, g*(w-.2), za), (q, g*(w-.2), zb), (q, g*(w-.2), zb+.65), (p, g*(w-.2), za+.65)]; m.quad('plaster', *(r[::-1] if g < 0 else r), None, .85); m.quad('trim', (p, g*w-(.2 if g > 0 else 0), za+.65), (q, g*w-(.2 if g > 0 else 0), zb+.65), (q, g*w+(.2 if g < 0 else 0), zb+.65), (p, g*w+(.2 if g < 0 else 0), za+.65), [(p/4, .39), (q/4, .39), (q/4, .48), (p/4, .48)])
         m.solid(((p+q)/2, 0, (za+zb)/2-.2), (q-p+.05, 2*w, .4))
+        for g in (-1, 1):          # a ring of cut stones under the arch, a stone coping standing proud, a painted course between
+            y, o = g*w, g*(w+.07); f = lambda r, g=g: r if g < 0 else r[::-1]; u = lambda v0, v1: f([(p/2, v0), (q/2, v0), (q/2, v1), (p/2, v1)])
+            m.quad('ashlar', *f([(p, o, za-.46), (q, o, zb-.46), (q, o, zb-.10), (p, o, za-.10)]), u(0, .18), .95); m.quad('ashlar', *f([(p, o, za-.10), (q, o, zb-.10), (q, y, zb-.08), (p, y, za-.08)]), u(.18, .21), 1.1); m.quad('ashlar', *f([(p, y-g*.2, za-.46), (q, y-g*.2, zb-.46), (q, o, zb-.46), (p, o, za-.46)]), u(.5, .6), .5)
+            m.quad('trim', *f([(p, y+g*.012, za+.10), (q, y+g*.012, zb+.10), (q, y+g*.012, zb+.36), (p, y+g*.012, za+.36)]), f([(p/4, .378), (q/4, .378), (q/4, .497), (p/4, .497)]), .95)
+            i = g*(w-.27); m.quad('ashlar', *f([(p, o, za+.60), (q, o, zb+.60), (q, o, zb+.74), (p, o, za+.74)]), u(.25, .32), 1.); m.quad('ashlar', *f([(p, o, za+.74), (q, o, zb+.74), (q, i, zb+.74), (p, i, za+.74)]), u(.5, .67), 1.1); m.quad('ashlar', *f([(q, i, zb+.60), (p, i, za+.60), (p, i, za+.74), (q, i, zb+.74)]), u(.25, .32), .9); m.quad('ashlar', *f([(p, i, za+.60), (q, i, zb+.60), (q, o, zb+.60), (p, o, za+.60)]), u(.5, .6), .5)
+    for x in (-1, 1):
+        for g in (-1, 1): e = (x*(R+1.2), g*w, -.1); m.box('ashlar', e, (.46, .46, 1.38), 0, .95, .94, 'b'); m.box('trim', (e[0], e[1], 1.28), (.54, .54, .16), 0, 1., .9, '', [(0, .57), (.14, .57), (.14, .61), (0, .61)]); m.solid((e[0], e[1], .55), (.46, .46, 1.5))
     return m
 
 

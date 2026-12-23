@@ -70,21 +70,21 @@
    "why": "the show behind the seller"
   },
   {
-   "id": "bench-1",
-   "piece": "bench",
-   "role": "seat",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "bench-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the water carriers",
-   "why": "somewhere to sit and wait",
+   "why": "water or oil, by the wall",
    "pose": [
-    -1.65,
-    5.188,
+    0.079,
+    -3.639,
     0.0,
-    4.7124
+    0.0
    ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -94,7 +94,5 @@
    "why": "people cross here"
   }
  ],
- "narrow": [
-  "door 4"
- ]
+ "narrow": []
 }

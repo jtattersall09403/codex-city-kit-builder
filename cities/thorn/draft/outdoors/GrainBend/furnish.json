@@ -4,36 +4,14 @@
  "table": "00162121f402",
  "things": [
   {
-   "id": "small-table-1",
-   "piece": "small table",
-   "role": "table",
+   "id": "firewood-1",
+   "piece": "firewood",
+   "role": "store",
    "put": {
-    "fills": "small-table-1-spot"
+    "fills": "firewood-1-spot"
    },
    "user": "the grain porters",
-   "why": "where the reckoning is done"
-  },
-  {
-   "id": "small-table-1-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "small-table-1",
-    "side": "front"
-   },
-   "user": "the grain porters",
-   "why": "whoever works at the table"
-  },
-  {
-   "id": "small-table-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "small-table-1"
-   },
-   "goods": "papers",
-   "owner": "the grain porters",
-   "amount": "some",
-   "why": "the day's counting"
+   "why": "fuel for tonight"
   }
  ],
  "left_free": [

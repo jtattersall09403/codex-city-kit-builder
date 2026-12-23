@@ -4,24 +4,14 @@
  "table": "00162121f402",
  "things": [
   {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "store-barrel-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the ward",
-   "why": "what they use through the day, kept by them",
-   "owner": "the ward",
-   "contents": "food",
-   "lock": 0,
-   "pose": [
-    -25.775,
-    15.93,
-    0.44,
-    0.0
-   ],
-   "form": "ware:OakBarrelStore"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -30,6 +20,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

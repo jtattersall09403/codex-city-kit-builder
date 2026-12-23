@@ -26,49 +26,14 @@
    "why": "shown on the steps outside the door"
   },
   {
-   "id": "small-table-1",
-   "piece": "small table",
-   "role": "table",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "small-table-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the salt traders",
-   "why": "where the reckoning is done"
-  },
-  {
-   "id": "small-table-1-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "small-table-1",
-    "side": "front"
-   },
-   "user": "the salt traders",
-   "why": "whoever works at the table"
-  },
-  {
-   "id": "small-table-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "small-table-1"
-   },
-   "goods": "papers",
-   "owner": "the salt traders",
-   "amount": "some",
-   "why": "the day's counting"
-  },
-  {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
-   "put": {
-    "fills": "store-barrel-1-spot"
-   },
-   "user": "the salt traders",
-   "why": "what they use through the day, kept by them",
-   "owner": "the salt traders",
-   "contents": "food",
-   "lock": 0
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [

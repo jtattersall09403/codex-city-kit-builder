@@ -1520,7 +1520,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal18Stilt.0",
-  "light": true
+  "light": false,
+  "why": "four lights already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-b1b18284d03bdc",
@@ -1532,8 +1533,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal23Stilt.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-26f28532735edb",
@@ -1910,7 +1910,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "four lights already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-295b98255e5dde",
@@ -1946,8 +1947,7 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-11505dbd7c3e57",

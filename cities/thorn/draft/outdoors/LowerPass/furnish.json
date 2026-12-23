@@ -1,0 +1,36 @@
+{
+ "room": "LowerPass",
+ "about": "water for the gate",
+ "table": "00162121f402",
+ "things": [
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "the gate watch",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-2"
+   },
+   "goods": "stores",
+   "owner": "the gate watch",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "a stair"
+  }
+ ]
+}

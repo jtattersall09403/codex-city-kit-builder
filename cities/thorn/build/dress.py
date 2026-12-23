@@ -19,7 +19,7 @@ CARTS = {'FortRoad', 'Coldbrine', 'WaterGate', 'GrainBend', 'Market', 'WeighYard
 
 
 # The game's own pieces that stand on the ground: only their size is known here (kits/core/furnish/table.json), so the ground is kept for them.
-HELD = {k: v['size'] for k, v in json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces'].items() if k in ('bench', 'back bench', 'small table', 'store barrel', 'tall jar', 'wide basket', 'deep basket', 'firewood', 'fish frame', 'hide frame', 'leaf tray', 'grindstone', 'fish basket', 'net basket')}
+HELD = {k: [v['size'][0], v['size'][1]+.16, v['size'][2]] for k, v in json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces'].items() if k in ('bench', 'back bench', 'small table', 'store barrel', 'tall jar', 'wide basket', 'deep basket', 'firewood', 'fish frame', 'hide frame', 'leaf tray', 'grindstone', 'fish basket', 'net basket')}
 HELD['small table'] = [HELD['small table'][0], HELD['small table'][1]+.55, HELD['small table'][2]]          # with its stool before it
 
 
@@ -47,6 +47,7 @@ def group(name, r):
     elif name == 'crates': row([W.crate(fill=None, seed=s()), W.crate(.8, .56, .44, None, s())]); T.append((_up(W.crate(.58, .46, .38, None, s()), .48), .36, .31, f(-.2, .2)))
     elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, None, 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22), w*.5, .8, 0))
     elif name == 'cargo': row([W.crate(.8, .56, .5, None, s()), W.bale(s()), W.barrel(.86, .29, s())]); T += [(_up(W.crate(.6, .46, .4, None, s()), .52), .42, .33, f(-.2, .2)), (W.coil(.24), .5, .90, 0), (W.sack(None, .6, .24, s()), 1.2, .88, 0)]
+    elif name == 'onejar': h = f(.66, 1.05); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*.33, s(), r.random() < .5)])
     elif name == 'coil': row([W.coil(f(.24, .32))]); r.random() < .6 and row([W.coil(.2)])
     elif name == 'nets': row([W.netting(s())]); r.random() < .7 and row([W.basket(None, .25, .34, True, s())])
     elif name == 'salt': row([W.crate(fill='salt', seed=s()), W.barrel(.8, .28, s(), 'salt'), W.sack('salt', .5, .25, s())])
@@ -71,7 +72,7 @@ def _up(m, z): return Mesh().add(m, (0, 0, z))
 def _stones(seed):
     """Dressed blocks from up the coast, on bearers, waiting for a buyer."""
     m = Mesh(); r = np.random.default_rng(seed); [W.slab(m, (x, 0, 0), (.1, .8, .08), 0, 'boards', .6) for x in (-.5, .5)]
-    for i, (x, y, z) in enumerate(((-.42, -.02, .08), (.40, .02, .08), (-.02, .0, .47))): m.box('ashlar', (x+r.uniform(-.03, .03), y, z), (.76, r.uniform(.58, .7), .38), r.uniform(-.05, .05), r.uniform(.85, 1.05), .85, 'b')
+    for i, (x, y, z) in enumerate(((-.42, -.02, .08), (.40, .02, .08), (-.02, .0, .47))): W.block(m, (x+r.uniform(-.03, .03), y, z), (.76, r.uniform(.58, .7), .38), r.uniform(-.05, .05), r.uniform(.85, 1.05), seed*7+i)
     m.solid((0, 0, .42), (1.6, .7, .84)); return m
 
 

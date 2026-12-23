@@ -92,19 +92,6 @@
    "why": "what lies ready to hand on the counter: hooks, knives, leather strips, lanterns"
   },
   {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
-   "put": {
-    "fills": "store-barrel-1-spot"
-   },
-   "user": "the stone market",
-   "why": "what they use through the day, kept by them",
-   "owner": "the stone market",
-   "contents": "food",
-   "lock": 0
-  },
-  {
    "id": "cargo-1-goods",
    "role": "goods",
    "put": {
@@ -147,6 +134,16 @@
    "owner": "the stone market",
    "amount": "few",
    "why": "come off the boat with the rest"
+  },
+  {
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tall-jar-1-spot"
+   },
+   "user": "the stone market",
+   "why": "water or oil, by the wall"
   },
   {
    "id": "firewood-1",

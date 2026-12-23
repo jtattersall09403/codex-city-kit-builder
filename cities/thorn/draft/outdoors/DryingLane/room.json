@@ -58,14 +58,14 @@
    "role": "stand",
    "id": "deep-basket-1-spot",
    "position": [
-    1.414,
-    1.353,
+    1.341,
+    1.32,
     0.0,
     1.9866
    ],
    "extent": [
     0.51,
-    0.51,
+    0.67,
     1.1
    ],
    "built": false
@@ -74,14 +74,14 @@
    "role": "stand",
    "id": "deep-basket-2-spot",
    "position": [
-    -0.359,
-    -3.662,
+    -0.286,
+    -3.63,
     0.0,
     5.1289
    ],
    "extent": [
     0.51,
-    0.51,
+    0.67,
     1.1
    ],
    "built": false
@@ -90,14 +90,14 @@
    "role": "stand",
    "id": "deep-basket-3-spot",
    "position": [
-    -3.114,
-    2.568,
+    -3.041,
+    2.6,
     0.0,
     5.1289
    ],
    "extent": [
     0.51,
-    0.51,
+    0.67,
     1.1
    ],
    "built": false

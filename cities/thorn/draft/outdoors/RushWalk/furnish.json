@@ -69,17 +69,6 @@
    "why": "laid out on the mat to be looked at"
   },
   {
-   "id": "rugs-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "rugs-2"
-   },
-   "goods": "for sale",
-   "owner": "the mat weavers",
-   "amount": "some",
-   "why": "laid out on the mat to be looked at"
-  },
-  {
    "id": "deep-basket-1",
    "piece": "deep basket",
    "role": "store",

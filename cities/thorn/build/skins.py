@@ -54,7 +54,7 @@ RELIEF = dict(serpent=(0, 0, .25, 1), mask=(.25, .5, .75, 1), spiral=(.75, .75, 
 CLOTH = dict(wine=(0, .75, 1, 1), ochre=(0, .5, 1, .75), indigo=(0, .25, 1, .5), banner=(0, 0, .25, .25), rust=(.25, 0, 1, .25))
 # The goods of Thorn's streets, all on one sheet so that a street's dressing is one draw. Rows run along U over 4 m (v0, v1); heaps are seen from above, .57 m a side.
 WARES = dict(boards=(.91, 1.), wicker=(.83, .91), sack=(.74, .83), rope=(.712, .74), iron=(.70, .712), sea=(.57, .70), earth=(.44, .57), bolts=(.36, .44), rug=(.28, .36))
-HEAPS = {k: ((i % 7)/7, .14*(1-i//7), (i % 7+1)/7, .14*(1-i//7)+.14) for i, k in enumerate(('peach', 'plum', 'gourd', 'greens', 'roots', 'fish', 'shell', 'rice', 'saffron', 'madder', 'indigo', 'salt', 'coal', 'petals'))}
+HEAPS = {k: ((i % 7)/7, .14*(1-i//7), (i % 7+1)/7, .14*(1-i//7)+.14) for i, k in enumerate(('peach', 'plum', 'gourd', 'greens', 'roots', 'stone', 'shell', 'rice', 'saffron', 'madder', 'indigo', 'salt', 'coal', 'petals'))}
 # Broken lime over rubble, 4 m a sheet: `foot` and `head` run along a wall, `corner` cells meet the corner at their left edge.
 WORN = dict(foot=(0, 0, 1, .25), head=(0, .90, 1, 1), corner1=(0, .26, .3, .89), corner2=(.3, .26, .55, .89), blob1=(.56, .62, 1, .89), blob2=(.56, .26, .80, .61), blob3=(.81, .44, 1, .61), blob4=(.81, .26, 1, .43))
 LEAF = dict(bloom=(0, .54, .5, 1), pot=(.01, .505, .49, .533), ivy=(.5, .5, 1, 1), palm=(0, .25, 1, .5), broad=(0, 0, .25, .25), grass=(.25, 0, .5, .25),

@@ -24,17 +24,14 @@
    "why": "a hide stretched to dry"
   },
   {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "store-barrel-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the tanners",
-   "why": "what they use through the day, kept by them",
-   "owner": "the tanners",
-   "contents": "food",
-   "lock": 0
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [

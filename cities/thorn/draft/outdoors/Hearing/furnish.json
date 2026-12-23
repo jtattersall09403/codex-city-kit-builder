@@ -164,6 +164,17 @@
    "owner": "the Vicecanons",
    "amount": "some",
    "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-2"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
   }
  ],
  "left_free": [

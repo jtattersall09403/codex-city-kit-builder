@@ -286,14 +286,14 @@
      "id": "Market.bench3",
      "set": "bench",
      "at": [
-      208946.88,
+      208941.28,
       162407.26,
       168.0
      ],
      "turn": 90.0,
      "size": [
       2.32,
-      0.74
+      0.9
      ],
      "holder": "the stall's own seller"
     },
@@ -301,14 +301,14 @@
      "id": "Market.bench4",
      "set": "bench",
      "at": [
-      209701.35,
-      162529.69,
+      209699.03,
+      162534.79,
       168.0
      ],
      "turn": 155.6,
      "size": [
       2.32,
-      0.74
+      0.9
      ],
      "holder": "the stall's own seller"
     },
@@ -316,13 +316,13 @@
      "id": "Market.shelf5",
      "set": "shelf",
      "at": [
-      208940.78,
-      162680.17,
-      168.0
+      207572.78,
+      162847.14,
+      168.81
      ],
-     "turn": 90.0,
+     "turn": 225.0,
      "size": [
-      2.18,
+      2.21,
       0.9
      ],
      "holder": "the stall's own seller"
@@ -331,13 +331,13 @@
      "id": "Market.shelf6",
      "set": "shelf",
      "at": [
-      207572.51,
-      162846.87,
-      168.81
+      208941.26,
+      162680.17,
+      168.0
      ],
-     "turn": 225.0,
+     "turn": 90.0,
      "size": [
-      2.16,
+      2.19,
       0.89
      ],
      "holder": "the stall's own seller"
@@ -346,13 +346,13 @@
      "id": "Market.shelf7",
      "set": "shelf",
      "at": [
-      208215.31,
-      163767.68,
+      208215.3,
+      163767.72,
       168.01
      ],
      "turn": 164.3,
      "size": [
-      2.17,
+      2.2,
       0.92
      ],
      "holder": "the stall's own seller"
@@ -406,14 +406,14 @@
      "id": "Market.store barrel11",
      "set": "store barrel",
      "at": [
-      209569.32,
-      163559.04,
+      209566.44,
+      163554.24,
       168.01
      ],
      "turn": 31.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the stall's own seller"
     },
@@ -493,31 +493,16 @@
      "holder": "the stall's own seller"
     },
     {
-     "id": "Market.jars17",
-     "set": "jars",
-     "at": [
-      207643.1,
-      163344.25,
-      168.18
-     ],
-     "turn": 344.3,
-     "size": [
-      1.39,
-      0.74
-     ],
-     "holder": "the stall's own seller"
-    },
-    {
      "id": "Market.jars18",
      "set": "jars",
      "at": [
-      209854.0,
-      162664.48,
-      168.0
+      207641.63,
+      163349.47,
+      168.23
      ],
-     "turn": 90.0,
+     "turn": 344.3,
      "size": [
-      1.13,
+      1.17,
       0.58
      ],
      "holder": "the stall's own seller"
@@ -526,14 +511,14 @@
      "id": "Market.jars20",
      "set": "jars",
      "at": [
-      207705.39,
-      163553.5,
+      207705.42,
+      163553.39,
       176.4
      ],
      "turn": 344.3,
      "size": [
-      1.28,
-      0.62
+      1.33,
+      0.63
      ],
      "holder": "the stall's own seller"
     },
@@ -571,14 +556,14 @@
      "id": "Market.rugs24",
      "set": "rugs",
      "at": [
-      208529.04,
-      163380.09,
+      208529.54,
+      163379.2,
       168.0
      ],
      "turn": 330.8,
      "size": [
-      1.98,
-      1.17
+      2.17,
+      1.2
      ],
      "holder": "the stall's own seller"
     },
@@ -586,14 +571,14 @@
      "id": "Market.rugs25",
      "set": "rugs",
      "at": [
-      207913.58,
-      162741.13,
+      207914.64,
+      162741.53,
       168.0
      ],
      "turn": 249.3,
      "size": [
-      2.0,
-      1.2
+      2.19,
+      1.23
      ],
      "holder": "the stall's own seller"
     },
@@ -601,28 +586,13 @@
      "id": "Market.rugs26",
      "set": "rugs",
      "at": [
-      208791.84,
-      162808.62,
+      208711.4,
+      162830.46,
       168.0
      ],
-     "turn": 162.2,
+     "turn": 181.3,
      "size": [
-      1.94,
-      1.08
-     ],
-     "holder": "the stall's own seller"
-    },
-    {
-     "id": "Market.rugs27",
-     "set": "rugs",
-     "at": [
-      208346.58,
-      163325.26,
-      168.0
-     ],
-     "turn": 307.2,
-     "size": [
-      1.95,
+      2.13,
       1.1
      ],
      "holder": "the stall's own seller"
@@ -676,13 +646,13 @@
      "id": "Market.bales36",
      "set": "bales",
      "at": [
-      208426.9,
-      163752.23,
+      208426.85,
+      163752.34,
       176.4
      ],
      "turn": 337.8,
      "size": [
-      1.64,
+      1.71,
       0.68
      ],
      "holder": "the stall's own seller"
@@ -691,14 +661,29 @@
      "id": "Market.bales37",
      "set": "bales",
      "at": [
-      207649.63,
-      162933.67,
-      168.95
+      207649.48,
+      162933.65,
+      168.96
      ],
      "turn": 264.1,
      "size": [
-      1.62,
+      1.69,
       0.66
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.salt38",
+     "set": "salt",
+     "at": [
+      208333.26,
+      163335.38,
+      168.0
+     ],
+     "turn": 307.2,
+     "size": [
+      1.98,
+      0.62
      ],
      "holder": "the stall's own seller"
     }
@@ -842,13 +827,13 @@
      "set": "bench",
      "at": [
       209936.21,
-      167073.17,
+      167067.57,
       1343.99
      ],
      "turn": 0.0,
      "size": [
       2.32,
-      0.74
+      0.9
      ],
      "holder": "the Vicecanons"
     },
@@ -857,13 +842,13 @@
      "set": "bench",
      "at": [
       208872.92,
-      167100.68,
+      167095.08,
       1344.0
      ],
      "turn": 0.0,
      "size": [
       2.32,
-      0.74
+      0.9
      ],
      "holder": "the Vicecanons"
     },
@@ -871,14 +856,14 @@
      "id": "Hearing.small table3",
      "set": "small table",
      "at": [
-      209690.7,
+      209696.3,
       166951.24,
       1344.0
      ],
      "turn": 270.0,
      "size": [
       0.97,
-      1.46
+      1.62
      ],
      "holder": "the Vicecanons"
     },
@@ -886,14 +871,14 @@
      "id": "Hearing.jars4",
      "set": "jars",
      "at": [
-      210034.49,
+      210034.41,
       166852.16,
       1343.15
      ],
      "turn": 87.4,
      "size": [
-      2.86,
-      0.74
+      2.99,
+      0.75
      ],
      "holder": "the Vicecanons"
     },
@@ -901,13 +886,13 @@
      "id": "Hearing.jars5",
      "set": "jars",
      "at": [
-      207797.09,
-      166642.99,
-      1337.24
+      207797.08,
+      166643.04,
+      1337.21
      ],
      "turn": 170.6,
      "size": [
-      2.8,
+      2.91,
       0.69
      ],
      "holder": "the Vicecanons"
@@ -916,13 +901,13 @@
      "id": "Hearing.jars6",
      "set": "jars",
      "at": [
-      208289.25,
-      166643.38,
+      208289.24,
+      166643.39,
       1344.0
      ],
      "turn": 145.5,
      "size": [
-      1.16,
+      1.21,
       0.63
      ],
      "holder": "the Vicecanons"
@@ -932,58 +917,133 @@
      "set": "jars",
      "at": [
       209394.93,
-      166600.28,
+      166600.41,
       1343.99
      ],
      "turn": 180.0,
      "size": [
-      2.03,
+      2.12,
       0.75
      ],
      "holder": "the Vicecanons"
     },
     {
-     "id": "Hearing.petalstray8",
-     "set": "petalstray",
+     "id": "Hearing.onejar8",
+     "set": "onejar",
      "at": [
-      209346.22,
-      166968.77,
+      209301.23,
+      166870.04,
       1344.0
      ],
-     "turn": 270.0,
+     "turn": 90.0,
      "size": [
-      1.13,
-      0.55
+      0.62,
+      0.56
      ],
      "holder": "the Vicecanons"
     },
     {
-     "id": "Hearing.petalstray9",
-     "set": "petalstray",
+     "id": "Hearing.onejar9",
+     "set": "onejar",
      "at": [
-      208025.15,
-      166630.26,
+      207952.62,
+      166596.68,
       1343.99
      ],
-     "turn": 134.7,
+     "turn": 180.0,
      "size": [
-      1.1,
+      0.71,
+      0.65
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar10",
+     "set": "onejar",
+     "at": [
+      209635.24,
+      166595.94,
+      1343.99
+     ],
+     "turn": 180.0,
+     "size": [
+      0.69,
+      0.62
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar11",
+     "set": "onejar",
+     "at": [
+      208509.39,
+      166989.72,
+      1344.0
+     ],
+     "turn": 270.0,
+     "size": [
+      0.56,
       0.51
      ],
      "holder": "the Vicecanons"
     },
     {
-     "id": "Hearing.rugs10",
+     "id": "Hearing.rugs12",
      "set": "rugs",
      "at": [
-      207692.7,
-      166871.73,
+      207691.85,
+      166871.75,
       1343.95
      ],
      "turn": 271.4,
      "size": [
-      1.94,
+      2.11,
+      1.05
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.rugs13",
+     "set": "rugs",
+     "at": [
+      208770.61,
+      166675.28,
+      1344.0
+     ],
+     "turn": 219.1,
+     "size": [
+      2.12,
       1.08
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.petalstray14",
+     "set": "petalstray",
+     "at": [
+      209464.05,
+      167021.65,
+      1344.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      0.55
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.petalstray15",
+     "set": "petalstray",
+     "at": [
+      208438.49,
+      166592.87,
+      1343.99
+     ],
+     "turn": 180.0,
+     "size": [
+      1.15,
+      0.54
      ],
      "holder": "the Vicecanons"
     }
@@ -1102,22 +1162,7 @@
      "holder": "the water carriers"
     },
     {
-     "id": "Cistern.bench2",
-     "set": "bench",
-     "at": [
-      205920.77,
-      163215.38,
-      168.0
-     ],
-     "turn": 90.0,
-     "size": [
-      2.32,
-      0.74
-     ],
-     "holder": "the water carriers"
-    },
-    {
-     "id": "Cistern.wash3",
+     "id": "Cistern.wash2",
      "set": "wash",
      "at": [
       205830.81,
@@ -1132,7 +1177,7 @@
      "holder": "the water carriers"
     },
     {
-     "id": "Cistern.wash4",
+     "id": "Cistern.wash3",
      "set": "wash",
      "at": [
       205538.13,
@@ -1147,17 +1192,32 @@
      "holder": "the water carriers"
     },
     {
+     "id": "Cistern.jars4",
+     "set": "jars",
+     "at": [
+      205925.86,
+      163215.38,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      1.85,
+      0.6
+     ],
+     "holder": "the water carriers"
+    },
+    {
      "id": "Cistern.jars5",
      "set": "jars",
      "at": [
-      205787.99,
-      162454.3,
-      169.81
+      205831.83,
+      162480.76,
+      168.04
      ],
-     "turn": 349.6,
+     "turn": 298.0,
      "size": [
-      1.78,
-      0.59
+      2.58,
+      0.62
      ],
      "holder": "the water carriers"
     },
@@ -1165,14 +1225,14 @@
      "id": "Cistern.jars6",
      "set": "jars",
      "at": [
-      205765.39,
-      163291.58,
+      205763.51,
+      163289.65,
       168.55
      ],
      "turn": 341.5,
      "size": [
-      2.48,
-      0.62
+      2.68,
+      0.66
      ],
      "holder": "the water carriers"
     },
@@ -1180,14 +1240,14 @@
      "id": "Cistern.jars7",
      "set": "jars",
      "at": [
-      206434.13,
-      162728.52,
+      206431.53,
+      162728.93,
       168.0
      ],
      "turn": 279.0,
      "size": [
-      1.19,
-      0.62
+      1.83,
+      0.54
      ],
      "holder": "the water carriers"
     },
@@ -1195,41 +1255,26 @@
      "id": "Cistern.jars8",
      "set": "jars",
      "at": [
-      205988.17,
-      163367.24,
-      171.11
-     ],
-     "turn": 341.5,
-     "size": [
-      1.76,
-      0.54
-     ],
-     "holder": "the water carriers"
-    },
-    {
-     "id": "Cistern.jars9",
-     "set": "jars",
-     "at": [
-      206416.59,
-      163200.3,
+      206416.56,
+      163200.28,
       168.01
      ],
      "turn": 57.1,
      "size": [
-      1.17,
+      1.21,
       0.55
      ],
      "holder": "the water carriers"
     },
     {
-     "id": "Cistern.casks10",
+     "id": "Cistern.casks9",
      "set": "casks",
      "at": [
-      206176.35,
-      162355.0,
-      168.01
+      205728.34,
+      162503.46,
+      168.1
      ],
-     "turn": 164.3,
+     "turn": 91.9,
      "size": [
       1.78,
       1.03
@@ -1237,17 +1282,32 @@
      "holder": "the water carriers"
     },
     {
-     "id": "Cistern.casks11",
+     "id": "Cistern.casks10",
      "set": "casks",
      "at": [
-      206022.38,
-      162378.19,
-      168.0
+      205989.11,
+      163364.44,
+      171.06
      ],
-     "turn": 181.7,
+     "turn": 341.5,
      "size": [
       1.78,
       0.63
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.tall jar11",
+     "set": "tall jar",
+     "at": [
+      206041.81,
+      162597.47,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.56,
+      0.71
      ],
      "holder": "the water carriers"
     }
@@ -1269,17 +1329,17 @@
    "counters": [],
    "built": [
     {
-     "id": "NineCourt.back bench1",
-     "set": "back bench",
+     "id": "NineCourt.jars1",
+     "set": "jars",
      "at": [
-      203307.24,
-      164705.8,
-      210.0
+      204200.17,
+      164707.12,
+      209.39
      ],
      "turn": 180.0,
      "size": [
-      1.55,
-      0.62
+      2.8,
+      0.66
      ],
      "holder": "the Nine"
     },
@@ -1287,43 +1347,28 @@
      "id": "NineCourt.jars2",
      "set": "jars",
      "at": [
-      204200.17,
-      164707.09,
-      209.41
-     ],
-     "turn": 180.0,
-     "size": [
-      2.69,
-      0.66
-     ],
-     "holder": "the Nine"
-    },
-    {
-     "id": "NineCourt.jars3",
-     "set": "jars",
-     "at": [
-      203271.72,
+      203271.78,
       165097.28,
-      210.84
+      210.83
      ],
      "turn": 270.0,
      "size": [
-      1.95,
+      2.03,
       0.67
      ],
      "holder": "the Nine"
     },
     {
-     "id": "NineCourt.petalstray4",
+     "id": "NineCourt.petalstray3",
      "set": "petalstray",
      "at": [
-      203378.04,
-      165271.84,
+      203307.24,
+      164703.45,
       210.01
      ],
-     "turn": 359.6,
+     "turn": 180.0,
      "size": [
-      1.13,
+      1.18,
       0.55
      ],
      "holder": "the Nine"
@@ -1375,13 +1420,13 @@
      "set": "store barrel",
      "at": [
       203480.66,
-      164145.03,
+      164139.43,
       189.04
      ],
      "turn": 0.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the smith"
     },
@@ -1444,21 +1489,6 @@
       0.63
      ],
      "holder": "the smith"
-    },
-    {
-     "id": "SmithYard.bales8",
-     "set": "bales",
-     "at": [
-      203130.73,
-      163832.64,
-      189.06
-     ],
-     "turn": 270.0,
-     "size": [
-      1.63,
-      0.64
-     ],
-     "holder": "the smith"
     }
    ]
   },
@@ -1485,13 +1515,13 @@
      "id": "ShrineCourt.petalstray1",
      "set": "petalstray",
      "at": [
-      211471.79,
-      166988.89,
-      629.68
+      211205.35,
+      167067.89,
+      630.0
      ],
-     "turn": 82.5,
+     "turn": 180.0,
      "size": [
-      1.13,
+      1.17,
       0.53
      ],
      "holder": "the shrine's priests"
@@ -1500,13 +1530,13 @@
      "id": "ShrineCourt.petalstray2",
      "set": "petalstray",
      "at": [
-      210965.95,
-      167319.57,
-      630.0
+      211344.91,
+      166532.53,
+      629.57
      ],
-     "turn": 217.5,
+     "turn": 127.5,
      "size": [
-      1.1,
+      1.14,
       0.52
      ],
      "holder": "the shrine's priests"
@@ -1515,13 +1545,13 @@
      "id": "ShrineCourt.petalstray3",
      "set": "petalstray",
      "at": [
-      210849.16,
-      166531.64,
-      629.98
+      210518.85,
+      166560.85,
+      630.0
      ],
-     "turn": 337.5,
+     "turn": 22.5,
      "size": [
-      1.1,
+      1.15,
       0.52
      ],
      "holder": "the shrine's priests"
@@ -1530,13 +1560,13 @@
      "id": "ShrineCourt.petalstray4",
      "set": "petalstray",
      "at": [
-      211346.94,
-      166537.7,
-      629.88
+      211020.08,
+      167498.58,
+      630.76
      ],
-     "turn": 127.5,
+     "turn": 28.5,
      "size": [
-      1.13,
+      1.17,
       0.57
      ],
      "holder": "the shrine's priests"
@@ -1545,13 +1575,13 @@
      "id": "ShrineCourt.jars5",
      "set": "jars",
      "at": [
-      211125.28,
-      166389.17,
-      629.96
+      211452.97,
+      166992.67,
+      629.71
      ],
-     "turn": 149.0,
+     "turn": 82.5,
      "size": [
-      2.81,
+      2.93,
       0.79
      ],
      "holder": "the shrine's priests"
@@ -1560,13 +1590,13 @@
      "id": "ShrineCourt.jars6",
      "set": "jars",
      "at": [
-      210724.04,
-      167287.47,
-      638.4
+      211094.12,
+      166573.98,
+      630.0
      ],
-     "turn": 7.5,
+     "turn": 325.2,
      "size": [
-      2.06,
+      2.15,
       0.82
      ],
      "holder": "the shrine's priests"
@@ -1575,13 +1605,13 @@
      "id": "ShrineCourt.jars7",
      "set": "jars",
      "at": [
-      211032.93,
-      167478.73,
-      630.08
+      211417.66,
+      166697.7,
+      629.52
      ],
-     "turn": 28.5,
+     "turn": 105.0,
      "size": [
-      1.98,
+      2.06,
       0.71
      ],
      "holder": "the shrine's priests"
@@ -1590,14 +1620,14 @@
      "id": "ShrineCourt.jars8",
      "set": "jars",
      "at": [
-      210792.55,
-      166330.02,
-      629.34
+      210570.42,
+      166417.64,
+      630.02
      ],
-     "turn": 197.4,
+     "turn": 217.5,
      "size": [
-      1.5,
-      0.72
+      1.56,
+      0.73
      ],
      "holder": "the shrine's priests"
     },
@@ -1605,13 +1635,13 @@
      "id": "ShrineCourt.bowls9",
      "set": "bowls",
      "at": [
-      210531.4,
-      166420.38,
-      630.02
+      210838.87,
+      166526.73,
+      629.99
      ],
-     "turn": 217.5,
+     "turn": 337.5,
      "size": [
-      1.11,
+      1.16,
       0.53
      ],
      "holder": "the shrine's priests"
@@ -1620,13 +1650,13 @@
      "id": "ShrineCourt.bowls10",
      "set": "bowls",
      "at": [
-      211115.15,
-      167149.36,
+      211137.35,
+      166812.5,
       630.0
      ],
-     "turn": 247.5,
+     "turn": 292.5,
      "size": [
-      1.11,
+      1.16,
       0.53
      ],
      "holder": "the shrine's priests"
@@ -1635,14 +1665,14 @@
      "id": "ShrineCourt.rugs11",
      "set": "rugs",
      "at": [
-      211172.54,
-      166658.1,
-      630.0
+      211073.88,
+      166371.15,
+      629.93
      ],
-     "turn": 297.1,
+     "turn": 149.0,
      "size": [
-      1.94,
-      1.08
+      2.13,
+      1.1
      ],
      "holder": "the shrine's priests"
     },
@@ -1650,14 +1680,14 @@
      "id": "ShrineCourt.rugs12",
      "set": "rugs",
      "at": [
-      211426.88,
-      166799.45,
-      629.55
+      210845.08,
+      166414.72,
+      629.79
      ],
-     "turn": 105.0,
+     "turn": 320.0,
      "size": [
-      2.0,
-      1.2
+      2.19,
+      1.24
      ],
      "holder": "the shrine's priests"
     },
@@ -1665,14 +1695,14 @@
      "id": "ShrineCourt.tall jar13",
      "set": "tall jar",
      "at": [
-      211194.82,
-      166855.71,
+      210985.27,
+      167313.5,
       630.0
      ],
-     "turn": 0.0,
+     "turn": 217.5,
      "size": [
       0.56,
-      0.55
+      0.71
      ],
      "holder": "the shrine's priests"
     }
@@ -1820,14 +1850,14 @@
      "id": "WeighYard.handcart1",
      "set": "handcart",
      "at": [
-      211774.2,
-      163941.18,
-      168.0
+      210504.55,
+      164231.75,
+      168.01
      ],
-     "turn": 90.0,
+     "turn": 270.1,
      "size": [
-      2.27,
-      1.4
+      2.22,
+      1.32
      ],
      "holder": "the grain porters"
     },
@@ -1835,14 +1865,14 @@
      "id": "WeighYard.handcart2",
      "set": "handcart",
      "at": [
-      210505.17,
-      164289.64,
-      168.01
+      211139.99,
+      163687.25,
+      168.0
      ],
-     "turn": 270.1,
+     "turn": 180.0,
      "size": [
-      2.24,
-      1.35
+      2.21,
+      1.3
      ],
      "holder": "the grain porters"
     },
@@ -1850,14 +1880,14 @@
      "id": "WeighYard.bench3",
      "set": "bench",
      "at": [
-      211115.92,
-      163667.54,
+      211802.87,
+      164422.21,
       168.0
      ],
-     "turn": 180.0,
+     "turn": 90.0,
      "size": [
       2.32,
-      0.74
+      0.9
      ],
      "holder": "the grain porters"
     },
@@ -1865,29 +1895,29 @@
      "id": "WeighYard.small table4",
      "set": "small table",
      "at": [
-      210509.2,
-      164064.34,
-      168.0
-     ],
-     "turn": 270.0,
-     "size": [
-      0.97,
-      1.46
-     ],
-     "holder": "the grain porters"
-    },
-    {
-     "id": "WeighYard.store barrel5",
-     "set": "store barrel",
-     "at": [
-      211809.13,
-      164438.32,
+      211766.78,
+      163904.95,
       168.0
      ],
      "turn": 90.0,
      "size": [
-      0.73,
-      0.72
+      0.97,
+      1.62
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sackpile5",
+     "set": "sackpile",
+     "at": [
+      210637.19,
+      164439.53,
+      168.0
+     ],
+     "turn": 346.9,
+     "size": [
+      1.86,
+      0.79
      ],
      "holder": "the grain porters"
     },
@@ -1895,14 +1925,14 @@
      "id": "WeighYard.sackpile6",
      "set": "sackpile",
      "at": [
-      210643.94,
-      164437.93,
+      210621.31,
+      163661.9,
       168.0
      ],
-     "turn": 346.9,
+     "turn": 180.0,
      "size": [
-      1.87,
-      0.81
+      1.86,
+      0.79
      ],
      "holder": "the grain porters"
     },
@@ -1910,14 +1940,14 @@
      "id": "WeighYard.sackpile7",
      "set": "sackpile",
      "at": [
-      210891.52,
-      164181.39,
-      168.0
+      210486.05,
+      164057.78,
+      168.01
      ],
-     "turn": 292.2,
+     "turn": 270.0,
      "size": [
-      1.84,
-      0.82
+      1.85,
+      0.8
      ],
      "holder": "the grain porters"
     },
@@ -1925,29 +1955,29 @@
      "id": "WeighYard.sackpile8",
      "set": "sackpile",
      "at": [
-      211717.27,
-      163671.22,
+      210876.65,
+      164153.77,
       168.0
      ],
-     "turn": 125.4,
+     "turn": 285.9,
      "size": [
-      1.87,
-      0.81
+      1.83,
+      0.8
      ],
      "holder": "the grain porters"
     },
     {
-     "id": "WeighYard.sackpile9",
-     "set": "sackpile",
+     "id": "WeighYard.sacks9",
+     "set": "sacks",
      "at": [
-      210621.31,
-      163663.99,
+      211595.48,
+      163945.41,
       168.0
      ],
-     "turn": 180.0,
+     "turn": 106.4,
      "size": [
-      1.86,
-      0.85
+      1.84,
+      0.58
      ],
      "holder": "the grain porters"
     },
@@ -1955,14 +1985,14 @@
      "id": "WeighYard.sacks10",
      "set": "sacks",
      "at": [
-      210712.71,
-      164079.6,
+      210698.25,
+      164241.34,
       168.0
      ],
-     "turn": 270.3,
+     "turn": 290.1,
      "size": [
-      1.82,
-      0.94
+      1.83,
+      1.01
      ],
      "holder": "the grain porters"
     },
@@ -1970,14 +2000,14 @@
      "id": "WeighYard.sacks11",
      "set": "sacks",
      "at": [
-      211592.84,
-      163955.79,
+      210793.38,
+      163966.85,
       168.0
      ],
-     "turn": 105.2,
+     "turn": 252.6,
      "size": [
-      1.77,
-      0.92
+      1.87,
+      0.58
      ],
      "holder": "the grain porters"
     },
@@ -1985,29 +2015,29 @@
      "id": "WeighYard.sacks12",
      "set": "sacks",
      "at": [
-      210787.43,
-      164345.28,
+      211711.13,
+      163675.58,
       168.0
      ],
-     "turn": 306.8,
+     "turn": 125.4,
      "size": [
-      1.84,
-      0.98
+      1.86,
+      1.03
      ],
      "holder": "the grain porters"
     },
     {
-     "id": "WeighYard.sacks13",
-     "set": "sacks",
+     "id": "WeighYard.bales13",
+     "set": "bales",
      "at": [
-      211729.67,
-      164346.65,
+      210608.76,
+      164097.34,
       168.0
      ],
-     "turn": 65.2,
+     "turn": 272.1,
      "size": [
-      1.79,
-      0.54
+      1.71,
+      0.64
      ],
      "holder": "the grain porters"
     },
@@ -2015,29 +2045,29 @@
      "id": "WeighYard.bales14",
      "set": "bales",
      "at": [
-      210802.46,
-      164015.86,
+      211726.05,
+      164344.98,
       168.0
      ],
-     "turn": 259.9,
+     "turn": 65.2,
      "size": [
-      1.63,
-      0.68
+      1.72,
+      0.66
      ],
      "holder": "the grain porters"
     },
     {
-     "id": "WeighYard.casks17",
-     "set": "casks",
+     "id": "WeighYard.tall jar17",
+     "set": "tall jar",
      "at": [
-      210698.67,
-      164241.19,
-      168.0
+      210482.89,
+      164369.88,
+      168.02
      ],
-     "turn": 290.1,
+     "turn": 270.1,
      "size": [
-      1.18,
-      1.02
+      0.56,
+      0.71
      ],
      "holder": "the grain porters"
     }
@@ -2113,29 +2143,14 @@
      "holder": "the ward"
     },
     {
-     "id": "FortRoad.store barrel4",
-     "set": "store barrel",
+     "id": "FortRoad.produce4",
+     "set": "produce",
      "at": [
       201892.68,
-      166703.57,
+      166708.81,
       281.4
      ],
      "turn": 0.0,
-     "size": [
-      0.73,
-      0.72
-     ],
-     "holder": "the ward"
-    },
-    {
-     "id": "FortRoad.produce5",
-     "set": "produce",
-     "at": [
-      205413.36,
-      164385.47,
-      168.26
-     ],
-     "turn": 210.5,
      "size": [
       2.08,
       0.63
@@ -2143,14 +2158,14 @@
      "holder": "the ward"
     },
     {
-     "id": "FortRoad.produce6",
+     "id": "FortRoad.produce5",
      "set": "produce",
      "at": [
-      205283.31,
-      164853.24,
-      248.25
+      205413.82,
+      164386.25,
+      168.25
      ],
-     "turn": 32.9,
+     "turn": 210.5,
      "size": [
       2.1,
       0.65
@@ -2158,17 +2173,32 @@
      "holder": "the ward"
     },
     {
+     "id": "FortRoad.jars6",
+     "set": "jars",
+     "at": [
+      205246.5,
+      164875.18,
+      250.55
+     ],
+     "turn": 32.9,
+     "size": [
+      2.7,
+      0.7
+     ],
+     "holder": "the ward"
+    },
+    {
      "id": "FortRoad.jars7",
      "set": "jars",
      "at": [
-      205218.99,
-      164500.01,
-      195.29
+      202308.39,
+      166537.48,
+      280.4
      ],
-     "turn": 210.5,
+     "turn": 25.8,
      "size": [
-      1.26,
-      0.62
+      1.43,
+      0.67
      ],
      "holder": "the ward"
     },
@@ -2176,41 +2206,26 @@
      "id": "FortRoad.jars8",
      "set": "jars",
      "at": [
-      202106.56,
-      166635.0,
-      281.4
+      203009.37,
+      166193.46,
+      278.26
      ],
-     "turn": 25.8,
+     "turn": 30.1,
      "size": [
-      1.38,
-      0.66
-     ],
-     "holder": "the ward"
-    },
-    {
-     "id": "FortRoad.jars9",
-     "set": "jars",
-     "at": [
-      202680.0,
-      166339.35,
-      278.63
-     ],
-     "turn": 25.8,
-     "size": [
-      1.94,
+      2.02,
       0.64
      ],
      "holder": "the ward"
     },
     {
-     "id": "FortRoad.sacks10",
+     "id": "FortRoad.sacks9",
      "set": "sacks",
      "at": [
-      202303.78,
-      166527.93,
-      280.33
+      205169.31,
+      164543.36,
+      203.21
      ],
-     "turn": 25.8,
+     "turn": 210.5,
      "size": [
       1.83,
       0.97
@@ -2218,14 +2233,14 @@
      "holder": "the ward"
     },
     {
-     "id": "FortRoad.sacks11",
+     "id": "FortRoad.sacks10",
      "set": "sacks",
      "at": [
-      204568.23,
-      164896.32,
-      215.95
+      202675.54,
+      166330.11,
+      278.47
      ],
-     "turn": 210.5,
+     "turn": 25.8,
      "size": [
       1.79,
       0.93
@@ -2233,32 +2248,17 @@
      "holder": "the ward"
     },
     {
-     "id": "FortRoad.bales12",
-     "set": "bales",
+     "id": "FortRoad.tall jar13",
+     "set": "tall jar",
      "at": [
-      203016.09,
-      166188.64,
-      278.24
+      202281.56,
+      166179.54,
+      276.06
      ],
-     "turn": 30.1,
+     "turn": 259.4,
      "size": [
-      1.65,
-      0.66
-     ],
-     "holder": "the ward"
-    },
-    {
-     "id": "FortRoad.bales13",
-     "set": "bales",
-     "at": [
-      202312.06,
-      166158.05,
-      275.65
-     ],
-     "turn": 211.2,
-     "size": [
-      1.64,
-      0.69
+      0.56,
+      0.71
      ],
      "holder": "the ward"
     }
@@ -2395,14 +2395,14 @@
      "id": "Coldbrine.back bench3",
      "set": "back bench",
      "at": [
-      209461.16,
-      161111.19,
+      209457.17,
+      161115.12,
       169.6
      ],
      "turn": 134.6,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the gate watch"
     },
@@ -2410,14 +2410,14 @@
      "id": "Coldbrine.store barrel4",
      "set": "store barrel",
      "at": [
-      209129.65,
-      160772.84,
-      171.97
+      209125.67,
+      160776.77,
+      171.98
      ],
      "turn": 134.6,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the gate watch"
     },
@@ -2485,14 +2485,14 @@
      "id": "Coldbrine.jars9",
      "set": "jars",
      "at": [
-      209543.71,
-      161216.26,
+      209543.61,
+      161216.34,
       169.25
      ],
      "turn": 126.6,
      "size": [
-      1.43,
-      0.72
+      1.5,
+      0.73
      ],
      "holder": "the gate watch"
     },
@@ -2500,13 +2500,13 @@
      "id": "Coldbrine.jars10",
      "set": "jars",
      "at": [
-      209195.61,
-      160841.22,
+      209195.54,
+      160841.29,
       171.32
      ],
      "turn": 134.6,
      "size": [
-      1.26,
+      1.31,
       0.68
      ],
      "holder": "the gate watch"
@@ -2533,13 +2533,13 @@
      "set": "bales",
      "at": [
       211911.21,
-      164018.19,
+      164018.03,
       168.0
      ],
      "turn": 180.0,
      "size": [
-      1.61,
-      0.66
+      1.68,
+      0.65
      ],
      "holder": "the gate watch"
     },
@@ -2547,7 +2547,7 @@
      "id": "WaterGate.casks3",
      "set": "casks",
      "at": [
-      211872.66,
+      211900.86,
       164344.5,
       168.0
      ],
@@ -2610,22 +2610,7 @@
      "holder": "the grain porters"
     },
     {
-     "id": "GrainBend.small table3",
-     "set": "small table",
-     "at": [
-      210947.98,
-      163593.33,
-      168.0
-     ],
-     "turn": 123.8,
-     "size": [
-      0.97,
-      1.46
-     ],
-     "holder": "the grain porters"
-    },
-    {
-     "id": "GrainBend.sackpile4",
+     "id": "GrainBend.sackpile3",
      "set": "sackpile",
      "at": [
       210190.24,
@@ -2640,11 +2625,11 @@
      "holder": "the grain porters"
     },
     {
-     "id": "GrainBend.sackpile5",
+     "id": "GrainBend.sackpile4",
      "set": "sackpile",
      "at": [
-      210886.65,
-      163430.03,
+      210940.53,
+      163510.5,
       168.0
      ],
      "turn": 123.8,
@@ -2655,7 +2640,7 @@
      "holder": "the grain porters"
     },
     {
-     "id": "GrainBend.sacks6",
+     "id": "GrainBend.sacks5",
      "set": "sacks",
      "at": [
       210190.2,
@@ -2666,6 +2651,21 @@
      "size": [
       1.22,
       0.55
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainBend.firewood7",
+     "set": "firewood",
+     "at": [
+      210874.13,
+      163401.69,
+      168.0
+     ],
+     "turn": 123.8,
+     "size": [
+      1.04,
+      0.64
      ],
      "holder": "the grain porters"
     }
@@ -2694,14 +2694,14 @@
      "id": "GableRow.back bench1",
      "set": "back bench",
      "at": [
-      204550.16,
-      163887.17,
-      197.94
+      204548.58,
+      163881.8,
+      197.87
      ],
      "turn": 16.4,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the shops of the row"
     },
@@ -2715,7 +2715,7 @@
      ],
      "turn": 209.3,
      "size": [
-      2.18,
+      2.21,
       0.89
      ],
      "holder": "the shops of the row"
@@ -2724,13 +2724,13 @@
      "id": "GableRow.shelf3",
      "set": "shelf",
      "at": [
-      204920.77,
-      163745.4,
+      204920.76,
+      163745.37,
       195.59
      ],
      "turn": 27.4,
      "size": [
-      2.17,
+      2.2,
       0.92
      ],
      "holder": "the shops of the row"
@@ -2784,13 +2784,13 @@
      "id": "GableRow.jars7",
      "set": "jars",
      "at": [
-      203976.29,
-      163660.38,
+      203976.31,
+      163660.45,
       189.92
      ],
      "turn": 196.4,
      "size": [
-      2.61,
+      2.71,
       0.66
      ],
      "holder": "the shops of the row"
@@ -2799,13 +2799,13 @@
      "id": "GableRow.jars8",
      "set": "jars",
      "at": [
-      204109.51,
-      164015.31,
+      204109.5,
+      164015.24,
       189.09
      ],
      "turn": 16.4,
      "size": [
-      1.26,
+      1.31,
       0.66
      ],
      "holder": "the shops of the row"
@@ -2814,13 +2814,13 @@
      "id": "GableRow.jars9",
      "set": "jars",
      "at": [
-      204450.46,
-      163551.93,
-      196.0
+      204450.07,
+      163550.39,
+      196.01
      ],
      "turn": 194.2,
      "size": [
-      2.8,
+      2.92,
       0.69
      ],
      "holder": "the shops of the row"
@@ -2829,14 +2829,14 @@
      "id": "GableRow.pots11",
      "set": "pots",
      "at": [
-      204747.59,
-      163774.48,
-      196.96
+      204748.0,
+      163770.63,
+      196.9
      ],
      "turn": 23.8,
      "size": [
-      1.28,
-      0.66
+      1.33,
+      0.67
      ],
      "holder": "the shops of the row"
     }
@@ -2863,22 +2863,22 @@
    "counters": [],
    "built": [
     {
-     "id": "TollArch.store barrel2",
-     "set": "store barrel",
+     "id": "TollArch.bales2",
+     "set": "bales",
      "at": [
-      205743.05,
-      164552.92,
-      168.49
+      205744.94,
+      164555.82,
+      168.45
      ],
      "turn": 33.1,
      "size": [
-      0.73,
-      0.72
+      1.7,
+      0.62
      ],
      "holder": "the ward"
     },
     {
-     "id": "TollArch.casks4",
+     "id": "TollArch.casks3",
      "set": "casks",
      "at": [
       206144.58,
@@ -2893,16 +2893,16 @@
      "holder": "the ward"
     },
     {
-     "id": "TollArch.jars5",
+     "id": "TollArch.jars4",
      "set": "jars",
      "at": [
-      206029.74,
-      164214.16,
+      206029.34,
+      164213.92,
       275.63
      ],
      "turn": 59.0,
      "size": [
-      1.11,
+      1.16,
       0.53
      ],
      "holder": "the ward"
@@ -2952,14 +2952,14 @@
      "id": "BarrackWalk.store barrel3",
      "set": "store barrel",
      "at": [
-      202514.53,
-      165971.32,
-      271.33
+      202509.0,
+      165970.43,
+      271.32
      ],
      "turn": 80.9,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the watch"
     },
@@ -3027,13 +3027,13 @@
      "id": "BarrackWalk.jars8",
      "set": "jars",
      "at": [
-      202397.98,
+      202397.99,
       165451.52,
       256.25
      ],
      "turn": 259.4,
      "size": [
-      1.2,
+      1.25,
       0.56
      ],
      "holder": "the watch"
@@ -3042,14 +3042,14 @@
      "id": "BarrackWalk.jars9",
      "set": "jars",
      "at": [
-      202741.1,
-      164569.01,
+      202741.05,
+      164568.93,
       214.15
      ],
      "turn": 34.7,
      "size": [
-      2.31,
-      0.6
+      2.4,
+      0.61
      ],
      "holder": "the watch"
     }
@@ -3086,17 +3086,92 @@
      "holder": "the smith"
     },
     {
-     "id": "ForgePass.crates2",
-     "set": "crates",
+     "id": "ForgePass.coal2",
+     "set": "coal",
      "at": [
-      204116.8,
-      164566.56,
-      206.3
+      203931.92,
+      164257.37,
+      192.68
+     ],
+     "turn": 111.2,
+     "size": [
+      1.37,
+      0.68
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.coal3",
+     "set": "coal",
+     "at": [
+      204123.99,
+      164585.26,
+      207.08
      ],
      "turn": 114.8,
      "size": [
-      1.6,
-      0.65
+      1.38,
+      0.68
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.crates4",
+     "set": "crates",
+     "at": [
+      203788.07,
+      164358.78,
+      197.42
+     ],
+     "turn": 294.8,
+     "size": [
+      1.61,
+      0.63
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.casks6",
+     "set": "casks",
+     "at": [
+      204018.17,
+      164351.98,
+      196.53
+     ],
+     "turn": 114.8,
+     "size": [
+      1.17,
+      0.64
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.onejar11",
+     "set": "onejar",
+     "at": [
+      203927.99,
+      164659.61,
+      208.79
+     ],
+     "turn": 294.8,
+     "size": [
+      0.72,
+      0.66
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.onejar12",
+     "set": "onejar",
+     "at": [
+      203704.85,
+      164193.16,
+      190.34
+     ],
+     "turn": 294.8,
+     "size": [
+      0.51,
+      0.46
      ],
      "holder": "the smith"
     }
@@ -3122,32 +3197,17 @@
    "counters": [],
    "built": [
     {
-     "id": "NineWay.jars3",
-     "set": "jars",
-     "at": [
-      205388.67,
-      164929.73,
-      268.09
-     ],
-     "turn": 179.8,
-     "size": [
-      2.0,
-      0.68
-     ],
-     "holder": "the households"
-    },
-    {
      "id": "NineWay.jars4",
      "set": "jars",
      "at": [
-      206429.6,
-      165221.71,
-      464.16
+      205871.99,
+      165143.45,
+      363.89
      ],
-     "turn": 153.4,
+     "turn": 333.4,
      "size": [
-      1.32,
-      0.64
+      1.39,
+      0.75
      ],
      "holder": "the households"
     },
@@ -3155,29 +3215,74 @@
      "id": "NineWay.jars5",
      "set": "jars",
      "at": [
-      205865.77,
-      165138.26,
-      361.55
+      206428.05,
+      165224.79,
+      464.1
      ],
-     "turn": 333.4,
+     "turn": 153.4,
      "size": [
-      1.45,
+      1.58,
       0.74
      ],
      "holder": "the households"
     },
     {
-     "id": "NineWay.petalstray6",
+     "id": "NineWay.jars6",
+     "set": "jars",
+     "at": [
+      205468.31,
+      164923.9,
+      272.44
+     ],
+     "turn": 179.8,
+     "size": [
+      1.52,
+      0.71
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.petalstray7",
      "set": "petalstray",
      "at": [
-      205954.1,
-      164964.67,
+      205954.43,
+      164963.96,
       361.37
      ],
      "turn": 154.0,
      "size": [
-      1.13,
-      0.57
+      1.17,
+      0.55
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.produce8",
+     "set": "produce",
+     "at": [
+      206317.12,
+      165165.05,
+      441.57
+     ],
+     "turn": 153.4,
+     "size": [
+      1.48,
+      0.64
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.onejar10",
+     "set": "onejar",
+     "at": [
+      206681.98,
+      165560.21,
+      539.0
+     ],
+     "turn": 333.4,
+     "size": [
+      0.5,
+      0.44
      ],
      "holder": "the households"
     }
@@ -3211,14 +3316,14 @@
      "id": "Petitioners.jars6",
      "set": "jars",
      "at": [
-      206904.13,
-      164553.24,
-      456.55
+      206910.13,
+      164565.14,
+      458.7
      ],
      "turn": 296.6,
      "size": [
-      1.28,
-      0.72
+      1.34,
+      0.73
      ],
      "holder": "the scriveners"
     },
@@ -3226,13 +3331,13 @@
      "id": "Petitioners.jars7",
      "set": "jars",
      "at": [
-      206622.4,
-      163573.16,
-      249.43
+      206745.23,
+      163768.87,
+      291.22
      ],
-     "turn": 126.0,
+     "turn": 118.0,
      "size": [
-      1.19,
+      1.24,
       0.55
      ],
      "holder": "the scriveners"
@@ -3241,44 +3346,14 @@
      "id": "Petitioners.jars8",
      "set": "jars",
      "at": [
-      206841.27,
-      163958.14,
-      330.28
+      206643.88,
+      163609.76,
+      257.55
      ],
-     "turn": 118.0,
+     "turn": 126.0,
      "size": [
-      1.32,
+      1.37,
       0.67
-     ],
-     "holder": "the scriveners"
-    },
-    {
-     "id": "Petitioners.jars9",
-     "set": "jars",
-     "at": [
-      206999.63,
-      164779.06,
-      498.91
-     ],
-     "turn": 284.9,
-     "size": [
-      1.24,
-      0.68
-     ],
-     "holder": "the scriveners"
-    },
-    {
-     "id": "Petitioners.bowls11",
-     "set": "bowls",
-     "at": [
-      206746.99,
-      163767.93,
-      291.06
-     ],
-     "turn": 118.0,
-     "size": [
-      1.1,
-      0.5
      ],
      "holder": "the scriveners"
     }
@@ -3317,13 +3392,13 @@
      "id": "WestRim.jars5",
      "set": "jars",
      "at": [
-      204141.72,
-      166662.9,
-      367.25
+      203508.61,
+      166077.08,
+      290.22
      ],
-     "turn": 351.5,
+     "turn": 143.1,
      "size": [
-      2.53,
+      2.63,
       0.66
      ],
      "holder": "the households"
@@ -3332,13 +3407,13 @@
      "id": "WestRim.jars6",
      "set": "jars",
      "at": [
-      204929.19,
-      166804.46,
-      431.98
+      205853.57,
+      166861.34,
+      494.44
      ],
-     "turn": 351.5,
+     "turn": 0.0,
      "size": [
-      1.23,
+      1.29,
       0.71
      ],
      "holder": "the households"
@@ -3347,13 +3422,13 @@
      "id": "WestRim.jars7",
      "set": "jars",
      "at": [
-      203511.35,
-      166073.42,
-      290.26
+      204526.64,
+      166736.73,
+      406.47
      ],
-     "turn": 143.1,
+     "turn": 351.5,
      "size": [
-      1.17,
+      1.22,
       0.53
      ],
      "holder": "the households"
@@ -3362,13 +3437,13 @@
      "id": "WestRim.jars8",
      "set": "jars",
      "at": [
-      205827.63,
-      166849.27,
-      490.74
+      203839.32,
+      166556.93,
+      328.65
      ],
-     "turn": 0.0,
+     "turn": 323.1,
      "size": [
-      1.3,
+      1.36,
       0.65
      ],
      "holder": "the households"
@@ -3377,11 +3452,11 @@
      "id": "WestRim.sacks9",
      "set": "sacks",
      "at": [
-      203834.06,
-      166536.16,
-      327.26
+      204128.16,
+      166650.58,
+      364.72
      ],
-     "turn": 323.1,
+     "turn": 351.5,
      "size": [
       1.78,
       0.93
@@ -3392,9 +3467,9 @@
      "id": "WestRim.sacks10",
      "set": "sacks",
      "at": [
-      205481.23,
-      166851.27,
-      465.15
+      205566.29,
+      166851.35,
+      470.54
      ],
      "turn": 359.9,
      "size": [
@@ -3407,11 +3482,11 @@
      "id": "WestRim.coil11",
      "set": "coil",
      "at": [
-      204354.05,
-      166690.41,
-      389.99
+      203322.93,
+      166150.24,
+      284.49
      ],
-     "turn": 351.5,
+     "turn": 323.1,
      "size": [
       1.22,
       0.72
@@ -3422,11 +3497,11 @@
      "id": "WestRim.produce12",
      "set": "produce",
      "at": [
-      203348.83,
-      166171.43,
-      286.42
+      204311.91,
+      166699.65,
+      387.51
      ],
-     "turn": 323.1,
+     "turn": 351.5,
      "size": [
       2.08,
       0.67
@@ -3515,47 +3590,122 @@
      "holder": "the rope makers"
     },
     {
-     "id": "RopeLane.nets6",
-     "set": "nets",
+     "id": "RopeLane.coil6",
+     "set": "coil",
      "at": [
-      205478.12,
-      166155.47,
-      405.88
+      205430.04,
+      165473.97,
+      350.84
+     ],
+     "turn": 259.0,
+     "size": [
+      1.21,
+      0.71
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil7",
+     "set": "coil",
+     "at": [
+      205491.4,
+      166086.19,
+      402.15
      ],
      "turn": 79.1,
      "size": [
-      1.77,
+      1.21,
       0.69
      ],
      "holder": "the rope makers"
     },
     {
-     "id": "RopeLane.nets7",
+     "id": "RopeLane.nets8",
      "set": "nets",
      "at": [
-      205625.09,
-      165401.02,
-      362.69
+      205240.56,
+      166512.75,
+      416.47
      ],
-     "turn": 79.1,
+     "turn": 259.0,
      "size": [
-      1.74,
-      0.64
+      1.16,
+      0.71
      ],
      "holder": "the rope makers"
     },
     {
-     "id": "RopeLane.casks9",
-     "set": "casks",
+     "id": "RopeLane.nets9",
+     "set": "nets",
      "at": [
-      205250.95,
-      166514.76,
-      417.4
+      205628.7,
+      165344.47,
+      356.81
+     ],
+     "turn": 79.1,
+     "size": [
+      1.15,
+      0.69
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets10",
+     "set": "nets",
+     "at": [
+      205400.45,
+      165752.26,
+      371.34
      ],
      "turn": 259.0,
      "size": [
-      1.19,
-      1.02
+      1.12,
+      0.62
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets11",
+     "set": "nets",
+     "at": [
+      205450.26,
+      166272.44,
+      412.33
+     ],
+     "turn": 79.1,
+     "size": [
+      1.78,
+      0.68
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.casks14",
+     "set": "casks",
+     "at": [
+      205457.72,
+      165330.17,
+      338.11
+     ],
+     "turn": 259.0,
+     "size": [
+      1.77,
+      0.61
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.casks15",
+     "set": "casks",
+     "at": [
+      205668.33,
+      165180.84,
+      339.72
+     ],
+     "turn": 79.1,
+     "size": [
+      1.17,
+      0.61
      ],
      "holder": "the rope makers"
     }
@@ -3580,14 +3730,14 @@
      "id": "StepsWest.back bench1",
      "set": "back bench",
      "at": [
-      208354.72,
-      164430.74,
+      208354.56,
+      164436.34,
       461.99
      ],
      "turn": 178.3,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the ward"
     },
@@ -3596,12 +3746,12 @@
      "set": "jars",
      "at": [
       207353.41,
-      164578.6,
+      164578.54,
       462.15
      ],
      "turn": 358.7,
      "size": [
-      1.86,
+      1.94,
       0.68
      ],
      "holder": "the ward"
@@ -3610,14 +3760,104 @@
      "id": "StepsWest.jars3",
      "set": "jars",
      "at": [
-      208033.23,
-      164431.72,
+      208033.22,
+      164431.84,
       461.99
      ],
      "turn": 178.3,
      "size": [
-      2.13,
-      0.77
+      2.22,
+      0.78
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar4",
+     "set": "onejar",
+     "at": [
+      208120.83,
+      164609.54,
+      462.01
+     ],
+     "turn": 358.7,
+     "size": [
+      0.61,
+      0.55
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar5",
+     "set": "onejar",
+     "at": [
+      207677.68,
+      164412.88,
+      461.98
+     ],
+     "turn": 178.3,
+     "size": [
+      0.73,
+      0.67
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar6",
+     "set": "onejar",
+     "at": [
+      207316.02,
+      164393.93,
+      461.84
+     ],
+     "turn": 175.2,
+     "size": [
+      0.58,
+      0.52
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar7",
+     "set": "onejar",
+     "at": [
+      208453.88,
+      164610.7,
+      462.56
+     ],
+     "turn": 358.7,
+     "size": [
+      0.8,
+      0.74
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar8",
+     "set": "onejar",
+     "at": [
+      207517.62,
+      164591.07,
+      462.15
+     ],
+     "turn": 358.7,
+     "size": [
+      0.74,
+      0.68
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.bales9",
+     "set": "bales",
+     "at": [
+      207701.05,
+      164578.16,
+      462.01
+     ],
+     "turn": 358.7,
+     "size": [
+      1.7,
+      0.62
      ],
      "holder": "the ward"
     }
@@ -3642,14 +3882,14 @@
      "id": "CourtWest.back bench1",
      "set": "back bench",
      "at": [
-      207831.25,
-      165931.19,
+      207833.01,
+      165925.88,
       1050.0
      ],
      "turn": 341.7,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the Vicecanons"
     },
@@ -3658,12 +3898,12 @@
      "set": "jars",
      "at": [
       208424.48,
-      165942.6,
-      1050.51
+      165942.48,
+      1050.5
      ],
      "turn": 360.0,
      "size": [
-      2.71,
+      2.82,
       0.76
      ],
      "holder": "the Vicecanons"
@@ -3672,13 +3912,13 @@
      "id": "CourtWest.jars3",
      "set": "jars",
      "at": [
-      207582.42,
-      165705.15,
-      1049.51
+      207582.41,
+      165705.18,
+      1049.61
      ],
      "turn": 161.6,
      "size": [
-      1.32,
+      1.38,
       0.65
      ],
      "holder": "the Vicecanons"
@@ -3705,47 +3945,17 @@
    "counters": [],
    "built": [
     {
-     "id": "Votive.petalstray1",
-     "set": "petalstray",
+     "id": "Votive.jars1",
+     "set": "jars",
      "at": [
-      210052.1,
-      163794.85,
-      204.86
-     ],
-     "turn": 104.9,
-     "size": [
-      1.11,
-      0.53
-     ],
-     "holder": "the shrines"
-    },
-    {
-     "id": "Votive.petalstray2",
-     "set": "petalstray",
-     "at": [
-      209763.5,
-      163577.24,
-      176.52
+      209769.75,
+      163575.57,
+      177.05
      ],
      "turn": 284.9,
      "size": [
-      1.14,
-      0.54
-     ],
-     "holder": "the shrines"
-    },
-    {
-     "id": "Votive.petalstray3",
-     "set": "petalstray",
-     "at": [
-      209816.82,
-      163745.14,
-      203.67
-     ],
-     "turn": 284.9,
-     "size": [
-      1.1,
-      0.51
+      1.48,
+      0.73
      ],
      "holder": "the shrines"
     }
@@ -3769,14 +3979,14 @@
      "id": "StepsEast.back bench1",
      "set": "back bench",
      "at": [
-      210496.22,
-      164819.09,
-      461.85
+      210493.53,
+      164824.0,
+      461.87
      ],
      "turn": 151.3,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the tea seller"
     },
@@ -3784,14 +3994,14 @@
      "id": "StepsEast.rugs2",
      "set": "rugs",
      "at": [
-      210674.03,
-      164955.87,
+      210673.35,
+      164956.66,
       461.98
      ],
      "turn": 139.5,
      "size": [
-      1.99,
-      1.17
+      2.17,
+      1.2
      ],
      "holder": "the tea seller"
     },
@@ -3799,13 +4009,13 @@
      "id": "StepsEast.bowls3",
      "set": "bowls",
      "at": [
-      210873.86,
-      165312.95,
-      461.91
+      210873.87,
+      165312.94,
+      461.94
      ],
      "turn": 319.4,
      "size": [
-      1.1,
+      1.15,
       0.5
      ],
      "holder": "the tea seller"
@@ -3814,13 +4024,13 @@
      "id": "StepsEast.jars4",
      "set": "jars",
      "at": [
-      210875.25,
-      165110.61,
-      461.55
+      210297.32,
+      164717.63,
+      461.94
      ],
-     "turn": 139.5,
+     "turn": 151.3,
      "size": [
-      2.1,
+      2.19,
       0.8
      ],
      "holder": "the tea seller"
@@ -3829,13 +4039,13 @@
      "id": "StepsEast.jars5",
      "set": "jars",
      "at": [
-      210300.4,
-      164712.01,
-      461.95
+      210879.35,
+      165105.81,
+      465.5
      ],
-     "turn": 151.3,
+     "turn": 139.5,
      "size": [
-      1.3,
+      1.36,
       0.62
      ],
      "holder": "the tea seller"
@@ -3858,32 +4068,77 @@
    "counters": [],
    "built": [
     {
-     "id": "CourtEast.jars2",
+     "id": "CourtEast.jars3",
      "set": "jars",
      "at": [
       209655.78,
-      165931.7,
-      1048.75
+      165936.28,
+      1049.11
      ],
      "turn": 0.0,
      "size": [
-      2.85,
-      0.84
+      2.15,
+      0.71
      ],
      "holder": "the ward"
     },
     {
-     "id": "CourtEast.jars3",
+     "id": "CourtEast.jars4",
      "set": "jars",
      "at": [
-      209345.62,
-      165943.79,
-      1055.33
+      209314.8,
+      165945.68,
+      1058.33
      ],
      "turn": 0.0,
      "size": [
-      2.16,
-      0.73
+      1.39,
+      0.67
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.jars5",
+     "set": "jars",
+     "at": [
+      209719.71,
+      165776.78,
+      1049.05
+     ],
+     "turn": 180.0,
+     "size": [
+      1.34,
+      0.62
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.onejar7",
+     "set": "onejar",
+     "at": [
+      209324.9,
+      165775.32,
+      1049.94
+     ],
+     "turn": 180.0,
+     "size": [
+      0.64,
+      0.58
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.onejar9",
+     "set": "onejar",
+     "at": [
+      209406.48,
+      165947.41,
+      1050.01
+     ],
+     "turn": 0.0,
+     "size": [
+      0.69,
+      0.63
      ],
      "holder": "the ward"
     }
@@ -3946,47 +4201,47 @@
      "holder": "the shrines"
     },
     {
-     "id": "TempleWalk.petalstray1",
-     "set": "petalstray",
+     "id": "TempleWalk.jars1",
+     "set": "jars",
      "at": [
-      209632.52,
-      168166.94,
-      1341.62
+      209594.54,
+      168152.85,
+      1338.78
      ],
      "turn": 345.4,
      "size": [
-      1.1,
-      0.5
+      1.3,
+      0.62
      ],
      "holder": "the shrines"
     },
     {
-     "id": "TempleWalk.petalstray2",
-     "set": "petalstray",
+     "id": "TempleWalk.jars2",
+     "set": "jars",
      "at": [
-      209573.37,
-      167304.98,
+      209537.21,
+      167203.47,
       1344.0
      ],
      "turn": 101.3,
      "size": [
-      1.11,
-      0.51
+      2.3,
+      0.7
      ],
      "holder": "the shrines"
     },
     {
-     "id": "TempleWalk.petalstray3",
-     "set": "petalstray",
+     "id": "TempleWalk.jars3",
+     "set": "jars",
      "at": [
-      209452.85,
-      167968.78,
-      1344.0
+      209870.21,
+      168198.65,
+      1344.43
      ],
-     "turn": 282.2,
+     "turn": 345.4,
      "size": [
-      1.1,
-      0.5
+      1.24,
+      0.63
      ],
      "holder": "the shrines"
     },
@@ -3994,44 +4249,59 @@
      "id": "TempleWalk.jars4",
      "set": "jars",
      "at": [
-      209539.11,
-      167197.84,
-      1344.0
+      209727.99,
+      168187.4,
+      1334.89
      ],
-     "turn": 101.3,
+     "turn": 345.4,
      "size": [
-      1.23,
+      1.93,
       0.62
      ],
      "holder": "the shrines"
     },
     {
-     "id": "TempleWalk.jars5",
-     "set": "jars",
+     "id": "TempleWalk.onejar5",
+     "set": "onejar",
      "at": [
-      209831.31,
-      168189.61,
-      1335.25
+      209460.28,
+      167969.2,
+      1344.0
      ],
-     "turn": 345.4,
+     "turn": 282.2,
      "size": [
-      1.87,
-      0.61
+      0.76,
+      0.7
      ],
      "holder": "the shrines"
     },
     {
-     "id": "TempleWalk.jars6",
-     "set": "jars",
+     "id": "TempleWalk.onejar7",
+     "set": "onejar",
      "at": [
-      209552.31,
-      168023.41,
+      209396.3,
+      167696.48,
       1344.0
      ],
-     "turn": 272.3,
+     "turn": 192.2,
      "size": [
-      2.04,
-      0.73
+      0.58,
+      0.52
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar8",
+     "set": "onejar",
+     "at": [
+      209578.92,
+      167325.22,
+      1344.0
+     ],
+     "turn": 101.3,
+     "size": [
+      0.52,
+      0.47
      ],
      "holder": "the shrines"
     }
@@ -4060,14 +4330,14 @@
      "id": "BlueArcade.jars3",
      "set": "jars",
      "at": [
-      211523.92,
-      167628.66,
-      651.3
+      211819.04,
+      167577.24,
+      644.85
      ],
-     "turn": 220.6,
+     "turn": 92.5,
      "size": [
-      2.01,
-      0.7
+      1.94,
+      0.63
      ],
      "holder": "the households of the arcade"
     },
@@ -4075,14 +4345,14 @@
      "id": "BlueArcade.jars4",
      "set": "jars",
      "at": [
-      211569.22,
-      167048.21,
-      612.5
+      211596.91,
+      167393.67,
+      630.87
      ],
      "turn": 273.2,
      "size": [
-      1.38,
-      0.7
+      2.85,
+      0.76
      ],
      "holder": "the households of the arcade"
     },
@@ -4090,14 +4360,14 @@
      "id": "BlueArcade.jars5",
      "set": "jars",
      "at": [
-      211733.21,
-      167711.65,
-      659.1
+      211376.89,
+      168043.64,
+      700.54
      ],
-     "turn": 40.5,
+     "turn": 40.7,
      "size": [
-      2.6,
-      0.76
+      2.59,
+      0.67
      ],
      "holder": "the households of the arcade"
     },
@@ -4105,14 +4375,14 @@
      "id": "BlueArcade.jars6",
      "set": "jars",
      "at": [
-      211314.86,
-      167815.02,
-      675.83
+      211796.96,
+      167176.08,
+      595.49
      ],
-     "turn": 220.6,
+     "turn": 92.5,
      "size": [
-      1.42,
-      0.67
+      2.0,
+      0.72
      ],
      "holder": "the households of the arcade"
     },
@@ -4120,14 +4390,14 @@
      "id": "BlueArcade.jars7",
      "set": "jars",
      "at": [
-      211594.31,
-      167393.81,
-      630.71
+      211627.71,
+      167822.39,
+      670.72
      ],
-     "turn": 273.2,
+     "turn": 40.7,
      "size": [
-      2.64,
-      0.69
+      1.21,
+      0.58
      ],
      "holder": "the households of the arcade"
     },
@@ -4135,14 +4405,14 @@
      "id": "BlueArcade.pots10",
      "set": "pots",
      "at": [
-      211589.43,
-      167185.43,
-      617.47
+      211572.39,
+      167602.61,
+      648.77
      ],
-     "turn": 273.2,
+     "turn": 220.6,
      "size": [
-      1.93,
-      1.06
+      1.99,
+      1.04
      ],
      "holder": "the households of the arcade"
     }
@@ -4203,29 +4473,14 @@
      "id": "RecordLane.crates1",
      "set": "crates",
      "at": [
-      209793.62,
-      167444.24,
-      1344.0
+      209862.72,
+      167425.95,
+      1343.54
      ],
      "turn": 194.8,
      "size": [
       1.6,
       0.63
-     ],
-     "holder": "the record keepers"
-    },
-    {
-     "id": "RecordLane.jars3",
-     "set": "jars",
-     "at": [
-      209928.79,
-      167425.7,
-      1342.77
-     ],
-     "turn": 194.8,
-     "size": [
-      1.38,
-      0.79
      ],
      "holder": "the record keepers"
     }
@@ -4295,7 +4550,7 @@
      ],
      "turn": 21.5,
      "size": [
-      2.17,
+      2.2,
       0.89
      ],
      "holder": "the salt traders"
@@ -4304,13 +4559,13 @@
      "id": "SaltCourt.shelf4",
      "set": "shelf",
      "at": [
-      204653.81,
-      162844.47,
-      191.69
+      204654.27,
+      162844.99,
+      191.67
      ],
      "turn": 222.2,
      "size": [
-      2.18,
+      2.21,
       0.89
      ],
      "holder": "the salt traders"
@@ -4331,44 +4586,14 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.small table6",
-     "set": "small table",
-     "at": [
-      208468.74,
-      161431.69,
-      169.91
-     ],
-     "turn": 180.0,
-     "size": [
-      0.97,
-      1.46
-     ],
-     "holder": "the salt traders"
-    },
-    {
-     "id": "SaltCourt.store barrel7",
-     "set": "store barrel",
-     "at": [
-      209179.94,
-      161404.82,
-      169.52
-     ],
-     "turn": 180.0,
-     "size": [
-      0.73,
-      0.72
-     ],
-     "holder": "the salt traders"
-    },
-    {
-     "id": "SaltCourt.salt8",
+     "id": "SaltCourt.salt7",
      "set": "salt",
      "at": [
-      204502.7,
-      163406.62,
-      195.61
+      209144.58,
+      161400.86,
+      169.57
      ],
-     "turn": 259.7,
+     "turn": 180.0,
      "size": [
       1.99,
       0.61
@@ -4376,14 +4601,14 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.salt9",
+     "id": "SaltCourt.salt8",
      "set": "salt",
      "at": [
-      208042.83,
-      161492.73,
-      169.71
+      208587.19,
+      161458.58,
+      169.8
      ],
-     "turn": 201.7,
+     "turn": 135.7,
      "size": [
       2.0,
       0.64
@@ -4391,14 +4616,14 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.salt10",
+     "id": "SaltCourt.salt9",
      "set": "salt",
      "at": [
-      209001.42,
-      161437.62,
-      169.61
+      204502.34,
+      163406.55,
+      195.63
      ],
-     "turn": 212.4,
+     "turn": 259.7,
      "size": [
       1.98,
       0.6
@@ -4406,14 +4631,14 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.salt11",
+     "id": "SaltCourt.salt10",
      "set": "salt",
      "at": [
-      208102.39,
-      161595.17,
-      169.44
+      208042.32,
+      161491.45,
+      169.71
      ],
-     "turn": 113.7,
+     "turn": 201.7,
      "size": [
       1.97,
       0.6
@@ -4421,14 +4646,14 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.sackpile12",
+     "id": "SaltCourt.sackpile11",
      "set": "sackpile",
      "at": [
-      208681.31,
-      161486.52,
-      169.68
+      208432.17,
+      161489.44,
+      169.73
      ],
-     "turn": 109.7,
+     "turn": 112.5,
      "size": [
       1.88,
       0.86
@@ -4436,47 +4661,62 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.bales14",
+     "id": "SaltCourt.sackpile12",
+     "set": "sackpile",
+     "at": [
+      208095.75,
+      161598.08,
+      169.43
+     ],
+     "turn": 113.7,
+     "size": [
+      1.9,
+      0.8
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.bales15",
      "set": "bales",
      "at": [
-      204843.79,
-      162929.6,
-      185.81
+      204843.57,
+      162929.04,
+      185.82
      ],
      "turn": 21.2,
      "size": [
-      1.64,
-      0.64
+      1.71,
+      0.66
      ],
      "holder": "the salt traders"
     },
     {
-     "id": "SaltCourt.jars17",
+     "id": "SaltCourt.jars16",
      "set": "jars",
      "at": [
-      205481.69,
-      162663.81,
-      168.75
+      209001.6,
+      161437.92,
+      169.61
+     ],
+     "turn": 212.4,
+     "size": [
+      1.25,
+      0.61
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.tall jar21",
+     "set": "tall jar",
+     "at": [
+      205468.28,
+      162662.84,
+      168.94
      ],
      "turn": 12.5,
      "size": [
-      1.2,
-      0.6
-     ],
-     "holder": "the salt traders"
-    },
-    {
-     "id": "SaltCourt.jars19",
-     "set": "jars",
-     "at": [
-      204602.3,
-      163005.75,
-      193.01
-     ],
-     "turn": 307.6,
-     "size": [
-      1.33,
-      0.78
+      0.56,
+      0.71
      ],
      "holder": "the salt traders"
     }
@@ -4578,14 +4818,14 @@
      "id": "RushWalk.back bench1",
      "set": "back bench",
      "at": [
-      208219.31,
-      160921.58,
-      173.23
+      208221.27,
+      160916.34,
+      173.28
      ],
      "turn": 339.5,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the mat weavers"
     },
@@ -4593,14 +4833,14 @@
      "id": "RushWalk.matwork2",
      "set": "matwork",
      "at": [
-      206349.64,
-      162034.47,
+      206350.41,
+      162034.91,
       168.55
      ],
      "turn": 239.7,
      "size": [
-      2.89,
-      1.0
+      3.08,
+      1.03
      ],
      "holder": "the mat weavers"
     },
@@ -4608,14 +4848,14 @@
      "id": "RushWalk.matwork3",
      "set": "matwork",
      "at": [
-      207865.24,
-      160706.01,
-      175.01
+      208250.9,
+      160748.63,
+      175.24
      ],
-     "turn": 191.3,
+     "turn": 159.9,
      "size": [
-      2.89,
-      1.04
+      1.77,
+      1.07
      ],
      "holder": "the mat weavers"
     },
@@ -4623,14 +4863,14 @@
      "id": "RushWalk.matwork4",
      "set": "matwork",
      "at": [
-      208251.45,
-      160747.12,
-      175.25
+      207884.57,
+      160702.62,
+      175.14
      ],
-     "turn": 159.9,
+     "turn": 191.3,
      "size": [
-      1.57,
-      1.02
+      1.76,
+      1.05
      ],
      "holder": "the mat weavers"
     },
@@ -4638,29 +4878,14 @@
      "id": "RushWalk.rugs5",
      "set": "rugs",
      "at": [
-      208364.67,
-      160955.9,
-      172.92
+      208367.78,
+      160955.6,
+      172.94
      ],
      "turn": 339.5,
      "size": [
-      1.98,
-      1.17
-     ],
-     "holder": "the mat weavers"
-    },
-    {
-     "id": "RushWalk.rugs6",
-     "set": "rugs",
-     "at": [
-      208088.02,
-      160735.92,
-      175.33
-     ],
-     "turn": 126.6,
-     "size": [
-      1.96,
-      1.12
+      2.17,
+      1.2
      ],
      "holder": "the mat weavers"
     },
@@ -4668,13 +4893,13 @@
      "id": "RushWalk.jars7",
      "set": "jars",
      "at": [
-      206837.77,
-      161339.53,
+      206837.83,
+      161339.58,
       169.18
      ],
      "turn": 227.7,
      "size": [
-      2.46,
+      2.56,
       0.67
      ],
      "holder": "the mat weavers"
@@ -4683,14 +4908,29 @@
      "id": "RushWalk.jars8",
      "set": "jars",
      "at": [
-      208633.64,
-      160915.82,
-      173.0
+      208632.22,
+      160917.23,
+      172.99
      ],
      "turn": 134.7,
      "size": [
-      2.68,
-      0.76
+      2.79,
+      0.77
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.jars9",
+     "set": "jars",
+     "at": [
+      208088.25,
+      160727.12,
+      175.46
+     ],
+     "turn": 126.6,
+     "size": [
+      1.57,
+      0.86
      ],
      "holder": "the mat weavers"
     },
@@ -4713,14 +4953,14 @@
      "id": "RushWalk.deep basket11",
      "set": "deep basket",
      "at": [
-      207000.43,
-      161150.69,
+      207004.4,
+      161154.64,
       169.62
      ],
      "turn": 225.2,
      "size": [
       0.51,
-      0.51
+      0.67
      ],
      "holder": "the mat weavers"
     }
@@ -4781,14 +5021,14 @@
      "id": "MillAlley.store barrel1",
      "set": "store barrel",
      "at": [
-      207706.9,
-      161477.47,
-      169.68
+      207712.35,
+      161476.19,
+      169.69
      ],
      "turn": 283.2,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the millers"
     },
@@ -4796,14 +5036,14 @@
      "id": "MillAlley.mill2",
      "set": "mill",
      "at": [
-      207676.42,
-      161252.17,
+      207678.26,
+      161251.74,
       170.43
      ],
      "turn": 283.2,
      "size": [
-      1.52,
-      0.91
+      1.55,
+      0.97
      ],
      "holder": "the millers"
     },
@@ -4972,13 +5212,13 @@
      "id": "DockLane.jars10",
      "set": "jars",
      "at": [
-      210124.76,
-      161988.02,
-      168.14
+      211405.12,
+      162901.67,
+      168.01
      ],
-     "turn": 151.9,
+     "turn": 135.0,
      "size": [
-      1.35,
+      1.41,
       0.67
      ],
      "holder": "the fishers"
@@ -5003,14 +5243,14 @@
      "id": "DryingLane.deep basket1",
      "set": "deep basket",
      "at": [
-      210690.18,
-      162918.89,
+      210685.05,
+      162916.62,
       168.01
      ],
      "turn": 66.2,
      "size": [
       0.51,
-      0.51
+      0.67
      ],
      "holder": "the resin people"
     },
@@ -5018,14 +5258,14 @@
      "id": "DryingLane.deep basket2",
      "set": "deep basket",
      "at": [
-      210566.09,
-      162567.84,
+      210571.21,
+      162570.1,
       168.02
      ],
      "turn": 246.1,
      "size": [
       0.51,
-      0.51
+      0.67
      ],
      "holder": "the resin people"
     },
@@ -5033,14 +5273,14 @@
      "id": "DryingLane.deep basket3",
      "set": "deep basket",
      "at": [
-      210373.22,
-      163003.93,
+      210378.34,
+      163006.19,
       168.0
      ],
      "turn": 246.1,
      "size": [
       0.51,
-      0.51
+      0.67
      ],
      "holder": "the resin people"
     }
@@ -5127,14 +5367,14 @@
      "id": "Arrival.back bench2",
      "set": "back bench",
      "at": [
-      216449.1,
-      163973.26,
+      216448.97,
+      163978.86,
       168.0
      ],
      "turn": 178.7,
      "size": [
       1.55,
-      0.62
+      0.78
      ],
      "holder": "the boatman"
     },
@@ -5143,13 +5383,13 @@
      "set": "store barrel",
      "at": [
       216234.23,
-      163939.37,
+      163944.97,
       168.0
      ],
      "turn": 180.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the boatman"
     },
@@ -5163,7 +5403,7 @@
      ],
      "turn": 180.0,
      "size": [
-      2.31,
+      2.35,
       1.18
      ],
      "holder": "the boatman"
@@ -5178,7 +5418,7 @@
      ],
      "turn": 180.0,
      "size": [
-      2.32,
+      2.36,
       1.16
      ],
      "holder": "the boatman"
@@ -5188,12 +5428,12 @@
      "set": "cargo",
      "at": [
       215906.3,
-      164380.32,
+      164380.3,
       168.0
      ],
      "turn": 0.0,
      "size": [
-      2.3,
+      2.34,
       1.14
      ],
      "holder": "the boatman"
@@ -5248,13 +5488,13 @@
      "set": "jars",
      "at": [
       216502.12,
-      164428.81,
+      164428.75,
       168.0
      ],
      "turn": 0.0,
      "size": [
-      1.29,
-      0.61
+      1.35,
+      0.62
      ],
      "holder": "the boatman"
     }
@@ -5504,14 +5744,14 @@
      "id": "ShipQuay.store barrel6",
      "set": "store barrel",
      "at": [
-      216473.68,
-      168396.19,
+      216473.56,
+      168390.59,
       168.0
      ],
      "turn": 1.3,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the ship masters"
     },
@@ -5519,13 +5759,13 @@
      "id": "ShipQuay.cargo7",
      "set": "cargo",
      "at": [
-      216952.67,
+      216952.73,
       164887.2,
       168.0
      ],
      "turn": 270.0,
      "size": [
-      2.3,
+      2.34,
       1.16
      ],
      "holder": "the ship masters"
@@ -5540,7 +5780,7 @@
      ],
      "turn": 270.0,
      "size": [
-      2.32,
+      2.35,
       1.17
      ],
      "holder": "the ship masters"
@@ -5549,13 +5789,13 @@
      "id": "ShipQuay.cargo9",
      "set": "cargo",
      "at": [
-      217294.66,
+      217294.6,
       164945.23,
       168.0
      ],
      "turn": 90.0,
      "size": [
-      2.3,
+      2.34,
       1.13
      ],
      "holder": "the ship masters"
@@ -5570,7 +5810,7 @@
      ],
      "turn": 90.0,
      "size": [
-      2.29,
+      2.32,
       1.14
      ],
      "holder": "the ship masters"
@@ -5579,13 +5819,13 @@
      "id": "ShipQuay.cargo11",
      "set": "cargo",
      "at": [
-      217163.47,
-      167695.5,
+      216497.64,
+      168129.19,
       168.0
      ],
-     "turn": 270.0,
+     "turn": 180.0,
      "size": [
-      2.27,
+      2.31,
       1.17
      ],
      "holder": "the ship masters"
@@ -5594,13 +5834,13 @@
      "id": "ShipQuay.cargo12",
      "set": "cargo",
      "at": [
-      216497.64,
-      168128.8,
+      217293.64,
+      165925.23,
       168.0
      ],
-     "turn": 180.0,
+     "turn": 90.0,
      "size": [
-      2.29,
+      2.32,
       1.16
      ],
      "holder": "the ship masters"
@@ -5609,13 +5849,13 @@
      "id": "ShipQuay.cargo13",
      "set": "cargo",
      "at": [
-      217293.63,
-      165925.23,
-      168.0
+      216982.97,
+      167283.17,
+      176.4
      ],
-     "turn": 90.0,
+     "turn": 270.0,
      "size": [
-      2.31,
+      2.34,
       1.16
      ],
      "holder": "the ship masters"
@@ -5624,13 +5864,13 @@
      "id": "ShipQuay.cargo14",
      "set": "cargo",
      "at": [
-      216982.48,
-      167283.17,
-      176.4
+      217313.88,
+      164733.76,
+      168.0
      ],
-     "turn": 270.0,
+     "turn": 252.8,
      "size": [
-      2.28,
+      2.32,
       1.15
      ],
      "holder": "the ship masters"
@@ -5669,11 +5909,11 @@
      "id": "ShipQuay.casks17",
      "set": "casks",
      "at": [
-      217287.89,
-      164754.12,
+      217143.43,
+      167688.31,
       168.0
      ],
-     "turn": 252.8,
+     "turn": 270.0,
      "size": [
       1.77,
       0.6
@@ -5834,13 +6074,13 @@
      "id": "ShipQuay.bales28",
      "set": "bales",
      "at": [
-      217330.14,
-      166733.25,
+      217330.26,
+      166733.32,
       168.0
      ],
      "turn": 57.9,
      "size": [
-      1.62,
+      1.69,
       0.67
      ],
      "holder": "the ship masters"
@@ -5849,14 +6089,14 @@
      "id": "ShipQuay.bales29",
      "set": "bales",
      "at": [
-      217296.67,
-      167699.8,
+      217264.98,
+      167807.0,
       168.0
      ],
-     "turn": 11.8,
+     "turn": 9.4,
      "size": [
-      1.61,
-      0.61
+      1.68,
+      0.6
      ],
      "holder": "the ship masters"
     },
@@ -5864,13 +6104,13 @@
      "id": "ShipQuay.bales30",
      "set": "bales",
      "at": [
-      216950.94,
-      165616.62,
+      216950.92,
+      165616.48,
       168.0
      ],
      "turn": 186.5,
      "size": [
-      1.61,
+      1.68,
       0.65
      ],
      "holder": "the ship masters"
@@ -5879,13 +6119,13 @@
      "id": "ShipQuay.bales31",
      "set": "bales",
      "at": [
-      216783.94,
-      168229.0,
+      216783.91,
+      168229.15,
       168.0
      ],
      "turn": 350.6,
      "size": [
-      1.62,
+      1.69,
       0.66
      ],
      "holder": "the ship masters"
@@ -5924,11 +6164,11 @@
      "id": "ShipQuay.crates34",
      "set": "crates",
      "at": [
-      216994.35,
-      167074.5,
+      217261.21,
+      167673.74,
       168.0
      ],
-     "turn": 352.7,
+     "turn": 10.3,
      "size": [
       1.62,
       0.65
@@ -5962,13 +6202,13 @@
      "set": "hide frame",
      "at": [
       216470.08,
-      165634.04,
+      165639.64,
       168.0
      ],
      "turn": 180.0,
      "size": [
       1.52,
-      1.54
+      1.7
      ],
      "holder": "the tanners"
     },
@@ -5976,14 +6216,14 @@
      "id": "HideYard.hide frame2",
      "set": "hide frame",
      "at": [
-      216152.55,
-      165645.43,
+      216157.69,
+      165643.21,
       168.0
      ],
      "turn": 293.4,
      "size": [
       1.52,
-      1.54
+      1.7
      ],
      "holder": "the tanners"
     },
@@ -6033,26 +6273,11 @@
      "holder": "the tanners"
     },
     {
-     "id": "HideYard.store barrel6",
-     "set": "store barrel",
-     "at": [
-      216069.47,
-      164475.49,
-      168.0
-     ],
-     "turn": 270.0,
-     "size": [
-      0.73,
-      0.72
-     ],
-     "holder": "the tanners"
-    },
-    {
-     "id": "HideYard.casks7",
+     "id": "HideYard.casks6",
      "set": "casks",
      "at": [
       216080.43,
-      165267.22,
+      164515.27,
       168.0
      ],
      "turn": 270.0,
@@ -6063,14 +6288,14 @@
      "holder": "the tanners"
     },
     {
-     "id": "HideYard.casks8",
+     "id": "HideYard.casks7",
      "set": "casks",
      "at": [
-      216293.12,
-      164860.22,
+      216079.48,
+      165267.22,
       168.0
      ],
-     "turn": 90.0,
+     "turn": 270.0,
      "size": [
       1.78,
       1.01
@@ -6078,14 +6303,14 @@
      "holder": "the tanners"
     },
     {
-     "id": "HideYard.casks9",
+     "id": "HideYard.casks8",
      "set": "casks",
      "at": [
-      216101.67,
-      164661.94,
+      216307.07,
+      164882.41,
       168.0
      ],
-     "turn": 263.5,
+     "turn": 90.0,
      "size": [
       1.19,
       0.61
@@ -6093,17 +6318,32 @@
      "holder": "the tanners"
     },
     {
-     "id": "HideYard.salt10",
+     "id": "HideYard.salt9",
      "set": "salt",
      "at": [
-      216122.25,
-      165511.08,
+      216099.92,
+      164652.72,
       168.0
      ],
-     "turn": 319.0,
+     "turn": 263.5,
      "size": [
-      1.36,
+      1.97,
       0.61
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.tall jar11",
+     "set": "tall jar",
+     "at": [
+      216732.55,
+      165655.06,
+      168.0
+     ],
+     "turn": 226.0,
+     "size": [
+      0.56,
+      0.71
      ],
      "holder": "the tanners"
     }
@@ -6127,11 +6367,11 @@
      "id": "WestPost.casks2",
      "set": "casks",
      "at": [
-      203973.96,
-      167311.74,
-      378.8
+      203928.9,
+      166711.26,
+      344.59
      ],
-     "turn": 347.0,
+     "turn": 270.0,
      "size": [
       1.23,
       1.05
@@ -6142,11 +6382,11 @@
      "id": "WestPost.coil3",
      "set": "coil",
      "at": [
-      203916.3,
-      166711.26,
-      342.99
+      203971.12,
+      167324.01,
+      378.94
      ],
-     "turn": 270.0,
+     "turn": 347.0,
      "size": [
       1.21,
       0.69
@@ -6178,14 +6418,14 @@
      "id": "PalaceReturn.jars1",
      "set": "jars",
      "at": [
-      207744.52,
-      167899.9,
+      207744.57,
+      167899.76,
       1343.99
      ],
      "turn": 339.7,
      "size": [
-      2.04,
-      0.78
+      2.12,
+      0.79
      ],
      "holder": "the palace steward"
     },
@@ -6195,11 +6435,11 @@
      "at": [
       207822.19,
       167549.62,
-      1344.0
+      1343.99
      ],
      "turn": 90.0,
      "size": [
-      1.32,
+      1.37,
       0.66
      ],
      "holder": "the palace steward"
@@ -6254,14 +6494,14 @@
      "id": "LowerRim.store barrel1",
      "set": "store barrel",
      "at": [
-      212056.32,
-      164748.01,
+      212056.25,
+      164753.61,
       168.0
      ],
      "turn": 179.3,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the dock hands"
     },
@@ -6317,13 +6557,13 @@
      "set": "store barrel",
      "at": [
       216038.6,
-      166879.37,
+      166884.97,
       168.0
      ],
      "turn": 180.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the boatmen"
     },
@@ -6337,7 +6577,7 @@
      ],
      "turn": 0.0,
      "size": [
-      2.28,
+      2.32,
       1.15
      ],
      "holder": "the boatmen"
@@ -6458,13 +6698,13 @@
      "set": "store barrel",
      "at": [
       216182.71,
-      165951.03,
+      165945.43,
       168.0
      ],
      "turn": 0.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the washers"
     },
@@ -6473,12 +6713,12 @@
      "set": "jars",
      "at": [
       215926.2,
-      165951.06,
+      165950.98,
       168.0
      ],
      "turn": 0.0,
      "size": [
-      1.45,
+      1.52,
       0.72
      ],
      "holder": "the washers"
@@ -6487,13 +6727,13 @@
      "id": "YardCut.jars5",
      "set": "jars",
      "at": [
-      215852.22,
-      165769.09,
+      215814.81,
+      165771.14,
       168.0
      ],
      "turn": 183.0,
      "size": [
-      2.67,
+      1.53,
       0.73
      ],
      "holder": "the washers"
@@ -6525,17 +6765,107 @@
      "holder": "the salt traders"
     },
     {
-     "id": "SaltSteps.jars2",
+     "id": "SaltSteps.salt2",
+     "set": "salt",
+     "at": [
+      202332.8,
+      165088.94,
+      238.69
+     ],
+     "turn": 169.7,
+     "size": [
+      1.99,
+      0.63
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.jars3",
      "set": "jars",
      "at": [
-      201869.91,
-      165184.35,
-      248.91
+      201869.4,
+      165187.15,
+      248.96
      ],
      "turn": 349.7,
      "size": [
-      1.47,
+      2.77,
       0.76
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.casks4",
+     "set": "casks",
+     "at": [
+      201716.94,
+      165052.86,
+      243.43
+     ],
+     "turn": 254.5,
+     "size": [
+      1.74,
+      1.04
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.casks5",
+     "set": "casks",
+     "at": [
+      202307.17,
+      165258.8,
+      248.5
+     ],
+     "turn": 349.7,
+     "size": [
+      1.19,
+      0.65
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar6",
+     "set": "onejar",
+     "at": [
+      202135.64,
+      165063.69,
+      239.21
+     ],
+     "turn": 169.7,
+     "size": [
+      0.64,
+      0.57
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar7",
+     "set": "onejar",
+     "at": [
+      202161.81,
+      165223.81,
+      248.11
+     ],
+     "turn": 349.7,
+     "size": [
+      0.76,
+      0.69
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar8",
+     "set": "onejar",
+     "at": [
+      202387.25,
+      165276.79,
+      248.34
+     ],
+     "turn": 349.7,
+     "size": [
+      0.6,
+      0.54
      ],
      "holder": "the salt traders"
     }
@@ -6576,17 +6906,17 @@
      "holder": "the carters"
     },
     {
-     "id": "WagonRest.store barrel2",
-     "set": "store barrel",
+     "id": "WagonRest.sacks3",
+     "set": "sacks",
      "at": [
-      203298.84,
-      163240.53,
-      198.24
+      203307.71,
+      163292.36,
+      197.47
      ],
      "turn": 111.8,
      "size": [
-      0.73,
-      0.72
+      1.27,
+      0.54
      ],
      "holder": "the carters"
     }
@@ -6630,14 +6960,14 @@
      "id": "OldMill.mill3",
      "set": "mill",
      "at": [
-      204696.44,
+      204698.3,
       162412.54,
-      188.87
+      188.8
      ],
      "turn": 270.0,
      "size": [
-      1.5,
-      0.88
+      1.53,
+      0.93
      ],
      "holder": "the millers"
     },
@@ -6698,17 +7028,122 @@
      "holder": "the gate watch"
     },
     {
-     "id": "LowerPass.jars2",
-     "set": "jars",
+     "id": "LowerPass.casks2",
+     "set": "casks",
      "at": [
-      206433.18,
-      161253.4,
-      168.96
+      206456.42,
+      161288.73,
+      168.95
      ],
      "turn": 292.9,
      "size": [
-      3.1,
-      0.81
+      1.87,
+      1.03
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.jars3",
+     "set": "jars",
+     "at": [
+      206612.34,
+      161238.13,
+      169.07
+     ],
+     "turn": 112.9,
+     "size": [
+      2.73,
+      0.77
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.jars4",
+     "set": "jars",
+     "at": [
+      206549.62,
+      161551.68,
+      168.85
+     ],
+     "turn": 292.9,
+     "size": [
+      1.2,
+      0.56
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.crates5",
+     "set": "crates",
+     "at": [
+      206376.27,
+      161135.18,
+      169.02
+     ],
+     "turn": 292.9,
+     "size": [
+      1.6,
+      0.63
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.crates6",
+     "set": "crates",
+     "at": [
+      206374.93,
+      160816.07,
+      169.36
+     ],
+     "turn": 41.7,
+     "size": [
+      1.61,
+      0.65
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.sacks7",
+     "set": "sacks",
+     "at": [
+      206514.98,
+      160988.21,
+      169.22
+     ],
+     "turn": 112.9,
+     "size": [
+      1.2,
+      0.55
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.onejar9",
+     "set": "onejar",
+     "at": [
+      206350.7,
+      160666.62,
+      169.56
+     ],
+     "turn": 227.4,
+     "size": [
+      0.52,
+      0.46
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.onejar10",
+     "set": "onejar",
+     "at": [
+      206693.74,
+      161402.24,
+      169.02
+     ],
+     "turn": 112.9,
+     "size": [
+      0.75,
+      0.69
      ],
      "holder": "the gate watch"
     }
@@ -6729,62 +7164,62 @@
    "counters": [],
    "built": [
     {
-     "id": "ReedEnd.store barrel1",
-     "set": "store barrel",
-     "at": [
-      207282.3,
-      160138.43,
-      176.25
-     ],
-     "turn": 280.3,
-     "size": [
-      0.73,
-      0.72
-     ],
-     "holder": "the field people"
-    },
-    {
-     "id": "ReedEnd.matwork2",
+     "id": "ReedEnd.matwork1",
      "set": "matwork",
      "at": [
-      207477.17,
-      160230.44,
+      207476.94,
+      160230.48,
       178.4
      ],
      "turn": 100.3,
      "size": [
-      2.88,
-      0.94
+      3.07,
+      0.95
      ],
      "holder": "the field people"
     },
     {
-     "id": "ReedEnd.produce3",
+     "id": "ReedEnd.produce2",
      "set": "produce",
      "at": [
-      207373.57,
-      160711.39,
-      172.53
+      207292.47,
+      160207.22,
+      175.84
      ],
      "turn": 280.3,
      "size": [
-      1.47,
+      2.08,
       0.65
      ],
      "holder": "the field people"
     },
     {
-     "id": "ReedEnd.sacks4",
+     "id": "ReedEnd.sacks3",
      "set": "sacks",
      "at": [
-      207548.61,
-      160579.37,
-      174.78
+      207370.4,
+      160711.97,
+      172.51
      ],
-     "turn": 100.3,
+     "turn": 280.3,
      "size": [
       1.21,
       0.56
+     ],
+     "holder": "the field people"
+    },
+    {
+     "id": "ReedEnd.tall jar4",
+     "set": "tall jar",
+     "at": [
+      207348.92,
+      160498.37,
+      173.91
+     ],
+     "turn": 266.8,
+     "size": [
+      0.56,
+      0.71
      ],
      "holder": "the field people"
     }
@@ -6835,17 +7270,77 @@
      "holder": "the net menders"
     },
     {
-     "id": "DockSteps.coil3",
+     "id": "DockSteps.nets3",
+     "set": "nets",
+     "at": [
+      210914.64,
+      162337.71,
+      168.03
+     ],
+     "turn": 63.7,
+     "size": [
+      1.12,
+      0.63
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil4",
      "set": "coil",
      "at": [
-      211128.27,
-      161906.25,
+      211130.57,
+      161907.39,
       168.06
      ],
      "turn": 63.7,
      "size": [
-      0.64,
-      0.62
+      0.56,
+      0.55
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil5",
+     "set": "coil",
+     "at": [
+      211117.75,
+      161739.18,
+      168.07
+     ],
+     "turn": 140.9,
+     "size": [
+      1.13,
+      0.61
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil6",
+     "set": "coil",
+     "at": [
+      210985.35,
+      161875.49,
+      168.06
+     ],
+     "turn": 244.9,
+     "size": [
+      1.19,
+      0.66
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.casks7",
+     "set": "casks",
+     "at": [
+      210964.61,
+      162238.21,
+      168.04
+     ],
+     "turn": 63.7,
+     "size": [
+      1.17,
+      0.61
      ],
      "holder": "the net menders"
     }
@@ -6865,7 +7360,203 @@
     }
    ],
    "counters": [],
-   "built": []
+   "built": [
+    {
+     "id": "Bridge.nets1",
+     "set": "nets",
+     "at": [
+      215545.44,
+      164357.56,
+      186.88
+     ],
+     "turn": 0.0,
+     "size": [
+      1.15,
+      0.69
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets2",
+     "set": "nets",
+     "at": [
+      212454.45,
+      164003.84,
+      184.32
+     ],
+     "turn": 180.0,
+     "size": [
+      1.75,
+      0.6
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets3",
+     "set": "nets",
+     "at": [
+      215659.44,
+      164004.9,
+      177.34
+     ],
+     "turn": 180.0,
+     "size": [
+      1.76,
+      0.63
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets4",
+     "set": "nets",
+     "at": [
+      212474.85,
+      164357.15,
+      185.92
+     ],
+     "turn": 0.0,
+     "size": [
+      1.77,
+      0.7
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil5",
+     "set": "coil",
+     "at": [
+      212748.38,
+      164004.12,
+      206.09
+     ],
+     "turn": 180.0,
+     "size": [
+      0.63,
+      0.61
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil6",
+     "set": "coil",
+     "at": [
+      215280.61,
+      164355.77,
+      206.34
+     ],
+     "turn": 0.0,
+     "size": [
+      0.76,
+      0.74
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil7",
+     "set": "coil",
+     "at": [
+      212763.86,
+      164358.49,
+      207.16
+     ],
+     "turn": 0.0,
+     "size": [
+      1.19,
+      0.66
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil8",
+     "set": "coil",
+     "at": [
+      212265.48,
+      164314.76,
+      171.5
+     ],
+     "turn": 0.0,
+     "size": [
+      0.55,
+      0.54
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks9",
+     "set": "casks",
+     "at": [
+      215138.35,
+      164018.26,
+      215.21
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      1.02
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks10",
+     "set": "casks",
+     "at": [
+      215723.41,
+      164360.16,
+      171.83
+     ],
+     "turn": 0.0,
+     "size": [
+      1.81,
+      0.62
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks11",
+     "set": "casks",
+     "at": [
+      212284.55,
+      164051.28,
+      171.12
+     ],
+     "turn": 180.0,
+     "size": [
+      1.12,
+      0.59
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.sacks14",
+     "set": "sacks",
+     "at": [
+      215258.63,
+      164002.13,
+      207.86
+     ],
+     "turn": 180.0,
+     "size": [
+      1.24,
+      0.55
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.sacks15",
+     "set": "sacks",
+     "at": [
+      212846.91,
+      164002.73,
+      212.38
+     ],
+     "turn": 180.0,
+     "size": [
+      1.24,
+      0.57
+     ],
+     "holder": "the ward"
+    }
+   ]
   },
   {
    "space": "GrainYard",
@@ -6968,14 +7659,14 @@
      "id": "GrainYard.handcart1",
      "set": "handcart",
      "at": [
-      211867.01,
-      165617.96,
+      211859.72,
+      165610.23,
       168.0
      ],
      "turn": 312.5,
      "size": [
-      2.25,
-      1.37
+      2.24,
+      1.36
      ],
      "holder": "the grain porters"
     },
@@ -6983,14 +7674,14 @@
      "id": "GrainYard.handcart2",
      "set": "handcart",
      "at": [
-      212071.66,
-      165411.39,
+      212072.11,
+      166136.23,
       168.0
      ],
      "turn": 90.0,
      "size": [
-      2.23,
-      1.33
+      2.21,
+      1.3
      ],
      "holder": "the grain porters"
     },
@@ -6998,8 +7689,8 @@
      "id": "GrainYard.handcart3",
      "set": "handcart",
      "at": [
-      212069.42,
-      166172.37,
+      212070.07,
+      165381.67,
       168.0
      ],
      "turn": 90.0,
@@ -7013,14 +7704,14 @@
      "id": "GrainYard.small table4",
      "set": "small table",
      "at": [
-      212047.05,
-      166360.0,
-      168.18
+      212041.94,
+      166356.95,
+      168.08
      ],
      "turn": 90.0,
      "size": [
       0.97,
-      1.46
+      1.62
      ],
      "holder": "the grain porters"
     },
@@ -7028,14 +7719,14 @@
      "id": "GrainYard.store barrel5",
      "set": "store barrel",
      "at": [
-      212092.69,
-      165687.41,
+      212067.74,
+      165623.71,
       168.0
      ],
      "turn": 90.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the grain porters"
     },
@@ -7043,14 +7734,14 @@
      "id": "GrainYard.sackpile6",
      "set": "sackpile",
      "at": [
-      211635.62,
-      164768.25,
-      168.0
+      211268.17,
+      165037.58,
+      169.7
      ],
-     "turn": 143.1,
+     "turn": 263.3,
      "size": [
-      1.85,
-      0.81
+      1.86,
+      0.85
      ],
      "holder": "the grain porters"
     },
@@ -7058,14 +7749,14 @@
      "id": "GrainYard.sackpile7",
      "set": "sackpile",
      "at": [
-      211266.45,
-      165037.37,
-      170.41
+      211197.14,
+      165662.41,
+      170.21
      ],
-     "turn": 263.3,
+     "turn": 264.3,
      "size": [
-      1.87,
-      0.8
+      1.89,
+      0.85
      ],
      "holder": "the grain porters"
     },
@@ -7073,23 +7764,8 @@
      "id": "GrainYard.sackpile8",
      "set": "sackpile",
      "at": [
-      211195.54,
-      165662.25,
-      170.2
-     ],
-     "turn": 264.3,
-     "size": [
-      1.85,
-      0.81
-     ],
-     "holder": "the grain porters"
-    },
-    {
-     "id": "GrainYard.sackpile9",
-     "set": "sackpile",
-     "at": [
-      211257.97,
-      165386.28,
+      211257.9,
+      165387.51,
       170.56
      ],
      "turn": 264.1,
@@ -7100,17 +7776,32 @@
      "holder": "the grain porters"
     },
     {
-     "id": "GrainYard.sackpile10",
+     "id": "GrainYard.sackpile9",
      "set": "sackpile",
      "at": [
-      211816.23,
-      166292.36,
-      168.65
+      211815.53,
+      166292.56,
+      168.52
      ],
      "turn": 286.2,
      "size": [
-      1.87,
-      0.82
+      1.84,
+      0.8
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile10",
+     "set": "sackpile",
+     "at": [
+      211551.75,
+      164705.07,
+      168.0
+     ],
+     "turn": 143.1,
+     "size": [
+      1.84,
+      0.8
      ],
      "holder": "the grain porters"
     },
@@ -7118,14 +7809,14 @@
      "id": "GrainYard.sacks11",
      "set": "sacks",
      "at": [
-      211276.12,
-      164642.13,
-      169.26
+      211323.2,
+      165853.54,
+      171.5
      ],
-     "turn": 263.3,
+     "turn": 319.4,
      "size": [
-      1.77,
-      0.53
+      1.84,
+      0.96
      ],
      "holder": "the grain porters"
     },
@@ -7133,14 +7824,14 @@
      "id": "GrainYard.sacks12",
      "set": "sacks",
      "at": [
-      211350.42,
-      165880.81,
-      171.5
+      211276.24,
+      164641.17,
+      169.25
      ],
-     "turn": 319.4,
+     "turn": 263.3,
      "size": [
-      1.82,
-      0.94
+      1.76,
+      0.57
      ],
      "holder": "the grain porters"
     },
@@ -7148,14 +7839,14 @@
      "id": "GrainYard.sacks13",
      "set": "sacks",
      "at": [
-      211269.9,
-      164847.88,
+      211257.38,
+      164846.41,
       183.75
      ],
      "turn": 263.3,
      "size": [
-      1.8,
-      0.93
+      1.88,
+      0.57
      ],
      "holder": "the grain porters"
     },
@@ -7163,14 +7854,14 @@
      "id": "GrainYard.bales14",
      "set": "bales",
      "at": [
-      211500.1,
-      165503.92,
-      168.0
+      211651.96,
+      165962.64,
+      168.2
      ],
-     "turn": 276.6,
+     "turn": 359.0,
      "size": [
-      1.64,
-      0.63
+      1.72,
+      0.62
      ],
      "holder": "the grain porters"
     },
@@ -7178,14 +7869,14 @@
      "id": "GrainYard.bales15",
      "set": "bales",
      "at": [
-      211764.68,
-      165285.12,
+      211778.12,
+      165345.18,
       168.0
      ],
-     "turn": 152.6,
+     "turn": 140.1,
      "size": [
-      1.62,
-      0.63
+      1.71,
+      0.66
      ],
      "holder": "the grain porters"
     }
@@ -7516,17 +8207,17 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.store barrel11",
-     "set": "store barrel",
+     "id": "StoneQuay.cargo11",
+     "set": "cargo",
      "at": [
-      213170.25,
-      163074.59,
-      87.5
+      213316.88,
+      163089.84,
+      112.0
      ],
-     "turn": 90.0,
+     "turn": 270.0,
      "size": [
-      0.73,
-      0.72
+      2.33,
+      1.17
      ],
      "holder": "the stone market"
     },
@@ -7535,33 +8226,18 @@
      "set": "cargo",
      "at": [
       213152.01,
-      163721.34,
+      163720.48,
       112.0
      ],
      "turn": 180.0,
      "size": [
-      2.29,
-      1.17
-     ],
-     "holder": "the stone market"
-    },
-    {
-     "id": "StoneQuay.cargo13",
-     "set": "cargo",
-     "at": [
-      212225.45,
-      162673.64,
-      112.0
-     ],
-     "turn": 180.0,
-     "size": [
-      2.27,
+      2.31,
       1.14
      ],
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.cargo14",
+     "id": "StoneQuay.cargo13",
      "set": "cargo",
      "at": [
       213597.79,
@@ -7570,31 +8246,31 @@
      ],
      "turn": 49.9,
      "size": [
-      2.31,
+      2.34,
       1.16
      ],
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.cargo15",
+     "id": "StoneQuay.cargo14",
      "set": "cargo",
      "at": [
-      212432.31,
-      163412.69,
+      212225.45,
+      162674.63,
       112.0
      ],
-     "turn": 290.9,
+     "turn": 180.0,
      "size": [
-      2.29,
+      2.33,
       1.17
      ],
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.casks16",
+     "id": "StoneQuay.casks15",
      "set": "casks",
      "at": [
-      213037.38,
+      213073.91,
       163185.21,
       87.5
      ],
@@ -7606,14 +8282,14 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.casks17",
+     "id": "StoneQuay.casks16",
      "set": "casks",
      "at": [
-      213201.08,
-      162491.7,
+      212427.99,
+      163414.34,
       112.0
      ],
-     "turn": 323.3,
+     "turn": 290.9,
      "size": [
       1.84,
       1.04
@@ -7621,7 +8297,7 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.casks18",
+     "id": "StoneQuay.casks17",
      "set": "casks",
      "at": [
       212035.32,
@@ -7636,7 +8312,7 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.coil19",
+     "id": "StoneQuay.coil18",
      "set": "coil",
      "at": [
       211964.72,
@@ -7651,7 +8327,7 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.coil20",
+     "id": "StoneQuay.coil19",
      "set": "coil",
      "at": [
       213781.93,
@@ -7666,7 +8342,7 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.coil21",
+     "id": "StoneQuay.coil20",
      "set": "coil",
      "at": [
       212808.28,
@@ -7681,14 +8357,14 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.sackpile22",
+     "id": "StoneQuay.sackpile21",
      "set": "sackpile",
      "at": [
-      212552.47,
-      163302.19,
+      213196.14,
+      162498.34,
       112.0
      ],
-     "turn": 180.0,
+     "turn": 323.3,
      "size": [
       1.88,
       0.8
@@ -7696,14 +8372,14 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.sackpile23",
+     "id": "StoneQuay.sackpile22",
      "set": "sackpile",
      "at": [
-      213304.06,
-      163089.84,
+      212576.98,
+      163302.28,
       112.0
      ],
-     "turn": 270.0,
+     "turn": 180.0,
      "size": [
       1.89,
       0.81
@@ -7711,32 +8387,47 @@
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.pots24",
+     "id": "StoneQuay.pots23",
      "set": "pots",
      "at": [
       212782.46,
-      163310.14,
+      163310.16,
       112.0
      ],
      "turn": 180.0,
      "size": [
-      1.93,
+      2.01,
       1.03
      ],
      "holder": "the stone market"
     },
     {
-     "id": "StoneQuay.pots25",
+     "id": "StoneQuay.pots24",
      "set": "pots",
      "at": [
       213089.65,
-      163893.44,
+      163893.41,
       112.0
      ],
      "turn": 0.0,
      "size": [
-      1.93,
+      2.01,
       1.05
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.tall jar25",
+     "set": "tall jar",
+     "at": [
+      213227.16,
+      163483.39,
+      112.0
+     ],
+     "turn": 239.3,
+     "size": [
+      0.56,
+      0.71
      ],
      "holder": "the stone market"
     },
@@ -7744,14 +8435,14 @@
      "id": "StoneQuay.firewood26",
      "set": "firewood",
      "at": [
-      212396.89,
-      162314.93,
+      212401.65,
+      162317.87,
       112.0
      ],
      "turn": 238.3,
      "size": [
       1.04,
-      0.48
+      0.64
      ],
      "holder": "the stone market"
     }
@@ -7792,13 +8483,13 @@
      "set": "bales",
      "at": [
       218160.3,
-      167640.3,
+      167640.54,
       168.0
      ],
      "turn": 0.0,
      "size": [
-      1.61,
-      0.6
+      1.68,
+      0.59
      ],
      "holder": "the ship"
     }
@@ -7823,14 +8514,14 @@
      "id": "SaltriceQueenDeck.store barrel1",
      "set": "store barrel",
      "at": [
-      217914.67,
+      217920.27,
       167209.78,
       175.0
      ],
      "turn": 270.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the Saltrice Queen"
     },
@@ -7899,13 +8590,13 @@
      "set": "bales",
      "at": [
       218130.18,
-      166937.91,
+      166937.8,
       175.0
      ],
      "turn": 181.6,
      "size": [
-      1.62,
-      0.66
+      1.69,
+      0.65
      ],
      "holder": "the Saltrice Queen"
     }
@@ -7929,14 +8620,14 @@
      "id": "PublicBerth.store barrel1",
      "set": "store barrel",
      "at": [
-      217666.98,
-      164289.4,
+      217665.25,
+      164284.08,
       168.0
      ],
      "turn": 18.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the boatman"
     },
@@ -8038,17 +8729,17 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.store barrel3",
-     "set": "store barrel",
+     "id": "FortYard.crates3",
+     "set": "crates",
      "at": [
       196478.01,
-      169558.83,
+      169562.33,
       721.7
      ],
      "turn": 0.0,
      "size": [
-      0.73,
-      0.72
+      1.59,
+      0.62
      ],
      "holder": "Fort Thornmoth"
     },
@@ -8057,25 +8748,10 @@
      "set": "crates",
      "at": [
       196967.49,
-      167062.07,
+      167064.33,
       721.7
      ],
      "turn": 180.0,
-     "size": [
-      1.59,
-      0.62
-     ],
-     "holder": "Fort Thornmoth"
-    },
-    {
-     "id": "FortYard.crates5",
-     "set": "crates",
-     "at": [
-      197274.17,
-      167638.63,
-      721.7
-     ],
-     "turn": 90.0,
      "size": [
       1.62,
       0.69
@@ -8083,14 +8759,14 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.crates6",
+     "id": "FortYard.crates5",
      "set": "crates",
      "at": [
-      194777.98,
-      168509.56,
+      197274.62,
+      167638.63,
       721.7
      ],
-     "turn": 270.0,
+     "turn": 90.0,
      "size": [
       1.62,
       0.67
@@ -8098,14 +8774,14 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.crates7",
+     "id": "FortYard.crates6",
      "set": "crates",
      "at": [
-      194917.79,
-      169353.55,
+      194776.12,
+      168509.56,
       721.7
      ],
-     "turn": 0.0,
+     "turn": 270.0,
      "size": [
       1.59,
       0.62
@@ -8113,14 +8789,14 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.casks8",
+     "id": "FortYard.casks7",
      "set": "casks",
      "at": [
-      194790.4,
-      167877.77,
+      194917.79,
+      169339.28,
       721.7
      ],
-     "turn": 270.0,
+     "turn": 0.0,
      "size": [
       1.82,
       1.03
@@ -8128,17 +8804,32 @@
      "holder": "Fort Thornmoth"
     },
     {
+     "id": "FortYard.casks8",
+     "set": "casks",
+     "at": [
+      194775.8,
+      167877.77,
+      721.7
+     ],
+     "turn": 270.0,
+     "size": [
+      1.19,
+      0.61
+     ],
+     "holder": "Fort Thornmoth"
+    },
+    {
      "id": "FortYard.casks9",
      "set": "casks",
      "at": [
-      197010.13,
+      196995.44,
       167384.07,
       721.7
      ],
      "turn": 90.0,
      "size": [
-      1.19,
-      0.61
+      1.86,
+      1.03
      ],
      "holder": "Fort Thornmoth"
     },
@@ -8147,25 +8838,10 @@
      "set": "casks",
      "at": [
       195584.56,
-      167448.01,
+      167463.25,
       721.7
      ],
      "turn": 0.0,
-     "size": [
-      1.86,
-      1.03
-     ],
-     "holder": "Fort Thornmoth"
-    },
-    {
-     "id": "FortYard.casks11",
-     "set": "casks",
-     "at": [
-      195700.71,
-      167061.15,
-      721.7
-     ],
-     "turn": 180.0,
      "size": [
       1.16,
       0.6
@@ -8173,7 +8849,7 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.sackpile12",
+     "id": "FortYard.sackpile11",
      "set": "sackpile",
      "at": [
       195835.74,
@@ -8188,14 +8864,14 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.sackpile13",
+     "id": "FortYard.sackpile12",
      "set": "sackpile",
      "at": [
-      196570.21,
-      167385.61,
+      195700.71,
+      167068.29,
       721.7
      ],
-     "turn": 90.0,
+     "turn": 180.0,
      "size": [
       1.85,
       0.8
@@ -8203,14 +8879,14 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.coal14",
+     "id": "FortYard.coal13",
      "set": "coal",
      "at": [
-      196265.53,
-      167551.1,
+      196573.2,
+      167385.61,
       721.7
      ],
-     "turn": 180.0,
+     "turn": 90.0,
      "size": [
       1.38,
       0.71
@@ -8218,7 +8894,7 @@
      "holder": "Fort Thornmoth"
     },
     {
-     "id": "FortYard.irontimber15",
+     "id": "FortYard.irontimber14",
      "set": "irontimber",
      "at": [
       195685.14,
@@ -8233,17 +8909,32 @@
      "holder": "Fort Thornmoth"
     },
     {
+     "id": "FortYard.tall jar15",
+     "set": "tall jar",
+     "at": [
+      195698.22,
+      169073.31,
+      721.7
+     ],
+     "turn": 0.0,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "Fort Thornmoth"
+    },
+    {
      "id": "FortYard.firewood16",
      "set": "firewood",
      "at": [
-      196137.5,
-      169533.41,
+      196265.53,
+      167548.61,
       721.7
      ],
-     "turn": 90.0,
+     "turn": 180.0,
      "size": [
       1.04,
-      0.48
+      0.64
      ],
      "holder": "Fort Thornmoth"
     }
@@ -8283,13 +8974,13 @@
      "id": "FortToll.bales3",
      "set": "bales",
      "at": [
-      197748.98,
-      168149.75,
-      715.7
+      197748.9,
+      168149.67,
+      715.72
      ],
      "turn": 225.0,
      "size": [
-      1.63,
+      1.7,
       0.63
      ],
      "holder": "Fort Thornmoth"
@@ -8330,14 +9021,14 @@
      "id": "FortJetty.store barrel1",
      "set": "store barrel",
      "at": [
-      200380.11,
-      169266.46,
+      200378.38,
+      169261.14,
       52.5
      ],
      "turn": 18.0,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "Fort Thornmoth"
     },
@@ -8377,13 +9068,13 @@
      "id": "field-hist.petalstray1",
      "set": "petalstray",
      "at": [
-      201604.45,
-      164458.06,
+      201604.38,
+      164458.04,
       190.77
      ],
      "turn": 74.5,
      "size": [
-      1.13,
+      1.17,
       0.58
      ],
      "holder": "the Argonians of Thorn"
@@ -8392,13 +9083,13 @@
      "id": "field-hist.petalstray2",
      "set": "petalstray",
      "at": [
-      201600.21,
-      164716.18,
-      212.78
+      201614.3,
+      164832.4,
+      220.08
      ],
-     "turn": 74.5,
+     "turn": 254.5,
      "size": [
-      1.14,
+      1.18,
       0.55
      ],
      "holder": "the Argonians of Thorn"
@@ -8407,13 +9098,13 @@
      "id": "field-hist.petalstray3",
      "set": "petalstray",
      "at": [
-      201742.7,
-      164358.4,
-      186.18
+      201617.94,
+      164653.96,
+      204.81
      ],
-     "turn": 254.5,
+     "turn": 74.5,
      "size": [
-      1.11,
+      1.15,
       0.53
      ],
      "holder": "the Argonians of Thorn"
@@ -8422,13 +9113,13 @@
      "id": "field-hist.bowls4",
      "set": "bowls",
      "at": [
-      201573.96,
-      164350.09,
-      182.76
+      201743.71,
+      164358.68,
+      186.29
      ],
-     "turn": 151.9,
+     "turn": 254.5,
      "size": [
-      1.12,
+      1.16,
       0.56
      ],
      "holder": "the Argonians of Thorn"
@@ -8437,13 +9128,13 @@
      "id": "field-hist.bowls5",
      "set": "bowls",
      "at": [
-      201636.53,
-      164588.39,
-      202.4
+      201687.74,
+      164562.52,
+      206.87
      ],
-     "turn": 74.5,
+     "turn": 254.5,
      "size": [
-      1.11,
+      1.16,
       0.52
      ],
      "holder": "the Argonians of Thorn"
@@ -8452,13 +9143,13 @@
      "id": "field-hist.jars6",
      "set": "jars",
      "at": [
-      201277.72,
-      164732.5,
-      203.78
+      201277.79,
+      164732.53,
+      203.79
      ],
      "turn": 247.5,
      "size": [
-      2.45,
+      2.55,
       0.64
      ],
      "holder": "the Argonians of Thorn"
@@ -8467,13 +9158,13 @@
      "id": "field-hist.jars7",
      "set": "jars",
      "at": [
-      200770.06,
-      165157.11,
+      200770.07,
+      165157.14,
       181.92
      ],
      "turn": 202.5,
      "size": [
-      2.04,
+      2.13,
       0.71
      ],
      "holder": "the Argonians of Thorn"
@@ -8499,14 +9190,14 @@
      "id": "FieldShelter.store barrel1",
      "set": "store barrel",
      "at": [
-      206903.71,
-      159282.81,
+      206909.2,
+      159283.9,
       280.0
      ],
      "turn": 258.8,
      "size": [
       0.73,
-      0.72
+      0.88
      ],
      "holder": "the Vicecanons"
     },
@@ -8544,13 +9235,13 @@
      "id": "FieldShelter.jars4",
      "set": "jars",
      "at": [
-      207119.44,
-      159564.23,
+      207119.45,
+      159564.24,
       266.76
      ],
      "turn": 225.0,
      "size": [
-      1.32,
+      1.37,
       0.66
      ],
      "holder": "the Vicecanons"

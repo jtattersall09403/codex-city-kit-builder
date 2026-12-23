@@ -205,10 +205,12 @@ def wares(o):
     g, u, v, t = row('rug'); a = (u) % 1; z = np.abs((a*4) % 1-.5)*2; dia = np.floor(z*6)/6+np.abs(v-.5)*1.7; f = np.broadcast_to(lin((116, 34, 40)), (*u.shape, 3)).copy(); f[dia < .85] = lin((34, 48, 92)); f[dia < .62] = lin((204, 150, 76)); f[dia < .42] = lin((116, 34, 40)); f[dia < .2] = lin((214, 190, 140)); e_ = np.minimum(v, 1-v)*t; f[e_ < .05] = lin((204, 150, 76)); f[e_ < .035] = lin((40, 30, 36)); w = np.sin(2*math.pi*u/.012)*np.sin(2*math.pi*v*t/.012); h[g] = .0015*w; c[g] = f*(1+.10*w+.10*mid[g]+.06*fine[g])[..., None]
     # heaps: many small things, each a round of its own, the higher hiding the lower
     LOOK = dict(peach=(230, .034, 1., [(222, 128, 62), (206, 84, 56), (232, 168, 84)], .3), plum=(330, .027, 1., [(104, 34, 62), (132, 44, 58), (76, 32, 66)], .45), gourd=(60, .070, .8, [(198, 156, 66), (120, 128, 58), (206, 116, 48)], .25), greens=(420, .060, .34, [(74, 112, 48), (104, 138, 62), (54, 90, 44)], .15), roots=(170, .062, .42, [(150, 104, 72), (176, 128, 92), (122, 84, 66)], .08),
-                fish=(120, .115, .24, [(130, 140, 142), (164, 166, 158), (98, 112, 122)], .7), shell=(260, .034, .8, [(214, 192, 164), (186, 152, 130), (232, 218, 196)], .4), rice=(5200, .0085, .42, [(222, 196, 138), (206, 174, 112), (234, 214, 164)], .1), saffron=(0, 0, 0, [(216, 142, 34)], .05), madder=(0, 0, 0, [(164, 48, 30)], .05), indigo=(0, 0, 0, [(40, 48, 118)], .05), salt=(900, .016, .9, [(226, 220, 208), (206, 200, 192), (238, 234, 226)], .5), coal=(320, .036, .75, [(34, 32, 32), (48, 46, 46), (26, 26, 28)], .3), petals=(900, .022, .6, [(206, 58, 112), (226, 110, 150), (222, 176, 88)], .1))
+                stone=(0, 0, 0, [(150, 140, 122)], .05), shell=(260, .034, .8, [(214, 192, 164), (186, 152, 130), (232, 218, 196)], .4), rice=(5200, .0085, .42, [(222, 196, 138), (206, 174, 112), (234, 214, 164)], .1), saffron=(0, 0, 0, [(216, 142, 34)], .05), madder=(0, 0, 0, [(164, 48, 30)], .05), indigo=(0, 0, 0, [(40, 48, 118)], .05), salt=(900, .016, .9, [(226, 220, 208), (206, 200, 192), (238, 234, 226)], .5), coal=(320, .036, .75, [(34, 32, 32), (48, 46, 46), (26, 26, 28)], .3), petals=(900, .022, .6, [(206, 58, 112), (226, 110, 150), (222, 176, 88)], .1))
     for k_, (n, R_, asp, cols, sh_) in LOOK.items():
-        u0, v0, u1, v1 = skins.HEAPS[k_]; j0, j1 = round(u0*N), round(u1*N); i0, i1 = round((1-v1)*N), round((1-v0)*N); W, T = j1-j0, i1-i0; z = np.zeros((T, W), 'f4'); f = np.broadcast_to(lin(cols[0])*.22, (T, W, 3)).copy(); q = N/4
+        u0, v0, u1, v1 = skins.HEAPS[k_]; j0, j1 = round(u0*N), round(u1*N); i0, i1 = round((1-v1)*N), round((1-v0)*N); W, T = j1-j0, i1-i0; z = np.zeros((T, W), 'f4'); f = np.broadcast_to(lin(cols[0])*(.62 if k_ in ('salt', 'rice') else .22), (T, W, 3)).copy(); q = N/4
         if not n: z = .004*fn(7120+j0, 60, 400, .4)[i0:i1, j0:j1]+.006*mid[i0:i1, j0:j1]; f = lin(cols[0])*(1+.10*fine[i0:i1, j0:j1]+.12*mid[i0:i1, j0:j1])[..., None]
+        if k_ == 'stone':          # one dressed stone: tooled in slanting strokes, pitted, its edges knocked and pale
+            X, Y = np.meshgrid((np.arange(W)+.5)/W, (np.arange(T)+.5)/T); e_ = np.minimum(np.minimum(X, 1-X), np.minimum(Y, 1-Y))+.012*mid[i0:i1, j0:j1]; pit = ease(fn(7140, 60, 240, .6)[i0:i1, j0:j1], 1.2, 2.); tool = np.sin(2*math.pi*(X*15+Y*9+.35*mid[i0:i1, j0:j1]))*ease(big[i0:i1, j0:j1]+.4*mid[i0:i1, j0:j1], -.6, .6); z = .0022*tool-.006*pit+.004*mid[i0:i1, j0:j1]-.012*(1-ease(e_, 0, .06)); f = f*(1+.10*tool-.45*pit+.10*big[i0:i1, j0:j1]+.22*(1-ease(e_, .0, .05)))[..., None]*np.array([1., .985, .95])
         for _ in range(n):
             x_, y_, th, lift, a_ = r.uniform(0, W), r.uniform(0, T), r.uniform(0, math.pi), r.uniform(0, .6)*R_, R_*r.uniform(.8, 1.15); rad = int(a_*q)+2; l0, l1, m0, m1 = max(0, int(x_)-rad), min(W, int(x_)+rad+1), max(0, int(y_)-rad), min(T, int(y_)+rad+1)
             if l1 <= l0 or m1 <= m0: continue
@@ -230,7 +232,13 @@ def gilt(o):
 
 
 def thatch(o):
-    g = noise('t1', 6, .7, 400, 1., .06); f = noise('t2', 3, 1.5); v = (yy*5+.12*(f-.5)+.06*noise('t3', 20, 1.)) % 1; c = mix(C(116, 86, 48), C(198, 164, 104), ss(.32, .68, g)); c = mix(c, C(120, 112, 84), ss(.5, .7, f)*.45); c *= (.52+.48*ss(0, .28, v))[..., None]; save(o, 'thatch', c, .4*g+(1-v)*.22, 9., .06+.05*g)
+    """Reed laid in four courses down 2.4 m of roof: every stalk its own, tied in bundles, each course cut to an uneven edge that shades the one below."""
+    from sheets.field import noise as fn, ease; from scipy.ndimage import zoom
+    m = 2.4; v = 1-(np.arange(N, dtype='f4')+.5)[:, None]/N*np.ones((1, N), 'f4'); u = np.ones((N, 1), 'f4')*(np.arange(N, dtype='f4')+.5)[None]/N; big, mid = fn(7301, 2, 10, 1.3), fn(7302, 10, 40, 1.)
+    bundle = np.random.default_rng(73).uniform(-1, 1, (4, 27)).astype('f4'); edge = np.floor(v*4+.5).astype(int) % 4; b0 = np.floor(((u+.018*mid) % 1)*27).astype(int) % 27; cut = v*4+.10*bundle[edge, b0]+.05*fn(7303, 60, 300, .4); k = np.floor(cut).astype(int) % 4; t = cut % 1          # t: 0 at a course's cut foot, 1 where the next covers it
+    stalk = fn(7304, 60, 420, .35, stretch=.03).T; hair = fn(7305, 200, 900, .2, stretch=.05).T; tone = bundle[k, b0]; x = ((u+.018*mid)*27) % 1; round_ = np.sin(np.pi*np.clip(x, .02, .98))**.5
+    h = .040*(1-t)+.012*round_+.0045*stalk+.0016*hair; c = np.array([.40, .285, .135], 'f4')*(1+.26*stalk+.10*hair+.16*tone+.12*big)[..., None].clip(.25, 2.); grey = ease(big+.5*mid+.6*(1-t), -.2, 1.6)[..., None]; c = c*(1-.55*grey)+c.mean(-1, keepdims=True)*np.array([1.02, 1., .92], 'f4')*.55*grey
+    c = c*(.45+.55*ease(1-t, .02, .22))[..., None]*(.78+.22*round_)[..., None]*(1+.22*(1-ease(t, .0, .10)))[..., None]; keep(o, 'thatch', c, h, .06, m, (.315, .235, .125), kind='wood', depth=.8)
 
 
 def weave(o):

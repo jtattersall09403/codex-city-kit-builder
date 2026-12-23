@@ -106,7 +106,7 @@ def kit():
     m = Mesh(); m.box('ashlar', (0, 0, -.2), (.42, .42, 1.25), 0, .85, .75, 'b'); K['RoadPost'] = m
     m = walls.pylon(4.6, 3.4, 10.2, .60, .4, arch=(1.7, 4.6), through=False, wings=True, cap=.8); m.solid((0, 0, 4), (4.2, 3.1, 8)); K['StairPylon'] = m
     K['Skiff'] = boat(5.2, 1.35, .55, 0); s = boat(13.5, 4.0, 1.9, 1); K['Ship'] = s
-    m = Mesh(); m.box('ashlar', (0, 0, 0), (1.9, .62, .5), 0, .9, 1., 'b'); m.solid((0, 0, .25), (1.9, .6, .5)); K['Bench'] = m
+    K['Bench'] = wares.bench()
     K['Well'] = rig.well()
     m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
     m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m

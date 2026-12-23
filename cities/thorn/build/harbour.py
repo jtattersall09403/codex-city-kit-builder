@@ -179,7 +179,7 @@ def yard():
         F = Face([*b, 2.2], [*a, 2.2], [*b, h+.9], [*a, h+.9]); holes = []; c = int(L/3.1)
         for k in range(c):
             if h < 5: break
-            o = outline('round', L/2+(k-(c-1)/2)*3.0, .2, 2.1, min(3.2, h-2.8), 3); holes.append(o); opening(m, F, o, .36, 'ashlar', rect=lambda uv: cell(OPEN['win_amber'], uv)); band(m, F, o, .25, .08, 'ashlar', (0, .08))
+            o = outline('round', L/2+(k-(c-1)/2)*3.0, .2, 2.1, min(3.2, h-2.8), 3); holes.append(o); opening(m, F, o, .36, 'ashlar', rect=lambda uv: cell(OPEN['gate'], uv)); band(m, F, o, .25, .08, 'ashlar', (0, .08))
         walled(m, F, 'plaster', holes, tint=lambda q: np.interp(q[:, 2], [2.2, 3.4, h], [.6, .92, 1.])[:, None]*np.array([1, .96, .88])); a3, b3 = [*b, h+.9], [*a, h+.9]; m.quad('trim', a3, b3, [*(a+nn*.55), h+.9], [*(b+nn*.55), h+.9], [(0, .5625), (L/4, .5625), (L/4, .6875), (0, .6875)]); rear(m, a+nn*.55, b+nn*.55, h, L, G); u, w = TRIM['blue'][:2]; m.quad('trim', F.at(0, F.H-.5, .06), F.at(L, F.H-.5, .06), F.at(L, F.H-.02, .06), F.at(0, F.H-.02, .06), [(0, u), (L/4, u), (L/4, w), (0, w)])
         for e_, g_ in ((a, 1), (b, -1)): q = [[*e_, 2.], [*(e_+nn*.55), 2.], [*(e_+nn*.55), h+.9], [*e_, h+.9]]; m.quad('plaster', *(q if g_ < 0 else q[::-1]), None, [.8, .8, 1., 1.] if g_ < 0 else [1., 1., .8, .8])          # closed at both ends: it is seen from Temple Walk
         m.solid([*((a+b)/2+nn*.27), (h+3)/2], (L, .55, h-1.), math.atan2(*(b-a)[::-1]))

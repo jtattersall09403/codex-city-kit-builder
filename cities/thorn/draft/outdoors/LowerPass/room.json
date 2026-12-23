@@ -1,0 +1,95 @@
+{
+ "shell": "LowerPass",
+ "title": "LowerPass",
+ "outdoors": true,
+ "world": [
+  206467.5,
+  161098.7,
+  169.4
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the gate watch",
+ "arrival": [
+  2.561,
+  5.323,
+  -0.006,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "RushWalk",
+   "kind": "way in",
+   "position": [
+    2.994,
+    6.224,
+    -0.006,
+    0.0
+   ],
+   "arrival": [
+    2.561,
+    5.323,
+    -0.006,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "crates-1",
+   "position": [
+    -1.135,
+    0.884,
+    0.46,
+    4.3121
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "crates-2",
+   "position": [
+    -1.029,
+    -4.304,
+    0.464,
+    2.4133
+   ],
+   "extent": [
+    0.7,
+    0.46,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.94,
+    -7.23,
+    0.0
+   ],
+   "hi": [
+    3.83,
+    7.34,
+    4.0
+   ],
+   "floor": 47.4,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}
