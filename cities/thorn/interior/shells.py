@@ -1,0 +1,432 @@
+"""The fabric of a room in Thorn's ways of building: walls, floors, vaults, roofs, stairs. Room in, Mesh out."""
+import math
+import numpy as np
+import shapely as sh
+from shapely.geometry import Polygon, LineString, Point, box
+import sheets
+from sheets import TRIM, GLOW
+from lite import mesh as _mesh
+_mesh.TILE.update({k: v[0] for k, v in sheets.SKINS.items()})
+from lite.mesh import Mesh, Face, TILE, inset
+from lite.parts import outline, band, planes, reach
+from lite.rooms import zone, flat, reveal, shadow, path, pieces_of, ring_of, biggest, shade3, convex
+
+T = lambda k: TRIM[k][:2]
+def cell(r, uv): a, b, c, d = r; e = .004; uv = np.asarray(uv); return np.stack([a+e+uv[..., 0]*(c-a-2*e), b+e+uv[..., 1]*(d-b-2*e)], -1)
+
+# One row a way of building. foot, dado and field are (sheet, tint). band is a trim strip between them.
+STYLE = dict(
+    dres=dict(foot=('dressed', (1, .97, .92)), knee=.46, out=.07, band=('fret', .30), field='lime', arch='pointed', frame=('voussoir', .24, .05), floor='flag', border='inlay', upper='deck', ceil='vault', rib='voussoir', glow='amber', reveal='lime', cornice='mould'),
+    civic=dict(foot=('dressed', (1.05, 1., .93)), knee=.9, out=.08, band=('wine', .36), field='dressed', arch='pointed', frame=('voussoir', .28, .07), floor='flag', border='inlay', upper='quarry', ceil='painted', rib='wine', glow='amber', reveal='dressed', cornice='wine'),
+    velothi=dict(foot=('block', (.92, .9, .86)), knee=.42, out=.06, band=('mould', .22), field='block', arch='pointed', frame=('voussoir', .2, .05), floor='paving', border=None, upper='deck', ceil='vault', rib='voussoir', glow='lattice', reveal='block', cornice='mould'),
+    tile=dict(foot=('boards', (1, 1, 1)), knee=.86, out=.05, band=('carved', .16), field='lime', arch='rect', frame=('beam', .14, .06), floor='quarry', border='teal', upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice='carved'),
+    timber=dict(foot=('boards', (.85, .82, .8)), knee=.95, out=.04, band=None, field='boards', arch='rect', frame=('beam', .13, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice=None),
+    reed=dict(foot=('reeds', (1, 1, 1)), knee=.5, out=.05, band=('lash', .1), field='weave', arch='rect', frame=('reeds', .1, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='reeds', glow='louvre', reveal='beam', cornice=None),
+    imperial=dict(foot=('dressed', (.66, .68, .72)), knee=.62, out=.07, band=('plain', .12), field='rubble', arch='round', frame=('voussoir', .26, .05), floor='quarry', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='rubble', cornice=None),
+    tsonac=dict(foot=('basalt', (1, 1, 1)), knee=.55, out=.12, band=('glyph', .5), field='basalt', arch='trapeze', frame=('basalt', .3, .08), floor='basalt', border='teal', upper='basalt', ceil='corbel', rib='teal', glow='louvre', reveal='basalt', cornice='glyph'))
+
+
+def opening_line(st, h, grow=0.):
+    kind = STYLE[st]['arch'] if st in STYLE else st; w, t = h.w+2*grow, h.t+grow
+    if h.kind == 'link' and kind == 'round' and h.w > 1.3: pass
+    if kind == 'trapeze': a, b = h.s-w/2, h.s+w/2; k = min(.18, w*.14); return np.array([(a, h.h0), (b, h.h0), (b-k, h.h0+t), (a+k, h.h0+t)])
+    if kind == 'round' and h.kind == 'window': return outline('round', h.s, h.h0, w, t, 3)
+    return outline(kind, h.s, h.h0, w, t, 4 if h.kind in ('door', 'link', 'shop') else 3)
+
+
+def walls(room, top=None, look=None):
+    """All walls of a room up to its springing or ceiling. look overrides the style row."""
+    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); H = top or room.h; u0 = 0.; tint = np.array(q.get('tint', (1, 1, 1.))); wash = q.get('wash')
+    for i in range(room.n):
+        L = room.length(i); f = room.face(i, H); sh0 = shadow(room, i, H); f_ = lambda c: (lambda s, y: sh0(s, y)[:, None]*np.asarray(c)); holes = [opening_line(q['arch'], h) for h in room.holes[i]]; b0 = room.z % 4
+        k = q['knee']; mat, c = q['foot']; hb = q['band'][1] if q['band'] else 0.
+        zone(m, f, 0., k, mat, holes, q['out'], col=f_(np.array(c)*(wash if wash is not None and q.get('washfoot') else 1.)), u0=u0, base=b0, turn=mat in ('boards',) and False)
+        if hb: zone(m, f, k, k+hb, 'trim' if q['band'][0] in TRIM else q['band'][0], holes, q['out']+.025, T(q['band'][0]) if q['band'][0] in TRIM else None, f_((1, 1, 1)), u0=u0)
+        ch = .2 if q['cornice'] and q['cornice'] in TRIM else 0.; ch = .34 if q['cornice'] == 'wine' else ch; field = q['field']; mid = k+hb; line = q.get('line')
+        if line: zone(m, f, mid, line, field, holes, 0., col=f_(tint*np.asarray(wash)), u0=u0, base=b0); zone(m, f, line, line+.05, 'trim', holes, .012, T('gilt') if q.get('gilt') else T('strap'), f_((1, 1, 1)), u0=u0); mid = line+.05
+        zone(m, f, mid, H-ch, field, holes, 0., col=f_(tint), u0=u0, base=b0)
+        if ch: zone(m, f, H-ch, H, 'trim', holes, .07 if q['cornice'] == 'mould' else .03, T(q['cornice']), f_((1, 1, 1)), u0=u0)
+        for h, o in zip(room.holes[i], holes): hole(m, room, i, f, h, o, q)
+        u0 += L
+        if q.get('posts'): posts(m, room, i, f, H, q)
+    return m
+
+
+def hole(m, room, i, f, h, o, q):
+    """What stands in an opening: its thickness, its surround, and light or a leaf behind it."""
+    rv = q['reveal']; fm, fw, fo = q['frame']; strip = T(fm) if fm in TRIM else (0., fw/TILE[fm]); mat = 'trim' if fm in TRIM else fm; proud = (q['out'] if h.h0 < q['knee'] else 0)+.0
+    if h.kind in ('window', 'shop'):
+        reveal(m, f, o, h.depth, rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glow', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .8)
+        band(m, f, o, fw*.8, fo, mat, strip, False)
+        a, b, y, d = h.s-h.w/2-.12, h.s+h.w/2+.12, h.h0, fo+.07; V = lambda s, y, d: f.at(s, y, d)          # a sill to put things on
+        for A, B, C, D, c in ((V(a, y-.09, d), V(b, y-.09, d), V(b, y+.01, d), V(a, y+.01, d), .95), (V(a, y+.01, d), V(b, y+.01, d), V(b, y+.01, -.05), V(a, y+.01, -.05), 1.05), (V(a, y-.09, 0), V(b, y-.09, 0), V(b, y-.09, d), V(a, y-.09, d), .5), (V(a, y-.09, 0), V(a, y-.09, d), V(a, y+.01, d), V(a, y+.01, 0), .7), (V(b, y-.09, d), V(b, y-.09, 0), V(b, y+.01, 0), V(b, y+.01, d), .7)): m.quad('trim' if mat == 'trim' else mat, A, B, C, D, _uvq(A, B, C, 'plain') if mat == 'trim' else None, min(c, 1.))
+    else:
+        dep = .32 if h.kind == 'door' else h.depth+.01
+        reveal(m, f, o, dep, rv, proud, 0., None, floor=False, col=.9, inner=.7 if h.kind == 'door' else .8)
+        n = f.out; L, R = h.s-h.w/2, h.s+h.w/2; ft = q['floor'] if room.level == 0 else q['upper']; ft = 'flag' if ft == 'paving' else ft
+        P = [f.at(L, h.h0, -dep), f.at(R, h.h0, -dep), f.at(R, h.h0, proud if h.h0 else .0), f.at(L, h.h0, proud if h.h0 else 0.)]; m.quad(ft, P[3], P[2], P[1], P[0], np.array([p[:2] for p in (P[3], P[2], P[1], P[0])])/TILE[ft], .75)
+        band(m, f, o, fw, fo+proud, mat, strip, True)
+
+
+def _uvq(A, B, C, strip):
+    v0, v1 = T(strip); w = math.dist(A, B)/4; h = min(math.dist(B, C)/4, (v1-v0)*.9); return [(0, v0+.003), (w, v0+.003), (w, v0+.003+h), (0, v0+.003+h)]
+
+
+def posts(m, room, i, f, H, q):
+    """Wall frame: a post at each end and between openings, a head rail and a mid rail."""
+    L = room.length(i); w, d = q['posts']; mat = 'beam' if q['rib'] == 'beam' else 'beam'; cut = sorted((h.s-h.w/2-.18, h.s+h.w/2+.18) for h in room.holes[i]); xs = [w/2, L-w/2] if L > 1. else [L/2]; n = max(1, round(L/2.1))
+    for x in np.linspace(w/2, L-w/2, n+1)[1:-1]:
+        for a, b in cut:
+            if a-w/2 < x < b+w/2: x = a-w/2 if x-a < b-x else b+w/2
+        if all(not (a-w/2+.01 < x < b+w/2-.01) for a, b in cut) and all(abs(x-y) > .7 for y in xs) and w < x < L-w: xs.append(x)
+    room.info.setdefault('posts', {})[i] = xs
+    for x in xs:
+        path(m, mat, [f.at(x, 0), f.at(x, H)], w, d, col=[.7, .95], normal=f.out)
+        if q.get('cap'): v0, v1 = T(q['cap']); k = (v1-v0)*4*.8; _collar(m, f, x, H-.52, k, w+.05, d+.03, q['cap'])
+        if q.get('lash'):
+            for y in (.35, H-.4): _collar(m, f, x, y, .14, w+.03, d+.02, 'lash')
+    path(m, mat, [f.at(0, H-.09, 0), f.at(L, H-.09, 0)], .18, d+.02, col=.8, normal=f.out)
+
+
+def _collar(m, f, x, y, h, w, d, strip):
+    v = T(strip); a, b = x-w/2, x+w/2; k = 4.
+    for A, B, C, D, l, c in ((f.at(a, y, d), f.at(b, y, d), f.at(b, y+h, d), f.at(a, y+h, d), w, 1.), (f.at(a, y, 0), f.at(a, y, d), f.at(a, y+h, d), f.at(a, y+h, 0), d, .75), (f.at(b, y, d), f.at(b, y, 0), f.at(b, y+h, 0), f.at(b, y+h, d), d, .75)): m.quad('trim', A, B, C, D, [(x/k, v[0]), ((x+l)/k, v[0]), ((x+l)/k, v[1]), (x/k, v[1])], c)
+
+
+# ---------------------------------------------------------------------------------------------- floors
+def long_way(g): r = np.array(g.minimum_rotated_rectangle.exterior.coords); a, b = r[1]-r[0], r[2]-r[1]; v = a if np.hypot(*a) > np.hypot(*b) else b; return v/np.hypot(*v)
+
+
+def floor(room, look=None):
+    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); g = room.floor; mat = q['floor'] if room.level == 0 else q['upper']; P = room.ring; along = long_way(room.poly) if mat in ('deck', 'quarry', 'dressed') else (1, 0); z = room.z
+    def dark(p):
+        d = np.array([room.poly.exterior.distance(Point(x)) for x in p]); return np.interp(d, [0, .5, 1.6], [.66, .9, 1.])
+    if mat == 'deck' or not q['border'] or room.level:
+        b = .5; I = room.poly.buffer(-b, join_style='mitre')
+        flat(m, mat, (g-I), z, True, along, dark, P[0]); flat(m, mat, g & I, z, True, along, dark, P[0]) if not I.is_empty else None
+        return m
+    # A margin of the field stone, the inlaid border, then the field.
+    k = TRIM[q['border']][2]; A, B = .30, .30+k*.8; R0, R1 = room.poly.buffer(-A, join_style='mitre'), room.poly.buffer(-B, join_style='mitre')
+    if R1.is_empty or R1.geom_type != 'Polygon' or R1.area < 4: flat(m, mat, g, z, True, along, dark, P[0]); return m
+    flat(m, mat, g-R0, z, True, along, dark, P[0]); flat(m, mat, g & R1, z, True, along, None, P[0])
+    a, b = ring_of(R0), ring_of(R1); v0, v1 = T(q['border']); run = 0; keep = sh.union_all(room.solid) if room.solid else None
+    if len(a) == len(b):
+        s = int(np.argmin(np.hypot(*(b-a[0]).T))); b = np.roll(b, -s, 0); n = len(a)
+        for i in range(n):
+            j = (i+1) % n; L = math.dist(a[i], a[j]); p = Polygon([a[i], a[j], b[j], b[i]]); u = (a[j]-a[i])/L; w = np.array([-u[1], u[0]])
+            for c in pieces_of(p & g):
+                r = ring_of(c); uv = np.stack([(run+(r-a[i]) @ u)/4, v0+((r-a[i]) @ w)/(B-A)*(v1-v0)], -1); m.poly('trim', np.column_stack((r, np.full(len(r), z))), uv, .95)
+            run += L
+    else: flat(m, mat, g & (R0-R1), z, True, along, None, P[0])
+    return m
+
+
+# ---------------------------------------------------------------------------------------------- ceilings
+def crests(poly, gables=()):
+    """Lines where two slopes of a vault or roof meet: (p, d, q, e), each end with its distance from the eave."""
+    seg = {}
+    for i, q, d in planes(poly, gables, (0., 1e3)):
+        for a in range(len(q)):
+            b = (a+1) % len(q)
+            if d[a] < .02 and d[b] < .02: continue
+            seg.setdefault(tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])), []).append((q[a], d[a], q[b], d[b]))
+    return [v[0] for v in seg.values() if len(v) > 1]
+
+
+def shell_over(m, mat, poly, z, sec, gables=(), bands=5, col=(.72, 1.), under=True, uv='metres', drop=0.):
+    """The underside of a vault, dome or roof whose height is sec(distance from the wall). Smooth along the curve."""
+    R = reach(poly, gables); p = np.asarray(poly, float); n = len(p); k = TILE.get(mat, 1.); t = np.linspace(0, 1, bands+1); D = R*(1-np.cos(t*math.pi/2)) if bands > 1 else np.array([0., R]); D[-1] = R+1
+    slope = lambda d: (sec(np.minimum(d+.02, R))-sec(np.maximum(d-.02, 0)))/np.maximum(np.minimum(d+.02, R)-np.maximum(d-.02, 0), 1e-6)
+    for i, q, d in planes(p, gables, D):
+        e = p[(i+1) % n]-p[i]; L = np.hypot(*e); e = e/L; w = np.array([-e[1], e[0]]); s = (q-p[i]) @ e; h = sec(d); run = np.array([_arc(sec, x) for x in d]); g = np.clip(slope(d), -6, 6); N = np.column_stack((w*g[:, None], -np.ones(len(d)))); N /= np.linalg.norm(N, axis=1)[:, None]
+        P = np.column_stack((q, z+h)); c = np.interp(d/R, [0, .35, 1], [col[0], (col[0]+2*col[1])/3, col[1]])
+        U = np.stack([s/k, run/k], 1) if uv == 'metres' else np.stack([(s-L*d/(2*R))/np.maximum(L*(1-d/R), 1e-3) if False else s/L, d/R], 1)
+        for a in range(1, len(q)-1): x = [0, a+1, a]; m.tris(mat, P[x], U[x], np.repeat(c[x][:, None], 3, 1), N[x])
+    return R
+
+
+def _arc(sec, d, n=6): x = np.linspace(0, d, n+1); y = np.array([sec(np.array([v]))[0] for v in x]); return float(np.hypot(np.diff(x), np.diff(y)).sum())
+
+
+def is_convex(g): return g.convex_hull.area-g.area < .012*g.area
+
+
+def beams(m, room, g, z, q, step=.85, size=(.16, .18), along=None, soffit='boards', main=True):
+    """Boards on joists, joists on a main beam. g is the ceiling without its stair wells."""
+    a = long_way(room.poly) if along is None else np.asarray(along); w = np.array([-a[1], a[0]]); flat(m, soffit, g, z, False, w, lambda p: np.interp([room.poly.exterior.distance(Point(x)) for x in p], [0, 1.2], [.5, .8]), room.ring[0]); s = room.ring @ a; mat = 'beam'; t = room.ring @ w; wide = np.ptp(t)
+    deep = .24 if wide > 4.6 and main else 0.; n = max(2, round(np.ptp(s)/step)); col = np.asarray(q.get('beamtint', (1, 1, 1)))
+    for x in np.linspace(s.min(), s.max(), n+1)[1:-1]:
+        c = LineString([a*x+w*(t.min()-1), a*x+w*(t.max()+1)]) & g
+        for l in sh.get_parts(c):
+            if l.length > .5: p, r = np.array(l.coords)[[0, -1]]; bar(m, mat, [*p, z], [*r, z], size[0], size[1], .85)
+            if l.length > .5 and q.get('painted'): stripe(m, [*p, z-size[1]-.004], [*r, z-size[1]-.004], size[0]*.94, q['painted'])
+    if deep:
+        for k in ([.5] if wide < 7.5 else [1/3, 2/3]):
+            y = t.min()+wide*k; c = LineString([w*y+a*(s.min()-1), w*y+a*(s.max()+1)]) & g
+            for l in sh.get_parts(c):
+                if l.length > .8:
+                    p, r = np.array(l.coords)[[0, -1]]; bar(m, mat, [*p, z-size[1]*.6], [*r, z-size[1]*.6], .26, deep, .95); room.info.setdefault('mains', []).append((p, r, z-size[1]*.6-deep))
+                    if q.get('painted'): stripe(m, [*p, z-size[1]*.6-deep-.004], [*r, z-size[1]*.6-deep-.004], .25, q['painted'])
+
+
+def bar(m, mat, a, b, w, h, col=1.):
+    """A beam hung below the line a-b: two sides and the underside."""
+    a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; s = np.cross(u, (0, 0, 1.)); s /= np.linalg.norm(s); d = np.array([0, 0, -h]); k = TILE[mat]; o = (a[0]*.37+a[1]*.61) % 1; U = lambda v0, v1: [(0, o+v0), (L/k, o+v0), (L/k, o+v1), (0, o+v1)]
+    A, B, C, D = a-s*w/2, b-s*w/2, b+s*w/2, a+s*w/2
+    m.quad(mat, D+d, C+d, B+d, A+d, U(0, w/k), .72*col); m.quad(mat, A+d, B+d, B, A, U(w/k, (w+h)/k), col); m.quad(mat, C+d, D+d, D, C, U(w/k, (w+h)/k), col)
+    # facing check: the quads above look outwards for any direction because s follows u
+
+
+def stripe(m, a, b, w, strip):
+    a, b = np.asarray(a, float), np.asarray(b, float); u = (b-a)/np.linalg.norm(b-a); s = np.cross(u, (0, 0, 1.)); L = np.linalg.norm(b-a)/4*1.6; v0, v1 = T(strip); m.quad('trim', a+s*w/2, b+s*w/2, b-s*w/2, a-s*w/2, [(0, v0), (L, v0), (L, v1), (0, v1)], .9)
+
+
+def vault(m, room, q, mat=None, spring=None, ribs=True):
+    """Shallow ribbed vault. A stair along one wall keeps a flat strip of its own, parted off by an arch."""
+    g = room.poly; z = room.z; H = room.h; sp = spring or H-.62; rise = H-sp-.03; mat = mat or q['field']; gab = (); hole = None; free = None
+    up = room.info.get('well')          # the well of the flight that leaves this room
+    if up is not None and not up.is_empty:
+        st = room.stairs[-1]
+        if len(st.flights) == 1:
+            a, b, *_ , p, r, u = st.flights[0]; m2 = (a-p)/np.hypot(*(a-p)); W = np.hypot(*(a-p))+.04; far = 60.; strip = Polygon([p-u*far-m2*3, p+u*far-m2*3, p+u*far+m2*W, p-u*far+m2*W]); rest = biggest(g-strip)
+            if rest.area < .45*g.area: return None
+            hole = (g & strip); g = rest; free = (p+m2*W, u, m2)
+        else: return None
+    if not is_convex(g): return None
+    R_ = ring_of(g.convex_hull.simplify(.03)); n = len(R_); gables = []
+    if free is not None:
+        for i in range(n):
+            a, b = R_[i], R_[(i+1) % n]
+            if abs((a-free[0]) @ free[2]) < .06 and abs((b-free[0]) @ free[2]) < .06: gables.append(i)
+    R = reach(R_, gables); sec = lambda d: rise*np.sqrt(np.clip(1-(1-np.clip(np.asarray(d, float)/R, 0, 1))**2, 0, 1)); tint = np.array(q.get('tint', (1, 1, 1.)))
+    shell_over(m, mat, R_, z+sp, sec, gables, 5, (.62, .97)); v = T(q['rib']); strip = lambda: v
+    lines = []
+    if ribs:
+        for p, d, r, e in crests(R_, gables):
+            t = np.linspace(0, 1, 7 if abs(d-e) > .3 else 2); P = np.column_stack((p+(r-p)*t[:, None], z+sp+sec(d+(e-d)*t))); lines.append(P)
+        for i in range(n):
+            a, b = R_[i], R_[(i+1) % n]; L = np.hypot(*(b-a)); u = (b-a)/L; w = np.array([-u[1], u[0]])
+            if i in gables: continue
+            for k in range(1, max(1, round(L/3.1))):
+                s = L*k/max(1, round(L/3.1)); c = a+u*s; far = R
+                for j in range(n):
+                    if j == i or j in gables: continue
+                    e = R_[(j+1) % n]-R_[j]; e /= np.hypot(*e); o = np.array([-e[1], e[0]]); den = 1-w @ o
+                    if den > 1e-6: far = min(far, ((c-R_[j]) @ o)/den)
+                if far > .5: t = far*(1-np.cos(np.linspace(0, 1, 6)*math.pi/2)); lines.append(np.column_stack((c+w*t[:, None], z+sp+sec(t)))); room.info.setdefault('springs', []).append((c, w))
+        for P in lines: path(m, 'trim', P, .19, .10, v, np.linspace(.7, 1, len(P)))
+        for i in range(n):
+            if i in gables or (i-1) % n in gables: continue
+            a, b, c = R_[i-1], R_[i], R_[(i+1) % n]; e, f = (a-b)/np.hypot(*(a-b)), (c-b)/np.hypot(*(c-b)); w = e+f; w = w/max(np.hypot(*w), 1e-6); room.info.setdefault('springs', []).append((b, w))
+    room.info['spring'] = sp
+    if hole is not None:
+        flat(m, q['field'], hole-up.buffer(-.0), z+H, False, None, .75 if False else None, room.ring[0])
+        for i in gables:            # the arch that parts stair from vault, both faces and its rib
+            a, b = R_[i], R_[(i+1) % n]; L = np.hypot(*(b-a)); u = (b-a)/L; t = np.linspace(0, 1, 13); Q = a+(b-a)*t[:, None]; D = np.full(13, 1e3)
+            for j in range(n):
+                if j in gables: continue
+                e = R_[(j+1) % n]-R_[j]; e /= np.hypot(*e); D = np.minimum(D, (Q-R_[j]) @ np.array([-e[1], e[0]]))
+            zz = z+sp+sec(np.maximum(D, 0)); o = np.array([u[1], -u[0]])*.02; k = TILE[mat]
+            for x in range(12):
+                A, B, C, E = [*(Q[x]+o), zz[x]], [*(Q[x+1]+o), zz[x+1]], [*(Q[x+1]+o), z+H], [*(Q[x]+o), z+H]; m.quad(mat, A, B, C, E, [(t[x]*L/k, zz[x]/k), (t[x+1]*L/k, zz[x+1]/k), (t[x+1]*L/k, (z+H)/k), (t[x]*L/k, (z+H)/k)], .85)
+            path(m, 'trim', np.column_stack((Q, zz)), .30, .14, v, .95); room.info.setdefault('springs', []).append((a, u)); room.info['springs'].append((b, -u))
+    return sp
+
+
+def roofed(m, room, q, kind):
+    """A top storey open to its roof, with the frame that carries it. Returns the ridge height, or None if the plan is too crooked."""
+    g = room.poly
+    if not is_convex(g): return None
+    P = ring_of(g.convex_hull.simplify(.03)); n = len(P); e = np.roll(P, -1, 0)-P; Ls = np.hypot(*e.T); gab = (); z = room.z+room.h
+    if kind == 'gable' and n >= 4: i = int(np.argmin(Ls)); j = max((k for k in range(n) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gab = (i, j)
+    if kind == 'barrel' and n >= 4: i = int(np.argmin(Ls)); j = max((k for k in range(n) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gab = (i, j)
+    R = reach(P, gab); rise = dict(gable=min(3.1, R*.78), hip=min(2.8, R*.62), thatch=min(2.9, R*.95), barrel=min(2.2, R*.7))[kind]
+    sec = {'gable': lambda d: rise*(.55*(np.asarray(d)/R)+.45*(np.asarray(d)/R)**2.1), 'hip': lambda d: rise*np.asarray(d)/R, 'thatch': lambda d: rise*np.sin(np.minimum(np.asarray(d)/R, 1)*math.pi/2)**.85,
+           'barrel': lambda d: rise*np.sqrt(np.clip(1-(1-np.clip(np.asarray(d)/R, 0, 1))**2, 0, 1))}[kind]
+    mat = {'thatch': 'thatch', 'barrel': q['field']}.get(kind, 'boards'); shell_over(m, mat, P, z, sec, gab, {'hip': 1, 'gable': 3}.get(kind, 4), (.45, .8)); wood = 'beam'
+    D = lambda x: np.min([(x-P[k]) @ np.array([-e[k][1], e[k][0]])/Ls[k] for k in range(n) if k not in gab], 0)
+    for i in gab:
+        a, b = P[i], P[(i+1) % n]; t = np.linspace(0, 1, 11); Q = a+(b-a)*t[:, None]; h = sec(np.maximum(D(Q), 0)); up = np.column_stack((Q, z+h)); lo = np.column_stack((Q, np.full(11, z))); k = TILE[q['field']]; s = t*Ls[i]
+        for x in range(10):
+            if max(h[x], h[x+1]) > .01: m.quad(q['field'], lo[x+1], lo[x], up[x], up[x+1], [(s[x+1]/k, z/k), (s[x]/k, z/k), (s[x]/k, up[x, 2]/k), (s[x+1]/k, up[x+1, 2]/k)], .82)
+        path(m, wood, up+np.array([*(-np.array([e[i][1], -e[i][0]])/Ls[i]*.08), -.02]), .16, .14, col=.8); room.info.setdefault('gables', []).append((a, b, z, float(h.max())))
+    rid = max(crests(P, gab), key=lambda c: min(c[1], c[3])*10+math.dist(c[0], c[2]), default=None)
+    if rid is None: return rise
+    ax = long_way(g) if math.dist(rid[0], rid[2]) < .4 else (rid[2]-rid[0])/math.dist(rid[0], rid[2]); w = np.array([-ax[1], ax[0]]); s = P @ ax; mid = (rid[0]+rid[2])/2; step = 1.35 if kind == 'thatch' else 2.3; N = max(1, round(np.ptp(s)/step))
+    if kind == 'barrel':
+        for x in np.linspace(s.min(), s.max(), N+1)[1:-1]:
+            c = LineString([ax*x+w*-60+0*mid, ax*x+w*60]) & g
+            if c.length > 1: p, r = np.array(c.coords)[[0, -1]]; Q = p+(r-p)*np.linspace(0, 1, 13)[:, None]; path(m, 'trim', np.column_stack((Q, z+sec(np.maximum(D(Q), 0)))), .22, .12, T(q['rib']), .9)
+        return rise
+    for x in np.linspace(s.min(), s.max(), N+1)[1:-1]:
+        c = LineString([ax*x-w*60, ax*x+w*60]) & g
+        if c.length < 1.4: continue
+        p, r = np.array(c.coords)[[0, -1]]; c_ = 15 if kind == 'thatch' else 11; Q = p+(r-p)*np.linspace(0, 1, c_)[:, None]; h = sec(np.maximum(D(Q), 0)); path(m, 'reeds' if kind == 'thatch' else wood, np.column_stack((Q, z+h)), .13 if kind == 'thatch' else .2, .10 if kind == 'thatch' else .2, col=.85)
+        if kind != 'thatch' and h.max() > 1.0:
+            y = h.max()*.52; k = np.where(h >= y)[0]
+            if len(k) > 1: bar(m, wood, [*Q[k[0]-1], z+y], [*Q[min(k[-1]+1, c_-1)], z+y], .16, .2, .9)
+            if not room.wells or not c.crosses(room.wells[0].boundary) or True:
+                bar(m, wood, [*p, z+.06], [*r, z+.06], .2, .24, .9)
+                for a, b in ((p, r), (r, p)):          # curved braces from tie to rafter
+                    u = (b-a)/c.length; t = np.linspace(0, 1, 6); B = np.array([[*(a+u*(.15+.26*c.length*v)), z+.06+(h.max()*.62)*(1-(1-v)**2)*.0+0] for v in t]); hh = np.interp(np.linspace(0, .30, 6), np.linspace(0, 1, c_), h); B[:, 2] = z+.02+hh*np.linspace(0, .9, 6)**.6; path(m, wood, B, .12, .10, col=.8, normal=(0, 0, -1.))
+        room.info.setdefault('trusses', []).append((p, r, z))
+    if kind == 'thatch':
+        for v in (.12, .32, .56):
+            I = Polygon(P).buffer(-R*v, join_style='mitre')
+            if I.is_empty: continue
+            I = ring_of(biggest(I)); h = z+float(sec(R*v))-.06
+            for a, b in zip(I, np.roll(I, -1, 0)):
+                if math.dist(a, b) > .3: path(m, wood, [[*a, h], [*b, h]], .07, .06, col=.8)
+    a, b = rid[0], rid[2]
+    if math.dist(a, b) > .5: h = z+float(sec(min(rid[1], rid[3])))-.02; bar(m, wood, [*a, h], [*b, h], .18, .22, .85)
+    return rise
+
+
+def corbelled(m, room, q, mat='basalt', steps=4, spring=None):
+    """Tsonac ceiling: courses stepping inwards to a flat of slabs."""
+    g = room.poly.convex_hull; z = room.z; H = room.h; sp = spring or H*.62; h = (H-sp)/steps; R = min(1.5, reach(ring_of(g))*.55); P = g; v = T('teal')
+    for k in range(steps):
+        a = P if k == 0 else g.buffer(-R*k/steps, join_style='mitre'); b = g.buffer(-R*(k+1)/steps, join_style='mitre'); y = z+sp+h*k; flat(m, mat, a-b, y, False, None, None); r = ring_of(b); run = 0
+        for i in range(len(r)):
+            p, s = r[i], r[(i+1) % len(r)]; L = math.dist(p, s); m.quad(mat, [*s, y], [*p, y], [*p, y+h], [*s, y+h], [((run+L)/4, y/4), (run/4, y/4), (run/4, (y+h)/4), ((run+L)/4, (y+h)/4)], [.75, .75, .95, .95])
+            if k == 1: o = np.array([-(s-p)[1], (s-p)[0]])/L*.02; m.quad('trim', [*(s+o), y+.03], [*(p+o), y+.03], [*(p+o), y+.23], [*(s+o), y+.23], [((run+L)/4, v[0]), (run/4, v[0]), (run/4, v[1]), ((run+L)/4, v[1])], .95)
+            run += L
+    flat(m, mat, b, z+H, False, None, None); return sp
+
+
+def dome(m, room, q, spring, rise, eye=.0, mat='dome'):
+    """Ribbed night vault on a round room: one painted panel between each pair of ribs."""
+    P = room.ring; n = len(P); c = P.mean(0); z = room.z+spring; k = 8; B = 8
+    for i in range(n):
+        a, b = P[i], P[(i+1) % n]; t = np.linspace(0, 1, B+1); r = np.cos(t*math.pi/2*(1-eye)); y = np.sin(t*math.pi/2*(1-eye))*rise; pr = (i//(n//k), n//k); u0, u1 = (i % pr[1])/pr[1], (i % pr[1]+1)/pr[1]
+        A = np.column_stack((c+(a-c)*r[:, None], z+y)); C = np.column_stack((c+(b-c)*r[:, None], z+y))
+        for x in range(B):
+            nv = [np.array([*(c-p[:2])*(1/ (rise)), 0])*1. for p in (A[x], C[x], C[x+1], A[x+1])]; N = [np.array([v[0], v[1], -np.sin(tt*math.pi/2)*.9-.05]) for v, tt in zip(nv, (t[x], t[x], t[x+1], t[x+1]))]; N = [v/np.linalg.norm(v) for v in N]; w0, w1 = r[x], r[x+1]
+            U = lambda u, w: .5+(u-.5)*1.0
+            m.quad(mat, C[x], A[x], A[x+1], C[x+1], [(U(u1, w0), t[x]), (U(u0, w0), t[x]), (U(u0, w1), t[x+1]), (U(u1, w1), t[x+1])], [.75, .75, .95, .95], [N[1], N[0], N[3], N[2]])
+        if i % (n//k) == 0: path(m, 'trim', A, .22, .12, T('voussoir'), np.linspace(.75, 1, B+1), normal=np.column_stack(((c-A[:, :2])/np.maximum(np.hypot(*(c-A[:, :2]).T), 1e-6)[:, None], np.full(B+1, -.6)))); room.info.setdefault('springs', []).append((a, (c-a)/np.hypot(*(c-a))))
+    return z+rise
+
+
+def domed(m, room, q):
+    """A dome on eight piers joined by arches, over the widest part of a room whose corners stay low."""
+    d = room.info['dome']; o, R, h, top = d['at'], d['R'], d['spring'], d['top']; z = room.z; mat = q['field']; ang = d['turn']+np.arange(8)*math.pi/4; V = o+R*np.column_stack((np.cos(ang), np.sin(ang))); eye = Polygon(V); blue = np.array(q.get('domewash', (.62, .74, .92)))
+    low = z+h+.0; ce = room.poly-eye
+    for c in pieces_of(ce): flat(m, 'lime', c, low, False, long_way(room.poly), lambda p: np.full((len(p), 3), .92), V[0])
+    w = math.dist(V[0], V[1]); pier = .27; ow = w-2*pier; s0 = 1.95; rise = h-.22-s0
+    for k in range(8):
+        a, b = V[k], V[(k+1) % 8]; u = (b-a)/w
+        for sg, (p, r) in ((1, (a, b)), (-1, (b, a))):          # inner face, outer face
+            n = np.array([-(r-p)[1], (r-p)[0]])/w; off = n*.17; f = Face([*(r+off), z], [*(p+off), z], [*(r+off), z+h], [*(p+off), z+h]); L = outline('pointed', w/2, .0, ow, s0+rise, 5); zone(m, f, s0-.05, h, mat, [L], 0., None, lambda s, y: np.full((len(s), 3), .92), corner=0); band(m, f, L[1:-1] if len(L) > 6 else L, .15, .03, 'trim', T('voussoir'), False)
+        t = np.linspace(0, 1, 9); arc = outline('pointed', w/2, 0., ow, s0+rise, 5); arc = arc[arc[:, 1] > s0-.06]; arc = arc[np.argsort(arc[:, 0])]
+        for x, y in zip(arc, arc[1:]):                          # the arch's underside
+            p, r = a+u*x[0], a+u*y[0]; n = np.array([-u[1], u[0]])*.17; m.quad(mat, [*(p-n), z+x[1]], [*(r-n), z+y[1]], [*(r+n), z+y[1]], [*(p+n), z+x[1]], None, .55)
+        n = np.array([-u[1], u[0]]); drum = low+.75; A, B = a, b; v = T('bluetile'); g = T('gilt')
+        for y0, y1, st_ in ((low-.02, low+.12, 'mould'), (low+.12, low+.55, 'bluetile'), (low+.55, low+.75, 'gilt')):
+            v = T(st_); L0 = k*w/4; m.quad('trim', [*B, y0], [*A, y0], [*A, y1], [*B, y1], [(L0+w/4, v[0]), (L0, v[0]), (L0, v[1]), (L0+w/4, v[1])], .92)
+    B = 8; H = z+top-drum; c = o                                # the vault: a painted night sky between eight ribs, two panels each
+    ring = []
+    for k in range(8): ring += [V[k], (V[k]+V[(k+1) % 8])/2+((V[k]+V[(k+1) % 8])/2-c)*.055]
+    t = np.linspace(0, 1, B+1); r = np.cos(t*math.pi/2)**.92; y = np.sin(t*math.pi/2)*H; r[-1] = 0.
+    for i in range(16):
+        a, b = ring[i], ring[(i+1) % 16]; e = np.interp(t, [0, .2], [0, 1]) if True else 1
+        pa = np.array([V[i//2] if i % 2 == 0 else (V[i//2]+V[(i//2+1) % 8])/2]); pb = np.array([V[(i//2+1) % 8] if i % 2 else (V[i//2]+V[(i//2+1) % 8])/2]); aa = pa+(a-pa)*e[:, None]; bb = pb+(b-pb)*e[:, None]
+        A = np.column_stack((c+(aa-c)*r[:, None], drum+y)); C = np.column_stack((c+(bb-c)*r[:, None], drum+y)); u0, u1 = (i % 2)/2, (i % 2+1)/2
+        N = lambda p, tt: (lambda v: v/np.linalg.norm(v))(np.array([*(c-p[:2])/max(np.hypot(*(c-p[:2])), 1e-6)*math.cos(tt*math.pi/2), -math.sin(tt*math.pi/2)-.05]))
+        for x in range(B):
+            P4 = [C[x], A[x], A[x+1], C[x+1]]; m.quad('dome', *P4, [(u1, t[x]), (u0, t[x]), (u0, t[x+1]), (u1, t[x+1])], [.8, .8, 1., 1.], [N(p, tt) for p, tt in zip(P4, (t[x], t[x], t[x+1], t[x+1]))])
+        if i % 2 == 0: path(m, 'trim', A[:-1], .16, .09, T('gilt'), .95, normal=np.column_stack(((c-A[:-1, :2])/np.hypot(*(c-A[:-1, :2]).T)[:, None], np.full(B, -.7))))
+    m.lathe('bronze', [*c, z+top], [(.0, -.30), (.10, -.26), (.22, -.10), (.30, .0)], 10)
+    return h
+
+
+def ceiling(room, look=None):
+    """Chooses what this storey can carry: vault, open roof, corbels or beams."""
+    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); g = room.poly; well = room.info.get('well'); g2 = g-well if well is not None else g; z = room.z+room.h; top = None; kind = q['ceil']
+    if room.roof in ('gable', 'hip', 'thatch', 'barrel') and not getattr(room, 'sealed', False):
+        if roofed(m, room, q, room.roof): return m, room.h
+    if room.info.get('dome'): return m, domed(m, room, q)
+    if kind == 'vault': top = vault(m, room, q)
+    if kind == 'corbel' and well is None: top = corbelled(m, room, q, spring=q.get('spring'))
+    if top is None:
+        if kind == 'painted': beams(m, room, g2, z, dict(q, painted='wine'), 1.1, (.24, .22), None, 'boards')
+        else: beams(m, room, g2, z, q, .85 if room.style != 'reed' else .6, (.16, .18) if room.style != 'reed' else (.10, .10), None, 'boards' if room.style != 'reed' else 'reeds')
+        top = room.h
+    if well is not None:          # the cut edge of the floor above
+        for p in pieces_of(well):
+            r = ring_of(p)
+            for a, b in zip(r, np.roll(r, -1, 0)):
+                mid = Point((a+b)/2)
+                if g.exterior.distance(mid) < .12: continue
+                L = math.dist(a, b); v = T('plain'); m.quad('trim' if q['rib'] != 'beam' else 'beam', [*a, z], [*b, z], [*b, z+.3], [*a, z+.3], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .15), (0, .15)], .8)
+    return m, top
+
+
+# ---------------------------------------------------------------------------------------------- stairs
+def stair(room, st, look=None):
+    """Treads, risers, the closed side, and a parapet or rail."""
+    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); stone = q['rib'] not in ('beam', 'reeds'); top = 'flag' if room.style == 'dres' else 'dressed' if stone else 'deck'; tone = np.array(q['foot'][1]) if stone and room.style == 'imperial' else np.ones(3); solids = []; v0, v1 = T('nosing'); z0 = st.z0
+    for ring, z, (p, r) in st.treads:
+        rise = st.flights[0][5]; m.poly(top, np.column_stack((ring, np.full(len(ring), z))), None if top != 'deck' else ring/2, .95*tone); L = math.dist(p, r); c = (np.mean(ring, 0)-(np.asarray(p)+r)/2)
+        a, b = np.asarray(p), np.asarray(r)
+        if (b-a)[0]*c[1]-(b-a)[1]*c[0] < 0: a, b = b, a
+        if stone: m.quad('trim', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, v0), (z % 1+L/4, v0), (z % 1+L/4, v1), (z % 1, v1)], tone)
+        else: m.quad('beam', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, 0), (z % 1+L/2, 0), (z % 1+L/2, .1), (z % 1, .1)], .7)
+    side = 'lime' if room.style == 'dres' else q['foot'][0]; stilt = not st.solid
+    for x, (a, b, zs, g, n, rise, p, r, u) in enumerate(st.flights):
+        w = (a-p)/np.hypot(*(a-p)); o = np.append(w*.004, 0); prof = []
+        for k in range(n): prof += [(k*g, zs+(k+1)*rise), ((k+1)*g, zs+(k+1)*rise)]
+        base = z0; ln = n*g; low = [(ln, base), (0, base)]
+        if stilt: low = [(ln, max(base, zs+n*rise-.34)), (min(ln, max(0, (base-zs+.34)/rise*g)), base), (0, base)] if zs-.34 < base else [(ln, zs+n*rise-.34), (0, zs-.34)]
+        pts = np.array([(0, zs)]+prof+low if zs > base+.01 else prof[:0]+[(0, zs)]+prof+low[:-1]); P = np.column_stack((a+u*pts[:, :1], pts[:, 1])); Q = P+o; U = np.stack([pts[:, 0], pts[:, 1]], 1)/TILE[side]; cw = u[0]*w[1]-u[1]*w[0]
+        m.poly(side, Q if cw < 0 else Q[::-1], U if cw < 0 else U[::-1], np.array([.8]*len(Q)))
+        if stilt:
+            A, B = (a, zs-.34), (b, zs+n*rise-.34); s0 = 0 if zs-.34 >= base else (base-zs+.34)/rise*g
+            if s0 < ln: c, d = p+u*s0, a+u*s0; zz = zs-.34+s0/g*rise; k = TILE['boards']; q4 = [[*c, zz], [*d, zz], [*b, B[1]], [*r, B[1]]]; m.quad(side if stone else 'boards', *(q4 if cw > 0 else q4[::-1]), None, .6)
+        # parapet or rail on the open side
+        t = .12
+        if x == 0 and st.open: a, p, zs, ln, n = a+u*g*st.open, p+u*g*st.open, zs+rise*st.open, ln-g*st.open, n-st.open
+        if stone:
+            H = .82; lo = np.array([[*(a+w*-t), zs], [*a, zs]]); k0, k1 = (0., ln)
+            for s, (off, sg) in enumerate(((0., 1), (-t, -1))):
+                A, B = a+w*off, b+w*off; q4 = [[*A, zs-.0], [*B, zs+n*rise], [*B, zs+n*rise+H], [*A, zs+H]]; L = math.hypot(ln, n*rise); v = T('fret'); f4 = [[*A, zs+H-.42], [*B, zs+n*rise+H-.42], [*B, zs+n*rise+H-.12], [*A, zs+H-.12]]; oo = np.append(w*sg*.012, 0)
+                m.quad(side, *(q4 if (cw < 0) == (sg > 0) else q4[::-1]), None, .92); f4 = [np.array(y)+oo for y in f4]; uv = [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])]; m.quad('trim', *(f4 if (cw < 0) == (sg > 0) else f4[::-1]), uv if (cw < 0) == (sg > 0) else uv[::-1], .95)
+            path(m, 'trim', [[*(a-w*t/2), zs+H-.02], [*(b-w*t/2), zs+n*rise+H-.02]], t+.08, .10, T('plain'), 1., normal=(0, 0, 1.))
+            for y, zz in ((a, zs), (b, zs+n*rise)):          # end posts
+                m.box('trim', [*(y-w*t/2), zz-.02], (.26, .26, H+.20), math.atan2(u[1], u[0]), .95, uv=[(0, T('mould')[0]), (.06, T('mould')[0]), (.06, T('mould')[1]), (0, T('mould')[1])])
+        else: rail(m, [*(a-w*.05), zs], [*(b-w*.05), zs+n*rise], q)
+        solids.append((a, b, p, r, zs, zs+n*rise))
+    return m, solids
+
+
+def rail(m, a, b, q, h=.9, step=.9):
+    """Timber rail between two points: posts, top rail, thin balusters."""
+    a, b = np.asarray(a, float), np.asarray(b, float); L = np.hypot(*(b-a)[:2]); n = max(1, round(L/1.6)); u = np.append((b-a)[:2]/L, 0); yaw = math.atan2(u[1], u[0]); H = np.array([0, 0, h])
+    for t in np.linspace(0, 1, n+1): m.box('beam', a+(b-a)*t, (.11, .11, h+.12), yaw, .9, skip='b', uv=[(0, 0), (.55, 0), (.55, .06), (0, .06)])
+    for y, w, d in ((h, .10, .07), (.14, .06, .05)): m.beam('beam', a+[0, 0, y], b+[0, 0, y], w, d, .95)
+    k = max(2, round(L/.17))
+    for t in np.linspace(0, 1, k+1)[1:-1]: p = a+(b-a)*t; m.beam('beam', p+[0, 0, .14], p+[0, 0, h-.03], .035, .035, .85, up=(1, 0, 0))
+
+
+def guard(room, q):
+    """Parapet round the wells in this floor, open where the flight arrives."""
+    m = Mesh(); q = dict(STYLE[room.style], **(q or {})); stone = q['rib'] not in ('beam', 'reeds'); mat = 'lime' if room.style == 'dres' else q['foot'][0]; runs = []
+    for st in room.info.get('below', []):
+        for p in pieces_of(st.well):
+            r = ring_of(p.simplify(.02)); a, b, zs, g, n, rise, pp, rr, u = st.flights[-1]
+            for x, y in zip(r, np.roll(r, -1, 0)):
+                mid = (x+y)/2; L = math.dist(x, y)
+                if L < .25 or room.poly.exterior.distance(Point(mid)) < .2: continue
+                if abs((mid-(b+rr)/2) @ u) < .1 and abs((y-x) @ u)/L < .3: continue       # where the last step meets the floor
+                runs.append((x, y))
+    for v in room.info.get('void', []): r = ring_of(v); runs += [(x, y) for x, y in zip(r, np.roll(r, -1, 0))]
+    for x, y in runs:
+        L = math.dist(x, y); u = (y-x)/L; o = np.array([u[1], -u[0]]); z = room.z
+        if stone:
+            t = .13; H = .86; A, B = x+o*t, y+o*t; k = TILE[mat]
+            for p, s, sg in ((x, y, 1), (B, A, 1)): m.quad(mat, [*p, z-.0], [*s, z], [*s, z+H], [*p, z+H], None, [.75, .75, .95, .95])
+            for p, s in ((x-o*.012, y-o*.012), (B+o*.012, A+o*.012)): v = T('fret'); m.quad('trim', [*p, z+.40], [*s, z+.40], [*s, z+.70], [*p, z+.70], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])], .95)
+            path(m, 'trim', [[*(x+o*t/2), z+H-.02], [*(y+o*t/2), z+H-.02]], t+.08, .10, T('plain'), 1., normal=(0, 0, 1.))
+            for p in (x, y): m.box('trim', [*(p+o*t/2), z], (.24, .24, H+.16), math.atan2(u[1], u[0]), .95, skip='b', uv=[(0, T('mould')[0]), (.06, T('mould')[0]), (.06, T('mould')[1]), (0, T('mould')[1])])
+        else: rail(m, [*(x+o*.07), z], [*(y+o*.07), z], q)
+    room.info['guards'] = runs; return m
