@@ -27,8 +27,9 @@ class Room:
                 raise ValueError(f'{name}: zone {z} has no entry')
         for s in zones.values():                       # a wall always reaches its ceiling
             c = s.get('ceil')
-            if '_style' in makers and c and c[0] != 'vault' and c[1] - s.get('z', 0) > makers['_style'](s['wall'])['h'] + .005:
-                s['wall'] = f"{s['wall'].split(':')[0]}:{round(c[1] - s.get('z', 0), 2)}"
+            up = c and c[0] != 'vault' and c[1] - s.get('z', 0) + makers.get('_bed', {}).get(c[0], 0)      # and the boards laid over its joists
+            if up and '_style' in makers and up > makers['_style'](s['wall'])['h'] + .005:
+                s['wall'] = f"{s['wall'].split(':')[0]}:{round(up, 2)}"
         self.open = {frozenset(o) for o in open}
         self.pieces, self.items, self.feat, self.holes, self.skip = {}, [], {}, [], set()
         self.meta = dict(views={})

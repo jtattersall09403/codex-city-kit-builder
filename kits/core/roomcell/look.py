@@ -20,7 +20,7 @@ def material(name, tex, cutouts=('screen', 'tree')):
     if name in ('glass', 'sky'):
         e = N('ShaderNodeEmission')
         e.inputs[0].default_value = (1, .78, .50, 1) if name == 'glass' else (.75, .88, 1, 1)
-        e.inputs[1].default_value = 5 if name == 'glass' else 7
+        e.inputs[1].default_value = 1.9 if name == 'glass' else 4
         L(e.outputs[0], out.inputs[0])
         return m
     b = N('ShaderNodeBsdfPrincipled')

@@ -92,25 +92,36 @@ def near(lab, lo, p, r=.75, up=.45):
 
 
 def lights(room, most=None):
-    """Grant lights in order of worth until a spot would be reached by too many. The rest keep their flame and throw no light."""
+    """Grant fires first, then the light that shows most of what is still dim, until a spot would be reached by too many. The rest keep their flame and throw no light."""
     cells = room.spots()
     count = np.zeros(len(cells), int)
     out = []
     ks = [dict(k, kind='well' if k.get('down') else k['role']) for k in room.sockets() if k['role'] in LIGHTS]
-    order = dict(fire=0, cold=0, flame=1, well=2, daylight=3)      # what a person lives by after dark comes first
+    order = dict(fire=0, cold=0, well=.2, flame=1, daylight=3)      # what a person lives by after dark comes first
     rank = {}                                          # the first window or roof well of a floor comes before its lamps
     for k in sorted(ks, key=lambda k: (-k.get('w', 1), k['at'])):
         f = k['kind'] in ('well', 'daylight'), round(k['at'][2] / 3.66 - .3)
-        rank[id(k)] = .5 if f[0] and f not in rank else order[k['kind']]
+        rank[id(k)] = .5 if k['kind'] == 'daylight' and f not in rank else order[k['kind']]
         rank[f] = 1
-    for k in sorted(ks, key=lambda k: (rank[id(k)], k['at'])):
+    left = sorted(ks, key=lambda k: (rank[id(k)], k['at']))
+    far = lambda k: np.linalg.norm(cells - np.array(k['at']), axis=1) / k.get('reach', LIGHTS[k['kind']][0])
+    away = {id(k): far(k) for k in left}
+    dim = np.ones(len(cells), bool)
+    used = [np.array(a['at']) + (0, 0, 1) for a in room.areas if not a['use'].startswith('store')]
+    near_ = lambda k: {i for i, a in enumerate(used) if np.linalg.norm(a - k['at']) < 4.55} if k['kind'] in ('fire', 'flame', 'cold') else set()
+    lamp = {id(k): near_(k) for k in left}
+    want = set(range(len(used)))
+    while left:                                        # fires, then a flame for each part used after dark, then whatever shows most that is still dim
+        k = left.pop(0) if left[0]['kind'] in ('fire', 'cold', 'well') else left.pop(max(range(len(left)), key=lambda i: (len(want & lamp[id(left[i])]), (dim & (away[id(left[i])] < .8)).sum(), -i)))
         reach, power, colour, shadow = LIGHTS[k['kind']]
         reach = k.get('reach', reach)
         p = np.array(k['at'])
-        hit = np.linalg.norm(cells - p, axis=1) < reach
+        hit = away[id(k)] < 1
         if k['kind'] == 'flame' and any(o['kind'] == 'flame' and np.linalg.norm(p - o['at']) < 2.6 for o in out) or (count[hit] >= MOST).any():
             continue
         count += hit
+        dim &= away[id(k)] >= .8
+        want -= lamp[id(k)]
         out.append(dict(kind=k['kind'], at=[round(float(v), 3) for v in p], radius=reach, power=power, colour=colour,
                         shadow=bool(shadow and sum(o['shadow'] for o in out) < 2), yaw=round(k['yaw'], 4)))
     return out, int(count.max()) if len(count) else 0

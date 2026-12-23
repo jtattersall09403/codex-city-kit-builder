@@ -276,13 +276,13 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
                 a, b = sorted((c + s_ * w / 2, c + s_ * (w / 2 - q)))
                 p.box('slab', a, y - .02, z0 + h - zz, b, y + .14, z0 + h - (0 if i == 0 else (.20, .38)[i - 1]), .012, 'Y')
     if kind == 'slot':
-        k = max(1, round(w / .3) - 1)
+        k = max(1, round(w / .42) - 1)
         for i in range(k):
             x = c + (i + 1) * w / (k + 1) - w / 2
             p.box('slab', x - .045, y + .16, z0, x + .045, y + .27, z0 + h, .012, 'Zz')
     elif kind == 'reed':
         p.face('screen', [(c - w / 2, y + .1, z0), (c + w / 2, y + .1, z0), (c + w / 2, y + .1, z0 + h), (c - w / 2, y + .1, z0 + h)], uv=[(0, 0), (1, 0), (1, h / (2 * U)), (0, h / (2 * U))])
-    p.box('slab', X0 - .06, -.07, Z0 - .11, X1 + .06, .02, Z0, .014, 'Y')
+    p.box('slab', X0 - .06, -.088, Z0 - .11, X1 + .06, .02, Z0, .014, 'Y')
     p.socket('daylight', c, .1, z0 + h / 2, 0, w=w, h=h)
     _hull_wall(p, n * U, s['h'])
     return p
@@ -524,7 +524,7 @@ def beam(kind, n, band='wave', ph=0):
                     _paint(p, band, 0, L, .145, -w + .06, _ph(p) * U)
                 _row(p, 'slab', 0, L, -w - .012, -w + .10, 0, .135, each=1.1, c=.03, skip='Y<>', tint=(.92, .88, .84))
                 p.strip('trim', B['mould'], 0, L, [(-w + .06, .145 + min(o, .34)), (-w - .03, .52), (-w - .03, .66)], tint=(.8, .77, .74))
-        p.face('slab', [(0, w, 0), (L, w, 0), (L, -w, 0), (0, -w, 0)], tint=(.70, .66, .62))
+        p.face('slab', [(0, w - .02, .014), (L, w - .02, .014), (L, .02 - w, .014), (0, .02 - w, .014)], tint=(.70, .66, .62))
         p.solid(0, -w, 0, L, w, .66)
     else:
         r = .15
@@ -1149,7 +1149,7 @@ def oven(w=1.5, soot=1):
     p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
     p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
     p.solid(-.24, -.4, z0 + R - .1, .24, 0, 3.6)
-    p.socket('fire', 0, -d - .16, z0 + .16, 0, bed=[d * .38 + .16, -.15])      # its light stands at the mouth, its flame inside
+    p.socket('fire', 0, -d - .16, z0 + .16, 0, bed=[d * .38 + .16, -.15], reach=4.8 if w < 1.3 else 6.5)      # its light stands at the mouth, its flame inside
     p.socket('work', 0, -d - .85, 0, 0, w=w + .3, d=.9)
     return p
 
@@ -1166,7 +1166,7 @@ def firepit(r=.62):
             p.box('slab', -w / 2, -.12, 0, w / 2, .13, .19 + .03 * p.rng.random(), .03, 'z', tint=(t, t * .97, t * .93))
     s = .5 / 2
     pts = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), .03) for i in range(n)]
-    p.face('bits', pts, uv=[(.25 + .2 * x / r, .25 + .2 * y / r) for x, y, _ in pts], tint=(.30, .26, .24))
+    p.face('slab', pts, tint=(.13, .12, .115))         # ash
     p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
     p.socket('fire', 0, 0, .04, 0)
     return p
@@ -1324,7 +1324,7 @@ def lantern(drop=.9):
     return p
 
 
-MAKERS = {'_style': style, 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
+MAKERS = {'_style': style, '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
           **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
                                   ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}
