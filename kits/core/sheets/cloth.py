@@ -16,7 +16,8 @@ from .field import ease, mix, noise
 from .masonry import lin
 
 METRES = 4.
-# edge: dagged (points), scallop, straight, fringe, tongue (one long point), hide. pattern after a colon: stripe, band, step, plain.
+# edge: dagged (points), scallop, straight, fringe, tongue (one long point), hide. pattern after a colon: stripe, band, step, plain, or
+# rich: woven all over in bands of diamonds, teeth and lines, three tones, for a people who dye and trade.
 
 
 @dataclass(frozen=True)
@@ -93,6 +94,22 @@ def cloth(look=Cloth(), n=1024):
             band = _steps(x, (y - .58) / .20, 12)
             c = mix(c, e, ease(band, .02, .06) * (1 - ease(band, .42, .46)))
             c = mix(c, e, ease(np.abs(y - .58), .215, .22) * (1 - ease(np.abs(y - .58), .24, .245)))
+        elif pattern == 'rich':
+            third = (g + (e - g) * .42) * np.array((1.05, .9, .85), 'f4')
+            for lo, hi, how, times in ((.05, .15, 'teeth', 32), (.20, .40, 'step', 16), (.45, .53, 'teeth', 40), (.57, .80, 'step', 12)):
+                v = (y - lo) / (hi - lo)
+                on = ease(v, 0, .03) * (1 - ease(v, .97, 1))
+                c = mix(c, g * .55, .8 * on)
+                if how == 'step':
+                    d = _steps(x, (v - .5) * 2, times)
+                    c = mix(c, third, on * ease(d, .10, .16)); c = mix(c, e, on * ease(d, .10, .16) * (1 - ease(d, .34, .40))); c = mix(c, e, on * ease(d, .72, .78))
+                    d = _steps(x + .5 / times, (v - .5) * 2, times)
+                    c = mix(c, e * .8, on * ease(d, .62, .68))
+                else:
+                    q_ = np.abs((x * times) % 1 - .5) * 2
+                    c = mix(c, e, on * ease(q_ - v, .0, .08)); c = mix(c, third, on * (1 - ease(q_ - v + .45, .0, .08)))
+                for edge_ in (lo - .012, hi + .012):
+                    c = mix(c, e, 1 - ease(np.abs(y - edge_), .004, .008))
         hem = 1 - ease(np.abs(inside - .035), .010, .016)
         if edge != 'fringe':
             c = mix(c, e, .85 * hem)

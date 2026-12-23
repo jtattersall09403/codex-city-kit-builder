@@ -55,6 +55,9 @@ class Metal:
 IRON = Metal()
 BRONZE = Metal(base=(92, 63, 34), bright=(190, 142, 76), skin=(50, 36, 24), blows=0., dents=.3, drawn=.2, chased=.6, gloss=.95)
 LEAD = Metal(base=(84, 86, 88), bright=(128, 130, 132), skin=(66, 67, 66), blows=0., drawn=.1, chased=.2, pits=.2, rub=.15, gloss=.25)
+# Gold leaf over a domed cap or a finial: smooth, soft lights, a warm brown where the leaf has worn to its size. Real gold is dark in a
+# diffuse sheet and lit by its shine; paint it yellow and it reads as plastic.
+GILT = Metal(base=(150, 104, 40), bright=(226, 178, 88), skin=(92, 58, 28), blows=0., dents=.15, drawn=.1, chased=.35, pits=.15, skinned=.35, rub=.5, gloss=1.)
 of = replace
 
 

@@ -70,11 +70,11 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Gideon | none | none | none | none | nothing |
-| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, masonry, metal, trim, wood | craft, hoist | cloth (3); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1); weather (2) |
-| Tsonac, inside | dds, nif | viewer | field, masonry, trim, wood | weather | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, dds, mesh, nif, shade, show | none | fibre, field, metal, stone, wood | craft, hoist, parts | cloth (2); fibre (1); leaves (1); metal (2); noise (1); relief (1); stone (1); tiles (1); timber (2); joinery (1) |
-| Thorn, inside | dds, inside, mesh, nif | none | masonry, metal, stone, wood | parts | fibre (1); glass (1); noise (1); stone (1); openings (1) |
+| Gideon | none | shade | none | none | nothing |
+| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, masonry, metal, trim, wood | craft, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
+| Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | fire, weather | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, field, masonry, metal, roof, stone, wood | craft, faces, fire, hoist, parts | cloth (1); fibre (1); leaves (1); metal (2); noise (1); relief (1); stone (1); timber (2); gear (1); joinery (2) |
+| Thorn, inside | dds, inside, mesh, nif | none | masonry, metal, stone, wood | parts | fibre (1); glass (1); noise (1); openings (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 

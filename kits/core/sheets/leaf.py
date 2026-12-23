@@ -18,9 +18,15 @@ from .field import noise
 from .masonry import lin
 
 METRES = 2.
-CELLS = {k: (i % 4 / 4, i // 4 / 2, i % 4 / 4 + .25, i // 4 / 2 + .5) for i, k in enumerate(
-    ('bush', 'fern', 'grass', 'palm', 'flower', 'ivy', 'curtain', 'beard'))}
-HANG = ('flower', 'ivy', 'curtain', 'beard')
+PLANTS = ('bush', 'fern', 'grass', 'palm', 'flower', 'ivy', 'curtain', 'beard')        # and 'broad' and 'bloom': see Leaf.plants
+
+
+def cells(look=None):
+    return {k: (i % 4 / 4, i // 4 / 2, i % 4 / 4 + .25, i // 4 / 2 + .5) for i, k in enumerate(look.plants if look else PLANTS)}
+
+
+CELLS = cells()
+HANG = ('bloom', 'flower', 'ivy', 'curtain', 'beard')
 
 
 @dataclass(frozen=True)
@@ -34,6 +40,7 @@ class Leaf:
     full: float = 1.                    # how many
     dry: float = .15                    # share of dry leaves
     flowers: float = .5
+    plants: tuple = PLANTS              # any eight. 'broad' is a clump of wide leaves from the ground, 'bloom' a wall of flowers
     seed: int = 1
 
 
@@ -83,7 +90,7 @@ def leaf(look=Leaf(), n=1024):
             d.line(pts, fill=v, width=max(1, int(w)), joint='curve')
 
     W, T = k / 4, k / 2                                     # one cell, in pixels: W is half a metre
-    for name, (u0, v0, _, _) in CELLS.items():
+    for name, (u0, v0, _, _) in cells(look).items():
         x0, y0 = u0 * k, v0 * k
         box = (x0 + 8, y0 + 8, x0 + W - 8, y0 + T - 8)
         cx, foot, top = x0 + W / 2, y0 + T - 10, y0 + 9
@@ -111,6 +118,23 @@ def leaf(look=Leaf(), n=1024):
         elif name == 'grass':
             for z in np.sort(r.random(N(150))):
                 blade(x0 + W * r.uniform(.10, .90), foot, -np.pi / 2 + r.normal(0, .10), T * r.uniform(.45, .97), W * .011, z, bend=r.normal(0, .38), box=box)
+        elif name == 'broad':
+            for z in np.sort(r.random(N(46))):
+                a = r.uniform(-1.2, 1.2)
+                blade(cx + W * r.uniform(-.10, .10), foot - T * r.uniform(0, .08), -np.pi / 2 + .75 * a, T * r.uniform(.42, .86) * (1 - .35 * abs(a) / 1.2), W * .055, z, bend=.45 * a, box=box)
+        elif name == 'bloom':                               # masses of flower that spill down a wall, with leaf between them
+            lobes = [(r.uniform(.22, .78), r.uniform(.10, .72), r.uniform(.14, .24), r.uniform(.09, .20)) for _ in range(9)] + [(.5, .10, .42, .10)]
+            for z in np.sort(r.random(N(3200))):
+                u, v = r.random(2)
+                if max(1 - ((u - a) / b) ** 2 - ((v - c) / d) ** 2 for a, c, b, d in lobes) < .2 + .4 * r.random():
+                    continue
+                x, y, t = x0 + W * u, y0 + T * v, r.uniform(0, 6.28)
+                if r.random() > .35 + look.flowers * .55:
+                    blade(x, y, t, W * .085, W * .018, z * .6, box=box)
+                    continue
+                c = np.clip(np.array(look.bloom) * (.55 + .6 * z) * r.uniform(.9, 1.15), 0, 255)
+                for j in range(3):
+                    blade(x, y, t + j * 2.09, W * .050, W * .017 / look.broad, z, c, box=box)
         elif name == 'palm':                                # one frond, seen from above, foot at the bottom
             t = np.linspace(0, 1, 46)
             px, py = cx + W * .05 * np.sin(2 * t), foot - T * .96 * t
