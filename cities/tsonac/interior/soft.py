@@ -179,12 +179,12 @@ def cushion(p, w, d, h, at=(0, 0, 0), a=0., cloth='blanket-a', tint=WHITE):
             grid(p, 'soft', q, lambda i, j: cell(cloth, j / m * .5 + .2, .42 + .40 * i / n), np.asarray(tint) * (1 if s > 0 else .6))
 
 
-def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='blanket-a', seed=0, tint=WHITE, gather=.16, soft=.034):
+def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='blanket-a', seed=0, tint=WHITE, gather=.16, soft=.034, rail=0.):
     """A blanket thrown over a bed `bed` wide whose top is `top` high, lying across it: it follows the bed over both edges and hangs in folds, which are
     shallow on top and deep at the fringe. `down` is how far it hangs at -x and at +x; z0 is the least height its fringe may have."""
     r = np.random.default_rng(seed)
     e = bed / 2
-    rad = .035
+    rad = .035                                          # `rail`: how far the frame stands out past the mattress, for the cloth to clear
     parts = [(-e - .012, -down[0]), (-e - .016, -down[0] * .66), (-e - .014, -down[0] * .33), (-e - .006, -.035), (-e + rad * .8, .004), (-e * .55, .012), (0, .006), (e * .55, .012), (e - rad * .8, .004), (e + .006, -.035), (e + .014, -down[1] * .33),
              (e + .016, -down[1] * .66), (e + .012, -down[1])]
     m, n = len(parts), 14
@@ -200,7 +200,7 @@ def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='b
             lie = (.004 + .5 * soft * (1 + wave)) * (1 - min(1, hang * 3))
             draw = 1 - gather * min(1, hang * 1.6) - .06 * sin(pi * (i / (m - 1)))
             rag = .022 * sin(1.7 * i + ph[1]) * (abs(t) * 2) ** 3        # no edge of it lies straight
-            q[i, j] = (x + side * (.008 + .042 * min(1, hang * 1.4) * (1 + wave)), y + t * wide * draw + rag + slew * x / e * .5 + .012 * hang * sin(9 * t + ph[2]), max(top + z + lie + (.018 * sin(7 * t + ph[2]) * hang if i in (0, m - 1) else 0), z0))
+            q[i, j] = (x + side * (rail * min(1, hang * 6 if hang else 0) + .006 + .025 * min(1, hang * 1.4) * (1 + wave)), y + t * wide * draw + rag + slew * x / e * .5 + .012 * hang * sin(9 * t + ph[2]), max(top + z + lie + (.018 * sin(7 * t + ph[2]) * hang if i in (0, m - 1) else 0), z0))
             dark[i, j] *= 1 - .34 * (1 - (wave + 1) / 2) * (.25 + .30 * min(1, soft / .03) * (hang == 0) + .75 * min(1, hang * 2))
     k = m // 2                                          # each half of it is an end of the same cloth, its fringe at the bottom
     for lo, hi, sg in ((0, k, 1), (k, m - 1, -1)):
@@ -244,7 +244,7 @@ def folded(p, w, d, h=.036, layers=3, at=(0, 0, 0), a=0., cloth='blanket-b', tin
                 p.face('soft', e if nrm else e[::-1], uv=uv if nrm else uv[::-1], tint=np.asarray(tint) * .62)
 
 
-def pelt(p, bed, top, y, w=.95, l=1.45, down=.2, a=0., tint=WHITE, seed=0):
+def pelt(p, bed, top, y, w=.95, l=1.45, down=.2, a=0., tint=WHITE, seed=0, rail=0.):
     """A skin laid over the bed's foot, its flanks hanging at the sides. Its spine lies along x, or along y with a=pi/2."""
     r = np.random.default_rng(seed)
     m, n = 12, 8
@@ -257,7 +257,7 @@ def pelt(p, bed, top, y, w=.95, l=1.45, down=.2, a=0., tint=WHITE, seed=0):
             over = max(0, abs(x) - e + .02)
             s = 1 if x > 0 else -1
             bend = min(over, .05)
-            q[i, j] = (s * (min(abs(x), e - .02) + bend * .62 + .012 * (over > .05) * (1 + sin(8 * yy + s))), y + yy, top + .012 + .006 * sin(6 * x + 4 * yy + seed) - max(0, over - .02))
+            q[i, j] = (s * (min(abs(x), e - .02) + bend * .62 + rail * min(1, over / .07) + .012 * (over > .05) * (1 + sin(8 * yy + s))), y + yy, top + .012 + .006 * sin(6 * x + 4 * yy + seed) - max(0, over - .02))
     grid_part(p, q, 0, m, lambda i, j: cell('skin', j / n, i / m), np.broadcast_to(np.asarray(tint, 'f8'), q.shape))
 
 

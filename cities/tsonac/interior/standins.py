@@ -1,6 +1,6 @@
 """What the pictures show where the game's own furniture and loose things will stand. Never exported.
 
-The held pieces cannot be drawn here, so each is its measured outline in the cloth, clay or wood it is made of, and each `goods` row is a few plain bowls,
+Pieces of our own make (beds.py) are drawn as they are. The held pieces cannot be drawn here, so each is its measured outline in the cloth, clay or wood it is made of, and each `goods` row is a few plain bowls,
 jars, bundles and scrolls. skyrim-argonia lays the real ones.
 """
 from math import cos, pi, sin
@@ -87,6 +87,13 @@ def furniture(room, record):
     for t in room.things.values():
         if t.piece.get('run'):
             _run(p, t)
+            continue
+        if t.piece.get('form', '').startswith('made:tsonac:'):       # our own: the very model that is exported
+            from interior import beds
+            c, s = cos(t.pose[3]), sin(t.pose[3])
+            R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+            for m, faces in beds.bed(t.row['piece']).tri.items():
+                p.tri.setdefault(m, []).extend((q @ R + t.pose[:3], uv, n @ R, k) for q, uv, n, k in faces)
             continue
         mat, tint = OF.get(t.row['piece'], ('timber', (.92, .84, .74)))
         ls = t.layers()

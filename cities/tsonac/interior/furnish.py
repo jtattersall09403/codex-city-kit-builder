@@ -140,9 +140,29 @@ def elder_west():
 ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)      # furnish_more adds the other 25 at the foot of this file
 
 
+# Whose beds they are (beds.py): no two in a room alike, and no two houses the same pair.
+OPEN, GUEST = 'pegged bed left open', 'pegged bed for a guest'
+OWN = {'*': ('pegged bed', OPEN), 'TreeMindersHall': ('stepped bed', GUEST), 'ElderWest': ('stepped bed', OPEN), 'ElderEast': ('stepped bed', 'pegged bed'), 'DreamLodgings': ('stone bed for a guest', 'stone bed'),
+       'HighWatch': ('stone bed', 'stone bed for a guest'), 'LowWatch': ('stone bed', 'stone bed for a guest'), 'MasonWest': ('pegged bed', GUEST), 'MasonEast': (OPEN, 'pegged bed'), 'GamMeeshHouse': ('pegged bed', OPEN),
+       'QuarryHouse': ('pole bed left open', GUEST, 'pole bed', OPEN), 'QuarryBunks': ('pole bed left open', 'stone bed for a guest', 'stone bed'), 'HuntersHouse': ('pole bed', 'pole bed left open', GUEST),
+       'RaftStore': ('pole bed', 'pole bed left open'), 'Wheelwright': (OPEN,), 'CaravanHouse': ('pegged bed', 'pole bed left open', GUEST, OPEN), 'QuayHouse': ('stepped bed', GUEST, 'pegged bed', OPEN),
+       'CarversHomes': (OPEN, 'pegged bed', 'pole bed left open', GUEST), 'MarketHomes': ('pegged bed', OPEN, GUEST), 'SapSeller': ('pegged bed', GUEST)}
+
+
+# What Skyrim's rooms of the same kind say of how full each should be. The rest are homes.
+KIND = dict(TreeMindersHall='hall', ListeningRoom='temple', Xanmeer='temple', HighWatch='guard', LowWatch='guard', DreamLodgings='inn', QuayHouse='inn', CartStore='store', ApothecaryStores='store', RaftStore='store',
+            SmokeHouse='works', CarversYard='works', Wheelwright='works', QuarryHouse='guard', QuarryBunks='guard', CaravanHouse='office', FruitReturn='shop', SapSeller='shop', CookRow='works')
+
+
 def base(name):
     """What the room must have, as written here by hand."""
-    return ROOMS[name]()
+    f = ROOMS[name]()
+    kinds, n = OWN.get(name, OWN['*']), 0
+    for q in f['things']:
+        if q.get('role') == 'bed':
+            q['piece'] = kinds[n % len(kinds)]
+            n += 1
+    return f
 
 
 def whole(name):
@@ -165,7 +185,7 @@ def spared(name, rec, f):
 
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
-    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
+    f = dict(room=name, kind=KIND.get(name, 'home'), about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
     f['left_free'] = spared(name, rec, f)
     f['fixed'] = {'Hides': 'tied to the smoking poles, over head height and out of reach', 'Trays': 'pegged into their rack'}
     solid = [(c, s, R) for c, s, R in boxes(r)]

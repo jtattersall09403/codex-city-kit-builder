@@ -18,7 +18,8 @@ sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
 WORK = ROOT.parent / 'work/tsonac'
 os.environ.setdefault('NIFLY', str(ROOT.parent / 'work/nifly'))
 (ROOT / 'work/scratch').mkdir(parents=True, exist_ok=True)            # the model writer is compiled there
-from interior import furnish, needs
+from furnish import check as C
+from interior import beds, furnish, needs
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
@@ -179,18 +180,20 @@ def main(out=WORK / 'draft'):
                 seen[k] = h
             where[n, key] = k
             pieces[k] = p
+    made = {q['model']: beds.bed(w) for w, q in C.table()['pieces'].items() if q.get('form', '').startswith('made:tsonac:')}      # furniture of our own, placed by furnish.json
+    pieces.update(made)
     print(len(laid), 'rooms', len(pieces), 'models', round(time.time() - t0, 1), 's', flush=True)
     mesh = out / 'Data/meshes/Argonia/Tsonac'
     shutil.rmtree(mesh, ignore_errors=True)
     got = nif.write([model(p, mesh / f'{k}.nif') for k, p in pieces.items()], FOLDER, LOOKS)
     print('models written', round(time.time() - t0, 1), 's', flush=True)
     used = {n: sorted({m for key, *_ in r.items for m in r.pieces[key].tri}) for n, r in laid.items()}
-    tex = sheets(out, set().union(*used.values()))
+    tex = sheets(out, set().union(*used.values(), *(p.tri for p in made.values())))
     size = Counter()
     for f, (_, _, b) in tex.items():
         size[f.split('.')[0].removeprefix('TsoIn_').removesuffix('_n').removesuffix('_g')] += b
     print('sheets', len(tex), round(sum(size.values()) / 2 ** 20, 1), 'MB', round(time.time() - t0, 1), 's', flush=True)
-    bases = {k: dict(edid=k, sig='STAT', model=f'{FOLDER}\\{k}.nif', obnd=bounds(p)) for k, p in sorted(pieces.items())}
+    bases = {k: dict(edid=k, sig='FURN' if k in made else 'STAT', model=f'{FOLDER}\\{k}.nif', obnd=bounds(p)) for k, p in sorted(pieces.items())}
     counts = dict(rooms=len(laid), models=len(pieces), sheets={m: round(b / 2 ** 20, 2) for m, b in sorted(size.items())}, perRoom={},
                   pieces={k: got[k] for k in sorted(got)})
     shutil.rmtree(DRAFT, ignore_errors=True)

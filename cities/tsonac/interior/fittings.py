@@ -363,8 +363,8 @@ def vat(r=.40, h=.92, lid=1):
     p = Piece(f'Vat-{int(r * 100)}-{int(h * 100)}-{lid}')
     g, k, n = p.rng, 9, 20
     for i in range(k):
-        with p.at(r * .97 * cos(2 * pi * i / k), r * .97 * sin(2 * pi * i / k), 0, a=2 * pi * i / k + g.uniform(-.12, .12)):
-            p.box('slab', -.075, -r * .32, 0, .075 + g.uniform(0, .03), r * .32, .11 + g.uniform(0, .06), .024, 'z', jit=.014, taper=.012, tint=(g.uniform(.76, .92),) * 3)
+        with p.at((r - .055) * cos(2 * pi * i / k), (r - .055) * sin(2 * pi * i / k), 0, a=2 * pi * i / k + g.uniform(-.12, .12)):
+            p.box('slab', -.075, -r * .32, 0, .070 + g.uniform(0, .015), r * .30, .11 + g.uniform(0, .06), .024, 'z', jit=.014, taper=.012, tint=(g.uniform(.76, .92),) * 3)
     prof = [(.66, .02), (.80, .12), (.93, .30), (1., .52), (.985, .68), (.90, .81), (.79, .88), (.765, .905), (.80, .925), (.875, .945), (.905, .965), (.89, .99), (.85, 1.0), (.80, .985), (.775, .95), (.76, .86)]
     t = 2 * pi * np.arange(n + 1) / n
     wob = lambda a, z: 1 + .010 * sin(2 * a + 3 * z) + .006 * sin(5 * a + 1)
@@ -418,8 +418,10 @@ def vat(r=.40, h=.92, lid=1):
 def quern(w=.72):
     """A grinding slab: a block with its top worn to a hollow by years of the roller that lies across it, a lip cut for the meal to run over."""
     p = Piece(f'Quern-{int(w * 100)}')
-    h, a, b = .50, w / 2, w / 2 + .10
-    p.box('slab', -a, -b, 0, a, b, h - .06, .035, 'zZ', jit=.014, taper=.025, tint=(.86, .82, .76))
+    h, a, b = .50, w / 2, w / 2 + .06
+    p.box('slab', -a, -b, h - .24, a, b, h - .06, .035, 'Z', jit=.010, tint=(.90, .86, .80))
+    for y in (-b + .13, b - .13):                        # it stands on two feet cut from the same block
+        p.box('slab', -a + .05, y - .10, 0, a - .05, y + .10, h - .225, .030, 'zZ', jit=.012, taper=-.018, tint=(.80, .76, .70))
     n, m = 8, 10
     q, c = np.zeros((m + 1, n + 1, 3)), np.ones((m + 1, n + 1, 3))
     for i in range(m + 1):

@@ -115,7 +115,7 @@ def low_watch():
         bed(1, 'the gate watch', 'by the lamp, first out of the door'), bed(2, 'the cistern watch', 'by the cistern they answer for', serves=['watch-beds']),
         t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .42}, 'dice, bread and the gate book', user=me, serves=['thorn-gate'], must=True),
         seat('seat-1', 'table', 'left', 'the gate watch'), seat('seat-2', 'table', 'front', 'the cistern watch'),
-        on('seized', CHEST, 'e', 'A', .72, 'what was taken at the gate', 'container', owner=me, contents='stock', lock=2, must=True),
+        on('seized', CHEST, 'e', 'A', .5, 'what was taken at the gate', 'container', owner=me, contents='stock', lock=2, must=True),
         t('water', 'wide jar', 'store', {'corner': 'ne', 'in': 'zone:A', 'back': 'e'}, 'drinking water'),
         hung('cloaks', 'cloak pegs', 'w', 'A', .08, 1.55, 'wet cloaks, near no bed'), hung('sign', 'woven star', 'w', 'A', .85, 1.75, 'nailed up by somebody\'s mother'),
         
@@ -249,16 +249,17 @@ def market_homes():
 
 
 def quarry_house():
-    """The crew's lodge. Four sleep in two built bunks on their own woven mats, one pair at each end so that two shifts do not wake each other. They eat in the middle
+    """The crew's lodge. Four sleep in lashed beds, one in each corner, a pair to each end so that two shifts do not wake each other. They eat in the middle
     and share one chest; everything else is boots, picks and rope."""
     crew = 'the crew'
     return dict(things=[
+        bed(1, crew, 'the west end, for the shift that is up first'), bed(3, crew, 'under the packs'), bed(2, crew, 'the east end, for the late shift'), bed(4, crew, 'nearest the warm wall'),
         on('table', 'work table', 's', 'A', .63, 'the crew eats together once a day', 'table', user=crew, must=True), t('bench', 'bench', 'seat', {'at': 'table', 'side': 'front'}, 'one long seat for four', user=crew, must=True),
-        on('crew-chest', CHEST, 'e', 'A', .3, 'wages, held in common', 'container', owner=crew, contents='household', lock=2, must=True),
-        on('boots', 'open shelf', 's', 'A', .97, 'boots and gloves dry here', user=crew, must=True), by('rope', 'wide basket', 'boots', 'left', 'rope and wedges', 's', 'A'), on('food', BARREL, 's', 'A', .1, 'the crew\'s meal', 'container', owner=crew, contents='food', lock=0),
+        on('crew-chest', CHEST, 'n', 'A', .3, 'wages, held in common', 'container', owner=crew, contents='household', lock=2, must=True),
+        on('boots', 'open shelf', 's', 'A', .8, 'boots and gloves dry here', user=crew, must=True), by('rope', 'wide basket', 'boots', 'left', 'rope and wedges', 's', 'A'), on('food', BARREL, 's', 'A', .2, 'the crew\'s meal', 'container', owner=crew, contents='food', lock=0),
         by('water', 'tall jar', 'food', 'left', 'water', 's', 'A'), hung('packs', 'cloak pegs', 's', 'A', .24, 1.55, 'packs'), 
         goods('meal', 'table', 'kitchen', crew, 'full', 'one pot and four bowls'), goods('gear', 'boots', 'tools', crew, 'full', 'boots, gloves and wedges'), goods('keepsakes', 'shelf-1', 'household', crew, 'some', 'a carved toy, a flute, a letter')],
-        left_free=[free('walk', 'zone:A', 'the walk between the bunks')])
+        left_free=[free('walk', 'zone:A', 'the walk between the beds')])
 
 
 def quarry_bunks():
@@ -266,6 +267,7 @@ def quarry_bunks():
     what the quarry lends out."""
     me = 'the porters'
     return dict(things=[
+        *(bed(i, me, w) for i, w in ((1, 'the first stall'), (2, 'the second'), (3, 'past the table'), (4, 'the last, by the lodger'))),
         bed('spare-bed', 'a lodger', 'by the fire and out of the stalls, for whoever the rain keeps'),
         on('loan', CHEST, 'w', 'A', .1, 'gloves, lamps and hooks lent to porters', 'container', owner='the quarry', contents='stock', lock=1, must=True), by('ropes', 'wide basket', 'loan', 'right', 'coiled rope', 'w', 'A'),
         on('table', 'work table', 'n', 'A', .505, 'the middle stall has no bed: they eat there at any hour', 'table', user=me, must=True), 
@@ -327,13 +329,14 @@ def listening_room():
 
 
 def dream_lodgings():
-    """A place for families for a night or two. The bays have built beds with their mats, so all that is added is a mat and a place for
+    """A place for families for a night or two. Each bay has its stone bed, so all that is added is a mat and a place for
     baggage in each; food, seats and warmth are shared by the door."""
     me, need = 'the tree-minders', ['dream-visitors']
     return dict(things=[
+        *(bed(i, 'whoever comes to dream', f'the {w} bay') for i, w in ((1, 'west'), (2, 'middle'), (3, 'east'))),
         t('bag-1', 'lidded basket', 'store', {'against': 'w', 'in': 'zone:B', 'along': .9}, 'a family\'s baggage'), t('bag-2', 'wide basket', 'store', {'corner': 'nw', 'in': 'zone:D', 'back': 'w'}, 'a family\'s baggage'),
         t('table', 'work table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .87}, 'strangers eat together here', user='guests', serves=need, must=True), seat('seat-1', 'table', 'left', 'guests'), seat('seat-2', 'table', 'right', 'guests'), seat('seat-3', 'table', 'front', 'guests'),
-        on('stores', BARREL, 'e', 'A', .96, 'meal, given to guests', 'container', owner=me, contents='food', lock=0, must=True), t('bedding', CHEST, 'container', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'clean bedding', owner=me, contents='household', lock=0),
+        on('stores', BARREL, 'e', 'A', .9, 'meal, given to guests', 'container', owner=me, contents='food', lock=0, must=True), t('bedding', CHEST, 'container', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'clean bedding', owner=me, contents='household', lock=0),
         t('jar', 'tall jar', 'store', {'corner': 'nw', 'in': 'zone:A', 'back': 'n'}, 'water'), hung('pegs', 'cloak pegs', 'n', 'A', .3, 1.55, 'travelling cloaks'), hung('hanging', 'feather hanging', 's', 'A', .05, 1.7, 'left by a family whose child woke'),
         t('mat', RUG, 'dressing', {'against': 'n', 'in': 'zone:A', 'along': .12}, 'children play on it while the dreamers sleep'),
         goods('meal', 'table', 'kitchen', me, 'full', 'one large pot and many bowls'), goods('left', 'ledge-1', 'offerings', me, 'some', 'thank gifts')],

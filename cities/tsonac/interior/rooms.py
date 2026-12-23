@@ -215,12 +215,12 @@ BBBCCCDDDAAA
 ''', dict(A=Z('elder', 'pole', 3.05), **{c: Z('elder', 'mat', 2.55, z=.15) for c in 'BCD'}), open=['AB', 'AC', 'AD'])
     start(r)
     for i in range(3):
-        r.fit('tier' if i == 1 else 'bunk', (2,), 3 * i + 2, 0, 's', dx=.35)
+        r.berth(3 * i + 2, 0, 's', .35)
         r.free('screen', (1,), 3 * i + .08, 3.0, 0, z=.15)
     r.beams('log', 2.75, [(0, 3, 12, 'x')])
     r.free('fascia', (3,), 9, 0, 90, z=0, z0=2.5, z1=3.2, m='wave')
     r.fit('oven', (1.2,), 11, 2, 'e', dx=.5)
-    r.fit('bench', (2,), 9, 0, 's', dx=0)
+    r.fit('bench', (2,), 10, 0, 's', dx=0)
     r.use('store', 10.2, .1, 11.8, .9, 'n', who='guests', id='baggage')
     r.use('eat', 8.4, 1.3, 10, 2.6, 'n', h=.8, who='guests', id='shared-table')
     r.bare(1, 5, 'n', 1, 'mats airing')
@@ -303,8 +303,8 @@ def HighWatch():
     start(r)
     r.free('basin', (2.3, 2.0), 5, 5.0)
     r.free('drain', (3,), 6.4, 4.2, 0)
-    r.fit('bunk', (2,), 0, 5, 'w', dx=-1.4, mat=0)
-    r.fit('bunk', (2,), 2, 0, 's', dx=.6, mat=0)
+    r.berth(0, 5, 'w', -1.4)
+    r.berth(2, 0, 's', .6)
     r.free('stub', (2.75,), 3, 3.2, 90, m='slab')
     r.free('stub', (2.75,), 7, 3.2, 90, m='slab')
     r.beams('log', 2.75, [(0, 3.2, 10, 'x')])
@@ -392,7 +392,7 @@ AAAAAAAAA
 
 @room
 def QuarryHouse():
-    """The Kaochalit crew's lodge, one long low room. Hewn bunks two high, a wash trough and pick rail by the door for dirty boots,
+    """The Kaochalit crew's lodge, one long low room. A lashed bed in each corner, a wash trough and pick rail by the door for dirty boots,
     and the crew's chest in its own stone surround at the far end."""
     r = new('QuarryHouse', box(13, 4), dict(A=Z('store', 'plank', 3.0)))
     r.mark(6, 3, 'n', 'niche', 'shelf', n=2)
@@ -400,8 +400,10 @@ def QuarryHouse():
     r.mark(10, 3, 'n', 'niche', 'lamp')
     start(r)
     r.beams('log', 2.72, [(x, 0, 4, 'y') for x in (3.5, 6.0, 9.5)])
-    r.fit('tier', (2,), 0, 3, 'n', dx=.7)
-    r.fit('tier', (2,), 11, 3, 'n', dx=-.2)
+    r.berth(0, 3, 'n', .9)
+    r.berth(10, 3, 'n', .62)
+    r.berth(0, 0, 'w', .02)
+    r.berth(12, 0, 'e', -1.35)
     r.fit('basin', (1.3, .8, .7), 9, 0, 's', dx=.6, out=.45)
     r.use('store', .1, .2, 1, 1.6, 'e', who='the crew', id='crew-chest')
     r.use('eat', 3.8, 1.6, 5.6, 2.6, 's', h=.8, who='the crew', id='mess-table')
@@ -449,12 +451,12 @@ def QuarryBunks():
     the walk, and a kneeling serpent on each post tells a sleeper which stall is theirs."""
     r = new('QuarryBunks', box(12, 6), dict(A=Z('store', 'plank', 3.05)))
     start(r)
-    r.beams('log', 2.75, [(x, 0, 6, 'y') for x in (2.6, 4.9, 7.2, 9.5)])
-    for x in (2.6, 4.9, 7.2, 9.5):
+    r.beams('log', 2.75, [(x, 0, 6, 'y') for x in (2.5, 5.0, 6.95, 9.45)])
+    for x in (2.5, 5.0, 6.95, 9.45):
         r.free('stub', (2.75,), x, 3.7, 90)
         r.free('screen', (2,), x, 4.0, 90)
-    for i in (0, 1, 3, 4):
-        r.fit('bunk', (2,), 0, 5, 'n', dx=.25 + 2.35 * i - (.12 if i > 3 else 0))
+    for x in (.08, 2.60, 7.05, 9.58):                  # one to a stall
+        r.berth(0, 5, 'n', x)
     r.free('firepit', (.56,), 8.75, 1.6)
     r.use('store', .1, .1, 1, 2.2, 'e', who='the porters', id='packs-and-poles')
     r.use('sleep', 10.9, .4, 11.95, 2.75, 'w', h=.6, who='a lodger', id='spare-bed')
@@ -488,7 +490,7 @@ def CookRow():
 @room
 def HuntersHouse():
     """The hunters' lodge. A square room about a stone drain where hides are fleshed, four trunk posts, hanging poles over all;
-    the party sleeps dry on a raised floor at the back."""
+    the party sleeps dry on a boarded floor at the back, one low step up."""
     r = new('HuntersHouse', '''
 BBBBBBBBB
 BBBBBBBBB
@@ -499,19 +501,18 @@ AAAAAAAAA
 AAAAAAAAA
 AAAAAAAAA
 AAAAAAAAA
-''', dict(A=Z('lined', 'pole', 3.4), B=Z('lined', 'pole', 3.4, z=.46, floor='timber')), open=['AB'])
+''', dict(A=Z('lined', 'pole', 3.4), B=Z('lined', 'pole', 3.4, z=.15, floor='timber')), open=['AB'])
     start(r)
     r.beams('log', 3.1, [(0, 2.2, 9, 'x'), (0, 5.6, 9, 'x')])
     for x in (2.4, 6.6):
         r.free('stub', (3.1,), x, 2.2)
         r.free('stub', (3.1,), x, 5.6)
     r.free('drain', (4,), 4.5, 1, 90)
-    r.free('steps', (.46, 1.2), 5.2, 6, 0, z=.46)
     for y in (1.6, 3.6):
         r.free('hangpole', (3.2,), 4.5, y, 0, z=2.45)
         r.free('hides', (2.6, 3, .55, int(y)), 4.5, y, 0, z=2.47)
     r.berth(0, 8, 'n', .1)
-    r.berth(6, 8, 'n', .8)
+    r.berth(6, 8, 'n', .65)
     r.fit('bench', (2,), 8, 3, 'e', dx=0)
     r.use('work', 5.1, 1.3, 6.1, 3.6, 'e', fill=0, who='the hunters', id='fleshing-stand')
     r.use('store', .1, 2.6, 1, 4, 'e', who='the hunters', id='bows-and-traps')
@@ -728,7 +729,7 @@ WWWWDDDD
     u.berth(5, 11, 'n', .4, 'a buyer from Thorn')
     u.berth(7, 9, 'e', -.35, 'a buyer from Thorn')
     u.berth(6, 0, 's', -.85, 'the renter')
-    u.berth(7, 5, 'e', .4, 'the innkeeper')
+    u.berth(7, 5, 'e', .5, 'the innkeeper')
     u.use('store', 4.1, 8.9, 5, 10.2, 'e', who='the buyers from Thorn', id='sample-chests')
     u.use('store', 6.4, 2.05, 7.7, 2.75, 's', who='the renter', id='rental-chest')
     u.use('sit', 3.0, 5.4, 4.5, 6.4, 'w', h=.6, fill=0, who='guests', id='landing-seat')
@@ -772,7 +773,7 @@ CCCCCCCC
     r.free('hangpole', (2.8,), 1.8, 5.62, 0, z=2.35)       # over the still room's ledge
     r.fit('oven', (1.3,), 7, 4, 'e', dx=.5)
     r.fit('bench', (3,), 0, 5, 'n', d=.98, h=.84, dx=.3)
-    r.berth(5, 0, 's', -.1)
+    r.berth(5, 0, 's', -.3)
     r.berth(2, 0, 's', .6)
     r.free('screen', (1,), 3.8, .1, 90)
     r.use('sell', 1.1, 8.85 - 2.0, 3.8, 7.7, 'n', fill=0, who='the sap-seller', id='behind-counter')
@@ -910,8 +911,8 @@ def LowWatch():
     r.mark(5, 2, 'e', 'niche', 'lamp')
     start(r)
     r.free('basin', (1.7, 1.4, .66), 3.9, 4.6)
-    r.fit('bunk', (2,), 5, 1, 'e', dx=-.4, mat=0)
-    r.fit('bunk', (2,), 1, 5, 'n', dx=-.9, mat=0)
+    r.berth(5, 1, 'e', -.4)
+    r.berth(1, 5, 'n', -.9)
     r.use('eat', 2.2, 1.3, 3.4, 2.3, 'w', h=.8, who='the watch', id='dice-table')
     r.use('guard', .1, .1, 1, .9, 'n', h=1.4, who='the watch', id='spears')
     r.bare(0, 1, 'w', 1, 'orders')

@@ -472,9 +472,12 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
     for i in bare if full else ():
         say(i, 'nothing lies on it: give it a `goods` row, or say in `left_free` why it is empty')
-    n, least, most = fullness(room)
+    kind = furnish.get('kind', 'home')
+    if kind not in FULL:
+        say('room', f"`kind` is one of {', '.join(FULL)}")
+    n, least, most = fullness(room, kind if kind in FULL else 'home')
     if full and n < least:
-        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a room this big: more of what these people own, "
+        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a {kind} this big: more of what these people own, "
                     'goods along a wall, things hung up')
     for r in furnish.get('left_free') or []:
         at = r.get('at')
@@ -521,12 +524,18 @@ def blank(record, room):
     return out
 
 
-def fullness(room):
-    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor). The middle half of its own homes hold 0.52 to
-    0.74 pieces of furniture, stores, rugs and hangings a square metre of the floor its people walk; shops and apothecaries 0.45 to 0.86. A run of
-    goods counts as what it is made of, a piece each half metre."""
+# Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, the fewest and the most, by kind of room: measured in
+# Skyrim's own rooms (docs/furnish-while-building.md has the counts). A big home is thinner than a small one.
+FULL = dict(home=(.5, .75), shop=(.45, .85), inn=(.3, .45), hall=(.25, .4), office=(.2, .55), guard=(.2, .4), temple=(.1, .2), store=(.2, .6), works=(.15, .55), hold=(.6, 1.), ring=(.05, .15))
+BIG = (150, .35, .45), (80, .45, .65)                       # a home or a shop of more floor than this
+
+
+def fullness(room, kind='home'):
+    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor in such a room). A run of goods counts as
+    what it is made of, a piece each half metre."""
     n = sum(max(1, round(t.piece['size'][0] / .5)) if t.piece.get('run') else 1 for t in room.things.values())
-    return n, .5 * room.walked, .75 * room.walked
+    least, most = next(((a, b) for m2, a, b in BIG if room.walked > m2), FULL['home']) if kind == 'home' or kind == 'shop' and room.walked > 80 else FULL[kind]
+    return n, least * room.walked, most * room.walked
 
 
 def plan(room, record, path, px=90):
@@ -591,7 +600,7 @@ def main(argv):
         plan(room, record, argv[argv.index('--plan') + 1])
     for i, w in faults:
         print(f'{i}: {w}')
-    n, least, most = fullness(room)
+    n, least, most = fullness(room, furnish.get('kind') if furnish.get('kind') in FULL else 'home')
     print(f"{record.get('shell') or d.name}: {n:.0f} pieces stand and hang (Skyrim has {least:.0f} to {most:.0f} on this much floor), {len(faults)} faults, {time.time() - t0:.1f} s")
     return 1 if faults else 0
 
