@@ -651,17 +651,23 @@ BBBBBBBB
 @room
 def QuayHouse():
     """The lodging house over the quay. Two halls under one ridge of painted beams: a service counter and great hearth on the hill
-    side, long tables by the lattice windows, and up the stone stair the renter's room and the keeper's bed."""
+    side, long tables by the lattice windows. Up the stone stair a landing with a bench, the keeper's bed, and the rented room, which
+    crosses the water stair to the next house."""
     r = new('QuayHouse', box(10, 7), dict(A=Z('inn', 'plank', 3.05)))
     u = new('QuayHouse', '''
-WWWWCCCC
-WWWWCCCC
-WWWWCCCC
-WWWWCCCC
+....CCCC
+....CCCC
+....CCCC
+....CCCC
+....CCCC
+WWWWWWWW
+WWWWWWWW
+WWWWWWWW
+WWWWWWWW
 WWWWDDDD
 WWWWDDDD
 WWWWDDDD
-''', dict(C=Z('lined', 'pole', 2.8), D=Z('lined', 'pole', 2.8), W=Z('lined', 'pole', 2.8)))
+'''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('lined', 'pole', 2.8), W=Z('lined', 'pole', 2.8)))
     r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
     r.flight(u, 0, 1, 2, 4, 'n', open='r', tread=.235)
     start(r)
@@ -676,14 +682,18 @@ WWWWDDDD
     r.use('eat', 6.6, 1.0, 8.6, 2.2, 'n', h=.8, who='guests', id='table-south')
     r.use('store', 9, 4.4, 9.9, 6, 'w', who='the innkeeper', id='barrels')
     r.bare(9, 6, 'e', 1, 'smoked fish')
-    u.mark(3, 5, 'e', 'opening', n=2, w=1.22, h=2.2)
+    u.mark(4, 6, 'n', 'opening', n=2, w=1.22, h=2.2, kind='arch')
+    u.mark(7, 10, 'e', 'light', w=.8, z0=1.5, h=.8)
+    u.mark(4, 9, 'w', 'light', w=.8, z0=1.5, h=.8)
     u.mark(3, 2, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)
-    u.berth(5, 6, 'n', .5)
+    u.berth(5, 11, 'n', .4, 'the renter')
     u.berth(6, 0, 's', -.85)
-    u.use('store', 7, 3.3, 7.9, 4.5, 'w', who='the renter', id='rental-chest')
+    u.use('store', 6.9, 7.3, 7.9, 8.5, 'w', who='the renter', id='rental-chest')
+    u.use('sit', 6.2, 4.3, 7.8, 5.6, 'w', h=.6, who='guests', id='landing-seat')
     u.use('store', 5.6, 1.9, 7, 2.75, 's', who='the innkeeper', id='keeper-chest')
-    eye(u, 'rent', 4, 4.4, 7.4, 6.6)
+    eye(u, 'rent', 4.6, 7.5, 7.2, 11.6)
+    eye(u, 'landing', 2.6, 3.4, 7.6, 6.2)
     r.stack(u)
     eye(r, 'door', 4.2, .6, 6.6, 6)
     eye(r, 'tables', 3.4, 5, 9, 1)
@@ -904,9 +914,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
         r.mark(i, 15, 'n', 'niche', 'lamp')
     for j in (4, 11):
         r.mark(0, j, 'w', 'niche', 'lamp')
-    low = foundations()
-    # The stair well: down to the west along the north wall.
-    []
+    low = foundations(r)
     r.shell()
     for x, y, d in ((17, 8, -90), (6, 8, 90)):
         r.free('steps', (.92, 2.2), x + (0 if d == -90 else 0), y + (1.2 if d == -90 else -1.2), d, z=0)
@@ -920,11 +928,77 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     r.bare(0, 7, 'w', 2, 'council banner')
     q = B['Xanmeer']['doors'][0]
     r.doors = [dict(id=q['id'], hinge=q['hinge'], at=[23, 8, 'e'], wall='E', centre=q['centre'], yaw=q['yaw'], leaves=2)]
+    r.stack(low, -4, 1, z=-DOWN)
+    r.gates = [dict(id='masons-gate', model=r.gate, note='A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.')]
     eye(r, 'door', 22.4, 8, 6, 8)
+    eye(r, 'well', 9.6, 12.9, 2, 14.6, tz=.3)
     eye(r, 'floor', 7.2, 5, 17, 13, tz=1.9)
     eye(r, 'study', 3.4, 4.6, 16, 11.5, z=1.5, tz=1.5)
     return r
 
 
-def foundations():
-    return None
+DOWN = round(24 * .2286, 3)                            # floor of the foundations under the council's
+
+
+def foundations(up):
+    """The older stone under the hill. Fat dark piers hold the council's floor up. A slab on a pin shuts off the masons' cut, where
+    fresh rock, a row of Velothi seats and a broken wall of ivory stone meet."""
+    r = new('Foundations', '''
+FFFFFFFFFFFMMMMMMM..
+FFFFFFFFFFFMMMMMMMM.
+FFFFFFFFFFFMMMMMMMMM
+FFFFFFFFFFFMMMMMMMMM
+FFFFFFFFFFFMMMMMMMMM
+FFFFFFFFFFFMMMMMMMMM
+FFFFFFFFFFFMMMMMMMMM
+FFFFFFFFFFFMMMMMMMM.
+...........MMMMMMMM.
+............IIIIII..
+............IIIIII..
+............IIIIII..
+............IIIIII..
+............IIIIII..
+............IIIIII..
+'''.replace('.', ' '), dict(F=Z('old', 'old', 3.9, floor='old'), M=Z('cut', 'rock', 4.1, floor='old'), I=dict(wall='ivory', floor='pale')))
+    r.skip |= {(i, 0, 's') for i in range(12, 18)} | {(i, j, d) for j in range(6) for i, d in ((12, 'w'), (17, 'e'))}
+    r.mark(10, 10, 'e', 'opening', n=2, w=1.5, h=2.5, kind='arch')
+    r.mark(13, 5, 'n', 'breach', n=4)
+    for j in (9, 12):
+        r.mark(0, j, 'w', 'niche', 'lamp')
+    r.flight(up, 4, 13, 7, 2, 'e', dx=4, dy=-1, rise=DOWN, open='r')
+    r.shell()
+    for i in (3.6, 7.6):
+        r.free('oldpier', (3.24,), i, 9.6, 0, panel='serpent')
+        r.free('oldbeam', ('stone', 6, 'eye'), i, 7, 90, z=3.24)
+    r.free('oldbeam', ('stone', 11, 'eye'), 0, 9.6, 0, z=3.24)
+    r.fit('oldbench', (3,), 8, 7, 's', dx=-2.5)
+    r.free('oldbowl', (), 9.9, 11.9)
+    r.free('oldplinth', (.95, .8), 9.9, 7.9)
+    r.free('oldbowl', (), 11.95, 13.9)
+    r.free('oldbowl', (), 12.1, 6.9)
+    r.free('oldplinth', (.95, .8), 1.4, 7.9)
+    leaf = r.free('gateleaf', (1.5, 2.5), 11.3, 9.05, -4)
+    r.gate = up.gate = leaf.key
+    # The cut: three Velothi seats on the north wall, the sawn block on its chocks, the spoil under the breach.
+    for i in (13.8, 16.0):
+        r.free('arch', (1.35, 2.35), i, 14.72)
+    r.free('block', (1.9, 1.4, 1.5), 18.3, 9.2, 74)
+    r.free('rubbleheap', (2.2, 1.5, .7), 18.4, 7.4, 10)
+    r.free('rubbleheap', (1.3, .9, .4, 2), 17.2, 6.75, 40)
+    # The ivory hall behind the broken wall.
+    r.free('pointvault', (6, 6), 12, 0)
+    r.free('pointend', (6,), 18, .02, 180, z=0)
+    for y in (.35, 2.6, 4.7):
+        r.free('arch', (6 * U - .78, 3.7, .34, 'ivory'), 15, y, back=0)
+    r.free('coldstone', (), 15, 1.6)
+    r.use('store', .1, 10.2, 1.1, 11.8, 'e', who='the elders', id='old-records')
+    r.use('work', 15.6, 8.6, 17.2, 10, 'e', fill=0, who='the masons', id='stone-dressing')
+    r.use('pray', 14.2, 2.3, 15.8, 3.5, 's', h=.2, fill=0, who='nobody living', id='ivory-floor')
+    r.bare(6, 7, 's', 2, 'survey marks')
+    r.hist = [dict(id='cut-root', role='hist', position=[round(18.7 * U, 3), round(12.2 * U, 3), 0, 0], extent=[1.4, 2.0, 3.2])]
+    eye(r, 'foundations', 1.2, 12.4, 9, 8)
+    eye(r, 'gate', 7.6, 10.9, 12.5, 9.8, tz=1.4)
+    eye(r, 'cut', 12.0, 12.6, 17.2, 6.4, tz=1.5)
+    eye(r, 'seats', 16.6, 10.2, 13.2, 14.8, tz=1.4)
+    eye(r, 'ivory', 15.6, 6.6, 14.8, 0, tz=1.9)
+    return r

@@ -122,6 +122,10 @@ def record(name, r, placed, cost):
     reserves += [dict(id=u['id'] + '-wake', role='wake', position=[*checks[u['id']], turn(u['position'][3])], extent=[.6, .6, 1.86], built=False) for u in r.uses if u['role'] == 'berth']
     lamps = [k for k in r.sockets() if k['role'] in ('lamp', 'fire')]
     reserves += [dict(id=f'light-{i + 1}', role='light', position=[*(round(v, 3) for v in k['at']), turn(k['yaw'])], extent=[.4, .4, .4], built=True) for i, k in enumerate(lamps)]
+    for q, dx, dy, z in parts:                           # where skyrim-argonia stands a held Hist model; nothing of ours is drawn there
+        for u in getattr(q, 'hist', []):
+            p = u['position']
+            reserves.append(dict(id=u['id'], role='hist', position=[round(p[0] + dx * U, 3), round(p[1] + dy * U, 3), round(p[2] + z, 3), 0], extent=u['extent'], built=False))
     f, _ = standards(r)
     return dict(
         shell=name, slot=doors[0]['slot'], title=b['title'], about=r.about,
@@ -132,7 +136,7 @@ def record(name, r, placed, cost):
         checks=checks, routes=r.routes, views={k: [np.round(e, 3).tolist(), np.round(t, 3).tolist(), l] for k, (e, t, l) in r.meta['views'].items()},
         uses=[dict(use=a['use'], at=[round(float(v), 3) for v in a['at']], size=a['size']) for a in r.areas], reserves=reserves,
         walls=r.walls, lights=[dict(kind=l['kind'], at=l['at'], radius=l['radius'], strength=l['power'], colour=l['colour'], shadow=l['shadow']) for l in lit], mostLightsAtOneSpot=most,
-        cost=cost, faults=[*prove(r), *f], refs=placed)
+        cost=cost, gates=getattr(r, 'gates', []), faults=[*prove(r), *f], refs=placed)
 
 
 def front(u):

@@ -13,7 +13,7 @@ from .mesh import U
 S = .10
 BODY, HEAD, STEP = .30, 1.85, .30
 # Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
-LIGHTS = dict(fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.1, 1., (1, .56, .25), 0))
+LIGHTS = dict(cold=(6., 1.2, (.42, .74, 1), 0), fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.1, 1., (1, .56, .25), 0))
 MOST = 4                                               # lights reaching one spot; the game stops at six and the furnishing keeps two
 
 
@@ -97,7 +97,7 @@ def lights(room, most=None):
     count = np.zeros(len(cells), int)
     out = []
     ks = [dict(k, kind='well' if k.get('down') else k['role']) for k in room.sockets() if k['role'] in LIGHTS]
-    order = dict(fire=0, flame=1, well=2, daylight=3)      # what a person lives by after dark comes first
+    order = dict(fire=0, cold=0, flame=1, well=2, daylight=3)      # what a person lives by after dark comes first
     rank = {}                                          # the first window or roof well of a floor comes before its lamps
     for k in sorted(ks, key=lambda k: (-k.get('w', 1), k['at'])):
         f = k['kind'] in ('well', 'daylight'), round(k['at'][2] / 3.66 - .3)
@@ -265,6 +265,6 @@ def standards(room):
     for a in room.areas:
         if a['use'].startswith('store'):                # a store is not lived in after dark
             continue
-        if not any(np.linalg.norm(np.array(l['at']) - a['at'] - (0, 0, 1)) < 4.6 for l in L if l['kind'] in ('fire', 'flame')):
+        if not any(np.linalg.norm(np.array(l['at']) - a['at'] - (0, 0, 1)) < 4.6 for l in L if l['kind'] in ('fire', 'flame', 'cold')):
             faults.append(f"{a['use']}: no lamp or hearth after dark")
     return faults, R

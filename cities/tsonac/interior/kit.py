@@ -34,7 +34,7 @@ STYLES = dict(
     work=dict(h=3.20, body='rubble', plinth=.0, plinth_out=.0, bands=[('red', 2.62, .03)]),
     store=dict(h=3.20, body='rubble', plinth=.34, plinth_out=.08, dado='slab', bands=[]),
     lined=dict(h=3.20, body='timber', plinth=.42, plinth_out=.08, dado='ashlar', bands=[('ripple', 2.70, .04)]),
-    old=dict(h=3.65, body='basalt', plinth=.55, plinth_out=.12, dado='basalt', bands=[('course', 2.75, .05)]),
+    old=dict(h=3.65, body='basalt', plinth=.55, plinth_out=.12, dado='basalt', bands=[('meander', 2.72, .04)]),
     ivory=dict(h=4.55, body='ivory', plinth=.46, plinth_out=.10, dado='ivory', bands=[]),
     cut=dict(h=3.65, body='rock', plinth=.0, plinth_out=.0, bands=[]),
 )
@@ -195,6 +195,8 @@ def _hull_wall(p, L, h, z0=0.):
 def wall(st, n, ph=0):
     """Plain wall, n cells."""
     s = style(st)
+    if s['name'] == 'cut':
+        return crag(n, s['h'], ph)
     p = Piece(f'Wall-{st}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
     p.shade = _shade(s['h'])
     _field(p, s, 0, n * U)
@@ -360,7 +362,10 @@ def partition(st, n, ph=0, st2=None):
     for k, q in ((0, s), (1, s2)):
         p.shade = _shade(q['h'])
         with (p.at() if k == 0 else p.at(L, t, 0, a=pi)):
-            _field(p, q, 0, L)
+            if q['name'] == 'cut':
+                _crags(p, 0, n, q['h'], ph=ph)
+            else:
+                _field(p, q, 0, L)
     p.solid(0, 0, 0, L, t, s['h'])
     return p
 
@@ -392,7 +397,7 @@ def post(st, w=.42):
 
 # ---------------------------------------------------------------- floors, levels, stairs
 
-FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0))
+FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0), old=('basalt', (2.1, 1.95, 1.8), 0), pale=('ivory', (.7, .7, .7), 0))
 
 
 def floor(m, nx, ny, px=0, py=0, wet=0):
@@ -465,6 +470,8 @@ def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
 
 def deck(kind, nx, ny, px=0, py=0, tint=None):
     """Ceiling field seen from below. slab: stone planks. pole: round poles under reed mats. plank: joists and boards."""
+    if kind == 'rock':
+        return crown(nx, ny, px, py)
     p = Piece(f'Deck-{kind}-{nx}x{ny}-{px}{py}', (px, py))
     X, Y = nx * U, ny * U
     dn = lambda m, z, tn, turn=0: p.face(m, [(0, Y, z), (X, Y, z), (X, 0, z), (0, 0, z)], tint=tn, turn=turn)
@@ -488,6 +495,8 @@ def deck(kind, nx, ny, px=0, py=0, tint=None):
             x = (i + .5) * U
             with p.at(x, 0, 0, a=pi / 2):
                 p.box('timber', 0, -.07, 0, Y, .07, .165, .012, 'xXZ', tint=(.8, .75, .7))
+    elif kind == 'old':
+        dn('basalt', 0, (.75, .72, .68))
     elif kind == 'mat':
         dn('mat', .06, (.7, .62, .52))
     p.solid(0, 0, .02, X, Y, .3)
@@ -731,7 +740,7 @@ def parapet(n, h=.86, w=.34, ends=3):
     for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
         with p.at(x, y, 0, a=a):
             p.rect('ashlar', 0, q, 0, h - .14, 0)
-            _row(p, 'slab', 0, q, -.03, .01, 0, .2, skip='Yz<>')
+            _row(p, 'slab', -.03, q + .03, -.03, .01, 0, .2, skip='Yz')
             _stones(p, 'ashlar', 0, q, .2, h - .15)
     p.face('slab', [(0, r, 0), (L, r, 0), (L, -r, 0), (0, -r, 0)], tint=DARK)
     for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):
@@ -800,40 +809,208 @@ def block(w=1.5, d=1.1, h=.95):
     return p
 
 
+def _pointed(w, h, r, n=7):
+    """Outline of a pointed arch grown outwards by r: foot, springing, point, springing, foot."""
+    c = .34 * w
+    R = w / 2 + c + r
+    top = (R * R - c * c) ** .5
+    s = h - ((w / 2 + c) ** 2 - c * c) ** .5             # springing
+    a1 = atan2(top, c)
+    left = [(c - R * cos(a1 * i / n) , s + R * sin(a1 * i / n)) for i in range(n + 1)]
+    return [(left[0][0], 0), *left, *((-x, z) for x, z in left[-2::-1]), (-left[0][0], 0)]
+
+
 def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
-    """A round headed niche of nested rings, the Velothi mark, or with back 0 a rib to walk under."""
+    """A pointed niche of nested rings with a seat and a leaf shaped stone, the Velothi mark; with back 0 a rib to walk under."""
     p = Piece(f'Arch-{m}-{int(w * 100)}-{int(h * 100)}-{int(d * 100)}-{rings}-{back}')
-    n = 10
-    s = h - w / 2                                        # springing
+    e = .20 if back else .13
+    f = lambda q, y: (q[0], y, q[1])
     for k in range(rings):
-        r0, r1 = w / 2 + .22 * k, w / 2 + .22 * (k + 1)
-        y0, y1 = -.10 * k - .02, d - .16 * (rings - 1 - k) if not back else .02
-        if back:
-            y0, y1 = -.09 * (k + 1), 0.
-        else:
-            y0, y1 = .08 * k, d - .08 * k
-        line = lambda r: [(-r, 0), (-r, s), *((-r * cos(pi * i / n), s + r * sin(pi * i / n)) for i in range(1, n)), (r, s), (r, 0)]
-        A, B_ = line(r0), line(r1)
+        y0, y1 = (-.10 * (k + 1), 0.) if back else (.09 * k, d - .09 * k)
+        A, B_ = _pointed(w, h, e * k), _pointed(w, h, e * (k + 1))
         for i in range(len(A) - 1):
             a0, a1, b0, b1 = A[i], A[i + 1], B_[i], B_[i + 1]
-            t = 1 - .12 * p.rng.random()
-            f = lambda q, y: (q[0], y, q[1])
-            p.face(m, [f(a0, y0), f(a1, y0), f(b1, y0), f(b0, y0)][::-1] if 0 else [f(b0, y0), f(a0, y0), f(a1, y0), f(b1, y0)], tint=(t,) * 3)
-            p.face(m, [f(a0, y0), f(a0, y1), f(a1, y1), f(a1, y0)], tint=(t * .8,) * 3)
+            t = 1 - .14 * p.rng.random()
+            p.face(m, [f(b0, y0), f(a0, y0), f(a1, y0), f(b1, y0)][::-1], tint=(t,) * 3, normals=[(0, -1, 0)] * 4)
+            p.face(m, [f(a0, y0), f(a0, y1), f(a1, y1), f(a1, y0)], tint=(t * .72,) * 3)
             p.face(m, [f(b0, y1), f(b0, y0), f(b1, y0), f(b1, y1)], tint=(t * .9,) * 3)
             if not back:
                 p.face(m, [f(b0, y1), f(b1, y1), f(a1, y1), f(a0, y1)], tint=(t,) * 3)
-    R = w / 2 + .22 * rings
     if back:
-        p.face(m, [(-w / 2, -.012, 0), (w / 2, -.012, 0), *((w / 2 * cos(pi * i / n), -.012, s + w / 2 * sin(pi * i / n)) for i in range(n + 1))], tint=(.42, .40, .38))
-        p.box(m, -w / 2 - .2, -.46, 0, w / 2 + .2, 0, .52, .03, 'zY')
-        p.solid(-w / 2 - .2, -.46, 0, w / 2 + .2, 0, .52)
-        p.socket('lamp', 0, -.22, .52, 0)
+        line = _pointed(w, h, 0)
+        p.face(m, [f(q, -.014) for q in line][::-1], tint=(.40, .38, .36))
+        inner = _pointed(w * .42, h * .74, 0)            # the leaf stone in the back
+        for i in range(len(inner) - 1):
+            p.face(m, [f(inner[i], -.014), f(inner[i], -.13), f(inner[i + 1], -.13), f(inner[i + 1], -.014)][::-1], tint=(.5, .48, .45))
+        p.face(m, [f(q, -.13) for q in inner][::-1], tint=(.72, .70, .66))
+        _row(p, m, -w / 2 - .3, w / 2 + .3, -.60, 0, 0, .44, each=.8, c=.03, skip='Yz')
+        _row(p, m, -w / 2 - .36, w / 2 + .36, -.68, 0, .44, .56, each=.9, c=.03, skip='Y')
+        p.solid(-w / 2 - .36, -.66, 0, w / 2 + .36, 0, .56)
+        p.socket('lamp', 0, -.42, .56, 0)
     else:
-        for x in (-R, w / 2):
-            p.solid(x, 0, 0, x + R - w / 2, d, s)
-        p.solid(-R, 0, h + .1, R, d, h + .1 + .22 * rings)
+        for x in (-w / 2 - e * rings, w / 2):
+            p.solid(x, 0, 0, x + e * rings, d, h * .62)
+        for x in (-w / 2 - e * rings, w / 2):            # a base and a ring stone
+            p.box(m, x - .06, -.06, 0, x + e * rings + .06, d + .06, .34, .03, 'z')
+            p.box(m, x - .05, -.05, h * .44, x + e * rings + .05, d + .05, h * .44 + .16, .03)
     return p
+
+
+def pointvault(span, n, top=4.1, m='ivory'):
+    """A smooth pointed vault from the floor up: span cells across x, n along y. Ribs stand under it as arches."""
+    p = Piece(f'PointVault-{m}-{span}x{n}-{int(top * 100)}')
+    W, L = span * U, n * U
+    line = _pointed(W, top, 0, 6)
+    v = 0.
+    for (x0, z0), (x1, z1) in zip(line[1:-1], line[2:-1]):
+        q = hypot(x1 - x0, z1 - z0)
+        t = .92 - .10 * max(z0, z1) / top
+        for j in range(0, n, 2):
+            y0, y1 = j * U, min(j + 2, n) * U
+            p.face(m, [(x0 + W / 2, y0, z0), (x0 + W / 2, y1, z0), (x1 + W / 2, y1, z1), (x1 + W / 2, y0, z1)],
+                   uv=[(y0 / T, v), (y1 / T, v), (y1 / T, v + q / T), (y0 / T, v + q / T)], tint=(t,) * 3)
+        v += q / T
+    p.solid(0, 0, top, W, L, top + .2)
+    return p
+
+
+def pointend(span, top=4.1, m='ivory'):
+    """The wall that closes a pointed vault, seen from -y."""
+    p = Piece(f'PointEnd-{m}-{span}-{int(top * 100)}')
+    W = span * U
+    line = [(x + W / 2, z) for x, z in _pointed(W, top, 0, 6)]
+    s = line[1][1]
+    up = line[1:-1]
+    k = len(up)
+    for i in range(k // 2):                              # course by course, so its joints run level
+        a, b, c, d = up[i], up[i + 1], up[k - 2 - i], up[k - 1 - i]
+        p.face(m, [(a[0], 0, a[1]), (d[0], 0, d[1]), (c[0], 0, c[1]), (b[0], 0, b[1])], tint=(.9,) * 3)
+    return p
+
+
+# ---------------------------------------------------------------- broken rock
+
+def _crag(x, z, amp=.34):
+    """How far the rock stands out: broken by slanting beds, repeating every four cells along x."""
+    k = 2 * pi / (4 * U)
+    g = sin(k * x + 1.3 * z + .6) * .42 + sin(2 * k * x - 2.1 * z + 2.) * .30 + sin(5 * k * x + 3.7 * z) * .17 + sin(3 * k * x - 6.1 * z + 1.) * .15
+    return amp * max(0, .5 + .5 * g) ** 1.4
+
+
+def _crags(p, f, n, z1, holes=(), y=0., flip=0, ph=0, z0=0.):
+    """A rock face of n cells by z1, on a grid of about .45 m."""
+    nx, nz = 2 * n, max(2, round((z1 - z0) / .5))
+    X = [i * n * U / nx for i in range(nx + 1)]
+    Zs = [z0 + (z1 - z0) * j / nz for j in range(nz + 1)]
+    pt = lambda i, j: (X[i], y - _crag(X[i] + ph * U, Zs[j] * (1 + 0 * i)) , Zs[j])
+    for i in range(nx):
+        for j in range(nz):
+            a, b, c, d = pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)
+            t = .82 + .18 * p.rng.random()
+            for q in ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d)):
+                p.face('rock', list(q), uv=[((v[0] + ph * U) / T, v[2] / T) for v in q], tint=(t,) * 3)
+
+
+def crag(n, h=4.0, ph=0):
+    """A wall of quarried rock, broken along its beds."""
+    p = Piece(f'Crag-{n}-{int(h * 100)}-{ph}', ph)
+    p.shade = _shade(h)
+    _crags(p, 0, n, h, ph=ph)
+    p.solid(0, -.12, 0, n * U, .25, h)
+    return p
+
+
+def crown(nx, ny, px=0, py=0):
+    """The rock overhead, broken downwards."""
+    p = Piece(f'Crown-{nx}x{ny}-{px}{py}', (px, py))
+    X = [i * U for i in range(nx + 1)]
+    Y = [j * U for j in range(ny + 1)]
+    k = 2 * pi / 4
+    g = lambda i, j: (X[i], Y[j], -.45 * max(0, .5 + .34 * sin(k * (i + px) + k * (j + py)) + .30 * sin(2 * k * (i + px) - k * (j + py) + 1.) + .2 * sin(k * (i + px) + 2 * k * (j + py) + 2.)))
+    for i in range(nx):
+        for j in range(ny):
+            a, b, c, d = g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)
+            t = .50 + .12 * p.rng.random()
+            for q in ((a, d, c), (a, c, b)):
+                p.face('rock', list(q), uv=[((v[0] + px * U) / T, (v[1] + py * U) / T) for v in q], tint=(t,) * 3)
+    p.solid(0, 0, .02, nx * U, ny * U, .3)
+    return p
+
+
+def breach(st, n=4, ph=0, h=4.0, st2=None, w=2.1, up=2.7, thick=.9):
+    """Where the masons broke through: a ragged hole in rock a stride thick. The far side shows the older stone, broken back."""
+    p = Piece(f'Breach-{n}-{int(h * 100)}-{int(w * 100)}-{ph}', ph)
+    g = p.rng
+    L, c = n * U, n * U / 2
+    k = 11
+    ang = [pi * (1 - i / (k - 1)) for i in range(k)]
+    hole = lambda s, j: [(c + s * w / 2 * cos(a) * (1.0 if i in (0, k - 1) else g.uniform(.86, 1 + j)), 0 if i in (0, k - 1) else up * (.12 + .88 * max(0, sin(a)) ** .55) * g.uniform(.95, 1 + j * .6)) for i, a in enumerate(ang)]
+    rim = [(0, 0), (0, h * .33), (0, h * .7), (0, h), (L * .25, h), (c, h), (L * .75, h), (L, h), (L, h * .7), (L, h * .33), (L, 0)]
+    A, M_, B_ = hole(1.12, .10), hole(1.0, .06), hole(1.2, .12)
+    ya, yb = -.10, thick
+    for mat, R, y, back in ((style(st)['body'], A, ya, 0), (style(st2 or st)['body'], B_, yb, 1)):
+        for i in range(k - 1):
+            q = [(*rim[i], y if not back else y), (*R[i], y), (*R[i + 1], y), (*rim[i + 1], y)]
+            q = [(a, yy + (0 if v in (0, 3) else (-.12 if not back else .05) * g.random()), b) for v, (a, b, yy) in enumerate(q)]
+            for t3 in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+                t = .85 + .15 * g.random()
+                p.face(mat, list(t3) if not back else list(t3)[::-1], uv=[(v[0] / T, v[2] / T) for v in t3][:: 1 if not back else -1], tint=(t,) * 3)
+    for (R, y0), (S, y1), t0 in (((A, ya - .05), (M_, thick * .45), 1.9), ((M_, thick * .45), (B_, thick + .02), 2.1)):
+        for i in range(k - 1):
+            q = [(R[i][0], y0, R[i][1]), (S[i][0], y1, S[i][1]), (S[i + 1][0], y1, S[i + 1][1]), (R[i + 1][0], y0, R[i + 1][1])]
+            for t3 in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+                t = t0 * (.8 + .2 * g.random())
+                p.face('rock', list(t3), tint=(t,) * 3)
+    x0, x1 = c - w / 2 + .05, c + w / 2 - .05
+    p.solid(0, 0, 0, x0, thick, h)
+    p.solid(x1, 0, 0, L, thick, h)
+    p.solid(x0, 0, up * .86, x1, thick, h)
+    return p
+
+
+def coldstone(h=1.0):
+    """A clear stone that has burned cold since the ivory halls stood, on its own fluted stand."""
+    p = Piece(f'ColdStone-{int(h * 100)}')
+    for i, (r, z0, z1) in enumerate(((.34, 0, .16), (.24, .16, h - .14), (.31, h - .14, h))):
+        p.tube('ivory', (0, 0, z0), (0, 0, z1), r, n=8, caps=True)
+    n = 6
+    for k in range(n):
+        a, b = 2 * pi * k / n, 2 * pi * (k + 1) / n
+        r = .13
+        A_, B2 = (r * cos(a), r * sin(a), h + .22), (r * cos(b), r * sin(b), h + .22)
+        for tip, q in (((0, 0, h + .62), (A_, B2)), ((0, 0, h - .02), (B2, A_))):
+            p.face('sky', [q[0], q[1], tip], uv=[(.2, .2), (.8, .2), (.5, .8)], tint=(.35, .75, 1.))
+    p.solid(-.3, -.3, 0, .3, .3, h + .5)
+    p.socket('cold', 0, 0, h + .4, 0)
+    return p
+
+
+def gateleaf(w=1.5, h=2.5, t=.22):
+    """The sealed slab itself, its pin on the left as seen from -y. The masons' square spiral is cut in both faces."""
+    p = Piece(f'GateLeaf-{int(w * 100)}-{int(h * 100)}')
+    p.box('basalt', 0, 0, .02, w, t, h, .03, tint=(1.3, 1.25, 1.2))
+    px, py, pw, ph = PANELS['maze']
+    e = (w - .24) / 512
+    for a, x, y in ((0, 0, 0), (pi, w, t)):
+        with p.at(x, y, 0, a=a):
+            z0 = (h - 1024 * e) / 2
+            p.relief('relief', 'panel-maze', .16, w - .16, .06, h - .06, u0=px - .12 / e, v0=py + ph + z0 / e, lift=.035, s=e, wrap=0, tall=1024, tint=(.40, .41, .40))
+    p.tube('basalt', (0, t / 2, 0), (0, t / 2, h + .05), .055, n=6)
+    p.solid(0, 0, 0, w, t, h)
+    return p
+
+
+def aged(make):
+    """The same piece in the dark stone of the old foundations."""
+    @functools.wraps(make)
+    def f(*a, **k):
+        p = make(*a, **k)
+        p.key += '-old'
+        for m in ('slab', 'ashlar'):
+            if m in p.tri:
+                p.tri.setdefault('basalt', []).extend((P, UV, N, C * 1.25) for P, UV, N, C in p.tri.pop(m))
+        return p
+    return f
 
 
 def bench(n, d=.46, h=.46, ends=3):
@@ -1024,6 +1201,19 @@ def plinth(h=.80, w=.50):
     return p
 
 
+def firebowl(h=1.05, w=.8):
+    """A stepped stone with a wide bronze bowl of fire on it: the light of a hall that has no window."""
+    p = plinth(h, w)
+    p.key = f'FireBowl-{int(h * 100)}-{int(w * 100)}'
+    p.sockets.clear()
+    n = 12
+    c = lambda r, z, i: (r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), h + z)
+    p.lathe('bits', [(r, h + z) for r, z in ((.17, 0), (.20, .05), (.12, .09), (.34, .17), (.44, .30), (.47, .31), (.42, .29), (.25, .22))], n=n, uv0=(.03, .55), w=.4)
+    p.face('bits', [c(.25, .22, i) for i in range(n)], uv=[(.25 + .2 * cos(2 * pi * i / n), .25 + .2 * sin(2 * pi * i / n)) for i in range(n)], tint=(.3, .26, .24))
+    p.socket('fire', 0, 0, h + .24, 0)
+    return p
+
+
 def rack(n=2, h=2.1, rails=3, d=.34):
     """Open timber shelving, fixed to the wall at its back."""
     p = Piece(f'Rack-{n}-{rails}')
@@ -1107,6 +1297,7 @@ def lantern(drop=.9):
     return p
 
 
-MAKERS = {'_style': style, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
+MAKERS = {'_style': style, 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
+          **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
                                   ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}

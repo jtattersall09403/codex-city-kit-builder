@@ -131,6 +131,12 @@ class Look:
                 if k.get('down'):
                     l.spread = .9
                 self.s.collection.objects.link(o)
+            elif r == 'cold' and on:
+                l = bpy.data.lights.new('cold', 'POINT')
+                l.energy, l.color, l.shadow_soft_size = 130 * extra, (.30, .66, 1), .12
+                o = bpy.data.objects.new('cold', l)
+                o.location = Vector(k['at']) + Vector((0, 0, .35))
+                self.s.collection.objects.link(o)
             elif r in ('flame', 'fire'):
                 b = k.get('bed', (0, 0))
                 self._flame((k['at'][0] - sin(k['yaw']) * b[0], k['at'][1] + cos(k['yaw']) * b[0], k['at'][2] + b[1]), .05 if r == 'flame' else .16)
