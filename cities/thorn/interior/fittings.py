@@ -170,7 +170,12 @@ def bins(style, w):
     for x in np.linspace(-w/2, w/2, n+1): B(m, 'boards', x-.025, x+.025, .03, d, 0, h, .85, 'b')
     for z in (.02, .32, .62): B(m, 'deck', -w/2, w/2, d-.03, d+.02, z, z+.26, .9, 's'); B(m, 'deck', -w/2, w/2, .0, .04, z, z+.26, .7, '')
     for x in np.linspace(-w/2, w/2, n+1): m.beam('beam', [x, d+.04, 0], [x, d+.04, h+.05], .1, .08, .9, ends=True); B(m, 'trim', x-.06, x+.06, d+.07, d+.09, .5, .6, 1., 's', 'strap')
-    m.poly('deck', [[-w/2, .03, .10], [w/2, .03, .10], [w/2, d, .10], [-w/2, d, .10]], None, .3); m.boxes += [[0, d, h/2, w, .1, h, 0.], [0, .02, h/2, w, .05, h, 0.], [0, d/2, .05, w, d, .1, 0.], [-w/2, d/2, h/2, .06, d, h, 0.], [w/2, d/2, h/2, .06, d, h, 0.]]; return m
+    # the saltrice: heaped in each bin, higher at the back where the sacks were tipped
+    for a, b in zip(np.linspace(-w/2, w/2, n+1)[:-1]+.02, np.linspace(-w/2, w/2, n+1)[1:]-.02):
+        X, Y = np.linspace(a, b, 6), np.linspace(.03, d-.03, 6); Z = np.array([[.60+.17*max(0., math.sin(math.pi*(x-a)/(b-a)))**.8*(1-.55*(y/d))+.02*math.sin(9*x+7*y) for x in X] for y in Y])
+        for r in range(5):
+            for q in range(5): m.quad('lime', *[[X[c], Y[e], Z[e, c]] for c, e in ((q, r), (q+1, r), (q+1, r+1), (q, r+1))], [(X[c]*1.7, Y[e]*1.7) for c, e in ((q, r), (q+1, r), (q+1, r+1), (q, r+1))], np.array([1.02, .86, .56]))
+    m.boxes += [[0, d, h/2, w, .1, h, 0.], [0, .02, h/2, w, .05, h, 0.], [0, d/2, .33, w, d, .66, 0.], [-w/2, d/2, h/2, .06, d, h, 0.], [w/2, d/2, h/2, .06, d, h, 0.]]; return m
 
 
 def worktop(style, w):

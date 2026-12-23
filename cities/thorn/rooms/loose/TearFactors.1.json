@@ -1,0 +1,12 @@
+{"room": "TearFactors.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-3.695, 1.193, 0.873, 1.4385], "owner": "the factors of Tear"},
+  {"id": "loose-2", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-3.605, 1.222, 0.844, 1.3343], "owner": "the factors of Tear"},
+  {"id": "loose-3", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-3.57, 1.311, 1.058, 3.1463], "owner": "the factors of Tear"},
+  {"id": "loose-4", "edid": "Book2CommonRealBarenziahV1", "record": "BOOK", "on": "desk-a", "goods": "goods-a", "pose": [-3.846, 1.461, 0.887, 3.0415], "owner": "the factors of Tear"},
+  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [-0.73, 0.997, 0.0, 3.0434], "owner": "the factors of Tear"},
+  {"id": "loose-6", "edid": "Book2CommonRealBarenziahV2", "record": "BOOK", "on": "bed-b", "pose": [1.298, 0.922, 0.043, 4.7682], "owner": "the factors of Tear"},
+  {"id": "loose-7", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.491, -0.745, 0.0, 0.373], "owner": "the factors of Tear"},
+  {"id": "loose-8", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.13, -0.299, 0.0, 0.733], "owner": "the factors of Tear"},
+  {"id": "loose-9", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [-1.957, -0.53, 0.0, 1.453], "owner": "the factors of Tear"}
+ ]}

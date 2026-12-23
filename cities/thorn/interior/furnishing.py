@@ -388,6 +388,10 @@ def adopt(rec, plan, things):
 
 def settle(rec, plan, solids, tris):
     """(furnish.json, faults, Room, what was left out). Each thing takes its first good place; what then shuts a way moves on to its next."""
+    # what a room cannot do without is placed first, with whatever it stands on or beside, so the rest gives way to it
+    kin = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; must = {e['row']['id'] for e in plan.rows if e['row'].get('must')}; more = list(must)
+    while more: more = [j for i in more for j in kin.get(i, ()) if j in kin and j not in must]; must |= set(more)
+    plan.rows.sort(key=lambda e: 3 if e['row']['id'] not in must else 0 if e['row']['role'] == 'bed' else 1 if e['row'].get('piece') == 'household chest' else 2)
     base = rec; pieces = C.table()['pieces']; world = World(tris, solids) if tris is not None else U.Boxes(solids); first = {e['row']['id']: 0 for e in plan.rows}; need = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; Floors.keep.clear(); Room.keep.clear()
 
     def run(first, rounds=80):
@@ -414,7 +418,7 @@ def settle(rec, plan, solids, tris):
             order = {e['row']['id']: k for k, e in enumerate(plan.rows)}; moved = set()
             for i, w in faults:
                 hit = [i]*(i in first)+[j for j in first if j != i and f' {j}' in w.replace(')', ' ').replace(',', ' ').replace(';', ' ')+' ' and j in have]
-                hit = [j for j in hit if j in have and first[j] < len(next(e for e in plan.rows if e['row']['id'] == j)['alts'])]
+                hit = [j for j in hit if j in have and first[j] < len(next(e for e in plan.rows if e['row']['id'] == j)['alts'] or ())]
                 if i == 'room': hit = blame(plan, room, have, rec, first)
                 if hit: moved.add(max(hit, key=order.get))
             if not moved: break

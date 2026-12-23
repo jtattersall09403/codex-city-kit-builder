@@ -1,0 +1,15 @@
+{"room": "Canal04", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "SnailMeat", "record": "ALCH", "on": "board-a", "goods": "goods-a", "pose": [0.254, 1.783, 0.873, 4.6421], "owner": "a field-owning family"},
+  {"id": "loose-2", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "board-a", "goods": "goods-a", "pose": [0.191, 1.931, 0.858, 4.7317], "owner": "a field-owning family"},
+  {"id": "loose-3", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "board-a", "goods": "goods-a", "pose": [0.681, 1.777, 0.844, 5.1669], "owner": "a field-owning family"},
+  {"id": "loose-4", "edid": "SwampFungalPod01", "record": "INGR", "on": "board-a", "goods": "goods-a", "pose": [0.449, 1.545, 0.901, 0.0038], "owner": "a field-owning family"},
+  {"id": "loose-5", "edid": "GhostToken", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.73, 0.909, 1.653, 0.1158], "owner": "a field-owning family"},
+  {"id": "loose-6", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.289, 1.269, 1.753, 4.138], "owner": "a field-owning family"},
+  {"id": "loose-7", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.688, -0.947, 4.244, 3.5661], "owner": "a field-owning family"},
+  {"id": "loose-8", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.477, -1.067, 4.244, 0.2684], "owner": "a field-owning family"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.785, 1.977, 0.257, 1.8664], "owner": "a field-owning family"},
+  {"id": "loose-10", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.829, 1.426, 0.257, 3.7864], "owner": "a field-owning family"},
+  {"id": "loose-11", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.296, 2.04, 0.0, 3.0664], "owner": "a field-owning family"},
+  {"id": "loose-12", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-2.791, 1.914, 3.3, 3.2061], "owner": "a field-owning family"}
+ ]}

@@ -1,4 +1,4 @@
-{"room": "TearFactors.1", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "76dabc515169",
+{"room": "TearFactors.1", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "76dabc515169", "wants": ["a Dunmer hanging or tapestry"],
  "things": [
   {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the factors of Tear", "serves": [], "must": true, "pose": [-0.012, 1.575, 0.0, 4.7124], "form": "ware:ReedPallet"},
   {"id": "bed-b", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "the factors of Tear", "serves": [], "must": true, "pose": [2.148, 1.575, 0.0, 4.7124], "form": "ware:ReedPallet"},
@@ -8,6 +8,8 @@
   {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "desk-a", "side": "front"}, "why": "whoever works here sits to it", "user": "the factors of Tear", "must": true, "pose": [-2.995, 1.273, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the factors of Tear", "amount": "some", "why": "the factors of Tear"},
   {"id": "kept-a", "piece": "scroll chest", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.9}, "why": "contracts, tied and sealed", "pose": [3.869, 1.159, 0.0, 4.702], "form": "King of the Murkmire.esp:0F26C7"},
-  {"id": "kept-b", "piece": "washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.3}, "why": "the lodging is known for it", "pose": [-1.569, 1.598, 0.0, 0.0], "form": "HearthFires.esm:005A1B"}
+  {"id": "kept-b", "piece": "washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.3}, "why": "the lodging is known for it", "pose": [-1.569, 1.598, 0.0, 0.0], "form": "HearthFires.esm:005A1B"},
+  {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"middle": ["zone:1.0", "light-1"], "faces": "s"}, "why": "warm underfoot", "pose": [-0.876, 0.906, 0.0, 0.0], "form": "ware:RushRug"},
+  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.05}, "why": "water for the night", "pose": [3.841, 1.727, 0.0, 4.702], "form": "King of the Murkmire.esp:0A3264"}
  ],
  "left_free": []}

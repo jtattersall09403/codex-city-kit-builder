@@ -1,0 +1,17 @@
+{"room": "Canal19.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "GlazedPlate01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.232, 1.382, 0.844, 4.5685], "owner": "the pattern drawer"},
+  {"id": "loose-2", "edid": "GlazedPlate01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.232, 1.379, 0.899, 4.1291], "owner": "the pattern drawer"},
+  {"id": "loose-3", "edid": "GlazedPlate01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.24, 1.384, 0.954, 4.5673], "owner": "the pattern drawer"},
+  {"id": "loose-4", "edid": "GlazedCup01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.121, 1.102, 0.844, 2.6497], "owner": "the pattern drawer"},
+  {"id": "loose-5", "edid": "GlazedCup01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.052, 0.969, 0.844, 1.0177], "owner": "the pattern drawer"},
+  {"id": "loose-6", "edid": "Quill01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.224, 1.117, 1.058, 5.9061], "owner": "the pattern drawer"},
+  {"id": "loose-7", "edid": "Inkwell01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.904, 0.943, 0.844, 4.1181], "owner": "the pattern drawer"},
+  {"id": "loose-8", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.319, 0.54, 0.844, 5.6896], "owner": "the pattern drawer"},
+  {"id": "loose-9", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.323, 0.542, 0.919, 5.4853], "owner": "the pattern drawer"},
+  {"id": "loose-10", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [0.01, 0.54, 0.844, 2.6533], "owner": "the pattern drawer"},
+  {"id": "loose-11", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [0.13, 0.45, 0.844, 5.6151], "owner": "the pattern drawer"},
+  {"id": "loose-12", "edid": "FoodWineBottle02", "record": "ALCH", "on": "table-a", "goods": "goods-b", "pose": [0.189, 0.66, 0.844, 1.9801], "owner": "the pattern drawer"},
+  {"id": "loose-13", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-0.532, 3.399, 0.0, 4.7172], "owner": "the couple"},
+  {"id": "loose-14", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [-0.84, -2.957, 0.0, 1.0825], "owner": "the pattern drawer"}
+ ]}

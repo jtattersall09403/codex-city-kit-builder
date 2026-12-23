@@ -74,3 +74,31 @@ def more(p):
     for k, kind, n, why, *on in MORE.get(p.rec['shell'], ()):
         if k == p.key:
             for _ in range(n): globals()[kind](p, why, *on)
+    fill(p, next(r for r in p.rec['rooms'] if r['id'] == p.room))
+
+
+def ledge(p, why, on='household'): i = p.add('ledge', 'wall shelf', 'store', p.cards('hung', (.5, .2, .8, .35, .65, .05, .95), height=1.4)+p.cards('hung', (.5, .2, .8), height=1.7), why); p.goods(i, on, p.folk, 'some', 'small things in daily use')
+def hang(p, why, on=None):
+    """Something of their own on a bare wall. The table's hangings are Saxhleel work: a Dunmer or an Imperial wall waits for its own."""
+    if not p.h.sax: p.wants.append('a Dunmer hanging or tapestry' if p.h.dun else 'a plain Imperial hanging'); return
+    k = p.h.turn(['flat basket', 'woven star', 'woven panel', 'flat basket', 'feather hanging']); a = p.add('sign', k, 'dressing', [q for v in ((1.5, 1.35) if k == 'woven panel' else (1.7, 1.9)) for q in p.cards('hung', (.5, .25, .75, .1, .9, .4, .6), height=v)], why)
+def herbs(p, why, on=None):
+    q = next((q for q in p.here if q['role'] in ('hearth', 'open hearth', 'table', 'counter', 'dresser')), None); p.add('dry', p.h.turn(['drying elves ear', 'drying frost mirriam', 'hanging basket']), 'dressing', [{'over': q['id'] if q else p.zone, 'where': w} for w in ([.2, .5], [.8, .5], [.5, .8], [.5, .2], [.5, .5])], why)
+
+
+# what else a room of each use has, in turn, until it is as full as its size asks
+REST = dict(
+    bed=[('ledge', 'over the bed, for what is wanted at night'), ('store', 'clothes for the other season'), ('hang', 'brought from the last house'), ('mat', 'warm underfoot'), ('jars', 'water for the night'), ('kit', 'spare bedding')],
+    fire=[('herbs', 'dries in the warmth'), ('store', 'food for the week'), ('ledge', 'within reach of the cook'), ('cask', 'water, carried in each morning'), ('hang', 'the best one, used at feasts'), ('jars', 'oil and pickled greens')],
+    any=[('store', 'kept here because it is dry'), ('ledge', 'put down here and never moved'), ('hang', 'to cover a bare wall'), ('jars', 'kept cool against the stone'), ('wait', 'somewhere to sit down'), ('cask', 'filled when the boats come')])
+
+
+def fill(p, r):
+    """A room is as full as its size asks: about a thing to 3 square metres in a small room, to 5 in a hall."""
+    want = r['area']/(2.2 if r['area'] < 45 else 3. if r['area'] < 90 else 5.)+2; have = sum(e['room'] == p.room and e['alts'] is not None for e in p.rows); roles = {q['role'] for q in p.here}
+    if roles & {'cell', 'confiscation store', 'evidence and stolen goods', 'strongroom'}: return
+    if not any(e['room'] == p.room and e['alts'] is None for e in p.rows): ledge(p, 'the one shelf of the room')
+    L = REST['bed' if p.sleepers else 'fire' if roles & {'hearth', 'open hearth'} else 'any']; n = p.h.s % len(L)
+    for i in range(16):
+        if have >= want: break
+        kind, why = L[(n+i) % len(L)]; globals()[kind](p, why if i < len(L) else 'the same again, by the other wall'); have = sum(e['room'] == p.room and e['alts'] is not None for e in p.rows)

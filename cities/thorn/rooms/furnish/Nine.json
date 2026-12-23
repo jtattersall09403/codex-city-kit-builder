@@ -1,15 +1,16 @@
-{"room": "Nine", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "76dabc515169",
+{"room": "Nine", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "76dabc515169", "wants": ["a plain Imperial hanging"],
  "things": [
+  {"id": "pew-a", "piece": "back bench", "role": "seat", "put": {"fills": "pew-1"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [0.157, -2.555, 0.0, 4.9024], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "pew-d", "piece": "back bench", "role": "seat", "put": {"fills": "pew-4"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [-0.985, -4.854, 0.0, 0.19], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "goods-a", "role": "goods", "put": {"on": "shrine-1"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-b", "role": "goods", "put": {"on": "shrine-2"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-c", "role": "goods", "put": {"on": "shrine-3"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-d", "role": "goods", "put": {"on": "shrine-4"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-e", "role": "goods", "put": {"on": "shrine-5"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
   {"id": "goods-f", "role": "goods", "put": {"on": "shrine-6"}, "goods": "offerings", "owner": "the chapel", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["nine"]},
-  {"id": "pew-a", "piece": "back bench", "role": "seat", "put": {"fills": "pew-1"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [0.157, -2.555, 0.0, 4.9024], "form": "King of the Murkmire.esp:08EAC9"},
-  {"id": "pew-d", "piece": "back bench", "role": "seat", "put": {"fills": "pew-4"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [-0.985, -4.854, 0.0, 0.19], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "lamp oil, rationed", "pose": [-4.8, 9.824, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3263"},
   {"id": "pew-e", "piece": "back bench", "role": "seat", "put": {"middle": ["zone:0.0", "light-3"], "faces": "e"}, "why": "faces the shrines", "user": "worshippers", "pose": [-1.472, -0.485, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC9"},
-  {"id": "pew-f", "piece": "back bench", "role": "seat", "put": {"middle": "zone:0.0", "faces": "n"}, "why": "faces the shrines", "user": "worshippers", "pose": [0.035, 0.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"}
+  {"id": "pew-f", "piece": "back bench", "role": "seat", "put": {"middle": "zone:0.0", "faces": "n"}, "why": "faces the shrines", "user": "worshippers", "pose": [0.035, 0.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"}
  ],
  "left_free": []}

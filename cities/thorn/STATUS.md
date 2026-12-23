@@ -44,21 +44,27 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 - A room for every building a player can enter: 91 interiors, 256 rooms, and all 130 doors paired, the door of the trading ship Saltrice Queen among them. Her rooms fit the hull that stands outside.
 - Shells, stairs, vaults and beams, hearths, ovens, counters, cages, altars, basins, lanterns and doors; collision; room bounds; light places.
 - `rooms/<name>.json` for each: who lives there and who built it, every use with the wall or floor kept for it, whose each bed is, what the room serves in `programme.json`, the lights, the routes, the door pairs.
-- Every piece, room and cell inside the budgets. 15 texture sheets.
+- Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`): beds, chests, tables, seats, stores, wall shelves, hangings, herbs and pots over the fires.
+- Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us.
+- Every hearth, stove, forge and lantern is a row of `fires`, with its light. Lamp glass and window panes are separate materials.
+- Every piece, room and cell inside the budgets. 16 texture sheets.
 
 ## Checks
 
 - `tests/test_thorn_interior.py` holds the doors, the records and the budgets together.
 - skyrim-argonia's own budget reader (`tools.kits.budgets kit`) opens all of the models: 396 triangles at the middle, 3,924 at most, 516 pixels a metre at the middle, no texture over 2048.
 - `interior/leaks.py` fires 5,000 rays from up to five standing places in each room: 61 of 91 interiors are fully closed, and in the rest a few rays in 100,000 find a crack. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
-- `interior/walk.py`: from every door to 1,795 points in 91 interiors, in the rooms' own collision, with the walker in `kits/core/furnish`. None is lost. The furnishing check has nothing to say about the empty rooms.
-- At most four lights meet at any spot, counted through walls and floors, so furnishing can add two.
+- `interior/walk.py`: from every door to every use in 91 interiors, in the rooms' own collision, with the walker in `kits/core/furnish`. None is lost.
+- The furnishing check (`kits/core/furnish/check.py`, in the rooms as drawn): no fault in any of the 91.
+- `interior/goods.py`: every loose thing lies on something, none are in one place, and no book is twice in a house.
+- `kits/core/lite/fire.py check`: no fault. At most four lights meet at any spot, and every room has one.
 
 ## Remaining
 
 - No stair fits in GuildGranary, Canal18, Canal22 and at the top of Canal06, so those upper storeys are closed.
 - `checks.py` lists the small rooms with no free wall of 2.4 m, and those whose ways are between 0.9 and 1.2 m wide.
-- The furnishing fit test on Canal02, Canal14, Ulvarys and SaintRoris, and its findings applied to every room.
+- Pieces the furniture table does not have yet, named under `wants` in the furnish files: a Dunmer bed, table, chair and hanging, a loom, an anvil, a grindstone, an enchanting table, a drying rack, an arms rack that is not Nordic.
+- A few beds and chests that found no place without shutting a way; `interior/furnishing.py` names them.
 
 ## Not possible here
 

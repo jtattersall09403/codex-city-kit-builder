@@ -123,8 +123,8 @@ def reach(c):
     P, R = spots(c); L = c.lights
     if not L: return
     D = np.linalg.norm(P[:, None]-np.array([l['at'] for l in L]), axis=2); day = np.array([l['kind'] == 'day' for l in L]); far = np.array([l.get('reach', DAY) for l in L]); own = R[:, None] == np.array([l['room'] for l in L])
-    def alone(j):          # how much of its room this light is the only one to reach, a hearth's first
-        near = D < far; return (own[:, j] & near[:, j] & ((near & own).sum(1) < 2)).sum()+(1e6 if L[j]['kind'] == 'fire' else 0)
+    def alone(j):          # how much of its room this light is the only one to reach, a hearth's first; a room's last light always stays
+        near = D < far; return (own[:, j] & near[:, j] & ((near & own).sum(1) < 2)).sum()+(1e6 if L[j]['kind'] == 'fire' or not any(far[i] > 0 for i in range(len(L)) if i != j and L[i]['room'] == L[j]['room']) else 0)
     for _ in range(4000):
         n = (D < far).sum(1); i = int(np.argmax(n)); here = np.flatnonzero(D[i] < far)
         if n[i] <= FEW: break

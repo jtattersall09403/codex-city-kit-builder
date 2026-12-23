@@ -1,0 +1,13 @@
+{"room": "Canal23Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "LeatherStrips", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.427, -2.213, 0.873, 2.9406], "owner": "the ferry hand"},
+  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [1.463, -1.944, 0.844, 1.7111], "owner": "the ferry hand"},
+  {"id": "loose-3", "edid": "Spigot01", "record": "ACTI", "on": "bench-a", "goods": "goods-a", "pose": [1.068, -2.213, 0.844, 1.5008], "owner": "the ferry hand"},
+  {"id": "loose-4", "edid": "BlacksmithHammer01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.888, -2.213, 1.23, 3.1065], "owner": "the ferry hand"},
+  {"id": "loose-5", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-1.192, 2.069, 0.0, 3.1185], "owner": "teaches picking pockets"},
+  {"id": "loose-6", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.76, -2.153, 0.257, 4.6455], "owner": "the ferry hand"},
+  {"id": "loose-7", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-1.871, -1.683, 0.0, 5.3655], "owner": "the ferry hand"},
+  {"id": "loose-8", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.805, 2.524, 0.0, 3.0758], "owner": "the ferry hand"},
+  {"id": "loose-9", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [1.357, 2.58, 0.0, 4.2758], "owner": "the ferry hand"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [1.839, 2.071, 0.0, 4.9958], "owner": "the ferry hand"}
+ ]}

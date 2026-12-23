@@ -1,0 +1,17 @@
+{"room": "Vicecanons", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [2.806, -1.502, 0.873, 0.0823], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-2", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [2.744, -1.414, 0.844, 4.0628], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-3", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [2.683, -1.358, 1.058, 1.4252], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-4", "edid": "Book2CommonDarkestDarkness", "record": "BOOK", "on": "desk-a", "goods": "goods-a", "pose": [2.955, -1.683, 0.887, 4.7133], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-5", "edid": "ALPAClutterScrolls01", "record": "STAT", "on": "shelf-a", "goods": "goods-b", "pose": [-1.945, -1.614, 0.372, 3.1025], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-6", "edid": "Book1CheapTheYellowBookofRiddles", "record": "BOOK", "on": "shelf-a", "goods": "goods-b", "pose": [-2.393, -1.595, 0.744, 4.6717], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-7", "edid": "PaperRoll", "record": "MISC", "on": "shelf-a", "goods": "goods-b", "pose": [-2.244, -1.578, 1.1, 0.065], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-8", "edid": "Book2CommonBeggarPrince", "record": "BOOK", "on": "shelf-a", "goods": "goods-b", "pose": [-2.453, -1.592, 1.444, 4.6717], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-9", "edid": "PaperRoll", "record": "MISC", "on": "shelf-a", "goods": "goods-b", "pose": [-2.157, -1.672, 1.1, 6.228], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-10", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [5.377, -1.229, 0.0, 2.9611], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-11", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [4.786, -1.148, 0.0, 4.1611], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-12", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-4.718, -1.508, 0.0, 0.2394], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-13", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-0.993, 0.479, 0.0, 2.9442], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-14", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [-1.559, 0.574, 0.0, 4.1442], "owner": "the Vicecanons' clerk"}
+ ]}

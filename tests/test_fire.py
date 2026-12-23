@@ -24,6 +24,9 @@ class Fires(unittest.TestCase):
         self.assertEqual(self.bad([], [('FireBowlCold', [0, 0, 0], 1), ('Bench', [0, 0, 0], 1), ('NewelPost', [0, 0, 0], 1), ('HearthHood', [0, 0, 0], 1)]), [])
         self.assertEqual(len(self.bad([], [('ARGThoLampPost', [0, 0, 0], 1)])), 1)
 
+    def test_a_room_shell_is_no_fixture(self):
+        self.assertFalse(fire.holds('ARGThoInWestForge_0_0_Walls')); self.assertTrue(fire.holds('ARGThoInWestForge_Hearth'))
+
     def test_a_fire_with_no_light_fails(self):
         self.assertIn('no `light`', self.bad([{k: v for k, v in BOWL.items() if k != 'light'}], MODELS)[0])
         self.assertIn('why', self.bad([BOWL | dict(light=False)], MODELS)[0])

@@ -1,0 +1,20 @@
+{"room": "Riana", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-2.557, -1.558, 0.873, 0.4467], "owner": "the keeper of the books"},
+  {"id": "loose-2", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-2.484, -1.618, 0.844, 5.8437], "owner": "the keeper of the books"},
+  {"id": "loose-3", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-2.57, -1.596, 1.058, 5.2044], "owner": "the keeper of the books"},
+  {"id": "loose-4", "edid": "Book0ArgonianAccountBook1", "record": "BOOK", "on": "desk-a", "goods": "goods-a", "pose": [-2.345, -1.281, 0.873, 5.0475], "owner": "the keeper of the books"},
+  {"id": "loose-5", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-2.336, -1.631, 0.873, 3.7668], "owner": "the keeper of the books"},
+  {"id": "loose-6", "edid": "ALPAClutterScrolls01", "record": "STAT", "on": "ledge-a", "goods": "goods-c", "pose": [2.501, 2.181, 1.552, 0.5718], "owner": "the keeper of the books"},
+  {"id": "loose-7", "edid": "PaperRoll", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.619, -2.265, 0.873, 3.213], "owner": "the keeper of the books"},
+  {"id": "loose-8", "edid": "Inkwell01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.291, -2.203, 0.844, 0.695], "owner": "the keeper of the books"},
+  {"id": "loose-9", "edid": "Quill01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.352, -2.169, 1.058, 4.6412], "owner": "the keeper of the books"},
+  {"id": "loose-10", "edid": "PaperRoll", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.469, -2.384, 0.873, 3.0662], "owner": "the keeper of the books"},
+  {"id": "loose-11", "edid": "Inkwell01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.201, -2.265, 0.844, 3.9102], "owner": "the keeper of the books"},
+  {"id": "loose-12", "edid": "Quill01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.141, -2.229, 1.058, 4.8666], "owner": "the keeper of the books"},
+  {"id": "loose-13", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.471, -2.144, 0.844, 3.8305], "owner": "the keeper of the books"},
+  {"id": "loose-14", "edid": "PaperRoll", "record": "MISC", "on": "table-a", "goods": "goods-d", "pose": [0.593, -2.474, 0.873, 6.225], "owner": "the keeper of the books"},
+  {"id": "loose-15", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-1.653, -0.829, 0.0, 3.6815], "owner": "the keeper of the books"},
+  {"id": "loose-16", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.628, 0.614, 0.0, 3.7398], "owner": "the keeper of the books"},
+  {"id": "loose-17", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.192, 0.786, 0.0, 3.8598], "owner": "the keeper of the books"}
+ ]}

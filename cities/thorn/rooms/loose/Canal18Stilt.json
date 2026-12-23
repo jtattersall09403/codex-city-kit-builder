@@ -1,0 +1,11 @@
+{"room": "Canal18Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "DollTurtle", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.988, 2.41, 1.653, 0.0186], "owner": "the old couple"},
+  {"id": "loose-2", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.988, 1.958, 1.682, 3.2283], "owner": "the old couple"},
+  {"id": "loose-3", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-0.702, 1.687, 0.0, 3.1764], "owner": "the old couple"},
+  {"id": "loose-4", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-1.489, -0.52, 0.0, 1.5018], "owner": "the old couple"},
+  {"id": "loose-5", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-1.807, 2.431, 0.257, 3.1006], "owner": "the old couple"},
+  {"id": "loose-6", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-1.492, 2.431, 0.0, 3.1006], "owner": "the old couple"},
+  {"id": "loose-7", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [-1.863, 0.736, 0.0, 4.7593], "owner": "the old couple"},
+  {"id": "loose-8", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [-1.814, 1.226, 0.0, 5.3593], "owner": "the old couple"}
+ ]}

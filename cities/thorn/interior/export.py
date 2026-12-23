@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, furnishing, palette, people, programme, room_solids
+import build, furnishing, goods, palette, people, programme, room_solids
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
@@ -74,7 +74,7 @@ def job(k):
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
     link = folder/'Data'
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
-    furnishing.job((k, False))
+    furnishing.job((k, False)); goods.job((k, False))
     return k, row, P, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}
 
 

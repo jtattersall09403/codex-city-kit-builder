@@ -1,11 +1,11 @@
 {"room": "StoneMarket", "about": "A hall of the old city used as a weigh house. The balance is older than the market and nobody has caught it lying.", "table": "76dabc515169",
  "things": [
-  {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the weigh house", "amount": "some", "why": "the weigher's counter", "serves": ["buyers"]},
   {"id": "stall-a", "piece": "work table", "role": "table", "put": {"fills": "pitch-1"}, "why": "a trader who rents this pitch by the day", "user": "a trader", "serves": ["buyers"], "must": true, "pose": [-2.167, 3.527, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "stall-b", "piece": "work table", "role": "table", "put": {"fills": "pitch-2"}, "why": "a trader who rents this pitch by the day", "user": "a trader", "serves": ["buyers"], "must": true, "pose": [2.163, 3.527, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the weigh house", "amount": "some", "why": "the weigher's counter", "serves": ["buyers"]},
   {"id": "goods-b", "role": "goods", "put": {"on": "stall-a"}, "goods": "for sale", "owner": "a trader", "amount": "full", "why": "carved panels and stone beads", "serves": ["buyers"]},
   {"id": "store-a", "piece": "lidded basket", "role": "store", "put": {"at": "stall-a", "side": "left", "gap": 0.1}, "why": "behind the stall", "pose": [-3.222, 3.527, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "store-b", "piece": "tall jar", "role": "store", "put": {"at": "stall-a", "side": "right", "gap": 0.1}, "why": "what is not yet unpacked", "pose": [-1.078, 3.527, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3264"},
-  {"id": "stall-b", "piece": "work table", "role": "table", "put": {"fills": "pitch-2"}, "why": "a trader who rents this pitch by the day", "user": "a trader", "serves": ["buyers"], "must": true, "pose": [2.163, 3.527, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
   {"id": "goods-c", "role": "goods", "put": {"on": "stall-b"}, "goods": "for sale", "owner": "a trader", "amount": "full", "why": "lamps and lamp glass", "serves": ["buyers"]},
   {"id": "store-c", "piece": "crate", "role": "store", "put": {"at": "stall-b", "side": "left", "gap": 0.1}, "why": "behind the stall", "pose": [1.003, 3.527, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "store-d", "piece": "crate", "role": "store", "put": {"at": "stall-b", "side": "right", "gap": 0.1}, "why": "what is not yet unpacked", "pose": [3.315, 3.527, 0.0, 0.0], "form": "ware:OpenCrate"},

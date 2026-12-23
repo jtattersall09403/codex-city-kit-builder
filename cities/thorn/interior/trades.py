@@ -87,7 +87,7 @@ def bench(p, q):
 
 def still(p, q):
     """The resin seller's still room: a set a visitor may use, the seller's own still beside it."""
-    a = p.add('brew', 'small table', 'table', p.spot(q), 'a visitor may use it without passing the counter', must=True, user=p.folk, serves=p.serves); p.add('alchemy', 'alchemy set', 'station', [{'on': a}], 'whoever makes potions', must=True, user=p.folk, serves=p.serves)
+    a = p.add('brew', 'work table', 'table', p.spot(q), 'a visitor may use it without passing the counter', must=True, user=p.folk, serves=p.serves); p.add('alchemy', 'alchemy set', 'station', [{'on': a}], 'whoever makes potions', must=True, user=p.folk, serves=p.serves)
     b = p.add('bench', 'small table', 'table', [{'at': a, 'side': s, 'gap': g} for g in (.02, .3) for s in ('left', 'right')], 'the seller\'s own work', user=p.folk); p.add('still', 'still', 'dressing', [{'on': b, 'where': [.3, .5]}], 'resin is run off slowly here', user=p.folk)
     for n, v in ((EAR, [.1, .6]), (MIR, [.9, .6])): p.add('dry', n, 'dressing', [{'over': a, 'where': v}, {'over': q['id'], 'where': v}], 'dries in the warmth of the still')
 

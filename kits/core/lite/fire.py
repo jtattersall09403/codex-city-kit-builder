@@ -42,13 +42,14 @@ KINDS = {
 }
 OUTDOORS = dict(hearth=7.3, lantern=7.3)       # these reach further out of doors: Skyrim's camp fire and street lamp
 FIXTURE = re.compile(r'hearth|oven|stove|fire_?(pit|bowl|place|basket)|brazier|forge|furnace|kiln|smelter|lantern|lamp|candle|sconce|torch', re.I)
+SHELL = re.compile(r'_(walls|floor|over|guard|stair)\d*$', re.I)           # a room's own shell is no fixture, whatever its building is called (West Forge, Two Lanterns)
 COLD = {'cold', 'unlit', 'dead', 'off', 'hood', 'screen', 'tongs', 'shelf'}     # a word of a model's name that says no fire burns in it
 FLAMES = re.compile(r'fire|flame|lamp|lantern|brazier|candle|torch|hearth|forge|ember|coal', re.I)      # a light of this kind is a fire's
 
 
 def holds(key):
     """Whether a model of this name is made to hold a fire."""
-    return bool(FIXTURE.search(key)) and not COLD & {w.lower() for w in re.findall('[A-Z]?[a-z]+', key)}
+    return bool(FIXTURE.search(key)) and not SHELL.search(key) and not COLD & {w.lower() for w in re.findall('[A-Z]?[a-z]+', key)}
 
 
 def flame(f):

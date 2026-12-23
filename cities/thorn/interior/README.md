@@ -12,11 +12,12 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | --- | --- | --- |
 | `python palette.py` | paints the sheets whose recipe changed | 9 s for two sheets |
 | `python plan.py` | fits rooms, stairs and doors to the buildings and lists what does not fit | 15 s |
-| `python export.py` | writes models, textures, placements, `../rooms/*.json` and [BUDGETS.md](BUDGETS.md) | 40 to 60 s |
+| `python export.py` | writes models, textures, placements, `../rooms/*.json` and [BUDGETS.md](BUDGETS.md), then furnishes each room | about 5 min |
+| `python furnishing.py` | furnishes the rooms again from their records, only those whose code or room changed | about 4 min |
 | `python leaks.py` | fires rays from inside each room and finds where the game would draw nothing | 30 s |
 | `python checks.py` | holds each room to `docs/rooms-for-furnishing.md` | 30 s |
-| `python walk.py` | walks every room in its own collision, from each door to every point, and runs the furnishing check on it empty | 15 s |
-| `python build.py Canal02 --view all` | pictures of a room | 10 to 20 s |
+| `python walk.py` | walks every room in its own collision, from each door to every point | 15 s |
+| `python build.py Canal02 --view all` | pictures of a room; `--furnished` adds its furniture as plain shapes | 10 to 20 s |
 | `python plans.py` | measured plans of every storey | 20 s |
 
 ## Where to change what
@@ -29,8 +30,11 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `fittings.py`, `signs.py` | built-in things: hearths, counters, niches, cages, piers, lanterns, and each building's own wall |
 | `programme.py` | what each building is for, its look, and what each room must hold (`HOUSE`, `VARY`) |
 | `people.py` | who lives in it and whose each bed is, from `../programme.json` |
+| `furnishing.py` | how a room's needs become furniture, and the search for places the furnishing check accepts |
+| `trades.py`, `households.py`, `groups.py` | what each trade needs at its bench; what is different about each household; whole groups for the larger rooms |
+| `dressed.py` | furniture as plain shapes, for our own pictures only |
 | `ship.py` | the inside of the Saltrice Queen |
-| `palette.py` | the 15 texture sheets and the uses that share one by tint (`ALIAS`) |
+| `palette.py` | the 16 texture sheets and the uses that share one by tint (`ALIAS`) |
 
 ## The eight ways of building
 
@@ -44,10 +48,17 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `imperial` | fort, old keep, the Nine | grey stone, round arches, tile floors |
 | `tsonac` | the Stone Market | old basalt with teal glyphs |
 
-## What a room promises the furnishing
+## Furniture
 
-Rooms are delivered empty of loose furniture. `../rooms/<name>.json` says who lives there and who built it, the uses with
-the wall or floor kept for each, whose each bed is, the lights, the routes and the door pairs. `../rooms/solids/<name>.json` holds its solids. `checks.py` prints every
-room that falls short of a size in `docs/rooms-for-furnishing.md`.
+Each room is furnished by the code that built it. `../rooms/furnish/<name>.json` says what stands where, by relation to a named part of the room,
+with its owner and the reason it is there. A thing takes the first place on its list that `kits/core/furnish/check.py` accepts. If it then shuts a
+way, it moves on to its next. A needed thing that finds no place gets a second search once the room is settled. The room's record then follows its
+furniture: a bed that moved takes its reserve, its use and its waking spot with it.
+
+- `../rooms/<name>.json`: who lives there and who built it, uses, whose each bed is, fires, daylight, routes and door pairs.
+- `../rooms/solids/<name>.json`: the room's solids.
+- `fires`: one row for each hearth, stove, oven, forge, fire pit and lamp ([fire](../../../docs/fire-kit.md)), written by `fittings.py` `burn`.
+- `wants`, in a room's furnish file: pieces the shared table does not have yet.
+- `checks.py` prints every room that falls short of a size in `docs/rooms-for-furnishing.md`.
 
 What we learned on the way is in [lessons.md](lessons.md).

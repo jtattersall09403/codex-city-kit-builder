@@ -1,0 +1,13 @@
+{"room": "Canal04Return1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.342, -0.857, 0.944, 0.1582], "owner": "the laundry worker"},
+  {"id": "loose-2", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.343, -0.86, 1.115, 0.2921], "owner": "the laundry worker"},
+  {"id": "loose-3", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.463, -1.002, 1.058, 3.261], "owner": "the laundry worker"},
+  {"id": "loose-4", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.103, -0.827, 0.944, 6.2438], "owner": "the laundry worker"},
+  {"id": "loose-5", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [-1.067, 2.354, 0.0, 2.3629], "owner": "the laundry worker"},
+  {"id": "loose-6", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.075, -1.879, 0.0, 1.0457], "owner": "the laundry worker"},
+  {"id": "loose-7", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [-0.186, -2.335, 0.0, 2.7257], "owner": "the laundry worker"},
+  {"id": "loose-8", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.364, 3.654, 0.257, 2.422], "owner": "the laundry worker"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-1.02, 3.221, 0.257, 4.582], "owner": "the laundry worker"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-1.471, 3.165, 0.0, 4.222], "owner": "the laundry worker"}
+ ]}

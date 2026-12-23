@@ -1,0 +1,21 @@
+{"room": "Canal26.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [3.82, 1.094, 1.581, 3.157], "owner": "the apprentice weaver"},
+  {"id": "loose-2", "edid": "Shell01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [3.785, 0.572, 1.552, 0.0], "owner": "the apprentice weaver"},
+  {"id": "loose-3", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [3.821, 0.165, 1.552, 4.8486], "owner": "the apprentice weaver"},
+  {"id": "loose-4", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "ledge-b", "goods": "goods-b", "pose": [1.943, 4.334, 1.552, 0.0831], "owner": "the apprentice weaver"},
+  {"id": "loose-5", "edid": "GhostToken", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [2.272, 4.361, 1.552, 5.3592], "owner": "the apprentice weaver"},
+  {"id": "loose-6", "edid": "Leather01", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [2.818, 4.399, 1.581, 0.0831], "owner": "the apprentice weaver"},
+  {"id": "loose-7", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-a", "pose": [2.923, 4.251, 0.0, 1.6847], "owner": "the apprentice"},
+  {"id": "loose-8", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-3.411, -4.226, 0.257, 4.2062], "owner": "the apprentice weaver"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-3.061, -3.801, 0.257, 4.5662], "owner": "the apprentice weaver"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-2.912, -4.229, 0.0, 4.2062], "owner": "the apprentice weaver"},
+  {"id": "loose-11", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [0.185, 2.701, 0.0, 4.309], "owner": "the apprentice weaver"},
+  {"id": "loose-12", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [0.353, 3.113, 0.0, 4.789], "owner": "the apprentice weaver"},
+  {"id": "loose-13", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [-0.029, 2.306, 0.0, 5.989], "owner": "the apprentice weaver"},
+  {"id": "loose-14", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [3.623, 2.061, 0.257, 1.6607], "owner": "the apprentice weaver"},
+  {"id": "loose-15", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [3.376, 1.612, 0.257, 3.3407], "owner": "the apprentice weaver"},
+  {"id": "loose-16", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [3.322, 2.347, 0.0, 2.6207], "owner": "the apprentice weaver"},
+  {"id": "loose-17", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [3.64, -1.236, 0.0, 1.6381], "owner": "the apprentice weaver"},
+  {"id": "loose-18", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [3.529, -0.77, 0.0, 2.3581], "owner": "the apprentice weaver"}
+ ]}

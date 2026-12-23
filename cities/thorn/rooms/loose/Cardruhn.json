@@ -1,0 +1,14 @@
+{"room": "Cardruhn", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.493, 2.506, 1.552, 4.9642], "owner": "House Cardruhn"},
+  {"id": "loose-2", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.644, 2.532, 1.552, 1.5796], "owner": "House Cardruhn"},
+  {"id": "loose-3", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-1.778, 2.501, 1.566, 0.106], "owner": "House Cardruhn"},
+  {"id": "loose-4", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-b", "pose": [-2.032, 2.494, 1.552, 0.0216], "owner": "House Cardruhn"},
+  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.343, 2.509, 1.552, 0.4344], "owner": "House Cardruhn"},
+  {"id": "loose-6", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.193, 2.512, 1.552, 3.5206], "owner": "House Cardruhn"},
+  {"id": "loose-7", "edid": "Book1CheapBiographyofBarenziahvIII", "record": "BOOK", "on": "bed-a", "pose": [1.553, 1.561, 0.043, 4.7231], "owner": "Ervyn Cardruhn"},
+  {"id": "loose-8", "edid": "GlazedCup01", "record": "MISC", "on": "bed-b", "pose": [-1.836, 1.638, 0.0, 3.0842], "owner": "House Cardruhn"},
+  {"id": "loose-9", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.821, -1.503, 0.0, 5.7493], "owner": "House Cardruhn"},
+  {"id": "loose-10", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.525, -0.139, 0.0, 5.6274], "owner": "House Cardruhn"},
+  {"id": "loose-11", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-1.644, 0.399, 0.0, 0.0642], "owner": "House Cardruhn"}
+ ]}

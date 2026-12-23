@@ -1,0 +1,12 @@
+{"room": "Riana.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "Book0ArgonianAccountBook1", "record": "BOOK", "on": "shelf-a", "goods": "goods-a", "pose": [-3.279, 1.784, 0.401, 3.1416], "owner": "the keeper of the books"},
+  {"id": "loose-2", "edid": "Book0ArgonianAccountBook3", "record": "BOOK", "on": "shelf-a", "goods": "goods-a", "pose": [-3.299, 1.783, 0.759, 3.1416], "owner": "the keeper of the books"},
+  {"id": "loose-3", "edid": "Book2CommonPirateKing", "record": "BOOK", "on": "shelf-a", "goods": "goods-a", "pose": [-3.278, 1.787, 1.114, 3.1416], "owner": "the keeper of the books"},
+  {"id": "loose-4", "edid": "Book2CommonTheFirmament", "record": "BOOK", "on": "shelf-a", "goods": "goods-a", "pose": [-3.299, 1.783, 1.444, 3.1416], "owner": "the keeper of the books"},
+  {"id": "loose-5", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-2.446, 0.822, 0.0, 6.1794], "owner": "the keeper, behind a hanging"},
+  {"id": "loose-6", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [2.724, 1.939, 0.0, 0.5051], "owner": "the keeper of the books"},
+  {"id": "loose-7", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [2.186, 1.681, 0.0, 1.9451], "owner": "the keeper of the books"},
+  {"id": "loose-8", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.547, 2.089, 0.0, 3.1338], "owner": "the keeper of the books"},
+  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.333, 1.55, 0.0, 5.1738], "owner": "the keeper of the books"}
+ ]}

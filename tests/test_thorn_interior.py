@@ -11,9 +11,15 @@ PLACED = [json.loads(v) for v in (S/'draft/rooms/placements.jsonl').read_text().
 
 
 def furnished(k):
-    """The shared furnishing check on the committed files: the room's record, its furniture and its collision."""
-    sys.path.insert(0, str(S.parents[1]/'kits/core')); from furnish import check
-    return k, check.check(ROOMS[k], read(f'rooms/furnish/{k}.json'), check.read_solids(S/f'rooms/solids/{k}.json'))[0]
+    """The shared furnishing check on the committed files, in the room as it is drawn: the last export's shell where there is one, else built here."""
+    sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import build, export, numpy as np; from furnish import check
+    sh = export.OUT/k/'shell.npy'; tris = np.load(sh) if sh.exists() else export.shell(build.make(build.layout.cells()[k]))
+    return k, check.check(ROOMS[k], read(f'rooms/furnish/{k}.json'), check.read_solids(S/f'rooms/solids/{k}.json'), drawn=tris)[0]
+
+
+def loose(k):
+    sys.path.insert(0, str(S/'interior')); import goods
+    return k, goods.faults(k)
 
 
 class ThornInterior(unittest.TestCase):
@@ -43,6 +49,9 @@ class ThornInterior(unittest.TestCase):
     def test_every_room_is_furnished_without_a_fault(self):
         with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
         self.assertEqual([r for r in R if r[1]], [])
+
+    def test_every_loose_thing_lies_on_something(self):
+        with Pool(4) as p: self.assertEqual([r for r in p.map(loose, sorted(ROOMS)) if r[1]], [])
 
     def test_every_fire_is_written(self):
         sys.path.insert(0, str(S.parents[1]/'kits/core')); from lite import fire

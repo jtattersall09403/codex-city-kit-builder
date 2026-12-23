@@ -7,6 +7,16 @@
   {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"at": "loom-1", "side": "left", "gap": 0.08}, "why": "yarn to be wound", "pose": [1.002, -1.932, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "store-a", "piece": "store barrel", "role": "container", "put": {"against": "stores-1-wall", "along": 0}, "why": "rice", "owner": "the apprentice weaver", "contents": "food", "lock": 0, "pose": [3.58, -2.019, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
   {"id": "store-b", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "pickled greens", "pose": [3.723, -2.672, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3263"},
-  {"id": "own-a", "piece": "woven star", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.75}, "why": "practice", "pose": [0.01, -3.914, 1.413, 3.3291], "form": "King of the Murkmire.esp:0C1E68"}
+  {"id": "own-a", "piece": "woven star", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.75}, "why": "practice", "pose": [0.01, -3.914, 1.413, 3.3291], "form": "King of the Murkmire.esp:0C1E68"},
+  {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-1.0-5", "along": 0.5, "height": 1.4}, "why": "the one shelf of the room", "pose": [3.825, 0.686, 1.246, 4.7124], "form": "ware:WallShelf"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
+  {"id": "ledge-b", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-1.0-1", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [2.32, 4.37, 1.246, 0.0831], "form": "ware:WallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
+  {"id": "kept-a", "piece": "crate", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.08}, "why": "clothes for the other season", "pose": [1.21, 4.14, 0.0, 0.0831], "form": "ware:OpenCrate"},
+  {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"at": "kept-a", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [1.817, 4.191, 0.0, 0.0831], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "sign-a", "piece": "woven panel", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.25, "height": 1.5}, "why": "brought from the last house", "pose": [1.704, -3.589, 0.537, 3.3291], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"middle": ["zone:1.0", "light-2"], "faces": "n"}, "why": "warm underfoot", "pose": [-1.815, -2.258, 0.0, 3.1416], "form": "ware:RushRug"},
+  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.05}, "why": "water for the night", "pose": [3.318, -3.079, 0.0, 3.3291], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [2.781, -3.181, 0.0, 3.3291], "form": "King of the Murkmire.esp:0A3263"}
  ],
  "left_free": [{"id": "free-a", "at": "loom-1", "why": "the loom stands here, in light from one side"}]}
