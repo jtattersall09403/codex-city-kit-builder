@@ -414,6 +414,10 @@ class Room:
             x0, x1 = g.min() - l, g.max() - h_
             at.append((x0 + x1) / 2 if x1 < x0 else x0 + (x1 - x0) * s)
         p = -left * at[0] + -f * at[1]
+        if z is None and 'extent' in self.part(n) and self.part(n).get('role') != 'light':
+            e, D = self.part(n)['extent'], [sum(self._extent(piece, a, d)) for d in (left, f)]
+            if D[0] > e[0] + .06 or D[1] > e[1] + .06:
+                raise Unput(f"it is {D[0]:.2f} by {D[1]:.2f} m and that top is {e[0]:.2f} by {e[1]:.2f}")
         if z is None:
             p = self.clear(p, piece, a, self.part(n)['at'][2] + self.part(n).get('extent', (0, 0, .9))[2] + .05)
             down = self.world.cast([[*p, self.part(n)['at'][2] + 1.6]], [0, 0, -1])[0]
@@ -442,8 +446,9 @@ class Room:
             top = max((l[1] for l in self.things[w['over']].layers()), default=0.) - c[2]
         a = float(w.get('turn', 0)) * pi / 180
         m = turned(piece['middle'], a)
-        tall, low = piece['size'][2], c[2] + max(top, 1.) + .1
+        tall, low = piece['size'][2], c[2] + max(top + .1, 1.5)
 
+        p = self.clear(p, piece, a, low, .5)
         ex = [self._extent(piece, a, v)[1] - m @ np.array(v) for v in ((-1, 0), (1, 0), (0, -1), (0, 1))]
         g = np.array([[x, y] for x in np.linspace(-ex[0], ex[1], 9) * .9 for y in np.linspace(-ex[2], ex[3], 9) * .9])
 
