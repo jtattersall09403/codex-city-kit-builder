@@ -17,6 +17,10 @@ if __package__:
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from furnish.put import HEADWAY, ROWS, SIDE, Boxes, Drawn, lay, table, turned
+try:
+    from lite.fire import KINDS
+except ImportError:                                    # called as kits.core.furnish
+    from kits.core.lite.fire import KINDS
 
 CELL = .05                                             # the floor is read this fine
 WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept open to walk; what the game's own walker needs, where a door or an arch gives no more; the least where the bare room has less still
@@ -59,11 +63,16 @@ def cells(poly, step=.05):
 
 
 def lamps(record):
-    """The room's own lights as `kind`, `at` and `radius`. A room built for the renderer gives a `position`, and a `direction` where the light is
-    daylight, and no reach: it is counted as reaching as far as a lantern. A small cool light behind a pane is daylight too, and a glow of a few
-    watts reaches as much less far as it is weaker."""
-    return [l if 'at' in l else dict(kind='daylight' if 'direction' in l or l.get('color', [1, 1, 0])[2] > l.get('color', [1, 1, 0])[0] else 'lamp', at=l['position'],
-                                        radius=REACH * min(1, (l.get('watts', 56) / 56) ** .5)) for l in record.get('lights') or []]
+    """What lights the room before it is furnished, as `kind`, `at` and `radius`: its `lights`, and its `fires` that give light. A room built for
+    the renderer gives a light's `position`, and a `direction` where it is daylight, and no reach: it counts as reaching as far as a lantern. A small
+    cool light behind a pane is daylight too, and a glow of a few watts reaches as much less far as it is weaker."""
+    out = []
+    for l in record.get('lights') or []:
+        if 'at' not in l:
+            red, _, blue = l.get('color', [1, 1, 0])
+            l = dict(kind='daylight' if 'direction' in l or blue > red else 'lamp', at=l['position'], radius=REACH * min(1, (l.get('watts', 56) / 56) ** .5))
+        out.append(l)
+    return out + [dict(kind=f['kind'], at=f.get('light_at') or f['at'], radius=KINDS[f['kind']].get('reach', REACH)) for f in record.get('fires') or [] if f.get('light') and f['kind'] in KINDS]
 
 
 class Laid:

@@ -63,6 +63,8 @@ class Furnish(unittest.TestCase):
         self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')
         self.says(tried(drop=('panel',)), 'zone:A', 'its e wall is blank')
         self.says(tried(room=dict(ROOM, lights=ROOM['lights'][:1])), 'eat', 'dark at night')
+        fire = dict(ROOM, lights=ROOM['lights'][:1], fires=[dict(id='h', kind='hearth', at=[4.5, 3.5, 0], light=True)])
+        self.assertEqual(tried(room=fire)[0], [])
         self.says(tried(drop=('stores', 'star', 'panel', 'baskets', 'chest')), 'room', 'it is bare')
         rows = [r for r in copy.deepcopy(THINGS) if r['id'] not in ('panel', 'meal')]
         free = [dict(id='a', at='zone:A', wall='e', why='the kiln side'), dict(id='b', at='table', why='she clears it')]
@@ -111,6 +113,20 @@ class Furnish(unittest.TestCase):
             t = room.put(dict(id='c', piece='household chest', put={'against': side, 'in': 'here'}))
             self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
             self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
+
+    def test_leaning_hull(self):
+        """Goods and casks stand against a ship's side, which leans out from its foot, clear of it at every height."""
+        lean = np.radians(20)
+        turn = np.array([[1, 0, 0], [0, np.cos(lean), np.sin(lean)], [0, -np.sin(lean), np.cos(lean)]])
+        from furnish.put import Boxes, Room, table
+        hull = [((2.5, 2, -.1), (6, 6, .2), I), ((2.5, 3.5, 1), (6, .1, 3), turn)]
+        room = Room(dict(arrival=[2.5, 1, 0, 0], uses=[dict(use='side', at=[2.5, 2.4, 0], size=[3, 1.4])]), Boxes(hull), table()['pieces'])
+        for row in (dict(id='sacks', role='goods', goods='stores', owner='x', wide=1., put={'against': 'n', 'in': 'side', 'along': 'left'}),
+                    dict(id='cask', piece='store barrel', put={'against': 'n', 'in': 'side', 'along': 'right'})):
+            t = room.put(row)
+            foot = 3.5 - np.tan(lean) - .05 / np.cos(lean)        # where the hull's inner face meets the floor
+            self.assertLess(t.middle()[1] + t.half(np.array([0, 1.])), foot + .04)
+            self.assertGreater(t.middle()[1] + t.half(np.array([0, 1.])), foot - .1)
 
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
