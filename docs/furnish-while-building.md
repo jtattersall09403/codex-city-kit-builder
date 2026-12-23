@@ -68,6 +68,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
 - Whoever gets onto a bed or a seat does so beside its own marker (`enter` in the table), so a second bed across its end can shut the first.
 - Every need of the room is served, and every sleeper has a bed.
+- The room is not bare, no wall is blank and nowhere people are is dark at night (below).
 
 ## Rules
 
@@ -75,7 +76,29 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Pieces of the kind `store` look like stores and do not open.
 
-**Small things.** Do not list loaves, cups or bottles. Write one `goods` row for each surface or part that has any: what kind (`for sale`, `household`, `kitchen`, `papers`, `tools`, `offerings`), whose, and `few`, `some` or `full`. The code lays them out on the real tops.
+**Small things.** Do not list loaves, cups or bottles. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
+
+- `put: {"on": "bench"}` fills a top, every board of a shelf.
+- `put: {"against": "e", "in": "zone:A", "along": 0.2}` with `wide: 1.5` fills a metre and a half of floor along that wall with jars, baskets, sacks and crates.
+- `put: {"hung": "n", "in": "zone:A", "along": 0.6, "height": 1.7}` with `wide: 1.0` fills a metre of wall with tools, baskets, clothes on pegs.
+
+| Kind | Where it lies |
+| --- | --- |
+| `for sale`, `household`, `kitchen`, `tools` | a top, the floor, a wall |
+| `stores` | a top, the floor |
+| `papers`, `offerings` | a top |
+| `fuel` | the floor |
+| `clothes` | a wall |
+
+**What the code adds, so that you never write it.** Before each who has a seat at a table, a dish and a cup, and food in the middle they share. By each bed, a basket or a box of the sleeper's, a light and a small thing of theirs. Pieces of one word in more than one shape, so that two jars side by side differ, and no two of the same goods side by side on a top.
+
+**What you write, and the check sends the room back without.** Each line of the check says where.
+
+- Something on every table and shelf: a `goods` row, or in `left_free` why it is empty.
+- Stores and goods along the walls, until the room has as much in it as Skyrim's own. The middle half of its homes have 0.52 to 0.74 pieces of furniture, stores, rugs and hangings to each square metre of floor people walk, its shops and apothecaries 0.45 to 0.86. The check asks for 0.5.
+- Something on each wall: more than 2.4 m of blank wall at eye height is sent back. That length is ours, from walls a stranger called blank. A wall meant to be bare is `{"id": "...", "at": "zone:A", "wall": "e", "why": "..."}` in `left_free`.
+- A lamp or a fire wherever people are at night.
+- Nothing asks you for the trade's own signs, and the room is not that person's without them: herbs, strings of resin or fish overhead, the still, the loom, the thing on the wall they are proud of.
 
 **Stations.** What people use must be the usable piece: the table's `station` kind. A still or an empty pot is dressing beside it. A visitor reaches a shop's alchemy set without going behind the counter.
 
@@ -83,10 +106,14 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **Wealth and taste.** Cloth, mats, hangings and lights are furnishing, so the shell has no dyed cloth, mat or wall hanging of its own. Who the people are and what they can afford decides what is there and how much. Two rooms of one trade differ because two different people work in them: say what is different about this one before you start.
 
-**Left free.** A large bare floor or wall reads as unfinished unless there is a reason. Give the reason in `left_free`.
+**Left free.** A large bare floor reads as unfinished unless there is a reason. Give the reason in `left_free`.
 
 **Beds.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
 
 ## The table
 
 `table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
+
+**May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
+
+**Fires.** Never model a flame: write a `fires` row, as `docs/fire-kit.md` says.
