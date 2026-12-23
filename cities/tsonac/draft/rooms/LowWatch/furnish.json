@@ -1,0 +1,14 @@
+{"room": "LowWatch", "about": "The Thorn gate's watch. The table is by the gate lamp with both stools able to see the door, and each of the two keeps their own things at the foot of their own bed.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "by the lamp, first out of the door", "user": "the gate watch", "must": true, "pose": [4.986, 1.114, 0.46, 3.1416], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "by the cistern they answer for", "user": "the cistern watch", "must": true, "serves": ["watch-beds"], "pose": [1.171, 4.986, 0.46, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.42}, "why": "dice, bread and the gate book", "user": "the watch", "serves": ["thorn-gate"], "must": true, "pose": [3.102, 0.563, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "left"}, "why": "one each", "user": "the gate watch", "must": true, "pose": [3.884, 0.563, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one each", "user": "the cistern watch", "must": true, "pose": [3.102, 1.245, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seized", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.72}, "why": "what was taken at the gate", "owner": "the watch", "contents": "stock", "lock": 2, "must": true, "pose": [5.076, 2.786, 0.0, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"corner": "ne", "in": "zone:A", "back": "e"}, "why": "drinking water", "pose": [5.156, 5.146, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "cloaks", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.08, "height": 1.55}, "why": "wet cloaks, near no bed", "pose": [0.157, 0.606, 0.965, 1.5708], "form": "ware:CloakRail"},
+  {"id": "sign", "piece": "woven star", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.85, "height": 1.75}, "why": "nailed up by somebody's mother", "pose": [0.1, 4.376, 1.413, 1.5708], "form": "King of the Murkmire.esp:0C1E68"},
+  {"id": "game", "role": "goods", "put": {"on": "table"}, "goods": "household", "owner": "the watch", "amount": "some", "why": "dice, cups and the gate book"}
+ ],
+ "left_free": [{"id": "gate-side", "at": "guard", "why": "whoever is stopped at the gate stands here"}]}

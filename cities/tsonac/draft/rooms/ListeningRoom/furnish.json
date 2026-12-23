@@ -1,0 +1,15 @@
+{"room": "ListeningRoom", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "76dabc515169",
+ "things": [
+  {"id": "mid-mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "listening-floor"}, "why": "whoever is telling a dream sits in the middle", "pose": [4.571, 2.971, -0.46, 0.0], "form": "ware:RushRug"},
+  {"id": "stall-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 0.78}, "why": "for what is said alone", "user": "one dreamer", "must": true, "serves": ["dream-visitors", "tree-minders-hall"], "pose": [0.351, 4.312, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "records", "piece": "open shelf", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.2}, "why": "dreams, written down the same day", "user": "the students", "must": true, "pose": [7.821, 4.08, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "sealed", "piece": "scroll chest", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "records", "to": "right"}, "why": "the ones nobody else may read", "pose": [7.906, 3.179, 0.0, 4.7124], "form": "King of the Murkmire.esp:0F26C7"},
+  {"id": "bench", "piece": "back bench", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.5}, "why": "families wait here", "user": "dreamers", "must": true, "pose": [4.111, 0.421, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "cords", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.5}, "why": "dream cords, a knot for each", "pose": [8.045, 2.051, 0.537, 4.7124], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.25, "height": 1.75}, "why": "made by a dreamer", "pose": [5.93, 0.091, 1.413, 3.1416], "form": "King of the Murkmire.esp:0C1E68"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"corner": "se", "in": "zone:A", "back": "s"}, "why": "people wake thirsty", "pose": [7.89, 0.344, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-1", "where": [0.5, 0.5]}, "why": "rung softly to bring a dreamer back", "pose": [1.064, 5.255, 1.895, 0.0], "form": "King of the Murkmire.esp:198D13"},
+  {"id": "files", "role": "goods", "put": {"on": "records"}, "goods": "papers", "owner": "the students", "amount": "full", "why": "dreams by season"},
+  {"id": "cups", "role": "goods", "put": {"on": "ledge-1"}, "goods": "household", "owner": "the students", "amount": "some", "why": "cups and a sleeping draught"}
+ ],
+ "left_free": [{"id": "floor", "at": "listening-floor", "why": "people sit in a ring on the steps"}]}

@@ -1,0 +1,22 @@
+{"room": "HuntersHouse", "about": "The hunters' lodge. Wet work is by the drain, food and seats are on the dry side, and all three sleep on the raised floor with their own kit at hand. The trophies have a wall to themselves.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "on the dry floor", "user": "a hunter", "must": true, "pose": [1.141, 7.694, 0.46, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "on the dry floor", "user": "a hunter", "must": true, "pose": [7.267, 7.694, 0.46, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "bed-third-bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "third-bed"}, "why": "the middle place, for whoever joins them", "user": "a guest hunter", "must": true, "pose": [3.726, 7.657, 0.46, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "flesh", "piece": "work table", "role": "table", "put": {"against": "w", "in": "zone:A", "along": 0.82}, "why": "skins are cut and scraped here", "user": "the hunters", "serves": ["tanning"], "must": true, "pose": [0.562, 4.035, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "skins", "piece": "household chest", "role": "container", "put": {"against": "w", "in": "zone:A", "along": 0.2}, "why": "dressed skins", "owner": "the hunters", "contents": "stock", "lock": 1, "must": true, "pose": [0.412, 1.458, 0.0, 1.5708], "form": "ware:OakChestStore"},
+  {"id": "salt", "piece": "store barrel", "role": "container", "put": {"against": "w", "in": "zone:A", "beside": "skins", "to": "left"}, "why": "salt", "owner": "the hunters", "contents": "food", "lock": 0, "pose": [0.446, 0.46, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.27}, "why": "they eat what they catch", "user": "the hunters", "must": true, "pose": [5.778, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "left"}, "why": "one each", "user": "the hunters", "must": true, "pose": [6.56, 0.558, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "right"}, "why": "one each", "user": "the hunters", "must": true, "pose": [4.996, 0.558, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"corner": "se", "in": "zone:A", "back": "e"}, "why": "water", "pose": [7.857, 0.365, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "kit", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:B", "along": 0.97}, "why": "snares, spare strings and coin", "owner": "the hunters", "contents": "household", "lock": 1, "must": true, "pose": [7.819, 6.13, 0.46, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "trophy", "piece": "feather hanging", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.6}, "why": "the wading bird that nearly got away", "pose": [4.125, 8.146, 1.166, 0.0], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "bows", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.62, "height": 1.5}, "why": "bows and quivers", "pose": [3.264, 0.202, 0.915, 3.1416], "form": "ware:CloakRail"},
+  {"id": "nets", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:B", "along": 0.35, "height": 1.35}, "why": "a net, mended and kept", "pose": [3.435, 8.068, 0.848, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "third-bed", "side": "front", "gap": 0.02}, "why": "shared by all three", "pose": [3.726, 6.613, 0.46, 0.0], "form": "ware:RushRug"},
+  {"id": "knives", "role": "goods", "put": {"on": "flesh"}, "goods": "tools", "owner": "the hunters", "amount": "full", "why": "knives, pegs and a fresh skin"},
+  {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the hunters", "amount": "some", "why": "roast fowl and a jug"},
+  {"id": "snares", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the hunters", "amount": "some", "why": "snares being mended"}
+ ],
+ "left_free": [{"id": "drain-side", "at": "fleshing-stand", "why": "a carcass is laid out by the drain"}]}

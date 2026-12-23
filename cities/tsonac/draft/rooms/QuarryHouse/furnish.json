@@ -1,0 +1,15 @@
+{"room": "QuarryHouse", "about": "The crew's lodge. Four sleep in two built bunks on their own woven mats, one pair at each end so that two shifts do not wake each other. They eat in the middle and share one chest; everything else is boots, picks and rope.", "table": "76dabc515169",
+ "things": [
+  {"id": "table", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.63}, "why": "the crew eats together once a day", "user": "the crew", "must": true, "pose": [4.583, 0.56, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "bench", "piece": "bench", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one long seat for four", "user": "the crew", "must": true, "pose": [4.583, 1.39, 0.0, 0.0], "form": "King of the Murkmire.esp:08EACA"},
+  {"id": "crew-chest", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.3}, "why": "wages, held in common", "owner": "the crew", "contents": "household", "lock": 2, "must": true, "pose": [11.475, 2.097, 0.0, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "boots", "piece": "open shelf", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.97}, "why": "boots and gloves dry here", "user": "the crew", "must": true, "pose": [0.832, 0.401, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "rope", "piece": "wide basket", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "boots", "to": "left"}, "why": "rope and wedges", "pose": [1.602, 0.32, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "food", "piece": "store barrel", "role": "container", "put": {"against": "s", "in": "zone:A", "along": 0.1}, "why": "the crew's meal", "owner": "the crew", "contents": "food", "lock": 0, "pose": [10.403, 0.453, 0.0, 3.1416], "form": "ware:OakBarrelStore"},
+  {"id": "water", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "food", "to": "left"}, "why": "water", "pose": [11.083, 0.372, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "packs", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.24, "height": 1.55}, "why": "packs", "pose": [6.48, -0.428, 0.965, 3.1416], "form": "ware:CloakRail"},
+  {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the crew", "amount": "full", "why": "one pot and four bowls"},
+  {"id": "gear", "role": "goods", "put": {"on": "boots"}, "goods": "tools", "owner": "the crew", "amount": "full", "why": "boots, gloves and wedges"},
+  {"id": "keepsakes", "role": "goods", "put": {"on": "shelf-1"}, "goods": "household", "owner": "the crew", "amount": "some", "why": "a carved toy, a flute, a letter"}
+ ],
+ "left_free": [{"id": "walk", "at": "zone:A", "why": "the walk between the bunks"}]}

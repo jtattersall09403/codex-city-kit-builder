@@ -140,7 +140,7 @@ def record(name, r, placed, cost, where=None):
         checks=checks, routes=r.routes, views={k: [np.round(e, 3).tolist(), np.round(t, 3).tolist(), l] for k, (e, t, l) in r.meta['views'].items()},
         uses=[dict(use=a['use'], at=[round(float(v), 3) for v in a['at']], size=a['size']) for a in r.areas], reserves=reserves,
         walls=r.walls, windows=[dict(at=np.round(k['at'], 3).tolist(), yaw=turn(k['yaw']), size=[round(k['w'] + .36, 3), round(k['h'] + .3, 3)]) for k in r.sockets() if k['role'] == 'daylight' and not k.get('down')], lights=[dict(kind=l['kind'], at=l['at'], radius=l['radius'], strength=l['power'], colour=l['colour'], shadow=l['shadow']) for l in other], fires=fires, mostLightsAtOneSpot=most,
-        cost=cost, gates=getattr(r, 'gates', []), faults=[*prove(r), *f], refs=placed)
+        cost=cost, gates=getattr(r, 'gates', []), **(dict(states=[dict(id=r.other['id'])]) if hasattr(r, 'other') else {}), faults=[*prove(r), *f], refs=placed)
 
 
 def front(u):

@@ -1,0 +1,17 @@
+{"room": "HighWatch", "about": "The west watch's shelter. The cistern takes the middle, so the two watchers live along the dry walls: a table by the door, jars for whoever comes for water, and the beds as far from the drip as they go.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "under the west window", "user": "a watcher", "must": true, "pose": [0.5, 4.371, 0.46, 0.0], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "in the corner, out of the draught", "user": "a watcher", "must": true, "serves": ["watch-beds"], "pose": [1.114, 0.5, 0.46, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "why": "stands where the door and the hill are both seen", "user": "the watch", "serves": ["west-gate"], "must": true, "pose": [6.201, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "left"}, "why": "one each", "user": "the watch", "must": true, "pose": [6.983, 0.558, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one each", "user": "the watch", "must": true, "pose": [6.201, 1.24, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "pitcher-1", "piece": "tall jar", "role": "store", "put": {"corner": "ne", "in": "zone:A", "back": "n"}, "why": "filled each morning for the terraces", "pose": [8.767, 6.032, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "pitcher-2", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "pitcher-1", "to": "left"}, "why": "the second of the round", "pose": [8.173, 6.032, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "pitcher-3", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "pitcher-2", "to": "left"}, "why": "the small one a child can carry", "pose": [7.616, 6.07, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "kit", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.55}, "why": "oil, bandage and the horn", "owner": "the watch", "contents": "household", "lock": 1, "must": true, "pose": [8.727, 2.939, 0.0, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "cloaks", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.3, "height": 1.55}, "why": "by the beds, to be found in the dark", "pose": [3.366, 6.239, 0.965, 0.0], "form": "ware:CloakRail"},
+  {"id": "chart", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.1, "height": 1.45}, "why": "the hill and its paths, woven", "pose": [1.155, 6.291, 0.487, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "supper", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the watch", "amount": "some", "why": "bread, a jug and the watch tally"},
+  {"id": "on-kit", "role": "goods", "put": {"on": "kit"}, "goods": "tools", "owner": "the watch", "amount": "few", "why": "a lamp being trimmed"}
+ ],
+ "left_free": [{"id": "tank-side", "at": "zone:A", "why": "people come with pitchers and queue round the tank"}]}

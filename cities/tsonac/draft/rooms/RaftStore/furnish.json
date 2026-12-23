@@ -1,0 +1,13 @@
+{"room": "RaftStore", "about": "The raft-master's store. Everything below is rope, poles and pitch in the order it goes on a raft; the caller's bed is under the loft and the raft-master sleeps above the stock, where theft would wake anyone.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "over the stock", "user": "the raft-master", "must": true, "pose": [0.535, 4.341, 2.97, 0.0], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "under the loft, first down to the water", "user": "the one who calls the worm", "must": true, "pose": [1.096, 4.951, 0.0, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "gear", "piece": "open shelf", "role": "store", "put": {"against": "s", "in": "zone:V", "along": 0.8}, "why": "hooks, blocks and lamps", "user": "the raft-master", "serves": ["raft-boarding"], "must": true, "pose": [1.034, 0.401, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "rope", "piece": "wide basket", "role": "store", "put": {"against": "s", "in": "zone:V", "beside": "gear", "to": "left"}, "why": "coiled line", "pose": [1.804, 0.325, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "pitch", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:V", "along": 0.1}, "why": "pitch", "pose": [3.066, 0.372, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "fares", "piece": "household chest", "role": "container", "put": {"against": "n", "in": "zone:A 2", "along": 0.55}, "why": "fares", "owner": "the raft-master", "contents": "stock", "lock": 2, "serves": ["root-landing"], "must": true, "pose": [1.952, 5.075, 2.97, 0.0], "form": "ware:OakChestStore"},
+  {"id": "own", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.95}, "why": "all the caller owns", "pose": [3.259, 5.134, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "gear-goods", "role": "goods", "put": {"on": "gear"}, "goods": "tools", "owner": "the raft-master", "amount": "full", "why": "hooks, blocks, lamps"},
+  {"id": "tally", "role": "goods", "put": {"on": "fares"}, "goods": "papers", "owner": "the raft-master", "amount": "few", "why": "the passenger tally"}
+ ],
+ "left_free": [{"id": "floor", "at": "zone:V", "why": "poles are carried out at full length"}]}

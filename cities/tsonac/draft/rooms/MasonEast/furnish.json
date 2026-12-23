@@ -1,0 +1,20 @@
+{"room": "MasonEast", "about": "The rival family. The front room is for show: the counter, sample stones on the shelf and the seam drawing on its slab in the window. The home behind the plank wall is small, and three sleep in it.", "table": "76dabc515169",
+ "things": [
+  {"id": "survey", "piece": "work table", "role": "table", "put": {"against": "s", "in": "survey-slab", "along": "middle"}, "why": "the disputed seam lies drawn on it for anyone to see", "user": "the rival mason", "serves": ["rival-masons"], "must": true, "pose": [6.258, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "samples", "piece": "long shelf", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.5}, "why": "sample stones, cut and polished", "user": "the rival mason", "must": true, "pose": [0.437, 1.748, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F2"},
+  {"id": "contracts", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.1}, "why": "contracts and deposits", "owner": "the rival mason", "contents": "stock", "lock": 2, "must": true, "pose": [7.891, 2.667, 0.0, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "wait", "piece": "back bench", "role": "seat", "put": {"against": "n", "in": "zone:A", "along": 0.15}, "why": "buyers wait, looking at the samples", "user": "customers", "must": true, "pose": [1.787, 3.165, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "sign", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.5}, "why": "the rival mark, larger than the other family's", "pose": [4.114, 3.354, 0.537, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "behind the plank wall", "user": "the rival mason", "must": true, "pose": [5.85, 5.865, 0.0, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "bed-3", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-3"}, "why": "by the lamp", "user": "the mason's children", "must": true, "pose": [7.694, 4.893, 0.0, 3.1416], "form": "ware:ReedPallet"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"against": "w", "in": "zone:B", "along": 0.44}, "why": "the family eats by the hearth", "user": "the rival family", "must": true, "pose": [0.53, 5.021, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one each", "user": "the rival mason", "must": true, "pose": [1.212, 5.021, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "food", "piece": "store barrel", "role": "container", "put": {"against": "n", "in": "zone:B", "along": 0.92}, "why": "meal and oil", "owner": "the rival family", "contents": "food", "lock": 0, "pose": [3.896, 5.975, 0.0, 0.0], "form": "ware:OakBarrelStore"},
+  {"id": "clothes", "piece": "lidded basket", "role": "store", "put": {"corner": "nw", "in": "zone:B", "back": "n"}, "why": "clothes", "user": "the rival family", "pose": [0.297, 6.073, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [5.85, 4.826, 0.0, 0.0], "form": "ware:RushRug"},
+  {"id": "drawing", "role": "goods", "put": {"on": "survey"}, "goods": "papers", "owner": "the rival mason", "amount": "full", "why": "the drawing of the seam, weighted at its corners"},
+  {"id": "stones", "role": "goods", "put": {"on": "samples"}, "goods": "for sale", "owner": "the rival mason", "amount": "full", "why": "sample stones"},
+  {"id": "quote", "role": "goods", "put": {"on": "counter-1"}, "goods": "papers", "owner": "the rival mason", "amount": "some", "why": "a price being worked out"},
+  {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the rival family", "amount": "some", "why": "the meal"}
+ ],
+ "left_free": [{"id": "front", "at": "survey-slab", "why": "both families have stood here shouting"}]}

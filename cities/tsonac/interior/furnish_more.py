@@ -1,6 +1,4 @@
-"""The furniture of every room but the two of the trial, written by what each piece stands by (furnish.py holds the words used here).
-
-HELD rooms are checked and drawn with their neighbours and are not exported until the trial's two rooms have passed on the real pieces.
+"""The furniture of every room but the Sap-Seller and the elder's house, written by what each piece stands by (furnish.py holds the words used here).
 """
 from .furnish import goods, t
 

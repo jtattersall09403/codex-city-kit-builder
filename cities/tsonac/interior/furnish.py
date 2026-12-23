@@ -135,13 +135,12 @@ def elder_west():
         left_free=[dict(id='hearth-floor', at='hearth-side', why='people stand round the fire when both sides of a quarrel are heard')])
 
 
-ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)
-HELD = {}                                               # written and checked here, not exported yet
+ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)      # furnish_more adds the other 25 at the foot of this file
 
 
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
-    f = dict(room=name, about=' '.join((ROOMS.get(name) or HELD[name]).__doc__.split()), table=C.table()['digest'], **(ROOMS.get(name) or HELD[name])())
+    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **ROOMS[name]())
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid
@@ -162,13 +161,9 @@ def write(folder, f, r):
 
 def main(names):
     from interior import export, needs, rooms
-    from interior import furnish_more
-    HELD.update(furnish_more.ROOMS)
-    for n in names or [*ROOMS, *HELD]:
+    for n in names or ROOMS:
         r = rooms.ROOMS[n]()
         rec = export.record(n, r, [], {})
-        if hasattr(r, 'other'):
-            rec['states'] = [dict(id=r.other['id'])]
         needs.mark(n, rec)
         f, faults, room, _ = furnish(n, r, rec)
         out = ROOT.parent / f'work/tsonac/shots/{n}-plan.png'
@@ -179,4 +174,8 @@ def main(names):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    from interior import furnish
+    furnish.main(sys.argv[1:])
+else:
+    from . import furnish_more                          # its helpers are this file's own
+    ROOMS.update(furnish_more.ROOMS)

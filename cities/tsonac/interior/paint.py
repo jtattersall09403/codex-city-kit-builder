@@ -14,18 +14,18 @@ from sheets import field, glass, metal, trim, wood                    # noqa: E4
 from sheets.field import N, cavity, ease, grain, mix, noise      # noqa: E402
 from sheets.masonry import Plaster, Stone, of, plaster, stone      # noqa: E402
 
-WALL = Stone(base=(129, 117, 100), pale=(168, 156, 136), joint=(58, 50, 40), others=(((116, 105, 89), .28), ((147, 133, 112), .16)), grain='rock_08',
-             high=(.30, .52), long=(.48, 1.15), split=.10, gap=.013, deep=.012, proud=.006, tilt=.004, rough=.0032, corner=.030, crooked=.007,
+WALL = Stone(base=(129, 117, 100), pale=(168, 156, 136), joint=(103, 91, 74), others=(((116, 105, 89), .28), ((147, 133, 112), .16)), grain='rock_08',
+             high=(.30, .52), long=(.48, 1.15), split=.10, gap=.0095, deep=.009, flush=.10, proud=.006, tilt=.004, rough=.0032, corner=.026, crooked=.005,
              chips=.50, pits=.75, tool='peck', tooled=.45, belly=.006, stain=.4, vary=.55, shine=.14, depth=.75, seed=11)
 STONES = dict(
     ashlar=WALL,
     rubble=of(WALL, base=(126, 113, 93), others=(((112, 100, 82), .3), ((144, 128, 104), .15)), joint=(116, 103, 84), grain='quarry_wall', high=(.18, .33), long=(.24, .66), split=0, gap=.018, deep=.016,
               proud=.012, tilt=.008, rough=.0045, corner=.045, crooked=.012, chips=.6, pits=.3, tool='none', flush=.15, shine=.08, seed=12),
-    flags=of(WALL, base=(126, 113, 92), pale=(164, 150, 126), others=(((115, 104, 86), .3),), grain='rock_05', high=(.57, .92), long=(.65, 1.40), split=0, gap=.011, deep=.008, proud=.0025, tilt=.0022, rough=.0014, corner=.026,
+    flags=of(WALL, base=(126, 113, 92), pale=(164, 150, 126), others=(((115, 104, 86), .3),), joint=(98, 86, 68), grain='rock_05', high=(.57, .92), long=(.65, 1.40), split=0, gap=.0085, deep=.006, crooked=.004, proud=.0025, tilt=.0022, rough=.0014, corner=.026,
              chips=.35, pits=.3, tool='none', vary=.5, worn=.75, shine=.2, depth=.5, seed=13),
-    paving=of(WALL, base=(122, 110, 91), pale=(160, 147, 124), joint=(66, 57, 45), others=(((110, 100, 83), .3), ((138, 125, 102), .15)), grain='rock_05', lay='slabs', slabs=34, split=0, gap=.020, deep=.012, proud=.004,
-              tilt=.003, rough=.0018, corner=.040, crooked=.008, chips=.4, pits=.3, tool='none', worn=.7, shine=.18, depth=.55, seed=18),      # the streets' irregular paving, carried indoors
-    basalt=of(WALL, base=(116, 111, 102), pale=(134, 129, 119), joint=(46, 43, 37), others=(((102, 99, 93), .3),), grain='rock_01', high=(.39, .65), long=(.5, 1.25), split=0, gap=.014, deep=.013, proud=.010, tilt=.006,
+    paving=of(WALL, base=(122, 110, 91), pale=(160, 147, 124), joint=(98, 86, 67), others=(((110, 100, 83), .3), ((138, 125, 102), .15)), grain='rock_05', lay='slabs', slabs=34, split=0, gap=.013, deep=.008, proud=.004,
+              tilt=.003, rough=.0018, corner=.034, crooked=.005, chips=.4, pits=.3, tool='none', worn=.7, shine=.18, depth=.55, seed=18),      # the streets' irregular paving, carried indoors
+    basalt=of(WALL, base=(116, 111, 102), pale=(134, 129, 119), joint=(80, 74, 63), others=(((102, 99, 93), .3),), grain='rock_01', high=(.39, .65), long=(.5, 1.25), split=0, gap=.011, deep=.010, proud=.010, tilt=.006,
               rough=.0050, corner=.040, crooked=.010, chips=.5, pits=.4, tool='none', vary=.35, moss=.26, mosscolour=(58, 62, 38), wet=.35, seed=14),
     ivory=of(WALL, base=(181, 181, 174), pale=(200, 200, 192), joint=(88, 84, 74), others=(), grain='rock_01', high=(.62, .70), long=(1.1, 1.25), split=0, gap=.005, deep=.003, proud=.001, tilt=.0006, rough=.0009, corner=.010,
              crooked=.0016, chips=.25, pits=.15, tool='none', vary=.12, runs=.7, shine=.3, seed=15))

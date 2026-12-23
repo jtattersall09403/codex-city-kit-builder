@@ -1,0 +1,20 @@
+{"room": "GamMeeshHouse", "about": "The smith's home. Work follows the smith indoors: the tool ledge is by the door and fuel for the forge is stacked under the stair side. The household eats in the middle, near the oven the forge keeps warm, and sleeps in the loft.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "in the loft over the oven", "user": "Gam-Meesh", "must": true, "pose": [0.535, 1.141, 3.66, 0.0], "form": "ware:ReedPallet"},
+  {"id": "bed-second-bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "second-bed"}, "why": "across the loft, by the stair head", "user": "kin", "must": true, "pose": [4.0, 0.571, 3.66, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.02}, "why": "within reach of the oven", "user": "the household", "must": true, "pose": [5.736, 0.545, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "right"}, "why": "one each", "user": "Gam-Meesh", "must": true, "pose": [4.954, 0.545, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one each", "user": "kin", "must": true, "pose": [5.736, 1.227, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "food", "piece": "store barrel", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.12}, "why": "meal and dried fish", "owner": "the household", "contents": "food", "lock": 0, "must": true, "pose": [5.952, 1.907, 0.0, 4.6655], "form": "ware:OakBarrelStore"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.98}, "why": "water, for the pot and for burns", "pose": [0.314, 4.197, 0.0, 1.5708], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "clothes", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:B", "along": 0.6}, "why": "clothes and the forge's money", "owner": "Gam-Meesh", "contents": "household", "lock": 1, "must": true, "pose": [6.017, 1.959, 3.66, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "aprons", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.05, "height": 1.55}, "why": "the leather apron comes off here", "pose": [0.811, 4.366, 0.965, 0.0], "form": "ware:CloakRail"},
+  {"id": "pans", "piece": "flat basket", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.62, "height": 1.75}, "why": "bread is turned out on this", "pose": [0.06, 2.267, 1.365, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "loft-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "boards are loud under claws", "pose": [1.574, 1.141, 3.66, 1.5708], "form": "ware:RushRug"},
+  {"id": "loft-basket", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:B", "along": 0.25}, "why": "bedding for guests", "pose": [6.073, 3.282, 3.66, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "tools", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "Gam-Meesh", "amount": "full", "why": "files, tongs and a blade being fitted"},
+  {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the household", "amount": "some", "why": "the meal"},
+  {"id": "cups", "role": "goods", "put": {"on": "shelf-1"}, "goods": "household", "owner": "the household", "amount": "full", "why": "cups and bowls"},
+  {"id": "folded", "role": "goods", "put": {"on": "clothes"}, "goods": "household", "owner": "the household", "amount": "few", "why": "a folded shawl"}
+ ],
+ "left_free": [{"id": "oven-front", "at": "zone:A", "why": "the oven is worked from here"}]}

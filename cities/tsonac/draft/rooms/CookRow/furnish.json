@@ -1,0 +1,18 @@
+{"room": "CookRow", "about": "Three households cook here and trust each other to a point. Each has a table and a locked barrel by its own hearth end; jars, firewood and the washing up are shared.", "table": "76dabc515169",
+ "things": [
+  {"id": "board-1", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.2}, "why": "faces its own hearth", "user": "the first household", "must": true, "pose": [9.065, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "board-2", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.8}, "why": "faces its own hearth", "user": "the third household", "must": true, "pose": [2.812, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "flour", "piece": "store barrel", "role": "container", "put": {"corner": "se", "in": "zone:A", "back": "e"}, "why": "flour, locked since the spring", "owner": "the first household", "contents": "food", "lock": 1, "must": true, "pose": [11.407, 0.458, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
+  {"id": "grain", "piece": "store barrel", "role": "container", "put": {"corner": "sw", "in": "zone:A", "back": "w"}, "why": "grain", "owner": "the third household", "contents": "food", "lock": 1, "pose": [0.479, 0.458, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
+  {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.38}, "why": "oil, bought together", "pose": [7.301, 0.295, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "salt", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "oil", "to": "left"}, "why": "salt", "pose": [7.858, 0.252, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "peel-1", "piece": "flat basket", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.1, "height": 1.75}, "why": "bread trays", "pose": [5.689, -0.5, 1.365, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "greens", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.5}, "why": "greens and clean cloths", "pose": [0.235, 1.829, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "board-1", "where": [0.9, 0.3]}, "why": "dried fish out of the cats' reach", "pose": [9.459, 0.375, 2.266, 0.0], "form": "ware:HungBasket"},
+  {"id": "herbs", "piece": "drying elves ear", "role": "dressing", "put": {"over": "board-2", "where": [0.1, 0.3]}, "why": "herbs for the pot", "pose": [2.085, 0.371, 1.945, 0.0], "form": "Skyrim.esm:034D2D"},
+  {"id": "dough", "role": "goods", "put": {"on": "board-1"}, "goods": "kitchen", "owner": "the first household", "amount": "full", "why": "dough and a rolling stone"},
+  {"id": "stew", "role": "goods", "put": {"on": "board-2"}, "goods": "kitchen", "owner": "the third household", "amount": "full", "why": "roots, a knife and a pot"},
+  {"id": "crocks-1", "role": "goods", "put": {"on": "shelf-1"}, "goods": "kitchen", "owner": "the second household", "amount": "full", "why": "crocks"},
+  {"id": "crocks-2", "role": "goods", "put": {"on": "shelf-2"}, "goods": "kitchen", "owner": "the three households", "amount": "full", "why": "crocks and oil"}
+ ],
+ "left_free": [{"id": "aisle", "at": "cook", "why": "three cooks work with their backs to each other"}]}
