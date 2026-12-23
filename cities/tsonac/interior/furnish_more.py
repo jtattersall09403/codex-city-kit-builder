@@ -186,7 +186,7 @@ def gam_meesh():
         t('clothes', CHEST, 'container', {'against': 'e', 'in': 'zone:B', 'along': .6}, 'clothes and the forge\'s money', owner=me, contents='household', lock=1, must=True),
         hung('aprons', 'cloak pegs', 'n', 'A', .05, 1.55, 'the leather apron comes off here'), hung('pans', 'flat basket', 'w', 'A', .62, 1.75, 'bread is turned out on this'),
         t('loft-mat', RUG, 'dressing', {'at': 'berth-1', 'side': 'front', 'gap': .02}, 'boards are loud under claws'),
-        on('loft-basket', 'lidded basket', 'e', 'B', .25, 'bedding for guests'), hung('loft-cloth', 'woven star', 'n', 'B', .05, 1.6, 'a star from their wedding'),
+        on('loft-basket', 'lidded basket', 'e', 'B', .25, 'bedding for guests'), 
         goods('tools', 'ledge-1', 'tools', me, 'full', 'files, tongs and a blade being fitted'), goods('meal', 'table', 'kitchen', kin, 'some', 'the meal'), goods('cups', 'shelf-1', 'household', kin, 'full', 'cups and bowls'),
         goods('folded', 'clothes', 'household', kin, 'few', 'a folded shawl')],
         left_free=[free('oven-front', 'zone:A', 'the oven is worked from here')])
