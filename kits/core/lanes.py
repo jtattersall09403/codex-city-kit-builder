@@ -2,7 +2,7 @@
 from fabric import *
 import shapely as sh
 import kerbs as coping
-from lite.collide import bed
+from lite.collide import bare,bed
 class Apron:
  """Drop a level walk into a lower yard, in the frame of a surveyed coping.
  Facing along the top edge a positive side falls to the left. All units m.
@@ -242,7 +242,11 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     axis=unit(b-a);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((a+b)/2-o),axes=np.stack([axis,left,normal],axis=1)):
      f.hit(0,0,-.156,np.linalg.norm(b-a)+.026,w+.07,.31)
-   if floor and not f.lod:bed(f,np.array(floor)-o)
+   if not f.lod:
+    if floor:bed(f,np.array(floor)-o)
+    # Whatever paving neither the crown's boxes nor those carry: forks, ends and roads cut short.
+    left=bare(np.array([p for m,p in faces if len(p)==3 and m in ('setts','wash')]).reshape(-1,3,3)-o,f.hulls)
+    if len(left):bed(f,left)
    for m,p in faces:
     q=p-o
     if m=='basalt':f.face(m,q)

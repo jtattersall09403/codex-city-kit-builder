@@ -107,16 +107,16 @@ def stand(name, drawn, solid, row):
     return dict(name=name, drawn=at(drawn), solid=at(solid))
 
 
-def city(folder, skip=('Land', 'Water'), whole=('Yard', 'Lane'), leaves=('leafcards', 'moss', 'leaf')):
-    """The rows for check() out of a built atlas (city.json, city0.bin, city1.bin). The far cut of a piece has the same floors at a
-    thirtieth of the triangles, so only paving is read whole."""
+def city(folder, skip=('Land', 'Water'), leaves=('leafcards', 'moss', 'leaf')):
+    """The rows for check() out of a built atlas (city.json, city0.bin). The near model is read: the far cut has no thin rails,
+    and without them the walk goes over a terrace's edge onto the roofs below."""
     import json
     from pathlib import Path
-    folder = Path(folder); a = json.loads((folder/'city.json').read_bytes()); bins = [np.memmap(folder/f'city{i}.bin', mode='r', dtype='<f4').reshape(-1, 8) for i in (0, 1)]; made = {}; out = []
+    folder = Path(folder); a = json.loads((folder/'city.json').read_bytes()); near = np.memmap(folder/'city0.bin', mode='r', dtype='<f4').reshape(-1, 8); made = {}; out = []
     for k, x, y, z, turn, _, *size in a['layout']:
         if k in skip or k not in a['pieces']: continue
         if k not in made:
-            v = a['pieces'][k]; l = 0 if k.startswith(whole) or not v['1'] else 1; q = [bins[l][i//32:i//32+n, :3].reshape(-1, 3, 3) for m, i, n in v[str(l)] if n and m not in leaves]
+            v = a['pieces'][k]; q = [plain(near[i//32:i//32+n, :3]) for m, i, n in v['0'] if n and m not in leaves]
             made[k] = np.concatenate(q) if q else np.zeros((0, 3, 3)), boxes(v.get('hulls') or [])
         out.append(stand(k, *made[k], (k, x, y, z, turn, _, *size)))
     return out

@@ -59,6 +59,26 @@ def surface(boxes, hulls):
     return [P[ConvexHull(P, qhull_options='QJ').simplices] for P in out+[np.asarray(h) for h in hulls]]
 
 
+def bare(tris, hulls, skin=.1, over=.25):
+    """The up-turned triangles no box carries: under their middle no box has its top within a skin. hulls as Fabric keeps them."""
+    T = np.asarray(tris, float).reshape(-1, 3, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T[n[:, 2] > .64*np.maximum(np.linalg.norm(n, axis=1), 1e-12)]; free = np.ones(len(T), bool); P = T.mean(1)
+    for h in np.asarray(hulls, float).reshape(-1, 15):                  # a line straight down from .25 over the point, cut by the box's six faces
+        near = np.flatnonzero(free & (np.abs(P[:, :2]-h[:2]) < np.linalg.norm(h[3:6])/2).all(1)); R = h[6:].reshape(3, 3)
+        if not len(near): continue
+        o, d, half = (P[near]+[0, 0, over]-h[:3])@R, -R[2], h[3:6]/2
+        with np.errstate(divide='ignore', invalid='ignore'): a, b = (-half-o)/d, (half-o)/d
+        flat = np.abs(d) < 1e-9; out = (np.abs(o) > half) & flat; a[:, flat], b[:, flat] = -np.inf, np.inf; first, last = np.minimum(a, b).max(1), np.maximum(a, b).min(1)
+        free[near[(~out.any(1)) & (first <= last) & (last >= 0) & (np.maximum(first, 0) <= over+skin)]] = False
+    return T[free]
+
+
+def carry(f, below=np.inf, above=-np.inf, **how):
+    """Boxes under every drawn floor of a finished piece that none of its own carries, between two heights. Call it last."""
+    if f.lod: return 0
+    T = [(p[0], p[i], p[i+1]) for rows in f.faces.values() for p, *_ in rows for i in range(1, len(p)-1)]; T = np.asarray(T, float).reshape(-1, 3, 3); z = T[:, :, 2].mean(1)
+    left = bare(T[(z < below) & (z > above)], f.hulls); return bed(f, left, **how) if len(left) else 0
+
+
 def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
     """Lay boxes under ground that is only drawn: the fewest whose tops stay within a skin of it.
 

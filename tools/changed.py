@@ -27,7 +27,7 @@ def main():
  row=lambda r:(r[0],*[round(float(v),3) for v in (*r[1:5],*r[6:9])],r[5])
  was,now=Counter(map(row,old['layout'])),Counter(map(row,scene))
  gone=[r for r in (was-now).elements() if r[0] not in LATER];new=set((now-was).elements())
- keys={r[0] for r in new}|{k for k in lib if k.startswith(('Yard','Lane'))}
+ keys={r[0] for r in new}|{k for k in lib if k.startswith(('Yard','Lane'))}|{'Land'}&set(lib)      # the soil is never a model, but pictures and checks need it
  keys|={k for k in lib if any(fnmatch.fnmatchcase(k,p) for p in ASK)}
  stream={l:np.memmap(built/f'atlas/city{l}.bin',mode='r',dtype='u1') for l in (0,1)}
  out={l:open(f'atlas/city{l}.bin','wb') for l in (0,1)};pieces={};made=[]

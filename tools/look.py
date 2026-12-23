@@ -42,7 +42,7 @@ def check(a):
   k=r[0]
   if k in NO_WALK or k not in city.pieces:continue
   if k not in made:
-   v=city.pieces[k][0];made[k]=walked.plain(city.drawn(k,0 if k.startswith(('Yard','Lane')) or not v['1'] else 1,('leafcards','moss','leaf'))),walked.boxes(v.get('hulls') or [])
+   v=city.pieces[k][0];made[k]=walked.plain(city.drawn(k,0,('leafcards','moss','leaf'))),walked.boxes(v.get('hulls') or [])
   rows.append(walked.stand(k,*made[k],r))
  home=Path(a.changed or a.built)/'survey/district.json'
  faults=walked.check(rows,walked.doors(json.loads((home if home.is_file() else Path(a.built)/'survey/district.json').read_text())))
