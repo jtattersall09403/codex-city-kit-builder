@@ -1098,8 +1098,8 @@
 "cell": "GuildGranary",
 "rooms": 3,
 "area": 73,
-"triangles": 12199,
-"draws": 63,
+"triangles": 12541,
+"draws": 67,
 "things": 27,
 "models": 17,
 "sheets": 9,
@@ -2035,32 +2035,35 @@
 ]
 },
 "ARGThoInBins_dres_140": {
-"triangles": 368,
-"shapes": 3,
+"triangles": 416,
+"shapes": 4,
 "solids": 5,
 "sheets": [
 "beam",
 "boards",
+"lime",
 "trim"
 ]
 },
 "ARGThoInBins_dres_180": {
-"triangles": 440,
-"shapes": 3,
+"triangles": 538,
+"shapes": 4,
 "solids": 5,
 "sheets": [
 "beam",
 "boards",
+"lime",
 "trim"
 ]
 },
 "ARGThoInBins_dres_220": {
-"triangles": 440,
-"shapes": 3,
+"triangles": 538,
+"shapes": 4,
 "solids": 5,
 "sheets": [
 "beam",
 "boards",
+"lime",
 "trim"
 ]
 },

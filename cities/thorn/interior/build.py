@@ -125,12 +125,15 @@ def reach(c):
     D = np.linalg.norm(P[:, None]-np.array([l['at'] for l in L]), axis=2); day = np.array([l['kind'] == 'day' for l in L]); far = np.array([l.get('reach', DAY) for l in L]); own = R[:, None] == np.array([l['room'] for l in L])
     def alone(j):          # how much of its room this light is the only one to reach, a hearth's first; a room's last light always stays
         near = D < far; return (own[:, j] & near[:, j] & ((near & own).sum(1) < 2)).sum()+(1e6 if L[j]['kind'] == 'fire' or not any(far[i] > 0 for i in range(len(L)) if i != j and L[i]['room'] == L[j]['room']) else 0)
+    let = np.zeros(len(P), bool)          # spots where only the last lights of their rooms meet: up to six may
     for _ in range(4000):
-        n = (D < far).sum(1); i = int(np.argmax(n)); here = np.flatnonzero(D[i] < far)
+        n = np.where(let, 0, (D < far).sum(1)); i = int(np.argmax(n)); here = np.flatnonzero(D[i] < far)
         if n[i] <= FEW: break
         k = [j for j in here if day[j] and D[i, j]-.02 >= LEAST]
         if k: j = min(k, key=lambda j: (far[j]-D[i, j])*(3. if own[i, j] else 1.)); far[j] = D[i, j]-.02; continue
-        k = [j for j in here if day[j]]; far[k[0] if k else min(here, key=alone)] = 0
+        k = [j for j in here if day[j]]; j = k[0] if k else min(here, key=alone)
+        if not k and n[i] <= 6 and alone(j) >= 1e6: let[i] = True; continue
+        far[j] = 0
     dark = {l['fire'] for l, f in zip(L, far) if not f and 'fire' in l}
     for f in c.fires:
         if f['id'] in dark: f.update(light=False, why=f'{FEW} other lights reach here already'); f.pop('light_at', None); f.pop('shadow', None)

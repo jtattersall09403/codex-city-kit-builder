@@ -445,10 +445,11 @@ def key(k):
 
 
 def job(a):
-    k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; h = key(k)
-    if not fresh and path.exists() and done.exists() and done.read_text().split('\n')[0] == h: return k, *json.loads(done.read_text().split('\n')[1]), 0.
+    k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; fit = WORK/k/'room.fit.json'; h = key(k)
+    if not fresh and path.exists() and fit.exists() and done.exists() and done.read_text().split('\n')[0] == h:          # the export has just written the room as planned: give it back as furnished
+        (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
     p = Plan(rec).lay(); rec, f, faults, room, out = settle(rec, p, C.read_solids(ROOMS/f'solids/{k}.json'), np.load(sh) if sh.exists() else None)
-    text = json.dumps(rec, separators=(',', ':'))+'\n'; (ROOMS/f'{k}.json').write_text(text); (WORK/k).mkdir(parents=True, exist_ok=True); (WORK/k/'room.json').write_text(json.dumps(rec, indent=1))
+    text = json.dumps(rec, separators=(',', ':'))+'\n'; (ROOMS/f'{k}.json').write_text(text); (WORK/k).mkdir(parents=True, exist_ok=True); fit.write_text(text); (WORK/k/'room.json').write_text(json.dumps(rec, indent=1))
     if p.wants: f['wants'] = sorted(set(p.wants))
     head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.parent.mkdir(exist_ok=True)
     text = '{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'
