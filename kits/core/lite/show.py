@@ -8,6 +8,10 @@ from pathlib import Path
 import numpy as np
 
 
+# Mean sRGB below, level and above in four of Skyrim's small mirror pictures (textures/cubemaps), measured.
+CUBES = dict(Bronze_e=((41, 35, 31), (82, 63, 37), (100, 86, 65)), ShinyDull_e=((16, 20, 20), (32, 42, 40), (21, 26, 24)), Ore_Steel_e=((39, 42, 43), (78, 86, 85), (50, 54, 53)), Copper_e=((46, 18, 5), (87, 36, 7), (102, 52, 20)))
+
+
 class Stage:
     def __init__(self, skins, cutout=(), maps=None, sun=(38, 205), sky=1.0, grey=False, haze=0.0):
         import bpy
@@ -25,7 +29,7 @@ class Stage:
 
     def material(self, k):
         if k in self.mats: return self.mats[k]
-        b = self.b; m = b.data.materials.new(k); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; p = n['Principled BSDF']; tile, col, gloss, spec = self.skins[k]
+        b = self.b; m = b.data.materials.new(k); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; p = n['Principled BSDF']; tile, col, gloss, spec, *mirror = self.skins[k]
         p.inputs['Roughness'].default_value = float(np.clip(1.05-.13*math.log2(max(gloss, 2)), .12, .95)); p.inputs['Specular IOR Level'].default_value = min(1., spec)
         vc = n.new('ShaderNodeVertexColor'); vc.layer_name = 'C'; mix = n.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs[0].default_value = 1.; f = self.maps/(k+'.png') if self.maps else None
         l.new(vc.outputs[0], mix.inputs[7])
@@ -42,6 +46,7 @@ class Stage:
                     mp = n.new('ShaderNodeMapRange'); mp.inputs[3].default_value = .95; mp.inputs[4].default_value = p.inputs['Roughness'].default_value*.75; l.new(u.outputs[1], mp.inputs[0]); l.new(mp.outputs[0], p.inputs['Roughness'])
         elif not self.grey: mix.inputs[6].default_value = (*col, 1)
         l.new(mix.outputs[2], p.inputs['Base Color'])
+        if mirror: self.metal(m, gloss, spec, mirror[0])
         if k == 'gilt' and not self.grey: p.inputs['Metallic'].default_value = .85; p.inputs['Roughness'].default_value = .32
         if k == 'water':
             p.inputs['Roughness'].default_value = .07; p.inputs['Specular IOR Level'].default_value = .6; w = n.new('ShaderNodeTexNoise'); w.inputs['Scale'].default_value = .9; w.inputs['Detail'].default_value = 5; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], w.inputs[0]); bp = n.new('ShaderNodeBump'); bp.inputs[0].default_value = .25; bp.inputs[1].default_value = .3; l.new(w.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], p.inputs['Normal'])
@@ -49,6 +54,26 @@ class Stage:
             g = self.maps/'openings_g.png'
             if g.exists(): t = n.new('ShaderNodeTexImage'); t.image = b.data.images.load(str(g)); l.new(t.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.3
         self.mats[k] = m; return m
+
+    def metal(self, m, gloss, spec, mirror):
+        """Skyrim's own sum for a metal: dark colour, plus a tight highlight of strength shine x specular, plus a mirror of a small
+        picture times the shine. A skin's fifth item asks for it: None, or (a name in CUBES, scale) as LOOKS' env in lite/nif.py."""
+        n = m.node_tree.nodes; l = m.node_tree.links; p = n['Principled BSDF']; p.inputs['Specular IOR Level'].default_value = 0.
+        for q in list(p.inputs['Roughness'].links): l.remove(q)
+        p.inputs['Roughness'].default_value = 1.; g = n.new('ShaderNodeBsdfGlossy'); g.distribution = 'GGX'; g.inputs['Roughness'].default_value = (2/(gloss+2))**.25     # the same width as (N.H)^gloss
+        nm = next((q for q in n if q.type == 'NORMAL_MAP'), None); t = next((q for q in n if q.type == 'TEX_IMAGE' and q.image.name.split('.')[0].endswith('_n')), None)
+        k = n.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[0].default_value = .2; k.inputs[1].default_value = 8*spec/(gloss+2); l.new(k.outputs[0], g.inputs['Color'])
+        if t: l.new(t.outputs[1], k.inputs[0])
+        if nm: l.new(nm.outputs[0], g.inputs['Normal'])
+        a = n.new('ShaderNodeAddShader'); l.new(p.outputs[0], a.inputs[0]); l.new(g.outputs[0], a.inputs[1]); last = a
+        if mirror:
+            geo = n.new('ShaderNodeNewGeometry'); r = n.new('ShaderNodeVectorMath'); r.operation = 'REFLECT'; i = n.new('ShaderNodeVectorMath'); i.operation = 'SCALE'; i.inputs[3].default_value = -1.; l.new(geo.outputs['Incoming'], i.inputs[0]); l.new(i.outputs[0], r.inputs[0]); l.new(nm.outputs[0] if nm else geo.outputs['Normal'], r.inputs[1])
+            z = n.new('ShaderNodeSeparateXYZ'); l.new(r.outputs[0], z.inputs[0]); s = n.new('ShaderNodeMapRange'); s.inputs[1].default_value = -1.; l.new(z.outputs[2], s.inputs[0]); c = n.new('ShaderNodeValToRGB'); l.new(s.outputs[0], c.inputs[0]); e = c.color_ramp.elements; e.new(.5)
+            for q, v in zip(e, CUBES[mirror[0]]): q.color = (*[(w/255)**2.2 for w in v], 1)
+            f = n.new('ShaderNodeEmission'); l.new(c.outputs[0], f.inputs[0]); w = n.new('ShaderNodeMath'); w.operation = 'MULTIPLY'; w.inputs[0].default_value = .2; w.inputs[1].default_value = mirror[1]*2.; l.new(w.outputs[0], f.inputs[1])
+            if t: l.new(t.outputs[1], w.inputs[0])
+            last = n.new('ShaderNodeAddShader'); l.new(a.outputs[0], last.inputs[0]); l.new(f.outputs[0], last.inputs[1])
+        l.new(last.outputs[0], n['Material Output'].inputs[0])
 
     def piece(self, name, merged):
         b = self.b; me = b.data.meshes.new(name); P = np.concatenate([v[0].reshape(-1, 3) for v in merged.values()]).astype('f4'); n = len(P); T = n//3

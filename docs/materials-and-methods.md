@@ -8,7 +8,7 @@ This page owns the craft. [Skyrim asset methods](skyrim-asset-methods.md) owns w
 
 ## Sharing the code without sharing the look
 
-Every place must look and feel unique, inside and out. A recipe here is a way of making a surface, not a surface. Each takes the kind of stone or wood, its colour, how it was worked, its age and its climate. Two cities that import the same file must still be told apart from one square metre of wall. Three timbers from one recipe prove it for wood: [Gideon, Thorn and Tsonac](images/materials/recipe-wood.jpg).
+Every place must look and feel unique, inside and out. A recipe here is a way of making a surface, not a surface. Each takes the kind of stone or wood, its colour, how it was worked, its age and its climate. Two cities that import the same file must still be told apart from one square metre of wall. Three timbers from one recipe prove it for wood: [Gideon, Thorn and Tsonac](images/materials/recipe-wood.jpg). The settings behind every picture on this page are in `tools/recipes_proof.py`: start from the nearest, then make it your own.
 
 What must stay your own: the outline of the buildings, the wall's build-up from foot to roof, the ornament, the colours, the way stone and wood are worked, and what the place is weathered by.
 
@@ -17,17 +17,18 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Problem | Use | Why this one | Cost |
 | --- | --- | --- | --- |
 | Timber: boards, beams, cut ends | `kits/core/sheets/wood.py`, `timber(Wood(...))` | Gideon's growth rings, knots and drying cracks were the most convincing of five attempts ([compared](images/materials/compare-wood.jpg)). Here they share one sheet, so a timber house is one draw | 1 sheet of 1024, 6 to 17 s to paint |
-| Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs | 1 sheet of 2048, 14 to 21 s |
-| Plaster and limewash | `plaster(Plaster(...))` in the same file | Close grain and a slow change of tone. Large worn patches with hard edges are what makes a wall read as blotchy: put big stains in vertex colour instead ([compared](images/materials/compare-plaster.jpg)) | 1 sheet of 2048, 10 to 12 s |
-| Iron, bronze, brass, lead | `kits/core/sheets/metal.py`, `pair(IRON, BRONZE)` | From Gideon's forge work: hammer blows that overlap, dark skin left in the hollows, bright metal where hands and ropes rub, rust or green where water sits. Two metals share one sheet, so a crane's fittings are one draw | 1 sheet of 1024, 4 to 11 s |
-| Thatch, reed, matting, wicker, rope, bark | `kits/core/sheets/fibre.py`, `fibre(Fibre(...))` | Every strand is its own, in one sheet with a row for each | 1 sheet of 1024, 1 to 3 s |
-| Roof tiles, scales, slates | `kits/core/sheets/roof.py`, `roof(Roof(...))` | Four shapes, with glaze, broken tiles and moss in the laps | 1 sheet of 1024, 1 to 2 s |
-| Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Five patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night | 1 sheet with its light, 1 to 4 s |
-| Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, with colour carried under the cut so no pale rim shows | 1 cut-out sheet, 1 to 2 s |
-| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, so all of a street's green is one draw | 1 cut-out sheet, 4 to 7 s |
-| Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 18 a pin's head |
-| Cranes, wells, winches, wheels, pulleys | `kits/core/lite/hoist.py` | A rope that meets each wheel at a tangent and runs round it ([three cranes](images/materials/cranes.jpg)) | 4,000 to 9,000 triangles a crane |
-| Damp, rain runs, soot, moss, tide lines, sun | `kits/core/lite/weather.py`, `apply` | Written into vertex colour from your climate, so it adds no texture and no draw | Seconds |
+| Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs. [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 14 to 21 s |
+| Plaster and limewash | `plaster(Plaster(...))` in the same file | Close grain and a slow change of tone. Large worn patches with hard edges are what makes a wall read as blotchy: put big stains in vertex colour instead ([compared](images/materials/compare-plaster.jpg)). [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 10 to 12 s |
+| Iron, bronze, brass, lead | `kits/core/sheets/metal.py`, `pair(IRON, BRONZE)`, with `metal.LOOK` for the game's file | Metal is read by how it takes light. See "What makes metal read as metal" below. Two metals share one sheet, each with an open face, a strap and a bar whose edges are painted, and a rubbed strip for rivets and hooks. [Three cities](images/materials/recipe-metal.jpg) | 1 sheet of 1024, 2 to 4 s |
+| Straps, strap hinges, rivets, drop rings | `kits/core/lite/ironwork.py` | Laid on the work with a thickness that shows, and ending in a shape you must give it. `tools/ironwork_proof.py` shows three doors, three lamps and their chains | A hinge 200 to 400 triangles |
+| Thatch, reed, matting, wicker, rope, bark | `kits/core/sheets/fibre.py`, `fibre(Fibre(...))` | Every strand is its own, in one sheet with a row for each. [Three cities](images/materials/recipe-fibre.jpg) | 1 sheet of 1024, 1 to 3 s |
+| Roof tiles, scales, slates | `kits/core/sheets/roof.py`, `roof(Roof(...))` | Four shapes, with glaze, broken tiles and moss in the laps. [Three cities](images/materials/recipe-roof.jpg) | 1 sheet of 1024, 1 to 2 s |
+| Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Five patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night. [Three cities](images/materials/recipe-glass.jpg) | 1 sheet with its light, 1 to 4 s |
+| Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, with colour carried under the cut so no pale rim shows. [Three cities](images/materials/recipe-cloth.jpg) | 1 cut-out sheet, 1 to 2 s |
+| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, so all of a street's green is one draw. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
+| Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 48 a turn of `lashing` for close work or 16 a turn of `turns` for the rest, 18 a pin's head |
+| Cranes, wells, winches, wheels, pulleys | `kits/core/lite/hoist.py` | A rope that meets each wheel at a tangent and runs round it ([the cranes](images/materials/cranes.jpg)) | 4,000 to 9,000 triangles a crane |
+| Damp, rain runs, soot, moss, tide lines, sun | `kits/core/lite/weather.py`, `apply` | Written into vertex colour from your climate, so it adds no texture and no draw. `depth` makes the whole pass lighter or heavier. [Three cities](images/materials/recipe-weather.jpg) | Seconds |
 | Painted friezes, carved bands, fret | `kits/core/sheets/trim.py`, `trim` and `relief` | Paint worn off the raised edges, with the carving in the normal map. A whole city's bands fit on one sheet | 1 sheet of 2048 |
 | Packing sheets for the game | `kits/core/lite/dds.py`, `pack` | Averages colour in linear light, keeps leaves from thinning with distance, and turns the normal map the right way up | 16 s for a city of 11 sheets, 2048 mostly |
 | Pieces as meshes with materials | `kits/core/lite/mesh.py`, `parts.py` | Metres, UVs, vertex colour, collision boxes and hulls in one type | None |
@@ -52,6 +53,30 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
 
+## What makes metal read as metal
+
+Our first metal sheets had good hammer marks and still looked like stone with lichen on it. We measured 61 metal sheets on 1,324 of Skyrim's own models to find out why.
+
+1. **It is dark.** The middle colour of Skyrim's Dwemer metal is 60 48 24, and of Markarth's iron door 33 28 24. Shine makes it look bright, never paint.
+2. **It is dull nearly everywhere.** The shine sits at 10 to 60 out of 255 and climbs to 80 to 140 only where something rubs. The bright parts of the colour are the shiny parts. Even shine all over is what stone has.
+3. **The highlight is small and sharp.** Gloss is 80 to 400 and specular .5 to 1. The light kit's usual 30 and .3 are for stone. Use `metal.LOOK`. For bronze, brass and polished iron add `env=('Bronze_e', 1.5)` in the piece's looks, as Skyrim does for Dwemer metal.
+4. **Edges are the brightest part, and dirt lies just inside them.** The `strap` and `bar` rows are painted that way. Lay the whole row across the piece with `Stock(..., whole=metal.EDGED)`.
+5. **Tools leave a direction.** A hammer leaves shallow dishes that meet in ridges. A file leaves lines along the bar. Cast bronze has a fine skin and no dishes.
+6. **Water decides where it rusts.** Rust starts inside the edges and in the dishes, then runs down. Verdigris lies in the hollows. Neither is ever scattered evenly.
+7. **Judge it on a piece, in low light from one side.** A flat sheet on a screen tells you nothing.
+
+## What must never read as Nordic
+
+Nothing that we make for Black Marsh may look as if Nords built it. It creeps in by habit, because so many pictures of old timber houses are northern. Thorn's quay houses grew gable boards that crossed at the top, and the whole quay read as Nordic. Look for these before each push, in the outline first:
+
+- gable boards that cross above the ridge, or end in animal heads or horns
+- steep roofs stacked one over another like a stave church, and turf on a roof
+- knotwork and interlaced beasts, in carving, metal or cloth
+- round shields, antlers and furs hung as decoration, and longhouses with a hearth down the middle
+- square runes used as ornament
+
+End a gable in your own people's way: a carved water bird, a stepped stone, a woven reed finial, a clay cap or a plain cut end. A piece from the game that is used as it stands follows its own rule, which is in the project's decision 0006.
+
 ## Lessons that cost somebody time
 
 * **Wood grain runs along the member.** Up a post, along a beam, along a board. Wrapping boards round a post is the first thing an eye rejects. In `wood.py` the grain always runs along U.
@@ -73,6 +98,6 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
    | Date | Problem | What failed | What worked | File and function | Cost | Picture |
    ~~~
 
-2. The lesson keeper in the skyrim-argonia project reads every city's file, moves what is general into `kits/core` and this page on main, and says so in one comment on each open city pull request.
+2. The lesson keeper in the skyrim-argonia project reads every city's file, moves what is general into `kits/core` and this page on main. It comments on a pull request only when something that session uses has moved or changed.
 3. Merge or rebase onto main when a comment says something you use has moved. Where the same file was added on both sides, take main's copy.
 4. When a city is finished, its last commit empties its lessons file into this page.
