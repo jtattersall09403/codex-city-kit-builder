@@ -11,7 +11,7 @@ cross. From Thorn's rooms: the herringbone panel.
 """
 from dataclasses import dataclass, replace
 import numpy as np
-from .field import ease, mix, noise
+from .field import develop, ease, mix, noise
 from .masonry import lin
 
 METRES = 2.
@@ -30,6 +30,7 @@ class Fibre:
     weave: str = 'twill'                # twill (herringbone), plain (over one, under one), lozenge
     strand: float = .022                # width of a mat strand, metres
     lay: float = .055                   # length of one turn of the rope
+    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
     seed: int = 1
 
 
@@ -130,4 +131,4 @@ def fibre(look=Fibre(), n=1024):
         w = look.wet * ease(.6 * big + .7 * stem, -.2, 1.9)
         C *= 1 - w[..., None] * np.array((.46, .52, .62), 'f4')
         G = G + .25 * w
-    return C.clip(0, 1), H, G.clip(0, 1), METRES
+    return *develop(C.clip(0, 1), H, G.clip(0, 1), METRES, 'fibre', look.depth), METRES
