@@ -393,6 +393,7 @@ def wreath(f,r,w,count):
     f.box('bronze',r+1.501,0,.081,1.089,.053,.024,.005)
  # Deliberately empty. Keep the bed independent from the paving and all paths.
  shaft(f,'earth',0,0,[(-.24,r+.012),(.019,r+.012)],count*2)
+ if not f.lod:f.hit(0,0,-.09,1.9*r,1.9*r,.2)
  if not f.lod:
   for i in range(count):
    if i%4==2:continue
@@ -518,6 +519,8 @@ def flagging(f,paths,x,y,r,steps):
     continue
    pts=list(sh.orient_polygons(part).exterior.coords)[:-1]
    f.loft(material,[[(u,v,z) for u,v in pts] for z in (-.127,hi)])
+ from lite.collide import carry
+ carry(f)
 
 def approach(f,h,length,w,seat=None):
  # Extend an offset heel under the blind corner of an earlier road.

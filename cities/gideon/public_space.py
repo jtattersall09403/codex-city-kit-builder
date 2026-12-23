@@ -3,6 +3,8 @@ from fabric import *
 import shapely as sh
 from scipy.spatial import cKDTree
 from lite.collide import bed
+# Yards where water stands or is thrown: more drains, whatever they are paved with.
+WET={'Bathhouse steam court','Quay backwalk','Fish court','Pilgrim court','Jail lane','Herbalists yard','Governor garden walk'}
 def arrival(pg,seed,fixtures,clearance=.436):
  # Keep the original seed for paving and the full zone polygon for reporting.
  # A destination is a place to stand facing a fixture, never its centre.
@@ -88,7 +90,7 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
   pt,slots=arrival(pg,(x,y),())
   qx,qy=pt.x,pt.y
   z=float(sample(np.array([qx]),np.array([qy]))[0])+.047
-  items.append(dict(name=name,kind=kind,pavingSeed=[x,y],fixtureSlots=slots,centre=[qx,qy,z],material=m,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
+  items.append(dict(name=name,kind=kind,pavingSeed=[x,y],fixtureSlots=slots,centre=[qx,qy,z],material=m,wet=name in WET,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
  import register
  cx,cy=register.place(104,34,'Giovesse')
  shared=sh.box(cx-17.895,cy-23.99,cx-3.925,cy-13.47).difference(roofs)

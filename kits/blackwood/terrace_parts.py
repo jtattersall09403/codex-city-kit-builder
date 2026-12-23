@@ -1,10 +1,28 @@
 """Arcaded retaining wall, grade-fitted ceremonial flights, vented two-pitch roofs."""
 from fabric import *
+from functools import partial
 import backing
-def retain(f):
+BAYS=('Terrace','TerraceB','TerraceC','TerraceD')
+def bay(i,j=0):
+ """The bay that stands i-th on the j-th run: no two neighbours alike, and no short round of them."""
+ return BAYS[(0,2,1,3,0,3,1,2,3,1,0,2,1)[(i+5*j)%13]]
+def retain(f,kind=0):
+ """One bay. The four kinds differ only in how wet they are and where the water comes from.
+
+ 0 runs from the ledge; 1 the same stone with other stains; 2 dry for four courses under the ledge; 3 a weep hole
+ low in the arch, wet from there down. A course is a third of a metre, so stains move and joints do not."""
  B=f.box
- B('splash',0,0,-6.303,3.2,1.099,6.258,.021,True)
+ along,up,dry=((0,0,0),(.43,5,0),(.18,9,4),(.67,2,2))[kind];h=dry/3
+ B('splash',0,0,-6.303-h/2,3.2,1.099,6.258-h,.021,True)
+ if dry:B('oldstone',0,0,-3.174-h/2,3.2,1.097,h,.021,True)
  B('oldstone',0,.167,-1.809,3.2,.871,3.56,.011,True)
+ # Another part of the same painted wall, moved by whole courses of its twelve.
+ for m in ('splash','oldstone'):f.faces[m]=[(p,q,(s[0]+along,s[1]+up/12)) for p,q,s in f.faces[m]]
+ if kind==3:
+  x=-.31;z=-3.174-h
+  B('shadow',x,-.545,z+.02,.19,.03,.17)
+  for s in (-1,1):B('patina',x+s*.15,-.56,z+.02,.11,.11,.24,.012)
+  B('patina',x,-.56,z+.17,.44,.13,.1,.012);B('patina',x,-.6,z-.12,.36,.22,.09,.014)
  for s in [-1,1]:
   B('patina',1.411*s,-.344,-1.551,.386,.723,3.201,.018)
   B('oldstone',1.411*s,-.369,-4.524,.372,.781,3.017)
@@ -68,7 +86,7 @@ def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None,
   for i in range(n):
    u=(i+.5)/n
    if trace is not None:trace.append((x+u*v[0],y+u*v[1],z,a,d/n))
-   for k in ('Terrace','Rail')+('TerraceWalk',)*walked(walk,start+u*d):A(k,x+u*v[0],y+u*v[1],z,a,d/n/3.2)
+   for k in (bay(i,j),'Rail')+('TerraceWalk',)*walked(walk,start+u*d):A(k,x+u*v[0],y+u*v[1],z,a,d/n/3.2)
    if ivy and (i+2*j)%4!=2 and not (trace is not None and backing.occupied(len(trace)-1)):
     t=x+(u-.061)*v[0];s=y+(u-.061)*v[1]
     A('Ivy',t+.85*sin(a),s-.85*cos(a),z+.294,a,.964,1,1.617+.574*cos(i*2.79+j))
@@ -155,6 +173,6 @@ def pitched(f,n=2,d=2):
  roofing.ridge(f,L+.32,H)
 def register(lib):
  lib['StairSeat']=lambda f:f.box('wash',0,0,-.317,4.947,1.182,.634,.009,True)
- lib.update(Terrace=retain,TerraceBlind=blind,TerraceWalk=walk,UrnPier=guard,Tread=tread,Cheek=cheek)
+ lib.update({k:partial(retain,kind=n) for n,k in enumerate(BAYS)});lib.update(TerraceBlind=blind,TerraceWalk=walk,UrnPier=guard,Tread=tread,Cheek=cheek)
  for n,d in [(2,2),(3,2),(4,2),(3,1),(2,1),(4,3)]:
   lib[f'Pitch{n}x{d}']=lambda f,n=n,d=d:pitched(f,n,d)

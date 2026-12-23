@@ -1,4 +1,4 @@
-{"band":{"wall":["Terrace","TerraceBlind"],"top":11.3,"reach":9.0,"face":0.82,"margin":1.5,"widths":"land.width"},
+{"band":{"wall":["Terrace","TerraceB","TerraceC","TerraceD","TerraceBlind"],"top":11.3,"reach":9.0,"face":0.82,"margin":1.5,"widths":"land.width"},
 "yards":[
  {"name":"Bath gate rain apron","kind":"drain court","zone":"Gate of the baths","purpose":"rainwater fall from the bath return to the gate gulley","points":[[-32.97,27.44],[-33.78,36.6],[-31.34,31.84]]},
  {"name":"Steam court wall foot","kind":"airing yard","zone":"Bathhouse steam court","purpose":"boiler ventilation and laundry airing below the west wall","points":[[-38.93,13.49],[-38.18,15.55],[-34.34,22.67],[-38.7,21.57],[-34.38,25.2]]},

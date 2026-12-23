@@ -233,7 +233,7 @@ def build(lib,put):
  # east from its foot to the plateau, where the terrace wall takes over.
  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
  # No wall may stand in another carriageway or shoulder where two routes meet.
- retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,skip=[sh.LineString(np.array(rising()[2:])[:,:2]).buffer(12,single_sided=True)]),
+ retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,skip=[sh.LineString(np.array(rising()[3:])[:,:2]).buffer(12,single_sided=True)]),
          **{k:{} for k in outbound},'Castle Road':dict(stations=roads['Castle Road'][4:])}
  # The walls wait for the streets, which take the span cut.
  works=roadway.install(lib,put,crossings,sample,width=width,span_width=span_width,network=roads,retain=retain,later=True)
@@ -271,7 +271,7 @@ def build(lib,put):
  works['retain']()
  # The terrace wall stops at its last pier, two paces short of where the climb meets the level street. The street's
  # edge stands on a wall of its own from there to the fork, where an earth bank ran down between the two pavements.
- head,rows,_=roadway.revet([[31.14,6.95,11.3],[31.46,13.3,11.3]],width('North Rise'),sample,least=.35)
+ head,rows,_=roadway.revet([[31.14,6.95,11.3],[31.46,12.4,11.3],[31.0,14.6,11.3],[30.7,16.8,11.3]],width('North Rise'),sample,least=.2)
  lib.update(head)
  for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
  walls={k:works['walls'][k] for k in (*outbound,'Castle Road')}

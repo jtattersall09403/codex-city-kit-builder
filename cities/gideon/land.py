@@ -31,6 +31,9 @@ def geometry():
  roads['North Rise'][5]=[22,32,11.3]
  # Reach the plateau before the ramp starts to share a tread with the inner return.
  roads['North Rise'][3:4]=[[39,11,9.967],[36,18.5,11.3]]
+ # Two streets part at one height. The rise stays level until its pavement is clear of Blackwood Way's and then
+ # climbs evenly; begun at the fork itself, one pavement stood 0.8 m over the other where they met.
+ roads['North Rise'][1:2]=[[33.27,-27.25,2.6],[39,-21,4.12]]
  roads['Castle Road'][3:5]=[[57,20,2.6],[42,34,2.6],[42,40,2.6],[48,46,2.6]]
  roads['Quayside'][-1]=[42,40,2.6]
  # The map's northern trace supplies just the gate departure. One approach
@@ -87,10 +90,10 @@ def outbound(ground):
  roads['Watch track']=done['Watch Track']['stations']
 def cheek():
  # The run of North Rise whose west shoulder is retained above the level yard.
- return roads['North Rise'][:3]
+ return roads['North Rise'][:4]
 def rising():
  # The same run with the climb to the plateau. Its east shoulder is retained from the foot to the terrace wall.
- return roads['North Rise'][:5]
+ return roads['North Rise'][:6]
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
@@ -275,7 +278,15 @@ def field(pads,retaining=(),*,support=None,foot=None):
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
  np.save('survey/height.npy',z.astype('f'))
- def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
+ def survey(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
+ def sample(x,y):
+  # The half-metre survey cannot turn up a wall face .55 m out from the parapet's line: the bank began to climb in front of it
+  # and stood through the stone in points. The first hand inside the masonry keeps the level outside.
+  h=survey(x,y);X,Y=np.broadcast_arrays(np.asarray(x,float),np.asarray(y,float))
+  for u,v,_,a,length in retaining:
+   dx,dy=X-u,Y-v;out=dx*sin(a)-dy*cos(a);m=(abs(dx*cos(a)+dy*sin(a))<length/2+.06)&(out>.24)&(out<.85)
+   if m.any():h=np.where(m,np.minimum(h,survey(X+(.85-out)*sin(a),Y-(.85-out)*cos(a))),h)
+  return h
  sample.seats=retaining
  sample.foot=foot
  sample.routes=ways

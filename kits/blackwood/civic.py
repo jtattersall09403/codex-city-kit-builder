@@ -10,12 +10,13 @@ def bifora(f):
  B=f.box
  B('ochre',0,.19,1.7,3.2,.38,3.4,hit=True)
  for x in (-.567,.567):
-  f.slab('glaze',[(x-.467,.52),(x+.467,.52)]+[(x+.467*cos(t*pi/10),2.19+.556*sin(t*pi/10)) for t in range(11)],-.012,.063)
+  f.slab('quarry',[(x-.467,.52),(x+.467,.52)]+[(x+.467*cos(t*pi/10),2.19+.556*sin(t*pi/10)) for t in range(11)],.02,.063)
   f.arch('patina',x,-.114,2.19,.478,.142,.218,11,.566)
   f.arch('freestone',x,-.13,2.19,.619,.069,.202,11,.717)
   for j in [-1,0,1]:
-   B('iron',x+j*.232,-.079,1.528,.026,.048,1.97)
-  for j in range(4):B('iron',x,-.082,.875+.422*j,.902,.036,.026)
+   # Every bar ends in stone: the uprights in the arch and the sill, the crossbars in the columns.
+   top=2.2+.566*sqrt(1-(j*.232/.478)**2);B('iron',x+j*.232,-.079,(top+.53)/2,.026,.048,top-.53)
+  for j in range(4):B('iron',x,-.082,.875+.422*j,.99,.036,.026)
  for i in [-1,0,1]:
   x=i*1.12
   f.turn('freestone',x,-.126,[(.47,.154),(.625,.147),(.672,.094),(1.97,.079),(2.01,.115),(2.06,.1),(2.156,.142)],9)
@@ -51,7 +52,7 @@ def gable(f):
    length=hypot(5.226,3.592);v=5.226/length;u=3.592/length
    with f.at(0,-5.226,-.211,axes=np.array([[1,0,0],[0,v,-u],[0,u,v]])):
     import roofing
-    roofing.sheet(f,10.579,length,bed=.1055,thickness=.211)
+    roofing.sheet(f,10.579,length,bed=.1055,thickness=.211);roofing.bearing(f,10.579,length,bed=.1055)
  roofing.seam(f,(0,-5.31,3.45),(0,5.262,3.45))
  for s in [-1,1]:
   with f.at(0,s*4.8,0,0 if s<0 else pi):pediment(f)
@@ -163,10 +164,8 @@ def border(f):
    f.box('ochre',s*1.433,(i-7.5)*.176,.001,.083,.17,.022)
    f.box('ochre',(i-7.5)*.176,s*1.433,.001,.17,.083,.022)
 def repair(f):
- for i in range(11):
-  for j in range(max(0,8-round(i*.63)+f.r.randint(-1,1))):
-   x=.13+(.16 if i%2 else 0)+j*.269;z=.096+i*.139
-   f.box('brick',x,-.006,z,.262,.084,.133,.009)
+ from carving import mend
+ mend(f,1.1,.026,[(-1.02,.96),(-1.02,.7),(-.76,.7),(-.5,.44)],-.012)
 def planted(f):
  # larger dark ivy canopy and pendant leaves at the wet edge of stone
  from fibre_stock import vine,blade

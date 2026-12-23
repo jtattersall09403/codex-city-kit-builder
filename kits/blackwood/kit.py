@@ -134,6 +134,11 @@ def tower(f,roof=True,*,design=None):
     for x in (-2.4,-1.2,0,1.2):
      B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
+ if not roof:
+  # The fighting floor, and the parapet round it.
+  f.hit(0,0,11.35,5.6,5.6,.2)
+  for a in range(4):
+   with f.at(a=a*pi/2):f.hit(0,-2.4,11.99,5.6,.74,1.15)
  if roof:
   hip(f,6.30,6.30,14.69,2.46,.13,'umber',lined=True)
   # Weather the termination over all four half-round caps. A seated
