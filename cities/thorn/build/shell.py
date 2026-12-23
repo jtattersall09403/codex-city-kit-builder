@@ -141,12 +141,18 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                 for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86)
             if pointed and fl and k % 3 == 1 and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .55: balcony(m, f, s, y+.05)
     if L > .5: panel(m, f, wall, holes, tint=tint)
+    if not awn and seen and st in ('dres', 'civic', 'tile') and L > 3.4 and f.H > 3.4 and r.random() < .5:          # a cloth over the way along the wall
+        s = float(mid[int(r.integers(len(mid)))]) if len(mid) else L/2; hang.append(dict(piece='Awning', at=f.at(min(max(s, 1.6), L-1.6), 2.95, .0), yaw=f.yaw(), span=min(3.4, L-.3), colour=['wine', 'ochre', 'wine', 'rust', 'indigo'][int(r.integers(5))]))
     if awn: hang.append(dict(piece='Awning', at=f.at((awn[0]+awn[-1])/2, 2.95, .0), yaw=f.yaw(), span=awn[-1]-awn[0]+2.5, colour=['wine', 'ochre', 'indigo', 'rust'][int(r.integers(4))]))
     if pointed and L > 3.4:
         gaps = [(a+b)/2 for a, b in zip(mid, mid[1:])] if len(mid) > 1 else []
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
             fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])*1.)
+    if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
+        for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
+            for s in np.arange(L/2 % .92+.12, L-.3, .92):
+                if s > .4 and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes): stub(m, f, s, y)
     if pointed and l['storeys'] > 1 and L > 3:          # three cut marks, the city's own sign of a counted house
         s = L/2 if len(mid) % 2 == 0 else L/2+(L-.6)/max(bays, 1)/2; y = f.H-1.95
         for dx, dy in ((0, .3), (-.24, 0), (.24, 0)):
@@ -162,6 +168,12 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
     if st == 'reed':
         for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, 0, f.H, .17)
         rail(m, f, 0, L, f.H-.1, .16)
+
+
+def stub(m, f, s, y, w=.17, d=.38):
+    """End of a floor beam: front, top, soffit and cheeks."""
+    A = [f.at(s+i*w/2, y+j*w/2, d) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; B = [f.at(s+i*w/2, y+j*w/2, -.02) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; m.quad('wood', *A, [(0, .02), (.08, .02), (.08, .09), (0, .09)], .8)
+    for i in range(4): j = (i+1) % 4; m.quad('wood', B[i], B[j], A[j], A[i], [(0, .02), (0, .09), (.2, .09), (.2, .02)], (.5, .85, 1., .85)[i])
 
 
 def strip(m, f, s, y0, y1, w, out=.07):

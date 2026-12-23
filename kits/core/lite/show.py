@@ -56,7 +56,9 @@ class Stage:
         me.polygons.foreach_set('material_index', np.concatenate([np.full(len(v[0]), i, 'i4') for i, v in enumerate(merged.values())])); me.polygons.foreach_set('use_smooth', np.ones(T, bool))
         u = me.uv_layers.new(name='U'); u.data.foreach_set('uv', np.concatenate([v[1].reshape(-1, 2) for v in merged.values()]).astype('f4').ravel())
         C = np.concatenate([v[2].reshape(-1, 3) for v in merged.values()]); c = me.color_attributes.new('C', 'FLOAT_COLOR', 'CORNER'); c.data.foreach_set('color', np.column_stack((C, np.ones(n))).astype('f4').ravel())
-        me.update(calc_edges=True); N = np.concatenate([v[3].reshape(-1, 3) for v in merged.values()]); me.normals_split_custom_set(N.astype('f4'))
+        me.update(calc_edges=True)
+        face = lambda q: np.repeat(np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0])[:, None], 3, 1)       # a card is lit from both sides here
+        N = np.concatenate([(face(v[0]) if k in self.cutout else v[3]).reshape(-1, 3) for k, v in merged.items()]); me.normals_split_custom_set(N.astype('f4'))
         for k in merged: me.materials.append(self.material(k))
         self.data[name] = me
 

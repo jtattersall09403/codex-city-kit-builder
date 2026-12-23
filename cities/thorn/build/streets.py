@@ -84,8 +84,8 @@ def ascent():
     m.quad('flags', [x0, -100, z], [x1, -100, z], [x1, y, z], [x0, y, z])
     for f in range(4):
         for i in range(24):
-            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(0, .02), (8/k, .02), (8/k, .08), (0, .08)], .62)
-            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(i*.3, 0), (i*.3+8/k, 0), (i*.3+8/k, .11), (i*.3, .11)], 1.); y += .325
+            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(i*.61 % 1, .03+i % 9/9), (i*.61 % 1+8/k, .03+i % 9/9), (i*.61 % 1+8/k, .085+i % 9/9), (i*.61 % 1, .085+i % 9/9)], .8)
+            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(i*.37 % 1, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1+.108), (i*.37 % 1, i*.139 % 1+.108)], np.array([1.25, 1.22, 1.15])*(.94+.12*(i*.618 % 1))); y += .325
         end = y+1.6 if f < 3 else -60.; m.quad('flags', [x0, y, z], [x1, y, z], [x1, end, z], [x0, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):

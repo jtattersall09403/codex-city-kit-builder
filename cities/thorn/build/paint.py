@@ -1,6 +1,6 @@
 """Thorn's shared sheets, painted by rule: colour, height to normal, specular in the normal's alpha.
 
-python paint.py OUT [names]. 1024 square each, a few seconds on four cores. Arrays are y up.
+python paint.py OUT [names]. 1024 or 2048 square, a few seconds on four cores. Arrays are y up.
 """
 import math, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -19,7 +19,7 @@ yy, xx = np.mgrid[0:N, 0:N]/N
 
 def noise(seed, lo=2, beta=1.8, hi=400, ax=1., ay=1.):
     """Periodic noise, 0..1, coarsest wave `lo` a sheet."""
-    r = R(seed); f = np.fft.fftn(r.standard_normal((N, N))); kx = np.fft.fftfreq(N, 1/N)[None]*ay; ky = np.fft.fftfreq(N, 1/N)[:, None]*ax; k = np.hypot(kx, ky); a = np.where((k >= lo) & (k < hi), 1/np.maximum(k, 1)**beta, 0); z = np.real(np.fft.ifftn(f*a)); z = (z-z.mean())/z.std(); return np.clip(.5+z/5, 0, 1)
+    r = R(seed); f = np.fft.fftn(r.standard_normal((N, N))); kx = np.fft.fftfreq(N, 1/N)[None]*ay; ky = np.fft.fftfreq(N, 1/N)[:, None]*ax; k = np.hypot(kx, ky); a = np.where((k >= lo) & (k < hi), 1/np.maximum(k, 1)**beta, 0); z = np.real(np.fft.ifftn(f*a)); z = (z-z.mean())/z.std(); return np.clip(.5+z/5, 0, 1).astype(float)
 
 
 C = lambda *v: np.array(v, float)/255
@@ -64,7 +64,7 @@ def normal(h, strength, wrap=True):
 
 def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
     """Red right, green up in the preview; the exporter flips green for the game."""
-    n = normal(h, strength, wrap)*.5+.5; cav = np.clip(1+(h-gaussian_filter(h, 9, mode='wrap' if wrap else 'nearest'))*strength*.10, .72, 1.18); c = np.clip(col*cav[..., None], 0, 1); im = np.dstack([c, alpha]) if alpha is not None else c
+    q = N/1024; n = normal(h, strength*q, wrap)*.5+.5; cav = np.clip(1+(h-gaussian_filter(h, 9*q, mode='wrap' if wrap else 'nearest'))*strength*.10, .72, 1.18); c = np.clip(col*cav[..., None], 0, 1); im = np.dstack([c, alpha]) if alpha is not None else c
     Image.fromarray((im[::-1]*255+.5).astype('u1')).save(out/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, np.clip(spec, 0, 1)])[::-1]*255+.5).astype('u1')).save(out/f'{k}_n.png', compress_level=1)
     if glow is not None: Image.fromarray((np.clip(glow, 0, 1)[::-1]*255).astype('u1')).save(out/f'{k}_g.png', compress_level=1)
 
@@ -72,8 +72,8 @@ def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
 # ---------------------------------------------------------------- walls and ground
 def plaster(o):
     a, b, f = noise('p1', 2, 1.5), noise('p2', 3, 1.7), noise('p3', 40, .7); idm, d, U, V = courses('pb', 11, (.13, .24), jit=.02); st = noise('p4', 3, 1.5, 300, 1., .13)
-    P5 = noise('p5', 3, 2.0); bare = ss(.70, .80, P5)*.55; c = mix(C(226, 204, 168), C(206, 176, 134), ss(.35, .65, a)); c = mix(c, C(238, 222, 192), ss(.5, .72, b)*.6); c = mix(c, C(168, 136, 98), ss(.58, .76, st)*.28)
-    stone = C(168, 138, 104)*(per(idm, 'ps', .8, 1.12)[..., None]); stone = mix(stone, C(92, 74, 56), 1-ss(.0, .006, d)); c = mix(c, stone, bare*.85); edge = np.exp(-((P5-.665)/.010)**2); c = c*(1+.10*(f-.5))[..., None]
+    P5 = noise('p5', 3, 2.0); bare = ss(.74, .84, P5)*.22; c = mix(C(232, 207, 164), C(218, 186, 138), ss(.35, .65, a)); c = mix(c, C(238, 222, 192), ss(.5, .72, b)*.6); c = mix(c, C(184, 150, 108), ss(.60, .80, st)*.20)
+    stone = C(168, 138, 104)*(per(idm, 'ps', .8, 1.12)[..., None]); stone = mix(stone, C(92, 74, 56), 1-ss(.0, .006, d)); c = mix(c, stone, bare*.85); edge = np.exp(-((P5-.665)/.010)**2); c = c*(1+.16*(f-.5))[..., None]
     lines = ss(.0, .0035, d); c = c*(1-.10*(1-lines)*(1-bare))[..., None]; crack = np.exp(-(np.abs(noise('p6', 5, 1.6)-.5)/.0035)**2)*ss(.5, .6, b); c = c*(1-.35*crack[..., None])
     h = .5*a+.12*f+(1-bare)*.10+bare*(ss(0, .008, d)*.05)-crack*.05+.02*lines; save(o, 'plaster', c, h, 9., .12+.12*b+bare*.06)
 
@@ -144,7 +144,7 @@ def land(o):
     f, g, k = noise('l1', 2, 1.4), noise('l2', 20, .7), noise('l3', 4, 1.5); c = mix(C(94, 104, 42), C(128, 130, 58), ss(.35, .65, f)); c = mix(c, C(122, 96, 62), ss(.56, .68, k)*.75); c *= (.75+.5*g)[..., None]; save(o, 'land', c, .3*g+.2*f, 6., .05+.05*g)
 
 
-def mud(o): f, g = noise('m1', 3, 1.5), noise('m2', 14, 1.1); c = mix(C(112, 86, 60), C(76, 56, 40), ss(.35, .65, f)); save(o, 'mud', c*(.85+.3*g)[..., None], .3*f+.12*g, 8., .2+.5*ss(.5, .35, f))
+def mud(o): f, g = noise('m1', 3, 1.5), noise('m2', 14, 1.1); c = mix(C(74, 72, 50), C(52, 56, 44), ss(.35, .65, f)); save(o, 'mud', c*(.85+.3*g)[..., None], .3*f+.12*g, 1.2, .75+.2*ss(.5, .35, f))
 def sail(o): f, g = noise('sa', 3, 1.6), ((xx*5) % 1 < .02); c = mix(C(216, 198, 160), C(172, 146, 106), ss(.4, .7, f)); save(o, 'sail', c*(1-.3*g)[..., None], .1*f, 5., np.full((N, N), .04))
 
 
@@ -317,7 +317,10 @@ def leaf(o):
 
 
 ALL = dict(plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
-def one(a): ALL[a[1]](Path(a[0])); return a[1]
+BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
+def one(a):
+    global N, yy, xx
+    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]
 
 
 if __name__ == '__main__':

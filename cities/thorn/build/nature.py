@@ -44,7 +44,7 @@ def tree(H=5., R=2.4, seed=1, name='canopy', cards=12, trunk=.24):
     m.solid((0, 0, 1.2), (.5, .5, 2.4)); return m
 
 
-def hist(R=17., H=26.):
+def hist(R=22., H=24.):
     """The Hist: buttressed trunk, great level limbs, a broad flat crown and hanging moss."""
     m = Mesh(); r = np.random.default_rng(7); n = 22; A = np.linspace(0, math.tau, n+1); lobes = lambda z: 1+(.42*np.clip(1-z/9, 0, 1)**1.5+.10)*np.cos(A*7+z*.12)+.10*np.cos(A*3+1)
     zs = np.array([-1.2, .6, 2.2, 4.5, 7.5, 11, 14.5]); rad = np.array([7.2, 5.4, 4.1, 3.2, 2.7, 2.6, 3.0]); P = np.stack([np.stack([q*lobes(z)*np.cos(A), q*lobes(z)*np.sin(A), np.full(n+1, z)], -1) for z, q in zip(zs, rad)]); m.grid('bark', P, np.stack(np.broadcast_arrays(np.linspace(0, 9, n+1)[None], (zs/2.4)[:, None]), -1), np.array([.5, .62, .8, .95, 1, .95, .85])[:, None]*np.ones(n+1), True)
@@ -64,7 +64,7 @@ def hist(R=17., H=26.):
 
 
 def kit():
-    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3), TreeWide=tree(6.5, 3.6, 8, cards=16, trunk=.34), Hist=hist())
+    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=16), TreeWide=tree(6.5, 3.6, 8, cards=26, trunk=.34), Hist=hist())
     m = Mesh(); clump(m, (0, 0, 0), .52, 4.8, 3, 'canopy', r, .62); K['Cypress'] = m
     m = Mesh(); clump(m, (0, 0, 0), .8, 1.3, 3, 'broad', r); K['Shrub'] = m
     m = Mesh(); clump(m, (0, 0, 0), 1.05, 1.5, 4, 'bloom', r); clump(m, (.2, .1, 0), .7, .8, 2, 'broad', r); K['BloomBush'] = m

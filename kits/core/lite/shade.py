@@ -1,0 +1,45 @@
+"""Corner shade and damp into vertex colour: how much sky each corner sees, by rays, for the whole place at once.
+
+Repeated pieces are shaded once, on their own; one-off masses are shaded where they stand among their
+neighbours. No image is baked, so it costs seconds and no texture.
+"""
+import math
+import numpy as np
+
+
+def rays(n=28, seed=1):
+    k = np.arange(n)+.5; z = np.sqrt(1-k/n*.94); a = k*2.399963; r = np.sqrt(1-z*z); return np.stack([r*np.cos(a), r*np.sin(a), z], 1)
+
+
+def openness(scene, P, N, reach=5., n=16):
+    """Share of the cosine half-sphere clear within reach metres, softened by distance."""
+    D = rays(n); up = np.where(np.abs(N[:, 2:3]) > .9, [[1., 0, 0]], [[0, 0, 1.]]); t = np.cross(up, N); t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9); b = np.cross(N, t); out = np.zeros(len(P), 'f4'); O = (P+N*.06).astype('f4')
+    for d in D: w = (t*d[0]+b*d[1]+N*d[2]).astype('f4'); h = scene.run(O, w, query='DISTANCE', dists=np.full(len(O), reach, 'f4')); out += np.clip(h/reach, 0, 1)**.7
+    return out/n
+
+
+def place(pieces, refs, extra=(), low=.5, skip=(), reach=5.):
+    """Multiply each piece's vertex colour. pieces: {name: Mesh}; refs: (name, at, yaw, scale, owner)."""
+    from embreex.rtcore_scene import EmbreeScene
+    from embreex.mesh_construction import TriangleMesh
+    uses = {}
+    for r in refs: uses[r[0]] = uses.get(r[0], 0)+1
+    def tris(m, r=None):
+        P = np.concatenate([q[0].reshape(-1, 3) for k, rows in m.parts.items() for q in rows if k not in skip] or [np.zeros((0, 3))])
+        if r is not None: c, s = math.cos(r[2]), math.sin(r[2]); P = P*np.broadcast_to(r[3], 3) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]).T+r[1]
+        return P.reshape(-1, 3, 3).astype('f4')
+    S = EmbreeScene(); T = [tris(pieces[r[0]], r) for r in refs]+[np.asarray(e, 'f4') for e in extra]; TriangleMesh(S, np.concatenate([t for t in T if len(t)])); at = {r[0]: r for r in refs}; total = 0
+    for k, m in pieces.items():
+        if k not in uses: continue
+        if uses[k] == 1: sc, r = S, at[k]
+        else: sc = EmbreeScene(); g = tris(m); r = None; TriangleMesh(sc, g) if len(g) else None
+        if r is None and not len(g): continue
+        for mat, rows in m.parts.items():
+            if mat in skip: continue
+            for i, (P, U, C, N) in enumerate(rows):
+                p, n = P.reshape(-1, 3), N.reshape(-1, 3).astype(float)
+                if r is not None: c, s = math.cos(r[2]), math.sin(r[2]); M = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]); p = p*np.broadcast_to(r[3], 3) @ M.T+r[1]; n = n @ M.T
+                # Shared corners are asked once.
+                key, back = np.unique(np.round(np.column_stack((p, n)), 2), axis=0, return_inverse=True); o = openness(sc, key[:, :3], key[:, 3:], reach)[back.ravel()]; total += len(key)
+                rows[i] = (P, U, np.clip(C*(low+(1-low)*np.clip(o*1.15, 0, 1)).reshape(P.shape[:2])[..., None]**np.array([.82, 1., 1.16]), 0, 1), N)
+    return total
