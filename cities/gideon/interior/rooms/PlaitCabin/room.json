@@ -4,4 +4,6 @@
 {"position":[1.0830000000000002,0.8875,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
 {"position":[1.0830000000000002,2.6624999999999996,1.158],"color":[0.75,0.85,1],"watts":7,"size":0.26},
 {"position":[0.0,3.256,1.378],"color":[1,0.53,0.252],"watts":56,"size":0.26},
-{"position":[0,1.27,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Tide-Born visitor/entry.1","base":"Leaf","kind":"entry","position":[0,-0.099,0,3.141592653589793],"arrival":[0,1.11,0.03,0]}],"reserves":[],"zones":[{"zone":"A","lo":[-1.2,-0.09,0.03],"hi":[1.2,3.41,3.31],"floor":8.0,"headroom":3.28}],"uses":[],"serves":["room-plaitcabin"],"walls":[]}
+{"position":[0,1.27,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Tide-Born visitor/entry.1","base":"Leaf","kind":"entry","position":[0,-0.099,0,3.141592653589793],"arrival":[0,1.11,0.03,0]}],"reserves":[],"zones":[{"zone":"A","lo":[-1.2,-0.09,0.03],"hi":[1.2,3.41,3.31],"floor":8.0,"headroom":3.28}],"uses":[{"use":"sleeping end","at":[0.0,2.6,0.0],"size":[2.2,1.4]},
+{"use":"basket side","at":[-0.6,1.9,0.0],"size":[1.2,2.4]},
+{"use":"gear side","at":[0.6,1.9,0.0],"size":[1.2,2.4]}],"serves":["room-plaitcabin"],"walls":[]}

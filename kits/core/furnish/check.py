@@ -60,8 +60,10 @@ def cells(poly, step=.05):
 
 def lamps(record):
     """The room's own lights as `kind`, `at` and `radius`. A room built for the renderer gives a `position`, and a `direction` where the light is
-    daylight, and no reach: it is counted as reaching as far as a lantern."""
-    return [l if 'at' in l else dict(kind='daylight' if 'direction' in l else 'lamp', at=l['position'], radius=REACH) for l in record.get('lights') or []]
+    daylight, and no reach: it is counted as reaching as far as a lantern. A small cool light behind a pane is daylight too, and a glow of a few
+    watts reaches as much less far as it is weaker."""
+    return [l if 'at' in l else dict(kind='daylight' if 'direction' in l or l.get('color', [1, 1, 0])[2] > l.get('color', [1, 1, 0])[0] else 'lamp', at=l['position'],
+                                        radius=REACH * min(1, (l.get('watts', 56) / 56) ** .5)) for l in record.get('lights') or []]
 
 
 class Laid:
@@ -256,6 +258,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             zs = np.arange(a + .03, max(b - .02, a + .04), .1)
             zs = zs[(zs < t.hi - .35) | (t.t.piece['kind'] != 'over')]        # it is tied to a beam, and a fire's logs are round a pot's foot
             zs = zs[(zs > t.lo + .12) | (t.t.on not in room.parts)]
+            zs = zs[(zs > t.lo + .07) | (not t.t.piece.get('run'))]            # goods along a wall are laid one by one, over a hold's battens too
             if not len(zs):
                 continue
             hit = world.inside(np.array([[x, y, z] for x, y in xy for z in zs]), .005)
@@ -270,7 +273,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 if gap.any():
                     down[gap] = np.minimum(down[gap], world.cast(np.column_stack((xy[gap] + q, np.full(gap.sum(), t.lo + .2))), [0, 0, -1]))
             off = np.abs(down - .2)
-            if (off > .03).mean() > .1:
+            if (off > (.07 if t.t.piece.get('run') else .03)).mean() > .1:
                 say(i, f'its foot has no level floor under it ({off.max():.2f} m off)')
         elif t.t.on in L:
             fit = L[t.t.on].t.piece.get('bears')

@@ -31,6 +31,7 @@ class Fit:
 
     def __init__(self, name, about, owner):
         self.name, self.about, self.owner, self.uses, self.things, self.free, self.side = name, about, owner, [], [], [], {}
+        self.off = 0                               # how far things keep off a wall that is not flat: a hull with its ribs
         self.need = f'room-{name.lower()}'
 
     # ---- parts
@@ -47,9 +48,14 @@ class Fit:
     def goods(self, id, on, kind, amount, why, owner=None, within=False):
         self.things.append(dict(id=id, role='goods', put={'in' if within else 'on': on}, goods=kind, owner=owner or self.owner, amount=amount, why=why))
 
+    def row(self, id, part, kind, wide, why, amount='full', along='middle', height=None, owner=None):
+        """A run of goods on the floor along a part's wall, or on the wall itself where a height is given."""
+        put = self.by(part, along, 'hung', height=height) if height else self.by(part, along)
+        self.things.append(dict(id=id, role='goods', put=put, goods=kind, wide=wide, owner=owner or self.owner, amount=amount, why=why))
+
     def by(self, part, along='middle', key='against', **more):
         """Its back to the wall of a part, or hung on it."""
-        return {key: self.side[part], 'in': part, **({} if 'beside' in more else dict(along=along)), **more}
+        return {key: self.side[part], 'in': part, **({} if 'beside' in more else dict(along=along)), **(dict(off=self.off) if self.off and key == 'against' else {}), **more}
 
     def hang(self, id, piece, part, why, along='middle', height=1.5, role='dressing', **more):
         return self.add(id, piece, role, self.by(part, along, 'hung', height=height), why, **more)
@@ -396,6 +402,96 @@ def Lodge9():
 
 
 # ---------------------------------------------------------------- the run
+
+
+# ---------------------------------------------------------------- the boats
+@room
+def PlaitCabin():
+    f = Fit('PlaitCabin', "The reed shelter on a twin canoe that is here for a few days. A family of the river people owns only what it can carry: mats to sit and sleep on, dry baskets of every size, "
+            "fishing gear on the walls. There is no table, no chest and no bed.", 'the Tide-Born family')
+    f.off = .07
+    f.use('sleeping end', (0, 2.6, 0), (2.2, 1.4), 'n')
+    f.use('basket side', (-.6, 1.9, 0), (1.2, 2.4), 'w')
+    f.use('gear side', (.6, 1.9, 0), (1.2, 2.4), 'e')
+    f.add('mat-1', 'rush rug', 'dressing', dict(middle='sleeping end', long='x'), 'the family lies side by side across the shelter, heads to the gear', must=True, serves=[f.need])
+    f.store('basket-1', 'lidded basket', 'basket side', 'dry clothes, tied down against spray', .98, must=True, serves=[f.need])
+    f.beside('basket-2', 'wide basket', 'basket side', 'basket-1', 'left', 'rice for the road')
+    f.beside('basket-3', 'lidded basket', 'basket side', 'basket-2', 'left', 'what they trade: shell, resin, dried eel')
+    f.beside('basket-4', 'wide basket', 'basket side', 'basket-3', 'left', 'half unpacked: a child has been in it')
+    f.row('gear-1', 'gear side', 'tools', .8, 'nets and floats', along=.1)
+    f.row('gear-2', 'gear side', 'tools', .7, 'a fish trap that needs a new rib, and the splint for it', 'some', along=.95)
+    f.hang('tray-1', 'flat basket', 'sleeping end', 'fish are dried on it on deck', .05, .95)
+    f.hang('tray-2', 'flat basket', 'sleeping end', 'the larger one is for rice', .95, .95)
+    f.over('net-1', 'hanging basket', 'gear side', 'food, out of the bilge water', (.5, .8), 1.95)
+    f.over('net-2', 'hanging basket', 'basket side', 'a sleeping child\'s things', (.5, .75), 1.95)
+    f.free.append(dict(id='sitting', at='zone:A', why='they carry everything ashore at each stop, and the bare middle is where all of them sit'))
+    return f
+
+
+@room
+def RiverCabin():
+    f = Fit('RiverCabin', "The stern cabin of the coaster that runs to Soulrest. The captain sleeps, reckons and keeps the takings here. All of it is low, against a wall and lidded, so that nothing "
+            "slides when she heels; a passenger can always reach the door.", 'Coaster captain')
+    f.use('berth', (0, 1.8, 0), (2.2, 2.0), 'n')
+    f.use('chart table', (-.3, 1.6, 0), (1.2, 1.4), 'e')
+    f.use('strongbox side', (0, .8, 0), (1.6, 1.3), 'e')
+    f.add('bed', 'sleeping pallet', 'bed', {'against': 'n', 'in': 'berth'}, 'across the stern under the lantern, where a passenger can sit on it by day', must=True, user='the captain', serves=[f.need])
+    f.add('strongbox', 'household chest', 'container', f.by('strongbox side', 'right'), 'the takings and the papers of whoever is aboard: locked, and in sight of the berth',
+          must=True, serves=[f.need], owner=f.owner, contents='valuables', lock=2)
+    f.goods('strongbox-top', 'strongbox', 'household', 'few', 'a folded oilcloth')
+    f.table('chart table', {'front': ('the captain', 'the captain\'s, back to the hull')}, 'the chart to Soulrest under two lead weights, a cup, a pen', 'at the window, for the light', goods='papers')
+    f.things[-3]['put'] = f.by('chart table', beside='strongbox', to='left', gap=.01)
+    f.things[-2]['put'].update(gap=-.14, slide=-1)
+    f.over('net', 'hanging basket', 'bed', 'fruit and bread swing instead of sliding', (.12, .4), 1.75)
+    return f
+
+
+@room
+def CoastHold():
+    f = Fit('CoastHold', "The hold under the cabin, loaded for Soulrest: jars and baskets down the port side, casks and crates to starboard, everything against the hull where the rings are and the "
+            "heavy things nearest the mast. Forward of the ladder are the ship's own rope, water and sailcloth.", 'Soulrest coaster')
+    f.off = .1
+    f.use('aft port', (-3.3, .5, 0), (1.2, 1.4), 'n')
+    f.use('aft starboard', (-2.6, -.5, 0), (2.4, 1.4), 's')
+    f.use('mast port', (1.2, .5, 0), (2.4, 1.4), 'n')
+    f.use('mast starboard', (-.5, -.5, 0), (2.0, 1.4), 's')
+    f.use('fore port', (3.6, .5, 0), (2.4, 1.4), 'n')
+    f.use("ship's stores", (3.8, -.5, 0), (2.8, 1.4), 's')
+    f.row('jars', 'aft port', 'stores', 1.1, 'oil and resin in jars, packed in straw', along=0.)
+    f.row('bales', 'aft starboard', 'stores', 1.1, 'reed cloth in bales', along=0.)
+    f.row('herbs', 'aft starboard', 'stores', 1.0, 'dried herb in baskets', along=.94)
+    f.row('sacks', 'mast port', 'stores', 1.0, 'rice in sacks, the heaviest thing aboard, by the mast', along=.2)
+    f.row('sacks-2', 'mast port', 'stores', 1.0, 'rice', along=1.)
+    f.store('cask-1', 'store barrel', 'mast starboard', 'smoked eel for Soulrest', .35, must=True, serves=[f.need])
+    f.row('late', 'fore port', 'for sale', 1.0, 'what came aboard last: lamps, bowls, a crate not nailed down yet', 'some')
+    f.store('water', 'tall jar', "ship's stores", 'drinking water', 1., must=True, serves=[f.need])
+    f.beside('water-2', 'wide jar', "ship's stores", 'water', 'left', 'and more of it')
+    f.row('rope', "ship's stores", 'tools', .9, 'coiled rope, a spare block and folded sailcloth', along=.25)
+    f.free.append(dict(id='hull', at='zone:A', why='the hull leans over the cargo, and a load is never stacked above the rings that hold it'))
+    return f
+
+
+@room
+def SaltHold():
+    f = Fit('SaltHold', "The hold of a lighter that carries two things: salt up the river and iron with it. Sacks lie level along both sides outside the battens, the better salt is in kegs and a barrel at the two ends, and the iron is by the ladder. "
+            "It is the plainest room in the city, and the evenness of the load is what a visitor sees.", 'Salt lighter')
+    f.off = .05
+    f.use('aft end', (-2.6, 0, 0), (1.9, 1.2), 'w')
+    f.use('aft north', (-2.6, .3, 0), (1.6, 1.2), 'n')
+    f.use('aft south', (-2.1, -.3, 0), (2.4, 1.2), 's')
+    f.use('north side', (.2, .3, 0), (2.4, 1.2), 'n')
+    f.use('south side', (.8, -.3, 0), (3.0, 1.2), 's')
+    f.use('fore end', (3.2, .1, 0), (2.0, 1.2), 'e')
+    f.row('salt-1', 'aft south', 'stores', 1.0, 'salt in sacks, one course high', along=.6)
+    f.row('kegs', 'aft north', 'stores', .6, 'the better salt in kegs, as many as leave a way past the mast', along=.0)
+    f.row('salt-4', 'south side', 'stores', 1.0, 'salt in sacks, as many as opposite', along=.7)
+    f.row('iron', 'north side', 'tools', .95, 'iron in bars laid along the boat, low and next to the ladder where it is lifted out first', along=1.)
+    f.store('cask', 'store barrel', 'fore end', 'a full barrel at the bow, to trim her', must=True, serves=[f.need])
+    f.free.append(dict(id='hull', at='zone:A', why='salt is stowed low, so that the lighter does not roll'))
+    return f
+
+
+
 def one(job):
     name, see = job
     d = HERE / 'rooms' / name

@@ -2,4 +2,9 @@
 "title":"Salt hold","slot":"Salt lighter/trap.1","turns":"counter-clockwise seen from above, radians; a turned thing looks along its own +y","operator":"hold","arrival":[1.93,-0.38,0.03,3.141592653589793],"views":{"Lighter":[[0.025,-0.395,1.147],[3.969,-0.158,1.037],18],"SaltBilge":[[0.095,-0.194,1.373],[1.256,0.367,0.377],19]},"lights":[{"position":[-3.3702099999999997,0.0,1.258],"color":[1,0.53,0.252],"watts":56,"size":0.26},
 {"position":[4.066270000000001,0.0,1.258],"color":[1,0.53,0.252],"watts":56,"size":0.26},
 {"position":[-1.0779999999999998,0.0,1.147],"color":[1,0.53,0.252],"watts":56,"size":0.26},
-{"position":[0,0,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Salt lighter/trap.1","base":"Hatch","kind":"entry","position":[1.93,0,2.133,0],"arrival":[1.93,-0.38,0.03,3.141592653589793]}],"reserves":[],"zones":[{"zone":"A","lo":[-3.67,-1.28,0.03],"hi":[4.33,1.32,2.05],"floor":18.1,"headroom":2.02}],"uses":[],"serves":["room-salthold"],"walls":[]}
+{"position":[0,0,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Salt lighter/trap.1","base":"Hatch","kind":"entry","position":[1.93,0,2.133,0],"arrival":[1.93,-0.38,0.03,3.141592653589793]}],"reserves":[],"zones":[{"zone":"A","lo":[-3.67,-1.28,0.03],"hi":[4.33,1.32,2.05],"floor":18.1,"headroom":2.02}],"uses":[{"use":"aft end","at":[-2.6,0.0,0.0],"size":[1.9,1.2]},
+{"use":"aft north","at":[-2.6,0.3,0.0],"size":[1.6,1.2]},
+{"use":"aft south","at":[-2.1,-0.3,0.0],"size":[2.4,1.2]},
+{"use":"north side","at":[0.2,0.3,0.0],"size":[2.4,1.2]},
+{"use":"south side","at":[0.8,-0.3,0.0],"size":[3.0,1.2]},
+{"use":"fore end","at":[3.2,0.1,0.0],"size":[2.0,1.2]}],"serves":["room-salthold"],"walls":[]}

@@ -2,4 +2,9 @@
 "title":"Soulrest hold","slot":"Soulrest coaster/trap.1","turns":"counter-clockwise seen from above, radians; a turned thing looks along its own +y","operator":"hold","arrival":[1.417,0.11,0.03,0],"views":{"Coast":[[-3.844,0.389,1.234],[1.083,-0.072,1.054],19],"Trap":[[3.718,-0.11,1.439],[0.696,-0.683,1.175],21]},"lights":[{"position":[-4.731400000000001,0.0,1.258],"color":[1,0.53,0.252],"watts":56,"size":0.26},
 {"position":[5.681800000000001,0.0,1.258],"color":[1,0.53,0.252],"watts":56,"size":0.26},
 {"position":[-1.0469999999999997,0.0,1.147],"color":[1,0.53,0.252],"watts":56,"size":0.26},
-{"position":[0,0,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Soulrest coaster/trap.1","base":"Hatch","kind":"entry","position":[1.417,-0.964,2.107,0],"arrival":[1.417,0.11,0.03,0]}],"reserves":[],"zones":[{"zone":"A","lo":[-4.58,-1.49,0.03],"hi":[5.92,1.51,2.03],"floor":28.1,"headroom":2.0}],"uses":[],"serves":["room-coasthold"],"walls":[]}
+{"position":[0,0,1.525],"color":[0.77,0.86,1],"watts":54,"size":0.735}],"doors":[{"slot":"Soulrest coaster/trap.1","base":"Hatch","kind":"entry","position":[1.417,-0.964,2.107,0],"arrival":[1.417,0.11,0.03,0]}],"reserves":[],"zones":[{"zone":"A","lo":[-4.58,-1.49,0.03],"hi":[5.92,1.51,2.03],"floor":28.1,"headroom":2.0}],"uses":[{"use":"aft port","at":[-3.3,0.5,0.0],"size":[1.2,1.4]},
+{"use":"aft starboard","at":[-2.6,-0.5,0.0],"size":[2.4,1.4]},
+{"use":"mast port","at":[1.2,0.5,0.0],"size":[2.4,1.4]},
+{"use":"mast starboard","at":[-0.5,-0.5,0.0],"size":[2.0,1.4]},
+{"use":"fore port","at":[3.6,0.5,0.0],"size":[2.4,1.4]},
+{"use":"ship's stores","at":[3.8,-0.5,0.0],"size":[2.8,1.4]}],"serves":["room-coasthold"],"walls":[]}
