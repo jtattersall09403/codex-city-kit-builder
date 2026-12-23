@@ -24,7 +24,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Remaining
 
-- The street score. A reader with no brief gave the streets 70 in 100 before the last round (`r18-streets-after`); the aim is 90.
+- The street score. A reader with no brief gave the streets 70 in 100 (`r18-streets-after`), then 74 (`r20-streets`); the aim is 90.
 - The ship's hold and stern cabin, made by the interior session.
 - The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
 - The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the navigation mesh.

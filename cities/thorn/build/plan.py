@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape, Polygon, LineString, Point
-from ground import district, lots as G, SITE, QUAY_Z
+from ground import district, G as STREET, lots as G, SITE, QUAY_Z
 
 STOREY = dict(stone=3.6, dres=3.3, civic=3.5, velothi=3.4, tile=3.1, timber=3.0, reed=2.9, imperial=3.3)
 LANDMARK = dict(ThornPalace='palace', StoneMarket='stonehall', ConclaveOne='shrine', Votives='shrine',
@@ -112,11 +112,12 @@ def face(a, b, own):
 def ground_along(a, b, off=.6, n=9):
     a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)); m = np.array([(b-a)[1], -(b-a)[0]])/L
     q = a+(b-a)*np.linspace(.04, .96, n)[:, None]+m*off
-    return street_level(q[:, 0], q[:, 1])
+    return street_level(q[:, 0], q[:, 1], G)
 
 
-def street_level(x, y):
-    x = np.asarray(x, float); z = G(x, y)
+def street_level(x, y, g=None):
+    """Where the feet stand. The lots were set out on `lots`, so their published levels ask for that ground by name."""
+    x = np.asarray(x, float); z = (g or STREET)(x, y)
     return np.where((x > -21) & (x < 9.4) & (y < -97.02) & ((x > -13) | (x > -13-(-97-y)*.31)), QUAY_Z, np.where(x > -13, 2.4, np.where(x < -220, FORT_Z, z)))   # bridge, stilt deck and island quay are one level
 
 
@@ -229,7 +230,7 @@ def doors(name, lots, r):
             for t in np.linspace(.12, .88, 17):
                 if min(t, 1-t)*e['length'] < 1.15: continue
                 q = a+(b-a)*t; m = np.array([(b-a)[1], -(b-a)[0]])/e['length']
-                g = [float(street_level(*(q+m*o+s*(b-a)/e['length']))) for o in (.5, 1.2) for s in (-.6, .6)]
+                g = [float(street_level(*(q+m*o+s*(b-a)/e['length']), G)) for o in (.5, 1.2) for s in (-.6, .6)]
                 fall = max(g)-min(g); z = sum(g)/4
                 want = PREFER.get(lot['id']); bonus = 6 if want and want == e['faces'] else 0
                 score = bonus - 3*fall - 1.4*abs(z+.15-lot['floor']) - 1.2*abs(t-.5) + min(e['length'], 8)*.12

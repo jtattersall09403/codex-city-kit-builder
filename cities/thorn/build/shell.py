@@ -72,7 +72,7 @@ def aged(m, l, f, wall, holes, tint, sills, h0=0.):
     if wall != 'plaster': return panel(m, f, wall, holes, h0=h0, tint=tint)
     r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); bare = []; solid = sh.union_all([Polygon(o).buffer(.35) for o in holes]) if holes else Polygon()
     for _ in range(int(r.integers(0, 3)) if f.L > 3 and not h0 else 0):
-        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.8, min(f.H-1.2, 2.9))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.28, .55), np.sin(A)*r.uniform(.16, .30)], 1)*r.uniform(.72, 1.12, 13)[:, None]
+        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.75, min(f.H-1.2, 1.7))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.28, .55), np.sin(A)*r.uniform(.16, .30)], 1)*r.uniform(.72, 1.12, 13)[:, None]
         g = Polygon(q)
         if g.is_valid and not g.intersects(solid): bare.append(q); solid = solid | g.buffer(.4)
     walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, bare, 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile') else None)
@@ -136,17 +136,16 @@ def shell(l, coarse=False):
             pa, pb, qa, qb = a+(b-a)*u, a+(b-a)*v, Q[i]+(Q[j]-Q[i])*u, Q[i]+(Q[j]-Q[i])*v
             m.quad(foot, [*pa, base], [*pb, base], [*pb, knee-.1], [*pa, knee-.1], None, [.55, .55, .9, .9])
             m.quad(foot, [*pa, knee-.1], [*pb, knee-.1], [*qb, knee], [*qa, knee], None, 1.)
-            for q, w in ((pa, qa), (pb, qb)):
-                if i in door and abs(np.hypot(*(q-(a+(b-a)*door[i]['t'])))-g*L) < .02:
-                    s = 1 if q is pa else -1; ring = [[*q, z0], [*w, z0], [*w, knee], [*q, knee-.1]]; m.quad(foot, *(ring if s > 0 else ring[::-1]), None, .75)
+            for q, w, s in ((pa, qa, u > 0 or not street[i-1]), (pb, qb, v < 1 or not street[j])):          # the course returns to the wall beside a door and at a neighbour
+                if s: ring = [[*q, base], [*w, base], [*w, knee], [*q, knee-.1]]; m.quad(foot, *(ring[::-1] if q is pa else ring), None, [.5, .5, .8, .8])
     for i, f in enumerate(faces):
         e = l['edges'][i]
         if side[i] is not None:
             for c, o in ((i, i-1), ((i+1) % n, (i+1) % n)):          # leaning fronts open a slot at a party wall: a pilaster closes it, drawn by the lower house
                 if street[o] and lean and side[i] >= top-.05 and H > 2:
                     e_ = P[(o+1) % n]-P[o]; e_ = e_/np.hypot(*e_); q = P[c]+np.array([-e_[1], e_[0]])*(.18+lean*H/2); hh = H-.1; m.box(wall, [*q, l['base']-.6], (.46, .36+lean*H, z0-l['base']+.6+hh), math.atan2(e_[1], e_[0]), .8*colour, .92, 'b')
-            lo = l['base']-.6-z0; h1 = max(side[i]-z0-.3, 0) if side[i] < top-.05 else H if street[i-1] or street[(i+1) % n] else 0.
-            if h1 > .3: u, v = f.at(0, lo), f.at(f.L, lo); u[:2], v[:2] = P[i], P[(i+1) % n]; m.quad(wall, u, v, f.at(f.L, h1), f.at(0, h1), [(0, lo/4), (f.L/4, lo/4), (f.L/4, h1/4), (0, h1/4)], .7*colour)          # down to the footing: a lower street may see it
+            lo = l['base']-.6-z0; h1 = side[i]-z0-.1 if side[i] < top-.05 else H if street[i-1] or street[(i+1) % n] else lo
+            if h1-lo > .3: u, v = f.at(0, lo), f.at(f.L, lo); u[:2], v[:2] = P[i], P[(i+1) % n]; m.quad(wall, u, v, f.at(f.L, h1), f.at(0, h1), [(0, lo/4), (f.L/4, lo/4), (f.L/4, h1/4), (0, h1/4)], .7*colour)          # down to the footing: a lower street may see it
             if side[i] < top-.05:
                 h0 = max(0, side[i]-z0-.3); hs = []
                 if f.H-h0 > 2.7 and f.L > 2.4:       # a wall standing over its neighbour has its own lights
@@ -188,6 +187,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                 if reach_up(f, s) > y0-.45: continue
             else: w, t, y0 = (.8, 1.55, .85) if pointed else (.95, 1.15, .9)
             if not edge(s, w) or y+y0+t > f.H-.5: continue
+            if fl and y+y0-reach_up(f, s) < 1.: continue          # an upper floor may stand at the level of a lane behind
             if st == 'reed': o = outline('rect', s, y+y0, .9, .75)
             elif st == 'timber': o = outline('rect', s, y+y0, w, t)
             elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 4)
@@ -195,10 +195,13 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             holes.append(o); name = dict(dres='win_amber', civic='win_amber', velothi='win_lattice', tile='win_grille', timber='win_grille', reed='louvre', imperial='win_grille')[st]
             if pointed and fl == 0: name = 'fret'
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
-            # Sill.
+            # Surround: a stone mould on lime walls, a wooden frame on timbered ones.
+            if lime and pointed: band(m, f, o, .11, .06, 'ashlar', (0, .05))
+            elif st in ('tile', 'timber'): band(m, f, o, .09, .05, 'wood', (.3, .35))
+            elif st == 'imperial': band(m, f, o, .2, .05, 'ashlar', (0, .1))
             rain.append((s-w/2-.15, s+w/2+.15, y+y0-.12, min(1.7, y+y0-.2))); sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
-                for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86)
+                for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86, g)
             if pointed and fl and k % 2 == (len(mid) > 1) and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .85:
                 balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
     if L > .5: aged(m, l, f, wall, holes, tint, [q for q in rain if q[3] > .4])
@@ -239,7 +242,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
 
 def reach_up(f, s):
     """How high the street stands against this face at s, above its floor."""
-    q = f.at(s, 0., .3); return float(plan.G(*q[:2]))-q[2]
+    q = f.at(s, 0., .3); return float(plan.street_level(*q[:2]))-q[2]
 
 
 def stub(m, f, s, y, w=.13, d=.27):
@@ -287,10 +290,11 @@ def sill(m, f, s, y, w, mat):
     m.quad(mat, f.at(a, y-.12), q[0], q[3], f.at(a, y)); m.quad(mat, q[1], f.at(b, y-.12), f.at(b, y), q[2])
 
 
-def board(m, f, s, y, w, t):
-    a, b = s-w/2, s+w/2; o = .05
-    m.quad('openings', f.at(a, y, o), f.at(b, y, o), f.at(b, y+t, o), f.at(a, y+t, o), cell(OPEN['shutter'], [(0, 0), (1, 0), (1, 1), (0, 1)]))
-    for x, X in ((a, a), (b, b)): pass
+def board(m, f, s, y, w, t, swing=1):
+    a, b = s-w/2, s+w/2; oa, ob = (.03, .03+w*.34) if swing > 0 else (.03+w*.34, .03); e = .045          # hung on the window side, standing a little open
+    p, q, u, v = f.at(a, y, oa+e), f.at(b, y, ob+e), f.at(b, y+t, ob+e), f.at(a, y+t, oa+e); c = OPEN['shutter']; m.quad('openings', p, q, u, v, cell(c, [(0, 0), (1, 0), (1, 1), (0, 1)]))
+    P, Q, U, V = f.at(a, y, oa), f.at(b, y, ob), f.at(b, y+t, ob), f.at(a, y+t, oa); m.quad('openings', Q, P, V, U, cell(c, [(1, 0), (0, 0), (0, 1), (1, 1)]), .55); edge = cell(c, [(.03, .1), (.05, .1), (.05, .9), (.03, .9)])
+    for k in ((P, p, v, V), (q, Q, U, u), (v, u, U, V), (P, Q, q, p)): m.quad('openings', *k, edge, .7)
 
 
 def balcony(m, f, s, y, w=2.1, d=.85):

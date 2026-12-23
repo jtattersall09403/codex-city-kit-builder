@@ -79,8 +79,8 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
                 Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
-                for u in np.flatnonzero(low & ((Zo < k*rise+.03) | (Zo < top-.015) & ~shut)):          # a riser, or the cheek where the steps end beside plain paving
-                    foot = min(top-rise, Zo[u])-.04
+                for u in np.flatnonzero(low & ((Zo < top+.2*rise) | shut)):          # every edge but the one under the next tread; leaning walls stand clear of a step, so it closes there too
+                    foot = min(top-rise, Zo[u])-.12
                     L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.044), (a_, b_+.044)], [.42, .42, .80, .80])
 
 
@@ -97,6 +97,7 @@ def ascent():
         for i in range(24):
             a_, b_, c_, t_, q_ = rr.random(5); c_ = .86+.2*c_
             m.quad('trim', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(a_, COPE+.04), (a_+2, COPE+.04), (a_+2, COPE+.084), (a_, COPE+.084)], np.array([.5, .5, .95, .95])*c_)
+            if i % 6 == 5: v_ = skins.TRIM['blue' if f % 2 else 'wine'][:2]; m.quad('trim', [x0, y-.006, z+.012], [x1, y-.006, z+.012], [x1, y-.006, z+RISE-.02], [x0, y-.006, z+RISE-.02], [(0, v_[0]), (12, v_[0]), (12, v_[1]), (0, v_[1])])          # a glazed riser every sixth step
             z += RISE; m.quad('trim', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(a_, COPE), (a_+2, COPE), (a_+2, COPE+.081), (a_, COPE+.081)], np.array([1.25, 1.22, 1.15])*c_); y += .325
         end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0-.8, y, z], [x1+.8, y, z], [x1+.8, end, z], [x0-.8, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.

@@ -13,6 +13,8 @@ def eyes(d, p, keep=()):
     T = np.concatenate([p.pieces[r[0]].parts and back._put(q[0], r) for r in p.refs for k_, rows in p.pieces[r[0]].parts.items() if k_ not in ('leaf', 'cloth') for q in rows]); S = back._scene(T)
     def seen(P):          # an eye that meets the backs of things stands inside a wall, not in a street
         e = np.column_stack((P, plan.street_level(*P.T)+1.7)); ok = back.clear(S, T, e); return np.array([(np.abs(ok-q).sum(1) < 1e-9).any() if len(ok) else False for q in e])
+    def reach(o, u):          # metres to the first thing ahead and to each side, measured on the real triangles
+        D = np.array([[np.cos(np.arctan2(u[1], u[0])+w), np.sin(np.arctan2(u[1], u[0])+w), 0] for w in (0, -.55, .55)], 'f4'); O = np.repeat([[*o, float(plan.street_level(*o))+1.7]], 3, 0).astype('f4'); h = S.run(O, D, query='DISTANCE'); return np.minimum(h, 42)
     for k, s in d['spaces'].items():
         if keep and k not in keep: continue
         g = shape(s['footprint']).buffer(-.6)
@@ -22,8 +24,8 @@ def eyes(d, p, keep=()):
             for t in np.arange(16)*np.pi/8:
                 u = np.array([np.cos(t), np.sin(t)]); l = LineString([o, o+u*42]) & free; l = next((q for q in sh.get_parts(l) if q.distance(Point(o)) < .01), None)
                 if l is None: continue
-                side = min(4 if solid.distance(Point(o+q*2.4)) > .1 else 0 for q in (np.array([np.cos(t+w), np.sin(t+w)]) for w in (-.6, .6)))          # room to see past both cheeks
-                if l.length+side*3 > best[0]: best = (l.length+side*3, o, u)
+                v = min(l.length, 42); q = reach(o, u) if v+12 > best[0] else (0, 0, 0); v = min(v, q[0])+3*min(4., q[1], q[2])
+                if v > best[0]: best = (v, o, u)
         if best[1] is not None: o, u = best[1:]; z = float(plan.street_level(*o)); q = o+u*min(max(best[0]-12, 5), 16); out[k] = ((*o, z+1.7), (*q, max(float(plan.street_level(*q)), z)+3.2))
     return out
 

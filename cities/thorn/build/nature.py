@@ -37,10 +37,12 @@ def tube(m, a, b, r0, r1, n, mat, v=0., col=1.):
 
 
 def tree(H=5., R=2.4, seed=1, name='canopy', cards=12, trunk=.24):
-    m = Mesh(); r = np.random.default_rng(seed); k = H*.5; tube(m, np.zeros(3), np.array([.1, .1, k]), trunk, trunk*.7, 6, 'bark')
-    for a in np.arange(3)*2.1+r.uniform(0, 1): tube(m, np.array([.1, .1, k]), np.array([math.cos(a)*R*.5, math.sin(a)*R*.5, H*.76]), trunk*.55, trunk*.25, 4, 'bark')
-    for i in range(cards):
-        a = i*2.4; q = math.sqrt((i+.5)/cards)*R*.62; c = np.array([q*math.cos(a), q*math.sin(a), H*.52+(1-(q/R)**2)*H*.22+r.uniform(-.2, .2)]); card(m, c, R*1.05, R*.9, a+r.uniform(-.6, .6), r.uniform(-.7, .7), name, r.uniform(.8, 1.))
+    """A leaning trunk that forks into limbs, each with its own mound of leaf, so the crown is lobed and shows sky."""
+    m = Mesh(); r = np.random.default_rng(seed); k = H*.42; b = r.uniform(-.28, .28, 2); K = np.array([*b, k]); M = np.array([*(b*.35), k*.45]); tube(m, np.array([0, 0, -.1]), M, trunk*1.45, trunk*.95, 7, 'bark'); tube(m, M, K, trunk*.95, trunk*.75, 7, 'bark', 1.); n = 5; a0 = r.uniform(0, 6)
+    for i in range(n):
+        a = a0+i*math.tau/(n-1); d = R*r.uniform(.5, .66) if i < n-1 else R*.12; z = H*(r.uniform(.66, .78) if i < n-1 else .9); t = np.array([K[0]+math.cos(a)*d, K[1]+math.sin(a)*d, z]); h = K+(t-K)*.5+[0, 0, -.12*R]; tube(m, K, h, trunk*.55, trunk*.38, 5, 'bark'); tube(m, h, t, trunk*.38, trunk*.16, 4, 'bark')
+        w = R*r.uniform(.42, .56); c = max(3, round(cards/n))
+        for q in range(c): g = q*math.pi/c+r.uniform(-.3, .3); o = r.uniform(-.25, .25, 3)*w; card(m, t+o+[0, 0, -w*.75], w*2.1, w*1.6, g, r.uniform(-.55, .55), name, r.uniform(.72, 1.)*(1. if i % 2 else .9))
     m.solid((0, 0, 1.2), (.5, .5, 2.4)); return m
 
 
@@ -69,7 +71,7 @@ def glazed(m):
 
 
 def kit():
-    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=16), TreeWide=tree(6.5, 3.6, 8, cards=26, trunk=.34), Hist=hist())
+    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=22), TreeWide=tree(6.5, 3.6, 8, cards=34, trunk=.34), Hist=hist())
     m = Mesh(); clump(m, (0, 0, 0), .52, 4.8, 3, 'canopy', r, .62); K['Cypress'] = m
     m = Mesh(); clump(m, (0, 0, 0), .8, 1.3, 3, 'broad', r); K['Shrub'] = m
     m = Mesh(); clump(m, (0, 0, 0), 1.05, 1.5, 4, 'bloom', r); clump(m, (.2, .1, 0), .7, .8, 2, 'broad', r); K['BloomBush'] = m

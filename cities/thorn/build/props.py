@@ -16,8 +16,8 @@ def cloth(m, q, c, sag=.25, n=4, valance=.32, col=1.):
 
 
 def lantern(m, p, s=1.):
-    p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 6, 1., wraps=1); uv = m.parts['openings'][-1]
-    P, U, C, N = m.parts['openings'].pop(); V = np.stack([U[..., 0]*6-np.floor((U[..., 0]*6).min(1, keepdims=True)+1e-6), np.clip((P[..., 2]-p[2])/(.42*s), 0, 1)], -1); m.parts['openings'].append((P, np.asarray(cell(OPEN['win_grille'], V.reshape(-1, 2)*[.5, .9]+[.03, .05])).reshape(V.shape), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.17*s, 0), (.03*s, .16*s)], 6, .8); m.lathe('gilt', p-[0, 0, .04*s], [(.05*s, 0), (.13*s, .05*s)], 6, .7)
+    p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 8, 1., wraps=1); uv = m.parts['openings'][-1]
+    P, U, C, N = m.parts['openings'].pop(); V = np.stack([U[..., 0]*8-np.floor((U[..., 0]*8).min(1, keepdims=True)+1e-6), np.clip((P[..., 2]-p[2])/(.42*s), 0, 1)], -1); m.parts['openings'].append((P, np.asarray(cell(OPEN['win_grille'], V.reshape(-1, 2)*[.5, .9]+[.03, .05])).reshape(V.shape), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.19*s, 0), (.17*s, .03*s), (.07*s, .11*s), (.03*s, .2*s)], 8, np.array([.45, .8, .9, 1.])); m.lathe('gilt', p-[0, 0, .04*s], [(.02*s, -.05*s), (.06*s, 0), (.14*s, .05*s)], 8, .7)
 
 
 def brass(m):
