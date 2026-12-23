@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
 from roomcell.mesh import Piece, T, U, _between, bands
 from sheets.trim import BANDS, PANELS, QUARTERS
+from . import fittings
 
 B = bands(BANDS)
 WHITE = (1, 1, 1)
@@ -786,7 +787,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
         L = run + .12
         _row(p, 'slab', 0, L, -.05, 0, 0, .30, skip='zY')
         for i, z in enumerate(np.linspace(.30, rise - .02, 9)[:-1]):      # quoins, long and short by turns
-            p.box('slab', L - (.42 if i % 2 else .26), -.022, z + .005, L, 0, z + (rise - .32) / 8 - .005, .014, 'YX', tint=((.9, .88, .85), WHITE)[i % 3 > 0])
+            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'YX', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
         if cut in PANELS:
             px, py, pw, ph = PANELS[cut]
             hh = 1.36
@@ -1316,6 +1317,7 @@ def screen(n=1, h=2 * U, frame=1):
     p.box('timber', -.04, -.045, .09 + h, L + .04, .045, .19 + h, .012)
     for x in (0, L):
         p.box('timber', x - .05, -.05, 0, x + .05, .05, h + .30, .012, 'z', turn=1)
+        p.box('timber', x - .045, -.26, 0, x + .045, .26, .085, .014, 'z')
     p.solid(0, -.05, 0, L, .05, h + .2)
     return p
 
@@ -1447,4 +1449,4 @@ def lantern(drop=.9):
 MAKERS = {'_style': style, '_low': lambda st, d: f"{st.partition(':')[0]}:{max(style(st)['h'], 3.58) + d:.2f}", '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
           **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
-                                  ladder, bowl, lantern, parapet, fascia, course, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}
+                                  ladder, bowl, lantern, parapet, fascia, course, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}, **fittings.MAKERS}

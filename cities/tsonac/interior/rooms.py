@@ -17,9 +17,25 @@ B = {b['id']: b for b in B} if isinstance(B, list) else B
 ROOMS = {}
 
 
+DRESSING = Path(__file__).with_name('dressing.json')
+
+
+def stand(r, spot):
+    """One of the trade's fittings where the finder put it (dress.py): metres, and its turn."""
+    kind, args, x, y, z, a = spot
+    r.put(kind, tuple(args), x / U, y / U, z, a)
+
+
+def build(name, dressed=True):
+    """A room as it is built, with the fittings of its trade or without."""
+    return ROOMS[name](dressed)
+
+
 def room(fn):
-    def make():
+    def make(dressed=True):
         r = fn()
+        for q in json.loads(DRESSING.read_text()).get(fn.__name__, {}).get('fits', []) if dressed and DRESSING.exists() else []:
+            stand(r, q['fit'])
         finish(r)
         soot(r)
         r.about = ' '.join(fn.__doc__.split())
@@ -493,6 +509,7 @@ AAAAAAAAA
     r.free('steps', (.46, 1.2), 5.2, 6, 0, z=.46)
     for y in (1.6, 3.6):
         r.free('hangpole', (3.2,), 4.5, y, 0, z=2.45)
+        r.free('hides', (2.6, 3, .55, int(y)), 4.5, y, 0, z=2.47)
     r.berth(0, 8, 'n', .1)
     r.berth(6, 8, 'n', .8)
     r.fit('bench', (2,), 8, 3, 'e', dx=0)
@@ -522,6 +539,8 @@ def SmokeHouse():
     for x in (3.2, 4.5, 5.8):
         r.free('hangpole', (3.7,), x, 4.4, 90, z=2.86)
         r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
+        r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
+        r.free('hides', (3.2, 3, .95, int(x) + 9), x, 4.4, 90, z=4.26)
     r.free('firepit', (.62,), 4.5, 2.9)
     r.free('firepit', (.62,), 4.5, 4.8)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)

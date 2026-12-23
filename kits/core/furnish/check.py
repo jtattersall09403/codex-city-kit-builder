@@ -264,6 +264,24 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 over = t.layers[0][2].buffer(-.03).difference(Polygon(L[t.t.on].t.world(top['outline'])).buffer(.01)).area / t.layers[0][2].area
                 if over > .12:
                     say(i, f'{over:.0%} of its foot is past the edge of {t.t.on}')
+    for f in record.get('fires') or []:                # nothing hangs or stands in a flame
+        x, y, z = f['at']
+        c = Point(x, y)
+        r = .22 if f['kind'] == 'candle' else f.get('width', .6) / 2 + .15
+        x, y = (f.get('light_at') or f['at'])[:2]      # a flame in a niche wants the air before it too
+        way = LineString([c, (x, y)]).buffer(r) if c.distance(Point(x, y)) > .01 else c.buffer(r)
+        for i, t in L.items():
+            if t.t.piece['kind'] in ('station', 'hearth') or (t.t.on or '').startswith('light'):
+                continue
+            if any(b > z - .02 and a < z + (.55 if f['kind'] == 'candle' else 1.1) and p.intersects(way) for a, b, p in t.layers):
+                say(i, f"it is in the flame of {f['id']}")
+    for q in record.get('reserves') or []:             # nor before shelves built into a wall: they are looked at and reached into
+        if q['role'] == 'top' and str(q.get('id')).startswith('shelf'):
+            (x, y, z, a), (w, d) = q['position'], q['extent'][:2]
+            front = Polygon(turned([(-w / 2 + .1, 0), (w / 2 - .1, 0), (w / 2 - .1, d / 2 + .45), (-w / 2 + .1, d / 2 + .45)], a) + [x, y])
+            for i, t in L.items():
+                if any(b > z + 1.1 and a < z + 1.8 and p.intersects(front) for a, b, p in t.layers):
+                    say(i, f"it is before {q['id']}, which nobody could reach")
     lids = {i: (t.hi, t.hi + t.t.piece['lid'], t.plan.buffer(-.05)) for i, t in L.items() if t.t.piece.get('lid')}
     for i, (a, b, p) in lids.items():                  # a lid swings clear
         for j, o in L.items():

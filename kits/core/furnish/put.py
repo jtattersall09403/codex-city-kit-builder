@@ -243,7 +243,10 @@ class Room:
         edge = float(np.abs(d) @ half)
         near = np.full(len(us), -9.)
         for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
-            o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in hs])
+            o = np.empty((len(us), len(hs), 3))
+            o[..., :2] = (spot[:2] + d * start + np.outer(us, t))[:, None]
+            o[..., 2] = spot[2] + np.asarray(hs)
+            o = o.reshape(-1, 3)
             r = np.where(self.world.inside(o), -9., self.world.cast(o, [*d, 0.]) + start).reshape(len(us), -1).min(1)
             near = np.where(near < -1, r, near)
         return near

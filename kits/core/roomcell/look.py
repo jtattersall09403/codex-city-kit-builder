@@ -172,6 +172,10 @@ class Look:
                         for h in c.collection_objects:
                             h.light_linking.link_state = state
 
+    def piece(self, p):
+        """A Piece already where it stands."""
+        self.s.collection.objects.link(bpy.data.objects.new(p.key, self.mesh(p.key, p.arrays())))
+
     def blocks(self, rows):
         """Furniture as plain upright blocks: rows of (id, kind, outline, low, high)."""
         tone = dict(bed=(.30, .25, .15), seat=(.22, .13, .07), table=(.20, .12, .065), station=(.12, .17, .16), container=(.16, .09, .05), shelf=(.18, .11, .06), store=(.33, .20, .11), rug=(.34, .28, .15),

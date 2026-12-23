@@ -10,6 +10,9 @@ This file covers the insides only. `cities/tsonac/STATUS.md` belongs to the outs
 - The council hall, the old foundations below it, and the masons' cut in two states, open and closed.
 - Soot at each hearth, carved piers, painted bands and bound posts.
 - All rooms furnished from their own code: `furnish.py` holds the Sap-Seller and the elder's house. The other 25 are in `furnish_more.py`. All 27 are exported furnished, by the owner's word of 23 December.
+- The trades' own fittings, in `fittings.py`: looms, record cords, hide frames, cart wheels, masons' templates, half carved stones, drying trays, rope coils, raft poles, vats, a grinding stone and smoked hides. The furnishing table of held pieces has none of these, and they tell one trade from another. Each uses sheets the rooms already carry.
+- A second layer of stores, hangings, mats and goods in every room. `dress.py` holds what each household would own and why. It finds each thing a place that passes the whole furnishing check, and writes the result to `dressing.json`, which can then be edited by hand.
+- Loose items: a `goods` row on every top people would use, with what lies there. The items are always the game's own.
 - Every hearth, fire bowl and lamp is a row of `fires` (`docs/fire-kit.md`). The kit models the fixture and leaves its bed bare.
 
 ## Checked
@@ -37,7 +40,7 @@ Nothing has been loaded in the game.
 ## Not possible here, without the game's files
 
 - Judging light, brightness and frame time in the game.
-- Furnishing the rooms with the game's own things.
+- Seeing the rooms with the game's own furniture and loose things. The pictures show plain stand-ins (`standins.py`), which are never exported.
 - Placing the Hist's root at the masons' cut. Its place is marked and left bare.
 
 ## Sources

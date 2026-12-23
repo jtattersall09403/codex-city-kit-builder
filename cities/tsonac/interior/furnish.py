@@ -31,6 +31,8 @@ def tops(r):
         elif kind == 'Niche' and '-shelf-' in key:
             s = [k for k in p.sockets if k['role'] == 'shelf']
             rows = [('shelf', s[0]['at'][0], s[0]['at'][1], s[0]['w'], s[0]['d'], 1.6)]
+        elif kind in ('Rack', 'Trays'):                 # every board of it
+            rows = [({'Rack': 'rack', 'Trays': 'dryer'}[kind], k['at'][0], k['at'][1], k['w'], k['d'], k['at'][2]) for k in p.sockets if k['role'] == 'shelf']
         for name, u, v, w, d, h in rows:
             n[name] = n.get(name, 0) + 1
             out.append(dict(id=f'{name}-{n[name]}', role='top', position=[round(x + cos(a) * u - sin(a) * v, 3), round(y + sin(a) * u + cos(a) * v, 3), round(z, 3), round((a + pi) % (2 * pi), 4)],
@@ -138,9 +140,22 @@ def elder_west():
 ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)      # furnish_more adds the other 25 at the foot of this file
 
 
+def base(name):
+    """What the room must have, as written here by hand."""
+    return ROOMS[name]()
+
+
+def whole(name):
+    """And with what dress.py found a place for."""
+    f, more = base(name), HERE.with_name('dressing.json')
+    if more.exists():
+        f['things'] += json.loads(more.read_text()).get(name, {}).get('things', [])
+    return f
+
+
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
-    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **ROOMS[name]())
+    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid

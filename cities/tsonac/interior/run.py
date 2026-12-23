@@ -47,11 +47,12 @@ def main():
             from roomcell.look import Look
             s = Look(WORK / 'tex', (720, 405) if o.fast else (1280, 720), 12 if o.fast else 24)
             s.room(r)
-            from interior import export, furnish, needs
-            if name in furnish.ROOMS and not o.bare:       # its furniture as plain blocks
+            from interior import export, furnish, needs, standins
+            if name in furnish.ROOMS and not o.bare:       # its furniture and loose things, in plain stand-ins
                 rec = export.record(name, r, [], {})
                 needs.mark(name, rec)
-                s.blocks(furnish.C.shapes(furnish.furnish(name, r, rec)[2]))
+                f, _, laid, _ = furnish.furnish(name, r, rec)
+                s.piece(standins.loose(standins.furniture(laid, rec), f['things'], laid, rec))
             (WORK / 'shots').mkdir(parents=True, exist_ok=True)
             for v, (e, aim, lens) in r.meta['views'].items():
                 if view and v not in view or o.first and v != list(r.meta['views'])[-1 if r.above else 0]:
