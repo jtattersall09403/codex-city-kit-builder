@@ -480,7 +480,7 @@ def vines(m, E, x, z, w, L, k=0, y=-.27):
             u0, u1 = u1, u0
         off = y - .02 - (.13 if i == 0 else .05 * (i % 3))
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
-        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.22, .42, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
+        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.16, .24, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
             p = [E.at(x + dx - cw / 2, off + yb - tilt, z + .06 - zb * cl), E.at(x + dx + cw / 2, off + yb + tilt, z + .06 - zb * cl),

@@ -389,10 +389,7 @@ def house(city, name):
                 continue
             p, q2 = (E.at(0, 0)[:2], E.at(0, d[s])[:2]) if e == 0 else (E.at(E.len, d[s])[:2], E.at(E.len, 0)[:2])
             e2 = Edge(p, q2)
-            face(m, e2, box(0, F - .1, e2.len, R - .9), .42 if e == 0 else .42, foot=F, tone=.92) if False else None
-            # inward face, half a metre inside the outer skin
-            ei = Edge(q2, p)
-            face(m, Edge(ei.at(0, -.0)[:2], ei.at(ei.len, 0)[:2]), box(0, F - .1, ei.len, R - .9), -.45, foot=F, tone=.92)
+            face(m, e2, box(0, F - .1, e2.len, R - .9), -.45, foot=F, tone=.92)      # half a metre inside the outer skin
     # porch floors and ceilings
     ring = box(*r).difference(box(*inn)) if any(d.values()) else None
     if ring is not None and not ring.is_empty:
@@ -508,7 +505,10 @@ def drop_wall(m, E, x0, x1, low, top, water=False, coping=True):
         K.band(m, E, x0, x1, top - .26 - .55, .55, 'panels', .05)
         for i in range(round((x1 - x0) / 4)):
             if m.r.random() < .75:
-                K.vines(m, E, x0 + 1.2 + (x1 - x0 - 2.4) * m.r.random(), top + .1, m.r.uniform(1.4, 2.4), min(top - low, m.r.uniform(1.4, 3.2)), i, y=-.10)
+                vx = x0 + 1.2 + (x1 - x0 - 2.4) * m.r.random()
+                if water and any(abs(E.at(vx)[1] - yc) < 3.4 for yc in LANDINGS):
+                    continue
+                K.vines(m, E, vx, top + .1, m.r.uniform(1.4, 2.4), min(top - low, m.r.uniform(1.4, 3.2)), i, y=-.10)
     if coping:
         K.course(m, E, x0, x1, top - .26, .27, .10, .62, CAP, (1.1, 2.1), 'bd', jit=.014)
     m.hit(E.at((x0 + x1) / 2, .3, (top + low - .5) / 2), (x1 - x0, .6, top - low + .5), axes=E.A)
@@ -542,7 +542,7 @@ def streets(city):
             r = T.m2(q)
 
             def tone(x, y, z, a=hash(name) % 7):
-                v = .98 + .06 * sin(x * .9 + a) * sin(y * .7 + a * 2)
+                v = 1. + .15 * sin(x * .37 + a) * sin(y * .29 + a * 2) + .09 * sin(x * .83 + y * .61 + a)
                 return (v, v, v * .99)
             g = box(*r)
             if name == 'Quay':
@@ -858,11 +858,14 @@ def pots(city):
         city.reserve.append(dict(kind='planter', pos=(o + Z * 1.05).round(3).tolist(), size=[.7, .7]))
 
 
+LANDINGS = (-5.8 * U, 1.8 * U)       # water stairs on the raft quay
+
+
 def quay(city):
     m = city.new('QuayWorks')
     X = T.QUAY_EDGE
     n = 9
-    for yc, w in ((-5.8 * U, 2.4 * U), (8.6 * U - 9 * U + 2.2 * U, 2 * U)):
+    for yc, w in zip(LANDINGS, (2.4 * U, 2 * U)):
         K.stair(m, box(X, yc - w / 2, X + n * .3, yc + w / 2), (X + n * .3, yc), (-1, 0), T.Q - n * RISE, T.Q, n, .3)
         for y in (yc - w / 2 - .25, yc + w / 2 + .25):
             K.cheek(m, (X + n * .3, y), (X, y), T.Q - n * RISE, T.Q, .5, .2, posts=(False, False), down=2.4)

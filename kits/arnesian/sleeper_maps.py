@@ -58,7 +58,7 @@ def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, mo
     h = body * (.030 + lift) - chip * .020 + mid * rough * .55 + fine * rough * .22 - pits * .006 + big * .002
     t = r.normal(0, tone, k).clip(-1.7 * tone, 1.5 * tone)[ident]
     warm = r.normal(.25, .8, k).clip(-.55, 1.6)[ident]
-    rgb = base * (1 + t + big * .045 + mid * .045 + fine * .035)[..., None]
+    rgb = base * (1 + t + big * .030 + mid * .045 + fine * .035)[..., None]
     rgb = rgb + warm[..., None] * np.array((5.0, 1.0, -5.5))
     rgb = mix(rgb, PALE * (1 + fine * .05)[..., None], sat((mid + .5 * fine - 1.25) * .8) * .55)
     rgb = mix(rgb, DARK * (1 + fine * .06)[..., None], (1 - body) * .62)
@@ -121,7 +121,7 @@ def wall(out, wet=False, n=2048):
 def flags(out, n=2048):
     ident, dist, U, V = slabs(n, 4., 30, 51)
     h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.10, base=np.array((146, 138, 122.)), rough=.0034, tone=.13, wear=1.5)
-    big, mid = noise(n, 2.0, 68, 1, 14), noise(n, 1.5, 69, 6, 60)
+    big, mid = noise(n, 1.4, 68, 3, 14), noise(n, 1.5, 69, 6, 60)
     wet = step(-.55, .55, big + .35 * mid + .8 * (1 - body))
     rgb = rgb * (1 - .30 * wet)[..., None]
     h = h - .7 * wet * (h - blur(h, 14)) * .8

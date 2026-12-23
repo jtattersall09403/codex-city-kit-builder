@@ -159,7 +159,7 @@ def scene(city, land):
     m = Mesh('preview')
     h = Mesh('hist')
     hist(h, (0, 0, 0))
-    m.add(h, (0, 0, S + 1.45), .6, (1.55, 1.55, 1.5))
+    m.add(h, (0, 0, S + 1.45), .6, (1.28, 1.28, 1.35))
     # a few jungle trees, used many times
     kinds = []
     for i in range(6):

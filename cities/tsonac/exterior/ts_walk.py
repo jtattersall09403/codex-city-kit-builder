@@ -89,7 +89,7 @@ def main(show=None):
         for q in rs_:
             a = T.m2(q)
             xx, yy = np.meshgrid(np.arange(a[0] + .4, a[2] - .3, .5), np.arange(a[1] + .4, a[3] - .3, .5))
-            free = [abs(x + 17) > 3.6 and hypot(x - T.RING[0], y - T.RING[1]) > T.RING[2] for x, y in zip(xx.ravel(), yy.ravel())]
+            free = [abs(x + 17) > 3.6 and hypot(x, y) > 8.9 and hypot(x - T.RING[0], y - T.RING[1]) > T.RING[2] for x, y in zip(xx.ravel(), yy.ravel())]
             xx, yy = xx.ravel()[free], yy.ravel()[free]
             hits = np.mean([near(x, y, q[4], .3) for x, y in zip(xx.ravel(), yy.ravel())]) if xx.size else 1
             if hits < .8:
