@@ -133,6 +133,27 @@ def cavity(h, s=6):
 LIKE = dict(stone=(.38, .28, 112), wood=(.39, .26, 95), plaster=(.15, .16, 155), roof=(.39, .29, 105), fibre=(.45, .31, 105))
 
 
+# Relief by size in 30 of Skyrim's wall sheets: slope of the normals at 40 to 120, 120 to 400 and 400 to 1500 mm. There is no
+# parallax and no height map on any of 1,957 wall shapes read, and the walls have 1.5 to 6 triangles a square metre, so
+# these slopes ARE the depth a player sees. Painted by eye, ours had half of it at the size of a block and a fifth above.
+WALL = ((40, 120, .30), (120, 400, .32), (400, 1500, .19))
+
+
+def swell(height_m, metres, depth=1., bands=WALL):
+    """Raise a stone sheet's broad relief to Skyrim's, size by size, without touching its grain."""
+    h, w = height_m.shape
+    f = np.hypot(np.fft.fftfreq(h, 1 / h)[:, None] * w / h, np.fft.rfftfreq(w, 1 / w)[None]) / metres      # waves a metre
+    F, gain = np.fft.rfft2(height_m), np.ones((h, w // 2 + 1), 'f4')
+    size = 1000 / np.maximum(f, 1e-3)
+    for lo, hi, want in bands:
+        q = (size >= lo) & (size < hi)
+        own = np.fft.irfft2(F * q, s=(h, w))
+        slope = float(np.sqrt((np.gradient(own, axis=0) ** 2 + np.gradient(own, axis=1) ** 2).mean()) * w / metres + 1e-9)
+        gain[q] = 1 + depth * (np.clip(want / slope, 1, 3.2) - 1)
+    from scipy.ndimage import uniform_filter
+    return np.fft.irfft2(F * np.where(f < 12, uniform_filter(gain, 5), gain), s=(h, w)).astype('f4')
+
+
 def develop(colour, height_m, shine, metres, kind, depth=1.):
     """The last step of every painter: bring a sheet to the depth, contrast and level that Skyrim's own sheets have.
 
@@ -143,6 +164,8 @@ def develop(colour, height_m, shine, metres, kind, depth=1.):
     if not depth:
         return colour, height_m, shine
     want, lean, cap = LIKE[kind]
+    if kind == 'stone':
+        height_m = swell(height_m, metres, depth)
     h, w = height_m.shape
     px = w / metres / 1000                                      # texels a mm
     def high(mm):
