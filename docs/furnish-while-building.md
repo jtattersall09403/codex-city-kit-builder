@@ -33,7 +33,7 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | Field | What it says |
 | --- | --- |
 | `id` | Your own short word for it. Other rows are placed by it |
-| `piece` | A word from `kits/core/furnish/table.json`. `suits` there says whose taste it is |
+| `piece` | A word from `kits/core/furnish/table.json`. `python kits/core/furnish/table.py bed --culture imperial --wealth 2 --wide 2.2` lists what fits: `suits` says whose taste it is, `wealth` runs from 1 (poor) to 4 (rich) |
 | `role` | `bed`, `seat`, `table`, `station`, `container`, `store`, `light`, `dressing` or `goods` |
 | `put` | How it stands to the room or to another piece (below) |
 | `user`, `serves` | Who uses it, and which of the room's needs it meets, in the words of `room.json`'s `serves` |
@@ -62,7 +62,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 ## What the check proves
 
-- The step in from each door is clear. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
+- The step in from each door is clear. Its middle is 0.86 in from the door and it is 1.22 across. Within the swing of the leaf, 1.48 from the door, nobody gets onto a bed or a seat, or works at or opens a thing. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
 - No piece goes into another or into the building at any height. A piece on the floor has level floor under it, and a piece on a table stands level there: `bears` in the table lists what each table takes. An alchemy set needs the work table or a built ledge.
 - Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
@@ -115,5 +115,15 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 `table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
+
+## A piece you make
+
+A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.
+
+1. **Look for a held piece first.** Search the table by word, culture and width. Ask on your pull request for a held piece you know of. Write in `made` which ones were tried and what was plainly wrong with them.
+2. **Fixed things only.** A counter, an oven, a loom, an awning, a stone seat. A cup, a jug, a tray, a tool, a hide, a book or food is the game's own item, laid by a `goods` row: nobody can pick up a model of ours. The check sends back a `made` row, or a model of the room, that names such a thing. Where one is truly part of the building, `fixed` says what holds it.
+3. **One study a room.** Generate one picture of the room as it should look, furniture and all, from the room's own words. Take from it how the pieces are made: joints, thickness, wear, how cloth falls. Copy no object from it outright. The picture stays out of the repository.
+4. **Model how it was made.** Boards have thickness, gaps and ends. Joints have pegs or lashings. Dressed stone has chamfered, chipped edges, tool marks and shaped feet, and a seat worn hollow. Cloth sags between its supports, folds over a rail, has a hem and lashings, and no two lengths are the same. A piece someone stands beside takes 600 to 2,500 triangles; one that reads as a box is not done however few it costs.
+5. **Look at it enlarged.** Draw it from standing eyes at 1 m, on four sides, cut each picture into a grid and read every tile: flat faces, sharp edges, stretched grain, floating parts, two pieces through each other. Model again what fails, then look at it in its room.
 
 **Fires.** Never model a flame: write a `fires` row, as `docs/fire-kit.md` says.

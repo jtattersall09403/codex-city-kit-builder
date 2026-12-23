@@ -12,6 +12,7 @@ from roomcell.mesh import Piece
 CLAY, PALE, STRAW, DARK = (.74, .60, .50), (.95, .88, .78), (.80, .66, .42), (.62, .50, .40)
 OF = {'sleeping pallet': ('mat', (.95, .88, .72)), 'rush rug': ('mat', (.9, .84, .7)), 'tall jar': ('clay', CLAY), 'wide jar': ('clay', (.60, .50, .44)), 'lidded basket': ('mat', STRAW), 'wide basket': ('mat', (.72, .56, .36)),
       'hanging basket': ('mat', STRAW), 'flat basket': ('mat', STRAW), 'woven panel': ('mat', (1, 1, 1)), 'woven star': ('mat', (.95, .72, .5)), 'feather hanging': ('mat', (.45, .85, .75)), 'drying elves ear': ('plaster', (.34, .42, .20)),
+      'rope coil': ('bits', (.8, .8, .8)), 'tied sack': ('plaster', (.66, .54, .38)), 'sack': ('plaster', (.66, .54, .38)), 'murk jar': ('bits', DARK), 'deep basket': ('mat', STRAW), 'net basket': ('mat', STRAW), 'fish basket': ('mat', STRAW), 'hide frame': ('plaster', (.80, .60, .42)),
       'drying frost mirriam': ('plaster', (.40, .46, .28)), 'wind chimes': ('mat', STRAW), 'cooking pot': ('iron', (.5, .5, .5)), 'alchemy set': ('iron', (.8, .8, .8)), 'still': ('iron', (.9, .8, .6)), 'cloak pegs': ('plaster', (.44, .34, .24)),
       'store barrel': ('timber', (.85, .78, .7)), 'firewood': ('timber', (.7, .6, .5))}
 

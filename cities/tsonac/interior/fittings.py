@@ -204,23 +204,6 @@ def trays(w=1.25, d=.58, rows=4, h=1.72):
     return p
 
 
-def coil(r=.30, turns=5):
-    """Mooring rope, coiled down on the floor. Its middle is at x 0, y 0."""
-    p = Piece(f'Coil-{int(r * 100)}-{turns}')
-    q, z = [(r + .012, 0)], 0.
-    for i in range(turns):
-        c = .024
-        o = .012 * (i % 2)
-        q += [(r + .010 - o, z + .004), (r + .024 - o, z + c), (r + .010 - o, z + 2 * c - .004)]
-        z += 2 * c - .003
-    q += [(r - .02, z + .012), (r - .05, z + .004), (r - .062, z - .03), (r - .066, .05), (r - .06, 0)]
-    p.lathe('bits', q, n=16, uv0=(.55, .06), w=.40)
-    p.tube('bits', (r - .02, 0, z - .01), (r + .20, -.12, .02), .022, n=6, uvw=lambda a, b: (.55 + .1 * b, .1 + .3 * a))
-    p.tube('bits', (r + .20, -.12, .022), (r + .16, -.38, .022), .022, n=6, uvw=lambda a, b: (.55 + .1 * b, .1 + .3 * a))
-    p.solid(-r, -r, 0, r, r, z)
-    return p
-
-
 def poles(n=6, L=2.7, w=.8):
     """Raft poles stood in a notched rail."""
     p = Piece(f'Poles-{n}-{int(L * 100)}-{int(w * 100)}')
@@ -305,4 +288,4 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, coil, poles, vat, quern)}
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern)}

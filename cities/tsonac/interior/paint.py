@@ -30,8 +30,8 @@ STONES = dict(
     ivory=of(WALL, base=(181, 181, 174), pale=(200, 200, 192), joint=(88, 84, 74), others=(), grain='rock_01', high=(.62, .70), long=(1.1, 1.25), split=0, gap=.005, deep=.003, proud=.001, tilt=.0006, rough=.0009, corner=.010,
              crooked=.0016, chips=.25, pits=.15, tool='none', vary=.12, runs=.7, shine=.3, seed=15))
 PLASTERS = dict(
-    plaster=Plaster(base=(169, 162, 146), under=(134, 121, 101), grain='white_plaster_rough_01', relief=.0016, drift=.05, wave=.003, lost=.22, cracks=.35, seed=16),
-    velothi=Plaster(base=(90, 80, 72), under=(124, 112, 98), grain='clay_plaster', relief=.0018, drift=.08, wave=.002, lost=.12, cracks=.2, ribs=1., shine=.22, seed=17))
+    plaster=Plaster(base=(169, 162, 146), under=(134, 121, 101), grain='white_plaster_rough_01', relief=.0016, drift=.05, wave=.003, flaked=.02, fallen=0., cracks=.35, seed=16),
+    velothi=Plaster(base=(90, 80, 72), under=(124, 112, 98), grain='clay_plaster', relief=.0018, drift=.08, wave=.002, flaked=.01, fallen=0., cracks=.2, ribs=1., shine=.22, seed=17))
 TIMBER = wood.Wood(base=(122, 94, 66), grey=.30, smoke=.12, wear=.45, checks=.55, knots=4., tool='adze', seed=17)      # jungle hardwood, a little smoked
 
 # Linear albedo. The concept's stone is a grey tan with a warm bloom and near black pits.

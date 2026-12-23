@@ -67,7 +67,7 @@ def cart_store():
         on('spares', 'long shelf', 'w', 'A', .5, 'spare straps, buckles and blocks', user='carters', must=True),
         t('feed-1', BARREL, 'store', {'corner': 'se', 'in': 'zone:A', 'back': 'e'}, 'feed for the draught beasts'), by('feed-2', BARREL, 'feed-1', 'left', 'more of the same', 'e', 'A'),
         by('feed-3', 'lidded basket', 'feed-2', 'left', 'salt for the beasts', 'e', 'A'),
-        hung('harness-1', 'cloak pegs', 'n', 'A', .12, 1.6, 'harness in daily use'), hung('harness-2', 'cloak pegs', 's', 'A', .2, 1.6, 'the wet weather set'),
+        hung('harness-1', 'cloak pegs', 'n', 'A', .12, 1.6, 'harness in daily use'), hung('harness-2', 'cloak pegs', 's', 'A', .5, 1.6, 'the wet weather set'),
         t('stool', STOOL, 'seat', {'against': 'n', 'in': 'zone:A', 'along': .28}, 'straps are mended sitting under the lamp', user='carters', must=True),
         goods('straps', 'spares', 'tools', me, 'full', 'straps, buckles and pulley blocks'), goods('on-tack', 'tack', 'tools', me, 'few', 'the strap being mended')],
         left_free=[free('floor', 'clear-floor', 'a wheel is rolled and a pole turned round here')])
@@ -80,7 +80,7 @@ def carvers_yard():
     return dict(things=[
         t('strongbox', CHEST, 'container', {'against': 'e', 'in': 'zone:A', 'along': .05}, 'the takings and the best pieces', owner=me, contents='stock', lock=2, serves=['stone-landing'], must=True),
         on('blanks', 'crate', 'n', 'A', .3, 'roughed out blanks'), by('dust', 'wide basket', 'blanks', 'right', 'chippings, sold for paths', 'n', 'A'),
-        on('patterns', 'open shelf', 'e', 'A', .5, 'finished figures by size', user=me, serves=['general-trade'], must=True),
+        on('patterns', 'open shelf', 'e', 'A', .4, 'finished figures by size', user=me, serves=['general-trade'], must=True),
         hung('sample', 'woven panel', 'n', 'A', .72, 1.45, 'the pattern most buyers ask for'),
         t('stool', STOOL, 'seat', {'against': 'w', 'in': 'zone:A', 'along': .5}, 'a price takes time', user='customers', must=True),
         goods('figures', 'patterns', 'for sale', me, 'full', 'small carved beasts and tiles'), goods('on-show', 'counter-1', 'for sale', me, 'some', 'the piece being argued over'),
@@ -98,7 +98,7 @@ def fruit_return():
         rows += [t(f'bin-{i}a', a, 'store', {'against': 's', 'in': zone, 'along': .12}, why), t(f'bin-{i}b', b, 'store', {'against': 's', 'in': zone, 'beside': f'bin-{i}a', 'to': 'right'}, why),
                  t(f'bin-{i}c', c, 'store', {'against': 's', 'in': zone, 'beside': f'bin-{i}b', 'to': 'right'}, why)]
     return dict(things=[*rows,
-        on('sorting', 'small table', 'e', 'A', .1, 'sorted here into sell, dry and throw away', 'table', user=me, serves=['market'], must=True),
+        on('sorting', 'small table', 'w', 'A', .3, 'sorted here into sell, dry and throw away', 'table', user=me, serves=['market'], must=True),
         on('takings', CHEST, 'e', 'A', .9, 'scales, cloths and the day\'s money', 'container', owner=me, contents='stock', lock=1),
         hung('trays-2', 'flat basket', 'n', 'A', .05, 1.7, 'carrying trays'),
         over('strung-1', 'drying frost mirriam', 'ledge-1', [.15, .5], 'strung fruit drying in the draught'), over('strung-2', 'hanging basket', 'ledge-1', [.5, .5], 'eggs and soft berries, away from rats'),
@@ -178,9 +178,9 @@ def gam_meesh():
     me, kin = 'Gam-Meesh', 'the household'
     return dict(things=[
         bed(1, me, 'in the loft over the oven'), bed('second-bed', 'kin', 'across the loft, by the stair head'),
-        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .02}, 'within reach of the oven', user=kin, must=True),
+        t('table', 'small table', 'table', {'against': 'w', 'in': 'zone:A', 'along': .2}, 'across from the oven, clear of the door', user=kin, must=True),
         seat('seat-1', 'table', 'right', me), seat('seat-2', 'table', 'front', 'kin'),
-        on('food', BARREL, 'e', 'A', .12, 'meal and dried fish', 'container', owner=kin, contents='food', lock=0, must=True), on('water', 'wide jar', 'w', 'A', .98, 'water, for the pot and for burns'),
+        on('food', BARREL, 's', 'A', .02, 'meal and dried fish', 'container', owner=kin, contents='food', lock=0, must=True), on('water', 'wide jar', 'w', 'A', .98, 'water, for the pot and for burns'),
         t('clothes', CHEST, 'container', {'against': 'e', 'in': 'zone:B', 'along': .6}, 'clothes and the forge\'s money', owner=me, contents='household', lock=1, must=True),
         hung('aprons', 'cloak pegs', 'n', 'A', .05, 1.55, 'the leather apron comes off here'), hung('pans', 'flat basket', 'w', 'A', .62, 1.75, 'bread is turned out on this'),
         t('loft-mat', RUG, 'dressing', {'at': 'berth-1', 'side': 'front', 'gap': .02}, 'boards are loud under claws'),
@@ -218,9 +218,9 @@ def carvers_homes():
     return dict(things=[
         bed(1, 'the elder carver', 'along the bank'), bed(2, 'the carver\'s kin', 'along the bank'), bed(3, 'the eastern carver', 'along the bank'), bed(4, 'the eastern carver\'s kin', 'by the lamp'),
         t('table-w', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .72}, 'pushed aside when there is carving to do', user=a, must=True), seat('w-1', 'table-w', 'front', 'the elder carver'), seat('w-2', 'table-w', 'left', 'the carver\'s kin'),
-        on('bench', 'work table', 'n', 'A', .3, 'the carving bench, by the door for the light', 'table', user=a, must=True), 
+        on('bench', 'work table', 'n', 'A', .02, 'the carving bench, by the door for the light', 'table', user=a, must=True), 
         on('chest-w', CHEST, 's', 'C', .5, 'clothes and the patterns', 'container', owner=a, contents='household', lock=0, must=True), on('food-w', BARREL, 'n', 'A', .75, 'meal and dried roots', 'container', owner=a, contents='food', lock=0),
-        t('table-e', 'work table', 'table', {'against': 'n', 'in': 'zone:B', 'along': .72}, 'a longer table than the neighbours have', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern carver'), seat('e-2', 'table-e', 'right', 'the eastern carver\'s kin'),
+        t('table-e', 'work table', 'table', {'against': 's', 'in': 'zone:B', 'along': .5}, 'a longer table than the neighbours have', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern carver'), seat('e-2', 'table-e', 'right', 'the eastern carver\'s kin'),
         on('chest-e', CHEST, 'e', 'B', .32, 'the good cloth and the money', 'container', owner=b, contents='household', lock=2, must=True), by('jar-e', 'tall jar', 'chest-e', 'right', 'oil, bought by the jar', 'e', 'B'),
         on('food-e', BARREL, 'e', 'B', .95, 'meal and smoked fish', 'container', owner=b, contents='food', lock=0),
         hung('cloth-e', 'woven panel', 'n', 'B', .1, 1.45, 'seen through the hatch'), hung('pegs-w', 'cloak pegs', 'e', 'C', .6, 1.5, 'work smocks'), hung('star-e', 'woven star', 'e', 'D', .5, 1.75, 'over the beds'),
@@ -283,7 +283,7 @@ def hunters_house():
     return dict(things=[
         bed(1, 'a hunter', 'on the dry floor'), bed(2, 'a hunter', 'on the dry floor'), bed('third-bed', 'a guest hunter', 'the middle place, for whoever joins them'),
         t('flesh', 'work table', 'table', {'against': 'w', 'in': 'zone:A', 'along': .82}, 'skins are cut and scraped here', user=me, serves=['tanning'], must=True),
-        on('skins', CHEST, 'w', 'A', .2, 'dressed skins', 'container', owner=me, contents='stock', lock=1, must=True), by('salt', BARREL, 'skins', 'left', 'salt', 'w', 'A', 'container', owner=me, contents='food', lock=0),
+        on('skins', CHEST, 'w', 'A', .5, 'dressed skins', 'container', owner=me, contents='stock', lock=1, must=True), by('salt', BARREL, 'skins', 'left', 'salt', 'w', 'A', 'container', owner=me, contents='food', lock=0),
         t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .27}, 'they eat what they catch', user=me, must=True), seat('seat-1', 'table', 'left', me), seat('seat-2', 'table', 'right', me),
         t('jar', 'tall jar', 'store', {'corner': 'se', 'in': 'zone:A', 'back': 'e'}, 'water'), on('kit', CHEST, 'e', 'B', .97, 'snares, spare strings and coin', 'container', owner=me, contents='household', lock=1, must=True),
         hung('trophy', 'feather hanging', 's', 'A', .9, 1.6, 'the wading bird that nearly got away'), hung('bows', 'cloak pegs', 's', 'A', .62, 1.5, 'bows and quivers'), hung('nets', 'woven panel', 'n', 'B', .35, 1.35, 'a net, mended and kept'),
@@ -331,7 +331,7 @@ def dream_lodgings():
     baggage in each; food, seats and warmth are shared by the door."""
     me, need = 'the tree-minders', ['dream-visitors']
     return dict(things=[
-        t('bag-1', 'lidded basket', 'store', {'corner': 'nw', 'in': 'zone:B', 'back': 'w'}, 'a family\'s baggage'), t('bag-2', 'wide basket', 'store', {'corner': 'nw', 'in': 'zone:D', 'back': 'w'}, 'a family\'s baggage'),
+        t('bag-1', 'lidded basket', 'store', {'against': 'w', 'in': 'zone:B', 'along': .9}, 'a family\'s baggage'), t('bag-2', 'wide basket', 'store', {'corner': 'nw', 'in': 'zone:D', 'back': 'w'}, 'a family\'s baggage'),
         t('table', 'work table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .87}, 'strangers eat together here', user='guests', serves=need, must=True), seat('seat-1', 'table', 'left', 'guests'), seat('seat-2', 'table', 'right', 'guests'), seat('seat-3', 'table', 'front', 'guests'),
         on('stores', BARREL, 'e', 'A', .96, 'meal, given to guests', 'container', owner=me, contents='food', lock=0, must=True), t('bedding', CHEST, 'container', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'clean bedding', owner=me, contents='household', lock=0),
         t('jar', 'tall jar', 'store', {'corner': 'nw', 'in': 'zone:A', 'back': 'n'}, 'water'), hung('pegs', 'cloak pegs', 'n', 'A', .3, 1.55, 'travelling cloaks'), hung('hanging', 'feather hanging', 's', 'A', .05, 1.7, 'left by a family whose child woke'),
@@ -428,8 +428,8 @@ def raft_store():
     me, c = 'the raft-master', 'the one who calls the worm'
     return dict(things=[
         bed(1, me, 'over the stock'), bed(2, c, 'under the loft, first down to the water'),
-        t('gear', 'open shelf', 'store', {'against': 's', 'in': 'zone:V', 'along': .8}, 'hooks, blocks and lamps', user=me, serves=['raft-boarding'], must=True), t('rope', 'wide basket', 'store', {'against': 's', 'in': 'zone:V', 'beside': 'gear', 'to': 'left'}, 'coiled line'),
-        t('pitch', 'tall jar', 'store', {'against': 's', 'in': 'zone:V', 'along': .1}, 'pitch'), t('fares', CHEST, 'container', {'against': 'n', 'in': 'zone:A 2', 'along': .55}, 'fares', owner=me, contents='stock', lock=2, serves=['root-landing'], must=True),
+        t('gear', 'open shelf', 'store', {'against': 'w', 'in': 'zone:A', 'along': .4}, 'hooks, blocks and lamps', user=me, serves=['raft-boarding'], must=True), t('rope', 'wide basket', 'store', {'against': 's', 'in': 'zone:V', 'along': .5}, 'coiled line'),
+        t('pitch', 'tall jar', 'store', {'against': 's', 'in': 'zone:V', 'along': .9}, 'pitch'), t('fares', CHEST, 'container', {'against': 'n', 'in': 'zone:A 2', 'along': .55}, 'fares', owner=me, contents='stock', lock=2, serves=['root-landing'], must=True),
         t('own', 'lidded basket', 'store', {'against': 'n', 'in': 'zone:A', 'along': .95}, 'all the caller owns'),
         goods('gear-goods', 'gear', 'tools', me, 'full', 'hooks, blocks, lamps'), goods('tally', 'fares', 'papers', me, 'few', 'the passenger tally')],
         left_free=[free('floor', 'zone:V', 'poles are carried out at full length')])

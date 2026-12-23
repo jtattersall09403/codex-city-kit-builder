@@ -167,6 +167,7 @@ def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
     f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
     f['left_free'] = spared(name, rec, f)
+    f['fixed'] = {'Hides': 'tied to the smoking poles, over head height and out of reach', 'Trays': 'pegged into their rack'}
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid

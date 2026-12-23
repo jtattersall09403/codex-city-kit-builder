@@ -18,7 +18,7 @@ from .masonry import lin
 
 @dataclass(frozen=True)
 class Window:
-    pattern: str = 'lozenge'            # lozenge, square, round (bull's eyes), scale (fish scales), step (stepped fret)
+    pattern: str = 'lozenge'            # lozenge, square, round (bull's eyes), scale (fish scales), step (stepped fret), slat (a louvre: panes=(1, rows))
     panes: tuple = (5, 5)               # across and down one metre: whole numbers, so the sheet repeats
     tints: tuple = (((96, 104, 92), 1.),)       # ((colour, share), ...)
     lead: tuple = (54, 52, 50)          # the bars
@@ -55,6 +55,10 @@ def window(look=Window(), n=1024, metres=1.):
         i, j = np.floor(X).astype(int), np.floor(Y).astype(int)
         u, v = X % 1 - .5, Y % 1 - .5
         d, ident = .5 - np.maximum(np.abs(u), np.abs(v)), (i % a) * 97 + j % b
+    elif look.pattern == 'slat':                            # slats lean, so light comes in thin lines between them
+        i, j = np.zeros(S, int), np.floor(Y).astype(int)
+        u, v = X % 1 - .5, Y % 1 - .5
+        d, ident = np.maximum(.14 - np.abs(v), 0) + look.bar * .4 / size * (np.abs(v) < .14), j % b
     elif look.pattern in ('round', 'scale'):
         best, ident, u, v = np.full(S, 9., 'f4'), np.zeros(S, int), np.zeros(S, 'f4'), np.zeros(S, 'f4')
         if look.pattern == 'scale' and b % 2:
@@ -112,3 +116,16 @@ def window(look=Window(), n=1024, metres=1.):
     tintlight = mix(np.ones(3, 'f4'), T / T.max(-1, keepdims=True), np.full(S, look.inside, 'f4'))
     light = lin(look.lamp) * tintlight * (lamp * pane * (1 - .6 * dirt) * (1 + .8 * val + .10 * ripple * look.clear + .14 * vein * (1 - look.clear)))[..., None]
     return c.clip(0, 1), h.astype('f4'), shine.clip(0, 1).astype('f4'), metres, light.clip(0, 1)
+
+
+def four(looks, n=1024, metres=1.):
+    """Four windows on one sheet, so a room or a street of mixed windows is one draw: (window(...)'s five, cells by name).
+
+        r, cells = four(dict(hall=Window(...), bedroom=Window('slat', (1, 11)), ...))
+        u0, v0, u1, v1 = cells['hall']      # v from the sheet's TOP. Each cell is one whole window: it does not repeat"""
+    if len(looks) != 4:
+        raise ValueError('four windows to a sheet')
+    parts = [window(w, n // 2, metres) for w in looks.values()]
+    join = lambda i: np.concatenate([np.concatenate([parts[0][i], parts[1][i]], 1), np.concatenate([parts[2][i], parts[3][i]], 1)], 0)
+    cells = {k: (i % 2 / 2 + .002, i // 2 / 2 + .002, i % 2 / 2 + .498, i // 2 / 2 + .498) for i, k in enumerate(looks)}
+    return (join(0), join(1), join(2), 2 * metres, join(4)), cells

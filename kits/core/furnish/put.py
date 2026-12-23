@@ -363,12 +363,17 @@ class Room:
             if abs((c - spot)[:2] @ d - level) < .5 and abs(c[2] - spot[2] - (hs[0] + hs[-1]) / 2) < (q['size'][1] + hs[-1] - hs[0]) / 2:
                 u = float((c - spot)[:2] @ t)
                 shut.append((u - q['size'][0] / 2 - .03, u + q['size'][0] / 2 + .03))
+        hull = None
         for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
             if any(left < b and left + width > a for a, b in shut):
                 continue
             q = near[(us > left - .02) & (us < left + width + .02)]
             if len(q) and abs(q.min() - level) < .14 and (q < q.min() + .12).mean() >= .3 and (q > level + .5).mean() < .1:
                 return left + lo
+            if len(q) and q.min() > -1 and np.ptp(q) < .25:       # or a hull, whose foot is nearer than what the eye takes for the wall
+                hull = self.leans(d, spot, half, us) if hull is None else hull
+                if hull[np.abs(us - left - width / 2) < .2].any():
+                    return left + lo
         for left in sorted(us[us + width < x1], key=lambda q: abs(q - want)):      # else a wall that runs aslant past what is built here; it is turned to below
             i = (us > left - .02) & (us < left + width + .02)
             if i.sum() > 3 and near[i].min() > -1 and near[i].max() < edge + 1.1:
@@ -376,6 +381,13 @@ class Room:
                 if .1 < abs(k[0]) < .8 and np.abs(near[i] - np.polyval(k, us[i])).max() < .03:
                     return left + lo
         raise Unput(f'no {width:.2f} m of that wall is free: something is built before every part of it')
+
+    def leans(self, d, spot, half, us):
+        """At which places along it the wall leans out evenly from its foot to the height of an eye, as the side of a ship does, its stringers
+        and frames no more than a hand proud."""
+        far = np.array([self.stands(d, spot, half, np.array([h]), us) for h in np.arange(.1, 1.45, .15)])
+        step, out = np.diff(far, axis=0), far[-1] - far[0]
+        return (far.min(0) > -1) & (step.min(0) > -.2) & (step.max(0) < .25) & (out > .08) & (out < .9)
 
     def _against(self, piece, w, key='against', heights=None, d0=None):
         d, spot, half = self._side(w, key)
