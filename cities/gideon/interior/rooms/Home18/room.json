@@ -30,4 +30,6 @@
 {"use":"council papers","at":[0.1,-2.3,3.4],"size":[2.4,1.3]},
 {"use":"writing side","at":[4.8,-2.2,3.4],"size":[2.4,1.5]},
 {"use":"wine and gifts","at":[5.5,0.2,3.4],"size":[1.4,2.8]},
-{"use":"guest corner","at":[5.0,2.2,3.4],"size":[2.2,1.5]}],"serves":["room-home18"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"guest corner","at":[5.0,2.2,3.4],"size":[2.2,1.5]},
+{"use":"fire","at":[-5.66,-0.16,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-4.77,-2.73,0.0],"size":[2.0,0.7]}],"serves":["room-home18"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

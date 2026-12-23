@@ -15,6 +15,9 @@
 {"use":"harness bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
 {"use":"boots and cloaks","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
 {"use":"parcels to deliver","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
-{"use":"tack wall","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
+{"use":"road gear","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
 {"use":"bed side","at":[-4.6,2.1,0.0],"size":[2.6,1.8]},
-{"use":"hay and wheels","at":[10.1,1.0,0.0],"size":[2.6,2.0]}],"serves":["room-home14"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"hay and wheels","at":[10.6,0.6,0.0],"size":[3.0,1.8]},
+{"use":"tack wall","at":[8.8,2.9,0.0],"size":[2.4,1.6]},
+{"use":"fire","at":[-5.66,-0.16,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-1.59,-2.73,0.0],"size":[2.0,0.65]}],"serves":["room-home14"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

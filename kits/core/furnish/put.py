@@ -431,7 +431,8 @@ class Room:
         m = turned(piece['middle'], a)
         o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
         off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
-        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2] - (off if 0 < off < .08 else 0), a], None
+        at = p['at'][:2] - look * min(float(w.get('back', 0)), .3)       # nearer the wall behind it, where the room before it is narrow
+        return [at[0] - m[0], at[1] - m[1], p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']

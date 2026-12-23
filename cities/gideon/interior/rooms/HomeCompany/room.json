@@ -36,4 +36,5 @@
 {"use":"Master's chest","at":[-3.9,2.3,3.4],"size":[1.5,1.4]},
 {"use":"Master's desk","at":[0.8,-1.9,3.4],"size":[2.4,1.7]},
 {"use":"wine and chairs","at":[3.3,-1.7,3.4],"size":[2.4,2.2]},
-{"use":"letters","at":[3.7,1.6,3.4],"size":[1.6,2.2]}],"serves":["room-homecompany"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"letters","at":[3.7,1.6,3.4],"size":[1.6,2.2]},
+{"use":"fire","at":[-4.06,0.16,0.15],"size":[0.8,0.86]}],"serves":["room-homecompany"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,0.16,0.8],"shadow":true,"fixture":"built in"}]}

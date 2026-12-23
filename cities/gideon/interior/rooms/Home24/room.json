@@ -13,4 +13,5 @@
 {"use":"bed side","at":[-1.5,-0.5,3.4],"size":[2.4,1.7]},
 {"use":"own things","at":[-2.4,0.5,3.4],"size":[1.2,1.6]},
 {"use":"hooks and strings","at":[1.5,-0.8,3.4],"size":[2.2,1.2]},
-{"use":"second smoking","at":[2.4,0.3,3.4],"size":[1.2,2.0]}],"serves":["room-home24"],"walls":[]}
+{"use":"second smoking","at":[2.4,0.3,3.4],"size":[1.2,2.0]},
+{"use":"ledge","at":[1.34,0.63,0.0],"size":[1.4,0.25]}],"serves":["room-home24"],"walls":[]}

@@ -32,4 +32,6 @@
 {"use":"own seat","at":[-2.7,0.4,3.4],"size":[1.8,1.5]},
 {"use":"flour and roots","at":[1.6,-2.2,3.4],"size":[2.8,1.3]},
 {"use":"washing","at":[4.6,-1.4,3.4],"size":[2.4,2.2]},
-{"use":"broken stools","at":[4.6,2.0,3.4],"size":[2.4,1.4]}],"serves":["room-home28"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"broken stools","at":[4.6,2.0,3.4],"size":[2.4,1.4]},
+{"use":"fire","at":[-5.66,-0.16,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-4.77,-2.71,0.0],"size":[2.0,0.7]}],"serves":["room-home28"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

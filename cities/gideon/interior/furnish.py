@@ -6,6 +6,7 @@ sleeping corner, a table with its seats, a wall of stores), told who it is for. 
 `uses`, and everything stands by a part or by another thing.
 """
 import json
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from math import cos, radians, sin
@@ -17,8 +18,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]
 from furnish import check as fc                                          # noqa: E402
+from furnish.put import needs                                            # noqa: E402
+import standin                                                           # noqa: E402
 
 ROOMS = {}
+HOLDS = {'store barrel': 'food', 'cupboard': 'kitchen', 'low cupboard': 'kitchen', 'wardrobe': 'clothes', 'chest of drawers': 'clothes', 'strongbox': 'valuables', 'show case': 'stock'}
+SMALLER = {'long table': 'table', 'table': 'square table', 'square table': 'side table', 'desk': 'square table', 'work bench': 'square table', 'long bench': 'plain bench', 'plain bench': 'plain stool', 'bookcase': 'low shelf', 'standing shelf': 'low shelf', 'wardrobe': 'chest of drawers',
+           'household chest': 'small chest', 'woven rug': 'small rug', 'tapestry': 'small hanging', 'cloak pegs': 'small hanging', 'settle': 'chair', 'large crate': 'small crate', 'firewood': 'short firewood', 'good chair': 'chair', 'good bed': 'bed'}      # what stands there where the first does not fit
+HANGS = {'cloak pegs': 1.5, 'wall shelf': 1.5, 'tapestry': 1.55, 'wall lamp': 1.85, 'shield': 1.7, 'crossed blades': 1.75}       # the middle of a thing on the wall, where it is not 1.6 m
+SETTLED = HERE / 'settled.json'                    # where along its wall each thing was found to fit, written by --settle
 
 
 def room(fn):
@@ -31,8 +39,11 @@ class Fit:
 
     def __init__(self, name, about, owner):
         self.name, self.about, self.owner, self.uses, self.things, self.free, self.side = name, about, owner, [], [], [], {}
+        self.kept = []
+        self.short = False                         # written in short lines: its walls are shared out and settled
         self.off = 0                               # how far things keep off a wall that is not flat: a hull with its ribs
         self.need = f'room-{name.lower()}'
+        self.spots = [q.get('id') for q in json.loads((HERE / 'rooms' / name / 'room.json').read_text())['reserves']]
 
     # ---- parts
     def use(self, name, at, size=(1.4, 1.4), side=None):
@@ -102,7 +113,105 @@ class Fit:
         self.hang(id, 'wall shelf', part, why, along, height, 'store')
         self.goods(f'{id}-things', id, kind, amount, holds)
 
+    # ---- a room in short lines
+    def lines(self, text):
+        """Rows in short lines, one a thing. PART is a name in `uses`; the first thing on a part is what seats and lamps after it mean.
+            part > piece : why = goods amount what lies on it        its back to the part's wall, or in the middle where the part has no wall
+            part > row kind width [@height] : what and why           goods along the wall, or on it at that height
+            part < side piece : who, why                             a seat at the part's table (side front, back, left, right; < or > after it for an end)
+            part ^ piece : why                                       on the part's table
+            part * kind amount : what                                goods on something built
+            walls > piece : why      more > row kind width : what      what may hang on any wall found blank, or lie wherever the floor is bare
+        `!` before a part: the room cannot do without it, and it serves the need. `#n` after a piece: locked, n hard."""
+        self.short, first = True, {}
+        for line in filter(None, (q.strip() for q in text.split('\n'))):
+            head, _, tail = line.partition(' : ')
+            tail, _, lies = tail.partition('= ')
+            tail = tail.strip() or f"for {lies.split(' ', 2 if not lies.startswith('for sale') else 3)[-1]}"
+            must = head.startswith('!')
+            head = head.lstrip('!')
+            mark = next(m for m in (' > ', ' < ', ' ^ ', ' * ') if m in head)
+            part, what = (q.strip() for q in head.split(mark))
+            if part in ('walls', 'more'):              # kept for wherever a wall is found blank, or a floor bare
+                self.kept.append((part, what, tail))
+                continue
+            if part not in self.side and part not in self.spots:
+                raise ValueError(f'{self.name}: no part is called {part!r}')
+            slug = lambda w: f"{part} {w}".replace("'", '').replace(' ', '-').lower()
+            new = lambda w: next(i for i in [slug(w), *(f'{slug(w)}-{k}' for k in range(2, 99))] if i not in {r['id'] for r in self.things})
+            serves = dict(must=True, serves=[self.need]) if must else {}
+            if mark == ' * ':
+                kind, amount = what.rsplit(' ', 1)
+                self.goods(new('goods'), part, kind, amount, tail)
+            elif mark == ' ^ ':
+                self.add(new(what), what, 'light' if self.lit(what) else 'dressing', dict(on=first[part], where=[.88, .8]), tail)
+            elif mark == ' < ':
+                side, seat = what.split(' ', 1)
+                who, _, why = tail.partition(', ')
+                put = dict(at=first[part], side=side.rstrip('<>'), **({'slide': -.9 if side[-1] == '<' else .9} if side[-1] in '<>' else {}))
+                self.add(new('seat'), seat, 'seat', put, why, must=True, user=who)
+            elif what.startswith('row '):
+                *kind, wide = what[4:].split()
+                height = None
+                if wide.startswith('@'):
+                    height, wide = float(wide[1:]), kind.pop()
+                self.row(new('goods'), part, ' '.join(kind), float(wide), tail, along='middle', height=height)
+            else:
+                what, _, lock = what.partition(' #')
+                q = standin.table()['pieces'][what]
+                kind, i = q['kind'], new(what)
+                role = 'light' if q.get('light') else {'shelf': 'store', 'hearth': 'station', 'small': 'dressing', 'hung': 'dressing', 'over': 'dressing', 'rug': 'dressing'}.get(kind, kind)
+                more = dict(user=self.owner) if kind in ('station', 'table') and must else {}
+                if kind == 'container':
+                    more = dict(owner=self.owner, lock=int(lock or 0), contents=HOLDS.get(what, 'household'))
+                if kind == 'seat':
+                    who, _, tail = tail.partition(', ')
+                    more = dict(user=who)
+                if kind == 'over':
+                    put = dict(over=part, where=[.5, .5])
+                elif kind == 'hung':
+                    put = self.by(part, 'middle', 'hung', height=HANGS.get(what, 1.6))
+                elif kind == 'bed':
+                    put = dict(fills=part) if part in self.spots else self.by(part)
+                    who, _, rest = tail.partition(', ') if tail.startswith('@') else ('@' + self.owner, '', tail)
+                    more, tail = dict(user=who[1:]), rest
+                elif self.side.get(part) is None or kind == 'rug':
+                    put = dict(middle=part)
+                else:
+                    put = self.by(part)
+                self.add(i, what, role, put, tail, **more, **serves)
+                if kind != 'rug':
+                    first.setdefault(part, i)
+            if lies:
+                kind, amount, holds = re.match(r'(for sale|\S+) (few|some|full) (.*)', lies).groups()
+                self.goods(f'{i}-holds', i, kind, amount, holds)
+        return self
+
+    def spread(self):
+        """Things on one stretch of wall side by side, then each where --settle found it to fit."""
+        found = json.loads(SETTLED.read_text()).get(self.name, {}) if SETTLED.exists() else {}
+        if not self.short:
+            return
+        for key in ('against', 'hung'):
+            walls = {}
+            for r in self.things:
+                if key in r['put'] and r['put'].get('along') == 'middle':
+                    walls.setdefault((r['put'][key], r['put']['in']), []).append(r)
+            for rows in walls.values():
+                for n, r in enumerate(rows):
+                    r['put']['along'] = round((n + .5) / len(rows), 2) if key == 'hung' or len(rows) == 1 else round(n / (len(rows) - 1), 2)
+        for r in self.things:
+            if r['id'] in found:
+                r.update(found[r['id']] or dict(put=None))
+        self.things += [dict(r) for r in found.get('+', []) if r['id'] not in {q['id'] for q in self.things}]
+        gone = {r['id'] for r in self.things if r['put'] is None}
+        self.things = [r for r in self.things if r['id'] not in gone and not {r['put'].get(k) for k in ('on', 'at')} & gone]
+
+    def lit(self, piece):
+        return bool(standin.table()['pieces'][piece].get('light'))
+
     def write(self):
+        self.spread()
         d = HERE / 'rooms' / self.name
         rec = json.loads((d / 'room.json').read_text())
         rec['uses'] = self.uses
@@ -556,6 +665,13 @@ HEARTHS = {'Home14': (-5.66, -0.16),
                'HomeDyer': (-4.06, 0.0),
                'HomeHerbalist': (-5.66, -0.16),
                'HomeWeaver': (-4.06, 0.0)}
+# the work ledges and troughs built under the south windows, measured: the middle, how wide, how deep
+LEDGES = {'Home14': (-1.59, -2.73, 2., .65), 'Home15': (-1.56, -2.73, 2., .7), 'Home16': (-4.75, -1.32, 1.5, .25), 'Home17': (-3.15, -2.73, 2., .7), 'Home18': (-4.77, -2.73, 2., .7), 'Home19': (3.11, -2.73, 1.9, .7),
+          'Home20': (-3.15, -4.35, 2., .65), 'Home21': (-3.14, -2.73, 2., .65), 'Home22': (-3.15, -1.33, 1.5, .3), 'Home23': (3.17, -1.29, 1.5, .3), 'Home24': (1.34, .63, 1.4, .25), 'Home25': (-3.16, -2.73, 2., .7),
+          'Home26': (-3.14, -2.73, 2., .7), 'Home27': (-3.17, -2.75, 2., .65), 'Home28': (-4.77, -2.71, 2., .7), 'Home30': (-1.56, -2.73, 2., .7), 'Home32': (-3.16, -2.73, 2., .7), 'Home33': (-3.16, -2.75, 2., .65),
+          'Home34': (-3.15, -2.73, 1.9, .7), 'Home35': (-1.56, -2.73, 2., .65), 'Home37': (3.17, -1.27, 1.5, .35), 'Home39': (-1.61, -1.33, 1.5, .3), 'Home40': (3.17, -1.33, 1.5, .3), 'Home41': (3.17, -1.27, 1.5, .35),
+          'HomeCastleBankFactors': (2.08, .48, 1.9, .35), 'HomeCastleBankTallyHouse': (-2.03, .48, 1.9, .35), 'HomeCastleGateTollHouse': (-2.02, .48, 1.9, .35), 'HomeUpperGateEelSeller': (2.08, .48, 1.9, .35),
+          'HomeUpperGateHerbDryer': (-2.08, .45, 1.9, .35)}
 # the four public fires have beds of their own: (kind, the middle of the bed, its width, its light)
 FIRES = {'Shopfloor': ('hearth', (-3.55, -.05, .13), .9, (-3.55, -.8, .8)), 'SmithyShop': ('forge', (-3.3, -.45, .13), 1.5, (-2.3, -.45, 1.0)),
          'BathInn': ('hearth', (-1.25, 1.82, .13), .9, (-1.25, 1.1, .8)), 'Dibellaseum': ('hearth', (-5.65, -.05, .13), .9, (-5.65, -.8, .8))}
@@ -569,6 +685,11 @@ def home(name, about, owner, shape, more=(), **parts):
         f.use(part, (x, y, z), (w, d), side)
     for part, x, y, z, w, d, side in more:
         f.use(part, (x, y, z), (w, d), side)
+    if name in HEARTHS:
+        f.use('fire', (*HEARTHS[name], .15), (.8, .86), None)
+    if name in LEDGES:                                 # what the builder set under the south windows
+        x, y, w, d = LEDGES[name]
+        f.use('ledge', (x, y, 0), (w, d), 's')
     return f
 
 
@@ -578,9 +699,17 @@ def planned(name, *a, **k):
 
 
 PLANNED = {}
+TEXT = {}                                          # a planned house's furniture in short lines (Fit.lines); without any, only its parts are written
+
+
+def rows(name, text):
+    TEXT[name] = text
+    ROOMS[name] = lambda: PLANNED[name]().lines(text)
+
+
 planned('Home14', "A carter who is home three nights a week. The big back shed is hers and is full of tack, hay and spare wheels; she lives at the fire end of the front room with one good cushion and a lamp from every town on her road.", "Ma'zahra", 'deep',
-        fire='cook side', table='eating table', bench='harness bench', south='boots and cloaks', north='parcels to deliver', east='tack wall',
-        more=[('bed side', -4.6, 2.1, 0, 2.6, 1.8, 'n'), ('hay and wheels', 10.1, 1.0, 0, 2.6, 2.0, None)])
+        fire='cook side', table='eating table', bench='harness bench', south='boots and cloaks', north='parcels to deliver', east='road gear',
+        more=[('bed side', -4.6, 2.1, 0, 2.6, 1.8, 'n'), ('hay and wheels', 10.6, .6, 0, 3.0, 1.8, 's'), ('tack wall', 8.8, 2.9, 0, 2.4, 1.6, 'n')])
 planned('Home15', "The temple's candle man. Dipped candles hang in rows to dry from every beam near the bench, wax and wick below; upstairs he has a bed and very little else.", 'Dips-the-Wick', 'square',
         fire='wax fire', bench='dipping bench', table='eating table', east='finished candles', corner='tallow and wick', bed='bed side', head='own things', upsouth='offerings to sell', upend='empty loft')
 planned('Home16', "A relic dealer in another man's rooms. The letter writer's desk still stands by the fire; the long east end is a viewing table under a lamp, with leaf-carved stone along the wall and one locked case he shows last.", 'Ovinius Calo', 'long',
@@ -648,6 +777,268 @@ planned('HomeUpperGateHerbDryer', "Two herb dryers. The deep sill is covered wit
 planned('HomeCastleGateTollHouse', "Two toll clerks from two gates. Marcia's end is counted and stacked, Teeka-Vel's is broken seals pinned to a board; the toll money is under both their beds' eyes.", 'Marcia Tullus', 'wall east',
         store='broken seals', fire='brazier side', hall='eating table', window='counting desk', back='tally chest', bed='two beds', head='clothes', landing='lanterns', upwindow='seal books',
         more=[('eel basket tallies', -5.8, 1.6, 0, 2.6, 1.6, None), ('gate gear', -5.8, 1.6, 3.4, 2.6, 1.6, None), ('confiscated bales', 6.0, 1.6, 0, 2.0, 1.6, None)])
+
+
+SOFT = ('lights reach', 'dark at night', 'it is bare', 'blank for', 'serves this need', 'no bed fills', 'nothing lies on it')      # what a half furnished room is rightly told
+
+
+def settle(name):
+    """Put the things in one after another, the ones the room cannot do without first, each where its line says or the nearest way that has no
+    fault; what fits nowhere is left out and said. Then runs of goods are made longer until the room is as full as Skyrim's.
+    (name, {id: its put and width, or None for left out}, what is still wrong)"""
+    d = HERE / 'rooms' / name
+    fit_ = ROOMS[name]()
+    fit_.write()
+    rec, solids, drawn = json.loads((d / 'room.json').read_text()), fc.read_solids(d / 'solids.json'), np.load(d / 'shell.npy')
+    world, blank = fc.Drawn(drawn, solids), fc.blank
+    for how in ('cast', 'inside'):                     # the building stands still: what was once asked of it is remembered
+        def ask(*a, _f=getattr(world, how), _seen={}, **k):
+            key = (*(np.asarray(q, float).tobytes() for q in a), *k.items())
+            if key not in _seen:
+                _seen[key] = _f(*a, **k)
+            return _seen[key].copy() if hasattr(_seen[key], 'copy') else _seen[key]
+        setattr(world, how, ask)
+    fc.Drawn = lambda *a: world
+    from furnish.put import Room, Unput
+    if not hasattr(Room, 'asked'):                     # nor does the check work out twice where the same row stands by the same things
+        Room.asked, put_, stands, under = {}, Room.put, Room.stands, fc.Floors.under
+
+        def put_once(self, row):
+            key = (name, json.dumps([row.get('piece'), row.get('put'), row.get('wide'), row.get('role')]), *(str(self.things[n].pose) for n in needs(row) if n in self.things))
+            if key not in Room.asked:
+                try:
+                    Room.asked[key] = put_(self, row)
+                except Unput as e:
+                    Room.asked[key] = e
+            got = Room.asked[key]
+            if isinstance(got, Unput):
+                raise got
+            t = self.things[row['id']] = type(got)(row, got.piece, got.pose, got.on)
+            return t
+
+        def stands_once(self, *a):
+            key = (name, *(np.asarray(q, float).tobytes() for q in a))
+            if key not in Room.asked:
+                Room.asked[key] = stands(self, *a)
+            return Room.asked[key].copy()
+
+        def under_once(self, t, q, shape):
+            key = (name, t.t.row.get('piece'), t.t.row.get('wide'), str(t.t.pose), q)
+            if key not in Room.asked:
+                Room.asked[key] = under(self, t, q, shape)
+            return Room.asked[key]
+        Room.put, Room.stands, fc.Floors.under = put_once, stands_once, under_once
+    fit, pieces = json.loads((d / 'furnish.json').read_text()), fc.table()
+    before = {r['id']: (dict(r['put']), r.get('wide'), r.get('piece')) for r in fit['things']}
+
+    def look(rows, whole=False):
+        fc.blank = blank if whole else lambda *a: []
+        bad, room = fc.check(rec, dict(fit, things=[dict(r, put=dict(r['put'])) for r in rows]), solids, pieces=pieces, drawn=drawn)
+        return [(i, w) for i, w in bad if whole or not any(q in w for q in SOFT) or 'lights reach' in w], room
+
+    parts = {u['use']: u for u in rec['uses']}
+
+    def off(t, w):
+        """How far a thing has come from the part it was meant for."""
+        u = parts.get(w.get('in') or w.get('over') or w.get('middle')) if not isinstance(w.get('middle'), list) else None
+        if u is None:
+            return 0
+        return float(np.linalg.norm(np.maximum(np.abs(t.middle() - np.array(u['at'][:2])) - np.array(u['size']) / 2, 0)))
+
+    def ways(r):
+        for short in (0, .6, 1.2) if r['role'] == 'goods' and r.get('wide') else (0,):      # a run may be shorter where there is less wall
+            wide = round(r['wide'] - short, 2) if short else r.get('wide')
+            if short and wide < .5:
+                continue
+            for put in walls(r):
+                yield put, dict(r, put=put, **({'wide': wide} if wide else {}))
+        if r.get('piece') in SMALLER:
+            for put in walls(r):
+                yield put, dict(r, put=put, piece=SMALLER[r['piece']])
+
+    def lights(rows):
+        at = [np.array(l['at']) for l in fc.lamps(rec) if l['kind'] != 'daylight']
+        _, room = look(rows)
+        at += [np.array([*t.middle(), min(q[0] for q in t.layers()) + .3]) for t in room.things.values() if t.piece.get('light')]
+        return max(sum(np.linalg.norm(np.array(u['at']) + (0, 0, 1) - q) < fc.REACH for q in at) for u in rec['uses'])
+
+    def walls(r):
+        w = r['put']
+        yield w
+        rest = {k: v for k, v in w.items() if k not in ('against', 'hung', 'along', 'beside', 'to', 'gap')}
+        for key in ('against', 'hung'):
+            if key in w:
+                sides = [w[key]] if w[key] else []
+                for h in ([w.get('height'), 1.75] if key == 'hung' else [None]):
+                    for side in [*sides, *(q for q in 'nesw' if q not in sides)]:
+                        for v in (.5, 0, 1, .25, .75, .12, .38, .62, .88) if side in sides else (.5, .05, .95, .25, .75):
+                            yield {**rest, key: side, 'along': v, **({'height': h} if h else {})}
+                if key == 'against' and r['role'] != 'goods':
+                    yield {'middle': w['in']}
+                box = parts.get(w['in'])
+                for z in rec['zones'] if box else ():  # the walls of the whole floor, as near as they come
+                    if abs(z['lo'][2] - box['at'][2]) < 1:
+                        near = sorted('nesw', key=lambda q: q not in sides)
+                        for side in near:
+                            i = side in 'ew'
+                            lo, hi = (z['lo'][i] - .5, z['hi'][i] + .5)
+                            for v in np.linspace(0, 1, 15):
+                                at = hi + (lo - hi) * v if side == 'e' else lo + (hi - lo) * v if side in 'nw' else hi + (lo - hi) * v
+                                if abs(at - box['at'][i]) < box['size'][i] / 2 + 1.2:
+                                    yield {**rest, key: side, 'in': f"zone:{z['zone']}", 'along': round(float(v), 2), **({'height': w['height']} if w.get('height') else {})}
+        if 'fills' in w:
+            for back in (0, .1, .2, .3):
+                for head in ('right', 'left'):
+                    yield {**w, 'back': back, 'head': head}
+        if 'over' in w:
+            for foot in ({}, {'foot': 2.0}):
+                for u in (.5, .2, .8, 0, 1):
+                    for v in (.5, .2, .8, 0, 1):
+                        yield {**rest, 'where': [u, v], **foot}
+        if 'middle' in w:
+            for q in 'nesw':
+                yield {**w, 'faces': q}
+                yield {'against': q, 'in': w['middle'], 'along': .5}
+            if r['role'] != 'dressing' and isinstance(w['middle'], str):
+                yield from walls(dict(r, put={'against': 'n', 'in': w['middle'], 'along': 0}))
+        if 'on' in w and 'where' in w:
+            for u, v in ((.12, .8), (.88, .2), (.12, .2), (.5, .5)):
+                yield {**w, 'where': [u, v]}
+        if 'at' in w and r['role'] == 'seat':
+            for q in (w['side'], 'front', 'back', 'left', 'right'):
+                for v in (0, -.6, .6, -1, 1):
+                    yield {**w, 'side': q, 'slide': v}
+
+    laid, out, left = [], [], sorted(fit['things'], key=lambda r: (0 if 'fills' in r['put'] else 1 if r.get('must') and r['role'] != 'seat' else 2 if r['role'] == 'seat' or not r['put'].get('over') else 3) + 2 * (r['role'] == 'light'))
+    names = {r['id'] for r in left}
+    while left:
+        r = next((r for r in left if not {n for n in needs(r)} & names - {q['id'] for q in laid}), None)
+        if r is None:
+            out += [f"{r['id']}: what it goes with is not there" for r in left]
+            break
+        left.remove(r)
+        why, room = None, Room(rec, world, pieces['pieces'])
+        for q in laid:
+            if q['role'] != 'goods' or set(q['put']) & {'against', 'hung'}:
+                room.put(q)
+        there = [fc.Laid(t) for t in room.things.values()]
+        for put, q in ways(r):
+            if r['role'] != 'goods' or set(put) & {'against', 'hung'}:      # the quick questions first
+                try:
+                    t = fc.Laid(room.put(q))
+                    if off(t.t, r['put']) > (1.6 if r.get('must') else .9):
+                        why = why or 'there is no place near enough'
+                        continue
+                except Unput as e:
+                    why = why or str(e)
+                    continue
+                into = next((o.t.id for o in there if o.flat == t.flat and t.t.on != o.t.id and t.crosses(o) > fc.SKIN), None)
+                if into:
+                    why = why or f'it goes into {into}'
+                    continue
+            bad, _ = look([*laid, q])
+            if not bad and r['role'] == 'light' and lights([*laid, q]) > 4:      # room is kept for the lamps that dark places will want
+                bad = [(r['id'], 'there are lamps enough about it')]
+            if not bad:
+                laid.append(q)
+                break
+            why = why or '; '.join(f'{i}: {w}' for i, w in bad)
+        else:
+            out.append(f"{'MUST ' if r.get('must') else ''}{r['id']} left out: {why}")
+    more, spare = [], [k for k in fit_.kept if k[2] not in {r.get('why') for r in laid}]
+
+    def try_(r, parts_, far=9):
+        for part in parts_:
+            for w, q in ways(dict(r, put={**r['put'], 'in': part})):
+                try:
+                    Room(rec, world, pieces['pieces']).put(q)
+                except Unput:
+                    continue
+                if not look([*laid, q])[0]:
+                    return q
+
+    for _ in range(12):                                # a blank wall gets the next thing kept for one
+        blanks = [(z, side) for z, side, *_ in blank(rec, fc.check(rec, dict(fit, things=laid), solids, pieces=pieces, drawn=drawn)[1])]
+        done = False
+        for kept in [k for k in spare if k[0] == 'walls']:
+            for z, side in blanks:
+                piece = kept[1]
+                kind = pieces['pieces'][piece]['kind']
+                n = sum(r['id'].startswith('wall-') for r in [*laid, *more])
+                r = dict(id=f"wall-{piece.replace(' ', '-')}-{n + 1}", piece=piece, role='store' if kind == 'store' else 'dressing', why=kept[2])
+                for v in (.5, .4, .6, .3, .7, .2, .8, .1, .9, 0, 1):
+                    q = dict(r, put={'hung' if kind == 'hung' else 'against': side, 'in': z, 'along': v, **({'height': HANGS.get(piece, 1.6)} if kind == 'hung' else {})})
+                    if look([*laid, q])[0] or (z, side) in [(a, b) for a, b, *_ in blank(rec, fc.check(rec, dict(fit, things=[*laid, q]), solids, pieces=pieces, drawn=drawn)[1])] and v not in (.3, .7, .2, .8):
+                        continue
+                    laid.append(q)
+                    more.append(q)
+                    spare.remove(kept)
+                    done = True
+                    break
+                if done:
+                    break
+            if done:
+                break
+        if not done:
+            break
+    for _, what, tail in [k for k in spare if k[0] == 'more']:
+        room = look(laid)[1]
+        n, least, _ = fc.fullness(room)
+        if n >= least + 1:
+            break
+        *kind, wide = what.removeprefix('row ').split()
+        height = float(wide[1:]) if wide.startswith('@') else None
+        wide = float(kind.pop() if height else wide)
+        r = dict(id=f"more-{tail.split()[0].strip(',').lower()}", role='goods', goods=' '.join(kind), amount='full', why=tail, wide=wide, owner=fit_.owner,
+                 put={'hung': None, 'height': height} if height else {'against': None})
+        q = try_(r, [u for u in sorted(parts, key=lambda u: sum(np.linalg.norm(np.array(t.pose[:3]) - parts[u]['at']) < 2 for t in room.things.values()))])
+        if q:
+            laid.append(q)
+            more.append(q)
+    for _ in range(12):                                # fuller, by longer runs of what is kept here already
+        _, room = look(laid)
+        n, least, _ = fc.fullness(room)
+        if n >= least + 1:
+            break
+        grown = False
+        for r in [r for r in laid if r['role'] == 'goods' and r.get('wide', 9) < 3.6]:
+            for put in list(walls(r))[:10]:
+                q = dict(r, wide=round(r['wide'] + .5, 2), put=put)
+                if not look([q if o is r else o for o in laid])[0]:
+                    laid[laid.index(r)], grown = q, True
+                    break
+        if not grown:
+            break
+    for part in [i for i, w in look(laid, True)[0] if 'dark at night' in w]:      # a lamp by each place still dark, the wall before the ceiling
+        if not any(i == part and 'dark at night' in w for i, w in look(laid, True)[0]):
+            continue
+        u = parts[part]
+        lamp = dict(id=f"{part.replace(chr(39), '').replace(' ', '-').lower()}-lamp", role='light', why='so that this place can be used after dark')
+        for piece, put in [('wall lamp', dict(hung=None, height=1.85, **{'in': part})), ('ceiling lamp', dict(over=part, where=[.5, .5]))]:
+            r = dict(lamp, piece=piece, put=put)
+            for w, q in ways(r):
+                try:
+                    t = Room(rec, world, pieces['pieces']).put(q) if 'on' not in w else None
+                except Unput:
+                    continue
+                if off(t, put) > 1 or look([*laid, q])[0]:
+                    continue
+                laid.append(q)
+                more.append(q)
+                break
+            else:
+                continue
+            break
+    more = [q for q in laid if q['id'] in {r['id'] for r in more}]
+    before.update({r['id']: (r['put'], r.get('wide'), r.get('piece')) for r in more})
+    order = [q for q in before]
+    laid.sort(key=lambda r: order.index(r['id']))
+    bad, _ = look(laid, True)
+    now = {r['id']: (r['put'], r.get('wide'), r.get('piece')) for r in laid}
+    found = {i: dict(put=now[i][0], **({'wide': now[i][1]} if now[i][1] else {}), **({'piece': now[i][2]} if now[i][2] else {})) if i in now else None for i in before if now.get(i) != before[i]}
+    if more:
+        found['+'] = [{k: v for k, v in r.items() if k not in ('pose', 'form')} for r in more]
+    return name, found, out + [f'! {i}: {w}' for i, w in bad]
 
 
 def one(job):
@@ -726,10 +1117,1380 @@ planned('RuctionHall', "The Ruction Ring. The floor is bare sand and stays so. R
     ('betting table', 5.4, 8.0, 0, 2.4, 1.6, None), ("fixer's counter", 0, 10.2, 0, 2.2, 1.0, 'n'), ('customers', 0, 8.2, 0, 1.8, 1.0, None), ('quay cargo', -2.6, 9.9, 0, 1.6, 1.2, 'n'), ('locked goods', 2.6, 9.9, 0, 1.6, 1.2, 'n'), ('drink barrels', -8.2, -6.0, 0, 1.6, 1.6, None)])
 
 
+# ---- the furniture of the houses, in short lines (Fit.lines)
+rows('Home14', """
+!fire > iron pot : stew that is three days old when she is home, and nothing when she is not
+cook side > short firewood : enough for one night
+cook side > pan rail : two pans; the rest is in the cart
+!eating table > table : the only table, so everything lands on it = kitchen some bread, a jar of dates, road tallies held down with a spoon
+eating table < front chair : Ma'zahra, hers, the good cushion on it
+eating table < right plain stool : another carter, whoever rides with her
+eating table ^ candle : a lamp from Rimmen
+ledge * tools full : harness laid open for mending: awl, waxed thread, brass buckles in a dish
+harness bench > plain stool : Ma'zahra, she mends sitting, by the window
+harness bench > hanging basket : buckles and bells
+boots and cloaks > cloak pegs : a road cloak stiff with dust and one she wears to town
+boots and cloaks > row household .9 : three pairs of boots, only one pair fit to wear
+boots and cloaks > wall lamp : a lamp from Leyawiin
+parcels to deliver > row stores 1.6 : parcels tied and chalked with a door each
+parcels to deliver > small crate : glass, marked twice
+parcels to deliver > wall map : her road, with the bad bridges crossed out
+tack wall > row tools 1.8 @1.5 : bridles, traces and a spare collar on nails
+road gear > weapon rack : whips and goads, and a spear for the bad stretch
+road gear > small barrel : hoof oil
+parcels to deliver > ceiling lamp : one from Senchal, never lit at home till now
+tack wall > basket : bits and curb chains
+tack wall > ceiling lamp : a stable lamp
+!single-bed > bed : she sleeps by the fire and does not climb the stair-foot twice
+!bed side > household chest : what she owns that is not for carting
+bed side > small rug : from Rimmen, moth at one corner
+bed side > small hanging : the caravan's flag, kept
+hay and wheels > large crate : tools too big for the house
+hay and wheels > row fuel 1.8 : hay, forked against the wall
+hay and wheels > timber stack : spokes and a shaft, seasoning
+hay and wheels > hanging net : rope and slings
+hay and wheels > ceiling lamp : one lamp for the whole shed
+walls > tapestry : from a caravan tent
+walls > small hanging : a horse brass on red cloth
+walls > tool rail : hooves want tools
+walls > cloak pegs : for whoever drives with her
+more > row tools 2 : spare shafts, a jack, grease
+more > row stores 2 : feed, in sacks
+more > row fuel 2 : more hay
+more > row tools 1.6 @1.5 : collars
+more > row stores 2.4 : crates waiting for a full load
+more > row household 1.6 : blankets for the horses
+""")
+rows('Home15', """
+!fire > iron pot : wax and tallow, kept just warm
+wax fire > short firewood : small wood, for a low fire
+wax fire > pan rail : ladles and a skimmer
+!ledge * tools full : a dipping frame, wicks cut to length, a tray of drips to melt again
+dipping bench > candle rack : this morning's dips, still soft
+dipping bench > tub : cold water to set the wax
+!eating table > square table : half of it is eating table, half is candles = kitchen some a bowl, a cheese, candle ends in a dish
+eating table < front plain stool : Dips-the-Wick, his
+eating table < left plain stool : a temple runner, whoever is sent for the day's candles
+eating table ^ candle : he burns only the crooked ones
+finished candles > standing shelf : by length, and the temple's apart = for sale full candles in bundles of twelve, tied with their own wick
+finished candles > candle rack : yesterday's, hard now
+tallow and wick > small barrel : tallow
+tallow and wick > wide jar : wick soaking in salt
+tallow and wick > sack pile : beeswax, paid for by the temple
+finished candles > wall lamp : over the door, to show what he sells
+!bed > bed : narrow and tidy
+!own things > household chest : a second robe and very little else
+own things > cloak pegs : one robe, spotted with wax
+own things > candle rack : the best ones, for the shrine
+offerings to sell > low table : where he puts up small bundles for the door = offerings some votive candles, dried flowers to tie to them
+offerings to sell > plain stool : Dips-the-Wick, he ties bundles here at night
+offerings to sell > small hanging : a lily somebody embroidered for him
+empty loft > row stores 1.2 : empty moulds
+empty loft > small crate : straw to pack candles
+empty loft > standing lamp : it lights the whole of the empty end
+walls > small hanging : a prayer to Dibella, waxed
+more > row stores 1 : tallow
+""")
+
+rows('Home16', """
+!fire > iron pot : one bowl's worth of soup
+cook side > short firewood : delivered, and paid for late
+letter writer's desk > side table : it was here when he took the rooms, ink stains and all = papers full other people's letters he has never moved
+letter writer's desk < front chair : Ovinius Calo, he does his own accounts on it
+callers > small rug : a good one, so that a buyer looks down and thinks well of him
+carved stone > row for sale 1.8 : blocks of leaf carving off a broken wall, stood face out
+carved stone > wall shelf : small heads and a stone hand = for sale some carved heads, one plainly new
+!viewing table > long table : the light falls on it and nothing else does = for sale few three relics on a cloth, well apart
+viewing table < back good chair : a buyer, nobody hurries from a good chair
+viewing table < front plain stool : Ovinius Calo, he sits lower and talks
+viewing table ^ table lamp : he moves it to hide a repair
+!locked case > show case #4 : the piece he shows last; he has the key on his neck
+locked case > tapestry : it hides the damp behind the case
+!berth > bed : let with the rooms
+bed side > small rug : worn
+clothes > wardrobe : two fine coats for selling in, one bad one
+clothes > mirror : he practises his face in it
+packing > row stores 1.4 : boxes and straw
+packing > timber stack : boards cut for crates
+unsold pieces > row for sale 1.4 : what three buyers have refused
+unsold pieces > crate : fakes, and he knows it
+dinner table > square table : he eats up here, away from the goods = kitchen few half a pie, a bottle
+dinner table < front chair : Ovinius Calo, his back to the unsold pieces
+dinner table ^ candle : one, to save oil
+digging gear > row tools 1.4 : picks, a sieve, muddy rope
+digging gear > household chest #2 : maps of where he digs, and money; he has the key
+digging gear > row clothes .8 @1.5 : an oilskin and a hat with a net
+walls > painting : a ruin, so buyers have something to ask about
+walls > tapestry : old, or made to look it
+walls > wall map : the marsh as it is thought to have been
+""")
+rows('Home17', """
+!fire > iron pot : barley and whatever she pulled out as too old to sell
+cook side > short firewood : kept far from the leaves
+cook side > pan rail : two pots
+!sorting bench > work bench : one heap in from the garden, one heap out = tools full small knives, string, a heap of stalks
+sorting bench < front plain stool : Oleen-Ta, she sorts from first light
+sorting bench > hanging basket : what the temple has asked for
+ledge * stores full : trays of leaves picked over this morning
+eating table > square table : pushed up near the light = kitchen some bread, an onion, leaves that got everywhere
+eating table < front chair : Oleen-Ta, hers
+eating table < left plain stool : Hixinoag's runner, who eats when a load comes in
+eating table ^ candle : tallow, she hates the smell on the herbs
+sacks from Hixinoag > row stores 2 : sacks tagged in Hixinoag's hand
+sacks from Hixinoag > small hanging : a charm against mould
+jars by kind > standing shelf : by kind and then by year = stores full jars with a leaf tied on each
+jars by kind > tall jar : mint, too big for the shelf
+jars by kind > wide jar : salt to dry with
+stall baskets > row for sale 1.6 : baskets made up for tomorrow's stall
+stall baskets > drying elves ear : last of the week's
+!beds > bed : the smell comes down on it from the loft
+bed side > small rug : rushes and rag
+own things > household chest : her clothes, with lavender laid through them
+own things > cloak pegs : a shawl and a sun hat
+seed chest > small chest #1 : seed, sorted in twists; the key is on the nail above
+seed chest > row stores 1.2 : last year's seed, not trusted
+drying loft > drying frost mirriam : a day from ready
+drying loft > drying elves ear : two days
+drying loft > hanging basket : flower heads
+loft north > row stores 2.6 : dried bundles boxed for winter
+loft north > drying elves ear : hung this morning
+loft north > drying frost mirriam : the ones she keeps turning
+loft south > row stores 2.6 : sacking and sieves
+loft south > hanging basket : roots
+loft south > drying frost mirriam : near the window, turning too fast
+loft south > plain stool : Oleen-Ta, to reach the beams
+walls > small hanging : pressed leaves, sewn on linen
+walls > tapestry : a garden in Cyrodiil
+walls > tool rail : hooks and shears
+walls > cloak pegs : aprons, stiff with sap
+walls > wall map : who grows what
+walls > small hanging : a calendar of when to cut
+walls > tool rail : string on pegs
+walls > small hanging : more leaves
+more > row stores 2 : dry bundles in sacks
+more > row household 1.6 : baskets inside baskets
+more > row stores 2 : poppy heads, boxed
+more > row stores 1.6 : bark
+""")
+rows('Home18', """
+fire > iron pot : wine warming with clove
+sitting side > good chair : a buyer, the fire on his hands makes him slow
+sitting side > woven rug : from Rihad, the first thing anyone remarks on
+sitting side > short firewood : apple wood, for the smell
+!bargaining table > table : small bowls on a cloth, set out before the buyer knocks = for sale few six small bowls of spice on a cloth
+bargaining table < front good chair : a buyer, facing the samples he cannot afford
+bargaining table < back chair : Cassius Nerva, his back to the light
+bargaining table ^ table lamp : glass, bought in Leyawiin
+ledge * for sale full : bowls to smell, each with its spoon
+pantry > low cupboard : bread and cheese; the cook comes by day = kitchen some bread under a cloth, a jug
+pantry > row stores 1 : onions, oil
+dinner table > table : four can sit, two usually do = kitchen some a covered dish, good cups
+dinner table < front chair : Cassius Nerva, his place
+dinner table < back chair : a captain, whoever has brought a cargo
+dinner table ^ candle : beeswax
+sample wall > standing shelf : a jar of everything, the dear ones at eye height = for sale full small jars, labels turned out
+sample wall > standing shelf : what came by the last ship = for sale full jars and paper twists
+scales and ledgers > low cupboard : the scale stands on top where all can see it = papers some scale, weights, an order book
+scales and ledgers > wall map : the ports he buys from
+spice jars > row for sale 2 : pepper and clove in tall jars
+spice jars > tapestry : a ship under sail
+!berth > good bed : a better bed than the buyers would guess
+bed side > woven rug : thick
+bed side > tapestry : flowers, Rihad work
+clothes > wardrobe : silk, on hooks, with camphor
+clothes > mirror : a real one
+council papers > standing shelf : what he should have read before the sitting = papers full council papers in ribbon
+council papers > small chest #2 : bribes he turned down, noted; he has the key
+writing side > desk : letters go out from here, not from below = papers some letters, sand, three pens
+writing side < front good chair : Cassius Nerva, he writes at night
+writing side ^ table lamp : so the street sees he is working
+wine and gifts > low cupboard : wine = kitchen some bottles, two glasses out
+wine and gifts > row household 1.2 : presents he has not opened
+wine and gifts > painting : a lady with a fan
+guest corner > settle : a guest, and once a stranded captain
+guest corner > side table : for the guest's cup = household few a cup and a dish of nuts
+guest corner > plant pot : a pepper bush that has never fruited
+walls > tapestry : camels, or what a weaver thought they were
+walls > painting : the harbour at Senchal
+walls > painting : a stern man in furs
+walls > mirror : smoked glass
+more > row stores 1.8 : chests from the ship
+more > row household 1.6 : cushions, rugs in a roll
+more > row stores 1.4 : cinnamon in bundles
+""")
+rows('Home19', """
+!fire > iron pot : water, for tea and for her throat
+tea side > short firewood : a neighbour carries it in for a song
+tea side > wall shelf : tea from three provinces = kitchen some tea in small tins, honey
+laundry leavings > tub : the old laundry's, too heavy to throw out
+laundry leavings > row household 1.2 : cracked paddles and a mangle
+!eating table > table : set for two, in hope = kitchen some cakes on a plate, a good pot
+eating table < front chair : Ysolde Marrec, hers
+eating table < back chair : an admirer, whoever is allowed to stay for tea
+eating table ^ candle : in a bottle, dripped many colours
+ledge * offerings full : flowers from last night standing in the wash trough, and her washing up
+wash trough > plant pot : one that lived
+wash trough > small hanging : a playbill from Leyawiin
+guest seats > settle : guests, two if they like each other
+guest seats > small rug : bright
+guest seats > painting : herself, ten years ago
+borrowed books > bookcase : none of them hers = papers full plays and song books with other people's names in them
+borrowed books > row household 1 : hat boxes
+!berth > bed : behind a curtain once; the rail is still there
+bed side > small rug : where she says her prayers
+dressing side > side table : paint and powder = household full pots of colour, a brush, a dead rose
+dressing side > plain stool : Ysolde Marrec, an hour before every service
+dressing side > mirror : the best thing in the house
+practice floor > plain stool : Ysolde Marrec, she stands beside it and puts one foot up
+practice floor > lectern : the words, large
+mending > low table : hems = household some a torn sleeve, pins, thread
+mending > candle rack : she sews at night
+mending > row household 1 : cloth
+costumes > cloth rack : saints and one demon
+costumes > row clothes 1.6 @1.6 : gowns, each with its mask
+costumes > household chest : wigs
+instruments > row household 1.4 : a lute with four strings, a drum, a flute case
+instruments > wall shelf : strings and rosin = household some strings, a pitch pipe
+walls > tapestry : dancers
+walls > painting : a stage, and a small figure on it
+walls > small hanging : a playbill
+walls > small hanging : ribbons people have thrown
+walls > painting : somebody who used to live in Anvil
+more > row household 1.4 : hat boxes
+""")
+rows('Home20', """
+!fire > iron pot : big enough for a table of riders
+cook side > firewood : split small
+cook side > pan rail : ladle and pan
+kitchen bench > work bench : she cooks for whoever is waiting = kitchen full roots half cut, a board, bowls
+kitchen bench > hanging basket : onions
+ledge * kitchen full : bowls in a stack, a pail, wet greens
+clay-stained gear > row clothes 1.2 @1.5 : waders and long gloves, red to the elbow
+clay-stained gear > tub : where the red comes off
+clay-stained gear > row tools 1 : rakes and a long hook for the pool
+!riders' table > long table : names are cut in it = kitchen some bread, a jug, cups nobody has cleared
+riders' table < front plain bench : a rider, waiting for the pool to settle
+riders' table < back plain bench : another rider, who has gone quiet
+riders' table ^ candle : guttering
+riders' table > ceiling lamp : lit all night when somebody is due
+!cupboard side > cupboard #4 : the deed to the Hist garden is behind the plates; the key is on her
+cupboard side > small hanging : the garden's mark, stitched
+waiting bench > long bench : riders, with an hour to think about it
+waiting bench > row household 1.4 : bags people have asked her to mind
+waiting bench > tapestry : roots, made long before her
+riders' baggage > row stores 2 : packs with chalk numbers
+riders' baggage > crate : never called for
+riders' baggage > cloak pegs : cloaks left as pledges
+!beds > bed : she sleeps lightly, for the bell
+bed side > small rug : rag
+bed side > small hanging : her egg-year sign
+family things > household chest #1 : her mother's things; the key is in the lock most days
+family things > wall shelf : small clay figures from the pool = offerings some clay figures, a smooth stone
+!case papers > table : the court case over the garden, spread so that she can see it whole = papers full depositions in piles, a stone on each
+case papers < front chair : Heem-Tolu, when she cannot sleep
+case papers ^ table lamp : the good one
+case papers > bookcase : every paper back to the first deed = papers full rolled deeds, copies
+garden seed > row stores 1.6 : seed in small sacks
+garden seed > low shelf : bulbs = stores full bulbs in sand
+garden seed > hanging basket : pods, drying
+spare beds > row household 1.6 : straw mats rolled and tied, for a night when nobody can leave
+spare beds > large crate : blankets
+spare beds > cloak pegs : nightshirts, all one size
+walls > tapestry : water, and something in it
+walls > small hanging : a rider's thanks, badly stitched
+walls > wall map : where the rootworms go, as far as she will say
+walls > tapestry : another, of reeds
+walls > cloak pegs : whatever got left
+walls > small hanging : a list of fares
+walls > small hanging : a pressed Hist leaf
+more > row household 1.8 : bundles for the next ride
+more > row stores 1.8 : food for the road
+more > row stores 1.6 : clay in tubs
+""")
+rows('Home21', """
+!fire > iron pot : his own supper, set at the edge
+oven side > firewood : oak, for the bread
+oven side > tool rail : peel, rake and brush
+oven side > row fuel 1.2 : more, he hates to run out
+!kneading bench > work bench : floured, with a dough under a cloth = kitchen full a big dough, a scraper, flour everywhere
+kneading bench > wall shelf : salt, honey, seed = kitchen some small crocks
+ledge * kitchen full : loaves proving in rows
+flour store > row stores 2 : flour off the floor on boards
+flour store > small barrel : yeast, warm by the wall
+cooling racks > standing shelf : this morning's = for sale full round loaves, some gone from the front
+cooling racks > low shelf : flat breads = for sale full flat breads in stacks
+bread to go out > row for sale 1.8 : baskets with a name on each
+bread to go out > slate : who owes
+!eating table > square table : small, he eats standing as often as not = kitchen some the loaf that split, butter
+eating table < front chair : Pullus Deeh, at noon, which is his evening
+eating table < left plain stool : the boy who carries, he is always early
+eating table ^ candle : he starts in the dark
+skewers and baskets > row household 1.4 : baskets back from the stall
+skewers and baskets > row kitchen 1 @1.5 : skewers and sieves
+!berth > bed : over the oven, warm all year
+bed side > small rug : rag
+own things > household chest : clean shirts and not much money
+own things > painting : a harbour, bought drunk
+clean aprons > row clothes 1.2 @1.5 : aprons, six the same
+clean aprons > washstand : he scrubs to the elbow
+sacks up from the damp > row stores 2.4 : flour that must keep dry
+sacks up from the damp > crate : dried fruit
+empty trays > row kitchen 1.4 : trays and tins
+empty trays > large crate : broken baskets, for kindling
+walls > pan rail : tins
+walls > small hanging : his guild paper
+walls > tool rail : cutters
+walls > tapestry : wheat, a gift from the miller
+walls > small hanging : days of the week, one loaf to each
+more > row stores 1.8 : rye
+more > row fuel 1.4 : kindling
+""")
+rows('Home22', """
+!fire > iron pot : sugar and milk, watched
+cook side > short firewood : driftwood
+stitcher's frame > cloth rack : a book stitcher's frame; it holds her shawls now
+stitcher's frame > row clothes .8 @1.5 : a stall apron and a straw hat
+ledge * household full : a wet pot, a brush, slip in a dish
+tea things > low cupboard : moon sugar at the back = kitchen some a brass pot, tiny cups
+tea things > small hanging : a moon, both faces
+!pots in straw > row for sale 2.4 : red clay from the Onkobra, stood in straw
+pots in straw > wall shelf : the small ones, and one with a thumb mark she will not sell = for sale full small cups and lamps
+!bedroll > bed : low, piled with shawls
+bed side > small rug : bright as she could find
+bed side > small chest #1 : takings; the key is in a pot, and she forgets which
+eating table > square table : half of it is price tags = kitchen some fish, a bowl of sugar, tags on strings
+eating table < front plain stool : Ri'shana, hers
+eating table < left plain stool : a neighbour, who has come to borrow
+eating table ^ candle : in one of her own lamps
+stall gear > row tools 1.2 : poles, an awning, a folding trestle
+stall gear > crate : straw
+walls > tapestry : a tent wall from home
+walls > small hanging : beads
+more > row for sale 1.2 : seconds, cheap
+""")
+rows('Home23', """
+fire > iron pot : cold; he eats on the road
+cook side > short firewood : a week's dust on it
+!eating table > square table : nothing on it is older than yesterday = kitchen few travel bread, an apple
+eating table < front plain stool : Faendir, seldom
+eating table ^ candle : new, hardly burnt
+!boots and cloak > cloak pegs : a cloak he can take without stopping
+boots and cloak > row clothes .8 @1.5 : a second cloak, wet
+boots and cloak > row household 1 : two pairs of boots, toes to the door
+!road map > wall map : every road he runs, with days marked on it
+road map > low shelf : dry food in measured bags = stores full travel bread, dried fruit, water skins
+packing bench > plain bench : Faendir, he laces his boots here
+packing bench > row stores 1.2 : a pack ready to go
+ledge * tools full : wax, seals, a strap being mended
+bow and quiver > weapon rack : one bow, unstrung, and arrows
+bow and quiver > shield : left by the last tenant; he does not use one
+!bed > bed : made tight, not slept in this week
+bed side > small rug : the only soft thing here
+own things > small chest : little enough to carry
+own things > small hanging : a leaf, from home
+letters by road > standing shelf : a shelf to a road = papers full letters in bundles
+letters by road > side table : the ones for tomorrow = papers some a bundle tied in red
+lost letters > row household 1 : a sack of letters for people who have gone
+lost letters > wall shelf : the ones he still means to try = papers some old letters
+letter chest > household chest #3 : letters with money in them; he has the key
+letter chest > wall lamp : he sorts at night
+walls > wall map : the coast
+walls > cloak pegs : a spare strap and a lantern
+walls > painting : a white tree, left by the last tenant
+more > row stores 1 : horse biscuit
+""")
+rows('Home24', """
+green wood > firewood : alder, still wet
+green wood > row fuel 1.4 : more of it, wherever there is floor
+!eating table > square table : pushed out of the way of the wood = kitchen some smoked eel, bread from the cookhouse, a jug
+eating table < front plain stool : Smokes-the-Eel, he smells of it
+eating table ^ candle : eel oil, and it spits
+gutting trough > bucket : heads
+gutting trough > plain stool : Smokes-the-Eel, half the day
+ledge * kitchen full : split eels, a thin knife, salt
+!smoked eels > hanging fish : done, and dark as wood
+smoked eels > hanging fish : done yesterday
+smoked eels > small barrel : packed in salt for upriver
+smoked eels > row for sale 1.2 : boxes for the stall
+!bedroll > bed : he no longer notices the smell
+bed side > small rug : reeds
+own things > small chest : one clean shirt, in cloth against the smoke
+own things > cloak pegs : an oilskin
+hooks and strings > row tools 1.4 @1.5 : hooks by size, knotted cord
+hooks and strings > small crate : lead weights
+second smoking > hanging fish : these take two days
+second smoking > row stores 1.2 : bark chips
+walls > tool rail : knives
+walls > small hanging : an eel, cut from tin
+more > row stores 1 : salt
+""")
+rows('Home26', """
+!fire > iron pot : porridge, what else
+cook side > short firewood : kept low; dust burns
+cook side > pan rail : a pan and a skimmer
+!quern bench > quern : it was cut for pepper and it still tastes of it
+quern bench > plain stool : Vibius Tsaxi, turning
+ledge * kitchen full : meal in bowls, coarse to fine
+sieves > row tools 1.2 @1.5 : sieves, coarse to fine
+sieves > small barrel : bran for the pigs
+eating table > square table : he wipes it and it is white again by noon = kitchen some flat bread, soft cheese
+eating table < front chair : Vibius Tsaxi, his
+eating table < left plain stool : a gardener, waiting for her flour
+eating table ^ candle : inside a glass, for the dust
+seed grain > row stores 2 : seed in, tagged by garden
+seed grain > small hanging : a sheaf, for luck
+!meal in sacks > row stores 1.8 : meal out, sewn shut
+meal in sacks > large crate : the big scale and its stones
+stall produce > row for sale 1.6 : gourds and beans for the stall
+stall produce > wall shelf : what the gardeners pay him in = for sale full eggs, peppers, honey
+!berth > bed : a sheet over it by day against the dust
+bed side > small rug : beaten every morning
+own things > household chest : clothes, all of them pale
+own things > cloak pegs : a hood for grinding
+seed drawers > chest of drawers : a seed to a drawer = household some paper twists of seed
+seed drawers > low shelf : the good years = stores full jars of seed
+seedlings > row household 1.6 : pots at the window
+seedlings > work bench : potting = tools some a dibber, soil, small pots
+dried gourds > row stores 1.4 : gourds, dry enough to rattle
+dried gourds > hanging basket : beans in the pod
+walls > tool rail : mallets and a dressing pick for the stone
+walls > tapestry : harvest
+walls > small hanging : the mill as it was
+walls > painting : an old miller, floured
+walls > small hanging : prices
+more > row stores 1.8 : barley
+more > row stores 1.6 : husks
+""")
+rows('Home27', """
+fire > iron pot : she forgets it and buys supper
+!sitting side > good chair : Earanwe, facing the door, a book open on the arm
+sitting side > woven rug : hers; it did not come with the house
+sitting side > short firewood : carried in by a pupil
+!potion bench > work bench : glass from home, set out like a dinner = tools full flasks, a burner, a small brass mortar
+potion bench > wall shelf : what must not be spilt = tools some stoppered bottles
+ledge * tools full : roots in water, a pestle, a stain
+rope left behind > row household 1.2 : the splicer's rope; she has asked twice for it to be gone
+rope left behind > small barrel : pitch, likewise
+!lesson table > long table : pupils on one side, she stands on the other = papers full primers, a slate, a scorched glove
+lesson table < front plain bench : a pupil, who has paid for ten lessons
+lesson table < back chair : Earanwe, when they are writing
+lesson table ^ table lamp : it burns blue and she says that is normal
+lesson table > ceiling lamp : over the page
+pupils' seats > plain bench : pupils, waiting their turn
+pupils' seats > row clothes 1 @1.5 : pupils' cloaks
+book wall > bookcase : for pupils to see, not to touch = papers full fine bindings
+book wall > bookcase : for pupils to touch = papers full primers with the corners gone
+book wall > tapestry : a tower by the sea
+dinner side > square table : laid properly for one = kitchen some a covered plate, one glass, a folded cloth
+dinner side < front chair : Earanwe, alone, on time
+dinner side ^ candle : two were too many
+!berth > good bed : sent for from Alinor at great cost
+bed side > woven rug : blue
+clothes > wardrobe : robes by season
+clothes > mirror : tall
+writing side > desk : reports to the Company, short ones = papers some a report, a seal, a letter home not sent
+writing side < front good chair : Earanwe, late
+writing side ^ table lamp : steady
+writing side > bookcase : hers, in order = papers full spell books
+!warded chest > household chest #5 : what the Company would like to know about; it opens to her voice, she says
+warded chest > small rug : with a circle woven in it
+warded chest > row household 1.2 : soul gems boxed in wool
+practice floor > straw post : more black than straw
+practice floor > straw post : the new one
+practice floor > row household 1.8 : wet sacks and buckets of sand
+practice floor > tub : water, always full
+walls > tapestry : a swan ship
+walls > painting : a sharp faced woman, her teacher
+walls > painting : cliffs
+walls > wall map : the sky in Hearthfire
+walls > tapestry : plain gold
+walls > small hanging : rules for pupils
+walls > shield : scorched, for practice
+walls > wall map : a circle, with parts named
+more > row household 1.8 : pupils' targets, stacked
+more > row stores 1.8 : reagents in jars
+more > row household 1.8 : trunks from the ship
+more > row household 1.6 : books not yet unpacked
+more > row stores 1.4 : charcoal
+""")
+rows('Home29', """
+!boots waiting > row household 2 : boots in pairs, a chalk mark on each toe
+boots waiting > row clothes 1 @1.5 : coats waiting for elbows
+!mending table > table : she works and eats at the same end = tools full good shears, patches, a bowl from the cookhouse
+mending table < front plain stool : Faustina Ree, hers; the leg is mended
+mending table ^ candle : she counts them
+wash trough > bucket : rags soaking
+wash trough > washstand : mended with wire
+own chest > household chest : patched at two corners, and it holds what patches are cut from
+own chest > small hanging : squares of everything she has ever mended
+!bedroll > bed : the cover is all patches
+bed side > small rug : plaited from what was too small to sew
+pilgrims' cloaks > row clothes 1.4 @1.6 : cloaks pilgrims left and never fetched
+padding and wraps > row household 1.4 : wadding, bandage rolls for the ring
+padding and wraps > small crate : buttons
+rags by colour > standing shelf : by colour, since she has the time = household full folded rags, red to blue
+rags by colour > row household .8 : a sack of white
+walls > small hanging : one of each stitch
+walls > cloak pegs : her own coat
+more > row household 1 : a heap of soles
+""")
+rows('Home30', """
+!fire > iron pot : stew he can leave all day
+cook side > firewood : he brings it back from the forge
+cook side > pan rail : pans he beat out himself
+old lamp bench > row household 1 : lamps nobody came back for
+old lamp bench > hanging lantern : one that works
+!ledge * tools full : lamps in pieces, a vice, a file, wire
+!eating table > square table : iron legs, his own = kitchen some meat, a heel of bread, a mug the size of a pot
+eating table < front chair : Gaxeel Ironhand, made for his weight
+eating table < left plain stool : his forge boy, on pay day
+eating table ^ table lamp : the best of the old lamps
+!shield wall > shield : banded, the first he was not ashamed of
+shield wall > crossed blades : his master's
+shield wall > low cupboard : he keeps his plates in it = household some a clean rag, polish
+iron from upriver > row stores 1.4 : bar and scrap
+iron from upriver > small barrel : quench oil
+oil jars > row stores 1.2 : lamp oil, left with the house
+!bed > bed : short of his feet by a hand
+bed side > small rug : a hide
+bed side > wall lamp : an old brass one
+river things > household chest : his clothes, and a net he means to use
+river things > row tools 1 @1.5 : rods and a fish spear
+river things > small hanging : scales painted on bark, from home
+tools brought home > row tools 1.6 @1.5 : hammers too good to leave
+tools brought home > work bench : he cannot leave it alone at night = tools full a half made buckle, a file, a small anvil
+drawings > side table : charcoal = papers full drawings of hinges, blades, one of a bird
+drawings > painting : a gate he would like to make
+walls > tool rail : files
+walls > shield : dented, not his work, kept as a warning
+walls > small hanging : a tally of blades made
+more > row stores 1.2 : hinges in a box
+""")
+rows('Home31', """
+fire > iron pot : tea, black
+tea side > short firewood : and spoiled sheets to start it
+!eating table > square table : cleared once a day = kitchen few a cup, a plate over a plate
+eating table < front chair : Lucan Severinus, between copies
+eating table ^ candle : short
+deeds to return > low shelf : due back at the hall, and one is late = papers full deeds in ribbon
+deeds to return > row household .8 : a bag of spoilt paper
+!his own desk > desk : his own work, face down when someone knocks = papers full rubbings, a lens, notes in a small hand
+his own desk < front plain stool : Lucan Severinus, the happiest hour
+his own desk ^ candle : the better oil goes on this side
+!court desk > desk : squared off, dull = papers some a deed, a ruler, a clean copy
+court desk < front chair : Lucan Severinus, mornings
+court desk ^ table lamp : the court pays for the oil
+rubbings > wall map : a whole lintel, taken in four sheets
+rubbings > row household 1.2 : rolls stood in a crock
+rubbings > small hanging : a hand, or a leaf; he changes his mind
+!berth > bed : papers under the pillow
+bed side > small rug : inky at one corner
+clothes > wardrobe : one court gown, four shirts
+rolled rubbings > row household 1.4 : tubes, chalked by place
+rolled rubbings > easel : one he is joining up
+bookcase > bookcase : dictionaries of a language nobody speaks = papers full old books, slips in every page
+bookcase > small hanging : an alphabet, with gaps
+broken lintel pieces > row household 1.4 : stone, wrapped in blankets
+broken lintel pieces > side table : the piece he looks at = offerings few one carved stone, a brush
+walls > wall map : a rubbing of a door
+walls > small hanging : letters of an old alphabet
+walls > painting : a ruin, drawn on the spot
+more > row household 1 : tubes
+""")
+rows('Home32', """
+!fire > iron pot : barrack stew, the only thing he can cook
+sitting side > chair : Captain Severus Arrius, straight backed
+sitting side > small rug : regiment red
+kitchen bench > low cupboard : one of each thing, washed = kitchen some a plate, a cup, a loaf under a bowl
+ledge * kitchen few : a knife, a board, scrubbed
+firewood > firewood : stacked by length
+firewood > row fuel 1.2 : tomorrow's
+!report table > table : bare but for the day's report = papers few one report, squared to the edge
+report table < front chair : Captain Severus Arrius, facing the door
+report table < back plain stool : a watchman, who does not stay long
+report table ^ table lamp : trimmed
+!bay map > wall map : pins for boats, a black one for each he has lost
+bay map > low shelf : tide books = papers full tide tables, watch lists
+bay map > row household 1 : flags
+!weapon wall > weapon rack : six places, one sword
+weapon wall > shield : the watch's
+weapon wall > crossed blades : his first two
+weapon wall > straw post : he still does his hour
+dinner side > square table : one plate = kitchen few a plate, salt
+dinner side < front chair : Captain Severus Arrius, at six
+dinner side ^ candle : straight
+dinner side > row stores 1 : dry stores, in date order
+!bunks > bed : corners you could cut yourself on
+bed side > household chest : everything folded to one size
+bed side > small rug : square to the bed
+uniform > wardrobe : two uniforms, one mourning band
+uniform > row clothes .8 @1.5 : the wet one
+letters home > desk : a letter begun eleven times = papers some a letter, a small portrait
+letters home < front chair : Captain Severus Arrius, on Sundas
+letters home ^ candle : low
+!armour stand > armour stand : polished, standing as he would
+armour stand > row tools .8 @1.5 : straps, brushes, oil
+empty bunks > row household 2 : five men's bedding, rolled, never sent for
+empty bunks > row household 1 @1.5 : five empty hooks with one helmet
+walls > wall map : the city's posts
+walls > shield : old, with a name under the rim
+walls > painting : a troop, with seven gone
+walls > tapestry : the Empire's dragon
+walls > small hanging : standing orders
+more > row stores 1.4 : lamp oil
+more > row household 1.4 : winter blankets
+""")
+rows('Home33', """
+fire > iron pot : left by a woman who comes in the mornings
+!fireside chair > good chair : Hortensia Vel, its back to the papers
+fireside chair > woven rug : dark blue, worn to a path
+fireside chair > side table : for a glass = household few a glass, a book face down
+pantry bench > low cupboard : plain food, good plates = kitchen some bread, cold fowl under a cover
+ledge * kitchen some : a dish of pears, plates
+wine > row stores 1.4 : wine, more than a guest would remark on
+wine > small barrel : brandy
+!case table > long table : the case, in piles, a season old = papers full depositions in five piles, a dried cutting in a jar
+case table < front chair : Hortensia Vel, when she gives up on the chair
+case table ^ table lamp : left burning again
+crates never unpacked > row stores 1.8 : from the last posting
+crates never unpacked > large crate : it has a cloth on it and does as a table
+!law books > bookcase : used = papers full law books with slips in them
+law books > bookcase : inherited = papers full tall old law books
+law books > painting : a judge, not a kind one
+dinner table > square table : laid by someone else = kitchen some a covered plate, one glass
+dinner table < front chair : Hortensia Vel, late
+dinner table < back chair : her clerk, once a week
+dinner table ^ candle : good wax
+!berth > good bed : carved, came with the office
+bed side > woven rug : plain
+robes > wardrobe : three robes, black, and one green dress
+robes > mirror : small, hung high
+private letters > desk : locked drawer = papers some letters tied in tape
+private letters < front chair : Hortensia Vel, not often
+private letters ^ candle : half burnt
+dressing side > chest of drawers : linen = household some a brush, pins, a sleeping draught
+dressing side > small rug : by it
+old judge's things > row household 1.6 : his boxes; nobody has come
+old judge's things > good chair : nobody, the old judge's; she has never sat in it
+old judge's things > tapestry : a hunt, his taste
+walls > painting : a lake
+walls > tapestry : scales and a sword
+walls > painting : a woman in grey
+walls > small hanging : an oath, framed in cloth
+walls > tapestry : plain green, for the draught
+more > row household 1.6 : trunks
+more > row stores 1.4 : oil and candles
+""")
+
+rows('Home34', """
+!fire > iron pot : fish and rice, kept at the back
+cook side > short firewood : offcuts burn fast
+cook side > pan rail : one pan, one sieve she wove
+ledge * tools full : withies soaking, a bodkin, a knife with a wrapped blade
+soaking trough > bucket : for topping up
+withies > row stores 1.8 : withies, peeled and not
+withies > tall jar : the thin ones for handles
+!weaving floor > plain stool : Neeta Kur, low, with room for a basket between her knees
+weaving floor > rush rug : her own work, to save her feet
+weaving floor > basket : half made, its ribs standing up
+weaving floor > hanging basket : the pattern
+herbs to sell > row for sale 1.2 : herbs, in baskets that cost more than the herbs
+herbs to sell > drying elves ear : a pilgrim asked for it
+!finished baskets > row for sale 1.8 : small to large
+finished baskets > hanging basket : the smallest
+finished baskets > wall shelf : lids = for sale full lids and trivets
+eating table > square table : reed ends swept to one side = kitchen some rice, a fish, a jug
+eating table < front plain stool : Neeta Kur, hers
+eating table < left plain stool : a neighbour, who brings the herbs
+eating table ^ candle : in a holder of twisted reed
+!berth > bed : a woven mat under the mattress
+bed side > small rug : red and undyed reed
+own things > household chest : clothes, with a basket for each kind
+own things > small hanging : her mother's knot
+dyed reed > row stores 1.6 : red, black and green reed, in hanks
+dyed reed > row household 1 @1.6 : hanks drying
+brought from Hixinoag > row household 1.4 : baskets from home, not for sale
+brought from Hixinoag > small chest : letters, and a lump of home clay
+big baskets > row stores 1.8 : eel baskets as tall as a child
+big baskets > large crate : handles
+walls > small hanging : a sampler of weaves
+walls > tapestry : woven grass, a wedding piece
+walls > tool rail : bodkins and shears
+walls > hanging basket : more
+walls > small hanging : a fish in split cane
+more > row stores 1.6 : willow, from upriver
+more > row for sale 1.4 : seconds
+""")
+rows('Home35', """
+!coffee side > side table : coffee, the one thing he does slowly = kitchen some a brass pot, a tiny cup
+fire > iron pot : hot water
+coffee side > small rug : for sitting on
+coffee side > short firewood : a small neat stack
+net bench > tool rail : the last tenant's needles
+ledge * tools some : a whetstone, an oil bottle, a net needle nobody has moved
+!eating table > square table : clean = kitchen few flat bread, dates
+eating table < front plain stool : Hamid al-Tarik, back to the wall
+eating table ^ candle : one
+twine chest > household chest : twine; he has looked and shut it again
+twine chest > cloak pegs : a travelling cloak, a head cloth
+!berth > bed : a blanket pulled flat
+bed side > small chest #2 : his pay; the key is round his neck
+prayer carpet > small rug : small, red, and facing the right way
+prayer carpet > wall lamp : pierced brass, from Sentinel
+prayer carpet > small hanging : a line of fine writing
+!sword rack > weapon rack : three swords, one wrapped
+sword rack > crossed blades : practice ones
+sword rack > armour stand : light mail
+old nets > row stores 2 : nets in heaps
+old nets > hanging net : left to dry a year ago
+old nets > hanging net : another
+old nets > small barrel : floats
+old nets > large crate : lead weights
+net loft > hanging net : grey with dust
+net loft > hanging net : with the holes half mended
+net loft > row stores 2.4 : cork, rope and rotten line
+net loft > row tools 1.2 @1.5 : wooden needles
+walls > tapestry : the only thing he bought here
+walls > small hanging : a number painted by the last tenant
+walls > tool rail : gaffs
+walls > shield : round, scarred
+walls > cloak pegs : oilskins, not his
+walls > tool rail : more needles
+walls > small hanging : tide marks in chalk on a board
+walls > tapestry : an old sail
+more > row stores 2.4 : old rope
+more > row stores 2 : cork
+more > row stores 2 : nets, rolled
+more > row household 1.6 : a broken boat seat and oars
+more > row stores 2 : sailcloth
+""")
+rows('Home36', """
+fire > iron pot : broth, sent in
+!sitting side > good chair : Aurelia Hul-Keeth, closest to the warmth
+sitting side > small rug : fine
+sitting side > short firewood : in a brass box
+spice boxes > low cupboard : inlaid boxes, a gift at each birth = household some small inlaid boxes
+petitioners > settle : a petitioner, on hard cushions
+petitioners > painting : the council, forty years ago
+!dinner table > table : laid for two and used by one = kitchen some two places, one untouched
+dinner table < front chair : Aurelia Hul-Keeth, hers
+dinner table < back chair : nobody, it is her mother's place and it is still laid
+dinner table ^ candle : silver
+ink trough > side table : she washes her own pens = papers some pens drying, a cake of ink
+ink trough > small hanging : a family crest
+!family cabinet > show case #2 : portraits, a ring, her mother's comb; she has the key
+family cabinet > painting : all of them
+!berth > good bed : dark wood, high at the head
+bed side > small rug : silk
+reading chair > good chair : Aurelia Hul-Keeth, with the river under the window
+reading chair > standing lamp : tall, by her shoulder
+council papers > standing shelf : this year's = papers full council papers, tied by month
+bookcase > bookcase : histories = papers full histories, two of them by her
+writing side > desk : speeches = papers some a speech with half of it struck out
+writing side < front chair : Aurelia Hul-Keeth, early
+writing side ^ table lamp : green glass
+clothes > wardrobe : grey, and one red for sittings
+clothes > mirror : old glass
+walls > tapestry : the city, in thread
+walls > painting : her mother, young
+walls > small hanging : a pressed flower, framed
+more > row household 1 : boxes of old papers
+""")
+rows('Home37', """
+!fire > iron pot : glue, and next to it soup; she has mixed them up once
+cook side > short firewood : and old soles
+eating table > square table : swept, not wiped = kitchen some bread, a pickle jar, tacks
+eating table < front chair : Uta-Meeh, hers
+eating table ^ candle : smoky
+!boots for the watch > row for sale 1.6 : twelve pairs the same, in two lines
+boots for the watch > slate : who has paid
+hides > row stores 1.4 : hides, rolled
+hides > cloth rack : one stretched
+!boot bench > plain stool : Uta-Meeh, worn to her shape
+ledge * tools full : a boot at every stage, awls, wax, an iron last
+wall of lasts > row tools 1.4 @1.6 : lasts, a name on each
+wall of lasts > low shelf : more lasts = tools full wooden feet in pairs
+!berth > bed : plain
+bed side > small rug : sheepskin
+own things > household chest : and boots on it, her own worst pair
+own things > cloak pegs : a leather apron
+finished pairs > standing shelf : waiting to be fetched = for sale full shoes in pairs
+finished pairs > side table : one very fine pair, ordered by nobody = for sale few red shoes
+thread and wax > row tools 1 @1.5 : hanks of thread
+thread and wax > low shelf : = tools full wax, buckles, laces in coils
+hides to season > row stores 1.4 : hides that want another month
+hides to season > small barrel : bark liquor
+walls > tool rail : knives
+walls > small hanging : a boot, painted, an old shop sign
+walls > tapestry : hide, tooled all over
+more > row stores 1 : scraps
+""")
+rows('Home38', """
+!fire > iron pot : eel, again
+cook side > short firewood : driftwood off his own bank
+cook side > pan rail : a wide flat pan
+!eating table > square table : receipts on a spike in the middle of it = kitchen some fried eel, bread, a spike of papers
+eating table < front chair : Tavius Sharp-Tooth, chewing and reading
+eating table < left plain stool : a customer, who hears about the toll
+eating table ^ candle : he counts by it
+scales > side table : a scale with a thumb mark on it = tools some a scale and weights
+scales > slate : prices, rubbed out twice today
+!salt fish > row for sale 1.6 : boxes of salt fish
+salt fish > hanging fish : the good ones
+eel trough > tub : live ones, turning over
+eel trough > bucket : ice melt
+eel trough > tool rail : nets on short poles
+!barrels > store barrel : eels in brine
+barrels > small barrel : eels in oil
+barrels > row stores 1 : salt
+!bed > bed : damp, whatever he does
+bed side > small rug : sacking
+own things > household chest : clothes in cedar shavings
+own things > cloak pegs : oilskins and one good hat
+toll receipts > desk : a complaint, fifth draft = papers full receipts in piles by month, a letter
+toll receipts < front plain stool : Tavius Sharp-Tooth, nightly
+toll receipts > low shelf : earlier years = papers full receipts, boxed
+spare baskets > row household 1.4 : eel baskets, lids off
+larder chest > small chest : ham, away from the smell
+larder chest > row stores 1 : onions, flour
+walls > wall map : the river, with every landing and its toll
+walls > small hanging : the largest eel, traced
+walls > painting : a boat he had to sell
+more > row stores 1 : ropes
+""")
+rows('Home40', """
+fire > iron pot : he has it brought in
+!sitting side > good chair : Drusus Faleria, his; it sees the door and the bed
+sitting side > short firewood : enough
+sitting side > small rug : somebody's
+bargain table > square table : nothing on it until you put something there = papers few a slip of paper, face down
+bargain table < front plain stool : a visitor, who sits lower than he does
+bargain table ^ candle : on the visitor's side
+linen chest > household chest #2 : towels on top; he has the key
+linen chest > small hanging : the wash room's old rules
+!other people's things > standing shelf : no labels = household full a clock, a flute, one boot, a sealed jar
+other people's things > row household 1.6 : bags and boxes, none of them his
+other people's things > wall shelf : small things of worth = household full rings in a saucer, a knife, spectacles
+!bedroll > bed : a clear line to the door
+bed side > small rug : over the loose board
+ledge * household some : a razor, a basin, a clean shirt folded
+wash trough > mirror : he can see behind him in it
+locked shelf > strongbox #5 : what is owed; he has the only key
+locked shelf > cloak pegs : four coats, four sizes
+walls > painting : a stranger's grandmother
+walls > small hanging : a pilgrim badge or two
+more > row household 1 : more bags
+""")
+rows('Home41', """
+fire > iron pot : beans
+wraps drying > row clothes 1 @1.6 : wraps, washed pink
+wraps drying > short firewood : split for exercise
+!eating table > square table : she eats for two = kitchen full a mound of rice, fish, sugar in a twist
+eating table < front plain stool : Khajiit-Who-Strikes, one foot on the rung
+eating table ^ candle : short
+!the one cup > side table : where it can be seen from the door = offerings few one dented cup, polished
+the one cup > small hanging : the bill for that fight
+!straw post > straw post : the stuffing is out on her good side
+straw post > row household 1 : spare straw, sewn into sacks
+straw post > shield : for somebody else to hold
+liniment bench > plain stool : Khajiit-Who-Strikes, afterwards
+ledge * household full : liniment, a basin, needle and gut, torn linen
+practice weapons > weapon rack : wood, all of it chipped
+practice weapons > crossed blades : blunt
+!beds > bed : she falls into it
+bed side > small rug : moons on it
+own things > household chest : one silk shirt, for when she wins
+own things > cloak pegs : a hooded cloak
+caravan keepsakes > low table : = offerings some a bell, a braid of horse hair, sand in a bottle
+caravan keepsakes > woven rug : from the tent she was born in
+spare beds > row household 1.4 : mats for fighters who cannot get home
+spare beds > row clothes .8 @1.5 : their coats
+wraps chest > small chest : clean wraps, rolled
+wraps chest > hanging cloth : more, drying
+walls > tapestry : a tent door
+walls > small hanging : a list of names, four crossed through
+walls > painting : a fighter she hopes to meet
+more > row stores 1 : rice and beans
+""")
+rows('HomeWeaver', """
+!fire > iron pot : lentils
+cook side > short firewood : kept well away
+eating table > square table : a cloth on it, her own = kitchen some lentils, bread in a napkin
+eating table < front chair : Gemma Ruso, hers
+eating table < left plain stool : a neighbour's girl, who winds for her dinner
+eating table ^ candle : for eating only, never by the loom
+flax by the door > row stores 1.4 : flax as it comes, in stooks
+flax by the door > tub : some of it steeping
+!loom > loom : a sheet half done on it
+loom side > plain stool : Gemma Ruso, at the loom
+loom side > spinning wheel : for the girl who winds
+loom side > basket : bobbins
+!yarn wall > row household 1.4 @1.6 : hanks, by weight
+yarn wall > low shelf : = stores full spools and cones
+!berth > bed : the best sheets in the ward
+bed side > small rug : rag, from thrums
+own things > household chest : her wedding linen
+own things > cloak pegs : a shawl
+!folding table > table : big enough for a sheet = household full folded linen, an iron, a sprig
+folding table > ceiling lamp : over the fold
+finished linen > standing shelf : away from the smoke = for sale full folded sheets, tied with tape
+finished linen > household chest #1 : the fine stuff; she has the key
+orders for the baths > row for sale 1.4 : towels in tens
+orders for the baths > slate : what the baths owe
+walls > tapestry : her masterpiece, twenty years old
+walls > small hanging : a pattern
+walls > small hanging : another, never finished
+walls > tool rail : combs and shuttles
+more > row stores 1.2 : tow, for stuffing
+""")
+rows('HomeDyer', """
+!fire > iron pot : food, and marked so
+cook side > short firewood : a good deal goes under the vat
+eating table > square table : red rings on it = kitchen some a pie, a cup that will never be clean
+eating table < front plain stool : Dyes-Her-Hands, hers
+eating table ^ candle : she matches colour by day only
+linen to dye > row stores 1.4 : white linen from the weaver
+linen to dye > basket : with a tag
+wet cloth > hanging cloth : red, dripping
+wet cloth > hanging cloth : a second time through
+wet cloth > row household 1 : buckets
+!vat side > plain stool : Dyes-Her-Hands, stirring, on it to reach
+vat side > bucket : for the drain
+vat side > tool rail : paddles, each a colour
+!berth > bed : red finger marks on the post
+bed side > small rug : her first good red
+own things > household chest : clothes, none of them white
+own things > cloak pegs : a leather apron
+!colour samples > side table : = for sale full squares of cloth in order, light to dark
+colour samples > row for sale 1.2 @1.6 : skeins, light to dark
+mordant jars > standing shelf : out of reach of anyone's children = stores full jars of alum and iron, sealed
+mordant jars > tall jar : stale, on purpose
+!madder and weld > row stores 1.8 : roots and yellow stalks, dry
+madder and weld > wide jar : ground
+drying loft > hanging cloth : red
+drying loft > hanging cloth : yellow
+drying loft > hanging cloth : a mistake, and rather good
+drying loft > row household 1.2 : pegs and poles
+walls > tapestry : every red she can make
+walls > small hanging : a hand print
+walls > tool rail : tongs
+walls > small hanging : a bird, in weld yellow
+more > row stores 1.4 : madder, unpacked
+more > row household 1.2 : cloth to send back
+""")
+rows('HomeCastleBankFactors', """
+!brazier side > small stove : the house has no chimney of its own
+brazier side > short firewood : by the basket
+cargo samples > row for sale 1.4 : a bag from every hold
+cargo samples > row stores 1 : cocoa and copal
+!dinner table > square table : they talk about food here = kitchen some two plates, a dish with a lid
+dinner table < front chair : Nuxal-Tei, the factor
+dinner table < back chair : Varro Hixeet, her partner
+dinner table ^ candle : between them
+!ledge * papers full : her ledgers, open, in the light
+her ledgers > plain stool : Nuxal-Tei, sideways to the window
+!customs chest > household chest #4 : customs seals and what was taken; only he has the key and she has never asked
+customs chest > small hanging : the harbour's seal
+!his desk > side table : squared off = papers some a seal press, a tide book
+his desk > wall map : the anchorage
+!family-bed > bed : hers
+second bed > bed : @Varro Hixeet, he is up before the tide
+bed side > small rug : shared
+clothes > cloak pegs : two coats of office
+clothes > chest of drawers : hers above, his below = household some a comb, a badge
+window seat > plain bench : Nuxal-Tei, watching for a sail
+window seat > small rug : a cushion's worth
+gifts from captains > low shelf : none of it was asked for = offerings full shells, a carved whale, a bottle
+gifts from captains > row household 1 : more in boxes
+walls > painting : a boat they came home in
+walls > small hanging : signal flags
+walls > tapestry : a harbour
+more > row stores 1 : tea
+""")
+rows('HomeCastleBankTallyHouse', """
+firewood > firewood : shared, and argued over
+firewood > row stores 1.4 : two of everything, each marked
+!brazier side > small stove : lit by whoever is home first
+brazier side > iron pot : Wets-the-Ink's turn to wash it
+!eating table > square table : a line of ink across the middle = kitchen some two bowls, one washed
+eating table < front chair : Wets-the-Ink, on the stained side
+eating table < back chair : Yusra at-Hadri, on the clean one
+eating table ^ candle : Yusra's
+!ledge * papers full : pens, blots, a page she has ruined
+ink-stained desk > plain stool : Wets-the-Ink, on a stained one
+!tally chest > household chest #3 : tallies, bank business; each has a key
+tally chest > slate : who paid for what
+old folios > standing shelf : borrowed from the bank = papers full folios
+!paired-bunks > bunk : one above the other, and Yusra has the top
+two beds > small rug : Yusra's, beaten weekly
+Yusra's things > small chest : folded
+Yusra's things > mirror : clean
+Yusra's things > low shelf : in height order = household full jars, books, a comb
+washing > hanging cloth : shirts, some of them grey
+washing > washstand : scrubbed by Yusra
+!neat desk > side table : columns = papers some a ruled page, one pen
+neat desk > plain stool : Yusra at-Hadri, straight
+Wets-the-Ink's things > row household 1.2 : a heap
+Wets-the-Ink's things > cloak pegs : everything she owns, on the same peg
+walls > small hanging : a prayer, Yusra's
+walls > painting : a crooked boat, by Wets-the-Ink
+walls > wall map : Taneth
+more > row household 1 : boxes neither will unpack
+""")
+rows('HomeUpperGateEelSeller', """
+!eel tubs > tub : live eels
+eel tubs > tub : more, smaller
+eel tubs > bucket : for changing the water
+!brazier side > brazier : charcoal, when there is some
+brazier side > crate : their table = kitchen some two bowls of eel, one spoon
+brazier side > plain stool : Neetra-Ussa, by the heat
+brazier side > plain stool : Okeel-Wan, on the other side of the crate
+wet traps > hanging net : dripping
+wet traps > row tools 1.2 : traps in a stack
+!trap mending > plain stool : Neetra-Ussa, for the light
+ledge * tools full : split cane, twine, a trap with its side out
+!family chest > small chest : all they have, and room to spare
+family chest > small hanging : a fish bone, on thread
+selling baskets > row for sale 1.2 : baskets with wet cloths over
+selling baskets > hanging fish : what did not sell
+!family-bed > bed : with every blanket they own
+second bed > bed : @Okeel-Wan, a door once, with straw
+bed side > rush rug : for both
+oilskins > cloak pegs : one good, one mended past mending
+net twine > row stores 1 : twine in balls
+net twine > plain stool : Okeel-Wan, evenings
+from Giovesse > low table : = offerings some a painted egg, a shell, a drawing of a house
+from Giovesse > row household 1 : what they carried here
+walls > small hanging : sacking, over a crack
+walls > tool rail : gaff and hand net
+walls > small hanging : a child's shirt, kept
+more > row stores 1 : cane
+""")
+rows('HomeUpperGateHerbDryer', """
+fresh cut > row stores 1.4 : cut today, wet
+fresh cut > bucket : stems in water
+fresh cut > drying elves ear : the first of it, up already
+!brazier side > small stove : for a slow dry heat
+brazier side > short firewood : clean wood
+!eating table > square table : leaves get into everything = kitchen some flat bread, green cheese
+eating table < front plain stool : Tsalla-Mei, hers
+eating table < back plain stool : Hul-Xeeth, who turns the leaves
+eating table ^ candle : in a glass
+!ledge * stores full : leaves in one layer, to be turned at noon
+turning sill > drying frost mirriam : above it
+family chest > household chest : clothes for two, smelling of sage
+family chest > small hanging : two hands, stitched
+!dried and tied > row for sale 1.2 : bunches, by the dozen
+dried and tied > drying elves ear : ready
+!family-bed > bed : nothing over it
+second bed > bed : @Hul-Xeeth, nothing over it either
+bed side > small rug : woven grass
+string and sacking > row stores 1 : sacking, string in balls
+upper sill > plain stool : Tsalla-Mei, picking over
+upper sill > side table : = stores full stripped leaves
+winter herbs > drying frost mirriam : for the cold months
+winter herbs > drying elves ear : likewise
+winter herbs > low shelf : = stores full sealed jars
+walls > small hanging : a leaf chart
+walls > tool rail : small sickles
+walls > tapestry : a field in flower
+more > row stores 1 : stalks for the fire
+""")
+rows('HomeCastleGateTollHouse', """
+!broken seals > slate : Teeka-Vel's broken seals, pinned in rows with the owner's name
+broken seals > row household 1.2 : boxes of more
+broken seals > side table : = papers some seals, a lens, a pot of glue
+!brazier side > small stove : shared
+brazier side > short firewood : taken in toll
+!eating table > square table : they eat in turns = kitchen some soup under a plate, a note
+eating table < front chair : Marcia Tullus, at six
+eating table < back chair : Teeka-Vel, at ten
+eating table ^ candle : left lit for the other
+!ledge * papers full : coin in piles of ten, a tally book
+counting desk > plain stool : Marcia Tullus, no one speaks to her while she counts
+!tally chest > household chest #4 : the toll money; it wants both their keys
+tally chest > small hanging : the table of tolls
+!paired-bunks > bunk : both can see down the stair from it
+two beds > small rug : worn at one side
+clothes > cloak pegs : gate coats
+clothes > chest of drawers : a drawer each = household some a whistle, a comb
+lanterns > row tools 1 @1.6 : gate lanterns, trimmed
+lanterns > low shelf : = tools full oil, wicks, glass
+seal books > side table : = papers full books of seals, true ones
+seal books > plain stool : Teeka-Vel, comparing
+eel basket tallies > row stores 1.8 : tally sticks by the bundle
+eel basket tallies > low shelf : = papers full tally books, damp
+eel basket tallies > basket : one, held as evidence
+gate gear > weapon rack : two spears for show
+gate gear > row tools 1.8 : chain, a lock, a lamp hook
+gate gear > large crate : festival bunting
+confiscated bales > bale : cloth, undeclared
+confiscated bales > bale : cloth that was declared as onions
+confiscated bales > row stores 1.4 : what nobody has claimed
+walls > tapestry : the city arms
+walls > wall map : the roads in
+walls > shield : the gate's
+walls > small hanging : fines
+walls > cloak pegs : wet things
+walls > tool rail : hooks
+walls > small hanging : a calendar of market days
+more > row stores 1.6 : bales
+more > row household 1.4 : lost property
+more > row stores 1.4 : barrels of lamp oil, small
+""")
+rows('Shopfloor', """
+!behind the counter > standing shelf : small and stealable things, at his back = for sale full needles, knives, spice, buttons in jars
+behind the counter > small chest #3 : takings; the key is on his belt
+behind the counter > plain stool : Titus Faenius, when it is quiet
+customers > small rug : worn through by the counter
+red clay pottery > standing shelf : from the delta = for sale full red bowls and jugs, largest at the bottom
+red clay pottery > row for sale 1.2 : big pots
+!cloth and rope > cloth rack : bolts
+cloth and rope > row for sale 1.2 : rope by the coil
+!tools and torches > row for sale 1.6 @1.6 : spades, saws, torches
+tools and torches > row for sale 1.4 : buckets, a plough share, torches in a tub
+tools and torches > low shelf : = for sale full lamps, hinges, nails by the scoop
+provisions > low shelf : = for sale full salt, hard cheese, dried fruit
+provisions > hanging meat : ham
+!barrels > store barrel : ale
+barrels > small barrel : pickled fish
+barrels > row for sale 1 : apples, and some better apples
+stock on the turn > crate : not yet priced
+!own chest > household chest #1 : four generations of good shirts
+bed side > small rug : from stock
+bed side > good bed : his grandfather's
+own table > square table : he eats when he shuts = kitchen some a pie, ale
+own table < front chair : Titus Faenius, his
+own table < left chair : his brother, held at Slough Point; it is kept for him
+own table ^ candle : from stock
+for his brother > side table : a basket packed again each week = offerings some warm socks, a cake, a letter
+for his brother > cloak pegs : his brother's coat
+order books > desk : = papers full order books, a list that says who owes
+order books < front plain stool : Titus Faenius, after closing
+order books ^ table lamp : good
+old stock > row household 1.2 : what never sold, back to his great grandmother
+old stock > large crate : hats
+walls > painting : the shop, a hundred years ago
+walls > slate : no credit, and four exceptions
+walls > tapestry : a remnant
+walls > small hanging : the founder's licence
+walls > cloak pegs : aprons
+walls > tool rail : ladles and scoops
+more > row stores 1.6 : flour and beans
+more > row for sale 1.4 : baskets
+more > row stores 1.4 : things to unpack
+more > row for sale 1.4 : boots
+""")
+rows('SmithyShop', """
+!forge side > anvil : an arm's length from the fire
+forge side > tool rail : tongs and hammers
+forge side > tub : to quench in
+grindstone > grindstone : the wheel is his, the frame was here
+grindstone > bucket : water for the stone
+coal and scrap > row fuel 1.2 : coal
+coal and scrap > small crate : scrap
+!armour bench > armour bench : the Company's banded shield, half made
+armour bench > tool rail : rivets and shears
+!sales rail > weapon rack : for sale, all plain, all sound
+sales rail > shield : for sale
+sales rail > armour stand : a chest piece somebody ordered and did not fetch
+!blades waiting > row for sale 1.2 @1.5 : fighters' blades, a tag on each
+blades waiting > small barrel : more, points down
+bar iron > row stores 1.4 : bars by thickness
+bar iron > small hanging : his mark, and his price
+walls > crossed blades : not for sale
+walls > slate : jobs, in order
+walls > shield : dented, brought in to be saved
+walls > cloak pegs : leather aprons
+more > row stores 1 : charcoal
+more > row tools 1 @1.6 : moulds and old horseshoes
+""")
+rows('HomeHerbalist', """
+!stove side > iron pot : a syrup, stirred when she passes
+stove side > short firewood : dry
+!behind the counter > standing shelf : what must be asked for = for sale full stoppered bottles
+behind the counter > plain stool : Meeh-Sei, seldom
+!stock jars > standing shelf : by complaint, not by name = for sale full jars with drawn labels: a head, a stomach, a foot
+stock jars > tall jar : bark
+stock jars > wide jar : leeches, with a cloth tied over
+customers > plain bench : the sick, waiting
+customers > small rug : easy to wash
+baskets from Hixinoag > row stores 1.6 : came this morning, wet
+baskets from Hixinoag > drying elves ear : up first
+!alchemy bench > alchemy set : anyone may use it, for a coin
+alchemy bench > wall shelf : clean glass = tools some flasks, a sieve
+wash trough > bucket : muddy roots
+!drying lines > drying frost mirriam : a week old
+drying lines > drying elves ear : a day old
+drying lines > hanging basket : flower heads
+cut and tied > work bench : = stores full bundles, string, a small sickle
+cut and tied > row for sale 1 : ready for the stall
+!single-bed > bed : plain
+!own chest > household chest : linen
+bed side > small rug : undyed
+own table > square table : nothing green on it = kitchen some bread, a boiled egg
+own table < front chair : Meeh-Sei, hers
+own table ^ candle : unscented
+clothes > wardrobe : three smocks, one dress
+books > bookcase : herbals, two that contradict each other = papers full herbals, notes
+books > small hanging : a chart of the body, wrong in two places
+roots in sand > row stores 2 : boxes of sand with roots in
+empty jars > row household 1.6 : jars, washed
+empty jars > large crate : corks
+walls > tapestry : plain weave, to keep the room warm
+walls > painting : hills, not a marsh
+walls > small hanging : hours, and what she will not treat
+walls > cloak pegs : smocks
+walls > tool rail : sieves
+walls > small hanging : thanks, from a mother
+more > row stores 1.6 : dry stalks
+more > row household 1.4 : baskets to go back
+more > row stores 1.4 : honey
+""")
+rows('Home25', """
+fire side > firewood : good logs
+fire side > good chair : a client, one of some standing
+bench by the window > plain bench : callers, before they are called
+bench by the window > plant pot : healthy
+callers > woven rug : the way to the counter
+!counter > counter : nothing on it but a scale and a bell = papers few a scale, a bell
+counter > ceiling lamp : straight down on the coin
+!strongbox > strongbox #5 : the bank; Flavia Castellan has the key and there is no second
+strongbox > large crate : iron strapped, for coin going out
+folios > bookcase : every account since the bank opened = papers full tall ledgers
+folios > low shelf : this year = papers full ledgers with ribbons
+ledge * papers full : forms, sand, a tray of worn pens
+coin table > square table : coins to be weighed = papers some coin in trays, a small scale
+coin table < front plain stool : Yusra at-Hadri, mornings
+coin table ^ table lamp : bright
+!Yusra's desk > desk : columns = papers some a page of columns, a ruler laid true
+Yusra's desk < front chair : Yusra at-Hadri, straight
+Yusra's desk ^ candle : trimmed
+!Wets-the-Ink's desk > desk : spattered = papers full blots, crumpled sheets, three open bottles
+Wets-the-Ink's desk < front chair : Wets-the-Ink, on one leg of it
+!her desk > desk : hers, squared off = papers some one file, one pen
+her desk < front good chair : Flavia Castellan, she looks at them over it
+her desk ^ table lamp : brass
+ledgers > bookcase : closed accounts = papers full ledgers
+meeting table > long table : where loans are refused = papers some a contract, water glasses
+meeting table < front chair : a borrower, facing the window
+meeting table < front> chair : a borrower's brother
+meeting table < back good chair : Flavia Castellan, the light behind her
+meeting table ^ table lamp : low
+old deeds > bookcase : = papers full deeds in boxes
+old deeds > row household 1.6 : deed boxes, by street
+!berth > good bed : plain, dear
+bed side > woven rug : thick
+clothes > wardrobe : grey, all of it good
+dressing side > chest of drawers : = household some a brush, gloves, a phial
+dressing side > mirror : true
+sitting side > good chair : Flavia Castellan, the only soft chair in the building
+sitting side > side table : = household some a novel, wine
+sitting side > woven rug : warm
+own table > square table : = kitchen some supper for one, on silver
+own table < front chair : Flavia Castellan, late
+own table ^ candle : tall
+walls > painting : the founder
+walls > tapestry : the arms of Leyawiin
+walls > painting : a counting house
+walls > wall map : who holds what, by street
+walls > painting : a girl with a cat
+walls > tapestry : grey and gold
+walls > small hanging : the bank's rules
+walls > painting : a still sea
+walls > tapestry : vines
+walls > small hanging : a charter
+walls > mirror : small
+more > row household 1.8 : deed boxes
+more > row household 1.6 : ledgers waiting for a shelf
+more > row stores 1.4 : paper, ink
+more > row household 1.6 : trunks
+more > row stores 1.4 : lamp oil
+""")
+rows('Home28', """
+!fire > iron pot : it never empties and nobody asks
+pot side > firewood : a day's worth
+pot side > pan rail : pans, blackened
+!kitchen bench > work bench : = kitchen full chopped roots, fish heads, a cleaver
+kitchen bench > wall shelf : = kitchen full salt, pepper, bay
+ledge * kitchen full : bowls draining
+stores > row stores 1.4 : roots, onions
+stores > hanging meat : bacon
+!serving table > table : = kitchen full bread cut thick, bowls, a jug
+!first table > long table : = kitchen full bowls, crusts, spilt ale
+first table < front plain bench : porters, who eat fast
+first table < back plain bench : a clerk, who does not
+first table > ceiling lamp : smoky
+!second table > long table : = kitchen some bowls, a game of dice
+second table < front plain bench : boatmen, until noon
+second table < back plain stool : anyone, on the odd stool
+second table < back> chair : an old boatman, whose chair it is
+second table > ceiling lamp : smoky too
+barrels > store barrel : ale
+barrels > small barrel : cider
+barrels > small barrel : vinegar, and it has been served by mistake
+!wine shelf > standing shelf : dusted every morning = household full bottles from the Grey Heron, none for sale
+bowls and bread > low cupboard : = kitchen full bowls in stacks, loaves
+bowls and bread > slate : stew, bread, stew and bread
+!berth > bed : over the noise
+bed side > small rug : from a sailor
+own chest > household chest #1 : her share; the key is with the bacon
+own chest > cloak pegs : aprons
+own seat > chair : Sabina Hissel, shoes off
+own seat > side table : = household some a pipe, a cup
+flour and roots > row stores 2 : flour, roots in straw
+washing > tub : cloths soaking
+washing > hanging cloth : cloths, grey
+broken stools > row household 1.6 : stools with a leg off, for a wet day
+walls > painting : the Grey Heron under sail
+walls > small hanging : a lifebelt's rope and a name
+walls > tapestry : a harvest supper
+walls > shield : an inn's
+walls > cloak pegs : coats
+walls > small hanging : no fighting
+walls > pan rail : ladles
+walls > painting : a fat eel
+more > row stores 1.8 : beans and barley
+more > row stores 1.6 : charcoal and kindling
+more > row household 1.4 : a table top without legs
+""")
+rows('Home39', """
+!fire > iron pot : hot water, only that
+hot water > bucket : to carry it in
+!cutting table > work bench : scrubbed white = kitchen full fish, split and whole, two knives
+cutting table > ceiling lamp : bright, over the knives
+!hung fish > hanging fish : by the tail
+hung fish > hanging fish : by the tail
+hung fish > row for sale 1.4 @1.6 : a line of flat ones
+!baskets in > row stores 1.2 : the morning's catch
+knives > tool rail : knives by length
+!scraps > tub : what is not kept
+scraps > tub : what is
+scraps > small barrel : salt
+ledge * tools full : a stone, scales everywhere, a wet cloth
+walls > slate : whose turn, whose fish
+walls > cloak pegs : wet aprons
+more > row stores .8 : salt
+""")
+
 def main(argv):
-    for plan in PLANNED.values():                      # their furniture comes when its pieces are in the table
-        plan().write()
+    for name, plan in PLANNED.items():
+        if name not in TEXT:
+            plan().write()
     names = [a for a in argv if not a.startswith('-')] or list(ROOMS)
+    if '--settle' in argv:                             # with `--anew` from where the lines put things, else from where they were found to fit
+        with ProcessPoolExecutor(4, max_tasks_per_child=1) as pool:
+            kept = json.loads(SETTLED.read_text()) if SETTLED.exists() else {}
+            if '--anew' in argv:
+                kept = {k: v for k, v in kept.items() if k not in names}
+                SETTLED.write_text(json.dumps(kept))
+            for name, found, bad in pool.map(settle, names):
+                was = kept.get(name, {})
+                kept[name] = {**was, **found, **({'+': was.get('+', []) + found.get('+', [])} if '+' in was or '+' in found else {})}
+                SETTLED.write_text(json.dumps(kept))
+                print(f'{name}: {len(found)} moved', *(f'\n   {b[:230]}' for b in bad), flush=True)
+        text = '{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(kept.items()) if v) + '\n}\n'
+        SETTLED.write_text(text)
     with ProcessPoolExecutor(4) as pool:
         got = list(pool.map(one, [(n, '--see' in argv) for n in names]))
     print(''.join(s for _, _, s in got) + f'{sum(not b for _, b, _ in got)} of {len(got)} rooms without a fault')

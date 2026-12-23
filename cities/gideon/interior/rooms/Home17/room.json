@@ -27,4 +27,6 @@
 {"use":"seed chest","at":[0.1,-2.3,3.4],"size":[2.4,1.3]},
 {"use":"drying loft","at":[-10.6,-0.3,3.4],"size":[3.0,2.0]},
 {"use":"loft north","at":[-10.6,1.5,3.4],"size":[3.0,1.3]},
-{"use":"loft south","at":[-10.6,-2.3,3.4],"size":[3.0,1.3]}],"serves":["room-home17"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"loft south","at":[-10.6,-2.3,3.4],"size":[3.0,1.3]},
+{"use":"fire","at":[-4.06,-0.16,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-3.15,-2.73,0.0],"size":[2.0,0.7]}],"serves":["room-home17"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

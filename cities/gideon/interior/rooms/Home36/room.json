@@ -22,4 +22,5 @@
 {"use":"council papers","at":[0.2,-0.8,3.4],"size":[3.0,1.1]},
 {"use":"bookcase","at":[3.4,0.7,3.4],"size":[2.2,1.3]},
 {"use":"writing side","at":[3.6,-0.7,3.4],"size":[2.0,1.3]},
-{"use":"clothes","at":[3.9,0.0,3.4],"size":[1.3,2.4]}],"serves":["room-home36"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,0.0,0.15],"width":0.86,"light":true,"light_at":[-3.31,0.0,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"clothes","at":[3.9,0.0,3.4],"size":[1.3,2.4]},
+{"use":"fire","at":[-4.06,0.0,0.15],"size":[0.8,0.86]}],"serves":["room-home36"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,0.0,0.15],"width":0.86,"light":true,"light_at":[-3.31,0.0,0.8],"shadow":true,"fixture":"built in"}]}

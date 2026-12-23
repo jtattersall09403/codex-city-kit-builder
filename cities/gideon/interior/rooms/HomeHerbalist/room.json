@@ -38,4 +38,5 @@
 {"use":"clothes","at":[-5.2,-2.2,3.4],"size":[1.8,1.3]},
 {"use":"books","at":[-5.4,1.6,3.4],"size":[1.4,2.2]},
 {"use":"roots in sand","at":[3.6,-2.2,3.4],"size":[2.8,1.3]},
-{"use":"empty jars","at":[4.6,1.6,3.4],"size":[2.4,1.6]}],"serves":["room-homeherbalist"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"empty jars","at":[4.6,1.6,3.4],"size":[2.4,1.6]},
+{"use":"fire","at":[-5.66,-0.16,0.15],"size":[0.8,0.86]}],"serves":["room-homeherbalist"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

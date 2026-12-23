@@ -28,4 +28,5 @@
 {"use":"seal books","at":[-1.6,0.9,3.4],"size":[2.4,1.2]},
 {"use":"eel basket tallies","at":[-5.8,1.6,0.0],"size":[2.6,1.6]},
 {"use":"gate gear","at":[-5.8,1.6,3.4],"size":[2.6,1.6]},
-{"use":"confiscated bales","at":[6.0,1.6,0.0],"size":[2.0,1.6]}],"serves":["room-homecastlegatetollhouse"],"walls":[]}
+{"use":"confiscated bales","at":[6.0,1.6,0.0],"size":[2.0,1.6]},
+{"use":"ledge","at":[-2.02,0.48,0.0],"size":[1.9,0.35]}],"serves":["room-homecastlegatetollhouse"],"walls":[]}

@@ -20,4 +20,6 @@
 {"use":"bed side","at":[-1.5,-2.0,3.4],"size":[2.4,1.9]},
 {"use":"own things","at":[-2.4,-0.3,3.4],"size":[1.3,2.0]},
 {"use":"offerings to sell","at":[1.6,-2.2,3.4],"size":[2.4,1.5]},
-{"use":"empty loft","at":[2.4,0.4,3.4],"size":[1.3,2.8]}],"serves":["room-home15"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-2.46,-1.25,0.15],"width":0.86,"light":true,"light_at":[-1.71,-1.25,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"empty loft","at":[2.4,0.4,3.4],"size":[1.3,2.8]},
+{"use":"fire","at":[-2.46,-1.25,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-1.56,-2.73,0.0],"size":[2.0,0.7]}],"serves":["room-home15"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-2.46,-1.25,0.15],"width":0.86,"light":true,"light_at":[-1.71,-1.25,0.8],"shadow":true,"fixture":"built in"}]}

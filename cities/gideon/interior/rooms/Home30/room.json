@@ -21,4 +21,6 @@
 {"use":"tools brought home","at":[-1.5,-2.0,3.4],"size":[2.4,1.9]},
 {"use":"drawings","at":[-2.4,-0.3,3.4],"size":[1.3,2.0]},
 {"use":"bed side","at":[1.6,-2.2,3.4],"size":[2.4,1.5]},
-{"use":"river things","at":[2.4,0.4,3.4],"size":[1.3,2.8]}],"serves":["room-home30"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-2.46,-1.25,0.15],"width":0.86,"light":true,"light_at":[-1.71,-1.25,0.8],"shadow":true,"fixture":"built in"}]}
+{"use":"river things","at":[2.4,0.4,3.4],"size":[1.3,2.8]},
+{"use":"fire","at":[-2.46,-1.25,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-1.56,-2.73,0.0],"size":[2.0,0.7]}],"serves":["room-home30"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-2.46,-1.25,0.15],"width":0.86,"light":true,"light_at":[-1.71,-1.25,0.8],"shadow":true,"fixture":"built in"}]}
