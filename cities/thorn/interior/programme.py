@@ -268,13 +268,13 @@ def _finish(c, Q):
         if sg: n, w = sg; k = min(1+bool(base and base[0].get('fit') in ('hearth', 'altar', 'dais', 'forge')), len(base)); base.insert(k, S('sit' if n in ('backrest', 'rest') else 'look', 'own wall', w, 'showy', n))
         c.pieces = dict(c.pieces); keep = snapshot(c, r); best = None; order = base
         F = F_.Floor(r); F_.piers(c, r); restore(c, r, keep); wide = []
-        for w in (.58, .45, .34, .27):              # the widest walk the empty room allows, then narrower where furniture needs it
+        for w in (.6, .45, .34, .27):              # the widest walk the empty room allows, then narrower where furniture needs it
             F.wide = w
             if F.joined(): wide.append(w)
         for w in wide or [.27]:
             order = base
             for turn in range(3):                   # what would not fit is tried again before the rest
-                restore(c, r, keep); missed = fill(c, r, order, w); cost = sum(3 if q.get('fit') or q['use'] in ('cook', 'sleep', 'sell') else 1 for q in missed)+dict(zip((.58, .45, .34, .27), (0, .9, 2.5, 4.)))[w]
+                restore(c, r, keep); missed = fill(c, r, order, w); cost = sum(3 if q.get('fit') or q['use'] in ('cook', 'sleep', 'sell') else 1 for q in missed)+dict(zip((.6, .45, .34, .27), (0, .9, 2.5, 4.)))[w]
                 if best is None or cost < best[0]: best = (cost, order, w); full = not missed
                 if not missed: break
                 order = missed+[q for q in order if not any(q is z for z in missed)]

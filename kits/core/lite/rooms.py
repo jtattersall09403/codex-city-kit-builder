@@ -132,8 +132,10 @@ def _line(room, i, sgn):
     a, b = room.ends(i); return (a, b) if sgn > 0 else (b, a)
 
 
-def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.25, slab=.3, exit=.85, prefer=None):
-    """Best stair from room lo to room up: along one wall, or round one corner. None where nothing fits."""
+def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.25, slab=.3, exit=.85, prefer=None, walk=.31, slack=.36):
+    """Best stair from room lo to room up: along one wall, or round one corner. None where nothing fits.
+
+    walk is half the clear width wanted from the stair's ends to every door; slack is how far an end may lie from it."""
     H = up.z-lo.z; n = math.ceil(H/.2-1e-6); rise = H/n; best = []; PL, PU = lo.poly, up.poly
     for g in goings:
         for i in range(lo.n):
@@ -155,18 +157,18 @@ def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.25,
                     if k2 < 2 or k2 > k2max: continue
                     best = _try(lo, up, PL, PU, [(a, u, m, e1-k1*g, k1, i), (c, v, m2, s2, k2, j)], [a+u*e1, b, c+v*s2, C], W, g, rise, n, head, avoid, best, exit, slab, prefer)
         for cost, q in sorted(best, key=lambda x: x[0])[:160]:
-            if _reached(lo, q, q.foot, lo.wells, q.area.difference(sh.union_all([Polygon(t[0]).buffer(.01) for t in q.treads[:q.open]])) if q.open else q.area) and _reached(up, q, q.head, [*up.wells, q.well], None): return q
+            if _reached(lo, q, q.foot, lo.wells, q.area.difference(sh.union_all([Polygon(t[0]).buffer(.01) for t in q.treads[:q.open]])) if q.open else q.area, walk, slack) and _reached(up, q, q.head, [*up.wells, q.well], None, walk, slack): return q
         best = []
     return None
 
 
-def _reached(r, q, at, wells, solid):
+def _reached(r, q, at, wells, solid, walk=.31, slack=.36):
     """Can a person walk from the stair's end to every door of the room and to most of its floor?"""
-    g = r.poly.buffer(-.31)-sh.union_all([w.buffer(.31, quad_segs=2) for w in wells]+[s.area.buffer(.28, quad_segs=2) for s in r.stairs]+([solid.buffer(.28, quad_segs=2)] if solid is not None else [])); P = sh.get_parts(g)
+    g = r.poly.buffer(-walk)-sh.union_all([w.buffer(walk, quad_segs=2) for w in wells]+[s.area.buffer(walk-.03, quad_segs=2) for s in r.stairs]+([solid.buffer(walk-.03, quad_segs=2)] if solid is not None else [])); P = sh.get_parts(g)
     if not len(P): return False
     b = max(P, key=lambda p: p.area); K = [at, *[s.foot for s in r.stairs], *[s.head for s in r.info.get('below', [])]]
     K += [r.spot(i, (x+y)/2, .75) for i in range(r.n) for x, y, what in r.claims[i] if what in ('door', 'link')]
-    return b.area > .75*g.area and all(b.distance(Point(k)) < .36 for k in K)
+    return b.area > .75*g.area and all(b.distance(Point(k)) < slack for k in K)
 
 
 def _try(lo, up, PL, PU, legs, land, W, g, rise, n, head, avoid, best, exit, slab, prefer):
