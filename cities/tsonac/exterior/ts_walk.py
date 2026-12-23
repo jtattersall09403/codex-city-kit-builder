@@ -1,0 +1,125 @@
+"""Walk the city on its collision alone. A player steps up 0.45 m, needs 1.9 m of headroom and a body 0.6 m wide.
+
+Starts on the raft quay; reports every street, stair, door and gate that cannot be reached.
+"""
+import sys
+from math import hypot
+from collections import deque
+import numpy as np
+import ts_build as B
+import ts_plan as T
+from ts_plan import U
+STEP, CLIMB, HEAD = .25, .46, 1.9
+
+
+def soup(c):
+    out = []
+    F = np.array([(0, 2, 1), (1, 2, 3), (4, 5, 6), (5, 7, 6), (0, 1, 4), (1, 5, 4), (2, 6, 3), (3, 6, 7), (0, 4, 2), (2, 4, 6), (1, 3, 5), (3, 7, 5)])
+    for k, m in c.mesh.items():
+        if k == 'Leaf':
+            continue
+        for o, s, A in m.boxes:
+            v = np.array([(x, y, z) for z in (-.5, .5) for y in (-.5, .5) for x in (-.5, .5)]) * s
+            out.append((v @ np.asarray(A).T + o)[F])
+        out += [np.asarray(t) for t in m.slabs]
+    return np.concatenate(out)
+
+
+def main(show=None):
+    from embreex import rtcore_scene as rs
+    from embreex.mesh_construction import TriangleMesh
+    c = B.city()
+    tri = soup(c).astype('f4')
+    s = rs.EmbreeScene()
+    TriangleMesh(s, tri)
+    xs, ys = np.arange(-56, 64, STEP), np.arange(-48, 52, STEP)
+    X, Y = np.meshgrid(xs, ys)
+    n = X.size
+    down = np.tile(np.array((0, 0, -1), 'f4'), (n, 1))
+    layers = []
+    top = np.full(n, 60.)
+    above = np.full(n, 60.)         # underside of whatever is over the present layer
+    for i in range(14):
+        O = np.column_stack((X.ravel(), Y.ravel(), top)).astype('f4')
+        d = np.asarray(s.run(O, down, dists=np.full(n, 200, 'f4'), query='DISTANCE'))
+        hit = d < 199
+        if not hit.any():
+            break
+        z = np.where(hit, top - d, np.nan)
+        layers.append(z.reshape(X.shape))
+        top = np.where(hit, z - .01, -99)
+    L = np.stack(layers)                        # surfaces from the top down, floors and undersides alike
+    # clear height over each surface, by a ray up
+    room = np.full(L.shape, 0.)
+    up = -down
+    for i in range(len(L)):
+        z = L[i].ravel()
+        ok = ~np.isnan(z)
+        O = np.column_stack((X.ravel(), Y.ravel(), np.where(ok, z + .02, 90))).astype('f4')
+        d = np.asarray(s.run(O, up, dists=np.full(n, 100, 'f4'), query='DISTANCE'))
+        room[i] = np.where(ok, d, 0).reshape(X.shape)
+    stand = (~np.isnan(L)) & (room >= HEAD)
+    # a body needs clear cells either side at knee height
+    wide = np.zeros_like(stand)
+    for k in range(len(L)):
+        ok = stand[k].copy()
+        for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+            q = np.roll(L, (-dy, -dx), (1, 2))
+            free = np.zeros(ok.shape, bool)
+            blocked = ((q > L[k] + .9) & (q < L[k] + 2.0)).any(0)
+            ok &= ~blocked
+        wide[k] = ok
+    seen = np.zeros_like(wide)
+    j0, i0 = int((-9 + 48) / STEP), int((46 + 56) / STEP)
+    k0 = int(np.nanargmin(np.where(wide[:, j0, i0], abs(L[:, j0, i0] - T.Q), np.nan)))
+    Q = deque([(k0, j0, i0)]); seen[k0, j0, i0] = True
+    while Q:
+        k, j, i = Q.popleft()
+        z = L[k, j, i]
+        for dj, di in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+            a, b = j + dj, i + di
+            if not (0 <= a < L.shape[1] and 0 <= b < L.shape[2]):
+                continue
+            for q in range(len(L)):
+                if wide[q, a, b] and not seen[q, a, b] and abs(L[q, a, b] - z) <= CLIMB:
+                    seen[q, a, b] = True; Q.append((q, a, b))
+    near = lambda x, y, z, r=.6: any(seen[k, j, i] and abs(L[k, j, i] - z) < .5 for j in range(int((y - r + 48) / STEP), int((y + r + 48) / STEP) + 1) for i in range(int((x - r + 56) / STEP), int((x + r + 56) / STEP) + 1) for k in range(len(L)))
+    bad = []
+    for name, rs_ in T.FLATS.items():
+        for q in rs_:
+            a = T.m2(q)
+            xx, yy = np.meshgrid(np.arange(a[0] + .4, a[2] - .3, .5), np.arange(a[1] + .4, a[3] - .3, .5))
+            free = [abs(x + 17) > 3.6 and hypot(x - T.RING[0], y - T.RING[1]) > T.RING[2] for x, y in zip(xx.ravel(), yy.ravel())]
+            xx, yy = xx.ravel()[free], yy.ravel()[free]
+            hits = np.mean([near(x, y, q[4], .3) for x, y in zip(xx.ravel(), yy.ravel())]) if xx.size else 1
+            if hits < .8:
+                bad.append(('street', name, q, round(float(hits), 2)))
+    for st in T.STAIRS:
+        a = T.m2(st[1:5])
+        if not near((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, (st[6] + st[7]) / 2):
+            bad.append(('stair', *st))
+    for d in c.doors:
+        leaf = d['size'][0] if d.get('double') else B.K.LEAF[0]
+        a = d['yaw']
+        p = np.array(d['pos'][:2]) + np.array((np.cos(a), np.sin(a))) * leaf / 2 + np.array((np.sin(a), -np.cos(a))) * 1.1
+        if not near(*p, d['sill'], .45):
+            bad.append(('door', d['name'], p.round(2).tolist(), round(float(d['sill']), 2)))
+    if not near(-36, T.PYR['y'], B.SUMMIT, 1.5):
+        bad.append(('summit',))
+    print('reached', round(seen.any(0).sum() * STEP ** 2), 'm2; collision', len(tri), 'triangles; faults', len(bad))
+    for b in bad:
+        print(' ', b)
+    if show:
+        from PIL import Image
+        top_ = np.where(seen, L, -9).max(0)
+        im = np.zeros((*top_.shape, 3), 'u1')
+        im[...] = (40, 40, 44)
+        any_ = (~np.isnan(L)).any(0); im[any_] = (96, 78, 66)
+        t = ((top_ - 0) / 20).clip(0, 1)
+        im[top_ > -5] = np.stack((90 + 160 * t, 210 - 70 * t, 120 - 60 * t), -1)[top_ > -5].astype('u1')
+        Image.fromarray(im[::-1]).resize((im.shape[1] * 3, im.shape[0] * 3), 0).save(show)
+    return bad
+
+
+if __name__ == '__main__':
+    sys.exit(bool(main(sys.argv[1] if len(sys.argv) > 1 else None)))

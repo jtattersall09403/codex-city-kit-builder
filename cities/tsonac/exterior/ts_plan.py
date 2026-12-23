@@ -36,7 +36,7 @@ FLATS = dict(
     HearthCourt=[(1, 11.5, 14, 14, A)],
     RoofWalk=[(-11.5, 18, 14, 20.5, B), (11.5, 20.5, 14, 23.5, B)],
     CartPass=[(16.25, 11.5, 29.5, 16, S)],
-    QuayStairNorth=[(26, 8.25, 28, 9.25, Q + 12 * RISE)],
+    QuayStairNorth=[(17, 8.75, 19, 9.25, Q + 12 * RISE)],
     WaterStair=[(8, 3.5, 9, 5.5, S), (10.5, 3.5, 16, 5.5, M), (17.5, 3.5, 18.5, 5.5, MID)],
     QuayTerrace=[(16, -2, 17, 3.5, M)],
     MarketNorth=[(9.5, -7, 17, -2, M)],
@@ -44,19 +44,19 @@ FLATS = dict(
     BankWalk=[(17.5, -16, 27.5, -14, M), (25.5, -12.5, 27.5, -11.5, MID)],
     ThornCauseway=[(12, -24, 15.5, -18, M)],
     Quay=[(17, -3.5, 28, 3.5, Q), (20, -8, 28, -3.5, Q), (24, -10, 28, -8, Q), (24, -14, 25.5, -10, Q)],
-    Cargo=[(20, 3.5, 28, 6, Q)],
+    Cargo=[(20, 3.5, 28, 6, Q), (17, 5.5, 20, 6.5, Q), (26.5, 6, 28, 11.5, Q), (26, 6, 26.5, 6.5, Q), (26, 11, 26.5, 11.5, Q)],
 )
 # stairs: (street, x0, y0, x1, y1, uphill, foot, head)
 STAIRS = [
     ('WestWay', -14, 7, -11.5, 9.25, 'N', S, A), ('WestWay', -14, 14.5, -11.5, 16.75, 'N', A, B), ('WestWay', -14, 21, -11.5, 23.25, 'N', B, C),
     ('MasonsLane', -1, 6.5, 1, 8.75, 'N', S, A), ('MasonsLane', -1, 15.75, 1, 18, 'N', A, B),
     ('CartPass', 14, 11.5, 16.25, 14, 'W', S, A),
-    ('QuayStairNorth', 26, 9.25, 28, 11.5, 'N', Q + 12 * RISE, S), ('QuayStairNorth', 26, 6, 28, 8.25, 'N', Q, Q + 12 * RISE),
+    ('QuayStairNorth', 17, 9.25, 19, 11.5, 'N', Q + 12 * RISE, S), ('QuayStairNorth', 17, 6.5, 19, 8.75, 'N', Q, Q + 12 * RISE),
     ('WaterStair', 9, 3.5, 10.5, 5.5, 'W', M, S), ('WaterStair', 16, 3.5, 17.5, 5.5, 'W', MID, M), ('WaterStair', 18.5, 3.5, 20, 5.5, 'W', Q, MID),
     ('MarketStair', 8, -7, 9.5, -2, 'W', M, S), ('LandingStair', 17, -7, 20, -4.25, 'W', Q, M),
     ('PupilPass', 3.5, -18, 5, -16, 'W', M, S),
     ('BankWalk', 25.5, -14, 27.5, -12.5, 'S', MID, M), ('BankWalk', 25.5, -11.5, 27.5, -10, 'S', Q, MID),
-    ('Cargo', 20, 6, 25.5, 6.5, 'N', Q, WORK),
+    ('Cargo', 20, 6, 26, 6.5, 'N', Q, WORK), ('Cargo', 26, 6.5, 26.5, 11, 'W', Q, WORK),
 ]
 RING = (20.7 * U, .1 * U, 2.55 * U)           # rootworm landing
 QUAY_EDGE = 28 * U
@@ -71,9 +71,9 @@ GATES = dict(Tselan=dict(at=(-12.75, 25.2), z=C, clear=3.3, h=5.4, w=1.5), Thorn
 BUILD = {}
 
 
-def b(name, rect, floor, title, use, who, district, enter=True, storeys=1, up=(), roof=None, flue=None, shade=None, **sides):
+def b(name, rect, floor, title, use, who, district, enter=True, storeys=1, up=(), roof=None, flue=None, frieze=None, hearth=(), **sides):
     BUILD[name] = dict(rect=rect, floor=floor, title=title, use=use, who=who, district=district, enter=enter, storeys=storeys, up=list(up),
-                       roof=roof or floor + WALL, flue=flue, sides={k: sides.get(k, dict(k='wall')) for k in 'SENW'})
+                       roof=roof or floor + WALL + (.15 if frieze else 0), flue=flue, frieze=frieze, hearth=hearth, sides={k: sides.get(k, dict(k='wall')) for k in 'SENW'})
 
 
 def porch(d=1.25, **k): return dict(k='porch', d=d, **k)
@@ -84,9 +84,9 @@ def wall(**k): return dict(k='wall', **k)
 
 UP = STOREY - .55             # a set-back storey: roof slab to roof slab
 b('TreeMindersHall', (-7, -15.5, 0, -10), S, "Tree-Minders' Hall", 'Teaching hall, spell trader and home', 'Akeeta-Sul and the pupil', 'dream',
-  N=porch(1.5, door=[2.6]), E=porch(1.25), S=wall(door=[5.4], awn=[(1, 3.2, 1)]), W=wall(arch=2), up=[(-6.5, -15.2, -3, -12.8, UP)], roof=S + WALL + .3)
+  N=porch(1.5, door=[2.6]), E=porch(1.25), S=wall(door=[5.4], awn=[(1, 3.2, 1)]), W=wall(arch=2), up=[(-6.5, -15.2, -3, -12.8, UP)], roof=S + WALL + .4, frieze=1.0)
 b('ListeningRoom', (1, -15.5, 6, -11), S, 'Listening Room', 'Students and dream visitors', "The tree-minder's students", 'dream',
-  N=arcade(1.), S=wall(door=[2.5]), E=wall(win=1), W=wall(win=2))
+  N=arcade(1.), S=wall(door=[1.3]), E=wall(win=1), W=wall(win=2))
 b('DreamLodgings', (-20, -21, -12.5, -16.5), S, 'Dream Lodgings', 'Sleeping gallery for visiting families', 'Visitors to the Hist', 'dream',
   N=porch(1., door=[3.75]), E=arcade(1.))
 b('CarversHomes', (-29, -21, -21, -16.5), S, "Carvers' Homes", 'Two carver households', "Carvers' kin", 'dream',
@@ -102,7 +102,7 @@ b('HighWatch', (-20.5, 16.5, -15, 21.5), B, 'High Watch', 'Watch shelter and sha
 b('MasonWest', (-8, 6.5, -1, 11.5), S, "Mason's House", 'Mason household; workbench fronts on the square, a room bridging the lane', 'Mason family A', 'masons', storeys=2,
   S=arcade(1.25, shop=True), E=wall(door=[1.0], win=0), W=wall(arch=2), up=[(-6, 8., -1, 11.2, UP)])
 b('Forge', (1, 6.5, 8.5, 11.5), S, "Gam-Meesh's Forge", 'Open forge, trade counter and smithing teacher', 'Gam-Meesh, the mason-smith', 'masons', enter=False,
-  S=opened(3.), E=opened(1.75), W=wall(win=0), up=[(1.4, 9.4, 5., 11.2, UP - 1.)], flue=(7.1, 10.7), roof=S + WALL + .25)
+  S=opened(3.), E=opened(1.75), W=wall(win=0), up=[(1.4, 9.8, 3.7, 11.2, UP - 1.)], flue=(5., 10.2), hearth=[(5., 9.5, 'S')], frieze=1.05, roof=S + WALL + .45)
 b('QuarryHouse', (-10.5, 14, -2.5, 18), A, "Quarrymen's House", "The quarry crew's lodge on the splitting yard", 'The Kaochalit quarry crew', 'masons',
   S=porch(1.25, door=[4.]), E=arcade(1.), W=wall(arch=1))
 b('MasonEast', (2, 14, 7, 18), A, "Mason's House", "The rival mason's household", 'Mason family B', 'masons',
@@ -123,17 +123,17 @@ b('Wheelwright', (27.5, 16, 32, 20), S, 'Wheelwright', 'Axle bench and wheel sho
   S=porch(1.25, door=[3.4]), E=porch(1.))
 b('RaftStore', (29.5, 10.5, 33, 15), S, 'Raft Store', 'Pole and rope loft', 'The raft-master', 'quay', storeys=2,
   W=wall(door=[2.2]), S=arcade(1.), E=arcade(1.), up=[(30.2, 12.4, 32.7, 14.7, UP)])
-b('CarversYard', (17.5, 6.5, 25.5, 11), WORK, "Carvers' Yard", 'Open cutting and amulet pavilion with its hearth; lockable stock bay', 'The carver family', 'quay',
-  S=opened(1.25), E=opened(5.6, door=[2.4]), roof=WORK + WALL + .55)
+b('CarversYard', (19.5, 6.5, 26, 11), WORK, "Carvers' Yard", 'Open cutting and amulet pavilion with its hearth; lockable stock bay', 'The carver family', 'quay',
+  S=opened(1.25), E=opened(4.1, door=[2.]), roof=WORK + WALL + .75, frieze=1.1, flue=(23, 10.5), hearth=[(23, 10.95, 'N')])
 b('CaravanHouse', (10, 5.5, 16.5, 9), M, 'Caravan House', "Owners' house, ledger and guards' families", 'The caravan owners', 'quay', storeys=2,
   S=wall(door=[2.0], arch=1), E=porch(1.25), W=wall(win=1), up=[(10.3, 5.9, 14.6, 8.7, UP)])
 b('QuayHouse', (9, -2, 16, 3.5), M, 'Quay House', 'Lodging house: food, a room, the hearth', 'The innkeeper; Thorn buyers lodge here', 'quay', storeys=2,
   S=porch(1.25, door=[2.2]), E=arcade(1.25), N=wall(win=2), W=wall(win=0), up=[(9.4, -.4, 13.6, 3.1, UP)])
 b('LowerMarket', (6.5, -15, 13, -7), M, 'Lower Market', 'Stone arcade: cloth, fruit, tools, stone goods', 'Stall keepers', 'market', enter=False,
-  E=opened(4.2), S=opened(1.75), N=opened(1.75), W=wall(win=0), roof=M + WALL + .35)
+  E=opened(4.2), S=opened(1.75), N=opened(1.75), W=wall(win=0), roof=M + WALL + .5, frieze=1.05)
 b('FruitReturn', (4.5, -23, 11.5, -18), M, 'Fruit Arcade', 'Loading arcade and fruit store round the market bend', 'The fruit seller', 'market',
   N=arcade(1.25, door=[2.]), E=arcade(1.), S=porch(1.))
-b('LowWatch', (16, -24, 19.5, -20.5), M, 'Low Watch', 'Stone watch shelter and communal cistern', "The elders' watch", 'market',
+b('LowWatch', (15.5, -24, 19, -20.5), M, 'Low Watch', 'Stone watch shelter and communal cistern', "The elders' watch", 'market',
   W=wall(door=[1.75]), S=wall(arch=1), up=[(16.3, -23.7, 19.2, -20.8, UP + .5)])
 b('ApothecaryStores', (18.5, -20, 24, -16), M, 'Resin Stores', 'Potter and resin workrooms', "The sap-seller's household", 'market',
   N=porch(1., door=[3.6]), E=arcade(1.))
@@ -141,15 +141,16 @@ b('SapSeller', (18, -14, 24, -8), Q, 'The Sap-Seller', 'Apothecary, home and alc
   E=porch(1.25, shop=True, awn=[(.4, 5.6, 0)]), N=wall(door=[2.2], arch=1), S=wall(win=0))
 
 LINKS = {   # rooms bridging a lane, resting on the roofs of two hosts: rect, underside, top
-    'MasonsLane': dict(rect=(-1, 7.9, 1, 10.4), z0=S + WALL + .35, z1=S + WALL + UP + .02, hosts=('MasonWest', 'Forge')),
+    'MasonsLane': dict(rect=(-1, 6.6, 1, 8.5), z0=S + WALL + .35, z1=S + WALL + UP + .02, hosts=('MasonWest', 'Forge')),
     'WaterStair': dict(rect=(11., 3.1, 13.6, 5.9), z0=M + WALL, z1=M + WALL + UP - .3, hosts=('QuayHouse', 'CaravanHouse')),
 }
 # planting beds take the height given here; the rest take the lowest street beside them
-BEDS = [(-11.5, 7, -8, 11.5, S), (8.5, 6.5, 10, 11.5, S), (8.5, 9, 17.5, 11.5, S), (16.5, 6.5, 17.5, 9, M), (-21, -21, -20, -16.5, S), (20.5, 20, 21.5, 20.5, S), (-11.5, 14, -10.5, 18, A), (13, 14, 16, 18, A), (17, 5.5, 20, 6.5, Q),
+BEDS = [(8, 5.5, 10, 6.5, S), (16.5, 5.5, 17, 6.5, M), (3.5, -16, 5, -15.5, S), (5, -15.5, 6.5, -15, M), (-20.5, 11.5, -14, 12, S), (11.5, -23, 12, -20.5, M), (11, 20.5, 11.5, 23.5, B),
+        (-11.5, 7, -8, 11.5, S), (8.5, 6.5, 10, 11.5, S), (8.5, 9, 17, 11.5, S), (16.5, 6.5, 17, 9, M), (-21, -21, -20, -16.5, S), (20.5, 20, 21.5, 20.5, S), (-11.5, 14, -10.5, 18, A), (13, 14, 16, 18, A), (16.5, 9, 17, 11.5, S),
         (13, 14, 14, 18, A), (-20.5, 15.5, -14, 16.75, A), (-14.5, 7, -14, 12, S), (17, -4.25, 20, -3.5, Q), (17.5, -14, 18, -7, Q), (17.5, -8, 20, -7, Q),
         (1.5, -23, 4.5, -18, M), (-12.5, -21, -7, -16.5, S), (15.5, -20.5, 18.5, -16, M), (24, -20, 27.5, -16, M), (0, -15.5, 1, -11, S), (6, -15, 6.5, -11, S),
-        (11.5, -20.5, 12, -18, M), (-23, 11.5, -20.5, 15.5, S), (-29, 11.5, -23, 14, S), (20.5, 16, 21.5, 20, S), (26.5, 16, 27.5, 20, S), (25.5, 6, 26, 11.5, Q),
-        (17, 11, 26, 11.5, Q), (28, 6, 29.5, 11.5, Q), (-4, 20.5, -3, 24.5, B), (4, 20.5, 5, 25, B), (-2.5, 14, -1, 18, A), (1, 14, 2, 18, A), (7, 14, 8, 18, A)]
+        (11.5, -20.5, 12, -18, M), (-23, 11.5, -20.5, 15.5, S), (-29, 11.5, -23, 14, S), (20.5, 16, 21.5, 20, S), (26.5, 16, 27.5, 20, S), (19, 6.5, 19.5, 11.5, M),
+        (19.5, 11, 26, 11.5, M), (28, 8, 29.5, 11.5, Q + 1), (-4, 20.5, -3, 24.5, B), (4, 20.5, 5, 25, B), (-2.5, 14, -1, 18, A), (1, 14, 2, 18, A), (7, 14, 8, 18, A)]
 
 PYR = dict(y=-5 * U, x0=-27 * U)
 

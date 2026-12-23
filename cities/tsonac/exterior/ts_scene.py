@@ -31,9 +31,9 @@ def main():
     if '--land' in sys.argv or not cache.exists():
         V.leaf_maps(OUT / 'maps')
         land = V.terrain(B.land)
-        nature = V.scene(c, B.land)
-        cache.write_bytes(pickle.dumps([land, *nature]))
-    nature = pickle.loads(cache.read_bytes())
+        near, kinds, where = V.scene(c, B.land)
+        cache.write_bytes(pickle.dumps(([land, *near], kinds, where)))
+    nature, kinds, where = pickle.loads(cache.read_bytes())
     print('built', round(time.time() - t0, 1))
     shade(built, nature[0].arrays()['land'][..., :3])
     out = {}
@@ -44,6 +44,10 @@ def main():
                 acc.setdefault(k, []).append(a)
         for k, v in acc.items():
             out[group + ':' + k] = np.concatenate(v).astype('f4')
+    for i, k in enumerate(kinds):
+        for n, a in k.arrays().items():
+            out[f'tree{i}:{n}'] = a.astype('f4')
+    out['trees'] = where
     np.savez(OUT / 'scene.npz', **out)
     (OUT / 'lamps.json').write_text(json.dumps([l['pos'] for l in c.lamps]))
     print('scene', round(time.time() - t0, 1), 's; city', sum(len(v) for k, v in out.items() if k[:4] == 'city'), 'tris')

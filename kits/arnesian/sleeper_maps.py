@@ -14,7 +14,7 @@ from scipy import ndimage as nd
 from lean import Trim
 from lean_maps import noise, blocks, finish, sat, step, mix, blur
 
-STONE = np.array((190, 172, 142.))
+STONE = np.array((186, 173, 150.))
 PALE = np.array((216, 200, 170.))
 DARK = np.array((104, 92, 74.))
 MOSS = np.array((84, 92, 44.))
@@ -44,7 +44,7 @@ CARVE = dict(portal=(.05, .05, 4.25, 3.85), lintel=(.05, 3.95, 5.65, 5.15), pier
 WOOD = dict(board0=(0, .25), board1=(.25, .5), board2=(.5, .75), board3=(.75, 1.), beam=(1.0, 1.32), rope=(1.32, 1.42), end=(1.42, 1.70), weave=(1.70, 2.0))
 
 
-def stone_field(n, span, seed, ident, dist, joint=.009, bevel=.022, tone=.11, moss=.35, base=STONE, rough=.0035, wear=1.):
+def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, moss=.35, base=STONE, rough=.0035, wear=1.):
     r = np.random.default_rng(seed)
     k = ident.max() + 1
     big, mid, fine = noise(n, 1.9, seed + 5, 1, 24), noise(n, 1.5, seed + 6, 8, 160), noise(n, .8, seed + 7, 60)
@@ -61,7 +61,7 @@ def stone_field(n, span, seed, ident, dist, joint=.009, bevel=.022, tone=.11, mo
     rgb = base * (1 + t + big * .045 + mid * .045 + fine * .035)[..., None]
     rgb = rgb + warm[..., None] * np.array((5.0, 1.0, -5.5))
     rgb = mix(rgb, PALE * (1 + fine * .05)[..., None], sat((mid + .5 * fine - 1.25) * .8) * .55)
-    rgb = mix(rgb, DARK * (1 + fine * .06)[..., None], (1 - body) * .8)
+    rgb = mix(rgb, DARK * (1 + fine * .06)[..., None], (1 - body) * .62)
     g = sat(moss + .34 * big + .3 * mid - .55 + .75 * (1 - step(0, .07, dist)))
     g = g * sat(.6 + .4 * fine)
     rgb = mix(rgb, MOSS * (1 + .16 * fine + .1 * mid)[..., None], g * .72)
@@ -75,7 +75,7 @@ def streaks(n, seed, amount):
 
 
 def wall(out, wet=False, n=2048):
-    ident, dist, U, V = blocks(n, 4., [.46, .36, .42, .32, .48, .38, .44, .34, .42, .38], (.50, 1.15), 31 if wet else 11)
+    ident, dist, U, V = blocks(n, 4., [.46, .36, .42, .32, .48, .38, .44, .34, .42, .38], (.50, 1.15), 31 if wet else 11, warp=.006)
     base = STONE * (.74 if wet else 1)
     h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, moss=.66 if wet else .27, base=base, wear=1.25)
     # a few stones carry a pecked spiral or key, the masons' habit
@@ -85,13 +85,13 @@ def wall(out, wet=False, n=2048):
 
 
 def flags(out, n=1024):
-    ident, dist, U, V = blocks(n, 4., [.62, .48, .70, .55, .58, .66, .41], (.55, 1.35), 51, warp=.02)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.012, bevel=.035, moss=.12, base=np.array((164, 144, 118.)), rough=.0026, tone=.07)
+    ident, dist, U, V = blocks(n, 4., [.62, .48, .70, .55, .58, .66, .41], (.55, 1.35), 51, warp=.010)
+    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.006, bevel=.022, moss=.16, base=np.array((164, 144, 118.)), rough=.0026, tone=.07)
     big = noise(n, 2.0, 68, 1, 14)
-    wet = step(-.5, .9, big + .5 * (1 - body))
-    rgb = rgb * (1 - .30 * wet)[..., None]
+    wet = step(-1.0, .5, big + .5 * (1 - body))
+    rgb = rgb * (1 - .16 * wet)[..., None]
     h = h - .5 * wet * (h - blur(h, 9)) * .8
-    finish('flags', out, h, rgb, .30 + .55 * wet, 4.)
+    finish('flags', out, h, rgb, .34 + .60 * wet, 4.)
 
 
 def roof(out, n=1024):
@@ -213,7 +213,7 @@ def trim(out, n=2048):
         e = np.minimum(y, y[-1] - y)
         return h + (step(0, w, e) * depth - depth)[:, None]
     p = Paint(4, _ROWS['frieze'], k)
-    serpent(p, 0, 4, .06, .50, 1.0)
+    serpent(p, 0, 4, .06, .50, 4 / 3)
     for y in (0, .565):
         p.rect(0, y, 4, y + .055, 5)
     # vertical joints of the blocks the frieze is cut on
@@ -481,7 +481,7 @@ def vine(out, n=1024):
         x0 = c * w
         dens, reach = [(1.0, .98), (1.1, .62), (1.5, .86), (.55, .95)][c]
         strands = []
-        for i in range(int(9 * dens) + 3):
+        for i in range(int(13 * dens) + 4):
             x = x0 + w * r.uniform(.12, .88)
             L = N * reach * r.uniform(.45, 1) * (1 - .35 * abs((x - x0) / w - .5) * 2)
             strands.append((x, L, r.uniform(0, 6)))
@@ -495,7 +495,7 @@ def vine(out, n=1024):
             for t in range(int(L / (13 * s))):
                 y = r.uniform(0, L) ** 1.0
                 k = np.interp(y, ys, xs)
-                size = s * r.uniform(9, 17) * (1.15 - .45 * y / N)
+                size = s * r.uniform(11, 20) * (1.15 - .45 * y / N)
                 leaves.append((r.random(), k + r.normal(0, w * .045), y, size, r.uniform(.4, 2.74)))
         for i in range(int(130 * dens)):           # a full head where it spills over the stone
             leaves.append((r.random(), x0 + w * r.uniform(.07, .93), r.uniform(0, N * .10), s * r.uniform(10, 19), r.uniform(.3, 2.84)))
@@ -507,7 +507,7 @@ def vine(out, n=1024):
                 continue
             t = .55 + .6 * z
             hue = r.uniform(-1, 1)
-            g = (int((92 + 22 * hue) * t), int((112 + 8 * hue) * t), int((44 - 8 * hue) * t))
+            g = (int((84 + 26 * hue) * t), int((112 + 8 * hue) * t), int((36 - 8 * hue) * t))
             dc.polygon(pts, fill=g)
             dc.line([pts[0], pts[3]], fill=tuple(int(v * 1.25) for v in g), width=s)
             dm.polygon(pts, fill=255)

@@ -19,7 +19,12 @@ from sleeper_maps import TRIM, CARVE
 import ts_plan as T
 from ts_plan import U, S, RISE, Raster
 R_ = T.RASTER
-UNDER = K.CORNICE + K.FRIEZE + K.FILLET
+
+
+def under_():
+    return K.CORNICE + K.FRIEZE + K.FILLET
+
+
 _t = np.load(HERE.parent / 'terrain/terrain.npz')
 from scipy.interpolate import RegularGridInterpolator
 _y, _z = _t['north_m'], _t['z_m']
@@ -51,7 +56,7 @@ def _rim():
             continue
         n = natural(*p).item()
         top = T.BUILD[who]['floor'] if who in T.BUILD else S if who == 'Xanmeer' else z
-        if p[0] > 26 * U and p[1] < 7 * U or n < .4 and p[1] < 8 * U:
+        if p[0] > 26 * U and p[1] < 8 * U or n < .4 and p[1] < 8 * U:
             h = min(n, .2)
         else:
             h = min(max(n, top - 3.2), top + (.9 if k == R_.HOUSE else -.25))
@@ -78,7 +83,7 @@ def land(x, y):
     k, z, who = R_.at(x, y)
     if k:
         z = float(_low[int((y / U - T.Y0) / T.STEP), int((x / U - T.X0) / T.STEP)]) - .5
-        if x > 25.5 * U and y < 6 * U and k != R_.HOUSE or (x > 23 * U and y < -9 * U and z < 3):
+        if x > 25.5 * U and y < 11 * U and k != R_.HOUSE or (x > 23 * U and y < -9 * U and z < 3):
             z = min(z, natural(x, y).item())
         return z
     n = natural(x, y).item()
@@ -146,7 +151,7 @@ def arch_trim(m, E, x, z, w, h, depth=.5, y=0., ring=True, inside='dark'):
     for (x0, z0), (x1, z1) in zip(P, P[1:]):
         L = hypot(x1 - x0, z1 - z0)
         n = E.A @ np.array((-(z1 - z0), 0, x1 - x0)) / L
-        m.poly('trim', [E.at(x0, y, z0), E.at(x1, y, z1), E.at(x1, y + depth, z1), E.at(x0, y + depth, z0)][::-1], [(s / 4, a), ((s + L) / 4, a), ((s + L) / 4, b), (s / 4, b)][::-1], n, .85)
+        m.poly('trim', [E.at(x0, y, z0), E.at(x1, y, z1), E.at(x1, y + depth, z1), E.at(x0, y + depth, z0)], [(s / 4, a), ((s + L) / 4, a), ((s + L) / 4, b), (s / 4, b)], n, .85)
         s += L
     if ring and not m.lod:
         r = w / 2
@@ -157,8 +162,8 @@ def arch_trim(m, E, x, z, w, h, depth=.5, y=0., ring=True, inside='dark'):
             B = E.A @ np.array(((sin(t), 0, cos(t)), (0, 1, 0), (-cos(t), 0, sin(t)))).T.T
             B = np.stack((E.A @ (sin(t), 0, -cos(t)), E.A @ (0, 1, 0), E.A @ (cos(t), 0, sin(t))), 1)
             m.block('trim', E.at(c[0], y + .06, c[1]), B, ((r + .16) * pi / n - .012, .28, .36 if i != 3 else .46), STONE1, .02, .008, 'bd', rgb=np.full(3, m.r.uniform(.9, 1.1)))
-        K.band(m, E, x - r - .42, x - r, z + h - r - .16, .16, 'red', y + .07)
-        K.band(m, E, x + r, x + r + .42, z + h - r - .16, .16, 'red', y + .07)
+        K.band(m, E, x - r - .42, x - r, z + h - r - .16, .16, 'red', .07, y=y)
+        K.band(m, E, x + r, x + r + .42, z + h - r - .16, .16, 'red', .07, y=y)
 
 
 def lit(m, E, x, z, w, h, y=.45, rgb=None):
@@ -218,10 +223,10 @@ def plain(city, m, name, E, F, R, sp, ends=(1, 1), foot=None, y=0., crown=True, 
     L = E.len
     at = lambda x: next((f for f in fs if f[0] <= x <= f[1]), fs[0])
     door_z = lambda x: max(at(x)[3], F if at(x)[3] < F - .3 else at(x)[3]) + .02
-    ops = side_ops(sp, L, F, R - UNDER, door_z, m.r)
+    ops = side_ops(sp, L, F, R - under_(), door_z, m.r)
     ops = [o for o in ops if o[0] == 'door' or (at(o[1])[3] < o[2] - .5)]
     low = R - K.CORNICE if crown else R
-    base = lambda f: f[3] - (.5 if f[2] else 1.6)
+    base = lambda f: f[3] - (.5 if f[2] else 3.)
     shape = Polygon([(fs[0][0], base(fs[0]))] + [p for f in fs for p in ((f[0], base(f)), (f[1], base(f)))][1:] + [(fs[-1][1], low), (fs[0][0], low)]).buffer(0)
     for o in ops:
         k, x, z, w, h = o
@@ -307,11 +312,12 @@ def house(city, name):
     m = city.new(name)
     r = T.m2(v['rect'])
     F, R = v['floor'], v['roof']
+    K.FRIEZE = v.get('frieze') or .80
     m.tint = np.ones(3) * m.r.uniform(.95, 1.06) * np.array((1 + m.r.uniform(-.02, .03), 1, 1 - m.r.uniform(-.01, .04)))
     sp = v['sides']
     d = {s: sp[s]['d'] * U if sp[s]['k'] in OPEN else 0. for s in 'SENW'}
     inn = (r[0] + d['W'], r[1] + d['S'], r[2] - d['E'], r[3] - d['N'])
-    under = R - UNDER
+    under = R - under_()
     for s in 'SENW':
         E = edge(r, s)
         q = sp[s]
@@ -327,7 +333,7 @@ def house(city, name):
         if arched:      # a pierced wall
             K.crown(m, E, R, ext0=1, ext1=1)
             w = E.len / n - .95
-            shape = box(0, zf - .5, E.len, R - K.CORNICE)
+            shape = box(0, F - .02, E.len, R - K.CORNICE)
             for i in range(n):
                 x = E.len * (i + .5) / n
                 h = min(under - F - .12, 2.75)
@@ -349,11 +355,18 @@ def house(city, name):
                 K.pier(m, E.at(x, .46, F - .02), E.A, under - F + .02, .92 if q['k'] == 'open' else .84, carved=('pierA' if i % 2 else 'pierB'))
         if F - zf > .1 or True:
             for f in fs:
-                if f[3] < F - .1 and f[2] != 4 and not any(st[0] == 'Cargo' and name == 'CarversYard' for st in [('Cargo',)] if s == 'S'):
-                    face(m, E, box(f[0], f[3] - .5, f[1], F - .02), 0, foot=f[3])
+                if f[3] < F + .05 and f[2] != 4 :
+                    face(m, E, box(f[0], f[3] - (.5 if f[2] else 3), f[1], F - .02), 0, foot=f[3])
         for i in range(n):
             if i % 2 == (0 if n > 2 else i % 2):
                 city.lamps.append(dict(building=name, pos=E.at(E.len * (i + .5) / n, 1.25, under - .55).round(3).tolist(), kind='lantern'))
+        if name == 'LowerMarket':
+            for i in range(n):
+                if (i + 'SEN'.find(s)) % 2 == 0:
+                    x = .46 + (E.len - .92) * (i + .5) / n
+                    counter(m, E, x, F, (E.len - .92) / n - 1.25, front=.18, shelves=False)
+                    city.reserve.append(dict(kind='market stall', building=name, pos=E.at(x, .5, F + 1.).round(3).tolist(), size=[2.2, .6]))
+                K.pole(m, E.at(.9 + (E.len - .92) * i / n, .5, under - .5), E.at(.02 + (E.len - .92) * (i + 1) / n, .5, under - .5), .035, 5)
         for a, b, g in q.get('awn', ()):
             K.awning(m, E, a * U, b * U, under + .12, 1.9, .5, bool(g))
         # wall behind, looking the same way
@@ -410,19 +423,46 @@ def house(city, name):
         m.block('trim', np.array((x, y, R + 2.7)), axes(0), (1.35, 1.35, .24), CAP, .04, .015, '')
         m.hit((x, y, R + 1.3), (1.2, 1.2, 2.8))
         city.reserve.append(dict(kind='smoke', building=name, pos=[x, y, R + 3.]))
+    for hx, hy, side in v.get('hearth', ()):
+        E = Edge((hx * U - 2, hy * U), (hx * U + 2, hy * U))
+        hearth(city, m, name, E, 2., F)
     greenery(city, m, name, r, R, v)
+    K.FRIEZE = .80
     return m
 
 
-def counter(m, E, x, F, w):
+def counter(m, E, x, F, w, front=-1.15, shelves=True):
     """A stone shop counter with painted face and two shelves behind it, part of the building."""
-    a = Edge(E.at(x - w / 2, -1.15)[:2], E.at(x + w / 2, -1.15)[:2])
-    m.block('trim', E.at(x, -.85, F), E.A, (w, .56, .86), STONE1, .025, .01, 'd')
+    a = Edge(E.at(x - w / 2, front)[:2], E.at(x + w / 2, front)[:2])
+    yc = front + .30
+    m.block('trim', E.at(x, yc, F), E.A, (w, .56, .86), STONE1, .025, .01, 'd')
     K.band(m, a, .06, w - .06, F + .3, .34, 'fret', .012, ends=False, bottom=False)
-    m.block('trim', E.at(x, -.85, F + .86), E.A, (w + .14, .72, .12), CAP, .03, .01, '')
-    m.hit(E.at(x, -.85, F + .49), (w, .6, .98), axes=E.A)
-    for z in (1.25, 1.85):
+    m.block('trim', E.at(x, yc, F + .86), E.A, (w + .14, .72, .12), CAP, .03, .01, '')
+    m.hit(E.at(x, yc, F + .49), (w, .6, .98), axes=E.A)
+    for z in (1.25, 1.85) if shelves else ():
         m.block('wood', E.at(x, -.17, F + z), E.A, (w, .34, .06), K.beam_uv, 0, 0, 'b')
+
+
+def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
+    """A stone fire: bench-high bed, arched hood of real voussoirs, a lit throat."""
+    m.block('trim', E.at(x, -d / 2, F), E.A, (w, d, .72), STONE2, .04, .015, 'bd')
+    m.block('trim', E.at(x, -d / 2 - .04, F + .72), E.A, (w + .14, d + .1, .14), CAP, .04, .012, 'b')
+    z, r = F + .86, w / 2 - .42
+    shape = box(x - w / 2 + .06, z, x + w / 2 - .06, z + r + .75).difference(Polygon(arch_shape(x, z, 2 * r, r + .25)))
+    yf = -d + .22
+    face(m, E, shape, yf, foot=F - 1)
+    arch_trim(m, E, x, z, 2 * r, r + .25, .8, yf)
+    for s, xx in ((-1, x - w / 2 + .06), (1, x + w / 2 - .06)):
+        e = Edge(E.at(xx, 0)[:2], E.at(xx, yf)[:2]) if s < 0 else Edge(E.at(xx, yf)[:2], E.at(xx, 0)[:2])
+        face(m, e, box(0, z, e.len, z + r + .75), 0, foot=F - 1)
+    m.block('trim', E.at(x, (yf - .06) / 2, z + r + .72), E.A, (w + .06, -yf + .14, .2), CAP, .04, .012, 'b')
+    h = r + .25
+    p = [E.at(x - r, yf + .72, z), E.at(x + r, yf + .72, z), E.at(x + r, yf + .72, z + h), E.at(x - r, yf + .72, z + h)]
+    m.poly('trim', p, [(0, .5), (.4, .5), (.4, .4), (0, .4)], E.A @ (0, -1, 0), (.30, .16, .09))
+    m.poly('soil', [E.at(x - r, yf, z + .04), E.at(x + r, yf, z + .04), E.at(x + r, yf + .72, z + .04), E.at(x - r, yf + .72, z + .04)], [(0, 0), (.5, 0), (.5, .3), (0, .3)], (0, 0, 1), (.5, .3, .2))
+    m.hit(E.at(x, -d / 2, F + 1.1), (w, d, 2.2), axes=E.A)
+    city.lamps.append(dict(building=name, pos=E.at(x, yf - .1, z + .45).round(3).tolist(), kind='fire', at=E.at(x, yf + .32, z).round(3).tolist()))
+    city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .32, z + .05).round(3).tolist()))
 
 
 def greenery(city, m, name, r, R, v):
@@ -430,28 +470,28 @@ def greenery(city, m, name, r, R, v):
     k = 0
     for s in 'SENW':
         E = edge(r, s)
-        n = max(1, round(E.len / 5.))
+        n = max(1, round(E.len / 3.8))
         for i in range(n):
-            if m.r.random() < (.62 if v['sides'][s]['k'] == 'wall' else .5):
+            if m.r.random() < (.8 if v['sides'][s]['k'] == 'wall' else .7):
                 x = E.len * (i + m.r.choice((.08, .92, .5) if v['sides'][s]['k'] == 'wall' else (.04, .96))) / n
                 x = min(E.len - .7, max(.7, x))
                 if any(abs(x - q * U) < 1.6 for q in v['sides'][s].get('door', ())) and v['sides'][s]['k'] == 'wall':
                     continue
-                K.vines(m, E, x, R + .40, m.r.uniform(1.5, 2.6), m.r.uniform(1.5, 3.4), k)
+                K.vines(m, E, x, R + .40, m.r.uniform(1.4, 2.5), m.r.choice((1.3, 1.9, 2.6, 3.4)), k)
                 k += 1
     ups = [T.m2(u) for u in v['up']]
-    for i in range(3):
-        s = m.r.choice('SENW')
+    for i in range(6):
+        s = 'SENW'[i % 4]
         E = edge(r, s)
-        p = E.at(m.r.uniform(1.4, E.len - 1.4), .95, R)
+        p = E.at(m.r.choice((1.5, E.len - 1.5, m.r.uniform(1.5, E.len - 1.5))), 1.0, R)
         if any(u[0] - 1.2 < p[0] < u[2] + 1.2 and u[1] - 1.2 < p[1] < u[3] + 1.2 for u in ups):
             continue
         if v['flue'] and hypot(p[0] - v['flue'][0] * U, p[1] - v['flue'][1] * U) < 1.8:
             continue
-        planter(city, m, p, E.A, m.r.uniform(1.3, 2.2))
+        planter(city, m, p, E.A, m.r.uniform(1.5, 2.8))
 
 
-def planter(city, m, o, A, w=1.6, d=.8, h=.5):
+def planter(city, m, o, A, w=1.6, d=.9, h=.5):
     for q, s in (((0, -d / 2 + .08, 0), (w, .16, h)), ((0, d / 2 - .08, 0), (w, .16, h)), ((-w / 2 + .08, 0, 0), (.16, d - .32, h)), ((w / 2 - .08, 0, 0), (.16, d - .32, h))):
         m.block('trim', o + A @ np.array(q), A, s, STONE1, .02, .008, 'd')
     p = np.array(((-w / 2 + .1, -d / 2 + .1, h - .1), (w / 2 - .1, -d / 2 + .1, h - .1), (w / 2 - .1, d / 2 - .1, h - .1), (-w / 2 + .1, d / 2 - .1, h - .1)))
@@ -463,6 +503,11 @@ def planter(city, m, o, A, w=1.6, d=.8, h=.5):
 # -- streets -------------------------------------------------------------------------------------------------------
 def drop_wall(m, E, x0, x1, low, top, water=False, coping=True):
     face(m, E, box(x0, low - (3.2 if water else .5), x1, top - .24), foot=max(low, 0), mat='wallwet' if low < 1.2 else 'wall')
+    if coping and top - low > 2.3 and x1 - x0 > 2:
+        K.band(m, E, x0, x1, top - .26 - K.FRIEZE, K.FRIEZE, 'frieze', .05)
+        for i in range(round((x1 - x0) / 4)):
+            if m.r.random() < .75:
+                K.vines(m, E, x0 + 1.2 + (x1 - x0 - 2.4) * m.r.random(), top + .1, m.r.uniform(1.4, 2.4), min(top - low, m.r.uniform(1.4, 3.2)), i, y=-.10)
     if coping:
         K.course(m, E, x0, x1, top - .26, .27, .10, .62, CAP, (1.1, 2.1), 'bd', jit=.014)
     m.hit(E.at((x0 + x1) / 2, .3, (top + low - .5) / 2), (x1 - x0, .6, top - low + .5), axes=E.A)
@@ -615,7 +660,7 @@ def xanmeer(city):
         K.beam(m, E, Rt, 0, E.len, 1., 1, 1)
         k = 4 if s in 'EW' else 3
         for j in range(k):
-            K.pier(m, E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT - .02), E.A, H - UNDER + .02, 1.24, 'pierA' if j % 2 else 'pierB')
+            K.pier(m, E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT - .02), E.A, H - under_() + .02, 1.24, 'pierA' if j % 2 else 'pierB')
         K.vines(m, E, 1.2, Rt + .4, 2.4, 3.6, 1) if s in 'EN' else None
     roof(m, r, Rt)
     m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.5, down=True)
@@ -674,7 +719,7 @@ def portal(city, m, yc):
         K.post(m, E.at(E.len - .4, .4, top - .02), E.A, 1.1, .62)
     E = edge(r, 'E')
     X0, Y0, X1, Y1 = [v / 8 for v in CARVE['portal']]
-    fw, fh = W - .5, top - UNDER - dz - .1
+    fw, fh = W - .5, top - under_() - dz - .1
     c0 = E.len / 2
     fx = lambda x: X0 + (X1 - X0) * (x / fw + .5)
     fz = lambda z: Y1 + (Y0 - Y1) * (z / fh)
@@ -714,10 +759,10 @@ def serpent(m, o, yaw):
         K.carve_quad(m, 'medal', o + Z * .36, B, .82, .82, y=-.565)
     m.block('trim', o + Z * 1.25, A, (1.3, 1.3, .2), CAP, .04, .015, '')
     q = o + Z * 1.45
-    m.block('trim', q + A @ (0, .18, 0), A, (.92, .82, .52), STONE1, .1, .02, 'd', taper=.05)
-    m.block('trim', q + A @ (0, .30, .5), A, (.80, .62, .62), STONE1, .12, .02, 'd', taper=.09)
-    m.block('trim', q + A @ (0, -.36, .62), A, (.62, .92, .34), STONE1, .1, .02, '', taper=.08)
-    m.block('trim', q + A @ (0, -.30, .40), A, (.52, .72, .16), STONE2, .05, .02, '')
+    m.block('trim', q + A @ (0, .18, 0), A, (.92, .82, .52), STONE1, .1, .006, 'd', taper=.05)
+    m.block('trim', q + A @ (0, .30, .5), A, (.80, .62, .62), STONE1, .12, .006, 'd', taper=.09)
+    m.block('trim', q + A @ (0, -.36, .62), A, (.62, .92, .34), STONE1, .1, .006, '', taper=.08)
+    m.block('trim', q + A @ (0, -.30, .40), A, (.52, .72, .16), STONE2, .05, .006, '')
     for s in (-1, 1):
         m.block('trim', q + A @ (s * .30, -.02, .88), A, (.2, .36, .2), CAP, .05, .01, 'd')
         for i in range(3):
@@ -793,6 +838,25 @@ def mud_ring(city):
     city.reserve.append(dict(kind='rootworm', pos=[x, y, T.Q - .2], radius=round(r - .6, 2), note='mud, bubbles and the worm'))
 
 
+def pots(city):
+    """Great stone jars and planters at street corners: fixed, and few."""
+    m = city.new('Planters')
+    for x, y, z in [(-6.4, 5.6, S), (.0, 6.0, S), (5.8, -9.4, S), (-7.6, -10.4, S), (7.4, 2.8, S), (7.4, -1.4, S), (12.3, -2.6, T.M), (16.4, -7.3, T.M), (17., -2.6, T.M), (13.6, -6.5, T.M), (12.8, -17.4, T.M),
+                    (17., -13.4, T.M), (24.6, -8.6, T.Q), (26.9, 11., T.Q), (17.6, 3.0, T.Q), (-11.8, 6.4, S), (-10.6, 12., T.A), (13.4, 12., T.A), (.0, 13.4, T.A), (12., 20., T.B), (4.5, 20.1, T.B), (-3.5, 20.1, T.B),
+                    (17., 15.5, S), (21., 15.5, S), (27., 15.5, S), (-20., -16., S), (-12.4, -16.1, S), (-6.4, -17.6, S), (2.9, -17.6, S), (-20.4, 11., S), (-23.4, 7.4, S)]:
+        k, h, who = R_.at(x * U, y * U)
+        if k != R_.STREET:
+            continue
+        o = np.array((x * U, y * U, h))
+        for i, (w, hh, t) in enumerate(((.62, .16, 0), (.80, .42, -.10), (1.0, .34, .10), (.86, .14, 0))):
+            m.block('trim', o + Z * [0, .16, .58, .92][i], axes(.0), (w, w, hh), STONE1 if i in (1, 2) else CAP, .05, .01, 'd', taper=t)
+        for f in range(4):
+            K.band(m, Edge((o + axes(f * pi / 2) @ (-.44, -.45, 0))[:2], (o + axes(f * pi / 2) @ (.44, -.45, 0))[:2]), 0, .88, o[2] + .62, .22, 'fret', .03, ends=False, bottom=False)
+        m.poly('soil', np.array(((-.36, -.36, 1.07), (.36, -.36, 1.07), (.36, .36, 1.07), (-.36, .36, 1.07))) + o, [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1))
+        m.hit(o + Z * .53, (.95, .95, 1.06))
+        city.reserve.append(dict(kind='planter', pos=(o + Z * 1.05).round(3).tolist(), size=[.7, .7]))
+
+
 def quay(city):
     m = city.new('QuayWorks')
     X = T.QUAY_EDGE
@@ -810,10 +874,10 @@ def quay(city):
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
     for i in range(9):
         y = -11.6 + i * .42
-        K.pole(raft, (X + 3.3, y, .22 + .03 * (i % 2)), (X + 12.2 + .3 * (i % 3), y, .22 + .03 * (i % 2)), .22, 7, cap=True)
+        K.pole(raft, (X + 2.6, y, .22 + .03 * (i % 2)), (X + 12.2 + .3 * (i % 3), y, .22 + .03 * (i % 2)), .22, 7, cap=True)
     for x in (4.4, 7.8, 11.2):
         K.pole(raft, (X + x, -12., .5), (X + x, -7.8, .5), .13, 6, cap=True)
-    raft.hit((X + 7.8, -9.9, .25), (9.2, 4., .44))
+    raft.hit((X + 7.4, -9.9, .25), (9.7, 4., .44))
     crane(city, np.array((25.2 * U, 4.6 * U - .4, T.Q)))
 
 
@@ -882,6 +946,7 @@ def city(lod=0):
     hist_ring(c)
     mud_ring(c)
     quay(c)
+    pots(c)
     gates(c)
     links(c)
     K.door_leaf(c.new('Leaf'))

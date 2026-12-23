@@ -169,17 +169,20 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
 
 
 def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
-    """Cornice, frieze and fillet at the head of a wall. ext lets the cornice return round a convex corner."""
+    """Cornice, frieze and fillet at the head of a wall. ext carries the band round a convex corner, where the next side meets it."""
     x1 = E.len if x1 is None else x1
+    h = FRIEZE if frieze == 'frieze' else .36
+    p = .07
+    low = R - CORNICE
+    band(m, E, x0 - ext0 * p, x1 + ext1 * p, low - h, h, frieze, p, y, ends=False, bottom=False)
+    if not (ext0 and ext1):
+        for x, e in ((x0, ext0), (x1, ext1)):
+            if not e:
+                band(m, E, x - (.001 if x else 0), x + (0 if x else .001), low - h, h, frieze, p, y, bottom=False)
     if frieze == 'frieze':
-        band(m, E, x0 - ext0 * .07, x1 + ext1 * .07, R - CORNICE - FRIEZE, FRIEZE, 'frieze', .07, y)
-        band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, R - CORNICE - FRIEZE - FILLET, FILLET, 'red', .11, y)
-        low = R - CORNICE
-    else:
-        h = .34
-        band(m, E, x0 - ext0 * .06, x1 + ext1 * .06, R - CORNICE - h, h, frieze, .06, y)
-        low = R - CORNICE
-    course(m, E, x0 - ext0 * .16, x1 + ext1 * .16, low, CORNICE, .16, .54, CAP, y=y, lens=(1.0, 2.0))
+        band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False)
+    # butt joint: this side runs past the first corner and stops against the next side at the second
+    course(m, E, x0 - ext0 * .16, x1 - ext1 * .38, low, CORNICE, .16, .54, CAP, y=y, lens=(1.0, 2.0), hide='bd' + ('r' if ext1 else ''))
 
 
 def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.34, y=.02, hit=True):
@@ -276,7 +279,7 @@ def door_leaf(m):
                 p, uv = p[::-1], uv[::-1]
             m.poly('wood', p, uv, (0, s, 0), .72)
     for x, s in ((0, -1), (w, 1)):
-        p = [(x, -t / 2 * -s, 0), (x, t / 2 * -s, 0), (x, t / 2 * -s, h), (x, -t / 2 * -s, h)]
+        p = [(x, -t / 2 * s, 0), (x, t / 2 * s, 0), (x, t / 2 * s, h), (x, -t / 2 * s, h)]
         m.poly('wood', p, [(0, a), (0, a + .04), (h / 2, a + .04), (h / 2, a)], (s, 0, 0), .6)
     for z in (.34, 1.16, 1.95):
         for s in (-1, 1):
@@ -453,7 +456,7 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
     m.poly('trim', P @ A.T + o, [(0, a), (0, b), (L / 4, b), (L / 4, a)], (0, 0, -1), .7)
     for s in (-1, 1):
         x = s * L / 2
-        P = np.array(((x, -d * -s, zb), (x, d * -s, zb), (x, d * -s, top(x) + .3), (x, -d * -s, top(x) + .3)))
+        P = np.array(((x, -d * s, zb), (x, d * s, zb), (x, d * s, top(x) + .3), (x, -d * s, top(x) + .3)))
         P = P if s < 0 else P
         m.poly('trim', P @ A.T + o, [(0, b), (.3, b), (.3, a), (0, a)], A @ (s, 0, 0))
     m.hit(o + Z * (zb + .7), (L, 2 * d, 1.4), axes=A)

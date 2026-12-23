@@ -23,6 +23,9 @@ def material(name, group):
     mat.use_nodes = True
     N, L = mat.node_tree.nodes, mat.node_tree.links
     b = N['Principled BSDF']
+    if name == 'flame':
+        b.inputs['Emission Color'].default_value = (1, .5, .14, 1); b.inputs['Emission Strength'].default_value = 14
+        return mat
     if name == 'water':
         b.inputs['Base Color'].default_value = (.012, .035, .032, 1)
         b.inputs['Roughness'].default_value = .06
@@ -50,7 +53,7 @@ def material(name, group):
         mul.inputs[6].default_value = dict(bark=(.10, .075, .05, 1), rock=(.12, .115, .10, 1)).get(name, (.3, .3, .3, 1))
         b.inputs['Roughness'].default_value = .85
         if name in ('land', 'rock', 'bark'):
-            n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=60, rock=6, bark=14)[name]; n.inputs['Detail'].default_value = 8
+            n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=.45, rock=1.1, bark=1.6)[name]; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], n.inputs['Vector']); n.inputs['Detail'].default_value = 8
             r = N.new('ShaderNodeValToRGB')
             cols = dict(land=((.035, .05, .015, 1), (.12, .10, .055, 1)), rock=((.035, .045, .018, 1), (.15, .135, .11, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
             r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = cols
@@ -76,7 +79,11 @@ def material(name, group):
     return mat
 
 
+trees = {}
+mats = {}
 for key in data.files:
+    if key == 'trees':
+        continue
     group, name = key.split(':')
     a = data[key]
     if clay and group == 'nature' and name in ('leaf', 'blade'):
@@ -95,9 +102,20 @@ for key in data.files:
     ca.data.foreach_set('color', np.column_stack((f[:, 8:11], np.ones(3 * n))).ravel().astype('f4'))
     me.update()
     me.normals_split_custom_set(f[:, 3:6].astype('f4'))
+    me.materials.append(mats.setdefault(name, None) or mats.__setitem__(name, material(name, group)) or mats[name])
+    if group[:4] == 'tree':
+        trees.setdefault(int(group[4:]), []).append(me)
+        continue
     ob = bpy.data.objects.new(key, me)
     S.collection.objects.link(ob)
-    me.materials.append(material(name, group))
+
+grown = []
+for k, x, y, z, yaw, s, wild in data['trees']:
+    for me in trees[int(k)]:
+        ob = bpy.data.objects.new('t', me); ob.location = (x, y, z); ob.rotation_euler = (0, 0, yaw); ob.scale = (s, s, s)
+        S.collection.objects.link(ob)
+        if wild:
+            grown.append((ob, x, y))
 
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']
@@ -107,9 +125,9 @@ sky.sun_elevation = radians(4 if dusk else 38); sky.sun_rotation = radians(100)
 sky.air_density = 1.3; sky.dust_density = 2.5
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
 bg.inputs[1].default_value = .10 if dusk else .22
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 5.2; sun.color = (1, .86, .66); sun.angle = .02
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 6.4; sun.color = (1, .86, .66); sun.angle = .02
 so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
-so.rotation_euler = Vector((-.55, .50, -.62)).to_track_quat('-Z', 'Y').to_euler()
+so.rotation_euler = Vector((-.62, .46, -.50)).to_track_quat('-Z', 'Y').to_euler()
 if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
         l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 95; l.color = (1, .56, .22); l.shadow_soft_size = .12
@@ -124,6 +142,15 @@ S.view_settings.exposure = float(os.environ.get('EV', 0))
 S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 90
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); S.collection.objects.link(co); S.camera = co
 cam.clip_end = 2000
+if not clay:
+    S.view_layers[0].use_pass_mist = True
+    w.mist_settings.start = 60; w.mist_settings.depth = 330; w.mist_settings.falloff = 'LINEAR'
+    S.use_nodes = True
+    t = S.node_tree; t.nodes.clear()
+    rl, mx, co_ = t.nodes.new('CompositorNodeRLayers'), t.nodes.new('CompositorNodeMixRGB'), t.nodes.new('CompositorNodeComposite')
+    mm = t.nodes.new('CompositorNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .62
+    mx.inputs[2].default_value = (.36, .44, .42, 1) if not dusk else (.05, .07, .10, 1)
+    t.links.new(rl.outputs['Mist'], mm.inputs[0]); t.links.new(mm.outputs[0], mx.inputs[0]); t.links.new(rl.outputs['Image'], mx.inputs[1]); t.links.new(mx.outputs[0], co_.inputs[0])
 V = json.loads((HERE / 'ts_views.json').read_text())
 for v in views:
     eye, at, lens = V[v][:3]
@@ -134,6 +161,12 @@ for v in views:
         cam.type = 'PERSP'; cam.lens = lens
     co.location = eye
     co.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    # nothing wild stands between the eye and the city
+    D = np.array(at[:2]) - np.array(eye[:2]); L = np.hypot(*D); D = D / L
+    for ob, x, y in grown:
+        u, q = (x - eye[0]) * D[0] + (y - eye[1]) * D[1], abs(-(x - eye[0]) * D[1] + (y - eye[1]) * D[0])
+        ob.hide_render = bool(-5 < u < L - 6 and q < u * 16 / lens + 9 and L > 60 or (u ** 2 + q ** 2 < 100))
+    w.mist_settings.start = L + 45 if L > 60 else 60
     S.render.resolution_x, S.render.resolution_y = W, round(W / asp)
     S.render.filepath = str(out / f'{v}.jpg')
     bpy.ops.render.render(write_still=True)

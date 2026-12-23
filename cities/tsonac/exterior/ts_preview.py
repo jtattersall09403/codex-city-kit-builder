@@ -39,22 +39,30 @@ def crown(m, c, r, n, seed, flat=.6, tone=(1, 1, 1), size=1.0):
 
 
 def hist(m, base, h=9.):
+    """An old leaning Hist: twisted trunk, long level limbs, a broad flat crown."""
     g = np.random.default_rng(4)
     b = np.array(base, float)
-    trunk = [b + (0, 0, -.4), b + (.1, .1, .8), b + (-.35, .1, 2.0), b + (-.1, -.2, 3.2), b + (.6, 0, 4.2)]
-    limb(m, trunk, [1.7, 1.15, .85, .75, .6], 10)
+    spine = [b + v for v in ((-.9, .3, -.4), (-.6, .3, 1.2), (.1, .1, 2.7), (1.0, -.1, 3.9), (1.5, -.2, 5.0))]
+    for i in range(4):
+        a = i * pi / 2
+        off = lambda t: np.array((cos(a + t * 2.4), sin(a + t * 2.4), 0)) * (.62 - .25 * t)
+        limb(m, [p + off(j / 4) for j, p in enumerate(spine)], [.95, .75, .6, .5, .4], 9)
+    for i in range(13):
+        a = i * 2 * pi / 13 + g.uniform(-.15, .15)
+        L = g.uniform(2.2, 3.1)
+        d = np.array((cos(a), sin(a), 0)); s = np.array((-sin(a), cos(a), 0)) * g.uniform(-.7, .7)
+        limb(m, [spine[1] + d * .5, spine[0] + d * 1.3 + Z * .75, b + d * 2.1 + s * .5 + Z * .22, b + d * L + s - Z * .25], [.42, .33, .22, .10], 7)
     for i in range(11):
         a = i * 2 * pi / 11 + g.uniform(-.2, .2)
-        r = g.uniform(2.4, 3.4)
-        limb(m, [b + (0, 0, 1.3), b + (cos(a) * 1.2, sin(a) * 1.2, .75), b + (cos(a + .2) * r * .7, sin(a + .2) * r * .7, .22), b + (cos(a + .1) * r, sin(a + .1) * r, -.15)], [.5, .38, .24, .1], 6)
-    for i in range(9):
-        a = i * 2 * pi / 9 + g.uniform(-.2, .2)
-        r = g.uniform(3.6, 6.2)
-        s = trunk[3 if i % 2 else 4]
-        q = [s, s + (cos(a) * r * .35, sin(a) * r * .35, .9), s + (cos(a + .2) * r * .7, sin(a + .2) * r * .7, 1.7 + g.uniform(-.3, .8)), s + (cos(a) * r, sin(a) * r, 2.1 + g.uniform(-.4, 1.3))]
-        limb(m, q, [.42, .30, .19, .07], 6)
-        crown(m, q[3], 2.0, 70, i, .55, size=.62)
-        crown(m, q[2] + Z * .7, 1.7, 45, i + 40, .55, size=.6)
+        L = g.uniform(4.2, 6.6)
+        d = np.array((cos(a), sin(a), 0))
+        s = np.array((-sin(a), cos(a), 0)) * g.uniform(-1, 1)
+        top = spine[4] - Z * g.uniform(0, 1.3)
+        q = [top, top + d * L * .35 + Z * g.uniform(.3, 1.2), top + d * L * .7 + s + Z * g.uniform(.6, 1.9), top + d * L + s * 1.4 + Z * g.uniform(1., 2.4)]
+        limb(m, q, [.40, .28, .17, .06], 7)
+        for t, r in ((q[3], 1.9), (q[2] + Z * .8, 1.7), ((q[1] + q[2]) / 2 + Z * 1.4, 1.5)):
+            crown(m, t, r, 85, i * 9 + int(r * 10), .48, tone=(1.25, 1.2, .8), size=.42)
+    crown(m, spine[4] + Z * 2.6, 3.4, 220, 99, .5, tone=(1.25, 1.2, .8), size=.45)
 
 
 def tree(m, base, h, r, seed, n=60):
@@ -72,38 +80,41 @@ def tree(m, base, h, r, seed, n=60):
 
 
 def fern(m, base, r, seed, red=False):
+    """A broad-leaved ground plant."""
     g = np.random.default_rng(seed)
     b = np.array(base, float)
-    for i in range(9):
-        a = i * 2 * pi / 9 + g.uniform(-.2, .2)
-        d = np.array((cos(a), sin(a), 0)); s = np.array((-sin(a), cos(a), 0)) * r * .16
-        rise = g.uniform(.5, .95) * r
-        p0, p1, p2 = b, b + d * r * .5 + Z * rise, b + d * r + Z * rise * .55
-        c = (1.5, .32, .30) if red else (.8, 1.05, .6)
-        for (p, q, v0, v1, w0, w1) in ((p0, p1, 1, .5, .3, 1), (p1, p2, .5, 0, 1, .15)):
+    for i in range(13):
+        a = i * 2.4 + g.uniform(-.2, .2)
+        d = np.array((cos(a), sin(a), 0)); s = np.array((-sin(a), cos(a), 0)) * r * g.uniform(.10, .15)
+        up, out = g.uniform(.45, 1.15) * r, g.uniform(.55, 1.05) * r
+        P = [b + d * out * t + Z * up * (1.9 * t - 1.25 * t * t) for t in (0, .3, .6, .85, 1)]
+        W = (.25, .9, 1., .6, .05)
+        c = np.array((1.7, .34, .36) if red and i % 3 else (.8, 1.05, .6)) * g.uniform(.7, 1.25)
+        for p, q, w0, w1, v0, v1 in zip(P, P[1:], W, W[1:], (1, .7, .4, .15), (.7, .4, .15, 0)):
             Q = [p - s * w0, p + s * w0, q + s * w1, q - s * w1]
-            uv = [(0, v0), (1, v0), (1, v1), (0, v1)]
             n = np.cross(Q[1] - Q[0], Q[2] - Q[0]); n /= np.linalg.norm(n)
+            uv = [(0, v0), (1, v0), (1, v1), (0, v1)]
             if n[2] < 0:
                 Q, uv, n = Q[::-1], uv[::-1], -n
-            m.poly('blade', Q, uv, n * .6 + Z * .5, np.array(c) * g.uniform(.8, 1.2))
+            m.poly('blade', Q, uv, n * .7 + Z * .4, c)
 
 
 def rock(m, c, r, seed):
     g = np.random.default_rng(seed)
-    n, k = 9, 6
-    f = g.uniform(.72, 1.15, (k + 1, n)); f[:, 0] = f[:, 0]
+    n, k = 18, 11
+    ph = g.uniform(0, 6, (5, 3)); fr = g.uniform(1.2, 4.2, (5, 3))
     P = np.zeros((k + 1, n + 1, 3))
     for i in range(k + 1):
-        t = pi * i / k
         for j in range(n + 1):
-            a = 2 * pi * j / n
-            q = r * f[i if 0 < i < k else (0 if i == 0 else k), j % n if 0 < i < k else 0]
-            P[i, j] = np.array(c) + np.array((sin(t) * cos(a), sin(t) * sin(a), cos(t) * .8)) * q
+            t, a = pi * i / k, 2 * pi * (j % n) / n
+            d = np.array((sin(t) * cos(a), sin(t) * sin(a), cos(t)))
+            f = 1 + sum(.16 / (q + 1) ** .5 * abs(np.sin(fr[q] @ d + ph[q].sum())) * (1 if q % 2 else -1) for q in range(5))
+            P[i, j] = np.array(c) + d * (1, .85, .72) * r * f
+    N = P - np.array(c); N = N / np.linalg.norm(N, axis=-1, keepdims=True)
     for i in range(k):
         for j in range(n):
-            a, b, c_, d = P[i + 1, j], P[i + 1, j + 1], P[i, j + 1], P[i, j]
-            m.poly('rock', [a, b, c_, d], [(j / n * 2, i / k), ((j + 1) / n * 2, i / k), ((j + 1) / n * 2, (i + 1) / k), (j / n * 2, (i + 1) / k)][::-1])
+            q = [(i + 1, j), (i + 1, j + 1), (i, j + 1), (i, j)]
+            m.poly('rock', [P[v] for v in q], [(0, 0)] * 4, [N[v] for v in q], (.75, .85, .6) if N[i, j][2] > .55 else (1, 1, 1))
 
 
 def leaf_maps(out):
@@ -129,6 +140,16 @@ def leaf_maps(out):
     Image.merge('RGBA', (*c.split(), a)).save(out / 'blade.png')
 
 
+def lantern(m, p):
+    """Where the game's own lantern will hang."""
+    A = axes(0)
+    uv = lambda f, x, y, w, h, k: (x, y)
+    m.block('flame', p - Z * .15, A, (.17, .17, .26), uv)
+    m.block('bark', p + Z * .11, A, (.26, .26, .06), uv)
+    m.block('bark', p - Z * .20, A, (.24, .24, .05), uv)
+    m.block('bark', p + Z * .17, A, (.03, .03, .5), uv)
+
+
 def scene(city, land):
     import ts_plan as T
     from ts_build import ROADS, natural, _o as CITY, S
@@ -145,34 +166,24 @@ def scene(city, land):
         kinds.append(t)
     big = Mesh('big')
     tree(big, (0, 0, 0), 21, 11, 77, 90)
-    trees, taken, k = Mesh('trees'), [], 0
+    where, taken, k = [], [], 0
     for r in city.reserve:
         if r['kind'] == 'tree':
-            trees.add(big, r['pos'], 1.)
-    view = [((0, -4), (200, -3), 34, 64), ((6, 0), (6, -100), 17, 50), ((6, 0), (6, 160), 30, 62), ((0, 0), (-205, 0), 34, 62)]
-    while len(taken) < 520 and k < 24000:
+            where.append((6, *r['pos'], 1., 1., 0))
+    while len(taken) < 900 and k < 40000:
         k += 1
-        a, r = g.uniform(0, 2 * pi), 40 + 185 * g.random() ** .8
+        a, r = g.uniform(0, 2 * pi), 40 + 205 * g.random() ** .75
         x, y = r * cos(a), r * sin(a)
         q = Point(x, y)
         d = CITY.distance(q)
         if d < 5 or any(hypot(x - t[0], y - t[1]) < 5.6 for t in taken):
             continue
-        z = land(x, y) if r < 150 else float(natural(np.array([x]), np.array([y]))[0]) + max(0, r - 150) * .22 * (x < 60)
+        z = land(x, y) if r < 150 else float(natural(np.array([max(-154, min(153, x))]), np.array([max(-154, min(153, y))]))[0]) + max(0, r - 150) * .22 * (x < 60)
         if z < .5 or any(rd.distance(q) < 5 for rd in ROADS):
-            continue
-        # the concept cameras look down cleared lines
-        cut = False
-        for (ax, ay), (bx, by), w0, far in view:
-            D = np.array((bx - ax, by - ay)); L = np.hypot(*D); D = D / L
-            u, v = (x - ax) * D[0] + (y - ay) * D[1], abs(-(x - ax) * D[1] + (y - ay) * D[0])
-            if u > 0 and v < w0 * max(.25, 1 - u / L) + 12 and u > far - 40:
-                cut = True
-        if cut:
             continue
         taken.append((x, y))
         s = g.uniform(.75, 1.25) if d > 10 else g.uniform(.5, .8)
-        trees.add(kinds[k % 6], (x, y, z), g.uniform(0, 6.28), s, g.uniform(.8, 1.15))
+        where.append((k % 6, x, y, z, g.uniform(0, 6.28), s * (1.5 if d > 60 and k % 5 == 0 else 1), 1))
     rocks = Mesh('rocks')
     boulders = []
     for i in range(5):
@@ -192,7 +203,7 @@ def scene(city, land):
         if z < -.6 or (x > T.QUAY_EDGE and -20 < y < 12):
             continue
         slope = max(abs(land(x + 1, y) - z), abs(land(x, y + 1) - z))
-        if (slope > .55 or z < .4) and g.random() < .5:
+        if (slope > .55 or z < .4) and g.random() < .42:
             rocks.add(boulders[i % 5], (x, y, z - .2), g.uniform(0, 6), g.uniform(.6, 2.3))
         elif z > .2:
             rocks.add(plants[i % 8], (x, y, z), g.uniform(0, 6), g.uniform(.7, 1.9))
@@ -203,15 +214,23 @@ def scene(city, land):
     for r in city.reserve:
         if r['kind'] == 'planter':
             for j in range(2):
-                rocks.add(plants[g.integers(8)], np.array(r['pos']) + (g.uniform(-.3, .3), g.uniform(-.3, .3), 0), g.uniform(0, 6), g.uniform(.6, 1.05))
+                rocks.add(plants[g.integers(8)], np.array(r['pos']) + (g.uniform(-.3, .3), g.uniform(-.3, .3), 0), g.uniform(0, 6), g.uniform(.75, 1.35))
         if r['kind'] == 'planting':
             x0, y0, x1, y1 = r['bounds']
             for j in range(int((x1 - x0) * (y1 - y0) / 1.7)):
                 x, y = g.uniform(x0 + .4, x1 - .4), g.uniform(y0 + .4, y1 - .4)
                 kk, zz, who = T.RASTER.at(x, y)
                 if kk == T.RASTER.BED and hypot(x - 9.8 * -T.U, y + 18.8 * T.U) > 2.6:
-                    rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.6, 1.6))
-    return [m, trees, rocks]
+                    rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.8, 2.1))
+    lamps = Mesh('lanterns')
+    for l in city.lamps:
+        if l['kind'] == 'lantern':
+            lantern(lamps, np.array(l['pos']))
+        if l['kind'] == 'fire':
+            for j in range(9):
+                a = np.array(l['at']) + (g.uniform(-.45, .45), g.uniform(-.2, .2), 0)
+                lamps.poly('flame', [a - (.1, 0, 0), a + (.1, 0, 0), a + (g.uniform(-.1, .1), 0, g.uniform(.25, .6))], [(0, 0), (1, 0), (.5, 1)], (0, -1, 0))
+    return [m, rocks, lamps], kinds + [big], np.array(where)
 
 
 def terrain(land):
