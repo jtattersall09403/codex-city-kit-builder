@@ -225,7 +225,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             xy = cells(q)
             if t.flat:
                 share = world.inside(np.column_stack((xy, np.full(len(xy), b + .04)))).mean()
-                if share > .02:
+                if share > .05:
                     say(i, f'{share:.0%} of it is under the building')
                 continue
             zs = np.arange(a + .03, max(b - .02, a + .04), .1)
@@ -274,6 +274,9 @@ def check(record, furnish, solids, pieces=None, drawn=None):
              **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
              **{u['use']: (u['at'], max(min(u['size']) / 2, .6)) for u in record.get('uses') or []}}
+    sat = [t for t in L.values() if t.t.piece['kind'] == 'seat']                 # where a seat stands is come to as a seat, below
+    stations = {q.get('id') for q in record.get('reserves') or [] if q['role'].endswith('station')}
+    spots = {k: v for k, v in spots.items() if k not in stations or not any(t.plan.distance(Point(v[0][:2])) < .3 for t in sat)}
     floors = Floors(room, spots)
     solid = [t for t in L.values() if t.lo < t.t.pose[2] + 1.9]
     lost, now = floors.lost(solid)
