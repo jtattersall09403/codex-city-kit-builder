@@ -1,21 +1,42 @@
-"""Every room of Tsonac as a drawn plan. Maps are north up, one letter a cell of 64 units (0.914 m)."""
-from . import kit
-from roomcell.plan import Room
-from roomcell.mesh import U
+"""Every room of Tsonac as a drawn plan. Maps are north up, one letter a cell of 64 units (0.914 m).
 
+Doors and windows come from the exterior's record (`rooms/fitted-to.json`); a room only says what its people built into it.
+"""
+import json
+from pathlib import Path
+from . import kit
+from roomcell.fit import fit
+from roomcell.mesh import U
+from roomcell.plan import Room
+
+RECORD = json.loads((Path(__file__).resolve().parents[1] / 'rooms/fitted-to.json').read_text())
+B = RECORD['buildings']
+B = {b['id']: b for b in B} if isinstance(B, list) else B
 ROOMS = {}
 
 
 def room(fn):
-    ROOMS[fn.__name__] = fn
-    return fn
+    def make():
+        r = fn()
+        r.about = ' '.join(fn.__doc__.split())
+        return r
+    ROOMS[fn.__name__] = make
+    return make
 
 
 def new(name, text, zones, **k):
     return Room(name, kit.MAKERS, text, zones, **k)
 
 
-def eye(r, name, x, y, tx, ty, *, z=1.62, tz=1.3, lens=19, floor=None):
+def box(w, h, c='A'):
+    return '\n'.join([c * w] * h)
+
+
+def Z(wall, ceil='pole', h=3.0, floor='flags', **k):
+    return dict(wall=wall, floor=floor, ceil=(ceil, h) if ceil else None, **k)
+
+
+def eye(r, name, x, y, tx, ty, *, z=1.62, tz=1.25, lens=18, floor=None):
     b = r.level(x, y) if floor is None else floor
     r.meta['views'][name] = ([x * U, y * U, b + z], [tx * U, ty * U, b + tz], lens)
 
@@ -28,99 +49,862 @@ def lamps(r):
             r.put('bowl', (), x / U, y / U, z)
 
 
-@room
-def Council():
-    """The elders' hall behind the pyramid's door: piers and painted beams round a sunken debating floor, stairs down in the corner."""
-    r = new('Council', '''
-AAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAABBBBBBBBAAAAAAA
-AAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAA
-''', dict(A=dict(wall='civic', floor='flags', ceil=('slab', 4.06)), B=dict(wall='civic', floor='flags', z=-.92, bench=1, ceil=('slab', 4.06))), open=['AB'])
-    for j in (3, 9):
-        for i in (4, 9, 14):
-            r.free('pier', (3.42,), i + .5, j + (-.5 if j == 3 else .5), 0 if j == 3 else 180, z=0)
-    r.beams('stone', 3.42, [(0, 2.5, 20, 'x'), (0, 9.5, 20, 'x')], 'eye')
-    r.beams('stone', 3.42, [(4.5, 0, 12, 'y'), (9.5, 0, 12, 'y'), (14.5, 0, 12, 'y')], 'eye')
-    r.holes = [(7, 5, 3, 2)]
-    r.mark(19, 6, 'e', 'door', n=2)
-    for i in (1, 6, 11, 16):
-        r.mark(i, 11, 'n', 'light', w=.6, z0=1.6, h=.9)
-    for i in (3, 8, 13, 18):
-        r.mark(i, 0, 's', 'niche', 'lamp')
+def start(r, **k):
+    """Doors and windows from the record, then the shell."""
+    fit(r, B[r.name], **k)
     r.shell()
-    for i, j in ((3, 2), (3, 9.8), (15.7, 2.2), (15.7, 9.8)):
-        r.free('plinth', (), i, j)
-    lamps(r)
-    eye(r, 'door', 18.2, 6, 5, 6)
-    eye(r, 'floor', 7, 4.2, 14, 9.5, tz=2.2)
+
+
+# ------------------------------------------------------------------ the council quarter
+
+@room
+def TreeMindersHall():
+    """The tree-minder's teaching hall and spell shop. A screen of the Hist in dark cord, lit from behind, ends the room; the
+    teaching floor lies one step down before it, and Akeeta-Sul and the pupil sleep behind the timber wall."""
+    r = new('TreeMindersHall', '''
+AAAAAAAAAA
+AAAAAAAAAA
+ACCCCAAAAA
+ACCCCAAAAA
+ACCCCAAAAA
+BBBAAAAAAA
+BBBAAAAAAA
+''', dict(A=Z('temple', 'plank', 3.55), B=Z('lined'), C=Z('temple', 'plank', 3.55, floor='flags', z=-.23)), open=['AC'])
+    r.mark(2, 1, 'e', 'opening', n=2)
+    start(r)
+    r.free('treescreen', (2.4,), .75, 3.5, -90, z=0)
+    r.beams('stone', 2.98, [(5.5, 0, 7, 'y')], 'wave')
+    r.free('pier', (2.98,), 5.5, 5.4, 90, w=.7, panel='tree')
+    r.free('pier', (2.98,), 5.5, 1.6, 90, w=.7, panel='tree')
+    r.free('counter', (2,), 6.6, 2.6, 0, face='glyph')
+    r.fit('rack', (2,), 6, 0, 's', dx=0)
+    r.fit('bunk', (2,), 0, 0, 'w', dx=.0)
+    r.free('lantern', (), 3, 3.5, z=2.2)
+    r.free('lantern', (), 7.6, 3.6, z=2.2)
+    r.use('sell', 6.4, 1.1, 8.4, 1.9, 'n', fill=0, who='Akeeta-Sul', id='behind-counter')
+    r.use('teach', 2, 2.4, 4.6, 4.6, 'e', h=.4, fill=0, who='Akeeta-Sul and the pupil', id='teaching-mat')
+    r.bare(1, 6, 'n', 1, 'banner of the Sisei-Xul')
+    eye(r, 'door', 9.2, 5.6, 1.5, 3.2)
+    eye(r, 'mat', 4.8, 1.2, 1, 4)
     return r
 
 
 @room
-def SapSeller():
-    """Shop, still room and home. Timber lined shop front; the household behind sleeps under a reed ceiling."""
-    r = new('SapSeller', '''
-CCCCCAAAAAAA
-CCCCCAAAAAAA
-CCCCCAAAAAAA
-CCCCCAAAAAAA
-BBBBBAAAAAAA
-BBBBBAAAAAAA
-BBBBBAAAAAAA
-''', dict(A=dict(wall='lined', floor='flags', ceil=('plank', 3.0)), B=dict(wall='home', floor='flags', ceil=('pole', 3.0)), C=dict(wall='home', floor='flags', ceil=('pole', 3.0))))
-    r.mark(11, 4, 'e', 'door', n=2)
-    r.mark(8, 0, 's', 'light', w=.9, z0=1.3, h=.9, n=2)
-    r.mark(9, 6, 'n', 'niche', 'shelf', n=2)
-    r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
-    r.mark(4, 2, 'e', 'opening', n=2)
-    r.mark(1, 2, 'n', 'opening', n=2, kind='arch')
-    r.mark(0, 1, 'w', 'light', 'reed', w=.7, z0=1.35, h=.8)
-    r.mark(1, 6, 'n', 'niche', 'bed', n=3)
-    r.mark(0, 4, 'w', 'niche', 'lamp')
-    r.shell()
-    r.beams('log', 2.72, [(5, 3.5, 7, 'x')])
-    r.beams('log', 2.72, [(2.5, 0, 7, 'y')])
-    r.free('counter', (3,), 8.2, 2.0, 90)
-    r.fit('oven', (1.3,), 3, 0, 's', dx=.5)
-    r.fit('rack', (2,), 6, 0, 's', dx=-.6)
-    r.free('hangpole', (2.6,), 6.6, 4.2, 90, z=2.3)
-    r.free('lantern', (), 9.8, 3.5, z=1.85)
-    r.fit('table', (1.7, .62), 0, 0, 's', dx=0.0, out=.4) if 0 else None
+def ListeningRoom():
+    """Where the tree-minder's students sit with those who have dreamed of the Hist. Two steps down to a listening floor under a
+    square of sky, stone seats round it, and two reed stalls for what is said alone."""
+    r = new('ListeningRoom', '''
+AAAAAAAAA
+AAACCCCAA
+AAACCCCAA
+AAACCCCAA
+AAAAAAAAA
+AAAAAAAAA
+''', dict(A=Z('hall', 'pole', 3.42), C=dict(wall='hall', floor='slab', z=-.46, ceil=('pole', 3.42))), open=['AC'])
+    r.holes = [(4, 3, 2, 1)]
+    r.mark(8, 1, 'e', 'niche', 'lamp')
+    start(r)
+    for x, y, d, n in ((3, 4.72, 0, 4),):
+        r.free('steps', (.46, 1.4), 5.8, 1.98, 180, z=0)
+    r.free('screen', (2,), 1.9, 4.0, 90)
+    r.free('screen', (1,), 0, 3.6, 0)
+    r.fit('bench', (2,), 0, 5, 'n', dx=0)
+    r.fit('bench', (1,), 0, 1, 'w', dx=0)
+    r.free('plinth', (.62, .42), 2.6, 5.55)
+    r.free('plinth', (.62, .42), 7.6, 5.55)
+    r.use('sit', 4, 2.2, 6, 4.3, 's', h=.4, fill=0, who='students and dreamers', id='listening-floor')
+    r.use('sit', .2, 4.2, 1.6, 5.2, 'e', h=1.2, fill=0, who='one dreamer and one student', id='stall-north')
+    r.bare(8, 5, 'e', 1, 'dream cords')
     lamps(r)
-    eye(r, 'door', 11.3, 3.4, 5, 3.2)
-    eye(r, 'home', 4.3, 6.2, .5, 1.0)
+    eye(r, 'door', 4.7, .5, 4.6, 5.4)
+    eye(r, 'corner', 8.4, 5.4, 1, 1.2)
+    return r
+
+
+@room
+def DreamLodgings():
+    """A sleeping gallery for families who come to dream near the tree. Five stone bays, each with its own light, face a long
+    walk; a shared hearth and baggage ledge stand by the door."""
+    r = new('DreamLodgings', '''
+AAAAAAAAAAAA
+AAAAAAAAAAAA
+AAAAAAAAAAAA
+BBCCDDEEAAAA
+BBCCDDEEAAAA
+BBCCDDEEAAAA
+''', dict(A=Z('elder', 'pole', 3.05), **{c: Z('elder', 'mat', 2.55, z=.15) for c in 'BCDE'}), open=['AB', 'AC', 'AD', 'AE'])
+    start(r)
+    for i in range(4):
+        r.fit('bunk', (2,), 2 * i, 0, 'w', out=.17 if i else .02, d=.95)
+        r.free('screen', (1,), 2 * i + .08, 3.0, 0, z=.15)
+    r.beams('log', 2.75, [(0, 3, 12, 'x')])
+    r.fit('oven', (1.2,), 11, 2, 'e', dx=.5)
+    r.fit('bench', (2,), 9, 0, 's', dx=0)
+    r.use('store', 10.2, .1, 11.8, .9, 'n', who='guests', id='baggage')
+    r.use('eat', 8.4, 1.3, 10, 2.6, 'n', h=.8, who='guests', id='shared-table')
+    r.bare(1, 5, 'n', 1, 'mats airing')
+    r.free('lantern', (), 6.2, 4.4, z=1.95)
+    r.free('lantern', (), 1.6, 4.4, z=1.95)
+    eye(r, 'door', 8.4, 5.4, .5, 2.2)
+    eye(r, 'hearth', 7.2, 4.8, 11.4, 1)
     return r
 
 
 @room
 def ElderWest():
-    """One elder's house: a corbel vaulted hall with the papers room behind a stepped opening."""
+    """An elder's house under a corbel vault, the oldest roof in the quarter. The household gathers round a floor hearth; the
+    papers room and the bed lie behind a stepped arch, out of a petitioner's sight."""
     r = new('ElderWest', '''
-AAAAAAAAABBBB
-AAAAAAAAABBBB
-AAAAAAAAABBBB
-AAAAAAAAABBBB
-AAAAAAAAABBBB
-''', dict(A=dict(wall='vaulted', floor='flags', ceil=('vault', 2.30, 'x', (1, 0))), B=dict(wall='elder', floor='flags', ceil=('pole', 3.0))))
-    r.mark(5, 0, 's', 'door', n=2)
-    r.mark(8, 3, 'e', 'opening', n=2, kind='arch', h=2.1)
-    r.mark(12, 3, 'e', 'light', 'slot', w=.55, z0=1.5, h=.7)
-    r.mark(9, 4, 'n', 'niche', 'shelf', n=2)
-    r.mark(2, 0, 's', 'niche', 'lamp')
-    r.mark(6, 4, 'n', 'niche', 'lamp')
-    r.shell()
-    r.free('firepit', (), 3.6, 2.5)
-    r.fit('bench', (4,), 1, 4, 'n')
-    r.fit('bunk', (2,), 12, 1, 's', dx=.1)
+BBBBAAAAAAA
+BBBBAAAAAAA
+BBBBAAAAAAA
+CCCCAAAAAAA
+CCCCAAAAAAA
+CCCCAAAAAAA
+''', dict(A=dict(wall='vaulted', floor='flags', ceil=('vault', 2.42, 'x', (0, 1))), B=Z('elder'), C=Z('elder')))
+    r.mark(3, 4, 'e', 'opening', n=2, kind='arch', h=2.1)
+    r.mark(1, 2, 'n', 'opening', n=1, w=.84, h=2.2)
+    r.mark(8, 5, 'n', 'niche', 'lamp')
+    start(r)
+    r.free('firepit', (), 7.2, 3.1)
+    r.fit('bench', (4,), 5, 5, 'n', dx=-.5)
+    r.fit('bench', (3,), 9, 0, 's', dx=0)
+    r.fit('bunk', (2,), 0, 1, 'w', dx=-.9)
+    r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.76, ends=0)
+    r.use('write', 1, 4.3, 2.4, 5.2, 's', h=.9, fill=0, who='the elder', id='writing-ledge')
+    r.use('store', 2.9, 1.3, 3.75, 2.7, 'w', who='the household', id='chests')
+    r.use('sleep', 1.4, .1, 2.9, 1, 'n', h=.6, who='kin', id='second-bed')
+    r.use('cook', 5.4, 2.4, 6.3, 3.8, 'w', h=.4, fill=0, who='the household', id='hearth-side')
+    r.bare(0, 3, 'w', 1, 'papers')
     lamps(r)
-    eye(r, 'door', 7.6, .8, 1.2, 3.6, tz=1.5)
+    eye(r, 'door', 10.3, .9, 5, 3.8, tz=1.5)
+    eye(r, 'papers', 3.4, 3.3, .6, 5.6)
     return r
+
+
+@room
+def ElderEast():
+    """The second elder's house, squarer and drier than the neighbour's. Petitioners wait on the bench inside the door; a painted
+    pier hides the household; the writing ledge has the only morning light."""
+    r = new('ElderEast', '''
+AAAAAABBBB
+AAAAAABBBB
+AAAAAABBBB
+AAAAAACCCC
+AAAAAACCCC
+AAAAAACCCC
+''', dict(A=Z('civic', 'slab', 3.42), B=Z('elder', 'plank', 3.0), C=Z('elder', 'pole', 3.0)))
+    r.zones['A']['wall'] = 'hall'
+    r.holes = [(2, 3, 2, 1)]
+    r.mark(5, 2, 'e', 'opening', n=2, kind='arch')
+    r.mark(8, 2, 'n', 'opening', n=1, w=.84, h=2.2)
+    r.mark(2, 5, 'n', 'niche', 'shelf', n=2)
+    start(r)
+    r.beams('stone', 2.86, [(0, 2.5, 6, 'x')], 'eye')
+    r.free('pier', (2.86,), 3.0, 2.5, 0, w=.66, panel='serpent')
+    r.fit('bench', (3,), 3, 0, 's', dx=0)
+    r.fit('oven', (1.15,), 5, 4, 'e', dx=.5)
+    r.fit('bench', (2,), 8, 0, 's', d=.62, h=.76, dx=-.8)
+    r.fit('bunk', (2,), 7, 5, 'n', dx=.9)
+    r.fit('bunk', (2,), 6, 4, 'w', dx=-1)
+    r.use('write', 7.2, .75, 8.8, 1.6, 'n', h=.9, fill=0, who='the elder', id='writing-seat')
+    r.use('eat', 1.4, 3.4, 3.4, 4.6, 's', h=.8, who='the household', id='low-table')
+    r.bare(0, 4, 'w', 1, 'calendar cords')
+    eye(r, 'door', .6, 1.0, 5.6, 3.6)
+    eye(r, 'ledge', 9.5, 2.5, 7, .2)
+    return r
+
+
+@room
+def HighWatch():
+    """The west watch's shelter over the hill's cistern. Rain comes in by the roof well and stands in a deep stone tank; two watch
+    beds and a spear rail are all the comfort."""
+    r = new('HighWatch', box(10, 7), dict(A=Z('watch', 'slab', 3.05)))
+    r.holes = [(4, 4, 2, 2)]
+    start(r)
+    r.free('basin', (2.3, 2.0), 5, 5.0)
+    r.free('drain', (3,), 6.4, 4.2, 0)
+    r.fit('bunk', (2,), 0, 5, 'w', dx=-1.4, mat=1)
+    r.fit('bunk', (2,), 2, 0, 's', dx=.6)
+    r.fit('rail', (2,), 6, 0, 's', dx=-.4)
+    r.free('stub', (2.75,), 3, 3.2, 90, m='slab')
+    r.free('stub', (2.75,), 7, 3.2, 90, m='slab')
+    r.beams('log', 2.75, [(0, 3.2, 10, 'x')])
+    r.free('lantern', (), 5, 1.8, z=1.95)
+    r.use('eat', 5.6, 1.5, 7.2, 2.5, 'n', h=.8, who='the watch', id='watch-table')
+    r.use('store', 8.2, 5.7, 9.8, 6.7, 's', who='the watch', id='pitchers')
+    eye(r, 'door', 9.3, 1.6, 2, 5)
+    eye(r, 'tank', 1.6, 2.6, 6, 6)
+    return r
+
+
+# ------------------------------------------------------------------ the masons' terraces
+
+@room
+def MasonWest():
+    """The older mason family. A long workroom with a measuring bench under the window, tool recesses cut in the hill wall, and a
+    stair to the family's floor, from which a room bridges the lane."""
+    r = new('MasonWest', box(13, 6), dict(A=Z('work', 'plank', 3.0)))
+    u = new('MasonWest', '''
+CCCCCCBBB....
+CCCCCCBBBDDDD
+CCCCCCCCCDDDD
+CCCCCCCCCDDDD
+CCCCCCCCCDDDD
+'''.replace('.', ' '), dict(B=Z('home', 'pole', 3.0), C=Z('home', 'pole', 3.0), D=Z('lined', 'mat', 2.6)))
+    r.mark(3, 5, 'n', 'niche', 'shelf', n=2)
+    r.mark(9, 5, 'n', 'niche', 'shelf', n=2)
+    r.mark(7, 5, 'n', 'niche', 'lamp')
+    r.flight(u, 5, 0, 5, 2, 'w', dx=4, dy=0, open='r')
+    start(r)
+    r.beams('log', 2.72, [(3.5, 0, 6, 'y'), (9.5, 0, 6, 'y')])
+    r.free('table', (2.2, .95), 1.5, 2.8, 90)
+    r.free('block', (), 7.4, 3.6, 12)
+    r.fit('rail', (2,), 11, 5, 'n', dx=0)
+    r.use('work', 2.1, 2, 3, 3.6, 'e', fill=0, who='the mason', id='measuring-bench')
+    r.use('store', .1, .1, 1.8, 1, 'n', who='the mason', id='tool-chest')
+    r.bare(12, 5, 'e', 2, 'chisels and lines')
+    u.mark(5, 3, 'e', 'opening', n=1, w=.84, h=2.2)
+    u.mark(8, 1, 'e', 'opening', n=2, kind='arch')
+    u.shell()
+    u.fit('oven', (1.2,), 2, 4, 'n', dx=.5)
+    u.fit('bunk', (2,), 6, 4, 'n', dx=.6)
+    u.fit('bunk', (2,), 12, 0, 's', dx=.2)
+    u.fit('bench', (3,), 9, 3, 'n', dx=.5)
+    u.use('eat', 3.7, 3.2, 5.1, 4.2, 'w', h=.8, who='the family', id='table')
+    u.use('sit', 9.6, 1.4, 12.4, 2.6, 's', h=.5, fill=0, who='the family', id='bridge-room')
+    eye(u, 'family', 5.5, 2.3, 1.4, 4.4)
+    eye(u, 'bridge', 7.6, 2.3, 12, 1.6)
+    r.stack(u, 4, 0)
+    r.free('lantern', (), 6, 3, z=1.9)
+    eye(r, 'door', 12.3, 1.1, 1, 4.2)
+    eye(r, 'bench', 3.3, 5.3, .8, .6)
+    return r
+
+
+@room
+def MasonEast():
+    """The rival family, who trade from the front room. A stone counter faces the door, the disputed seam is drawn on the survey
+    slab under the wide window, and a plank wall keeps buyers out of the home."""
+    r = new('MasonEast', '''
+BBBBBCCCC
+BBBBBCCCC
+BBBBBCCCC
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+''', dict(A=Z('work', 'plank', 3.05), B=Z('home', 'pole', 3.0), C=Z('home', 'pole', 3.0)))
+    r.mark(7, 3, 'n', 'opening', n=1, w=.84, h=2.2)
+    r.mark(4, 5, 'e', 'opening', n=1, w=.84, h=2.2)
+    start(r)
+    r.beams('log', 2.75, [(4.5, 0, 4, 'y')])
+    r.free('counter', (3,), 4.9, 0, 90, face='red', ends=2)
+    r.fit('rack', (3,), 1, 3, 'n', dx=0)
+    r.free('table', (1.7, .9), 6.8, 1.0, 0)
+    r.fit('oven', (1.2,), 2, 6, 'n', dx=.5)
+    r.fit('bunk', (2,), 5, 6, 'n', dx=.2)
+    r.use('work', 6.0, 1.7, 7.7, 2.5, 'n', fill=0, who='the rival mason', id='survey-slab')
+    r.use('store', 8, 2.2, 8.9, 3.4, 'w', who='the rival mason', id='tool-baskets')
+    r.use('sleep', 7.9, 4.3, 8.8, 6, 'w', h=.6, who='children', id='second-bed')
+    r.use('eat', .7, 4.4, 2.1, 5.3, 'e', h=.8, who='the family', id='table')
+    r.bare(8, 1, 'e', 1, 'seam drawings')
+    eye(r, 'door', 2.4, .6, 7.6, 3.4)
+    eye(r, 'home', 4.4, 4.3, 1, 6.4)
+    return r
+
+
+@room
+def QuarryHouse():
+    """The Kaochalit crew's lodge, one long low room. Hewn bunks two high, a wash trough and pick rail by the door for dirty boots,
+    and the crew's chest in its own stone surround at the far end."""
+    r = new('QuarryHouse', box(13, 4), dict(A=Z('store', 'plank', 3.0)))
+    r.mark(6, 3, 'n', 'niche', 'shelf', n=2)
+    r.mark(3, 3, 'n', 'niche', 'lamp')
+    r.mark(10, 3, 'n', 'niche', 'lamp')
+    start(r)
+    r.beams('log', 2.72, [(x, 0, 4, 'y') for x in (3.5, 6.0, 9.5)])
+    r.fit('tier', (2,), 0, 3, 'n', dx=.7)
+    r.fit('tier', (2,), 11, 3, 'n', dx=-.2)
+    r.fit('basin', (1.3, .8, .7), 9, 0, 's', dx=.6, out=.45)
+    r.fit('rail', (2,), 6, 0, 's', dx=.4)
+    r.use('store', .1, .2, 1, 1.6, 'e', who='the crew', id='crew-chest')
+    r.use('eat', 3.8, 1.6, 5.6, 2.6, 's', h=.8, who='the crew', id='mess-table')
+    r.bare(0, 3, 'w', 1, 'packs')
+    r.free('lantern', (), 8, 2, z=1.9)
+    lamps(r)
+    eye(r, 'door', 7.8, .6, 1.6, 3.2)
+    eye(r, 'east', 5.6, 1, 12.4, 2.8)
+    return r
+
+
+@room
+def GamMeeshHouse():
+    """The smith's home beside the forge, one room and a loft. A tool ledge runs in from the door, the hearth shares the forge's
+    wall, and the bed is up under the poles where the warmth goes."""
+    r = new('GamMeeshHouse', '''
+AAAAAAA
+AAAAAAA
+AAAAAAA
+AAAAAAA
+AAAAAAA
+''', dict(A=Z('home', 'plank', 3.0)))
+    u = new('GamMeeshHouse', box(7, 5, 'B'), dict(B=Z('home', 'pole', 2.7)))
+    r.flight(u, 1, 3, 5, 2, 'e', open='r')
+    r.mark(6, 4, 'n', 'niche', 'lamp')
+    start(r)
+    r.fit('oven', (1.2,), 6, 3, 'e', dx=.6)
+    r.fit('bench', (2,), 1, 0, 's', dx=0, d=.62, h=.82)
+    r.use('eat', 2.4, 1.4, 3.8, 2.4, 's', h=.8, who='the household', id='table')
+    r.use('store', 6.0, .1, 6.9, 1.3, 'w', who='the household', id='food-and-fuel')
+    u.shell()
+    u.fit('bunk', (2,), 0, 1, 'w', dx=-.8)
+    u.use('sleep', 3.4, .1, 5.4, 1, 'n', h=.6, who='kin', id='second-bed')
+    u.use('store', 1.9, .1, 3.1, .9, 'n', who='Gam-Meesh', id='clothes')
+    u.free('lantern', (.7,), 3, 1.8, z=1.95)
+    eye(u, 'loft', 5.4, 2.4, .4, .5)
+    r.stack(u)
+    r.free('lantern', (), 3.4, 1.6, z=2.0)
+    eye(r, 'door', 4.8, .5, 2, 4)
+    eye(r, 'hearth', .8, .6, 6.4, 3.4)
+    return r
+
+
+# ------------------------------------------------------------------ the hill row
+
+@room
+def QuarryBunks():
+    """The quarry's second sleeping wing. Porters come through at all hours, so the beds stand in stone stalls with their backs to
+    the walk, and a kneeling serpent on each post tells a sleeper which stall is theirs."""
+    r = new('QuarryBunks', box(12, 6), dict(A=Z('store', 'plank', 3.05)))
+    start(r)
+    r.beams('log', 2.75, [(x, 0, 6, 'y') for x in (2.6, 4.9, 7.2, 9.5)])
+    for x in (2.6, 4.9, 7.2, 9.5):
+        r.free('stub', (2.75,), x, 3.7, 90)
+        r.free('screen', (2,), x, 4.0, 90)
+    for i in (0, 1, 3, 4):
+        r.fit('bunk', (2,), 0, 5, 'n', dx=.25 + 2.35 * i - (.12 if i > 3 else 0))
+    r.free('firepit', (.55,), 9.2, 1.6)
+    r.fit('rail', (3,), 3, 0, 's', dx=0)
+    r.use('store', .1, .1, 1, 2.2, 'e', who='the porters', id='packs-and-poles')
+    r.use('sleep', 5.1, 4.9, 7, 5.9, 's', h=.6, who='a lodger', id='spare-bed')
+    r.bare(11, 3, 'e', 1, 'ropes')
+    eye(r, 'door', 6.2, .6, 1, 5)
+    eye(r, 'east', 1.4, 2.8, 11.4, 2)
+    return r
+
+
+@room
+def CookRow():
+    """The hill's shared kitchen: three domed hearths in one wall, a household to each. Work slabs face them across a drained aisle
+    and the flour and oil stand in cool recesses at either end."""
+    r = new('CookRow', box(13, 4), dict(A=Z('work', 'slab', 3.05)))
+    r.mark(12, 3, 'e', 'niche', 'shelf', n=2)
+    r.mark(0, 2, 'w', 'niche', 'shelf', n=2)
+    start(r, windows=True)
+    for x in (3.9, 8.7):
+        r.fit('oven', (1.35,), 0, 3, 'n', dx=x)
+    r.free('table', (1.7, .75), 2.2, 1.1)
+    r.free('table', (1.7, .75), 10.6, 1.1)
+    r.free('drain', (9,), 2, 1.95)
+    r.fit('basin', (1.2, .8, .7), 4, 0, 's', dx=.4, out=.45)
+    r.free('hangpole', (3.,), 6.3, 2.6, 0, z=2.25)
+    r.use('store', 8.4, .1, 9.4, .9, 'n', who='three households', id='fuel')
+    r.use('cook', 5.4, 2.9, 7.2, 3.9, 's', h=1., who='three households', id='bread-stand')
+    r.bare(0, 0, 'w', 1, 'ladles')
+    eye(r, 'door', 6.4, .5, 9.8, 3.4)
+    eye(r, 'row', .9, .9, 12, 3)
+    return r
+
+
+@room
+def HuntersHouse():
+    """The hunters' lodge. A square room about a stone drain where hides are fleshed, four trunk posts, hanging poles over all;
+    the party sleeps dry on a raised floor at the back."""
+    r = new('HuntersHouse', '''
+BBBBBBBBB
+BBBBBBBBB
+BBBBBBBBB
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+AAAAAAAAA
+''', dict(A=Z('lined', 'pole', 3.4), B=Z('lined', 'pole', 3.4, z=.46, floor='timber')), open=['AB'])
+    start(r)
+    r.beams('log', 3.1, [(0, 2.2, 9, 'x'), (0, 5.6, 9, 'x')])
+    for x in (2.4, 6.6):
+        r.free('stub', (3.1,), x, 2.2)
+        r.free('stub', (3.1,), x, 5.6)
+    r.free('drain', (4,), 4.5, 1, 90)
+    r.free('steps', (.46, 1.2), 5.2, 6, 0, z=.46)
+    for y in (1.6, 3.6):
+        r.free('hangpole', (3.2,), 4.5, y, 0, z=2.45)
+    r.fit('bunk', (2,), 0, 8, 'n', dx=.1)
+    r.fit('bunk', (2,), 6, 8, 'n', dx=.8)
+    r.fit('bench', (2,), 8, 3, 'e', dx=0)
+    r.use('work', 5.1, 1.3, 6.1, 3.6, 'e', fill=0, who='the hunters', id='fleshing-stand')
+    r.use('store', .1, 2.6, 1, 4, 'e', who='the hunters', id='bows-and-traps')
+    r.use('eat', 6.9, .5, 8.6, 1.5, 'w', h=.8, who='the hunters', id='table')
+    r.use('sleep', 3, 8, 5, 8.9, 's', h=.6, who='the hunters', id='third-bed')
+    r.bare(0, 5, 'w', 1, 'trophies')
+    r.free('lantern', (), 4.5, 4.8, z=2.2)
+    eye(r, 'door', 2.8, .6, 6, 7)
+    eye(r, 'beds', 1.4, 5.2, 7.6, 8)
+    return r
+
+
+# ------------------------------------------------------------------ the quay and the cart yard
+
+@room
+def SmokeHouse():
+    """Hides and fish cure here, in a tall black room. Two tiers of poles cross it above a long fire trench, slatted vents draw the
+    smoke up, and the walls are tarred to the height of a hung hide."""
+    r = new('SmokeHouse', box(9, 8), dict(A=Z('store:5.2', 'pole', 5.0)))
+    start(r)
+    r.beams('log', 2.5, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
+    r.beams('log', 3.9, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
+    for x in (2.2, 6.8):
+        for y in (2.6, 6.2):
+            r.free('stub', (3.9,), x, y)
+    for x in (3.2, 4.5, 5.8):
+        r.free('hangpole', (3.7,), x, 4.4, 90, z=2.86)
+        r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
+    r.free('firepit', (.62,), 4.5, 3.7)
+    r.free('firepit', (.62,), 4.5, 5.3)
+    r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
+    r.use('store', .1, 4.4, 1, 6.2, 'e', who='the hunters', id='salt-and-barrels')
+    r.use('work', 6.9, 3.4, 7.8, 5.6, 'w', fill=0, who='hide workers', id='turning-side')
+    r.use('store', 7.9, 5.6, 8.9, 7.4, 'w', who='the hunters', id='cured-stock')
+    eye(r, 'door', 2.6, .6, 5, 6, tz=1.8)
+    eye(r, 'up', .8, 7.3, 6, 2, tz=2.5)
+    return r
+
+
+@room
+def CartStore():
+    """The caravan's tack room. Harness hangs on peg rails between two hewn posts and spare wheels lean in a stone recess; the
+    floor is rutted from the yard."""
+    r = new('CartStore', box(8, 5), dict(A=Z('store', 'plank', 3.05)))
+    start(r)
+    r.beams('log', 2.75, [(0, 2.5, 8, 'x')])
+    r.free('stub', (2.75,), 2.3, 2.5)
+    r.free('stub', (2.75,), 5.7, 2.5)
+    r.fit('rail', (2,), 0, 1, 'w', dx=0)
+    r.fit('rail', (2,), 0, 3, 'w', dx=0)
+    r.fit('rack', (2,), 7, 4, 'e', dx=0)
+    r.free('lantern', (), 4, 2.5, z=1.85)
+    r.use('store', 2.4, 4, 5.4, 4.9, 's', who='the caravan owners', id='tack-chests')
+    r.use('store', 6.4, .1, 7.8, 1.2, 'w', who='the caravan owners', id='spare-wheels')
+    r.use('work', 3, 1.0, 5, 2.2, 's', h=.2, fill=0, who='carters', id='clear-floor')
+    eye(r, 'door', 4, .5, 1.6, 4.2)
+    eye(r, 'back', 7.2, 3, .6, 1.6)
+    return r
+
+
+@room
+def Wheelwright():
+    """One small bright shop, a window to every bench. The axle rests on two stone saddles down the middle and the wheelwright walks
+    round it."""
+    r = new('Wheelwright', box(6, 4), dict(A=Z('lined', 'plank', 3.05)))
+    start(r)
+    r.free('table', (.8, .6, .7), 1.8, 2.0, 90)
+    r.free('table', (.8, .6, .7), 3.8, 2.0, 90)
+    r.fit('bench', (2,), 0, 3, 'n', d=.62, h=.84, dx=.0)
+    r.fit('rail', (1,), 3, 0, 's', dx=0)
+    r.use('work', 1.4, .2, 3.6, 1.3, 'n', h=.2, fill=0, who='the wheelwright', id='axle-side')
+    r.use('store', 4.2, 3, 5.6, 3.9, 's', who='the wheelwright', id='hubs-and-felloes')
+    r.use('craft', .1, .9, .9, 1.9, 'e', h=1., who='the wheelwright', id='shaving-horse')
+    r.bare(2, 3, 'n', 1, 'spokeshaves')
+    r.free('lantern', (), 2.8, 2.0, z=2.0)
+    eye(r, 'door', 5.4, .5, 1, 3.2)
+    return r
+
+
+@room
+def RaftStore():
+    """The raft-master's store, tall and narrow. Poles and paddles stand below; a stair climbs to an open rope loft with its own
+    window over the cart pass."""
+    r = new('RaftStore', '''
+AAAA
+AAAA
+VVVV
+VVVV
+VVVV
+VVVV
+''', dict(A=Z('store:2.97', 'plank', 2.42), V=Z('store:2.97', None)), open=['AV'])
+    u = new('RaftStore', '''
+AAAA
+AAAA
+VVVV
+VVVV
+VVVV
+VVVV
+''', dict(A=Z('store:3.2', 'pole', 3.05), V=Z('store:3.2', 'pole', 3.05, floor=None)), open=['AV'])
+    start(r)
+    u.mark(3, 5, 'n', 'light', 'slot', w=.6, z0=1.2, h=.9)
+    u.mark(0, 1, 'w', 'light', 'slot', w=.6, z0=1.2, h=.9)
+    u.shell()
+    r.free('fascia', (2,), 0, 4, 0, z=0, z0=2.42, z1=2.97, m='fret')
+    r.free('fascia', (2,), 2, 4, 0, z=0, z0=2.42, z1=2.97, m='fret')
+    s = r.free('steps', (2.97, 1.15), 2.72, 4, 0, z=2.97, tread=.235, rise=.2286)
+    r.free('stairwall', (round(s.run, 3), 2.97), 2.37, 4, 0, z=2.97)
+    u.free('parapet', (2,), 0, 4.2, 0)
+    u.fit('rail', (2,), 1, 5, 'n', dx=0)
+    u.use('store', .1, 4.7, 1, 5.9, 'e', who='the raft-master', id='rope-coils')
+    eye(u, 'loft', 3.2, 4.6, .6, 1)
+    r.stack(u, z=2.97)
+    r.fit('rack', (2,), 0, 5, 'n', dx=.0)
+    r.use('store', .1, 3.1, .9, 4.5, 'e', who='the raft-master', id='poles-and-paddles')
+    r.free('lantern', (1.6,), 1.3, 2.6, z=2.7)
+    eye(r, 'door', .7, 1.4, 3.2, 5, tz=1.7)
+    return r
+
+
+@room
+def CarversYard():
+    """The carvers' lockable stock bay behind the open yard. Stone shelves on three sides, everything in reach of one lamp, and room
+    for two people to argue over a price."""
+    r = new('CarversYard', box(4, 5), dict(A=Z('hall:3.2', 'slab', 3.05)))
+    r.zones['A']['wall'] = 'watch'
+    r.mark(0, 1, 'w', 'niche', 'shelf', n=2)
+    r.mark(0, 3, 'w', 'niche', 'lamp')
+    start(r)
+    r.fit('rack', (3,), 1, 4, 'n', dx=0)
+    r.fit('counter', (2,), 2, 0, 's', dx=.4, face='meander')
+    r.use('store', .1, 3.6, 1, 4.9, 's', who='the carver family', id='sealed-chest')
+    r.use('sell', 1.2, 1.6, 2.8, 3.4, 'e', h=.2, fill=0, who='the carver family', id='clear-floor')
+    lamps(r)
+    eye(r, 'door', 3.4, 2.4, .4, 2.4, lens=16)
+    return r
+
+
+@room
+def CaravanHouse():
+    """The caravan owners' house. The ledger stands on a raised stone desk facing the door; families of the guards eat at the long
+    hearth behind; the owners sleep above, and grieve in a small room with a shut screen."""
+    r = new('CaravanHouse', box(9, 6), dict(A=Z('inn', 'plank', 3.05)))
+    u = new('CaravanHouse', '''
+BBBBCCCC
+BBBBCCCC
+BBBBCCCC
+BBBBCCCC
+BBBBCCCC
+'''.replace(' ', ''), dict(B=Z('home', 'pole', 2.8), C=Z('home', 'pole', 2.8)))
+    r.zones['A']['wall'] = 'lined'
+    r.flight(u, 0, 1, 2, 4, 's', open='l', tread=.235)
+    start(r)
+    r.free('stub', (2.72,), 5.4, 3.0)
+    r.beams('log', 2.72, [(2, 3.0, 7, 'x')])
+    r.free('counter', (2,), 6.0, .9, 90, face='stripes')
+    r.fit('oven', (1.5,), 5, 5, 'n', dx=.5)
+    r.fit('bench', (2,), 7, 5, 'n', dx=0)
+    r.use('write', 6.8, .9, 7.6, 2.4, 'e', fill=0, who='the owners', id='ledger-desk')
+    r.use('store', 7.9, .5, 8.9, 1.6, 'w', who='the owners', id='strongbox')
+    r.use('eat', 7.55, 3.1, 8.9, 4.1, 'n', h=.8, who='guards’ families', id='long-table')
+    r.bare(3, 5, 'n', 1, 'route cords')
+    u.mark(3, 2, 'e', 'opening', n=2)
+    u.shell()
+    u.fit('bunk', (2,), 2, 4, 'n', dx=-.1)
+    u.fit('bunk', (2,), 6, 4, 'n', dx=-.2)
+    u.fit('bench', (2,), 6, 0, 's', dx=0)
+    u.use('sit', 4.6, 1.2, 7, 3, 's', h=.4, fill=0, who='the bereaved', id='mourning-room')
+    u.free('lantern', (.7,), 5.9, 2.3, z=2.05)
+    eye(u, 'upper', 3.4, .6, 7, 4)
+    r.stack(u)
+    r.free('lantern', (), 4, 2, z=2)
+    eye(r, 'door', 3.8, .6, 8, 4)
+    eye(r, 'hearth', 8.4, 4.8, 2.4, 2.4)
+    return r
+
+
+@room
+def QuayHouse():
+    """The lodging house over the quay. Two halls under one ridge of painted beams: a service counter and great hearth on the hill
+    side, long tables by the lattice windows, and up the stone stair the renter's room and the keeper's bed."""
+    r = new('QuayHouse', box(10, 7), dict(A=Z('inn', 'plank', 3.05)))
+    u = new('QuayHouse', '''
+WWWCCCCC
+WWWCCCCC
+WWWCCCCC
+WWWCCCCC
+WWWDDDDD
+WWWDDDDD
+WWWDDDDD
+''', dict(C=Z('lined', 'pole', 2.8), D=Z('lined', 'pole', 2.8), W=Z('lined', 'pole', 2.8)))
+    r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
+    r.flight(u, 0, 1, 2, 5, 'n', open='r')
+    start(r)
+    r.beams('stone', 2.55, [(2, 3.5, 8, 'x')], 'wave')
+    r.free('pier', (2.55,), 5.4, 3.5, 0, w=.6, panel='serpent')
+    r.free('counter', (3,), 5.2, 5.35, 0, face='scales')
+    r.fit('oven', (1.7,), 3, 6, 'n', dx=.6)
+    r.free('hangpole', (2.4,), 6.6, 4.6, z=2.3)
+    r.fit('bench', (3,), 7, 0, 's', dx=-.6)
+    r.fit('bench', (3,), 9, 3, 'e', dx=0)
+    r.use('sell', 5.4, 5.5, 8, 6.4, 's', fill=0, who='the innkeeper', id='behind-counter')
+    r.use('eat', 6.6, 1.0, 8.6, 2.2, 'n', h=.8, who='guests', id='table-south')
+    r.use('store', 9, 4.4, 9.9, 6, 'w', who='the innkeeper', id='barrels')
+    r.bare(9, 6, 'e', 1, 'smoked fish')
+    u.mark(2, 6, 'e', 'opening', n=1, w=.84, h=2.2)
+    u.mark(2, 1, 'e', 'opening', n=1, w=.84, h=2.2)
+    u.shell()
+    u.fit('bunk', (2,), 6, 6, 'n', dx=-.2)
+    u.fit('bunk', (2,), 6, 0, 's', dx=.0)
+    u.use('store', 7, 4.2, 7.9, 5.4, 'w', who='the renter', id='rental-chest')
+    u.use('store', 3.25, 1.9, 4.6, 2.75, 's', who='the innkeeper', id='keeper-chest')
+    u.free('lantern', (.7,), 5.4, 4.6, z=2.05)
+    eye(u, 'rent', 4, 4.4, 7.4, 6.6)
+    r.stack(u)
+    r.free('lantern', (), 3.7, 2.3, z=1.9)
+    r.free('lantern', (), 7.8, 2.6, z=1.9)
+    eye(r, 'door', 4.2, .6, 6.6, 6)
+    eye(r, 'tables', 3.4, 5, 9, 1)
+    return r
+
+
+# ------------------------------------------------------------------ the lower market
+
+@room
+def SapSeller():
+    """The sap-seller's shop, still room and home in one long house. Herbs dry on poles over a stone counter with the light behind
+    the buyer; the still room keeps its fire; the family sleeps at the far end behind reeds."""
+    r = new('SapSeller', '''
+AAAAAAAA
+AAAAAAAA
+AAAAAAAA
+AAAAAAAA
+AAAAAAAA
+BBBBBBBB
+BBBBBBBB
+BBBBBBBB
+CCCCCCCC
+CCCCCCCC
+CCCCCCCC
+''', dict(A=Z('lined', 'plank', 3.05), B=Z('work', 'plank', 3.05), C=Z('home', 'pole', 3.0)))
+    r.mark(4, 5, 'n', 'opening', n=2)
+    r.mark(2, 2, 'n', 'opening', n=1, w=.84, h=2.2)
+    r.mark(7, 8, 'e', 'niche', 'shelf', n=2)
+    start(r)
+    r.beams('log', 2.75, [(0, 8.4, 8, 'x')])
+    r.free('counter', (3,), 1.0, 8.6, 0)
+    r.free('rack', (3,), 4.2, 6.19, 180)
+    for y in (7.4, 9.4):
+        r.free('hangpole', (2.8,), 2.6, y, 0, z=2.35)
+    r.fit('oven', (1.3,), 7, 4, 'e', dx=.5)
+    r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.84, dx=.3)
+    r.fit('bunk', (2,), 5, 0, 's', dx=-.1)
+    r.fit('bunk', (2,), 2, 0, 's', dx=.6)
+    r.free('screen', (1,), 3.8, .1, 90)
+    r.use('sell', 1.1, 8.85 - 2.0, 3.8, 7.7, 'n', fill=0, who='the sap-seller', id='behind-counter')
+    r.use('craft', 3.6, 3.2, 5.0, 4.0, 'n', h=1.3, who='the sap-seller', id='alchemy-bench')
+    r.use('store', .1, 1.7, 1.3, 2.7, 'e', who='the household', id='household-goods')
+    r.use('eat', 5.6, 1.5, 7.2, 2.6, 'w', h=.8, who='the household', id='table')
+    r.bare(7, 5, 'e', 1, 'resin strings')
+    r.free('lantern', (), 5.8, 8.6, z=1.95)
+    eye(r, 'door', 6.8, 10.4, 2.4, 7)
+    eye(r, 'still', 1, 3.6, 7, 4.8)
+    eye(r, 'home', .6, 2.5, 7.4, .8)
+    return r
+
+
+@room
+def ApothecaryStores():
+    """Where the resin is drained and the jars are thrown. A long stone draining board falls to a gutter, a clay pit stands wet in the
+    corner, and jars fill every ledge."""
+    r = new('ApothecaryStores', box(8, 5), dict(A=Z('work', 'pole', 3.05)))
+    r.mark(6, 0, 's', 'niche', 'shelf', n=2)
+    start(r)
+    r.fit('basin', (1.3, 1.0, .5), 7, 1, 'e', dx=.7, out=.55)
+    r.free('counter', (3,), 1.1, 1.8, 0, face='jade')
+    r.free('drain', (5,), 1, 2.2)
+    r.fit('rack', (2,), 5, 4, 'n', dx=0)
+    r.use('craft', 5.2, 1.2, 6.2, 2.2, 'w', h=.8, who='the potter', id='wheel')
+    r.use('work', 1.2, .25, 3.8, 1.0, 'n', fill=0, who='herbalists', id='draining-board')
+    r.use('store', .1, 3.6, 1.6, 4.8, 'e', who='the household', id='jars')
+    r.bare(0, 2, 'w', 1, 'sieves')
+    r.free('lantern', (), 4, 3, z=1.95)
+    eye(r, 'door', 3.9, 4.5, 6, .4)
+    eye(r, 'board', 7.3, 4, 1, 1)
+    return r
+
+
+@room
+def FruitReturn():
+    """The fruit seller's cool store round the market bend. Thick half walls break it into three bins, slab shelves hold the soft
+    fruit, and a drain runs the length so the floor can be sluiced each dusk."""
+    r = new('FruitReturn', box(11, 4), dict(A=Z('store', 'slab', 3.05)))
+    r.zones['A']['wall'] = 'store'
+    start(r)
+    r.free('drain', (10,), .4, 2.35)
+    for x in (3.0, 6.0):
+        r.free('parapet', (2,), x, .05, 90, h=1.15)
+    r.fit('bench', (6,), 1, 3, 'n', d=.55, h=.84)
+    r.use('store', .2, .1, 2.7, 1.1, 'n', h=1., who='the fruit seller', id='bin-hard-fruit')
+    r.use('store', 3.4, .1, 5.7, 1.1, 'n', h=1., who='the fruit seller', id='bin-roots')
+    r.use('store', 6.4, .1, 8.6, 1.1, 'n', h=1., who='the fruit seller', id='bin-greens')
+    r.use('work', 9, .8, 10.6, 2.2, 'w', h=.2, fill=0, who='the fruit seller', id='sorting-floor')
+    r.free('lantern', (), 7.5, 2.3, z=1.95)
+    eye(r, 'door', 10.1, 3.4, 3, 1.2)
+    eye(r, 'bins', .6, 2.8, 10, .8)
+    return r
+
+
+@room
+def CarversHomes():
+    """Two carver households under one roof with a stone wall between them and a hatchway they seldom shut. Each has its hearth on
+    the shared wall and its beds along the bank; the eastern house keeps the better mouldings."""
+    r = new('CarversHomes', '''
+AAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+CCCCCCCDDDDDDDD
+CCCCCCCDDDDDDDD
+CCCCCCCDDDDDDDD
+'''.replace('AAAAAAAAAAAAAAA', 'AAAAAAABBBBBBBB'), dict(A=Z('home', 'pole', 3.0), B=Z('elder', 'plank', 3.05), C=Z('home', 'mat', 2.7), D=Z('elder', 'pole', 2.9)))
+    r.mark(6, 7, 'e', 'opening', n=2, w=1.0, h=2.2)
+    r.mark(4, 2, 'n', 'opening', n=2)
+    r.mark(8, 2, 'n', 'opening', n=2, kind='arch')
+    start(r)
+    r.free('oven', (1.3,), 6.82, 4.2, -90)
+    r.free('oven', (1.3,), 7.18, 4.2, 90)
+    r.beams('log', 2.72, [(0, 5.4, 7, 'x')])
+    r.beams('stone', 2.42, [(7, 5.4, 8, 'x')], 'glyph')
+    r.free('pier', (2.42,), 11, 5.4, 0, w=.56, panel='maze')
+    r.free('stub', (2.72,), 3, 5.4)
+    r.fit('bunk', (2,), 1, 0, 's', dx=-.7)
+    r.fit('bunk', (2,), 5, 0, 's', dx=-.5)
+    r.fit('bunk', (2,), 9, 0, 's', dx=.0)
+    r.fit('bunk', (2,), 13, 0, 's', dx=-.6)
+    r.free('screen', (1,), 11, .1, 90)
+    r.fit('bench', (3,), 0, 3, 'w', dx=0)
+    r.use('eat', 1.4, 3.6, 3, 4.6, 'e', h=.8, who='the western household', id='table-west')
+    r.use('eat', 11.6, 3.4, 13.4, 4.5, 'w', h=.8, who='the eastern household', id='table-east')
+    r.use('work', 4.4, 6.8, 5.5, 7.8, 's', h=1., who='a carver', id='evening-bench-west')
+    r.use('store', 13.9, 5.6, 14.9, 7, 'w', who='the eastern household', id='stores-east')
+    r.use('store', .1, 6.3, 1, 7.6, 'e', who='the western household', id='stores-west')
+    r.bare(14, 3, 'e', 1, 'pattern stones')
+    eye(r, 'west', 3.6, 7.3, 5, 1.8)
+    eye(r, 'east', 12, 7.3, 8, 2.4)
+    return r
+
+
+@room
+def MarketHomes():
+    """Two stallkeeper families share a light well. Rain falls into a stone cistern between their doors, ferns grow where it
+    splashes, and each family's rooms turn their backs on the market's noise."""
+    r = new('MarketHomes', '''
+AAAAAAWWWWBBBBBB
+AAAAAAWWWWBBBBBB
+AAAAAAWWWWBBBBBB
+AAAAAAWWWWBBBBBB
+AAAAAAWWWWBBBBBB
+AAAAAAWWWWBBBBBB
+''', dict(A=Z('home', 'pole', 3.0), B=Z('lined', 'pole', 3.0), W=Z('watch', 'slab', 3.05)))
+    r.holes = [(7, 2, 2, 2)]
+    r.mark(5, 4, 'e', 'opening', n=2)
+    r.mark(9, 4, 'e', 'opening', n=2)
+    start(r)
+    r.free('basin', (1.75, 1.75, .56), 8, 3)
+    r.fit('oven', (1.3,), 5, 1, 'e', dx=.6, out=.17)
+    r.fit('oven', (1.3,), 10, 1, 'w', dx=-.6, out=.17)
+    r.fit('bunk', (2,), 0, 1, 'w', dx=-.9)
+    r.fit('bunk', (2,), 15, 5, 'e', dx=.2)
+    r.free('screen', (2,), 2.0, .1, 90)
+    r.fit('bench', (2,), 7, 5, 'n', dx=0)
+    r.fit('bench', (2,), 8, 0, 's', dx=0)
+    r.use('eat', 1.6, 3.4, 3.4, 4.4, 'e', h=.8, who='the western family', id='table-west')
+    r.use('eat', 12.4, 2.4, 13.8, 3.8, 'w', h=.8, who='the eastern family', id='table-east')
+    r.use('sleep', 13.9, .1, 15.9, 1, 'n', h=.6, who='children', id='children-east')
+    r.use('store', .1, 5, 1, 5.9, 's', who='the western family', id='stock-west')
+    r.use('store', 10.2, 2.4, 10.9, 3.6, 'e', who='the eastern family', id='stock-east')
+    r.bare(0, 3, 'w', 1, 'market aprons')
+    eye(r, 'west', 4.4, 5.3, 2, .8)
+    eye(r, 'well', 6.4, 5.4, 9.4, .4)
+    eye(r, 'east', 11, 5, 15, 1)
+    return r
+
+
+@room
+def LowWatch():
+    """The Thorn gate's watch. A plain square room round a covered cistern, a stone bench for the relief, a bed for whoever loses
+    the toss."""
+    r = new('LowWatch', box(6, 6), dict(A=Z('watch', 'slab', 3.05)))
+    r.mark(5, 2, 'e', 'niche', 'lamp')
+    start(r)
+    r.free('basin', (1.7, 1.4, .66), 3.9, 4.6)
+    r.fit('bunk', (2,), 5, 1, 'e', dx=-.2)
+    r.fit('bench', (2,), 0, 5, 'n', dx=0)
+    r.fit('rail', (1,), 0, 0, 'w', dx=0)
+    r.use('eat', 2.2, 1.3, 3.4, 2.3, 'w', h=.8, who='the watch', id='dice-table')
+    r.use('guard', .1, .1, 1, .9, 'n', h=1.4, who='the watch', id='spears')
+    r.bare(0, 1, 'w', 1, 'orders')
+    lamps(r)
+    eye(r, 'door', .6, 2.8, 5, 3.4)
+    return r
+
+
+# ------------------------------------------------------------------ the pyramid
+
+@room
+def Xanmeer():
+    """The elders' council under the pyramid. Painted beams on carved piers stand round a sunken debating floor open to a square of
+    sky. In the corner a stair goes down past lamps to the older foundations, and there a sealed door hides the masons' cut."""
+    r = new('Xanmeer', '''
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAABBBBBBBBBBBAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAA
+''', dict(A=Z('civic', 'slab', 4.06), B=Z('civic', 'slab', 4.06, z=-.92, bench=1)), open=['AB'])
+    for j in (3.5, 12.5):
+        for i in (5.5, 11.5, 17.5):
+            r.free('pier', (3.42,), i, j, 0 if j < 8 else 180, z=0)
+    r.beams('stone', 3.42, [(0, 3.5, 24, 'x'), (0, 12.5, 24, 'x')], 'eye')
+    r.beams('stone', 3.42, [(5.5, 0, 16, 'y'), (11.5, 0, 16, 'y'), (17.5, 0, 16, 'y')], 'eye')
+    r.holes = [(7, 7, 3, 2), (13, 7, 3, 2)]
+    r.mark(23, 8, 'e', 'door', n=2, w=1.56, h=3.0)
+    for i in (2, 8, 14, 20):
+        r.mark(i, 15, 'n', 'light', w=.7, z0=1.55, h=.95)
+        r.mark(i, 0, 's', 'light', w=.7, z0=1.55, h=.95)
+    for i in (5, 11, 17):
+        r.mark(i, 15, 'n', 'niche', 'lamp')
+    for j in (4, 11):
+        r.mark(0, j, 'w', 'niche', 'lamp')
+    low = foundations()
+    # The stair well: down to the west along the north wall.
+    []
+    r.shell()
+    for x, y, d in ((17, 8, -90), (6, 8, 90)):
+        r.free('steps', (.92, 2.2), x + (0 if d == -90 else 0), y + (1.2 if d == -90 else -1.2), d, z=0)
+    for i, j in ((4.3, 3.5), (18.7, 3.5), (4.3, 12.5), (18.7, 12.5)):
+        r.free('plinth', (), i, j)
+    r.free('plinth', (.95, .8), 2.4, 8)
+    r.use('speak', 10, 6.4, 13, 9.6, 's', h=.2, fill=0, who='whoever holds the oath stone', id='debating-floor')
+    r.use('sit', 1.0, 6.6, 1.9, 9.4, 'e', h=1., who='the elders', id='elders-dais')
+    r.use('petition', 18.6, 7, 20.6, 9, 'e', h=.2, fill=0, who='petitioners', id='petition-stand')
+    r.bare(0, 7, 'w', 2, 'council banner')
+    r.doors = [dict(wall='E', leaves=2)]
+    lamps(r)
+    eye(r, 'door', 22.4, 8, 6, 8)
+    eye(r, 'floor', 7.2, 5, 17, 13, tz=1.9)
+    eye(r, 'study', 3.4, 4.6, 16, 11.5, z=1.5, tz=1.5)
+    return r
+
+
+def foundations():
+    return None

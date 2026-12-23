@@ -29,6 +29,7 @@ class Room:
         self.pieces, self.items, self.feat, self.holes, self.skip = {}, [], {}, [], set()
         self.meta = dict(views={})
         self.uses, self.walls, self.above = [], [], []
+        self.pits, self.stairs = [], {}
 
     # ---- placing
     def put(self, kind, args, x, y, z=0., a=0., /, **kw):
@@ -72,6 +73,33 @@ class Room:
         """Wall left plain for hangings, shelves or tools."""
         x, y = i + START[d][0] + RUN[d][0] * n / 2, j + START[d][1] + RUN[d][1] * n / 2
         self.walls.append(dict(use=use, position=[round(x * U, 3), round(y * U, 3), self.level(i, j) + z0, round(TURN[d], 4)], extent=[round(n * U, 3), round(z1 - z0, 3)]))
+
+    def flight(self, up, i, j, nx, ny, asc, *, dx=0, dy=0, rise=3.66, open='r', guard=True, tread=.27, w=1.36, foot=True):
+        """Stairs from this room to the one above through a hole of nx by ny cells. asc is the way they climb; open is their free side.
+
+        up has its own map; dx, dy is where its corner sits in this one.
+        """
+        self.holes.append((i, j, nx, ny))
+        self.stairs[i, j, nx, ny] = rise
+        up.pits.append((i - dx, j - dy, nx, ny))
+        o = dict(n=(i, j + ny), e=(i + nx, j + ny), s=(i + nx, j), w=(i, j))[asc]
+        L = (ny if asc in 'ns' else nx)
+        z = self.level(i, j) + rise
+        W = (nx if asc in 'ns' else ny) * U
+        a = TURN[asc]
+        e = 0. if open == 'r' else W - w
+        at = lambda x, y=0.: (o[0] + (cos(a) * x - sin(a) * y) / U, o[1] + (sin(a) * x + cos(a) * y) / U)
+        s = self.put('steps', (round(rise, 3), w), *at(e), z, a, tread=tread, rise=.2286)
+        self.put('stairwall', (round(s.run, 3), round(rise, 3)), *at(w if open == 'r' else e - .32), z, a)
+        if guard:
+            g = -.17                                   # it stands over the stair wall, inside the hole
+            if open == 'r':
+                self.put('parapet', (L,), *at(W + g, -L * U), z, a + pi / 2)
+            else:
+                self.put('parapet', (L,), *at(-g, -L * U), z, a + pi / 2)
+            if foot:
+                self.put('parapet', (round(W / U),), *at(0, -L * U + .17), z, a)
+        return s
 
     def stack(self, r, dx=0, dy=0, z=3.66):
         """Set another laid room above or below this one, as one room."""
@@ -214,7 +242,7 @@ class Room:
             yield i, j, *best
 
     def _floors(self):
-        cut = {(i + a, j + b) for (i, j, nx, ny) in getattr(self, 'pits', ()) for a in range(nx) for b in range(ny)}
+        cut = {(i + a, j + b) for (i, j, nx, ny) in self.pits for a in range(nx) for b in range(ny)}
         for z, s in self.zones.items():
             cells = [c for c, k in self.cell.items() if k == z and c not in cut]
             if s.get('floor'):
@@ -257,7 +285,10 @@ class Room:
                 self.put('deck', (kind, nx, ny, i % 4, j % 4), i, j, h)
         for i, j, nx, ny in self.holes:
             z = self.zones[self.cell[i, j]]
-            self.put('well', (nx, ny), i, j, z['ceil'][1])
+            if (i, j, nx, ny) in self.stairs:
+                self.put('hatch', (nx, ny, round(z['ceil'][1] - z.get('z', 0), 3), self.stairs[i, j, nx, ny]), i, j, z.get('z', 0))
+            else:
+                self.put('well', (nx, ny), i, j, z['ceil'][1])
 
     def beams(self, kind, h, spec, *args):
         """spec rows: x, y, cells, 'x' or 'y'."""

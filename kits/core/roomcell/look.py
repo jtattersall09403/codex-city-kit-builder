@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 
-AMBIENT = .045
+AMBIENT = .06
 
 
 def material(name, tex, cutouts=('screen', 'tree')):
@@ -122,7 +122,7 @@ class Look:
                 l = bpy.data.lights.new('day', 'AREA')
                 l.shape = 'RECTANGLE'
                 l.size, l.size_y = w, h
-                l.energy = (330 if not k.get('down') else 190) * w * h * extra
+                l.energy = (150 if not k.get('down') else 150) * min(w * h, .8 if not k.get('down') else 3.2) * extra
                 l.color = (1, .86, .66) if not k.get('down') else (.82, .92, 1)
                 o = bpy.data.objects.new('day', l)
                 o.location = k['at']

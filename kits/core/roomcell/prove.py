@@ -1,7 +1,7 @@
 """Prove a laid room from its own collision: a body can walk from every door to every use, and no spot has too many lights.
 
 The room becomes a block of 10 cm voxels. A surface is walkable where a body 0.6 m wide and 1.85 m tall stands clear; two neighbours
-join where the step between them is 0.4 m or less.
+join where the step between them is 0.3 m or less.
 """
 from math import ceil, cos, hypot, sin
 import numpy as np
@@ -11,7 +11,7 @@ from scipy.sparse.csgraph import connected_components
 from .mesh import U
 
 S = .10
-BODY, HEAD, STEP = .30, 1.85, .40
+BODY, HEAD, STEP = .30, 1.85, .30
 # Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
 LIGHTS = dict(fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.6, .9, (1, .56, .25), 0))
 MOST = 5                                               # lights reaching one spot; the game's own rooms stop at six
@@ -37,7 +37,7 @@ def volume(room, extra=()):
         b = np.minimum(np.ceil((c + h - lo) / S).astype(int) + 1, n)
         g = np.stack(np.meshgrid(*(np.arange(p, q) for p, q in zip(a, b)), indexing='ij'), -1) * S + lo + S / 2
         q = np.abs((g - c) @ r)
-        V[tuple(slice(p, k) for p, k in zip(a, b))] |= (q <= s / 2 + 1e-6).all(-1)
+        V[tuple(slice(p, k) for p, k in zip(a, b))] |= (q <= s / 2 + (.02, .02, 1e-6)).all(-1)
     return V, lo
 
 
@@ -52,7 +52,7 @@ def walk(V):
     top = np.zeros_like(V)
     top[:, :, 1:] = V[:, :, :-1] & ~V[:, :, 1:]
     clear = np.ones_like(V)
-    for i in range(lift, n):
+    for i in range(lift + 2, n):                       # a flight's next treads may stand within the body's reach
         q = np.ones_like(V)
         q[:, :, :-i] = ~fat[:, :, i:]
         clear &= q

@@ -105,6 +105,10 @@ def _field(p, s, x0, x1, holes=()):
         _body(p, s, a, b, z, s['h'])
         low = min([h[2] for h in hit], default=9)
         high = max([h[3] for h in hit], default=0)
+        if cut_foot and hit[0][2] > .05:                # a sill lower than the dado: carry the dado up to it
+            m = s.get('dado', 'slab')
+            p.rect(m, a, b, 0, hit[0][2], -s['plinth_out'], cuts=(.3,))
+            p.face(m, [(a, -s['plinth_out'], hit[0][2]), (b, -s['plinth_out'], hit[0][2]), (b, 0, hit[0][2]), (a, 0, hit[0][2])])
         _courses(p, s, a, b, foot=not cut_foot, head=False)
         t = dict(s, bands=[q for q in s['bands'] if q[1] >= high - .01 or q[1] + B[q[0]][2] <= low + .01])
         _courses(p, t, a, b, foot=False)
@@ -194,6 +198,13 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
         _recess(p, 'slab', c - w / 2, c + w / 2, z0, z0 + h, .34, back=False)
     yy = y + .34
     p.face('pane', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    if kind == 'lattice':
+        # The wide window's head steps in, as its outside arch does; reed lattice across the light.
+        p.face('screen', [(c - w / 2, y + .16, z0), (c + w / 2, y + .16, z0), (c + w / 2, y + .16, z0 + h), (c - w / 2, y + .16, z0 + h)], uv=[(0, 0), (w / U, 0), (w / U, h / (2 * U)), (0, h / (2 * U))])
+        for i, (q, zz) in enumerate(((.42, .20), (.24, .38), (.11, .54))):
+            for s_ in (-1, 1):
+                a, b = sorted((c + s_ * w / 2, c + s_ * (w / 2 - q)))
+                p.box('slab', a, y - .02, z0 + h - zz, b, y + .14, z0 + h - (0 if i == 0 else (.20, .38)[i - 1]), .012, 'Y')
     if kind == 'slot':
         k = max(1, round(w / .3) - 1)
         for i in range(k):
@@ -349,11 +360,11 @@ def riser(dz, n, ph=0, m='slab', bench=0):
     return p
 
 
-def steps(dz, w, m='slab', cheek=0, tread=.31):
+def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
     """A straight flight down from its head at y 0, running to -y. cheek adds a sloping stone wall: 1 left, 2 right, 3 both."""
-    n = max(1, round(dz / .19))
+    n = max(1, round(dz / rise))
     r = dz / n
-    p = Piece(f'Steps-{int(round(dz * 100))}-{int(round(w * 100))}-{m}-{cheek}')
+    p = Piece(f'Steps-{int(round(dz * 100))}-{int(round(w * 100))}-{m}-{cheek}-{n}')
     p.shade = lambda q, k: .8 if k[1] < -.5 else 1.
     for i in range(n):
         z = -r * i
@@ -573,6 +584,66 @@ def stub(h, w=.34, m='timber'):
 
 # ---------------------------------------------------------------- fixed fittings
 
+def fascia(n, z0=3.0, z1=3.66, m='wave'):
+    """The open edge of an upper floor: a painted band between the ceiling below and the paving above. Seen from -y."""
+    p = Piece(f'Fascia-{n}-{int(z0 * 100)}-{int(z1 * 100)}-{m}')
+    L = n * U
+    h = min(B[m][2], z1 - z0 - .14)
+    p.strip('trim', B[m], 0, L, [(0, z0 + .06), (0, z0 + .06 + h)])
+    p.box('slab', 0, -.06, z0 - .02, L, .10, z0 + .06, .015, 'xXY')
+    p.box('slab', 0, -.08, z0 + .06 + h, L, .12, z1 + .012, .02, 'xXY')
+    p.solid(0, -.05, z0, L, .1, z1)
+    return p
+
+
+def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0.):
+    """The wall on the open side of a flight: it follows the treads up and stands as the guard of the floor above. Head at y 0."""
+    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}')
+    t = w
+    full, run = run, run - foot                      # foot leaves the first treads open to the side
+    a = [(0, .02, -rise), (0, .02, guard), (0, -.55, guard), (0, -run - .1, -rise + .80 + foot * .9), (0, -run - .1, -rise)]
+    b = [(t, y, z) for _, y, z in a]
+    p.face('ashlar', a)
+    p.face('ashlar', b[::-1])
+    p.face('slab', [a[4], b[4], b[3], a[3]])
+    c = .05
+    for (y0, z0), (y1, z1) in (((-run - .15, -rise + .78 + foot * .9), (-.55, guard - .02)), ((-.55, guard - .02), (.04, guard - .02))):
+        q = [(-c, y0, z0), (t + c, y0, z0), (t + c, y1, z1), (-c, y1, z1)]
+        up = [(x, y, z + .12) for x, y, z in q]
+        p.face('slab', up)
+        p.face('slab', [q[3], q[0], up[0], up[3]])
+        p.face('slab', [q[1], q[2], up[2], up[1]])
+        p.face('slab', [q[0], q[1], up[1], up[0]])
+        p.face('slab', [q[2], q[3], up[3], up[2]])
+    ang = atan2(rise + guard - .80, run - .45)
+    k = 6
+    for i in range(k):
+        y0, y1 = -run - .1 + (run - .45) * i / k, -run - .1 + (run - .45) * (i + 1) / k
+        p.solid(0, y0, -rise, t, y1, -rise + .80 + (rise + guard - .80) * (i + .5) / k)
+    p.solid(0, -.55, -rise, t, .02, guard + .1)
+    return p
+
+
+def hatch(nx, ny, z0, z1):
+    """The four faces of a floor's thickness round a stair hole."""
+    p = Piece(f'Hatch-{nx}x{ny}-{int(z0 * 100)}-{int(z1 * 100)}')
+    X, Y = nx * U, ny * U
+    for a, L, x, y in ((0, X, 0, Y), (-pi / 2, Y, X, Y), (pi, X, X, 0), (pi / 2, Y, 0, 0)):
+        with p.at(x, y, 0, a=a):
+            p.rect('slab', 0, L, z0, z1, .008, tint=(.8, .76, .7))
+    return p
+
+
+def gate(w=1.36, h=2.3):
+    """The masons' sealed door: a slab of the old stone on a bronze pin, in a stepped frame. It swings; the frame stays."""
+    p = Piece(f'Gate-{int(w * 100)}')
+    _frame(p, 0, w, h, 'glyph', w=.26, out=.10)
+    with p.at(w, .32, 0, a=pi):
+        _frame(p, 0, w, h, None, w=.26, out=.10)
+    p.socket('gate', w / 2, .16, 0, 0, w=w, h=h)
+    return p
+
+
 def parapet(n, h=.86, w=.34, ends=3):
     """The thick low wall round a stair well or a pit, capped with long worn slabs. Along x, centred on y 0."""
     p = Piece(f'Parapet-{n}-{int(h * 100)}-{int(w * 100)}-{ends}')
@@ -580,6 +651,7 @@ def parapet(n, h=.86, w=.34, ends=3):
     for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
         with p.at(x, y, 0, a=a):
             p.rect('ashlar', 0, q, 0, h - .14, 0)
+    p.face('slab', [(0, r, 0), (L, r, 0), (L, -r, 0), (0, -r, 0)], tint=DARK)
     for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):
         if ends & k:
             with p.at(x, r if k == 1 else -r, 0, a=a):
@@ -960,4 +1032,4 @@ def lantern(drop=.9):
 
 MAKERS = {f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
-                                  ladder, bowl, lantern, parapet, treescreen, root, rubbleheap, block, arch)}
+                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, root, rubbleheap, block, arch)}
