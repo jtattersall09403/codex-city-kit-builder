@@ -420,6 +420,18 @@ def _far_pans(f,L,*,width=3.2,top=None,bed=.031,lower=(0.,0.),spacing=.312,lap=0
             f.face('fired',cut if j==0 else cut[::-1],phase)
 
 
+def bearing(f,width,slope,top=None,bed=0.,thick=.16):
+    """What carries a person on one roof face, in the frame of its sheet.
+
+    A terrace or a wall walk is a step from many eaves, so a roof without a solid drops the walker into the house.
+    A tapering face takes three boxes, each as wide as the face is at its middle.
+    """
+    top=width if top is None else top
+    n=1 if abs(top-width)<.01 else 3
+    for i in range(n):
+        f.hit(0,(i+.5)*slope/n,bed+.03-thick/2,width+(top-width)*(i+.5)/n,slope/n,thick)
+
+
 def pan(f,d,*,distant='clay'):
     """Common 3.2 m roof unit. Unchanged parcel pitch, gable and seam datums."""
     # Reuse the dominant near pan map only where a distant clay atlas
@@ -439,6 +451,7 @@ def pan(f,d,*,distant='clay'):
                 f.loft(distant if f.lod else 'smoked',
                        [[(x,y,z) for x,y in layer] for z in [-.135,.031]])
                 tiles(f,3.2,L,bed=.031)
+                bearing(f,3.2,L,bed=.031)
                 if f.lod and distant=='fired':
                     _far_pans(f,L,lap=.008)
             f.beam('oak',(-1.6,-W+.037,-.103),(1.6,-W+.037,-.103),.218,.189,.007)
@@ -573,6 +586,8 @@ def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False,projecting=Fa
             L=hypot(run,h)
             with f.at(0,-depth/2,0,axes=np.array([[1,0,0],[0,run/L,-h/L],[0,h/L,run/L]])):
                 sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m,return_second=return_second,projecting=projecting)
+                # A lined roof is the ceiling of a room that has its own solids.
+                if not lined:bearing(f,width,L,end)
                 if lined and not f.lod:
                     from loftboards import lining
                     lining(f,width,L,end,h,.142,j)

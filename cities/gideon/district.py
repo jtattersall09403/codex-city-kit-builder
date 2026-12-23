@@ -269,6 +269,11 @@ def build(lib,put):
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
  # The cheek wall first, then each outbound shoulder that stands above its sampled bank.
  works['retain']()
+ # The terrace wall stops at its last pier, two paces short of where the climb meets the level street. The street's
+ # edge stands on a wall of its own from there to the fork, where an earth bank ran down between the two pavements.
+ head,rows,_=roadway.revet([[31.14,6.95,11.3],[31.46,13.3,11.3]],width('North Rise'),sample,least=.35)
+ lib.update(head)
+ for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
  walls={k:works['walls'][k] for k in (*outbound,'Castle Road')}
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.
  routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}

@@ -23,7 +23,7 @@ def curtain(f,gate=False,trim=0):
    B('freestone',s*(r+.209),-1.115,.71+h*(j+.5),.415,.24+f.r.random()*.06,h-.008,.014)
  if not gate:
   B('splash',0,-.901,-1.88,r*2,.49,4.23,.02)
-  B('freestone',0,-.897,.279,r*2,.52,.113,.012)
+  B('freestone',0,-.897,.279,r*2,.52,.113,.012,True)
  for i in range(19):
   a=i*pi/19;b=(i+1)*pi/19
   x,z=r*cos(a),spring+r*sin(a);X,Z=r*cos(b),spring+r*sin(b)

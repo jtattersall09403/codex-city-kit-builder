@@ -2,6 +2,7 @@
 from fabric import *
 import shapely as sh
 from scipy.spatial import cKDTree
+from lite.collide import bed
 def arrival(pg,seed,fixtures,clearance=.436):
  # Keep the original seed for paving and the full zone polygon for reporting.
  # A destination is a place to stand facing a fixture, never its centre.
@@ -66,6 +67,8 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
      uv[:,:,0]=np.where((abs(ns[:,0])>abs(ns[:,1]))[:,None],pts[:,:,1],pts[:,:,0])
      uv[:,:,1]=pts[:,:,2]
     f.raw[mat]=np.concatenate([pts-o,np.repeat(ns[:,None,:],3,axis=1),uv/meta[mat][0]],axis=2).reshape(-1,8).astype('<f4')
+   # The yard is drawn as one skin, so it carries its own floor.
+   if not f.lod:bed(f,p[ix]-o)
   lib[id]=make;put(id,*o,0,'District pavement')
   patches.append((id,np.unique(tags[indices]).tolist()))
  # Measure actual XY coverage, including awkward corners. This is not an in-game visibility verdict.

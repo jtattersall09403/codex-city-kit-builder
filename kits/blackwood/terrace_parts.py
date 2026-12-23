@@ -139,7 +139,7 @@ def pitched(f,n=2,d=2):
    slope=hypot(H,W)
    with f.at(0,-W,0,axes=np.array([[1,0,0],[0,W/slope,-H/slope],[0,H/slope,W/slope]])):
     import roofing
-    roofing.sheet(f,L,slope,bed=.0315,thickness=.157,m='umber')
+    roofing.sheet(f,L,slope,bed=.0315,thickness=.157,m='umber');roofing.bearing(f,L,slope,bed=.0315)
    f.beam('oak',(-L*.5,-W+.063,-.146),(L*.5,-W+.063,-.146),.222,.268,.015)
    for x in np.arange(-L*.5+.321,L*.5,.614):f.beam('drift',(x,-W,-.211),(x,-W+.794,-.064),.151,.121,.008)
    with f.at(L*.5-.559,0,0,pi/2):

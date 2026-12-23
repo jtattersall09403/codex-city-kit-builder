@@ -1,7 +1,7 @@
 """Survey, graded roadbeds and a disposable height-field for composition."""
 from fabric import *
 import register
-from scipy.ndimage import gaussian_filter,distance_transform_edt,map_coordinates
+from scipy.ndimage import minimum_filter,gaussian_filter,distance_transform_edt,map_coordinates
 import shapely as sh
 from PIL import Image,ImageDraw
 from landform import transplant,curtain_support,hold_foot
@@ -261,6 +261,16 @@ def field(pads,retaining=(),*,support=None,foot=None):
  # Its paved corner against the south tower reaches a metre past the shoulder for the first 3 m.
  a,b=np.array(roads['Blackwood Way'][-2:]);ways.append(([a.tolist(),(a+(b-a)*3/math.dist(a[:2],b[:2])).tolist()],7.7))
  for line,w in ways:z=roadway.bed(x,y,z,line,w)
+ # The streets inside the walls are laid on the level of the nearest one. Yard paving stands .047 over this
+ # ground, so the ground keeps a hand below every carriageway and footway; the great stair has its own bed.
+ inner=np.minimum.reduce([dist(x,y,p,q)[0] for p,q in zip(flight,flight[1:])])>4.2
+ # The natural bank stands higher than the yards along the east and south wall. It stops under the masonry: smoothed
+ # across the wall's axis it came through the inner face as a ramp of paving, worst by the Coach Gate.
+ if foot is not None:z=np.where((beyond<.3)&(beyond>-5)&(md>1.6)&~bridge,np.minimum(z,2.456+.021*detail),z)
+ street=(city>-.6)&inner&~bridge
+ z=np.where((md<1.6)&street,np.minimum(z,height-.125),z)
+ # At a fork the paving runs straight from one level to the other: under it the lower one of a pace round rules.
+ z=np.where((md<.9)&street,np.minimum(z,minimum_filter(np.where(md<1.6,height,99.),5)-.125),z)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
