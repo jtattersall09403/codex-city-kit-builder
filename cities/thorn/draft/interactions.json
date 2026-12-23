@@ -2071,6 +2071,25 @@
   "key": "ARGThoDoorGreat_220_300"
  },
  {
+  "slot": "SaltriceQueen.door",
+  "id": "thorn-59962912d64ce4",
+  "building": "SaltriceQueen",
+  "lot": "SaltriceQueen.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   217871.9,
+   167125.7,
+   175.0
+  ],
+  "turn": 4.71239,
+  "cell": [
+   53,
+   40
+  ],
+  "key": "ARGThoDoorPlank_110_210"
+ },
+ {
   "slot": "StoneMarket.0.door",
   "id": "thorn-7c64cf3d705f38",
   "building": "StoneMarket",

@@ -69,18 +69,54 @@ def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
     if glow is not None: Image.fromarray((np.clip(glow, 0, 1)[::-1]*255).astype('u1')).save(out/f'{k}_g.png', compress_level=1)
 
 
-# ---------------------------------------------------------------- walls and ground
+# ---------------------------------------------------------------- walls, ground and timber, by the shared recipes
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'kits/core'))
+from sheets import field, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
+
+
+def keep(o, k, c, h, shine, metres, tone, sat=1.):
+    """Write a shared recipe's sheet in Thorn's own colour. Its arrays run down the picture, ours run up."""
+    c = np.clip(c, 0, 1); g = c.mean(-1, keepdims=True); c = g+(c-g)*sat; c = c*(np.array(tone)/c.mean((0, 1))); c = np.clip(np.where(c <= .0031308, c*12.92, 1.055*np.maximum(c, 1e-9)**(1/2.4)-.055), 0, 1)
+    n = field.normal(h.astype('f4'), metres)*.5+.5; a = np.clip(np.broadcast_to(shine, h.shape), 0, 1)
+    Image.fromarray((c*255+.5).astype('u1')).save(o/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, a])*255+.5).astype('u1')).save(o/f'{k}_n.png', compress_level=1)
+
+
 def plaster(o):
-    a, b, f = noise('p1', 2, 1.5), noise('p2', 3, 1.7), noise('p3', 40, .7); idm, d, U, V = courses('pb', 11, (.13, .24), jit=.02); st = noise('p4', 3, 1.5, 300, 1., .13)
-    P5 = noise('p5', 3, 2.0); bare = ss(.74, .84, P5)*.22; c = mix(C(232, 207, 164), C(218, 186, 138), ss(.35, .65, a)); c = mix(c, C(238, 222, 192), ss(.5, .72, b)*.6); c = mix(c, C(184, 150, 108), ss(.60, .80, st)*.20)
-    stone = C(168, 138, 104)*(per(idm, 'ps', .8, 1.12)[..., None]); stone = mix(stone, C(92, 74, 56), 1-ss(.0, .006, d)); c = mix(c, stone, bare*.85); edge = np.exp(-((P5-.665)/.010)**2); c = c*(1+.16*(f-.5))[..., None]
-    lines = ss(.0, .0035, d); c = c*(1-.10*(1-lines)*(1-bare))[..., None]; crack = np.exp(-(np.abs(noise('p6', 5, 1.6)-.5)/.0035)**2)*ss(.5, .6, b); c = c*(1-.35*crack[..., None])
-    h = .5*a+.12*f+(1-bare)*.10+bare*(ss(0, .008, d)*.05)-crack*.05+.02*lines; save(o, 'plaster', c, h, 9., .12+.12*b+bare*.06)
+    """Warm limewash trowelled in broad sweeps. Stains belong to the building, so they are vertex colour, not here."""
+    m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
+    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.04*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
+    h = .0012*hd+.0022*q(6, 3, 18, 1.8)+.0004*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
+    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .470, .300))
+
+
+def _blocks(seed, second, *a, **k):
+    """Coursed stone with some blocks from a second bed of the quarry, open joints packed with lime and earth."""
+    ident, count, edge, bed, det, h, tone, g = stone._masonry(seed, *a, **k); c = stone._stone(seed+20, det, tone, .3); pick = (g.random(count) < .34)[ident]*g.uniform(.4, 1., count)[ident]; lum = c.mean(-1, keepdims=True)
+    c = field.mix(c, lum*np.array(second, 'f4')*3, pick); rub = field.ease(field.cavity(h, 5), .25, 1)*field.ease(edge, 4, 14); c = field.mix(c, c*1.4, .4*rub); packed = 1-field.ease(edge, 0, 9)
+    return field.mix(c, np.array([.115, .092, .066], 'f4')*(1+.3*field.noise(seed+9, 30, 300, .8)[..., None]), .72*packed), h, rub, edge, g, count, ident
 
 
 def ashlar(o):
-    idm, d, U, V = courses('as', 9, (.14, .3), jit=.012); f, g = noise('a1', 30, .8), noise('a2', 3, 1.6); c = flat(C(176, 158, 130))*per(idm, 'ac', .78, 1.12)[..., None]; c = mix(c, C(150, 118, 86), per(idm, 'ad', 0, .5)); c = mix(c, C(96, 96, 66), ss(.56, .72, g)*.42); c = mix(c, C(74, 62, 48), 1-ss(.001, .006, d)); c *= (1+.22*(f-.5))[..., None]
-    h = ss(0, .012, d)*(.16+per(idm, 'ah', 0, .05))+.06*f+.05*g; save(o, 'ashlar', c, h, 16., .2+.3*per(idm, 'ae', .2, .8))
+    c, h, rub, *_ = _blocks(1201, (.36, .33, .31), (136, 236), (250, 620), 'rock_08', joint=6, proud=.004, tilt=.003, corner=12); pits = field.ease(-field.noise(1230, 60, 420, .7), 1.5, 2.4)
+    keep(o, 'ashlar', c*(1-.35*pits)[..., None], h-.0016*pits, .12+.12*rub, 3., (.335, .262, .185))
+
+
+def rubble(o):
+    c, h, rub, *_ = _blocks(1301, (.345, .335, .32), (110, 210), (150, 380), 'quarry_wall', joint=11, lift=.018, proud=.013, tilt=.008, rough=.0045, warp=7, corner=30); keep(o, 'rubble', c, h, .08+.05*rub, 3., (.215, .190, .160), .8)
+
+
+def flags(o):
+    c, h, rub, edge, *_ = _blocks(1401, (.345, .333, .322), (250, 440), (300, 700), 'rock_08', joint=5, lift=.007, proud=.0025, tilt=.0022, rough=.0011, warp=4.5, corner=26); worn = field.ease(field.noise(1433, 2, 12), -.6, 1.1)*field.ease(edge, 6, 60)
+    keep(o, 'flags', c*(1+.12*worn)[..., None], h, .22+.38*worn, 4., (.262, .212, .160), .85)
+
+
+def setts(o):
+    c, h, rub, edge, *_ = _blocks(1501, (.345, .333, .322), (84, 132), (120, 270), 'rock_08', joint=9, lift=.014, proud=.006, tilt=.006, rough=.0016, warp=4, corner=26); keep(o, 'setts', c, h, .2+.3*field.ease(edge, 6, 30), 3., (.225, .183, .138), .85)
+
+
+def wood(o):
+    """Eight sawn boards; the grain runs along U, so along every post, beam and rail."""
+    c, h, s, m = woods.timber(woods.Wood(base=(112, 74, 48), grey=.10, wear=.45, checks=.55, knots=4., joints=False, seed=12), n=1024, table={f'board{i}': .25 for i in range(8)}); keep(o, 'wood', c, h, s, m, (.128, .072, .040))
 
 
 def keyblock(u, v, k):
@@ -92,21 +128,6 @@ def glyph(o):
     idm, d, U, V = courses('gl', 7, (.16, .27), jit=.006); f, g = noise('g1', 24, .8), noise('g2', 3, 1.5); pick = per(idm, 'gp', 0, 1); carve = np.where(pick > .62, keyblock(U, V, 0), np.where(pick > .5, ((V*3 % 1) > .3)*((U*4+np.floor(V*3)*.5) % 1 > .22), 1.)); carve = gaussian_filter(carve.astype(float), 1.6)
     c = flat(C(112, 106, 92))*per(idm, 'gc', .74, 1.15)[..., None]; c = mix(c, C(134, 112, 84), per(idm, 'gd', 0, .45)); c = c*(.62+.38*carve)[..., None]; moss = ss(.55, .70, g+.12*(1-carve)+.06*(f-.5)); c = mix(c, C(92, 104, 46), moss*.72); c = mix(c, C(40, 36, 30), 1-ss(.001, .007, d)); c *= (1+.25*(f-.5))[..., None]
     save(o, 'glyph', c, ss(0, .014, d)*.22+carve*.13+.07*f+moss*.03, 17., .4*(1-moss)*(.5+.5*f)+.08)
-
-
-def rubble(o):
-    i, d = cells('rb', 95, 2, (1, 1.5)); f, g = noise('r1', 24, .8), noise('r2', 3, 1.6); c = flat(C(142, 136, 126))*per(i, 'rc', .72, 1.16)[..., None]; c = mix(c, C(146, 118, 88), per(i, 'rd', 0, .5)); c = mix(c, C(104, 94, 78), 1-ss(.002, .009, d)); c = mix(c, C(98, 100, 62), ss(.58, .74, g)*.45); c *= (1+.3*(f-.5))[..., None]
-    save(o, 'rubble', c, np.sqrt(np.clip(d/.045, 0, 1))*.42+.09*f, 13., .16+.2*f)
-
-
-def flags(o):
-    i, d = cells('fl', 62, 3, (1, 1.25)); f, g = noise('f1', 24, .8), noise('f2', 2, 1.6); c = flat(C(140, 124, 106))*per(i, 'fc', .74, 1.14)[..., None]; c = mix(c, C(112, 112, 116), per(i, 'fd', 0, .55)); c = mix(c, C(58, 48, 38), 1-ss(.001, .007, d)); c = mix(c, C(96, 78, 56), ss(.55, .75, g)*.4); c *= (1+.2*(f-.5))[..., None]
-    save(o, 'flags', c, ss(0, .012, d)*.14+per(i, 'fh', 0, .05)+.045*f, 13., .30+.5*ss(.5, .3, g)+.1*per(i, 'fe', 0, 1))
-
-
-def setts(o):
-    i, d, U, V = courses('se', 16, (.07, .13), jit=.03); f, g = noise('s1', 24, .8), noise('s2', 2, 1.6); c = flat(C(134, 120, 102))*per(i, 'sc', .72, 1.16)[..., None]; c = mix(c, C(106, 104, 106), per(i, 'sd', 0, .5)); c = mix(c, C(60, 50, 38), 1-ss(.001, .008, d)); c = mix(c, C(104, 82, 58), ss(.52, .75, g)*.45); c *= (1+.22*(f-.5))[..., None]
-    save(o, 'setts', c, np.sqrt(np.clip(d/.022, 0, 1))*.2+.05*f, 13., .25+.45*ss(.5, .3, g))
 
 
 def rows(o, k, n, m, base, alt, dark, spec, strength):
@@ -122,10 +143,6 @@ def glaze(o): rows(o, 'glaze', 12, 7, C(52, 72, 122), C(38, 92, 116), C(48, 56, 
 
 def gilt(o):
     f, g = noise('gi1', 20, .9), noise('gi2', 4, 1.5); rib = np.abs(((xx*10) % 1)-.5)*2; seam = ((yy*8) % 1 < .05); c = mix(C(226, 164, 62), C(176, 112, 38), ss(.4, .7, g)); c = mix(c, C(92, 78, 46), ss(.66, .85, g)*.35); c *= (.72+.28*ss(0, .25, rib))[..., None]*(1-.25*seam)[..., None]*(1+.2*(f-.5))[..., None]; save(o, 'gilt', c, ss(0, .3, rib)*.3+.1*g+.02*f, 7., .85-.4*ss(.62, .78, g))
-
-
-def wood(o):
-    n = 9; v = yy*n; i = np.floor(v).astype(int); fv = v % 1; g = noise('w1', 3, 1.2, 400, .12, 1.); f = noise('w2', 4, 1.6); r = R('wd'); c = flat(C(116, 80, 52))*r.uniform(.72, 1.2, n+1)[i][..., None]; c = mix(c, C(74, 48, 32), ss(.45, .68, g)*.75); c = mix(c, C(142, 118, 88), ss(.5, .7, f)*.35); e = np.minimum(fv, 1-fv); c = c*(.35+.65*ss(0, .06, e))[..., None]; save(o, 'wood', c, ss(0, .08, e)*.2+.18*g, 9., .16+.2*g)
 
 
 def thatch(o):
@@ -327,7 +344,21 @@ def leaf(o):
     c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
 
 
-ALL = dict(plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
+def timber(o):
+    """Squared working timber with its cut ends: cranes, stalls, posts. Adzed, oiled, a little redder than the boards."""
+    c, h, s, m = woods.timber(woods.Wood(base=(118, 74, 46), grey=.10, wear=.5, checks=.5, knots=3., tool='adze', joints=False, seed=14)); keep(o, 'timber', c, h, s, m, (.150, .082, .045))
+
+
+def metal(o):
+    """Top half warm brass, bottom half blackened iron."""
+    c, h, s, m = metals.pair(metals.of(metals.BRONZE, base=(104, 66, 26), bright=(190, 132, 54), skin=(52, 44, 28), green=.14, rub=.45, blows=0, fine=5., dents=.5, seed=7), metals.of(metals.IRON, base=(58, 56, 56), rub=.25, rust=.12, blows=13, seed=7)); keep(o, 'metal', c, h, s, m, tuple(c.mean((0, 1))))
+
+
+def fibre(o):
+    c, h, s, m = fibres.fibre(fibres.Fibre(straw=(178, 144, 88), cane=(156, 118, 70), rope=(158, 132, 90), dye=(38, 62, 120), weave='twill', age=.2, seed=7)); keep(o, 'fibre', c, h, s, m, tuple(c.mean((0, 1))))
+
+
+ALL = dict(timber=timber, metal=metal, fibre=fibre, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
 BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx

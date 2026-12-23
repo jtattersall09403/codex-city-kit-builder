@@ -40,4 +40,4 @@ def table(p, out=None):
     txt = '\n'.join(lines)+'\n'; (out and open(out, 'w').write(txt)); print(txt); return rows, sq, bad
 
 
-if __name__ == '__main__': table(scene.assemble(), sys.argv[1] if len(sys.argv) > 1 else '../BUDGET.md')
+if __name__ == '__main__': table(scene.one_sided(scene.assemble()), sys.argv[1] if len(sys.argv) > 1 else '../BUDGET.md')

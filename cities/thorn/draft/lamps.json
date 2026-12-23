@@ -210,32 +210,6 @@
  {
   "key": "ARGThoWallLamp",
   "at": [
-   204897.4,
-   161680.8,
-   345.8
-  ],
-  "belongs": "TwoLanterns.0",
-  "radius": 256,
-  "shadow": false,
-  "flame": false,
-  "light": true
- },
- {
-  "key": "ARGThoWallLamp",
-  "at": [
-   204897.4,
-   162182.58,
-   349.3
-  ],
-  "belongs": "TwoLanterns.1",
-  "radius": 256,
-  "shadow": false,
-  "flame": false,
-  "light": true
- },
- {
-  "key": "ARGThoWallLamp",
-  "at": [
    206335.8,
    161123.31,
    335.3
@@ -270,7 +244,7 @@
   "radius": 256,
   "shadow": false,
   "flame": false,
-  "light": false
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1973,19 +1947,6 @@
   "radius": 340,
   "shadow": false,
   "flame": false,
-  "light": false
- },
- {
-  "key": "ARGThoLampPost",
-  "at": [
-   217131.3,
-   164322.2,
-   336.0
-  ],
-  "belongs": "street",
-  "radius": 340,
-  "shadow": false,
-  "flame": false,
   "light": true
  },
  {
@@ -2104,5 +2065,57 @@
   "shadow": false,
   "flame": false,
   "light": false
+ },
+ {
+  "key": "ARGThoLampPost",
+  "at": [
+   217285.3,
+   164336.2,
+   336.0
+  ],
+  "belongs": "Arrival",
+  "radius": 340,
+  "shadow": false,
+  "flame": false,
+  "light": false
+ },
+ {
+  "key": "ARGThoLampPost",
+  "at": [
+   199624.3,
+   169068.2,
+   207.32
+  ],
+  "belongs": "FortThornmoth",
+  "radius": 340,
+  "shadow": false,
+  "flame": false,
+  "light": true
+ },
+ {
+  "key": "ARGThoLampIron",
+  "at": [
+   204897.4,
+   162346.38,
+   342.3
+  ],
+  "belongs": "TwoLanterns.1",
+  "radius": 256,
+  "shadow": false,
+  "flame": false,
+  "light": false
+ },
+ {
+  "key": "ARGThoLampIron",
+  "at": [
+   204897.4,
+   162189.58,
+   342.3
+  ],
+  "belongs": "TwoLanterns.1",
+  "radius": 256,
+  "shadow": false,
+  "flame": false,
+  "light": true
  }
 ]

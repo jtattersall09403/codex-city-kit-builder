@@ -8,7 +8,7 @@ from collections import deque
 import numpy as np
 from embreex.rtcore_scene import EmbreeScene
 from embreex.mesh_construction import TriangleMesh
-import scene, plan, skins
+import scene, plan, skins, uses
 from lite import collide
 
 H = .25; STEP = .457; DROP = 1.2; TALL = 1.75; R = .32
@@ -26,8 +26,8 @@ def solids(p, skip=()):
 
 def run(p, out=None):
     t = time.time(); S = EmbreeScene(); T = solids(p); land = scene.landmesh().merged()['land'][0]; TriangleMesh(S, np.concatenate([T, land]).astype('f4'))
-    x = np.arange(-275, 66, H); y = np.arange(-200, -5, H); X, Y = np.meshgrid(x, y); z0 = plan.street_level(X, Y); n = X.size
-    z0 = np.where((X > -219.9) & (X < -165), scene.height(X, Y), z0); ray = lambda O, D, d: S.run(O.astype('f4'), np.broadcast_to(np.asarray(D, 'f4'), O.shape).astype('f4').copy(), query='DISTANCE', dists=np.full(len(O), d, 'f4'))
+    x = np.arange(-275, 88, H); y = np.arange(-200, -5, H); X, Y = np.meshgrid(x, y); z0 = plan.street_level(X, Y); n = X.size
+    z0 = np.where((X > 58) & (Y > -100) & (Y < -40), 2.45, z0); z0 = np.where((X > -219.9) & (X < -165), np.maximum(scene.height(X, Y), 0), z0); ray = lambda O, D, d: S.run(O.astype('f4'), np.broadcast_to(np.asarray(D, 'f4'), O.shape).astype('f4').copy(), query='DISTANCE', dists=np.full(len(O), d, 'f4'))
     O = np.column_stack((X.ravel(), Y.ravel(), z0.ravel()+1.6)); d = ray(O, (0, 0, -1), 6.); Z = np.where(d < 5.9, O[:, 2]-d, -99.); ok = Z > -.25; F = np.column_stack((X.ravel(), Y.ravel(), Z))
     ok &= ray(F+[0, 0, .05], (0, 0, 1), TALL) > TALL-.06
     for h in (.55, 1.2):
@@ -53,6 +53,12 @@ def run(p, out=None):
     bad = [r for r in rows if not r['reached']]; d = scene.district(); from shapely.geometry import shape; import shapely as sh; spaces = {}
     for k, s in d['spaces'].items(): m = sh.contains_xy(shape(s['footprint']).buffer(-.6), X, Y); spaces[k] = round(float((seen & m).sum()/max(m.sum(), 1)), 2)
     print(len(rows), 'doors', len(rows)-len(bad), 'reached;', 'collision triangles', len(T), ';', round(time.time()-t, 1), 's'); [print('  not reached', r['door'], r['at'], 'ground', r['ground'], 'clear' if r['open'] else 'blocked') for r in bad]; print('spaces under half reached', {k: v for k, v in spaces.items() if v < .5})
+    want = uses.spots(p, scene.height, lambda q: list(map(float, q)), lambda a: a); lost = []
+    for w in want:
+        if w['kind'] in ('thing', 'mooring', 'road', 'sit', 'harvest'): continue
+        i, j = at(w['metres']); a = seen[max(i-2, 0):i+3, max(j-2, 0):j+3]
+        if not a.size or not a.any(): lost.append((w['id'], w['metres'], round(float(Z[i, j]), 2) if 0 <= i < X.shape[0] and 0 <= j < X.shape[1] else None))
+    print(len(want), 'spots; not reached:', lost)
     if out: json.dump(dict(doors=rows, spaces=spaces), open(out, 'w'), indent=1)
     return x, y, Z, ok, seen, bad
 

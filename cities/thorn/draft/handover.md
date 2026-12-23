@@ -7,7 +7,7 @@ Commit: the one this file is in. Everything is made by code, so the models are n
 ```
 export NIFLY=<folder with build/libnifly.a>      # targets/skyrim-se/compile.sh makes it once
 cd cities/thorn/build
-python paint.py ../../../work/Thorn/maps         # 21 sheets, about 20 s
+python paint.py ../../../work/Thorn/maps         # 24 sheets, about 30 s; fetches five free photographs of stone and plaster the first time
 python draft.py --models                         # records, models, sheets as DDS, about 1 minute
 ```
 
@@ -22,13 +22,14 @@ python draft.py --models                         # records, models, sheets as DD
 | `bases.json` | each model: key, file, bounds, static or door |
 | `refs.jsonl` | buildings, streets, walls and fixed pieces: id, key, world position, turn in radians clockwise, scale, cell, section |
 | `planting.jsonl` | suggested trees, palms, reeds, pots and bushes, same columns. Swap for held plants or drop; nothing else depends on them |
-| `interactions.json` | 130 building doors by their `buildings.json` id, and 2 gate doors |
+| `interactions.json` | 131 building doors by their `buildings.json` id, the ship's among them, and 2 gate doors |
 | `lamps.json` | every lit lamp; `light: true` where it should cast light. No model takes more than four |
 | `occluders.json` | upright planes inside solid walls: centre, turn, width, height |
 | `land.npz` | heights in the game's grid with a weight that falls to 0 at the edge; row 0 is north |
 | `ground-intent.json` | ground paint by plain name, and the ground build the land was cut from |
 | `reservations.json` | the Hist, two ship berths, and still water in basins with its level |
-| `spaces.json` | the dressing plan for all 53 open spaces |
+| `spaces.json` | the dressing plan for 61 open spaces, 8 of them outside the streets (`outside: true`), each with the needs it `serves` |
+| `spots.json` | 65 named points for people and things: need, kind, position, turn (a person at 0 faces north) |
 | `lod.json` | full and far triangle counts for each far model |
 
 ## Choices to know about
@@ -36,4 +37,5 @@ python draft.py --models                         # records, models, sheets as DD
 - Stall frames are built, because the exterior brief asks for them. Their section begins `stall:` or is `square`, and each is also a pitch in `spaces.json`, so dressing can take them out.
 - `ARGThoHist` has a base and a reference marked `stand_in` and no model. The held Hist goes there: footprint radius 8 m, crown 44 m, height 24 m.
 - Uneven scales are baked into their own models, since a placed thing in Skyrim has one scale.
-- The two ships at the island quay are fixed pieces in the berths; take them out by key `ARGThoShip` if a quest needs a berth empty.
+- The Saltrice Queen lies at the quest berth. Everything in section `SaltriceQueen` goes together when she sails: hull, gangplank and door. The jetty stays and is a separate model, so the quay has no hole.
+- The other ships are `ARGThoShip`, fixed pieces that nothing depends on.

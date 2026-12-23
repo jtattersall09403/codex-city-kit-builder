@@ -3,12 +3,12 @@ import json, math, sys, time
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape
-import skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies
+import skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString
 from lite.mesh import Mesh
-from lite import shade, collide
+from lite import shade, collide, faces as backs
 from ground import G, district, relief, field, SITE
 
 UNIT = 70.
@@ -84,7 +84,7 @@ def assemble(coarse=False, green=True, shaded=True):
     if green:
         w, rr = paddies.build(rice()); o |= w; own.update({k: 'fields' for k in w}); [p.put(*r, owner='fields') for r in rr]
         p.put('Hist', (-181, -92, float(height(-181, -92))), 0., 1., 'Hist')
-        busy = sh.union_all([q.buffer(1.) for q, _, _ in rice()]+[paddies.roads()]+[field()[3].buffer(11.), harbour.island()[0].buffer(2), sh.box(-275, -65, -215, -5), sh.Polygon(harbour.QUAY).buffer(3), sh.Point(-181, -92).buffer(11), LineString(district()['composition']['fort']['tollRoad']).buffer(4), sh.box(-14, -98, 40, -60), LineString([(-162, -60), (-196, -58)]).buffer(9), LineString([(-74.4, -155), (-77, -184)]).buffer(10)])
+        busy = sh.union_all([q.buffer(1.) for q, _, _ in rice()]+[paddies.roads()]+[field()[3].buffer(11.), harbour.island()[0].buffer(2), sh.box(-275, -65, -215, -5), sh.Polygon(harbour.QUAY).buffer(3), sh.Point(-181, -92).buffer(11), LineString([(-225, -22), (-176, -22)]).buffer(3.6), sh.Point(-87, -162.5).buffer(6), sh.Point(-219, -36).buffer(5), sh.Point(-171, -78).buffer(8), LineString(district()['composition']['fort']['tollRoad']).buffer(4), sh.box(-14, -98, 40, -60), LineString([(-162, -60), (-196, -58)]).buffer(9), LineString([(-74.4, -155), (-77, -184)]).buffer(10)])
         for r in nature.wild(height, busy): p.put(*r, owner='wild')
     for k, m in o.items(): p.world(k, m, own.get(k, 'ground'))
     o, r = walls.build()
@@ -102,7 +102,7 @@ def assemble(coarse=False, green=True, shaded=True):
             cloths.append(q_[:2]+n_*1.)
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
-    bloom(p, B); street_green(p, B); stalls(p, B)
+    bloom(p, B); street_green(p, B); stalls(p, B); uses.place(p, height)
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
     for a, b in (((-24.6, -30., 32.), (-15.4, -58., 20.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
@@ -128,6 +128,22 @@ def merge(p, B):
 
 
 RILLS = [((-134, -96), (-104, -108)), ((-61, -101), (-72, -150)), ((-101, -118), (-62, -128)), ((-92, -102), (-84, -62)), ((-24, -93), (-44, -110)), ((-156, -70), (-112, -88))]
+
+
+def eyes(seed=1):
+    """Places a person can look from: all over the open ground at head and roof height, and round the walls."""
+    r = np.random.default_rng(seed); E = []
+    for k, v in district()['spaces'].items():
+        f = shape(v['footprint']).buffer(-.7)
+        if f.is_empty: continue
+        a, b, c, d = f.bounds; m = max(8, int(f.area/8)); Q = r.uniform((a, b), (c, d), (m*4, 2)); E += [(x, y, float(plan.street_level(x, y))+h) for x, y in Q[sh.contains_xy(f, *Q.T)][:m] for h in (1.6, 6.5)]
+    for t in np.arange(48)*math.tau/48: E += [(-60+q*math.cos(t), -85+.75*q*math.sin(t), h) for q, h in ((130, 9), (150, 45), (60, 60))]
+    x, y = np.meshgrid(np.arange(-240, -190, 6.), np.arange(-60, -15, 6.)); E += [(a, b, float(G(a, b))+2+h) for a, b in zip(x.ravel(), y.ravel()) for h in (0, 9)]; return np.array(E)
+
+
+def one_sided(p):
+    """Every surface faces whoever can see it. For the files only: the preview draws both sides."""
+    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, eyes(), (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's'); return p
 
 
 RILL = []
@@ -216,6 +232,7 @@ def bloom(p, B):
 
 
 VIEWS = dict(
+    Queen=dict(eye=(61.5, -39.5, 5.2), aim=(72, -51, 4.2), lens=22), QueenOut=dict(eye=(92, -72, 9), aim=(68, -50, 4), lens=28), Ferry=dict(eye=(53.6, -93.2, 4.1), aim=(59, -89.6, 3.7), lens=24), Seloth=dict(eye=(-122.2, -116.6, 4.3), aim=(-118.2, -121.4, 4.7), lens=22), TollBar=dict(eye=(-207, -52, 11), aim=(-221, -34, 12), lens=26), FortJetty=dict(eye=(-176, -36, 7), aim=(-208, -20, 5), lens=26), Labour=dict(eye=(-79, -168.5, 5.6), aim=(-87.5, -162, 4.6), lens=28), Stall=dict(eye=(-66, -112, 4.4), aim=(-56, -110, 3.8), lens=24),
     Study=dict(eye=(60, -262, 118), aim=(-66, -72, 4), lens=33), Harbour=dict(eye=(47, -128, 8.5), aim=(-34, -78, 12), lens=27), Hall=dict(eye=(17, -121, 3.6), aim=(-10, -107, 7), lens=24), Shrines=dict(eye=(-38.6, -61.3, 11.2), aim=(-24, -38, 17), lens=18), Toll=dict(eye=(-300, -72, 27), aim=(-130, -72, 12), lens=30), Dock=dict(eye=(56.3, -90, 4.3), aim=(54, -48, 6.5), lens=22), Fort=dict(eye=(-196, -58, 15), aim=(-240, -34, 13), lens=26), WestGate=dict(eye=(-186, -66, 6.5), aim=(-158, -58, 9), lens=24), SouthGate=dict(eye=(-80, -181, 5), aim=(-73, -150, 9), lens=26), Cistern=dict(eye=(-97, -107.5, 4.2), aim=(-104, -115, 4.4), lens=22), Yard=dict(eye=(-32, -100, 4.2), aim=(-19, -72, 8), lens=20), StudyNear=dict(eye=(34, -196, 58), aim=(-62, -74, 7), lens=34), Overview=dict(eye=(-52, -262, 98), aim=(-68, -82, 6), lens=34), Island=dict(eye=(96, -170, 40), aim=(-40, -80, 8), lens=30),
     West=dict(eye=(-300, -150, 42), aim=(-120, -80, 8), lens=30), Market=dict(eye=(-70, -114, 4.1), aim=(-60, -60, 13), lens=24),
     Merchants=dict(eye=(-61.5, -112.8, 4.3), aim=(-77, -94, 7.6), lens=20), Head=dict(eye=(-61, -84, 14.2), aim=(-61, -44, 29), lens=20), Court=dict(eye=(-45.5, -56.5, 21), aim=(-74, -50, 27), lens=18), Climb=dict(eye=(-61, -108, 4.1), aim=(-61, -50, 21), lens=26))

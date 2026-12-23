@@ -146,11 +146,11 @@ def quayside():
         x0, y0, xb, y1 = shape(r['footprint'] if 'footprint' in r else r).bounds; jetty(m, (x0-.4, (y0+y1)/2), 0., xb-x0+.4, min(4., y1-y0))
     flight(m, (60., -75.), 0., 4.5, -.7, DECK, .36); flight(m, (37.1, -61.), math.pi, 3.6, -.7, DECK, .36); out['IslandLandings'] = m
     b = plots.buffer(.3)
-    for x, y, yaw, p, s in [(57.6, -66, 0., 'Crane', 1.), (57.6, -86, .3, 'Crane', .9), (68., -52., 1.45, 'Ship', 1.), (69., -86., 1.6, 'Ship', .92), (30.5, -76., 1.5, 'Ship', .7), (33.4, -58., 1.3, 'Skiff', 1.), (15., -112., .5, 'Skiff', 1.), (13., -121., 1.2, 'Skiff', 1.1)]: hang_(dict(piece=p, at=np.array([x, y, 0 if p in ('Ship', 'Skiff') else DECK]), yaw=yaw, scale=s))
+    for x, y, yaw, p, s in [(57.6, -66, 0., 'Crane', 1.), (57.6, -86, .3, 'Crane', .9), (68.6, -83.4, 1.6, 'Ship', .92), (30.5, -76., 1.5, 'Ship', .7), (33.4, -58., 1.3, 'Skiff', 1.), (15., -112., .5, 'Skiff', 1.), (13., -121., 1.2, 'Skiff', 1.1)]: hang_(dict(piece=p, at=np.array([x, y, 0 if p in ('Ship', 'Skiff') else DECK]), yaw=yaw, scale=s))
     e = LineString(P[[i for i in range(len(P))]+[0]]); L = e.length
     for s in np.arange(2, L, 5.2):
         q = e.interpolate(s); n = np.array([q.x, q.y]); c = np.array(g.centroid.coords[0]); o = (n-c)/np.hypot(*(n-c)); hang_(dict(piece='MooringPost', at=np.array([*(n+o*.55), -3.2]), yaw=s))
-    for x, y in ((56.5, -58), (56.5, -74), (56.5, -92), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
+    for x, y in ((56.5, -58), (56.5, -74), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
     for x, y, c in ((57.6, -79., 'Wine'), (47., -94., 'Ochre'), (57.8, -54., 'Rust'), (57.6, -72.5, 'Indigo'), (57.4, -47., 'Ochre')): hang_(dict(piece='Stall'+c, at=np.array([x, y, DECK]), yaw=1.57))
     return out, hang
 

@@ -1,194 +1,64 @@
-"""Exercise the register in a temporary two-subject survey."""
+"""The register of kits: whole, and able to see a copy, a borrowed piece and a missing row in code it has never met."""
 import importlib.util
-import json
-from pathlib import Path
-import shutil
 import sys
-from tempfile import TemporaryDirectory
-import unittest
-from unittest.mock import patch
+from pathlib import Path
+# Loaded by path under its own name: targets/skyrim-argonia has a register.py too, and other tests import that one.
+_at = importlib.util.spec_from_file_location('kits_register', Path(__file__).resolve().parents[1] / 'tools/register.py')
+R = importlib.util.module_from_spec(_at)
+sys.modules['kits_register'] = R
+_at.loader.exec_module(R)
 
-REVIEW = Path(__file__).resolve().parents[1] / 'review'
+ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'])
+A = ROW | dict(id='a', name='A', folders=['cities/a'])
+B = ROW | dict(id='b', name='B', folders=['cities/b'], family=['fam'])
+FAM = ROW | dict(id='fam', name='Fam', kind='family', folders=['kits/fam'], parts=['kits/fam/shared'])
 
 
-class Register(unittest.TestCase):
-    def setUp(self):
-        folder = TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.root = Path(folder.name)
-        for name in ('src', 'atlas', 'survey', 'Review/01', 'Review/Studies'):
-            (self.root / name).mkdir(parents=True)
-        # Load fresh copies so cached dependency records stay local to each test.
-        for name in ('dependencies', 'scrutiny'):
-            path = self.root / 'src' / (name + '.py')
-            shutil.copyfile(REVIEW / path.name, path)
-            spec = importlib.util.spec_from_file_location(name, path)
-            module = importlib.util.module_from_spec(spec)
-            override = patch.dict(sys.modules, {name: module})
-            override.start()
-            self.addCleanup(override.stop)
-            spec.loader.exec_module(module)
-        self.deps = sys.modules['dependencies']
-        self.s = sys.modules['scrutiny']
-        self.pose = [[1, 2, 3], [0, 0, 0], 25]
-        self.write('survey/checks.json', dict(Quay=self.pose, Bow=self.pose))
-        self.write('Review/register.json', dict(
-            Boat=dict(label='Boat', kind='vessel', placements=[0], views=['Quay', 'Bow']),
-            Harbour=dict(label='Harbour', kind='view', placements=[], views=['Quay'])))
-        self.write('atlas/city.json', dict(layout=[1]))
-        for name in ('atlas/city0.bin', 'atlas/city1.bin', 'src/light.py', 'src/render.py',
-                     'src/film.py', 'src/export.py', 'src/writer.cpp'):
-            (self.root / name).touch()
-        self.render = self.root / 'Review/01/Quay.png'
-        self.render.write_bytes(b'test frame')
+def faults(files, rows=(A, B, FAM)):
+    t = R.Tree(files=files)
+    return R.faults(list(rows), [(k, R.Look(k, rows, t)) for k in rows])
 
-    def write(self, filename, obj):
-        (self.root / filename).write_text(json.dumps(obj))
 
-    def snapshot(self, signature):
-        revision = self.s.build_hash()
-        archive = self.deps.archive(revision)
-        archive.parent.mkdir(exist_ok=True)
-        self.write(archive, dict(cameras={self.deps.key(self.pose): signature}))
-        return revision
+def test_the_register_itself_is_whole():
+    kits = R.load()
+    assert R.faults(kits, []) == []
+    assert len(kits) >= 29 and {k['kind'] for k in kits} == set(R.KINDS)
+    assert all((R.ROOT / 'docs' / k['picture']).exists() for k in kits if k.get('picture'))
 
-    def capture(self):
-        self.s.captured('Quay', self.render, self.pose, self.snapshot('initial'))
 
-    def row(self):
-        self.s.report()
-        return json.loads((self.root / 'atlas/scrutiny.json').read_text())['items']['Boat']['views'][0]
+def test_a_copy_of_shared_code_fails_and_using_it_does_not():
+    own = {'cities/a/m.py': 'class Mesh:\n    pass\n', 'cities/a/w.py': "def write(p):\n    return b'DDS '\n", 'cities/a/n.py': '"""Writes a Gamebryo File Format."""\n'}
+    got = faults(own)
+    assert [g for g, _ in got] == ['a', 'a'] and 'lite/mesh.py' in got[0][1] + got[1][1]
+    assert not faults({'cities/a/m.py': 'from lite.mesh import Mesh\nfrom lite import dds\ndds.pack(1)\n'})
+    owed = A | dict(owed=[dict(what='mesh', file='cities/a/m.py', why='x')])
+    assert [g for g in faults({'cities/a/m.py': own['cities/a/m.py']}, (owed, B, FAM))] == []
+    assert 'no longer' in faults({'cities/a/m.py': 'x = 1\n'}, (owed, B, FAM))[0][1]      # a cured copy comes off the list
 
-    def test_shared_camera_and_history(self):
-        self.capture()
-        self.assertEqual(self.row()['status'], 'captured')
-        event = dict(path='Review/01/Quay.png', reviewer='Test', decision='rework',
-                     findings='Needs repair', open=['Split plank'])
-        self.s.observed(dict(event, grid={k: 'Crop ' + k for k in self.s.cells},
-                             checks={'scale': 'Checked height', 'relief': ' ', 'other': 'Ignored'}))
-        self.s.observed(dict(event, findings='Recheck join', grid={'B2': 'Old gap'}))
-        before = self.s.log.read_bytes()
-        totals = self.s.report(False)
-        self.assertEqual(totals['states'], {'rework': 1, 'unseen': 1})
-        self.assertEqual((totals['renders'], totals['inspections'], totals['fullGrids']), (1, 2, 1))
-        row = self.row()
-        self.assertEqual((row['grid'], row['bestGrid'], row['bestChecks']), (1, 12, 1))
-        self.assertEqual(row['history'][0]['grid']['D3'], 'Crop D3')
-        self.assertFalse(self.s.passed())
-        self.assertEqual(self.s.log.read_bytes(), before)
 
-    def test_retention_and_invalidation(self):
-        self.capture()
-        self.s.observed(dict(path='Review/01/Quay.png', reviewer='Test', decision='inspected',
-                             findings='Inspect bow next', open=[], grid={'A1': 'Visible'}))
-        (self.root / 'atlas/city0.bin').write_bytes(b'other district')
-        self.snapshot('initial')
-        row = self.row()
-        self.assertTrue(row['retained'])
-        self.assertEqual((row['status'], row['grid']), ('inspected', 1))
-        (self.root / 'atlas/city0.bin').write_bytes(b'changed local geometry')
-        self.snapshot('changed')
-        row = self.row()
-        self.assertFalse(row['retained'])
-        self.assertEqual((row['status'], row['grid'], row['bestGrid']), ('stale', 0, 1))
+def test_another_kits_own_piece_fails_and_a_family_part_does_not():
+    base = {'cities/a/crane.py': 'def crane():\n    pass\n', 'kits/fam/shared.py': '', 'kits/fam/keep.py': ''}
+    assert faults(base | {'cities/b/quay.py': 'import crane\n'})[0] == ('e', "b: cities/b/quay.py uses cities/a/crane.py, which is a's own")
+    assert not faults(base | {'cities/b/quay.py': 'import shared\n'})
+    assert faults(base | {'cities/b/quay.py': 'import keep\n'})[0][0] == 'e'
+    assert not faults(base | {'cities/b/quay.py': 'import crane\n', 'cities/b/crane.py': ''})       # its own file of that name
 
-    def test_local_pass_survives_unrelated_edit(self):
-        self.capture()
-        roles = ['reference','comparison','metrics','route','neutral','contact',*self.s.cells]
-        evidence = {}
-        for role in roles:
-            path = self.root/'Review/01'/role
-            path.write_text(role)
-            evidence[role] = str(path.relative_to(self.root))
-        self.s.observed(dict(path='Review/01/Quay.png', reviewer='Test', decision='pass',
-                             findings='Retested the quay', source='Study', retest='Quay approach',
-                             observedDimensions='Width 4 m', open=[], evidence=evidence,
-                             grid={k:'Crop '+k for k in self.s.cells},
-                             checks={k:'Checked '+k for k in self.s.checks}))
-        (self.root/'atlas/city0.bin').write_bytes(b'unrelated work')
-        self.snapshot('initial')
-        row = self.row()
-        self.assertTrue(row['retained'])
-        self.assertEqual((row['status'],row['grid'],row['checks']), ('pass',12,12))
-        self.assertEqual(self.s.report(False)['approved'],1)
-        (self.root/'Review/01/contact').write_text('altered')
-        self.assertEqual(self.row()['status'],'inspected')
-        self.assertEqual(self.s.report(False)['approved'],0)
 
-    def test_missing_proof_and_replaced_frame(self):
-        self.capture()
-        with self.assertRaises(ValueError):
-            self.s.observed(dict(path='Review/01/Quay.png', reviewer='Test', decision='pass',
-                                 open=[], findings='No supporting files', evidence={}))
-        self.assertEqual(len(self.s.load()), 1)
-        self.render.write_bytes(b'replacement')
-        row = self.row()
-        self.assertEqual(row['status'], 'stale')
-        self.assertIsNone(row['preview'])
-        study = self.root / 'Review/Studies/Quay.png'
-        study.write_bytes(b'private source')
-        self.assertIsNone(self.s.preview(dict(path='Review/Studies/Quay.png', image=self.s.sha(study))))
+def test_a_hist_tree_and_an_empty_row_fail():
+    assert faults({'cities/a/hist_tree.py': ''})[0][0] == 'f'
+    assert any('cost' in s for _, s in R.faults([A | dict(state='exported')], []))
+    assert any('own' in s for _, s in R.faults([{k: v for k, v in A.items() if k != 'own'}], []))
 
-    def test_unverified_is_distinct_from_changed(self):
-        self.capture()
-        self.render.unlink()
-        self.assertEqual(self.row()['status'], 'unverified')
-        self.render.write_bytes(b'test frame')
-        (self.root / 'atlas/city0.bin').write_bytes(b'new build without survey')
-        self.assertEqual(self.row()['status'], 'unverified')
-        self.write('survey/checks.json', dict(Quay=[[4, 5, 6], [0, 0, 0], 25], Bow=self.pose))
-        row = self.row()
-        self.assertEqual(row['status'], 'stale')
-        self.assertIn('pose', row['reason'])
 
-    def test_light_role_selection_and_world_transform(self):
-        from math import pi
-        sockets = [['light', 1, 2, 3, 0], ['through', 0, 0, 0, 0]]
-        kinds = ('WallLamp', 'LeanTo7', 'Saddle7', 'RimArch', 'Window')
-        city = dict(layout=[[k, 5, 6, 7, pi/2, 'Block', 2, 3, 4] for k in kinds],
-                    pieces={k: dict(sockets=sockets) for k in kinds})
-        lights = list(self.deps.lamps(city))
-        self.assertEqual([p[3] for p in lights], [42, 52, 52, 52])
-        for actual, expected in zip(lights[0][:3], [-1, 8, 18.709]):
-            self.assertAlmostEqual(actual, expected)
+def test_uptake_and_page_say_what_is_used_and_what_is_not():
+    t = R.Tree(files={'cities/a/s.py': 'from sheets import wood\nw = wood.timber(1)\ndef plaster(n):\n    pass\n'})
+    l = R.Look(A, [A], t)
+    assert l.takes('sheets') == {'wood': {'timber'}}
+    assert [j for _, j, _, _ in R.uptake(l)] == ['plaster']
+    assert '| A | none | none | wood | none | plaster (1) |' in R.page([A], [(A, l, 'x')])
 
-    def test_neutral_frames_use_unlit_survey(self):
-        token = self.deps.key(self.pose)
-        db = dict(cameras={token: 'lit'}, unlit={token: 'plain'})
-        self.assertEqual(self.deps.local_key(db, self.pose, {}), 'lit')
-        for option in ('clay', 'neutral'):
-            self.assertEqual(self.deps.local_key(db, self.pose, {option: True}), 'plain')
-        self.assertIsNone(self.deps.local_key(db, self.pose, {'lod': 1}))
 
-    def test_incompatible_survey_has_no_change_proof(self):
-        self.capture()
-        event = self.s.load()[0]
-        event.pop('method')
-        event.pop('localKey')
-        (self.root / 'atlas/city0.bin').write_bytes(b'new geometry')
-        current = self.snapshot('new')
-        db = self.deps.records(current)
-        db['method'] = self.deps.METHOD
-        state, reason = self.deps.Catalog(current).classify(event, self.pose)
-        self.assertEqual(state, 'unverified')
-        self.assertIn('original', reason)
-
-    def test_finish_inputs_are_local_to_their_material(self):
-        path = self.root / 'src/finish.py'
-        recipe = "def assign(*args): pass\nassign('oak', 0.91)\nassign('iron bronze', 0.7)\n"
-        path.write_text(recipe)
-        before = self.s.build_hash()
-        common, profiles = self.deps.finish_inputs(path)
-        path.write_text(recipe.replace('0.91', '0.74'))
-        shared, edited = self.deps.finish_inputs(path)
-        self.assertNotEqual(self.s.build_hash(), before)
-        self.assertEqual(common, shared)
-        def stamp(name, data):
-            return self.deps.surface_input(name, [], data, self.root)
-        self.assertNotEqual(stamp('oak', profiles), stamp('oak', edited))
-        self.assertEqual(stamp('iron', profiles), stamp('iron', edited))
-        expected = stamp('oak', edited)
-        (self.root / 'oak_r.png').write_bytes(b'new roughness')
-        self.assertNotEqual(expected, stamp('oak', edited))
-        path.write_text(recipe.replace('pass', 'return 4'))
-        self.assertNotEqual(common, self.deps.finish_inputs(path)[0])
+def test_places_follow_the_designs():
+    k = [FAM | dict(places=['old', 'gone'])]
+    R.set_places(k, [dict(place_id='gone', method='kit', kit='other'), dict(place_id='new', method='kit', kit='fam (the fort set), other')])
+    assert k[0]['places'] == ['new', 'old']
