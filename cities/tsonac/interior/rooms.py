@@ -9,6 +9,7 @@ from . import kit
 from roomcell.fit import fit
 from roomcell.mesh import U
 from roomcell.plan import RUN, START, TURN, Room
+from roomcell.soil import soot
 
 RECORD = json.loads((Path(__file__).resolve().parents[1] / 'rooms/fitted-to.json').read_text())
 B = RECORD['buildings']
@@ -20,6 +21,7 @@ def room(fn):
     def make():
         r = fn()
         finish(r)
+        soot(r)
         r.about = ' '.join(fn.__doc__.split())
         return r
     ROOMS[fn.__name__] = make
@@ -952,6 +954,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     r.other = dict(id='masons-cut', now='open', gone=('Block', 'Heap'), put=[r.make('cutfill', (4,), 13 - 4, 6 + 1, -DOWN)])
     r.gates = [dict(id='masons-gate', model=r.gate, note='A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.')]
     eye(r, 'door', 22.4, 8, 6, 8)
+    eye(r, 'pier', 18.6, 7.2, 17.4, 3.9, tz=1.5)
     eye(r, 'well', 9.6, 12.9, 2, 14.6, tz=.3)
     eye(r, 'floor', 7.2, 5, 17, 13, tz=1.9)
     eye(r, 'study', 3.4, 4.6, 16, 11.5, z=1.5, tz=1.5)

@@ -60,8 +60,7 @@ def main():
         i = 26 if k in ('wave', 'eye') else 12 if k == 'glyph' else 8 if k == 'fret' else 3
         q[y + i:y + h - i] = up[y + i:y + h - i]
         R[k] = outlines(q, 2, 3.4 if k in ('wave', 'eye') else 2.2)
-    m = draw_relief()
-    up = sum(m.values())
+    _, up, _ = draw_relief()
     for k, (x, y, w, h) in PANELS.items():
         q = np.zeros_like(up)
         i = 34

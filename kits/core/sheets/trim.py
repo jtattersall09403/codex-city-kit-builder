@@ -1,7 +1,9 @@
 """Painted trims, carved panels and woven sheets of Tsonac, drawn as vectors and carved by distance."""
+from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
+from .carve import Carve
 from .field import N, blur, cavity, ease, grain, mix, noise
 from .stone import PALE, TAN, UMBER, _stone
 
@@ -307,84 +309,179 @@ def trim(seed=301):
     return c, hh, sh, 4.0
 
 
-def _panel(s, x, y, w, h, kind):
-    """One upright carved panel. All figures face right and are made for this town."""
-    b = w * .045
-    s.box('bare', x, y, x + w, y + h)
-    s.erase(s.box, x + b, y + b, x + w - b, y + h - b)
-    s.box('red', x + b * 1.5, y + b * 1.5, x + w - b * 1.5, y + b * 2.6); s.box('red', x + b * 1.5, y + h - b * 2.6, x + w - b * 1.5, y + h - b * 1.5)
+def _panel(c, kind):
+    """One upright carved panel, 1 wide and 2 tall. Every figure is made for this town: the keeper of the bowl, the sleeping tree,
+    the river serpent and the masons' maze."""
+    e = .035
+    for q in ((0, 0, 1, e), (0, 2 - e, 1, 2), (0, 0, e, 2), (1 - e, 0, 1, 2)):
+        c.shape([(q[0], q[1]), (q[2], q[1]), (q[2], q[3]), (q[0], q[3])], lift=.024, round=.022, z=0, cut=0)
 
-    def P(*q):
-        return [(x + w * u, y + h * v) for u, v in q]
+    def bar(x0, y0, x1, y1, paint=None, **k):
+        c.shape([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], paint=paint, **{'lift': .012, 'round': .012, **k})
 
-    def curve(*q, n=60):
-        q = np.array(q, 'f8')
-        d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
-        from scipy.interpolate import CubicSpline
-        f = CubicSpline(d, q)(np.linspace(0, d[-1], n))
-        return [(x + w * u, y + h * v) for u, v in f]
-    if kind == 'keeper':                               # an elder kneeling with a bowl
-        s.poly('bare', curve((.30, .86), (.24, .70), (.26, .52), (.36, .42), (.50, .43), (.55, .52), (.53, .64), (.60, .72), (.74, .78), (.76, .86)) )
-        s.line('bare', curve((.27, .80), (.16, .84), (.12, .74), (.18, .64), (.13, .54)), w * .07)
-        s.poly('bare', curve((.38, .45), (.40, .34), (.44, .27), (.54, .235), (.64, .26), (.76, .30), (.86, .325), (.855, .355), (.74, .362), (.62, .362), (.55, .39), (.54, .46)))
-        s.erase(s.oval, x + w * .575, y + h * .283, w * .024, h * .010)
-        s.erase(s.line, P((.67, .333), (.85, .341)), w * .013)
-        for i in range(6):                             # crest
-            t = 2.35 + i * .27
-            a = (.47 + .05 * np.cos(t), .285 - .025 * np.sin(t))
-            s.poly('red', P((a[0] - .015, a[1] + .012), (a[0] + .02, a[1] - .01), (a[0] + .30 * np.cos(t) - .04, a[1] - .125 * np.sin(t) * (1 + .1 * i) - .015)))
-        s.line('bare', curve((.47, .50), (.56, .60), (.66, .585), (.74, .545)), w * .075)
-        s.poly('jade', P((.66, .505), (.90, .505), (.86, .565), (.70, .565)))
-        s.line('ochre', curve((.78, .49), (.75, .46), (.80, .43)), w * .03)
-        s.erase(s.line, curve((.34, .56), (.44, .62), (.52, .60)), w * .016)
-        s.erase(s.line, curve((.32, .66), (.42, .73), (.58, .765)), w * .016)
-        s.box('jade', x + w * .14, y + h * .875, x + w * .88, y + h * .905)
+    def glyphs(y, paint=('red', 'jade', 'red')):       # three squared signs under a figure: water, step, seed
+        for i in range(3):
+            x = .12 + .265 * i
+            bar(x, y, x + .23, y + .20, paint[i], lift=.014)
+            m, n = x + .115, y + .10
+            if i == 0:
+                for d in (-.05, 0, .05):
+                    c.groove([(x + .03, n + d + .012), (x + .085, n + d - .014), (x + .145, n + d + .014), (x + .20, n + d - .012)], .014)
+            elif i == 1:
+                c.groove([(x + .03, y + .165), (x + .03, y + .115), (x + .075, y + .115), (x + .075, y + .07), (x + .12, y + .07), (x + .12, y + .035), (x + .20, y + .035)], .016, smooth=False)
+                c.dot(x + .165, y + .13, .03, z=.012, lift=.012)
+            else:
+                c.dot(m, n, .062, z=.010, lift=.012)
+                c.groove([(m, n - .05), (m, n + .05)], .014, smooth=False)
+    L = c.limb
+    if kind == 'keeper':                               # an elder kneeling, a bowl of sap held up in both hands
         for i in range(4):
-            s.oval('red', x + w * (.24 + .17 * i), y + h * .135, w * .045, w * .045)
-        s.line('bare', P((.16, .185), (.86, .185)), w * .02)
-    elif kind == 'tree':                               # the Hist asleep, roots deeper than crown
-        s.line('bare', P((.5, .70), (.5, .40)), w * .12)
+            c.dot(.20 + .12 * i, .135, .036, paint='red', lift=.018)
+        bar(.62, .10, .86, .17, 'red')
+        for i in range(9):                             # the crest, swept back
+            t = np.radians(97 + 14.5 * i)
+            r = .33 - .013 * abs(i - 3)
+            x0, y0 = .455 + .05 * np.cos(t), .475 - .05 * np.sin(t)
+            L([(x0, y0, .014), (x0 + .55 * r * np.cos(t - .16), y0 - .55 * r * np.sin(t - .16), .025), (x0 + r * np.cos(t + .10), y0 - r * np.sin(t + .10), .007)],
+              paint=('red', 'jade', 'ochre')[i % 3], lift=.013)
+        L([(.27, 1.27, .085), (.165, 1.23, .066), (.115, 1.07, .048), (.135, .92, .034), (.205, .845, .024), (.245, .90, .014)], skin=1)      # tail
+        L([(.46, .80, .05), (.63, .985, .043), (.735, .93, .034)], lift=.014, z=.002)       # the far arm
+        L([(.46, .50, .070), (.405, .64, .072), (.385, .76, .10)], skin=1)                  # neck
+        L([(.385, .77, .115), (.35, .92, .130), (.355, 1.08, .112), (.38, 1.22, .125)], lift=.028)       # back and belly
+        L([(.30, 1.505, .052), (.56, 1.50, .056), (.76, 1.445, .062)], z=.003, skin=1)      # the shin under it
+        L([(.36, 1.515, .046), (.22, 1.475, .042), (.155, 1.40, .026)])                     # the foot
+        for d in (0, .028):
+            L([(.20, 1.46 + d, .014), (.125, 1.375 + d, .012)], z=.012, lift=.012)
+        L([(.34, 1.26, .140), (.55, 1.275, .118), (.765, 1.385, .080)], lift=.032, skin=1)  # the thigh
+        c.shape([(.235, 1.135), (.49, 1.135), (.52, 1.19), (.60, 1.42), (.41, 1.445), (.235, 1.22)], lift=.010, round=.018, z=.027, paint='red')      # its cloth
+        for d in (.03, .055):
+            c.groove([(.235, 1.135 + d), (.36, 1.15 + d), (.50, 1.135 + d)], .009)
+        c.groove([(.42, 1.40), (.51, 1.40), (.595, 1.385)], .010); c.groove([(.41, 1.425), (.51, 1.424), (.60, 1.405)], .008)
+        L([(.52, .525, .052), (.64, .592, .030), (.752, .642, .019)], z=.004, lift=.018)    # the jaw
+        L([(.475, .470, .088), (.555, .485, .078), (.665, .548, .050), (.770, .598, .040), (.805, .612, .030)], z=.008, lift=.026)         # skull and snout
+        c.groove([(.53, .555), (.64, .590), (.70, .612), (.80, .640)], .011, .010)
+        L([(.485, .408, .018), (.565, .418, .021), (.635, .468, .012)], z=.026, lift=.012)  # brow
+        c.dot(.567, .468, .026, z=.022, lift=.014, paint='ochre'); c.dot(.567, .468, .010, z=.020, lift=.004)
+        c.dot(.782, .588, .009, z=.018, lift=.002)
+        for i in range(3):
+            L([(.50 - .02 * i, .548 + .02 * i, .016), (.44 - .03 * i, .60 + .03 * i, .006)], z=.022, lift=.012)       # cheek spines
+        for i in range(3):                             # a collar of three strands
+            d = .035 * i
+            L([(.30 - .1 * d, .70 + d, .013), (.385, .755 + 1.2 * d, .015), (.475, .70 + d, .013)], z=.026, lift=.010, paint=('jade', 'ochre', 'red')[i])
+        L([(.375, .84, .078), (.425, .97, .060), (.485, 1.045, .054), (.62, .99, .043), (.715, .945, .034)], z=.018, lift=.026, skin=1)     # the near arm
+        for d in (0, .022):
+            L([(.605 + d, .962, .008), (.622 + d, 1.018, .008)], z=.036, lift=.008, paint='jade')                     # bracelets
+        c.shape([(.665, .845), (.905, .845), (.885, .905), (.835, .955), (.735, .955), (.685, .905)], lift=.020, round=.03, z=.014, paint='jade')    # the bowl
+        bar(.65, .822, .92, .856, 'ochre', z=.022, lift=.012)
+        c.groove([(.70, .895), (.74, .915), (.785, .895), (.83, .915), (.87, .895)], .009)
+        for i in range(3):
+            L([(.70 + .026 * i, .965 + .006 * i, .013), (.735 + .030 * i, .925 + .004 * i, .011)], z=.030, lift=.010)     # fingers
+        L([(.785, .80, .024), (.785, .755, .017), (.785, .715, .005)], lift=.016, paint='ochre')                        # a drop of sap
+        bar(.09, 1.585, .91, 1.635, 'jade')
+        glyphs(1.70)
+    elif kind == 'tree':                               # the tree of the town's oath, asleep, roots deeper than crown
+        bar(.12, .10, .88, .15, 'red')
         for q in (-1, 1):
-            for r, (u, v) in enumerate(((.16, .30), (.30, .24), (.40, .335))):
-                s.line('bare', curve((.5, .52 - .05 * r), (.5 + q * u * .5, .46 - .06 * r), (.5 + q * u, v)), w * (.075 - .014 * r))
-                s.line('jade', spiral(x + w * (.5 + q * u * .92), y + h * (v - .03), w * .085, 1.1, np.pi / 2, -q), w * .032)
-            for r, (u, v) in enumerate(((.14, .90), (.28, .86), (.40, .80))):
-                s.line('bare', curve((.5, .66), (.5 + q * u * .7, .72 + .02 * r), (.5 + q * u, v)), w * (.07 - .012 * r))
-        s.line('jade', spiral(x + w * .5, y + h * .20, w * .12, 1.3, np.pi / 2, 1), w * .04)
-        s.poly('ochre', P((.5, .735), (.565, .79), (.5, .845), (.435, .79)))
-        s.box('red', x + w * .12, y + h * .095, x + w * .88, y + h * .115)
-    elif kind == 'serpent':                            # the river serpent climbing
-        pts = curve((.24, .90), (.70, .84), (.76, .72), (.30, .66), (.24, .54), (.70, .47), (.74, .36), (.40, .31), (.34, .22), (.50, .17), (.66, .19), n=140)
-        s.line('bare', pts, w * .15)
-        s.erase(s.line, pts[6:-22], w * .022)
-        s.poly('bare', P((.50, .125), (.66, .12), (.86, .165), (.86, .195), (.70, .205), (.86, .222), (.82, .245), (.60, .245), (.48, .22)))
-        s.erase(s.oval, x + w * .64, y + h * .158, w * .026, h * .011)
+            X = lambda u: .5 + q * u
+            for u, v, a, b, w in ((.36, 1.72, .15, 1.50, .034), (.23, 1.82, .10, 1.55, .040), (.09, 1.86, .05, 1.60, .042), (.40, 1.52, .20, 1.40, .030)):
+                L([(X(.03), 1.32, w * 1.35), (X(a), b, w), (X(u), v, w * .42)], skin=0, lift=.022)
+            for u, v, a, b, w in ((.34, .66, .24, .98, .040), (.24, .44, .13, .86, .042), (.37, .92, .25, 1.06, .034)):
+                L([(X(.02), 1.18, w * 1.4), (X(a), b, w), (X(u), v, w * .55)], lift=.022)
+                t = np.linspace(0, 1, 26)
+                th = np.pi / 2 + 2 * np.pi * 1.15 * t
+                r = .100 * (1 - .82 * t)
+                L([(X(u + (r[i] * np.cos(th[i]))), v - .075 + r[i] * np.sin(th[i]), .021 - .008 * t[i]) for i in range(0, 26, 2)], paint='jade', lift=.017, z=.010)
+        L([(.5, 1.40, .115), (.49, 1.25, .082), (.505, 1.08, .078), (.5, .84, .052), (.5, .60, .030)], lift=.034)
+        for d in (-.045, -.015, .02, .05):
+            c.groove([(.5 + d * 1.4, 1.40), (.495 + d, 1.22), (.505 + d * .9, 1.02), (.5 + d * .5, .80)], .009, .006)
+        t = np.linspace(0, 1, 14)
+        th, r = np.pi / 2 + 2 * np.pi * 1.35 * t, .135 * (1 - .84 * t)
+        L([(.5 + r[i] * np.cos(th[i]), .43 + r[i] * np.sin(th[i]), .027 - .010 * t[i]) for i in range(14)], paint='jade', lift=.020, z=.012)
+        c.shape([(.5, 1.45), (.575, 1.555), (.5, 1.665), (.425, 1.555)], paint='ochre', lift=.020, round=.05, z=.020)
+        c.shape([(.5, 1.49), (.545, 1.555), (.5, 1.625), (.455, 1.555)], lift=.012, round=.02, z=.026, paint='ochre')
+    elif kind == 'serpent':                            # the river serpent climbing out of its own fret
+        B = [(.14, 1.84), (.14, 1.60), (.36, 1.60), (.36, 1.73), (.61, 1.73), (.61, 1.86), (.87, 1.86), (.87, 1.56), (.70, 1.43), (.36, 1.38), (.18, 1.24), (.31, 1.08), (.66, 1.03), (.83, .89), (.69, .75), (.38, .69), (.22, .56), (.33, .43), (.52, .40)]
+        W = np.interp(np.arange(len(B)), (0, 6, 9, 14, 18), (.030, .046, .060, .066, .070))
+        q = np.array([(*p, w) for p, w in zip(B, W)])
+        for i in range(8, 17):                         # the crest down its back, one leaf a stride
+            for k in (0, .5):
+                a = q[i] * (1 - k) + q[i + 1] * k
+                d = (q[i + 1] - q[i])[:2]; d = d / np.hypot(*d)
+                n = np.array([-d[1], d[0]]) * (-1 if 9 <= i <= 10 or i >= 14 else 1)     # always on the outer side of the bend
+                o = a[:2] + n * a[2] * .8
+                L([(*o, .030), (*(o + n * .070 - d * .04), .010)], lift=.014, z=.002, paint=('red', 'jade')[int(k * 2)])
+        L([tuple(p) for p in q[7:]], lift=.032, skin=1)
+        for a, b_ in zip(q[:7], q[1:8]):               # squared coils below, cut as fret
+            r = (a[2] + b_[2]) / 2
+            x0, x1, y0, y1 = min(a[0], b_[0]) - r, max(a[0], b_[0]) + r, min(a[1], b_[1]) - r, max(a[1], b_[1]) + r
+            bar(x0, y0, x1, y1, lift=.022, round=.026, cut=0)
+        for a, b_ in zip(q[:7], q[1:8]):
+            c.groove([tuple(a[:2]), tuple(b_[:2])], .016, .008, smooth=False)
+        L([(.585, .505, .060), (.71, .490, .040), (.865, .500, .022)], z=.006, lift=.020)     # jaw
+        L([(.555, .385, .085), (.65, .355, .076), (.78, .360, .050), (.880, .385, .036), (.905, .415, .020)], z=.012, lift=.028)       # head
         for i in range(5):
-            s.poly('red', P((.52 - .035 * i, .13 + .012 * i), (.47 - .03 * i, .15 + .015 * i), (.36 - .05 * i, .085 + .026 * i)))
-        for u, v, k in ((.80, .60, 'jade'), (.18, .40, 'jade'), (.16, .76, 'red'), (.84, .90, 'red')):
-            s.line(k, spiral(x + w * u, y + h * v, w * .075, 1.2, 0, 1), w * .028)
-    elif kind == 'maze':                               # square spiral, the masons' own mark
-        u = .07
-        L = [(.16, .92), (.16, .10), (.84, .10), (.84, .80), (.30, .80), (.30, .21), (.70, .21), (.70, .68), (.44, .68), (.44, .33), (.57, .33), (.57, .55)]
-        s.line('bare', P(*L), w * .085)
-        s.line('red', P((.30, .92), (.84, .92)), w * .06)
-        s.oval('jade', x + w * .57, y + h * .61, w * .05, w * .05)
+            x = .70 + .040 * i
+            c.shape([(x, .415 - .002 * i), (x + .026, .415 - .002 * i), (x + .013, .452)], lift=.010, round=.01, z=.018)                # teeth
+        L([(.56, .300, .018), (.64, .285, .022), (.72, .315, .012)], z=.032, lift=.012, paint='red')
+        c.dot(.640, .345, .029, z=.026, lift=.016, paint='ochre'); c.dot(.640, .345, .010, z=.026, lift=.004)
+        for i in range(6):
+            t = np.radians(52 + 19 * i)
+            L([(.53 + .05 * np.cos(t), .375 - .05 * np.sin(t), .024), (.53 + .15 * np.cos(t - .1), .375 - .15 * np.sin(t - .1), .024), (.53 + .235 * np.cos(t + .12), .375 - .235 * np.sin(t + .12), .007)],
+              z=.010, lift=.014, paint=('jade', 'red', 'ochre')[i % 3])
+        L([(.88, .47, .013), (.80, .60, .012), (.86, .68, .011), (.90, .62, .006)], paint='red', lift=.010)     # tongue
+        for x, y, k in ((.80, 1.24, 'jade'), (.16, .90, 'red'), (.52, .88, 'jade'), (.84, .66, 'red')):
+            c.dot(x, y, .040, paint=k, lift=.014); c.dot(x, y, .016, z=.016, lift=.006)
+        bar(.09, .09, .91, .13, 'red')
+    elif kind == 'maze':                               # the square path of the masons, a jade eye where it ends
+        P = [(.17, 1.84), (.17, .18), (.83, .18), (.83, 1.60), (.32, 1.60), (.32, .42), (.68, .42), (.68, 1.36), (.46, 1.36), (.46, .66), (.56, .66), (.56, 1.04)]
+        r = .050
+        for a, b_ in zip(P, P[1:]):
+            bar(min(a[0], b_[0]) - r, min(a[1], b_[1]) - r, max(a[0], b_[0]) + r, max(a[1], b_[1]) + r, lift=.026, round=.028, cut=0)
+        for a, b_ in zip(P, P[1:]):
+            c.groove([a, b_], .014, .008, smooth=False)
+        c.dot(.56, 1.15, .056, paint='jade', lift=.024, z=.004); c.dot(.56, 1.15, .024, z=.024, lift=.008, paint='ochre')
+        bar(.30, 1.76, .89, 1.88, 'red')
+        for i in range(5):
+            c.dot(.37 + .11 * i, 1.82, .026, z=.012, lift=.010)
+    c.scales()
+    return c
 
 
 PANELS = dict(keeper=(0, 0, 512, 1024), tree=(512, 0, 512, 1024), serpent=(1024, 0, 512, 1024), maze=(1536, 0, 512, 1024))
 
 
+@lru_cache(1)
 def draw_relief():
-    s = Sheet(N, 1024, wrap=False)
-    for k, (x, y, w, h) in PANELS.items():
-        _panel(s, x + 6, y + 6, w - 12, h - 12, k)
-    return s.masks()
+    """Height in metres, what is raised, and each pigment, for the four panels side by side."""
+    h, up, paint = np.zeros((1024, N), 'f4'), np.zeros((1024, N), 'f4'), {k: np.zeros((1024, N), 'f4') for k in ('red', 'jade', 'ochre')}
+    for k, (x, y, w, t) in PANELS.items():
+        c = _panel(Carve(w, t), k)
+        s = np.s_[y:y + t, x:x + w]
+        h[s], up[s] = c.h, c.parts
+        for n, m in c.paint.items():
+            paint[n][s] = m
+    return h, np.clip(up, 0, 1), paint
 
 
 def relief(seed=331):
-    """Four pier panels 1.0 m wide by 2.0 m tall at 512 a metre, one row of a 2048 by 1024 sheet."""
-    m = draw_relief()
-    return *_finish(m, seed, None, depth=.020, bevel=17, wear=1.25), 4.0
+    """Four pier panels 1.0 m wide by 2.0 m tall at 512 a metre, one row of a 2048 by 1024 sheet. Pale stone figures stand on a ground
+    once painted red; paint is left where no hand or cloth has rubbed it."""
+    h, up, paint = draw_relief()
+    det, hd = (a[:1024] for a in grain('rock_08'))
+    age = (noise(seed + 2, 5, 220, 1.0) + .6 * noise(seed + 3, 2, 10))[:1024]
+    c = _stone(seed, np.ones((N, N), 'f4'), .25 * noise(seed + 1, 2, 20))[:1024] * np.clip(det, .5, 1.5)[..., None] * 1.12
+    grit = np.clip(det, .55, 1.35)[..., None]
+    high = np.clip(cavity(h, 9), -1.5, 1.5)
+    keep = 1 - ease(age * .40 + .35 * noise(seed + 9, 40, 500, .6)[:1024] + 1.1 * np.clip(high, 0, 1) - .35, .25, .75)
+    worn = .7 * age + .8 * (det - 1) + .5 * noise(seed + 9, 40, 500, .6)[:1024]
+    c = mix(c, UMBER * 1.25 * grit, .55 * (1 - up))
+    c = mix(c, (.65 * RED + .35 * UMBER) * .62 * grit, .85 * (1 - up) * (1 - ease(worn, -.35, .95)))      # the ground
+    for k, col in (('red', RED), ('jade', JADE), ('ochre', OCHRE)):
+        c = mix(c, col * grit * 1.15, .9 * np.clip(paint[k], 0, 1) * keep)
+    c = mix(c, UMBER * .75, .80 * ease(-high, .10, .95))                          # dirt and shade in every cut
+    c = mix(c, UMBER, .45 * ease(-cavity(h, 30), .15, 1.1))
+    c = c * (1 + .30 * ease(high, .2, 1.1))[..., None]                            # rubbed edges
+    return c.astype('f4'), (h + .0016 * hd).astype('f4'), .15, 4.0
 
 
 def mat(seed=351):

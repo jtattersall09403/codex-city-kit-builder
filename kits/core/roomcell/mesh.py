@@ -54,6 +54,9 @@ def _whole(name, i):
     return _cut(shapely.transform(shapes(name)[i], lambda p: p * (1, -1)))
 
 
+WORN = ('slab', 'ashlar', 'basalt', 'ivory', 'timber')
+
+
 class Piece:
     def __init__(self, key, phase=0.0, seed=None):
         self.key = key
@@ -232,13 +235,14 @@ class Piece:
             f = 0 if side[(i + (1 if k else 3)) % 4] in skip else c / L      # a hidden neighbour: run right to the end
             return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f) if k == 0 else (b[0] - (b[0] - a[0]) * f, b[1] - (b[1] - a[1]) * f)
         zb0 = z0 if 'z' in skip else z0 + c
+        flat = tuple(np.asarray(tint, 'f8') * (.86 if c > 0 and mat in WORN else 1.))       # an arris is rubbed paler than its faces
         for i in range(4):
             if side[i] in skip:
                 continue
             i1 = (i + 1) % 4
             a, b = inset(lo, i, 0), inset(lo, i, 1)
             d, e = inset(hi, i, 0), inset(hi, i, 1)
-            self.face(mat, [(*a, zb0), (*b, zb0), (*e, zt[i1] - c), (*d, zt[i] - c)], tint=tint, turn=turn)
+            self.face(mat, [(*a, zb0), (*b, zb0), (*e, zt[i1] - c), (*d, zt[i] - c)], tint=flat, turn=turn)
         if c > 0:
             for i in range(4):                         # upright arrises
                 k = (i + 1) % 4
@@ -251,7 +255,7 @@ class Piece:
         ins = lambda p, i: (p[i][0] + (cc['x'] if i in (0, 3) else -cc['X']), p[i][1] + (cc['y'] if i < 2 else -cc['Y']))
         if 'Z' not in skip:
             q = [ins(hi, i) for i in range(4)]
-            self.face(cap or mat, [(*q[i], zt[i]) for i in range(4)], tint=tint, turn=turn)
+            self.face(cap or mat, [(*q[i], zt[i]) for i in range(4)], tint=tint if cap else flat, turn=turn)
             for i in range(4):
                 if side[i] in skip or c <= 0:
                     continue

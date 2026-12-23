@@ -636,7 +636,7 @@ def pier(h, w=.92, panel='keeper', plain=0):
             body0, body1 = .74, cap - .26
             if k % 2 == 0 and panel and not plain:
                 px, py, pw, ph = PANELS[panel]
-                pw_m = w - .16
+                pw_m = min(w - .16, (body1 - body0 - .12) / 2)
                 zz = min(body1 - .06, body0 + .06 + pw_m * 2)
                 z0 = body0 + .06
                 full = pw_m * 2
@@ -702,9 +702,9 @@ def fascia(n, z0=3.0, z1=3.66, m='wave'):
     return p
 
 
-def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0.):
+def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret'):
     """The wall on the open side of a flight: it follows the treads up and stands as the guard of the floor above. Head at y 0."""
-    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}')
+    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}-{m}')
     t = w
     full, run = run, run - foot                      # foot leaves the first treads open to the side
     a = [(0, .02, -rise), (0, .02, guard), (0, -.55, guard), (0, -run - .1, -rise + .80 + foot * .9), (0, -run - .1, -rise)]
@@ -723,6 +723,19 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0.):
         p.face('slab', [q[1], q[2], up[2], up[1]])
         p.face('slab', [q[0], q[1], up[1], up[0]])
         p.face('slab', [q[2], q[3], up[3], up[2]])
+    if m:                                              # a painted band climbs with the treads under the coping
+        (_, y0, z0), (_, y1, z1) = a[3], a[2]
+        tt, bt, hb = B[m]
+        s = hypot(y1 - y0, z1 - z0) / T
+        o = .13
+        for x, f in ((-.012, 1), (t + .012, -1)):
+            q = [(x, y0, z0 - o - hb), (x, y1, z1 - o - hb), (x, y1, z1 - o), (x, y0, z0 - o)]
+            uv = [(0, bt), (s, bt), (s, tt), (0, tt)]
+            p.face('trim', q[::-f], uv=uv[::-f])
+            e = [(0, y0, z0 - o - hb), (0, y1, z1 - o - hb), (0, y1, z1 - o), (0, y0, z0 - o)] if f > 0 else [(t, y, z) for _, y, z in q]
+            for i in (0, 2):                           # its lower and upper edge
+                r = [e[i], e[i + 1], q[i + 1], q[i]]
+                p.face('trim', r[::f], uv=[(0, bt), (s, bt), (s, bt + .004), (0, bt + .004)][::f], tint=(.8,) * 3)
     ang = atan2(rise + guard - .80, run - .45)
     k = 6
     for i in range(k):
@@ -1151,7 +1164,7 @@ def oven(w=1.5, soot=1):
         a0, a1 = pi - pi * i / n, pi - pi * (i + 1) / n
         o = lambda a, r: (r * cos(a), r * sin(a) * 1.02)
         q = [o(a0, mouth), o(a0, R), o(a1, R), o(a1, mouth)]
-        tn = 1 - .25 * p.rng.random()
+        tn = (1 - .25 * p.rng.random()) * (1 - .55 * soot * sin(pi * (i + .5) / n) ** 3)      # smoke has blackened the crown
         inn = (tn * .45, tn * .40, tn * .36)
         p.face('slab', [(q[0][0], front, z0 + q[0][1]), (q[3][0], front, z0 + q[3][1]), (q[2][0], front, z0 + q[2][1]), (q[1][0], front, z0 + q[1][1])],
                tint=[inn, inn, (tn,) * 3, (tn,) * 3])
@@ -1163,7 +1176,7 @@ def oven(w=1.5, soot=1):
     arc = [(mouth * .86 * cos(pi * i / n), b, z0 + mouth * .86 * 1.02 * sin(pi * i / n)) for i in range(n + 1)]
     p.face('slab', arc, tint=(.13, .09, .07))
     p.face('slab', [(-mouth, front, z0 + .004), (mouth, front, z0 + .004), (mouth * .86, b, z0 + .004), (-mouth * .86, b, z0 + .004)], tint=(.16, .12, .10))
-    p.box('slab', -.24, -.40, z0 + R - .10, .24, .02, 3.6, .02, 'YzZ', taper=.03, tint=(.85, .80, .76))
+    p.box('slab', -.24, -.40, z0 + R - .10, .24, .02, 3.6, .02, 'YzZ', taper=.03, tint=(.66, .61, .57))
     p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
     p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
     p.solid(-.24, -.4, z0 + R - .1, .24, 0, 3.6)

@@ -95,7 +95,7 @@
 {"kind":"flame","at":[2.286,7.174,2.05],
 "radius":3.7,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":24716,"draws":152,"solids":70,"placed":64,"models":46,"sheets":11,"textureMB":37.3,"lights":8},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":25200,"draws":152,"solids":70,"placed":64,"models":46,"sheets":11,"textureMB":37.3,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/a4a352f411593f22","mesh":"ARGTsoInWallTemplex3p7110","type":"STAT","slot":null,"position":[640.003,512.001,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/TreeMindersHall"},
