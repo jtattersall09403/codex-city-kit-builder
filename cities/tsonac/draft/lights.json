@@ -529,7 +529,7 @@
 850.9
 ],
 "radius": 462,
-"casts": true,
+"casts": false,
 "shadow": false
 },
 {
@@ -1192,7 +1192,7 @@
 530.9
 ],
 "radius": 462,
-"casts": true,
+"casts": false,
 "shadow": false
 },
 {
@@ -1283,7 +1283,7 @@
 509.4
 ],
 "radius": 462,
-"casts": true,
+"casts": false,
 "shadow": false
 },
 {
@@ -1374,7 +1374,7 @@
 274.9
 ],
 "radius": 462,
-"casts": true,
+"casts": false,
 "shadow": false
 },
 {
@@ -1400,7 +1400,7 @@
 708.4
 ],
 "radius": 462,
-"casts": true,
+"casts": false,
 "shadow": false
 },
 {
@@ -1470,51 +1470,207 @@
 },
 {
 "id": "tsonac/daa4cd445291d57b",
-"building": "gate",
-"kind": "brazier",
+"building": "street",
+"kind": "fire",
 "pos": [
-125290.5,
-148521.6,
-1170.0
+125237.8,
+148678.4,
+1194.5
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/f22c2710c8b8b97b",
+"building": "street",
+"kind": "fire",
+"pos": [
+125532.2,
+148678.4,
+1194.5
+],
+"radius": 560,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2a8603e7ada1786f",
+"building": "street",
+"kind": "fire",
+"pos": [
+128610.6,
+142604.8,
+490.5
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/e766aadc8eb9d28b",
+"building": "street",
+"kind": "fire",
+"pos": [
+128943.4,
+142604.8,
+490.5
+],
+"radius": 560,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/9db9c8e24e1d7fde",
+"building": "street",
+"kind": "fire",
+"pos": [
+125698.6,
+144627.2,
+618.5
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/8cb5c66707b91b9a",
+"building": "street",
+"kind": "fire",
+"pos": [
+125698.6,
+145318.4,
+618.5
+],
+"radius": 560,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/0cfd27810116e3ac",
+"building": "street",
+"kind": "fire",
+"pos": [
+130217.0,
+144460.8,
+234.5
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/9b8378dc9032768b",
+"building": "street",
+"kind": "fire",
+"pos": [
+130217.0,
+145241.6,
+234.5
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/c78eb78138bab988",
+"building": "stall",
+"kind": "lantern",
+"pos": [
+129102.1,
+143388.9,
+508.0
 ],
 "radius": 462,
 "casts": true,
 "shadow": false
 },
 {
-"id": "tsonac/f22c2710c8b8b97b",
-"building": "gate",
-"kind": "brazier",
+"id": "tsonac/54b3f4e7753f4309",
+"building": "stall",
+"kind": "lantern",
 "pos": [
-125479.5,
-148521.6,
-1170.0
+129102.1,
+143683.3,
+508.0
 ],
 "radius": 462,
 "casts": false,
 "shadow": false
 },
 {
-"id": "tsonac/2a8603e7ada1786f",
-"building": "gate",
-"kind": "brazier",
+"id": "tsonac/732ff50f7d51ff1a",
+"building": "stall",
+"kind": "lantern",
 "pos": [
-128637.0,
-142563.2,
-466.0
+129102.1,
+143977.7,
+508.0
 ],
 "radius": 462,
 "casts": false,
 "shadow": false
 },
 {
-"id": "tsonac/e766aadc8eb9d28b",
-"building": "gate",
-"kind": "brazier",
+"id": "tsonac/3020dc673c0c1a0b",
+"building": "stall",
+"kind": "lantern",
 "pos": [
-128917.0,
-142563.2,
-466.0
+128524.1,
+145003.5,
+508.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/f8d2000e1ed05f57",
+"building": "stall",
+"kind": "lantern",
+"pos": [
+128920.9,
+145003.5,
+508.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/1517da47fbb60068",
+"building": "stall",
+"kind": "lantern",
+"pos": [
+127916.3,
+143239.7,
+508.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/9c5677d34b5abd65",
+"building": "stall",
+"kind": "lantern",
+"pos": [
+128249.1,
+143239.7,
+508.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2365a737523b3157",
+"building": "stall",
+"kind": "lantern",
+"pos": [
+127660.3,
+147009.3,
+828.0
 ],
 "radius": 462,
 "casts": false,

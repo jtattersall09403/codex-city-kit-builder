@@ -210,7 +210,7 @@ def side_ops(sp, L, F, top, door_z, r):
     for i in range(k):
         x = L * (i + .5) / k
         if x > .8 and x < L - .8 and all(x + .8 < a or x - .8 > b for a, b in busy):
-            ops.append(('window', x, F + 1.3, .8, 1.1))
+            ops.append(('loggia', x, F + .95, min(2.4, L / k - 1.), 1.45) if sp.get('loggia') else ('window', x, F + 1.3, .8, 1.1))
     return ops
 
 
@@ -244,6 +244,9 @@ def plain(city, m, name, E, F, R, sp, ends=(1, 1), foot=None, y=0., crown=True, 
             lit(m, E, x, z, w, h, y + .46)
             K.course(m, E, x - w / 2 - .2, x + w / 2 + .2, z - .2, .2, .12, .4, CAP, (1.2, 2.5), 'b', y=y)
             city.windows.append(dict(building=name, pos=E.at(x, y, z).round(3).tolist(), size=[round(w, 2), h], yaw=E.yaw, arched=True))
+        elif k == 'loggia':
+            K.loggia(m, Edge(E.at(0, y)[:2], E.at(L, y)[:2]), x, z, w, h)
+            city.windows.append(dict(building=name, pos=E.at(x, y, z).round(3).tolist(), size=[round(w, 2), h], yaw=E.yaw))
         else:
             K.reveal(m, E, x - w / 2, x + w / 2, z, z + h, y=y)
             K.window(m, Edge(E.at(0, y)[:2], E.at(L, y)[:2]), x, z, w, h)
@@ -411,7 +414,7 @@ def house(city, name):
         for i, s in enumerate('SENW'):
             E = edge(u, s)
             clear = all(R_.at(*E.at(E.len * t, -.9)[:2])[2] == name for t in (.2, .5, .8))
-            plain(city, m, name, E, R + .2, R + h, dict(k='wall', win=1 if E.len < 5 else 2), foot=R - .05 if clear else None, frieze='fret' if h < 4 else 'frieze', inner=True, hits=False)
+            plain(city, m, name, E, R + .2, R + h, dict(k='wall', win=1 if E.len < 6 else 2, loggia=E.len > 2.6), foot=R - .05 if clear else None, frieze='fret' if h < 4 else 'frieze', inner=True, hits=False)
         roof(m, u, R + h, inner=False)
         m.hit(((u[0] + u[2]) / 2, (u[1] + u[3]) / 2, R + h / 2), (u[2] - u[0], u[3] - u[1], h))
     if v['flue']:
@@ -468,14 +471,14 @@ def greenery(city, m, name, r, R, v):
     k = 0
     for s in 'SENW':
         E = edge(r, s)
-        n = max(1, round(E.len / 3.8))
+        n = max(1, round(E.len / 2.9))
         for i in range(n):
             if m.r.random() < (.8 if v['sides'][s]['k'] == 'wall' else .7):
                 x = E.len * (i + m.r.choice((.08, .92, .5) if v['sides'][s]['k'] == 'wall' else (.04, .96))) / n
                 x = min(E.len - .7, max(.7, x))
                 if any(abs(x - q * U) < 1.6 for q in v['sides'][s].get('door', ())) and v['sides'][s]['k'] == 'wall':
                     continue
-                K.vines(m, E, x, R + .40, m.r.uniform(1.4, 2.5), m.r.choice((1.3, 1.9, 2.6, 3.4)), k)
+                K.vines(m, E, x, R + .40, m.r.uniform(1.5, 2.9), m.r.choice((1.4, 2.0, 2.7, 3.5)), k)
                 k += 1
     ups = [T.m2(u) for u in v['up']]
     for i in range(6):
@@ -502,13 +505,27 @@ def planter(city, m, o, A, w=1.6, d=.9, h=.5):
 def drop_wall(m, E, x0, x1, low, top, water=False, coping=True):
     face(m, E, box(x0, low - (3.2 if water else .5), x1, top - .24), foot=max(low, 0), mat='wallwet' if low < 1.2 else 'wall')
     if coping and top - low > 2.3 and x1 - x0 > 2:
-        K.band(m, E, x0, x1, top - .26 - .55, .55, 'panels', .05)
+        if not water:
+            K.band(m, E, x0, x1, top - .26 - .55, .55, 'panels', .05)
         for i in range(round((x1 - x0) / 4)):
             if m.r.random() < .75:
                 vx = x0 + 1.2 + (x1 - x0 - 2.4) * m.r.random()
                 if water and any(abs(E.at(vx)[1] - yc) < 3.4 for yc in LANDINGS):
                     continue
                 K.vines(m, E, vx, top + .1, m.r.uniform(1.4, 2.4), min(top - low, m.r.uniform(1.4, 3.2)), i, y=-.10)
+        # engaged piers break a long wall, each under its own capstone
+        n = round((x1 - x0) / 4.2)
+        for i in range(n if x1 - x0 > 5 else 0):
+            x = x0 + (x1 - x0) * (i + .5) / n
+            H = top - low
+            z = low - 1.9
+            H += 1.6
+            k = max(2, round(H / .75))
+            for j in range(k):
+                m.block('trim', E.at(x, .02, z + (H + .02) * j / k), E.A, (.98 - .02 * j, .62 - .02 * j, (H + .02) / k), STONE1 if j % 2 else STONE2, .035, .016, 'bdu', rgb=np.full(3, m.r.uniform(.88, 1.06)))
+            if H > 4.4 and not water:
+                K.carve_quad(m, 'pierA' if i % 2 else 'pierB', E.at(x, 0, low + .75), E.A, .60, 1.36, y=-.305)
+            m.block('trim', E.at(x, .06, top - .28), E.A, (1.18, .92, .34), CAP, .045, .015, 'b')
     if coping:
         K.course(m, E, x0, x1, top - .26, .27, .10, .62, CAP, (1.1, 2.1), 'bd', jit=.014)
     m.hit(E.at((x0 + x1) / 2, .3, (top + low - .5) / 2), (x1 - x0, .6, top - low + .5), axes=E.A)
@@ -842,8 +859,8 @@ def mud_ring(city):
 def pots(city):
     """Great stone jars and planters at street corners: fixed, and few."""
     m = city.new('Planters')
-    for x, y, z in [(-6.4, 5.6, S), (.0, 6.0, S), (5.8, -9.4, S), (-7.6, -10.4, S), (7.4, 2.8, S), (7.4, -1.4, S), (12.3, -2.6, T.M), (16.4, -7.3, T.M), (17., -2.6, T.M), (13.6, -6.5, T.M), (12.8, -17.4, T.M),
-                    (17., -13.4, T.M), (24.6, -8.6, T.Q), (26.9, 11., T.Q), (17.6, 3.0, T.Q), (-11.8, 6.4, S), (-10.6, 12., T.A), (13.4, 12., T.A), (.0, 13.4, T.A), (12., 20., T.B), (4.5, 20.1, T.B), (-3.5, 20.1, T.B),
+    for x, y, z in [(-6.4, 5.6, S), (5.8, -9.4, S), (-7.6, -10.4, S), (7.4, 2.8, S), (7.4, -1.4, S), (12.3, -2.6, T.M), (16.4, -7.3, T.M), (17., -2.6, T.M), (13.6, -6.5, T.M), (12.8, -17.4, T.M),
+                    (17., -13.4, T.M), (24.6, -8.6, T.Q), (26.9, 11., T.Q), (17.6, 3.0, T.Q), (-11.8, 6.4, S), (-10.6, 12., T.A), (13.4, 12., T.A), (-1.6, 13.4, T.A), (12., 20., T.B), (4.5, 20.1, T.B), (-3.5, 20.1, T.B),
                     (17., 15.5, S), (21., 15.5, S), (27., 15.5, S), (-20., -16., S), (-12.4, -16.1, S), (-6.4, -17.6, S), (2.9, -17.6, S), (-20.4, 11., S), (-23.4, 7.4, S)]:
         k, h, who = R_.at(x * U, y * U)
         if k != R_.STREET:
@@ -870,7 +887,7 @@ def quay(city):
         for y in (yc - w / 2 - .25, yc + w / 2 + .25):
             K.cheek(m, (X + n * .3, y), (X, y), T.Q - n * RISE, T.Q, .5, .2, posts=(False, False), down=2.4)
     for y in (-17.6, -13.6, -7.6, -3.6, .6, 5.6, 9.8):
-        r = .2 + m.r.uniform(-.02, .02)
+        r = .27 + m.r.uniform(-.02, .03)
         K.pole(m, (X + .3, y, -2.2), (X + .3 + m.r.uniform(-.05, .05), y, T.Q + 1.2 + m.r.uniform(-.15, .15)), r, 8, cap=True)
         for z in (.52, .61, .70):
             K.pole(m, (X + .3, y, T.Q + z), (X + .3, y, T.Q + z + .08), r + .04, 8, 'rope', rgb=(1, 1, 1))
@@ -971,12 +988,11 @@ def hide_frame(city, name, a, b, z, seed=0):
             w = m.r.uniform(.60, .82)
             c = (p + q_) / 2
             h0, h1 = m.r.uniform(1.0, 1.55), m.r.uniform(1.0, 1.55)
-            v = .5 if m.r.random() < .4 else 0
-            t = np.array((1., .86, .7)) * m.r.uniform(.8, 1.2)
+            t = np.array((1., .94, .86)) * m.r.uniform(.8, 1.2)
             o = n * m.r.uniform(-.08, .08)
             Q_ = [c - d * w / 2 - Z * h0 + o, c + d * w / 2 - Z * h1 + o, c + d * w / 2 + Z * .02, c - d * w / 2 + Z * .02]
-            uv = [(0, v + .02), (0, v + .02 + w / 3), (h1 / 1.5, v + .02 + w / 3), (h1 / 1.5, v + .02)]
-            uv = [(h0 / 1.5, v + .03), (h1 / 1.5, v + .40), (0, v + .40), (0, v + .03)]
+            u = m.r.random()
+            uv = [(u, .99), (u + w / 1.5, .99), (u + w / 1.5, .68), (u, .68)]
             m.poly('cloth', Q_, uv, rgb=t)
             m.poly('cloth', Q_[::-1], uv[::-1], rgb=t * .8)
     city.reserve.append(dict(kind='hide frame', building=name, pos=((a + b) / 2).round(3).tolist()))
@@ -994,9 +1010,7 @@ def gates(city):
         m = city.new('Gate' + k)
         o = np.array((g['at'][0] * U, g['at'][1] * U, g['z']))
         K.gate(m, o, 0., clear=g['clear'], h=g['h'], w=g['w'])
-        for s in (-1, 1):
-            p = o + (s * (g['clear'] / 2 - .3), -1.6 if k == 'Tselan' else 1.6, 0)
-            city.lamps.append(dict(building='gate', pos=(p + Z * 1.4).tolist(), kind='brazier'))
+        ts_street.gate_vines(m, o, g)
 
 
 def links(city):
@@ -1014,6 +1028,9 @@ def links(city):
         roof(m, r, v['z1'], inner=False, posts=False)
 
 
+import ts_street     # noqa: E402  it builds with the helpers above
+
+
 def city(lod=0):
     c = City(lod)
     for k in T.BUILD:
@@ -1027,6 +1044,8 @@ def city(lod=0):
     yard_stone(c)
     frames(c)
     gates(c)
+    ts_street.roads(c)
+    ts_street.fixed(c)
     links(c)
     K.door_leaf(c.new('Leaf'))
     return c

@@ -1,0 +1,116 @@
+"""What stands in Tsonac's streets for good: fires, basins, carved stones, stall frames, and the paved end of each road."""
+from math import pi
+import numpy as np
+import ts_plan as T
+from ts_plan import U
+from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS
+
+at = lambda x, y: np.array((x * U, y * U, T.RASTER.at(x * U, y * U)[1]))
+
+
+def local(o, yaw):
+    A = axes(yaw)
+    return A, lambda x, y, z=0: o + A @ np.array((x, y, z))
+
+
+def brazier(city, m, o, name='street'):
+    """A stone fire bowl on a carved foot."""
+    A, f = local(o, 0.)
+    m.block('trim', o, A, (.86, .86, .2), CAP, .04, .012, 'd')
+    m.block('trim', f(0, 0, .2), A, (.6, .6, .62), STONE1, .04, .014, 'du', taper=.03)
+    m.block('trim', f(0, 0, .82), A, (.62, .62, .34), STONE2, .05, .014, 'd', taper=-.13)
+    for q in range(4):
+        B = axes(q * pi / 2)
+        K.band(m, Edge((o + B @ (-.28, -.30, 0))[:2], (o + B @ (.28, -.30, 0))[:2]), 0, .56, o[2] + .42, .24, 'fret', .02, ends=False, bottom=False)
+    m.poly('soil', [f(-.36, -.36, 1.165), f(.36, -.36, 1.165), f(.36, .36, 1.165), f(-.36, .36, 1.165)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1), (.5, .25, .15))
+    m.hit(f(0, 0, .58), (.86, .86, 1.16))
+    city.lamps.append(dict(building=name, pos=f(0, 0, 1.75).round(3).tolist(), kind='fire', at=f(0, 0, 1.16).round(3).tolist()))
+    city.reserve.append(dict(kind='fire', building=name, pos=f(0, 0, 1.16).round(3).tolist()))
+
+
+def stela(m, o, yaw, name='slabA', h=2.5):
+    A, f = local(o, yaw)
+    m.block('trim', o, A, (1.7, .95, .26), STONE2, .05, .015, 'd')
+    m.block('trim', f(0, 0, .24), A, (1.3, .44, h), STONE1, .07, .03, 'd', taper=.05)
+    for s, n in ((0, name), (pi, 'pierA')):
+        K.carve_quad(m, n, f(0, 0, .42), A @ axes(s), 1.04 if s == 0 else .7, h - .55, y=-.225)
+    m.hit(f(0, 0, h / 2), (1.4, .8, h), axes=A)
+
+
+def stall(city, m, o, yaw, w=2.7, green=False):
+    """A market stall's fixed part: stone counter, four posts and its roof of cloth. The goods are the place's."""
+    A, f = local(o, yaw)
+    m.block('trim', f(0, -.55), A, (w, .62, .74), STONE1, .035, .012, 'd')
+    m.block('trim', f(0, -.55, .74), A, (w + .16, .80, .13), CAP, .035, .012, '')
+    K.band(m, Edge(f(-w / 2, -.86)[:2], f(w / 2, -.86)[:2]), 0, w, o[2] + .30, .34, 'fret', .025, bottom=False)
+    for s in (-1, 1):
+        x = s * (w / 2 + .02)
+        K.timber(m, f(x, .80), f(x, .80, 2.72), .12)
+        K.timber(m, f(x, -.98), f(x, -.98, 2.32), .11)
+        K.timber(m, f(x, .95, 2.70), f(x, -1.35, 2.13), .08)
+        m.hit(f(x, .8, 1.3), (.14, .14, 2.6), axes=A)
+    for y, z in ((.80, 2.72), (-.98, 2.30)):
+        K.timber(m, f(-w / 2 - .22, y, z), f(w / 2 + .22, y, z), .09)
+    K.awning(m, Edge(f(-w / 2 - .15, .95)[:2], f(w / 2 + .15, .95)[:2]), 0, w + .3, o[2] + 2.84, out=2.35, drop=.56, green=green, posts=False)
+    m.hit(f(0, -.55, .43), (w + .1, .78, .86), axes=A)
+    city.lamps.append(dict(building='stall', pos=f(w / 2 - .3, -.75, 2.0).round(3).tolist(), kind='lantern'))
+    city.reserve.append(dict(kind='stall goods', pos=f(0, -.55, .87).round(3).tolist(), size=[round(w - .2, 2), .6]))
+    city.reserve.append(dict(kind='stall keeper', pos=f(0, .25).round(3).tolist()))
+
+
+def basin(city, m, o, yaw, w, d):
+    """A drinking basin fed from a carved spout stone. Its water is a plane the world supplies, at the height given."""
+    A, f = local(o, yaw)
+    for q, s in (((0, -d + .15), (w, .3)), ((-w / 2 + .15, -d / 2), (.3, d - .6)), ((w / 2 - .15, -d / 2), (.3, d - .6)), ((0, -.15), (w, .3))):
+        m.block('trim', f(*q), A, (*s, .62), STONE2, .03, .012, 'd')
+        m.block('trim', f(*q, .62), A, (s[0] + .06, s[1] + .06, .13), CAP, .03, .012, 'd')
+    P = np.array([f(x, y, .44) for x, y in ((-w / 2 + .28, -d + .28), (w / 2 - .28, -d + .28), (w / 2 - .28, -.28), (-w / 2 + .28, -.28))])
+    m.poly('flags', P, P[:, :2] / 4, (0, 0, 1), (.16, .24, .22))
+    m.hit(f(0, -d / 2, .37), (w, d, .74), axes=A)
+    m.block('trim', f(0, .12), A, (1.5, .5, 2.1), STONE1, .06, .02, 'd', taper=.05)
+    m.block('trim', f(0, .10, 2.08), A, (1.8, .74, .28), CAP, .05, .015, '')
+    K.carve_quad(m, 'medal', f(0, 0, .95), A, 1.0, 1.0, y=-.135)
+    m.block('trim', f(0, -.32, .98), A, (.34, .5, .2), STONE2, .04, .01, '')
+    m.hit(f(0, .12, 1.1), (1.5, .5, 2.2), axes=A)
+    city.reserve.append(dict(kind='falling water', pos=f(0, -.58, 1.06).round(3).tolist(), note='a thread of water down to the basin'))
+    city.reserve.append(dict(kind='water', pos=f(0, -d / 2, .5).round(3).tolist(), size=[round(w - .6, 2), round(d - .6, 2)]))
+
+
+def fixed(city):
+    m = city.new('Street_Fixed')
+    for x, y in ((-13.9, 25.55), (-11.6, 25.55), (12.45, -21.9), (15.05, -21.9), (-10.3, -6.1), (-10.3, -.7), (25., -7.4), (25., -1.3)):
+        brazier(city, m, at(x, y))
+    for x, y, yaw, n, h in ((-14.05, 24.0, pi / 2, 'slabA', 2.6), (15.1, -20.2, -pi / 2, 'slabB', 2.6), (-10.55, -9.2, pi / 2, 'slabA', 3.0), (-10.55, 3.0, pi / 2, 'slabB', 3.0), (27.3, 9.4, -pi / 2, 'slabB', 2.4)):
+        stela(m, at(x, y), yaw, n, h)
+    for i, (x, y, yaw) in enumerate(((16.7, -15.2, -pi / 2), (16.7, -12.9, -pi / 2), (16.7, -10.6, -pi / 2), (11.2, -2.75, 0), (14.3, -2.75, 0), (7.6, -17.35, pi), (10.2, -17.35, pi), (5.6, 12.1, pi))):
+        stall(city, m, at(x, y), yaw, green=i % 3 == 1)
+    basin(city, m, at(-17.2, 15.2), 0, 3.6, 1.9)
+    basin(city, m, at(12.25, -19.4), pi / 2, 2.6, 1.2)
+
+
+def gate_vines(m, o, g):
+    L = g['clear'] / 2 + g['w'] + .1
+    for y, s in ((-.80, 1), (.80, -1)):
+        E = Edge((o + (-L * s, y, 0))[:2], (o + (L * s, y, 0))[:2])
+        for i, t in enumerate((.10, .34, .88)):
+            K.vines(m, E, 2 * L * t, o[2] + g['h'] + (1.5 if i == 1 else 1.25), m.r.uniform(1.4, 2.2), m.r.uniform(1., 1.6) if i == 1 else m.r.uniform(2.2, 3.4), i, y=0)
+
+
+def roads(city):
+    """The last of each road, paved, from the gate to where the earth takes over."""
+    m = city.new('Street_Road')
+    for r, reach in zip(ROADS, (26, 30)):
+        d = np.arange(0, reach, 6. if city.lod else 2.)
+        P = np.array([(q.x, q.y, q.z) for q in (r.interpolate(s) for s in d)])
+        t = np.gradient(P[:, :2], axis=0); t /= np.linalg.norm(t, axis=1)[:, None]
+        n = np.column_stack((-t[:, 1], t[:, 0]))
+        for i in range(len(d) - 1):
+            q = [np.array((*(P[j][:2] + n[j] * s * 2.), P[j][2] + .10)) for j, s in ((i, -1), (i + 1, -1), (i + 1, 1), (i, 1))]
+            m.poly('flags', q, [(p[0] / 4, p[1] / 4) for p in q], (0, 0, 1), m.r.uniform(.84, 1.02))
+            m.slabs.append(np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]]))
+            for a, b in (() if city.lod else ((q[0], q[1]), (q[3], q[2]))):
+                L = np.linalg.norm(b - a); u = (b - a) / L
+                v = np.array((-u[1], u[0], 0)); v /= np.linalg.norm(v)
+                for h in range(2):
+                    if m.r.random() > .12:
+                        m.block('trim', a + (b - a) * (h + .5) / 2 - Z * .22, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.33, .41)), STONE2, .04, .02, 'd')

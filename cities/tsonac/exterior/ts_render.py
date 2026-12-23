@@ -24,7 +24,7 @@ def material(name, group):
     N, L = mat.node_tree.nodes, mat.node_tree.links
     b = N['Principled BSDF']
     if name == 'flame':
-        b.inputs['Emission Color'].default_value = (1, .5, .14, 1); b.inputs['Emission Strength'].default_value = 14
+        b.inputs['Emission Color'].default_value = (1, .32, .05, 1); b.inputs['Emission Strength'].default_value = 5
         return mat
     if name == 'water':
         b.inputs['Base Color'].default_value = (.012, .035, .032, 1)
@@ -55,7 +55,7 @@ def material(name, group):
         if name in ('land', 'rock', 'bark'):
             n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=.45, rock=1.1, bark=1.6)[name]; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], n.inputs['Vector']); n.inputs['Detail'].default_value = 8
             r = N.new('ShaderNodeValToRGB')
-            cols = dict(land=((.035, .05, .015, 1), (.12, .10, .055, 1)), rock=((.035, .045, .018, 1), (.15, .135, .11, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
+            cols = dict(land=((.022, .034, .008, 1), (.075, .066, .030, 1)), rock=((.035, .045, .018, 1), (.15, .135, .11, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
             r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = cols
             r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .35, .7
             L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], mul.inputs[6])
@@ -70,12 +70,12 @@ def material(name, group):
         c = N.new('ShaderNodeCombineColor'); L.new(s.outputs[0], c.inputs[0]); L.new(inv.outputs[0], c.inputs[1]); L.new(s.outputs[2], c.inputs[2])
         n = N.new('ShaderNodeNormalMap'); n.uv_map = 'UV'; L.new(c.outputs[0], n.inputs['Color']); L.new(n.outputs[0], b.inputs['Normal'])
         # specular strength in alpha: wet stone is smoother
-        r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = .1; r.inputs[2].default_value = .9; r.inputs[3].default_value = .82; r.inputs[4].default_value = .26
+        r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = .1; r.inputs[2].default_value = .9; r.inputs[3].default_value = .8; r.inputs[4].default_value = .2
         L.new(t.outputs[1], r.inputs[0]); L.new(r.outputs[0], b.inputs['Roughness'])
     g = M / f'{name}_g.png'
     if g.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
-        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.1
+        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .4
     return mat
 
 
@@ -122,12 +122,12 @@ bg = w.node_tree.nodes['Background']
 sky = w.node_tree.nodes.new('ShaderNodeTexSky')
 sky.sky_type = 'NISHITA'; sky.sun_disc = False
 sky.sun_elevation = radians(4 if dusk else 24); sky.sun_rotation = radians(100)
-sky.air_density = 1.3; sky.dust_density = 2.5
+sky.air_density = 1.3; sky.dust_density = 1.2
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
-bg.inputs[1].default_value = .10 if dusk else .17
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 8.5; sun.color = (1, .80, .54); sun.angle = .02
+bg.inputs[1].default_value = .10 if dusk else .33
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 11; sun.color = (1, .85, .64); sun.angle = .02
 so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
-so.rotation_euler = Vector((-.66, .52, -.36)).to_track_quat('-Z', 'Y').to_euler()
+so.rotation_euler = Vector((-.62, .50, -.52)).to_track_quat('-Z', 'Y').to_euler()
 if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
         l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 190; l.color = (1, .56, .22); l.shadow_soft_size = .12
@@ -137,7 +137,7 @@ S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; 
 S.cycles.max_bounces = 5; S.cycles.transparent_max_bounces = 12; S.cycles.use_light_tree = True
 S.cycles.sample_clamp_indirect = 4
 S.render.use_persistent_data = True
-S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
+S.view_settings.exposure = .35; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
 S.view_settings.exposure = float(os.environ.get('EV', 0))
 S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 90
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); S.collection.objects.link(co); S.camera = co
@@ -149,7 +149,7 @@ if not clay:
     t = S.node_tree; t.nodes.clear()
     rl, mx, co_ = t.nodes.new('CompositorNodeRLayers'), t.nodes.new('CompositorNodeMixRGB'), t.nodes.new('CompositorNodeComposite')
     mm = t.nodes.new('CompositorNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .62
-    mx.inputs[2].default_value = (.36, .44, .42, 1) if not dusk else (.05, .07, .10, 1)
+    mx.inputs[2].default_value = (.40, .50, .50, 1) if not dusk else (.05, .07, .10, 1)
     t.links.new(rl.outputs['Mist'], mm.inputs[0]); t.links.new(mm.outputs[0], mx.inputs[0]); t.links.new(rl.outputs['Image'], mx.inputs[1]); t.links.new(mx.outputs[0], co_.inputs[0])
 V = json.loads((HERE / 'ts_views.json').read_text())
 for v in views:
@@ -161,6 +161,13 @@ for v in views:
         cam.type = 'PERSP'; cam.lens = lens
     co.location = eye
     co.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    # the hour that lights this side: the sun comes over the shoulder, never from the north
+    h = np.arctan2(at[1] - eye[1], at[0] - eye[0])
+    if lens > 0:
+        q = max((h + radians(39), h - radians(39)), key=np.sin)
+        q = q if np.sin(q) > -.25 else max((h + radians(90), h - radians(90)), key=np.sin)
+        so.rotation_euler = Vector((.8 * np.cos(q), .8 * np.sin(q), -.52)).to_track_quat('-Z', 'Y').to_euler()
+        sky.sun_rotation = radians(90) - (q + np.pi)
     # nothing wild stands between the eye and the city
     D = np.array(at[:2]) - np.array(eye[:2]); L = np.hypot(*D); D = D / L
     for ob, x, y in grown:

@@ -310,6 +310,22 @@ def window(m, E, x, z, w, h, lit=True):
     m.poly('glow', p, [(u, h / 1), (u + w / 1, h / 1), (u + w / 1, 0), (u, 0)], E.A @ (0, -1, 0))
 
 
+def loggia(m, E, x, z, w, h):
+    """A wide shaded opening with a stone mullion: how an upper room looks out over the roofs."""
+    reveal(m, E, x - w / 2, x + w / 2, z, z + h)
+    p = [E.at(x - w / 2, .42, z), E.at(x + w / 2, .42, z), E.at(x + w / 2, .42, z + h), E.at(x - w / 2, .42, z + h)]
+    m.poly('glow', p, [(0, h), (w, h), (w, 0), (0, 0)], E.A @ (0, -1, 0), .8)
+    if m.lod:
+        return
+    n = max(1, round(w / 1.0) - 1)
+    for i in range(1, n + 1):
+        m.block('trim', E.at(x - w / 2 + w * i / (n + 1), .20, z), E.A, (.30, .34, h), STONE1, .03, .01, 'du')
+    for s in (-1, 1):
+        m.block('trim', E.at(x + s * (w / 2 + .14), .05, z - .02), E.A, (.30, .30, h + .02), STONE1, .025, .01, 'bdu')
+    m.block('trim', E.at(x, .02, z + h), E.A, (w + .9, .34, .30), CAP, .035, .012, 'b')
+    m.block('trim', E.at(x, .02, z - .2), E.A, (w + .8, .44, .2), CAP, .035, .012, 'b')
+
+
 def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.9):
     """A sloped stair cheek from a (foot) to b (head), ending on square posts."""
     E = Edge(a, b)
@@ -467,21 +483,22 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
 def vines(m, E, x, z, w, L, k=0, y=-.27):
     """Growth spilling over an edge: a bush of short strings at the head, then a few long ones, no two alike."""
     if m.lod:
-        cards = [(0, w, L * .7, 0)]
+        cards = [(0, w, L * .7, 0, 1.)]
     else:
         n = max(2, round(w / .75))
-        cards = [(0, w * 1.05, min(L, 1.0), 2)]
+        cards = [(w * ((i + .5) / (n + 1) - .5) * 1.02, w / (n + 1) * 1.45, min(L, m.r.uniform(.75, 1.2)), i + 1, .46) for i in range(n + 1)]
         for i in range(n):
-            cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i))
-    for i, (dx, cw, cl, c) in enumerate(cards):
+            cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
+    for i, (dx, cw, cl, c, reach) in enumerate(cards):
         u0 = (c % 4) / 4 + .004
         u1 = u0 + .242
         if (k + i) % 2:
             u0, u1 = u1, u0
-        off = y - .02 - (.13 if i == 0 else .05 * (i % 3))
+        off = y - .02 - (.12 + .04 * (i % 2) if reach < 1 else .05 * (i % 3))
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
         rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.16, .24, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
+            va, vb = va * reach, vb * reach
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
             p = [E.at(x + dx - cw / 2, off + yb - tilt, z + .06 - zb * cl), E.at(x + dx + cw / 2, off + yb + tilt, z + .06 - zb * cl),
                  E.at(x + dx + cw / 2, off + ya + tilt, z + .06 - za * cl), E.at(x + dx - cw / 2, off + ya - tilt, z + .06 - za * cl)]
@@ -490,14 +507,14 @@ def vines(m, E, x, z, w, L, k=0, y=-.27):
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
     n = 1 if m.lod else max(2, round((x1 - x0) / 1.1))
-    v0 = .5 if green else 0.
+    v0 = 1 / 3 if green else 0.
     for i in range(n):
         a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
         sag = 0 if m.lod else .05 * (1 if i % 2 else -1)
         for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5 - .07, .22)), ((-out * .5, -drop * .5 - .07, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
             sa, sb = (sag, -sag)
             p = [E.at(a, yb, z + zb + sa * .5), E.at(b, yb, z + zb + sb * .5), E.at(b, ya, z + za), E.at(a, ya, z + za)]
-            uv = [(a / 1.5, v0 + vb), (b / 1.5, v0 + vb), (b / 1.5, v0 + va), (a / 1.5, v0 + va)]
+            uv = [(a / 1.5, v0 + vb * .66), (b / 1.5, v0 + vb * .66), (b / 1.5, v0 + va * .66 + .003), (a / 1.5, v0 + va * .66 + .003)]
             m.poly('cloth', p, uv)
             m.poly('cloth', p[::-1], uv[::-1], rgb=.6)
     if posts:

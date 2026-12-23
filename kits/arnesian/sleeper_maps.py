@@ -14,7 +14,7 @@ from scipy import ndimage as nd
 from lean import Trim
 from lean_maps import noise, blocks, finish, sat, step, mix, blur
 
-STONE = np.array((172, 164, 147.))
+STONE = np.array((160, 144, 115.))
 PALE = np.array((212, 203, 182.))
 DARK = np.array((78, 74, 64.))
 MOSS = np.array((84, 92, 44.))
@@ -44,7 +44,7 @@ CARVE = dict(portal=(.05, .05, 4.25, 3.85), lintel=(.05, 3.95, 5.65, 5.15), pier
 WOOD = dict(board0=(0, .25), board1=(.25, .5), board2=(.5, .75), board3=(.75, 1.), beam=(1.0, 1.32), rope=(1.32, 1.42), end=(1.42, 1.70), weave=(1.70, 2.0))
 
 
-def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, moss=.35, base=STONE, rough=.0035, wear=1.):
+def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, moss=.35, base=STONE, rough=.0035, wear=1., joints=.62):
     r = np.random.default_rng(seed)
     k = ident.max() + 1
     big, mid, fine = noise(n, 1.9, seed + 5, 1, 24), noise(n, 1.5, seed + 6, 8, 160), noise(n, .8, seed + 7, 60)
@@ -61,7 +61,7 @@ def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, mo
     rgb = base * (1 + t + big * .030 + mid * .045 + fine * .035)[..., None]
     rgb = rgb + warm[..., None] * np.array((5.0, 1.0, -5.5))
     rgb = mix(rgb, PALE * (1 + fine * .05)[..., None], sat((mid + .5 * fine - 1.25) * .8) * .55)
-    rgb = mix(rgb, DARK * (1 + fine * .06)[..., None], (1 - body) * .62)
+    rgb = mix(rgb, DARK * (1 + fine * .06)[..., None], (1 - body) * joints)
     g = sat(moss + .34 * big + .3 * mid - .55 + .75 * (1 - step(0, .07, dist)))
     g = g * sat(.6 + .4 * fine)
     rgb = mix(rgb, MOSS * (1 + .16 * fine + .1 * mid)[..., None], g * .72)
@@ -111,7 +111,7 @@ def wall(out, wet=False, n=2048):
     ident, dist, U, V = blocks(n, 4., [.62, .44, .70, .50, .40, .66, .68], (.50, 1.55), 31 if wet else 11, warp=.012)
     ident, dist = split(ident, dist, U, V, 4., 33)
     base = STONE * (.70 if wet else 1)
-    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.004, bevel=.026, tone=.15, moss=.66 if wet else .30, base=base, wear=1.9, rough=.0048)
+    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.004, bevel=.026, tone=.15, moss=.70 if wet else .42, base=base, wear=1.9, rough=.0048)
     # a few stones carry a pecked spiral or key, the masons' habit
     s = streaks(n, 77, .85 if not wet else 1.)
     rgb = rgb * (1 - .46 * s)[..., None]
@@ -120,17 +120,17 @@ def wall(out, wet=False, n=2048):
 
 def flags(out, n=2048):
     ident, dist, U, V = slabs(n, 4., 30, 51)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.10, base=np.array((146, 138, 122.)), rough=.0034, tone=.13, wear=1.5)
+    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.06, base=np.array((128, 117, 98.)), rough=.0034, tone=.075, wear=1.5, joints=.40)
     big, mid = noise(n, 1.4, 68, 3, 14), noise(n, 1.5, 69, 6, 60)
     wet = step(-.55, .55, big + .35 * mid + .8 * (1 - body))
-    rgb = rgb * (1 - .30 * wet)[..., None]
+    rgb = rgb * (1 - .20 * wet)[..., None]
     h = h - .7 * wet * (h - blur(h, 14)) * .8
     finish('flags', out, h, rgb, .22 + .72 * wet, 4.)
 
 
 def roof(out, n=1024):
     ident, dist, U, V = slabs(n, 4., 17, 73)
-    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.008, bevel=.03, moss=.36, base=np.array((150, 144, 130.)), rough=.0034, tone=.10, wear=1.4)
+    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.008, bevel=.03, moss=.36, base=np.array((126, 116, 98.)), rough=.0034, tone=.10, wear=1.4)
     big = noise(n, 2.0, 88, 1, 12)
     wet = step(-.4, .9, big)
     rgb = rgb * (1 - .28 * wet)[..., None]
@@ -277,7 +277,7 @@ def trim(out, n=2048):
         p.rect(0, 0, 4, 1, i)
         h, c = relief(p.get(), seed, wear=.42)
         put(row, border(h, .02), c)
-    for row, seed, moss, base in (('stone', 131, .22, STONE * 1.05), ('stone2', 141, .55, STONE * .86), ('cap', 151, .46, STONE * .98)):
+    for row, seed, moss, base in (('stone', 131, .34, STONE * 1.05), ('stone2', 141, .55, STONE * .86), ('cap', 151, .62, STONE * .98)):
         m = int(round(_ROWS[row] * k))
         big, mid, fine = [noise(n, b, seed + i, lo, hi)[:m] for i, (b, lo, hi) in enumerate(((1.8, 1, 24), (1.4, 8, 180), (.8, 60, None)))]
         pits = sat(noise(n, 1.1, seed + 5, 30, 220)[:m] - 1.2)
@@ -540,16 +540,16 @@ def vine(out, n=1024):
             for a, b in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
                 dc.line([*a, *b], fill=(74, 62, 36), width=5 * s)
                 dm.line([*a, *b], fill=255, width=5 * s)
-            for t in range(int(L / (13 * s))):
+            for t in range(int(L / (15 * s))):
                 y = r.uniform(0, L) ** 1.0
                 k = np.interp(y, ys, xs)
-                size = s * r.uniform(9, 17) * (1.15 - .5 * y / N)
+                size = s * r.uniform(15, 27) * (1.15 - .45 * y / N)
                 leaves.append((r.random(), k + r.normal(0, w * .03), y, size, r.uniform(.4, 2.74)))
-        for i in range(int(130 * dens)):           # a full head where it spills over the stone
-            leaves.append((r.random(), x0 + w * r.uniform(.07, .93), r.uniform(0, N * .10), s * r.uniform(10, 19), r.uniform(.3, 2.84)))
+        for i in range(int(150 * dens)):           # a full head where it spills over the stone
+            leaves.append((r.random(), x0 + w * r.uniform(.07, .93), r.uniform(0, N * .13), s * r.uniform(15, 27), r.uniform(.3, 2.84)))
         for z, x, y, q, a in sorted(leaves):
             ux, uy = np.cos(a), np.sin(a)
-            shape = [(0, 0), (.45, .42), (1.05, .34), (1.7, 0), (1.05, -.34), (.45, -.42)]
+            shape = [(0, 0), (.12, .46), (.55, .56), (1.05, .36), (1.7, 0), (1.05, -.36), (.55, -.56), (.12, -.46)]
             pts = [(x + q * (u * ux - v * uy), y + q * (u * uy + v * ux)) for u, v in shape]
             if min(p[0] for p in pts) < x0 + 6 or max(p[0] for p in pts) > x0 + w - 6:
                 continue
@@ -557,9 +557,9 @@ def vine(out, n=1024):
             if r.random() < .07:
                 t *= 1.5
             hue = r.uniform(-1, 1)
-            g = (int((84 + 26 * hue) * t), int((112 + 8 * hue) * t), int((36 - 8 * hue) * t))
+            g = (int((56 + 18 * hue) * t), int((76 + 5 * hue) * t), int((27 - 6 * hue) * t))
             dc.polygon(pts, fill=g)
-            dc.line([pts[0], pts[3]], fill=tuple(int(v * 1.25) for v in g), width=s)
+            dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.25) for v in g), width=s)
             dm.polygon(pts, fill=255)
             dh.polygon(pts, fill=int(60 + 190 * z))
     col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
@@ -573,15 +573,21 @@ def vine(out, n=1024):
     Image.fromarray(np.dstack((np.asarray(Image.open(out / 'vine.png').convert('RGB')), A))).save(out / 'vine.png')
 
 
-def cloth(out, n=512):
+def cloth(out, n=1024):
     big, weave = noise(n, 1.8, 501, 1, 14), noise(n, .5, 502, 60)
     y, x = np.mgrid[0:n, 0:n] / n
     fold = noise(n, 2.0, 503, 2, 9, aspect=(1, 5))
     C = np.zeros((n, n, 3), 'f4')
-    C[: n // 2] = np.array((148, 74, 54.))
-    C[n // 2:] = np.array((122, 122, 84.))
-    band = np.abs(((y * 8) % 1) - .5) < .10
-    C = np.where(band[..., None], CREAM * .85, C)
+    third = n // 3
+    C[:third] = np.array((142, 70, 52.))
+    C[third:2 * third] = np.array((112, 118, 84.))
+    band = (np.abs(((y * 12) % 1) - .5) < .11) & (y < 2 / 3)
+    C = np.where(band[..., None], CREAM * .8, C)
+    # scraped hides: pale at the middle, dark where the legs were
+    v = sat((y - 2 / 3) * 3)
+    blot = noise(n, 1.7, 505, 3, 40)
+    hide = np.array((158, 122, 84.)) * (1 + .16 * blot)[..., None] * (.62 + .5 * np.sin(np.pi * v))[..., None]
+    C = np.where((y >= 2 / 3)[..., None], hide, C)
     C = C * (1 + .10 * big + .05 * weave)[..., None]
     finish('cloth', out, fold * .006 + weave * .0005, C, .04, 1.5, ao=.4)
 
@@ -593,7 +599,7 @@ def glow(out, n=256):
     lat = np.maximum(step(.36, .42, a), step(.36, .42, b))
     f = noise(n, 1.8, 601, 1, 8)
     light = (1 - lat) * (.75 + .2 * f + .25 * (1 - y))
-    C = np.array((120, 88, 50.)) * lat[..., None] + np.array((190, 112, 44.)) * sat(light)[..., None]
+    C = np.array((120, 88, 50.)) * lat[..., None] + np.array((118, 72, 34.)) * sat(light)[..., None]
     finish('glow', out, lat * .012, C, .08, 1., ao=.2)
     Image.fromarray(np.rint((np.array((235, 128, 46.)) * (sat(light) * (.35 + .65 * step(1.0, .2, np.maximum(abs(x - .5), abs(y - .5)) * 2)))[..., None]).clip(0, 255)).astype('u1')).save(out / 'glow_g.png')
 
