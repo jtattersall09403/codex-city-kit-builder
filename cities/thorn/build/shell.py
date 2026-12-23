@@ -89,7 +89,11 @@ def shell(l, coarse=False):
         e = l['edges'][i]
         if side[i] is not None:
             if side[i] < top-.05:
-                h0 = max(0, side[i]-z0-.3); panel(m, f, wall, h0=h0, tint=tint)
+                h0 = max(0, side[i]-z0-.3); hs = []
+                if f.H-h0 > 2.7 and f.L > 2.4:       # a wall standing over its neighbour has its own lights
+                    k = max(1, int((f.L-.8)/2.7)); y = max(h0+.9, f.H-(3.1 if flat else 2.0)); o_ = 'pointed' if st in ('dres', 'civic', 'velothi') else 'rect'
+                    for q in range(k): o = outline(o_, f.L/2+(q-(k-1)/2)*2.7, y, .62, 1.35 if flat else 1., 2); hs.append(o); opening(m, f, o, .25, wall if wall != 'wood' else 'wood', rect=lambda uv, w_='win_lattice' if (q+i) % 2 else 'win_amber': cell(OPEN[w_], uv))
+                panel(m, f, wall, hs, h0=h0, tint=tint)
             continue
         front(m, l, f, e, door.get(i), wall, tint, colour, r, hang, i)
     cover(m, l, T, top, r, colour, street, False, hang, faces)
@@ -206,11 +210,11 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     """Roof of a lot."""
     kind = l['roof']; n = len(T); st = l['style']
     if kind == 'flat':
-        deck = top-.95; I = inset(T, .3)
+        deck = top-.95; I = inset(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
         for i in range(n):
             j = (i+1) % n; m.quad('plaster', [*I[j], deck], [*I[i], deck], [*I[i], top], [*I[j], top], None, colour*.8)
-            m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], strip_uv(T, i, 'cope'), 1.)
-        m.poly('ashlar', np.column_stack((I, np.full(n, deck))), None, .82)
+            m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], strip_uv(T, i, 'blue' if r2 else 'wine'), 1.)
+        m.poly('flags', np.column_stack((I, np.full(n, deck))), None, np.array([[1., .74, .60], [.98, .86, .72], [1., .66, .54]][sum(map(ord, l['id'])) % 3]))
         if not coarse:
             a, b = TRIM['wine'][:2]; ringstrip(m, T, top-.42, top-.04, .07, 'trim', (a, b), street)
             if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)

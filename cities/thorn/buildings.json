@@ -172,13 +172,9 @@
       {
        "floor": 13.81,
        "height": 3.4
-      },
-      {
-       "floor": 17.21,
-       "height": 3.4
       }
      ],
-     "eave": 20.6,
+     "eave": 17.21,
      "roof": "flat",
      "doors": [
       {
@@ -3039,7 +3035,7 @@
       }
      ],
      "eave": 6.05,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "TollClerkReturn1.0.door",
@@ -3839,7 +3835,7 @@
       }
      ],
      "eave": 7.43,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal04Return1.0.door",
@@ -4072,17 +4068,9 @@
       {
        "floor": 7.14,
        "height": 3.3
-      },
-      {
-       "floor": 10.44,
-       "height": 3.3
-      },
-      {
-       "floor": 13.74,
-       "height": 3.3
       }
      ],
-     "eave": 17.03,
+     "eave": 10.44,
      "roof": "barrel",
      "doors": [
       {
@@ -4191,17 +4179,9 @@
       {
        "floor": 9.71,
        "height": 3.3
-      },
-      {
-       "floor": 13.01,
-       "height": 3.3
-      },
-      {
-       "floor": 16.31,
-       "height": 3.3
       }
      ],
-     "eave": 19.61,
+     "eave": 13.01,
      "roof": "flat",
      "doors": [
       {
@@ -4523,13 +4503,9 @@
       {
        "floor": 10.67,
        "height": 3.5
-      },
-      {
-       "floor": 14.17,
-       "height": 3.5
       }
      ],
-     "eave": 17.67,
+     "eave": 14.17,
      "roof": "flat",
      "doors": [
       {
@@ -4630,17 +4606,9 @@
       {
        "floor": 15.04,
        "height": 3.5
-      },
-      {
-       "floor": 18.54,
-       "height": 3.5
-      },
-      {
-       "floor": 22.04,
-       "height": 3.5
       }
      ],
-     "eave": 25.54,
+     "eave": 18.54,
      "roof": "flat",
      "doors": [
       {
@@ -5711,13 +5679,9 @@
       {
        "floor": 6.48,
        "height": 3.3
-      },
-      {
-       "floor": 9.78,
-       "height": 3.3
       }
      ],
-     "eave": 13.08,
+     "eave": 9.78,
      "roof": "flat",
      "doors": [
       {
@@ -7499,7 +7463,7 @@
       }
      ],
      "eave": 9.21,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal05Return1.0.door",
@@ -8077,7 +8041,7 @@
       }
      ],
      "eave": 9.15,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal14.1.door",
@@ -8205,8 +8169,8 @@
        "height": 3.5
       }
      ],
-     "eave": 16.2,
-     "roof": "barrel",
+     "eave": 16.19,
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal12.0.door",
@@ -8317,18 +8281,10 @@
       {
        "floor": 19.18,
        "height": 3.5
-      },
-      {
-       "floor": 22.68,
-       "height": 3.5
-      },
-      {
-       "floor": 26.18,
-       "height": 3.5
       }
      ],
-     "eave": 29.68,
-     "roof": "barrel",
+     "eave": 22.68,
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal12.1.door",
@@ -8453,17 +8409,9 @@
       {
        "floor": 6.8,
        "height": 3.3
-      },
-      {
-       "floor": 10.1,
-       "height": 3.3
-      },
-      {
-       "floor": 13.4,
-       "height": 3.3
       }
      ],
-     "eave": 16.7,
+     "eave": 10.1,
      "roof": "flat",
      "doors": [
       {
@@ -8573,13 +8521,9 @@
       {
        "floor": 10.07,
        "height": 3.3
-      },
-      {
-       "floor": 13.37,
-       "height": 3.3
       }
      ],
-     "eave": 16.67,
+     "eave": 13.37,
      "roof": "flat",
      "doors": [
       {
@@ -8786,17 +8730,9 @@
       {
        "floor": 15.03,
        "height": 3.3
-      },
-      {
-       "floor": 18.33,
-       "height": 3.3
-      },
-      {
-       "floor": 21.63,
-       "height": 3.3
       }
      ],
-     "eave": 24.93,
+     "eave": 18.33,
      "roof": "flat",
      "doors": [
       {
@@ -10595,17 +10531,9 @@
       {
        "floor": 15.2,
        "height": 3.5
-      },
-      {
-       "floor": 18.7,
-       "height": 3.5
-      },
-      {
-       "floor": 22.2,
-       "height": 3.5
       }
      ],
-     "eave": 25.7,
+     "eave": 18.7,
      "roof": "flat",
      "doors": [
       {
@@ -10748,18 +10676,10 @@
       {
        "floor": 19.25,
        "height": 3.5
-      },
-      {
-       "floor": 22.75,
-       "height": 3.5
-      },
-      {
-       "floor": 26.25,
-       "height": 3.5
       }
      ],
-     "eave": 29.75,
-     "roof": "barrel",
+     "eave": 22.75,
+     "roof": "flat",
      "doors": [
       {
        "id": "Vicecanons.1.door",
@@ -10879,8 +10799,8 @@
        "height": 3.3
       }
      ],
-     "eave": 10.02,
-     "roof": "barrel",
+     "eave": 10.03,
+     "roof": "flat",
      "doors": [
       {
        "id": "Canal19.0.door",
@@ -10997,17 +10917,9 @@
       {
        "floor": 9.77,
        "height": 3.3
-      },
-      {
-       "floor": 13.07,
-       "height": 3.3
-      },
-      {
-       "floor": 16.37,
-       "height": 3.3
       }
      ],
-     "eave": 19.66,
+     "eave": 13.07,
      "roof": "flat",
      "doors": [
       {
@@ -11445,7 +11357,7 @@
       }
      ],
      "eave": 9.95,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "Cardruhn.1.door",
@@ -13937,13 +13849,9 @@
       {
        "floor": 15.2,
        "height": 3.3
-      },
-      {
-       "floor": 18.5,
-       "height": 3.3
       }
      ],
-     "eave": 21.8,
+     "eave": 18.5,
      "roof": "flat",
      "doors": [
       {
@@ -14043,7 +13951,7 @@
       }
      ],
      "eave": 22.53,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "Riana.1.door",
@@ -14156,13 +14064,9 @@
       {
        "floor": 9.12,
        "height": 3.4
-      },
-      {
-       "floor": 12.52,
-       "height": 3.4
       }
      ],
-     "eave": 15.93,
+     "eave": 12.52,
      "roof": "flat",
      "doors": [
       {
@@ -14648,13 +14552,9 @@
       {
        "floor": 12.45,
        "height": 3.3
-      },
-      {
-       "floor": 15.75,
-       "height": 3.3
       }
      ],
-     "eave": 19.05,
+     "eave": 15.75,
      "roof": "flat",
      "doors": [
       {
@@ -14775,13 +14675,9 @@
       {
        "floor": 19.32,
        "height": 3.3
-      },
-      {
-       "floor": 22.62,
-       "height": 3.3
       }
      ],
-     "eave": 25.92,
+     "eave": 22.62,
      "roof": "flat",
      "doors": [
       {
@@ -14895,7 +14791,7 @@
       }
      ],
      "eave": 6.02,
-     "roof": "barrel",
+     "roof": "flat",
      "doors": [
       {
        "id": "GatePier.0.door",

@@ -102,7 +102,7 @@ def lowquay():
     flight(m, (9.3, -109.), 0., 4.4, -.6, QUAY_Z, .36); flight(m, (-3., -124.), -math.pi/2, 4., .9, QUAY_Z, .36)
     for a, b in (((9.4, -118.), (9.4, -111.8)), ((9.4, -106.2), (9.4, -101.)), ((9.4, -101.), (6.2, -97.2)), ((4., -124.), (9.4, -118.))): low(m, a, b, QUAY_Z, .6, .4)
     # Flower blocks at the corners and lamp plinths.
-    for x, y in ((8., -119.), (7.6, -102.)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1.))
+    for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1.))
     for x, y in ((3.2, -104.6), (3.2, -119.6), (8.6, -112.2)): hang.append(dict(piece='LampPost', at=np.array([x, y, QUAY_Z]), yaw=0.))
     hang.append(dict(piece='Stele', at=np.array([-1.6, -103., QUAY_Z]), yaw=0., scale=.74)); 
     for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-8., -121.), (3., -122.)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))

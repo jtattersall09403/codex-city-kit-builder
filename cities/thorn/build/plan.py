@@ -165,8 +165,9 @@ def buildings():
                 s = min(s, 3)
                 if style in ('reed',): s = 1
                 if style == 'timber': s = min(s, 2)
+                if q.area < 20: s = min(s, 2)      # no room for a second stair
                 roof = dict(dres='flat', civic='flat', velothi='flat', tile='gable', timber='gable', reed='thatch', imperial='hip')[style]
-                if style in ('dres', 'civic') and r.random() < .22: roof = 'barrel'
+                if style in ('dres', 'civic') and r.random() < .15: roof = 'barrel'
                 lots.append(make_lot(name, i, q, style, s, roof, name))
         else:
             s = dict(palace=3, stonehall=2, shrine=1 if name == 'Votives' else 2, gablehall=2, keep=3)[kind]
@@ -236,6 +237,9 @@ def doors(name, lots, r):
         if best: cand.append((best, lot))
     for best, lot in cand:
         _, j, t, z, fall = best
+        hill = lot['floor'] > 6 and lot['style'] in ('dres', 'civic', 'velothi') and lot['roof'] in ('flat', 'barrel')
+        if hill:        # a roof on the hill is the terrace of the lane above it, so the palace shows over all
+            up = max(e['ground'][1] for e in lot['edges']); lot['storeys'] = max(1, min(lot['storeys'], int((up+1.2-lot['floor'])/lot['storey_m']+.35))); lot['eave'] = round(lot['floor']+lot['storeys']*lot['storey_m'], 2)
         if best[0] < -2.4 and best is not max((c[0] for c in cand), key=lambda c: c[0]): continue
         shift = z+.12-lot['floor']
         lot['floor'] = round(z+.12, 2); lot['eave'] = round(lot['eave']+shift, 2)

@@ -20,8 +20,8 @@ class Stage:
         w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n.get('Background') or n.new('ShaderNodeBackground')
         out = n.get('World Output') or n.new('ShaderNodeOutputWorld'); l.new(bg.outputs[0], out.inputs[0])
         g = n.new('ShaderNodeTexGradient'); tc = n.new('ShaderNodeTexCoord'); sep = n.new('ShaderNodeSeparateXYZ'); r = n.new('ShaderNodeValToRGB'); l.new(tc.outputs['Generated'], sep.inputs[0]); l.new(sep.outputs['Z'], r.inputs[0]); l.new(r.outputs[0], bg.inputs[0]); n.remove(g)
-        e = r.color_ramp.elements; e[0].position = .0; e[0].color = (.50, .60, .68, 1); e[1].position = .55; e[1].color = (.10, .24, .52, 1); bg.inputs[1].default_value = .85*sky
-        L = bpy.data.lights.new('sun', 'SUN'); L.energy = 4.6; L.angle = .012; L.color = (1., .87, .70); o = bpy.data.objects.new('sun', L); el, az = map(math.radians, sun); o.rotation_euler = (math.pi/2-el, 0, math.pi-az); s.collection.objects.link(o)
+        e = r.color_ramp.elements; e[0].position = .0; e[0].color = (.66, .68, .66, 1); e[1].position = .55; e[1].color = (.16, .30, .52, 1); bg.inputs[1].default_value = 1.35*sky
+        L = bpy.data.lights.new('sun', 'SUN'); L.energy = 5.6; L.angle = .012; L.color = (1., .87, .70); o = bpy.data.objects.new('sun', L); el, az = map(math.radians, sun); o.rotation_euler = (math.pi/2-el, 0, math.pi-az); s.collection.objects.link(o)
 
     def material(self, k):
         if k in self.mats: return self.mats[k]
@@ -33,7 +33,8 @@ class Stage:
         if f and f.exists():
             t = n.new('ShaderNodeTexImage'); t.image = b.data.images.load(str(f))
             if not self.grey: l.new(t.outputs[0], mix.inputs[6])
-            if k in self.cutout: l.new(t.outputs[1], p.inputs['Alpha'])
+            if k in self.cutout:      # thin leaf and cloth: light comes through, as the game's soft lighting does
+                l.new(t.outputs[1], p.inputs['Alpha']); tr = n.new('ShaderNodeBsdfTranslucent'); mx = n.new('ShaderNodeMixShader'); tp = n.new('ShaderNodeBsdfTransparent'); m2 = n.new('ShaderNodeMixShader'); l.new(mix.outputs[2], tr.inputs[0]); mx.inputs[0].default_value = .5; l.new(p.outputs[0], mx.inputs[1]); l.new(t.outputs[1], m2.inputs[0]); l.new(tp.outputs[0], m2.inputs[1]); l.new(tr.outputs[0], m2.inputs[2]); l.new(m2.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], n['Material Output'].inputs[0])
             q = self.maps/(k+'_n.png')
             if q.exists():
                 u = n.new('ShaderNodeTexImage'); u.image = b.data.images.load(str(q)); u.image.colorspace_settings.name = 'Non-Color'; nm = n.new('ShaderNodeNormalMap'); nm.inputs[0].default_value = 1.; l.new(u.outputs[0], nm.inputs[1]); l.new(nm.outputs[0], p.inputs['Normal'])

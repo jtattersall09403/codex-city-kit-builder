@@ -41,15 +41,15 @@ def run(r, coarse=False):
     ground = max(outside(a+(b-a)*t, n) for t in (.2, .5, .8)); y0 = max(1.0, ground-f0+.3)
     for j in range(bays):
         s = L/2+(j-(bays-1)/2)*6.2
-        if (r['i']+j) % 3 == 0 and H-y0 > 7:
-            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .7, 'ashlar', back='x', backmat='plaster', rect=lambda uv: uv, inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
+        if (r['i']+j) % 2 == 0 and H-y0 > 7:
+            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: cell(OPEN['shop'], uv), inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
         else: fin(m, F, s+1.6, 1.3, 1.0, 0, H-1.5, .18, col=np.array([.55, .55, .98, .98]))
     panel(m, F, 'plaster', holes, tint=tint)
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
     def bar(p, q, z0, z1, d, st):
         o = n*d; v0, v1 = TRIM[st][:2]; u = L/k; m.quad('trim', [*(p+o), z0], [*(q+o), z0], [*(q+o), z1], [*(p+o), z1], [(0, v0), (u, v0), (u, v1), (0, v1)]); m.quad('trim', [*(p+o), z1], [*(q+o), z1], [*q, z1], [*p, z1], [(0, v1-.02), (u, v1-.02), (u, v1), (0, v1)]); m.quad('trim', [*p, z0], [*q, z0], [*(q+o), z0], [*(p+o), z0], [(0, v0), (u, v0), (u, v0+.02), (0, v0+.02)], .5)
     bar(A, B, top-.45, top-.02, .12, 'wine'); bar(A, B, top-.95, top-.55, .06, 'blue')
-    w = .55; m.quad('trim', [*A, top], [*B, top], [*(B-n*w), top], [*(A-n*w), top], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)])
+    w = .55; m.quad('trim', [*A, top], [*B, top], [*(B-n*w), top], [*(A-n*w), top], [(0, .39), (L/k, .39), (L/k, .49), (0, .49)])
     m.quad('plaster', [*(B-n*w), walk], [*(A-n*w), walk], [*(A-n*w), top], [*(B-n*w), top], None, .75); m.quad('flags', [*(A-n*w), walk], [*(B-n*w), walk], [*ib, walk], [*ia, walk], None, .9)
     zi = r['low']-.6; m.quad('plaster', [*ib, zi], [*ia, zi], [*ia, walk], [*ib, walk], None, np.array([.6, .6, .95, .95]))
     # A smooth banded parapet inside and out; the fort alone has battlements. Banners between the arches.
@@ -99,7 +99,7 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
     Q = inset(T, .05); up = inset(T, .12)
     for i in range(4):
         j = (i+1) % 4; m.quad('plaster', [*Q[i], z], [*Q[j], z], [*up[j], z+.8*cap], [*up[i], z+.8*cap], None, .97)
-    ringstrip(m, up, z+.8*cap, z+1.05*cap, .14, 'trim', TRIM['cope'][:2]); m.poly('ashlar', np.column_stack((up, np.full(4, z+1.05*cap))), None, .85)
+    ringstrip(m, up, z+.8*cap, z+1.05*cap, .14, 'trim', TRIM['blue'][:2]); m.poly('flags', np.column_stack((up, np.full(4, z+1.05*cap))), None, .85)
     for q in inset(up, .12): m.box('trim', [*q, z+1.05*cap], (.62*cap, .62*cap, .45*cap), 0, 1., .8, 'b', [(0, .02), (.15, .02), (.15, .11), (0, .11)])
     if wings: m.add(crest(w*taper*1.35), (0, 0, z+1.05*cap))
     return m

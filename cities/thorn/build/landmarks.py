@@ -36,7 +36,7 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
     ringstrip(m, T, top-.42, top-.02, .1, 'trim', TRIM[bands[0]][:2]); ringstrip(m, T, top-.92, top-.55, .05, 'trim', TRIM[bands[1]][:2])
     I = inset(T, .4)
     for i in range(n):
-        j = (i+1) % n; m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], shell.strip_uv(T, i, 'cope')); m.quad('plaster', [*I[j], z1], [*I[i], z1], [*I[i], top], [*I[j], top], None, .8)
+        j = (i+1) % n; m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], shell.strip_uv(T, i, 'blue')); m.quad('plaster', [*I[j], z1], [*I[i], z1], [*I[i], top], [*I[j], top], None, .8)
         q = inset(T, .3)[i]; yaw = math.atan2(*(T[j]-T[i])[::-1]); m.box('plaster', [*q, top-.4], (.9, .9, 1.0), yaw, .97, .88, 'b'); m.box('trim', [*q, top+.6], (.92, .92, .2), yaw, 1., .9, 'b', [(0, .02), (.2, .02), (.2, .11), (0, .11)])
     m.poly(deck, np.column_stack((I, np.full(n, z1))), None, .95)
     return T, top
@@ -44,51 +44,60 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
 
 def palace(l):
     m = Mesh(); hang = []; tiers = district()['composition']['palace']['tiers']; P = [tidy(shape(t['footprint']), .6) for t in tiers]; ring = lambda p: np.array(sh.orient_polygons(p).exterior.coords)[:-1]
+    # Broad garden terraces: each tier stands well back from the one below.
+    P[1] = tidy(P[0].buffer(-1.8, join_style=2) & sh.box(-90, -46.2, -40, 0), .6); P[2] = tidy(P[1].buffer(-2.2, join_style=2) & sh.box(-72.4, -43.6, -53.5, 0), .6)
     d = l['doors'][0]; base = np.array(l['poly']); e = l['edges'][d['edge']]
     # The door sits under the south pylon, on the apron.
     P0 = ring(tidy(Polygon(base), .6)); k = max(range(len(P0)), key=lambda i: np.hypot(*(P0[(i+1) % len(P0)]-P0[i]))*(P0[i][1] < -51 and P0[(i+1) % len(P0)][1] < -51)); a, b = P0[k], P0[(k+1) % len(P0)]
-    grand(m, P0, 19.2, 23.2, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74))
-    grand(m, ring(P[1]), 23.2, 27.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 27.4, 31.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
-    south = pylon(11.2, 7.0, 18.2, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2); up = pylon(9.6, 6.4, 15.6, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2)
-    m.add(south, (-68.6, -47.4, 23.0)); m.add(up, (-61.0, -41.8, 30.8))
+    grand(m, P0, 19.2, 24.6, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74))
+    grand(m, ring(P[1]), 24.6, 29.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 29.4, 33.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
+    south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2)
+    m.add(south, (-68.6, -47.4, 24.4)); m.add(up, (-61.0, -41.8, 32.8))
     # Garden pavilion with a swept wine roof on the second terrace, pots along the parapets.
-    for x, y, z in ((-59.8, -50.0, 23.2), (-47.5, -32.0, 23.2), (-72.2, -43.6, 27.4)): hang.append(dict(piece='Pavilion', at=np.array([x, y, z]), yaw=0.))
+    for x, y, z in ((-57.6, -49.2, 24.6), (-47.5, -31.0, 24.6), (-55.5, -44.2, 29.4)): hang.append(dict(piece='Pavilion', at=np.array([x, y, z]), yaw=0.))
     rng = plan.rnd('palace', 'green')
-    for t, z in ((P[0], 23.2), (P[1], 27.4), (P[2], 31.0)):
+    for t, z in ((P[0], 24.6), (P[1], 29.4), (P[2], 33.0)):
         up_ = P[P.index(t)+1] if t is not P[2] else sh.box(-66.5, -45.5, -55.8, -38)
-        walk = t.buffer(-1.3).difference(up_.buffer(.9)).difference(sh.box(-74.6, -51.3, -62.6, -43.5)).difference(sh.unary_union([Point(x, y).buffer(2.6) for x, y in ((-59.8, -50.), (-47.5, -32.), (-72.2, -43.6))]))
+        walk = t.buffer(-1.3).difference(up_.buffer(.9)).difference(sh.box(-74.6, -51.3, -62.6, -43.5)).difference(sh.unary_union([Point(x, y).buffer(2.6) for x, y in ((-57.6, -49.2), (-47.5, -31.), (-55.5, -44.2))]))
         x0, y0, x1, y1 = walk.bounds; got = []
         for _ in range(400):
             q = np.array([rng.uniform(x0, x1), rng.uniform(y0, y1)])
             if walk.contains(Point(q)) and all(np.hypot(*(q-g)) > 2.7 for g in got): got.append(q); hang.append(dict(piece=['TreeSmall', 'Cypress', 'Shrub', 'PotPalm', 'Cypress', 'BloomBush'][int(rng.integers(6))], at=np.array([*q, z]), yaw=float(rng.uniform(0, 6)), scale=float(rng.uniform(.8, 1.15))))
-            if len(got) > 13: break
+            if len(got) > 20: break
     return m, hang
 
 
 def e_at(e, t): return np.array(e['a'])+(np.array(e['b'])-np.array(e['a']))*t
 
 
+def oct_(m, mat, r0, r1, z0, z1, n=8, col=(1., 1.), uvs=None):
+    """Flat-sided drum between two radii."""
+    A = math.pi/n+np.arange(n+1)*math.tau/n; w = 2*max(r0, r1)*math.sin(math.pi/n)
+    for i in range(n):
+        a, b = A[i], A[i+1]; q = [(r0*math.cos(a), r0*math.sin(a), z0), (r0*math.cos(b), r0*math.sin(b), z0), (r1*math.cos(b), r1*math.sin(b), z1), (r1*math.cos(a), r1*math.sin(a), z1)]; u = i*w/4; m.quad(mat, *q, None if uvs is None else [(u, uvs[0]), (u+w/4, uvs[0]), (u+w/4, uvs[1]), (u, uvs[1])], [col[0], col[0], col[1], col[1]])
+
+
 def crown(R, H, cap='glaze', rise=.95, seg=16, tiers=3, spire=1.):
-    """Velothi shrine tower: tapering drum in stages, niches, ribbed cap, gold spire. Base at z=0."""
-    m = Mesh(); r1 = R*.64; prof = lambda t: R+(r1-R)*t**.8; zs = np.linspace(0, H, 5); shade_ = [.62, .92, 1, 1, .9]
-    m.lathe('plaster', (0, 0, 0), [(prof(z/H), z) for z in zs], seg, np.array(shade_)*.98)
-    for q, st in [(.30, 'wine'), (.62, 'blue'), (.97, 'wine')]:
-        z = H*q; r = prof(q); a, b = TRIM[st][:2]; A = np.linspace(0, math.tau, seg+1); u = A*r/4; h = .42
-        for r0, z0, r2, z2, v0, v1, c in ((r-.02, z, r+.16, z, a, a+.02, .5), (r+.16, z, r+.14, z+h, a, b, 1.), (r+.14, z+h, r-.04, z+h, b-.02, b, 1.)):
-            X = lambda rr, zz: np.stack([rr*np.cos(A), rr*np.sin(A), np.full(seg+1, zz)], -1); m.grid('trim', np.stack([X(r0, z0), X(r2, z2)]), np.stack([np.stack([u, np.full(seg+1, v0)], -1), np.stack([u, np.full(seg+1, v1)], -1)]), c)
-    # Niches on alternate faces, two storeys.
-    for t, n, w, h in ((.40, 8, .62, 1.5), (.74, 8, .5, 1.1)):
-        r = prof(t)+.03; r2 = prof(t+h/H)+.03
-        for i in range(n):
-            a = (i+.5)*math.tau/n; o = np.array([(-w/2, 0), (w/2, 0), (w/2, h*.5), (0, h), (-w/2, h*.5)]); Q = []
-            for x, y in o: rr = r+(r2-r)*y/h; Q.append((rr*math.cos(a)-x*math.sin(a), rr*math.sin(a)+x*math.cos(a), H*t+y))
-            m.poly('openings', Q, cell(OPEN['win_lattice'], (o-[-w/2, 0])/[w, h]))
-    # Cap: bulbous, ribs in the sheet, gold collar and spire.
-    c = [(r1*1.06, 0), (r1*1.12, r1*.30), (r1*1.0, r1*.72), (r1*.70, r1*1.10*rise), (r1*.30, r1*1.36*rise), (r1*.10, r1*1.5*rise)]
-    m.lathe(cap, (0, 0, H+.38), c, seg, .98, vscale=c[-1][1]/1. if cap == 'gilt' else None); z = H+.38+c[-1][1]
-    m.lathe('gilt', (0, 0, H+.18), [(r1*1.0, 0), (r1*1.16, .06), (r1*1.16, .24), (r1*1.02, .3)], seg)
-    s = r1*spire; m.lathe('gilt', (0, 0, z-.05), [(s*.13, 0), (s*.2, s*.16), (s*.08, s*.34), (s*.13, s*.5), (s*.05, s*.66), (.02, s*1.75)], 6)
-    m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
+    """Velothi shrine tower: broad octagon stepping in at each stage, arched lights, a squat ribbed teal cap. Base at z=0."""
+    m = Mesh(); st = [(1., .84, 0., .40), (.80, .69, .40, .72), (.655, .58, .72, .93)]; ap = math.cos(math.pi/8)
+    for k, (a, b, q0, q1) in enumerate(st):
+        r0, r1, z0, z1 = a*R, b*R, q0*H, q1*H; oct_(m, 'plaster', r0, r1, z0, z1, col=(.62 if k == 0 else .85, 1.)); t = TRIM['blue' if k != 1 else 'wine'][:2]; h = .34+.02*R
+        oct_(m, 'trim', r1+.16, r1+.13, z1-h, z1, uvs=t); oct_(m, 'trim', r1-.02, r1+.16, z1-h-.12, z1-h, col=(.5, .7), uvs=(t[0], t[0]+.02)); nxt = st[k+1][0]*R if k < 2 else r1*.8; oct_(m, 'flags', r1+.13, nxt-.05, z1, z1+.02)
+        w = min(1.25, r0*.36); hh = min((z1-z0)*.58, w*2.3); lit = 'win_lattice' if k % 2 == 0 else 'win_amber'
+        for i in range(8):
+            if k == 0 and i % 2 and R < 3: continue
+            ang = i*math.pi/4; c, s = math.cos(ang), math.sin(ang); y0 = (z1-z0)*.22; rr = lambda y: (r0+(r1-r0)*y/(z1-z0))*ap+.05; o = [(-w/2, 0), (w/2, 0), (w/2, hh*.5), (w*.27, hh*.82), (0, hh), (-w*.27, hh*.82), (-w/2, hh*.5)]; P3 = lambda x, y, d=0.: (c*(rr(y0+y)+d)-s*x, s*(rr(y0+y)+d)+c*x, z0+y0+y)
+            m.poly('openings', [P3(x, y) for x, y in o], cell(OPEN[lit], [(x/w+.5, y/hh) for x, y in o]))
+            e = [(x*1.32, y*1.1+(.0 if y else 0)) for x, y in o]
+            for j in range(1, 6): m.quad('ashlar', P3(*o[j], .1), P3(*e[j], .1), P3(*e[j+1], .1), P3(*o[j+1], .1), None, .95)
+    # Drum of small lights under the cap, gold ring, cap with raised ribs.
+    r = .56*R; z = .93*H; oct_(m, 'plaster', r*.92, r*.88, z, H, col=(.8, 1.)); A = np.arange(9)*math.tau/8
+    m.lathe('gilt', (0, 0, H-.04), [(r*.9, 0), (r*1.1, .06), (r*1.1, .2+.02*R), (r*1.0, .28+.02*R)], seg, .95); z = H+.22+.02*R; prof = [(r*1.0, 0), (r*1.04, r*.28), (r*.92, r*.62), (r*.62, r*.92), (r*.22, r*1.08)]; m.lathe('glaze', (0, 0, z), prof, seg, np.array([[.7, .8, .55]]*5)[:, 1])
+    for P, U, C, N in [m.parts['glaze'].pop()]: m.parts['glaze'].append((P, U, C*np.array([.62, 1.15, .72]), N))
+    for i in range(8):
+        a = (i+.5)*math.pi/4; e = np.array([-math.sin(a), math.cos(a), 0])*.055*R**.5; q = [np.array([(x+.05)*math.cos(a), (x+.05)*math.sin(a), z+y+.03]) for x, y in prof]
+        for p0, p1 in zip(q, q[1:]): m.quad('gilt', p0-e, p0+e, p1+e*.7, p1-e*.7)
+    z += r*1.05; s = r*spire*1.25; m.lathe('gilt', (0, 0, z-.05), [(s*.2, 0), (s*.24, s*.12), (s*.08, s*.26), (s*.15, s*.4), (s*.05, s*.54), (.03, s*2.2)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
 
 
 def dome(R, H, seg=20):
@@ -113,10 +122,10 @@ def shrine(name, l):
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
     grand(m, P, z0, top, .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
-    if name == 'SaintRoris': m.add(dome(4.3, 3.6), (-21.0, -41.6, top)); m.add(crown(1.5, 5.2, seg=12), (-17.4, -53.6, top))
-    if name == 'SaintRorisReturn1': m.add(crown(4.6, 14.5, tiers=4), (-24.2, -30.2, top)); m.add(crown(2.3, 7.5, seg=12), (-33.8, -31.5, top))
-    if name == 'ConclaveOne': m.add(crown(2.7, 8.2, seg=14), (-43.6, -43.2, top))
-    if name == 'Votives': m.add(crown(2.0, 6.0, seg=12), (-27.0, -45.0, top)); m.add(crown(1.6, 4.2, seg=12), (-26.4, -63.0, top))
+    if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); m.add(crown(1.9, 5.6, seg=12), (-17.6, -53.4, top))
+    if name == 'SaintRorisReturn1': m.add(crown(5.6, 14.0), (-24.6, -30.0, top)); m.add(crown(2.9, 8.4, seg=12), (-33.4, -30.6, top))
+    if name == 'ConclaveOne': m.add(crown(3.1, 9., seg=14), (-43.4, -43.4, top))
+    if name == 'Votives': m.add(crown(2.2, 6.4, seg=12), (-27.0, -45.0, top)); m.add(crown(1.6, 4.2, seg=12), (-26.4, -63.0, top))
     c = Polygon(inset(P, 1.3)).buffer(0)
     rng = plan.rnd(name, 'pots')
     for _ in range(60):

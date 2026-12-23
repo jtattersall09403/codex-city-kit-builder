@@ -31,7 +31,7 @@ def kit():
     m = Mesh(); m.beam('gilt', (0, 0, 0), (0, -.42, .06), .05, .05, .6); m.beam('gilt', (0, 0, -.25), (0, -.36, .02), .04, .04, .6); lantern(m, (0, -.42, -.46)); K['WallLamp'] = m
     m = Mesh(); m.beam('gilt', (0, 0, 0), (0, 0, -.7), .03, .03, .5); lantern(m, (0, 0, -1.25), 1.3); K['HangLamp'] = m
     m = Mesh(); m.box('ashlar', (0, 0, 0), (.7, .7, .5), 0, .85, .85, 'b'); m.box('wood', (0, 0, .5), (.2, .2, 2.6), 0, .9, .85, 'b'); m.beam('wood', (-.5, 0, 3.0), (.5, 0, 3.0), .12, .14, .9, ends=True); lantern(m, (-.42, 0, 2.42), 1.25); lantern(m, (.42, 0, 2.42), 1.25); m.solid((0, 0, 1.4), (.5, .5, 2.8)); K['LampPost'] = m
-    m = Mesh(); m.box('glyph', (0, 0, 0), (.95, .95, .9), 0, .9, .82, 'b'); m.lathe('gilt', (0, 0, .9), [(.16, 0), (.3, .14), (.52, .36), (.56, .46), (.46, .44)], 8, np.array([.45, .5, .6, .8, .4])); m.lathe('openings', (0, 0, 1.25), [(.42, 0), (.36, .25), (.13, .75), (.01, 1.1)], 6, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'] = [(P, np.broadcast_to([.125, .66], U.shape).copy(), C, N)]; m.solid((0, 0, .7), (.9, .9, 1.4)); K['FireBowl'] = m
+    m = Mesh(); m.box('glyph', (0, 0, 0), (.95, .95, .9), 0, .9, .82, 'b'); m.lathe('gilt', (0, 0, .9), [(.16, 0), (.3, .14), (.52, .36), (.56, .46), (.46, .44)], 8, np.array([.45, .5, .6, .8, .4])); m.box('openings', (0, 0, 1.24), (.72, .72, .03), .4, 1., 1., 'bsenw', cell(OPEN['win_amber'], SQ)); m.solid((0, 0, .7), (.9, .9, 1.4)); K['FireBowl'] = m
     for c in ('wine', 'ochre', 'indigo', 'rust'):
         for s in (3, 5):
             m = Mesh(); w = s/2; cloth(m, [(-w, -.02, .2), (w, -.02, .2), (w, -1.7, -.45), (-w, -1.7, -.45)], c, .12)
@@ -85,12 +85,12 @@ def terrace(h, rng=None):
     if free.is_empty or A < 9: return out
     e = max(range(len(P)), key=lambda i: np.hypot(*(P[(i+1) % len(P)]-P[i]))); yaw = math.atan2(*(P[(e+1) % len(P)]-P[e])[::-1]); used = []
     def put(name, rad, tries=40, sc=1., y=None):
-        x0, y0, x1, y1 = free.bounds; f = free.buffer(-rad*.75)
+        x0, y0, x1, y1 = free.bounds; f = free.buffer(-rad*.6)
         if f.is_empty: return
         for _ in range(tries):
             q = np.array([r.uniform(x0, x1), r.uniform(y0, y1)])
             if f.contains(Point(q)) and all(np.hypot(*(q-p)) > rad+s for p, s in used): used.append((q, rad)); out.append((name, (*q, z), yaw if y is None else y, sc)); return
-    if A > 24 and r.random() < .72: put('Pergola'+['Wine', 'Wine', 'Rust', 'Ochre', 'Indigo'][int(r.integers(5))], 1.75)
-    if A > 60: put('Pergola'+['Wine', 'Rust', 'Ochre'][int(r.integers(3))], 1.75)
-    for _ in range(int(min(7, 1+A/13))): k = ['Shrub', 'BloomBush', 'PotPalm', 'PalmMid', 'TreeSmall', 'Cypress'][int(r.choice(6, p=[.25, .27, .24, .06, .1, .08]))]; put(k, .75, sc=float(r.uniform(.6, .72) if k in ('PalmMid', 'TreeSmall') else r.uniform(.8, 1.1)), y=float(r.uniform(0, 6)))
+    if A > 18 and r.random() < .92: put('Pergola'+['Wine', 'Wine', 'Rust', 'Ochre', 'Indigo'][int(r.integers(5))], 1.75)
+    if A > 48: put('Pergola'+['Wine', 'Rust', 'Ochre'][int(r.integers(3))], 1.75)
+    for _ in range(int(min(10, 2+A/8))): k = ['Shrub', 'BloomBush', 'PotPalm', 'PalmMid', 'TreeSmall', 'Cypress'][int(r.choice(6, p=[.25, .27, .24, .06, .1, .08]))]; put(k, .75, sc=float(r.uniform(.6, .72) if k in ('PalmMid', 'TreeSmall') else r.uniform(.8, 1.1)), y=float(r.uniform(0, 6)))
     return out

@@ -29,7 +29,7 @@ def land():
     # Open water in front of the hall's quay, and the fort's level yard.
     basin = sh.Polygon([(4, -97), (4, -124), (-2, -131), (10, -136), (34, -124), (40, -97)]); d = sh.distance(basin, sh.points(X, Y)); z = np.where(d < 9, np.minimum(z, -1.9+(d/9)**1.5*3.4), z)
     f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z)
-    inside = sh.contains_xy(main.buffer(-.9), X, Y); z = np.where(inside, G(X, Y)-.35, z)
+    inside = sh.contains_xy(main.buffer(-2.7), X, Y); z = np.where(inside, G(X, Y)-.35, z)
     isl, _ = harbour.island(); z = np.where(sh.contains_xy(isl.buffer(-1.5), X, Y), 2.1, z)
     q = sh.Polygon(harbour.QUAY); z = np.where(sh.contains_xy(q.buffer(-1.), X, Y), harbour.QUAY_Z-.35, z)
     return r.east, r.north, z
@@ -103,9 +103,9 @@ def bloom(p, B):
 
 
 VIEWS = dict(
-    Study=dict(eye=(60, -262, 118), aim=(-66, -72, 4), lens=33), Overview=dict(eye=(-52, -262, 98), aim=(-68, -82, 6), lens=34), Island=dict(eye=(96, -170, 40), aim=(-40, -80, 8), lens=30),
+    Study=dict(eye=(60, -262, 118), aim=(-66, -72, 4), lens=33), Harbour=dict(eye=(47, -128, 8.5), aim=(-34, -78, 12), lens=27), Hall=dict(eye=(17, -121, 3.6), aim=(-10, -107, 7), lens=24), Shrines=dict(eye=(-38.6, -61.3, 11.2), aim=(-24, -38, 17), lens=18), Toll=dict(eye=(-300, -72, 27), aim=(-130, -72, 12), lens=30), Dock=dict(eye=(56.3, -90, 4.3), aim=(54, -48, 6.5), lens=22), Fort=dict(eye=(-196, -58, 15), aim=(-240, -34, 13), lens=26), WestGate=dict(eye=(-186, -66, 6.5), aim=(-158, -58, 9), lens=24), SouthGate=dict(eye=(-80, -181, 5), aim=(-73, -150, 9), lens=26), Cistern=dict(eye=(-97, -107.5, 4.2), aim=(-104, -115, 4.4), lens=22), Yard=dict(eye=(-32, -100, 4.2), aim=(-19, -72, 8), lens=20), StudyNear=dict(eye=(34, -196, 58), aim=(-62, -74, 7), lens=34), Overview=dict(eye=(-52, -262, 98), aim=(-68, -82, 6), lens=34), Island=dict(eye=(96, -170, 40), aim=(-40, -80, 8), lens=30),
     West=dict(eye=(-300, -150, 42), aim=(-120, -80, 8), lens=30), Market=dict(eye=(-70, -114, 4.1), aim=(-60, -60, 13), lens=24),
-    Merchants=dict(eye=(-108, -118, 5.2), aim=(-86, -96, 6), lens=24), Climb=dict(eye=(-61, -108, 4.1), aim=(-61, -50, 21), lens=26))
+    Merchants=dict(eye=(-57, -116.5, 5.2), aim=(-76, -93, 8.5), lens=22), Climb=dict(eye=(-61, -108, 4.1), aim=(-61, -50, 21), lens=26))
 
 
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
