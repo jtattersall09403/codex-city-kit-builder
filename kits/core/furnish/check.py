@@ -10,6 +10,8 @@ from math import cos, sin
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 import shapely
 from shapely.geometry import LineString, Point, Polygon
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -24,6 +26,7 @@ CELL = .05                                             # the floor is read this 
 WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept open to walk; what the game's own walker needs, where a door or an arch gives no more; the least where the bare room has less still
 WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
 TALL = 1.83                                            # how tall a walker is
+RISE = .30                                             # a person steps up this much and no more: more is a climb, and nobody climbs to bed
 STAND, STAND_DEEP = .215, .172                          # and of someone getting onto a seat or a bed: half as wide, half as deep
 STEP, CLEAR = .857, .61                               # a door's walk-through point is this far in from it, and the game's rooms are judged with this much clear all round it
 LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
@@ -117,7 +120,8 @@ class Floors:
     def __init__(self, room, spots, meant=()):
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
-        z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
+        self.world, self.rises = W, {}
+        z = sorted({round(p['at'][2], 1) for p in room.parts.values() if p.get('role') != 'light'})
         self.z = []
         for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
             if not self.z or q - self.z[-1] > .35:
@@ -139,6 +143,31 @@ class Floors:
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
         self.narrow = sorted(set().union(*(g for i, m in enumerate(self.maps(())) for g in self.start(i, m)[0])) - set().union(*(g for h in self.home for g in h[0])))
+
+    def stepped(self, p):
+        """Whether whoever stands here came by steps he can take: a dais or a plinth is a floor of its own, and one with no step up to it is walked
+        by nobody. Read from the building's own heights, each cell to the next by no more than RISE. A storey is left to its stair."""
+        i, W = self.floor(p), self.world
+        near = [j for j in range(len(self.z)) if RISE < self.z[i] - self.z[j] < 1.3 and self.bare[j].sum() * CELL ** 2 > 1]
+        if not near or i == self.floor(self.spots['the room'][0]):
+            return True
+        if i not in self.rises:
+            n = self.bare[i].shape
+            top = self.z[i]
+            g = np.stack(np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing='ij'), -1).reshape(-1, 2) * CELL + self.lo + CELL / 2
+            h = top + 1. - W.cast(np.column_stack((g, np.full(len(g), top + 1.))), [0, 0, -1])
+            ok = h > min(self.z[j] for j in near) - .2
+            for up in (.35, .9, 1.5):
+                ok[ok] = ~W.inside(np.column_stack((g[ok], h[ok] + up)))
+            h, ok, k = h.reshape(n), ok.reshape(n), np.arange(len(g)).reshape(n)
+            pairs = [(k[:-1][m], k[1:][m]) for m in [ok[:-1] & ok[1:] & (abs(np.diff(h, axis=0)) <= RISE)]]
+            pairs += [(k[:, :-1][m], k[:, 1:][m]) for m in [ok[:, :-1] & ok[:, 1:] & (abs(np.diff(h, axis=1)) <= RISE)]]
+            u, v = (np.concatenate(q) for q in zip(*pairs))
+            _, part = connected_components(coo_matrix((np.ones(len(u)), (u, v)), shape=(len(g),) * 2), directed=False)
+            part = np.where(ok, part.reshape(n), -1)
+            low = [q for j in near for q, c in zip(*np.unique(part[ok & (abs(h - self.z[j]) < .1)], return_counts=True)) if c * CELL ** 2 > .5]
+            self.rises[i] = np.where(np.isin(part, low) & (abs(h - self.z[i]) < .12), 1, 0)
+        return bool(self.at(self.rises[i], p, .3))
 
     def under(self, t, q, shape):
         """The cells of a storey a thing stands on or hangs low over, read once."""
@@ -341,6 +370,24 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 over = t.layers[0][2].buffer(-.03).difference(Polygon(L[t.t.on].t.world(top['outline'])).buffer(.01)).area / t.layers[0][2].area
                 if over > .12:
                     say(i, f'{over:.0%} of its foot is past the edge of {t.t.on}')
+    for f in record.get('fires') or []:                # nothing hangs or stands in a flame
+        x, y, z = f['at']
+        c = Point(x, y)
+        r = .22 if f['kind'] == 'candle' else f.get('width', .6) / 2 + .15
+        x, y = (f.get('light_at') or f['at'])[:2]      # a flame in a niche wants the air before it too
+        way = LineString([c, (x, y)]).buffer(r) if c.distance(Point(x, y)) > .01 else c.buffer(r)
+        for i, t in L.items():
+            if t.t.piece['kind'] in ('station', 'hearth') or (t.t.on or '').startswith('light'):
+                continue
+            if any(b > z - .02 and a < z + (.55 if f['kind'] == 'candle' else 1.1) and p.intersects(way) for a, b, p in t.layers):
+                say(i, f"it is in the flame of {f['id']}")
+    for q in record.get('reserves') or []:             # nor before shelves built into a wall: they are looked at and reached into
+        if q['role'] == 'top' and str(q.get('id')).startswith('shelf'):
+            (x, y, z, a), (w, d) = q['position'], q['extent'][:2]
+            front = Polygon(turned([(-w / 2 + .1, 0), (w / 2 - .1, 0), (w / 2 - .1, d / 2 + .45), (-w / 2 + .1, d / 2 + .45)], a) + [x, y])
+            for i, t in L.items():
+                if any(b > z + 1.1 and a < z + 1.8 and p.intersects(front) for a, b, p in t.layers):
+                    say(i, f"it is before {q['id']}, which nobody could reach")
     lids = {i: (t.hi, t.hi + t.t.piece['lid'], t.plan.buffer(-.05)) for i, t in L.items() if t.t.piece.get('lid')}
     for i, (a, b, p) in lids.items():                  # a lid swings clear
         for j, o in L.items():
@@ -385,7 +432,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
-    leaves = [Point(d['at'][:2]).buffer(LEAF) for d in doors]
+    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for d in doors]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
@@ -411,12 +458,20 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
                            and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
-                if by is None and any(leaf.intersects(body) for leaf in leaves):
+                if by is None and any(abs(z - foot) < 1.5 and leaf.intersects(body) for leaf, foot in leaves):      # a loft over a door is not in its swing
                     by = "the door's leaf"
                 if by is None:
                     xs = cells(body.buffer(-.02), .1)
                     if world.inside(np.array([[x, y, z + h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any():
                         by = 'the building'
+                if by is None:                         # he stands on the floor the thing stands on
+                    low = z + .3 - np.median(world.cast(np.column_stack((xs, np.full(len(xs), z + .3))), [0, 0, -1]))
+                    if o.on and not base and z - 1. < low < z:      # a pot in a hearth, a thing on a ledge: used from the floor before it
+                        pass
+                    elif abs(low - z) > .15:
+                        by = f'the floor there is {abs(z - low):.2f} m {"lower" if low < z else "higher"}'
+                    elif not floors.stepped([*xy, z]):
+                        by = f'it is up a rise nobody steps, over {RISE:.2f} m'
                 if by is None and not lost and not floors.reaches(now, [*xy, z], .45):
                     by = 'no way'
                 first = first or by
@@ -433,6 +488,11 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         if t.t.piece['kind'] in ('hung', 'over'):
             for l in lamps(record):
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:
+                    say(i, 'it covers a window')
+            for w in (record.get('windows') or []) if t.t.piece['kind'] == 'hung' else []:      # the whole opening, where the room says how big it is
+                c, h = np.array(w['at']), np.array(w['size']) / 2
+                u = np.array([np.cos(w['yaw']), np.sin(w['yaw'])]) * (h[0] - .04)
+                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(.25, cap_style='flat')) and (i, 'it covers a window') not in faults:
                     say(i, 'it covers a window')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
@@ -459,9 +519,12 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
     for i in bare:
         say(i, 'nothing lies on it: give it a `goods` row, or say in `left_free` why it is empty')
-    n, least, most = fullness(room)
+    kind = furnish.get('kind', 'home')
+    if kind not in FULL:
+        say('room', f"`kind` is one of {', '.join(FULL)}")
+    n, least, most = fullness(room, kind if kind in FULL else 'home')
     if n < least:
-        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a room this big: more of what these people own, "
+        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a {kind} this big: more of what these people own, "
                     'goods along a wall, things hung up')
     for r in furnish.get('left_free') or []:
         at = r.get('at')
@@ -508,12 +571,19 @@ def blank(record, room):
     return out
 
 
-def fullness(room):
-    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor). The middle half of its own homes hold 0.52 to
-    0.74 pieces of furniture, stores, rugs and hangings a square metre of the floor its people walk; shops and apothecaries 0.45 to 0.86. A run of
-    goods counts as what it is made of, a piece each half metre."""
+# Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, the fewest and the most, by kind of room: measured in
+# Skyrim's own rooms (docs/furnish-while-building.md has the counts). A big home is thinner than a small one.
+FULL = dict(home=(.5, .75), shop=(.45, .85), inn=(.3, .45), hall=(.25, .45), office=(.2, .55), guard=(.2, .4), temple=(.1, .3), store=(.2, .6), works=(.15, .55), hold=(.6, 1.), ring=(.05, .15))
+HOUSE = (150, .35, .45), (80, .45, .65)
+BIG = dict(home=HOUSE, shop=HOUSE, hall=((600, .13, .26),))       # a room of more floor than this
+
+
+def fullness(room, kind='home'):
+    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor in such a room). A run of goods counts as
+    what it is made of, a piece each half metre."""
     n = sum(max(1, round(t.piece['size'][0] / .5)) if t.piece.get('run') else 1 for t in room.things.values())
-    return n, .5 * room.walked, .75 * room.walked
+    least, most = next(((a, b) for m2, a, b in BIG.get(kind, ()) if room.walked > m2), FULL[kind])
+    return n, least * room.walked, most * room.walked
 
 
 def plan(room, record, path, px=90):
@@ -577,7 +647,7 @@ def main(argv):
         plan(room, record, argv[argv.index('--plan') + 1])
     for i, w in faults:
         print(f'{i}: {w}')
-    n, least, most = fullness(room)
+    n, least, most = fullness(room, furnish.get('kind') if furnish.get('kind') in FULL else 'home')
     print(f"{record.get('shell') or d.name}: {n:.0f} pieces stand and hang (Skyrim has {least:.0f} to {most:.0f} on this much floor), {len(faults)} faults, {time.time() - t0:.1f} s")
     return 1 if faults else 0
 

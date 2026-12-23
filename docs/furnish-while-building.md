@@ -20,7 +20,7 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 ## One row
 
 ```json
-{"room": "PotterEast",
+{"room": "PotterEast", "kind": "home",
  "things": [
   {"id": "bench", "piece": "work table", "role": "table", "put": {"against": "e", "in": "craft", "along": "middle"},
    "user": "the potter", "serves": ["pottery"], "must": true, "why": "under the window, where the light is"},
@@ -41,6 +41,8 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | `why` | One line. It is what whoever reviews the room reads |
 | `made` | In place of `piece`, for something the table does not have: one line on what it is, its size, and what was tried first. It is not checked or placed until it is made and in the table, so do not hang a room on it without asking |
 
+A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
@@ -49,7 +51,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left` | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
@@ -96,10 +98,33 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 **What you write, and the check sends the room back without.** Each line of the check says where.
 
 - Something on every table and shelf: a `goods` row, or in `left_free` why it is empty.
-- Stores and goods along the walls, until the room has as much in it as Skyrim's own. The middle half of its homes have 0.52 to 0.74 pieces of furniture, stores, rugs and hangings to each square metre of floor people walk, its shops and apothecaries 0.45 to 0.86. The check asks for 0.5.
+- Stores and goods along the walls, until the room has as much in it as Skyrim's own rooms of its `kind` (the table below). `kind` stands at the head of `furnish.json`; without it the room is read as a home.
 - Something on each wall: more than 2.4 m of blank wall at eye height is sent back. That length is ours, from walls a stranger called blank. A wall meant to be bare is `{"id": "...", "at": "zone:A", "wall": "e", "why": "..."}` in `left_free`.
 - A lamp or a fire wherever people are at night.
 - Nothing asks you for the trade's own signs, and the room is not that person's without them: herbs, strings of resin or fish overhead, the still, the loom, the thing on the wall they are proud of.
+
+**Within reach.** Whoever uses a bed, a seat or a work place stands on the floor it stands on and came there on foot. The check refuses a bed on a plinth, and anything on a dais with no step up to it. A person steps up 0.30 m and no more. Draw a berth on the floor, or make the raised part a floor of its own: deep enough to stand on beside the bed, with a step of 0.23 to 0.30 m before it.
+
+**How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
+
+| `kind` | The check asks for | Loose goods beside them | Counted in |
+| --- | --- | --- | --- |
+| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 0.6 to 1.15 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
+| the same, 80 to 150 m² | 0.45 to 0.65 |  | every lived-in room of that size, 0.47 to 0.67 |
+| the same, larger | 0.35 to 0.45 |  | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
+| `inn` | 0.3 to 0.45 | 0.5 to 0.6 | 15 inns without their cellars, middle half 0.31 to 0.41: Bannered Mare 0.47, Candlehearth Hall 0.31 |
+| `hall` up to 600 m² | 0.25 to 0.45 | 0.25 to 0.5 | 11 halls: White Hall 0.36, Mistveil Keep 0.38, Castle Dour 0.30, Highmoon Hall 0.28, Falkreath 0.25 |
+| the same, larger | 0.13 to 0.26 | 0.15 to 0.3 | Dragonsreach 0.13, Palace of the Kings 0.14, Blue Palace 0.22, the jarl's rooms in Dragonsreach 0.26 |
+| `office` | 0.2 to 0.55 | 0.1 to 0.2 | three company houses, 0.18 to 0.56 |
+| `guard` | 0.2 to 0.4 | 0.1 to 0.4 | 11 barracks and jails: Mistveil 0.33, Falkreath 0.32, Dawnstar 0.36; jails 0.18 to 0.19 |
+| `temple` | 0.1 to 0.3 | 0.15 to 0.4 | the Divines in Solitude 0.39, Mara 0.26, Dibella 0.21, Kynareth 0.11, Talos 0.09 |
+| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | 0.1 to 0.8 | four warehouses, seven mills and breweries |
+| `hold` | 0.6 to 1.0 |  | the Katariah 0.66, the Red Wave 1.05 |
+| `ring` | 0.05 to 0.15 | 0.1 | Cragslane Cavern 0.10: pit wolves in cages, a crowd that watches, a bar |
+
+Loose goods are cups, food, books, tools and the like, to a square metre: our code lays them from your `goods` rows, so write enough of those.
+
+A great room is full where people are and bare between. Put the pieces at its walls, its tables and its high seat, and say in `left_free` what the open floor is for.
 
 **Stations.** What people use must be the usable piece: the table's `station` kind. A still or an empty pot is dressing beside it. A visitor reaches a shop's alchemy set without going behind the counter.
 

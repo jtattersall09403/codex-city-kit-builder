@@ -63,7 +63,7 @@ class Furnish(unittest.TestCase):
         self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')
         self.says(tried(drop=('panel',)), 'zone:A', 'its e wall is blank')
         self.says(tried(room=dict(ROOM, lights=ROOM['lights'][:1])), 'eat', 'dark at night')
-        fire = dict(ROOM, lights=ROOM['lights'][:1], fires=[dict(id='h', kind='hearth', at=[4.5, 3.5, 0], light=True)])
+        fire = dict(ROOM, lights=ROOM['lights'][:1], fires=[dict(id='h', kind='hearth', at=[4.5, 1.2, 0], light=True)])
         self.assertEqual(tried(room=fire)[0], [])
         self.says(tried(drop=('stores', 'star', 'panel', 'baskets', 'chest')), 'room', 'it is bare')
         rows = [r for r in copy.deepcopy(THINGS) if r['id'] not in ('panel', 'meal')]
@@ -127,6 +127,42 @@ class Furnish(unittest.TestCase):
             foot = 3.5 - np.tan(lean) - .05 / np.cos(lean)        # where the hull's inner face meets the floor
             self.assertLess(t.middle()[1] + t.half(np.array([0, 1.])), foot + .04)
             self.assertGreater(t.middle()[1] + t.half(np.array([0, 1.])), foot - .1)
+
+    def test_a_bed_may_stand_nearer_its_wall(self):
+        from furnish.put import Boxes, Room, Unput, table
+        P = table()['pieces']
+        room = Room(dict(arrival=[2.5, 1, 0, 0], reserves=[dict(id='berth', role='berth', position=[2.5, 2, 0, 0], extent=[2.1, .95, 1.])]),
+                    Boxes([((2.5, 2, -.1), (6, 6, .2), I)]), P)
+        at = [room.put(dict(id=f'b{b}', piece='sleeping pallet', put=dict(fills='berth', back=b))).pose[1] for b in (0, .3)]
+        self.assertAlmostEqual(at[0] - at[1], .3, places=3)
+        with self.assertRaises(Unput):
+            room.put(dict(id='c', piece='sleeping pallet', put=dict(fills='berth', back=.5)))
+
+    def test_how_full_follows_the_kind_of_room(self):
+        from types import SimpleNamespace as N
+        from furnish.check import fullness
+        room = N(things={}, walked=718.)
+        self.assertAlmostEqual(fullness(room, 'hall')[1], 718 * .13)       # a palace's great hall is thinner than a longhouse
+        room.walked = 248.
+        self.assertEqual(fullness(room, 'hall')[1], 62.)
+        self.assertLess(fullness(room, 'temple')[1], fullness(room, 'hall')[1])
+        self.assertLess(fullness(room, 'ring')[1], fullness(room, 'temple')[1])
+        room.walked = 60.
+        self.assertEqual(fullness(room)[1:], (30., 45.))
+
+    def test_a_bed_is_got_into_from_the_floor_it_stands_on(self):
+        """A bed on a plinth nobody can step onto is refused, and one on a dais with a step up to it is not."""
+        from furnish.check import check
+        def said(*more, bed=(2.5, 3.2, .46, 0)):
+            solids = [((3, 3, -.1), (8, 8, .2), I), *((m, s, I) for m, s in more)]
+            r = dict(arrival=[2.5, .5, 0, 0], doors=[], uses=[dict(use='floor', at=[2.5, 1, 0], size=[1.5, 1.5]), dict(use='sleep', at=[2.5, 2.4, .46], size=[1.5, 1.5])],
+                     reserves=[dict(id='berth', role='berth', position=list(bed), extent=[2.1, .95, 1.3])])
+            faults = check(r, dict(things=[dict(id='bed', role='bed', piece='sleeping pallet', put=dict(fills='berth'), why='x')], left_free=[]), solids)[0]
+            return [w for i, w in faults if i == 'bed']
+        self.assertTrue(any('0.46 m lower' in w for w in said(((2.5, 3.2, .23), (2.1, .95, .46)))))
+        dais = ((2.5, 3.2, .23), (6, 3, .46))
+        self.assertTrue(any('nobody steps' in w for w in said(dais)))
+        self.assertEqual(said(dais, ((2.5, 1.5, .115), (1.5, .4, .23))), [])
 
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
