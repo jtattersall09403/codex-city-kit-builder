@@ -33,5 +33,6 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 8. `handover.md`: the commit, the commands, minutes, and the expected counts: placements, models, textures, doors, boxes, rooms. What is built that differs from our records, by thing, count and spot. Cost against the budget.
 9. A Hist tree is a stand-in only, in `reservations` with role `hist`: position, footprint, height. Our intake places the held Hist model there. No kit Hist is exported or counted; roots and arches of the kit's own are not Hist trees.
 10. Collision on every wall, floor, stair, bridge, quay and deck. Nothing Nordic. No held asset copied into the repository.
+11. `serves`: a list on each building, each room and each row of `spaces.json`, with the ids of the needs it meets. The needs, the people who want a bed and the city's law are in `cities/<city>/PROGRAMME.md` and `programme.json` on main. Read them before you plan a room or a street, and again when main changes them: `git fetch`, then `git show origin/main:cities/<city>/PROGRAMME.md`. We write those two files and you never edit them. Whatever cannot fit your plan, say on your pull request.
 
 Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Disagree here if a rule stops something you need.
