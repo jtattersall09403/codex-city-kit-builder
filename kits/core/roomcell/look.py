@@ -168,6 +168,21 @@ class Look:
             elif r == 'door':
                 pass
 
+    def blocks(self, rows):
+        """Furniture as plain upright blocks: rows of (id, kind, outline, low, high)."""
+        tone = dict(bed=(.30, .25, .15), seat=(.22, .13, .07), table=(.20, .12, .065), station=(.12, .17, .16), container=(.16, .09, .05), shelf=(.18, .11, .06), store=(.33, .20, .11), rug=(.34, .28, .15),
+                    hung=(.36, .24, .11), over=(.14, .20, .08), small=(.16, .14, .11), hearth=(.12, .10, .09))
+        for i, kind, q, a, b in rows:
+            n = len(q)
+            me = bpy.data.meshes.new(i)
+            me.from_pydata([(*p, z) for z in (a, b) for p in q], [], [tuple(range(n))[::-1], tuple(range(n, 2 * n)), *((k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n))])
+            m = bpy.data.materials.get('block-' + kind) or bpy.data.materials.new('block-' + kind)
+            m.use_nodes = True
+            s = m.node_tree.nodes['Principled BSDF'].inputs
+            s['Base Color'].default_value, s['Roughness'].default_value = (*tone.get(kind, (.2, .2, .2)), 1), .8
+            me.materials.append(m)
+            self.s.collection.objects.link(bpy.data.objects.new(i, me))
+
     def _flame(self, at, r):
         if 'flame' not in self.made:
             me = bpy.data.meshes.new('flame')

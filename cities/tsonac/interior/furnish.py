@@ -1,0 +1,118 @@
+"""python cities/tsonac/interior/furnish.py Room...   Furnish the rooms written here, check them and draw each plan, in seconds.
+
+Each room's furniture is written beside this line by what it stands by, never by a position (docs/furnish-while-building.md).
+Our own counters, ledges, benches, tables and shelves are in room.json as reserves of the role `top`: counter-1, ledge-1, shelf-1.
+"""
+import sys
+from math import cos, pi, sin
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+ROOT = HERE.parents[3]
+sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
+import json                                             # noqa: E402
+from furnish import check as C                          # noqa: E402
+from roomcell.prove import boxes                        # noqa: E402
+
+BUILT = dict(Counter='counter', Bench='ledge', Table='slab', Plinth='plinth', Tier='tier')
+
+
+def tops(r):
+    """What is built in and has a top, by a name furniture can be put on. Counted in the order the room lays them."""
+    n, out = {}, []
+    for key, x, y, z, a in r.items:
+        kind = key.split('-')[0]
+        p = r.pieces[key]
+        rows = []
+        if kind in BUILT and p.boxes:
+            at, size, _ = max(p.boxes, key=lambda b: b[0][2] + b[1][2] / 2)
+            rows = [(BUILT[kind], at[0], at[1], size[0], size[1], at[2] + size[2] / 2)]
+        elif kind == 'Niche' and '-shelf-' in key:
+            s = [k for k in p.sockets if k['role'] == 'shelf']
+            rows = [('shelf', s[0]['at'][0], s[0]['at'][1], s[0]['w'], s[0]['d'], 1.6)]
+        for name, u, v, w, d, h in rows:
+            n[name] = n.get(name, 0) + 1
+            out.append(dict(id=f'{name}-{n[name]}', role='top', position=[round(x + cos(a) * u - sin(a) * v, 3), round(y + sin(a) * u + cos(a) * v, 3), round(z, 3), round((a + pi) % (2 * pi), 4)],
+                            extent=[round(w, 3), round(d, 3), round(h, 3)], built=True))
+    return out
+
+
+def t(id, piece, role, put, why, **k):
+    return dict(id=id, piece=piece, role=role, put=put, why=why, **k)
+
+
+def goods(id, on, kind, owner, amount, why):
+    return dict(id=id, role='goods', put={'on': on}, goods=kind, owner=owner, amount=amount, why=why)
+
+
+def sap_seller():
+    """A maker who sells. The still room is seen from the counter through the wide opening, so a buyer watches the sap being cooked.
+    Tall jars of raw sap stand by the ledge, resin and herbs hang over what they are used at, and the home behind is small and plain."""
+    me, kin, ap = 'the sap-seller', 'the household', ['apothecary']
+    return dict(things=[
+        t('bed-seller', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'nearest the still room, to hear the fire', user=me, serves=ap, must=True),
+        t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-2'}, 'behind the reed screen', user='kin of the sap-seller', must=True),
+        t('trade-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:A', 'along': .12}, 'behind the counter, where a buyer cannot reach', owner=me, contents='stock', lock=0, serves=ap, must=True),
+        t('brew-table', 'small table', 'table', {'against': 's', 'in': 'craft', 'along': 'middle'}, 'faces the opening, so a buyer sees the work', user=me, serves=ap, must=True),
+        t('alchemy', 'alchemy set', 'station', {'on': 'brew-table'}, 'a visitor may use it without passing the counter', user=me, serves=ap, must=True),
+        t('still', 'still', 'dressing', {'on': 'ledge-1', 'where': [.55, .5]}, 'the second still, cooling on the ledge', user=me, serves=ap),
+        t('sap-1', 'tall jar', 'store', {'corner': 'sw', 'in': 'zone:B', 'back': 'w'}, 'raw sap as the gatherers bring it'),
+        t('sap-2', 'tall jar', 'store', {'against': 'w', 'in': 'zone:B', 'beside': 'sap-1', 'to': 'right'}, 'raw sap'),
+        t('herbs-1', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.22, .5]}, 'dries in the warmth of the still room'),
+        t('herbs-2', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.86, .5]}, 'dries in the warmth of the still room'),
+        t('herbs-3', 'drying elves ear', 'dressing', {'over': 'counter-1', 'where': [.06, .5]}, 'sold by the bunch, hung at the end so faces stay clear'),
+        t('herbs-4', 'drying frost mirriam', 'dressing', {'over': 'counter-1', 'where': [.95, .5]}, 'the other end of the pole'),
+        t('ware', 'long shelf', 'store', {'against': 'w', 'in': 'zone:A', 'along': .88}, 'finished ware on the wall a buyer sees while waiting', user=me, serves=ap, must=True),
+        t('sold-1', 'tall jar', 'store', {'against': 'n', 'in': 'zone:A', 'along': .52}, 'sold by the jar and carried straight out'),
+        t('sold-2', 'wide jar', 'store', {'against': 'n', 'in': 'zone:A', 'beside': 'sold-1', 'to': 'left'}, 'dried bark and leaf'),
+        t('empties', 'wide basket', 'store', {'against': 'e', 'in': 'zone:A', 'beside': 'wait', 'to': 'left'}, 'empty bottles brought back'),
+        t('wait', 'back bench', 'seat', {'against': 'e', 'in': 'zone:A', 'along': 'right'}, 'whoever is ill sits while the draught is mixed', user='customers', must=True),
+        t('pegs', 'cloak pegs', 'dressing', {'hung': 's', 'in': 'zone:A', 'along': .13, 'height': 1.55}, 'the gathering cloak, on the seller\'s way out by the bench'),
+        t('resin', 'lidded basket', 'store', {'against': 'n', 'in': 'zone:B', 'beside': 'ledge-1', 'to': 'right'}, 'resin, at the end of the ledge where it is cut'),
+        t('table', 'small table', 'table', {'against': 'e', 'in': 'eat', 'along': 'middle'}, 'the two of them eat here', user=kin, must=True),
+        t('seat-1', 'stool', 'seat', {'at': 'table', 'side': 'left'}, 'one each', user=me, must=True),
+        t('seat-2', 'stool', 'seat', {'at': 'table', 'side': 'front'}, 'one each', user='kin of the sap-seller', must=True),
+        t('home-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:C', 'along': 'right'}, 'clothes and money, at the foot of the beds', owner=kin, contents='household', lock=0, must=True),
+        t('food', 'store barrel', 'container', {'against': 'n', 'in': 'zone:C', 'along': .80}, 'food, within reach of the table and the oven', owner=kin, contents='food', lock=0),
+        t('mat', 'rush rug', 'dressing', {'at': 'berth-1', 'side': 'front', 'gap': .02}, 'bare feet in the morning'),
+        goods('draughts', 'counter-1', 'for sale', me, 'some', 'draughts and resin for sale'),
+        goods('stock', 'shelf-1', 'for sale', me, 'full', 'bottles against the light by the door'),
+        goods('finished', 'ware', 'for sale', me, 'some', 'larger jars of draught'),
+        goods('makings', 'ledge-1', 'tools', me, 'some', 'knives, bowls and strainers'),
+        goods('meal', 'table', 'kitchen', kin, 'few', 'the last meal')],
+        left_free=[dict(id='before-counter', at='counter-1', why='three buyers stand here at the morning rush')])
+
+
+ROOMS = dict(SapSeller=sap_seller)
+
+
+def furnish(name, r, rec):
+    """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
+    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **ROOMS[name]())
+    solid = [(c, s, R) for c, s, R in boxes(r)]
+    faults, room = C.check(rec, f, solid)
+    return f, faults, room, solid
+
+
+def write(folder, f, solid):
+    head = {k: v for k, v in f.items() if k not in ('things', 'left_free')}
+    (folder / 'furnish.json').write_text('{' + json.dumps(head)[1:-1] + ',\n "things": [\n' + ',\n'.join('  ' + json.dumps(q) for q in f['things']) + '\n ],\n "left_free": ' + json.dumps(f['left_free']) + '}\n')
+    C.write_solids(folder / 'solids.json', solid)
+
+
+def main(names):
+    from interior import export, needs, rooms
+    for n in names or ROOMS:
+        r = rooms.ROOMS[n]()
+        rec = export.record(n, r, [], {})
+        needs.mark(n, rec)
+        f, faults, room, _ = furnish(n, r, rec)
+        out = ROOT.parent / f'work/tsonac/shots/{n}-plan.png'
+        C.plan(room, rec, out)
+        print(n, len(room.things), 'things,', len(faults), 'faults', out)
+        for i, w in [*faults, *(('shell', w) for w in rec['faults'])]:
+            print('  ', i, w)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

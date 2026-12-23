@@ -15,6 +15,7 @@ def main():
     a.add_argument('--fast', action='store_true')
     a.add_argument('--first', action='store_true')
     a.add_argument('--one', action='store_true')
+    a.add_argument('--bare', action='store_true')
     a.add_argument('--exposure', type=float, default=0.)
     o = a.parse_args()
     from interior.rooms import ROOMS
@@ -46,6 +47,11 @@ def main():
             from roomcell.look import Look
             s = Look(WORK / 'tex', (720, 405) if o.fast else (1280, 720), 12 if o.fast else 24)
             s.room(r)
+            from interior import export, furnish, needs
+            if name in furnish.ROOMS and not o.bare:       # its furniture as plain blocks
+                rec = export.record(name, r, [], {})
+                needs.mark(name, rec)
+                s.blocks(furnish.C.shapes(furnish.furnish(name, r, rec)[2]))
             (WORK / 'shots').mkdir(parents=True, exist_ok=True)
             for v, (e, aim, lens) in r.meta['views'].items():
                 if view and v not in view or o.first and v != list(r.meta['views'])[-1 if r.above else 0]:

@@ -18,7 +18,7 @@ sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
 WORK = ROOT.parent / 'work/tsonac'
 os.environ.setdefault('NIFLY', str(ROOT.parent / 'work/nifly'))
 (ROOT / 'work/scratch').mkdir(parents=True, exist_ok=True)            # the model writer is compiled there
-from interior import needs
+from interior import furnish, needs
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
@@ -126,6 +126,7 @@ def record(name, r, placed, cost):
         for u in getattr(q, 'hist', []):
             p = u['position']
             reserves.append(dict(id=u['id'], role='hist', position=[round(p[0] + dx * U, 3), round(p[1] + dy * U, 3), round(p[2] + z, 3), 0], extent=u['extent'], built=False))
+    reserves += furnish.tops(r)                          # built counters, ledges and shelves, named so that goods can be put on them
     f, _ = standards(r)
     return dict(
         shell=name, slot=doors[0]['slot'], title=b['title'], about=r.about,
@@ -214,6 +215,10 @@ def main(out=WORK / 'draft'):
         (DRAFT / n).mkdir(parents=True, exist_ok=True)
         text = json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace('],"', '],\n"')
         (DRAFT / n / 'room.json').write_text(text + '\n')
+        if n in furnish.ROOMS:
+            f, faults, _, solid = furnish.furnish(n, r, rec)
+            furnish.write(DRAFT / n, f, solid)
+            rec['faults'] += [f'{i}: {w}' for i, w in faults]
         for sub, body in (('room.json', text), ('survey/placements.json', json.dumps(rows))):
             f = out / 'rooms' / n / sub
             f.parent.mkdir(parents=True, exist_ok=True)

@@ -748,8 +748,8 @@ CCCCCCCC
     start(r)
     r.beams('log', 2.75, [(0, 8.4, 8, 'x')])
     r.free('counter', (3,), 1.0, 8.6, 0)
-    for y in (7.4, 9.4):
-        r.free('hangpole', (2.8,), 2.6, y, 0, z=2.35)
+    r.free('hangpole', (2.8,), 2.5, 8.26, 0, z=2.35)       # over the counter
+    r.free('hangpole', (2.8,), 1.8, 5.62, 0, z=2.35)       # over the still room's ledge
     r.fit('oven', (1.3,), 7, 4, 'e', dx=.5)
     r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.84, dx=.3)
     r.berth(5, 0, 's', -.1)
@@ -758,7 +758,7 @@ CCCCCCCC
     r.use('sell', 1.1, 8.85 - 2.0, 3.8, 7.7, 'n', fill=0, who='the sap-seller', id='behind-counter')
     r.use('craft', 3.6, 3.2, 5.0, 4.0, 'n', h=1.3, who='the sap-seller', id='alchemy-bench')
     r.use('store', .1, 1.7, 1.3, 2.7, 'e', who='the household', id='household-goods')
-    r.use('eat', 5.6, 1.5, 7.2, 2.6, 'w', h=.8, who='the household', id='table')
+    r.use('eat', 6.2, .5, 7.7, 1.6, 'w', h=.8, who='the household', id='table')
     r.bare(7, 5, 'e', 1, 'resin strings')
     eye(r, 'door', 6.8, 10.4, 2.4, 7)
     eye(r, 'still', 1, 3.6, 7, 4.8)
