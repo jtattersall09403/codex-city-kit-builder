@@ -142,6 +142,8 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
                 q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
             ts = [0, .5, 1] if lift and L > 3 else [0, 1]
+            for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
+                qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)
             for u, v in zip(ts, ts[1:]):
                 qa, qb = a+(b-a)*u, a+(b-a)*v; za, zb = up(np.array([qa, qb]), [0, 0])
                 m.quad(soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, .8*col)
