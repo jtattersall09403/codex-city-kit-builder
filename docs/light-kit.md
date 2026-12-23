@@ -10,9 +10,9 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 - `lean.shade` (ray-cast corner shade into vertex colour) is the one shade step. [tsonac-exterior] moves it to `kits/core/lite/shade.py` on main when convenient.
 
 ## 2. The sheets
-- Painter and shared sheets live in `kits/core/sheets/`, owned by **[tsonac-interior]**, starting from `kits/core/lean_maps.py`. Shared by both cities, painted once: timber, dark timber, iron, bronze, rope and reed, cloth weave, clay, leaded or horn glass, thatch, leaf cutouts, mud, water edge.
+- The painters and shared sheets live in `kits/core/sheets/` on main. [Materials and methods](materials-and-methods.md) says which one to use for each material and what each city sets for itself. A city paints its own timber, stone and plaster from them, with its own colour, working and age, so no two cities share a wall.
 - A sheet that carries a city's character (its stone, plaster, carved trim, painted bands) lives in `cities/<city>/sheets/` and is shared by that city's outside and inside. The two sessions of one city never paint the same material twice: read the other's list first.
-- Format: colour BC1 (BC3 only with a cutout), normal BC3 with green running down and **specular strength** in alpha (not gloss: gloss is a number in the shader), all smaller copies present.
+- Format: colour BC1 (BC3 only with a cutout), normal BC3 with green running down (measured on 271 of Skyrim's own normal maps: 242 down, 23 up; `lite/dds.py` turns a sheet painted the other way) and **specular strength** in alpha (not gloss: gloss is a number in the shader), all smaller copies present.
 - Size: one 2048 pair (colour and normal) costs 8 MB, a 1024 pair 2 MB. 2048 only for walls, floors, roofs and the main trim, at 450 to 650 pixels a metre (one repeat every 3 to 4.5 m). Everything else 1024.
 - Budget: **a city has at most 24 pairs outside, 16 of them at 2048, and 10 more for its rooms, 4 of them at 2048.** That is about 145 MB outside and 45 MB for the rooms, and leaves the dressing its share of the 540 MB Skyrim's heaviest city square uses.
 
@@ -33,5 +33,6 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 8. `handover.md`: the commit, the commands, minutes, and the expected counts: placements, models, textures, doors, boxes, rooms. What is built that differs from our records, by thing, count and spot. Cost against the budget.
 9. A Hist tree is a stand-in only, in `reservations` with role `hist`: position, footprint, height. Our intake places the held Hist model there. No kit Hist is exported or counted; roots and arches of the kit's own are not Hist trees.
 10. Collision on every wall, floor, stair, bridge, quay and deck. Nothing Nordic. No held asset copied into the repository.
+11. `serves`: a list on each building, each room and each row of `spaces.json`, with the ids of the needs it meets. The needs, the people who want a bed and the city's law are in `cities/<city>/PROGRAMME.md` and `programme.json` on main. Read them before you plan a room or a street, and again when main changes them: `git fetch`, then `git show origin/main:cities/<city>/PROGRAMME.md`. We write those two files and you never edit them. Whatever cannot fit your plan, say on your pull request.
 
 Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Disagree here if a rule stops something you need.
