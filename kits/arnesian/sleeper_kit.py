@@ -143,8 +143,9 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
     for i, (a, b) in enumerate(zip(cut, cut[1:])):
         dz = 0 if m.lod else m.r.uniform(-1, 1) * jit
         dy = 0 if m.lod else m.r.uniform(-1, 1) * jit
-        hd = hide + ('' if (i == 0 and ends) else 'l') + ('' if (i == n - 1 and ends) else 'r')
-        t = 1. if m.lod else m.r.uniform(.90, 1.07)
+        seen = jit > .02 and not m.lod          # stones this loose show their ends in the joint
+        hd = hide + ('' if seen or (i == 0 and ends) else 'l') + ('' if seen or (i == n - 1 and ends) else 'r')
+        t = 1. if m.lod else m.r.uniform(.78, 1.10)
         m.block('trim', E.at((a + b) / 2, y + depth / 2 - proud + dy, z), E.A, (b - a - (0 if m.lod else .008), depth, h + dz), uv, chamfer, jit * .8, hd,
                 rgb=np.full(3, t) if rgb is None else np.asarray(rgb) * t)
 
@@ -192,7 +193,7 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
     if frieze == 'frieze':
         band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False)
     # butt joint: this side runs past the first corner and stops against the next side at the second
-    course(m, E, x0 - ext0 * .16, x1 - ext1 * .38, low, CORNICE, .16, .54, CAP, y=y, lens=(1.0, 2.0), hide='bd' + ('r' if ext1 else ''))
+    course(m, E, x0 - ext0 * .34, x1 - ext1 * .38, low, CORNICE, .34, .72, CAP, y=y, lens=(1.0, 2.0), hide='bd' + ('r' if ext1 else ''))
 
 
 def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.46, y=.02, hit=True):
@@ -230,7 +231,7 @@ def pier(m, o, A, h, w=.84, carved=None, hit=True):
         t = 1 - .13 * (i + .5) / n
         s = r.uniform(-.012, .012)
         m.block('trim', o + A @ (s, r.uniform(-.012, .012), z), A, (w * t + r.uniform(-.015, .015), w * t + r.uniform(-.015, .015), hh), STONE1, .024, .010, 'du', taper=.006,
-                rgb=np.full(3, r.uniform(.88, 1.08)))
+                rgb=np.full(3, r.uniform(.78, 1.10)))
         z += hh
     for f in range(4):
         B = A @ axes(f * pi / 2)
@@ -316,6 +317,18 @@ def window(m, E, x, z, w, h, lit=True):
     p = [E.at(x - w / 2, .26, z), E.at(x + w / 2, .26, z), E.at(x + w / 2, .26, z + h), E.at(x - w / 2, .26, z + h)]
     u = m.r.random()
     m.poly('glow', p, [(u, h / 1), (u + w / 1, h / 1), (u + w / 1, 0), (u, 0)], E.A @ (0, -1, 0))
+
+
+def lattice(m, E, x, z, w, h):
+    """A lit reed screen set flat on a wall in a stone surround, where there is no room for a window."""
+    p = [E.at(x - w / 2, -.03, z), E.at(x + w / 2, -.03, z), E.at(x + w / 2, -.03, z + h), E.at(x - w / 2, -.03, z + h)]
+    m.poly('glow', p, [(0, h), (w, h), (w, 0), (0, 0)], E.A @ (0, -1, 0))
+    if m.lod:
+        return
+    for zz in (z - .12, z + h):
+        m.block('trim', E.at(x, -.01, zz), E.A, (w + .3, .2, .12), CAP, .02, .008, 'b')
+    for s in (-1, 1):
+        m.block('trim', E.at(x + s * (w / 2 + .07), -.01, z), E.A, (.14, .16, h), STONE1, .02, .008, 'bdu')
 
 
 def loggia(m, E, x, z, w, h):
@@ -488,7 +501,7 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
     m.hit(o + Z * (zb + .7), (L, 2 * d, 1.4), axes=A)
 
 
-def vines(m, E, x, z, w, L, k=0, y=-.27):
+def vines(m, E, x, z, w, L, k=0, y=-.40):
     """Growth spilling over an edge: a bush of short strings at the head, then a few long ones, no two alike."""
     if m.lod:
         cards = [(0, w, L * .7, 0, 1.)]
@@ -497,6 +510,14 @@ def vines(m, E, x, z, w, L, k=0, y=-.27):
         cards = [(w * ((i + .5) / (n + 1) - .5) * 1.02, w / (n + 1) * 1.45, min(L, m.r.uniform(.75, 1.2)), i + 1, .46) for i in range(n + 1)]
         for i in range(n):
             cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
+    if not m.lod:       # and a bush standing on the edge, so its top is never a ruled line
+        for i in range(max(2, round(w / .6))):
+            c = E.at(x + m.r.uniform(-.5, .5) * w, y + m.r.uniform(.12, .42), z - .06)
+            t, h, b = m.r.uniform(-.7, .7), m.r.uniform(.30, .75), m.r.uniform(.45, .8)
+            d = E.A @ np.array((cos(t), sin(t), 0)) * b / 2
+            up = Z * h + E.A @ np.array((0, m.r.uniform(-.35, .1), 0)) * h
+            u0 = ((k + i) % 4) / 4 + .02
+            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(u0, .02), (u0 + .21, .02), (u0 + .21, .36), (u0, .36)], (E.A @ (0, -.5, .85)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
     for i, (dx, cw, cl, c, reach) in enumerate(cards):
         u0 = (c % 4) / 4 + .004
         u1 = u0 + .242
@@ -521,7 +542,8 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
         sag = 0 if m.lod else .05 * (1 if i % 2 else -1)
         for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5 - .07, .22)), ((-out * .5, -drop * .5 - .07, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
             sa, sb = (sag, -sag)
-            p = [E.at(a, yb, z + zb + sa * .5), E.at(b, yb, z + zb + sb * .5), E.at(b, ya, z + za), E.at(a, ya, z + za)]
+            hang = 0 if ya == 0 else .5      # a fold runs on from strip to strip, so the cloth never splits
+            p = [E.at(a, yb, z + zb + sa * .5), E.at(b, yb, z + zb + sb * .5), E.at(b, ya, z + za + sb * hang), E.at(a, ya, z + za + sa * hang)]
             uv = [(a / 1.5, v0 + vb * .66), (b / 1.5, v0 + vb * .66), (b / 1.5, v0 + va * .66 + .003), (a / 1.5, v0 + va * .66 + .003)]
             m.poly('cloth', p, uv)
             m.poly('cloth', p[::-1], uv[::-1], rgb=.6)

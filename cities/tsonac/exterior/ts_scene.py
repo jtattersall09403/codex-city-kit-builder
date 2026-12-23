@@ -3,7 +3,8 @@ import sys, time, json, pickle
 from pathlib import Path
 import numpy as np
 import ts_build as B
-from lean import Mesh, shade
+from lean import Mesh, shade, warm
+from ts_street import lights
 import ts_preview as V
 
 OUT = B.HERE.parents[2] / 'work/ts'
@@ -36,6 +37,8 @@ def main():
     nature, kinds, where = pickle.loads(cache.read_bytes())
     print('built', round(time.time() - t0, 1))
     shade(built, nature[0].arrays()['land'][..., :3])
+    lamp, _ = lights(c.lamps)
+    warm(built, [l['pos'] for l in lamp])
     out = {}
     for group, ms in (('city', built), ('nature', nature)):
         acc = {}
@@ -49,7 +52,7 @@ def main():
             out[f'tree{i}:{n}'] = a.astype('f4')
     out['trees'] = where
     np.savez(OUT / 'scene.npz', **out)
-    (OUT / 'lamps.json').write_text(json.dumps([l['pos'] for l in c.lamps]))
+    (OUT / 'lamps.json').write_text(json.dumps([l['pos'] for l in lamp if l['light']]))          # only what will cast light in the game
     print('scene', round(time.time() - t0, 1), 's; city', sum(len(v) for k, v in out.items() if k[:4] == 'city'), 'tris')
 
 

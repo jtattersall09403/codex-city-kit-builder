@@ -257,3 +257,42 @@ def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed
             # shadows between stones stay warm
             flat[:, 8:11] *= np.column_stack((k ** .92, k, k ** 1.06))
             me.tri[m] = [flat.reshape(-1, 3, 11)]
+
+
+def warm(meshes, lamps, reach=5., strength=1.25, colour=(1., .62, .27)):
+    """The glow of lamps written into vertex colour, so a street is warm at every lamp though few of them cast light.
+    lamps: (n, 3) positions. Only surfaces that face a lamp and are not cut off from it take its colour."""
+    import embreex.rtcore_scene as rtcs
+    from embreex.mesh_construction import TriangleMesh
+    from scipy.spatial import cKDTree
+    scene = rtcs.EmbreeScene()
+    TriangleMesh(scene, np.concatenate([a[..., :3].reshape(-1, 3, 3) for me in meshes for m, v in me.tri.items() if m not in ('vine', 'cloth', 'glow') for a in v]).astype('f4'))
+    lamps = np.asarray(lamps, float)
+    tree = cKDTree(lamps)
+    for me in meshes:
+        for m in list(me.tri):
+            if m == 'glow':
+                continue
+            flat = np.concatenate(me.tri[m]).reshape(-1, 11).copy()
+            near = tree.query_ball_point(flat[:, :3], reach)
+            i = np.repeat(np.arange(len(flat)), [len(q) for q in near])
+            if not len(i):
+                continue
+            j = np.concatenate([q for q in near if len(q)]).astype(int)
+            d = lamps[j] - flat[i, :3]
+            L = np.linalg.norm(d, axis=1).clip(.05)
+            face = np.einsum('ij,ij->i', d / L[:, None], flat[i, 3:6])
+            face = np.where(m == 'vine', .6, .25 + .75 * face) * (face > (-2 if m == 'vine' else .02))
+            w = face * (1 - L / reach) ** 1.5
+            ok = np.nonzero(w > .01)[0]
+            if not len(ok):
+                continue
+            o, e = flat[i[ok], :3] + flat[i[ok], 3:6] * .03, lamps[j[ok]]
+            v = e - o
+            far = np.linalg.norm(v, axis=1)
+            hit = np.asarray(scene.run(o.astype('f4'), (v / far[:, None]).astype('f4'), dists=far.astype('f4'), query='DISTANCE'))
+            see = hit > far - .35          # the lamp's own body does not shade its light
+            g = np.bincount(i[ok][see], w[ok][see], len(flat)).clip(0, 1) * strength
+            c = flat[:, 8:11]
+            flat[:, 8:11] = np.maximum(c, np.minimum(1.02, c + g[:, None] * np.array(colour)))
+            me.tri[m] = [flat.reshape(-1, 3, 11)]

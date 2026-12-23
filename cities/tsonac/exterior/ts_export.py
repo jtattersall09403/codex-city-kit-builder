@@ -16,7 +16,8 @@ import ts_build as B
 import ts_plan as T
 import ts_ground
 import ts_spaces
-from lean import Mesh, shade, axes
+from lean import Mesh, shade, warm, axes
+from ts_street import lights
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'kits/core'))
@@ -151,23 +152,6 @@ SECTION = {**{k: v['district'] for k, v in T.BUILD.items()}, 'Xanmeer': 'council
            'CarversStone': 'quay', 'GateTselan': 'hill', 'GateThorn': 'market', 'Link_MasonsLane': 'masons', 'Link_WaterStair': 'quay'}
 
 
-def lights(lamps):
-    """Which lamps cast light: fires first, then lanterns kept apart, so no spot has more than six and the heaviest square stays inside Skyrim's own count."""
-    rows = [dict(l, radius=8. if l['kind'] == 'fire' else 6.6) for l in lamps]
-    chosen = []
-    for gap in (13., 11., 9.):
-        for i, l in enumerate(sorted(rows, key=lambda l: l['kind'] != 'fire')):
-            if len(chosen) >= 28:
-                break
-            if not any(l is q for q in chosen) and all(math.dist(l['pos'], q['pos']) > gap for q in chosen):
-                chosen.append(l)
-    for l in rows:
-        l['light'] = any(l is q for q in chosen)
-    P = np.array([l['pos'] for l in chosen]); R = np.array([l['radius'] for l in chosen])
-    worst = max(int((np.linalg.norm(P - p, axis=1) < R).sum()) for p in np.array([l['pos'] for l in rows]))
-    return rows, dict(fittings=len(rows), lights=len(chosen), mostAtOneSpot=worst)
-
-
 def land_patch(out):
     """The ground on the world's own samples, row zero north, in eight-unit steps, with a blend weight."""
     lo = np.floor((ANCHOR[:2] + (-110 * UNIT, -100 * UNIT)) / 128).astype(int); hi = np.ceil((ANCHOR[:2] + (110 * UNIT, 110 * UNIT)) / 128).astype(int)
@@ -195,7 +179,10 @@ def main(out=None):
     H = np.array([[B.land(x, y) for x, y in zip(a, b)] for a, b in zip(X, Y)])
     P = np.dstack((X, Y, H)); a, b, c_, d = P[:-1, :-1], P[:-1, 1:], P[1:, 1:], P[1:, :-1]
     ground = np.concatenate((np.stack((a, b, c_), 2).reshape(-1, 3, 3), np.stack((a, c_, d), 2).reshape(-1, 3, 3)))
-    shade([m for k, m in near.mesh.items() if k[:4] != 'Leaf'] + [place_doors(near)], ground)
+    lamp, light_count = lights(near.lamps)
+    body = [m for k, m in near.mesh.items() if k[:4] != 'Leaf']
+    shade(body + [place_doors(near)], ground)
+    warm(body, [l['pos'] for l in lamp])
     for m in far.mesh.values():
         for k in list(m.tri):
             for q in m.tri[k]:
@@ -268,7 +255,6 @@ def main(out=None):
     (out.parent / 'survey').mkdir(exist_ok=True)       # the form tools/sse_readback.py reads
     (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=1, section=sec) for k, key, p, yaw, sec in refs if k != 'Hist']))
     world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
-    lamp, light_count = lights(near.lamps)
     (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
     res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), height=r.get('height'), yaw=round(-r['yaw'], 5) if 'yaw' in r else None, bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
     (out / 'reservations.json').write_text(json.dumps(res, indent=0))

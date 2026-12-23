@@ -1,4 +1,5 @@
 """What stands in Tsonac's streets for good: fires, basins, carved stones, stall frames, and the paved end of each road."""
+import math
 from math import pi
 import numpy as np
 import ts_plan as T
@@ -166,3 +167,20 @@ def signs(city, edge, open_):
         city.reserve.append(dict(kind='sign', building=k, pos=p(-.86, z).round(3).tolist(), yaw=E.yaw + pi / 2, size=[.75, .75], note=mark))
     for (x, y), what in (((-14.05, 23.6), 'WestWay'), ((12.5, -20.9), 'ThornCauseway')):
         city.reserve.append(dict(kind='sign', building=what, pos=(at(x, y) + Z * 2.7).round(3).tolist(), note='00GV_ArgonianTotem01'))
+
+
+def lights(lamps):
+    """Which lamps cast light: fires first, then lanterns kept apart, so no spot has more than six and the heaviest square stays inside Skyrim's own count."""
+    rows = [dict(l, radius=8. if l['kind'] == 'fire' else 6.6) for l in lamps]
+    chosen = []
+    for gap in (13., 11., 9.):
+        for i, l in enumerate(sorted(rows, key=lambda l: l['kind'] != 'fire')):
+            if len(chosen) >= 28:
+                break
+            if not any(l is q for q in chosen) and all(math.dist(l['pos'], q['pos']) > gap for q in chosen):
+                chosen.append(l)
+    for l in rows:
+        l['light'] = any(l is q for q in chosen)
+    P = np.array([l['pos'] for l in chosen]); R = np.array([l['radius'] for l in chosen])
+    worst = max(int((np.linalg.norm(P - p, axis=1) < R).sum()) for p in np.array([l['pos'] for l in rows]))
+    return rows, dict(fittings=len(rows), lights=len(chosen), mostAtOneSpot=worst)

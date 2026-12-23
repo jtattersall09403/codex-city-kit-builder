@@ -24,7 +24,7 @@ def material(name, group):
     N, L = mat.node_tree.nodes, mat.node_tree.links
     b = N['Principled BSDF']
     if name == 'flame':
-        b.inputs['Emission Color'].default_value = (1, .32, .05, 1); b.inputs['Emission Strength'].default_value = 5
+        b.inputs['Emission Color'].default_value = (1, .30, .04, 1); b.inputs['Emission Strength'].default_value = 1.7
         return mat
     if name == 'water':
         b.inputs['Base Color'].default_value = (.012, .035, .032, 1)
@@ -75,7 +75,7 @@ def material(name, group):
     g = M / f'{name}_g.png'
     if g.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
-        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6 if dusk else .4
+        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6 if dusk else 1.1
     return mat
 
 

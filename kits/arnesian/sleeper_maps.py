@@ -111,7 +111,7 @@ def wall(out, wet=False, n=2048):
     ident, dist, U, V = blocks(n, 4., [.62, .44, .70, .50, .40, .66, .68], (.50, 1.55), 31 if wet else 11, warp=.012)
     ident, dist = split(ident, dist, U, V, 4., 33)
     base = STONE * (.70 if wet else 1)
-    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.004, bevel=.026, tone=.15, moss=.70 if wet else .42, base=base, wear=1.9, rough=.0048)
+    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.007, bevel=.030, tone=.23, joints=.85, moss=.70 if wet else .42, base=base, wear=1.9, rough=.0048)
     # a few stones carry a pecked spiral or key, the masons' habit
     s = streaks(n, 77, .85 if not wet else 1.)
     rgb = rgb * (1 - .46 * s)[..., None]
@@ -119,8 +119,8 @@ def wall(out, wet=False, n=2048):
 
 
 def flags(out, n=2048):
-    ident, dist, U, V = slabs(n, 4., 30, 51)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.06, base=np.array((128, 117, 98.)), rough=.0034, tone=.075, wear=1.5, joints=.40)
+    ident, dist, U, V = slabs(n, 4., 17, 51)
+    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.06, base=np.array((128, 117, 98.)), rough=.0034, tone=.06, wear=1.5, joints=.55)
     big, mid = noise(n, 1.4, 68, 3, 14), noise(n, 1.5, 69, 6, 60)
     wet = step(-.55, .55, big + .35 * mid + .8 * (1 - body))
     rgb = rgb * (1 - .20 * wet)[..., None]
@@ -131,10 +131,10 @@ def flags(out, n=2048):
 def roof(out, n=1024):
     ident, dist, U, V = slabs(n, 4., 17, 73)
     h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.008, bevel=.03, moss=.36, base=np.array((126, 116, 98.)), rough=.0034, tone=.10, wear=1.4)
-    big = noise(n, 2.0, 88, 1, 12)
-    wet = step(-.4, .9, big)
-    rgb = rgb * (1 - .28 * wet)[..., None]
-    finish('roof', out, h, rgb, .18 + .62 * wet, 4.)
+    # even at arm's length and from a hill: any patch bigger than a stone would show the tile
+    wet = step(-.6, .8, noise(n, 1.6, 88, 5, 40))
+    rgb = rgb * (1 - .12 * wet)[..., None]
+    finish('roof', out, h, rgb, .22 + .55 * wet, 4.)
 
 
 class Paint:

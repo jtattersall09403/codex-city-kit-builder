@@ -290,7 +290,14 @@ PREV = {v: k for k, v in NEXT.items()}
 
 def roof(m, r, R, inner=True, posts=True):
     """Slab, coping with corner posts, and a second raised course set in from the edge."""
-    m.floor('roof', box(*r), R, 4., grid=4.)
+    a, b = m.r.uniform(0, 6), m.r.uniform(.86, 1.08)
+
+    def tone(x, y, z):          # rain lies in the middle, moss creeps in from the rim: painted on, so no two roofs match
+        rim = min(x - r[0], r[2] - x, y - r[1], r[3] - y)
+        v = b * (1 + .16 * sin(x * .55 + a) * sin(y * .47 + a * 2) + .08 * sin(x * 1.3 - y * .9 + a))
+        g = max(0, 1 - rim / 2.2) * (.5 + .5 * sin(x * .8 + y * .6 + a))
+        return (v * (1 - .30 * g), v * (1 - .08 * g), v * (.98 - .42 * g))
+    m.floor('roof', box(*r), R, 4., grid=0 if m.lod else 2., rgb=tone)
     for s in 'SENW':
         E = edge(r, s)
         K.parapet(m, E, R, 0, E.len, h=.36, posts=False)
@@ -305,8 +312,8 @@ def roof(m, r, R, inner=True, posts=True):
         q = (x0 + d, y0 + d, x1 - d, y1 - d)
         for s in 'SENW':
             E = edge(q, s)
-            K.course(m, E, 0, E.len, R - .03, .34, 0, .62, CAP, (1.0, 2.1), 'bd', jit=.03, chamfer=.05)
-        m.floor('roof', box(q[0] + .5, q[1] + .5, q[2] - .5, q[3] - .5), R + .24, 4., grid=4.)
+            K.course(m, E, 0, E.len, R - .03, .44, 0, .72, CAP, (1.0, 2.1), 'bd', jit=.03, chamfer=.05)
+        m.floor('roof', box(q[0] + .5, q[1] + .5, q[2] - .5, q[3] - .5), R + .32, 4., grid=0 if m.lod else 2., rgb=tone)
     m.slabs.append(np.array([[(x0, y0, R), (x1, y0, R), (x1, y1, R)], [(x0, y0, R), (x1, y1, R), (x0, y1, R)]]))
 
 
@@ -375,7 +382,7 @@ def house(city, name):
             K.awning(m, E, a * U, b * U, under + .12, 1.9, .5, bool(g))
         # wall behind, looking the same way
         Ei = edge(inn, s)
-        back = dict(k='wall', door=[x - (d[PREV[s]] / U) for x in q.get('door', ())], win=q.get('win'), awn=())
+        back = dict(k='wall', loggia=True, door=[x - (d[PREV[s]] / U) for x in q.get('door', ())], win=q.get('win'), awn=())
         if q['k'] == 'open' or q.get('shop'):
             back['win'] = 0
         if Ei.len > 2:
@@ -385,7 +392,16 @@ def house(city, name):
                 for i in range(k):
                     x = Ei.len * (i + .5) / k
                     counter(m, Ei, x, F, min(2.6, Ei.len / k - .5))
+                    if not any(abs(x - q * U) < 1.9 for q in back['door']):
+                        K.lattice(m, Ei, x, F + 2.02, min(2.2, Ei.len / k - .9), min(.72, under - F - 2.3))      # light over the shelves
                     city.reserve.append(dict(kind='shop shelf', building=name, pos=Ei.at(x, -.1, F + 1.).round(3).tolist(), size=[2.2, .5]))
+            elif q['k'] == 'open':
+                k = max(1, round(Ei.len / 3.6))
+                for i in range(k):
+                    x = Ei.len * (i + .5) / k
+                    p = Ei.at(x, -.5)
+                    if not any(abs(x - o * U) < 2.1 for o in back['door']) and not any(hypot(p[0] - h[0] * U, p[1] - h[1] * U) < 2.6 for h in v.get('hearth', ())):
+                        K.lattice(m, Ei, x, F + 1.75, min(2.2, Ei.len / k - .9), .95)
         # end walls of the porch look inward
         for e, nb in ((0, PREV[s]), (1, NEXT[s])):
             if sp[nb]['k'] in OPEN:
@@ -427,6 +443,7 @@ def house(city, name):
     for hx, hy, side in v.get('hearth', ()):
         E = Edge((hx * U - 2, hy * U), (hx * U + 2, hy * U))
         hearth(city, m, name, E, 2., F)
+    on_roof(city, m, name, r, R, v)
     greenery(city, m, name, r, R, v)
     K.FRIEZE, K.PAINT['frieze'] = .80, 'frieze'
     return m
@@ -464,6 +481,45 @@ def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
     m.hit(E.at(x, -d / 2, F + 1.1), (w, d, 2.2), axes=E.A)
     city.lamps.append(dict(building=name, pos=E.at(x, yf - .1, z + .45).round(3).tolist(), kind='fire', at=E.at(x, yf + .32, z).round(3).tolist()))
     city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .32, z + .05).round(3).tolist()))
+
+
+def on_roof(city, m, name, r, R, v):
+    """What people built up there: a stairhead, a shade frame, a garden bed. No two neighbours carry the same set."""
+    busy = [T.m2(u) for u in v['up']] + ([(v['flue'][0] * U - .8, v['flue'][1] * U - .8, v['flue'][0] * U + .8, v['flue'][1] * U + .8)] if v['flue'] else [])
+    kinds = ['shade', 'hatch', 'bed', 'bed']
+    i = sorted(T.BUILD).index(name)
+    kinds = kinds[i % 3:] + kinds[:i % 3]
+    # the raised middle of the roof, on a half-metre lattice
+    x0, y0, x1, y1 = r[0] + 2.1, r[1] + 2.1, r[2] - 2.1, r[3] - 2.1
+    for kind in kinds:
+        w, d = dict(shade=(3.0, 2.3), hatch=(1.7, 1.5), bed=(2.6, 1.3))[kind]
+        turn = m.r.random() < .5
+        if turn:
+            w, d = d, w
+        spots = [(x, y) for x in np.arange(x0 + w / 2, x1 - w / 2 + .01, .5) for y in np.arange(y0 + d / 2, y1 - d / 2 + .01, .5)
+                 if not any(b[0] - .7 < x + w / 2 and b[2] + .7 > x - w / 2 and b[1] - .7 < y + d / 2 and b[3] + .7 > y - d / 2 for b in busy)]
+        if not spots:
+            continue
+        x, y = m.r.choice(spots)
+        busy.append((x - w / 2, y - d / 2, x + w / 2, y + d / 2))
+        o = np.array((x, y, R + .28))
+        A = axes(pi / 2 if turn else 0.)
+        L, W = (d, w) if turn else (w, d)
+        if kind == 'bed':
+            planter(city, m, o, A, L, W, .55)
+        elif kind == 'hatch':
+            for j, h in enumerate((.55, .55)):
+                m.block('trim', o + Z * j * .55, A, (L - .08 * j, W - .08 * j, h), STONE2 if j else STONE1, .04, .015, 'd')
+            m.block('trim', o + Z * 1.1, A, (L + .16, W + .16, .22), CAP, .045, .015, 'b')
+            m.hit(o + Z * .66, (L, W, 1.32), axes=A)
+        elif 'cloth' in m.tri or len(m.tri) < 8:
+            if city.lod:
+                continue
+            for a in (-1, 1):
+                for b in (-1, 1):
+                    K.pole(m, o + A @ (a * (L / 2 - .1), b * (W / 2 - .1), 0), o + A @ (a * (L / 2 - .1), b * (W / 2 - .1), 2.15 + .12 * b), .05, 5)
+            E = Edge((o + A @ (-L / 2, W / 2 - .1, 0))[:2], (o + A @ (L / 2, W / 2 - .1, 0))[:2])
+            K.awning(m, E, 0, E.len, R + 2.55, W - .1, .24, bool(i % 2), posts=False)
 
 
 def greenery(city, m, name, r, R, v):
@@ -945,7 +1001,7 @@ def yard_stone(city):
     m = city.new('CarversStone')
     r = m.r
     Zq = T.Q
-    for cx, cy, layers in ((25.9, 2.2, ((3, 2), (2, 1))), (22.3, 4.9, ((3, 1), (1, 1)))):
+    for cx, cy, layers in ((25.4, 2.35, ((4, 3), (3, 2), (2, 1))), (22.3, 4.9, ((3, 2), (2, 1)))):
         z = Zq
         for nx, ny in layers:
             for i in range(nx):
@@ -956,8 +1012,8 @@ def yard_stone(city):
             z += .68
         nx, ny = layers[0]
         m.hit((cx * U, cy * U, Zq + .34), (nx * 1.12, ny * 1.08, .68))
-        nx, ny = layers[1]
-        m.hit((cx * U, cy * U, Zq + 1.02), (nx * 1.12, ny * 1.08, .68))
+        for i, (nx, ny) in enumerate(layers[1:]):
+            m.hit((cx * U, cy * U, Zq + 1.02 + .68 * i), (nx * 1.12, ny * 1.08, .68))
     for x, y, yaw, name in ((22.1, 10.35, 0, 'slabA'), (25.3, 10.45, .12, 'slabB'), (24.2, 8.6, -.7, 'slabA')):
         A = axes(yaw)
         a = -.16
