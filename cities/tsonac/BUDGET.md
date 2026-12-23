@@ -6,14 +6,14 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 325,685 | 700,000 | 1,000,000 |
-| Draws | 600 | 2,000 | 2,800 |
+| Triangles | 325,763 | 700,000 | 1,000,000 |
+| Draws | 598 | 2,000 | 2,800 |
 | Placed things | 127 | | |
 | Models | 98 | | |
 | Texture files | 29, 62.0 MB | 90, 340 MB | |
 | Lights that cast | 28 of 129 fittings, none with shadow | 24 to 29 | |
 | Lights reaching one lamp | 1 | 6 | 6 |
-| Far cuts | 88 models, 43,803 triangles (0.13 of full) | 0.14 | |
+| Far cuts | 88 models, 43,843 triangles (0.13 of full) | 0.14 | |
 
 The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figure for the heaviest square is therefore the whole city.
 
@@ -21,7 +21,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,588 / 8,845 / 10,856 | 5,000 to 15,000 a building | 40,000 |
+| Triangles a model: middle / nine in ten under / most | 1,645 / 8,818 / 10,366 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 5 / 10 | 9 a building | 15 |
 | Texture pixels a metre: one in ten under / middle / nine in ten | 413 / 459 / 508 | 450 to 650 | 950 |
 | Collision triangles a model: middle / most | 180 / 712 | 400 | 1,500 |
@@ -30,50 +30,50 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | Cell | Triangles | Draws | Placed | Collision solids |
 |---|---|---|---|---|
-| 30,34 | 29,652 | 44 | 11 | 112 |
-| 30,35 | 79,049 | 148 | 32 | 311 |
-| 30,36 | 32,025 | 57 | 12 | 158 |
-| 31,34 | 28,889 | 62 | 16 | 143 |
-| 31,35 | 105,166 | 199 | 39 | 637 |
-| 31,36 | 50,904 | 90 | 17 | 216 |
+| 30,34 | 29,834 | 44 | 11 | 113 |
+| 30,35 | 79,679 | 147 | 32 | 311 |
+| 30,36 | 31,695 | 57 | 12 | 156 |
+| 31,34 | 29,039 | 62 | 16 | 144 |
+| 31,35 | 104,852 | 198 | 39 | 636 |
+| 31,36 | 50,664 | 90 | 17 | 215 |
 
 ## Each building and landmark
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoQuayHouse | 10,856 | 6.6 | 10 | 396 | 1224 | 1 |
 | ARGTsoMarketHomes | 10,366 | 6.6 | 10 | 336 | 1242 | 1 |
-| ARGTsoFruitReturn | 10,254 | 7.6 | 10 | 408 | 1176 | 1 |
 | ARGTsoTreeMindersHall | 10,220 | 6.4 | 10 | 420 | 1246 | 1 |
+| ARGTsoFruitReturn | 10,198 | 7.5 | 10 | 420 | 1176 | 1 |
+| ARGTsoQuayHouse | 10,114 | 6.4 | 9 | 384 | 1224 | 1 |
 | ARGTsoLowerMarket | 9,950 | 5.6 | 10 | 492 | 1043 | 1 |
 | ARGTsoQuarryBunks | 9,792 | 5.9 | 9 | 384 | 1396 | 1 |
+| ARGTsoCarversHomes | 9,322 | 6.2 | 8 | 324 | 1134 | 1 |
 | ARGTsoXanmeerNW | 9,246 | 4.4 | 10 | 228 | 1160 | 1 |
 | ARGTsoXanmeerSW | 9,166 | 4.3 | 10 | 384 | 1097 | 1 |
-| ARGTsoCarversHomes | 9,140 | 6.2 | 8 | 312 | 1134 | 1 |
-| ARGTsoMasonWest | 8,955 | 6.4 | 9 | 372 | 1201 | 1 |
+| ARGTsoMasonWest | 8,867 | 6.4 | 9 | 360 | 1201 | 1 |
 | ARGTsoForge | 8,798 | 6.0 | 9 | 444 | 1031 | 1 |
-| ARGTsoHuntersHouse | 8,615 | 6.4 | 10 | 348 | 1107 | 1 |
+| ARGTsoHuntersHouse | 8,419 | 6.3 | 10 | 348 | 1107 | 1 |
 | ARGTsoDreamLodgings | 8,192 | 7.0 | 10 | 324 | 1016 | 1 |
 | ARGTsoQuarryHouse | 8,173 | 6.9 | 10 | 360 | 893 | 1 |
-| ARGTsoHighWatch | 8,112 | 5.7 | 9 | 312 | 1112 | 1 |
+| ARGTsoHighWatch | 7,782 | 5.6 | 9 | 288 | 1112 | 1 |
 | ARGTsoElderEast | 7,666 | 6.6 | 10 | 360 | 1002 | 1 |
-| ARGTsoCookRow | 7,617 | 6.6 | 9 | 300 | 949 | 1 |
+| ARGTsoCookRow | 7,549 | 6.6 | 9 | 288 | 949 | 1 |
 | ARGTsoSapSeller | 7,546 | 6.7 | 10 | 324 | 914 | 1 |
-| ARGTsoApothecaryStores | 7,320 | 7.5 | 10 | 336 | 838 | 1 |
+| ARGTsoCaravanHouse | 7,337 | 6.4 | 9 | 288 | 845 | 1 |
+| ARGTsoApothecaryStores | 7,290 | 7.5 | 10 | 336 | 838 | 1 |
 | ARGTsoGamMeeshHouse | 7,152 | 6.9 | 9 | 360 | 826 | 1 |
-| ARGTsoElderWest | 7,052 | 6.8 | 9 | 264 | 898 | 1 |
-| ARGTsoCaravanHouse | 6,909 | 6.3 | 9 | 288 | 845 | 1 |
+| ARGTsoElderWest | 7,124 | 6.9 | 9 | 264 | 898 | 1 |
 | ARGTsoXanmeerSE | 6,797 | 3.1 | 10 | 276 | 1011 | 1 |
 | ARGTsoCarversYard | 6,761 | 6.0 | 9 | 336 | 825 | 1 |
 | ARGTsoXanmeerNE | 6,721 | 3.2 | 10 | 156 | 997 | 1 |
 | ARGTsoRaftStore | 6,692 | 6.5 | 9 | 324 | 944 | 1 |
-| ARGTsoWheelwright | 6,490 | 6.9 | 10 | 312 | 660 | 1 |
+| ARGTsoWheelwright | 6,552 | 7.0 | 10 | 312 | 660 | 1 |
 | ARGTsoListeningRoom | 5,964 | 7.1 | 10 | 228 | 767 | 1 |
-| ARGTsoCartStore | 5,664 | 7.1 | 10 | 264 | 602 | 1 |
+| ARGTsoCartStore | 5,626 | 7.1 | 10 | 264 | 602 | 1 |
 | ARGTsoCrane | 5,612 | 44.9 | 3 | 12 | 104 | 1 |
 | ARGTsoSmokeHouse | 5,558 | 6.6 | 9 | 228 | 704 | 1 |
 | ARGTsoMasonEast | 5,441 | 6.4 | 7 | 240 | 709 | 1 |
-| ARGTsoLowWatch | 4,135 | 5.6 | 6 | 180 | 539 | 1 |
+| ARGTsoLowWatch | 4,371 | 5.6 | 6 | 180 | 539 | 1 |
 | ARGTsoRaft | 2,202 | 15.2 | 1 | 12 | 88 | 1 |
 | ARGTsoMudRing | 1,412 | 7.9 | 2 | 356 | 262 | 1 |
 | ARGTsoHistRing | 1,334 | 3.9 | 3 | 348 | 336 | 1 |
@@ -95,6 +95,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoGround94 | 2,520 | 6.3 | 7 | 300 | 599 | 1 |
 | ARGTsoGround78 | 2,412 | 7.2 | 8 | 216 | 460 | 1 |
 | ARGTsoGround86 | 2,385 | 5.4 | 6 | 712 | 904 | 1 |
+| ARGTsoGround57 | 2,375 | 11.9 | 6 | 156 | 237 | 1 |
 | ARGTsoGround37 | 2,269 | 5.3 | 6 | 204 | 671 | 1 |
 | ARGTsoGround73 | 2,219 | 7.8 | 7 | 204 | 391 | 1 |
 | ARGTsoGround75 | 2,198 | 7.8 | 7 | 228 | 271 | 1 |
@@ -102,7 +103,6 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoGround85 | 2,003 | 4.5 | 7 | 368 | 603 | 1 |
 | ARGTsoGround48 | 1,844 | 5.0 | 6 | 280 | 619 | 1 |
 | ARGTsoGround97 | 1,844 | 4.9 | 9 | 240 | 447 | 1 |
-| ARGTsoGround57 | 1,729 | 10.1 | 7 | 144 | 197 | 1 |
 | ARGTsoGround77 | 1,447 | 4.4 | 5 | 216 | 484 | 1 |
 | ARGTsoGround24 | 1,306 | 3.8 | 5 | 48 | 362 | 1 |
 | ARGTsoGround49 | 1,193 | 7.4 | 5 | 188 | 162 | 1 |

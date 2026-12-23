@@ -490,10 +490,45 @@ def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
     city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .32, z + .05).round(3).tolist()))
 
 
+def reed_roof(m, f, L, W, zs, rows=1):
+    """Reed laid in bundles down a slope, in courses that lap like tiles; each bundle has a thick, ragged eave. f places a point, zs gives the slope's height at y."""
+    v0, v1 = [q / 2 for q in K.WOOD['weave']]
+    n = 1 if m.lod else max(4, round(L / .46))
+    rows = 1 if m.lod else rows
+    dn = 1 if zs(1.) < zs(-1.) else -1          # which way the slope falls
+    foot, run = W / 2 + .28, W + .5
+    def lay(p, uv, c, up):
+        p, uv, c = np.array(p), np.array(uv), np.array(c)
+        if (np.cross(p[1] - p[0], p[2] - p[0]) @ up) < 0:
+            p, uv, c = p[::-1], uv[::-1], c[::-1]
+        m.poly('wood', p, uv, None, c)
+    for r in range(rows):       # from the eave up, each course over the one below
+        for i in range(n):
+            a, b = -L / 2 - .22 + (L + .44) * i / n, -L / 2 - .22 + (L + .44) * (i + 1) / n + (.05 if i < n - 1 else 0)
+            lo, hi = foot - run * r / rows + m.r.uniform(.0, .14), foot - run * (r + 1) / rows - (m.r.uniform(0, .10) if r == rows - 1 else .14)
+            lift = .075 + .012 * (i % 2)
+            thick = .10 if r else 0
+            low = [f(x, dn * lo, zs(dn * lo) + lift + thick) for x in (a, b)]
+            high = [f(x, dn * hi, zs(dn * hi) + lift) for x in (b, a)]
+            u, t = m.r.random(), (lo - hi) / 2
+            c = np.full(3, m.r.uniform(.72, 1.))
+            top = c if r == rows - 1 else c * .55         # shaded where the next course lies over it
+            uv = [(u, v0), (u, v1), (u + t, v1), (u + t, v0)]
+            lay(low + high, uv, [c, c, top, top], np.array((0, 0, 1.)))
+            lay([q - Z * .03 for q in low + high], uv, [c * .62] * 4, np.array((0, 0, -1.)))
+            if not m.lod:               # the cut ends of the reed
+                e = m.r.uniform(.09, .15)
+                under = [q - Z * e for q in low]
+                lay([under[0], under[1], low[1], low[0]], [(u + .06, v0), (u + .06, v1), (u, v1), (u, v0)], [c * .45, c * .45, c, c], f(0, dn, 0) - f(0, 0, 0))
+                for k, side in ((0, -1), (n - 1, 1)):       # and the thickness of the roof at its two ends
+                    if i == k:
+                        g, h_ = (low[0], high[1]) if side < 0 else (low[1], high[0])
+                        lay([g - Z * .11, h_ - Z * .11, h_, g], [(u, v0 + .04), (u + t, v0 + .04), (u + t, v0), (u, v0)], [c * .5, c * .5, c, c], f(side, 0, 0) - f(0, 0, 0))
+
+
 def reed_shade(m, o, A, L, W, h=2.2):
     """Four posts, two rails and a sloping roof of woven reed laid in overlapping strips, its ends uneven."""
     f = lambda x, y, z: o + A @ (x, y, z)
-    v0, v1 = [q / 2 for q in K.WOOD['weave']]
     zs = lambda y: h + .20 - .42 * (y / W + .5)
     if not m.lod:
         for y in (-W / 2 + .12, W / 2 - .12):
@@ -501,17 +536,7 @@ def reed_shade(m, o, A, L, W, h=2.2):
                 K.timber(m, f(x, y, 0), f(x, y, zs(y)), .10, chamfer=0)
                 tie(m, f(x, y, zs(y) - .10), .13, .13, A, 3, .014)
             K.timber(m, f(-L / 2 - .15, y, zs(y) + .01), f(L / 2 + .15, y, zs(y) + .01), .08, chamfer=0)
-    n = 1 if m.lod else max(4, round(L / .46))
-    for i in range(n):          # bundles laid down the slope, each lapping the next, ends uneven
-        a, b = -L / 2 - .22 + (L + .44) * i / n, -L / 2 - .22 + (L + .44) * (i + 1) / n + (.05 if i < n - 1 else 0)
-        ya, yb = -W / 2 - .22 - m.r.uniform(0, .10), W / 2 + .28 + m.r.uniform(0, .20)
-        za, zb = .075 + .03 * (i % 2), .075 + .03 * (i % 2)
-        p = [f(a, ya, zs(ya) + za), f(b, ya, zs(ya) + zb), f(b, yb, zs(yb) + zb), f(a, yb, zs(yb) + za)]
-        u = m.r.random()
-        uv = [(u, v0), (u, v1), (u + (yb - ya) / 2, v1), (u + (yb - ya) / 2, v0)]
-        c = np.full(3, m.r.uniform(.78, 1.))
-        m.poly('wood', p, uv, None, c)
-        m.poly('wood', p[::-1], uv[::-1], None, c * .5)
+    reed_roof(m, f, L, W, zs)
 
 
 def roof_tank(city, m, o, A, L, W):

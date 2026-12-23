@@ -364,12 +364,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-124004.9,
-143226.0,
+124259.0,
+143191.0,
 815.0
 ],
 "extent": [
-1.86,
+1.94,
 0.6
 ],
 "height": null,
@@ -379,6 +379,24 @@
 },
 {
 "id": "tsonac/432324a98d89301b",
+"role": "planter",
+"building": null,
+"pos": [
+124224.0,
+143226.0,
+815.0
+],
+"extent": [
+1.79,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/7332f6931fc5dfdd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -396,7 +414,7 @@
 "note": null
 },
 {
-"id": "tsonac/7332f6931fc5dfdd",
+"id": "tsonac/b23141a535504064",
 "role": "planter",
 "building": null,
 "pos": [
@@ -414,7 +432,7 @@
 "note": null
 },
 {
-"id": "tsonac/b23141a535504064",
+"id": "tsonac/8845ffb41eed9e9e",
 "role": "planter",
 "building": null,
 "pos": [
@@ -432,7 +450,7 @@
 "note": null
 },
 {
-"id": "tsonac/8845ffb41eed9e9e",
+"id": "tsonac/c86a5ab817a0aba2",
 "role": "planter",
 "building": null,
 "pos": [
@@ -450,7 +468,7 @@
 "note": null
 },
 {
-"id": "tsonac/c86a5ab817a0aba2",
+"id": "tsonac/d159d2a0b89de37e",
 "role": "planter",
 "building": null,
 "pos": [
@@ -468,7 +486,7 @@
 "note": null
 },
 {
-"id": "tsonac/d159d2a0b89de37e",
+"id": "tsonac/f626f2041e9ef59d",
 "role": "planter",
 "building": null,
 "pos": [
@@ -486,34 +504,16 @@
 "note": null
 },
 {
-"id": "tsonac/f626f2041e9ef59d",
-"role": "planter",
-"building": null,
-"pos": [
-123588.8,
-146374.0,
-815.0
-],
-"extent": [
-2.3,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
 "id": "tsonac/5f95f4b2a10800fb",
 "role": "planter",
 "building": null,
 "pos": [
-124003.0,
-146409.0,
+123912.1,
+146374.0,
 815.0
 ],
 "extent": [
-2.47,
+1.82,
 0.6
 ],
 "height": null,
@@ -526,12 +526,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-123447.7,
-146810.0,
+124003.0,
+146736.0,
 815.0
 ],
 "extent": [
-2.42,
+1.28,
 0.6
 ],
 "height": null,
@@ -544,12 +544,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-123375.0,
-146409.0,
+123410.0,
+146810.0,
 815.0
 ],
 "extent": [
-2.44,
+1.74,
 0.6
 ],
 "height": null,
@@ -562,12 +562,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-123968.0,
-146374.0,
+123375.0,
+146667.2,
 815.0
 ],
 "extent": [
-1.3,
+1.32,
 0.6
 ],
 "height": null,
@@ -580,12 +580,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-124003.0,
-146409.0,
+123606.0,
+146374.0,
 815.0
 ],
 "extent": [
-2.21,
+1.23,
 0.6
 ],
 "height": null,
@@ -595,6 +595,24 @@
 },
 {
 "id": "tsonac/505aa88ad683b1c3",
+"role": "planter",
+"building": null,
+"pos": [
+124003.0,
+146409.0,
+815.0
+],
+"extent": [
+1.69,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/1ac9ddd9ca0fe6db",
 "role": "planter",
 "building": null,
 "pos": [
@@ -612,7 +630,7 @@
 "note": null
 },
 {
-"id": "tsonac/1ac9ddd9ca0fe6db",
+"id": "tsonac/aee2db8fd7c63254",
 "role": "planter",
 "building": null,
 "pos": [
@@ -630,7 +648,7 @@
 "note": null
 },
 {
-"id": "tsonac/aee2db8fd7c63254",
+"id": "tsonac/c0c234af0feb4526",
 "role": "planter",
 "building": null,
 "pos": [
@@ -648,7 +666,7 @@
 "note": null
 },
 {
-"id": "tsonac/c0c234af0feb4526",
+"id": "tsonac/f9bb3b2195350f85",
 "role": "planter",
 "building": null,
 "pos": [
@@ -666,7 +684,7 @@
 "note": null
 },
 {
-"id": "tsonac/f9bb3b2195350f85",
+"id": "tsonac/af5ee9d8cad60f71",
 "role": "planter",
 "building": null,
 "pos": [
@@ -684,7 +702,7 @@
 "note": null
 },
 {
-"id": "tsonac/af5ee9d8cad60f71",
+"id": "tsonac/7186705e10c7ee72",
 "role": "planter",
 "building": null,
 "pos": [
@@ -702,7 +720,7 @@
 "note": null
 },
 {
-"id": "tsonac/7186705e10c7ee72",
+"id": "tsonac/02a3662a1c7071cc",
 "role": "planter",
 "building": null,
 "pos": [
@@ -720,34 +738,16 @@
 "note": null
 },
 {
-"id": "tsonac/02a3662a1c7071cc",
-"role": "planter",
-"building": null,
-"pos": [
-124498.0,
-147590.0,
-1199.0
-],
-"extent": [
-1.64,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
 "id": "tsonac/ed2aa5ec20b76366",
 "role": "planter",
 "building": null,
 "pos": [
-125027.0,
-147983.6,
+124992.0,
+147590.0,
 1199.0
 ],
 "extent": [
-2.31,
+1.92,
 0.6
 ],
 "height": null,
@@ -760,12 +760,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-124992.0,
-148090.0,
+125027.0,
+147625.0,
 1199.0
 ],
 "extent": [
-1.26,
+2.25,
 0.6
 ],
 "height": null,
@@ -778,12 +778,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-124463.0,
-147625.0,
+124688.5,
+147590.0,
 1199.0
 ],
 "extent": [
-1.64,
+1.8,
 0.6
 ],
 "height": null,
@@ -796,30 +796,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-124992.0,
-147590.0,
-1199.0
-],
-"extent": [
-1.87,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/45a019ec3b102ef9",
-"role": "planter",
-"building": null,
-"pos": [
 125027.0,
-147625.0,
+147640.5,
 1199.0
 ],
 "extent": [
-1.76,
+1.79,
 0.6
 ],
 "height": null,
@@ -828,7 +810,7 @@
 "note": null
 },
 {
-"id": "tsonac/179554c37fc46425",
+"id": "tsonac/5f4024e980133c0a",
 "role": "shop shelf",
 "building": "MasonWest",
 "pos": [
@@ -846,7 +828,7 @@
 "note": null
 },
 {
-"id": "tsonac/b81e514ae182a9ae",
+"id": "tsonac/179554c37fc46425",
 "role": "shop shelf",
 "building": "MasonWest",
 "pos": [
@@ -864,7 +846,7 @@
 "note": null
 },
 {
-"id": "tsonac/4d79847e6ac36441",
+"id": "tsonac/b81e514ae182a9ae",
 "role": "shop shelf",
 "building": "MasonWest",
 "pos": [
@@ -882,7 +864,7 @@
 "note": null
 },
 {
-"id": "tsonac/0b5b08ba9ed956cf",
+"id": "tsonac/4d79847e6ac36441",
 "role": "shop shelf",
 "building": "MasonWest",
 "pos": [
@@ -900,7 +882,7 @@
 "note": null
 },
 {
-"id": "tsonac/009a4066077f49f9",
+"id": "tsonac/fb775f6eeae63ad3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -918,7 +900,7 @@
 "note": null
 },
 {
-"id": "tsonac/cc53cd30bae6bfeb",
+"id": "tsonac/009a4066077f49f9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -927,7 +909,25 @@
 815.0
 ],
 "extent": [
-2.34,
+2.07,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/cc53cd30bae6bfeb",
+"role": "planter",
+"building": null,
+"pos": [
+126109.2,
+146810.0,
+815.0
+],
+"extent": [
+1.29,
 0.6
 ],
 "height": null,
@@ -940,12 +940,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-126819.0,
+126063.0,
 146345.0,
 815.0
 ],
 "extent": [
-1.71,
+2.42,
 0.6
 ],
 "height": null,
@@ -959,47 +959,11 @@
 "building": null,
 "pos": [
 126098.0,
-146810.0,
-815.0
-],
-"extent": [
-1.82,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/2e20b3360d797d82",
-"role": "planter",
-"building": null,
-"pos": [
-126063.0,
-146387.5,
-815.0
-],
-"extent": [
-2.0,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/40838b277623f826",
-"role": "planter",
-"building": null,
-"pos": [
-126784.0,
 146310.0,
 815.0
 ],
 "extent": [
-1.81,
+1.34,
 0.6
 ],
 "height": null,
@@ -1008,7 +972,7 @@
 "note": null
 },
 {
-"id": "tsonac/ce63e6838245eaf1",
+"id": "tsonac/1f0ce411889773cb",
 "role": "smoke",
 "building": "Forge",
 "pos": [
@@ -1023,7 +987,7 @@
 "note": null
 },
 {
-"id": "tsonac/ddbb2238a26a8d86",
+"id": "tsonac/bfd0ba86d69545a9",
 "role": "fire",
 "building": "Forge",
 "pos": [
@@ -1038,7 +1002,7 @@
 "note": null
 },
 {
-"id": "tsonac/53c879914e6f9e41",
+"id": "tsonac/7d7e2436c52930ae",
 "role": "water",
 "building": null,
 "pos": [
@@ -1056,7 +1020,7 @@
 "note": "a rain cistern on a roof"
 },
 {
-"id": "tsonac/24f4e387c21f15c8",
+"id": "tsonac/dabcf7949ecba402",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1074,7 +1038,7 @@
 "note": null
 },
 {
-"id": "tsonac/f3622707d90b00cc",
+"id": "tsonac/025549d15be5e96b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1092,7 +1056,7 @@
 "note": null
 },
 {
-"id": "tsonac/0b0fc8a56db1ffe6",
+"id": "tsonac/24f4e387c21f15c8",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1110,7 +1074,7 @@
 "note": null
 },
 {
-"id": "tsonac/7c1b6c50543ab578",
+"id": "tsonac/f3622707d90b00cc",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1128,7 +1092,7 @@
 "note": null
 },
 {
-"id": "tsonac/c3d0413911b8cdfc",
+"id": "tsonac/0b0fc8a56db1ffe6",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1146,7 +1110,7 @@
 "note": null
 },
 {
-"id": "tsonac/678a6b2fe2f303e3",
+"id": "tsonac/7c1b6c50543ab578",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1164,7 +1128,7 @@
 "note": null
 },
 {
-"id": "tsonac/f3cfd42bacb4f939",
+"id": "tsonac/c3d0413911b8cdfc",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1182,7 +1146,7 @@
 "note": null
 },
 {
-"id": "tsonac/55f3383561048817",
+"id": "tsonac/d3f86b0058ab808a",
 "role": "water",
 "building": null,
 "pos": [
@@ -1200,7 +1164,7 @@
 "note": "a rain cistern on a roof"
 },
 {
-"id": "tsonac/faec4a8f99288ae6",
+"id": "tsonac/f3cfd42bacb4f939",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1218,7 +1182,7 @@
 "note": null
 },
 {
-"id": "tsonac/440b16e9dcb9e0b3",
+"id": "tsonac/1fa1df4a81b432dd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1236,7 +1200,7 @@
 "note": null
 },
 {
-"id": "tsonac/6ce19856004d846a",
+"id": "tsonac/faec4a8f99288ae6",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1254,7 +1218,7 @@
 "note": null
 },
 {
-"id": "tsonac/5d2bb81968023c99",
+"id": "tsonac/440b16e9dcb9e0b3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1272,7 +1236,7 @@
 "note": null
 },
 {
-"id": "tsonac/d0c48081177a70a1",
+"id": "tsonac/6ce19856004d846a",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1290,7 +1254,7 @@
 "note": null
 },
 {
-"id": "tsonac/638043d99e5b1569",
+"id": "tsonac/5d2bb81968023c99",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1308,7 +1272,7 @@
 "note": null
 },
 {
-"id": "tsonac/ab5d99ecd9e05712",
+"id": "tsonac/d0c48081177a70a1",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1326,7 +1290,7 @@
 "note": null
 },
 {
-"id": "tsonac/2c2375faba1f53f4",
+"id": "tsonac/638043d99e5b1569",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1344,7 +1308,7 @@
 "note": null
 },
 {
-"id": "tsonac/8650c5d01a9dd8fb",
+"id": "tsonac/ab5d99ecd9e05712",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1362,7 +1326,7 @@
 "note": null
 },
 {
-"id": "tsonac/d2b85955d2979262",
+"id": "tsonac/2c2375faba1f53f4",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1380,7 +1344,7 @@
 "note": null
 },
 {
-"id": "tsonac/7a2022278203e3b7",
+"id": "tsonac/8650c5d01a9dd8fb",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1398,7 +1362,7 @@
 "note": null
 },
 {
-"id": "tsonac/4cce0986ff80e01f",
+"id": "tsonac/d2b85955d2979262",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1416,7 +1380,7 @@
 "note": null
 },
 {
-"id": "tsonac/208998acc2a8e815",
+"id": "tsonac/7a2022278203e3b7",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1434,7 +1398,7 @@
 "note": null
 },
 {
-"id": "tsonac/2ecafd81de00876c",
+"id": "tsonac/4cce0986ff80e01f",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1452,7 +1416,7 @@
 "note": null
 },
 {
-"id": "tsonac/e07a216b57dfe203",
+"id": "tsonac/208998acc2a8e815",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1470,7 +1434,7 @@
 "note": null
 },
 {
-"id": "tsonac/13e37a41c212a07e",
+"id": "tsonac/2ecafd81de00876c",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1488,7 +1452,7 @@
 "note": null
 },
 {
-"id": "tsonac/f64b671e5b0dbecd",
+"id": "tsonac/e07a216b57dfe203",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1506,7 +1470,7 @@
 "note": null
 },
 {
-"id": "tsonac/ff6361a6ecfcd942",
+"id": "tsonac/13e37a41c212a07e",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1524,7 +1488,7 @@
 "note": null
 },
 {
-"id": "tsonac/2777b39aa1f62dad",
+"id": "tsonac/f64b671e5b0dbecd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1542,7 +1506,7 @@
 "note": null
 },
 {
-"id": "tsonac/4b5eb1f04448878d",
+"id": "tsonac/ff6361a6ecfcd942",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1560,7 +1524,7 @@
 "note": null
 },
 {
-"id": "tsonac/bbb5f7b79c75e90a",
+"id": "tsonac/2777b39aa1f62dad",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1578,7 +1542,7 @@
 "note": null
 },
 {
-"id": "tsonac/a206f1033e8c2502",
+"id": "tsonac/4b5eb1f04448878d",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1596,7 +1560,7 @@
 "note": null
 },
 {
-"id": "tsonac/a52b356c5fb934e3",
+"id": "tsonac/bbb5f7b79c75e90a",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1614,7 +1578,7 @@
 "note": null
 },
 {
-"id": "tsonac/06e2be8204d869bf",
+"id": "tsonac/123e1b9433bf4284",
 "role": "smoke",
 "building": "CookRow",
 "pos": [
@@ -1629,12 +1593,12 @@
 "note": null
 },
 {
-"id": "tsonac/cd50e2ae28638deb",
+"id": "tsonac/a52b356c5fb934e3",
 "role": "planter",
 "building": null,
 "pos": [
-127315.5,
-148270.0,
+127151.0,
+148259.5,
 1222.1
 ],
 "extent": [
@@ -1647,16 +1611,52 @@
 "note": null
 },
 {
-"id": "tsonac/162f1ecae1772d1a",
+"id": "tsonac/649641ee8ff504a5",
 "role": "planter",
 "building": null,
 "pos": [
-127424.0,
+127410.3,
 148102.0,
 1199.0
 ],
 "extent": [
-1.99,
+1.43,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/cd50e2ae28638deb",
+"role": "planter",
+"building": null,
+"pos": [
+127459.0,
+148137.0,
+1199.0
+],
+"extent": [
+1.49,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/162f1ecae1772d1a",
+"role": "planter",
+"building": null,
+"pos": [
+127250.7,
+148474.0,
+1199.0
+],
+"extent": [
+1.64,
 0.6
 ],
 "height": null,
@@ -1669,12 +1669,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-127459.0,
-148439.0,
+126703.0,
+148235.4,
 1199.0
 ],
 "extent": [
-1.87,
+2.32,
 0.6
 ],
 "height": null,
@@ -1688,11 +1688,11 @@
 "building": null,
 "pos": [
 127424.0,
-148474.0,
+148102.0,
 1199.0
 ],
 "extent": [
-1.45,
+2.1,
 0.6
 ],
 "height": null,
@@ -1705,12 +1705,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-126703.0,
+127459.0,
 148137.0,
 1199.0
 ],
 "extent": [
-2.0,
+2.37,
 0.6
 ],
 "height": null,
@@ -1720,42 +1720,6 @@
 },
 {
 "id": "tsonac/36afe5ab8e49db56",
-"role": "planter",
-"building": null,
-"pos": [
-126882.5,
-148102.0,
-1199.0
-],
-"extent": [
-2.41,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/ee2dd5ccfda06bca",
-"role": "planter",
-"building": null,
-"pos": [
-127459.0,
-148439.0,
-1199.0
-],
-"extent": [
-1.54,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/1385896aa31cb8cd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1773,7 +1737,7 @@
 "note": null
 },
 {
-"id": "tsonac/b1ece7564cf21468",
+"id": "tsonac/ee2dd5ccfda06bca",
 "role": "planter",
 "building": null,
 "pos": [
@@ -1782,7 +1746,43 @@
 1199.0
 ],
 "extent": [
-1.69,
+1.29,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/1385896aa31cb8cd",
+"role": "planter",
+"building": null,
+"pos": [
+128355.0,
+148529.4,
+1199.0
+],
+"extent": [
+1.59,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/b1ece7564cf21468",
+"role": "planter",
+"building": null,
+"pos": [
+127727.0,
+148280.7,
+1199.0
+],
+"extent": [
+2.38,
 0.6
 ],
 "height": null,
@@ -1795,12 +1795,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-128355.0,
-148137.0,
+127848.7,
+148102.0,
 1199.0
 ],
 "extent": [
-1.38,
+2.31,
 0.6
 ],
 "height": null,
@@ -1813,12 +1813,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-127727.0,
-148137.0,
+128355.0,
+148411.8,
 1199.0
 ],
 "extent": [
-2.07,
+2.0,
 0.6
 ],
 "height": null,
@@ -1831,12 +1831,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-128320.0,
-148102.0,
-1199.0
+129536.0,
+147526.0,
+815.0
 ],
 "extent": [
-1.71,
+1.24,
 0.6
 ],
 "height": null,
@@ -1849,12 +1849,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-128355.0,
-148559.4,
-1199.0
+129571.0,
+147863.0,
+815.0
 ],
 "extent": [
-1.8,
+1.41,
 0.6
 ],
 "height": null,
@@ -1867,12 +1867,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-129514.8,
-147526.0,
+129536.0,
+147898.0,
 815.0
 ],
 "extent": [
-2.32,
+2.46,
 0.6
 ],
 "height": null,
@@ -1885,12 +1885,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-129571.0,
-147561.0,
+129135.0,
+147642.3,
 815.0
 ],
 "extent": [
-1.52,
+2.45,
 0.6
 ],
 "height": null,
@@ -1903,12 +1903,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-129220.1,
-147898.0,
+129428.4,
+147526.0,
 815.0
 ],
 "extent": [
-1.85,
+2.35,
 0.6
 ],
 "height": null,
@@ -1921,48 +1921,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-129135.0,
-147643.7,
-815.0
-],
-"extent": [
-2.09,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/46fffe962df5db6d",
-"role": "planter",
-"building": null,
-"pos": [
-129536.0,
-147526.0,
-815.0
-],
-"extent": [
-1.42,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/cd6caa2c169b4d45",
-"role": "planter",
-"building": null,
-"pos": [
 129571.0,
-147708.1,
+147561.0,
 815.0
 ],
 "extent": [
-1.98,
+1.28,
 0.6
 ],
 "height": null,
@@ -1971,7 +1935,7 @@
 "note": null
 },
 {
-"id": "tsonac/1fe2a69bb2a90a75",
+"id": "tsonac/630f96ba26bf3f00",
 "role": "smoke",
 "building": "SmokeHouse",
 "pos": [
@@ -1986,7 +1950,7 @@
 "note": null
 },
 {
-"id": "tsonac/de53068693941752",
+"id": "tsonac/cd6caa2c169b4d45",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2004,7 +1968,7 @@
 "note": null
 },
 {
-"id": "tsonac/3d39bb3c06d3ac2c",
+"id": "tsonac/86c7e4496c58aa62",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2022,7 +1986,7 @@
 "note": null
 },
 {
-"id": "tsonac/6ad5954117f2b6bd",
+"id": "tsonac/de53068693941752",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2040,7 +2004,7 @@
 "note": null
 },
 {
-"id": "tsonac/e94f9331793af2b7",
+"id": "tsonac/3d39bb3c06d3ac2c",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2058,7 +2022,7 @@
 "note": null
 },
 {
-"id": "tsonac/6ad91512279abb21",
+"id": "tsonac/6ad5954117f2b6bd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2076,7 +2040,7 @@
 "note": null
 },
 {
-"id": "tsonac/f79ebb0617af1d08",
+"id": "tsonac/e94f9331793af2b7",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2094,7 +2058,7 @@
 "note": null
 },
 {
-"id": "tsonac/cb370345342cae37",
+"id": "tsonac/6ad91512279abb21",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2112,16 +2076,52 @@
 "note": null
 },
 {
+"id": "tsonac/f79ebb0617af1d08",
+"role": "planter",
+"building": null,
+"pos": [
+130968.4,
+147526.0,
+815.0
+],
+"extent": [
+2.03,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/cb370345342cae37",
+"role": "planter",
+"building": null,
+"pos": [
+131043.0,
+147619.5,
+815.0
+],
+"extent": [
+1.82,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
 "id": "tsonac/95d7e9f8a739cb1f",
 "role": "planter",
 "building": null,
 "pos": [
 131008.0,
-147526.0,
+147898.0,
 815.0
 ],
 "extent": [
-2.19,
+1.59,
 0.6
 ],
 "height": null,
@@ -2134,12 +2134,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-131043.0,
-147863.0,
+130607.0,
+147592.1,
 815.0
 ],
 "extent": [
-1.4,
+1.64,
 0.6
 ],
 "height": null,
@@ -2152,12 +2152,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-131008.0,
-147898.0,
+130664.8,
+147526.0,
 815.0
 ],
 "extent": [
-2.04,
+1.56,
 0.6
 ],
 "height": null,
@@ -2170,12 +2170,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-130607.0,
-147600.2,
+131043.0,
+147566.2,
 815.0
 ],
 "extent": [
-1.43,
+1.62,
 0.6
 ],
 "height": null,
@@ -2185,42 +2185,6 @@
 },
 {
 "id": "tsonac/8b0646e0b80040b3",
-"role": "planter",
-"building": null,
-"pos": [
-130642.0,
-147526.0,
-815.0
-],
-"extent": [
-2.1,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/f40da75532745710",
-"role": "planter",
-"building": null,
-"pos": [
-131043.0,
-147863.0,
-815.0
-],
-"extent": [
-1.33,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/93f20690185d81de",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2238,7 +2202,7 @@
 "note": null
 },
 {
-"id": "tsonac/a16b2acac5de6ecb",
+"id": "tsonac/f40da75532745710",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2256,7 +2220,7 @@
 "note": null
 },
 {
-"id": "tsonac/9e3fd7ec2d3b7d6c",
+"id": "tsonac/93f20690185d81de",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2274,7 +2238,7 @@
 "note": null
 },
 {
-"id": "tsonac/02dc9ca478c08fba",
+"id": "tsonac/a16b2acac5de6ecb",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2292,7 +2256,7 @@
 "note": null
 },
 {
-"id": "tsonac/048163245644896a",
+"id": "tsonac/61fa9f3064603408",
 "role": "smoke",
 "building": "CarversYard",
 "pos": [
@@ -2307,7 +2271,7 @@
 "note": null
 },
 {
-"id": "tsonac/958e545aaad57eb0",
+"id": "tsonac/949b36901cb0d6e9",
 "role": "fire",
 "building": "CarversYard",
 "pos": [
@@ -2322,7 +2286,7 @@
 "note": null
 },
 {
-"id": "tsonac/8dcc13b173e8f508",
+"id": "tsonac/fc59edbbc693ce7d",
 "role": "water",
 "building": null,
 "pos": [
@@ -2340,7 +2304,7 @@
 "note": "a rain cistern on a roof"
 },
 {
-"id": "tsonac/ca6ccc9d1f721376",
+"id": "tsonac/23c34375bf4a5d32",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2358,7 +2322,7 @@
 "note": null
 },
 {
-"id": "tsonac/2b622d0044292895",
+"id": "tsonac/e9ab31b06baaf0b3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2376,7 +2340,7 @@
 "note": null
 },
 {
-"id": "tsonac/c513d0f2938f3e10",
+"id": "tsonac/ca6ccc9d1f721376",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2394,7 +2358,7 @@
 "note": null
 },
 {
-"id": "tsonac/3fa5dce647117183",
+"id": "tsonac/2b622d0044292895",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2412,7 +2376,7 @@
 "note": null
 },
 {
-"id": "tsonac/d9fccae8e9bf5d64",
+"id": "tsonac/c513d0f2938f3e10",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2430,7 +2394,7 @@
 "note": null
 },
 {
-"id": "tsonac/0573b3a671acb3d4",
+"id": "tsonac/3fa5dce647117183",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2448,7 +2412,7 @@
 "note": null
 },
 {
-"id": "tsonac/09db1d4c925d15cc",
+"id": "tsonac/d9fccae8e9bf5d64",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2466,12 +2430,12 @@
 "note": null
 },
 {
-"id": "tsonac/d2ac539d521cf3b4",
+"id": "tsonac/0573b3a671acb3d4",
 "role": "planter",
 "building": null,
 "pos": [
 129059.0,
-146331.1,
+146217.0,
 687.0
 ],
 "extent": [
@@ -2484,16 +2448,16 @@
 "note": null
 },
 {
-"id": "tsonac/dd93ca50af9075cf",
+"id": "tsonac/09db1d4c925d15cc",
 "role": "planter",
 "building": null,
 "pos": [
-128997.9,
+129024.0,
 146182.0,
 687.0
 ],
 "extent": [
-2.2,
+1.52,
 0.6
 ],
 "height": null,
@@ -2502,16 +2466,16 @@
 "note": null
 },
 {
-"id": "tsonac/1ed6426ceada1cc9",
+"id": "tsonac/d2ac539d521cf3b4",
 "role": "planter",
 "building": null,
 "pos": [
 129059.0,
-146320.7,
+146217.0,
 687.0
 ],
 "extent": [
-1.36,
+2.32,
 0.6
 ],
 "height": null,
@@ -2520,7 +2484,7 @@
 "note": null
 },
 {
-"id": "tsonac/e49f04c7eb9db723",
+"id": "tsonac/dd93ca50af9075cf",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2538,16 +2502,52 @@
 "note": null
 },
 {
-"id": "tsonac/862645bf1e27778c",
+"id": "tsonac/1ed6426ceada1cc9",
 "role": "planter",
 "building": null,
 "pos": [
-128606.8,
+128960.0,
 145222.0,
 687.0
 ],
 "extent": [
-1.27,
+2.23,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/e49f04c7eb9db723",
+"role": "planter",
+"building": null,
+"pos": [
+128995.0,
+145364.0,
+687.0
+],
+"extent": [
+1.65,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/862645bf1e27778c",
+"role": "planter",
+"building": null,
+"pos": [
+128960.0,
+145222.0,
+687.0
+],
+"extent": [
+1.73,
 0.6
 ],
 "height": null,
@@ -2561,29 +2561,11 @@
 "building": null,
 "pos": [
 128995.0,
-145421.8,
-687.0
-],
-"extent": [
-2.01,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/74fb2cd9f6c6c1d0",
-"role": "planter",
-"building": null,
-"pos": [
-128239.0,
 145257.0,
 687.0
 ],
 "extent": [
-2.21,
+2.34,
 0.6
 ],
 "height": null,
@@ -2592,43 +2574,7 @@
 "note": null
 },
 {
-"id": "tsonac/bd832e22462321fe",
-"role": "planter",
-"building": null,
-"pos": [
-128274.0,
-145222.0,
-687.0
-],
-"extent": [
-2.29,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/ef02bd354acde43b",
-"role": "planter",
-"building": null,
-"pos": [
-128995.0,
-145559.5,
-687.0
-],
-"extent": [
-1.96,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/2dc50b75fb8380ae",
+"id": "tsonac/da192efcf9c350d2",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2646,7 +2592,7 @@
 "note": null
 },
 {
-"id": "tsonac/deb9e3b80d2b3db9",
+"id": "tsonac/6404dbd2e424648e",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2664,7 +2610,7 @@
 "note": null
 },
 {
-"id": "tsonac/05373139bcc17586",
+"id": "tsonac/b64275d4b94bbee5",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2682,7 +2628,7 @@
 "note": null
 },
 {
-"id": "tsonac/9994977871f16179",
+"id": "tsonac/2dc50b75fb8380ae",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2700,7 +2646,7 @@
 "note": null
 },
 {
-"id": "tsonac/1baa2079aef23a98",
+"id": "tsonac/deb9e3b80d2b3db9",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2718,7 +2664,7 @@
 "note": null
 },
 {
-"id": "tsonac/73fcf6c9872d445c",
+"id": "tsonac/05373139bcc17586",
 "role": "market stall",
 "building": "LowerMarket",
 "pos": [
@@ -2736,7 +2682,7 @@
 "note": null
 },
 {
-"id": "tsonac/8791f6d9c63ee857",
+"id": "tsonac/e2ca6b3153d395d8",
 "role": "water",
 "building": null,
 "pos": [
@@ -2754,7 +2700,7 @@
 "note": "a rain cistern on a roof"
 },
 {
-"id": "tsonac/cb6297075748a672",
+"id": "tsonac/70ff4499d9cdc359",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2772,7 +2718,7 @@
 "note": null
 },
 {
-"id": "tsonac/26015035ee016a19",
+"id": "tsonac/6bf2f05acb745dc6",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2790,7 +2736,7 @@
 "note": null
 },
 {
-"id": "tsonac/8df60cb0992ddc29",
+"id": "tsonac/431c568d49ad85e4",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2808,7 +2754,7 @@
 "note": null
 },
 {
-"id": "tsonac/42e22fc3cd61a0ae",
+"id": "tsonac/cb6297075748a672",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2826,7 +2772,7 @@
 "note": null
 },
 {
-"id": "tsonac/d46c272cf8742ad8",
+"id": "tsonac/26015035ee016a19",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2844,7 +2790,7 @@
 "note": null
 },
 {
-"id": "tsonac/3ad2a86110d56360",
+"id": "tsonac/8df60cb0992ddc29",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2862,7 +2808,7 @@
 "note": null
 },
 {
-"id": "tsonac/bde9c727d9fa1aa4",
+"id": "tsonac/42e22fc3cd61a0ae",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2880,7 +2826,7 @@
 "note": null
 },
 {
-"id": "tsonac/d53af0745fe51de4",
+"id": "tsonac/d46c272cf8742ad8",
 "role": "planter",
 "building": null,
 "pos": [
@@ -2898,12 +2844,12 @@
 "note": null
 },
 {
-"id": "tsonac/1f641027578d867f",
+"id": "tsonac/3ad2a86110d56360",
 "role": "planter",
 "building": null,
 "pos": [
-128111.0,
-142726.5,
+128100.5,
+142807.0,
 710.1
 ],
 "extent": [
@@ -2916,16 +2862,70 @@
 "note": null
 },
 {
-"id": "tsonac/9f769aa9775a552f",
+"id": "tsonac/bde9c727d9fa1aa4",
 "role": "planter",
 "building": null,
 "pos": [
-127698.0,
+128384.0,
 142534.0,
 687.0
 ],
 "extent": [
-2.11,
+1.54,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/d53af0745fe51de4",
+"role": "planter",
+"building": null,
+"pos": [
+128419.0,
+142999.0,
+687.0
+],
+"extent": [
+2.03,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/1f641027578d867f",
+"role": "planter",
+"building": null,
+"pos": [
+127698.0,
+143034.0,
+687.0
+],
+"extent": [
+1.99,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/9f769aa9775a552f",
+"role": "planter",
+"building": null,
+"pos": [
+127663.0,
+142569.0,
+687.0
+],
+"extent": [
+2.44,
 0.6
 ],
 "height": null,
@@ -2938,12 +2938,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-128419.0,
-142999.0,
+128104.9,
+142534.0,
 687.0
 ],
 "extent": [
-2.2,
+2.34,
 0.6
 ],
 "height": null,
@@ -2956,12 +2956,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-127698.0,
-143034.0,
+128419.0,
+142999.0,
 687.0
 ],
 "extent": [
-1.85,
+2.17,
 0.6
 ],
 "height": null,
@@ -2974,61 +2974,7 @@
 "role": "planter",
 "building": null,
 "pos": [
-127663.0,
-142569.0,
-687.0
-],
-"extent": [
-1.44,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/81a7292ba0e11ef6",
-"role": "planter",
-"building": null,
-"pos": [
-127887.5,
-142534.0,
-687.0
-],
-"extent": [
-2.37,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/5f7fd345a3d4a8a9",
-"role": "planter",
-"building": null,
-"pos": [
-128419.0,
-142569.0,
-687.0
-],
-"extent": [
-1.68,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/78e0357c9e239222",
-"role": "planter",
-"building": null,
-"pos": [
-129577.5,
+129612.5,
 143121.0,
 710.1
 ],
@@ -3042,16 +2988,70 @@
 "note": null
 },
 {
-"id": "tsonac/8111277270ffb606",
+"id": "tsonac/81a7292ba0e11ef6",
 "role": "planter",
 "building": null,
 "pos": [
-129984.0,
+129490.0,
 142918.0,
 687.0
 ],
 "extent": [
-2.15,
+1.54,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/5f7fd345a3d4a8a9",
+"role": "planter",
+"building": null,
+"pos": [
+130019.0,
+143152.0,
+687.0
+],
+"extent": [
+2.41,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/78e0357c9e239222",
+"role": "planter",
+"building": null,
+"pos": [
+129951.3,
+143290.0,
+687.0
+],
+"extent": [
+2.24,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": null
+},
+{
+"id": "tsonac/8111277270ffb606",
+"role": "planter",
+"building": null,
+"pos": [
+129455.0,
+143063.1,
+687.0
+],
+"extent": [
+1.46,
 0.6
 ],
 "height": null,
@@ -3064,12 +3064,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-130019.0,
-142953.0,
+129664.8,
+142918.0,
 687.0
 ],
 "extent": [
-1.56,
+1.36,
 0.6
 ],
 "height": null,
@@ -3082,66 +3082,12 @@
 "role": "planter",
 "building": null,
 "pos": [
-129984.0,
-143290.0,
-687.0
-],
-"extent": [
-1.67,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/bf27a99d61b8f9a5",
-"role": "planter",
-"building": null,
-"pos": [
-129455.0,
-142953.0,
-687.0
-],
-"extent": [
-2.38,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/bde61c53d8fae52c",
-"role": "planter",
-"building": null,
-"pos": [
-129490.0,
-142918.0,
-687.0
-],
-"extent": [
-1.85,
-0.6
-],
-"height": null,
-"yaw": null,
-"bounds": null,
-"note": null
-},
-{
-"id": "tsonac/15397820a497ee8c",
-"role": "planter",
-"building": null,
-"pos": [
 130019.0,
-143255.0,
+143167.5,
 687.0
 ],
 "extent": [
-1.74,
+2.28,
 0.6
 ],
 "height": null,
@@ -3150,7 +3096,7 @@
 "note": null
 },
 {
-"id": "tsonac/2cffed77ac5ec30a",
+"id": "tsonac/15e93562d743b50d",
 "role": "shop shelf",
 "building": "SapSeller",
 "pos": [
@@ -3168,7 +3114,7 @@
 "note": null
 },
 {
-"id": "tsonac/9401ecf9284ae7fb",
+"id": "tsonac/cf2d44ecea4c2f90",
 "role": "shop shelf",
 "building": "SapSeller",
 "pos": [
@@ -3186,7 +3132,7 @@
 "note": null
 },
 {
-"id": "tsonac/3d0ef50081604221",
+"id": "tsonac/1c386867191b0ed4",
 "role": "shop shelf",
 "building": "SapSeller",
 "pos": [
@@ -3204,7 +3150,7 @@
 "note": null
 },
 {
-"id": "tsonac/697fe9865701b37e",
+"id": "tsonac/b85b8add22781f86",
 "role": "water",
 "building": null,
 "pos": [
@@ -3222,7 +3168,7 @@
 "note": "a rain cistern on a roof"
 },
 {
-"id": "tsonac/bbda88cd374f32c3",
+"id": "tsonac/9fce12166969f4c3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3240,7 +3186,7 @@
 "note": null
 },
 {
-"id": "tsonac/56c8e04a1273323b",
+"id": "tsonac/2335e77713bfb15c",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3258,7 +3204,7 @@
 "note": null
 },
 {
-"id": "tsonac/e3585a2ec07decc5",
+"id": "tsonac/4545ad4e2eba22c0",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3276,7 +3222,7 @@
 "note": null
 },
 {
-"id": "tsonac/ab23af9d7f14a250",
+"id": "tsonac/bbda88cd374f32c3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3294,7 +3240,7 @@
 "note": null
 },
 {
-"id": "tsonac/b47da3ac9fea52e9",
+"id": "tsonac/56c8e04a1273323b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3312,7 +3258,7 @@
 "note": null
 },
 {
-"id": "tsonac/18d52ea04e6bd5de",
+"id": "tsonac/e3585a2ec07decc5",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3330,7 +3276,7 @@
 "note": null
 },
 {
-"id": "tsonac/a35d518aecc490e9",
+"id": "tsonac/ab23af9d7f14a250",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3348,7 +3294,7 @@
 "note": null
 },
 {
-"id": "tsonac/e45fc4144c2df032",
+"id": "tsonac/b47da3ac9fea52e9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3366,7 +3312,7 @@
 "note": null
 },
 {
-"id": "tsonac/1b79d0a82c8bd1cb",
+"id": "tsonac/18d52ea04e6bd5de",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3384,7 +3330,7 @@
 "note": null
 },
 {
-"id": "tsonac/c547965e99f25c32",
+"id": "tsonac/a35d518aecc490e9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3402,7 +3348,7 @@
 "note": null
 },
 {
-"id": "tsonac/332bc2be00848b8b",
+"id": "tsonac/e45fc4144c2df032",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3420,7 +3366,7 @@
 "note": null
 },
 {
-"id": "tsonac/3c2effbbbdbbe6c1",
+"id": "tsonac/1b79d0a82c8bd1cb",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3438,7 +3384,7 @@
 "note": null
 },
 {
-"id": "tsonac/ab7e9871883aa2e5",
+"id": "tsonac/c547965e99f25c32",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3456,7 +3402,7 @@
 "note": null
 },
 {
-"id": "tsonac/17b43857e6773418",
+"id": "tsonac/332bc2be00848b8b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3474,7 +3420,7 @@
 "note": null
 },
 {
-"id": "tsonac/3a553cbcd1812acd",
+"id": "tsonac/3c2effbbbdbbe6c1",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3492,7 +3438,7 @@
 "note": null
 },
 {
-"id": "tsonac/0debfb7a7546cd69",
+"id": "tsonac/ab7e9871883aa2e5",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3510,7 +3456,7 @@
 "note": null
 },
 {
-"id": "tsonac/e838a902a3eba419",
+"id": "tsonac/17b43857e6773418",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3528,7 +3474,7 @@
 "note": null
 },
 {
-"id": "tsonac/0a5a7335a08e8133",
+"id": "tsonac/3a553cbcd1812acd",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3546,7 +3492,7 @@
 "note": null
 },
 {
-"id": "tsonac/463261c9b9eeda52",
+"id": "tsonac/0debfb7a7546cd69",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3564,7 +3510,7 @@
 "note": null
 },
 {
-"id": "tsonac/c9925c5592668caf",
+"id": "tsonac/e838a902a3eba419",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3582,7 +3528,7 @@
 "note": null
 },
 {
-"id": "tsonac/f7681f8d8ec131d3",
+"id": "tsonac/0a5a7335a08e8133",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3600,7 +3546,7 @@
 "note": null
 },
 {
-"id": "tsonac/0293b13a5cd56e54",
+"id": "tsonac/463261c9b9eeda52",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3618,7 +3564,7 @@
 "note": null
 },
 {
-"id": "tsonac/4ae3236009af1012",
+"id": "tsonac/c9925c5592668caf",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3636,7 +3582,7 @@
 "note": null
 },
 {
-"id": "tsonac/d2b462c05282d6bb",
+"id": "tsonac/f7681f8d8ec131d3",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3654,7 +3600,7 @@
 "note": null
 },
 {
-"id": "tsonac/c38d7ae425d3620f",
+"id": "tsonac/0293b13a5cd56e54",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3672,7 +3618,7 @@
 "note": null
 },
 {
-"id": "tsonac/58758a81b2d4225a",
+"id": "tsonac/4ae3236009af1012",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3690,7 +3636,7 @@
 "note": null
 },
 {
-"id": "tsonac/f33a1b0b56c1df0b",
+"id": "tsonac/d2b462c05282d6bb",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3708,7 +3654,7 @@
 "note": null
 },
 {
-"id": "tsonac/1d5f7cb62e29d66e",
+"id": "tsonac/c38d7ae425d3620f",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3726,7 +3672,7 @@
 "note": null
 },
 {
-"id": "tsonac/186559d5de3702d9",
+"id": "tsonac/58758a81b2d4225a",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3744,7 +3690,7 @@
 "note": null
 },
 {
-"id": "tsonac/82c45e9df677af48",
+"id": "tsonac/f33a1b0b56c1df0b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3762,7 +3708,7 @@
 "note": null
 },
 {
-"id": "tsonac/4943dd81b935b05d",
+"id": "tsonac/1d5f7cb62e29d66e",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3780,7 +3726,7 @@
 "note": null
 },
 {
-"id": "tsonac/2f04a769dc5ae28f",
+"id": "tsonac/186559d5de3702d9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3798,7 +3744,7 @@
 "note": null
 },
 {
-"id": "tsonac/0c644699d0808100",
+"id": "tsonac/82c45e9df677af48",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3816,7 +3762,7 @@
 "note": null
 },
 {
-"id": "tsonac/e91917a3d8faec0f",
+"id": "tsonac/4943dd81b935b05d",
 "role": "planter",
 "building": null,
 "pos": [
@@ -3834,7 +3780,7 @@
 "note": null
 },
 {
-"id": "tsonac/9a6284e9de31a1cb",
+"id": "tsonac/7ff8db238d7bd74b",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3858,7 +3804,7 @@
 "note": null
 },
 {
-"id": "tsonac/20e2d8141433990f",
+"id": "tsonac/28f8f83f986e772c",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3882,7 +3828,7 @@
 "note": null
 },
 {
-"id": "tsonac/50600b04a95d301f",
+"id": "tsonac/48b837841fbe199f",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3906,7 +3852,7 @@
 "note": null
 },
 {
-"id": "tsonac/f2f69277e4ceece9",
+"id": "tsonac/9a6284e9de31a1cb",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3930,7 +3876,7 @@
 "note": null
 },
 {
-"id": "tsonac/a5826c102416e55a",
+"id": "tsonac/20e2d8141433990f",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3954,7 +3900,7 @@
 "note": null
 },
 {
-"id": "tsonac/f302e1e30638a47b",
+"id": "tsonac/50600b04a95d301f",
 "role": "planting",
 "building": null,
 "pos": [
@@ -3978,7 +3924,7 @@
 "note": null
 },
 {
-"id": "tsonac/c290ad9e1bb7eb41",
+"id": "tsonac/f2f69277e4ceece9",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4002,7 +3948,7 @@
 "note": null
 },
 {
-"id": "tsonac/5e51bbfd8285b390",
+"id": "tsonac/a5826c102416e55a",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4026,7 +3972,7 @@
 "note": null
 },
 {
-"id": "tsonac/5853467654923879",
+"id": "tsonac/f302e1e30638a47b",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4050,7 +3996,7 @@
 "note": null
 },
 {
-"id": "tsonac/ad9da5e3253d8b43",
+"id": "tsonac/c290ad9e1bb7eb41",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4074,7 +4020,7 @@
 "note": null
 },
 {
-"id": "tsonac/5243de95d9719692",
+"id": "tsonac/5e51bbfd8285b390",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4098,7 +4044,7 @@
 "note": null
 },
 {
-"id": "tsonac/d1d630e29d002414",
+"id": "tsonac/5853467654923879",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4122,7 +4068,7 @@
 "note": null
 },
 {
-"id": "tsonac/9f70fa3194215d7f",
+"id": "tsonac/ad9da5e3253d8b43",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4146,7 +4092,7 @@
 "note": null
 },
 {
-"id": "tsonac/ee4b3f1fd0973a07",
+"id": "tsonac/5243de95d9719692",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4170,7 +4116,7 @@
 "note": null
 },
 {
-"id": "tsonac/80df29017fec94b5",
+"id": "tsonac/d1d630e29d002414",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4194,7 +4140,7 @@
 "note": null
 },
 {
-"id": "tsonac/f742fc555313eaa7",
+"id": "tsonac/9f70fa3194215d7f",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4218,7 +4164,7 @@
 "note": null
 },
 {
-"id": "tsonac/f90bb3cedb9d740b",
+"id": "tsonac/ee4b3f1fd0973a07",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4242,7 +4188,7 @@
 "note": null
 },
 {
-"id": "tsonac/0ba33b3425fc4d2a",
+"id": "tsonac/80df29017fec94b5",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4266,7 +4212,7 @@
 "note": null
 },
 {
-"id": "tsonac/1734c003325bf04b",
+"id": "tsonac/f742fc555313eaa7",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4290,7 +4236,7 @@
 "note": null
 },
 {
-"id": "tsonac/8a4f267e30761c2a",
+"id": "tsonac/f90bb3cedb9d740b",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4314,7 +4260,7 @@
 "note": null
 },
 {
-"id": "tsonac/0a9f7206caca6ba0",
+"id": "tsonac/0ba33b3425fc4d2a",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4338,7 +4284,7 @@
 "note": null
 },
 {
-"id": "tsonac/f871778f21ff604e",
+"id": "tsonac/1734c003325bf04b",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4362,7 +4308,7 @@
 "note": null
 },
 {
-"id": "tsonac/43e668eeac4270fc",
+"id": "tsonac/8a4f267e30761c2a",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4386,7 +4332,7 @@
 "note": null
 },
 {
-"id": "tsonac/bb9a6f97046816df",
+"id": "tsonac/0a9f7206caca6ba0",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4410,7 +4356,7 @@
 "note": null
 },
 {
-"id": "tsonac/104a6c3593306f62",
+"id": "tsonac/f871778f21ff604e",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4434,7 +4380,7 @@
 "note": null
 },
 {
-"id": "tsonac/f4f0209031bda5d8",
+"id": "tsonac/43e668eeac4270fc",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4458,7 +4404,7 @@
 "note": null
 },
 {
-"id": "tsonac/d497afd020cd6259",
+"id": "tsonac/bb9a6f97046816df",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4482,7 +4428,7 @@
 "note": null
 },
 {
-"id": "tsonac/9e4353d0ad35f10d",
+"id": "tsonac/104a6c3593306f62",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4506,7 +4452,7 @@
 "note": null
 },
 {
-"id": "tsonac/e3449fda7d1c6982",
+"id": "tsonac/f4f0209031bda5d8",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4530,7 +4476,7 @@
 "note": null
 },
 {
-"id": "tsonac/e086b5e0ef1e5364",
+"id": "tsonac/d497afd020cd6259",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4554,7 +4500,7 @@
 "note": null
 },
 {
-"id": "tsonac/61f883e9ae8ffca5",
+"id": "tsonac/9e4353d0ad35f10d",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4578,7 +4524,7 @@
 "note": null
 },
 {
-"id": "tsonac/4644fdfb41fe88b6",
+"id": "tsonac/e3449fda7d1c6982",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4602,7 +4548,7 @@
 "note": null
 },
 {
-"id": "tsonac/d6925c6de0e4ecb3",
+"id": "tsonac/e086b5e0ef1e5364",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4626,7 +4572,7 @@
 "note": null
 },
 {
-"id": "tsonac/08dedf8b6189508e",
+"id": "tsonac/61f883e9ae8ffca5",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4650,7 +4596,7 @@
 "note": null
 },
 {
-"id": "tsonac/acdae7a9fde5c0a2",
+"id": "tsonac/4644fdfb41fe88b6",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4674,7 +4620,7 @@
 "note": null
 },
 {
-"id": "tsonac/d6799d17fec80ef8",
+"id": "tsonac/d6925c6de0e4ecb3",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4698,7 +4644,7 @@
 "note": null
 },
 {
-"id": "tsonac/4a014b97b9fc90db",
+"id": "tsonac/08dedf8b6189508e",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4722,7 +4668,7 @@
 "note": null
 },
 {
-"id": "tsonac/c1faa4aad86547f4",
+"id": "tsonac/acdae7a9fde5c0a2",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4746,7 +4692,7 @@
 "note": null
 },
 {
-"id": "tsonac/47015f89eb02b1e9",
+"id": "tsonac/d6799d17fec80ef8",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4770,7 +4716,7 @@
 "note": null
 },
 {
-"id": "tsonac/6c6a17f451c0145c",
+"id": "tsonac/4a014b97b9fc90db",
 "role": "planting",
 "building": null,
 "pos": [
@@ -4794,7 +4740,7 @@
 "note": null
 },
 {
-"id": "tsonac/1032a1c7b5f1236d",
+"id": "tsonac/712bb15fa546c9fc",
 "role": "hist",
 "building": null,
 "pos": [
@@ -4812,7 +4758,7 @@
 "note": "the sleeping Hist; keep the crown within 8 m so the portal shows under it"
 },
 {
-"id": "tsonac/3d44ec77e184a9f5",
+"id": "tsonac/fd6cf15240ccb684",
 "role": "tree",
 "building": null,
 "pos": [
@@ -4830,7 +4776,7 @@
 "note": "a great root-tree"
 },
 {
-"id": "tsonac/b55da8d744adc288",
+"id": "tsonac/e445a71aaf846c05",
 "role": "rootworm",
 "building": null,
 "pos": [
@@ -4848,7 +4794,7 @@
 "note": "mud, bubbles and the worm"
 },
 {
-"id": "tsonac/5a6479f8dd466eee",
+"id": "tsonac/d15532f0c69ae4f6",
 "role": "stone stack",
 "building": null,
 "pos": [
@@ -4866,7 +4812,7 @@
 "note": null
 },
 {
-"id": "tsonac/7d499f070edf5488",
+"id": "tsonac/69f4204fe24a43f0",
 "role": "stone stack",
 "building": null,
 "pos": [
@@ -4884,7 +4830,7 @@
 "note": null
 },
 {
-"id": "tsonac/a2b86ee1f42b1a9d",
+"id": "tsonac/93de2643b97d0fa2",
 "role": "stone stack",
 "building": null,
 "pos": [
@@ -4902,7 +4848,7 @@
 "note": null
 },
 {
-"id": "tsonac/a3c70ac3388840b5",
+"id": "tsonac/74936a157e133074",
 "role": "planter",
 "building": null,
 "pos": [
@@ -4920,7 +4866,7 @@
 "note": null
 },
 {
-"id": "tsonac/a202da2eafb593fe",
+"id": "tsonac/0c4e4a53aab3fee2",
 "role": "planter",
 "building": null,
 "pos": [
@@ -4938,7 +4884,7 @@
 "note": null
 },
 {
-"id": "tsonac/6339154bd9d2afc9",
+"id": "tsonac/29e5516559b35a44",
 "role": "planter",
 "building": null,
 "pos": [
@@ -4956,7 +4902,7 @@
 "note": null
 },
 {
-"id": "tsonac/fff394adee563412",
+"id": "tsonac/a3c70ac3388840b5",
 "role": "planter",
 "building": null,
 "pos": [
@@ -4974,7 +4920,7 @@
 "note": null
 },
 {
-"id": "tsonac/aa424bbcc8a153da",
+"id": "tsonac/a202da2eafb593fe",
 "role": "planter",
 "building": null,
 "pos": [
@@ -4992,7 +4938,7 @@
 "note": null
 },
 {
-"id": "tsonac/36d701d172caae99",
+"id": "tsonac/6339154bd9d2afc9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5010,7 +4956,7 @@
 "note": null
 },
 {
-"id": "tsonac/8f93b747ea7aeb4a",
+"id": "tsonac/fff394adee563412",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5028,7 +4974,7 @@
 "note": null
 },
 {
-"id": "tsonac/64c2acaf457f7dbb",
+"id": "tsonac/aa424bbcc8a153da",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5046,7 +4992,7 @@
 "note": null
 },
 {
-"id": "tsonac/efe06e0105931a68",
+"id": "tsonac/36d701d172caae99",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5064,7 +5010,7 @@
 "note": null
 },
 {
-"id": "tsonac/98627f0ade67072e",
+"id": "tsonac/8f93b747ea7aeb4a",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5082,7 +5028,7 @@
 "note": null
 },
 {
-"id": "tsonac/d43786912ab5bb8a",
+"id": "tsonac/64c2acaf457f7dbb",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5100,7 +5046,7 @@
 "note": null
 },
 {
-"id": "tsonac/2d7f2804d4db1273",
+"id": "tsonac/efe06e0105931a68",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5118,7 +5064,7 @@
 "note": null
 },
 {
-"id": "tsonac/a016f6af65fc9b38",
+"id": "tsonac/98627f0ade67072e",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5136,7 +5082,7 @@
 "note": null
 },
 {
-"id": "tsonac/ef77b0a4fb438a04",
+"id": "tsonac/d43786912ab5bb8a",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5154,7 +5100,7 @@
 "note": null
 },
 {
-"id": "tsonac/c33ed7c5eb99399b",
+"id": "tsonac/2d7f2804d4db1273",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5172,7 +5118,7 @@
 "note": null
 },
 {
-"id": "tsonac/bc0a78672fbc4fba",
+"id": "tsonac/a016f6af65fc9b38",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5190,7 +5136,7 @@
 "note": null
 },
 {
-"id": "tsonac/97f0a5236065cfc9",
+"id": "tsonac/ef77b0a4fb438a04",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5208,7 +5154,7 @@
 "note": null
 },
 {
-"id": "tsonac/f1a91f67dc7f7e12",
+"id": "tsonac/c33ed7c5eb99399b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5226,7 +5172,7 @@
 "note": null
 },
 {
-"id": "tsonac/88f6e8e9c96301b6",
+"id": "tsonac/bc0a78672fbc4fba",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5244,7 +5190,7 @@
 "note": null
 },
 {
-"id": "tsonac/7eddb8270ab8ac79",
+"id": "tsonac/97f0a5236065cfc9",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5262,7 +5208,7 @@
 "note": null
 },
 {
-"id": "tsonac/65622be22b97967b",
+"id": "tsonac/f1a91f67dc7f7e12",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5280,7 +5226,7 @@
 "note": null
 },
 {
-"id": "tsonac/689fd7b777a87330",
+"id": "tsonac/88f6e8e9c96301b6",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5298,7 +5244,7 @@
 "note": null
 },
 {
-"id": "tsonac/11b9278c1ca56562",
+"id": "tsonac/7eddb8270ab8ac79",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5316,7 +5262,7 @@
 "note": null
 },
 {
-"id": "tsonac/7617ad591eb3347f",
+"id": "tsonac/65622be22b97967b",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5334,7 +5280,7 @@
 "note": null
 },
 {
-"id": "tsonac/73239c5ecf969d33",
+"id": "tsonac/689fd7b777a87330",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5352,7 +5298,7 @@
 "note": null
 },
 {
-"id": "tsonac/ab7df26d18633cb6",
+"id": "tsonac/11b9278c1ca56562",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5370,7 +5316,7 @@
 "note": null
 },
 {
-"id": "tsonac/d6b1ca12f6801d7e",
+"id": "tsonac/7617ad591eb3347f",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5388,7 +5334,7 @@
 "note": null
 },
 {
-"id": "tsonac/c664c98a59547f01",
+"id": "tsonac/73239c5ecf969d33",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5406,7 +5352,7 @@
 "note": null
 },
 {
-"id": "tsonac/d0a185466af79107",
+"id": "tsonac/ab7df26d18633cb6",
 "role": "planter",
 "building": null,
 "pos": [
@@ -5424,7 +5370,7 @@
 "note": null
 },
 {
-"id": "tsonac/c60d0e87bc7b9546",
+"id": "tsonac/f7c87c3fcb61e74a",
 "role": "hide frame",
 "building": "SmokeHouse",
 "pos": [
@@ -5439,7 +5385,7 @@
 "note": null
 },
 {
-"id": "tsonac/ff1ddca9fdfc53ab",
+"id": "tsonac/c430e80c39476286",
 "role": "hide frame",
 "building": "HuntersHouse",
 "pos": [
@@ -5454,7 +5400,7 @@
 "note": null
 },
 {
-"id": "tsonac/1aeb4c4b8ea16948",
+"id": "tsonac/d68ef741c2de2a6b",
 "role": "hide frame",
 "building": "LowerMarket",
 "pos": [
@@ -5469,7 +5415,7 @@
 "note": null
 },
 {
-"id": "tsonac/bd2aa38e12aee20d",
+"id": "tsonac/c60d0e87bc7b9546",
 "role": "hide frame",
 "building": "QuarryHouse",
 "pos": [
@@ -5484,7 +5430,7 @@
 "note": null
 },
 {
-"id": "tsonac/66a65d56ef6102ab",
+"id": "tsonac/7d4fc8f8685058ce",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5499,7 +5445,7 @@
 "note": null
 },
 {
-"id": "tsonac/4f50ba0853d5bb22",
+"id": "tsonac/2a86fe895aabed5f",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5514,7 +5460,7 @@
 "note": null
 },
 {
-"id": "tsonac/ccc711ec1caa8fab",
+"id": "tsonac/9457aa7f388d7355",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5529,7 +5475,7 @@
 "note": null
 },
 {
-"id": "tsonac/886969cf62af9716",
+"id": "tsonac/66a65d56ef6102ab",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5544,7 +5490,7 @@
 "note": null
 },
 {
-"id": "tsonac/39e7be8739aea06e",
+"id": "tsonac/4f50ba0853d5bb22",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5559,7 +5505,7 @@
 "note": null
 },
 {
-"id": "tsonac/e0443d803da8c34c",
+"id": "tsonac/ccc711ec1caa8fab",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5574,7 +5520,7 @@
 "note": null
 },
 {
-"id": "tsonac/626510285d992888",
+"id": "tsonac/886969cf62af9716",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5589,7 +5535,7 @@
 "note": null
 },
 {
-"id": "tsonac/b0db227afd84a5c9",
+"id": "tsonac/39e7be8739aea06e",
 "role": "fire",
 "building": "street",
 "pos": [
@@ -5604,7 +5550,7 @@
 "note": null
 },
 {
-"id": "tsonac/13bd3792c0be384c",
+"id": "tsonac/001c290c2b9466c2",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5622,7 +5568,7 @@
 "note": null
 },
 {
-"id": "tsonac/3722d49b9b543c6e",
+"id": "tsonac/1e2f7ab070418708",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5637,7 +5583,7 @@
 "note": null
 },
 {
-"id": "tsonac/f19bcabc000a2069",
+"id": "tsonac/63eeff6ec5728de8",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5655,7 +5601,7 @@
 "note": null
 },
 {
-"id": "tsonac/bdd4f99cd2967f79",
+"id": "tsonac/2611a89f997237de",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5670,7 +5616,7 @@
 "note": null
 },
 {
-"id": "tsonac/c6c8bf549522e92c",
+"id": "tsonac/6ce7bb812dcadde9",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5688,7 +5634,7 @@
 "note": null
 },
 {
-"id": "tsonac/e2d325c4beb916c3",
+"id": "tsonac/ff6832ba85b1c631",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5703,7 +5649,7 @@
 "note": null
 },
 {
-"id": "tsonac/1051e3f3954e9eb3",
+"id": "tsonac/2c20e86a276ae6a7",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5721,7 +5667,7 @@
 "note": null
 },
 {
-"id": "tsonac/9adfd76e67bcfc2a",
+"id": "tsonac/75870f6d575f4ae7",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5736,7 +5682,7 @@
 "note": null
 },
 {
-"id": "tsonac/1b994e6917dd7591",
+"id": "tsonac/c10c57a899cea785",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5754,7 +5700,7 @@
 "note": null
 },
 {
-"id": "tsonac/5947e7cb21ced5f5",
+"id": "tsonac/a47c85240439674a",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5769,7 +5715,7 @@
 "note": null
 },
 {
-"id": "tsonac/b7cfe10a9bebb110",
+"id": "tsonac/0740f14173d1bfaa",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5787,7 +5733,7 @@
 "note": null
 },
 {
-"id": "tsonac/58b6d09f4fa25084",
+"id": "tsonac/7b963956b6187da8",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5802,7 +5748,7 @@
 "note": null
 },
 {
-"id": "tsonac/6c8311b1939d6a67",
+"id": "tsonac/0b2c6fa6acbcd04a",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5820,7 +5766,7 @@
 "note": null
 },
 {
-"id": "tsonac/1c547a163375fff6",
+"id": "tsonac/6f8861ded9225b38",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5835,7 +5781,7 @@
 "note": null
 },
 {
-"id": "tsonac/0aab628d930efa03",
+"id": "tsonac/f4331f233b4729c2",
 "role": "stall goods",
 "building": null,
 "pos": [
@@ -5853,7 +5799,7 @@
 "note": null
 },
 {
-"id": "tsonac/aac6d997aaf97b01",
+"id": "tsonac/3cce8c960189fe64",
 "role": "stall keeper",
 "building": null,
 "pos": [
@@ -5868,7 +5814,7 @@
 "note": null
 },
 {
-"id": "tsonac/6e9e1915d1e4ea18",
+"id": "tsonac/36162dfc1067f273",
 "role": "falling water",
 "building": null,
 "pos": [
@@ -5883,7 +5829,7 @@
 "note": "a thread of water down to the basin"
 },
 {
-"id": "tsonac/c7086d0529216b3c",
+"id": "tsonac/530110676f8becf0",
 "role": "water",
 "building": null,
 "pos": [
@@ -5901,7 +5847,7 @@
 "note": null
 },
 {
-"id": "tsonac/f8fec69d9e89d103",
+"id": "tsonac/b0cda8b683adeb67",
 "role": "seat",
 "building": null,
 "pos": [
@@ -5919,7 +5865,7 @@
 "note": null
 },
 {
-"id": "tsonac/2bcce245f20434e2",
+"id": "tsonac/995c553fff9c5b8d",
 "role": "seat",
 "building": null,
 "pos": [
@@ -5937,7 +5883,7 @@
 "note": null
 },
 {
-"id": "tsonac/6cefe44fe14a0ff4",
+"id": "tsonac/dbcb29eb2d42c88e",
 "role": "seat",
 "building": null,
 "pos": [
@@ -5955,7 +5901,7 @@
 "note": null
 },
 {
-"id": "tsonac/c68139d7ecbff44d",
+"id": "tsonac/f8fec69d9e89d103",
 "role": "seat",
 "building": null,
 "pos": [
@@ -5973,7 +5919,7 @@
 "note": null
 },
 {
-"id": "tsonac/d85c4c5be726813d",
+"id": "tsonac/2bcce245f20434e2",
 "role": "seat",
 "building": null,
 "pos": [
@@ -5991,7 +5937,7 @@
 "note": null
 },
 {
-"id": "tsonac/fae884f863d7ea54",
+"id": "tsonac/6cefe44fe14a0ff4",
 "role": "seat",
 "building": null,
 "pos": [
@@ -6009,7 +5955,7 @@
 "note": null
 },
 {
-"id": "tsonac/5252612a5fbc070c",
+"id": "tsonac/c68139d7ecbff44d",
 "role": "seat",
 "building": null,
 "pos": [
@@ -6027,7 +5973,7 @@
 "note": null
 },
 {
-"id": "tsonac/8eb8bc2f878fdf35",
+"id": "tsonac/d85c4c5be726813d",
 "role": "seat",
 "building": null,
 "pos": [
@@ -6045,7 +5991,7 @@
 "note": null
 },
 {
-"id": "tsonac/8c67d5b437fa77e6",
+"id": "tsonac/fae884f863d7ea54",
 "role": "seat",
 "building": null,
 "pos": [
@@ -6063,7 +6009,7 @@
 "note": null
 },
 {
-"id": "tsonac/681fe2300642ccc0",
+"id": "tsonac/5252612a5fbc070c",
 "role": "seat",
 "building": null,
 "pos": [
@@ -6081,7 +6027,7 @@
 "note": null
 },
 {
-"id": "tsonac/46de6321afeb03d8",
+"id": "tsonac/a5cab69266589185",
 "role": "falling water",
 "building": null,
 "pos": [
@@ -6096,7 +6042,7 @@
 "note": "a thread of water down to the basin"
 },
 {
-"id": "tsonac/96e59911328b408b",
+"id": "tsonac/40bc42a5dffc0b21",
 "role": "water",
 "building": null,
 "pos": [
@@ -6114,7 +6060,7 @@
 "note": null
 },
 {
-"id": "tsonac/256dd7581504f20c",
+"id": "tsonac/0c08770fbbf9ed66",
 "role": "bedroll",
 "building": null,
 "pos": [
@@ -6132,7 +6078,7 @@
 "note": "under the awning; for whoever is working a debt off"
 },
 {
-"id": "tsonac/e0b10e0b896655eb",
+"id": "tsonac/56387f7e530b9719",
 "role": "sign",
 "building": "TreeMindersHall",
 "pos": [
@@ -6150,7 +6096,7 @@
 "note": "ArgoniaSignDiscSpells"
 },
 {
-"id": "tsonac/6ff88ee7e8f36282",
+"id": "tsonac/29b1861ec47e082f",
 "role": "sign",
 "building": "Forge",
 "pos": [
@@ -6168,7 +6114,7 @@
 "note": "ArgoniaSignDiscSmith"
 },
 {
-"id": "tsonac/31f886520a70bab2",
+"id": "tsonac/bda13e59d4ffb978",
 "role": "sign",
 "building": "HuntersHouse",
 "pos": [
@@ -6186,7 +6132,7 @@
 "note": "00GV_Banner01"
 },
 {
-"id": "tsonac/8b57508701036866",
+"id": "tsonac/e0b10e0b896655eb",
 "role": "sign",
 "building": "SapSeller",
 "pos": [
@@ -6204,7 +6150,7 @@
 "note": "ArgoniaSignDiscSap"
 },
 {
-"id": "tsonac/d4cb7a5cb20a939e",
+"id": "tsonac/6ff88ee7e8f36282",
 "role": "sign",
 "building": "LowerMarket",
 "pos": [
@@ -6222,7 +6168,7 @@
 "note": "ArgoniaSignDiscTrader"
 },
 {
-"id": "tsonac/54f3523247f91f6d",
+"id": "tsonac/31f886520a70bab2",
 "role": "sign",
 "building": "QuayHouse",
 "pos": [
@@ -6240,7 +6186,7 @@
 "note": "ArgoniaSignDiscLodge"
 },
 {
-"id": "tsonac/db12ef388e023e9e",
+"id": "tsonac/8b57508701036866",
 "role": "sign",
 "building": "CarversYard",
 "pos": [
@@ -6258,7 +6204,7 @@
 "note": "ArgoniaSignDiscTrader"
 },
 {
-"id": "tsonac/b9b48d01bd870970",
+"id": "tsonac/d4cb7a5cb20a939e",
 "role": "sign",
 "building": "WestWay",
 "pos": [
@@ -6273,7 +6219,7 @@
 "note": "00GV_ArgonianTotem01"
 },
 {
-"id": "tsonac/cd890130cf01f4ec",
+"id": "tsonac/54f3523247f91f6d",
 "role": "sign",
 "building": "ThornCauseway",
 "pos": [

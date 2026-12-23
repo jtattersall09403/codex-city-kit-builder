@@ -4,7 +4,7 @@ from math import cos, sin, pi, hypot, atan2
 import numpy as np
 import ts_plan as T
 from ts_plan import U
-from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie
+from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie, reed_roof
 
 at = lambda x, y: np.array((x * U, y * U, T.RASTER.at(x * U, y * U)[1]))
 
@@ -177,16 +177,31 @@ def bench(city, m, o, yaw, w=2.4):
 def labour(city, m, o):
     """Where a debt is worked off: a breaking stone, rough lumps about it, and an awning on the mason's wall over a bed's space."""
     f = lambda x, y, z=0.: o + (x, y, z)
-    for x in (-1.35, 1.35):
-        K.timber(m, f(x, .62), f(x, .62, 2.62), .12)
-        K.timber(m, f(x, 2.35), f(x, 2.35, 2.18), .11)
-        K.timber(m, f(x, .35, 2.68), f(x, 2.62, 2.08), .08)
-        for y, h in ((.62, 2.6), (2.35, 2.2)):
-            tie(m, f(x, y, h - .1), .15, .15)
-            m.hit(f(x, y, h / 2), (.13, .13, h))
-    for y, z in ((.62, 2.62), (2.35, 2.18)):
-        K.timber(m, f(-1.6, y, z), f(1.6, y, z), .09)
-    K.awning(m, Edge(f(1.55, .42)[:2], f(-1.55, .42)[:2]), 0, 3.1, o[2] + 2.76, out=2.2, drop=.56, green=True, posts=False)
+    A, mid = axes(0.), 1.5
+    slope = lambda y: 2.46 - .24 * y            # y from the middle of the roof; it falls toward the lane
+    for x in (-1.4, 1.4):
+        for y in (.62, 2.38):
+            h = slope(y - mid)
+            m.block('trim', f(x, y, -.3), A, (.46, .46, .72), STONE1, .05, .03, 'd', taper=.03)       # a stone foot keeps the post out of the wet
+            K.timber(m, f(x, y, .38), f(x, y, h), .17)
+            tie(m, f(x, y, h - .12), .20, .20, n=5, r=.018)
+            m.hit(f(x, y, h / 2), (.3, .3, h))
+            if not city.lod:
+                K.timber(m, f(x, y, h - .62), f(x - np.sign(x) * .52, y, h - .03), .09)
+        K.timber(m, f(x, .30, slope(.30 - mid) - .02), f(x, 2.78, slope(2.78 - mid) - .02), .12)
+    for y in (.45, 1.1, 1.8, 2.6):
+        K.timber(m, f(-1.72, y, slope(y - mid) + .06), f(1.72, y, slope(y - mid) + .06), .08 if y in (1.1, 1.8) else .11)
+    reed_roof(m, lambda x, y, z: f(x, mid + y, z + .07), 3.1, 2.3, slope, rows=3)
+    # a woven screen on the bed's side
+    for z in (.52, 1.38):
+        K.timber(m, f(1.4, .62, z), f(1.4, 2.38, z), .07)
+    v0, v1 = [q / 2 for q in K.WOOD['weave']]
+    for j, z in enumerate((.50, .95)):
+        p, back = ([f(x, .70, z), f(x, 2.30, z), f(x, 2.30, z + .45), f(x, .70, z + .45)] for x in (1.425, 1.375))
+        uv = [(.1 + j * .3, v1), (.9 + j * .3, v1), (.9 + j * .3, v0), (.1 + j * .3, v0)]
+        m.poly('wood', p, uv, None, .9)
+        m.poly('wood', back[::-1], uv[::-1], None, .9)
+    m.hit(f(1.4, 1.5, .8), (.1, 1.6, 1.3))
     m.block('trim', f(-2.9, 1.6), axes(.3), (.95, .8, .52), STONE1, .06, .03, 'd', taper=.06)
     m.hit(f(-2.9, 1.6, .26), (.9, .75, .52), axes=axes(.3))
     for i in range(1 if city.lod else 7):
