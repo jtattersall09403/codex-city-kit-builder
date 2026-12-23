@@ -25,6 +25,10 @@ class Room:
         for z in set(self.cell.values()):
             if z not in zones:
                 raise ValueError(f'{name}: zone {z} has no entry')
+        for s in zones.values():                       # a wall always reaches its ceiling
+            c = s.get('ceil')
+            if '_style' in makers and c and c[0] != 'vault' and c[1] - s.get('z', 0) > makers['_style'](s['wall'])['h'] + .005:
+                s['wall'] = f"{s['wall'].split(':')[0]}:{round(c[1] - s.get('z', 0), 2)}"
         self.open = {frozenset(o) for o in open}
         self.pieces, self.items, self.feat, self.holes, self.skip = {}, [], {}, [], set()
         self.meta = dict(views={})
@@ -262,7 +266,8 @@ class Room:
             bend = len(dirs) == 1 or (len(dirs) == 2 and abs(sum(a for a, _ in dirs)) + abs(sum(b for _, b in dirs)) > 0)
             if bend and (inner and void < 2 or void == 1):
                 k = w[0][1]
-                st = self.zones[k[1]]['wall']
+                near = {self.zones[c]['wall']: self.zones[c].get('z', 0) for c in around if c}
+                st = max(near, key=lambda s: (self.makers['_style'](s)['body'] != 'timber', self.makers['_style'](s)['h'] + near[s])) if '_style' in self.makers else self.zones[k[1]]['wall']
                 z = min(self.zones[c].get('z', 0) for c in around if c)
                 self.put('post', (st,), v[0], v[1], z)
 

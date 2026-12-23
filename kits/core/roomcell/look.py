@@ -122,7 +122,7 @@ class Look:
                 l = bpy.data.lights.new('day', 'AREA')
                 l.shape = 'RECTANGLE'
                 l.size, l.size_y = w, h
-                l.energy = (150 if not k.get('down') else 150) * min(w * h, .8 if not k.get('down') else 3.2) * extra
+                l.energy = (150 if not k.get('down') else 75) * min(w * h, .8 if not k.get('down') else 3.2) * extra
                 l.color = (1, .86, .66) if not k.get('down') else (.82, .92, 1)
                 o = bpy.data.objects.new('day', l)
                 o.location = k['at']
@@ -132,11 +132,12 @@ class Look:
                     l.spread = .9
                 self.s.collection.objects.link(o)
             elif r in ('flame', 'fire'):
-                self._flame(k['at'], .05 if r == 'flame' else .16)
+                b = k.get('bed', (0, 0))
+                self._flame((k['at'][0] - sin(k['yaw']) * b[0], k['at'][1] + cos(k['yaw']) * b[0], k['at'][2] + b[1]), .05 if r == 'flame' else .16)
                 if not on:
                     continue
                 l = bpy.data.lights.new('lamp', 'POINT')
-                l.energy = (85 if r == 'flame' else 150) * extra
+                l.energy = (85 if r == 'flame' else 210) * extra
                 l.color = (1, .50, .19)
                 l.shadow_soft_size = .05 if r == 'flame' else .14
                 o = bpy.data.objects.new('lamp', l)

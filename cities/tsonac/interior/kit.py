@@ -60,12 +60,64 @@ def _shade(top):
     return f
 
 
+PX = T / 2048
+MASONRY = ('ashlar', 'rubble', 'basalt')
+OUTSTAND = dict(fret=.020, wave=.024, eye=.026, glyph=.014)
+FULL = [1]                                             # 0 leaves paint flat, for a far cut
+
+
+def _ph(p):
+    return p.phase if np.isscalar(p.phase) else p.phase[0]
+
+
+def _stones(p, m, x0, x1, z0, z1, y=0., skip=(), lift=(.010, .032), tint=WHITE):
+    """The blocks a masonry sheet shows most proud, standing out of the wall."""
+    if m not in MASONRY or not FULL[0] or x1 - x0 < .5:
+        return
+    M = p._m[-1]
+    n, o = M[:3, :3] @ (0, -1, 0), M[:3, 3]
+    u0 = (o @ (-n[1], n[0], 0) + _ph(p) * U) / PX
+    p.relief(m, m, x0, x1, z0, z1, u0=u0, v0=2048 + o[2] / PX, lift=lift, y=y, skip=skip, tint=tint)
+
+
+def _paint(p, k, x0, x1, z, y=0., u0=0., lift=None, h=None):
+    """A painted band's own shapes, standing out of it. z is the band's foot, u0 metres along the sheet at x 0."""
+    if k in OUTSTAND and FULL[0]:
+        top, hh = BANDS[k]
+        p.relief('trim', k, x0, x1, z, z + (h or hh * PX), u0=u0 / PX, v0=top + hh + z / PX, lift=lift or OUTSTAND[k], y=y)
+
+
+def _row(p, m, x0, x1, y0, y1, z0, z1, *, each=.85, c=.022, skip='', jit=.007, out=.014, tint=WHITE):
+    """A course of separate worn stones between two ends, each set a little differently. Neighbours meet at a real joint."""
+    k = max(1, round((x1 - x0) / each))
+    r = p.rng
+    q = y0 + .022                                      # packed joint behind the stones, so no gap shows through
+    if y1 > q:
+        p.face(m, [(x0, q, z0), (x1, q, z0), (x1, q, z1 - .03), (x0, q, z1 - .03)], tint=(.34, .30, .26))
+        p.face(m, [(x0, q, z1 - .03), (x1, q, z1 - .03), (x1, y1, z1 - .03), (x0, y1, z1 - .03)], tint=(.34, .30, .26))
+    cut = [x0, *(x0 + (x1 - x0) * (i + r.uniform(-.22, .22)) / k for i in range(1, k)), x1]
+    for i in range(k):
+        o, u = r.uniform(0, out), r.uniform(-out, 0) * .5
+        g = .004
+        t = 1 - .16 * r.random()
+        sk = skip + ('x' if i == 0 and '<' in skip else '') + ('X' if i == k - 1 and '>' in skip else '')
+        p.box(m, cut[i] + (g if i else 0), y0 - o, z0, cut[i + 1] - (g if i < k - 1 else 0), y1, z1 + u, c * r.uniform(.8, 1.5), sk, tint=tuple(t * v for v in tint), jit=jit if 0 else 0)
+
+
 def _body(p, s, x0, x1, z0, z1, y=0.):
     """The plain field of a wall between two heights, cut only where the shade needs a corner."""
     if z1 - z0 < .01 or x1 - x0 < .005:
         return
     turn = 1 if s['body'] == 'timber' else 0
     p.rect(s['body'], x0, x1, z0, z1, y, cuts=(.55, s['h'] - .9), turn=turn)
+    if s['body'] == 'timber' and FULL[0] and z1 - z0 > .3:       # every other board laps its neighbours
+        r = p.rng
+        x = x0 + r.uniform(.08, .3)
+        while x < x1 - .22:
+            w = r.uniform(.15, .27)
+            if x + w < x1 - .03:
+                p.box('timber', x, y - r.uniform(.012, .026), z0, x + w, y + .004, z1, .006, 'YzZ', turn=1, tint=(1 - .2 * r.random(),) * 3)
+            x += w + r.uniform(.14, .30)
 
 
 def _courses(p, s, x0, x1, *, foot=True, head=True):
@@ -74,10 +126,13 @@ def _courses(p, s, x0, x1, *, foot=True, head=True):
         return
     if foot and s['plinth']:
         h, o, m = s['plinth'], s['plinth_out'], s.get('dado', 'slab')
-        if m in ('slab', 'ashlar') and h <= .7:
+        if FULL[0] and h <= .7:
+            _row(p, m if m != 'ashlar' else 'slab', x0, x1, -o, .01, 0, h, skip='Yz<>', c=.024)
+        elif m in ('slab', 'ashlar') and h <= .7:
             p.strip('trim', B['course'], x0, x1, [(-o, 0), (-o, h - .045), (-o + .03, h), (0, h)])
         else:
             p.rect(m, x0, x1, 0, h - .03, -o, cuts=(.3,))
+            _stones(p, m, x0, x1, 0, h - .03, -o)
             p.face(m, [(x0, -o, h - .03), (x1, -o, h - .03), (x1, 0, h), (x0, 0, h)])
     if head:
         for k, z, o in s['bands']:
@@ -86,6 +141,7 @@ def _courses(p, s, x0, x1, *, foot=True, head=True):
                 p.strip('trim', B[k], x0, x1, [(0, z), (-o, z + .035), (-o, z + h - .03), (-.0, z + h)])
             else:
                 p.strip('trim', B[k], x0, x1, [(-o, z), (-o, z + h)])
+                _paint(p, k, x0, x1, z, -o, _ph(p) * U)
                 p.face('trim', [(x0, 0, z), (x1, 0, z), (x1, -o, z), (x0, -o, z)], uv=[(0, B['mould'][1]), (.2, B['mould'][1]), (.2, B['mould'][0]), (0, B['mould'][0])])
                 p.face('trim', [(x0, -o, z + h), (x1, -o, z + h), (x1, 0, z + h), (x0, 0, z + h)], uv=[(0, B['mould'][1]), (.2, B['mould'][1]), (.2, B['mould'][0]), (0, B['mould'][0])])
 
@@ -94,6 +150,9 @@ def _field(p, s, x0, x1, holes=()):
     """Wall field with rectangular holes (x0, x1, z0, z1). Bands run over holes only above them."""
     xs = sorted({x0, x1, *(h[0] for h in holes), *(h[1] for h in holes)})
     base = s['plinth'] if s['plinth'] else 0.
+    if s['body'] in MASONRY:                           # stones over the whole field, clear of holes and bands
+        ban = [(h[0] - .05, h[1] + .05, h[2] - .12, h[3] + .05) for h in holes] + [(x0, x1, z - .03, z + B[k][2] + .03) for k, z, _ in s['bands']]
+        _stones(p, s['body'], x0, x1, base + .02, s['h'] - .02, skip=ban)
     for a, b in zip(xs, xs[1:]):
         hit = sorted((h for h in holes if h[0] <= a + 1e-6 and h[1] >= b - 1e-6), key=lambda h: h[2])
         z = base
@@ -161,6 +220,7 @@ def _frame(p, x0, x1, z1, band, *, w=.24, out=.09, step=2, z0=0., tint=WHITE):
         a, b = x0 - w - .05, x1 + w + .05
         t, bt, _ = B[band]
         p.face('trim', [(a, y, z1 + m), (b, y, z1 + m), (b, y, z1 + H - m), (a, y, z1 + H - m)], uv=[(a / T, bt), (b / T, bt), (b / T, t), (a / T, t)])
+        _paint(p, band, a, b, z1 + m, y)
 
 
 def door(st, ph=0, n=2, w=DOOR_W, h=DOOR_H, band='glyph'):
@@ -332,13 +392,17 @@ def post(st, w=.42):
 
 # ---------------------------------------------------------------- floors, levels, stairs
 
+FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0))
+
+
 def floor(m, nx, ny, px=0, py=0, wet=0):
     p = Piece(f'Floor-{m}-{nx}x{ny}-{px}{py}', (px, py))
     # One quad a two cell square, so a lamp's pool and vertex shade have corners to use.
+    m, tint, turn = FLOORS.get(m, (m, WHITE, 0))
     for i in range(0, nx, 2):
         for j in range(0, ny, 2):
             a, b = min(i + 2, nx), min(j + 2, ny)
-            p.face(m, [(i * U, j * U, 0), (a * U, j * U, 0), (a * U, b * U, 0), (i * U, b * U, 0)])
+            p.face(m, [(i * U, j * U, 0), (a * U, j * U, 0), (a * U, b * U, 0), (i * U, b * U, 0)], tint=tint, turn=turn)
     p.solid(0, 0, -.25, nx * U, ny * U, 0)
     return p
 
@@ -355,7 +419,7 @@ def riser(dz, n, ph=0, m='slab', bench=0):
         lip = .13
         p.strip('trim', B['course'], 0, L, [(y - .004, z), (y - .004, z + d - lip)])
         # The top lip stands a finger proud of the paving it meets.
-        p.box(m, 0, y - .04, z + d - lip, L, y + (.46 if i < bench else .30), z + d + (0 if i < bench else .012), .022, 'xXY' if i < bench else 'xX', tint=(.95, .92, .88))
+        _row(p, m, 0, L, y - .04, y + (.46 if i < bench else .30), z + d - lip, z + d + (0 if i < bench else .012), each=1.0, c=.026, skip='Y<>' if i < bench else '<>', tint=(.95, .92, .88))
         p.solid(0, y, z, L, y + .5, z + d)
         if i < bench:
             p.socket('seat', L / 2, y + .23, z + d, 0, w=L, d=.42)
@@ -406,6 +470,10 @@ def deck(kind, nx, ny, px=0, py=0, tint=None):
     dn = lambda m, z, tn, turn=0: p.face(m, [(0, Y, z), (X, Y, z), (X, 0, z), (0, 0, z)], tint=tn, turn=turn)
     if kind == 'slab':
         dn('ashlar', 0, (.62, .58, .54))
+        k = max(1, round(X / .8))
+        for i in range(k):                             # stone planks, every other one hung lower
+            if i % 2 == 0:
+                p.box('ashlar', (i + .06) * X / k, 0, -.05 - .02 * p.rng.random(), (i + .94) * X / k, Y, .01, .014, 'yYZ', tint=(.66, .62, .58))
     elif kind == 'pole':
         dn('mat', .17, (.62, .54, .46))
         k = max(1, round(X / .46))
@@ -437,6 +505,9 @@ def beam(kind, n, band='wave', ph=0):
                 o = B[band][2]
                 p.strip('trim', B['mould'], 0, L, [(-w, 0), (-w, .13), (-w + .06, .145)], tint=(.9, .87, .84))
                 p.strip('trim', B[band], 0, L, [(-w + .06, .145), (-w + .06, .145 + min(o, .34))])
+                if o <= .34:
+                    _paint(p, band, 0, L, .145, -w + .06, _ph(p) * U)
+                _row(p, 'slab', 0, L, -w - .012, -w + .10, 0, .135, each=1.1, c=.03, skip='Y<>', tint=(.92, .88, .84))
                 p.strip('trim', B['mould'], 0, L, [(-w + .06, .145 + min(o, .34)), (-w - .03, .52), (-w - .03, .66)], tint=(.8, .77, .74))
         p.face('slab', [(0, w, 0), (L, w, 0), (L, -w, 0), (0, -w, 0)], tint=(.70, .66, .62))
         p.solid(0, -w, 0, L, w, .66)
@@ -517,8 +588,9 @@ def well(nx, ny, depth=1.1):
     for a, L, x, y in ((0, X, 0, Y), (-pi / 2, Y, X, Y), (pi, X, X, 0), (pi / 2, Y, 0, 0)):
         with p.at(x, y, 0, a=a):
             p.strip('trim', B['mould'], 0, L, [(-.05, -.06), (-.05, .14)])
-            p.strip('trim', B['fret'], 0, L, [(0, .14), (0, .40)])
-            p.rect('ashlar', 0, L, .40, depth)
+            p.strip('trim', B['fret'], 0, L, [(0, .14), (0, .14 + B['fret'][2])])
+            _paint(p, 'fret', 0, L, .14)
+            p.rect('ashlar', 0, L, .14 + B['fret'][2], depth)
     p.face('sky', [(0, Y, depth), (X, Y, depth), (X, 0, depth), (0, 0, depth)], uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
     p.socket('daylight', X / 2, Y / 2, depth - .1, 0, w=X * .8, h=Y * .8, down=1)
     p.solid(0, 0, depth, X, Y, depth + .2)
@@ -556,6 +628,9 @@ def pier(h, w=.92, panel='keeper', plain=0):
                 x = pw_m / 2
                 uv = [(px / 2048 + .003, v0), ((px + pw) / 2048 - .003, v0), ((px + pw) / 2048 - .003, v1), (px / 2048 + .003, v1)]
                 p.face('relief', [(-x, -r + .01, z0), (x, -r + .01, z0), (x, -r + .01, zz), (-x, -r + .01, zz)], uv=uv)
+                if FULL[0]:
+                    e = pw_m / 512
+                    p.relief('relief', 'panel-' + panel, -x + .03, x - .03, z0 + .03, zz - .03, u0=px + x / e, v0=py + ph + z0 / e, lift=.034, s=e, y=-r + .01, wrap=0, tall=1024)
                 p.rect('ashlar', -r, -x, body0, body1, -r)
                 p.rect('ashlar', x, r, body0, body1, -r)
                 p.rect('slab', -x, x, body0, z0, -r)
@@ -563,9 +638,10 @@ def pier(h, w=.92, panel='keeper', plain=0):
             else:
                 p.rect('ashlar', -r, r, body0, body1, -r, cuts=(1.4,))
             band('red', body1, body1 + .115, r + .015, r + .015)
-            band('fret', cap, cap + .27, r + .035)
+            band('fret', cap, cap + B['fret'][2], r + .035)
+            _paint(p, 'fret', -q, q, cap, -r - .034, k * .23 * T + q, lift=.022)
     p.box('slab', -r - .06, -r - .06, cap - .145, r + .06, r + .06, cap, .02)
-    p.box('slab', -r - .09, -r - .09, cap + .27, r + .09, r + .09, cap + .44, .02)
+    p.box('slab', -r - .09, -r - .09, cap + B['fret'][2], r + .09, r + .09, cap + .44, .02)
     p.box('slab', -r, -r, cap + .44, r, r, h, .015, 'z')
     p.solid(-r - .08, -r - .08, 0, r + .08, r + .08, .7)
     p.solid(-r, -r, .7, r, r, h)
@@ -592,6 +668,8 @@ def fascia(n, z0=3.0, z1=3.66, m='wave'):
     L = n * U
     h = min(B[m][2], z1 - z0 - .14)
     p.strip('trim', B[m], 0, L, [(0, z0 + .06), (0, z0 + .06 + h)])
+    if h == B[m][2]:
+        _paint(p, m, 0, L, z0 + .06)
     p.box('slab', 0, -.06, z0 - .02, L, .10, z0 + .06, .015, 'xXY')
     p.box('slab', 0, -.08, z0 + .06 + h, L, .12, z1 + .012, .02, 'xXY')
     p.solid(0, -.05, z0, L, .1, z1)
@@ -653,6 +731,8 @@ def parapet(n, h=.86, w=.34, ends=3):
     for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
         with p.at(x, y, 0, a=a):
             p.rect('ashlar', 0, q, 0, h - .14, 0)
+            _row(p, 'slab', 0, q, -.03, .01, 0, .2, skip='Yz<>')
+            _stones(p, 'ashlar', 0, q, .2, h - .15)
     p.face('slab', [(0, r, 0), (L, r, 0), (L, -r, 0), (0, -r, 0)], tint=DARK)
     for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):
         if ends & k:
@@ -761,7 +841,7 @@ def bench(n, d=.46, h=.46, ends=3):
     p = Piece(f'Bench-{n}-{int(d * 100)}-{ends}')
     L = n * U
     p.strip('trim', B['course'], 0, L, [(-d + .05, 0), (-d + .05, h - .12)], tint=(.8, .76, .72))
-    p.box('slab', 0, -d, h - .12, L, .02, h, .025, 'Yz' + ('' if ends & 1 else 'x') + ('' if ends & 2 else 'X'), jit=.0)
+    _row(p, 'slab', 0, L, -d, .02, h - .12, h, each=1.15, c=.026, skip='Yz' + ('' if ends & 1 else '<') + ('' if ends & 2 else '>'), out=.02)
     for k, x in ((1, 0), (2, L)):
         if ends & k:
             pts = [(x, -d + .05, 0), (x, 0, 0), (x, 0, h - .12), (x, -d + .05, h - .12)]
@@ -823,8 +903,11 @@ def counter(n, d=.62, h=.98, ends=3, face='fret'):
         with p.at(x, y, 0, a=a):
             p.strip('trim', B['course'], 0, w, [(-.05, 0), (-.05, .20), (0, .24)])
             p.rect('ashlar', 0, w, .24, h - .15 - bh - .02)
+            _row(p, 'slab', 0, w, -.05, .01, 0, .22, skip='Yz')
+            _stones(p, 'ashlar', 0, w, .24, h - .17 - bh)
             p.strip('trim', B[face], 0, w, [(-.012, h - .15 - bh - .02), (-.012, h - .15)])
-    p.box('slab', -.05 if ends & 1 else 0, -d - .06, h - .15, L + (.05 if ends & 2 else 0), .06, h, .03, '' + ('' if ends & 1 else 'x') + ('' if ends & 2 else 'X'), jit=.0, tint=(.96, .92, .86))
+            _paint(p, face, 0, w, h - .17 - bh, -.012, h=bh)
+    _row(p, 'slab', -.05 if ends & 1 else 0, L + (.05 if ends & 2 else 0), -d - .06, .06, h - .15, h, each=1.3, c=.03, skip=('' if ends & 1 else '<') + ('' if ends & 2 else '>'), out=.012, tint=(.96, .92, .86))
     p.solid(0, -d - .04, 0, L, .04, h)
     p.socket('counter', L / 2, -d / 2, h, 0, w=L, d=d)
     return p
@@ -862,7 +945,7 @@ def oven(w=1.5, soot=1):
     p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
     p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
     p.solid(-.24, -.4, z0 + R - .1, .24, 0, 3.6)
-    p.socket('fire', 0, -d * .62, z0 + .01, 0)
+    p.socket('fire', 0, -d - .16, z0 + .16, 0, bed=[d * .38 + .16, -.15])      # its light stands at the mouth, its flame inside
     p.socket('work', 0, -d - .85, 0, 0, w=w + .3, d=.9)
     return p
 
@@ -1024,6 +1107,6 @@ def lantern(drop=.9):
     return p
 
 
-MAKERS = {f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
+MAKERS = {'_style': style, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
-                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}
+                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}

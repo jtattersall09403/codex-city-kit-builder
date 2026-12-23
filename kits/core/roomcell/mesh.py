@@ -4,7 +4,11 @@ U is the cell, 64 game units. A tiling sheet repeats every four cells, so a four
 """
 from math import atan2, cos, hypot, pi, sin
 import random
+from functools import lru_cache
+import json
+from pathlib import Path
 import numpy as np
+import shapely
 
 UNIT = 70.0
 U = 64 / UNIT
@@ -16,6 +20,38 @@ WHITE = (1., 1., 1.)
 def bands(table):
     """Texture v of a trim band, top and bottom, from pixel rows of a 2048 sheet."""
     return {k: (1 - y / 2048, 1 - (y + h) / 2048, h / 2048 * T) for k, (y, h) in table.items()}
+
+
+@lru_cache(None)
+def _raised():
+    return json.loads((Path(__file__).resolve().parents[1] / 'sheets/raised.json').read_text())
+
+
+@lru_cache(None)
+def shapes(name):
+    """The outlines of one band, panel or masonry sheet, as polygons in sheet pixels."""
+    return [q.buffer(0) for q in (shapely.Polygon(p[0], p[1:]) for p in _raised()[name]) if q.area > 0]
+
+
+def _cut(g):
+    """A shape's triangles and its rings, all counter clockwise seen from its front, with holes the other way."""
+    T3, R = [], []
+    for part in shapely.get_parts(g):
+        if part.geom_type != 'Polygon' or part.area < 1e-6:
+            continue
+        c = shapely.get_coordinates(shapely.constrained_delaunay_triangles(part)).reshape(-1, 4, 2)[:, :3]
+        a = (c[:, 1, 0] - c[:, 0, 0]) * (c[:, 2, 1] - c[:, 0, 1]) - (c[:, 1, 1] - c[:, 0, 1]) * (c[:, 2, 0] - c[:, 0, 0])
+        c[a < 0] = c[a < 0][:, ::-1]
+        T3.append(c)
+        for ring in (part.exterior, *part.interiors):
+            q = np.array(ring.coords)
+            R.append(q if ring.is_ccw == (ring is part.exterior) else q[::-1])
+    return np.concatenate(T3) if T3 else np.zeros((0, 3, 2)), R
+
+
+@lru_cache(None)
+def _whole(name, i):
+    return _cut(shapely.transform(shapes(name)[i], lambda p: p * (1, -1)))
 
 
 class Piece:
@@ -120,17 +156,17 @@ class Piece:
         r = self.rng
         j = lambda: r.uniform(-jit, jit) if jit else 0.
         t = taper
+        c = c0 = min(c, (x1 - x0) / 3, (y1 - y0) / 3, (z1 - z0) / 3)
         lo = [(x0 + j(), y0 + j()), (x1 + j(), y0 + j()), (x1 + j(), y1 + j()), (x0 + j(), y1 + j())]
         hi = [(x0 + t + j(), y0 + t + j()), (x1 - t + j(), y0 + t + j()), (x1 - t + j(), y1 - t + j()), (x0 + t + j(), y1 - t + j())]
-        zt = [z1 + j() * .5 for _ in range(4)]
+        zt = [z1 + j() * .5 + (c0 if 'Z' in skip else 0) for _ in range(4)]
         side = ('y', 'X', 'Y', 'x')
         nrm = [(0, -1, 0), (1, 0, 0), (0, 1, 0), (-1, 0, 0)]
-        c = min(c, (x1 - x0) / 3, (y1 - y0) / 3, (z1 - z0) / 3)
 
         def inset(p, i, k):                            # slide a corner along side i away from corner k
             a, b = (p[i], p[(i + 1) % 4])
             L = hypot(b[0] - a[0], b[1] - a[1]) or 1
-            f = c / L
+            f = 0 if side[(i + (1 if k else 3)) % 4] in skip else c / L      # a hidden neighbour: run right to the end
             return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f) if k == 0 else (b[0] - (b[0] - a[0]) * f, b[1] - (b[1] - a[1]) * f)
         zb0 = z0 if 'z' in skip else z0 + c
         for i in range(4):
@@ -148,7 +184,8 @@ class Piece:
                 a, b = inset(lo, i, 1), inset(lo, k, 0)
                 d, e = inset(hi, i, 1), inset(hi, k, 0)
                 self.face(mat, [(*a, zb0), (*b, zb0), (*e, zt[k] - c), (*d, zt[k] - c)], normals=[nrm[i], nrm[k], nrm[k], nrm[i]], tint=tint, turn=turn)
-        ins = lambda p, i: (p[i][0] + (c if i in (0, 3) else -c), p[i][1] + (c if i < 2 else -c))
+        cc = {k: 0 if k in skip else c for k in 'xXyY'}
+        ins = lambda p, i: (p[i][0] + (cc['x'] if i in (0, 3) else -cc['X']), p[i][1] + (cc['y'] if i < 2 else -cc['Y']))
         if 'Z' not in skip:
             q = [ins(hi, i) for i in range(4)]
             self.face(cap or mat, [(*q[i], zt[i]) for i in range(4)], tint=tint, turn=turn)
@@ -225,6 +262,66 @@ class Piece:
                     q = [v[::-1] for v in q]
                     q[2] = [(-x, -y, -z) for x, y, z in q[2]]
                 self.face(mat, q[0], uv=q[1], normals=q[2], tint=tint)
+
+    # ---- what the sheets show standing out, stood out
+    def relief(self, mat, name, x0, x1, z0, z1, *, u0, v0, lift, s=T / 2048, y=0., skip=(), side=.72, wrap=2048, tall=2048, tint=WHITE, most=99):
+        """Stand a sheet's own shapes off an upright face that looks to -y.
+
+        u0 and v0 are the sheet pixels at x 0 and z 0, s metres a pixel. Shapes cut by the stretch are cut; lift is metres, or a pair to draw between.
+        skip lists (x0, x1, z0, z1) no shape may touch.
+        """
+        clip = shapely.box(x0, z0, x1, z1)
+        n = 0
+        for k in range(int((u0 + x0 / s) // wrap), int((u0 + x1 / s) // wrap) + 1) if wrap else (0,):
+            for iq, q in enumerate(shapes(name)):
+                a, b, c, d = q.bounds
+                X0, X1, Z0, Z1 = (a + k * wrap - u0) * s, (c + k * wrap - u0) * s, (v0 - d) * s, (v0 - b) * s
+                kz = round((z0 + z1 - Z0 - Z1) / 2 / (2048 * s)) if wrap and mat in ('ashlar', 'rubble', 'basalt') else 0
+                Z0, Z1 = Z0 + kz * 2048 * s, Z1 + kz * 2048 * s
+                if X1 <= x0 or X0 >= x1 or Z1 <= z0 or Z0 >= z1 or n >= most:
+                    continue
+                whole = mat in ('ashlar', 'rubble', 'basalt')
+                if whole and (X0 < x0 + .01 or X1 > x1 - .01 or Z0 < z0 + .02 or Z1 > z1 - .02 or any(X0 < h[1] and X1 > h[0] and Z0 < h[3] and Z1 > h[2] for h in skip)):
+                    continue
+                h = lift if np.isscalar(lift) else self.rng.uniform(*lift)
+                n += 1
+                move = lambda p: (p + (k * wrap - u0, v0 + kz * 2048)) * s
+                if X0 >= x0 - 1e-6 and X1 <= x1 + 1e-6 and Z0 >= z0 - 1e-6 and Z1 <= z1 + 1e-6:
+                    tri, rings = _whole(name, iq)
+                    tri, rings = move(tri), [move(c) for c in rings]
+                else:
+                    tri, rings = _cut(shapely.transform(q, lambda p: move(p * (1, -1))) & clip)
+                q3 = np.stack([tri[..., 0], np.full(tri.shape[:2], y - h), tri[..., 1]], -1)
+                self._many(mat, q3, tri, u0, v0, s, tall, tint)
+                for c in rings:
+                    e = np.stack([c[:-1], c[1:]], 1)
+                    e = e[~((np.abs(e[:, 0, 0] - e[:, 1, 0]) < 1e-6) & ((np.abs(e[:, 0, 0] - x0) < 1e-6) | (np.abs(e[:, 0, 0] - x1) < 1e-6)))]    # a cut end meets its neighbour
+                    i, dy = np.array([[0, 0, 1], [0, 1, 1]]), np.array([[-h, 0, 0], [-h, 0, -h]]) + y
+                    f = e[:, i]                                # two triangles a side: (n, 2, 3, 2)
+                    w = np.stack([f[..., 0], np.broadcast_to(dy, f.shape[:3]), f[..., 1]], -1).reshape(-1, 3, 3)
+                    self._many(mat, w, f.reshape(-1, 3, 2), u0, v0, s, tall, tuple(side * v for v in tint))
+
+    def _many(self, mat, P, xz, u0, v0, s, tall, tint):
+        """Many triangles at once, their texture read from the sheet under them."""
+        if not len(P):
+            return
+        m = self._m[-1]
+        P = P @ m[:3, :3].T + m[:3, 3]
+        N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        L = np.linalg.norm(N, axis=1)
+        ok = L > 1e-10
+        P, N, xz = P[ok], N[ok] / L[ok, None], xz[ok]
+        UV = np.stack([(xz[..., 0] / s + u0) / 2048, 1 - (v0 - xz[..., 1] / s) / tall], -1)
+        C = np.ones_like(P) * tint
+        if self.shade:
+            seen = {}
+            for i in range(len(P)):
+                for k in range(3):
+                    key = round(P[i, k, 2], 2), round(N[i, 2], 1)
+                    if key not in seen:
+                        seen[key] = self.shade(P[i, k], N[i])
+                    C[i, k] *= seen[key]
+        self.tri.setdefault(mat, []).extend(zip(P, UV, np.repeat(N[:, None], 3, 1), C))
 
     # ---- records
     def solid(self, x0, y0, z0, x1, y1, z1):

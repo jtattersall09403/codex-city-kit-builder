@@ -14,10 +14,18 @@ def main():
     a.add_argument('rooms', nargs='*')
     a.add_argument('--fast', action='store_true')
     a.add_argument('--first', action='store_true')
+    a.add_argument('--one', action='store_true')
     a.add_argument('--exposure', type=float, default=0.)
     o = a.parse_args()
     from interior.rooms import ROOMS
     pick = [r.split('/') for r in o.rooms] or [[k] for k in ROOMS]
+    if o.what != 'look' and len(pick) > 1 and not o.one:                 # several rooms are worked side by side
+        import subprocess
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as ex:
+            for q in ex.map(lambda k: subprocess.run([sys.executable, str(HERE), o.what, *k, '--one'], capture_output=True, text=True), [[p[0] for p in pick[i::4]] or ['-'] for i in range(4)] if len(pick) > 4 else [[p[0]] for p in pick]):
+                print(q.stdout + q.stderr[-1500:], end='')
+        return
     for name, *view in pick:
         t = time.time()
         try:
@@ -34,7 +42,7 @@ def main():
             print('    furnishing:', '; '.join(f) or 'meets the page')
         if o.what == 'look':
             from roomcell.look import Look
-            s = Look(WORK / 'tex', (720, 405) if o.fast else (1440, 810), 12 if o.fast else 48)
+            s = Look(WORK / 'tex', (720, 405) if o.fast else (1280, 720), 12 if o.fast else 24)
             s.room(r)
             (WORK / 'shots').mkdir(parents=True, exist_ok=True)
             for v, (e, aim, lens) in r.meta['views'].items():

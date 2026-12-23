@@ -26,7 +26,20 @@ def room(fn):
     return make
 
 
+# What is underfoot, by building and part. Where a row is missing the floor is rubbed paving.
+UNDERFOOT = dict(
+    ListeningRoom=dict(A='dressed'), DreamLodgings=dict(B='boards', C='boards', D='boards'), ElderWest=dict(B='earth', C='boards'), ElderEast=dict(B='boards', C='boards'),
+    HighWatch=dict(A='cobble'), MasonWest=dict(A='cobble', C='boards', D='boards'), MasonEast=dict(A='dressed', B='earth', C='earth'), QuarryHouse=dict(A='earth'),
+    GamMeeshHouse=dict(A='cobble', B='boards'), QuarryBunks=dict(A='cobble'), HuntersHouse=dict(A='earth', B='boards'), SmokeHouse=dict(A='earth'), CartStore=dict(A='cobble'),
+    Wheelwright=dict(A='boards'), RaftStore=dict(A='cobble', V='cobble'), CarversYard=dict(A='dressed'), CaravanHouse=dict(B='boards', C='boards'),
+    QuayHouse=dict(A='dressed', C='boards', D='boards', W='boards'), SapSeller=dict(A='boards', C='earth'), FruitReturn=dict(A='cobble'),
+    CarversHomes=dict(A='earth', B='dressed', C='boards', D='boards'), MarketHomes=dict(A='earth', B='boards'), LowWatch=dict(A='dressed'))
+
+
 def new(name, text, zones, **k):
+    for c, m in UNDERFOOT.get(name, {}).items():
+        if c in zones and zones[c].get('floor') == 'flags':
+            zones[c]['floor'] = m
     return Room(name, kit.MAKERS, text, zones, **k)
 
 
@@ -564,7 +577,7 @@ VVVV
 VVVV
 VVVV
 VVVV
-''', dict(A=Z('store:3.2', 'pole', 3.05), V=Z('store:3.2', 'pole', 3.05, floor=None)), open=['AV'])
+''', dict(A=Z('store:3.2', 'pole', 3.05, floor='boards'), V=Z('store:3.2', 'pole', 3.05, floor=None)), open=['AV'])
     start(r)
     u.mark(3, 5, 'n', 'light', 'slot', w=.6, z0=1.2, h=.9)
     u.mark(0, 1, 'w', 'light', 'slot', w=.6, z0=1.2, h=.9)

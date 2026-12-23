@@ -210,7 +210,8 @@ def _joints(h, w, seed, pitch):
     return 1 - ease(d, 1, 4.5)
 
 
-def trim(seed=301):
+def draw_trim(seed=301):
+    """The masks of every band, and which rows are plain stone."""
     s = Sheet(N, N)
     plain = np.zeros((N, N), 'f4')
     g = np.random.default_rng(seed)
@@ -290,7 +291,11 @@ def trim(seed=301):
     y, h = band('jade'); s.box('jade', 0, y + 2, N, y + h - 2)
     y, h = band('mould'); s.box('bare', 0, y + 5, N, y + h - 5); plain[y:y + h] = 1
     y, h = band('course'); s.box('bare', 0, y + 6, N, y + h - 6); plain[y:y + h] = 1
-    m = s.masks()
+    return s.masks(), plain
+
+
+def trim(seed=301):
+    m, plain = draw_trim(seed)
     J = np.zeros((N, N), 'f4')
     for i, (k, (y, h)) in enumerate(BANDS.items()):
         J[y:y + h] = _joints(h, N, seed + 40 + i, 330 if k not in ('scales', 'meander', 'ripple') else 250)
@@ -369,12 +374,16 @@ def _panel(s, x, y, w, h, kind):
 PANELS = dict(keeper=(0, 0, 512, 1024), tree=(512, 0, 512, 1024), serpent=(1024, 0, 512, 1024), maze=(1536, 0, 512, 1024))
 
 
-def relief(seed=331):
-    """Four pier panels 1.0 m wide by 2.0 m tall at 512 a metre, one row of a 2048 by 1024 sheet."""
+def draw_relief():
     s = Sheet(N, 1024, wrap=False)
     for k, (x, y, w, h) in PANELS.items():
         _panel(s, x + 6, y + 6, w - 12, h - 12, k)
-    m = s.masks()
+    return s.masks()
+
+
+def relief(seed=331):
+    """Four pier panels 1.0 m wide by 2.0 m tall at 512 a metre, one row of a 2048 by 1024 sheet."""
+    m = draw_relief()
     return *_finish(m, seed, None, depth=.020, bevel=17, wear=1.25), 4.0
 
 
