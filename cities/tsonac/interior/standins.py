@@ -1,6 +1,6 @@
 """What the pictures show where the game's own furniture and loose things will stand. Never exported.
 
-Pieces of our own make (beds.py) are drawn as they are. The held pieces cannot be drawn here, so each is its measured outline in the cloth, clay or wood it is made of, and each `goods` row is a few plain bowls,
+Pieces of our own make (beds.py) are drawn as they are. The held pieces cannot be drawn here, so the common ones are drawn at their measured size as such a thing is made, the rest as their measured outline, and each `goods` row is a few plain bowls,
 jars, bundles and scrolls. skyrim-argonia lays the real ones.
 """
 from math import cos, pi, sin
@@ -37,6 +37,82 @@ def _prism(p, mat, q, a, b, tint):
     for z, s in ((b, 1), (a, -1)):
         k = [(*v, z) for v in (q if s > 0 else q[::-1])]
         p.face(m, k, uv=[(o[0] + .2 + .3 * (v[0] - c[0]), o[1] + .2 + .3 * (v[1] - c[1])) for v in k] if o else None, tint=tint)
+
+
+# Outlines (share of the half width, share of the height) of the round things, so that a jar is seen as a jar.
+_JAR = [(.52, 0), (.62, .02), (.84, .16), (.98, .38), (1., .56), (.90, .74), (.62, .86), (.46, .90), (.44, .94), (.56, .98), (.56, 1.), (.46, 1.), (.40, .93), (0, .92)]
+_POT = [(.66, 0), (.76, .02), (.94, .20), (1., .46), (.94, .70), (.74, .86), (.66, .89), (.66, .93), (.72, .95), (.70, .97), (.30, .98), (.12, 1.), (0, 1.)]
+_TUB = [(.70, 0), (.80, .03), (.94, .35), (1., .70), (1., .80), (1.04, .82), (1.04, .88), (.99, .90), (.80, .96), (.40, 1.), (0, 1.)]
+_OPEN = [(.66, 0), (.76, .04), (.92, .45), (1., .92), (1.03, .95), (1.02, 1.), (.94, 1.), (.88, .7), (.78, .3), (0, .25)]
+ROUND = {'tall jar': _JAR, 'wide jar': _POT, 'murk jar': _JAR, 'lidded basket': _TUB, 'deep basket': _TUB, 'wide basket': _OPEN, 'net basket': _OPEN, 'fish basket': _OPEN, 'cooking pot': _OPEN}
+
+
+def _shaped(p, t, mat, tint):
+    """The commonest held things as they are made, inside their measured size: turned, coopered or joined. False for the rest."""
+    word, (w, d, h) = t.row['piece'], t.piece['size']
+    x, y, r = w / 2, d / 2, p.rng
+    wood = lambda *a, k=1.: p.box('timber', *a, .010, jit=.003, tint=tuple(k * q * r.uniform(.92, 1.05) for q in (.92, .84, .74)))
+    with p.at(*t.pose[:3], a=t.pose[3]):
+        if word in ROUND:
+            o = {'clay': (.03, .04), 'iron': (.03, .54)}.get(mat)
+            p.lathe('bits' if o else mat, [(a * min(x, y), b * h) for a, b in ROUND[word]], n=22, uv0=o or (0, 0), w=.42 if o else 1., tint=tint)
+        elif word == 'store barrel':                   # staves, bellied, under two hoops
+            q = min(x, y)
+            p.lathe('timber', [(q * .84, 0), (q * .95, h * .22), (q, h * .5), (q * .95, h * .78), (q * .85, h), (q * .78, h), (q * .77, h - .05), (0, h - .05)], n=22, uv0=(0, 0), w=1., tint=tint)
+            for z in (.12, .30, .70, .88):
+                k = q * (1 - .60 * (z - .5) ** 2) + .004
+                p.lathe('bits', [(k, h * z - .022), (k + .008, h * z - .018), (k + .008, h * z + .018), (k, h * z + .022)], n=22, uv0=(.55, .05), w=.4, tint=(.7, .62, .5))
+        elif word in ('household chest', 'crate', 'scroll chest'):     # boards between corner posts, a lid with battens
+            top = h - .05
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    wood(min(sx * x, sx * (x - .07)), min(sy * y, sy * (y - .07)), 0, max(sx * x, sx * (x - .07)), max(sy * y, sy * (y - .07)), top, k=.85)
+            n = max(2, round(top / .17))
+            for i in range(n):
+                a, b = .035 + (top - .035) * i / n + .003, .035 + (top - .035) * (i + 1) / n - .003
+                wood(-x + .06, -y + .018, a, x - .06, y - .018, b)
+                wood(-x + .018, -y + .06, a, x - .018, y - .06, b)
+            m = 3
+            for i in range(m):
+                wood(-x - .01, -y - .01 + (d + .02) * i / m + .002, top, x + .01, -y - .01 + (d + .02) * (i + 1) / m - .002, top + .03)
+            for sx in (-1, 1):
+                wood(sx * x * .62 - .04, -y - .014, top + .026, sx * x * .62 + .04, y + .014, h, k=.85)
+            if word != 'crate':
+                p.box('bits', -.05, -y - .012, top - .13, .05, -y + .012, top + .012, .006, 'z', tint=(.8, .7, .5))
+        elif word in ('small table', 'work table', 'bench'):
+            th = .055
+            m = max(2, round(d / .24))
+            for i in range(m):                         # a top of boards, on rails and four legs
+                wood(-x, -y + d * i / m + .002, h - th, x, -y + d * (i + 1) / m - .002, h)
+            lx, ly, g = x - .14, y - .10, .045 if word == 'bench' else .055
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    wood(sx * lx - g, sy * ly - g, 0, sx * lx + g, sy * ly + g, h - th)
+                wood(sx * lx - .03, -ly, h - th - .11, sx * lx + .03, ly, h - th, k=.85)
+            for sy in (-1, 1):
+                wood(-lx, sy * ly - .022, h - th - .10, lx, sy * ly + .022, h - th - .004, k=.85)
+            if word != 'bench':
+                wood(-lx, -.03, .14, lx, .03, .21, k=.85)
+        elif word == 'stool':
+            p.lathe('timber', [(0, h - .055), (x * .92, h - .055), (x, h - .045), (x, h - .012), (x * .94, h), (0, h)], n=18, uv0=(0, 0), w=.6, tint=tint)
+            for i in range(3):
+                a = 2 * pi * i / 3 + .5
+                p.tube('timber', (x * .86 * cos(a), x * .86 * sin(a), 0), (x * .55 * cos(a), x * .55 * sin(a), h - .05), .022, .028, n=7, tint=tint)
+        elif word == 'rope coil':
+            for i in range(4):
+                q, z = min(x, y) - .03 - .012 * (i % 2), .028 + .032 * i
+                for j in range(18):
+                    a, b = 2 * pi * j / 18, 2 * pi * (j + 1) / 18
+                    p.tube('bits', (q * cos(a), q * sin(a), z), (q * cos(b), q * sin(b), z), .022, n=6, caps=False, uvw=lambda e, f: (.75 + .05 * f, .1 + .1 * e))
+        elif word == 'firewood':
+            for i in range(17):
+                row = 0 if i < 6 else 1 if i < 11 else 2 if i < 15 else 3
+                k = i - (0, 6, 11, 15)[row]
+                q = h / 8.2
+                p.tube('timber', (-x + r.uniform(0, .06), -y + q + q * row + k * (d - 2 * q - 2 * q * row) / max(1, (5, 4, 3, 1)[row]), q + 1.75 * q * row), (x - r.uniform(0, .06), -y + q + q * row + k * (d - 2 * q - 2 * q * row) / max(1, (5, 4, 3, 1)[row]), q + 1.75 * q * row), q * r.uniform(.8, .98), n=7, tint=tint)
+        else:
+            return False
+    return True
 
 
 def _run(p, t):
@@ -96,6 +172,8 @@ def furniture(room, record):
                 p.tri.setdefault(m, []).extend((q @ R + t.pose[:3], uv, n @ R, k) for q, uv, n, k in faces)
             continue
         mat, tint = OF.get(t.row['piece'], ('timber', (.92, .84, .74)))
+        if _shaped(p, t, mat, tint):
+            continue
         ls = t.layers()
         if t.piece['kind'] in ('shelf', 'hung') and (t.piece['tops'] or t.row['piece'] == 'cloak pegs'):     # its boards and posts, not the box round them
             q = np.concatenate([np.array(o) for l in t.piece['layers'] for o in l['outlines']])

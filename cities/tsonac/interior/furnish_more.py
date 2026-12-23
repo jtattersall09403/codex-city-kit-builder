@@ -351,6 +351,8 @@ def mason_west():
         t('level', 'work table', 'table', {'against': 's', 'in': 'zone:A', 'along': .5}, 'templates are cut here', user=me, serves=['rival-masons'], must=True), t('drawing-seat', STOOL, 'seat', {'at': 'slab-1', 'side': 'front', 'gap': .1}, 'measuring is done sitting down', user=me, must=True),
         on('wedges', 'crate', 'w', 'A', .04, 'wedges and line pins'), by('lime', BARREL, 'wedges', 'right', 'lime', 'w', 'A'), by('sand', 'wide basket', 'lime', 'right', 'fine sand', 'w', 'A'),
         on('deeds', CHEST, 'e', 'A', .6, 'the family\'s claim to the seam', 'container', owner=me, contents='stock', lock=3, must=True), on('templates', 'open shelf', 'e', 'A', .15, 'templates, fifty years of them', user=me, must=True),
+        dict(id='chisels', role='goods', put=dict(hung='n', **{'in': 'zone:A'}, along=.67, height=1.7), wide=.9, goods='tools', owner=me, amount='some', why='chisels by width, by the lamp'),
+        dict(id='saws', role='goods', put=dict(hung='w', **{'in': 'zone:A'}, along=.35, height=1.7), wide=1.2, goods='tools', owner=me, amount='some', why='saws, lines and mallets over the lime and sand'),
         bed(1, me, 'the warm end'), bed(2, 'the mason\'s children', 'the room over the lane'),
         t('table', 'small table', 'table', {'against': 'n', 'in': 'zone:C', 'along': .45}, 'the family eats by the stair window', user=kin, must=True), seat('seat-1', 'table', 'front', me), seat('seat-3', 'table', 'right', kin),
         t('clothes', CHEST, 'container', {'against': 'w', 'in': 'zone:C', 'along': .62}, 'clothes and money', owner=kin, contents='household', lock=1, must=True), t('food', BARREL, 'container', {'against': 's', 'in': 'zone:C', 'along': .28}, 'meal', owner=kin, contents='food', lock=0),
@@ -384,7 +386,7 @@ def cook_row():
     return dict(things=[
         t('board-1', 'work table', 'table', {'against': 's', 'in': 'zone:A', 'along': .2}, 'faces its own hearth', user=a, must=True), t('board-2', 'work table', 'table', {'against': 's', 'in': 'zone:A', 'along': .8}, 'faces its own hearth', user=c, must=True),
         t('flour', BARREL, 'container', {'corner': 'se', 'in': 'zone:A', 'back': 'e'}, 'flour, locked since the spring', owner=a, contents='food', lock=1, must=True), t('grain', BARREL, 'container', {'corner': 'sw', 'in': 'zone:A', 'back': 'w'}, 'grain', owner=c, contents='food', lock=1),
-        t('oil', 'tall jar', 'store', {'against': 's', 'in': 'zone:A', 'along': .38}, 'oil, bought together'), t('salt', 'wide jar', 'store', {'against': 's', 'in': 'zone:A', 'beside': 'oil', 'to': 'left'}, 'salt'), 
+        t('oil', 'tall jar', 'store', {'against': 's', 'in': 'zone:A', 'along': .46}, 'oil, bought together'), t('salt', 'wide jar', 'store', {'against': 's', 'in': 'zone:A', 'beside': 'oil', 'to': 'left'}, 'salt'), 
         hung('peel-1', 'flat basket', 's', 'A', .1, 1.75, 'bread trays'), 
         t('greens', 'wide basket', 'store', {'against': 'w', 'in': 'zone:A', 'along': .5}, 'greens and clean cloths'), t('fish', 'hanging basket', 'dressing', {'over': 'board-1', 'where': [.9, .3]}, 'dried fish out of the cats\' reach'), t('herbs', 'drying elves ear', 'dressing', {'over': 'board-2', 'where': [.1, .3]}, 'herbs for the pot'),
         goods('dough', 'board-1', 'kitchen', a, 'full', 'dough and a rolling stone'), goods('stew', 'board-2', 'kitchen', c, 'full', 'roots, a knife and a pot'), goods('crocks-1', 'shelf-1', 'kitchen', b, 'full', 'crocks'), goods('crocks-2', 'shelf-2', 'kitchen', 'the three households', 'full', 'crocks and oil')],
