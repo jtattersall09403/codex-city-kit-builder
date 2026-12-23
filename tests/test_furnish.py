@@ -14,8 +14,8 @@ SOLIDS = [((2.5, 2, -.1), (5.4, 4.4, .2), I), ((2.5, 2, 2.9), (5.4, 4.4, .2), I)
           ((-.1, 2, 1.4), (.2, 4.4, 2.8), I), ((5.1, 2, 1.4), (.2, 4.4, 2.8), I), ((1.5, -.1, 1.4), (3.4, .2, 2.8), I), ((4.8, -.1, 1.4), (.8, .2, 2.8), I)]
 ROOM = dict(shell='Test', arrival=[3.8, .7, 0, 0], doors=[dict(position=[3.8, -.1, 0, 0], arrival=[3.8, .7, 0, 0])],
             zones=[dict(zone='A', lo=[0, 0, 0], hi=[5, 4, 2.8])], uses=[dict(use='eat', at=[3.6, 2.6, 0], size=[2, 2])],
-            reserves=[dict(id='berth-1', role='berth', position=[.55, 2.6, 0, -np.pi / 2], extent=[2.1, .95, 1.3], sleeper='the potter')],
-            checks={'berth-1': [1.4, 2.6, 0]}, lights=[dict(kind='daylight', at=[2, 4.1, 1.6], radius=4)], serves=['home'])
+            reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, -np.pi / 2], extent=[2.1, .95, 1.3], sleeper='the potter')],
+            checks={'berth-1': [1.4, 2.85, 0]}, lights=[dict(kind='daylight', at=[2, 4.1, 1.6], radius=4)], serves=['home'])
 THINGS = [dict(id='bed', piece='sleeping pallet', role='bed', put=dict(fills='berth-1'), serves=['home'], why='hers'),
           dict(id='table', piece='small table', role='table', put=dict(middle='eat'), why='meals'),
           dict(id='stool', piece='stool', role='seat', put=dict(at='table', side='left'), why='hers'),

@@ -6,23 +6,22 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
 import json, sys, time
-from math import cos, pi, sin
+from math import cos, sin
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
 import shapely
 from shapely.geometry import LineString, Point, Polygon
 if __package__:
-    from .put import HEADWAY, RELATIONS, Boxes, lay, table
+    from .put import HEADWAY, Boxes, Drawn, lay, table, turned
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from furnish.put import HEADWAY, RELATIONS, Boxes, lay, table
+    from furnish.put import HEADWAY, Boxes, Drawn, lay, table, turned
 
-S = .10                                                # the walk's grid
-BODY, HEAD, STEP = .30, 1.85, .30                      # a walker's half width, height and the step he takes
-STAND = .25                                            # half the width kept free for someone standing at a thing
+CELL = .05                                             # the floor is read this fine
+WIDE, SLIM = .507, .30                                 # half the width kept open to walk, and the least where the bare room itself has no more
+WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
+STAND, STAND_DEEP = .215, .172                          # and of someone getting onto a seat or a bed: half as wide, half as deep
 SKIN = .025                                            # outlines are drawn outside: this deep a crossing is a touch
 MOST = 6                                               # lights reaching one spot, the room's own and the furnishing's
 REACH = 3.7                                            # how far a hung or standing lantern lights
@@ -31,6 +30,18 @@ ROLES = ('bed', 'seat', 'table', 'station', 'container', 'store', 'light', 'dres
 
 def write_solids(path, boxes):
     Path(path).write_text(json.dumps([[*np.round(c, 4).tolist(), *np.round(s, 4).tolist(), *np.round(np.asarray(R), 5).ravel().tolist()] for c, s, R in boxes], separators=(',', ':')))
+
+
+def write_room(folder, room):
+    """What the check reads of a roomcell room beside room.json: its solids, and its drawn triangles (shell.npy, never committed)."""
+    from roomcell.prove import boxes
+    folder, out = Path(folder), []
+    write_solids(folder / 'solids.json', boxes(room))
+    for key, x, y, z, a in room.items:
+        c, s = cos(a), sin(a)
+        for faces in room.pieces[key].tri.values():
+            out.append(np.array([t[0] for t in faces], float).reshape(-1, 3) @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + (x, y, z))
+    np.save(folder / 'shell.npy', np.concatenate(out).reshape(-1, 3, 3).astype('f4'))
 
 
 def read_solids(path):
@@ -68,86 +79,97 @@ class Laid:
                         deep = max(deep, 2 * g.area / max(g.length, 1e-6))
         return deep
 
-    def holds(self, xy, r, lo, hi):
-        """Whether any of it stands in a round space."""
-        c = Point(xy).buffer(r, 8)
-        return any(min(b, hi) - max(a, lo) > .02 and p.intersects(c) for a, b, p in self.layers)
 
+class Floors:
+    """The open floor of each storey as a walker's width passes through it, bare and with things on it. A way up or down is not
+    walked here: each storey is entered where the bare room has its own spots joined."""
 
-def volume(boxes):
-    lo = np.min([np.asarray(c) - np.abs(r) @ np.asarray(s) / 2 for c, s, r in boxes], 0) - .3
-    hi = np.max([np.asarray(c) + np.abs(r) @ np.asarray(s) / 2 for c, s, r in boxes], 0) + .3
-    V = np.zeros(np.ceil((hi - lo) / S).astype(int) + 1, bool)
-    n = np.array(V.shape)
-    for c, s, r in boxes:
-        c, s = np.asarray(c, float), np.asarray(s, float)
-        h = np.abs(r) @ s / 2
-        a, b = np.maximum(np.floor((c - h - lo) / S).astype(int), 0), np.minimum(np.ceil((c + h - lo) / S).astype(int) + 1, n)
-        g = np.stack(np.meshgrid(*(np.arange(p, q) for p, q in zip(a, b)), indexing='ij'), -1) * S + lo + S / 2
-        V[tuple(slice(p, k) for p, k in zip(a, b))] |= (np.abs((g - c) @ r) <= s / 2 + (.02, .02, 1e-6)).all(-1)
-    return V, lo
+    def __init__(self, room, spots):
+        W, self.lo = room.world, None
+        z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
+        self.z = [q for i, q in enumerate(z) if not i or q - z[i - 1] > 2]
+        lo = np.min([p['at'][:2] - np.array(p['size']) / 2 for p in room.parts.values()], 0) - .3
+        hi = np.max([p['at'][:2] + np.array(p['size']) / 2 for p in room.parts.values()], 0) + .3
+        self.lo = lo
+        n = np.ceil((hi - lo) / CELL).astype(int)
+        g = np.stack(np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing='ij'), -1).reshape(-1, 2) * CELL + lo + CELL / 2
+        self.bare = []
+        for q in self.z:
+            up = np.array([W.cast(np.column_stack((g, np.full(len(g), q + .3))), [0, 0, -1])])[0]
+            ok = np.abs(up - .3) < .12
+            for h in (.35, .6, .9, 1.2, 1.5, 1.8):
+                ok[ok] = ~W.inside(np.column_stack((g[ok], np.full(ok.sum(), q + h))))
+            self.bare.append(ok.reshape(n))
+        self.spots = spots
+        self.first = self.maps(())
+        self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
 
+    def maps(self, things):
+        out = []
+        for q, m in zip(self.z, self.bare):
+            m = m.copy()
+            for t in things:
+                if t.flat:
+                    continue
+                for a, b, p in t.layers:
+                    if b > q + .08 and a < q + 1.8:
+                        i = ((cells(p, CELL / 2) - self.lo) / CELL).astype(int)
+                        i = i[((i >= 0) & (i < m.shape)).all(1)]
+                        m[i[:, 0], i[:, 1]] = False
+            far = ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1] * CELL
+            out.append([ndi.label(far >= w)[0] for w in (WIDE, SLIM)])
+        return out
 
-def solidify(V, lo, things):
-    """The volume with the things in it."""
-    V = V.copy()
-    for t in things:
-        for a, b, p in t.layers:
-            if a > t.lo + 2 or t.flat:
+    def floor(self, p):
+        return int(np.argmin([abs(p[2] - q) for q in self.z]))
+
+    def at(self, lab, p, r=.45):
+        """The open floor's part nearest a spot, within a step or two of it; 0 where there is none."""
+        c = (np.asarray(p[:2], float) - self.lo) / CELL
+        k = int(np.ceil(r / CELL))
+        a = np.maximum(np.floor(c - k).astype(int), 0)
+        w = lab[a[0]:int(c[0]) + k + 1, a[1]:int(c[1]) + k + 1]
+        i = np.argwhere(w > 0)
+        if not len(i):
+            return 0
+        d = np.linalg.norm(i + a + .5 - c, axis=1)
+        return int(w[tuple(i[d.argmin()])]) if d.min() <= k + 1 else 0
+
+    def start(self, i, labs):
+        """The spots of a storey that the bare room joins, for a wide walker and for a slim one: the way in's, or the most."""
+        out = []
+        for lab in labs:
+            got = {k: self.at(lab, p, r) for k, (p, r) in self.spots.items() if self.floor(p) == i}
+            v = got.get('the room') or max((q for q in got.values() if q), key=list(got.values()).count, default=0)
+            out.append({k for k, q in got.items() if q and q == v})
+        return out
+
+    def lost(self, things):
+        """({spot: its storey} that the things shut off, the maps with them)."""
+        now, out = self.maps(things), []
+        for i, labs in enumerate(now):
+            for wide in (0, 1):
+                keep = self.home[i][wide] - (self.home[i][0] if wide else set())
+                if not keep:
+                    continue
+                got = {k: self.at(labs[wide], *self.spots[k]) for k in self.home[i][0] | keep}
+                v = got.get('the room') or max((q for q in got.values() if q), key=list(got.values()).count, default=0)
+                out += [k for k in self.spots if k in keep and (not got[k] or got[k] != v)]
+        return out, now
+
+    def reaches(self, now, p, r):
+        """Whether whoever stands at a spot can come to it, with the width the storey has."""
+        i = self.floor(p)
+        for wide in (0, 1):
+            k = 'the room' if 'the room' in self.home[i][wide] else next(iter(sorted(self.home[i][wide])), None)
+            if k is None or not self.at(self.first[i][wide], p, r):
                 continue
-            q = cells(p.buffer(.01))
-            i = np.unique(((q - lo[:2]) / S).astype(int), axis=0)
-            k0, k1 = int((a - lo[2] + .02) / S), int(np.ceil((b - lo[2]) / S))
-            ok = ((i >= 0) & (i < V.shape[:2])).all(1)
-            V[i[ok, 0], i[ok, 1], max(k0, 0):k1] = True
-    return V
+            v = self.at(now[i][wide], p, r)
+            return bool(v) and v == self.at(now[i][wide], *self.spots[k])
+        return True
 
 
-def walk(V):
-    """Where a body stands, and the island each such place belongs to (the walk of roomcell/prove.py)."""
-    k, n, lift = int(round(BODY / S)), int(round(HEAD / S)), int(round(STEP / S))
-    y, x = np.mgrid[-k:k + 1, -k:k + 1]
-    fat = ndi.binary_dilation(V, (x * x + y * y <= k * k)[:, :, None])
-    top = np.zeros_like(V)
-    top[:, :, 1:] = V[:, :, :-1] & ~V[:, :, 1:]
-    clear = np.ones_like(V)
-    for i in range(k + 2, n):
-        q = np.ones_like(V)
-        q[:, :, :-i] = ~fat[:, :, i:]
-        clear &= q
-    ok = top & clear
-    ident = np.full(V.shape, -1)
-    ident[ok] = np.arange(ok.sum())
-    I, J = [], []
-    for ax in (0, 1):
-        for dz in range(-lift, lift + 1):
-            a, b = [slice(None)] * 3, [slice(None)] * 3
-            a[ax], b[ax] = slice(0, -1), slice(1, None)
-            if dz > 0:
-                a[2], b[2] = slice(0, -dz), slice(dz, None)
-            elif dz < 0:
-                a[2], b[2] = slice(-dz, None), slice(0, dz)
-            p, q = ident[tuple(a)], ident[tuple(b)]
-            m = (p >= 0) & (q >= 0)
-            I.append(p[m])
-            J.append(q[m])
-    N = int(ok.sum())
-    I, J = np.concatenate(I), np.concatenate(J)
-    _, lab = connected_components(coo_matrix((np.ones(len(I)), (I, J)), shape=(N, N)), directed=False)
-    out = np.full(V.shape, -1)
-    out[ok] = lab
-    return out
-
-
-def near(lab, lo, p, r=.5, up=.45):
-    c = (np.asarray(p, float) - lo) / S
-    k, h = int(np.ceil(r / S)), int(np.ceil(up / S))
-    a, b = np.maximum(np.round(c - (k, k, h)).astype(int), 0), np.round(c + (k, k, h)).astype(int) + 1
-    w = lab[a[0]:b[0], a[1]:b[1], a[2]:b[2]]
-    return set(np.unique(w[w >= 0]).tolist())
-
-
-def check(record, furnish, solids, pieces=None):
+def check(record, furnish, solids, pieces=None, drawn=None):
     """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
     T = pieces or table()
     P = T['pieces']
@@ -170,7 +192,7 @@ def check(record, furnish, solids, pieces=None):
             say(r['id'], 'a container wants `owner` and `contents`')
         if r.get('role') == 'goods' and not (r.get('goods') and r.get('owner')):
             say(r['id'], 'goods want `goods` (what kind) and `owner`')
-    world = Boxes(solids)
+    world = Boxes(solids) if drawn is None else Drawn(drawn, solids)
     room, why = lay(record, [r for r in rows if r.get('put')], world, P)
     for i, w in why.items():
         say(i, w)
@@ -207,6 +229,10 @@ def check(record, furnish, solids, pieces=None):
                     say(i, f'{share:.0%} of it is under the building')
                 continue
             zs = np.arange(a + .03, max(b - .02, a + .04), .1)
+            zs = zs[(zs < t.hi - .35) | (t.t.piece['kind'] != 'over')]        # it is tied to a beam, and a fire's logs are round a pot's foot
+            zs = zs[(zs > t.lo + .12) | (t.t.on not in room.parts)]
+            if not len(zs):
+                continue
             hit = world.inside(np.array([[x, y, z] for x, y in xy for z in zs]), .005)
             if hit.any():
                 say(i, f'the building is in it, {a - t.lo:.1f} to {b - t.lo:.1f} m over its foot')
@@ -218,6 +244,10 @@ def check(record, furnish, solids, pieces=None):
             if (off > .03).mean() > .1:
                 say(i, f'its foot has no level floor under it ({off.max():.2f} m off)')
         elif t.t.on in L:
+            fit = L[t.t.on].t.piece.get('bears')
+            if fit is not None and t.t.row['piece'] not in fit:
+                other = [w for w, q in room.pieces.items() if t.t.row['piece'] in q.get('bears', ())]
+                say(i, f"it does not stand level on a {L[t.t.on].t.row['piece']}{': it does on a ' + ' or a '.join(other) if other else ''}")
             top = max(L[t.t.on].t.piece['tops'], key=lambda q: q['z']) if L[t.t.on].t.piece['tops'] else None
             if top is not None:
                 over = t.layers[0][2].buffer(-.03).difference(Polygon(L[t.t.on].t.world(top['outline'])).buffer(.01)).area / t.layers[0][2].area
@@ -232,9 +262,6 @@ def check(record, furnish, solids, pieces=None):
         if world.inside(np.array([[x, y, z] for x, y in xy for z in np.arange(a + .05, b, .1)]), .005).any():
             say(i, 'its lid cannot open: the building is over it')
     # the ways: from the door to every use of the room and to whoever stands at a thing
-    V, lo = volume(solids)
-    lab = walk(solidify(V, lo, L.values()))
-    bare = walk(V)
     doors = [p for k, p in room.parts.items() if k.startswith('door-')]
     arrive = [d['arrival'][:3] for d in record.get('doors') or [dict(arrival=record['arrival'])]]
     for d, a in zip(doors, arrive):                    # the door and the step in from it
@@ -242,48 +269,61 @@ def check(record, furnish, solids, pieces=None):
         for i, t in L.items():
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
-    home = set.intersection(*(near(lab, lo, p, .4) for p in arrive)) if arrive else set()
-    first = set.intersection(*(near(bare, lo, p, .4) for p in arrive)) if arrive else set()
-    if not home:
-        say('room', 'someone who comes in cannot go further, or its doors no longer join')
-    else:
-        filled = {r['put'].get('fills') for r in rows if r.get('put')}
-        for k, p in (record.get('checks') or {}).items():
-            if near(bare, lo, p, .45) & first and not near(lab, lo, p, .55 if k in filled else .45) & home:
-                say(k, 'it can no longer be walked to')
-        for u in record.get('uses') or []:
-            r = max(min(u['size']) / 2, .6)
-            if near(bare, lo, u['at'], r) & first and not near(lab, lo, u['at'], r) & home:
-                say(u['use'], 'no way to this part of the room is left')
+    filled = {r['put'].get('fills') for r in rows if r.get('put')}
+    spots = {'the room': (arrive[0], .45), **{f'door {n + 2}': (a, .45) for n, a in enumerate(arrive[1:])},
+             **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
+             **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
+             **{u['use']: (u['at'], max(min(u['size']) / 2, .6)) for u in record.get('uses') or []}}
+    floors = Floors(room, spots)
+    solid = [t for t in L.values() if t.lo < t.t.pose[2] + 1.9]
+    lost, now = floors.lost(solid)
+    if lost:                                           # said of the thing in the way, where one is
+        found = False
+        for i, t in L.items():
+            if t.flat or t.t.on in L:
+                continue
+            freed = [k for k in lost if k not in floors.lost([q for q in solid if q is not t and q.t.on != i])[0]]
+            if freed:
+                found = True
+                say(i, f"with it there no way 1.0 m wide is left to {', '.join(freed)}")
+        if not found:
+            say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
     for i, t in L.items():
-        k = t.t.piece
-        spots = [t.t] if 'use' in k or 'enter' in k else []
-        for o in spots:
-            z = o.pose[2]
-            base = L[o.on] if o.on in L else None      # what stands on a table is used from the table's front
-            if base is not None:
-                z = base.t.pose[2]
-            ok, words = [], []
-            for e in k.get('enter') or k.get('use'):
+        k, o = t.t.piece, t.t
+        works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it
+        if not works and 'enter' not in k:
+            continue
+        base = L.get(o.on)                             # what stands on a table is used from the table's front
+        z = base.t.pose[2] if base else room.part(o.on)['at'][2] if o.on else o.pose[2]
+        r = WORK if works else STAND
+        ok, words = [], []
+        for e in k.get('enter') or k.get('use'):
+            v, c = o.way(e['side']), o.middle()
+            ref = (base or t).plan
+            g = np.concatenate([np.array(q.exterior.coords) for q in getattr(ref, 'geoms', [ref])])
+            xy = c + v * (float((g @ v).max() - c @ v) + (WORK + .05 if works else .36))
+            a, first = np.arctan2(v[1], v[0]), None
+            rx = r if works else STAND_DEEP
+            if not works:                              # beside its own marker, where whoever uses it gets on
                 xy = o.world(e['stand'])
-                if base is not None or o.on:
-                    v = o.way(e['side'])
-                    ref = base.plan if base is not None else t.plan
-                    g = np.array(ref.exterior.coords if ref.geom_type == 'Polygon' else shapely.convex_hull(ref).exterior.coords)
-                    c = o.middle()
-                    xy = c + v * (float((g @ v).max()) - float(c @ v) + .36)
-                    z = room.part(o.on)['at'][2] if base is None else z
-                by = next((j for j, q in L.items() if j != i and not q.flat and q.holds(xy, STAND if k['kind'] != 'seat' else .2, z + .3, z + 1.7) and q.t.piece['kind'] != 'seat'), None)
-                if by is None and world.inside([[xy[0] + dx, xy[1] + dy, z + h] for dx in (-.2, 0, .2) for dy in (-.2, 0, .2) for h in (.4, .9, 1.4)]).any():
-                    by = 'the building'
-                if by is None and home and not near(lab, lo, [*xy, z], .45) & home:
+            for off in (0, .12, -.12, .24, -.24) if k['kind'] in ('container', 'shelf') else (0,):       # a chest is opened from before it, not from its very middle
+                body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
+                by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
+                           and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
+                if by is None:
+                    xs = cells(body.buffer(-.02), .1)
+                    if world.inside(np.array([[x, y, z + h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any():
+                        by = 'the building'
+                if by is None and not lost and not floors.reaches(now, [*xy, z], .45):
                     by = 'no way'
-                (words if by else ok).append(f"{e['side']}: {by}")
-            if k['kind'] == 'table' and any(L[j].t.piece['kind'] == 'seat' and (L[j].t.row.get('put') or {}).get('at') == i for j in L):
-                continue                               # people sit at it
-            if 'enter' in k and not ok or 'use' in k and words:
-                what = {'bed': 'nobody can lie down in it', 'seat': 'nobody can sit on it'}.get(k['kind'], 'nobody can stand at it')
-                say(i, f"{what} ({'; '.join(words)})")
+                first = first or by
+                if by is None:
+                    break
+            by = by and first
+            (words if by else ok).append(f"{e['side']}: {by}")
+        if 'enter' in k and not ok or works and words:
+            what = {'bed': 'nobody can lie down in it', 'seat': 'nobody can sit on it'}.get(k['kind'], 'nobody has the 0.91 m to stand at it')
+            say(i, f"{what} ({'; '.join(words)})")
     # what hangs, and the light
     for i, t in L.items():
         if t.t.piece['kind'] in ('hung', 'over'):
@@ -365,7 +405,8 @@ def main(argv):
     t0 = time.time()
     d = Path(argv[0])
     record, furnish = json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text())
-    faults, room = check(record, furnish, read_solids(d / 'solids.json'))
+    shell = d / 'shell.npy'
+    faults, room = check(record, furnish, read_solids(d / 'solids.json'), drawn=np.load(shell) if shell.exists() else None)
     furnish['table'] = table()['digest']
     head = {k: v for k, v in furnish.items() if k not in ('things', 'left_free')}
     (d / 'furnish.json').write_text('{' + json.dumps(head)[1:-1] + ',\n "things": [\n' + ',\n'.join('  ' + json.dumps(r) for r in furnish['things']) + '\n ],\n "left_free": ' + json.dumps(furnish.get('left_free') or []) + '}\n')
