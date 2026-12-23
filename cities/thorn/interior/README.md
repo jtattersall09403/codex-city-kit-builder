@@ -15,6 +15,7 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `python export.py` | writes models, textures, placements, `../rooms/*.json` and [BUDGETS.md](BUDGETS.md) | 40 to 60 s |
 | `python leaks.py` | fires rays from inside each room and finds where the game would draw nothing | 30 s |
 | `python checks.py` | holds each room to `docs/rooms-for-furnishing.md` | 30 s |
+| `python walk.py` | walks every room in its own collision, from each door to every point, and runs the furnishing check on it empty | 15 s |
 | `python build.py Canal02 --view all` | pictures of a room | 10 to 20 s |
 | `python plans.py` | measured plans of every storey | 20 s |
 
@@ -46,7 +47,7 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 ## What a room promises the furnishing
 
 Rooms are delivered empty of loose furniture. `../rooms/<name>.json` says who lives there and who built it, the uses with
-the wall or floor kept for each, whose each bed is, the lights, the routes and the door pairs. `checks.py` prints every
+the wall or floor kept for each, whose each bed is, the lights, the routes and the door pairs. `../rooms/solids/<name>.json` holds its solids. `checks.py` prints every
 room that falls short of a size in `docs/rooms-for-furnishing.md`.
 
 What we learned on the way is in [lessons.md](lessons.md).

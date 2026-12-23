@@ -71,10 +71,10 @@ def vents(st, w=1.6, z=1.9, rows=3):
     B(m, 'trim', -w/2-.08, w/2+.08, 0, .11, z+rows*h, z+rows*h+.08, 1., 's', 'nosing'); return m
 
 
-def mats(st, w, z=.55, h=1.25):
-    """Reed mats of different weaves laced to a rail, one of them mended."""
-    m = Mesh(); n = max(2, round(w/.85)); C = [(1, 1, 1), (.72, .62, .5), (.95, .8, .5), (.6, .66, .52)]
-    for i in range(n): x0, x1 = -w/2+i*w/n+.03, -w/2+(i+1)*w/n-.03; B(m, 'reeds' if i % 3 == 1 else 'weave', x0, x1, 0, .03+.008*(i % 2), z-.05*(i % 2), z+h, np.array(C[i % 4]), 's')
+def lining(st, w, z=.55, h=1.25):
+    """A fixed lining of split reed in panels, lashed to two rails: part of the wall, so undyed."""
+    m = Mesh(); n = max(2, round(w/.85)); C = [(1, .97, .9), (.86, .8, .7)]
+    for i in range(n): x0, x1 = -w/2+i*w/n+.03, -w/2+(i+1)*w/n-.03; B(m, 'reeds', x0, x1, 0, .03+.008*(i % 2), z, z+h, np.array(C[i % 2]), 's')
     for q in (z+h-.02, z+.06): B(m, 'trim', -w/2-.04, w/2+.04, 0, .06, q, q+.09, 1., 's', 'lash')
     return m
 
@@ -100,13 +100,13 @@ def cups(st, w, z=.95):
     return m
 
 
-def frame(st, w, z=.5, h=1.6, cloth='weave'):
-    """A textile stretched between timbers, edged in amber."""
+def frame(st, w, z=.5, h=1.6):
+    """A board panel between timbers, two bands cut into it."""
     m = Mesh()
     for x in (-w/2, w/2): m.beam('beam', [x, .06, z-.3], [x, .06, z+h+.2], .09, .09, .95, ends=True)
     for q in (z, z+h): m.beam('beam', [-w/2-.1, .06, q], [w/2+.1, .06, q], .07, .07, .95, ends=True)
-    m.quad(cloth, [w/2-.07, .05, z+.04], [-w/2+.07, .05, z+.04], [-w/2+.07, .05, z+h-.04], [w/2-.07, .05, z+h-.04], None, (.9, .62, .42))
-    for q, k in ((z+.1, 'gilt'), (z+h*.5, 'wine'), (z+h-.3, 'gilt')): B(m, 'trim', -w/2+.07, w/2-.07, .05, .056, q, q+(.09 if k == 'gilt' else .26), 1., 'sewtb', k)
+    m.quad('boards', [w/2-.07, .05, z+.04], [-w/2+.07, .05, z+.04], [-w/2+.07, .05, z+h-.04], [w/2-.07, .05, z+h-.04], None, (.95, .85, .72))
+    for q, k in ((z+.16, 'carved'), (z+h-.38, 'carved')): B(m, 'trim', -w/2+.07, w/2-.07, .05, .056, q, q+.2, 1., 'sewtb', k)
     return m
 
 
@@ -187,6 +187,6 @@ def board(st, w=1.5, z=.95, h=.9):
 
 
 # name: (maker, usual width, depth, clear floor, needs plain wall high up)
-SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevron=(chevron, .6, .06, .4, 1), slips=(slips, 1.4, .18, .7, 1), slats=(slats, 2.2, .08, .4, 0), battens=(battens, 2.4, .1, .5, 1), vents=(vents, 1.6, .12, .3, 1), mats=(mats, 2.5, .07, .4, 1), ledge=(ledge, 1.9, .36, .4, 1),
+SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevron=(chevron, .6, .06, .4, 1), slips=(slips, 1.4, .18, .7, 1), slats=(slats, 2.2, .08, .4, 0), battens=(battens, 2.4, .1, .5, 1), vents=(vents, 1.6, .12, .3, 1), lining=(lining, 2.5, .07, .4, 1), ledge=(ledge, 1.9, .36, .4, 1),
              pegs=(pegs, 1.5, .16, .5, 1), cups=(cups, 1.7, .26, .6, 0), frame=(frame, 1.7, .14, .5, 1), radial=(radial, 2.7, .34, 1., 1), channels=(channels, 5., .1, 1., 1), pins=(pins, 1.3, .17, .6, 1), screenvent=(screenvent, 1.6, .12, .4, 1), backrest=(backrest, 1.7, .47, .6, 0), cradle=(cradle, 1.6, .47, .5, 1),
              oilpans=(oilpans, 1.6, .5, .8, 1), board=(board, 1.5, .13, .9, 1))

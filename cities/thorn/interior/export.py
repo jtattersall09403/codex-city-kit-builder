@@ -45,20 +45,7 @@ def record(c):
     return dict(shell=c.id, building=Q and c.rooms[0].building, slot=d and d['slot'], arrival=d and [*d['arrival'][:3], turn(d['arrival'][3])], doors=[dict(slot=x['slot'], room=x['room'], position=[*x['at'], left(x['yaw'])], arrival=[*x['arrival'][:3], turn(x['arrival'][3])], width=x['width'], height=x['height']) for x in c.doors],
         origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'lives': people.lives(B, Q['by']), 'holder': people.SAID.get(B, Q['holder']), 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), serves=people.serves(B), rooms=[dict(id=r.id, serves=people.serves(B, programme.key(r)), floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
         uses=uses, zones=[dict(zone=programme.key(r), lo=[*r3(r.ring.min(0)-o[:2]), round(r.z-o[2], 3)], hi=[*r3(r.ring.max(0)-o[:2]), round(r.z+r.h-o[2], 3)]) for r in c.rooms], reserves=[dict(id=ids[i], role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {}), **({'sleeper' if q['role'] in ('berth', 'watch bunk') else 'who': q['who']} if q.get('who') else {})) for i, q in enumerate(c.reserves) if q['role'] != 'own wall'],
-        walls=[dict(use=ids[i], room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=q['extent'], **({'piece': name(q['fitting'])} if q['fitting'] else {})) for i, q in enumerate(c.reserves) if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour']), kind='daylight' if l['kind'] == 'day' else l['kind'], size=l.get('radius', .12), radius=REACH[l['kind']]) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
-
-
-REACH = dict(lamp=4.5, fire=6., day=4.)
-
-
-def reach(c):
-    """The most lights that reach any one floor spot: a lamp's reach is 4.5 m, a fire's 6 m, a window's 4 m, on its own storey and in its own room."""
-    n = 0; R = REACH
-    for r in c.rooms:
-        L = [l for l in c.lights if l['room'] == r.id]; x0, y0, x1, y1 = r.poly.bounds
-        for x in np.arange(x0, x1, .8):
-            for y in np.arange(y0, y1, .8): n = max(n, sum(math.dist((x-c.origin[0], y-c.origin[1]), l['at'][:2]) < R[l['kind']] for l in L))
-    return n
+        walls=[dict(use=ids[i], room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=q['extent'], **({'piece': name(q['fitting'])} if q['fitting'] else {})) for i, q in enumerate(c.reserves) if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour']), kind='daylight' if l['kind'] == 'day' else l['kind'], size=l.get('radius', .12), radius=l['reach']) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
 
 
 def job(k):
@@ -72,7 +59,7 @@ def job(k):
     (folder/'room.json').write_text(json.dumps(rec, indent=1)); (folder/'survey/placements.json').write_text(json.dumps(P, indent=1))
     (ROOMS/'solids').mkdir(parents=True, exist_ok=True); room_solids.write(ROOMS/f'solids/{k}.json', c); (folder/'solids.json').write_text((ROOMS/f'solids/{k}.json').read_text()); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
-    row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=reach(c), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
+    row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
     link = folder/'Data'
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
     return k, row, P, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}

@@ -33,7 +33,7 @@ ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 
 WALLWOOD = .88               # boards on walls, doors and furniture are darker than boards walked on
 
 SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
-              dressed='grey_plaster_03 beige_wall_002', basalt='defense_wall beige_wall_002', rubble='', flag='stone_pathway',
+              dressed='', basalt='', rubble='', flag='stone_pathway',
               redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', 
               weave='bamboo_wall_02', reeds='bamboo_wall', 
               dome='grey_plaster_03', glass='', boards='', beam='', bronze='rusty_metal_02')
@@ -147,21 +147,17 @@ def courses(rows, seed, joint=.012, period=4., jitter=.35):
 
 
 def dressed():
-    c, n, r, _ = photo('grey_plaster_03'); e, m, *_ = photo('beige_wall_002'); H = [.5, .42, .55, .45, .5, .58, .48, .52]; h, ids, D = courses([(v, 1.05) for v in H], 5)
-    R = np.random.default_rng(3); tone = R.uniform(.86, 1.10, ids.max()+1)[ids]; hue = R.uniform(-.04, .04, ids.max()+1)[ids]; wob = noise(7, 40, 4)
-    h = np.clip((D+wob*.006)/.014-.3, 0, 1); chip = np.clip(noise(8, 24, 5)*4-2.1+np.clip(1-D/.07, 0, 1)*1.6, 0, 1); h = h*(1-.6*chip)
-    q = recolour(c, (.52, .425, .30), .3, 1.1, 200)*(recolour(e, (1, 1, 1), .2, .8, 60)); q = q*tone[..., None]*(1+hue[..., None]*np.array([1, 0, -1.])); q *= (.42+.58*np.clip(h*1.2, 0, 1))[..., None]
-    return q, tan(n)*.7+tan(m)*.8+slopes(gaussian_filter(h, 1.2, mode='wrap'), .010), .42-.15*r-.2*(1-h)
+    """Thorn's warm cut stone, from the shared recipe: fine joints, faces combed on the slant, a little difference from block to block."""
+    timber(); from sheets import masonry
+    c, h, s, m = masonry.stone(masonry.Stone(base=(190, 172, 142), pale=(212, 198, 170), joint=(112, 95, 74), others=(((182, 162, 130), .2),), grain='rock_01', high=(.42, .58), long=(.8, 1.4), gap=.006, deep=.008, proud=.002, tilt=.001, rough=.0016, corner=.018, crooked=.003, tool='comb', chips=.35, pits=.35, vary=.4, seed=5), N)
+    c = np.clip(c, .004, 1); return c*np.array((.475, .39, .277))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 
 
 def basalt():
-    c, n, r, _ = photo('beige_wall_002'); H = [.62, .5, .7, .55, .48, .62, .53]; h, ids, D = courses([(v, 1.4) for v in H], 15, .02)
-    R = np.random.default_rng(9); tone = R.uniform(.75, 1.25, ids.max()+1)[ids]; wob = noise(17, 40, 4); h = np.clip((D+wob*.008)/.022-.3, 0, 1)
-    # A sunk panel inside every other stone, the Tsonac mason's mark.
-    sunk = np.where((R.random(ids.max()+1) < .33)[ids], np.clip(1-np.abs(D-.09)/.012, 0, 1), 0); h = h-.45*sunk
-    moss = np.clip(noise(18, 5, 6)*3-1.0, 0, 1)*(1-.6*np.clip(D/.2, 0, 1)); q = recolour(c, (.165, .165, .155), .2, 1.3, 90)*tone[..., None]*(1+.2*noise(21, 6, 5))[..., None]
-    q = q*(1-.55*moss[..., None])+np.array([.11, .14, .06])*.55*moss[..., None]; q *= (.35+.65*np.clip(h, 0, 1))[..., None]; edge = np.clip(cavity(h, 5)*2, 0, 1); q += edge[..., None]*.05
-    return q, tan(n)*1.1+slopes(gaussian_filter(h, 1.3, mode='wrap'), .014), .6-.3*moss-.2*(1-np.clip(h, 0, 1))
+    """The old city's dark stone, from the shared recipe: long blocks dressed with a stone hammer, one kind of stone, damp in the joints."""
+    timber(); from sheets import masonry
+    c, h, s, m = masonry.stone(masonry.Stone(base=(92, 92, 88), pale=(128, 126, 118), joint=(44, 42, 38), others=(((98, 92, 82), .15),), grain='rock_08', high=(.48, .70), long=(.8, 1.7), gap=.009, deep=.012, proud=.004, rough=.0022, corner=.04, tool='peck', chips=.6, moss=.12, vary=.5, runs=.15, seed=15), N)
+    c = np.clip(c, .004, 1); return c*np.array((.150, .150, .140))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 
 
 def rubble():
@@ -181,18 +177,6 @@ def flag():
             m = np.clip(k/3, 0, 1)[..., None]; rim = (np.clip((k+7)/3, 0, 1)*(1-np.clip(k/3, 0, 1)))[..., None]
             t = np.array([.025, .15, .135])*R.uniform(.8, 1.35)*(1+.35*noise(33, 64, 3))[..., None]; q = q*(1-m)*(1-.7*rim)+t*m; d = d*(1-.8*m); s = s*(1-m[..., 0])+.95*m[..., 0]
     return q, d+slopes(gaussian_filter(np.clip(h, 0, 1), 1.5, mode='wrap'), .004), s
-
-
-def paving():
-    """Round paving seen from above: rings of cut stone and one blue glazed ring. The sheet is the whole floor."""
-    c, n, *_ = photo('beige_wall_002'); y, x = np.mgrid[0:N, 0:N].astype('f4'); u, v = (x+.5)/N*2-1, (y+.5)/N*2-1; r = np.hypot(u, v); a = np.arctan2(v, u) % math.tau
-    ring = np.array([0, .10, .19, .28, .335, .44, .55, .66, .77, .88, 1., 1.5]); num = [1, 8, 14, 34, 22, 28, 34, 40, 46, 52, 60]; R = np.random.default_rng(6); h = np.ones((N, N), 'f4'); tone = np.ones((N, N), 'f4'); blue = np.zeros((N, N), 'f4')
-    for i, m in enumerate(num):
-        s = (r >= ring[i]) & (r < ring[i+1]); w = a*m/math.tau+R.random(); k = np.floor(w).astype(int) % m; dt = np.minimum(w % 1, 1-w % 1)*math.tau/m*r; dr = np.minimum(r-ring[i], ring[i+1]-r) if i else ring[1]-r
-        d = np.minimum(dt, dr) if m > 1 else dr; g = .0028 if i == 3 else .0042; h[s] = np.clip(d/g-.3, 0, 1)[s]; tone[s] = R.uniform(.78, 1.12, m)[k][s]; blue[s] = float(i == 3)
-    h = np.clip(h-.15*np.clip(noise(5, 60, 4)*3-1, 0, 1), 0, 1); q = recolour(c, (.42, .33, .21), .3, 1.2, 90)*(1+.14*noise(6, 5, 5))[..., None]; b = np.array([.022, .048, .14])*(1+.5*noise(9, 90, 2))[..., None]
-    q = (q*(1-blue[..., None])+b*blue[..., None])*tone[..., None]*(.38+.62*h)[..., None]; wear = np.clip(1.15-r*.35, .7, 1.1)[..., None]
-    return q*wear, tan(n)*.8*(1-.7*blue[..., None])+slopes(gaussian_filter(h, 1, mode='wrap'), .006, 7.), .45+.45*blue-.25*(1-h)
 
 
 def redtile():
@@ -317,7 +301,7 @@ def build(names=None, force=False):
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
     shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

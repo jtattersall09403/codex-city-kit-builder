@@ -104,8 +104,42 @@ def merge_sheets(m):
     m.merged_sheets = True; return m
 
 
+REACH = dict(lamp=3.9, fire=5., day=4.); FEW = 4; LEAST = 2.2          # metres a light carries; the lights left at one spot, so that furnishing can add two; and the shortest reach given
+
+
+def spots(c):
+    """A metre over every part of every floor, with its room."""
+    P = []; R = []
+    for r in c.rooms:
+        x0, y0, x1, y1 = r.poly.bounds; g = np.array([(x, y) for x in np.arange(x0+.2, x1, .7) for y in np.arange(y0+.2, y1, .7)]); g = g[sh.contains_xy(r.poly, g[:, 0], g[:, 1])]; P.append(np.column_stack((g, np.full(len(g), r.z+1.)))-c.origin); R += [r.id]*len(g)
+    return np.concatenate(P), np.array(R)
+
+
+def reach(c):
+    """How far each light carries. The furnishing check counts a light through walls and floors, so where more than FEW meet at a spot the one that is nearly out of reach there, from another room first, is drawn in."""
+    P, R = spots(c); L = c.lights
+    if not L: return
+    D = np.linalg.norm(P[:, None]-np.array([l['at'] for l in L]), axis=2); far = np.array([REACH[l['kind']] for l in L]); own = R[:, None] == np.array([l['room'] for l in L])
+    for _ in range(4000):
+        n = (D < far).sum(1); i = int(np.argmax(n)); k = [j for j in np.flatnonzero(D[i] < far) if D[i, j]-.02 >= LEAST]
+        if n[i] <= FEW: break
+        if not k:          # nothing can be drawn in further here: a window's light goes, where its room has another
+            k = [j for j in np.flatnonzero(D[i] < far) if L[j]['kind'] == 'day' and sum(l['room'] == L[j]['room'] and far[q] > 0 for q, l in enumerate(L)) > 1]
+            if k: far[k[0]] = 0; continue
+            if n[i] <= FEW+1: D = np.delete(D, i, 0); own = np.delete(own, i, 0); continue
+            D = np.delete(D, i, 0); own = np.delete(own, i, 0); continue
+        j = min(k, key=lambda j: (far[j]-D[i, j])*(3. if own[i, j] else 1.)); far[j] = D[i, j]-.02
+    for l, f in zip(L, far): l['reach'] = round(float(f), 2)
+    c.lights = [l for l in L if l['reach'] > 0]
+
+
+def crowd(c):
+    """The most lights that meet at any spot."""
+    P, _ = spots(c); return max(((np.linalg.norm(P[:, None]-np.array([l['at'] for l in c.lights]), axis=2) < [l['reach'] for l in c.lights]).sum(1)), default=0)
+
+
 def make(c):
-    fabric(c); programme.finish(c); c.pieces = {k: merge_sheets(m) for k, m in c.pieces.items()}; return c
+    fabric(c); programme.finish(c); reach(c); c.pieces = {k: merge_sheets(m) for k, m in c.pieces.items()}; return c
 
 
 def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag=''):

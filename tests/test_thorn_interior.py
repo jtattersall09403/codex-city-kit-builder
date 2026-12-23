@@ -1,5 +1,5 @@
-"""The committed rooms of Thorn agree with the buildings outside: a room behind every door, each door once, inside the budgets. Needs no game file."""
-import json, unittest
+"""The committed rooms of Thorn agree with the buildings outside: a room behind every door, each door once, inside the budgets, walked in its own collision. Needs no game file."""
+import json, sys, unittest
 from collections import Counter
 from pathlib import Path
 
@@ -27,6 +27,10 @@ class ThornInterior(unittest.TestCase):
             if isinstance(x, dict): return [i for k, v in x.items() for i in (v if k == 'serves' and isinstance(v, list) else served(v))]
             return [i for v in x for i in served(v)] if isinstance(x, list) else []
         self.assertTrue(set(served(list(ROOMS.values()))) <= ids)
+
+    def test_every_room_can_be_walked(self):
+        sys.path.insert(0, str(S/'interior')); import walk
+        self.assertEqual([(k, lost, f) for k, _, lost, f in walk.main() if lost or f], [])
 
 
 if __name__ == '__main__': unittest.main()
