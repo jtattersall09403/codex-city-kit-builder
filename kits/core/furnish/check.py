@@ -207,7 +207,7 @@ class Floors:
 # What a player expects to pick up, eat, wear, read or carry off. These are the game's own items, laid as `goods`, never a model of ours.
 LOOSE = set(('bottle book bread broom bucket candlestick cheese cleaver coin coins cup dagger dish fish flagon food fruit goblet hammer hide hides ingot jug knife ladle loaf mallet meat mortar mug '
              'needle pail pan pelt pestle plate platter pouch purse quill saw scroll scrolls shears spoon sword tankard tongs tool tools tray vase axe bowl').split())
-LAMPS = {'ARGTsoInBowl'}                                   # a bronze oil lamp bedded on its ledge, burning: nobody takes it for a dish
+LAMPS = 'ARGTsoInBowl', 'ARGTsoInFireBowl'               # bronze oil lamps, burning, on a ledge or a stand: nobody takes one for a dish
 
 
 def loose(record, furnish):
@@ -219,7 +219,7 @@ def loose(record, furnish):
             out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
     for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
         got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
-        if got and not any(k.startswith(v) for v in LAMPS) and k not in (furnish.get('fixed') or {}):
+        if got and not k.startswith(LAMPS) and k not in (furnish.get('fixed') or {}):
             out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
     return out
 

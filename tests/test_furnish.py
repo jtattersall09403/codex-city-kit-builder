@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
-from furnish.check import check
+from furnish.check import check, loose
 from furnish.put import facing, turned
 
 I = np.eye(3)
@@ -159,11 +159,11 @@ class Furnish(unittest.TestCase):
 
     def test_a_made_thing_a_player_would_take_is_sent_back(self):
         made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
-        self.assertEqual(len(fc.loose({}, made())), 1)
-        self.assertEqual(fc.loose({}, made(fixed='mortared into the shelf')), [])
-        self.assertEqual(fc.loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
-        refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
-        self.assertEqual([i for i, _ in fc.loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
+        self.assertEqual(len(loose({}, made())), 1)
+        self.assertEqual(loose({}, made(fixed='mortared into the shelf')), [])
+        self.assertEqual(loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
+        refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInFireBowl105'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
+        self.assertEqual([i for i, _ in loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
 
 
 if __name__ == '__main__':
