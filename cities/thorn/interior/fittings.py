@@ -92,6 +92,16 @@ def oven(style):
     P = outline('round', .30, 0, .46, .40, 3); f = front(-.30, .30, 1.085, .745, 1.4); m.poly('clay', f.at(P[:, 0], P[:, 1], .012), None, .08); band(m, f, P, .09, .06, 'clay', (0., .03), True, .9); m.boxes.append([0, .52, .75, 1.6, 1.05, 1.5, 0.]); return m
 
 
+def stove(style, H):
+    """A small raised cooking hearth for a small room: plinth, arched fire mouth, hot plate and a flue to the ceiling."""
+    m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .52, .48, 4)
+    zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .42, 'clay', 0., .04, None, 'clay', None, .5, .16); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
+    B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); m.poly('clay', [[-.32, .20, .925], [.32, .20, .925], [.32, .55, .925], [-.32, .55, .925]], None, .14)
+    A = [np.array([x, y, .92]) for x, y in ((.40, .18), (-.40, .18), (-.40, 0), (.40, 0))]; q = [np.array([x, y, 1.75]) for x, y in ((.17, .26), (-.17, .26), (-.17, 0), (.17, 0))]
+    for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(mat, A[i], A[j], q[j], q[i], None, np.array([.6, .6, .85, .85])[:, None]*np.ones(3)*s)
+    B(m, mat, -.17, .17, 0, .26, 1.75, H, .85*s, 'tb'); B(m, 'trim', -.20, .20, 0, .29, 1.72, 1.82, .95, '', 'nosing'); m.boxes += [[0, .33, .46, 1.1, .67, .92, 0.], [0, .13, H/2+.5, .36, .27, H-1., 0.]]; return m
+
+
 def forge(style):
     m = Mesh(); s = np.array((.66, .68, .72)) if style == 'imperial' else 1.; B(m, 'dressed', -1.05, 1.05, 0, 1.15, 0, .78, .9*s, 'sbt'); B(m, 'trim', -1.1, 1.1, 0, 1.2, .78, .92, s, 'sb', 'nosing')
     B(m, 'clay', -.55, .55, .3, .95, .90, 1.02, .5, 'b'); m.poly('clay', [[-.45, .38, 1.025], [.45, .38, 1.025], [.45, .87, 1.025], [-.45, .87, 1.025]], None, .12)
@@ -304,7 +314,7 @@ def balance(style='tsonac'):
 
 
 # piece -> (maker, width, depth, clear floor in front, tall enough to need a wall without a window)
-KIT = dict(hearth=(hearth, 1.95, .8, 1.1, True), oven=(oven, 1.65, 1.05, .9, True), forge=(forge, 2.25, 1.25, 1.2, True), counter=(counter, None, .66, .7, False), press=(press, None, .42, .7, True), bench=(bench, None, .46, .5, False),
+KIT = dict(stove=(stove, 1.14, .7, .95, True), hearth=(hearth, 1.95, .8, 1.1, True), oven=(oven, 1.65, 1.05, .9, True), forge=(forge, 2.25, 1.25, 1.2, True), counter=(counter, None, .66, .7, False), press=(press, None, .42, .7, True), bench=(bench, None, .46, .5, False),
            bunk=(bunk, 2.3, 1.02, .6, False), tiers=(bunk, 2.1, 1.02, .6, True), bins=(bins, None, 1.2, .8, False), worktop=(worktop, None, .7, .8, False), rest=(readingrest, None, .58, .75, False), basin=(basin, 1.0, .6, .6, False), rails=(rails, None, .32, .7, True), niche=(niche, .98, .42, .8, True), altar=(altar, 3.9, 1.75, 1.5, True), niche9=(niche, 1.5, .42, .9, True), dais=(dais, 3.2, 2.5, 1.5, False))
 
 
@@ -313,6 +323,7 @@ def piece(c, r, kind, w=None):
     import signs
     st = r.style if r.style in shells.STYLE else 'dres'; H = round((r.h+(.0 if not (r.roof and r.roof != 'flat') else 1.6))*10)/10
     if kind == 'hearth': H = r.info['dome']['spring'] if r.info.get('dome') else H; name = f'Hearth_{st}_{round(H*10)}'; make = lambda: hearth(st, H)
+    elif kind == 'stove': name = f'Stove_{st}_{round(H*10)}'; make = lambda: stove(st, H)
     elif kind == 'niche9': name = 'Shrine_nine'; make = lambda: niche('imperial', 1.5, 3.0)
     elif kind == 'tiers': name = 'Bunk2'; make = lambda: bunk('timber', 2.06, 2)
     elif kind == 'dais': name = f'Dais_{st}_{round(w*100)}'; make = lambda: dais(st, w, 2.2)
@@ -363,13 +374,13 @@ def put(c, r, F, q, within=None):
     for W in can:
         best = _seek(r, F, q, W, D, G, T_, off, within)
         if best: break
-    else: return False
+    else: return kind == 'hearth' and q['use'] == 'cook' and put(c, r, F, dict(q, fit='stove', role='hearth'), within)      # a small room cooks on a small hearth
     _, i, s, foot, key, use = best; at = np.append(r.spot(i, s, off), r.z)-c.origin; yaw = r.yaw(i); F.block.append(foot) if D > .2 else F.keep.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind'); name = None
     if kind: name = piece(c, r, kind, W); c.put(name, at, yaw)
     mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
     if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))
     if q['role'] == 'counter' and off: m = r.spot(i, s, off*.5); c.reserves.append(dict(role='idle', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.91, .91, 1.93], fitting=None, note='who serves here', wall=i, area=None))
-    if kind in ('hearth', 'forge', 'oven'): p = np.append(r.spot(i, s, off+(.55 if kind != 'oven' else 1.2)), r.z+(.5 if kind == 'hearth' else 1.2))-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .42, .14), watts=34 if kind != 'oven' else 12, radius=.16, kind='fire', room=r.id))
+    if kind in ('hearth', 'forge', 'oven', 'stove'): p = np.append(r.spot(i, s, off+(.55 if kind != 'oven' else 1.2)), r.z+(.5 if kind == 'hearth' else .35 if kind == 'stove' else 1.2))-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .42, .14), watts=dict(oven=12, stove=18).get(kind, 34), radius=.16, kind='fire', room=r.id))
     return True
 
 
@@ -423,7 +434,7 @@ def middle(c, r, F, q):
 def cage(c, r, F, q):
     """A corner of the room shut off by iron bars, with a gateway; what it holds is placed inside it."""
     w0, d0 = q['cage']; best = None; gate = 1.15; door = [r.spot(i, h.s) for i in range(r.n) for h in r.holes[i] if h.kind == 'door']; solid = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon()
-    for f in (1., .88, .78):
+    for f in (1., .88, .78, .7):
         w, d = w0*f, d0*f
         for i in range(r.n):                         # wall i ends where wall i+1 begins: the corner is i's right-hand end seen from the room, s = 0
             j = (i+1) % r.n; Li, Lj = r.length(i), r.length(j); u = r.inward(i); v = r.inward(j)

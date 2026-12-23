@@ -92,7 +92,7 @@ def check(key,source,folder,proposed,normal,colour,bake,finish,versions,audit):
         item['mipBytes']=record['mipBytes']
         item['recordSHA256']=wrapper['sha256']
         item['changed']=[n for n,v in current['hashes'].items() if actual.get(n)!=v]
-        if key==bake.CUTOUT:
+        if key in bake.CUTOUTS:
             item['coverage']={k:record['maps'][base][k] for k in
                 ('coveredTexels','alphaThreshold','nativeCoveredTexels','changedAlphaTestTexels')}
             levels=current['colour']

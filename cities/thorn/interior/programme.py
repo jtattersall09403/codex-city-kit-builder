@@ -71,28 +71,30 @@ HOUSE = {
     r0_0=[S('rule', 'seat of audience', 3.2, 'face', 'dais', d=2.2, clear=2., note='the ruler\'s seat, seen from the door'), S('guard', 'guard post', 1.0, 'near', d=.9, h=2., clear=.6), S('guard', 'guard post', 1.0, 'near', d=.9, h=2., clear=.6), COUNTER(3.2, 'write', 'any', 1.0, 'the clerks\' counter for petitions'), S('sit', 'waiting bench', 2.6, 'light', 'bench'), S('sit', 'waiting bench', 2.6, 'light', 'bench'), DRESSER('back', 'write', 'land records'), DRESSER('back', 'write', 'land records'), M('sit', 'open floor for hearings', 4., 3., note='kept empty'), BARE(3.)],
     r0_1=[HEARTH, M('eat', 'long table', 4., 1.2, note='council and guests'), S('sit', 'bench', 2.6, 'light', 'bench'), S('sit', 'bench', 2.6, 'light', 'bench'), DESK(), DESK(), DRESSER('back', 'write'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6), BARE(3.)],
     r0_2=[HEARTH, BED(note='the ruler'), CHEST(), DESK(), DRESSER(), SEAT, ANCESTORS], r0_2b=[HEARTH, M('eat', 'table', 2.4, 1.1), SEAT, SEAT, DRESSER(), BARE(3.)], r0_2c=[BED(note='guest'), CHEST(), SEAT, DESK()], r0_2d=[BED(note='steward'), BED('party', 'steward\'s kin'), DESK(), CHEST(), SHELF()]),
- 'Vicecanons': H('the Vicecanons\' office: hearings, the log of land and water, evidence', DUN, 'the Vicecanons', 1, L('cream', 'umber', 1.5, floor='dressed'), {'1.0': ('board', 1.5)},
-    r1_0=[S('judge', 'factor\'s bench', 2.4, 'face', 'counter', note='both claimants see each other and the factor'), S('sit', 'claimant bench', 1.6, 'light', 'bench'), S('sit', 'claimant bench', 1.6, 'party', 'bench'), M('judge', 'open floor between claimants', 1.8, 1.4), DRESSER('back', 'write', 'the log is handed over here')],
-    r1_1=[CAGE('evidence and stolen goods', 2.3, 1.9, note='locked; stolen goods chest and evidence'), DESK('light', note='the clerk'), DRESSER('back', 'write'), CHEST()], r1_2=[BED(note='the clerk on duty'), CHEST(), DESK(), SHELF()], r0_0=[DESK('light', note='the clerk of the log'), DRESSER('back', 'write'), SEAT], r0_1=[DRESSER('back', 'write'), DRESSER('party', 'write'), DESK()], r0_2=[SHELF('back', 'write'), STORES(), CHEST()]),
- 'Riana': H('a public reading hall over one narrow stair', DUN, 'its keeper is not named', 1, L('white', 'sage', 1.1, floor='redtile'), {'0.0': ('rest', 1.8), '0.1': ('rest', 1.8)},
-    r0_0=[SHELF('back', 'write', 'books'), S('sit', 'bench', 1.3, 'light', 'bench')], r0_1=[SHELF('back', 'write', 'books'), DRESSER('back', 'write', 'books'), S('sit', 'bench', 1.3, 'light', 'bench')], r1_0=[BED(note='the keeper'), CHEST(), HEARTH, DESK()]),
+ 'Vicecanons': H('the Vicecanons\' office: hearings, the log of land and water, evidence', DUN, 'the Vicecanons', 0, L('cream', 'umber', 1.5, floor='dressed'), {'1.0': ('board', 1.5), '0.0': ('ledge', 1.5)},
+    r1_0=[S('judge', 'factor\'s bench', 2.4, 'face', 'counter', note='both claimants see each other and the factor'), S('sit', 'claimant bench', 1.6, 'light', 'bench'), S('sit', 'claimant bench', 1.6, 'party', 'bench'), M('judge', 'open floor between claimants', 1.8, 1.4), DRESSER('back', 'write', 'the log is handed over here'), DESK('light', note='the clerk')],
+    r0_0=[CAGE('evidence and stolen goods', 2.4, 2., note='locked; stolen goods chest and evidence', inside=(CHEST('any', 'stolen goods'),)), DESK('light', note='the clerk of the log'), DRESSER('back', 'write'), SEAT]),
+ 'Riana': H('a reading room and, next door, a hall let for meetings', DUN, 'its keeper is not named', 1, L('white', 'sage', 1.1, floor='redtile'), {'0.0': ('rest', 1.8), '1.0': ('rest', 1.8)},
+    r0_0=[SHELF('back', 'write', 'books'), DRESSER('back', 'write', 'books'), S('sit', 'bench', 1.3, 'light', 'bench'), DESK()], r1_0=[M('sit', 'reading table', 1.8, .9, note='stools on both long sides'), S('sit', 'bench', 1.3, 'light', 'bench'), DRESSER('back', 'write', 'books'), BED(note='the keeper, behind a hanging'), CHEST()]),
  'SaintRoris': H('the shrine of Saint Roris', VEL, 'the Temple', 0, dict(tint=(.98, .95, .9), floor='dressed', border='teal'), {},
     r0_0=[S('pray', 'altar', None, 'face', 'altar', note='the devotion point; its front stays open'), S('sit', 'kneeling bench', 1.8, 'light', 'bench'), S('sit', 'kneeling bench', 1.8, 'light', 'bench'), S('pray', 'offerings', 1.2, 'any', d=.5, h=1., clear=.8), S('wash', 'basin', None, 'near', 'basin')]),
- 'SaintRorisReturn1': H('the shrine\'s priests: vestry, lamps, dormitory and the healer\'s room', VEL, 'the Temple', 6, L('smoke', floor='dressed'), {'2.0': ('oilpans', 1.6), '1.0b': ('discs', 2.2)},
-    r2_0=[HEARTH, M('eat', 'refectory table', 2.6, .9), SEAT, BENCHWORK(), DRESSER(), WASH], r0_0=[STORES(), STORES(), DRESSER(), CHEST()], r1_0=[S('heal', 'berth', 2.1, 'far', d=.95, h=1.3, clear=.95, note='the sick'), S('heal', 'berth', 2.1, 'party', d=.95, h=1.3, clear=.95), WASH, DRESSER('back', 'heal'), SEAT], r1_0b=[DESK(), DRESSER('back', 'write'), SEAT, BARE()]),
+ 'SaintRorisReturn1': H('the shrine\'s priests: refectory, vestry, the healer\'s room and the dormitory', VEL, 'the Temple', 6, L('smoke', floor='dressed'), {'0.0': ('oilpans', 1.6), '0.0b': ('discs', 2.6), '0.0c': ('ledge', 2.)},
+    r0_0=[HEARTH, M('eat', 'refectory table', 3.0, .9), SEAT, SEAT, BENCHWORK(), DRESSER(), WASH], r0_0b=[DESK(), DRESSER('back', 'write'), DRESSER('back', 'pray', 'vestments'), SEAT, BARE(3.), M('pray', 'robing floor', 2., 1.6, 2., 'kept clear')],
+    r0_0c=[S('heal', 'berth', 2.1, 'far', d=.95, h=1.3, clear=.95, note='the sick'), S('heal', 'berth', 2.1, 'party', d=.95, h=1.3, clear=.95), S('heal', 'berth', 2.1, 'any', d=.95, h=1.3, clear=.95), WASH, DRESSER('back', 'heal'), M('heal', 'healer\'s table', 1.7, .9), SEAT],
+    r0_0d=[HEARTH, BED(), BED(), BED('party'), BED('party'), BED('any'), CHEST(), CHEST(), ANCESTORS, SEAT]),
  'ConclaveOne': H('the enchanter and spell trader under the small dome', VEL, 'the Conclave\'s enchanter', 0, dict(tint=(.85, .9, 1.), floor='redtile', border='teal'), {'0.0': ('radial', 2.7)},
     r0_0=[COUNTER(2., 'sell', 'far', .95, 'scrolls and gems'), S('work', 'enchanting table', 1.8, 'any', d=1.2, h=2., clear=1.2, note='pale wall behind shows the work'), S('sit', 'bench', 1.6, 'light', 'bench'), DRESSER('back', 'sell'), CHEST()]),
- 'Votives': H('lamp oil and offerings for the shrines', VEL, 'the seller is not named', 1, L('smoke', 'blue', 1.2, floor='dressed'), {'0.0': ('oilpans', 1.3)}, r0_0=[S('sell', 'counter', 1.4, 'any', 'counter'), SHELF('back', 'sell')], r0_1=[BED(), CHEST()]),
+ 'Votives': H('lamp oil and offerings for the shrines', VEL, 'the seller is not named', 1, L('smoke', 'blue', 1.2, floor='dressed'), {'0.0': ('oilpans', 1.6)}, r0_0=[COUNTER(2., 'sell', 'face', .95, 'lamp oil and offerings'), SHELF('back', 'sell'), DRESSER('back', 'sell'), BED('far', 'the seller, behind a hanging'), CHEST(), STORES(note='oil jars')]),
  'Nine': H('the chapel of the Nine', IMP, 'the Nine\'s remaining priest', 0, dict(tint=(1., .98, .94), wash=(.50, .60, .74), line=3.3, gilt=True, field='lime', foot=('dressed', (.62, .64, .68)), arch='round', floor='redtile', border=None, ceil='painted'), {},
     r0_0=[S('pray', 'shrine', None, 'face', 'niche9'), *[S('pray', 'shrine', None, 'any', 'niche9') for _ in range(5)], *[M('sit', 'pew', 2.2, .5, .9, 'benches face the first shrine', gap=.45) for _ in range(4)], S('wash', 'basin', None, 'near', 'basin')], r1_0=[HEARTH, BED(note='the priest'), DESK(), DRESSER('back', 'write'), CHEST(), TABLE, STORES()]),
  'NineReturn1': H('lodgings let by the chapel', IMP, 'the Nine\'s remaining priest', 4, dict(field='lime', tint=W['cream'], arch='round'), {'0.0': ('backrest', 1.7)}),
  'OldKeep': H('the watch of Thorn: the desk, the bounty book, the sergeant above', IMP, 'the Vicecanons\' watch', 2, dict(), {'0.0': ('pegs', 2.0)},
-    r0_0=[COUNTER(3., 'guard', 'face', 1.0, 'bounties are paid here'), S('sit', 'petition bench', 2., 'light', 'bench'), HEARTH, M('eat', 'guards\' table', 1.8, .9), DRESSER('back', 'guard', 'bounty records'), CHEST(use='guard', note='seized weapons'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6)], r0_1=[DESK(note='the sergeant'), CHEST(), DRESSER('back', 'write')], r0_2=[BED(note='the sergeant'), CHEST(), SEAT]),
+    r0_0=[COUNTER(3., 'guard', 'face', 1.0, 'bounties are paid here'), S('sit', 'petition bench', 2., 'light', 'bench'), HEARTH, M('eat', 'guards\' table', 1.8, .9), DRESSER('back', 'guard', 'bounty records'), CHEST(use='guard', note='seized weapons'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6)], r0_1=[DESK(note='the sergeant'), CHEST(), DRESSER('back', 'write')], r0_2=[BED(note='the sergeant'), CHEST(), SEAT, HEARTH, DESK()], r0_3=[S('guard', 'lookout', 1.2, 'light', d=.9, h=2., clear=.6), S('guard', 'arms rack', 2., 'back', d=.5, h=2., clear=.9, tall=True), STORES(note='signal oil and rope'), SEAT], r1_0=[S('guard', 'arms rack', 1.8, 'back', d=.5, h=2., clear=.9, tall=True), PEGS('capes and lanterns'), S('sit', 'bench', 1.6, 'light', 'bench')], r1_1=[STORES(w=2.), STORES(), CHEST(use='guard', note='lost and found')]),
  'OldKeepReturn1': H('the watch\'s barracks and arms room', IMP, 'the Vicecanons\' watch', 10, dict(field='lime', tint=W['smoke'], arch='round'), {'1.1': ('pegs', 2.4), '0.1b': ('pegs', 1.8)},
     r0_0=[HEARTH, M('eat', 'mess table', 2.6, .9), BENCHWORK(), DRESSER(), WASH], r0_0b=[S('guard', 'arms rack', 2., 'back', d=.5, h=2., clear=.9, tall=True), S('guard', 'arms rack', 2., 'party', d=.5, h=2., clear=.9, tall=True), CHEST(use='guard')], r1_0=[M('guard', 'drill floor', 2.6, 2.4, 2., 'kept clear'), S('sit', 'bench', 2., 'light', 'bench'), S('guard', 'arms rack', 2., 'back', d=.5, h=2., clear=.9, tall=True)],
     **{k: [S('sleep', 'watch bunk', None, 'far', 'tiers'), S('sleep', 'watch bunk', None, 'party', 'tiers'), CHEST(), CHEST()] for k in ('r0_1', 'r0_1b', 'r1_1', 'r1_1b', 'r2_1')}),
  'WestForge': H('the west forge, with the smith\'s and Huzei\'s rooms above', IMP, 'the smith, with Huzei', 2, dict(floor='dressed', border=None), {'0.0': ('pegs', 1.6)},
-    r1_0=[S('forge', 'forge', None, 'back', 'forge'), M('forge', 'anvil', 1.2, .8, .9, 'room to swing on every side', gap=.8), S('forge', 'quench trough', 1.4, 'any', d=.6, h=.8, clear=.8), S('forge', 'grindstone', 1.2, 'light', d=.8, h=1.2, clear=.9), STORES(note='charcoal and bar iron')], r0_0=[COUNTER(1.8, 'sell', 'face', .95, 'finished work'), DRESSER('back', 'sell'), CHEST()], r0_1=[HEARTH, SMALL, BENCHWORK(), BED(note='Huzei')], r0_2=[BED(note='the smith'), CHEST(), SEAT, SHELF()]),
+    r1_0=[S('forge', 'forge', None, 'back', 'forge'), M('forge', 'anvil', 1.2, .8, .9, 'room to swing on every side', gap=.8), S('forge', 'quench trough', 1.4, 'any', d=.6, h=.8, clear=.8), S('forge', 'grindstone', 1.2, 'light', d=.8, h=1.2, clear=.9), STORES(note='charcoal and bar iron')], r0_0=[COUNTER(1.8, 'sell', 'face', .95, 'finished work'), DRESSER('back', 'sell'), CHEST()], r0_1=[HEARTH, SMALL, CHEST(), SHELF()], r0_2=[BED(note='the smith'), BED('any', 'Huzei'), CHEST(), SEAT]),
  'TollClerk': H('the clerk\'s office: papers received, copied and kept', IMP, 'the clerk', 1, dict(field='lime', tint=W['sand'], arch='round'), {'1.0': ('board', 1.8)},
     r1_0=[COUNTER(3., 'write', 'face', 1.0, 'documents are received here'), S('sit', 'waiting bench', 2., 'light', 'bench'), DRESSER('back', 'write'), DRESSER('back', 'write'), DESK(), CHEST(note='private papers')]),
  'TollClerkReturn1': H('the paper store and the copyists', IMP, 'the clerk', 0, dict(arch='round'), {'0.0': ('battens', 2.4)}, r0_0=[DESK(), DESK(), DRESSER('back', 'write'), DRESSER('party', 'write'), HEARTH], r1_0=STORE),
@@ -102,14 +104,15 @@ HOUSE = {
  'GuildGranary': H('the grain store in the old Mages Guild hall', DUN, 'the grain factors', 0, L('cream', 'umber', 1.2), {'2.0': ('slats', 2.6)},
     r2_0=[S('store', 'grain bin', 2.2, 'back', 'bins'), S('store', 'grain bin', 2.2, 'party', 'bins'), S('store', 'grain bin', 2.2, 'any', 'bins'), M('store', 'sack stack', 1.8, 1.2, 1.5)], r0_0=[DESK(note='the tally'), STORES()], r1_0=[S('store', 'grain bin', 2.2, 'back', 'bins'), STORES()]),
  'Cardruhn': H('House Cardruhn\'s household rooms and shipping desk', DUN, 'House Cardruhn', 2, L('rose', 'wine', 1.45, True), {'1.0': ('pins', 1.4)}, r0_0=[HEARTH, BED(), BED('party'), CHEST(), ANCESTORS], r1_0=[COUNTER(2., 'sell', 'face', .95, 'the shipping desk'), CHEST(note='shipping strongbox, lid free'), DRESSER('back', 'keep'), DESK(), SEAT]),
- 'TearFactors': H('lodging for visiting traders of Tear', DUN, 'the factors of Tear', 4, L('sand', 'rust', 1.6, floor='redtile'), {'1.1': ('pegs', 1.4)}, r1_0=[COUNTER(1.6, 'sell', 'face', .95), SHELF()], r0_0=[HEARTH, SMALL, STORES()], r0_1=[BED(), CHEST(note='travelling case')], r0_2=[BED(), CHEST()], r1_1=[BED(), CHEST(note='travelling case'), SEAT]),
+ 'TearFactors': H('lodging for visiting traders of Tear: a common room and a room let whole', DUN, 'the factors of Tear', 3, L('sand', 'rust', 1.6, floor='redtile'), {'0.0': ('pegs', 1.4), '1.0': ('mats', 2.)}, r0_0=[HEARTH, SMALL, COUNTER(1.4, 'sell', 'near', .95, 'the lodging\'s keeper'), BED(note='the keeper')], r1_0=[BED(), CHEST(note='travelling case'), BED('party'), CHEST(note='travelling case'), DESK(), SEAT]),
  'Ulvarys': H('the Ulvarys counting-house and warehouse on the ship quay', MIX, 'the Ulvarys factor', 1, L('sand', 'umber', 1.7, floor='deck', border=None), {'0.0': ('battens', 4.), '0.1': ('board', 1.8)},
     r0_0=[CAGE('factor\'s partition', 4.0, 3.2, 'write', 'the factor\'s desk; the letter chest stands here, apart from the cash strongbox', (DESK('any', note='seal and ledgers'), CHEST('any', 'the letter chest'))), COUNTER(3., 'sell', 'near', 1.0, 'goods are weighed in and out'), *[M('store', 'stack', 2.4, 1.6, 2.2, 'bales to head height; gaps between stacks hide a person', gap=.62) for _ in range(5)], STORES(w=2.4), STORES(w=2.4), STORES(w=2.), S('guard', 'hiding spot', 1., 'corner', d=.9, h=2., clear=.5, note='out of both patrols\' sight; leads to the loft stair')],
-    r0_1=[CAGE('strongroom', 3., 2.6, 'keep', 'the strongbox of 400 gold, an Expert lock at night', (CHEST('any', 'the cash strongbox'),)), HEARTH, DESK(note='the clerks'), DESK(), BED(note='the watchman'), DRESSER('back', 'write'), STORES(w=2.), STORES(w=2.), M('store', 'stack', 2., 1.4, 1.8), S('guard', 'quiet way out', 1., 'light', d=.9, h=2., clear=.5, note='the escape by the roof hatch or window')]),
+    r0_1=[CAGE('strongroom', 3., 2.6, 'keep', 'the strongbox of 400 gold, an Expert lock at night', (CHEST('any', 'the cash strongbox'),)), HEARTH, DESK(note='the clerks'), DESK(), BED(note='the watchman'), DRESSER('back', 'write'), STORES(w=2.), STORES(w=2.), M('store', 'stack', 2., 1.4, 1.8), S('guard', 'quiet way out', 1., 'light', d=.9, h=2., clear=.5, note='the escape by the roof hatch or window')],
+    r1_0=[S('sell', 'receiving counter', 2.4, 'face', 'counter'), STORES(w=2.4, note='goods just landed'), STORES(w=2.), M('store', 'stack', 2., 1.4, 1.8, 'crates')], r2_0=[BED(note='a watchman'), BED('party', 'a watchman'), CHEST(), PEGS('oiled capes')]),
  'MerchantHall': H('the brokers\' hall under the amber gable', MIX, 'its tenant is not settled', 0, L('white', 'teal', 1.3, True), {'0.0': ('discs', 3.6), '0.1': ('frame', 2.4)},
     r0_0=[COUNTER(3.4, 'sell', 'face', 1.1, 'samples are shown'), M('sell', 'brokers\' table', 2.2, 1.1), M('sell', 'brokers\' table', 2.2, 1.1), S('sit', 'bench', 2.4, 'light', 'bench'), S('sit', 'bench', 2.4, 'light', 'bench'), DRESSER('back', 'sell'), HEARTH, STORES()], r0_1=[M('sell', 'private table', 1.8, 1.), DESK(), DESK(), DRESSER('back', 'write'), S('sit', 'bench', 2.4, 'light', 'bench'), CHEST()]),
  'StoneMarket': H('the public balance in the old Tsonac stone hall', TSO, 'the town', 0, dict(), {'0.0': ('wave', 5.)},
-    r0_0=[M('sell', 'public balance', 2.8, 2.8, 2.6, 'the beam swings over the plinth; keep the ring free', 'balance', 1.2), COUNTER(3., 'sell', 'face', 1.1, 'the weigher\'s counter'), *[S('sell', 'pitch', 2.4, 'any', d=1.4, h=2., clear=1.2, note='a stall') for _ in range(5)], S('sit', 'bench', 2.8, 'light', 'bench'), S('sit', 'bench', 2.8, 'light', 'bench'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6)]),
+    r0_0=[M('sell', 'public balance', 2.8, 2.8, 2.6, 'the beam swings over the plinth; keep the ring free', 'balance', 1.2), COUNTER(3., 'sell', 'face', 1.1, 'the weigher\'s counter'), *[S('sell', 'pitch', 2.2, 'any', d=1.2, h=2., clear=1., note='a stall') for _ in range(2)], S('sit', 'bench', 2.8, 'light', 'bench'), S('sit', 'bench', 2.8, 'light', 'bench'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6)]),
  'DockTavern': H('the dock tavern, with rooms to let', MIX, 'the innkeeper', 4, dict(floor='deck', border=None, foot=('boards', (.8, .75, .72)), field='lime', tint=W['ochre'], arch='rect'), {'1.0': ('pegs', 2.4), '1.1b': ('mats', 2.2)},
     r1_0=[COUNTER(3.2, 'sell', 'face', 1.0, 'the bar; the server walks behind'), DRESSER('back', 'sell', 'cups and bottles'), HEARTH, SMALL, SMALL, S('sit', 'bench', 2., 'light', 'bench')], r0_0=[HEARTH, TABLE, SMALL, BENCHWORK(), STORES(note='kegs'), S('sit', 'bench', 2., 'light', 'bench'), S('sit', 'quiet corner', 1.2, 'corner', d=.9, h=2., clear=.6, note='where a purse-cutter watches the bar')], r1_1=[BED(note='let'), CHEST(), SEAT], r1_1b=[BED(note='let'), CHEST(), SEAT]),
  'HideStore': H('the hide store on the quay', MIX, 'the hide factor', 1, dict(field='lime', tint=W['smoke'], foot=('boards', (1., .92, .85)), beamtint=(.95, .9, .85)), {'0.0b': ('battens', 3.), '0.1b': ('battens', 2.2)}, r0_0=[COUNTER(2., 'sell', 'face', .95), M('store', 'hide stack', 1.8, 1.2, 1.2), STORES()], r0_0b=[M('work', 'drying racks', 2.2, .9, 2., 'air on all sides'), S('work', 'drying rack', 2., 'party', d=.6, h=2., clear=.8), STORES(), WASH], r0_1=[BED(note='the keeper'), CHEST(), DESK()], r0_1c=STORE[:2], r0_1b=[M('store', 'hide stack', 1.8, 1.2, 1.2), STORES(), STORES()]),
@@ -134,8 +137,8 @@ HOUSE = {
  'Canal05Return1': H('a home at the reed end', SAX, OPEN, 3, dict(field='weave', foot=('boards', (.85, .7, .6))), {'0.0': ('mats', 2.)}),
  'Canal06': H('a tall timber home on the salt steps', SAX, OPEN, 4, dict(field='lime', tint=W['ochre'], foot=('boards', (.7, .5, .4))), {'1.0': ('ledge', 2.)}),
  'Canal07': H('an old Imperial house by the forge', IMP, OPEN, 3, dict(field='lime', tint=W['rose'], arch='round'), {'0.0': ('pins', 1.1)}),
- 'Canal08': H('a house over the market', DUN, OPEN, 3, L('ochre', 'wine', 1.2), {'0.0': ('wave', 2.4)}),
- 'Canal08Return1': H('a house on the dock lane behind the market', DUN, OPEN, 4, L('cream', 'slate', 1.0), {'0.0': ('vents', 1.6)}),
+ 'Canal08': H('a house over the market', DUN, OPEN, 3, L('ochre', 'wine', 1.2), {'0.0': ('wave', 2.4)}, r0_0=[COUNTER(2., 'sell', 'any', .95, 'spices are weighed here'), M('work', 'spice grinder station', 1.8, .9, note='mortars and sieves'), DRESSER('back', 'sell'), STORES(), SEAT], r0_1=[HEARTH, BED(note='the couple'), TABLE, BENCHWORK(), CHEST(), BED('party', 'a child or a parent'), SHELF(), ANCESTORS]),
+ 'Canal08Return1': H('a house on the dock lane behind the market', DUN, OPEN, 4, L('cream', 'slate', 1.0), {'0.0': ('vents', 1.6)}, r0_0=[M('work', 'dyer station', 2.4, 1.2, .9, 'three vats in a row'), COUNTER(1.8, 'sell', 'any', .95, 'cloth is left and fetched here'), S('work', 'drying rail', 1.8, 'any', d=.5, h=2., clear=.6), STORES(note='madder, indigo and salt'), WASH], r0_1=[HEARTH, BED(note='the couple'), TABLE, BENCHWORK(), CHEST(), BED('party', 'a child or a parent'), SHELF(), ANCESTORS]),
  'Canal09': H('a craftsman\'s home on the salt court', MIX, OPEN, 2, L('sage', 'umber', 1.2), {'1.0': ('board', 1.6)}),
  'Canal10': H('a very small tall house by the cistern', MIX, OPEN, 3, L('white', 'indigo', 1.2), {'1.0': ('chevron', .6)}),
  'Canal11': H('a stone house between two stairs', DUN, OPEN, 5, dict(tint=(.98, .92, .8)), {'0.0': ('ledge', 1.8), '1.0': ('discs', 1.8)}),
@@ -159,9 +162,15 @@ HOUSE = {
  'Canal26': H('a weaver\'s house on the gable row', MIX, OPEN, 5, L('rose', 'umber', 1.1), {'0.0': ('frame', 2.), '1.0': ('mats', 2.)}, r0_0=[HEARTH, TABLE, BENCHWORK(), DRESSER(), PEGS()], r0_0b=[M('weave', 'loom', 1.8, 1.4, 1.9, 'light from one side'), STORES(note='yarn'), SHELF()], r1_0=[M('weave', 'loom', 1.8, 1.4, 1.9), BED(note='the apprentice'), CHEST(), STORES()]),
  'Canal27': H('two single stone rooms on the west steps', DUN, OPEN, 2, dict(tint=(.95, .82, .66)), {'0.0': ('discs', 2.4), '1.0': ('backrest', 1.8)}),
  'Canal28': H('a boat builder\'s home on the punt lane', SAX, OPEN, 5, dict(foot=('boards', (.8, .68, .55)), field='boards', tint=(.86, .8, .74)), {'0.0': ('pegs', 1.8), '1.0': ('slats', 2.)}),
- 'Canal16Stilt': H('a stilt home over the canal', SAX, OPEN, 2, dict(tint=(1., .92, .78)), {'0.0': ('cradle', 1.4)}, r0_0=HUTLET), 'Canal17Stilt': H('a stilt home over the canal', SAX, OPEN, 2, dict(tint=(.76, .8, .66), field='reeds'), {'0.0': ('mats', 1.7)}, r0_0=HUTLET),
- 'Canal18Stilt': H('a stilt home over the canal', SAX, OPEN, 2, dict(foot=('weave', (.62, .5, .4)), knee=.8), {'0.0': ('pegs', 1.4)}, r0_0=HUTLET), 'Canal23Stilt': H('a stilt home over the canal', SAX, OPEN, 2, dict(tint=(.9, .7, .5), foot=('boards', (.7, .6, .5))), {'0.0': ('ledge', 1.4)}, r0_0=HUTLET),
+ 'Canal16Stilt': H('a stilt home over the canal: an eel catcher', SAX, OPEN, 2, dict(tint=(1., .92, .78)), {'0.0': ('cradle', 1.4)}, r0_0=[FIRE, BED(), BED('party'), STORES(note='eel pots'), PEGS()]),
+ 'Canal17Stilt': H('a stilt home over the canal: a mat weaver', SAX, OPEN, 1, dict(tint=(.76, .8, .66), field='reeds'), {'0.0': ('mats', 1.7)}, r0_0=[M('weave', 'loom', 1.8, 1.2, 1.6, 'light from one side'), S('cook', 'hearth', None, 'back', 'oven'), BED(), CHEST()]),
+ 'Canal18Stilt': H('a stilt home over the canal: an old couple', SAX, OPEN, 2, dict(foot=('weave', (.62, .5, .4)), knee=.8), {'0.0': ('pegs', 1.4)}, r0_0=[BED(), BED('any'), M('cook', 'open hearth', 1.7, 1.3, kind='firepit', gap=.7), SEAT, SHELF()]),
+ 'Canal23Stilt': H('a stilt home over the canal: a ferry hand', SAX, OPEN, 1, dict(field='boards', tint=(.9, .8, .7), foot=('boards', (.7, .6, .5))), {'0.0': ('ledge', 1.4)}, r0_0=[S('work', 'boat tackle', 1.8, 'light', d=.7, h=2., clear=.8), FIRE, BED(), STORES(), SMALL]),
 }
+
+
+# A work each home does by the door: proposed, for the lead to keep or change with the households. (what, wide, deep, note)
+TRADE = dict(Canal01=('wheelwright', 1.8, .8, 'spokes and hubs'), Canal01Return1=('cloth mender', 1.5, .7, ''), Canal02=('scribe for hire', 1.4, .7, ''), Canal02Return1=('lamp trimmer', 1.4, .7, ''), Canal03=('meal sifter', 1.5, .8, 'flour from the old mill'), Canal03Return1=('salt packer', 1.8, .8, 'jars and scoops'), Canal04=('candle maker', 1.6, .7, 'dipping frame'), Canal04Return1=('laundry', 1.6, .8, 'tubs'), Canal05=('eel trap maker', 1.6, .7, ''), Canal05Return1=('mat weaver', 1.8, 1., 'on the floor'), Canal06=('sail stitcher', 2., 1., ''), Canal07=('locksmith', 1.5, .7, 'near the forge'), Canal08=('spice grinder', 1.5, .7, ''), Canal08Return1=('dyer', 1.8, .8, 'vats'), Canal09=('wood carver', 1.7, .8, ''), Canal10=('cobbler', 1.3, .7, ''), Canal11=('incense roller', 1.4, .7, ''), Canal12=('stone carver', 1.6, .8, 'small panels'), Canal13=('bead stringer', 1.3, .7, ''), Canal14=('basket weaver', 1.7, 1., 'on the floor'), Canal15=('net mender', 1.8, .7, ''), Canal16=('reed splitter', 1.7, .8, ''), Canal17=('cloth dryer', 2., .8, 'racks'), Canal18=('fish smoker', 1.6, .8, ''), Canal19=('tile painter', 1.5, .7, 'blue glaze'), Canal20=('hide scraper', 1.8, .8, 'beam and pegs'), Canal21=('herb seller', 1.4, .6, ''), Canal23=('boat tackle maker', 1.8, .8, ''), Canal24=('fishmonger', 1.7, .8, ''), Canal24Return1=('basket maker', 1.7, 1., ''), Canal25Return1=('pot mender', 1.5, .7, ''), Canal25Return2=('tutor', 1.4, .7, ''), Canal28=('boat builder', 2., .8, 'planks and adze'))
 
 
 def key(r): return r.id.split('.', 1)[1]
@@ -169,31 +178,94 @@ def house(c): return HOUSE[c.rooms[0].building]
 
 
 def recipe(c, r):
+    """A room's own row, or what a room of its size and place in a household is for."""
     Q = house(c); k = key(r)
     if k in Q['rooms']: return Q['rooms'][k]
-    first = any(h.kind == 'door' for x in r.holes for h in x); big = r.poly.area
-    if r.style == 'reed': return HUT if big > 32 else HUTLET if first or big < 26 else HUTBACK
-    if first or (r.level == 0 and r is c.rooms[0]): return HALL if big > 34 else [HEARTH, SMALL, BED(), CHEST()] if len(c.rooms) == 1 else SNUG
-    if r.level == 0: return [WORKROOM, PARLOUR, STORE][sum(map(ord, r.id)) % 3]
-    return LOFT if r.level > 1 or big < 20 else BEDS if big > 33 else BEDROOM
+    door = lambda x: any(h.kind == 'door' for y in x.holes for h in y); own = [x for x in c.rooms if key(x) not in Q['rooms'] and x.building == r.building]; ground = [x for x in own if door(x)] or own; big = r.poly.area; tr = TRADE.get(r.building); reed = r.style == 'reed'
+    if r.building in ('Canal18', 'Canal01Return1') and door(r): ground = [r]          # several households: every door is a home of its own
+    main = max(ground, key=lambda x: x.poly.area) is r; upper = any(x.level > 0 for x in own); side = [x for x in own if x.level == 0 and x is not max(ground, key=lambda y: y.poly.area)]
+    work = [S('work', tr[0]+' station', tr[1], 'light', d=tr[2], h=1.9, clear=.8, note=tr[3])] if tr else []
+    if main:
+        alone = len(ground) == 1 and not upper and (not side or r.building in ('Canal18', 'Canal01Return1'))
+        if reed: out = list(HUT if big > 32 else HUTLET)
+        elif alone: out = [HEARTH, BED(note='the couple' if big > 22 else ''), SMALL, CHEST(), SHELF(), PEGS()] if big < 30 else [HEARTH, BED(note='the couple'), TABLE, BENCHWORK(), CHEST(), BED('party', 'a child or a parent'), DRESSER(), ANCESTORS, STORES()]
+        else: out = list(HALL if big > 34 else SNUG)
+        return out[:2]+work+out[2:] if not side and big > 15 else out
+    if r.level == 0:
+        first = side[0] is r; day = [WORKROOM, PARLOUR, STORE][sum(map(ord, r.id)) % 3]
+        out = day if upper or not (first or len(side) == 1) else HUTBACK if reed else bedroom(c, r)
+        return work+list(out) if first and big > 12 else list(out)
+    if reed: return HUTBACK
+    return bedroom(c, r)
+
+
+BEDROOMS = [
+    lambda big: [BED(note='the couple'), ANCESTORS, CHEST(note='clothes'), DESK(), SEAT]+([BED('party', 'a small child')] if big else []),
+    lambda big: [BED('party', 'a child'), BED('far', 'a child'), CHEST('any', 'clothes and toys'), SHELF()]+([M('work', 'play floor', 1.8, 1.4, note='kept clear')] if big else []),
+    lambda big: [BED(note='a lodger'), DESK(), SHELF(), PEGS('a lodger\'s things')]+([SMALL, CHEST()] if big else []),
+    lambda big: [BED(note='an elder'), SEAT, ANCESTORS, CHEST('any', 'an old marriage chest')]+([BARE(1.8, note='a hanging goes here'), DRESSER()] if big else []),
+    lambda big: [S('work', 'spinning', 1.4, 'light', d=.8, h=1.6, clear=.8), BED(note='the eldest daughter or son'), CHEST(), PEGS()]+([STORES(note='wool and thread')] if big else []),
+    lambda big: [STORES(), BED(note='a servant or apprentice'), STORES('party', 'winter stores'), SHELF()]+([M('store', 'stack', 1.6, 1.2, 1.3, 'sacks')] if big else [])]
+SHADE = ['white', 'sand', 'rose', 'sage', 'smoke', 'ochre', 'blue', 'cream', 'umber', 'slate']
+
+
+def place(c, r):
+    """Which of a building's rooms this is, counting every interior of the building."""
+    ids = sorted({x.id for y in _cells() for x in y.rooms if x.building == r.building}); return ids.index(r.id)
+
+
+def _cells():
+    import plan
+    return plan.cells().values()
+
+
+def bedroom(c, r):
+    """Bedrooms of one building take turns, starting at a different one in each building."""
+    n = sum(map(ord, r.building))+place(c, r); return BEDROOMS[n % len(BEDROOMS)](r.poly.area > 21)
 
 
 def look(c, r):
-    q = {k: v for k, v in house(c)['look'].items()}
+    q = {k: v for k, v in house(c)['look'].items()}; n = place(c, r)
     if r.level and q.get('line') and r.level > 1: q = {k: v for k, v in q.items() if k not in ('line', 'wash', 'gilt')}
     if r.building == 'StoneMarket': r.style = 'tsonac'
+    if n and r.building not in F_.PUBLIC and r.building not in ('SaintRoris', 'ConclaveOne', 'Votives', 'MerchantHall', 'Ulvarys'):      # a second room is never the first again: another shade, another line, or none
+        base = sum(map(ord, r.building))
+        if r.style in ('dres', 'tile'):
+            up, low = SHADE[(base+3*n) % 10], SHADE[(base+7*n+4) % 10]; q['tint'] = np.array(W[up])
+            if n % 3 != 2 and up != low: q.update(wash=np.array(W[low])/np.array(W[up]), line=[1.05, 1.6, 1.3, 1.8][n % 4], gilt=n % 4 == 1)
+            else: [q.pop(k, None) for k in ('wash', 'line', 'gilt')]
+        elif r.style in ('timber', 'reed'):
+            t = np.array(q.get('tint', (1., 1., 1.))); q['tint'] = t*np.array([(1., .93, .84), (.86, .92, .84), (1.05, 1., .92), (.88, .8, .74)][n % 4]); q['knee'] = [.55, 1.15, .85, 1.35][n % 4]
+        elif q.get('field') == 'lime' or r.style == 'imperial': q['tint'] = np.array(W[SHADE[(base+3*n) % 10]]); q['field'] = 'lime' if n % 3 else q.get('field', 'rubble')
     return q
 
 
 def finish(c):
     Q = house(c)
     for r in c.rooms:
-        F = F_.Floor(r); r.F = F; F_.piers(c, r); missed = []; steps = list(recipe(c, r)); sg = Q['sign'].get(key(r))
-        if sg: n, w = sg; k = min(1+bool(steps and steps[0].get('fit') in ('hearth', 'altar', 'dais', 'forge')), len(steps)); steps.insert(k, S('sit' if n in ('backrest', 'rest') else 'look', 'own wall', w, 'showy', n))
-        for q in steps:
-            if 'mid' in q: ok = F_.middle(c, r, F, q)
-            elif 'cage' in q: ok = F_.cage(c, r, F, q)
-            else: ok = F_.put(c, r, F, q)
-            if not ok: missed.append(q['role'])
-        F_.springs(c, r); F_.lights(c, r, F, max(1, round(r.poly.area/(24 if sum(x.poly.area for x in c.rooms) < 420 else 34)))); r.missed = missed
-        if not F.joined(): c.fault.append(r.id+' has no clear route')
+        base = list(recipe(c, r)); sg = Q['sign'].get(key(r))
+        if sg: n, w = sg; k = min(1+bool(base and base[0].get('fit') in ('hearth', 'altar', 'dais', 'forge')), len(base)); base.insert(k, S('sit' if n in ('backrest', 'rest') else 'look', 'own wall', w, 'showy', n))
+        c.pieces = dict(c.pieces); keep = snapshot(c, r); best = None; order = base
+        for turn in range(3):                       # what would not fit is tried again before the rest
+            restore(c, r, keep); missed = fill(c, r, order); cost = sum(3 if q.get('fit') or q['use'] in ('cook', 'sleep', 'sell') else 1 for q in missed)
+            if best is None or cost < best[0]: best = (cost, order)
+            if not missed: break
+            order = missed+[q for q in order if not any(q is z for z in missed)]
+        if best[1] is not order or missed: restore(c, r, keep); missed = fill(c, r, best[1])
+        F_.springs(c, r); F_.lights(c, r, r.F, max(1, round(r.poly.area/(24 if sum(x.poly.area for x in c.rooms) < 420 else 34)))); r.missed = [q['role'] for q in missed]
+        if not r.F.joined(): c.fault.append(r.id+' has no clear route')
+
+
+def snapshot(c, r): return {k: len(getattr(c, k)) for k in ('refs', 'reserves', 'lights', 'notes')}, [list(x) for x in r.claims], set(c.pieces)
+def restore(c, r, keep):
+    n, claims, pieces = keep
+    for k, v in n.items(): del getattr(c, k)[v:]
+    r.claims[:] = [list(x) for x in claims]
+    for k in set(c.pieces)-pieces: del c.pieces[k]
+
+
+def fill(c, r, steps):
+    F = F_.Floor(r); r.F = F; F_.piers(c, r); missed = []
+    for q in steps:
+        if not (F_.middle if 'mid' in q else F_.cage if 'cage' in q else F_.put)(c, r, F, q): missed.append(q)
+    return missed
