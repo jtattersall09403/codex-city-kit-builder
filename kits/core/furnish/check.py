@@ -107,7 +107,10 @@ class Floors:
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
         z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-        self.z = [q for i, q in enumerate(z) if not i or q - z[i - 1] > 2]
+        self.z = []
+        for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
+            if not self.z or q - self.z[-1] > .35:
+                self.z.append(q)
         lo = np.min([p['at'][:2] - np.array(p['size']) / 2 for p in room.parts.values()], 0) - .3
         hi = np.max([p['at'][:2] + np.array(p['size']) / 2 for p in room.parts.values()], 0) + .3
         self.lo = lo

@@ -135,6 +135,18 @@ class Furnish(unittest.TestCase):
         self.assertEqual(faults, [])
         self.assertTrue(np.allclose(np.abs(room.things['bed'].way('+x')), (1, 0), atol=1e-3))
 
+    def test_a_landing_hides_no_floor(self):
+        """With a landing between two storeys, the upper storey's ways are still walked."""
+        from furnish.check import Floors
+        from furnish.put import Boxes, Room, table
+        solid = [((3, 2, z - .1), (6, 4, .2), I) for z in (0, 3.4)] + [((8, 2, 1.6), (2, 4, .2), I)]
+        spots = {'hall': (1, 2, 0), 'landing': (8, 2, 1.7), 'left': (1, 2, 3.4), 'right': (5, 2, 3.4)}
+        rec = dict(arrival=[1, 1, 0, 0], uses=[dict(use=k, at=list(p), size=[1.2, 1.2]) for k, p in spots.items()])
+        room = Room(rec, Boxes(solid), table()['pieces'])
+        floors = Floors(room, {k: (np.array(p, float), .6) for k, p in spots.items()})
+        self.assertEqual(floors.z, [0., 1.7, 3.4])
+        self.assertTrue({'left', 'right'} <= floors.home[2][0])
+
     def test_boards_with_gaps(self):
         """A floor of boards with narrow gaps is level."""
         boards = [((x, 2, -.1), (.23, 4.4, .2), I) for x in np.arange(-.1, 5.2, .25)] + [((2.5, 2, -.3), (5.4, 4.4, .2), I)] + SOLIDS[1:]

@@ -34,4 +34,16 @@
 {"role":"customer marker","position":[0,8.15,0.032,0],"extent":[0.916,0.916,1.84],"id":"customer-marker","was":"customer marker","built":false},
 {"role":"private vendor inventory","position":[-1.117,10.313,0.03,1.5707963267948966],"extent":[0.698,0.647,0.957],"id":"private-vendor-inventory","was":"private vendor inventory","built":false}],"zones":[{"zone":"A","lo":[-6.13,-6.3,-0.68],"hi":[6.17,6.3,4.28],"floor":120.7,"headroom":4.96},
 {"zone":"B","lo":[-11.13,-11.1,0.0],"hi":[11.17,11.2,4.3],"floor":229.7,"headroom":4.3},
-{"zone":"C","lo":[-1.03,-19.1,5.22],"hi":[1.07,-17.9,7.76],"floor":2.4,"headroom":2.54}],"uses":[],"serves":["room-ructionhall"],"walls":[]}
+{"zone":"C","lo":[-1.03,-19.1,5.22],"hi":[1.07,-17.9,7.76],"floor":2.4,"headroom":2.54}],"uses":[{"use":"west corner stool","at":[-10.0,2.6,0.0],"size":[1.4,1.2]},
+{"use":"west bandages","at":[-10.0,-2.6,0.0],"size":[1.4,1.2]},
+{"use":"east corner stool","at":[10.0,2.6,0.0],"size":[1.4,1.2]},
+{"use":"east slops","at":[10.0,-2.6,0.0],"size":[1.4,1.2]},
+{"use":"watchers southwest","at":[-5.4,-8.2,0.0],"size":[2.6,1.4]},
+{"use":"watchers southeast","at":[5.4,-8.2,0.0],"size":[2.6,1.4]},
+{"use":"watchers northwest","at":[-5.4,8.2,0.0],"size":[2.6,1.4]},
+{"use":"betting table","at":[5.4,8.0,0.0],"size":[2.4,1.6]},
+{"use":"fixer's counter","at":[0.0,10.2,0.0],"size":[2.2,1.0]},
+{"use":"customers","at":[0.0,8.2,0.0],"size":[1.8,1.0]},
+{"use":"quay cargo","at":[-2.6,9.9,0.0],"size":[1.6,1.2]},
+{"use":"locked goods","at":[2.6,9.9,0.0],"size":[1.6,1.2]},
+{"use":"drink barrels","at":[-8.2,-6.0,0.0],"size":[1.6,1.6]}],"serves":["room-ructionhall"],"walls":[]}
