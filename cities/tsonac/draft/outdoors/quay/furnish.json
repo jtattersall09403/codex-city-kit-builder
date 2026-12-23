@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5de9135bf0786ae36",
+ "from": "ae7905822640e1b5117fce7786b76f71",
  "space": "quay",
  "faults": 0,
  "in_refs": [
@@ -383,6 +383,80 @@
     1.5708
    ],
    "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "sort-crate-1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "sort-1"
+   },
+   "owner": "the raft-master",
+   "why": "off the last raft and not yet claimed",
+   "pose": [
+    4.96,
+    10.0,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "sort-crate-2",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "sort-crate-1",
+    "side": "right",
+    "gap": 0.06
+   },
+   "owner": "the raft-master",
+   "why": "off the last raft and not yet claimed",
+   "pose": [
+    5.689,
+    10.0,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "sort-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "sort-crate-2",
+    "side": "front",
+    "gap": 0.08
+   },
+   "owner": "a passenger",
+   "why": "someone's charms, tied shut",
+   "pose": [
+    5.689,
+    9.43,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "sort-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "sort-crate-1",
+    "side": "left",
+    "gap": 0.06
+   },
+   "owner": "the sap-seller",
+   "why": "sap for Thorn",
+   "pose": [
+    4.294,
+    10.0,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [

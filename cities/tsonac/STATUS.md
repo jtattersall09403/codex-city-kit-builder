@@ -5,6 +5,7 @@
 - The whole city on its ground: 29 buildings, the Xanmeer with its two flights and summit shrine, 21 streets and courts, 18 stairs, two gates, two bridging rooms, the raft quay and the carvers' yard.
 - The rock round it: ten sculpted shapes on one sheet, stood 156 times along both river banks, round the hill gate and under the hill houses, each with collision; the big ones have far cuts.
 - Fixed things in the streets: 8 stall frames, 8 fire bowls, 2 drinking basins, 10 benches, 5 carved stones, stone planters, 4 hide frames, 7 sign brackets, the crane, roped mooring posts, the mooring raft, and an awning with a breaking stone where a debt is worked off.
+- All 21 outdoor spaces furnished, each thing with whose it is and why: 29 kinds of yard furniture of Tsonac's own, stood in `refs/`, and the held pieces, goods and people listed in `draft/outdoors/` for the intake.
 - The summit calendar: twelve carved months of the Argonian year about the oath stone.
 - All stone, timber, rope and iron painted with the shared recipes in Tsonac's own colours and working.
 - 31 named spots for quests, services and law, and the needs each building and space serves.
@@ -29,5 +30,6 @@ Nothing has been loaded in the game.
 
 - Choosing the ground textures. `draft/ground-intent.json` says in words what each stroke should be.
 - Placing the held Hist, trees, plants, signs, fires, smoke and water. Each has its place in `draft/reservations.json`.
+- Placing the held furniture and loose goods of `draft/outdoors/`. Three rows wait for the shared table to measure a hide frame and a fish frame.
 - Seeing frame time, light and the far cuts in the game.
 - Fitting to the pinned province ground. The city stands on the trial ground in `terrain/`, which was rebuilt outside the province build.

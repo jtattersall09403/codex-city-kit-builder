@@ -1,6 +1,6 @@
 {"spots": [
   {"id": "hist-offering-spot", "at": [10.9, -4.2], "looks": "w", "size": [1.1, 1.1]},
-  {"id": "evening", "at": [4.5, -14.9], "looks": "s", "size": [3.95, 3.35]}
+  {"id": "evening", "at": [7.4, -14.7], "looks": "s", "size": [3.95, 3.35]}
  ],
  "things": [
   {"id": "hist-offering", "piece": "offering stone", "role": "table", "put": {"fills": "hist-offering-spot"}, "must": true, "serves": ["hist-ring"], "why": "thanks are left within sight of the Hist, never against its ring"},
