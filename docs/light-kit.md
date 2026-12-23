@@ -1,0 +1,36 @@
+# The light kit: one export, one set of sheets, one intake
+
+For every city built after Gideon, outside and inside. Owner of this page: the kits lane.
+
+## 1. The one mesh and the one export
+- The mesh is `kits/core/lite/mesh.py` (Thorn's). `kits/core/lean.py` stays valid where it is used, because the export takes plain data and not a class: `{material: (P [n,3,3] metres, UV [n,3,2], RGB [n,3,3] 0 to 1, N [n,3,3])}`, boxes `(centre, size, yaw)`, and convex hulls as point lists.
+- The export is `kits/core/lite/nif.py`. **[thorn-interior] writes it and puts it on main in a small commit today**, before anything else uses it. **[tsonac-interior] leaves `targets/skyrim-se/writer.cpp` as it is** (it belongs to Gideon's chain) and uses this one.
+- It takes: the output path, that data, the texture folder (`Argonia\Tsonac`, `Argonia\Thorn`), a table of material to (sheet, gloss, specular strength, cutout, two-sided, glow). It writes a BSFadeNode with one BSTriShape a material, vertex colours (second flag word bit 0x20), tangents, at most 65,535 corners a shape, 70 units a metre.
+- Collision is boxes and convex hulls under one list shape, static layer. No triangle collision: it needs Havok's own tree, which none of our writers can make. A vault or a battered wall is a few hulls. Stairs are boxes a tread or a hull ramp.
+- `lean.shade` (ray-cast corner shade into vertex colour) is the one shade step. [tsonac-exterior] moves it to `kits/core/lite/shade.py` on main when convenient.
+
+## 2. The sheets
+- Painter and shared sheets live in `kits/core/sheets/`, owned by **[tsonac-interior]**, starting from `kits/core/lean_maps.py`. Shared by both cities, painted once: timber, dark timber, iron, bronze, rope and reed, cloth weave, clay, leaded or horn glass, thatch, leaf cutouts, mud, water edge.
+- A sheet that carries a city's character (its stone, plaster, carved trim, painted bands) lives in `cities/<city>/sheets/` and is shared by that city's outside and inside. The two sessions of one city never paint the same material twice: read the other's list first.
+- Format: colour BC1 (BC3 only with a cutout), normal BC3 with green running down and **specular strength** in alpha (not gloss: gloss is a number in the shader), all smaller copies present.
+- Size: one 2048 pair (colour and normal) costs 8 MB, a 1024 pair 2 MB. 2048 only for walls, floors, roofs and the main trim, at 450 to 650 pixels a metre (one repeat every 3 to 4.5 m). Everything else 1024.
+- Budget: **a city has at most 24 pairs outside, 16 of them at 2048, and 10 more for its rooms, 4 of them at 2048.** That is about 145 MB outside and 45 MB for the rooms, and leaves the dressing its share of the 540 MB Skyrim's heaviest city square uses.
+
+## 3. Where a plan can break the budget
+- One mesh a building is right, but each sheet on it is one draw: 9 shapes at most, 15 for a landmark. With 17 to 24 sheets in the city, choose each building's 9 before modelling it.
+- A merged mesh stays under about 20 m, or it is drawn whole when any corner is in view. Curtain walls and paving are cut into runs.
+- At 1 m a repeat, a 2048 atlas sheet is 2,048 pixels a metre: four times too fine. Doors and windows go on a 1024 sheet at about 500 pixels a metre.
+- The whole city: 700,000 triangles and 2,000 draws in the heaviest 25 cells, never over 1,000,000 and 2,800. Report it at each push with the picture.
+
+**4. What our intake reads from your branch** (a script writes it, seconds; path `cities/<city>/draft/`, json committed, game files not)
+1. `bases.json`: key, model path, bounds, STAT or DOOR. Model files are unique by city prefix (`ARGTso`, `ARGTho`) under `meshes/Argonia/<City>/`.
+2. `refs.jsonl`: id (the same on every rebuild for the same thing), key, position in our world units, turn, scale, section. The place's anchor is its `world_x`, `world_y` in our records.
+3. `interactions.json`: each door's slot id (from `buildings.json`, never changed once out), building, kind (entry, trap, gallery, swing), position, turn, the leaf's key.
+4. `rooms/<slot>/room.json`: its refs in the same form, arrival, room bounds, light spots, reserved spots (what stands there, height under it, turn, extent), headroom, and who lives or works there.
+5. `lights.json` and `lamps` with each lamp's fitting; no spot reached by more than six lights, no shape by more than four.
+6. `land.npz` (height, weight, x, y) or the patch over our heightmap, with the heightmap build it was cut from, and ground paint strokes.
+7. `lod/`: an outside model over 512 units long has a far cut (about one seventh of its triangles or fewer).
+8. `handover.md`: the commit, the commands, minutes, and the expected counts: placements, models, textures, doors, boxes, rooms. What is built that differs from our records, by thing, count and spot. Cost against the budget.
+9. Collision on every wall, floor, stair, bridge, quay and deck. Nothing Nordic. No held asset copied into the repository.
+
+Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Disagree here if a rule stops something you need.

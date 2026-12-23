@@ -5,6 +5,18 @@ the machine what a Skyrim city costs, by every means Skyrim uses and not by tria
 How a place looks is the owner's bar and is never spent to save cost: a cost change that can be seen in stills from the
 same eye is undone.
 
+**When a piece is worth making** (owner, chat, 2026-12-23: "I'm not saying build everything ourselves, or always use
+owned assets if they exist, I'm saying something smarter in between"). Piece by piece, in this order:
+
+1. A loose thing a player picks up, eats, reads, wields or wears (garlic, a cup, a book, a sword) is the held one,
+   never remodelled.
+2. Where the people are Argonian, the mods' Argonian pieces, weapons and armour come first.
+3. Any other held piece, Skyrim's or a mod's, is used where a still of it in the place already looks right.
+4. A new piece is made for what sets the place's character and looks plainly wrong as held (furniture, fixed
+   fittings), and for what matters to the eye and nobody holds.
+
+Each made piece carries one line: which held pieces were tried, and what the still showed.
+
 This is a copy of `docs/design/skyrim-asset-methods.md` in jtattersall09403/skyrim-argonia, and both change together. A path under
 `docs/`, `tools/newworld`, `tools/kits`, `tools/navmesh` or `.claude/` is in that repository; one under `targets/` is in this one.
 
@@ -170,11 +182,11 @@ writer make them, read back after writing. 70 units a metre.
   `guide-skyrim-se.md`) was never measured. The measured figures are in section 1; 8,000 is the far end, not a middle.
 - Texel density "150 to 500 a metre" (`skyrim-asset-pipeline.md`) was a guess. Measured: towns 481 to 644.
 - 2K or 4K: 2048. Four thousand is for ground and rock only.
-- "Generated buildings are cut no lower than 30,000 triangles" (owner, 2026-11-29) and the medians here count different
-  things. His floor is for one whole building made by an image-to-3D generator, a single skin whose round roots go
-  angular when cut further. The 284 to 1,583 are single kit pieces; the like figure for a whole building is 5,091 at
-  the middle and 39,493 at the most. So a generated building at 30,000 costs what a Solitude landmark costs: a place
-  can hold one or two inside the budget, and a town's ordinary houses are kit-built. His ruling stands as it is.
+- A building made by an image-to-3D generator has no floor and no allowance of its own: it meets the whole-building
+  budget in section 1 like any other, its round parts carried by the outline and its surface by the normal map. The
+  one bar is high visual quality at Skyrim's own measured cost, by Skyrim's methods.
+- A single kit piece (middle 284 to 1,583) and a whole building of one mesh (middle 5,091, most 39,493) are different
+  things: compare like with like.
 
 ## 4. Gideon against the budget (2026-12-23, as it stands in our place files)
 
@@ -186,9 +198,10 @@ writer make them, read back after writing. 70 units a metre.
 | Triangles a square metre, middle | 191 | 4 to 24 | 8 to 45 |
 | Shapes a model, middle / nine in ten | 4 / 14 | 3 to 5 / 6 to 15 | 1 |
 | Texture pixels a metre, middle | 1,170 | 481 to 644 | 2 |
-| A whole building (49 of them): triangles, middle | 525,812 | 5,091 | 103 |
-| shapes, middle | 36 | 9 | 4 |
-| textures, middle | 14 | 8 | 1.8 |
+| A home's inside, one mesh and still empty (49 of them): triangles, middle | 525,812 | 266,763, a whole furnished interior | 2 |
+| the most | 1,881,556 (Dibellaseum) | 2,964,582, the heaviest dungeon | |
+| draws, middle | 36 | 916, furnished | |
+| The heaviest outside roof (Hip11x3) | 610,083 | 39,493, the heaviest whole building | 15 |
 | Heaviest 25 cells: triangles | 61,088,922 | 909,137 to 979,674 | 62 to 67 |
 | draws | 14,006 | 2,778 to 3,477 | 4 to 5 |
 | placed things | 2,604 | 1,095 to 1,188 | 2.2 |
@@ -197,10 +210,11 @@ writer make them, read back after writing. 70 units a metre.
 | occlusion planes | 0 | 38 to 45 | |
 | vertex colours | none | nearly every mesh | |
 
-Where the triangles are: in Gideon's Home25 (1,152,970) oak and cedar timber are 1,007,792 of them, at 790 to 920 a
-square metre, edges about 2 to 3 cm long; its plaster, brick and paving are at 8 to 22 a square metre, already
-Skyrim's. So the kit's walls are right and its joinery, metal and leaf stock is not. The cure is in the timber, iron
-and patina constructors and in what is drawn though never seen, not in the design of the buildings.
+Where the triangles are, outside, of 63.4 million placed in Gideon and Giovesse: oak 10.1 million, dressed stone 9.3,
+fired tile and brick 6.2, weathered copper 5.6, iron 5.4, driftwood 4.8, cedar 3.0, smoked tile 2.6, ivory stone 2.4, cord
+2.3, bronze 2.1. The walls (plaster, ochre, brick, ashlar, wash) come to 0.8 million together. So the walls are right
+already, and the timber, the carved stone, the roof tile and the metal are modelled at 2 to 3 cm where Skyrim uses the
+normal map. The kit's own far cut of the same models comes to 1.43 million, inside reach of the budget.
 
 Its texture memory goes to 20 of its 86 textures at 4096 square, where Skyrim's towns stop at 2048. At 2048 throughout
 all 86 would take 344 MB, and the dressing has room.
