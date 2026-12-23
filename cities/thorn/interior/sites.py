@@ -11,6 +11,7 @@ from lite.rooms import Room, Hole, ring_of, biggest
 
 FORM = {'SaintRoris.0': 'dome', 'ConclaveOne.0': 'dome', 'StoneMarket.0': 'tall', 'Nine.0': 'tall', 'Ulvarys.0': 'gallery', 'MerchantHall.0': 'gallery', 'ThornPalace.0': 'gallery'}
 SPLIT = {'Votives.0'}          # lots whose outline has a waist too thin to walk through: the room is the part with the door
+SHUT = {'Canal06.0.2'}          # storeys kept shut: the room below is too small for a stair up, a stair down and a way between them
 ROOMS = {None: (72, 46), 'StoneMarket': (999, 999), 'Nine': (999, 60), 'ThornPalace': (330, 130), 'Ulvarys': (200, 90), 'MerchantHall': (200, 90), 'Votives': (999, 999), 'SaintRoris': (999, 999), 'ConclaveOne': (999, 999), 'WestForge': (90, 50), 'DockTavern': (90, 34), 'TwoLanterns': (72, 40), 'OldKeep': (100, 60), 'SaintRorisReturn1': (80, 55), 'TearFactors': (60, 30)}
 
 

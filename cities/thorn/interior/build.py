@@ -46,8 +46,9 @@ def fabric(c):
         for st in r.stairs:
             m, sol = shells.stair(r, st, look); emit(c, f'{name}_Stair{r.stairs.index(st)}', m, o)
             for a, b, p, e, z0, z1 in sol: c.solids.append(np.array([[*a, z0], [*p, z0], [*b, z1], [*e, z1], [*a, z0-.3], [*p, z0-.3], [*b, z1-.35], [*e, z1-.35]])-o)
-            for t, z, _ in st.treads:
-                if len(st.flights) > 1 and abs(Polygon(t).area) > .8*st.width**2*.6: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), z-.25-o[2], z-o[2])
+            for x, (t, z, _) in enumerate(st.treads):          # landings, and the open steps at the foot
+                if x < st.open: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), st.z0-o[2], z-o[2])
+                elif len(st.flights) > 1 and x == st.flights[0][4]: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), z-.25-o[2], z-o[2])
         for T, k, s, wd, up, n in r.info.get('steps', []):
             for ring, z in T:
                 m = w; g = Polygon(ring); rg = ring_of(g); m.poly('dressed' if q['rib'] not in ('beam', 'reeds') else 'deck', np.column_stack((rg, np.full(len(rg), z))), None, .95); z0 = z-up/n
@@ -74,6 +75,8 @@ def solid_room(c, r, top, o):
         L = r.length(i); face = shells.box(0, 0, L, r.h)
         for h in r.holes[i]:
             if h.kind in ('link', 'door'): face = face.difference(box(h.s-h.w/2, h.h0, h.s+h.w/2, h.h0+h.t))
+            if h.kind in ('link', 'door'):          # the threshold: the floor plates stop at the wall faces
+                e = 2*h.depth+.05 if h.kind == 'link' else .45; k = Polygon([r.spot(i, h.s+x*h.w/2, y) for x, y in ((-1, .05), (1, .05), (1, -e), (-1, -e))]).buffer(0); c.slab(mv(k), z+h.h0-.25, z+h.h0)
         xs = sorted({0., L, *[x for h in r.holes[i] if h.kind in ('link', 'door') for x in (h.s-h.w/2, h.s+h.w/2)]})
         for a, b in zip(xs, xs[1:]):
             for g in pieces_of(face & box(a, 0, b, r.h)):

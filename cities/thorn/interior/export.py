@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, palette, people, programme
+import build, palette, people, programme, room_solids
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
@@ -25,30 +25,35 @@ TOP = dict(piece=6000, shapes=8, cell_triangles=1351043, cell_draws=3612, cell_t
 
 def name(p): return PRE+p.replace('.', '')
 def turn(a): return round(-math.atan2(math.sin(a), math.cos(a)), 5)
+def left(a): return round(math.atan2(math.sin(a), math.cos(a)), 5)          # room.json turns run anticlockwise, as kits/core/furnish reads them; placements and arrivals run clockwise, as the game does
 def r3(v): return [round(float(x), 3) for x in v]
 
 
 def record(c):
     """room.json, as docs/rooms-for-furnishing.md words it."""
-    Q = programme.house(c); B = c.rooms[0].building; o = c.origin; pos = lambda p: [*r3(p[:3]), turn(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}
+    Q = programme.house(c); B = c.rooms[0].building; o = c.origin; pos = lambda p: [*r3(p[:3]), left(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}
     for q in c.reserves:
         if not q.get('use') or not q.get('area') or q['use'] in ('look',): continue
-        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], turn=turn(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})))
-    checks = {}; routes = {}
+        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], turn=left(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})))
+    checks = {}; routes = {}; N = {}; ids = []
+    for q in c.reserves: N[q['role']] = N.get(q['role'], 0)+1; ids.append(f"{q['role'].replace(' ', '-')}-{N[q['role']]}")
     for r in c.rooms:
         P = [p-o[:2] for p in r.F.keys]
         for i, p in enumerate(P): checks[f'{programme.key(r)} {i+1}'] = [*r3(p), round(r.z-o[2], 3)]
         for i, s in enumerate(r.stairs): routes[f'{programme.key(r)} stair {i+1}'] = [[*r3(s.foot-o[:2]), round(s.z0-o[2], 3)], *[[*r3(np.mean(t[0], 0)-o[:2]), round(t[1]-o[2], 3)] for t in s.treads[::4]], [*r3(s.head-o[:2]), round(s.z1-o[2], 3)]]
     views = {k: [r3(e), r3(t), l] for k, (e, t, l) in build.eyes(c).items()}
-    return dict(shell=c.id, building=Q and c.rooms[0].building, slot=d and d['slot'], arrival=d and [*d['arrival'][:3], turn(d['arrival'][3])], doors=[dict(slot=x['slot'], room=x['room'], at=x['at'], turn=turn(x['yaw']), arrival=[*x['arrival'][:3], turn(x['arrival'][3])], width=x['width'], height=x['height']) for x in c.doors],
+    return dict(shell=c.id, building=Q and c.rooms[0].building, slot=d and d['slot'], arrival=d and [*d['arrival'][:3], turn(d['arrival'][3])], doors=[dict(slot=x['slot'], room=x['room'], position=[*x['at'], left(x['yaw'])], arrival=[*x['arrival'][:3], turn(x['arrival'][3])], width=x['width'], height=x['height']) for x in c.doors],
         origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'lives': people.lives(B, Q['by']), 'holder': people.SAID.get(B, Q['holder']), 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), serves=people.serves(B), rooms=[dict(id=r.id, serves=people.serves(B, programme.key(r)), floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
-        uses=uses, reserves=[dict(role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})) for q in c.reserves if q['role'] != 'own wall'],
-        own_wall=[dict(room=q['room'], position=pos(q['position']), piece=name(q['fitting'])) for q in c.reserves if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour'])) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
+        uses=uses, zones=[dict(zone=programme.key(r), lo=[*r3(r.ring.min(0)-o[:2]), round(r.z-o[2], 3)], hi=[*r3(r.ring.max(0)-o[:2]), round(r.z+r.h-o[2], 3)]) for r in c.rooms], reserves=[dict(id=ids[i], role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {}), **({'sleeper' if q['role'] in ('berth', 'watch bunk') else 'who': q['who']} if q.get('who') else {})) for i, q in enumerate(c.reserves) if q['role'] != 'own wall'],
+        walls=[dict(use=ids[i], room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=q['extent'], **({'piece': name(q['fitting'])} if q['fitting'] else {})) for i, q in enumerate(c.reserves) if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour']), kind='daylight' if l['kind'] == 'day' else l['kind'], size=l.get('radius', .12), radius=REACH[l['kind']]) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
+
+
+REACH = dict(lamp=4.5, fire=6., day=4.)
 
 
 def reach(c):
     """The most lights that reach any one floor spot: a lamp's reach is 4.5 m, a fire's 6 m, a window's 4 m, on its own storey and in its own room."""
-    n = 0; R = dict(lamp=4.5, fire=6., day=4.)
+    n = 0; R = REACH
     for r in c.rooms:
         L = [l for l in c.lights if l['room'] == r.id]; x0, y0, x1, y1 = r.poly.bounds
         for x in np.arange(x0, x1, .8):
@@ -65,7 +70,7 @@ def job(k):
     F = {q['name']: nif.pack(q, f'Argonia\\{SPACE}', LOOKS) for q in models}
     P = [dict(mesh=name(q['piece']), type=q['kind'], slot=q.get('slot'), position=[round(v*70, 3) for v in q['at']], yaw=turn(q['yaw']), scale=q['scale'], section=k) for q in c.refs]
     (folder/'room.json').write_text(json.dumps(rec, indent=1)); (folder/'survey/placements.json').write_text(json.dumps(P, indent=1))
-    ROOMS.mkdir(exist_ok=True); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
+    (ROOMS/'solids').mkdir(parents=True, exist_ok=True); room_solids.write(ROOMS/f'solids/{k}.json', c); (folder/'solids.json').write_text((ROOMS/f'solids/{k}.json').read_text()); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=reach(c), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
     link = folder/'Data'
@@ -95,7 +100,7 @@ def main(want):
         for f in (OUT/f'Data/meshes/Argonia/{SPACE}').glob('*.nif'):          # a model no room uses any more
             if f.stem not in bank: f.unlink()
         D = HERE.parent/'draft/rooms'; D.mkdir(parents=True, exist_ok=True); (D/'placements.jsonl').write_text(''.join(json.dumps(q, separators=(',', ':'))+'\n' for k in sorted(placed) for q in placed[k]))
-        E = [dict(outside=d['slot'], room=k, at=d['at'], turn=d['turn'], arrival=d['arrival']) for k in sorted(placed) for d in json.loads((ROOMS/f'{k}.json').read_text())['doors']]; (D/'doors.json').write_text('[\n'+',\n'.join(json.dumps(e) for e in E)+'\n]\n')
+        E = [dict(outside=d['slot'], room=k, at=d['position'][:3], turn=turn(d['position'][3]), arrival=d['arrival']) for k in sorted(placed) for d in json.loads((ROOMS/f'{k}.json').read_text())['doors']]; (D/'doors.json').write_text('[\n'+',\n'.join(json.dumps(e) for e in E)+'\n]\n')
         rows = dict(sorted(rows.items())); tot = dict(cells=len(rows), rooms=sum(r['rooms'] for r in rows.values()), models=len(bank), textures=len(T), texture_mb=round(sum(T.values())/1e6, 1), placements=sum(r['things'] for r in rows.values()), doors=sum(r['doors'] for r in rows.values()), solids=sum(b[2]['solids'] for b in bank.values()), over=bad)
         (HERE/'budgets.json').write_text(json.dumps(dict(totals=tot, cells=rows, pieces={n: dict(triangles=b[2]['triangles'], shapes=b[2]['shapes'], solids=b[2]['solids'], sheets=b[3]) for n, b in sorted(bank.items())}), indent=0)+'\n')
         L = ['# Thorn interiors: measured cost', '', 'Written by `export.py` from the files it made. Skyrim\'s middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. These rooms are empty of furniture.', '', ' '.join(f'{a} {b}.' for a, b in ((tot['cells'], 'interiors'), (tot['rooms'], 'rooms'), (tot['models'], 'models'), (tot['placements'], 'placements'), (tot['doors'], 'door pairs'), (tot['textures'], f"textures, {tot['texture_mb']} MB"))), '', f'Over budget: {"; ".join(bad) if bad else "nothing"}.', '', '| Interior | Rooms | Floor m² | Triangles | Draws | Things | Models | Sheets | Lights | Most lights on one spot | Collision solids | Heaviest piece |', '| --- |'+' --- |'*11]

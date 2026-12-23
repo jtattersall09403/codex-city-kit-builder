@@ -166,7 +166,7 @@ def stair_up(c, rs):
     for lo, up in zip(list(rs), list(rs)[1:]):
         big = lo.poly.area; wide = [1.35] if big > 150 else []; wide += [1.2] if big > 26 else []; avoid = [i for i, k in enumerate(lo.kind) if k == 'street']
         avoid = {lo.src[i] for i in avoid}; st = None
-        for w, ex, gs in (*((w, 1.1, (.27, .25)) for w in wide), (1.05, 1.05, (.27, .25)), (.95, 1.05, (.27, .25)), (.9, 1., (.27, .25, .235)), (.8, .9, (.25, .235, .22, .205)), (.72, .72, (.22, .205, .19))):
+        for w, ex, gs in () if up.id in sites.SHUT else (*((w, 1.1, (.27, .25)) for w in wide), (1.05, 1.05, (.27, .25)), (.95, 1.05, (.27, .25)), (.9, 1., (.27, .25, .235)), (.8, .9, (.25, .235, .22, .205)), (.72, .72, (.22, .205, .19))):
             for walk, slack in ((.6, .5), (.6, .9), (.46, .6), (.31, .36)):          # the widest way to every door first
                 st = stairs(lo, up, w, gs, avoid, exit=ex, walk=walk, slack=slack)
                 if st: break

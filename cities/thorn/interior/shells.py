@@ -500,6 +500,8 @@ def guard(room, q):
                 if abs((mid-(b+rr)/2) @ u) < .1 and abs((y-x) @ u)/L < .3: continue       # where the last step meets the floor
                 runs.append((x, y))
     for v in room.info.get('void', []): r = ring_of(v); runs += [(x, y) for x, y in zip(r, np.roll(r, -1, 0))]
+    under = [Polygon(t[0]).buffer(.03) for st in room.stairs for t in st.treads if t[1]-.35 < room.z+1.1]          # a flight over the well: no parapet up through its steps
+    if under: under = sh.union_all(under); runs = [(np.array(g.coords[0]), np.array(g.coords[-1])) for x, y in runs for g in sh.get_parts(LineString([x, y]).difference(under)) if g.length > .3]
     ends = []
     for x, y in runs:
         L = math.dist(x, y); u = (y-x)/L; o = np.array([u[1], -u[0]]); z = room.z

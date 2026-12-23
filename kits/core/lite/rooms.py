@@ -132,7 +132,7 @@ def _line(room, i, sgn):
     a, b = room.ends(i); return (a, b) if sgn > 0 else (b, a)
 
 
-def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.25, slab=.3, exit=.85, prefer=None, walk=.31, slack=.36):
+def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.4, slab=.3, exit=.85, prefer=None, walk=.31, slack=.36):
     """Best stair from room lo to room up: along one wall, or round one corner. None where nothing fits.
 
     walk is half the clear width wanted from the stair's ends to every door; slack is how far an end may lie from it."""
@@ -150,6 +150,7 @@ def stairs(lo, up, width=.95, goings=(.27, .25, .235, .22), avoid=(), head=2.25,
                 # round the corner at b
                 j = (i+sgn) % lo.n; c, d = _line(lo, j, sgn); L2 = np.hypot(*(d-c)); v = (d-c)/L2; m2 = lo.inward(j); cos = u @ v
                 if not -.45 < cos < .8 or (u[0]*v[1]-u[1]*v[0])*sgn <= 0: continue
+                q = [(np.array(x)-c) @ m2 for x in up.ring if -.6 < (np.array(x)-c) @ v < L2+.6]; far = max(0., min(q)) if q else 0.; W = width+max(shift, far if far < .7 else 0.)          # the storey above may stand in from either wall
                 den = u[0]*v[1]-u[1]*v[0]; o1, o2 = a+m*W, c+m2*W; w = o2-o1; C = o1+u*((w[0]*v[1]-w[1]*v[0])/den); e1 = (C-a) @ u; s2 = (C-c) @ v
                 k1max = int((e1-.2)/g); k2max = int((L2-s2-exit)/g)
                 for k1 in range(2, min(k1max, n-4)+1):
@@ -197,6 +198,10 @@ def _try(lo, up, PL, PU, legs, land, W, g, rise, n, head, avoid, best, exit, sla
         cost -= 1.                                                    # over the flight below is the best place for a flight
     well = sh.union_all([Polygon(r) for r, t in zip(rings, T) if up.z-slab-t[1]+rise < head-slab*0]).buffer(.002)
     if well.is_empty: return best
+    for q in lo.info.get('below', []):          # the flight that comes up from below keeps 2.05 m of air under this one
+        if any(t[1]-.35-b[1] < 2.05 and Polygon(r).intersection(Polygon(b[0])).area > .02 for r, t in zip(rings, T) for b in q.treads): return best
+    if well.difference(PU.buffer(.3)).area > .15: return best         # its head would come up outside the room above
+    cost += 25*well.difference(PU.buffer(.12)).area         # or against that room's wall
     rest = biggest(PU.difference(well)); cost += 6*max(0, .5-rest.area/PU.area)+.5*(len(legs)-1)+(.27-g)*22; cost += .6*max(0, (area.area-rest.area*.45))
     cent = np.array(PL.centroid.coords[0]); 
     mk = lambda op, foot: Stair([(r, t[1], t[2]) for r, t in zip(rings, T)], F, well & PU.buffer(.3), area, foot, end+u*.45+m*W/2, lo.z, up.z, W, [(l[5],) for l in legs], open=op)
