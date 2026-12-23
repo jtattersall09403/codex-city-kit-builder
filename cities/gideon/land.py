@@ -88,6 +88,9 @@ def outbound(ground):
 def cheek():
  # The run of North Rise whose west shoulder is retained above the level yard.
  return roads['North Rise'][:3]
+def rising():
+ # The same run with the climb to the plateau. Its east shoulder is retained from the foot to the terrace wall.
+ return roads['North Rise'][:5]
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
@@ -218,6 +221,11 @@ def field(pads,retaining=(),*,support=None,foot=None):
   west=(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0])>0
   low=west&(t>0)&(t<1)&(md>1.25)&(d<width('North Rise')/2+6)&(z<p[2]+(q[2]-p[2])*t)
   z=np.where(low,np.minimum(z,2.456+.021*detail),z)
+ # East of the rise the core hill came down to the lanes as one bank across the custody house and the toll court.
+ # The town stands level there: the rise has a wall on that side too, and the terrace wall takes over at its head.
+ east=sh.LineString(np.array(rising())[:,:2]).buffer(-13,single_sided=True,join_style='mitre');sh.prepare(east)
+ low=sh.contains_xy(east,x,y)&(md>1.25)&(city>-.6)
+ z=np.where(low,np.minimum(z,2.456+.021*detail),z)
  for p,q in [(roads['Triumph'][1],roads['Triumph'][2]),(roads['Triumph'][4],roads['Triumph'][5])]:
   d,t=dist(x,y,p,q)
   h=p[2]+(q[2]-p[2])*t
@@ -284,6 +292,8 @@ def triangulation(sample,lod):
  line=np.asarray(cheek());q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],.75 if not lod else 3.))
  w=width('North Rise')/2
  pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]+n*o,4) for o in (w+1.2,w+1.3,w+1.5,w+2.1,w+2.8)]]),axis=0)
+ line=np.asarray(rising());q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],.75 if not lod else 3.))
+ pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]-n*o,4) for o in (w+1.2,w+1.3,w+1.5,w+2.1,w+2.8)]]),axis=0)
  # Follow the curtain foot so the held bank is not bridged by the coarse grid.
  if getattr(sample,'foot',None) is not None:
   line=np.asarray([*sample.foot,sample.foot[0]],float);q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],1. if not lod else 3.))
