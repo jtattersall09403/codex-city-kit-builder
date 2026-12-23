@@ -10,6 +10,7 @@ import shapely as sh
 from shapely.geometry import Polygon, Point, LineString, box
 import shells, form
 from shells import T, outline, cell, TILE, path, bar, GLOW
+from lite import fire
 from lite.mesh import Mesh, Face
 from lite.parts import band
 from lite.rooms import zone, reveal, ring_of, pieces_of, biggest
@@ -81,7 +82,7 @@ def oven(style):
 
 def stove(style, H):
     """A small raised cooking hearth for a small room: plinth, arched fire mouth, hot plate and a flue to the ceiling."""
-    m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .52, .48, 4)
+    m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .62, .52, 4)
     zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .42, 'clay', 0., .04, None, 'clay', None, .5, .16); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
     B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); m.poly('clay', [[-.32, .20, .925], [.32, .20, .925], [.32, .55, .925], [-.32, .55, .925]], None, .14)
     A = [np.array([x, y, .92]) for x, y in ((.40, .18), (-.40, .18), (-.40, 0), (.40, 0))]; q = [np.array([x, y, 1.75]) for x, y in ((.17, .26), (-.17, .26), (-.17, 0), (.17, 0))]
@@ -288,18 +289,29 @@ def corbel(style):
     return m
 
 
+# Where each fixture burns, for docs/fire-kit.md: kind, metres out from the wall to the middle of its bed, the bed's height, its width, where a
+# pot stands (out, height), the light's own place (out, height) where a recess would hide it, and the light's strength in our pictures.
+BED = dict(hearth=('hearth', .44, .125, .62, (.92, .10), (.86, .62), 34), stove=('cook', .37, .15, .56, (.38, .35), (.72, .5), 18), forge=('forge', .62, 1.025, .60, None, None, 34), oven=('shut', .40, .76, None, None, None, 0),
+           firepit=('hearth', 0., .07, .86, (0., .07), None, 40), lamp=('lantern', .2, 0., None, None, None, 24))
+
+
+def burn(c, r, what, at, yaw, holder, big=1., watts=None):
+    """The one row of a fire, its light in our count and pictures, and the spot by it that furnishing uses."""
+    kind, y, z, wide, pot, lit, power = BED[what]; f = dict(id=f'{kind}-{1+sum(q["kind"] == kind for q in c.fires)}', kind=kind, at=at(y, z).round(3).tolist(), fixture=holder, room=r.id); c.fires.append(f)
+    if wide: f['width'] = round(wide*big, 2)
+    if what in ('hearth', 'firepit'): f.update(own_logs=True, shadow=not any(q.get('shadow') and q['room'] == r.id for q in c.fires))
+    if kind == 'shut': return
+    f['light'] = True
+    if lit: f['light_at'] = at(*lit).round(3).tolist()
+    l = fire.lights([f])[0]; c.lights.append(dict(at=l['at'], colour=l['colour'], watts=watts or power, radius=.07 if kind == 'lantern' else .16, kind='lamp' if kind == 'lantern' else 'fire', room=r.id, reach=l['radius'], fire=f['id']))
+    if pot: c.reserves.append(dict(role='light', use=None, room=r.id, position=[*at(*pot).round(3).tolist(), round(yaw, 4)], extent=[.5, .5, .3], fitting=holder, note='the fire: a pot stands here', wall=None, area=None))
+
+
 def lamp(style):
     """Bronze lantern on a wall arm."""
     m = Mesh(); m.beam('bronze', [0, 0, .12], [0, .22, .16], .03, .03, .8); m.beam('bronze', [0, .20, .16], [0, .20, .05], .02, .02, .8); B(m, 'bronze', -.05, .05, 0, .02, -.02, .2, .9, 's'); c = GLOW['amber'] if style != 'imperial' else GLOW['grille']
-    for i in range(6): a, b = i*math.pi/3, (i+1)*math.pi/3; P = lambda t, z, r=.075: [r*math.cos(t), .2+r*math.sin(t), z]; m.quad('glass', P(a, -.16), P(b, -.16), P(b, .02), P(a, .02), cell(c, [(.1, .2), (.45, .2), (.45, .8), (.1, .8)]))
+    for i in range(6): a, b = i*math.pi/3, (i+1)*math.pi/3; P = lambda t, z, r=.075: [r*math.cos(t), .2+r*math.sin(t), z]; m.quad('lampglass', P(a, -.16), P(b, -.16), P(b, .02), P(a, .02), cell(c, [(.1, .2), (.45, .2), (.45, .8), (.1, .8)]))
     m.lathe('bronze', [0, .2, 0], [(.02, -.21), (.085, -.18), (.085, -.155)], 6, .9); m.lathe('bronze', [0, .2, 0], [(.09, .015), (.085, .035), (.02, .09), (0, .1)], 6, .9); return m
-
-
-def hanger(style, drop=.9):
-    """Lantern on a chain. Its top is the ceiling."""
-    m = Mesh(); m.beam('bronze', [0, 0, 0], [0, 0, -drop+.3], .018, .018, .7, up=(1, 0, 0)); c = GLOW['amber'] if style != 'imperial' else GLOW['grille']; z = -drop
-    for i in range(8): a, b = i*math.pi/4, (i+1)*math.pi/4; P = lambda t, y, r=.12: [r*math.cos(t), r*math.sin(t), z+y]; m.quad('glass', P(a, -.05), P(b, -.05), P(b, .22), P(a, .22), cell(c, [(.1, .1), (.5, .1), (.5, .9), (.1, .9)]))
-    m.lathe('bronze', [0, 0, z], [(0, -.12), (.06, -.10), (.135, -.06), (.135, -.045)], 8, .9); m.lathe('bronze', [0, 0, z], [(.14, .215), (.13, .24), (.03, .32), (0, .33)], 8, .9); return m
 
 
 def balance(style='tsonac'):
@@ -374,7 +386,7 @@ def put(c, r, F, q, within=None):
     mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
     if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))
     if q['role'] == 'counter' and off: m = r.spot(i, s, off*.5); c.reserves.append(dict(role='idle', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.91, .91, 1.93], fitting=None, note='who serves here', wall=i, area=None))
-    if kind in ('hearth', 'forge', 'oven', 'stove'): p = np.append(r.spot(i, s, off+(.55 if kind != 'oven' else 1.2)), r.z+(.5 if kind == 'hearth' else .35 if kind == 'stove' else 1.2))-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .42, .14), watts=dict(oven=12, stove=18).get(kind, 34), radius=.16, kind='fire', room=r.id))
+    if kind in BED: burn(c, r, kind, lambda y, z: np.append(r.spot(i, s, off+y), r.z+z)-c.origin, yaw, name, 1.25 if name.endswith('_grand') else 1.)
     return True
 
 
@@ -418,7 +430,7 @@ def middle(c, r, F, q):
     for sc, p, a, foot, room_ in sorted(best, key=lambda x: -x[0])[:10]:
         if not F.joined([foot]): continue
         yaw = math.atan2(a[1], a[0]); at = np.append(p, r.z)-c.origin; F.block.append(foot); name = None
-        if q['kind'] == 'firepit': name = f'Firepit_{r.style}'; c.pieces.setdefault(name, firepit(r.style)); c.lights.append(dict(at=(at+[0, 0, .55]).round(3).tolist(), colour=(1., .42, .14), watts=40, radius=.2, kind='fire', room=r.id))
+        if q['kind'] == 'firepit': name = f'Firepit_{r.style}'; c.pieces.setdefault(name, firepit(r.style)); burn(c, r, 'firepit', lambda y, z: at+[0, 0, z], 0., name)
         elif q['kind'] == 'balance': name = 'Balance'; c.pieces.setdefault(name, balance())
         if name: c.put(name, at, yaw)
         mark(c, r, q, np.array(p), yaw, (w, d), name, None, foot, room_); return True
@@ -523,7 +535,7 @@ def lights(c, r, F, n):
     shut = not any(h.kind in ('window', 'shop') for w in r.holes for h in w); glow = min(3.2 if shut else 2.4, max(1., r.poly.area/n/11)*(1.8 if shut else 1.))      # a lantern for a wide room burns brighter
     for k in range(n):
         if not cand: break
-        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=round(24*glow, 1), radius=.07, kind='lamp', room=r.id)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
+        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); burn(c, r, 'lamp', lambda y, h: np.append(p, z-.08), r.yaw(i), name, watts=round(24*glow, 1)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
     W = sorted([(h.w*h.t, i, h) for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')], key=lambda x: -x[0])
     much = sum(x.poly.area for x in c.rooms) > 420; day = []
     for a, i, h in W:

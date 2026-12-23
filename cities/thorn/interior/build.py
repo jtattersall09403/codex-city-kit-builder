@@ -11,6 +11,7 @@ import shapely as sh
 from shapely.geometry import Polygon, Point, LineString, box
 import plan as _plan_module
 import palette, shells, fittings
+from lite import fire
 from lite.mesh import Mesh, TILE
 from lite.rooms import ring_of, pieces_of, biggest, convex, flat
 import programme
@@ -104,7 +105,7 @@ def merge_sheets(m):
     m.merged_sheets = True; return m
 
 
-REACH = dict(lamp=3.9, fire=5., day=4.); FEW = 4; LEAST = 2.2          # metres a light carries; the lights left at one spot, so that furnishing can add two; and the shortest reach given
+DAY, FEW, LEAST = 4., 4, 2.2          # metres a window's light carries; the lights left at one spot, so that furnishing can add two; and the shortest reach given a window
 
 
 def spots(c):
@@ -116,19 +117,23 @@ def spots(c):
 
 
 def reach(c):
-    """How far each light carries. The furnishing check counts a light through walls and floors, so where more than FEW meet at a spot the one that is nearly out of reach there, from another room first, is drawn in."""
+    """Which lights are lit, and how far each window's carries. A fire's light is the game's own, of one reach (kits/core/lite/fire.py): it is on
+    or off. The furnishing check counts a light through walls and floors, so where more than FEW meet, a window's light is drawn in first, then the
+    fire least missed in its own room gives none, and its row says why."""
     P, R = spots(c); L = c.lights
     if not L: return
-    D = np.linalg.norm(P[:, None]-np.array([l['at'] for l in L]), axis=2); far = np.array([REACH[l['kind']] for l in L]); own = R[:, None] == np.array([l['room'] for l in L])
+    D = np.linalg.norm(P[:, None]-np.array([l['at'] for l in L]), axis=2); day = np.array([l['kind'] == 'day' for l in L]); far = np.array([l.get('reach', DAY) for l in L]); own = R[:, None] == np.array([l['room'] for l in L])
+    def alone(j):          # how much of its room this light is the only one to reach, a hearth's first
+        near = D < far; return (own[:, j] & near[:, j] & ((near & own).sum(1) < 2)).sum()+(1e6 if L[j]['kind'] == 'fire' else 0)
     for _ in range(4000):
-        n = (D < far).sum(1); i = int(np.argmax(n)); k = [j for j in np.flatnonzero(D[i] < far) if D[i, j]-.02 >= LEAST]
+        n = (D < far).sum(1); i = int(np.argmax(n)); here = np.flatnonzero(D[i] < far)
         if n[i] <= FEW: break
-        if not k:          # nothing can be drawn in further here: a window's light goes, where its room has another
-            k = [j for j in np.flatnonzero(D[i] < far) if L[j]['kind'] == 'day' and sum(l['room'] == L[j]['room'] and far[q] > 0 for q, l in enumerate(L)) > 1]
-            if k: far[k[0]] = 0; continue
-            if n[i] <= FEW+1: D = np.delete(D, i, 0); own = np.delete(own, i, 0); continue
-            D = np.delete(D, i, 0); own = np.delete(own, i, 0); continue
-        j = min(k, key=lambda j: (far[j]-D[i, j])*(3. if own[i, j] else 1.)); far[j] = D[i, j]-.02
+        k = [j for j in here if day[j] and D[i, j]-.02 >= LEAST]
+        if k: j = min(k, key=lambda j: (far[j]-D[i, j])*(3. if own[i, j] else 1.)); far[j] = D[i, j]-.02; continue
+        k = [j for j in here if day[j]]; far[k[0] if k else min(here, key=alone)] = 0
+    dark = {l['fire'] for l, f in zip(L, far) if not f and 'fire' in l}
+    for f in c.fires:
+        if f['id'] in dark: f.update(light=False, why=f'{FEW} other lights reach here already'); f.pop('light_at', None); f.pop('shadow', None)
     for l, f in zip(L, far): l['reach'] = round(float(f), 2)
     c.lights = [l for l in L if l['reach'] > 0]
 
@@ -153,6 +158,7 @@ def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', fu
         x0, y0, x1, y1 = r.poly.bounds; nx, ny = max(1, round((x1-x0)/4.5)), max(1, round((y1-y0)/4.5)); P = [(x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)]; P = [p for p in P if r.poly.buffer(-.5).contains(Point(p))] or [r.poly.representative_point().coords[0]]
         if r.info.get('dome'): P.append(tuple(r.info['dome']['at']))
         for x, y in P: s.lamp([x-c.origin[0], y-c.origin[1], r.z-c.origin[2]+min(r.h, 5)*.55], (1., .93, .84), r.poly.area*1.25/len(P)*max(1, r.h/3.2), .6, False)
+    fire.draw(s.b, c.fires)
     made = []; Path(out).mkdir(parents=True, exist_ok=True)
     for name, (eye, aim, lens) in (views or eyes(c)).items(): p = Path(out)/f'{c.id}-{name}{tag}.jpg'; s.shoot(p, eye, aim, lens, size, spp, .6); made.append(p)
     return made

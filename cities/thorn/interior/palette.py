@@ -26,7 +26,7 @@ SKINS = dict(
     trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.20, .125, .07), 32, .32),
     beam=(2., (.13, .078, .04), 24, .25), weave=(2., (.42, .28, .13), 16, .15), reeds=(2., (.36, .24, .11), 18, .18),
     dome=(1., (.03, .05, .16), 40, .4),
-    glass=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
+    glass=(1., (.9, .5, .15), 40, .4), lampglass=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
 CUTOUT = set()
 # One sheet serves several uses by its shade in vertex colour: name -> (sheet, tint, UV scale).
 ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 1.), clay=('lime', (.52, .29, .18), .75), thatch=('reeds', (.82, .80, .74), 1.), paving=('dressed', (.86, .84, .80), 1.))
@@ -36,7 +36,7 @@ SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 b
               dressed='', basalt='', rubble='', flag='stone_pathway',
               redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', 
               weave='bamboo_wall_02', reeds='bamboo_wall', 
-              dome='grey_plaster_03', glass='', boards='', beam='', bronze='rusty_metal_02')
+              dome='grey_plaster_03', glass='', lampglass='', boards='', beam='', bronze='rusty_metal_02')
 
 # Strips of the trim sheet, bottom to top: (metres tall). TRIM[name] -> (v0, v1, metres).
 STRIPS = [('fret', .40), ('inlay', .30), ('teal', .25), ('wine', .40), ('bluetile', .40), ('mould', .30), ('carved', .30), ('gilt', .10),
@@ -281,7 +281,7 @@ def trim():
     return C[::-1], nrm[::-1], S[::-1]
 
 
-def glass():
+def glass(name='glass', tone=(1., 1., 1.)):
     """Windows as seen from inside by day: warm glass and light behind bars."""
     y, x = np.mgrid[0:N, 0:N].astype('f4'); u, v = x/N*2 % 1, y/N*2 % 1; cx, cy = x < N/2, y >= N/2; out = np.zeros((N, N, 3), 'f4'); H = np.zeros((N, N), 'f4'); sky = np.clip(.75+.35*(1-v)+.35*noise(111, 5, 4), .3, 1.4)
     def lat(k, w, aspect=1.6): a, b = (u*k+v*k*aspect) % 1, (u*k-v*k*aspect) % 1; return np.clip((w-np.minimum(np.minimum(a, 1-a), np.minimum(b, 1-b)))/.03, 0, 1), np.floor(u*k+v*k*aspect)*7+np.floor(u*k-v*k*aspect)*13
@@ -291,8 +291,13 @@ def glass():
     s = (v*11) % 1; b4 = np.clip((.70-s)/.05, 0, 1); lv = np.array([1., .83, .55])*sky[..., None]
     for q, bar, col, tone in (((cx & cy), b1, amber, (.05, .035, .02)), ((~cx & cy), b2, day, (.10, .065, .03)), ((cx & ~cy), b3, gl, (.05, .032, .02)), ((~cx & ~cy), b4, lv, (.15, .095, .045))):
         out[q] = (col*(1-bar[..., None])+np.array(tone)*bar[..., None])[q]; H[q] = bar[q]
-    Image.fromarray((srgb(np.clip(out*(H < .5)[..., None], 0, 1))*255).astype('u1')).save(MAPS/'glass_g.png', compress_level=1)
+    out *= np.array(tone, 'f4'); Image.fromarray((srgb(np.clip(out*(H < .5)[..., None], 0, 1))*255).astype('u1')).save(MAPS/f'{name}_g.png', compress_level=1)
     return np.clip(out*.6, 0, 1), slopes(gaussian_filter(H, 1.5), .012, 2.), .5
+
+
+def lampglass():
+    """The panes of our lamps. A sheet of their own, as windows have: the game gives lamp glass and window glass each its own glow."""
+    return glass('lampglass', (1., .93, .82))
 
 
 def build(names=None, force=False):

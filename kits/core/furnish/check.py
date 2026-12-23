@@ -12,10 +12,11 @@ import numpy as np
 from scipy import ndimage as ndi
 import shapely
 from shapely.geometry import LineString, Point, Polygon
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lite import fire
 if __package__:
     from .put import HEADWAY, Boxes, Drawn, lay, table, turned
 else:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from furnish.put import HEADWAY, Boxes, Drawn, lay, table, turned
 
 CELL = .05                                             # the floor is read this fine
@@ -356,10 +357,11 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             for l in record.get('lights') or []:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:
                     say(i, 'it covers a window')
+    own = [*(record.get('lights') or []), *fire.lights(record.get('fires') or [])]      # a fire's light is said by its row
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
         p = np.array(u['at'], float) + (0, 0, 1.)
-        n = sum(np.linalg.norm(p - l['at']) < l['radius'] for l in record.get('lights') or []) + sum(np.linalg.norm(p - q) < REACH for q in lit)
+        n = sum(np.linalg.norm(p - l['at']) < l['radius'] for l in own) + sum(np.linalg.norm(p - q) < REACH for q in lit)
         if n > MOST:
             say(u['use'], f'{n} lights reach it and the game shows {MOST}')
     # what the room is for

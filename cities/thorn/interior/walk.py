@@ -1,6 +1,6 @@
 """Every room walked in its own collision, from the committed records: from each door to every check, with kits/core/furnish's walker. About 25 s.
 
-    python walk.py [Cell...]          prints what cannot be reached, and what an empty room would already get wrong in the furnishing check
+    python walk.py [Cell...]          prints what cannot be reached
 """
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
@@ -15,8 +15,6 @@ from scipy.sparse.csgraph import connected_components
 from furnish.check import read_solids
 S = .10                                                # the walk's grid
 BODY, HEAD, STEP = .30, 1.85, .30                      # a walker's half width, height and the step he takes
-WAITS = ('no thing serves', 'no bed fills')          # what only furniture can cure
-
 
 
 def volume(boxes):
@@ -80,14 +78,14 @@ def near(lab, lo, p, r=.5, up=.45):
 def job(k):
     rec = json.loads((ROOMS/f'{k}.json').read_text()); s = read_solids(ROOMS/f'solids/{k}.json'); V, lo = volume(s); lab = walk(V)
     home = set.intersection(*(near(lab, lo, d['arrival'][:3], .4) for d in rec['doors'])); lost = [n for n, p in rec['checks'].items() if not near(lab, lo, p, .45) & home] if home else ['no way in']
-    return k, len(rec['checks']), lost, []
+    return k, len(rec['checks']), lost
 
 
 def main(want=()):
     with Pool(4) as p: R = p.map(job, want or sorted(p.stem for p in ROOMS.glob('*.json')), chunksize=1)
-    for k, n, lost, F in R:
-        if lost or F: print(k, 'lost', lost[:8], 'faults', F[:6])
-    print(len(R), 'interiors', sum(r[1] for r in R), 'checks', sum(len(r[2]) for r in R), 'lost', sum(len(r[3]) for r in R), 'faults'); return R
+    for k, n, lost in R:
+        if lost: print(k, 'lost', lost[:8])
+    print(len(R), 'interiors', sum(r[1] for r in R), 'checks', sum(len(r[2]) for r in R), 'lost'); return R
 
 
-if __name__ == '__main__': sys.exit(any(r[2] or r[3] for r in main(sys.argv[1:])))
+if __name__ == '__main__': sys.exit(any(r[2] for r in main(sys.argv[1:])))

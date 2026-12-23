@@ -1,12 +1,19 @@
 """The committed rooms of Thorn agree with the buildings outside: a room behind every door, each door once, inside the budgets, walked in its own collision. Needs no game file."""
 import json, sys, unittest
 from collections import Counter
+from multiprocessing import Pool
 from pathlib import Path
 
 S = Path(__file__).resolve().parents[1]/'cities/thorn'
 read = lambda n: json.loads((S/n).read_text())
 B = read('buildings.json')['buildings']; ROOMS = {p.stem: json.loads(p.read_text()) for p in (S/'rooms').glob('*.json')}; COST = read('interior/budgets.json')
 PLACED = [json.loads(v) for v in (S/'draft/rooms/placements.jsonl').read_text().splitlines()]
+
+
+def furnished(k):
+    """The shared furnishing check on the committed files: the room's record, its furniture and its collision."""
+    sys.path.insert(0, str(S.parents[1]/'kits/core')); from furnish import check
+    return k, check.check(ROOMS[k], read(f'rooms/furnish/{k}.json'), check.read_solids(S/f'rooms/solids/{k}.json'))[0]
 
 
 class ThornInterior(unittest.TestCase):
@@ -30,7 +37,17 @@ class ThornInterior(unittest.TestCase):
 
     def test_every_room_can_be_walked(self):
         sys.path.insert(0, str(S/'interior')); import walk
-        self.assertEqual([(k, lost, f) for k, _, lost, f in walk.main() if lost or f], [])
+        self.assertEqual([(k, lost) for k, _, lost in walk.main() if lost], [])
+
+
+    def test_every_room_is_furnished_without_a_fault(self):
+        with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
+        self.assertEqual([r for r in R if r[1]], [])
+
+    def test_every_fire_is_written(self):
+        sys.path.insert(0, str(S.parents[1]/'kits/core')); from lite import fire
+        self.assertEqual([(k, b) for k, b in fire.export(S/'draft') if k != 'outside' and b], [])
+        for k, r in ROOMS.items(): self.assertTrue(r['lights'] or any(f.get('light') for f in r['fires']), k)
 
 
 if __name__ == '__main__': unittest.main()

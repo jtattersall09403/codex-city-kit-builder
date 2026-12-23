@@ -1,5 +1,6 @@
 {"room": "NineReturn1", "about": "Chapel lodgings, first house: a long table where lodgers eat what the priest can afford.", "table": "76dabc515169",
  "things": [
+  {"id": "pot-a", "piece": "cooking pot", "role": "station", "put": {"on": "light-1", "where": [0.5, 0.2]}, "why": "a pot that is never quite empty", "user": "the lodgers", "serves": [], "pose": [1.204, -4.785, 0.1, 5.0304], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.276, -3.098, 0.0, 5.0304], "form": "ware:SplitLogs"},
   {"id": "table-a", "piece": "work table", "role": "table", "put": {"middle": "table-1", "faces": "s"}, "why": "the one table, used for everything", "user": "the lodgers", "serves": [], "must": true, "pose": [-0.877, -3.835, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
   {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the lodgers", "must": true, "pose": [-0.877, -4.517, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},

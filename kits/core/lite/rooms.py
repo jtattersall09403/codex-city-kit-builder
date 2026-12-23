@@ -84,7 +84,7 @@ class Room:
 
 
 class Cell:
-    def __init__(self, id): self.id = id; self.rooms = []; self.links = []; self.doors = []; self.refs = []; self.pieces = {}; self.lights = []; self.solids = []; self.reserves = []; self.notes = []
+    def __init__(self, id): self.id = id; self.rooms = []; self.links = []; self.doors = []; self.refs = []; self.pieces = {}; self.lights = []; self.fires = []; self.solids = []; self.reserves = []; self.notes = []
     def put(self, name, at, yaw=0., scale=1., kind='STAT', **k): self.refs.append(dict(piece=name, at=[float(v) for v in at], yaw=float(yaw), scale=float(scale), kind=kind, **k))
     def slab(self, poly, z0, z1):
         """Collision: a flat-topped prism for each convex part."""

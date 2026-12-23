@@ -169,10 +169,10 @@ def desk(p, q):
 
 def fire(p, q):
     """The usable pot on the fire, and wood within reach. The fire is the light kept nearest the hearth."""
-    x = np.array(q['position'][:2]); L = [(np.linalg.norm(np.array(l['at'][:2])-x), l) for l in p.rec['lights'] if l['room'] == q['room'] and l['kind'] == 'fire']
-    near = min(((np.linalg.norm(np.array(z['position'][:2])-x), z['id']) for z in p.rec['reserves'] if z['role'] == 'light' and z['room'] == q['room']), default=(9, None))
+    x = np.array(q['position'][:2])
+    near = min(((np.linalg.norm(np.array(z['position'][:2])-x), z['id']) for z in p.rec['reserves'] if z['role'] == 'light' and z.get('note', '').startswith('the fire') and z['room'] == q['room']), default=(9, None))
     pot = q.get('note') or p.h.pot
-    if L and near[0] < 1.2 and p.key not in p.h.cold: p.add('pot', 'cooking pot', 'station', [{'on': near[1]}, {'on': near[1], 'where': [.5, .2]}, {'on': near[1], 'where': [.5, .8]}], pot, user=p.folk, serves=p.serves)
+    if near[0] < 1.6 and p.key not in p.h.cold: p.add('pot', 'cooking pot', 'station', [{'on': near[1]}, {'on': near[1], 'where': [.5, .2]}, {'on': near[1], 'where': [.5, .8]}], pot, user=p.folk, serves=p.serves)
     sides = [{'at': q['id'], 'side': s, 'gap': g, 'faces': 'same'} for g in (.08, .25) for s in p.h.wood(q)]
     p.add('wood', 'firewood', 'store', sides, 'split and dry beside the fire')
 

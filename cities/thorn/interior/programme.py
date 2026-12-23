@@ -288,7 +288,7 @@ def _finish(c, Q):
         if not r.F.joined(): c.fault.append(r.id+' has no clear route')
 
 
-def snapshot(c, r): return {k: len(getattr(c, k)) for k in ('refs', 'reserves', 'lights', 'notes')}, [list(x) for x in r.claims], set(c.pieces)
+def snapshot(c, r): return {k: len(getattr(c, k)) for k in ('refs', 'reserves', 'lights', 'fires', 'notes')}, [list(x) for x in r.claims], set(c.pieces)
 def restore(c, r, keep):
     n, claims, pieces = keep
     for k, v in n.items(): del getattr(c, k)[v:]
