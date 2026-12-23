@@ -112,11 +112,16 @@ def wash(col, crack=.8, seed=1, base='grey_plaster_03', patch=(.40, .30, .19)):
     return c, n, .30-.15*r-.1*worn
 
 
+def even(c, low=.80, blur=1.2):
+    """Lifts the few dark marks of a photograph, which an eye would find again four metres on."""
+    g = gaussian_filter(c.mean(-1)/c.mean(), blur, mode='wrap'); return c*(np.maximum(g, low+.25*(g-low))/np.maximum(g, 1e-3))[..., None]
+
+
 def lime():
     """Limewash brushed over lime plaster, from the shared recipe. Stains are not in it: they have a place, so walls() lays them in vertex colour."""
     timber(); from sheets import masonry
     c, h, s, m = masonry.plaster(masonry.Plaster(under=(196, 172, 138), lost=.10, cracks=.45, brush=1., wave=.0025, drift=.03, relief=.0016, seed=4))
-    low = gaussian_filter(c.mean(-1), 90, mode='wrap'); c = c*(c.mean()/low)[..., None]**.5; g = gaussian_filter(c.mean(-1)/c.mean(), 1.2, mode='wrap'); c = c*(np.maximum(g, .80+.25*(g-.80))/g)[..., None]          # no dark mark an eye could find again four metres on
+    low = gaussian_filter(c.mean(-1), 90, mode='wrap'); c = c*(c.mean()/low)[..., None]**.5; c = even(c)
     return c*np.array((.72, .625, .48))/c.mean((0, 1)), slopes(h, 1., m), s*2.2
 
 
@@ -215,7 +220,9 @@ def clay():
 
 
 def bronze():
-    c, n, *_ = photo('rusty_metal_02'); s = np.clip(noise(81, 5, 6)*2.4-.5, 0, 1)[..., None]; q = np.array([.27, .145, .045])*(1+.25*noise(82, 30, 4))[..., None]; return q*(1-s)+np.array([.06, .13, .10])*s, tan(n)*.35, .85-.55*s[..., 0]
+    """Lamps, grilles and hinges: the shared hammered bronze, darkened by lamp smoke, bright where it is handled, no green indoors."""
+    timber(); from sheets import metal
+    c, h, g, m = metal.metal(metal.of(metal.BRONZE, base=(124, 84, 44), rub=.42, skinned=.5, seed=6), N, 2.); return c, slopes(h, 1., m), g
 
 
 def dome():
@@ -255,7 +262,7 @@ def key(w, h, unit, kind='fret'):
 
 def trim():
     """The strip sheet. Built bottom to top, then flipped, so v runs up."""
-    c, n, *_ = photo('grey_plaster_03'); w, m, *_ = photo('rough_wood', 1); st = recolour(c, (1, 1, 1), .25, 1.2, 150); wd = recolour(w, (1, 1, 1), .3, 1.1, 120)
+    c, n, *_ = photo('grey_plaster_03'); w, m, *_ = photo('rough_wood', 1); st = even(recolour(c, (1, 1, 1), .25, 1.2, 150), .84, 2.); wd = recolour(w, (1, 1, 1), .3, 1.1, 120)
     C = np.zeros((N, N, 3), 'f4'); H = np.zeros((N, N), 'f4'); S = np.full((N, N), .35, 'f4'); D = np.zeros((N, N, 2), 'f4'); grit = noise(101, 90, 4); slow = noise(102, 6, 5); nn, mm = tan(n), tan(m)
     lime, dark, teal, wine, blue, gold, wood = map(np.array, ((.50, .41, .29), (.085, .085, .08), (.035, .17, .15), (.24, .045, .035), (.020, .045, .13), (.62, .37, .095), (.15, .085, .042)))
     def put(name, hgt, col, shine=.35, mat=st, nor=None, amp=1.):
@@ -276,7 +283,7 @@ def trim():
     for s in (-1, 1): cx = (x+.2*(s+1)) % .8-.4; r = np.hypot(cx/.4, (y-(.5+s*.17))*1.0); vine = np.maximum(vine, np.clip(1-np.abs(r-.13)/.02, 0, 1)); vine = np.maximum(vine, np.clip((.05-r)/.01, 0, 1))
     e = border(h, y, .07); k = blue*tone[..., None]*(.25+.75*j[..., None]); k = mix(np.clip(np.maximum(vine*1.5, e), 0, 1), k, gold); put('bluetile', .3*j+.5*vine+.6*e, k, .9)
     h, y = size('mould'); p = np.interp(y, [0, .08, .10, .3, .5, .56, .6, .78, .84, .88, 1], [.2, .2, .55, 1, .62, .55, .15, .5, .8, 1, 1])*np.ones((1, N)); jt = np.clip(np.minimum(x % 1., 1-x % 1.)/.006, 0, 1); g = p*(.75+.25*jt); put('mould', g, mix(np.clip(p*.8+.2, 0, 1)*(.6+.4*jt), lime*.45, lime*1.05), .35, amp=2.2)
-    h, y = size('carved'); f = np.zeros((h, N), 'f4'); in_ = (y > .2) & (y < .8); f[in_[:, 0]] = key(N, int(in_.sum()), 128, 'step'); e = border(h, y, .12); g = soft(np.maximum(f, e), 2.4); put('carved', g, mix(g, wood*.4, wood*1.35), .35, wd, mm)
+    h, y = size('carved'); f = np.zeros((h, N), 'f4'); in_ = (y > .2) & (y < .8); f[in_[:, 0]] = key(N, int(in_.sum()), 128, 'step'); e = border(h, y, .12); g = soft(np.maximum(f, e), 1.1); put('carved', g, mix(g, wood*.30, wood*1.45), .35, wd, mm, 1.3)
     h, y = size('gilt'); p = np.sqrt(np.clip(1-(2*y-1)**2, 0, 1))*np.ones((1, N)); wear = np.clip(noise(104, 40, 5)[:h]*3-1.3, 0, 1); put('gilt', p, mix(wear, gold*np.ones((h, N, 1)), lime*.5), .95)
     # voussoir: arch stones end to end
     h, y = size('voussoir'); R = np.random.default_rng(8); k = 13; cut = np.sort((np.arange(k)+R.uniform(-.12, .12, k))*4/k % 4); i = np.searchsorted(cut, x[0]) % k; dx = np.minimum((x[0]-cut[i-1]) % 4, (cut[i]-x[0]) % 4); d = np.minimum(dx[None], np.minimum(y, 1-y)*.35+.004); g = np.clip(d/.012-.2, 0, 1); tone = R.uniform(.82, 1.12, k)[i][None, :, None]; put('voussoir', g, mix(g, lime*.35, lime)*tone, .35)
@@ -308,9 +315,9 @@ def build(names=None, force=False):
     MAPS.mkdir(parents=True, exist_ok=True); G = globals(); names = names or list(SKINS)
     need = sorted({a for k in names for a in SOURCE[k].split()})
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
-    shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
+    shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', 'stone' if k == 'rubble' else 'masonry')) if k in ('lime', 'rubble') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

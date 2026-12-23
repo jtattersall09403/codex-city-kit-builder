@@ -22,7 +22,6 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Remaining
 
-- The ship's hold and stern cabin, made by the interior session.
 - The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
 - The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the navigation mesh.
 - Dressing of the 61 spaces, planned in `draft/spaces.json`.
@@ -39,14 +38,16 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 
 ## Built
 
-- A room for every building a player can enter: 91 interiors, about 255 rooms, 129 street doors paired, and the trading ship Saltrice Queen with a door of its own.
+- A room for every building a player can enter: 91 interiors, 258 rooms, and all 130 doors paired, the door of the trading ship Saltrice Queen among them. Her rooms fit the hull that stands outside.
 - Shells, stairs, vaults and beams, hearths, ovens, counters, cages, altars, basins, lanterns and doors; collision; room bounds; light places.
 - `rooms/<name>.json` for each: who lives there and who built it, every use with the wall or floor kept for it, whose each bed is, what the room serves in `programme.json`, the lights, the routes, the door pairs.
 - Every piece, room and cell inside the budgets. 15 texture sheets.
 
 ## Checks
 
-- `interior/leaks.py`: no room has a hole larger than a pinhole. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
+- `tests/test_thorn_interior.py` holds the doors, the records and the budgets together.
+- skyrim-argonia's own budget reader (`tools.kits.budgets kit`) opens all 1,099 models: 396 triangles at the middle, 3,924 at most, 516 pixels a metre at the middle, no texture over 2048.
+- `interior/leaks.py` fires 5,000 rays from up to five standing places in each room: 61 of 91 interiors are fully closed, and in the rest a few rays in 100,000 find a crack. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
 
 ## Remaining
 

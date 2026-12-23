@@ -46,7 +46,7 @@ def crowned(room, i, z, arch):
     G = []
     for h in room.holes[i]:
         if h.h0+h.t < z-.12: continue
-        o = Polygon(opening_line(arch, h)); k = o & LineString([(h.s-9, max(h.h0+.1, z-.03)), (h.s+9, max(h.h0+.1, z-.03))]); w = (k.length/2 if h.h0+h.t > z else 0.)+.12; G.append((h.s-w, h.s+w))
+        o = Polygon(opening_line(arch, h)); k = o & LineString([(h.s-9, max(h.h0+.1, z-.03)), (h.s+9, max(h.h0+.1, z-.03))]); w = (k.length/2 if h.h0+h.t > z else 0.)+.07; G.append((h.s-w, h.s+w))
     return G
 
 
@@ -64,7 +64,11 @@ def walls(room, top=None, look=None):
         for h, o in zip(room.holes[i], holes): hole(m, room, i, f, h, o, q)
         u0 += L
         if q.get('posts'): posts(m, room, i, f, H, q)
-    if ch: form.cornice(m, room, room.z+H-ch, room.z+H, q['cornice'], lambda i, s: float(np.interp(min(s, room.length(i)-s), [0, .4], [.80, .98])), 'mould' if q['cornice'] == 'mould' else 'flat', lambda i: crowned(room, i, H-ch, q['arch']))
+    if ch:          # behind the stretches an arch takes out of the cornice the wall runs on up
+        for i in range(room.n):
+            f = room.face(i, H); sh0 = shadow(room, i, H); O = [opening_line(q['arch'], h) for h in room.holes[i]]
+            for a, b in crowned(room, i, H-ch, q['arch']): zone(m, f, H-ch, H, q['field'], O, 0., col=lambda s, y, sh0=sh0, f=f: (sh0(s, y)*slow(f, s, y))[:, None]*tint, s0=max(0., a), s1=min(room.length(i), b), corner=0, u0=sum(room.length(k) for k in range(i)), base=room.z % 4)
+    if ch: form.cornice(m, room, room.z+H-ch, room.z+H, q['cornice'], lambda i, s: float(np.interp(min(s, room.length(i)-s), [0, .4], [.80, .98])), 'mould' if q['cornice'] == 'mould' else 'flat', lambda i: [(room.length(i)-b, room.length(i)-a) for a, b in crowned(room, i, H-ch, q['arch'])])
     P = room.ring                                   # where a wall turns out into the room, close the corner of every strip that stands proud
     for i in range(room.n):
         a, b, d = P[i-1], P[i], P[(i+1) % room.n]; e, g = (b-a)/np.hypot(*(b-a)), (d-b)/np.hypot(*(d-b))

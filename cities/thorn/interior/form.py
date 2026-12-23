@@ -5,7 +5,7 @@ metres. These stand in for the plain shapes of kits/core/lite wherever a room is
 """
 import math
 import numpy as np
-from lite.mesh import TILE, Mesh, inset, cross
+from lite.mesh import TILE, Mesh, inset, cross, normal
 from palette import TRIM
 
 T = lambda k: TRIM[k][:2]
@@ -132,6 +132,13 @@ def cornice(m, room, z0, z1, strip, col, kind='flat', holes=None):
         j = (i+1) % n; L = np.hypot(*(ring[j]-ring[i])); w = np.array([-(ring[j]-ring[i])[1], (ring[j]-ring[i])[0]])/max(L, 1e-9)
         if L < .02: continue
         cuts = [0., 1.] if L < 1.2 else [0., .4/L, 1-.4/L, 1.]; gone = [(a/L, b/L) for a, b in (holes(i) if holes else [])]; cuts = sorted({*cuts, *(min(1., max(0., x)) for g in gone for x in g)})
+        e = (ring[j]-ring[i])/L
+        for g0, g1 in gone:          # the cut ends, seen from inside the arch
+            for x, d in ((g0, 1), (g1, -1)):
+                if not .001 < x < .999: continue
+                Q = [[*(R[b][i]+(R[b][j]-R[b][i])*x), Z[b]] for b in range(len(pr))]; at = ring[i]+(ring[j]-ring[i])*x; Q = [[*at, z0], *Q, [*at, z1]]; Q = [p for k, p in enumerate(Q) if math.dist(p, Q[k-1]) > 1e-4]; nn = np.array([*(e*d), 0.])
+                if normal(np.array(Q)) @ nn < 0: Q = Q[::-1]
+                m.poly('trim', Q, [((p[2]-z0)/4+u/4, v0+(v1-v0)*.5) for p in Q], .85)
         for a in range(len(pr)-1):
             sl = np.array([Z[a+1]-Z[a], pr[a+1][1]-pr[a][1]]); nn = np.array([*(w*sl[0]), -sl[1]]); nn /= np.linalg.norm(nn)   # up and out
             for s0, s1 in zip(cuts, cuts[1:]):
