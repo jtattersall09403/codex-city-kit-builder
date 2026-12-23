@@ -11,6 +11,8 @@ owned assets if they exist, I'm saying something smarter in between"). Piece by 
 1. A loose thing a player picks up, eats, reads, wields or wears (garlic, a cup, a book, a sword) is the held one,
    never remodelled.
 2. Where the people are Argonian, the mods' Argonian pieces, weapons and armour come first.
+   A Hist tree is always one of the Hist models we hold, never a kit's: a kit build marks its spot, footprint and
+   height, and our intake stands the held tree there (owner, chat, 2026-12-23).
 3. Any other held piece, Skyrim's or a mod's, is used where a still of it in the place already looks right.
 4. A new piece is made for what sets the place's character and looks plainly wrong as held (furniture, fixed
    fittings), and for what matters to the eye and nobody holds.
@@ -77,6 +79,19 @@ included; people do not.
 | An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 | 151 / 260 / 445; 211 / 316 / 538 MB |
 | **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
 | **of that, the kit's own part** (the rest is dressing and plants) | **700,000 / 1,000,000** | **2,000 / 2,800** | | | | | **90 textures, 340 MB** |
+
+### A room's empty shell, before furniture
+
+Measured in 193 interiors of Skyrim's towns, the shell being every placed piece from its building sets.
+
+| | The shell: middle / nine in ten under | The furnished interior: middle / nine in ten under | Aim for a home's shell |
+|---|---|---|---|
+| Triangles | 39,389 / 190,874 | 159,019 / 432,794 | 15,000 to 40,000; a hall or palace to 190,000 |
+| Draws | 292 / 1,085 | 616 / 1,793 | 100 to 300 |
+| Placed pieces | 113 / 405 | 318 / 901 | 50 to 120 |
+| Models | 29 / 71 | 119 / 233 | 20 to 60 |
+| Textures | 30 / 50 | 162 / 265 | 30 |
+| Lights | | 9 / 27 | one a fixture |
 
 ## 2. The methods
 
