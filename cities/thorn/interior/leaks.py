@@ -11,7 +11,7 @@ from embreex import rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
 import build
 RAYS = 5000; g = np.random.default_rng(1); D = g.normal(size=(RAYS, 3)); D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4')
-TWO = build.sheets.CUTOUT
+TWO = build.palette.CUTOUT
 
 
 def job(k):

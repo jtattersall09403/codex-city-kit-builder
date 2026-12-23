@@ -8,7 +8,7 @@ import math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, Point, LineString, box
-import shells
+import shells, form
 from shells import T, outline, cell, TILE, path, bar, GLOW
 from lite.mesh import Mesh, Face
 from lite.parts import band
@@ -16,20 +16,7 @@ from lite.rooms import zone, reveal, ring_of, pieces_of, biggest
 
 
 # ---------------------------------------------------------------------------------------------- small stock
-def B(m, mat, x0, x1, y0, y1, z0, z1, col=1., skip='', strip=None, turn=False):
-    """A box by its extents. strip runs a trim round its sides."""
-    if mat != 'trim' and not turn: m.box(mat, ((x0+x1)/2, (y0+y1)/2, z0), (x1-x0, y1-y0, z1-z0), 0., col, skip=skip); return
-    k = TILE[mat]; P = lambda x, y, z: np.array([x, y, z], float)
-    faces = dict(n=(P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1), x1-x0), s=(P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1), x1-x0), e=(P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1), y1-y0), w=(P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1), y1-y0))
-    v = T(strip) if strip else (0., (z1-z0)/k); o = (x0*.31+z0*.17) % 1
-    for f, (a, b, c, d, L) in faces.items():
-        if f in skip: continue
-        uv = [(o, v[0]), (o+L/k, v[0]), (o+L/k, v[1]), (o, v[1])]
-        if turn: uv = [(q[1]+o, q[0]) for q in uv]
-        m.quad(mat, a, b, c, d, uv, col)
-    p = T('plain') if mat == 'trim' else (0., 1.); w = min((y1-y0)/k, p[1]-p[0])
-    if 't' not in skip: m.quad(mat, P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1), [(o, p[0]), (o+(x1-x0)/k, p[0]), (o+(x1-x0)/k, p[0]+w), (o, p[0]+w)], col)
-    if 'b' not in skip: m.quad(mat, P(x1, y0, z0), P(x0, y0, z0), P(x0, y1, z0), P(x1, y1, z0), [(o, p[0]), (o+(x1-x0)/k, p[0]), (o+(x1-x0)/k, p[0]+w), (o, p[0]+w)], .55*col)
+B = form.cbox
 
 
 def front(x0, x1, y, z0, z1): return Face([x1, y, z0], [x0, y, z0], [x1, y, z1], [x0, y, z1])
@@ -261,7 +248,10 @@ def dais(style, w, d, h=.32):
     m.boxes += [[0, d/2, h/2, w, d, h, 0.], [0, d/2+.16, h/4, w+.64, d+.32, h/2, 0.]]; return m
 
 
-def pier(style, h, slim=False):
+ARCH = 1.0                   # how far an arcade's arches rise from their springing
+
+
+def pier(style, h, slim=False, arcade=False):
     """A free pier. Stone: square with stepped foot and cap, or a round column. Timber: a post on a carved stone foot, with braces."""
     m = Mesh()
     if slim:
@@ -270,6 +260,10 @@ def pier(style, h, slim=False):
         m.lathe(mat, [0, 0, 0], [(.205, h-.55), (.24, h-.47), (.30, h-.36)], 12, [.8, .9, 1.], wraps=1); B(m, mat, -.33, .33, -.33, .33, h-.36, h-.18, .95, 't'); B(m, mat, -.28, .28, -.28, .28, h-.18, h, .9, 't'); m.boxes.append([0, 0, h/2, .42, .42, h, 0.]); return m
     if style in STONE:
         s = tone(style); mat = 'dressed' if style != 'tsonac' else 'basalt'; mat = 'block' if style == 'velothi' else mat; band_ = dict(dres='fret', civic='wine', velothi='bluetile', tsonac='teal').get(style, 'plain')
+        if arcade:             # the cap sits where the arches spring, a plain block carries on up between them
+            t = h-ARCH; B(m, mat, -.36, .36, -.36, .36, 0, .22, .8*s, 'b'); B(m, 'trim', -.33, .33, -.33, .33, .22, .34, .95, '', 'nosing'); B(m, mat, -.27, .27, -.27, .27, .34, t-.26, .95*s, 'bt'); B(m, 'trim', -.29, .29, -.29, .29, t-.62, t-.30, 1., '', band_); B(m, 'trim', -.305, .305, -.305, .305, t-.30, t-.25, 1., '', 'gilt')
+            for k, e in enumerate((.31, .37)): B(m, mat, -e, e, -e, e, t-.25+k*.125, t-.125+k*.125, .95*s, '')
+            B(m, mat, -.19, .19, -.19, .19, t, h, .9*s, 'bt'); m.boxes.append([0, 0, h/2, .54, .54, h, 0.]); return m
         B(m, mat, -.36, .36, -.36, .36, 0, .34, .8*s, 'b'); B(m, mat, -.27, .27, -.27, .27, .34, h-.62, .95*s, 'bt'); B(m, 'trim', -.29, .29, -.29, .29, h-.98, h-.66, 1., '', band_)
         for k, e in enumerate((.32, .40, .48)): B(m, mat, -e, e, -e, e, h-.62+k*.207, h-.413+k*.207, .95*s, 't')
     else:
@@ -467,10 +461,14 @@ def piers(c, r):
     """The free piers that carry a gallery or a dome."""
     P = r.info.get('piers', [])
     if not P: return
-    H = round(r.info['dome']['cap'] if r.info.get('dome') else r.h, 2); slim = bool(r.info.get('dome')); n = f"{'Column' if slim else 'Pier'}_{r.style}_{round(H*100)}"; c.pieces.setdefault(n, pier(r.style, H, slim)); ax = shells.long_way(r.poly); yaw = math.atan2(ax[1], ax[0])
+    H = round(r.info['dome']['cap'] if r.info.get('dome') else r.h, 2); slim = bool(r.info.get('dome')); arc = not slim and r.style in STONE and r.style != 'tsonac'; n = f"{'Column' if slim else 'Arcade' if arc else 'Pier'}_{r.style}_{round(H*100)}"; c.pieces.setdefault(n, pier(r.style, H, slim, arc)); ax = shells.long_way(r.poly); yaw = math.atan2(ax[1], ax[0])
     for p in P:
         if r.info.get('dome'): v = np.asarray(p)-r.info['dome']['at']; yaw = math.atan2(v[1], v[0])
         c.put(n, np.append(p, r.z)-c.origin, yaw)
+    if arc:
+        for p, q in zip(P, [*P[1:], P[0]]):
+            d = np.asarray(q)-p; L = np.hypot(*d); w = round(L-.38, 2)
+            if L > 1.4: k = f'ArcadeArch_{r.style}_{round(w*100)}_{round(H*100)}'; c.pieces.setdefault(k, shells.rib_arch(r.style, w, H, ARCH, .36)); c.put(k, np.append((np.asarray(p)+q)/2, r.z)-c.origin, math.atan2(d[1], d[0]))
 
 
 PUBLIC = {'ThornPalace', 'Vicecanons', 'StoneMarket', 'Nine', 'OldKeep', 'SaintRorisReturn1', 'Cardruhn', 'Riana', 'GuildGranary'}
@@ -522,11 +520,12 @@ def lights(c, r, F, n):
             if any(a-.1 < s < b+.1 and k in ('stair', 'well') for a, b, k in r.claims[i]): continue
             if any(q['wall'] == i and q['room'] == r.id and (q['extent'][2] > 1.5 or q['role'] == 'own wall') and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
             cand.append((i, s, r.spot(i, s, .2)-c.origin[:2]))
+    glow = min(2.4, max(1., r.poly.area/n/11))      # a lantern for a wide room burns brighter
     for k in range(n):
         if not cand: break
-        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=15, radius=.07, kind='lamp', room=r.id)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
+        q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=round(24*glow, 1), radius=.07, kind='lamp', room=r.id)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
     W = sorted([(h.w*h.t, i, h) for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')], key=lambda x: -x[0])
     much = sum(x.poly.area for x in c.rooms) > 420; day = []
     for a, i, h in W:
         if len(day) >= (1 if much else 2) or any(math.dist(r.spot(i, h.s), z) < 3.2 for z in day): continue
-        day.append(r.spot(i, h.s)); p = np.append(r.spot(i, h.s, .95), r.z+h.h0+h.t*.6)-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .93, .84), watts=20*min(a, 2.), radius=.45, kind='day', room=r.id))
+        day.append(r.spot(i, h.s)); p = np.append(r.spot(i, h.s, .95), r.z+h.h0+h.t*.6)-c.origin; c.lights.append(dict(at=p.round(3).tolist(), colour=(1., .93, .84), watts=round(20*min(a, 2.)*min(1.4, max(.4, r.poly.area/34)), 1), radius=.45, kind='day', room=r.id))

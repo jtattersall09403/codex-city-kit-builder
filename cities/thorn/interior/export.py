@@ -13,13 +13,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, sheets, programme
+import build, palette, people, programme
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
 WOOD = {'boards', 'deck', 'beam', 'weave', 'reeds', 'thatch'}
-LOOKS = {k: dict(gloss=float(v[2]), spec=float(v[3]), glow=1.2 if k == 'glass' else 0., solid='wood' if k in WOOD else 'metal' if k == 'bronze' else 'stone', **(dict(tint=(1., .75, .45)) if k == 'bronze' else {})) for k, v in sheets.SKINS.items()}
-SIZE = {k: 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim') else 1024 for k in sheets.SKINS}
+LOOKS = {k: dict(gloss=float(v[2]), spec=float(v[3]), glow=1.2 if k == 'glass' else 0., solid='wood' if k in WOOD else 'metal' if k == 'bronze' else 'stone', **(dict(tint=(1., .75, .45)) if k == 'bronze' else {})) for k, v in palette.SKINS.items()}
+SIZE = {k: 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim') else 1024 for k in palette.SKINS}
 TOP = dict(piece=6000, shapes=8, cell_triangles=1351043, cell_draws=3612, cell_things=1486, sheets=130, lights=44, reach=6)
 
 
@@ -30,10 +30,10 @@ def r3(v): return [round(float(x), 3) for x in v]
 
 def record(c):
     """room.json, as docs/rooms-for-furnishing.md words it."""
-    Q = programme.house(c); o = c.origin; pos = lambda p: [*r3(p[:3]), turn(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}
+    Q = programme.house(c); B = c.rooms[0].building; o = c.origin; pos = lambda p: [*r3(p[:3]), turn(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}
     for q in c.reserves:
         if not q.get('use') or not q.get('area') or q['use'] in ('look',): continue
-        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], turn=turn(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {})))
+        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], turn=turn(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})))
     checks = {}; routes = {}
     for r in c.rooms:
         P = [p-o[:2] for p in r.F.keys]
@@ -41,8 +41,8 @@ def record(c):
         for i, s in enumerate(r.stairs): routes[f'{programme.key(r)} stair {i+1}'] = [[*r3(s.foot-o[:2]), round(s.z0-o[2], 3)], *[[*r3(np.mean(t[0], 0)-o[:2]), round(t[1]-o[2], 3)] for t in s.treads[::4]], [*r3(s.head-o[:2]), round(s.z1-o[2], 3)]]
     views = {k: [r3(e), r3(t), l] for k, (e, t, l) in build.eyes(c).items()}
     return dict(shell=c.id, building=Q and c.rooms[0].building, slot=d and d['slot'], arrival=d and [*d['arrival'][:3], turn(d['arrival'][3])], doors=[dict(slot=x['slot'], room=x['room'], at=x['at'], turn=turn(x['yaw']), arrival=[*x['arrival'][:3], turn(x['arrival'][3])], width=x['width'], height=x['height']) for x in c.doors],
-        origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'holder': Q['holder'], 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), rooms=[dict(id=r.id, floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
-        uses=uses, reserves=[dict(role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {})) for q in c.reserves if q['role'] != 'own wall'],
+        origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'lives': people.lives(B, Q['by']), 'holder': people.SAID.get(B, Q['holder']), 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), serves=people.serves(B), rooms=[dict(id=r.id, serves=people.serves(B, programme.key(r)), floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
+        uses=uses, reserves=[dict(role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})) for q in c.reserves if q['role'] != 'own wall'],
         own_wall=[dict(room=q['room'], position=pos(q['position']), piece=name(q['fitting'])) for q in c.reserves if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour'])) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
 
 
@@ -81,7 +81,7 @@ def main(want):
                 bank.setdefault(n, (sig, blob, cnt, mats))
     if clash: raise SystemExit(f'one name for two models: {clash[:8]}')
     print(len(bank), 'models packed', round(time.time()-t, 1), 's'); nif.send([b[1] for b in bank.values()])
-    T = dds.sheets(SIZE, sheets.MAPS, OUT/f'Data/textures/Argonia/{SPACE}', sheets.CUTOUT, {'glass'}); print('files written', round(time.time()-t, 1), 's')
+    T = dds.sheets(SIZE, palette.MAPS, OUT/f'Data/textures/Argonia/{SPACE}', palette.CUTOUT, {'glass'}); print('files written', round(time.time()-t, 1), 's')
     bad = []
     for n, (_, _, c, _) in bank.items():
         if c['triangles'] > TOP['piece'] or c['shapes'] > TOP['shapes']: bad.append(f"{n}: {c['triangles']} triangles, {c['shapes']} shapes")

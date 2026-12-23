@@ -2,7 +2,7 @@
 
 Photographed CC0 surfaces (Poly Haven, listed in SOURCE) give grain and wear; the colours, the inlays and
 every carved or painted pattern are drawn here. Normals point +V up. Normal alpha holds the shine.
-Run: python sheets.py [name ...]   About two seconds a sheet; a sheet is redrawn only when its recipe changes.
+Run: python palette.py [name ...]   About two seconds a sheet; a sheet is redrawn only when its recipe changes.
 """
 import hashlib, inspect, io, math, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -20,20 +20,23 @@ LICENCE = 'CC0 1.0, polyhaven.com'
 
 # sheet: (metres a repeat, preview colour, gloss, specular strength)
 SKINS = dict(
-    lime=(4., (.72, .63, .49), 14, .12), ochre=(4., (.52, .33, .15), 14, .12), block=(4., (.60, .49, .35), 22, .2),
+    lime=(4., (.72, .63, .49), 14, .12), block=(4., (.60, .49, .35), 22, .2),
     dressed=(4., (.52, .43, .31), 30, .3), basalt=(4., (.17, .17, .16), 42, .45), rubble=(3., (.30, .29, .27), 20, .2),
-    flag=(4., (.36, .29, .21), 48, .5), paving=(1., (.42, .34, .23), 40, .4), redtile=(3., (.35, .17, .09), 45, .45),
-    trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.16, .095, .05), 26, .28), deck=(2., (.20, .125, .07), 34, .35),
+    flag=(4., (.36, .29, .21), 48, .5), redtile=(3., (.35, .17, .09), 45, .45),
+    trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.20, .125, .07), 32, .32),
     beam=(2., (.13, .078, .04), 24, .25), weave=(2., (.42, .28, .13), 16, .15), reeds=(2., (.36, .24, .11), 18, .18),
-    thatch=(2., (.28, .19, .085), 10, .08), clay=(3., (.40, .20, .10), 16, .12), dome=(1., (.03, .05, .16), 40, .4),
+    dome=(1., (.03, .05, .16), 40, .4),
     glass=(1., (.9, .5, .15), 40, .4), bronze=(2., (.30, .17, .06), 60, .8))
 CUTOUT = set()
+# One sheet serves several uses by its shade in vertex colour: name -> (sheet, tint, UV scale).
+ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 1.), clay=('lime', (.52, .29, .18), .75), thatch=('reeds', (.82, .80, .74), 1.), paving=('dressed', (.86, .84, .80), 1.))
+WALLWOOD = .88               # boards on walls, doors and furniture are darker than boards walked on
 
-SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', ochre='patterned_clay_plaster yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
+SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
               dressed='grey_plaster_03 beige_wall_002', basalt='defense_wall beige_wall_002', rubble='medieval_blocks_05', flag='stone_pathway',
-              paving='beige_wall_002 grey_plaster_03', redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', boards='old_planks_02',
-              deck='dark_wooden_planks', beam='rough_wood', weave='bamboo_wall_02', reeds='bamboo_wall', thatch='thatch_roof_angled',
-              clay='clay_floor_001', dome='grey_plaster_03', glass='', bronze='rusty_metal_02')
+              redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', 
+              weave='bamboo_wall_02', reeds='bamboo_wall', 
+              dome='grey_plaster_03', glass='', boards='', beam='', bronze='rusty_metal_02')
 
 # Strips of the trim sheet, bottom to top: (metres tall). TRIM[name] -> (v0, v1, metres).
 STRIPS = [('fret', .40), ('inlay', .30), ('teal', .25), ('wine', .40), ('bluetile', .40), ('mould', .30), ('carved', .30), ('gilt', .10),
@@ -182,10 +185,19 @@ def redtile():
     c, n, r, ao = photo('brown_floor_tiles'); return recolour(c, (.31, .15, .075), .5, 1.15, 0)*(1+.2*noise(41, 5, 5))[..., None], tan(n), .6-.4*r
 
 
-def boards(): c, n, r, ao = photo('old_planks_02'); return recolour(c, (.155, .088, .045), .4, 1.1, 300)*(.5+.5*ao)[..., None], tan(n)*1.1, .4-.25*r
-def deck():
-    c, n, r, ao = photo('dark_wooden_planks', 1); w = (1+.35*noise(51, 4, 6))[..., None]; return recolour(c, (.205, .125, .068), .4, 1.0, 300)*w, tan(n), .5-.3*r
-def beam(): c, n, r, ao = photo('rough_wood', 1); return recolour(c, (.135, .077, .038), .3, 1.15, 160), tan(n)*1.1, .35-.2*r
+def timber(**look):
+    """The shared timber (kits/core/sheets/wood.py) in Thorn's own colour: warm, oiled, adzed, darkened by lamp smoke."""
+    core = str(Path(__file__).resolve().parents[3]/'kits/core'); sys.path[:0] = [] if core in sys.path else [core]
+    from sheets import wood
+    return wood, wood.Wood(base=(134, 98, 66), grey=.03, smoke=.06, wear=.5, checks=.5, knots=3.5, rings=118., tool='adze', seed=7, **look)
+def grain(q, turn, lift=1.):
+    c, h, s = q; low = gaussian_filter(c.mean(-1), 70, mode='wrap'); c = c*(c.mean()/low)[..., None]**.65*np.array((1.22, 1.12, 1.02)); c = c.mean((0, 1))*(c/c.mean((0, 1)))**.78          # big patches flattened, so no mark repeats
+    if turn: c, h, s = c.transpose(1, 0, 2)[::-1], h.T[::-1], s.T[::-1]
+    return c, slopes(h, lift, 2.), s
+def boards():
+    """Eight boards side by side, each from its own place in the log, grain up the sheet."""
+    wood, look = timber(); return grain(wood.timber(look, N, 2., {f'board{i}': .25 for i in range(8)})[:3], True)
+def beam(): wood, look = timber(); c, h, s = wood.log(look, N, 2.); return grain((np.clip(c/255, .004, 1)**2.2, h, s), False, .0016)
 def weave(): c, n, r, ao = photo('bamboo_wall_02'); return recolour(c, (.40, .26, .115), .5, 1.1, 300)*(.6+.4*ao)[..., None]*(1+.18*noise(61, 4, 5))[..., None], tan(n)*1.1, .3-.15*r
 def reeds(): c, n, r, ao = photo('bamboo_wall'); return recolour(c, (.34, .225, .10), .5, 1.05, 300)*(.55+.45*ao)[..., None], tan(n)*1.1, .3-.15*r
 def thatch(): c, n, r, ao = photo('thatch_roof_angled'); return recolour(c, (.27, .18, .075), .2, 1.0, 200)*(.5+.5*ao)[..., None], tan(n)*1.1, .12
@@ -289,7 +301,7 @@ def build(names=None, force=False):
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
     shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

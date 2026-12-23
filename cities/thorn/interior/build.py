@@ -10,15 +10,23 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, Point, LineString, box
 import plan as _plan_module
-import sheets, shells, fittings
+import palette, shells, fittings
 from lite.mesh import Mesh, TILE
 from lite.rooms import ring_of, pieces_of, biggest, convex, flat
 import programme
 layout = _plan_module
 
 
-def split(mesh, room, size=4600):
-    return [mesh]
+def split(m, most=4400):
+    """A room's own mesh in pieces small enough for a kit, cut across its longest way."""
+    n = sum(len(P) for v in m.parts.values() for P, *_ in v)
+    if n <= most: return [m]
+    k = -(-n//most); A = {a: [np.concatenate(x) for x in zip(*v)] for a, v in m.parts.items()}; mid = np.concatenate([A[a][0].mean(1) for a in A]); ax = int(np.argmax(np.ptp(mid[:, :2], 0))); cut = np.quantile(mid[:, ax], np.arange(1, k)/k); out = [Mesh() for _ in range(k)]
+    for a, (P, UV, C, N) in A.items():
+        w = np.searchsorted(cut, P.mean(1)[:, ax])
+        for i in range(k):
+            if (w == i).any(): out[i]._put(a, P[w == i], UV[w == i], C[w == i], N[w == i])
+    return out
 
 
 def fabric(c):
@@ -51,7 +59,8 @@ def fabric(c):
     for r in c.rooms: doors(c, r, o)
 
 
-def emit(c, name, m, o): c.pieces[name] = Mesh().add(m, -o); c.put(name, (0, 0, 0))
+def emit(c, name, m, o):
+    for i, q in enumerate(split(m)): k = name+(f'_{"ABCDEFGH"[i]}' if i else ''); c.pieces[k] = Mesh().add(q, -o); c.put(k, (0, 0, 0))
 
 
 def solid_room(c, r, top, o):
@@ -79,13 +88,23 @@ def doors(c, r, o):
             c.doors.append(dict(slot=h.ref, room=r.id, at=at.round(3).tolist(), yaw=yaw, arrival=[*(np.append(a, r.z)-o).round(3).tolist(), yaw], width=w, height=t))
 
 
+def merge_sheets(m):
+    """Uses that share a sheet: palette.ALIAS."""
+    if getattr(m, 'merged_sheets', False): return m
+    for k in [k for k in m.parts if k in palette.ALIAS or k == 'boards']:
+        mat, tint, f = palette.ALIAS.get(k, ('boards', (palette.WALLWOOD,)*3, 1.)); L = [(P, UV*f, np.clip(C*np.array(tint), 0, 1), Nn) for P, UV, C, Nn in m.parts.pop(k)]
+        m.parts.setdefault('\0'+mat, []).extend(L)
+    for k in [k for k in m.parts if k[0] == '\0']: m.parts.setdefault(k[1:], []).extend(m.parts.pop(k))
+    m.merged_sheets = True; return m
+
+
 def make(c):
-    fabric(c); programme.finish(c); return c
+    fabric(c); programme.finish(c); c.pieces = {k: merge_sheets(m) for k, m in c.pieces.items()}; return c
 
 
 def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag=''):
     from lite.inside import Inside
-    s = Inside(sheets.SKINS, sheets.MAPS, sheets.CUTOUT, grey=grey); used = {q['piece'] for q in c.refs}
+    s = Inside(palette.SKINS, palette.MAPS, palette.CUTOUT, grey=grey); used = {q['piece'] for q in c.refs}
     for k in used: s.piece(k, c.pieces[k].merged())
     for q in c.refs: s.place(q['piece'], q['at'], q['yaw'], q['scale'])
     for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(2.4 if l['kind'] != 'day' else 5.), l.get('radius', .12))

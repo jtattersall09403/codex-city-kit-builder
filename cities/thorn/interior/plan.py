@@ -127,7 +127,7 @@ def link(cell, A, B):
 def cells():
     """The plan, kept on disk until any file it reads changes."""
     import hashlib, pickle
-    B = HERE.parent; root = HERE.parents[2]; files = [HERE/'plan.py', HERE/'sites.py', *sorted((B/'build').glob('*.py')), root/'kits/core/lite/rooms.py', root/'kits/core/lite/mesh.py', root/'kits/core/lite/parts.py', B/'blocks/district.json', B/'authority/assignments.json']
+    B = HERE.parent; root = HERE.parents[2]; files = [HERE/'plan.py', HERE/'sites.py', HERE/'ship.py', *sorted((B/'build').glob('*.py')), root/'kits/core/lite/rooms.py', root/'kits/core/lite/mesh.py', root/'kits/core/lite/parts.py', B/'blocks/district.json', B/'authority/assignments.json']
     key = hashlib.sha1(b''.join(f.read_bytes() for f in files if f.exists())).hexdigest()[:16]; p = root/'work/thorn-interior'/f'plan-{key}.pickle'
     if p.exists(): return pickle.loads(p.read_bytes())
     c = _cells(); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(pickle.dumps(c)); return c
@@ -157,6 +157,8 @@ def _cells():
                 M = sites.ROOMS.get(b['id'], sites.ROOMS[None])
                 for r in lots[i]: c.rooms += sites.divide(r, M[min(r.level, 1)])
             out[c.id] = c
+    import ship
+    out['SaltriceQueen'] = ship.cell(stair_up, sites.divide)
     return out
 
 

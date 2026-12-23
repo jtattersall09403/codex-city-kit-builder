@@ -3,13 +3,15 @@ import math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, LineString, Point, box
-import sheets
-from sheets import TRIM, GLOW
+import palette
+from palette import TRIM, GLOW
+import form
+from form import bar, path
 from lite import mesh as _mesh
-_mesh.TILE.update({k: v[0] for k, v in sheets.SKINS.items()})
+_mesh.TILE.update({k: v[0] for k, v in palette.SKINS.items()}); _mesh.TILE.update(deck=2., ochre=4., clay=3., thatch=2., paving=4.)
 from lite.mesh import Mesh, Face, TILE, inset
 from lite.parts import outline, band, planes, reach
-from lite.rooms import zone, flat, reveal, shadow, path, pieces_of, ring_of, biggest, shade3, convex
+from lite.rooms import zone, flat, reveal, shadow, pieces_of, ring_of, biggest, shade3, convex
 
 T = lambda k: TRIM[k][:2]
 def cell(r, uv): a, b, c, d = r; e = .004; uv = np.asarray(uv); return np.stack([a+e+uv[..., 0]*(c-a-2*e), b+e+uv[..., 1]*(d-b-2*e)], -1)
@@ -20,7 +22,7 @@ STYLE = dict(
     civic=dict(foot=('dressed', (1.05, 1., .93)), knee=.9, out=.08, band=('wine', .36), field='dressed', arch='pointed', frame=('voussoir', .28, .07), floor='flag', border='inlay', upper='redtile', ceil='painted', rib='wine', glow='amber', reveal='dressed', cornice='wine'),
     velothi=dict(foot=('block', (.92, .9, .86)), knee=.42, out=.06, band=('mould', .22), field='block', arch='pointed', frame=('voussoir', .2, .05), floor='paving', border=None, upper='deck', ceil='vault', rib='voussoir', glow='lattice', reveal='block', cornice='mould'),
     tile=dict(foot=('boards', (1, 1, 1)), knee=.86, out=.05, band=('carved', .16), field='lime', arch='rect', frame=('beam', .14, .06), floor='redtile', border='teal', upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice='carved'),
-    timber=dict(foot=('boards', (.85, .82, .8)), knee=.95, out=.04, band=None, field='boards', arch='rect', frame=('beam', .13, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice=None),
+    timber=dict(tint=(1.45, 1.40, 1.32), foot=('boards', (1.3, 1.24, 1.18)), knee=.95, out=.04, band=None, field='boards', arch='rect', frame=('beam', .13, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice=None),
     reed=dict(foot=('reeds', (1, 1, 1)), knee=.5, out=.05, band=('lash', .1), field='weave', arch='rect', frame=('reeds', .1, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='reeds', glow='louvre', reveal='beam', cornice=None),
     imperial=dict(foot=('dressed', (.66, .68, .72)), knee=.62, out=.07, band=('plain', .12), field='rubble', arch='round', frame=('voussoir', .26, .05), floor='redtile', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='rubble', cornice=None),
     tsonac=dict(foot=('basalt', (1, 1, 1)), knee=.55, out=.12, band=('glyph', .5), field='basalt', arch='trapeze', frame=('basalt', .3, .08), floor='basalt', border='teal', upper='basalt', ceil='corbel', rib='teal', glow='louvre', reveal='basalt', cornice='glyph'))
@@ -45,10 +47,10 @@ def walls(room, top=None, look=None):
         ch = .2 if q['cornice'] and q['cornice'] in TRIM else 0.; ch = .34 if q['cornice'] == 'wine' else ch; field = q['field']; mid = k+hb; line = q.get('line')
         if line: zone(m, f, mid, line, field, holes, 0., col=f_(tint*np.asarray(wash)), u0=u0, base=b0); zone(m, f, line, line+.05, 'trim', holes, .018, T('gilt') if q.get('gilt') else T('strap'), f_((1, 1, 1)), u0=u0); mid = line+.05
         zone(m, f, mid, H-ch, field, holes, 0., col=f_(tint), u0=u0, base=b0)
-        if ch: zone(m, f, H-ch, H, 'trim', holes, .07 if q['cornice'] == 'mould' else .03, T(q['cornice']), f_((1, 1, 1)), u0=u0)
         for h, o in zip(room.holes[i], holes): hole(m, room, i, f, h, o, q)
         u0 += L
         if q.get('posts'): posts(m, room, i, f, H, q)
+    if ch: form.cornice(m, room, room.z+H-ch, room.z+H, q['cornice'], lambda i, s: float(np.interp(min(s, room.length(i)-s), [0, .4], [.80, .98])), 'mould' if q['cornice'] == 'mould' else 'flat')
     P = room.ring                                   # where a wall turns out into the room, close the corner of every strip that stands proud
     for i in range(room.n):
         a, b, d = P[i-1], P[i], P[(i+1) % room.n]; e, g = (b-a)/np.hypot(*(b-a)), (d-b)/np.hypot(*(d-b))
@@ -57,7 +59,6 @@ def walls(room, top=None, look=None):
         if near < .02: continue
         ch = .34 if q['cornice'] == 'wine' else .2 if q['cornice'] in TRIM else 0.; S = [(0., k, q['foot'][0], q['out'], None, np.asarray(q['foot'][1])*.9)]
         if hb: S.append((k, k+hb, 'trim', q['out']+.025, T(q['band'][0]), .95))
-        if ch: S.append((H-ch, H, 'trim', .07 if q['cornice'] == 'mould' else .03, T(q['cornice']), .8))
         for h0, h1, mat, o, st, c in S:
             A, B, w = b+n1*o, b+n2*o, math.dist(n1*o, n2*o)/TILE[mat]; v0, v1 = st or (h0/TILE[mat], h1/TILE[mat]); m.quad(mat, [*B, z+h0], [*A, z+h0], [*A, z+h1], [*B, z+h1], [(w, v0), (0, v0), (0, v1), (w, v1)], np.clip(np.asarray(c), 0, 1)); m.tris(mat, [[*b, z+h1], [*A, z+h1], [*B, z+h1]][::-1], [(0, v1)]*3, .95); m.tris(mat, [[*b, z+h0], [*A, z+h0], [*B, z+h0]], [(0, v0)]*3, .5)
     return m
@@ -68,7 +69,7 @@ def hole(m, room, i, f, h, o, q):
     rv = q['reveal']; fm, fw, fo = q['frame']; strip = T(fm) if fm in TRIM else (0., fw/TILE[fm]); mat = 'trim' if fm in TRIM else fm; proud = (q['out'] if h.h0 < q['knee'] else 0)+.0
     if h.kind in ('window', 'shop'):
         reveal(m, f, o, h.depth, rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glass', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .8)
-        band(m, f, o, fw*.8, fo, mat, strip, False)
+        form.stones(m, f, o, fw*.8, fo, False, seed=i*7+int(h.s*10)) if fm == 'voussoir' else band(m, f, o, fw*.8, fo, mat, strip, False)
         a, b, y, d = h.s-h.w/2-.12, h.s+h.w/2+.12, h.h0, fo+.07; V = lambda s, y, d: f.at(s, y, d)          # a sill to put things on
         for A, B, C, D, c in ((V(a, y-.09, d), V(b, y-.09, d), V(b, y+.01, d), V(a, y+.01, d), .95), (V(a, y+.01, d), V(b, y+.01, d), V(b, y+.01, -.05), V(a, y+.01, -.05), 1.05), (V(a, y-.09, 0), V(b, y-.09, 0), V(b, y-.09, d), V(a, y-.09, d), .5), (V(a, y-.09, 0), V(a, y-.09, d), V(a, y+.01, d), V(a, y+.01, 0), .7), (V(b, y-.09, d), V(b, y-.09, 0), V(b, y+.01, 0), V(b, y+.01, d), .7)): m.quad('trim' if mat == 'trim' else mat, A, B, C, D, _uvq(A, B, C, 'plain') if mat == 'trim' else None, min(c, 1.))
     else:
@@ -76,7 +77,7 @@ def hole(m, room, i, f, h, o, q):
         reveal(m, f, o, dep, rv, proud, 0., None, floor=False, col=.9, inner=.7 if h.kind == 'door' else .8)
         n = f.out; L, R = h.s-h.w/2, h.s+h.w/2; ft = q['floor'] if room.level == 0 else q['upper']; ft = 'flag' if ft == 'paving' else ft
         P = [f.at(L, h.h0, -dep), f.at(R, h.h0, -dep), f.at(R, h.h0, proud if h.h0 else .0), f.at(L, h.h0, proud if h.h0 else 0.)]; m.quad(ft, P[3], P[2], P[1], P[0], np.array([p[:2] for p in (P[3], P[2], P[1], P[0])])/TILE[ft], .75)
-        band(m, f, o, fw, fo+proud, mat, strip, True)
+        form.stones(m, f, o, fw, fo+proud, True, seed=i*7+int(h.s*10), size=.33) if fm == 'voussoir' else band(m, f, o, fw, fo+proud, mat, strip, True)
 
 
 def _uvq(A, B, C, strip):
@@ -108,12 +109,25 @@ def _collar(m, f, x, y, h, w, d, strip):
 def long_way(g): r = np.array(g.minimum_rotated_rectangle.exterior.coords); a, b = r[1]-r[0], r[2]-r[1]; v = a if np.hypot(*a) > np.hypot(*b) else b; return v/np.hypot(*v)
 
 
+def radial(m, o, R, z):
+    """A round floor of cut wedges with real joints, a band of blue tile through it."""
+    o = np.asarray(o, float); P = lambda r, a, h: [o[0]+r*math.cos(a), o[1]+r*math.sin(a), h]; edge = [R*f for f in (.13, .27, .42, .57, .64, .80, 1.)]; a = np.linspace(0, math.tau, 33)
+    m.poly('dressed', [P(R, x, z-.012) for x in a[:-1]], None, .34); m.poly('lime', [P(edge[0]-.006, x, z) for x in np.linspace(0, math.tau, 13)[:-1]], None, np.array((.80, .71, .57))); G = np.random.default_rng(3)
+    for k, (r0, r1) in enumerate(zip(edge, edge[1:])):
+        if k == 3: n = 64
+        else: n = max(8, round(math.tau*r1/.52/4)*4)
+        for i in range(n):
+            b0, b1 = (i+(k % 2)*.5)*math.tau/n, (i+1+(k % 2)*.5)*math.tau/n; j = .006
+            if k == 3: v0, v1 = T('bluetile'); m.quad('trim', P(r0+j, b0, z), P(r1-j, b0, z), P(r1-j, b1, z), P(r0+j, b1, z), [(i*.05, v0), (i*.05, v1), (i*.05+.05, v1), (i*.05+.05, v0)], .9); continue
+            mid = (b0+b1)/2; q = [(r0+j, b0+j/r0), (r1-j, b0+j/r1), *([(r1-j, mid)] if r1 > 1.2 else []), (r1-j, b1-j/r1), (r0+j, b1-j/r0)]; u, v = G.random(2); m.poly('lime', [P(r, x, z) for r, x in q], [((r*math.sin(x-mid)+.3)*.24+u, (r-r0)*.24+v) for r, x in q], np.array((.80, .71, .57))*G.uniform(.80, 1.08))
+
+
 def floor(room, look=None):
     q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); g = room.floor; mat = q['floor'] if room.level == 0 else q['upper']; P = room.ring; along = long_way(room.poly) if mat in ('deck', 'redtile', 'dressed') else (1, 0); z = room.z
     def dark(p):
         d = np.array([room.poly.exterior.distance(Point(x)) for x in p]); return np.interp(d, [0, .5, 1.6], [.66, .9, 1.])
     if room.info.get('dome'):          # rings of cut stone under the dome, plain paving round them
-        o, R = room.info['dome']['at'], room.info['dome']['R']-.30; a = np.linspace(0, math.tau, 33)[:-1]; C = Polygon(o+R*np.column_stack((np.cos(a), np.sin(a)))); r = ring_of(C); m.poly('paving', np.column_stack((r, np.full(len(r), z))), (r-o)/R*.498+.5); g = g-C
+        o, R = room.info['dome']['at'], room.info['dome']['R']-.30; a = np.linspace(0, math.tau, 33)[:-1]; C = Polygon(o+R*np.column_stack((np.cos(a), np.sin(a)))); radial(m, o, R, z); g = g-C
     if mat == 'deck' or not q['border'] or room.level:
         b = .5; I = room.poly.buffer(-b, join_style='mitre')
         flat(m, mat, (g-I), z, True, along, dark, P[0]); flat(m, mat, g & I, z, True, along, dark, P[0]) if not I.is_empty else None
@@ -180,14 +194,6 @@ def beams(m, room, g, z, q, step=.85, size=(.16, .18), along=None, soffit='board
                 if l.length > .8:
                     p, r = np.array(l.coords)[[0, -1]]; bar(m, mat, [*p, z-size[1]*.6], [*r, z-size[1]*.6], .26, deep, .95); room.info.setdefault('mains', []).append((p, r, z-size[1]*.6-deep))
                     if q.get('painted'): stripe(m, [*p, z-size[1]*.6-deep-.004], [*r, z-size[1]*.6-deep-.004], .25, q['painted'])
-
-
-def bar(m, mat, a, b, w, h, col=1.):
-    """A beam hung below the line a-b: two sides and the underside."""
-    a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; s = np.cross(u, (0, 0, 1.)); s /= np.linalg.norm(s); d = np.array([0, 0, -h]); k = TILE[mat]; o = (a[0]*.37+a[1]*.61) % 1; U = lambda v0, v1: [(0, o+v0), (L/k, o+v0), (L/k, o+v1), (0, o+v1)]
-    A, B, C, D = a-s*w/2, b-s*w/2, b+s*w/2, a+s*w/2
-    m.quad(mat, D+d, C+d, B+d, A+d, U(0, w/k), .72*col); m.quad(mat, A+d, B+d, B, A, U(w/k, (w+h)/k), col); m.quad(mat, C+d, D+d, D, C, U(w/k, (w+h)/k), col)
-    # facing check: the quads above look outwards for any direction because s follows u
 
 
 def stripe(m, a, b, w, strip):
@@ -259,7 +265,7 @@ def roofed(m, room, q, kind):
     mat = {'thatch': 'thatch', 'barrel': q['field']}.get(kind, 'boards'); shell_over(m, mat, P, z, sec, gab, {'hip': 1, 'gable': 3}.get(kind, 4), (.45, .8)); wood = 'beam'
     D = lambda x: np.min([(x-P[k]) @ np.array([-e[k][1], e[k][0]])/Ls[k] for k in range(n) if k not in gab], 0)
     for i in gab:
-        a, b = P[i], P[(i+1) % n]; t = np.linspace(0, 1, 11); Q = a+(b-a)*t[:, None]; h = sec(np.maximum(D(Q), 0)); up = np.column_stack((Q, z+h)); lo = np.column_stack((Q, np.full(11, z))); k = TILE[q['field']]; s = t*Ls[i]
+        a, b = P[i], P[(i+1) % n]; t = np.linspace(0, 1, 11); Q = a+(b-a)*t[:, None]; h = sec(np.maximum(D(Q), 0)); h = h+.06*(h > .02); up = np.column_stack((Q, z+h)); lo = np.column_stack((Q, np.full(11, z))); k = TILE[q['field']]; s = t*Ls[i]
         for x in range(10):
             if max(h[x], h[x+1]) > .01: m.quad(q['field'], lo[x+1], lo[x], up[x], up[x+1], [(s[x+1]/k, z/k), (s[x]/k, z/k), (s[x]/k, up[x, 2]/k), (s[x+1]/k, up[x+1, 2]/k)], .82)
         path(m, wood, up+np.array([*(-np.array([e[i][1], -e[i][0]])/Ls[i]*.08), -.02]), .16, .14, col=.8); room.info.setdefault('gables', []).append((a, b, z, float(h.max())))
@@ -332,7 +338,7 @@ def voussoirs(m, f, L, s0, wd=.17, out=.035):
 
 def rib_arch(style, w, h, rise=.85, t=.34):
     """A stone arch across a low hall between two pilasters: origin at the floor, middle of its span along x."""
-    m = Mesh(); s0 = h-rise; L = outline('pointed' if style in ('velothi', 'dres') else 'round', w/2, 0., w-.36, h-.10, 5); mat = 'block' if style == 'velothi' else 'dressed'; col = lambda s, y: np.full((len(s), 3), .92)
+    m = Mesh(); s0 = h-rise; L = form.arch(w/2, 0., w-.30, h-.12, h-.12-s0); mat = 'block' if style == 'velothi' else 'dressed'; col = lambda s, y: np.full((len(s), 3), .92)
     for sg in (1, -1): f = Face([-sg*w/2, -sg*t/2, 0], [sg*w/2, -sg*t/2, 0], [-sg*w/2, -sg*t/2, h], [sg*w/2, -sg*t/2, h]); zone(m, f, s0, h, mat, [L], 0., None, col, corner=0); voussoirs(m, f, L, s0)
     Q = L[L[:, 1] > s0-.01]; Q = Q[np.argsort(Q[:, 0])]
     for a, b in zip(Q, Q[1:]): m.quad(mat, [a[0]-w/2, -t/2, a[1]], [b[0]-w/2, -t/2, b[1]], [b[0]-w/2, t/2, b[1]], [a[0]-w/2, t/2, a[1]], None, .6)
@@ -348,8 +354,8 @@ def domed(m, room, q):
     for k in range(8):
         a, b = V[k], V[(k+1) % 8]; u = (b-a)/w
         for sg, (p, r) in ((1, (a, b)), (-1, (b, a))):          # inner face, outer face
-            n = np.array([-(r-p)[1], (r-p)[0]])/w; off = n*.17; g_ = (r-p)/w*(.0705 if sg < 0 else -.0705); P_, R_ = p-g_+off, r+g_+off; f = Face([*R_, z], [*P_, z], [*R_, z+h], [*P_, z+h]); L = outline('pointed', f.L/2, .0, ow, s0+rise, 5); zone(m, f, s0, h, mat, [L], 0., None, lambda s, y: np.full((len(s), 3), .92), corner=0); voussoirs(m, f, L, s0)
-        t = np.linspace(0, 1, 9); arc = outline('pointed', w/2, 0., ow, s0+rise, 5); arc = arc[arc[:, 1] > s0-.01]; arc = arc[np.argsort(arc[:, 0])]
+            n = np.array([-(r-p)[1], (r-p)[0]])/w; off = n*.17; g_ = (r-p)/w*(.0705 if sg < 0 else -.0705); P_, R_ = p-g_+off, r+g_+off; f = Face([*R_, z], [*P_, z], [*R_, z+h], [*P_, z+h]); L = form.arch(f.L/2, .0, ow, s0+rise, rise, 6); zone(m, f, s0, h, mat, [L], 0., None, lambda s, y: np.full((len(s), 3), .92), corner=0); voussoirs(m, f, L, s0)
+        t = np.linspace(0, 1, 9); arc = form.arch(w/2, 0., ow, s0+rise, rise, 6); arc = arc[arc[:, 1] > s0-.01]; arc = arc[np.argsort(arc[:, 0])]
         for x, y in zip(arc, arc[1:]):                          # the arch's underside
             p, r = a+u*x[0], a+u*y[0]; n = np.array([-u[1], u[0]])*.17; m.quad(mat, [*(p-n), z+x[1]], [*(r-n), z+y[1]], [*(r+n), z+y[1]], [*(p+n), z+x[1]], None, .55)
         n = np.array([-u[1], u[0]]); drum = low+.75; A, B = a, b; v = T('bluetile'); g = T('gilt')
@@ -388,17 +394,21 @@ def ceiling(room, look=None):
             r = ring_of(p)
             for a, b in zip(r, np.roll(r, -1, 0)):
                 L = math.dist(a, b); v = T('plain'); m.quad('trim' if q['rib'] != 'beam' else 'beam', [*b, z], [*a, z], [*a, z+.3], [*b, z+.3], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .15), (0, .15)], .8)
+                if L > .05 and room.poly.exterior.distance(Point((a+b)/2)) < .12: n_ = np.array([-(b-a)[1], (b-a)[0]])/L*.13; m.quad('trim' if q['rib'] != 'beam' else 'beam', [*b, z+.299], [*a, z+.299], [*(a+n_), z+.299], [*(b+n_), z+.299], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .065), (0, .065)], .6)      # under the foot of the wall above
     return m, top
 
 
 # ---------------------------------------------------------------------------------------------- stairs
 def stair(room, st, look=None):
     """Treads, risers, the closed side, and a parapet or rail."""
-    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); stone = q['rib'] not in ('beam', 'reeds'); top = 'flag' if room.style == 'dres' else 'dressed' if stone else 'deck'; tone = np.array(q['foot'][1]) if stone and room.style == 'imperial' else np.ones(3); solids = []; v0, v1 = T('nosing'); z0 = st.z0
+    q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); stone = q['rib'] not in ('beam', 'reeds'); top = dict(velothi='block', tsonac='basalt').get(room.style, 'dressed') if stone else 'deck'; tone = np.array(q['foot'][1]) if stone and room.style == 'imperial' else np.ones(3); solids = []; v0, v1 = T('nosing'); z0 = st.z0
     for ring, z, (p, r) in st.treads:
-        rise = st.flights[0][5]; m.poly(top, np.column_stack((ring, np.full(len(ring), z))), None if top != 'deck' else ring/2, .95*tone); L = math.dist(p, r); c = (np.mean(ring, 0)-(np.asarray(p)+r)/2)
+        rise = st.flights[0][5]; L = math.dist(p, r); c = (np.mean(ring, 0)-(np.asarray(p)+r)/2)
         a, b = np.asarray(p), np.asarray(r)
         if (b-a)[0]*c[1]-(b-a)[1]*c[0] < 0: a, b = b, a
+        wide = [x for x in ring if min(np.hypot(*(x-a)), np.hypot(*(x-b))) > .02]
+        if len(ring) == 4 and len(wide) == 2 and abs(np.hypot(*(wide[0]-wide[1]))-L) < .03: form.tread(m, top, a, b, np.mean(wide, 0)-(a+b)/2, z, .95*tone, .012 if stone else .006)
+        else: m.poly(top, np.column_stack((ring, np.full(len(ring), z))), None if top != 'deck' else ring/2, .95*tone)
         if stone: m.quad('trim', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, v0), (z % 1+L/4, v0), (z % 1+L/4, v1), (z % 1, v1)], tone)
         else: m.quad('beam', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, 0), (z % 1+L/2, 0), (z % 1+L/2, .1), (z % 1, .1)], .7)
     side = 'lime' if room.style == 'dres' else q['foot'][0]; stilt = not st.solid
@@ -409,6 +419,8 @@ def stair(room, st, look=None):
         if stilt: low = [(ln, max(base, zs+n*rise-.34)), (min(ln, max(0, (base-zs+.34)/rise*g)), base), (0, base)] if zs-.34 < base else [(ln, zs+n*rise-.34), (0, zs-.34)]
         pts = np.array([(0, zs)]+prof+low if zs > base+.01 else prof[:0]+[(0, zs)]+prof+low[:-1]); P = np.column_stack((a+u*pts[:, :1], pts[:, 1])); Q = P+o; U = np.stack([pts[:, 0], pts[:, 1]], 1)/TILE[side]; cw = u[0]*w[1]-u[1]*w[0]
         m.poly(side, Q if cw < 0 else Q[::-1], U if cw < 0 else U[::-1], np.array([.8]*len(Q)))
+        if not stilt:          # the tall back end, seen where the stair does not end at a wall
+            q4 = [[*b, base], [*r, base], [*r, zs+n*rise-.02], [*b, zs+n*rise-.02]]; m.quad(side, *(q4 if cw < 0 else q4[::-1]), None, .7)
         if stilt:
             A, B = (a, zs-.34), (b, zs+n*rise-.34); s0 = 0 if zs-.34 >= base else (base-zs+.34)/rise*g
             if s0 < ln: c, d = p+u*s0, a+u*s0; zz = zs-.34+s0/g*rise; k = TILE['boards']; q4 = [[*c, zz], [*d, zz], [*b, B[1]], [*r, B[1]]]; m.quad(side if stone else 'boards', *(q4 if cw > 0 else q4[::-1]), None, .6)
@@ -430,7 +442,7 @@ def stair(room, st, look=None):
 
 def newel(m, style, at, h, yaw):
     """A stone post at the end of a parapet: shaft, collar and a wider cap."""
-    mat = dict(velothi='block', tsonac='basalt').get(style, 'dressed'); at = np.asarray(at, float); m.box(mat, at, (.24, .24, h-.10), yaw, .92, skip='bt'); m.box(mat, at+[0, 0, h-.24], (.28, .28, .05), yaw, .8); m.box(mat, at+[0, 0, h-.10], (.32, .32, .10), yaw, 1.)
+    mat = dict(velothi='block', tsonac='basalt').get(style, 'dressed'); at = np.asarray(at, float); q = dict(at=at, yaw=yaw); form.cbox(m, mat, -.12, .12, -.12, .12, 0, h-.22, .92, 'bt', **q); form.cbox(m, mat, -.14, .14, -.14, .14, h-.24, h-.19, .8, '', **q); form.cbox(m, mat, -.12, .12, -.12, .12, h-.19, h-.10, .85, 'bt', **q); form.cbox(m, mat, -.16, .16, -.16, .16, h-.10, h, 1., '', **q)
 
 
 def rail(m, a, b, q, h=.9, step=.9):
