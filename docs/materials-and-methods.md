@@ -67,6 +67,23 @@ Contrast is how far the brightness strays from its average. Relief is how far th
 
 **Every painter now ends in `field.develop`**, which brings a sheet to those depths. Hollows darken, high parts lift, relief is raised, pale sheets come down, and the shine follows the light. Your colours stay yours. You have nothing to change: merge main and paint your sheets again. A setting named `depth` makes a place smoother (.6) or rougher (1.3), and 0 turns it off. If you paint a sheet of your own, end it with `field.develop(colour, height, shine, metres, 'stone')`.
 
+**Stone needs its depth at the size of a block, not of a grain.** We read 1,957 surfaces on Skyrim's walls. None uses parallax, and the walls have only 1.5 to 6 triangles a square metre, so nearly all the depth is in the normal map. It is strongest at 40 to 400 mm. This is how far those normals lean, by the size of the bump.
+
+| Size of bump | Skyrim, middle of 30 sheets | Solitude's outer wall | Thorn's wall before | Thorn's wall now |
+| --- | --- | --- | --- | --- |
+| 12 to 40 mm | .21 | .33 | .25 | .36 |
+| 40 to 120 mm | .30 | .78 | .22 | .33 |
+| 120 to 400 mm | .32 | .82 | .16 | .32 |
+| 400 to 1500 mm | .19 | .56 | .04 | .16 |
+
+[Tsonac's and Thorn's walls, before and now](images/materials/depth-before-and-now.jpg). The recipe raises each size for you. What it cannot do for you is avoid a pattern, and a pattern is what made Thorn's old wall read as tiles. So:
+
+- **Vary the blocks.** Let the courses differ by half (`high=(.24, .46)`), the lengths by more (`long=(.40, 1.05)`), and split some blocks in two (`split`).
+- **Set the joints back and make them dark.** `deep` is at least 14 mm on an outside wall. `flush` stays near 0 unless the wall is meant to be smeared with lime.
+- **Break the edges** (`chips` from .5) and let blocks swell unevenly (`belly`).
+- **Do not tool every block.** `tooled=.45` leaves the drafted border on under half of them. A border on every one is a tile.
+- **Let the weather cross the joints.** `stain` lays patches a metre or two wide straight across the blocks.
+
 A pale city is still a pale city. Get its paleness from its hue and from its plaster, and let the game's sun do the rest.
 
 ## What makes metal read as metal

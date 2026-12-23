@@ -133,3 +133,23 @@ def test_develop_gives_a_flat_pale_sheet_skyrims_depth_and_keeps_its_hue():
         assert np.abs(c2 / y[..., None] - c / (c @ np.array([.2126, .7152, .0722]))[..., None]).max() < .02
         assert seam(c2) <= 1.3
         assert field.develop(c, h, s, 2., kind, 0)[0] is c
+
+
+def test_stone_gets_its_depth_at_the_size_of_a_block():
+    h = field.noise(5, 2, 100, 1.6, shape=(512, 512)) * .0009
+    out = field.swell(h, 4.)
+    f = np.hypot(np.fft.fftfreq(512, 1 / 512)[:, None], np.fft.rfftfreq(512, 1 / 512)[None]) / 4
+    def lean(a, lo, hi):
+        b = np.fft.irfft2(np.fft.rfft2(a) * ((f > 1000 / hi) & (f <= 1000 / lo)), s=a.shape)
+        return np.sqrt((np.gradient(b, axis=0) ** 2 + np.gradient(b, axis=1) ** 2).mean()) * 512 / 4
+    for lo, hi, want in field.WALL:
+        assert lean(out, lo, hi) >= .95 * lean(h, lo, hi) and lean(out, lo, hi) > min(.6 * want, 2 * lean(h, lo, hi))
+    assert seam(out) <= 1.3
+    assert np.allclose(field.swell(h, 4., 0), h, atol=1e-7)
+
+
+def test_a_tool_mark_can_be_left_on_some_blocks():
+    a = masonry.stone(masonry.Stone(tool='margin', tooled=1, seed=2), 256)[1]
+    b = masonry.stone(masonry.Stone(tool='margin', tooled=.4, seed=2), 256)[1]
+    c = masonry.stone(masonry.Stone(tool='margin', tooled=0, seed=2), 256)[1]
+    assert np.abs(a - c).mean() > np.abs(b - c).mean() > 0
