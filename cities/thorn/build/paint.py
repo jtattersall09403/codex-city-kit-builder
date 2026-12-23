@@ -261,12 +261,14 @@ def trim(o):
     a.poly([(.99, .5), (1., .68), (1., .32)], col=(48, 88, 104), h=.8)
     a = strip('glyphs', (198, 168, 128), (132, 100, 70)); n = 20
     for i in range(n):
-        x = (i+.5)/n; k = int(r.integers(5)); c = dict(col=(92, 48, 40), h=.15)
-        if k == 0: a.line([(x-.014, .2), (x-.014, .78), (x+.014, .78), (x+.014, .45)], .006, **c)
-        elif k == 1: a.poly([(x-.018, .22), (x+.018, .22), (x, .76)], **c)
-        elif k == 2: a.line([(x-.016, .3), (x+.016, .3)], .006, **c); a.line([(x, .3), (x, .8)], .006, **c); a.line([(x-.012, .62), (x+.012, .62)], .006, **c)
-        elif k == 3: a.line([(x-.016, .75), (x, .25), (x+.016, .75)], .006, **c); a.line([(x-.01, .55), (x+.01, .55)], .005, **c)
-        else: a.line([(x+.013*math.cos(t), .5+.24*math.sin(t)) for t in np.linspace(0, 5.2, 10)], .006, **c)
+        x = (i+.5)/n; k = (i*3+int(r.integers(2))) % 7; c = dict(col=(92, 48, 40), h=.15); e = lambda x_, y_, q, f=1., t0=0, t1=6.3, m=14: [(x_+.0135*q*f*math.cos(t), y_+.26*q*math.sin(t)) for t in np.linspace(t0, t1, m)]          # little pictures, nothing that reads as a letter
+        if k == 0: a.line(e(x, .5, 1.), .005, **c); a.poly(e(x, .5, .4), **c)                                      # sun
+        elif k == 1: [a.poly([(x+d-.007, y), (x+d+.007, y), (x+d, y+.24)], **c) for d, y in ((-.010, .22), (.010, .22), (0, .54))]          # the three marks
+        elif k == 2: [a.line([(x-.016+.004*q, y+.09*math.sin(q*1.6)) for q in range(9)], .005, **c) for y in (.32, .52, .72)]          # water
+        elif k == 3: a.line([(x+.0135*(1-t/9)*math.cos(t), .5+.27*(1-t/9)*math.sin(t)) for t in np.linspace(0, 8.4, 22)], .005, **c)          # shell
+        elif k == 4: a.poly(e(x, .5, 1.1, 1, .5, 5.8)+[(x+.002+.009*math.cos(t), .5+.19*math.sin(t)) for t in np.linspace(5.6, .7, 10)], **c)          # moon
+        elif k == 5: a.poly([(x, .2), (x+.012, .42), (x+.007, .7), (x, .82), (x-.007, .7), (x-.012, .42)], **c); a.line([(x, .26), (x, .74)], .003, col=(198, 168, 128), h=.5)          # leaf
+        else: a.line(e(x, .38, 1.15, 1.1, .4, 2.75), .005, **c); a.line(e(x, .62, 1.15, 1.1, 3.55, 5.9), .005, **c); a.poly(e(x, .5, .32), **c)          # eye
     a = strip('key', (156, 138, 110), (120, 104, 82)); n = 12
     for i in range(n): x = i/n; w = 1/n; q = [(.08, .2), (.08, .8), (.88, .8), (.88, .36), (.34, .36), (.34, .6), (.62, .6)]; a.line([(x+u*w, v) for u, v in q], .008, col=(196, 178, 146), h=1.1)
     a = strip('blue', (44, 62, 108), (178, 140, 84)); n = 16

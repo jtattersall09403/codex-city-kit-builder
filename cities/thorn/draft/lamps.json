@@ -114,7 +114,7 @@
   "radius": 256,
   "shadow": false,
   "flame": false,
-  "light": true
+  "light": false
  },
  {
   "key": "ARGThoWallLampBox",
@@ -140,7 +140,7 @@
   "radius": 256,
   "shadow": false,
   "flame": false,
-  "light": false
+  "light": true
  },
  {
   "key": "ARGThoWallLampBox",

@@ -1084,7 +1084,7 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_Canal27_1.nif",
   "obnd": [
-   -654,
+   -655,
    -175,
    0,
    641,
@@ -1644,7 +1644,7 @@
   "model": "Argonia\\Thorn\\ARGThoHouse_Riana_0.nif",
   "obnd": [
    -305,
-   -282,
+   -284,
    -1,
    305,
    281,
@@ -1709,9 +1709,9 @@
   "model": "Argonia\\Thorn\\ARGThoSaltriceQueen.nif",
   "obnd": [
    -814,
-   -318,
-   -107,
-   913,
+   -236,
+   -116,
+   1136,
    236,
    929
   ]
@@ -1773,7 +1773,7 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoHouse_TearFactors_1.nif",
   "obnd": [
-   -374,
+   -375,
    -185,
    0,
    353,
@@ -4412,12 +4412,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoRill_1.nif",
   "obnd": [
-   -991,
-   -433,
+   -1000,
+   -437,
    0,
-   991,
-   433,
-   34
+   1000,
+   438,
+   40
   ]
  },
  "ARGThoRill_2": {
@@ -4425,12 +4425,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoRill_2.nif",
   "obnd": [
-   -759,
-   -1678,
+   -764,
+   -1685,
    0,
-   759,
-   1678,
-   28
+   764,
+   1685,
+   34
   ]
  },
  "ARGThoRill_3": {
@@ -4438,12 +4438,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoRill_3.nif",
   "obnd": [
-   -257,
-   -75,
+   -266,
+   -80,
    0,
-   257,
-   76,
-   7
+   266,
+   80,
+   13
   ]
  },
  "ARGThoRill_4": {
@@ -4451,12 +4451,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoRill_4.nif",
   "obnd": [
-   -644,
-   -580,
+   -653,
+   -587,
    0,
-   643,
-   579,
-   6
+   653,
+   587,
+   12
   ]
  },
  "ARGThoRill_5": {
@@ -4464,12 +4464,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoRill_5.nif",
   "obnd": [
-   -1482,
-   -760,
+   -1491,
+   -764,
    -1,
-   1483,
-   759,
-   75
+   1491,
+   764,
+   80
   ]
  },
  "ARGThoGateLeaves": {
