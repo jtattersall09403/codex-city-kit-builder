@@ -83,7 +83,35 @@ def sap_seller():
         left_free=[dict(id='before-counter', at='counter-1', why='three buyers stand here at the morning rush')])
 
 
-ROOMS = dict(SapSeller=sap_seller)
+def elder_west():
+    """An elder who hears people at home. The elder's seat faces the door across the hearth, under the feather hanging, with a mat
+    before it for whoever asks. Others wait on the stone ledges. The papers and the beds are behind the arch, out of sight."""
+    me, kin = 'the elder', 'the household'
+    return dict(things=[
+        t('bed-elder', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'against the outer wall, away from the arch', user=me, must=True),
+        t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-3'}, 'under the window', user='kin of the elder', must=True),
+        t('elder-seat', 'back bench', 'seat', {'against': 'w', 'in': 'zone:A', 'along': .42}, 'faces the door across the fire: the first thing a petitioner sees', user=me, must=True),
+        t('feathers', 'feather hanging', 'dressing', {'hung': 'w', 'in': 'zone:A', 'along': .43, 'height': 1.52}, 'marks the elder and nobody else in the quarter'),
+        t('asking-mat', 'rush rug', 'dressing', {'at': 'elder-seat', 'side': 'front', 'gap': .30}, 'a petitioner kneels here'),
+        t('pot', 'cooking pot', 'station', {'on': 'light-2'}, 'food is always on for whoever comes', user=kin, must=True),
+        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .28}, 'the household eats by the fire', user=kin, must=True),
+        t('seat-1', 'stool', 'seat', {'at': 'table', 'side': 'front'}, 'one each', user='kin of the elder', must=True),
+        t('seat-2', 'stool', 'seat', {'at': 'table', 'side': 'left'}, 'one each', user=me, must=True),
+        t('food', 'store barrel', 'container', {'corner': 'sw', 'in': 'zone:A', 'back': 's'}, 'grain and dried fish that callers bring', owner=kin, contents='food', lock=0),
+        t('water', 'wide jar', 'store', {'corner': 'ne', 'in': 'zone:A', 'back': 'n'}, 'water to rinse the hands on coming in'),
+        t('papers', 'open shelf', 'store', {'against': 'w', 'in': 'zone:B', 'along': .3}, 'forty years of judgements', user=me, must=True),
+        t('scrolls', 'scroll chest', 'store', {'against': 'n', 'in': 'zone:B', 'beside': 'ledge-3', 'to': 'right'}, 'the oldest papers, kept closed', user=me),
+        t('writing-seat', 'stool', 'seat', {'at': 'ledge-3', 'side': 'front', 'gap': .10}, 'the ledge is the desk, with the light on it', user=me, must=True),
+        t('chest', 'household chest', 'container', {'against': 'e', 'in': 'store', 'along': 'middle'}, 'clothes, money and the good cloth', owner=kin, contents='household', lock=0, must=True),
+        t('star', 'woven star', 'dressing', {'hung': 'w', 'in': 'zone:C', 'along': 'right', 'height': 1.75}, 'over the elder\'s head at night'),
+        goods('meal', 'table', 'kitchen', kin, 'few', 'bowls for the next meal'),
+        goods('letters', 'ledge-3', 'papers', me, 'some', 'the case in hand'),
+        goods('records', 'papers', 'papers', me, 'full', 'the judgements'),
+        goods('gifts', 'ledge-1', 'offerings', me, 'few', 'what callers leave: fruit, a carved bead')],
+        left_free=[dict(id='hearth-floor', at='hearth-side', why='people stand round the fire when both sides of a quarrel are heard')])
+
+
+ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)
 
 
 def furnish(name, r, rec):
