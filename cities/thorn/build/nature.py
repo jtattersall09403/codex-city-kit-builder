@@ -16,6 +16,13 @@ def card(m, c, w, h, yaw=0., tilt=0., name='broad', col=1., two=False, up=None):
     if two: m.quad('leaf', *q[::-1], uv[::-1], C[::-1]*.85, np.broadcast_to(N, (4, 3)))
 
 
+def fold(m, c, w, h, yaw, tilt, name, col, bend=.55):
+    """A leaf card creased down its middle, so it never turns edge-on to the eye."""
+    v = np.array([-math.sin(yaw)*math.sin(tilt), math.cos(yaw)*math.sin(tilt), math.cos(tilt)])*h; c = np.asarray(c, float); a, b, d, e = LEAF[name]; mid = (a+d)/2
+    for g, cell_ in ((-1, (a, b, mid, e)), (1, (mid, b, d, e))):
+        u = np.array([math.cos(yaw+g*bend), math.sin(yaw+g*bend), 0])*w/2; q = [c-u, c, c+v, c-u+v] if g < 0 else [c, c+u, c+u+v, c+v]; N = np.array([-math.sin(yaw), math.cos(yaw), 0])*.25+[0, 0, .9]; m.quad('leaf', *q, cell(cell_, SQ), np.array([.55, .55, 1., 1.])*col, np.broadcast_to(N, (4, 3)))
+
+
 def clump(m, c, r, h, n, name, rng, col=1., flat=.0):
     for k in range(n): a = k*math.pi/n+rng.uniform(-.3, .3); q = np.array(c)+[*(rng.uniform(-r, r, 2)*.25), 0]; card(m, q, r*2*rng.uniform(.85, 1.1), h*rng.uniform(.85, 1.1), a, rng.uniform(-.2, .2)+flat, name, col*rng.uniform(.85, 1.))
 
@@ -37,10 +44,12 @@ def tube(m, a, b, r0, r1, n, mat, v=0., col=1.):
 
 
 def tree(H=5., R=2.4, seed=1, name='canopy', cards=12, trunk=.24):
-    m = Mesh(); r = np.random.default_rng(seed); k = H*.5; tube(m, np.zeros(3), np.array([.1, .1, k]), trunk, trunk*.7, 6, 'bark')
-    for a in np.arange(3)*2.1+r.uniform(0, 1): tube(m, np.array([.1, .1, k]), np.array([math.cos(a)*R*.5, math.sin(a)*R*.5, H*.76]), trunk*.55, trunk*.25, 4, 'bark')
-    for i in range(cards):
-        a = i*2.4; q = math.sqrt((i+.5)/cards)*R*.62; c = np.array([q*math.cos(a), q*math.sin(a), H*.52+(1-(q/R)**2)*H*.22+r.uniform(-.2, .2)]); card(m, c, R*1.05, R*.9, a+r.uniform(-.6, .6), r.uniform(-.7, .7), name, r.uniform(.8, 1.))
+    """A leaning trunk that forks into limbs, each with its own mound of leaf, so the crown is lobed and shows sky."""
+    m = Mesh(); r = np.random.default_rng(seed); k = H*.42; b = r.uniform(-.28, .28, 2); K = np.array([*b, k]); M = np.array([*(b*.35), k*.45]); tube(m, np.array([0, 0, -.1]), M, trunk*1.45, trunk*.95, 7, 'bark'); tube(m, M, K, trunk*.95, trunk*.75, 7, 'bark', 1.); n = 5; a0 = r.uniform(0, 6)
+    for i in range(n):
+        a = a0+i*math.tau/(n-1); d = R*r.uniform(.5, .66) if i < n-1 else R*.12; z = H*(r.uniform(.66, .78) if i < n-1 else .9); t = np.array([K[0]+math.cos(a)*d, K[1]+math.sin(a)*d, z]); h = K+(t-K)*.5+[0, 0, -.12*R]; tube(m, K, h, trunk*.55, trunk*.38, 5, 'bark'); tube(m, h, t, trunk*.38, trunk*.16, 4, 'bark')
+        w = R*r.uniform(.42, .56); c = max(3, round(cards/n))
+        for q in range(c): g = q*math.pi/c+r.uniform(-.3, .3); o = r.uniform(-.25, .25, 3)*w; fold(m, t+o+[0, 0, -w*.75], w*2.2, w*1.6, g, r.uniform(-.4, .4), name, r.uniform(.72, 1.)*(1. if i % 2 else .9))
     m.solid((0, 0, 1.2), (.5, .5, 2.4)); return m
 
 
@@ -69,7 +78,7 @@ def glazed(m):
 
 
 def kit():
-    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=16), TreeWide=tree(6.5, 3.6, 8, cards=26, trunk=.34), Hist=hist())
+    r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=22), TreeWide=tree(6.5, 3.6, 8, cards=34, trunk=.34), Hist=hist())
     m = Mesh(); clump(m, (0, 0, 0), .52, 4.8, 3, 'canopy', r, .62); K['Cypress'] = m
     m = Mesh(); clump(m, (0, 0, 0), .8, 1.3, 3, 'broad', r); K['Shrub'] = m
     m = Mesh(); clump(m, (0, 0, 0), 1.05, 1.5, 4, 'bloom', r); clump(m, (.2, .1, 0), .7, .8, 2, 'broad', r); K['BloomBush'] = m

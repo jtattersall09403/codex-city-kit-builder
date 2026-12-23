@@ -8,6 +8,8 @@ import shapely as sh
 from shapely.geometry import Point, Polygon, shape
 import harbour, plan, props, skins
 from ground import SITE, G, district
+import nature
+from lite import craft
 from lite.mesh import Mesh
 from lite.parts import Face, opening, outline, panel, band
 from skins import OPEN, cell
@@ -30,7 +32,7 @@ def deckline(inset=.0, x0=None, x1=None):
 def ship():
     """A saltrice trader: deep bellied, high in the stern, two slanting yards with their sails furled, a painted strake and an eye at the bow."""
     m = Mesh(); L, D, a, b, c, poop = SHIP['L'], SHIP['deck'], *SHIP['gap'], SHIP['castle'], SHIP['poop']; h = L/2; sheer = lambda x: D+.85+1.5*np.clip(np.asarray(x, float)/h, 0, 1)**2.4; keel = lambda x: -1.5*(1-abs(x/h)**5)+(1.7*max(0, x/h)**7)
-    X = [(-h, 1), (-8.2, 1), (c, 1), (c, 0), (-3.4, 0), (a, 0), (a, 2), (b, 2), (b, 0), (2.4, 0), (4.8, 0), (7., 0), (8.8, 0), (10.1, 0), (h-.05, 0)]
+    X = [(-h, 1), (-8.2, 1), (c, 1), (c, 0), (-3.4, 0), (a, 0), (a, 2), (b, 2), (b, 0), (2.4, 0), (4.8, 0), (6.2, 0), (7.4, 0), (8.5, 0), (9.4, 0), (10.1, 0), (10.6, 0), (h-.05, 0)]
     for g in (-1, 1):
         R = []; I = []; col = []
         for x, k in X:
@@ -64,14 +66,20 @@ def ship():
         for x in (-9.75, -8.0, -6.2): q = [W(x-.36, 3.35), W(x+.36, 3.35), W(x+.36, 4.3), W(x-.36, 4.3)]; m.quad('openings', *(q if g < 0 else [q[1], q[0], q[3], q[2]]), cell(OPEN['win_lattice'], SQ)); [m.beam('wood', q[k], q[(k+1) % 4], .1, .1, .7) for k in range(4)]
     for z in (3.05, 4.45): m.beam('trim', (-h-.08, -t*.97, z), (-h-.08, t*.97, z), .12, .24, 1., (.38, .42))
     m.box('wood', (-h-.32, 0, -1.2), (.6, .14, 3.6), 0, .8, .7); m.box('wood', (3.6, 0, D), (2.3, 1.9, .42), 0, .97, .85, 'b'); [m.beam('wood', (2.6+.42*i, -.85, D+.44), (2.6+.42*i, .85, D+.44), .12, .06, 1.) for i in range(6)]; m.solid((3.6, 0, D+.2), (2.3, 1.9, .5)); m.beam('wood', (-9.6, 0, poop+.95), (-7.4, 0, poop+1.05), .1, .1, .9); m.box('wood', (-9.7, 0, poop), (.3, .3, 1.), 0, .8, .9, 'b')
+    def line(a, b, sag=.0, r=.024):
+        P = craft.sag(a, b, sag, 7) if sag else [np.asarray(a, float), np.asarray(b, float)]; [nature.tube(m, np.asarray(p, float), np.asarray(q, float), r, r, 4, 'bark', 0., .8) for p, q in zip(P, P[1:])]
     for x, top, y0, y1 in ((1.35, 12.6, (-4.6, 5.4), (5.4, 13.2)), (7.4, 9.4, (3.2, 5.2), (10.3, 9.6))):
         m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.05), [(.05, 0), (.16, .16), (.0, .42)], 6); m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85)
         q = np.linspace(.04, .96, 9); ang = np.linspace(0, math.tau, 7); u = (B-A)/np.linalg.norm(B-A); v = np.array([0, 1., 0]); k = np.cross(u, v); r = .13+.17*np.sin(math.pi*q)**.6*(1+.25*np.cos(q*34)); C = A+(B-A)*q[:, None]+k*(.2+.1*np.sin(math.pi*q))[:, None]*(1 if k[2] < 0 else -1); R = C[:, None]+r[:, None, None]*(np.cos(ang)[None, :, None]*v+np.sin(ang)[None, :, None]*k); m.grid('sail', R, np.dstack(np.broadcast_arrays(q[:, None]*3, ang[None]/6)), np.broadcast_to(.78+.2*np.cos(ang+.6), R.shape[:2]), True, False)
         for i in range(1, 9, 2): o_ = A+(B-A)*q[i]; m.lathe('bark', o_-[0, 0, .05]+k*.1, [(.02, -.25), (.02, .2)], 4)
-        m.beam('bark', (x, 0, top-.6), B*.55+A*.45, .04, .04, .7)
+        s_ = (x-A[0])/(B[0]-A[0]); X_ = A+(B-A)*s_          # where the yard crosses its mast it is lashed, hoisted and steadied at both ends
+        for d_ in (-.16, 0, .16): m.lathe('bark', (x, .13, X_[2]+d_-.04), [(.33, 0), (.36, .04), (.33, .08)], 7, .75)
+        line((x, .1, top-.35), X_+[0, .1, .3], .0); line(A+[.1, 0, 0], (A[0]-.9, float(beamed(A[0]-.9))*.8, D+.9 if A[0]-.9 > c else poop+.7), .12); line(B-(B-A)*.03, (x-2.6, -float(beamed(x-2.6))+.12, float(sheer(x-2.6))), .3); line(B-(B-A)*.03, (x-2.6, float(beamed(x-2.6))-.12, float(sheer(x-2.6))), .3)
         for g in (-1, 1):
-            for dx in (-1.1, 1.1): xx = x+dx; m.beam('bark', (x, 0, top-1.), (xx, g*(float(beamed(xx))-.05), float(sheer(xx))+.05), .045, .045, .75)
-    m.beam('bark', (7.4, 0, 9.), (11.6, 0, 5.4), .045, .045, .75); m.beam('bark', (1.35, 0, 12.), (7.4, 0, 9.2), .04, .04, .75); m.beam('wood', (h-.35, 0, 1.6), (h+.95, 0, 5.6), .34, .3, .9, ends=True); m.lathe('gilt', (h+.95, 0, 5.5), [(.1, 0), (.24, .2), (.2, .42), (.0, .7)], 7); m.beam('bark', (h-.5, -.5, 3.9), (h+2., -4.5, -1.5), .05, .05, .6)
+            feet = [np.array([x+dx, g*(float(beamed(x+dx))-.05), float(sheer(x+dx))+.22]) for dx in (-1.1, 0, 1.1)]; head = np.array([x, g*.08, top-1.])
+            for q_ in feet: line(head, q_, .0, .032); m.box('wood', q_-[0, 0, .22], (.16, .12, .26), 0, .7)
+            for t_ in np.arange(.40, .94, .09): m.beam('bark', head+(feet[0]-head)*t_, head+(feet[2]-head)*t_, .03, .03, .8)          # rungs between the shrouds
+    line((7.4, 0, 9.), (11.6, 0, 5.4), .1, .032); line((1.35, 0, 12.), (7.4, 0, 9.2), .15); m.beam('wood', (h-.35, 0, 1.6), (h+.95, 0, 5.6), .34, .3, .9, ends=True); m.lathe('gilt', (h+.95, 0, 5.5), [(.1, 0), (.24, .2), (.2, .42), (.0, .7)], 7); m.lathe('gilt', (h-.62, -.42, 3.05), [(.13, 0), (.13, .02)], 8, .6); line((h-.5, -.45, 3.1), (h+5.2, -3.2, -1.6), .9, .045)          # the anchor cable leads forward and sinks under its own weight
     props.cloth(m, [(1.35, .05, 12.45), (1.35, .05, 11.7), (-.9, .5, 11.75), (-.9, .5, 12.1)], 'wine', .1)
     for x, y in ((c+.12, 1.1),): props.lantern(m, (x+.12, y, D+1.75))
     props.brass(m); return m

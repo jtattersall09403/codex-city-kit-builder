@@ -70,6 +70,9 @@ def field(wide=0.):
     pin(outside, np.maximum(raw, 2.0), 0)
     for k, z in LEVELS.items():
         pin(sh.contains_xy(shape(d['spaces'][k]['footprint']), X, Y), z, 50.)
+    if not wide:          # a level lane stays level to the wall: the grid's next node out, under the house, is held at the lane's height too
+        ways = sh.union_all([shape(q['footprint']) for q in d['spaces'].values()])
+        for k, z in LEVELS.items(): pin(sh.contains_xy(shape(d['spaces'][k]['footprint']).buffer(1.45), X, Y) & ~sh.contains_xy(ways, X, Y), z, 50.)
     s = STAIR
     pin((X >= s['x'][0]+.3-wide) & (X <= s['x'][1]-.3+wide) & (Y >= s['y'][0]) & (Y <= s['y'][1]), stairs(Y), 50.)
     pin(sh.contains_xy(sh.box(-80, -60, -44, -36), X, Y), 19.2, 50.)

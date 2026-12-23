@@ -6,19 +6,19 @@
  "units_per_metre": 70.0,
  "bases": 347,
  "placements": 597,
- "planting": 653,
+ "planting": 656,
  "doors": 133,
  "lamps": 165,
- "lights": 77,
+ "lights": 76,
  "spaces": 61,
  "spots": 65,
  "pitches": 30,
  "occluders": 64,
  "far_models": 196,
- "far_share": 0.105,
+ "far_share": 0.089,
  "ground_strokes": 257,
  "land": {
-  "changed": 16765,
+  "changed": 16773,
   "steepest_step": 992.0,
   "limit": 1016.0,
   "cut_from": {
@@ -27,7 +27,7 @@
   }
  },
  "collision": {
-  "boxes": 464,
-  "hulls": 2645
+  "boxes": 470,
+  "hulls": 2504
  }
 }

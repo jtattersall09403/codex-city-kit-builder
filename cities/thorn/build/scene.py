@@ -162,13 +162,19 @@ def rills(out):
     for a, b in RILLS:
         s, e = [int(np.argmin(np.hypot(X-q[0], Y-q[1])+(~free)*99)) for q in (a, b)]; _, prev = dijkstra(g, False, s, return_predecessors=True); path = [e]
         while path[-1] != s and prev[path[-1]] >= 0: path.append(prev[path[-1]])
-        P = np.column_stack((X.ravel()[path], Y.ravel()[path])); P = gaussian_filter1d(P, 5, axis=0, mode='nearest')[::3]; far = [not done or min(np.hypot(*(np.concatenate(done)-q).T)) > 1.3 for q in P]; stop = next((i for i, f in enumerate(far) if not f), len(P)); P = P[:stop] if stop > 5 else P[next((i for i, f in enumerate(far) if f), 0):]; flat = np.array([np.ptp(G(q[0]+np.array([-.4, 0, .4, 0]), q[1]+np.array([0, -.4, 0, .4]))) < .16 for q in P]); P = P[flat]
-        if len(P) < 6: continue
-        done.append(P); RILL[:] = done; m = out[f'Rill_{len(done)}'] = Mesh(); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
-        prof = [(-.40, -.02, .7), (-.38, .06, 1.), (-.17, .06, .9), (-.15, .02, .4)]; Z = lambda q: np.maximum(np.asarray(G(q[:, 0], q[:, 1])), 0)
+        P = np.column_stack((X.ravel()[path], Y.ravel()[path])); P = gaussian_filter1d(P, 5, axis=0, mode='nearest')[::3]; far = [not done or min(np.hypot(*(np.concatenate(done)-q).T)) > 1.3 for q in P]; stop = next((i for i, f in enumerate(far) if not f), len(P)); P = P[:stop] if stop > 5 else P[next((i for i, f in enumerate(far) if f), 0):]; flat = np.array([np.ptp(G(q[0]+np.array([-.4, 0, .4, 0]), q[1]+np.array([0, -.4, 0, .4]))) < .16 for q in P]); cut = np.flatnonzero(np.diff(np.r_[0, flat.astype(int), 0])).reshape(-1, 2)
+        for u_, v_ in cut:          # level stretches only, each closed by an end stone
+            if v_-u_ >= 5: done.append(P[u_:v_])
+    RILL[:] = done; lay = [T for k, q in out.items() for mat in ('setts', 'flags', 'trim', 'ashlar') for T, *_ in q.parts.get(mat, [])]; from lite import faces; S_ = faces._scene(np.concatenate(lay))
+    def Z(q):          # the paving as laid, which cuts the curve of the ground
+        q = np.asarray(q, float); g_ = np.maximum(np.asarray(G(q[:, 0], q[:, 1])), 0); o = np.column_stack((q[:, :2], g_+.6)).astype('f4'); h = S_.run(o, np.tile(np.array([[0, 0, -1.]], 'f4'), (len(q), 1)), query='DISTANCE'); return np.where(h < 1.2, np.maximum(g_+.6-h, g_), g_)
+    for n_, P in enumerate(done, 1):
+        m = out[f'Rill_{n_}'] = Mesh(); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        prof = [(-.40, -.02, .7), (-.38, .06, 1.), (-.17, .06, .9), (-.15, .02, .4)];
         for g_ in (-1, 1):
             R = np.stack([np.column_stack((P+v*o*g_, Z(P+v*o*g_)+h)) for o, h, _ in prof], 1); m.grid('ashlar', R, np.stack(np.broadcast_arrays(np.array([0, .03, .1, .12])[None], S[:, None]/3), -1), np.broadcast_to([c for *_, c in prof], R.shape[:2]), True, g_ > 0)
-        R = np.stack([np.column_stack((P+v*o, Z(P+v*o)+.022)) for o in (-.17, .17)], 1); m.grid('mud', R, np.stack(np.broadcast_arrays(np.array([0, .07])[None], S[:, None]/5), -1), .8, True, True)
+        R = np.stack([np.column_stack((P+v*o, Z(P+v*o)+.022)) for o in (-.17, .17)], 1); b0, b1 = skins.TRIM['blue'][:2]; m.grid('trim', R, np.stack(np.broadcast_arrays(S[:, None]/4, np.array([b0, b1])[None]), -1), .8, True, True)          # the bed is glazed with the water sign
+        for q_, d_ in ((P[0], t[0]), (P[-1], t[-1])): m.box('ashlar', (*q_, float(Z(q_[None])[0])-.1), (.24, .92, .17), math.atan2(d_[1], d_[0]), 1., .8, 'b')
 
 
 def street_green(p, B):

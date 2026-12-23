@@ -13,6 +13,8 @@ def eyes(d, p, keep=()):
     T = np.concatenate([p.pieces[r[0]].parts and back._put(q[0], r) for r in p.refs for k_, rows in p.pieces[r[0]].parts.items() if k_ not in ('leaf', 'cloth') for q in rows]); S = back._scene(T)
     def seen(P):          # an eye that meets the backs of things stands inside a wall, not in a street
         e = np.column_stack((P, plan.street_level(*P.T)+1.7)); ok = back.clear(S, T, e); return np.array([(np.abs(ok-q).sum(1) < 1e-9).any() if len(ok) else False for q in e])
+    def reach(o, u):          # metres to the first thing ahead and to each side, measured on the real triangles
+        D = np.array([[np.cos(np.arctan2(u[1], u[0])+w), np.sin(np.arctan2(u[1], u[0])+w), 0] for w in (0, -.55, .55)], 'f4'); O = np.repeat([[*o, float(plan.street_level(*o))+1.7]], 3, 0).astype('f4'); h = S.run(O, D, query='DISTANCE'); return np.minimum(h, 42)
     for k, s in d['spaces'].items():
         if keep and k not in keep: continue
         g = shape(s['footprint']).buffer(-.6)
@@ -22,15 +24,15 @@ def eyes(d, p, keep=()):
             for t in np.arange(16)*np.pi/8:
                 u = np.array([np.cos(t), np.sin(t)]); l = LineString([o, o+u*42]) & free; l = next((q for q in sh.get_parts(l) if q.distance(Point(o)) < .01), None)
                 if l is None: continue
-                side = min(4 if solid.distance(Point(o+q*2.4)) > .1 else 0 for q in (np.array([np.cos(t+w), np.sin(t+w)]) for w in (-.6, .6)))          # room to see past both cheeks
-                if l.length+side*3 > best[0]: best = (l.length+side*3, o, u)
+                v = min(l.length, 42); q = reach(o, u) if v+12 > best[0] else (0, 0, 0); v = min(v, q[0])+3*min(4., q[1], q[2])
+                if v > best[0]: best = (v, o, u)
         if best[1] is not None: o, u = best[1:]; z = float(plan.street_level(*o)); q = o+u*min(max(best[0]-12, 5), 16); out[k] = ((*o, z+1.7), (*q, max(float(plan.street_level(*q)), z)+3.2))
     return out
 
 
 if __name__ == '__main__':
-    tag, names = sys.argv[1], sys.argv[2:]; p = scene.assemble(); E = eyes(scene.district(), p, names); W = str(scene.SITE.parents[1]/'work/Thorn'); f = [f'{W}/shots/t_{n}.jpg' for n in names]
-    scene.show(p, [dict(name='t_'+n, eye=E[n][0], aim=E[n][1], lens=22) for n in names], W+'/shots', W+'/maps', size=(640, 400), spp=5)
+    big = 2 if '--big' in sys.argv else 1; tag, *names = [q for q in sys.argv[1:] if q != '--big']; p = scene.assemble(); E = eyes(scene.district(), p, names); W = str(scene.SITE.parents[1]/'work/Thorn'); f = [f'{W}/shots/t_{n}.jpg' for n in names]
+    scene.show(p, [dict(name='t_'+n, eye=E[n][0], aim=E[n][1], lens=22) for n in names], W+'/shots', W+'/maps', size=(640*big, 400*big), spp=5+3*big)
     from PIL import Image, ImageDraw; c = 3; I = Image.new('RGB', (c*644, -(-len(f)//c)*404))
-    for i, q in enumerate(f): I.paste(Image.open(q), (i % c*644, i//c*404)); ImageDraw.Draw(I).text((i % c*644+8, i//c*404+6), names[i], fill=(255, 255, 255))
+    for i, q in enumerate(f): I.paste(Image.open(q).resize((640, 400)), (i % c*644, i//c*404)); ImageDraw.Draw(I).text((i % c*644+8, i//c*404+6), names[i], fill=(255, 255, 255))
     I.save(f'{W}/shots/tour{tag}.jpg', quality=88)

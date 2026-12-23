@@ -62,20 +62,27 @@ def normal(h, strength, wrap=True):
     n = np.stack([-gx*strength, -gy*strength, np.ones_like(h)], -1); return n/np.linalg.norm(n, axis=-1, keepdims=True)
 
 
+KIND = dict(tile='roof', glaze='roof', glyph='stone', thatch='fibre', weave='fibre', bark='wood')          # older painters that end in the shared `develop`
+
+
 def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
     """Red right, green up in the preview; the exporter flips green for the game."""
-    q = N/1024; n = normal(h, strength*q, wrap)*.5+.5; cav = np.clip(1+(h-gaussian_filter(h, 9*q, mode='wrap' if wrap else 'nearest'))*strength*.10, .72, 1.18); c = np.clip(col*cav[..., None], 0, 1); im = np.dstack([c, alpha]) if alpha is not None else c
+    q = N/1024
+    if k in KIND:          # slopes were painted in texels: say them in metres, then bring the sheet to Skyrim's depth
+        import skins; m = skins.SKINS[k][0]; col = np.asarray(col, 'f4'); lin = np.where(col <= .04045, col/12.92, ((col+.055)/1.055)**2.4); c, h2, spec = field.develop(lin.astype('f4'), (h*strength*q*m/N).astype('f4'), np.clip(np.broadcast_to(spec, h.shape), 0, 1).astype('f4'), m, KIND[k], .8); h = h2/(strength*q*m/N); col = np.where(c <= .0031308, c*12.92, 1.055*np.maximum(c, 1e-9)**(1/2.4)-.055)
+    n = normal(h, strength*q, wrap)*.5+.5; cav = np.clip(1+(h-gaussian_filter(h, 9*q, mode='wrap' if wrap else 'nearest'))*strength*.10, .72, 1.18); c = np.clip(col*cav[..., None], 0, 1); im = np.dstack([c, alpha]) if alpha is not None else c
     Image.fromarray((im[::-1]*255+.5).astype('u1')).save(out/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, np.clip(spec, 0, 1)])[::-1]*255+.5).astype('u1')).save(out/f'{k}_n.png', compress_level=1)
     if glow is not None: Image.fromarray((np.clip(glow, 0, 1)[::-1]*255).astype('u1')).save(out/f'{k}_g.png', compress_level=1)
 
 
 # ---------------------------------------------------------------- walls, ground and timber, by the shared recipes
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'kits/core'))
-from sheets import field, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
+from sheets import field, masonry, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
 
 
-def keep(o, k, c, h, shine, metres, tone, sat=1.):
+def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1.):
     """Write a shared recipe's sheet in Thorn's own colour. Its arrays run down the picture, ours run up."""
+    if kind: c, h, shine = field.develop(np.clip(c, 0, 1).astype('f4'), h.astype('f4'), np.broadcast_to(np.asarray(shine, 'f4'), h.shape), metres, kind, depth)          # a sheet mixed here ends as the shared ones do
     c = np.clip(c, 0, 1); g = c.mean(-1, keepdims=True); c = g+(c-g)*sat; c = c*(np.array(tone)/c.mean((0, 1))); c = np.clip(np.where(c <= .0031308, c*12.92, 1.055*np.maximum(c, 1e-9)**(1/2.4)-.055), 0, 1)
     n = field.normal(h.astype('f4'), metres)*.5+.5; a = np.clip(np.broadcast_to(shine, h.shape), 0, 1)
     Image.fromarray((c*255+.5).astype('u1')).save(o/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, a])*255+.5).astype('u1')).save(o/f'{k}_n.png', compress_level=1)
@@ -86,7 +93,7 @@ def plaster(o):
     m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
     c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.04*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
     h = .0012*hd+.0022*q(6, 3, 18, 1.8)+.0004*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
-    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .470, .300))
+    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.545, .428, .275), kind='plaster', depth=.7)
 
 
 def _blocks(seed, second, *a, **k):
@@ -97,21 +104,21 @@ def _blocks(seed, second, *a, **k):
 
 
 def ashlar(o):
-    c, h, rub, *_ = _blocks(1201, (.36, .33, .31), (136, 236), (250, 620), 'rock_08', joint=6, proud=.004, tilt=.003, corner=12); pits = field.ease(-field.noise(1230, 60, 420, .7), 1.5, 2.4)
-    keep(o, 'ashlar', c*(1-.35*pits)[..., None], h-.0016*pits, .12+.12*rub, 3., (.335, .262, .185))
+    """Dressed stone in uneven courses, some blocks split, dark deep joints; warm buff with a little brown and grey."""
+    c, h, sh_, m = masonry.stone(masonry.Stone(base=(190, 164, 126), pale=(214, 194, 158), joint=(88, 74, 56), others=(((166, 136, 102), .16), ((154, 148, 134), .12)), grain='rock_01', high=(.24, .46), long=(.40, 1.05), split=.16, chips=.7, tool='margin', tooled=.4, vary=.6, deep=.015, proud=.007, tilt=.003, corner=.014, crooked=.005, gap=.011, pits=.4, belly=.006, stain=.6, runs=0, rough=.0022, seed=2)); keep(o, 'ashlar', c, h, sh_, m, (.262, .205, .142))
 
 
 def rubble(o):
-    c, h, rub, *_ = _blocks(1301, (.345, .335, .32), (110, 210), (150, 380), 'quarry_wall', joint=11, lift=.018, proud=.013, tilt=.008, rough=.0045, warp=7, corner=30); keep(o, 'rubble', c, h, .08+.05*rub, 3., (.215, .190, .160), .8)
+    c, h, rub, *_ = _blocks(1301, (.345, .335, .32), (110, 210), (150, 380), 'quarry_wall', joint=11, lift=.018, proud=.013, tilt=.008, rough=.0045, warp=7, corner=30); keep(o, 'rubble', c, h, .08+.05*rub, 3., (.185, .163, .137), .8, 'stone')
 
 
 def flags(o):
     c, h, rub, edge, *_ = _blocks(1401, (.345, .333, .322), (250, 440), (300, 700), 'rock_08', joint=5, lift=.007, proud=.0025, tilt=.0022, rough=.0011, warp=4.5, corner=26); worn = field.ease(field.noise(1433, 2, 12), -.6, 1.1)*field.ease(edge, 6, 60)
-    keep(o, 'flags', c*(1+.12*worn)[..., None], h, .22+.38*worn, 4., (.262, .212, .160), .85)
+    keep(o, 'flags', c*(1+.12*worn)[..., None], h, .22+.38*worn, 4., (.240, .195, .148), .85, 'stone', .45)
 
 
 def setts(o):
-    c, h, rub, edge, *_ = _blocks(1501, (.345, .333, .322), (84, 132), (120, 270), 'rock_08', joint=9, lift=.014, proud=.006, tilt=.006, rough=.0016, warp=4, corner=26); keep(o, 'setts', c, h, .2+.3*field.ease(edge, 6, 30), 3., (.225, .183, .138), .85)
+    c, h, rub, edge, *_ = _blocks(1501, (.345, .333, .322), (84, 132), (120, 270), 'rock_08', joint=9, lift=.014, proud=.006, tilt=.006, rough=.0016, warp=4, corner=26); keep(o, 'setts', c, h, .2+.3*field.ease(edge, 6, 30), 3., (.205, .167, .126), .85, 'stone', .8)
 
 
 def wood(o):
@@ -219,7 +226,7 @@ def openings(o):
         for i in range(n): a = x0+(x1-x0)*i/n; q = np.array(col)*r.uniform(.72, 1.15); c.rect(a, 0, a+(x1-x0)/n*.94, y1, col=q, h=.6); c.rect(a+(x1-x0)/n*.94, 0, a+(x1-x0)/n, y1, col=(20, 13, 10), h=.3)
     c = A['door_dres']; leaf(c, 0, 1, 1, (96, 60, 38), 6, 1)
     for y in (.12, .36, .62, .86): c.rect(0, y, 1, y+.05, col=(92, 82, 62), h=1.2); [c.poly([(x-.02, y+.025), (x, y+.045), (x+.02, y+.025), (x, y+.005)], col=(182, 140, 70), h=1.5) for x in np.linspace(.08, .92, 7)]
-    c.line([(.5, 0), (.5, 1)], .02, col=(16, 10, 8), h=.1); [c.line([(g(.5), .16), (g(.18), .34), (g(.18), .6), (g(.5), .84)], .035, col=(64, 112, 104), h=1.1) for g in (lambda x: x, lambda x: 1-x)]; [c.poly([(x+.03*math.cos(t), .5+.02*math.sin(t)) for t in np.linspace(0, 6.28, 10)], col=(206, 158, 74), h=1.8) for x in (.44, .56)]
+    c.line([(.5, 0), (.5, 1)], .02, col=(16, 10, 8), h=.1); [c.line([(g(.5), .16), (g(.18), .34), (g(.18), .6), (g(.5), .84)], .035, col=(150, 112, 58), h=1.3) for g in (lambda x: x, lambda x: 1-x)]; [c.poly([(x+.03*math.cos(t), .5+.02*math.sin(t)) for t in np.linspace(0, 6.28, 10)], col=(206, 158, 74), h=1.8) for x in (.44, .56)]
     c = A['door_wood']; leaf(c, 0, 1, 1, (112, 76, 48), 5, 0); [c.rect(0, y, 1, y+.075, col=(80, 52, 34), h=1.) for y in (.1, .46, .84)]; c.rect(.04, .12, .5, .145, col=(52, 48, 44), h=1.3); c.rect(.04, .86, .5, .885, col=(52, 48, 44), h=1.3); c.poly([(.86+.035*math.cos(t), .5+.017*math.sin(t)) for t in np.linspace(0, 6.28, 10)], col=(60, 54, 48), h=1.6)
     c = A['gate']; leaf(c, 0, 1, 1, (92, 58, 38), 8, 1)
     for y in (.06, .30, .54, .78): c.rect(0, y, 1, y+.05, col=(112, 88, 48), h=1.3); [c.poly([(x+.014*math.cos(t), y+.025+.014*math.sin(t)) for t in np.linspace(0, 6.28, 8)], col=(214, 166, 80), h=1.8) for x in np.linspace(.05, .95, 9)]
@@ -254,12 +261,14 @@ def trim(o):
     a.poly([(.99, .5), (1., .68), (1., .32)], col=(48, 88, 104), h=.8)
     a = strip('glyphs', (198, 168, 128), (132, 100, 70)); n = 20
     for i in range(n):
-        x = (i+.5)/n; k = int(r.integers(5)); c = dict(col=(92, 48, 40), h=.15)
-        if k == 0: a.line([(x-.014, .2), (x-.014, .78), (x+.014, .78), (x+.014, .45)], .006, **c)
-        elif k == 1: a.poly([(x-.018, .22), (x+.018, .22), (x, .76)], **c)
-        elif k == 2: a.line([(x-.016, .3), (x+.016, .3)], .006, **c); a.line([(x, .3), (x, .8)], .006, **c); a.line([(x-.012, .62), (x+.012, .62)], .006, **c)
-        elif k == 3: a.line([(x-.016, .75), (x, .25), (x+.016, .75)], .006, **c); a.line([(x-.01, .55), (x+.01, .55)], .005, **c)
-        else: a.line([(x+.013*math.cos(t), .5+.24*math.sin(t)) for t in np.linspace(0, 5.2, 10)], .006, **c)
+        x = (i+.5)/n; k = (i*3+int(r.integers(2))) % 7; c = dict(col=(92, 48, 40), h=.15); e = lambda x_, y_, q, f=1., t0=0, t1=6.3, m=14: [(x_+.0135*q*f*math.cos(t), y_+.26*q*math.sin(t)) for t in np.linspace(t0, t1, m)]          # little pictures, nothing that reads as a letter
+        if k == 0: a.line(e(x, .5, 1.), .005, **c); a.poly(e(x, .5, .4), **c)                                      # sun
+        elif k == 1: [a.poly([(x+d-.007, y), (x+d+.007, y), (x+d, y+.24)], **c) for d, y in ((-.010, .22), (.010, .22), (0, .54))]          # the three marks
+        elif k == 2: [a.line([(x-.016+.004*q, y+.09*math.sin(q*1.6)) for q in range(9)], .005, **c) for y in (.32, .52, .72)]          # water
+        elif k == 3: a.line([(x+.0135*(1-t/9)*math.cos(t), .5+.27*(1-t/9)*math.sin(t)) for t in np.linspace(0, 8.4, 22)], .005, **c)          # shell
+        elif k == 4: a.poly(e(x, .5, 1.1, 1, .5, 5.8)+[(x+.002+.009*math.cos(t), .5+.19*math.sin(t)) for t in np.linspace(5.6, .7, 10)], **c)          # moon
+        elif k == 5: a.poly([(x, .2), (x+.012, .42), (x+.007, .7), (x, .82), (x-.007, .7), (x-.012, .42)], **c); a.line([(x, .26), (x, .74)], .003, col=(198, 168, 128), h=.5)          # leaf
+        else: a.line(e(x, .38, 1.15, 1.1, .4, 2.75), .005, **c); a.line(e(x, .62, 1.15, 1.1, 3.55, 5.9), .005, **c); a.poly(e(x, .5, .32), **c)          # eye
     a = strip('key', (156, 138, 110), (120, 104, 82)); n = 12
     for i in range(n): x = i/n; w = 1/n; q = [(.08, .2), (.08, .8), (.88, .8), (.88, .36), (.34, .36), (.34, .6), (.62, .6)]; a.line([(x+u*w, v) for u, v in q], .008, col=(196, 178, 146), h=1.1)
     a = strip('blue', (44, 62, 108), (178, 140, 84)); n = 16
@@ -354,7 +363,7 @@ def timber(o):
 
 def metal(o):
     """Top half warm brass, bottom half blackened iron."""
-    c, h, s, m = metals.pair(metals.of(metals.BRONZE, base=(104, 66, 26), bright=(190, 132, 54), skin=(52, 44, 28), green=.14, rub=.45, blows=0, fine=5., dents=.5, seed=7), metals.of(metals.IRON, base=(58, 56, 56), rub=.25, rust=.12, blows=13, seed=7)); keep(o, 'metal', c, h, s, m, tuple(c.mean((0, 1))))
+    c, h, s, m = metals.pair(metals.of(metals.BRONZE, base=(122, 80, 32), bright=(214, 156, 70), skin=(58, 46, 26), green=.18, rub=.6, seed=7), metals.of(metals.IRON, base=(58, 56, 56), rub=.25, rust=.12, blows=13, seed=7)); keep(o, 'metal', c, h, s, m, tuple(c.mean((0, 1))))
 
 
 def fibre(o):
