@@ -10,6 +10,7 @@ from scipy.ndimage import distance_transform_edt
 from shapely import Point, Polygon, LineString, box, unary_union
 import ts_build as B
 import ts_plan as T
+import ts_points
 from ts_plan import U
 from ts_walk import walk, STEP
 
@@ -27,8 +28,8 @@ INFO = dict(
 TRADE = dict(Quay='fish', Market='food', MarketNorth='fruit', HearthCourt='metalwork', CartPass='hides', Cargo='carved stone', HistSquare='charms')
 
 
-def rows(c, world, slots):
-    tri, L, seen = walk(c)
+def rows(c, world, slots, walked=None):
+    tri, L, seen = walked or walk(c)
     ox, oy = -56, -48
     nx, ny = L.shape[2], L.shape[1]
     X, Y = ox + np.arange(nx) * STEP, oy + np.arange(ny) * STEP
@@ -174,7 +175,7 @@ def rows(c, world, slots):
         views.append(dict(eye=[-30.2, T.PYR['y'], B.SUMMIT + 1.65] if name in ('HistSquare', 'Quay', 'WestWay', 'MarketNorth') else [T.QUAY_EDGE - 1, -2., T.Q + 1.65], target=look, note='far'))
         w3 = lambda p: world(p); w2 = lambda p: world((p[0], p[1], 0))[:2]
         shell = poly if poly.geom_type == 'Polygon' else poly.convex_hull
-        out.append(dict(id=''.join('-' + q.lower() if q.isupper() else q for q in name).strip('-'), name=title_, use=use, **{'for': what}, holder=holder, outline=[w2(p) for p in list(shell.exterior.coords)[:-1]], ground=world((0, 0, ground))[2],
+        out.append(dict(id=''.join('-' + q.lower() if q.isupper() else q for q in name).strip('-'), name=title_, serves=ts_points.SPACES.get(name, []), use=use, **{'for': what}, holder=holder, outline=[w2(p) for p in list(shell.exterior.coords)[:-1]], ground=world((0, 0, ground))[2],
                         ways_in=[dict(at=w3(p), **{'from': n}, main=i == 0) for i, (p, n) in enumerate(ways_in)],
                         ways=[dict(line=[w3(p) for p in w['line']], wide=w['wide'], **{'for': 'a door' if 'door' in w else 'people'}, **({'door': w['door']} if 'door' in w else {})) for w in ways],
                         pitches=[dict(p, at=w3(p['at']), turn=round(-p['turn'], 4)) for p in pitches], walls=[dict(w, a=w2(w['a']), b=w2(w['b']), ground=world((0, 0, w['ground']))[2]) for w in walls],

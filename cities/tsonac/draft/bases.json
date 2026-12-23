@@ -121,10 +121,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoForge.nif",
 "obnd": [
--531,
--371,
+-535,
+-387,
 -35,
-530,
+531,
 371,
 529
 ]
@@ -373,7 +373,7 @@
 0,
 842,
 915,
-1255
+1260
 ]
 },
 "ARGTsoXanmeerNW": {
@@ -386,7 +386,7 @@
 0,
 711,
 915,
-1232
+1260
 ]
 },
 "ARGTsoXanmeerSE": {
@@ -412,7 +412,7 @@
 0,
 711,
 916,
-1261
+1232
 ]
 },
 "ARGTsoGround44": {
@@ -953,11 +953,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround94.nif",
 "obnd": [
--280,
--526,
+-291,
+-539,
 0,
-281,
-526,
+291,
+539,
 706
 ]
 },
@@ -980,11 +980,11 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround95.nif",
 "obnd": [
 -350,
--568,
+-558,
 -1,
 351,
-568,
-544
+557,
+540
 ]
 },
 "ARGTsoGround96": {
@@ -1096,12 +1096,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoRaft.nif",
 "obnd": [
--358,
--147,
-0,
-357,
-148,
-43
+-415,
+-152,
+-1,
+415,
+153,
+166
 ]
 },
 "ARGTsoCrane": {
@@ -1109,12 +1109,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCrane.nif",
 "obnd": [
--375,
--185,
-0,
-375,
-185,
-478
+-388,
+-179,
+-1,
+388,
+179,
+476
 ]
 },
 "ARGTsoCarversStone": {
@@ -1122,12 +1122,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCarversStone.nif",
 "obnd": [
--335,
--595,
+-331,
+-594,
 0,
-335,
+332,
 594,
-194
+195
 ]
 },
 "ARGTsoGateTselan": {

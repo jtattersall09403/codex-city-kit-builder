@@ -47,7 +47,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoForge.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoForge_lod_0.nif",
-"triangles": 935
+"triangles": 1001
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoQuarryHouse.nif",
@@ -142,22 +142,22 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNE.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerNE_lod_0.nif",
-"triangles": 931
+"triangles": 932
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNW.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerNW_lod_0.nif",
-"triangles": 1154
+"triangles": 1153
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSE.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerSE_lod_0.nif",
-"triangles": 946
+"triangles": 948
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSW.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerSW_lod_0.nif",
-"triangles": 1092
+"triangles": 1090
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround44.nif",
@@ -282,7 +282,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround57.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround57_lod_0.nif",
-"triangles": 177
+"triangles": 197
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround67.nif",
@@ -402,12 +402,12 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoRaft.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoRaft_lod_0.nif",
-"triangles": 96
+"triangles": 88
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoCrane.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoCrane_lod_0.nif",
-"triangles": 12
+"triangles": 104
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoCarversStone.nif",

@@ -3,6 +3,7 @@ import json
 import numpy as np
 import ts_build as B
 import ts_plan as T
+import ts_points
 from ts_plan import U, STOREY
 
 DISTRICT = dict(dream='The dream quarter, south of the pyramid', council='The council quarter, west and north-west', masons="The masons' terraces, north of the square",
@@ -44,7 +45,7 @@ def main():
         for i, u in enumerate(b['up']):
             q = T.m2(u)
             storeys.append(dict(level=1 + i, floor=round(b['roof'], 3), roof=round(b['roof'] + u[4], 3), outline=[r3(p) for p in ((q[0], q[1]), (q[2], q[1]), (q[2], q[3]), (q[0], q[3]))]))
-        out.append(dict(id=k, title=b['title'], district=b['district'], use=b['use'], who=b['who'], player_can_enter=b['enter'],
+        out.append(dict(id=k, title=b['title'], district=b['district'], use=b['use'], who=b['who'], player_can_enter=b['enter'], serves=ts_points.BUILDINGS.get(k, []),
                         footprint=[r3(p) for p in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3]))], clear_inside=[round(body[2] - body[0] - 1.2, 2), round(body[3] - body[1] - 1.2, 2)],
                         fronts={s: b['sides'][s]['k'] for s in 'SENW'}, storeys=storeys, roof_storey_is_a_room=b['storeys'] == 2, doors=doors, windows=wins,
                         chimney=r3((b['flue'][0] * U, b['flue'][1] * U)) if b['flue'] else None))
@@ -57,7 +58,7 @@ def main():
         streets={k: [dict(rect=r3(T.m2(q)), z=round(q[4], 3)) for q in rs] for k, rs in T.FLATS.items()},
         stairs=[dict(street=s[0], rect=r3(T.m2(s[1:5])), uphill=s[5], foot=round(s[6], 3), head=round(s[7], 3)) for s in T.STAIRS],
         materials=[dict(name=n, metres=m, pixels=px, use=u) for n, m, px, u in (
-            ('wall', 4, 2048, 'coursed grey-tan ashlar: every wall'), ('wallwet', 4, 2048, 'the same stone damp and mossy: quay, retaining walls near water'),
+            ('wall', 4, 2048, 'coursed grey-tan ashlar: every wall'), ('months', 5.6, 2048, 'sixteen carved signs: the twelve months of the summit calendar, heron, fern, a watching face, a knot'), ('wallwet', 4, 2048, 'the same stone damp and mossy: quay, retaining walls near water'),
             ('trim', 4, 2048, 'painted serpent frieze, fret, fillets, dressed stone, stair strip, coping'), ('carve', 8, 2048, 'portal field, gate lintel, pier panels, medallions'),
             ('flags', 4, 2048, 'worn wet paving: streets and porches'), ('roof', 4, 1024, 'rubbed roof slabs'), ('soil', 3, 1024, 'leaf mould: beds, planters, root rings'),
             ('wood', 2, 1024, 'boards, beams, rope, log ends, woven reed'), ('vine', 2, 1024, 'hanging growth, cut out'), ('cloth', 1.5, 512, 'awnings, red and green stripe'), ('glow', 1, 256, 'lit reed lattice'))],

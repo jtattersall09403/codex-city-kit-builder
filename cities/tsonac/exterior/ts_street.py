@@ -1,6 +1,6 @@
 """What stands in Tsonac's streets for good: fires, basins, carved stones, stall frames, and the paved end of each road."""
 import math
-from math import pi
+from math import cos, sin, pi, hypot, atan2
 import numpy as np
 import ts_plan as T
 from ts_plan import U
@@ -89,6 +89,7 @@ def fixed(city):
     for x, y, yaw in ((-22.6, 9.6, pi / 2), (-20.4, 8.4, -pi / 2), (-17., 6.65, 0), (-24., 6.65, 0), (-5.4, -15.85, 0), (13., 5.2, 0), (4.6, 13.7, 0), (-6., 13.7, 0), (17.35, 2.4, pi / 2), (3.6, 20.2, 0)):
         bench(city, m, at(x, y), yaw)
     basin(city, m, at(12.25, -19.4), pi / 2, 2.6, 1.2)
+    labour(city, m, at(-3.4, 11.62))
 
 
 def gate_vines(m, o, g):
@@ -169,6 +170,27 @@ def bench(city, m, o, yaw, w=2.4):
     m.block('trim', f(0, 0, .33), A, (w, .54, .15), CAP, .035, .012, '')
     m.hit(f(0, 0, .24), (w, .54, .48), axes=A)
     city.reserve.append(dict(kind='seat', pos=f(0, 0, .48).round(3).tolist(), yaw=yaw, size=[round(w, 2), .5]))
+
+
+def labour(city, m, o):
+    """Where a debt is worked off: a breaking stone, rough lumps about it, and an awning on the mason's wall over a bed's space."""
+    f = lambda x, y, z=0.: o + (x, y, z)
+    for x in (-1.35, 1.35):
+        K.timber(m, f(x, .62), f(x, .62, 2.62), .12)
+        K.timber(m, f(x, 2.35), f(x, 2.35, 2.18), .11)
+        K.timber(m, f(x, .35, 2.68), f(x, 2.62, 2.08), .08)
+        for y, h in ((.62, 2.6), (2.35, 2.2)):
+            m.hit(f(x, y, h / 2), (.13, .13, h))
+    for y, z in ((.62, 2.62), (2.35, 2.18)):
+        K.timber(m, f(-1.6, y, z), f(1.6, y, z), .09)
+    K.awning(m, Edge(f(1.55, .42)[:2], f(-1.55, .42)[:2]), 0, 3.1, o[2] + 2.76, out=2.2, drop=.56, green=True, posts=False)
+    m.block('trim', f(-2.9, 1.6), axes(.3), (.95, .8, .52), STONE1, .06, .03, 'd', taper=.06)
+    m.hit(f(-2.9, 1.6, .26), (.9, .75, .52), axes=axes(.3))
+    for i in range(1 if city.lod else 7):
+        a, r = 2.4 + i * .55, .62 + m.r.random() * .4
+        w = m.r.uniform(.16, .36)
+        m.block('trim', f(-2.9 + r * cos(a) * 1.2, 1.6 + r * sin(a) * .8, -.03), axes(m.r.uniform(0, 3)), (w, w * .8, w * .7), STONE2, .03, .05, 'd', taper=.05)
+    city.reserve.append(dict(kind='bedroll', pos=f(0, 1.05).round(3).tolist(), yaw=0., size=[1.9, .8], note='under the awning; for whoever is working a debt off'))
 
 
 SIGNS = dict(TreeMindersHall='ArgoniaSignDiscSpells', Forge='ArgoniaSignDiscSmith', HuntersHouse='00GV_Banner01', SapSeller='ArgoniaSignDiscSap', LowerMarket='ArgoniaSignDiscTrader', QuayHouse='ArgoniaSignDiscLodge', CarversYard='ArgoniaSignDiscTrader')

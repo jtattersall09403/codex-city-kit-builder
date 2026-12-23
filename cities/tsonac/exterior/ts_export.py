@@ -16,6 +16,8 @@ import ts_build as B
 import ts_plan as T
 import ts_ground
 import ts_spaces
+import ts_points
+from ts_walk import walk
 from lean import Mesh, shade, warm, axes
 from ts_street import lights
 from ts_scene import place_doors
@@ -261,8 +263,12 @@ def main(out=None):
     (out / 'interactions.json').write_text(json.dumps(doors, indent=0)); (out / 'bases.json').write_text(json.dumps(bases, indent=0))
     (out / 'LOD').mkdir(exist_ok=True); (out / 'LOD/lod.json').write_text(json.dumps(lod, indent=0))
     ground_ = land_patch(out)
-    spaces, seen = ts_spaces.rows(near, world, {d['building']: d['slot'] for d in doors})
-    (out / 'ground-intent.json').write_text(json.dumps(ts_ground.strokes(world), indent=0)); (out / 'occlusion.json').write_text(json.dumps(ts_ground.planes(world), indent=0))
+    walked = walk(near)
+    points, lost = ts_points.rows(near, walked, world)
+    assert not lost, lost
+    (out / 'points.json').write_text(json.dumps(points, indent=0))
+    spaces, seen = ts_spaces.rows(near, world, {d['building']: d['slot'] for d in doors}, walked)
+    (out / 'ground-intent.json').write_text(json.dumps(ts_ground.strokes(world), indent=0)); (out / 'occlusion.json').write_text(json.dumps(ts_ground.occlusion(near, world), indent=0))
     (out / 'spaces.json').write_text(json.dumps(spaces, separators=(',', ':')))
     for r in seen:
         print('  space', *r)
@@ -277,13 +283,13 @@ def main(out=None):
                 continue
             cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
     total = sum(cells.values(), Counter())
-    counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs) - 1, standIns=1, doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), lamps=light_count, land=ground_,
+    counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs) - 1, standIns=1, doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), points=len(points), lamps=light_count, land=ground_,
                   heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] for q in lod), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
     (out / 'counts.json').write_text(json.dumps(counts, indent=1))
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'
     keep.mkdir(exist_ok=True); shutil.rmtree(keep / 'refs', ignore_errors=True); shutil.rmtree(keep / 'lod', ignore_errors=True)
-    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'spaces.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
         shutil.copy(out / f, keep / f)
     shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
     print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')

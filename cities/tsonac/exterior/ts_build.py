@@ -443,6 +443,9 @@ def house(city, name):
     for hx, hy, side in v.get('hearth', ()):
         E = Edge((hx * U - 2, hy * U), (hx * U + 2, hy * U))
         hearth(city, m, name, E, 2., F)
+    if name == 'Forge':         # the smith sells over a counter in the bay nearest the quay stair
+        E = edge(r, 'S')
+        counter(m, E, .46 + (E.len - .92) * 3.5 / 4, F, (E.len - .92) / 4 - 1.25, front=.18, shelves=False)
     on_roof(city, m, name, r, R, v)
     greenery(city, m, name, r, R, v)
     K.FRIEZE, K.PAINT['frieze'] = .80, 'frieze'
@@ -949,23 +952,51 @@ def quay(city):
         K.stair(m, box(X, yc - w / 2, X + n * .3, yc + w / 2), (X + n * .3, yc), (-1, 0), T.Q - n * RISE, T.Q, n, .3)
         for y in (yc - w / 2 - .25, yc + w / 2 + .25):
             K.cheek(m, (X + n * .3, y), (X, y), T.Q - n * RISE, T.Q, .5, .2, posts=(False, False), down=2.4)
-    for y in (-17.6, -13.6, -7.6, -3.6, .6, 5.6, 9.8):
-        r = .27 + m.r.uniform(-.02, .03)
-        K.pole(m, (X + .3, y, -2.2), (X + .3 + m.r.uniform(-.05, .05), y, T.Q + 1.2 + m.r.uniform(-.15, .15)), r, 8, cap=True)
-        for z in (.52, .61, .70):
-            K.pole(m, (X + .3, y, T.Q + z), (X + .3, y, T.Q + z + .08), r + .04, 8, 'rope', rgb=(1, 1, 1))
-        m.hit((X + .3, y, T.Q), (.42, .42, 2.6))
-    for y0, y1 in ((-17.6, -13.6), (-7.6, -3.6), (5.6, 9.8)):
-        P = [np.array((X + .3, y0 + (y1 - y0) * t, T.Q + .95 - 1.6 * t * (1 - t))) for t in np.linspace(0, 1, 7)]
+    # mooring posts: three trunks bound as one, rope turned about the head, a log fender along the wall between them
+    posts = (-17.6, -13.6, -7.75, -3.45, 1.0, 5.55, 9.8)
+    for y in posts:
+        H = T.Q + 1.05 + m.r.uniform(-.1, .1)
+        for i, (dx, dy, dz, r) in enumerate(((.30, .0, 0, .25), (.62, .20, -.30, .19), (.62, -.20, -.18, .18))[:1 if city.lod else 3]):
+            K.pole(m, (X + dx, y + dy, -2.2), (X + dx + m.r.uniform(-.04, .04), y + dy, H + dz), r, 8, cap=True)
+        if not city.lod:
+            t = 2 * pi * np.arange(8) / 8
+            for z, n in ((H - .36, 4), (T.Q - .55, 3)):
+                K.wrap(m, np.array((X + (.30 if n == 4 else .44), y, z)), np.diag((1., 1., 1.)), .27 if n == 4 else .46, 0, n, .075, .03, sides=8)
+        m.hit((X + .42, y, T.Q - .4), (.72, .62, 3.2))
+    for y0, y1 in zip(posts, posts[1:]):
+        if any(y0 < yc < y1 for yc in LANDINGS):
+            continue
+        for z in (T.Q - .34, .42):
+            K.pole(m, (X + .30, y0 + .3, z), (X + .30, y1 - .3, z + m.r.uniform(-.04, .04)), .13, 6, cap=True)
+        P = [np.array((X + .36, y0 + (y1 - y0) * t, T.Q + .72 - 1.7 * t * (1 - t))) for t in np.linspace(0, 1, 9)]
         for p, q_ in zip(P, P[1:]):
-            K.pole(m, p, q_, .035, 5, 'rope', rgb=(1, 1, 1))
+            K.pole(m, p, q_, .042, 5, 'rope', rgb=(1, 1, 1))
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
-    for i in range(9):
-        y = -11.6 + i * .42
-        K.pole(raft, (X + 2.6, y, .22 + .03 * (i % 2)), (X + 12.2 + .3 * (i % 3), y, .22 + .03 * (i % 2)), .22, 7, cap=True)
-    for x in (4.4, 7.8, 11.2):
-        K.pole(raft, (X + x, -12., .5), (X + x, -7.8, .5), .13, 6, cap=True)
-    raft.hit((X + 7.4, -9.9, .25), (9.7, 4., .44))
+    g = raft.r
+    n, w = 8, .50
+    for i in range(n):
+        y = -9.9 + (i - (n - 1) / 2) * w
+        a, b_ = X + 2.4 + g.uniform(-.25, .25), X + 12.0 + g.uniform(-.45, .45)
+        r = .25 + g.uniform(-.02, .03)
+        K.pole(raft, (a, y, .16), (b_, y + g.uniform(-.03, .03), .16), r, 8, cap=True, rgb=np.full(3, g.uniform(.66, .92)))
+    for x in (3.6, 7.2, 10.8):
+        c = np.array((X + x, -9.9, .52))
+        K.pole(raft, c - (0, n * w / 2 + .15, 0), c + (0, n * w / 2 + .15, 0), .12, 7, cap=True)
+        if not city.lod:
+            for i in range(n):          # each log lashed to the bearer
+                K.wrap(raft, np.array((X + x, -9.9 + (i - (n - 1) / 2) * w, .49)), np.array(((1, 0, 0), (0, 0, 1), (0, -1, 0)), float).T, .15, .17, 3, .06, .02)
+    if not city.lod:                    # a coil of mooring rope and the line ashore
+        c = np.array((X + 5.4, -10.9, .43))
+        for k in range(3):
+            R, N = .62 - .05 * k, 16
+            P = [c + (R * cos(2 * pi * i / N), R * .8 * sin(2 * pi * i / N), .055 + .085 * k + .02 * sin(5 * i)) for i in range(N + 1)]
+            for p, q_ in zip(P, P[1:]):
+                K.pole(raft, p, q_, .055, 5, 'rope', rgb=(1, 1, 1))
+        a, b_ = np.array((X + 3.6, -8.0, .62)), np.array((X + .55, -7.75, T.Q + .62))
+        P = [a + (b_ - a) * t - Z * 1.5 * t * (1 - t) for t in np.linspace(0, 1, 7)]
+        for p, q_ in zip(P, P[1:]):
+            K.pole(raft, p, q_, .042, 5, 'rope', rgb=(1, 1, 1))
+    raft.hit((X + 7.2, -9.9, .2), (9.7, n * w, .44))
     crane(city, np.array((25.2 * U, 4.6 * U - .4, T.Q)))
 
 
@@ -1071,9 +1102,9 @@ def yard_stone(city):
         for nx, ny in layers:
             for i in range(nx):
                 for j in range(ny):
-                    w, d, h = r.uniform(.86, 1.02), r.uniform(.80, .98), .68
-                    o = np.array((cx * U + (i - (nx - 1) / 2) * 1.12 + r.uniform(-.05, .05), cy * U + (j - (ny - 1) / 2) * 1.08 + r.uniform(-.05, .05), z))
-                    m.block('trim', o, axes(r.uniform(-.09, .09)), (w, d, h), STONE1, .035, .02, 'd', rgb=np.full(3, r.uniform(.9, 1.12)))
+                    w, d, h = r.uniform(.70, 1.06), r.uniform(.70, 1.0), .68 - (.0 if z < Zq + .1 or nx * ny > 4 else r.uniform(0, .16))
+                    o = np.array((cx * U + (i - (nx - 1) / 2) * 1.12 + r.uniform(-.07, .07), cy * U + (j - (ny - 1) / 2) * 1.08 + r.uniform(-.07, .07), z))
+                    m.block('trim', o, axes(r.uniform(-.12, .12)), (w, d, h), STONE1 if r.random() < .5 else STONE2, .055, .05, 'd', rgb=np.array((1.0, .97, .90)) * r.uniform(.70, 1.02))
             z += .68
         nx, ny = layers[0]
         m.hit((cx * U, cy * U, Zq + .34), (nx * 1.12, ny * 1.08, .68))
