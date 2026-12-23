@@ -833,9 +833,14 @@ BEARS = ['alchemy set', 'still', 'cooking pot', 'scroll chest', 'crate', 'wide j
 def model(name): return 'Furniture'+''.join(w.capitalize() for w in name.split())
 
 
+# Things a player expects to pick up or roll away are the game's own and are never exported from here. These drawings stand in for them in our pictures.
+STAND_INS = {'flat basket': 'reed flat basket', 'tall jar': 'thorn tall jar', 'wide jar': 'thorn wide jar', 'lidded basket': 'thorn lidded basket', 'wide basket': 'thorn wide basket', 'crate': 'thorn crate', 'store barrel': 'thorn barrel', 'firewood': 'thorn firewood', 'short firewood': 'thorn short firewood'}
+MADE = [n for n in PIECES if n not in STAND_INS.values()]
+
+
 def write():
     from multiprocessing import Pool
-    with Pool(4) as p: R = p.map(entry, list(PIECES))
+    with Pool(4) as p: R = p.map(entry, MADE)
     TABLE.parent.mkdir(parents=True, exist_ok=True); TABLE.write_text(json.dumps(dict(about='Thorn\'s own furniture, measured off its models by cities/thorn/interior/furniture.py. `like`: the held piece whose place it takes; `made`: what was tried first.', pieces={n: e for n, e, _ in R}), separators=(',', ':'))+'\n')
     for n, e, c in R: print(f'{n:24} {c["triangles"]:5} triangles {c["shapes"]} shapes  {e["size"]}')
     big = [n for n, _, c in R if c['triangles'] > 4900 or c['shapes'] > 7]; print(len(R), 'pieces;', 'over budget:' if big else 'all in budget', *big)

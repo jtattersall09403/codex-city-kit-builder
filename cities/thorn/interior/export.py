@@ -61,7 +61,7 @@ def shell(c):
 
 
 @lru_cache
-def furnishings(): return {n: dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)) for n in furniture.PIECES for m in [build.merge_sheets(furniture.build(n))]}
+def furnishings(): return {n: dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)) for n in furniture.MADE for m in [build.merge_sheets(furniture.build(n))]}
 
 
 def furniture_model(n):
@@ -95,7 +95,7 @@ def job(k):
 def main(want):
     t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
     with Pool(4) as p:
-        bank.update(p.map(furniture_model, list(furniture.PIECES)))
+        bank.update(p.map(furniture_model, furniture.MADE))
         for k, row, P, F in p.imap_unordered(job, ks):
             rows[k] = row; placed[k] = P
             for n, (sig, blob, cnt, mats) in F.items():

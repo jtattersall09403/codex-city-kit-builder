@@ -42,7 +42,7 @@ def mesh(k):
     for r in f['things']:
         if 'pose' not in r or 'piece' not in r: continue
         n = r['piece']
-        if n not in bank: bank[n] = W.build(n) if n in W.PIECES else stand_in(n, P[n])
+        if n not in bank: bank[n] = W.build(W.STAND_INS.get(n, n)) if W.STAND_INS.get(n, n) in W.PIECES else stand_in(n, P[n])
         if bank[n] is not None:
             x, y, z, a = r['pose']; q = Mesh()
             for mat, rows in bank[n].parts.items(): q.parts[mat] = list(rows)
