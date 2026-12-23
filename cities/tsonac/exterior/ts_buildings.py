@@ -35,7 +35,7 @@ def main():
             a = np.array((np.cos(q['yaw']), np.sin(q['yaw'])))
             leaf = q['size'][0] if q.get('double') else B.K.LEAF[0]
             mid = np.array(q['pos'][:2]) + a * leaf / 2
-            doors.append(dict(wall=s, centre=r3((*mid, q['sill'])), clear_width=round(w, 2), clear_height=round(h, 2), leaves=2 if q.get('double') else 1, yaw=round(float(q['yaw']), 4)))
+            doors.append(dict(id=f'Tsonac/{k}.{len(doors) + 1}', hinge='left seen from outside' if not q.get('double') else 'both sides', wall=s, centre=r3((*mid, q['sill'])), clear_width=round(w, 2), clear_height=round(h, 2), leaves=2 if q.get('double') else 1, yaw=round(float(q['yaw']), 4)))
         wins = []
         for w in (w for w in c.windows if w['building'] == k):
             z = w['pos'][2]
@@ -59,7 +59,7 @@ def main():
         materials=[dict(name=n, metres=m, pixels=px, use=u) for n, m, px, u in (
             ('wall', 4, 2048, 'coursed grey-tan ashlar: every wall'), ('wallwet', 4, 2048, 'the same stone damp and mossy: quay, retaining walls near water'),
             ('trim', 4, 2048, 'painted serpent frieze, fret, fillets, dressed stone, stair strip, coping'), ('carve', 8, 2048, 'portal field, gate lintel, pier panels, medallions'),
-            ('flags', 4, 1024, 'worn wet paving: streets and porches'), ('roof', 4, 1024, 'rubbed roof slabs'), ('soil', 3, 1024, 'leaf mould: beds, planters, root rings'),
+            ('flags', 4, 2048, 'worn wet paving: streets and porches'), ('roof', 4, 1024, 'rubbed roof slabs'), ('soil', 3, 1024, 'leaf mould: beds, planters, root rings'),
             ('wood', 2, 1024, 'boards, beams, rope, log ends, woven reed'), ('vine', 2, 1024, 'hanging growth, cut out'), ('cloth', 1.5, 512, 'awnings, red and green stripe'), ('glow', 1, 256, 'lit reed lattice'))],
         pieces=['wall face with openings', 'stone reveal', 'plinth course', 'painted crown (fillet, frieze, cornice)', 'coping and corner posts', 'raised roof course', 'battered pier', 'painted beam', 'arch with voussoirs',
                 'door surround and leaf', 'window surround and lattice', 'arched lattice', 'stair flight', 'stair cheek', 'retaining wall and guard', 'kerb', 'planter', 'shop counter and shelves', 'awning', 'ceiling beams', 'chimney',

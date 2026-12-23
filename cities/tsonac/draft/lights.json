@@ -1,0 +1,1523 @@
+[
+{
+"id": "tsonac/860387d5ad02b188",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126885.7,
+143399.5,
+637.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/542b21917f3df44f",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126929.5,
+143541.3,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/af245e299214db96",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126929.5,
+144010.7,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/d0f3896692c1810f",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126905.0,
+144040.5,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/822b58a96acbfc46",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126457.0,
+144040.5,
+672.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/815827178ea2def6",
+"building": "TreeMindersHall",
+"kind": "lantern",
+"pos": [
+126610.7,
+143960.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/20714b6e488cfe8c",
+"building": "ListeningRoom",
+"kind": "lantern",
+"pos": [
+127384.9,
+143399.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/3fa6d2888a7736e7",
+"building": "ListeningRoom",
+"kind": "lantern",
+"pos": [
+127625.0,
+143912.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/56edfede6f496d59",
+"building": "ListeningRoom",
+"kind": "lantern",
+"pos": [
+127305.0,
+143912.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/323e87a598e51db9",
+"building": "DreamLodgings",
+"kind": "lantern",
+"pos": [
+125329.5,
+142864.0,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/367f1d0622c54ef8",
+"building": "DreamLodgings",
+"kind": "lantern",
+"pos": [
+125329.5,
+143152.0,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/61e692867f41ce2d",
+"building": "DreamLodgings",
+"kind": "lantern",
+"pos": [
+125297.0,
+143208.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/e852bf51ca6489fa",
+"building": "DreamLodgings",
+"kind": "lantern",
+"pos": [
+124817.0,
+143208.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/c090511961b91e95",
+"building": "DreamLodgings",
+"kind": "lantern",
+"pos": [
+124863.5,
+143192.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/656036c3c08e2f43",
+"building": "CarversHomes",
+"kind": "lantern",
+"pos": [
+123999.5,
+143320.5,
+637.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/7f39b40ce317b817",
+"building": "CarversHomes",
+"kind": "lantern",
+"pos": [
+123487.5,
+143320.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/f8ec908e68641ead",
+"building": "MarketHomes",
+"kind": "lantern",
+"pos": [
+127073.0,
+143016.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/3ed80b835f91cc0a",
+"building": "MarketHomes",
+"kind": "lantern",
+"pos": [
+126529.0,
+143016.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/7202244422263f11",
+"building": "MarketHomes",
+"kind": "lantern",
+"pos": [
+126866.7,
+143000.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/a4ba77476007b3e4",
+"building": "MarketHomes",
+"kind": "lantern",
+"pos": [
+126316.3,
+143000.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/89c8c76b74ef6c9e",
+"building": "ElderWest",
+"kind": "lantern",
+"pos": [
+123433.0,
+146391.5,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/ab12bbbfb33f4a83",
+"building": "ElderWest",
+"kind": "lantern",
+"pos": [
+123945.0,
+146391.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/b88673529bd78928",
+"building": "ElderWest",
+"kind": "lantern",
+"pos": [
+124097.5,
+146582.3,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/ff0ca6a6d12233e0",
+"building": "ElderEast",
+"kind": "lantern",
+"pos": [
+124574.4,
+146391.5,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/fd6bff3340d63901",
+"building": "ElderEast",
+"kind": "lantern",
+"pos": [
+125043.7,
+146391.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/615027a3ade6e37b",
+"building": "ElderEast",
+"kind": "lantern",
+"pos": [
+124432.5,
+146435.3,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/a40fb07a9b551843",
+"building": "HighWatch",
+"kind": "lantern",
+"pos": [
+124510.3,
+147607.5,
+1042.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/17366290dfdc298e",
+"building": "HighWatch",
+"kind": "lantern",
+"pos": [
+124979.6,
+147607.5,
+1042.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/5a21b4dc153d9860",
+"building": "HighWatch",
+"kind": "lantern",
+"pos": [
+125121.5,
+147849.5,
+1021.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/18cb0f443e4f71a1",
+"building": "MasonWest",
+"kind": "lantern",
+"pos": [
+126105.0,
+146327.5,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/c00b1138ecd63837",
+"building": "MasonWest",
+"kind": "lantern",
+"pos": [
+126553.0,
+146327.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/06013aa50b1ba8db",
+"building": "MasonWest",
+"kind": "lantern",
+"pos": [
+126913.5,
+146441.5,
+712.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/be258f168760b060",
+"building": "Forge",
+"kind": "lantern",
+"pos": [
+127265.0,
+146327.5,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/731356ebfed6c9f6",
+"building": "Forge",
+"kind": "lantern",
+"pos": [
+127745.0,
+146327.5,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/df9166c1378dc8b8",
+"building": "Forge",
+"kind": "lantern",
+"pos": [
+128017.5,
+146400.0,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/77b5e19a40942124",
+"building": "Forge",
+"kind": "lantern",
+"pos": [
+128017.5,
+146720.0,
+672.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/b18776c94eb34e1b",
+"building": "Forge",
+"kind": "fire",
+"pos": [
+127657.0,
+146530.9,
+587.7
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/a4c286e0f78fa31d",
+"building": "QuarryHouse",
+"kind": "lantern",
+"pos": [
+125801.0,
+147287.5,
+850.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/7242f2acb760eddc",
+"building": "QuarryHouse",
+"kind": "lantern",
+"pos": [
+126313.0,
+147287.5,
+850.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/38d86c1a76877069",
+"building": "QuarryHouse",
+"kind": "lantern",
+"pos": [
+126258.5,
+147335.5,
+829.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/30c2cbb34bccad0d",
+"building": "QuarryHouse",
+"kind": "lantern",
+"pos": [
+126609.5,
+147328.0,
+850.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/7b788f6e83206660",
+"building": "QuarryHouse",
+"kind": "lantern",
+"pos": [
+126609.5,
+147584.0,
+850.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/d1f3be7b9a7e6489",
+"building": "MasonEast",
+"kind": "lantern",
+"pos": [
+127525.7,
+147175.5,
+829.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/509ce2b44224f7f3",
+"building": "GamMeeshHouse",
+"kind": "lantern",
+"pos": [
+128147.6,
+147287.5,
+850.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/7f537cbff9db5ef7",
+"building": "GamMeeshHouse",
+"kind": "lantern",
+"pos": [
+128574.4,
+147287.5,
+850.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/e2273feac50f70b0",
+"building": "GamMeeshHouse",
+"kind": "lantern",
+"pos": [
+128434.5,
+147303.5,
+829.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/19771fa128a40c36",
+"building": "GamMeeshHouse",
+"kind": "lantern",
+"pos": [
+128593.5,
+147328.0,
+850.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/d3983cfceb78dfa0",
+"building": "GamMeeshHouse",
+"kind": "lantern",
+"pos": [
+128593.5,
+147584.0,
+850.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/814db8e4100cb9c3",
+"building": "QuarryBunks",
+"kind": "lantern",
+"pos": [
+125811.7,
+148119.5,
+1042.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/6d9e87c51f96c8ce",
+"building": "QuarryBunks",
+"kind": "lantern",
+"pos": [
+126366.4,
+148119.5,
+1042.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/f2443c3f0ae89393",
+"building": "QuarryBunks",
+"kind": "lantern",
+"pos": [
+126162.5,
+148135.5,
+1021.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/ddc182c04bf571da",
+"building": "CookRow",
+"kind": "lantern",
+"pos": [
+126745.0,
+148119.5,
+1042.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/b18c656124dbe0fe",
+"building": "CookRow",
+"kind": "lantern",
+"pos": [
+127193.0,
+148119.5,
+1042.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/800f1707be3b2b47",
+"building": "CookRow",
+"kind": "lantern",
+"pos": [
+127154.5,
+148167.5,
+1021.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/81aaa721e00ca79d",
+"building": "HuntersHouse",
+"kind": "lantern",
+"pos": [
+127922.5,
+148007.5,
+1021.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/4ae4770f7b8f3703",
+"building": "HuntersHouse",
+"kind": "lantern",
+"pos": [
+128337.5,
+148192.0,
+1042.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/1735ac287e8f20c0",
+"building": "HuntersHouse",
+"kind": "lantern",
+"pos": [
+128337.5,
+148512.0,
+1042.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/eb7c6ff7ac5d2328",
+"building": "CartStore",
+"kind": "lantern",
+"pos": [
+129209.0,
+147543.5,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/8bfcdb89cb5d6b5b",
+"building": "CartStore",
+"kind": "lantern",
+"pos": [
+129497.0,
+147543.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/4a45dc70e2ff8962",
+"building": "CartStore",
+"kind": "lantern",
+"pos": [
+129420.1,
+147559.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/c5277d8ad6ab5ce0",
+"building": "SmokeHouse",
+"kind": "lantern",
+"pos": [
+130021.7,
+147431.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/faf650877a07dc85",
+"building": "Wheelwright",
+"kind": "lantern",
+"pos": [
+130681.0,
+147543.5,
+658.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/88585102f66799c0",
+"building": "Wheelwright",
+"kind": "lantern",
+"pos": [
+130969.0,
+147543.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/047a17cb63462e6c",
+"building": "Wheelwright",
+"kind": "lantern",
+"pos": [
+131045.7,
+147591.5,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/5a49dbc43109f697",
+"building": "Wheelwright",
+"kind": "lantern",
+"pos": [
+131025.5,
+147584.0,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/5a442c0471b5ac84",
+"building": "Wheelwright",
+"kind": "lantern",
+"pos": [
+131025.5,
+147840.0,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/b6957af2d5f513bc",
+"building": "RaftStore",
+"kind": "lantern",
+"pos": [
+130905.0,
+146839.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/7a53d5a353d3ca65",
+"building": "RaftStore",
+"kind": "lantern",
+"pos": [
+131129.0,
+146839.5,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/58d17dbaf1303bc8",
+"building": "RaftStore",
+"kind": "lantern",
+"pos": [
+131153.5,
+146896.0,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/bbe89cb7fd0b174b",
+"building": "RaftStore",
+"kind": "lantern",
+"pos": [
+131153.5,
+147184.0,
+658.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/5f9087f079750495",
+"building": "RaftStore",
+"kind": "lantern",
+"pos": [
+130768.5,
+146972.9,
+637.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/eb171a1dd999a9d0",
+"building": "CarversYard",
+"kind": "lantern",
+"pos": [
+129651.7,
+146327.5,
+354.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/c8fdf94d4ab7e121",
+"building": "CarversYard",
+"kind": "lantern",
+"pos": [
+130206.3,
+146327.5,
+354.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2217a5db8339bc8f",
+"building": "CarversYard",
+"kind": "lantern",
+"pos": [
+130257.5,
+146384.0,
+354.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/e1345b0ae11753a4",
+"building": "CarversYard",
+"kind": "lantern",
+"pos": [
+130257.5,
+146672.0,
+354.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/9b1c57cc3065d26a",
+"building": "CarversYard",
+"kind": "lantern",
+"pos": [
+129844.7,
+146569.5,
+301.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/f01ea670a71899f0",
+"building": "CarversYard",
+"kind": "fire",
+"pos": [
+129961.0,
+146716.5,
+251.7
+],
+"radius": 560,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/5dea35fa3d57cbc1",
+"building": "CaravanHouse",
+"kind": "lantern",
+"pos": [
+128626.5,
+146087.5,
+509.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/83f6fcfa4ee64823",
+"building": "CaravanHouse",
+"kind": "lantern",
+"pos": [
+129041.5,
+146224.0,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/bbf84fe287fef5d1",
+"building": "CaravanHouse",
+"kind": "lantern",
+"pos": [
+129041.5,
+146448.0,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/8bd23d1621e0a23b",
+"building": "QuayHouse",
+"kind": "lantern",
+"pos": [
+128281.0,
+145239.5,
+530.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/fe115965ec7a2ae3",
+"building": "QuayHouse",
+"kind": "lantern",
+"pos": [
+128729.0,
+145239.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/1a1363d4ba697048",
+"building": "QuayHouse",
+"kind": "lantern",
+"pos": [
+128524.1,
+145287.5,
+509.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/df596d498c49843f",
+"building": "QuayHouse",
+"kind": "lantern",
+"pos": [
+128977.5,
+145269.3,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/29243a55f98fed81",
+"building": "QuayHouse",
+"kind": "lantern",
+"pos": [
+128977.5,
+145738.7,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/52825352d9db58e4",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+127987.7,
+143575.5,
+548.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/0f7997b8818914b7",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+128542.3,
+143575.5,
+548.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/40cea2f98f8469c6",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+128593.5,
+143616.0,
+548.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2c5d2038c9d263a7",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+128593.5,
+144128.0,
+548.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/0a2551bbeda67870",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+128542.3,
+144424.5,
+548.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/143eb31f8b382bc0",
+"building": "LowerMarket",
+"kind": "lantern",
+"pos": [
+127987.7,
+144424.5,
+548.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/f2ac832bf787d306",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+127705.0,
+142551.5,
+530.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/6570b5ab7391b64f",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+128153.0,
+142551.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/bdb7cafaffad7d63",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+128401.5,
+142570.7,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/660fcedb3b43e3a1",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+128401.5,
+142997.3,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/421d7085a779bd4e",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+128377.0,
+143016.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/ab663cef9353d1bf",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+127929.0,
+143016.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/a7a71e49ce92863b",
+"building": "FruitReturn",
+"kind": "lantern",
+"pos": [
+128159.5,
+142968.5,
+509.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/f050737a9c7fd696",
+"building": "LowWatch",
+"kind": "lantern",
+"pos": [
+128976.5,
+142486.5,
+509.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/222776cb47c632c6",
+"building": "ApothecaryStores",
+"kind": "lantern",
+"pos": [
+130001.5,
+142976.0,
+530.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/50a6964d42f82b35",
+"building": "ApothecaryStores",
+"kind": "lantern",
+"pos": [
+130001.5,
+143232.0,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/7687ef0a8d9a2e66",
+"building": "ApothecaryStores",
+"kind": "lantern",
+"pos": [
+129971.7,
+143272.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2273e8775fad6d8a",
+"building": "ApothecaryStores",
+"kind": "lantern",
+"pos": [
+129502.4,
+143272.5,
+530.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/0d1d5c79812f1336",
+"building": "ApothecaryStores",
+"kind": "lantern",
+"pos": [
+129554.7,
+143256.5,
+509.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/fcb9e4fdac2f6f97",
+"building": "SapSeller",
+"kind": "lantern",
+"pos": [
+130001.5,
+143744.0,
+274.9
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/537b5c6d987b5b20",
+"building": "SapSeller",
+"kind": "lantern",
+"pos": [
+130001.5,
+144256.0,
+274.9
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/11d908a7df9d73c4",
+"building": "SapSeller",
+"kind": "lantern",
+"pos": [
+129733.9,
+144408.5,
+253.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/ed7fee961c6d91e2",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+125864.2,
+144614.0,
+708.4
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/8014655e246223a5",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+125864.2,
+144922.0,
+708.4
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/59c5fe859f960512",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+124113.6,
+144376.0,
+1432.0
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/1bddb703d4b09579",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+124617.6,
+145160.0,
+1432.0
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/18b3c05f1e71e443",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+124617.6,
+144376.0,
+1432.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/5ccbf8376beb6559",
+"building": "Xanmeer",
+"kind": "brazier",
+"pos": [
+124113.6,
+145160.0,
+1432.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/daa4cd445291d57b",
+"building": "gate",
+"kind": "brazier",
+"pos": [
+125290.5,
+148521.6,
+1170.0
+],
+"radius": 462,
+"casts": true,
+"shadow": false
+},
+{
+"id": "tsonac/f22c2710c8b8b97b",
+"building": "gate",
+"kind": "brazier",
+"pos": [
+125479.5,
+148521.6,
+1170.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/2a8603e7ada1786f",
+"building": "gate",
+"kind": "brazier",
+"pos": [
+128637.0,
+142563.2,
+466.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+},
+{
+"id": "tsonac/e766aadc8eb9d28b",
+"building": "gate",
+"kind": "brazier",
+"pos": [
+128917.0,
+142563.2,
+466.0
+],
+"radius": 462,
+"casts": false,
+"shadow": false
+}
+]

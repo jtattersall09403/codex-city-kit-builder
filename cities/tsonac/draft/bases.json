@@ -1,0 +1,951 @@
+{
+"ARGTsoTreeMindersHall": {
+"edid": "ARGTsoTreeMindersHall",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoTreeMindersHall.nif",
+"obnd": [
+-488,
+-473,
+-35,
+487,
+389,
+588
+]
+},
+"ARGTsoListeningRoom": {
+"edid": "ARGTsoListeningRoom",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoListeningRoom.nif",
+"obnd": [
+-365,
+-328,
+-163,
+357,
+328,
+371
+]
+},
+"ARGTsoDreamLodgings": {
+"edid": "ARGTsoDreamLodgings",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoDreamLodgings.nif",
+"obnd": [
+-519,
+-328,
+-169,
+520,
+327,
+371
+]
+},
+"ARGTsoCarversHomes": {
+"edid": "ARGTsoCarversHomes",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCarversHomes.nif",
+"obnd": [
+-550,
+-326,
+-342,
+552,
+409,
+560
+]
+},
+"ARGTsoMarketHomes": {
+"edid": "ARGTsoMarketHomes",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoMarketHomes.nif",
+"obnd": [
+-582,
+-328,
+-263,
+665,
+327,
+518
+]
+},
+"ARGTsoElderWest": {
+"edid": "ARGTsoElderWest",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoElderWest.nif",
+"obnd": [
+-422,
+-314,
+-177,
+421,
+326,
+371
+]
+},
+"ARGTsoElderEast": {
+"edid": "ARGTsoElderEast",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoElderEast.nif",
+"obnd": [
+-473,
+-328,
+-35,
+390,
+327,
+560
+]
+},
+"ARGTsoHighWatch": {
+"edid": "ARGTsoHighWatch",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoHighWatch.nif",
+"obnd": [
+-395,
+-359,
+-437,
+390,
+359,
+710
+]
+},
+"ARGTsoMasonWest": {
+"edid": "ARGTsoMasonWest",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoMasonWest.nif",
+"obnd": [
+-488,
+-360,
+-35,
+486,
+360,
+588
+]
+},
+"ARGTsoForge": {
+"edid": "ARGTsoForge",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoForge.nif",
+"obnd": [
+-520,
+-359,
+-35,
+520,
+360,
+550
+]
+},
+"ARGTsoQuarryHouse": {
+"edid": "ARGTsoQuarryHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoQuarryHouse.nif",
+"obnd": [
+-551,
+-391,
+-35,
+552,
+296,
+371
+]
+},
+"ARGTsoMasonEast": {
+"edid": "ARGTsoMasonEast",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoMasonEast.nif",
+"obnd": [
+-360,
+-269,
+-35,
+359,
+294,
+525
+]
+},
+"ARGTsoGamMeeshHouse": {
+"edid": "ARGTsoGamMeeshHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGamMeeshHouse.nif",
+"obnd": [
+-359,
+-296,
+-35,
+332,
+294,
+588
+]
+},
+"ARGTsoQuarryBunks": {
+"edid": "ARGTsoQuarryBunks",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoQuarryBunks.nif",
+"obnd": [
+-456,
+-301,
+-436,
+456,
+328,
+751
+]
+},
+"ARGTsoCookRow": {
+"edid": "ARGTsoCookRow",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCookRow.nif",
+"obnd": [
+-486,
+-294,
+-437,
+485,
+296,
+498
+]
+},
+"ARGTsoHuntersHouse": {
+"edid": "ARGTsoHuntersHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoHuntersHouse.nif",
+"obnd": [
+-424,
+-441,
+-437,
+424,
+359,
+532
+]
+},
+"ARGTsoCartStore": {
+"edid": "ARGTsoCartStore",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCartStore.nif",
+"obnd": [
+-325,
+-391,
+-210,
+326,
+294,
+371
+]
+},
+"ARGTsoSmokeHouse": {
+"edid": "ARGTsoSmokeHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoSmokeHouse.nif",
+"obnd": [
+-359,
+-409,
+-267,
+358,
+327,
+617
+]
+},
+"ARGTsoWheelwright": {
+"edid": "ARGTsoWheelwright",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoWheelwright.nif",
+"obnd": [
+-328,
+-391,
+-357,
+327,
+294,
+371
+]
+},
+"ARGTsoRaftStore": {
+"edid": "ARGTsoRaftStore",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRaftStore.nif",
+"obnd": [
+-264,
+-326,
+-414,
+264,
+325,
+588
+]
+},
+"ARGTsoCarversYard": {
+"edid": "ARGTsoCarversYard",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCarversYard.nif",
+"obnd": [
+-457,
+-328,
+-83,
+455,
+325,
+550
+]
+},
+"ARGTsoCaravanHouse": {
+"edid": "ARGTsoCaravanHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCaravanHouse.nif",
+"obnd": [
+-459,
+-264,
+-68,
+449,
+261,
+560
+]
+},
+"ARGTsoQuayHouse": {
+"edid": "ARGTsoQuayHouse",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoQuayHouse.nif",
+"obnd": [
+-487,
+-392,
+-35,
+486,
+391,
+588
+]
+},
+"ARGTsoLowerMarket": {
+"edid": "ARGTsoLowerMarket",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoLowerMarket.nif",
+"obnd": [
+-453,
+-552,
+-35,
+456,
+552,
+377
+]
+},
+"ARGTsoFruitReturn": {
+"edid": "ARGTsoFruitReturn",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoFruitReturn.nif",
+"obnd": [
+-486,
+-360,
+-35,
+487,
+360,
+371
+]
+},
+"ARGTsoLowWatch": {
+"edid": "ARGTsoLowWatch",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoLowWatch.nif",
+"obnd": [
+-262,
+-261,
+-206,
+262,
+263,
+595
+]
+},
+"ARGTsoApothecaryStores": {
+"edid": "ARGTsoApothecaryStores",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoApothecaryStores.nif",
+"obnd": [
+-392,
+-296,
+-176,
+390,
+391,
+342
+]
+},
+"ARGTsoSapSeller": {
+"edid": "ARGTsoSapSeller",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoSapSeller.nif",
+"obnd": [
+-424,
+-423,
+-35,
+519,
+422,
+371
+]
+},
+"ARGTsoXanmeerNE": {
+"edid": "ARGTsoXanmeerNE",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoXanmeerNE.nif",
+"obnd": [
+-1249,
+-1195,
+0,
+1250,
+1194,
+1232
+]
+},
+"ARGTsoXanmeerNW": {
+"edid": "ARGTsoXanmeerNW",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoXanmeerNW.nif",
+"obnd": [
+-1054,
+-1195,
+0,
+1054,
+1194,
+1232
+]
+},
+"ARGTsoXanmeerSE": {
+"edid": "ARGTsoXanmeerSE",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoXanmeerSE.nif",
+"obnd": [
+-1249,
+-1194,
+0,
+1249,
+1195,
+1232
+]
+},
+"ARGTsoXanmeerSW": {
+"edid": "ARGTsoXanmeerSW",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoXanmeerSW.nif",
+"obnd": [
+-1054,
+-1194,
+0,
+1054,
+1195,
+1261
+]
+},
+"ARGTsoGround44": {
+"edid": "ARGTsoGround44",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround44.nif",
+"obnd": [
+-768,
+-672,
+0,
+768,
+673,
+75
+]
+},
+"ARGTsoGround45": {
+"edid": "ARGTsoGround45",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround45.nif",
+"obnd": [
+-704,
+-768,
+0,
+704,
+768,
+0
+]
+},
+"ARGTsoGround46": {
+"edid": "ARGTsoGround46",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround46.nif",
+"obnd": [
+-800,
+-710,
+0,
+800,
+710,
+456
+]
+},
+"ARGTsoGround54": {
+"edid": "ARGTsoGround54",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround54.nif",
+"obnd": [
+-769,
+-690,
+0,
+768,
+689,
+238
+]
+},
+"ARGTsoGround55": {
+"edid": "ARGTsoGround55",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround55.nif",
+"obnd": [
+-768,
+-832,
+0,
+768,
+832,
+203
+]
+},
+"ARGTsoGround56": {
+"edid": "ARGTsoGround56",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround56.nif",
+"obnd": [
+-961,
+-701,
+0,
+960,
+702,
+377
+]
+},
+"ARGTsoGround36": {
+"edid": "ARGTsoGround36",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround36.nif",
+"obnd": [
+-832,
+-817,
+-1,
+832,
+816,
+400
+]
+},
+"ARGTsoGround34": {
+"edid": "ARGTsoGround34",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround34.nif",
+"obnd": [
+-768,
+-160,
+0,
+768,
+161,
+75
+]
+},
+"ARGTsoGround35": {
+"edid": "ARGTsoGround35",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround35.nif",
+"obnd": [
+-640,
+-128,
+0,
+640,
+129,
+0
+]
+},
+"ARGTsoGround25": {
+"edid": "ARGTsoGround25",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround25.nif",
+"obnd": [
+-526,
+-1280,
+0,
+526,
+1280,
+847
+]
+},
+"ARGTsoGround26": {
+"edid": "ARGTsoGround26",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround26.nif",
+"obnd": [
+-548,
+-739,
+-1,
+548,
+739,
+69
+]
+},
+"ARGTsoGround24": {
+"edid": "ARGTsoGround24",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround24.nif",
+"obnd": [
+-525,
+-1312,
+0,
+525,
+1312,
+848
+]
+},
+"ARGTsoGround23": {
+"edid": "ARGTsoGround23",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround23.nif",
+"obnd": [
+-26,
+-82,
+0,
+26,
+82,
+327
+]
+},
+"ARGTsoGround33": {
+"edid": "ARGTsoGround33",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround33.nif",
+"obnd": [
+-689,
+-339,
+0,
+688,
+339,
+127
+]
+},
+"ARGTsoGround43": {
+"edid": "ARGTsoGround43",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround43.nif",
+"obnd": [
+-712,
+-356,
+0,
+712,
+355,
+127
+]
+},
+"ARGTsoGround53": {
+"edid": "ARGTsoGround53",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround53.nif",
+"obnd": [
+-768,
+-483,
+0,
+768,
+483,
+254
+]
+},
+"ARGTsoGround37": {
+"edid": "ARGTsoGround37",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround37.nif",
+"obnd": [
+-643,
+-674,
+0,
+644,
+674,
+548
+]
+},
+"ARGTsoGround47": {
+"edid": "ARGTsoGround47",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround47.nif",
+"obnd": [
+-801,
+-656,
+0,
+800,
+657,
+455
+]
+},
+"ARGTsoGround57": {
+"edid": "ARGTsoGround57",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround57.nif",
+"obnd": [
+-832,
+-595,
+-1,
+832,
+595,
+335
+]
+},
+"ARGTsoGround66": {
+"edid": "ARGTsoGround66",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround66.nif",
+"obnd": [
+-851,
+-693,
+-1,
+852,
+693,
+700
+]
+},
+"ARGTsoGround67": {
+"edid": "ARGTsoGround67",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround67.nif",
+"obnd": [
+-801,
+-494,
+0,
+800,
+495,
+661
+]
+},
+"ARGTsoGround76": {
+"edid": "ARGTsoGround76",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround76.nif",
+"obnd": [
+-613,
+-720,
+-1,
+612,
+721,
+1035
+]
+},
+"ARGTsoGround77": {
+"edid": "ARGTsoGround77",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround77.nif",
+"obnd": [
+-579,
+-291,
+0,
+579,
+291,
+119
+]
+},
+"ARGTsoGround65": {
+"edid": "ARGTsoGround65",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround65.nif",
+"obnd": [
+-737,
+-832,
+-1,
+736,
+832,
+380
+]
+},
+"ARGTsoGround64": {
+"edid": "ARGTsoGround64",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround64.nif",
+"obnd": [
+-768,
+-880,
+0,
+768,
+880,
+535
+]
+},
+"ARGTsoGround63": {
+"edid": "ARGTsoGround63",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround63.nif",
+"obnd": [
+-609,
+-576,
+0,
+609,
+576,
+79
+]
+},
+"ARGTsoGround74": {
+"edid": "ARGTsoGround74",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround74.nif",
+"obnd": [
+-543,
+-801,
+-1,
+543,
+801,
+756
+]
+},
+"ARGTsoGround73": {
+"edid": "ARGTsoGround73",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround73.nif",
+"obnd": [
+-228,
+-260,
+-1,
+228,
+260,
+643
+]
+},
+"ARGTsoGround75": {
+"edid": "ARGTsoGround75",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround75.nif",
+"obnd": [
+-543,
+-896,
+-1,
+543,
+896,
+549
+]
+},
+"ARGTsoHistRing": {
+"edid": "ARGTsoHistRing",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoHistRing.nif",
+"obnd": [
+-614,
+-614,
+0,
+614,
+614,
+122
+]
+},
+"ARGTsoSisterRing": {
+"edid": "ARGTsoSisterRing",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoSisterRing.nif",
+"obnd": [
+-225,
+-222,
+0,
+226,
+222,
+61
+]
+},
+"ARGTsoMudRing": {
+"edid": "ARGTsoMudRing",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoMudRing.nif",
+"obnd": [
+-328,
+-334,
+0,
+328,
+334,
+83
+]
+},
+"ARGTsoRaft": {
+"edid": "ARGTsoRaft",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoRaft.nif",
+"obnd": [
+-358,
+-147,
+0,
+357,
+148,
+43
+]
+},
+"ARGTsoCrane": {
+"edid": "ARGTsoCrane",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCrane.nif",
+"obnd": [
+-375,
+-185,
+0,
+375,
+185,
+478
+]
+},
+"ARGTsoCarversStone": {
+"edid": "ARGTsoCarversStone",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoCarversStone.nif",
+"obnd": [
+-346,
+-584,
+0,
+347,
+585,
+195
+]
+},
+"ARGTsoGateTselan": {
+"edid": "ARGTsoGateTselan",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGateTselan.nif",
+"obnd": [
+-240,
+-72,
+0,
+240,
+71,
+543
+]
+},
+"ARGTsoGateThorn": {
+"edid": "ARGTsoGateThorn",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGateThorn.nif",
+"obnd": [
+-285,
+-72,
+0,
+285,
+71,
+529
+]
+},
+"ARGTsoLinkMasonsLane": {
+"edid": "ARGTsoLinkMasonsLane",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoLinkMasonsLane.nif",
+"obnd": [
+-140,
+-134,
+0,
+140,
+134,
+228
+]
+},
+"ARGTsoLinkWaterStair": {
+"edid": "ARGTsoLinkWaterStair",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoLinkWaterStair.nif",
+"obnd": [
+-178,
+-192,
+0,
+178,
+192,
+230
+]
+},
+"ARGTsoLeaf": {
+"edid": "ARGTsoLeaf",
+"sig": "DOOR",
+"model": "Argonia\\Tsonac\\ARGTsoLeaf.nif",
+"obnd": [
+0,
+-6,
+0,
+84,
+6,
+163
+]
+},
+"ARGTsoLeafGreat": {
+"edid": "ARGTsoLeafGreat",
+"sig": "DOOR",
+"model": "Argonia\\Tsonac\\ARGTsoLeafGreat.nif",
+"obnd": [
+0,
+-8,
+0,
+55,
+8,
+227
+]
+}
+}

@@ -73,7 +73,7 @@
     {
      "level": 0,
      "floor": 7.086,
-     "roof": 11.543,
+     "roof": 11.643,
      "outline": [
       [
        -12.8,
@@ -95,8 +95,8 @@
     },
     {
      "level": 1,
-     "floor": 11.543,
-     "roof": 14.65,
+     "floor": 11.643,
+     "roof": 14.75,
      "outline": [
       [
        -11.886,
@@ -120,6 +120,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/TreeMindersHall.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       -2.926,
@@ -132,6 +134,8 @@
      "yaw": 0.0
     },
     {
+     "id": "Tsonac/TreeMindersHall.2",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -4.754,
@@ -248,8 +252,8 @@
       -27.794
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     },
@@ -260,8 +264,8 @@
       -27.794
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     },
@@ -272,8 +276,8 @@
       -25.6
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     },
@@ -284,8 +288,8 @@
       -23.406
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     },
@@ -296,8 +300,8 @@
       -23.406
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     },
@@ -308,8 +312,8 @@
       -25.6
      ],
      "width": 0.8,
-     "sill": 13.043,
-     "head": 14.143,
+     "sill": 13.143,
+     "head": 14.243,
      "arched": false,
      "upper": true
     }
@@ -379,9 +383,11 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/ListeningRoom.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
-      6.4,
+      4.206,
       -28.043,
       7.106
      ],
@@ -395,7 +401,7 @@
     {
      "wall": "S",
      "centre": [
-      3.352,
+      6.4,
       -28.343
      ],
      "width": 0.8,
@@ -554,6 +560,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/DreamLodgings.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -29.714,
@@ -835,6 +843,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/CarversHomes.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -42.057,
@@ -847,6 +857,8 @@
      "yaw": 3.1416
     },
     {
+     "id": "Tsonac/CarversHomes.2",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -49.371,
@@ -1225,6 +1237,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/MarketHomes.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -1.097,
@@ -1237,6 +1251,8 @@
      "yaw": 3.1416
     },
     {
+     "id": "Tsonac/MarketHomes.2",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       -8.96,
@@ -1508,6 +1524,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/ElderWest.1",
+     "hinge": "left seen from outside",
      "wall": "E",
      "centre": [
       -42.357,
@@ -1628,30 +1646,6 @@
      "head": 9.486,
      "arched": false,
      "upper": false
-    },
-    {
-     "wall": "W",
-     "centre": [
-      -53.029,
-      18.971
-     ],
-     "width": 1.7,
-     "sill": 7.986,
-     "head": 9.936,
-     "arched": true,
-     "upper": false
-    },
-    {
-     "wall": "W",
-     "centre": [
-      -53.029,
-      14.857
-     ],
-     "width": 1.7,
-     "sill": 7.986,
-     "head": 9.936,
-     "arched": true,
-     "upper": false
     }
    ],
    "chimney": null
@@ -1742,6 +1736,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/ElderEast.1",
+     "hinge": "left seen from outside",
      "wall": "W",
      "centre": [
       -36.271,
@@ -1796,6 +1792,42 @@
      "centre": [
       -26.514,
       16.914
+     ],
+     "width": 0.8,
+     "sill": 8.386,
+     "head": 9.486,
+     "arched": false,
+     "upper": false
+    },
+    {
+     "wall": "N",
+     "centre": [
+      -28.19,
+      21.029
+     ],
+     "width": 0.8,
+     "sill": 8.386,
+     "head": 9.486,
+     "arched": false,
+     "upper": false
+    },
+    {
+     "wall": "N",
+     "centre": [
+      -31.543,
+      21.029
+     ],
+     "width": 0.8,
+     "sill": 8.386,
+     "head": 9.486,
+     "arched": false,
+     "upper": false
+    },
+    {
+     "wall": "N",
+     "centre": [
+      -34.895,
+      21.029
      ],
      "width": 0.8,
      "sill": 8.386,
@@ -1976,6 +2008,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/HighWatch.1",
+     "hinge": "left seen from outside",
      "wall": "E",
      "centre": [
       -27.729,
@@ -2282,6 +2316,8 @@
    "roof_storey_is_a_room": true,
    "doors": [
     {
+     "id": "Tsonac/MasonWest.1",
+     "hinge": "left seen from outside",
      "wall": "E",
      "centre": [
       -2.129,
@@ -2457,7 +2493,7 @@
     {
      "level": 0,
      "floor": 7.086,
-     "roof": 11.493,
+     "roof": 11.693,
      "outline": [
       [
        1.829,
@@ -2479,19 +2515,19 @@
     },
     {
      "level": 1,
-     "floor": 11.493,
-     "roof": 13.6,
+     "floor": 11.693,
+     "roof": 13.8,
      "outline": [
       [
        2.56,
-       17.189
+       17.92
       ],
       [
-       9.143,
-       17.189
+       6.766,
+       17.92
       ],
       [
-       9.143,
+       6.766,
        20.48
       ],
       [
@@ -2507,60 +2543,36 @@
     {
      "wall": "S",
      "centre": [
-      4.206,
-      17.189
+      4.663,
+      17.92
      ],
      "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
-     "arched": false,
-     "upper": true
-    },
-    {
-     "wall": "S",
-     "centre": [
-      7.497,
-      17.189
-     ],
-     "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
+     "sill": 13.193,
+     "head": 14.293,
      "arched": false,
      "upper": true
     },
     {
      "wall": "E",
      "centre": [
-      9.143,
-      18.834
+      6.766,
+      19.2
      ],
      "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
+     "sill": 13.193,
+     "head": 14.293,
      "arched": false,
      "upper": true
     },
     {
      "wall": "N",
      "centre": [
-      7.497,
+      4.663,
       20.48
      ],
      "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
-     "arched": false,
-     "upper": true
-    },
-    {
-     "wall": "N",
-     "centre": [
-      4.206,
-      20.48
-     ],
-     "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
+     "sill": 13.193,
+     "head": 14.293,
      "arched": false,
      "upper": true
     },
@@ -2568,18 +2580,18 @@
      "wall": "W",
      "centre": [
       2.56,
-      18.834
+      19.2
      ],
      "width": 0.8,
-     "sill": 12.993,
-     "head": 14.093,
+     "sill": 13.193,
+     "head": 14.293,
      "arched": false,
      "upper": true
     }
    ],
    "chimney": [
-    12.983,
-    19.566
+    9.143,
+    18.651
    ]
   },
   {
@@ -2645,6 +2657,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/QuarryHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       -11.886,
@@ -2819,6 +2833,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/MasonEast.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       6.217,
@@ -3041,6 +3057,8 @@
    "roof_storey_is_a_room": true,
    "doors": [
     {
+     "id": "Tsonac/GamMeeshHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       19.2,
@@ -3298,6 +3316,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/QuarryBunks.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       -13.257,
@@ -3629,6 +3649,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/CookRow.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       0.914,
@@ -3842,6 +3864,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/HuntersHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       11.886,
@@ -4101,6 +4125,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/CartStore.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       33.28,
@@ -4252,6 +4278,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/SmokeHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       41.874,
@@ -4442,6 +4470,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/Wheelwright.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       56.503,
@@ -4640,6 +4670,8 @@
    "roof_storey_is_a_room": true,
    "doors": [
     {
+     "id": "Tsonac/RaftStore.1",
+     "hinge": "left seen from outside",
      "wall": "W",
      "centre": [
       54.243,
@@ -4809,19 +4841,19 @@
    "player_can_enter": true,
    "footprint": [
     [
-     32.0,
+     35.657,
      11.886
     ],
     [
-     46.629,
+     47.543,
      11.886
     ],
     [
-     46.629,
+     47.543,
      20.114
     ],
     [
-     32.0,
+     35.657,
      20.114
     ]
    ],
@@ -4839,22 +4871,22 @@
     {
      "level": 0,
      "floor": 2.286,
-     "roof": 6.993,
+     "roof": 7.193,
      "outline": [
       [
-       32.0,
+       35.657,
        14.171
       ],
       [
-       36.389,
+       40.046,
        14.171
       ],
       [
-       36.389,
+       40.046,
        20.114
       ],
       [
-       32.0,
+       35.657,
        20.114
       ]
      ]
@@ -4863,10 +4895,12 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/CarversYard.1",
+     "hinge": "left seen from outside",
      "wall": "E",
      "centre": [
-      36.089,
-      16.274,
+      39.746,
+      15.543,
       2.306
      ],
      "clear_width": 1.24,
@@ -4875,69 +4909,11 @@
      "yaw": 1.5708
     }
    ],
-   "windows": [
-    {
-     "wall": "N",
-     "centre": [
-      45.166,
-      20.114
-     ],
-     "width": 0.8,
-     "sill": 3.586,
-     "head": 4.686,
-     "arched": false,
-     "upper": false
-    },
-    {
-     "wall": "N",
-     "centre": [
-      42.24,
-      20.114
-     ],
-     "width": 0.8,
-     "sill": 3.586,
-     "head": 4.686,
-     "arched": false,
-     "upper": false
-    },
-    {
-     "wall": "N",
-     "centre": [
-      39.314,
-      20.114
-     ],
-     "width": 0.8,
-     "sill": 3.586,
-     "head": 4.686,
-     "arched": false,
-     "upper": false
-    },
-    {
-     "wall": "N",
-     "centre": [
-      36.389,
-      20.114
-     ],
-     "width": 0.8,
-     "sill": 3.586,
-     "head": 4.686,
-     "arched": false,
-     "upper": false
-    },
-    {
-     "wall": "N",
-     "centre": [
-      33.463,
-      20.114
-     ],
-     "width": 0.8,
-     "sill": 3.586,
-     "head": 4.686,
-     "arched": false,
-     "upper": false
-    }
-   ],
-   "chimney": null
+   "windows": [],
+   "chimney": [
+    42.057,
+    19.2
+   ]
   },
   {
    "id": "CaravanHouse",
@@ -5025,6 +5001,8 @@
    "roof_storey_is_a_room": true,
    "doors": [
     {
+     "id": "Tsonac/CaravanHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       21.943,
@@ -5259,6 +5237,8 @@
    "roof_storey_is_a_room": true,
    "doors": [
     {
+     "id": "Tsonac/QuayHouse.1",
+     "hinge": "left seen from outside",
      "wall": "S",
      "centre": [
       20.48,
@@ -5506,7 +5486,7 @@
     {
      "level": 0,
      "floor": 5.257,
-     "roof": 9.764,
+     "roof": 9.914,
      "outline": [
       [
        11.886,
@@ -5595,6 +5575,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/FruitReturn.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       17.371,
@@ -5764,19 +5746,19 @@
    "player_can_enter": true,
    "footprint": [
     [
-     29.257,
+     28.343,
      -43.886
     ],
     [
-     35.657,
+     34.743,
      -43.886
     ],
     [
-     35.657,
+     34.743,
      -37.486
     ],
     [
-     29.257,
+     28.343,
      -37.486
     ]
    ],
@@ -5797,19 +5779,19 @@
      "roof": 9.414,
      "outline": [
       [
-       29.257,
+       28.343,
        -43.886
       ],
       [
-       35.657,
+       34.743,
        -43.886
       ],
       [
-       35.657,
+       34.743,
        -37.486
       ],
       [
-       29.257,
+       28.343,
        -37.486
       ]
      ]
@@ -5841,11 +5823,13 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/LowWatch.1",
+     "hinge": "left seen from outside",
      "wall": "W",
      "centre": [
-      29.557,
+      28.643,
       -40.686,
-      5.335
+      5.277
      ],
      "clear_width": 1.24,
      "clear_height": 2.36,
@@ -5857,7 +5841,7 @@
     {
      "wall": "S",
      "centre": [
-      32.457,
+      31.543,
       -43.886
      ],
      "width": 1.7,
@@ -5869,7 +5853,7 @@
     {
      "wall": "N",
      "centre": [
-      34.057,
+      33.143,
       -37.486
      ],
      "width": 0.8,
@@ -5881,7 +5865,7 @@
     {
      "wall": "N",
      "centre": [
-      30.857,
+      29.943,
       -37.486
      ],
      "width": 0.8,
@@ -6052,6 +6036,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/ApothecaryStores.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       37.303,
@@ -6239,6 +6225,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/SapSeller.1",
+     "hinge": "left seen from outside",
      "wall": "N",
      "centre": [
       39.863,
@@ -6361,6 +6349,8 @@
    "roof_storey_is_a_room": false,
    "doors": [
     {
+     "id": "Tsonac/Xanmeer.1",
+     "hinge": "both sides",
      "wall": "E",
      "centre": [
       -18.889,
@@ -6543,9 +6533,9 @@
    ],
    "rect": [
     -1.829,
-    14.446,
+    12.069,
     1.829,
-    19.017
+    15.543
    ],
    "underside": 11.593,
    "top": 14.37,
@@ -6803,9 +6793,9 @@
   "QuayStairNorth": [
    {
     "rect": [
-     47.543,
-     15.086,
-     51.2,
+     31.086,
+     16.0,
+     34.743,
      16.914
     ],
     "z": 4.343
@@ -6969,6 +6959,42 @@
      10.971
     ],
     "z": 1.6
+   },
+   {
+    "rect": [
+     31.086,
+     10.057,
+     36.571,
+     11.886
+    ],
+    "z": 1.6
+   },
+   {
+    "rect": [
+     48.457,
+     10.971,
+     51.2,
+     21.029
+    ],
+    "z": 1.6
+   },
+   {
+    "rect": [
+     47.543,
+     10.971,
+     48.457,
+     11.886
+    ],
+    "z": 1.6
+   },
+   {
+    "rect": [
+     47.543,
+     20.114,
+     48.457,
+     21.029
+    ],
+    "z": 1.6
    }
   ]
  },
@@ -7048,9 +7074,9 @@
   {
    "street": "QuayStairNorth",
    "rect": [
-    47.543,
+    31.086,
     16.914,
-    51.2,
+    34.743,
     21.029
    ],
    "uphill": "N",
@@ -7060,10 +7086,10 @@
   {
    "street": "QuayStairNorth",
    "rect": [
-    47.543,
-    10.971,
-    51.2,
-    15.086
+    31.086,
+    11.886,
+    34.743,
+    16.0
    ],
    "uphill": "N",
    "foot": 1.6,
@@ -7170,10 +7196,22 @@
    "rect": [
     36.571,
     10.971,
-    46.629,
+    47.543,
     11.886
    ],
    "uphill": "N",
+   "foot": 1.6,
+   "head": 2.286
+  },
+  {
+   "street": "Cargo",
+   "rect": [
+    47.543,
+    11.886,
+    48.457,
+    20.114
+   ],
+   "uphill": "W",
    "foot": 1.6,
    "head": 2.286
   }
@@ -7206,7 +7244,7 @@
   {
    "name": "flags",
    "metres": 4,
-   "pixels": 1024,
+   "pixels": 2048,
    "use": "worn wet paving: streets and porches"
   },
   {

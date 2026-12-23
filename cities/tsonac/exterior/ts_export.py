@@ -1,0 +1,293 @@
+"""Tsonac as Skyrim SE files and draft records, in the form skyrim-argonia's kit intake reads.
+
+    python cities/tsonac/exterior/ts_export.py [OUT]      OUT defaults to work/Tsonac/ProjectDraft
+
+Writes Data/ (models, textures), LOD/, bases.json, refs/, interactions.json, reservations.json, lights.json, LAND.npz,
+registration.json, integration.json, counts.json; and copies every record (no model, no texture) to cities/tsonac/draft/.
+Needs nifly built (NIFLY names its folder). About a minute and a half.
+"""
+import hashlib, json, math, shutil, sys, time
+from collections import Counter, defaultdict
+from pathlib import Path
+import numpy as np
+from shapely import Polygon, box, unary_union
+from shapely.geometry.polygon import orient
+import ts_build as B
+import ts_plan as T
+from lean import Mesh, shade, axes
+from ts_scene import place_doors
+ROOT = B.HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'kits/core'))
+from lite import nif, dds
+from scipy.spatial import ConvexHull
+
+ANCHOR = np.array((127017., 145408., 0.))       # place `tsonac` in skyrim-argonia's records; the sea stands at 0
+CELL, UNIT, NS = 4096, 70., 'tsonac'
+FOLDER = 'Argonia\\Tsonac'
+GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
+LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
+             roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'),
+             glow=dict(gloss=30, spec=.3, glow=1.1), soil=dict(gloss=18, spec=.2, solid='dirt'))
+
+
+def tile(p):
+    """A third of a cell, on the world's own cell lines."""
+    return tuple(np.floor((np.asarray(p[:2]) * UNIT + ANCHOR[:2]) / (CELL / 3)).astype(int))
+
+
+def merge_flat(slabs):
+    """Floor triangles as few convex plates (outline, height)."""
+    by = defaultdict(list)
+    for s in slabs:
+        for t in np.asarray(s).reshape(-1, 3, 3):
+            if np.ptp(t[:, 2]) > .01:
+                by[None].append(t)
+            else:
+                by[round(float(t[0, 2]), 2)].append(Polygon(t[:, :2]))
+    out = [(t, None) for t in by.pop(None, [])]
+    for z, ps in by.items():
+        ps = [p for p in ps if p.area > .02]
+        while ps:
+            p = ps.pop(0)
+            grown = True
+            while grown:
+                grown = False
+                for i, q in enumerate(ps):
+                    u = p.union(q)
+                    if u.geom_type == 'Polygon' and u.convex_hull.area - u.area < .004 * u.area + 1e-4:
+                        p = u.convex_hull; ps.pop(i); grown = True
+                        break
+            out.append((np.array(p.simplify(.01).exterior.coords)[:-1], z))
+    return out
+
+
+def solids(boxes, plates, o):
+    """Boxes that only turn about the upright stay boxes; the rest are hulls. Floors are plates 0.4 m thick."""
+    bs, hs = [], []
+    for c, s, A in boxes:
+        if min(s) < .02:
+            continue
+        if abs(A[2, 2]) > .9999:
+            bs.append([*(np.asarray(c) - o), *s, math.atan2(A[1, 0], A[0, 0])])
+        else:
+            v = np.array([(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]) * s
+            hs.append(v @ np.asarray(A).T + c - o)
+    for p, z in plates:
+        if z is None:
+            hs.append(np.concatenate((p, p - (0, 0, .4))) - o)
+        else:
+            hs.append(np.concatenate((np.column_stack((p, np.full(len(p), z))), np.column_stack((p, np.full(len(p), z - .4))))) - o)
+    return bs, hs
+
+
+def pieces(c):
+    """{key: (origin, parts, boxes, plates)} in city metres: one a building; streets by tile; the pyramid in quarters."""
+    acc = {}
+
+    def put(key, arrays=None, boxes=(), plates=()):
+        q = acc.setdefault(key, [defaultdict(list), [], []])
+        for m, a in (arrays or {}).items():
+            q[0][m].append(a)
+        q[1] += boxes; q[2] += plates
+    for name, m in c.mesh.items():
+        if name.startswith('Leaf'):
+            continue
+        ground = name.startswith(GROUND)
+        if ground or name == 'Xanmeer':
+            f = (lambda p: 'Ground_%d_%d' % tuple(np.array(tile(p)) - tile((0, 0)) + 5)) if ground else (lambda p: 'Xanmeer' + 'SN'[int(p[1] > T.PYR['y'])] + 'WE'[int(p[0] > -34)])
+            for mat, a in m.arrays().items():
+                k = np.array([f(p) for p in a[..., :3].mean(1)])
+                for u in np.unique(k):
+                    put(str(u), {mat: a[k == u]})
+            for b in m.boxes:
+                put(f(b[0]), boxes=[b])
+            if ground:          # cut floors on the tile lines too
+                for p, z in merge_flat(m.slabs):
+                    if z is None:
+                        put(f(p.mean(0)), plates=[(p, z)]); continue
+                    g = Polygon(p)
+                    x0, y0, x1, y1 = g.bounds
+                    for i in range(tile((x0, y0))[0], tile((x1, y1))[0] + 1):
+                        for j in range(tile((x0, y0))[1], tile((x1, y1))[1] + 1):
+                            t = CELL / 3 / UNIT
+                            w = g.intersection(box(i * t - ANCHOR[0] / UNIT, j * t - ANCHOR[1] / UNIT, (i + 1) * t - ANCHOR[0] / UNIT, (j + 1) * t - ANCHOR[1] / UNIT))
+                            if w.geom_type == 'Polygon' and w.area > .02:
+                                q = np.array(w.exterior.coords)[:-1]
+                                put(f((*w.centroid.coords[0], z)), plates=[(q, z)])
+            else:
+                for p, z in merge_flat(m.slabs):
+                    put(f((*np.mean(p[:, :2], 0), 0)), plates=[(p, z)])
+        else:
+            put(name, m.arrays(), m.boxes, merge_flat(m.slabs))
+    out = {}
+    for k, (a, b, p) in acc.items():
+        a = {m: np.concatenate(v) for m, v in a.items()}
+        if not a:       # collision whose picture fell in another tile
+            out[k] = (None, {}, b, p); continue
+        q = np.concatenate([v[..., :3].reshape(-1, 3) for v in a.values()])
+        o = np.array((*((q.min(0) + q.max(0)) / 2)[:2], q[:, 2].min()))
+        if k in T.BUILD:
+            r = T.m2(T.BUILD[k]['rect']); o = np.array(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, T.BUILD[k]['floor']))
+        out[k] = (np.round(o * UNIT) / UNIT, a, b, p)
+    return out
+
+
+def merged(a, o):
+    return {m: (v[..., :3] - o, np.dstack((v[..., 6], 1 - v[..., 7])), v[..., 8:11].clip(0, 1), v[..., 3:6]) for m, v in a.items()}
+
+
+def bounds(parts):
+    p = np.concatenate([v[0].reshape(-1, 3) for v in parts.values()]) * UNIT
+    return [*np.floor(p.min(0)).astype(int).tolist(), *np.ceil(p.max(0)).astype(int).tolist()]
+
+
+def ident(*k):
+    return NS + '/' + hashlib.sha256('/'.join(map(str, k)).encode()).hexdigest()[:16]
+
+
+SECTION = {**{k: v['district'] for k, v in T.BUILD.items()}, 'Xanmeer': 'council', 'HistRing': 'council', 'SisterRing': 'dream', 'MudRing': 'quay', 'Raft': 'quay', 'Crane': 'quay',
+           'CarversStone': 'quay', 'GateTselan': 'hill', 'GateThorn': 'market', 'Link_MasonsLane': 'masons', 'Link_WaterStair': 'quay'}
+
+
+def lights(lamps):
+    """Which lamps cast light: fires first, then lanterns kept apart, so no spot has more than six and the heaviest square stays inside Skyrim's own count."""
+    rows = [dict(l, radius=8. if l['kind'] == 'fire' else 6.6) for l in lamps]
+    chosen = []
+    for gap in (13., 11., 9.):
+        for i, l in enumerate(sorted(rows, key=lambda l: l['kind'] != 'fire')):
+            if len(chosen) >= 28:
+                break
+            if not any(l is q for q in chosen) and all(math.dist(l['pos'], q['pos']) > gap for q in chosen):
+                chosen.append(l)
+    for l in rows:
+        l['light'] = any(l is q for q in chosen)
+    P = np.array([l['pos'] for l in chosen]); R = np.array([l['radius'] for l in chosen])
+    worst = max(int((np.linalg.norm(P - p, axis=1) < R).sum()) for p in np.array([l['pos'] for l in rows]))
+    return rows, dict(fittings=len(rows), lights=len(chosen), mostAtOneSpot=worst)
+
+
+def land_patch(out):
+    """The ground on the world's own samples, row zero north, in eight-unit steps, with a blend weight."""
+    lo = np.floor((ANCHOR[:2] + (-110 * UNIT, -100 * UNIT)) / 128).astype(int); hi = np.ceil((ANCHOR[:2] + (110 * UNIT, 110 * UNIT)) / 128).astype(int)
+    xx, yy = np.arange(lo[0], hi[0] + 1) * 128, np.arange(hi[1], lo[1] - 1, -1) * 128
+    X, Y = np.meshgrid((xx - ANCHOR[0]) / UNIT, (yy - ANCHOR[1]) / UNIT)
+    z = np.array([[B.land(x, y) for x, y in zip(a, b)] for a, b in zip(X, Y)])
+    n = B.natural(X, Y)
+    from scipy.ndimage import distance_transform_edt
+    moved = np.abs(z - n) * UNIT >= 8
+    w = np.clip(1 - (distance_transform_edt(~moved) - 1) / 6, 0, 1)
+    h = np.round(z * UNIT / 8) * 8
+    assert max(abs(np.diff(h, axis=a)).max() for a in (0, 1)) <= 127 * 8
+    np.savez_compressed(out / 'LAND.npz', z=h.astype('f4'), weight=w.astype('f4'), x=xx, y=yy)
+    return dict(samples=int(moved.sum()), highest_fill=round(float((z - n).max()), 2), deepest_cut=round(float((z - n).min()), 2), size=list(h.shape))
+
+
+def main(out=None):
+    t0 = time.time()
+    out = Path(out or ROOT / 'work/Tsonac/ProjectDraft')
+    for d in ('Data/meshes', 'LOD', 'refs'):
+        shutil.rmtree(out / d, ignore_errors=True)
+    (out / 'refs').mkdir(parents=True)
+    near, far = B.city(), B.city(1)
+    X, Y = np.meshgrid(np.arange(-90, 91, 2.), np.arange(-80, 81, 2.))
+    H = np.array([[B.land(x, y) for x, y in zip(a, b)] for a, b in zip(X, Y)])
+    P = np.dstack((X, Y, H)); a, b, c_, d = P[:-1, :-1], P[:-1, 1:], P[1:, 1:], P[1:, :-1]
+    ground = np.concatenate((np.stack((a, b, c_), 2).reshape(-1, 3, 3), np.stack((a, c_, d), 2).reshape(-1, 3, 3)))
+    shade([m for k, m in near.mesh.items() if k[:4] != 'Leaf'] + [place_doors(near)], ground)
+    for m in far.mesh.values():
+        for k in list(m.tri):
+            for q in m.tri[k]:
+                q[..., 8:11] *= .82
+    print('built and shaded', round(time.time() - t0, 1), 's', flush=True)
+    models, bases, refs, table, doors = [], {}, [], {}, []
+    N = pieces(near)
+    stray = [b for o, a, bs, ps in N.values() if o is None for b in bs]
+    for k, (o, a, bs, ps) in N.items():
+        if o is None:
+            continue
+        key = 'ARGTso' + k.replace('_', '')
+        near_boxes = bs + ([b for b in stray if min(N, key=lambda q: 1e9 if N[q][0] is None else math.dist(N[q][0][:2], b[0][:2])) == k] if stray else [])
+        boxes, hulls = solids(near_boxes, ps, o)
+        parts = merged(a, o)
+        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=boxes, hulls=hulls))
+        bases[key] = dict(edid=key, sig='STAT', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
+        table[key] = dict(area=round(float(sum(np.linalg.norm(np.cross(v[0][:, 1] - v[0][:, 0], v[0][:, 2] - v[0][:, 0]), axis=1).sum() / 2 for v in parts.values())), 1), boxes=len(boxes), hulls=len(hulls))
+        refs.append((k, key, o, 0., 'Tsonac/' + SECTION.get(k, 'streets')))
+    # leaves: the city's own, and the pyramid's pair as models of their own size
+    K = B.K
+    leaf = near.mesh['Leaf']
+    pair = next(d for d in near.doors if d.get('double'))
+    great = Mesh('great'); great.add(leaf, scale=(pair['size'][0] / 2 / K.LEAF[0], 1.4, pair['size'][1] / K.LEAF[1]))
+    for key, m in (('ARGTsoLeaf', leaf), ('ARGTsoLeafGreat', great)):
+        o = np.zeros(3); parts = merged(m.arrays(), o); boxes, hulls = solids(m.boxes, (), o)
+        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=boxes, hulls=hulls))
+        bases[key] = dict(edid=key, sig='DOOR', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
+        table[key] = dict(area=0, boxes=len(boxes), hulls=0)
+    count = Counter()
+    for d in near.doors:
+        count[d['name']] += 1
+        slot = f"{d['name']}.{count[d['name']]}"
+        A = axes(d['yaw'])
+        leaves = [('ARGTsoLeaf', np.array(d['pos']), d['yaw'], '')] if not d.get('double') else [
+            ('ARGTsoLeafGreat', np.array(d['pos']), d['yaw'], 'a'), ('ARGTsoLeafGreat', np.array(d['pos']) + A @ (d['size'][0], 0, 0), d['yaw'] + math.pi, 'b')]
+        for key, p, yaw, s in leaves:
+            refs.append((f'door/{slot}{s}', key, p, yaw, 'Tsonac/' + SECTION[d['name']]))
+            if s != 'b':
+                doors.append(dict(slot='Tsonac/' + slot, id=ident('door', slot + s), sig='DOOR', base=key, building=d['name'], role='entry', kind='pair' if s else 'entry', partner=ident('door', slot + 'b') if s else None,
+                                  hinge='left seen from outside', pos=(ANCHOR + p * UNIT).round(3).tolist(), yaw=round(-yaw, 5), cell=np.floor((ANCHOR + p * UNIT)[:2] / CELL).astype(int).tolist(), project_ref_id=None, space_id=None))
+    # far cuts, for whatever is over 512 units long
+    lod, lodmodels = [], []
+    F = pieces(far)
+    for k, (o, *_r) in N.items():
+        if o is None or k not in F or not F[k][1]:
+            continue
+        key = 'ARGTso' + k.replace('_', ''); bd = bases[key]['obnd']
+        if max(bd[3] - bd[0], bd[4] - bd[1], bd[5] - bd[2]) <= 512:
+            continue
+        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'glow', 'wood')}
+        if a:
+            lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', parts=merged(a, o)))
+            lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=int(sum(map(len, a.values())))))
+    for r in out.glob('Data/textures/**/*.dds'):
+        pass
+    got = nif.write(models, FOLDER, LOOKS)
+    far_got = nif.write(lodmodels, FOLDER, LOOKS)
+    print('models', len(models), 'lod', len(lodmodels), round(time.time() - t0, 1), 's', flush=True)
+    tex = dds.pack(ROOT / 'work/ts/maps', out / 'Data/textures/Argonia/Tsonac', sorted(LOOKS))
+    print('textures', len(tex), round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), 'MB', round(time.time() - t0, 1), 's', flush=True)
+    rows = defaultdict(list)
+    for k, key, p, yaw, sec in refs:
+        w = (ANCHOR + np.asarray(p) * UNIT).round(4).tolist(); cell = [math.floor(v / CELL) for v in w[:2]]; i = ident(*k.split('/'))
+        rows[cell[1]].append(dict(id=i, base='ArgoniaOwn.esp:' + key, model=bases[key]['model'], cell=cell, x=w[0], y=w[1], z=w[2], pos=w, rx=0, ry=0, rz=round(-yaw, 6), rot=[0, 0, round(-yaw, 6)], scale=1, section=sec, what=k))
+    for cy, q in rows.items():
+        (out / f'refs/cy{cy:+04d}.jsonl').write_text(''.join(json.dumps(r, separators=(',', ':')) + '\n' for r in sorted(q, key=lambda r: (r['cell'], r['id']))))
+    world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
+    lamp, light_count = lights(near.lamps)
+    (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
+    res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
+    (out / 'reservations.json').write_text(json.dumps(res, indent=0))
+    (out / 'interactions.json').write_text(json.dumps(doors, indent=0)); (out / 'bases.json').write_text(json.dumps(bases, indent=0))
+    (out / 'LOD').mkdir(exist_ok=True); (out / 'LOD/lod.json').write_text(json.dumps(lod, indent=0))
+    ground_ = land_patch(out)
+    (out / 'registration.json').write_text(json.dumps({'Tsonac': dict(id=NS, project=ANCHOR.tolist(), built=[0, 0], applied_m=[0, 0, 0])}, indent=1))
+    # -- what it costs
+    pieces_ = {k: dict(**got[k], **table[k], lod=far_got.get(k + '_lod_0', {}).get('triangles')) for k in table}
+    cells = defaultdict(Counter)
+    for q in rows.values():
+        for r in q:
+            g = got[r['base'].split(':')[1]]; cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
+    total = sum(cells.values(), Counter())
+    counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs), doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), lamps=light_count, land=ground_,
+                  heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] for q in lod), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
+    (out / 'counts.json').write_text(json.dumps(counts, indent=1))
+    (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
+    keep = B.HERE.parent / 'draft'
+    shutil.rmtree(keep, ignore_errors=True); keep.mkdir()
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+        shutil.copy(out / f, keep / f)
+    shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
+    print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])
