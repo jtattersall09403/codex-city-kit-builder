@@ -13,6 +13,7 @@ takes the 'end' row, one square a beam. A round post takes a 'beam' row, U up th
 """
 from dataclasses import dataclass, replace
 import numpy as np
+from . import field
 from PIL import Image
 from scipy import ndimage as ndi
 
@@ -34,6 +35,7 @@ class Wood:
     tool: str = 'sawn'                  # how the BEAMS were faced: sawn, adze or planed
     joints: bool = True                 # boards are butted and pegged once in 2 m
     moss: float = 0.                    # green in the joints and hollows, 0 to 1
+    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
     seed: int = 1
 
 
@@ -203,7 +205,7 @@ def timber(look=Wood(), n=1024, metres=METRES, table=ROWS):
                 q *= (1.05 - .14 * scoop)[..., None]
             elif look.tool == 'sawn':
                 f = Field(look.seed + 78 + a, n, metres)
-                g += .16 * np.sin((u[None] + .012 * f(2, 3)[:m]) * TAU * 90) * soft(f(4, 6)[:m] + .4)
+                g += .05 * np.sin((u[None] + .012 * f(2, 3)[:m]) * TAU * 90) * soft(f(4, 6)[:m] + .4)
         t *= .4 + .6 * e
         if look.moss:
             f = Field(look.seed + 79 + a, n, metres)
@@ -214,7 +216,7 @@ def timber(look=Wood(), n=1024, metres=METRES, table=ROWS):
         c[a:b], h[a:b], s[a:b] = q, g, t
     c = (c / 255).clip(.004, 1)
     c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
-    return c.astype('f4'), (h * .001).astype('f4'), s.astype('f4'), metres
+    return *field.develop(c.astype('f4'), (h * .001).astype('f4'), s.astype('f4'), metres, 'wood', look.depth), metres
 
 
 def of(look, **change):

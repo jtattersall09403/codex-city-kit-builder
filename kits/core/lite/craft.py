@@ -103,8 +103,9 @@ def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1
             n = N[j]
             t2 = q if i % 2 == 0 else r
             d2 = t2 * (1 if j in (0, 1) else -1) * e
-            v2 = vb - (vb - va) * min(1., 1.3 * e / wide)       # the picture folds back over the arris, at its own scale
-            _quad(m, stock.mat, [D + d2, C + d2, C - d, D - d], [(u1, v2), (u1 + L / k, v2), uv[2], uv[3]], np.asarray(col) * 1.06 if np.ndim(col) == 0 else col, [n, n, N[i], N[i]])
+            v2 = vb - (vb - va) * min(1., 1.3 * e / wide)       # its own strip of the same row, slid along: a mirrored knot shows
+            u2 = u1 + .43
+            _quad(m, stock.mat, [D + d2, C + d2, C - d, D - d], [(u2, v2), (u2 + L / k, v2), (u2 + L / k, vb), (u2, vb)], np.asarray(col) * 1.06 if np.ndim(col) == 0 else col, [n, n, N[i], N[i]])
     if end not in stock.rows and row in stock.whole:        # a metal bar is cut square and dressed: no end grain to show
         end = 'worn' if 'worn' in stock.rows else row
     if end in stock.rows:

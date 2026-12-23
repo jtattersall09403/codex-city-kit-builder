@@ -118,3 +118,18 @@ def test_cut_outs_keep_colour_under_the_cut():
         assert .15 < (a > .5).mean() < .95
         assert np.abs(r[0][a < .5].mean(0) - r[0][a > .5].mean(0)).max() < .15
     assert len(leaf.CELLS) == 8 and all(0 <= v <= 1 for c in leaf.CELLS.values() for v in c)
+
+
+def test_develop_gives_a_flat_pale_sheet_skyrims_depth_and_keeps_its_hue():
+    h = field.noise(3, 4, 60, 1.2, shape=(256, 256)) * .0008
+    c = np.full((256, 256, 3), (.45, .36, .25), 'f4') * (1 + .04 * field.noise(4, 4, 60, shape=(256, 256)))[..., None]
+    s = np.full((256, 256), .13, 'f4')
+    for kind, (want, lean, cap) in field.LIKE.items():
+        c2, h2, s2 = field.develop(c, h, s, 2., kind)
+        y = c2 @ np.array([.2126, .7152, .0722])
+        t = 1.055 * np.maximum(y, .0031308) ** (1 / 2.4) - .055
+        assert np.median(t) * 255 <= cap + 2 and t.std() / t.mean() > .45 * want
+        assert h2.std() >= h.std() and s2.std() > .01
+        assert np.abs(c2 / y[..., None] - c / (c @ np.array([.2126, .7152, .0722]))[..., None]).max() < .02
+        assert seam(c2) <= 1.3
+        assert field.develop(c, h, s, 2., kind, 0)[0] is c
