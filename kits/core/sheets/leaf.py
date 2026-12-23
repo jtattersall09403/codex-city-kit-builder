@@ -1,0 +1,159 @@
+"""Leaves for every city, cut out of one sheet: a bush, a fern, tall grass, a palm frond, a flowering climber, ivy and two
+hanging curtains. Eight cells, one draw however many plants stand together.
+
+    from sheets import leaf
+    colour, height, shine, metres, alpha = leaf.leaf(leaf.Leaf(low=(52, 74, 34), high=(120, 140, 66)))
+    u0, v0, u1, v1 = leaf.CELLS['fern']             # v from the sheet's TOP; roots at v1, and at v0 for what hangs
+
+From Thorn's streets (the plants, the flowers) and Tsonac's (the curtains, the colour that runs on under the cut).
+* Every leaf has its own depth: deep ones dark, near ones pale. A flat green cut-out never looks full.
+* Light must pass through: use a two sided material, and point the card's normals up and outward from the plant.
+* A Hist is never made here, and not a wild tree either: the game's own are used.
+"""
+from dataclasses import dataclass, replace
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+from .field import noise
+from .masonry import lin
+
+METRES = 2.
+CELLS = {k: (i % 4 / 4, i // 4 / 2, i % 4 / 4 + .25, i // 4 / 2 + .5) for i, k in enumerate(
+    ('bush', 'fern', 'grass', 'palm', 'flower', 'ivy', 'curtain', 'beard'))}
+HANG = ('flower', 'ivy', 'curtain', 'beard')
+
+
+@dataclass(frozen=True)
+class Leaf:
+    low: tuple = (50, 70, 32)           # deep, shaded leaves
+    high: tuple = (124, 142, 66)        # near, sunlit leaves
+    stem: tuple = (84, 66, 44)
+    bloom: tuple = (196, 60, 96)
+    tip: tuple = (150, 132, 74)         # dry ends
+    broad: float = 1.                   # width of the leaves: .6 for a dry place, 1.6 for a swamp
+    full: float = 1.                    # how many
+    dry: float = .15                    # share of dry leaves
+    flowers: float = .5
+    seed: int = 1
+
+
+of = replace
+
+
+def leaf(look=Leaf(), n=1024):
+    k = 2 * n
+    r = np.random.default_rng(look.seed * 100 + 17)
+    col, cut, deep = Image.new('RGB', (k, k), look.low), Image.new('L', (k, k), 0), Image.new('L', (k, k), 0)
+    D = [ImageDraw.Draw(i) for i in (col, cut, deep)]
+    low, high, tip = [np.array(c, float) for c in (look.low, look.high, look.tip)]
+
+    def tone(z, dry=True):
+        c = low + (high - low) * z ** 1.2
+        if dry and r.random() < look.dry:
+            c = c * .4 + tip * .6 * (.6 + .5 * z)
+        return np.clip(c * r.uniform(.88, 1.12), 0, 255)
+
+    def blade(x, y, a, L, w, z, c=None, bend=0., box=None):
+        """A pointed leaf from its foot, with a lit half and a rib. Pixels of the double sheet; a: 0 right, 90 degrees down."""
+        w = w * look.broad
+        t = np.array((0, .18, .42, .70, 1.))
+        m = np.array((.12, .75, 1., .62, 0)) * w
+        ang = a + bend * t
+        px, py = x + L * t * np.cos(ang), y + L * t * np.sin(ang)
+        nx, ny = -np.sin(ang), np.cos(ang)
+        up = [(px[i] + nx[i] * m[i], py[i] + ny[i] * m[i]) for i in range(5)]
+        dn = [(px[i] - nx[i] * m[i], py[i] - ny[i] * m[i]) for i in range(5)]
+        pts = up + dn[::-1]
+        if box and (min(p[0] for p in pts) < box[0] or max(p[0] for p in pts) > box[2] or min(p[1] for p in pts) < box[1] or max(p[1] for p in pts) > box[3]):
+            return
+        c = tone(z) if c is None else np.asarray(c, float)
+        mid = [(px[i], py[i]) for i in range(5)]
+        D[0].polygon(pts, fill=tuple(int(v) for v in c * .86))
+        D[0].polygon(up + mid[::-1], fill=tuple(int(min(v, 255)) for v in c * 1.10))
+        if w > 5:
+            D[0].line(mid, fill=tuple(int(min(v, 255)) for v in c * 1.28), width=max(1, int(w / 7)))
+        D[1].polygon(pts, fill=255)
+        D[2].polygon(pts, fill=int(40 + 150 * z))
+        D[2].polygon(up + mid[::-1], fill=int(75 + 180 * z))
+
+    def stalk(pts, w, z=.3, c=None):
+        c = np.array(look.stem if c is None else c) * (.7 + .5 * z)
+        pts = [tuple(map(float, p)) for p in pts]
+        for d, v in zip(D, (tuple(int(q) for q in c), 255, int(40 + 160 * z))):
+            d.line(pts, fill=v, width=max(1, int(w)), joint='curve')
+
+    W, T = k / 4, k / 2                                     # one cell, in pixels: W is half a metre
+    for name, (u0, v0, _, _) in CELLS.items():
+        x0, y0 = u0 * k, v0 * k
+        box = (x0 + 8, y0 + 8, x0 + W - 8, y0 + T - 8)
+        cx, foot, top = x0 + W / 2, y0 + T - 10, y0 + 9
+        N = lambda q: int(q * look.full)
+        if name == 'bush':
+            for i in range(9):
+                a = -np.pi / 2 + r.uniform(-.75, .75)
+                stalk([(cx, foot), (cx + .5 * T * np.cos(a) * .5, foot - .45 * T), (cx + T * .5 * np.cos(a), foot + T * .8 * np.sin(a))], 9)
+            for z in np.sort(r.random(N(430))):
+                d, a = np.sqrt(r.random()), r.uniform(0, 2 * np.pi)
+                x, y = cx + d * W * .43 * np.cos(a), foot - T * .50 + d * T * .46 * np.sin(a)
+                blade(x, y, np.arctan2(y - (foot - T * .3), x - cx) + r.normal(0, .5), W * r.uniform(.10, .17), W * .026, z, box=box)
+        elif name == 'fern':
+            fronds = sorted((r.random(), i) for i in range(N(15)))
+            for z, i in fronds:
+                a = -np.pi / 2 + (i / max(1, N(15) - 1) - .5) * 2.1 + r.normal(0, .07)
+                L = T * r.uniform(.66, .95) * (1 - .30 * abs(np.cos(a)))
+                t = np.linspace(0, 1, 30)
+                px, py = cx + L * t * np.cos(a) * .62, foot + L * (t * np.sin(a) + .30 * t ** 3 * abs(np.cos(a)))
+                stalk(zip(px, py), 5, z, look.low)
+                for j in range(3, 30):
+                    b = np.arctan2(py[j] - py[j - 1], px[j] - px[j - 1])
+                    for s in (-1, 1):
+                        blade(px[j], py[j], b + s * 1.15, W * .20 * np.sin(np.pi * t[j] ** .7) + 4, W * .012, z * .9 + .1, box=box)
+        elif name == 'grass':
+            for z in np.sort(r.random(N(150))):
+                blade(x0 + W * r.uniform(.10, .90), foot, -np.pi / 2 + r.normal(0, .10), T * r.uniform(.45, .97), W * .011, z, bend=r.normal(0, .38), box=box)
+        elif name == 'palm':                                # one frond, seen from above, foot at the bottom
+            t = np.linspace(0, 1, 46)
+            px, py = cx + W * .05 * np.sin(2 * t), foot - T * .96 * t
+            stalk(zip(px, py), 11, .9, look.high)
+            for j in range(4, 46):
+                for s in (-1, 1):
+                    z = r.uniform(.3, 1)
+                    blade(px[j], py[j], -np.pi / 2 + s * (1.10 - .55 * t[j]) + r.normal(0, .06), W * .50 * np.sin(np.pi * (.16 + .80 * t[j])) ** .8, W * .017, z, bend=-s * .10, box=box)
+        else:
+            count = dict(flower=13, ivy=12, curtain=20, beard=34)[name]
+            ends = []
+            for i in range(N(count)):
+                x = x0 + W * r.uniform(.12, .88)
+                L = T * r.uniform(.25, .97) * (1 - .5 * abs((x - cx) / W) ** 1.0)
+                ph = r.uniform(0, 6)
+                y = np.linspace(0, L, 40)
+                px = x + W * .035 * np.sin(y / T * 9 + ph) * (y / L)
+                stalk(zip(px, top + y), 4 if name != 'beard' else 3, .35)
+                ends.append((px, y, L))
+            Q = []
+            for px, y, L in ends:
+                step = dict(flower=17, ivy=19, curtain=15, beard=11)[name]
+                for _ in range(int(L / step)):
+                    q = r.uniform(0, L)
+                    Q.append((r.random(), np.interp(q, y, px) + r.normal(0, W * .03), top + q, 1.15 - .45 * q / T))
+            for _ in range(N(120)):                         # full where it spills over the wall
+                Q.append((r.random(), x0 + W * r.uniform(.1, .9), top + r.uniform(0, T * .08), 1.2))
+            for z, x, y, g in sorted(Q):
+                down = np.pi / 2 + r.normal(0, .75)
+                if name == 'flower' and r.random() < look.flowers:
+                    c = np.array(look.bloom) * (.62 + .5 * z)
+                    for j in range(5):
+                        blade(x, y, j * 1.257 + z * 6, W * .032 * g, W * .013 / look.broad, z, np.clip(c * r.uniform(.9, 1.15), 0, 255), box=box)
+                elif name == 'ivy':
+                    for s in (-.75, 0, .75):
+                        blade(x, y, down + s, W * (.085 if s else .11) * g, W * .024, z, box=box)
+                elif name == 'beard':
+                    blade(x, y, np.pi / 2 + r.normal(0, .2), W * .16 * g, W * .006, z, box=box)
+                else:
+                    blade(x, y, down, W * .10 * g, W * .024, z, box=box)
+    col, cut, deep = [i.resize((n, n), Image.LANCZOS) for i in (col, cut, deep)]
+    a = np.asarray(cut, 'f4') / 255
+    near = ndi.distance_transform_edt(a < .5, return_distances=False, return_indices=True)
+    c, h = lin(np.asarray(col, 'f4'))[near[0], near[1]], ndi.gaussian_filter(np.asarray(deep, 'f4') / 255, .8)[near[0], near[1]]
+    c = c * (1 + .08 * noise(look.seed + 5, 40, 400, .4, shape=(n, n)))[..., None]
+    return c.clip(0, 1), (h * .010).astype('f4'), np.full((n, n), .16, 'f4'), METRES, a

@@ -25,7 +25,7 @@ def opening(m, f, o, depth, reveal, back=None, rect=None, backmat='openings', co
     for i in range(n):
         j = (i+1) % n; d = math.dist(o[i], o[j])
         if d < 1e-4: continue
-        m.quad(reveal, O[j], O[i], I[i], I[j], [((run+d)/k, 0), (run/k, 0), (run/k, depth/k), ((run+d)/k, depth/k)], [col, col, inner, inner]); run += d
+        m.quad(reveal, O[i], O[j], I[j], I[i], [(run/k, 0), ((run+d)/k, 0), ((run+d)/k, depth/k), (run/k, depth/k)], [col, col, inner, inner]); run += d
     if back is not False:
         lo, hi = o.min(0), o.max(0); uv = (o-lo)/(hi-lo)
         m.poly(backmat, I, rect(uv) if rect else uv, 1.)
