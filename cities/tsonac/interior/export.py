@@ -22,6 +22,7 @@ from interior import furnish, needs
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
+from sheets import metal
 from roomcell.prove import lights, prove, standards
 
 G = 70.
@@ -30,7 +31,7 @@ DRAFT = ROOT / 'cities/tsonac/draft/rooms'
 # Strength of the shine and its tightness. The sheets carry where it shines in their normal's alpha.
 LOOKS = {k: dict(sheet=f'TsoIn_{k}', **v) for k, v in dict(
     ashlar=dict(gloss=40, spec=.5), slab=dict(gloss=55, spec=.7), trim=dict(gloss=40, spec=.5),
-    flags=dict(gloss=80, spec=1.), rubble=dict(gloss=30, spec=.4), plaster=dict(gloss=20, spec=.25), bits=dict(gloss=60, spec=.9, solid='metal'),
+    flags=dict(gloss=80, spec=1.), rubble=dict(gloss=30, spec=.4), plaster=dict(gloss=20, spec=.25), bits=dict(**metal.LOOK, solid='metal'),
     timber=dict(gloss=30, spec=.4, solid='wood'), reed=dict(gloss=30, spec=.4, cutout=True, solid='wood'),
     basalt=dict(gloss=60, spec=.7), rock=dict(gloss=30, spec=.4), ivory=dict(gloss=60, spec=.8), velothi=dict(gloss=35, spec=.4),
     glass=dict(gloss=40, spec=.4, glow=1.), sky=dict(gloss=10, spec=0., glow=1.), water=dict(gloss=120, spec=1.4)).items()}

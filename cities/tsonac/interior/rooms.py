@@ -751,7 +751,7 @@ CCCCCCCC
     r.free('hangpole', (2.8,), 2.5, 8.26, 0, z=2.35)       # over the counter
     r.free('hangpole', (2.8,), 1.8, 5.62, 0, z=2.35)       # over the still room's ledge
     r.fit('oven', (1.3,), 7, 4, 'e', dx=.5)
-    r.fit('bench', (3,), 0, 5, 'n', d=.84, h=.84, dx=.3)
+    r.fit('bench', (3,), 0, 5, 'n', d=.98, h=.84, dx=.3)
     r.berth(5, 0, 's', -.1)
     r.berth(2, 0, 's', .6)
     r.free('screen', (1,), 3.8, .1, 90)
