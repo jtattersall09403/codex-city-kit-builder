@@ -7,7 +7,7 @@ from lite import nif, dds
 
 FOLDER = 'Argonia\\Thorn'; WORK = Path(__file__).resolve().parents[3]/'work/Thorn'; NIFS = WORK/'Data/meshes/Argonia/Thorn'; DDS = WORK/'Data/textures/Argonia/Thorn'; LOD = WORK/'LOD/meshes/Argonia/Thorn'
 SOLID = dict(wood='wood', timber='wood', metal='metal', fibre='cloth', bark='wood', thatch='cloth', weave='cloth', cloth='cloth', sail='cloth', leaf='cloth', gilt='metal', land='dirt', mud='dirt')
-LOOKS = {k: dict(sheet=k, gloss=float(v[2]), spec=float(v[3]), cutout=k in CUTOUT, two=k in CUTOUT, glow=1. if k == 'openings' else 0., solid=SOLID.get(k, 'stone'), tint=(1., .82, .52) if k == 'gilt' else (1., 1., 1.)) for k, v in SKINS.items()}
+LOOKS = {k: dict(sheet=k, gloss=float(v[2]), spec=float(v[3]), env=v[4] if len(v) > 4 else None, cutout=k in CUTOUT, two=k in CUTOUT, glow=1. if k == 'openings' else 0., solid=SOLID.get(k, 'stone'), tint=(1., .82, .52) if k == 'gilt' else (1., 1., 1.)) for k, v in SKINS.items()}
 UNSEEN = {'water', 'land'}      # water is a held surface at the reserved spot; land is the world's own
 
 
