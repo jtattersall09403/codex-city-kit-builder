@@ -1,0 +1,196 @@
+{
+ "from": "ae7905822640e1b588a557a864b41c18",
+ "space": "fountain",
+ "faults": 0,
+ "in_refs": [
+  "fount-wash",
+  "fount-dry",
+  "fount-ledge",
+  "fount-seat-1",
+  "fount-seat-2",
+  "fount-herbs"
+ ],
+ "things": [
+  {
+   "id": "fount-wash",
+   "piece": "wash stone",
+   "role": "station",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.22
+   },
+   "must": true,
+   "serves": [
+    "water-wash"
+   ],
+   "why": "cloth is washed in what runs over",
+   "pose": [
+    -2.575,
+    2.766,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardWashStone"
+  },
+  {
+   "id": "fount-dry",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "fills": "fount-dry-spot"
+   },
+   "owner": "the elders' households",
+   "why": "cloth hung where the sun comes first",
+   "pose": [
+    -3.86,
+    -2.04,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "fount-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "serves": [
+    "water-wash"
+   ],
+   "why": "jars wait their turn for the spout",
+   "pose": [
+    3.143,
+    2.924,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "fount-jar-1",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "fount-ledge",
+    "where": [
+     0.15,
+     0.5
+    ]
+   },
+   "owner": "the elders' households",
+   "why": "someone's jar, left in the queue",
+   "pose": [
+    2.728,
+    2.924,
+    0.31,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "fount-jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "fount-ledge",
+    "where": [
+     0.55,
+     0.5
+    ],
+    "turn": 50
+   },
+   "owner": "the elders' households",
+   "why": "someone's jar, left in the queue",
+   "pose": [
+    3.202,
+    2.923,
+    0.31,
+    0.8727
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "fount-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "fount-wash",
+    "side": "front",
+    "slide": -0.9,
+    "gap": 1.0
+   },
+   "owner": "the elders' households",
+   "why": "clean cloth",
+   "pose": [
+    -2.341,
+    1.012,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "fount-seat-1",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "fills": "fount-seat-1-spot"
+   },
+   "why": "people stay to talk",
+   "pose": [
+    -0.46,
+    -2.19,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "fount-seat-2",
+   "piece": "stone seat, ochre",
+   "role": "seat",
+   "put": {
+    "fills": "fount-seat-2-spot"
+   },
+   "why": "people stay to talk",
+   "pose": [
+    0.74,
+    -2.19,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatOchre"
+  },
+  {
+   "id": "fount-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "fills": "fount-herbs-spot"
+   },
+   "owner": "the elders' households",
+   "why": "watered from the spill",
+   "pose": [
+    3.94,
+    -2.19,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "water",
+   "at": "zone:A",
+   "why": "room to put a jar down and pick it up again"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

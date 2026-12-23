@@ -1,0 +1,413 @@
+{
+ "from": "ae7905822640e1b5de9135bf0786ae36",
+ "space": "quay",
+ "faults": 0,
+ "in_refs": [
+  "raft-seat",
+  "sap-ledge",
+  "wash-stone",
+  "wash-rack",
+  "fish-ledge",
+  "fish-reeds",
+  "pass-shade",
+  "pass-seat-1",
+  "pass-seat-2"
+ ],
+ "things": [
+  {
+   "id": "raft-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "fills": "raft-seat-spot"
+   },
+   "must": true,
+   "serves": [
+    "raft-boarding"
+   ],
+   "why": "the raft-master waits here day and night",
+   "pose": [
+    8.96,
+    2.2,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "raft-crate-1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "against": "SapSeller 1",
+    "along": "right"
+   },
+   "owner": "the raft-master",
+   "serves": [
+    "raft-boarding"
+   ],
+   "why": "bound for Thorn",
+   "pose": [
+    -0.032,
+    -4.679,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "raft-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "beside": "raft-crate-1",
+    "to": "left",
+    "gap": 0.08,
+    "against": "SapSeller 1"
+   },
+   "owner": "the raft-master",
+   "contents": "stock",
+   "lock": 0,
+   "why": "bound for Thorn",
+   "pose": [
+    0.741,
+    -4.557,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "sap-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "against": "SapSeller 2"
+   },
+   "owner": "the sap-seller",
+   "why": "sap for people about to leave",
+   "pose": [
+    -3.226,
+    -4.646,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "sap-jar-1",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "sap-ledge",
+    "where": [
+     0.2,
+     0.5
+    ]
+   },
+   "owner": "the sap-seller",
+   "why": "sap",
+   "pose": [
+    -2.87,
+    -4.646,
+    0.31,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "sap-jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "sap-ledge",
+    "where": [
+     0.7,
+     0.5
+    ],
+    "turn": 30
+   },
+   "owner": "the sap-seller",
+   "why": "sap",
+   "pose": [
+    -3.464,
+    -4.645,
+    0.31,
+    3.6652
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "root-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "owner": "the caller",
+   "must": true,
+   "serves": [
+    "root-landing"
+   ],
+   "why": "the caller wets the mud from it",
+   "pose": [
+    -9.773,
+    12.289,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "root-basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "beside": "root-jar",
+    "to": "left",
+    "gap": 0.1,
+    "against": "w",
+    "in": "zone:A"
+   },
+   "owner": "the caller",
+   "serves": [
+    "root-landing"
+   ],
+   "why": "what the worm is fed",
+   "pose": [
+    -9.819,
+    11.701,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "root-feed",
+   "role": "goods",
+   "put": {
+    "on": "built bench 1"
+   },
+   "goods": "household",
+   "owner": "the caller",
+   "amount": "few",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:02D173"
+   ],
+   "why": "a bundle of leaf"
+  },
+  {
+   "id": "wash-stone",
+   "piece": "wash stone",
+   "role": "station",
+   "put": {
+    "fills": "wash-stone-spot"
+   },
+   "must": true,
+   "serves": [
+    "water-wash"
+   ],
+   "why": "cloth is beaten here and rinsed over the edge",
+   "pose": [
+    9.21,
+    8.4,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardWashStone"
+  },
+  {
+   "id": "wash-rack",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "fills": "wash-rack-spot"
+   },
+   "owner": "the quay households",
+   "serves": [
+    "water-wash"
+   ],
+   "why": "it dries in the wind off the water",
+   "pose": [
+    9.16,
+    -5.0,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "fish-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "fills": "fish-ledge-spot"
+   },
+   "owner": "the fishers",
+   "why": "the fishers sort their catch",
+   "pose": [
+    3.16,
+    -12.1,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "fish-sorted",
+   "role": "goods",
+   "put": {
+    "on": "fish-ledge"
+   },
+   "goods": "for sale",
+   "owner": "the fishers",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "Skyrim.esm:0F5ECA"
+   ],
+   "why": "fish"
+  },
+  {
+   "id": "fish-reeds",
+   "piece": "reed sheaves",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:D",
+    "gap": 0.25
+   },
+   "owner": "the raft crews",
+   "why": "for mending the raft's roof",
+   "pose": [
+    3.652,
+    -15.478,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardReedSheaves"
+  },
+  {
+   "id": "fish-basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "fish-ledge",
+    "side": "left",
+    "gap": 0.1
+   },
+   "owner": "the fishers",
+   "why": "the catch",
+   "pose": [
+    3.16,
+    -13.306,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "pass-shade",
+   "piece": "canopy, ochre",
+   "role": "dressing",
+   "put": {
+    "fills": "passengers"
+   },
+   "serves": [
+    "raft-boarding"
+   ],
+   "why": "passengers wait out of the sun",
+   "pose": [
+    0.16,
+    3.75,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardCanopyOchre"
+  },
+  {
+   "id": "pass-seat-1",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "middle": "passengers",
+    "faces": "e"
+   },
+   "must": true,
+   "why": "for passengers",
+   "pose": [
+    0.16,
+    3.75,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "pass-seat-2",
+   "piece": "stone seat, red",
+   "role": "seat",
+   "put": {
+    "at": "pass-seat-1",
+    "side": "left",
+    "gap": 0.45,
+    "faces": "same"
+   },
+   "why": "for passengers",
+   "pose": [
+    0.16,
+    2.704,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatRed"
+  },
+  {
+   "id": "pass-bundle",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "pass-seat-1",
+    "side": "right",
+    "gap": 0.2
+   },
+   "owner": "a passenger",
+   "why": "somebody's things",
+   "pose": [
+    0.16,
+    4.475,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "cart",
+   "at": "quay-cart",
+   "serves": [
+    "quay-cart"
+   ],
+   "why": "left empty: later in the story a carter sets up here"
+  }
+ ],
+ "awaiting": [
+  {
+   "id": "net-frame",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:D",
+    "along": 0.5
+   },
+   "owner": "the fishers",
+   "why": "nets and fish hung together"
+  }
+ ],
+ "table": "c0dc935bdfa1"
+}

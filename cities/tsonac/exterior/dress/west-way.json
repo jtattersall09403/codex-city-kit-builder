@@ -1,18 +1,14 @@
 {"spots": [
-  {"id": "climb-sledge-spot", "at": [-21.6, 19.8], "looks": "n", "size": [1.1, 2.1]},
-  {"id": "climb-timber-spot", "at": [-21.65, 32.0], "looks": "w", "size": [2.95, 1.15]},
-  {"id": "climb-blocks-spot", "at": [-21.0, 44.4], "looks": "w", "size": [1.7, 1.2]}
+  {"id": "climb-blocks-spot", "at": [-21.4, 44.4], "looks": "w", "size": [1.7, 1.2]}
  ],
  "things": [
   {"id": "gate-seat", "piece": "stone seat", "role": "seat", "put": {"against": "HighWatch 1", "along": "left"}, "must": true, "serves": ["west-gate"], "why": "the guard sits when no one is looking"},
   {"id": "gate-jar", "piece": "tall jar", "role": "store", "put": {"beside": "gate-seat", "to": "right", "gap": 0.15, "against": "HighWatch 1"}, "owner": "the watch", "serves": ["west-gate"], "why": "water for people who have climbed the hill"},
   {"id": "gate-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "gate-jar", "to": "right", "gap": 0.08, "against": "HighWatch 1"}, "owner": "the watch", "why": "the watch's food"},
-  {"id": "climb-sledge", "piece": "loaded sledge", "role": "store", "put": {"fills": "climb-sledge-spot"}, "owner": "the quarry crews", "why": "a block on its way up, resting where the climb is worst"},
-  {"id": "climb-blocks", "piece": "block pile", "role": "store", "put": {"fills": "climb-blocks-spot"}, "owner": "the watch", "why": "stone for mending the wall"},
-  {"id": "climb-timber", "piece": "timber stack", "role": "store", "put": {"fills": "climb-timber-spot"}, "owner": "the watch", "why": "new posts for the gate"}
+  {"id": "climb-blocks", "piece": "block pile", "role": "store", "put": {"fills": "climb-blocks-spot"}, "owner": "the watch", "why": "stone for mending the wall"}
  ],
  "people": [
-  {"who": "a guard", "at": "gate-seat", "side": "front", "doing": "resting", "when": "night"}
+  {"who": "a guard", "at": "gate-seat", "side": "front", "does": "resting", "when": "night"}
  ],
  "left_free": [
   {"id": "road", "at": "zone:B", "why": "the road to Tselan: carts climb it"}

@@ -1673,5 +1673,18 @@
 "fixture": "built in",
 "building": "stall",
 "why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/57ea7b2adc24a0a9",
+"kind": "cook",
+"at": [
+129109.8,
+144215.8,
+378.5
+],
+"light": true,
+"fixture": "built in",
+"building": null,
+"width": 0.6
 }
 ]

@@ -12,8 +12,8 @@
   {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"}
  ],
  "people": [
-  {"who": "the debtor", "at": "labour-pallet", "side": "right", "doing": "breaking stone at the block beside it", "when": "day"},
-  {"who": "a quarryman", "at": "built bench 1", "side": "front", "doing": "resting", "when": "day"}
+  {"who": "the debtor", "at": "labour-pallet", "side": "right", "does": "breaking stone at the block beside it", "when": "day"},
+  {"who": "a quarryman", "at": "built bench 1", "side": "front", "does": "resting", "when": "day"}
  ],
  "left_free": [
   {"id": "stone", "at": "labour-work", "why": "chips fly here"}

@@ -24,9 +24,9 @@
   {"id": "hall-jar-2", "piece": "tall jar", "role": "store", "put": {"against": "TreeMindersHall 1", "beside": "hall-jar-1", "to": "right", "gap": 0.06}, "owner": "the tree-minders", "why": "sap for the hall"}
  ],
  "people": [
-  {"who": "the tree-minder", "at": "hist-offering", "side": "left", "doing": "watching the Hist", "when": "day"},
-  {"who": "two old masons", "at": "eve-table", "side": "left", "doing": "playing a board game", "when": "evening"},
-  {"who": "the charm seller", "at": "charm-table", "side": "back", "doing": "selling", "when": "day"}
+  {"who": "the tree-minder", "at": "hist-offering", "side": "left", "does": "watching the Hist", "when": "day"},
+  {"who": "two old masons", "at": "eve-table", "side": "left", "does": "playing a board game", "when": "evening"},
+  {"who": "the charm seller", "at": "charm-table", "side": "back", "does": "selling", "when": "day"}
  ],
  "left_free": [
   {"id": "ring", "at": "zone:A", "why": "people speak low near the Hist and nothing is ever stacked round it"}

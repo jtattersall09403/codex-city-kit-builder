@@ -1,0 +1,211 @@
+{
+ "from": "ae7905822640e1b553d8d673c731cbd3",
+ "space": "temple-back",
+ "faults": 0,
+ "in_refs": [
+  "back-slabs",
+  "back-blocks",
+  "back-scaffold",
+  "back-offcuts",
+  "back-reeds",
+  "back-mats",
+  "back-seat",
+  "back-herbs",
+  "back-wash",
+  "back-dry"
+ ],
+ "things": [
+  {
+   "id": "back-slabs",
+   "piece": "slab rack",
+   "role": "store",
+   "put": {
+    "fills": "back-slabs-spot"
+   },
+   "owner": "the masons",
+   "must": true,
+   "why": "carving taken down from the Xanmeer to be recut",
+   "pose": [
+    -11.57,
+    -14.82,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSlabRack"
+  },
+  {
+   "id": "back-blocks",
+   "piece": "great block",
+   "role": "store",
+   "put": {
+    "fills": "back-blocks-spot"
+   },
+   "owner": "the masons",
+   "why": "new stone for the terrace above",
+   "pose": [
+    -8.87,
+    -14.82,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardGreatBlock"
+  },
+  {
+   "id": "back-scaffold",
+   "piece": "scaffold",
+   "role": "store",
+   "put": {
+    "fills": "back-scaffold-spot"
+   },
+   "owner": "the masons",
+   "why": "the lowest course is being repointed",
+   "pose": [
+    5.33,
+    -15.07,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardScaffold"
+  },
+  {
+   "id": "back-offcuts",
+   "piece": "offcuts",
+   "role": "store",
+   "put": {
+    "at": "back-blocks",
+    "side": "right",
+    "gap": 0.2,
+    "faces": "same"
+   },
+   "owner": "the masons",
+   "why": "what came off",
+   "pose": [
+    -7.178,
+    -14.82,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOffcuts"
+  },
+  {
+   "id": "back-reeds",
+   "piece": "reed sheaves",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:A",
+    "gap": 0.3
+   },
+   "owner": "the carvers' kin",
+   "why": "drying out of the wind",
+   "pose": [
+    -1.378,
+    -18.161,
+    -0.0,
+    3.1746
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardReedSheaves"
+  },
+  {
+   "id": "back-mats",
+   "piece": "rolled mats",
+   "role": "store",
+   "put": {
+    "fills": "back-mats-spot"
+   },
+   "owner": "the carvers' kin",
+   "why": "finished mats",
+   "pose": [
+    -4.47,
+    -18.17,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardRolledMats"
+  },
+  {
+   "id": "back-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.95
+   },
+   "why": "the mat weaver's place, in the morning sun",
+   "pose": [
+    -16.448,
+    -18.351,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "back-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.75
+   },
+   "owner": "the dream lodgings",
+   "why": "the lodgers' pot herbs",
+   "pose": [
+    -9.572,
+    -18.317,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "back-wash",
+   "piece": "wash stone",
+   "role": "station",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "owner": "the carvers' kin",
+   "why": "the carvers' kin wash here",
+   "pose": [
+    7.456,
+    -18.228,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardWashStone"
+  },
+  {
+   "id": "back-dry",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "along": 0.5,
+    "in": "zone:A"
+   },
+   "owner": "the carvers' kin",
+   "why": "their washing",
+   "pose": [
+    -4.424,
+    -18.333,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "quiet",
+   "at": "zone:B",
+   "why": "a back way: long bare runs are right for it"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

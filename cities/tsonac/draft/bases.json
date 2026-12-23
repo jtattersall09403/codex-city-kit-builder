@@ -1403,6 +1403,383 @@
 149
 ]
 },
+"ARGTsoYardBanker": {
+"edid": "ARGTsoYardBanker",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardBanker.nif",
+"obnd": [
+-61,
+-54,
+-1,
+61,
+30,
+93
+]
+},
+"ARGTsoYardBankerCap": {
+"edid": "ARGTsoYardBankerCap",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardBankerCap.nif",
+"obnd": [
+-62,
+-53,
+-1,
+62,
+30,
+74
+]
+},
+"ARGTsoYardBlockPile": {
+"edid": "ARGTsoYardBlockPile",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardBlockPile.nif",
+"obnd": [
+-55,
+-39,
+-1,
+56,
+39,
+74
+]
+},
+"ARGTsoYardCanopy": {
+"edid": "ARGTsoYardCanopy",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardCanopy.nif",
+"obnd": [
+-133,
+-115,
+0,
+133,
+114,
+195
+]
+},
+"ARGTsoYardCanopyOchre": {
+"edid": "ARGTsoYardCanopyOchre",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardCanopyOchre.nif",
+"obnd": [
+-133,
+-115,
+0,
+133,
+115,
+195
+]
+},
+"ARGTsoYardClothRack": {
+"edid": "ARGTsoYardClothRack",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardClothRack.nif",
+"obnd": [
+-82,
+-27,
+0,
+82,
+18,
+140
+]
+},
+"ARGTsoYardCookStone": {
+"edid": "ARGTsoYardCookStone",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardCookStone.nif",
+"obnd": [
+-59,
+-32,
+0,
+59,
+32,
+56
+]
+},
+"ARGTsoYardDryingRack": {
+"edid": "ARGTsoYardDryingRack",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardDryingRack.nif",
+"obnd": [
+-82,
+-26,
+0,
+82,
+18,
+139
+]
+},
+"ARGTsoYardGoodsStepsOchre": {
+"edid": "ARGTsoYardGoodsStepsOchre",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardGoodsStepsOchre.nif",
+"obnd": [
+-45,
+-39,
+0,
+45,
+31,
+57
+]
+},
+"ARGTsoYardGreatBlock": {
+"edid": "ARGTsoYardGreatBlock",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardGreatBlock.nif",
+"obnd": [
+-49,
+-39,
+-1,
+45,
+39,
+44
+]
+},
+"ARGTsoYardHandCart": {
+"edid": "ARGTsoYardHandCart",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardHandCart.nif",
+"obnd": [
+-50,
+-100,
+-1,
+50,
+60,
+70
+]
+},
+"ARGTsoYardHerbTrough": {
+"edid": "ARGTsoYardHerbTrough",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardHerbTrough.nif",
+"obnd": [
+-60,
+-29,
+0,
+58,
+21,
+58
+]
+},
+"ARGTsoYardJarLedge": {
+"edid": "ARGTsoYardJarLedge",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardJarLedge.nif",
+"obnd": [
+-62,
+-18,
+0,
+62,
+18,
+22
+]
+},
+"ARGTsoYardLoadedSledge": {
+"edid": "ARGTsoYardLoadedSledge",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardLoadedSledge.nif",
+"obnd": [
+-40,
+-71,
+-1,
+40,
+67,
+67
+]
+},
+"ARGTsoYardLowStoneTable": {
+"edid": "ARGTsoYardLowStoneTable",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardLowStoneTable.nif",
+"obnd": [
+-33,
+-33,
+0,
+33,
+33,
+36
+]
+},
+"ARGTsoYardOffcuts": {
+"edid": "ARGTsoYardOffcuts",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardOffcuts.nif",
+"obnd": [
+-60,
+-41,
+-4,
+63,
+40,
+39
+]
+},
+"ARGTsoYardOfferingStone": {
+"edid": "ARGTsoYardOfferingStone",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardOfferingStone.nif",
+"obnd": [
+-37,
+-37,
+0,
+37,
+37,
+47
+]
+},
+"ARGTsoYardReedSheaves": {
+"edid": "ARGTsoYardReedSheaves",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardReedSheaves.nif",
+"obnd": [
+-39,
+-33,
+-2,
+39,
+33,
+122
+]
+},
+"ARGTsoYardRolledMats": {
+"edid": "ARGTsoYardRolledMats",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardRolledMats.nif",
+"obnd": [
+-42,
+-29,
+-1,
+41,
+30,
+35
+]
+},
+"ARGTsoYardScaffold": {
+"edid": "ARGTsoYardScaffold",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardScaffold.nif",
+"obnd": [
+-104,
+-66,
+-1,
+104,
+44,
+211
+]
+},
+"ARGTsoYardSlabRack": {
+"edid": "ARGTsoYardSlabRack",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardSlabRack.nif",
+"obnd": [
+-63,
+-34,
+-1,
+81,
+34,
+107
+]
+},
+"ARGTsoYardSledge": {
+"edid": "ARGTsoYardSledge",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardSledge.nif",
+"obnd": [
+-40,
+-71,
+-1,
+40,
+67,
+28
+]
+},
+"ARGTsoYardStoneSeat": {
+"edid": "ARGTsoYardStoneSeat",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardStoneSeat.nif",
+"obnd": [
+-21,
+-20,
+0,
+21,
+19,
+33
+]
+},
+"ARGTsoYardStoneSeatOchre": {
+"edid": "ARGTsoYardStoneSeatOchre",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardStoneSeatOchre.nif",
+"obnd": [
+-21,
+-20,
+0,
+21,
+19,
+33
+]
+},
+"ARGTsoYardStoneSeatRed": {
+"edid": "ARGTsoYardStoneSeatRed",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardStoneSeatRed.nif",
+"obnd": [
+-20,
+-20,
+0,
+21,
+19,
+33
+]
+},
+"ARGTsoYardTimberStack": {
+"edid": "ARGTsoYardTimberStack",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardTimberStack.nif",
+"obnd": [
+-105,
+-37,
+0,
+100,
+37,
+61
+]
+},
+"ARGTsoYardToolTray": {
+"edid": "ARGTsoYardToolTray",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardToolTray.nif",
+"obnd": [
+-31,
+-24,
+0,
+31,
+15,
+33
+]
+},
+"ARGTsoYardTradeTable": {
+"edid": "ARGTsoYardTradeTable",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardTradeTable.nif",
+"obnd": [
+-63,
+-25,
+0,
+62,
+25,
+57
+]
+},
+"ARGTsoYardWashStone": {
+"edid": "ARGTsoYardWashStone",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoYardWashStone.nif",
+"obnd": [
+-34,
+-35,
+0,
+34,
+29,
+39
+]
+},
 "ARGTsoHist": {
 "edid": "ARGTsoHist",
 "sig": "STAT",

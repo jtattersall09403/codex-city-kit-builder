@@ -14,11 +14,14 @@
   {"id": "fish-basket", "piece": "wide basket", "role": "store", "put": {"at": "counter-fish", "side": "back", "slide": 0.9, "gap": 0.1}, "owner": "the fish seller", "why": "eels, still wet"},
   {"id": "fish-frame", "piece": "fish frame", "role": "store", "put": {"fills": "fish-frame-spot"}, "owner": "the fish seller", "why": "split fish in the sun"},
   {"id": "noon-seat-1", "piece": "stone seat, red", "role": "seat", "put": {"fills": "noon-seat-1-spot"}, "why": "out of the way, facing the stalls"},
-  {"id": "noon-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "noon-herbs-spot"}, "owner": "the innkeeper", "why": "the Quay House kitchen cuts from it"}
+  {"id": "noon-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "noon-herbs-spot"}, "owner": "the innkeeper", "why": "the Quay House kitchen cuts from it"},
+  {"id": "fruit-hang-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-fruit", "where": [0.2, 0.4]}, "owner": "the fruit seller", "why": "the soft fruit"},
+  {"id": "fruit-hang-2", "piece": "drying elves ear", "role": "dressing", "put": {"over": "counter-fruit", "where": [0.55, 0.4]}, "owner": "the fruit seller", "why": "sold by the bunch"},
+  {"id": "fruit-hang-3", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "counter-fruit", "where": [0.85, 0.4]}, "owner": "the fruit seller", "why": "sold by the bunch"}
  ],
  "people": [
-  {"who": "the fruit seller", "at": "counter-fruit", "side": "back", "doing": "selling", "when": "day"},
-  {"who": "the fish seller", "at": "counter-fish", "side": "back", "doing": "selling", "when": "day"}
+  {"who": "the fruit seller", "at": "counter-fruit", "side": "back", "does": "selling", "when": "day"},
+  {"who": "the fish seller", "at": "counter-fish", "side": "back", "does": "selling", "when": "day"}
  ],
  "left_free": [
   {"id": "crossing", "at": "zone:A", "why": "four ways cross here"}

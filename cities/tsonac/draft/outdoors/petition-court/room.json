@@ -1,0 +1,257 @@
+{
+ "shell": "Tsonac outdoors, petition-court",
+ "world": [
+  124265.3,
+  146591.7,
+  496.02
+ ],
+ "turn": 0,
+ "arrival": [
+  -0.19,
+  -3.11,
+  -0.0,
+  -0.0
+ ],
+ "doors": [
+  {
+   "id": "from Council Walk",
+   "position": [
+    -0.19,
+    -3.91,
+    -0.0,
+    -0.0
+   ],
+   "arrival": [
+    -0.19,
+    -3.11,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Tsonac/ElderWest.1",
+   "position": [
+    -3.047,
+    -1.184,
+    0.02,
+    -1.5708
+   ],
+   "arrival": [
+    -1.747,
+    -1.184,
+    -0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "Tsonac/ElderEast.1",
+   "position": [
+    3.039,
+    -1.184,
+    0.02,
+    1.5708
+   ],
+   "arrival": [
+    1.739,
+    -1.184,
+    -0.0,
+    1.5708
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.747,
+    -4.11,
+    -0.0
+   ],
+   "hi": [
+    2.739,
+    4.119,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.747,
+   -7.11,
+   -0.0
+  ],
+  "hi": [
+   5.739,
+   7.119,
+   4.0
+  ]
+ },
+ "uses": [],
+ "reserves": [
+  {
+   "id": "built bench 1",
+   "role": "top",
+   "position": [
+    -2.016,
+    0.644,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "built bench 2",
+   "role": "top",
+   "position": [
+    2.007,
+    1.65,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "waiting",
+   "role": "spot",
+   "position": [
+    -0.54,
+    2.79,
+    -0.0,
+    3.1416
+   ],
+   "extent": [
+    1.1,
+    1.1,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "ElderWest 1",
+   "position": [
+    -2.747,
+    -3.097,
+    0.02,
+    1.5708
+   ],
+   "extent": [
+    2.03,
+    0.1,
+    2.6
+   ],
+   "belongs": "Elder household A"
+  },
+  {
+   "use": "ElderWest 2",
+   "position": [
+    -2.747,
+    0.931,
+    0.02,
+    1.5708
+   ],
+   "extent": [
+    2.43,
+    0.1,
+    2.6
+   ],
+   "belongs": "Elder household A"
+  },
+  {
+   "use": "ElderEast 1",
+   "position": [
+    2.739,
+    0.931,
+    0.02,
+    -1.5708
+   ],
+   "extent": [
+    2.43,
+    0.1,
+    2.6
+   ],
+   "belongs": "Elder household B"
+  },
+  {
+   "use": "ElderEast 2",
+   "position": [
+    2.739,
+    -3.097,
+    0.02,
+    -1.5708
+   ],
+   "extent": [
+    2.03,
+    0.1,
+    2.6
+   ],
+   "belongs": "Elder household B"
+  }
+ ],
+ "checks": {},
+ "lights": [
+  {
+   "kind": "lantern",
+   "at": [
+    4.415,
+    -2.86,
+    2.327
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [],
+ "views": {
+  "1": [
+   [
+    -0.19,
+    -3.91,
+    1.65
+   ],
+   [
+    -0.004,
+    0.004,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    89.51,
+    -18.91,
+    -3.836
+   ],
+   [
+    -0.004,
+    0.004,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "waiting to be heard",
+  "by": "Saxhleel",
+  "holder": "the council",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "a petitioner",
+   "at": "wait-seat-1",
+   "side": "front",
+   "does": "waiting",
+   "when": "day"
+  }
+ ]
+}

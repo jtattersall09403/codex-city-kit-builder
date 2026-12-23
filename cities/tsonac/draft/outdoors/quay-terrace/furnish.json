@@ -1,0 +1,19 @@
+{
+ "from": "ae7905822640e1b58493fef4a6d85f3e",
+ "space": "quay-terrace",
+ "faults": 0,
+ "in_refs": [],
+ "things": [],
+ "left_free": [
+  {
+   "id": "walk",
+   "at": "zone:A",
+   "serves": [
+    "root-landing"
+   ],
+   "why": "1.8 m wide between the wall and the parapet: people lean here to watch for the worm, and nothing may narrow it"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

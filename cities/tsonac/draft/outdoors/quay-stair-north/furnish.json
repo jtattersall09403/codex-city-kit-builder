@@ -1,0 +1,16 @@
+{
+ "from": "ae7905822640e1b583886d67b50784df",
+ "space": "quay-stair-north",
+ "faults": 0,
+ "in_refs": [],
+ "things": [],
+ "left_free": [
+  {
+   "id": "stair",
+   "at": "zone:A",
+   "why": "a landing 0.9 m deep at a stair's foot; anything here would be in the way"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

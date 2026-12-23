@@ -1,0 +1,83 @@
+{
+ "from": "ae7905822640e1b56d525a0c06715362",
+ "space": "thorn-causeway",
+ "faults": 0,
+ "in_refs": [
+  "thorn-seat",
+  "thorn-blocks"
+ ],
+ "things": [
+  {
+   "id": "thorn-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "against": "LowWatch 1",
+    "along": "left"
+   },
+   "must": true,
+   "serves": [
+    "thorn-gate"
+   ],
+   "why": "the guard's place through a long day",
+   "pose": [
+    2.812,
+    0.304,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "thorn-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "beside": "thorn-seat",
+    "to": "right",
+    "gap": 0.1,
+    "against": "LowWatch 1"
+   },
+   "owner": "the watch",
+   "serves": [
+    "thorn-gate"
+   ],
+   "why": "water for people off the Thorn road",
+   "pose": [
+    2.829,
+    -0.367,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "thorn-blocks",
+   "piece": "block pile",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.95
+   },
+   "owner": "the watch",
+   "why": "stone to mend the causeway",
+   "pose": [
+    -2.623,
+    0.735,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBlockPile"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "road",
+   "at": "zone:A",
+   "why": "the road from Thorn, with a drain of carts all day"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

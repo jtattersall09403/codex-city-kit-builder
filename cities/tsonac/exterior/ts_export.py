@@ -20,6 +20,7 @@ import ts_points
 from ts_walk import walk
 from lean import Mesh, shade, warm, axes
 from ts_street import lights, fires
+import ts_dress, ts_yard
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'kits/core'))
@@ -234,6 +235,20 @@ def main(out=None):
         m, key = S[k], 'ARGTsoRock' + k; parts = merged(m.arrays(), np.zeros(3)); v = parts['rock'][0]
         models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=[], hulls=m.hulls)); bases[key] = dict(edid=key, sig='STAT', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
         table[key] = dict(area=round(float(np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1).sum() / 2), 1), boxes=0, hulls=len(m.hulls))
+    # the yard furniture of draft/outdoors: one model a kind, stood where ts_dress.py worked it out
+    stood = ts_dress.placed()
+    for sp, r, p, yaw in stood:
+        refs.append((f"yard/{sp}/{r['id']}", ts_yard.key(r['piece']), p, yaw, 'Tsonac/outdoors/' + sp))
+        x = ts_yard.PIECES[r['piece']][3].get('fire')
+        if x:
+            q = dict(kind=x['kind'], width=x['width'], pos=(p + axes(yaw) @ np.array(x['at'])).tolist(), building=None, radius=5.)
+            q['light'] = all(math.dist(q['pos'], l['pos']) > 9 for l in lamp if l['light']); lamp.append(q)
+    under = np.array([[[-9, -9, 0], [9, -9, 0], [9, 9, 0]], [[-9, -9, 0], [9, 9, 0], [-9, 9, 0]]], float)
+    for n in sorted({r['piece'] for _, r, *_ in stood}):
+        m, key = ts_yard.build(n), ts_yard.key(n); shade([m], under); parts = merged(m.arrays(), np.zeros(3)); boxes, hulls = solids(m.boxes, (), np.zeros(3))
+        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=boxes, hulls=hulls))
+        bases[key] = dict(edid=key, sig='STAT', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
+        table[key] = dict(area=0, boxes=len(boxes), hulls=len(hulls))
     # far cuts, for whatever is over 512 units long
     lod, lodmodels = [], []
     F = pieces(far)
@@ -296,7 +311,7 @@ def main(out=None):
             cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
     total = sum(cells.values(), Counter())
     counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs) - 1, standIns=1, doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), points=len(points), lamps=light_count, land=ground_,
-                  heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] * sum(bases[r[1]]['model'] == q['model'] for r in refs) for q in lod), rocks=len(near.rocks), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
+                  heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] * sum(bases[r[1]]['model'] == q['model'] for r in refs) for q in lod), rocks=len(near.rocks), yard=len(stood), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
     (out / 'counts.json').write_text(json.dumps(counts, indent=1))
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'

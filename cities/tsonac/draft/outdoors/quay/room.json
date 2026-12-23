@@ -1,0 +1,527 @@
+{
+ "shell": "Tsonac outdoors, quay",
+ "world": [
+  129896.8,
+  144736.0,
+  112.0
+ ],
+ "turn": 0,
+ "arrival": [
+  7.36,
+  -7.85,
+  0.0,
+  -0.0
+ ],
+ "doors": [
+  {
+   "id": "from Bank Walk",
+   "position": [
+    7.36,
+    -8.65,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    7.36,
+    -7.85,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "from Carvers' Landing",
+   "position": [
+    -0.14,
+    15.85,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    -0.14,
+    15.05,
+    0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "from Carvers' Landing",
+   "position": [
+    8.61,
+    15.85,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    8.61,
+    15.05,
+    0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "from the landing stair",
+   "position": [
+    -4.39,
+    -0.9,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -3.59,
+    -0.9,
+    0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "from Water Stair",
+   "position": [
+    -4.64,
+    15.85,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    -4.64,
+    15.05,
+    0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "Tsonac/SapSeller.1",
+   "position": [
+    -1.277,
+    -5.329,
+    0.02,
+    -0.0
+   ],
+   "arrival": [
+    -1.277,
+    -4.029,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -10.054,
+    3.2,
+    0.0
+   ],
+   "hi": [
+    10.06,
+    16.0,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -4.569,
+    -5.029,
+    0.0
+   ],
+   "hi": [
+    10.06,
+    3.2,
+    3.0
+   ]
+  },
+  {
+   "zone": "C",
+   "lo": [
+    2.746,
+    -8.686,
+    0.0
+   ],
+   "hi": [
+    10.06,
+    -5.029,
+    3.0
+   ]
+  },
+  {
+   "zone": "D",
+   "lo": [
+    2.746,
+    -16.0,
+    0.0
+   ],
+   "hi": [
+    5.489,
+    -8.686,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -13.054,
+   -19.0,
+   0.0
+  ],
+  "hi": [
+   13.06,
+   19.0,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "raft-wait",
+   "at": [
+    6.86,
+    1.1,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "raft-board",
+   "at": [
+    8.11,
+    -0.9,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "raft-arrive",
+   "at": [
+    5.36,
+    -0.9,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "root-caller",
+   "at": [
+    2.11,
+    12.6,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "root-arrive",
+   "at": [
+    3.86,
+    4.85,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "wash-cloth",
+   "at": [
+    8.61,
+    12.85,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "quay-cart",
+   "at": [
+    -1.46,
+    -1.189,
+    0.0
+   ],
+   "size": [
+    4.0,
+    3.0
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "built bench 1",
+   "role": "top",
+   "position": [
+    -9.414,
+    13.989,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "raft-seat-spot",
+   "role": "spot",
+   "position": [
+    8.96,
+    2.2,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "id": "wash-stone-spot",
+   "role": "spot",
+   "position": [
+    9.21,
+    8.4,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "wash-rack-spot",
+   "role": "spot",
+   "position": [
+    9.16,
+    -5.0,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.5,
+    0.95,
+    2.0
+   ]
+  },
+  {
+   "id": "passengers",
+   "role": "spot",
+   "position": [
+    0.16,
+    3.75,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    3.95,
+    3.35,
+    2.0
+   ]
+  },
+  {
+   "id": "fish-ledge-spot",
+   "role": "spot",
+   "position": [
+    3.16,
+    -12.1,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.62,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "SapSeller 1",
+   "position": [
+    1.184,
+    -5.029,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    3.12,
+    0.1,
+    2.6
+   ],
+   "belongs": "The sap-seller"
+  },
+  {
+   "use": "SapSeller 2",
+   "position": [
+    -3.226,
+    -5.029,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    2.1,
+    0.1,
+    2.6
+   ],
+   "belongs": "The sap-seller"
+  }
+ ],
+ "checks": {},
+ "lights": [
+  {
+   "kind": "brazier",
+   "at": [
+    4.574,
+    -3.931,
+    1.75
+   ],
+   "radius": 7.3
+  },
+  {
+   "kind": "brazier",
+   "at": [
+    4.574,
+    7.223,
+    1.75
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [
+  "raft-boarding",
+  "root-landing",
+  "quay-cart",
+  "water-wash"
+ ],
+ "views": {
+  "1": [
+   [
+    7.36,
+    -8.65,
+    1.65
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    -0.14,
+    15.85,
+    1.65
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    8.61,
+    15.85,
+    1.65
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ],
+  "4": [
+   [
+    -4.39,
+    -0.9,
+    1.65
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ],
+  "5": [
+   [
+    -4.64,
+    15.85,
+    1.65
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ],
+  "6": [
+   [
+    -71.34,
+    0.457,
+    18.107
+   ],
+   [
+    2.746,
+    -0.914,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "rafts, stone and the rootworm",
+  "by": "Saxhleel",
+  "holder": "the raft crews",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "the raft-master",
+   "at": "raft-seat",
+   "side": "front",
+   "does": "waiting for passengers",
+   "when": "day and night"
+  },
+  {
+   "who": "the caller",
+   "at": "root-jar",
+   "side": "front",
+   "does": "waiting by the mud",
+   "when": "day and night"
+  },
+  {
+   "who": "someone washing",
+   "at": "wash-stone",
+   "side": "front",
+   "does": "beating cloth",
+   "when": "day"
+  },
+  {
+   "who": "a fisher",
+   "at": "fish-ledge",
+   "side": "front",
+   "does": "sorting the catch",
+   "when": "day"
+  }
+ ]
+}

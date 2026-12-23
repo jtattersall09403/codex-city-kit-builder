@@ -19,8 +19,8 @@
   {"id": "pass-mats", "piece": "rolled mats", "role": "store", "put": {"fills": "pass-mats-spot"}, "owner": "the raft-master", "why": "matting to pack hides in"}
  ],
  "people": [
-  {"who": "the wheelwright", "at": "pass-bench", "side": "front", "doing": "shaping a spoke", "when": "day"},
-  {"who": "a hunter", "at": "pass-hide-table", "side": "front", "doing": "counting hides", "when": "day"}
+  {"who": "the wheelwright", "at": "pass-bench", "side": "front", "does": "shaping a spoke", "when": "day"},
+  {"who": "a hunter", "at": "pass-hide-table", "side": "front", "does": "counting hides", "when": "day"}
  ],
  "left_free": [
   {"id": "turning", "at": "zone:A", "why": "a cart turns here"}

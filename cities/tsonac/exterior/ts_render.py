@@ -47,7 +47,7 @@ def material(name, group):
             b.inputs['Transmission Weight'].default_value = 0
             b.inputs['Roughness'].default_value = .6
     elif not clay:
-        mul.inputs[6].default_value = dict(bark=(.10, .075, .05, 1), rock=(.12, .115, .10, 1)).get(name, (.3, .3, .3, 1))
+        mul.inputs[6].default_value = dict(bark=(.10, .075, .05, 1), rock=(.12, .115, .10, 1), plain=(.55, .55, .55, 1)).get(name, (.3, .3, .3, 1))
         b.inputs['Roughness'].default_value = .85
         if name in ('land', 'rock', 'bark'):
             n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=.45, rock=1.1, bark=1.6)[name]; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], n.inputs['Vector']); n.inputs['Detail'].default_value = 8

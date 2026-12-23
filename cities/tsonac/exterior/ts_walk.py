@@ -29,6 +29,23 @@ def soup(c):
     return np.concatenate(out)
 
 
+def dressed():
+    """The solids of all that stands in the outdoor spaces: our own furniture's boxes, and a box round each held thing."""
+    import ts_dress, ts_yard
+    from lean import Mesh, axes
+    m, T, made = Mesh('things'), ts_dress.pieces()['pieces'], {}
+    for ours in (True, False):
+        for _, r, p, yaw in ts_dress.placed(ours):
+            n, A = r['piece'], axes(yaw)
+            if ours:
+                if n not in made:
+                    made[n] = ts_yard.build(n).boxes
+                m.boxes += [(p + A @ np.asarray(o), s, A @ np.asarray(B_)) for o, s, B_ in made[n]]
+            elif T[n]['kind'] not in ('rug', 'over', 'hung'):
+                s = np.array(T[n]['size'], float); m.boxes.append((p + A @ np.array((*T[n]['middle'], s[2] / 2)), s, A))
+    return m
+
+
 def walk(c):
     """(triangles, layer heights [k, y, x], cells reached on foot). Cell (0, 0) stands at (-56, -48)."""
     from embreex import rtcore_scene as rs
@@ -92,6 +109,8 @@ def walk(c):
 
 def main(show=None):
     c = B.city()
+    if '--bare' not in sys.argv:
+        c.mesh['things'] = dressed()
     tri, L, seen = walk(c)
     near = lambda x, y, z, r=.6: any(seen[k, j, i] and abs(L[k, j, i] - z) < .5 for j in range(int((y - r + 48) / STEP), int((y + r + 48) / STEP) + 1) for i in range(int((x - r + 56) / STEP), int((x + r + 56) / STEP) + 1) for k in range(len(L)))
     bad = []

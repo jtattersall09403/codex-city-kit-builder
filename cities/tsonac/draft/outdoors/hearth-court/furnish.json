@@ -1,0 +1,201 @@
+{
+ "from": "ae7905822640e1b5d1176e52797b39a5",
+ "space": "hearth-court",
+ "faults": 0,
+ "in_refs": [
+  "hearth-cart",
+  "hearth-timber",
+  "meesh-herbs"
+ ],
+ "things": [
+  {
+   "id": "blade-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-blades"
+   },
+   "goods": "for sale",
+   "owner": "the smith",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:57AA3C",
+    "King of the Murkmire.esp:57AA3D",
+    "King of the Murkmire.esp:098EC0",
+    "King of the Murkmire.esp:098EC1",
+    "King of the Murkmire.esp:098EC3",
+    "Skyrim.esm:05ACE4",
+    "Here",
+    "There",
+    "Be",
+    "Monsters",
+    "-",
+    "Curse",
+    "of",
+    "Cipactli.esp:81A1F3"
+   ],
+   "why": "knives, nails and bar iron"
+  },
+  {
+   "id": "blade-chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "owner": "the smith",
+   "must": true,
+   "contents": "stock",
+   "lock": 2,
+   "serves": [
+    "forge"
+   ],
+   "why": "unsold blades overnight",
+   "pose": [
+    -0.56,
+    -1.848,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "blade-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "beside": "blade-chest",
+    "to": "left",
+    "gap": 0.12,
+    "against": "s",
+    "in": "zone:A"
+   },
+   "owner": "the smith",
+   "why": "bog iron",
+   "pose": [
+    0.484,
+    -1.492,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "hearth-cart",
+   "piece": "hand cart",
+   "role": "store",
+   "put": {
+    "fills": "hearth-cart-spot"
+   },
+   "owner": "the smith",
+   "why": "brings charcoal up from the pass",
+   "pose": [
+    2.69,
+    -0.91,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHandCart"
+  },
+  {
+   "id": "hearth-wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "at": "hearth-timber",
+    "side": "left",
+    "gap": 0.2,
+    "faces": "same"
+   },
+   "owner": "the smith",
+   "why": "split for the forge",
+   "pose": [
+    9.119,
+    -1.11,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "hearth-timber",
+   "piece": "timber stack",
+   "role": "store",
+   "put": {
+    "fills": "hearth-timber-spot"
+   },
+   "owner": "the smith",
+   "why": "hafts and beams, seasoning",
+   "pose": [
+    6.89,
+    -1.11,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTimberStack"
+  },
+  {
+   "id": "east-basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "MasonEast 1"
+   },
+   "owner": "mason family B",
+   "why": "a household's roots",
+   "pose": [
+    -9.223,
+    1.939,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "meesh-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "GamMeeshHouse 1"
+   },
+   "owner": "the smith",
+   "why": "the smith's household water",
+   "pose": [
+    7.311,
+    3.838,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "meesh-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.97
+   },
+   "owner": "the smith",
+   "why": "grown by the smith's household",
+   "pose": [
+    10.387,
+    1.89,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "lane",
+   "at": "zone:A",
+   "why": "charcoal and iron are carted through"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

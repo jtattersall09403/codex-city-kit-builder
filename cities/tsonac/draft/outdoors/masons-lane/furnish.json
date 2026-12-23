@@ -1,0 +1,85 @@
+{
+ "from": "ae7905822640e1b5feba41a763c241dc",
+ "space": "masons-lane",
+ "faults": 0,
+ "in_refs": [
+  "lane-slabs",
+  "lane-bench",
+  "lane-tray"
+ ],
+ "things": [
+  {
+   "id": "lane-slabs",
+   "piece": "slab rack",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.15
+   },
+   "owner": "mason family A",
+   "must": true,
+   "why": "finished work outside the family that made it",
+   "pose": [
+    -1.325,
+    3.942,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSlabRack"
+  },
+  {
+   "id": "lane-bench",
+   "piece": "banker, cap",
+   "role": "station",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.2
+   },
+   "owner": "mason family B",
+   "must": true,
+   "serves": [
+    "owing-work"
+   ],
+   "why": "the other family works where the first can see",
+   "pose": [
+    1.369,
+    3.943,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBankerCap"
+  },
+  {
+   "id": "lane-tray",
+   "piece": "tool tray",
+   "role": "dressing",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "beside": "lane-slabs",
+    "to": "left",
+    "gap": 0.15
+   },
+   "owner": "mason family B",
+   "why": "mallets and wedges",
+   "pose": [
+    -2.211,
+    2.428,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "free",
+   "at": "labour-free",
+   "why": "whoever has worked off a debt is let go here"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

@@ -1,0 +1,389 @@
+{
+ "from": "ae7905822640e1b5da2ab306ff9d87c0",
+ "space": "hist-square",
+ "faults": 0,
+ "in_refs": [
+  "hist-offering",
+  "eve-table",
+  "eve-seat-1",
+  "eve-seat-2",
+  "eve-seat-3",
+  "charm-table",
+  "square-herbs-1",
+  "square-herbs-2",
+  "eve-shade"
+ ],
+ "things": [
+  {
+   "id": "hist-offering",
+   "piece": "offering stone",
+   "role": "table",
+   "put": {
+    "fills": "hist-offering-spot"
+   },
+   "must": true,
+   "serves": [
+    "hist-ring"
+   ],
+   "why": "thanks are left within sight of the Hist, never against its ring",
+   "pose": [
+    12.73,
+    3.57,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOfferingStone"
+  },
+  {
+   "id": "hist-gifts",
+   "role": "goods",
+   "put": {
+    "on": "hist-offering"
+   },
+   "goods": "offerings",
+   "owner": "the Hist",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:0A3267",
+    "King of the Murkmire.esp:394B35",
+    "Skyrim.esm:063B5F"
+   ],
+   "why": "a shell, an amber doll, a cup of sap"
+  },
+  {
+   "id": "eve-table",
+   "piece": "low stone table",
+   "role": "table",
+   "put": {
+    "middle": "evening",
+    "faces": "s"
+   },
+   "must": true,
+   "serves": [
+    "evening-seats"
+   ],
+   "why": "a board game that has been going for a month",
+   "pose": [
+    6.33,
+    -7.13,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardLowStoneTable"
+  },
+  {
+   "id": "eve-seat-1",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "at": "eve-table",
+    "side": "left",
+    "gap": 0.05
+   },
+   "serves": [
+    "evening-seats"
+   ],
+   "why": "the board players",
+   "pose": [
+    5.521,
+    -7.13,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "eve-seat-2",
+   "piece": "stone seat, red",
+   "role": "seat",
+   "put": {
+    "at": "eve-table",
+    "side": "right",
+    "gap": 0.05
+   },
+   "serves": [
+    "evening-seats"
+   ],
+   "why": "the board players",
+   "pose": [
+    7.142,
+    -7.13,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatRed"
+  },
+  {
+   "id": "eve-seat-3",
+   "piece": "stone seat, ochre",
+   "role": "seat",
+   "put": {
+    "at": "eve-table",
+    "side": "back",
+    "gap": 0.05,
+    "faces": "it"
+   },
+   "why": "whoever is telling them how to play",
+   "pose": [
+    6.33,
+    -6.321,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatOchre"
+  },
+  {
+   "id": "eve-goods",
+   "role": "goods",
+   "put": {
+    "on": "eve-table"
+   },
+   "goods": "household",
+   "owner": "free",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0B9BCC"
+   ],
+   "why": "two cups"
+  },
+  {
+   "id": "hall-mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "at": "hist-offering",
+    "side": "front",
+    "gap": 0.3
+   },
+   "why": "where people kneel to speak to the Hist",
+   "pose": [
+    11.357,
+    3.57,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "charm-table",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:C",
+    "along": 0.86
+   },
+   "owner": "the charm seller",
+   "why": "charms sold to people who have come to see the Hist",
+   "pose": [
+    3.386,
+    -11.896,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "charm-goods",
+   "role": "goods",
+   "put": {
+    "on": "charm-table"
+   },
+   "goods": "for sale",
+   "owner": "the charm seller",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0A3267",
+    "King of the Murkmire.esp:0A3268",
+    "King of the Murkmire.esp:19DFC9",
+    "King of the Murkmire.esp:0F7AE7",
+    "King of the Murkmire.esp:0F7AE8",
+    "King of the Murkmire.esp:098ECC"
+   ],
+   "why": "carved amulets and dolls"
+  },
+  {
+   "id": "charm-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "charm-table",
+    "side": "left",
+    "gap": 0.08
+   },
+   "owner": "the charm seller",
+   "why": "the rest of the stock",
+   "pose": [
+    4.595,
+    -11.896,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "smith-blocks",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:Forge",
+    "along": 0.2
+   },
+   "owner": "the smith",
+   "why": "fuel for the forge",
+   "pose": [
+    4.367,
+    21.253,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "smith-coal",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:Forge",
+    "along": 0.75
+   },
+   "owner": "the smith",
+   "contents": "stock",
+   "lock": 0,
+   "why": "charcoal",
+   "pose": [
+    4.474,
+    23.436,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "smith-quench",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "beside": "smith-coal",
+    "to": "right",
+    "against": "w",
+    "in": "zone:Forge",
+    "gap": 0.06
+   },
+   "owner": "the smith",
+   "why": "oil for the quench",
+   "pose": [
+    4.379,
+    24.111,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "square-herbs-1",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:G",
+    "along": 0.5
+   },
+   "owner": "the tree-minders",
+   "why": "kept by the pupils",
+   "pose": [
+    17.867,
+    6.037,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "square-herbs-2",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:H",
+    "along": 0.5
+   },
+   "owner": "the tree-minders",
+   "why": "kept by the pupils",
+   "pose": [
+    -15.525,
+    20.248,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "eve-shade",
+   "piece": "canopy",
+   "role": "dressing",
+   "put": {
+    "fills": "evening"
+   },
+   "must": true,
+   "why": "the only shade on the south side; the old people had it put up",
+   "pose": [
+    6.33,
+    -7.13,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardCanopy"
+  },
+  {
+   "id": "hall-jar-1",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "TreeMindersHall 1",
+    "along": "middle"
+   },
+   "owner": "the tree-minders",
+   "why": "sap for the hall",
+   "pose": [
+    -1.24,
+    -12.989,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "hall-jar-2",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "TreeMindersHall 1",
+    "beside": "hall-jar-1",
+    "to": "right",
+    "gap": 0.06
+   },
+   "owner": "the tree-minders",
+   "why": "sap for the hall",
+   "pose": [
+    -1.828,
+    -12.874,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:OilJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "ring",
+   "at": "zone:A",
+   "why": "people speak low near the Hist and nothing is ever stacked round it"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

@@ -37,6 +37,8 @@ Both steps were tried by calling the same functions. They gave 99 bases and 128 
 | `interactions.json` | Doors. The Xanmeer's pair is one slot with two leaves; `partner` names the second |
 | `reservations.json` | Things for you to place: the Hist, planting, water, fires, smoke, signs, stall goods, seats |
 | `fires.json` | Every lantern, fire bowl, forge and hearth, by `docs/fire-kit.md`. All are built into the models, so hang none; the flames are the game's. Only rows with `light` true cast one |
+| `outdoors/<space>/` | All 21 outdoor spaces furnished: `room.json` (with `world` and `people`), `furnish.json`, `solids.json`. The ids in `in_refs` are furniture of ours and already stand in `refs/` as `yard/<space>/<id>`: do not place them again. Every other row is a held piece or a lot of goods for you to place. `awaiting` rows name held pieces the table does not measure yet |
+| `outdoors/pieces.json` | Our 28 kinds of yard furniture in the form of `kits/core/furnish/table.json`, each with the held pieces it stands in for |
 | `spaces.json` | Each open space with its ways, pitches, walls, cover and views, and the needs it `serves` |
 | `points.json` | 31 named spots for quests, services and law, each on ground the walk test reaches. Also what each stall sells, the empty pitch `quay-cart` and the rootworm ring |
 | `LAND.npz` | Ground heights with a blend weight |
@@ -52,7 +54,7 @@ Both steps were tried by calling the same functions. They gave 99 bases and 128 
 4. **The Hist.** The held tree you named fits: its crown reaches 5.9 m and the limit is 8 m.
 5. **No far waterfall.** The lead ruled on 23 December 2026 that the province's ground is not raised for a view, so nothing stands in for one. Falling water in the city comes from the carved spouts over the drinking basins, listed as `falling water` in `reservations.json`.
 6. **The bedroll in Breakers' Court** is a reservation under the awning. The awning and breaking stone are built.
-7. **Stall frames are built.** The dressing guide leaves stalls to the dressing, but the owner's brief for this kit asks for their frames. Each of the 8 is listed as a pitch.
+7. **Stall frames are built.** The dressing guide leaves stalls to the dressing, but the owner's brief for this kit asks for their frames. Each of the 8 is listed as a pitch with `built` true.
 
 ## Differs from the records
 

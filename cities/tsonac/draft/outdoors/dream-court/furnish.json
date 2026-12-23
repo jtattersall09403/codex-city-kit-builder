@@ -1,0 +1,172 @@
+{
+ "from": "ae7905822640e1b5e5e7565c79ea3ab4",
+ "space": "dream-court",
+ "faults": 0,
+ "in_refs": [
+  "dream-offering",
+  "dream-seat-1",
+  "dream-herbs"
+ ],
+ "things": [
+  {
+   "id": "dream-offering",
+   "piece": "offering stone",
+   "role": "table",
+   "put": {
+    "fills": "dream-offering-spot"
+   },
+   "must": true,
+   "serves": [
+    "dream-visitors"
+   ],
+   "why": "a dream is paid for with something small",
+   "pose": [
+    5.31,
+    1.43,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOfferingStone"
+  },
+  {
+   "id": "dream-gifts",
+   "role": "goods",
+   "put": {
+    "on": "dream-offering"
+   },
+   "goods": "offerings",
+   "owner": "the tree-minders",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:0A3268",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "carved tokens"
+  },
+  {
+   "id": "dream-seat-1",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "at": "built bench 1",
+    "side": "right",
+    "gap": 0.4,
+    "faces": "same"
+   },
+   "must": true,
+   "serves": [
+    "dream-visitors",
+    "evening-seats"
+   ],
+   "why": "those who have come to be listened to",
+   "pose": [
+    -3.864,
+    1.647,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "dream-mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "at": "built bench 1",
+    "side": "front",
+    "gap": 0.2
+   },
+   "why": "the listener sits on the ground",
+   "pose": [
+    -5.764,
+    0.653,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "dream-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "owner": "the tree-minders",
+   "why": "dream-leaf, grown by the pupils",
+   "pose": [
+    -8.955,
+    -1.967,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "home-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "MarketHomes 2"
+   },
+   "owner": "the stall keepers' households",
+   "why": "a household's washing",
+   "pose": [
+    -3.06,
+    -3.846,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "home-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "MarketHomes 1",
+    "along": "right"
+   },
+   "owner": "the stall keepers' households",
+   "why": "a household's water",
+   "pose": [
+    0.843,
+    -3.832,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "home-wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "beside": "home-jar",
+    "to": "left",
+    "gap": 0.1,
+    "against": "MarketHomes 1"
+   },
+   "owner": "the stall keepers' households",
+   "why": "a household's wood",
+   "pose": [
+    1.738,
+    -3.749,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:SplitLogs"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "hush",
+   "at": "zone:A",
+   "why": "kept plain so nobody has to talk over anything"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

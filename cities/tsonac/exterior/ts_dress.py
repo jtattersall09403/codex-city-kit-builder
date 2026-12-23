@@ -193,6 +193,9 @@ def read(sid):
     return json.loads(p.read_text()) if p.exists() else dict(things=[])
 
 
+INDOORS = ('it is bare:', 'at eye height', 'it is dark at night')      # the check's three rules about a room's walls, lamps and fullness: a street has the sky, and Skyrim's have 1.7 things a house front at most
+
+
 def lay_space(C, sid, T_=None):
     """(room record, furnish record, solids, shell, faults, Room)"""
     T_ = T_ or pieces()
@@ -205,6 +208,7 @@ def lay_space(C, sid, T_=None):
     f['things'] = [r for r in f['things'] if r not in late]
     met = {n for q in f.get('left_free', []) + f.get('people', []) for n in q.get('serves', [])}
     faults, room = check(dict(rec, serves=[n for n in rec['serves'] if n not in met]), f, solid, T_, shell)
+    faults = [q for q in faults if not any(w in q[1] for w in INDOORS)]
     faults += street_rules(sid, rec, room, lanes)
     f['awaiting'] = wait + late
     f['table'] = T_['digest']
@@ -225,7 +229,7 @@ def lay_out(C, only=None, out=None):
     import multiprocessing as mp
     _one.held = (C, pieces(), out)
     names = sorted(only or C.spaces, key=lambda k: -C.spaces[k]['ground'])
-    if len(names) < 3:
+    if len(names) < 2:
         return dict(map(_one, names))
     with mp.get_context('fork').Pool(4) as pool:
         return dict(pool.imap(_one, names, chunksize=1))
@@ -258,12 +262,35 @@ def draw(got, lanes, half, path, px=45):
     im.save(path)
 
 
+def digest(*paths):
+    import hashlib
+    return hashlib.sha256(b''.join(p.read_bytes() for p in paths)).hexdigest()[:16]
+
+
+CORE = HERE.parents[2] / 'kits/core/furnish'
+
+
+def city_state():
+    """The code and records the bare city comes from."""
+    skip = ('ts_dress.py', 'ts_yard.py', 'ts_export.py', 'ts_render.py', 'ts_scene.py', 'ts_check.py', 'ts_walk.py', 'ts_table.py')
+    src = [p for d in (HERE, HERE.parents[2] / 'kits/arnesian', HERE.parents[2] / 'kits/core') for p in sorted(d.glob('*.py')) if p.name not in skip]
+    return digest(*src, DRAFT / 'spaces.json', DRAFT / 'points.json')
+
+
+def state(sid, city=None):
+    """All that one space's dressing was worked out from: a space is laid again only when this changes."""
+    return (city or city_state()) + digest(HERE / 'ts_dress.py', HERE / 'ts_yard.py', HERE / f'dress/{sid}.json', CORE / 'table.json', CORE / 'check.py', CORE / 'put.py')
+
+
+def stale(names):
+    city = city_state(); f = lambda k: OUTDOORS / k / 'furnish.json'
+    return [k for k in names if not f(k).exists() or (lambda q: q.get('from') != state(k, city) or q['faults'])(json.loads(f(k).read_text()))]
+
+
 def held_city():
     """The gathered city, kept in work/ between runs and built again when any code or record it comes from has changed."""
-    import hashlib, pickle
-    src = [p for d in (HERE, HERE.parents[2] / 'kits/arnesian', HERE.parents[2] / 'kits/core') for p in sorted(d.glob('*.py')) if p.name not in ('ts_dress.py', 'ts_yard.py', 'ts_export.py', 'ts_render.py')]
-    h = hashlib.sha256(b''.join(p.read_bytes() for p in src + [DRAFT / 'spaces.json', DRAFT / 'points.json'])).hexdigest()
-    keep = HERE.parents[2] / 'work/ts/dress_city.pkl'
+    import pickle
+    h, keep = city_state(), HERE.parents[2] / 'work/ts/dress_city.pkl'
     if keep.exists():
         k, C = pickle.loads(keep.read_bytes())
         if k == h:
@@ -271,6 +298,34 @@ def held_city():
     C = City(B.city()); C.c = Held(C.c.doors)
     keep.write_bytes(pickle.dumps((h, C)))
     return C
+
+
+OUTDOORS = DRAFT / 'outdoors'
+
+
+def write(got):
+    """draft/outdoors/<space>/room.json, furnish.json, solids.json, and pieces.json for the furniture of ours the table does not hold."""
+    from furnish.check import write_solids
+    plain = lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)
+    city = city_state()
+    for sid, (rec, f, solid, shell, faults, room, O) in got.items():
+        d = OUTDOORS / sid; d.mkdir(parents=True, exist_ok=True)
+        ours = [r['id'] for r in f['things'] if r.get('piece') in Y.PIECES]
+        (d / 'room.json').write_text(json.dumps(dict(rec, people=f.get('people', [])), indent=1, default=plain))
+        (d / 'furnish.json').write_text(json.dumps(dict([('from', state(sid, city))], space=sid, faults=len(faults), in_refs=ours, **{k: f[k] for k in ('things', 'left_free', 'awaiting', 'table')}), indent=1, default=plain))
+        write_solids(d / 'solids.json', solid)
+    (OUTDOORS / 'pieces.json').write_text(json.dumps(dict(pieces=Y.table_rows()), indent=0, default=plain))
+
+
+def placed(ours=True):
+    """[(space, row, spot in the city's metres, yaw)] of every thing that stands, read from draft/outdoors."""
+    out = []
+    for d in sorted(OUTDOORS.glob('*/')):
+        rec = json.loads((d / 'room.json').read_text()); O = (np.array(rec['world']) - ANCHOR) / 70
+        for r in json.loads((d / 'furnish.json').read_text())['things']:
+            if r.get('role') != 'goods' and r.get('pose') and (r['piece'] in Y.PIECES) == ours:
+                out.append((d.name, r, O + r['pose'][:3], r['pose'][3]))
+    return out
 
 
 class Held:
@@ -286,7 +341,10 @@ def main(argv):
     if out:
         out.mkdir(exist_ok=True)
     bad = 0
-    for sid, (rec, f, solid, shell, faults, room, O) in lay_out(C, only, out).items():
+    only = only or (sorted(C.spaces) if out else stale(sorted(C.spaces)))
+    got = lay_out(C, only, out) if only else {}
+    write(got)
+    for sid, (rec, f, solid, shell, faults, room, O) in got.items():
         for i, w in faults:
             print(f'  {sid}/{i}: {w}')
         bad += len(faults)

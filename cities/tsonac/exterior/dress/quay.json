@@ -2,7 +2,8 @@
   {"id": "raft-seat-spot", "at": [50.1, -7.4], "looks": "w", "size": [0.7, 0.7]},
   {"id": "wash-stone-spot", "at": [50.35, -1.2], "looks": "w", "size": [1.0, 1.0]},
   {"id": "wash-rack-spot", "at": [50.3, -14.6], "looks": "w", "size": [2.5, 0.95]},
-  {"id": "passengers", "at": [41.3, -5.85], "looks": "s", "size": [3.95, 3.35]}
+  {"id": "passengers", "at": [41.3, -5.85], "looks": "s", "size": [3.95, 3.35]},
+  {"id": "fish-ledge-spot", "at": [44.3, -21.7], "looks": "e", "size": [1.85, 0.62]}
  ],
  "things": [
   {"id": "raft-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "raft-seat-spot"}, "must": true, "serves": ["raft-boarding"], "why": "the raft-master waits here day and night"},
@@ -17,7 +18,7 @@
   {"id": "wash-stone", "piece": "wash stone", "role": "station", "put": {"fills": "wash-stone-spot"}, "must": true, "serves": ["water-wash"], "why": "cloth is beaten here and rinsed over the edge"},
   {"id": "wash-rack", "piece": "drying rack", "role": "store", "put": {"fills": "wash-rack-spot"}, "owner": "the quay households", "serves": ["water-wash"], "why": "it dries in the wind off the water"},
   {"id": "net-frame", "piece": "fish frame", "role": "store", "put": {"against": "w", "in": "zone:D", "along": 0.5}, "owner": "the fishers", "why": "nets and fish hung together"},
-  {"id": "fish-ledge", "piece": "jar ledge", "role": "store", "put": {"against": "w", "in": "zone:D", "along": 0.25}, "owner": "the fishers", "why": "the fishers sort their catch"},
+  {"id": "fish-ledge", "piece": "jar ledge", "role": "store", "put": {"fills": "fish-ledge-spot"}, "owner": "the fishers", "why": "the fishers sort their catch"},
   {"id": "fish-sorted", "role": "goods", "put": {"on": "fish-ledge"}, "goods": "for sale", "owner": "the fishers", "amount": "some", "items": ["Here There Be Monsters - Curse of Cipactli.esp:85C5A2", "Here There Be Monsters - Curse of Cipactli.esp:445196", "Skyrim.esm:0F5ECA"], "why": "fish"},
   {"id": "fish-reeds", "piece": "reed sheaves", "role": "store", "put": {"corner": "sw", "in": "zone:D", "gap": 0.25}, "owner": "the raft crews", "why": "for mending the raft's roof"},
   {"id": "fish-basket", "piece": "wide basket", "role": "store", "put": {"at": "fish-ledge", "side": "left", "gap": 0.1}, "owner": "the fishers", "why": "the catch"},
@@ -27,10 +28,10 @@
   {"id": "pass-bundle", "piece": "lidded basket", "role": "store", "put": {"at": "pass-seat-1", "side": "right", "gap": 0.2}, "owner": "a passenger", "why": "somebody's things"}
  ],
  "people": [
-  {"who": "the raft-master", "at": "raft-seat", "side": "front", "doing": "waiting for passengers", "when": "day and night"},
-  {"who": "the caller", "at": "root-jar", "side": "front", "doing": "waiting by the mud", "when": "day and night"},
-  {"who": "someone washing", "at": "wash-stone", "side": "front", "doing": "beating cloth", "when": "day"},
-  {"who": "a fisher", "at": "fish-ledge", "side": "front", "doing": "sorting the catch", "when": "day"}
+  {"who": "the raft-master", "at": "raft-seat", "side": "front", "does": "waiting for passengers", "when": "day and night"},
+  {"who": "the caller", "at": "root-jar", "side": "front", "does": "waiting by the mud", "when": "day and night"},
+  {"who": "someone washing", "at": "wash-stone", "side": "front", "does": "beating cloth", "when": "day"},
+  {"who": "a fisher", "at": "fish-ledge", "side": "front", "does": "sorting the catch", "when": "day"}
  ],
  "left_free": [
   {"id": "cart", "at": "quay-cart", "serves": ["quay-cart"], "why": "left empty: later in the story a carter sets up here"}

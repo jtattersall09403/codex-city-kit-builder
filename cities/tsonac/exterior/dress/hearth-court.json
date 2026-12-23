@@ -14,7 +14,7 @@
   {"id": "meesh-herbs", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.97}, "owner": "the smith", "why": "grown by the smith's household"}
  ],
  "people": [
-  {"who": "the smith's helper", "at": "counter-blades", "side": "back", "doing": "selling", "when": "day"}
+  {"who": "the smith's helper", "at": "counter-blades", "side": "back", "does": "selling", "when": "day"}
  ],
  "left_free": [
   {"id": "lane", "at": "zone:A", "why": "charcoal and iron are carted through"}

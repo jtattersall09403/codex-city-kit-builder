@@ -4,7 +4,7 @@
   {"id": "thorn-blocks", "piece": "block pile", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.95}, "owner": "the watch", "why": "stone to mend the causeway"}
  ],
  "people": [
-  {"who": "a guard", "at": "thorn-seat", "side": "right", "doing": "standing watch", "when": "day and night"}
+  {"who": "a guard", "at": "thorn-seat", "side": "right", "does": "standing watch", "when": "day and night"}
  ],
  "left_free": [
   {"id": "road", "at": "zone:A", "why": "the road from Thorn, with a drain of carts all day"}

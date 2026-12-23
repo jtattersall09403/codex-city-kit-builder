@@ -1,0 +1,224 @@
+{
+ "from": "ae7905822640e1b535d8f4653625ef64",
+ "space": "cart-pass",
+ "faults": 0,
+ "in_refs": [
+  "pass-cart-2",
+  "pass-timber",
+  "pass-bench",
+  "pass-tray",
+  "pass-hide-table",
+  "pass-mats"
+ ],
+ "things": [
+  {
+   "id": "pass-cart-2",
+   "piece": "hand cart",
+   "role": "store",
+   "put": {
+    "fills": "pass-cart-2-spot"
+   },
+   "owner": "the wheelwright",
+   "why": "its wheel is being seen to",
+   "pose": [
+    9.87,
+    2.56,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHandCart"
+  },
+  {
+   "id": "pass-timber",
+   "piece": "timber stack",
+   "role": "store",
+   "put": {
+    "fills": "pass-timber-spot"
+   },
+   "owner": "the wheelwright",
+   "must": true,
+   "why": "ash and ironwood for wheels",
+   "pose": [
+    -4.53,
+    -3.04,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTimberStack"
+  },
+  {
+   "id": "pass-bench",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "fills": "pass-bench-spot"
+   },
+   "owner": "the wheelwright",
+   "why": "the wheelwright's bench",
+   "pose": [
+    -5.63,
+    2.86,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "pass-tools",
+   "role": "goods",
+   "put": {
+    "on": "pass-bench"
+   },
+   "goods": "tools",
+   "owner": "the wheelwright",
+   "amount": "some",
+   "items": [
+    "Black Marsh weapons 2K.esp:000D6A"
+   ],
+   "why": "an axe and wedges"
+  },
+  {
+   "id": "pass-tray",
+   "piece": "tool tray",
+   "role": "dressing",
+   "put": {
+    "at": "pass-bench",
+    "side": "left",
+    "gap": 0.15,
+    "faces": "same"
+   },
+   "owner": "the wheelwright",
+   "why": "the wheelwright's own",
+   "pose": [
+    -7.132,
+    2.86,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
+  },
+  {
+   "id": "pass-crate-1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "owner": "the caravan owners",
+   "why": "caravan goods",
+   "pose": [
+    -11.872,
+    0.908,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "pass-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "beside": "pass-crate-1",
+    "to": "left",
+    "gap": 0.1
+   },
+   "owner": "the caravan owners",
+   "contents": "stock",
+   "lock": 0,
+   "why": "caravan water",
+   "pose": [
+    -11.751,
+    0.115,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "pass-hide-table",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "fills": "pass-hide-table-spot"
+   },
+   "owner": "the hunters",
+   "must": true,
+   "serves": [
+    "tanning"
+   ],
+   "why": "hides are counted before they go down",
+   "pose": [
+    3.67,
+    3.46,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "pass-hides",
+   "role": "goods",
+   "put": {
+    "on": "pass-hide-table"
+   },
+   "goods": "for sale",
+   "owner": "the hunters",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0DB5D2",
+    "King of the Murkmire.esp:000A09",
+    "King of the Murkmire.esp:000964",
+    "King of the Murkmire.esp:000864"
+   ],
+   "why": "leather and scaled skins"
+  },
+  {
+   "id": "pass-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "RaftStore 2"
+   },
+   "owner": "the raft-master",
+   "why": "the raft store's oil",
+   "pose": [
+    11.723,
+    -3.217,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "pass-mats",
+   "piece": "rolled mats",
+   "role": "store",
+   "put": {
+    "fills": "pass-mats-spot"
+   },
+   "owner": "the raft-master",
+   "why": "matting to pack hides in",
+   "pose": [
+    8.77,
+    -2.94,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardRolledMats"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "turning",
+   "at": "zone:A",
+   "why": "a cart turns here"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

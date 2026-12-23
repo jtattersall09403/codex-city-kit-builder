@@ -1,0 +1,101 @@
+{
+ "from": "ae7905822640e1b5515b04ac754b7cc4",
+ "space": "west-way",
+ "faults": 0,
+ "in_refs": [
+  "gate-seat",
+  "climb-blocks"
+ ],
+ "things": [
+  {
+   "id": "gate-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "against": "HighWatch 1",
+    "along": "left"
+   },
+   "must": true,
+   "serves": [
+    "west-gate"
+   ],
+   "why": "the guard sits when no one is looking",
+   "pose": [
+    -3.264,
+    2.809,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "gate-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "beside": "gate-seat",
+    "to": "right",
+    "gap": 0.15,
+    "against": "HighWatch 1"
+   },
+   "owner": "the watch",
+   "serves": [
+    "west-gate"
+   ],
+   "why": "water for people who have climbed the hill",
+   "pose": [
+    -3.288,
+    3.53,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "gate-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "beside": "gate-jar",
+    "to": "right",
+    "gap": 0.08,
+    "against": "HighWatch 1"
+   },
+   "owner": "the watch",
+   "why": "the watch's food",
+   "pose": [
+    -3.293,
+    4.106,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "climb-blocks",
+   "piece": "block pile",
+   "role": "store",
+   "put": {
+    "fills": "climb-blocks-spot"
+   },
+   "owner": "the watch",
+   "why": "stone for mending the wall",
+   "pose": [
+    2.37,
+    12.17,
+    2.743,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBlockPile"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "road",
+   "at": "zone:B",
+   "why": "the road to Tselan: carts climb it"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

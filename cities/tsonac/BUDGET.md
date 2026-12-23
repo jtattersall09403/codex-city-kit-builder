@@ -6,14 +6,14 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 419,549 | 700,000 | 1,000,000 |
-| Draws | 782 | 2,000 | 2,800 |
-| Placed things | 283 | | |
-| Models | 108 | | |
+| Triangles | 452,347 | 700,000 | 1,000,000 |
+| Draws | 971 | 2,000 | 2,800 |
+| Placed things | 375 | | |
+| Models | 137 | | |
 | Texture files | 34, 70.0 MB | 90, 340 MB | |
 | Lights that cast | 28 of 129 fittings, none with shadow | 24 to 29 | |
 | Lights reaching one lamp | 1 | 6 | 6 |
-| Far cuts | 90 models, 46,759 triangles (0.11 of full) | 0.14 | |
+| Far cuts | 90 models, 46,759 triangles (0.10 of full) | 0.14 | |
 
 The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figure for the heaviest square is therefore the whole city.
 
@@ -21,10 +21,10 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,367 / 8,789 / 10,530 | 5,000 to 15,000 a building | 40,000 |
-| Shapes: middle / most | 5 / 11 | 9 a building | 15 |
-| Texture pixels a metre: one in ten under / middle / nine in ten | 424 / 465 / 506 | 450 to 650 | 950 |
-| Collision triangles a model: middle / most | 164 / 712 | 400 | 1,500 |
+| Triangles a model: middle / nine in ten under / most | 1,026 / 8,168 / 10,530 | 5,000 to 15,000 a building | 40,000 |
+| Shapes: middle / most | 3 / 11 | 9 a building | 15 |
+| Texture pixels a metre: one in ten under / middle / nine in ten | 415 / 466 / 511 | 450 to 650 | 950 |
+| Collision triangles a model: middle / most | 96 / 712 | 400 | 1,500 |
 
 ## Each cell
 
@@ -33,12 +33,12 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | 29,34 | 1,958 | 2 | 2 | 7 |
 | 29,35 | 10,731 | 21 | 21 | 50 |
 | 29,36 | 1,117 | 3 | 3 | 6 |
-| 30,34 | 34,297 | 52 | 16 | 127 |
-| 30,35 | 86,988 | 161 | 42 | 336 |
-| 30,36 | 47,372 | 87 | 40 | 220 |
-| 31,34 | 38,270 | 79 | 30 | 174 |
-| 31,35 | 115,461 | 224 | 56 | 663 |
-| 31,36 | 70,435 | 129 | 49 | 284 |
+| 30,34 | 37,097 | 67 | 23 | 136 |
+| 30,35 | 94,248 | 213 | 67 | 367 |
+| 30,36 | 47,974 | 93 | 43 | 225 |
+| 31,34 | 39,124 | 84 | 33 | 179 |
+| 31,35 | 134,875 | 321 | 104 | 740 |
+| 31,36 | 72,303 | 143 | 55 | 292 |
 | 32,34 | 2,609 | 6 | 6 | 11 |
 | 32,35 | 10,311 | 18 | 18 | 42 |
 
@@ -81,23 +81,52 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoLowWatch | 4,289 | 5.5 | 7 | 180 | 539 | 1 |
 | ARGTsoRaft | 2,202 | 15.2 | 1 | 12 | 88 | 1 |
 | ARGTsoRockFaceA | 1,700 | 11.0 | 1 | 216 | 272 | 6 |
+| ARGTsoYardHandCart | 1,540 | | 1 | 36 | | 2 |
 | ARGTsoMudRing | 1,412 | 7.9 | 2 | 356 | 262 | 1 |
 | ARGTsoRockQuarryA | 1,400 | 15.1 | 1 | 106 |  | 1 |
 | ARGTsoHistRing | 1,334 | 3.9 | 3 | 348 | 336 | 1 |
 | ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 6 |
 | ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 4 |
+| ARGTsoYardClothRack | 1,156 | | 3 | 36 | | 1 |
+| ARGTsoYardDryingRack | 1,156 | | 3 | 36 | | 5 |
 | ARGTsoGateThorn | 1,108 | 4.9 | 3 | 36 | 40 | 1 |
 | ARGTsoLinkWaterStair | 1,094 | 4.9 | 5 | 72 |  | 1 |
 | ARGTsoGateTselan | 1,080 | 5.0 | 3 | 36 | 40 | 1 |
+| ARGTsoYardScaffold | 1,074 | | 2 | 48 | | 1 |
 | ARGTsoCarversStone | 1,026 | 9.0 | 2 | 96 | 346 | 1 |
 | ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 8 |
 | ARGTsoLinkMasonsLane | 850 | 5.6 | 5 | 72 |  | 1 |
+| ARGTsoYardCanopy | 744 | | 3 | 48 | | 1 |
+| ARGTsoYardCanopyOchre | 744 | | 3 | 48 | | 1 |
+| ARGTsoYardTimberStack | 708 | | 2 | 24 | | 2 |
+| ARGTsoYardLoadedSledge | 638 | | 2 | 24 | | 1 |
+| ARGTsoYardSlabRack | 576 | | 3 | 12 | | 3 |
 | ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 25 |
+| ARGTsoYardSledge | 544 | | 1 | 12 | | 2 |
+| ARGTsoYardRolledMats | 520 | | 1 | 12 | | 4 |
+| ARGTsoYardBankerCap | 494 | | 2 | 24 | | 1 |
+| ARGTsoYardReedSheaves | 492 | | 1 | 12 | | 3 |
 | ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 20 |
 | ARGTsoRockBoulderC | 479 | 19.9 | 1 | 106 |  | 10 |
+| ARGTsoYardBanker | 466 | | 3 | 24 | | 1 |
 | ARGTsoSisterRing | 434 | 6.1 | 2 | 168 |  | 1 |
 | ARGTsoRockBoulderA | 380 | 21.1 | 1 | 56 |  | 34 |
+| ARGTsoYardToolTray | 368 | | 2 | 12 | | 4 |
+| ARGTsoYardOffcuts | 330 | | 1 | 12 | | 3 |
+| ARGTsoYardWashStone | 324 | | 2 | 12 | | 3 |
+| ARGTsoYardGoodsStepsOchre | 322 | | 3 | 36 | | 1 |
+| ARGTsoYardCookStone | 300 | | 2 | 60 | | 1 |
+| ARGTsoYardTradeTable | 268 | | 2 | 12 | | 6 |
 | ARGTsoRockCobbleA | 258 | 43.0 | 1 | 166 |  | 42 |
+| ARGTsoYardBlockPile | 206 | | 2 | 36 | | 2 |
+| ARGTsoYardGreatBlock | 132 | | 2 | 12 | | 2 |
+| ARGTsoYardStoneSeat | 128 | | 2 | 12 | | 11 |
+| ARGTsoYardStoneSeatOchre | 128 | | 2 | 12 | | 4 |
+| ARGTsoYardStoneSeatRed | 128 | | 2 | 12 | | 4 |
+| ARGTsoYardOfferingStone | 100 | | 2 | 24 | | 3 |
+| ARGTsoYardLowStoneTable | 98 | | 2 | 12 | | 4 |
+| ARGTsoYardHerbTrough | 90 | | 3 | 12 | | 11 |
+| ARGTsoYardJarLedge | 76 | | 1 | 12 | | 5 |
 
 ## Streets, by quarter cell
 
@@ -112,8 +141,8 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoGround57 | 2,745 | 13.2 | 6 | 156 | 237 | 1 |
 | ARGTsoGround73 | 2,591 | 8.7 | 7 | 204 | 423 | 1 |
 | ARGTsoGround95 | 2,587 | 6.6 | 6 | 180 | 249 | 1 |
+| ARGTsoGround37 | 2,359 | 5.5 | 6 | 204 | 681 | 1 |
 | ARGTsoGround78 | 2,330 | 7.1 | 8 | 216 | 460 | 1 |
-| ARGTsoGround37 | 2,329 | 5.4 | 6 | 204 | 671 | 1 |
 | ARGTsoGround87 | 2,193 | 5.9 | 6 | 504 | 658 | 1 |
 | ARGTsoGround85 | 2,072 | 4.8 | 7 | 368 | 603 | 1 |
 | ARGTsoGround48 | 1,950 | 5.4 | 5 | 280 | 619 | 1 |
@@ -136,9 +165,9 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoGround53 | 581 | 5.4 | 4 | 64 | 101 | 1 |
 | ARGTsoGround76 | 580 | 5.3 | 5 | 156 | 158 | 1 |
 | ARGTsoGround81 | 542 | 7.3 | 2 | 80 | 2 | 1 |
-| ARGTsoGround36 | 469 | 4.6 | 2 | 48 | 58 | 1 |
 | ARGTsoGround66 | 455 | 2.3 | 3 | 48 | 57 | 1 |
 | ARGTsoGround56 | 454 | 2.1 | 3 | 48 | 63 | 1 |
+| ARGTsoGround36 | 439 | 4.4 | 2 | 48 | 48 | 1 |
 | ARGTsoGround43 | 429 | 4.3 | 3 | 60 | 109 | 1 |
 | ARGTsoGround83 | 320 | 5.5 | 4 | 36 | 80 | 1 |
 | ARGTsoGround33 | 299 | 11.2 | 3 | 36 | 87 | 1 |

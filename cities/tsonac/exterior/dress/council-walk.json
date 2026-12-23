@@ -10,7 +10,7 @@
   {"id": "walk-jar", "piece": "wide jar", "role": "store", "put": {"on": "walk-ledge", "where": [0.3, 0.5]}, "owner": "the council", "why": "drinking water"}
  ],
  "people": [
-  {"who": "a petitioner", "at": "built bench 1", "side": "front", "doing": "waiting", "when": "day"}
+  {"who": "a petitioner", "at": "built bench 1", "side": "front", "does": "waiting", "when": "day"}
  ],
  "left_free": [
   {"id": "procession", "at": "zone:A", "why": "the council walks out this way together, so the middle stays bare"}

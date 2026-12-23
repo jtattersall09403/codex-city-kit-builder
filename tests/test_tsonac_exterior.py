@@ -44,6 +44,20 @@ class Draft(unittest.TestCase):
                 self.assertGreaterEqual(len(s['pitches']), 4)
 
 
+    def test_every_space_is_dressed_without_a_fault_and_from_this_city(self):
+        import ts_dress
+        self.assertEqual(ts_dress.stale([s['id'] for s in read('spaces.json')['spaces']]), [], 'run ts_dress.py: these spaces were laid from an older city, list or table')
+        refs = {r['what'] for f in (D / 'refs').glob('*.jsonl') for r in map(json.loads, f.read_text().splitlines())}
+        for s in read('spaces.json')['spaces']:
+            f = json.loads((D / 'outdoors' / s['id'] / 'furnish.json').read_text())
+            self.assertEqual(f['faults'], 0, s['id'])
+            self.assertTrue(f['things'] or f['left_free'], s['id'])
+            for i in f['in_refs']:
+                self.assertIn(f"yard/{s['id']}/{i}", refs)
+            for q in json.loads((D / 'outdoors' / s['id'] / 'room.json').read_text())['people']:
+                self.assertTrue(q['at'].startswith(('counter-', 'built bench')) or q['at'] in {r['id'] for r in f['things']}, q)
+
+
 class Built(unittest.TestCase):
     def test_faces_and_thresholds(self):
         import ts_build as B, ts_check

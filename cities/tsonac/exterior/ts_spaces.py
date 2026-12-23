@@ -121,7 +121,7 @@ def rows(c, world, slots, walked=None):
                         ways.append(dict(line=np.round(r[0].coords, 2), wide=min(3., max(.9, round(r[1], 2))), door=slots[d['name']]))
                     break
         lanes = unary_union([LineString(w['line'][:, :2]).buffer(max(.6, min(w['wide'], 3.) / 2)) for w in ways]) if ways else Polygon()
-        pitches = [dict(role='stall, its frame is built', at=r['pos'], turn=r['yaw'], size=[2.6, 1.8], trade=TRADE.get(name, 'food')) for r in stalls if who[cell(r['pos'])] == name or poly.buffer(1).contains(Point(r['pos'][:2]))]
+        pitches = [dict(role='stall, its frame is built', built=True, at=r['pos'], turn=r['yaw'], size=[2.6, 1.8], trade=TRADE.get(name, 'food')) for r in stalls if who[cell(r['pos'])] == name or poly.buffer(1).contains(Point(r['pos'][:2]))]
         want = dict(market=5, quay=5, yard=2, court=2).get(use, 0)
         taken = [box(p['at'][0] - 1.8, p['at'][1] - 1.8, p['at'][0] + 1.8, p['at'][1] + 1.8) for p in pitches]
         for j, i in sorted(zip(*np.where(inside & foot)), key=lambda q: clear[q]):

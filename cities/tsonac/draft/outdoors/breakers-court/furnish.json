@@ -1,0 +1,182 @@
+{
+ "from": "ae7905822640e1b5fade237b0ad4beb5",
+ "space": "breakers-court",
+ "faults": 0,
+ "in_refs": [
+  "break-offcuts",
+  "break-blocks",
+  "break-sledge",
+  "break-tray"
+ ],
+ "things": [
+  {
+   "id": "labour-pallet",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bedroll"
+   },
+   "user": "the debtor",
+   "must": true,
+   "serves": [
+    "owing-work"
+   ],
+   "why": "for whoever is working a debt off",
+   "pose": [
+    5.213,
+    -1.282,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "labour-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "along": 0.36,
+    "in": "zone:A"
+   },
+   "owner": "the debtor",
+   "serves": [
+    "owing-work"
+   ],
+   "why": "the debtor's water",
+   "pose": [
+    3.167,
+    -1.901,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "break-offcuts",
+   "piece": "offcuts",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.66
+   },
+   "owner": "the quarry crews",
+   "serves": [
+    "owing-work"
+   ],
+   "why": "what has been broken today",
+   "pose": [
+    -1.936,
+    -1.584,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOffcuts"
+  },
+  {
+   "id": "break-blocks",
+   "piece": "great block",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.49
+   },
+   "owner": "the quarry crews",
+   "why": "what has not been broken yet",
+   "pose": [
+    1.032,
+    -1.596,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardGreatBlock"
+  },
+  {
+   "id": "break-sledge",
+   "piece": "sledge",
+   "role": "store",
+   "put": {
+    "fills": "break-sledge-spot"
+   },
+   "owner": "the quarry crews",
+   "why": "empty, for the next load",
+   "pose": [
+    -4.77,
+    -1.11,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSledge"
+  },
+  {
+   "id": "break-tray",
+   "piece": "tool tray",
+   "role": "dressing",
+   "put": {
+    "beside": "break-blocks",
+    "to": "left",
+    "gap": 0.15,
+    "against": "s",
+    "in": "zone:A"
+   },
+   "owner": "the quarry crews",
+   "why": "hammers and wedges",
+   "pose": [
+    2.333,
+    -1.943,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
+  },
+  {
+   "id": "crew-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "QuarryHouse 1",
+    "along": "left"
+   },
+   "owner": "the quarry crews",
+   "why": "water for the crews",
+   "pose": [
+    0.723,
+    4.194,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "crew-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "beside": "crew-jar",
+    "to": "right",
+    "gap": 0.1,
+    "against": "QuarryHouse 1"
+   },
+   "owner": "the quarry crews",
+   "why": "their midday food",
+   "pose": [
+    1.319,
+    4.309,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stone",
+   "at": "labour-work",
+   "why": "chips fly here"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

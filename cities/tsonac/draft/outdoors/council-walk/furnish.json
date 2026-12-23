@@ -1,0 +1,134 @@
+{
+ "from": "ae7905822640e1b57058a53d9f5fa830",
+ "space": "council-walk",
+ "faults": 0,
+ "in_refs": [
+  "walk-herbs-1",
+  "walk-herbs-2",
+  "walk-offering",
+  "walk-ledge"
+ ],
+ "things": [
+  {
+   "id": "walk-herbs-1",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "owner": "the elders",
+   "why": "the elders' kitchens cut from it",
+   "pose": [
+    9.764,
+    2.349,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "walk-herbs-2",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.35
+   },
+   "owner": "the elders",
+   "why": "the elders' kitchens cut from it",
+   "pose": [
+    2.065,
+    -2.323,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "walk-offering",
+   "piece": "offering stone",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "petitioners leave something before they climb",
+   "pose": [
+    0.505,
+    -2.096,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOfferingStone"
+  },
+  {
+   "id": "walk-gifts",
+   "role": "goods",
+   "put": {
+    "on": "walk-offering"
+   },
+   "goods": "offerings",
+   "owner": "the council",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BCC"
+   ],
+   "why": "a cup and a shell"
+  },
+  {
+   "id": "walk-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "at": "built bench 1",
+    "side": "left",
+    "gap": 0.25,
+    "faces": "same"
+   },
+   "owner": "the council",
+   "why": "water for people who wait",
+   "pose": [
+    3.144,
+    2.1,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "walk-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "walk-ledge",
+    "where": [
+     0.3,
+     0.5
+    ]
+   },
+   "owner": "the council",
+   "why": "drinking water",
+   "pose": [
+    2.907,
+    2.1,
+    0.31,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "procession",
+   "at": "zone:A",
+   "why": "the council walks out this way together, so the middle stays bare"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

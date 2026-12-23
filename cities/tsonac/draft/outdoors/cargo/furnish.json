@@ -1,0 +1,159 @@
+{
+ "from": "ae7905822640e1b59400fcfb128ff7ef",
+ "space": "cargo",
+ "faults": 0,
+ "in_refs": [
+  "land-sledge-1",
+  "land-sledge-2",
+  "yard-banker",
+  "yard-tray",
+  "yard-slabs",
+  "yard-offcuts"
+ ],
+ "things": [
+  {
+   "id": "land-sledge-1",
+   "piece": "loaded sledge",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:C",
+    "along": 0.62
+   },
+   "owner": "the carvers",
+   "must": true,
+   "serves": [
+    "stone-landing"
+   ],
+   "why": "the last block off the raft",
+   "pose": [
+    9.022,
+    1.224,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardLoadedSledge"
+  },
+  {
+   "id": "land-sledge-2",
+   "piece": "sledge",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:C",
+    "along": 0.9
+   },
+   "owner": "the carvers",
+   "why": "waiting for the next",
+   "pose": [
+    9.321,
+    6.344,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSledge"
+  },
+  {
+   "id": "yard-banker",
+   "piece": "banker",
+   "role": "station",
+   "put": {
+    "fills": "yard-banker-spot"
+   },
+   "user": "a carver",
+   "must": true,
+   "serves": [
+    "stone-landing"
+   ],
+   "why": "carving is done where buyers can watch",
+   "pose": [
+    0.46,
+    -0.71,
+    0.686,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBanker"
+  },
+  {
+   "id": "yard-tray",
+   "piece": "tool tray",
+   "role": "dressing",
+   "put": {
+    "fills": "yard-tray-spot"
+   },
+   "owner": "the carvers",
+   "why": "the carver's own",
+   "pose": [
+    2.46,
+    -0.26,
+    0.686,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
+  },
+  {
+   "id": "yard-slabs",
+   "piece": "slab rack",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:CarversYard",
+    "along": 0.2
+   },
+   "owner": "the carvers",
+   "why": "ordered and paid for",
+   "pose": [
+    -2.302,
+    -0.042,
+    0.686,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSlabRack"
+  },
+  {
+   "id": "yard-offcuts",
+   "piece": "offcuts",
+   "role": "store",
+   "put": {
+    "fills": "yard-offcuts-spot"
+   },
+   "owner": "the carvers",
+   "why": "swept up at dusk",
+   "pose": [
+    4.26,
+    0.29,
+    0.686,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOffcuts"
+  },
+  {
+   "id": "yard-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "yard-slabs",
+    "side": "right",
+    "gap": 0.12
+   },
+   "owner": "the carvers",
+   "why": "water for the grinding",
+   "pose": [
+    -0.753,
+    -0.042,
+    0.686,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "swing",
+   "at": "stone-raft",
+   "why": "the crane's load swings over this spot"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

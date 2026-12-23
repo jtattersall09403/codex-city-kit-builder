@@ -1,0 +1,258 @@
+{
+ "shell": "Tsonac outdoors, breakers-court",
+ "world": [
+  126216.9,
+  147039.7,
+  688.03
+ ],
+ "turn": 0,
+ "arrival": [
+  8.63,
+  -0.56,
+  -0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "id": "from Masons' Lane",
+   "position": [
+    9.43,
+    -0.56,
+    -0.0,
+    1.5708
+   ],
+   "arrival": [
+    8.63,
+    -0.56,
+    -0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "from Tselan West Way",
+   "position": [
+    -9.57,
+    0.44,
+    -0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -8.77,
+    0.44,
+    -0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "Tsonac/QuarryHouse.1",
+   "position": [
+    -0.456,
+    4.876,
+    0.02,
+    -3.1416
+   ],
+   "arrival": [
+    -0.456,
+    3.576,
+    -0.0,
+    -3.1416
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.599,
+    -2.281,
+    -0.0
+   ],
+   "hi": [
+    9.601,
+    2.29,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -12.599,
+   -5.281,
+   -0.0
+  ],
+  "hi": [
+   12.601,
+   5.29,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "labour-work",
+   "at": [
+    2.18,
+    0.44,
+    -0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "use": "labour-bed",
+   "at": [
+    5.18,
+    0.44,
+    -0.0
+   ],
+   "size": [
+    1.2,
+    1.2
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "built bench 1",
+   "role": "top",
+   "position": [
+    4.573,
+    1.741,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "bedroll",
+   "role": "berth",
+   "position": [
+    5.213,
+    -1.282,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.1,
+    0.92,
+    1.6
+   ]
+  },
+  {
+   "id": "break-sledge-spot",
+   "role": "spot",
+   "position": [
+    -4.77,
+    -1.11,
+    -0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.1,
+    2.1,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "QuarryHouse 1",
+   "position": [
+    1.287,
+    4.576,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.69,
+    0.1,
+    2.6
+   ],
+   "belongs": "The Kaochalit quarry crew"
+  }
+ ],
+ "checks": {},
+ "lights": [
+  {
+   "kind": "lantern",
+   "at": [
+    -5.941,
+    3.54,
+    2.327
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [
+  "owing-work"
+ ],
+ "views": {
+  "1": [
+   [
+    9.43,
+    -0.56,
+    1.65
+   ],
+   [
+    0.001,
+    0.004,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    -9.57,
+    0.44,
+    1.65
+   ],
+   [
+    0.001,
+    0.004,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    61.63,
+    -25.31,
+    -6.579
+   ],
+   [
+    0.001,
+    0.004,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "rough stone broken to size",
+  "by": "Saxhleel",
+  "holder": "the quarry crews",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "the debtor",
+   "at": "labour-pallet",
+   "side": "right",
+   "does": "breaking stone at the block beside it",
+   "when": "day"
+  },
+  {
+   "who": "a quarryman",
+   "at": "built bench 1",
+   "side": "front",
+   "does": "resting",
+   "when": "day"
+  }
+ ]
+}

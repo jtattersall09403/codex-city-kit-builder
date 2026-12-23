@@ -9,7 +9,7 @@
   {"id": "wait-jar", "piece": "tall jar", "role": "store", "put": {"against": "ElderEast 2", "along": 0.8}, "owner": "the council", "why": "drinking water"}
  ],
  "people": [
-  {"who": "a petitioner", "at": "wait-seat-1", "side": "front", "doing": "waiting", "when": "day"}
+  {"who": "a petitioner", "at": "wait-seat-1", "side": "front", "does": "waiting", "when": "day"}
  ],
  "left_free": [
   {"id": "doors", "at": "zone:A", "why": "both elders' doors are kept in plain sight"}

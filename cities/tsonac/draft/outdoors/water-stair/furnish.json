@@ -1,0 +1,55 @@
+{
+ "from": "ae7905822640e1b5c4ea2dd28d516102",
+ "space": "water-stair",
+ "faults": 0,
+ "in_refs": [],
+ "things": [
+  {
+   "id": "stair-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.93
+   },
+   "owner": "the caravan owners",
+   "why": "drinking water for people coming up from the rafts",
+   "pose": [
+    4.081,
+    1.436,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "stair-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "built bench 1",
+    "side": "right",
+    "gap": 0.12
+   },
+   "owner": "a passenger",
+   "why": "a passenger's bundle, waiting",
+   "pose": [
+    1.086,
+    1.279,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "passage",
+   "at": "zone:B",
+   "why": "a covered stair is kept clear from end to end"
+  }
+ ],
+ "awaiting": [],
+ "table": "c0dc935bdfa1"
+}

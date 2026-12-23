@@ -1,5 +1,7 @@
 {"spots": [
-  {"id": "supper", "at": [20.2, 34.4], "looks": "s", "size": [1.1, 1.1]}
+  {"id": "tan-table-spot", "at": [21.6, 41.2], "looks": "e", "size": [1.95, 0.9]},
+  {"id": "tan-barrel-spot", "at": [21.5, 39.2], "looks": "e", "size": [0.9, 0.9]},
+  {"id": "supper", "at": [16.5, 34.5], "looks": "s", "size": [1.1, 1.1]}
  ],
  "things": [
   {"id": "bunk-jar", "piece": "tall jar", "role": "store", "put": {"against": "QuarryBunks 1", "along": "left"}, "owner": "the quarry porters", "why": "the porters' water"},
@@ -14,14 +16,14 @@
   {"id": "row-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.14}, "owner": "the cook row", "why": "kept by the cook row"},
   {"id": "row-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.42}, "owner": "the quarry porters", "why": "the porters' washing"},
   {"id": "tan-frame", "piece": "hide frame", "role": "station", "put": {"against": "e", "in": "zone:B", "along": 0.5, "off": 0.2}, "user": "the hunters", "serves": ["tanning"], "why": "hides are scraped and stretched here"},
-  {"id": "tan-barrel", "piece": "store barrel", "role": "container", "put": {"against": "HuntersHouse 2", "beside": "tan-table", "to": "right", "gap": 0.08}, "owner": "the hunters", "contents": "stock", "lock": 0, "serves": ["tanning"], "why": "oak bark in water"},
-  {"id": "tan-table", "piece": "trade table", "role": "table", "put": {"against": "HuntersHouse 2", "along": "left"}, "owner": "the hunters", "must": true, "serves": ["tanning"], "why": "skins are trimmed on it"},
+  {"id": "tan-barrel", "piece": "store barrel", "role": "container", "put": {"fills": "tan-barrel-spot"}, "owner": "the hunters", "contents": "stock", "lock": 0, "serves": ["tanning"], "why": "oak bark in water"},
+  {"id": "tan-table", "piece": "trade table", "role": "table", "put": {"fills": "tan-table-spot"}, "owner": "the hunters", "must": true, "serves": ["tanning"], "why": "skins are trimmed on it"},
   {"id": "tan-goods", "role": "goods", "put": {"on": "tan-table"}, "goods": "for sale", "owner": "the hunters", "amount": "some", "items": ["Skyrim.esm:0DB5D2", "Skyrim.esm:0800E4", "Here", "There", "Be", "Monsters", "-", "Curse", "of", "Cipactli.esp:44001F", "King of the Murkmire.esp:000A09", "King of the Murkmire.esp:000964"], "why": "leather, strips, a jaguar skin"},
   {"id": "tan-jar", "piece": "wide jar", "role": "store", "put": {"against": "n", "along": 0.93, "in": "zone:A"}, "owner": "the hunters", "why": "tallow"}
  ],
  "people": [
-  {"who": "a hunter", "at": "tan-table", "side": "front", "doing": "trimming hides", "when": "day"},
-  {"who": "someone of the cook row", "at": "cook-table", "side": "front", "doing": "cutting vegetables", "when": "evening"}
+  {"who": "a hunter", "at": "tan-table", "side": "front", "does": "trimming hides", "when": "day"},
+  {"who": "someone of the cook row", "at": "cook-table", "side": "front", "does": "cutting vegetables", "when": "evening"}
  ],
  "left_free": [
   {"id": "street", "at": "zone:A", "why": "everyone's way home"}
