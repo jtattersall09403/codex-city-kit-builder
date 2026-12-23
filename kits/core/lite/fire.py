@@ -29,9 +29,9 @@ UNITS = 70.
 # ten of Skyrim's placings, 2,524 of them); high: metres from bed to tip at full size; up: its light above the bed; reach,
 # colour: that light's. Measured in Skyrim.esm on 23 December 2026 (skyrim-argonia, tools/places/kit_fires.py).
 KINDS = {
-    'hearth': dict(bed=1.37, least=.85, most=2.35, high=.96, up=.66, reach=7.3, colour=(.68, .40, .20), say='a fireplace, an open hearth, a camp fire, an oven with an open mouth'),
+    'hearth': dict(bed=1.37, least=.85, most=2.35, high=.96, up=.66, reach=7.3, colour=(.68, .40, .20), say='a fireplace, an open hearth, a camp fire'),
     'brazier': dict(bed=1.09, least=.58, most=1.58, high=.94, up=.79, reach=3.7, colour=(.77, .61, .44), say='a fire bowl or basket on a foot or a chain'),
-    'cook': dict(bed=1.09, least=.55, most=1.78, high=.39, up=.60, reach=3.7, colour=(.77, .61, .44), say='a low fire under a pot, in a stove or in a small bowl'),
+    'cook': dict(bed=1.09, least=.55, most=1.78, high=.39, up=.60, reach=3.7, colour=(.77, .61, .44), say='a low fire: under a pot, in an oven, a stove or a small bowl'),
     'forge': dict(bed=1.09, least=.58, most=1.58, high=.94, up=.90, reach=7.3, colour=(.89, .55, .25), say="a smith's fire bed"),
     'coals': dict(bed=1.09, least=.55, most=1.87, high=.14, up=.60, reach=3.7, colour=(.77, .61, .44), say='glowing coals with no flame: a kiln, a smelter, a banked fire'),
     'candle': dict(high=.23, up=.15, reach=3.7, colour=(.89, .81, .59), say='a candle, a wick in an oil bowl'),
@@ -149,6 +149,16 @@ def _tongue(seed, lick=1., n=(192, 384)):
     return np.stack([ramp([0, .42, 1., 1., 1.]), ramp([0, .05, .19, .42, .62]), ramp([0, .002, .008, .05, .16]), np.ones_like(heat)], -1).astype('f4')
 
 
+def _coals(seed, n=384):
+    """A bed of coals from above, drawn here: what the lumps look like, and the heat that shows between them. Two RGBA pictures."""
+    r = np.random.default_rng(seed); y, x = np.mgrid[:n, :n]/n; P = np.stack(np.meshgrid(np.arange(27), np.arange(27)), -1).reshape(-1, 2)/26.+r.uniform(-.021, .021, (729, 2)); one = np.full((n, n), 9.); two = one.copy(); who = np.zeros((n, n), int)
+    for i, (a, b) in enumerate(P):                 # the two lumps nearest to every point
+        d = np.hypot(x-a, y-b); near = d < one; two = np.where(near, one, np.minimum(two, d)); who = np.where(near, i, who); one = np.where(near, d, one)
+    gap = np.exp(-((two-one)/.005)**2); d = np.hypot(x-.5, y-.5)*2; hot = np.clip(1.15-d, 0, 1)**1.3; lump = r.uniform(.3, 1.5, 729)[who]*(1-.6*one/.03); glow = r.uniform(0, 1, 729)[who]**2.5; some = r.uniform(.1, 1.2, 729)[who]
+    heat = hot*(1.6*gap*some+.55*glow*(1-gap)*np.clip(1.3-one/.03, 0, 1)); base = (.010+.022*np.clip(d-.45, 0, 1))*lump; k = np.ones((n, n))
+    return np.stack([base, base*.93, base*.88, k], -1).astype('f4'), np.stack([1.5*heat, .30*heat**1.5, .03*heat**2, k], -1).astype('f4')
+
+
 def draw(bpy, fires, unit=1., scene=None, seed=3, bright=1.25, lit=False):
     """Flames for a preview, in the open Blender scene: soft cards of light over glowing coals, with the logs the game's
     hearth flame brings. No bake, a few triangles a fire. unit: 70 for draft/fires.json. lit=True adds each fire's light
@@ -163,6 +173,13 @@ def draw(bpy, fires, unit=1., scene=None, seed=3, bright=1.25, lit=False):
         t = n.new('ShaderNodeTexImage'); t.image = im; t.extension = 'EXTEND'; a = n.new('ShaderNodeAddShader'); c = n.new('ShaderNodeBsdfTransparent'); l.new(t.outputs[0], e.inputs[0]); l.new(e.outputs[0], a.inputs[0]); l.new(c.outputs[0], a.inputs[1]); l.new(a.outputs[0], o.inputs[0]); return m
     def solid(name, colour):
         m = mats.get(name) or mats.new(name); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*colour, 1); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .9; return m
+    def coals():
+        m = mats.get('preview-coals')
+        if m: return m
+        m = solid('preview-coals', (.02, .018, .017)); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; p.inputs['Emission Strength'].default_value = 1.
+        for name, a, to in zip(('preview-coal-dark', 'preview-coal-heat'), _coals(seed), ('Base Color', 'Emission Color')):
+            im = bpy.data.images.new(name, a.shape[1], a.shape[0], float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; im.pixels.foreach_set(a.ravel()); im.pack(); t = n.new('ShaderNodeTexImage'); t.image = im; l.new(t.outputs[0], p.inputs[to])
+        return m
     def mesh(name, V, F, uv, slots, which):
         me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); u = me.uv_layers.new(name='U'); u.data.foreach_set('uv', np.array(uv, 'f4').ravel())
         for m in slots: me.materials.append(m)
@@ -184,14 +201,13 @@ def draw(bpy, fires, unit=1., scene=None, seed=3, bright=1.25, lit=False):
                 for i in range(6 if k != 'torch' else 2):                                                             # and smaller licks round it
                     a = turn+i*math.tau/6; c = at+np.array([math.cos(a), math.sin(a), 0])*w*.27; q = r.uniform(.38, .66); [card(c, w*.42, H*q, a+b, int(r.integers(5))) for b in (.4, .4+math.pi/2)]
                 mesh('preview-fire', V, F, UV, tongues, W)
-            if k != 'torch':                                                                                          # coals, and the logs that come with a hearth's flame
-                n = int(230*max(s, .5)); V, F, UV, W = [tuple(at+[0, 0, .05*s])], [], [], []
-                V.extend(tuple(at+[w*.49*math.cos(g), w*.49*math.sin(g), .004]) for g in np.arange(16)*math.tau/16); F.extend((0, 1+g, 1+(g+1) % 16) for g in range(16)); UV.extend([(0, 0)]*48); W.extend([0]*16)      # the ash they lie on
-                for i in range(n):
-                    a, d = r.uniform(0, math.tau), w*.47*math.sqrt(r.uniform()); e = r.uniform(.018, .036)*max(s, .5)**.5; c = at+[d*math.cos(a), d*math.sin(a), e*.4+.05*s*(1-d/(w*.5))]; hot = 1-d/(w*.5); b = len(V); J = r.uniform(.6, 1.1, (6, 3))*e
-                    V.extend(tuple(c+np.array(p)*j) for p, j in zip(((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, .8), (0, 0, -.8)), J))
-                    F.extend((b+p, b+(p+1) % 4, b+4) for p in range(4)); F.extend((b+(p+1) % 4, b+p, b+5) for p in range(4)); UV.extend([(0, 0)]*24); W.extend([int(r.choice(3, p=(.62-.42*hot, .30+.12*hot, .08+.30*hot)))]*8)
-                mesh('preview-coals', V, F, UV, [solid('preview-ash', (.022, .019, .018)), light_only('preview-ember', None, (1., .07, .005), .55), light_only('preview-hot', None, (1., .20, .02), 1.1)], W)
+            if k != 'torch':                                                                                          # a low heap of coals: dark lumps, the heat in the gaps between them
+                V, F, UV, W = [], [], [], []; R = (0, .3, .6, .85, 1.); Z = (.075, .068, .045, .018, .003); N = 20
+                for d, z in zip(R, Z): V.extend(tuple(at+[w*.49*d*math.cos(g), w*.49*d*math.sin(g), z*max(s, .5)]) for g in np.arange(N)*math.tau/N)
+                for i in range(4):
+                    for g in range(N):
+                        q = [(i, g), (i+1, g), (i+1, g+1), (i, g+1)]; F.append(tuple(x*N+y % N for x, y in q)); UV.extend((.5+.5*R[x]*math.cos(y*math.tau/N), .5+.5*R[x]*math.sin(y*math.tau/N)) for x, y in q); W.append(0)
+                mesh('preview-coals', V, F, UV, [coals()], W)
             if k == 'hearth' and not f.get('own_logs'):
                 V, F, UV, W = [], [], [], []
                 for i in range(4):
