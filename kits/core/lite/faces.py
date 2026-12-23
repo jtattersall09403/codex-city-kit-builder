@@ -1,0 +1,65 @@
+"""Surfaces that turn their back on the player. The preview draws both sides; a one-sided surface in the game does not.
+
+repair() asks, for every triangle, which side the eye points see. One seen only from
+behind is turned round; one seen from both sides gets a second face. check() measures what an eye would still meet.
+"""
+import math
+from collections import Counter
+import numpy as np
+
+
+def _scene(T):
+    from embreex.rtcore_scene import EmbreeScene
+    from embreex.mesh_construction import TriangleMesh
+    S = EmbreeScene(); TriangleMesh(S, T.astype('f4')); return S
+
+
+def _put(P, r):
+    c, s = math.cos(r[2]), math.sin(r[2]); return P*np.broadcast_to(r[3], 3) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]).T+r[1]
+
+
+def world(pieces, refs, skip):
+    T = []; who = []
+    for i, r in enumerate(refs):
+        for k, rows in pieces[r[0]].parts.items():
+            if k not in skip: T += [_put(q[0], r) for q in rows]; who += [(i, k)]*sum(len(q[0]) for q in rows)
+    return np.concatenate(T), who
+
+
+def _dirs(n):
+    i = np.arange(n)+.5; z = 1-2*i/n; a = i*math.pi*(3-math.sqrt(5)); return np.stack([np.cos(a)*np.sqrt(1-z*z), np.sin(a)*np.sqrt(1-z*z), z], 1)
+
+
+def clear(S, T, eyes, n=48):
+    """Eye points that are not inside something."""
+    D = _dirs(n); O = np.repeat(eyes, n, 0).astype('f4'); d = np.tile(D, (len(eyes), 1)).astype('f4'); h = S.run(O, d); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); b = (h >= 0) & ((N[np.maximum(h, 0)]*d).sum(1) > 0); return eyes[b.reshape(-1, n).mean(1) < .35]
+
+
+def repair(pieces, refs, eyes, skip=(), rays=1400, rounds=4):
+    """Turn or double triangles in place, from what the eye points meet. Run it last, before the files are written."""
+    total = Counter(); g = np.random.default_rng(11); T, who = world(pieces, refs, skip); S = _scene(T); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); E = clear(S, T, np.asarray(eyes, float)); front, back = np.zeros(len(T), int), np.zeros(len(T), int)
+    for part in np.array_split(np.tile(E, (rounds, 1)), max(1, rounds*len(E)*rays//400000)):
+        O = np.repeat(part, rays, 0).astype('f4'); D = g.normal(size=O.shape); D[:, 2] *= .7; D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4'); h = S.run(O, D); q = h >= 0; b = (N[h[q]]*D[q]).sum(1) > 0; back += np.bincount(h[q][b], minlength=len(T)); front += np.bincount(h[q][~b], minlength=len(T))
+    # Every placing of a model has its say: the counts of one model's triangles are added up.
+    F = {}; a = 0
+    for r in refs:
+        n = sum(len(q[0]) for k, rows in pieces[r[0]].parts.items() if k not in skip for q in rows); v = F.setdefault(r[0], np.zeros((2, n), int)); v[0] += front[a:a+n]; v[1] += back[a:a+n]; a += n
+    for k, (f, b) in F.items():
+        act = np.where(b < 1, 0, np.where(f < 1, 1, 2)); i = 0
+        if not act.any(): continue
+        total.update(act[act > 0].tolist()); m = pieces[k]
+        for mat in [q for q in m.parts if q not in skip]:
+            out = []
+            for P, U, C, N_ in m.parts[mat]:
+                t = act[i:i+len(P)]; i += len(P)
+                if not t.any(): out.append((P, U, C, N_)); continue
+                C = np.broadcast_to(C, P.shape); q = t == 1; turn = lambda q: (P[q][:, ::-1], U[q][:, ::-1], C[q][:, ::-1], -N_[q][:, ::-1]); out.append((P[~q], U[~q], C[~q], N_[~q])); [out.append(turn(w)) for w in (q, t == 2) if w.any()]
+            m.parts[mat] = [q for q in out if len(q[0])]
+    return dict(turned=total[1], doubled=total[2])
+
+
+def check(pieces, refs, eyes, skip=(), rays=700, show=14):
+    """Share of what the eyes meet that is the back of something, and the worst of it."""
+    T, who = world(pieces, refs, skip); S = _scene(T); eyes = clear(S, T, np.asarray(eyes, float)); g = np.random.default_rng(3); O = np.repeat(eyes, rays, 0).astype('f4'); D = g.normal(size=O.shape); D[:, 2] *= .6; D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4'); h = S.run(O, D); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); ok = h >= 0; back = ok & ((N[np.maximum(h, 0)]*D).sum(1) > 0)
+    key = np.sort((np.round(T, 3)*[1, 7, 49]).sum(2), 1); _, inv, n = np.unique(np.round(key, 2), axis=0, return_inverse=True, return_counts=True); back &= n[inv.ravel()[np.maximum(h, 0)]] < 2; C = Counter((refs[who[t][0]][0], who[t][1]) for t in h[back])
+    print(len(eyes), 'eyes,', int(ok.sum()), 'hits,', round(100*back.sum()/ok.sum(), 3), 'percent on backs'); [print(' ', v, *k) for k, v in C.most_common(show)]; return float(back.sum()/ok.sum())

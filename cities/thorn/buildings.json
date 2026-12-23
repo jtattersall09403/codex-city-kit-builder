@@ -13,6 +13,9 @@
    "occupants": "Temple worshippers",
    "operator": "Dunmer families",
    "player_can_enter": true,
+   "serves": [
+    "roris-shrine"
+   ],
    "lots": [
     {
      "id": "SaintRoris.0",
@@ -145,6 +148,9 @@
    "occupants": "Temple worshippers",
    "operator": "Dunmer families",
    "player_can_enter": true,
+   "serves": [
+    "roris-shrine"
+   ],
    "lots": [
     {
      "id": "SaintRorisReturn1.0",
@@ -256,6 +262,9 @@
    "occupants": "City guards",
    "operator": "Local watch",
    "player_can_enter": true,
+   "serves": [
+    "watch-house"
+   ],
    "lots": [
     {
      "id": "OldKeep.0",
@@ -513,6 +522,9 @@
    "occupants": "City guards",
    "operator": "Local watch",
    "player_can_enter": true,
+   "serves": [
+    "watch-house"
+   ],
    "lots": [
     {
      "id": "OldKeepReturn1.0",
@@ -854,6 +866,9 @@
    "occupants": "Local worshippers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "nine"
+   ],
    "lots": [
     {
      "id": "Nine.0",
@@ -1087,6 +1102,7 @@
    "occupants": "Local worshippers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "NineReturn1.0",
@@ -1438,6 +1454,9 @@
    "occupants": "Factor and two watchmen",
    "operator": "House Ulvarys",
    "player_can_enter": true,
+   "serves": [
+    "ulvarys"
+   ],
    "lots": [
     {
      "id": "Ulvarys.0",
@@ -1766,6 +1785,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal26.0",
@@ -2001,6 +2021,9 @@
    "occupants": "Visiting brokers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "buyers"
+   ],
    "lots": [
     {
      "id": "MerchantHall.0",
@@ -2133,6 +2156,9 @@
    "occupants": "Llaros Seloth",
    "operator": "Chainbreakers",
    "player_can_enter": true,
+   "serves": [
+    "two-lanterns"
+   ],
    "lots": [
     {
      "id": "TwoLanterns.0",
@@ -2371,6 +2397,9 @@
    "occupants": "Llaros Seloth",
    "operator": "Chainbreakers",
    "player_can_enter": true,
+   "serves": [
+    "two-lanterns"
+   ],
    "lots": [
     {
      "id": "TwoLanternsReturn1.0",
@@ -2707,6 +2736,7 @@
    "occupants": "Local factor",
    "operator": "Vicecanons",
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "TollClerk.0",
@@ -3001,6 +3031,7 @@
    "occupants": "Local factor",
    "operator": "Vicecanons",
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "TollClerkReturn1.0",
@@ -3260,6 +3291,9 @@
    "occupants": "Field delegations and civic hosts",
    "operator": "Vicecanons and the saltrice field-owners",
    "player_can_enter": true,
+   "serves": [
+    "palace"
+   ],
    "lots": [
     {
      "id": "ThornPalace.0",
@@ -3443,6 +3477,9 @@
    "occupants": "Grain sellers and market weighers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "buyers"
+   ],
    "lots": [
     {
      "id": "StoneMarket.0",
@@ -3561,6 +3598,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal04.0",
@@ -3801,6 +3839,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal04Return1.0",
@@ -4264,6 +4303,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal27.0",
@@ -4476,6 +4516,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal11.0",
@@ -4704,6 +4745,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal01.0",
@@ -4929,6 +4971,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal01Return1.0",
@@ -5188,6 +5231,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal02.0",
@@ -5303,6 +5347,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal02Return1.0",
@@ -5532,6 +5577,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal25.0",
@@ -5648,6 +5694,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal25Return1.0",
@@ -5775,6 +5822,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal25Return2.0",
@@ -5985,6 +6033,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal03.0",
@@ -6327,6 +6376,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal03Return1.0",
@@ -6573,6 +6623,10 @@
    "occupants": "Hide sellers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "tanner",
+    "quay-fence"
+   ],
    "lots": [
     {
      "id": "HideStore.0",
@@ -6689,6 +6743,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal28.0",
@@ -6939,6 +6994,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal08.0",
@@ -7072,6 +7128,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal08Return1.0",
@@ -7236,6 +7293,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal05.0",
@@ -7429,6 +7487,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal05Return1.0",
@@ -7642,6 +7701,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal24.0",
@@ -7772,6 +7832,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal24Return1.0",
@@ -7887,6 +7948,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal14.0",
@@ -8136,6 +8198,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal12.0",
@@ -8378,6 +8441,7 @@
    "occupants": "Visiting traders",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "TearFactors.0",
@@ -8605,6 +8669,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal13.0",
@@ -8816,6 +8881,9 @@
    "occupants": "Innkeeper, guests and purse-cutter",
    "operator": "Innkeeper",
    "player_can_enter": true,
+   "serves": [
+    "tavern"
+   ],
    "lots": [
     {
      "id": "DockTavern.0",
@@ -9033,6 +9101,9 @@
    "occupants": "Saltrice workers",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "guild-store"
+   ],
    "lots": [
     {
      "id": "GuildGranary.0",
@@ -9457,6 +9528,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal06.0",
@@ -9714,6 +9786,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal07.0",
@@ -9946,6 +10019,9 @@
    "occupants": "Apothecary and customers",
    "operator": "Apothecary",
    "player_can_enter": true,
+   "serves": [
+    "apothecary"
+   ],
    "lots": [
     {
      "id": "ResinShop.0",
@@ -10247,6 +10323,9 @@
    "occupants": "Apothecary and customers",
    "operator": "Apothecary",
    "player_can_enter": true,
+   "serves": [
+    "apothecary"
+   ],
    "lots": [
     {
      "id": "ResinShopReturn1.0",
@@ -10488,6 +10567,11 @@
    "occupants": "One to three local officeholders, factor and lawkeeper",
    "operator": "Vicecanons",
    "player_can_enter": true,
+   "serves": [
+    "factor-teaches",
+    "vicecanons-hall",
+    "stolen-goods"
+   ],
    "lots": [
     {
      "id": "Vicecanons.0",
@@ -10762,6 +10846,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal19.0",
@@ -10991,6 +11076,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal09.0",
@@ -11219,6 +11305,9 @@
    "occupants": "Household to cast",
    "operator": "House Cardruhn",
    "player_can_enter": true,
+   "serves": [
+    "cardruhn-house"
+   ],
    "lots": [
     {
      "id": "Cardruhn.0",
@@ -11463,6 +11552,9 @@
    "occupants": "Argonian smith and Huzei if freed",
    "operator": "West gate smith",
    "player_can_enter": true,
+   "serves": [
+    "smith"
+   ],
    "lots": [
     {
      "id": "WestForge.0",
@@ -11731,6 +11823,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal15.0",
@@ -11958,6 +12051,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal16.0",
@@ -12202,6 +12296,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal17.0",
@@ -12364,6 +12459,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal18.0",
@@ -12854,6 +12950,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal23.0",
@@ -13124,6 +13221,7 @@
    "occupants": "Shrine attendants",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Votives.0",
@@ -13382,6 +13480,9 @@
    "occupants": "Dunmer enchanter",
    "operator": null,
    "player_can_enter": true,
+   "serves": [
+    "enchanter"
+   ],
    "lots": [
     {
      "id": "ConclaveOne.0",
@@ -13607,6 +13708,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal20.0",
@@ -13822,6 +13924,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Riana.0",
@@ -14033,6 +14136,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal21.0",
@@ -14277,6 +14381,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal10.0",
@@ -14513,6 +14618,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal22.0",
@@ -14761,6 +14867,7 @@
    "occupants": "A household, to be cast",
    "operator": null,
    "player_can_enter": false,
+   "serves": [],
    "lots": [
     {
      "id": "GatePier.0",
@@ -14873,6 +14980,9 @@
    "occupants": "Ten Archwardens and an authorised guest",
    "operator": "The Archwardens",
    "player_can_enter": true,
+   "serves": [
+    "fort-services"
+   ],
    "lots": [
     {
      "id": "MothBarracks.0",
@@ -15086,6 +15196,9 @@
    "occupants": "Watch captain",
    "operator": "The Archwardens",
    "player_can_enter": true,
+   "serves": [
+    "fort-services"
+   ],
    "lots": [
     {
      "id": "MothCaptain.0",
@@ -15299,6 +15412,9 @@
    "occupants": "Dunmer quartermaster",
    "operator": "The Archwardens",
    "player_can_enter": true,
+   "serves": [
+    "fort-services"
+   ],
    "lots": [
     {
      "id": "MothArms.0",
@@ -15512,6 +15628,9 @@
    "occupants": "Guard, prisoners and custodian",
    "operator": "The Archwardens",
    "player_can_enter": true,
+   "serves": [
+    "fort-cells"
+   ],
    "lots": [
     {
      "id": "MothBond.0",
@@ -15725,6 +15844,7 @@
    "occupants": "A fishing household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal17Stilt.0",
@@ -15837,6 +15957,7 @@
    "occupants": "A fishing household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal18Stilt.0",
@@ -15949,6 +16070,7 @@
    "occupants": "A fishing household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal23Stilt.0",
@@ -16061,6 +16183,7 @@
    "occupants": "A fishing household, to be cast",
    "operator": null,
    "player_can_enter": true,
+   "serves": [],
    "lots": [
     {
      "id": "Canal16Stilt.0",
@@ -16162,6 +16285,454 @@
      ]
     }
    ]
+  },
+  {
+   "id": "SaltriceQueen",
+   "role": "SaltriceQueen",
+   "district": "Island",
+   "style": "ship",
+   "kind": "ship",
+   "use": "trading ship: hold, crew bunks and master cabin",
+   "occupants": "master and a crew of three",
+   "operator": "the ship master",
+   "player_can_enter": true,
+   "serves": [
+    "saltrice-queen"
+   ],
+   "lots": [
+    {
+     "id": "SaltriceQueen.0",
+     "outline": [
+      [
+       61.5,
+       -54.118
+      ],
+      [
+       64.25,
+       -54.508
+      ],
+      [
+       67.0,
+       -54.769
+      ],
+      [
+       69.75,
+       -54.911
+      ],
+      [
+       72.5,
+       -54.95
+      ],
+      [
+       74.1,
+       -54.937
+      ],
+      [
+       75.407,
+       -54.887
+      ],
+      [
+       76.714,
+       -54.784
+      ],
+      [
+       78.021,
+       -54.608
+      ],
+      [
+       79.329,
+       -54.339
+      ],
+      [
+       80.636,
+       -53.943
+      ],
+      [
+       81.943,
+       -53.352
+      ],
+      [
+       83.25,
+       -52.298
+      ],
+      [
+       83.25,
+       -51.602
+      ],
+      [
+       81.943,
+       -50.548
+      ],
+      [
+       80.636,
+       -49.957
+      ],
+      [
+       79.329,
+       -49.561
+      ],
+      [
+       78.021,
+       -49.292
+      ],
+      [
+       76.714,
+       -49.116
+      ],
+      [
+       75.407,
+       -49.013
+      ],
+      [
+       74.1,
+       -48.963
+      ],
+      [
+       72.5,
+       -48.95
+      ],
+      [
+       69.75,
+       -48.989
+      ],
+      [
+       67.0,
+       -49.131
+      ],
+      [
+       64.25,
+       -49.392
+      ],
+      [
+       61.5,
+       -49.782
+      ]
+     ],
+     "floor": 2.5,
+     "foot": -1.5,
+     "storeys": [
+      {
+       "floor": -0.2,
+       "height": 2.6
+      },
+      {
+       "floor": 2.5,
+       "height": 2.4
+      }
+     ],
+     "eave": 4.95,
+     "roof": "deck",
+     "doors": [
+      {
+       "id": "SaltriceQueen.0.door",
+       "wall": null,
+       "at": [
+        67.08,
+        -51.95,
+        2.5
+       ],
+       "outward": [
+        1.0,
+        0.0
+       ],
+       "width": 1.05,
+       "height": 2.0,
+       "opens_on": "SaltriceQueenDeck",
+       "lock": "master"
+      }
+     ],
+     "window_walls": [],
+     "walls": [
+      {
+       "a": [
+        61.5,
+        -54.118
+       ],
+       "b": [
+        64.25,
+        -54.508
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        64.25,
+        -54.508
+       ],
+       "b": [
+        67.0,
+        -54.769
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        67.0,
+        -54.769
+       ],
+       "b": [
+        69.75,
+        -54.911
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        69.75,
+        -54.911
+       ],
+       "b": [
+        72.5,
+        -54.95
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        72.5,
+        -54.95
+       ],
+       "b": [
+        74.1,
+        -54.937
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        74.1,
+        -54.937
+       ],
+       "b": [
+        75.407,
+        -54.887
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        75.407,
+        -54.887
+       ],
+       "b": [
+        76.714,
+        -54.784
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        76.714,
+        -54.784
+       ],
+       "b": [
+        78.021,
+        -54.608
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        78.021,
+        -54.608
+       ],
+       "b": [
+        79.329,
+        -54.339
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        79.329,
+        -54.339
+       ],
+       "b": [
+        80.636,
+        -53.943
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        80.636,
+        -53.943
+       ],
+       "b": [
+        81.943,
+        -53.352
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        81.943,
+        -53.352
+       ],
+       "b": [
+        83.25,
+        -52.298
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        83.25,
+        -52.298
+       ],
+       "b": [
+        83.25,
+        -51.602
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        83.25,
+        -51.602
+       ],
+       "b": [
+        81.943,
+        -50.548
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        81.943,
+        -50.548
+       ],
+       "b": [
+        80.636,
+        -49.957
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        80.636,
+        -49.957
+       ],
+       "b": [
+        79.329,
+        -49.561
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        79.329,
+        -49.561
+       ],
+       "b": [
+        78.021,
+        -49.292
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        78.021,
+        -49.292
+       ],
+       "b": [
+        76.714,
+        -49.116
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        76.714,
+        -49.116
+       ],
+       "b": [
+        75.407,
+        -49.013
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        75.407,
+        -49.013
+       ],
+       "b": [
+        74.1,
+        -48.963
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        74.1,
+        -48.963
+       ],
+       "b": [
+        72.5,
+        -48.95
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        72.5,
+        -48.95
+       ],
+       "b": [
+        69.75,
+        -48.989
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        69.75,
+        -48.989
+       ],
+       "b": [
+        67.0,
+        -49.131
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        67.0,
+        -49.131
+       ],
+       "b": [
+        64.25,
+        -49.392
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        64.25,
+        -49.392
+       ],
+       "b": [
+        61.5,
+        -49.782
+       ],
+       "faces": "open"
+      },
+      {
+       "a": [
+        61.5,
+        -49.782
+       ],
+       "b": [
+        61.5,
+        -54.118
+       ],
+       "faces": "open"
+      }
+     ]
+    }
+   ],
+   "note": "The upper storey is the stern cabin only, from the stern to 5.2 m aft of midships: about 5.4 by 5.6 m inside. The hold runs under the deck, about 17 by 5.4 m. Everything with section SaltriceQueen in refs.jsonl, the gangplank and door among them, goes together when she sails; the jetty is a separate model."
   }
  ]
 }

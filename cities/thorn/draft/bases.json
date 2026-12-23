@@ -13,6 +13,32 @@
    1853
   ]
  },
+ "ARGThoFerryBench": {
+  "edid": "ARGThoFerryBench",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoFerryBench.nif",
+  "obnd": [
+   -112,
+   -84,
+   0,
+   194,
+   44,
+   195
+  ]
+ },
+ "ARGThoLampPost": {
+  "edid": "ARGThoLampPost",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoLampPost.nif",
+  "obnd": [
+   -45,
+   -25,
+   0,
+   45,
+   25,
+   219
+  ]
+ },
  "ARGThoHouse_Canal01_0": {
   "edid": "ARGThoHouse_Canal01_0",
   "sig": "STAT",
@@ -1131,6 +1157,45 @@
    763
   ]
  },
+ "ARGThoFortJetty": {
+  "edid": "ARGThoFortJetty",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoFortJetty.nif",
+  "obnd": [
+   -1596,
+   -89,
+   0,
+   1597,
+   89,
+   945
+  ]
+ },
+ "ARGThoSkiff": {
+  "edid": "ARGThoSkiff",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoSkiff.nif",
+  "obnd": [
+   -185,
+   -51,
+   -18,
+   185,
+   51,
+   47
+  ]
+ },
+ "ARGThoTollBar": {
+  "edid": "ARGThoTollBar",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoTollBar.nif",
+  "obnd": [
+   -238,
+   -44,
+   -28,
+   210,
+   28,
+   394
+  ]
+ },
  "ARGThoHouse_GatePier_0": {
   "edid": "ARGThoHouse_GatePier_0",
   "sig": "STAT",
@@ -1586,6 +1651,45 @@
    2547
   ]
  },
+ "ARGThoGangplank": {
+  "edid": "ARGThoGangplank",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoGangplank.nif",
+  "obnd": [
+   -42,
+   -39,
+   -4,
+   47,
+   81,
+   70
+  ]
+ },
+ "ARGThoSaltriceQueen": {
+  "edid": "ARGThoSaltriceQueen",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoSaltriceQueen.nif",
+  "obnd": [
+   -814,
+   -318,
+   -107,
+   913,
+   236,
+   929
+  ]
+ },
+ "ARGThoDoorPlank_105_200": {
+  "edid": "ARGThoDoorPlank_105_200",
+  "sig": "DOOR",
+  "model": "Argonia\\Thorn\\ARGThoDoorPlank_105_200.nif",
+  "obnd": [
+   -37,
+   0,
+   0,
+   37,
+   7,
+   140
+  ]
+ },
  "ARGThoMark_StoneMarket_0": {
   "edid": "ARGThoMark_StoneMarket_0",
   "sig": "STAT",
@@ -1742,6 +1846,32 @@
    791
   ]
  },
+ "ARGThoLampIron": {
+  "edid": "ARGThoLampIron",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoLampIron.nif",
+  "obnd": [
+   -16,
+   -51,
+   -51,
+   16,
+   2,
+   10
+  ]
+ },
+ "ARGThoNamePlate": {
+  "edid": "ARGThoNamePlate",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoNamePlate.nif",
+  "obnd": [
+   -47,
+   -7,
+   -5,
+   47,
+   0,
+   29
+  ]
+ },
  "ARGThoHouse_TwoLanternsReturn1_0": {
   "edid": "ARGThoHouse_TwoLanternsReturn1_0",
   "sig": "STAT",
@@ -1883,6 +2013,32 @@
    394,
    286,
    482
+  ]
+ },
+ "ARGThoHouseStandard": {
+  "edid": "ARGThoHouseStandard",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoHouseStandard.nif",
+  "obnd": [
+   -18,
+   -18,
+   0,
+   81,
+   18,
+   301
+  ]
+ },
+ "ARGThoStallIndigo": {
+  "edid": "ARGThoStallIndigo",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoStallIndigo.nif",
+  "obnd": [
+   -133,
+   -107,
+   0,
+   133,
+   107,
+   214
   ]
  },
  "ARGThoBloomHang": {
@@ -2429,6 +2585,19 @@
    224,
    210,
    1960
+  ]
+ },
+ "ARGThoFieldShelter": {
+  "edid": "ARGThoFieldShelter",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoFieldShelter.nif",
+  "obnd": [
+   -154,
+   -112,
+   -21,
+   154,
+   112,
+   205
   ]
  },
  "ARGThoPaddy_12_13": {
@@ -3536,6 +3705,19 @@
    455
   ]
  },
+ "ARGThoBench": {
+  "edid": "ARGThoBench",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoBench.nif",
+  "obnd": [
+   -67,
+   -22,
+   0,
+   67,
+   22,
+   35
+  ]
+ },
  "ARGThoCistern": {
   "edid": "ARGThoCistern",
   "sig": "STAT",
@@ -3640,19 +3822,6 @@
    214
   ]
  },
- "ARGThoStallIndigo": {
-  "edid": "ARGThoStallIndigo",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoStallIndigo.nif",
-  "obnd": [
-   -133,
-   -107,
-   0,
-   133,
-   107,
-   214
-  ]
- },
  "ARGThoStallRust": {
   "edid": "ARGThoStallRust",
   "sig": "STAT",
@@ -3677,19 +3846,6 @@
    87,
    70,
    547
-  ]
- },
- "ARGThoLampPost": {
-  "edid": "ARGThoLampPost",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoLampPost.nif",
-  "obnd": [
-   -45,
-   -25,
-   0,
-   45,
-   25,
-   219
   ]
  },
  "ARGThoMooringPost": {
@@ -3729,19 +3885,6 @@
    477,
    146,
    789
-  ]
- },
- "ARGThoSkiff": {
-  "edid": "ARGThoSkiff",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoSkiff.nif",
-  "obnd": [
-   -185,
-   -51,
-   -18,
-   185,
-   51,
-   47
   ]
  },
  "ARGThoClaimsStair": {

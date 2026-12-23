@@ -1,0 +1,1107 @@
+[
+ {
+  "id": "ferry-landing.sit",
+  "need": "ferry-landing",
+  "kind": "sit",
+  "at": [
+   217309.8,
+   164553.2,
+   203.0
+  ],
+  "turn": 4.71239,
+  "for": "the boatman on his bench",
+  "metres": [
+   59.05,
+   -88.7,
+   2.9
+  ]
+ },
+ {
+  "id": "ferry-landing.stand",
+  "need": "ferry-landing",
+  "kind": "stand",
+  "at": [
+   217215.3,
+   164434.2,
+   168.0
+  ],
+  "turn": 4.33188,
+  "for": "the boatman on his feet, under the lamp",
+  "metres": [
+   57.7,
+   -90.4,
+   2.4
+  ]
+ },
+ {
+  "id": "ferry-landing.arrive",
+  "need": "ferry-landing",
+  "kind": "arrive",
+  "at": [
+   217082.3,
+   164182.2,
+   168.0
+  ],
+  "turn": 0.38051,
+  "for": "where a passenger lands",
+  "metres": [
+   55.8,
+   -94.0,
+   2.4
+  ]
+ },
+ {
+  "id": "ferry-landing.fares",
+  "need": "ferry-landing",
+  "kind": "read",
+  "at": [
+   217208.3,
+   164392.2,
+   168.0
+  ],
+  "turn": 1.5708,
+  "for": "reading the board of fares",
+  "metres": [
+   57.6,
+   -91.0,
+   2.4
+  ]
+ },
+ {
+  "id": "saltrice-queen.deck1",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   218013.3,
+   167167.7,
+   175.0
+  ],
+  "turn": 0.0,
+  "for": "standing room on deck",
+  "metres": [
+   69.1,
+   -51.35,
+   2.5
+  ]
+ },
+ {
+  "id": "saltrice-queen.deck2",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   218125.3,
+   167027.7,
+   175.0
+  ],
+  "turn": 0.0,
+  "for": "standing room on deck",
+  "metres": [
+   70.7,
+   -53.35,
+   2.5
+  ]
+ },
+ {
+  "id": "saltrice-queen.deck3",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   218265.3,
+   167034.7,
+   175.0
+  ],
+  "turn": 0.0,
+  "for": "standing room on deck",
+  "metres": [
+   72.7,
+   -53.25,
+   2.5
+  ]
+ },
+ {
+  "id": "saltrice-queen.deck4",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   218650.3,
+   167139.7,
+   175.0
+  ],
+  "turn": 0.0,
+  "for": "standing room on deck",
+  "metres": [
+   78.2,
+   -51.75,
+   2.5
+  ]
+ },
+ {
+  "id": "saltrice-queen.quay1",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   217621.3,
+   167528.2,
+   168.0
+  ],
+  "turn": 2.76109,
+  "for": "standing room on the quay beside her",
+  "metres": [
+   63.5,
+   -46.2,
+   2.4
+  ]
+ },
+ {
+  "id": "saltrice-queen.quay2",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   217747.3,
+   167528.2,
+   168.0
+  ],
+  "turn": 2.76109,
+  "for": "standing room on the quay beside her",
+  "metres": [
+   65.3,
+   -46.2,
+   2.4
+  ]
+ },
+ {
+  "id": "saltrice-queen.quay3",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   217873.3,
+   167528.2,
+   168.0
+  ],
+  "turn": 2.76109,
+  "for": "standing room on the quay beside her",
+  "metres": [
+   67.1,
+   -46.2,
+   2.4
+  ]
+ },
+ {
+  "id": "saltrice-queen.quay4",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   217999.3,
+   167528.2,
+   168.0
+  ],
+  "turn": 2.76109,
+  "for": "standing room on the quay beside her",
+  "metres": [
+   68.9,
+   -46.2,
+   2.4
+  ]
+ },
+ {
+  "id": "saltrice-queen.door",
+  "need": "saltrice-queen",
+  "kind": "stand",
+  "at": [
+   217964.3,
+   167125.7,
+   175.0
+  ],
+  "turn": 4.71239,
+  "for": "before the locked cabin door",
+  "metres": [
+   68.4,
+   -51.95,
+   2.5
+  ]
+ },
+ {
+  "id": "cardruhn-stall.keeper",
+  "need": "cardruhn-stall",
+  "kind": "stand",
+  "at": [
+   209396.3,
+   163447.2,
+   168.0
+  ],
+  "turn": 3.14159,
+  "for": "Ervyn behind his counter",
+  "metres": [
+   -54.0,
+   -104.5,
+   2.4
+  ]
+ },
+ {
+  "id": "cardruhn-stall.strongbox",
+  "need": "cardruhn-stall",
+  "kind": "thing",
+  "at": [
+   209480.3,
+   163503.2,
+   168.0
+  ],
+  "turn": 3.14159,
+  "for": "his strongbox",
+  "metres": [
+   -52.8,
+   -103.7,
+   2.4
+  ]
+ },
+ {
+  "id": "cardruhn-stall.show",
+  "need": "cardruhn-stall",
+  "kind": "stand",
+  "at": [
+   209396.3,
+   163135.7,
+   168.0
+  ],
+  "turn": 0.0,
+  "for": "the clear floor where the spell is shown; at least 5 by 5 m clear",
+  "metres": [
+   -54.0,
+   -108.95,
+   2.4
+  ]
+ },
+ {
+  "id": "smith.workbench",
+  "need": "smith",
+  "kind": "thing",
+  "at": [
+   203250.3,
+   164042.2,
+   189.0
+  ],
+  "turn": 3.14159,
+  "for": "armour workbench",
+  "metres": [
+   -141.8,
+   -96.0,
+   2.7
+  ]
+ },
+ {
+  "id": "smith.smelter",
+  "need": "smith",
+  "kind": "thing",
+  "at": [
+   203866.3,
+   164014.2,
+   189.0
+  ],
+  "turn": 3.14159,
+  "for": "smelter",
+  "metres": [
+   -133.0,
+   -96.4,
+   2.7
+  ]
+ },
+ {
+  "id": "smith.huzei",
+  "need": "smith",
+  "kind": "stand",
+  "at": [
+   203572.3,
+   163874.2,
+   189.0
+  ],
+  "turn": 3.14159,
+  "for": "Huzei's place in the yard",
+  "metres": [
+   -137.2,
+   -98.4,
+   2.7
+  ]
+ },
+ {
+  "id": "quay-fence.stand",
+  "need": "quay-fence",
+  "kind": "stand",
+  "at": [
+   216242.3,
+   165197.2,
+   168.0
+  ],
+  "turn": 0.1974,
+  "for": "the darkest corner by the hide store, 5 m from any lamp",
+  "metres": [
+   43.8,
+   -79.5,
+   2.4
+  ]
+ },
+ {
+  "id": "owing-work.bedroll",
+  "need": "owing-work",
+  "kind": "thing",
+  "at": [
+   207026.13,
+   159468.37,
+   298.39
+  ],
+  "turn": 0.7854,
+  "for": "the bedroll on the shelf under the roof",
+  "metres": [
+   -87.86,
+   -161.34,
+   4.26
+  ]
+ },
+ {
+  "id": "owing-work.work1",
+  "need": "owing-work",
+  "kind": "work",
+  "at": [
+   207285.99,
+   159327.31,
+   252.63
+  ],
+  "turn": 2.35619,
+  "for": "labour the law sets",
+  "metres": [
+   -84.15,
+   -163.36,
+   3.61
+  ]
+ },
+ {
+  "id": "owing-work.work2",
+  "need": "owing-work",
+  "kind": "work",
+  "at": [
+   207147.4,
+   159188.71,
+   261.29
+  ],
+  "turn": 2.35619,
+  "for": "a second at the same labour (Ervyn, in one ending)",
+  "metres": [
+   -86.13,
+   -165.34,
+   3.73
+  ]
+ },
+ {
+  "id": "owing-work.letgo",
+  "need": "owing-work",
+  "kind": "stand",
+  "at": [
+   208906.3,
+   166842.2,
+   1344.0
+  ],
+  "turn": 3.14159,
+  "for": "where a person is let go",
+  "metres": [
+   -61.0,
+   -56.0,
+   19.2
+  ]
+ },
+ {
+  "id": "paddies.harvest1",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   207764.23,
+   158626.41,
+   154.0
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -77.32,
+   -173.37,
+   2.2
+  ]
+ },
+ {
+  "id": "paddies.harvest2",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   207733.64,
+   158805.82,
+   163.59
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -77.75,
+   -170.81,
+   2.34
+  ]
+ },
+ {
+  "id": "paddies.harvest3",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   207793.2,
+   158975.78,
+   182.39
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -76.9,
+   -168.38,
+   2.61
+  ]
+ },
+ {
+  "id": "paddies.harvest4",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   207889.94,
+   159124.58,
+   160.39
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -75.52,
+   -166.25,
+   2.29
+  ]
+ },
+ {
+  "id": "paddies.harvest5",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   208044.2,
+   159221.15,
+   154.0
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -73.32,
+   -164.87,
+   2.2
+  ]
+ },
+ {
+  "id": "paddies.harvest6",
+  "need": "paddies",
+  "kind": "harvest",
+  "at": [
+   208216.77,
+   159257.64,
+   163.26
+  ],
+  "turn": 2.67795,
+  "for": "a patch of saltrice to cut",
+  "metres": [
+   -70.85,
+   -164.35,
+   2.33
+  ]
+ },
+ {
+  "id": "paddies.gang1",
+  "need": "paddies",
+  "kind": "work",
+  "at": [
+   207598.67,
+   158764.45,
+   257.54
+  ],
+  "turn": 2.67795,
+  "for": "a cutter on the bank",
+  "metres": [
+   -79.68,
+   -171.4,
+   3.68
+  ]
+ },
+ {
+  "id": "paddies.gang2",
+  "need": "paddies",
+  "kind": "work",
+  "at": [
+   207653.67,
+   159003.72,
+   206.28
+  ],
+  "turn": 2.67795,
+  "for": "a cutter on the bank",
+  "metres": [
+   -78.89,
+   -167.98,
+   2.95
+  ]
+ },
+ {
+  "id": "paddies.gang3",
+  "need": "paddies",
+  "kind": "work",
+  "at": [
+   207778.3,
+   159219.06,
+   219.87
+  ],
+  "turn": 2.67795,
+  "for": "a cutter on the bank",
+  "metres": [
+   -77.11,
+   -164.9,
+   3.14
+  ]
+ },
+ {
+  "id": "paddies.gang4",
+  "need": "paddies",
+  "kind": "work",
+  "at": [
+   207991.51,
+   159353.33,
+   199.45
+  ],
+  "turn": 2.67795,
+  "for": "a cutter on the bank",
+  "metres": [
+   -74.07,
+   -162.98,
+   2.85
+  ]
+ },
+ {
+  "id": "paddies.foreman",
+  "need": "paddies",
+  "kind": "stand",
+  "at": [
+   207758.3,
+   159338.2,
+   230.65
+  ],
+  "turn": 2.76109,
+  "for": "the foreman by the road",
+  "metres": [
+   -77.4,
+   -163.2,
+   3.3
+  ]
+ },
+ {
+  "id": "field-hist.offering",
+  "need": "field-hist",
+  "kind": "thing",
+  "at": [
+   200990.57,
+   165109.13,
+   201.91
+  ],
+  "turn": 3.69325,
+  "for": "small gifts, on the city side",
+  "metres": [
+   -174.08,
+   -80.76,
+   2.88
+  ]
+ },
+ {
+  "id": "field-hist.stand1",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201535.1,
+   164799.2,
+   215.89
+  ],
+  "turn": 4.27825,
+  "for": "worship in the evening",
+  "metres": [
+   -166.3,
+   -85.19,
+   3.08
+  ]
+ },
+ {
+  "id": "field-hist.stand2",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201517.82,
+   164962.22,
+   225.0
+  ],
+  "turn": 4.14825,
+  "for": "worship in the evening",
+  "metres": [
+   -166.55,
+   -82.86,
+   3.21
+  ]
+ },
+ {
+  "id": "field-hist.stand3",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201377.9,
+   165047.65,
+   225.84
+  ],
+  "turn": 4.01825,
+  "for": "worship in the evening",
+  "metres": [
+   -168.55,
+   -81.64,
+   3.23
+  ]
+ },
+ {
+  "id": "field-hist.stand4",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201319.29,
+   165200.76,
+   227.5
+  ],
+  "turn": 3.88825,
+  "for": "worship in the evening",
+  "metres": [
+   -169.39,
+   -79.45,
+   3.25
+  ]
+ },
+ {
+  "id": "field-hist.stand5",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201162.1,
+   165247.34,
+   217.24
+  ],
+  "turn": 3.75825,
+  "for": "worship in the evening",
+  "metres": [
+   -171.63,
+   -78.78,
+   3.1
+  ]
+ },
+ {
+  "id": "field-hist.stand6",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   201066.1,
+   165380.23,
+   204.95
+  ],
+  "turn": 3.62825,
+  "for": "worship in the evening",
+  "metres": [
+   -173.0,
+   -76.89,
+   2.93
+  ]
+ },
+ {
+  "id": "field-hist.stand7",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   200902.23,
+   165384.84,
+   180.31
+  ],
+  "turn": 3.49825,
+  "for": "worship in the evening",
+  "metres": [
+   -175.34,
+   -76.82,
+   2.58
+  ]
+ },
+ {
+  "id": "field-hist.stand8",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   200775.29,
+   165488.58,
+   156.99
+  ],
+  "turn": 3.36825,
+  "for": "worship in the evening",
+  "metres": [
+   -177.16,
+   -75.34,
+   2.24
+  ]
+ },
+ {
+  "id": "field-hist.stand9",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   200615.74,
+   165450.91,
+   140.97
+  ],
+  "turn": 3.23825,
+  "for": "worship in the evening",
+  "metres": [
+   -179.44,
+   -75.88,
+   2.01
+  ]
+ },
+ {
+  "id": "field-hist.stand10",
+  "need": "field-hist",
+  "kind": "stand",
+  "at": [
+   200466.39,
+   165518.53,
+   128.37
+  ],
+  "turn": 3.10825,
+  "for": "worship in the evening",
+  "metres": [
+   -181.57,
+   -74.91,
+   1.83
+  ]
+ },
+ {
+  "id": "fort-road.city-end",
+  "need": "fort-road",
+  "kind": "road",
+  "at": [
+   201836.3,
+   166579.1,
+   281.23
+  ],
+  "turn": 1.5708,
+  "for": "our paving meets the west gate",
+  "metres": [
+   -162.0,
+   -59.76,
+   4.02
+  ]
+ },
+ {
+  "id": "fort-road.fort-end",
+  "need": "fort-road",
+  "kind": "road",
+  "at": [
+   194521.3,
+   168312.2,
+   716.96
+  ],
+  "turn": 4.71239,
+  "for": "our paving ends at the fort west gate: the road from the world joins here",
+  "metres": [
+   -266.5,
+   -35.0,
+   10.24
+  ]
+ },
+ {
+  "id": "fort-road.south-end",
+  "need": "fort-road",
+  "kind": "road",
+  "at": [
+   205699.1,
+   152666.1,
+   240.06
+  ],
+  "turn": 3.68201,
+  "for": "our south road ends here",
+  "metres": [
+   -106.82,
+   -258.52,
+   3.43
+  ]
+ },
+ {
+  "id": "midday-food.cook",
+  "need": "midday-food",
+  "kind": "stand",
+  "at": [
+   211755.26,
+   164465.87,
+   168.0
+  ],
+  "turn": 4.71239,
+  "for": "the cook behind the counter",
+  "metres": [
+   -20.3,
+   -89.95,
+   2.4
+  ]
+ },
+ {
+  "id": "midday-food.seat1",
+  "need": "midday-food",
+  "kind": "sit",
+  "at": [
+   211520.76,
+   164588.37,
+   199.5
+  ],
+  "turn": 1.5708,
+  "for": "an eater",
+  "metres": [
+   -23.65,
+   -88.2,
+   2.85
+  ]
+ },
+ {
+  "id": "midday-food.seat2",
+  "need": "midday-food",
+  "kind": "sit",
+  "at": [
+   211520.76,
+   164532.37,
+   199.5
+  ],
+  "turn": 1.5708,
+  "for": "an eater",
+  "metres": [
+   -23.65,
+   -89.0,
+   2.85
+  ]
+ },
+ {
+  "id": "midday-food.seat3",
+  "need": "midday-food",
+  "kind": "sit",
+  "at": [
+   211520.76,
+   164399.37,
+   199.5
+  ],
+  "turn": 1.5708,
+  "for": "an eater",
+  "metres": [
+   -23.65,
+   -90.9,
+   2.85
+  ]
+ },
+ {
+  "id": "midday-food.seat4",
+  "need": "midday-food",
+  "kind": "sit",
+  "at": [
+   211520.76,
+   164343.37,
+   199.5
+  ],
+  "turn": 1.5708,
+  "for": "an eater",
+  "metres": [
+   -23.65,
+   -91.7,
+   2.85
+  ]
+ },
+ {
+  "id": "fort-toll.guard",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   197972.3,
+   168480.2,
+   702.82
+  ],
+  "turn": 2.35619,
+  "for": "the toll guard, day and night",
+  "metres": [
+   -217.2,
+   -32.6,
+   10.04
+  ]
+ },
+ {
+  "id": "fort-toll.cart",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   198098.3,
+   167990.2,
+   688.62
+  ],
+  "turn": 5.49779,
+  "for": "a cart stops here",
+  "metres": [
+   -215.4,
+   -39.6,
+   9.84
+  ]
+ },
+ {
+  "id": "fort-toll.gate",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   197580.3,
+   168039.2,
+   717.15
+  ],
+  "turn": 1.5708,
+  "for": "the second guard, by the gate",
+  "metres": [
+   -222.8,
+   -38.9,
+   10.24
+  ]
+ },
+ {
+  "id": "fort-jetty.watchman",
+  "need": "fort-jetty",
+  "kind": "stand",
+  "at": [
+   200646.3,
+   169222.2,
+   52.5
+  ],
+  "turn": 1.5708,
+  "for": "the watch boat hand",
+  "metres": [
+   -179.0,
+   -22.0,
+   0.75
+  ]
+ },
+ {
+  "id": "fort-jetty.mooring",
+  "need": "fort-jetty",
+  "kind": "mooring",
+  "at": [
+   200471.3,
+   169390.2,
+   0.0
+  ],
+  "turn": 1.5708,
+  "for": "the watch boat",
+  "metres": [
+   -181.5,
+   -19.6,
+   0.0
+  ]
+ },
+ {
+  "id": "fort-jetty.door",
+  "need": "fort-jetty",
+  "kind": "stand",
+  "at": [
+   197538.3,
+   169222.2,
+   716.97
+  ],
+  "turn": 1.5708,
+  "for": "outside the north door",
+  "metres": [
+   -223.4,
+   -22.0,
+   10.24
+  ]
+ },
+ {
+  "id": "fort-services.workbench",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   195676.3,
+   169418.2,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "armour workbench",
+  "metres": [
+   -250.0,
+   -19.2,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-services.shrine",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   196376.3,
+   169432.2,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "small Imperial shrine",
+  "metres": [
+   -240.0,
+   -19.0,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-services.grindstone",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   195431.3,
+   169404.2,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "grindstone",
+  "metres": [
+   -253.5,
+   -19.4,
+   10.32
+  ]
+ },
+ {
+  "id": "ulvarys.name",
+  "need": "ulvarys",
+  "kind": "thing",
+  "at": [
+   216914.3,
+   167542.2,
+   358.4
+  ],
+  "turn": 1.5708,
+  "for": "the family's name at the door",
+  "metres": [
+   53.4,
+   -46.0,
+   5.12
+  ]
+ },
+ {
+  "id": "two-lanterns.name",
+  "need": "two-lanterns",
+  "kind": "thing",
+  "at": [
+   204897.4,
+   162411.48,
+   296.8
+  ],
+  "turn": 4.71239,
+  "for": "Llaros Seloth's name, beside his door, which has two iron lanterns",
+  "metres": [
+   -118.27,
+   -119.3,
+   4.24
+  ]
+ }
+]

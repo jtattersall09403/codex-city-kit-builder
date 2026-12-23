@@ -256,6 +256,7 @@ def world(e, t):
 
 
 def publish(path=SITE/'buildings.json'):
+    import uses
     rows = []
     for b in buildings().values():
         lots = []
@@ -271,7 +272,8 @@ def publish(path=SITE/'buildings.json'):
                              eave=l['eave'], roof=l['roof'], doors=ds, window_walls=win,
                              walls=[dict(a=e['a'], b=e['b'], faces=e['faces']) for e in l['edges']]))
         rows.append(dict({k: b[k] for k in ('id', 'role', 'district', 'style', 'kind', 'use', 'occupants', 'operator')},
-                         player_can_enter=b['enter'], lots=lots))
+                         player_can_enter=b['enter'], serves=uses.serves(b['id']), lots=lots))
+    rows.append(uses.vessel())
     doc = dict(schema='thorn-buildings-v1', units='metres east, north, up from water; 70 game units a metre',
                note='A building is one or more joined lots; each lot is one mass with its own floors and roof. Walls run '
                     'counter-clockwise, wall i from a to b with the street on its right hand. Outlines are the outer wall face at floor '

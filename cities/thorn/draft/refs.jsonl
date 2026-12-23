@@ -1,4 +1,6 @@
 {"id":"thorn-776d226ded817f","key":"ARGThoHist","pos":[200506.3,164322.2,150.52],"turn":0.0,"scale":1.0,"cell":[48,40],"section":"hist","stand_in":true}
+{"id":"thorn-3d0e759e0eda12","key":"ARGThoFerryBench","pos":[217309.8,164553.2,168.0],"turn":1.5708,"scale":1.0,"cell":[53,40],"section":"Arrival"}
+{"id":"thorn-21cbada9642915","key":"ARGThoLampPost","pos":[217285.3,164336.2,168.0],"turn":4.71239,"scale":1.0,"cell":[53,40],"section":"Arrival"}
 {"id":"thorn-e1a80b49eda848","key":"ARGThoHouse_Canal01_0","pos":[202884.2,163558.5,148.4],"turn":0.0,"scale":1.0,"cell":[49,39],"section":"Canal01.0"}
 {"id":"thorn-d8605fc4e9ea8a","key":"ARGThoDoorDres_130_250","pos":[203109.25,163439.23,208.6],"turn":5.0929,"scale":1.0,"cell":[49,39],"section":"Canal01.0"}
 {"id":"thorn-bcd2e23deb1dc0","key":"ARGThoHouse_Canal01_1","pos":[202600.0,163744.7,152.6],"turn":0.0,"scale":1.0,"cell":[49,39],"section":"Canal01.1"}
@@ -156,6 +158,10 @@
 {"id":"thorn-c480b3aa3b888d","key":"ARGThoDoorPlank_120_220","pos":[216620.3,164483.2,176.4],"turn":0.0,"scale":1.0,"cell":[52,40],"section":"DockTavern.0"}
 {"id":"thorn-8b12077b93fdc5","key":"ARGThoHouse_DockTavern_1","pos":[216620.3,165316.9,126.0],"turn":0.0,"scale":1.0,"cell":[52,40],"section":"DockTavern.1"}
 {"id":"thorn-f2dee9ccb779ef","key":"ARGThoDoorPlank_120_220","pos":[216620.3,165547.2,176.4],"turn":3.14159,"scale":1.0,"cell":[52,40],"section":"DockTavern.1"}
+{"id":"thorn-69e580117debe4","key":"ARGThoFortJetty","pos":[199120.3,169222.2,-224.0],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"FortThornmoth"}
+{"id":"thorn-75a087ba189302","key":"ARGThoLampPost","pos":[199624.3,169068.2,39.32],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"FortThornmoth"}
+{"id":"thorn-3092491a245f04","key":"ARGThoSkiff","pos":[200471.3,169390.2,-1.4],"turn":6.22319,"scale":1.15,"cell":[48,41],"section":"FortThornmoth"}
+{"id":"thorn-d2813610d10a57","key":"ARGThoTollBar","pos":[197846.3,168242.2,715.59],"turn":5.49779,"scale":1.0,"cell":[48,41],"section":"FortThornmoth"}
 {"id":"thorn-9695d73b284b43","key":"ARGThoHouse_GatePier_0","pos":[211989.1,164553.9,126.0],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"GatePier.0"}
 {"id":"thorn-c25c9b77eab352","key":"ARGThoDoorDres_130_250","pos":[211993.65,164581.46,176.4],"turn":2.49809,"scale":1.0,"cell":[51,40],"section":"GatePier.0"}
 {"id":"thorn-f6a7b1438247ce","key":"ARGThoHouse_GuildGranary_0","pos":[210362.3,163750.3,126.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"GuildGranary.0"}
@@ -223,6 +229,9 @@
 {"id":"thorn-90f442ec4c581a","key":"ARGThoDoorGreat_220_300","pos":[211565.83,167954.72,697.2],"turn":0.71097,"scale":1.0,"cell":[51,41],"section":"SaintRoris.0"}
 {"id":"thorn-c96507a527fc91","key":"ARGThoMark_SaintRorisReturn1_0","pos":[211279.3,168686.7,632.1],"turn":0.0,"scale":1.0,"cell":[51,41],"section":"SaintRorisReturn1.0"}
 {"id":"thorn-00b291e3b60154","key":"ARGThoDoorGreat_220_300","pos":[210604.95,168762.12,966.7],"turn":1.61764,"scale":1.0,"cell":[51,41],"section":"SaintRorisReturn1.0"}
+{"id":"thorn-6d8272a140ed73","key":"ARGThoGangplank","pos":[218209.3,167363.7,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"SaltriceQueen"}
+{"id":"thorn-8ef8b9c1398fa6","key":"ARGThoSaltriceQueen","pos":[218251.3,167125.7,0.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"SaltriceQueen"}
+{"id":"thorn-d894c7154b8034","key":"ARGThoDoorPlank_105_200","pos":[217871.9,167125.7,175.0],"turn":4.71239,"scale":1.0,"cell":[53,40],"section":"SaltriceQueen"}
 {"id":"thorn-ccc84c6c80cead","key":"ARGThoMark_StoneMarket_0","pos":[212771.7,162908.2,56.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"StoneMarket.0"}
 {"id":"thorn-7c64cf3d705f38","key":"ARGThoDoorGreat_340_390","pos":[213141.3,162908.2,120.4],"turn":4.71239,"scale":1.0,"cell":[52,39],"section":"StoneMarket.0"}
 {"id":"thorn-0c08761abc63a0","key":"ARGThoHouse_TearFactors_0","pos":[209583.9,164845.8,421.4],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"TearFactors.0"}
@@ -245,6 +254,9 @@
 {"id":"thorn-b911d70fe85cd5","key":"ARGThoHouse_TwoLanterns_0","pos":[205260.7,161513.8,127.4],"turn":0.0,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.0"}
 {"id":"thorn-98c4a504408af6","key":"ARGThoDoorPlank_120_220","pos":[204919.8,161766.2,188.3],"turn":1.5708,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.0"}
 {"id":"thorn-4db4284c28b9cd","key":"ARGThoHouse_TwoLanterns_1","pos":[205260.0,162284.5,126.7],"turn":0.0,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.1"}
+{"id":"thorn-ab86992a386565","key":"ARGThoLampIron","pos":[204897.4,162189.58,349.3],"turn":1.5708,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.1"}
+{"id":"thorn-b53b072af3f4fe","key":"ARGThoLampIron","pos":[204897.4,162346.38,349.3],"turn":1.5708,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.1"}
+{"id":"thorn-0dd18049c8d5be","key":"ARGThoNamePlate","pos":[204897.4,162411.48,296.8],"turn":1.5708,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.1"}
 {"id":"thorn-83326f1f72a28f","key":"ARGThoDoorPlank_120_220","pos":[204919.8,162267.98,191.8],"turn":1.5708,"scale":1.0,"cell":[50,39],"section":"TwoLanterns.1"}
 {"id":"thorn-66cc05c357c172","key":"ARGThoHouse_TwoLanternsReturn1_0","pos":[206056.6,161038.5,126.7],"turn":0.0,"scale":1.0,"cell":[50,39],"section":"TwoLanternsReturn1.0"}
 {"id":"thorn-9630e6c6389577","key":"ARGThoDoorPlank_120_220","pos":[206281.89,161053.38,177.8],"turn":5.11263,"scale":1.0,"cell":[50,39],"section":"TwoLanternsReturn1.0"}
@@ -268,6 +280,8 @@
 {"id":"thorn-bdcfb64ed7dff1","key":"ARGThoDoorPlank_120_220","pos":[202988.62,164463.34,217.0],"turn":0.60554,"scale":1.0,"cell":[49,40],"section":"WestForge.0"}
 {"id":"thorn-9d87a38bbeec11","key":"ARGThoHouse_WestForge_1","pos":[203558.3,164427.9,148.4],"turn":0.0,"scale":1.0,"cell":[49,40],"section":"WestForge.1"}
 {"id":"thorn-629c78a3fbd4f6","key":"ARGThoDoorPlank_120_220","pos":[203597.85,164651.2,217.7],"turn":3.14159,"scale":1.0,"cell":[49,40],"section":"WestForge.1"}
+{"id":"thorn-8c13065859c6d8","key":"ARGThoHouseStandard","pos":[209553.8,163324.7,168.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"cardruhn-stall"}
+{"id":"thorn-a97eed6642f604","key":"ARGThoStallIndigo","pos":[209396.3,163429.7,168.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"cardruhn-stall"}
 {"id":"thorn-cea6967e34da52","key":"ARGThoCurtain00a","pos":[201660.6,164831.8,125.3],"turn":0.0,"scale":1.0,"cell":[49,40],"section":"curtain"}
 {"id":"thorn-5c066ed85eb1fd","key":"ARGThoCurtain01a","pos":[202240.9,163739.1,126.7],"turn":0.0,"scale":1.0,"cell":[49,39],"section":"curtain"}
 {"id":"thorn-0b066af68da6c2","key":"ARGThoCurtain02a","pos":[203301.4,162952.3,160.3],"turn":0.0,"scale":1.0,"cell":[49,39],"section":"curtain"}
@@ -324,6 +338,7 @@
 {"id":"thorn-647a07b99f3ff6","key":"ARGThoWallPylon270","pos":[210336.61,169118.1,-25.43],"turn":2.85823,"scale":1.0,"cell":[51,41],"section":"curtain"}
 {"id":"thorn-14f378546b9d58","key":"ARGThoWallPylon275","pos":[209300.77,168563.24,-25.43],"turn":2.71926,"scale":1.0,"cell":[51,41],"section":"curtain"}
 {"id":"thorn-3c63e53e828ad5","key":"ARGThoWallPylon280","pos":[207395.24,167857.64,-55.73],"turn":2.87157,"scale":1.0,"cell":[50,40],"section":"curtain"}
+{"id":"thorn-5493de1f90e483","key":"ARGThoFieldShelter","pos":[207058.3,159436.2,271.79],"turn":5.49779,"scale":1.0,"cell":[50,38],"section":"fields"}
 {"id":"thorn-568ac1b4bb9fbd","key":"ARGThoPaddy_12_13","pos":[198556.8,156558.5,123.9],"turn":0.0,"scale":1.0,"cell":[48,38],"section":"fields"}
 {"id":"thorn-f6cbed9f521def","key":"ARGThoPaddy_12_14","pos":[198309.7,159611.2,67.9],"turn":0.0,"scale":1.0,"cell":[48,38],"section":"fields"}
 {"id":"thorn-22bbff7237bf52","key":"ARGThoPaddy_12_15","pos":[198400.0,160918.1,88.9],"turn":0.0,"scale":1.0,"cell":[48,39],"section":"fields"}
@@ -406,6 +421,8 @@
 {"id":"thorn-b0c4fb37badaab","key":"ARGThoStiltDeck","pos":[212787.8,165442.2,-224.0],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"ground"}
 {"id":"thorn-e678479b40d2e9","key":"ARGThoStoneQuay","pos":[212965.6,162989.4,-224.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"ground"}
 {"id":"thorn-a72764c0b2480f","key":"ARGThoTollRoad","pos":[199792.3,167427.4,266.7],"turn":0.0,"scale":1.0,"cell":[48,40],"section":"ground"}
+{"id":"thorn-047787efb9a135","key":"ARGThoBench","pos":[211520.76,164371.37,168.0],"turn":1.5708,"scale":0.9,"cell":[51,40],"section":"midday-food"}
+{"id":"thorn-cc01222395cd81","key":"ARGThoBench","pos":[211520.76,164560.37,168.01],"turn":1.5708,"scale":0.9,"cell":[51,40],"section":"midday-food"}
 {"id":"thorn-e017f2d782b86d","key":"ARGThoCistern","pos":[206036.3,162852.2,168.0],"turn":0.0,"scale":1.0,"cell":[50,39],"section":"monument"}
 {"id":"thorn-897952002d9974","key":"ARGThoRitualPool","pos":[210719.3,166954.2,630.0],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"monument"}
 {"id":"thorn-91761799fb0d83","key":"ARGThoStele","pos":[209151.3,162537.2,168.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"monument"}
@@ -426,7 +443,6 @@
 {"id":"thorn-e87840d6abf883","key":"ARGThoStallOchre","pos":[209105.76,167005.06,1344.0],"turn":6.28319,"scale":1.0,"cell":[51,40],"section":"stall:Hearing"}
 {"id":"thorn-71f64df56daf73","key":"ARGThoStallRust","pos":[207789.54,167024.53,1342.95],"turn":0.49526,"scale":1.0,"cell":[50,40],"section":"stall:Hearing"}
 {"id":"thorn-7d209831269bc5","key":"ARGThoStallWine","pos":[208210.2,167021.44,1344.0],"turn":6.28319,"scale":1.0,"cell":[50,40],"section":"stall:Hearing"}
-{"id":"thorn-8ef088749f323a","key":"ARGThoStallOchre","pos":[207685.51,162814.3,168.0],"turn":3.92699,"scale":1.0,"cell":[50,39],"section":"stall:Market"}
 {"id":"thorn-5483a7d830e391","key":"ARGThoStallOchre","pos":[207630.14,160921.74,171.49],"turn":5.44825,"scale":1.0,"cell":[50,39],"section":"stall:RushWalk"}
 {"id":"thorn-51280de11eceb2","key":"ARGThoStallWine","pos":[208877.5,161092.26,170.61],"turn":5.96143,"scale":1.0,"cell":[50,39],"section":"stall:RushWalk"}
 {"id":"thorn-56e5171132fd2a","key":"ARGThoStallIndigo","pos":[209598.61,167602.47,1344.0],"turn":0.7757,"scale":1.0,"cell":[51,40],"section":"stall:TempleWalk"}
@@ -464,10 +480,9 @@
 {"id":"thorn-9cbe153c40bfcc","key":"ARGThoLampPost","pos":[215416.3,163966.6,273.98],"turn":0.0,"scale":0.62,"cell":[52,40],"section":"street"}
 {"id":"thorn-af83c33d9ac16d","key":"ARGThoLampPost","pos":[215416.3,164397.8,273.98],"turn":0.0,"scale":0.62,"cell":[52,40],"section":"street"}
 {"id":"thorn-4653afb4393091","key":"ARGThoLampPost","pos":[216116.3,164322.2,168.0],"turn":0.0,"scale":1.0,"cell":[52,40],"section":"street"}
-{"id":"thorn-982a609af0f1d8","key":"ARGThoLampPost","pos":[217131.3,164322.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"street"}
-{"id":"thorn-8d1753dd7de49d","key":"ARGThoLampPost","pos":[217131.3,165582.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"street"}
-{"id":"thorn-19eede29b00f2f","key":"ARGThoLampPost","pos":[217131.3,166702.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"street"}
-{"id":"thorn-71c21a013a4cdb","key":"ARGThoLampPost","pos":[217131.3,167962.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,41],"section":"street"}
+{"id":"thorn-982a609af0f1d8","key":"ARGThoLampPost","pos":[217131.3,165582.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"street"}
+{"id":"thorn-8d1753dd7de49d","key":"ARGThoLampPost","pos":[217131.3,166702.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,40],"section":"street"}
+{"id":"thorn-19eede29b00f2f","key":"ARGThoLampPost","pos":[217131.3,167962.2,168.0],"turn":0.0,"scale":1.0,"cell":[53,41],"section":"street"}
 {"id":"thorn-d1820e61d36b61","key":"ARGThoMooringPost","pos":[215726.53,166030.19,-224.0],"turn":2.11326,"scale":1.0,"cell":[52,40],"section":"street"}
 {"id":"thorn-c2cd41c29231d5","key":"ARGThoMooringPost","pos":[215728.91,165649.45,-224.0],"turn":3.19645,"scale":1.0,"cell":[52,40],"section":"street"}
 {"id":"thorn-0f2ac576538221","key":"ARGThoMooringPost","pos":[215731.03,166409.41,-224.0],"turn":1.03008,"scale":1.0,"cell":[52,40],"section":"street"}
@@ -518,8 +533,7 @@
 {"id":"thorn-77c4b447ec499c","key":"ARGThoRoadPost","pos":[207426.5,155705.33,249.04],"turn":4.39822,"scale":1.0,"cell":[50,38],"section":"street"}
 {"id":"thorn-ae97e33cd845b6","key":"ARGThoRoadPost","pos":[207650.17,159595.49,227.13],"turn":0.28319,"scale":1.0,"cell":[50,38],"section":"street"}
 {"id":"thorn-75adad18e6e870","key":"ARGThoShip","pos":[215311.3,165442.2,0.0],"turn":4.78319,"scale":0.7,"cell":[52,40],"section":"street"}
-{"id":"thorn-2d6001b021dc8f","key":"ARGThoShip","pos":[217936.3,167122.2,0.0],"turn":4.83319,"scale":1.0,"cell":[53,40],"section":"street"}
-{"id":"thorn-4d359fb543457e","key":"ARGThoShip","pos":[218006.3,164742.2,0.0],"turn":4.68319,"scale":0.92,"cell":[53,40],"section":"street"}
+{"id":"thorn-2d6001b021dc8f","key":"ARGThoShip","pos":[217978.3,164924.2,0.0],"turn":4.68319,"scale":0.92,"cell":[53,40],"section":"street"}
 {"id":"thorn-7e118029072da4","key":"ARGThoSkiff","pos":[213176.3,165029.2,-1.4],"turn":6.18319,"scale":1.0,"cell":[52,40],"section":"street"}
 {"id":"thorn-b8138e63f330ea","key":"ARGThoSkiff","pos":[213176.3,165939.2,-1.4],"turn":6.18319,"scale":1.0,"cell":[52,40],"section":"street"}
 {"id":"thorn-682eb55694572c","key":"ARGThoSkiff","pos":[214086.3,162292.2,0.0],"turn":5.08319,"scale":1.1,"cell":[52,39],"section":"street"}
