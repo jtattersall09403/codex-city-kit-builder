@@ -10,6 +10,18 @@ def heading(p,q):return atan2(q[1]-p[1],q[0]-p[0])
 def point(x,y,a,u,v):
  i,j=around(u,v,a);return x+i,y+j
 
+# The level street above the head of North Rise, from the terrace wall's last pier to the fork.
+HEAD=[[31.14,6.95,11.3],[31.46,12.4,11.3],[31.0,14.6,11.3],[30.7,16.8,11.3]]
+def rise_walk(f):
+ """Level flags from that street's kerb to the back of its wall. The two streets' shoulders meet there in one slope."""
+ import roadway
+ q,n=roadway.along(np.array(HEAD),np.linspace(0,roadway.chain(np.array(HEAD))[-1],8));half=width('North Rise')/2;z=11.3+.09
+ edge=[np.c_[q[:,:2]+o*side*n,np.full(len(q),z)] for side in (_east(q,n),) for o in (half+.1,half+roadway.SHOULDER+.02)]
+ for a,b,c,d in zip(edge[0],edge[1],edge[1][1:],edge[0][1:]):
+  ring=[a,b,c,d];up=np.cross(b-a,d-a)[2]>0;f.face('wash',ring if up else ring[::-1])
+  m=(a+b+c+d)/4;run=d-a
+  with f.at(m[0],m[1],z,atan2(run[1],run[0])):f.hit(0,0,-.1,np.linalg.norm(run)+.05,np.linalg.norm(b-a),.2)
+def _east(q,n):return 1 if n[0][0]>0 else -1
 def build(lib,put):
  install(lib)
  import arena_blocks,backing,quaywork,streetcraft
@@ -233,7 +245,7 @@ def build(lib,put):
  # east from its foot to the plateau, where the terrace wall takes over.
  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
  # No wall may stand in another carriageway or shoulder where two routes meet.
- retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,skip=[sh.LineString(np.array(rising()[3:])[:,:2]).buffer(12,single_sided=True)]),
+ retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,close=.05,clear=0,piece=.9,skip=[sh.LineString(np.array(rising()[3:])[:,:2]).buffer(12,single_sided=True)]),
          **{k:{} for k in outbound},'Castle Road':dict(stations=roads['Castle Road'][4:])}
  # The walls wait for the streets, which take the span cut.
  works=roadway.install(lib,put,crossings,sample,width=width,span_width=span_width,network=roads,retain=retain,later=True)
@@ -271,9 +283,10 @@ def build(lib,put):
  works['retain']()
  # The terrace wall stops at its last pier, two paces short of where the climb meets the level street. The street's
  # edge stands on a wall of its own from there to the fork, where an earth bank ran down between the two pavements.
- head,rows,_=roadway.revet([[31.14,6.95,11.3],[31.46,12.4,11.3],[31.0,14.6,11.3],[30.7,16.8,11.3]],width('North Rise'),sample,least=.2)
+ head,rows,_=roadway.revet(HEAD,width('North Rise'),sample,least=.2)
  lib.update(head)
  for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
+ lib['RiseWalk']=rise_walk;put('RiseWalk',0,0,0,0,'Road walls')
  walls={k:works['walls'][k] for k in (*outbound,'Castle Road')}
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.
  routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}
@@ -290,6 +303,10 @@ def build(lib,put):
  import promenade
  promenade.register(lib)
  promenade.west(at)
+ # What the people of the castle and the Watch built in their yards. outdoors.py works out where each stands.
+ import yardwares
+ yardwares.register(lib)
+ for key,x,y,z,yaw,section in json.loads(Path('plans/outdoors-made.json').read_text()):put(key,x,y,z,yaw,section)
  public_space.finalise(scene or (),rect,sample,roads,width)
  if scene is not None:
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})

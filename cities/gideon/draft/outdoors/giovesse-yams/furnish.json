@@ -1,0 +1,141 @@
+{
+ "room": "giovesse-yams",
+ "kind": "works",
+ "things": [
+  {
+   "id": "rest-bench",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "rest"
+   },
+   "must": true,
+   "why": "a plank to sit on at the bed\u2019s edge",
+   "pose": [
+    -2.2,
+    0.0,
+    -0.004,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "dug-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "sacks"
+   },
+   "must": true,
+   "why": "this row\u2019s yams",
+   "pose": [
+    1.2,
+    -0.1,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "sack-1",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "dug-basket",
+    "side": "right",
+    "gap": 0.1
+   },
+   "why": "filled and tied for the gate",
+   "pose": [
+    1.806,
+    -0.1,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "sack-2",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "sack-1",
+    "side": "right",
+    "gap": 0.05,
+    "faces": "same"
+   },
+   "why": "a second beside it",
+   "pose": [
+    2.38,
+    -0.1,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "rain-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tools"
+   },
+   "must": true,
+   "why": "rain water for the dry weeks",
+   "pose": [
+    3.2,
+    2.2,
+    -0.004,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "tool-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "rain-jar",
+    "side": "left",
+    "gap": 0.12
+   },
+   "why": "trowels, cord and seed yams",
+   "pose": [
+    3.2,
+    2.82,
+    -0.004,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "stake-wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "rain-jar",
+    "side": "right",
+    "gap": 0.12
+   },
+   "why": "stakes for the vines",
+   "pose": [
+    3.2,
+    1.474,
+    -0.004,
+    4.7124
+   ],
+   "form": "ware:SplitLogsShort"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "ground",
+   "at": "zone:A",
+   "why": "wet ground the vines will take next year; nothing stands on it"
+  }
+ ],
+ "narrow": [],
+ "table": "7a09cfffbce7",
+ "faults": 0,
+ "in_refs": []
+}

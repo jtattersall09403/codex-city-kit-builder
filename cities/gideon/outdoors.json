@@ -1,0 +1,2563 @@
+{
+ "spaces": [
+  {
+   "id": "giovesse-common",
+   "name": "The common",
+   "use": "yard",
+   "holder": "the three households",
+   "by": "squatters: a yam grower, an old keykeeper and her lodger; poor",
+   "for": "washing yams, sorting stone and iron from the castle, drying eels, and the evening fire",
+   "serves": [
+    "washing",
+    "salvage",
+    "eels",
+    "evening fire"
+   ],
+   "zones": {
+    "A": [
+     107.4,
+     55.7,
+     117.2,
+     62.2,
+     13.37
+    ],
+    "B": [
+     107.4,
+     62.9,
+     109.0,
+     64.7,
+     13.37
+    ],
+    "C": [
+     117.9,
+     55.7,
+     120.9,
+     58.0,
+     13.37
+    ],
+    "D": [
+     119.3,
+     63.8,
+     120.95,
+     65.8,
+     13.37
+    ]
+   },
+   "ways_in": [
+    {
+     "from": "Castle Road",
+     "at": [
+      113,
+      55.45
+     ],
+     "in": "n"
+    },
+    {
+     "from": "the guest hut",
+     "at": [
+      111.88,
+      63.45
+     ],
+     "in": "s"
+    },
+    {
+     "from": "the keykeeper's shelter",
+     "at": [
+      116.6,
+      64.25
+     ],
+     "in": "s"
+    },
+    {
+     "from": "the yam grower's hut",
+     "at": [
+      117.0,
+      60.9
+     ],
+     "in": "w"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       113,
+       55.4
+      ],
+      [
+       113,
+       60.9
+      ],
+      [
+       111.9,
+       62.0
+      ],
+      [
+       111.88,
+       63.4
+      ]
+     ],
+     "wide": 1.5,
+     "for": "the guest hut"
+    },
+    {
+     "line": [
+      [
+       113,
+       60.4
+      ],
+      [
+       116.35,
+       61.2
+      ],
+      [
+       116.75,
+       64.2
+      ]
+     ],
+     "wide": 1.1,
+     "for": "the keykeeper's shelter"
+    },
+    {
+     "line": [
+      [
+       113,
+       60.4
+      ],
+      [
+       117.0,
+       60.9
+      ]
+     ],
+     "wide": 1.3,
+     "for": "the yam grower's hut"
+    },
+    {
+     "line": [
+      [
+       113,
+       56.0
+      ],
+      [
+       121,
+       56.0
+      ]
+     ],
+     "wide": 1.0,
+     "for": "the castle stair"
+    },
+    {
+     "line": [
+      [
+       112.5,
+       62.1
+      ],
+      [
+       107.4,
+       62.1
+      ]
+     ],
+     "wide": 1.0,
+     "for": "the yam bed"
+    }
+   ],
+   "walls": {
+    "cistern": [
+     [
+      107.5,
+      65.0
+     ],
+     [
+      108.7,
+      65.0
+     ],
+     "s",
+     "the three households"
+    ],
+    "hut end": [
+     [
+      118.1,
+      58.0
+     ],
+     [
+      120.9,
+      58.0
+     ],
+     "s",
+     "Meeka-Sul"
+    ]
+   },
+   "spots": {
+    "fish-frame": [
+     [
+      110.75,
+      58.9
+     ],
+     "e",
+     [
+      2.6,
+      2.8
+     ]
+    ],
+    "catch": [
+     [
+      109.4,
+      56.7
+     ],
+     "n",
+     [
+      0.95,
+      0.9
+     ]
+    ],
+    "fire": [
+     [
+      115.6,
+      58.5
+     ],
+     "n",
+     [
+      1.1,
+      1.1
+     ]
+    ],
+    "nook": [
+     [
+      120.2,
+      65.3
+     ],
+     "s",
+     [
+      1.0,
+      0.6
+     ]
+    ],
+    "trim": [
+     [
+      118.5,
+      57.5
+     ],
+     "s",
+     [
+      1.0,
+      0.7
+     ]
+    ],
+    "wash": [
+     [
+      107.85,
+      59.9
+     ],
+     "e",
+     [
+      2.4,
+      0.7
+     ]
+    ],
+    "wait": [
+     [
+      114.75,
+      61.95
+     ],
+     "s",
+     [
+      1.6,
+      0.65
+     ]
+    ]
+   },
+   "uses": {
+    "washing": [
+     [
+      108.65,
+      60.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "salvage": [
+     [
+      119.4,
+      57.2
+     ],
+     [
+      1.6,
+      1.0
+     ]
+    ],
+    "evening fire": [
+     [
+      115.6,
+      59.4
+     ],
+     [
+      1.2,
+      1.2
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      113,
+      54.2,
+      15.0
+     ],
+     [
+      110.2,
+      60.5,
+      14.0
+     ]
+    ],
+    [
+     [
+      107.8,
+      61.6,
+      15.0
+     ],
+     [
+      117,
+      58,
+      14.0
+     ]
+    ],
+    [
+     [
+      116.4,
+      62.0,
+      15.0
+     ],
+     [
+      109,
+      58.0,
+      13.8
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "Meeka-Sul",
+     "at": "wash-bench",
+     "side": "front",
+     "does": "washing yams and tying herbs",
+     "when": "morning",
+     "serves": [
+      "washing"
+     ]
+    },
+    {
+     "who": "Meeka-Sul",
+     "at": "block",
+     "side": "front",
+     "does": "knocking iron clamps out of castle stone",
+     "when": "afternoon",
+     "serves": [
+      "salvage"
+     ]
+    },
+    {
+     "who": "Gratian Muro",
+     "at": "fire-stool",
+     "side": "front",
+     "does": "sitting by the fire",
+     "when": "evening"
+    },
+    {
+     "who": "Neetra-Lai",
+     "at": "fire-bench",
+     "side": "front",
+     "does": "telling him where not to dig",
+     "when": "evening"
+    }
+   ],
+   "things": [
+    {
+     "id": "wash-bench",
+     "piece": "narrow table",
+     "role": "table",
+     "put": {
+      "fills": "wash"
+     },
+     "user": "Meeka-Sul",
+     "must": true,
+     "serves": [
+      "washing"
+     ],
+     "why": "yams and herbs are scrubbed beside the spout"
+    },
+    {
+     "id": "wash-yams",
+     "role": "goods",
+     "put": {
+      "on": "wash-bench"
+     },
+     "goods": "for sale",
+     "amount": "some",
+     "owner": "Meeka-Sul",
+     "why": "the morning’s yams, laid out wet"
+    },
+    {
+     "id": "wash-basket",
+     "piece": "deep basket",
+     "role": "store",
+     "put": {
+      "at": "wash-bench",
+      "side": "left",
+      "gap": 0.08
+     },
+     "why": "earth-brown yams straight from the bed"
+    },
+    {
+     "id": "wash-tub",
+     "piece": "wide basket",
+     "role": "store",
+     "put": {
+      "at": "wash-basket",
+      "side": "left",
+      "gap": 0.05
+     },
+     "why": "clean ones go in here"
+    },
+    {
+     "id": "eels",
+     "piece": "fish frame",
+     "role": "store",
+     "put": {
+      "fills": "fish-frame"
+     },
+     "owner": "Meeka-Sul",
+     "must": true,
+     "serves": [
+      "eels"
+     ],
+     "why": "eels split and hung before they go to the Castle Gate"
+    },
+    {
+     "id": "eel-basket",
+     "piece": "fish basket",
+     "role": "store",
+     "put": {
+      "fills": "catch"
+     },
+     "why": "last night’s catch"
+    },
+    {
+     "id": "eel-net",
+     "piece": "net basket",
+     "role": "store",
+     "put": {
+      "at": "eel-basket",
+      "side": "left",
+      "gap": 0.08
+     },
+     "why": "the net, wrung and stuffed in wet"
+    },
+    {
+     "id": "fire-bowl",
+     "piece": "brazier",
+     "role": "light",
+     "put": {
+      "fills": "fire"
+     },
+     "must": true,
+     "serves": [
+      "evening fire"
+     ],
+     "why": "an iron bowl dug out of the ward, lit when the light goes"
+    },
+    {
+     "id": "fire-bench",
+     "piece": "back bench",
+     "role": "seat",
+     "put": {
+      "at": "fire-bowl",
+      "side": "right",
+      "gap": 0.7
+     },
+     "must": true,
+     "why": "two can sit with their backs to the road"
+    },
+    {
+     "id": "fire-stool",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "fire-bowl",
+      "side": "back",
+      "gap": 0.6
+     },
+     "why": "the lodger’s place"
+    },
+    {
+     "id": "fire-wood",
+     "piece": "short firewood",
+     "role": "store",
+     "put": {
+      "at": "fire-bench",
+      "side": "left",
+      "gap": 0.12,
+      "faces": "same"
+     },
+     "why": "root wood and old lath"
+    },
+    {
+     "id": "block",
+     "piece": "chopping block",
+     "role": "station",
+     "put": {
+      "fills": "trim"
+     },
+     "user": "Meeka-Sul",
+     "must": true,
+     "serves": [
+      "salvage"
+     ],
+     "why": "stone is trimmed and iron knocked loose on it"
+    },
+    {
+     "id": "iron-crate",
+     "piece": "store barrel",
+     "role": "store",
+     "put": {
+      "at": "block",
+      "side": "right",
+      "gap": 0.15,
+      "faces": "same"
+     },
+     "why": "clamps, hinges and nails, by weight"
+    },
+    {
+     "id": "iron-sack",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "iron-crate",
+      "side": "right",
+      "gap": 0.06,
+      "faces": "same"
+     },
+     "why": "broken iron ready for Gideon’s smith"
+    },
+    {
+     "id": "salvage-tools",
+     "role": "goods",
+     "put": {
+      "on": "iron-crate"
+     },
+     "goods": "tools",
+     "amount": "few",
+     "owner": "Meeka-Sul",
+     "why": "hammer, bar and tongs"
+    },
+    {
+     "id": "nook-crate",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "fills": "nook"
+     },
+     "why": "dry store behind the shelter"
+    },
+    {
+     "id": "nook-jar",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "at": "nook-crate",
+      "side": "left",
+      "gap": 0.1
+     },
+     "why": "rain from the thatch"
+    },
+    {
+     "id": "wait-bench",
+     "piece": "back bench",
+     "role": "seat",
+     "put": {
+      "fills": "wait"
+     },
+     "why": "whoever wants the ruin’s keys waits here"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "middle",
+     "at": "zone:A",
+     "why": "the one way in for all three huts, and where a handcart turns"
+    }
+   ]
+  },
+  {
+   "id": "giovesse-yams",
+   "name": "The yam beds",
+   "use": "garden",
+   "holder": "Meeka-Sul",
+   "by": "a Lukiul widow who grows yams; poor",
+   "for": "growing yams, with the tools and sacks beside the bed",
+   "serves": [
+    "yams"
+   ],
+   "zones": {
+    "A": [
+     131.4,
+     60.6,
+     141.0,
+     64.4,
+     13.08
+    ],
+    "B": [
+     138.7,
+     64.4,
+     140.0,
+     67.4,
+     13.08
+    ]
+   },
+   "earth": [
+    "A",
+    "B"
+   ],
+   "ways_in": [
+    {
+     "from": "the castle stair",
+     "at": [
+      131.5,
+      61.2
+     ],
+     "in": "e"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       131.4,
+       61.2
+      ],
+      [
+       140,
+       61.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the bed"
+    }
+   ],
+   "spots": {
+    "rest": [
+     [
+      134.0,
+      64.0
+     ],
+     "s",
+     [
+      2.4,
+      0.7
+     ]
+    ],
+    "tools": [
+     [
+      139.4,
+      66.2
+     ],
+     "w",
+     [
+      1.4,
+      1.0
+     ]
+    ],
+    "sacks": [
+     [
+      137.4,
+      63.9
+     ],
+     "s",
+     [
+      1.2,
+      0.7
+     ]
+    ]
+   },
+   "uses": {
+    "yams": [
+     [
+      136.6,
+      64.0
+     ],
+     [
+      1.0,
+      0.8
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      131.6,
+      60.8,
+      14.8
+     ],
+     [
+      137.5,
+      65.5,
+      13.8
+     ]
+    ],
+    [
+     [
+      140.6,
+      61.0,
+      14.8
+     ],
+     [
+      135,
+      65.5,
+      13.7
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "Meeka-Sul",
+     "at": "dug-basket",
+     "side": "front",
+     "does": "lifting yams",
+     "when": "afternoon",
+     "serves": [
+      "yams"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "id": "rest-bench",
+     "piece": "bench",
+     "role": "seat",
+     "put": {
+      "fills": "rest"
+     },
+     "must": true,
+     "why": "a plank to sit on at the bed’s edge"
+    },
+    {
+     "id": "dug-basket",
+     "piece": "deep basket",
+     "role": "store",
+     "put": {
+      "fills": "sacks"
+     },
+     "must": true,
+     "why": "this row’s yams"
+    },
+    {
+     "id": "sack-1",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "dug-basket",
+      "side": "right",
+      "gap": 0.1
+     },
+     "why": "filled and tied for the gate"
+    },
+    {
+     "id": "sack-2",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "sack-1",
+      "side": "right",
+      "gap": 0.05,
+      "faces": "same"
+     },
+     "why": "a second beside it"
+    },
+    {
+     "id": "rain-jar",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "fills": "tools"
+     },
+     "must": true,
+     "why": "rain water for the dry weeks"
+    },
+    {
+     "id": "tool-basket",
+     "piece": "lidded basket",
+     "role": "store",
+     "put": {
+      "at": "rain-jar",
+      "side": "left",
+      "gap": 0.12
+     },
+     "why": "trowels, cord and seed yams"
+    },
+    {
+     "id": "stake-wood",
+     "piece": "short firewood",
+     "role": "store",
+     "put": {
+      "at": "rain-jar",
+      "side": "right",
+      "gap": 0.12
+     },
+     "why": "stakes for the vines"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "ground",
+     "at": "zone:A",
+     "why": "wet ground the vines will take next year; nothing stands on it"
+    }
+   ]
+  },
+  {
+   "id": "giovesse-stair",
+   "name": "The foot of the castle stair",
+   "use": "court",
+   "holder": "nobody",
+   "by": "whoever still climbs up to the old chapel",
+   "for": "offerings to Dibella, left at the foot of the stair",
+   "serves": [
+    "offerings"
+   ],
+   "zones": {
+    "A": [
+     122.95,
+     57.0,
+     127.05,
+     59.3,
+     13.21
+    ]
+   },
+   "ways_in": [
+    {
+     "from": "Castle Road",
+     "at": [
+      125,
+      57.1
+     ],
+     "in": "n"
+    },
+    {
+     "from": "the castle ward",
+     "at": [
+      125,
+      59.2
+     ],
+     "in": "s"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       125,
+       56.9
+      ],
+      [
+       125,
+       59.5
+      ]
+     ],
+     "wide": 2.1,
+     "for": "the castle ward"
+    }
+   ],
+   "tops": {},
+   "spots": {
+    "west pier": [
+     [
+      123.25,
+      58.9
+     ],
+     "s",
+     [
+      0.6,
+      0.6
+     ]
+    ],
+    "east pier": [
+     [
+      126.33,
+      58.9
+     ],
+     "s",
+     [
+      0.6,
+      0.6
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      125,
+      54.6,
+      14.9
+     ],
+     [
+      124,
+      60,
+      13.9
+     ]
+    ]
+   ],
+   "people": [],
+   "things": [
+    {
+     "id": "oil-jar",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "fills": "west pier"
+     },
+     "owner": "free",
+     "must": true,
+     "why": "lamp oil for the goddess, topped up by whoever passes"
+    },
+    {
+     "id": "flower-jar-1",
+     "piece": "murk jar",
+     "role": "store",
+     "put": {
+      "at": "oil-jar",
+      "side": "front",
+      "gap": 0.1
+     },
+     "why": "marsh flowers in it"
+    },
+    {
+     "id": "gift-basket",
+     "piece": "lidded basket",
+     "role": "store",
+     "put": {
+      "fills": "east pier"
+     },
+     "owner": "free",
+     "must": true,
+     "serves": [
+      "offerings"
+     ],
+     "why": "small gifts, kept dry under the lid"
+    },
+    {
+     "id": "flower-jar-2",
+     "piece": "murk jar",
+     "role": "store",
+     "put": {
+      "at": "gift-basket",
+      "side": "front",
+      "gap": 0.1
+     },
+     "why": "its fellow"
+    },
+    {
+     "id": "flower-jar-3",
+     "piece": "murk jar",
+     "role": "store",
+     "put": {
+      "at": "flower-jar-2",
+      "side": "left",
+      "gap": 0.06
+     },
+     "why": "an empty one"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "stair",
+     "at": "zone:A",
+     "why": "the stair is the only way up"
+    }
+   ]
+  },
+  {
+   "id": "giovesse-ward",
+   "name": "The ward of the ruined castle",
+   "use": "yard",
+   "holder": "nobody",
+   "by": "a ghost hunter who watches the hatch by day, and a widow who digs the walls",
+   "for": "watching the hatch, and digging out dressed stone",
+   "serves": [
+    "ghost watching",
+    "digging"
+   ],
+   "zones": {
+    "A": [
+     108.2,
+     72.9,
+     121.3,
+     75.6,
+     17.86
+    ],
+    "B": [
+     107.4,
+     75.6,
+     118.0,
+     84.4,
+     17.86
+    ],
+    "C": [
+     129.0,
+     72.2,
+     141.0,
+     79.0,
+     17.86
+    ],
+    "D": [
+     121.9,
+     79.5,
+     128.1,
+     81.9,
+     17.86
+    ],
+    "E": [
+     118.0,
+     79.4,
+     121.9,
+     80.3,
+     17.86
+    ]
+   },
+   "earth": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "ways_in": [
+    {
+     "from": "the castle stair",
+     "at": [
+      121.4,
+      74.2
+     ],
+     "in": "w"
+    },
+    {
+     "from": "the ward’s east side",
+     "at": [
+      129.1,
+      75.5
+     ],
+     "in": "e"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       121.5,
+       74.2
+      ],
+      [
+       116.6,
+       75.2
+      ],
+      [
+       116.4,
+       78
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the hatch"
+    },
+    {
+     "line": [
+      [
+       129,
+       75.4
+      ],
+      [
+       140,
+       75.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the fallen wall"
+    },
+    {
+     "line": [
+      [
+       125,
+       79.5
+      ],
+      [
+       125,
+       82
+      ]
+     ],
+     "wide": 1.6,
+     "for": "the high seat"
+    }
+   ],
+   "open": {
+    "the hatch": [
+     [
+      117.4,
+      75.2
+     ],
+     [
+      122.3,
+      75.2
+     ],
+     [
+      122.3,
+      79.6
+     ],
+     [
+      117.4,
+      79.6
+     ]
+    ]
+   },
+   "walls": {
+    "west wall": [
+     [
+      107.5,
+      74.6
+     ],
+     [
+      107.5,
+      78.2
+     ],
+     "e",
+     "nobody"
+    ],
+    "south wall": [
+     [
+      110.0,
+      71.15
+     ],
+     [
+      115.0,
+      71.15
+     ],
+     "n",
+     "nobody"
+    ]
+   },
+   "spots": {
+    "desk": [
+     [
+      113.7,
+      79.4
+     ],
+     "e",
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "heap": [
+     [
+      135.0,
+      73.0
+     ],
+     "n",
+     [
+      1.6,
+      0.9
+     ]
+    ],
+    "bowl": [
+     [
+      111.6,
+      76.3
+     ],
+     "e",
+     [
+      1.1,
+      1.1
+     ]
+    ],
+    "kit": [
+     [
+      112.75,
+      80.7
+     ],
+     "e",
+     [
+      0.9,
+      0.8
+     ]
+    ],
+    "roof": [
+     [
+      113.45,
+      79.4
+     ],
+     "e",
+     [
+      3.95,
+      3.25
+     ]
+    ],
+    "sledge": [
+     [
+      132.4,
+      73.7
+     ],
+     "w",
+     [
+      1.4,
+      3.0
+     ]
+    ],
+    "pile": [
+     [
+      139.0,
+      73.5
+     ],
+     "n",
+     [
+      1.9,
+      1.4
+     ]
+    ],
+    "seat": [
+     [
+      122.4,
+      81.6
+     ],
+     "s",
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "uses": {
+    "ghost watching": [
+     [
+      114.9,
+      79.4
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "digging": [
+     [
+      135,
+      74.2
+     ],
+     [
+      1.4,
+      1.0
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      121.0,
+      74.4,
+      19.6
+     ],
+     [
+      112,
+      79.5,
+      18.6
+     ]
+    ],
+    [
+     [
+      130.0,
+      77.6,
+      19.6
+     ],
+     [
+      137,
+      72.5,
+      18.4
+     ]
+    ],
+    [
+     [
+      125,
+      79.6,
+      19.6
+     ],
+     [
+      125,
+      84.5,
+      19
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "Gratian Muro",
+     "at": "watch-stool",
+     "side": "front",
+     "does": "writing down what he hears under the hatch",
+     "when": "day",
+     "serves": [
+      "ghost watching"
+     ]
+    },
+    {
+     "who": "Meeka-Sul",
+     "at": "stone-basket",
+     "side": "front",
+     "does": "digging dressed stone out of the fall",
+     "when": "afternoon",
+     "serves": [
+      "digging"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "id": "watch-roof",
+     "piece": "mat shelter",
+     "role": "dressing",
+     "put": {
+      "fills": "roof"
+     },
+     "owner": "Gratian Muro",
+     "must": true,
+     "why": "he built it himself against the rain; the hanging mat keeps the wind off his papers"
+    },
+    {
+     "id": "stone-sledge",
+     "piece": "stone sledge",
+     "role": "dressing",
+     "put": {
+      "fills": "sledge"
+     },
+     "owner": "Meeka-Sul",
+     "must": true,
+     "why": "loaded with corner stones for the smith’s new hearth in Gideon; it goes down by the east bank, not the stair"
+    },
+    {
+     "id": "stone-pile",
+     "piece": "stone stack",
+     "role": "dressing",
+     "put": {
+      "fills": "pile"
+     },
+     "owner": "Meeka-Sul",
+     "must": true,
+     "why": "the next load, sorted by height"
+    },
+    {
+     "id": "watch-table",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "desk"
+     },
+     "user": "Gratian Muro",
+     "must": true,
+     "serves": [
+      "ghost watching"
+     ],
+     "why": "set where he can see the hatch and still reach the gate"
+    },
+    {
+     "id": "watch-stool",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "watch-table",
+      "side": "back",
+      "gap": 0.08
+     },
+     "user": "Gratian Muro",
+     "must": true,
+     "why": "his back to the wall, his face to the hatch"
+    },
+    {
+     "id": "watch-candle",
+     "piece": "table candle",
+     "role": "light",
+     "put": {
+      "on": "watch-table",
+      "where": [
+       0.2,
+       0.75
+      ]
+     },
+     "why": "he stays until the light goes"
+    },
+    {
+     "id": "watch-papers",
+     "role": "goods",
+     "put": {
+      "on": "watch-table"
+     },
+     "goods": "papers",
+     "amount": "few",
+     "owner": "Gratian Muro",
+     "why": "dates, sounds and a drawing of the hatch"
+    },
+    {
+     "id": "watch-chest",
+     "piece": "small chest",
+     "role": "container",
+     "put": {
+      "fills": "kit"
+     },
+     "owner": "Gratian Muro",
+     "contents": "household",
+     "lock": 1,
+     "must": true,
+     "why": "salt, bells and his other coat"
+    },
+    {
+     "id": "watch-sack",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "watch-chest",
+      "side": "left",
+      "gap": 0.12,
+      "faces": "same"
+     },
+     "why": "salt for the threshold"
+    },
+    {
+     "id": "old-bowl",
+     "piece": "brazier",
+     "role": "light",
+     "put": {
+      "fills": "bowl"
+     },
+     "must": true,
+     "why": "the garrison’s own fire bowl, stood up again"
+    },
+    {
+     "id": "bowl-wood",
+     "piece": "short firewood",
+     "role": "store",
+     "put": {
+      "at": "old-bowl",
+      "side": "left",
+      "gap": 0.5
+     },
+     "why": "fallen lath, sorted dry from wet"
+    },
+    {
+     "id": "stone-basket",
+     "piece": "deep basket",
+     "role": "store",
+     "put": {
+      "fills": "heap"
+     },
+     "owner": "Meeka-Sul",
+     "must": true,
+     "serves": [
+      "digging"
+     ],
+     "why": "the good corners of dressed stone go down in this"
+    },
+    {
+     "id": "stone-crate",
+     "piece": "store barrel",
+     "role": "store",
+     "put": {
+      "at": "stone-basket",
+      "side": "right",
+      "gap": 0.12,
+      "faces": "same"
+     },
+     "why": "an empty barrel stood on end for the tools"
+    },
+    {
+     "id": "dig-tools",
+     "role": "goods",
+     "put": {
+      "on": "stone-crate"
+     },
+     "goods": "tools",
+     "amount": "few",
+     "owner": "Meeka-Sul",
+     "why": "pick, wedges and a short bar"
+    },
+    {
+     "id": "stone-sack-1",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "stone-basket",
+      "side": "left",
+      "gap": 0.12,
+      "faces": "same"
+     },
+     "why": "lime mortar knocked off, kept for the yam bed"
+    },
+    {
+     "id": "stone-sack-2",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "stone-sack-1",
+      "side": "left",
+      "gap": 0.04,
+      "faces": "same"
+     },
+     "why": "another"
+    },
+    {
+     "id": "seat-jar-1",
+     "piece": "murk jar",
+     "role": "store",
+     "put": {
+      "fills": "seat"
+     },
+     "why": "a flower jar at the foot of the ducal seat"
+    },
+    {
+     "id": "seat-jar-2",
+     "piece": "murk jar",
+     "role": "store",
+     "put": {
+      "at": "seat-jar-1",
+      "side": "left",
+      "gap": 0.06
+     },
+     "why": "its fellow"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "ward",
+     "at": "zone:B",
+     "why": "nobody has lived here since the dukes; the emptiness is the point"
+    },
+    {
+     "id": "east",
+     "at": "zone:C",
+     "why": "open grass between the falls"
+    }
+   ]
+  },
+  {
+   "id": "watch-pier",
+   "name": "The pier and its landing",
+   "use": "quay",
+   "holder": "the smugglers",
+   "by": "a smugglers’ band; what they own came off boats",
+   "for": "landing cargo by night and carrying it up",
+   "serves": [
+    "landing cargo",
+    "pier watch",
+    "stair watch"
+   ],
+   "zones": {
+    "A": [
+     99.4,
+     -172.85,
+     113.3,
+     -170.35,
+     1.14
+    ],
+    "B": [
+     119.9,
+     -172.9,
+     122.6,
+     -170.2,
+     4.16
+    ]
+   },
+   "ways_in": [
+    {
+     "from": "a boat",
+     "at": [
+      99.5,
+      -171.0
+     ],
+     "in": "e"
+    },
+    {
+     "from": "the lower flight",
+     "at": [
+      113.2,
+      -171.0
+     ],
+     "in": "w"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       99.4,
+       -170.98
+      ],
+      [
+       113.4,
+       -170.98
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the flight up"
+    },
+    {
+     "line": [
+      [
+       119.8,
+       -171.0
+      ],
+      [
+       122.7,
+       -171.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the tower"
+    }
+   ],
+   "spots": {
+    "p1": [
+     [
+      100.4,
+      -172.4
+     ],
+     "n",
+     [
+      0.8,
+      0.7
+     ]
+    ],
+    "p2": [
+     [
+      103.75,
+      -172.4
+     ],
+     "n",
+     [
+      0.8,
+      0.75
+     ]
+    ],
+    "p3": [
+     [
+      107.3,
+      -172.4
+     ],
+     "n",
+     [
+      0.8,
+      0.75
+     ]
+    ],
+    "p4": [
+     [
+      110.9,
+      -172.4
+     ],
+     "n",
+     [
+      0.8,
+      0.85
+     ]
+    ],
+    "l1": [
+     [
+      120.6,
+      -172.4
+     ],
+     "n",
+     [
+      0.8,
+      0.7
+     ]
+    ]
+   },
+   "uses": {
+    "pier watch": [
+     [
+      103.4,
+      -171.5
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "landing cargo": [
+     [
+      108,
+      -171.6
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "stair watch": [
+     [
+      121.2,
+      -171.4
+     ],
+     [
+      0.9,
+      0.9
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      113.0,
+      -170.8,
+      3.55
+     ],
+     [
+      105,
+      -172.2,
+      2.4
+     ]
+    ],
+    [
+     [
+      100.2,
+      -170.9,
+      3.55
+     ],
+     [
+      108,
+      -172.4,
+      2.4
+     ]
+    ],
+    [
+     [
+      119.0,
+      -171.0,
+      5.4
+     ],
+     [
+      122.0,
+      -172.6,
+      4.6
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "Marus Venatus",
+     "at": "watch-crate",
+     "side": "front",
+     "does": "watching the channel, crossbow in hand",
+     "when": "day and night",
+     "serves": [
+      "pier watch"
+     ]
+    },
+    {
+     "who": "Nuxi-Lah",
+     "at": "stair-crate",
+     "side": "front",
+     "does": "holding the stair",
+     "when": "day and night",
+     "serves": [
+      "stair watch"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "id": "mooring-rope",
+     "piece": "rope coil",
+     "role": "store",
+     "put": {
+      "fills": "p1"
+     },
+     "must": true,
+     "why": "the line thrown to a boat"
+    },
+    {
+     "id": "fish-front",
+     "piece": "fish basket",
+     "role": "store",
+     "put": {
+      "at": "mooring-rope",
+      "side": "left",
+      "gap": 0.5,
+      "faces": "same"
+     },
+     "why": "fish on top, so the pier smells of an honest trade"
+    },
+    {
+     "id": "watch-crate",
+     "piece": "store barrel",
+     "role": "store",
+     "put": {
+      "fills": "p2"
+     },
+     "user": "Marus Venatus",
+     "must": true,
+     "serves": [
+      "pier watch"
+     ],
+     "why": "he rests the bow on it"
+    },
+    {
+     "id": "watch-gear",
+     "role": "goods",
+     "put": {
+      "on": "watch-crate"
+     },
+     "goods": "tools",
+     "amount": "few",
+     "owner": "the smugglers",
+     "why": "bolts and a rag"
+    },
+    {
+     "id": "net-front",
+     "piece": "net basket",
+     "role": "store",
+     "put": {
+      "at": "watch-crate",
+      "side": "left",
+      "gap": 0.4,
+      "faces": "same"
+     },
+     "why": "nets nobody here has mended"
+    },
+    {
+     "id": "cargo-barrel-1",
+     "piece": "store barrel",
+     "role": "container",
+     "put": {
+      "fills": "p3"
+     },
+     "owner": "the smugglers",
+     "contents": "stock",
+     "lock": 0,
+     "must": true,
+     "serves": [
+      "landing cargo"
+     ],
+     "why": "brandy, the duty unpaid"
+    },
+    {
+     "id": "cargo-barrel-2",
+     "piece": "store barrel",
+     "role": "container",
+     "put": {
+      "at": "cargo-barrel-1",
+      "side": "left",
+      "gap": 0.05,
+      "faces": "same"
+     },
+     "owner": "the smugglers",
+     "contents": "stock",
+     "lock": 0,
+     "why": "its fellow"
+    },
+    {
+     "id": "cargo-crate-1",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "at": "cargo-barrel-2",
+      "side": "left",
+      "gap": 0.08,
+      "faces": "same"
+     },
+     "why": "cloth, packed dry"
+    },
+    {
+     "id": "cargo-sack-1",
+     "piece": "sack",
+     "role": "store",
+     "put": {
+      "fills": "p4"
+     },
+     "why": "salt on top, moon sugar under it"
+    },
+    {
+     "id": "cargo-sack-2",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "at": "cargo-sack-1",
+      "side": "left",
+      "gap": 0.06,
+      "faces": "same"
+     },
+     "why": "the same"
+    },
+    {
+     "id": "cargo-crate-2",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "at": "cargo-sack-2",
+      "side": "left",
+      "gap": 0.08,
+      "faces": "same"
+     },
+     "why": "next up the stair"
+    },
+    {
+     "id": "stair-crate",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "fills": "l1"
+     },
+     "user": "Nuxi-Lah",
+     "must": true,
+     "serves": [
+      "stair watch"
+     ],
+     "why": "halfway up everyone puts it down"
+    },
+    {
+     "id": "stair-jar",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "at": "stair-crate",
+      "side": "left",
+      "gap": 0.3,
+      "faces": "same"
+     },
+     "why": "drinking water for whoever has the watch"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "north",
+     "at": "zone:A",
+     "why": "the north side is where the boats lie and the cargo passes"
+    }
+   ]
+  },
+  {
+   "id": "watch-terrace",
+   "name": "The tower’s ground floor and terrace",
+   "use": "yard",
+   "holder": "the smugglers",
+   "by": "a band that sleeps by day and works by night; plunder, nothing matched",
+   "for": "the band’s own fire, out of sight of the channel",
+   "serves": [
+    "meals",
+    "arms"
+   ],
+   "zones": {
+    "A": [
+     136.6,
+     -173.6,
+     139.4,
+     -169.4,
+     7.16
+    ],
+    "B": [
+     138.2,
+     -178.0,
+     140.6,
+     -174.4,
+     7.16
+    ],
+    "C": [
+     143.6,
+     -176.2,
+     147.2,
+     -170.4,
+     7.02
+    ]
+   },
+   "earth": [
+    "C"
+   ],
+   "ways_in": [
+    {
+     "from": "the terrace",
+     "at": [
+      139.4,
+      -177.9
+     ],
+     "in": "n"
+    },
+    {
+     "from": "the hidden hatch",
+     "at": [
+      147.1,
+      -172.6
+     ],
+     "in": "w"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139.4,
+       -178
+      ],
+      [
+       139.4,
+       -174.2
+      ],
+      [
+       139.5,
+       -172.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "the tower stair"
+    }
+   ],
+   "spots": {
+    "fire": [
+     [
+      137.5,
+      -171.2
+     ],
+     "e",
+     [
+      1.1,
+      1.1
+     ]
+    ],
+    "cargo": [
+     [
+      145.5,
+      -174.7
+     ],
+     "w",
+     [
+      2.85,
+      1.85
+     ]
+    ],
+    "wood": [
+     [
+      137.75,
+      -173.25
+     ],
+     "e",
+     [
+      1.0,
+      0.6
+     ]
+    ]
+   },
+   "uses": {
+    "meals": [
+     [
+      138.6,
+      -171.2
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      139.4,
+      -176.2,
+      8.8
+     ],
+     [
+      137.3,
+      -170.6,
+      7.8
+     ]
+    ],
+    [
+     [
+      147.0,
+      -176,
+      8.8
+     ],
+     [
+      145,
+      -171.6,
+      7.6
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "a smuggler",
+     "at": "fire-seat",
+     "side": "front",
+     "does": "eating what came off the last boat",
+     "when": "night",
+     "serves": [
+      "meals"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "id": "fire",
+     "piece": "brazier",
+     "role": "light",
+     "put": {
+      "fills": "fire"
+     },
+     "must": true,
+     "serves": [
+      "meals"
+     ],
+     "why": "the walls hide it from the water"
+    },
+    {
+     "id": "fire-seat",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "fire",
+      "side": "right",
+      "gap": 0.45
+     },
+     "must": true,
+     "why": "one stool"
+    },
+    {
+     "id": "fire-seat-2",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "at": "fire",
+      "side": "left",
+      "gap": 0.4
+     },
+     "why": "and a crate for the other man"
+    },
+    {
+     "id": "fire-wood",
+     "piece": "short firewood",
+     "role": "store",
+     "put": {
+      "fills": "wood"
+     },
+     "why": "broken crates and driftwood"
+    },
+    {
+     "id": "cargo-pile",
+     "piece": "covered cargo",
+     "role": "dressing",
+     "put": {
+      "fills": "cargo"
+     },
+     "owner": "the smugglers",
+     "must": true,
+     "why": "two crates and a cask under mats, waiting for dark, when they go down the hatch"
+    },
+    {
+     "id": "cargo-barrel",
+     "piece": "store barrel",
+     "role": "container",
+     "put": {
+      "at": "cargo-pile",
+      "side": "right",
+      "gap": 0.1,
+      "faces": "same"
+     },
+     "owner": "the smugglers",
+     "contents": "stock",
+     "lock": 0,
+     "why": "brandy"
+    },
+    {
+     "id": "cargo-sack",
+     "piece": "sack",
+     "role": "store",
+     "put": {
+      "at": "cargo-barrel",
+      "side": "right",
+      "gap": 0.08,
+      "faces": "same"
+     },
+     "why": "salt"
+    },
+    {
+     "id": "cargo-line",
+     "piece": "rope coil",
+     "role": "store",
+     "put": {
+      "at": "cargo-pile",
+      "side": "front",
+      "gap": 0.12
+     },
+     "why": "for the hatch"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "arms",
+     "at": "zone:B",
+     "serves": [
+      "arms"
+     ],
+     "why": "they carry their arms; nothing is left lying where the watch might find it"
+    },
+    {
+     "id": "door",
+     "at": "zone:B",
+     "why": "the only way in"
+    }
+   ]
+  },
+  {
+   "id": "watch-lantern",
+   "name": "The broken lantern floor",
+   "use": "lookout",
+   "holder": "the smugglers’ leader",
+   "by": "the leader of the band, who likes a chair",
+   "for": "the leader’s lookout over the delta and the Watch Track",
+   "serves": [
+    "lookout",
+    "counting"
+   ],
+   "zones": {
+    "A": [
+     135.9,
+     -171.2,
+     140.6,
+     -168.7,
+     14.38
+    ]
+   },
+   "ways_in": [
+    {
+     "from": "the tower stair",
+     "at": [
+      139.9,
+      -171.1
+     ],
+     "in": "n"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139.9,
+       -171.2
+      ],
+      [
+       139.5,
+       -170.2
+      ],
+      [
+       138.4,
+       -169.9
+      ]
+     ],
+     "wide": 1.0,
+     "for": "the lookout"
+    }
+   ],
+   "spots": {
+    "table": [
+     [
+      137.1,
+      -169.7
+     ],
+     "s",
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "store": [
+     [
+      135.95,
+      -170.9
+     ],
+     "e",
+     [
+      0.8,
+      0.7
+     ]
+    ]
+   },
+   "uses": {
+    "lookout": [
+     [
+      138.6,
+      -169.5
+     ],
+     [
+      0.9,
+      0.9
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      140.0,
+      -171.4,
+      16.0
+     ],
+     [
+      136.9,
+      -169.6,
+      15
+     ]
+    ]
+   ],
+   "people": [
+    {
+     "who": "the smugglers’ leader",
+     "at": "lead-chair",
+     "side": "front",
+     "does": "watching the channel",
+     "when": "day and night",
+     "serves": [
+      "lookout"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "id": "lead-table",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "table"
+     },
+     "user": "the smugglers’ leader",
+     "must": true,
+     "serves": [
+      "counting"
+     ],
+     "why": "dragged up here to count on"
+    },
+    {
+     "id": "lead-chair",
+     "piece": "chair",
+     "role": "seat",
+     "put": {
+      "at": "lead-table",
+      "side": "front",
+      "gap": 0.05
+     },
+     "user": "the smugglers’ leader",
+     "must": true,
+     "why": "out of some captain’s cabin"
+    },
+    {
+     "id": "lead-coin",
+     "piece": "strongbox",
+     "role": "container",
+     "put": {
+      "on": "lead-table",
+      "where": [
+       0.75,
+       0.7
+      ]
+     },
+     "owner": "the smugglers’ leader",
+     "contents": "coin",
+     "lock": 3,
+     "why": "this week’s money"
+    },
+    {
+     "id": "lead-candle",
+     "piece": "table candle",
+     "role": "light",
+     "put": {
+      "on": "lead-table",
+      "where": [
+       0.2,
+       0.7
+      ]
+     },
+     "why": "shaded by the parapet"
+    },
+    {
+     "id": "lead-papers",
+     "role": "goods",
+     "put": {
+      "on": "lead-table"
+     },
+     "goods": "papers",
+     "amount": "few",
+     "owner": "the smugglers’ leader",
+     "why": "tides, names and what each man owes"
+    },
+    {
+     "id": "lead-sack",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "fills": "store"
+     },
+     "why": "his own share, near his hand"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "floor",
+     "at": "zone:A",
+     "why": "he paces it"
+    }
+   ]
+  },
+  {
+   "id": "watch-hatch",
+   "name": "The hidden hatch",
+   "use": "yard",
+   "holder": "the smugglers",
+   "by": "the band, taking care that it looks like rubbish",
+   "for": "hiding the hatch behind things nobody would steal",
+   "serves": [
+    "hiding"
+   ],
+   "zones": {
+    "A": [
+     157.0,
+     -172.1,
+     160.0,
+     -170.9,
+     5.12
+    ],
+    "S": [
+     160.9,
+     -173.4,
+     163.7,
+     -172.45,
+     5.57
+    ]
+   },
+   "earth": [
+    "A"
+   ],
+   "ways_in": [
+    {
+     "from": "the tower’s terrace",
+     "at": [
+      157.0,
+      -171.5
+     ],
+     "in": "e"
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       156.9,
+       -171.5
+      ],
+      [
+       160.1,
+       -171.5
+      ]
+     ],
+     "wide": 1.3,
+     "for": "the hatch"
+    }
+   ],
+   "spots": {
+    "south": [
+     [
+      161.35,
+      -172.95
+     ],
+     "s",
+     [
+      0.8,
+      0.8
+     ]
+    ]
+   },
+   "uses": {
+    "hiding": [
+     [
+      158.6,
+      -171.5
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "views": [
+    [
+     [
+      155.0,
+      -171.8,
+      7.2
+     ],
+     [
+      160.5,
+      -171.4,
+      6
+     ]
+    ]
+   ],
+   "people": [],
+   "things": [
+    {
+     "id": "hide-crate",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "fills": "south"
+     },
+     "must": true,
+     "serves": [
+      "hiding"
+     ],
+     "why": "empty, and meant to look it"
+    },
+    {
+     "id": "hide-crate-2",
+     "piece": "crate",
+     "role": "store",
+     "put": {
+      "at": "hide-crate",
+      "side": "right",
+      "gap": 0.05,
+      "faces": "same"
+     },
+     "why": "rotten at one end"
+    },
+    {
+     "id": "hide-net",
+     "piece": "net basket",
+     "role": "store",
+     "put": {
+      "at": "hide-crate-2",
+      "side": "right",
+      "gap": 0.06
+     },
+     "why": "an old net stuffed in"
+    },
+    {
+     "id": "hide-fish",
+     "piece": "fish basket",
+     "role": "store",
+     "put": {
+      "at": "hide-net",
+      "side": "right",
+      "gap": 0.05
+     },
+     "why": "it stinks enough to keep a stranger off"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "path",
+     "at": "zone:A",
+     "why": "the trodden way to the hatch"
+    }
+   ]
+  }
+ ]
+}

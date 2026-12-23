@@ -1,0 +1,128 @@
+{
+ "room": "watch-lantern",
+ "kind": "works",
+ "things": [
+  {
+   "id": "lead-table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "table"
+   },
+   "user": "the smugglers\u2019 leader",
+   "must": true,
+   "serves": [
+    "counting"
+   ],
+   "why": "dragged up here to count on",
+   "pose": [
+    -1.15,
+    0.25,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "lead-chair",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "lead-table",
+    "side": "front",
+    "gap": 0.05
+   },
+   "user": "the smugglers\u2019 leader",
+   "must": true,
+   "why": "out of some captain\u2019s cabin",
+   "pose": [
+    -1.15,
+    -0.574,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "lead-coin",
+   "piece": "strongbox",
+   "role": "container",
+   "put": {
+    "on": "lead-table",
+    "where": [
+     0.75,
+     0.7
+    ]
+   },
+   "owner": "the smugglers\u2019 leader",
+   "contents": "coin",
+   "lock": 3,
+   "why": "this week\u2019s money",
+   "pose": [
+    -1.032,
+    0.365,
+    0.844,
+    0.0
+   ],
+   "form": "Skyrim.esm:09424C"
+  },
+  {
+   "id": "lead-candle",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "lead-table",
+    "where": [
+     0.2,
+     0.7
+    ]
+   },
+   "why": "shaded by the parapet",
+   "pose": [
+    -1.379,
+    0.39,
+    0.844,
+    0.0
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "lead-papers",
+   "role": "goods",
+   "put": {
+    "on": "lead-table"
+   },
+   "goods": "papers",
+   "amount": "few",
+   "owner": "the smugglers\u2019 leader",
+   "why": "tides, names and what each man owes"
+  },
+  {
+   "id": "lead-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "store"
+   },
+   "why": "his own share, near his hand",
+   "pose": [
+    -2.3,
+    -0.95,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "floor",
+   "at": "zone:A",
+   "why": "he paces it"
+  }
+ ],
+ "narrow": [],
+ "table": "7a09cfffbce7",
+ "faults": 0,
+ "in_refs": []
+}

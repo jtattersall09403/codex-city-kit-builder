@@ -1,0 +1,262 @@
+{
+ "room": "watch-pier",
+ "kind": "works",
+ "things": [
+  {
+   "id": "mooring-rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "p1"
+   },
+   "must": true,
+   "why": "the line thrown to a boat",
+   "pose": [
+    -10.6,
+    -0.85,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "fish-front",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "mooring-rope",
+    "side": "left",
+    "gap": 0.5,
+    "faces": "same"
+   },
+   "why": "fish on top, so the pier smells of an honest trade",
+   "pose": [
+    -9.417,
+    -0.85,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "watch-crate",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "p2"
+   },
+   "user": "Marus Venatus",
+   "must": true,
+   "serves": [
+    "pier watch"
+   ],
+   "why": "he rests the bow on it",
+   "pose": [
+    -7.25,
+    -0.85,
+    -0.008,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "watch-gear",
+   "role": "goods",
+   "put": {
+    "on": "watch-crate"
+   },
+   "goods": "tools",
+   "amount": "few",
+   "owner": "the smugglers",
+   "why": "bolts and a rag"
+  },
+  {
+   "id": "net-front",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "watch-crate",
+    "side": "left",
+    "gap": 0.4,
+    "faces": "same"
+   },
+   "why": "nets nobody here has mended",
+   "pose": [
+    -6.205,
+    -0.85,
+    -0.008,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "cargo-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "p3"
+   },
+   "owner": "the smugglers",
+   "contents": "stock",
+   "lock": 0,
+   "must": true,
+   "serves": [
+    "landing cargo"
+   ],
+   "why": "brandy, the duty unpaid",
+   "pose": [
+    -3.7,
+    -0.85,
+    -0.007,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-barrel-2",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "at": "cargo-barrel-1",
+    "side": "left",
+    "gap": 0.05,
+    "faces": "same"
+   },
+   "owner": "the smugglers",
+   "contents": "stock",
+   "lock": 0,
+   "why": "its fellow",
+   "pose": [
+    -2.934,
+    -0.85,
+    -0.007,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-crate-1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "cargo-barrel-2",
+    "side": "left",
+    "gap": 0.08,
+    "faces": "same"
+   },
+   "why": "cloth, packed dry",
+   "pose": [
+    -2.162,
+    -0.85,
+    -0.007,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "cargo-sack-1",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "fills": "p4"
+   },
+   "why": "salt on top, moon sugar under it",
+   "pose": [
+    -0.1,
+    -0.85,
+    -0.008,
+    3.1416
+   ],
+   "form": "Skyrim.esm:10E886"
+  },
+  {
+   "id": "cargo-sack-2",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "cargo-sack-1",
+    "side": "left",
+    "gap": 0.06,
+    "faces": "same"
+   },
+   "why": "the same",
+   "pose": [
+    0.501,
+    -0.85,
+    -0.008,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "cargo-crate-2",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "cargo-sack-2",
+    "side": "left",
+    "gap": 0.08,
+    "faces": "same"
+   },
+   "why": "next up the stair",
+   "pose": [
+    1.177,
+    -0.85,
+    -0.008,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "stair-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "l1"
+   },
+   "user": "Nuxi-Lah",
+   "must": true,
+   "serves": [
+    "stair watch"
+   ],
+   "why": "halfway up everyone puts it down",
+   "pose": [
+    9.6,
+    -0.85,
+    3.02,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "stair-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "stair-crate",
+    "side": "left",
+    "gap": 0.3,
+    "faces": "same"
+   },
+   "why": "drinking water for whoever has the watch",
+   "pose": [
+    10.492,
+    -0.85,
+    3.02,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "north",
+   "at": "zone:A",
+   "why": "the north side is where the boats lie and the cargo passes"
+  }
+ ],
+ "narrow": [],
+ "table": "7a09cfffbce7",
+ "faults": 0,
+ "in_refs": []
+}
