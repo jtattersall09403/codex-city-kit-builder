@@ -128,6 +128,16 @@ class Furnish(unittest.TestCase):
             self.assertLess(t.middle()[1] + t.half(np.array([0, 1.])), foot + .04)
             self.assertGreater(t.middle()[1] + t.half(np.array([0, 1.])), foot - .1)
 
+    def test_a_bed_may_stand_nearer_its_wall(self):
+        from furnish.put import Boxes, Room, Unput, table
+        P = table()['pieces']
+        room = Room(dict(arrival=[2.5, 1, 0, 0], reserves=[dict(id='berth', role='berth', position=[2.5, 2, 0, 0], extent=[2.1, .95, 1.])]),
+                    Boxes([((2.5, 2, -.1), (6, 6, .2), I)]), P)
+        at = [room.put(dict(id=f'b{b}', piece='sleeping pallet', put=dict(fills='berth', back=b))).pose[1] for b in (0, .3)]
+        self.assertAlmostEqual(at[0] - at[1], .3, places=3)
+        with self.assertRaises(Unput):
+            room.put(dict(id='c', piece='sleeping pallet', put=dict(fills='berth', back=.5)))
+
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
         r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
