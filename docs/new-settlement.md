@@ -24,8 +24,17 @@ The street compiler fits adjacent plots, a 1.38 m rising footway, stoops and sha
 
 Add top-level site nodes with piece, recipe or use and optional definitions from [compose](../kits/core/compose.py). Pose is east, north, elevation and counterclockwise degrees. Never scale interactive objects to fit. Add views with an eye, aim and lens. A negative lens sets orthographic width. Separate assembly nodes do not automatically acquire street addresses or tested routes. Add equivalent sites, paths, cameras and review rows before shipping.
 
+Finish every edge of a street before looking at it:
+
+1. Lay the ground flat up to each wall, tower and house: sample its height just outside the masonry, never inside, or earth shows through the wall's foot and paving climbs its face.
+2. Where a footway stands above the ground beside it, build a wall with a coping (`roadway.revet`). Start it at the point where the two part (`close=.05`) and turn it once at a bend. Never leave earth to take up the difference.
+3. Where a street passes along the head of a wall, carry its footway level to the back of the wall. Two footways that meet side by side at different heights need a wall between them, not a slope.
+4. Begin a climb after the fork. Both streets are level where they part.
+5. Where a paving outline turns, draw the footway from the outline itself. A triangle left inside the turn shows as a hollow.
+
 ## Verify and view
 
+* `python tools/look.py work/<City> --check` walks the finished city in about two minutes and fails on two faults: a walked surface with no solid under it, and ground of 40 to 70 degrees over 2.5 m² and a metre high that is not a stair. Export refuses a city that fails. Cure the ground, not the check: a bank becomes a stair, a wall or level ground.
 * The local atlas stores both triangle streams, oriented collision, sockets, material references and grouped placements. The site survey contains the resolved plans, footprint polygons, roles, entrance normals, load slots, approach points, street axes and cameras.
 * Review/collision.json and Review/render.json contain per-station paths, error, clearance and floor evidence. Investigate missing ground at every chunk edge, including exact world zero. A watertight collision proxy can hide a visible gap.
 * The survey also holds district.json and catalogue.json in the Gideon shape. A plan that moors a hull with a `berth`, `slip` or `landing` node gets survey/fleet.json, and one `arena` node gets plans/arena.json, so the mooring and seat-reach checks run on it. Put any other site plan a check reads (for example `open-yards`) under a top-level `plans` object; each entry is written as plans/NAME.json. Review/checks.json lists every generic check as passed, failed or skipped with the missing subject.

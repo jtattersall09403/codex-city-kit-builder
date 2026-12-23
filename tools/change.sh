@@ -12,6 +12,10 @@ from pathlib import Path
 root,to,site=map(Path,sys.argv[1:])
 for name,source in json.loads((to/'sources.json').read_text()).items():
     if (root/source).is_file():shutil.copyfile(root/source,to/'src'/name)
+# A source file written since that build.
+for folder in {(root/source).parent for source in json.loads((to/'sources.json').read_text()).values() if source.endswith('.py') and not source.startswith('tools/')}|{site}:
+    for f in folder.glob('*.py'):
+        if not (to/'src'/f.name).exists():shutil.copyfile(f,to/'src'/f.name)
 for f in site.glob('*.json'):shutil.copyfile(f,to/('survey' if f.name in ('plan.json','views.json') else 'plans')/f.name)
 shutil.copytree(root/'kits/core/lite',to/'src/lite',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
 P

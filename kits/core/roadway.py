@@ -282,25 +282,31 @@ def breaks(line,width):
   n=unit(np.array([-(u+v)[1],(u+v)[0]]));r=width/2+SHOULDER+.4
   out.append([(p[i,:2]-n*r).tolist(),(p[i,:2]+n*r).tolist()])
  return out
-def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,piece=2.4,skip=()):
+def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,piece=2.4,skip=(),close=None):
  """Retaining walls where the shoulder stands above the sampled ground.
 
  Returns {key: builder} and placements [key, x, y, z]. A wall starts
  at the shoulder edge, steps its footing to the bed and returns one
- station into the bank at both ends.
+ station into the bank at both ends. `close` carries each wall on past that
+ for as long as the shoulder's lip stands higher than this over the ground.
  """
  p=_line(line);total=chain(p)[-1];walls={};rows=[];survey=[]
  offset=width/2+SHOULDER-.02
  blocked=sh.union_all([footprint(k,width/2+SHOULDER+1) for k in crossings]+list(skip)) if (crossings or len(skip)) else sh.Polygon()
- s=np.linspace(0,total,max(2,math.ceil(total/piece)+1))
- q,n=along(p,s)
+ s_=np.linspace(0,total,max(2,math.ceil(total/piece)+1))
+ q_,n_=along(p,s_);centre=sh.LineString(p[:,:2])
  for side in (-1,1):
-  edge=q[:,:2]+side*offset*n
+  # Inside a bend the offsets of close stations run back past each other. Leave those out: the wall turns once.
+  edge=q_[:,:2]+side*offset*n_;keep=sh.distance(centre,sh.points(edge))>offset-.03
+  s,q,n,edge=s_[keep],q_[keep],n_[keep],edge[keep]
   outer=np.min([ground(*(edge+side*o*n).T) for o in (top*.5,top+.35,top+1.1)],axis=0)
   crest=q[:,2]+.092+.016*SHOULDER
   open_=~sh.intersects_xy(blocked,*edge.T)
   need=(crest-outer>least)&open_
   grown=need.copy();grown[1:]|=need[:-1];grown[:-1]|=need[1:];grown&=open_
+  if close is not None:
+   lip=(crest-outer>close)&open_
+   for _ in s:grown[1:]|=grown[:-1]&lip[1:];grown[:-1]|=grown[1:]&lip[:-1]
   ends=np.flatnonzero(np.diff(np.r_[0,grown.astype(int),0]))
   for i,j in zip(ends[::2],ends[1::2]):
    if j-i<2 or not need[i:j].any():continue
@@ -395,8 +401,8 @@ def install(lib,put,crossings,ground,*,width,span_width=None,network=None,retain
  crossings is {group name: [crossing, ...]}; span_width(name) gives the carriageway each
  group carries (default width). retain is {route: options} in placement order. Options
  give `stations` (default network[route]), `crossings` (default every span), `skip`
- footprints and any revet keyword. Each wall keeps clear of every other carriageway in
- network, {name: stations} with width(name). Returns dict(piers, cut, walls, walks) where
+ footprints, `clear` and any revet keyword. Each wall keeps `clear` metres (.6) off the
+ footway of every other carriageway in network, {name: stations} with width(name). Returns dict(piers, cut, walls, walks) where
  cut is the collision cut for lanes.install. With later=True no wall is placed until
  works['retain']() runs, so a site can place other work between spans and walls.
  """
@@ -409,7 +415,8 @@ def install(lib,put,crossings,ground,*,width,span_width=None,network=None,retain
   for name,options in dict(retain).items():
    options=dict(options);line=options.pop('stations',None)
    line=network[name] if line is None else line;w=width(name)
-   others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+SHOULDER+.6,cap_style='flat') for j,p in network.items() if j!=name]
+   clear=options.pop('clear',.6)
+   others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+SHOULDER+clear,cap_style='flat') for j,p in network.items() if j!=name]
    reach=options.pop('reach',None)
    made,rows,works['walls'][name]=revet(line,w,ground,options.pop('crossings',found),skip=[*options.pop('skip',()),*others],**options)
    lib.update(made)
