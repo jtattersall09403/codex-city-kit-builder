@@ -1,6 +1,6 @@
 # Furnish a room while you build it
 
-You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in one to three seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
+You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in a few seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
 
 All sizes are metres. Left and right on a wall are yours as you look at that wall.
 
@@ -8,8 +8,9 @@ All sizes are metres. Left and right on a wall are yours as you look at that wal
 
 1. Read who lives and works in the room, and the needs it serves. Decide what a visitor should notice first, and what each person does there from morning to night.
 2. Write `solids.json` once, from the solids your own room check already has:
-   `furnish.check.write_solids(path, roomcell.prove.boxes(room))`. It is rows of (middle, size, turn matrix), so any kit can write it.
+   `furnish.check.write_room(folder, room)` for a `roomcell` room. It also writes `shell.npy`, the room's drawn triangles, which git ignores: with it the check meets jambs, skirtings and carving as the game does. Another kit writes the same two: `write_solids(path, rows of (middle, size, turn matrix))` and an array of N x 3 x 3 corners in metres. Do it again whenever the room changes.
 3. Write `furnish.json`. Move a wall, a window or a reserve where the furniture asks for it: the room is still yours to change.
+   Keep `furnish.json` where an export does not delete it.
 4. Run `python kits/core/furnish/check.py ROOM_FOLDER --plan plan.png`. Read the lines and the drawing. Cure each fault by changing the relation, the piece or the room.
 5. Look at the room with its furniture in it. `furnish.check.shapes(room)` gives every piece as plain upright blocks for your own renderer. Judge it from the eyes in `views` as a stranger would.
 6. Push `room.json`, `furnish.json` and `solids.json` together, and the shell they were made with.
@@ -52,17 +53,20 @@ A row has exactly one of the eight words in bold.
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
-| **`over`**: a piece or a part | `where`: two shares, west to east and south to north. `foot`: how high its lowest point is. `turn` | From the beam or ceiling above. Over a floor people walk its foot stays 1.95 up |
+| **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
 | **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
 
-The parts of a room are the `use` words in `uses`, the `id` of each reserve, `zone:A` and so on for its zones, and `door-1` and on for its doors. If you want something in a place that no word here reaches, say so instead of finding numbers that happen to work.
+`along` is where you want it on the wall. Where a post, a lamp or an oven is in the way it takes the nearest free length.
+
+The parts of a room are the `use` words in `uses`, the `id` of each reserve (a built counter, ledge, shelf or table is a reserve of the role `top`), `zone:A` and so on for its zones, and `door-1` and on for its doors. If you want something in a place that no word here reaches, say so instead of finding numbers that happen to work.
 
 ## What the check proves
 
-- The step in from each door is clear. With all the furniture solid, someone who comes in reaches every use, every check and every other door that could be reached before.
-- No piece goes into another or into the building at any height. A piece on the floor has level floor under it.
-- Every bed, seat, station, container and shelf has its standing place, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
+- The step in from each door is clear. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
+- No piece goes into another or into the building at any height. A piece on the floor has level floor under it, and a piece on a table stands level there: `bears` in the table lists what each table takes. An alchemy set needs the work table or a built ledge.
+- Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
+- Whoever gets onto a bed or a seat does so beside its own marker (`enter` in the table), so a second bed across its end can shut the first.
 - Every need of the room is served, and every sleeper has a bed.
 
 ## Rules
@@ -81,7 +85,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve, `zo
 
 **Left free.** A large bare floor or wall reads as unfinished unless there is a reason. Give the reason in `left_free`.
 
-**Bed sizes.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed.
+**Beds.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
 
 ## The table
 

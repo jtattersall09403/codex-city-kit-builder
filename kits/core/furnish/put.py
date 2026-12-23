@@ -7,7 +7,7 @@ Metres; a pose is [x, y, z, turn], the turn in radians, counter-clockwise seen f
 docs/furnish-while-building.md.
 """
 import json
-from math import atan2, cos, hypot, pi, sin
+from math import atan2, cos, pi, sin
 from pathlib import Path
 import numpy as np
 
@@ -61,6 +61,28 @@ class Boxes:
                 continue
             out |= (np.abs((p - c) @ R) <= h - skin).all(1)
         return out
+
+
+class Drawn(Boxes):
+    """The room's drawn triangles to cast at (N x 3 x 3), with its solids to say what is inside something. What stands proud of a wall and is
+    not in the solids (a jamb, a skirting, a carved band) is then met as it is in the game."""
+
+    def __init__(self, tris, rows):
+        super().__init__(rows)
+        from embreex import rtcore_scene as rtcs
+        from embreex.mesh_construction import TriangleMesh
+        self.scene = rtcs.EmbreeScene()
+        TriangleMesh(self.scene, np.ascontiguousarray(tris, 'f'))
+
+    def cast(self, o, d, most=30.):
+        o = np.ascontiguousarray(np.asarray(o, float).reshape(-1, 3), 'f')
+        h = self.scene.run(o, np.ascontiguousarray(np.tile(np.asarray(d, 'f'), (len(o), 1)), 'f'), output=1)
+        return np.where((h['geomID'] >= 0) & (h['tfar'] < most), h['tfar'], most).astype(float)
+
+
+def rungs(a, b):
+    """The heights rays are cast at: close enough together to meet a rail or a carved band."""
+    return np.linspace(a, b, max(3, int(np.ceil((b - a) / .03)) + 1))
 
 
 def turned(xy, a):
@@ -141,12 +163,18 @@ class Room:
         d = np.asarray(d, float)
         t = np.array([d[1], -d[0]])                    # along the wall, left to right for someone looking at it
         us = np.linspace(-width / 2, width / 2, max(3, int(width / .08) + 1))
-        for start in starts:                           # from before the wall, nearer where something is built in the room's middle
+        proud = None
+        for start in starts:                           # from before the wall, and nearer where something stands before it
             o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in heights])
-            if not self.world.inside(o).any():
+            if self.world.inside(o).any():
+                continue
+            near = self.world.cast(o, [*d, 0.]).reshape(len(us), -1).min(1) + start
+            if (near < near.min() + .12).mean() >= .3:
                 break
-        r = self.world.cast(o, [*d, 0.]).reshape(len(us), -1) + start
-        near = r.min(1)
+            u = float(us[int(near.argmin())])          # one post, one lamp before a wall further back
+            proud = f'something stands {np.median(near) - near.min():.2f} m proud of the wall there, {abs(u):.2f} m to the {"right" if u > 0 else "left"} of its middle'
+        else:
+            raise Unput(proud or 'something is built where it would stand')
         if near.min() > 25:
             raise Unput('there is no wall that way')
         k = np.polyfit(us, near, 1)
@@ -195,14 +223,43 @@ class Room:
         return d, np.array([*c, max(z0, default=0.)]), np.abs(np.array([d[1], -d[0]])) * L / 2
 
     def run(self, d, spot, half, hs):
-        """The part's free length of wall, from its middle to its left and to its right: it ends at what is built across it."""
+        """How far the part's wall goes from its middle to its left and to its right: to what is built across it from top to foot."""
         t = np.array([d[1], -d[0]])
         L, edge = float(np.abs(t) @ half), float(np.abs(d) @ half)
-        for back in (.12, .3, .5, .8):
+        out = [0., 0.]
+        for back in (.15, .3, .5, .8):
             o = np.array([[*(spot[:2] + d * (edge - back)), spot[2] + h] for h in hs])
-            if not self.world.inside(o).any():
-                return [min(L, float(self.world.cast(o, [*v, 0.]).min())) for v in (-t, t)]
-        return [L, L]
+            o = o[~self.world.inside(o)]
+            if len(o):
+                out = [max(x, min(L, float(self.world.cast(o, [*v, 0.]).max()))) for x, v in zip(out, (-t, t))]
+        return out if sum(out) else [L, L]
+
+    def stands(self, d, spot, half, hs, us):
+        """How far the wall is at each place along it. What is built before the wall is nearer; where nothing can stand it is none."""
+        t = np.array([d[1], -d[0]])
+        edge = float(np.abs(d) @ half)
+        near = np.full(len(us), -9.)
+        for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
+            o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in hs])
+            r = np.where(self.world.inside(o), -9., self.world.cast(o, [*d, 0.]) + start).reshape(len(us), -1).min(1)
+            near = np.where(near < -1, r, near)
+        return near
+
+    def clear(self, p, piece, a, z, tall=None):
+        """A spot moved off the walls it would reach into, no further than it must be."""
+        p = np.array(p, float)
+        m = turned(piece['middle'], a)
+        hs = z + rungs(.06, max((tall or piece['size'][2]) - .06, .1))
+        for d in (np.array(q, float) for q in ((1, 0), (0, 1))):
+            far = [self._extent(piece, a, v)[1] - m @ v for v in (d, -d)]
+            o = np.array([[*p, h] for h in hs])
+            o = o[~self.world.inside(o)]
+            if not len(o):
+                continue
+            over = [f + .02 - float(self.world.cast(o, [*v, 0.]).min()) for f, v in zip(far, (d, -d))]
+            if max(over) > 0 and sum(over) <= .02:
+                p += d * (-over[0] if over[0] > 0 else over[1])
+        return p
 
     def _along(self, w, d, spot, half, lo, hi, hs):
         """Where along the wall the piece's origin comes. lo, hi: how far it reaches to its left and right."""
@@ -223,10 +280,19 @@ class Room:
         if not isinstance(v, (int, float)) or not 0 <= v <= 1:
             raise Unput('`along` is left, middle, right or a share from 0 to 1 of the part, as you look at the wall')
         x0, x1 = self.run(d, spot, half, hs)
-        free = x0 + x1 - lo - hi - .02
+        width = lo + hi
+        free = x0 + x1 - width - .02
         if free < -.02:
-            raise Unput(f'the wall is free for {x0 + x1:.2f} m there and it is {lo + hi:.2f} wide')
-        return -x0 + .01 + lo + max(free, 0) * v
+            raise Unput(f'the wall is {x0 + x1:.2f} m long there and it is {width:.2f} wide')
+        us = np.arange(-x0 + .01, x1, .03)
+        near = self.stands(d, spot, half, hs, us)
+        level = float(np.median(near))                 # the wall itself; a post, a lamp or an oven stands before it, a door goes behind
+        want = -x0 + .01 + max(free, 0) * v
+        for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
+            q = near[(us > left - .02) & (us < left + width + .02)]
+            if len(q) and q.min() > level - .12 and (q < q.min() + .12).mean() >= .3:
+                return left + lo
+        raise Unput(f'no {width:.2f} m of that wall is free: something is built before every part of it')
 
     def _against(self, piece, w, key='against', heights=None, d0=None):
         d, spot, half = self._side(w, key)
@@ -235,7 +301,7 @@ class Room:
             t = np.array([d[1], -d[0]])
             lo, hi = self._extent(piece, a, t)
             back = self._extent(piece, a, d)[1]
-            hs = heights if heights is not None else np.linspace(.06, max(piece['size'][2] - .02, .1), 7)
+            hs = heights if heights is not None else rungs(.06, max(piece['size'][2] - .02, .1))
             u = self._along(w, d, spot, half, lo, hi, hs)
             q = spot.copy()
             q[:2] += t * (u + (hi - lo) / 2)
@@ -263,7 +329,7 @@ class Room:
         e = np.array(SIDE[b])
         lo, hi = self._extent(piece, a, e)
         m = np.array([x, y]) + e * (hi - lo) / 2
-        r, _ = self.wall(d, np.array([*m, z]), lo + hi - .04, np.linspace(.06, max(piece['size'][2] - .02, .1), 7))
+        r, _ = self.wall(d, np.array([*m, z]), lo + hi - .04, rungs(.06, max(piece['size'][2] - .02, .1)))
         if r is None:
             raise Unput('that corner is not square')
         p = np.array([x, y]) + d * (r - out - AIR - float(w.get('gap', 0)))
@@ -349,6 +415,7 @@ class Room:
             at.append((x0 + x1) / 2 if x1 < x0 else x0 + (x1 - x0) * s)
         p = -left * at[0] + -f * at[1]
         if z is None:
+            p = self.clear(p, piece, a, self.part(n)['at'][2] + self.part(n).get('extent', (0, 0, .9))[2] + .05)
             down = self.world.cast([[*p, self.part(n)['at'][2] + 1.6]], [0, 0, -1])[0]
             z = self.part(n)['at'][2] + 1.6 - down
             if z < self.part(n)['at'][2] + .25 and self.part(n).get('role') != 'light':      # a floor fire is low, a table is not
@@ -361,7 +428,7 @@ class Room:
         low = float(w.get('height', 1.5)) - tall / 2
         if low < .3:
             raise Unput(f'its foot would be {low:.2f} m over the floor')
-        (x, y, z, a), _ = self._against(piece, w, 'hung', np.linspace(low + .02, low + tall - .02, 7))
+        (x, y, z, a), _ = self._against(piece, w, 'hung', rungs(low + .02, low + tall - .02))
         return [x, y, z + low, a], None
 
     def _over(self, piece, w):
@@ -373,19 +440,33 @@ class Room:
         top = 0.
         if w['over'] in self.things:
             top = max((l[1] for l in self.things[w['over']].layers()), default=0.) - c[2]
-        up = self.world.cast([[*p, c[2] + max(top, 1.) + .1]], [0, 0, 1])[0] + max(top, 1.) + .1
-        if up > 12:
-            raise Unput('there is no beam or ceiling over it')
-        foot = up - piece['size'][2]
-        want = float(w.get('foot', foot))              # let down on a cord to where its foot is wanted
-        under = c[2] + 1.6 - self.world.cast([[*p, c[2] + 1.6]], [0, 0, -1])[0]
-        walked = w['over'] not in self.things and under < c[2] + .5
-        if want > foot + .005:
-            raise Unput(f'its foot can be {foot:.2f} m over the floor at most')
-        if walked and min(want, foot) < HEADWAY:
-            raise Unput(f'its foot would be {min(want, foot):.2f} m over a floor people walk')
         a = float(w.get('turn', 0)) * pi / 180
         m = turned(piece['middle'], a)
+        tall, low = piece['size'][2], c[2] + max(top, 1.) + .1
+
+        ex = [self._extent(piece, a, v)[1] - m @ np.array(v) for v in ((-1, 0), (1, 0), (0, -1), (0, 1))]
+        g = np.array([[x, y] for x in np.linspace(-ex[0], ex[1], 9) * .9 for y in np.linspace(-ex[2], ex[3], 9) * .9])
+
+        def under_beam(p):
+            """The lowest thing over it, and the spot moved under that: a pole is hung from, not hung beside."""
+            up = self.world.cast(np.column_stack((g + p, np.full(len(g), low))), [0, 0, 1]) + low - c[2]
+            if up.min() > 12:
+                raise Unput('there is no beam or ceiling over it')
+            tie = g[up < up.min() + .03]
+            if len(tie) < .6 * len(g):
+                first = tie[np.linalg.norm(tie, axis=1).argmin()]
+                p = p + tie[np.linalg.norm(tie - first, axis=1) < .15].mean(0)
+            return float(up.min()) - tall - .004, p
+        foot, p = under_beam(p)
+        p = self.clear(p, piece, a, c[2] + min(float(w.get('foot', 9)), foot), tall - .3)
+        want = float(w.get('foot', foot))              # let down on a cord to where its foot is wanted
+        if want > foot + .005:
+            raise Unput(f'its foot can be {foot:.2f} m over the floor at most')
+        if w['over'] not in self.things and min(want, foot) < HEADWAY:
+            q = np.array([[*(turned(o, a) + p - m), c[2] + 1.3] for l in piece['layers'] for g in l['outlines'] for o in g])
+            under = 1.3 - self.world.cast(q[~self.world.inside(q)], [0, 0, -1])
+            if len(under) and (under < .3).mean() > .3:
+                raise Unput(f'its foot would be {min(want, foot):.2f} m over a floor people walk')
         return [*(p - m), c[2] + min(want, foot), a], None
 
     def _middle(self, piece, w):
