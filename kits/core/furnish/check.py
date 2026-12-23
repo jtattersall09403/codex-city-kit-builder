@@ -14,16 +14,14 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 import shapely
 from shapely.geometry import LineString, Point, Polygon
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lite import fire
 if __package__:
     from .put import HEADWAY, ROWS, SIDE, Boxes, Drawn, lay, table, turned
 else:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from furnish.put import HEADWAY, ROWS, SIDE, Boxes, Drawn, lay, table, turned
-try:
-    from lite.fire import KINDS
-except ImportError:                                    # called as kits.core.furnish
-    from kits.core.lite.fire import KINDS
 
+KINDS = fire.KINDS
 CELL = .05                                             # the floor is read this fine
 WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept open to walk; what the game's own walker needs, where a door or an arch gives no more; the least where the bare room has less still
 WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
@@ -104,12 +102,23 @@ class Laid:
         return deep
 
 
+<<<<<<< ours
 def storeys(heights):
     """The floors among the heights of a room's parts. A shelf between two floors is neither, and hides neither."""
     out = []
     for z in heights:
         if not out or z - out[-1] > 2:
             out.append(z)
+=======
+def storeys(room):
+    """The height of each floor: the zones say it. Parts alone do not: a lamp half way up a wall would join two floors into one."""
+    zones = room.record.get('zones') or []
+    z = sorted({round(float(q['lo'][2]), 1) for q in zones} if zones else {round(p['at'][2], 1) for p in room.parts.values() if p.get('role') != 'light'})
+    out = []
+    for q in z:                                        # a step within a floor is the same floor
+        if not out or q - out[-1] > 2:
+            out.append(q)
+>>>>>>> theirs
     return out
 
 
@@ -142,7 +151,7 @@ class Floors:
         self.spots, self.seen = spots, {}
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
-        self.narrow = sorted(set().union(*(h[0] for h in (self.start(i, m) for i, m in enumerate(self.maps(()))))) - set().union(*(h[0] for h in self.home)))
+        self.narrow = sorted(set().union(*(g for i, m in enumerate(self.maps(())) for g in self.start(i, m)[0])) - set().union(*(g for h in self.home for g in h[0])))
 
     def stepped(self, p):
         """Whether whoever stands here came by steps he can take: a dais or a plinth is a floor of its own, and one with no step up to it is walked
@@ -208,37 +217,48 @@ class Floors:
         return int(w[tuple(i[d.argmin()])]) if d.min() <= k + 1 else 0
 
     def start(self, i, labs):
-        """The spots of a storey that the bare room joins, for a wide walker and for a slim one: the way in's, or the most."""
+        """The spots of a storey that the bare room joins, for a wide walker and for a slim one: a set for each part of the storey that is
+        joined in itself. Two homes on one storey with a wall between them are two parts, and each is judged by its own ways."""
         out = []
         for lab in labs:
-            got = {k: self.at(lab, p, r) for k, (p, r) in self.spots.items() if self.floor(p) == i}
-            v = got.get('the room') or max((q for q in got.values() if q), key=list(got.values()).count, default=0)
-            out.append({k for k, q in got.items() if q and q == v})
+            by = {}
+            for k, (p, r) in self.spots.items():
+                if self.floor(p) == i and (q := self.at(lab, p, r)):
+                    by.setdefault(q, set()).add(k)
+            out.append([g for g in by.values() if len(g) > 1 or any(k == 'the room' or k.startswith('door ') for k in g)])
         return out
+
+    @staticmethod
+    def main(got):
+        """The part most of these spots are in now, the way in's first."""
+        return next((q for k, q in got.items() if q and (k == 'the room' or k.startswith('door '))), None) or max((q for q in got.values() if q), key=list(got.values()).count, default=0)
 
     def lost(self, things):
         """({spot: its storey} that the things shut off, the maps with them)."""
         now, out = self.maps(things), []
         for i, labs in enumerate(now):
-            for wide in range(len(labs)):              # each spot by the widest way the bare room gives it
-                before = set().union(*self.home[i][:wide])
-                keep = self.home[i][wide] - before
-                if not keep:
-                    continue
-                got = {k: self.at(labs[wide], *self.spots[k]) for k in before | keep}
-                v = got.get('the room') or max((q for q in got.values() if q), key=list(got.values()).count, default=0)
-                out += [k for k in self.spots if k in keep and (not got[k] or got[k] != v)]
+            before = set()                             # each spot by the widest way the bare room gives it
+            for wide in range(len(labs)):
+                for g in self.home[i][wide]:
+                    keep = g - before
+                    if not keep:
+                        continue
+                    got = {k: self.at(labs[wide], *self.spots[k]) for k in self.spots if k in g}
+                    v = self.main(got)
+                    out += [k for k in self.spots if k in keep and (not got[k] or got[k] != v)]
+                before |= set().union(*self.home[i][wide])
         return out, now
 
     def reaches(self, now, p, r):
-        """Whether whoever stands at a spot can come to it, with the width the storey has."""
+        """Whether whoever stands at a spot can come to it, with the width that part of the storey has."""
         i = self.floor(p)
         for wide in range(len(self.first[i])):
-            k = 'the room' if 'the room' in self.home[i][wide] else next(iter(sorted(self.home[i][wide])), None)
-            if k is None or not self.at(self.first[i][wide], p, r) or self.at(self.first[i][wide], p, r) != self.at(self.first[i][wide], *self.spots[k]):
+            b = self.at(self.first[i][wide], p, r)
+            g = next((g for g in self.home[i][wide] if any(self.at(self.first[i][wide], *self.spots[k]) == b for k in g)), None) if b else None
+            if g is None:
                 continue                               # the bare room itself gives no way that wide
             v = self.at(now[i][wide], p, r)
-            return bool(v) and v == self.at(now[i][wide], *self.spots[k])
+            return bool(v) and v == self.main({k: self.at(now[i][wide], *self.spots[k]) for k in self.spots if k in g})
         return True
 
 
@@ -581,8 +601,12 @@ def plan(room, record, path, px=90):
     L = {i: Laid(t) for i, t in room.things.items()}
     x0, y0 = np.array(record['bounds']['lo'][:2]) if 'bounds' in record else (W.c - W.h).min(0)[:2]
     x1, y1 = np.array(record['bounds']['hi'][:2]) if 'bounds' in record else (W.c + W.h).max(0)[:2]
+<<<<<<< ours
     floors = sorted({round(p['at'][2], 1) for p in room.parts.values()})
     floors = storeys(floors)
+=======
+    floors = storeys(room)
+>>>>>>> theirs
     w, h = int((x1 - x0) * px), int((y1 - y0) * px)
     im = Image.new('RGB', (w * len(floors) + 12 * (len(floors) - 1), h), (24, 24, 26))
     dr = ImageDraw.Draw(im)

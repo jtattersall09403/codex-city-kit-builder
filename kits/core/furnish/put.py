@@ -27,7 +27,10 @@ class Unput(ValueError):
 
 
 def table(path=None):
-    return json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
+    T = json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
+    if path is None:                                   # and what each city's kit has made for itself, measured off its models
+        for p in sorted(Path(__file__).with_name('made').glob('*.json')): T['pieces'].update(json.loads(p.read_text())['pieces'])
+    return T
 
 
 def goods_run(row):
