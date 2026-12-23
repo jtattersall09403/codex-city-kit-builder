@@ -508,7 +508,8 @@
    "day": "by the Hist ring in the day, teaching in the late afternoon, at the council when it sits",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "pupil",
@@ -524,7 +525,8 @@
    "day": "at the door of the hall from 8 to 8",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "worm-caller",
@@ -541,7 +543,8 @@
    "day": "at the root ring day and night",
    "firm": "firm",
    "state": "missing",
-   "todo": "Needs a bed near the quay all the same, so the house reads as theirs."
+   "todo": "Needs a bed near the quay all the same, so the house reads as theirs.",
+   "count": 1
   },
   {
    "id": "raft-master",
@@ -557,7 +560,8 @@
    "day": "by the raft day and night",
    "firm": "firm",
    "state": "missing",
-   "todo": "The Raft Store has no bed. Add one in the loft with a small chest."
+   "todo": "The Raft Store has no bed. Add one in the loft with a small chest.",
+   "count": 1
   },
   {
    "id": "gam-meesh",
@@ -573,7 +577,8 @@
    "day": "forge 8 to 7, the inn in the evening",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "innkeeper",
@@ -589,7 +594,8 @@
    "day": "behind the counter from 8 to midnight",
    "firm": "firm",
    "state": "part",
-   "todo": "Own bed apart from the let beds."
+   "todo": "Own bed apart from the let beds.",
+   "count": 1
   },
   {
    "id": "sap-seller",
@@ -605,7 +611,8 @@
    "day": "counter 8 to 8",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "carver",
@@ -621,7 +628,8 @@
    "day": "counter 8 to 8",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 4
   },
   {
    "id": "elders",
@@ -639,7 +647,8 @@
    "day": "sitting in the Xanmeer from 10 to 4, at home in the evening",
    "firm": "firm",
    "state": "met",
-   "todo": "Four beds in two houses are enough for three elders and one wife or husband."
+   "todo": "Four beds in two houses are enough for three elders and one wife or husband.",
+   "count": 3
   },
   {
    "id": "watch",
@@ -657,7 +666,8 @@
    "day": "two by day, two by night",
    "firm": "soft",
    "state": "part",
-   "todo": "Three beds for four people."
+   "todo": "Three beds for four people.",
+   "count": 4
   },
   {
    "id": "stall-keepers",
@@ -674,7 +684,8 @@
    "day": "stalls 8 to 6",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 3
   },
   {
    "id": "masons",
@@ -691,7 +702,8 @@
    "day": "benches 8 to 6",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 4
   },
   {
    "id": "quarry-crew",
@@ -709,7 +721,8 @@
    "day": "yard and landing 7 to 6",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 9
   },
   {
    "id": "hunters",
@@ -726,7 +739,8 @@
    "day": "hide frames in the day",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 3
   },
   {
    "id": "caravan-owners",
@@ -743,7 +757,8 @@
    "day": "ledger in the morning, quay after midday",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 2
   },
   {
    "id": "guard-widow",
@@ -760,7 +775,8 @@
    "day": "waits to be heard in the day",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed is set aside for them."
+   "todo": "No bed is set aside for them.",
+   "count": 1
   },
   {
    "id": "thorn-buyers",
@@ -777,7 +793,8 @@
    "day": "quay in the day, inn at night",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed is set aside for them."
+   "todo": "No bed is set aside for them.",
+   "count": 2
   },
   {
    "id": "wheelwright",
@@ -793,7 +810,11 @@
    "day": "yard in the day",
    "firm": "soft",
    "state": "missing",
-   "todo": "The Wheelwright has no bed. Add one, or share Market Homes."
+   "todo": "The Wheelwright has no bed. Add one, or share Market Homes.",
+   "count": 1
   }
+ ],
+ "sites": [
+  "tsonac"
  ]
 }

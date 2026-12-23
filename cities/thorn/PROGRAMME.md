@@ -87,6 +87,7 @@ Where: fort-thornmoth.
 
 - a toll post with a guard by day and by night
 - room for a cart to stop
+- a second guard's spot at the gate, where a cart is let through unsearched
 
 To do, the exterior session: Record the toll guard's spots.
 
@@ -118,7 +119,7 @@ Where: ShipQuay, QuestBerth.
 - moored alongside the island quay with a gangplank a person can walk at any hour
 - standing room on deck for four people and on the quay beside it for four more
 - a cabin or hold door that locks with a master lock
-- inside: a hold with barrels and room for a fight of five people, a strongbox, a table or shelf for one satchel, bunks for a crew of three and a small master's cabin
+- inside: a hold with barrels and room for a fight of five people, a strongbox, one large carved stone, a table or shelf for one satchel, bunks for a crew of three and a small master's cabin
 - it can be shown as sailed or closed afterwards without leaving a hole in the quay
 
 To do, both sessions: A berth is reserved and model ships are moored. No ship can be boarded and no inside exists. This is the largest gap in the city.
@@ -140,7 +141,7 @@ Where: TwoLanterns, TwoLanternsReturn1.
 - a repair bench as its visible trade
 - it can be shut up, or opened as a shop, later in the story
 
-To do, the exterior session: The rooms are right. We could not find the two iron lanterns or the name at the door in the exterior's data: please fix both to the front. Our papers said it stood in an Argonian timber quarter. Your place for it stands and our papers change.
+To do, the exterior session: The rooms are right. We could not find the two iron lanterns or the name at the door in the exterior's data: please fix both to the front.
 
 **House Ulvarys' counting-house on the quay: the player breaks in at night** · `ulvarys` · firm · met by what you have built
 
@@ -263,11 +264,19 @@ Where: FortRoad.
 
 To do, the exterior session: About 160 metres between the fort and the city still has no road in our world. Finish yours to the edge of your ground and record its end point. We join it.
 
+**Fort Thornmoth: the watch boat's jetty and the north door** · `fort-jetty` · firm · partly met
+
+Where: fort-thornmoth.
+
+- a jetty for one boat, reached from the yard without passing the toll gates
+
+To do, the exterior session: Record the jetty and its mooring as an outdoor space of the fort.
+
 ### Trade and work
 
 **Saltrice to harvest, and people working it** · `paddies` · firm · partly met
 
-Where: the paddies outside the Coldbrine gate.
+Where: paddies.
 
 - six plants or patches near a dry path
 - work spots for a gang of four with a foreman
@@ -304,7 +313,7 @@ Where: Nine, NineCourt.
 
 **The Hist at the field edge, where the Argonians of Thorn worship** · `field-hist` · firm · partly met
 
-Where: the Hist by the toll road.
+Where: field-hist.
 
 - reached dry on foot from the west gate or the Coldbrine gate
 - standing room for ten and a place to leave small gifts

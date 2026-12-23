@@ -87,7 +87,7 @@
     "moored alongside the island quay with a gangplank a person can walk at any hour",
     "standing room on deck for four people and on the quay beside it for four more",
     "a cabin or hold door that locks with a master lock",
-    "inside: a hold with barrels and room for a fight of five people, a strongbox, a table or shelf for one satchel, bunks for a crew of three and a small master's cabin",
+    "inside: a hold with barrels and room for a fight of five people, a strongbox, one large carved stone, a table or shelf for one satchel, bunks for a crew of three and a small master's cabin",
     "it can be shown as sailed or closed afterwards without leaving a hole in the quay"
    ],
    "firm": "firm",
@@ -364,7 +364,7 @@
     "TwoLanternsReturn1"
    ],
    "state": "part",
-   "todo": "The rooms are right. We could not find the two iron lanterns or the name at the door in the exterior's data: please fix both to the front. Our papers said it stood in an Argonian timber quarter. Your place for it stands and our papers change.",
+   "todo": "The rooms are right. We could not find the two iron lanterns or the name at the door in the exterior's data: please fix both to the front.",
    "by": "exterior"
   },
   {
@@ -432,7 +432,7 @@
    ],
    "firm": "firm",
    "where": [
-    "the Hist by the toll road"
+    "field-hist"
    ],
    "state": "part",
    "todo": "Its place is reserved. Record a ring of standing spots and an offering spot on its city side.",
@@ -448,7 +448,7 @@
    ],
    "firm": "firm",
    "where": [
-    "the paddies outside the Coldbrine gate"
+    "paddies"
    ],
    "state": "part",
    "todo": "Record the six harvest spots and the gang's spots.",
@@ -581,7 +581,8 @@
    "what": "Fort Thornmoth: the toll on the road",
    "must": [
     "a toll post with a guard by day and by night",
-    "room for a cart to stop"
+    "room for a cart to stop",
+    "a second guard's spot at the gate, where a cart is let through unsearched"
    ],
    "firm": "firm",
    "where": [
@@ -589,6 +590,21 @@
    ],
    "state": "part",
    "todo": "Record the toll guard's spots.",
+   "by": "exterior"
+  },
+  {
+   "id": "fort-jetty",
+   "kind": "travel",
+   "what": "Fort Thornmoth: the watch boat's jetty and the north door",
+   "must": [
+    "a jetty for one boat, reached from the yard without passing the toll gates"
+   ],
+   "firm": "firm",
+   "where": [
+    "fort-thornmoth"
+   ],
+   "state": "part",
+   "todo": "Record the jetty and its mooring as an outdoor space of the fort.",
    "by": "exterior"
   },
   {
@@ -645,7 +661,8 @@
    "day": "at the ferry bench day and night",
    "firm": "firm",
    "state": "missing",
-   "todo": "Give him a home by the quay. Canal24 opens on the arrival quay."
+   "todo": "Give him a home by the quay. Canal24 opens on the arrival quay.",
+   "count": 1
   },
   {
    "id": "ervyn",
@@ -661,7 +678,8 @@
    "day": "stall 8 to 8, home at night",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "ship-crew",
@@ -677,7 +695,8 @@
    "day": "on the quay and deck by day, aboard at night",
    "firm": "firm",
    "state": "missing",
-   "todo": "They sleep aboard, so they need the ship."
+   "todo": "They sleep aboard, so they need the ship.",
+   "count": 3
   },
   {
    "id": "smith",
@@ -694,7 +713,8 @@
    "day": "forge 8 to 7",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "huzei",
@@ -710,7 +730,8 @@
    "day": "yard 8 to 7",
    "firm": "firm",
    "state": "met",
-   "todo": "The bed starts empty."
+   "todo": "The bed starts empty.",
+   "count": 1
   },
   {
    "id": "resin-seller",
@@ -726,7 +747,8 @@
    "day": "counter 8 to 8",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "enchanter",
@@ -742,7 +764,8 @@
    "day": "counter 8 to 8",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed."
+   "todo": "No bed.",
+   "count": 1
   },
   {
    "id": "innkeeper",
@@ -758,7 +781,8 @@
    "day": "bar from 8 to 2 at night",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed."
+   "todo": "No bed.",
+   "count": 1
   },
   {
    "id": "purse-cutter",
@@ -776,7 +800,8 @@
    "day": "market by day, tavern by night",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed set aside."
+   "todo": "No bed set aside.",
+   "count": 1
   },
   {
    "id": "fence",
@@ -792,7 +817,8 @@
    "day": "quay from dusk",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed set aside."
+   "todo": "No bed set aside.",
+   "count": 1
   },
   {
    "id": "vicecanons",
@@ -811,7 +837,8 @@
    "day": "hearings 10 to 4, dinner at the palace",
    "firm": "firm",
    "state": "part",
-   "todo": "Mark their beds as theirs."
+   "todo": "Mark their beds as theirs.",
+   "count": 2
   },
   {
    "id": "factor",
@@ -829,7 +856,8 @@
    "day": "hall by day",
    "firm": "firm",
    "state": "missing",
-   "todo": "No bed set aside."
+   "todo": "No bed set aside.",
+   "count": 1
   },
   {
    "id": "field-owners",
@@ -847,7 +875,8 @@
    "day": "weigh yard in the morning, hearings later",
    "firm": "firm",
    "state": "missing",
-   "todo": "Give at least two of the better houses to them."
+   "todo": "Give at least two of the better houses to them.",
+   "count": 4
   },
   {
    "id": "watch",
@@ -868,7 +897,8 @@
    "day": "by day and by night in turn",
    "firm": "firm",
    "state": "part",
-   "todo": "Change Imperial to Argonian and Dunmer."
+   "todo": "Change Imperial to Argonian and Dunmer.",
+   "count": 10
   },
   {
    "id": "llaros",
@@ -884,7 +914,8 @@
    "day": "at his bench 8 to 8",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 1
   },
   {
    "id": "ulvarys-factor",
@@ -900,7 +931,8 @@
    "day": "factor by day, watchmen by night",
    "firm": "firm",
    "state": "part",
-   "todo": "A bed for the factor."
+   "todo": "A bed for the factor.",
+   "count": 3
   },
   {
    "id": "relic-dealer",
@@ -916,7 +948,8 @@
    "day": "shop 8 to 6",
    "firm": "firm",
    "state": "missing",
-   "todo": "No shop or bed set aside."
+   "todo": "No shop or bed set aside.",
+   "count": 1
   },
   {
    "id": "grandmother",
@@ -932,7 +965,8 @@
    "day": "shrine court in the morning",
    "firm": "firm",
    "state": "missing",
-   "todo": "One old woman's bed near the shrine."
+   "todo": "One old woman's bed near the shrine.",
+   "count": 1
   },
   {
    "id": "divers",
@@ -948,7 +982,8 @@
    "day": "quay",
    "firm": "firm",
    "state": "missing",
-   "todo": "One dock home with diving gear."
+   "todo": "One dock home with diving gear.",
+   "count": 2
   },
   {
    "id": "gang",
@@ -966,7 +1001,8 @@
    "day": "paddies 7 to 6",
    "firm": "firm",
    "state": "part",
-   "todo": "Say which homes are theirs."
+   "todo": "Say which homes are theirs.",
+   "count": 5
   },
   {
    "id": "priests",
@@ -982,7 +1018,8 @@
    "day": "shrine by day",
    "firm": "firm",
    "state": "met",
-   "todo": "Six beds is generous. Two or three may be for pilgrims."
+   "todo": "Six beds is generous. Two or three may be for pilgrims.",
+   "count": 3
   },
   {
    "id": "fort-garrison",
@@ -1000,7 +1037,12 @@
    "day": "by day and by night in turn; the captain is away some evenings",
    "firm": "firm",
    "state": "met",
-   "todo": ""
+   "todo": "",
+   "count": 10
   }
+ ],
+ "sites": [
+  "thorn",
+  "fort-thornmoth"
  ]
 }
