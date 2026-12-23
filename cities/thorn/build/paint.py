@@ -71,7 +71,7 @@ def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
 
 # ---------------------------------------------------------------- walls, ground and timber, by the shared recipes
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'kits/core'))
-from sheets import field, stone, wood as timber          # noqa: E402
+from sheets import field, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
 
 
 def keep(o, k, c, h, shine, metres, tone, sat=1.):
@@ -116,7 +116,7 @@ def setts(o):
 
 def wood(o):
     """Eight sawn boards; the grain runs along U, so along every post, beam and rail."""
-    c, h, s, m = timber.timber(timber.Wood(base=(112, 74, 48), grey=.10, wear=.45, checks=.55, knots=4., joints=False, seed=12), n=1024, table={f'board{i}': .25 for i in range(8)}); keep(o, 'wood', c, h, s, m, (.128, .072, .040))
+    c, h, s, m = woods.timber(woods.Wood(base=(112, 74, 48), grey=.10, wear=.45, checks=.55, knots=4., joints=False, seed=12), n=1024, table={f'board{i}': .25 for i in range(8)}); keep(o, 'wood', c, h, s, m, (.128, .072, .040))
 
 
 def keyblock(u, v, k):
@@ -344,7 +344,21 @@ def leaf(o):
     c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
 
 
-ALL = dict(plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
+def timber(o):
+    """Squared working timber with its cut ends: cranes, stalls, posts. Adzed, oiled, a little redder than the boards."""
+    c, h, s, m = woods.timber(woods.Wood(base=(118, 74, 46), grey=.10, wear=.5, checks=.5, knots=3., tool='adze', joints=False, seed=14)); keep(o, 'timber', c, h, s, m, (.150, .082, .045))
+
+
+def metal(o):
+    """Top half warm brass, bottom half blackened iron."""
+    c, h, s, m = metals.pair(metals.of(metals.BRONZE, base=(104, 66, 26), bright=(190, 132, 54), skin=(52, 44, 28), green=.14, rub=.45, blows=0, fine=5., dents=.5, seed=7), metals.of(metals.IRON, base=(58, 56, 56), rub=.25, rust=.12, blows=13, seed=7)); keep(o, 'metal', c, h, s, m, tuple(c.mean((0, 1))))
+
+
+def fibre(o):
+    c, h, s, m = fibres.fibre(fibres.Fibre(straw=(178, 144, 88), cane=(156, 118, 70), rope=(158, 132, 90), dye=(38, 62, 120), weave='twill', age=.2, seed=7)); keep(o, 'fibre', c, h, s, m, tuple(c.mean((0, 1))))
+
+
+ALL = dict(timber=timber, metal=metal, fibre=fibre, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
 BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx

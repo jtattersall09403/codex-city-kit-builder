@@ -11,7 +11,7 @@ Start with an illustration, a map, a written brief or a combination. Produce a f
 
 ## Start from what every kit shares
 
-Before anything else follow "Starting a kit" in [the light kit](../../docs/light-kit.md): find or add the kit's row in the register, take the shared code, recipes and methods with this culture's own settings, and declare what is its own. Read [materials and methods](../../docs/materials-and-methods.md) before painting a surface or joining two pieces. Write what you learn in the city's `lessons.md` as it happens.
+Before anything else follow "Starting a kit" in [the light kit](https://github.com/jtattersall09403/codex-city-kit-builder/blob/main/docs/light-kit.md): find or add the kit's row in the register, take the shared code, recipes and methods with this culture's own settings, and declare what is its own. Read [materials and methods](https://github.com/jtattersall09403/codex-city-kit-builder/blob/main/docs/materials-and-methods.md) before painting a surface or joining two pieces. Write what you learn in the city's `lessons.md` as it happens.
 
 ## Start a city with its streets
 

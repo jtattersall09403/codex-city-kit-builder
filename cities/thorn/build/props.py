@@ -2,7 +2,7 @@
 import math
 import numpy as np
 from shapely.geometry import Polygon, Point
-import skins, plan, walls
+import skins, rig, plan, walls
 from skins import OPEN, TRIM, RELIEF, CLOTH, cell
 from lite.mesh import Mesh, Face, inset
 
@@ -47,9 +47,10 @@ def kit():
             m.beam('wood', (-w, -1.68, -.45), (w, -1.68, -.45), .07, .08, .8); K[f'Awning{c.title()}{s}'] = m
         m = Mesh(); cloth(m, [(-1.9, 1.5, 3.0), (1.9, 1.5, 3.0), (1.9, -1.5, 2.55), (-1.9, -1.5, 2.55)], c, .22)
         for x in (-1.8, 1.8):
-            for y, h in ((1.45, 3.05), (-1.45, 2.6)): m.box('wood', (x, y, 0), (.14, .14, h), 0, .85, .9, 'b')
-        m.box('wood', (0, -1.1, .72), (3.2, .75, .09), 0, .9); m.solid((0, -1.1, .4), (3.2, .75, .8))
-        for x in (-1.4, 1.4): m.box('wood', (x, -1.1, 0), (.1, .6, .72), 0, .7, 1., 'bt')
+            for y, h in ((1.45, 3.05), (-1.45, 2.6)): rig.post(m, x, y, h, .14)
+        rig.slab(m, (0, -1.1, .765), 3.2, .75, .09); m.solid((0, -1.1, .4), (3.2, .75, .8))
+        for y, h in ((1.45, 2.97), (-1.45, 2.5)): rig.rail(m, (-1.95, y, h), (1.95, y, h), .09, .11)
+        for x in (-1.4, 1.4): [rig.rail(m, (x+g*.0, -1.1+g*.27, 0), (x, -1.1+g*.27, .72), .09, .09, end='edge') for g in (-1, 1)]; rig.rail(m, (x, -1.42, .3), (x, -.78, .3), .06, .08)
         K[f'Stall{c.title()}'] = m
         m = Mesh(); cloth(m, [(-1.7, 1.3, 2.35), (1.7, 1.3, 2.35), (1.7, -1.3, 2.2), (-1.7, -1.3, 2.2)], c, .3)
         for x in (-1.62, 1.62):
@@ -62,13 +63,13 @@ def kit():
         cloth(m, [(-3*k, 0, z+.95), (3*k, 0, z+.95), (3.3*k, -2.4*k, z+.25), (-3.3*k, -2.4*k, z+.25)], 'wine', .25); t = Mesh(); cloth(t, [(-3*k, 0, z+.95), (3*k, 0, z+.95), (3.3*k, -2.4*k, z+.25), (-3.3*k, -2.4*k, z+.25)], 'wine', .25); m.add(t, yaw=math.pi)
         for x in (-2.2*k, 2.2*k): m.box('wood', (x, 0, z), (.18, .18, 1.05), 0, .8, 1., 'b')
     K['Pavilion'] = m
-    m = Mesh(); m.box('ashlar', (0, 0, 0), (2.0, 2.0, 1.2), 0, .9, .92, 'b'); m.box('trim', (0, 0, 1.2), (1.95, 1.95, .3), 0, 1., 1., 'b', [(0, .25), (.5, .25), (.5, .375), (0, .375)]); m.box('wood', (0, 0, 1.5), (.7, .7, 5.2), 0, .9, .8, 'b'); m.beam('wood', (1.2, 0, 6.5), (-4.4, 0, 7.6), .36, .42, .95, ends=True); m.beam('wood', (-.2, 0, 3.6), (-3., 0, 7.1), .26, .3, .9); m.beam('wood', (.3, -.9, 1.5), (.1, 0, 5.4), .2, .22, .8); m.beam('wood', (.3, .9, 1.5), (.1, 0, 5.4), .2, .22, .8); m.beam('wood', (0, -.9, 5.9), (0, .9, 5.9), .3, .34, .9, ends=True); m.beam('bark', (-4.1, 0, 7.4), (-4.1, 0, 3.2), .05, .05, 1.); m.lathe('weave', (-4.1, 0, 2.2), [(.2, 0), (.52, .3), (.45, .85), (.06, 1.2)], 7); m.solid((0, 0, 2.5), (1.6, 1.6, 5)); K['Crane'] = m
+    K['Crane'] = rig.crane()
     m = Mesh(); m.lathe('bark', (0, 0, 0), [(.2, 0), (.17, 6.4), (.05, 6.5)], 6, np.array([.5, 1., 1.])); m.lathe('weave', (0, 0, 5.7), [(.21, 0), (.24, .1), (.21, .25)], 6); m.solid((0, 0, 3.2), (.36, .36, 6.4)); K['MooringPost'] = m
     m = Mesh(); m.box('ashlar', (0, 0, -.2), (.42, .42, 1.25), 0, .85, .75, 'b'); K['RoadPost'] = m
     m = walls.pylon(4.6, 3.4, 10.2, .60, .4, arch=(1.7, 4.6), through=False, wings=True, cap=.8); m.solid((0, 0, 4), (4.2, 3.1, 8)); K['StairPylon'] = m
     K['Skiff'] = boat(5.2, 1.35, .55, 0); s = boat(13.5, 4.0, 1.9, 1); K['Ship'] = s
     m = Mesh(); m.box('ashlar', (0, 0, 0), (1.9, .62, .5), 0, .9, 1., 'b'); m.solid((0, 0, .25), (1.9, .6, .5)); K['Bench'] = m
-    m = Mesh(); m.lathe('ashlar', (0, 0, 0), [(1.05, 0), (.98, .85), (.74, .85), (.74, .1)], 10, np.array([.7, 1, .9, .3])); m.lathe('water', (0, 0, .45), [(.74, 0), (.01, 0)], 10); [m.box('wood', (g*.95, 0, .6), (.16, .16, 1.9), 0, .9, 1., 'b') for g in (-1, 1)]; m.beam('wood', (-1.2, 0, 2.4), (1.2, 0, 2.4), .18, .2, .9, ends=True); m.lathe('weave', (0, 0, 1.2), [(.16, 0), (.2, .32)], 6); m.solid((0, 0, .45), (1.9, 1.9, .9)); K['Well'] = m
+    K['Well'] = rig.well()
     m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
     m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m
     [brass(K[k]) for k in ('WallLamp', 'HangLamp', 'LampPost', 'FireBowl')]

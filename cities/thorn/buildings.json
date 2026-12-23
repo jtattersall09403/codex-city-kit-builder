@@ -16424,7 +16424,7 @@
      "roof": "deck",
      "doors": [
       {
-       "id": "SaltriceQueen.0.door",
+       "id": "SaltriceQueen.door",
        "wall": null,
        "at": [
         67.08,
@@ -16435,8 +16435,8 @@
         1.0,
         0.0
        ],
-       "width": 1.05,
-       "height": 2.0,
+       "width": 1.1,
+       "height": 2.1,
        "opens_on": "SaltriceQueenDeck",
        "lock": "master"
       }

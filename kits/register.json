@@ -965,20 +965,17 @@
    ],
    "picture": "images/kits/thorn.jpg",
    "session": "cloud session, pull request 6",
-   "cost": "222,632 triangles, 1,583 draws and 21 sheets in the heaviest 25 cells; 275,760 triangles in all",
+   "cost": "251,775 triangles, 1,610 draws and 24 sheets in the heaviest 25 cells without plants; 311,821 triangles in all",
    "own": [
     "the flared roofs and their fins",
     "the merchants’ hall",
     "the covered streets",
-    "the reed stilt row"
+    "the reed stilt row",
+    "the harbour crane whose jib is a pointed arch laid on its side",
+    "the Saltrice Queen",
+    "the hall of dark carved stone on the quay"
    ],
-   "owed": [
-    {
-     "what": "packer",
-     "file": "cities/thorn/build/files.py",
-     "why": "written before the shared one; to convert when next touched"
-    }
-   ]
+   "owed": []
   },
   {
    "kind": "city",

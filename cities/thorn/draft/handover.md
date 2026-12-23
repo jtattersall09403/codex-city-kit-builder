@@ -7,7 +7,7 @@ Commit: the one this file is in. Everything is made by code, so the models are n
 ```
 export NIFLY=<folder with build/libnifly.a>      # targets/skyrim-se/compile.sh makes it once
 cd cities/thorn/build
-python paint.py ../../../work/Thorn/maps         # 21 sheets, about 20 s
+python paint.py ../../../work/Thorn/maps         # 24 sheets, about 30 s; fetches five free photographs of stone and plaster the first time
 python draft.py --models                         # records, models, sheets as DDS, about 1 minute
 ```
 
