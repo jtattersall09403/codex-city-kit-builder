@@ -1,0 +1,163 @@
+{
+ "folder": "high-gate",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ],
+  "rise": [
+   "up",
+   "up-grey",
+   "up-mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left curl",
+   "main",
+   [
+    83,
+    32,
+    165,
+    150
+   ],
+   "Curl turns inwards under projecting seam. Extra fine spiral and adjoining roof omitted. The tip becomes polygonal at mid."
+  ],
+  "B1": [
+   "Left eye",
+   "main",
+   [
+    206,
+    34,
+    235,
+    167
+   ],
+   "Slit centred in green iris under raised brow. Dark rim survives and cap joint holds. Red has less individual stone breakup."
+  ],
+  "C1": [
+   "Right eye",
+   "main",
+   [
+    410,
+    27,
+    250,
+    165
+   ],
+   "Central red boss keeps its slit. Round profile becomes angular at mid. Pale eye ground remains in contrast."
+  ],
+  "D1": [
+   "Cap return",
+   "main",
+   [
+    604,
+    29,
+    208,
+    169
+   ],
+   "End curl and cap return preserve their separate shadows. Green background lacks the small insets seen on the study."
+  ],
+  "A2": [
+   "Worked neck",
+   "main",
+   [
+    85,
+    170,
+    213,
+    200
+   ],
+   "Pale bearing shoulder and courses over a single winding band. Compact neck leaves no room for the illustrated second scroll."
+  ],
+  "B2": [
+   "Left shoulder",
+   "main",
+   [
+    160,
+    134,
+    237,
+    190
+   ],
+   "Two bearing steps reach under the beam. Through view is empty in the isolated trial. The distant arcade needs placement."
+  ],
+  "C2": [
+   "Under right seat",
+   "main",
+   [
+    474,
+    130,
+    236,
+    177
+   ],
+   "Shadowed underside separates from the upper right overhang. Adjacent lantern wall is outside this survey."
+  ],
+  "D2": [
+   "Neck turn",
+   "main",
+   [
+    579,
+    161,
+    220,
+    220
+   ],
+   "Red wraps the deep neck, the green tiles lose joints at mid and shoulder edges become square."
+  ],
+  "A3": [
+   "Left foot",
+   "main",
+   [
+    65,
+    423,
+    249,
+    220
+   ],
+   "Double footing is bedded into a continuous landing. No raised pavement along the flanks yet."
+  ],
+  "B3": [
+   "Treads",
+   "rise",
+   [
+    215,
+    436,
+    213,
+    217
+   ],
+   "Compared from inside to see the risers. Staggered seams survive but lose depth and damp highlights at mid."
+  ],
+  "C3": [
+   "Right stair cheek",
+   "rise",
+   [
+    487,
+    394,
+    216,
+    254
+   ],
+   "Shadow follows the steps, protecting cheek gains a green return. Reduced stair merges visually with its backing."
+  ],
+  "D3": [
+   "Right pier",
+   "main",
+   [
+    614,
+    412,
+    210,
+    237
+   ],
+   "Base and shaft courses meet above the flagged bed. Unit pattern is more visible at mid. Exterior kerb belongs to the eventual approach."
+  ]
+ },
+ "images": {
+  "near": "081cc545c678c7a2e15cc63794a0295434d1eb17754218031818cf2725fa8cc2",
+  "grey": "c6a666deae95b6f5691be01d0f8606a3a160addec5b10427d7cc6a84d2c56af4",
+  "mid": "a5d55cba7ce2c399dda80321e061b4d6637f101df13508138732933c8ce02c2b",
+  "up": "1e8770b05a14910193b72a5229307556ca953594b423267ef9bac75d40fe9e44",
+  "up-grey": "e6fd1dae091d09c2117849311df415212a5042ff507606960da3d393d3ed7e30",
+  "up-mid": "35f28eb0aae86c6fc495ca26eb4216603bd8515c776beab05bd7efc55be98f40"
+ },
+ "source": "c98f7e9a386d9c11bef1e4e010c0c762d3759e7c538fd1961cda46255c8cb32d",
+ "missing": [
+  "B2",
+  "C2"
+ ]
+}

@@ -1,0 +1,1651 @@
+{
+  "schema": 1,
+  "place": "tsonac",
+  "source": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+  "status": "requirements only",
+  "law": "native",
+  "jail": false,
+  "governance": [
+    "The Tsonac elders",
+    "tree-minder"
+  ],
+  "resident_exclusions": [
+    "toh-reel-ka",
+    "xeech-leel"
+  ],
+  "talkers_required": 6,
+  "branch_members": [
+    "Akeeta-Sul",
+    "Gam-Meesh"
+  ],
+  "hosts": [
+    {
+      "id": "Xanmeer",
+      "kind": "plot",
+      "operator": "The Tsonac elders",
+      "occupants": "Council, petitioners and shrine visitors",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always on top. Council and old foundations 08–20, unlocked. Expert cut, Akeeta-Sul’s key.",
+      "fixed": "Square-facing portal between rising flights, paired busts, open shrine, oath stone, sunken council, dry landing and descent to the older galleries.",
+      "test": "Keep two passage approaches, a speaker recess and the return path clear when seats are occupied. Prove both cut states.",
+      "studies": [
+        "05",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "id": "TreeMindersHall",
+      "kind": "plot",
+      "operator": "The Sisei-Xul",
+      "occupants": "Akeeta-Sul and the pupil",
+      "title": null,
+      "crime_owner": null,
+      "access": "Hall 08–20, unlocked. Outdoor stall 08–18.",
+      "fixed": "Portico, recessed sales mat, teaching alcove, private resting bay and a view to the tree.",
+      "test": "Route between stall, root stop and ring, allowing for the pupil to travel. Separate apprentice work from private consultations.",
+      "studies": [
+        "05",
+        "12"
+      ]
+    },
+    {
+      "id": "ElderWest",
+      "kind": "plot",
+      "operator": "Elder household A",
+      "occupants": "Elder and household",
+      "title": null,
+      "crime_owner": null,
+      "access": "Apprentice by day",
+      "fixed": "Court entrance, paper niche, screened sleep bay and shared parapet.",
+      "test": "Test the elder’s route to council. Keep papers behind the private threshold.",
+      "studies": [
+        "05",
+        "13"
+      ]
+    },
+    {
+      "id": "ElderEast",
+      "kind": "plot",
+      "operator": "Elder household B",
+      "occupants": "Elder and household",
+      "title": null,
+      "crime_owner": null,
+      "access": "Apprentice by day",
+      "fixed": "Returning frontage, writing ledge, privacy turn and roof stair.",
+      "test": "Protect independent entry when the neighbouring home is locked.",
+      "studies": [
+        "05",
+        "13"
+      ]
+    },
+    {
+      "id": "MasonWest",
+      "kind": "plot",
+      "operator": "Mason family A",
+      "occupants": "Mason and household",
+      "title": null,
+      "crime_owner": null,
+      "access": "Novice by day",
+      "fixed": "Tool recess, splitting yard frontage, measuring bench and screened bed.",
+      "test": "Meet the heir outside. Preserve delivery past the chiselling position.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "MasonEast",
+      "kind": "plot",
+      "operator": "Mason family B",
+      "occupants": "Rival mason and household",
+      "title": null,
+      "crime_owner": null,
+      "access": "Novice by day",
+      "fixed": "Facing counter, survey surface, covered work and screened home.",
+      "test": "Read the disputed seam survey without walking through the neighbouring household.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "QuarryHouse",
+      "kind": "plot",
+      "operator": "Kaochalit crew",
+      "occupants": "Quarry workers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Novice by day",
+      "fixed": "Shared sleeping gallery, pick recesses, crew chest surround and dirty entry.",
+      "test": "Sweep the chest lid, passing worker and bed exits with the door open.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "Forge",
+      "kind": "plot",
+      "operator": "Gam-Meesh",
+      "occupants": "Mason-smith, pupil and customers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Trade and teaching 08–20. Keep the arcade open.",
+      "fixed": "Open stone bays, flue, quench drain, fireproof plinth, cold sales ledge, clear station bays.",
+      "test": "Test shoppers while the smith works. Keep the fire and weapon sweeps off the lane.",
+      "studies": [
+        "02",
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "GamMeeshHouse",
+      "kind": "plot",
+      "operator": "Gam-Meesh",
+      "occupants": "Smith’s household",
+      "title": null,
+      "crime_owner": null,
+      "access": "Locked while out, level unresolved",
+      "fixed": "Door beside forge, tool ledge, privacy return and bed recess.",
+      "test": "Return at close without crossing a working station.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "HuntersHouse",
+      "kind": "plot",
+      "operator": "Hunters",
+      "occupants": "Hunting party",
+      "title": null,
+      "crime_owner": null,
+      "access": "Novice by day",
+      "fixed": "Hide drain, roofed storage, dry bed bay and open work edge.",
+      "test": "Reach the outer rack while the private door is locked.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "SapSeller",
+      "kind": "plot",
+      "operator": "Sap-seller",
+      "occupants": "Apothecary and household",
+      "title": null,
+      "crime_owner": null,
+      "access": "08–20, Adept at night",
+      "fixed": "Herb drying ledge, lit counter, screened sleeping bay, station recess.",
+      "test": "Keep ingredients and the work side accessible without entering the sleeping bay.",
+      "studies": [
+        "03",
+        "04"
+      ]
+    },
+    {
+      "id": "LowerMarket",
+      "kind": "plot",
+      "operator": "Stallholders",
+      "occupants": "Carver family, quarry households and fruit seller",
+      "title": null,
+      "crime_owner": null,
+      "access": "08–18, arcade remains through route",
+      "fixed": "Open colonnade, durable counter bases, shade anchors and a through passage.",
+      "test": "Keep the inn and landing reachable through queues, both before and after trade.",
+      "studies": [
+        "01",
+        "04",
+        "08"
+      ]
+    },
+    {
+      "id": "QuayHouse",
+      "kind": "plot",
+      "operator": "Innkeeper",
+      "occupants": "Keeper, visiting Thorn buyers and renter",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always unlocked, rental separate",
+      "fixed": "Two joined halls, service counter, hearth chase, screened guest stair and separate keeper bed.",
+      "test": "Walk after hours past working cook and full dining seats. Protect the renter’s marker.",
+      "studies": [
+        "03",
+        "04",
+        "08"
+      ]
+    },
+    {
+      "id": "CarversYard",
+      "kind": "plot",
+      "operator": "Carver family",
+      "occupants": "Carvers, kin of the lost carter and buyers",
+      "title": null,
+      "crime_owner": null,
+      "access": "08–20, Adept at night on stock room only",
+      "fixed": "Open carving bay, clamping surface, stone stacks on chocks and a lockable stock bay.",
+      "test": "Keep shoppers outside delivery swing. Never close the public quay walk.",
+      "studies": [
+        "03",
+        "08"
+      ]
+    },
+    {
+      "id": "CaravanHouse",
+      "kind": "plot",
+      "operator": "Caravan owners",
+      "occupants": "Carter families and the bereaved",
+      "title": null,
+      "crime_owner": null,
+      "access": "08–20, Adept at night",
+      "fixed": "Ledger desk, private meeting bay, household quarters and guarded store.",
+      "test": "Check escorted interviews and a second family waiting away from the aisle.",
+      "studies": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "HistSquare",
+      "kind": "space",
+      "operator": "Elders and tree-minder",
+      "occupants": "Petitioners, minders and shrine users",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Three carved concentric steps, open root seat, drainage and a clear circumferential walk.",
+      "test": "Approach the blessing with minder seated. Check the selected root mesh and moving canopy.",
+      "studies": [
+        "05",
+        "12"
+      ]
+    },
+    {
+      "id": "RootLanding",
+      "kind": "space",
+      "operator": "Tree-minder’s pupil",
+      "occupants": "Rootworm passengers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Mud well, low circular rim and clear dry arrivals.",
+      "test": "Keep both arrival and departure beside the mud. Reach the raft at night.",
+      "studies": [
+        "04"
+      ]
+    },
+    {
+      "id": "Quay",
+      "kind": "space",
+      "operator": "Raft-master",
+      "occupants": "Travellers, carriers and carter",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Stone steps, bollards, raft berth, passenger lane and cart position.",
+      "test": "Walk the gangway both ways, passing waiting actors and cargo.",
+      "studies": [
+        "03",
+        "07"
+      ]
+    },
+    {
+      "id": "WestWay",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "Guard and Tselan traffic",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "High lintel, guard recess and worn approach steps.",
+      "test": "Bypass the guard during the Sarpa warning.",
+      "studies": [
+        "02"
+      ]
+    },
+    {
+      "id": "ThornCauseway",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "Watch and Thorn traffic",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Low lintel, watch bay, brazier seat and drainage mouth.",
+      "test": "Pass during inspection. Reconcile with the north-east road by the bank.",
+      "studies": [
+        "01"
+      ]
+    },
+    {
+      "id": "MasonsLane",
+      "kind": "space",
+      "operator": "Shared access",
+      "occupants": "Street traffic and workers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Bridging room over steps, side drain and fitted sills.",
+      "test": "Maintain headroom through the covered bend and after door swings.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "BreakersCourt",
+      "kind": "space",
+      "operator": "Masons",
+      "occupants": "Splitters and suppliers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Work access, household rights unresolved",
+      "fixed": "Block beds, chip trough, measuring line and delivery slot.",
+      "test": "Keep the loaded path outside hammer swing.",
+      "studies": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "HearthCourt",
+      "kind": "space",
+      "operator": "Households",
+      "occupants": "Families and neighbours",
+      "title": null,
+      "crime_owner": null,
+      "access": "Household rights unresolved",
+      "fixed": "Hearth surround, water basin, laundry hooks and guarded terraces.",
+      "test": "Check seated use, access to roofs and smoke vent.",
+      "studies": [
+        "13"
+      ]
+    },
+    {
+      "id": "Cargo",
+      "kind": "space",
+      "operator": "Quay crews",
+      "occupants": "Xanuc workers and Thorn shippers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Work access",
+      "fixed": "Hoist seat, loading blocks, rope rail and landing.",
+      "test": "Exclude swept loads from the passenger lane.",
+      "studies": [
+        "03",
+        "08"
+      ]
+    },
+    {
+      "id": "BankWalk",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "Visitors, guards and carriers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Continuous edge walk, parapet returns, runoff and turnouts.",
+      "test": "Trace the external road connection above flood level.",
+      "studies": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "id": "MarketStair",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "Shoppers, lodge guests and travellers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Always",
+      "fixed": "Broad ground-supported flights, staggered landing and channel.",
+      "test": "Reach the Hist and quay when both shops and doors are shut.",
+      "studies": [
+        "04",
+        "08"
+      ]
+    },
+    {
+      "id": "PyramidSkirt",
+      "parent": "Xanmeer",
+      "kind": "plot",
+      "operator": "The Tsonac elders",
+      "occupants": "ritual wall perimeter",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Grounded welcome plinth and drain",
+      "test": "Measure root clearance and wall support.",
+      "studies": [
+        "05",
+        "09",
+        "10",
+        "11"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "ListeningRoom",
+      "parent": "TreeMindersHall",
+      "kind": "plot",
+      "operator": "The Sisei-Xul",
+      "occupants": "visiting families",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Private consultation screens",
+      "test": "Separate household traffic from counselling.",
+      "studies": [
+        "05",
+        "12"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "HighWatch",
+      "parent": "WestWay",
+      "kind": "plot",
+      "operator": "The Tsonac elders",
+      "occupants": "relief watch",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Covered post and rain storage",
+      "test": "Keep the guard’s sightline above the cistern.",
+      "studies": [
+        "02"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "QuarryBunks",
+      "parent": "QuarryHouse",
+      "kind": "plot",
+      "operator": "Kaochalit crew",
+      "occupants": "crew lodgers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Porter stair, bed alcoves and guarded return",
+      "test": "Check late access and adjacent sleep markers.",
+      "studies": [
+        "06",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "CookRow",
+      "parent": "HearthCourt",
+      "kind": "plot",
+      "operator": "Households",
+      "occupants": "residents",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Fireproof oven fronts and ash recess",
+      "test": "Test cooking around occupied laundry.",
+      "studies": [
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "SmokeHouse",
+      "parent": "HuntersHouse",
+      "kind": "plot",
+      "operator": "Hunters",
+      "occupants": "hide workers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Smoke vents and slatted drying screens",
+      "test": "Separate suspended skins from wall fire.",
+      "studies": [
+        "06",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "RaftStore",
+      "parent": "Quay",
+      "kind": "plot",
+      "operator": "Raft-master",
+      "occupants": "porters",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Paddle racks and rope loft",
+      "test": "Carry a long pole down the cart turn.",
+      "studies": [
+        "03",
+        "07"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "CartStore",
+      "parent": "CaravanHouse",
+      "kind": "plot",
+      "operator": "Caravan owners",
+      "occupants": "cart owners",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Tack rails and recessed wheel stack",
+      "test": "Keep hanging straps clear of traffic.",
+      "studies": [
+        "08",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "Wheelwright",
+      "parent": "CaravanHouse",
+      "kind": "plot",
+      "operator": "Caravan owners",
+      "occupants": "axle workers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Axle supports and wheel niche",
+      "test": "Measure working and wheel removal envelope.",
+      "studies": [
+        "08",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "ApothecaryStores",
+      "parent": "SapSeller",
+      "kind": "plot",
+      "operator": "Sap-seller",
+      "occupants": "potters and herbalists",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Resin draining boards and jar ledges",
+      "test": "Check hand delivery from the lane.",
+      "studies": [
+        "03",
+        "04"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "FruitReturn",
+      "parent": "LowerMarket",
+      "kind": "plot",
+      "operator": "Stallholders",
+      "occupants": "fruit sellers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Rear stall, crates and cooling shelves",
+      "test": "Deliver with front shutters closed.",
+      "studies": [
+        "01",
+        "04",
+        "08"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "CarversHomes",
+      "parent": "CarversYard",
+      "kind": "plot",
+      "operator": "Carver family",
+      "occupants": "carver family",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Kitchen, private rooms and protected bed bays",
+      "test": "Keep a private route behind the carvers’ portico.",
+      "studies": [
+        "03",
+        "08"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "DreamLodgings",
+      "parent": "TreeMindersHall",
+      "kind": "plot",
+      "operator": "The Sisei-Xul",
+      "occupants": "visiting families",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Screened sleeping gallery and baggage",
+      "test": "Separate visitor routines from paid lodging.",
+      "studies": [
+        "05",
+        "12"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "MarketHomes",
+      "parent": "LowerMarket",
+      "kind": "plot",
+      "operator": "Stallholders",
+      "occupants": "stallkeepers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Private gallery and living court",
+      "test": "Provide late access after market closure.",
+      "studies": [
+        "01",
+        "04",
+        "08"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "LowWatch",
+      "parent": "ThornCauseway",
+      "kind": "plot",
+      "operator": "The Tsonac elders",
+      "occupants": "watch relief",
+      "title": null,
+      "crime_owner": null,
+      "access": "Dependent access, verify independently",
+      "fixed": "Cistern and covered post",
+      "test": "Test lintel approach in rain.",
+      "studies": [
+        "01"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "Arcade",
+      "parent": "LowerMarket",
+      "kind": "space",
+      "operator": "Stallholders",
+      "occupants": "traders and shoppers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Counter edge and weighing cutouts",
+      "test": "Keep an occupied passage through the colonnade.",
+      "studies": [
+        "01",
+        "04",
+        "08"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "RoofWalk",
+      "parent": "HearthCourt",
+      "kind": "space",
+      "operator": "Households",
+      "occupants": "families and water carriers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Roof guard, trough returns and utensil sockets",
+      "test": "Walk loaded in both directions clear of edge.",
+      "studies": [
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "WaterStair",
+      "parent": "Cargo",
+      "kind": "space",
+      "operator": "Quay crews",
+      "occupants": "porters and visitors",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Solid steps, drainage and bench",
+      "test": "Pass a waiting porter, avoid hanging cargo.",
+      "studies": [
+        "03",
+        "08"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "CartPass",
+      "parent": "CaravanHouse",
+      "kind": "space",
+      "operator": "Caravan owners",
+      "occupants": "drivers and hunters",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Wheel tracks and covered stall",
+      "test": "Test turning while unloading.",
+      "studies": [
+        "08",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "ToolPass",
+      "parent": "BreakersCourt",
+      "kind": "space",
+      "operator": "Masons",
+      "occupants": "splitters",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Worn edges and wheel guards",
+      "test": "Move loaded cart past the door.",
+      "studies": [
+        "06",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "HearthPass",
+      "parent": "HearthCourt",
+      "kind": "space",
+      "operator": "Households",
+      "occupants": "water carriers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Wash gutter and drip edge",
+      "test": "Carry water under laundry.",
+      "studies": [
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "PetitionCourt",
+      "parent": "ElderWest",
+      "kind": "space",
+      "operator": "Elder household A",
+      "occupants": "petitioners and elders",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Seat surround and petition rest",
+      "test": "Check waiting line between elder thresholds.",
+      "studies": [
+        "05",
+        "13"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "EldersTurn",
+      "parent": "WestWay",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "elder families",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Worn council approach and rest",
+      "test": "Check both household doors during passage.",
+      "studies": [
+        "02"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "ResinCourt",
+      "parent": "SapSeller",
+      "kind": "space",
+      "operator": "Sap-seller",
+      "occupants": "apothecaries",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Troughs and tray seats",
+      "test": "Test drying and delivery together.",
+      "studies": [
+        "03",
+        "04"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "ResinLane",
+      "parent": "SapSeller",
+      "kind": "space",
+      "operator": "Sap-seller",
+      "occupants": "suppliers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Drained ledge and wash lip",
+      "test": "Check inbound pots with shutter open.",
+      "studies": [
+        "03",
+        "04"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "DreamCourt",
+      "parent": "TreeMindersHall",
+      "kind": "space",
+      "operator": "The Sisei-Xul",
+      "occupants": "petitioners and students",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Bowl plinth and screens",
+      "test": "Test privacy and exit for two groups.",
+      "studies": [
+        "05",
+        "12"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "PupilPass",
+      "parent": "TreeMindersHall",
+      "kind": "space",
+      "operator": "The Sisei-Xul",
+      "occupants": "visitors",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Drip ledge and scroll niche",
+      "test": "Link to court while teaching.",
+      "studies": [
+        "05",
+        "12"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "BankApron",
+      "parent": "Quay",
+      "kind": "space",
+      "operator": "Raft-master",
+      "occupants": "mooring crew",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Tide marks and rope stays",
+      "test": "Test tie space and passing draft.",
+      "studies": [
+        "03",
+        "07"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "CouncilWalk",
+      "parent": "Xanmeer",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "petitioners",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Channel cuts and waiting ledge",
+      "test": "Walk with occupied seating.",
+      "studies": [
+        "05",
+        "09",
+        "10",
+        "11"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "TempleBack",
+      "parent": "Xanmeer",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "maintainers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Retaining returns and spills",
+      "test": "Check shoulder and headroom behind stairs.",
+      "studies": [
+        "05",
+        "09",
+        "10",
+        "11"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "Fountain",
+      "parent": "WestWay",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "water bearers",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Cistern, grille and trough",
+      "test": "Check guard passage during draw.",
+      "studies": [
+        "02"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "WaterRun",
+      "parent": "WestWay",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "watch",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Pitcher seat and hanging straps",
+      "test": "Measure carry clearances.",
+      "studies": [
+        "02"
+      ],
+      "proposal": true
+    },
+    {
+      "id": "RainGarden",
+      "parent": "Xanmeer",
+      "kind": "space",
+      "operator": "The Tsonac elders",
+      "occupants": "gardeners",
+      "title": null,
+      "crime_owner": null,
+      "access": "Access subject to route and household review",
+      "fixed": "Root restraints and splash guards",
+      "test": "Check run-off and root envelope against stock.",
+      "studies": [
+        "05",
+        "09",
+        "10",
+        "11"
+      ],
+      "proposal": true
+    }
+  ],
+  "services": [
+    {
+      "seq": 0,
+      "give_kind_id": "boat-stop",
+      "count": 1,
+      "host": "Quay",
+      "zone": "boarding lip",
+      "actor": "Raft-master",
+      "binding": "travel",
+      "verify": "Board to Thorn for 15 gold and return. Keep dry arrival and rope clearance.",
+      "status": "open"
+    },
+    {
+      "seq": 1,
+      "give_kind_id": "trader-general",
+      "count": 1,
+      "host": "CarversYard",
+      "zone": "shop counter",
+      "actor": "Carver family",
+      "binding": "JobMerchantFaction",
+      "verify": "Trade carved rings, amulets, hides, picks and chisels. Turn away from the hoist before bartering.",
+      "status": "open"
+    },
+    {
+      "seq": 2,
+      "give_kind_id": "trader-blacksmith",
+      "count": 1,
+      "host": "Forge",
+      "zone": "cold counter",
+      "actor": "Gam-Meesh",
+      "binding": "JobBlacksmithFaction",
+      "verify": "Trade tools, weapons, hide armour and Coldbrine salt while another worker clears the forge.",
+      "status": "open"
+    },
+    {
+      "seq": 3,
+      "give_kind_id": "forge",
+      "count": 1,
+      "host": "Forge",
+      "zone": "hot bay",
+      "actor": "Gam-Meesh",
+      "binding": "forge",
+      "verify": "Make an eligible item. Verify recipe gate, bellows and release.",
+      "status": "open"
+    },
+    {
+      "seq": 4,
+      "give_kind_id": "anvil",
+      "count": 1,
+      "host": "Forge",
+      "zone": "striking face",
+      "actor": "Gam-Meesh",
+      "binding": "forge",
+      "verify": "Verify the anvil is usable in the forge animation. Sweep the hammer and verify the work surface.",
+      "status": "open"
+    },
+    {
+      "seq": 5,
+      "give_kind_id": "grindstone",
+      "count": 1,
+      "host": "Forge",
+      "zone": "wheel bay",
+      "actor": "Smith",
+      "binding": "grind",
+      "verify": "Temper a weapon. Check seated legs, rotation and rise.",
+      "status": "open"
+    },
+    {
+      "seq": 6,
+      "give_kind_id": "armour-workbench",
+      "count": 1,
+      "host": "Forge",
+      "zone": "bench bay",
+      "actor": "Smith",
+      "binding": "armour",
+      "verify": "Improve armour. Leave tool and elbow room.",
+      "status": "open"
+    },
+    {
+      "seq": 7,
+      "give_kind_id": "tanning-rack",
+      "count": 1,
+      "host": "HuntersHouse",
+      "zone": "outer hide yard",
+      "actor": "Hunter",
+      "binding": "tan",
+      "verify": "Work leather. Check stretching arms and unlocked access.",
+      "status": "open"
+    },
+    {
+      "seq": 8,
+      "give_kind_id": "trader-apothecary",
+      "count": 1,
+      "host": "SapSeller",
+      "zone": "sales ledge",
+      "actor": "Sap-seller",
+      "binding": "JobApothecaryFaction",
+      "verify": "Offer potions and jungle ingredients while a customer uses the lab.",
+      "status": "open"
+    },
+    {
+      "seq": 9,
+      "give_kind_id": "alchemy-lab",
+      "count": 1,
+      "host": "SapSeller",
+      "zone": "preparation room",
+      "actor": "Apothecary",
+      "binding": "alchemy",
+      "verify": "Brew a potion. Keep the ingress clear of the counter.",
+      "status": "open"
+    },
+    {
+      "seq": 10,
+      "give_kind_id": "trader-spells",
+      "count": 1,
+      "host": "TreeMindersHall",
+      "zone": "public stall",
+      "actor": "Pupil",
+      "binding": "JobSpellFaction",
+      "verify": "Expert Alteration and Adept Restoration. Check Stoneflesh, Ironflesh, Ebonyflesh, Gravel, Rock Blast, Stalagmite and Boulder. Recheck after Cardruhn.",
+      "status": "open"
+    },
+    {
+      "seq": 11,
+      "give_kind_id": "trainer",
+      "count": 1,
+      "host": "TreeMindersHall",
+      "zone": "training alcove and Hist ring",
+      "actor": "Akeeta-Sul",
+      "binding": "trainer",
+      "verify": "Expert Alteration. Verify cost and rank cap with a student beside the minder.",
+      "status": "open"
+    },
+    {
+      "seq": 12,
+      "give_kind_id": "trainer",
+      "count": 1,
+      "host": "Forge",
+      "zone": "cold teaching edge",
+      "actor": "Gam-Meesh",
+      "binding": "trainer",
+      "verify": "Journeyman Smithing. Verify rank cap without blocking the lane.",
+      "status": "open"
+    },
+    {
+      "seq": 13,
+      "give_kind_id": "trader-innkeeper",
+      "count": 1,
+      "host": "QuayHouse",
+      "zone": "front gallery",
+      "actor": "Innkeeper",
+      "binding": "JobInnkeeperFaction",
+      "verify": "Buy smoked fish, saltrice and fruit. Rent from the keeper.",
+      "status": "open"
+    },
+    {
+      "seq": 14,
+      "give_kind_id": "inn-room",
+      "count": 1,
+      "host": "QuayHouse",
+      "zone": "guest chamber",
+      "actor": "Renter",
+      "binding": "rent",
+      "verify": "One bed dedicated to rent. Test payment, rest, expiry and access past sleeping guests.",
+      "status": "open"
+    },
+    {
+      "seq": 15,
+      "give_kind_id": "cooking-pot",
+      "count": 1,
+      "host": "QuayHouse",
+      "zone": "hearth",
+      "actor": "Cook",
+      "binding": "pot",
+      "verify": "Cook food while another person passes. Verify pot and hearth do not overlap.",
+      "status": "open"
+    },
+    {
+      "seq": 16,
+      "give_kind_id": "shrine-blessing",
+      "count": 1,
+      "host": "HistSquare",
+      "zone": "carved ring",
+      "actor": "Shrine visitor",
+      "binding": "blessing",
+      "verify": "Cure disease and grant Fortify Heavy Armor for eight hours. Verify targeting independently of the Hist.",
+      "status": "open"
+    },
+    {
+      "seq": 17,
+      "give_kind_id": "communion",
+      "count": 1,
+      "host": "TreeMindersHall",
+      "zone": "minder and Hist",
+      "actor": "Akeeta-Sul",
+      "binding": "communion",
+      "verify": "After the cut is repaired, grant Stone Skin once. Verify the 60 second armour effect and prevent repeat grants after reload.",
+      "status": "open"
+    },
+    {
+      "seq": 18,
+      "give_kind_id": "rootworm-stop",
+      "count": 1,
+      "host": "RootLanding",
+      "zone": "dry rim",
+      "actor": "Pupil",
+      "binding": "travel",
+      "verify": "Ride to Helstrom for 25 gold and return. Check MN07 transfer and the pupil’s stall schedule.",
+      "status": "open"
+    }
+  ],
+  "promises": [
+    {
+      "id": "p01",
+      "hosts": [
+        "Xanmeer"
+      ],
+      "intent": "Pyramid, summit shrine and four flights. Reconcile old single mesh dimensions, orientation and pool adjacency with the new design.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p02",
+      "hosts": [
+        "Xanmeer"
+      ],
+      "intent": "Carved portal, pillars, two busts and working door. Use the paired front stairs as the visual frame.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p03",
+      "hosts": [
+        "Xanmeer"
+      ],
+      "intent": "Link council, old foundations and sealed cut with a tested return.",
+      "status": "open"
+    },
+    {
+      "id": "p04",
+      "hosts": [
+        "HistSquare",
+        "MarketStair"
+      ],
+      "intent": "Raised plaza and principal stair. Recover dimensions from the new composition.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p05",
+      "hosts": [
+        "HistSquare"
+      ],
+      "intent": "Sleeping Hist and working blessing ring.",
+      "status": "open"
+    },
+    {
+      "id": "p06",
+      "hosts": [
+        "TreeMindersHall"
+      ],
+      "intent": "Branch, teaching and sight of the tree.",
+      "status": "open"
+    },
+    {
+      "id": "p07",
+      "hosts": [
+        "ElderWest",
+        "ElderEast",
+        "MasonWest",
+        "MasonEast",
+        "QuarryHouse",
+        "GamMeeshHouse",
+        "HuntersHouse",
+        "CaravanHouse",
+        "TreeMindersHall",
+        "SapSeller"
+      ],
+      "intent": "Joined homes, room and private sleeping provision per household.",
+      "status": "open"
+    },
+    {
+      "id": "p08",
+      "hosts": [
+        "MarketStair",
+        "Quay",
+        "MasonsLane"
+      ],
+      "intent": "Continuous solid flights across trading and working terraces.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p09",
+      "hosts": [
+        "LowerMarket",
+        "Forge",
+        "CarversYard"
+      ],
+      "intent": "Open fronts for all three trades.",
+      "status": "open"
+    },
+    {
+      "id": "p10",
+      "hosts": [
+        "Quay"
+      ],
+      "intent": "Raft and boarding host on the eastern frontage.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p11",
+      "hosts": [
+        "CarversYard",
+        "Cargo"
+      ],
+      "intent": "Shop and stone stacks beside transport.",
+      "status": "open"
+    },
+    {
+      "id": "p12",
+      "hosts": [
+        "Forge"
+      ],
+      "intent": "Smith, trainer and all four work functions. Follow the higher smoke terrace.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p13",
+      "hosts": [
+        "HuntersHouse"
+      ],
+      "intent": "Outdoor hide work.",
+      "status": "open"
+    },
+    {
+      "id": "p14",
+      "hosts": [
+        "SapSeller"
+      ],
+      "intent": "Ingredients and functioning lab.",
+      "status": "open"
+    },
+    {
+      "id": "p15",
+      "hosts": [
+        "TreeMindersHall"
+      ],
+      "intent": "Pupil’s spell trade under the portico.",
+      "status": "open"
+    },
+    {
+      "id": "p16",
+      "hosts": [
+        "QuayHouse"
+      ],
+      "intent": "Lodging, food and cooking.",
+      "status": "open"
+    },
+    {
+      "id": "p17",
+      "hosts": [
+        "RootLanding"
+      ],
+      "intent": "Helstrom call at bubbling mud ring.",
+      "replan": true,
+      "status": "open"
+    },
+    {
+      "id": "p18",
+      "hosts": [
+        "Xanmeer",
+        "TreeMindersHall",
+        "HistSquare"
+      ],
+      "intent": "Repair deed and single award.",
+      "status": "open"
+    },
+    {
+      "id": "p19",
+      "hosts": [
+        "Xanmeer"
+      ],
+      "intent": "Older Velothi and Ayleid fabric under Argonian piers.",
+      "status": "open"
+    },
+    {
+      "id": "p20",
+      "hosts": [
+        "HistSquare"
+      ],
+      "intent": "Use dialogue for the sleeping sapling’s ancestry.",
+      "status": "open"
+    },
+    {
+      "id": "p21",
+      "hosts": [
+        "ThornCauseway"
+      ],
+      "intent": "Elders’ watch at the low lintel.",
+      "status": "open"
+    },
+    {
+      "id": "p22",
+      "hosts": [
+        "Xanmeer",
+        "QuayHouse"
+      ],
+      "intent": "Council and tavern music in the appropriate cells.",
+      "status": "open"
+    },
+    {
+      "id": "p23",
+      "hosts": [
+        "TreeMindersHall"
+      ],
+      "intent": "Hear Ayiin, Oxayo and Tselan dreams and Guxal clutch concerns.",
+      "status": "open"
+    },
+    {
+      "id": "p24",
+      "hosts": [
+        "Quay",
+        "Cargo"
+      ],
+      "intent": "Xanuc stone transfer landing.",
+      "status": "open"
+    },
+    {
+      "id": "p25",
+      "hosts": [
+        "CarversYard"
+      ],
+      "intent": "Lost cart enquiry through the family.",
+      "status": "open"
+    },
+    {
+      "id": "p26",
+      "hosts": [
+        "QuayHouse"
+      ],
+      "intent": "Visiting buyer seeking a welkynd stone.",
+      "status": "open"
+    },
+    {
+      "id": "p27",
+      "hosts": [
+        "WestWay"
+      ],
+      "intent": "Sarpa warning from the local watch.",
+      "status": "open"
+    },
+    {
+      "id": "p28",
+      "hosts": [
+        "CarversYard",
+        "LowerMarket"
+      ],
+      "intent": "Cloth and tools for buyers from Tselan.",
+      "status": "open"
+    },
+    {
+      "id": "p29",
+      "hosts": [
+        "MasonWest",
+        "QuarryHouse"
+      ],
+      "intent": "Family chisel request and crew working Kaochalit.",
+      "status": "open"
+    },
+    {
+      "id": "p30",
+      "hosts": [
+        "CaravanHouse"
+      ],
+      "intent": "Account ledger, lost escort and surviving families.",
+      "status": "open"
+    },
+    {
+      "id": "p31",
+      "hosts": [
+        "CarversYard",
+        "QuayHouse",
+        "Cargo"
+      ],
+      "intent": "Thorn trade from loading to lodging.",
+      "status": "open"
+    },
+    {
+      "id": "p32",
+      "hosts": [
+        "TreeMindersHall",
+        "QuayHouse"
+      ],
+      "intent": "Tell Ysan’s founding through relatives.",
+      "status": "open"
+    }
+  ],
+  "signs": [
+    {
+      "host": "Xanmeer",
+      "mark": "XanmeerBanner01",
+      "count": 2
+    },
+    {
+      "host": "TreeMindersHall",
+      "mark": "ArgoniaSignDiscSpells",
+      "count": 1
+    },
+    {
+      "host": "Forge",
+      "mark": "ArgoniaSignDiscSmith",
+      "count": 1
+    },
+    {
+      "host": "HuntersHouse",
+      "mark": "00GV_Banner01",
+      "count": 1
+    },
+    {
+      "host": "SapSeller",
+      "mark": "ArgoniaSignDiscSap",
+      "count": 1
+    },
+    {
+      "host": "SapSeller",
+      "mark": "pending-reed-sap",
+      "count": 1
+    },
+    {
+      "host": "LowerMarket",
+      "mark": "ALPAClutterFlagLine01",
+      "count": 1
+    },
+    {
+      "host": "LowerMarket",
+      "mark": "ArgoniaSignDiscTrader",
+      "count": 1
+    },
+    {
+      "host": "QuayHouse",
+      "mark": "ArgoniaSignDiscLodge",
+      "count": 1
+    },
+    {
+      "host": "CarversYard",
+      "mark": "ArgoniaSignDiscTrader",
+      "count": 1
+    },
+    {
+      "host": "WestWay",
+      "mark": "00GV_ArgonianTotem01",
+      "count": 1
+    },
+    {
+      "host": "ThornCauseway",
+      "mark": "00GV_ArgonianTotem01",
+      "count": 1
+    }
+  ],
+  "faction_banner": {
+    "host": "TreeMindersHall",
+    "socket": "entry",
+    "space": "TsonacTreeMindersHall",
+    "edid": "ArgoniaBannerSiseiXul",
+    "key": "ArgoniaOwn.esp:00D015",
+    "operator": "The Sisei-Xul",
+    "count": 1,
+    "bind": false,
+    "reason": "Local runner specifies the hall. Banner catalogue placement description omits Tsonac. Verify approval and winning cream-on-teal asset before binding."
+  },
+  "routes": [
+    {
+      "host": "Quay",
+      "mode": "boat",
+      "peer": "thorn",
+      "fare": 15,
+      "hours": 1
+    },
+    {
+      "host": "RootLanding",
+      "mode": "rootworm",
+      "peer": "helstrom",
+      "fare": 25,
+      "hours": 1
+    }
+  ],
+  "stages": [
+    {
+      "source": "MN07",
+      "hosts": [
+        "RootLanding",
+        "Quay",
+        "BankWalk"
+      ],
+      "check": "Helstrom to Thorn transfer, both directions and after dark. One travelling pupil handles calls and spell sales. Test stall absence and return."
+    },
+    {
+      "source": "Sisei-Xul 4",
+      "hosts": [
+        "TreeMindersHall",
+        "HistSquare",
+        "WestWay"
+      ],
+      "check": "Stoneflesh instruction, trip to Tselan and return of the welkynd stone for 150 gold. The breached Velothi chamber belongs to Tselan. Keep its objective separate from the cut under Tsonac."
+    },
+    {
+      "source": "Sisei-Xul 6",
+      "hosts": [
+        "Forge"
+      ],
+      "check": "Gate grave-iron crafting at the stage. Sell Coldbrine salt. Verify three spikes, each two iron ingots and one salt pile, then travel to Balormaak."
+    },
+    {
+      "source": "Communion",
+      "hosts": [
+        "Xanmeer",
+        "TreeMindersHall",
+        "HistSquare"
+      ],
+      "check": "Test locked access, key, threat clearance, return through both hall levels, stone replacement and single reward. Reserve two states of the stone. Suppress duplicates after reload."
+    },
+    {
+      "source": "Cardruhn 6",
+      "hosts": [
+        "TreeMindersHall",
+        "HistSquare",
+        "WestWay"
+      ],
+      "check": "Move Akeeta-Sul to Tselan with the story. Surviving witness refuses training and her trade. Death removes her and brings local bounty. Reconcile pupil trade, key, communion and absence before enabling either outcome."
+    },
+    {
+      "source": "Cardruhn ending",
+      "hosts": [
+        "TreeMindersHall",
+        "Forge"
+      ],
+      "check": "Test Sisei-Xul hostility and training refusal, both endings. Keep ordinary road, inn and travel permissions independently reviewed."
+    },
+    {
+      "source": "Chainbreakers 6",
+      "hosts": [
+        "Quay",
+        "ThornCauseway"
+      ],
+      "check": "Free Romi-Tei’s son at Thornway Watch before enabling his fair-price rope cart role here. Test the later Brethren lead. No local prison."
+    }
+  ],
+  "vegetation": [
+    {
+      "role": "sleeping-hist",
+      "host": "HistSquare",
+      "supplier": "integration",
+      "stock": "owned",
+      "test": "Measure roots and canopy before ring fit. One young tree. No glow, sap pool or torchbugs. Keep blessing target, seating and perimeter circulation clear."
+    },
+    {
+      "role": "general-flora",
+      "host": "city",
+      "supplier": "integration",
+      "stock": "owned",
+      "test": "Use existing Skyrim and mod trees, ferns, marsh plants and vines. Check foliage bounds, alpha cost, path clearance, weather and distance changes."
+    },
+    {
+      "role": "fitted-growth",
+      "host": "city",
+      "supplier": "kit",
+      "stock": "conditional",
+      "test": "Only for an attachment that owned stock cannot fit, e.g. roots following carved drain lips. Verify actual host, card coverage and Skyrim near and distant costs."
+    }
+  ]
+}

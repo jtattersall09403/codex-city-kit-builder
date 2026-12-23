@@ -1,0 +1,3770 @@
+{
+ "terrain": "d64715c402623b6570b108783ed92d4a751305754d2e39b6b8c888feec249295",
+ "fits": {
+  "shelf+0.000": {
+   "water": 0.0,
+   "bank": {
+    "originEN": [
+     37,
+     0
+    ],
+    "foundation": [
+     -1.2062499999999998,
+     -0.6570223402976989
+    ],
+    "upperWalk": [
+     -0.9267857670783997,
+     -0.6570223402976989
+    ],
+    "berth": [
+     -1.387634885430336,
+     -1.1594643640518187
+    ],
+    "pileBeds": [
+     [
+      -1.174324291724205,
+      -1.1487295026156903
+     ],
+     [
+      -1.1743242917242047,
+      -1.1534154430812595
+     ]
+    ],
+    "bed": -1.76
+   },
+   "pileEmbedMin": 0.5856757082757951,
+   "triangles": [
+    19688,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.468,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.201,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.3315,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.20100000000000007,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.20100000000000007,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.344,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.172,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     1.0,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.828,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6559999999999999,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.484,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.518,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.43133333333333335,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.3446666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.258,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.183,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.19,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19688,
+     "clearanceHits": {},
+     "positiveControls": [
+      790,
+      74
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.3272,
+       1.1574,
+       0.9844,
+       0.8133,
+       0.6402,
+       0.4685,
+       0.4675,
+       0.4989,
+       0.4094,
+       0.3247,
+       0.2388,
+       0.1598,
+       0.1603
+      ],
+      [
+       1.4994,
+       1.3271,
+       1.154,
+       0.9838,
+       0.8111,
+       0.64,
+       0.4667,
+       0.4675,
+       0.4968,
+       0.4095,
+       0.3259,
+       0.2376,
+       0.1322,
+       0.1322
+      ],
+      [
+       1.4995,
+       1.3269,
+       1.1539,
+       0.9824,
+       0.811,
+       0.6412,
+       0.4662,
+       0.4663,
+       0.4974,
+       0.4099,
+       0.3259,
+       0.2399,
+       0.1603,
+       0.1609
+      ]
+     ],
+     "maxStep": 0.17502,
+     "rubbingContactMm": [
+      6.04,
+      6.495,
+      6.896,
+      7.848,
+      7.885,
+      7.664
+     ],
+     "draught": 0.13552312552928925,
+     "underKeelMin": 1.0239412784576416
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.327,
+       1.1576,
+       0.9843,
+       0.8138,
+       0.6416,
+       0.4687,
+       0.4676,
+       0.5009,
+       0.4151,
+       0.3278,
+       0.242,
+       0.1598,
+       0.1604
+      ],
+      [
+       1.4982,
+       1.3269,
+       1.157,
+       0.984,
+       0.8134,
+       0.6417,
+       0.469,
+       0.4681,
+       0.5006,
+       0.4147,
+       0.3276,
+       0.2422,
+       0.1322,
+       0.1322
+      ],
+      [
+       1.4982,
+       1.3268,
+       1.1566,
+       0.9835,
+       0.8133,
+       0.6415,
+       0.4685,
+       0.4686,
+       0.5003,
+       0.4145,
+       0.3278,
+       0.2423,
+       0.1603,
+       0.1611
+      ]
+     ],
+     "maxStep": 0.17334,
+     "rubbingContactMm": [
+      1.088,
+      4.313,
+      10.064,
+      3.422,
+      1.887,
+      7.589
+     ],
+     "draught": 0.13492774963378906,
+     "underKeelMin": 1.0245366096496582
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ],
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ],
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ]
+     ],
+     "maxStep": 0.172,
+     "collisionFloorRays": 6732,
+     "draught": 0.1289999932050705,
+     "underKeelMin": 1.0304644107818604
+    }
+   },
+   "renders": {
+    "near": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       -5.44,
+       9.38,
+       3.68
+      ],
+      [
+       0,
+       2.26,
+       0.69
+      ],
+      41.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 188574,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 69037,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 36049,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 26689,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 3015,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1539,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 2975,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 21397,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 5899,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 2867,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 18852,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 255,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "0ad77c919140cedf8798efdcd0a48e650299b972702da4380477bc80b7aa81bd"
+    },
+    "grey": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "view": [
+      [
+       -5.44,
+       9.38,
+       3.68
+      ],
+      [
+       0,
+       2.26,
+       0.69
+      ],
+      41.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": true,
+     "covered": 188574,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "cc18ebbd1927a3b7005615a2a35459ab56feca9849f76fc83141c97739d20f64"
+    },
+    "mid": {
+     "triangles": 3116,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "0d37d775a34dd9df34257e3f084ca407eb25498e214fa15e87e9e974d86bf266",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       -5.44,
+       9.38,
+       3.68
+      ],
+      [
+       0,
+       2.26,
+       0.69
+      ],
+      41.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 1,
+     "grey": false,
+     "covered": 189476,
+     "reverse": 1,
+     "materials": {
+      "basalt": {
+       "pixels": 71061,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 36204,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 26490,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 2882,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1591,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "drift": {
+       "pixels": 22554,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 5269,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 3213,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 19051,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "endgrain": {
+       "pixels": 937,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+       "pixels": 224,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "9575b46b0a3c27f4a25e4d7617565b89b4d7265ed20b778ded18478f51688e33"
+    },
+    "tie": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       2.76,
+       4.45,
+       1.13
+      ],
+      [
+       0.83,
+       3.09,
+       0.45
+      ],
+      38.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 456426,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 63964,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 43588,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 116653,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 3176,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1283,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 6491,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 82835,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 34432,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 23821,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 78447,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 1736,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "83eb200109c53a69d4d4ca5973d686d082a1457495abcc61cb093094d4d45cc2"
+    },
+    "tie-grey": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "view": [
+      [
+       2.76,
+       4.45,
+       1.13
+      ],
+      [
+       0.83,
+       3.09,
+       0.45
+      ],
+      38.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": true,
+     "covered": 456426,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "350c2c79b3d230dc3e236787610e86966162b6f9863b2620f710ea1b392a5610"
+    },
+    "steps": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       -2.45,
+       -2.85,
+       3.6
+      ],
+      [
+       0.1,
+       1.15,
+       1.04
+      ],
+      32.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 279276,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 57714,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 179489,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 17592,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 5215,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 489,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 865,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 7684,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 2019,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 417,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 7781,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 11,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "386c997c8941b47445ce0f4c104df5b08121ee038011eed8593fd42a47280937"
+    },
+    "fender": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "view": [
+      [
+       2.23,
+       4.16,
+       -0.54
+      ],
+      [
+       0.95,
+       3.2,
+       0.04
+      ],
+      34.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": true,
+     "covered": 517287,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "image": "766b64a716ca1f9d528a2287235c5e8a357bc81570c664765eda7129d781e391"
+    },
+    "bed": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       5.75,
+       3.83,
+       0.03
+      ],
+      [
+       0,
+       1.65,
+       0.28
+      ],
+      24.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 195104,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 156458,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 10127,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 6019,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 3639,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1832,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 7505,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 3300,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 3248,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 2785,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "iron": {
+       "pixels": 191,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "image": "01de61bfea87d29ec80afd6c0764a96c40747949542dcf9a44e697bce3182c58"
+    },
+    "study": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       4.68,
+       9.32,
+       3.43
+      ],
+      [
+       0,
+       2.66,
+       0.66
+      ],
+      52.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 309985,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 91965,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 62597,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 47749,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 5028,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 2696,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 5007,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 43030,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 11078,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 4946,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 35425,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 464,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "3dbda6c4f1df7ade6d21548e5e35591ed9474361a243d1a7fe5f30478dac80f5"
+    },
+    "study-grey": {
+     "triangles": 19688,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "79601a5b00805e2b6fad175680efa2443e2f6b2a14f0f188b3bb613ba4e9b653",
+     "view": [
+      [
+       4.68,
+       9.32,
+       3.43
+      ],
+      [
+       0,
+       2.66,
+       0.66
+      ],
+      52.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": true,
+     "covered": 309985,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "b3aa7e8fd29d857e24391b128b3ff5b89e073666e546b9918a3bbd611b681cd7"
+    },
+    "study-mid": {
+     "triangles": 3116,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "d0a6ca32e7fccbdb9a9f945e5c751ec88b5b7e85d06c51b861ccd794d478b75d",
+     "mesh": "0d37d775a34dd9df34257e3f084ca407eb25498e214fa15e87e9e974d86bf266",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       4.68,
+       9.32,
+       3.43
+      ],
+      [
+       0,
+       2.66,
+       0.66
+      ],
+      52.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 1,
+     "grey": false,
+     "covered": 310505,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 94746,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 62745,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 47462,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 4825,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 2817,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "drift": {
+       "pixels": 44328,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 10176,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 5467,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 35894,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "endgrain": {
+       "pixels": 1635,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+       "pixels": 410,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.0,
+     "image": "17730dc0be59a151e0b3ef8622f6f0473423638c77aecd001d8d02d23fa79d71"
+    }
+   },
+   "SSE": [
+    {
+     "stem": "ARGGidArnesianLanding_soil_tsonac",
+     "shapes": 11,
+     "vertices": 24270,
+     "triangles": 19688,
+     "collision": 240,
+     "minUV2": 1.3738870620727539e-05,
+     "bytes": 902194,
+     "paint": {
+      "basalt": 175,
+      "freestone": 180,
+      "patina": 154,
+      "ironred": 1102,
+      "malachite": 200,
+      "endgrain": 139,
+      "drift": 139,
+      "cord": 146,
+      "oak": 89,
+      "wicker": 119,
+      "iron": 85
+     },
+     "verifiedCorners": 59064
+    },
+    {
+     "stem": "ARGGidArnesianLanding_soil_tsonac_lod_0",
+     "shapes": 11,
+     "vertices": 6154,
+     "triangles": 3116,
+     "collision": 0,
+     "minUV2": 0.00019594281911849976,
+     "bytes": 219883,
+     "paint": {
+      "basalt": 119,
+      "freestone": 145,
+      "patina": 98,
+      "ironred": 609,
+      "malachite": 82,
+      "drift": 112,
+      "cord": 121,
+      "oak": 57,
+      "wicker": 87,
+      "endgrain": 72,
+      "iron": 38
+     },
+     "verifiedCorners": 9348
+    }
+   ],
+   "masterTriangles": 830346
+  },
+  "shelf-0.045": {
+   "water": -0.045,
+   "bank": {
+    "originEN": [
+     37,
+     0
+    ],
+    "foundation": [
+     -1.2062499999999998,
+     -0.6570223402976989
+    ],
+    "upperWalk": [
+     -0.9267857670783997,
+     -0.6570223402976989
+    ],
+    "berth": [
+     -1.387634885430336,
+     -1.1594643640518187
+    ],
+    "pileBeds": [
+     [
+      -1.174324291724205,
+      -1.1487295026156903
+     ],
+     [
+      -1.1743242917242047,
+      -1.1534154430812595
+     ]
+    ],
+    "bed": -1.76
+   },
+   "pileEmbedMin": 0.5856757082757951,
+   "triangles": [
+    19695,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.42300000000000004,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.28650000000000003,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     0.92,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     0.92,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.15600000000000003,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     0.92,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     0.92,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.15600000000000003,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.3365,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.157,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     0.9775,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.798,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6185,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.43900000000000006,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.47300000000000003,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.38633333333333336,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.2996666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.21300000000000002,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.138,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.14500000000000002,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19695,
+     "clearanceHits": {},
+     "positiveControls": [
+      790,
+      75
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.32,
+       1.1422,
+       0.9612,
+       0.7832,
+       0.6028,
+       0.4231,
+       0.4235,
+       0.4524,
+       0.368,
+       0.2821,
+       0.1929,
+       0.1148,
+       0.1152
+      ],
+      [
+       1.4994,
+       1.3198,
+       1.1393,
+       0.9603,
+       0.782,
+       0.6022,
+       0.4217,
+       0.4232,
+       0.4512,
+       0.3687,
+       0.2814,
+       0.1929,
+       0.0876,
+       0.087
+      ],
+      [
+       1.4995,
+       1.3194,
+       1.1391,
+       0.9595,
+       0.7815,
+       0.6046,
+       0.4215,
+       0.4212,
+       0.4535,
+       0.3663,
+       0.2811,
+       0.1949,
+       0.1151,
+       0.1162
+      ]
+     ],
+     "maxStep": 0.18309,
+     "rubbingContactMm": [
+      7.981,
+      7.762,
+      7.532,
+      9.599,
+      9.613,
+      9.714
+     ],
+     "draught": 0.13520869612693787,
+     "underKeelMin": 0.9792556762695312
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.3196,
+       1.1425,
+       0.9614,
+       0.7836,
+       0.6049,
+       0.4233,
+       0.4238,
+       0.4562,
+       0.3702,
+       0.2828,
+       0.197,
+       0.1148,
+       0.1152
+      ],
+      [
+       1.4982,
+       1.3194,
+       1.1417,
+       0.961,
+       0.7835,
+       0.6051,
+       0.4229,
+       0.4234,
+       0.4561,
+       0.3699,
+       0.2823,
+       0.1972,
+       0.0875,
+       0.087
+      ],
+      [
+       1.4982,
+       1.3193,
+       1.1415,
+       0.961,
+       0.7833,
+       0.6048,
+       0.4227,
+       0.4229,
+       0.4558,
+       0.3697,
+       0.2825,
+       0.1973,
+       0.1149,
+       0.116
+      ]
+     ],
+     "maxStep": 0.18222,
+     "rubbingContactMm": [
+      2.702,
+      2.646,
+      8.366,
+      3.942,
+      1.381,
+      7.079
+     ],
+     "draught": 0.13488122820854187,
+     "underKeelMin": 0.9795831441879272
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ],
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ],
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ]
+     ],
+     "maxStep": 0.1795,
+     "collisionFloorRays": 6732,
+     "draught": 0.1289999932050705,
+     "underKeelMin": 0.985464334487915
+    }
+   },
+   "renders": {}
+  },
+  "shelf+0.050": {
+   "water": 0.05,
+   "bank": {
+    "originEN": [
+     37,
+     0
+    ],
+    "foundation": [
+     -1.2062499999999998,
+     -0.6570223402976989
+    ],
+    "upperWalk": [
+     -0.9267857670783997,
+     -0.6570223402976989
+    ],
+    "berth": [
+     -1.387634885430336,
+     -1.1594643640518187
+    ],
+    "pileBeds": [
+     [
+      -1.174324291724205,
+      -1.1487295026156903
+     ],
+     [
+      -1.1743242917242047,
+      -1.1534154430812595
+     ]
+    ],
+    "bed": -1.76
+   },
+   "pileEmbedMin": 0.5856757082757951,
+   "triangles": [
+    19680,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.518,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.251,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.3815,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.2510000000000001,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.2510000000000001,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.3523333333333334,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.1886666666666668,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     1.025,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.8613333333333334,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6976666666666668,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.534,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.5680000000000001,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.4813333333333334,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.3946666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.30800000000000005,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.23299999999999998,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.24,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19680,
+     "clearanceHits": {},
+     "positiveControls": [
+      780,
+      72
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.3352,
+       1.1742,
+       1.0094,
+       0.848,
+       0.6824,
+       0.5176,
+       0.5169,
+       0.5493,
+       0.461,
+       0.3749,
+       0.2898,
+       0.2102,
+       0.2102
+      ],
+      [
+       1.4994,
+       1.3352,
+       1.1707,
+       1.0095,
+       0.8441,
+       0.683,
+       0.5177,
+       0.5181,
+       0.549,
+       0.4609,
+       0.3741,
+       0.29,
+       0.1825,
+       0.1827
+      ],
+      [
+       1.4995,
+       1.335,
+       1.1711,
+       1.0081,
+       0.844,
+       0.6829,
+       0.5177,
+       0.5172,
+       0.5489,
+       0.4597,
+       0.3754,
+       0.2916,
+       0.211,
+       0.2114
+      ]
+     ],
+     "maxStep": 0.16561,
+     "rubbingContactMm": [
+      7.095,
+      6.34,
+      5.422,
+      8.863,
+      7.396,
+      5.537
+     ],
+     "draught": 0.1343691051006317,
+     "underKeelMin": 1.075095295906067
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.3353,
+       1.1744,
+       1.009,
+       0.8483,
+       0.6834,
+       0.5176,
+       0.517,
+       0.5502,
+       0.4647,
+       0.378,
+       0.2918,
+       0.2101,
+       0.2101
+      ],
+      [
+       1.4982,
+       1.3352,
+       1.1743,
+       1.0091,
+       0.8481,
+       0.6838,
+       0.5174,
+       0.5167,
+       0.55,
+       0.4645,
+       0.3779,
+       0.292,
+       0.1823,
+       0.1825
+      ],
+      [
+       1.4982,
+       1.3351,
+       1.1741,
+       1.0087,
+       0.8476,
+       0.6835,
+       0.5173,
+       0.5164,
+       0.55,
+       0.4645,
+       0.3781,
+       0.2922,
+       0.2111,
+       0.2114
+      ]
+     ],
+     "maxStep": 0.16634,
+     "rubbingContactMm": [
+      1.624,
+      3.903,
+      9.816,
+      1.288,
+      4.25,
+      9.997
+     ],
+     "draught": 0.13399259746074677,
+     "underKeelMin": 1.0754717588424683
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ],
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ],
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ]
+     ],
+     "maxStep": 0.16367,
+     "collisionFloorRays": 6732,
+     "draught": 0.1290000081062317,
+     "underKeelMin": 1.0804643630981445
+    }
+   },
+   "renders": {}
+  },
+  "bank+0.000": {
+   "water": 0.0,
+   "bank": {
+    "originEN": [
+     33,
+     -5
+    ],
+    "foundation": [
+     -0.7344364261627195,
+     3.8852119922637995
+    ],
+    "upperWalk": [
+     -0.5276785910129547,
+     3.8852119922637995
+    ],
+    "berth": [
+     -0.952463421446085,
+     -0.4685837045907974
+    ],
+    "pileBeds": [
+     [
+      -0.7130449596734045,
+      -0.679852965764463
+     ],
+     [
+      -0.5194981406128406,
+      -0.4937152292673587
+     ]
+    ],
+    "bed": -1.29
+   },
+   "pileEmbedMin": 0.5769550403265955,
+   "triangles": [
+    19674,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.468,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.201,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.201,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.3315,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.20100000000000007,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     0.9650000000000001,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.20100000000000007,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.344,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.172,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     1.0,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.828,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6559999999999999,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.484,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.518,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.43133333333333335,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.3446666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.258,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.183,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.19,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19674,
+     "clearanceHits": {},
+     "positiveControls": [
+      780,
+      74
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.3272,
+       1.1574,
+       0.9844,
+       0.8133,
+       0.6402,
+       0.4685,
+       0.4675,
+       0.4989,
+       0.4094,
+       0.3247,
+       0.2388,
+       0.1598,
+       0.1603
+      ],
+      [
+       1.4994,
+       1.3271,
+       1.154,
+       0.9838,
+       0.8111,
+       0.64,
+       0.4667,
+       0.4675,
+       0.4968,
+       0.4095,
+       0.3259,
+       0.2376,
+       0.1322,
+       0.1322
+      ],
+      [
+       1.4995,
+       1.3269,
+       1.1539,
+       0.9824,
+       0.811,
+       0.6412,
+       0.4662,
+       0.4663,
+       0.4974,
+       0.4099,
+       0.3259,
+       0.2399,
+       0.1603,
+       0.1609
+      ]
+     ],
+     "maxStep": 0.17502,
+     "rubbingContactMm": [
+      6.04,
+      6.495,
+      6.896,
+      7.848,
+      7.885,
+      7.664
+     ],
+     "draught": 0.13552312552928925,
+     "underKeelMin": 0.3330605626106262
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.327,
+       1.1576,
+       0.9843,
+       0.8138,
+       0.6416,
+       0.4687,
+       0.4676,
+       0.5009,
+       0.4151,
+       0.3278,
+       0.242,
+       0.1598,
+       0.1604
+      ],
+      [
+       1.4982,
+       1.3269,
+       1.157,
+       0.984,
+       0.8134,
+       0.6417,
+       0.469,
+       0.4681,
+       0.5006,
+       0.4147,
+       0.3276,
+       0.2422,
+       0.1322,
+       0.1322
+      ],
+      [
+       1.4982,
+       1.3268,
+       1.1566,
+       0.9835,
+       0.8133,
+       0.6415,
+       0.4685,
+       0.4686,
+       0.5003,
+       0.4145,
+       0.3278,
+       0.2423,
+       0.1603,
+       0.1611
+      ]
+     ],
+     "maxStep": 0.17334,
+     "rubbingContactMm": [
+      1.088,
+      4.313,
+      10.064,
+      3.422,
+      1.887,
+      7.589
+     ],
+     "draught": 0.13492774963378906,
+     "underKeelMin": 0.3336559534072876
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ],
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ],
+      [
+       1.5,
+       1.328,
+       1.156,
+       0.984,
+       0.812,
+       0.64,
+       0.468,
+       0.468,
+       0.503,
+       0.4163,
+       0.3297,
+       0.243,
+       0.155,
+       0.155
+      ]
+     ],
+     "maxStep": 0.172,
+     "collisionFloorRays": 6732,
+     "draught": 0.1289999932050705,
+     "underKeelMin": 0.33958369493484497
+    }
+   },
+   "renders": {}
+  },
+  "bank-0.045": {
+   "water": -0.045,
+   "bank": {
+    "originEN": [
+     33,
+     -5
+    ],
+    "foundation": [
+     -0.7344364261627195,
+     3.8852119922637995
+    ],
+    "upperWalk": [
+     -0.5276785910129547,
+     3.8852119922637995
+    ],
+    "berth": [
+     -0.952463421446085,
+     -0.4685837045907974
+    ],
+    "pileBeds": [
+     [
+      -0.7130449596734045,
+      -0.679852965764463
+     ],
+     [
+      -0.5194981406128406,
+      -0.4937152292673587
+     ]
+    ],
+    "bed": -1.29
+   },
+   "pileEmbedMin": 0.5769550403265955,
+   "triangles": [
+    19691,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.42300000000000004,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.15600000000000003,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.28650000000000003,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     0.92,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     0.92,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.15600000000000003,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     0.92,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     0.92,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.15600000000000003,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.3365,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.157,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     0.9775,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.798,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6185,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.43900000000000006,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.47300000000000003,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.38633333333333336,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.2996666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.21300000000000002,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.138,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.14500000000000002,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19691,
+     "clearanceHits": {},
+     "positiveControls": [
+      790,
+      75
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.32,
+       1.1422,
+       0.9612,
+       0.7832,
+       0.6028,
+       0.4231,
+       0.4235,
+       0.4524,
+       0.368,
+       0.2821,
+       0.1929,
+       0.1148,
+       0.1152
+      ],
+      [
+       1.4994,
+       1.3198,
+       1.1393,
+       0.9603,
+       0.782,
+       0.6022,
+       0.4217,
+       0.4232,
+       0.4512,
+       0.3687,
+       0.2814,
+       0.1929,
+       0.0876,
+       0.087
+      ],
+      [
+       1.4995,
+       1.3194,
+       1.1391,
+       0.9595,
+       0.7815,
+       0.6046,
+       0.4215,
+       0.4212,
+       0.4535,
+       0.3663,
+       0.2811,
+       0.1949,
+       0.1151,
+       0.1162
+      ]
+     ],
+     "maxStep": 0.18309,
+     "rubbingContactMm": [
+      7.981,
+      7.762,
+      7.532,
+      9.599,
+      9.613,
+      9.714
+     ],
+     "draught": 0.13520869612693787,
+     "underKeelMin": 0.28837502002716064
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.3196,
+       1.1425,
+       0.9614,
+       0.7836,
+       0.6049,
+       0.4233,
+       0.4238,
+       0.4562,
+       0.3702,
+       0.2828,
+       0.197,
+       0.1148,
+       0.1152
+      ],
+      [
+       1.4982,
+       1.3194,
+       1.1417,
+       0.961,
+       0.7835,
+       0.6051,
+       0.4229,
+       0.4234,
+       0.4561,
+       0.3699,
+       0.2823,
+       0.1972,
+       0.0875,
+       0.087
+      ],
+      [
+       1.4982,
+       1.3193,
+       1.1415,
+       0.961,
+       0.7833,
+       0.6048,
+       0.4227,
+       0.4229,
+       0.4558,
+       0.3697,
+       0.2825,
+       0.1973,
+       0.1149,
+       0.116
+      ]
+     ],
+     "maxStep": 0.18222,
+     "rubbingContactMm": [
+      2.702,
+      2.646,
+      8.366,
+      3.942,
+      1.381,
+      7.079
+     ],
+     "draught": 0.13488122820854187,
+     "underKeelMin": 0.28870248794555664
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ],
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ],
+      [
+       1.5,
+       1.3205,
+       1.141,
+       0.9615,
+       0.782,
+       0.6025,
+       0.423,
+       0.423,
+       0.458,
+       0.3713,
+       0.2847,
+       0.198,
+       0.11,
+       0.11
+      ]
+     ],
+     "maxStep": 0.1795,
+     "collisionFloorRays": 6732,
+     "draught": 0.1289999932050705,
+     "underKeelMin": 0.2945837080478668
+    }
+   },
+   "renders": {
+    "low": {
+     "triangles": 19691,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "316bc421ca2fce58e04d803740ae59feacf41d9ab8f00d44ab0c58428de9d1c2",
+     "mesh": "30247e5ac22976a721cb806748e0c48b807a05770a55a38a82d4d892a2dbfef4",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       -5.44,
+       9.38,
+       3.68
+      ],
+      [
+       0,
+       2.26,
+       0.69
+      ],
+      41.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 171830,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 51850,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 36170,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 26825,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 3005,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1541,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 2986,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 21436,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 5865,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 2878,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 19028,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 246,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": -0.045,
+     "image": "414e11f82f28f0ac68903076f6e1dd2cdc95b8f3b811d5970a73d072ac09d9ab"
+    }
+   }
+  },
+  "bank+0.050": {
+   "water": 0.05,
+   "bank": {
+    "originEN": [
+     33,
+     -5
+    ],
+    "foundation": [
+     -0.7344364261627195,
+     3.8852119922637995
+    ],
+    "upperWalk": [
+     -0.5276785910129547,
+     3.8852119922637995
+    ],
+    "berth": [
+     -0.952463421446085,
+     -0.4685837045907974
+    ],
+    "pileBeds": [
+     [
+      -0.7130449596734045,
+      -0.679852965764463
+     ],
+     [
+      -0.5194981406128406,
+      -0.4937152292673587
+     ]
+    ],
+    "bed": -1.29
+   },
+   "pileEmbedMin": 0.5769550403265955,
+   "triangles": [
+    19686,
+    3116
+   ],
+   "collisionBoxes": 20,
+   "maxEyeErrorMm": 0.118125511649154,
+   "sockets": [
+    [
+     "walk",
+     0.0,
+     -1.6,
+     1.5,
+     -1.5707963267948966
+    ],
+    [
+     "landing",
+     0.0,
+     3.15,
+     0.518,
+     1.5707963267948966
+    ],
+    [
+     "bitt",
+     -1.407,
+     3.261,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     -1.407,
+     4.693,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     3.261,
+     0.251,
+     0.0
+    ],
+    [
+     "bitt",
+     1.407,
+     4.693,
+     0.251,
+     0.0
+    ],
+    [
+     "step",
+     0.0,
+     3.488,
+     0.3815,
+     0.0
+    ],
+    [
+     "shoreBitt",
+     -1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     -1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     1.1949584498460475
+    ],
+    [
+     "eye",
+     -1.4069566417886368,
+     3.2611098803986605,
+     0.2510000000000001,
+     4.33655110343584
+    ],
+    [
+     "shoreBitt",
+     1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     0.0
+    ],
+    [
+     "eye",
+     1.48,
+     3.0759999999999996,
+     1.0150000000000001,
+     1.9466342037437456
+    ],
+    [
+     "eye",
+     1.4069566417886368,
+     3.2611098803986605,
+     0.2510000000000001,
+     5.088226857333539
+    ]
+   ],
+   "reservations": {
+    "stair0": [
+     0,
+     -0.8,
+     1.516,
+     1.8,
+     1.59,
+     2.33
+    ],
+    "stair1": [
+     0,
+     0.169,
+     1.3523333333333334,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair2": [
+     0,
+     0.507,
+     1.1886666666666668,
+     1.8,
+     0.328,
+     2.33
+    ],
+    "stair3": [
+     0,
+     0.845,
+     1.025,
+     1.8,
+     0.32799999999999996,
+     2.33
+    ],
+    "stair4": [
+     0,
+     1.183,
+     0.8613333333333334,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair5": [
+     0,
+     1.5210000000000001,
+     0.6976666666666668,
+     1.8,
+     0.32800000000000007,
+     2.33
+    ],
+    "stair6": [
+     0,
+     2.335,
+     0.534,
+     1.8,
+     1.2799999999999998,
+     2.33
+    ],
+    "shoe0": [
+     0,
+     3.0735,
+     0.5680000000000001,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe1": [
+     0,
+     3.2605,
+     0.4813333333333334,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe2": [
+     0,
+     3.4475,
+     0.3946666666666667,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "shoe3": [
+     0,
+     3.6345,
+     0.30800000000000005,
+     1.2,
+     0.181,
+     2.33
+    ],
+    "aboard": [
+     0,
+     4.157,
+     0.23299999999999998,
+     1.2,
+     0.83,
+     2.33
+    ],
+    "pole": [
+     0.95,
+     4.087,
+     0.24,
+     0.42,
+     0.76,
+     4.6
+    ]
+   },
+   "cuts": {
+    "near": {
+     "triangles": 19686,
+     "clearanceHits": {},
+     "positiveControls": [
+      790,
+      72
+     ],
+     "treadCentreHeights": [
+      [
+       1.4984,
+       1.3352,
+       1.1742,
+       1.0094,
+       0.848,
+       0.6824,
+       0.5176,
+       0.5169,
+       0.5493,
+       0.461,
+       0.3749,
+       0.2898,
+       0.2102,
+       0.2102
+      ],
+      [
+       1.4994,
+       1.3352,
+       1.1707,
+       1.0095,
+       0.8441,
+       0.683,
+       0.5177,
+       0.5181,
+       0.549,
+       0.4609,
+       0.3741,
+       0.29,
+       0.1825,
+       0.1827
+      ],
+      [
+       1.4995,
+       1.335,
+       1.1711,
+       1.0081,
+       0.844,
+       0.6829,
+       0.5177,
+       0.5172,
+       0.5489,
+       0.4597,
+       0.3754,
+       0.2916,
+       0.211,
+       0.2114
+      ]
+     ],
+     "maxStep": 0.16561,
+     "rubbingContactMm": [
+      7.095,
+      6.34,
+      5.422,
+      8.863,
+      7.396,
+      5.537
+     ],
+     "draught": 0.1343691051006317,
+     "underKeelMin": 0.3842145800590515
+    },
+    "mid": {
+     "triangles": 3116,
+     "clearanceHits": {},
+     "positiveControls": [
+      83,
+      31
+     ],
+     "treadCentreHeights": [
+      [
+       1.4982,
+       1.3353,
+       1.1744,
+       1.009,
+       0.8483,
+       0.6834,
+       0.5176,
+       0.517,
+       0.5502,
+       0.4647,
+       0.378,
+       0.2918,
+       0.2101,
+       0.2101
+      ],
+      [
+       1.4982,
+       1.3352,
+       1.1743,
+       1.0091,
+       0.8481,
+       0.6838,
+       0.5174,
+       0.5167,
+       0.55,
+       0.4645,
+       0.3779,
+       0.292,
+       0.1823,
+       0.1825
+      ],
+      [
+       1.4982,
+       1.3351,
+       1.1741,
+       1.0087,
+       0.8476,
+       0.6835,
+       0.5173,
+       0.5164,
+       0.55,
+       0.4645,
+       0.3781,
+       0.2922,
+       0.2111,
+       0.2114
+      ]
+     ],
+     "maxStep": 0.16634,
+     "rubbingContactMm": [
+      1.624,
+      3.903,
+      9.816,
+      1.288,
+      4.25,
+      9.997
+     ],
+     "draught": 0.13399259746074677,
+     "underKeelMin": 0.38459110260009766
+    },
+    "collision": {
+     "triangles": 240,
+     "clearanceHits": {},
+     "positiveControls": [
+      10,
+      10
+     ],
+     "treadCentreHeights": [
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ],
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ],
+      [
+       1.5,
+       1.3363,
+       1.1727,
+       1.009,
+       0.8453,
+       0.6817,
+       0.518,
+       0.518,
+       0.553,
+       0.4663,
+       0.3797,
+       0.293,
+       0.205,
+       0.205
+      ]
+     ],
+     "maxStep": 0.16367,
+     "collisionFloorRays": 6732,
+     "draught": 0.1290000081062317,
+     "underKeelMin": 0.3895837068557739
+    }
+   },
+   "renders": {
+    "high": {
+     "triangles": 19686,
+     "placed": 1,
+     "culled": 0,
+     "atlas": "f43f670f1ee95e45e7ad5e2bc82887cd101a6290966211121d7630f821e854b9",
+     "mesh": "c02e4a8f27cd6af20bec1dea8b51d313890a40c8712f6841bdf521ad72be31ca",
+     "soil": {
+      "force": "tsonac",
+      "profiles": {
+       "tsonac": 1
+      },
+      "sha256": "15acb0beb46495e44d5a99988fe4dafe2ed1128b6c467574138be5306c1bd64d"
+     },
+     "view": [
+      [
+       -5.44,
+       9.38,
+       3.68
+      ],
+      [
+       0,
+       2.26,
+       0.69
+      ],
+      41.0
+     ],
+     "width": 840,
+     "height": 630,
+     "level": 0,
+     "grey": false,
+     "covered": 170844,
+     "reverse": 0,
+     "materials": {
+      "basalt": {
+       "pixels": 52276,
+       "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+       "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+      },
+      "freestone": {
+       "pixels": 35557,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "patina": {
+       "pixels": 26365,
+       "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+       "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "ironred": {
+       "pixels": 2995,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "malachite": {
+       "pixels": 1548,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "endgrain": {
+       "pixels": 2971,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "drift": {
+       "pixels": 21464,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "cord": {
+       "pixels": 5912,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "oak": {
+       "pixels": 2805,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "wicker": {
+       "pixels": 18699,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "iron": {
+       "pixels": 252,
+       "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 5,
+     "frustumPaddingMetres": 10,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      0.5333964228630066,
+      0.7303428649902344,
+      0.4267171621322632
+     ],
+     "diagnosticSeaLevel": 0.05,
+     "image": "fbbbacda715df6fc7cce7ecd4702c3a2afb5ce33f6ea4a3eb8b4e84e8d0da29c"
+    }
+   }
+  }
+ }
+}

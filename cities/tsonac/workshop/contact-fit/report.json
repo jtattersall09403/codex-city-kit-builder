@@ -1,0 +1,744 @@
+{
+ "before": {
+  "boxes": 17,
+  "cornerErrorMm": 0.00012,
+  "sockets": [
+   [
+    "bed",
+    -1.38,
+    0.0,
+    2.42,
+    0.0
+   ],
+   [
+    "bed",
+    1.38,
+    0.0,
+    2.42,
+    0.0
+   ],
+   [
+    "bearing",
+    -1.3800000000000001,
+    0.0,
+    2.418,
+    0.0
+   ],
+   [
+    "bearing",
+    1.3800000000000001,
+    0.0,
+    2.418,
+    0.0
+   ]
+  ],
+  "cuts": {
+   "near": {
+    "packed": "fe738618645b4a4af381831366182075c1fad473359c57755893d56bb13e732b",
+    "mesh": "75da772b77b6c7f90a34c732950e07d9ca6f6e8c9b23d504807addac2adfd0c2",
+    "bound": "e3300886cab97866a0f6c274015bbd3613129dbe3c199c4b542e564d8ad442a8",
+    "corners": "68ff1446948858b802359c3635a960a56a0c9daa4ac697529bb2f707f6347c7f",
+    "triangles": 7953,
+    "bytes": 324991,
+    "shapes": 5
+   },
+   "mid": {
+    "packed": "9482579a1272d8fa6b8d61fee8735d9fb7256d622995e2634e8af93b596d0d62",
+    "mesh": "200bbc9a0a46165f06d062fafd40b6fd7ec94734d2b3176291a4fee13b19e433",
+    "bound": "4c62d1e460f5e724963504c3801b1dc06fac29843e5d992fda3d7685f97d8517",
+    "corners": "13259e782ab9953e2602cf122d6e232985485092bcc5d888df5fe5ac43182a61",
+    "triangles": 1452,
+    "bytes": 84250,
+    "shapes": 5
+   }
+  },
+  "checks": {
+   "packed": {
+    "clearanceAndControls": [
+     0,
+     66,
+     6
+    ],
+    "bearingRays": 19908,
+    "head": {
+     "count": 50960,
+     "meanAbsMm": 12.265,
+     "earlyMm": 45.893,
+     "lateMm": 3.361,
+     "p95AbsMm": 41.622
+    },
+    "market": {
+     "contacts": {
+      "pierReturns": {
+       "samples": 3298,
+       "overlapMm": [
+        40.0,
+        40.0,
+        110.0
+       ]
+      },
+      "lintelBack": {
+       "samples": 2912,
+       "overlapMm": [
+        26.0,
+        26.0,
+        68.5
+       ]
+      },
+      "footings": {
+       "samples": 960,
+       "overlapMm": [
+        11.5,
+        11.5,
+        11.5
+       ]
+      }
+     },
+     "route": {
+      "sweeps": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "controls": [
+       4,
+       11,
+       12
+      ],
+      "headroomMm": [
+       2250.0,
+       2450.0,
+       2529.0
+      ],
+      "samples": 2121,
+      "gradeSamples": 2564,
+      "maximumRiseMm": 140.0,
+      "drain": [
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       }
+      ]
+     }
+    },
+    "cameras": {
+     "main": {
+      "covered": 197550,
+      "onlyNear": 22,
+      "onlyOther": 3682,
+      "common": 193868,
+      "ahead100mm": 1528,
+      "behind100mm": 4,
+      "absoluteP95mm": 32.794,
+      "byBox": {
+       "0": 9,
+       "1": 6,
+       "2": 18,
+       "3": 8,
+       "4": 7,
+       "5": 11,
+       "6": 30,
+       "9": 2,
+       "10": 21,
+       "14": 1368,
+       "16": 48
+      },
+      "medianNormalMm": 14.709
+     },
+     "detail": {
+      "covered": 281167,
+      "onlyNear": 28,
+      "onlyOther": 5823,
+      "common": 275344,
+      "ahead100mm": 1260,
+      "behind100mm": 1,
+      "absoluteP95mm": 39.089
+     },
+     "reverse": {
+      "covered": 214452,
+      "onlyNear": 31,
+      "onlyOther": 5846,
+      "common": 208606,
+      "ahead100mm": 594,
+      "behind100mm": 0,
+      "absoluteP95mm": 41.713
+     },
+     "underside": {
+      "covered": 380674,
+      "onlyNear": 17,
+      "onlyOther": 7496,
+      "common": 373178,
+      "ahead100mm": 708,
+      "behind100mm": 5,
+      "absoluteP95mm": 55.514,
+      "byBox": {
+       "2": 2,
+       "3": 7,
+       "6": 149,
+       "9": 115,
+       "10": 344,
+       "15": 38,
+       "16": 53
+      },
+      "medianNormalMm": 57.148
+     },
+     "top": {
+      "covered": 154772,
+      "onlyNear": 2,
+      "onlyOther": 4124,
+      "common": 150648,
+      "ahead100mm": 1163,
+      "behind100mm": 0,
+      "absoluteP95mm": 42.705
+     }
+    }
+   },
+   "SSE": {
+    "clearanceAndControls": [
+     0,
+     66,
+     6
+    ],
+    "bearingRays": 19908,
+    "head": {
+     "count": 50960,
+     "meanAbsMm": 12.265,
+     "earlyMm": 45.893,
+     "lateMm": 3.361,
+     "p95AbsMm": 41.621
+    },
+    "market": {
+     "contacts": {
+      "pierReturns": {
+       "samples": 3298,
+       "overlapMm": [
+        40.0,
+        40.0,
+        110.0
+       ]
+      },
+      "lintelBack": {
+       "samples": 2912,
+       "overlapMm": [
+        26.0,
+        26.0,
+        68.5
+       ]
+      },
+      "footings": {
+       "samples": 960,
+       "overlapMm": [
+        11.5,
+        11.5,
+        11.5
+       ]
+      }
+     },
+     "route": {
+      "sweeps": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "controls": [
+       4,
+       11,
+       12
+      ],
+      "headroomMm": [
+       2250.0,
+       2450.0,
+       2529.0
+      ],
+      "samples": 2121,
+      "gradeSamples": 2564,
+      "maximumRiseMm": 140.0,
+      "drain": [
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       }
+      ]
+     }
+    },
+    "cameras": {
+     "main": {
+      "covered": 197550,
+      "onlyNear": 22,
+      "onlyOther": 3682,
+      "common": 193868,
+      "ahead100mm": 1528,
+      "behind100mm": 4,
+      "absoluteP95mm": 32.793,
+      "byBox": {
+       "0": 9,
+       "1": 6,
+       "2": 18,
+       "3": 8,
+       "4": 7,
+       "5": 11,
+       "6": 30,
+       "9": 2,
+       "10": 21,
+       "14": 1368,
+       "16": 48
+      },
+      "medianNormalMm": 14.708
+     },
+     "detail": {
+      "covered": 281167,
+      "onlyNear": 28,
+      "onlyOther": 5823,
+      "common": 275344,
+      "ahead100mm": 1260,
+      "behind100mm": 1,
+      "absoluteP95mm": 39.089
+     },
+     "reverse": {
+      "covered": 214452,
+      "onlyNear": 31,
+      "onlyOther": 5846,
+      "common": 208606,
+      "ahead100mm": 594,
+      "behind100mm": 0,
+      "absoluteP95mm": 41.713
+     },
+     "underside": {
+      "covered": 380674,
+      "onlyNear": 17,
+      "onlyOther": 7496,
+      "common": 373178,
+      "ahead100mm": 708,
+      "behind100mm": 5,
+      "absoluteP95mm": 55.514,
+      "byBox": {
+       "2": 2,
+       "3": 7,
+       "6": 149,
+       "9": 115,
+       "10": 344,
+       "15": 38,
+       "16": 53
+      },
+      "medianNormalMm": 57.148
+     },
+     "top": {
+      "covered": 154772,
+      "onlyNear": 2,
+      "onlyOther": 4124,
+      "common": 150648,
+      "ahead100mm": 1163,
+      "behind100mm": 0,
+      "absoluteP95mm": 42.705
+     }
+    }
+   }
+  }
+ },
+ "after": {
+  "boxes": 23,
+  "cornerErrorMm": 0.000129,
+  "sockets": [
+   [
+    "bed",
+    -1.38,
+    0.0,
+    2.42,
+    0.0
+   ],
+   [
+    "bed",
+    1.38,
+    0.0,
+    2.42,
+    0.0
+   ],
+   [
+    "bearing",
+    -1.3800000000000001,
+    0.0,
+    2.418,
+    0.0
+   ],
+   [
+    "bearing",
+    1.3800000000000001,
+    0.0,
+    2.418,
+    0.0
+   ]
+  ],
+  "cuts": {
+   "near": {
+    "packed": "fe738618645b4a4af381831366182075c1fad473359c57755893d56bb13e732b",
+    "mesh": "86a316718e8abc0f5b4e4b3cfb0d95ce7b12754863722d2a28c5a02dfc895378",
+    "bound": "8d70a442410e1956fd0cb99b919f11dac2cb9285052fa03ff68808c8d5b55715",
+    "corners": "68ff1446948858b802359c3635a960a56a0c9daa4ac697529bb2f707f6347c7f",
+    "triangles": 7953,
+    "bytes": 325807,
+    "shapes": 5
+   },
+   "mid": {
+    "packed": "9482579a1272d8fa6b8d61fee8735d9fb7256d622995e2634e8af93b596d0d62",
+    "mesh": "200bbc9a0a46165f06d062fafd40b6fd7ec94734d2b3176291a4fee13b19e433",
+    "bound": "4c62d1e460f5e724963504c3801b1dc06fac29843e5d992fda3d7685f97d8517",
+    "corners": "13259e782ab9953e2602cf122d6e232985485092bcc5d888df5fe5ac43182a61",
+    "triangles": 1452,
+    "bytes": 84250,
+    "shapes": 5
+   }
+  },
+  "checks": {
+   "packed": {
+    "clearanceAndControls": [
+     0,
+     66,
+     56
+    ],
+    "bearingRays": 19908,
+    "head": {
+     "count": 50960,
+     "meanAbsMm": 3.942,
+     "earlyMm": 32.068,
+     "lateMm": 10.435,
+     "p95AbsMm": 12.163
+    },
+    "market": {
+     "contacts": {
+      "pierReturns": {
+       "samples": 3298,
+       "overlapMm": [
+        40.0,
+        40.0,
+        108.5
+       ]
+      },
+      "lintelBack": {
+       "samples": 2912,
+       "overlapMm": [
+        26.0,
+        26.0,
+        65.5
+       ]
+      },
+      "footings": {
+       "samples": 960,
+       "overlapMm": [
+        11.5,
+        11.5,
+        11.5
+       ]
+      }
+     },
+     "route": {
+      "sweeps": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "controls": [
+       4,
+       11,
+       12
+      ],
+      "headroomMm": [
+       2250.0,
+       2450.0,
+       2529.0
+      ],
+      "samples": 2121,
+      "gradeSamples": 2564,
+      "maximumRiseMm": 140.0,
+      "drain": [
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       }
+      ]
+     }
+    },
+    "cameras": {
+     "main": {
+      "covered": 197048,
+      "onlyNear": 56,
+      "onlyOther": 3214,
+      "common": 193834,
+      "ahead100mm": 107,
+      "behind100mm": 8,
+      "absoluteP95mm": 32.501,
+      "byBox": {
+       "0": 9,
+       "1": 4,
+       "2": 18,
+       "3": 8,
+       "4": 1,
+       "5": 1,
+       "6": 20,
+       "9": 2,
+       "14": 10,
+       "17": 2,
+       "18": 18,
+       "22": 14
+      },
+      "medianNormalMm": 20.611
+     },
+     "detail": {
+      "covered": 280477,
+      "onlyNear": 69,
+      "onlyOther": 5174,
+      "common": 275303,
+      "ahead100mm": 472,
+      "behind100mm": 86,
+      "absoluteP95mm": 35.292
+     },
+     "reverse": {
+      "covered": 214009,
+      "onlyNear": 44,
+      "onlyOther": 5416,
+      "common": 208593,
+      "ahead100mm": 142,
+      "behind100mm": 0,
+      "absoluteP95mm": 25.818
+     },
+     "underside": {
+      "covered": 379529,
+      "onlyNear": 38,
+      "onlyOther": 6372,
+      "common": 373157,
+      "ahead100mm": 546,
+      "behind100mm": 51,
+      "absoluteP95mm": 53.042,
+      "byBox": {
+       "2": 2,
+       "3": 1,
+       "6": 129,
+       "9": 115,
+       "10": 223,
+       "21": 40,
+       "22": 36
+      },
+      "medianNormalMm": 53.766
+     },
+     "top": {
+      "covered": 154382,
+      "onlyNear": 7,
+      "onlyOther": 3739,
+      "common": 150643,
+      "ahead100mm": 315,
+      "behind100mm": 12,
+      "absoluteP95mm": 41.482
+     }
+    }
+   },
+   "SSE": {
+    "clearanceAndControls": [
+     0,
+     66,
+     56
+    ],
+    "bearingRays": 19908,
+    "head": {
+     "count": 50960,
+     "meanAbsMm": 3.942,
+     "earlyMm": 32.068,
+     "lateMm": 10.435,
+     "p95AbsMm": 12.163
+    },
+    "market": {
+     "contacts": {
+      "pierReturns": {
+       "samples": 3298,
+       "overlapMm": [
+        40.0,
+        40.0,
+        108.5
+       ]
+      },
+      "lintelBack": {
+       "samples": 2912,
+       "overlapMm": [
+        26.0,
+        26.0,
+        65.5
+       ]
+      },
+      "footings": {
+       "samples": 960,
+       "overlapMm": [
+        11.5,
+        11.5,
+        11.5
+       ]
+      }
+     },
+     "route": {
+      "sweeps": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "controls": [
+       4,
+       11,
+       12
+      ],
+      "headroomMm": [
+       2250.0,
+       2450.0,
+       2529.0
+      ],
+      "samples": 2121,
+      "gradeSamples": 2564,
+      "maximumRiseMm": 140.0,
+      "drain": [
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "fallMm": 0.0,
+        "depthMm": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       }
+      ]
+     }
+    },
+    "cameras": {
+     "main": {
+      "covered": 197048,
+      "onlyNear": 56,
+      "onlyOther": 3214,
+      "common": 193834,
+      "ahead100mm": 107,
+      "behind100mm": 8,
+      "absoluteP95mm": 32.501,
+      "byBox": {
+       "0": 9,
+       "1": 4,
+       "2": 18,
+       "3": 8,
+       "4": 1,
+       "5": 1,
+       "6": 20,
+       "9": 2,
+       "14": 10,
+       "17": 2,
+       "18": 18,
+       "22": 14
+      },
+      "medianNormalMm": 20.611
+     },
+     "detail": {
+      "covered": 280477,
+      "onlyNear": 69,
+      "onlyOther": 5174,
+      "common": 275303,
+      "ahead100mm": 472,
+      "behind100mm": 86,
+      "absoluteP95mm": 35.292
+     },
+     "reverse": {
+      "covered": 214009,
+      "onlyNear": 44,
+      "onlyOther": 5416,
+      "common": 208593,
+      "ahead100mm": 142,
+      "behind100mm": 0,
+      "absoluteP95mm": 25.818
+     },
+     "underside": {
+      "covered": 379529,
+      "onlyNear": 38,
+      "onlyOther": 6372,
+      "common": 373157,
+      "ahead100mm": 546,
+      "behind100mm": 51,
+      "absoluteP95mm": 53.042,
+      "byBox": {
+       "2": 2,
+       "3": 1,
+       "6": 129,
+       "9": 115,
+       "10": 223,
+       "21": 40,
+       "22": 36
+      },
+      "medianNormalMm": 53.766
+     },
+     "top": {
+      "covered": 154382,
+      "onlyNear": 7,
+      "onlyOther": 3739,
+      "common": 150643,
+      "ahead100mm": 315,
+      "behind100mm": 12,
+      "absoluteP95mm": 41.482
+     }
+    }
+   },
+   "removedShaftMisses": 4785,
+   "removedStripLateMm": 159.435
+  }
+ },
+ "inputs": {
+  "audit.py": "e7121238614a0c71eac151928a7cc6acd592816d4be72d2f1c7c3a340ba9eee8",
+  "contact_fit.py": "82324ec5c9bf13f46985af96ec297eda1e9d9b45eafdca93ecd360c2fe694275",
+  "probe.py": "869535f7e5fbf6cd4ef32492603d2495227bcb04dcee73deb54e4eb32b3e0d56",
+  "surface.py": "de51915cf2f1451fedc27fe5412504cc16d4375fb2b14f4caf558dd0da1cfc57",
+  "stone.py": "2dfb529eb56761296a2a4eb3f452ef6037b8b99beeb4854fedb361d78327a24b",
+  "return_course.py": "ff020e31978d4a05f3aff7d92865ded40a53f099846909617d5b5139ed055bae",
+  "fit.py": "92d32d438e64110f82f0d9eba852002e2c577f3329562926c562252a0c626e27",
+  "contact.py": "95c9b8892e000321c83a34149490b150f884829ec1c8811d5f64745d1596b39e",
+  "readback.py": "f7bb11643d269786eba479077d8df0da2f935c25c1009d754ca598c4f173c083",
+  "index.json": "c41ee2fa3f499ad4183c819af28e12eb074c8a028bcaece9ee26e8eefa724b07",
+  "weathered.json": "720c2d79378f5b424eefebeb3ddfd5233f446c4b3d8532a2735930fd23e752bf",
+  "nifwrite": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7"
+ }
+}

@@ -1,0 +1,5 @@
+{
+  "libraries": ["blackwood", "thornmarsh", "arnesian"],
+  "driver": "tsonac_intake",
+  "sourceFolders": ["workshop/intake"]
+}

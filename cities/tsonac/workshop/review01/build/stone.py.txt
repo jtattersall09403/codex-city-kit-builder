@@ -1,0 +1,123 @@
+"""Dressed Arnesian ashlar and weather cornices. Local metres, front -Y.
+
+The red relief and green ground borrow freestone colour and normal maps.
+Neither conveys allegiance or a service. The caller supplies the position,
+including the elevation of the bed. No placement scale is required.
+"""
+from math import asin, ceil, cos, isfinite, pi, sin, tanh
+import random
+
+from quoin import stone as quoin
+
+
+def _range(value, low, high):
+    if not isfinite(value) or not low <= value <= high:
+        raise ValueError(f'Expected {low}..{high}, got {value}')
+    return value
+
+
+def pier(f, width=.68, depth=.72, height=2.42, *, seed=1, wear=.6):
+    """Jointed square-pier stock with a battered foot and two impost courses.
+
+    Width/depth specify shaft size. Capital and foot extend 70 mm each
+    side. Each lift is separate, embedded 7 mm into the concealed bed.
+    Collision allows the feet to project into a passage.
+    """
+    _range(width,.46,.96)
+    _range(depth,.52,.96)
+    _range(height,1.8,3.75)
+    _range(wear,0,1)
+    rng=random.Random(seed)
+    # Exposed members use the quoin cutter's broken arrises and end beds.
+    lifts=round((height-.63)/.46)
+    datum=.36
+    step=(height-.63)/lifts
+    f.box('patina',0,0,.123,width+.14,depth+.14,.246,.022)
+    f.box('freestone',0,0,.301,width+.076,depth+.076,.132,.015)
+    for i in range(lifts):
+        end=.36+step*(i+1)+(rng.uniform(-.025,.025) if i+1<lifts else 0.)
+        face=rng.uniform(.002,.011)*wear
+        quoin(f,'freestone',0,-face/2,(datum+end)*.5,
+              width,depth+face,end-datum+.007,.008+.008*wear)
+        datum=end
+    f.box('malachite',0,0,height-.242,width+.064,depth+.064,.073,.012)
+    f.box('patina',0,0,height-.105,width+.14,depth+.14,.222,.019)
+    for base,top,extra in [(0,.36,.14),(.36,height-.27,0),(height-.27,height,.14)]:
+        f.hit(0,0,(base+top)/2,width+extra,depth+extra,top-base)
+    f.socket('bed',0,0,height)
+
+
+def _ribbon(f,span,front,centre,cycles,phase,wear,colour):
+    """Cut one continuous relief. Retain the stop ends and the two shoulders.
+
+    Cross-sections are in YZ running left to right. At a wave crest,
+    each line cuts through a distinct depth of stone. Recess the heel
+    behind the ground to tolerate transfer and independent wear fields.
+    """
+    pitch=span/cycles
+    n=cycles*(12 if f.lod else 24 if f.profile=='game' else 60)
+    rings=[]
+    for i in range(n+1):
+        t=i/n
+        x=span*(t-.5)
+        theta=2*pi*cycles*t
+        tool=wear*(.002*sin(24*x+phase)+.0018*cos(51*x-phase))
+        z=centre+.098*tanh(1.66*sin(theta))/tanh(1.66)+tool
+        depth=.034+tool
+        radius=.043-.5*tool
+        # Keep useful transverse width through each steep return.
+        radius+=.018*cos(theta)**6
+        cross=[(.021,-radius),(.021,radius),(-depth,radius),(-depth,-radius)]
+        if not f.lod:
+            cross=[(.021,-radius),(.021,radius),(-depth+.012,radius),
+                   (-depth+.003,radius-.004),(-depth,radius-.014),
+                   (-depth-.002,-radius+.012),(-depth+.003,-radius+.004),
+                   (-depth+.012,-radius)]
+        rings.append([(x,front+y,z+h) for y,h in cross])
+    f.loft(colour,rings,wrap=True)
+    # Recessed oculi between the bends, with raised eyes. Joint positions
+    # fall at neutral crossings, well outside these cuts.
+    for i in range(cycles*2):
+        x=-span/2+(i+.5)*pitch/2
+        z=centre+(-.087 if i%2==0 else .087)
+        # The broad disc and narrow centre are pecked out of the same face.
+        for mat,r,drive in [('basalt',.065,.013),('freestone',.039,.025)]:
+            if f.lod and mat=='basalt':
+                continue
+            sides=6 if f.lod else 10 if f.profile=='game' else 24
+            sections=[(.015,r),(-drive+.008,r),(-drive,r-.008)] if not f.lod else [(.015,r),(-drive,r-.004)]
+            f.loft(mat,[[(x+r0*cos(j*2*pi/sides),front+y,z+r0*sin(j*2*pi/sides))
+                          for j in range(sides)] for y,r0 in sections])
+
+
+def cornice(f, length=3.6, depth=.75, *, seed=1, wear=.6, painted=True):
+    """Load-bearing carved head with a distinct projecting rain lip.
+
+    Full section 0.686 m high. The lower beam spans without a joint.
+    The inset carved stones form individual courses above this lintel.
+    Mount in a wall or on paired piers under the two bed sockets.
+    """
+    _range(length,1.85,4.8)
+    _range(depth,.54,.79)
+    _range(wear,0,1)
+    rng=random.Random(seed)
+    cycles=max(2,round(length/1.09))
+    pitch=length/cycles
+    f.box('freestone',0,0,.085,length,depth,.17,.016,exposed=True)
+    front=-depth/2-.03
+    f.box('basalt',0,0,.357,length,depth-.060,.402,.009)
+    ground='malachite' if painted else 'patina'
+    colour='ironred' if painted else 'freestone'
+    for i in range(cycles):
+        x=-length/2+(i+.5)*pitch
+        # One fired-green facing stone per complete wave. The support is
+        # recessed under the open joints. Face the reveal with a full heel.
+        f.box(ground,x,front+.057,.36,pitch-.006,.114,.396,.014)
+    _ribbon(f,length-.036,front,.36,cycles,rng.uniform(0,2*pi),wear,colour)
+    # Return all bearings to the same upper course. The 104 mm projection
+    # clears the relief under the drip even after a chipped edge.
+    f.box('freestone',0,-.052,.613,length,depth+.104,.146,
+          .012+.006*wear,drip=True,exposed=True)
+    for sign in (-1,1):
+        f.socket('bearing',sign*(length*.5-.42),0,0)
+    f.hit(0,-.052,.343,length,depth+.104,.686)

@@ -54,7 +54,9 @@ assign('shadow',.99,.89,.86,.12,4,.13,4,26)
 # Logical finishes borrow texture storage. A linear vertex multiplier
 # carries colour through the game and both previews. The carrier keeps
 # its own name in the stock ledger and inherits the substrate response.
-STAINS={'redcedar':{'substrate':'cedar','deep':[162,28,35],'worn':[224,78,68]}}
+STAINS={'redcedar':{'substrate':'cedar','deep':[162,28,35],'worn':[224,78,68]},
+        'ironred':{'substrate':'freestone','deep':[122,30,16],'worn':[227,123,74]},
+        'malachite':{'substrate':'freestone','deep':[17,54,47],'worn':[83,124,92]}}
 def substrate(m):
  return STAINS[m]['substrate'] if m in STAINS else m
 
@@ -68,7 +70,11 @@ def pigment(m,uv):
  # Scrub across springwood. Slow variation through the cut, sharper
  # reinforcement along a grain line. Integer UV repeats preserve colour.
  u,v=np.asarray(uv,float).T*(2*np.pi)
- wear=(.5-.41*np.cos(u)-.09*np.cos(3*u+v))**2
+ if spec['substrate']=='freestone':
+  # Broken mineral wash with worn patches along the chisel runs.
+  wear=np.clip(.39+.10*np.sin(3*u+4*v)+.23*np.sin(19*u-9*v)+.19*np.cos(25*v+11*u),0,1)**1.5
+ else:
+  wear=(.5-.41*np.cos(u)-.09*np.cos(3*u+v))**2
  rgb=np.asarray(spec['deep'])+(np.subtract(spec['worn'],spec['deep']))*wear[:,None]
  return np.rint(rgb).astype('f')/255.
 

@@ -1,0 +1,434 @@
+{
+  "place": "tsonac",
+  "scope": {
+    "hosts": 59,
+    "services": 19,
+    "promises": 32,
+    "requests": 33,
+    "game_checked": false,
+    "measured": 0,
+    "bound": 0
+  },
+  "registration": "pending",
+  "authority": "be26967961fcdc24a8ce7cc40dc242285d353de41e948012e2d358877667c1aa",
+  "eligibleSupports": [
+    {
+      "host": "ElderEast",
+      "role": "writing ledge",
+      "studies": [
+        "05",
+        "13"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "MasonEast",
+      "role": "facing counter",
+      "studies": [
+        "06",
+        "13"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "MasonEast",
+      "role": "survey surface",
+      "studies": [
+        "06",
+        "13"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "SapSeller",
+      "role": "lit counter",
+      "studies": [
+        "03",
+        "04"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "QuayHouse",
+      "role": "service counter",
+      "studies": [
+        "03",
+        "04",
+        "08"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "CaravanHouse",
+      "role": "ledger desk",
+      "studies": [
+        "08",
+        "13"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    },
+    {
+      "host": "Forge",
+      "role": "cold sales ledge",
+      "studies": [
+        "02",
+        "06",
+        "13"
+      ],
+      "fixture": null,
+      "room": null,
+      "pose": null,
+      "ownerForm": null,
+      "actualForm": null
+    }
+  ],
+  "nativeRequests": {
+    "FURN/craft": [
+      "forge-and-anvil",
+      "sharpening",
+      "armour",
+      "tanning",
+      "alchemy",
+      "cook",
+      "court-pot",
+      "cook-row"
+    ],
+    "FURN/sleep": [
+      "rent",
+      "sleep-TreeMindersHall",
+      "sleep-ElderWest",
+      "sleep-ElderEast",
+      "sleep-MasonWest",
+      "sleep-MasonEast",
+      "sleep-QuarryHouse",
+      "sleep-GamMeeshHouse",
+      "sleep-HuntersHouse",
+      "sleep-SapSeller",
+      "sleep-QuayHouse",
+      "sleep-CaravanHouse",
+      "sleep-QuarryBunks",
+      "sleep-CarversHomes",
+      "sleep-DreamLodgings",
+      "sleep-MarketHomes"
+    ],
+    "ACTI/activate": [
+      "blessing"
+    ],
+    "FURN/sit": [
+      "minder-seat",
+      "council-west",
+      "council-east",
+      "guest-seat",
+      "visitor-seat",
+      "teacher-seat",
+      "pupil-seat"
+    ],
+    "CONT/open": [
+      "crew-chest"
+    ]
+  },
+  "interiorUseAuditCandidates": [
+    "crew-chest",
+    "council-west",
+    "council-east",
+    "guest-seat",
+    "visitor-seat",
+    "teacher-seat",
+    "pupil-seat",
+    "rent",
+    "sleep-TreeMindersHall",
+    "sleep-ElderWest",
+    "sleep-ElderEast",
+    "sleep-MasonWest",
+    "sleep-MasonEast",
+    "sleep-QuarryHouse",
+    "sleep-GamMeeshHouse",
+    "sleep-HuntersHouse",
+    "sleep-SapSeller",
+    "sleep-QuayHouse",
+    "sleep-CaravanHouse",
+    "sleep-QuarryBunks",
+    "sleep-CarversHomes",
+    "sleep-DreamLodgings",
+    "sleep-MarketHomes"
+  ],
+  "separateUseReview": [
+    "forge-and-anvil",
+    "sharpening",
+    "armour",
+    "tanning",
+    "alchemy",
+    "cook",
+    "blessing",
+    "minder-seat",
+    "court-pot",
+    "cook-row"
+  ],
+  "servicesOutsidePlacement": [
+    {
+      "seq": 0,
+      "host": "Quay",
+      "function": "boat-stop"
+    },
+    {
+      "seq": 1,
+      "host": "CarversYard",
+      "function": "trader-general"
+    },
+    {
+      "seq": 2,
+      "host": "Forge",
+      "function": "trader-blacksmith"
+    },
+    {
+      "seq": 8,
+      "host": "SapSeller",
+      "function": "trader-apothecary"
+    },
+    {
+      "seq": 10,
+      "host": "TreeMindersHall",
+      "function": "trader-spells"
+    },
+    {
+      "seq": 11,
+      "host": "TreeMindersHall",
+      "function": "trainer"
+    },
+    {
+      "seq": 12,
+      "host": "Forge",
+      "function": "trainer"
+    },
+    {
+      "seq": 13,
+      "host": "QuayHouse",
+      "function": "trader-innkeeper"
+    },
+    {
+      "seq": 17,
+      "host": "TreeMindersHall",
+      "function": "communion"
+    },
+    {
+      "seq": 18,
+      "host": "RootLanding",
+      "function": "rootworm-stop"
+    }
+  ],
+  "container": {
+    "host": "QuarryHouse",
+    "request": "crew-chest",
+    "sourceBase": null,
+    "owner": null,
+    "lock": null,
+    "inventory": null,
+    "stockCopy": null
+  },
+  "futureLooseSurvey": [
+    "Xanmeer",
+    "TreeMindersHall",
+    "ElderWest",
+    "ElderEast",
+    "MasonWest",
+    "MasonEast",
+    "QuarryHouse",
+    "Forge",
+    "GamMeeshHouse",
+    "HuntersHouse",
+    "SapSeller",
+    "LowerMarket",
+    "QuayHouse",
+    "CarversYard",
+    "CaravanHouse",
+    "Quay",
+    "RootLanding",
+    "Cargo",
+    "HearthCourt",
+    "BreakersCourt",
+    "ThornCauseway",
+    "WestWay",
+    "BankWalk",
+    "MarketStair",
+    "MasonsLane",
+    "HistSquare",
+    "PyramidSkirt",
+    "ListeningRoom",
+    "HighWatch",
+    "QuarryBunks",
+    "CookRow",
+    "SmokeHouse",
+    "RaftStore",
+    "CartStore",
+    "Wheelwright",
+    "ApothecaryStores",
+    "FruitReturn",
+    "CarversHomes",
+    "DreamLodgings",
+    "MarketHomes",
+    "LowWatch",
+    "Arcade",
+    "RoofWalk",
+    "WaterStair",
+    "CartPass",
+    "ToolPass",
+    "HearthPass",
+    "PetitionCourt",
+    "EldersTurn",
+    "ResinCourt",
+    "ResinLane",
+    "DreamCourt",
+    "PupilPass",
+    "BankApron",
+    "CouncilWalk",
+    "TempleBack",
+    "Fountain",
+    "WaterRun",
+    "RainGarden"
+  ],
+  "fixtureTrials": {
+    "forge": {
+      "localMetresYaw": [
+        0.0,
+        -1.623,
+        0.0,
+        0.0
+      ],
+      "floorOnly": true,
+      "reservedFor": "forge-and-anvil",
+      "roomPose": null
+    },
+    "light": {
+      "stock": "WallLamp",
+      "localMillimetresYaw": [
+        0,
+        -964,
+        -460,
+        0.0
+      ],
+      "emitter": null,
+      "roomPose": null
+    }
+  },
+  "vegetation": [
+    {
+      "role": "sleeping-hist",
+      "host": "HistSquare",
+      "supplier": "integration",
+      "stock": "owned",
+      "test": "Measure roots and canopy before ring fit. One young tree. No glow, sap pool or torchbugs. Keep blessing target, seating and perimeter circulation clear."
+    },
+    {
+      "role": "general-flora",
+      "host": "city",
+      "supplier": "integration",
+      "stock": "owned",
+      "test": "Use existing Skyrim and mod trees, ferns, marsh plants and vines. Check foliage bounds, alpha cost, path clearance, weather and distance changes."
+    },
+    {
+      "role": "fitted-growth",
+      "host": "city",
+      "supplier": "kit",
+      "stock": "conditional",
+      "test": "Only for an attachment that owned stock cannot fit, e.g. roots following carved drain lips. Verify actual host, card coverage and Skyrim near and distant costs."
+    }
+  ],
+  "signs": [
+    {
+      "host": "Xanmeer",
+      "mark": "XanmeerBanner01",
+      "count": 2
+    },
+    {
+      "host": "TreeMindersHall",
+      "mark": "ArgoniaSignDiscSpells",
+      "count": 1
+    },
+    {
+      "host": "Forge",
+      "mark": "ArgoniaSignDiscSmith",
+      "count": 1
+    },
+    {
+      "host": "HuntersHouse",
+      "mark": "00GV_Banner01",
+      "count": 1
+    },
+    {
+      "host": "SapSeller",
+      "mark": "ArgoniaSignDiscSap",
+      "count": 1
+    },
+    {
+      "host": "SapSeller",
+      "mark": "pending-reed-sap",
+      "count": 1
+    },
+    {
+      "host": "LowerMarket",
+      "mark": "ALPAClutterFlagLine01",
+      "count": 1
+    },
+    {
+      "host": "LowerMarket",
+      "mark": "ArgoniaSignDiscTrader",
+      "count": 1
+    },
+    {
+      "host": "QuayHouse",
+      "mark": "ArgoniaSignDiscLodge",
+      "count": 1
+    },
+    {
+      "host": "CarversYard",
+      "mark": "ArgoniaSignDiscTrader",
+      "count": 1
+    },
+    {
+      "host": "WestWay",
+      "mark": "00GV_ArgonianTotem01",
+      "count": 1
+    },
+    {
+      "host": "ThornCauseway",
+      "mark": "00GV_ArgonianTotem01",
+      "count": 1
+    }
+  ],
+  "factionBanner": {
+    "host": "TreeMindersHall",
+    "socket": "entry",
+    "space": "TsonacTreeMindersHall",
+    "edid": "ArgoniaBannerSiseiXul",
+    "key": "ArgoniaOwn.esp:00D015",
+    "operator": "The Sisei-Xul",
+    "count": 1,
+    "bind": false,
+    "reason": "Local runner specifies the hall. Banner catalogue placement description omits Tsonac. Verify approval and winning cream-on-teal asset before binding."
+  },
+  "approvedItemPoses": 0
+}

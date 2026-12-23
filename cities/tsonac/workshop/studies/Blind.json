@@ -1,0 +1,152 @@
+{
+ "folder": "screens",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left pole end",
+   "main",
+   [
+    86,
+    139,
+    165,
+    164
+   ],
+   "Left head projects beyond the ear but is shortened. Two turns visible near. Mid has no turns over the seat."
+  ],
+  "B1": [
+   "Cord seat left",
+   "main",
+   [
+    221,
+    117,
+    206,
+    135
+   ],
+   "The cord drops over the cedar pole. The grey relief follows the reeds. First glazed highlight is missing."
+  ],
+  "C1": [
+   "Cedar head and ties",
+   "main",
+   [
+    410,
+    71,
+    204,
+    161
+   ],
+   "Upper pole is warm. Dark ties hold their spacing. Mid flattens the shadow between the pole and first reed."
+  ],
+  "D1": [
+   "Right support",
+   "main",
+   [
+    667,
+    55,
+    174,
+    185
+   ],
+   "Two bronze fasteners and heel position visible in the detail. Corbel curve survives at distance. Pin lacks a bright specular spot."
+  ],
+  "A2": [
+   "First corbel pin",
+   "main",
+   [
+    114,
+    204,
+    162,
+    198
+   ],
+   "Bronze pin silhouette visible head-on. Edge of mat stays bound. The plain backing fixture leaves the occupied painted lintel to test."
+  ],
+  "B2": [
+   "Reed face and third cord",
+   "main",
+   [
+    265,
+    219,
+    200,
+    213
+   ],
+   "Grey has true shallow ridges. Close reeds look too regular in thickness, with dark bands that merge at mid."
+  ],
+  "C2": [
+   "Tie spacing",
+   "main",
+   [
+    450,
+    190,
+    194,
+    244
+   ],
+   "Central cord has a broken highlight. The amber in the image is missing and the texture grain stretches across the vertical stations."
+  ],
+  "D2": [
+   "Right selvedge",
+   "main",
+   [
+    615,
+    147,
+    177,
+    274
+   ],
+   "The right margin has a light slit. Test overlap for real privacy. Wall and paint beyond this edge need a shop trial."
+  ],
+  "A3": [
+   "Roll edge",
+   "main",
+   [
+    111,
+    423,
+    171,
+    192
+   ],
+   "Wrapped near end stays circular in the finishing pass, angular at mid. Separation to the jamb is tighter than in the reference."
+  ],
+  "B3": [
+   "First lower tie",
+   "main",
+   [
+    250,
+    392,
+    194,
+    223
+   ],
+   "Two lines wrap the first tied station. Mid loses one loop. The roll retains its deep shadow."
+  ],
+  "C3": [
+   "Twin wraps",
+   "main",
+   [
+    425,
+    384,
+    199,
+    210
+   ],
+   "Second twin wrap reads near. Mid keeps one thicker binding. Right side shows a long repeated stripe."
+  ],
+  "D3": [
+   "Knot and free end",
+   "main",
+   [
+    618,
+    375,
+    170,
+    253
+   ],
+   "Near tassel fans out below the knot. Mid loses its split fibres, preserving one cord. Check under motion for popping."
+  ]
+ },
+ "images": {
+  "near": "f8570fbff4f61af145d7050ac629960501cdd461b231901c66fcf8cc9c5d3a35",
+  "grey": "4fa83e7b58e7f0e306d7d0f4bfd29e7f8fa941d9950f5d9cae1f15ca7c099433",
+  "mid": "1318d72f7fcc4f5f95e1fb6ffb59056099d133b5f9e9eda03b4eae486ce29d9a"
+ },
+ "source": "e13f7e824daf0dc68020a5e7ca7546dc7658d3a3b57e6315f00c91d8828d71ab",
+ "missing": []
+}

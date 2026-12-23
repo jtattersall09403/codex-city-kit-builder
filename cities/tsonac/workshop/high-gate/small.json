@@ -1,0 +1,887 @@
+{
+ "fit": {
+  "span": 4.62,
+  "rises": 4,
+  "going": 0.342,
+  "rise": 0.156,
+  "shoulder": 2.51
+ },
+ "layout": [
+  [
+   "WatchHead",
+   0,
+   0,
+   3.0199999999999996,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ],
+  [
+   "WatchWalk",
+   0,
+   0,
+   0,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ],
+  [
+   "WatchLeft",
+   -1.78,
+   0,
+   0,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ],
+  [
+   "WatchRight",
+   1.78,
+   0,
+   0,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ]
+ ],
+ "triangles": [
+  14835,
+  3736
+ ],
+ "renders": {
+  "small": {
+   "triangles": 14835,
+   "placed": 4,
+   "culled": 0,
+   "atlas": "62b47c862bcc6ca6d778b6a1695979ec045cf0b98bbc16ba503dce97b3f61bdd",
+   "mesh": "408b0ec2319661fa5813a34a8b40fbb50cd88d52e373d3636046166edfb94cd7",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 4
+    },
+    "sha256": "dd2f93b0de8dbdcf671f46e16576446ffcccd84ede88222999fdf53096ee140c",
+    "strength": 1.42
+   },
+   "view": [
+    [
+     4.57,
+     -7.31,
+     4.23
+    ],
+    [
+     0,
+     1.2,
+     1.412
+    ],
+    38.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": false,
+   "covered": 233820,
+   "reverse": 0,
+   "materials": {
+    "patina": {
+     "pixels": 151930,
+     "colour": "d7b26c6772810779fcfd9a6489b1db60f461f0a41d3f8e117b3b80013f13c468",
+     "normal": "85812bf9f581b87fc7223afdd39c76f2537ac138e3a9a79b7d7d6009cdbed525"
+    },
+    "basalt": {
+     "pixels": 34815,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "malachite": {
+     "pixels": 20176,
+     "colour": "4cf407b8fd8c226c5ebb74adb28fafa80b7d5374daaf892418e8adc2461eaf54",
+     "normal": "213b6175eb5540b7468202d32745b5f8fdb770d60aff05534449b5958c855749"
+    },
+    "freestone": {
+     "pixels": 13234,
+     "colour": "4cf407b8fd8c226c5ebb74adb28fafa80b7d5374daaf892418e8adc2461eaf54",
+     "normal": "213b6175eb5540b7468202d32745b5f8fdb770d60aff05534449b5958c855749"
+    },
+    "ironred": {
+     "pixels": 13665,
+     "colour": "4cf407b8fd8c226c5ebb74adb28fafa80b7d5374daaf892418e8adc2461eaf54",
+     "normal": "213b6175eb5540b7468202d32745b5f8fdb770d60aff05534449b5958c855749"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 7,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.659880518913269,
+    -0.6091205477714539,
+    0.4399203658103943
+   ],
+   "image": "27deece5661da26ede6b33460b61b1b64a1502f5576f01373413ba0d0c36ba94"
+  }
+ },
+ "checks": {
+  "near": {
+   "contacts": {
+    "foot": {
+     "samples": 1798,
+     "overlapMM": [
+      13.95,
+      15.1,
+      16.31
+     ]
+    },
+    "beam": {
+     "samples": 1798,
+     "overlapMM": [
+      8.03,
+      11.03,
+      13.16
+     ]
+    },
+    "stackRays": 23562
+   },
+   "route": {
+    "clear": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "controls": [
+     1349,
+     493,
+     47
+    ],
+    "headroomMM": [
+     3020.0,
+     3033.03,
+     3065.21
+    ],
+    "headRays": 775,
+    "treadCentresMM": [
+     151.61,
+     156.71,
+     167.02
+    ],
+    "floorRays": 1972,
+    "maxDeltaMM": 162.773
+   }
+  },
+  "mid": {
+   "contacts": {
+    "foot": {
+     "samples": 1798,
+     "overlapMM": [
+      14.17,
+      15.06,
+      15.94
+     ]
+    },
+    "beam": {
+     "samples": 1798,
+     "overlapMM": [
+      7.4,
+      9.59,
+      12.75
+     ]
+    },
+    "stackRays": 23562
+   },
+   "route": {
+    "clear": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "controls": [
+     252,
+     160,
+     19
+    ],
+    "headroomMM": [
+     3020.0,
+     3031.05,
+     3064.15
+    ],
+    "headRays": 775,
+    "treadCentresMM": [
+     149.75,
+     157.23,
+     167.65
+    ],
+    "floorRays": 1972,
+    "maxDeltaMM": 161.947
+   }
+  },
+  "collision": {
+   "contacts": {
+    "foot": {
+     "samples": 1798,
+     "overlapMM": [
+      15.0,
+      15.0,
+      15.0
+     ]
+    },
+    "beam": {
+     "samples": 1798,
+     "overlapMM": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "stackRays": 23562
+   },
+   "route": {
+    "clear": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "controls": [
+     48,
+     6,
+     2
+    ],
+    "headroomMM": [
+     3020.0,
+     3020.0,
+     3020.0
+    ],
+    "headRays": 775,
+    "treadCentresMM": [
+     156.0,
+     156.0,
+     156.0
+    ],
+    "floorRays": 1972,
+    "maxDeltaMM": 156.0
+   }
+  }
+ },
+ "pieces": {
+  "WatchHead": {
+   "boxes": 3,
+   "sockets": [
+    [
+     "bearing",
+     -1.78,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "bearing",
+     1.78,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "triangles": [
+    5819,
+    1668
+   ]
+  },
+  "WatchWalk": {
+   "boxes": 13,
+   "sockets": [
+    [
+     "uphill",
+     0.0,
+     -1.451,
+     0.0,
+     -1.5707963267948966
+    ],
+    [
+     "downhill",
+     0.0,
+     3.593,
+     -0.624,
+     1.5707963267948966
+    ],
+    [
+     "pier",
+     -1.78,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "pier",
+     1.78,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "triangles": [
+    3639,
+    900
+   ]
+  },
+  "WatchLeft": {
+   "boxes": 10,
+   "sockets": [
+    [
+     "bed",
+     0.0,
+     0.0,
+     2.51,
+     0.0
+    ],
+    [
+     "beam_seat",
+     0.0,
+     0.0,
+     3.0199999999999996,
+     0.0
+    ]
+   ],
+   "triangles": [
+    2698,
+    584
+   ]
+  },
+  "WatchRight": {
+   "boxes": 10,
+   "sockets": [
+    [
+     "bed",
+     0.0,
+     0.0,
+     2.51,
+     0.0
+    ],
+    [
+     "beam_seat",
+     0.0,
+     0.0,
+     3.0199999999999996,
+     0.0
+    ]
+   ],
+   "triangles": [
+    2679,
+    584
+   ]
+  }
+ },
+ "SSE": {
+  "items": {
+   "WatchHead": {
+    "near": {
+     "stem": "ARGGidWatchHead_soil_tsonac__g3ff6b851eb851eb8",
+     "shapes": 5,
+     "vertices": 5774,
+     "triangles": 5819,
+     "collision": 36,
+     "minUV2": 2.390146255493164e-05,
+     "bytes": 222635,
+     "nifSHA256": "874ec103b456328b5a7d7322dcac6e50fc0e6a79812128372196fb27812da060",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 0.0001218,
+     "checks": {
+      "patina": {
+       "position": 8.107110106741603e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.0003515481948852539,
+       "medianTexelsPerMetre": 1023.87
+      },
+      "basalt": {
+       "position": 7.201316655268737e-06,
+       "normal": 0.003921315303087924,
+       "repeat": 0.0002377629280090332,
+       "medianTexelsPerMetre": 1010.5
+      },
+      "malachite": {
+       "position": 7.175678889504139e-06,
+       "normal": 0.003913106144394218,
+       "repeat": 0.00023990869522094727,
+       "medianTexelsPerMetre": 1024.46
+      },
+      "freestone": {
+       "position": 4.430032772079002e-06,
+       "normal": 0.00392083863991774,
+       "repeat": 0.00011855363845825195,
+       "medianTexelsPerMetre": 1011.57
+      },
+      "ironred": {
+       "position": 7.883150871927948e-06,
+       "normal": 0.003914913739176296,
+       "repeat": 0.00017642974853515625,
+       "medianTexelsPerMetre": 1016.22
+      }
+     },
+     "boundSHA256": "640882e0a5251ab7973444d10902ebbabc5216a71cde8f2b39ad9be753d1cec3"
+    },
+    "mid": {
+     "stem": "ARGGidWatchHead_soil_tsonac__g3ff6b851eb851eb8_lod_0",
+     "shapes": 5,
+     "vertices": 2284,
+     "triangles": 1668,
+     "collision": 0,
+     "minUV2": 0.00013309717178344727,
+     "bytes": 85194,
+     "nifSHA256": "d239380945080050e60fca95683a5425dde7f94db37d47dddd1c93654496c684",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "patina": {
+       "position": 7.747686771999322e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00022852420806884766,
+       "medianTexelsPerMetre": 1023.78
+      },
+      "basalt": {
+       "position": 6.511926786302406e-06,
+       "normal": 0.003917492817892881,
+       "repeat": 0.0003161132335662842,
+       "medianTexelsPerMetre": 1024.67
+      },
+      "malachite": {
+       "position": 5.015297882071168e-06,
+       "normal": 0.0039042669027900267,
+       "repeat": 0.00028224289417266846,
+       "medianTexelsPerMetre": 1024.47
+      },
+      "freestone": {
+       "position": 4.430032772079002e-06,
+       "normal": 0.003916635895423015,
+       "repeat": 9.295344352722168e-05,
+       "medianTexelsPerMetre": 952.22
+      },
+      "ironred": {
+       "position": 7.705384545894771e-06,
+       "normal": 0.003920019986708444,
+       "repeat": 0.00022667646408081055,
+       "medianTexelsPerMetre": 1015.32
+      }
+     },
+     "boundSHA256": "897b91b2ffa0c2005de7ae5e8a67a8e890b5f9246bb3af50a4c769bc59d12019"
+    }
+   },
+   "WatchWalk": {
+    "near": {
+     "stem": "ARGGidWatchWalk_soil_tsonac__g3ff6b851eb851eb8",
+     "shapes": 4,
+     "vertices": 6014,
+     "triangles": 3639,
+     "collision": 156,
+     "minUV2": 1.8596649169921875e-05,
+     "bytes": 218225,
+     "nifSHA256": "83ce4873756842f23a3604b79fb33c48054216ec57887d0cfd77eb475c04d0ae",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 0.0001278,
+     "checks": {
+      "basalt": {
+       "position": 1.0623012627942184e-05,
+       "normal": 0.003916694427861248,
+       "repeat": 0.00048029422760009766,
+       "medianTexelsPerMetre": 1024.0
+      },
+      "patina": {
+       "position": 9.470951111813166e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00023829936981201172,
+       "medianTexelsPerMetre": 1023.92
+      },
+      "freestone": {
+       "position": 9.876401508907309e-06,
+       "normal": 0.003921353814204553,
+       "repeat": 0.00023896992206573486,
+       "medianTexelsPerMetre": 1023.1
+      },
+      "malachite": {
+       "position": 9.2740307013769e-06,
+       "normal": 0.003921356539945409,
+       "repeat": 0.0002281665802001953,
+       "medianTexelsPerMetre": 1021.77
+      }
+     },
+     "boundSHA256": "8d683cb048dea36ca172fd7ce63dea7ae62a0058c5f91782f94d1763b0d78633"
+    },
+    "mid": {
+     "stem": "ARGGidWatchWalk_soil_tsonac__g3ff6b851eb851eb8_lod_0",
+     "shapes": 4,
+     "vertices": 1966,
+     "triangles": 900,
+     "collision": 0,
+     "minUV2": 0.001997441053390503,
+     "bytes": 70040,
+     "nifSHA256": "bb815b16a58680a79e77888996f0f6ee3f3b9dcfe71d6e836b533661663e0fa2",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "basalt": {
+       "position": 9.32274570275171e-06,
+       "normal": 0.0038905021955301395,
+       "repeat": 0.00033968687057495117,
+       "medianTexelsPerMetre": 1023.71
+      },
+      "patina": {
+       "position": 9.126325628959276e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00022268295288085938,
+       "medianTexelsPerMetre": 1024.22
+      },
+      "freestone": {
+       "position": 1.025546370220333e-05,
+       "normal": 0.003917480382197525,
+       "repeat": 0.00024211406707763672,
+       "medianTexelsPerMetre": 1023.73
+      },
+      "malachite": {
+       "position": 8.997254001800423e-06,
+       "normal": 0.0039051157737131463,
+       "repeat": 0.00024402141571044922,
+       "medianTexelsPerMetre": 1023.22
+      }
+     },
+     "boundSHA256": "0265c48247e7728b277b241214f9d87c2a6eb5532d3c7ca47d5fbe6d32feaf8a"
+    }
+   },
+   "WatchLeft": {
+    "near": {
+     "stem": "ARGGidWatchLeft_soil_tsonac__g3ff6b851eb851eb8",
+     "shapes": 4,
+     "vertices": 3117,
+     "triangles": 2698,
+     "collision": 120,
+     "minUV2": 3.4868717193603516e-05,
+     "bytes": 119465,
+     "nifSHA256": "785cbb8d236139b57968ad8bacc5b56357b80999fb1994668c088219d81d8a67",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 8.69e-05,
+     "checks": {
+      "patina": {
+       "position": 7.91553273250295e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00024139881134033203,
+       "medianTexelsPerMetre": 1023.73
+      },
+      "basalt": {
+       "position": 7.702848249163888e-06,
+       "normal": 0.0038888033591798488,
+       "repeat": 0.00023427605628967285,
+       "medianTexelsPerMetre": 1024.35
+      },
+      "malachite": {
+       "position": 7.674893892684072e-06,
+       "normal": 0.003915648189517352,
+       "repeat": 0.0001887679100036621,
+       "medianTexelsPerMetre": 1024.19
+      },
+      "ironred": {
+       "position": 7.937047243937161e-06,
+       "normal": 0.003921130671904999,
+       "repeat": 0.00019568204879760742,
+       "medianTexelsPerMetre": 1024.27
+      }
+     },
+     "boundSHA256": "95a4e1eba7da49bf698e1bf73a948993804b69422cd4995ad73e50b4c043c76a"
+    },
+    "mid": {
+     "stem": "ARGGidWatchLeft_soil_tsonac__g3ff6b851eb851eb8_lod_0",
+     "shapes": 4,
+     "vertices": 924,
+     "triangles": 584,
+     "collision": 0,
+     "minUV2": 0.0002971314825117588,
+     "bytes": 34798,
+     "nifSHA256": "27b86df2171648fb862dd8b8b49465e0eae2874328a5874b1159da1e3d9d3bb6",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "patina": {
+       "position": 7.742182198109396e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.0002434253692626953,
+       "medianTexelsPerMetre": 1022.77
+      },
+      "basalt": {
+       "position": 7.726794508218944e-06,
+       "normal": 0.003913949520127426,
+       "repeat": 4.883110523223877e-05,
+       "medianTexelsPerMetre": 1023.86
+      },
+      "malachite": {
+       "position": 7.237977335388125e-06,
+       "normal": 0.00391888129233961,
+       "repeat": 0.0002237558364868164,
+       "medianTexelsPerMetre": 1023.73
+      },
+      "ironred": {
+       "position": 7.74332930703041e-06,
+       "normal": 0.0039191660488870905,
+       "repeat": 0.00023031234741210938,
+       "medianTexelsPerMetre": 1024.48
+      }
+     },
+     "boundSHA256": "98e60b29e8076abcb2208e4892493479185fc922121b5347bf4bde08b3266049"
+    }
+   },
+   "WatchRight": {
+    "near": {
+     "stem": "ARGGidWatchRight_soil_tsonac__g3ff6b851eb851eb8",
+     "shapes": 4,
+     "vertices": 3059,
+     "triangles": 2679,
+     "collision": 120,
+     "minUV2": 3.4868717193603516e-05,
+     "bytes": 117495,
+     "nifSHA256": "999c27572907835730f10af7e38a84520f0370553e519a210350e0aea6ef57d7",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 8.69e-05,
+     "checks": {
+      "patina": {
+       "position": 7.865103341677992e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00023746490478515625,
+       "medianTexelsPerMetre": 1024.14
+      },
+      "basalt": {
+       "position": 7.629394723318582e-06,
+       "normal": 0.00391722331144502,
+       "repeat": 0.00023427605628967285,
+       "medianTexelsPerMetre": 1023.11
+      },
+      "malachite": {
+       "position": 7.69800390766284e-06,
+       "normal": 0.003915514084687183,
+       "repeat": 0.00021225214004516602,
+       "medianTexelsPerMetre": 1026.0
+      },
+      "ironred": {
+       "position": 7.765149369781744e-06,
+       "normal": 0.00391877963130427,
+       "repeat": 0.00019568204879760742,
+       "medianTexelsPerMetre": 1025.52
+      }
+     },
+     "boundSHA256": "f72d0c86a1d78321a6f7d650e77a7752b0b5cf8d41c6d445695542ca390c3767"
+    },
+    "mid": {
+     "stem": "ARGGidWatchRight_soil_tsonac__g3ff6b851eb851eb8_lod_0",
+     "shapes": 4,
+     "vertices": 918,
+     "triangles": 584,
+     "collision": 0,
+     "minUV2": 0.0002971314825117588,
+     "bytes": 34606,
+     "nifSHA256": "2f7cd4a5546b53544c841e1fb628b6f71116898afc68ffcbcfcc50f929f79875",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "patina": {
+       "position": 7.875260166548173e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.0002434253692626953,
+       "medianTexelsPerMetre": 1023.6
+      },
+      "basalt": {
+       "position": 7.184770682003099e-06,
+       "normal": 0.003866877384695813,
+       "repeat": 4.883110523223877e-05,
+       "medianTexelsPerMetre": 1023.86
+      },
+      "malachite": {
+       "position": 6.7519198696643335e-06,
+       "normal": 0.0038453500249145366,
+       "repeat": 0.0002237558364868164,
+       "medianTexelsPerMetre": 1024.1
+      },
+      "ironred": {
+       "position": 7.776978697919888e-06,
+       "normal": 0.00391907600298543,
+       "repeat": 0.00023031234741210938,
+       "medianTexelsPerMetre": 1024.5
+      }
+     },
+     "boundSHA256": "fdab2674b0cea9b282960df4057252036c050505c78dacbd9f5523947355f7d5"
+    }
+   }
+  },
+  "checks": {
+   "near": {
+    "contacts": {
+     "foot": {
+      "samples": 1798,
+      "overlapMM": [
+       13.95,
+       15.1,
+       16.31
+      ]
+     },
+     "beam": {
+      "samples": 1798,
+      "overlapMM": [
+       8.03,
+       11.03,
+       13.16
+      ]
+     },
+     "stackRays": 23562
+    },
+    "route": {
+     "clear": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "controls": [
+      1349,
+      493,
+      47
+     ],
+     "headroomMM": [
+      3020.0,
+      3033.03,
+      3065.21
+     ],
+     "headRays": 775,
+     "treadCentresMM": [
+      151.61,
+      156.71,
+      167.02
+     ],
+     "floorRays": 1972,
+     "maxDeltaMM": 162.773
+    }
+   },
+   "mid": {
+    "contacts": {
+     "foot": {
+      "samples": 1798,
+      "overlapMM": [
+       14.17,
+       15.06,
+       15.94
+      ]
+     },
+     "beam": {
+      "samples": 1798,
+      "overlapMM": [
+       7.4,
+       9.59,
+       12.75
+      ]
+     },
+     "stackRays": 23562
+    },
+    "route": {
+     "clear": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "controls": [
+      252,
+      160,
+      19
+     ],
+     "headroomMM": [
+      3020.0,
+      3031.05,
+      3064.15
+     ],
+     "headRays": 775,
+     "treadCentresMM": [
+      149.75,
+      157.23,
+      167.65
+     ],
+     "floorRays": 1972,
+     "maxDeltaMM": 161.947
+    }
+   },
+   "collision": {
+    "contacts": {
+     "foot": {
+      "samples": 1798,
+      "overlapMM": [
+       15.0,
+       15.0,
+       15.0
+      ]
+     },
+     "beam": {
+      "samples": 1798,
+      "overlapMM": [
+       10.0,
+       10.0,
+       10.0
+      ]
+     },
+     "stackRays": 23562
+    },
+    "route": {
+     "clear": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "controls": [
+      48,
+      6,
+      2
+     ],
+     "headroomMM": [
+      3020.0,
+      3020.0,
+      3020.0
+     ],
+     "headRays": 775,
+     "treadCentresMM": [
+      156.0,
+      156.0,
+      156.0
+     ],
+     "floorRays": 1972,
+     "maxDeltaMM": 156.0
+    }
+   }
+  }
+ },
+ "sources": {
+  "trial.py": "20dbb95f4a4f83fae45795ce1ae4865c8db3faca6f8db44b21a84b28137f20a6",
+  "high_gate.py": "5edad969704e205d52a8c0d6a9971af86e888e43ce7b59ec25c00bdba1d649b4",
+  "stone.py": "2dfb529eb56761296a2a4eb3f452ef6037b8b99beeb4854fedb361d78327a24b",
+  "surface.py": "de51915cf2f1451fedc27fe5412504cc16d4375fb2b14f4caf558dd0da1cfc57",
+  "contact.py": "95c9b8892e000321c83a34149490b150f884829ec1c8811d5f64745d1596b39e",
+  "soil.json": "3baa1d934c0ec50234cc434872a38396475e18929c6c2d89af83122c3b46a0b5",
+  "soil-sources.json": "e267bb4c52121bfcc02be2f9110ebd4bfd5828f70fedc0e839787f7df06581e6",
+  "index.json": "62e9f900dba9ea5545bf8c33758af253faa69d235c95f28a32d10465a68af9d1"
+ }
+}

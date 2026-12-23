@@ -1,0 +1,155 @@
+{
+ "folder": "landing",
+ "cameras": {
+  "main": [
+   "study",
+   "study-grey",
+   "study-mid"
+  ]
+ },
+ "keys": [
+  "fits",
+  "shelf+0.000"
+ ],
+ "cells": {
+  "A1": [
+   "Left carved wall",
+   "main",
+   [
+    55,
+    171,
+    144,
+    163
+   ],
+   "Wave relief turns around the cheek in grey and both colour cuts. The lower stone lacks the dense tide crust and worn corner."
+  ],
+  "B1": [
+   "Worn stairs",
+   "main",
+   [
+    143,
+    94,
+    184,
+    192
+   ],
+   "Six graded edges read. Mid consolidates joints. The centre traffic strip is too regular and evenly bright."
+  ],
+  "C1": [
+   "Upper cheek",
+   "main",
+   [
+    274,
+    53,
+    257,
+    182
+   ],
+   "Steps replace the study’s sloping side cap. Red band and projecting cap survive. Check for water collecting on the flats."
+  ],
+  "D1": [
+   "Far mooring",
+   "main",
+   [
+    563,
+    187,
+    92,
+    147
+   ],
+   "Post at the edge of the tile. Three wraps simplify to one at mid. Vegetation and bank wall behind this test remain site work."
+  ],
+  "A2": [
+   "Left bollard",
+   "main",
+   [
+    208,
+    270,
+    92,
+    165
+   ],
+   "Left wrap projects past the shaft. Post is more evenly turned than the rough log target. Edge lacks base decay."
+  ],
+  "B2": [
+   "Tread socket",
+   "main",
+   [
+    308,
+    309,
+    157,
+    140
+   ],
+   "Timber sits in a notch in the landing. Stone joint beneath tread is reduced at mid. Compare B2 with A2 for the rope origin."
+  ],
+  "C2": [
+   "Timber foot",
+   "main",
+   [
+    454,
+    309,
+    168,
+    149
+   ],
+   "All three boards and the change to the mat remain at mid. Wet and contact darkening at the lowest tread is weak."
+  ],
+  "D2": [
+   "Far lashing",
+   "main",
+   [
+    592,
+    307,
+    217,
+    148
+   ],
+   "Line meets the far beam. End projection is longer and the mat covers more of the cross piece. Recheck safe space at boarding."
+  ],
+  "A3": [
+   "Near cord",
+   "main",
+   [
+    208,
+    392,
+    137,
+    130
+   ],
+   "Tile contains open water at the near corner. Mooring line still reaches the beam. Check the contact shadow and immersion in the native water."
+  ],
+  "B3": [
+   "Log extensions",
+   "main",
+   [
+    186,
+    458,
+    248,
+    162
+   ],
+   "The ends project past the binding. Mid squares them off. Study has short split ends stained at the waterline."
+  ],
+  "C3": [
+   "Mat binding",
+   "main",
+   [
+    404,
+    427,
+    205,
+    149
+   ],
+   "Bound selvedge survives. Grey shows long flat strips. The woven face carries through distance, with repetition visible along its width."
+  ],
+  "D3": [
+   "Right ends",
+   "main",
+   [
+    596,
+    360,
+    239,
+    137
+   ],
+   "The free end at top left of the tile has a projecting log in the test. Water effects and vegetation are deferred to integration."
+  ]
+ },
+ "images": {
+  "study": "3dbda6c4f1df7ade6d21548e5e35591ed9474361a243d1a7fe5f30478dac80f5",
+  "study-grey": "b3aa7e8fd29d857e24391b128b3ff5b89e073666e546b9918a3bbd611b681cd7",
+  "study-mid": "17730dc0be59a151e0b3ef8622f6f0473423638c77aecd001d8d02d23fa79d71"
+ },
+ "source": "6b16dddb804dee19fe38dd70789d75cbddc247fab0c2ad79eb8401e0b75ab396",
+ "missing": []
+}

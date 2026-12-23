@@ -1,0 +1,155 @@
+{
+ "folder": "crane",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Coping on arcade",
+   "main",
+   [
+    269,
+    469,
+    190,
+    122
+   ],
+   "The coloured course appears on the plinth cap. Surrounding market arcade is beyond this sample. Panel shadows are now present at mid."
+  ],
+  "B1": [
+   "Upper mast",
+   "main",
+   [
+    319,
+    196,
+    127,
+    135
+   ],
+   "Mast head and twin pin plates carry the standing rope. Outer band falls away at mid and the shaft has fewer iron straps."
+  ],
+  "C1": [
+   "Boom and stay",
+   "main",
+   [
+    407,
+    168,
+    170,
+    160
+   ],
+   "Brace beds well up the boom. Only one line runs overhead and the iron band loses its bolt at mid."
+  ],
+  "D1": [
+   "Head pulley",
+   "main",
+   [
+    536,
+    87,
+    151,
+    143
+   ],
+   "Square cheek encloses the head pulley. Two descending ropes stay legible, head pin loses its cap."
+  ],
+  "A2": [
+   "Hand crank",
+   "main",
+   [
+    287,
+    411,
+    123,
+    125
+   ],
+   "Crank viewed end on, with arm projecting from the axle. The close reverse view resolves its grip. Outer teeth vanish at mid."
+  ],
+  "B2": [
+   "Rope on drum",
+   "main",
+   [
+    283,
+    387,
+    168,
+    143
+   ],
+   "Short drum reads between the iron wheels. Wound rope disappears at mid and steep brace interrupts the near side."
+  ],
+  "C2": [
+   "Brace",
+   "main",
+   [
+    379,
+    214,
+    178,
+    239
+   ],
+   "Diagonal brace enters behind the mast. Near whipping disappears at mid. Posts belong to the separate berth."
+  ],
+  "D2": [
+   "Hanging block",
+   "main",
+   [
+    586,
+    208,
+    109,
+    158
+   ],
+   "Twin descending lines carry the sheave over open water. Empty hook faces left and preserves its hollow curl at mid."
+  ],
+  "A3": [
+   "Footing",
+   "main",
+   [
+    255,
+    481,
+    116,
+    143
+   ],
+   "Square base projects above a separate bronze race with colour at the toe. Surface reflections remain absent."
+  ],
+  "B3": [
+   "Turntable",
+   "main",
+   [
+    311,
+    480,
+    166,
+    147
+   ],
+   "The paired blind arches survive reduction. A projecting crank platform partly masks the lower bearing."
+  ],
+  "C3": [
+   "Edge mouldings",
+   "main",
+   [
+    360,
+    494,
+    151,
+    132
+   ],
+   "Red and green moulding survives on the cap. The platform approaches the brink without the illustrated tide staining."
+  ],
+  "D3": [
+   "Waterline",
+   "main",
+   [
+    460,
+    476,
+    194,
+    179
+   ],
+   "Water has a faint boom reflection. Distinct vertical quay stones and broken specular streaks need the fitted shore."
+  ]
+ },
+ "images": {
+  "near": "8d058e5c5b7171e74db6e0aaec6cf37ae9631aeca09a247c134095c7148710e1",
+  "grey": "7c5c880d252787507c0d56ef2e81dcea0adc4bf4fd9b1dd508dc9a2a30b9ba49",
+  "mid": "ed6d5cf50e7050a543d7385106e7b44ee467ac9d02bdd15e7d0ad7a5ae123751"
+ },
+ "source": "b785837aaa58833cde81060f104070ebd6ebccdb077054a003e8f76ea3000f89",
+ "missing": [
+  "A1",
+  "D3"
+ ]
+}

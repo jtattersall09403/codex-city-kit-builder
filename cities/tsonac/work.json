@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "levels": {
+    "1": "Physical materials and pieces",
+    "2": "Modular kits",
+    "3": "Tsonac"
+  },
+  "items": [
+    {
+      "id": "L1-01",
+      "level": 1,
+      "title": "Calibrate Stone-Sleeper construction and the buried layers",
+      "area": "Cultural references and scale",
+      "finding": "The new inlet panorama governs composition. Its scale and the separate compass generations need checks against player dimensions.",
+      "next": "Verify repeated stock in the aggregate pack. Retain the descent from the Tselan approach, verify the forge and roofline in massing.",
+      "accept": "Each family has a dated source, dimensions, local fabrication and load path. All twelve study features have inspected grey and finished matches and a same-lens forced-mid check.",
+      "status": "active",
+      "requires": [],
+      "gates": [],
+      "tested": true,
+      "evidence": [
+        "Checked 19 source PNGs and four full compass crops. All four quadrants match their references pixel for pixel.",
+        "Discovery held-out errors are 35 px at the crane and 216.3 px at the forge. The south view places the West Way arch across the Hist. Workshop scale remains open.",
+        "18 shared parts surveyed at both cuts. The 3.60 m lintel was assessed against 12 enlarged matches on two builds.",
+        "The Velothi back passed 18,605 rays per cut. The ivory arch now retains twelve mitres at mid and the apex is within 0.4 mm on both cuts.",
+        "Five further physical studies checked at twelve features in three passes each. Upper wall, daylight, wet edges and actual switch defects remain open.",
+        "Seven overlays compare figure scale and parallax. South image implies +31.09 m at the north gate line against −30 m in plan. Discovery and east residuals to forge plot are 40 and 54 px.",
+        "Two watch gate spans 5.16 and 4.62 m. Corrected a 251 mm seam and a gap between collar hulls. Sixteen files reloaded, 12 visual matches compared."
+      ],
+      "links": []
+    },
+    {
+      "id": "L1-02",
+      "level": 1,
+      "title": "Prove dry and damp masonry and indoor returns",
+      "area": "Profiles, bearings and joints",
+      "finding": "Clean bearing planes must survive wear on the visible stone, especially around corners, soffits, rebates and stair nosings.",
+      "next": "Verify repeat length, worn edge joins and rear movement on final stock. Check wider mid joints.",
+      "accept": "Measurements in millimetres and enlarged front, reverse and underside pairs show supported, closed joints and intentional wear through the switch.",
+      "status": "active",
+      "requires": [
+        "L1-01"
+      ],
+      "gates": [
+        "near"
+      ],
+      "tested": true,
+      "evidence": [
+        "1,798 contact probes per cut at the market beam. Minimum measured overlap 4.392 mm near, 4.596 mm mid.",
+        "Sixteen shop meshes reloaded. Four approach and turn volumes cleared the two cuts and collision. Headroom at least 2.248 m. Twelve matched entrance features inspected.",
+        "66,079 paired wall samples, two distinct masonry bonds. Service contrast 17.41 to 38.71 near, 18.61 to 35.66 mid. Twenty reopened meshes passed the turn."
+      ],
+      "links": []
+    },
+    {
+      "id": "L1-03",
+      "level": 1,
+      "title": "Preserve scale patterns and the material distinction between heritage layers",
+      "area": "Relief, pigment and surface response",
+      "finding": "Sunlit mineral paint, soot, damp courses, woven screens, hide and worked iron respond differently to distance and light.",
+      "next": "Reconcile the texture phase around sides and rear on export. Test sheltered and damp pigments before applying.",
+      "accept": "Texture scale, silhouette, colour variation and highlights hold across representative placements, distances, exposure and actual mips.",
+      "status": "active",
+      "requires": [
+        "L1-01"
+      ],
+      "gates": [
+        "relief"
+      ],
+      "tested": true,
+      "evidence": [
+        "The revised 1K freestone and patina normal p95 errors dropped to 10.12 and 10.48 degrees.",
+        "Thirteen sun angles and 12 mips tested. Trial front mapping reduces visible stone drift from 686 to 8.64 texels. Measured shifts of 567, 517 and 481 remain at sides and rear."
+      ],
+      "links": []
+    },
+    {
+      "id": "L1-05",
+      "level": 1,
+      "title": "Measure wet edges, raft stock and integration clearances",
+      "area": "Bank, water and vegetation contacts",
+      "finding": "The raft loads stone while passengers use the same landing. The Hist roots and surrounding foliage use owned assets.",
+      "next": "Check guards, passing and the actual planted area. Match the real Hist and native moorings to use volumes.",
+      "accept": "Two water and bank contexts pass both cuts. Root and foliage envelopes preserve sightlines and access. All asset sources and exceptions have owners.",
+      "status": "active",
+      "requires": [
+        "L1-01"
+      ],
+      "gates": [],
+      "tested": true,
+      "evidence": [
+        "Two reconstructed bank transects at three water levels each. 288 mm minimum under keel. Centred actor sweep passed.",
+        "Root overlap with Thorn proxy 556.6 mm at radius 6 m. 343.4 mm spare at 6.90 m. Four sightlines and 60 route targets clear in the trial.",
+        "155,855 site trials on the reconstruction. At 22 degrees the low-water departure retains 449 mm, with an open 16.24 m undercroft at High Watch.",
+        "Two shore fits at 22° and 24° maintain 440 and 725 mm under the departing raft. Fitted stair closes an 851 mm seam. Three-way bypass clears swing by 81.5 mm at 1.20 m width."
+      ],
+      "links": []
+    },
+    {
+      "id": "L1-06",
+      "level": 1,
+      "title": "Check fixed fittings and interfaces for usable items",
+      "area": "Fixtures and household craft",
+      "finding": "Crane parts, lamp seats, forge hardware, woven sign discs, sockets and interior furniture have different owners and interaction volumes.",
+      "next": "Fit the measured game appliance and sign assets to registered rooms, add guards and check use poses and lighting.",
+      "accept": "Stationary detail, native item allowances, working clearances, lamp positions and variation survive measured repetitions and material changes.",
+      "status": "active",
+      "requires": [
+        "L1-01"
+      ],
+      "gates": [],
+      "tested": true,
+      "evidence": [
+        "Reworked forge clears the original 223 mm stress case and measured contacts agree within 2 mm across near, mid and collision. Seven shapes, 10,890 near triangles.",
+        "91,160 rays per cut at the opaque mat. The near tassel simplifies to one line at mid. Edge sightlines around this free test panel need a fitted recess.",
+        "33 requests classified. Seven support roles need a measured room-local use and transfer. No game bindings or poses signed off.",
+        "Private setting blocked 3,880,800 rays in the angular sweep per cut. Sales setting open at 32 of 35 angles. Reviewed 12 counter details against both cuts and grey.",
+        "Seven measured sign and lamp pins. Raising the test carrier to 3.06 m clears a ±15 degree swing. Five lights reach ten shapes in the 512 unit stress case.",
+        "Empty crane export checked. A 1.20 × 0.84 m stone at 5° swing clears the buyer by 212 mm on the measured northern arc. The straight public route intersects the transfer.",
+        "Kitchen passed both widths and turning checks. 31,320 join rays and 9,581 hood rays measured. Nine working spaces clear using the Thorn provisional reserve."
+      ],
+      "links": []
+    },
+    {
+      "id": "L1-04",
+      "level": 1,
+      "title": "Read back the game cuts and measure repeat costs",
+      "area": "SSE stock and collision",
+      "finding": "Shared source geometry alone cannot demonstrate the installed surface, route or performance.",
+      "next": "Address crane, landing and forge cost. Apply texture drift correction, rerun all bindings, verify grouped lamp and room costs.",
+      "accept": "Independent NIF and DDS readback, matching pose comparisons and navigation probes preserve material, silhouette, contact and actual openings within documented budgets.",
+      "status": "active",
+      "requires": [
+        "L1-02",
+        "L1-03",
+        "L1-05",
+        "L1-06"
+      ],
+      "gates": [
+        "nif",
+        "budget"
+      ],
+      "tested": true,
+      "evidence": [
+        "12 weathered lintels cost 60 shapes per cut and 95,436 near triangles. 1,528 front rays hit collision over 100 mm early.",
+        "Tsonac and Thorn share the basalt pair. All eight shared DDS and four other NIFs preserved. Four private DDS add 16,777,296 payload bytes.",
+        "23 boxes trim front contacts over 100 mm early from 1,528 to 107. Mean vertical error on 50,960 points fell to 3.942 mm. Late edge hits increased.",
+        "29 independent pieces at 42 display placements. 152,109 / 28,638 unique triangles, 289 boxes, 82 sockets. All 58 SSE files and 46 DDS reopened and re-exported identically. Three pieces above advisory."
+      ],
+      "links": []
+    },
+    {
+      "id": "L2-01",
+      "level": 2,
+      "title": "Exercise joined housing, corners and stepped civic construction",
+      "area": "Stone streets and civic shells",
+      "finding": "The market roof carries a terrace and an occupied span links the masons’ lane. Both depend on a range of compatible sections.",
+      "next": "Build opposing and mirrored variants, a full-depth corner with occupied back, roof stair, lintelled watch, civic stairs and a constrained host junction.",
+      "accept": "Minimum and maximum viable spans have valid load paths, clean party walls, headroom, drainage and closure. Invalid fits fail. Removal trials justify each role.",
+      "status": "paused",
+      "requires": [
+        "L1-04"
+      ],
+      "gates": [
+        "kit"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L2-02",
+      "level": 2,
+      "title": "Join workshops, lodging and the layered foundations to their interiors",
+      "area": "Paired rooms and playable thresholds",
+      "finding": "Paired entries must retain native item access, portal sightlines and quest-dependent closures.",
+      "next": "Trace quest records before designing the cut. Exercise rotated, translated and mirrored shells with doorway, furniture, light and circulation reservations.",
+      "accept": "Two varied examples per specialist family preserve matched openings, furniture access and return routes. Blocked arrivals and displaced doors fail testing.",
+      "status": "paused",
+      "requires": [
+        "L2-01"
+      ],
+      "gates": [
+        "interiors"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L2-04",
+      "level": 2,
+      "title": "Prove alternate landings and rainwater routes",
+      "area": "Waterfront and climbing streets",
+      "finding": "The public stair, load apron and overflow must stay connected when grade, handedness or berth changes.",
+      "next": "Fit two independent lengths and bank profiles. Measure mooring sweeps, drainage fall, underside support, boarding and occupied travel.",
+      "accept": "Actual visual and collision surfaces pass the contact and boarding checks in both layouts without local mesh edits.",
+      "status": "paused",
+      "requires": [
+        "L1-04"
+      ],
+      "gates": [],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L2-03",
+      "level": 2,
+      "title": "Rebuild a second settlement from portable sources",
+      "area": "Independent reuse",
+      "finding": "The city layout and cached mesh outputs must be absent during the independent rebuild.",
+      "next": "Pack the reusable libraries and exercise a new plan with differing turns, slope, functions, rooms, landings and lighting. Translate across a cell boundary.",
+      "accept": "Clean rebuild and transfer reproduce all role, access, variant, cost and socket checks. Document differences and regressions on both sites.",
+      "status": "paused",
+      "requires": [
+        "L2-01",
+        "L2-02",
+        "L2-04"
+      ],
+      "gates": [
+        "reuse",
+        "package"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-01",
+      "level": 3,
+      "title": "Register the Hist-local district and both road connections",
+      "area": "Site and survey",
+      "finding": "The four studies agree on the east inlet. The high terrace, low Thorn approach, rear cascade and original shore need world registration.",
+      "next": "Fit the district to the pinned height window. Measure 343 and 344, protected water, blend skirt, skyline, paired rooms and every occupied and open polygon.",
+      "accept": "The surveyed and proposed surfaces, route connections and residuals are documented. Each required address and space has an owner, purpose, ground treatment, stable ID and view.",
+      "status": "paused",
+      "requires": [
+        "L2-03"
+      ],
+      "gates": [
+        "map",
+        "survey",
+        "macro"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-05",
+      "level": 3,
+      "title": "Resolve the elders’ seat, sleeping tree and teaching hall",
+      "area": "Hist Square and Xanmeer",
+      "finding": "The crooked tree, three rings, paired shrine bays and recessed council threshold define the climb.",
+      "next": "Check root clearances, the open meeting ground, blessing reach, elders’ homes, pupil stall and sole permitted order banner. Keep the weather calendar a separate option.",
+      "accept": "High and walking views preserve the source silhouette and ritual sequence. The council, shrine and branch are reachable and have the correct services and authority.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-06",
+      "level": 3,
+      "title": "Fit the shared lane, forge and occupied backs",
+      "area": "Masons’ Terrace",
+      "finding": "The facing household workshops and upper room above the lane must read as one deep fabric.",
+      "next": "Inspect the quarry crew, rival homes, smith and hunters’ courts, drying rack, ironwork, overhead room and roof approaches with users in place.",
+      "accept": "All joins, underpasses, roof routes and drainage remain clear. Both cuts support the forge lesson, chisel and household scenes.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-07",
+      "level": 3,
+      "title": "Connect the sap shop, stalls and underground arrival",
+      "area": "Lower Market",
+      "finding": "The landing is a bubbling mud ring beside the market climb. The Hist ring is a separate shrine.",
+      "next": "Inspect the rootworm arrival and call position, sap lab, vendors, colonnade and service passage. Trace the transfer to the raft in both directions.",
+      "accept": "The ring, street and working fronts remain clear under trade loads. Signs, spell and alchemy access and transport endpoints are distinct.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [
+        "services"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-08",
+      "level": 3,
+      "title": "Fit the log raft, quay, lodge and stone business",
+      "area": "Working waterfront",
+      "finding": "The single crane and stone stacks meet a passenger route, lodging doors and the carver’s work area.",
+      "next": "Read back the berth, quay steps, hauling route, cart and inn. Inspect the caravan ledger, buyers, cooking and sleeping access.",
+      "accept": "Moorings, boarding and occupied clearance pass in both streams. Lodge, caravan, cart and carver have reachable, individually reviewed stations.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [
+        "boats"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-09",
+      "level": 3,
+      "title": "Test descent, breach and restoration",
+      "area": "Old foundations",
+      "finding": "The local communion deed uses a keyed cut in the Xanmeer. The independent Tselan chamber belongs to its own location.",
+      "next": "Review the elders’ benches, descent, old masonry transitions, key and door states, displaced stone, deed and restored closure from both sides.",
+      "accept": "Both directions and each stage preserve intended access, lighting, interactions, landmark layers and escape. The old foundations remain legible under Argonian masonry.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [
+        "underground"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-10",
+      "level": 3,
+      "title": "Review the two lintels and every open route",
+      "area": "Approaches and public ground",
+      "finding": "The elevated Tselan entrance and low Thorn watch meet the joined city at different grades.",
+      "next": "Inspect each alley, road, landing, junction, court, stair and open ground in both directions. Record fixed details, planting, wear, watch positions and the rain outfalls.",
+      "accept": "Each named space has coverage, a dedicated study, matched built views and a measured route. No unintended gap or unowned ground remains.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [
+        "blocks"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-11",
+      "level": 3,
+      "title": "Bind installed objects to their operators and conditions",
+      "area": "Furnishing and ownership",
+      "finding": "Office, family, merchant and quest uses overlap in rooms and public spaces.",
+      "next": "Use the current Thorn integration workflow when ready. Check fixed dressing, authored usable placements, containers, item records, schedules, locks and occupied approaches.",
+      "accept": "Every intended interior and exterior item has a measured supported position, owner, stock identity and reach check. State changes preserve passage and legal access.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [
+        "dressing"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-12",
+      "level": 3,
+      "title": "Qualify skyline, shade, rain and vegetation in context",
+      "area": "Atmosphere and living landscape",
+      "finding": "Inlet dusk, post-rain glare, giant forest trees and ordinary lamps affect the player’s view.",
+      "next": "Compare four high views, low approaches and the return from the market at day and dusk. Verify actual Hist, canopy, specialised attachments and lights with integration.",
+      "accept": "The silhouette and street hierarchy hold at both distances under fitted vegetation and lighting. No hidden door, duplicate tree or invented riverside monument remains.",
+      "status": "paused",
+      "requires": [
+        "L3-01"
+      ],
+      "gates": [],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-02",
+      "level": 3,
+      "title": "Reconcile the complete city and interior register",
+      "area": "Installed geometry",
+      "finding": "A district review can miss a shared return, duplicate actor or room behind a changed door.",
+      "next": "Reconcile placement IDs, room pairings, lighting, surfaces, joins and every assigned camera. Resolve stale dependencies per placement.",
+      "accept": "Every installation and room has measured and visual coverage across required views with no unsupported or duplicated work.",
+      "status": "paused",
+      "requires": [
+        "L3-05",
+        "L3-06",
+        "L3-07",
+        "L3-08",
+        "L3-09",
+        "L3-10",
+        "L3-11",
+        "L3-12"
+      ],
+      "gates": [
+        "placements"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-03",
+      "level": 3,
+      "title": "Walk every approach, destination and return",
+      "area": "End-to-end access",
+      "finding": "A single successful path can conceal a blocked step or an unintended diversion.",
+      "next": "Probe actual packed visual and collision meshes, direct corridors and all connected journeys in both directions with follower and occupied clearances.",
+      "accept": "Every intended route and interaction is reachable in each valid state. Invalid entries stay closed. Record offsets and independent runtime walks.",
+      "status": "paused",
+      "requires": [
+        "L3-02"
+      ],
+      "gates": [
+        "routes"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    },
+    {
+      "id": "L3-04",
+      "level": 3,
+      "title": "Verify the registered site in the target and hand over",
+      "area": "Runtime and handoff",
+      "finding": "Workshop assessments, installed checks and final delivery require separate evidence.",
+      "next": "Audit archive, clean build, recipient instructions, atlas, integration records, stage variants, game performance and independent player inspection.",
+      "accept": "The reviewed revision has complete handoff data, working mobile and desktop inspection, documented runtime evidence, retained history and explicit remaining checks. Final signoff stays independent.",
+      "status": "paused",
+      "requires": [
+        "L3-02",
+        "L3-03"
+      ],
+      "gates": [
+        "integration",
+        "atlas",
+        "skills",
+        "review"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+ "triangles": [
+  12838,
+  3150
+ ],
+ "layout": [
+  [
+   "VelothiRecess",
+   -1.583,
+   0,
+   0,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ],
+  [
+   "AyleidRib",
+   1.19,
+   0,
+   0,
+   0,
+   "Tsonac",
+   1,
+   1,
+   1
+  ]
+ ],
+ "pieces": {
+  "VelothiRecess": {
+   "masterTriangles": 215984,
+   "boxes": 6,
+   "sockets": [
+    [
+     "sill",
+     -0.277,
+     -0.371,
+     0.725,
+     0.0
+    ]
+   ],
+   "collisionTriangles": 72,
+   "near": {
+    "triangles": 5200,
+    "materials": {
+     "basalt": 4716,
+     "patina": 484
+    },
+    "measurements": {
+     "backingRays": 18605,
+     "sillPatchRays": 625,
+     "sillHeightMM": [
+      725.04,
+      726.74
+     ]
+    },
+    "bounds": [
+     [
+      -1.151443,
+      -0.617632,
+      -0.003349
+     ],
+     [
+      1.150964,
+      0.436135,
+      3.068506
+     ]
+    ],
+    "SSE": {
+     "stem": "ARGGidVelothiRecess_soil_tsonac",
+     "shapes": 2,
+     "vertices": 7000,
+     "triangles": 5200,
+     "collision": 72,
+     "minUV2": 4.649162292480469e-06,
+     "bytes": 257447,
+     "nifSHA256": "a98444fcbb0aaf14915c3f92979404f005630904052356ec13423d420b4053b5",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 9.62e-05,
+     "checks": {
+      "basalt": {
+       "position": 7.89348490343426e-06,
+       "normal": 0.003921645087582637,
+       "repeat": 0.00024287402629852295,
+       "medianTexelsPerMetre": 1024.14
+      },
+      "patina": {
+       "position": 2.9102696456274276e-06,
+       "normal": 0.003915387642179746,
+       "repeat": 0.00012111663818359375,
+       "medianTexelsPerMetre": 1024.79
+      }
+     }
+    }
+   },
+   "mid": {
+    "triangles": 1486,
+    "materials": {
+     "basalt": 1462,
+     "patina": 24
+    },
+    "measurements": {
+     "backingRays": 18605,
+     "sillPatchRays": 625,
+     "sillHeightMM": [
+      725.58,
+      726.77
+     ]
+    },
+    "bounds": [
+     [
+      -1.151187,
+      -0.617589,
+      -0.003236
+     ],
+     [
+      1.151482,
+      0.436672,
+      3.06853
+     ]
+    ],
+    "SSE": {
+     "stem": "ARGGidVelothiRecess_soil_tsonac_lod_0",
+     "shapes": 2,
+     "vertices": 2435,
+     "triangles": 1486,
+     "collision": 0,
+     "minUV2": 1.902226358652115e-05,
+     "bytes": 87820,
+     "nifSHA256": "172d87f40af862b2217b033f28ecf783d0cab9984b00ebc34be7f6a1b444475e",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "basalt": {
+       "position": 8.111105971595203e-06,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00024378299713134766,
+       "medianTexelsPerMetre": 1024.23
+      },
+      "patina": {
+       "position": 2.5595319931011066e-06,
+       "normal": 0.003856088509953441,
+       "repeat": 0.00010547041893005371,
+       "medianTexelsPerMetre": 1024.45
+      }
+     }
+    }
+   }
+  },
+  "AyleidRib": {
+   "masterTriangles": 131420,
+   "boxes": 14,
+   "sockets": [
+    [
+     "rib_bed",
+     -1.3250000000000002,
+     0.0,
+     2.1,
+     0.0
+    ],
+    [
+     "rib_bed",
+     1.3250000000000002,
+     0.0,
+     2.1,
+     0.0
+    ],
+    [
+     "rib_crown",
+     0.0,
+     0.0,
+     3.6980000000000004,
+     0.0
+    ]
+   ],
+   "collisionTriangles": 168,
+   "collisionPassage": [
+    0,
+    44,
+    48
+   ],
+   "near": {
+    "triangles": 7638,
+    "materials": {
+     "ivory": 7638
+    },
+    "measurements": {
+     "pierDepthRays": 12774,
+     "haunchDepthRays": 12006,
+     "rollProjectionMM": [
+      53.57,
+      56.69
+     ],
+     "crownHeightMM": [
+      3690.84,
+      3697.1
+     ],
+     "archJointRecessMM": [
+      5.73,
+      8.71,
+      8.04,
+      8.17,
+      5.54,
+      8.75,
+      8.44,
+      9.61,
+      8.22,
+      9.64,
+      5.31,
+      10.12
+     ]
+    },
+    "bounds": [
+     [
+      -1.550672,
+      -0.345021,
+      0.0
+     ],
+     [
+      1.552795,
+      0.323403,
+      3.69832
+     ]
+    ],
+    "passage": [
+     0,
+     663,
+     694
+    ],
+    "SSE": {
+     "stem": "ARGGidAyleidRib_soil_tsonac",
+     "shapes": 1,
+     "vertices": 9311,
+     "triangles": 7638,
+     "collision": 168,
+     "minUV2": 2.3990869522094727e-06,
+     "bytes": 346749,
+     "nifSHA256": "782e71d343d0400a6453561ea316515f813e2a3db200028bdbb9dfddf5805c7f",
+     "layers": [
+      1
+     ],
+     "collisionMaxMM": 0.0001052,
+     "checks": {
+      "ivory": {
+       "position": 1.2418381778418372e-05,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.0002422928810119629,
+       "medianTexelsPerMetre": 1024.25
+      }
+     },
+     "reopenedPassage": [
+      0,
+      44,
+      48
+     ]
+    }
+   },
+   "mid": {
+    "triangles": 1664,
+    "materials": {
+     "ivory": 1664
+    },
+    "measurements": {
+     "pierDepthRays": 12774,
+     "haunchDepthRays": 12006,
+     "rollProjectionMM": [
+      44.52,
+      47.29
+     ],
+     "crownHeightMM": [
+      3690.81,
+      3696.69
+     ],
+     "archJointRecessMM": [
+      7.91,
+      8.16,
+      9.53,
+      8.58,
+      8.94,
+      8.69,
+      8.48,
+      8.72,
+      8.79,
+      9.5,
+      9.27,
+      9.11
+     ]
+    },
+    "bounds": [
+     [
+      -1.550681,
+      -0.34559,
+      0.0
+     ],
+     [
+      1.553033,
+      0.322744,
+      3.698395
+     ]
+    ],
+    "passage": [
+     0,
+     237,
+     218
+    ],
+    "SSE": {
+     "stem": "ARGGidAyleidRib_soil_tsonac_lod_0",
+     "shapes": 1,
+     "vertices": 2590,
+     "triangles": 1664,
+     "collision": 0,
+     "minUV2": 0.00041001569479703903,
+     "bytes": 93482,
+     "nifSHA256": "35a7792eff0125e3b631d5a1a37e4d3c8b813993efb0935efe0fbfbcd7677bba",
+     "layers": [],
+     "collisionMaxMM": 0.0,
+     "checks": {
+      "ivory": {
+       "position": 1.5259939075213754e-05,
+       "normal": 0.0039215686274509665,
+       "repeat": 0.00024127960205078125,
+       "medianTexelsPerMetre": 1024.91
+      }
+     }
+    }
+   }
+  }
+ },
+ "renders": {
+  "near": {
+   "triangles": 12838,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "6ed1794567f0c664e992f98f7f216a55ddd126f488b442ca9e6971840f52ed07",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 2
+    },
+    "sha256": "1672015d9079305c3108c0136022640052a41ea1154ea34c000ba52238e5aa64"
+   },
+   "view": [
+    [
+     -1.196,
+     -7.46,
+     1.67
+    ],
+    [
+     -0.05,
+     0,
+     1.84
+    ],
+    43.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": false,
+   "covered": 227362,
+   "reverse": 0,
+   "materials": {
+    "basalt": {
+     "pixels": 149538,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "patina": {
+     "pixels": 8076,
+     "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    },
+    "ivory": {
+     "pixels": 69748,
+     "colour": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+     "normal": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "d78cc2e722c22eb27c8e1a76d303504f6bc3457a3d0f93b5f64582adb58f4e03"
+  },
+  "grey": {
+   "triangles": 12838,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "6ed1794567f0c664e992f98f7f216a55ddd126f488b442ca9e6971840f52ed07",
+   "view": [
+    [
+     -1.196,
+     -7.46,
+     1.67
+    ],
+    [
+     -0.05,
+     0,
+     1.84
+    ],
+    43.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": true,
+   "covered": 227362,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "2d99ede09434560c48ec3191445730949f2befe07969e12740694b39aff92c55"
+  },
+  "mid": {
+   "triangles": 3150,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "56a6f6c33eeb77f5101e8f03365fafdcf6313a9fb714f1109773115d43fe2562",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 2
+    },
+    "sha256": "1672015d9079305c3108c0136022640052a41ea1154ea34c000ba52238e5aa64"
+   },
+   "view": [
+    [
+     -1.196,
+     -7.46,
+     1.67
+    ],
+    [
+     -0.05,
+     0,
+     1.84
+    ],
+    43.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 1,
+   "grey": false,
+   "covered": 229893,
+   "reverse": 0,
+   "materials": {
+    "basalt": {
+     "pixels": 150365,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "patina": {
+     "pixels": 8248,
+     "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    },
+    "ivory": {
+     "pixels": 71280,
+     "colour": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+     "normal": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "df4b4640e269145f064007afebb80d038bb379b07eadbfb48719500eb48fc2e9"
+  },
+  "shoulder": {
+   "triangles": 12838,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "6ed1794567f0c664e992f98f7f216a55ddd126f488b442ca9e6971840f52ed07",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 2
+    },
+    "sha256": "1672015d9079305c3108c0136022640052a41ea1154ea34c000ba52238e5aa64"
+   },
+   "view": [
+    [
+     0.455,
+     -2.08,
+     1.16
+    ],
+    [
+     -0.3,
+     -0.275,
+     1.575
+    ],
+    44.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": false,
+   "covered": 448722,
+   "reverse": 0,
+   "materials": {
+    "basalt": {
+     "pixels": 290451,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "ivory": {
+     "pixels": 158271,
+     "colour": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+     "normal": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "c553146197df10fbf328e86d6c5467b0a5663c9222d9768aea677d6e78772d61"
+  },
+  "crown": {
+   "triangles": 12838,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "6ed1794567f0c664e992f98f7f216a55ddd126f488b442ca9e6971840f52ed07",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 2
+    },
+    "sha256": "1672015d9079305c3108c0136022640052a41ea1154ea34c000ba52238e5aa64"
+   },
+   "view": [
+    [
+     2.43,
+     -3.4,
+     1.03
+    ],
+    [
+     1.14,
+     0,
+     2.92
+    ],
+    42.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": false,
+   "covered": 179723,
+   "reverse": 0,
+   "materials": {
+    "basalt": {
+     "pixels": 25171,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "ivory": {
+     "pixels": 154552,
+     "colour": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+     "normal": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "4536cef5e4f3ff246541323a3f412b7f3066cc12d5eeb7846d881f807dce4a8b"
+  },
+  "rear": {
+   "triangles": 12838,
+   "placed": 2,
+   "culled": 0,
+   "atlas": "7ec80ff5d79175dc718d7b2949b1663b72b86d939a3b6ed5f5350324fcfd65a5",
+   "mesh": "6ed1794567f0c664e992f98f7f216a55ddd126f488b442ca9e6971840f52ed07",
+   "soil": {
+    "force": "tsonac",
+    "profiles": {
+     "tsonac": 2
+    },
+    "sha256": "1672015d9079305c3108c0136022640052a41ea1154ea34c000ba52238e5aa64"
+   },
+   "view": [
+    [
+     3.12,
+     5.8,
+     4.3
+    ],
+    [
+     0,
+     0.05,
+     1.83
+    ],
+    34.0
+   ],
+   "width": 880,
+   "height": 660,
+   "level": 0,
+   "grey": false,
+   "covered": 134660,
+   "reverse": 0,
+   "materials": {
+    "basalt": {
+     "pixels": 73731,
+     "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    },
+    "ivory": {
+     "pixels": 60929,
+     "colour": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+     "normal": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 6,
+   "frustumPaddingMetres": 10,
+   "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+   "sunDirection": [
+    -0.4909464120864868,
+    -0.7691493630409241,
+    0.4091219902038574
+   ],
+   "image": "1afd0e70a19e3daefc153614ae0fe829bc8ce0db6441083520c97b6070f12e53"
+  }
+ },
+ "generator": "85b5edbf07b384c7b1c1d31eb85c740a5517e82d918b63895d522688eda12712"
+}

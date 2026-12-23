@@ -1,0 +1,168 @@
+{
+ "folder": "returns",
+ "cameras": {
+  "main": [
+   "front-near",
+   "front-grey",
+   "front-mid"
+  ],
+  "inner": [
+   "sill-near",
+   "sill-grey",
+   "sill-mid"
+  ],
+  "foot": [
+   "step-near",
+   "step-grey",
+   "step-mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left wave junction",
+   "main",
+   [
+    90,
+    28,
+    241,
+    177
+   ],
+   "Coping projects and shows separate joints. Band abruptly stops at the first seam and the red is largely intact."
+  ],
+  "B1": [
+   "First two crest beds",
+   "main",
+   [
+    211,
+    40,
+    249,
+    155
+   ],
+   "Round boss under the rising stripe stays clear. Grey reveals a centre split in the crest, boss rim goes angular at mid."
+  ],
+  "C1": [
+   "Right crest and joint",
+   "main",
+   [
+    410,
+    42,
+    269,
+    167
+   ],
+   "Right medallion and paired crests survive. Mortar at valley divides the red ribbon, golden surface flecks missing."
+  ],
+  "D1": [
+   "Adjacent lip",
+   "main",
+   [
+    555,
+    58,
+    250,
+    166
+   ],
+   "Terminal join passes from red into green. The beam has a smaller return shadow and less pigment loss than the target."
+  ],
+  "A2": [
+   "West pier and capital",
+   "main",
+   [
+    159,
+    190,
+    158,
+    286
+   ],
+   "Three courses beneath the short neck sit flush. Vertical streak crosses individual units and joints merge in sunlight."
+  ],
+  "B2": [
+   "Rear opening and timber soffit",
+   "inner",
+   [
+    5,
+    13,
+    401,
+    461
+   ],
+   "Cross ties appear above an open trimmer. The turn fills the target dark doorway and jambs lose separation at both distances."
+  ],
+  "C2": [
+   "Blind over counter",
+   "inner",
+   [
+    377,
+    69,
+    291,
+    380
+   ],
+   "Side-mounted roll clears the counter. Cords survive, sun falls on only half the mat and coiled end becomes a disc."
+  ],
+  "D2": [
+   "Right bearing and cheek",
+   "main",
+   [
+    533,
+    192,
+    178,
+    283
+   ],
+   "Red neck and projecting course read. The green divisions soften to one strip at mid. Joints remain clear below."
+  ],
+  "A3": [
+   "Left foot and courses",
+   "foot",
+   [
+    88,
+    105,
+    296,
+    301
+   ],
+   "Boot of pier has two square offsets. The flanking dark dado replaces the wet joint. Foot remains seated at mid."
+  ],
+  "B3": [
+   "Step channel",
+   "foot",
+   [
+    128,
+    345,
+    357,
+    239
+   ],
+   "Two distinct treads preserve the deep drain at both cuts. Upper lip has less wear and no moving water."
+  ],
+  "C3": [
+   "Interior stone apron",
+   "foot",
+   [
+    375,
+    280,
+    391,
+    286
+   ],
+   "Staggered inside flags and nosings meet the landing. At mid the field becomes a single plane and cuts lose shadows."
+  ],
+  "D3": [
+   "East plinth and step end",
+   "main",
+   [
+    500,
+    415,
+    251,
+    196
+   ],
+   "Stepped shoe sits above the lower apron with full contact. Rising splash and warm reflection on front stone remain absent."
+  ]
+ },
+ "images": {
+  "front-near": "e8981650ade49adce7519e5a01da4f142d1eaf34b718b85b1aead4e7e17d3f9e",
+  "front-grey": "60028151e6348d2bfa114d296facb0a508d71831c82b81cd45551608345abcb9",
+  "front-mid": "42b52ecbfe5f960a60b0a285c709fdd489aa23f08d4c29ad7ee92aa6bb301237",
+  "sill-near": "95c1caf57d861addf2b16296a74e1efffb7b6b2ac8bc86fb7e70b05f0cd45931",
+  "sill-grey": "ce68d351981f62c44f0b1376d0ac516b7fefe0911025f49f683ebedc27530b75",
+  "sill-mid": "2afec0cfac2edd9ceef863bd6ed4bc53800f5fb4c02e5606228006d884582a8b",
+  "step-near": "d8a770b107143ba86f84baed7ec6aa0d21f671edd184f713faafb0b71f7f5595",
+  "step-grey": "72914cf8b40b959b0b1d11dd2572ec93fbd935bf430140cf47c5d438d34da541",
+  "step-mid": "dc4f4604c626e9609e09cf3e8b42007a67a8a6d5f0db492150c45692af929d7e"
+ },
+ "source": "14369dde1bb7b3f5481c62cf3594dcc1067e17fd9b0211424021bdc34eb820bd",
+ "missing": []
+}
