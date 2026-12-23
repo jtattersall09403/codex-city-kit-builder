@@ -20,7 +20,7 @@ from sheets.metal import pair  # noqa: E402
 from sheets.roof import Roof, roof  # noqa: E402
 
 TS=Stone(base=(158,146,122),pale=(200,190,166),grain='rock_08',high=(.40,.70),long=(.55,1.5),split=.3,chips=.9,tool='none',moss=.32,runs=.75,vary=.9,deep=.016,proud=.009,tilt=.005,gap=.010,pits=.7,seed=1)
-TH=Stone(base=(196,170,128),pale=(224,204,166),joint=(150,130,100),others=(((176,142,104),.22),((168,160,142),.12)),grain='rock_01',high=(.26,.34),long=(.42,.70),chips=.12,tool='margin',flush=.35,vary=.45,deep=.006,proud=.002,tilt=.001,corner=.010,crooked=.002,gap=.010,pits=.25,rough=.0016,seed=2)
+TH=Stone(base=(196,170,128),pale=(224,204,166),joint=(96,80,60),others=(((172,138,100),.20),((160,152,134),.10)),grain='rock_01',high=(.24,.46),long=(.40,1.05),split=.16,chips=.7,tool='margin',tooled=.45,vary=.8,deep=.014,proud=.007,tilt=.003,corner=.014,crooked=.005,gap=.011,pits=.4,belly=.006,stain=.6,runs=.3,rough=.0022,seed=2)
 STONE=[('Tsonac street wall',TS),('Thorn dressed wall',TH),
 ('Tsonac paving',of(TS,lay='slabs',base=(136,128,112),split=0,moss=.14,runs=0,wet=.8,worn=.3,deep=.008,corner=.02,rough=.0018,seed=3)),
 ('Thorn paving',of(TH,high=(.50,.62),long=(.5,.95),others=(((120,64,48),.12),((96,104,100),.16)),tool='comb',worn=.8,flush=0,joint=(92,80,62),seed=4)),

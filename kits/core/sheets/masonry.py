@@ -50,6 +50,9 @@ class Stone:
     flush: float = 0.                   # mortar smeared over the joints
     moss: float = 0.
     mosscolour: tuple = (82, 90, 42)
+    belly: float = .004                 # how far a block swells between its edges: what makes a wall look built, not tiled
+    stain: float = .4                   # weather in patches a metre or two wide, straight across the blocks
+    tooled: float = 1.                  # share of the blocks that still show `tool`
     runs: float = 0.                    # dark runs left by rain
     worn: float = 0.                    # polished by feet or hands: paler, smoother, shinier
     wet: float = 0.                     # standing damp: darker and shinier in the low parts
@@ -123,6 +126,8 @@ def stone(look=Stone(), n=2048):
     h = look.deep * bed * (1 - .8 * look.flush) + look.rough * hd * (.35 + .65 * bed) * (1 - .6 * look.worn)
     h += (g.uniform(-1, 1, count) * look.proud)[ident] * bed
     h += (g.uniform(-1, 1, count)[ident] * local[..., 0] + g.uniform(-1, 1, count)[ident] * local[..., 1]) * look.tilt * bed
+    swell = look.belly * g.uniform(.3, 1.6, count)[ident] * (1 - np.exp(-np.maximum(edge, 0) / .055))
+    h += swell * (1 + .35 * f(21, 4, 26))                   # lopsided, or every block is a cushion
     h += .0014 * chips * bed - broken * (.006 + look.deep * .5)
     pits = look.pits * ease(-fine, 1.35, 2.3) * bed
     h -= .0024 * pits
@@ -136,22 +141,24 @@ def stone(look=Stone(), n=2048):
     c = C * (1 + tone)[..., None] * (1 + warm[..., None] * np.array((1, .15, -1), 'f4'))
     c = c * np.clip(det, .4, 1.7)[..., None] ** 1.25
     if look.tool != 'none':
+        on = (np.random.default_rng(s + 91).random(count) < look.tooled)[ident].astype('f4')
         y, x = np.mgrid[0:n, 0:n].astype('f4') / n
         lean = g.uniform(-.35, .35, count)[ident]
         if look.tool == 'comb':                             # a toothed chisel drawn slantwise, a new slant each block
             a = .7 + lean
             t = np.sin(2 * np.pi * METRES * 21 * (x * np.sin(a) + y * np.cos(a)) + 1.3 * f(14, 3, 22)) * ease(f(15, 2, 14), -.5, .9)
+            t = t * on
             h += .0008 * t * bed
             c *= (1 + .045 * t * bed)[..., None]
         elif look.tool == 'peck':
-            t = ease(f(16, 90, 240, .3), .35, 1.5)
+            t = ease(f(16, 90, 240, .3), .35, 1.5) * on
             h -= .0017 * t * bed
             c *= (1 + .07 * t * bed)[..., None]
         elif look.tool == 'margin':                         # a flat drafted border round a rougher face
-            t = ease(edge, .035, .055)
-            h += (.006 + .0022 * chips) * t
-            c *= (.97 + .05 * t)[..., None]
-            c = mix(c, pale, .20 * ease(edge, .030, .045) * (1 - ease(edge, .050, .068)))
+            t = ease(edge + .012 * chips, .030, .062)
+            h += (.006 + .0022 * chips) * t * on
+            c *= (1 - on * (.03 - .05 * t))[..., None]
+            c = mix(c, pale, .20 * on * ease(edge, .030, .045) * (1 - ease(edge, .050, .068)))
         else:
             raise ValueError(look.tool)
     c = mix(c, pale, (.34 * ease(cavity(h, n / 340), .3, 1) + .5 * broken).clip(0, .7) * bed)
@@ -161,6 +168,9 @@ def stone(look=Stone(), n=2048):
         fill = np.maximum(fill, look.flush * ease(.05 * look.flush - edge + .012 * f(17, 6, 60), 0, .02))
     c = mix(c, joint * (1 + .10 * fine)[..., None].clip(.6, 1.4), fill)
     shine = look.shine * (.4 + .6 * bed)
+    if look.stain:                                          # one wall, one weather: it does not stop at a joint
+        a, b = ease(f(22, 2, 14, 1.5) + .35 * chips, .1, 1.8) * look.stain, ease(f(23, 2, 10, 1.5) + .25 * chips, .3, 1.9) * look.stain
+        c = c * (1 - .42 * a)[..., None] * (1 - b[..., None] * np.array((.10, .22, .42), 'f4'))
     if look.runs:
         run = ease(f(18, 2, 120, 1.2, stretch=7.), .3, 2.2) * look.runs
         c *= (1 - .46 * run)[..., None]
