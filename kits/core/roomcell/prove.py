@@ -13,8 +13,8 @@ from .mesh import U
 S = .10
 BODY, HEAD, STEP = .30, 1.85, .30
 # Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
-LIGHTS = dict(cold=(5.5, 1.2, (.42, .74, 1), 0), fire=(6.5, 1.6, (1, .53, .22), 1), daylight=(4.8, 1.3, (1, .87, .68), 0), well=(7.5, 2., (.86, .93, 1), 1), flame=(3.7, 1., (1, .56, .25), 0))
-SMALL = 2.4                                             # metres a lamp reaches where its full light would be one too many
+LIGHTS = dict(cold=(5.5, 1.2, (.42, .74, 1), 0), fire=(6.5, 1.6, (1, .53, .22), 1), daylight=(4.8, 1.3, (1, .87, .68), 0), well=(6.4, 2., (.86, .93, 1), 1), flame=(3.7, 1., (1, .56, .25), 0))
+SMALL = 2.4, 1.6                                        # metres a lamp reaches where its full light would be one too many, tried in turn
 MOST = 4                                               # lights reaching one spot; the game stops at six and the furnishing keeps two
 
 
@@ -124,9 +124,9 @@ def lights(room, most=None):
         if k['kind'] == 'flame' and any(o['kind'] == 'flame' and np.linalg.norm(p - o['at']) < 2.6 for o in out):
             continue
         if (count[hit] >= MOST).any():
-            if k['kind'] != 'flame' or reach <= SMALL:
+            if k['kind'] != 'flame' or reach <= SMALL[-1]:
                 continue
-            k['reach'] = SMALL                         # a lamp in a full place may still light its own corner
+            k['reach'] = next(s for s in SMALL if s < reach)                         # a lamp in a full place may still light its own corner
             away[id(k)] = far(k)
             left.append(k)
             continue

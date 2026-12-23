@@ -1,6 +1,6 @@
 {
  "rooms": 27,
- "models": 794,
+ "models": 796,
  "sheets": {
   "ashlar": 8.0,
   "basalt": 2.0,
@@ -37,7 +37,7 @@
    "draws": 121,
    "solids": 52,
    "placed": 51,
-   "models": 38,
+   "models": 39,
    "sheets": 9,
    "textureMB": 40.7,
    "lights": 6,
@@ -52,7 +52,7 @@
    "models": 41,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 5,
+   "lights": 6,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -61,7 +61,7 @@
    "draws": 130,
    "solids": 54,
    "placed": 49,
-   "models": 43,
+   "models": 44,
    "sheets": 9,
    "textureMB": 42.7,
    "lights": 7,
@@ -88,7 +88,7 @@
    "models": 30,
    "sheets": 11,
    "textureMB": 42.7,
-   "lights": 6,
+   "lights": 7,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -97,10 +97,10 @@
    "draws": 185,
    "solids": 110,
    "placed": 86,
-   "models": 63,
+   "models": 64,
    "sheets": 11,
    "textureMB": 46.7,
-   "lights": 10,
+   "lights": 11,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -121,7 +121,7 @@
    "draws": 66,
    "solids": 41,
    "placed": 35,
-   "models": 23,
+   "models": 24,
    "sheets": 10,
    "textureMB": 36.7,
    "lights": 7,
@@ -133,7 +133,7 @@
    "draws": 140,
    "solids": 76,
    "placed": 53,
-   "models": 41,
+   "models": 42,
    "sheets": 10,
    "textureMB": 44.7,
    "lights": 7,
@@ -148,7 +148,7 @@
    "models": 25,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 7,
+   "lights": 8,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -172,7 +172,7 @@
    "models": 37,
    "sheets": 8,
    "textureMB": 34.7,
-   "lights": 7,
+   "lights": 8,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -196,7 +196,7 @@
    "models": 21,
    "sheets": 7,
    "textureMB": 24.0,
-   "lights": 4,
+   "lights": 5,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -229,7 +229,7 @@
    "draws": 39,
    "solids": 18,
    "placed": 17,
-   "models": 14,
+   "models": 15,
    "sheets": 6,
    "textureMB": 30.0,
    "lights": 2,
@@ -241,10 +241,10 @@
    "draws": 153,
    "solids": 88,
    "placed": 64,
-   "models": 46,
+   "models": 47,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 8,
+   "lights": 9,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -280,7 +280,7 @@
    "models": 23,
    "sheets": 10,
    "textureMB": 42.7,
-   "lights": 4,
+   "lights": 5,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -325,10 +325,10 @@
    "draws": 70,
    "solids": 30,
    "placed": 29,
-   "models": 22,
+   "models": 23,
    "sheets": 8,
    "textureMB": 38.7,
-   "lights": 4,
+   "lights": 5,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -337,10 +337,10 @@
    "draws": 435,
    "solids": 299,
    "placed": 247,
-   "models": 115,
+   "models": 117,
    "sheets": 13,
    "textureMB": 48.7,
-   "lights": 23,
+   "lights": 30,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   }
@@ -599,6 +599,18 @@
    "solids": 1
   },
   "ARGTsoInBowl17": {
+   "triangles": 90,
+   "corners": 65,
+   "shapes": 1,
+   "solids": 0
+  },
+  "ARGTsoInBowl1726": {
+   "triangles": 90,
+   "corners": 65,
+   "shapes": 1,
+   "solids": 0
+  },
+  "ARGTsoInBowl1740": {
    "triangles": 90,
    "corners": 65,
    "shapes": 1,

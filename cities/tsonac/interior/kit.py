@@ -302,7 +302,7 @@ def niche(st, ph=0, kind='lamp', n=1):
         _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.36, .31, .27), up=(c - w / 4, c + w / 4))
         _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.22, .19, .17), down=False)
         p.box('slab', c - w / 2 - .07, -.10, z0 - .10, c + w / 2 + .07, .02, z0, .014, 'Y')
-        p.socket('lamp', c, .07, z0, 0)
+        p.socket('lamp', c, .07, z0, 0, out=.40)
     elif kind == 'shelf':
         w, z0, z1, d = n * U - .34, .50, 2.20, .36
         x0, x1 = c - w / 2, c + w / 2
@@ -749,7 +749,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
             p.box('slab', -.07, -.10, z0 - .10, n + .07, .02, z0, .014, 'Y')
             _lintel(p, -.14, n + .14, z1, h=.2, o=.05)
             if cut == 'lamp':
-                p.socket('lamp', n / 2, .06, z0, 0)
+                p.socket('lamp', n / 2, .06, z0, 0, out=.40)
             else:
                 p.box('timber', 0, .02, 1.27, n, .24, 1.32, .008, 'xXY')
                 for z in (z0, 1.32):
@@ -855,7 +855,7 @@ def sconce():
     p.box('slab', -.14, -.19, -.20, .14, .03, -.09, .015, 'YZ')
     p.box('slab', -.07, -.11, -.32, .07, .03, -.20, .015, 'YZ')
     p.solid(-.2, -.26, -.2, .2, 0, 0)
-    p.socket('lamp', 0, -.14, 0, 0)
+    p.socket('lamp', 0, -.14, 0, 0, out=.26)
     return p
 
 
@@ -1245,7 +1245,7 @@ def oven(w=1.5, soot=1):
     return p
 
 
-def firepit(r=.62):
+def firepit(r=.62, reach=0):
     """An open hearth in the floor: a ring of kerb stones round clay."""
     p = Piece(f'Firepit-{int(r * 100)}')
     n = 9
@@ -1261,7 +1261,7 @@ def firepit(r=.62):
     for P, _, _, C in p.tri['slab']:                   # the kerb is burnt black on its inner side
         C *= np.clip((np.hypot(P[:, 0], P[:, 1]) - r + .16) / .24, .16, 1)[:, None]
     p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
-    p.socket('fire', 0, 0, .58, 0, bed=[0, -.54])      # the light stands at the top of the flame
+    p.socket('fire', 0, 0, .58, 0, bed=[0, -.54], **(dict(reach=reach) if reach else {}))      # the light stands at the top of the flame
     return p
 
 
@@ -1396,11 +1396,12 @@ def ladder(h=3.0):
     return p
 
 
-def bowl(r=.17):
-    """The oil bowl that lights every ledge here. Bronze, with its small flame spot."""
-    p = Piece(f'Bowl-{int(r * 100)}')
+def bowl(r=.17, out=0.):
+    """The oil bowl that lights every ledge here. Bronze, with its small flame spot. out: in a recess its light stands this far before
+    the flame, at the mouth, or it burns the recess out and leaves the room dim."""
+    p = Piece(f'Bowl-{int(r * 100)}' + (f'-{int(out * 100)}' if out else ''))
     p.lathe('bits', [(.05, 0), (r * .85, .05), (r, .115), (r * .93, .115), (r * .8, .075), (0, .06)], n=10, uv0=(.03, .55), w=.4)
-    p.socket('flame', 0, 0, .10, 0)
+    p.socket('flame', 0, -out, .10, 0, **(dict(bed=[out, 0]) if out else {}))
     return p
 
 

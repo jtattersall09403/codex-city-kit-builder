@@ -22,7 +22,7 @@ Nothing has been loaded in the game.
 ## Remains
 
 - Pictures are still compared with the studies. Faults seen are written in `progress/gallery/captions.jsonl`.
-- The far end of the foundations, the carvers' yard store and the Sap-Seller's home are dim.
+- Two lamps in the foundations and one or two upstairs in the quay house burn without lighting anything, because four lights already reach those spots.
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.
 - Answers needed on #4: which way `arrival` turns; whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
 - Proof of the two furnished rooms on the game's real shapes, which skyrim-argonia runs. The other 25 rooms are then furnished the same way.

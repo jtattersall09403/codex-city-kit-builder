@@ -103,7 +103,7 @@ def lamps(r):
     for k in list(r.sockets()):
         if k['role'] == 'lamp':
             x, y, z = k['at']
-            r.put('bowl', (), x / U, y / U, z)
+            r.put('bowl', (.17, k['out']) if k.get('out') else (), x / U, y / U, z, k['yaw'] if k.get('out') else 0)
 
 
 def above(u, dx=0, dy=0):
@@ -943,7 +943,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     for i, j in ((4.3, 3.5), (18.7, 3.5), (4.3, 12.5), (18.7, 12.5)):
         r.free('plinth', (), i, j)
     r.free('plinth', (.95, .8), 2.4, 8)
-    r.free('firepit', (.62,), 11.5, 10.4, z=-.92)
+    r.free('firepit', (.62,), 11.5, 10.4, z=-.92, reach=4.6)          # further, and it would reach the foundations through the floor
     r.use('speak', 10, 6.4, 13, 9.6, 's', h=.2, fill=0, who='whoever holds the oath stone', id='debating-floor')
     r.use('sit', 1.0, 6.6, 1.9, 9.4, 'e', h=1., who='the elders', id='elders-dais')
     r.use('petition', 18.6, 7, 20.6, 9, 'e', h=.2, fill=0, who='petitioners', id='petition-stand')
@@ -1001,7 +1001,7 @@ FFFFFFFFFFFMMMMMMMM.
     r.free('oldplinth', (.95, .8), 9.9, 7.9)
     r.free('oldbowl', (), 11.95, 13.9)
     r.free('oldbowl', (), 12.1, 6.9)
-    r.free('oldplinth', (.95, .8), 1.4, 7.9)
+    r.free('oldplinth', (.95, .8), 5.6, 7.7)
     leaf = r.free('gateleaf', (1.5, 2.5), 11.3, 9.05, -4)
     r.gate = up.gate = leaf.key
     # The cut: three Velothi seats on the north wall, the sawn block on its chocks, the spoil under the breach.
