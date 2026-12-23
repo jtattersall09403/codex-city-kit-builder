@@ -34,8 +34,8 @@ def stone_uv(row='stone', span=4.):
             k += .37
         if h > (b - a) * 4 and w <= h:
             x, y, w, h = y, x, h, w
-        t = min(1., (b - a) * 4 / max(h, .01))
-        return (k + x / span, a + (b - a) * min(1, max(0, (y / max(h, 1e-6)) * min(1, h / ((b - a) * 4)) + (k7 * (1 - min(1, h / ((b - a) * 4)))))))
+        t = max(.5, min(1., (b - a) * 4 / max(h, .01)))       # a face wider than its row is drawn larger both ways, never pulled one way
+        return (k + x * t / span, a + (b - a) * min(1, max(0, (y / max(h, 1e-6)) * min(1, h / ((b - a) * 4)) + (k7 * (1 - min(1, h / ((b - a) * 4)))))))
     return uv
 
 
@@ -176,7 +176,7 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
                 band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb)
         return
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
-    g = 4 * max(1., h / ((b - a) * 4)) if row == 'panels' else 4        # figures keep their shape when a band is drawn taller than its row
+    g = 4 * h / ((b - a) * 4) if row in ('panels', 'fret', 'frieze') else 4        # figures keep their shape whatever height a band is drawn at
     m.poly('trim', p, [(u0 + x0 / g, b), (u0 + x1 / g, b), (u0 + x1 / g, a), (u0 + x0 / g, a)], E.A @ (0, -1, 0), rgb)
     if bottom and proud > .03:
         s, t = TRIM.rows['stone']
@@ -374,11 +374,12 @@ def lattice(m, E, x, z, w, h):
         m.block('trim', E.at(x + s * (w / 2 + .07), -.01, z), E.A, (.14, .16, h), STONE1, .02, .008, 'bdu')
 
 
-def loggia(m, E, x, z, w, h):
+def loggia(m, E, x, z, w, h, seen=None):
     """A wide shaded opening with a stone mullion: how an upper room looks out over the roofs."""
     reveal(m, E, x - w / 2, x + w / 2, z, z + h)
-    p = [E.at(x - w / 2, .42, z), E.at(x + w / 2, .42, z), E.at(x + w / 2, .42, z + h), E.at(x - w / 2, .42, z + h)]
-    m.poly('glow', p, [(0, h), (w, h), (w, 0), (0, 0)], E.A @ (0, -1, 0), .8)
+    g = min(h, seen or h)           # the lit screen stops where the painted band hides the opening
+    p = [E.at(x - w / 2, .42, z), E.at(x + w / 2, .42, z), E.at(x + w / 2, .42, z + g), E.at(x - w / 2, .42, z + g)]
+    m.poly('glow', p, [(0, g), (w, g), (w, 0), (0, 0)], E.A @ (0, -1, 0), .8)
     if m.lod:
         return
     n = max(1, round(w / 1.0) - 1)
@@ -485,7 +486,7 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
         if m.lod:
             m.block('trim', c, A, (w, w * 1.02, h), STONE1, hide='d', taper=.14)
             continue
-        m.block('trim', c - Z * .3, A, (w + .5, w + .5, .72), STONE2, .05, .02, 'd')
+        m.block('trim', c - Z * 1.7, A, (w + .5, w + .5, 2.12), STONE2, .05, .02, 'd')
         m.block('trim', c + Z * .42, A, (w + .24, w + .24, .3), CAP, .04, .015, 'd')
         z, n = .72, 7
         for i in range(n):
@@ -555,19 +556,23 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
             cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
     if not m.lod:       # and a bush standing on the edge, so its top is never a ruled line
         for i in range(max(3, round(w / .36))):
-            c = E.at(x + m.r.uniform(-.5, .5) * w, y + m.r.uniform(.12, .42), z - .06)
+            c = E.at(min(max(x + m.r.uniform(-.5, .5) * w, .5), E.len - .5), y + m.r.uniform(.12, .42), z - .06)
             t, h, b = m.r.uniform(-.6, .6), m.r.uniform(.24, .52), m.r.uniform(.65, 1.05)
             d = E.A @ np.array((cos(t), sin(t), 0)) * b / 2
             up = Z * h + E.A @ np.array((0, m.r.uniform(-.35, .1), 0)) * h
             m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], (E.A @ (0, -.5, .85)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
     for i, (dx, cw, cl, c, reach) in enumerate(cards):
+        cw = min(cw, E.len)
+        dx = min(max(x + dx, cw / 2), E.len - cw / 2) - x          # never past the end of its wall
+        if not m.lod and i in (0, n):
+            cl *= .55              # the clump thins at both ends
         u0 = (c % 4) / 4 + .004
         u1 = u0 + .242
         if (k + i) % 2:
             u0, u1 = u1, u0
         off = y - .02 - (.12 + .04 * (i % 2) if reach < 1 else .05 * (i % 3))
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
-        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.16, .24, .0), (.0, 0, .10), (.45, -.09, .50), (1., .05, 1.)]
+        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .13, .0), (.0, 0, .12), (.45, -.09, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
             va, vb = va * reach * (.82 if c % 4 == 1 else 1), vb * reach * (.82 if c % 4 == 1 else 1)       # a bush grows at the foot of that strip
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
@@ -581,11 +586,10 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
     v0 = 1 / 3 if green else 0.
     for i in range(n):
         a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-        sag = 0 if m.lod else .11 * (1 if i % 2 else -1)
-        for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5 - .07, .22)), ((-out * .5, -drop * .5 - .07, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
-            sa, sb = (sag, -sag)
-            hang = 0 if ya == 0 else .5      # a fold runs on from strip to strip, so the cloth never splits
-            p = [E.at(a, yb, z + zb + sa * .5), E.at(b, yb, z + zb + sb * .5), E.at(b, ya, z + za + sb * hang), E.at(a, ya, z + za + sa * hang)]
+        for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5, .22)), ((-out * .5, -drop * .5, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
+            # the cloth lies on its poles at the four edges and hangs between them
+            low = lambda j, y: 0. if m.lod else -.15 * (0 if j in (0, n) else 1 if j % 2 else .45) * (1 if y == -out * .5 else .12 if y < 0 else 0)
+            p = [E.at(a, yb, z + zb + low(i, yb)), E.at(b, yb, z + zb + low(i + 1, yb)), E.at(b, ya, z + za + low(i + 1, ya)), E.at(a, ya, z + za + low(i, ya))]
             uv = [(a / 1.5, v0 + vb * .66), (b / 1.5, v0 + vb * .66), (b / 1.5, v0 + va * .66 + .003), (a / 1.5, v0 + va * .66 + .003)]
             m.poly('cloth', p, uv)
             m.poly('cloth', p[::-1], uv[::-1], rgb=.6)

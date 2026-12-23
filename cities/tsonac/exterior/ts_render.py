@@ -69,6 +69,9 @@ def material(name, group):
         inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; L.new(s.outputs[1], inv.inputs[1])
         c = N.new('ShaderNodeCombineColor'); L.new(s.outputs[0], c.inputs[0]); L.new(inv.outputs[0], c.inputs[1]); L.new(s.outputs[2], c.inputs[2])
         n = N.new('ShaderNodeNormalMap'); n.uv_map = 'UV'; L.new(c.outputs[0], n.inputs['Color']); L.new(n.outputs[0], b.inputs['Normal'])
+        if name == 'vine':          # a leaf is lit from whichever side it is seen
+            ge = N.new('ShaderNodeNewGeometry'); dt = N.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; sg = N.new('ShaderNodeMath'); sg.operation = 'SIGN'; sc = N.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'
+            L.new(n.outputs[0], dt.inputs[0]); L.new(ge.outputs['Incoming'], dt.inputs[1]); L.new(dt.outputs['Value'], sg.inputs[0]); L.new(n.outputs[0], sc.inputs[0]); L.new(sg.outputs[0], sc.inputs['Scale']); L.new(sc.outputs[0], b.inputs['Normal'])
         # specular strength in alpha: wet stone is smoother
         r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = .1; r.inputs[2].default_value = .9; r.inputs[3].default_value = .8; r.inputs[4].default_value = .2
         L.new(t.outputs[1], r.inputs[0]); L.new(r.outputs[0], b.inputs['Roughness'])

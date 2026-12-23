@@ -235,7 +235,7 @@ def scene(city, land):
     for l in city.lamps:
         if l['kind'] == 'fire':
             for j in range(9):
-                a = np.array(l['at']) + (g.uniform(-.45, .45), g.uniform(-.2, .2), 0)
+                a = np.array(l['at']) + (g.uniform(-.24, .24), g.uniform(-.2, .2), 0)
                 lamps.poly('flame', [a - (.1, 0, 0), a + (.1, 0, 0), a + (g.uniform(-.1, .1), 0, g.uniform(.25, .6))], [(0, 0), (1, 0), (.5, 1)], (0, -1, 0))
     return [m, rocks, lamps], kinds[:6] + [big] + kinds[6:], np.array(where)
 

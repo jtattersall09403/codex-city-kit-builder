@@ -48,7 +48,7 @@ Both steps were tried by calling the same functions. They gave 99 bases and 128 
 2. **Ground texture ids are missing.** `paint_rows` wants an `edid` in each row. The rows here carry a `want` in words, because the game's texture list is not in this repository.
 3. **Occlusion planes.** The 45 largest that hold, upright and inside closed stone. Each was tested with 4,320 level and rising lines. A plane was dropped if more than three got out. No reference is placed for them.
 4. **The Hist.** The held tree you named fits: its crown reaches 5.9 m and the limit is 8 m.
-5. **The far waterfall has no ground here.** The highest ground in our 306 m window is 12 m, and the study's fall stands well above the roofs. From Hist Square it would show in a gap to the north-west, near 115 m west and 95 m north of the Hist, if its lip stood 25 m or more above the water. From the raft landing it needs 40 m. That is a change to the province's ground, so it is yours to decide. The kit has nothing that depends on it.
+5. **No far waterfall.** The lead ruled on 23 December 2026 that the province's ground is not raised for a view, so nothing stands in for one. Falling water in the city comes from the carved spouts over the drinking basins, listed as `falling water` in `reservations.json`.
 6. **The bedroll in Breakers' Court** is a reservation under the awning. The awning and breaking stone are built.
 7. **Stall frames are built.** The dressing guide leaves stalls to the dressing, but the owner's brief for this kit asks for their frames. Each of the 8 is listed as a pitch.
 

@@ -7,7 +7,7 @@ import sys
 from math import pi, hypot, cos, sin, ceil, atan2
 from pathlib import Path
 import numpy as np
-from shapely import box, Polygon, Point, LineString, constrained_delaunay_triangles
+from shapely import box, Polygon, Point, LineString, constrained_delaunay_triangles, unary_union
 from shapely.geometry.polygon import orient
 HERE = Path(__file__).resolve().parent
 for p in ('kits/core', 'kits/arnesian'):
@@ -247,7 +247,7 @@ def plain(city, m, name, E, F, R, sp, ends=(1, 1), foot=None, y=0., crown=True, 
             K.course(m, E, x - w / 2 - .2, x + w / 2 + .2, z - .2, .2, .12, .4, CAP, (1.2, 2.5), 'b', y=y)
             city.windows.append(dict(building=name, pos=E.at(x, y, z).round(3).tolist(), size=[round(w, 2), h], yaw=E.yaw, arched=True))
         elif k == 'loggia':
-            K.loggia(m, Edge(E.at(0, y)[:2], E.at(L, y)[:2]), x, z, w, h)
+            K.loggia(m, Edge(E.at(0, y)[:2], E.at(L, y)[:2]), x, z, w, h, R - K.CORNICE - (.36 if frieze == 'fret' else K.FRIEZE) - z if crown else None)
             city.windows.append(dict(building=name, pos=E.at(x, y, z).round(3).tolist(), size=[round(w, 2), h], yaw=E.yaw))
         else:
             K.reveal(m, E, x - w / 2, x + w / 2, z, z + h, y=y)
@@ -650,6 +650,8 @@ def drop_wall(m, E, x0, x1, low, top, water=False, coping=True):
         n = round((x1 - x0) / 4.2)
         for i in range(n if x1 - x0 > 5 else 0):
             x = x0 + (x1 - x0) * (i + .5) / n
+            if water and any(abs(E.at(x)[1] - yc) < 3.1 for yc in LANDINGS):
+                continue            # never in the mouth of a water stair
             H = top - low
             z = low - 1.9
             H += 1.6
@@ -733,7 +735,6 @@ def streets(city):
             continue
         # the part of the bed that is still bed
         gs = [box(*T.m2((R_.cx[s[1]][j] - .125, R_.cy[s[0]][i] - .125, R_.cx[s[1]][j] + .125, R_.cy[s[0]][i] + .125))) for i, j in zip(*np.nonzero(own))]
-        from shapely import unary_union
         g = unary_union(gs)
         done[s] |= own
         m.floor('soil', g, q[4] - .02, 3., grid=0)
@@ -754,6 +755,11 @@ def xanmeer(city):
     yc, x0 = T.PYR['y'], T.PYR['x0']
     tiers = [((x0, yc - 9 * U, -11.2 * U, yc + 9 * U), S, S + 16 * RISE), ((x0 + 1.1 * U, yc - 7.7 * U, -13.4 * U, yc + 7.7 * U), S + 16 * RISE, S + 32 * RISE),
              ((x0 + 2.2 * U, yc - 6.4 * U, -29.1, yc + 6.4 * U), S + 32 * RISE, SUMMIT)]
+    n, go, w = 48, .29, 2.5 * U
+    run = n * go
+    th = np.radians(17)
+    head_x = -29.25
+    arms = unary_union([LineString([(head_x - .2, yc + s * 4.5 * U), (head_x + run * cos(th), yc + s * (4.5 * U + run * sin(th)))]).buffer(w / 2 + 1.1, cap_style='flat') for s in (-1, 1)])
     for i, (r, a, b) in enumerate(tiers):
         for s in 'SENW':
             E = edge(r, s)
@@ -762,21 +768,23 @@ def xanmeer(city):
                 sp = dict(k='wall', win=0 if i == 0 else round(E.len / (3 * U)))
             if s == 'E' and i == 0:
                 sp = dict(k='wall', win=0)
-            plain(city, m, 'Xanmeer', E, a, b, sp, foot=a, hits=False)
-            K.parapet(m, E, b, 0, E.len, h=.42, posts=False)
+            plain(city, m, 'Xanmeer', E, a, b, sp, foot=a, hits=False, crown=False)
+            line = LineString([E.at(0, -.1)[:2], E.at(E.len, -.1)[:2]])
+            cut = line.difference(arms) if s == 'E' else line       # nothing crosses the great flights
+            for q in getattr(cut, 'geoms', [cut]):
+                u0, u1 = sorted(((np.array(q.coords[j]) - E.a[:2]) @ E.d[:2]) for j in (0, -1))
+                if u1 - u0 > .3:
+                    K.crown(m, E, b, u0, u1, ext0=float(u0 < .01), ext1=float(u1 > E.len - .01))
+                    K.parapet(m, E, b, u0, u1, h=.42, posts=False)
             if s != 'E':          # battered fins carry each tier
-                n = round(E.len / (3 * U))
-                for j in range(n + 1):
-                    fin(m, E, min(E.len - .6, max(.6, E.len * j / n)), a, b - .30, 1.15, 1.5 if i else 1.1)
+                fins = round(E.len / (3 * U))
+                for j in range(fins + 1):
+                    fin(m, E, min(E.len - .6, max(.6, E.len * j / fins)), a, b - .30, 1.15, 1.5 if i else 1.1)
         nxt = tiers[i + 1][0] if i < 2 else None
         top = box(*r) if nxt is None else box(*r).difference(box(*nxt))
         m.floor('roof' if nxt else 'flags', top, b, 4., grid=4.)
         m.hit(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, (a + b) / 2), (r[2] - r[0], r[3] - r[1], b - a))
     # flights
-    n, go, w = 48, .29, 2.5 * U
-    run = n * go
-    th = np.radians(17)
-    head_x = -29.25
     for s in (-1, 1):
         up = np.array((-cos(th), -s * sin(th)))
         t = np.array((-up[1], up[0]))
@@ -953,7 +961,7 @@ def hist_ring(city):
         for i in range(n):
             t0, t1 = 2 * pi * i / n, 2 * pi * (i + 1) / n
             p, q = np.array((cos(t0), sin(t0))), np.array((cos(t1), sin(t1)))
-            u = r * 2 * pi / n / 4
+            u = r * 2 * pi / n / 4 * .62 / (step - .13)         # the wave keeps its shape on these low steps
             col = np.full(3, m.r.uniform(.9, 1.1))
             zt = z + step + m.r.uniform(-.012, .012)
             lip = r + .06
@@ -1020,7 +1028,10 @@ def pots(city):
         for i, (w, hh, t) in enumerate(((.62, .16, 0), (.80, .42, -.10), (1.0, .34, .10), (.86, .14, 0))):
             m.block('trim', o + Z * [0, .16, .58, .92][i], axes(.0), (w, w, hh), STONE1 if i in (1, 2) else CAP, .05, .01, 'd', taper=t)
         for f in range(4):
-            K.band(m, Edge((o + axes(f * pi / 2) @ (-.44, -.45, 0))[:2], (o + axes(f * pi / 2) @ (.44, -.45, 0))[:2]), 0, .88, o[2] + .62, .22, 'fret', .03, ends=False, bottom=False)
+            va, vb = TRIM.rows['fret']          # painted on the slope of the stone
+            y = lambda z: -.508 + .10 * (z - .58) / .34
+            P = np.array([(sx * (.93 * -y(z)), y(z), z) for sx, z in ((-1, .64), (1, .64), (1, .86), (-1, .86))])
+            m.poly('trim', P @ axes(f * pi / 2).T + o, [(p[0] / 4 * .34 / .22 + .5, v) for p, v in zip(P, (vb, vb, va, va))], axes(f * pi / 2) @ (0, -1, 0))
         m.poly('soil', np.array(((-.36, -.36, 1.07), (.36, -.36, 1.07), (.36, .36, 1.07), (-.36, .36, 1.07))) + o, [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1))
         m.hit(o + Z * .53, (.95, .95, 1.06))
         city.reserve.append(dict(kind='planter', pos=(o + Z * 1.05).round(3).tolist(), size=[.7, .7]))
@@ -1050,9 +1061,9 @@ def quay(city):
         for i, (dx, dy, dz, r) in enumerate(((.30, .0, 0, .25), (.62, .20, -.30, .19), (.62, -.20, -.18, .18))[:1 if city.lod else 3]):
             K.pole(m, (X + dx, y + dy, -2.2), (X + dx + m.r.uniform(-.04, .04), y + dy, H + dz), r, 8, cap=True)
         if not city.lod:
-            turns(g, np.array((X + .30, y, H - .30)), (0, 0, 1), .50, .50, 4, .034)
+            turns(g, np.array((X + .30, y, H - .30)), (0, 0, 1), 0, 0, 4, .034, rounds=[(0, 0, .25)])
             for z in (H - .62, T.Q - .62):
-                turns(g, np.array((X + .44, y, z)), (0, 0, 1), .80, .82, 4, .036)
+                turns(g, np.array((X + .30, y, z)), (0, 0, 1), 0, 0, 4, .036, rounds=[(0, 0, .25), (.32, .20, .19), (.32, -.20, .18)])
         m.hit((X + .42, y, T.Q - .4), (.72, .62, 3.2))
     for y0, y1 in zip(posts, posts[1:]):
         if any(y0 < yc < y1 for yc in LANDINGS):
@@ -1085,19 +1096,25 @@ def quay(city):
     crane(city, np.array((25.2 * U, 4.6 * U - .4, T.Q)))
 
 
-def turns(g, at, axis, w, h, n, r, up=(0, 0, 1)):
+def turns(g, at, axis, w, h, n, r, up=(0, 0, 1), rounds=None):
     """A lashing at a third of `craft.lashing`'s cost: one sleeve that rises over each turn and dips between. 16 n + 16 triangles."""
     f, x, y = craft.frame(at, np.asarray(at, float) + np.asarray(axis, float), up)
     W, H = w / 2, h / 2
     ring = np.array([(-W, -H), (W, -H), (W, H), (-W, H), (-W, -H)])
     out = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)]) * .8
+    if rounds:              # circles (x, y, radius) in world directions: the rope follows what it binds
+        hull = orient(unary_union([Point(a, b).buffer(c, quad_segs=2) for a, b, c in rounds]).convex_hull.simplify(.02))
+        ring = np.array([[np.array((*q, 0)) @ x, np.array((*q, 0)) @ y] for q in hull.exterior.coords])
+        if np.cross(f, (0, 0, 1)) @ np.ones(3) or f[2] < 0:
+            raise ValueError('rounds are for upright posts')
+        out = (ring - ring[:-1].mean(0)) / np.linalg.norm(ring - ring[:-1].mean(0), axis=1)[:, None]
     run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))] / WOODS.metres
     rows, uv = [], []
     for i in range(2 * n + 1):
         d = r * (1.35 if i % 2 else .35)
         rows.append([at + x * (px + ox * d) + y * (py + oy * d) + f * (i - n) * r for (px, py), (ox, oy) in zip(ring, out)])
         uv.append([(u + .13 * (i // 2), WOODS.v('rope', .5 if i % 2 else .02)) for u in run])
-    g.grid('wood', rows[::-1], uv[::-1], np.repeat(np.array([1. if i % 2 else .5 for i in range(2 * n + 1)])[::-1, None], 5, 1), True)
+    g.grid('wood', rows[::-1], uv[::-1], np.repeat(np.array([1. if i % 2 else .5 for i in range(2 * n + 1)])[::-1, None], len(ring), 1), True)
 
 
 def tie(m, at, w, h, A=np.eye(3), n=4, r=.014):

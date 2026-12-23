@@ -23,7 +23,6 @@ Nothing has been loaded in the game.
 
 - Pictures are still compared with the studies view by view. Faults seen are written under each picture in `progress/gallery/captions.jsonl`.
 - Stand-ins in the pictures, for the intake to place: the Hist, the trees, planting, rocks and water.
-- The far waterfall needs higher ground than the trial ground has. See the handover.
 
 ## Not possible here, without the game's files
 
