@@ -1,0 +1,963 @@
+"""Tsonac's room kit. Every constructor returns a Piece; the key says everything about it, so equal keys are one model.
+
+Walls run along +x from 0, seen from the room at -y. Floors start at their south west corner. Heights are above the floor.
+"""
+import functools
+from math import atan2, cos, hypot, pi, sin
+import numpy as np
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
+from roomcell.mesh import Piece, T, U, bands
+from sheets.trim import BANDS, PANELS, QUARTERS
+
+B = bands(BANDS)
+WHITE = (1, 1, 1)
+SOOT = (.34, .31, .29)
+WARM = (1, .90, .76)
+DARK = (.62, .58, .54)
+OLD = (.70, .66, .60)
+DOOR_W, DOOR_H = 1.28, 2.38                            # clear opening of the town's single leaf
+REVEAL = .56
+
+# A wall style is a stack of courses: kind, material or band, foot, head, projection.
+STYLES = dict(
+    civic=dict(h=4.10, body='ashlar', plinth=.50, plinth_out=.10, bands=[('mould', 2.60, .05), ('eye', 2.80, .025), ('mould', 3.40, .08)]),
+    hall=dict(h=3.55, body='ashlar', plinth=.42, plinth_out=.09, bands=[('mould', 2.55, .045), ('wave', 2.75, .02), ('mould', 3.265, .07)]),
+    home=dict(h=3.20, body='plaster', plinth=.95, plinth_out=.05, dado='ashlar', bands=[('meander', .95, .055), ('fret', 2.55, .03)]),
+    elder=dict(h=3.20, body='plaster', plinth=.40, plinth_out=.07, dado='slab', bands=[('glyph', 2.48, .03), ('mould', 2.85, .06)]),
+    vaulted=dict(h=2.42, body='plaster', plinth=.40, plinth_out=.07, dado='slab', bands=[('glyph', 1.90, .03)]),
+    temple=dict(h=3.65, body='ashlar', plinth=.50, plinth_out=.10, bands=[('mould', 2.40, .05), ('wave', 2.60, .025), ('mould', 3.114, .07)]),
+    watch=dict(h=3.20, body='ashlar', plinth=.34, plinth_out=.08, bands=[('jade', 2.66, .025)]),
+    inn=dict(h=3.55, body='timber', plinth=1.02, plinth_out=.09, dado='ashlar', bands=[('ripple', 1.02, .10), ('scales', 2.95, .05)]),
+    work=dict(h=3.20, body='rubble', plinth=.0, plinth_out=.0, bands=[('red', 2.62, .03)]),
+    store=dict(h=3.20, body='rubble', plinth=.34, plinth_out=.08, dado='slab', bands=[]),
+    lined=dict(h=3.20, body='timber', plinth=.42, plinth_out=.08, dado='ashlar', bands=[('ripple', 2.70, .04)]),
+    old=dict(h=3.65, body='basalt', plinth=.55, plinth_out=.12, dado='basalt', bands=[('course', 2.75, .05)]),
+    ivory=dict(h=4.55, body='ivory', plinth=.46, plinth_out=.10, dado='ivory', bands=[]),
+    cut=dict(h=3.65, body='rock', plinth=.0, plinth_out=.0, bands=[]),
+)
+
+
+def style(name):
+    base, _, h = name.partition(':')                   # 'store:4.6' is the same wall carried higher
+    s = dict(STYLES[base], name=base)
+    if h:
+        s['h'] = float(h)
+    return s
+
+
+def _shade(top):
+    """Damp and dirt at the foot, soot and shade under the ceiling."""
+    def f(p, n):
+        z = p[2]
+        k = .60 + .40 * min(1, max(0, z / .55)) ** .7
+        k *= 1 - .30 * min(1, max(0, (z - top + .9) / .9)) ** 1.5
+        if n[2] < -.5:
+            k *= .62
+        return k
+    return f
+
+
+def _body(p, s, x0, x1, z0, z1, y=0.):
+    """The plain field of a wall between two heights, cut only where the shade needs a corner."""
+    if z1 - z0 < .01 or x1 - x0 < .005:
+        return
+    turn = 1 if s['body'] == 'timber' else 0
+    p.rect(s['body'], x0, x1, z0, z1, y, cuts=(.55, s['h'] - .9), turn=turn)
+
+
+def _courses(p, s, x0, x1, *, foot=True, head=True):
+    """Plinth and painted bands along a stretch of wall."""
+    if x1 - x0 < .01:
+        return
+    if foot and s['plinth']:
+        h, o, m = s['plinth'], s['plinth_out'], s.get('dado', 'slab')
+        if m in ('slab', 'ashlar') and h <= .7:
+            p.strip('trim', B['course'], x0, x1, [(-o, 0), (-o, h - .045), (-o + .03, h), (0, h)])
+        else:
+            p.rect(m, x0, x1, 0, h - .03, -o, cuts=(.3,))
+            p.face(m, [(x0, -o, h - .03), (x1, -o, h - .03), (x1, 0, h), (x0, 0, h)])
+    if head:
+        for k, z, o in s['bands']:
+            h = B[k][2]
+            if k == 'mould':
+                p.strip('trim', B[k], x0, x1, [(0, z), (-o, z + .035), (-o, z + h - .03), (-.0, z + h)])
+            else:
+                p.strip('trim', B[k], x0, x1, [(-o, z), (-o, z + h)])
+                p.face('trim', [(x0, 0, z), (x1, 0, z), (x1, -o, z), (x0, -o, z)], uv=[(0, B['mould'][1]), (.2, B['mould'][1]), (.2, B['mould'][0]), (0, B['mould'][0])])
+                p.face('trim', [(x0, -o, z + h), (x1, -o, z + h), (x1, 0, z + h), (x0, 0, z + h)], uv=[(0, B['mould'][1]), (.2, B['mould'][1]), (.2, B['mould'][0]), (0, B['mould'][0])])
+
+
+def _field(p, s, x0, x1, holes=()):
+    """Wall field with rectangular holes (x0, x1, z0, z1). Bands run over holes only above them."""
+    xs = sorted({x0, x1, *(h[0] for h in holes), *(h[1] for h in holes)})
+    base = s['plinth'] if s['plinth'] else 0.
+    for a, b in zip(xs, xs[1:]):
+        hit = sorted((h for h in holes if h[0] <= a + 1e-6 and h[1] >= b - 1e-6), key=lambda h: h[2])
+        z = base
+        cut_foot = False
+        for h in hit:
+            _body(p, s, a, b, z, max(z, h[2]))
+            z = max(z, h[3])
+            cut_foot |= h[2] < base
+        _body(p, s, a, b, z, s['h'])
+        low = min([h[2] for h in hit], default=9)
+        high = max([h[3] for h in hit], default=0)
+        _courses(p, s, a, b, foot=not cut_foot, head=False)
+        t = dict(s, bands=[q for q in s['bands'] if q[1] >= high - .01 or q[1] + B[q[0]][2] <= low + .01])
+        _courses(p, t, a, b, foot=False)
+
+
+def _recess(p, m, x0, x1, z0, z1, d, *, taper=0., back=True, tint=WHITE, floor=None):
+    """The four reveals and the back of a hole in a wall."""
+    t = taper
+    p.face(m, [(x0, d, z0 + t), (x0, d, z1 - t), (x0, 0, z1), (x0, 0, z0)][::-1], tint=tint)
+    p.face(m, [(x1, 0, z0), (x1, 0, z1), (x1, d, z1 - t), (x1, d, z0 + t)][::-1], tint=tint)
+    p.face(floor or m, [(x0, 0, z0), (x1, 0, z0), (x1, d, z0 + t), (x0, d, z0 + t)], tint=tint)
+    p.face(m, [(x0, d, z1 - t), (x1, d, z1 - t), (x1, 0, z1), (x0, 0, z1)], tint=tuple(.7 * c for c in tint))
+    if back:
+        p.rect(m, x0, x1, z0 + t, z1 - t, d, tint=tuple(.75 * c for c in tint))
+
+
+def _hull_wall(p, L, h, z0=0.):
+    p.solid(0, 0, z0, L, .25, h)
+
+
+# ---------------------------------------------------------------- walls
+
+def wall(st, n, ph=0):
+    """Plain wall, n cells."""
+    s = style(st)
+    p = Piece(f'Wall-{st}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    p.shade = _shade(s['h'])
+    _field(p, s, 0, n * U)
+    _hull_wall(p, n * U, s['h'])
+    if s['name'] in ('lined', 'inn'):
+        for x in (0, n * U):
+            p.box('timber', x - .075, -.07, s['plinth'], x + .075, .02, s['h'], .012, 'YzZ', turn=1)
+    return p
+
+
+def _frame(p, x0, x1, z1, band, *, w=.24, out=.09, step=2, z0=0., tint=WHITE):
+    """A stepped stone frame, the town's mark: each step sets back into the wall."""
+    for i in range(step):
+        a, o = w * (step - i) / step, out * (i + 1) / step
+        for x, y, sk in ((x0 - a, x0 - w * (step - i - 1) / step, 'YX' if 0 else 'Y'), (x1 + w * (step - i - 1) / step, x1 + a, 'Y')):
+            p.box('slab', x, -o, z0, y, .02, z1, .014, sk + ('z' if z0 == 0 else ''), tint=tint, jit=.004)
+    H = .34
+    p.box('slab', x0 - w - .10, -out - .05, z1, x1 + w + .10, .02, z1 + H, .02, 'Y', tint=tint, jit=.006)
+    if band:
+        h = B[band][2]
+        m = (H - min(h, H - .06)) / 2
+        y = -out - .053
+        a, b = x0 - w - .05, x1 + w + .05
+        t, bt, _ = B[band]
+        p.face('trim', [(a, y, z1 + m), (b, y, z1 + m), (b, y, z1 + H - m), (a, y, z1 + H - m)], uv=[(a / T, bt), (b / T, bt), (b / T, t), (a / T, t)])
+
+
+def door(st, ph=0, n=2, w=DOOR_W, h=DOOR_H, band='glyph'):
+    """The way in or out: a deep stepped reveal round the building's own leaf. Two cells."""
+    s = style(st)
+    p = Piece(f'Door-{st}-{n}-{int(w * 100)}-{int(h * 100)}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    p.shade = _shade(s['h'])
+    c = n * U / 2
+    x0, x1 = c - w / 2, c + w / 2
+    _field(p, s, 0, n * U, [(x0, x1, 0, h)])
+    _recess(p, 'slab', x0, x1, 0, h, REVEAL, back=False, floor='flags')
+    p.rect('slab', x0, x1, 0, h, REVEAL, tint=(.10, .09, .08))   # nothing shows round the leaf
+    _frame(p, x0, x1, h, band)
+    p.socket('door', c, REVEAL - .10, 0, 0, w=w, h=h)
+    p.solid(0, 0, 0, x0, .5, s['h'])
+    p.solid(x1, 0, 0, n * U, .5, s['h'])
+    p.solid(x0, 0, h, x1, .5, s['h'])
+    p.solid(x0, REVEAL, 0, x1, REVEAL + .2, h)
+    return p
+
+
+def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
+    """A light slot at the exterior window's own height: stepped splay, two bars or a reed panel, glowing pane behind."""
+    s = style(st)
+    p = Piece(f'Light-{st}-{kind}-{n}-{int(w * 100)}-{int(z0 * 100)}-{int(h * 100)}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    p.shade = _shade(s['h'])
+    c = n * U / 2
+    e = .11
+    X0, X1, Z0, Z1 = c - w / 2 - e, c + w / 2 + e, z0 - e, z0 + h + e
+    _field(p, s, 0, n * U, [(X0, X1, Z0, Z1)])
+    _recess(p, 'slab', X0, X1, Z0, Z1, .16, back=False)
+    # the step: a ring at .16 deep
+    y = .16
+    for a, b, q, r in ((X0, c - w / 2, Z0, Z1), (c + w / 2, X1, Z0, Z1), (c - w / 2, c + w / 2, Z0, z0), (c - w / 2, c + w / 2, z0 + h, Z1)):
+        p.rect('slab', a, b, q, r, y)
+    with p.at(0, y, 0):
+        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z0 + h, .34, back=False)
+    yy = y + .34
+    p.face('pane', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    if kind == 'slot':
+        k = max(1, round(w / .3) - 1)
+        for i in range(k):
+            x = c + (i + 1) * w / (k + 1) - w / 2
+            p.box('slab', x - .045, y + .16, z0, x + .045, y + .27, z0 + h, .012, 'Zz')
+    elif kind == 'reed':
+        p.face('screen', [(c - w / 2, y + .1, z0), (c + w / 2, y + .1, z0), (c + w / 2, y + .1, z0 + h), (c - w / 2, y + .1, z0 + h)], uv=[(0, 0), (1, 0), (1, h / (2 * U)), (0, h / (2 * U))])
+    p.box('slab', X0 - .06, -.07, Z0 - .11, X1 + .06, .02, Z0, .014, 'Y')
+    p.socket('daylight', c, .1, z0 + h / 2, 0, w=w, h=h)
+    _hull_wall(p, n * U, s['h'])
+    return p
+
+
+def niche(st, ph=0, kind='lamp', n=1):
+    """A recess in the wall. lamp: a stepped head over a lamp ledge. shelf: built in shelves. bed: a sleeping recess."""
+    s = style(st)
+    p = Piece(f'Niche-{st}-{kind}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    p.shade = _shade(s['h'])
+    c = n * U / 2
+    if kind == 'lamp':
+        w, z0, z1, d = .44, 1.22, 1.72, .26
+        _field(p, s, 0, n * U, [(c - w / 2, c + w / 2, z0, z1), (c - w / 4, c + w / 4, z1, z1 + .16)])
+        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.8, .72, .62))
+        _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.5, .42, .36))
+        p.box('slab', c - w / 2 - .07, -.10, z0 - .10, c + w / 2 + .07, .02, z0, .014, 'Y')
+        p.socket('lamp', c, .07, z0, 0)
+    elif kind == 'shelf':
+        w, z0, z1, d = n * U - .34, .50, 2.20, .36
+        x0, x1 = c - w / 2, c + w / 2
+        _field(p, s, 0, n * U, [(x0, x1, z0, z1)])
+        _recess(p, 'slab', x0, x1, z0, z1, d, tint=(.75, .70, .63))
+        for i, z in enumerate((1.02, 1.56)):
+            p.box('timber', x0, .02, z, x1, d, z + .055, .008, 'xXY')
+        p.box('slab', x0 - .08, -.09, z0 - .12, x1 + .08, .02, z0, .015, 'Y')
+        p.box('timber', x0 - .10, -.05, z1, x1 + .10, .05, z1 + .16, .015, 'Y')
+        for z in (z0, 1.075, 1.615):
+            p.socket('shelf', c, d / 2, z, 0, w=w, d=d - .04, h=.44)
+    elif kind == 'bed':
+        w, z0, z1, d = n * U - .30, .46, 1.72, .95
+        x0, x1 = c - w / 2, c + w / 2
+        _field(p, s, 0, n * U, [(x0, x1, z0, z1)])
+        _recess(p, s['body'], x0, x1, z0, z1, d, floor='slab')
+        p.box('slab', x0 - .10, -.12, z0 - .14, x1 + .10, .02, z0, .02, 'Y')
+        _lintel(p, x0 - .16, x1 + .16, z1)
+        p.socket('bed', c, d / 2, z0, 0, w=w, d=d, h=1.2)
+    _hull_wall(p, n * U, s['h'])
+    return p
+
+
+def _lintel(p, x0, x1, z, h=.26, o=.07):
+    p.box('slab', x0, -o, z, x1, .05, z + h, .018, 'Y', jit=.005)
+
+
+def opening(st, n=2, ph=0, w=None, h=2.35, kind='post', st2=None):
+    """A way through an inner wall: half the thickness either side, so it is one piece and both rooms see it finished.
+
+    The other face takes its own style. kind arch gives stepped corbels under the lintel.
+    """
+    s, s2 = style(st), style(st2 or st)
+    w = w or n * U - .56
+    p = Piece(f'Open-{st}-{st2 or st}-{n}-{kind}-{int(w * 100)}-{int(h * 100)}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    c, L = n * U / 2, n * U
+    x0, x1 = c - w / 2, c + w / 2
+    t = .32
+    for k, q in ((0, s), (1, s2)):
+        p.shade = _shade(q['h'])
+        with (p.at(0, 0, 0) if k == 0 else p.at(L, t, 0, a=pi)):
+            _field(p, q, 0, L, [(x0, x1, 0, h)])
+    p.shade = _shade(s['h'])
+    for x, a in ((x0, 1), (x1, 0)):
+        pts = [(x, 0, 0), (x, t, 0), (x, t, h), (x, 0, h)]
+        p.face('slab', pts if a else pts[::-1])
+    p.face('slab', [(x0, t, h), (x1, t, h), (x1, 0, h), (x0, 0, h)], tint=DARK)
+    p.box('slab', x0 - .20, -.06, h, x1 + .20, t + .06, h + .30, .02, jit=.005)
+    if kind == 'arch':
+        for i in range(3):
+            q = .13 * (3 - i)
+            z = h - .17 * (i + 1)
+            p.box('slab', x0, -.02, z, x0 + q, t + .02, z + .17, .012, 'xZ' if i == 0 else 'x')
+            p.box('slab', x1 - q, -.02, z, x1, t + .02, z + .17, .012, 'XZ' if i == 0 else 'X')
+    p.solid(0, 0, 0, x0, t, s['h'])
+    p.solid(x1, 0, 0, L, t, s['h'])
+    p.solid(x0, 0, h, x1, t, s['h'])
+    return p
+
+
+def partition(st, n, ph=0, st2=None):
+    s, s2 = style(st), style(st2 or st)
+    p = Piece(f'Party-{st}-{st2 or st}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
+    L, t = n * U, .32
+    for k, q in ((0, s), (1, s2)):
+        p.shade = _shade(q['h'])
+        with (p.at() if k == 0 else p.at(L, t, 0, a=pi)):
+            _field(p, q, 0, L)
+    p.solid(0, 0, 0, L, t, s['h'])
+    return p
+
+
+def post(st, w=.42):
+    """A corner stone standing where two walls turn outwards into the room, and at a wall's free end."""
+    s = style(st)
+    p = Piece(f'Post-{st}-{int(w * 100)}'.replace(':', 'x').replace('.', 'p'))
+    p.shade = _shade(s['h'])
+    m = 'timber' if s['name'] in ('lined', 'inn') else 'basalt' if s['name'] == 'old' else 'ivory' if s['name'] == 'ivory' else 'rock' if s['name'] == 'cut' else 'slab'
+    h = s['h']
+    z, i = 0., 0
+    r = p.rng
+    if m == 'timber':
+        p.box(m, -w / 2, -w / 2, 0, w / 2, w / 2, h, .03, 'zZ', turn=1)
+    else:
+        p.box(m, -w / 2 - .07, -w / 2 - .07, 0, w / 2 + .07, w / 2 + .07, .42, .025, 'z')
+        z = .42
+        while z < h - .02:
+            d = min(r.uniform(.42, .66), h - z)
+            if h - z - d < .2:
+                d = h - z
+            o = r.uniform(-.008, .012)
+            p.box(m, -w / 2 - o, -w / 2 - o, z, w / 2 + o, w / 2 + o, z + d, .016, 'zZ' if z + d >= h - .02 else 'z', tint=(1 - .12 * r.random(),) * 3)
+            z += d
+    p.solid(-w / 2, -w / 2, 0, w / 2, w / 2, h)
+    return p
+
+
+# ---------------------------------------------------------------- floors, levels, stairs
+
+def floor(m, nx, ny, px=0, py=0, wet=0):
+    p = Piece(f'Floor-{m}-{nx}x{ny}-{px}{py}', (px, py))
+    # One quad a two cell square, so a lamp's pool and vertex shade have corners to use.
+    for i in range(0, nx, 2):
+        for j in range(0, ny, 2):
+            a, b = min(i + 2, nx), min(j + 2, ny)
+            p.face(m, [(i * U, j * U, 0), (a * U, j * U, 0), (a * U, b * U, 0), (i * U, b * U, 0)])
+    p.solid(0, 0, -.25, nx * U, ny * U, 0)
+    return p
+
+
+def riser(dz, n, ph=0, m='slab', bench=0):
+    """The face between two levels. bench n steps the drop as seats .46 deep; the top lip is one long worn stone."""
+    p = Piece(f'Riser-{int(round(dz * 100))}-{n}-{m}-{bench}-{ph}', ph)
+    L = n * U
+    k = bench + 1
+    d = dz / k
+    for i in range(k):
+        y = -.46 * (bench - i)
+        z = -dz + i * d
+        lip = .13
+        p.strip('trim', B['course'], 0, L, [(y + .025, z), (y + .025, z + d - lip)])
+        # The top lip stands a finger proud of the paving it meets.
+        p.box(m, 0, y - .025, z + d - lip, L, y + (.46 if i < bench else .30), z + d + (0 if i < bench else .012), .022, 'xXY' if i < bench else 'xX', tint=(.95, .92, .88))
+        p.solid(0, y, z, L, y + .5, z + d)
+        if i < bench:
+            p.socket('seat', L / 2, y + .23, z + d, 0, w=L, d=.42)
+    return p
+
+
+def steps(dz, w, m='slab', cheek=0, tread=.31):
+    """A straight flight down from its head at y 0, running to -y. cheek adds a sloping stone wall: 1 left, 2 right, 3 both."""
+    n = max(1, round(dz / .19))
+    r = dz / n
+    p = Piece(f'Steps-{int(round(dz * 100))}-{int(round(w * 100))}-{m}-{cheek}')
+    p.shade = lambda q, k: .8 if k[1] < -.5 else 1.
+    for i in range(n):
+        z = -r * i
+        y = -tread * i
+        if i:
+            p.box(m, 0, y - .015, z - r, w, y + tread + .02, z, .018, 'xXYz', jit=.0)
+            p.solid(0, y, -dz, w, y + tread, z)
+        else:
+            p.box(m, 0, -.015, -r, w, .30, 0, .018, 'xXYz')
+            p.solid(0, 0, -r, w, .3, 0)
+    run = tread * (n - 1)
+    p.face(m, [(0, -run, -dz), (w, -run, -dz), (w, -run - .02, -dz), (0, -run - .02, -dz)])
+    t = .30
+    for k, x in ((1, -t), (2, w)):
+        if cheek & k:
+            a = [(x, -run - .25, -dz), (x, .10, -dz), (x, .10, .62), (x, 0, .62), (x, -run - .25, -dz + .62)]
+            b = [(x + t, y, z) for _, y, z in a]
+            p.face('ashlar', a[::-1])
+            p.face('ashlar', b)
+            p.face('slab', [a[4], b[4], b[3], a[3]])
+            p.face('slab', [a[3], b[3], b[2], a[2]])
+            p.face('slab', [a[0], b[0], b[4], a[4]])
+            p.face('ashlar', [b[1], a[1], a[2], b[2]])
+            ang = atan2(dz, run + .25)
+            p.solid(x, -.0, -dz, x + t, .1, .62)
+            p.hull(x + t / 2, -(run + .25) / 2, -dz / 2 + .31, t, hypot(run + .25, dz), .62 * cos(ang), 0, ang)
+    p.run = run
+    return p
+
+
+# ---------------------------------------------------------------- ceilings
+
+def deck(kind, nx, ny, px=0, py=0, tint=None):
+    """Ceiling field seen from below. slab: stone planks. pole: round poles under reed mats. plank: joists and boards."""
+    p = Piece(f'Deck-{kind}-{nx}x{ny}-{px}{py}', (px, py))
+    X, Y = nx * U, ny * U
+    dn = lambda m, z, tn, turn=0: p.face(m, [(0, Y, z), (X, Y, z), (X, 0, z), (0, 0, z)], tint=tn, turn=turn)
+    if kind == 'slab':
+        dn('ashlar', 0, (.62, .58, .54))
+    elif kind == 'pole':
+        dn('mat', .17, (.62, .54, .46))
+        k = max(1, round(X / .46))
+        for i in range(k):
+            x = (i + .5) * X / k
+            r = p.rng.uniform(.062, .085)
+            p.tube('timber', (x + p.rng.uniform(-.02, .02), 0, .085), (x + p.rng.uniform(-.02, .02), Y, .085), r, n=6, caps=False, tint=(.85, .80, .74), v0=p.rng.random() * 3)
+    elif kind == 'plank':
+        dn('timber', .16, (.55, .50, .46), 0)
+        k = nx
+        for i in range(k):
+            x = (i + .5) * U
+            with p.at(x, 0, 0, a=pi / 2):
+                p.box('timber', 0, -.07, 0, Y, .07, .165, .012, 'xXZ', tint=(.8, .75, .7))
+    elif kind == 'mat':
+        dn('mat', .06, (.7, .62, .52))
+    p.solid(0, 0, .02, X, Y, .3)
+    return p
+
+
+def beam(kind, n, band='wave', ph=0):
+    """A beam n cells long along x, its underside at 0 and its bed .42 up. stone: stepped with painted cheeks. log: hewn timber."""
+    p = Piece(f'Beam-{kind}-{n}-{band}-{ph}', ph)
+    L = n * U
+    if kind == 'stone':
+        w = .30
+        for a in (0, pi):
+            with (p.at() if a == 0 else p.at(L, 0, 0, a=pi)):
+                o = B[band][2]
+                p.strip('trim', B['mould'], 0, L, [(-w, 0), (-w, .13), (-w + .06, .145)], tint=(.9, .87, .84))
+                p.strip('trim', B[band], 0, L, [(-w + .06, .145), (-w + .06, .145 + min(o, .34))])
+                p.strip('trim', B['mould'], 0, L, [(-w + .06, .145 + min(o, .34)), (-w - .03, .52), (-w - .03, .66)], tint=(.8, .77, .74))
+        p.face('slab', [(0, w, 0), (L, w, 0), (L, -w, 0), (0, -w, 0)], tint=(.70, .66, .62))
+        p.solid(0, -w, 0, L, w, .66)
+    else:
+        r = .15
+        p.box('timber', 0, -r, 0, L, r, .30, .035, 'xXZ', tint=(.9, .84, .78))
+        p.solid(0, -r, 0, L, r, .3)
+    return p
+
+
+def corbel(kind='stone'):
+    """The stone a beam end rests on, against the wall. Origin at the wall, under the beam's bed line at z 0."""
+    p = Piece(f'Corbel-{kind}')
+    for i, (o, h) in enumerate(((.46, .20), (.33, .17), (.18, .16))):
+        z = -sum((.20, .17, .16)[:i + 1])
+        p.box('slab', -.34 + .03 * i, -o, z, .34 - .03 * i, .02, z + h, .018, 'YZ' if i == 0 else 'YZ', tint=(.92, .88, .84))
+    p.solid(-.34, -.33, -.5, .34, 0, 0)
+    return p
+
+
+def vault(span, n, spring=2.30, m='slab', st='elder', ph=0):
+    """A stepped corbel vault. span cells wide in x, n cells long in y. It rests on walls whose heads are cut at spring."""
+    p = Piece(f'Vault-{m}-{span}x{n}-{int(spring * 100)}-{ph}', (0, ph))
+    W, L = span * U, n * U
+    cap = .62
+    k = max(3, round((W - cap) / 2 / .30))
+    out = (W - cap) / 2 / k
+    rise = min(.30, 2.3 / k)
+    for side in (0, 1):
+        with (p.at(0, 0, spring) if side == 0 else p.at(W, L, spring, a=pi)):
+            for i in range(k):
+                x, z = out * (i + 1), rise * i
+                f = 1 - .45 * i / k
+                # soffit then face of each course, looking into the room
+                p.face('ashlar', [(x - out, 0, z), (x - out, L, z), (x, L, z), (x, 0, z)], tint=(.5 * f,) * 3)
+                p.face('ashlar' if (i + 1) % 3 else 'trim', [(x, 0, z), (x, L, z), (x + .02, L, z + rise), (x + .02, 0, z + rise)][::1],
+                       tint=(f, f * .98, f * .95), **({} if (i + 1) % 3 else dict(uv=[(0, B['meander'][1]), (L / T, B['meander'][1]), (L / T, B['meander'][0]), (0, B['meander'][0])])))
+            p.hull(W / 4, L / 2, rise * k / 2 + .15, hypot(W / 2, rise * k), L, .1, 0, 0) if False else None
+    top = spring + rise * k
+    p.face('slab', [(W / 2 - cap / 2 - .1, L, top), (W / 2 + cap / 2 + .1, L, top), (W / 2 + cap / 2 + .1, 0, top), (W / 2 - cap / 2 - .1, 0, top)], tint=(.45,) * 3)
+    p.solid(0, 0, top, W, L, top + .2)
+    p.top, p.steps, p.out, p.rise = top, k, out, rise
+    return p
+
+
+def gable(span, spring=2.30, st='elder', slot=1):
+    """The end wall over a vault's springing: a stepped triangle, with a high light slot in it."""
+    s = style(st)
+    v = vault(span, 1, spring)
+    p = Piece(f'Gable-{st}-{span}-{int(spring * 100)}-{slot}'.replace(':', 'x').replace('.', 'p'))
+    W = span * U
+    sw, sh = .5, .62
+    for i in range(v.steps):
+        z = spring + v.rise * i
+        a = v.out * i
+        x0, x1 = a, W - a
+        if slot and z + v.rise > spring + .5 and z < spring + .5 + sh and x1 - x0 > sw + .5:
+            p.rect(s['body'], x0, W / 2 - sw / 2, z, z + v.rise, 0, tint=(.86,) * 3)
+            p.rect(s['body'], W / 2 + sw / 2, x1, z, z + v.rise, 0, tint=(.86,) * 3)
+        else:
+            p.rect(s['body'], x0, x1, z, z + v.rise, 0, tint=(.86,) * 3)
+    if slot:
+        zs = [spring + v.rise * i for i in range(v.steps) if spring + v.rise * i + v.rise > spring + .5 and spring + v.rise * i < spring + .5 + sh and W - 2 * v.out * i > sw + .5]
+        if zs:
+            z0, z1 = zs[0], zs[-1] + v.rise
+            _recess(p, 'slab', W / 2 - sw / 2, W / 2 + sw / 2, z0, z1, .42, back=False)
+            p.face('pane', [(W / 2 - sw / 2, .42, z0), (W / 2 + sw / 2, .42, z0), (W / 2 + sw / 2, .42, z1), (W / 2 - sw / 2, .42, z1)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+            p.box('slab', W / 2 - .05, .2, z0, W / 2 + .05, .3, z1, .01, 'zZ')
+            p.socket('daylight', W / 2, .05, (z0 + z1) / 2, 0, w=sw, h=z1 - z0)
+    p.solid(0, 0, spring, W, .25, v.top)
+    return p
+
+
+def well(nx, ny, depth=1.1):
+    """An open light well through the roof: painted curb, then sky."""
+    p = Piece(f'Well-{nx}x{ny}')
+    X, Y = nx * U, ny * U
+    for a, L, x, y in ((0, X, 0, Y), (-pi / 2, Y, X, Y), (pi, X, X, 0), (pi / 2, Y, 0, 0)):
+        with p.at(x, y, 0, a=a):
+            p.strip('trim', B['mould'], 0, L, [(-.05, -.06), (-.05, .14)])
+            p.strip('trim', B['fret'], 0, L, [(0, .14), (0, .40)])
+            p.rect('ashlar', 0, L, .40, depth)
+    p.face('sky', [(0, Y, depth), (X, Y, depth), (X, 0, depth), (0, 0, depth)], uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
+    p.socket('daylight', X / 2, Y / 2, depth - .1, 0, w=X * .8, h=Y * .8, down=1)
+    p.solid(0, 0, depth, X, Y, depth + .2)
+    return p
+
+
+# ---------------------------------------------------------------- piers
+
+def pier(h, w=.92, panel='keeper', plain=0):
+    """The council's pier: foot, low jade band, carved panel, red band, fret capital, block. Carved on the two faces across y."""
+    p = Piece(f'Pier-{int(round(h * 100))}-{int(w * 100)}-{panel}-{plain}')
+    p.shade = _shade(h + .4)
+    r = w / 2
+    p.box('slab', -r - .11, -r - .11, 0, r + .11, r + .11, .44, .03, 'z', jit=.006)
+    p.box('slab', -r - .05, -r - .05, .44, r + .05, r + .05, .74, .02, 'z', jit=.004)
+    cap = h - .74
+    for k in range(4):
+        with p.at(a=k * pi / 2):
+            q = r + .035
+            def band(b, z, zz, o, x=q):
+                t, bt, hh = B[b]
+                off = (k * .23)
+                p.face('trim', [(-x, -o, z), (x, -o, z), (x, -o, zz), (-x, -o, zz)], uv=[(off, bt), (off + 2 * x / T, bt), (off + 2 * x / T, t), (off, t)])
+            band('meander', .50, .68, r + .054, r + .03)
+            body0, body1 = .74, cap - .26
+            if k % 2 == 0 and panel and not plain:
+                px, py, pw, ph = PANELS[panel]
+                pw_m = w - .16
+                zz = min(body1 - .06, body0 + .06 + pw_m * 2)
+                z0 = body0 + .06
+                full = pw_m * 2
+                v1 = 1 - py / 1024
+                v0 = 1 - (py + ph) / 1024
+                v0 = v1 - (v1 - v0) * 1.0
+                x = pw_m / 2
+                uv = [(px / 2048 + .003, v0), ((px + pw) / 2048 - .003, v0), ((px + pw) / 2048 - .003, v1), (px / 2048 + .003, v1)]
+                p.face('relief', [(-x, -r + .01, z0), (x, -r + .01, z0), (x, -r + .01, zz), (-x, -r + .01, zz)], uv=uv)
+                p.rect('ashlar', -r, -x, body0, body1, -r)
+                p.rect('ashlar', x, r, body0, body1, -r)
+                p.rect('slab', -x, x, body0, z0, -r)
+                p.rect('slab', -x, x, zz, body1, -r)
+            else:
+                p.rect('ashlar', -r, r, body0, body1, -r, cuts=(1.4,))
+            band('red', body1, body1 + .115, r + .015, r + .015)
+            band('fret', cap, cap + .27, r + .035)
+    p.box('slab', -r - .06, -r - .06, cap - .145, r + .06, r + .06, cap, .02)
+    p.box('slab', -r - .09, -r - .09, cap + .27, r + .09, r + .09, cap + .44, .02)
+    p.box('slab', -r, -r, cap + .44, r, r, h, .015, 'z')
+    p.solid(-r - .08, -r - .08, 0, r + .08, r + .08, .7)
+    p.solid(-r, -r, .7, r, r, h)
+    return p
+
+
+def stub(h, w=.34, m='timber'):
+    """A plain post under a timber beam: hewn trunk on a stone shoe."""
+    p = Piece(f'Stub-{m}-{int(round(h * 100))}-{int(w * 100)}')
+    p.shade = _shade(h + .5)
+    r = w / 2
+    p.box('slab', -r - .08, -r - .08, 0, r + .08, r + .08, .26, .025, 'z')
+    p.box(m, -r, -r, .26, r, r, h, .045, 'zZ', turn=1)
+    p.box(m, -.42, -r * .8, h - .17, .42, r * .8, h, .02, 'Z')
+    p.solid(-r, -r, 0, r, r, h)
+    return p
+
+
+# ---------------------------------------------------------------- fixed fittings
+
+def parapet(n, h=.86, w=.34, ends=3):
+    """The thick low wall round a stair well or a pit, capped with long worn slabs. Along x, centred on y 0."""
+    p = Piece(f'Parapet-{n}-{int(h * 100)}-{int(w * 100)}-{ends}')
+    L, r = n * U, w / 2
+    for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
+        with p.at(x, y, 0, a=a):
+            p.rect('ashlar', 0, q, 0, h - .14, 0)
+    for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):
+        if ends & k:
+            with p.at(x, r if k == 1 else -r, 0, a=a):
+                p.rect('ashlar', 0, w, 0, h - .14, 0)
+    k = max(1, round(L / 1.5))
+    for i in range(k):
+        o = p.rng.uniform(-.008, .008)
+        p.box('slab', i * L / k - (.05 if i == 0 else 0), -r - .05, h - .14 + o, (i + 1) * L / k + (.05 if i == k - 1 else 0), r + .05, h + o, .03, jit=.006)
+    p.solid(0, -r - .03, 0, L, r + .03, h)
+    p.socket('ledge', L / 2, 0, h, 0, w=L, d=w)
+    return p
+
+
+def treescreen(w=2.4, h=1.95):
+    """The tree-minders' screen: the Hist worked in dark cord on fine reed cloth, a lit pane's depth behind it."""
+    p = Piece(f'TreeScreen-{int(w * 100)}')
+    p.face('tree', [(-w / 2, 0, .42), (w / 2, 0, .42), (w / 2, 0, .42 + h), (-w / 2, 0, .42 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True)
+    for x in (-w / 2, w / 2):
+        p.box('timber', x - .07, -.07, 0, x + .07, .07, h + .72, .02, 'z', turn=1)
+    p.box('timber', -w / 2 - .25, -.08, h + .40, w / 2 + .25, .08, h + .56, .02)
+    p.box('timber', -w / 2, -.06, .30, w / 2, .06, .42, .015, 'xX')
+    p.solid(-w / 2, -.06, 0, w / 2, .06, h + .6)
+    return p
+
+
+def root(L=3.2, r=.11, seed=0, drop=0., m='bark'):
+    """A Hist root along the foot of a wall or down through a crack: it tapers, wanders and throws one side arm."""
+    p = Piece(f'Root-{int(L * 100)}-{int(r * 100)}-{seed}-{int(drop * 100)}')
+    g = p.rng
+
+    def run(x, y, z, a, L, r, k):
+        q = np.array([x, y, z], 'f8')
+        for i in range(k):
+            f, f1 = i / k, (i + 1) / k
+            a += g.uniform(-.38, .38)
+            s = q + np.array([cos(a) * L / k, sin(a) * L / k * .55, -drop / k + g.uniform(-.5, .5) * r])
+            p.tube(m, q, s, r * (1 - .8 * f), r * (1 - .8 * f1), n=6, caps=False, v0=.3 * k)
+            q = s
+            if i == k // 3 and L > 1.5:
+                run(*q, a + g.choice((-.8, .8)), L * .5, r * .55, 4)
+    run(0, 0, r * .4, 0, L, r, 8)
+    return p
+
+
+def rubbleheap(w=1.6, d=1.1, h=.5, seed=0):
+    """Broken stone, a few big blocks over a low skirt."""
+    p = Piece(f'Heap-{int(w * 100)}-{int(h * 100)}-{seed}')
+    g = p.rng
+    n = 9
+    ring = [(w / 2 * cos(2 * pi * i / n) * g.uniform(.8, 1.1), d / 2 * sin(2 * pi * i / n) * g.uniform(.8, 1.1), .0) for i in range(n)]
+    mid = [(x * .5, y * .5, h * g.uniform(.45, .7)) for x, y, _ in ring]
+    for i in range(n):
+        k = (i + 1) % n
+        p.face('rock', [ring[i], ring[k], mid[k], mid[i]])
+        p.face('rock', [mid[i], mid[k], (0, 0, h * .8)])
+    for i in range(7):
+        a = g.uniform(0, 2 * pi)
+        s = g.uniform(.16, .34)
+        with p.at(cos(a) * w * .3, sin(a) * d * .3, h * g.uniform(.05, .5), a=g.uniform(0, 3), rx=g.uniform(-.4, .4), ry=g.uniform(-.4, .4)):
+            p.box('ashlar', -s, -s * .7, -s * .4, s, s * .7, s * .55, .03, jit=.03)
+    p.solid(-w * .4, -d * .4, 0, w * .4, d * .4, h)
+    return p
+
+
+def block(w=1.5, d=1.1, h=.95):
+    """A sawn quarry block on two chocks."""
+    p = Piece(f'Block-{int(w * 100)}-{int(h * 100)}')
+    for x in (-w * .3, w * .3):
+        p.box('timber', x - .09, -d / 2 - .1, 0, x + .09, d / 2 + .1, .13, .015, 'z')
+    p.box('rock', -w / 2, -d / 2, .13, w / 2, d / 2, .13 + h, .035, jit=.02)
+    p.solid(-w / 2, -d / 2, 0, w / 2, d / 2, h + .13)
+    return p
+
+
+def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
+    """A round headed niche of nested rings, the Velothi mark, or with back 0 a rib to walk under."""
+    p = Piece(f'Arch-{m}-{int(w * 100)}-{int(h * 100)}-{int(d * 100)}-{rings}-{back}')
+    n = 10
+    s = h - w / 2                                        # springing
+    for k in range(rings):
+        r0, r1 = w / 2 + .22 * k, w / 2 + .22 * (k + 1)
+        y0, y1 = -.10 * k - .02, d - .16 * (rings - 1 - k) if not back else .02
+        if back:
+            y0, y1 = -.09 * (k + 1), 0.
+        else:
+            y0, y1 = .08 * k, d - .08 * k
+        line = lambda r: [(-r, 0), (-r, s), *((-r * cos(pi * i / n), s + r * sin(pi * i / n)) for i in range(1, n)), (r, s), (r, 0)]
+        A, B_ = line(r0), line(r1)
+        for i in range(len(A) - 1):
+            a0, a1, b0, b1 = A[i], A[i + 1], B_[i], B_[i + 1]
+            t = 1 - .12 * p.rng.random()
+            f = lambda q, y: (q[0], y, q[1])
+            p.face(m, [f(a0, y0), f(a1, y0), f(b1, y0), f(b0, y0)][::-1] if 0 else [f(b0, y0), f(a0, y0), f(a1, y0), f(b1, y0)], tint=(t,) * 3)
+            p.face(m, [f(a0, y0), f(a0, y1), f(a1, y1), f(a1, y0)], tint=(t * .8,) * 3)
+            p.face(m, [f(b0, y1), f(b0, y0), f(b1, y0), f(b1, y1)], tint=(t * .9,) * 3)
+            if not back:
+                p.face(m, [f(b0, y1), f(b1, y1), f(a1, y1), f(a0, y1)], tint=(t,) * 3)
+    R = w / 2 + .22 * rings
+    if back:
+        p.face(m, [(-w / 2, -.012, 0), (w / 2, -.012, 0), *((w / 2 * cos(pi * i / n), -.012, s + w / 2 * sin(pi * i / n)) for i in range(n + 1))], tint=(.42, .40, .38))
+        p.box(m, -w / 2 - .2, -.46, 0, w / 2 + .2, 0, .52, .03, 'zY')
+        p.solid(-w / 2 - .2, -.46, 0, w / 2 + .2, 0, .52)
+        p.socket('lamp', 0, -.22, .52, 0)
+    else:
+        for x in (-R, w / 2):
+            p.solid(x, 0, 0, x + R - w / 2, d, s)
+        p.solid(-R, 0, h + .1, R, d, h + .1 + .22 * rings)
+    return p
+
+
+def bench(n, d=.46, h=.46, ends=3):
+    """Stone seat along a wall, n cells: slabs on two or three feet, or solid."""
+    p = Piece(f'Bench-{n}-{int(d * 100)}-{ends}')
+    L = n * U
+    p.strip('trim', B['course'], 0, L, [(-d + .05, 0), (-d + .05, h - .12)], tint=(.8, .76, .72))
+    p.box('slab', 0, -d, h - .12, L, .02, h, .025, 'Yz' + ('' if ends & 1 else 'x') + ('' if ends & 2 else 'X'), jit=.0)
+    for k, x in ((1, 0), (2, L)):
+        if ends & k:
+            pts = [(x, -d + .05, 0), (x, 0, 0), (x, 0, h - .12), (x, -d + .05, h - .12)]
+            p.face('slab', pts[::-1] if k == 1 else pts)
+    p.solid(0, -d, 0, L, 0, h)
+    p.socket('seat', L / 2, -d / 2, h, 0, w=L, d=d)
+    return p
+
+
+def bunk(n=2, d=1.0, h=.46, mat=1):
+    """Stone sleeping bench with a raised head end; the mat is woven in."""
+    p = Piece(f'Bunk-{n}-{mat}')
+    L = n * U + .12
+    p.box('ashlar', 0, -d, 0, L, .02, h - .10, .015, 'YzZ')
+    p.box('slab', -.03, -d - .04, h - .10, L + .03, .02, h, .025, 'Y')
+    p.box('slab', 0, -d, h, .26, .02, h + .12, .03, 'Yz')
+    if mat:
+        p.box('mat', .30, -d + .08, h, L - .08, -.08, h + .045, .02, 'z')
+    p.solid(0, -d, 0, L, 0, h)
+    p.socket('bed', L / 2, -d / 2, h + .045 * mat, 0, w=L, d=d, h=1.0)
+    return p
+
+
+def tier(n=2, levels=2, d=.95):
+    """Crew bunks: hewn posts, slung mat beds, a ladder peg rail. Two high."""
+    p = Piece(f'Tier-{n}-{levels}')
+    L = n * U + .16
+    H = 1.15 * levels + .45
+    for x in (0, L):
+        for y in (-d, -.09):
+            p.box('timber', x - .055, y - .055, 0, x + .055, y + .055, H, .014, 'z', turn=1)
+    for i in range(levels):
+        z = .42 + 1.15 * i
+        for y in (-d, -.09):
+            p.box('timber', 0, y - .04, z - .09, L, y + .04, z + .06, .012, 'xX')
+        for x in (0, L):
+            with p.at(x, 0, 0, a=pi / 2):
+                p.box('timber', -d, -.035, z - .07, -.09, .035, z + .05, .01, 'xX')
+        p.face('mat', [(.05, -d + .04, z), (L - .05, -d + .04, z), (L - .05, -.13, z), (.05, -.13, z)])
+        p.face('mat', [(.05, -.13, z - .02), (L - .05, -.13, z - .02), (L - .05, -d + .04, z - .02), (.05, -d + .04, z - .02)], tint=(.5,) * 3)
+        p.solid(0, -d, z - .08, L, 0, z)
+        p.socket('bed', L / 2, -d / 2, z, 0, w=L, d=d, h=1.0)
+    for i in range(4):
+        p.tube('timber', (L, -d - .02, .3 + .36 * i), (L + .30, -d - .02, .3 + .36 * i), .022, n=5) if 0 else None
+    p.solid(-.05, -d - .05, 0, .05, 0, H)
+    p.solid(L - .05, -d - .05, 0, L + .05, 0, H)
+    return p
+
+
+def counter(n, d=.62, h=.98, ends=3, face='fret'):
+    """The sales counter: solid stone with a painted band under a thick worn slab."""
+    p = Piece(f'Counter-{n}-{int(d * 100)}-{ends}-{face}')
+    L = n * U
+    p.shade = _shade(2.5)
+    t, bt, bh = B[face]
+    for a, x, y, w in ((0, 0, -d, L), (pi, L, 0, L), (-pi / 2, 0, 0, d), (pi / 2, L, -d, d)):
+        if (a == -pi / 2 and not ends & 1) or (a == pi / 2 and not ends & 2):
+            continue
+        with p.at(x, y, 0, a=a):
+            p.strip('trim', B['course'], 0, w, [(-.05, 0), (-.05, .20), (0, .24)])
+            p.rect('ashlar', 0, w, .24, h - .15 - bh - .02)
+            p.strip('trim', B[face], 0, w, [(-.012, h - .15 - bh - .02), (-.012, h - .15)])
+    p.box('slab', -.05 if ends & 1 else 0, -d - .06, h - .15, L + (.05 if ends & 2 else 0), .06, h, .03, '' + ('' if ends & 1 else 'x') + ('' if ends & 2 else 'X'), jit=.0, tint=(.96, .92, .86))
+    p.solid(0, -d - .04, 0, L, .04, h)
+    p.socket('counter', L / 2, -d / 2, h, 0, w=L, d=d)
+    return p
+
+
+def oven(w=1.5, soot=1):
+    """The town's domed hearth: an arched fire mouth in a stone dome on a plinth, its flue rising into the wall."""
+    p = Piece(f'Oven-{int(w * 100)}')
+    d = w * .78
+    bh = .52
+    p.box('slab', -w / 2 - .12, -d - .16, 0, w / 2 + .12, .02, bh, .03, 'Yz', jit=.006)
+    p.box('slab', -w / 2 - .20, -d - .26, bh, w / 2 + .20, .02, bh + .11, .028, 'Y', jit=.004)
+    n = 9
+    R, z0 = w / 2, bh + .11
+    mouth = .36 * w
+    front = -d
+    # voussoir front: a stone ring round a dark mouth
+    for i in range(n):
+        a0, a1 = pi - pi * i / n, pi - pi * (i + 1) / n
+        o = lambda a, r: (r * cos(a), r * sin(a) * 1.02)
+        q = [o(a0, mouth), o(a0, R), o(a1, R), o(a1, mouth)]
+        tn = 1 - .25 * p.rng.random()
+        inn = (tn * .45, tn * .40, tn * .36)
+        p.face('slab', [(q[0][0], front, z0 + q[0][1]), (q[3][0], front, z0 + q[3][1]), (q[2][0], front, z0 + q[2][1]), (q[1][0], front, z0 + q[1][1])],
+               tint=[inn, inn, (tn,) * 3, (tn,) * 3])
+        nr = [(cos(a0), 0, sin(a0)), (cos(a1), 0, sin(a1))]
+        p.face('ashlar', [(q[1][0], front, z0 + q[1][1]), (q[2][0], front, z0 + q[2][1]), (q[2][0], .02, z0 + q[2][1]), (q[1][0], .02, z0 + q[1][1])], normals=[nr[0], nr[1], nr[1], nr[0]], tint=(tn * .9,) * 3)
+        b = -d * .30
+        p.face('slab', [(q[3][0], front, z0 + q[3][1]), (q[0][0], front, z0 + q[0][1]), (q[0][0] * .86, b, z0 + q[0][1] * .86), (q[3][0] * .86, b, z0 + q[3][1] * .86)], tint=(.20, .15, .12))
+    b = -d * .30
+    arc = [(mouth * .86 * cos(pi * i / n), b, z0 + mouth * .86 * 1.02 * sin(pi * i / n)) for i in range(n + 1)]
+    p.face('slab', arc, tint=(.13, .09, .07))
+    p.face('slab', [(-mouth, front, z0 + .004), (mouth, front, z0 + .004), (mouth * .86, b, z0 + .004), (-mouth * .86, b, z0 + .004)], tint=(.16, .12, .10))
+    p.box('slab', -.24, -.40, z0 + R - .10, .24, .02, 3.6, .02, 'YzZ', taper=.03, tint=(.85, .80, .76))
+    p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
+    p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
+    p.solid(-.24, -.4, z0 + R - .1, .24, 0, 3.6)
+    p.socket('fire', 0, -d * .62, z0 + .01, 0)
+    p.socket('work', 0, -d - .85, 0, 0, w=w + .3, d=.9)
+    return p
+
+
+def firepit(r=.62):
+    """An open hearth in the floor: a ring of kerb stones round clay."""
+    p = Piece(f'Firepit-{int(r * 100)}')
+    n = 9
+    for i in range(n):
+        a = 2 * pi * (i + .5) / n
+        w = 2 * r * sin(pi / n) + .02
+        with p.at(r * cos(a) * 1.0, r * sin(a), 0, a=a + pi / 2):
+            t = 1 - .3 * p.rng.random()
+            p.box('slab', -w / 2, -.12, 0, w / 2, .13, .19 + .03 * p.rng.random(), .03, 'z', tint=(t, t * .97, t * .93))
+    s = .5 / 2
+    pts = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), .03) for i in range(n)]
+    p.face('bits', pts, uv=[(.25 + .2 * x / r, .25 + .2 * y / r) for x, y, _ in pts], tint=(.30, .26, .24))
+    p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
+    p.socket('fire', 0, 0, .04, 0)
+    return p
+
+
+def basin(w=1.4, d=1.0, h=.62):
+    """Cistern with a thick rim and dark water."""
+    p = Piece(f'Basin-{int(w * 100)}x{int(d * 100)}-{int(h * 100)}')
+    t = .20
+    for a, L, x, y in ((0, w, -w / 2, -d / 2), (pi / 2, d, w / 2, -d / 2), (pi, w, w / 2, d / 2), (-pi / 2, d, -w / 2, d / 2)):
+        with p.at(x, y, 0, a=a):
+            p.strip('trim', B['course'], 0, L, [(0, 0), (0, h - .28)])
+            p.strip('trim', B['ripple'], 0, L, [(-.01, h - .28), (-.01, h - .10)])
+            p.box('slab', -.04, -.04, h - .10, L - t, t, h, .02, 'xz' if 0 else 'z')
+            p.rect('slab', t, L - t, 0, h - .1, t, tint=(.4, .42, .38)) if 0 else p.face('slab', [(L - t, t, h - .3), (t, t, h - .3), (t, t, h - .02), (L - t, t, h - .02)], tint=(.35, .40, .33))
+    p.face('water', [(-w / 2 + t, -d / 2 + t, h - .16), (w / 2 - t, -d / 2 + t, h - .16), (w / 2 - t, d / 2 - t, h - .16), (-w / 2 + t, d / 2 - t, h - .16)])
+    p.solid(-w / 2, -d / 2, 0, w / 2, d / 2, h)
+    return p
+
+
+def screen(n=1, h=2 * U, frame=1):
+    """Reed screen standing on a sill, n cells. Light passes; people do not."""
+    p = Piece(f'Screen-{n}-{int(h * 100)}')
+    L = n * U
+    for i in range(n):
+        p.face('screen', [(i * U, 0, .10), ((i + 1) * U, 0, .10), ((i + 1) * U, 0, .10 + h), (i * U, 0, .10 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True)
+    p.box('timber', -.04, -.05, 0, L + .04, .05, .11, .012, 'z')
+    p.box('timber', -.04, -.045, .09 + h, L + .04, .045, .19 + h, .012)
+    for x in (0, L):
+        p.box('timber', x - .05, -.05, 0, x + .05, .05, h + .30, .012, 'z', turn=1)
+    p.solid(0, -.05, 0, L, .05, h + .2)
+    return p
+
+
+def table(w=1.6, d=.7, h=.82, m='slab'):
+    """A fixed work slab on two stone feet."""
+    p = Piece(f'Table-{m}-{int(w * 100)}x{int(d * 100)}')
+    for x in (-w / 2 + .18, w / 2 - .18 - .22):
+        p.box('slab', x, -d / 2 + .08, 0, x + .22, d / 2 - .08, h - .11, .02, 'zZ', taper=.02, tint=(.85, .82, .78))
+    p.box(m, -w / 2, -d / 2, h - .11, w / 2, d / 2, h, .025, jit=.004)
+    p.solid(-w / 2, -d / 2, h - .11, w / 2, d / 2, h)
+    p.solid(-w / 2 + .18, -d / 2 + .08, 0, w / 2 - .18, d / 2 - .08, h - .11)
+    p.socket('table', 0, 0, h, 0, w=w, d=d)
+    return p
+
+
+def plinth(h=.80, w=.50):
+    """The lamp stone beside a pier."""
+    p = Piece(f'Plinth-{int(h * 100)}-{int(w * 100)}')
+    r = w / 2
+    p.box('slab', -r, -r, 0, r, r, h * .55, .02, 'z', jit=.004)
+    p.box('slab', -r - .03, -r - .03, h * .55, r + .03, r + .03, h, .02, 'z', jit=.004)
+    for k in range(4):
+        with p.at(a=k * pi / 2):
+            t, b, _ = B['meander']
+            p.face('trim', [(-r, -r - .034, h * .62), (r, -r - .034, h * .62), (r, -r - .034, h * .62 + .17), (-r, -r - .034, h * .62 + .17)], uv=[(0, b), (2 * r / T, b), (2 * r / T, t), (0, t)])
+    p.solid(-r, -r, 0, r, r, h)
+    p.socket('lamp', 0, 0, h, 0)
+    return p
+
+
+def rack(n=2, h=2.1, rails=3, d=.34):
+    """Open timber shelving, fixed to the wall at its back."""
+    p = Piece(f'Rack-{n}-{rails}')
+    L = n * U
+    for x in (.05, L - .05) if n < 3 else (.05, L / 2, L - .05):
+        p.box('timber', x - .045, -d, 0, x + .045, -d + .09, h, .012, 'z', turn=1)
+        p.box('timber', x - .045, -.09, 0, x + .045, 0, h, .012, 'zY', turn=1)
+    for i in range(rails):
+        z = .34 + i * (h - .5) / max(rails - 1, 1) * .98
+        p.box('timber', 0, -d, z, L, 0, z + .045, .01, 'Y')
+        p.socket('shelf', L / 2, -d / 2, z + .045, 0, w=L, d=d, h=(h - .5) / rails)
+        p.solid(0, -d, z, L, 0, z + .045)
+    return p
+
+
+def rail(n=2, z=1.75):
+    """Peg rail on a wall for tools, tack, hides or poles."""
+    p = Piece(f'Rail-{n}')
+    L = n * U
+    p.box('timber', .04, -.055, z - .07, L - .04, .0, z + .07, .012, 'Y')
+    k = n * 3
+    for i in range(k):
+        x = (i + .5) * L / k
+        p.tube('timber', (x, -.05, z), (x, -.20, z + .05), .018, .014, n=5)
+    p.socket('hang', L / 2, -.12, z, 0, w=L)
+    return p
+
+
+def hangpole(L=3.0):
+    """A drying pole slung on cords from the ceiling. Origin at its middle, z at the pole."""
+    p = Piece(f'Hangpole-{int(L * 100)}')
+    p.tube('timber', (-L / 2, 0, 0), (L / 2, 0, 0), .035, .03, n=6)
+    for x in (-L / 2 + .25, L / 2 - .25):
+        p.tube('bits', (x, 0, .02), (x, 0, .95), .013, n=4, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .3 * a))
+    p.socket('hang', 0, 0, 0, 0, w=L)
+    return p
+
+
+def drain(n, w=.30):
+    """A stone channel let into the floor, n cells along x."""
+    p = Piece(f'Drain-{n}')
+    L = n * U
+    for y in (-w / 2 - .13, w / 2):
+        p.box('slab', 0, y, -.02, L, y + .13, .035, .015, 'xXz', tint=(.85, .82, .76))
+    p.face('slab', [(0, -w / 2, .006), (L, -w / 2, .006), (L, w / 2, .006), (0, w / 2, .006)], tint=(.30, .30, .26))
+    return p
+
+
+def ladder(h=3.0):
+    p = Piece(f'Ladder-{int(h * 100)}')
+    lean = .28 * h / 3
+    for x in (-.26, .26):
+        p.tube('timber', (x, -lean, 0), (x * .92, 0, h + .7), .042, .036, n=6)
+    k = int((h + .3) / .3)
+    for i in range(1, k + 1):
+        z = i * .3
+        y = -lean + lean * z / (h + .7)
+        p.tube('timber', (-.27, y, z), (.27, y, z), .022, n=5)
+    p.hull(0, -lean / 2, h / 2, .6, .10, h, 0, -.09)
+    return p
+
+
+def bowl(r=.17):
+    """The oil bowl that lights every ledge here. Bronze, with its small flame spot."""
+    p = Piece(f'Bowl-{int(r * 100)}')
+    p.lathe('bits', [(.05, 0), (r * .85, .05), (r, .115), (r * .93, .115), (r * .8, .075), (0, .06)], n=10, uv0=(.03, .55), w=.4)
+    p.socket('flame', 0, 0, .10, 0)
+    return p
+
+
+def lantern(drop=.9):
+    """A hanging bronze bowl lamp on three cords."""
+    p = Piece(f'Lantern-{int(drop * 100)}')
+    r = .21
+    p.lathe('bits', [(0, -.02), (.07, 0), (r * .9, .075), (r, .14), (r * .93, .14), (r * .78, .09), (0, .07)], n=12, uv0=(.03, .55), w=.4)
+    for i in range(3):
+        a = 2 * pi * i / 3
+        p.tube('bits', (r * .95 * cos(a), r * .95 * sin(a), .13), (.012 * cos(a), .012 * sin(a), .52), .007, n=3, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .2 * a))
+    p.tube('bits', (0, 0, .50), (0, 0, drop), .009, n=3, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .4 * a))
+    p.socket('flame', 0, 0, .12, 0)
+    return p
+
+
+MAKERS = {f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
+                                  pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
+                                  ladder, bowl, lantern, parapet, treescreen, root, rubbleheap, block, arch)}

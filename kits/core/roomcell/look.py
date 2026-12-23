@@ -1,0 +1,180 @@
+"""Render rooms with Cycles from standing eyes. Import bpy only here."""
+from math import cos, pi, sin
+from pathlib import Path
+import numpy as np
+import bpy
+from mathutils import Matrix, Vector
+
+
+AMBIENT = .045
+
+
+def material(name, tex, cutouts=('screen', 'tree')):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    N = t.nodes.new
+    out = N('ShaderNodeOutputMaterial')
+    L = t.links.new
+    if name in ('pane', 'sky'):
+        e = N('ShaderNodeEmission')
+        e.inputs[0].default_value = (1, .78, .50, 1) if name == 'pane' else (.75, .88, 1, 1)
+        e.inputs[1].default_value = 5 if name == 'pane' else 7
+        L(e.outputs[0], out.inputs[0])
+        return m
+    b = N('ShaderNodeBsdfPrincipled')
+    L(b.outputs[0], out.inputs[0])
+    if name == 'water':
+        b.inputs['Base Color'].default_value = (.012, .022, .018, 1)
+        b.inputs['Roughness'].default_value = .06
+        return m
+    d, n = N('ShaderNodeTexImage'), N('ShaderNodeTexImage')
+    d.image = bpy.data.images.load(str(Path(tex) / f'{name}_d.png'), check_existing=True)
+    n.image = bpy.data.images.load(str(Path(tex) / f'{name}_n.png'), check_existing=True)
+    n.image.colorspace_settings.name = 'Non-Color'
+    n.image.alpha_mode = 'CHANNEL_PACKED'
+    c = N('ShaderNodeVertexColor')
+    c.layer_name = 'C'
+    x = N('ShaderNodeMix')
+    x.data_type = 'RGBA'
+    x.blend_type = 'MULTIPLY'
+    x.inputs[0].default_value = 1
+    L(d.outputs[0], x.inputs[6]); L(c.outputs[0], x.inputs[7]); L(x.outputs[2], b.inputs['Base Color'])
+    # A cell's ambient term: every surface gives back a little of its own colour, less where the corner is dark.
+    L(x.outputs[2], b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value = AMBIENT
+    k = N('ShaderNodeNormalMap')
+    L(n.outputs[0], k.inputs[1]); L(k.outputs[0], b.inputs['Normal'])
+    r = N('ShaderNodeMapRange')
+    r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = 0, .7, .92, .28
+    L(n.outputs[1], r.inputs[0]); L(r.outputs[0], b.inputs['Roughness'])
+    if name in cutouts:
+        L(d.outputs[1], b.inputs['Alpha'])
+        b.inputs['Transmission Weight'].default_value = 0
+        d.image.alpha_mode = 'CHANNEL_PACKED'
+    return m
+
+
+class Look:
+    def __init__(self, tex, size=(1280, 720), samples=40):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        s = self.s = bpy.context.scene
+        s.render.engine = 'CYCLES'
+        s.cycles.device = 'CPU'
+        s.cycles.samples = samples
+        s.cycles.use_adaptive_sampling = True
+        s.cycles.adaptive_threshold = .04
+        s.cycles.use_denoising = True
+        s.cycles.max_bounces = 5
+        s.cycles.diffuse_bounces = 3
+        s.cycles.sample_clamp_indirect = 4
+        s.render.use_persistent_data = True
+        s.render.resolution_x, s.render.resolution_y = size
+        s.view_settings.view_transform = 'AgX'
+        s.view_settings.look = 'AgX - Medium High Contrast'
+        s.render.image_settings.file_format = 'JPEG'
+        s.render.image_settings.quality = 90
+        w = s.world = bpy.data.worlds.new('w')
+        w.use_nodes = True
+        self.ambient = w.node_tree.nodes['Background']
+        self.ambient.inputs[0].default_value = (.55, .62, .72, 1)
+        self.ambient.inputs[1].default_value = .0
+        self.tex, self.mats, self.made = tex, {}, {}
+
+    def mesh(self, key, arrays):
+        if key in self.made:
+            return self.made[key]
+        P, UV, N, C, F, M = [], [], [], [], [], []
+        n = 0
+        me = bpy.data.meshes.new(key)
+        for i, (mat, a) in enumerate(arrays.items()):
+            if mat not in self.mats:
+                self.mats[mat] = material(mat, self.tex)
+            me.materials.append(self.mats[mat])
+            P.append(a['P']); UV.append(a['UV']); N.append(a['N']); C.append(a['C'])
+            F.append(a['F'] + n); M.append(np.full(len(a['F']), i))
+            n += len(a['P'])
+        P, UV, N, C, F, M = map(np.concatenate, (P, UV, N, C, F, M))
+        me.from_pydata(P.tolist(), [], F.tolist())
+        me.polygons.foreach_set('material_index', M.astype('i4'))
+        me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))
+        idx = F.reshape(-1)
+        me.uv_layers.new(name='UV').data.foreach_set('uv', UV[idx].reshape(-1))
+        me.color_attributes.new('C', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.c_[C[idx], np.ones(len(idx))].astype('f4').reshape(-1))
+        me.normals_split_custom_set(N[idx].tolist())
+        me.update()
+        self.made[key] = me
+        return me
+
+    def room(self, room, *, clay=False, extra=1.0):
+        for key, x, y, z, a in room.items:
+            o = bpy.data.objects.new(key, self.mesh(key, room.arrays(key)))
+            o.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(a, 4, 'Z')
+            self.s.collection.objects.link(o)
+        from .prove import lights
+        lit = {(o['kind'].replace('well', 'daylight'), tuple(o['at'])) for o in lights(room)[0]}
+        for k in room.sockets():
+            r = k['role']
+            on = (r, tuple(round(float(v), 3) for v in k['at'])) in lit
+            if r == 'daylight' and on:
+                w, h = k['w'], k['h']
+                l = bpy.data.lights.new('day', 'AREA')
+                l.shape = 'RECTANGLE'
+                l.size, l.size_y = w, h
+                l.energy = (330 if not k.get('down') else 190) * w * h * extra
+                l.color = (1, .86, .66) if not k.get('down') else (.82, .92, 1)
+                o = bpy.data.objects.new('day', l)
+                o.location = k['at']
+                d = Vector((-sin(k['yaw']) * -1, -cos(k['yaw']), -.45)) if not k.get('down') else Vector((.12, .1, -1))
+                o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+                if k.get('down'):
+                    l.spread = .9
+                self.s.collection.objects.link(o)
+            elif r in ('flame', 'fire'):
+                self._flame(k['at'], .05 if r == 'flame' else .16)
+                if not on:
+                    continue
+                l = bpy.data.lights.new('lamp', 'POINT')
+                l.energy = (70 if r == 'flame' else 150) * extra
+                l.color = (1, .50, .19)
+                l.shadow_soft_size = .05 if r == 'flame' else .14
+                o = bpy.data.objects.new('lamp', l)
+                o.location = Vector(k['at']) + Vector((0, 0, .10 if r == 'flame' else .22))
+                self.s.collection.objects.link(o)
+            elif r == 'door':
+                pass
+
+    def _flame(self, at, r):
+        if 'flame' not in self.made:
+            me = bpy.data.meshes.new('flame')
+            ring = [(.5 * cos(i * pi / 3), .5 * sin(i * pi / 3), .5) for i in range(6)]
+            me.from_pydata([(0, 0, 0), *ring, (0, 0, 2.6)], [], [(0, (i + 1) % 6 + 1, i + 1) for i in range(6)] + [(7, i + 1, (i + 1) % 6 + 1) for i in range(6)])
+            m = bpy.data.materials.new('flame')
+            m.use_nodes = True
+            m.node_tree.nodes.clear()
+            e, o = m.node_tree.nodes.new('ShaderNodeEmission'), m.node_tree.nodes.new('ShaderNodeOutputMaterial')
+            e.inputs[0].default_value = (1, .42, .10, 1)
+            e.inputs[1].default_value = 14
+            m.node_tree.links.new(e.outputs[0], o.inputs[0])
+            me.materials.append(m)
+            self.made['flame'] = me
+        o = bpy.data.objects.new('flame', self.made['flame'])
+        o.location = at
+        o.scale = (r, r, r)
+        o.visible_shadow = False
+        o.visible_diffuse = False
+        self.s.collection.objects.link(o)
+
+    def shoot(self, path, eye, aim, lens=20, exposure=0.):
+        c = bpy.data.cameras.new('c')
+        c.lens = lens
+        c.clip_start = .05
+        o = bpy.data.objects.new('c', c)
+        o.location = eye
+        o.rotation_euler = (Vector(aim) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+        self.s.collection.objects.link(o)
+        self.s.camera = o
+        self.s.view_settings.exposure = exposure
+        self.s.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
