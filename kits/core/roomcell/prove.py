@@ -105,6 +105,7 @@ def lights(room, most=None):
         rank[f] = 1
     for k in sorted(ks, key=lambda k: (rank[id(k)], k['at'])):
         reach, power, colour, shadow = LIGHTS[k['kind']]
+        reach = k.get('reach', reach)
         p = np.array(k['at'])
         hit = np.linalg.norm(cells - p, axis=1) < reach
         if k['kind'] == 'flame' and any(o['kind'] == 'flame' and np.linalg.norm(p - o['at']) < 2.6 for o in out) or (count[hit] >= MOST).any():

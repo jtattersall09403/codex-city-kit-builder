@@ -1216,7 +1216,7 @@ def firebowl(h=1.05, w=.8):
     c = lambda r, z, i: (r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), h + z)
     p.lathe('bits', [(r, h + z) for r, z in ((.17, 0), (.20, .05), (.12, .09), (.34, .17), (.44, .30), (.47, .31), (.42, .29), (.25, .22))], n=n, uv0=(.03, .55), w=.4)
     p.face('bits', [c(.25, .22, i) for i in range(n)], uv=[(.25 + .2 * cos(2 * pi * i / n), .25 + .2 * sin(2 * pi * i / n)) for i in range(n)], tint=(.3, .26, .24))
-    p.socket('fire', 0, 0, h + .24, 0)
+    p.socket('fire', 0, 0, h + .24, 0, reach=4.6)
     return p
 
 
