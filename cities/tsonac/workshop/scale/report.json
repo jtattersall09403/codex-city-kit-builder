@@ -1,0 +1,2105 @@
+{
+ "inputs": {
+  "views.json": "97fbcecaf015583ac7f44a04292359c44ec4ddcb68fae8f275de71847a4be668",
+  "plan.json": "2874ae95eede9d42fe03a87a109fbfc59c15e3d31d9c79765906f8793703671f",
+  "blocks/district.json": "5b1f9d54cda65a82e0be0cd930b092b1d5b3334120de8d110f93a873cafb36ec",
+  "workshop/roots/report.json": "f627e4dd6ecfbf358c3789ca6abf4bc968ecc8d635538d1b684aafccc3469d2f",
+  "workshop/intake/references.json": "deabd5110521b3744894e4ec849d52f80bc741512d191678708a401c93af9c17",
+  "workshop/roots/survey.py": "c9d910bc3a63284c3ac10b92489dc21b5fec99eefb150cd249b36605baa60f83",
+  "workshop/intake/tsonac_intake.py": "98ebb5e67403813ee34c560f9e72ca1bd6cb45a854a650ce75cab78f730da2a2"
+ },
+ "adultM": 1.83,
+ "eyeM": 1.65,
+ "space": [
+  {
+   "radiusM": 6.0,
+   "rootSpareMM": -556.6,
+   "uses": {
+    "prayer": true,
+    "seat": true
+   },
+   "routeCheck": true,
+   "blocked": [],
+   "targets": 60,
+   "coreM2": 2151.05
+  },
+  {
+   "radiusM": 6.9,
+   "rootSpareMM": 343.4,
+   "uses": {
+    "prayer": true,
+    "seat": true
+   },
+   "routeCheck": true,
+   "blocked": [],
+   "targets": 60,
+   "coreM2": 2108.94
+  },
+  {
+   "radiusM": 8.0,
+   "rootSpareMM": 1443.4,
+   "uses": {
+    "prayer": true,
+    "seat": true
+   },
+   "routeCheck": true,
+   "blocked": [],
+   "targets": 60,
+   "coreM2": 2050.55
+  },
+  {
+   "radiusM": 9.0,
+   "rootSpareMM": 2443.4,
+   "uses": {
+    "prayer": true,
+    "seat": true
+   },
+   "routeCheck": true,
+   "blocked": [],
+   "targets": 60,
+   "coreM2": 1990.87
+  }
+ ],
+ "aerial": {
+  "Discovery": {
+   "size": [
+    1672,
+    941
+   ],
+   "marks": {
+    "Hist": {
+     "seen": [
+      882,
+      419
+     ],
+     "projected": [
+      880.7,
+      444.4
+     ],
+     "relativeX": [
+      0,
+      0.0
+     ]
+    },
+    "Xanmeer": {
+     "seen": [
+      620,
+      184
+     ],
+     "projected": [
+      677.4,
+      100.0
+     ],
+     "relativeX": [
+      -262,
+      -203.3
+     ]
+    },
+    "Door": {
+     "seen": [
+      651,
+      378
+     ],
+     "projected": [
+      716.2,
+      404.0
+     ],
+     "relativeX": [
+      -231,
+      -164.5
+     ]
+    },
+    "WestWay": {
+     "seen": [
+      1545,
+      132
+     ],
+     "projected": [
+      1547.2,
+      271.1
+     ],
+     "relativeX": [
+      663,
+      666.5
+     ]
+    },
+    "ThornCauseway": {
+     "seen": [
+      113,
+      631
+     ],
+     "projected": [
+      107.7,
+      595.8
+     ],
+     "relativeX": [
+      -769,
+      -773.0
+     ]
+    },
+    "Forge": {
+     "seen": [
+      1330,
+      385
+     ],
+     "projected": [
+      1121.8,
+      443.4
+     ],
+     "relativeX": [
+      448,
+      241.1
+     ]
+    },
+    "Crane": {
+     "seen": [
+      1117,
+      820
+     ],
+     "projected": [
+      1117.6,
+      785.0
+     ],
+     "relativeX": [
+      235,
+      236.9
+     ]
+    },
+    "Quay": {
+     "seen": [
+      800,
+      802
+     ],
+     "projected": [
+      780.2,
+      801.7
+     ],
+     "relativeX": [
+      -82,
+      -100.5
+     ]
+    },
+    "Minders": {
+     "seen": [
+      457,
+      450
+     ],
+     "projected": [
+      662.7,
+      418.7
+     ],
+     "relativeX": [
+      -425,
+      -218.0
+     ]
+    },
+    "Market": {
+     "seen": [
+      643,
+      607
+     ],
+     "projected": [
+      611.2,
+      594.4
+     ],
+     "relativeX": [
+      -239,
+      -269.5
+     ]
+    }
+   },
+   "figures": [
+    {
+     "mark": [
+      786,
+      423,
+      454
+     ],
+     "clearOfRing": false,
+     "footXY": [
+      3.66,
+      -5.37
+     ],
+     "onSquare": true,
+     "head": [
+      785.93,
+      421.78
+     ],
+     "eye": [
+      785.93,
+      424.95
+     ],
+     "projectedPx": 32.22,
+     "similarityScale": 1.039,
+     "scaleRange": [
+      0.948,
+      1.151
+     ],
+     "usable": false
+    },
+    {
+     "mark": [
+      912,
+      446,
+      478
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      12.26,
+      1.53
+     ],
+     "onSquare": true,
+     "head": [
+      912.12,
+      444.35
+     ],
+     "eye": [
+      912.1,
+      447.67
+     ],
+     "projectedPx": 33.65,
+     "similarityScale": 1.051,
+     "scaleRange": [
+      0.961,
+      1.16
+     ],
+     "usable": true
+    }
+   ],
+   "ringSpan": [
+    736,
+    1044
+   ],
+   "diametersPx": [
+    209.6,
+    241.1,
+    279.6,
+    314.6
+   ],
+   "radiusForSpanM": 8.81,
+   "figureScaledRadiusM": [
+    9.15,
+    9.26
+   ],
+   "canopyMark": [
+    746,
+    219,
+    1044
+   ],
+   "proxyEnvelope": [
+    749.37,
+    223.32,
+    998.72
+   ],
+   "forgeHull": [
+    [
+     1117.41,
+     349.49
+    ],
+    [
+     1116.35,
+     433.61
+    ],
+    [
+     1127.38,
+     453.65
+    ],
+    [
+     1217.13,
+     478.95
+    ],
+    [
+     1288.48,
+     478.95
+    ],
+    [
+     1290.34,
+     387.5
+    ],
+    [
+     1253.05,
+     349.49
+    ],
+    [
+     1117.41,
+     349.49
+    ]
+   ],
+   "forgeVerticalTop": [
+    1122.86,
+    357.72
+   ],
+   "forgeDoorErrorPx": 216.3,
+   "forgeHullGapPx": 39.7,
+   "adjacent": {
+    "MasonEast": {
+     "hull": [
+      [
+       1422.55,
+       337.74
+      ],
+      [
+       1306.4,
+       343.18
+      ],
+      [
+       1304.7,
+       423.6
+      ],
+      [
+       1315.53,
+       435.13
+      ],
+      [
+       1329.89,
+       440.52
+      ],
+      [
+       1441.4,
+       440.52
+      ],
+      [
+       1456.58,
+       417.13
+      ],
+      [
+       1458.79,
+       337.74
+      ],
+      [
+       1422.55,
+       337.74
+      ]
+     ],
+     "gap": 0.0
+    },
+    "GamMeeshHouse": {
+     "hull": [
+      [
+       1331.57,
+       364.84
+      ],
+      [
+       1277.96,
+       376.81
+      ],
+      [
+       1276.42,
+       454.5
+      ],
+      [
+       1288.68,
+       469.26
+      ],
+      [
+       1374.89,
+       469.26
+      ],
+      [
+       1435.67,
+       449.37
+      ],
+      [
+       1441.4,
+       440.52
+      ],
+      [
+       1443.46,
+       364.84
+      ],
+      [
+       1331.57,
+       364.84
+      ]
+     ],
+     "gap": 0.0
+    }
+   },
+   "forgeFacing": "front"
+  },
+  "East": {
+   "size": [
+    1536,
+    1024
+   ],
+   "marks": {
+    "Hist": {
+     "seen": [
+      751,
+      455
+     ],
+     "projected": [
+      769.9,
+      473.6
+     ],
+     "relativeX": [
+      0,
+      0.0
+     ]
+    },
+    "Xanmeer": {
+     "seen": [
+      478,
+      145
+     ],
+     "projected": [
+      590.4,
+      104.0
+     ],
+     "relativeX": [
+      -273,
+      -179.5
+     ]
+    },
+    "Door": {
+     "seen": [
+      517,
+      365
+     ],
+     "projected": [
+      625.8,
+      402.6
+     ],
+     "relativeX": [
+      -234,
+      -144.1
+     ]
+    },
+    "WestWay": {
+     "seen": [
+      1380,
+      154
+     ],
+     "projected": [
+      1375.3,
+      261.6
+     ],
+     "relativeX": [
+      629,
+      605.4
+     ]
+    },
+    "ThornCauseway": {
+     "seen": [
+      96,
+      718
+     ],
+     "projected": [
+      86.2,
+      631.5
+     ],
+     "relativeX": [
+      -655,
+      -683.7
+     ]
+    },
+    "Forge": {
+     "seen": [
+      1167,
+      431
+     ],
+     "projected": [
+      981.9,
+      496.0
+     ],
+     "relativeX": [
+      416,
+      212.0
+     ]
+    },
+    "Crane": {
+     "seen": [
+      1009,
+      929
+     ],
+     "projected": [
+      964.7,
+      890.7
+     ],
+     "relativeX": [
+      258,
+      194.8
+     ]
+    },
+    "Quay": {
+     "seen": [
+      753,
+      904
+     ],
+     "projected": [
+      671.6,
+      915.3
+     ],
+     "relativeX": [
+      2,
+      -98.3
+     ]
+    },
+    "Minders": {
+     "seen": [
+      359,
+      480
+     ],
+     "projected": [
+      577.3,
+      428.5
+     ],
+     "relativeX": [
+      -392,
+      -192.6
+     ]
+    },
+    "Market": {
+     "seen": [
+      551,
+      656
+     ],
+     "projected": [
+      528.9,
+      649.5
+     ],
+     "relativeX": [
+      -200,
+      -241.0
+     ]
+    }
+   },
+   "figures": [
+    {
+     "mark": [
+      617,
+      473,
+      505
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      6.76,
+      -9.54
+     ],
+     "onSquare": true,
+     "head": [
+      616.58,
+      476.92
+     ],
+     "eye": [
+      616.62,
+      479.69
+     ],
+     "projectedPx": 28.08,
+     "similarityScale": 0.878,
+     "scaleRange": [
+      0.803,
+      0.968
+     ],
+     "usable": true
+    },
+    {
+     "mark": [
+      637,
+      481,
+      515
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      8.83,
+      -8.21
+     ],
+     "onSquare": true,
+     "head": [
+      636.63,
+      486.67
+     ],
+     "eye": [
+      636.67,
+      489.46
+     ],
+     "projectedPx": 28.33,
+     "similarityScale": 0.834,
+     "scaleRange": [
+      0.766,
+      0.914
+     ],
+     "usable": true
+    }
+   ],
+   "ringSpan": [
+    605,
+    905
+   ],
+   "diametersPx": [
+    186.5,
+    214.5,
+    248.7,
+    279.8
+   ],
+   "radiusForSpanM": 9.65,
+   "figureScaledRadiusM": [
+    8.47,
+    8.05
+   ],
+   "canopyMark": [
+    637,
+    251,
+    930
+   ],
+   "proxyEnvelope": [
+    651.87,
+    276.27,
+    874.39
+   ],
+   "forgeHull": [
+    [
+     979.65,
+     405.9
+    ],
+    [
+     978.15,
+     478.42
+    ],
+    [
+     985.85,
+     514.25
+    ],
+    [
+     1062.51,
+     559.24
+    ],
+    [
+     1125.54,
+     559.24
+    ],
+    [
+     1128.3,
+     481.31
+    ],
+    [
+     1107.12,
+     423.65
+    ],
+    [
+     1100.6,
+     405.9
+    ],
+    [
+     979.65,
+     405.9
+    ]
+   ],
+   "forgeVerticalTop": [
+    983.49,
+    422.31
+   ],
+   "forgeDoorErrorPx": 196.2,
+   "forgeHullGapPx": 53.7,
+   "adjacent": {
+    "MasonEast": {
+     "hull": [
+      [
+       1252.89,
+       388.44
+      ],
+      [
+       1148.38,
+       399.4
+      ],
+      [
+       1145.8,
+       468.78
+      ],
+      [
+       1153.94,
+       489.64
+      ],
+      [
+       1165.98,
+       499.37
+      ],
+      [
+       1264.91,
+       499.37
+      ],
+      [
+       1281.78,
+       457.05
+      ],
+      [
+       1285.24,
+       388.44
+      ],
+      [
+       1252.89,
+       388.44
+      ]
+     ],
+     "gap": 0.0
+    },
+    "GamMeeshHouse": {
+     "hull": [
+      [
+       1168.53,
+       434.38
+      ],
+      [
+       1119.11,
+       458.06
+      ],
+      [
+       1116.81,
+       524.53
+      ],
+      [
+       1125.83,
+       551.0
+      ],
+      [
+       1202.02,
+       551.0
+      ],
+      [
+       1258.56,
+       515.3
+      ],
+      [
+       1264.91,
+       499.37
+      ],
+      [
+       1268.1,
+       434.38
+      ],
+      [
+       1168.53,
+       434.38
+      ]
+     ],
+     "gap": 3.7
+    }
+   },
+   "forgeFacing": "front"
+  },
+  "North": {
+   "size": [
+    1536,
+    1024
+   ],
+   "marks": {
+    "Hist": {
+     "seen": [
+      810,
+      429
+     ],
+     "projected": [
+      850.8,
+      432.7
+     ],
+     "relativeX": [
+      0,
+      0.0
+     ]
+    },
+    "Xanmeer": {
+     "seen": [
+      1364,
+      105
+     ],
+     "projected": [
+      1327.5,
+      111.9
+     ],
+     "relativeX": [
+      554,
+      476.7
+     ]
+    },
+    "Door": {
+     "seen": [
+      1250,
+      364
+     ],
+     "projected": [
+      1082.9,
+      353.7
+     ],
+     "relativeX": [
+      440,
+      232.1
+     ]
+    },
+    "WestWay": {
+     "seen": [
+      1184,
+      788
+     ],
+     "projected": [
+      1416.7,
+      784.1
+     ],
+     "relativeX": [
+      374,
+      565.9
+     ]
+    },
+    "Forge": {
+     "seen": [
+      694,
+      857
+     ],
+     "projected": [
+      707.2,
+      527.5
+     ],
+     "relativeX": [
+      -116,
+      -143.6
+     ]
+    },
+    "Crane": {
+     "seen": [
+      259,
+      783
+     ],
+     "projected": [
+      178.1,
+      618.7
+     ],
+     "relativeX": [
+      -551,
+      -672.7
+     ]
+    },
+    "Quay": {
+     "seen": [
+      159,
+      425
+     ],
+     "projected": [
+      172.0,
+      489.6
+     ],
+     "relativeX": [
+      -651,
+      -678.8
+     ]
+    }
+   },
+   "figures": [
+    {
+     "mark": [
+      699,
+      438,
+      475
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      10.42,
+      5.03
+     ],
+     "onSquare": true,
+     "head": [
+      698.6,
+      452.96
+     ],
+     "eye": [
+      698.64,
+      455.14
+     ],
+     "projectedPx": 22.04,
+     "similarityScale": 0.598,
+     "scaleRange": [
+      0.554,
+      0.65
+     ],
+     "usable": true
+    },
+    {
+     "mark": [
+      985,
+      405,
+      432
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      -9.31,
+      -0.08
+     ],
+     "onSquare": true,
+     "head": [
+      986.23,
+      410.19
+     ],
+     "eye": [
+      986.11,
+      412.35
+     ],
+     "projectedPx": 21.81,
+     "similarityScale": 0.809,
+     "scaleRange": [
+      0.728,
+      0.909
+     ],
+     "usable": true
+    }
+   ],
+   "ringSpan": [
+    647,
+    980
+   ],
+   "diametersPx": [
+    173.2,
+    199.2,
+    231.0,
+    259.9
+   ],
+   "radiusForSpanM": 11.53,
+   "figureScaledRadiusM": [
+    6.89,
+    9.32
+   ],
+   "canopyMark": [
+    653,
+    194,
+    964
+   ],
+   "proxyEnvelope": [
+    730.48,
+    252.76,
+    971.17
+   ],
+   "forgeHull": [
+    [
+     648.6,
+     468.9
+    ],
+    [
+     510.39,
+     504.48
+    ],
+    [
+     506.02,
+     539.14
+    ],
+    [
+     510.19,
+     598.67
+    ],
+    [
+     763.88,
+     598.67
+    ],
+    [
+     764.01,
+     527.53
+    ],
+    [
+     763.95,
+     468.9
+    ],
+    [
+     648.6,
+     468.9
+    ]
+   ],
+   "forgeVerticalTop": [
+    706.28,
+    468.9
+   ],
+   "forgeDoorErrorPx": 329.7,
+   "forgeHullGapPx": 258.3,
+   "adjacent": {
+    "MasonEast": {
+     "hull": [
+      [
+       698.32,
+       564.74
+      ],
+      [
+       665.36,
+       569.73
+      ],
+      [
+       662.35,
+       631.51
+      ],
+      [
+       664.04,
+       689.74
+      ],
+      [
+       814.04,
+       715.75
+      ],
+      [
+       814.79,
+       657.26
+      ],
+      [
+       814.33,
+       635.4
+      ],
+      [
+       770.72,
+       564.74
+      ],
+      [
+       698.32,
+       564.74
+      ]
+     ],
+     "gap": 159.7
+    },
+    "GamMeeshHouse": {
+     "hull": [
+      [
+       506.11,
+       540.42
+      ],
+      [
+       500.63,
+       583.89
+      ],
+      [
+       504.43,
+       636.35
+      ],
+      [
+       611.62,
+       680.65
+      ],
+      [
+       664.04,
+       689.74
+      ],
+      [
+       666.95,
+       627.28
+      ],
+      [
+       665.5,
+       574.92
+      ],
+      [
+       586.64,
+       540.42
+      ],
+      [
+       506.11,
+       540.42
+      ]
+     ],
+     "gap": 169.9
+    }
+   },
+   "forgeFacing": "rear"
+  },
+  "South": {
+   "size": [
+    1536,
+    1024
+   ],
+   "marks": {
+    "Hist": {
+     "seen": [
+      784,
+      452
+     ],
+     "projected": [
+      691.6,
+      445.3
+     ],
+     "relativeX": [
+      0,
+      0.0
+     ]
+    },
+    "Xanmeer": {
+     "seen": [
+      257,
+      187
+     ],
+     "projected": [
+      128.0,
+      298.8
+     ],
+     "relativeX": [
+      -527,
+      -563.6
+     ]
+    },
+    "Door": {
+     "seen": [
+      346,
+      428
+     ],
+     "projected": [
+      438.3,
+      519.5
+     ],
+     "relativeX": [
+      -438,
+      -253.3
+     ]
+    },
+    "WestWay": {
+     "seen": [
+      1033,
+      128
+     ],
+     "projected": [
+      398.8,
+      150.4
+     ],
+     "relativeX": [
+      249,
+      -292.8
+     ]
+    },
+    "ThornCauseway": {
+     "seen": [
+      673,
+      978
+     ],
+     "projected": [
+      886.8,
+      954.2
+     ],
+     "relativeX": [
+      -111,
+      195.2
+     ]
+    },
+    "Forge": {
+     "seen": [
+      1088,
+      333
+     ],
+     "projected": [
+      817.5,
+      347.6
+     ],
+     "relativeX": [
+      304,
+      125.9
+     ]
+    },
+    "Crane": {
+     "seen": [
+      1398,
+      570
+     ],
+     "projected": [
+      1252.4,
+      471.8
+     ],
+     "relativeX": [
+      614,
+      560.8
+     ]
+    },
+    "Quay": {
+     "seen": [
+      1376,
+      610
+     ],
+     "projected": [
+      1347.3,
+      577.3
+     ],
+     "relativeX": [
+      592,
+      655.7
+     ]
+    },
+    "Market": {
+     "seen": [
+      746,
+      720
+     ],
+     "projected": [
+      968.2,
+      615.0
+     ],
+     "relativeX": [
+      -38,
+      276.6
+     ]
+    }
+   },
+   "figures": [
+    {
+     "mark": [
+      592,
+      445,
+      475
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      -7.0,
+      -4.19
+     ],
+     "onSquare": true,
+     "head": [
+      590.33,
+      453.22
+     ],
+     "eye": [
+      590.5,
+      455.38
+     ],
+     "projectedPx": 21.78,
+     "similarityScale": 0.729,
+     "scaleRange": [
+      0.663,
+      0.809
+     ],
+     "usable": true
+    },
+    {
+     "mark": [
+      804,
+      485,
+      518
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      8.17,
+      -9.81
+     ],
+     "onSquare": true,
+     "head": [
+      804.36,
+      495.63
+     ],
+     "eye": [
+      804.32,
+      497.85
+     ],
+     "projectedPx": 22.37,
+     "similarityScale": 0.681,
+     "scaleRange": [
+      0.625,
+      0.748
+     ],
+     "usable": true
+    }
+   ],
+   "ringSpan": [
+    622,
+    946
+   ],
+   "diametersPx": [
+    161.5,
+    185.8,
+    215.5,
+    242.6
+   ],
+   "radiusForSpanM": 12.0,
+   "figureScaledRadiusM": [
+    8.75,
+    8.17
+   ],
+   "canopyMark": [
+    650,
+    247,
+    952
+   ],
+   "proxyEnvelope": [
+    573.57,
+    268.77,
+    804.17
+   ],
+   "forgeHull": [
+    [
+     771.75,
+     256.43
+    ],
+    [
+     771.67,
+     307.62
+    ],
+    [
+     771.87,
+     347.62
+    ],
+    [
+     863.1,
+     347.62
+    ],
+    [
+     963.61,
+     326.51
+    ],
+    [
+     967.78,
+     274.43
+    ],
+    [
+     962.88,
+     256.43
+    ],
+    [
+     771.75,
+     256.43
+    ]
+   ],
+   "forgeVerticalTop": [
+    818.56,
+    294.58
+   ],
+   "forgeDoorErrorPx": 270.9,
+   "forgeHullGapPx": 124.5,
+   "adjacent": {
+    "MasonEast": {
+     "hull": [
+      [
+       738.26,
+       200.07
+      ],
+      [
+       737.88,
+       208.57
+      ],
+      [
+       738.43,
+       255.56
+      ],
+      [
+       766.71,
+       287.43
+      ],
+      [
+       817.61,
+       287.43
+      ],
+      [
+       840.38,
+       285.01
+      ],
+      [
+       841.78,
+       236.63
+      ],
+      [
+       838.98,
+       210.12
+      ],
+      [
+       738.26,
+       200.07
+      ]
+     ],
+     "gap": 252.2
+    },
+    "GamMeeshHouse": {
+     "hull": [
+      [
+       838.86,
+       214.38
+      ],
+      [
+       837.67,
+       257.19
+      ],
+      [
+       840.38,
+       285.01
+      ],
+      [
+       900.69,
+       302.27
+      ],
+      [
+       959.33,
+       302.27
+      ],
+      [
+       962.8,
+       257.54
+      ],
+      [
+       957.2,
+       236.91
+      ],
+      [
+       875.29,
+       218.04
+      ],
+      [
+       838.86,
+       214.38
+      ]
+     ],
+     "gap": 132.3
+    }
+   },
+   "forgeFacing": "front"
+  },
+  "West": {
+   "size": [
+    1536,
+    1024
+   ],
+   "marks": {
+    "Hist": {
+     "seen": [
+      751,
+      393
+     ],
+     "projected": [
+      786.5,
+      361.3
+     ],
+     "relativeX": [
+      0,
+      0.0
+     ]
+    },
+    "Xanmeer": {
+     "seen": [
+      1200,
+      357
+     ],
+     "projected": [
+      1008.4,
+      335.0
+     ],
+     "relativeX": [
+      449,
+      221.9
+     ]
+    },
+    "WestWay": {
+     "seen": [
+      94,
+      380
+     ],
+     "projected": [
+      80.2,
+      473.9
+     ],
+     "relativeX": [
+      -657,
+      -706.3
+     ]
+    },
+    "Forge": {
+     "seen": [
+      267,
+      361
+     ],
+     "projected": [
+      609.6,
+      284.8
+     ],
+     "relativeX": [
+      -484,
+      -176.9
+     ]
+    },
+    "Crane": {
+     "seen": [
+      538,
+      158
+     ],
+     "projected": [
+      666.1,
+      212.0
+     ],
+     "relativeX": [
+      -213,
+      -120.4
+     ]
+    },
+    "Quay": {
+     "seen": [
+      674,
+      169
+     ],
+     "projected": [
+      841.5,
+      198.0
+     ],
+     "relativeX": [
+      -77,
+      55.0
+     ]
+    },
+    "Market": {
+     "seen": [
+      1033,
+      301
+     ],
+     "projected": [
+      969.3,
+      308.7
+     ],
+     "relativeX": [
+      282,
+      182.8
+     ]
+    }
+   },
+   "figures": [
+    {
+     "mark": [
+      708,
+      422,
+      451
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      -13.7,
+      5.38
+     ],
+     "onSquare": true,
+     "head": [
+      707.75,
+      426.95
+     ],
+     "eye": [
+      707.78,
+      429.32
+     ],
+     "projectedPx": 24.05,
+     "similarityScale": 0.83,
+     "scaleRange": [
+      0.753,
+      0.925
+     ],
+     "usable": true
+    },
+    {
+     "mark": [
+      789,
+      453,
+      487
+     ],
+     "clearOfRing": true,
+     "footXY": [
+      -18.8,
+      -0.07
+     ],
+     "onSquare": false,
+     "head": [
+      789.09,
+      462.59
+     ],
+     "eye": [
+      789.08,
+      465.0
+     ],
+     "projectedPx": 24.41,
+     "similarityScale": 0.719,
+     "scaleRange": [
+      0.661,
+      0.788
+     ],
+     "usable": false
+    }
+   ],
+   "ringSpan": [
+    606,
+    896
+   ],
+   "diametersPx": [
+    168.3,
+    193.6,
+    224.5,
+    252.6
+   ],
+   "radiusForSpanM": 10.33,
+   "figureScaledRadiusM": [
+    8.58,
+    7.43
+   ],
+   "canopyMark": [
+    588,
+    202,
+    893
+   ],
+   "proxyEnvelope": [
+    691.46,
+    173.98,
+    892.83
+   ],
+   "forgeHull": [
+    [
+     516.96,
+     161.0
+    ],
+    [
+     512.38,
+     186.83
+    ],
+    [
+     501.7,
+     247.12
+    ],
+    [
+     504.3,
+     306.27
+    ],
+    [
+     607.43,
+     306.27
+    ],
+    [
+     611.78,
+     263.91
+    ],
+    [
+     610.28,
+     205.97
+    ],
+    [
+     564.55,
+     161.0
+    ],
+    [
+     516.96,
+     161.0
+    ]
+   ],
+   "forgeVerticalTop": [
+    608.09,
+    226.26
+   ],
+   "forgeDoorErrorPx": 351.0,
+   "forgeHullGapPx": 243.5,
+   "adjacent": {
+    "MasonEast": {
+     "hull": [
+      [
+       378.47,
+       209.88
+      ],
+      [
+       331.26,
+       260.6
+      ],
+      [
+       335.39,
+       317.81
+      ],
+      [
+       363.71,
+       317.81
+      ],
+      [
+       462.25,
+       302.54
+      ],
+      [
+       467.27,
+       276.95
+      ],
+      [
+       464.47,
+       220.85
+      ],
+      [
+       459.93,
+       209.88
+      ],
+      [
+       378.47,
+       209.88
+      ]
+     ],
+     "gap": 80.9
+    },
+    "GamMeeshHouse": {
+     "hull": [
+      [
+       459.53,
+       162.22
+      ],
+      [
+       394.78,
+       197.63
+      ],
+      [
+       378.79,
+       214.88
+      ],
+      [
+       382.03,
+       265.66
+      ],
+      [
+       462.75,
+       265.66
+      ],
+      [
+       514.53,
+       238.15
+      ],
+      [
+       519.03,
+       211.62
+      ],
+      [
+       517.01,
+       162.22
+      ],
+      [
+       459.53,
+       162.22
+      ]
+     ],
+     "gap": 149.4
+    }
+   },
+   "forgeFacing": "front"
+  }
+ },
+ "southGateHypothesis": [
+  31.09,
+  44.0,
+  19.22
+ ],
+ "walking": {
+  "ThornCauseway": {
+   "target": [
+    12,
+    -42,
+    3.5
+   ],
+   "size": [
+    1672,
+    941
+   ],
+   "controls": {
+    "spanPx": 502.73,
+    "heightControlPx": 632.27,
+    "fullyFramed": false,
+    "footEyeHead": [
+     [
+      924.15,
+      1086.98
+     ],
+     [
+      920.54,
+      631.67
+     ],
+     [
+      920.17,
+      584.25
+     ]
+    ]
+   }
+  },
+  "WestWay": {
+   "target": [
+    -30,
+    44,
+    17
+   ],
+   "size": [
+    1672,
+    941
+   ],
+   "controls": {
+    "spanPx": 500.21,
+    "heightControlPx": 649.18,
+    "fullyFramed": true,
+    "footEyeHead": [
+     [
+      1434.65,
+      707.41
+     ],
+     [
+      1471.82,
+      259.46
+     ],
+     [
+      1476.15,
+      207.2
+     ]
+    ]
+   }
+  },
+  "MasonsLane": {
+   "target": [
+    4,
+    18,
+    11
+   ],
+   "size": [
+    1672,
+    941
+   ],
+   "controls": {
+    "spanPx": 247.75,
+    "heightControlPx": 314.99,
+    "fullyFramed": true,
+    "footEyeHead": [
+     [
+      836.0,
+      733.29
+     ],
+     [
+      836.0,
+      509.78
+     ],
+     [
+      836.0,
+      485.53
+     ]
+    ]
+   }
+  },
+  "ThornWide": {
+   "pose": [
+    [
+     12,
+     -47,
+     5.15
+    ],
+    [
+     10,
+     -16,
+     9
+    ],
+    20
+   ],
+   "target": [
+    12,
+    -42,
+    3.5
+   ],
+   "controls": {
+    "spanPx": 359.09,
+    "heightControlPx": 451.62,
+    "fullyFramed": true,
+    "footEyeHead": [
+     [
+      898.97,
+      910.84
+     ],
+     [
+      896.39,
+      585.62
+     ],
+     [
+      896.12,
+      551.75
+     ]
+    ]
+   }
+  },
+  "ForgeTurn": {
+   "pose": [
+    [
+     10,
+     -5,
+     11.65
+    ],
+    [
+     9.704915028125264,
+     13.0,
+     13.15
+    ],
+    24
+   ],
+   "size": [
+    1672,
+    941
+   ],
+   "target": [
+    9.704915028125264,
+    13.0,
+    11.5
+   ],
+   "controls": {
+    "spanPx": 113.29,
+    "heightControlPx": 143.92,
+    "fullyFramed": true,
+    "footEyeHead": [
+     [
+      836.0,
+      572.74
+     ],
+     [
+      836.0,
+      470.5
+     ],
+     [
+      836.0,
+      459.44
+     ]
+    ]
+   },
+   "proxyHits": {
+    "near": 0,
+    "collision": 0,
+    "mid": 0
+   }
+  }
+ },
+ "civic": {
+  "Original": {
+   "pose": [
+    [
+     10,
+     -5,
+     11.65
+    ],
+    [
+     -12,
+     -7,
+     13.4
+    ],
+    24
+   ],
+   "controls": {
+    "Door": {
+     "foot": [
+      731.83,
+      626.82
+     ],
+     "eye": [
+      732.33,
+      558.8
+     ],
+     "head": [
+      732.38,
+      551.42
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Xanmeer": {
+     "foot": [
+      734.41,
+      149.84
+     ],
+     "eye": [
+      734.71,
+      109.87
+     ],
+     "head": [
+      734.74,
+      105.53
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Minders": {
+     "foot": [
+      510.75,
+      646.89
+     ],
+     "eye": [
+      512.76,
+      558.8
+     ],
+     "head": [
+      512.98,
+      549.26
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Forge": {
+     "inside": false,
+     "behind": true
+    }
+   },
+   "ringLeft": 709.7
+  },
+  "Wide": {
+   "pose": [
+    [
+     10,
+     -5,
+     11.65
+    ],
+    [
+     -12,
+     -10.65,
+     10.57
+    ],
+    18.35
+   ],
+   "controls": {
+    "Door": {
+     "foot": [
+      894.18,
+      481.28
+     ],
+     "eye": [
+      894.34,
+      429.98
+     ],
+     "head": [
+      894.36,
+      424.36
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Xanmeer": {
+     "foot": [
+      894.68,
+      104.14
+     ],
+     "eye": [
+      894.78,
+      70.6
+     ],
+     "head": [
+      894.79,
+      66.93
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Minders": {
+     "foot": [
+      732.9,
+      494.26
+     ],
+     "eye": [
+      732.53,
+      429.98
+     ],
+     "head": [
+      732.49,
+      422.94
+     ],
+     "inside": true,
+     "proxyHits": {
+      "near": 0,
+      "collision": 0,
+      "mid": 0
+     }
+    },
+    "Forge": {
+     "inside": false,
+     "behind": true
+    }
+   },
+   "ringLeft": 878.3
+  }
+ }
+}

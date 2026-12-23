@@ -1,0 +1,281 @@
+{
+  "name": "Tsonac",
+  "brief": "Stone-Sleeper capital. Read the generated panorama before allocating the walkable terrace streets. No map calibration from perspective art.",
+  "sources": [
+    {
+      "id": "Discovery",
+      "path": "../../concepts/Tsonac-Discovery.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Primary composition, quay to plaza climb, portal, canopy and stone bands",
+      "sha256": "a1c95b0804fd48e0ac686db9931da2a75ef640613a54c9e9bc6c13436f5b6851",
+      "size": [
+        1672,
+        941
+      ],
+      "direction": "west from inlet"
+    },
+    {
+      "id": "CompassSheet",
+      "path": "../../concepts/Tsonac-Four-Views.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Observer positions and order. Labels and one-pixel boundary excluded from measurement.",
+      "sha256": "e79c2b81601936f5c60d5be25c9598193a60d2793011f591cdd98982b958b40d",
+      "size": [
+        1536,
+        1024
+      ],
+      "panels": [
+        {
+          "id": "north",
+          "direction": "from north looking south",
+          "rect": [
+            2,
+            35,
+            764,
+            475
+          ]
+        },
+        {
+          "id": "east",
+          "direction": "from east looking west",
+          "rect": [
+            770,
+            35,
+            764,
+            475
+          ]
+        },
+        {
+          "id": "south",
+          "direction": "from south looking north",
+          "rect": [
+            2,
+            547,
+            764,
+            475
+          ]
+        },
+        {
+          "id": "west",
+          "direction": "from west looking east",
+          "rect": [
+            770,
+            547,
+            764,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "id": "North",
+      "path": "../../concepts/compass/north.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Reverse check for enclosure, street continuity and silhouette",
+      "sha256": "e6d67c8c0a76260d98badddd5819bc52db417d8e6cae07db0e482b730683a5b6",
+      "size": [
+        1536,
+        1024
+      ],
+      "direction": "from north looking south"
+    },
+    {
+      "id": "East",
+      "path": "../../concepts/compass/east.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Joined terraces and working shoreline",
+      "sha256": "d1e7596310cfc59c948c0ce70d39f0e7023e04fe7ff83c8aa30fbeade47fcb32",
+      "size": [
+        1536,
+        1024
+      ],
+      "direction": "from east looking west"
+    },
+    {
+      "id": "South",
+      "path": "../../concepts/compass/south.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Reverse check for enclosure, street continuity and silhouette",
+      "sha256": "551780d75ee0324d777309b58920ff807a1f429b18fd65b46fef2cc221e23466",
+      "size": [
+        1536,
+        1024
+      ],
+      "direction": "from south looking north"
+    },
+    {
+      "id": "West",
+      "path": "../../concepts/compass/west.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Reverse check for enclosure, street continuity and silhouette",
+      "sha256": "67e2288df5641dbc5cbd7e3673b8e9c00ed431d2c3fd60eb1fdc0e141f3d9f5f",
+      "size": [
+        1536,
+        1024
+      ],
+      "direction": "from west looking east"
+    },
+    {
+      "id": "01-Thorn-Causeway",
+      "path": "../../concepts/studies/01-Thorn-Causeway.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Low watch, brazier and drain spout",
+      "sha256": "83cffe4af6489c0554c4f56eab283a6f7d743113e2086a307731a2b3978bfa00",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "02-Tselan-West-Way",
+      "path": "../../concepts/studies/02-Tselan-West-Way.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "High lintel and declining route",
+      "sha256": "de6d8e97a71cc99d1e204f3c9c87bcf1c187907ec874379e6e28f3bf1ae2d318",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "03-Raft-Arrival",
+      "path": "../../concepts/studies/03-Raft-Arrival.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Landing, hoist and loaded raft",
+      "sha256": "72c9048d1adcf39bea2341488db6726ffd90a26fc850b098b1ac9785ecd5cb11",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "04-Root-Landing",
+      "path": "../../concepts/studies/04-Root-Landing.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Mud rim, transshipment and market stair",
+      "sha256": "6467b48adea055f91a5edf500cdf891c5be9e8b35ee0ad460862197c371e0705",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "05-Hist-Square",
+      "path": "../../concepts/studies/05-Hist-Square.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Hist steps, council portal and shrine",
+      "sha256": "c6aadd9d0c4ec64932b13281a7ff8940039e50879a19efe092f48bbcbd29937c",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "06-Masons-Lane",
+      "path": "../../concepts/studies/06-Masons-Lane.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Soffit, party walls, rainwater and forged goods",
+      "sha256": "aaf03f7ab813f940b61960993714835e9bef91a3e63c19a7090dce1b1f78d57b",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "07-Inlet-Skyline",
+      "path": "../../concepts/studies/07-Inlet-Skyline.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Held-out dusk silhouette and light spill",
+      "sha256": "28fc9cf4f78143e1e1c9dada78c88b98feeaab199935c5a726c1bd79287f98aa",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "08-Market-East",
+      "path": "../../concepts/studies/08-Market-East.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Corrected return towards a wooded opposite bank",
+      "sha256": "b999dad7252a5d754a6c726d9ec7ed1044bccd33373abc5d66e3da272edc4be9",
+      "size": [
+        1671,
+        941
+      ]
+    },
+    {
+      "id": "09-Council",
+      "path": "../../concepts/studies/09-Council.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Sunken council floor and bench bearing",
+      "sha256": "bafa0fff15a5297dfb9b3f20e2df1d2ca5e56ce301f40c75de94b9d7c8771706",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "10-Masons-Cut",
+      "path": "../../concepts/studies/10-Masons-Cut.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Buried Velothi niche and Ayleid vault",
+      "sha256": "500afc565b94cc9060e64b490fe3c3bda2e20f50cf496f147958c9a6da6f1783",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "11-Shrine-Calendar-Option",
+      "path": "../../concepts/studies/11-Shrine-Calendar-Option.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Optional weather calendar only",
+      "sha256": "154319f3d95d89342613e16a83282cb9ce5fe6a2f4351c603d06c65a9d754127",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "12-Tree-Minders-Hall",
+      "path": "../../concepts/studies/12-Tree-Minders-Hall.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Teaching threshold, pupil, banner socket",
+      "sha256": "d1c070348833b260aabfdf1720d2e809be9be1982b2a6970e6f5a9d285cfe5a1",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "13-Roofs-and-Courts",
+      "path": "../../concepts/studies/13-Roofs-and-Courts.png",
+      "kind": "generated-study",
+      "credit": "Tsonac study · 21 Dec 2026",
+      "authority": "Occupied roof link, internal courts and wet coping",
+      "sha256": "8c0edd7a98c94c3db7256457a373651f6d21687cf040c126df0b5240b671fb1d",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  ]
+}

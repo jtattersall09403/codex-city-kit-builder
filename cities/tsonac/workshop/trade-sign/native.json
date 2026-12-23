@@ -1,0 +1,101 @@
+{
+ "project": "skyrim-argonia",
+ "revision": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+ "blobs": {
+  "newworld/sources/art/trade-marks.json": "3413c47b609877882a832dee66edf3ab10d52b94",
+  "tools/places/signhang.py": "8e65f2c761058e2b87c0622bb89971478dd14719",
+  "tools/newart/hang.py": "0d6755772d282e98fe8beaf4e32cd1f0985530e2",
+  "tools/tests/test_places_sign_fixing.py": "d1a5bc94d30f860c2f0d5cc4be5e09a4916d37be",
+  "newworld/places/tsonac/design.md": "000c928b8b4d8f96cdecb0ccb827ff2703a4ab5e",
+  ".claude/skills/place-signs/SKILL.md": "3c3ea89b2364f0af8e66da239fe062a6387403c3"
+ },
+ "state": "Unbound native references. Measure winning models before installation.",
+ "arm": {
+  "beam": [
+   "King of the Murkmire.esp:05557C",
+   0.6,
+   1
+  ],
+  "ties": [
+   "Skyrim.esm:05AD42",
+   0.9,
+   2
+  ],
+  "chime": [
+   "ArgonianLakeHouse.esl:00002D",
+   0.15,
+   1
+  ],
+  "discScale": 1.69,
+  "discCount": 2,
+  "discBounds": [
+   [
+    -16.6,
+    -16.6,
+    27.2
+   ],
+   [
+    16.6,
+    16.6,
+    31.5
+   ]
+  ],
+  "discModel": "meshes/gv_meshes/argoniannest/wallhanging01.nif",
+  "beamTestBounds": [
+   [
+    -11,
+    -71,
+    -9
+   ],
+   [
+    11,
+    71,
+    9
+   ]
+  ],
+  "insetMinimum": 0.03
+ },
+ "discs": [
+  {
+   "edid": "ArgoniaSignDiscSap",
+   "key": "ArgoniaOwn.esp:00D210",
+   "txst": "ArgoniaOwn.esp:00D200",
+   "trade": "alchemist",
+   "mark": "a single drop of sap falling into an open clay bowl; the drop dabbed with amber ochre"
+  },
+  {
+   "edid": "ArgoniaSignDiscSmith",
+   "key": "ArgoniaOwn.esp:00D211",
+   "txst": "ArgoniaOwn.esp:00D201",
+   "trade": "smith",
+   "mark": "a knapped jadeflint blade, its edges scalloped by flake scars, an antler punch across it, the blade dabbed bog-jasper blue-green (lore: jadeflint and obverdian, material-culture.md)"
+  },
+  {
+   "edid": "ArgoniaSignDiscLodge",
+   "key": "ArgoniaOwn.esp:00D212",
+   "txst": "ArgoniaOwn.esp:00D202",
+   "trade": "inn",
+   "mark": "a stilt hut from the side: a low sagging thatch roof with a ragged eave on splayed legs, a large fish beneath"
+  },
+  {
+   "edid": "ArgoniaSignDiscTrader",
+   "key": "ArgoniaOwn.esp:00D213",
+   "txst": "ArgoniaOwn.esp:00D203",
+   "trade": "general",
+   "mark": "a lidded woven basket seen from the side, its weave crossing it"
+  },
+  {
+   "edid": "ArgoniaSignDiscSpells",
+   "key": "ArgoniaOwn.esp:00D214",
+   "txst": "ArgoniaOwn.esp:00D204",
+   "trade": "spells",
+   "mark": "an open hand, fingers up, with the disc's spiral in its palm; the spiral dabbed with red clay"
+  }
+ ],
+ "reedSapCandidate": {
+  "edid": "ArgoniaTradeBannerReedMatSap",
+  "key": "ArgoniaOwn.esp:00D248",
+  "txst": "ArgoniaOwn.esp:00D228",
+  "bind": false
+ }
+}

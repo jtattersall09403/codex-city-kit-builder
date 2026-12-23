@@ -1,0 +1,155 @@
+{
+ "folder": "undercroft",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Wall above left arch",
+   "main",
+   [
+    40,
+    130,
+    194,
+    145
+   ],
+   "The host wave band above the dark arch belongs to the occupied wall. This independent sample has plain ashlar above the crown."
+  ],
+  "B1": [
+   "Dark crown",
+   "main",
+   [
+    173,
+    138,
+    213,
+    153
+   ],
+   "Double crown shadow stays dark in both cuts. Outer stone joints become isolated dashes at mid. No later painted cornice is fitted."
+  ],
+  "C1": [
+   "Ivory ascending profile",
+   "main",
+   [
+    398,
+    70,
+    210,
+    221
+   ],
+   "Paired ivory mouldings reach the mitre. Dark groove survives. Study shows further exposed broken masonry to be fitted at the breach."
+  ],
+  "D1": [
+   "Dropping haunch",
+   "main",
+   [
+    579,
+    67,
+    237,
+    237
+   ],
+   "Outer silhouette stays smooth around the surviving arch. Dark recesses on the underside survive. Fractured edge beyond is absent."
+  ],
+  "A2": [
+   "Niche left upright",
+   "main",
+   [
+    32,
+    258,
+    157,
+    210
+   ],
+   "Left spring ledge projects in both versions. Grey shows individual wedge returns. Surface lacks the soot gradient next to the ledge."
+  ],
+  "B2": [
+   "Almond and right arch",
+   "main",
+   [
+    152,
+    254,
+    235,
+    222
+   ],
+   "Almond relief reads from its right-hand shadow. At mid, the unlit face blends into the background. Check under torch light."
+  ],
+  "C2": [
+   "Left collars",
+   "main",
+   [
+    389,
+    237,
+    106,
+    200
+   ],
+   "Collars step in two stages. Bundled shafts turn very angular at mid. Check real switch size against bore and entry distance."
+  ],
+  "D2": [
+   "Right collars",
+   "main",
+   [
+    706,
+    227,
+    132,
+    212
+   ],
+   "Right collar wraps the depth and keeps its shadow. The large stone loss along the exposed edge is absent."
+  ],
+  "A3": [
+   "Niche footing",
+   "main",
+   [
+    22,
+    448,
+    198,
+    173
+   ],
+   "Heavy dark blocks and a projecting ledge. Mid removes the bottom course break. No adjoining paving or sediment yet."
+  ],
+  "B3": [
+   "Shelf and bond",
+   "main",
+   [
+    186,
+    452,
+    217,
+    166
+   ],
+   "The pale shelf meets the right upright. Split shelf near, continuous at mid. Joint to the passage floor still needs a host."
+  ],
+  "C3": [
+   "Pale left base",
+   "main",
+   [
+    389,
+    431,
+    115,
+    180
+   ],
+   "Three stepped levels still read at mid. The vertical joints vanish on the cheapest foot. The sample is slender to retain 2.2 m passage."
+  ],
+  "D3": [
+   "Right base step",
+   "main",
+   [
+    713,
+    406,
+    133,
+    192
+   ],
+   "Right return keeps course lines on the near face. Mid has a blank plane. Add wear on the outward corner and soil at the actual floor."
+  ]
+ },
+ "images": {
+  "near": "d78cc2e722c22eb27c8e1a76d303504f6bc3457a3d0f93b5f64582adb58f4e03",
+  "grey": "2d99ede09434560c48ec3191445730949f2befe07969e12740694b39aff92c55",
+  "mid": "df4b4640e269145f064007afebb80d038bb379b07eadbfb48719500eb48fc2e9"
+ },
+ "source": "47e76a36fe21a6afcfed80a5cfacbce06091e3c79e34b16ba17c070f07a112e7",
+ "missing": [
+  "A1",
+  "B1"
+ ]
+}
