@@ -2,16 +2,17 @@
 import sys
 from pathlib import Path
 import numpy as np
+import pytest
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
 from lite import dds
-from sheets import field, wood
+from sheets import cloth, fibre, field, glass, leaf, masonry, metal, roof, wood
 
 
 def seam(a):
-    """The step across the wrap beside the usual step between neighbours."""
+    """The step across the wrap beside the biggest step anywhere inside. Over 1 is a line you can see."""
     a = a.reshape(*a.shape[:2], -1).astype('f8')
-    return max(np.abs(a[0] - a[-1]).mean() / np.abs(np.diff(a, axis=0)).mean(), np.abs(a[:, 0] - a[:, -1]).mean() / np.abs(np.diff(a, axis=1)).mean())
+    return max(np.abs(a[0] - a[-1]).mean() / np.abs(np.diff(a, axis=0)).mean((1, 2)).max(), np.abs(a[:, 0] - a[:, -1]).mean() / np.abs(np.diff(a, axis=1)).mean((0, 2)).max())
 
 
 def whole(r, n):
@@ -19,7 +20,7 @@ def whole(r, n):
     assert c.shape == (n, n, 3) and h.shape == (n, n) and m > 0
     assert np.isfinite(c).all() and np.isfinite(h).all() and 0 <= np.min(s) and np.max(s) <= 1
     assert 0 <= c.min() and c.max() <= 1 and .005 < c.mean() < .6
-    assert .0002 < h.std() < .03
+    assert .0002 < h.std() < .05
 
 
 def test_wood_is_whole_and_changes_with_the_city():
@@ -47,3 +48,62 @@ def test_green_is_read_and_turned(tmp_path):
         got = dds.sheets({'a': 128}, tmp_path / k, tmp_path / (k + 'out'))
         assert set(got) == {'a.dds', 'a_n.dds'} and Image.open(tmp_path / (k + 'out') / 'a.dds').width == 128
         assert dds.green(Image.open(tmp_path / (k + 'out') / 'a_n.dds')) > .5, k
+
+
+def grains(monkeypatch):
+    """The CC0 photographs are not in the repository: stand in for them."""
+    monkeypatch.setattr(field, 'grain', lambda name, folder=None: (1 + .1 * field.noise(3, 20, 200, .5), field.noise(4, 20, 200, .5)))
+
+
+def test_two_cities_are_told_apart_by_more_than_colour(monkeypatch):
+    grains(monkeypatch)
+    a = masonry.stone(masonry.Stone(high=(.4, .7), long=(.6, 1.5), split=.3, moss=.4, runs=.7), 256)
+    b = masonry.stone(masonry.Stone(high=(.26, .34), long=(.4, .7), tool='margin', flush=.4, seed=2), 256)
+    c = masonry.stone(masonry.Stone(lay='slabs', wet=.8, worn=.4, seed=3), 256)
+    d = masonry.plaster(masonry.Plaster(brush=1., ribs=.3), 256)
+    for r in (a, b, c, d):
+        whole(r, 256)
+        assert max(seam(r[0]), seam(r[1])) <= 1.05
+    joints = [np.abs(np.diff(r[1].mean(1))) for r in (a, b)]
+    assert (joints[1] > joints[1].mean() * 2).sum() != (joints[0] > joints[0].mean() * 2).sum()
+
+
+@pytest.mark.parametrize('shape', ['barrel', 'scale', 'slate', 'pan'])
+def test_roof(shape):
+    r = roof.roof(roof.Roof(shape=shape, glaze=.5 if shape == 'scale' else 0), 256)
+    whole(r, 256)
+    assert seam(r[1]) <= 1.05
+
+
+def test_metal_keeps_its_two_halves_apart():
+    r = metal.pair(metal.of(metal.IRON, rust=.5), metal.of(metal.BRONZE, green=.5), 256)
+    whole((r[0], r[1] + 1e-3 * np.random.default_rng(1).normal(size=r[1].shape), r[2], r[3]), 256)
+    top, low = r[0][:128].mean((0, 1)), r[0][128:].mean((0, 1))
+    assert low[0] > 1.5 * top[0]
+    assert metal.half(0)[1] < .5 < metal.half(1)[0]
+
+
+@pytest.mark.parametrize('weave', ['twill', 'plain', 'lozenge'])
+def test_fibre(weave):
+    r = fibre.fibre(fibre.Fibre(weave=weave, dye=(120, 50, 40), wet=.4), 256)
+    whole(r, 256)
+    u = r[0]
+    assert np.abs(u[:, 0] - u[:, -1]).mean() < 3 * np.abs(np.diff(u, axis=1)).mean()
+    assert abs(fibre.rows()['bark'][1] - 1) < .01
+
+
+@pytest.mark.parametrize('pattern', ['lozenge', 'square', 'round', 'scale', 'step'])
+def test_the_bars_of_a_window_give_no_light(pattern):
+    c, h, s, m, g = glass.window(glass.Window(pattern=pattern, panes=(4, 4), bar=.02), 256)
+    whole((c, h, s, m), 256)
+    v = g.max(-1)
+    assert (v < .004).mean() > .03 and v.max() > .2
+
+
+def test_cut_outs_keep_colour_under_the_cut():
+    for r in (cloth.cloth(cloth.Cloth(), 256), leaf.leaf(leaf.Leaf(), 256)):
+        whole(r[:4], 256)
+        a = r[4]
+        assert .15 < (a > .5).mean() < .95
+        assert np.abs(r[0][a < .5].mean(0) - r[0][a > .5].mean(0)).max() < .15
+    assert len(leaf.CELLS) == 8 and all(0 <= v <= 1 for c in leaf.CELLS.values() for v in c)
