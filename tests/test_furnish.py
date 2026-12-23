@@ -52,6 +52,27 @@ class Furnish(unittest.TestCase):
         self.says(tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x')), 'w', 'window')
         self.says(tried(dict(id='door', piece='long shelf', role='store', put=dict(at='door-1', gap=.05), why='x')), 'door', 'in the way in')
 
+    def test_lights_of_a_drawn_room(self):
+        """Lights written for the renderer (a position, no reach) are read too."""
+        lit = [dict(position=[2, 4.1, 1.6], direction=[0, -1, 0], watts=80, size=1), *[dict(position=[3.6, 2.6, 2.5], watts=80, size=.5)] * 6]
+        got = tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x'), room=dict(ROOM, lights=lit))
+        self.says(got, 'w', 'window')
+        self.says(got, 'eat', '7 lights')
+
+    def test_slanted_wall(self):
+        """A piece stands square to the wall of a round lodge, in the middle of it, for each of its twelve sides."""
+        from furnish.put import Boxes, Room, table
+        ring = []
+        for k in range(12):
+            a = k * np.pi / 6
+            ring.append(((3.1 * np.cos(a), 3.1 * np.sin(a), 1.5), (.2, 1.6, 3), np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])))
+        for k, side in enumerate('eennnwwwssse'):
+            a = k * np.pi / 6
+            room = Room(dict(arrival=[0, 0, 0, 0], uses=[dict(use='here', at=[2.1 * np.cos(a), 2.1 * np.sin(a), 0], size=[1.4, 1.4])]), Boxes(ring), table()['pieces'])
+            t = room.put(dict(id='c', piece='household chest', put={'against': side, 'in': 'here'}))
+            self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
+            self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
+
     def test_facing(self):
         for own in ('+x', '-y'):
             from furnish.put import OWN

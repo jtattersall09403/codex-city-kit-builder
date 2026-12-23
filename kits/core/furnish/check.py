@@ -56,6 +56,12 @@ def cells(poly, step=.05):
     return q if len(q) else np.array([poly.representative_point().coords[0]])
 
 
+def lamps(record):
+    """The room's own lights as `kind`, `at` and `radius`. A room built for the renderer gives a `position`, and a `direction` where the light is
+    daylight, and no reach: it is counted as reaching as far as a lantern."""
+    return [l if 'at' in l else dict(kind='daylight' if 'direction' in l else 'lamp', at=l['position'], radius=REACH) for l in record.get('lights') or []]
+
+
 class Laid:
     """A thing's shape in the room, ready to be tested."""
 
@@ -330,13 +336,13 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     # what hangs, and the light
     for i, t in L.items():
         if t.t.piece['kind'] in ('hung', 'over'):
-            for l in record.get('lights') or []:
+            for l in lamps(record):
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:
                     say(i, 'it covers a window')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
         p = np.array(u['at'], float) + (0, 0, 1.)
-        n = sum(np.linalg.norm(p - l['at']) < l['radius'] for l in record.get('lights') or []) + sum(np.linalg.norm(p - q) < REACH for q in lit)
+        n = sum(np.linalg.norm(p - l['at']) < l['radius'] for l in lamps(record)) + sum(np.linalg.norm(p - q) < REACH for q in lit)
         if n > MOST:
             say(u['use'], f'{n} lights reach it and the game shows {MOST}')
     # what the room is for

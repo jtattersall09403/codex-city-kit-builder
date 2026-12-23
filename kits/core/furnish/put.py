@@ -185,6 +185,28 @@ class Room:
             return None, n
         return float(near.min()), d
 
+    def true(self, d, spot, half):
+        """The way the wall itself looks, where it runs aslant behind the part's middle (a round lodge, a splayed bay): the nearest side says
+        which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
+        c, edge, hs = np.array(spot[:2], float), float(np.abs(d) @ half), np.linspace(.5, 1.7, 7)
+        fan = [turned(d, q) for q in np.radians(np.arange(-40, 41, 2.))]
+        for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
+            o = np.array([[*(c + d * start), spot[2] + h] for h in hs])
+            if self.world.inside(o).any():
+                continue
+            far = np.array([np.median(self.world.cast(o, [*n, 0.])) for n in fan])
+            n = fan[int(far.argmin())]                 # a flat wall is nearest square to it
+            if n @ d > .995 or far.min() > 3:
+                return d
+            t, us = np.array([n[1], -n[0]]), np.linspace(-.2, .2, 9)
+            o = np.array([[*(c + d * start + t * u), spot[2] + h] for u in us for h in hs])
+            near = np.median(self.world.cast(o, [*n, 0.]).reshape(len(us), -1), 1)
+            k = np.polyfit(us, near, 1)
+            if np.abs(near - np.polyval(k, us)).max() < .03 and abs(k[0]) < .1:
+                n = n - k[0] * t
+                return n / np.linalg.norm(n)
+        return d
+
     # ---- the relations
     def put(self, row):
         """The Thing a row gives. Raises Unput with the reason where the relation gives no place."""
@@ -296,6 +318,7 @@ class Room:
 
     def _against(self, piece, w, key='against', heights=None, d0=None):
         d, spot, half = self._side(w, key)
+        d = self.true(d, spot, half)
         for _ in range(3):
             a = facing(piece['front'], -d)
             t = np.array([d[1], -d[0]])
