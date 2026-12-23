@@ -6,7 +6,7 @@ from shapely.geometry import shape, Polygon, Point, LineString
 import skins
 from skins import TRIM, OPEN, RELIEF, cell
 from lite.mesh import Mesh, Face, inset, TILE
-from lite.parts import outline, opening, band, panel, ringstrip, fin
+from lite.parts import outline, opening, band, panel, walled, ringstrip, fin
 from ground import G, district, field, relief
 
 GATES = dict(West=dict(at=(-162., -59.76), way=(-1., 0.)), Coldbrine=dict(at=(-74.4, -154.8), way=(0., -1.)), Quay=dict(at=(-13., -94.), way=(1., 0.)))
@@ -51,13 +51,24 @@ def run(r, coarse=False):
     bar(A, B, top-.45, top-.02, .12, 'wine'); bar(A, B, top-.95, top-.55, .06, 'blue')
     w = .55; m.quad('trim', [*A, top], [*B, top], [*(B-n*w), top], [*(A-n*w), top], [(0, .39), (L/k, .39), (L/k, .49), (0, .49)])
     m.quad('plaster', [*(B-n*w), walk], [*(A-n*w), walk], [*(A-n*w), top], [*(B-n*w), top], None, .75); m.quad('ashlar', [*(A-n*w), walk], [*(B-n*w), walk], [*ib, walk], [*ia, walk], None, .9)
-    zi = r['low']-.6; m.quad('plaster', [*ib, zi], [*ia, zi], [*ia, walk], [*ib, walk], None, np.array([.6, .6, .95, .95]))
+    zi = r['low']-.6; inner(m, r, Face([*ib, zi], [*ia, zi], [*ib, walk], [*ia, walk]), r['inner']-zi)
     # A smooth banded parapet inside and out; the fort alone has battlements. Banners between the arches.
     m.quad('trim', [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], [*ia, walk+.62], [*ib, walk+.62], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)]); m.quad('plaster', [*(ia+n*.3), walk], [*(ib+n*.3), walk], [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], None, .85); m.quad('plaster', [*ib, walk-.02], [*ia, walk-.02], [*ia, walk+.62], [*ib, walk+.62], None, .95)
     if L > 9 and r['i'] % 2 == 0:
         for q in (.5,) if L < 16 else (.3, .7): m.quad('cloth', F.at(L*q-.55, H-5.2, .2), F.at(L*q+.55, H-5.2, .2), F.at(L*q+.55, H-1.2, .2), F.at(L*q-.55, H-1.2, .2), cell(skins.CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)]))
     d = (A+B)/2-n*(THICK-lean*.8)/2; m.solid((*((a+b)/2-n*THICK/2), (f0+walk)/2), (L, THICK, walk-f0), math.atan2(*(b-a)[::-1])); m.solid((*((A+B)/2-n*.28), top-.3), (L, .55, 2.2), math.atan2(*(b-a)[::-1]))
     return m
+
+
+def inner(m, r, F, y0):
+    """The town side of the wall: shallow blind bays between buttresses, a painted frieze under the walk."""
+    n = max(1, int(F.L/4.4)); holes = []; w = F.L/n
+    for j in range(n):
+        s = (j+.5)*w; t = min(3.6, F.H-y0-2.4)
+        if w > 3.4 and t > 1.9 and (r['i']+j) % 3: o = outline('pointed', s, y0+.6, 1.9, t, 5); holes.append(o); opening(m, F, o, .16, 'plaster', backmat='plaster', rect=lambda uv: uv*[.5, .9], col=.85, inner=.75); band(m, F, o, .24, .07, 'ashlar', (0, .08), skipbase=False)
+    warm = np.array([1, .96, .88]); walled(m, F, 'plaster', holes, (y0+.5, y0+1.4, y0+2.8, F.H-1.), lambda P: np.interp(P[:, 2]-F.bl[2], [0, y0, y0+1.4, y0+3, F.H-1, F.H], [.5, .56, .84, .98, 1., .8])[:, None]*warm)
+    for j in range(1, n): fin(m, F, j*w, .8, .30, 0, F.H-1.1, .08, col=np.array([.58, .58, .98, .98])[:, None]*warm)
+    a, b = TRIM['wine'][:2]; m.quad('trim', F.at(0, F.H-.62, .09), F.at(F.L, F.H-.62, .09), F.at(F.L, F.H-.16, .09), F.at(0, F.H-.16, .09), [(0, a), (F.L/4, a), (F.L/4, b), (0, b)]); m.quad('trim', F.at(0, F.H-.16, .09), F.at(F.L, F.H-.16, .09), F.at(F.L, F.H-.16), F.at(0, F.H-.16), [(0, b-.02), (F.L/4, b-.02), (F.L/4, b), (0, b)])
 
 
 def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, glyph=True, cap=1.):

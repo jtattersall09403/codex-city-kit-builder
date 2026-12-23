@@ -21,8 +21,10 @@ def eyes(d, p, keep=()):
         for o in P:
             for t in np.arange(16)*np.pi/8:
                 u = np.array([np.cos(t), np.sin(t)]); l = LineString([o, o+u*42]) & free; l = next((q for q in sh.get_parts(l) if q.distance(Point(o)) < .01), None)
-                if l is not None and l.length > best[0]: best = (l.length, o, u)
-        if best[1] is not None: o, u = best[1:]; z = float(plan.street_level(*o)); q = o+u*min(best[0], 16); out[k] = ((*o, z+1.7), (*q, max(float(plan.street_level(*q)), z)+3.2))
+                if l is None: continue
+                side = min(4 if solid.distance(Point(o+q*2.4)) > .1 else 0 for q in (np.array([np.cos(t+w), np.sin(t+w)]) for w in (-.6, .6)))          # room to see past both cheeks
+                if l.length+side*3 > best[0]: best = (l.length+side*3, o, u)
+        if best[1] is not None: o, u = best[1:]; z = float(plan.street_level(*o)); q = o+u*min(max(best[0]-12, 5), 16); out[k] = ((*o, z+1.7), (*q, max(float(plan.street_level(*q)), z)+3.2))
     return out
 
 

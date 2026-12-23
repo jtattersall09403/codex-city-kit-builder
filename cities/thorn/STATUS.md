@@ -13,6 +13,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen to board, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, Llaros Seloth's two lanterns and name board, the field shelter, the toll bar, the fort's jetty, and 65 named points in `draft/spots.json`. `serves` is on every building and open space.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
 - Doors told apart by who lives there (temple, merchant, workshop, old Barsaebic, poor, plank), four wall lamps, painted wall feet, rain runs and bare patches, climbers with a woody foot, treads of long stones, and Thorn's own harbour crane.
+- Gables of the quay and merchant houses end in a turned gilt spire over painted barge boards. Nothing crossed, nothing Nordic.
 
 ## Checks
 
@@ -23,6 +24,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Remaining
 
+- The street score. A reader with no brief gave the streets 70 in 100 before the last round (`r18-streets-after`); the aim is 90.
 - The ship's hold and stern cabin, made by the interior session.
 - The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
 - The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the navigation mesh.

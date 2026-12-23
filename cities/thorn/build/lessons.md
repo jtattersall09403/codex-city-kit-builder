@@ -12,3 +12,6 @@
 | 2026-12-23 | Tour stands were black | Stands picked by plan outline: one stood inside the west gate | Drop an eye that sees the backs of surfaces | `cities/thorn/build/tour.py`, `seen` | None | |
 | 2026-12-23 | A window niche came out through the far side | Niches cut in a wing 1 m thick | Cut a niche only where the body is 1.3 m deep behind it | `cities/thorn/build/landmarks.py`, `grand` | None | |
 | 2026-12-23 | Dark slots between treads | Each tread simplified on its own | Run each tread a third of a rise under the next | `cities/thorn/build/streets.py`, `steps` | None | |
+| 2026-12-23 | Timber gables read as a longhouse | Crossed boards at the peak, plain dark barge boards | A turned gilt spire, barge boards painted from the trim sheet | `cities/thorn/build/shell.py`, `spire`; `verge` in `kits/core/lite/parts.py` | None | `progress/gallery/r20-quay-gables.jpg` |
+| 2026-12-23 | Dark slots between leaning houses | Party walls drawn only above the neighbour's roof | The party wall goes down to its footing and a pilaster closes the joint | `cities/thorn/build/shell.py`, `shell` | About 13,000 triangles | |
+| 2026-12-23 | A green test run on an export that had failed | The tests read the committed records, and the export log was not read | Read the last line of the export before the tests | `cities/thorn/build/draft.py` | None | |

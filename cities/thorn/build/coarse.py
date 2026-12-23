@@ -6,7 +6,7 @@ import contextlib
 import numpy as np
 from lite import mesh, parts
 
-FINE = ('band', 'fin', 'ringstrip', 'sill', 'board', 'balcony', 'strip', 'rail', 'stub', 'pentice', 'pier', 'finial', 'spiral', 'post')
+FINE = ('band', 'fin', 'ringstrip', 'sill', 'board', 'balcony', 'strip', 'rail', 'stub', 'pentice', 'pier', 'finial', 'spiral', 'post', 'spire', 'lintel')
 DROP = {'leaf', 'cloth', 'relief', 'bark', 'weave'}
 
 
@@ -28,6 +28,7 @@ def mode():
         for k in FINE:
             if hasattr(mod, k): swap(mod, k, lambda *a, **q: None)
         if hasattr(mod, 'panel'): swap(mod, 'panel', panel)
+        if hasattr(mod, 'walled'): swap(mod, 'walled', lambda m, f, mat, holes=(), cuts=(), tint=None, *a, h0=0., **q: panel(m, f, mat, holes, h0=h0, tint=tint))
         if hasattr(mod, 'opening'): swap(mod, 'opening', opening)
     swap(M, 'box', lambda self, mat, c, size, *a, **q: box(self, mat, c, size, *a, **q) if max(size) > 2. else None)
     swap(M, 'beam', lambda *a, **q: None)

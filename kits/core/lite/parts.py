@@ -137,10 +137,10 @@ def reach(poly, gables=()):
     return max((d.max() for _, _, d in planes(poly, gables, (0., 1e3))), default=0.)
 
 
-def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thick=.16, soffit='wood', wall=None, col=1., uvflip=False, tails=0.):
+def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thick=.16, soffit='wood', wall=None, col=1., uvflip=False, tails=0., verge=None):
     """Pitched roof on a convex outline. section(d) gives height above the eave at distance d in.
 
-    lift raises the eave corners. tails: metres between rafter ends under the eaves, 0 for none. wall names the material filling the gable ends. Returns ridge height.
+    lift raises the eave corners. tails: metres between rafter ends under the eaves, 0 for none. wall names the material filling the gable ends; verge = (sheet, v0, v1) paints the boards along them. Returns ridge height.
     """
     p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); R = reach(o, gables)
     bands = bands or (0., R*.33, R*.66, R+1.); k = TILE.get(mat, 1.); corner = o
@@ -158,7 +158,7 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             ed = lambda r: np.min([(r-o[x]) @ np.array([-(o[(x+1) % n]-o[x])[1], (o[(x+1) % n]-o[x])[0]])/np.hypot(*(o[(x+1) % n]-o[x])) for x in use], 0)
             zt = up(q, np.maximum(ed(q), 0))
             for u in range(8):
-                A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, None, .9*col)
+                A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(verge[0] if verge else soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, [(w_/4, v) for w_, v in zip(np.linalg.norm(b-a)*np.array([t[u], t[u+1], t[u+1], t[u]]), (verge[1], verge[1], verge[2], verge[2]))] if verge else None, .9*col)
             if wall:
                 a0, b0 = p[i], p[j]; q0 = a0+(b0-a0)*t[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
                 P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]

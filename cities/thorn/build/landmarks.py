@@ -231,9 +231,9 @@ def gablehall(l):
     ov = .75; run = 0
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         dd = math.hypot(x1-x0, y1-y0); A_, B_, C_, D_ = at(s0+x0, y0, out+ov), at(s0+x1, y1, out+ov), at(s0+x1, y1, -back), at(s0+x0, y0, -back); m.quad('tile', B_, A_, D_, C_, [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)] if x0 < 0 else [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)][::1]); run += dd
-        m.quad('wood', at(s0+x0, y0-.32, out+ov), at(s0+x1, y1-.32, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), None, .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
+        va, vb = TRIM['blue'][:2]; m.quad('trim', at(s0+x0, y0-.40, out+ov), at(s0+x1, y1-.40, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), [((run-dd)/4, va), (run/4, va), (run/4, vb), ((run-dd)/4, vb)], .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
     m.beam('tile', at(s0, H+rise+.06, out+ov), at(s0, H+rise+.06, -back+1.), .34, .24, .9)
-    for g in (-1, 1): m.beam('wood', at(s0+g*.95, H+rise-.85, out+ov+.05), at(s0-g*.8, H+rise+1.45, out+ov+.05), .15, .28, .95, ends=True, up=F.out)
+    shell.spire(m, at(s0, H+rise+.1, out+ov-.12), 1.5)
     # Porch: a tiled lean-to on posts with its own small gable over the door.
     pd = 2.5; ph = h1-.15; pe = 2.55; x0, x1 = .3, L-.3; ds = d['t']*L; gw = 2.1
     for u, v in ((x0, ds-gw), (ds+gw, x1)):
@@ -246,7 +246,8 @@ def gablehall(l):
     for (xa, ya), (xb, yb) in zip(g0, g0[1:]):
         m.quad('tile', at(ds+xb, yb, pd+.7), at(ds+xa, ya, pd+.7), at(ds+xa, ya, 0), at(ds+xb, yb, 0), [(0, .5), (0, 0), (1.3, 0), (1.3, .5)]); m.quad('wood', at(ds+xa, ya-.08, 0), at(ds+xb, yb-.08, 0), at(ds+xb, yb-.08, pd+.7), at(ds+xa, ya-.08, pd+.7), None, .45); m.quad('wood', at(ds+xa, ya-.26, pd+.7), at(ds+xb, yb-.26, pd+.7), at(ds+xb, yb+.04, pd+.7), at(ds+xa, ya+.04, pd+.7), None, 1.)
     m.poly('openings', [at(ds+x, y, pd+.45) for x, y in ((-gw*.62, 2.75), (gw*.62, 2.75), (0, 4.25))], cell(OPEN['win_amber'], [(0, 0), (1, 0), (.5, 1)])); m.beam('wood', at(ds-gw, 2.62, pd+.45), at(ds+gw, 2.62, pd+.45), .2, .26)
-    for g in (-1, 1): post(m, at(ds+g*(gw-.1), 0, pd+.35), 2.6, F.yaw(), 1.35); m.beam('wood', at(ds+g*.42, 4.2, pd+.74), at(ds-g*.36, 5.25, pd+.74), .1, .18, .95, ends=True, up=F.out)
+    for g in (-1, 1): post(m, at(ds+g*(gw-.1), 0, pd+.35), 2.6, F.yaw(), 1.35)
+    shell.spire(m, at(ds, 4.78, pd+.6), .8)
     # Porch floor and steps.
     g_ = l['base']-.5; m.quad('ashlar', at(.1, g_-z0, pd+.6), at(L-.1, g_-z0, pd+.6), at(L-.1, .0, pd+.6), at(.1, .0, pd+.6)); m.quad('flags', at(.1, 0, pd+.6), at(L-.1, 0, pd+.6), at(L-.1, 0, 0), at(.1, 0, 0)); 
     for s, g in ((.1, 1), (L-.1, -1)): q = [at(s, g_-z0, 0), at(s, g_-z0, pd+.6), at(s, 0, pd+.6), at(s, 0, 0)]; m.quad('ashlar', *(q if g > 0 else q[::-1]))
