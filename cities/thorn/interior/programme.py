@@ -55,7 +55,7 @@ SHOP = [COUNTER(), DRESSER('back', 'sell'), DRESSER('back', 'sell'), STORES(), S
 STORE = [STORES(w=2.0), STORES(w=2.0), STORES(), M('store', 'stack', 2.0, 1.4, 1.6, 'sacks or bales, walked round'), SHELF()]
 
 # ------------------------------------------------------------------------------------------- looks
-W = dict(white=(1., .97, .92), cream=(.95, .88, .74), sand=(.90, .74, .52), ochre=(.88, .56, .26), rose=(.88, .60, .46), rust=(.66, .33, .20), sage=(.62, .70, .50), blue=(.52, .64, .76), slate=(.42, .47, .50), umber=(.56, .42, .30), wine=(.46, .19, .16), teal=(.27, .48, .44), smoke=(.62, .57, .50), indigo=(.27, .31, .50))
+W = dict(white=(1., .97, .92), cream=(.95, .88, .74), sand=(.90, .74, .52), ochre=(.90, .63, .35), rose=(.88, .60, .46), rust=(.66, .33, .20), sage=(.62, .70, .50), blue=(.52, .64, .76), slate=(.42, .47, .50), umber=(.56, .42, .30), wine=(.46, .19, .16), teal=(.27, .48, .44), smoke=(.62, .57, .50), indigo=(.27, .31, .50))
 def L(up, low=None, line=1.35, gilt=False, **k):
     q = dict(tint=np.array(W[up]), **k)
     if low: q.update(wash=np.array(W[low])/np.array(W[up]), line=line, gilt=gilt)
@@ -68,7 +68,7 @@ OPEN = 'a household not yet named'
 
 HOUSE = {
  # ------------------------------------------------ public rooms and trade
- 'ThornPalace': H('the public house of the Vicecanons and field-owners: reception, council dinners, the field claims and equal rooms for a Vicecanon, the steward and guests', DUN, 'the Vicecanons and the field-owning families together', 4, L('white', 'wine', 1.7, True, field='lime', floor='dressed', border='inlay'), {'0.0': ('channels', 6.)},
+ 'ThornPalace': H('the public house of the Vicecanons and field-owners: reception, council dinners, the field claims and equal rooms for a Vicecanon, the steward and guests', DUN, 'the Vicecanons and the field-owning families together', 4, L('white', 'wine', 1.7, True, field='lime', floor='dressed', border='inlay', court='wine'), {'0.0': ('channels', 6.)},
     r0_0=[S('receive', 'receiving bench', 3.2, 'face', 'counter', note='three places side by side, none higher than the others'), S('guard', 'guard post', 1.0, 'near', d=.9, h=2., clear=.6), S('guard', 'guard post', 1.0, 'near', d=.9, h=2., clear=.6), COUNTER(2.6, 'write', 'any', 1.0, 'petitions are taken here'), S('sit', 'waiting bench', 2.6, 'light', 'bench'), S('sit', 'waiting bench', 2.6, 'light', 'bench'), DRESSER('back', 'write', 'land records'), M('sit', 'open floor for receptions', 4., 3., note='kept empty'), S('wash', 'basin', None, 'near', 'basin')],
     r0_1=[HEARTH, M('eat', 'dining table', 3.6, 1.2, note='seats eight; the captain of Fort Thornmoth dines here some evenings'), S('sit', 'bench', 2.6, 'light', 'bench'), S('sit', 'bench', 2.6, 'light', 'bench'), DRESSER('back', 'store', 'the good dishes'), DRESSER('back', 'store'), BENCHWORK(note='dishes are laid out here'), BARE(3.)],
     r0_2=[HEARTH, BED(note='a Vicecanon'), CHEST(), DESK(), SEAT], r0_2b=[M('write', 'map table', 2.4, 1.3, note='field maps are unrolled and claims marked'), DRESSER('back', 'write', 'claims'), DRESSER('back', 'write', 'claims'), SHELF('back', 'write', 'rolled maps'), DESK(), SEAT, BARE(3., note='the great field map hangs here')], r0_2c=[BED(note='a guest'), BED('party', 'a guest'), CHEST(), CHEST(), SEAT, DESK(), HEARTH], r0_2d=[BED(note='the steward'), BED('party', 'the factor'), DESK(), DESK(), CHEST(), CHEST(), SEAT, HEARTH]),
@@ -155,7 +155,7 @@ HOUSE = {
  'Canal17': H('a wide drying-lane house', SAX, OPEN, 4, dict(field='reeds', tint=(.95, .9, .8), foot=('weave', (.7, .6, .5)), knee=.9), {'0.0': ('pegs', 2.)}),
  'Canal18': H('a cluster of small reed homes at the dock steps', SAX, OPEN, 5, dict(tint=(.78, .72, .66), foot=('reeds', (.8, .75, .7))), {'2.0': ('slats', 2.2), '3.0': ('mats', 2.)}),
  'Canal19': H('a tall house by the blue arcade', DUN, OPEN, 3, L('cream', 'blue', 1.62), {'0.0': ('discs', 2.)}),
- 'Canal20': H('a hide worker\'s home on the arrival lane', SAX, OPEN, 3, dict(field='lime', tint=W['rust'], foot=('boards', (.7, .6, .5))), {'0.0': ('slats', 1.8)}),
+ 'Canal20': H('a hide worker\'s home on the arrival lane', SAX, OPEN, 3, dict(L('sand', 'rust', 1.5), field='lime', foot=('boards', (.7, .6, .5))), {'0.0': ('slats', 1.8)}),
  'Canal21': H('a small round-cornered house in the shrine court', VEL, OPEN, 2, L('blue', floor='redtile'), {'1.0': ('cups', 1.3)}),
  'Canal22': H('two tiny homes at the hearing recess', DUN, OPEN, 2, L('smoke', 'wine', .95, True), {}),
  'Canal23': H('a boatman\'s home by the weigh yard', SAX, OPEN, 3, dict(foot=('boards', (.55, .6, .6)), beamtint=(.8, .8, .78)), {'0.0': ('cradle', 1.5)}),
@@ -249,6 +249,10 @@ def look(c, r):
         if r.style in ('dres', 'tile'):
             up, low = SHADE[(base+3*n) % 10], SHADE[(base+7*n+4) % 10]; q['tint'] = np.array(W[up])
             if n % 3 != 2 and up != low: q.update(wash=np.array(W[low])/np.array(W[up]), line=[1.05, 1.6, 1.3, 1.8][n % 4], gilt=n % 4 == 1)
+            else: [q.pop(k, None) for k in ('wash', 'line', 'gilt')]
+        elif r.style == 'timber' and q.get('field') == 'lime' and n % 2:          # plaster between timbers: another wash, with or without a low band
+            up, low = SHADE[(base+3*n) % 10], SHADE[(base+7*n+4) % 10]; q['tint'] = np.array(W[up])
+            if n % 4 == 1 and up != low: q.update(wash=np.array(W[low])/np.array(W[up]), line=1.55, gilt=False)
             else: [q.pop(k, None) for k in ('wash', 'line', 'gilt')]
         elif r.style in ('timber', 'reed'):
             t = np.array(q.get('tint', (1., 1., 1.))); q['tint'] = t*np.array([(1., .93, .84), (.86, .92, .84), (1.05, 1., .92), (.88, .8, .74)][n % 4]); q['knee'] = [.55, 1.15, .85, 1.35][n % 4]

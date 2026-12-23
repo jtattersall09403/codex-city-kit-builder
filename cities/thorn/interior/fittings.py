@@ -520,7 +520,7 @@ def lights(c, r, F, n):
             if any(a-.1 < s < b+.1 and k in ('stair', 'well') for a, b, k in r.claims[i]): continue
             if any(q['wall'] == i and q['room'] == r.id and (q['extent'][2] > 1.5 or q['role'] == 'own wall') and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
             cand.append((i, s, r.spot(i, s, .2)-c.origin[:2]))
-    glow = min(2.4, max(1., r.poly.area/n/11))      # a lantern for a wide room burns brighter
+    shut = not any(h.kind in ('window', 'shop') for w in r.holes for h in w); glow = min(3.2 if shut else 2.4, max(1., r.poly.area/n/11)*(1.8 if shut else 1.))      # a lantern for a wide room burns brighter
     for k in range(n):
         if not cand: break
         q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); c.lights.append(dict(at=[*np.round(p, 3).tolist(), round(z-.08, 3)], colour=(1., .60, .28), watts=round(24*glow, 1), radius=.07, kind='lamp', room=r.id)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))

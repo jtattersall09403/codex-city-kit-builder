@@ -28,3 +28,28 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 - Nothing has been seen in the game: no lighting, weather, far-model switch or frame time. The pictures come from the preview renderer, whose light is not Skyrim's.
 - The far model atlas is made on the play machine from the `_lod_0` files.
+
+# Thorn inside: status
+
+The guide is [interior/README.md](interior/README.md); the counts are in [interior/BUDGETS.md](interior/BUDGETS.md).
+
+## Built
+
+- A room for every building a player can enter: 91 interiors, about 255 rooms, 129 street doors paired, and the trading ship Saltrice Queen with a door of its own.
+- Shells, stairs, vaults and beams, hearths, ovens, counters, cages, altars, basins, lanterns and doors; collision; room bounds; light places.
+- `rooms/<name>.json` for each: who lives there and who built it, every use with the wall or floor kept for it, whose each bed is, what the room serves in `programme.json`, the lights, the routes, the door pairs.
+- Every piece, room and cell inside the budgets. 15 texture sheets.
+
+## Checks
+
+- `interior/leaks.py`: no room has a hole larger than a pinhole. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
+
+## Remaining
+
+- No stair fits in GuildGranary, Canal18 and Canal22, so their upper storeys are closed.
+- `checks.py` lists the small rooms with no free wall of 2.4 m, and those whose ways are between 0.9 and 1.2 m wide.
+- The furnishing fit test on Canal02, Canal14, Ulvarys and SaintRoris, and its findings applied to every room.
+
+## Not possible here
+
+- No room has been seen in the game. Lights are placed by the rule of six to a spot, but their strength needs judging there.

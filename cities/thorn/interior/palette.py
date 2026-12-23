@@ -21,7 +21,7 @@ LICENCE = 'CC0 1.0, polyhaven.com'
 # sheet: (metres a repeat, preview colour, gloss, specular strength)
 SKINS = dict(
     lime=(4., (.72, .63, .49), 14, .12), block=(4., (.60, .49, .35), 22, .2),
-    dressed=(4., (.52, .43, .31), 30, .3), basalt=(4., (.17, .17, .16), 42, .45), rubble=(3., (.30, .29, .27), 20, .2),
+    dressed=(4., (.52, .43, .31), 30, .3), basalt=(4., (.17, .17, .16), 42, .45), rubble=(4., (.30, .29, .27), 20, .2),
     flag=(4., (.36, .29, .21), 48, .5), redtile=(3., (.35, .17, .09), 45, .45),
     trim=(4., (.45, .37, .26), 34, .35), boards=(2., (.20, .125, .07), 32, .32),
     beam=(2., (.13, .078, .04), 24, .25), weave=(2., (.42, .28, .13), 16, .15), reeds=(2., (.36, .24, .11), 18, .18),
@@ -33,7 +33,7 @@ ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 
 WALLWOOD = .88               # boards on walls, doors and furniture are darker than boards walked on
 
 SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
-              dressed='grey_plaster_03 beige_wall_002', basalt='defense_wall beige_wall_002', rubble='medieval_blocks_05', flag='stone_pathway',
+              dressed='grey_plaster_03 beige_wall_002', basalt='defense_wall beige_wall_002', rubble='', flag='stone_pathway',
               redtile='brown_floor_tiles', trim='grey_plaster_03 rough_wood', 
               weave='bamboo_wall_02', reeds='bamboo_wall', 
               dome='grey_plaster_03', glass='', boards='', beam='', bronze='rusty_metal_02')
@@ -112,7 +112,14 @@ def wash(col, crack=.8, seed=1, base='grey_plaster_03', patch=(.40, .30, .19)):
     return c, n, .30-.15*r-.1*worn
 
 
-def lime(): return wash((.74, .645, .50), .55, 1, patch=(.60, .50, .37))
+def lime():
+    """Limewash brushed over lime plaster, from the shared recipe. Stains are not in it: they have a place, so walls() lays them in vertex colour."""
+    timber(); from sheets import masonry
+    c, h, s, m = masonry.plaster(masonry.Plaster(under=(196, 172, 138), lost=.10, cracks=.45, brush=1., wave=.0025, drift=.03, relief=.0016, seed=4))
+    low = gaussian_filter(c.mean(-1), 90, mode='wrap'); c = c*(c.mean()/low)[..., None]**.5; g = gaussian_filter(c.mean(-1)/c.mean(), 1.2, mode='wrap'); c = c*(np.maximum(g, .80+.25*(g-.80))/g)[..., None]          # no dark mark an eye could find again four metres on
+    return c*np.array((.72, .625, .48))/c.mean((0, 1)), slopes(h, 1., m), s*2.2
+
+
 def ochre(): return wash((.50, .30, .125), .9, 11, 'patterned_clay_plaster', (.55, .44, .29))
 
 
@@ -153,7 +160,9 @@ def basalt():
 
 
 def rubble():
-    c, n, r, ao = photo('medieval_blocks_05'); return recolour(c, (.20, .19, .17), .22, .8, 250)*(.55+.45*ao)[..., None], tan(n)*.9, .28-.15*r
+    """The keep's walls: field stone in lime mortar, from the shared recipe, warmed and quietened."""
+    timber(); from sheets import stone
+    c, h, s, m = stone.rubble(311); c = np.clip(c, .004, 1); c = c.mean((0, 1))*(c/c.mean((0, 1)))**.75; return c*np.array((.30, .27, .225))/c.mean((0, 1)), slopes(h, 1., m), s
 
 
 def flag():
@@ -301,7 +310,7 @@ def build(names=None, force=False):
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
     shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', 'stone' if k == 'rubble' else 'masonry')) if k in ('lime', 'rubble') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

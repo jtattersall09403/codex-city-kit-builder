@@ -33,6 +33,9 @@ def fabric(c):
     """Every room's own meshes into c.pieces, placed at the cell's origin."""
     P = np.concatenate([r.ring for r in c.rooms]); o = np.array([*((P.min(0)+P.max(0))/2).round(1), min(r.z for r in c.rooms)]); c.origin = o; c.fault = []
     for r in c.rooms:
+        over = [x.poly for x in c.rooms if .5 < x.z-r.z-r.h+.5 < 1.6 and x.poly.intersects(r.poly)]
+        if over: r.info['above'] = sh.union_all(over)
+    for r in c.rooms:
         n0 = len(c.solids); look = programme.look(c, r); r.look = look; name = r.id.replace('.', '_'); q = dict(shells.STYLE[r.style], **look)
         ce, top = shells.ceiling(r, look); spring = top
         if r.info.get('round'): top = r.info['round']['spring']
@@ -123,7 +126,7 @@ def eyes(c, n=2):
     for r in c.rooms:
         o = c.origin; z = r.z-o[2]; g = r.floor.buffer(-.55); B = [b for b in r.F.block] if hasattr(r, 'F') else [s.area for s in r.stairs]; hard = sh.union_all([b.buffer(.25) for b in B]) if B else Polygon(); g = g-hard
         if g.is_empty: g = r.floor.buffer(-.3)
-        P = [p for q in sh.get_parts(g) if q.geom_type == 'Polygon' for p in ring_of(q.segmentize(1.2) if hasattr(q, 'segmentize') else q)]; wall = r.poly.exterior; tall = sh.union_all([Point(p).buffer(.3) for p in r.info.get('piers', [])]) if r.info.get('piers') else None; cand = []
+        P = [p for q in sh.get_parts(g) if q.geom_type == 'Polygon' for p in ring_of(q.segmentize(1.2) if hasattr(q, 'segmentize') else q)]; wall = r.poly.exterior; tall = [Point(p).buffer(.3) for p in r.info.get('piers', [])]+[x.area.buffer(-.05) for x in r.stairs]+[sh.affinity.translate(sh.affinity.rotate(sh.box(-e[0]/2, -e[1]/2, e[0]/2, e[1]/2), at[3], (0, 0), True), at[0]+o[0], at[1]+o[1]) for x in c.reserves if x['room'] == r.id and x.get('fitting') and x['role'] != 'light' for e, at in [(x['extent'], x['position'])] if e[2] > 1.2 and at[2]+o[2]-r.z < 1.7]; tall = sh.union_all(tall) if tall else None; cand = []
         for p in P[::max(1, len(P)//40)]:
             D = np.empty(len(A))
             for k, a in enumerate(A):

@@ -126,15 +126,16 @@ PROFILE = dict(mould=((0, 0.), (0, .012), (.16, .020), (.24, .046), (.42, .054),
 
 
 def cornice(m, room, z0, z1, strip, col, kind='flat', holes=None):
-    """A moulded band round the whole room, mitred at every corner. col(wall, metres along) shades it."""
+    """A moulded band round the whole room, mitred at every corner. col(wall, metres along) shades it; holes(wall) gives the stretches an arch takes out of it."""
     ring = np.asarray(room.ring); n = len(ring); pr = PROFILE[kind]; v0, v1 = T(strip); R = [np.asarray(inset(ring, [o]*n)) for _, o in pr]; Z = [z0+(z1-z0)*a for a, _ in pr]; u = 0.
     for i in range(n):
         j = (i+1) % n; L = np.hypot(*(ring[j]-ring[i])); w = np.array([-(ring[j]-ring[i])[1], (ring[j]-ring[i])[0]])/max(L, 1e-9)
         if L < .02: continue
-        cuts = [0., 1.] if L < 1.2 else [0., .4/L, 1-.4/L, 1.]
+        cuts = [0., 1.] if L < 1.2 else [0., .4/L, 1-.4/L, 1.]; gone = [(a/L, b/L) for a, b in (holes(i) if holes else [])]; cuts = sorted({*cuts, *(min(1., max(0., x)) for g in gone for x in g)})
         for a in range(len(pr)-1):
             sl = np.array([Z[a+1]-Z[a], pr[a+1][1]-pr[a][1]]); nn = np.array([*(w*sl[0]), -sl[1]]); nn /= np.linalg.norm(nn)   # up and out
             for s0, s1 in zip(cuts, cuts[1:]):
+                if s1-s0 < 1e-6 or any(x < (s0+s1)/2 < y for x, y in gone): continue
                 P = [[*(R[b][i]+(R[b][j]-R[b][i])*s), Z[b]] for s, b in ((s0, a), (s1, a), (s1, a+1), (s0, a+1))]; U = [((u+s*L)/4, v0+(v1-v0)*pr[b][0]) for s, b in ((s0, a), (s1, a), (s1, a+1), (s0, a+1))]; C = np.array([col(i, s*L)*(.80+.2*pr[b][0]) for s, b in ((s0, a), (s1, a), (s1, a+1), (s0, a+1))]); P = np.array(P)
                 if not faces(P, nn): P, U, C = P[::-1], U[::-1], C[::-1]
                 m.quad('trim', *P, U, np.repeat(np.clip(C, 0, 1)[:, None], 3, 1))

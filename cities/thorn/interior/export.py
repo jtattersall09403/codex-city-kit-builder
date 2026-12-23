@@ -19,7 +19,7 @@ from lite import nif, dds
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
 WOOD = {'boards', 'deck', 'beam', 'weave', 'reeds', 'thatch'}
 LOOKS = {k: dict(gloss=float(v[2]), spec=float(v[3]), glow=1.2 if k == 'glass' else 0., solid='wood' if k in WOOD else 'metal' if k == 'bronze' else 'stone', **(dict(tint=(1., .75, .45)) if k == 'bronze' else {})) for k, v in palette.SKINS.items()}
-SIZE = {k: 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim') else 1024 for k in palette.SKINS}
+SIZE = {k: 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim', 'rubble') else 1024 for k in palette.SKINS}
 TOP = dict(piece=6000, shapes=8, cell_triangles=1351043, cell_draws=3612, cell_things=1486, sheets=130, lights=44, reach=6)
 
 
@@ -68,14 +68,16 @@ def job(k):
     ROOMS.mkdir(exist_ok=True); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=reach(c), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
-    return k, row, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}
+    link = folder/'Data'
+    if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
+    return k, row, P, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}
 
 
 def main(want):
-    t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []
+    t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
     with Pool(4) as p:
-        for k, row, F in p.imap_unordered(job, ks):
-            rows[k] = row
+        for k, row, P, F in p.imap_unordered(job, ks):
+            rows[k] = row; placed[k] = P
             for n, (sig, blob, cnt, mats) in F.items():
                 if n in bank and bank[n][0] != sig: clash.append((n, k))
                 bank.setdefault(n, (sig, blob, cnt, mats))
@@ -90,6 +92,10 @@ def main(want):
             if r[a] > TOP[b]: bad.append(f'{k}: {a} {r[a]} over {TOP[b]}')
         if not r['doors']: bad.append(f'{k}: no door')
     if not want:
+        for f in (OUT/f'Data/meshes/Argonia/{SPACE}').glob('*.nif'):          # a model no room uses any more
+            if f.stem not in bank: f.unlink()
+        D = HERE.parent/'draft/rooms'; D.mkdir(parents=True, exist_ok=True); (D/'placements.jsonl').write_text(''.join(json.dumps(q, separators=(',', ':'))+'\n' for k in sorted(placed) for q in placed[k]))
+        E = [dict(outside=d['slot'], room=k, at=d['at'], turn=d['turn'], arrival=d['arrival']) for k in sorted(placed) for d in json.loads((ROOMS/f'{k}.json').read_text())['doors']]; (D/'doors.json').write_text('[\n'+',\n'.join(json.dumps(e) for e in E)+'\n]\n')
         rows = dict(sorted(rows.items())); tot = dict(cells=len(rows), rooms=sum(r['rooms'] for r in rows.values()), models=len(bank), textures=len(T), texture_mb=round(sum(T.values())/1e6, 1), placements=sum(r['things'] for r in rows.values()), doors=sum(r['doors'] for r in rows.values()), solids=sum(b[2]['solids'] for b in bank.values()), over=bad)
         (HERE/'budgets.json').write_text(json.dumps(dict(totals=tot, cells=rows, pieces={n: dict(triangles=b[2]['triangles'], shapes=b[2]['shapes'], solids=b[2]['solids'], sheets=b[3]) for n, b in sorted(bank.items())}), indent=0)+'\n')
         L = ['# Thorn interiors: measured cost', '', 'Written by `export.py` from the files it made. Skyrim\'s middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. These rooms are empty of furniture.', '', ' '.join(f'{a} {b}.' for a, b in ((tot['cells'], 'interiors'), (tot['rooms'], 'rooms'), (tot['models'], 'models'), (tot['placements'], 'placements'), (tot['doors'], 'door pairs'), (tot['textures'], f"textures, {tot['texture_mb']} MB"))), '', f'Over budget: {"; ".join(bad) if bad else "nothing"}.', '', '| Interior | Rooms | Floor m² | Triangles | Draws | Things | Models | Sheets | Lights | Most lights on one spot | Collision solids | Heaviest piece |', '| --- |'+' --- |'*11]
