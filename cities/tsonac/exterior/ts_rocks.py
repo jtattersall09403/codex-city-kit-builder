@@ -54,7 +54,7 @@ def shapes():
 SET = [('CragA', -31, 47, .6, 1.15), ('FaceA', -13.5, 51.5, -.5, 1.1), ('LedgeA', -18, 59.5, 2.2, 1.), ('QuarryA', -46.5, 42, -2.36, 1.2)]
 
 # heaps at the quay's two corners and along its banks, as the arrival picture has them: metres east and north, how many, how far they spill
-HEAP = [(50.5, 16.8, 9, 3.2), (57, 19.5, 9, 4.), (47, 21.5, 5, 2.5), (52.5, -23.5, 9, 3.4), (57.5, -28.5, 10, 4.2), (50, -31, 6, 3.)]
+HEAP = [(50.5, 16.8, 9, 3.2), (57, 19.5, 9, 4.), (47, 21.5, 5, 2.5), (52.5, -23.5, 9, 3.4), (57.5, -28.5, 10, 4.2), (50, -31, 6, 3.), (54.5, 27, 7, 4.)]
 
 
 def place(outline, roads, land, edge):
@@ -77,7 +77,7 @@ def place(outline, roads, land, edge):
         if any(np.hypot(x - o[1][0], y - o[1][1]) < apart * (r + S[o[0]].reach * o[3]) for o in out):
             return False
         ring = [ground(x + r * .7 * np.cos(a), y + r * .7 * np.sin(a)) for a in np.arange(0, 2 * pi, pi / 3)]; z = ground(x, y)
-        low = min(ring); z = min(z, low + m.depth * scale * .55)        # the open underside stays buried on the downhill side
+        low = min(ring); z = min(z, low + m.depth * scale * .42)        # the open underside stays buried on the downhill side
         gx, gy = ground(x + 1, y) - ground(x - 1, y), ground(x, y + 1) - ground(x, y - 1)
         down = np.arctan2(-gy, -gx) + pi / 2
         out.append((k, (round(x, 2), round(y, 2), round(z - .06 * scale, 2)), round(float(down + g.uniform(-.5, .5) if yaw is None else yaw), 3), round(float(scale), 2)))

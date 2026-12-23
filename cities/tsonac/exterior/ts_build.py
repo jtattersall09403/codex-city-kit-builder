@@ -301,14 +301,21 @@ def roof(m, r, R, inner=True, posts=True):
         g = max(0, 1 - rim / 2.2) * (.5 + .5 * sin(x * .8 + y * .6 + a))
         return (v * (1 - .30 * g), v * (1 - .08 * g), v * (.98 - .42 * g))
     m.floor('roof', box(*r), R, 4., grid=0 if m.lod else 2., rgb=tone)
+    # no two rooflines alike: a low kerb, a high wall, or a low one with stepped stones standing on it
+    kind = int(a * 10) % 3 if posts else 0; high = (.36, .60, .30)[kind]
     for s in 'SENW':
         E = edge(r, s)
-        K.parapet(m, E, R, 0, E.len, h=.36, posts=False)
+        K.parapet(m, E, R, 0, E.len, h=high, posts=False)
         if posts:
             K.post(m, E.at(.42, .42, R - .02), E.A, .74 if m.r.random() < .7 else 1.15, .84)
             n = round(E.len / 6.5)
             for i in range(1, n):
-                K.post(m, E.at(E.len * i / n + m.r.uniform(-.5, .5), .35, R - .02), E.A, .62, .66)
+                if kind == 2 and not m.lod:         # the pyramid's own outline, small
+                    c = E.at(E.len * i / n, .35, R + high - .04)
+                    for w, h0, hh in ((1.7, 0, .24), (1.05, .24, .22), (.5, .46, .20)):
+                        m.block('trim', c + Z * h0, E.A, (w, .50 - h0 * .12, hh), STONE2, .03, .014, 'd')
+                else:
+                    K.post(m, E.at(E.len * i / n + m.r.uniform(-.5, .5), .35, R - .02), E.A, high + .26, .66)
     x0, y0, x1, y1 = r
     if inner and min(x1 - x0, y1 - y0) > 4.4:
         d = 1.25

@@ -69,12 +69,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoElderWest.nif",
 "obnd": [
--444,
--355,
+-445,
+-346,
 -177,
-441,
-348,
-489
+445,
+347,
+455
 ]
 },
 "ARGTsoElderEast": {
@@ -83,10 +83,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoElderEast.nif",
 "obnd": [
 -482,
--347,
+-313,
 -35,
-412,
-350,
+415,
+348,
 588
 ]
 },
@@ -125,8 +125,8 @@
 -380,
 -35,
 540,
-378,
-529
+380,
+550
 ]
 },
 "ARGTsoQuarryHouse": {
@@ -316,11 +316,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoFruitReturn.nif",
 "obnd": [
--507,
--380,
+-473,
+-386,
 -35,
-505,
-380,
+512,
+377,
 489
 ]
 },
