@@ -129,7 +129,7 @@
 {"kind":"flame","at":[4.114,4.171,5.71],
 "radius":1.6,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":17148,"draws":153,"solids":88,"placed":64,"models":47,"sheets":9,"textureMB":43.3,"lights":9},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":17530,"draws":155,"solids":88,"placed":64,"models":47,"sheets":9,"textureMB":43.3,"lights":9},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/83234de222906a81","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[255.997,0.0,256.2],
 "yaw":-1.5708,"scale":1,"section":"Tsonac/CaravanHouse"},

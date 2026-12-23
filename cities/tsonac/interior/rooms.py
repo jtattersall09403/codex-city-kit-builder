@@ -512,7 +512,7 @@ AAAAAAAAA
 def SmokeHouse():
     """Hides and fish cure here, in a tall black room. Two tiers of poles cross it above a long fire trench, slatted vents draw the
     smoke up, and the walls are tarred to the height of a hung hide."""
-    r = new('SmokeHouse', box(9, 8), dict(A=Z('store:5.2', 'pole', 5.0)))
+    r = new('SmokeHouse', box(9, 8), dict(A=Z('tarred:5.2', 'pole', 5.0)))
     start(r)
     r.beams('log', 2.66, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
     r.beams('log', 3.9, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
@@ -522,13 +522,13 @@ def SmokeHouse():
     for x in (3.2, 4.5, 5.8):
         r.free('hangpole', (3.7,), x, 4.4, 90, z=2.86)
         r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
-    r.free('firepit', (.62,), 4.5, 3.7)
-    r.free('firepit', (.62,), 4.5, 5.3)
+    r.free('firepit', (.62,), 4.5, 3.4)
+    r.free('firepit', (.62,), 4.5, 5.5)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
     r.use('store', .1, 4.4, 1, 6.2, 'e', who='the hunters', id='salt-and-barrels')
     r.use('work', 6.9, 3.4, 7.8, 5.6, 'w', fill=0, who='hide workers', id='turning-side')
     r.use('store', 7.9, 5.6, 8.9, 7.4, 'w', who='the hunters', id='cured-stock')
-    eye(r, 'door', 2.6, .6, 5, 6, tz=1.8)
+    eye(r, 'door', 3.6, .6, 5, 6, tz=1.6)
     eye(r, 'up', .8, 7.3, 6, 2, tz=2.5)
     return r
 
@@ -537,7 +537,7 @@ def SmokeHouse():
 def CartStore():
     """The caravan's tack room. Harness hangs on peg rails between two hewn posts and spare wheels lean in a stone recess; the
     floor is rutted from the yard."""
-    r = new('CartStore', box(8, 5), dict(A=Z('store', 'plank', 3.05)))
+    r = new('CartStore', box(8, 5), dict(A=Z('tack', 'plank', 3.05)))
     start(r)
     r.beams('log', 2.75, [(0, 2.5, 8, 'x')])
     r.free('stub', (2.75,), 2.3, 2.5)

@@ -276,7 +276,8 @@ class Room:
                 near = {self.zones[c]['wall']: self.zones[c].get('z', 0) for c in around if c}
                 st = max(near, key=lambda s: (self.makers['_style'](s)['body'] != 'timber', self.makers['_style'](s)['h'] + near[s])) if '_style' in self.makers else self.zones[k[1]]['wall']
                 z = min(self.zones[c].get('z', 0) for c in around if c)
-                self.put('post', (st,), v[0], v[1], z)
+                low = self.makers.get('_low')           # a post that starts below its neighbours' floor still has to reach their ceiling
+                self.put('post', (low(st, -z) if low and z < 0 else st,), v[0], v[1], z)
 
     def _tiles(self, cells):
         left = set(cells)

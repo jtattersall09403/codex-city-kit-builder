@@ -33,6 +33,8 @@ STYLES = dict(
     inn=dict(h=3.55, body='timber', plinth=1.02, plinth_out=.09, dado='ashlar', bands=[('ripple', 1.02, .10), ('scales', 2.95, .05)]),
     work=dict(h=3.20, body='rubble', plinth=.0, plinth_out=.0, bands=[('red', 2.62, .03)]),
     store=dict(h=3.20, body='rubble', plinth=.34, plinth_out=.08, dado='slab', bands=[]),
+    tarred=dict(h=3.20, body='rubble', plinth=.34, plinth_out=.08, dado='slab', bands=[], tar=2.1),
+    tack=dict(h=3.20, body='timber', plinth=1.30, plinth_out=.09, dado='rubble', bands=[('red', 2.66, .03)]),
     lined=dict(h=3.20, body='timber', plinth=.42, plinth_out=.08, dado='ashlar', bands=[('ripple', 2.70, .04)]),
     old=dict(h=3.65, body='basalt', plinth=.55, plinth_out=.12, dado='basalt', bands=[('meander', 2.72, .04)]),
     ivory=dict(h=4.55, body='ivory', plinth=.46, plinth_out=.10, dado='ivory', bands=[]),
@@ -48,7 +50,7 @@ def style(name):
     return s
 
 
-def _shade(top):
+def _shade(top, tar=0):
     """Damp and dirt at the foot, soot and shade under the ceiling."""
     def f(p, n):
         z = p[2]
@@ -56,6 +58,8 @@ def _shade(top):
         k *= 1 - .30 * min(1, max(0, (z - top + .9) / .9)) ** 1.5
         if n[2] < -.5:
             k *= .62
+        if tar and z < tar + .05:                      # tarred to the height of a hung hide
+            k *= .26
         return k
     return f
 
@@ -97,6 +101,8 @@ def _row(p, m, x0, x1, y0, y1, z0, z1, *, each=.85, c=.022, skip='', jit=.007, o
     if y1 > q:
         p.face(m, [(x0, q, z0), (x1, q, z0), (x1, q, z1 - .03), (x0, q, z1 - .03)], tint=(.34, .30, .26))
         p.face(m, [(x0, q, z1 - .03), (x1, q, z1 - .03), (x1, y1, z1 - .03), (x0, y1, z1 - .03)], tint=(.34, .30, .26))
+        if 'Y' in skip:
+            p.face(m, [(x0, y1, z1 - .03), (x1, y1, z1 - .03), (x1, y1, z1 + .002), (x0, y1, z1 + .002)], tint=(.34, .30, .26))
     cut = [x0, *(x0 + (x1 - x0) * (i + r.uniform(-.22, .22)) / k for i in range(1, k)), x1]
     for i in range(k):
         o, u = r.uniform(0, out), r.uniform(-out, 0) * .5
@@ -111,7 +117,7 @@ def _body(p, s, x0, x1, z0, z1, y=0.):
     if z1 - z0 < .01 or x1 - x0 < .005:
         return
     turn = 1 if s['body'] == 'timber' else 0
-    p.rect(s['body'], x0, x1, z0, z1, y, cuts=(.55, s['h'] - .9), turn=turn)
+    p.rect(s['body'], x0, x1, z0, z1, y, cuts=sorted((.55, s['h'] - .9, *((s['tar'], s['tar'] + .1) if s.get('tar') else ()))), turn=turn)
     if s['body'] == 'timber' and FULL[0] and z1 - z0 > .3:       # every other board laps its neighbours
         r = p.rng
         x = x0 + r.uniform(.08, .3)
@@ -171,6 +177,13 @@ def _field(p, s, x0, x1, holes=()):
             p.rect(m, a, b, 0, hit[0][2], -s['plinth_out'], cuts=(.3,))
             p.face(m, [(a, -s['plinth_out'], hit[0][2]), (b, -s['plinth_out'], hit[0][2]), (b, 0, hit[0][2]), (a, 0, hit[0][2])])
         _courses(p, s, a, b, foot=not cut_foot, head=False, ends='<' * (not any(abs(h[1] - a) < 1e-6 and h[2] < base for h in holes)) + '>' * (not any(abs(h[0] - b) < 1e-6 and h[2] < base for h in holes)))
+        for h in holes:                                # a painted band's cut end at a hole
+            for x, e in ((h[0], b), (h[1], a)):
+                for k, z, o in s['bands'] if abs(x - e) < 1e-6 else ():
+                    t = z + B[k][2]
+                    if z < h[3] - .01 and t > h[2] + .01 and o > .012:
+                        q, w = [(x, -o, z), (x, 0, z), (x, 0, t), (x, -o, t)], [(0, B['mould'][1]), (.02, B['mould'][1]), (.02, B['mould'][0]), (0, B['mould'][0])]
+                        p.face('trim', q if e == b else q[::-1], uv=w if e == b else w[::-1])
         if s.get('dado') and base > .7:                # the dado's cut end at a way through
             for h in holes:
                 for x, e in ((h[0], b), (h[1], a)):
@@ -206,7 +219,7 @@ def wall(st, n, ph=0):
     if s['name'] == 'cut':
         return crag(n, s['h'], ph)
     p = Piece(f'Wall-{st}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
-    p.shade = _shade(s['h'])
+    p.shade = _shade(s['h'], s.get('tar', 0))
     _field(p, s, 0, n * U)
     _hull_wall(p, n * U, s['h'])
     if s['name'] in ('lined', 'inn'):
@@ -237,7 +250,7 @@ def door(st, ph=0, n=2, w=DOOR_W, h=DOOR_H, band='glyph'):
     """The way in or out: a deep stepped reveal round the building's own leaf. Two cells."""
     s = style(st)
     p = Piece(f'Door-{st}-{n}-{int(w * 100)}-{int(h * 100)}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
-    p.shade = _shade(s['h'])
+    p.shade = _shade(s['h'], s.get('tar', 0))
     c = n * U / 2
     x0, x1 = c - w / 2, c + w / 2
     _field(p, s, 0, n * U, [(x0, x1, 0, h)])
@@ -261,7 +274,7 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     """A light slot at the exterior window's own height: stepped splay, two bars or a reed panel, glowing pane behind."""
     s = style(st)
     p = Piece(f'Light-{st}-{kind}-{n}-{int(w * 100)}-{int(z0 * 100)}-{int(h * 100)}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
-    p.shade = _shade(s['h'])
+    p.shade = _shade(s['h'], s.get('tar', 0))
     c = n * U / 2
     e = .11
     X0, X1, Z0, Z1 = c - w / 2 - e, c + w / 2 + e, z0 - e, z0 + h + e
@@ -299,7 +312,7 @@ def niche(st, ph=0, kind='lamp', n=1):
     """A recess in the wall. lamp: a stepped head over a lamp ledge. shelf: built in shelves. bed: a sleeping recess."""
     s = style(st)
     p = Piece(f'Niche-{st}-{kind}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
-    p.shade = _shade(s['h'])
+    p.shade = _shade(s['h'], s.get('tar', 0))
     c = n * U / 2
     if kind == 'lamp':
         w, z0, z1, d = .44, 1.22, 1.72, .26
@@ -347,10 +360,10 @@ def opening(st, n=2, ph=0, w=None, h=2.35, kind='post', st2=None):
     x0, x1 = c - w / 2, c + w / 2
     t = .32
     for k, q in ((0, s), (1, s2)):
-        p.shade = _shade(q['h'])
+        p.shade = _shade(q['h'], q.get('tar', 0))
         with (p.at(0, 0, 0) if k == 0 else p.at(L, t, 0, a=pi)):
             _field(p, q, 0, L, [(x0, x1, 0, h)])
-    p.shade = _shade(s['h'])
+    p.shade = _shade(s['h'], s.get('tar', 0))
     for x, a in ((x0, 1), (x1, 0)):
         pts = [(x, 0, 0), (x, t, 0), (x, t, h), (x, 0, h)]
         p.face('slab', pts if a else pts[::-1])
@@ -375,7 +388,7 @@ def partition(st, n, ph=0, st2=None):
     p = Piece(f'Party-{st}-{st2 or st}-{n}-{ph}'.replace(':', 'x').replace('.', 'p'), ph)
     L, t = n * U, .32
     for k, q in ((0, s), (1, s2)):
-        p.shade = _shade(q['h'])
+        p.shade = _shade(q['h'], q.get('tar', 0))
         with (p.at() if k == 0 else p.at(L, t, 0, a=pi)):
             if q['name'] == 'cut':
                 _crags(p, 0, n, q['h'], ph=ph)
@@ -389,9 +402,9 @@ def post(st, w=.42):
     """A corner stone standing where two walls turn outwards into the room, and at a wall's free end."""
     s = style(st)
     p = Piece(f'Post-{st}-{int(w * 100)}'.replace(':', 'x').replace('.', 'p'))
-    p.shade = _shade(s['h'])
-    m = 'timber' if s['name'] in ('lined', 'inn') else 'basalt' if s['name'] == 'old' else 'ivory' if s['name'] == 'ivory' else 'rock' if s['name'] == 'cut' else 'slab'
-    h = s['h']
+    p.shade = _shade(s['h'], s.get('tar', 0))
+    m = 'timber' if s['name'] in ('lined', 'inn', 'tack') else 'basalt' if s['name'] == 'old' else 'ivory' if s['name'] == 'ivory' else 'rock' if s['name'] == 'cut' else 'slab'
+    h = max(s['h'], 3.58)                              # up behind the highest ceiling beside it
     z, i = 0., 0
     r = p.rng
     if m == 'timber':
@@ -412,7 +425,7 @@ def post(st, w=.42):
 
 # ---------------------------------------------------------------- floors, levels, stairs
 
-FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0), old=('basalt', (1., .95, .9), 0), pale=('ivory', (.7, .7, .7), 0))
+FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('paving', (.92, .89, .85), 0), dressed=('ashlar', (.86, .83, .78), 0), old=('basalt', (1., .95, .9), 0), pale=('ivory', (.7, .7, .7), 0))
 
 
 def floor(m, nx, ny, px=0, py=0, wet=0):
@@ -1205,7 +1218,8 @@ def counter(n, d=.62, h=.98, ends=3, face='fret'):
         with p.at(x, y, 0, a=a):
             p.strip('trim', B['course'], 0, w, [(-.05, 0), (-.05, .20), (0, .24)])
             p.rect('ashlar', 0, w, .24, h - .15 - bh - .02)
-            _row(p, 'slab', 0, w, -.05, .01, 0, .22, skip='Yz')
+            c = .05 if a in (0, pi) else 0             # the long sides carry the corner
+            _row(p, 'slab', -c if ends & (1 if a == 0 else 2) else 0, w + (c if ends & (2 if a == 0 else 1) else 0), -.05, .01, 0, .22, skip='Yz')
             _stones(p, 'ashlar', 0, w, .24, h - .17 - bh)
             p.strip('trim', B[face], 0, w, [(-.012, h - .15 - bh - .02), (-.012, h - .15)])
             _paint(p, face, 0, w, h - .17 - bh, -.012, h=bh)
@@ -1213,6 +1227,19 @@ def counter(n, d=.62, h=.98, ends=3, face='fret'):
     p.solid(0, -d - .04, 0, L, .04, h)
     p.socket('counter', L / 2, -d / 2, h, 0, w=L, d=d)
     return p
+
+
+def fuel(p, x, y, z, r):
+    """What a fire burns on: a low heap of ash and half burnt billets leaning in to its middle."""
+    q = p.rng
+    n = 8
+    ring = [(x + r * (.92 + .16 * q.random()) * cos(2 * pi * i / n), y + r * (.92 + .16 * q.random()) * sin(2 * pi * i / n), z) for i in range(n)]
+    for i in range(n):
+        p.face('plaster', [ring[i], ring[(i + 1) % n], (x, y, z + .07)], tint=[(.30, .28, .27), (.30, .28, .27), (.09, .07, .06)])
+    for i in range(5):
+        a = 2 * pi * (i + q.uniform(-.18, .18)) / 5
+        d, k = r * q.uniform(.86, 1.02), q.uniform(.8, 1.1)
+        p.tube('timber', (x + d * cos(a), y + d * sin(a), z + .045), (x - .16 * r * cos(a), y - .16 * r * sin(a), z + .13 + .05 * k), .042 * k, .030 * k, n=6, tint=(.20 * k, .165 * k, .14 * k))
 
 
 def oven(w=1.5, soot=1):
@@ -1243,6 +1270,7 @@ def oven(w=1.5, soot=1):
     arc = [(mouth * .86 * cos(pi * i / n), b, z0 + mouth * .86 * 1.02 * sin(pi * i / n)) for i in range(n + 1)]
     p.face('slab', arc, tint=(.13, .09, .07))
     p.face('slab', [(-mouth, front, z0 + .004), (mouth, front, z0 + .004), (mouth * .86, b, z0 + .004), (-mouth * .86, b, z0 + .004)], tint=(.16, .12, .10))
+    fuel(p, 0, -d * .62, z0 + .006, .27)
     p.box('slab', -.24, -.40, z0 + R - .10, .24, .02, 3.6, .02, 'YzZ', taper=.03, tint=(.66, .61, .57))
     p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
     p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
@@ -1267,6 +1295,7 @@ def firepit(r=.62, reach=0):
     p.face('slab', pts, tint=(.13, .12, .115))         # ash
     for P, _, _, C in p.tri['slab']:                   # the kerb is burnt black on its inner side
         C *= np.clip((np.hypot(P[:, 0], P[:, 1]) - r + .16) / .24, .16, 1)[:, None]
+    fuel(p, 0, 0, .032, r * .56)
     p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
     p.socket('fire', 0, 0, .58, 0, bed=[0, -.54], **(dict(reach=reach) if reach else {}))      # the light stands at the top of the flame
     return p
@@ -1425,7 +1454,7 @@ def lantern(drop=.9):
     return p
 
 
-MAKERS = {'_style': style, '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
+MAKERS = {'_style': style, '_low': lambda st, d: f"{st.partition(':')[0]}:{max(style(st)['h'], 3.58) + d:.2f}", '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
           **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
                                   ladder, bowl, lantern, parapet, fascia, course, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}

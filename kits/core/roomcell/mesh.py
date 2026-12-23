@@ -312,6 +312,9 @@ class Piece:
                 k = (i + 1) % 4
                 d, e = inset(lo, i, 0), inset(lo, i, 1)
                 self.face(mat, [(*q[i], z0), (*q[k], z0), (*e, zb0), (*d, zb0)], normals=[(0, 0, -1), (0, 0, -1), nrm[i], nrm[i]], tint=tint, turn=turn)
+                if side[k] not in skip:
+                    f = inset(lo, k, 0)
+                    self.face(mat, [(*e, zb0), (*q[k], z0), (*f, zb0)], normals=[nrm[i], (0, 0, -1), nrm[k]], tint=tint, turn=turn)
 
     def tube(self, mat, p0, p1, r0, r1=None, n=7, caps=True, tint=WHITE, a0=0., v0=0., span=2 * pi, uvw=None):
         """A pole from p0 to p1, grain along it."""

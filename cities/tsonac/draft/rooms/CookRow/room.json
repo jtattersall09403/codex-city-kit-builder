@@ -43,7 +43,7 @@
 {"kind":"daylight","at":[10.514,-0.1,1.675],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":10025,"draws":85,"solids":38,"placed":33,"models":27,"sheets":10,"textureMB":43.3,"lights":6},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":10317,"draws":89,"solids":38,"placed":33,"models":27,"sheets":11,"textureMB":45.3,"lights":6},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/65fdb397b7e243ee","mesh":"ARGTsoInNicheWorkShelf20","type":"STAT","slot":null,"position":[831.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CookRow"},

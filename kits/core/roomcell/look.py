@@ -192,15 +192,27 @@ class Look:
     def _flame(self, at, r):
         if 'flame' not in self.made:
             me = bpy.data.meshes.new('flame')
-            ring = [(.5 * cos(i * pi / 3), .5 * sin(i * pi / 3), .5) for i in range(6)]
-            me.from_pydata([(0, 0, 0), *ring, (0, 0, 2.6)], [], [(0, (i + 1) % 6 + 1, i + 1) for i in range(6)] + [(7, i + 1, (i + 1) % 6 + 1) for i in range(6)])
+            V, F = [], []                                  # a stand-in for the game's own fire: tongues that lean, wide at the foot
+            for x, y, s, h, bend in ((0, 0, 1., 2.5, .12), (.5, .1, .62, 1.7, .3), (-.45, .2, .66, 1.9, -.28), (.1, -.5, .55, 1.4, .2), (-.15, .5, .5, 1.3, -.1)):
+                b, m_ = len(V), ((0, .42), (.18, .5), (.45, .36), (.72, .17), (.9, .06))
+                V += [(x + bend * t * t * h + s * w * cos(i * pi / 4), y + s * w * sin(i * pi / 4), t * h) for t, w in m_ for i in range(8)] + [(x + bend * h * 1.1, y, h)]
+                F += [(b + 8 * j + i, b + 8 * j + (i + 1) % 8, b + 8 * j + 8 + (i + 1) % 8, b + 8 * j + 8 + i) for j in range(4) for i in range(8)] + [(b + 32 + i, b + 32 + (i + 1) % 8, b + 40) for i in range(8)]
+            me.from_pydata(V, [], F)
+            me.polygons.foreach_set('use_smooth', [True] * len(F))
             m = bpy.data.materials.new('flame')
             m.use_nodes = True
             m.node_tree.nodes.clear()
             e, o = m.node_tree.nodes.new('ShaderNodeEmission'), m.node_tree.nodes.new('ShaderNodeOutputMaterial')
-            e.inputs[0].default_value = (1, .42, .10, 1)
-            e.inputs[1].default_value = 14
-            m.node_tree.links.new(e.outputs[0], o.inputs[0])
+            e.inputs[0].default_value = (1, .30, .045, 1)
+            e.inputs[1].default_value = 1.1
+            N, K = m.node_tree.nodes.new, m.node_tree.links.new      # bright where you look through it, red and thin at its edge
+            f, a, x = N('ShaderNodeLayerWeight'), N('ShaderNodeBsdfTransparent'), N('ShaderNodeMixShader')
+            f.inputs[0].default_value = .35
+            K(f.outputs[1], x.inputs[0]); K(e.outputs[0], x.inputs[1]); K(a.outputs[0], x.inputs[2]); K(x.outputs[0], o.inputs[0])
+            t, s, c = N('ShaderNodeTexCoord'), N('ShaderNodeSeparateXYZ'), N('ShaderNodeValToRGB')      # yellow at the foot, red at the tip
+            c.color_ramp.elements[0].color, c.color_ramp.elements[1].color = (1, .50, .12, 1), (.62, .07, .008, 1)
+            c.color_ramp.elements[0].position, c.color_ramp.elements[1].position = .12, .85
+            K(t.outputs['Generated'], s.inputs[0]); K(s.outputs[2], c.inputs[0]); K(c.outputs[0], e.inputs[0])
             me.materials.append(m)
             self.made['flame'] = me
         o = bpy.data.objects.new('flame', self.made['flame'])

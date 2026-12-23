@@ -48,7 +48,7 @@
 {"kind":"flame","at":[0.4,3.2,2.05],
 "radius":1.6,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":7989,"draws":79,"solids":32,"placed":32,"models":23,"sheets":10,"textureMB":43.3,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":8041,"draws":79,"solids":32,"placed":32,"models":23,"sheets":10,"textureMB":43.3,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/fb3612e2d36472d3","mesh":"ARGTsoInLightWorkx3p22Slot2153951450","type":"STAT","slot":null,"position":[512.001,319.998,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/ApothecaryStores"},
