@@ -216,8 +216,8 @@ def main(out=WORK / 'draft'):
         text = json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace('],"', '],\n"')
         (DRAFT / n / 'room.json').write_text(text + '\n')
         if n in furnish.ROOMS:
-            f, faults, _, solid = furnish.furnish(n, r, rec)
-            furnish.write(DRAFT / n, f, solid)
+            f, faults, _, _ = furnish.furnish(n, r, rec)
+            furnish.write(DRAFT / n, f, r)
             rec['faults'] += [f'{i}: {w}' for i, w in faults]
         for sub, body in (('room.json', text), ('survey/placements.json', json.dumps(rows))):
             f = out / 'rooms' / n / sub

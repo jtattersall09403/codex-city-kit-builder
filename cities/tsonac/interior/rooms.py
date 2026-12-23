@@ -225,7 +225,7 @@ CCCCAAAAAAA
 CCCCAAAAAAA
 CCCCAAAAAAA
 ''', dict(A=dict(wall='vaulted', floor='flags', ceil=('vault', 2.42, 'x', (0, 1))), B=Z('elder'), C=Z('elder')))
-    r.mark(3, 4, 'e', 'opening', n=2, kind='arch', h=2.1)
+    r.mark(3, 4, 'e', 'opening', n=2, kind='arch', w=1.5, h=2.1)
     r.mark(1, 2, 'n', 'opening', n=2, w=1.22, h=2.2)
     r.mark(8, 5, 'n', 'niche', 'lamp')
     start(r)
@@ -235,8 +235,8 @@ CCCCAAAAAAA
     r.berth(0, 1, 'w', -.85)
     r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.76, ends=0)
     r.use('write', 1, 4.3, 2.4, 5.2, 's', h=.9, fill=0, who='the elder', id='writing-ledge')
-    r.use('store', 2.9, 1.3, 3.75, 2.7, 'w', who='the household', id='chests')
-    r.berth(2, 0, 's', -.45)
+    r.use('store', 1.3, .1, 2.6, .8, 'n', who='the household', id='chests')
+    r.berth(3, 1, 'e', -.35)
     r.use('cook', 5.4, 2.4, 6.3, 3.8, 'w', h=.4, fill=0, who='the household', id='hearth-side')
     r.bare(0, 3, 'w', 1, 'papers')
     eye(r, 'door', 10.3, .9, 5, 3.8, tz=1.5)
@@ -751,7 +751,7 @@ CCCCCCCC
     r.free('hangpole', (2.8,), 2.5, 8.26, 0, z=2.35)       # over the counter
     r.free('hangpole', (2.8,), 1.8, 5.62, 0, z=2.35)       # over the still room's ledge
     r.fit('oven', (1.3,), 7, 4, 'e', dx=.5)
-    r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.84, dx=.3)
+    r.fit('bench', (3,), 0, 5, 'n', d=.84, h=.84, dx=.3)
     r.berth(5, 0, 's', -.1)
     r.berth(2, 0, 's', .6)
     r.free('screen', (1,), 3.8, .1, 90)

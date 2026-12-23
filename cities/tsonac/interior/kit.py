@@ -355,6 +355,8 @@ def opening(st, n=2, ph=0, w=None, h=2.35, kind='post', st2=None):
         for i in range(3):
             q = .13 * (3 - i)
             z = h - .17 * (i + 1)
+            if z < 2.0:                                # at a walker's height the steps leave the 0.91 m that a body needs
+                q = min(q, (w - .94) / 2)
             p.box('slab', x0, -.02, z, x0 + q, t + .02, z + .17, .012, 'xZ' if i == 0 else 'x')
             p.box('slab', x1 - q, -.02, z, x1, t + .02, z + .17, .012, 'XZ' if i == 0 else 'X')
     p.solid(0, 0, 0, x0, t, s['h'])

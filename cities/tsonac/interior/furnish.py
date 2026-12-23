@@ -10,7 +10,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
-import json                                             # noqa: E402
+import json, tempfile                                   # noqa: E402
+import numpy as np                                      # noqa: E402
 from furnish import check as C                          # noqa: E402
 from roomcell.prove import boxes                        # noqa: E402
 
@@ -53,13 +54,12 @@ def sap_seller():
         t('bed-seller', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'nearest the still room, to hear the fire', user=me, serves=ap, must=True),
         t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-2'}, 'behind the reed screen', user='kin of the sap-seller', must=True),
         t('trade-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:A', 'along': .12}, 'behind the counter, where a buyer cannot reach', owner=me, contents='stock', lock=0, serves=ap, must=True),
-        t('brew-table', 'small table', 'table', {'against': 's', 'in': 'craft', 'along': 'middle'}, 'faces the opening, so a buyer sees the work', user=me, serves=ap, must=True),
-        t('alchemy', 'alchemy set', 'station', {'on': 'brew-table'}, 'a visitor may use it without passing the counter', user=me, serves=ap, must=True),
-        t('still', 'still', 'dressing', {'on': 'ledge-1', 'where': [.55, .5]}, 'the second still, cooling on the ledge', user=me, serves=ap),
+        t('brew-table', 'small table', 'table', {'against': 's', 'in': 'zone:B', 'along': .30}, 'faces the opening, so a buyer sees the work', user=me, serves=ap, must=True),
+        t('alchemy', 'alchemy set', 'station', {'on': 'ledge-1', 'where': [.62, .5]}, 'a visitor may use it without passing the counter', user=me, serves=ap, must=True),
+        t('still', 'still', 'dressing', {'on': 'ledge-1', 'where': [.25, .5]}, 'the second still, cooling on the ledge', user=me, serves=ap),
         t('sap-1', 'tall jar', 'store', {'corner': 'sw', 'in': 'zone:B', 'back': 'w'}, 'raw sap as the gatherers bring it'),
-        t('sap-2', 'tall jar', 'store', {'against': 'w', 'in': 'zone:B', 'beside': 'sap-1', 'to': 'right'}, 'raw sap'),
-        t('herbs-1', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.22, .5]}, 'dries in the warmth of the still room'),
-        t('herbs-2', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.86, .5]}, 'dries in the warmth of the still room'),
+        t('herbs-1', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.10, .5]}, 'dries in the warmth of the still room'),
+        t('herbs-2', 'drying elves ear', 'dressing', {'over': 'ledge-1', 'where': [.92, .5]}, 'dries in the warmth of the still room'),
         t('herbs-3', 'drying elves ear', 'dressing', {'over': 'counter-1', 'where': [.06, .5]}, 'sold by the bunch, hung at the end so faces stay clear'),
         t('herbs-4', 'drying frost mirriam', 'dressing', {'over': 'counter-1', 'where': [.95, .5]}, 'the other end of the pole'),
         t('ware', 'long shelf', 'store', {'against': 'w', 'in': 'zone:A', 'along': .88}, 'finished ware on the wall a buyer sees while waiting', user=me, serves=ap, must=True),
@@ -68,12 +68,12 @@ def sap_seller():
         t('empties', 'wide basket', 'store', {'against': 'e', 'in': 'zone:A', 'beside': 'wait', 'to': 'left'}, 'empty bottles brought back'),
         t('wait', 'back bench', 'seat', {'against': 'e', 'in': 'zone:A', 'along': 'right'}, 'whoever is ill sits while the draught is mixed', user='customers', must=True),
         t('pegs', 'cloak pegs', 'dressing', {'hung': 's', 'in': 'zone:A', 'along': .13, 'height': 1.55}, 'the gathering cloak, on the seller\'s way out by the bench'),
-        t('resin', 'lidded basket', 'store', {'against': 'n', 'in': 'zone:B', 'beside': 'ledge-1', 'to': 'right'}, 'resin, at the end of the ledge where it is cut'),
+        t('resin', 'lidded basket', 'store', {'against': 'n', 'in': 'zone:A', 'beside': 'sold-2', 'to': 'left'}, 'resin, sold by weight'),
         t('table', 'small table', 'table', {'against': 'e', 'in': 'eat', 'along': 'middle'}, 'the two of them eat here', user=kin, must=True),
         t('seat-1', 'stool', 'seat', {'at': 'table', 'side': 'left'}, 'one each', user=me, must=True),
         t('seat-2', 'stool', 'seat', {'at': 'table', 'side': 'front'}, 'one each', user='kin of the sap-seller', must=True),
         t('home-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:C', 'along': 'right'}, 'clothes and money, at the foot of the beds', owner=kin, contents='household', lock=0, must=True),
-        t('food', 'store barrel', 'container', {'against': 'n', 'in': 'zone:C', 'along': .80}, 'food, within reach of the table and the oven', owner=kin, contents='food', lock=0),
+        t('food', 'store barrel', 'container', {'against': 'w', 'in': 'zone:B', 'beside': 'sap-1', 'to': 'right'}, 'food, kept by the oven where it is cooked', owner=kin, contents='food', lock=0),
         t('mat', 'rush rug', 'dressing', {'at': 'berth-1', 'side': 'front', 'gap': .02}, 'bare feet in the morning'),
         goods('draughts', 'counter-1', 'for sale', me, 'some', 'draughts and resin for sale'),
         goods('stock', 'shelf-1', 'for sale', me, 'full', 'bottles against the light by the door'),
@@ -88,21 +88,21 @@ def elder_west():
     before it for whoever asks. Others wait on the stone ledges. The papers and the beds are behind the arch, out of sight."""
     me, kin = 'the elder', 'the household'
     return dict(things=[
-        t('bed-elder', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'against the outer wall, away from the arch', user=me, must=True),
-        t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-3'}, 'under the window', user='kin of the elder', must=True),
+        t('bed-elder', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'against the outer wall, away from the door', user=me, must=True),
+        t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-3'}, 'across the room from the elder, the chest between them', user='kin of the elder', must=True),
         t('elder-seat', 'back bench', 'seat', {'against': 'w', 'in': 'zone:A', 'along': .42}, 'faces the door across the fire: the first thing a petitioner sees', user=me, must=True),
         t('feathers', 'feather hanging', 'dressing', {'hung': 'w', 'in': 'zone:A', 'along': .43, 'height': 1.52}, 'marks the elder and nobody else in the quarter'),
-        t('asking-mat', 'rush rug', 'dressing', {'at': 'elder-seat', 'side': 'front', 'gap': .30}, 'a petitioner kneels here'),
+        t('asking-mat', 'rush rug', 'dressing', {'at': 'elder-seat', 'side': 'front', 'gap': .15}, 'a petitioner kneels here'),
         t('pot', 'cooking pot', 'station', {'on': 'light-2'}, 'food is always on for whoever comes', user=kin, must=True),
-        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .28}, 'the household eats by the fire', user=kin, must=True),
+        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .22}, 'the household eats by the fire', user=kin, must=True),
         t('seat-1', 'stool', 'seat', {'at': 'table', 'side': 'front'}, 'one each', user='kin of the elder', must=True),
-        t('seat-2', 'stool', 'seat', {'at': 'table', 'side': 'left'}, 'one each', user=me, must=True),
-        t('food', 'store barrel', 'container', {'corner': 'sw', 'in': 'zone:A', 'back': 's'}, 'grain and dried fish that callers bring', owner=kin, contents='food', lock=0),
+        t('seat-2', 'stool', 'seat', {'at': 'table', 'side': 'right'}, 'one each', user=me, must=True),
+        t('food', 'store barrel', 'container', {'against': 'n', 'in': 'zone:A', 'along': .82}, 'grain and dried fish that callers bring', owner=kin, contents='food', lock=0),
         t('water', 'wide jar', 'store', {'corner': 'ne', 'in': 'zone:A', 'back': 'n'}, 'water to rinse the hands on coming in'),
-        t('papers', 'open shelf', 'store', {'against': 'w', 'in': 'zone:B', 'along': .3}, 'forty years of judgements', user=me, must=True),
-        t('scrolls', 'scroll chest', 'store', {'against': 'n', 'in': 'zone:B', 'beside': 'ledge-3', 'to': 'right'}, 'the oldest papers, kept closed', user=me),
-        t('writing-seat', 'stool', 'seat', {'at': 'ledge-3', 'side': 'front', 'gap': .10}, 'the ledge is the desk, with the light on it', user=me, must=True),
-        t('chest', 'household chest', 'container', {'against': 'e', 'in': 'store', 'along': 'middle'}, 'clothes, money and the good cloth', owner=kin, contents='household', lock=0, must=True),
+        t('papers', 'open shelf', 'store', {'corner': 'sw', 'in': 'zone:B', 'back': 'w'}, 'forty years of judgements', user=me, must=True),
+        t('scrolls', 'scroll chest', 'store', {'against': 'w', 'in': 'zone:B', 'beside': 'papers', 'to': 'right'}, 'the oldest papers, kept closed', user=me),
+        t('writing-seat', 'stool', 'seat', {'at': 'ledge-3', 'side': 'front', 'gap': .10, 'slide': .5}, 'the ledge is the desk, with the light on it', user=me, must=True),
+        t('chest', 'household chest', 'container', {'against': 's', 'in': 'store', 'along': 'middle'}, 'clothes, money and the good cloth', owner=kin, contents='household', lock=0, must=True),
         t('star', 'woven star', 'dressing', {'hung': 'w', 'in': 'zone:C', 'along': 'right', 'height': 1.75}, 'over the elder\'s head at night'),
         goods('meal', 'table', 'kitchen', kin, 'few', 'bowls for the next meal'),
         goods('letters', 'ledge-3', 'papers', me, 'some', 'the case in hand'),
@@ -118,14 +118,21 @@ def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
     f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **ROOMS[name]())
     solid = [(c, s, R) for c, s, R in boxes(r)]
-    faults, room = C.check(rec, f, solid)
+    faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid
 
 
-def write(folder, f, solid):
+def drawn(r):
+    """The room's drawn triangles, as furnish.check.write_room leaves them."""
+    with tempfile.TemporaryDirectory() as d:
+        C.write_room(d, r)
+        return np.load(Path(d) / 'shell.npy')
+
+
+def write(folder, f, r):
     head = {k: v for k, v in f.items() if k not in ('things', 'left_free')}
     (folder / 'furnish.json').write_text('{' + json.dumps(head)[1:-1] + ',\n "things": [\n' + ',\n'.join('  ' + json.dumps(q) for q in f['things']) + '\n ],\n "left_free": ' + json.dumps(f['left_free']) + '}\n')
-    C.write_solids(folder / 'solids.json', solid)
+    C.write_room(folder, r)
 
 
 def main(names):

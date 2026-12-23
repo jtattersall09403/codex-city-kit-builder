@@ -16,7 +16,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | CookRow | 10,025 | 81 | 33 | 27 | 10 | 42.7 | 6 |
 | DreamLodgings | 19,255 | 153 | 65 | 41 | 9 | 42.7 | 6 |
 | ElderEast | 25,179 | 127 | 49 | 41 | 10 | 42.7 | 6 |
-| ElderWest | 18,636 | 130 | 49 | 44 | 9 | 42.7 | 7 |
+| ElderWest | 18,546 | 130 | 49 | 44 | 9 | 42.7 | 7 |
 | FruitReturn | 8,326 | 72 | 36 | 22 | 7 | 30.0 | 6 |
 | GamMeeshHouse | 12,913 | 140 | 53 | 42 | 10 | 44.7 | 7 |
 | HighWatch | 6,727 | 99 | 44 | 30 | 11 | 42.7 | 7 |
