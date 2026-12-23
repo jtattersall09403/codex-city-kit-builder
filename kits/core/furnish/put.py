@@ -291,7 +291,15 @@ class Room:
         near = self.stands(d, spot, half, hs, us)
         level = float(np.median(near))                 # the wall itself; a post, a lamp or an oven stands before it, a door goes behind
         want = -x0 + .01 + max(free, 0) * v
+        shut = []                                      # a window is no wall to hang a thing on
+        for q in (self.record.get('windows') or []) if 'hung' in w else []:
+            c = np.array(q['at'], float)
+            if abs((c - spot)[:2] @ d - level) < .5 and abs(c[2] - spot[2] - (hs[0] + hs[-1]) / 2) < (q['size'][1] + hs[-1] - hs[0]) / 2:
+                u = float((c - spot)[:2] @ t)
+                shut.append((u - q['size'][0] / 2 - .03, u + q['size'][0] / 2 + .03))
         for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
+            if any(left < b and left + width > a for a, b in shut):
+                continue
             q = near[(us > left - .02) & (us < left + width + .02)]
             if len(q) and q.min() > level - .12 and (q < q.min() + .12).mean() >= .3:
                 return left + lo

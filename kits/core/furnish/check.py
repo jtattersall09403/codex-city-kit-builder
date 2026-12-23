@@ -344,6 +344,11 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             for l in record.get('lights') or []:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:
                     say(i, 'it covers a window')
+            for w in (record.get('windows') or []) if t.t.piece['kind'] == 'hung' else []:      # the whole opening, where the room says how big it is
+                c, h = np.array(w['at']), np.array(w['size']) / 2
+                u = np.array([np.cos(w['yaw']), np.sin(w['yaw'])]) * (h[0] - .04)
+                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(.25, cap_style='flat')) and (i, 'it covers a window') not in faults:
+                    say(i, 'it covers a window')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
         p = np.array(u['at'], float) + (0, 0, 1.)

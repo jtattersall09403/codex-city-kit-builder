@@ -6274,7 +6274,7 @@
     {
      "wall": "S",
      "centre": [
-      -44.503,
+      -44.583,
       -23.223
      ],
      "width": 0.8,
@@ -6286,7 +6286,7 @@
     {
      "wall": "S",
      "centre": [
-      -38.789,
+      -39.029,
       -23.223
      ],
      "width": 0.8,
@@ -6298,7 +6298,7 @@
     {
      "wall": "S",
      "centre": [
-      -33.074,
+      -33.474,
       -23.223
      ],
      "width": 0.8,
@@ -6310,7 +6310,7 @@
     {
      "wall": "S",
      "centre": [
-      -27.36,
+      -27.92,
       -23.223
      ],
      "width": 0.8,
@@ -6322,7 +6322,7 @@
     {
      "wall": "N",
      "centre": [
-      -27.36,
+      -27.92,
       4.937
      ],
      "width": 0.8,
@@ -6334,7 +6334,7 @@
     {
      "wall": "N",
      "centre": [
-      -33.074,
+      -33.474,
       4.937
      ],
      "width": 0.8,
@@ -6346,7 +6346,7 @@
     {
      "wall": "N",
      "centre": [
-      -38.789,
+      -39.029,
       4.937
      ],
      "width": 0.8,
@@ -6358,7 +6358,7 @@
     {
      "wall": "N",
      "centre": [
-      -44.503,
+      -44.583,
       4.937
      ],
      "width": 0.8,
@@ -7217,6 +7217,12 @@
    "use": "rubbed roof slabs"
   },
   {
+   "name": "rock",
+   "metres": 4,
+   "pixels": 2048,
+   "use": "the hill in the ground: boulders, crags, sawn faces"
+  },
+  {
    "name": "soil",
    "metres": 3,
    "pixels": 1024,
@@ -7287,6 +7293,9 @@
   "landing raft",
   "quarry crane",
   "road gate",
-  "bridge room"
+  "bridge room",
+  "boulder",
+  "crag",
+  "sawn quarry face"
  ]
 }
