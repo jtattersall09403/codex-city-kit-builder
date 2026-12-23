@@ -26,15 +26,15 @@ python tools/inspect_city.py Smithy
 
 The prepared site is work/Gideon. It contains generated copies of the authored source. Use sources.json to find the owning files in the repository. Edit the originals and prepare again. Preserve evidence, original plans and generated survey IDs before replacing a build. Commands beginning with tools/ run from the checkout root. Commands beginning with src/ run inside a prepared site. Every city task takes `--site cities/<name>` and `--out work/<Name>` for another city; the defaults are Gideon. A site folder supplies plan.json, views.json and its site modules (the build, district, land, survey camera and almanac scripts Gideon has) plus optional data files, each of which switches on its checks. A single-street or terrace layout needs no site folder: use `tools/city.py new-site`.
 
-**Work at three levels.** Read [delivery and the register](references/delivery.md) first. In a prepared city run `python src/work.py --publish`. Check the recorded phase and the revision of each required family. An empty plan needs its own register. Where parallel work is authorised, split independent families, fixtures or districts inside the active stage and refill those assignments as they finish. Share labelled stills and measured findings at regular intervals.
+**Work at three levels.** Read [delivery and the register](references/delivery.md) first. In a prepared city run `python src/work.py --publish`. Check the recorded phase and the revision of each required family. An empty plan needs its own register. Where parallel work is authorised, split independent families, fixtures or districts inside the round and refill those assignments as they finish. Share labelled stills and measured findings at regular intervals.
 
-| Level | What its author owns | Before proceeding |
+| Level | What its author owns | Finished when |
 | --- | --- | --- |
 | 1 · Physical materials and pieces | Fabrication, fitted sections, surface fields, calibrated relief, geometry reduction, baking and export | Each exposed construction family has grey, textured and measured evidence. A new use inherits the treatment automatically. |
 | 2 · Flexible modular kits | Parametric combinations, sockets, bearings, structural transitions, functional clearances and interior types | Each combination works in varied dimensions and an independent plan without custom mesh surgery. |
 | 3 · Site authorship | Layout, density, sightlines, authored spaces, use, access, permanent dressing and place records | Every individual subject has a coherent installation and inspected views and journeys. |
 
-Each in-scope subject must reach 90% at its own level before advancing. Carry valid prior reviews forward. Changing a neighbour may require a new contact view while leaving a finial’s construction proof intact. Route a recurring fault to the shared producer, add a regression that exercises another use, and rebuild dependent outputs. Only after all three stages reach their targets should work across levels proceed together to final approval. No test or past mark certifies a new installation.
+Begin with the whole place set out coarse, walked and costed, and then raise the three levels together in rounds (docs/light-kit.md, The order of work). Each in-scope subject must reach 90% at its own level before the place is finished, and no level waits for another. Carry valid prior reviews forward. Changing a neighbour may require a new contact view while leaving a finial’s construction proof intact. Route a recurring fault to the shared producer, add a regression that exercises another use, and rebuild dependent outputs. No test or past mark certifies a new installation.
 
 ## Measure before assigning modules
 

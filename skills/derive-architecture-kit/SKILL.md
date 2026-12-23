@@ -7,10 +7,6 @@ description: Derive reusable modular architecture for a new culture from artwork
 
 Start with an illustration, a map, a written brief or a combination. Produce a family of reusable building and interior generators, a settlement assembled from them and evidence that both work at player scale. The new culture supplies the construction methods and visual language. The reference implementation supplies tools and tested engineering approaches.
 
-## Start from what every kit shares
-
-Before anything else follow "Starting a kit" in [the light kit](../../docs/light-kit.md): find or add the kit's row in the register, take the shared code, recipes and methods with this culture's own settings, and declare what is its own. Read [materials and methods](../../docs/materials-and-methods.md) before painting a surface or joining two pieces. Write what you learn in the city's `lessons.md` as it happens.
-
 ## Start a city with its streets
 
 From the first brief and generated panorama, design the ordinary joined houses and the outdoor spaces together. Show continuous runs turning corners around full blocks, a readable hierarchy of streets, occupied backs and deliberate openings. Give each open space its own use, focal feature, dressing and study, down to the rear lanes. Derive kit roles for making these joins and spaces as well as for the landmarks. Follow [concept review](references/evidence.md) before committing to a plan. Where the client requests approval, present the overall views first and wait before dimensioning or building.
@@ -41,9 +37,11 @@ Replace the example with the new brief or annotated manifest. Measure the refere
 
 ## Work at three levels
 
-Keep one ordered register. Start each stage with separate parallel assignments when authorised. Give each agent a construction family or investigation, private outputs, shared coordinates, required measurements, visual comparisons and one regression to prevent recurrence. Keep one integrator. Refill free assignments with independent work from the active stage. Send the user useful stills from each lane regularly. Share the most informative failures as well as successful changes.
+Set out the whole settlement coarse before finishing anything: every mass, street, opening, stair and door at its true size, painted from the shared sheets, walked and costed (docs/light-kit.md, The order of work). It finds plan faults while they cost minutes, and it says which materials and parts the place needs, how often and how near. Then raise all three levels together in rounds. The levels say who owns a fault. They are not gates.
 
-**Advance only when every in-scope subject at the current level has an evidenced review of at least 90%.** A strong average cannot compensate for a missing family. A new defect goes to the lowest level that can prevent it everywhere. Preserve achieved milestones and recheck the actual affected outputs. Follow [review and handoff](references/delivery.md) throughout.
+Keep one ordered register. Start each round with separate parallel assignments when authorised. Give each agent a construction family or investigation, private outputs, shared coordinates, required measurements, visual comparisons and one regression to prevent recurrence. Keep one integrator. Refill free assignments with independent work from the round's list. Send the user useful stills from each lane regularly. Share the most informative failures as well as successful changes.
+
+**Finish only when every in-scope subject at every level has an evidenced review of at least 90%, seen in its street or room.** A strong average cannot compensate for a missing family. Work on a level never waits for another level to reach its mark. A new defect goes to the lowest level that can prevent it everywhere. Preserve achieved milestones and recheck the actual affected outputs. Follow [review and handoff](references/delivery.md) throughout.
 
 ### Level 1 · Physical materials and pieces
 
@@ -83,9 +81,9 @@ Use [site authorship](references/site.md) and [review and handoff](references/de
 
 Keep the explorer, survey, stills and register tied to the build they describe. At 90% every site subject is credibly realised, the layout and required journeys work and any remaining issues are bounded and recorded.
 
-### Finish the last ten percent together
+### Finish
 
-Only now divide work across all three levels. Resolve the remaining defects at their owners, replay affected instances, check the second site and repeat the target-game tests. A release requires independent review of the exact delivered build. State what was measured, what was visually accepted and what remains unverified.
+Resolve the remaining defects at their owners, replay affected instances, check the second site and repeat the target-game tests. A release requires independent review of the exact delivered build. State what was measured, what was visually accepted and what remains unverified.
 
 ## Preserve the method
 
