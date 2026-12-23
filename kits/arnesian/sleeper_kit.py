@@ -161,13 +161,16 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
         m.block('trim', E.at((a + b) / 2, y + depth / 2 - proud + dy, z), E.A, (b - a - (0 if m.lod else .008), depth, h + dz), uv, chamfer, jit * .8, hd,
                 rgb=np.full(3, t) if rgb is None else np.asarray(rgb) * t)
     if n > 1 and not m.lod and not jit > .02:       # a dark bed behind the joints, so no notch between two stones looks into the hollow wall
-        q, f = chamfer + .012, y - proud
-        a, c = TRIM.rows['stone']
-        uv = [(x0 / 4, c), (x1 / 4, c), (x1 / 4, a), (x0 / 4, a)]
-        if 'f' not in hide:
-            m.poly('trim', [E.at(x0 + q, f + q, z), E.at(x1 - q, f + q, z), E.at(x1 - q, f + q, z + h - q), E.at(x0 + q, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .22)
-        if 'u' not in hide:
-            m.poly('trim', [E.at(x0 + q, f + q, z + h - q), E.at(x1 - q, f + q, z + h - q), E.at(x1 - q, f + depth - (0 if 'b' in hide else q), z + h - q), E.at(x0 + q, f + depth - (0 if 'b' in hide else q), z + h - q)], uv, (0, 0, 1), .22)
+        q, f, back = chamfer + .012, y - proud, y - proud + depth - (0 if 'b' in hide else chamfer + .012)
+        v0, v1 = TRIM.rows['stone']
+        N = ceil(L / 4)             # in short lengths, so a long terrace can still be cut into pieces
+        for i in range(N):
+            a, b = (x0 + q + (L - 2 * q) * j / N for j in (i, i + 1))
+            uv = [(a / 4, v1), (b / 4, v1), (b / 4, v0), (a / 4, v0)]
+            if 'f' not in hide:
+                m.poly('trim', [E.at(a, f + q, z), E.at(b, f + q, z), E.at(b, f + q, z + h - q), E.at(a, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .22)
+            if 'u' not in hide:
+                m.poly('trim', [E.at(a, f + q, z + h - q), E.at(b, f + q, z + h - q), E.at(b, back, z + h - q), E.at(a, back, z + h - q)], uv, (0, 0, 1), .22)
 
 
 def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None):
