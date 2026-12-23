@@ -138,7 +138,7 @@ class Floors:
         self.spots, self.seen = spots, {}
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
-        self.narrow = sorted(set().union(*(h[0] for h in (self.start(i, m) for i, m in enumerate(self.maps(()))))) - set().union(*(h[0] for h in self.home)))
+        self.narrow = sorted(set().union(*(g for i, m in enumerate(self.maps(())) for g in self.start(i, m)[0])) - set().union(*(g for h in self.home for g in h[0])))
 
     def under(self, t, q, shape):
         """The cells of a storey a thing stands on or hangs low over, read once."""

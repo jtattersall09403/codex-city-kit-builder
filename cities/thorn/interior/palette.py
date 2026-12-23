@@ -154,14 +154,14 @@ def courses(rows, seed, joint=.012, period=4., jitter=.35):
 
 def dressed():
     """Thorn's warm cut stone, from the shared recipe: fine joints, faces combed on the slant, a little difference from block to block."""
-    timber(); from sheets import plaster
+    timber(); from sheets import masonry
     c, h, s, m = masonry.stone(masonry.Stone(base=(190, 172, 142), pale=(212, 198, 170), joint=(128, 110, 86), depth=.45, others=(((182, 162, 130), .2),), grain='rock_01', high=(.42, .58), long=(.8, 1.4), gap=.006, deep=.008, proud=.002, tilt=.001, rough=.0016, corner=.018, crooked=.003, tool='comb', chips=.35, pits=.35, vary=.4, seed=5), N)
     c = np.clip(c, .004, 1); return c*np.array((.475, .39, .277))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 
 
 def basalt():
     """The old city's dark stone, from the shared recipe: long blocks dressed with a stone hammer, one kind of stone, damp in the joints."""
-    timber(); from sheets import plaster
+    timber(); from sheets import masonry
     c, h, s, m = masonry.stone(masonry.Stone(base=(92, 92, 88), pale=(128, 126, 118), joint=(50, 48, 43), depth=.6, others=(((98, 92, 82), .15),), grain='rock_08', high=(.48, .70), long=(.8, 1.7), gap=.009, deep=.012, proud=.004, rough=.0022, corner=.04, tool='peck', chips=.6, moss=.12, vary=.5, runs=.15, seed=15), N)
     c = np.clip(c, .004, 1); return c*np.array((.150, .150, .140))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 

@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; ROOMS = HERE.parent/'rooms'; WORK = ROOT/'work/Thorn/Interiors'
 sys.path[:0] = [str(HERE), str(ROOT/'kits/core')]
 import numpy as np
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import Point, LineString, Polygon
 from furnish import check as C
 from furnish import put as U
 import groups
@@ -221,7 +221,8 @@ class Fit:
     """What stands so far, and whether one more thing may stand beside it: the check's own rules, tried on one thing at a time."""
 
     def __init__(self, rec, world, pieces):
-        self.rec, self.w = rec, world; self.room = Room(rec, world, pieces); self.L = {}; self.body = {}; self.sat = set(); self.ways = [LineString([self.room.parts[f'door-{i+1}']['at'][:2], d['arrival'][:2]]).buffer(.47, cap_style='flat') for i, d in enumerate(rec['doors'])]; self.z = [d['arrival'][2] for d in rec['doors']]
+        self.rec, self.w = rec, world; self.room = Room(rec, world, pieces); self.L = {}; self.body = {}; self.sat = set(); D = [self.room.parts[f'door-{i+1}'] for i in range(len(rec['doors']))]
+        self.ways = [LineString([p['at'][:2], d['arrival'][:2]]).buffer(.47, cap_style='flat').union(Point(np.array(p['at'][:2])+np.array(p['look'], float)*C.STEP).buffer(C.CLEAR+.02)) for p, d in zip(D, rec['doors'])]; self.leaves = [Point(p['at'][:2]).buffer(C.LEAF+.01) for p in D]; self.z = [d['arrival'][2] for d in rec['doors']]
 
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat
@@ -233,6 +234,7 @@ class Fit:
         return out
 
     def open(self, body, z, skip):
+        if any(l.intersects(body) for l in self.leaves): return False
         for j, q in self.L.items():
             if j not in skip and not q.flat and any(min(h, z+1.8)-max(l, z+.1) > .02 and p.intersects(body) for l, h, p in q.layers): return False
         xs = C.cells(body.buffer(-.02), .1); return not self.w.inside(np.array([[x, y, z+h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any()
@@ -325,7 +327,7 @@ class Floors(C.Floors):
         K = self.keep
         if 'bare' not in K: super().__init__(room, spots); K['bare'] = {a: getattr(self, a) for a in ('lo', 'z', 'bare')}
         self.__dict__.update(K['bare']); self.spots, self.seen = spots, {}
-        self.first = [w[:1]+b[1:] for w, b in zip(self.maps(meant), self.maps(()))]; self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]; Floors.last = self
+        self.first = [w[:1]+b[1:] for w, b in zip(self.maps(meant), self.maps(()))]; self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]; Floors.last = self; self.narrow = sorted(set().union(*(g for i, m in enumerate(self.maps(())) for g in self.start(i, m)[0]))-set().union(*(g for h in self.home for g in h[0])))
 
     def at(self, lab, p, r=.45):
         A = self.keep.setdefault('at', {}); k = (id(lab), *map(float, p), r)

@@ -145,7 +145,7 @@ class Furnish(unittest.TestCase):
         room = Room(rec, Boxes(solid), table()['pieces'])
         floors = Floors(room, {k: (np.array(p, float), .6) for k, p in spots.items()})
         self.assertEqual(floors.z, [0., 1.7, 3.4])
-        self.assertTrue({'left', 'right'} <= floors.home[2][0])
+        self.assertTrue(any({'left', 'right'} <= g for g in floors.home[2][0]))
 
     def test_boards_with_gaps(self):
         """A floor of boards with narrow gaps is level."""
