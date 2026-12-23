@@ -1,0 +1,48 @@
+import json, sys, unittest
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'kits/core'), str(ROOT / 'cities/tsonac')]
+RECORD = json.loads((ROOT / 'cities/tsonac/rooms/fitted-to.json').read_text())
+DRAFT = ROOT / 'cities/tsonac/draft/rooms'
+
+
+def judge(name):
+    from interior.rooms import ROOMS
+    from roomcell.prove import lights, prove, standards
+    r = ROOMS[name]()
+    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values())
+
+
+class Rooms(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from interior.rooms import ROOMS
+        b = RECORD['buildings']
+        cls.buildings = b if isinstance(b, dict) else {x['id']: x for x in b}
+        with ProcessPoolExecutor(4) as ex:
+            cls.got = list(ex.map(judge, ROOMS))
+
+    def test_a_room_behind_every_door(self):
+        want = {k: sorted(d['id'] for d in v['doors']) for k, v in self.buildings.items() if v['doors'] and v.get('player_can_enter', True)}
+        self.assertEqual(want, {n: d for n, _, _, d, _ in self.got})
+
+    def test_walked_lit_and_fit_to_furnish(self):
+        self.assertEqual({}, {n: f for n, f, *_ in self.got if f})
+        self.assertLessEqual(max(m for _, _, m, *_ in self.got), 4)
+
+    def test_no_piece_over_the_budget(self):
+        self.assertLessEqual(max(t for *_, t in self.got), 6000)
+
+    def test_the_record_is_this_build(self):
+        c = json.loads((DRAFT / 'counts.json').read_text())
+        self.assertEqual({n for n, *_ in self.got}, set(c['perRoom']))
+        for n, q in c['perRoom'].items():
+            self.assertLessEqual(q['triangles'], 190000, n)
+            self.assertLessEqual(q['draws'], 1085, n)
+            self.assertEqual([], json.loads((DRAFT / n / 'room.json').read_text())['faults'], n)
+
+
+if __name__ == '__main__':
+    unittest.main()

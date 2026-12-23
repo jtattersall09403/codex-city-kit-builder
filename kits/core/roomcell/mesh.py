@@ -64,6 +64,7 @@ class Piece:
         self.shade = None                              # function(position, normal) -> multiplier
         self.rng = random.Random(seed if seed is not None else key)
         self._m = [np.eye(4)]
+        self._run = None                               # which way the timber now being cut runs, its place in the log, its row
 
     # ---- frames
     def at(self, x=0, y=0, z=0, a=0, rx=0, ry=0):
@@ -106,8 +107,64 @@ class Piece:
             q = q[:, ::-1]
         return q / s
 
+    def _wood(self, pts, turn):
+        """Pieces of a timber face with their place on the shared timber sheet: grain always along the member.
+
+        A box says which way it runs. A bare field runs along x, or with turn upright, and is sawn into boards, four to a cell.
+        """
+        Q = np.asarray(pts, 'f8')
+        n = np.zeros(3)
+        for i in range(1, len(Q) - 1):
+            n += np.cross(Q[i] - Q[0], Q[i + 1] - Q[0])
+        L = np.linalg.norm(n)
+        if L < 1e-9:
+            return []
+        n /= L
+        if self._run is None:                          # a field: boards from the sheet's first metre
+            ax = 2 if turn and abs(n[2]) < .75 else 1 if turn else 0
+            d = np.eye(3)[ax] if ax != 0 or abs(n[2]) > .75 else np.array([-n[1], n[0], 0.]) / max(hypot(n[0], n[1]), 1e-9)
+            c = np.cross(n, d)
+            u, v = Q @ d, Q @ c / U
+            ph = self.phase if np.isscalar(self.phase) else self.phase[1 if ax == 0 else 0]
+            v = v * (1 if v[np.argmax(np.abs(v))] >= 0 else -1) + ph
+            out = []
+            for k in range(int(np.floor(v.min() + 1e-6)), int(np.ceil(v.max() - 1e-6))):
+                q = [(*p, a, b) for p, a, b in zip(Q, u, v)]
+                for lim, sg in ((k, 1), (k + 1, -1)):  # keep what lies in this metre of boards
+                    r = []
+                    for i in range(len(q)):
+                        p0, p1 = np.array(q[i]), np.array(q[(i + 1) % len(q)])
+                        d0, d1 = sg * (p0[4] - lim), sg * (p1[4] - lim)
+                        if d0 >= -1e-9:
+                            r.append(tuple(p0))
+                        if d0 * d1 < -1e-14:
+                            r.append(tuple(p0 + (p1 - p0) * d0 / (d0 - d1)))
+                    q = r
+                    if len(q) < 3:
+                        break
+                if len(q) >= 3:
+                    out.append((np.array(q)[:, :3], [(a / 2 + .37 * k, 1 - min(max(b - k, .002), .998) / 2) for *_, a, b in q]))
+            return out
+        ax, off, row = self._run
+        o = [i for i in range(3) if i != ax]
+        if abs(n[ax]) > .75:                           # a cut end: one square of rings
+            w = max(np.ptp(Q[:, o[0]]), np.ptp(Q[:, o[1]]), 1e-6)
+            k = row % 8
+            m = Q.min(0)
+            return [(Q, [((k + .06 + .88 * (p[o[0]] - m[o[0]]) / w) / 8, .125 - .125 * (.06 + .88 * (p[o[1]] - m[o[1]]) / w)) for p in Q])]
+        b = o[0] if abs(n[o[0]]) < abs(n[o[1]]) else o[1]  # across the grain
+        lo, w = Q[:, b].min(), np.ptp(Q[:, b])
+        top, h = ((1.6, .15) if w <= .10 else ((1.0, .3), (1.3, .3))[(row + (b == o[0])) % 2])
+        k = max(w, h) if w > h - .02 else 0            # a wide face is fitted to the row, a narrow one takes its own width from it
+        f = lambda x: top + .01 + (h - .02) * (x - lo) / k if k else top + .01 + (h - .02 - w) * ((row * .37) % 1) + (x - lo)
+        return [(Q, [((p[ax] + off) / 2, 1 - f(p[b]) / 2) for p in Q])]
+
     def face(self, mat, pts, uv=None, normals=None, tint=WHITE, turn=0, two=False):
         """A convex polygon, counter clockwise seen from its front."""
+        if mat == 'timber' and uv is None:
+            for q, w in self._wood(pts, turn):
+                self.face(mat, q, w, normals if len(q) == len(pts) else None, tint, 0, two)
+            return
         P = self._put(pts)
         n = np.zeros(3)
         for i in range(1, len(P) - 1):
@@ -122,6 +179,7 @@ class Piece:
         C = np.tile(tint, (len(P), 1)) if tint.ndim == 1 else tint
         if self.shade:
             C = C * np.array([np.ones(3) * self.shade(p, k) for p, k in zip(P, N)])
+        C = np.minimum(C, 1.)                          # the game's vertex colour only darkens
         out = self.tri.setdefault(mat, [])
         for i in range(1, len(P) - 1):
             j = [0, i, i + 1]
@@ -154,6 +212,11 @@ class Piece:
     def box(self, mat, x0, y0, z0, x1, y1, z1, c=.02, skip='', tint=WHITE, turn=0, jit=0., taper=0., cap=None):
         """A dressed block. c is the arris, soft shaded as one bevel. skip names hidden sides: x X y Y z Z."""
         r = self.rng
+        if mat == 'timber' and self._run is None:
+            self._run = (int(np.argmax((x1 - x0, y1 - y0, z1 - z0))), r.random() * 2, r.randrange(8))
+            self.box(mat, x0, y0, z0, x1, y1, z1, c, skip, tint, turn, jit, taper, cap)
+            self._run = None
+            return
         j = lambda: r.uniform(-jit, jit) if jit else 0.
         t = taper
         c = c0 = min(c, (x1 - x0) / 3, (y1 - y0) / 3, (z1 - z0) / 3)
@@ -226,6 +289,9 @@ class Piece:
             q0, q1 = ring[i], ring[i + 1]
             va, vb = (v0 + per * i / n) / s, (v0 + per * (i + 1) / n) / s
             ua, ub = 0, L / s
+            if mat == 'timber':                        # round the pole and back, so no seam shows
+                f = lambda k: 1 - (1.01 + .3 * (v0 * 7 % 1 > .5) + .28 * (1 - abs(2 * k / n - 1))) / 2
+                va, vb, ua, ub = f(i), f(i + 1), v0, v0 + L / 2
             uv = [(ua, va), (ua, vb), (ub, vb), (ub, va)]
             if uvw:
                 uv = [uvw(k, w) for k, w in ((0, i / n), (0, (i + 1) / n), (1, (i + 1) / n), (1, i / n))]
@@ -233,7 +299,8 @@ class Piece:
         if caps and span > 6:
             for p, r, sgn in ((p0, r0, -1), (p1, r1, 1)):
                 pts = [p + ring[i] * r for i in range(n)]
-                self.face(mat, pts if sgn > 0 else pts[::-1], tint=tint)
+                w = [((.5 + .44 * cos(q)) / 8, .0625 + .055 * sin(q)) for q in t[:n]] if mat == 'timber' else None
+                self.face(mat, pts if sgn > 0 else pts[::-1], uv=w if w is None or sgn > 0 else w[::-1], tint=tint)
 
     def lathe(self, mat, profile, n=12, tint=WHITE, a0=0., span=2 * pi, uv0=(0, 0), w=None, inward=False):
         """Turn (r, z), listed so the outside is on the right going up, about z."""
@@ -321,6 +388,7 @@ class Piece:
                     if key not in seen:
                         seen[key] = self.shade(P[i, k], N[i])
                     C[i, k] *= seen[key]
+        C = np.minimum(C, 1.)
         self.tri.setdefault(mat, []).extend(zip(P, UV, np.repeat(N[:, None], 3, 1), C))
 
     # ---- records

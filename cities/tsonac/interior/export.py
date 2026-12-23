@@ -35,7 +35,7 @@ LOOKS = {k: dict(sheet=f'TsoIn_{k}', **v) for k, v in dict(
     basalt=dict(gloss=60, spec=.7), rock=dict(gloss=30, spec=.4), ivory=dict(gloss=60, spec=.8), velothi=dict(gloss=35, spec=.4),
     glass=dict(gloss=40, spec=.4, glow=1.), sky=dict(gloss=10, spec=0., glow=1.), water=dict(gloss=120, spec=1.4)).items()}
 FLAT = dict(glass=((198, 150, 88), (.96, .80, .52)), sky=((170, 186, 200), (.80, .90, 1.)), water=((14, 22, 19), None))
-SIZE = dict(ashlar=2048, trim=2048, flags=2048, timber=2048)   # every other sheet is 1024
+SIZE = dict(ashlar=2048, trim=2048, flags=2048)   # every other sheet is 1024
 
 
 def name_of(key):

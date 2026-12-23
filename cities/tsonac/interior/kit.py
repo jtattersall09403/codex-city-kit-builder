@@ -403,7 +403,7 @@ def post(st, w=.42):
 
 # ---------------------------------------------------------------- floors, levels, stairs
 
-FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0), old=('basalt', (2.1, 1.95, 1.8), 0), pale=('ivory', (.7, .7, .7), 0))
+FLOORS = dict(earth=('plaster', (.50, .40, .30), 0), boards=('timber', (.92, .86, .80), 0), cobble=('rubble', (.84, .80, .74), 0), dressed=('ashlar', (.86, .83, .78), 0), old=('basalt', (1., .95, .9), 0), pale=('ivory', (.7, .7, .7), 0))
 
 
 def floor(m, nx, ny, px=0, py=0, wet=0):
@@ -961,7 +961,7 @@ def breach(st, n=4, ph=0, h=4.0, st2=None, w=2.1, up=2.7, thick=.9):
             for t3 in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
                 t = .85 + .15 * g.random()
                 p.face(mat, list(t3) if not back else list(t3)[::-1], uv=[(v[0] / T, v[2] / T) for v in t3][:: 1 if not back else -1], tint=(t,) * 3)
-    for (R, y0), (S, y1), t0 in (((A, ya - .05), (M_, thick * .45), 1.9), ((M_, thick * .45), (B_, thick + .02), 2.1)):
+    for (R, y0), (S, y1), t0 in (((A, ya - .05), (M_, thick * .45), 1.1), ((M_, thick * .45), (B_, thick + .02), 1.1)):
         for i in range(k - 1):
             q = [(R[i][0], y0, R[i][1]), (S[i][0], y1, S[i][1]), (S[i + 1][0], y1, S[i + 1][1]), (R[i + 1][0], y0, R[i + 1][1])]
             for t3 in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
@@ -1014,7 +1014,7 @@ def aged(make):
         p.key += '-old'
         for m in ('slab', 'ashlar'):
             if m in p.tri:
-                p.tri.setdefault('basalt', []).extend((P, UV, N, C * 1.25) for P, UV, N, C in p.tri.pop(m))
+                p.tri.setdefault('basalt', []).extend((P, UV, N, C) for P, UV, N, C in p.tri.pop(m))
         return p
     return f
 
