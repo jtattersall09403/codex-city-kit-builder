@@ -41,6 +41,9 @@
    "use": "Teaching hall, spell trader and home",
    "who": "Akeeta-Sul and the pupil",
    "player_can_enter": true,
+   "serves": [
+    "tree-minders-hall"
+   ],
    "footprint": [
     [
      -12.8,
@@ -327,6 +330,9 @@
    "use": "Students and dream visitors",
    "who": "The tree-minder's students",
    "player_can_enter": true,
+   "serves": [
+    "dream-visitors"
+   ],
    "footprint": [
     [
      1.829,
@@ -504,6 +510,9 @@
    "use": "Sleeping gallery for visiting families",
    "who": "Visitors to the Hist",
    "player_can_enter": true,
+   "serves": [
+    "dream-visitors"
+   ],
    "footprint": [
     [
      -36.571,
@@ -741,6 +750,7 @@
    "use": "Two carver households",
    "who": "Carvers' kin",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      -53.029,
@@ -1158,6 +1168,9 @@
    "use": "Stall keepers' homes round a light well",
    "who": "Two stall-keeper households",
    "player_can_enter": true,
+   "serves": [
+    "caravan"
+   ],
    "footprint": [
     [
      -12.8,
@@ -1468,6 +1481,7 @@
    "use": "Elder household and yard",
    "who": "Elder household A",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      -53.029,
@@ -1657,6 +1671,9 @@
    "use": "Elder household and petition threshold",
    "who": "Elder household B",
    "player_can_enter": true,
+   "serves": [
+    "stolen-goods"
+   ],
    "footprint": [
     [
      -36.571,
@@ -1905,6 +1922,10 @@
    "use": "Watch shelter and shared cistern",
    "who": "The elders' watch",
    "player_can_enter": true,
+   "serves": [
+    "west-gate",
+    "watch-beds"
+   ],
    "footprint": [
     [
      -37.486,
@@ -2189,6 +2210,9 @@
    "use": "Mason household; workbench fronts on the square, a room bridging the lane",
    "who": "Mason family A",
    "player_can_enter": true,
+   "serves": [
+    "rival-masons"
+   ],
    "footprint": [
     [
      -14.629,
@@ -2389,6 +2413,9 @@
    "use": "Open forge, trade counter and smithing teacher",
    "who": "Gam-Meesh, the mason-smith",
    "player_can_enter": false,
+   "serves": [
+    "forge"
+   ],
    "footprint": [
     [
      1.829,
@@ -2529,6 +2556,7 @@
    "use": "The quarry crew's lodge on the splitting yard",
    "who": "The Kaochalit quarry crew",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      -19.2,
@@ -2682,6 +2710,9 @@
    "use": "The rival mason's household",
    "who": "Mason family B",
    "player_can_enter": true,
+   "serves": [
+    "rival-masons"
+   ],
    "footprint": [
     [
      3.657,
@@ -2906,6 +2937,7 @@
    "use": "The smith's home",
    "who": "Gam-Meesh's household",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      14.629,
@@ -3142,6 +3174,7 @@
    "use": "Second sleeping wing and porters' stair",
    "who": "Quarry porters",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      -19.2,
@@ -3497,6 +3530,7 @@
    "use": "Shared kitchens and roof ovens",
    "who": "Three households",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      -5.486,
@@ -3689,6 +3723,9 @@
    "use": "Hunters and hide preparation",
    "who": "The hunters",
    "player_can_enter": true,
+   "serves": [
+    "tanning"
+   ],
    "footprint": [
     [
      9.143,
@@ -3973,6 +4010,9 @@
    "use": "Caravan tools and tack",
    "who": "The caravan owners",
    "player_can_enter": true,
+   "serves": [
+    "caravan"
+   ],
    "footprint": [
     [
      29.257,
@@ -4126,6 +4166,9 @@
    "use": "Hides, drying racks and smoke lofts",
    "who": "The hunters",
    "player_can_enter": true,
+   "serves": [
+    "tanning"
+   ],
    "footprint": [
     [
      39.314,
@@ -4318,6 +4361,7 @@
    "use": "Axle bench and wheel shop",
    "who": "The wheelwright",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      50.286,
@@ -4495,6 +4539,9 @@
    "use": "Pole and rope loft",
    "who": "The raft-master",
    "player_can_enter": true,
+   "serves": [
+    "raft-boarding"
+   ],
    "footprint": [
     [
      53.943,
@@ -4743,6 +4790,9 @@
    "use": "Open cutting and amulet pavilion with its hearth; lockable stock bay",
    "who": "The carver family",
    "player_can_enter": true,
+   "serves": [
+    "stone-landing"
+   ],
    "footprint": [
     [
      35.657,
@@ -4826,6 +4876,9 @@
    "use": "Owners' house, ledger and guards' families",
    "who": "The caravan owners",
    "player_can_enter": true,
+   "serves": [
+    "caravan"
+   ],
    "footprint": [
     [
      18.286,
@@ -5038,6 +5091,9 @@
    "use": "Lodging house: food, a room, the hearth",
    "who": "The innkeeper; Thorn buyers lodge here",
    "player_can_enter": true,
+   "serves": [
+    "inn"
+   ],
    "footprint": [
     [
      16.457,
@@ -5334,6 +5390,10 @@
    "use": "Stone arcade: cloth, fruit, tools, stone goods",
    "who": "Stall keepers",
    "player_can_enter": false,
+   "serves": [
+    "general-trade",
+    "market"
+   ],
    "footprint": [
     [
      11.886,
@@ -5399,6 +5459,9 @@
    "use": "Loading arcade and fruit store round the market bend",
    "who": "The fruit seller",
    "player_can_enter": true,
+   "serves": [
+    "market"
+   ],
    "footprint": [
     [
      8.229,
@@ -5624,6 +5687,10 @@
    "use": "Stone watch shelter and communal cistern",
    "who": "The elders' watch",
    "player_can_enter": true,
+   "serves": [
+    "thorn-gate",
+    "watch-beds"
+   ],
    "footprint": [
     [
      28.343,
@@ -5812,6 +5879,7 @@
    "use": "Potter and resin workrooms",
    "who": "The sap-seller's household",
    "player_can_enter": true,
+   "serves": [],
    "footprint": [
     [
      33.829,
@@ -6001,6 +6069,9 @@
    "use": "Apothecary, home and alchemy lab",
    "who": "The sap-seller",
    "player_can_enter": true,
+   "serves": [
+    "apothecary"
+   ],
    "footprint": [
     [
      32.914,
@@ -6142,6 +6213,10 @@
    "use": "Seat of the council of elders; open shrine on the summit",
    "who": "The council of elders",
    "player_can_enter": true,
+   "serves": [
+    "council-hall",
+    "old-foundations"
+   ],
    "footprint": [
     [
      -49.371,
@@ -7054,6 +7129,12 @@
    "metres": 4,
    "pixels": 2048,
    "use": "coursed grey-tan ashlar: every wall"
+  },
+  {
+   "name": "months",
+   "metres": 5.6,
+   "pixels": 2048,
+   "use": "sixteen carved signs: the twelve months of the summit calendar, heron, fern, a watching face, a knot"
   },
   {
    "name": "wallwet",

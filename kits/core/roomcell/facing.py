@@ -5,6 +5,7 @@
 from collections import Counter
 from math import cos, sin
 import numpy as np
+import bpy                                              # noqa: F401  it carries mathutils
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from .prove import S, volume

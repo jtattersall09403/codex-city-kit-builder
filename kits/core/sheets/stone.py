@@ -153,7 +153,7 @@ def ivory(seed=131):
     ident, count, edge, bed, det, h, tone, g = _masonry(seed, (330, 350), (560, 640), 'rock_01', joint=3, lift=.003, proud=.001,
                                                        tilt=.0006, rough=.0009, warp=.8, corner=5)
     c = np.array([.47, .475, .44], 'f4') * np.clip(det, .5, 1.5)[..., None] ** 1.4 * (1 + .05 * tone[..., None])
-    run = noise(seed + 5, 2, 60, 1.2, .12)
+    run = noise(seed + 5, 2, 60, 1.2, 7)                                # rain marks run down
     c = mix(c, np.array([.16, .18, .155], 'f4'), .5 * ease(run, .4, 2.2))
     c = mix(c, UMBER, .7 * (1 - ease(edge, 0, 5)))
     return c, h, .3, m
