@@ -236,7 +236,7 @@ CCCCAAAAAAA
     r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.76, ends=0)
     r.use('write', 1, 4.3, 2.4, 5.2, 's', h=.9, fill=0, who='the elder', id='writing-ledge')
     r.use('store', 2.9, 1.3, 3.75, 2.7, 'w', who='the household', id='chests')
-    r.berth(2, 0, 's', .65)
+    r.berth(2, 0, 's', -.45)
     r.use('cook', 5.4, 2.4, 6.3, 3.8, 'w', h=.4, fill=0, who='the household', id='hearth-side')
     r.bare(0, 3, 'w', 1, 'papers')
     eye(r, 'door', 10.3, .9, 5, 3.8, tz=1.5)

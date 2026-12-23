@@ -47,6 +47,18 @@ class Rooms(unittest.TestCase):
             self.assertLessEqual(q['draws'], 1085, n)
             self.assertEqual([], json.loads((DRAFT / n / 'room.json').read_text())['faults'], n)
 
+    def test_furnished(self):
+        """What the rooms' own code furnishes stands without a fault, and the files in draft are the ones it gives now."""
+        from interior import export, furnish, needs
+        from interior.rooms import ROOMS
+        for n in furnish.ROOMS:
+            r = ROOMS[n]()
+            rec = export.record(n, r, [], {})
+            needs.mark(n, rec)
+            f, faults, _, _ = furnish.furnish(n, r, rec)
+            self.assertEqual(faults, [], n)
+            self.assertEqual(json.loads((export.DRAFT / n / 'furnish.json').read_text())['things'], json.loads(json.dumps(f['things'])), n)
+
 
 if __name__ == '__main__':
     unittest.main()
