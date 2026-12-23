@@ -108,10 +108,13 @@ class Look:
         return me
 
     def room(self, room, *, clay=False, extra=1.0):
+        holds = []
         for key, x, y, z, a in room.items:
             o = bpy.data.objects.new(key, self.mesh(key, room.arrays(key)))
             o.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(a, 4, 'Z')
             self.s.collection.objects.link(o)
+            if any(s['role'] == 'fire' for s in room.pieces[key].sockets):
+                holds.append(o)
         from .prove import lights
         lit = {(o['kind'].replace('well', 'daylight'), tuple(o['at'])) for o in lights(room)[0]}
         for k in room.sockets():
@@ -149,6 +152,19 @@ class Look:
                 o = bpy.data.objects.new('lamp', l)
                 o.location = Vector(k['at']) + Vector((0, 0, .10 if r == 'flame' else .22))
                 self.s.collection.objects.link(o)
+                if r == 'fire' and holds:              # so near its own flame a stone would burn out in the picture: it gets a weaker light of its own
+                    for name, state, e in (('fire', 'EXCLUDE', 1.), ('ember', 'INCLUDE', .16)):
+                        c = bpy.data.collections.new(name)
+                        for h in holds:
+                            c.objects.link(h)
+                        q = o if e == 1. else o.copy()
+                        if e < 1.:
+                            q.data = l.copy()
+                            q.data.energy *= e
+                            self.s.collection.objects.link(q)
+                        q.light_linking.receiver_collection = c
+                        for h in c.collection_objects:
+                            h.light_linking.link_state = state
             elif r == 'door':
                 pass
 

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
-from roomcell.mesh import Piece, T, U, bands
+from roomcell.mesh import Piece, T, U, _between, bands
 from sheets.trim import BANDS, PANELS, QUARTERS
 
 B = bands(BANDS)
@@ -297,8 +297,8 @@ def niche(st, ph=0, kind='lamp', n=1):
     if kind == 'lamp':
         w, z0, z1, d = .44, 1.22, 1.72, .26
         _field(p, s, 0, n * U, [(c - w / 2, c + w / 2, z0, z1), (c - w / 4, c + w / 4, z1, z1 + .16)])
-        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.8, .72, .62), up=(c - w / 4, c + w / 4))
-        _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.7, .62, .54), down=False)
+        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.36, .31, .27), up=(c - w / 4, c + w / 4))
+        _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.22, .19, .17), down=False)
         p.box('slab', c - w / 2 - .07, -.10, z0 - .10, c + w / 2 + .07, .02, z0, .014, 'Y')
         p.socket('lamp', c, .07, z0, 0)
     elif kind == 'shelf':
@@ -723,17 +723,54 @@ def fascia(n, z0=3.0, z1=3.66, m='wave'):
     return p
 
 
-def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret'):
-    """The wall on the open side of a flight: it follows the treads up and stands as the guard of the floor above. Head at y 0."""
-    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}-{m}')
+def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
+    """The wall on the open side of a flight: it follows the treads up and stands as the guard of the floor above. Head at y 0.
+
+    Its room side (+x) has a foot course and a quoin at the high end. cut makes more of it: lamp, shelf, or the name of a carved panel."""
+    p = Piece(f'Stairwall-{int(run * 100)}-{int(rise * 100)}-{int(foot * 100)}-{m}' + (f'-{cut}' if cut else ''))
     t = w
     full, run = run, run - foot                      # foot leaves the first treads open to the side
     a = [(0, .02, -rise), (0, .02, guard), (0, -.55, guard), (0, -run - .1, -rise + .80 + foot * .9), (0, -run - .1, -rise)]
     b = [(t, y, z) for _, y, z in a]
     p.face('ashlar', a[::-1])
-    p.face('ashlar', b)
     p.face('slab', [a[4], b[4], b[3], a[3]])
     p.face('ashlar', [b[0], a[0], a[1], b[1]])
+    q = np.array([(*v, 0, 0) for v in b], 'f8')
+    if cut in ('lamp', 'shelf'):
+        n, z0, z1 = (.22, 1.22, 1.72) if cut == 'lamp' else (.52, .72, 1.86)
+        mid = -1.15 if cut == 'lamp' else -.95
+        y0, y1, z0, z1 = mid - n, mid + n, z0 - rise, z1 - rise
+        parts = [_between(q, -99, y0, 1), _between(q, y1, 99, 1), *(_between(_between(q, y0, y1, 1), *k, 2) for k in ((-99, z0), (z1, 99)))]
+        with p.at(t, y0, -rise, a=pi / 2):
+            z0, z1, n = z0 + rise, z1 + rise, 2 * n
+            _recess(p, 'slab', 0, n, z0, z1, .24, tint=(.36, .31, .27) if cut == 'lamp' else (.8, .74, .66))
+            p.box('slab', -.07, -.10, z0 - .10, n + .07, .02, z0, .014, 'Y')
+            _lintel(p, -.14, n + .14, z1, h=.2, o=.05)
+            if cut == 'lamp':
+                p.socket('lamp', n / 2, .06, z0, 0)
+            else:
+                p.box('timber', 0, .02, 1.27, n, .24, 1.32, .008, 'xXY')
+                for z in (z0, 1.32):
+                    p.socket('shelf', n / 2, .12, z, 0, w=n, d=.2, h=.44)
+    else:
+        parts = [q]
+    for q in parts:
+        p.face('ashlar', q[:, :3])
+    with p.at(t, -run - .1, -rise, a=pi / 2):
+        L = run + .12
+        _row(p, 'slab', 0, L, -.05, 0, 0, .30, skip='zY')
+        for i, z in enumerate(np.linspace(.30, rise - .02, 9)[:-1]):      # quoins, long and short by turns
+            p.box('slab', L - (.42 if i % 2 else .26), -.022, z + .005, L, 0, z + (rise - .32) / 8 - .005, .014, 'YX', tint=((.9, .88, .85), WHITE)[i % 3 > 0])
+        if cut in PANELS:
+            px, py, pw, ph = PANELS[cut]
+            hh = 1.36
+            e = hh / 1024
+            c, z0 = L - 1.12, .62
+            p.box('slab', c - .43, -.045, z0 - .09, c + .43, 0, z0 + hh + .09, .02, 'Y')
+            v = 1 - (py + ph) / 1024, 1 - py / 1024
+            u = px / 2048 + .003, (px + pw) / 2048 - .003
+            p.face('relief', [(c - .34, -.047, z0), (c + .34, -.047, z0), (c + .34, -.047, z0 + hh), (c - .34, -.047, z0 + hh)], uv=[(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])])
+            p.relief('relief', 'panel-' + cut, c - .34, c + .34, z0, z0 + hh, u0=px + (.34 - c) / e, v0=py + ph + z0 / e, lift=.03, s=e, y=-.047, wrap=0, tall=1024)
     c = .05
     for (y0, z0), (y1, z1) in (((-run - .15, -rise + .78 + foot * .9), (-.55, guard - .02)), ((-.55, guard - .02), (.04, guard - .02))):
         q = [(-c, y0, z0), (t + c, y0, z0), (t + c, y1, z1), (-c, y1, z1)]
@@ -1219,8 +1256,10 @@ def firepit(r=.62):
     s = .5 / 2
     pts = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), .03) for i in range(n)]
     p.face('slab', pts, tint=(.13, .12, .115))         # ash
+    for P, _, _, C in p.tri['slab']:                   # the kerb is burnt black on its inner side
+        C *= np.clip((np.hypot(P[:, 0], P[:, 1]) - r + .16) / .24, .16, 1)[:, None]
     p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
-    p.socket('fire', 0, 0, .04, 0)
+    p.socket('fire', 0, 0, .58, 0, bed=[0, -.54])      # the light stands at the top of the flame
     return p
 
 
@@ -1289,7 +1328,7 @@ def firebowl(h=1.05, w=.8):
     c = lambda r, z, i: (r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), h + z)
     p.lathe('bits', [(r, h + z) for r, z in ((.17, 0), (.20, .05), (.12, .09), (.34, .17), (.44, .30), (.47, .31), (.42, .29), (.25, .22))], n=n, uv0=(.03, .55), w=.4)
     p.face('bits', [c(.25, .22, i) for i in range(n)], uv=[(.25 + .2 * cos(2 * pi * i / n), .25 + .2 * sin(2 * pi * i / n)) for i in range(n)], tint=(.3, .26, .24))
-    p.socket('fire', 0, 0, h + .24, 0, reach=4.6)
+    p.socket('fire', 0, 0, h + .24, 0, reach=4.2)
     return p
 
 

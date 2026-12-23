@@ -316,7 +316,7 @@ CCCCCCCCCDDDD
     r.mark(3, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(9, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(7, 5, 'n', 'niche', 'lamp')
-    r.flight(u, 6, 0, 4, 2, 'w', dx=4, dy=0, open='r', tread=.235)
+    r.flight(u, 6, 0, 4, 2, 'w', dx=4, dy=0, open='r', tread=.235, cut='maze')
     start(r)
     r.beams('log', 2.72, [(3.5, 0, 6, 'y'), (9.5, 0, 6, 'y')])
     r.free('table', (2.2, .95), 1.5, 2.8, 90)
@@ -407,8 +407,8 @@ AAAAAAA
 AAAAAAA
 ''', dict(A=Z('home', 'plank', 3.0)))
     u = new('GamMeeshHouse', box(7, 5, 'B'), dict(B=Z('home', 'pole', 2.7)))
-    r.flight(u, 1, 3, 4, 2, 'e', open='r', tread=.235)
-    r.mark(6, 4, 'n', 'niche', 'lamp')
+    r.flight(u, 1, 3, 4, 2, 'e', open='r', tread=.235, cut='lamp')
+    r.mark(6, 4, 'n', 'niche', 'shelf')
     start(r)
     r.fit('oven', (1.2,), 6, 3, 'e', dx=.6)
     r.fit('bench', (2,), 1, 0, 's', dx=0, d=.62, h=.82)
@@ -639,7 +639,7 @@ BBBBBBBB
 BBBBBBBB
 ''', dict(B=Z('home', 'pole', 2.8), C=Z('home', 'pole', 2.8)))
     r.zones['A']['wall'] = 'lined'
-    r.flight(u, 4, 0, 4, 2, 'w', open='r', tread=.235)
+    r.flight(u, 4, 0, 4, 2, 'w', open='r', tread=.235, cut='lamp')
     start(r)
     r.free('stub', (2.72,), 5.4, 3.0)
     r.beams('log', 2.72, [(0, 3.0, 9, 'x')])
@@ -685,7 +685,7 @@ WWWWDDDD
 WWWWDDDD
 '''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('home', 'pole', 2.8), W=Z('home', 'pole', 2.8), E=Z('home', 'pole', 2.8)))
     r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
-    r.flight(u, 0, 1, 2, 4, 'n', open='r', tread=.235)
+    r.flight(u, 0, 1, 2, 4, 'n', open='r', tread=.235, cut='shelf')
     start(r)
     r.beams('stone', 2.62, [(2, 3.5, 8, 'x')], 'wave')
     r.free('pier', (2.62,), 5.4, 3.5, 0, w=.6, panel='serpent')
@@ -935,8 +935,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
         r.mark(i, 0, 's', 'light', w=.7, z0=1.55, h=.95)
     for i in (5, 11, 17):
         r.mark(i, 15, 'n', 'niche', 'lamp')
-    for j in (4, 11):
-        r.mark(0, j, 'w', 'niche', 'lamp')
+    r.mark(0, 4, 'w', 'niche', 'lamp')
     low = foundations(r)
     r.shell()
     for x, y, d in ((17, 8, -90), (6, 8, 90)):

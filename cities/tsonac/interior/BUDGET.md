@@ -4,37 +4,37 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 
 **The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 4.
 
-**Middle room:** 15,132 triangles and 121 draws. **Pieces:** 791 models, middle 206 triangles, most 2,795.
+**Middle room:** 15,132 triangles and 121 draws. **Pieces:** 794 models, middle 208 triangles, most 2,795.
 
 | Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |
 |---|---|---|---|---|---|---|---|
 | ApothecaryStores | 7,096 | 79 | 32 | 23 | 10 | 42.7 | 4 |
-| CaravanHouse | 16,474 | 152 | 63 | 46 | 9 | 42.7 | 6 |
+| CaravanHouse | 16,852 | 153 | 64 | 46 | 9 | 42.7 | 8 |
 | CartStore | 8,833 | 61 | 32 | 21 | 7 | 24.0 | 4 |
-| CarversHomes | 35,527 | 220 | 85 | 68 | 9 | 42.7 | 7 |
+| CarversHomes | 35,527 | 220 | 85 | 68 | 9 | 42.7 | 8 |
 | CarversYard | 2,606 | 39 | 17 | 14 | 6 | 30.0 | 2 |
 | CookRow | 9,339 | 81 | 33 | 27 | 10 | 42.7 | 6 |
 | DreamLodgings | 19,255 | 153 | 65 | 41 | 9 | 42.7 | 5 |
 | ElderEast | 24,909 | 127 | 49 | 41 | 10 | 42.7 | 6 |
 | ElderWest | 18,636 | 130 | 49 | 43 | 9 | 42.7 | 7 |
 | FruitReturn | 7,302 | 72 | 36 | 22 | 7 | 30.0 | 6 |
-| GamMeeshHouse | 12,404 | 139 | 53 | 41 | 10 | 44.7 | 5 |
+| GamMeeshHouse | 12,654 | 140 | 53 | 41 | 10 | 44.7 | 7 |
 | HighWatch | 6,460 | 99 | 44 | 30 | 11 | 42.7 | 6 |
 | HuntersHouse | 8,231 | 139 | 61 | 37 | 8 | 34.7 | 7 |
-| ListeningRoom | 15,132 | 121 | 51 | 38 | 9 | 40.7 | 5 |
+| ListeningRoom | 15,132 | 121 | 51 | 38 | 9 | 40.7 | 6 |
 | LowWatch | 3,361 | 70 | 29 | 22 | 8 | 38.7 | 4 |
 | MarketHomes | 20,180 | 188 | 69 | 60 | 11 | 42.7 | 7 |
 | MasonEast | 17,836 | 106 | 44 | 36 | 10 | 44.7 | 5 |
-| MasonWest | 20,963 | 184 | 86 | 63 | 11 | 46.7 | 9 |
+| MasonWest | 21,313 | 185 | 86 | 63 | 11 | 46.7 | 10 |
 | QuarryBunks | 13,191 | 111 | 56 | 25 | 9 | 42.7 | 7 |
 | QuarryHouse | 9,272 | 66 | 35 | 23 | 10 | 36.7 | 7 |
-| QuayHouse | 21,654 | 270 | 107 | 70 | 9 | 42.7 | 7 |
-| RaftStore | 11,993 | 91 | 47 | 34 | 9 | 42.7 | 4 |
+| QuayHouse | 21,952 | 271 | 107 | 70 | 9 | 42.7 | 8 |
+| RaftStore | 12,209 | 91 | 47 | 34 | 9 | 42.7 | 4 |
 | SapSeller | 19,074 | 129 | 54 | 39 | 10 | 44.7 | 6 |
-| SmokeHouse | 17,192 | 114 | 57 | 28 | 10 | 36.7 | 6 |
+| SmokeHouse | 17,584 | 114 | 57 | 29 | 10 | 36.7 | 6 |
 | TreeMindersHall | 25,226 | 152 | 64 | 46 | 8 | 40.7 | 8 |
 | Wheelwright | 3,221 | 57 | 22 | 21 | 6 | 22.0 | 4 |
-| Xanmeer | 73,733 | 436 | 248 | 116 | 13 | 48.7 | 22 |
+| Xanmeer | 73,291 | 435 | 247 | 115 | 13 | 48.7 | 23 |
 
 ## Sheets
 

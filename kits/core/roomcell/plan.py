@@ -114,8 +114,8 @@ class Room:
         x, y = i + START[d][0] + RUN[d][0] * n / 2, j + START[d][1] + RUN[d][1] * n / 2
         self.walls.append(dict(use=use, position=[round(x * U, 3), round(y * U, 3), self.level(i, j) + z0, round(TURN[d], 4)], extent=[round(n * U, 3), round(z1 - z0, 3)]))
 
-    def flight(self, up, i, j, nx, ny, asc, *, dx=0, dy=0, rise=3.66, open='r', guard=True, tread=.27, w=1.36, foot=True):
-        """Stairs from this room to the one above through a hole of nx by ny cells. asc is the way they climb; open is their free side.
+    def flight(self, up, i, j, nx, ny, asc, *, dx=0, dy=0, rise=3.66, open='r', guard=True, tread=.27, w=1.36, foot=True, cut=''):
+        """Stairs from this room to the one above through a hole of nx by ny cells. asc is the way they climb; open is their free side; cut is what the wall beside them holds.
 
         up has its own map; dx, dy is where its corner sits in this one.
         """
@@ -132,7 +132,7 @@ class Room:
         s = self.put('steps', (round(rise, 3), w), *at(e), z, a, tread=tread, rise=.2286)
         m = e + w / 2
         self.route('stair', [(*at(m, -s.run - .6), z - rise), (*at(m, -s.run), z - rise), (*at(m), z), (*at(m, .6), z)])
-        self.put('stairwall', (round(s.run, 3), round(rise, 3)), *at(w if open == 'r' else e - .32), z, a, foot=.7)
+        self.put('stairwall', (round(s.run, 3), round(rise, 3)), *at(w if open == 'r' else e - .32), z, a, foot=.7, cut=cut)
         if guard:
             g = -.17                                   # it stands over the stair wall, inside the hole
             if open == 'r':

@@ -1,6 +1,6 @@
 {
  "rooms": 27,
- "models": 791,
+ "models": 794,
  "sheets": {
   "ashlar": 8.0,
   "basalt": 2.0,
@@ -40,7 +40,7 @@
    "models": 38,
    "sheets": 9,
    "textureMB": 40.7,
-   "lights": 5,
+   "lights": 6,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -93,14 +93,14 @@
    "faults": 0
   },
   "MasonWest": {
-   "triangles": 20963,
-   "draws": 184,
+   "triangles": 21313,
+   "draws": 185,
    "solids": 110,
    "placed": 86,
    "models": 63,
    "sheets": 11,
    "textureMB": 46.7,
-   "lights": 9,
+   "lights": 10,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -129,14 +129,14 @@
    "faults": 0
   },
   "GamMeeshHouse": {
-   "triangles": 12404,
-   "draws": 139,
+   "triangles": 12654,
+   "draws": 140,
    "solids": 76,
    "placed": 53,
    "models": 41,
    "sheets": 10,
    "textureMB": 44.7,
-   "lights": 5,
+   "lights": 7,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -177,11 +177,11 @@
    "faults": 0
   },
   "SmokeHouse": {
-   "triangles": 17192,
+   "triangles": 17584,
    "draws": 114,
    "solids": 52,
    "placed": 57,
-   "models": 28,
+   "models": 29,
    "sheets": 10,
    "textureMB": 36.7,
    "lights": 6,
@@ -213,7 +213,7 @@
    "faults": 0
   },
   "RaftStore": {
-   "triangles": 11993,
+   "triangles": 12209,
    "draws": 91,
    "solids": 64,
    "placed": 47,
@@ -237,26 +237,26 @@
    "faults": 0
   },
   "CaravanHouse": {
-   "triangles": 16474,
-   "draws": 152,
+   "triangles": 16852,
+   "draws": 153,
    "solids": 88,
-   "placed": 63,
+   "placed": 64,
    "models": 46,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 6,
+   "lights": 8,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
   "QuayHouse": {
-   "triangles": 21654,
-   "draws": 270,
+   "triangles": 21952,
+   "draws": 271,
    "solids": 134,
    "placed": 107,
    "models": 70,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 7,
+   "lights": 8,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -304,7 +304,7 @@
    "models": 68,
    "sheets": 9,
    "textureMB": 42.7,
-   "lights": 7,
+   "lights": 8,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   },
@@ -333,14 +333,14 @@
    "faults": 0
   },
   "Xanmeer": {
-   "triangles": 73733,
-   "draws": 436,
+   "triangles": 73291,
+   "draws": 435,
    "solids": 299,
-   "placed": 248,
-   "models": 116,
+   "placed": 247,
+   "models": 115,
    "sheets": 13,
    "textureMB": 48.7,
-   "lights": 22,
+   "lights": 23,
    "mostLightsAtOneSpot": 4,
    "faults": 0
   }
@@ -455,6 +455,18 @@
    "solids": 1
   },
   "ARGTsoInBeamLog9Wave0Soot37": {
+   "triangles": 210,
+   "corners": 195,
+   "shapes": 1,
+   "solids": 1
+  },
+  "ARGTsoInBeamLog9Wave0Soot38": {
+   "triangles": 202,
+   "corners": 187,
+   "shapes": 1,
+   "solids": 1
+  },
+  "ARGTsoInBeamLog9Wave0Soot39": {
    "triangles": 210,
    "corners": 195,
    "shapes": 1,
@@ -3346,10 +3358,10 @@
    "shapes": 3,
    "solids": 1
   },
-  "ARGTsoInNicheHomeLamp12": {
-   "triangles": 422,
-   "corners": 659,
-   "shapes": 4,
+  "ARGTsoInNicheHomeShelf12": {
+   "triangles": 384,
+   "corners": 647,
+   "shapes": 5,
    "solids": 1
   },
   "ARGTsoInNicheInnShelf22": {
@@ -4054,12 +4066,6 @@
    "shapes": 2,
    "solids": 2
   },
-  "ARGTsoInRiser924Slab10Soot37": {
-   "triangles": 581,
-   "corners": 712,
-   "shapes": 2,
-   "solids": 2
-  },
   "ARGTsoInSconce": {
    "triangles": 64,
    "corners": 126,
@@ -4079,20 +4085,32 @@
    "solids": 1
   },
   "ARGTsoInStairwall28229770Fret": {
-   "triangles": 46,
-   "corners": 86,
+   "triangles": 262,
+   "corners": 504,
    "shapes": 3,
    "solids": 7
   },
-  "ARGTsoInStairwall35236670Fret": {
-   "triangles": 46,
-   "corners": 86,
+  "ARGTsoInStairwall35236670FretLamp": {
+   "triangles": 334,
+   "corners": 644,
    "shapes": 3,
+   "solids": 7
+  },
+  "ARGTsoInStairwall35236670FretMaze": {
+   "triangles": 396,
+   "corners": 742,
+   "shapes": 4,
+   "solids": 7
+  },
+  "ARGTsoInStairwall35236670FretShelf": {
+   "triangles": 344,
+   "corners": 664,
+   "shapes": 4,
    "solids": 7
   },
   "ARGTsoInStairwall62154870Fret": {
-   "triangles": 46,
-   "corners": 86,
+   "triangles": 342,
+   "corners": 656,
    "shapes": 3,
    "solids": 7
   },
