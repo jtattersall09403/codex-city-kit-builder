@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
-from furnish.check import check
+from furnish.check import check, loose
 from furnish.put import facing, turned
 
 I = np.eye(3)
@@ -128,6 +128,25 @@ class Furnish(unittest.TestCase):
             self.assertLess(t.middle()[1] + t.half(np.array([0, 1.])), foot + .04)
             self.assertGreater(t.middle()[1] + t.half(np.array([0, 1.])), foot - .1)
 
+    def test_a_bed_may_stand_nearer_its_wall(self):
+        from furnish.put import Boxes, Room, Unput, table
+        P = table()['pieces']
+        room = Room(dict(arrival=[2.5, 1, 0, 0], reserves=[dict(id='berth', role='berth', position=[2.5, 2, 0, 0], extent=[2.1, .95, 1.])]),
+                    Boxes([((2.5, 2, -.1), (6, 6, .2), I)]), P)
+        at = [room.put(dict(id=f'b{b}', piece='sleeping pallet', put=dict(fills='berth', back=b))).pose[1] for b in (0, .3)]
+        self.assertAlmostEqual(at[0] - at[1], .3, places=3)
+        with self.assertRaises(Unput):
+            room.put(dict(id='c', piece='sleeping pallet', put=dict(fills='berth', back=.5)))
+
+    def test_how_full_follows_the_kind_of_room(self):
+        from types import SimpleNamespace as N
+        from furnish.check import fullness
+        room = N(things={}, walked=718.)
+        self.assertLess(fullness(room, 'hall')[1], 200)
+        self.assertLess(fullness(room, 'temple')[1], fullness(room, 'hall')[1])
+        room.walked = 60.
+        self.assertEqual(fullness(room)[1:], (30., 45.))
+
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
         r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
@@ -156,6 +175,14 @@ class Furnish(unittest.TestCase):
         for own in ('+x', '-y'):
             from furnish.put import OWN
             self.assertTrue(np.allclose(turned(OWN[own], facing(own, (0, 1))), (0, 1)))
+
+    def test_a_made_thing_a_player_would_take_is_sent_back(self):
+        made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
+        self.assertEqual(len(loose({}, made())), 1)
+        self.assertEqual(loose({}, made(fixed='mortared into the shelf')), [])
+        self.assertEqual(loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
+        refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInFireBowl105'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
+        self.assertEqual([i for i, _ in loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
 
 
 if __name__ == '__main__':

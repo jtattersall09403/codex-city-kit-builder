@@ -5,7 +5,7 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
-import json, sys, time
+import json, re, sys, time
 from math import cos, sin
 from pathlib import Path
 import numpy as np
@@ -204,6 +204,26 @@ class Floors:
         return True
 
 
+# What a player expects to pick up, eat, wear, read or carry off. These are the game's own items, laid as `goods`, never a model of ours.
+LOOSE = set(('bottle book bread broom bucket candlestick cheese cleaver coin coins cup dagger dish fish flagon food fruit goblet hammer hide hides ingot jug knife ladle loaf mallet meat mortar mug '
+             'needle pail pan pelt pestle plate platter pouch purse quill saw scroll scrolls shears spoon sword tankard tongs tool tools tray vase axe bowl').split())
+LAMPS = 'ARGTsoInBowl', 'ARGTsoInFireBowl'               # bronze oil lamps, burning, on a ledge or a stand: nobody takes one for a dish
+
+
+def loose(record, furnish):
+    """Models of ours that read as a thing to pick up: [(id, words)]. `fixed` on a `made` row says what holds it to the building."""
+    out = []
+    for r in furnish['things']:
+        got = LOOSE & set(re.findall(r'[a-z]+', f"{r['id']} {r.get('made')}".lower().split(', tried')[0])) if r.get('made') and not r.get('fixed') else ()
+        if got:
+            out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
+    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
+        got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
+        if got and not k.startswith(LAMPS) and k not in (furnish.get('fixed') or {}):
+            out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
+    return out
+
+
 def check(record, furnish, solids, pieces=None, drawn=None):
     """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
     T = pieces or table()
@@ -232,6 +252,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             how = 'wall' if 'hung' in w else 'floor' if set(ROWS) & set(w) else 'top'
             if 'goods' in T and r.get('goods') and (lies is None or how not in lies):
                 say(r['id'], f"no goods of that kind lie there: {dict(top='on a top', floor='on the floor along a wall', wall='on a wall')[how]} go {', '.join(k for k, v in T['goods'].items() if how in v)}")
+    faults += loose(record, furnish)
     world = Boxes(solids) if drawn is None else Drawn(drawn, solids)
     room, why = lay(record, [r for r in rows if r.get('put')], world, P)
     for i, w in why.items():
@@ -418,9 +439,12 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
     for i in bare:
         say(i, 'nothing lies on it: give it a `goods` row, or say in `left_free` why it is empty')
-    n, least, most = fullness(room)
+    kind = furnish.get('kind', 'home')
+    if kind not in FULL:
+        say('room', f"`kind` is one of {', '.join(FULL)}")
+    n, least, most = fullness(room, kind if kind in FULL else 'home')
     if n < least:
-        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a room this big: more of what these people own, "
+        say('room', f"it is bare: {n:.0f} pieces stand or hang here, and Skyrim has {least:.0f} to {most:.0f} in a {kind} this big: more of what these people own, "
                     'goods along a wall, things hung up')
     for r in furnish.get('left_free') or []:
         at = r.get('at')
@@ -467,12 +491,18 @@ def blank(record, room):
     return out
 
 
-def fullness(room):
-    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor). The middle half of its own homes hold 0.52 to
-    0.74 pieces of furniture, stores, rugs and hangings a square metre of the floor its people walk; shops and apothecaries 0.45 to 0.86. A run of
-    goods counts as what it is made of, a piece each half metre."""
+# Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, the fewest and the most, by kind of room: measured in
+# Skyrim's own rooms (docs/furnish-while-building.md has the counts). A big home is thinner than a small one.
+FULL = dict(home=(.5, .75), shop=(.45, .85), inn=(.3, .45), hall=(.25, .4), office=(.2, .55), guard=(.2, .4), temple=(.1, .2), store=(.2, .6), works=(.15, .55), hold=(.6, 1.), ring=(.05, .15))
+BIG = (150, .35, .45), (80, .45, .65)                       # a home or a shop of more floor than this
+
+
+def fullness(room, kind='home'):
+    """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor in such a room). A run of goods counts as
+    what it is made of, a piece each half metre."""
     n = sum(max(1, round(t.piece['size'][0] / .5)) if t.piece.get('run') else 1 for t in room.things.values())
-    return n, .5 * room.walked, .75 * room.walked
+    least, most = next(((a, b) for m2, a, b in BIG if room.walked > m2), FULL['home']) if kind == 'home' or kind == 'shop' and room.walked > 80 else FULL[kind]
+    return n, least * room.walked, most * room.walked
 
 
 def plan(room, record, path, px=90):
@@ -537,7 +567,7 @@ def main(argv):
         plan(room, record, argv[argv.index('--plan') + 1])
     for i, w in faults:
         print(f'{i}: {w}')
-    n, least, most = fullness(room)
+    n, least, most = fullness(room, furnish.get('kind') if furnish.get('kind') in FULL else 'home')
     print(f"{record.get('shell') or d.name}: {n:.0f} pieces stand and hang (Skyrim has {least:.0f} to {most:.0f} on this much floor), {len(faults)} faults, {time.time() - t0:.1f} s")
     return 1 if faults else 0
 
