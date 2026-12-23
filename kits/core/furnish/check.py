@@ -5,7 +5,7 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
-import json, sys, time
+import json, re, sys, time
 from math import cos, sin
 from pathlib import Path
 import numpy as np
@@ -204,6 +204,26 @@ class Floors:
         return True
 
 
+# What a player expects to pick up, eat, wear, read or carry off. These are the game's own items, laid as `goods`, never a model of ours.
+LOOSE = set(('bottle book bread broom bucket candlestick cheese cleaver coin coins cup dagger dish fish flagon food fruit goblet hammer hide hides ingot jug knife ladle loaf mallet meat mortar mug '
+             'needle pail pan pelt pestle plate platter pouch purse quill saw scroll scrolls shears spoon sword tankard tongs tool tools tray vase axe bowl').split())
+LAMPS = {'ARGTsoInBowl'}                                   # a bronze oil lamp bedded on its ledge, burning: nobody takes it for a dish
+
+
+def loose(record, furnish):
+    """Models of ours that read as a thing to pick up: [(id, words)]. `fixed` on a `made` row says what holds it to the building."""
+    out = []
+    for r in furnish['things']:
+        got = LOOSE & set(re.findall(r'[a-z]+', f"{r['id']} {r.get('made')}".lower().split(', tried')[0])) if r.get('made') and not r.get('fixed') else ()
+        if got:
+            out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
+    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
+        got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
+        if got and not any(k.startswith(v) for v in LAMPS) and k not in (furnish.get('fixed') or {}):
+            out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
+    return out
+
+
 def check(record, furnish, solids, pieces=None, drawn=None):
     """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
     T = pieces or table()
@@ -232,6 +252,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             how = 'wall' if 'hung' in w else 'floor' if set(ROWS) & set(w) else 'top'
             if 'goods' in T and r.get('goods') and (lies is None or how not in lies):
                 say(r['id'], f"no goods of that kind lie there: {dict(top='on a top', floor='on the floor along a wall', wall='on a wall')[how]} go {', '.join(k for k, v in T['goods'].items() if how in v)}")
+    faults += loose(record, furnish)
     world = Boxes(solids) if drawn is None else Drawn(drawn, solids)
     room, why = lay(record, [r for r in rows if r.get('put')], world, P)
     for i, w in why.items():

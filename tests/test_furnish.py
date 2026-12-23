@@ -157,6 +157,14 @@ class Furnish(unittest.TestCase):
             from furnish.put import OWN
             self.assertTrue(np.allclose(turned(OWN[own], facing(own, (0, 1))), (0, 1)))
 
+    def test_a_made_thing_a_player_would_take_is_sent_back(self):
+        made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
+        self.assertEqual(len(fc.loose({}, made())), 1)
+        self.assertEqual(fc.loose({}, made(fixed='mortared into the shelf')), [])
+        self.assertEqual(fc.loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
+        refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
+        self.assertEqual([i for i, _ in fc.loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
+
 
 if __name__ == '__main__':
     unittest.main()

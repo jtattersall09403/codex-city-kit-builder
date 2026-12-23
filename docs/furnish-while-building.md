@@ -116,4 +116,14 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
 
+## A piece you make
+
+A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.
+
+1. **Look for a held piece first.** Search the table by word, culture and width. Ask on your pull request for a held piece you know of. Write in `made` which ones were tried and what was plainly wrong with them.
+2. **Fixed things only.** A counter, an oven, a loom, an awning, a stone seat. A cup, a jug, a tray, a tool, a hide, a book or food is the game's own item, laid by a `goods` row: nobody can pick up a model of ours. The check sends back a `made` row, or a model of the room, that names such a thing. Where one is truly part of the building, `fixed` says what holds it.
+3. **One study a room.** Generate one picture of the room as it should look, furniture and all, from the room's own words. Take from it how the pieces are made: joints, thickness, wear, how cloth falls. Copy no object from it outright. The picture stays out of the repository.
+4. **Model how it was made.** Boards have thickness, gaps and ends. Joints have pegs or lashings. Dressed stone has chamfered, chipped edges, tool marks and shaped feet, and a seat worn hollow. Cloth sags between its supports, folds over a rail, has a hem and lashings, and no two lengths are the same. A piece someone stands beside takes 600 to 2,500 triangles; one that reads as a box is not done however few it costs.
+5. **Look at it enlarged.** Draw it from standing eyes at 1 m, on four sides, cut each picture into a grid and read every tile: flat faces, sharp edges, stretched grain, floating parts, two pieces through each other. Model again what fails, then look at it in its room.
+
 **Fires.** Never model a flame: write a `fires` row, as `docs/fire-kit.md` says.
