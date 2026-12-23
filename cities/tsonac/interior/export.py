@@ -18,6 +18,7 @@ sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE.parents[1])]
 WORK = ROOT.parent / 'work/tsonac'
 os.environ.setdefault('NIFLY', str(ROOT.parent / 'work/nifly'))
 (ROOT / 'work/scratch').mkdir(parents=True, exist_ok=True)            # the model writer is compiled there
+from interior import needs
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
@@ -165,7 +166,7 @@ def main(out=WORK / 'draft'):
     laid = {n: f() for n, f in ROOMS.items()}
     pieces, seen, where = {}, {}, {}
     for n, r in laid.items():
-        for key, *_ in r.items:
+        for key, *_ in [*r.items, *getattr(r, 'other', {}).get('put', [])]:
             p = r.pieces[key]
             k = name_of(key)
             h = digest(p)
@@ -204,6 +205,11 @@ def main(out=WORK / 'draft'):
             x, y, z, a = d['position']
             rows.append(dict(mesh=d['base'], type='DOOR', slot=d['slot'], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-(a + pi) % (2 * pi), 5), scale=1, section=f'Tsonac/{n}'))
         rec['refs'] = [dict(id=f"tsonac/{hashlib.sha1(f'{n}/{i}/{q['mesh']}'.encode()).hexdigest()[:16]}", **q) for i, q in enumerate(rows)]
+        if hasattr(r, 'other'):                            # what goes and what comes when the room changes state
+            o = r.other
+            rec['states'] = [dict(id=o['id'], now=o['now'], takes=[f['id'] for f, (key, *_) in zip(rec['refs'], r.items) if key.split('-')[0] in o['gone']],
+                                  puts=[dict(mesh=where[n, key], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-a, 5), scale=1) for key, x, y, z, a in o['put']])]
+        needs.mark(n, rec)
         cost['lights'] = len(rec['lights'])
         counts['perRoom'][n] = dict(cost, mostLightsAtOneSpot=rec['mostLightsAtOneSpot'], faults=len(rec['faults']))
         (DRAFT / n).mkdir(parents=True, exist_ok=True)

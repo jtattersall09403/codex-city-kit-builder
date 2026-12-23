@@ -685,8 +685,8 @@ def fascia(n, z0=3.0, z1=3.66, m='wave'):
     p.strip('trim', B[m], 0, L, [(0, z0 + .06), (0, z0 + .06 + h)])
     if h == B[m][2]:
         _paint(p, m, 0, L, z0 + .06)
-    p.box('slab', 0, -.06, z0 - .02, L, .10, z0 + .06, .015, 'xXY')
-    p.box('slab', 0, -.08, z0 + .06 + h, L, .12, z1 + .012, .02, 'xXY')
+    p.box('slab', 0, -.06, z0 - .02, L, .10, z0 + .06, .015)
+    p.box('slab', 0, -.08, z0 + .06 + h, L, .12, z1 + .012, .02)
     p.solid(0, -.05, z0, L, .1, z1)
     return p
 
@@ -971,6 +971,27 @@ def breach(st, n=4, ph=0, h=4.0, st2=None, w=2.1, up=2.7, thick=.9):
     p.solid(0, 0, 0, x0, thick, h)
     p.solid(x1, 0, 0, L, thick, h)
     p.solid(x0, 0, up * .86, x1, thick, h)
+    return p
+
+
+def cutfill(n=4, w=2.62, up=2.95, y=.24, thick=.42):
+    """The broken wall made good: courses of new squared stone, each fitted to the last, filling the masons' breach from side to side."""
+    p = Piece(f'CutFill-{n}')
+    g = p.rng
+    c, z, k = n * U / 2, 0., 0
+    while z < up - .05:
+        h = min(up - z, g.uniform(.30, .44))
+        x = c - w / 2
+        while x < c + w / 2 - .05:
+            q = min(c + w / 2 - x, g.uniform(.48, .86))
+            if c + w / 2 - x - q < .3:
+                q = c + w / 2 - x
+            o, t = g.uniform(0, .025), g.uniform(.86, 1.)
+            p.box('ashlar', x, y - o, z, x + q, y + thick + o, z + h, .018, tint=(t, t, t * .98))
+            x += q
+        z += h
+        k += 1
+    p.solid(c - w / 2, y, 0, c + w / 2, y + thick, up)
     return p
 
 
@@ -1304,6 +1325,6 @@ def lantern(drop=.9):
 
 
 MAKERS = {'_style': style, 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
-          **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
+          **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
                                   ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}

@@ -36,13 +36,13 @@
 "size":[1.59,1.097]}],
 "reserves":[{"id":"berth-1","role":"berth","position":[0.535,1.141,0.0,4.7124],
 "extent":[2.1,0.95,1.3],
-"built":false},
+"built":false,"sleeper":"stall-keepers"},
 {"id":"berth-2","role":"berth","position":[14.094,4.253,0.0,1.5708],
 "extent":[2.1,0.95,1.3],
-"built":false},
+"built":false,"sleeper":"stall-keepers"},
 {"id":"children-east","role":"berth","position":[13.623,0.503,0.0,0.0],
 "extent":[1.829,0.823,0.6],
-"built":false},
+"built":false,"sleeper":"*children of the stall keepers"},
 {"id":"berth-1-wake","role":"wake","position":[1.36,1.141,0.0,4.7124],
 "extent":[0.6,0.6,1.86],
 "built":false},
@@ -240,4 +240,5 @@
 {"id":"tsonac/62023fedbe3ac1e1","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/MarketHomes.2","position":[255.99,416.22,0.0],
 "yaw":6.28278,"scale":1,"section":"Tsonac/MarketHomes"},
 {"id":"tsonac/e9106de1c04f0ab8","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/MarketHomes.1","position":[767.97,416.22,0.0],
-"yaw":6.28278,"scale":1,"section":"Tsonac/MarketHomes"}]}
+"yaw":6.28278,"scale":1,"section":"Tsonac/MarketHomes"}],
+"serves":[]}

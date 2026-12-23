@@ -29,7 +29,9 @@ def main():
     for name, *view in pick:
         t = time.time()
         try:
-            r = ROOMS[name]()
+            r = ROOMS[name.removesuffix('+other')]()
+            if name.endswith('+other'):                    # the room in its other state, e.g. Xanmeer+other/cut
+                r.items = [i for i in r.items if i[0].split('-')[0] not in r.other['gone']] + r.other['put']
         except (ValueError, KeyError) as e:
             print(name, 'NOT LAID', type(e).__name__, e)
             continue

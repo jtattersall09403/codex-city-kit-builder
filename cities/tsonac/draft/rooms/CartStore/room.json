@@ -9,11 +9,13 @@
 "checks":{"clear-floor":[3.657,1.463,0.0],
 "door-1":[3.657,0.54,0.0]},"routes":{},"views":{"door":[[3.657,0.457,1.62],[1.463,3.84,1.25],18],
 "back":[[6.583,2.743,1.62],[0.549,1.463,1.25],18]},"uses":[{"use":"store","at":[3.566,3.594,0.0],
-"size":[2.743,1.773]},
+"size":[2.743,1.773],
+"serves":["caravan"]},
 {"use":"store 2","at":[6.016,0.594,0.0],
 "size":[2.23,1.006]},
 {"use":"work","at":[3.657,0.988,0.0],
-"size":[1.829,2.047]}],
+"size":[1.829,2.047],
+"serves":["caravan"]}],
 "reserves":[{"id":"clear-floor","role":"work station","position":[3.657,1.463,0.0,3.1416],
 "extent":[1.829,1.097,0.2],
 "built":false},
@@ -105,4 +107,5 @@
 {"id":"tsonac/6709002c23da552e","mesh":"ARGTsoInBowl17","type":"STAT","slot":null,"position":[479.997,9.8,136.5],
 "yaw":-0.0,"scale":1,"section":"Tsonac/CartStore"},
 {"id":"tsonac/d9556d1b1c2e2bdc","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/CartStore.1","position":[255.99,-32.2,0.0],
-"yaw":3.14178,"scale":1,"section":"Tsonac/CartStore"}]}
+"yaw":3.14178,"scale":1,"section":"Tsonac/CartStore"}],
+"serves":["caravan"]}

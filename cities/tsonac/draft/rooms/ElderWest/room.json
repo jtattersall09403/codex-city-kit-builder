@@ -31,13 +31,13 @@
 "size":[1.773,1.28]}],
 "reserves":[{"id":"berth-1","role":"berth","position":[0.535,1.187,0.0,4.7124],
 "extent":[2.1,0.95,1.3],
-"built":false},
+"built":false,"sleeper":"elders"},
 {"id":"writing-ledge","role":"write station","position":[1.554,4.343,0.0,3.1416],
 "extent":[1.28,0.823,0.9],
 "built":false},
 {"id":"second-bed","role":"berth","position":[1.966,0.503,0.0,0.0],
 "extent":[1.371,0.823,0.6],
-"built":false},
+"built":false,"sleeper":"*kin of the elder"},
 {"id":"hearth-side","role":"cook station","position":[5.349,2.834,0.0,1.5708],
 "extent":[1.28,0.823,0.4],
 "built":false},
@@ -184,4 +184,5 @@
 {"id":"tsonac/d349a9a30c4a44d9","mesh":"ARGTsoInBowl17","type":"STAT","slot":null,"position":[9.8,95.998,136.5],
 "yaw":-0.0,"scale":1,"section":"Tsonac/ElderWest"},
 {"id":"tsonac/7466914051f9d894","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/ElderWest.1","position":[736.19,63.98,0.0],
-"yaw":1.57059,"scale":1,"section":"Tsonac/ElderWest"}]}
+"yaw":1.57059,"scale":1,"section":"Tsonac/ElderWest"}],
+"serves":[]}

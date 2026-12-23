@@ -43,6 +43,12 @@ class Room:
         self.items.append((p.key, round(x * U, 4), round(y * U, 4), round(z, 4), round(a % (2 * pi), 5)))
         return p
 
+    def make(self, kind, args, x, y, z=0., a=0., /, **kw):
+        """A piece of the room's other state: made and kept, with where it would stand, but not standing now."""
+        p = self.makers[kind](*args, **kw)
+        self.pieces.setdefault(p.key, p)
+        return p.key, round(x * U, 4), round(y * U, 4), round(z, 4), a
+
     def level(self, i, j):
         return self.zones[self.cell[int(i), int(j)]].get('z', 0.)
 

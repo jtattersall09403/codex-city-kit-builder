@@ -25,10 +25,10 @@
 "size":[1.097,1.681]}],
 "reserves":[{"id":"berth-1","role":"berth","position":[0.535,1.141,3.66,4.7124],
 "extent":[2.1,0.95,1.3],
-"built":false},
+"built":false,"sleeper":"gam-meesh"},
 {"id":"second-bed","role":"berth","position":[4.023,0.503,3.66,0.0],
 "extent":[1.829,0.823,0.6],
-"built":false},
+"built":false,"sleeper":"*kin of Gam-Meesh"},
 {"id":"berth-1-wake","role":"wake","position":[1.36,1.141,3.66,4.7124],
 "extent":[0.6,0.6,1.86],
 "built":false},
@@ -186,4 +186,5 @@
 {"id":"tsonac/0f82e93273b83e57","mesh":"ARGTsoInBowl17","type":"STAT","slot":null,"position":[224.0,9.8,392.7],
 "yaw":-0.0,"scale":1,"section":"Tsonac/GamMeeshHouse"},
 {"id":"tsonac/0a427203357c783e","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/GamMeeshHouse.1","position":[255.99,-32.2,0.0],
-"yaw":3.14178,"scale":1,"section":"Tsonac/GamMeeshHouse"}]}
+"yaw":3.14178,"scale":1,"section":"Tsonac/GamMeeshHouse"}],
+"serves":[]}

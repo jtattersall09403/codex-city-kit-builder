@@ -32,7 +32,7 @@ UNDERFOOT = dict(
     HighWatch=dict(A='cobble'), MasonWest=dict(A='cobble', C='boards', D='boards'), MasonEast=dict(A='dressed', B='earth', C='earth'), QuarryHouse=dict(A='earth'),
     GamMeeshHouse=dict(A='cobble', B='boards'), QuarryBunks=dict(A='cobble'), HuntersHouse=dict(A='earth', B='boards'), SmokeHouse=dict(A='earth'), CartStore=dict(A='cobble'),
     Wheelwright=dict(A='boards'), RaftStore=dict(A='cobble', V='cobble'), CarversYard=dict(A='dressed'), CaravanHouse=dict(B='boards', C='boards'),
-    QuayHouse=dict(A='dressed', C='boards', D='boards', W='boards'), SapSeller=dict(A='boards', C='earth'), FruitReturn=dict(A='cobble'),
+    QuayHouse=dict(A='dressed', C='boards', D='boards', W='boards', E='boards'), SapSeller=dict(A='boards', C='earth'), FruitReturn=dict(A='cobble'),
     CarversHomes=dict(A='earth', B='dressed', C='boards', D='boards'), MarketHomes=dict(A='earth', B='boards'), LowWatch=dict(A='dressed'))
 
 
@@ -144,6 +144,8 @@ BBBBAAAAAA
     r.berth(1, 2, 'n', .4)
     r.use('sell', 7, 1.1, 8.8, 1.9, 'n', fill=0, who='Akeeta-Sul', id='behind-counter')
     r.use('teach', 2, 3.4, 4.6, 5.6, 'e', h=.4, fill=0, who='Akeeta-Sul and the pupil', id='teaching-mat')
+    r.use('write', 4.4, 7.0, 6.2, 7.9, 's', h=.9, who='members of the order', id='order-table')
+    r.use('keep', 7.2, 7.2, 8.3, 7.9, 's', h=.8, who='members of the order', id='order-chest')
     r.bare(1, 6, 'n', 1, 'banner of the Sisei-Xul')
     eye(r, 'door', 9.2, 5.6, 1.5, 4)
     eye(r, 'mat', 7.4, 3.4, 1, 4.6)
@@ -266,6 +268,7 @@ AAAAAACCCC
     r.berth(6, 4, 'w', -.75)
     r.use('write', 7.2, .75, 8.8, 1.6, 'n', h=.9, fill=0, who='the elder', id='writing-seat')
     r.use('eat', 1.4, 3.4, 3.4, 4.6, 's', h=.8, who='the household', id='low-table')
+    r.use('keep', .1, 2.2, .8, 3.3, 'e', h=.8, who='the elder who keeps the law', id='stolen-goods-chest')
     r.bare(0, 4, 'w', 1, 'calendar cords')
     eye(r, 'door', .6, 1.0, 5.6, 3.6)
     eye(r, 'ledge', 9.5, 2.5, 7, .2)
@@ -551,7 +554,7 @@ def Wheelwright():
     r.free('table', (.8, .6, .7), 3.8, 2.0, 90)
     r.fit('bench', (2,), 0, 3, 'n', d=.62, h=.84, dx=.0)
     r.use('work', 1.4, .2, 3.6, 1.3, 'n', h=.2, fill=0, who='the wheelwright', id='axle-side')
-    r.use('store', 4.2, 3, 5.6, 3.9, 's', who='the wheelwright', id='hubs-and-felloes')
+    r.berth(3, 3, 'n', .55, 'the wheelwright')
     r.use('craft', .1, .9, .9, 1.9, 'e', h=1., who='the wheelwright', id='shaving-horse')
     r.bare(2, 3, 'n', 1, 'spokeshaves')
     eye(r, 'door', 5.4, .5, 1, 3.2)
@@ -560,12 +563,12 @@ def Wheelwright():
 
 @room
 def RaftStore():
-    """The raft-master's store, tall and narrow. Poles and paddles stand below; a stair climbs to an open rope loft with its own
-    window over the cart pass."""
+    """The raft-master's store, tall and narrow. Poles and paddles stand below, with a bed under the loft for the one who calls the
+    worm; a stair climbs to the raft-master's own bed among the ropes, open to the store and with a window over the cart pass."""
     r = new('RaftStore', '''
 AAAA
 AAAA
-VVVV
+AAVV
 VVVV
 VVVV
 VVVV
@@ -573,7 +576,7 @@ VVVV
     u = new('RaftStore', '''
 AAAA
 AAAA
-VVVV
+AAVV
 VVVV
 VVVV
 VVVV
@@ -582,16 +585,19 @@ VVVV
     u.mark(3, 5, 'n', 'light', 'slot', w=.6, z0=1.2, h=.9)
     u.mark(0, 1, 'w', 'light', 'slot', w=.6, z0=1.2, h=.9)
     u.shell()
-    r.free('fascia', (2,), 0, 4, 0, z=0, z0=2.42, z1=2.97, m='fret')
-    r.free('fascia', (2,), 2, 4, 0, z=0, z0=2.42, z1=2.97, m='fret')
+    r.free('fascia', (2,), 0, 3, 0, z=0, z0=2.36, z1=2.97, m='fret')
+    r.free('fascia', (1,), 2, 3, 90, z=0, z0=2.36, z1=2.97, m='fret')
     s = r.free('steps', (2.97, 1.3), 2.53, 4, 0, z=2.97, tread=.235, rise=.2286)
     r.free('stairwall', (round(s.run, 3), 2.97), 2.18, 4, 0, z=2.97, foot=.7)
-    u.free('parapet', (2,), 0, 4.2, 0)
-    u.use('store', .1, 4.7, 1, 5.9, 'e', who='the raft-master', id='rope-coils')
-    eye(u, 'loft', 3.2, 4.6, .6, 1)
+    u.free('parapet', (2,), 0, 3.2, 0)
+    u.berth(0, 3, 'w', .6, 'the raft-master')
+    u.use('store', 1.3, 5.2, 2.3, 5.9, 's', who='the raft-master', id='rope-coils')
+    eye(u, 'loft', 3.7, 5.7, .3, 3.6, tz=.9)
     r.stack(u, z=2.97)
-    r.use('store', .1, 3.1, .9, 4.5, 'e', who='the raft-master', id='poles-and-paddles')
+    r.berth(0, 5, 'n', .05, 'the one who calls the worm')
+    r.use('store', .1, 1.9, .9, 3.5, 'e', who='the raft-master', id='poles-and-paddles')
     eye(r, 'door', .7, 1.4, 3.2, 5, tz=1.7)
+    eye(r, 'corner', .8, 2.2, 2.1, 3.1, tz=2.5, lens=35)
     return r
 
 
@@ -614,7 +620,7 @@ def CarversYard():
 @room
 def CaravanHouse():
     """The caravan owners' house. The ledger stands on a raised stone desk facing the door; families of the guards eat at the long
-    hearth behind; the owners sleep above, and grieve in a small room with a shut screen."""
+    hearth behind; the owners sleep above, and a dead guard's family has the small room beside them."""
     r = new('CaravanHouse', box(9, 6), dict(A=Z('inn', 'plank', 3.05)))
     u = new('CaravanHouse', '''
 BBBBCCCC
@@ -637,13 +643,14 @@ BBBBBBBB
     r.bare(0, 4, 'w', 1, 'route cords')
     u.mark(3, 3, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)
-    u.berth(0, 3, 'w', -.6)
-    u.berth(5, 4, 'n', .55)
-    u.fit('bench', (2,), 7, 2, 's', dx=0, out=.17)
-    u.use('sit', 5, 2.8, 7.6, 3.8, 'n', h=.4, fill=0, who='the bereaved', id='mourning-room')
+    u.berth(0, 2, 'w', .65, 'an owner')
+    u.berth(0, 0, 'w', .15, 'an owner')
+    u.berth(4, 4, 'n', .25, 'a dead guard’s widow')
+    u.berth(7, 4, 'e', .05, 'the widow’s child')
+    u.use('sit', 4.9, 2.4, 6.4, 3.7, 'n', h=.4, fill=0, who='the bereaved', id='mourning-room')
     eye(u, 'upper', 3.5, .7, .4, 4.6)
     r.stack(u)
-    eye(r, 'door', 3.8, .6, 8, 4)
+    eye(r, 'door', 1.6, .8, 6.4, 5.2)
     eye(r, 'hearth', .9, 5.2, 7.4, 3)
     return r
 
@@ -651,8 +658,8 @@ BBBBBBBB
 @room
 def QuayHouse():
     """The lodging house over the quay. Two halls under one ridge of painted beams: a service counter and great hearth on the hill
-    side, long tables by the lattice windows. Up the stone stair a landing with a bench, the keeper's bed, and the rented room, which
-    crosses the water stair to the next house."""
+    side, long tables by the lattice windows. Up the stone stair the keeper sleeps behind a reed wall on the landing, a visitor's room
+    looks on the street, and the buyers from Thorn hold the long room that crosses the water stair."""
     r = new('QuayHouse', box(10, 7), dict(A=Z('inn', 'plank', 3.05)))
     u = new('QuayHouse', '''
 ....CCCC
@@ -661,13 +668,13 @@ def QuayHouse():
 ....CCCC
 ....CCCC
 WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
+WWWWWWEE
+WWWWWEEE
+WWWWWEEE
 WWWWDDDD
 WWWWDDDD
 WWWWDDDD
-'''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('lined', 'pole', 2.8), W=Z('lined', 'pole', 2.8)))
+'''.replace('.', ' '), dict(C=Z('lined', 'mat', 2.7), D=Z('home', 'pole', 2.8), W=Z('home', 'pole', 2.8), E=Z('home', 'pole', 2.8)))
     r.mark(6, 6, 'n', 'niche', 'shelf', n=2)
     r.flight(u, 0, 1, 2, 4, 'n', open='r', tread=.235)
     start(r)
@@ -681,18 +688,25 @@ WWWWDDDD
     r.use('sell', 5.4, 5.5, 8, 6.4, 's', fill=0, who='the innkeeper', id='behind-counter')
     r.use('eat', 6.6, 1.0, 8.6, 2.2, 'n', h=.8, who='guests', id='table-south')
     r.use('store', 9, 4.4, 9.9, 6, 'w', who='the innkeeper', id='barrels')
+    r.use('cook', 3.3, 4.5, 5.0, 5.3, 'n', fill=0, who='the innkeeper and guests', id='hearth-pot')
     r.bare(9, 6, 'e', 1, 'smoked fish')
     u.mark(4, 6, 'n', 'opening', n=2, w=1.22, h=2.2, kind='arch')
     u.mark(7, 10, 'e', 'light', w=.8, z0=1.5, h=.8)
     u.mark(4, 9, 'w', 'light', w=.8, z0=1.5, h=.8)
     u.mark(3, 2, 'e', 'opening', n=2, w=1.22, h=2.2)
+    u.mark(4, 4, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)
-    u.berth(5, 11, 'n', .4, 'the renter')
-    u.berth(6, 0, 's', -.85)
-    u.use('store', 6.9, 7.3, 7.9, 8.5, 'w', who='the renter', id='rental-chest')
-    u.use('sit', 6.2, 4.3, 7.8, 5.6, 'w', h=.6, who='guests', id='landing-seat')
-    u.use('store', 5.6, 1.9, 7, 2.75, 's', who='the innkeeper', id='keeper-chest')
-    eye(u, 'rent', 4.6, 7.5, 7.2, 11.6)
+    u.berth(5, 11, 'n', .4, 'a buyer from Thorn')
+    u.berth(7, 9, 'e', -.35, 'a buyer from Thorn')
+    u.berth(6, 0, 's', -.85, 'the renter')
+    u.berth(7, 5, 'e', .15, 'the innkeeper')
+    u.use('store', 4.1, 8.9, 5, 10.2, 'e', who='the buyers from Thorn', id='sample-chests')
+    u.use('store', 6.4, 2.05, 7.7, 2.75, 's', who='the renter', id='rental-chest')
+    u.use('sit', 3.0, 5.4, 4.5, 6.4, 'w', h=.6, fill=0, who='guests', id='landing-seat')
+    u.use('store', 5.2, 3.1, 6.2, 3.8, 'n', who='the innkeeper', id='keeper-chest')
+    eye(u, 'thorn', 4.6, 7.5, 7.2, 11.6)
+    eye(u, 'rent', 4.4, 2.6, 7.6, .4)
+    eye(u, 'keeper', 5.35, 3.35, 7.7, 5.4)
     eye(u, 'landing', 2.6, 3.4, 7.6, 6.2)
     r.stack(u)
     eye(r, 'door', 4.2, .6, 6.6, 6)
@@ -861,14 +875,14 @@ AAAAAAWWWWBBBBBB
 
 @room
 def LowWatch():
-    """The Thorn gate's watch. A plain square room round a covered cistern, a stone bench for the relief, a bed for whoever loses
-    the toss."""
+    """The Thorn gate's watch. A plain square room round a covered cistern, a stone bed each for the two who have the night,
+    one by the cistern and one by the gate lamp."""
     r = new('LowWatch', box(6, 6), dict(A=Z('watch', 'slab', 3.05)))
     r.mark(5, 2, 'e', 'niche', 'lamp')
     start(r)
     r.free('basin', (1.7, 1.4, .66), 3.9, 4.6)
     r.fit('bunk', (2,), 5, 1, 'e', dx=-.2)
-    r.fit('bench', (2,), 0, 5, 'n', dx=0)
+    r.fit('bunk', (2,), 1, 5, 'n', dx=-.9)
     r.use('eat', 2.2, 1.3, 3.4, 2.3, 'w', h=.8, who='the watch', id='dice-table')
     r.use('guard', .1, .1, 1, .9, 'n', h=1.4, who='the watch', id='spears')
     r.bare(0, 1, 'w', 1, 'orders')
@@ -929,6 +943,8 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     q = B['Xanmeer']['doors'][0]
     r.doors = [dict(id=q['id'], hinge=q['hinge'], at=[23, 8, 'e'], wall='E', centre=q['centre'], yaw=q['yaw'], leaves=2)]
     r.stack(low, -4, 1, z=-DOWN)
+    # The masons' cut once the elders have it closed: fitted stone in the broken wall, the sawn block and the spoil gone.
+    r.other = dict(id='masons-cut', now='open', gone=('Block', 'Heap'), put=[r.make('cutfill', (4,), 13 - 4, 6 + 1, -DOWN)])
     r.gates = [dict(id='masons-gate', model=r.gate, note='A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.')]
     eye(r, 'door', 22.4, 8, 6, 8)
     eye(r, 'well', 9.6, 12.9, 2, 14.6, tz=.3)

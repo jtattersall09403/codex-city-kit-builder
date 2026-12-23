@@ -172,7 +172,7 @@ def velothi(seed=151):
 def timber():
     """The town's indoor timber by the shared recipe: a brown jungle hardwood, adzed, a little smoked, never oiled."""
     from . import wood
-    return wood.timber(wood.Wood(base=(110, 76, 48), grey=.30, smoke=.12, wear=.45, checks=.55, knots=4., tool='adze', seed=17))
+    return wood.timber(wood.Wood(base=(122, 94, 66), grey=.30, smoke=.12, wear=.45, checks=.55, knots=4., tool='adze', seed=17))
 
 
 SHEETS = dict(ashlar=ashlar, rubble=rubble, flags=flags, slab=slab, basalt=basalt, plaster=plaster, rock=rock, ivory=ivory,
