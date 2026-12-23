@@ -16,7 +16,7 @@ from shapely import Polygon, LineString, Point
 from lean import Mesh, axes, Z
 from sleeper_maps import TRIM, CARVE, WOOD
 
-CORNICE, FRIEZE, FILLET, PLINTH = .36, .62, .13, .46
+CORNICE, FRIEZE, FILLET, PLINTH = .34, .78, .14, .46
 WALL_T = .5
 DOOR = (1.24, 2.36)          # clear opening
 LEAF = (1.20, 2.32, .09)
@@ -179,7 +179,7 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
         h = .34
         band(m, E, x0 - ext0 * .06, x1 + ext1 * .06, R - CORNICE - h, h, frieze, .06, y)
         low = R - CORNICE
-    course(m, E, x0 - ext0 * .24, x1 + ext1 * .24, low, CORNICE, .24, .62, CAP, y=y, lens=(.9, 1.7))
+    course(m, E, x0 - ext0 * .16, x1 + ext1 * .16, low, CORNICE, .16, .54, CAP, y=y, lens=(1.0, 2.0))
 
 
 def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.34, y=.02, hit=True):

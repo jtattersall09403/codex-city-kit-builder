@@ -14,13 +14,13 @@ from scipy import ndimage as nd
 from lean import Trim
 from lean_maps import noise, blocks, finish, sat, step, mix, blur
 
-STONE = np.array((158, 146, 124.))
-PALE = np.array((186, 174, 150.))
-DARK = np.array((92, 86, 74.))
+STONE = np.array((190, 172, 142.))
+PALE = np.array((216, 200, 170.))
+DARK = np.array((104, 92, 74.))
 MOSS = np.array((84, 92, 44.))
-RED = np.array((158, 62, 40.))
-TEAL = np.array((58, 118, 100.))
-CREAM = np.array((196, 180, 146.))
+RED = np.array((184, 58, 34.))
+TEAL = np.array((40, 128, 112.))
+CREAM = np.array((222, 200, 156.))
 
 # metres from the top of the 4 m sheet
 _ROWS = dict(frieze=.62, fret=.34, red=.13, teal=.11, stone=.60, stone2=.60, stair=.47, cap=.42, glyph=.50)
@@ -44,7 +44,7 @@ CARVE = dict(portal=(.05, .05, 4.25, 3.85), lintel=(.05, 3.95, 5.65, 5.15), pier
 WOOD = dict(board0=(0, .25), board1=(.25, .5), board2=(.5, .75), board3=(.75, 1.), beam=(1.0, 1.32), rope=(1.32, 1.42), end=(1.42, 1.70), weave=(1.70, 2.0))
 
 
-def stone_field(n, span, seed, ident, dist, joint=.014, bevel=.03, tone=.13, moss=.35, base=STONE, rough=.0035, wear=1.):
+def stone_field(n, span, seed, ident, dist, joint=.009, bevel=.022, tone=.11, moss=.35, base=STONE, rough=.0035, wear=1.):
     r = np.random.default_rng(seed)
     k = ident.max() + 1
     big, mid, fine = noise(n, 1.9, seed + 5, 1, 24), noise(n, 1.5, seed + 6, 8, 160), noise(n, .8, seed + 7, 60)
@@ -86,7 +86,7 @@ def wall(out, wet=False, n=2048):
 
 def flags(out, n=1024):
     ident, dist, U, V = blocks(n, 4., [.62, .48, .70, .55, .58, .66, .41], (.55, 1.35), 51, warp=.02)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.012, bevel=.035, moss=.12, base=np.array((132, 118, 99.)), rough=.0026, tone=.12)
+    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.012, bevel=.035, moss=.12, base=np.array((164, 144, 118.)), rough=.0026, tone=.07)
     big = noise(n, 2.0, 68, 1, 14)
     wet = step(-.5, .9, big + .5 * (1 - body))
     rgb = rgb * (1 - .30 * wet)[..., None]
@@ -96,7 +96,7 @@ def flags(out, n=1024):
 
 def roof(out, n=1024):
     ident, dist, U, V = blocks(n, 4., [.8, .8, .8, .8, .8], (1.1, 2.1), 71, warp=.012)
-    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.010, bevel=.02, moss=.30, base=np.array((143, 133, 114.)), rough=.003, tone=.08)
+    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.010, bevel=.02, moss=.30, base=np.array((172, 158, 134.)), rough=.003, tone=.08)
     big = noise(n, 2.0, 88, 1, 12)
     wet = step(.1, 1.3, big)
     rgb = rgb * (1 - .30 * wet)[..., None]
@@ -254,7 +254,7 @@ def trim(out, n=2048):
     big, mid, fine = noise(n, 1.8, 161, 1, 20)[:m], noise(n, 1.4, 162, 8, 180)[:m], noise(n, .8, 163, 60)[:m]
     y = np.arange(m)[:, None] / k                 # 0..0.29 tread from back to nosing, then riser
     h = mid * .0022 + fine * .0007 + big * .002
-    c = np.array((140, 127, 107.)) * (1 + .07 * big + .06 * mid + .045 * fine)[..., None]
+    c = np.array((204, 186, 156.)) * (1 + .07 * big + .06 * mid + .045 * fine)[..., None]
     nose = np.exp(-((y - .28) / .028) ** 2)
     c = mix(c, PALE * 1.05, (nose * sat(.65 + .3 * mid)) * .55)
     back = np.exp(-(y / .05) ** 2) + np.exp(-((y - .47) / .035) ** 2)
@@ -548,7 +548,18 @@ def glow(out, n=256):
     Image.fromarray(np.rint((np.array((255, 150, 60.)) * sat(light)[..., None]).clip(0, 255)).astype('u1')).save(out / 'glow_g.png')
 
 
-ALL = dict(wall=wall, wallwet=lambda o: wall(o, True), flags=flags, roof=roof, trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow)
+def soil(out, n=1024):
+    """Dark leaf mould with moss and small stones, for beds and root rings."""
+    big, mid, fine = noise(n, 1.8, 701, 1, 16), noise(n, 1.3, 702, 8, 160), noise(n, .7, 703, 60)
+    ident, dist, U, V = blocks(n, 3., [.11, .14, .09, .12, .10, .13, .12, .10, .14, .15] * 2 + [.6], (.08, .2), 705, warp=.05)
+    st = step(.01, .03, dist) * (noise(n, 1.5, 706, 6, 60) > 1.0)
+    c = np.array((92, 74, 48.)) * (1 + .12 * big + .16 * mid + .12 * fine)[..., None]
+    c = mix(c, np.array((86, 104, 40.)) * (1 + .15 * fine)[..., None], sat(big * .6 + mid * .4 + .15) * .8)
+    c = mix(c, STONE * .7, st * .7)
+    finish('soil', out, mid * .012 + fine * .004 + st * .02, c, .10, 3.)
+
+
+ALL = dict(wall=wall, wallwet=lambda o: wall(o, True), flags=flags, roof=roof, trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
 
 
 def bake(out, only=None):

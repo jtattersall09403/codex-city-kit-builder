@@ -1,5 +1,5 @@
 """Put a concept view and our render of the same view on one grid.
-`python tsx_compare.py East [render.jpg] [cols rows]` writes work/ts/cmp/East-<row><col>.jpg: concept left, ours right."""
+`python ts_compare.py East [render.jpg] [cols rows]` writes work/ts/cmp/East-<row><col>.jpg: concept left, ours right."""
 import sys
 from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw

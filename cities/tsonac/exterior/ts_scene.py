@@ -1,10 +1,10 @@
-"""Build, shade and store the scene the renderer reads. `python tsx_scene.py [--land]` (land and jungle are cached)."""
+"""Build, shade and store the scene the renderer reads. `python ts_scene.py [--land]` (land and jungle are cached)."""
 import sys, time, json, pickle
 from pathlib import Path
 import numpy as np
-import tsx_build as B
+import ts_build as B
 from lean import Mesh, shade
-import tsx_preview as V
+import ts_preview as V
 
 OUT = B.HERE.parents[2] / 'work/ts'
 
@@ -29,6 +29,7 @@ def main():
     built = [m for k, m in c.mesh.items() if k != 'Leaf'] + [place_doors(c)]
     cache = OUT / 'nature.pkl'
     if '--land' in sys.argv or not cache.exists():
+        V.leaf_maps(OUT / 'maps')
         land = V.terrain(B.land)
         nature = V.scene(c, B.land)
         cache.write_bytes(pickle.dumps([land, *nature]))

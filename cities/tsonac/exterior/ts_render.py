@@ -1,4 +1,4 @@
-"""blender -b -P tsx_render.py -- OUTDIR VIEW[,VIEW] [width] [samples] [clay] [dusk]
+"""blender -b -P ts_render.py -- OUTDIR VIEW[,VIEW] [width] [samples] [clay] [dusk]
 Every render shows the exported triangles, game-size maps and vertex colours; only the light is Blender's."""
 import bpy, sys, json, os
 from math import atan, radians
@@ -52,7 +52,7 @@ def material(name, group):
         if name in ('land', 'rock', 'bark'):
             n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=60, rock=6, bark=14)[name]; n.inputs['Detail'].default_value = 8
             r = N.new('ShaderNodeValToRGB')
-            cols = dict(land=((.035, .05, .015, 1), (.12, .10, .055, 1)), rock=((.05, .06, .03, 1), (.23, .21, .18, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
+            cols = dict(land=((.035, .05, .015, 1), (.12, .10, .055, 1)), rock=((.035, .045, .018, 1), (.15, .135, .11, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
             r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = cols
             r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .35, .7
             L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], mul.inputs[6])
@@ -106,10 +106,10 @@ sky.sky_type = 'NISHITA'; sky.sun_disc = False
 sky.sun_elevation = radians(4 if dusk else 38); sky.sun_rotation = radians(100)
 sky.air_density = 1.3; sky.dust_density = 2.5
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
-bg.inputs[1].default_value = .10 if dusk else .17
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 3.6; sun.color = (1, .88, .70); sun.angle = .02
+bg.inputs[1].default_value = .10 if dusk else .22
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 5.2; sun.color = (1, .86, .66); sun.angle = .02
 so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
-so.rotation_euler = Vector((-.62, .38, -.80)).to_track_quat('-Z', 'Y').to_euler()
+so.rotation_euler = Vector((-.55, .50, -.62)).to_track_quat('-Z', 'Y').to_euler()
 if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
         l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 95; l.color = (1, .56, .22); l.shadow_soft_size = .12
@@ -124,7 +124,7 @@ S.view_settings.exposure = float(os.environ.get('EV', 0))
 S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 90
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); S.collection.objects.link(co); S.camera = co
 cam.clip_end = 2000
-V = json.loads((HERE / 'tsx_views.json').read_text())
+V = json.loads((HERE / 'ts_views.json').read_text())
 for v in views:
     eye, at, lens = V[v][:3]
     asp = V[v][3] if len(V[v]) > 3 else 1.5

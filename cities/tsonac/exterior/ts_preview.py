@@ -81,7 +81,12 @@ def fern(m, base, r, seed, red=False):
         p0, p1, p2 = b, b + d * r * .5 + Z * rise, b + d * r + Z * rise * .55
         c = (1.5, .32, .30) if red else (.8, 1.05, .6)
         for (p, q, v0, v1, w0, w1) in ((p0, p1, 1, .5, .3, 1), (p1, p2, .5, 0, 1, .15)):
-            m.poly('blade', [p - s * w0, p + s * w0, q + s * w1, q - s * w1], [(0, v0), (1, v0), (1, v1), (0, v1)], (d * .3 + Z), np.array(c) * g.uniform(.7, 1.1))
+            Q = [p - s * w0, p + s * w0, q + s * w1, q - s * w1]
+            uv = [(0, v0), (1, v0), (1, v1), (0, v1)]
+            n = np.cross(Q[1] - Q[0], Q[2] - Q[0]); n /= np.linalg.norm(n)
+            if n[2] < 0:
+                Q, uv, n = Q[::-1], uv[::-1], -n
+            m.poly('blade', Q, uv, n * .6 + Z * .5, np.array(c) * g.uniform(.8, 1.2))
 
 
 def rock(m, c, r, seed):
@@ -101,53 +106,112 @@ def rock(m, c, r, seed):
             m.poly('rock', [a, b, c_, d], [(j / n * 2, i / k), ((j + 1) / n * 2, i / k), ((j + 1) / n * 2, (i + 1) / k), (j / n * 2, (i + 1) / k)][::-1])
 
 
-def scene(city, land, near_only=False):
-    from tsx_build import CITY, ROADS, L
-    m = Mesh('preview')
-    hist(m, (0, 0, L.SQUARE + 1.15))
+def leaf_maps(out):
+    """Cut-outs for the stand-in jungle."""
+    from PIL import Image, ImageDraw
+    g = np.random.default_rng(3)
+    N = 512
+    c, a = Image.new('RGB', (N, N), (60, 80, 26)), Image.new('L', (N, N), 0)
+    dc, da = ImageDraw.Draw(c), ImageDraw.Draw(a)
+    for i in range(190):
+        x, y = g.normal(N / 2, N * .2, 2); q = g.uniform(16, 30); t = g.uniform(0, 6.28); k = g.uniform(.55, 1.25)
+        u, v = np.array((cos(t), sin(t))), np.array((-sin(t), cos(t)))
+        p = [tuple(np.array((x, y)) + q * (u * s + v * w)) for s, w in ((0, 0), (.6, .42), (1.3, .3), (1.9, 0), (1.3, -.3), (.6, -.42))]
+        dc.polygon(p, fill=(int(96 * k + 12 * g.random()), int(122 * k), int(36 * k))); da.polygon(p, fill=255)
+    Image.merge('RGBA', (*c.split(), a)).save(out / 'leaf.png')
+    c, a = Image.new('RGB', (128, 512), (70, 96, 34)), Image.new('L', (128, 512), 0)
+    dc, da = ImageDraw.Draw(c), ImageDraw.Draw(a)
+    da.polygon([(64, 0), (100, 120), (118, 300), (90, 512), (38, 512), (10, 300), (28, 120)], fill=255)
+    for i in range(24):
+        y = 20 + i * 21
+        dc.line([(64, y + 26), (0, y - 14)], fill=(48, 70, 22), width=4); dc.line([(64, y + 26), (128, y - 14)], fill=(48, 70, 22), width=4)
+    dc.line([(64, 0), (64, 512)], fill=(120, 140, 70), width=7)
+    Image.merge('RGBA', (*c.split(), a)).save(out / 'blade.png')
+
+
+def scene(city, land):
+    import ts_plan as T
+    from ts_build import ROADS, natural, _o as CITY, S
+    from shapely import prepare
+    prepare(CITY)
     g = np.random.default_rng(12)
-    trees, taken = Mesh('trees'), []
-    k = 0
-    while len(taken) < 210 and k < 9000:
+    m = Mesh('preview')
+    hist(m, (0, 0, S + 1.4))
+    # a few jungle trees, used many times
+    kinds = []
+    for i in range(6):
+        t = Mesh('t%d' % i)
+        tree(t, (0, 0, 0), 16 + i, 6.2 + .5 * i, i + 3, 46)
+        kinds.append(t)
+    big = Mesh('big')
+    tree(big, (0, 0, 0), 21, 11, 77, 90)
+    trees, taken, k = Mesh('trees'), [], 0
+    for r in city.reserve:
+        if r['kind'] == 'tree':
+            trees.add(big, r['pos'], 1.)
+    view = [((0, -4), (200, -3), 34, 64), ((6, 0), (6, -100), 17, 50), ((6, 0), (6, 160), 30, 62), ((0, 0), (-205, 0), 34, 62)]
+    while len(taken) < 520 and k < 24000:
         k += 1
-        a, r = g.uniform(0, 2 * pi), 48 + 170 * g.random() ** .8
-        x, y = r * cos(a) - 4, r * sin(a)
+        a, r = g.uniform(0, 2 * pi), 40 + 185 * g.random() ** .8
+        x, y = r * cos(a), r * sin(a)
         q = Point(x, y)
         d = CITY.distance(q)
-        z = land(x, y) if r < 150 else float(city_nat(x, y))
-        if d < 4.5 or z < .6 or any(rd.distance(q) < 5 for rd in ROADS) or any(hypot(x - t[0], y - t[1]) < 6.5 for t in taken):
+        if d < 5 or any(hypot(x - t[0], y - t[1]) < 5.6 for t in taken):
             continue
-        # keep the concept cameras' own sight lines open
-        if x > 30 and abs(y) < 30 or (abs(y) < 34 and x > 0 and x < 220) or (y < -44 and abs(x - 6) < 30 and y > -100) or (y > 48 and abs(x - 0) < 40 and y < 165):
-            if d < 60:
-                continue
+        z = land(x, y) if r < 150 else float(natural(np.array([x]), np.array([y]))[0]) + max(0, r - 150) * .22 * (x < 60)
+        if z < .5 or any(rd.distance(q) < 5 for rd in ROADS):
+            continue
+        # the concept cameras look down cleared lines
+        cut = False
+        for (ax, ay), (bx, by), w0, far in view:
+            D = np.array((bx - ax, by - ay)); L = np.hypot(*D); D = D / L
+            u, v = (x - ax) * D[0] + (y - ay) * D[1], abs(-(x - ax) * D[1] + (y - ay) * D[0])
+            if u > 0 and v < w0 * max(.25, 1 - u / L) + 12 and u > far - 40:
+                cut = True
+        if cut:
+            continue
         taken.append((x, y))
-        h = g.uniform(12, 21) if d > 9 else g.uniform(8, 12)
-        tree(trees, (x, y, z), h, h * .42, k, 34)
+        s = g.uniform(.75, 1.25) if d > 10 else g.uniform(.5, .8)
+        trees.add(kinds[k % 6], (x, y, z), g.uniform(0, 6.28), s, g.uniform(.8, 1.15))
     rocks = Mesh('rocks')
-    for i in range(420):
+    boulders = []
+    for i in range(5):
+        t = Mesh('b'); rock(t, (0, 0, 0), 1., i + 50); boulders.append(t)
+    plants = []
+    for i in range(8):
+        t = Mesh('p'); fern(t, (0, 0, 0), 1., i, i % 4 == 0); plants.append(t)
+    n = 0
+    for i in range(9000):
         t = CITY.exterior.interpolate(g.random(), normalized=True)
-        a = g.uniform(0, 2 * pi)
-        x, y = t.x + cos(a) * g.uniform(1.5, 7), t.y + sin(a) * g.uniform(1.5, 7)
+        a = g.uniform(0, 2 * pi); d = 1.2 + 24 * g.random() ** 1.6
+        x, y = t.x + cos(a) * d, t.y + sin(a) * d
         q = Point(x, y)
-        if CITY.distance(q) < 1.0 or any(rd.distance(q) < 3.2 for rd in ROADS) or (x > 49 and -15 < y < 21):
+        if CITY.distance(q) < .9 or any(rd.distance(q) < 2.9 for rd in ROADS):
             continue
         z = land(x, y)
-        if i % 3 == 0:
-            rock(rocks, (x, y, max(z, -.3) - .1), g.uniform(.6, 1.8), i)
+        if z < -.6 or (x > T.QUAY_EDGE and -20 < y < 12):
+            continue
+        slope = max(abs(land(x + 1, y) - z), abs(land(x, y + 1) - z))
+        if (slope > .55 or z < .4) and g.random() < .5:
+            rocks.add(boulders[i % 5], (x, y, z - .2), g.uniform(0, 6), g.uniform(.6, 2.3))
         elif z > .2:
-            fern(rocks, (x, y, z), g.uniform(.8, 1.7), i, i % 5 == 0)
-    # planting in the kit's own planting reserves and on some roofs
+            rocks.add(plants[i % 8], (x, y, z), g.uniform(0, 6), g.uniform(.7, 1.9))
+        n += 1
+        if n > 3400:
+            break
+    # plants in the kit's own beds and planters
     for r in city.reserve:
+        if r['kind'] == 'planter':
+            for j in range(2):
+                rocks.add(plants[g.integers(8)], np.array(r['pos']) + (g.uniform(-.3, .3), g.uniform(-.3, .3), 0), g.uniform(0, 6), g.uniform(.6, 1.05))
         if r['kind'] == 'planting':
-            for j in range(3):
-                fern(rocks, np.array(r['pos']) + (g.uniform(-.4, .4) * r['size'][0], g.uniform(-.3, .3) * r['size'][1], 0), g.uniform(.6, 1.1), j, j == 1)
+            x0, y0, x1, y1 = r['bounds']
+            for j in range(int((x1 - x0) * (y1 - y0) / 1.7)):
+                x, y = g.uniform(x0 + .4, x1 - .4), g.uniform(y0 + .4, y1 - .4)
+                kk, zz, who = T.RASTER.at(x, y)
+                if kk == T.RASTER.BED and hypot(x - 9.8 * -T.U, y + 18.8 * T.U) > 2.6:
+                    rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.6, 1.6))
     return [m, trees, rocks]
-
-
-def city_nat(x, y):
-    from tsx_build import G
-    return G.natural(np.array([x]), np.array([y]))[0]
 
 
 def terrain(land):
@@ -173,9 +237,9 @@ def terrain(land):
             T = T[~((np.abs(k) < hole).all(1))]
         m.tri['land'].append(T)
     sheet(xs, xs, H)
-    from tsx_build import G
+    from ts_build import natural
     X, Y = np.meshgrid(far, far)
-    nat = G.natural(np.clip(X, -154, 153), np.clip(Y, -154, 153)) + np.maximum(0, np.hypot(X, Y) - 150) * .22 * (X < 60)
+    nat = natural(np.clip(X, -154, 153), np.clip(Y, -154, 153)) + np.maximum(0, np.hypot(X, Y) - 150) * .22 * (X < 60)
     sheet(far, far, nat, 109)
     m.poly('water', [(-600, -600, 0), (600, -600, 0), (600, 600, 0), (-600, 600, 0)], [(0, 0), (120, 0), (120, 120), (0, 120)], (0, 0, 1))
     return m
