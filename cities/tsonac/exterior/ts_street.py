@@ -120,19 +120,45 @@ def roads(city):
 
 
 def calendar(city, m, c, top):
-    """The shrine's floor: a turning year in three carved rings about the oath stone."""
+    """The shrine's floor: the Argonian year. Twelve carved stones, a month each, about two turning rings and the oath stone."""
     n = 12 if city.lod else 36
-    rows = K.TRIM.rows
-    for r0, r1, h, row, tone in ((1.30, 1.95, .16, 'panels', .92), (2.0, 2.95, .11, 'frieze', .88), (3.0, 3.75, .06, 'fret', .84), (3.78, 4.15, .03, 'cap', .8)):
-        a, b = rows[row]
+    at = lambda t: np.array((np.cos(t), np.sin(t), 0))
+
+    def ring(r0, r1, h, row, tone):
+        a, b = K.TRIM.rows[row]
         for i in range(n):
-            t0, t1 = 2 * pi * i / n, 2 * pi * (i + 1) / n
-            d0, d1 = np.array((np.cos(t0), np.sin(t0), 0)), np.array((np.cos(t1), np.sin(t1), 0))
+            d0, d1 = at(2 * pi * i / n), at(2 * pi * (i + 1) / n)
             u0, u1 = i * r1 * 2 * pi / n / 4, (i + 1) * r1 * 2 * pi / n / 4
             z = np.array((*c[:2], top + h))
             m.poly('trim', [z + d0 * r0, z + d0 * r1, z + d1 * r1, z + d1 * r0], [(u0, b), (u0, a), (u1, a), (u1, b)], (0, 0, 1), tone)
             if not city.lod:
                 m.poly('trim', [z + d0 * r1 - Z * h, z + d1 * r1 - Z * h, z + d1 * r1, z + d0 * r1], [(u0, b), (u1, b), (u1, b - .02), (u0, b - .02)], (d0 + d1) / 2, .6)
+    ring(1.22, 1.75, .17, 'panels', .92); ring(1.79, 2.50, .13, 'frieze', .88)
+    ring(4.02, 4.40, .05, 'fret', .86)
+    r0, r1, k = 2.57, 3.95, 1 if city.lod else 4
+    for i in range(12):
+        gap = .014
+        h = .09 + (.05 if i == 2 else 0) + m.r.uniform(-.006, .006)          # the month at hand stands proud of the rest
+        a0, a1 = pi / 2 - 2 * pi * i / 12 - gap, pi / 2 - 2 * pi * (i + 1) / 12 + gap
+        z = np.array((*c[:2], top + h))
+        tone = np.full(3, m.r.uniform(.86, 1.08))
+        for j in range(k):
+            s, t = j / k, (j + 1) / k
+            p, q = at(a0 + (a1 - a0) * s), at(a0 + (a1 - a0) * t)
+            # read from outside the ring: the sign's head is toward the oath stone
+            m.poly('months', [z + p * r1, z + p * r0, z + q * r0, z + q * r1], [K.sign_uv(i, 1 - s, 1), K.sign_uv(i, 1 - s, 0), K.sign_uv(i, 1 - t, 0), K.sign_uv(i, 1 - t, 1)], (0, 0, 1), tone)
+            if not city.lod:
+                v0, v1 = K.TRIM.rows['cap']
+                for r, sg in ((r1, 1), (r0, -1)):
+                    w = [z + p * r - Z * h, z + p * r, z + q * r, z + q * r - Z * h]
+                    uv = [(s * .5, v1), (s * .5, v0), (t * .5, v0), (t * .5, v1)]
+                    m.poly('trim', w if sg > 0 else w[::-1], uv if sg > 0 else uv[::-1], (p + q) / 2 * sg, .7)
+        if not city.lod:
+            v0, v1 = K.TRIM.rows['cap']
+            for p, sg in ((at(a0), 1), (at(a1), -1)):
+                w = [z + p * r0 - Z * h, z + p * r0, z + p * r1, z + p * r1 - Z * h]
+                nrm = np.array((-p[1], p[0], 0)) * sg
+                m.poly('trim', w if sg > 0 else w[::-1], [(0, v1), (0, v0), (.35, v0), (.35, v1)][::1 if sg > 0 else -1], nrm, .6)
     m.hit(np.array((*c[:2], top + .05)), (6.4, 6.4, .1))
 
 

@@ -735,6 +735,10 @@ def xanmeer(city):
         k = 4 if s in 'EW' else 3
         for j in range(k):
             K.pier(m, E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT - .02), E.A, H - under_() + .02, 1.24, 'pierA' if j % 2 else 'pierB')
+            if not city.lod:            # heron and fern look in on the calendar
+                o, L = E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT + 1.0), E.A @ np.diag((-1., -1., 1.))
+                m.block('trim', o + L @ (0, -.60, 0), L, (.80, .16, 1.62), CAP, .025, .01, 'b')
+                K.sign_quad(m, 12 + j % 2, o + Z * .07, L, .68, 1.47, y=-.688)
         K.vines(m, E, 1.2, Rt + .4, 2.4, 3.6, 1) if s in 'EN' else None
     roof(m, r, Rt)
     m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.5, down=True)
@@ -744,7 +748,7 @@ def xanmeer(city):
     m.block('trim', c, axes(0), (1.7, 1.7, .34), CAP, .05, .02, 'd')
     m.block('trim', c + Z * .34, axes(0), (1.3, 1.3, .62), STONE2, .06, .03, 'd')
     for f in range(4):
-        K.carve_quad(m, 'fretpanel', c + Z * .38, axes(f * pi / 2), .5, .5, y=-.655)
+        K.sign_quad(m, 14, c + Z * .37, axes(f * pi / 2), .60, .58, y=-.655)
     m.hit(c + Z * .48, (1.6, 1.6, .96))
     for x, y in ((-3.6, -5.6), (3.6, 5.6), (3.6, -5.6), (-3.6, 5.6)):
         city.lamps.append(dict(building='Xanmeer', pos=[c[0] + x, c[1] + y, SUMMIT + 2.4], kind='brazier'))
@@ -966,32 +970,93 @@ def quay(city):
 
 
 def crane(city, o):
+    """The stone crane of the arrival study: two braced A-frames on stone feet, a doubled jib over a sheave, a winch worked by its spokes."""
     c = city.new('Crane')
-    for sx in (-1, 1):
-        K.timber(c, o + (sx * 1.0, -1.5, 0), o + (sx * .22, .1, 4.5), .26)
-        K.timber(c, o + (sx * 1.0, 1.7, 0), o + (sx * .22, .1, 4.4), .24)
-        K.timber(c, o + (sx * 1.0, -2.0, .06), o + (sx * 1.0, 2.2, .06), .28)
-    for y, z in ((-1.1, 1.1), (1.25, 1.1)):
-        K.timber(c, o + (-1.1, y, z), o + (1.1, y, z), .18)
-    head = o + (0, .1, 4.5)
-    tip = o + (7.6, -2.6, 6.6)
-    tail = head - (tip - head) * .30
-    K.timber(c, tail, tip, .3)
-    K.timber(c, tail + (0, 0, -.45), tail + (0, 0, .35), .7)
-    w = o + (0, .1, 1.25)
-    k = 10
-    for i in range(k):
-        t0, t1 = 2 * pi * i / k, 2 * pi * (i + 1) / k
-        for x in (1.22, 1.42):
-            K.timber(c, w + (x, cos(t0) * .95, sin(t0) * .95), w + (x, cos(t1) * .95, sin(t1) * .95), .12, .08)
-        if i % 2 == 0:
-            K.timber(c, w + (1.32, 0, 0), w + (1.32, cos(t0) * .93, sin(t0) * .93), .09)
-    K.pole(c, w + (-1.1, 0, 0), w + (1.6, 0, 0), .11, 8, cap=True)
-    hook = tip + (-.15, .08, -3.6)
-    for a, b in ((tip + (-.15, .08, 0), hook), (w + (0, 0, .1), head), (head, tip + (-.15, .08, .1))):
-        K.pole(c, a, b, .03, 5, 'rope', rgb=(1, 1, 1))
-    c.block('trim', hook - Z * .75, axes(.4), (1.1, .8, .7), STONE1, .04, .03)
-    c.hit(o + (0, .2, 1.4), (2.6, 4.0, 2.8))
+    tip = np.array((7.6, -2.6, 6.5))
+    x = np.array((*tip[:2], 0)) / hypot(*tip[:2])          # out along the jib
+    y = np.array((-x[1], x[0], 0))
+    A = np.stack((x, y, Z), 1)
+    at = lambda a, b, z: o + A @ np.array((a, b, z), float)
+
+    def frame_of(a, b):
+        z = (b - a) / np.linalg.norm(b - a)
+        s = np.cross((0, 0, 1) if abs(z[2]) < .95 else (0, 1, 0), z); s /= np.linalg.norm(s)
+        return np.stack((s, np.cross(z, s), z), 1)
+
+    def beam(a, b, w, d=None, lash=(), n=4):
+        K.timber(c, a, b, w, d, .022)
+        for t in lash:
+            K.wrap(c, a + (b - a) * t, frame_of(a, b), w, d or w, n)
+    W = .82                                         # half the distance between the two frames
+    top = 4.35
+    for s in (-1, 1):
+        for f in (-1.75, 1.75):                     # feet: a cut block with a worn cap
+            c.block('trim', at(f, s * W, -.02), A, (.86, .70, .34), STONE2, .045, .02, 'd')
+            c.block('trim', at(f, s * W, .31), A, (.94, .78, .13), CAP, .035, .015, 'b')
+        beam(at(-2.15, s * W, .58), at(2.15, s * W, .58), .30, .28)                       # sole
+        beam(at(-1.62, s * W, .66), at(.13, s * W * .82, top), .27, .25, lash=(.93,), n=5)
+        beam(at(1.62, s * W, .66), at(-.13, s * W * .82, top - .06), .27, .25, lash=(.42,))
+        beam(at(-1.28, s * (W + .02), 1.95), at(1.28, s * (W + .02), 1.95), .19, .17)       # tie, let into the legs
+        for f in (-1.08, 1.08):
+            K.wrap(c, at(f, s * W, 1.95), np.stack((y, Z, x), 1), .30, .32, 3)
+    for f, z in ((-1.62, .84), (1.62, .84)):                                                # through beams, wedged outside
+        beam(at(f, -W - .42, z), at(f, W + .42, z), .22)
+        for s in (-1, 1):
+            c.block('wood', at(f, s * (W + .24), z - .22), A, (.07, .055, .44), K.timber_uv, .01, .004, '', taper=.008, rgb=(.8, .74, .66))
+    K.pole(c, at(0, -W - .28, top - .12), at(0, W + .28, top - .12), .13, 10, cap=True)         # the pin the jib rocks on
+    # jib: two timbers a hand apart, pinned and roped, on a raking strut
+    J0, J1 = np.array((-2.7, 0, 3.72)), np.array((hypot(*tip[:2]), 0, tip[2]))
+    j = lambda t, b: at(*(J0 + (J1 - J0) * t + (0, b, 0)))
+    for b in (-.24, .24):
+        beam(j(0, b), j(1.02, b), .20, .30, lash=(.12, .62, .90), n=4)
+    for t in (.10, .44, .64, .82):
+        beam(j(t, -.40), j(t, .40), .15)
+    for s in (-1, 1):
+        beam(at(1.15, s * .58, 2.05), j(.60, s * .24) - Z * .12, .17, .15)
+    beam(at(1.06, -W - .2, 2.02), at(1.06, W + .2, 2.02), .20)
+    # counterweight in a rope cradle at the tail
+    q = j(.05, 0)
+    c.block('trim', q - Z * 1.32, A, (.95, .80, .82), STONE1, .05, .03, '')
+    K.wrap(c, q - Z * .91, np.stack((y, Z, x), 1), .80, .82, 2, .09)
+    K.wrap(c, q - Z * .91, np.stack((Z, x, y), 1), .82, .95, 2, .09)
+    for a_ in (-1, 1):
+        for b in (-.24, .24):
+            K.pole(c, q + A @ (a_ * .3, b * 1.2, -.50), q + A @ (0, b, .10), .028, 5, 'rope', rgb=(1, 1, 1))
+    # sheaves
+    def sheave(p, r):
+        K.pole(c, p - y * .10, p + y * .10, r, 6 if city.lod else 14, cap=True, rgb=(.62, .55, .48))
+        for v in (-.085, .085):
+            K.pole(c, p + y * (v - .022), p + y * (v + .022), r + .05, 6 if city.lod else 14, cap=True)
+        K.pole(c, p - y * .42, p + y * .42, .05, 7, cap=True)
+    T1, T0 = j(.985, 0) + Z * .02, at(-.05, 0, top + .42)
+    sheave(T1, .25); sheave(T0, .20)
+    for s in (-1, 1):
+        beam(at(-.05, s * .22, top - .15), at(-.05, s * .22, top + .66), .15, .13)
+    # winch: a rope drum between the frames, turned by the long spokes of a wheel each side
+    w = at(-.62, 0, 1.55)
+    K.pole(c, w - y * (W + .52), w + y * (W + .52), .085, 8, cap=True)
+    K.pole(c, w - y * (W - .24), w + y * (W - .24), .23, 6 if city.lod else 12, cap=True)
+    K.wrap(c, w, np.stack((x, Z, -y), 1), .23, .23, 9, .058, sides=12)
+    for s in (-1, 1):
+        K.wheel(c, w + y * s * (W + .33), y, .82, .10, 8, .13, reach=.30)
+        c.block('wood', at(-.62, s * W, .72), A, (.34, .24, .78), K.timber_uv, .02, .006, 'd')
+    # hoist rope, tackle and the four-legged sling
+    hook = np.array((*(T1 + x * .24)[:2], o[2] + 3.05))
+    R = lambda a, b, r=.028: K.pole(c, a, b, r, 5, 'rope', rgb=(1, 1, 1))
+    R(w + Z * .23 - x * .05, T0 - x * .20 + Z * .02); R(T0 + Z * .22, T1 + Z * .27)
+    for v in (-.05, .05):
+        R(T1 + x * .24 + y * v, hook + Z * .25 + y * v)
+    c.block('wood', hook - Z * .12, A, (.20, .30, .44), K.timber_uv, .05, .006, '', rgb=(.72, .64, .56))
+    K.wrap(c, hook + Z * .10, A, .20, .30, 2)
+    K.pole(c, hook + Z * .18 - y * .19, hook + Z * .18 + y * .19, .035, 6, cap=True)
+    B_, b0 = axes(.4), hook - Z * 1.72
+    c.block('trim', b0, B_, (1.15, .85, .72), STONE1, .045, .03, '')
+    K.wrap(c, b0 + B_ @ (-.30, 0, .36), np.stack((B_[:, 1], Z, B_[:, 0]), 1), .85, .72, 2, .06)
+    K.wrap(c, b0 + B_ @ (.30, 0, .36), np.stack((B_[:, 1], Z, B_[:, 0]), 1), .85, .72, 2, .06)
+    for a_ in (-.30, .30):
+        for b in (-.43, .43):
+            R(b0 + B_ @ (a_, b, .73), hook - Z * .10, .024)
+    c.hit(at(0, 0, 1.3), (4.3, 2.3, 2.6), axes=A)
     for x, y in ((22., 5.), (22.4, 3.9), (26.6, 2.6)):
         city.reserve.append(dict(kind='stone stack', pos=[x * U, y * U, T.Q], size=[2.4, 1.8]))
 
@@ -1025,6 +1090,33 @@ def yard_stone(city):
         m.hit(o + Z * 1.05, (1.4, .8, 2.1), axes=A)
 
 
+def hide(m, o, d, n, w, h):
+    """A scraped skin pegged by its hind legs: a skin's outline, a dark spine, edges that curl."""
+    #        down  half width  how far the edge hangs back
+    rows = ((-.02, .50), (.10, .34), (.24, .40), (.50, .43), (.66, .33), (.76, .47), (.85, .30), (1.0, .13))
+    if m.lod:
+        rows = rows[::3] + rows[-1:]
+    t = np.array((1.06, .96, .84)) * m.r.uniform(.72, 1.2)
+    lean, bow = m.r.uniform(-.05, .05), m.r.uniform(.05, .12) * m.r.choice((-1, 1))
+    v0, v1, u0 = .69, .98, m.r.random()
+    P, C, UV = [], [], []
+    for v, x in rows:
+        a, b = (x * w * m.r.uniform(.88, 1.1) for _ in (0, 1))
+        belly = bow * sin(pi * min(1, max(0, v)))
+        z = -v * h
+        P.append([o - d * a + Z * (z + (0 if v > 0 else .05)) + n * (belly * .2 + lean * v), o + Z * (z - (.10 if v < 0 else 0)) + n * (belly + lean * v), o + d * b + Z * (z + (0 if v > 0 else .05)) + n * (belly * .2 + lean * v)])
+        C.append([t * .98, t * (.50 if .1 < v < .95 else .62), t * .98])
+        UV.append([(u0 - a / 1.5, v0 + (v1 - v0) * max(v, 0)), (u0, v0 + (v1 - v0) * max(v, 0)), (u0 + b / 1.5, v0 + (v1 - v0) * max(v, 0))])
+    for i in range(len(rows) - 1):
+        for j in (0, 1):
+            q = [P[i + 1][j], P[i + 1][j + 1], P[i][j + 1], P[i][j]]
+            uv = [UV[i + 1][j], UV[i + 1][j + 1], UV[i][j + 1], UV[i][j]]
+            c = np.array([C[i + 1][j], C[i + 1][j + 1], C[i][j + 1], C[i][j]])
+            f = np.cross(q[1] - q[0], q[2] - q[0]); f /= np.linalg.norm(f)
+            m.poly('cloth', q, uv, f, c)
+            m.poly('cloth', q[::-1], uv[::-1], -f, c[::-1] * .86)
+
+
 def hide_frame(city, name, a, b, z, seed=0):
     """Two shear-leg stands and a line of hides between them. It stands for good; the hides are part of it."""
     m = city.mesh.get('Frames') or city.new('Frames')
@@ -1044,16 +1136,7 @@ def hide_frame(city, name, a, b, z, seed=0):
     for p, q_ in zip(P, P[1:]):
         K.pole(m, p, q_, .02, 4, 'rope', rgb=(1, 1, 1))
         if m.r.random() < .86:
-            w = m.r.uniform(.60, .82)
-            c = (p + q_) / 2
-            h0, h1 = m.r.uniform(1.0, 1.55), m.r.uniform(1.0, 1.55)
-            t = np.array((1., .94, .86)) * m.r.uniform(.8, 1.2)
-            o = n * m.r.uniform(-.08, .08)
-            Q_ = [c - d * w / 2 - Z * h0 + o, c + d * w / 2 - Z * h1 + o, c + d * w / 2 + Z * .02, c - d * w / 2 + Z * .02]
-            u = m.r.random()
-            uv = [(u, .99), (u + w / 1.5, .99), (u + w / 1.5, .68), (u, .68)]
-            m.poly('cloth', Q_, uv, rgb=t)
-            m.poly('cloth', Q_[::-1], uv[::-1], rgb=t * .8)
+            hide(m, (p + q_) / 2 + Z * .03, d, n, m.r.uniform(.78, .98), m.r.uniform(1.45, 1.95))
     city.reserve.append(dict(kind='hide frame', building=name, pos=((a + b) / 2).round(3).tolist()))
 
 

@@ -58,6 +58,17 @@ def carve_quad(m, name, o, A, w, h, y=0., rgb=None, flip=False):
     m.poly('carve', p @ A.T + o, ((x0, y1), (x1, y1), (x1, y0), (x0, y0)), A @ (0, -1, 0), rgb)
 
 
+def sign_uv(i, a, b):
+    """Where (a across, b down, both 0 to 1) of carved sign i lies on the months sheet."""
+    e = .012
+    return ((i % 4 + e + a * (1 - 2 * e)) / 4, (i // 4 + e + b * (1 - 2 * e)) / 4)
+
+
+def sign_quad(m, i, o, A, w, h, y=0., rgb=None):
+    p = np.array(((-w / 2, y, 0), (w / 2, y, 0), (w / 2, y, h), (-w / 2, y, h)))
+    m.poly('months', p @ A.T + o, [sign_uv(i, *q) for q in ((0, 1), (1, 1), (1, 0), (0, 0))], A @ (0, -1, 0), rgb)
+
+
 class Edge:
     def __init__(self, a, b, z=0.):
         self.a, self.b = np.asarray(a, float), np.asarray(b, float)
@@ -580,7 +591,59 @@ def beam_uv(f, x, y, w, h, k):
     a, b = [v / 2 for v in WOOD['beam']]
     if h > w:
         x, y, w, h = y, x, h, w
-    return (k + x / 2, a + (b - a) * min(1, y / max(h, .3)))
+    return (k + x / 2, a + (b - a) * (.03 + .94 * min(1, y / max(h, .3))))
+
+
+def timber_uv(f, x, y, w, h, k):
+    """Grain along the member; the cut ends take a picture of their own."""
+    if f not in 'ud':
+        return beam_uv(f, x, y, w, h, k)
+    a, b = [v / 2 for v in WOOD['end']]
+    q = max(w, h) * 1.06
+    return ((int(k * 8) + .5 + (x - w / 2) / q) / 8, (a + b) / 2 + (y - h / 2) / q * (b - a))
+
+
+def wrap(m, c, A, w, d, n=3, pitch=.055, out=.022, sides=0):
+    """Rope turned n times round a member at c. A's third column runs along it; sides > 0 for a round one of radius w."""
+    if m.lod:
+        return
+    v0, v1 = [v / 2 for v in WOOD['rope']]
+    A = np.asarray(A, float)
+    if sides:
+        P = [np.array((cos(i * 2 * pi / sides), sin(i * 2 * pi / sides), 0)) * (w + out) for i in range(sides)]
+    else:
+        x, y, c_ = w / 2 + out, d / 2 + out, .03
+        P = [np.array(q) for q in ((-x + c_, -y, 0), (x - c_, -y, 0), (x, -y + c_, 0), (x, y - c_, 0), (x - c_, y, 0), (-x + c_, y, 0), (-x, y - c_, 0), (-x, -y + c_, 0))]
+    for i in range(n):
+        z, u = (i - (n - 1) / 2) * pitch, m.r.random()
+        for p, q in zip(P, P[1:] + P[:1]):
+            L = np.linalg.norm(q - p)
+            slope = np.array((0, 0, m.r.uniform(-.004, .004)))
+            e = np.array((0, 0, pitch * .56))
+            g = np.array((q[1] - p[1], p[0] - q[0], 0)) / L
+            m.poly('wood', [c + A @ v for v in (p + (0, 0, z) - e, q + (0, 0, z) - e + slope, q + (0, 0, z) + e + slope, p + (0, 0, z) + e)], [(u, v1), (u + L / 2, v1), (u + L / 2, v0), (u, v0)], A @ g, m.r.uniform(.9, 1.1))
+            u += L / 2
+
+
+def wheel(m, c, ax, r, t=.10, spokes=8, rim=.12, reach=0., segs=16):
+    """A spoked wheel about ax. With `reach` the spokes run on past the rim as handles."""
+    ax = np.asarray(ax, float); ax = ax / np.linalg.norm(ax)
+    s = np.cross(ax, (0, 0, 1)); s /= np.linalg.norm(s)
+    u = np.cross(s, ax)
+    at = lambda a, q: c + (s * cos(a) + u * sin(a)) * q
+    n = 6 if m.lod else segs
+    for i in range(n):
+        a, b = 2 * pi * i / n, 2 * pi * (i + 1) / n
+        e = np.array((at(a, 1.) + at(b, 1.)) / 2 - c)
+        e /= np.linalg.norm(e)
+        z = at(b, r) - at(a, r); L = np.linalg.norm(z); z /= L
+        over = rim * .55 * np.tan(pi / n)            # each felloe runs into the next, so no joint gapes
+        L += 2 * over
+        m.block('wood', at(a, r) - z * over, np.stack((e, np.cross(z, e), z), 1), (rim, t, L), timber_uv, .012, .003, 'du', rgb=np.full(3, m.r.uniform(.82, 1.06)))
+    for i in range(3 if m.lod else spokes):
+        a = 2 * pi * (i + .5) / spokes
+        pole(m, at(a, .05), at(a, r + (reach or 0)), .035, 5, cap=bool(reach))
+    pole(m, c - ax * t * 1.1, c + ax * t * 1.1, .14, 10, cap=True)
 
 
 def timber(m, a, b, w, d=None, chamfer=.018):
@@ -589,4 +652,4 @@ def timber(m, a, b, w, d=None, chamfer=.018):
     L = np.linalg.norm(z)
     z /= L
     x = np.cross((0, 0, 1) if abs(z[2]) < .95 else (0, 1, 0), z); x /= np.linalg.norm(x)
-    m.block('wood', a, np.stack((x, np.cross(z, x), z), 1), (w, d or w, L), beam_uv, chamfer, .004, '', rgb=np.full(3, m.r.uniform(.8, 1.05)))
+    m.block('wood', a, np.stack((x, np.cross(z, x), z), 1), (w, d or w, L), timber_uv, chamfer, .004, '', rgb=np.full(3, m.r.uniform(.8, 1.05)))

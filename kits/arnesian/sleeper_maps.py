@@ -41,7 +41,7 @@ TRIM = Trim('trim', 4., _rows())
 CARVE = dict(portal=(.05, .05, 4.25, 3.85), lintel=(.05, 3.95, 5.65, 5.15), pierA=(4.4, .05, 5.15, 1.75), pierB=(5.3, .05, 6.05, 1.75),
              slabA=(6.2, .05, 7.2, 1.75), slabB=(4.4, 1.9, 5.4, 3.6), medal=(5.6, 1.9, 7.3, 3.6), band=(.05, 5.3, 7.95, 6.2),
              plain=(.05, 6.35, 3.9, 7.9), disc=(4.2, 6.35, 5.7, 7.85), fretpanel=(5.9, 6.35, 7.4, 7.85))
-WOOD = dict(board0=(0, .25), board1=(.25, .5), board2=(.5, .75), board3=(.75, 1.), beam=(1.0, 1.32), rope=(1.32, 1.42), end=(1.42, 1.70), weave=(1.70, 2.0))
+WOOD = dict(board0=(0, .25), board1=(.25, .5), board2=(.5, .75), board3=(.75, 1.), beam=(1.0, 1.30), rope=(1.30, 1.40), end=(1.40, 1.65), weave=(1.65, 2.0))
 
 
 def stone_field(n, span, seed, ident, dist, joint=.004, bevel=.016, tone=.12, moss=.35, base=STONE, rough=.0035, wear=1., joints=.62):
@@ -306,38 +306,23 @@ def trim(out, n=2048):
         c[:, i - 2:i + 2] *= .5
         h[:, i - 2:i + 2] -= .01
     put('stair', h, c, .22 + .25 * sat(big)[:m])
-    # second frieze: cut panels, teal ground, red frames, divided by bare stone
-    p = Paint(4, _ROWS['panels'], k)
-    x = 0
-    for i, (w, kind) in enumerate(((1.08, 'key'), (.62, 'eye'), (1.20, 'wave'), (.50, 'curl'), (.60, 'bare'))):
-        if kind == 'bare':
-            p.rect(x + .02, .03, x + w - .02, .47, 5)
-            for j in range(3):
-                p.rect(x + .1, .12 + j * .11, x + w - .1, .155 + j * .11, 4)
-            x += w
-            continue
-        p.rect(x + .02, .02, x + w - .02, .48, 1)
-        p.rect(x + .055, .055, x + w - .055, .445, 3)
-        p.rect(x + .075, .075, x + w - .075, .425, 2)
-        cx = x + w / 2
-        if kind == 'key':
-            for s_ in (-1, 1):
-                pts = [(.06, .37), (.42, .37), (.42, .14), (.16, .14), (.16, .27), (.31, .27)]
-                for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
-                    p.stroke(np.column_stack((cx + s_ * np.linspace(a0, a1, 70), np.linspace(b0, b1, 70))), .05, 5)
-        elif kind == 'eye':
-            for rr, c_ in ((.165, 3), (.145, 1), (.09, 3), (.06, 4)):
-                p.disc(cx, .25, rr, c_)
-        elif kind == 'wave':
-            t = np.linspace(0, 1, 260)
-            q_ = np.column_stack((x + .12 + (w - .24) * t, .25 + .085 * np.sin(t * 6.283 * 2)))
-            p.stroke(q_, .115, 3)
-            p.stroke(q_, .085, 1)
-        else:
-            p.stroke(spiral(cx, .25, .15, 1.8, 1.), .055, 3)
-        x += w
-    h, c = relief(p.get(), 171, wear=.5)
-    put('panels', h, c)
+    # second frieze: the water eye and the glyph blocks of the shared sheet (sheets/trim.py), as the rooms inside paint them
+    from sheets import trim as shared
+    c, h, _, _ = shared.trim()
+    m = int(round(_ROWS['panels'] * k))
+    c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055) * 255
+    grey = c.mean(2, keepdims=True)
+    c = (grey + (c - grey) * 1.45) * np.array((.98, .95, .86))               # our reds and teals, under our light
+    B_ = shared.BANDS
+    top = lambda q: slice(B_[q][0], sum(B_[q]))
+    eye = np.dstack((c[top('eye')], h[top('eye')]))
+    gl = np.concatenate([np.dstack((c[top(q)], h[top(q)])) for q in ('glyph', 'fret')])
+    fit = lambda v, w: np.dstack([np.asarray(Image.fromarray(v[..., j].astype('f4')).resize((w, m), Image.LANCZOS)) for j in range(4)])
+    half = n // 2
+    band = np.concatenate((fit(eye[:, :half], half), fit(gl[:, :half], half)), 1)
+    for x in (0, half):
+        band[:, max(0, x - 3):x + 3, :3] *= .55
+    put('panels', band[..., 3] * 1.2, band[..., :3])
     finish('trim', out, H, C, S, 4.)
 
 
@@ -477,22 +462,14 @@ def carve(out, n=2048):
 
 
 def wood(out, n=1024):
+    """The shared timber (sheets/wood.py) in Tsonac's hand: adzed hardwood, sun-greyed, with our rope and reed on the same sheet."""
+    from sheets import wood as W
     k = n / 2.
-    grain = noise(n, 1.3, 401, 2, 400, aspect=(9, 1))
-    fine = noise(n, .7, 402, 30, None, aspect=(6, 1))
-    big = noise(n, 1.8, 403, 1, 12)
-    y = np.arange(n)[:, None] / k
-    H = grain * .0022 + fine * .0008
-    base = np.array((118, 88, 58.))
-    C = base * (1 + .13 * grain + .08 * fine + .06 * big)[..., None]
-    for i, t in enumerate((1.0, .86, 1.1, .94)):
-        a, b = int(i * .25 * k), int((i + 1) * .25 * k)
-        C[a:b] *= t
-        e = np.minimum(np.arange(b - a), np.arange(b - a)[::-1])[:, None] / k
-        H[a:b] += step(0, .014, e) * .012 - .012
-        C[a:b] *= (.45 + .55 * step(0, .012, e))[..., None]
-    a, b = [int(v * k) for v in WOOD['beam']]
-    C[a:b] *= .82
+    look = W.Wood(base=(116, 90, 56), grey=.42, wear=.6, checks=.85, knots=6., rings=110., tool='adze', moss=.18, seed=44)
+    c, H, shine, _ = W.timber(look, n, 2., {q: b - a for q, (a, b) in WOOD.items()})
+    C = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055) * 255
+    spec = .06 + .3 * shine
+    fine, big = noise(n, .7, 402, 30, None, aspect=(6, 1)), noise(n, 1.8, 403, 1, 12)
     a, b = [int(v * k) for v in WOOD['rope']]
     x = np.arange(n)[None] / k
     yy = (np.arange(b - a)[:, None] / k)
@@ -500,13 +477,6 @@ def wood(out, n=1024):
     round_ = np.sqrt(sat(1 - ((yy - .05) / .05) ** 2))
     H[a:b] = tw * .006 + round_ * .02
     C[a:b] = np.array((164, 132, 86.)) * (.5 + .5 * tw[..., None] * round_[..., None] + .08 * fine[a:b][..., None])
-    a, b = [int(v * k) for v in WOOD['end']]
-    m = b - a
-    yy, xx = np.mgrid[0:m, 0:n] / k
-    r = np.hypot((xx % .25) - .125, yy - .14)
-    rings = np.sin(r * 230 + 2 * big[a:b]) * .5 + .5
-    H[a:b] = rings * .002 + step(.13, .11, r) * .01
-    C[a:b] = np.array((150, 116, 76.)) * (.62 + .32 * rings + .08 * fine[a:b])[..., None] * step(.14, .115, r)[..., None].clip(.3, 1)
     a, b = [int(v * k) for v in WOOD['weave']]
     yy, xx = np.mgrid[0:b - a, 0:n] / k
     i, j = np.floor(yy / .025), np.floor(xx / .0625)
@@ -514,7 +484,7 @@ def wood(out, n=1024):
     s = np.sin((xx % .0625) / .0625 * np.pi) * np.sqrt(np.sin((yy % .025) / .025 * np.pi).clip(0))
     H[a:b] = (.4 + .6 * over) * s * .008
     C[a:b] = np.array((172, 142, 88.)) * ((.45 + .55 * over * s + .25 * s) * (1 + .1 * big[a:b]))[..., None]
-    finish('wood', out, H, C, .12, 2., ao=.7)
+    finish('wood', out, H, C, spec, 2., ao=.35)
 
 
 def vine(out, n=1024):
@@ -583,13 +553,14 @@ def cloth(out, n=1024):
     C[third:2 * third] = np.array((112, 118, 84.))
     band = (np.abs(((y * 12) % 1) - .5) < .11) & (y < 2 / 3)
     C = np.where(band[..., None], CREAM * .8, C)
-    # scraped hides: pale at the middle, dark where the legs were
-    v = sat((y - 2 / 3) * 3)
+    # scraped skin: stretch creases, thin pale places, no weave and no stripe. Its outline and its dark spine are in the mesh.
+    crease = noise(n, 1.6, 506, 4, 60, aspect=(1, 1.6))
     blot = noise(n, 1.7, 505, 3, 40)
-    hide = np.array((158, 122, 84.)) * (1 + .16 * blot)[..., None] * (.62 + .5 * np.sin(np.pi * v))[..., None]
+    hide = np.array((186, 150, 108.)) * (1 + .16 * blot + .07 * crease)[..., None]
     C = np.where((y >= 2 / 3)[..., None], hide, C)
-    C = C * (1 + .10 * big + .05 * weave)[..., None]
-    finish('cloth', out, fold * .006 + weave * .0005, C, .04, 1.5, ao=.4)
+    skin = y >= 2 / 3
+    C = C * (1 + .10 * big + np.where(skin, .015, .05) * weave)[..., None]
+    finish('cloth', out, np.where(skin, crease * .0028 + blot * .003, fold * .006 + weave * .0005), C, .04, 1.5, ao=.4)
 
 
 def glow(out, n=256):
@@ -615,7 +586,160 @@ def soil(out, n=1024):
     finish('soil', out, mid * .012 + fine * .004 + st * .02, c, .10, 3.)
 
 
-ALL = dict(wall=wall, wallwet=lambda o: wall(o, True), flags=flags, roof=roof, trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
+MONTHS = ('Vakka', 'Xeech', 'Sisei', 'Hist-Deek', 'Hist-Dooka', 'Hist-Tsoko', 'Thtithil-Gah', 'Thtithil', 'Nushmeeko', 'Shaja-Nushmeeko', 'Saxhleel', 'Xulomaht')
+
+
+def months(out, n=2048):
+    """Sixteen carved signs, four by four: the twelve months of the Argonian year in order (sun, nut, sprout, sapling, tree, elder
+    tree, basket of eggs, egg, lizard, walking lizard, one of the people, the dead), then heron, fern, a watching face and a knot."""
+    H, C = np.zeros((n, n), 'f4'), np.zeros((n, n, 3), 'f4')
+    q = n // 4
+    line = lambda *p: np.concatenate([np.linspace(a, b, 60) for a, b in zip(p, p[1:])])
+    ring = lambda x, y, rx, ry, a=0., b=2 * np.pi: np.column_stack((x + rx * np.cos(np.linspace(a, b, 120)), y + ry * np.sin(np.linspace(a, b, 120))))
+
+    def leaf(p, x, y, a, L, w, c=3, vein=4):
+        t = np.linspace(0, 1, 40)
+        d, s = np.array((np.cos(a), np.sin(a))), np.array((-np.sin(a), np.cos(a)))
+        half = (np.sin(np.pi * t ** .8) * w / 2)[:, None] * s
+        mid = np.array((x, y)) + t[:, None] * L * d
+        p.fill(np.concatenate((mid + half, (mid - half)[::-1])), c)
+        p.stroke(mid[4:-6], .012, vein)
+
+    def tree(p, x, y, h, k, c=5):
+        """k: 0 a sapling, 1 grown, 2 old."""
+        t = np.linspace(0, 1, 60)
+        p.stroke(np.column_stack((x + .04 * np.sin(t * 5) * (k + 1), y - h * .62 * t)), (.05, .10, .19)[k], c, 1.25 - .5 * t)
+        for i in range((3, 5, 7)[k]):
+            a = -np.pi / 2 + (i - (2, 4, 6)[k] / 2) * (.75, .5, .40)[k]
+            b = np.array((x, y - h * .5))
+            e = b + np.array((np.cos(a), np.sin(a))) * h * (.42, .47, .50)[k]
+            p.stroke(line(b, e), .035 + .012 * k, c)
+            for j in (-.55, 0, .55):
+                leaf(p, *(b + (e - b) * .72), a + j, h * .24, h * .13)
+        for i in range((2, 4, 7)[k]):
+            s = (i - ((2, 4, 7)[k] - 1) / 2) * .16
+            u = np.linspace(0, 1, 50)
+            p.stroke(np.column_stack((x + s * u * (1 + k * .55), y - .04 + .14 * u ** 1.5)), .03 + .012 * k, c, 1 - .5 * u)
+
+    def lizard(p, x, y, s, up=False):
+        t = np.linspace(0, 1, 150)
+        if not up:
+            b = np.column_stack((x + (t - .5) * 1.45 * s, y + .13 * s * np.sin(t * 7.6)))
+            p.stroke(b, .17 * s, 5, np.interp(t, (0, .10, .2, .45, .62, 1), (.75, 1.1, .65, 1.15, .75, .1)))
+            for i, o in ((38, -1), (42, 1), (84, -1), (88, 1)):
+                c = b[i]
+                p.stroke(line(c, c + (-.10 * s, o * .19 * s), c + (.03 * s, o * .30 * s)), .045 * s, 5)
+                for z in (-.05, 0, .05):
+                    p.stroke(line(c + (.03 * s, o * .29 * s), c + ((.03 + z) * s, o * .36 * s)), .016 * s, 5)
+            p.disc(*(b[8] + (0, -.035 * s)), .022 * s, 4)
+            for i in range(24, 110, 9):
+                p.disc(*b[i], .016 * s, 2)
+        else:
+            b = np.column_stack((x + .16 * s * np.sin(t * 4.4 - .5), y - .52 * s + t * 1.0 * s))
+            p.stroke(b, .18 * s, 5, np.interp(t, (0, .12, .22, .5, .68, 1), (.55, .85, .55, 1.15, .9, .15)))
+            p.stroke(line(b[0], b[0] + (-.19 * s, .03 * s)), .085 * s, 5)
+            p.disc(*(b[5] + (-.02 * s, -.01)), .02 * s, 4)
+            for o in (-1, 1):
+                p.stroke(line(b[45], b[45] + (o * .24 * s, .10 * s), b[45] + (o * .30 * s, -.12 * s)), .05 * s, 5)
+                p.stroke(line(b[95], b[95] + (o * .20 * s, .14 * s), b[95] + (o * .14 * s, .36 * s), b[95] + (o * .26 * s, .38 * s)), .06 * s, 5)
+
+    def face(p, x, y, s, dead=False):
+        """One of the people from the front: horns, brow, two eyes, a toothed jaw."""
+        p.fill([(x + a * s, y + b * s) for a, b in ((-.33, -.24), (-.22, -.40), (0, -.46), (.22, -.40), (.33, -.24), (.31, -.02), (.17, .10), (.15, .30), (.20, .38), (.10, .47), (-.10, .47), (-.20, .38), (-.15, .30), (-.17, .10), (-.31, -.02))], 3 if dead else 5)
+        for o in (-1, 1):
+            for a, L in ((.30, .30), (.18, .38), (.05, .42)):
+                p.stroke(line((x + o * a * s, y - .36 * s), (x + o * (a * 1.7 + .02) * s, y - (.36 + L * .55) * s)), .05 * s, 5 if dead else 3, np.linspace(1, .3, 60))
+            p.disc(x + o * .17 * s, y - .12 * s, .10 * s, 4 if dead else 3)
+            if not dead:
+                p.fill(ring(x + o * .17 * s, y - .12 * s, .028 * s, .085 * s), 4)
+            p.stroke(ring(x + o * .17 * s, y - .12 * s, .145 * s, .135 * s, -2.9, -.24), .035 * s, 2)
+            p.stroke(line((x + o * .035 * s, y + .21 * s), (x + o * .075 * s, y + .17 * s)), .03 * s, 4)
+        p.stroke(line((x - .16 * s, y + .33 * s), (x + .16 * s, y + .33 * s)), .025 * s, 4)
+        for i in range(5):
+            z = x + (i - 2) * .062 * s
+            p.fill([(z - .022 * s, y + .33 * s), (z + .022 * s, y + .33 * s), (z, y + .40 * s)], 4)
+    for i in range(16):
+        w, h = (1.83, 1.30) if i < 12 else (.80, 1.30) if i < 14 else (1.1, 1.1)
+        p = Paint(w, h, 360)
+        p.rect(0, 0, w, h, 5); p.rect(.05, .05, w - .05, h - .05, 1 if i % 3 != 1 else 2); 
+        x, y, back = w / 2, h / 2, 2 if i % 3 != 1 else 1
+        if i == 0:
+            for j in range(16):
+                a = j * np.pi / 8
+                L = .50 if j % 2 == 0 else .40
+                p.fill([(x + .27 * np.cos(a - .13), y + .27 * np.sin(a - .13)), (x + .27 * np.cos(a + .13), y + .27 * np.sin(a + .13)), (x + L * np.cos(a), y + L * np.sin(a))], 3)
+            p.disc(x, y, .25, 5); p.stroke(spiral(x, y, .19, 2.2, 0), .035, 4)
+        elif i == 1:
+            for o in (-1, 0, 1):
+                cx, cy = x + o * .47, y + .08 + .06 * abs(o)
+                p.fill(ring(cx, cy, .19, .25), 5); p.fill(ring(cx, cy - .17, .21, .11, np.pi, 2 * np.pi), back)
+                p.stroke(line((cx, cy - .27), (cx + .03, cy - .40)), .035, 3); p.stroke(ring(cx, cy + .02, .09, .19, -1.3, 1.3), .016, 4)
+        elif i == 2:
+            p.stroke(ring(x, y + .62, .62, .26, np.pi, 2 * np.pi), .08, back)
+            p.stroke(line((x, y + .38), (x - .02, y + .1), (x + .02, y - .12)), .06, 5)
+            for a, L in ((-2.6, .46), (-.55, .46), (-1.95, .40), (-1.15, .40)):
+                leaf(p, x + .01, y + .02 - .1 * (L < .45), a, L, .18)
+        elif i in (3, 4, 5):
+            tree(p, x, y + .44, (.72, .98, 1.02)[i - 3], i - 3)
+            if i == 5:
+                for o in (-1, 1):
+                    tree(p, x + o * .66, y + .48, .5, 0)
+        elif i == 6:
+            for a, b in ((-.27, -.06), (0, -.13), (.27, -.06), (-.14, -.24), (.14, -.24)):
+                p.fill(ring(x + a, y + b, .12, .16), 3)
+            p.fill([(x - .52, y - .02), (x + .52, y - .02), (x + .36, y + .42), (x - .36, y + .42)], 5)
+            for j in range(4):
+                p.stroke(line((x - .50 + j * .04, y + .05 + j * .10), (x + .50 - j * .04, y + .05 + j * .10)), .02, 4)
+            for j in range(-4, 5):
+                p.stroke(line((x + j * .11, y), (x + j * .08, y + .41)), .014, 4)
+        elif i == 7:
+            p.fill(ring(x, y, .33, .45), 3); p.stroke(ring(x, y, .43, .54), .03, 5)
+            p.stroke(line((x - .30, y - .05), (x - .16, y + .06), (x - .05, y - .07), (x + .08, y + .06), (x + .19, y - .06), (x + .31, y + .05)), .025, 4)
+            p.stroke(spiral(x, y + .22, .11, 1.4, 0), .03, 1)
+        elif i == 8:
+            lizard(p, x, y, 1.0)
+        elif i == 9:
+            lizard(p, x, y + .02, 1.0, True)
+            for o in (-1, 1):
+                p.stroke(spiral(x + o * .60, y, .19, 1.6, 0, o), .04, 3)
+        elif i == 10:
+            face(p, x, y + .10, 1.0)
+            for o in (-1, 1):
+                leaf(p, x + o * .42, y + .42, -np.pi / 2 + o * .25, .62, .16)
+        elif i == 11:
+            face(p, x, y + .10, .92, True)
+            for o in (-1, 1):
+                for j in range(3):
+                    p.stroke(np.column_stack((x + o * (.50 + .13 * j) + .035 * np.sin(np.linspace(0, 9, 80)), np.linspace(y - .40, y + .42, 80))), .03, 5)
+        elif i == 12:       # heron
+            t = np.linspace(0, 1, 120)
+            p.stroke(np.column_stack((x + .02 - .17 * np.sin(t * 5.2), y - .42 + .55 * t)), .06, 5, .8 + .8 * t ** 3)
+            p.fill(ring(x + .07, y + .16, .20, .13), 5); leaf(p, x - .08, y + .1, .5, .44, .17)
+            p.stroke(line((x + .02, y - .42), (x - .24, y - .37)), .04, 3, np.linspace(1.1, .3, 60)); p.disc(x + .02, y - .425, .055, 5); p.disc(x, y - .43, .016, 4)
+            for o in (0, .12):
+                p.stroke(line((x + o, y + .26), (x + o - .03, y + .42), (x + o + .02, y + .54), (x + o - .10, y + .55)), .025, 5)
+            for o in (.1, .17):
+                p.stroke(line((x + .05, y - .45), (x + .05 + o, y - .54 + o * .5)), .02, 3)
+        elif i == 13:       # fern in a pot of earth
+            for j in range(9):
+                a = -np.pi / 2 + (j - 4) * .20
+                leaf(p, x + (j - 4) * .012, y + .30, a, .80 - .075 * abs(j - 4), .10)
+            p.fill([(x - .2, y + .28), (x + .2, y + .28), (x + .14, y + .54), (x - .14, y + .54)], 5); p.stroke(line((x - .17, y + .36), (x + .17, y + .36)), .02, 4)
+        elif i == 14:
+            face(p, x, y + .06, 1.02)
+        else:
+            t = np.linspace(0, 2 * np.pi, 500)
+            z = np.column_stack((x + .36 * np.sin(2 * t), y + .36 * np.sin(3 * t + .6)))
+            p.stroke(z, .12, 3, np.ones(500)); p.stroke(z, .075, back, np.ones(500))
+        hh, c = relief(p.get(), 900 + i, wear=.50, depth=.030, n_edge=3.2)
+        a, b = i // 4 * q, i % 4 * q
+        g = lambda v: np.asarray(Image.fromarray(v.astype('f4')).resize((q, q), Image.LANCZOS))
+        H[a:a + q, b:b + q] = g(hh)
+        C[a:a + q, b:b + q] = np.dstack([g(c[..., k]) for k in range(3)])
+    finish('months', out, H, C, .16, 5.6)
+
+
+ALL = dict(months=months, wall=wall, wallwet=lambda o: wall(o, True), flags=flags, roof=roof, trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
 
 
 def bake(out, only=None):

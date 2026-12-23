@@ -28,7 +28,7 @@ ANCHOR = np.array((127017., 145408., 0.))       # place `tsonac` in skyrim-argon
 CELL, UNIT, NS = 4096, 70., 'tsonac'
 FOLDER = 'Argonia\\Tsonac'
 GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
-LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
+LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
              roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'),
              glow=dict(gloss=30, spec=.3, glow=1.1), soil=dict(gloss=18, spec=.2, solid='dirt'))
 
