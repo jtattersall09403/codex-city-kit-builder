@@ -1,0 +1,431 @@
+"""Where a piece of furniture stands, worked out from how it is related to the room: `put` in, pose out.
+
+The same code runs in two places. Here it reads the room's solid boxes and the pieces' outlines (table.json), in seconds. In skyrim-argonia it
+reads the room's drawn triangles, and the pieces' real shapes are then proved. So a pose is never typed: it is what `put` gives.
+
+Metres; a pose is [x, y, z, turn], the turn in radians, counter-clockwise seen from above, of the piece's own frame. Every word is explained in
+docs/furnish-while-building.md.
+"""
+import json
+from math import atan2, cos, hypot, pi, sin
+from pathlib import Path
+import numpy as np
+
+SIDE = dict(n=(0., 1.), e=(1., 0.), s=(0., -1.), w=(-1., 0.))
+OWN = {'+x': (1., 0.), '-x': (-1., 0.), '+y': (0., 1.), '-y': (0., -1.)}
+AIR = .012                                             # what is left between a back and the wall it stands at
+HEADWAY = 1.95
+RELATIONS = ('against', 'corner', 'fills', 'at', 'on', 'hung', 'over', 'middle')
+STANDS = .36                                           # from an edge to the middle of whoever stands at it
+
+
+class Unput(ValueError):
+    """A thing whose `put` gives no place, with the reason in words."""
+
+
+def table(path=None):
+    return json.loads(Path(path or Path(__file__).with_name('table.json')).read_text())
+
+
+class Boxes:
+    """The room's solids as oriented boxes: rows of (middle, size, turn matrix whose columns are the box's own axes)."""
+
+    def __init__(self, rows):
+        rows = list(rows)
+        self.c = np.array([r[0] for r in rows], float).reshape(-1, 3)
+        self.h = np.array([r[1] for r in rows], float).reshape(-1, 3) / 2
+        self.R = np.array([r[2] for r in rows], float).reshape(-1, 3, 3)
+
+    def cast(self, o, d, most=30.):
+        """How far from each point to the first solid along d; `most` where there is none. A point inside a box reads 0."""
+        o, d = np.asarray(o, float).reshape(-1, 3), np.asarray(d, float)
+        out = np.full(len(o), most)
+        for c, h, R in zip(self.c, self.h, self.R):
+            p, v = (o - c) @ R, d @ R
+            with np.errstate(divide='ignore', invalid='ignore'):
+                a, b = (-h - p) / v, (h - p) / v
+            still = np.abs(v) < 1e-9
+            lo, hi = np.where(still, np.where(np.abs(p) <= h, -np.inf, np.inf), np.minimum(a, b)).max(1), np.where(still, np.where(np.abs(p) <= h, np.inf, -np.inf), np.maximum(a, b)).min(1)
+            hit = (hi >= lo) & (hi > 1e-6)
+            out = np.where(hit, np.minimum(out, np.maximum(lo, 0)), out)
+        return out
+
+    def inside(self, p, skin=0.):
+        """Which points are in a solid, `skin` in from its faces."""
+        p = np.asarray(p, float).reshape(-1, 3)
+        out = np.zeros(len(p), bool)
+        lo, hi = (p.min(0), p.max(0)) if len(p) else (np.zeros(3), np.zeros(3))
+        for c, h, R in zip(self.c, self.h, self.R):
+            r = np.abs(R) @ h
+            if ((c - r > hi) | (c + r < lo)).any():
+                continue
+            out |= (np.abs((p - c) @ R) <= h - skin).all(1)
+        return out
+
+
+def turned(xy, a):
+    xy = np.asarray(xy, float)
+    return np.stack([xy[..., 0] * cos(a) - xy[..., 1] * sin(a), xy[..., 0] * sin(a) + xy[..., 1] * cos(a)], -1)
+
+
+def facing(own, way):
+    """The turn that points a piece's own side along a way in the room."""
+    o = OWN[own]
+    return (atan2(way[1], way[0]) - atan2(o[1], o[0])) % (2 * pi)
+
+
+class Thing:
+    """A piece where it stands."""
+
+    def __init__(self, row, piece, pose, on=None):
+        self.id, self.row, self.piece, self.pose, self.on = row['id'], row, piece, [float(v) for v in pose], on
+
+    def world(self, xy):
+        return turned(xy, self.pose[3]) + self.pose[:2]
+
+    def way(self, own):
+        return turned(OWN[own], self.pose[3])
+
+    def layers(self):
+        """[(low, high, [outline in the room])]"""
+        return [(l['z'][0] + self.pose[2], l['z'][1] + self.pose[2], [self.world(o) for o in l['outlines']]) for l in self.piece['layers']]
+
+    def half(self, d):
+        """How far it reaches from its middle along a way in the room."""
+        d = np.asarray(d, float)
+        q = np.concatenate([self.world(o) for l in self.piece['layers'] for o in l['outlines']]) - self.middle()
+        return float((q @ d).max())
+
+    def middle(self):
+        return self.world(self.piece['middle'])
+
+
+class Room:
+    """room.json's named parts, the solids to cast at, and what stands so far."""
+
+    def __init__(self, record, world, pieces):
+        self.record, self.world, self.pieces, self.things = record, world, pieces, {}
+        self.parts = {}
+        for q in record.get('zones') or []:
+            lo, hi = np.array(q['lo']), np.array(q['hi'])
+            self.parts[f"zone:{q['zone']}"] = dict(at=[*((lo + hi) / 2)[:2], lo[2]], size=(hi - lo)[:2].tolist())
+        for u in record.get('uses') or []:
+            self.parts[u['use']] = dict(at=u['at'], size=u['size'])
+        for q in record.get('reserves') or []:
+            x, y, z, a = q['position']
+            w, d = q['extent'][:2]
+            size = [abs(w * cos(a)) + abs(d * sin(a)), abs(w * sin(a)) + abs(d * cos(a))]
+            self.parts[q.get('id') or q['role']] = dict(at=[x, y, z], size=size, turn=a, extent=q['extent'], role=q['role'])
+        for i, d in enumerate(record.get('doors') or [dict(position=record['arrival'], arrival=record['arrival'])]):
+            p, q = np.array(d['position'][:3], float), np.array(d['arrival'][:3], float)
+            v = (q - p)[:2] if np.linalg.norm((q - p)[:2]) > .05 else np.array([-sin(d['position'][3]), cos(d['position'][3])])
+            boxes = [np.clip(p[:2], z['lo'][:2], z['hi'][:2]) for z in record.get('zones') or []]
+            face = min(boxes, key=lambda c: np.linalg.norm(c - p[:2]), default=p[:2])      # the wall's inner face, not the leaf
+            self.parts[f'door-{i + 1}'] = dict(at=[*face, q[2]], size=[1.1, .1], look=v / np.linalg.norm(v), door=True)
+
+    def part(self, name):
+        if name in self.parts:
+            return self.parts[name]
+        raise Unput(f"the room has no part called '{name}': it has {', '.join(sorted(self.parts))}")
+
+    def spot(self, name):
+        """The middle of a part or of a thing, on its floor, and its half size along x and y."""
+        if name in self.things:
+            t = self.things[name]
+            return np.array([*t.middle(), t.pose[2]]), np.array([t.half((1, 0)), t.half((0, 1))])
+        p = self.part(name)
+        return np.array(p['at'], float), np.array(p['size'], float) / 2
+
+    def wall(self, d, spot, width, heights, starts=(0.,)):
+        """The wall seen along d from a line `width` wide about a spot: its distance from the spot's middle, and the way it truly looks."""
+        d = np.asarray(d, float)
+        t = np.array([d[1], -d[0]])                    # along the wall, left to right for someone looking at it
+        us = np.linspace(-width / 2, width / 2, max(3, int(width / .08) + 1))
+        for start in starts:                           # from before the wall, nearer where something is built in the room's middle
+            o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in heights])
+            if not self.world.inside(o).any():
+                break
+        r = self.world.cast(o, [*d, 0.]).reshape(len(us), -1) + start
+        near = r.min(1)
+        if near.min() > 25:
+            raise Unput('there is no wall that way')
+        k = np.polyfit(us, near, 1)
+        off = near - np.polyval(k, us)
+        if .03 < abs(k[0]) < .6 and np.abs(off).max() < .02:     # a wall that runs aslant: the piece stands square to it
+            n = d + -k[0] * t
+            n = n / np.linalg.norm(n)
+            return None, n
+        return float(near.min()), d
+
+    # ---- the relations
+    def put(self, row):
+        """The Thing a row gives. Raises Unput with the reason where the relation gives no place."""
+        piece = self.pieces.get(row.get('piece'))
+        if piece is None:
+            raise Unput(f"no piece is called '{row.get('piece')}'")
+        w = row.get('put') or {}
+        kind = [k for k in RELATIONS if k in w]
+        if len(kind) != 1:
+            raise Unput(f"`put` gives one of {', '.join(RELATIONS)}: a pose with no relation is not taken")
+        pose, on = getattr(self, '_' + kind[0])(piece, w)
+        t = Thing(row, piece, [round(float(pose[0]), 3), round(float(pose[1]), 3), round(float(pose[2]), 3), round(float(pose[3]) % (2 * pi), 4)], on)
+        self.things[t.id] = t
+        return t
+
+    def _extent(self, piece, a, d):
+        """How far the piece turned by a reaches both ways along d from its own origin."""
+        q = turned(np.concatenate([np.array(o) for l in piece['layers'] for o in l['outlines']]), a) @ np.asarray(d, float)
+        return float(-q.min()), float(q.max())
+
+    def _side(self, w, key):
+        """The way to the wall, and the part it is seen from."""
+        s = w[key]
+        if s in SIDE:
+            if 'in' not in w:
+                raise Unput(f"`{key}: {s}` wants `in`: the part of the room whose {s} wall it is")
+            return np.array(SIDE[s]), *self.spot(w['in'])
+        rows = [q for q in self.record.get('walls') or [] if q['use'] == s]
+        if not rows:
+            raise Unput(f"'{s}' is no side (n, e, s, w) and no wall kept bare in room.json: {[q['use'] for q in self.record.get('walls') or []]}")
+        x, y, z, a = rows[0]['position']
+        d = np.array([-sin(a), cos(a)])                # a bare wall's turn is that of someone facing it
+        L = rows[0]['extent'][0]
+        c = np.array([x, y]) - d * .6
+        z0 = [p['at'][2] for p in self.parts.values() if not p.get('door') and p['at'][2] < z + .01]
+        return d, np.array([*c, max(z0, default=0.)]), np.abs(np.array([d[1], -d[0]])) * L / 2
+
+    def run(self, d, spot, half, hs):
+        """The part's free length of wall, from its middle to its left and to its right: it ends at what is built across it."""
+        t = np.array([d[1], -d[0]])
+        L, edge = float(np.abs(t) @ half), float(np.abs(d) @ half)
+        for back in (.12, .3, .5, .8):
+            o = np.array([[*(spot[:2] + d * (edge - back)), spot[2] + h] for h in hs])
+            if not self.world.inside(o).any():
+                return [min(L, float(self.world.cast(o, [*v, 0.]).min())) for v in (-t, t)]
+        return [L, L]
+
+    def _along(self, w, d, spot, half, lo, hi, hs):
+        """Where along the wall the piece's origin comes. lo, hi: how far it reaches to its left and right."""
+        t = np.array([d[1], -d[0]])
+        if 'beside' in w:
+            c, h = self.spot(w['beside'])
+            gap = float(w.get('gap', .05))
+            u = float((c - spot)[:2] @ t)
+            r = float(np.abs(t) @ h) if w['beside'] not in self.things else None
+            to = w.get('to')
+            if to not in ('left', 'right'):
+                raise Unput('`beside` wants `to`: left or right of it, as you look at the wall')
+            if r is None:
+                r = self.things[w['beside']].half(t if to == 'right' else -t)
+            return u + r + gap + lo if to == 'right' else u - r - gap - hi
+        v = w.get('along', 'middle')
+        v = dict(left=0., middle=.5, right=1.).get(v, v)
+        if not isinstance(v, (int, float)) or not 0 <= v <= 1:
+            raise Unput('`along` is left, middle, right or a share from 0 to 1 of the part, as you look at the wall')
+        x0, x1 = self.run(d, spot, half, hs)
+        free = x0 + x1 - lo - hi - .02
+        if free < -.02:
+            raise Unput(f'the wall is free for {x0 + x1:.2f} m there and it is {lo + hi:.2f} wide')
+        return -x0 + .01 + lo + max(free, 0) * v
+
+    def _against(self, piece, w, key='against', heights=None, d0=None):
+        d, spot, half = self._side(w, key)
+        for _ in range(3):
+            a = facing(piece['front'], -d)
+            t = np.array([d[1], -d[0]])
+            lo, hi = self._extent(piece, a, t)
+            back = self._extent(piece, a, d)[1]
+            hs = heights if heights is not None else np.linspace(.06, max(piece['size'][2] - .02, .1), 7)
+            u = self._along(w, d, spot, half, lo, hi, hs)
+            q = spot.copy()
+            q[:2] += t * (u + (hi - lo) / 2)
+            edge = float(np.abs(d) @ half)
+            r, n = self.wall(d, q, lo + hi, hs, np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6))
+            if r is not None:
+                break
+            d = n
+        else:
+            raise Unput('the wall there is not one straight face')
+        if r < back:
+            raise Unput(f'there is {r:.2f} m before the wall there and it is deeper')
+        p = spot[:2] + t * u + d * (r - back - AIR - float(w.get('off', 0)))
+        return [*p, spot[2], a], None
+
+    def _corner(self, piece, w):
+        c = w['corner']
+        b = w.get('back') or c[0]
+        if len(c) != 2 or b not in c or c[0] not in 'ns' or c[1] not in 'ew':
+            raise Unput('`corner` is ne, nw, se or sw, and `back` the one of its two walls the piece has its back to')
+        s = c.replace(b, '')
+        (x, y, z, a), _ = self._against(piece, dict(w, against=b, along='right' if np.dot(SIDE[s], (SIDE[b][1], -SIDE[b][0])) > 0 else 'left'))
+        d = np.array(SIDE[s])
+        out = self._extent(piece, a, d)[1]
+        e = np.array(SIDE[b])
+        lo, hi = self._extent(piece, a, e)
+        m = np.array([x, y]) + e * (hi - lo) / 2
+        r, _ = self.wall(d, np.array([*m, z]), lo + hi - .04, np.linspace(.06, max(piece['size'][2] - .02, .1), 7))
+        if r is None:
+            raise Unput('that corner is not square')
+        p = np.array([x, y]) + d * (r - out - AIR - float(w.get('gap', 0)))
+        return [*p, z, a], None
+
+    def _fills(self, piece, w):
+        p = self.part(w['fills'])
+        if 'turn' not in p:
+            raise Unput(f"'{w['fills']}' is no reserved spot: `fills` takes a reserve's id")
+        look = np.array([-sin(p['turn']), cos(p['turn'])])      # a reserve looks along its own +y, into the room
+        ways = [e['side'] for e in piece.get('enter', [])] if piece['kind'] == 'bed' else [piece['front']]
+        a = facing(ways[-1 if w.get('head') == 'left' else 0], look)
+        t = np.array([look[1], -look[0]])
+        W, D = sum(self._extent(piece, a, t)), sum(self._extent(piece, a, look))
+        if W > p['extent'][0] + .12 or D > p['extent'][1] + .12:
+            raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {p['extent'][0]:.2f} by {p['extent'][1]:.2f}")
+        m = turned(piece['middle'], a)
+        return [p['at'][0] - m[0], p['at'][1] - m[1], p['at'][2], a], None
+
+    def _at(self, piece, w):
+        n = w['at']
+        side = w.get('side', 'front')
+        if side not in ('front', 'back', 'left', 'right'):
+            raise Unput('`side` is front, back, left or right of it, left and right as you look at its front')
+        if n in self.things:
+            o = self.things[n]
+            f, mid, z = o.way(o.piece['front']), o.middle(), o.pose[2]
+            reach = o.half
+        else:
+            p = self.part(n)
+            f = np.asarray(p['look']) if 'look' in p else np.array([-sin(p['turn']), cos(p['turn'])]) if 'turn' in p else None
+            if f is None:
+                raise Unput(f"'{n}' has no front: `at` takes a thing, a reserve or a door")
+            mid, z = np.array(p['at'][:2], float), p['at'][2]
+            h = (.55, .0) if p.get('door') else np.array(p['extent'][:2]) / 2
+            reach = lambda d: abs(float(np.dot(d, f))) * h[1] + abs(float(np.dot(d, (f[1], -f[0])))) * h[0]
+        left = np.array([f[1], -f[0]])                 # whoever looks at its front has this on the left
+        v = dict(front=f, back=-f, left=left, right=-left)[side]
+        look = dict(it=-v, away=v, same=f).get(w.get('faces', 'it' if piece['kind'] == 'seat' else 'same'))
+        if look is None:
+            raise Unput('`faces` is it, away or same')
+        a = facing(piece['front'], look)
+        slide = float(w.get('slide', 0))               # a share, -1 to 1, of its half width to one end
+        if abs(slide) > 1:
+            raise Unput('`slide` is a share from -1 to 1 towards one end of it')
+        t = np.array([v[1], -v[0]])
+        lo, hi = self._extent(piece, a, -v)
+        m = turned(piece['middle'], a)
+        gap = float(w.get('gap', -.02 if piece['kind'] == 'seat' and side == 'front' else .05))
+        across = max(reach(t) - (self._extent(piece, a, t)[1] - m @ t), 0) * slide
+        p = mid + v * (reach(v) + gap + hi + m @ v) + t * across - m
+        return [*p, z, a], None
+
+    def _on(self, piece, w):
+        n = w['on']
+        u, v = w.get('where', [.5, .5])
+        if not (0 <= u <= 1 and 0 <= v <= 1):
+            raise Unput('`where` is two shares from 0 to 1: from its left to its right, and from its front to its back')
+        turn = float(w.get('turn', 0)) * pi / 180
+        if n in self.things:
+            o = self.things[n]
+            tops = o.piece['tops']
+            if not tops:
+                raise Unput(f"'{n}' has no top a thing stands on")
+            top = tops[int(w.get('board', -1))]
+            f, z = o.way(o.piece['front']), o.pose[2] + top['z']
+            q = o.world(top['outline'])
+        else:
+            p = self.part(n)
+            c, h = self.spot(n)
+            f = np.array([-sin(p['turn']), cos(p['turn'])]) if 'turn' in p else np.array(SIDE[w.get('front', 's')])
+            q = np.array([c[:2] + (sx * h[0], sy * h[1]) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            z = None
+        a = facing(piece['front'], turned(f, turn))
+        left = np.array([f[1], -f[0]])
+        m = turned(piece['middle'], a)
+        lo = [-self._extent(piece, a, d)[0] - m @ d for d in (-left, -f)]
+        hi = [self._extent(piece, a, d)[1] - m @ d for d in (-left, -f)]
+        at = []
+        for d, s, l, h_ in zip((-left, -f), (u, v), lo, hi):
+            g = q @ d
+            x0, x1 = g.min() - l, g.max() - h_
+            at.append((x0 + x1) / 2 if x1 < x0 else x0 + (x1 - x0) * s)
+        p = -left * at[0] + -f * at[1]
+        if z is None:
+            down = self.world.cast([[*p, self.part(n)['at'][2] + 1.6]], [0, 0, -1])[0]
+            z = self.part(n)['at'][2] + 1.6 - down
+            if z < self.part(n)['at'][2] + .25 and self.part(n).get('role') != 'light':      # a floor fire is low, a table is not
+                raise Unput(f"'{n}' has no built top there")
+        return [*(p - m), z, a], n
+
+    def _hung(self, piece, w):
+        tall = piece['size'][2]
+        d, spot, half = self._side(w, 'hung')
+        low = float(w.get('height', 1.5)) - tall / 2
+        if low < .3:
+            raise Unput(f'its foot would be {low:.2f} m over the floor')
+        (x, y, z, a), _ = self._against(piece, w, 'hung', np.linspace(low + .02, low + tall - .02, 7))
+        return [x, y, z + low, a], None
+
+    def _over(self, piece, w):
+        c, h = self.spot(w['over'])
+        u, v = w.get('where', [.5, .5])
+        if not (0 <= u <= 1 and 0 <= v <= 1):
+            raise Unput('`where` is two shares from 0 to 1: from the west to the east of it, and from its south to its north')
+        p = c[:2] + (np.array([u, v]) * 2 - 1) * h
+        top = 0.
+        if w['over'] in self.things:
+            top = max((l[1] for l in self.things[w['over']].layers()), default=0.) - c[2]
+        up = self.world.cast([[*p, c[2] + max(top, 1.) + .1]], [0, 0, 1])[0] + max(top, 1.) + .1
+        if up > 12:
+            raise Unput('there is no beam or ceiling over it')
+        foot = up - piece['size'][2]
+        want = float(w.get('foot', foot))              # let down on a cord to where its foot is wanted
+        under = c[2] + 1.6 - self.world.cast([[*p, c[2] + 1.6]], [0, 0, -1])[0]
+        walked = w['over'] not in self.things and under < c[2] + .5
+        if want > foot + .005:
+            raise Unput(f'its foot can be {foot:.2f} m over the floor at most')
+        if walked and min(want, foot) < HEADWAY:
+            raise Unput(f'its foot would be {min(want, foot):.2f} m over a floor people walk')
+        a = float(w.get('turn', 0)) * pi / 180
+        m = turned(piece['middle'], a)
+        return [*(p - m), c[2] + min(want, foot), a], None
+
+    def _middle(self, piece, w):
+        n = w['middle']
+        q = [self.spot(k)[0] for k in (n if isinstance(n, list) else [n])]
+        c = np.mean(q, 0)
+        s = w.get('faces', 's')
+        if s not in SIDE:
+            raise Unput('`faces` is n, e, s or w')
+        a = facing(piece['front'], SIDE[s])
+        m = turned(piece['middle'], a)
+        return [*(c[:2] - m), q[0][2], a], None
+
+
+def needs(row):
+    """The things a row's place rests on."""
+    w = row.get('put') or {}
+    out = [w.get(k) for k in ('at', 'on', 'over', 'beside', 'in')]
+    m = w.get('middle')
+    return [n for n in [*out, *(m if isinstance(m, list) else [m])] if n]
+
+
+def lay(record, rows, world, pieces):
+    """Every thing put in the order its relations want: (Room, {id: why not})."""
+    room, left, why = Room(record, world, pieces), [r for r in rows if r.get('role') != 'goods'], {}
+    ids = {r['id'] for r in left}
+    while left:
+        ready = [r for r in left if not (set(needs(r)) & ids) - set(room.things)]
+        if not ready:
+            why.update({r['id']: 'it is placed by a thing that has no place, or two things wait on each other' for r in left})
+            break
+        for r in ready:
+            try:
+                room.put(r)
+            except Unput as e:
+                why[r['id']] = str(e)
+                ids.discard(r['id'])
+                for q in left:                         # what was to stand by it is told so
+                    if r['id'] in needs(q):
+                        why.setdefault(q['id'], f"'{r['id']}', which it is placed by, has no place")
+            left.remove(r)
+        left = [r for r in left if r['id'] not in why]
+    return room, why
