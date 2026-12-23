@@ -102,14 +102,6 @@ class Laid:
         return deep
 
 
-<<<<<<< ours
-def storeys(heights):
-    """The floors among the heights of a room's parts. A shelf between two floors is neither, and hides neither."""
-    out = []
-    for z in heights:
-        if not out or z - out[-1] > 2:
-            out.append(z)
-=======
 def storeys(room):
     """The height of each floor: the zones say it. Parts alone do not: a lamp half way up a wall would join two floors into one."""
     zones = room.record.get('zones') or []
@@ -118,7 +110,6 @@ def storeys(room):
     for q in z:                                        # a step within a floor is the same floor
         if not out or q - out[-1] > 2:
             out.append(q)
->>>>>>> theirs
     return out
 
 
@@ -130,7 +121,7 @@ class Floors:
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
         self.world, self.rises = W, {}
-        z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
+        z = sorted({round(p['at'][2], 1) for p in room.parts.values() if p.get('role') != 'light'})
         self.z = []
         for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
             if not self.z or q - self.z[-1] > .35:
@@ -601,12 +592,7 @@ def plan(room, record, path, px=90):
     L = {i: Laid(t) for i, t in room.things.items()}
     x0, y0 = np.array(record['bounds']['lo'][:2]) if 'bounds' in record else (W.c - W.h).min(0)[:2]
     x1, y1 = np.array(record['bounds']['hi'][:2]) if 'bounds' in record else (W.c + W.h).max(0)[:2]
-<<<<<<< ours
-    floors = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-    floors = storeys(floors)
-=======
     floors = storeys(room)
->>>>>>> theirs
     w, h = int((x1 - x0) * px), int((y1 - y0) * px)
     im = Image.new('RGB', (w * len(floors) + 12 * (len(floors) - 1), h), (24, 24, 26))
     dr = ImageDraw.Draw(im)

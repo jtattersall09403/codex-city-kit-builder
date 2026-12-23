@@ -100,6 +100,8 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - A lamp or a fire wherever people are at night.
 - Nothing asks you for the trade's own signs, and the room is not that person's without them: herbs, strings of resin or fish overhead, the still, the loom, the thing on the wall they are proud of.
 
+**Within reach.** Whoever uses a bed, a seat or a work place stands on the floor it stands on and came there on foot. The check refuses a bed on a plinth, and anything on a dais with no step up to it. A person steps up 0.30 m and no more. Draw a berth on the floor, or make the raised part a floor of its own: deep enough to stand on beside the bed, with a step of 0.23 to 0.30 m before it.
+
 **How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
 
 | `kind` | The check asks for | Counted in |
