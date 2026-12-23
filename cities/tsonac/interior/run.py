@@ -28,7 +28,10 @@ def main():
         print(name, r.cost(), flush=True)
         if o.what == 'prove':
             from roomcell.prove import lights, prove
+            from roomcell.prove import standards
+            f, R = standards(r)
             print('   ', len(lights(r)[0]), 'lights, most at one spot', lights(r)[1], '|', '; '.join(prove(r)) or 'walks')
+            print('    furnishing:', '; '.join(f) or 'meets the page')
         if o.what == 'look':
             from roomcell.look import Look
             s = Look(WORK / 'tex', (720, 405) if o.fast else (1440, 810), 12 if o.fast else 48)

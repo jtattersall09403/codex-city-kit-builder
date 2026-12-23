@@ -131,15 +131,6 @@ def plaster(seed=91):
     return c, h.astype('f4'), .07, m
 
 
-def bark(seed=191):
-    """Hist root: long plates split along the grain."""
-    d2, h2 = grain('dark_rock')
-    rid = noise(seed, 3, 160, .9, .16)
-    c = np.array([.150, .108, .070], 'f4') * np.clip(d2, .6, 1.4)[..., None] * (1 + .30 * rid[..., None]).clip(.35, 1.7)
-    c = mix(c, np.array([.085, .115, .050], 'f4'), .45 * ease(noise(seed + 3, 2, 18, 1.3), .5, 1.8))
-    return c.astype('f4'), (.007 * rid + .003 * h2).astype('f4'), .10, 4.0
-
-
 def rock(seed=111):
     """The fresh and the old break of the hill, for the cut."""
     det, hd = grain('quarry_wall')
@@ -203,5 +194,5 @@ def timber(seed=171):
     return c, h.astype('f4'), .16 * edge, m
 
 
-SHEETS = dict(bark=bark, ashlar=ashlar, rubble=rubble, flags=flags, slab=slab, basalt=basalt, plaster=plaster, rock=rock, ivory=ivory,
+SHEETS = dict(ashlar=ashlar, rubble=rubble, flags=flags, slab=slab, basalt=basalt, plaster=plaster, rock=rock, ivory=ivory,
               velothi=velothi, timber=timber)

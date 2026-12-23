@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 
-AMBIENT = .06
+AMBIENT = .10
 
 
 def material(name, tex, cutouts=('screen', 'tree')):
@@ -17,10 +17,10 @@ def material(name, tex, cutouts=('screen', 'tree')):
     N = t.nodes.new
     out = N('ShaderNodeOutputMaterial')
     L = t.links.new
-    if name in ('pane', 'sky'):
+    if name in ('glass', 'sky'):
         e = N('ShaderNodeEmission')
-        e.inputs[0].default_value = (1, .78, .50, 1) if name == 'pane' else (.75, .88, 1, 1)
-        e.inputs[1].default_value = 5 if name == 'pane' else 7
+        e.inputs[0].default_value = (1, .78, .50, 1) if name == 'glass' else (.75, .88, 1, 1)
+        e.inputs[1].default_value = 5 if name == 'glass' else 7
         L(e.outputs[0], out.inputs[0])
         return m
     b = N('ShaderNodeBsdfPrincipled')
@@ -136,7 +136,7 @@ class Look:
                 if not on:
                     continue
                 l = bpy.data.lights.new('lamp', 'POINT')
-                l.energy = (70 if r == 'flame' else 150) * extra
+                l.energy = (85 if r == 'flame' else 150) * extra
                 l.color = (1, .50, .19)
                 l.shadow_soft_size = .05 if r == 'flame' else .14
                 o = bpy.data.objects.new('lamp', l)

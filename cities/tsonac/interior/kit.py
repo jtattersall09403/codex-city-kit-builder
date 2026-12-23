@@ -114,13 +114,15 @@ def _field(p, s, x0, x1, holes=()):
         _courses(p, t, a, b, foot=False)
 
 
-def _recess(p, m, x0, x1, z0, z1, d, *, taper=0., back=True, tint=WHITE, floor=None):
+def _recess(p, m, x0, x1, z0, z1, d, *, taper=0., back=True, tint=WHITE, floor=None, up=None, down=True):
     """The four reveals and the back of a hole in a wall."""
     t = taper
     p.face(m, [(x0, d, z0 + t), (x0, d, z1 - t), (x0, 0, z1), (x0, 0, z0)][::-1], tint=tint)
     p.face(m, [(x1, 0, z0), (x1, 0, z1), (x1, d, z1 - t), (x1, d, z0 + t)][::-1], tint=tint)
-    p.face(floor or m, [(x0, 0, z0), (x1, 0, z0), (x1, d, z0 + t), (x0, d, z0 + t)], tint=tint)
-    p.face(m, [(x0, d, z1 - t), (x1, d, z1 - t), (x1, 0, z1), (x0, 0, z1)], tint=tuple(.7 * c for c in tint))
+    if down:
+        p.face(floor or m, [(x0, 0, z0), (x1, 0, z0), (x1, d, z0 + t), (x0, d, z0 + t)], tint=tint)
+    for a, b in ((x0, x1),) if up is None else ((x0, up[0]), (up[1], x1)):      # up is a narrower recess that opens over this one
+        p.face(m, [(a, d, z1 - t), (b, d, z1 - t), (b, 0, z1), (a, 0, z1)], tint=tuple(.7 * c for c in tint))
     if back:
         p.rect(m, x0, x1, z0 + t, z1 - t, d, tint=tuple(.75 * c for c in tint))
 
@@ -197,7 +199,7 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     with p.at(0, y, 0):
         _recess(p, 'slab', c - w / 2, c + w / 2, z0, z0 + h, .34, back=False)
     yy = y + .34
-    p.face('pane', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    p.face('glass', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
     if kind == 'lattice':
         # The wide window's head steps in, as its outside arch does; reed lattice across the light.
         p.face('screen', [(c - w / 2, y + .16, z0), (c + w / 2, y + .16, z0), (c + w / 2, y + .16, z0 + h), (c - w / 2, y + .16, z0 + h)], uv=[(0, 0), (w / U, 0), (w / U, h / (2 * U)), (0, h / (2 * U))])
@@ -227,8 +229,8 @@ def niche(st, ph=0, kind='lamp', n=1):
     if kind == 'lamp':
         w, z0, z1, d = .44, 1.22, 1.72, .26
         _field(p, s, 0, n * U, [(c - w / 2, c + w / 2, z0, z1), (c - w / 4, c + w / 4, z1, z1 + .16)])
-        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.8, .72, .62))
-        _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.5, .42, .36))
+        _recess(p, 'slab', c - w / 2, c + w / 2, z0, z1, d, tint=(.8, .72, .62), up=(c - w / 4, c + w / 4))
+        _recess(p, 'slab', c - w / 4, c + w / 4, z1, z1 + .16, d, tint=(.7, .62, .54), down=False)
         p.box('slab', c - w / 2 - .07, -.10, z0 - .10, c + w / 2 + .07, .02, z0, .014, 'Y')
         p.socket('lamp', c, .07, z0, 0)
     elif kind == 'shelf':
@@ -351,9 +353,9 @@ def riser(dz, n, ph=0, m='slab', bench=0):
         y = -.46 * (bench - i)
         z = -dz + i * d
         lip = .13
-        p.strip('trim', B['course'], 0, L, [(y + .025, z), (y + .025, z + d - lip)])
+        p.strip('trim', B['course'], 0, L, [(y - .004, z), (y - .004, z + d - lip)])
         # The top lip stands a finger proud of the paving it meets.
-        p.box(m, 0, y - .025, z + d - lip, L, y + (.46 if i < bench else .30), z + d + (0 if i < bench else .012), .022, 'xXY' if i < bench else 'xX', tint=(.95, .92, .88))
+        p.box(m, 0, y - .04, z + d - lip, L, y + (.46 if i < bench else .30), z + d + (0 if i < bench else .012), .022, 'xXY' if i < bench else 'xX', tint=(.95, .92, .88))
         p.solid(0, y, z, L, y + .5, z + d)
         if i < bench:
             p.socket('seat', L / 2, y + .23, z + d, 0, w=L, d=.42)
@@ -501,7 +503,7 @@ def gable(span, spring=2.30, st='elder', slot=1):
         if zs:
             z0, z1 = zs[0], zs[-1] + v.rise
             _recess(p, 'slab', W / 2 - sw / 2, W / 2 + sw / 2, z0, z1, .42, back=False)
-            p.face('pane', [(W / 2 - sw / 2, .42, z0), (W / 2 + sw / 2, .42, z0), (W / 2 + sw / 2, .42, z1), (W / 2 - sw / 2, .42, z1)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+            p.face('glass', [(W / 2 - sw / 2, .42, z0), (W / 2 + sw / 2, .42, z0), (W / 2 + sw / 2, .42, z1), (W / 2 - sw / 2, .42, z1)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
             p.box('slab', W / 2 - .05, .2, z0, W / 2 + .05, .3, z1, .01, 'zZ')
             p.socket('daylight', W / 2, .05, (z0 + z1) / 2, 0, w=sw, h=z1 - z0)
     p.solid(0, 0, spring, W, .25, v.top)
@@ -665,6 +667,17 @@ def parapet(n, h=.86, w=.34, ends=3):
     return p
 
 
+def sconce():
+    """A stone ledge on two small corbels, a lamp's width, for a wall with no niche."""
+    p = Piece('Sconce')
+    p.box('slab', -.21, -.27, -.09, .21, .03, 0, .015, 'Y')
+    p.box('slab', -.14, -.19, -.20, .14, .03, -.09, .015, 'YZ')
+    p.box('slab', -.07, -.11, -.32, .07, .03, -.20, .015, 'YZ')
+    p.solid(-.2, -.26, -.2, .2, 0, 0)
+    p.socket('lamp', 0, -.14, 0, 0)
+    return p
+
+
 def treescreen(w=2.4, h=1.95):
     """The tree-minders' screen: the Hist worked in dark cord on fine reed cloth, a lit pane's depth behind it."""
     p = Piece(f'TreeScreen-{int(w * 100)}')
@@ -674,25 +687,6 @@ def treescreen(w=2.4, h=1.95):
     p.box('timber', -w / 2 - .25, -.08, h + .40, w / 2 + .25, .08, h + .56, .02)
     p.box('timber', -w / 2, -.06, .30, w / 2, .06, .42, .015, 'xX')
     p.solid(-w / 2, -.06, 0, w / 2, .06, h + .6)
-    return p
-
-
-def root(L=3.2, r=.11, seed=0, drop=0., m='bark'):
-    """A Hist root along the foot of a wall or down through a crack: it tapers, wanders and throws one side arm."""
-    p = Piece(f'Root-{int(L * 100)}-{int(r * 100)}-{seed}-{int(drop * 100)}')
-    g = p.rng
-
-    def run(x, y, z, a, L, r, k):
-        q = np.array([x, y, z], 'f8')
-        for i in range(k):
-            f, f1 = i / k, (i + 1) / k
-            a += g.uniform(-.38, .38)
-            s = q + np.array([cos(a) * L / k, sin(a) * L / k * .55, -drop / k + g.uniform(-.5, .5) * r])
-            p.tube(m, q, s, r * (1 - .8 * f), r * (1 - .8 * f1), n=6, caps=False, v0=.3 * k)
-            q = s
-            if i == k // 3 and L > 1.5:
-                run(*q, a + g.choice((-.8, .8)), L * .5, r * .55, 4)
-    run(0, 0, r * .4, 0, L, r, 8)
     return p
 
 
@@ -780,7 +774,7 @@ def bench(n, d=.46, h=.46, ends=3):
 def bunk(n=2, d=1.0, h=.46, mat=1):
     """Stone sleeping bench with a raised head end; the mat is woven in."""
     p = Piece(f'Bunk-{n}-{mat}')
-    L = n * U + .12
+    L = 2.16 if n == 2 else n * U
     p.box('ashlar', 0, -d, 0, L, .02, h - .10, .015, 'YzZ')
     p.box('slab', -.03, -d - .04, h - .10, L + .03, .02, h, .025, 'Y')
     p.box('slab', 0, -d, h, .26, .02, h + .12, .03, 'Yz')
@@ -1032,4 +1026,4 @@ def lantern(drop=.9):
 
 MAKERS = {f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
-                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, root, rubbleheap, block, arch)}
+                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}

@@ -13,8 +13,8 @@ from .mesh import U
 S = .10
 BODY, HEAD, STEP = .30, 1.85, .30
 # Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
-LIGHTS = dict(fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.6, .9, (1, .56, .25), 0))
-MOST = 5                                               # lights reaching one spot; the game's own rooms stop at six
+LIGHTS = dict(fire=(7.5, 1.6, (1, .53, .22), 1), daylight=(6.5, 1.3, (1, .87, .68), 0), well=(9., 2., (.86, .93, 1), 1), flame=(4.1, 1., (1, .56, .25), 0))
+MOST = 4                                               # lights reaching one spot; the game stops at six and the furnishing keeps two
 
 
 def boxes(room):
@@ -52,7 +52,7 @@ def walk(V):
     top = np.zeros_like(V)
     top[:, :, 1:] = V[:, :, :-1] & ~V[:, :, 1:]
     clear = np.ones_like(V)
-    for i in range(lift + 2, n):                       # a flight's next treads may stand within the body's reach
+    for i in range(k + 2, n):                          # a flight's next treads may stand within the body's reach: they rise as they run
         q = np.ones_like(V)
         q[:, :, :-i] = ~fat[:, :, i:]
         clear &= q
@@ -91,14 +91,19 @@ def near(lab, lo, p, r=.75, up=.45):
     return set(np.unique(w[w >= 0]).tolist())
 
 
-def lights(room):
+def lights(room, most=None):
     """Grant lights in order of worth until a spot would be reached by too many. The rest keep their flame and throw no light."""
     cells = room.spots()
     count = np.zeros(len(cells), int)
     out = []
     ks = [dict(k, kind='well' if k.get('down') else k['role']) for k in room.sockets() if k['role'] in LIGHTS]
-    order = dict(fire=0, well=1, daylight=2, flame=3)
-    for k in sorted(ks, key=lambda k: (order[k['kind']], k['at'])):
+    order = dict(fire=0, flame=1, well=2, daylight=3)      # what a person lives by after dark comes first
+    rank = {}                                          # the first window or roof well of a floor comes before its lamps
+    for k in sorted(ks, key=lambda k: (-k.get('w', 1), k['at'])):
+        f = k['kind'] in ('well', 'daylight'), round(k['at'][2] / 3.66 - .3)
+        rank[id(k)] = .5 if f[0] and f not in rank else order[k['kind']]
+        rank[f] = 1
+    for k in sorted(ks, key=lambda k: (rank[id(k)], k['at'])):
         reach, power, colour, shadow = LIGHTS[k['kind']]
         p = np.array(k['at'])
         hit = np.linalg.norm(cells - p, axis=1) < reach
@@ -115,6 +120,8 @@ def prove(room):
     V, lo = volume(room)
     solid = []
     for u in room.uses:
+        if 'wake' in u:                                # a built bunk: its own frame stands round it
+            continue
         c, s, yaw = np.array(u['position'][:3]), u['extent'], u['position'][3]
         R = np.array([[cos(yaw), -sin(yaw), 0], [sin(yaw), cos(yaw), 0], [0, 0, 1]])
         # Nothing of ours may stand in the space, a hand's breadth inside its edge.
@@ -146,6 +153,118 @@ def prove(room):
         c, s, yaw = u['position'][:3], u['extent'], u['position'][3]
         out = s[1] / 2 + .35 if u['fill'] else 0
         p = (c[0] + sin(yaw) * out, c[1] - cos(yaw) * out, c[2])
-        if not near(lab, lo, p, max(.45, s[0] / 2 if u['fill'] else .45)) & home:
+        if not near(lab, lo, u.get('wake', p), max(.45, s[0] / 2 if u['fill'] else .45)) & home:
             faults.append(f"{u['id']}: cannot be walked to")
     return faults
+
+
+# ---- made to be furnished: docs/rooms-for-furnishing.md
+
+def runs(room, V, lo, dx=0, dy=0, zz=0):
+    """Free wall by floor: runs a piece of furniture can stand along, and runs clear to 2.05. (level, side, length, tall, corner)."""
+    from .plan import RUN, START, STEP as OUT
+    feat = {}
+    for (i, j, d), (what, _, n, kw) in room.feat.items():
+        for k in range(n):
+            feat[i + RUN[d][0] * k, j + RUN[d][1] * k, d] = (what, kw, k, n)
+    line = {}
+    for (i, j, d), k in room.edges.items():
+        if k[0] == 'rise':
+            continue
+        for side in ((i, j, d), (i + OUT[d][0], j + OUT[d][1], {'n': 's', 's': 'n', 'e': 'w', 'w': 'e'}[d])) if k[0] == 'in' else ((i, j, d),):
+            line[side] = k[0]
+    out = []
+    seen = set()
+    M = 9
+    for s in sorted(line, key=lambda s: (s[2], s[0] * RUN[s[2]][0] + s[1] * RUN[s[2]][1])):
+        if s in seen:
+            continue
+        i, j, d = s
+        while (i - RUN[d][0], j - RUN[d][1], d) in line and line[i - RUN[d][0], j - RUN[d][1], d] == line[s]:
+            i, j = i - RUN[d][0], j - RUN[d][1]
+        low, tall = [], []
+        while (i, j, d) in line and (i, j, d) not in seen:
+            seen.add((i, j, d))
+            z = room.level(i, j)
+            f = feat.get((i, j, d))
+            if f is None:
+                m = {'n': 's', 's': 'n', 'e': 'w', 'w': 'e'}[d]
+                f = feat.get((i + OUT[d][0], j + OUT[d][1], m)) if line[i, j, d] == 'in' else None
+            for q in range(M):
+                t = (q + .5) / M
+                x = (i + START[d][0] + RUN[d][0] * t) * U
+                y = (j + START[d][1] + RUN[d][1] * t) * U
+                face = .16 if line[i, j, d] == 'in' else 0
+                a = b = True
+                if f:
+                    what, kw, k, n = f
+                    if what in ('door', 'opening'):
+                        a = b = False
+                    elif what == 'niche':
+                        b = False
+                        a = 'lamp' in str(room.feat) and f[3] == 1
+                    elif what == 'light':
+                        u = abs((k + t) - n / 2) * U
+                        b = u > kw.get('w', .5) / 2 + .11
+                        a = b or kw.get('z0', 1.3) >= .9
+                for o in (.22, .34, .5):
+                    px, py = x - OUT[d][0] * (o + face), y - OUT[d][1] * (o + face)
+                    for h in (.3, .6, .9, 1.3, 1.7, 1.95):
+                        v = ((np.array([px + dx, py + dy, z + zz + h]) - lo) / S).astype(int)
+                        if V[tuple(np.clip(v, 0, np.array(V.shape) - 1))]:
+                            b = False
+                            a &= h > 1.2
+                low.append(a)
+                tall.append(b)
+            i, j = i + RUN[d][0], j + RUN[d][1]
+        for name, w in (('low', low), ('tall', tall)):
+            p = 0
+            while p < len(w):
+                if not w[p]:
+                    p += 1
+                    continue
+                e = p
+                while e < len(w) and w[e]:
+                    e += 1
+                L = (e - p) * U / M
+                if L >= .6:
+                    out.append((round(zz + z, 2), d, round(L, 2), name == 'tall', p == 0 or e == len(w)))
+                p = e
+    return out
+
+
+def standards(room):
+    """What of the furnishing page this room does not meet."""
+    faults = []
+    V, lo = volume(room)
+    parts = [(room, 0, 0, 0), *((r, dx * U, dy * U, z) for r, dx, dy, z in room.above)]
+    R = []
+    for r, dx, dy, z in parts:
+        q = runs(r, V, lo, dx, dy, z)
+        R += q
+        n = max([x[2] for x in q], default=0)
+        two = sorted((x[2] for x in q), reverse=True)
+        if n < 2.4 or len(two) < 2 or two[1] < 1.4 or not any(x[4] and x[2] >= 1.2 for x in q):
+            faults.append(f'floor {z:.1f}: free walls only {two[:3]}')
+    for key, x, y, z, a in room.items:
+        if key.startswith('Beam'):
+            f = max((room_z for room_z in (0, *(p[3] for p in parts)) if room_z < z), default=0)
+            if z - f < 2.6:
+                faults.append(f'beam at {z - f:.2f}')
+    # Ways 1.2 wide, taken at 1.0 so that a voxel's rounding does not fail a true one.
+    global BODY
+    keep, BODY = BODY, .50
+    lab = walk(V)
+    BODY = keep
+    door = next(k for k in room.sockets() if k['role'] == 'door')
+    home = near(lab, lo, np.array(door['at']) + (sin(door['yaw']) * 1.4, -cos(door['yaw']) * 1.4, 0), .5)
+    for a in room.areas:
+        if not near(lab, lo, a['at'], max(.6, min(a['size']) / 2), .3) & home:
+            faults.append(f"{a['use']}: no way 1.2 wide")
+    L, most = lights(room)
+    for a in room.areas:
+        if a['use'].startswith('store'):                # a store is not lived in after dark
+            continue
+        if not any(np.linalg.norm(np.array(l['at']) - a['at'] - (0, 0, 1)) < 4.6 for l in L if l['kind'] in ('fire', 'flame')):
+            faults.append(f"{a['use']}: no lamp or hearth after dark")
+    return faults, R

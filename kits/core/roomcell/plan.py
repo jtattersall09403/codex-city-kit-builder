@@ -28,7 +28,7 @@ class Room:
         self.open = {frozenset(o) for o in open}
         self.pieces, self.items, self.feat, self.holes, self.skip = {}, [], {}, [], set()
         self.meta = dict(views={})
-        self.uses, self.walls, self.above = [], [], []
+        self.areas, self.uses, self.walls, self.above, self.routes = [], [], [], [], {}
         self.pits, self.stairs = [], {}
 
     # ---- placing
@@ -66,8 +66,37 @@ class Room:
         if face in 'ew':
             w, d = d, w
         n = sum(u['role'] == role for u in self.uses) + 1
+        self.area(role, x0, y0, x1, y1, face, z=z)
+        if role == 'sleep':
+            role = 'berth'
+        elif fill:
+            return
+        else:
+            role = f'{role} station'
         self.uses.append(dict(id=id or f'{role}-{n}', role=role, who=who, position=[round((x0 + x1) / 2 * U, 3), round((y0 + y1) / 2 * U, 3), z, round(yaw, 4)],
                               extent=[round(w, 3), round(d, 3), h], fill=bool(fill)))
+
+    def area(self, use, x0, y0, x1, y1, face='', *, z=None):
+        """A part of the room by what is done there, corners in cells; face adds the standing room on that side."""
+        z = self.level((x0 + x1) / 2, (y0 + y1) / 2) if z is None else z
+        g = .95 / U
+        x0, x1, y0, y1 = min(x0, x1) - g * ('w' in face), max(x0, x1) + g * ('e' in face), min(y0, y1) - g * ('s' in face), max(y0, y1) + g * ('n' in face)
+        n = sum(a['use'].split()[0] == use for a in self.areas) + 1
+        self.areas.append(dict(use=use if n == 1 else f'{use} {n}', at=[round((x0 + x1) / 2 * U, 3), round((y0 + y1) / 2 * U, 3), z], size=[round((x1 - x0) * U, 3), round((y1 - y0) * U, 3)]))
+
+    def berth(self, i, j, d, dx=0., who='', *, foot=0, out=.0):
+        """Room for one bed against the side d, its long side to the wall, or with foot its head."""
+        w, h = (2.1, .95) if not foot else (.95, 2.1)
+        rx, ry = RUN[d]
+        sx, sy = STEP[d]
+        inner = self.edges.get((i, j, d), self.edges.get((i + sx, j + sy, dict(n='s', s='n', e='w', w='e')[d]), ('out',)))[0] == 'in'
+        out += .06 + .16 * inner
+        at = lambda a, b: (i + START[d][0] + rx * (dx + a / U) - sx * b / U, j + START[d][1] + ry * (dx + a / U) - sy * b / U)
+        (x0, y0), (x1, y1) = at(0, out), at(w, out + h)
+        z = self.level(i, j)
+        self.uses.append(dict(id=f'berth-{len(self.uses) + 1}', role='berth', who=who, position=[round((x0 + x1) / 2 * U, 3), round((y0 + y1) / 2 * U, 3), z, round(TURN[d], 4)], extent=[w, h, 1.3], fill=True))
+        back = dict(n='s', s='n', e='w', w='e')[d]
+        self.area('sleep', x0, y0, x1, y1, back if not foot else ('e' if d in 'ns' else 'n'), z=z)
 
     def bare(self, i, j, d, n, use, z0=.9, z1=2.4):
         """Wall left plain for hangings, shelves or tools."""
@@ -90,7 +119,9 @@ class Room:
         e = 0. if open == 'r' else W - w
         at = lambda x, y=0.: (o[0] + (cos(a) * x - sin(a) * y) / U, o[1] + (sin(a) * x + cos(a) * y) / U)
         s = self.put('steps', (round(rise, 3), w), *at(e), z, a, tread=tread, rise=.2286)
-        self.put('stairwall', (round(s.run, 3), round(rise, 3)), *at(w if open == 'r' else e - .32), z, a)
+        m = e + w / 2
+        self.route('stair', [(*at(m, -s.run - .6), z - rise), (*at(m, -s.run), z - rise), (*at(m), z), (*at(m, .6), z)])
+        self.put('stairwall', (round(s.run, 3), round(rise, 3)), *at(w if open == 'r' else e - .32), z, a, foot=.7)
         if guard:
             g = -.17                                   # it stands over the stair wall, inside the hole
             if open == 'r':
@@ -101,10 +132,18 @@ class Room:
                 self.put('parapet', (round(W / U),), *at(0, -L * U + .17), z, a)
         return s
 
+    def route(self, name, pts):
+        self.routes[name] = [[round(x * U, 3), round(y * U, 3), round(z, 3)] for x, y, z in pts]
+
     def stack(self, r, dx=0, dy=0, z=3.66):
         """Set another laid room above or below this one, as one room."""
         self.pieces.update({k: p for k, p in r.pieces.items() if k not in self.pieces})
         self.items += [(k, round(x + dx * U, 4), round(y + dy * U, 4), round(q + z, 4), a) for k, x, y, q, a in r.items]
+        for u in r.areas:
+            w = u['use'].split()[0]
+            k = sum(a['use'].split()[0] == w for a in self.areas) + 1
+            p = u['at']
+            self.areas.append(dict(u, use=w if k == 1 else f'{w} {k}', at=[round(p[0] + dx * U, 3), round(p[1] + dy * U, 3), round(p[2] + z, 3)]))
         for a, b in ((self.uses, r.uses), (self.walls, r.walls)):
             for u in b:
                 p = u['position']
