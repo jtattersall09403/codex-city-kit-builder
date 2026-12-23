@@ -1,0 +1,2510 @@
+[
+ {
+  "slot": "Canal01.0.door",
+  "id": "thorn-d8605fc4e9ea8a",
+  "building": "Canal01",
+  "lot": "Canal01.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203109.25,
+   163439.23,
+   208.6
+  ],
+  "turn": 5.0929,
+  "cell": [
+   49,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal01Return1.0.door",
+  "id": "thorn-de5ce5e1dd3f07",
+  "building": "Canal01Return1",
+  "lot": "Canal01Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202067.98,
+   164984.91,
+   249.9
+  ],
+  "turn": 2.96174,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal01Return1.1.door",
+  "id": "thorn-1c35f6142dae83",
+  "building": "Canal01Return1",
+  "lot": "Canal01Return1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202780.42,
+   164222.19,
+   216.3
+  ],
+  "turn": 3.76114,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal02.0.door",
+  "id": "thorn-cab95ad17f979a",
+  "building": "Canal02",
+  "lot": "Canal02.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202480.68,
+   166516.75,
+   289.1
+  ],
+  "turn": 0.44976,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal02Return1.0.door",
+  "id": "thorn-e3eba1c07127ab",
+  "building": "Canal02Return1",
+  "lot": "Canal02Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203530.5,
+   166389.1,
+   314.3
+  ],
+  "turn": 5.63968,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal02Return1.1.door",
+  "id": "thorn-42214411f793ac",
+  "building": "Canal02Return1",
+  "lot": "Canal02Return1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203859.3,
+   167024.62,
+   370.3
+  ],
+  "turn": 4.71239,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal03.0.door",
+  "id": "thorn-3eb1862c70682d",
+  "building": "Canal03",
+  "lot": "Canal03.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204632.8,
+   162184.44,
+   195.3
+  ],
+  "turn": 4.71239,
+  "cell": [
+   49,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal03.1.door",
+  "id": "thorn-e3ff6c7a888624",
+  "building": "Canal03",
+  "lot": "Canal03.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204632.8,
+   162684.27,
+   198.8
+  ],
+  "turn": 4.71239,
+  "cell": [
+   49,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal03Return1.0.door",
+  "id": "thorn-839642e58a7b20",
+  "building": "Canal03Return1",
+  "lot": "Canal03Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203411.92,
+   163366.59,
+   207.9
+  ],
+  "turn": 1.9513,
+  "cell": [
+   49,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal03Return1.1.door",
+  "id": "thorn-5dd7ae9032b6c7",
+  "building": "Canal03Return1",
+  "lot": "Canal03Return1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204168.34,
+   163545.63,
+   205.1
+  ],
+  "turn": 3.42764,
+  "cell": [
+   49,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04.0.door",
+  "id": "thorn-325c424f348fd5",
+  "building": "Canal04",
+  "lot": "Canal04.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205628.44,
+   164695.7,
+   177.1
+  ],
+  "turn": 0.57443,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04.1.door",
+  "id": "thorn-c5c93851e4d86e",
+  "building": "Canal04",
+  "lot": "Canal04.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206242.22,
+   163962.88,
+   284.2
+  ],
+  "turn": 1.0292,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04Return1.0.door",
+  "id": "thorn-a0f0e8b6485cb3",
+  "building": "Canal04Return1",
+  "lot": "Canal04Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206429.54,
+   163792.28,
+   289.8
+  ],
+  "turn": 5.34119,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04Return1.1.door",
+  "id": "thorn-376834586ba706",
+  "building": "Canal04Return1",
+  "lot": "Canal04Return1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206731.56,
+   164338.39,
+   408.8
+  ],
+  "turn": 5.17604,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04Return1.2.door",
+  "id": "thorn-ea17faa7935beb",
+  "building": "Canal04Return1",
+  "lot": "Canal04Return1.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206596.15,
+   165243.23,
+   499.8
+  ],
+  "turn": 2.6766,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal04Return1.3.door",
+  "id": "thorn-9d48b9ad90ecd4",
+  "building": "Canal04Return1",
+  "lot": "Canal04Return1.3",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207106.22,
+   165398.91,
+   679.7
+  ],
+  "turn": 4.97815,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal05.0.door",
+  "id": "thorn-e2ffe153614c1a",
+  "building": "Canal05",
+  "lot": "Canal05.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206615.92,
+   161052.43,
+   177.8
+  ],
+  "turn": 1.97104,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal05Return1.0.door",
+  "id": "thorn-385f25287fd6c5",
+  "building": "Canal05Return1",
+  "lot": "Canal05Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207254.78,
+   160369.73,
+   183.4
+  ],
+  "turn": 4.89224,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal05Return1.1.door",
+  "id": "thorn-87b05934360cd8",
+  "building": "Canal05Return1",
+  "lot": "Canal05Return1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207096.8,
+   160981.95,
+   178.5
+  ],
+  "turn": 3.92982,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal06.0.door",
+  "id": "thorn-494440294d0356",
+  "building": "Canal06",
+  "lot": "Canal06.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202243.92,
+   165987.94,
+   282.8
+  ],
+  "turn": 4.52704,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal06.1.door",
+  "id": "thorn-2cdf8cc3f19df6",
+  "building": "Canal06",
+  "lot": "Canal06.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202013.34,
+   165273.8,
+   257.6
+  ],
+  "turn": 6.10333,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal07.0.door",
+  "id": "thorn-832f626ddea8c5",
+  "building": "Canal07",
+  "lot": "Canal07.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202847.06,
+   165815.66,
+   282.1
+  ],
+  "turn": 3.65872,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal07.1.door",
+  "id": "thorn-7f783db1aaaf4e",
+  "building": "Canal07",
+  "lot": "Canal07.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203470.39,
+   165461.15,
+   261.1
+  ],
+  "turn": 3.65514,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal08.0.door",
+  "id": "thorn-0074016274696a",
+  "building": "Canal08",
+  "lot": "Canal08.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208113.92,
+   162063.78,
+   177.1
+  ],
+  "turn": 1.8491,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal08Return1.0.door",
+  "id": "thorn-e37799b41d9b7e",
+  "building": "Canal08Return1",
+  "lot": "Canal08Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209069.85,
+   161697.2,
+   177.8
+  ],
+  "turn": 0.0,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal09.0.door",
+  "id": "thorn-e38da28a01ebce",
+  "building": "Canal09",
+  "lot": "Canal09.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206887.16,
+   161903.59,
+   177.8
+  ],
+  "turn": 3.52931,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal09.1.door",
+  "id": "thorn-6b66e5f81f6f7f",
+  "building": "Canal09",
+  "lot": "Canal09.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207256.28,
+   161242.15,
+   178.5
+  ],
+  "turn": 0.83298,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal10.0.door",
+  "id": "thorn-80e8131b7a201b",
+  "building": "Canal10",
+  "lot": "Canal10.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204980.49,
+   163228.44,
+   196.0
+  ],
+  "turn": 3.65309,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal10.1.door",
+  "id": "thorn-393129eb17be7f",
+  "building": "Canal10",
+  "lot": "Canal10.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205240.15,
+   162825.81,
+   184.8
+  ],
+  "turn": 0.5071,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal11.0.door",
+  "id": "thorn-9e167aab46033d",
+  "building": "Canal11",
+  "lot": "Canal11.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207440.5,
+   165348.43,
+   746.9
+  ],
+  "turn": 1.8314,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal11.1.door",
+  "id": "thorn-3e2737b3024d27",
+  "building": "Canal11",
+  "lot": "Canal11.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208187.96,
+   165722.2,
+   1052.8
+  ],
+  "turn": 3.14159,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal12.0.door",
+  "id": "thorn-3f8f9e797f4bd4",
+  "building": "Canal12",
+  "lot": "Canal12.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206997.77,
+   167285.42,
+   888.3
+  ],
+  "turn": 1.65394,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal12.1.door",
+  "id": "thorn-56f3b2b849e9ba",
+  "building": "Canal12",
+  "lot": "Canal12.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207569.3,
+   167416.97,
+   1342.6
+  ],
+  "turn": 4.71239,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal13.0.door",
+  "id": "thorn-710976fb1afe85",
+  "building": "Canal13",
+  "lot": "Canal13.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209851.21,
+   165379.86,
+   720.3
+  ],
+  "turn": 4.46741,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal13.1.door",
+  "id": "thorn-d8357a1f0cdc3b",
+  "building": "Canal13",
+  "lot": "Canal13.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209512.16,
+   165722.2,
+   1052.1
+  ],
+  "turn": 3.14159,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal14.0.door",
+  "id": "thorn-a5db1ccd5a79cb",
+  "building": "Canal14",
+  "lot": "Canal14.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207445.81,
+   162052.22,
+   177.8
+  ],
+  "turn": 0.37476,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal14.1.door",
+  "id": "thorn-d6960ea718fd5d",
+  "building": "Canal14",
+  "lot": "Canal14.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206757.24,
+   162323.07,
+   178.5
+  ],
+  "turn": 0.37476,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal15.0.door",
+  "id": "thorn-018b66b66d195a",
+  "building": "Canal15",
+  "lot": "Canal15.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207571.29,
+   160388.75,
+   184.8
+  ],
+  "turn": 1.75065,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal15.1.door",
+  "id": "thorn-b60bbff6ef7c06",
+  "building": "Canal15",
+  "lot": "Canal15.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208410.31,
+   160734.84,
+   182.7
+  ],
+  "turn": 2.79082,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal16.0.door",
+  "id": "thorn-4607be9b32adb1",
+  "building": "Canal16",
+  "lot": "Canal16.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207886.88,
+   161215.87,
+   179.2
+  ],
+  "turn": 1.79802,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal16.1.door",
+  "id": "thorn-26b0969a904a07",
+  "building": "Canal16",
+  "lot": "Canal16.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208874.33,
+   161347.47,
+   178.5
+  ],
+  "turn": 3.14239,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal16Stilt.0.door",
+  "id": "thorn-b277d9733216e8",
+  "building": "Canal16Stilt",
+  "lot": "Canal16Stilt.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   212787.8,
+   166040.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal17.0.door",
+  "id": "thorn-3fdbe263d3d196",
+  "building": "Canal17",
+  "lot": "Canal17.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210217.48,
+   162338.63,
+   176.4
+  ],
+  "turn": 5.79323,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal17Stilt.0.door",
+  "id": "thorn-0b7d0e433e8ac2",
+  "building": "Canal17Stilt",
+  "lot": "Canal17Stilt.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   212787.8,
+   164675.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal18.0.door",
+  "id": "thorn-b8cc52f9aae630",
+  "building": "Canal18",
+  "lot": "Canal18.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211867.3,
+   163797.2,
+   176.4
+  ],
+  "turn": 1.5708,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal18.1.door",
+  "id": "thorn-8fe6d05c1af5e9",
+  "building": "Canal18",
+  "lot": "Canal18.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211646.87,
+   163242.81,
+   176.4
+  ],
+  "turn": 1.86642,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal18.2.door",
+  "id": "thorn-5b61548ac5b0ce",
+  "building": "Canal18",
+  "lot": "Canal18.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211287.38,
+   162704.2,
+   176.4
+  ],
+  "turn": 2.35615,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal18.3.door",
+  "id": "thorn-eae804da4dbe3c",
+  "building": "Canal18",
+  "lot": "Canal18.3",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211099.35,
+   162088.06,
+   176.4
+  ],
+  "turn": 1.11149,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal18Stilt.0.door",
+  "id": "thorn-0944c1c2457d11",
+  "building": "Canal18Stilt",
+  "lot": "Canal18Stilt.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   212787.8,
+   165130.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal19.0.door",
+  "id": "thorn-ea1a9e3a511c8d",
+  "building": "Canal19",
+  "lot": "Canal19.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210686.94,
+   165222.86,
+   471.1
+  ],
+  "turn": 5.57456,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal19.1.door",
+  "id": "thorn-8777dca5b11229",
+  "building": "Canal19",
+  "lot": "Canal19.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210165.35,
+   165507.22,
+   683.9
+  ],
+  "turn": 1.32696,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal20.0.door",
+  "id": "thorn-bde9a8ed3a9bba",
+  "building": "Canal20",
+  "lot": "Canal20.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216011.3,
+   164780.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal20.1.door",
+  "id": "thorn-1e1844c1276b6d",
+  "building": "Canal20",
+  "lot": "Canal20.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216011.3,
+   165410.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal21.0.door",
+  "id": "thorn-96f5d4dbbe4e53",
+  "building": "Canal21",
+  "lot": "Canal21.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210663.15,
+   166309.55,
+   638.4
+  ],
+  "turn": 3.44527,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal21.1.door",
+  "id": "thorn-cb7297cccb5a7e",
+  "building": "Canal21",
+  "lot": "Canal21.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210328.88,
+   166572.22,
+   639.1
+  ],
+  "turn": 4.14614,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal22.0.door",
+  "id": "thorn-3d9dc436eb0620",
+  "building": "Canal22",
+  "lot": "Canal22.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210275.73,
+   167120.95,
+   640.5
+  ],
+  "turn": 5.05059,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal22.1.door",
+  "id": "thorn-385ca990406a99",
+  "building": "Canal22",
+  "lot": "Canal22.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209762.25,
+   167143.2,
+   1352.4
+  ],
+  "turn": 0.0,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal23.0.door",
+  "id": "thorn-5e8f7f36a32fab",
+  "building": "Canal23",
+  "lot": "Canal23.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211019.71,
+   162883.29,
+   176.4
+  ],
+  "turn": 5.49779,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal23.1.door",
+  "id": "thorn-1f3866afa02941",
+  "building": "Canal23",
+  "lot": "Canal23.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211355.13,
+   163385.25,
+   176.4
+  ],
+  "turn": 5.00385,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal23Stilt.0.door",
+  "id": "thorn-44bfeba9d22419",
+  "building": "Canal23Stilt",
+  "lot": "Canal23Stilt.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   212787.8,
+   165585.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal24.0.door",
+  "id": "thorn-68cebbc9dadd65",
+  "building": "Canal24",
+  "lot": "Canal24.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216151.3,
+   163881.2,
+   176.4
+  ],
+  "turn": 3.14159,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal24Return1.0.door",
+  "id": "thorn-3ae5557707f0be",
+  "building": "Canal24Return1",
+  "lot": "Canal24Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216956.3,
+   163881.2,
+   176.4
+  ],
+  "turn": 3.14159,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal25.0.door",
+  "id": "thorn-cb06758d5cdee8",
+  "building": "Canal25",
+  "lot": "Canal25.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204153.3,
+   167046.51,
+   394.1
+  ],
+  "turn": 1.5708,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal25Return1.0.door",
+  "id": "thorn-be7c22c97632f7",
+  "building": "Canal25Return1",
+  "lot": "Canal25Return1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205188.52,
+   166888.0,
+   453.6
+  ],
+  "turn": 6.13514,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal25Return2.0.door",
+  "id": "thorn-e001dcaa1f8425",
+  "building": "Canal25Return2",
+  "lot": "Canal25Return2.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206130.71,
+   166919.2,
+   535.5
+  ],
+  "turn": 0.0,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal25Return2.1.door",
+  "id": "thorn-97d35b02ca7517",
+  "building": "Canal25Return2",
+  "lot": "Canal25Return2.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206683.38,
+   167221.57,
+   786.1
+  ],
+  "turn": 4.79553,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal26.0.door",
+  "id": "thorn-e4289be17d9c04",
+  "building": "Canal26",
+  "lot": "Canal26.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206964.17,
+   163169.49,
+   215.6
+  ],
+  "turn": 5.94689,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal26.1.door",
+  "id": "thorn-39ac934ef89b18",
+  "building": "Canal26",
+  "lot": "Canal26.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206943.87,
+   164031.34,
+   359.1
+  ],
+  "turn": 2.05918,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal27.0.door",
+  "id": "thorn-69ad9fdb47ce22",
+  "building": "Canal27",
+  "lot": "Canal27.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207896.55,
+   164656.66,
+   471.1
+  ],
+  "turn": 6.26011,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal27.1.door",
+  "id": "thorn-b8a43a2f7575f8",
+  "building": "Canal27",
+  "lot": "Canal27.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207359.32,
+   165044.63,
+   628.6
+  ],
+  "turn": 1.83275,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Canal28.0.door",
+  "id": "thorn-810a7630a11888",
+  "building": "Canal28",
+  "lot": "Canal28.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216879.3,
+   166117.7,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Canal28.1.door",
+  "id": "thorn-e5e52ed378da67",
+  "building": "Canal28",
+  "lot": "Canal28.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216613.3,
+   166821.2,
+   176.4
+  ],
+  "turn": 3.14159,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Cardruhn.0.door",
+  "id": "thorn-ce3e90139ef79b",
+  "building": "Cardruhn",
+  "lot": "Cardruhn.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209489.41,
+   163674.82,
+   177.1
+  ],
+  "turn": 0.54042,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Cardruhn.1.door",
+  "id": "thorn-967c44238fae2b",
+  "building": "Cardruhn",
+  "lot": "Cardruhn.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209529.3,
+   164392.2,
+   465.5
+  ],
+  "turn": 3.14159,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "ConclaveOne.0.door",
+  "id": "thorn-2a13eba75c43fa",
+  "building": "ConclaveOne",
+  "lot": "ConclaveOne.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209983.91,
+   167884.71,
+   1351.7
+  ],
+  "turn": 2.92292,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorGreat_220_300"
+ },
+ {
+  "slot": "DockTavern.0.door",
+  "id": "thorn-c480b3aa3b888d",
+  "building": "DockTavern",
+  "lot": "DockTavern.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216620.3,
+   164483.2,
+   176.4
+  ],
+  "turn": 0.0,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "DockTavern.1.door",
+  "id": "thorn-f2dee9ccb779ef",
+  "building": "DockTavern",
+  "lot": "DockTavern.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216620.3,
+   165547.2,
+   176.4
+  ],
+  "turn": 3.14159,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "GatePier.0.door",
+  "id": "thorn-c25c9b77eab352",
+  "building": "GatePier",
+  "lot": "GatePier.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211993.65,
+   164581.46,
+   176.4
+  ],
+  "turn": 2.49809,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "GuildGranary.0.door",
+  "id": "thorn-a6bde93077c54d",
+  "building": "GuildGranary",
+  "lot": "GuildGranary.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210329.43,
+   163454.26,
+   176.4
+  ],
+  "turn": 5.82533,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "GuildGranary.1.door",
+  "id": "thorn-323f1f5c7f4a45",
+  "building": "GuildGranary",
+  "lot": "GuildGranary.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210782.52,
+   164553.2,
+   185.5
+  ],
+  "turn": 0.0,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "GuildGranary.2.door",
+  "id": "thorn-818b1c01552548",
+  "building": "GuildGranary",
+  "lot": "GuildGranary.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210077.66,
+   163652.8,
+   200.9
+  ],
+  "turn": 1.8314,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "HideStore.0.door",
+  "id": "thorn-08c5a899cbac3d",
+  "building": "HideStore",
+  "lot": "HideStore.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216046.3,
+   166009.2,
+   176.4
+  ],
+  "turn": 0.0,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MerchantHall.0.door",
+  "id": "thorn-62d1add6883108",
+  "building": "MerchantHall",
+  "lot": "MerchantHall.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208067.61,
+   163712.41,
+   176.4
+  ],
+  "turn": 6.00861,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_220_300"
+ },
+ {
+  "slot": "MothArms.0.door",
+  "id": "thorn-b6954e7f9d8e81",
+  "building": "MothArms",
+  "lot": "MothArms.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   196383.3,
+   167493.2,
+   728.7
+  ],
+  "turn": 3.14159,
+  "cell": [
+   47,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothArms.1.door",
+  "id": "thorn-78c43fef3d4c37",
+  "building": "MothArms",
+  "lot": "MothArms.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   196817.3,
+   167493.2,
+   728.7
+  ],
+  "turn": 3.14159,
+  "cell": [
+   48,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothBarracks.0.door",
+  "id": "thorn-a22185d393707f",
+  "building": "MothBarracks",
+  "lot": "MothBarracks.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   195077.8,
+   169131.2,
+   728.7
+  ],
+  "turn": 0.0,
+  "cell": [
+   47,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothBarracks.1.door",
+  "id": "thorn-85fc01e77927a8",
+  "building": "MothBarracks",
+  "lot": "MothBarracks.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   195616.8,
+   169131.2,
+   728.7
+  ],
+  "turn": 0.0,
+  "cell": [
+   47,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothBond.0.door",
+  "id": "thorn-f07d68fddae1ff",
+  "building": "MothBond",
+  "lot": "MothBond.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   195077.8,
+   167493.2,
+   728.7
+  ],
+  "turn": 3.14159,
+  "cell": [
+   47,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothBond.1.door",
+  "id": "thorn-b4395282bb8e33",
+  "building": "MothBond",
+  "lot": "MothBond.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   195616.8,
+   167493.2,
+   728.7
+  ],
+  "turn": 3.14159,
+  "cell": [
+   47,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothCaptain.0.door",
+  "id": "thorn-d6c8424c577f6d",
+  "building": "MothCaptain",
+  "lot": "MothCaptain.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   196383.3,
+   169131.2,
+   728.7
+  ],
+  "turn": 0.0,
+  "cell": [
+   47,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "MothCaptain.1.door",
+  "id": "thorn-f542e062e28082",
+  "building": "MothCaptain",
+  "lot": "MothCaptain.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   196817.3,
+   169131.2,
+   728.7
+  ],
+  "turn": 0.0,
+  "cell": [
+   48,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Nine.0.door",
+  "id": "thorn-ff7e7a271ce1a9",
+  "building": "Nine",
+  "lot": "Nine.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205585.11,
+   165901.17,
+   400.4
+  ],
+  "turn": 1.38083,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Nine.1.door",
+  "id": "thorn-a157e3983bac8a",
+  "building": "Nine",
+  "lot": "Nine.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205887.44,
+   166625.2,
+   491.4
+  ],
+  "turn": 3.14159,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "NineReturn1.0.door",
+  "id": "thorn-9df89568f5909f",
+  "building": "NineReturn1",
+  "lot": "NineReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206437.68,
+   165492.24,
+   488.6
+  ],
+  "turn": 5.81954,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "NineReturn1.1.door",
+  "id": "thorn-fdabdae626c19a",
+  "building": "NineReturn1",
+  "lot": "NineReturn1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206516.85,
+   166625.2,
+   609.0
+  ],
+  "turn": 3.14159,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "NineReturn1.2.door",
+  "id": "thorn-5fd1ec9ed65c82",
+  "building": "NineReturn1",
+  "lot": "NineReturn1.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   207060.46,
+   166400.12,
+   828.8
+  ],
+  "turn": 3.69325,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "OldKeep.0.door",
+  "id": "thorn-5e447ae926b513",
+  "building": "OldKeep",
+  "lot": "OldKeep.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204065.86,
+   165635.35,
+   278.6
+  ],
+  "turn": 0.52663,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "OldKeep.1.door",
+  "id": "thorn-3a76ca1baa52b0",
+  "building": "OldKeep",
+  "lot": "OldKeep.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203745.9,
+   166184.9,
+   321.3
+  ],
+  "turn": 2.49809,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "OldKeepReturn1.0.door",
+  "id": "thorn-4e6400ae725c7b",
+  "building": "OldKeepReturn1",
+  "lot": "OldKeepReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204773.18,
+   166528.59,
+   410.9
+  ],
+  "turn": 2.9927,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "OldKeepReturn1.1.door",
+  "id": "thorn-3a41d38ee8a474",
+  "building": "OldKeepReturn1",
+  "lot": "OldKeepReturn1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205305.35,
+   165875.81,
+   389.2
+  ],
+  "turn": 4.52051,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "OldKeepReturn1.2.door",
+  "id": "thorn-c455630610874d",
+  "building": "OldKeepReturn1",
+  "lot": "OldKeepReturn1.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205160.4,
+   165169.2,
+   294.7
+  ],
+  "turn": 0.0,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "ResinShop.1.door",
+  "id": "thorn-d86c22f9474a5a",
+  "building": "ResinShop",
+  "lot": "ResinShop.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209702.69,
+   161332.8,
+   177.1
+  ],
+  "turn": 2.20907,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "ResinShop.2.door",
+  "id": "thorn-1a47bfec9c5609",
+  "building": "ResinShop",
+  "lot": "ResinShop.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209307.93,
+   160873.22,
+   179.2
+  ],
+  "turn": 2.37037,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "ResinShopReturn1.0.door",
+  "id": "thorn-c0b8d4190aa6ea",
+  "building": "ResinShopReturn1",
+  "lot": "ResinShopReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210055.99,
+   161887.57,
+   176.4
+  ],
+  "turn": 2.65164,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "ResinShopReturn1.1.door",
+  "id": "thorn-79b2daeb5627e6",
+  "building": "ResinShopReturn1",
+  "lot": "ResinShopReturn1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210849.07,
+   161927.96,
+   176.4
+  ],
+  "turn": 4.24874,
+  "cell": [
+   51,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Riana.0.door",
+  "id": "thorn-205501b313fb8a",
+  "building": "Riana",
+  "lot": "Riana.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209493.87,
+   166002.2,
+   1064.0
+  ],
+  "turn": 0.0,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Riana.1.door",
+  "id": "thorn-bc82fa158441b3",
+  "building": "Riana",
+  "lot": "Riana.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209542.29,
+   166541.2,
+   1346.1
+  ],
+  "turn": 3.14159,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "SaintRoris.0.door",
+  "id": "thorn-90f442ec4c581a",
+  "building": "SaintRoris",
+  "lot": "SaintRoris.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211565.83,
+   167954.72,
+   697.2
+  ],
+  "turn": 0.71097,
+  "cell": [
+   51,
+   41
+  ],
+  "key": "ARGThoDoorGreat_220_300"
+ },
+ {
+  "slot": "SaintRorisReturn1.0.door",
+  "id": "thorn-00b291e3b60154",
+  "building": "SaintRorisReturn1",
+  "lot": "SaintRorisReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   210604.95,
+   168762.12,
+   966.7
+  ],
+  "turn": 1.61764,
+  "cell": [
+   51,
+   41
+  ],
+  "key": "ARGThoDoorGreat_220_300"
+ },
+ {
+  "slot": "StoneMarket.0.door",
+  "id": "thorn-7c64cf3d705f38",
+  "building": "StoneMarket",
+  "lot": "StoneMarket.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   213141.3,
+   162908.2,
+   120.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   39
+  ],
+  "key": "ARGThoDoorGreat_340_390"
+ },
+ {
+  "slot": "TearFactors.0.door",
+  "id": "thorn-011467bf872a1b",
+  "building": "TearFactors",
+  "lot": "TearFactors.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209514.13,
+   164672.2,
+   476.0
+  ],
+  "turn": 0.0,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "TearFactors.1.door",
+  "id": "thorn-9047a4c0e59272",
+  "building": "TearFactors",
+  "lot": "TearFactors.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   209263.3,
+   164955.13,
+   704.9
+  ],
+  "turn": 1.5708,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "ThornPalace.0.door",
+  "id": "thorn-77ba5c2bb74a0d",
+  "building": "ThornPalace",
+  "lot": "ThornPalace.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208565.31,
+   167189.04,
+   1344.0
+  ],
+  "turn": 0.0,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorGreat_220_300"
+ },
+ {
+  "slot": "TollClerk.0.door",
+  "id": "thorn-8fc2894bcf1e86",
+  "building": "TollClerk",
+  "lot": "TollClerk.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204680.76,
+   163905.68,
+   207.9
+  ],
+  "turn": 0.28605,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TollClerk.1.door",
+  "id": "thorn-4f26484412af08",
+  "building": "TollClerk",
+  "lot": "TollClerk.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204109.56,
+   164418.4,
+   212.1
+  ],
+  "turn": 2.0032,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TollClerkReturn1.0.door",
+  "id": "thorn-db3f71c517e5e4",
+  "building": "TollClerkReturn1",
+  "lot": "TollClerkReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205534.0,
+   163477.97,
+   192.5
+  ],
+  "turn": 0.51571,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "TollClerkReturn1.1.door",
+  "id": "thorn-82ca99fee0a400",
+  "building": "TollClerkReturn1",
+  "lot": "TollClerkReturn1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205185.15,
+   163675.72,
+   202.3
+  ],
+  "turn": 0.51571,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "TwoLanterns.0.door",
+  "id": "thorn-98c4a504408af6",
+  "building": "TwoLanterns",
+  "lot": "TwoLanterns.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204919.8,
+   161766.2,
+   188.3
+  ],
+  "turn": 1.5708,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TwoLanterns.1.door",
+  "id": "thorn-83326f1f72a28f",
+  "building": "TwoLanterns",
+  "lot": "TwoLanterns.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   204919.8,
+   162267.98,
+   191.8
+  ],
+  "turn": 1.5708,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TwoLanternsReturn1.0.door",
+  "id": "thorn-9630e6c6389577",
+  "building": "TwoLanternsReturn1",
+  "lot": "TwoLanternsReturn1.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206281.89,
+   161053.38,
+   177.8
+  ],
+  "turn": 5.11263,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TwoLanternsReturn1.1.door",
+  "id": "thorn-91de4d1c37bcb2",
+  "building": "TwoLanternsReturn1",
+  "lot": "TwoLanternsReturn1.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   206456.55,
+   161466.22,
+   177.1
+  ],
+  "turn": 5.11263,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "TwoLanternsReturn1.2.door",
+  "id": "thorn-33ff82f7296ad2",
+  "building": "TwoLanternsReturn1",
+  "lot": "TwoLanternsReturn1.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   205941.76,
+   162239.17,
+   176.4
+  ],
+  "turn": 3.42931,
+  "cell": [
+   50,
+   39
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Ulvarys.0.door",
+  "id": "thorn-51769804270c97",
+  "building": "Ulvarys",
+  "lot": "Ulvarys.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216879.3,
+   167542.2,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   40
+  ],
+  "key": "ARGThoDoorPlank_220_300"
+ },
+ {
+  "slot": "Ulvarys.1.door",
+  "id": "thorn-28fc2e360e80bf",
+  "building": "Ulvarys",
+  "lot": "Ulvarys.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216235.3,
+   168207.2,
+   176.4
+  ],
+  "turn": 4.71239,
+  "cell": [
+   52,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Ulvarys.2.door",
+  "id": "thorn-cc69771e4b0e68",
+  "building": "Ulvarys",
+  "lot": "Ulvarys.2",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   216571.77,
+   168452.19,
+   176.4
+  ],
+  "turn": 0.02222,
+  "cell": [
+   52,
+   41
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "Vicecanons.0.door",
+  "id": "thorn-353fb3283b9f38",
+  "building": "Vicecanons",
+  "lot": "Vicecanons.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208171.91,
+   166001.86,
+   1064.0
+  ],
+  "turn": 6.28233,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Vicecanons.1.door",
+  "id": "thorn-23a93db2959542",
+  "building": "Vicecanons",
+  "lot": "Vicecanons.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   208168.44,
+   166541.2,
+   1347.5
+  ],
+  "turn": 3.14159,
+  "cell": [
+   50,
+   40
+  ],
+  "key": "ARGThoDoorDres_130_250"
+ },
+ {
+  "slot": "Votives.0.door",
+  "id": "thorn-4ad726588de35a",
+  "building": "Votives",
+  "lot": "Votives.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   211439.43,
+   167244.16,
+   638.4
+  ],
+  "turn": 1.0472,
+  "cell": [
+   51,
+   40
+  ],
+  "key": "ARGThoDoorGreat_220_300"
+ },
+ {
+  "slot": "WestForge.0.door",
+  "id": "thorn-bdcfb64ed7dff1",
+  "building": "WestForge",
+  "lot": "WestForge.0",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   202988.62,
+   164463.34,
+   217.0
+  ],
+  "turn": 0.60554,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "WestForge.1.door",
+  "id": "thorn-629c78a3fbd4f6",
+  "building": "WestForge",
+  "lot": "WestForge.1",
+  "kind": "entry",
+  "role": "entry",
+  "pos": [
+   203597.85,
+   164651.2,
+   217.7
+  ],
+  "turn": 3.14159,
+  "cell": [
+   49,
+   40
+  ],
+  "key": "ARGThoDoorPlank_120_220"
+ },
+ {
+  "slot": "FortE",
+  "id": "thorn-71224ea80c4bcf",
+  "building": null,
+  "lot": null,
+  "kind": "swing",
+  "role": "gate",
+  "pos": [
+   197342.3,
+   168312.2,
+   721.7
+  ],
+  "turn": 4.71239,
+  "cell": [
+   48,
+   41
+  ],
+  "key": "ARGThoGateLeaves"
+ },
+ {
+  "slot": "FortW",
+  "id": "thorn-7c16e727110f2f",
+  "building": null,
+  "lot": null,
+  "kind": "swing",
+  "role": "gate",
+  "pos": [
+   194710.3,
+   168312.2,
+   721.7
+  ],
+  "turn": 1.5708,
+  "cell": [
+   47,
+   41
+  ],
+  "key": "ARGThoGateLeaves"
+ }
+]

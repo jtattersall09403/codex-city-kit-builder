@@ -1,0 +1,148 @@
+"""The hand-over to skyrim-argonia: draft records, land, spaces and far cuts. Records are committed; models are not.
+
+draft.py [--models]   records to cities/thorn/draft; with --models also NIF and DDS to work/Thorn/Data.
+"""
+import argparse, hashlib, json, math, time
+from collections import Counter, defaultdict
+from pathlib import Path
+import numpy as np
+import shapely as sh
+from shapely.geometry import Polygon, shape
+import skins, coarse, harbour, paddies, plan, scene
+from ground import G, SITE, district, relief
+from lite.mesh import Mesh
+
+PRE = 'ARGTho'; U = 70.; CELL = 4096; OUT = SITE/'draft'; WORK = SITE.parents[1]/'work/Thorn'
+ANCHOR = np.array(json.loads((SITE/'terrain/trial.json').read_text())['anchor_units'])
+RADIUS = dict(FireBowl=420, LampPost=340)
+PLANT = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Reeds')
+STAND_IN = ('Hist',)
+
+
+def world(p): p = np.asarray(p, float); return [round(float(p[0]*U+ANCHOR[0]), 2), round(float(p[1]*U+ANCHOR[1]), 2), *( [round(float(p[2]*U), 2)] if len(p) > 2 else [])]
+def turn(yaw): return round(float(-yaw % math.tau), 5)     # Skyrim turns clockwise seen from above
+def cell(p): return [math.floor(p[0]/CELL), math.floor(p[1]/CELL)]
+def wid(*a): return 'thorn-'+hashlib.sha256('|'.join(map(str, a)).encode()).hexdigest()[:14]
+def planting(r): return r[0].startswith(PLANT)
+
+
+def even(p):
+    """Skyrim scales a placed thing evenly, so an uneven one becomes a model of its own size."""
+    out = []; made = {}
+    for name, at, yaw, sc, own in p.refs:
+        if np.ndim(sc):
+            sc = tuple(round(float(v)*20)/20 for v in sc); k = name+''.join(f'_{round(v*100)}' for v in (sc[0], sc[2]))
+            if k not in p.pieces: p.pieces[k] = Mesh().add(p.pieces[name], (0, 0, 0), 0., sc)
+            name, sc = k, 1.
+        out.append((name, at, yaw, sc, own))
+    p.refs = out
+
+
+def save(name, rows):
+    f = OUT/name; f.write_text(''.join(json.dumps(r, separators=(',', ':'))+'\n' for r in rows) if name.endswith('l') else json.dumps(rows, indent=1)+'\n')
+
+
+def records(p):
+    even(p); B = plan.buildings(); door = {}; home = {}
+    for b in B.values():
+        for l in b['lots']:
+            home[l['id']] = b['id']
+            for d in l['doors']: door[d['id']] = (b['id'], l['id'])
+    bases = {}; refs = []; green = []; doors = []; seen = Counter()
+    for r in sorted(p.refs, key=lambda r: (r[4], r[0], r[1])):
+        name, at, yaw, sc, own = r
+        if name in STAND_IN: continue
+        slot = own.split('|')[1] if '|' in own else None; k = (own, name); seen[k] += 1; key = PRE+name; pos = world(at); one = p.pieces[name]; lo, hi = one.bounds(); leaf = name.startswith(('Door', 'Gate')) and slot
+        bases[key] = dict(edid=key, sig='DOOR' if leaf else 'STAT', model=f'Argonia\\Thorn\\{key}.nif', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
+        i = wid('door', slot) if leaf else wid(own, name, seen[k]); row = dict(id=i, key=key, pos=pos, turn=turn(yaw), scale=round(float(sc), 3), cell=cell(pos), section=own.split('|')[0]); (green if planting(r) else refs).append(row)
+        if leaf: b, l = door.get(slot, (None, None)); doors.append(dict(slot=slot, id=i, building=b, lot=l, kind='entry' if b else 'swing', role='entry' if b else 'gate', pos=pos, turn=turn(yaw), cell=cell(pos), key=key))
+    return bases, refs, green, doors
+
+
+def land():
+    """Height patch in the game's own grid: 128 units, rows from the north, 8-unit steps, with a soft outer edge."""
+    x, y, z = scene.land(); wx, wy = x*U+ANCHOR[0], y*U+ANCHOR[1]; h = np.round(z*U/8)*8; base = relief().z; d = np.abs(h-base) > 4; from_edge = np.minimum.reduce(np.meshgrid(np.r_[0:len(x)], np.r_[0:len(y)])+np.meshgrid(np.r_[len(x)-1:-1:-1], np.r_[len(y)-1:-1:-1]))
+    from scipy.ndimage import distance_transform_edt
+    w = np.clip(1-(distance_transform_edt(~d)-2)/8, 0, 1)*np.clip(from_edge/8, 0, 1); a, b = np.abs(np.diff(h, axis=0)).max(), np.abs(np.diff(h, axis=1)).max(); np.savez_compressed(OUT/'land.npz', z=h.astype('f4'), weight=w.astype('f4'), x=np.round(wx, 2), y=np.round(wy, 2))
+    t = json.loads((SITE/'terrain/trial.json').read_text()); return dict(changed=int(d.sum()), steepest_step=float(max(a, b)), limit=1016., cut_from=dict(source=t['source'], sample_sha256=t['sample_sha256']))
+
+
+def paint():
+    """Ground texture strokes by symbolic name; the intake names the held land texture."""
+    rows = []; add = lambda g, kind, why, edge=1.5: rows.extend(dict(polygon=[world(q) for q in np.array(sh.orient_polygons(v).exterior.coords)[:-1]], ground=kind, edge=edge, grass=False, why=why) for v in sh.get_parts(g) if v.geom_type == 'Polygon' and v.area > 2)
+    add(scene.field()[3].simplify(.5), 'packed earth', 'under the city paving'); add(paddies.roads().simplify(.5), 'cart road', 'the toll road and the south road')
+    [add(q, 'flooded mud', f'rice bed, {c}', .5) for q, _, c in scene.rice()]; [add(q.buffer(2.2).difference(q), 'wet bank', 'rice bank', .8) for q, _, _ in scene.rice()]; return rows
+
+
+ROLE = dict(Market=('market', 'the market about the stele', 'Vicecanons'), Hearing=('court', 'public release and disputes', 'Vicecanons'), Cistern=('court', 'water, and rest beside it', 'the water carriers'), NineCourt=('shrine', 'imperial worship', 'the Nine'), SmithYard=('yard', 'the smith', 'the smith'), ShrineCourt=('shrine', 'Velothi rites about the pool', 'the shrines'), WeighYard=('yard', 'weighing grain', 'the grain porters'), GrainYard=('yard', 'grain in and out of the granary', 'the grain porters'), StoneQuay=('quay', "the stone market's landing", 'the stone market'), ShipQuay=('quay', 'ships and cargo', 'the ship masters'), Arrival=('quay', 'boatman and wagons', 'the boatman'), HideYard=('yard', 'tanning', 'the tanners'), Coldbrine=('gate', 'field wagons in and out', 'the gate watch'), WaterGate=('gate', 'the quay gate', 'the gate watch'), SaltCourt=('court', 'the salt exchange', 'the salt traders'), Petitioners=('street', 'scriveners and petitioners', 'the scriveners'))
+
+
+def spaces(p, B):
+    """What each open space offers to be dressed with (docs/spaces-for-dressing.md)."""
+    d = district(); out = []; stalls = defaultdict(list)
+    for n, at, yaw, sc, own in p.refs:
+        if n.startswith('Stall'): stalls[own.split(':')[-1] if own.startswith('stall:') else 'Market' if own == 'square' else 'StoneQuay' if at[1] < -100 and at[0] > -22 else 'ShipQuay'].append((n, at, yaw))
+    polys = {k: shape(s['footprint']) for k, s in d['spaces'].items()}; joined = lambda a, b: polys[a].buffer(.25).intersection(polys[b].buffer(.25)); lv = lambda q: float(plan.street_level(*q))
+    for k, g in polys.items():
+        use, why, holder = ROLE.get(k, ('street', d['spaces'][k].get('focus', ''), 'the ward')); c = np.array(g.representative_point().coords[0]); ways_in = []; ring = sh.orient_polygons(g if g.geom_type == 'Polygon' else max(sh.get_parts(g), key=lambda q: q.area))
+        for o in polys:
+            if o == k: continue
+            j = joined(k, o)
+            if j.is_empty or j.area < .35: continue
+            q = np.array(j.centroid.coords[0]); ways_in.append(dict(at=world([*q, lv(q)]), **{'from': o}, main=j.area > 1.6))
+        gate = min(((np.hypot(*(np.array(v)-c)), n, v) for n, v in d['gates'].items()), default=None)
+        if k in ('Coldbrine', 'FortRoad', 'WaterGate'): n = dict(Coldbrine='Coldbrine', FortRoad='West', WaterGate='Quay')[k]; q = np.array(d['gates'][n]); ways_in.append(dict(at=world([*q, lv(q)]), **{'from': 'outside the '+n+' gate'}, main=True))
+        walls = []
+        for b in B.values():
+            for l in b['lots']:
+                for i, e in enumerate(l['edges']):
+                    if e['faces'] != k or e['length'] < 1.: continue
+                    A, E = np.array(e['a']), np.array(e['b']); ds = [x for x in l['doors'] if x['edge'] == i]; cuts = [0.]
+                    for x in ds: cuts += [x['t']-(x['width']/2+.3)/e['length'], x['t']+(x['width']/2+.3)/e['length']]
+                    cuts.append(1.)
+                    for s, t in zip(cuts[::2], cuts[1::2]):
+                        if (t-s)*e['length'] >= 1.: walls.append(dict(a=world(A+(E-A)*s), b=world(A+(E-A)*t), ground=round(float(np.mean(e['ground']))*U, 1), **(dict(door=ds[0]['id']) if ds else {}), belongs=b['name'] if 'name' in b else b['id']))
+        views = [dict(eye=[*w['at'][:2], round(w['at'][2]+1.7*U, 1)], target=world([*c, lv(c)+1.5])) for w in ways_in]
+        ways = [dict(line=[w['at'], world([*c, lv(c)])], wide=3.0 if w['main'] and use != 'court' else 1.2, **{'for': 'carts' if w['main'] else 'people'}) for w in ways_in]
+        out.append(dict(id=k, name=k, use=use, **{'for': why}, holder=holder, outline=[world(q) for q in np.array(ring.simplify(.15).exterior.coords)[:-1]], ground=round(lv(c)*U, 1), ways_in=ways_in, ways=ways, pitches=[dict(role='stall', at=world(at), turn=turn(yaw), size=[3.2, 1.8], frame=PRE+n) for n, at, yaw in stalls.get(k, [])], walls=walls,
+            edges=[dict(kind='water', line=[world([*q, lv(q)]) for q in np.array(ring.exterior.coords)])] if use == 'quay' else [], cover=[], seams=[], views=views))
+    return out
+
+
+def light_load(p, lamps):
+    """Most lamps reaching any one spot, and any one model (six and four at the most, light-kit.md 4.5)."""
+    from scipy.spatial import cKDTree
+    L = np.array([l['at'] for l in lamps]); R = np.array([l['radius'] for l in lamps]); reach = [int((np.hypot(*(L[:, :2]-q[:2]).T) < R).sum()) for q in L]; worst = {}
+    for r in p.refs:
+        if planting(r) or r[0] in STAND_IN: continue
+        lo, hi = p.pieces[r[0]].bounds(); k = (np.abs(hi)+np.abs(lo)).max() if r[2] else 0; a, b = (np.array(world(np.array(r[1])+lo-k*(r[2] != 0))), np.array(world(np.array(r[1])+hi+k*(r[2] != 0)))); d = np.linalg.norm(np.maximum(np.maximum(a-L, L-b), 0), axis=1); n = int((d < R).sum())
+        if n > 4: worst[r[4]+'/'+r[0]] = n
+    return max(reach), worst
+
+
+def far(p):
+    """Far cuts of what is over 512 units long."""
+    with coarse.mode():
+        q = scene.assemble(shaded=False); even(q)
+    names = {r[0] for r in p.refs if not planting(r) and r[0] not in STAND_IN}; out = {}
+    for k in sorted(names):
+        lo, hi = p.pieces[k].bounds()
+        if np.ptp(np.stack([lo, hi]), 0).max()*U <= 512 or k not in q.pieces or k.startswith(('Pave', 'Paddy', 'Rills', 'TollRoad', 'SouthRoad')): continue
+        m = coarse.trim(q.pieces[k])
+        if m.count: out[k] = m
+    return out
+
+
+def run(models=False):
+    t = time.time(); OUT.mkdir(exist_ok=True); p = scene.assemble(); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
+    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()]])
+    lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; save('lamps.json', lamps); spot, over = light_load(p, lamps); print('lamps at one spot', spot, '; models over four', len(over), sorted(over.items(), key=lambda v: -v[1])[:12])
+    lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
+    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), planting=len(green), doors=len(doors), lamps=len(lamps), spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases)))
+    save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
+    if models:
+        import files; files.write(p, lod, bases)
+    return p, lod
+
+
+if __name__ == '__main__': a = argparse.ArgumentParser(); a.add_argument('--models', action='store_true'); run(a.parse_args().models)

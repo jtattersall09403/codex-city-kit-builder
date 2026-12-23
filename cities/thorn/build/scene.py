@@ -34,6 +34,10 @@ def land():
     isl, _ = harbour.island(); z = np.where(sh.contains_xy(isl.buffer(-1.5), X, Y), 2.1, z)
     q = sh.Polygon(harbour.QUAY); z = np.where(sh.contains_xy(q.buffer(-1.), X, Y), harbour.QUAY_Z-.35, z)
     global _rice; _rice, z = paddies.cells(X, Y, z)
+    for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
+        q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)
+        if (q == z).all(): break
+        z = q
     return r.east, r.north, z
 
 
@@ -100,7 +104,7 @@ def assemble(coarse=False, green=True, shaded=True):
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
-    if shaded: merge(p, B)
+    merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
 
 
@@ -111,9 +115,9 @@ def merge(p, B):
     """What stands on or against a building joins its model: one thing placed and one draw a sheet, not twenty."""
     lots = {l['id'] for b in B.values() for l in b['lots']}; home = {r[4]: r for r in p.refs if r[0].startswith(('House_', 'Mark_'))}; keep = []; p.lamps = []
     for r in p.refs:
-        own = r[4].split('|')[0]; own = own[:-5] if own.endswith(('.pots', '.roof')) else own
+        own = r[4].split('|')[0]; own = own[:-5] if own.endswith('.roof') else own
         if 'Lamp' in r[0] or r[0] == 'FireBowl': p.lamps.append((r[0], r[1], own))
-        if own in home and '|' not in r[4] and r[0].startswith(HOUSEHOLD): h = home[own]; p.pieces[h[0]].add(p.pieces[r[0]], np.array(r[1])-h[1], r[2], r[3])
+        if own in home and '|' not in r[4] and not r[4].endswith('.pots') and r[0].startswith(HOUSEHOLD): h = home[own]; p.pieces[h[0]].add(p.pieces[r[0]], np.array(r[1])-h[1], r[2], r[3])
         else: keep.append(r)
     p.refs = keep
 
