@@ -1,0 +1,94 @@
+# Every kit, and what they share
+
+*Written by `python tools/register.py page` from `kits/register.json` and from each branch. Change those, not this page.*
+
+A kit is one set of parts that builds a place, a family of places, their furnishing or their roads. Before you start one, or make anything for one, read what is already shared here. Then follow "Starting a kit" in [the light kit](light-kit.md).
+
+## What is shared, and how far
+
+| Level | What it covers | Rule |
+| --- | --- | --- |
+| a. Code | Mesh, model writer, sheet packer, corner shade, collision, viewer: `kits/core/lite` | Every kit uses it. A second copy fails the check |
+| b. Recipes | Timber, stone, plaster, metal, straw and rope, tiles, glass, cloth, leaves: `kits/core/sheets` | Every kit uses them with its own settings, so no two walls match |
+| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Take the method, make your own piece |
+| d. Family | Parts shared inside one family of kits | Only by the kits of that family |
+| e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |
+| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree and every loose thing a player takes is held, never made |
+
+## Families of buildings
+
+| Kit | Look | State | Places | Its own |
+| --- | --- | --- | --- | --- |
+| ![Imperial frontier](images/kits/imperial-frontier.jpg)<br>**Imperial frontier** | Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls | taken in | 48 | an Imperial city that has given up on the marsh |
+| ![Argonian stilt and reed](images/kits/argonian-stilt-reed.jpg)<br>**Argonian stilt and reed** | Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights | planned | 69 | a town that is never on the ground |
+| ![Red-clay mound](images/kits/red-clay-mound.jpg)<br>**Red-clay mound** | Red clay houses shaped out of terraced mounds, bright against the green marsh | planned | 19 | buildings made from the ground they stand on |
+| ![Xanmeer stone](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone** | Stepped pyramids and terraces of pale weathered stone with carved bands, moss and creepers | in work, `build/tsonac-exterior` | 19 | stepped pyramids that the Argonians built themselves |
+| ![Kothringi stone](images/kits/kothringi-stone.jpg)<br>**Kothringi stone** | Round fieldstone towers, rings and ship halls hung with chimes | planned | 19 | a ruined town that is an instrument |
+| ![Lilmothiit den](images/kits/lilmothiit-den.jpg)<br>**Lilmothiit den** | Low turf domes, spirals and leaf roofs over dug warrens | planned | 10 | rooms for a people smaller than the player |
+| ![Root and Sap (the Root-Roads)](images/kits/root-and-sap.jpg)<br>**Root and Sap (the Root-Roads)** | Living and dead root tunnels, root arches and knots, amber sap | planned | 13 | a dungeon that is alive |
+| ![Drowned Xanmeer](images/kits/drowned-xanmeer.jpg)<br>**Drowned Xanmeer** | Xanmeer halls under water, with stairs going down into the dark and rooms of trapped air | planned | 8 | a dungeon that is mostly swum |
+| ![Kothringi Deep](images/kits/kothringi-deep.jpg)<br>**Kothringi Deep** | Fieldstone galleries wrapped round older white Ayleid halls, cairn vaults glittering with beads | planned | 8 | the building of two peoples in one wall |
+| ![Imperial Workings](images/kits/imperial-workings.jpg)<br>**Imperial Workings** | Timbered mine drifts, brick vaults and cells with roots and water breaking in | planned | 20 | Imperial work losing to the marsh as you watch |
+| ![Wild Deep](images/kits/wild-deep.jpg)<br>**Wild Deep** | Sinkholes, underground rivers, root cliffs, glowing fungus and fire veins | planned | 25 | a jungle under the ground, not grey rock |
+| ![Spore Tree](images/kits/spore-tree.jpg)<br>**Spore Tree** | Halls and shelf stairs inside a tree as tall as a hill | planned | 1: outpost-2-m96 | a living tree that lets people in |
+| ![Woven reed](images/kits/woven-reed.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | planned | 28 | buildings as large as a hall and as light as a basket |
+| ![Canopy and hung rooms](images/kits/canopy.jpg)<br>**Canopy and hung rooms** | Decks in the crowns of trees, hung ball and basket rooms, rope bridges, stick nests | planned | 13 | a village with nothing on the ground |
+| ![Floating villages](images/kits/floating.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | planned | 12 | a village that floats |
+| ![Wreck timber](images/kits/wreck-timber.jpg)<br>**Wreck timber** | Upturned hulls, ship sterns and ribs lived in as houses, patched with sailcloth and reed | planned | 26 | houses that were ships |
+| ![Velothi stone](images/kits/velothi-stone.jpg)<br>**Velothi stone** | Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen | planned | 12 | twelve black ruins of twelve plans |
+| ![Ayleid white stone](images/kits/ayleid-white.jpg)<br>**Ayleid white stone** | White arches, broken colonnades, curved seats and light wells | planned | 9 | an amphitheatre and a sunken court in white stone |
+
+## Cities
+
+| Kit | Look | State | Places | Cost, measured |
+| --- | --- | --- | --- | --- |
+| ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | 63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way |
+| **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
+| **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
+| ![Tsonac, outside](images/kits/tsonac.jpg)<br>**Tsonac, outside** | Terraces of pale mossy stone climbing to a stepped pyramid, red and green carved bands, creepers and a carvers’ quay | exported, `build/tsonac-exterior` | 1: tsonac | 279,948 triangles, 581 draws, 25 texture files of 58.8 MB, all in one square of 25 cells |
+| **Tsonac, inside** | Stone rooms with carved bands, light wells and smoked ceilings, floors worn by feet and water | in work, `build/tsonac-interior` | 1: tsonac | 734 to 6,711 triangles and 31 to 251 draws a room, 17 sheets of 49 MB |
+| ![Thorn, outside](images/kits/thorn.jpg)<br>**Thorn, outside** | A pale walled harbour city climbing to gilded towers, with flared red and blue roofs, banners, covered streets and a reed stilt row, under a hill fort | exported, `build/thorn-exterior` | 2: thorn, fort-thornmoth | 222,632 triangles, 1,583 draws and 21 sheets in the heaviest 25 cells; 275,760 triangles in all |
+| **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
+
+## Furnishing and dressing
+
+| Kit | Look | State | Places | Cost, measured |
+| --- | --- | --- | --- | --- |
+| **Room furnishing** | Held furniture and goods set out as level designers set them out, with made pieces for what nobody has | in work | 0 |  |
+| ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
+| **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
+
+## Roads and bridges
+
+| Kit | Look | State | Places | Cost, measured |
+| --- | --- | --- | --- | --- |
+| ![Imperial roads and bridges](images/kits/roads.jpg)<br>**Imperial roads and bridges** | Set stones, kerbs, low walls and causeway spans, more broken the further they are from a living Imperial town | taken in | 0 | 8,147 models, one for each stretch of road; their triangles are still to be counted |
+| **Tracks, boardwalks and root roads** | Trodden mud, planks on posts and living root, by whoever made the road | planned | 0 |  |
+
+## What each kit takes, read from its code
+
+| Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
+| --- | --- | --- | --- | --- | --- |
+| Imperial frontier | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Gideon | none | none | none | none | nothing |
+| Tsonac, outside | dds, nif | mesh, shade, viewer | trim, wood | none | cloth (3); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (1); gear (2); joinery (1); openings (1); roofs (2); weather (2) |
+| Tsonac, inside | dds, nif | viewer | trim | none | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
+| Thorn, outside | collide, mesh, nif, shade, show | packer | none | parts | cloth (2); fibre (1); leaves (1); metal (2); noise (1); plaster (1); relief (1); stone (1); tiles (1); timber (2); joinery (1) |
+| Thorn, inside | dds, inside, mesh, nif | none | none | parts | fibre (1); glass (1); metal (1); noise (1); plaster (1); stone (1); timber (1); joinery (1) |
+
+The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
+
+## What is each kit's own, and never used elsewhere
+
+* **Gideon**: its cranes and boats; the carved lotus arch and water spouts of the castle gate; the arena; the East Bridge; its 21 sign emblems and banners.
+* **Giovesse**: the breached keep and its undercroft.
+* **Gideon South Watch**: the lean of the tower and its bell.
+* **Tsonac, outside**: the wave and glyph carving; the twelve carved months; the masons’ crane; the great steps and the council entrance.
+* **Tsonac, inside**: the carved room bands and corner heads; the forge vault.
+* **Thorn, outside**: the flared roofs and their fins; the merchants’ hall; the covered streets; the reed stilt row.
+* **Thorn, inside**: the fretwork screens; the bronze lamps; the house signs.
+* **Room furnishing**: the arrangement of each room, written for that household.
+* **Town ware**: its turned legs and hooped barrels, in the houses’ own oak.
+* **Outdoor and half-open dressing**: the use of each yard, quay and stall.
+* **Imperial roads and bridges**: the wear along each road.
+* **Tracks, boardwalks and root roads**: the maker of each road shows in how it is made.
