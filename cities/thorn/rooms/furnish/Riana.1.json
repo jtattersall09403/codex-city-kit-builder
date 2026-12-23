@@ -1,15 +1,17 @@
-{"room": "Riana.1", "about": "A hall let by the evening, with its keeper asleep behind it.", "table": "c0dc935bdfa1",
+{"room": "Riana.1", "about": "A hall let by the evening, with its keeper asleep behind it.", "table": "04ae9fa582a5", "narrow": [],
  "things": [
-  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the keeper, behind a hanging", "serves": [], "must": true, "pose": [-3.067, -0.045, 0.0, 0.0], "form": "ware:ReedPallet"},
-  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the keeper of the books", "contents": "household", "lock": 0, "must": true, "pose": [-0.111, -0.037, 0.0, 3.7134], "form": "ware:OakChestStore"},
-  {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-2.064, -0.045, 0.0, 1.5708], "form": "ware:RushRug"},
-  {"id": "shelf-a", "piece": "open shelf", "role": "store", "put": {"fills": "dresser-1"}, "why": "books", "serves": [], "pose": [-3.292, 1.765, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the keeper, behind a hanging", "serves": [], "must": true, "pose": [-3.067, -0.045, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},
+  {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.88}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the keeper of the books", "contents": "household", "lock": 0, "must": true, "pose": [-3.17, 1.527, 0.0, 1.5708], "form": "thorn:FurnitureReedPaintedChest"},
+  {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-2.075, -0.045, 0.0, 1.5708], "form": "thorn:FurnitureReedRug"},
+  {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.12}, "why": "books", "serves": [], "pose": [-2.332, 2.221, 0.0, 0.0], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-a", "role": "goods", "put": {"on": "shelf-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "books"},
   {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.75}, "why": "for feasts", "pose": [-3.362, 0.211, 1.365, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "lantern-a", "piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.2, 0.5]}, "why": "most meetings are after dark", "pose": [-2.157, 0.015, 2.067, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.05}, "why": "water for the night", "pose": [-3.166, -1.633, 0.0, 1.5708], "form": "ware:OilJar"},
-  {"piece": "wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [-1.469, 2.385, 1.347, 0.0], "form": "ware:WallShelf"},
-  {"id": "goods-b", "role": "goods", "put": {"on": "sign-b"}, "goods": "tools", "owner": "the keeper of the books", "amount": "some", "why": "small tools and spare parts"},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.6}, "id": "sign-e", "pose": [1.587, 2.482, 1.215, 0.0], "form": "King of the Murkmire.esp:0157E5"}
+  {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.0-2", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-3.264, -0.79, 1.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the keeper of the books", "amount": "some", "why": "small things in daily use"},
+  {"id": "kept-a", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.08}, "why": "clothes for the other season", "pose": [-3.18, -1.478, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "kept-b", "piece": "wide basket", "role": "store", "put": {"at": "kept-a", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-3.18, -1.97, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
+  {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-c", "pose": [1.452, 2.267, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "sign-c"}, "goods": "tools", "owner": "the keeper of the books", "amount": "some", "why": "small tools and spare parts"}
  ],
  "left_free": []}

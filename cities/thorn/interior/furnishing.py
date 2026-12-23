@@ -335,7 +335,7 @@ class Floors(C.Floors):
         return A[k]
 
     def maps(self, things):
-        out = []; M = self.keep.setdefault('maps', {}); R = self.keep.setdefault('marks', {})
+        out = []; M = self.keep.setdefault('maps', {}); M.clear() if len(M) > 1500 else None; R = self.keep.setdefault('marks', {})
         for n, (q, m) in enumerate(zip(self.z, self.bare)):
             on = [t for t in things if not t.flat and t.hi > q+.08 and t.lo < q+1.8]; k = (n, frozenset((t.t.row.get('piece') or t.t.row['id'], *t.t.pose) for t in on))
             if k not in M:
@@ -484,7 +484,7 @@ def keep(k):
     """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
     from furnish.reach import Used
     path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
-    faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
+    Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
     if not faults:
         head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.write_text('{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'); (WORK/k/'furnish.json').write_text(path.read_text())
         text = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(text); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))

@@ -60,7 +60,7 @@ def plate(m, ring, at, U, W, t, mat='joiner', col=1., back=True):
     if back: m.poly(mat, (P-n*t/2)[::-1], uv[::-1], col)
     run = 0.
     for i in range(len(P)):
-        j = (i+1) % len(P); L = math.dist(P[i], P[j]); m.quad(mat, P[i]-n*t/2, P[j]-n*t/2, P[j]+n*t/2, P[i]+n*t/2, [(run/k, .01), ((run+L)/k, .01), ((run+L)/k, .01+t/k), (run/k, .01+t/k)], np.asarray(col)*.92); run += L
+        j = (i+1) % len(P); L = math.dist(P[i], P[j]); e = [(run/k, .01), ((run+L)/k, .01), ((run+L)/k, .01+t/k), (run/k, .01+t/k)]; m.quad(mat, P[i]-n*t/2, P[j]-n*t/2, P[j]+n*t/2, P[i]+n*t/2, [(v+.05, u) for u, v in e] if mat == 'boards' else e, np.asarray(col)*.92); run += L
 
 
 def pointed(w, h, rise=.55, n=5):
@@ -635,7 +635,7 @@ HUNG = 'held hangings are Saxhleel weaving or Nordic banners'
 @piece('thorn hanging', 'woven panel', 'hung', 'Dunmer', HUNG)
 def _(m): hanging(m, .92, 1.50)
 @piece('thorn small hanging', 'flat basket', 'hung', 'Dunmer', HUNG)
-def _(m): hanging(m, .56, .84, seed=4)
+def _(m): hanging(m, .56, .84, 'stripe', seed=4)
 @piece('hall hanging', 'tall hanging', 'hung', 'hall', HUNG)
 def _(m): hanging(m, 1.0, 1.95, seed=2)
 
@@ -649,10 +649,15 @@ def _(m):
     for k, x in enumerate((-.3, -.1, .1, .3)): round_(m, (x, .015, .30), (x, .012, .30-.12-.03*(k % 2)), .003, 3, 'cloth', ends=False); turn(m, 'lime', (x, .012, .13-.03*(k % 2)), [(0, 0), (.026, .02), (.02, .05), (0, .065)], 6, (.9, .8, .62), .45)
 @piece('reed star', 'woven star', 'hung', 'Saxhleel', 'the King of the Murkmire star was the pattern')
 def _(m):
-    c = np.array([0, .05, .36]); f = lambda a, q, y=0.: c+np.array([math.cos(a)*q, y, math.sin(a)*q])
-    for i in range(8): a = i*math.tau/8+math.pi/8; round_(m, c, f(a, .35), .011, 5)
-    for q, reg in ((.09, 'wine'), (.15, 'ochre'), (.21, 'linen'), (.27, 'wine')):
-        for i in range(8): a, b = i*math.tau/8+math.pi/8, (i+1)*math.tau/8+math.pi/8; P = [f(a, q-.025, -.012), f(b, q-.025, -.012), f(b, q+.028, -.012), f(a, q+.028, -.012)]; u0, v0, u1, v1 = CLOTH[reg]; m.quad('cloth', *P[::-1], [(u0+.02, v0+.1), (u1-.02, v0+.1), (u1-.02, v0+.14), (u0+.02, v0+.14)])
+    c = np.array([0, .05, .46]); f = lambda a, q, y=0.: c+np.array([math.cos(a)*q, y, math.sin(a)*q]); A = [i*math.tau/16+math.pi/2 for i in range(17)]          # yarn wound over crossed sticks: long points and short, one colour inside the next
+    for i in range(16): round_(m, c, f(A[i], .375 if i % 2 == 0 else .235), .009 if i % 2 == 0 else .007, 5, r1=.006)
+    W = ((0., .075, 'linen'), (.075, .115, 'wine'), (.115, .175, 'ochre'), (.175, .205, 'linen'), (.205, .265, 'wine'), (.265, .285, 'ochre'), (.285, .345, 'linen'))
+    for k, (a, b, reg) in enumerate(W):
+        u0, v0, u1, v1 = CLOTH[reg]; tint = (.16, .40, .40) if k in (0, 6) else 1.; y = -.004-.0035*(6-k)
+        for i in range(16):
+            g = lambda j, q: q if j % 2 == 0 else q*.60; P = [f(A[i], g(i, a), y-.004), f(A[i+1], g(i+1, a), y-.004), f(A[i+1], g(i+1, b), y+.004), f(A[i], g(i, b), y+.004)]
+            m.quad('cloth', *(P[::-1] if a else P[::-1]), [(u0+.02, v0+.10+(b-a)), (u0+.08, v0+.10+(b-a)), (u0+.08, v0+.10), (u0+.02, v0+.10)], np.asarray(tint)*(1. if i % 2 else .86))
+    for x in (-.10, 0, .10): z = .46-.345*(1 if x == 0 else .70); fringe(m, (x-.012, .05, z), (x+.012, .05, z), .09, 3, 'wine')
 
 
 def cloaks(m, x0, x1, z, L, cols, seed=1, y=.0):
@@ -796,7 +801,7 @@ def hang_over(m, x, w, z, L, c, n=11):
     U = np.linspace(-1, 1, n); H = np.array([1., .72, .42, .16, .035, 0]); rows = []; ph = x*9
     for s, l in ((-1, L*.82), (1, L)):
         G = [[(x+u*w*(1-.12*h)+.012*h*math.sin(5*u+ph+s), s*(.020*min(h/.03, 1)+.014*h+.030*h**.7*math.sin(7.5*u+ph+s*.8)*(h > 0)), z+.004-l*h-.022*h*math.sin(3.1*u+ph)-.030*h*abs(u)**3) for u in U] for h in H]; rows += G if s < 0 else G[-2::-1]
-    P = np.array(rows); lay(m, P, c, 2*w, L*1.82); lay(m, P-[0, 0, .003], c, 2*w, L*1.82, .72, flip=True)
+    P = np.array(rows); lay(m, P, c, 2*w, L*1.82); Q = P.copy(); Q[..., 1] -= np.sign(Q[..., 1])*.006; Q[..., 2] -= .005; lay(m, Q, c, 2*w, L*1.82, .72, flip=True)
 
 
 # ---------------------------------------------------------------- built, measured, written down

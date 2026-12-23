@@ -1,6 +1,6 @@
-{"room": "Canal19.1", "about": "The tile painter's sister, who draws the patterns and never touches the kiln.", "table": "c0dc935bdfa1",
+{"room": "Canal19.1", "about": "The tile painter's sister, who draws the patterns and never touches the kiln.", "table": "04ae9fa582a5", "narrow": [],
  "things": [
-  {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.885, 3.052, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
+  {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.885, 3.052, 0.0, 4.7124], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "tile-painter-station-1-wall", "along": 0.9}, "why": "the tile painter's bench, in the best light", "user": "the pattern drawer", "serves": ["homes"], "must": true, "pose": [0.97, 0.849, 0.0, 4.2352], "form": "thorn:FurnitureDresSmallTable"},
   {"id": "seat-a", "piece": "dres stool", "role": "seat", "put": {"at": "bench-a", "side": "right"}, "why": "the work is done sitting", "user": "the pattern drawer", "must": true, "pose": [0.649, 0.229, 0.0, 5.806], "form": "thorn:FurnitureDresStool"},
   {"id": "table-a", "piece": "dres small table", "role": "table", "put": {"against": "wall-1.0-1", "along": 0.7}, "why": "where the household eats", "user": "the pattern drawer", "serves": ["homes"], "must": true, "pose": [0.824, 3.107, 0.0, 0.0], "form": "thorn:FurnitureDresSmallTable"},
@@ -8,8 +8,8 @@
   {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the pattern drawer", "amount": "some", "why": "brushes, a tile with its pattern pricked out", "serves": ["homes"]},
   {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the pattern drawer", "amount": "few", "why": "bowls for the next meal", "serves": ["homes"]},
   {"id": "carpet-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": "table-1", "faces": "s"}, "why": "under the table, to keep the cold of the stone off", "pose": [0.824, 3.108, 0.0, 0.0], "form": "thorn:FurnitureThornRug"},
-  {"id": "wood-a", "piece": "thorn firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-0.359, -2.138, 0.0, 4.2352], "form": "thorn:FurnitureThornFirewood"},
-  {"id": "pegs-a", "piece": "dres pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-1.557, -1.125, 1.053, 1.8146], "form": "thorn:FurnitureDresPegs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-0.387, -2.18, 0.0, 4.2352], "form": "ware:SplitLogs"},
+  {"id": "pegs-a", "piece": "dres pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-1.567, -1.081, 1.046, 1.8146], "form": "thorn:FurnitureDresPegs"},
   {"role": "goods", "goods": "kitchen", "owner": "the pattern drawer", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.0, "put": {"against": "e", "in": "zone:1.0", "along": 0.0}, "id": "along-z\u0091", "pose": [2.183, 3.037, 0.0, 4.7124]}
  ],
  "left_free": []}
