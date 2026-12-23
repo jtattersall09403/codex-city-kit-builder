@@ -57,3 +57,35 @@ def surface(boxes, hulls):
     out = []; s = np.array([(i, j, k) for i in (-.5, .5) for j in (-.5, .5) for k in (-.5, .5)])
     for b in boxes: c, q = math.cos(b[6]), math.sin(b[6]); P = s*b[3:6]; out.append(P @ np.array([[c, q, 0], [-q, c, 0], [0, 0, 1.]])+b[:3])
     return [P[ConvexHull(P, qhull_options='QJ').simplices] for P in out+[np.asarray(h) for h in hulls]]
+
+
+def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
+    """Lay boxes under ground that is only drawn: the fewest whose tops stay within a skin of it.
+
+    f takes the boxes (a Fabric, its frame the frame of tris). A plan rectangle gets one box tilted to its own best plane;
+    where the ground leaves that plane by more than the skin, the rectangle is halved. Walls and banks carry nothing.
+    """
+    T = np.asarray(tris, float).reshape(-1, 3, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T[n[:, 2] > level*np.maximum(np.linalg.norm(n, axis=1), 1e-12)]
+    if not len(T): return 0
+    lo = T[:, :, :2].min((0, 1)); nx, ny = np.maximum(1, np.ceil((T[:, :, :2].max((0, 1))-lo)/pitch-1e-6)).astype(int); H = np.full((nx, ny), np.nan)
+    for t in T:                                                          # heights at the middle of each square of the grid
+        i, j = np.floor((t[:, :2].min(0)-lo)/pitch).astype(int); k, l = np.ceil((t[:, :2].max(0)-lo)/pitch).astype(int); X, Y = np.meshgrid(np.arange(i, min(k, nx)), np.arange(j, min(l, ny)), indexing='ij')
+        a, b, c = t; d = (b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+        if abs(d) < 1e-9: continue
+        x, y = lo[0]+(X+.5)*pitch-a[0], lo[1]+(Y+.5)*pitch-a[1]; u, v = (x*(c[1]-a[1])-(c[0]-a[0])*y)/d, ((b[0]-a[0])*y-x*(b[1]-a[1]))/d; s = (u > -1e-6) & (v > -1e-6) & (u+v < 1+1e-6)
+        H[X[s], Y[s]] = np.fmax(H[X[s], Y[s]], (a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]))[s])
+    todo = [(0, nx, 0, ny)]; count = 0
+    while todo:
+        i, k, j, l = todo.pop(); h = H[i:k, j:l]; ok = np.isfinite(h)
+        if not ok.any(): continue
+        r, c = np.flatnonzero(ok.any(1)), np.flatnonzero(ok.any(0)); i, k, j, l = i+r[0], i+r[-1]+1, j+c[0], j+c[-1]+1; h = H[i:k, j:l]; ok = np.isfinite(h); X, Y = np.meshgrid(np.arange(i, k), np.arange(j, l), indexing='ij')
+        A = np.column_stack((X[ok]-X[ok].mean(), Y[ok]-Y[ok].mean(), np.ones(ok.sum()))); p = np.linalg.lstsq(A, h[ok], rcond=None)[0]; e = h[ok]-A@p; p[2] += (e.max()+e.min())/2; small = max(k-i, l-j)*pitch <= least+1e-6
+        if not small and (np.ptp(e) > 2*skin or ok.mean() < .8):
+            if k-i >= l-j: m = (i+k)//2; todo += [(i, m, j, l), (m, k, j, l)]
+            else: m = (j+l)//2; todo += [(i, k, j, m), (i, k, m, l)]
+            continue
+        gx, gy = p[0]/pitch, p[1]/pitch; w, d = (k-i)*pitch, (l-j)*pitch; x, y = lo[0]+(i+k)/2*pitch, lo[1]+(j+l)/2*pitch
+        z = p[2]+p[0]*((i+k-1)/2-X[ok].mean())+p[1]*((j+l-1)/2-Y[ok].mean()); U = np.array([1, 0, gx])/math.hypot(1, gx); N = np.cross(U, [0, 1, gy]); N /= np.linalg.norm(N); V = np.cross(N, U); q = np.array([x, y, z])-N*thick/2
+        with f.at(*q, axes=np.stack([U, V, N], axis=1)): f.hit(0, 0, 0, w/math.sqrt(1-U[2]**2), d/math.sqrt(1-V[2]**2), thick)
+        count += 1
+    return count

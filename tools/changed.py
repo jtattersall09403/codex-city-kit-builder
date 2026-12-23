@@ -1,17 +1,18 @@
 """Export only what a change to a city's own code changed, without a whole rebuild.
 
     cd <a copy of work/<City>'s src, survey and plans, its materials linked> && \\
-    PYTHONPATH=<work>/project python <repo>/tools/changed.py <the built work/<City>>
+    PYTHONPATH=<work>/project python <repo>/tools/changed.py <the built work/<City>> [PIECE,PIECE*...]
 
 The street plan is composed again with the changed `src` (a few minutes), each ground, lane and new piece is made and
-compared byte for byte with the built atlas, and only what differs is written: models in `Data`, and `changed.json` =
+compared byte for byte with the built atlas, collision included, and only what differs is written: models in `Data`, and `changed.json` =
 {made: [models], gone: [placements], new: [placements], loose: [...]}. Drains, covers and lamps bedded on the paving are
-placed later in a whole build; `loose` lists every thing that stands where the ground moved, to be looked at."""
-import json,os,sys,time
+placed later in a whole build; `loose` lists every thing that stands where the ground moved, to be looked at.
+Name the pieces whose own code you changed (Hip*,WindowA): the streets, the yards and whatever is new are always compared."""
+import fnmatch,json,os,sys,time
 from collections import Counter
 from pathlib import Path
 import numpy as np
-built=Path(sys.argv[1]).resolve();here=Path.cwd();sys.path.insert(0,str(here/'src'));sys.argv=['build.py']
+built=Path(sys.argv[1]).resolve();here=Path.cwd();sys.path.insert(0,str(here/'src'));ASK=[p for a in sys.argv[2:] for p in a.split(',')];sys.argv=['build.py']
 os.environ.setdefault('NIF_WRITER',str(built.parent/'scratch/nifwrite'))
 LATER=('DrainShell','CoverRound','DrainSlot','CoverGrid','WallLamp','StoneSeat','RubPost','RubStone','RingBitt','QuayScupper')
 def main():
@@ -27,6 +28,7 @@ def main():
  was,now=Counter(map(row,old['layout'])),Counter(map(row,scene))
  gone=[r for r in (was-now).elements() if r[0] not in LATER];new=set((now-was).elements())
  keys={r[0] for r in new}|{k for k in lib if k.startswith(('Yard','Lane'))}
+ keys|={k for k in lib if any(fnmatch.fnmatchcase(k,p) for p in ASK)}
  stream={l:np.memmap(built/f'atlas/city{l}.bin',mode='r',dtype='u1') for l in (0,1)}
  out={l:open(f'atlas/city{l}.bin','wb') for l in (0,1)};pieces={};made=[]
  for k in sorted(keys):
@@ -37,7 +39,9 @@ def main():
     groups.append([m,out[l].tell(),len(data)]);out[l].write(data.tobytes())
    if same:same=[(m,stream[l][i:i+n*32].tobytes()) for m,i,n in old['pieces'][k][str(l)]]==[(m,d.tobytes()) for m,d in packed.items()]
    info[str(l)]=groups
+   if not l:f0=f
    if not l:info.update(hulls=f.hulls,sockets=f.sockets)
+  if same:same=np.array_equal(np.round(np.reshape(old['pieces'][k].get('hulls') or [],(-1,15)),4),np.round(np.reshape(f0.hulls or [],(-1,15)).astype(float),4))
   if not same:made.append(k)
   pieces[k]=info
  for f in out.values():f.close()
