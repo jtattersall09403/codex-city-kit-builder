@@ -33,7 +33,7 @@ def place(pieces, refs, extra=(), low=.5, skip=(), reach=5., store=None):
     for k, m in pieces.items():
         if k not in uses: continue
         sig = hashlib.md5(repr((uses[k] == 1 and at[k][1:4], low, reach)).encode())
-        for mat in m.parts: [sig.update(q[0].astype('f4').tobytes()) for q in m.parts[mat]]
+        for mat in m.parts: sig.update(mat.encode()); [sig.update(q[0].astype('f4').tobytes()) for q in m.parts[mat]]
         sig = sig.hexdigest(); known = old.get(sig); new[sig] = known or []; r = at[k] if uses[k] == 1 else None
         if known is None and r is None: sc = EmbreeScene(); g = tris(m); TriangleMesh(sc, g) if len(g) else None
         elif known is None:

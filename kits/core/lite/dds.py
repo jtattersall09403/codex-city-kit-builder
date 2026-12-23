@@ -1,55 +1,143 @@
-"""Painted sheets as Skyrim SE textures: BC1 colour, BC3 where a cutout needs it, BC3 normal with green running down
-and specular strength in alpha. Every smaller copy is stored. A sheet is rewritten only when its picture changes.
+"""Sheets as Skyrim reads them: colour BC1 (BC3 with a cutout), normal BC3 with specular strength in alpha, all mips.
 
-    dds.sheets({'lime': 2048, 'glass': 1024}, maps_folder, texture_folder, cutouts=set(), glow={'glass'})
+    python -m lite.dds IN_DIR OUT_DIR [name...]
+
+IN_DIR holds name.png (sRGB, alpha when cut out), name_n.png (specular strength in alpha) and, where it glows, name_g.png.
+The game's green runs DOWN the picture: measured on 271 of Skyrim's own normal maps, 242 down. Blender's runs up. The packer
+reads which way each folder was painted (`green`) and turns it once, so a painter may write either, but one way a folder. A file whose source did not change is left alone. Colour mips are averaged in linear
+light, normals as vectors, and a cutout keeps the share of its texels that pass the test at every size.
 """
-import hashlib, struct
+import ctypes, hashlib, io, struct, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
+ROOT = Path(__file__).resolve().parents[3]
+_s = np.arange(256) / 255.
+LIN = np.where(_s <= .04045, _s / 12.92, ((_s + .055) / 1.055) ** 2.4).astype('f4')
 
-def _file(levels, w, h, four):
-    size = len(levels[0]); flags = 0x1007 | 0x20000 | 0x80000
-    return b'DDS '+struct.pack('<7I44x', 124, flags, h, w, size, 0, len(levels))+struct.pack('<2I4s5I', 32, 4, four, 0, 0, 0, 0, 0)+struct.pack('<4I4x', 0x401008, 0, 0, 0)+b''.join(levels)
+
+@lru_cache(None)
+def _refine():
+    """The kit's own block refiner: better end points for tangent normals and the specular mask."""
+    src = ROOT / 'targets/skyrim-se/normalblocks.cpp'
+    with tempfile.TemporaryDirectory() as t:
+        so = Path(t) / 'n.so'
+        subprocess.run(['g++', '-shared', '-fPIC', '-std=c++17', '-O3', str(src), '-o', str(so)], check=True)
+        f = ctypes.CDLL(str(so)).refine
+    f.argtypes, f.restype = [ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p], None
+    return f
 
 
-def _mips(a, linear):
-    """Halved in linear light for colour, straight for data."""
-    out = [a]
-    while min(a.shape[:2]) > 1:
-        a = a[:a.shape[0]//2*2, :a.shape[1]//2*2]; a = a.reshape(a.shape[0]//2, 2, a.shape[1]//2, 2, -1).mean((1, 3)); out.append(a)
-    if linear: out = [np.dstack((np.where(x[..., :3] <= .0031308, x[..., :3]*12.92, 1.055*np.maximum(x[..., :3], 1e-9)**(1/2.4)-.055), x[..., 3:])) for x in out]
+def _half(a):
+    h, w = a.shape[:2]
+    return a.reshape(h // 2, 2, w // 2, 2, -1).mean((1, 3)) if min(h, w) > 1 else a
+
+
+def _srgb(a):
+    return np.where(a <= .0031308, a * 12.92, 1.055 * np.maximum(a, 1e-9) ** (1 / 2.4) - .055)
+
+
+def encode(im, deep, refine=False):
+    b = io.BytesIO()
+    im.save(b, 'DDS', pixel_format='DXT5' if deep else 'DXT1')
+    raw = b.getvalue()
+    data = bytearray(raw[128:])
+    if refine and im.width >= 4:
+        px = np.ascontiguousarray(np.asarray(im.convert('RGBA')))
+        _refine()(im.width, px.ctypes.data, ctypes.addressof(ctypes.c_char.from_buffer(data)))
+    return bytearray(raw[:128]), bytes(data)
+
+
+def green(im):
+    """+1 when a normal map's green runs down the picture, -1 when it runs up, near 0 when it cannot be told.
+
+    The two slopes of one height field must agree: d(slope along)/d(down) = d(slope down)/d(along). Only one sign does."""
+    a = np.asarray(im.convert('RGB'), 'f4') / 127.5 - 1
+    p, q = a[..., 0] / np.maximum(a[..., 2], .2), a[..., 1] / np.maximum(a[..., 2], .2)
+    u, v = np.roll(p, -1, 0) - np.roll(p, 1, 0), np.roll(q, -1, 1) - np.roll(q, 1, 1)
+    d = float(u.std() * v.std())
+    return float(((u - u.mean()) * (v - v.mean())).mean() / d) if d > 1e-9 else 0.
+
+
+def painted(files):
+    """The one direction a folder's normal maps were painted in; stops when they disagree."""
+    g = {f.name: green(Image.open(f)) for f in files}
+    down, up = [k for k, v in g.items() if v > .3], [k for k, v in g.items() if v < -.3]
+    if down and up:
+        raise SystemExit(f'normal maps painted two ways in one folder: green down {down}, green up {up}')
+    return -1 if up else 1
+
+
+def write(src, dst, kind, way=1, size=None):
+    im = Image.open(src)
+    if size and im.width != size:
+        im = im.resize((size, size), Image.BOX if im.width % size == 0 else Image.LANCZOS)
+    n = im.width
+    assert n == im.height and n & (n - 1) == 0, src
+    cut = kind == 'colour' and im.mode == 'RGBA'
+    a = np.asarray(im.convert('RGBA'))
+    if kind == 'normal':
+        v = a[..., :3].astype('f4') / 127.5 - 1
+        v[..., 1] *= way
+        f = np.dstack((v / np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-4), a[..., 3:].astype('f4')))
     else:
-        for x in out: v = x[..., :3]*2-1; v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6); x[..., :3] = v*.5+.5
-    return out
+        f = np.dstack((LIN[a[..., :3]], a[..., 3:].astype('f4')))
+    share = (a[..., 3] > 127).mean()
+    head, levels = None, []
+    while True:
+        if kind == 'normal':
+            L = np.linalg.norm(f[..., :3], axis=2, keepdims=True).clip(1e-4, 1)
+            px = np.dstack(((f[..., :3] / L + 1) * 127.5, f[..., 3:] * L))      # rough at a distance shines less
+        else:
+            px = np.dstack((_srgb(f[..., :3]) * 255, f[..., 3:]))
+            if cut and f.shape[0] > 4:
+                t = np.quantile(px[..., 3], 1 - share)
+                px[..., 3] = np.clip(px[..., 3] * 127.5 / max(float(t), 8.), 0, 255)
+        q = Image.fromarray(np.rint(px.clip(0, 255)).astype('u1'), 'RGBA')
+        deep = cut or kind == 'normal'
+        h, d = encode(q if deep else q.convert('RGB').convert('RGBA'), deep, kind == 'normal')
+        head = head or h
+        levels.append(d)
+        if f.shape[0] == 1:
+            break
+        f = _half(f)
+    for o, v in ((8, 0xa1007), (20, len(levels[0])), (28, len(levels)), (108, 0x401008)):
+        struct.pack_into('<I', head, o, v)
+    dst.write_bytes(head + b''.join(levels))
+    return dst.name, n, 'BC3' if deep else 'BC1', dst.stat().st_size
 
 
-def _pack(levels, kind):
-    L = []
-    for x in levels:
-        im = Image.fromarray(np.rint(np.clip(x, 0, 1)*255).astype('u1'), 'RGBA' if x.shape[2] == 4 else 'RGB').convert('RGBA'); w, h = im.size
-        if w < 4 or h < 4: im = im.resize((max(w, 4), max(h, 4)), Image.NEAREST)
-        L.append(im.tobytes('bcn', (1 if kind == b'DXT1' else 3,)))
-    return _file(L, levels[0].shape[1], levels[0].shape[0], kind)
+def _job(a):
+    src, dst, kind, way, size = a
+    key = hashlib.sha1(src.read_bytes() + Path(__file__).read_bytes() + f'{way}{size}{kind}'.encode()).hexdigest()
+    mark = dst.with_suffix('.key')
+    if dst.exists() and mark.exists() and mark.read_text() == key:
+        im = Image.open(dst)
+        return dst.name, im.width, 'BC1' if dst.read_bytes()[84:88] == b'DXT1' else 'BC3', dst.stat().st_size
+    r = write(src, dst, kind, way, size)
+    mark.write_text(key)
+    return r
 
 
-def _one(q):
-    src, dst, size, kind, flip = q; im = Image.open(src); im = im if im.size == (size, size) else im.resize((size, size), Image.BOX if im.size[0] % size == 0 else Image.LANCZOS); a = np.asarray(im.convert('RGBA' if im.mode == 'RGBA' else 'RGB'), 'f4')/255
-    if flip: a = a.copy(); a[..., 1] = 1-a[..., 1]; lv = _mips(a, False)
-    else: a = a.copy(); c = a[..., :3]; a[..., :3] = np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4); lv = _mips(a, True)
-    dst.write_bytes(_pack(lv, kind)); return dst.stat().st_size
+def pack(src, dst, names=None, sizes=None, jobs=4):
+    """Every sheet of a folder; returns {file: (pixels, format, bytes)}. sizes: {name: pixels} where the game's copy is smaller."""
+    src, dst, sizes = Path(src), Path(dst), sizes or {}
+    dst.mkdir(parents=True, exist_ok=True)
+    names = names or sorted(p.stem for p in src.glob('*.png') if p.stem[-2:] not in ('_n', '_g'))
+    way = painted([p for p in (src / f'{n}_n.png' for n in names) if p.exists()])
+    todo = [(src / f'{n}{s}.png', dst / f'{n}{s}.dds', k, way, sizes.get(n)) for n in names for s, k in (('', 'colour'), ('_n', 'normal'), ('_g', 'colour')) if (src / f'{n}{s}.png').exists()]
+    with ProcessPoolExecutor(jobs) as ex:
+        return {a: (b, c, d) for a, b, c, d in ex.map(_job, sorted(todo, key=lambda j: -j[0].stat().st_size))}
 
 
 def sheets(sizes, maps, out, cutouts=(), glow=(), jobs=4):
-    """Returns {file: bytes}."""
-    maps, out = Path(maps), Path(out); out.mkdir(parents=True, exist_ok=True); todo = []; done = {}; me = Path(__file__).read_bytes()
-    for k, size in sizes.items():
-        for end, kind, flip in (('', b'DXT5' if k in cutouts else b'DXT1', False), ('_n', b'DXT5', True), *((('_g', b'DXT1', False),) if k in glow else ())):
-            s, d = maps/f'{k}{end}.png', out/f'{k}{end}.dds'; key = hashlib.sha1(me+s.read_bytes()+f'{size}{kind}'.encode()).hexdigest(); mark = maps/f'{k}{end}.dds.key'
-            if not d.exists() or not mark.exists() or mark.read_text() != key: todo.append(((s, d, size, kind, flip), mark, key))
-            done[d.name] = d
-    with ProcessPoolExecutor(jobs) as ex:
-        for _, (q, mark, key) in zip(ex.map(_one, [t[0] for t in todo]), todo): mark.write_text(key)
-    return {k: d.stat().st_size for k, d in done.items()}
+    """The same by a table of {name: pixels}; returns {file: bytes}. A cutout is any sheet whose picture has an alpha."""
+    return {k: v[2] for k, v in pack(maps, out, list(sizes), sizes, jobs).items()}
+
+
+if __name__ == '__main__':
+    for k, v in pack(sys.argv[1], sys.argv[2], sys.argv[3:] or None).items():
+        print(k, *v)

@@ -51,7 +51,7 @@ def check(key,source,folder,proposed,normal,colour,bake,finish,versions,audit):
     item['structure']={}
     for name in (base,tex):
         if name not in actual:continue
-        cut=name==base and key==bake.CUTOUT
+        cut=name==base and key in bake.CUTOUTS
         code='DXT5' if name==tex or cut else 'DXT1'
         shape=bake._chain(folder/name,width,code,cut,key)
         item['structure'][name]=[shape['format'],shape['mipBytes'],shape['levels']]

@@ -339,27 +339,5 @@
   "blocked": [
    "HistSquare"
   ]
- },
- "nif": {
-  "near": {
-   "file": "ARGGidThornHist.nif",
-   "sha256": "4dcb70553a3b43a5c0b4f6f58421222076bbc90858ce36a8d2352277abd97c8e",
-   "visual": {
-    "corners": 36516,
-    "maxNearestCornerGap_m": 5.8773893677444e-07
-   },
-   "collision": {
-    "corners": 756,
-    "maxNearestCornerGap_m": 2.0956744613935885e-07
-   }
-  },
-  "mid": {
-   "file": "ARGGidThornHist_lod_0.nif",
-   "sha256": "c340bc1afb8f5308cc3a3c9345ef0cc7973bbf16c5e8ce76b7ee5a0afb985c86",
-   "visual": {
-    "corners": 20304,
-    "maxNearestCornerGap_m": 5.8773893677444e-07
-   }
-  }
  }
 }

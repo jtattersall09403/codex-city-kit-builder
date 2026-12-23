@@ -17,6 +17,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | --- | --- |
 | Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
 | Keep a piece, a building and a city at Skyrim's own cost | [Skyrim asset methods and budget](docs/skyrim-asset-methods.md) |
+| Paint wood, stone, plaster or a frieze, shade a piece or render it | [Materials and methods every kit shares](docs/materials-and-methods.md) |
 | Build a new city with the light kit | [One export, one set of sheets, one intake](docs/light-kit.md) |
 | Build a room that code can furnish | [What a room offers and marks](docs/rooms-for-furnishing.md) |
 | Build streets, courts and quays that code can dress | [What a space offers and marks](docs/spaces-for-dressing.md) |

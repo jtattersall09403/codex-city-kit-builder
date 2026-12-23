@@ -82,8 +82,9 @@ class Mesh:
         lo = [c+u*i*w/2+v*j*d/2 for i, j in s]; hi = [c+u*i*w/2*top+v*j*d/2*top+[0, 0, h] for i, j in s]
         for k, name in enumerate('senw'):
             if name in skip: continue
-            a, b = k, (k+1) % 4
-            self.quad(mat, lo[a], lo[b], hi[b], hi[a], uv, col)
+            a, b = k, (k+1) % 4; W = w if k % 2 == 0 else d; t = TILE.get(mat, 1.); v = .17*k
+            along = [(0, v), (0, v+W/t), (h/t, v+W/t), (h/t, v)] if mat == 'wood' and uv is None and h > 1.3*max(w, d) else uv     # grain runs up a post
+            self.quad(mat, lo[a], lo[b], hi[b], hi[a], along, col)
         if 't' not in skip: self.quad(mat, *hi, uv, col)
         if 'b' not in skip: self.quad(mat, *lo[::-1], uv, col)
 

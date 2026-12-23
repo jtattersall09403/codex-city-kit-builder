@@ -108,7 +108,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
     st = l['style']; h = l['storey_m']; holes = []; lime = wall == 'plaster'; pointed = st in ('dres', 'civic', 'velothi'); L = f.L
     seen = e['faces'] not in ('open', 'curtain'); shop = seen and e['faces'] in SHOPS and st in ('dres', 'civic', 'tile', 'velothi')
     if d:
-        s = d['t']*L; o = outline('pointed' if pointed else ('round' if st == 'imperial' else 'rect'), s, 0., d['width'], d['height'], 3)
+        s = d['t']*L; o = outline('pointed' if pointed else ('round' if st == 'imperial' else 'rect'), s, 0., d['width'], d['height'], 6)
         opening(m, f, o, .38, 'ashlar' if lime else 'wood' if st != 'imperial' else 'rubble', rect=lambda uv: cell(OPEN['dark'], uv)); holes.append(o)
         if pointed: band(m, f, o, .26, .10, 'ashlar', (0., .1), col=1.)
         elif st == 'imperial': band(m, f, o, .3, .06, 'rubble', (0, .12))
@@ -125,16 +125,17 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                 if d and abs(s-d['t']*L) < d['width']/2+1.45: continue
                 if shop and edge(s, 2.0) and h > 2.9 and e['ground'][1]-e['ground'][0] < .7 and l['floor']-e['ground'][0] < .9:
                     if d and abs(s-d['t']*L) < d['width']/2+1.7: continue
-                    o = outline('pointed' if pointed else 'round', s, .45, 1.9, 2.25, 3); holes.append(o)
-                    opening(m, f, o, .45, 'ashlar', rect=lambda uv: cell(OPEN['shop'], uv), inner=.75); band(m, f, o, .2, .08, 'ashlar', (0, .08), skipbase=False); awn.append(s); continue
-                if not seen or l['floor']+1.2 < e['ground'][1]: continue
+                    o = outline('pointed' if pointed else 'round', s, .45, 1.9, 2.25, 6); holes.append(o)
+                    opening(m, f, o, .62, 'ashlar', rect=lambda uv: cell(OPEN['shop'], uv), inner=.55); sill(m, f, s, .47, 2.2, 'wood'); band(m, f, o, .2, .08, 'ashlar', (0, .08), skipbase=False); awn.append(s); continue
+                if not seen: continue
                 w, t, y0 = (.62, 1.15, 1.45) if pointed else (.85, .95, 1.15)
+                if reach_up(f, s) > y0-.45: continue
             else: w, t, y0 = (.8, 1.55, .85) if pointed else (.95, 1.15, .9)
             if not edge(s, w) or y+y0+t > f.H-.5: continue
             if st == 'reed': o = outline('rect', s, y+y0, .9, .75)
             elif st == 'timber': o = outline('rect', s, y+y0, w, t)
-            elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 2)
-            else: o = outline('pointed', s, y+y0, w, t, 2)
+            elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 4)
+            else: o = outline('pointed', s, y+y0, w, t, 4)
             holes.append(o); name = dict(dres='win_amber', civic='win_amber', velothi='win_lattice', tile='win_grille', timber='win_grille', reed='louvre', imperial='win_grille')[st]
             if pointed and fl == 0: name = 'fret'
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
@@ -142,7 +143,8 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
                 for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86)
-            if pointed and fl and k % 3 == 1 and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .55: balcony(m, f, s, y+.05)
+            if pointed and fl and k % 2 == (len(mid) > 1) and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .85:
+                balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
     if L > .5: panel(m, f, wall, holes, tint=tint)
     pent = seen and st in ('tile', 'timber') and l['storeys'] > 1 and L > 2.6 and h > 2.7 and np.ptp(e['ground']) < .7
     if pent: pentice(m, f, h-.02); awn = []
@@ -157,7 +159,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
             for s in np.arange(L/2 % .92+.12, L-.3, .92):
-                if s > .4 and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes): stub(m, f, s, y)
+                if s > .4 and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes) and y-reach_up(f, s) > 2.5: stub(m, f, s, y)
     if pointed and l['storeys'] > 1 and L > 3:          # three cut marks, the city's own sign of a counted house
         s = L/2 if len(mid) % 2 == 0 else L/2+(L-.6)/max(bays, 1)/2; y = f.H-1.95
         for dx, dy in ((0, .3), (-.24, 0), (.24, 0)):
@@ -175,6 +177,11 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
         rail(m, f, 0, L, f.H-.1, .16)
 
 
+def reach_up(f, s):
+    """How high the street stands against this face at s, above its floor."""
+    q = f.at(s, 0., .3); return float(plan.G(*q[:2]))-q[2]
+
+
 def stub(m, f, s, y, w=.17, d=.38):
     """End of a floor beam: front, top, soffit and cheeks."""
     A = [f.at(s+i*w/2, y+j*w/2, d) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; B = [f.at(s+i*w/2, y+j*w/2, -.02) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; m.quad('wood', *A, [(0, .02), (.08, .02), (.08, .09), (0, .09)], .8)
@@ -184,7 +191,7 @@ def stub(m, f, s, y, w=.17, d=.38):
 def pentice(m, f, y, d=1.25, drop=.5):
     """A tiled lean-to over the ground floor: slope, eave board, rafter ends and brackets."""
     L = f.L; a, b, c, e = f.at(-.04, y-drop, d), f.at(L+.04, y-drop, d), f.at(L+.04, y+.12, .02), f.at(-.04, y+.12, .02); k = 2.4; m.quad('tile', a, b, c, e, [(0, 0), (L/k, 0), (L/k, d*1.1/k), (0, d*1.1/k)], [1, 1, .7, .7]); lo = np.array([0, 0, .13])
-    m.quad('wood', a-lo, b-lo, b, a, [(0, .5), (L/2, .5), (L/2, .56), (0, .56)], .85); m.quad('wood', e-lo, c-lo, b-lo, a-lo, None, .5)
+    m.quad('wood', a-lo, b-lo, b, a, [(0, .5), (L/2, .5), (L/2, .56), (0, .56)], .85); m.quad('wood', e-lo, c-lo, b-lo, a-lo, None, .8)
     for q, g in (((a, e), 1), ((b, c), -1)): r = [q[1]-lo*4, q[0]-lo, q[0], q[1]]; m.quad('wood', *(r if g > 0 else r[::-1]), None, .75)
     for s in np.arange(.3, L-.1, .62): m.beam('wood', f.at(s, y-.1, 0), f.at(s, y-drop-.17, d+.09), .1, .14, .8, (.02, .08), True)
     n = max(1, round(L/2.4))
@@ -251,7 +258,7 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         for i in range(n):
             j = (i+1) % n; m.quad('plaster', [*I[j], deck], [*I[i], deck], [*I[i], top], [*I[j], top], None, colour*.8)
             m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], strip_uv(T, i, 'blue' if r2 else 'wine'), 1.)
-        m.poly('flags', np.column_stack((I, np.full(n, deck))), None, np.array([[1., .74, .60], [.98, .86, .72], [1., .66, .54]][sum(map(ord, l['id'])) % 3]))
+        m.poly('ashlar', np.column_stack((I, np.full(n, deck))), None, np.array([[1., .74, .60], [.98, .86, .72], [1., .66, .54]][sum(map(ord, l['id'])) % 3]))
         if not coarse:
             a, b = TRIM['wine'][:2]; ringstrip(m, T, top-.42, top-.04, .07, 'trim', (a, b), street)
             if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)
