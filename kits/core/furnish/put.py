@@ -360,12 +360,15 @@ class Room:
         near = self.stands(d, spot, half, hs, us)
         level = self.face(d, spot, half, us, near)
         want = -x0 + .01 + max(free, 0) * v
+<<<<<<< ours
         shut = []                                      # a window is no wall to hang a thing on
         for q in (self.record.get('windows') or []) if 'hung' in w else []:
             c = np.array(q['at'], float)
             if abs((c - spot)[:2] @ d - level) < .5 and abs(c[2] - spot[2] - (hs[0] + hs[-1]) / 2) < (q['size'][1] + hs[-1] - hs[0]) / 2:
                 u = float((c - spot)[:2] @ t)
                 shut.append((u - q['size'][0] / 2 - .03, u + q['size'][0] / 2 + .03))
+=======
+>>>>>>> theirs
         hull = None
         for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
             if any(left < b and left + width > a for a, b in shut):
