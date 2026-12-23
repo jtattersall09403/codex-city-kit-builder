@@ -16,6 +16,13 @@ def card(m, c, w, h, yaw=0., tilt=0., name='broad', col=1., two=False, up=None):
     if two: m.quad('leaf', *q[::-1], uv[::-1], C[::-1]*.85, np.broadcast_to(N, (4, 3)))
 
 
+def fold(m, c, w, h, yaw, tilt, name, col, bend=.55):
+    """A leaf card creased down its middle, so it never turns edge-on to the eye."""
+    v = np.array([-math.sin(yaw)*math.sin(tilt), math.cos(yaw)*math.sin(tilt), math.cos(tilt)])*h; c = np.asarray(c, float); a, b, d, e = LEAF[name]; mid = (a+d)/2
+    for g, cell_ in ((-1, (a, b, mid, e)), (1, (mid, b, d, e))):
+        u = np.array([math.cos(yaw+g*bend), math.sin(yaw+g*bend), 0])*w/2; q = [c-u, c, c+v, c-u+v] if g < 0 else [c, c+u, c+u+v, c+v]; N = np.array([-math.sin(yaw), math.cos(yaw), 0])*.25+[0, 0, .9]; m.quad('leaf', *q, cell(cell_, SQ), np.array([.55, .55, 1., 1.])*col, np.broadcast_to(N, (4, 3)))
+
+
 def clump(m, c, r, h, n, name, rng, col=1., flat=.0):
     for k in range(n): a = k*math.pi/n+rng.uniform(-.3, .3); q = np.array(c)+[*(rng.uniform(-r, r, 2)*.25), 0]; card(m, q, r*2*rng.uniform(.85, 1.1), h*rng.uniform(.85, 1.1), a, rng.uniform(-.2, .2)+flat, name, col*rng.uniform(.85, 1.))
 
@@ -42,7 +49,7 @@ def tree(H=5., R=2.4, seed=1, name='canopy', cards=12, trunk=.24):
     for i in range(n):
         a = a0+i*math.tau/(n-1); d = R*r.uniform(.5, .66) if i < n-1 else R*.12; z = H*(r.uniform(.66, .78) if i < n-1 else .9); t = np.array([K[0]+math.cos(a)*d, K[1]+math.sin(a)*d, z]); h = K+(t-K)*.5+[0, 0, -.12*R]; tube(m, K, h, trunk*.55, trunk*.38, 5, 'bark'); tube(m, h, t, trunk*.38, trunk*.16, 4, 'bark')
         w = R*r.uniform(.42, .56); c = max(3, round(cards/n))
-        for q in range(c): g = q*math.pi/c+r.uniform(-.3, .3); o = r.uniform(-.25, .25, 3)*w; card(m, t+o+[0, 0, -w*.75], w*2.1, w*1.6, g, r.uniform(-.55, .55), name, r.uniform(.72, 1.)*(1. if i % 2 else .9))
+        for q in range(c): g = q*math.pi/c+r.uniform(-.3, .3); o = r.uniform(-.25, .25, 3)*w; fold(m, t+o+[0, 0, -w*.75], w*2.2, w*1.6, g, r.uniform(-.4, .4), name, r.uniform(.72, 1.)*(1. if i % 2 else .9))
     m.solid((0, 0, 1.2), (.5, .5, 2.4)); return m
 
 

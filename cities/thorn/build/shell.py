@@ -172,7 +172,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
         if seen: hang.append(dict(piece=dict(temple='WallLampBowl', plank='WallLampBox', poor='WallLampReed', old='WallLampBowl').get(kind, 'WallLamp') if st != 'reed' else 'WallLampReed', at=f.at(s+d['width']/2+.62, min(2.35, l['storey_m']-.5), .02), yaw=f.yaw()))
     rain = []; bays = max(0, int((L-.9)/(2.9 if st != 'imperial' else 2.7))); mid = [L/2+(k-(bays-1)/2)*(L-.6)/max(bays, 1) for k in range(bays)]
     if bays == 0 and L > 1.9 and not d: mid = [L/2]
-    awn = []
+    awn = []; box_ = []; fins = []
     for fl in range(l['storeys']):
         y = fl*h; edge = lambda s, w: w/2+.35+LEAN*y < s < L-w/2-.35-LEAN*y
         for k, s in enumerate(mid):
@@ -202,8 +202,11 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             rain.append((s-w/2-.15, s+w/2+.15, y+y0-.12, min(1.7, y+y0-.2))); sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
                 for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86, g)
+            balc = False
             if pointed and fl and k % 2 == (len(mid) > 1) and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .85:
-                balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
+                balc = True; balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
+            if pointed and fl and not balc and edge(s, 1.5) and (sum(map(ord, l['id']))+i+2*k+fl) % 2 == 0 and f.H-(y+y0+t) > 1.35: box_.append((s, y+y0, w, t))
+    for s, y, w, t in box_: lattice(m, f, s, y-.12, w+.34, t+.22)
     if L > .5: aged(m, l, f, wall, holes, tint, [q for q in rain if q[3] > .4])
     pent = seen and st in ('tile', 'timber') and l['storeys'] > 1 and L > 2.6 and h > 2.7 and np.ptp(e['ground']) < .7
     if pent: pentice(m, f, h-.02); awn = []
@@ -218,15 +221,15 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if all(o[:, 1].max() < y-.05 or o[:, 1].min() > y+.4 for o in holes): m.quad('trim', *q, [(0, a_), (L/4, a_), (L/4, b_), (0, b_)], .92)
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
-            fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour)
+            fins.append(s); fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour)
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
             for s in np.arange(L/2 % .7+.12, L-.3, .7):
-                if s > .4 and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes) and y-reach_up(f, s) > 2.5: stub(m, f, s, y)
+                if s > .4 and all(abs(s-q) > .42 for q in fins) and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes) and y-reach_up(f, s) > 2.5: stub(m, f, s, y)
     if pointed and l['storeys'] > 1 and L > 3:          # three cut marks, the city's own sign of a counted house
         s = L/2 if len(mid) % 2 == 0 else L/2+(L-.6)/max(bays, 1)/2; y = f.H-1.95
         for dx, dy in ((0, .3), (-.24, 0), (.24, 0)):
-            if .6 < s < L-.6: m.poly('trim', f.at([s+dx-.15, s+dx+.15, s+dx], [y+dy, y+dy, y+dy+.27], .012), [(0, .945), (.05, .945), (.025, .99)], .8)
+            if .6 < s < L-.6 and all(abs(s-q) > .8 for q in fins): m.poly('trim', f.at([s+dx-.15, s+dx+.15, s+dx], [y+dy, y+dy, y+dy+.27], .012), [(0, .945), (.05, .945), (.025, .99)], .8)
     if st in ('tile', 'timber'):                          # frame: posts, sill and head rails
         x = [0.09, L-.09]+[(a+b)/2 for a, b in zip(mid, mid[1:])]
         y0 = 0 if st == 'timber' else h
@@ -310,6 +313,19 @@ def balcony(m, f, s, y, w=2.1, d=.85):
         for g in (-1, 1): q = [F(x+g*.1, y-.55, 0), F(x+g*.1, y, 0), F(x+g*.1, y, d*.8)]; m.poly('ashlar', q if g < 0 else q[::-1], None, .7)
 
 
+def lattice(m, f, s, y, w, t, d=.46):
+    """A closed box of turned lattice standing out over the street: sill on two brackets, three lit screens, a hood."""
+    a, b = s-w/2, s+w/2; F = lambda x, h, o: f.at(x, h, o); uv = lambda k: cell(OPEN['win_lattice' if t < 1.7 else 'win_amber'], [(0, 0), (k, 0), (k, 1), (0, 1)])
+    m.quad('openings', F(a, y, d), F(b, y, d), F(b, y+t, d), F(a, y+t, d), uv(1.)); m.quad('openings', F(a, y, 0), F(a, y, d), F(a, y+t, d), F(a, y+t, 0), uv(.45), .85); m.quad('openings', F(b, y, d), F(b, y, 0), F(b, y+t, 0), F(b, y+t, d), uv(.45), .85)
+    for x in (a, b, (a+b)/2): m.beam('wood', F(x, y, d), F(x, y+t, d), .075, .075, .9)
+    for h, k in ((y, .15), (y+t*.42, .06), (y+t, .10)):
+        m.beam('wood', F(a-.05, h, d), F(b+.05, h, d), k, k, 1., ends=True); [m.beam('wood', F(x, h, 0), F(x, h, d), k, k, .8) for x in (a, b)]
+    m.quad('wood', F(a, y-.06, 0), F(b, y-.06, 0), F(b, y-.06, d), F(a, y-.06, d), None, .45); e = .12          # floor, then a hipped hood
+    p, q, u, v, g, h = F(a-e, y+t+.03, d+e), F(b+e, y+t+.03, d+e), F(b+e, y+t+.03, 0), F(a-e, y+t+.03, 0), F(a+.12, y+t+.42, .02), F(b-.12, y+t+.42, .02); K = [(0, 0), (.5, 0), (.4, .25), (.1, .25)]
+    m.quad('tile', p, q, h, g, K); m.poly('tile', [q, u, h], K[:3], .85); m.poly('tile', [v, p, g], K[:3], .85); m.quad('wood', v, u, q, p, None, .4)
+    for x in (a+.12, b-.12): m.beam('wood', F(x, y-.62, .03), F(x, y-.08, d-.06), .09, .11, .8, ends=True)
+
+
 def hull(P):
     return np.array(sh.orient_polygons(Polygon(P).convex_hull).exterior.coords)[:-1]
 
@@ -346,7 +362,10 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
-    if kind == 'barrel': pass
+    if kind == 'barrel':          # a glazed ridge between two spires
+        for a, b in ridges(Q, gables, over, sec, top):
+            if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
+        for i in gables: finial(m, Q, i, gables, over, sec, top, st)
 
 
 def finial(m, Q, i, gables, over, sec, top, st):

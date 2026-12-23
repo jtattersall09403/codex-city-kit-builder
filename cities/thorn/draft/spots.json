@@ -225,15 +225,15 @@
   "need": "cardruhn-stall",
   "kind": "stand",
   "at": [
-   208608.8,
-   162624.7,
+   209230.05,
+   163497.36,
    168.0
   ],
-  "turn": 0.0,
+  "turn": 2.61799,
   "for": "Ervyn behind his counter",
   "metres": [
-   -65.25,
-   -116.25,
+   -56.38,
+   -103.78,
    2.4
   ]
  },
@@ -242,15 +242,15 @@
   "need": "cardruhn-stall",
   "kind": "thing",
   "at": [
-   208524.8,
-   162568.7,
+   209274.8,
+   163587.85,
    168.0
   ],
-  "turn": 0.0,
+  "turn": 2.61799,
   "for": "his strongbox",
   "metres": [
-   -66.45,
-   -117.05,
+   -55.74,
+   -102.49,
    2.4
   ]
  },
@@ -259,15 +259,15 @@
   "need": "cardruhn-stall",
   "kind": "stand",
   "at": [
-   208608.8,
-   162936.2,
+   209385.8,
+   163227.59,
    168.0
   ],
-  "turn": 3.14159,
+  "turn": 5.75959,
   "for": "the clear floor where the spell is shown; at least 5 by 5 m clear",
   "metres": [
-   -65.25,
-   -111.8,
+   -54.15,
+   -107.64,
    2.4
   ]
  },

@@ -142,7 +142,7 @@ def build():
         u = unary_union(gs).difference(pool if mat == 'flags' else Polygon())
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(.4)) if p.area > 4]) & g
-            floor(m, g.difference(s), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
+            floor(m, g.difference(s.buffer(-.3)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
     m, h = ascent(); out['ClaimsStair'] = m
