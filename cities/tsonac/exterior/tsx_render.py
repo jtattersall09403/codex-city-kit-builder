@@ -1,0 +1,139 @@
+"""blender -b -P tsx_render.py -- OUTDIR VIEW[,VIEW] [width] [samples] [clay] [dusk]
+Every render shows the exported triangles, game-size maps and vertex colours; only the light is Blender's."""
+import bpy, sys, json, os
+from math import atan, radians
+from pathlib import Path
+import numpy as np
+from mathutils import Vector
+args = sys.argv[sys.argv.index('--') + 1:]
+out, views = Path(args[0]), args[1].split(',')
+W = int(args[2]) if len(args) > 2 else 1280
+SPP = int(args[3]) if len(args) > 3 else 24
+clay, dusk = 'clay' in args, 'dusk' in args
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2] / 'work/ts'
+bpy.ops.wm.read_factory_settings(use_empty=True)
+S = bpy.context.scene
+data = np.load(ROOT / (os.environ.get('SCENE', 'scene') + '.npz'))
+M = ROOT / 'maps'
+
+
+def material(name, group):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    b = N['Principled BSDF']
+    if name == 'water':
+        b.inputs['Base Color'].default_value = (.012, .035, .032, 1)
+        b.inputs['Roughness'].default_value = .06
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 160; n.inputs['Detail'].default_value = 4
+        u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .10; u.inputs['Distance'].default_value = .3
+        L.new(n.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
+        return mat
+    vc = N.new('ShaderNodeVertexColor'); vc.layer_name = 'C'
+    mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1
+    L.new(vc.outputs[0], mul.inputs[7])
+    L.new(mul.outputs[2], b.inputs['Base Color'])
+    file = M / f'{name}.png'
+    if clay:
+        mul.inputs[6].default_value = (.55, .53, .5, 1)
+        b.inputs['Roughness'].default_value = .9
+    if file.exists() and not (clay and name not in ('vine', 'leaf', 'blade')):
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(file))
+        L.new(t.outputs[0], mul.inputs[6])
+        if name in ('vine', 'leaf', 'blade'):
+            c = N.new('ShaderNodeMath'); c.operation = 'GREATER_THAN'; c.inputs[1].default_value = .5
+            L.new(t.outputs[1], c.inputs[0]); L.new(c.outputs[0], b.inputs['Alpha'])
+            b.inputs['Transmission Weight'].default_value = 0
+            b.inputs['Roughness'].default_value = .6
+    elif not clay:
+        mul.inputs[6].default_value = dict(bark=(.10, .075, .05, 1), rock=(.12, .115, .10, 1)).get(name, (.3, .3, .3, 1))
+        b.inputs['Roughness'].default_value = .85
+        if name in ('land', 'rock', 'bark'):
+            n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = dict(land=60, rock=6, bark=14)[name]; n.inputs['Detail'].default_value = 8
+            r = N.new('ShaderNodeValToRGB')
+            cols = dict(land=((.035, .05, .015, 1), (.12, .10, .055, 1)), rock=((.05, .06, .03, 1), (.23, .21, .18, 1)), bark=((.05, .045, .025, 1), (.20, .16, .11, 1)))[name]
+            r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = cols
+            r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .35, .7
+            L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], mul.inputs[6])
+            u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .7; u.inputs['Distance'].default_value = .12
+            L.new(n.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
+    nf = M / f'{name}_n.png'
+    if nf.exists() and not clay:
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(nf)); t.image.colorspace_settings.name = 'Non-Color'
+        t.image.alpha_mode = 'CHANNEL_PACKED'
+        s = N.new('ShaderNodeSeparateColor'); L.new(t.outputs[0], s.inputs[0])
+        inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; L.new(s.outputs[1], inv.inputs[1])
+        c = N.new('ShaderNodeCombineColor'); L.new(s.outputs[0], c.inputs[0]); L.new(inv.outputs[0], c.inputs[1]); L.new(s.outputs[2], c.inputs[2])
+        n = N.new('ShaderNodeNormalMap'); n.uv_map = 'UV'; L.new(c.outputs[0], n.inputs['Color']); L.new(n.outputs[0], b.inputs['Normal'])
+        # specular strength in alpha: wet stone is smoother
+        r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = .1; r.inputs[2].default_value = .9; r.inputs[3].default_value = .82; r.inputs[4].default_value = .26
+        L.new(t.outputs[1], r.inputs[0]); L.new(r.outputs[0], b.inputs['Roughness'])
+    g = M / f'{name}_g.png'
+    if g.exists() and not clay:
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
+        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 2.2
+    return mat
+
+
+for key in data.files:
+    group, name = key.split(':')
+    a = data[key]
+    if clay and group == 'nature' and name in ('leaf', 'blade'):
+        continue
+    n = len(a)
+    f = a.reshape(-1, 11)
+    me = bpy.data.meshes.new(key)
+    me.vertices.add(3 * n); me.loops.add(3 * n); me.polygons.add(n)
+    me.vertices.foreach_set('co', f[:, :3].ravel())
+    me.loops.foreach_set('vertex_index', np.arange(3 * n, dtype='i4'))
+    me.polygons.foreach_set('loop_start', np.arange(0, 3 * n, 3, dtype='i4'))
+    uv = me.uv_layers.new(name='UV')
+    q = f[:, 6:8].copy(); q[:, 1] = 1 - q[:, 1]
+    uv.data.foreach_set('uv', q.ravel().astype('f4'))
+    ca = me.color_attributes.new('C', 'FLOAT_COLOR', 'CORNER')
+    ca.data.foreach_set('color', np.column_stack((f[:, 8:11], np.ones(3 * n))).ravel().astype('f4'))
+    me.update()
+    me.normals_split_custom_set(f[:, 3:6].astype('f4'))
+    ob = bpy.data.objects.new(key, me)
+    S.collection.objects.link(ob)
+    me.materials.append(material(name, group))
+
+w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True
+bg = w.node_tree.nodes['Background']
+sky = w.node_tree.nodes.new('ShaderNodeTexSky')
+sky.sky_type = 'NISHITA'; sky.sun_disc = False
+sky.sun_elevation = radians(4 if dusk else 38); sky.sun_rotation = radians(100)
+sky.air_density = 1.3; sky.dust_density = 2.5
+w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
+bg.inputs[1].default_value = .10 if dusk else .17
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 3.6; sun.color = (1, .88, .70); sun.angle = .02
+so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
+so.rotation_euler = Vector((-.62, .38, -.80)).to_track_quat('-Z', 'Y').to_euler()
+if not clay:
+    for p in json.loads((ROOT / 'lamps.json').read_text()):
+        l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 95; l.color = (1, .56, .22); l.shadow_soft_size = .12
+        o = bpy.data.objects.new('l', l); o.location = p; S.collection.objects.link(o)
+S.render.engine = 'CYCLES'
+S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True
+S.cycles.max_bounces = 5; S.cycles.transparent_max_bounces = 12; S.cycles.use_light_tree = True
+S.cycles.sample_clamp_indirect = 4
+S.render.use_persistent_data = True
+S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
+S.view_settings.exposure = float(os.environ.get('EV', 0))
+S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 90
+cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); S.collection.objects.link(co); S.camera = co
+cam.clip_end = 2000
+V = json.loads((HERE / 'tsx_views.json').read_text())
+for v in views:
+    eye, at, lens = V[v][:3]
+    asp = V[v][3] if len(V[v]) > 3 else 1.5
+    if lens < 0:
+        cam.type = 'ORTHO'; cam.ortho_scale = -lens
+    else:
+        cam.type = 'PERSP'; cam.lens = lens
+    co.location = eye
+    co.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    S.render.resolution_x, S.render.resolution_y = W, round(W / asp)
+    S.render.filepath = str(out / f'{v}.jpg')
+    bpy.ops.render.render(write_still=True)

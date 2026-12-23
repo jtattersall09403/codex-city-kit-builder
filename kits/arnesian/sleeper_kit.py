@@ -1,0 +1,533 @@
+"""The Stone-Sleepers' modular kit: walls, openings, piers, beams, cornices, stairs, gates, copings.
+
+Every part is laid along an edge: `Edge` gives a frame whose X runs along the wall (left to right seen from outside),
+whose -Y looks out and whose Z is up. A house is any polygon; each of its edges takes a front. The parts keep to one
+set of heights so any two meet:
+
+    roof line R        coping and posts stand on it
+    R - .36 .. R       cornice, oversails .24
+    R - .98 .. R - .36 painted frieze, proud .07 (over an open front it is the beam, .74 deep)
+    R - 1.11           red fillet
+    foot + .46         plinth, proud .09
+"""
+from math import atan2, hypot, pi, sin, cos, ceil
+import numpy as np
+from shapely import Polygon, LineString, Point
+from lean import Mesh, axes, Z
+from sleeper_maps import TRIM, CARVE, WOOD
+
+CORNICE, FRIEZE, FILLET, PLINTH = .36, .62, .13, .46
+WALL_T = .5
+DOOR = (1.24, 2.36)          # clear opening
+LEAF = (1.20, 2.32, .09)
+
+
+def stone_uv(row='stone', span=4.):
+    a, b = TRIM.rows[row]
+
+    def uv(f, x, y, w, h, k):
+        # the long way of the stone follows U; the short way stays inside its row
+        k7 = (k * 7.13) % 1
+        if f in 'lr':
+            x += .37
+        if h > (b - a) * 4 and w <= h:
+            x, y, w, h = y, x, h, w
+        t = min(1., (b - a) * 4 / max(h, .01))
+        return (k + x / span, a + (b - a) * min(1, max(0, (y / max(h, 1e-6)) * min(1, h / ((b - a) * 4)) + (k7 * (1 - min(1, h / ((b - a) * 4)))))))
+    return uv
+
+
+STONE1, STONE2, CAP = stone_uv('stone'), stone_uv('stone2'), stone_uv('cap')
+
+
+def row_uv(row, u0=0.):
+    a, b = TRIM.rows[row]
+
+    def uv(f, x, y, w, h, k):
+        return (u0 + x / 4, b + (a - b) * min(1, max(0, y / h)))
+    return uv
+
+
+def carve_quad(m, name, o, A, w, h, y=0., rgb=None, flip=False):
+    """A carved panel w x h standing on o in frame A, facing -Y at depth y."""
+    x0, y0, x1, y1 = [v / 8 for v in CARVE[name]]
+    if flip:
+        x0, x1 = x1, x0
+    p = np.array(((-w / 2, y, 0), (w / 2, y, 0), (w / 2, y, h), (-w / 2, y, h)))
+    m.poly('carve', p @ A.T + o, ((x0, y1), (x1, y1), (x1, y0), (x0, y0)), A @ (0, -1, 0), rgb)
+
+
+class Edge:
+    def __init__(self, a, b, z=0.):
+        self.a, self.b = np.asarray(a, float), np.asarray(b, float)
+        d = self.b - self.a
+        self.len = hypot(*d)
+        self.d = d / self.len
+        self.yaw = atan2(d[1], d[0])
+        self.A = axes(self.yaw)
+        self.z = z
+
+    def at(self, x, y=0., z=0.):
+        """x along, y inwards, z absolute."""
+        return np.array((*(self.a + self.d * x + np.array((-self.d[1], self.d[0])) * y), z))
+
+
+def quad(m, mat, E, x0, x1, z0, z1, y=0., rgb=None, span=4., cols=None):
+    """Wall face with world-metre UVs, so courses run through every joint."""
+    if x1 - x0 < 1e-3 or z1 - z0 < 1e-3:
+        return
+    u0 = (E.a @ E.d) / span
+    p = [E.at(x0, y, z0), E.at(x1, y, z0), E.at(x1, y, z1), E.at(x0, y, z1)]
+    m.poly(mat, p, [(u0 + x / span, -z / span) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], E.A @ (0, -1, 0), cols if cols is not None else rgb)
+
+
+def damp(z, foot):
+    """Base courses are darker and greener than the wall above."""
+    t = min(1, max(0, (z - foot) / 1.5))
+    return np.array((.70, .72, .60)) * (1 - t) + np.array((1., 1., 1.)) * t
+
+
+def wall(m, E, z0, z1, openings=(), foot=None, mat='wall', y=0., wet=None):
+    """A wall face from z0 to z1 with rectangular openings (x0, x1, z0, z1). Damp climbs from foot."""
+    foot = z0 if foot is None else foot
+    xs = sorted({0., E.len, *[v for o in openings for v in o[:2]]})
+    zs = {z0, z1, *[v for o in openings for v in o[2:4]]}
+    if not m.lod:
+        for d in (.7, 1.6):
+            if z0 < foot + d < z1 - .3:
+                zs.add(foot + d)
+        n = ceil(E.len / 3.4)
+        xs = sorted(set(xs) | {E.len * i / n for i in range(1, n)})
+    zs = sorted(zs)
+    for a, b in zip(zs, zs[1:]):
+        run = None
+        for i, j in zip(xs, xs[1:]):
+            c = ((i + j) / 2, (a + b) / 2)
+            if any(o[0] < c[0] < o[1] and o[2] < c[1] < o[3] for o in openings) or j - i < 1e-4:
+                continue
+            k = [damp(a, foot), damp(a, foot), damp(b, foot), damp(b, foot)]
+            quad(m, 'wallwet' if (wet is not None and b <= wet + .01) else mat, E, i, j, a, b, y, cols=np.array(k))
+    for o in openings:
+        reveal(m, E, *o[:4], y=y)
+
+
+def reveal(m, E, x0, x1, z0, z1, depth=.42, y=0., sill=True):
+    A = E.A
+    a, b = TRIM.rows['stone']
+    for x, s in ((x0, 1), (x1, -1)):
+        p = [E.at(x, y, z0), E.at(x, y + depth, z0), E.at(x, y + depth, z1), E.at(x, y, z1)]
+        uv = [(z0 / 4, a), (z0 / 4, b), (z1 / 4, b), (z1 / 4, a)]
+        if s < 0:
+            p, uv = p[::-1], uv[::-1]
+        m.poly('trim', p, uv, A @ (s, 0, 0), .8)
+    p = [E.at(x0, y, z1), E.at(x0, y + depth, z1), E.at(x1, y + depth, z1), E.at(x1, y, z1)]
+    m.poly('trim', p, [(x0 / 4, a), (x0 / 4, b), (x1 / 4, b), (x1 / 4, a)], (0, 0, -1), .7)
+    if sill:
+        p = [E.at(x0, y, z0), E.at(x1, y, z0), E.at(x1, y + depth, z0), E.at(x0, y + depth, z0)]
+        m.poly('trim', p, [(x0 / 4, a), (x1 / 4, a), (x1 / 4, b), (x0 / 4, b)], (0, 0, 1))
+
+
+def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd', jit=.012, chamfer=.035, y=0., rgb=None, ends=True):
+    """A run of real stones along an edge. Their joints and heights differ, so the line is never ruled."""
+    L = x1 - x0
+    if L < .05:
+        return
+    if m.lod:
+        n = 1
+    else:
+        n = max(1, round(L / (sum(lens) / 2)))
+    cut = [x0 + L * i / n for i in range(n + 1)]
+    for i in range(1, n):
+        cut[i] += m.r.uniform(-.14, .14) * L / n
+    for i, (a, b) in enumerate(zip(cut, cut[1:])):
+        dz = 0 if m.lod else m.r.uniform(-1, 1) * jit
+        dy = 0 if m.lod else m.r.uniform(-1, 1) * jit
+        hd = hide + ('' if (i == 0 and ends) else 'l') + ('' if (i == n - 1 and ends) else 'r')
+        t = 1. if m.lod else m.r.uniform(.90, 1.07)
+        m.block('trim', E.at((a + b) / 2, y + depth / 2 - proud + dy, z), E.A, (b - a - (0 if m.lod else .008), depth, h + dz), uv, chamfer, jit * .8, hd,
+                rgb=np.full(3, t) if rgb is None else np.asarray(rgb) * t)
+
+
+def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None):
+    """A flat painted strip standing proud of the wall."""
+    a, b = TRIM.rows[row]
+    u0 = (E.a @ E.d) / 4 if u0 is None else u0
+    f = y - proud
+    p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
+    m.poly('trim', p, [(u0 + x0 / 4, b), (u0 + x1 / 4, b), (u0 + x1 / 4, a), (u0 + x0 / 4, a)], E.A @ (0, -1, 0), rgb)
+    if bottom and proud > .03:
+        s, t = TRIM.rows['stone']
+        p = [E.at(x0, y, z), E.at(x1, y, z), E.at(x1, f, z), E.at(x0, f, z)]
+        m.poly('trim', p, [(x0 / 4, s), (x1 / 4, s), (x1 / 4, s + proud / 4), (x0 / 4, s + proud / 4)], (0, 0, -1), .75)
+    if ends:
+        for x, sg in ((x0, -1), (x1, 1)):
+            p = [E.at(x, y, z), E.at(x, f, z), E.at(x, f, z + h), E.at(x, y, z + h)]
+            uv = [(u0, b), (u0 + proud / 4, b), (u0 + proud / 4, a), (u0, a)]
+            if sg > 0:
+                p, uv = p[::-1], uv[::-1]
+            m.poly('trim', p, uv, E.A @ (sg, 0, 0), rgb)
+
+
+def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
+    """Cornice, frieze and fillet at the head of a wall. ext lets the cornice return round a convex corner."""
+    x1 = E.len if x1 is None else x1
+    if frieze == 'frieze':
+        band(m, E, x0 - ext0 * .07, x1 + ext1 * .07, R - CORNICE - FRIEZE, FRIEZE, 'frieze', .07, y)
+        band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, R - CORNICE - FRIEZE - FILLET, FILLET, 'red', .11, y)
+        low = R - CORNICE
+    else:
+        h = .34
+        band(m, E, x0 - ext0 * .06, x1 + ext1 * .06, R - CORNICE - h, h, frieze, .06, y)
+        low = R - CORNICE
+    course(m, E, x0 - ext0 * .24, x1 + ext1 * .24, low, CORNICE, .24, .62, CAP, y=y, lens=(.9, 1.7))
+
+
+def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.34, y=.02, hit=True):
+    x1 = E.len if x1 is None else x1
+    if x1 - x0 < .3:
+        return
+    course(m, E, x0, x1, z - .02, h, 0, t, STONE2, (.8, 1.7), 'd', y=y + .10, jit=.02)
+    if posts:
+        n = max(1, round((x1 - x0) / 4.6))
+        for i in range(n + 1):
+            x = x0 + .22 + (x1 - x0 - .44) * i / n
+            post(m, E.at(x, y + .10 + t / 2, z - .02), E.A, h + .30)
+    if hit:
+        m.hit(E.at((x0 + x1) / 2, y + .10 + t / 2, z + h / 2), (x1 - x0, t, h), axes=E.A)
+
+
+def post(m, o, A, h=.8, w=.42):
+    m.block('trim', o, A, (w, w, h - .16), STONE1, .03, .012, 'du', taper=.012)
+    m.block('trim', o + Z * (h - .17), A, (w + .09, w + .09, .17), CAP, .035, .012, 'd')
+
+
+def pier(m, o, A, h, w=.84, carved=None, hit=True):
+    """A battered pier of single stones: foot, shaft, painted necking, broad capital."""
+    r = m.r
+    if m.lod:
+        m.block('trim', o, A, (w, w, h), STONE1, hide='du')
+        return
+    m.block('trim', o, A, (w + .24, w + .24, .26), STONE2, .035, .015, 'd')
+    m.block('trim', o + Z * .26, A, (w + .10, w + .10, .20), CAP, .03, .012, 'd')
+    body = h - .46 - .20 - .34
+    n = max(3, round(body / .52))
+    z = .46
+    for i in range(n):
+        hh = body / n
+        t = 1 - .13 * (i + .5) / n
+        s = r.uniform(-.012, .012)
+        m.block('trim', o + A @ (s, r.uniform(-.012, .012), z), A, (w * t + r.uniform(-.015, .015), w * t + r.uniform(-.015, .015), hh), STONE1, .024, .010, 'du', taper=.006,
+                rgb=np.full(3, r.uniform(.88, 1.08)))
+        z += hh
+    for f in range(4):
+        B = A @ axes(f * pi / 2)
+        E = Edge((o + B @ (-w * .47, -w * .47, 0))[:2], (o + B @ (w * .47, -w * .47, 0))[:2])
+        band(m, E, 0, E.len, o[2] + z, .20, 'fret', .0, ends=False, bottom=False)
+        if carved:
+            carve_quad(m, carved, o + Z * .62, B, w * .66, min(1.5, body * .72), y=-w * .475)
+    m.block('trim', o + Z * (z + .20), A, (w + .16, w + .16, .34), CAP, .045, .015, '')
+    if hit:
+        m.hit(o + Z * h / 2, (w + .06, w + .06, h), axes=A)
+
+
+def beam(m, E, R, x0, x1, deep=.74, ext0=0., ext1=0.):
+    """The painted beam over an open front, with its soffit."""
+    crown(m, E, R, x0, x1, ext0=ext0, ext1=ext1)
+    z = R - CORNICE - FRIEZE - FILLET
+    a, b = TRIM.rows['stone2']
+    p = [E.at(x0, 0, z), E.at(x0, deep, z), E.at(x1, deep, z), E.at(x1, 0, z)]
+    m.poly('trim', p, [(x0 / 4, a), (x0 / 4, b), (x1 / 4, b), (x1 / 4, a)], (0, 0, -1), .7)
+    p = [E.at(x1, deep, z), E.at(x0, deep, z), E.at(x0, deep, R - .3), E.at(x1, deep, R - .3)]
+    m.poly('trim', p, [(x1 / 4, b), (x0 / 4, b), (x0 / 4, a), (x1 / 4, a)], E.A @ (0, 1, 0), .8)
+    m.hit(E.at((x0 + x1) / 2, deep / 2, (z + R) / 2), (x1 - x0, deep, R - z), axes=E.A)
+
+
+def frame(m, E, x, z, w, h, style='door'):
+    """Stone surround of an opening centred at x: jamb stones and a long lintel."""
+    j = .30 if style == 'door' else .20
+    pr = .10 if style == 'door' else .07
+    if m.lod:
+        return
+    for s in (-1, 1):
+        n = 3 if style == 'door' else 2
+        for i in range(n):
+            ww = j + (.10 if i % 2 == 0 and style == 'door' else 0)
+            m.block('trim', E.at(x + s * (w / 2 + ww / 2), .06 - pr / 2, z + h * i / n), E.A, (ww, pr + .12, h / n), STONE1, .02, .008, 'bdu', rgb=np.full(3, m.r.uniform(.94, 1.1)))
+    L = w + 2 * j + .34
+    m.block('trim', E.at(x, .06 - pr / 2 - .02, z + h), E.A, (L, pr + .17, .34 if style == 'door' else .24), CAP, .03, .01, 'b')
+    if style == 'door':
+        band(m, E, x - L / 2 + .06, x + L / 2 - .06, z + h + .345, .20, 'fret', .06)
+    else:
+        m.block('trim', E.at(x, .02 - pr / 2, z - .12), E.A, (w + .34, pr + .16, .13), CAP, .025, .008, 'b')
+
+
+def door_leaf(m):
+    """The city's own leaf: five upright boards under two carved stone-headed straps. Origin at the hinge foot, opening along +X."""
+    w, h, t = LEAF
+    a, b = [v / 2 for v in WOOD['board0']]
+    n = 5
+    for i in range(n):
+        x0 = w * i / n
+        y0, y1 = [v / 2 for v in WOOD['board%d' % (i % 4)]]
+        for y, s in ((-t / 2, -1), (t / 2, 1)):
+            p = [(x0, y, 0), (x0 + w / n, y, 0), (x0 + w / n, y, h), (x0, y, h)]
+            uv = [(i * .3, y0), (i * .3, y1), (i * .3 + h / 2, y1), (i * .3 + h / 2, y0)]
+            if s > 0:
+                p, uv = p[::-1], uv[::-1]
+            m.poly('wood', p, uv, (0, s, 0), .72)
+    for x, s in ((0, -1), (w, 1)):
+        p = [(x, -t / 2 * -s, 0), (x, t / 2 * -s, 0), (x, t / 2 * -s, h), (x, -t / 2 * -s, h)]
+        m.poly('wood', p, [(0, a), (0, a + .04), (h / 2, a + .04), (h / 2, a)], (s, 0, 0), .6)
+    for z in (.34, 1.16, 1.95):
+        for s in (-1, 1):
+            A = axes(0 if s < 0 else pi)
+            m.block('wood', np.array((w / 2, s * (t / 2 + .012), z)), A, (w - .06, .03, .15), lambda f, x, y, ww, hh, k: (x / 2 + k, (WOOD['beam'][0] + .04 + y) / 2), .008, 0, 'b', rgb=(.6, .55, .5))
+    m.hit((w / 2, 0, h / 2), (w, t, h))
+    return m
+
+
+def door(m, E, x, z, leafs, name, w=None, h=None):
+    """An opening made for its leaf. Records the leaf's placement."""
+    w, h = w or DOOR[0], h or DOOR[1]
+    frame(m, E, x, z, w, h)
+    p = E.at(x - LEAF[0] / 2, .30, z + .02)
+    leafs.append(dict(name=name, pos=p, yaw=E.yaw, wall=(E.a.tolist(), E.b.tolist()), x=x, sill=z))
+    # the reveal ends on dark stone behind the leaf
+    p = [E.at(x - w / 2, .42, z), E.at(x + w / 2, .42, z), E.at(x + w / 2, .42, z + h), E.at(x - w / 2, .42, z + h)]
+    a, b = TRIM.rows['stone2']
+    m.poly('trim', p, [(0, b), (w / 4, b), (w / 4, a), (0, a)], E.A @ (0, -1, 0), .16)
+
+
+def window(m, E, x, z, w, h, lit=True):
+    frame(m, E, x, z, w, h, 'window')
+    p = [E.at(x - w / 2, .26, z), E.at(x + w / 2, .26, z), E.at(x + w / 2, .26, z + h), E.at(x - w / 2, .26, z + h)]
+    u = m.r.random()
+    m.poly('glow', p, [(u, h / 1), (u + w / 1, h / 1), (u + w / 1, 0), (u, 0)], E.A @ (0, -1, 0))
+
+
+def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.9):
+    """A sloped stair cheek from a (foot) to b (head), ending on square posts."""
+    E = Edge(a, b)
+    s0, s1 = TRIM.rows['cap']
+    r0, r1 = TRIM.rows['stone2']
+    n = 1 if m.lod else max(1, round(E.len / 1.5))
+    for i in range(n):
+        x0, x1 = E.len * i / n, E.len * (i + 1) / n
+        z0, z1 = za + (zb - za) * i / n + rise, za + (zb - za) * (i + 1) / n + rise
+        if not m.lod:
+            z0 += m.r.uniform(-.012, .012); z1 += m.r.uniform(-.012, .012)
+        t = np.full(3, 1. if m.lod else m.r.uniform(.9, 1.08))
+        g = .006 if not m.lod else 0
+        up = np.array((-(z1 - z0) / (x1 - x0), 0, 1)); up /= np.linalg.norm(up)
+        for y, s in ((-w / 2, -1), (w / 2, 1)):
+            p = [E.at(x0 + g, y, z0 - rise - down), E.at(x1 - g, y, z1 - rise - down), E.at(x1 - g, y, z1 - .04), E.at(x0 + g, y, z0 - .04)]
+            uv = [(x0 / 4, r1), (x1 / 4, r1), (x1 / 4, r0), (x0 / 4, r0)]
+            if s > 0:
+                p, uv = p[::-1], uv[::-1]
+            m.poly('trim', p, uv, E.A @ (0, s, 0), t * .92)
+            q = [E.at(x0 + g, y, z0 - .04), E.at(x1 - g, y, z1 - .04), E.at(x1 - g, y - s * .04, z1), E.at(x0 + g, y - s * .04, z0)]
+            uv = [(x0 / 4, s1), (x1 / 4, s1), (x1 / 4, s1 - .02), (x0 / 4, s1 - .02)]
+            ns = np.array([(0, s, 0), (0, s, 0), up, up], float) @ E.A.T
+            if s > 0:
+                q, uv, ns = q[::-1], uv[::-1], ns[::-1]
+            m.poly('trim', q, uv, ns, t)
+        p = [E.at(x0 + g, -w / 2 + .04, z0), E.at(x1 - g, -w / 2 + .04, z1), E.at(x1 - g, w / 2 - .04, z1), E.at(x0 + g, w / 2 - .04, z0)]
+        m.poly('trim', p, [(x0 / 4, s1), (x1 / 4, s1), (x1 / 4, s0), (x0 / 4, s0)], E.A @ up, t)
+    if posts[0]:
+        post(m, E.at(.05, 0, za - .1), E.A, rise + .55, w + .12)
+    if posts[1]:
+        post(m, E.at(E.len - .05, 0, zb - .1), E.A, rise + .55, w + .12)
+    if hit:
+        c = (E.at(0, 0, za) + E.at(E.len, 0, zb)) / 2 + Z * (rise / 2 - .2)
+        L = hypot(E.len, zb - za)
+        X = np.array((*(E.d * E.len / L), (zb - za) / L))
+        Y = np.array((-E.d[1], E.d[0], 0))
+        m.hit(c, (L, w, rise + .4), axes=np.stack((X, Y, np.cross(X, Y)), 1))
+
+
+def stair(m, area, origin, up, z0, z1, n, going=.29, mat='trim'):
+    """Treads and risers clipped to a polygon, both from one strip of the sheet. Walks on one ramp."""
+    from shapely import constrained_delaunay_triangles
+    from shapely.geometry.polygon import orient
+    u = np.array(up); t = np.array((-u[1], u[0])); o = np.array(origin)
+    a, b = TRIM.rows['stair']
+    H = _strip = b - a
+    rise = (z1 - z0) / n
+    nose = a + H * .30 / .47
+    q = np.array(area.exterior.coords)[:, :2] - o
+    lo, hi = (q @ t).min() - 1, (q @ t).max() + 1
+    step = 1 if not m.lod else max(1, n // (4 if m.lod == 1 else 2))
+    for i in range(0, n, step):
+        k = min(step, n - i)
+        g = going * k
+        s0 = going * i
+        quad_ = Polygon([tuple(o + u * s + t * v) for s, v in ((s0, lo), (s0 + g, lo), (s0 + g, hi), (s0, hi))])
+        part = area.intersection(quad_)
+        z = z0 + rise * (i + k)
+        tone = 1. if m.lod else m.r.uniform(.92, 1.06)
+        for c in getattr(part, 'geoms', [part]):
+            if c.geom_type != 'Polygon' or c.area < 1e-4:
+                continue
+            for tri in constrained_delaunay_triangles(c).geoms:
+                p = np.array(orient(tri).exterior.coords)[:3, :2]
+                uv = [((x - o) @ t / 4 + i * .23, nose + (a - nose) * ((x - o) @ u - s0) / g) for x in p]
+                m.poly(mat, np.column_stack((p, np.full(3, z))), uv, (0, 0, 1), tone)
+        line = LineString([tuple(o + u * (s0 + .001) + t * v) for v in (lo, hi)]).intersection(area)
+        for c in getattr(line, 'geoms', [line]):
+            if c.geom_type != 'LineString' or c.length < .02:
+                continue
+            (x0, y0), (x1, y1) = c.coords[0], c.coords[-1]
+            v0, v1 = (np.array((x0, y0)) - o) @ t, (np.array((x1, y1)) - o) @ t
+            if v0 < v1:
+                v0, v1 = v1, v0
+            A_, B_ = o + u * s0 + t * v0, o + u * s0 + t * v1
+            # an uneven nosing stands 15 mm proud of the riser
+            m.poly(mat, [(*A_, z - rise * k), (*B_, z - rise * k), (*B_, z), (*A_, z)],
+                   [(v0 / 4 + i * .23, b), (v1 / 4 + i * .23, b), (v1 / 4 + i * .23, nose), (v0 / 4 + i * .23, nose)], (-u[0], -u[1], 0), tone * .96)
+    # collision: one ramp through the nosings
+    mid = [v for v in (lo + 1, hi - 1)]
+    L = going * n
+    A0 = np.stack((np.array((*u * L, z1 - z0)) / hypot(L, z1 - z0), np.array((*t, 0)), np.cross(np.array((*u * L, z1 - z0)) / hypot(L, z1 - z0), (*t, 0))), 1)
+    c = np.array((*(o + u * L / 2 + t * (mid[0] + mid[1]) / 2), (z0 + z1) / 2 + rise * .5))
+    m.hit(c - A0[:, 2] * .15, (hypot(L, z1 - z0), mid[1] - mid[0], .3), axes=A0)
+
+
+def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
+    """A road arch: two battered watch piers with a lamp slot, a painted neck and a bowed lintel carved with the eye."""
+    A = axes(yaw)
+    for s in (-1, 1):
+        c = o + A @ (s * (clear / 2 + w / 2), 0, 0)
+        if m.lod:
+            m.block('trim', c, A, (w, w * 1.02, h), STONE1, hide='d', taper=.14)
+            continue
+        m.block('trim', c - Z * .3, A, (w + .5, w + .5, .72), STONE2, .05, .02, 'd')
+        m.block('trim', c + Z * .42, A, (w + .24, w + .24, .3), CAP, .04, .015, 'd')
+        z, n = .72, 7
+        for i in range(n):
+            t = 1 - .24 * i / n
+            m.block('trim', c + A @ (0, 0, z), A, (w * t, w * t * 1.05, (h - 1.72) / n), STONE1 if i % 2 else STONE2, .032, .016, 'du', taper=.02, rgb=np.full(3, m.r.uniform(.86, 1.06)))
+            z += (h - 1.72) / n
+        t = .80
+        for f in range(4):
+            B = A @ axes(f * pi / 2)
+            carve_quad(m, 'fretpanel' if f % 2 else 'medal', c + Z * z, B, w * t, .98, y=-w * t / 2)
+            if f in (0, 2):
+                carve_quad(m, 'pierA' if s > 0 else 'pierB', c + Z * 1.0, B, .62, 1.5, y=-w * .5)
+        m.block('trim', c + Z * (h - .02), A, (w + .12, w + .22, .34), CAP, .05, .015, '')
+        m.hit(c + Z * h / 2, (w, w * 1.02, h), axes=A)
+    # bowed lintel in seven stones
+    L = clear + 2 * w + .5
+    n = 1 if m.lod else 9
+    x0, y0, x1, y1 = [v / 8 for v in CARVE['lintel']]
+    zb = h + .32
+    top = lambda x: zb + 1.0 + .42 * cos(min(1, abs(x) / (L / 2)) * pi / 2) ** .8
+    d = .62
+    xs = np.linspace(-L / 2, L / 2, n + 1)
+    a, b = TRIM.rows['cap']
+    for p, q in zip(xs, xs[1:]):
+        for s in (-1, 1):
+            pts = np.array(((p, s * d, zb), (q, s * d, zb), (q, s * d, top(q)), (p, s * d, top(p))))
+            uv = [(x0 + (x1 - x0) * (x / L + .5), v) for x, v in ((p, y1), (q, y1), (q, y0), (p, y0))]
+            if s > 0:
+                pts, uv = pts[::-1], uv[::-1]
+            m.poly('carve', pts @ A.T + o, uv, A @ (0, s, 0))
+        # coping stones follow the bow
+        r = .30
+        e = .16
+        up = np.array((-(top(q) - top(p)) / (q - p), 0, 1)); up /= np.linalg.norm(up)
+        P = np.array(((p, -d - e, top(p)), (q, -d - e, top(q)), (q, d + e, top(q)), (p, d + e, top(p))))
+        j = 0 if m.lod else m.r.uniform(-.015, .02)
+        m.poly('trim', (P + (0, 0, r + j)) @ A.T + o, [(p / 4, b), (q / 4, b), (q / 4, a), (p / 4, a)], A @ up)
+        for s in (-1, 1):
+            y = s * (d + e)
+            F = np.array(((p, y, top(p)), (q, y, top(q)), (q, y, top(q) + r + j), (p, y, top(p) + r + j)))
+            uv = [(p / 4, b), (q / 4, b), (q / 4, a + .04), (p / 4, a + .04)]
+            G = np.array(((p, s * d, top(p)), (q, s * d, top(q)), (q, y, top(q)), (p, y, top(p))))
+            gv = [(p / 4, b), (q / 4, b), (q / 4, b - .02), (p / 4, b - .02)]
+            if s > 0:
+                F, uv, G, gv = F[::-1], uv[::-1], G[::-1], gv[::-1]
+            m.poly('trim', F @ A.T + o, uv, A @ (0, s, 0))
+            m.poly('trim', G @ A.T + o, gv, -(A @ up), .7)
+    a, b = TRIM.rows['stone2']
+    P = np.array(((-L / 2, -d, zb), (-L / 2, d, zb), (L / 2, d, zb), (L / 2, -d, zb)))
+    m.poly('trim', P @ A.T + o, [(0, a), (0, b), (L / 4, b), (L / 4, a)], (0, 0, -1), .7)
+    for s in (-1, 1):
+        x = s * L / 2
+        P = np.array(((x, -d * -s, zb), (x, d * -s, zb), (x, d * -s, top(x) + .3), (x, -d * -s, top(x) + .3)))
+        P = P if s < 0 else P
+        m.poly('trim', P @ A.T + o, [(0, b), (.3, b), (.3, a), (0, a)], A @ (s, 0, 0))
+    m.hit(o + Z * (zb + .7), (L, 2 * d, 1.4), axes=A)
+
+
+def vines(m, E, x, z, w, L, k=0, y=-.27):
+    """A curtain of growth spilling over an edge: three crossed cards, bellied out from the wall."""
+    n = 1 if m.lod else 2
+    for i in range(n):
+        u0 = ((k + i) % 4) / 4 + .004
+        u1 = u0 + .242
+        off = y - .05 - i * .10
+        dx = (i - .5) * .2 if n > 1 else 0
+        rows = [(0, .30, .0), (.03, 0, .0), (.35, -.10, .3), (1., .02, 1.)]
+        if m.lod:
+            rows = [(0, 0, 0), (1, 0, 1)]
+        for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
+            p = [E.at(x + dx - w / 2, off + yb, z + .06 - zb * L), E.at(x + dx + w / 2, off + yb, z + .06 - zb * L), E.at(x + dx + w / 2, off + ya, z + .06 - za * L), E.at(x + dx - w / 2, off + ya, z + .06 - za * L)]
+            c = np.array([(1, 1, 1.)] * 4) * m.r.uniform(.85, 1.1)
+            m.poly('vine', p, [(u0, vb), (u1, vb), (u1, va), (u0, va)], (E.A @ (0, -.8, .6)), c)
+
+
+def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
+    n = 1 if m.lod else max(2, round((x1 - x0) / 1.1))
+    v0 = .5 if green else 0.
+    for i in range(n):
+        a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+        sag = 0 if m.lod else .05 * (1 if i % 2 else -1)
+        for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5 - .07, .22)), ((-out * .5, -drop * .5 - .07, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
+            sa, sb = (sag, -sag)
+            p = [E.at(a, yb, z + zb + sa * .5), E.at(b, yb, z + zb + sb * .5), E.at(b, ya, z + za), E.at(a, ya, z + za)]
+            uv = [(a / 1.5, v0 + vb), (b / 1.5, v0 + vb), (b / 1.5, v0 + va), (a / 1.5, v0 + va)]
+            m.poly('cloth', p, uv)
+            m.poly('cloth', p[::-1], uv[::-1], rgb=.6)
+    if posts:
+        for x in (x0 + .06, x1 - .06):
+            pole(m, E.at(x, -out + .05, z - drop - 2.35), E.at(x, -out + .05, z - drop + .04), .045)
+
+
+def pole(m, a, b, r, sides=6, row='beam', cap=False, rgb=(.8, .76, .7)):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ax = b - a
+    L = np.linalg.norm(ax)
+    ax /= L
+    s = np.cross(ax, (0, 0, 1) if abs(ax[2]) < .9 else (1, 0, 0)); s /= np.linalg.norm(s)
+    t = np.cross(ax, s)
+    v0, v1 = [v / 2 for v in WOOD[row]]
+    if m.lod:
+        sides = 3
+    P = [(cos(i * 2 * pi / sides) * s + sin(i * 2 * pi / sides) * t) for i in range(sides + 1)]
+    for i in range(sides):
+        p, q = P[i], P[i + 1]
+        m.poly('wood', [a + p * r, a + q * r, b + q * r, b + p * r], [(0, v0 + (v1 - v0) * i / sides), (0, v0 + (v1 - v0) * (i + 1) / sides), (L / 2, v0 + (v1 - v0) * (i + 1) / sides), (L / 2, v0 + (v1 - v0) * i / sides)], [p, q, q, p], rgb)
+    if cap:
+        e0, e1 = [v / 2 for v in WOOD['end']]
+        for c, sg in ((b, 1), (a, -1)):
+            pts = [c + P[i] * r for i in range(sides)]
+            uv = [(.0625 + .0625 * cos(i * 2 * pi / sides), (e0 + e1) / 2 + .06 * sin(i * 2 * pi / sides)) for i in range(sides)]
+            if sg < 0:
+                pts, uv = pts[::-1], uv[::-1]
+            m.poly('wood', pts, uv, ax * sg)
+
+
+def beam_uv(f, x, y, w, h, k):
+    a, b = [v / 2 for v in WOOD['beam']]
+    if h > w:
+        x, y, w, h = y, x, h, w
+    return (k + x / 2, a + (b - a) * min(1, y / max(h, .3)))
+
+
+def timber(m, a, b, w, d=None, chamfer=.018):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    z = b - a
+    L = np.linalg.norm(z)
+    z /= L
+    x = np.cross((0, 0, 1) if abs(z[2]) < .95 else (0, 1, 0), z); x /= np.linalg.norm(x)
+    m.block('wood', a, np.stack((x, np.cross(z, x), z), 1), (w, d or w, L), beam_uv, chamfer, .004, '', rgb=np.full(3, m.r.uniform(.8, 1.05)))

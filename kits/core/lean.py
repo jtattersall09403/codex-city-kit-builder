@@ -1,0 +1,259 @@
+"""Lean game geometry for any city: flat shells, real blocks, trim-sheet UVs, vertex colour, boxes to collide with.
+
+Metres, Z up, counterclockwise faces. Relief lives in shared textures; geometry only carries what changes a
+silhouette or catches a real shadow. A chamfer costs triangles but no extra vertices: its corners reuse the
+normals of the two faces it joins, so the edge shades round.
+
+A Mesh holds, per material, triangles of (position, normal, uv, rgb). `rgb` is the hand tint; `shade` multiplies
+in ray-cast occlusion for a whole scene at once.
+"""
+from collections import defaultdict
+from math import cos, sin, atan2, hypot, floor, ceil, pi
+import random
+import numpy as np
+from shapely import Polygon, LineString, constrained_delaunay_triangles
+from shapely.geometry.polygon import orient
+
+Z = np.array((0., 0., 1.))
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / (np.linalg.norm(v) or 1)
+
+
+class Trim:
+    """Rows of one sheet that tiles in U. `rows` maps a name to (v0, v1) in 0..1 from the top; `span` is its width in metres."""
+
+    def __init__(self, material, span, rows):
+        self.material, self.span, self.rows = material, span, rows
+
+    def v(self, row, t):
+        a, b = self.rows[row]
+        return a + (b - a) * t
+
+
+class Mesh:
+    def __init__(self, seed=0, lod=0):
+        self.tri = defaultdict(list)      # material -> [array n x 3 x 11]
+        self.boxes = []                   # collision boxes: centre, size, 3x3 axes
+        self.slabs = []                   # collision triangles for ramps and irregular floors
+        self.lod = lod
+        self.r = random.Random(seed)
+        self.tint = np.ones(3)
+
+    # -- raw faces ---------------------------------------------------------------------------------------------
+    def poly(self, m, p, uv, n=None, rgb=None):
+        """A convex fan. n is one normal, or one per corner."""
+        p = np.asarray(p, float)
+        uv = np.asarray(uv, float)
+        if n is None:
+            n = np.zeros(3)
+            for i in range(1, len(p) - 1):
+                n = n + np.cross(p[i] - p[0], p[i + 1] - p[0])
+            if np.linalg.norm(n) < 1e-10:
+                return
+            n = unit(n)
+        n = np.broadcast_to(np.asarray(n, float), p.shape)
+        c = np.broadcast_to(self.tint if rgb is None else np.asarray(rgb, float) * self.tint, p.shape)
+        v = np.column_stack((p, n, uv, c))
+        self.tri[m].append(np.stack([np.stack((v[0], v[i], v[i + 1])) for i in range(1, len(v) - 1)]))
+
+    def add(self, other, at=(0, 0, 0), yaw=0., scale=1., tint=None):
+        c, s = cos(yaw), sin(yaw)
+        R = np.array(((c, -s, 0), (s, c, 0), (0, 0, 1.)))
+        at = np.asarray(at, float)
+        sc = np.broadcast_to(np.asarray(scale, float), 3)
+        for m, parts in other.tri.items():
+            for a in parts:
+                a = a.copy()
+                a[..., :3] = (a[..., :3] * sc) @ R.T + at
+                k = a[..., 3:6] / sc
+                a[..., 3:6] = (k / np.linalg.norm(k, axis=-1, keepdims=True)) @ R.T
+                if tint is not None:
+                    a[..., 8:11] *= tint
+                self.tri[m].append(a)
+        for c0, size, A in other.boxes:
+            self.boxes.append((R @ (np.asarray(c0) * sc) + at, np.asarray(size) * sc, R @ A))
+        for t in other.slabs:
+            self.slabs.append((t * sc) @ R.T + at)
+
+    def arrays(self):
+        return {m: np.concatenate(v) for m, v in self.tri.items() if v}
+
+    def count(self):
+        return sum(len(a) for v in self.tri.values() for a in v)
+
+    # -- collision ---------------------------------------------------------------------------------------------
+    def hit(self, centre, size, yaw=0., axes=None):
+        if axes is None:
+            c, s = cos(yaw), sin(yaw)
+            axes = np.array(((c, -s, 0), (s, c, 0), (0, 0, 1.)))
+        self.boxes.append((np.asarray(centre, float), np.asarray(size, float), axes))
+
+    # -- blocks ------------------------------------------------------------------------------------------------
+    def block(self, m, o, axes, size, uv, chamfer=.03, jitter=0., hide='', taper=0., rgb=None):
+        """One dressed stone. `o` is the centre of its foot, axes columns are right, back, up (front looks along -back).
+
+        hide: letters of faces nobody sees, of l r f b d u (left right front back down up). uv(face, a, b, w, h, k)
+        maps metres on a face to texture space.
+        """
+        r = self.r
+        A = np.asarray(axes, float)
+        w, d, h = size
+        if self.lod:
+            chamfer = jitter = 0
+        c = min(chamfer, .3 * min(w, d, h))
+        sx, sy, sz = (-1, 1), (-1, 1), (0, 1)
+        corner = {}
+        for i in (0, 1):
+            for j in (0, 1):
+                for k in (0, 1):
+                    q = np.array((sx[i] * (w / 2 - taper * k), sy[j] * (d / 2 - taper * k), sz[k] * h))
+                    if jitter:
+                        q = q + [r.uniform(-1, 1) * jitter, r.uniform(-1, 1) * jitter, r.uniform(-1, .4) * jitter * k]
+                    corner[i, j, k] = q
+        faces = {'l': (0, 0), 'r': (0, 1), 'f': (1, 0), 'b': (1, 1), 'd': (2, 0), 'u': (2, 1)}
+        shown = [f for f in faces if f not in hide]
+        inset = {}
+        key = r.random()
+        for f in shown:
+            ax, side = faces[f]
+            u, v = [(1, 2), (0, 2), (0, 1)][ax]
+            loop = [(0, 0), (1, 0), (1, 1), (0, 1)]
+            pts = {}
+            for a, b in loop:
+                idx = [0, 0, 0]
+                idx[ax], idx[u], idx[v] = side, a, b
+                q = corner[tuple(idx)].copy()
+                # pull away only from edges shared with another visible face
+                for t, s in ((u, a), (v, b)):
+                    g = [k for k, (x, y) in faces.items() if x == t and y == s][0]
+                    if g in shown:
+                        q[t] += c if s == 0 else -c
+                pts[tuple(idx)] = q
+            inset[f] = pts
+            order = [[0, 0, 0] for _ in range(4)]
+            for n_, (a, b) in enumerate(loop):
+                order[n_][ax], order[n_][u], order[n_][v] = side, a, b
+            order = [tuple(x) for x in order]
+            q = [pts[x] for x in order]
+            if np.cross(q[1] - q[0], q[2] - q[0])[ax] * (1 if side else -1) < 0:
+                q, order = q[::-1], order[::-1]
+            n = np.zeros(3)
+            n[ax] = 1 if side else -1
+            W, H = size[u], size[v]
+            tex = []
+            for p in q:
+                a = p[u] + (W / 2 if u < 2 else 0)
+                b = p[v] + (H / 2 if v < 2 else 0)
+                tex.append(uv(f, a, b, W, H, key))
+            self.poly(m, np.asarray(q) @ A.T + o, tex, A @ n, rgb)
+        if c <= 0:
+            return
+        names = list(shown)
+        for i, f in enumerate(names):
+            for g in names[i + 1:]:
+                if faces[f][0] == faces[g][0]:
+                    continue
+                share = [k for k in inset[f] if k in inset[g]]
+                if len(share) != 2:
+                    continue
+                a, b = share
+                q = [inset[f][a], inset[f][b], inset[g][b], inset[g][a]]
+                nf, ng = np.zeros(3), np.zeros(3)
+                nf[faces[f][0]] = 1 if faces[f][1] else -1
+                ng[faces[g][0]] = 1 if faces[g][1] else -1
+                ns = [nf, nf, ng, ng]
+                ax, side = faces[f]
+                u, v = [(1, 2), (0, 2), (0, 1)][ax]
+                tex = []
+                for p in q:
+                    tex.append(uv(f, p[u] + (size[u] / 2 if u < 2 else 0), p[v] + (size[v] / 2 if v < 2 else 0), size[u], size[v], key))
+                if np.dot(np.cross(q[1] - q[0], q[2] - q[0]), nf + ng) < 0:
+                    q, ns, tex = q[::-1], ns[::-1], tex[::-1]
+                self.poly(m, np.asarray(q) @ A.T + o, tex, np.asarray(ns) @ A.T, rgb)
+        for k in corner:
+            own = [f for f in shown if k in inset[f]]
+            if len(own) == 3:
+                q = [inset[f][k] for f in own]
+                ns = []
+                for f in own:
+                    n = np.zeros(3)
+                    n[faces[f][0]] = 1 if faces[f][1] else -1
+                    ns.append(n)
+                f = own[0]
+                ax = faces[f][0]
+                u, v = [(1, 2), (0, 2), (0, 1)][ax]
+                tex = [uv(f, p[u] + (size[u] / 2 if u < 2 else 0), p[v] + (size[v] / 2 if v < 2 else 0), size[u], size[v], key) for p in q]
+                if np.dot(np.cross(q[1] - q[0], q[2] - q[0]), sum(ns)) < 0:
+                    q, ns, tex = q[::-1], ns[::-1], tex[::-1]
+                self.poly(m, np.asarray(q) @ A.T + o, tex, np.asarray(ns) @ A.T, rgb)
+
+    # -- flat areas --------------------------------------------------------------------------------------------
+    def floor(self, m, area, z, span, grid=0., rgb=None, down=False, wave=0., rot=0.):
+        """Triangulate a polygon at height z (a number or a function of x, y), with UVs in world metres."""
+        parts = [area] if area.geom_type == 'Polygon' else [g for g in getattr(area, 'geoms', []) if g.geom_type == 'Polygon']
+        zf = z if callable(z) else (lambda x, y: z)
+        for part in parts:
+            if part.area < 1e-4:
+                continue
+            cells = [part]
+            if grid and not self.lod:
+                from shapely import box
+                x0, y0, x1, y1 = part.bounds
+                cells = []
+                for i in range(floor(x0 / grid), ceil(x1 / grid)):
+                    for j in range(floor(y0 / grid), ceil(y1 / grid)):
+                        c = part.intersection(box(i * grid, j * grid, (i + 1) * grid, (j + 1) * grid))
+                        cells += [g for g in getattr(c, 'geoms', [c]) if g.geom_type == 'Polygon' and g.area > 1e-4]
+            for c in cells:
+                for t in constrained_delaunay_triangles(c).geoms:
+                    q = np.array(orient(t).exterior.coords)[:3]
+                    if down:
+                        q = q[::-1]
+                    p = [(x, y, zf(x, y) + (wave * sin(x * 1.7 + sin(y * 1.1)) * sin(y * 1.3 + .7) if wave else 0)) for x, y in q[:, :2]]
+                    ca, sa = cos(rot), sin(rot)
+                    uv = [((x * ca + y * sa) / span, (-x * sa + y * ca) / span) for x, y in q[:, :2]]
+                    col = None if rgb is None else (np.array([rgb(*a) for a in p]) if callable(rgb) else rgb)
+                    n = None if not wave else (0, 0, 1.)
+                    self.poly(m, p, uv, n, col)
+
+
+def axes(yaw):
+    c, s = cos(yaw), sin(yaw)
+    return np.array(((c, -s, 0), (s, c, 0), (0, 0, 1.)))
+
+
+def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed=3):
+    """Multiply ray-cast occlusion into the vertex colours of many placed meshes at once. Seconds for a city."""
+    import embreex.rtcore_scene as rtcs
+    from embreex.mesh_construction import TriangleMesh
+    scene = rtcs.EmbreeScene()
+    soup = [a[..., :3].reshape(-1, 3, 3) for me in meshes for v in me.tri.values() for a in v]
+    if extra is not None:
+        soup.append(extra)
+    TriangleMesh(scene, np.concatenate(soup).astype('f4'))
+    rng = np.random.default_rng(seed)
+    u, v = rng.random(rays), rng.random(rays) * 2 * pi
+    dirs = np.column_stack((np.sqrt(u) * np.cos(v), np.sqrt(u) * np.sin(v), np.sqrt(1 - u)))
+    for me in meshes:
+        for m in list(me.tri):
+            a = np.concatenate(me.tri[m])
+            flat = a.reshape(-1, 11)
+            keyed = np.round(np.column_stack((flat[:, :3] * 200, flat[:, 3:6] * 20))).astype('i4')
+            uniq, first, inv = np.unique(keyed, axis=0, return_index=True, return_inverse=True)
+            p, n = flat[first, :3], flat[first, 3:6]
+            t = np.cross(n, np.where(np.abs(n[:, 2:3]) > .9, [[1., 0, 0]], [[0, 0, 1.]]))
+            t /= np.linalg.norm(t, axis=1, keepdims=True)
+            b = np.cross(n, t)
+            D = dirs[None, :, 0:1] * t[:, None] + dirs[None, :, 1:2] * b[:, None] + dirs[None, :, 2:3] * n[:, None]
+            O = np.repeat(p + n * .012, rays, 0)
+            hit = scene.run(O.astype('f4'), D.reshape(-1, 3).astype('f4'), dists=np.full(len(O), reach, 'f4'), query='DISTANCE')
+            hit = np.asarray(hit).reshape(-1, rays)
+            open_ = np.where(hit < reach, (hit / reach) ** .8, 1.).mean(1)
+            k = np.maximum(floor_, 1 - strength * (1 - open_))[inv.ravel()]
+            flat = flat.copy()
+            # shadows between stones stay warm
+            flat[:, 8:11] *= np.column_stack((k ** .92, k, k ** 1.06))
+            me.tri[m] = [flat.reshape(-1, 3, 11)]
