@@ -11,7 +11,7 @@ static void raw(void* p, size_t n) { if (!cin.read((char*)p, n)) throw runtime_e
 static unsigned num() { unsigned v; raw(&v, 4); return v; }
 template<typename T> static vector<T> many(size_t n) { vector<T> v(n); if (n) raw(v.data(), sizeof(T)*n); return v; }
 static string text() { auto v = many<char>(num()); return string(v.begin(), v.end()); }
-struct Look { bool cut, both, glow; float gloss, spec; };
+struct Look { bool cut, both, glow, far; float gloss, spec; };
 
 static void model() {
 	string path = text(), name = text();
@@ -19,7 +19,7 @@ static void model() {
 	auto root = make_unique<BSFadeNode>(); root->name.get() = name; hdr.ReplaceBlock(0, move(root));
 	unsigned shapes = num(), want = 0; vector<Look> looks;
 	for (unsigned g = 0; g < shapes; g++) {
-		string mat = text(), sheet = text(); unsigned flags = num(); Look k{(flags&1) != 0, (flags&2) != 0, (flags&4) != 0, 0, 0};
+		string mat = text(), sheet = text(); unsigned flags = num(); Look k{(flags&1) != 0, (flags&2) != 0, (flags&4) != 0, (flags&8) != 0, 0, 0};
 		auto v = many<float>(6); k.gloss = v[0]; k.spec = v[1]; unsigned nv = num(), nt = num();
 		if (!nv || nv > 65535 || nt > 65535) throw runtime_error("shape size "+mat);
 		auto pos = many<Vector3>(nv); auto uv = many<Vector2>(nv); auto nor = many<Vector3>(nv); auto rgb = many<uint8_t>(3*nv); auto tri = many<Triangle>(nt);
@@ -28,14 +28,15 @@ static void model() {
 		string a = sheet+".dds", b = sheet+"_n.dds", c = sheet+"_g.dds"; f.SetTextureSlot(s, a, 0); f.SetTextureSlot(s, b, 1); if (k.glow) f.SetTextureSlot(s, c, 2);
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader");
 		sh->bslspShaderType = k.glow ? 2 : 0; sh->shaderFlags1 = 0x80000301u|(k.glow ? 0x00400000u : 0u); sh->shaderFlags2 = 0x8001u|(k.glow ? 0x40u : 0u);
+		if (k.far) sh->shaderFlags1 = 0x80400300u;   // as Skyrim's own *_lod_*.nif: no specular bit, no collision, no extra data
 		if (k.glow) { sh->SetEmissiveColor(Color4(1, 1, 1, 1)); sh->SetEmissiveMultiple(v[5]); }
 		if (k.both) sh->SetDoubleSided(true);
 		if (k.cut) { auto clip = make_unique<NiAlphaProperty>(); clip->flags = 4844; clip->threshold = 127; f.AssignAlphaProperty(s, move(clip)); }
 		vector<Color4> col; col.reserve(nv); for (unsigned i = 0; i < nv; i++) col.emplace_back(rgb[3*i]/255.f, rgb[3*i+1]/255.f, rgb[3*i+2]/255.f, 1.f);
-		f.SetColorsForShape(s, col); sh->SetVertexColors(true); sh->SetGlossiness(k.gloss); sh->SetSpecularStrength(k.spec); sh->SetSpecularColor(Vector3(v[2], v[3], v[4]));
+		if (!k.far) { f.SetColorsForShape(s, col); sh->SetVertexColors(true); } sh->SetGlossiness(k.gloss); sh->SetSpecularStrength(k.spec); sh->SetSpecularColor(Vector3(v[2], v[3], v[4]));
 		want += nt; looks.push_back(k);
 	}
-	unsigned solids = num();
+	unsigned solids = num(); if (solids && !looks.empty() && looks[0].far) throw runtime_error("a far cut carries no collision "+path);
 	if (solids) {
 		auto list = make_unique<bhkListShape>(); unsigned first = 0;
 		for (unsigned i = 0; i < solids; i++) {
@@ -65,7 +66,7 @@ static void model() {
 	for (auto* s : got) {
 		auto k = looks[i++]; auto* sh = dynamic_cast<BSLightingShaderProperty*>(c.GetShader(s)); vector<Triangle> t; s->GetTriangles(t); n += t.size();
 		if (!sh || sh->GetGlossiness() != k.gloss || sh->GetSpecularStrength() != k.spec || sh->IsDoubleSided() != k.both || (c.GetAlphaProperty(s) != nullptr) != k.cut || sh->HasGlowmap() != k.glow) throw runtime_error("look "+path);
-		if (!s->HasVertexColors() || !sh->HasVertexColors() || !s->HasNormals() || !s->HasTangents()) throw runtime_error("vertex "+path);
+		if (s->HasVertexColors() == k.far || sh->HasVertexColors() == k.far || !s->HasNormals() || !s->HasTangents()) throw runtime_error("vertex "+path);
 	}
 	if (n != want) throw runtime_error("triangles "+path);
 	unsigned stand = 0; auto& h2 = c.GetHeader();

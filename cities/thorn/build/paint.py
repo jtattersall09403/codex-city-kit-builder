@@ -1,0 +1,328 @@
+"""Thorn's shared sheets, painted by rule: colour, height to normal, specular in the normal's alpha.
+
+python paint.py OUT [names]. 1024 or 2048 square, a few seconds on four cores. Arrays are y up.
+"""
+import math, sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy.ndimage import gaussian_filter, distance_transform_edt, map_coordinates
+from scipy.spatial import cKDTree
+import skins
+
+N = 1024
+R = lambda s: np.random.default_rng(abs(hash(('thorn', s))) % 2**32 if isinstance(s, int) else sum(map(ord, s)))
+yy, xx = np.mgrid[0:N, 0:N]/N
+
+
+def noise(seed, lo=2, beta=1.8, hi=400, ax=1., ay=1.):
+    """Periodic noise, 0..1, coarsest wave `lo` a sheet."""
+    r = R(seed); f = np.fft.fftn(r.standard_normal((N, N))); kx = np.fft.fftfreq(N, 1/N)[None]*ay; ky = np.fft.fftfreq(N, 1/N)[:, None]*ax; k = np.hypot(kx, ky); a = np.where((k >= lo) & (k < hi), 1/np.maximum(k, 1)**beta, 0); z = np.real(np.fft.ifftn(f*a)); z = (z-z.mean())/z.std(); return np.clip(.5+z/5, 0, 1).astype(float)
+
+
+C = lambda *v: np.array(v, float)/255
+mix = lambda a, b, t: a*(1-t[..., None])+b*t[..., None]
+ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
+
+
+def flat(c): return np.broadcast_to(np.asarray(c, float), (N, N, 3)).copy()
+
+
+def courses(seed, rows, widths, joint=.004, jit=.0):
+    """Bonded blocks: id map, distance to joint in sheet units, local u,v."""
+    r = R(seed); idm = np.zeros((N, N), int); d = np.zeros((N, N)); U = np.zeros((N, N)); V = np.zeros((N, N)); n = 1; y0 = 0.
+    hs = r.uniform(.8, 1.2, rows); hs = hs/hs.sum(); wob = (noise(seed+'w', 3, 2., 40)-.5)*jit
+    Y = (yy+wob) % 1; X0 = (xx+(noise(seed+'v', 3, 2., 40)-.5)*jit) % 1
+    for h in hs:
+        k = max(2, round(1/r.uniform(*widths))); w = r.uniform(.72, 1.28, k); e = np.r_[0, np.cumsum(w/w.sum())]; off = r.random(); m = (Y >= y0) & (Y < y0+h); X = (X0[m]+off) % 1; i = np.clip(np.searchsorted(e, X, 'right')-1, 0, k-1); a, b = e[i], e[i+1]; v = Y[m]-y0
+        idm[m] = n+i; d[m] = np.minimum(np.minimum(X-a, b-X), np.minimum(v, h-v)); U[m] = (X-a)/(b-a); V[m] = v/h; n += k; y0 += h
+    return idm, d, U, V
+
+
+def cells(seed, n, relax=2, metric=(1, 1)):
+    r = R(seed); P = r.random((n, 2))
+    for _ in range(relax):
+        q = r.random((n*40, 2)); T = tile9(P); i = cKDTree(T*metric).query(q*metric)[1]; idx, sh_ = i % n, np.array([(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)])[i//n]; v = q-sh_; S = np.zeros((n, 2)); c = np.bincount(idx, minlength=n)[:, None]; np.add.at(S, idx, v); P = np.where(c > 0, S/np.maximum(c, 1), P) % 1
+    w = np.stack([noise(seed+'a', 4, 1.9, 90), noise(seed+'b', 4, 1.9, 90)], -1)-.5; Q = np.stack([xx, yy], -1)+w*.03
+    dd, i = cKDTree(tile9(P)*metric).query(Q.reshape(-1, 2)*metric, k=2); return (i[:, 0] % n).reshape(N, N), ((dd[:, 1]-dd[:, 0])/2).reshape(N, N)
+
+
+def tile9(P): return np.concatenate([P+[a, b] for a in (-1, 0, 1) for b in (-1, 0, 1)])
+
+
+def per(idm, seed, lo, hi): v = R(seed).uniform(lo, hi, idm.max()+1); return v[idm]
+
+
+def normal(h, strength, wrap=True):
+    """h in metres-ish units over the sheet; strength scales slope."""
+    if wrap: gx = (np.roll(h, -1, 1)-np.roll(h, 1, 1))/2; gy = (np.roll(h, -1, 0)-np.roll(h, 1, 0))/2
+    else: gy, gx = np.gradient(h)
+    n = np.stack([-gx*strength, -gy*strength, np.ones_like(h)], -1); return n/np.linalg.norm(n, axis=-1, keepdims=True)
+
+
+def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
+    """Red right, green up in the preview; the exporter flips green for the game."""
+    q = N/1024; n = normal(h, strength*q, wrap)*.5+.5; cav = np.clip(1+(h-gaussian_filter(h, 9*q, mode='wrap' if wrap else 'nearest'))*strength*.10, .72, 1.18); c = np.clip(col*cav[..., None], 0, 1); im = np.dstack([c, alpha]) if alpha is not None else c
+    Image.fromarray((im[::-1]*255+.5).astype('u1')).save(out/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, np.clip(spec, 0, 1)])[::-1]*255+.5).astype('u1')).save(out/f'{k}_n.png', compress_level=1)
+    if glow is not None: Image.fromarray((np.clip(glow, 0, 1)[::-1]*255).astype('u1')).save(out/f'{k}_g.png', compress_level=1)
+
+
+# ---------------------------------------------------------------- walls and ground
+def plaster(o):
+    a, b, f = noise('p1', 2, 1.5), noise('p2', 3, 1.7), noise('p3', 40, .7); idm, d, U, V = courses('pb', 11, (.13, .24), jit=.02); st = noise('p4', 3, 1.5, 300, 1., .13)
+    P5 = noise('p5', 3, 2.0); bare = ss(.74, .84, P5)*.22; c = mix(C(232, 207, 164), C(218, 186, 138), ss(.35, .65, a)); c = mix(c, C(238, 222, 192), ss(.5, .72, b)*.6); c = mix(c, C(184, 150, 108), ss(.60, .80, st)*.20)
+    stone = C(168, 138, 104)*(per(idm, 'ps', .8, 1.12)[..., None]); stone = mix(stone, C(92, 74, 56), 1-ss(.0, .006, d)); c = mix(c, stone, bare*.85); edge = np.exp(-((P5-.665)/.010)**2); c = c*(1+.16*(f-.5))[..., None]
+    lines = ss(.0, .0035, d); c = c*(1-.10*(1-lines)*(1-bare))[..., None]; crack = np.exp(-(np.abs(noise('p6', 5, 1.6)-.5)/.0035)**2)*ss(.5, .6, b); c = c*(1-.35*crack[..., None])
+    h = .5*a+.12*f+(1-bare)*.10+bare*(ss(0, .008, d)*.05)-crack*.05+.02*lines; save(o, 'plaster', c, h, 9., .12+.12*b+bare*.06)
+
+
+def ashlar(o):
+    idm, d, U, V = courses('as', 9, (.14, .3), jit=.012); f, g = noise('a1', 30, .8), noise('a2', 3, 1.6); c = flat(C(176, 158, 130))*per(idm, 'ac', .78, 1.12)[..., None]; c = mix(c, C(150, 118, 86), per(idm, 'ad', 0, .5)); c = mix(c, C(96, 96, 66), ss(.56, .72, g)*.42); c = mix(c, C(74, 62, 48), 1-ss(.001, .006, d)); c *= (1+.22*(f-.5))[..., None]
+    h = ss(0, .012, d)*(.16+per(idm, 'ah', 0, .05))+.06*f+.05*g; save(o, 'ashlar', c, h, 16., .2+.3*per(idm, 'ae', .2, .8))
+
+
+def keyblock(u, v, k):
+    """Stepped square spiral, 1 raised."""
+    x, y = np.abs(u-.5)*2, np.abs(v-.5)*2; r = np.maximum(x, y); a = ((r*3.2+.12*k) % 1 < .62)*(r < .84); gap = ((u > .5) & (np.abs(v-.5) < .11) & (r > .28)); return np.where(gap, 0., a)
+
+
+def glyph(o):
+    idm, d, U, V = courses('gl', 7, (.16, .27), jit=.006); f, g = noise('g1', 24, .8), noise('g2', 3, 1.5); pick = per(idm, 'gp', 0, 1); carve = np.where(pick > .62, keyblock(U, V, 0), np.where(pick > .5, ((V*3 % 1) > .3)*((U*4+np.floor(V*3)*.5) % 1 > .22), 1.)); carve = gaussian_filter(carve.astype(float), 1.6)
+    c = flat(C(112, 106, 92))*per(idm, 'gc', .74, 1.15)[..., None]; c = mix(c, C(134, 112, 84), per(idm, 'gd', 0, .45)); c = c*(.62+.38*carve)[..., None]; moss = ss(.55, .70, g+.12*(1-carve)+.06*(f-.5)); c = mix(c, C(92, 104, 46), moss*.72); c = mix(c, C(40, 36, 30), 1-ss(.001, .007, d)); c *= (1+.25*(f-.5))[..., None]
+    save(o, 'glyph', c, ss(0, .014, d)*.22+carve*.13+.07*f+moss*.03, 17., .4*(1-moss)*(.5+.5*f)+.08)
+
+
+def rubble(o):
+    i, d = cells('rb', 95, 2, (1, 1.5)); f, g = noise('r1', 24, .8), noise('r2', 3, 1.6); c = flat(C(142, 136, 126))*per(i, 'rc', .72, 1.16)[..., None]; c = mix(c, C(146, 118, 88), per(i, 'rd', 0, .5)); c = mix(c, C(104, 94, 78), 1-ss(.002, .009, d)); c = mix(c, C(98, 100, 62), ss(.58, .74, g)*.45); c *= (1+.3*(f-.5))[..., None]
+    save(o, 'rubble', c, np.sqrt(np.clip(d/.045, 0, 1))*.42+.09*f, 13., .16+.2*f)
+
+
+def flags(o):
+    i, d = cells('fl', 62, 3, (1, 1.25)); f, g = noise('f1', 24, .8), noise('f2', 2, 1.6); c = flat(C(140, 124, 106))*per(i, 'fc', .74, 1.14)[..., None]; c = mix(c, C(112, 112, 116), per(i, 'fd', 0, .55)); c = mix(c, C(58, 48, 38), 1-ss(.001, .007, d)); c = mix(c, C(96, 78, 56), ss(.55, .75, g)*.4); c *= (1+.2*(f-.5))[..., None]
+    save(o, 'flags', c, ss(0, .012, d)*.14+per(i, 'fh', 0, .05)+.045*f, 13., .30+.5*ss(.5, .3, g)+.1*per(i, 'fe', 0, 1))
+
+
+def setts(o):
+    i, d, U, V = courses('se', 16, (.07, .13), jit=.03); f, g = noise('s1', 24, .8), noise('s2', 2, 1.6); c = flat(C(134, 120, 102))*per(i, 'sc', .72, 1.16)[..., None]; c = mix(c, C(106, 104, 106), per(i, 'sd', 0, .5)); c = mix(c, C(60, 50, 38), 1-ss(.001, .008, d)); c = mix(c, C(104, 82, 58), ss(.52, .75, g)*.45); c *= (1+.22*(f-.5))[..., None]
+    save(o, 'setts', c, np.sqrt(np.clip(d/.022, 0, 1))*.2+.05*f, 13., .25+.45*ss(.5, .3, g))
+
+
+def rows(o, k, n, m, base, alt, dark, spec, strength):
+    """Half-round tiles in n columns and m overlapping rows."""
+    u = xx*n; v = yy*m; ci, ri = np.floor(u).astype(int), np.floor(v).astype(int); idm = ci+n*(ri % m); fu, fv = u % 1, v % 1; r = R(k); jit = r.uniform(-.06, .06, n*m+1)[idm]; arch = np.sqrt(np.clip(1-((fu-.5)*2.05)**2, 0, 1)); lip = 1-ss(.0, .10, fv+jit); f, g = noise(k+'1', 20, .9), noise(k+'2', 3, 1.6)
+    c = flat(base)*r.uniform(.72, 1.18, n*m+1)[idm][..., None]; c = mix(c, alt, r.uniform(0, .7, n*m+1)[idm]); c = c*(.42+.58*arch)[..., None]*(1-.42*np.exp(-((fv+jit)/.05)**2))[..., None]; c = mix(c, dark, ss(.56, .74, g)*.5); c *= (1+.22*(f-.5))[..., None]
+    save(o, k, c, arch*.42+(1-fv)*.24+.03*f, strength, spec*(.5+.5*arch)*(1-.5*ss(.56, .74, g)))
+
+
+def tile(o): rows(o, 'tile', 12, 7, C(182, 88, 52), C(148, 66, 46), C(92, 80, 52), .35, 9.)
+def glaze(o): rows(o, 'glaze', 12, 7, C(52, 72, 122), C(38, 92, 116), C(48, 56, 58), .95, 9.)
+
+
+def gilt(o):
+    f, g = noise('gi1', 20, .9), noise('gi2', 4, 1.5); rib = np.abs(((xx*10) % 1)-.5)*2; seam = ((yy*8) % 1 < .05); c = mix(C(226, 164, 62), C(176, 112, 38), ss(.4, .7, g)); c = mix(c, C(92, 78, 46), ss(.66, .85, g)*.35); c *= (.72+.28*ss(0, .25, rib))[..., None]*(1-.25*seam)[..., None]*(1+.2*(f-.5))[..., None]; save(o, 'gilt', c, ss(0, .3, rib)*.3+.1*g+.02*f, 7., .85-.4*ss(.62, .78, g))
+
+
+def wood(o):
+    n = 9; v = yy*n; i = np.floor(v).astype(int); fv = v % 1; g = noise('w1', 3, 1.2, 400, .12, 1.); f = noise('w2', 4, 1.6); r = R('wd'); c = flat(C(116, 80, 52))*r.uniform(.72, 1.2, n+1)[i][..., None]; c = mix(c, C(74, 48, 32), ss(.45, .68, g)*.75); c = mix(c, C(142, 118, 88), ss(.5, .7, f)*.35); e = np.minimum(fv, 1-fv); c = c*(.35+.65*ss(0, .06, e))[..., None]; save(o, 'wood', c, ss(0, .08, e)*.2+.18*g, 9., .16+.2*g)
+
+
+def thatch(o):
+    g = noise('t1', 6, .7, 400, 1., .06); f = noise('t2', 3, 1.5); v = (yy*5+.12*(f-.5)+.06*noise('t3', 20, 1.)) % 1; c = mix(C(116, 86, 48), C(198, 164, 104), ss(.32, .68, g)); c = mix(c, C(120, 112, 84), ss(.5, .7, f)*.45); c *= (.52+.48*ss(0, .28, v))[..., None]; save(o, 'thatch', c, .4*g+(1-v)*.22, 9., .06+.05*g)
+
+
+def weave(o):
+    n = 26; u, v = xx*n, yy*n; k = (np.floor(u)+np.floor(v)) % 2; a = np.where(k == 0, np.sin((u % 1)*np.pi), np.sin((v % 1)*np.pi)); f = noise('we', 3, 1.6); c = mix(C(120, 88, 50), C(192, 150, 92), a*.8); c *= (.8+.4*f)[..., None]; save(o, 'weave', c, a*.12, 9., .08+.05*a)
+
+
+def bark(o):
+    g = noise('b1', 5, 1.05, 400, 1., .14); f = noise('b2', 3, 1.6); r = 1-np.abs(g-.5)*4; c = mix(C(120, 98, 72), C(58, 44, 32), ss(.1, .9, r)); c = mix(c, C(96, 104, 56), ss(.52, .68, f)*.55); save(o, 'bark', c, -.35*np.clip(r, 0, 1)+.1*f, 10., .08+.05*f)
+
+
+def land(o):
+    f, g, k = noise('l1', 2, 1.4), noise('l2', 20, .7), noise('l3', 4, 1.5); c = mix(C(94, 104, 42), C(128, 130, 58), ss(.35, .65, f)); c = mix(c, C(122, 96, 62), ss(.56, .68, k)*.75); c *= (.75+.5*g)[..., None]; save(o, 'land', c, .3*g+.2*f, 6., .05+.05*g)
+
+
+def mud(o): f, g = noise('m1', 3, 1.5), noise('m2', 14, 1.1); c = mix(C(74, 72, 50), C(52, 56, 44), ss(.35, .65, f)); save(o, 'mud', c*(.85+.3*g)[..., None], .3*f+.12*g, 1.2, .75+.2*ss(.5, .35, f))
+def sail(o): f, g = noise('sa', 3, 1.6), ((xx*5) % 1 < .02); c = mix(C(216, 198, 160), C(172, 146, 106), ss(.4, .7, f)); save(o, 'sail', c*(1-.3*g)[..., None], .1*f, 5., np.full((N, N), .04))
+
+
+# ---------------------------------------------------------------- atlases
+class Sheet:
+    """Draw in 0..1 atlas space, y up, at twice size."""
+    K = 2
+    def __init__(self, bg=(0, 0, 0), h=0): S = N*self.K; self.c = Image.new('RGB', (S, S), bg); self.h = Image.new('F', (S, S), h); self.a = Image.new('L', (S, S), 0); self.g = Image.new('RGB', (S, S)); self.d = [ImageDraw.Draw(i) for i in (self.c, self.h, self.a, self.g)]
+    def p(self, pts): S = N*self.K; return [(float(x)*S, (1-float(y))*S) for x, y in pts]
+    def poly(self, pts, col=None, h=None, a=None, g=None):
+        q = self.p(pts)
+        for d, v in zip(self.d, (tuple(int(c) for c in col) if col is not None else None, h, a, tuple(int(c) for c in g) if g is not None else None)):
+            if v is not None: d.polygon(q, fill=v)
+    def line(self, pts, w, col=None, h=None, a=None, g=None):
+        q = self.p(pts); W = max(1, int(w*N*self.K))
+        for d, v in zip(self.d, (tuple(int(c) for c in col) if col is not None else None, h, a, tuple(int(c) for c in g) if g is not None else None)):
+            if v is not None: d.line(q, fill=v, width=W, joint='curve')
+    def out(self):
+        f = lambda i: np.asarray(i.resize((N, N), Image.LANCZOS if i.mode != 'F' else Image.BOX), float)[::-1]; return f(self.c)/255, f(self.h), f(self.a)/255, f(self.g)/255
+
+
+class At:
+    """A sub-rectangle of a Sheet in its own 0..1 frame."""
+    def __init__(self, s, r): self.s, self.r = s, r
+    def q(self, p): a, b, c, d = self.r; return [(a+x*(c-a), b+y*(d-b)) for x, y in p]
+    def poly(self, p, **k): self.s.poly(self.q(p), **k)
+    def rect(self, x0, y0, x1, y1, **k): self.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], **k)
+    def line(self, p, w, **k): self.s.line(self.q(p), w*(self.r[2]-self.r[0]), **k)
+
+
+def pointed(w=.8, n=10):
+    t = np.linspace(0, 1, n); L = [(.5-w/2*(1-u**1.9), .42+.56*u) for u in t]; return [(.5+w/2, 0), *[(1-x, y) for x, y in L], *L[::-1], (.5-w/2, 0)]
+
+
+def openings(o):
+    s = Sheet((26, 18, 14)); r = R('op'); A = {k: At(s, v) for k, v in skins.OPEN.items()}
+    def lit(c, x0, y0, x1, y1, n=16):
+        for i in range(n):
+            for j in range(n):
+                X, Y = (i+.5)/n, (j+.5)/n; k = math.exp(-((X-.5)**2+(Y-.38)**2)*3.2); q = np.array([236, 150, 52])*(.42+.6*k)*r.uniform(.9, 1.06); c.rect(x0+(x1-x0)*i/n, y0+(y1-y0)*j/n, x0+(x1-x0)*(i+1)/n, y0+(y1-y0)*(j+1)/n, col=np.clip(q, 0, 255), g=np.clip(q*.62, 0, 255), h=0.)
+    W = (78, 50, 32)
+    c = A['win_amber']; lit(c, 0, 0, 1, 1)
+    for i in range(-4, 5): c.line([(.5+i*.17-.6, -.1), (.5+i*.17+.6, 1.1)], .018, col=W, g=(0, 0, 0), h=.6); c.line([(.5+i*.17+.6, -.1), (.5+i*.17-.6, 1.1)], .018, col=W, g=(0, 0, 0), h=.6)
+    c.line([(0, .04), (1, .04), (1, .97), (0, .97), (0, .04)], .07, col=W, g=(0, 0, 0), h=1.)
+    c = A['win_lattice']; lit(c, 0, 0, 1, 1)
+    for i in range(5): c.line([((i+.5)/5, 0), ((i+.5)/5, 1)], .05, col=(96, 70, 48), g=(0, 0, 0), h=.8); c.line([(0, (i+.5)/5), (1, (i+.5)/5)], .05, col=(96, 70, 48), g=(0, 0, 0), h=.8)
+    c.line([(0, .03), (1, .03), (1, .97), (0, .97), (0, .03)], .06, col=W, g=(0, 0, 0), h=1.)
+    c = A['win_grille']; lit(c, 0, 0, 1, 1)
+    for i in range(6): c.line([((i+.5)/6, 0), ((i+.5)/6, 1)], .03, col=(54, 38, 28), g=(0, 0, 0), h=.7); c.line([(0, (i+.5)/6), (1, (i+.5)/6)], .022, col=(54, 38, 28), g=(0, 0, 0), h=.7)
+    c.line([(0, .02), (1, .02), (1, .98), (0, .98), (0, .02)], .1, col=W, g=(0, 0, 0), h=1.); c.line([(.5, 0), (.5, 1)], .07, col=W, g=(0, 0, 0), h=1.)
+    c = A['dark']
+    for j in range(24): k = 1-j/24; c.rect(0, j/24, 1, (j+1)/24, col=(np.array([62, 36, 18])*k+np.array([14, 10, 8])), g=np.array([54, 26, 8])*k*k)
+    def leaf(c, x0, x1, y1, col, n, arch):
+        c.rect(x0, 0, x1, y1, col=col, h=.5)
+        for i in range(n): a = x0+(x1-x0)*i/n; q = np.array(col)*r.uniform(.72, 1.15); c.rect(a, 0, a+(x1-x0)/n*.94, y1, col=q, h=.6); c.rect(a+(x1-x0)/n*.94, 0, a+(x1-x0)/n, y1, col=(20, 13, 10), h=.3)
+    c = A['door_dres']; leaf(c, 0, 1, 1, (96, 60, 38), 6, 1)
+    for y in (.12, .36, .62, .86): c.rect(0, y, 1, y+.05, col=(92, 82, 62), h=1.2); [c.poly([(x-.02, y+.025), (x, y+.045), (x+.02, y+.025), (x, y+.005)], col=(182, 140, 70), h=1.5) for x in np.linspace(.08, .92, 7)]
+    c.line([(.5, 0), (.5, 1)], .02, col=(16, 10, 8), h=.1); [c.line([(g(.5), .16), (g(.18), .34), (g(.18), .6), (g(.5), .84)], .035, col=(64, 112, 104), h=1.1) for g in (lambda x: x, lambda x: 1-x)]; [c.poly([(x+.03*math.cos(t), .5+.02*math.sin(t)) for t in np.linspace(0, 6.28, 10)], col=(206, 158, 74), h=1.8) for x in (.44, .56)]
+    c = A['door_wood']; leaf(c, 0, 1, 1, (112, 76, 48), 5, 0); [c.rect(0, y, 1, y+.075, col=(80, 52, 34), h=1.) for y in (.1, .46, .84)]; c.rect(.04, .12, .5, .145, col=(52, 48, 44), h=1.3); c.rect(.04, .86, .5, .885, col=(52, 48, 44), h=1.3); c.poly([(.86+.035*math.cos(t), .5+.017*math.sin(t)) for t in np.linspace(0, 6.28, 10)], col=(60, 54, 48), h=1.6)
+    c = A['gate']; leaf(c, 0, 1, 1, (92, 58, 38), 8, 1)
+    for y in (.06, .30, .54, .78): c.rect(0, y, 1, y+.05, col=(112, 88, 48), h=1.3); [c.poly([(x+.014*math.cos(t), y+.025+.014*math.sin(t)) for t in np.linspace(0, 6.28, 8)], col=(214, 166, 80), h=1.8) for x in np.linspace(.05, .95, 9)]
+    c.line([(.5, 0), (.5, 1)], .016, col=(14, 9, 7), h=.1); [c.poly([(.5+.09*math.cos(t)*k, .44+.09*math.sin(t)*k) for t in np.linspace(0, 6.28, 16)], col=q, h=v) for k, q, v in ((1, (156, 116, 58), 1.6), (.6, (70, 46, 30), 1.2))]
+    c = A['shop']; lit(c, 0, 0, 1, 1, 20)
+    for i in range(3): y = .16+.22*i; c.rect(.04, y, .96, y+.025, col=(70, 44, 28), g=(12, 5, 1), h=.6); [c.poly([(x-.022, y+.025), (x+.022, y+.025), (x+.026, y+.09), (x, y+.14*r.uniform(.8, 1.1)), (x-.026, y+.09)], col=np.array([[120, 64, 40], [44, 96, 96], [168, 128, 60], [96, 34, 40]][int(r.integers(4))])*.8, g=(26, 12, 4), h=.8) for x in np.arange(.09, .95, .072) if r.random() < .84]
+    c.line([(0, .01), (1, .01), (1, .98), (0, .98), (0, .01)], .04, col=W, g=(0, 0, 0), h=1.)
+    c = A['shutter']; [c.rect(i*.5+.02, .02, i*.5+.48, .98, col=(118, 74, 44), h=.8) for i in (0, 1)]; [c.rect(i*.5+.07, y, i*.5+.43, y+.05, col=(80, 48, 30) if k % 2 else (142, 94, 58), h=.5+.4*(k % 2)) for i in (0, 1) for k, y in enumerate(np.arange(.08, .9, .056))]
+    c = A['louvre']; [c.rect(.06, y, .94, y+.045, col=np.array([126, 88, 56])*r.uniform(.8, 1.1), h=1.) for y in np.arange(.05, .95, .075)]
+    c = A['fret']; lit(c, 0, 0, 1, 1)
+    for i in range(4):
+        for j in range(4): x, y = (i+.5)/4, (j+.5)/4; c.line([(x+.12*math.cos(t), y+.12*math.sin(t)) for t in np.linspace(0, 6.283, 9)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9)
+    [c.line([(0, i/4), (1, i/4)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9) for i in range(5)]; [c.line([(i/4, 0), (i/4, 1)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9) for i in range(5)]
+    c_, h, a, g = s.out(); f, q = noise('of', 30, .8), noise('og', 3, 1.2, 400, 1., .15); lit_ = g.max(-1) > .12; c_ *= np.where(lit_, 1., .8+.4*q)[..., None]*(1+.15*(f-.5))[..., None]; save(o, 'openings', c_, gaussian_filter(h, 1.2)*.30+.03*q, 8., .22+.1*f, wrap=False, glow=g*(.8+.4*q)[..., None])
+
+
+def trim(o):
+    s = Sheet((90, 60, 50)); r = R('tr')
+    def strip(k, base, edge, h=.5): v0, v1 = skins.TRIM[k][:2]; a = At(s, (0, v0, 1, v1)); a.rect(0, 0, 1, 1, col=base, h=h); a.rect(0, 0, 1, .10, col=edge, h=.9); a.rect(0, .90, 1, 1, col=edge, h=.9); return a
+    a = strip('wine', (138, 44, 42), (196, 150, 96)); n = 16
+    for i in range(n): x = (i+.5)/n; a.poly([(x-.026, .2), (x+.026, .2), (x, .78)], col=(204, 158, 92), h=.8); a.poly([(x-.012, .26), (x+.012, .26), (x, .56)], col=(112, 34, 36), h=.5); y = i/n; a.poly([(y-.010, .5), (y, .68), (y+.010, .5), (y, .32)], col=(48, 88, 104), h=.8)
+    a.poly([(.99, .5), (1., .68), (1., .32)], col=(48, 88, 104), h=.8)
+    a = strip('glyphs', (198, 168, 128), (132, 100, 70)); n = 20
+    for i in range(n):
+        x = (i+.5)/n; k = int(r.integers(5)); c = dict(col=(92, 48, 40), h=.15)
+        if k == 0: a.line([(x-.014, .2), (x-.014, .78), (x+.014, .78), (x+.014, .45)], .006, **c)
+        elif k == 1: a.poly([(x-.018, .22), (x+.018, .22), (x, .76)], **c)
+        elif k == 2: a.line([(x-.016, .3), (x+.016, .3)], .006, **c); a.line([(x, .3), (x, .8)], .006, **c); a.line([(x-.012, .62), (x+.012, .62)], .006, **c)
+        elif k == 3: a.line([(x-.016, .75), (x, .25), (x+.016, .75)], .006, **c); a.line([(x-.01, .55), (x+.01, .55)], .005, **c)
+        else: a.line([(x+.013*math.cos(t), .5+.24*math.sin(t)) for t in np.linspace(0, 5.2, 10)], .006, **c)
+    a = strip('key', (156, 138, 110), (120, 104, 82)); n = 12
+    for i in range(n): x = i/n; w = 1/n; q = [(.08, .2), (.08, .8), (.88, .8), (.88, .36), (.34, .36), (.34, .6), (.62, .6)]; a.line([(x+u*w, v) for u, v in q], .008, col=(196, 178, 146), h=1.1)
+    a = strip('blue', (44, 62, 108), (178, 140, 84)); n = 16
+    for i in range(n): x = (i+.5)/n; a.line([(x-.03, .5), (x-.012, .74), (x+.012, .26), (x+.03, .5)], .007, col=(196, 162, 100), h=.8); a.poly([(x-.007, .5), (x, .6), (x+.007, .5), (x, .4)], col=(66, 130, 132), h=.8)
+    a = strip('gold', (196, 144, 66), (124, 84, 40)); [a.line([(i/32, .25), ((i+.5)/32, .75), ((i+1)/32, .25)], .005, col=(112, 74, 36), h=.2) for i in range(32)]
+    a = strip('cope', (184, 154, 118), (160, 130, 98)); [a.line([(x, 0), (x, 1)], .003, col=(96, 74, 54), h=.1) for x in np.cumsum(r.uniform(.05, .09, 14)) if x < .98]
+    a = strip('fretstone', (112, 106, 92), (92, 86, 74)); n = 8
+    for i in range(n):
+        x = i/n; w = 1/n; q = [(.1, .16), (.1, .84), (.9, .84), (.9, .3), (.3, .3), (.3, .64), (.68, .64), (.68, .48), (.48, .48)]; a.line([(x+u*w, v) for u, v in q], .010, col=(158, 148, 124), h=1.3)
+        if i % 2: a.rect(x+.40*w, .40, x+.56*w, .56, col=(60, 142, 134), h=1.2)
+    a = strip('bronze', (96, 104, 76), (150, 112, 60)); [a.poly([((i+.5)/28+.009*math.cos(t), .5+.26*math.sin(t)) for t in np.linspace(0, 6.28, 9)], col=(188, 140, 72), h=1.2) for i in range(28)]
+    a = strip('dark', (52, 38, 32), (70, 52, 42))
+    c, h, _, _ = s.out(); f, g, w = noise('tf', 20, .9), noise('tg', 3, 1.4), noise('tw', 6, 1.2); wear = ss(.56, .70, w); c = mix(c, C(186, 158, 122), wear*.5); c = mix(c, C(82, 66, 48), ss(.55, .8, g)*.35); c *= (1+.25*(f-.5))[..., None]; save(o, 'trim', c, gaussian_filter(h, 1.4)*.28+.05*f, 8., .22+.25*(1-wear)*f)
+
+
+def relief(o):
+    s = Sheet((118, 110, 94), .3); B = (150, 140, 118); D = (84, 78, 66); T = (62, 140, 130); A = {k: At(s, v) for k, v in skins.RELIEF.items()}; r = R('re')
+    def frame(c, w=.05): c.rect(0, 0, 1, 1, col=B, h=1.); c.rect(w, w, 1-w, 1-w, col=D, h=.1)
+    c = A['serpent']; frame(c, .07); t = np.linspace(0, 1, 60); path = [(.5+.24*math.sin(u*9.5+.5)*(1-.25*u), .07+.76*u) for u in t]
+    for i in range(59): c.line(path[i:i+2], .20*(.55+.45*math.sin(min(1, i/14)*1.57)), col=(134, 126, 104), h=.75)
+    for i in range(1, 58, 2): x, y = path[i]; c.line([(x-.09, y), (x, y+.012), (x+.09, y)], .018, col=(176, 164, 136), h=1.15)
+    c.poly([(.32, .83), (.68, .83), (.78, .89), (.6, .95), (.4, .95), (.24, .89)], col=B, h=1.3); [c.poly([(x-.04, .885), (x, .9), (x+.04, .885), (x, .87)], col=T, h=1.5) for x in (.38, .62)]
+    c = A['mask']; c.rect(0, 0, 1, 1, col=D, h=.15); n = 13
+    for i in range(n): a0, a1 = math.pi*i/n, math.pi*(i+1)/n; R0, R1 = .20, .49; P = lambda a, q: (.5+q*math.cos(a), q*2*math.sin(a)*.98); c.poly([P(a0+.03, R0), P(a0+.03, R1), P(a1-.03, R1), P(a1-.03, R0)], col=T if i % 2 else B, h=.9); c.poly([P((a0*3+a1)/4, R0+.08), P((a0*3+a1)/4, R1-.05), P((a0+a1*3)/4, R1-.05), P((a0+a1*3)/4, R0+.08)], col=B if i % 2 else (176, 164, 136), h=1.2)
+    c.poly([(.5+.23*math.cos(a), .46*math.sin(a)) for a in np.linspace(0, math.pi, 20)], col=(138, 128, 106), h=1.2)
+    for g in (-1, 1): X = lambda x: .5+g*x; c.poly([(X(.05), .27), (X(.15), .31), (X(.17), .25), (X(.07), .22)], col=(30, 26, 22), h=.5); c.poly([(X(.08), .262), (X(.12), .285), (X(.135), .255), (X(.095), .24)], col=(224, 176, 78), h=1.); c.line([(X(.02), .30), (X(.10), .36), (X(.19), .33)], .02, col=(178, 166, 138), h=1.6); c.poly([(X(.02), .18), (X(.05), .19), (X(.04), .165)], col=(34, 28, 24), h=.6)
+    c.poly([(.33, .14), (.67, .14), (.64, .02), (.36, .02)], col=(34, 26, 22), h=.2); [c.poly([(x, .14), (x+.03, .14), (x+.015, .07)], col=(214, 200, 166), h=1.3) for x in np.arange(.35, .64, .042)]
+    c = A['spiral']; c.rect(0, 0, 1, 1, col=B, h=1.); q = [(.1, .1), (.1, .9), (.9, .9), (.9, .12), (.28, .12), (.28, .72), (.72, .72), (.72, .3), (.46, .3), (.46, .54)]; c.line(q, .075, col=D, h=.1)
+    c = A['square']; frame(c, .09); c.rect(.22, .22, .78, .78, col=B, h=1.); c.rect(.33, .33, .67, .67, col=T, h=.6); c.poly([(.5, .36), (.64, .5), (.5, .64), (.36, .5)], col=(180, 168, 138), h=1.2)
+    c = A['panel']; frame(c, .04); [c.poly([(x, .16), (x+.075, .16), (x+.0375, .8)], col=B, h=.9) for x in np.arange(.08, .9, .093)]; [c.rect(x+.03, .28, x+.045, .5, col=T, h=.6) for x in np.arange(.08, .9, .093)]
+    c = A['eagle']; frame(c, .04); [c.line([(.5+g*.05, .3+i*.12), (.5+g*(.44-.07*i), .5+.12*i)], .035, col=B, h=1.) for g in (-1, 1) for i in range(3)]; c.poly([(.45, .16), (.55, .16), (.53, .84), (.47, .84)], col=B, h=1.2)
+    c = A['rosette']; frame(c, .08); [c.poly([(.5+.34*q*math.cos(a+d), .5+.34*q*math.sin(a+d)) for d, q in ((0, .3), (-.3, .8), (0, 1.1), (.3, .8))], col=B, h=1.) for a in np.arange(8)*math.tau/8]
+    c = A['steps']; c.rect(0, 0, 1, 1, col=D, h=.1); [c.rect(.12*i, 0, 1-.12*i, .22*(i+1), col=np.array(B)*(.8+.07*i), h=.3+.25*i) for i in range(4)]
+    c, h, _, _ = s.out(); f, g = noise('ref', 24, .8), noise('reg', 3, 1.5); m = ss(.55, .72, g); c = mix(c, C(94, 106, 50), m*.6)*(1+.3*(f-.5))[..., None]; save(o, 'relief', c, gaussian_filter(h, 1.6)*.42+.05*f, 9., .36*(1-m)+.08, wrap=False)
+
+
+def cloth(o):
+    s = Sheet((120, 40, 40)); r = R('cl'); pal = dict(wine=((158, 38, 44), (206, 154, 82)), ochre=((214, 158, 66), (140, 52, 38)), indigo=((54, 58, 116), (198, 156, 88)), rust=((186, 84, 48), (222, 176, 104)))
+    for k, rect in skins.CLOTH.items():
+        a = At(s, rect); b, e = pal.get(k, ((142, 30, 36), (208, 158, 78)))
+        if k == 'banner':
+            a.poly([(.08, .06), (.5, .0), (.92, .06), (.92, 1), (.08, 1)], col=b, a=255, h=.3); [a.rect(x, .05, x+.06, 1, col=e, h=.4) for x in (.14, .80)]; a.line([(.5, .30), (.32, .58), (.5, .80), (.68, .58), (.5, .30), (.5, .16)], .05, col=e, h=.5); a.rect(.08, .92, .92, .97, col=e, h=.4); continue
+        a.rect(0, .10, 1, 1, col=b, a=255, h=.3); n = 14 if rect[2]-rect[0] > .9 else 10
+        for i in range(n): x = i/n; a.poly([(x, .11), (x+1/n, .11), (x+.5/n, .01)], col=b, a=255, h=.3); a.poly([(x+.2/n, .13), (x+.8/n, .13), (x+.5/n, .06)], col=e, h=.4)
+        a.rect(0, .15, 1, .20, col=e, h=.4); a.rect(0, .235, 1, .25, col=e, h=.4)
+        for i in range(0, n, 2): a.rect(i/n, .28, (i+.35)/n, .97, col=np.array(b)*.80, h=.3)
+    c, h, a, _ = s.out(); f, g, w = noise('cf', 60, .6), noise('cg', 3, 1.5), noise('cw', 3, 1.3, 60, 1., .2); c = mix(c, C(196, 176, 146), ss(.52, .8, g)*.28)*(.82+.36*w)[..., None]*(1+.12*(f-.5))[..., None]; save(o, 'cloth', c, .3*w+.03*f, 7., np.full((N, N), .05), alpha=(a > .5).astype(float), wrap=False)
+
+
+def leaf(o):
+    s = Sheet((52, 70, 24)); r = R('lf'); A = {k: At(s, v) for k, v in skins.LEAF.items()}; asp = {k: (v[3]-v[1])/(v[2]-v[0]) for k, v in skins.LEAF.items()}
+    def blade(c, k, x, y, L, w, t, col, h=.5):
+        u = np.array([math.cos(t), math.sin(t)/asp[k]]); v = np.array([-math.sin(t), math.cos(t)/asp[k]]); p = np.array([x, y]); q = [p, p+u*L*.35+v*w, p+u*L*.7+v*w*.8, p+u*L, p+u*L*.7-v*w*.8, p+u*L*.35-v*w]
+        c.poly(q, col=col, a=255, h=h); c.poly([q[0], q[1], q[2], q[3]], col=np.array(col)*1.16, h=h+.2)
+    G = lambda a, b: np.array(a)+(np.array(b)-np.array(a))*r.random()
+    k = 'canopy'; c = A[k]
+    for x, y, t, L in [(.5, .02, 1.57+d, l) for d, l in ((-.9, .5), (-.45, .7), (0, .8), (.45, .7), (.9, .5))]: c.line([(x, y), (x+L*math.cos(t), y+L*math.sin(t))], .018, col=(74, 54, 34), a=255)
+    for i in range(620): d = math.sqrt(r.random())*.47; a = r.uniform(0, 6.28); x, y = .5+d*math.cos(a), .52+d*.94*math.sin(a); blade(c, k, x-.03, y, r.uniform(.07, .12), .018, r.uniform(0, 6.28), G((58, 78, 24), (150, 158, 58))*(.62+.5*y), r.uniform(.2, .8))
+    k = 'broad'; c = A[k]
+    for i in range(46): t = r.uniform(.25, 2.9); L = r.uniform(.35, .62)*(.7+.35*math.sin(t)); blade(c, k, .5+r.uniform(-.1, .1), .02+r.uniform(0, .12), L, .06, t, G((48, 84, 30), (126, 156, 62)), r.uniform(.2, .8))
+    k = 'fern'; c = A[k]
+    for i in range(22):
+        t = .3+2.54*i/21+r.uniform(-.06, .06); L = r.uniform(.6, .95)*(.62+.35*math.sin(t)); P = [(.5+L*.62*q*math.cos(t)*(1+.2*q), .03+L*q*math.sin(t)-.18*q*q) for q in np.linspace(0, 1, 12)]; col = G((58, 96, 36), (138, 170, 72)); c.line(P, .012, col=col*.8, a=255)
+        for (x, y), (x2, y2) in zip(P[1:], P[2:]): d = math.atan2(y2-y, x2-x); [blade(c, k, x, y, .12, .016, d+g, col*r.uniform(.8, 1.1), .5) for g in (-.9, .9)]
+    k = 'grass'; c = A[k]
+    for i in range(120): x = r.uniform(.02, .98); t = 1.57+r.uniform(-.28, .28); L = r.uniform(.5, .97); blade(c, k, x, 0, L, .012, t, G((92, 122, 36), (184, 190, 84))*r.uniform(.8, 1.05), r.uniform(.2, .8))
+    k = 'palm'; c = A[k]; c.line([(0, .5), (1, .5)], .012, col=(140, 132, 70), a=255)
+    for i in range(62):
+        x = .02+.95*i/61; L = .13*(1-.78*x)*(1.1 if x > .06 else .6)
+        for g in (-1, 1): blade(c, k, x, .5, L*1.35, .0065, g*(1.0-.35*x), G((62, 92, 32), (142, 160, 70)), .5)
+    k = 'bloom'; c = A[k]; dens = lambda x, y: (.5-abs(x-.5)*(.75+.5*(1-y)))*1.4+.35*y
+    for i in range(1300):
+        x, y = r.random(2)
+        if dens(x, y) < .22+.4*r.random(): continue
+        if r.random() < .30: blade(c, k, x, y, .055, .013, r.uniform(0, 6.28), G((56, 88, 34), (122, 146, 58)), .3)
+        else: b = G((206, 34, 110), (255, 112, 168))*r.uniform(.72, 1.); [blade(c, k, x, y, .034, .012, a+r.uniform(-.3, .3), np.clip(b, 0, 255), r.uniform(.5, .9)) for a in (0, 2.1, 4.2)]
+    k = 'ivy'; c = A[k]
+    for i in range(14):
+        x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.45, .98); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
+        for x_, y_ in P: [blade(c, k, x_, y_, r.uniform(.04, .07), .016, r.uniform(-2.9, -.2), G((58, 84, 30), (134, 148, 60)), r.uniform(.3, .8)) for _ in range(3)]
+    c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
+
+
+ALL = dict(plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
+BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
+def one(a):
+    global N, yy, xx
+    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]
+
+
+if __name__ == '__main__':
+    import time; t = time.time(); out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(4) as e: print(*e.map(one, [(str(out), k) for k in (sys.argv[2:] or ALL)]), round(time.time()-t, 1), 's')

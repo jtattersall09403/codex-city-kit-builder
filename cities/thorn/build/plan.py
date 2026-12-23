@@ -9,19 +9,42 @@ from functools import lru_cache
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape, Polygon, LineString, Point
-from ground import district, G, SITE
+from ground import district, G, SITE, QUAY_Z
 
-STOREY = dict(dres=3.3, civic=3.5, velothi=3.4, tile=3.1, timber=3.0, reed=2.9, imperial=3.3)
+STOREY = dict(stone=3.6, dres=3.3, civic=3.5, velothi=3.4, tile=3.1, timber=3.0, reed=2.9, imperial=3.3)
 LANDMARK = dict(ThornPalace='palace', StoneMarket='stonehall', ConclaveOne='shrine', Votives='shrine',
-                SaintRoris='shrine', MerchantHall='gablehall', Ulvarys='gablehall', OldKeep='keep')
+                SaintRoris='shrine', SaintRorisReturn1='shrine', MerchantHall='gablehall', Ulvarys='gablehall', OldKeep='keep')
 USES = dict(MerchantHall='Merchants\' hall with shops under the porch', Canal07='Watch families\' house by the west gate',
             GatePier='Gate booth of the water gate', HideStore='Hide sellers\' store')
+PREFER = {'Ulvarys.0': 'ShipQuay', 'ThornPalace.0': 'Hearing', 'StoneMarket.0': 'StoneQuay', 'MerchantHall.0': 'Market', 'ConclaveOne.0': 'ShrineCourt', 'Votives.0': 'ShrineCourt'}
 FORT_Z = 10.29
 # Fort Thornmoth's four ranges stand against its north and south walls; doors open on the yard.
 FORT = dict(MothBarracks=((-262.4, -23.6, -247., -16.6), 'Barracks with a guest bunk', 'Ten Archwardens and an authorised guest', 'S'),
             MothCaptain=((-243., -23.6, -230.6, -16.6), "Captain's quarters and office", 'Watch captain', 'S'),
             MothArms=((-243., -53.4, -230.6, -46.4), 'Arms store with a sales counter', 'Dunmer quartermaster', 'N'),
             MothBond=((-262.4, -53.4, -247., -46.4), 'Bond store, custody desk and cells', 'Guard, prisoners and custodian', 'N'))
+
+
+def hallbox(c, L, W, deg):
+    a = math.radians(deg); u = np.array([math.cos(a), math.sin(a)]); v = np.array([-u[1], u[0]]); c = np.array(c)
+    return [tuple(c+u*i*L/2+v*j*W/2) for i, j in ((-1, 1), (-1, -1), (1, -1), (1, 1))]
+
+
+# The approved overview is ochre terraces nearly everywhere: red tile is the old keep's quarter and the
+# merchants' square, timber the island, reed the south margin and the stilt row.
+LOOK = {**{k: 'dres' for k in ('Canal01', 'Canal01Return1', 'Canal05', 'Canal05Return1', 'Canal06', 'Canal14', 'Canal17', 'Canal18', 'Canal23', 'Canal09', 'TollClerkReturn1')}, 'HideStore': 'timber'}
+
+
+# Landmark masses drawn by hand inside their plots: outline, tradition, storeys, roof, floor.
+MASSES = dict(
+    MerchantHall=[([(-65.8, -99.), (-65.8, -90.7), (-83., -91.2), (-83., -103.), (-80., -103.)], 'tile', 2, 'gable', None)],
+    Ulvarys=[([(37., -52.), (53.2, -52.), (53.2, -40.), (37., -40.)], 'timber', 2, 'gable', None),
+             ([(37., -40.), (44., -40.), (44., -33.), (43., -30.5), (37., -35.)], 'timber', 1, 'gable', None),
+             ([(44., -33.2), (53., -33.4), (56., -32.), (43., -30.5)], 'timber', 1, 'gable', None)],
+    OldKeep=[([(-126., -76.), (-126., -66.6), (-134.6, -66.2), (-134.6, -71.)], 'imperial', 4, 'hip', None),
+             ([(-126., -66.6), (-126., -61.1), (-130.7, -62.), (-139.1, -68.3), (-134.6, -71.), (-134.6, -66.2)], 'imperial', 2, 'hip', None)],
+    StoneMarket=[(hallbox((-6., -112.2), 13., 9.6, 180), 'stone', 2, 'stonehall', None)],
+    SaintRorisReturn1=[([(-16.3, -37.), (-17., -22.3), (-37.3, -23.9), (-37.9, -36.7)], 'velothi', 2, 'flat', None)])
 
 
 def rnd(*key):
@@ -94,7 +117,7 @@ def ground_along(a, b, off=.6, n=9):
 
 def street_level(x, y):
     x = np.asarray(x, float); z = G(x, y)
-    return np.where(x > -13, 2.4, np.where(x < -220, FORT_Z, z))   # bridge, stilt deck and island quay are one level
+    return np.where((x > -21) & (x < 9.4) & (y < -97.02) & ((x > -13) | (x > -13-(-97-y)*.31)), QUAY_Z, np.where(x > -13, 2.4, np.where(x < -220, FORT_Z, z)))   # bridge, stilt deck and island quay are one level
 
 
 def make_lot(name, i, poly, style, storeys, roof, own, floor=None):
@@ -119,13 +142,15 @@ def buildings():
     d = district(); out = {}
     who = {r['id']: r for r in json.loads((SITE/'authority/assignments.json').read_text())['records']}
     for name, p in d['plots'].items():
-        poly = tidy(shape(p['footprint'])); style = p['style']; r = rnd(name); role = p['role']
+        poly = tidy(shape(p['footprint'])); style = LOOK.get(name, p['style']); r = rnd(name); role = p['role']
         kind = LANDMARK.get(name, 'house')
         gz = np.concatenate([ground_along(a, b, .3) for a, b in zip(list(poly.exterior.coords), list(poly.exterior.coords)[1:])])
         relief = np.ptp(gz)
         axis = long_axis(poly); L = np.hypot(*axis)
         lots = []
-        if kind == 'house':
+        if name in MASSES:
+            for i, (q, st, n, roof, fl) in enumerate(MASSES[name]): lots.append(make_lot(name, i, Polygon(q), st, n, roof, name, fl))
+        elif kind == 'house':
             n = max(1, round(L/(9.5 if style in ('dres', 'civic', 'velothi') else 8.5)))
             if relief > 2.6:       # terrace the lots up the hill
                 c = poly.centroid; e = 2.
@@ -140,11 +165,12 @@ def buildings():
                 s = min(s, 3)
                 if style in ('reed',): s = 1
                 if style == 'timber': s = min(s, 2)
+                if q.area < 20: s = min(s, 2)      # no room for a second stair
                 roof = dict(dres='flat', civic='flat', velothi='flat', tile='gable', timber='gable', reed='thatch', imperial='hip')[style]
-                if style == 'dres' and r.random() < .16: roof = 'barrel'
+                if style in ('dres', 'civic') and r.random() < .15: roof = 'barrel'
                 lots.append(make_lot(name, i, q, style, s, roof, name))
         else:
-            s = dict(palace=3, stonehall=2, shrine=2, gablehall=2, keep=3)[kind]
+            s = dict(palace=3, stonehall=2, shrine=1 if name == 'Votives' else 2, gablehall=2, keep=3)[kind]
             fl = p['z'] if kind in ('palace', 'stonehall') else None
             lots.append(make_lot(name, 0, poly, style, s, kind, name, fl))
         doors(name, lots, r)
@@ -205,17 +231,21 @@ def doors(name, lots, r):
                 q = a+(b-a)*t; m = np.array([(b-a)[1], -(b-a)[0]])/e['length']
                 g = [float(street_level(*(q+m*o+s*(b-a)/e['length']))) for o in (.5, 1.2) for s in (-.6, .6)]
                 fall = max(g)-min(g); z = sum(g)/4
-                score = -3*fall - 1.4*abs(z+.15-lot['floor']) - 1.2*abs(t-.5) + min(e['length'], 8)*.12
+                want = PREFER.get(lot['id']); bonus = 6 if want and want == e['faces'] else 0
+                score = bonus - 3*fall - 1.4*abs(z+.15-lot['floor']) - 1.2*abs(t-.5) + min(e['length'], 8)*.12
                 if best is None or score > best[0]: best = (score, j, t, z, fall)
         if best: cand.append((best, lot))
     for best, lot in cand:
         _, j, t, z, fall = best
+        hill = lot['floor'] > 6 and lot['style'] in ('dres', 'civic', 'velothi') and lot['roof'] in ('flat', 'barrel')
+        if hill:        # a roof on the hill is the terrace of the lane above it, so the palace shows over all
+            up = max(e['ground'][1] for e in lot['edges']); lot['storeys'] = max(1, min(lot['storeys'], int((up+1.2-lot['floor'])/lot['storey_m']+.35))); lot['eave'] = round(lot['floor']+lot['storeys']*lot['storey_m'], 2)
         if best[0] < -2.4 and best is not max((c[0] for c in cand), key=lambda c: c[0]): continue
         shift = z+.12-lot['floor']
         lot['floor'] = round(z+.12, 2); lot['eave'] = round(lot['eave']+shift, 2)
         wide = lot['style'] in ('dres', 'civic', 'velothi')
         w, h = (1.3, 2.5) if wide else (1.2, 2.2)
-        if lot['roof'] in ('palace', 'stonehall', 'gablehall'): w, h = 2.2, 3.0
+        if lot['roof'] in ('palace', 'stonehall') or lot['id'] in ('MerchantHall.0', 'Ulvarys.0'): w, h = 2.2, 3.0
         lot['doors'].append(dict(id=lot['id']+'.door', edge=j, t=round(float(t), 3), width=w, height=h, sill=lot['floor'],
                                  faces=lot['edges'][j]['faces']))
 

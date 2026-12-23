@@ -6,6 +6,7 @@ from shapely.geometry import shape, Polygon, box, LineString
 from shapely.ops import unary_union
 import contourpy
 import skins
+from lite import collide
 from lite.mesh import Mesh, TILE
 from ground import G, district, STAIR, stairs, STEP
 from plan import street_level
@@ -78,15 +79,20 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                     L = np.hypot(*(e[u]-q[u]))/3; m.quad('ashlar', [*q[u], top-rise-.03], [*e[u], top-rise-.03], [*e[u], top], [*q[u], top], [(0, 0), (L, 0), (L, .07), (0, .07)], .62)
 
 
+def ramp(m, g, z=G):
+    """What the feet meet on stepped ground: a slope through the middle of the treads."""
+    collide.slab(m, g, lambda x, y: z(x, y)+.07, .6, 1.8, .95)
+
+
 def ascent():
     """The claims stair: four flights of twenty-four, eight metres wide, cheeks and bowl plinths."""
     m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']
-    m.quad('flags', [x0, -100, z], [x1, -100, z], [x1, y, z], [x0, y, z])
+    m.solid(((x0+x1)/2, -99.25, z-.3), (8, 1.5, .6)); m.quad('flags', [x0, -100, z], [x1, -100, z], [x1, y, z], [x0, y, z])
     for f in range(4):
         for i in range(24):
-            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(0, .02), (8/k, .02), (8/k, .08), (0, .08)], .62)
-            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(i*.3, 0), (i*.3+8/k, 0), (i*.3+8/k, .11), (i*.3, .11)], 1.); y += .325
-        end = y+1.6 if f < 3 else -60.; m.quad('flags', [x0, y, z], [x1, y, z], [x1, end, z], [x0, end, z]); y = end
+            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(i*.61 % 1, .03+i % 9/9), (i*.61 % 1+8/k, .03+i % 9/9), (i*.61 % 1+8/k, .085+i % 9/9), (i*.61 % 1, .085+i % 9/9)], .8)
+            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(i*.37 % 1, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1+.108), (i*.37 % 1, i*.139 % 1+.108)], np.array([1.25, 1.22, 1.15])*(.94+.12*(i*.618 % 1))); y += .325
+        end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0, y, z], [x1, y, z], [x1, end, z], [x0, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):
         y = -98.5; z = STAIR['low']
@@ -121,7 +127,7 @@ def build():
     d = district(); groups = {}
     for k, s in d['spaces'].items():
         g = shape(s['footprint']).buffer(.02)
-        if g.centroid.x > -13 or k == 'ClaimsStair': continue
+        if g.centroid.x > -13 or k in ('ClaimsStair', 'StoneQuay'): continue
         groups.setdefault(PAVE.get(k, 'setts'), []).append(g)
     out = {}
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
@@ -129,8 +135,8 @@ def build():
         u = unary_union(gs).difference(pool if mat == 'flags' else Polygon())
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(.4)) if p.area > 4]) & g
-            floor(m, g.difference(s), mat, G)
-            if s.area > 1: steps(m, s, mat)
+            floor(m, g.difference(s), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
+            if s.area > 1: steps(m, s, mat); ramp(m, s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
     m, h = ascent(); out['ClaimsStair'] = m
     return out, h

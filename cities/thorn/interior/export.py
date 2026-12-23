@@ -16,7 +16,7 @@ import numpy as np
 import build, sheets, programme
 from lite import nif, dds
 
-ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGTho'
+ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
 WOOD = {'boards', 'deck', 'beam', 'weave', 'reeds', 'thatch'}
 LOOKS = {k: dict(gloss=float(v[2]), spec=float(v[3]), glow=1.2 if k == 'glass' else 0., solid='wood' if k in WOOD else 'metal' if k == 'bronze' else 'stone', **(dict(tint=(1., .75, .45)) if k == 'bronze' else {})) for k, v in sheets.SKINS.items()}
 SIZE = {k: 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim') else 1024 for k in sheets.SKINS}
