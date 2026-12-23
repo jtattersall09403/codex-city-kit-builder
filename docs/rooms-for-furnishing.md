@@ -50,7 +50,8 @@ empty of these. Mark where they are used instead.
 
 A fixed counter or shelf needs a real flat top of 0.25 or deeper. Goods are laid on its triangles.
 
-A window's panes are of the kit's `quarry` or `glass` material and nothing else is. The code finds a window by them.
+A window's panes are of the material `quarry`, or of one with `glass` in its name, and nothing else is. The code finds
+a window by them.
 
 ## What `room.json` says
 
