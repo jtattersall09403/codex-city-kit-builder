@@ -24,7 +24,7 @@ def fold(m, c, w, h, yaw, tilt, name, col, bend=.55):
 
 
 def clump(m, c, r, h, n, name, rng, col=1., flat=.0):
-    for k in range(n): a = k*math.pi/n+rng.uniform(-.3, .3); q = np.array(c)+[*(rng.uniform(-r, r, 2)*.25), 0]; card(m, q, r*2*rng.uniform(.85, 1.1), h*rng.uniform(.85, 1.1), a, rng.uniform(-.2, .2)+flat, name, col*rng.uniform(.85, 1.))
+    for k in range(n): a = k*math.pi/n+rng.uniform(-.3, .3); q = np.array(c)+[*(rng.uniform(-r, r, 2)*.25), 0]; fold(m, q, r*2.1*rng.uniform(.85, 1.1), h*rng.uniform(.85, 1.1), a, rng.uniform(-.2, .2)+flat, name, col*rng.uniform(.85, 1.))
 
 
 def palm(H=6.5, seed=1, n=11):
@@ -79,12 +79,15 @@ def glazed(m):
 
 def kit():
     r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=22), TreeWide=tree(6.5, 3.6, 8, cards=34, trunk=.34), Hist=hist())
+    m = Mesh(); n = 12; A = np.arange(n)*math.tau/n; at = lambda q, z: [np.array([q*math.cos(a), q*math.sin(a), z]) for a in A]; o, t, i_, e = at(1.0, -.1), at(.98, .16), at(.74, .16), at(.72, .05)          # the kerb and bare earth round a tree in paving
+    for k in range(n): j = (k+1) % n; c = r.uniform(.8, 1.05); m.quad('ashlar', o[k], o[j], t[j], t[k], None, [.6*c, .6*c, c, c]); m.quad('ashlar', t[k], t[j], i_[j], i_[k], None, c); m.quad('ashlar', i_[k], i_[j], e[j], e[k], None, .5*c)
+    m.poly('ashlar', e, np.array(e)[:, :2]*.12, np.array([.34, .25, .17])); K['TreeRing'] = m
     m = Mesh(); clump(m, (0, 0, 0), .52, 4.8, 3, 'canopy', r, .62); K['Cypress'] = m
     m = Mesh(); clump(m, (0, 0, 0), .8, 1.3, 3, 'broad', r); K['Shrub'] = m
     m = Mesh(); clump(m, (0, 0, 0), 1.05, 1.5, 4, 'bloom', r); clump(m, (.2, .1, 0), .7, .8, 2, 'broad', r); K['BloomBush'] = m
     m = Mesh(); m.lathe('glaze', (0, 0, 0), [(.22, 0), (.33, .16), (.37, .32), (.33, .5), (.26, .58), (.27, .62), (.34, .65), (.34, .69), (.27, .69), (.25, .6)], 14, np.array([.6, .9, 1, 1, .8, .9, 1.1, 1.15, .7, .3])); glazed(m); clump(m, (0, 0, .55), .85, 1.5, 3, 'fern', r); m.solid((0, 0, .35), (.6, .6, .7)); K['PotPalm'] = m
     m = Mesh()
-    for s, w, h, d in ((-.8, 1.7, 2.0, .16), (.6, 2.0, 2.7, .10), (0., 2.2, 1.5, .26)): a = np.array([s, -d, 0]); q = [a+[-w/2, 0, -h], a+[w/2, 0, -h], a+[w/2, -.1, .12], a+[-w/2, -.1, .12]]; m.quad('leaf', *q, cell(LEAF['bloom'], SQ), 1., np.broadcast_to([0, -.7, .7], (4, 3)))
+    for s, w, h, d in ((-.8, 1.7, 2.0, .16), (.6, 2.0, 2.7, .10), (0., 2.2, 1.5, .26), (1.15, 1.1, 1.3, .3), (-.35, 1.1, 2.5, .2)): fold(m, (s, -d-.12, -h), w*1.1, h+.12, r.uniform(-.25, .25), r.uniform(.0, .1), 'bloom', r.uniform(.8, 1.05), -.5)
     K['BloomHang'] = m
     # A climber: woody foot at the wall, up, then out along a beam or parapet. The wall looks to -y.
     m = Mesh(); P = [np.array(q) for q in ((0, -.16, -.15), (.07, -.11, .8), (-.05, -.10, 1.7), (.10, -.12, 2.5), (.75, -.14, 3.0))]
@@ -92,7 +95,7 @@ def kit():
     tube(m, P[2], np.array([-.62, -.12, 2.75]), .032, .015, 4, 'wood', 0, .8)
     for x, z, w, h, d, a in ((-.55, 2.0, 1.5, 1.25, .13, .10), (.15, 2.35, 1.7, 1.35, .22, -.12), (1.0, 2.35, 1.6, 1.2, .16, .14), (.45, 1.75, 1.1, .95, .30, .3), (-.15, 1.35, .8, .8, .2, -.3), (1.55, 2.6, 1.0, .85, .24, -.2)): card(m, (x, -d, z), w*.82, h*.8, a*2, .16*(1 if a > 0 else -1), 'bloom', r.uniform(.68, 1.05))
     for x, z, w, h, d in ((-.7, 1.7, .9, 1.4, .07), (.5, 1.5, 1.1, 1.8, .06), (1.35, 1.9, .9, 1.3, .08)): card(m, (x, -d, z), w, h, .05, .02, 'ivy', .85)
-    for x, z, w in ((-.3, 2.75, .9), (.6, 2.95, 1.), (.05, 1.1, .5)): card(m, (x, -.1, z), w, w*.8, .1, .1, 'broad', .9)
+    for x, z, w in ((-.3, 2.75, .9), (.6, 2.95, 1.)): card(m, (x, -.1, z), w, w*.8, .1, .1, 'broad', .9)
     K['BloomClimb'] = m        # and BloomHang is against a wall that looks to -y, hung from its head
     m = Mesh(); a = np.array([0, -.08, 0]); q = [a+[-1.2, 0, -3.4], a+[1.2, 0, -3.4], a+[1.2, 0, .1], a+[-1.2, 0, .1]]; m.quad('leaf', *q, cell(LEAF['ivy'], SQ), .9, np.broadcast_to([0, -.7, .7], (4, 3))); K['IvyHang'] = m
     m = Mesh()

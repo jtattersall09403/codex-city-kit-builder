@@ -249,6 +249,7 @@ def doors(name, lots, r):
         if lot['roof'] in ('palace', 'stonehall') or lot['id'] in ('MerchantHall.0', 'Ulvarys.0'): w, h = 2.2, 3.0
         lot['doors'].append(dict(id=lot['id']+'.door', edge=j, t=round(float(t), 3), width=w, height=h, sill=lot['floor'],
                                  faces=lot['edges'][j]['faces']))
+        if lot['id'] == 'GatePier.0': lot['doors'][-1].update(t=.83, width=1.1)          # clear of the great gate's battered corner
 
 
 def world(e, t):

@@ -71,11 +71,42 @@ def aged(m, l, f, wall, holes, tint, sills, h0=0.):
     """A lime wall with its damp foot, rain runs, patches and, on some houses, a painted foot."""
     if wall != 'plaster': return panel(m, f, wall, holes, h0=h0, tint=tint)
     r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); bare = []; solid = sh.union_all([Polygon(o).buffer(.35) for o in holes]) if holes else Polygon()
-    for _ in range(int(r.integers(0, 3)) if f.L > 3 and not h0 else 0):
-        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.75, min(f.H-1.2, 1.7))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.28, .55), np.sin(A)*r.uniform(.16, .30)], 1)*r.uniform(.72, 1.12, 13)[:, None]
+    for n_ in range(int(r.integers(1, 4)) if f.L > 3 and not h0 else 0):
+        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.75, min(f.H-1.2, 1.7)) if n_ < 2 else r.uniform(1.6, max(1.7, f.H-1.1))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.34, .85), np.sin(A)*r.uniform(.20, .46)], 1)*r.uniform(.62, 1.15, 13)[:, None]
         g = Polygon(q)
         if g.is_valid and not g.intersects(solid): bare.append(q); solid = solid | g.buffer(.4)
-    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, bare, 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile') else None)
+    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, bare, 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile') else None, deep=.035)
+    if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile'):          # the painted foot ends in a painted line, so it reads as brushwork
+        for g in sh.get_parts(sh.box(.0, 1.20, f.L, 1.275).difference(sh.union_all([Polygon(o).buffer(.02) for o in [*holes, *bare]]) if holes or bare else Polygon())):
+            if g.geom_type == 'Polygon' and g.area > .003: q = np.array(sh.orient_polygons(g).exterior.coords)[:-1]; P = f.at(q[:, 0], q[:, 1], .006); m.poly('plaster', P, f.uv(q[:, 0], q[:, 1], 'plaster'), np.array(tint(P))*DADO[k % 4]*[.42, .30, .32])
+    if f.L > 1.6: wear(m, f, holes, tint, r, solid)
+
+
+def wear(m, f, holes, tint, r, solid):
+    """What the years do to a lime wall, a finger proud of it so no wall is cut: cracks from the corners of its openings, and mends in another batch of lime."""
+    room = Polygon([(.15, .6), (f.L-.15, .6), (f.L-.15, f.H-.35), (.15, f.H-.35)]); shade = lambda q: np.array(tint(f.at(q[:, 0], q[:, 1]))) if tint is not None else np.ones((len(q), 3))
+    for o in holes:
+        if r.random() < .3: continue
+        up = r.random() < .6; g = 1 if r.random() < .5 else -1; q = np.array([o[:, 0].max() if g > 0 else o[:, 0].min(), o[:, 1].min()+(o[:, 1].max()-o[:, 1].min())*(.62 if up else 0)])+[g*.1, 0 if up else -.12]
+        n = int(r.integers(4, 7)); step = np.stack([g*r.uniform(.03, .22, n), (1 if up else -1)*r.uniform(.12, .30, n)], 1); X = np.vstack([q, q+np.cumsum(step, 0)]); w = np.linspace(.022, .004, n+1)
+        for k in range(n):
+            a, b = X[k], X[k+1]
+            if not (room.contains(Point(a)) and room.contains(Point(b))): break
+            Q = np.array([a-[w[k], 0], a+[w[k], 0], b+[w[k+1], 0], b-[w[k+1], 0]]); Q = Q if (b-a)[1] > 0 else Q[::-1]; m.quad('plaster', *(f.at(x, y, .006) for x, y in Q), None, shade(Q)*.34)
+    for _ in range(int(r.integers(1, 3+int(f.L > 6)))):
+        n = 11; c = np.array([r.uniform(.6, max(.61, f.L-.6)), r.uniform(.9, max(1., f.H-.8))]); A = np.arange(n)*math.tau/n; Q = c+np.stack([np.cos(A)*r.uniform(.3, 1.0), np.sin(A)*r.uniform(.22, .7)], 1)*r.uniform(.7, 1.15, n)[:, None]; g = Polygon(Q)
+        if not g.is_valid or not room.contains(g) or g.intersects(solid): continue
+        solid = solid | g.buffer(.2); k = np.array([(1.08, 1.07, 1.04), (.90, .90, .90), (.99, .92, .83)][int(r.integers(3))])*shade(Q); P = [f.at(x, y, .014) for x, y in Q]; m.poly('plaster', np.array(P), f.uv(Q[:, 0]+1.7, Q[:, 1]+.9, 'plaster'), k)
+        for i in range(n): j = (i+1) % n; m.quad('plaster', f.at(*Q[i], 0), f.at(*Q[j], 0), P[j], P[i], None, k[i]*(1.05 if Q[j][0] < Q[i][0] else .62))
+
+
+def quoins(m, a, b, r, z=.45):
+    """The stone of a corner where its lime has gone: long and short courses, seen on both walls. a ends at the corner, b starts there."""
+    for k in range(int(r.integers(3, 7))):
+        h = r.uniform(.22, .34); u, v = (r.uniform(.42, .60), r.uniform(.20, .30))[::1 if k % 2 else -1]; c = r.uniform(.86, 1.08)
+        if z+h > min(a.H, b.H)-.9: break
+        for f, s0, s1 in ((a, a.L-u, a.L+.012), (b, -.012, v)): m.quad('ashlar', f.at(s0, z+.012, .012), f.at(s1, z+.012, .012), f.at(s1, z+h, .012), f.at(s0, z+h, .012), f.uv(np.array([s0, s1, s1, s0])+k*.7, np.array([z, z, z+h, z+h]), 'ashlar'), c)
+        z += h
 
 
 def neighbours():
@@ -154,9 +185,10 @@ def shell(l, coarse=False):
                 aged(m, l, f, wall, hs, tint, [(o[:, 0].min(), o[:, 0].max(), o[:, 1].min(), 1.3) for o in hs], h0)
             continue
         front(m, l, f, e, door.get(i), wall, tint, colour, r, hang, i)
-    if st in ('dres', 'civic') and H > 3.6:
+    if wall == 'plaster':
         for i in range(n):
-            if street[i] and street[i-1] and min(faces[i].L, faces[i-1].L) > 2.6 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1.7 for d in l['doors']): pier(m, P, i, z0, H*.6, lean, colour, z0-l['base']+.6)
+            if st in ('dres', 'civic') and H > 3.6 and street[i] and street[i-1] and min(faces[i].L, faces[i-1].L) > 2.6 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1.7 for d in l['doors']): pier(m, P, i, z0, H*.6, lean, colour, z0-l['base']+.6)
+            elif street[i] and street[i-1] and wall == 'plaster' and side[i] is None and side[i-1] is None and min(faces[i].L, faces[i-1].L) > 1.4 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1. for d in l['doors']): quoins(m, faces[i-1], faces[i], rnd(l['id'], 'quoin', str(i)))
     cover(m, l, T, top, r, colour, street, False, hang, faces)
     return m, hang
 

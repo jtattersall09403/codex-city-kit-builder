@@ -84,6 +84,60 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                     L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.044), (a_, b_+.044)], [.42, .42, .80, .80])
 
 
+def cliffs(u, over=1.5):
+    """Where the hill falls too fast for any stair: masonry stands there, never paving."""
+    a, b, c, d = u.bounds; xs = np.arange(a-1, c+1.5, .25); ys = np.arange(b-1, d+1.5, .25); X, Y = np.meshgrid(xs, ys); Z = G(X, Y); gy, gx = np.gradient(Z, .25); s = np.hypot(gx, gy)
+    P = parts(polys(contourpy.contour_generator(xs, ys, s, fill_type='OuterOffset').filled(over, 99.)).buffer(.2)); inside = lambda p: Z[sh.contains_xy(p, X, Y)]
+    return unary_union([p for p in P if p.area > .3 and len(inside(p)) and np.ptp(inside(p)) > 1.1]) & u
+
+
+def bank(m, g, cell=.5):
+    """A battered retaining wall over a fall of the hill: coursed stone drawn level, with a coped parapet where people stand above it."""
+    k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds
+    for x in np.arange(math.floor(a/cell)*cell, c, cell):
+        for y in np.arange(math.floor(b/cell)*cell, d, cell):
+            for p in parts(g & box(x, y, x+cell, y+cell)):
+                p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
+                if len(q) < 3: continue
+                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
+                m.tris('ashlar', P[t], (np.column_stack((q @ [-math.sin(w), math.cos(w)], z))/k)[t], np.full((len(P), 3), .92)[t])
+    for p in parts(g):
+        q = np.array(sh.orient_polygons(p.simplify(.3)).exterior.coords)[:, :2]
+        for u, v in zip(q, q[1:]):
+            L = np.hypot(*(v-u))
+            if L < .7: continue
+            n = np.array([(v-u)[1], -(v-u)[0]])/L; h = (u+v)/2; top = float(G(*(h+n*.35))); far = float(G(*(h+n*1.1)))
+            if top-float(G(*(h-n*.5))) > .7 and abs(far-top) < .5 and _edge_far(h+n*.5): rail(m, u, v, n, *(float(G(*(w+n*.35))) for w in (u, v)))
+
+
+def rail(m, a, b, n, za, zb, h=.85, t=.3):
+    """A coped parapet that climbs with the lane, n toward the people."""
+    if abs(za-zb) > 1.6: return          # over the fall itself nobody stands
+    P = lambda q, d, z: [*(q+n*d), z]; k = TILE['trim']; L = np.hypot(*(b-a))/k; c0, c1 = COPE, COPE+.118
+    m.quad('ashlar', P(a, t, za-.3), P(b, t, zb-.3), P(b, t, zb+h-.12), P(a, t, za+h-.12), None, [.7, .7, 1., 1.]) if (b-a) @ [-n[1], n[0]] > 0 else m.quad('ashlar', P(b, t, zb-.3), P(a, t, za-.3), P(a, t, za+h-.12), P(b, t, zb+h-.12), None, [.7, .7, 1., 1.])
+    a, b, za, zb = (a, b, za, zb) if (b-a) @ [-n[1], n[0]] > 0 else (b, a, zb, za)
+    m.quad('ashlar', P(b, 0, zb-.3), P(a, 0, za-.3), P(a, 0, za+h-.12), P(b, 0, zb+h-.12), None, .9); uv = [(0, c0), (L, c0), (L, c1), (0, c1)]
+    m.quad('trim', P(a, t+.06, za+h), P(b, t+.06, zb+h), P(b, -.06, zb+h), P(a, -.06, za+h), uv); [m.quad('trim', *q, [(0, c0), (L, c0), (L, c0+.03), (0, c0+.03)], .85) for q in ((P(a, t+.06, za+h-.12), P(b, t+.06, zb+h-.12), P(b, t+.06, zb+h), P(a, t+.06, za+h)), (P(b, -.06, zb+h-.12), P(a, -.06, za+h-.12), P(a, -.06, za+h), P(b, -.06, zb+h)))]
+    for q, z, g in ((a, za, 1), (b, zb, -1)): r = [P(q, 0, z-.3), P(q, t, z-.3), P(q, t, z+h-.02), P(q, 0, z+h-.02)]; m.quad('ashlar', *(r if g > 0 else r[::-1]), None, .8)
+    m.hull([P(q, d, z+e) for q, z in ((a, za), (b, zb)) for d in (0, t) for e in (-.3, h+.3)])
+
+
+def brinks():
+    """(face quads, parapet lines) where a lane runs above the roof beside it: the lane's edge is walled down behind that roof and railed with stone."""
+    import plan, shell
+    for b in plan.buildings().values():
+        for l in b['lots']:
+            top = shell.top_of(l)
+            for e in l['edges']:
+                if ':' in e['faces'] or e['faces'] in ('curtain', 'open') or e['ground'][1] < top-.6 or l['roof'] not in ('flat', 'barrel', 'gable', 'hip', 'thatch'): continue
+                a, c = np.array(e['a']), np.array(e['b']); L = np.hypot(*(c-a)); n = np.array([(c-a)[1], -(c-a)[0]])/L; k = max(1, round(L/1.2)); Q = a+(c-a)*np.linspace(0, 1, k+1)[:, None]; z = G(*(Q+n*.3).T)
+                for i in range(k):
+                    if max(z[i], z[i+1]) > top-.6: yield Q[i], Q[i+1], n, float(z[i]), float(z[i+1]), l['eave']-1.4
+
+
+def _edge_far(q): shade(np.zeros((1, 3))); return float(sh.distance(_edge['solid'], sh.Point(*q))) > .15
+
+
 def ramp(m, g, z=G):
     """What the feet meet on stepped ground: a slope through the middle of the treads."""
     collide.slab(m, g, lambda x, y: z(x, y)+.07, .6, 1.8, .95)
@@ -138,13 +192,23 @@ def build():
         groups.setdefault(PAVE.get(k, 'setts'), []).append(g)
     out = {}
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
+    import plan; from ground import field
+    ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
+    left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
     for mat, gs in groups.items():
-        u = unary_union(gs).difference(pool if mat == 'flags' else Polygon())
+        u = unary_union(gs).difference(pool if mat == 'flags' else Polygon()).difference(fall)
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(.4)) if p.area > 4]) & g
             floor(m, g.difference(s.buffer(-.3)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
+    for (i, j), g in split_cells(held):
+        k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
+        if k: bank(out[k], g); collide.slab(out[k], g, G, .5, 1.5, .95)
+    for a, b, n, za, zb, low in brinks():
+        c = (a+b)/2; i, j = (int(math.floor(v/29.257)) for v in c); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
+        if not k: continue
+        m = out[k]; o = n*.02; m.quad('ashlar', [*(b+o), low], [*(a+o), low], [*(a+o), za+.02], [*(b+o), zb+.02], None, [.6, .6, .95, .95]); rail(m, a, b, n, za, zb)
     m, h = ascent(); out['ClaimsStair'] = m
     return out, h
 

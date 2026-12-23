@@ -31,7 +31,7 @@ class ThornDraft(unittest.TestCase):
         b = json.loads((S/'buildings.json').read_text())['buildings']; met = {i for q in b+read('spaces.json')['spaces'] for i in q['serves']} | {q['need'] for q in spots}; self.assertTrue(met <= ids); self.assertEqual(ids-met, {'homes', 'gates', 'nine'} & (ids-met))
 
     def test_lights_and_counts(self):
-        n = read('counts.json'); self.assertEqual(n['lights'], sum(l['light'] for l in read('lamps.json'))); self.assertGreaterEqual(n['occluders'], 40); self.assertLess(n['far_share'], .2); self.assertEqual(n['placements'], sum(not r.get('stand_in') for r in rows('refs.jsonl')))
+        n = read('counts.json'); self.assertEqual(n['lights'], sum(l['light'] for l in read('fires.json'))); self.assertGreaterEqual(n['occluders'], 40); self.assertLess(n['far_share'], .2); self.assertEqual(n['placements'], sum(not r.get('stand_in') for r in rows('refs.jsonl')))
 
 
 if __name__ == '__main__': unittest.main()
