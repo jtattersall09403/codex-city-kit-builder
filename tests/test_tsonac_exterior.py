@@ -15,7 +15,8 @@ class Draft(unittest.TestCase):
         for r in refs:
             self.assertIn(r['base'].split(':')[1], bases)
             self.assertEqual(r['cell'], [int(r['x'] // 4096), int(r['y'] // 4096)])
-        self.assertEqual(len(refs), read('counts.json')['references'])
+        self.assertEqual(len(refs), read('counts.json')['references'] + 1)      # and the Hist's stand-in, which has no model
+        self.assertEqual([k for k in bases if k.endswith('Hist')], ['ARGTsoHist'])
 
     def test_door_slots_match_the_buildings_list(self):
         want = {d['id'] for b in json.loads((ROOT / 'cities/tsonac/buildings.json').read_text())['buildings'] for d in b['doors']}

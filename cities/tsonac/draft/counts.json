@@ -4,6 +4,7 @@
  "textures": 23,
  "textureMB": 50.8,
  "references": 127,
+ "standIns": 1,
  "doors": 30,
  "doorLeaves": 31,
  "reservations": 307,
@@ -495,7 +496,7 @@
   },
   "ARGTsoGround76": {
    "triangles": 441,
-   "corners": 563,
+   "corners": 561,
    "shapes": 5,
    "solids": 13,
    "area": 103.9,
@@ -505,7 +506,7 @@
   },
   "ARGTsoGround26": {
    "triangles": 605,
-   "corners": 873,
+   "corners": 875,
    "shapes": 4,
    "solids": 3,
    "area": 225.8,
@@ -515,7 +516,7 @@
   },
   "ARGTsoGround36": {
    "triangles": 164,
-   "corners": 207,
+   "corners": 206,
    "shapes": 2,
    "solids": 4,
    "area": 93.5,
@@ -615,7 +616,7 @@
   },
   "ARGTsoGround47": {
    "triangles": 2173,
-   "corners": 3070,
+   "corners": 3071,
    "shapes": 7,
    "solids": 23,
    "area": 490.6,
@@ -625,7 +626,7 @@
   },
   "ARGTsoGround48": {
    "triangles": 1700,
-   "corners": 2346,
+   "corners": 2347,
    "shapes": 6,
    "solids": 23,
    "area": 354.0,
@@ -745,7 +746,7 @@
   },
   "ARGTsoGround86": {
    "triangles": 2335,
-   "corners": 3266,
+   "corners": 3264,
    "shapes": 6,
    "solids": 60,
    "area": 442.1,
@@ -795,7 +796,7 @@
   },
   "ARGTsoGround84": {
    "triangles": 2338,
-   "corners": 2937,
+   "corners": 2938,
    "shapes": 8,
    "solids": 17,
    "area": 377.3,
@@ -835,7 +836,7 @@
   },
   "ARGTsoGround96": {
    "triangles": 1035,
-   "corners": 1461,
+   "corners": 1458,
    "shapes": 6,
    "solids": 21,
    "area": 327.3,

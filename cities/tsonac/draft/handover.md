@@ -25,7 +25,7 @@ python -m tools.places.kit_intake statics work/Tsonac/ProjectDraft --namespace t
 python -m tools.places.kit_intake place work/Tsonac/ProjectDraft tsonac --sections Tsonac/ --namespace tsonac
 ~~~
 
-Both steps were tried by calling the same functions. They gave 98 bases and 127 rows.
+Both steps were tried by calling the same functions. They gave 99 bases and 128 rows. One of each is the Hist's stand-in `ARGTsoHist`, which has a spot and a height but no model. The intake puts the held Hist there.
 
 ## What each file is
 

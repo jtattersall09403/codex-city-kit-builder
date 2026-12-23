@@ -255,6 +255,10 @@ def main(out=None):
     print('models', len(models), 'lod', len(lodmodels), round(time.time() - t0, 1), 's', flush=True)
     tex = dds.pack(ROOT / 'work/ts/maps', out / 'Data/textures/Argonia/Tsonac', sorted(LOOKS))
     print('textures', len(tex), round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), 'MB', round(time.time() - t0, 1), 's', flush=True)
+    for r in near.reserve:          # the Hist: a name, a spot and a height for the intake to stand the held tree on; no model
+        if r['kind'] == 'hist':
+            w = int(r['radius'] * UNIT); bases['ARGTsoHist'] = dict(edid='ARGTsoHist', sig='STAT', model=f'{FOLDER}\\ARGTsoHist.nif', obnd=[-w, -w, 0, w, w, int(r['height'] * UNIT)], standIn=True)
+            refs.append(('Hist', 'ARGTsoHist', np.array(r['pos'], float), 0., 'Tsonac/council'))
     rows = defaultdict(list)
     for k, key, p, yaw, sec in refs:
         w = (ANCHOR + np.asarray(p) * UNIT).round(4).tolist(); cell = [math.floor(v / CELL) for v in w[:2]]; i = ident(*k.split('/'))
@@ -262,7 +266,7 @@ def main(out=None):
     for cy, q in rows.items():
         (out / f'refs/cy{cy:+04d}.jsonl').write_text(''.join(json.dumps(r, separators=(',', ':')) + '\n' for r in sorted(q, key=lambda r: (r['cell'], r['id']))))
     (out.parent / 'survey').mkdir(exist_ok=True)       # the form tools/sse_readback.py reads
-    (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=1, section=sec) for k, key, p, yaw, sec in refs]))
+    (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=1, section=sec) for k, key, p, yaw, sec in refs if k != 'Hist']))
     world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
     lamp, light_count = lights(near.lamps)
     (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
@@ -282,9 +286,12 @@ def main(out=None):
     cells = defaultdict(Counter)
     for q in rows.values():
         for r in q:
-            g = got[r['base'].split(':')[1]]; cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
+            g = got.get(r['base'].split(':')[1])
+            if not g:
+                continue
+            cells[tuple(r['cell'])].update(refs=1, triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
     total = sum(cells.values(), Counter())
-    counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs), doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), lamps=light_count, land=ground_,
+    counts = dict(models=len(models), lodModels=len(lodmodels), textures=len(tex), textureMB=round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), references=len(refs) - 1, standIns=1, doors=len(doors), doorLeaves=sum(k.startswith('door/') for k, *_ in refs), reservations=len(res), lamps=light_count, land=ground_,
                   heaviestSquare=dict(total), lodTriangles=sum(q['triangles'] for q in lod), cells={f'{a},{b}': dict(v) for (a, b), v in sorted(cells.items())}, pieces=pieces_)
     (out / 'counts.json').write_text(json.dumps(counts, indent=1))
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))

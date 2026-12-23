@@ -1272,5 +1272,19 @@
 8,
 227
 ]
+},
+"ARGTsoHist": {
+"edid": "ARGTsoHist",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoHist.nif",
+"obnd": [
+-371,
+-371,
+0,
+371,
+371,
+735
+],
+"standIn": true
 }
 }
