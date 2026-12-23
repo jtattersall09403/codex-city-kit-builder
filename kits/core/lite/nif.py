@@ -7,6 +7,7 @@ parts   {material: (P [n,3,3] metres, UV [n,3,2], RGB [n,3,3] 0..1, N [n,3,3])}.
 boxes   [[x, y, z, wide, deep, high, turn], ...] metres, centred. hulls: point lists of convex solids, metres.
 LOOKS   {material: dict(sheet=, gloss=30, spec=.3, tint=(1,1,1), cutout=False, two=False, glow=0., solid='stone')}. sheet
         defaults to the material's name; the file holds <folder>\\<sheet>.dds, _n.dds and, with glow, _g.dds.
+far     True for a far cut (<model>_lod_0.nif): Skyrim's own far flags, no vertex colour, no collision, no glow.
 A shape over 65,535 corners is split. Corners shared by position, UV, normal and colour are written once.
 Every file is read back by the writer; one that differs from what was asked stops the run.
 """
@@ -51,13 +52,13 @@ def hull(points):
 
 def pack(q, folder, looks):
     """One model as the writer's bytes. Returns (bytes, counts)."""
-    G = []; tris = verts = 0; stuff = {}
+    G = []; tris = verts = 0; stuff = {}; far = bool(q.get('far'))
     for mat, (P, UV, C, N) in q['parts'].items():
         L = dict(looks.get(mat, {})); p, uv, n, c, t = corners(P, UV, C, N); a = 0; area = np.linalg.norm(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]), axis=1).sum()/2; stuff[L.get('solid', 'stone')] = stuff.get(L.get('solid', 'stone'), 0)+area; k = 0
         while a < len(t):
             b = min(a+65000, len(t))
             while len(np.unique(t[a:b])) > 65535: b = a+(b-a)//2
-            i, r = np.unique(t[a:b], return_inverse=True); r = r.reshape(-1, 3).astype('<u2'); flag = bool(L.get('cutout'))+2*bool(L.get('two') or L.get('cutout'))+4*bool(L.get('glow'))
+            i, r = np.unique(t[a:b], return_inverse=True); r = r.reshape(-1, 3).astype('<u2'); flag = bool(L.get('cutout'))+2*bool(L.get('two') or L.get('cutout'))+4*bool(L.get('glow') and not far)+8*far
             G.append(_s(mat+(f'_{k}' if k else ''))+_s(f"textures\\{folder}\\{L.get('sheet', mat)}")+struct.pack('<I6fII', flag, L.get('gloss', 30.), L.get('spec', .3), *L.get('tint', (1., 1., 1.)), L.get('glow', 0.) or 0., len(i), len(r))+p[i].tobytes()+uv[i].tobytes()+n[i].tobytes()+c[i].tobytes()+r.tobytes()); tris += len(r); verts += len(i); a = b; k += 1
     kind = SOLID[max(stuff, key=stuff.get) if stuff else 'stone']; S = []
     for x, y, z, w, d, h, a in q.get('boxes', ()):
