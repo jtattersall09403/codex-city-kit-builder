@@ -56,7 +56,7 @@ def stones(look, share=.42, pad=.018, n=N):
     return out
 
 
-def main(walls):
+def main(walls, share={}):
     R = {}
     m, _ = draw_trim()
     for k in ('wave', 'eye', 'glyph', 'fret', 'ripple', 'scales', 'meander'):
@@ -73,7 +73,7 @@ def main(walls):
         q[y + i:y + h - i, x + i:x + w - i] = up[y + i:y + h - i, x + i:x + w - i]
         R['panel-' + k] = outlines(q, 2, 2.6)
     for k, look in walls.items():
-        R[k] = stones(look)
+        R[k] = stones(look, share.get(k, .42))
     OUT.write_text(json.dumps(R, separators=(',', ':')))
     for k, v in R.items():
         print(k, len(v), 'shapes', sum(len(r) for p in v for r in p), 'corners')

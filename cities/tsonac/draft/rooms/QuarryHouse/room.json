@@ -88,7 +88,7 @@
 {"kind":"daylight","at":[11.986,0.914,1.675],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":7927,"draws":66,"solids":41,"placed":35,"models":23,"sheets":10,"textureMB":36.7,"lights":7},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":10484,"draws":66,"solids":41,"placed":35,"models":23,"sheets":10,"textureMB":36.7,"lights":7},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/415f4580d75bd237","mesh":"ARGTsoInLightStoreSlot2151951450","type":"STAT","slot":null,"position":[831.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/QuarryHouse"},

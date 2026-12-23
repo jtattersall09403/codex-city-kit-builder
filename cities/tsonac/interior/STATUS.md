@@ -9,6 +9,7 @@ This file covers the insides only. `cities/tsonac/STATUS.md` belongs to the outs
 - Every need `PROGRAMME.md` gives to a room, and whose each bed is, written in each `room.json`.
 - The council hall, the old foundations below it, and the masons' cut in two states, open and closed.
 - Soot at each hearth, carved piers, painted bands and bound posts.
+- Two rooms furnished from their own code, as a trial: the Sap-Seller and the elder's house (`furnish.py`).
 
 ## Checked
 
@@ -21,10 +22,10 @@ Nothing has been loaded in the game.
 ## Remains
 
 - Pictures are still compared with the studies. Faults seen are written in `progress/gallery/captions.jsonl`.
-- The far end of the foundations and Gam-Meesh's hall are dim.
+- The far end of the foundations, the carvers' yard store and the Sap-Seller's home are dim.
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.
 - Answers needed on #4: which way `arrival` turns; whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
-- The furnishing fit test, once that code is ready.
+- Proof of the two furnished rooms on the game's real shapes, which skyrim-argonia runs. The other 25 rooms are then furnished the same way.
 
 ## Not possible here, without the game's files
 
@@ -34,4 +35,4 @@ Nothing has been loaded in the game.
 
 ## Sources
 
-The stone, wood and plaster grain comes from Poly Haven textures, CC0, listed in `kits/core/sheets/sources.json`. The carving, painted bands and weaving are drawn by code.
+The stone, wood and plaster grain comes from Poly Haven textures, CC0, listed in `kits/core/sheets/sources.json`. Stone, plaster and timber are painted by the shared recipes with the settings in `paint.py`. The carving, painted bands and weaving are drawn by code.

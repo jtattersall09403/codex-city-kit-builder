@@ -77,6 +77,8 @@ def _stones(p, m, x0, x1, z0, z1, y=0., skip=(), lift=(.010, .032), tint=WHITE):
     M = p._m[-1]
     n, o = M[:3, :3] @ (0, -1, 0), M[:3, 3]
     u0 = (o @ (-n[1], n[0], 0) + _ph(p) * U) / PX
+    if m == 'rubble':                                  # small stones: many, each a little, or a few read as lumps on a flat wall
+        lift = (.004, .015)
     p.relief(m, m, x0, x1, z0, z1, u0=u0, v0=2048 + o[2] / PX, lift=lift, y=y, skip=skip, tint=tint)
 
 

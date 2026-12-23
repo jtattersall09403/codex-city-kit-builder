@@ -110,7 +110,7 @@ def main(out, *names):
             print('painted', n, flush=True)
     if {n for _, n in todo} & {'ashlar', 'rubble', 'basalt', 'trim', 'reed'}:      # what stands out of a wall follows what is painted on it
         from sheets import raised
-        raised.main({k: STONES[k] for k in ('ashlar', 'rubble', 'basalt')})
+        raised.main({k: STONES[k] for k in ('ashlar', 'rubble', 'basalt')}, dict(rubble=.62))
 
 
 if __name__ == '__main__':

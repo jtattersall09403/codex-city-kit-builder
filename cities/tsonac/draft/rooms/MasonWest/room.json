@@ -114,7 +114,7 @@
 {"kind":"daylight","at":[3.557,3.2,5.535],
 "radius":3.9,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":18195,"draws":185,"solids":110,"placed":86,"models":63,"sheets":11,"textureMB":46.7,"lights":10},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":23374,"draws":185,"solids":110,"placed":86,"models":63,"sheets":11,"textureMB":46.7,"lights":10},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/2bd8e114b1794a0f","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[383.999,0.0,256.2],
 "yaw":-1.5708,"scale":1,"section":"Tsonac/MasonWest"},

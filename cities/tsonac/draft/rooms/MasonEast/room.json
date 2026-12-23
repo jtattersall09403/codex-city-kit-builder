@@ -73,7 +73,7 @@
 {"kind":"flame","at":[5.943,6.26,2.05],
 "radius":3.7,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":16354,"draws":106,"solids":51,"placed":44,"models":36,"sheets":10,"textureMB":44.7,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":19318,"draws":106,"solids":51,"placed":44,"models":36,"sheets":10,"textureMB":44.7,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/058904bde60b70fe","mesh":"ARGTsoInPartyHomeHome10","type":"STAT","slot":null,"position":[308.798,448.0,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/MasonEast"},
