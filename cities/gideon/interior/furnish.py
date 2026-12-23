@@ -106,9 +106,13 @@ class Fit:
         d = HERE / 'rooms' / self.name
         rec = json.loads((d / 'room.json').read_text())
         rec['uses'] = self.uses
-        # as pack.py writes it, so that only `uses` changes
+        if self.name in HEARTHS:                       # docs/fire-kit.md; its light stands before the mouth
+            x, y = HEARTHS[self.name]
+            rec['fires'] = [dict(id='hearth', kind='hearth', at=[x, y, .15], width=.86, light=True, light_at=[round(x + .75, 2), y, .8], shadow=True, fixture='built in')]
+        # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
-        (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, about=self.about, things=self.things, left_free=self.free)))
+        if self.things:
+            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, about=self.about, things=self.things, left_free=self.free)))
 
 
 # ---------------------------------------------------------------- the reed lodges
@@ -491,6 +495,154 @@ def SaltHold():
     return f
 
 
+# ---------------------------------------------------------------- the houses: what each part is for, until their furniture is in the table
+# Each shape names its places once: (x, y, floor, width, depth, the wall it is against). The stair goes up the north side, the fire is at the west end.
+ROW = dict(fire=(-3.5, -.3, 0, 1.2, 1.6, 'w'), bench=(-3.0, -.7, 0, 2.0, 1.2, 's'), hall=(0, -.7, 0, 2.4, 1.2, 's'), north=(2.3, .7, 0, 2.6, 1.4, 'n'), south=(2.9, -.7, 0, 2.6, 1.4, 's'),
+           end=(3.9, .1, 0, 1.3, 2.4, 'e'), bed=(-3.0, -.5, 3.4, 2.4, 1.7, 's'), head=(-3.9, .5, 3.4, 1.4, 1.6, 'w'), landing=(.2, -.8, 3.4, 3.0, 1.1, 's'), upnorth=(3.4, .7, 3.4, 2.2, 1.3, 'n'),
+           upsouth=(3.0, -.7, 3.4, 2.4, 1.3, 's'), upend=(3.9, 0, 3.4, 1.3, 2.4, 'e'))
+SHAPES = dict(
+    row=ROW,
+    long={**ROW, 'fire': (-5.1, -.2, 0, 1.2, 1.6, 'w'), 'bench': (-4.2, -.8, 0, 2.6, 1.2, 's'), 'hall': (-1.4, -.8, 0, 2.4, 1.2, 's'), 'north': (2.2, .7, 0, 2.6, 1.4, 'n'), 'south': (4.0, -.8, 0, 2.6, 1.4, 's'),
+          'end': (5.5, 0, 0, 1.3, 2.4, 'e'), 'bed': (4.8, -.5, 3.4, 2.4, 1.7, 's'), 'head': (5.0, .7, 3.4, 2.2, 1.3, 'n'), 'landing': (0, -.8, 3.4, 3.0, 1.1, 's'), 'upnorth': (-4.6, .7, 3.4, 2.2, 1.3, 'n'),
+          'upsouth': (-4.4, -.8, 3.4, 2.4, 1.3, 's'), 'upend': (-5.5, 0, 3.4, 1.3, 2.4, 'w')},
+    single=dict(fire=ROW['fire'], bench=ROW['bench'], hall=ROW['hall'], west=(-3.2, .8, 0, 2.0, 1.3, 'n'), north=(-.3, .8, 0, 2.8, 1.3, 'n'), bed=(3.0, .5, 0, 2.4, 1.7, 'n'), south=ROW['south'], end=ROW['end']),
+    small=dict(west=(-2.4, -.2, 0, 1.2, 1.8, 'w'), front=(-1.3, -.8, 0, 2.2, 1.2, 's'), sink=(1.4, .1, 0, 1.6, 1.4, 'n'), end=(2.4, 0, 0, 1.2, 2.2, 'e'), bed=(-1.5, -.5, 3.4, 2.4, 1.7, 's'),
+               head=(-2.4, .5, 3.4, 1.2, 1.6, 'w'), upsouth=(1.5, -.8, 3.4, 2.2, 1.2, 's'), upend=(2.4, .3, 3.4, 1.2, 2.0, 'e')),
+    square=dict(fire=(-2.1, -1.1, 0, 1.4, 1.8, 'w'), bench=(-1.5, -2.0, 0, 2.2, 1.4, 's'), table=(.6, -.2, 0, 2.2, 2.0, None), east=(2.4, -.2, 0, 1.3, 2.6, 'e'), corner=(2.0, 2.2, 0, 1.9, 1.5, 'n'), door=(2.4, -2.4, 0, 1.2, 1.2, 'e'),
+                bed=(-1.5, -2.0, 3.4, 2.4, 1.9, 's'), head=(-2.4, -.3, 3.4, 1.3, 2.0, 'w'), upsouth=(1.6, -2.2, 3.4, 2.4, 1.5, 's'), upend=(2.4, .4, 3.4, 1.3, 2.8, 'e')),
+    deep=dict(fire=(-3.6, -.2, 0, 1.5, 1.8, 'w'), bench=(-3.2, -2.1, 0, 2.4, 1.5, 's'), back=(-3.6, 2.2, 0, 1.8, 1.5, 'n'), table=(-.8, -.4, 0, 2.4, 2.0, None), south=(2.8, -2.2, 0, 2.6, 1.5, 's'), east=(3.9, 0, 0, 1.4, 2.8, 'e'),
+              north=(2.6, 2.2, 0, 3.0, 1.5, 'n'), bed=(-3.1, -2.0, 3.4, 2.4, 1.9, 's'), head=(-3.9, .3, 3.4, 1.4, 2.2, 'w'), landing=(.1, -2.3, 3.4, 2.4, 1.3, 's'), upsouth=(3.2, -2.2, 3.4, 2.4, 1.5, 's'), upend=(3.9, .2, 3.4, 1.4, 2.8, 'e'),
+              upnorth=(3.4, 2.2, 3.4, 2.2, 1.5, 'n')))
+SHAPES['wide'] = {k: (x - 1.6 if x < -3 else x + 1.6 if x > 2 else x, *q) for k, (x, *q) in SHAPES['deep'].items()}
+SHAPES['yard'] = {k: (x, y * 1.55 if abs(y) > 1.9 else y, *q) for k, (x, y, *q) in SHAPES['deep'].items()} | {'bed': (-.1, -3.6, 3.4, 2.4, 1.9, 's')}
+# a house in the town wall: its door is at x = -1.8, its deep window over the other half, a store beyond the fire arch
+WALL = dict(store=(-4.0, 1.7, 0, 1.3, 2.0, 'w'), fire=(-3.2, 2.0, 0, 1.4, 1.4, 'n'), hall=(-.2, .9, 0, 1.8, 1.2, 's'), window=(2.0, .9, 0, 2.2, 1.2, 's'), back=(2.0, 2.4, 0, 2.2, 1.2, 'n'), end=(2.8, 1.6, 0, 1.2, 2.2, 'e'),
+            bed=(-3.7, 2.0, 3.4, 2.3, 1.8, 'n'), head=(-4.0, .9, 3.4, 1.3, 1.2, 'w'), landing=(-1.2, .8, 3.4, 2.4, 1.1, 's'), upwindow=(1.6, .9, 3.4, 2.4, 1.2, 's'), upend=(2.8, 1.8, 3.4, 1.2, 2.2, 'e'))
+SHAPES['wall'] = WALL
+SHAPES['wall east'] = {k: (-x, *q[:-1], {'w': 'e', 'e': 'w'}.get(q[-1], q[-1])) for k, (x, *q) in WALL.items()}
+
+
+# the brick fireplace is one model everywhere: a mouth 0.96 m wide, its bed 0.15 m up. Here is the middle of the bed in each room, measured
+HEARTHS = {'Home14': (-5.66, -0.16),
+               'Home15': (-2.46, -1.25),
+               'Home16': (-5.66, 0.0),
+               'Home17': (-4.06, -0.16),
+               'Home18': (-5.66, -0.16),
+               'Home19': (-4.06, -0.16),
+               'Home20': (-4.06, -0.16),
+               'Home21': (-4.06, -0.16),
+               'Home22': (-4.06, -0.0),
+               'Home23': (-4.06, 0.0),
+               'Home25': (-4.06, -0.16),
+               'Home26': (-4.06, -0.16),
+               'Home27': (-4.06, -0.16),
+               'Home28': (-5.66, -0.16),
+               'Home30': (-2.46, -1.25),
+               'Home31': (-4.06, 0.0),
+               'Home32': (-4.06, -0.16),
+               'Home33': (-4.06, -0.16),
+               'Home34': (-4.06, -0.16),
+               'Home35': (-2.46, -1.25),
+               'Home36': (-4.06, -0.0),
+               'Home37': (-4.06, -0.0),
+               'Home38': (-4.06, -0.0),
+               'Home39': (-2.46, 0.0),
+               'Home40': (-4.06, 0.0),
+               'Home41': (-4.06, -0.0),
+               'HomeCompany': (-4.06, 0.16),
+               'HomeDyer': (-4.06, -0.0),
+               'HomeHerbalist': (-5.66, -0.16),
+               'HomeWeaver': (-4.06, -0.0)}
+
+
+def home(name, about, owner, shape, more=(), **parts):
+    """A house by its shape, with what each of its places is for: fire='cook side', south='boot stock' and so on. `more` adds places of its own."""
+    f = Fit(name, about, owner)
+    for k, part in parts.items():
+        x, y, z, w, d, side = SHAPES[shape][k]
+        f.use(part, (x, y, z), (w, d), side)
+    for part, x, y, z, w, d, side in more:
+        f.use(part, (x, y, z), (w, d), side)
+    return f
+
+
+def planned(name, *a, **k):
+    """A house whose furniture waits for its pieces: only its parts are written."""
+    PLANNED[name] = lambda: home(name, *a, **k)
+
+
+PLANNED = {}
+planned('Home14', "A carter who is home three nights a week. The big back shed is hers and is full of tack, hay and spare wheels; she lives at the fire end of the front room with one good cushion and a lamp from every town on her road.", "Ma'zahra", 'deep',
+        fire='cook side', table='eating table', bench='harness bench', south='boots and cloaks', north='parcels to deliver', east='tack wall',
+        more=[('bed side', -4.6, 2.1, 0, 2.6, 1.8, 'n'), ('hay and wheels', 10.1, 1.0, 0, 2.6, 2.0, None)])
+planned('Home15', "The temple's candle man. Dipped candles hang in rows to dry from every beam near the bench, wax and wick below; upstairs he has a bed and very little else.", 'Dips-the-Wick', 'square',
+        fire='wax fire', bench='dipping bench', table='eating table', east='finished candles', corner='tallow and wick', bed='bed side', head='own things', upsouth='offerings to sell', upend='empty loft')
+planned('Home16', "A relic dealer in another man's rooms. The letter writer's desk still stands by the fire; the long east end is a viewing table under a lamp, with leaf-carved stone along the wall and one locked case he shows last.", 'Ovinius Calo', 'long',
+        fire='cook side', bench="letter writer's desk", hall='callers', north='carved stone', south='viewing table', end='locked case', bed='bed side', head='clothes', landing='packing', upnorth='unsold pieces', upsouth='dinner table', upend='digging gear')
+planned('Home17', "A herb sorter. The ground floor is a sorting table with a heap at each corner; the long loft beyond her bed is hung from end to end with drying bundles, and she can smell when one turns.", 'Oleen-Ta', 'deep',
+        fire='cook side', bench='sorting bench', table='eating table', south='sacks from Hixinoag', east='jars by kind', north='stall baskets', bed='bed side', head='own things', landing='seed chest',
+        more=[('drying loft', -10.6, -.3, 3.4, 3.0, 2.0, None), ('loft north', -10.6, 1.5, 3.4, 3.0, 1.3, 'n'), ('loft south', -10.6, -2.3, 3.4, 3.0, 1.3, 's')])
+planned('Home18', "A spice broker's house, meant to be sat in. A buyer comes to a good table with small bowls laid out on a cloth, and the samples are along the east wall behind him. Upstairs is quieter and richer than he admits.", 'Cassius Nerva', 'wide',
+        fire='sitting side', bench='bargaining table', back='pantry', table='dinner table', south='sample wall', east='scales and ledgers', north='spice jars', bed='bed side', head='clothes', landing='council papers', upsouth='writing side', upend='wine and gifts', upnorth='guest corner')
+planned('Home19', "The temple's singer in the old laundry. The stone wash trough is where she stands her flowers and her washing-up; upstairs a stool in the middle of a bare floor, because she practises there, with her costumes on the wall.", 'Ysolde Marrec', 'deep',
+        fire='tea side', back='laundry leavings', table='eating table', south='wash trough', east='guest seats', north='borrowed books', bed='bed side', head='dressing side', landing='practice floor', upsouth='mending', upend='costumes', upnorth='instruments')
+planned('Home20', "She keeps the rootworm's pool and the deed to the Hist garden. The square room below is for riders waiting to leave, with red clay trodden in; the deed is in the cupboard, and the case papers have a table to themselves upstairs.", 'Heem-Tolu', 'yard',
+        fire='cook side', bench='kitchen bench', back='clay-stained gear', table='riders\' table', south='cupboard side', east='waiting bench', north='riders\' baggage', bed='bed side', head='family things', landing='case papers', upsouth='garden seed', upend='spare beds')
+planned('Home21', "A baker. Flour, trough, oven peel and cooling racks take the ground floor in the order he uses them, so he can work it half asleep; he sleeps directly over the oven.", 'Pullus Deeh', 'deep',
+        fire='oven side', bench='kneading bench', back='flour store', table='cooling racks', south='bread to go out', east='eating table', north='skewers and baskets', bed='bed side', head='own things', landing='clean aprons', upsouth='sacks up from the damp', upend='empty trays')
+planned('Home22', "One room, shared with her pots. Red clay from the Onkobra delta stands in straw down the whole north wall; the book stitcher's frame by the fire holds her shawls now.", "Ri'shana", 'single',
+        fire='cook side', bench="stitcher's frame", west='tea things', north='pots in straw', bed='bed side', south='eating table', end='stall gear')
+planned('Home23', "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", 'Faendir', 'row',
+        fire='cook side', bench='eating table', hall='boots and cloak', north='road map', south='packing bench', end='bow and quiver', bed='bed side', head='own things', landing='letters by road', upnorth='lost letters', upsouth='letter chest')
+planned('Home24', "An eel smoker, and it is in the walls. Split eels hang over the stair, green wood is stacked wherever there is floor, and he sits by the brine trough to gut.", 'Smokes-the-Eel', 'small',
+        west='green wood', front='eating table', sink='gutting trough', end='smoked eels', bed='bed side', head='own things', upsouth='hooks and strings', upend='second smoking')
+planned('Home26', "The old spice mill, grinding the garden ward's seed. The quern has the middle of the bench, sacks come in at one side and go out at the other, and there is a fine dust on everything but the bed.", 'Vibius Tsaxi', 'deep',
+        fire='cook side', bench='quern bench', back='sieves', table='eating table', south='seed grain', east='meal in sacks', north='stall produce', bed='bed side', head='own things', landing='seed drawers', upsouth='seedlings', upend='dried gourds')
+planned('Home27', "The Company's mage, in a rope splicer's house she thinks beneath her. Books and a warded chest upstairs, a long practice floor beyond with scorched targets, and below it a proper table for paying pupils.", 'Earanwe', 'deep',
+        fire='sitting side', bench='potion bench', back='rope left behind', table='lesson table', south='pupils\' seats', east='book wall', north='dinner side', bed='bed side', head='clothes', landing='writing side', upsouth='warded chest',
+        more=[('practice floor', 10.7, -1.8, 3.4, 3.0, 2.0, None)])
+planned('Home29', "A mender with one of everything, all of it patched. Boots waiting stand in pairs along the wall, each with a chalk mark; she owns a bed, a stool and good shears.", 'Faustina Ree', 'small',
+        west='boots waiting', front='mending table', sink='wash trough', end='own chest', bed='bed side', head='pilgrims\' cloaks', upsouth='padding and wraps', upend='rags by colour')
+planned('Home30', "A smith who mends no lamps, in a lamp repairer's house. Old lamps still hang there and he uses them all. His own work is one banded shield on the wall and tools too good to leave at the forge.", 'Gaxeel Ironhand', 'square',
+        fire='cook side', bench='old lamp bench', table='eating table', east='shield wall', corner='iron from upriver', door='oil jars', bed='tools brought home', head='drawings', upsouth='bed side', upend='river things')
+planned('Home31', "A copyist. Two desks under the south windows, one for the court's deeds and one for himself, and rubbings of old inscriptions pinned over every wall he can reach.", 'Lucan Severinus', 'row',
+        fire='tea side', bench='eating table', hall='deeds to return', north='his own desk', south='court desk', end='rubbings', bed='bed side', head='clothes', landing='rolled rubbings', upnorth='bookcase', upsouth='broken lintel pieces')
+planned('Home32', "The watch captain lodges here alone in rooms made for six. It is as tidy as a barracks: a map of the bay with pins on the wall, one chair set for whoever has come to report, his armour on its stand upstairs.", 'Captain Severus Arrius', 'deep',
+        fire='sitting side', bench='kitchen bench', back='firewood', table='report table', south='bay map', east='weapon wall', north='dinner side', bed='bed side', head='uniform', landing='letters home', upsouth='armour stand', upend='empty bunks')
+planned('Home33', "The judge at home. The case that has sat on her bench a season is on her table too, in piles; the best chair faces the fire with its back to them.", 'Hortensia Vel', 'deep',
+        fire='fireside chair', bench='pantry bench', back='wine', table='case table', south='crates never unpacked', east='law books', north='dinner table', bed='bed side', head='robes', landing='private letters', upsouth='dressing side', upend='old judge\'s things')
+planned('Home34', "A basket weaver. Withies soak in the trough, a half made basket stands at her stool, and the finished ones hang from the beams in order of size.", 'Neeta Kur', 'deep',
+        fire='cook side', bench='soaking trough', back='withies', table='weaving floor', south='herbs to sell', east='finished baskets', north='eating table', bed='bed side', head='own things', landing='dyed reed', upsouth='brought from Hixinoag', upend='big baskets',)
+planned('Home35', "A sellsword in a net loft. He uses one corner of it: a bed, a sword rack, a small carpet from home. The nets of the last tenant fill the long rooms and he has never asked whose they are.", 'Hamid al-Tarik', 'square',
+        fire='coffee side', bench='net bench', table='eating table', door='twine chest', bed='bed side', head='prayer carpet', upend='sword rack',
+        more=[('old nets', 9.4, -.4, 0, 3.0, 2.0, None), ('net loft', 9.4, -.4, 3.4, 3.0, 2.0, None)])
+planned('Home36', "The Speaker of the council in a small house. The rooms are narrow and everything in them is fine: spice boxes from her family, a reading chair by the upper window, and one empty place at the table.", 'Aurelia Hul-Keeth', 'row',
+        fire='sitting side', bench='spice boxes', hall='petitioners', north='dinner table', south='ink trough', end='family cabinet', bed='bed side', head='reading chair', landing='council papers', upnorth='bookcase', upsouth='writing side', upend='clothes')
+planned('Home37', "A cobbler. Lasts hang on the wall by customer, hides are over the stair rail, and the bench under the window has a boot on it in every state from cut to laced.", 'Uta-Meeh', 'row',
+        fire='cook side', bench='eating table', hall='boots for the watch', north='hides', south='boot bench', end='wall of lasts', bed='bed side', head='own things', landing='finished pairs', upnorth='thread and wax', upsouth='hides to season')
+planned('Home38', "An eel dealer who hates the landing toll and keeps every receipt. Live eels in the trough, salt fish in barrels, the receipts on a spike over his dinner.", 'Tavius Sharp-Tooth', 'row',
+        fire='cook side', bench='eating table', hall='scales', north='salt fish', south='eel trough', end='barrels', bed='bed side', head='own things', landing='toll receipts', upnorth='spare baskets', upsouth='larder chest')
+planned('Home40', "A fixer in the pilgrims' old wash room. Shelves of other people's things with no labels, a bed he can see the door from, and a chair for the visitor that is lower than his own.", 'Drusus Faleria', 'single',
+        fire='sitting side', bench='bargain table', west='linen chest', north='other people\'s things', bed='bed side', south='wash trough', end='locked shelf')
+planned('Home41', "A novice fighter. A straw post with the stuffing out, wraps drying by the fire, liniment, and the one cup she has won standing where it can be seen from the door.", 'Khajiit-Who-Strikes', 'row',
+        fire='wraps drying', bench='eating table', hall='the one cup', north='straw post', south='liniment bench', end='practice weapons', bed='bed side', head='own things', landing='caravan keepsakes', upnorth='spare beds', upsouth='wraps chest')
+planned('HomeWeaver', "A linen weaver. The loom has the light end of the room and the cloth on it is half done; flax comes in by the door, and what is finished lies folded upstairs away from the smoke.", 'Gemma Ruso', 'row',
+        fire='cook side', bench='eating table', hall='flax by the door', south='loom side', end='yarn wall', bed='bed side', head='own things', landing='folding table', upnorth='finished linen', upsouth='orders for the baths')
+planned('HomeDyer', "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", 'Dyes-Her-Hands', 'row',
+        fire='cook side', bench='eating table', hall='linen to dye', north='wet cloth', bed='bed side', head='own things', landing='colour samples', upnorth='mordant jars', upsouth='madder and weld',
+        more=[('vat side', 2.0, -.6, 0, 1.2, 1.2, None), ('drying loft', 6.1, .3, 3.4, 1.4, 2.4, None)])
+planned('HomeCastleBankFactors', "The Company's factor and the harbour's officer are married, and the two halves of the house do not discuss work: her ledgers by the window, his seals in the customs chest, one table between.", 'Nuxal-Tei', 'wall',
+        store='cargo samples', fire='brazier side', hall='dinner table', window='her ledgers', back='customs chest', end='his desk', bed='bed side', head='second bed', landing='clothes', upwindow='window seat', upend='gifts from captains')
+planned('HomeCastleBankTallyHouse', "Two clerks who work for the same bank and share a house to save rent. One is neat and one is not, and a visitor can tell whose side is whose from the ink.", 'Wets-the-Ink', 'wall east',
+        store='firewood', fire='brazier side', hall='eating table', window='ink-stained desk', back='tally chest', end='old folios', bed='two beds', head='Yusra\'s things', landing='washing', upwindow='neat desk', upend='Wets-the-Ink\'s things')
+planned('HomeUpperGateEelSeller', "An eel fisher and an eel seller, very poor. Traps hang wet over the door, tubs stand on the stone, and the two of them eat on an upturned crate by the fire.", 'Neetra-Ussa', 'wall',
+        store='eel tubs', fire='brazier side', hall='wet traps', window='trap mending', back='family chest', end='selling baskets', bed='bed side', head='second bed', landing='oilskins', upwindow='net twine', upend='from Giovesse')
+planned('HomeUpperGateHerbDryer', "Two herb dryers. The deep sill is covered with leaves to be turned, bunches hang from every beam on both floors, and the bed is the one place with nothing over it.", 'Tsalla-Mei', 'wall east',
+        store='fresh cut', fire='brazier side', hall='eating table', window='turning sill', back='family chest', end='dried and tied', bed='bed side', head='second bed', landing='string and sacking', upwindow='upper sill', upend='winter herbs')
+planned('HomeCastleGateTollHouse', "Two toll clerks from two gates. Marcia's end is counted and stacked, Teeka-Vel's is broken seals pinned to a board; the toll money is under both their beds' eyes.", 'Marcia Tullus', 'wall east',
+        store='broken seals', fire='brazier side', hall='eating table', window='counting desk', back='tally chest', bed='two beds', head='clothes', landing='lanterns', upwindow='seal books',
+        more=[('eel basket tallies', -5.8, 1.6, 0, 2.6, 1.6, None), ('gate gear', -5.8, 1.6, 3.4, 2.6, 1.6, None), ('confiscated bales', 6.0, 1.6, 0, 2.0, 1.6, None)])
+
 
 def one(job):
     name, see = job
@@ -513,6 +665,8 @@ def one(job):
 
 
 def main(argv):
+    for plan in PLANNED.values():                      # their furniture comes when its pieces are in the table
+        plan().write()
     names = [a for a in argv if not a.startswith('-')] or list(ROOMS)
     with ProcessPoolExecutor(4) as pool:
         got = list(pool.map(one, [(n, '--see' in argv) for n in names]))

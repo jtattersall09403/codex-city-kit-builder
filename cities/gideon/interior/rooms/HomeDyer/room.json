@@ -14,4 +14,14 @@
 {"role":"stirring idle","position":[2.063,-0.674,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"stirring-idle","was":"stirring idle","built":false},
 {"role":"ingredient container","position":[4.152000000000001,-0.749,3.419,0],"extent":[0.562,0.722,0.972],"id":"ingredient-container","was":"ingredient container","built":false},
 {"role":"kettle","position":[3.432,-0.729,0.339,0],"extent":[0.488,0.488,0.481],"id":"kettle","was":"kettle","built":false}],"zones":[{"zone":"A","lo":[-4.58,-1.52,0.0],"hi":[4.62,1.48,3.27],"floor":19.3,"headroom":3.27},
-{"zone":"B","lo":[-4.58,-1.42,3.4],"hi":[7.12,1.98,6.67],"floor":24.2,"headroom":3.27}],"uses":[],"serves":["room-homedyer"],"walls":[]}
+{"zone":"B","lo":[-4.58,-1.42,3.4],"hi":[7.12,1.98,6.67],"floor":24.2,"headroom":3.27}],"uses":[{"use":"cook side","at":[-3.5,-0.3,0.0],"size":[1.2,1.6]},
+{"use":"eating table","at":[-3.0,-0.7,0.0],"size":[2.0,1.2]},
+{"use":"linen to dye","at":[0.0,-0.7,0.0],"size":[2.4,1.2]},
+{"use":"wet cloth","at":[2.3,0.7,0.0],"size":[2.6,1.4]},
+{"use":"bed side","at":[-3.0,-0.5,3.4],"size":[2.4,1.7]},
+{"use":"own things","at":[-3.9,0.5,3.4],"size":[1.4,1.6]},
+{"use":"colour samples","at":[0.2,-0.8,3.4],"size":[3.0,1.1]},
+{"use":"mordant jars","at":[3.4,0.7,3.4],"size":[2.2,1.3]},
+{"use":"madder and weld","at":[3.0,-0.7,3.4],"size":[2.4,1.3]},
+{"use":"vat side","at":[2.0,-0.6,0.0],"size":[1.2,1.2]},
+{"use":"drying loft","at":[6.1,0.3,3.4],"size":[1.4,2.4]}],"serves":["room-homedyer"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.0,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.0,0.8],"shadow":true,"fixture":"built in"}]}

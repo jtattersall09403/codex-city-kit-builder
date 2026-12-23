@@ -11,4 +11,15 @@
 {"role":"wake","position":[-0.13900000000000068,-1.4370000000000003,3.4179999999999997,0],"extent":[0.921,0.921,1.86],"id":"wake","was":"wake","built":false},
 {"role":"stool","position":[-3.1550000000000007,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"stool","was":"stool","built":false},
 {"role":"weaving marker","position":[-2.0950000000000006,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"weaving-marker","was":"weaving marker","built":false}],"zones":[{"zone":"A","lo":[-4.6,-3.2,0.0],"hi":[4.7,3.1,3.27],"floor":47.5,"headroom":3.27},
-{"zone":"B","lo":[-4.7,-3.2,3.4],"hi":[4.7,3.0,6.67],"floor":44.2,"headroom":3.27}],"uses":[],"serves":["room-home34"],"walls":[]}
+{"zone":"B","lo":[-4.7,-3.2,3.4],"hi":[4.7,3.0,6.67],"floor":44.2,"headroom":3.27}],"uses":[{"use":"cook side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
+{"use":"soaking trough","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
+{"use":"withies","at":[-3.6,2.2,0.0],"size":[1.8,1.5]},
+{"use":"weaving floor","at":[-0.8,-0.4,0.0],"size":[2.4,2.0]},
+{"use":"herbs to sell","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
+{"use":"finished baskets","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
+{"use":"eating table","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
+{"use":"bed side","at":[-3.1,-2.0,3.4],"size":[2.4,1.9]},
+{"use":"own things","at":[-3.9,0.3,3.4],"size":[1.4,2.2]},
+{"use":"dyed reed","at":[0.1,-2.3,3.4],"size":[2.4,1.3]},
+{"use":"brought from Hixinoag","at":[3.2,-2.2,3.4],"size":[2.4,1.5]},
+{"use":"big baskets","at":[3.9,0.2,3.4],"size":[1.4,2.8]}],"serves":["room-home34"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

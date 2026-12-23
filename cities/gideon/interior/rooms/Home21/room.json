@@ -13,4 +13,15 @@
 {"role":"wake","position":[-3.0920000000000005,-1.4370000000000003,3.4179999999999997,0],"extent":[0.921,0.921,1.86],"id":"wake","was":"wake","built":false},
 {"role":"baking station","position":[-3.1550000000000007,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"baking-station","was":"baking station","built":false},
 {"role":"prep idle","position":[-2.0950000000000006,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"prep-idle","was":"prep idle","built":false}],"zones":[{"zone":"A","lo":[-4.59,-3.23,0.0],"hi":[4.71,3.07,3.27],"floor":47.5,"headroom":3.27},
-{"zone":"B","lo":[-4.69,-3.03,3.4],"hi":[4.71,3.07,6.67],"floor":44.0,"headroom":3.27}],"uses":[],"serves":["room-home21"],"walls":[]}
+{"zone":"B","lo":[-4.69,-3.03,3.4],"hi":[4.71,3.07,6.67],"floor":44.0,"headroom":3.27}],"uses":[{"use":"oven side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
+{"use":"kneading bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
+{"use":"flour store","at":[-3.6,2.2,0.0],"size":[1.8,1.5]},
+{"use":"cooling racks","at":[-0.8,-0.4,0.0],"size":[2.4,2.0]},
+{"use":"bread to go out","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
+{"use":"eating table","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
+{"use":"skewers and baskets","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
+{"use":"bed side","at":[-3.1,-2.0,3.4],"size":[2.4,1.9]},
+{"use":"own things","at":[-3.9,0.3,3.4],"size":[1.4,2.2]},
+{"use":"clean aprons","at":[0.1,-2.3,3.4],"size":[2.4,1.3]},
+{"use":"sacks up from the damp","at":[3.2,-2.2,3.4],"size":[2.4,1.5]},
+{"use":"empty trays","at":[3.9,0.2,3.4],"size":[1.4,2.8]}],"serves":["room-home21"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

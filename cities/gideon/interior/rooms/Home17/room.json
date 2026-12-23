@@ -16,4 +16,15 @@
 {"position":[-11.956804881515371,2.072861526733395,5.13],"color":[0.79,0.872,1],"watts":62,"size":1.11,"sizeY":1.386,"direction":[0.12084692316783553,-0.9926711545929333,-0.35]}],"doors":[{"slot":"Tenement 17/entry.1","base":"Leaf","kind":"entry","position":[-4.440892098500626e-16,-3.097,0.0,3.141592653589793],"arrival":[-4.440892098500626e-16,-2.0280000000000005,0.032,0]}],"reserves":[{"role":"berth","position":[-3.0920000000000005,-2.4160000000000004,3.4179999999999997,0],"extent":[2.053,0.858,1.249],"id":"beds","was":"beds","built":false},
 {"role":"wake","position":[-3.0920000000000005,-1.4370000000000003,3.4179999999999997,0],"extent":[0.921,0.921,1.86],"id":"wake","was":"wake","built":false},
 {"role":"storage chest","position":[0.869,-2.454,3.419,0],"extent":[0.562,0.722,0.972],"id":"storage-chest","was":"storage chest","built":false}],"zones":[{"zone":"A","lo":[-4.65,-3.05,0.0],"hi":[4.65,3.05,3.27],"floor":48.3,"headroom":3.27},
-{"zone":"B","lo":[-16.15,-3.35,3.4],"hi":[4.65,3.05,6.6],"floor":105.1,"headroom":3.2}],"uses":[],"serves":["room-home17"],"walls":[]}
+{"zone":"B","lo":[-16.15,-3.35,3.4],"hi":[4.65,3.05,6.6],"floor":105.1,"headroom":3.2}],"uses":[{"use":"cook side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
+{"use":"sorting bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
+{"use":"eating table","at":[-0.8,-0.4,0.0],"size":[2.4,2.0]},
+{"use":"sacks from Hixinoag","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
+{"use":"jars by kind","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
+{"use":"stall baskets","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
+{"use":"bed side","at":[-3.1,-2.0,3.4],"size":[2.4,1.9]},
+{"use":"own things","at":[-3.9,0.3,3.4],"size":[1.4,2.2]},
+{"use":"seed chest","at":[0.1,-2.3,3.4],"size":[2.4,1.3]},
+{"use":"drying loft","at":[-10.6,-0.3,3.4],"size":[3.0,2.0]},
+{"use":"loft north","at":[-10.6,1.5,3.4],"size":[3.0,1.3]},
+{"use":"loft south","at":[-10.6,-2.3,3.4],"size":[3.0,1.3]}],"serves":["room-home17"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,-0.16,0.15],"width":0.86,"light":true,"light_at":[-3.31,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

@@ -11,4 +11,14 @@
 {"role":"wake","position":[-1.5280000000000005,-0.8160000000000001,3.4179999999999997,0],"extent":[0.921,0.921,1.86],"id":"wake","was":"wake","built":false},
 {"role":"writing seats","position":[3.71,0.542,0.021,3.1416],"extent":[0.773,0.731,1.841],"id":"writing-seats","was":"writing seats","built":false},
 {"role":"scribe markers","position":[3.343,-0.597,0.021,3.1416],"extent":[0.773,0.731,1.841],"id":"scribe-markers","was":"scribe markers","built":false}],"zones":[{"zone":"A","lo":[-4.58,-1.52,0.0],"hi":[4.62,1.48,3.27],"floor":20.5,"headroom":3.27},
-{"zone":"B","lo":[-4.58,-1.52,3.4],"hi":[4.62,1.38,6.67],"floor":17.9,"headroom":3.27}],"uses":[],"serves":["room-home31"],"walls":[]}
+{"zone":"B","lo":[-4.58,-1.52,3.4],"hi":[4.62,1.38,6.67],"floor":17.9,"headroom":3.27}],"uses":[{"use":"tea side","at":[-3.5,-0.3,0.0],"size":[1.2,1.6]},
+{"use":"eating table","at":[-3.0,-0.7,0.0],"size":[2.0,1.2]},
+{"use":"deeds to return","at":[0.0,-0.7,0.0],"size":[2.4,1.2]},
+{"use":"his own desk","at":[2.3,0.7,0.0],"size":[2.6,1.4]},
+{"use":"court desk","at":[2.9,-0.7,0.0],"size":[2.6,1.4]},
+{"use":"rubbings","at":[3.9,0.1,0.0],"size":[1.3,2.4]},
+{"use":"bed side","at":[-3.0,-0.5,3.4],"size":[2.4,1.7]},
+{"use":"clothes","at":[-3.9,0.5,3.4],"size":[1.4,1.6]},
+{"use":"rolled rubbings","at":[0.2,-0.8,3.4],"size":[3.0,1.1]},
+{"use":"bookcase","at":[3.4,0.7,3.4],"size":[2.2,1.3]},
+{"use":"broken lintel pieces","at":[3.0,-0.7,3.4],"size":[2.4,1.3]}],"serves":["room-home31"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-4.06,0.0,0.15],"width":0.86,"light":true,"light_at":[-3.31,0.0,0.8],"shadow":true,"fixture":"built in"}]}
