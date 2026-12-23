@@ -4,7 +4,7 @@ This file covers the insides only. `cities/tsonac/STATUS.md` belongs to the outs
 
 ## Built
 
-- 27 rooms, one for every building a player can enter, with all 30 doorways paired. They are fitted to the exterior's `buildings.json` at 2e56293.
+- 27 rooms, one for every building a player can enter, with all 30 doorways paired. They are fitted to the exterior's `buildings.json` at 0a171e7.
 - Shells, floors, stairs, windows, roof wells and fixed fittings. Collision, room bounds, light places and reserved spots for the furnishing.
 - Every need `PROGRAMME.md` gives to a room, and whose each bed is, written in each `room.json`.
 - The council hall, the old foundations below it, and the masons' cut in two states, open and closed.
@@ -23,7 +23,6 @@ Nothing has been loaded in the game.
 - Pictures are still compared with the studies. Faults seen are written in `progress/gallery/captions.jsonl`.
 - The far end of the foundations and Gam-Meesh's hall are dim.
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.
-- Two windows of the Quay House's bridging room are built inside and asked for outside (#3).
 - Answers needed on #4: which way `arrival` turns; whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
 - The furnishing fit test, once that code is ready.
 

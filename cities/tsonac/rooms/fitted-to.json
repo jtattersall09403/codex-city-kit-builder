@@ -6446,6 +6446,28 @@
    ],
    "underside": 11.593,
    "top": 14.37,
+   "windows": [
+    {
+     "wall": "S",
+     "centre": [
+      0.0,
+      12.069
+     ],
+     "width": 0.8,
+     "sill": 12.993,
+     "head": 14.093
+    },
+    {
+     "wall": "N",
+     "centre": [
+      0.0,
+      15.543
+     ],
+     "width": 0.8,
+     "sill": 12.993,
+     "head": 14.093
+    }
+   ],
    "note": "a room over the lane, reached from the upper room of the first host"
   },
   {
@@ -6462,6 +6484,28 @@
    ],
    "underside": 9.414,
    "top": 12.221,
+   "windows": [
+    {
+     "wall": "E",
+     "centre": [
+      24.869,
+      8.229
+     ],
+     "width": 0.8,
+     "sill": 10.814,
+     "head": 11.914
+    },
+    {
+     "wall": "W",
+     "centre": [
+      20.114,
+      8.229
+     ],
+     "width": 0.8,
+     "sill": 10.814,
+     "head": 11.914
+    }
+   ],
    "note": "a room over the lane, reached from the upper room of the first host"
   }
  ],
@@ -7129,6 +7173,12 @@
    "metres": 4,
    "pixels": 2048,
    "use": "coursed grey-tan ashlar: every wall"
+  },
+  {
+   "name": "metal",
+   "metres": 1,
+   "pixels": 512,
+   "use": "black iron and bronze: straps, pins, hooks"
   },
   {
    "name": "months",

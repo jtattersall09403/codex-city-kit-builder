@@ -312,7 +312,7 @@ CCCCCCCCCDDDD
 CCCCCCCCCDDDD
 CCCCCCCCCDDDD
 CCCCCCCCCDDDD
-'''.replace('.', ' '), dict(C=Z('home', 'pole', 3.0), D=Z('lined', 'mat', 2.6)))
+'''.replace('.', ' '), dict(C=Z('home', 'pole', 3.0), D=Z('lined', 'mat', 3.0)))
     r.mark(3, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(9, 5, 'n', 'niche', 'shelf', n=2)
     r.mark(7, 5, 'n', 'niche', 'lamp')
@@ -326,6 +326,8 @@ CCCCCCCCCDDDD
     r.use('store', .1, .1, 1.8, 1, 'n', who='the mason', id='tool-chest')
     r.bare(12, 5, 'e', 2, 'chisels and lines')
     u.mark(8, 1, 'e', 'opening', n=2, kind='arch')
+    u.mark(11, 3, 'n', 'light', n=2, w=.8, z0=1.75, h=1.1)      # the bridge's own two, by `links`
+    u.mark(12, 0, 's', 'light', n=2, w=.8, z0=1.75, h=1.1)
     above(u, 4, 0)
     u.fit('oven', (1.2,), 2, 4, 'n', dx=.5)
     u.berth(6, 4, 'n', .5)
@@ -335,7 +337,7 @@ CCCCCCCCCDDDD
     u.use('eat', 3.7, 3.2, 5.1, 4.2, 'w', h=.8, who='the family', id='table')
     u.use('sit', 9.6, 1.4, 12.4, 2.6, 's', h=.5, fill=0, who='the family', id='bridge-room')
     eye(u, 'family', 5.5, 2.3, 1.4, 4.4)
-    eye(u, 'bridge', 7.6, 2.3, 12, 1.6)
+    eye(u, 'bridge', 9.4, .5, 12.6, 3.4)
     r.stack(u, 4, 0)
     eye(r, 'door', 12.3, 1.1, 1, 4.2)
     eye(r, 'bench', 3.3, 5.3, .8, .6)
@@ -698,8 +700,8 @@ WWWWDDDD
     r.use('cook', 3.3, 4.5, 5.0, 5.3, 'n', fill=0, who='the innkeeper and guests', id='hearth-pot')
     r.bare(9, 6, 'e', 1, 'smoked fish')
     u.mark(4, 6, 'n', 'opening', n=2, w=1.22, h=2.2, kind='arch')
-    u.mark(7, 10, 'e', 'light', w=.8, z0=1.5, h=.8)
-    u.mark(4, 9, 'w', 'light', w=.8, z0=1.5, h=.8)
+    u.mark(7, 9, 'e', 'light', w=.8, z0=1.4, h=1.1)    # the crossing room's own two, by `links`
+    u.mark(4, 9, 'w', 'light', w=.8, z0=1.4, h=1.1)
     u.mark(3, 2, 'e', 'opening', n=2, w=1.22, h=2.2)
     u.mark(4, 4, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)

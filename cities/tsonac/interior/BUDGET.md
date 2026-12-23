@@ -4,7 +4,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 
 **The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 4.
 
-**Middle room:** 15,132 triangles and 121 draws. **Pieces:** 790 models, middle 207 triangles, most 2,795.
+**Middle room:** 15,132 triangles and 121 draws. **Pieces:** 791 models, middle 206 triangles, most 2,795.
 
 | Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |
 |---|---|---|---|---|---|---|---|
@@ -25,10 +25,10 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | LowWatch | 3,361 | 70 | 29 | 22 | 8 | 38.7 | 4 |
 | MarketHomes | 20,180 | 188 | 69 | 60 | 11 | 42.7 | 7 |
 | MasonEast | 17,836 | 106 | 44 | 36 | 10 | 44.7 | 5 |
-| MasonWest | 20,865 | 176 | 84 | 60 | 11 | 46.7 | 9 |
+| MasonWest | 20,963 | 184 | 86 | 63 | 11 | 46.7 | 9 |
 | QuarryBunks | 13,191 | 111 | 56 | 25 | 9 | 42.7 | 7 |
 | QuarryHouse | 9,272 | 66 | 35 | 23 | 10 | 36.7 | 7 |
-| QuayHouse | 21,680 | 273 | 108 | 72 | 9 | 42.7 | 7 |
+| QuayHouse | 21,654 | 270 | 107 | 70 | 9 | 42.7 | 7 |
 | RaftStore | 11,993 | 91 | 47 | 34 | 9 | 42.7 | 4 |
 | SapSeller | 19,074 | 129 | 54 | 39 | 10 | 44.7 | 6 |
 | SmokeHouse | 17,192 | 114 | 57 | 28 | 10 | 36.7 | 6 |
