@@ -1,0 +1,38 @@
+"""Thorn's shared sheets: tile sizes, atlas cells and trim strips. The painter is paint.py."""
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT/'kits/core'))
+from lite import mesh
+
+# material: (metres a repeat, flat preview colour, gloss, specular strength)
+SKINS = dict(
+    plaster=(4., (.62, .50, .36), 20, .15), ashlar=(3., (.50, .42, .32), 30, .3), glyph=(3., (.23, .21, .18), 35, .4),
+    rubble=(3., (.36, .34, .31), 25, .25), trim=(4., (.35, .10, .09), 40, .35), tile=(2.4, (.42, .15, .08), 45, .4),
+    glaze=(2.4, (.07, .16, .27), 90, .9), gilt=(2., (.85, .55, .14), 80, 1.), wood=(2., (.20, .12, .07), 25, .25),
+    thatch=(2.4, (.45, .33, .16), 12, .1), weave=(1.6, (.48, .35, .19), 12, .1), flags=(4., (.33, .28, .24), 50, .5),
+    setts=(3., (.30, .26, .22), 45, .45), cloth=(1., (.45, .07, .08), 10, .05), openings=(1., (.10, .07, .05), 45, .4),
+    leaf=(1., (.16, .25, .06), 20, .2), relief=(1., (.27, .25, .21), 35, .4), bark=(2., (.20, .15, .10), 12, .1),
+    land=(6., (.13, .15, .05), 10, .05), mud=(5., (.17, .12, .08), 40, .4), water=(20., (.02, .07, .09), 120, 1.))
+mesh.TILE.update({k: v[0] for k, v in SKINS.items()})
+CUTOUT = {'cloth', 'leaf'}
+
+# Atlas cells (u0, v0, u1, v1), v up.
+OPEN = dict(door_dres=(0, 0, .25, .5), door_wood=(.25, 0, .5, .5), shop=(.5, 0, 1, .5),
+            win_amber=(0, .5, .25, .75), win_lattice=(0, .75, .25, 1), shutter=(.25, .5, .5, .75), win_grille=(.25, .75, .5, 1),
+            dark=(.5, .5, .75, .75), louvre=(.5, .75, .75, 1), fret=(.75, .5, 1, .75), gate=(.75, .75, 1, 1))
+# Strips of the trim sheet: v range and the metres they stand for.
+TRIM = dict(wine=(0, .125, .5), glyphs=(.125, .25, .5), key=(.25, .375, .5), blue=(.375, .5, .5), gold=(.5, .5625, .25),
+            cope=(.5625, .6875, .5), fretstone=(.6875, .875, .75), bronze=(.875, .9375, .25), dark=(.9375, 1., .25))
+RELIEF = dict(serpent=(0, 0, .25, 1), mask=(.25, .5, .75, 1), spiral=(.75, .75, 1, 1), panel=(.25, .25, .75, .5),
+              square=(.75, .5, 1, .75), eagle=(.25, 0, .75, .25), rosette=(.75, .25, 1, .5), steps=(.75, 0, 1, .25))
+CLOTH = dict(wine=(0, .75, 1, 1), ochre=(0, .5, 1, .75), indigo=(0, .25, 1, .5), banner=(0, 0, .25, .25), rust=(.25, 0, 1, .25))
+LEAF = dict(bloom=(0, .5, .5, 1), ivy=(.5, .5, 1, 1), palm=(0, .25, 1, .5), broad=(0, 0, .25, .25), grass=(.25, 0, .5, .25),
+            canopy=(.5, 0, .75, .25), fern=(.75, 0, 1, .25))
+
+
+def cell(rect, uv):
+    """Map 0..1 pairs into an atlas rectangle, a hair inside its edge."""
+    import numpy as np
+    a, b, c, d = rect; e = .004; uv = np.asarray(uv, float)
+    return np.stack([a+e+uv[..., 0]*(c-a-2*e), b+e+uv[..., 1]*(d-b-2*e)], -1)

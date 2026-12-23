@@ -1,0 +1,163 @@
+"""The curtain: leaning lime runs between pylon towers, and the three great gates."""
+import math
+import numpy as np
+import shapely as sh
+from shapely.geometry import shape, Polygon, Point, LineString
+import skins
+from skins import TRIM, OPEN, RELIEF, cell
+from lite.mesh import Mesh, Face, inset, TILE
+from lite.parts import outline, opening, band, panel, ringstrip, fin
+from ground import G, district, field, relief
+
+GATES = dict(West=dict(at=(-162., -59.76), way=(-.9, .43)), Coldbrine=dict(at=(-73.17, -154.8), way=(-.70, -.71)), Quay=dict(at=(-13., -94.), way=(1., 0.)))
+THICK = 2.15
+
+
+def line():
+    """Outer corners of the curtain, counter-clockwise."""
+    main = field()[3]; p = sh.orient_polygons(Polygon(main.exterior).buffer(-.6, join_style=2).buffer(.6, join_style=2).simplify(.5)); return np.array(p.exterior.coords)[:-1]
+
+
+def outside(p, n):
+    q = p+n*2.2; return float(max(relief()(*q), .4))
+
+
+def runs():
+    """Stretches of wall between towers, with their crest and feet."""
+    P = line(); out = []
+    for i, a in enumerate(P):
+        b = P[(i+1) % len(P)]; L = np.hypot(*(b-a))
+        if L < 3: continue
+        n = np.array([(b-a)[1], -(b-a)[0]])/L; t = np.linspace(.05, .95, 9)[:, None]; q = a+(b-a)*t
+        zi = G(*(q-n*(THICK+.7)).T); zo = np.array([outside(v, n) for v in q]); out.append(dict(i=i, a=a, b=b, n=n, L=L, inner=float(zi.max()), low=float(zi.min()), foot=float(zo.min())-.8, crest=max(11.2, float(zi.max())+4.2)))
+    return out
+
+
+def run(r, coarse=False):
+    m = Mesh(); a, b, n, L = r['a'], r['b'], r['n'], r['L']; f0, top = r['foot'], r['crest']; H = top-f0; lean = .10*min(H, 14); k = TILE['trim']
+    F = Face([*a, f0], [*b, f0], [*(a-n*lean*.8), top], [*(b-n*lean*.8), top]); tint = lambda P: np.interp(P[:, 2], [f0, f0+1.2, f0+3.5, top-1, top], [.5, .62, .93, 1, .9])[:, None]*np.array([1, .96, .88])
+    # Blind arches: a recessed arcade every nine metres.
+    holes = []; bays = int((L-5)/6.2)
+    ground = max(outside(a+(b-a)*t, n) for t in (.2, .5, .8)); y0 = max(1.0, ground-f0+.3)
+    for j in range(bays):
+        s = L/2+(j-(bays-1)/2)*6.2
+        if (r['i']+j) % 3 == 0 and H-y0 > 7:
+            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .7, 'ashlar', back='x', backmat='plaster', rect=lambda uv: uv, inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
+        else: fin(m, F, s+1.6, 1.3, 1.0, 0, H-1.5, .18, col=np.array([.55, .55, .98, .98]))
+    panel(m, F, 'plaster', holes, tint=tint)
+    A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
+    def bar(p, q, z0, z1, d, st):
+        o = n*d; v0, v1 = TRIM[st][:2]; u = L/k; m.quad('trim', [*(p+o), z0], [*(q+o), z0], [*(q+o), z1], [*(p+o), z1], [(0, v0), (u, v0), (u, v1), (0, v1)]); m.quad('trim', [*(p+o), z1], [*(q+o), z1], [*q, z1], [*p, z1], [(0, v1-.02), (u, v1-.02), (u, v1), (0, v1)]); m.quad('trim', [*p, z0], [*q, z0], [*(q+o), z0], [*(p+o), z0], [(0, v0), (u, v0), (u, v0+.02), (0, v0+.02)], .5)
+    bar(A, B, top-.45, top-.02, .12, 'wine'); bar(A, B, top-.95, top-.55, .06, 'blue')
+    w = .55; m.quad('trim', [*A, top], [*B, top], [*(B-n*w), top], [*(A-n*w), top], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)])
+    m.quad('plaster', [*(B-n*w), walk], [*(A-n*w), walk], [*(A-n*w), top], [*(B-n*w), top], None, .75); m.quad('flags', [*(A-n*w), walk], [*(B-n*w), walk], [*ib, walk], [*ia, walk], None, .9)
+    zi = r['low']-.6; m.quad('plaster', [*ib, zi], [*ia, zi], [*ia, walk], [*ib, walk], None, np.array([.6, .6, .95, .95]))
+    # Merlons, low and broad with painted caps.
+    c = int(L/2.6)
+    for j in range(c):
+        q = A+(B-A)*((j+.5)/c)-n*.28; m.box('plaster', [*q, top], (1.15, .55, .55), math.atan2(*(b-a)[::-1]), .95, .93, 'bt'); m.box('trim', [*q, top+.55], (1.13, .56, .13), math.atan2(*(b-a)[::-1]), 1., .95, 'b', [(0, .03), (.28, .03), (.28, .1), (0, .1)])
+    d = (A+B)/2-n*(THICK-lean*.8)/2; m.solid((*((a+b)/2-n*THICK/2), (f0+walk)/2), (L, THICK, walk-f0), math.atan2(*(b-a)[::-1])); m.solid((*((A+B)/2-n*.28), top-.3), (L, .55, 2.2), math.atan2(*(b-a)[::-1]))
+    return m
+
+
+def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, glyph=True, cap=1.):
+    """The city's signature: a tapering lime pylon with painted crown. Local frame, front to -y, base at z=0."""
+    m = Mesh(); P = np.array([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]); body = H-1.5*cap; T = P*taper
+    tint = lambda Q: np.interp(Q[:, 2], [-foot, .5, 3.5, body-1, body], [.5, .66, .95, 1, .9])[:, None]*np.array([1, .96, .88])
+    for i in range(4):
+        F = Face([*P[i], -foot], [*P[(i+1) % 4], -foot], [*T[i], body], [*T[(i+1) % 4], body]); holes = []
+        if arch and i in (0, 2) and (through or i == 0):
+            aw, ah = arch; prev = None
+            # Three nested orders step the wall back to the passage.
+            for q, dep in ((1.5, .55), (1.25, .55), (1., .5 if not through else None)):
+                o = outline('pointed', F.L/2, foot, aw*q, ah*(1+(q-1)*.75), 6)
+                if prev is None: holes.append(o)
+                else:
+                    base = prev[1]; G2 = Shift(F, -base); ring(m, G2, prev[0], o)
+                if dep is not None:
+                    G2 = Shift(F, -(prev[1] if prev else 0)); opening(m, G2, o, dep, 'plaster', back=False if (through or q > 1) else True, backmat='openings', rect=lambda uv: cell(OPEN['dark'], uv), col=.9, inner=.7)
+                prev = (o, (prev[1] if prev else 0)+(dep or 0))
+            band(m, F, holes[0], .32, .12, 'trim', TRIM['gold'][:2])
+            if through and i == 0: thru = (F, prev)
+            if through and i == 2:
+                (A, pa), (B, pb) = thru, (F, prev); oa, ob = pa[0], pb[0]; n = len(oa); X, Y = A.at(oa[:, 0], oa[:, 1], -pa[1]), B.at(B.L-ob[:, 0], ob[:, 1], -pb[1])[:]
+                X2 = B.at(2*(B.L/2)-oa[:, 0]+(A.L-B.L)/2, oa[:, 1], -pb[1]); k = TILE['plaster']; dist = np.linalg.norm(X-X2, axis=1).mean(); run_ = 0
+                for u in range(1, n):
+                    v = (u+1) % n; dd = math.dist(oa[u], oa[v]); m.quad('plaster', X[v], X[u], X2[u], X2[v], [((run_+dd)/k, 0), (run_/k, 0), (run_/k, dist/k), ((run_+dd)/k, dist/k)], .62); run_ += dd
+        elif H > 7:
+            for y in (.45, .68):
+                if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
+        panel(m, F, 'plaster', holes, tint=tint)
+        if glyph:
+            y = foot+body*.86
+            for dx in (-1, 0, 1):
+                s = F.L/2+dx*w*.1; g = w*.034; up = dx == 0
+                q = [(s-g, y), (s+g, y), (s, y+2*g)] if up else [(s-g, y+2*g), (s, y), (s+g, y+2*g)]
+                m.poly('trim', F.at(*np.array(q).T, .015), [(0, .02), (.1, .02), (.05, .1)], .8)
+    # Crown: wine frieze, glyph frieze, coping, corner horns.
+    z = body; ringstrip(m, inset(T, .02), z-.95*cap, z-.5*cap, .06, 'trim', TRIM['blue'][:2]); ringstrip(m, T, z-.42*cap, z, .16, 'trim', TRIM['wine'][:2])
+    Q = inset(T, .05); up = inset(T, .12)
+    for i in range(4):
+        j = (i+1) % 4; m.quad('plaster', [*Q[i], z], [*Q[j], z], [*up[j], z+.8*cap], [*up[i], z+.8*cap], None, .97)
+    ringstrip(m, up, z+.8*cap, z+1.05*cap, .14, 'trim', TRIM['cope'][:2]); m.poly('ashlar', np.column_stack((up, np.full(4, z+1.05*cap))), None, .85)
+    for q in inset(up, .12): m.box('trim', [*q, z+1.05*cap], (.62*cap, .62*cap, .45*cap), 0, 1., .8, 'b', [(0, .02), (.15, .02), (.15, .11), (0, .11)])
+    if wings: m.add(crest(w*taper*1.35), (0, 0, z+1.05*cap))
+    return m
+
+
+class Shift(Face):
+    """The same face pushed out by a fixed distance."""
+    def __init__(self, f, d): self.f, self.d = f, d; self.L, self.H, self.n, self.out, self.u0, self.bl = f.L, f.H, f.n, f.out, f.u0, f.bl
+    def at(self, s, h, d=0.): return self.f.at(s, h, np.asarray(d)+self.d)
+
+
+def ring(m, F, a, b):
+    """Flat ring between two outlines with the same count, both standing on the base."""
+    A, B = F.at(a[:, 0], a[:, 1]), F.at(b[:, 0], b[:, 1]); n = len(a); ua, ub = F.uv(*a.T, 'plaster'), F.uv(*b.T, 'plaster')
+    for i in range(1, n): j = (i+1) % n; m.quad('plaster', B[i], A[i], A[j], B[j], [ub[i], ua[i], ua[j], ub[j]], .82)
+
+
+def crest(span):
+    """Gilded wings: the palace's and gates' finial. Three stepped feathers each side of a pierced head."""
+    m = Mesh(); s = span/2; t = .16*max(1, span/5)
+    m.box('gilt', (0, 0, 0), (s*.34, t*2.2, s*.34), 0, 1., .7, 'b'); m.box('gilt', (0, 0, s*.34), (s*.2, t*1.6, s*.26), 0, 1., .5, 'b')
+    for g in (-1, 1):
+        for k, (x0, x1, z0, z1, h) in enumerate([(.1, 1., .30, .58, .17), (.1, .8, .16, .36, .14), (.1, .58, .04, .16, .12)]):
+            q = np.array([(x0, z0), (x1*.72, z0+(z1-z0)*.45), (x1, z1), (x1*.95, z1+h), (x1*.66, z0+(z1-z0)*.45+h*1.05), (x0, z0+h)])*s
+            fr = [np.array([g*x, -t/2, z]) for x, z in q]; bk = [p+[0, t, 0] for p in fr]
+            fr_, bk_ = (fr, bk[::-1]) if g > 0 else (fr[::-1], bk); m.poly('gilt', fr_); m.poly('gilt', bk_)
+            for i in range(6): j = (i+1) % 6; m.quad('gilt', *( (bk[i], bk[j], fr[j], fr[i]) if g < 0 else (fr[i], fr[j], bk[j], bk[i]) )) if False else m.quad('gilt', *((fr[j], fr[i], bk[i], bk[j]) if g > 0 else (fr[i], fr[j], bk[j], bk[i])))
+    return m
+
+
+def build():
+    out = {}; refs = []; P = line(); R = runs(); by = {r['i']: r for r in R}; n = len(P); gates = {k: np.array(v['at']) for k, v in GATES.items()}
+    for r in R:
+        # Leave the gate's own width open.
+        cut = [(k, float(np.clip((g-r['a']) @ (r['b']-r['a'])/r['L']**2, 0, 1))) for k, g in gates.items()]; cut = [t for k, t in cut if np.hypot(*(r['a']+(r['b']-r['a'])*t-gates[k])) < 3.4]
+        spans = [(0., 1.)]
+        for t in cut:
+            g = 5.4/r['L']; spans = [q for a, b in spans for q in ((a, min(b, t-g)), (max(a, t+g), b)) if q[1]-q[0] > 1.2/r['L']]
+        for j, (a, b) in enumerate(spans): s = dict(r, a=r['a']+(r['b']-r['a'])*a, b=r['a']+(r['b']-r['a'])*b, L=r['L']*(b-a)); out[f"Curtain{r['i']:02d}{'ab'[j]}"] = run(s)
+    kinds = {}
+    for i, p in enumerate(P):
+        if min(np.hypot(*(p-g)) for g in gates.values()) < 7.5: continue
+        a, b = by.get(i-1 if i else n-1), by.get(i); c = [x for x in (a, b) if x]
+        if not c: continue
+        crest_ = max(x['crest'] for x in c); foot = min(x['foot'] for x in c)-.4; H = math.ceil((crest_+3.4-foot)*2)/2; no = sum(x['n'] for x in c); no = no/np.hypot(*no); name = f'WallPylon{int(H*10)}'
+        if name not in out: out[name] = pylon(6.4, 6.0, H, .70); out[name].solid((0, 0, H/2), (5.6, 5.2, H))
+        q = p-no*1.6; refs.append((name, (*q, foot), math.atan2(no[1], no[0])+math.pi/2, 1.))
+    for k, g in GATES.items():
+        z = float(G(*(gates[k]-np.array(g['way'])*2))); w = np.array(g['way'])
+        if 'GreatGate' not in out:
+            m = pylon(13.2, 7.4, 17.5, .62, 1.6, arch=(4.6, 7.4), through=True, wings=True, cap=1.25)
+            for s in (-1, 1): m.solid((s*4.3, 0, 3), (3.9, 7.0, 9)); 
+            m.solid((0, 0, 11.5), (8.5, 5, 6)); out['GreatGate'] = m
+        refs.append(('GreatGate', (*(gates[k]-w*1.2), z), math.atan2(w[1], w[0])+math.pi/2, 1.))
+        side = np.array([-w[1], w[0]])
+        for s in (-1, 1): refs.append(('FireBowl', (*(gates[k]+w*3.2+side*s*4.3), z), 0., 1.2))
+    return out, refs
+
+
+if __name__ == '__main__':
+    o, r = build(); print({k: v.count for k, v in o.items()}, len(r))
