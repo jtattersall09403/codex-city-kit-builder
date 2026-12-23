@@ -321,9 +321,13 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
     hulls=[]
     for m,l in zip(idx,idx[1:]):
      mid=(np.r_[edge[m],0]+np.r_[edge[l],0])/2-origin;run=edge[l]-edge[m];L=np.linalg.norm(run);a_=atan2(run[1],run[0])
-     hi=max(crest[m],crest[l])+.13;h=hi-base;t=top+batter*h
-     v=np.r_[side*(n[m]+n[l])/2,0]
-     hulls.append((*(mid+v*t/2)[:2],(hi+base)/2,a_,L+.03,t,h))
+     hi=(crest[m]+crest[l])/2+.13;h=hi-base;v=np.r_[side*(n[m]+n[l])/2,0];v/=np.linalg.norm(v)
+     # The coping's box follows its fall and the wall's leans with the batter: a level box in a level
+     # box stood half a metre over the low end and as far out from the face.
+     u=unit(np.r_[run,crest[l]-crest[m]]);lean=unit(v*batter-[0,0,1.])
+     for axis,down,c,size in ((u,np.cross(u,v),mid+v*(top+.04)/2+[0,0,hi-.075],(np.linalg.norm([L,crest[l]-crest[m]])+.03,top+.1,.15)),
+                              (np.r_[run,0]/L,lean,mid+v*(top/2+batter*h/2)+[0,0,(base+hi)/2-.08],(L+.03,top,h-.16))):
+      w_=np.cross(down,axis);R=np.stack([axis,w_,np.cross(axis,w_)],axis=1);hulls.append((c,R,size))
     # A run cut short by a seat, a meeting route or the end of the line still stands above its bank.
     # Return it under the shoulder so the end is closed.
     returns=[]
@@ -337,8 +341,8 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
      f.loft('splash',rings);f.loft('patina',cope)
      for x,y,z,a_,L,t,h in returns:
       with f.at(x,y,z,a_):f.box('splash',0,0,0,L,t,h,.01,True)
-     for x,y,z,a_,L,t,h in hulls:
-      with f.at(x,y,z,a_):f.hit(0,0,0,L,t,h)
+     for c,R,size in hulls:
+      with f.at(*c,axes=R):f.hit(0,0,0,*size)
     walls[name]=build;rows.append([name,*origin])
     survey.append(dict(side=side,start=round(float(s[a]),1),end=round(float(s[b]),1),height=round(float((crest[idx]-outer[idx]).max()),2),footing=round(base,2)))
  return walls,rows,survey
