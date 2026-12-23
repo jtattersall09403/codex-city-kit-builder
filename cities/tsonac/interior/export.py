@@ -29,14 +29,13 @@ FOLDER = 'Argonia\\Tsonac'
 DRAFT = ROOT / 'cities/tsonac/draft/rooms'
 # Strength of the shine and its tightness. The sheets carry where it shines in their normal's alpha.
 LOOKS = {k: dict(sheet=f'TsoIn_{k}', **v) for k, v in dict(
-    ashlar=dict(gloss=40, spec=.5), slab=dict(gloss=55, spec=.7), trim=dict(gloss=40, spec=.5), relief=dict(gloss=40, spec=.5),
+    ashlar=dict(gloss=40, spec=.5), slab=dict(gloss=55, spec=.7), trim=dict(gloss=40, spec=.5),
     flags=dict(gloss=80, spec=1.), rubble=dict(gloss=30, spec=.4), plaster=dict(gloss=20, spec=.25), bits=dict(gloss=60, spec=.9, solid='metal'),
-    timber=dict(gloss=30, spec=.4, solid='wood'), mat=dict(gloss=16, spec=.2, solid='wood'),
-    screen=dict(gloss=20, spec=.25, cutout=True, solid='wood'), tree=dict(gloss=20, spec=.25, cutout=True, solid='wood'),
+    timber=dict(gloss=30, spec=.4, solid='wood'), reed=dict(gloss=30, spec=.4, cutout=True, solid='wood'),
     basalt=dict(gloss=60, spec=.7), rock=dict(gloss=30, spec=.4), ivory=dict(gloss=60, spec=.8), velothi=dict(gloss=35, spec=.4),
     glass=dict(gloss=40, spec=.4, glow=1.), sky=dict(gloss=10, spec=0., glow=1.), water=dict(gloss=120, spec=1.4)).items()}
 FLAT = dict(glass=((198, 150, 88), (.96, .80, .52)), sky=((170, 186, 200), (.80, .90, 1.)), water=((14, 22, 19), None))
-SIZE = dict(ashlar=2048, trim=2048, flags=2048)   # every other sheet is 1024
+SIZE = dict(ashlar=2048, trim=2048, flags=2048, reed=2048)   # every other sheet is 1024
 
 
 def name_of(key):
@@ -85,7 +84,7 @@ def sheets(out, used):
             if a == '_d' and not LOOKS[m].get('cutout'):
                 im = im.convert('RGB')
             px = min(im.width, SIZE.get(m, 1024))
-            im.resize((px, px), Image.BOX if px < im.width else Image.NEAREST).save(t, compress_level=1)
+            im.resize((px, px * im.height // im.width), Image.BOX if px < im.width else Image.NEAREST).save(t, compress_level=1)
     return dds.pack(src, out / 'Data/textures/Argonia/Tsonac', [f'TsoIn_{m}' for m in sorted(used)])
 
 

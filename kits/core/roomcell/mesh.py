@@ -57,6 +57,27 @@ def _whole(name, i):
 WORN = ('slab', 'ashlar', 'basalt', 'ivory', 'timber')
 
 
+# picture: where its strip starts on the sheet `reed`, how wide it is, and how much of the picture's own u one strip holds
+SHARED = dict(tree=(0., .5, 1.), screen=(.5, .25, 1.), mat=(.75, .25, .5))
+
+
+def _between(q, a, b, c=3):
+    """A convex polygon of rows (x, y, z, u, v) cut to a <= u <= b, or v where c is 4."""
+    for s, e in ((1, a), (-1, -b)):
+        d = q[:, c] * s - e
+        out = []
+        for i in range(len(q)):
+            j = (i + 1) % len(q)
+            if d[i] >= -1e-9:
+                out.append(q[i])
+            if (d[i] > 1e-9 and d[j] < -1e-9) or (d[i] < -1e-9 and d[j] > 1e-9):
+                out.append(q[i] + (q[j] - q[i]) * d[i] / (d[i] - d[j]))
+        q = np.array(out)
+        if len(q) < 3:
+            return q
+    return q
+
+
 class Piece:
     def __init__(self, key, phase=0.0, seed=None):
         self.key = key
@@ -168,6 +189,23 @@ class Piece:
             for q, w in self._wood(pts, turn):
                 self.face(mat, q, w, normals if len(q) == len(pts) else None, tint, 0, two)
             return
+        if mat in SHARED:                              # one of the pictures on a shared sheet: cut where its strip ends, and laid again
+            u0, wide, per = SHARED[mat]
+            if uv is None:
+                Q = self._put(pts)
+                n = np.cross(Q[1] - Q[0], Q[2] - Q[0])
+                uv = self.uv(mat, Q, n / np.linalg.norm(n), turn)
+            q = np.c_[np.asarray(pts, 'f8'), np.asarray(uv, 'f8') / (per, 1)]
+            turns = lambda a: range(int(np.floor(a.min() + 1e-6)), max(int(np.ceil(a.max() - 1e-6)), int(np.floor(a.min() + 1e-6)) + 1))
+            for k in turns(q[:, 3]):
+                s = _between(q, k, k + 1)
+                for j in turns(s[:, 4]) if len(s) > 2 else ():
+                    r = _between(s, j, j + 1, 4)
+                    if len(r) > 2:
+                        self.face('reed', r[:, :3], np.c_[u0 + wide * np.clip(r[:, 3] - k, .003, .997), .5 * np.clip(r[:, 4] - j, .002, .998)], None, tint, 0, two)
+            return
+        if mat == 'relief':                            # the carved panels are the upper half of the same sheet
+            mat, uv = 'reed', np.asarray(uv, 'f8') * (1, .5) + (0, .5)
         P = self._put(pts)
         n = np.zeros(3)
         for i in range(1, len(P) - 1):
@@ -383,6 +421,8 @@ class Piece:
         ok = L > 1e-10
         P, N, xz = P[ok], N[ok] / L[ok, None], xz[ok]
         UV = np.stack([(xz[..., 0] / s + u0) / 2048, 1 - (v0 - xz[..., 1] / s) / tall], -1)
+        if mat == 'relief':
+            mat, UV = 'reed', UV * (1, .5) + (0, .5)
         C = np.ones_like(P) * tint
         if self.shade:
             seen = {}

@@ -8,7 +8,7 @@ import numpy as np
 from lite.weather import Climate, factor
 from .mesh import U
 
-KIND = dict(timber='timber', plaster='plaster', mat='reed', screen='reed', rubble='rough', ashlar='stone')
+KIND = dict(timber='timber', plaster='plaster', reed='reed', rubble='rough', ashlar='stone')
 SKIP = ('sky', 'glass', 'water')
 
 
@@ -62,7 +62,7 @@ def soot(room, climate=Climate(damp=.6, foot=0., green=0., runs=0., dust=0., mos
         p.tri = {}
         near = lambda P: min(np.hypot(*(P.mean(0) @ R.T + o)[:2] - (fx, fy)) for fx, fy, *_ in fires) < 1.9
         for m, q in room.pieces[key].tri.items():
-            q = q if m in SKIP or m == 'relief' else _split(q, near, step)
+            q = q if m in SKIP or m == 'reed' else _split(q, near, step)
             if m not in SKIP:
                 P, N = (np.array([t[i] for t in q]).reshape(-1, 3) @ R.T for i in (0, 2))
                 k = factor(P + o, N, climate, KIND.get(m, 'stone'), fires=fires, indoors=True).reshape(-1, 3, 3)

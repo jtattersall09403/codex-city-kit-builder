@@ -10,8 +10,6 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from .prove import S, volume
 
-TWO = ('screen', 'tree')                                # reed and cord, drawn on both sides
-
 
 def turned(room, rays=220, seed=5, where=None):
     V, F, who = [], [], []
@@ -46,7 +44,7 @@ def turned(room, rays=220, seed=5, where=None):
                     where.append(('nothing there', '', -1, tuple(round(c, 2) for c in v), (0, 0, 0), tuple(round(float(c), 2) for c in e)))
             elif normal.dot(v) > 1e-4:
                 back = tree.ray_cast(at + v * .003, -v)
-                if back[0] is not None and back[1].dot(v) < 0 and back[3] < .007 or who[i][1] in TWO:       # drawn on both sides
+                if back[0] is not None and back[1].dot(v) < 0 and back[3] < .007:       # drawn on both sides
                     continue
                 bad[who[i]] += 1
                 if where is not None:

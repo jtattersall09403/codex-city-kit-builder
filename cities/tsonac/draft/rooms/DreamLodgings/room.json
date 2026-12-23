@@ -88,7 +88,7 @@
 {"kind":"daylight","at":[5.943,-0.1,2.0],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":19229,"draws":153,"solids":71,"placed":65,"models":41,"sheets":10,"textureMB":34.7,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":19255,"draws":153,"solids":71,"placed":65,"models":41,"sheets":9,"textureMB":42.7,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/e96006f518e10a91","mesh":"ARGTsoInLightElderx3p22Slot3220951450","type":"STAT","slot":null,"position":[767.998,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/DreamLodgings"},

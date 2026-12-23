@@ -592,4 +592,14 @@ def bits(seed=391):
     return c, h, s, 2.0
 
 
-SHEETS = dict(tree=tree, trim=trim, relief=relief, mat=mat, screen=screen, bits=bits)
+def reed():
+    """One sheet of 2048: the four carved pier panels above, and below them all that is woven: the corded tree, the open screen, the mat."""
+    a, b, c = tree(), screen(), mat()
+    join = lambda i: np.concatenate([a[i], b[i], c[i][:, :512]], 1)
+    p = relief()
+    on = np.ones((1024, 2048), 'f4')
+    shine = np.concatenate([on * p[2], on * .09])
+    return np.concatenate([p[0], join(0)]), np.concatenate([p[1], join(1)]), shine, 4.0, np.concatenate([on, np.concatenate([a[4], b[4], on[:, :512]], 1)])
+
+
+SHEETS = dict(trim=trim, reed=reed, bits=bits)

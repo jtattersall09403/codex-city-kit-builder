@@ -102,8 +102,9 @@ def basalt(seed=71):
     base = np.array([.105, .099, .089], 'f4') * (1 + .28 * tone[..., None])
     c = base * np.clip(det, .4, 2.2)[..., None]
     c = mix(c, np.array([.12, .112, .098], 'f4'), .5 * ease(cavity(h, 5), .3, 1))
-    moss = ease(noise(seed + 41, 4, 60, 1.2) + .9 * (1 - ease(edge, 0, 40)), .75, 1.7)
-    c = mix(c, MOSS * (1 + .5 * noise(seed + 42, 120, 700, .3)[..., None].clip(-1, 1)), .85 * moss)
+    fine = noise(seed + 42, 90, 700, .5)                 # it creeps out of the joints and thins to a stain, never a blot
+    moss = ease(.55 * noise(seed + 41, 3, 24, 1.2) + .55 * fine + 1.25 * (1 - ease(edge, 0, 34)) - .35 * ease(cavity(h, 5), .2, 1), .75, 2.3)
+    c = mix(c, .62 * MOSS * (1 + .4 * fine[..., None].clip(-1, 1)), .70 * moss)
     h += .003 * moss
     return c, h, (.42 - .36 * moss) * bed, m
 

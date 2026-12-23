@@ -666,6 +666,23 @@ def pier(h, w=.92, panel='keeper', plain=0):
     return p
 
 
+def _lash(p, r, z, turns, thick=.017, e=.045):
+    """Turns of rope round a squared post: 48 triangles a turn."""
+    base = [(-r + e, -r), (r - e, -r), (r, -r + e), (r, r - e), (r - e, r), (-r + e, r), (-r, r - e), (-r, -r + e)]
+    for i in range(turns):
+        c = z + (i - (turns - 1) / 2) * thick * 1.95
+        rows = [[(x + o * thick * (x / r), y + o * thick * (y / r), c + s * thick) for x, y in base] for s, o in ((-1, 0.), (-.5, 1.), (.5, 1.), (1, 0.))]
+        run = 0.
+        for k in range(8):
+            q = (k + 1) % 8
+            L = hypot(base[q][0] - base[k][0], base[q][1] - base[k][1])
+            for j in range(3):
+                v = [.02 + .30 * run + .01 * i, .02 + .30 * (run + L) + .01 * i]
+                u = [.62 + .05 * i + .012 * j, .632 + .05 * i + .012 * j]
+                p.face('bits', [rows[j][k], rows[j][q], rows[j + 1][q], rows[j + 1][k]], uv=[(u[0], v[0]), (u[0], v[1]), (u[1], v[1]), (u[1], v[0])], tint=(.72 if j != 1 else 1.,) * 3)
+            run += L
+
+
 def stub(h, w=.34, m='timber'):
     """A plain post under a timber beam: hewn trunk on a stone shoe."""
     p = Piece(f'Stub-{m}-{int(round(h * 100))}-{int(w * 100)}')
@@ -673,7 +690,11 @@ def stub(h, w=.34, m='timber'):
     r = w / 2
     p.box('slab', -r - .08, -r - .08, 0, r + .08, r + .08, .26, .025, 'z')
     p.box(m, -r, -r, .26, r, r, h, .045, 'zZ', turn=1)
-    p.box(m, -.42, -r * .8, h - .17, .42, r * .8, h, .02, 'Z')
+    p.box(m, -r - .10, -r * .92, h - .34, r + .10, r * .92, h - .17, .02, '')      # a stepped bolster, the town's mark in wood
+    p.box(m, -r - .30, -r * .8, h - .17, r + .30, r * .8, h, .02, 'Z')
+    if m == 'timber':                                  # rope binds the head, and again low down where goods knock it
+        _lash(p, r + .002, h - .46, 5)
+        _lash(p, r + .002, .74, 3)
     p.solid(-r, -r, 0, r, r, h)
     return p
 

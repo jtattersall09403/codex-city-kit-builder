@@ -89,7 +89,7 @@
 {"kind":"daylight","at":[9.6,-0.1,1.675],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":11391,"draws":107,"solids":56,"placed":56,"models":25,"sheets":10,"textureMB":34.7,"lights":7},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":13191,"draws":111,"solids":56,"placed":56,"models":25,"sheets":9,"textureMB":42.7,"lights":7},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/d1a9728dce1b7d5e","mesh":"ARGTsoInWallStorex3p2110","type":"STAT","slot":null,"position":[767.998,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/QuarryBunks"},
