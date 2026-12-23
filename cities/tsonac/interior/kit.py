@@ -1176,7 +1176,8 @@ def bunk(n=2, d=1.0, h=.46, mat=1):
     L = 2.16 if n == 2 else n * U
     p.box('ashlar', 0, -d, 0, L, .02, h - .10, .015, 'YzZ')
     p.box('slab', -.03, -d - .04, h - .10, L + .03, .02, h, .025, 'Y')
-    p.box('slab', 0, -d, h, .26, .02, h + .12, .03, 'Yz')
+    if mat:
+        p.box('slab', 0, -d, h, .26, .02, h + .12, .03, 'Yz')
     if mat:
         p.box('mat', .30, -d + .08, h, L - .08, -.08, h + .045, .02, 'z')
     p.solid(0, -d, 0, L, 0, h)

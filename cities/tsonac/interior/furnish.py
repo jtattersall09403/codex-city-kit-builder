@@ -136,11 +136,12 @@ def elder_west():
 
 
 ROOMS = dict(SapSeller=sap_seller, ElderWest=elder_west)
+HELD = {}                                               # written and checked here, not exported yet
 
 
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
-    f = dict(room=name, about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **ROOMS[name]())
+    f = dict(room=name, about=' '.join((ROOMS.get(name) or HELD[name]).__doc__.split()), table=C.table()['digest'], **(ROOMS.get(name) or HELD[name])())
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid
@@ -161,7 +162,9 @@ def write(folder, f, r):
 
 def main(names):
     from interior import export, needs, rooms
-    for n in names or ROOMS:
+    from interior import furnish_more
+    HELD.update(furnish_more.ROOMS)
+    for n in names or [*ROOMS, *HELD]:
         r = rooms.ROOMS[n]()
         rec = export.record(n, r, [], {})
         needs.mark(n, rec)
