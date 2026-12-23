@@ -1,8 +1,30 @@
 {
  "room": "SaltCourt",
  "about": "salt in crates and sacks at every door, weighed in the open",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
+  {
+   "id": "shelf-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "for sale",
+   "owner": "the salt traders",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  },
+  {
+   "id": "shelf-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-2"
+   },
+   "goods": "for sale",
+   "owner": "the salt traders",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  },
   {
    "id": "small-table-1",
    "piece": "small table",

@@ -78,10 +78,42 @@
  "reserves": [
   {
    "role": "stand",
+   "id": "hide-frame-1-spot",
+   "position": [
+    2.264,
+    4.491,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.52,
+    1.54,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "hide-frame-2-spot",
+   "position": [
+    -2.272,
+    4.653,
+    0.0,
+    4.3045
+   ],
+   "extent": [
+    1.52,
+    1.54,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
    "id": "store-barrel-1-spot",
    "position": [
     -3.459,
-    0.094,
+    -12.06,
     0.0,
     4.7124
    ],

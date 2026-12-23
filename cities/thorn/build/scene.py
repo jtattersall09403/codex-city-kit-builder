@@ -3,7 +3,7 @@ import json, math, sys, time
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape
-import props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses
+import props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString
@@ -77,6 +77,9 @@ def landmesh():
     w = 900.; m.quad('water', (-w, -w, 0), (w, -w, 0), (w, w, 0), (-w, w, 0)); return m
 
 
+FAR = False          # set by coarse.mode: far cuts squeeze a wall onto one sheet
+
+
 def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
@@ -121,6 +124,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     if dressed and green and not coarse: import dress; dress.place(p, height)
+    [lime.settle(m, FAR) for m in p.pieces.values()]
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
@@ -161,7 +165,7 @@ def one_sided(p):
 
 def gather(p, most=45.):
     """The street lamps' glass in one shape a half cell, with the goods that stand there, not one more shape for every house."""
-    g = [r for r in p.refs if r[0].startswith('Dress_')]; at = np.array([r[1][:2] for r in g]); use = {}
+    g = [r for r in p.refs if r[0].startswith('Dress_') and len(p.pieces[r[0]].parts) < 2]; at = np.array([r[1][:2] for r in g]); use = {}
     for r in p.refs: use[r[0]] = use.get(r[0], 0)+1
     turn = lambda V, a: V@np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1.]])
     for r in p.refs:

@@ -1,7 +1,7 @@
 {
  "room": "ShipQuay",
  "about": "saltrice goes out, everything else comes in",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -13,6 +13,28 @@
    "owner": "the ship masters",
    "amount": "full",
    "why": "what lies ready to hand on the counter: river and sea fish, mudcrab legs, clam meat, kwama eggs"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-2-goods",
@@ -37,6 +59,28 @@
    "why": "what lies ready to hand on the counter: salt piles, fire salts, dried herbs, mortar and pestle"
   },
   {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "stall-4-goods",
    "role": "goods",
    "put": {
@@ -46,6 +90,28 @@
    "owner": "the ship masters",
    "amount": "full",
    "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-4-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-4-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the ship masters",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "store-barrel-1",

@@ -11,7 +11,8 @@ from shapely.geometry import Polygon, Point
 import skins
 from skins import OPEN, TRIM, RELIEF, WORN, cell
 from lite.mesh import Mesh, Face, inset, TILE
-from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes, ridges
+from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes, ridges
+from lime import walled
 import plan
 from plan import rnd, buildings
 
@@ -71,7 +72,7 @@ def aged(m, l, f, wall, holes, tint, sills, h0=0.):
     """A lime wall with its damp foot, rain runs and fallen lime and, on some houses, a painted foot."""
     if wall != 'plaster': return panel(m, f, wall, holes, h0=h0, tint=tint)
     r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); painted = k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile')
-    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, (), 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if painted else None)
+    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, (), 'ashlar', h0=h0, foot=.35, ground=not h0, dado=(1.22, np.array(DADO[k % 4])) if painted else None)
     if painted:          # the painted foot ends in a painted line, so it reads as brushwork
         for g in sh.get_parts(sh.box(.0, 1.20, f.L, 1.275).difference(sh.union_all([Polygon(o).buffer(.02) for o in holes]) if holes else Polygon())):
             if g.geom_type == 'Polygon' and g.area > .003: q = np.array(sh.orient_polygons(g).exterior.coords)[:-1]; P = f.at(q[:, 0], q[:, 1], .006); m.poly('plaster', P, f.uv(q[:, 0], q[:, 1], 'plaster'), np.array(tint(P))*DADO[k % 4]*[.42, .30, .32])

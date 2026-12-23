@@ -6,7 +6,8 @@ from shapely.geometry import shape, Polygon, Point, LineString
 import skins, plan
 from skins import TRIM, OPEN, RELIEF, cell
 from lite.mesh import Mesh, Face, inset, TILE
-from lite.parts import outline, opening, band, panel, walled, ringstrip, fin
+from lite.parts import outline, opening, band, panel, ringstrip, fin
+from lime import walled
 from ground import G, district, field, relief
 
 GATES = dict(West=dict(at=(-162., -59.76), way=(-1., 0.)), Coldbrine=dict(at=(-74.4, -154.8), way=(0., -1.)), Quay=dict(at=(-13., -94.), way=(1., 0.)))
@@ -61,7 +62,7 @@ def run(r, coarse=False):
         if (r['i']+j) % 2 == 0 and H-y0 > 7:
             o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[.9, 1.1], backmat='plaster', inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
         else: fin(m, F, s+1.6, 1.3, 1.0, 0, H-1.5, .18, col=np.array([.55, .55, .98, .98]))
-    panel(m, F, 'plaster', holes, tint=tint)
+    walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
     if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), y0-.35, 1.3)
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
     def bar(p, q, z0, z1, d, st):
@@ -84,7 +85,7 @@ def inner(m, r, F, y0):
     for j in range(n):
         s = (j+.5)*w; t = min(3.6, F.H-y0-2.4)
         if w > 3.4 and t > 1.9 and (r['i']+j) % 3: o = outline('pointed', s, y0+.6, 1.9, t, 5); holes.append(o); opening(m, F, o, .16, 'plaster', backmat='plaster', rect=lambda uv: uv*[.5, .9], col=.85, inner=.75); band(m, F, o, .24, .07, 'ashlar', (0, .08), skipbase=False)
-    warm = np.array([1, .96, .88]); walled(m, F, 'plaster', holes, (y0+.5, y0+1.4, y0+2.8, F.H-1.), lambda P: np.interp(P[:, 2]-F.bl[2], [0, y0, y0+1.4, y0+3, F.H-1, F.H], [.5, .56, .84, .98, 1., .8])[:, None]*warm)
+    warm = np.array([1, .96, .88]); walled(m, F, 'plaster', holes, (y0+.5, y0+1.4, y0+2.8, F.H-1.), foot=y0-.2, tint=lambda P: np.interp(P[:, 2]-F.bl[2], [0, y0, y0+1.4, y0+3, F.H-1, F.H], [.5, .56, .84, .98, 1., .8])[:, None]*warm)
     for j in range(1, n): fin(m, F, j*w, .8, .30, 0, F.H-1.1, .08, col=np.array([.58, .58, .98, .98])[:, None]*warm)
     a, b = TRIM['wine'][:2]; m.quad('trim', F.at(0, F.H-.62, .09), F.at(F.L, F.H-.62, .09), F.at(F.L, F.H-.16, .09), F.at(0, F.H-.16, .09), [(0, a), (F.L/4, a), (F.L/4, b), (0, b)]); m.quad('trim', F.at(0, F.H-.16, .09), F.at(F.L, F.H-.16, .09), F.at(F.L, F.H-.16), F.at(0, F.H-.16), [(0, b-.02), (F.L/4, b-.02), (F.L/4, b), (0, b)])
 
@@ -116,7 +117,7 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
         elif H > 7:
             for y in (.45, .68):
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
-        panel(m, F, 'plaster', holes, tint=tint)
+        walled(m, F, 'plaster', holes, tint=tint, foot=foot+.2)
         if H > 7: fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), foot+.3, 1.1*cap, .9, foot=not (arch and holes))
         if glyph:
             y = foot+body*.86

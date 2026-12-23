@@ -1,7 +1,7 @@
 {
  "room": "RushWalk",
  "about": "rushes are split and woven on the walk",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -13,6 +13,28 @@
    "owner": "the mat weavers",
    "amount": "some",
    "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-2-goods",
@@ -33,14 +55,7 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the mat weavers",
-   "why": "a seat out of the way, its back to the wall",
-   "pose": [
-    10.155,
-    -3.533,
-    0.054,
-    0.358
-   ],
-   "form": "King of the Murkmire.esp:08EAC9"
+   "why": "a seat out of the way, its back to the wall"
   },
   {
    "id": "rugs-1-goods",
@@ -52,6 +67,27 @@
    "owner": "the mat weavers",
    "amount": "some",
    "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-2"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "deep-basket-1",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "deep-basket-1-spot"
+   },
+   "user": "the mat weavers",
+   "why": "the day's picking, set down by the wall"
   }
  ],
  "left_free": [
@@ -60,6 +96,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

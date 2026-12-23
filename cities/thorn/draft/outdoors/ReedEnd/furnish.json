@@ -1,7 +1,7 @@
 {
  "room": "ReedEnd",
  "about": "cut reed and field baskets by the arch",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the field people",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -1.91,
-    -3.818,
-    0.007,
-    1.3909
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   }
  ],
  "left_free": [
@@ -30,6 +23,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

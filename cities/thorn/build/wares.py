@@ -232,7 +232,7 @@ def steps(fills, w=1.5, n=3, seed=0):
     for i in range(n):
         z = .22+i*.24; y = -.30+i*.30; slab(m, (0, y, z), (w, .29, .03), 0, 'boards', 1., i*.9, '', .1+.25*i); slab(m, (0, y-.115, z-.06), (w, .03, .06), 0, 'boards', .8, i*.5, 'b')
         for g in (-1, 1): slab(m, (g*(w/2-.05), y, 0), (.05, .24, z), 0, 'boards', .7, i, 'bt')
-        for x in np.linspace(-w/2+.19, w/2-.19, max(2, round(w/.40))):
+        for x in np.linspace(-w/2+.19, w/2-.19, max(2, round(w/.40))) if fills else ():
             f = fills[k % len(fills)]; k += 1; at = (x+r.uniform(-.02, .02), y, z+.03)
             if f in ('sea', 'earth'): m.add(jar(f, r.uniform(.24, .34), r.uniform(.09, .12), k), at)
             elif f == 'bowls': m.add(bowlset('earth' if k % 2 else 'sea', k), at, r.uniform(0, 1), .62)

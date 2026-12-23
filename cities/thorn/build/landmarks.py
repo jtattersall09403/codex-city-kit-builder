@@ -7,7 +7,8 @@ import skins
 from skins import OPEN, TRIM, RELIEF, LEAF, cell
 from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE, planar
-from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes
+from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes
+from lime import walled
 import plan, shell, walls
 from walls import pylon, crest
 from plan import tidy
@@ -35,7 +36,7 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
                 if isdoor and hang is not None: hang.append(dict(piece='DoorGreat', at=F.at(s, base, -.45), yaw=F.yaw(), door=door[2], scale=[2.2, 1, 3.]))
             if fins:
                 for s in [(a+b)/2 for a, b in zip(mids, mids[1:])]: fin(m, F, s, .95, .8, 0, H-1.6, .12, col=np.array([.62, .62, 1, 1]))
-        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), tc, [(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4])
+        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), foot=base-.1, tint=tc, sills=[(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4])
     dd = []
     if door: i = door[0]; a, b = P[i], P[(i+1) % n]; u = (b-a)/np.hypot(*(b-a)); dd = [(a+(b-a)*door[1], (u[1], -u[0]), 2.6, z0, 3.5, 1.2)]
     collide.prism(m, P, foot, z1, lean, dd)
@@ -217,7 +218,7 @@ def gablehall(l):
     h1 = l['storey_m']; sq = [at(s0-W/2, h1, out), at(s0+W/2, h1, out), at(s0+W/2, H, out), at(s0-W/2, H, out)]; B = Face(at(s0-W/2, h1, out), at(s0+W/2, h1, out), at(s0-W/2, H, out), at(s0+W/2, H, out)); holes = []
     for s in (1.35, W/2, W-1.35):
         o = outline('round', s, .8, 1.05, 1.5, 3); holes.append(o); opening(m, B, o, .25, 'wood', rect=lambda uv: cell(OPEN['win_grille'], uv)); shell.sill(m, B, s, .8, 1.3, 'wood')
-    panel(m, B, wall, holes)
+    walled(m, B, wall, holes)
     for x in (.12, W-.12, 2.25, W-2.25): shell.strip(m, B, x, 0, B.H, .22)
     shell.rail(m, B, 0, W, .1, .24); shell.rail(m, B, 0, W, B.H-.05, .26)
     for g, s in ((1, s0-W/2), (-1, s0+W/2)): q = [at(s, h1, 0), at(s, h1, out), at(s, H, out), at(s, H, 0)]; m.quad(wall, *(q if g > 0 else q[::-1]), None, .8)

@@ -4,8 +4,8 @@
   170762.2
  ],
  "units_per_metre": 70.0,
- "bases": 345,
- "placements": 595,
+ "bases": 343,
+ "placements": 593,
  "planting": 661,
  "doors": 133,
  "lamps": 165,
@@ -14,8 +14,8 @@
  "spots": 65,
  "pitches": 30,
  "occluders": 64,
- "far_models": 221,
- "far_share": 0.051,
+ "far_models": 222,
+ "far_share": 0.053,
  "ground_strokes": 257,
  "land": {
   "changed": 16968,
@@ -27,7 +27,7 @@
   }
  },
  "collision": {
-  "boxes": 1535,
+  "boxes": 1492,
   "hulls": 2743
  }
 }

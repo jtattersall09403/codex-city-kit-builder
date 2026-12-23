@@ -119,6 +119,38 @@
  "lights": [],
  "reserves": [
   {
+   "role": "top",
+   "id": "shelf-1",
+   "position": [
+    -4.859,
+    3.269,
+    0.23,
+    2.7668
+   ],
+   "extent": [
+    1.4,
+    0.27,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf-2",
+   "position": [
+    -31.479,
+    9.63,
+    0.558,
+    5.5464
+   ],
+   "extent": [
+    1.4,
+    0.27,
+    0.5
+   ],
+   "built": true
+  },
+  {
    "role": "stand",
    "id": "small-table-1-spot",
    "position": [

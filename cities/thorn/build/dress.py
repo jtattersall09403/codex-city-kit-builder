@@ -16,11 +16,10 @@ from lite.mesh import Mesh
 
 BOOK = json.loads((Path(__file__).resolve().parents[1]/'dress.json').read_text())
 CARTS = {'FortRoad', 'Coldbrine', 'WaterGate', 'GrainBend', 'Market', 'WeighYard', 'SaltCourt', 'TollArch', 'Arrival', 'ShipQuay', 'Bridge', 'WagonRest'}
-FRUIT = ['peach', 'plum', 'gourd', 'greens', 'roots', 'shell']
 
 
 # The game's own pieces that stand on the ground: only their size is known here (kits/core/furnish/table.json), so the ground is kept for them.
-HELD = {k: v['size'] for k, v in json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces'].items() if k in ('bench', 'back bench', 'small table', 'store barrel', 'tall jar', 'wide basket', 'firewood')}
+HELD = {k: v['size'] for k, v in json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces'].items() if k in ('bench', 'back bench', 'small table', 'store barrel', 'tall jar', 'wide basket', 'deep basket', 'firewood', 'fish frame', 'hide frame', 'leaf tray', 'grindstone', 'fish basket', 'net basket')}
 HELD['small table'] = [HELD['small table'][0], HELD['small table'][1]+.55, HELD['small table'][2]]          # with its stool before it
 
 
@@ -35,37 +34,32 @@ def group(name, r):
         for m in ms: lo, hi = m.bounds(); T.append((m, w-lo[0], (y if y is not None else hi[1]+f(.02, .07)), f(-.12, .12))); w += hi[0]-lo[0]+gap
     if name in HELD: w, d, h = HELD[name]; return [], w+.04, d+.04, h
     if name == 'jars':
-        n = int(r.integers(2, 5)); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*f(.30, .36), s(), r.random() < .3) for h in [f(.45, 1.02) for _ in range(n)]]); r.random() < .5 and T.append((W.jar('earth', .38, .15, s()), w*.5, .72, 0))
-    elif name == 'pots': row([W.jar('sea', .9, .29, s()), W.bowlset('earth', s()), W.jar('earth', .7, .24, s()), W.jar('sea', .5, .19, s())]); T += [(W.jar(k, h, h*.36, s()), x, .72, 0) for k, h, x in (('earth', .36, .35), ('sea', .32, .8), ('earth', .42, 1.25))]
-    elif name == 'produce': n = int(r.integers(3, 5)); row([W.basket(pick(r, FRUIT), f(.23, .30), f(.26, .40), r.random() < .6, s()) for _ in range(n)]); T.append((W.basket(pick(r, FRUIT), .21, .2, False, s()), w*f(.3, .7), .74, 0))
-    elif name == 'sacks': row([W.sack(None, f(.56, .7), f(.22, .26), s()), W.sack(pick(r, ['rice', 'rice', 'roots', 'saffron']), .5, .25, s()), W.sack(None, .6, .24, s())]); r.random() < .6 and T.append((W.laid(s()), w*.45, .74, f(-.3, .3)))
+        n = int(r.integers(2, 5)); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*f(.30, .36), s(), r.random() < .5) for h in [f(.68, 1.08) for _ in range(n)]])
+    elif name == 'pots': row([W.jar('sea', .95, .30, s()), W.jar('earth', .78, .26, s(), True), W.jar('earth', .9, .28, s())]); T += [(W.jar(k, h, h*.35, s()), x, .82, 0) for k, h, x in (('sea', .70, .45), ('earth', .66, 1.1))]
+    elif name == 'produce': row([W.crate(.7, .5, .42, None, s()), W.basket(None, .30, .42, True, s()), W.sack('rice', .52, .25, s())])
+    elif name == 'sacks': row([W.sack(None, f(.56, .7), f(.22, .26), s()), W.sack(pick(r, ['rice', 'rice', 'saffron']), .5, .25, s()), W.sack(None, .6, .24, s())]); r.random() < .6 and T.append((W.laid(s()), w*.45, .74, f(-.3, .3)))
     elif name == 'sackpile': row([W.pile(3, s())]); T[0] = (T[0][0], .62, .42, math.pi/2+f(-.05, .05)); w = 1.3; row([W.sack('rice', .52, .25, s())])
-    elif name == 'spices': row([W.spices(s(), 4), W.sack(pick(r, ['saffron', 'madder']), .5, .24, s())])
-    elif name == 'shelf': row([W.steps([pick(r, ['sea', 'earth', 'bowls', 'saffron', 'madder', 'peach', 'plum', 'shell', 'greens']) for _ in range(5)], 1.5, 3, s())]); T[0] = (T[0][0], T[0][1], .48, 0); row([W.jar('sea', .85, .28, s())])
-    elif name == 'clothrack': row([W.rack('cloth', s(), f(1.8, 2.4), 1.8)], y=.42); row([W.bolts(6, s())])
-    elif name == 'herbrack': row([W.rack('herbs', s(), 2.0, 1.75)], y=.42); row([W.basket('greens', .27, .3, True, s())])
-    elif name == 'fishrack': row([W.rack('fish', s(), 2.2, 1.8)], y=.42); row([W.barrel(.7, .27, s(), 'fish')])
-    elif name == 'hiderack': row([W.rack('cloth', 6, 2.0, 1.8)], y=.42)
-    elif name == 'rugs': row([W.rug(1.9, 1.0)], y=.55); T += [(W.bolts(6, s()), .42, .42, f(-.1, .1)), (W.bowlset('sea', s()), 1.25, .5, f(0, 3)), (W.jar('sea', .42, .16, s()), 1.6, .3, 0), (W.tray('petals', .2, s()), 1.5, .74, 0)]
+    elif name == 'spices': row([W.sack(k, f(.48, .54), .24, s()) for k in ('saffron', 'madder', 'indigo')])
+    elif name == 'shelf': row([W.steps([], 1.5, 3, s())]); T[0] = (T[0][0], T[0][1], .48, 0); row([W.jar('sea', .85, .28, s())])
+    elif name == 'clothrack': row([W.rack('cloth', s(), f(1.8, 2.4), 1.8)], y=.42)
+    elif name == 'rugs': row([W.rug(1.9, 1.0)], y=.55)
     elif name == 'bales': row([W.bale(s()), W.bale(s())]); T.append((_up(W.bale(s()), .44), .7, .36, f(-.2, .2)))
     elif name == 'crates': row([W.crate(fill=None, seed=s()), W.crate(.8, .56, .44, None, s())]); T.append((_up(W.crate(.58, .46, .38, None, s()), .48), .36, .31, f(-.2, .2)))
-    elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, 'fish', 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22), w*.5, .8, 0))
+    elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, None, 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22), w*.5, .8, 0))
     elif name == 'cargo': row([W.crate(.8, .56, .5, None, s()), W.bale(s()), W.barrel(.86, .29, s())]); T += [(_up(W.crate(.6, .46, .4, None, s()), .52), .42, .33, f(-.2, .2)), (W.coil(.24), .5, .90, 0), (W.sack(None, .6, .24, s()), 1.2, .88, 0)]
     elif name == 'coil': row([W.coil(f(.24, .32))]); r.random() < .6 and row([W.coil(.2)])
-    elif name == 'nets': row([W.netting(s())]); r.random() < .7 and row([W.basket('shell', .25, .3, True, s())])
+    elif name == 'nets': row([W.netting(s())]); r.random() < .7 and row([W.basket(None, .25, .34, True, s())])
     elif name == 'salt': row([W.crate(fill='salt', seed=s()), W.barrel(.8, .28, s(), 'salt'), W.sack('salt', .5, .25, s())])
-    elif name == 'coal': row([W.basket('coal', .32, .4, True, s()), W.basket('coal', .30, .36, True, s()), W.barrel(.8, .29, s())])
+    elif name == 'coal': row([W.basket('coal', .32, .4, True, s()), W.barrel(.8, .29, s())])
     elif name == 'dye': k = pick(r, ['indigo', 'madder', 'saffron']); row([W.barrel(.62, .34, s(), k), W.rack('cloth', s(), 1.8, 1.8)]); T[1] = (*T[1][:2], .42, 0.); w += .0
     elif name == 'wash': row([W.rack('cloth', s(), 2.1, 1.75)], y=.42); row([W.basket(None, .27, .3, True, s()), W.barrel(.6, .30, s())])
-    elif name == 'bowls': row([W.bowlset('earth', s()), W.bowlset('sea', s()), W.jar('sea', .5, .18, s())])
-    elif name == 'petalstray': row([W.tray('petals', .30, s()), W.jar('sea', .55, .19, s()), W.tray(pick(r, ['petals', 'saffron']), .24, s())])
-    elif name == 'traywork': row([W.tray(k, .34, s()) for k in ('greens', 'petals', 'greens', 'saffron')])
+    elif name == 'bowls': row([W.jar('earth', .72, .25, s(), True), W.jar('sea', .66, .23, s())])
+    elif name == 'petalstray': row([W.jar('sea', .74, .25, s()), W.jar('earth', .66, .23, s(), True)])
     elif name == 'matwork': row([W.rug(1.5, .9)], y=.5); T.append((W.basket(None, .27, .34, True, s()), .3, .4, 0)); row([W.basket(None, .3, .42, True, s()), W.basket(None, .24, .3, True, s())])
     elif name == 'mill': row([W.millstone(), W.sack(None, .62, .24, s())])
-    elif name == 'fishline': row([W.basket('fish', .24, .28, True, s()), W.coil(.18, 2)])
     elif name in ('irontimber', 'quaytimber'): L = 2.0 if name == 'irontimber' else 2.9; row([W.timber(L, 5 if L < 2.5 else 9, s())])
     elif name == 'stoneblocks': row([_stones(s())])
-    elif name == 'handcart': row([W.cart(pick(r, [('sack', 'gourd'), ('sack',), ('jar', 'sack'), ('peach', 'greens'), ('bolts', 'sack')]), s())]); m = T[0][0]; T[0] = (m, 1.35, .72, math.pi/2+f(-.06, .06)); w = 2.7
+    elif name == 'handcart': row([W.cart(pick(r, [('sack',), ('jar', 'sack'), ('sack', 'sack')]), s())]); m = T[0][0]; T[0] = (m, 1.35, .72, math.pi/2+f(-.06, .06)); w = 2.7
     elif name == 'jarcart': row([W.cart(('jar',), s())]); T[0] = (T[0][0], 1.35, .72, math.pi/2); w = 2.7
     else: raise KeyError(name)
     lo = np.min([_box(t)[0] for t in T], 0); hi = np.max([_box(t)[1] for t in T], 0); return [(m, x-lo[0], y-lo[1], a) for m, x, y, a in T], float(hi[0]-lo[0]), float(hi[1]-lo[1]), float(hi[2])
@@ -86,18 +80,13 @@ def _box(t):
 
 
 def stock(trade, r):
-    """What a stall shows, in the stall's own frame: counter at y -1.1 and .81 high, seller behind it, shelf at the back, strings over the counter. A third of the counter is left for the game's own loose goods."""
+    """What a stall shows, in the stall's own frame: counter at y -1.1 and .81 high, seller behind it, shelf at the back, strings over the counter. Counter and shelf are bare: what lies on them is the game's own, so a player can take it."""
     m = Mesh(); s = lambda: int(r.integers(999)); C = .812; g = 1 if r.random() < .5 else -1; on = lambda q, x, y=-1.1, a=0., k=1.: m.add(q, (g*x, y, C), a, k); at = lambda q, x, y, a=0.: m.add(q, (g*x, y, 0), a)
-    A = dict(cloth=(['bowls', 'sea'], None), spice=(['saffron', 'madder', 'indigo', 'sea', 'salt'], ['madder', 'greens']), produce=(['peach', 'plum', 'gourd', 'greens', 'roots'], ['greens', 'madder']), fish=(['shell', 'fish', 'salt'], 'fish'), pots=(['sea', 'earth', 'bowls'], None), grain=(['rice', 'roots', 'rice'], ['greens']), salt=(['salt', 'salt', 'sea'], None), rope=(['shell', 'earth'], None),
-             cook=(['bowls', 'roots', 'greens', 'plum'], ['madder', 'fish', 'greens']), flowers=(['petals', 'sea', 'petals', 'saffron'], ['petals', 'greens']), stone=(['earth', 'bowls'], None), relics=(['sea', 'earth', 'bowls'], None), general=(['sea', 'peach', 'saffron', 'bowls', 'earth'], ['greens', 'petals']))[trade]
-    if trade == 'cloth': m.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0)); [on(W.bolts(6, s()), x, -1.1, math.pi/2*0) for x in (-.95, -.15)]
-    elif trade == 'rope': [m.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; on(W.coil(.2), -.9); on(W.coil(.17), -.35); m.add(W.netting(s()), (1.35, -.3, 0))
-    elif trade == 'stone': m.add(_stones(s()), (-.5, .8, 0)); on(W.bowlset('earth', s()), -.8)
-    else: m.add(W.steps(A[0], 1.9, 3, s()), (-.62, .86, 0))
-    if trade in ('spice', 'produce', 'grain', 'flowers', 'general', 'fish', 'cook', 'salt'): [on(W.tray(k, .22, s()), x, y) for k, x, y in zip([pick(r, [q for q in A[0] if q in W.HEAPS]) for _ in range(4)], (-1.32, -.82, -1.33, -.83), (-1.29, -1.28, -.92, -.93))]
-    if trade in ('pots', 'relics', 'salt'): [on(W.jar(pick(r, ['sea', 'earth']), h, h*.36, s()), x, -1.02) for x, h in ((-1.4, .44), (-1.1, .34), (.1, .38))]; on(W.bowlset('sea', s()), -.6, -1.08, 0, .9)
-    if A[1]: m.add(W.string(A[1], 3.0, .26, s(), .10), (0, -1.36, 2.44))
-    [at(q, x, y, a) for q, x, y, a in ((W.sack(pick(r, ['rice', 'roots']), .5, .23, s()) if trade not in ('cloth', 'pots', 'relics', 'stone') else W.jar('sea', .8, .27, s()), 1.45, -.45, 0), (W.basket(pick(r, FRUIT), .24, .3, True, s()) if trade in ('produce', 'general', 'cook') else W.crate(.6, .46, .4, None, s()), -1.42, -.42, 1.5))]
+    if trade == 'cloth': m.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0))
+    elif trade == 'rope': [m.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; m.add(W.netting(s()), (1.35, -.3, 0))
+    elif trade == 'stone': m.add(_stones(s()), (-.5, .8, 0))
+    else: m.add(W.steps([], 1.9, 3, s()), (-.62, .86, 0))
+    [at(q, x, y, a) for q, x, y, a in ((W.sack('rice', .5, .23, s()) if trade not in ('cloth', 'pots', 'relics', 'stone') else W.jar('sea', .8, .27, s()), 1.45, -.45, 0), (W.crate(.6, .46, .4, None, s()), -1.42, -.42, 1.5))]
     m.hulls, m.boxes = [], []; m.solid((-.62, .86, .42), (1.95, .85, .84)); [m.solid((g*x, -.45, .3), (.5, .5, .6)) for x in (-1.42, 1.45)]; return m, g
 
 
@@ -166,7 +155,7 @@ def place(p, height, only=None):
         r = rnd('dress', k); poly, flat = area[k]; poly = poly if poly.geom_type == 'Polygon' else max(sh.get_parts(poly), key=lambda q: q.area); stalls = [x for x in p.refs if x[0].startswith('Stall') and poly.buffer(1.).contains(Point(x[1][:2]))]; trades = row.get('stalls') or ['general']
         for i, x in enumerate(stalls):
             card = np.hypot(*(np.array(x[1][:2])-uses.CARD[0][:2])) < .5; food = np.hypot(*(np.array(x[1][:2])-uses.FOOD[0][:2])) < .5; tr = 'general' if card else 'cook' if food else trades[i % len(trades)]
-            m, g_ = stock(tr, r); lay(k, m, x[1], x[2]); lo, hi = (.38, 1.58) if tr in ('cloth', 'pots', 'relics', 'salt', 'rope', 'stone') else (-.52, 1.58); c_, s_ = math.cos(x[2]), math.sin(x[2]); q_ = np.array([g_*(lo+hi)/2, -1.1]); free = [float(x[1][0]+c_*q_[0]-s_*q_[1]), float(x[1][1]+s_*q_[0]+c_*q_[1]), float(x[1][2]+.812), float(x[2]), hi-lo, .7]; out.append(dict(space=k, id=f'{k}.stall{i+1}', set='stall:'+tr, holder='Ervyn Cardruhn' if card else 'the cook' if food else row['holder'], at=x[1], yaw=x[2], size=[3.6, 3.0], free=free, goods=dict(BOOK['loose'][tr], on='counter', owner='Ervyn Cardruhn' if card else row['holder']))); count['stall'] += 1
+            m, g_ = stock(tr, r); lay(k, m, x[1], x[2]); lo, hi = -1.5, 1.5; c_, s_ = math.cos(x[2]), math.sin(x[2]); q_ = np.array([g_*(lo+hi)/2, -1.1]); free = [float(x[1][0]+c_*q_[0]-s_*q_[1]), float(x[1][1]+s_*q_[0]+c_*q_[1]), float(x[1][2]+.812), float(x[2]), hi-lo, .7]; out.append(dict(space=k, id=f'{k}.stall{i+1}', set='stall:'+tr, holder='Ervyn Cardruhn' if card else 'the cook' if food else row['holder'], **({} if tr in ('cloth', 'rope', 'stone') else dict(tiers=[[float(x[1][0]+c_*-.62-s_*v), float(x[1][1]+s_*-.62+c_*v), float(x[1][2]+z_), float(x[2]), 1.8, .26] for v, z_ in ((.86, .49), (1.16, .73))])), at=x[1], yaw=x[2], size=[3.6, 3.0], free=free, goods=dict(BOOK['loose'][tr], on='counter', owner='Ervyn Cardruhn' if card else row['holder']))); count['stall'] += 1
         # every spot of wall in the space: from open ground, look round for something that stands upright
         x0, y0, x1, y1 = poly.bounds; n = int(np.clip(poly.area*3, 80, 1800)); Q = r.uniform((x0, y0), (x1, y1), (n*3, 2)); Q = Q[sh.contains_xy(poly, *Q.T)][:n]; z = np.array([lvl(*q) if flat is None else flat for q in Q]); z0 = z; z = z+1.5-g.far(np.column_stack((Q, z+1.5)), (0, 0, -1), 4.); real = np.abs(z-z0) < .45; Q, z = Q[real], z[real]; A = r.uniform(0, math.tau, len(Q)); C = []
         for turn_ in range(6):
@@ -176,7 +165,7 @@ def place(p, height, only=None):
         if k in OPEN:
             e0 = sh.get_coordinates(sh.line_interpolate_point(ring, step)); e1 = sh.get_coordinates(sh.line_interpolate_point(ring, (step+.2) % ring.length)); s_ = 1 if ring.is_ccw else -1; v = (e1-e0)/(np.hypot(*(e1-e0).T)[:, None]+1e-9); nn = np.stack([-v[:, 1], v[:, 0]], 1)*s_; ee = e0+nn*OPEN[k]; zz = np.array([lvl(*q) if flat is None else flat for q in ee]); z0 = zz; zz = zz+1.5-g.far(np.column_stack((ee, zz+1.5)), (0, 0, -1), 4.); edge = [(np.array([*ee[i], zz[i]]), nn[i]) for i in r.permutation(len(ee)) if abs(zz[i]-z0[i]) < .45]
         i = r.permutation(len(Q))[:400] if k in SQUARE else []; c0 = np.array(poly.centroid.coords[0]); mid = [(np.array([*Q[j], z[j]]), (c0-Q[j])/(np.hypot(*(c0-Q[j]))+1e-9)) for j in i]          # out on the square, facing its middle
-        want = [w for q in row['built'] for w in [q.split('*')[0]]*int(q.split('*')[1])]; want += [w for q in row.get('pieces', []) for w in [q.split('*')[0]]*int(q.split('*')[1])]; want.sort(key=lambda w: {'handcart': 0, 'quaytimber': 0, 'stoneblocks': 0, 'jarcart': 0, 'clothrack': 1, 'fishrack': 1, 'herbrack': 1, 'wash': 1, 'dye': 1, 'hiderack': 1, 'shelf': 1, 'cargo': 2, 'bench': 0, 'back bench': 0, 'small table': 1, 'store barrel': 1}.get(w, 3))
+        want = [w for q in row['built'] for w in [q.split('*')[0]]*int(q.split('*')[1])]; want += [w for q in row.get('pieces', []) for w in [q.split('*')[0]]*int(q.split('*')[1])]; want.sort(key=lambda w: {'handcart': 0, 'quaytimber': 0, 'stoneblocks': 0, 'jarcart': 0, 'clothrack': 1, 'fish frame': 0, 'wash': 1, 'dye': 1, 'hide frame': 0, 'shelf': 1, 'cargo': 2, 'bench': 0, 'back bench': 0, 'small table': 1, 'store barrel': 1}.get(w, 3))
         for j, name in enumerate(want):
             T, w, dp, hi = group(name, r); best = None; near = np.array([q for q in taken if q.distance(poly) < 5], object)
             for go, spots_ in enumerate((C, edge, mid if name in MATS else [], C)):                                                   # whole against a wall; whole at an open edge; out on the square; its front row only, against a wall
@@ -189,8 +178,8 @@ def place(p, height, only=None):
             _, c, u, N, B, fl, box = best; yaw = math.atan2(N[1], N[0])+math.pi/2; here.append((*c, name)); taken.append(box); count[name] += 1
             for m, x, y, a in T:
                 q = c+u*(x-w/2)*1.+N*y; i = int(np.argmin(np.hypot(*(B[:, :2]-q).T))); lay(k, m, (*q, float(fl[i])-.004), yaw+a)
-            t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, .42, .8), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
-            if t_ and len(T) > 1: q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
+            t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, 1.5, .8), 'shelf': (.75, .16, .25, 1.4, .27), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
+            if t_ and (len(T) > 1 or name in ('rugs', 'shelf')): q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
             out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
     for c, m in meshes.items(): p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
     p.dressing = out; print('dressed', len(out), 'sets', sum(m.count for m in meshes.values()), 'triangles in', len(meshes), 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out

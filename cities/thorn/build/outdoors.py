@@ -14,9 +14,9 @@ from ground import SITE
 from lite import faces
 
 OUT = SITE/'draft/outdoors'; U = 70.
-ROLE = {'bench': 'seat', 'back bench': 'seat', 'small table': 'table', 'store barrel': 'container', 'tall jar': 'store', 'firewood': 'store'}
-WHY = {'bench': 'somewhere to sit and wait', 'back bench': 'a seat out of the way, its back to the wall', 'store barrel': 'what they use through the day, kept by them', 'tall jar': 'water or oil, by the wall', 'firewood': 'fuel for tonight'}
-ON = {'crates': ('stores', 'some', 'left on the crate while the rest is carried'), 'cargo': ('stores', 'few', 'come off the boat with the rest'), 'rugs': ('for sale', 'some', 'laid out on the mat to be looked at')}
+ROLE = {'bench': 'seat', 'back bench': 'seat', 'small table': 'table', 'store barrel': 'container', 'tall jar': 'store', 'firewood': 'store', 'wide basket': 'store', 'deep basket': 'store', 'fish frame': 'store', 'hide frame': 'store', 'leaf tray': 'store', 'fish basket': 'store', 'net basket': 'store', 'grindstone': 'station'}
+WHY = {'bench': 'somewhere to sit and wait', 'back bench': 'a seat out of the way, its back to the wall', 'store barrel': 'what they use through the day, kept by them', 'tall jar': 'water or oil, by the wall', 'firewood': 'fuel for tonight', 'deep basket': 'the day\'s picking, set down by the wall', 'wide basket': 'for carrying', 'fish frame': 'the catch drying', 'hide frame': 'a hide stretched to dry', 'fish basket': 'this morning\'s catch', 'net basket': 'nets put away', 'grindstone': 'edges are kept here'}
+ON = {'shelf': ('for sale', 'some', 'shown on the steps outside the door'), 'crates': ('stores', 'some', 'left on the crate while the rest is carried'), 'cargo': ('stores', 'few', 'come off the boat with the rest'), 'rugs': ('for sale', 'some', 'laid out on the mat to be looked at')}
 
 
 def solids(p, box, land):
@@ -59,6 +59,7 @@ def write(p, spaces, spots, anchor):
             if 'free' in r:
                 stall = r['set'].startswith('stall:'); i = name('stall' if stall else r['set']); x, y, z, a, w, d = r['free']; res.append(dict(role='top', id=i, position=[*rel((x, y, z)), round((a+math.pi) % math.tau, 4)], extent=[round(w, 3), round(d, 3), .5], built=True))
                 kind, much, why = (r['goods']['goods'], r['goods']['amount'], 'what lies ready to hand on the counter: '+r['goods']['of']) if stall else ON[r['set']]; who = r['goods']['owner'] if stall else who; things.append(dict(id=i+'-goods', role='goods', put=dict(on=i), goods=kind, owner=who, amount=much, why=why)); n['goods'] += 1
+                for j, (x, y, z, a, w, d) in enumerate(r.get('tiers', ())): b = f'{i}-tier{j+1}'; res.append(dict(role='top', id=b, position=[*rel((x, y, z)), round((a+math.pi) % math.tau, 4)], extent=[round(w, 3), round(d, 3), .22 if j == 0 else .5], built=True)); things.append(dict(id=b+'-goods', role='goods', put=dict(on=b), goods=kind, owner=who, amount='some', why='the show behind the seller')); n['goods'] += 1
                 if stall: people.append({'who': who, 'at': i+'-goods', 'side': 'back', 'does': 'cooks and sells' if r['set'].endswith('cook') else 'sells'}); n['people'] += 1
             else:
                 i = name(r['piece'].replace(' ', '-')); a = r['yaw']; o = np.array([math.sin(a), -math.cos(a)]); q = np.array(r['at'], float); w, d = r['size']; tab = r['piece'] == 'small table'

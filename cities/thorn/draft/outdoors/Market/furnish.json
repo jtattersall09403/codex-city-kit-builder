@@ -1,7 +1,7 @@
 {
  "room": "Market",
  "about": "the richest market of the north-east: every front spills onto the paving, and the middle stays open for the crowd",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -26,6 +26,28 @@
    "why": "what lies ready to hand on the counter: salt piles, fire salts, dried herbs, mortar and pestle"
   },
   {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "stall-3-goods",
    "role": "goods",
    "put": {
@@ -35,6 +57,28 @@
    "owner": "the stall's own seller",
    "amount": "full",
    "why": "what lies ready to hand on the counter: ash yams, comberries, gourds, scathecraw, saltrice loaves"
+  },
+  {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-4-goods",
@@ -48,6 +92,28 @@
    "why": "what lies ready to hand on the counter: bowls, jugs, cups, urns"
   },
   {
+   "id": "stall-4-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-4-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "stall-5-goods",
    "role": "goods",
    "put": {
@@ -57,6 +123,28 @@
    "owner": "the stall's own seller",
    "amount": "full",
    "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
+  },
+  {
+   "id": "stall-5-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-5-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-5-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-5-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-6-goods",
@@ -70,6 +158,28 @@
    "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
   },
   {
+   "id": "stall-6-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-6-tier1"
+   },
+   "goods": "for sale",
+   "owner": "Ervyn Cardruhn",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-6-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-6-tier2"
+   },
+   "goods": "for sale",
+   "owner": "Ervyn Cardruhn",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "bench-1",
    "piece": "bench",
    "role": "seat",
@@ -77,14 +187,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the stall's own seller",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -13.698,
-    -5.578,
-    0.0,
-    2.3562
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "bench-2",
@@ -94,14 +197,40 @@
     "fills": "bench-2-spot"
    },
    "user": "the stall's own seller",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    3.31,
-    -9.033,
-    0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
+  },
+  {
+   "id": "shelf-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  },
+  {
+   "id": "shelf-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-2"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  },
+  {
+   "id": "shelf-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-3"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
   },
   {
    "id": "store-barrel-1",
@@ -114,14 +243,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the stall's own seller",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    9.56,
-    8.921,
-    0.0,
-    5.7428
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "rugs-1-goods",
@@ -155,6 +277,17 @@
    "owner": "the stall's own seller",
    "amount": "some",
    "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-4"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
   }
  ],
  "left_free": [
@@ -163,6 +296,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

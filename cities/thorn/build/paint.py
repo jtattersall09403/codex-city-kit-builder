@@ -89,11 +89,10 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 
 
 def plaster(o):
-    """Warm limewash trowelled in broad sweeps. Stains belong to the building, so they are vertex colour, not here."""
-    m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
-    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.055*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
-    h = .0012*hd+.0042*q(6, 3, 18, 1.8)+.0008*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
-    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .49, .345), kind='plaster', depth=.7)
+    """Limewash painted as a wall by the shared recipe: rain at its top, damp at its foot, old coats, cracks. lime.py lays it."""
+    from sheets.plaster import Plaster, plaster as shared
+    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.045, fallen=.003, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
+    keep(o, 'plaster', c, h, s, m, (.60, .49, .345))
 
 
 def _blocks(seed, second, *a, **k):

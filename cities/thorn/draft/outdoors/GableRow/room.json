@@ -101,6 +101,38 @@
     1.1
    ],
    "built": false
+  },
+  {
+   "role": "top",
+   "id": "shelf-1",
+   "position": [
+    7.231,
+    -6.751,
+    -0.025,
+    5.7717
+   ],
+   "extent": [
+    1.4,
+    0.27,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf-2",
+   "position": [
+    0.984,
+    3.269,
+    0.284,
+    2.663
+   ],
+   "extent": [
+    1.4,
+    0.27,
+    0.5
+   ],
+   "built": true
   }
  ],
  "zones": [

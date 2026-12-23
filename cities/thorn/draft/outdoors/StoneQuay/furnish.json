@@ -1,7 +1,7 @@
 {
  "room": "StoneQuay",
  "about": "stone, timber, pots and clay from the country round",
- "table": "112ba13e7d7f",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -26,6 +26,28 @@
    "why": "what lies ready to hand on the counter: bowls, jugs, cups, urns"
   },
   {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "stall-3-goods",
    "role": "goods",
    "put": {
@@ -35,6 +57,28 @@
    "owner": "the stone market",
    "amount": "some",
    "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-4-goods",
