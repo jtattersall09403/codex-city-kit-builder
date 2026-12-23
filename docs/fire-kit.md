@@ -46,7 +46,7 @@ An inn has 3 fires, 30 candle fixtures, 6 plain lights and 1 or 2 that cast shad
 
 3. **Write its light nowhere else.** `fire.lights(fires)` gives the lights in metres. Add them to your count of six to a spot and to your preview's lamps.
 4. **Draw it.** `fire.draw(bpy, fires)` after the scene is built, for any Blender viewer; `unit=70` for `fires.json`. It adds soft cards of light over coals: no bake, no export, a few hundred triangles a fire. Take out your own cones and flame meshes.
-5. **Keep it clear.** `fire.high(row)` is the height of the flame. No cloth, thatch or wood within it, and no fire in a way people walk.
+5. **Keep it clear.** `fire.high(row)` is the height of the flame. The top of an oven or a hearth's arch must stand above it, or the flame comes out through the stone: in a low mouth write `cook`, whose flame is less than half as high. No cloth, thatch or wood within it, and no fire in a way people walk.
 6. **Check it.** `python kits/core/lite/fire.py check cities/<city>/draft`. `python tools/register.py check <kit> --here` runs it too. It fails on a fixture with no fire, a fire with no light and no reason, a bed the flame does not fit, and a light written in the old way. A fixture that is meant to be dead has `Cold` in its name.
 
 Smoke: one `smoke` row at the head of each chimney or smoke hole above a hearth that is lit.

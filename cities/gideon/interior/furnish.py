@@ -153,7 +153,7 @@ def Lodge1():
 def Lodge2():
     f = lodge('Lodge2', "A maker of net needles, alone, who works from light to dark. The chopping block stands in the middle with his stool at it, reed bundles behind it and the finished needles "
               "on the bench by the window. Everything that is not needles is pushed against the wall.", 'Hixal',
-              h5=('eating side', 3, 1.5), h4='orders', h7='own things', h1=('bone store', 6, 1.1), h11=('soaking side', -6, 1.1), h10='bed head', h9='sleeping side', h8='bed foot')
+              h5=('eating side', 3, 1.5), h4='orders', h7='own things', h1=('bone store', 9, 1.5), h11=('soaking side', -6, 1.1), h10='bed head', h9='sleeping side', h8='bed foot')
     f.use('block', (0, 0, 0), (.6, .6))
     f.use('needle bench', (2.33, .21, 0), (.6, 1.6))
     f.use('bundle rack', (.13, 2.36, 0), (2.1, .4))
@@ -171,9 +171,9 @@ def Lodge2():
     f.store('soak-1', 'tall jar', 'soaking side', 'reed soaks a week before it will split clean')
     f.store('soak-2', 'wide jar', 'bed head', 'bone soaks in lye', .85)
     f.store('bone', 'lidded basket', 'bone store', 'fish bone and eel jaw, sorted', .4)
-    f.beside('order', 'crate', 'bone store', 'bone', 'right', 'an order for the pier, packed')
+    f.store('order', 'crate', 'orders', 'an order for the pier, packed', .3)
     f.store('food', 'lidded basket', 'bed head', 'smoked fish for the week', 'left')
-    f.store('scraps', 'wide basket', 'bed foot', 'shavings, for the cookhouse fire', 'left')
+    f.store('scraps', 'wide basket', 'bed foot', 'shavings, for the cookhouse fire', .3)
     f.hang('star', 'woven star', 'sleeping side', 'over the bed, as every lodge has one', height=1.6)
     f.over('roots', 'hanging basket', 'bed head', 'roots, off the floor', (.1, .6), 1.96)
     f.over('roots-2', 'hanging basket', 'bone store', 'the drying bone hangs where the smoke would, if he had a fire', (.6, .6), 1.96)
@@ -213,7 +213,7 @@ def Lodge4():
     f = lodge('Lodge4', "A pilot who is home for the hours between two tides. His spare paddles hang overhead, the desk under the window holds his channel marks with a lantern over it, "
               "and things from Soulrest that his neighbours do not have stand about: an oak barrel, a crate, wind chimes to tell him the wind in bed.", 'Seeks-Kesh',
               h8='eating side', h7='own things', h10='chart shelf', h9='stores', h5='sea bag', h2='water side', h3='watch side', h12='sleeping side')
-    f.use('channel desk', (2.03, -.81, 0), (1.4, 1.4))
+    f.use('channel desk', (1.8, -1.1, 0), (1.4, 1.4))
     f.bed('night-mat', 'Seeks-Kesh', 'under the paddles, his head to the wind')
     f.add('desk-seat', 'stool', 'seat', dict(fills='seat'), 'he sits here to mark where the bar has moved', must=True, user='Seeks-Kesh', serves=[f.need])
     f.goods('marks', 'channel desk', 'papers', 'some', 'channel marks on bark paper, a sounding lead and its line')

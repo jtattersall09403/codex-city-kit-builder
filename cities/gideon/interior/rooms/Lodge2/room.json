@@ -10,7 +10,7 @@
 {"role":"bedrollAccess","position":[-1.037,0.088,0.037,0.0],"extent":[0.923,0.923,1.868],"id":"bedroll-access","was":"bedrollAccess","built":false}],"zones":[{"zone":"A","lo":[-3.04,-3.21,0.0],"hi":[3.06,2.99,4.8],"floor":26.2,"headroom":4.8}],"uses":[{"use":"eating side","at":[0.794,-1.559,0.0],"size":[1.5,1.5]},
 {"use":"orders","at":[1.516,-0.875,0.0],"size":[1.5,1.5]},
 {"use":"own things","at":[-0.875,-1.516,0.0],"size":[1.5,1.5]},
-{"use":"bone store","at":[1.029,1.416,0.0],"size":[1.1,1.1]},
+{"use":"bone store","at":[1.101,1.36,0.0],"size":[1.5,1.5]},
 {"use":"soaking side","at":[-1.029,1.416,0.0],"size":[1.1,1.1]},
 {"use":"bed head","at":[-1.516,0.875,0.0],"size":[1.5,1.5]},
 {"use":"sleeping side","at":[-1.15,-0.0,0.0],"size":[1.5,1.5]},
