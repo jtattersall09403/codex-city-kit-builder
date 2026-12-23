@@ -64,6 +64,11 @@ def test_rope_chain_lashing_and_turned_work():
     craft.lashing(m, (0, 0, 0), (0, 0, 1), .2, .2, 3, .015, F)
     assert m.count == 144 and outward(m, lambda c: c * (0, 0, 1)) == 1
     m = Mesh()
+    craft.turns(m, (0, 0, 1), (0, 0, 1), .2, .24, 5, .015, F)
+    assert m.count == 16 * 5 and outward(m, lambda c: c * (0, 0, 1)) == 1
+    P = np.concatenate([r[0].reshape(-1, 3) for r in m.parts['fibre']])
+    assert np.ptp(P[:, 2]) == pytest.approx(.15, abs=1e-6) and np.abs(P[:, :2]).min(0).min() > .1          # stands off the timber
+    m = Mesh()
     n = craft.chain(m, [(0, 0, 0), (0, 0, -1)], I, 'a')
     assert m.count == 48 * n
     for i in range(n):                                      # outward from the bar of each link, not from its middle
@@ -74,6 +79,25 @@ def test_rope_chain_lashing_and_turned_work():
     m = Mesh()
     craft.turned(m, (0, 0, 0), (1, 0, 0), [(0, .1), (.1, .15), (.2, .1)], I, 'a', 8)
     assert outward(m, lambda c: np.array([.1, 0, 0])) == 1
+
+
+def test_ironwork_lies_on_its_work_and_shows_its_own_edges():
+    from lite import ironwork
+    S = craft.Stock('metal', dict(plate=(.0, .25), strap=(.26, .37), bar=(.38, .45), worn=(.46, .5)), .5, 'iron', whole=('strap', 'bar'))
+    m = Mesh()
+    ironwork.strap(m, (0, 0, 1), (.6, 0, 1), (0, -1, 0), .08, .04, S)
+    assert m.count == 6
+    P, UV = [np.concatenate([r[i].reshape(-1, k) for r in m.parts['metal']]) for i, k in ((0, 3), (1, 2))]
+    assert P[:, 1].min() == pytest.approx(-.006) and 0 < P[:, 1].max() < .004                  # thick, and seated in the board
+    assert 1 - UV[:, 1].max() == pytest.approx(.26) and 1 - UV[:, 1].min() == pytest.approx(.37)            # edge to edge of its row
+    ironwork.hinge(m, (0, 0, 1), (.6, 0, 1), (0, -1, 0), .08, .04, S, [(0, -.02), (.06, 0), (0, .02)], rivets=(S, 'worn', .008, .15))
+    ironwork.ring(m, (0, 0, 1), (0, -1, 0), .05, .007, S)
+    for rows in m.parts.values():
+        for P, _, _, N in rows:
+            assert (np.sum(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]) * N.mean(1), 1) > 0).all()
+    m = Mesh()
+    craft.member(m, (0, 0, 0), (0, 0, 1), .02, .02, S, 'bar', arris=.002)
+    assert m.count == 28                                    # a metal bar is closed at both ends
 
 
 def test_weather_falls_where_it_belongs():

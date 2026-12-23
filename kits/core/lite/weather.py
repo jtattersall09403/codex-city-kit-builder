@@ -33,6 +33,7 @@ class Climate:
     sun: tuple = (.5, -.6, .6)          # towards the sun
     tide: tuple = ()                    # (height, width) of a salt line on what stands in water
     soot: float = .7
+    depth: float = 1.7                  # the whole pass, lighter or heavier: 1 is hardly seen, 2 is a neglected town
     patch: float = .12                  # slow, uneven change over metres, so two bays never match
 
 
@@ -89,7 +90,7 @@ def factor(P, N, climate, kind='stone', foot=0., sills=(), fires=(), indoors=Fal
         up = np.maximum(z - fz, 0)
         w = .25 * reach + .45 * up
         lay(climate.soot * np.exp(-((x - fx) ** 2 + (y - fy) ** 2) / w ** 2) * np.exp(-up / (1.6 * reach)) * ease(z - fz, -.1, .15), (.20, .18, .17))
-    return np.clip(K, .12, 1.15)
+    return np.clip(np.where(K < 1, np.maximum(K, .05) ** climate.depth, K), .06, 1.15)
 
 
 def apply(mesh, climate, kinds=None, **where):

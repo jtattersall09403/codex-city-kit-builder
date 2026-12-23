@@ -2,119 +2,167 @@
 
     from sheets import metal
     colour, height, shine, metres = metal.pair(metal.Metal(), metal.of(metal.BRONZE, green=.6))
+    IRON = craft.Stock('metal', metal.rows(0), metal.METRES, 'iron', whole=metal.EDGED)
+    LOOKS = dict(metal=dict(**metal.LOOK))                  # gloss and specular for the game's file
 
-What made Gideon's cranes, gates and lamps look like real metal (kits/materials/forgeskin.py), as settings:
-* The surface is built from hammer blows, some thousands of overlapping dents, each eating part of the last one's rim.
-  Noise never looks forged. Two sizes: the shaping hammer first, the finishing hammer over it.
-* Oxide gathers in the dents and the high parts are rubbed bright, so SHINE follows the shape. That is what the eye reads
-  as metal in Skyrim, whose colour maps know nothing of metalness: a dark colour with bright, broken highlights.
-* The colour is far darker than people paint it. Iron is near black brown; bronze is brown before it is gold.
+Skyrim has no metalness, so metal is a matter of light. Measured on 61 metal sheets in 1,324 of its own models:
+* The colour is dark: the middle of the Dwemer sheets is sRGB 60 48 24, of Markarth's iron door 33 28 24.
+* The shine (the normal map's alpha) is LOW nearly everywhere, 10 to 60 of 255, and climbs to 80 to 140 only on what is
+  rubbed. It follows the colour (0.8 to 0.97 correlated): bright metal shines, dark skin does not. Even shine reads as stone.
+* The highlight is tight: gloss 80 to 400 with specular .5 to 1. Bronze, brass and polished iron also mirror a cube map.
+So the eye is given four things, and each has a cause:
+* Facets. A hammer leaves shallow dishes that meet in crisp ridges, and the ridges are what gets rubbed bright.
+* Direction. A file and a scraper leave lines along the bar. Cast work has a fine skin and no dishes.
+* Edges. `rows` gives a strap and a bar with their own two edges painted: bright on the edge, dirt lying just inside it.
+* Water. Rust starts at the edges and in the dishes and runs down from there. Verdigris lies in the hollows as a powder.
+It is never spots spread evenly by noise.
 
 `pair` puts two metals on one sheet, the first in the top half and the second in the bottom, so a lamp of iron and bronze
-is one draw. It repeats along U only; take v from `half(0)` or `half(1)`. `metal` is one metal, repeating both ways.
+is one draw. Each half has the rows of ROWS. It repeats along U only.
 """
 from dataclasses import dataclass, replace
 import numpy as np
-from .field import blur, ease, mix, noise
+from scipy.spatial import cKDTree
+from .field import ease, mix, noise
 from .masonry import lin
 
-METRES = 1.
+METRES = .5             # half a metre across, so a strap of 60 mm has 120 texels
+LOOK = dict(gloss=160., spec=1.)
+ROWS = dict(plate=(0, .50), strap=(.51, .74), bar=(.75, .90), worn=(.91, 1.))        # of one half, from its top
+EDGED = ('strap', 'bar')                    # these carry their own edges: always lay the whole row across the piece
 
 
 @dataclass(frozen=True)
 class Metal:
     """Colours are sRGB 0 to 255. Shares run from 0 to 1. This is a black, hammered, oiled iron."""
-    base: tuple = (62, 58, 54)
-    bright: tuple = (128, 122, 114)     # where hands, ropes and hinges rub it
-    skin: tuple = (52, 42, 34)          # the dull oxide in the dents
-    blows: float = 15.                  # radius of the shaping hammer's mark in mm; 0 for a cast or rolled face
-    dents: float = .9                   # their depth in mm
-    fine: float = 6.                    # radius of the finishing hammer's mark
-    drawn: float = .5                   # fibres drawn out along the bar (wrought iron), along U
-    chased: float = 0.                  # scraper strokes across the work (cast bronze)
-    pits: float = .5                    # casting holes and corrosion
+    base: tuple = (50, 47, 45)
+    bright: tuple = (136, 131, 124)     # where hands, ropes and hinges rub it
+    skin: tuple = (31, 28, 27)          # the dull oxide in the dishes and beside the edges
+    blows: float = 11.                  # radius of a hammer's dish in mm; 0 for a cast or rolled face
+    dents: float = .85                  # its depth in mm
+    drawn: float = .5                   # file lines along the bar
+    chased: float = 0.                  # a cast face: fine skin, scraped across
+    pits: float = .4                    # casting holes and corrosion
     skinned: float = .6                 # how much of the oxide skin is left
     rub: float = .35                    # how much is rubbed bright
-    rust: float = 0.                    # red brown, runs down. For iron in a wet climate
-    green: float = 0.                   # verdigris. For copper and bronze near salt or rain
-    greencolour: tuple = (84, 114, 98)
-    gloss: float = .75                  # the brightest highlight
+    rust: float = 0.                    # red brown, from the edges, running down. For iron in a wet climate
+    green: float = 0.                   # verdigris in the hollows. For copper and bronze near salt or rain
+    greencolour: tuple = (88, 124, 106)
+    gloss: float = .80                  # the shine of the brightest metal
     seed: int = 1
 
 
 IRON = Metal()
-BRONZE = Metal(base=(116, 78, 46), bright=(196, 148, 86), skin=(74, 58, 42), blows=18., dents=.7, fine=5., drawn=0., chased=.6, gloss=.9)
-LEAD = Metal(base=(104, 106, 108), bright=(148, 150, 152), skin=(128, 128, 122), blows=0., fine=0., drawn=.1, pits=.2, rub=.15, gloss=.35)
+BRONZE = Metal(base=(92, 63, 34), bright=(190, 142, 76), skin=(50, 36, 24), blows=0., dents=.3, drawn=.2, chased=.6, gloss=.95)
+LEAD = Metal(base=(84, 86, 88), bright=(128, 130, 132), skin=(66, 67, 66), blows=0., drawn=.1, chased=.2, pits=.2, rub=.15, gloss=.25)
 of = replace
 
 
+def rows(i):
+    """The rows of a pair's first or second metal, for craft.Stock, inset past the filter's reach."""
+    return {k: ((i + a) / 2 + .004, (i + b) / 2 - .004) for k, (a, b) in ROWS.items()}
+
+
 def half(i):
-    """v range of a pair's first or second metal, from the sheet's top, inset past the filter's reach."""
-    return (.008 + .5 * i, .492 + .5 * i)
+    """v range of the open face of a pair's first or second metal."""
+    return rows(i)['plate']
 
 
-def _hammer(seed, w, h, radius, depth, metres):
-    """Overlapping dents in mm. Each new blow flattens part of what it lands on and lifts a faint rim."""
+def _dishes(seed, w, h, radius, ppmm):
+    """A hammered face: (height, -1 in the middle of a dish and up to its rim; ridge 0..1). Dishes meet in crisp lines."""
     r = np.random.default_rng(seed)
-    ppmm = w / metres / 1000
-    f = np.zeros((h, w), 'f4')
-    count = int(w / ppmm * h / ppmm / (radius * radius) * .62)
-    reach = int(np.ceil(1.5 * radius * ppmm))
-    o = np.arange(-reach, reach + 1)
-    q, p = np.meshgrid(o / ppmm, o / ppmm)
-    for i, j in zip(r.integers(w, size=count), r.integers(h, size=count)):
-        s = radius * r.uniform(.48, 1.42)
-        a = r.uniform(-1.6, 1.6)
-        c, t = np.cos(a), np.sin(a)
-        d = ((q * c + p * t) / s) ** 2 + ((p * c - q * t) / (s * r.uniform(.5, .92))) ** 2
-        k = np.maximum(0, 1 - d)
-        rows = np.ix_((j + o) % h, (i + o) % w)
-        z = f[rows]
-        g = r.uniform(.34, 1) * depth
-        f[rows] = z * (1 - .55 * k) - g * k ** 1.22 + .085 * g * np.maximum(0, 1 - np.abs(d - .92) * 5)
-    return f
+    W, H = w / ppmm, h / ppmm
+    n = max(8, int(W * H / (1.9 * radius * radius)))
+    p = np.column_stack((r.uniform(0, W, n), r.uniform(-radius, H + radius, n)))
+    size = r.uniform(.75, 1.35, n)
+    p3, s3 = np.concatenate([p - [W, 0], p, p + [W, 0]]), np.tile(size, 3)
+    y, x = np.mgrid[0:h, 0:w].astype('f4') / ppmm
+    warp = noise(seed + 9, 4, 60, 1.2, shape=(h, w)) * radius * .10
+    q = np.column_stack(((x + warp).ravel(), (y * 1.18 - warp).ravel()))
+    d, i = cKDTree(p3 * [1, 1.18]).query(q, k=5)
+    e = np.sort((d / (radius * s3[i])) ** 2, 1)                 # smaller blows own less ground
+    return np.minimum(e[:, 0], 1.6).reshape(h, w).astype('f4') - 1, np.exp(-(e[:, 1] - e[:, 0]) * 3.2).reshape(h, w).astype('f4')
+
+
+def _run(a, reach, axis, wrap):
+    """What a stain leaves below itself: a trail that fades over `reach` texels, one way."""
+    a = np.moveaxis(a, axis, 0)
+    out, k, c = np.empty_like(a), np.exp(-1 / reach), np.zeros_like(a[0])
+    for _ in range(2 if wrap else 1):
+        for i in range(len(a)):
+            c = np.maximum(c * k, a[i])
+            out[i] = c
+    return np.moveaxis(out, 0, axis)
 
 
 def _metal(look, w, h, metres):
     s, S = look.seed * 1000 + 300, (h, w)
-    tall = w // h
+    ppmm = w / metres / 1000
+
     def f(k, lo, hi, beta=.9, stretch=1.):
-        return noise(s + k, lo, min(hi, w // 2), beta, stretch * tall, shape=S)
-    dent = np.zeros(S, 'f4')
+        return noise(s + k, lo, min(hi, w // 2), beta, stretch * w / h, shape=S)
+    big, mid, speck = f(2, 2, 9, 1.2), f(3, 10, 70, 1.1), f(4, 120, 512, .2)
+    # Where each texel lies in its row: mm to the nearest edge (far away on the open face), and how worn the row is.
+    y = (np.arange(h) + .5) / h
+    edge, worn, down = np.full(h, 99.), np.zeros(h), np.zeros(h)
+    for k, (a, b) in ROWS.items():
+        inside = (y >= a - .005) & (y < b + .005)
+        if k in EDGED:
+            edge[inside] = (np.minimum(y - a, b - y)[inside] * h / ppmm).clip(0)
+        worn[inside] = dict(plate=0, strap=.05, bar=.18, worn=.6)[k]
+        down[inside] = k == 'bar'                               # water runs along a hanging bar, across a strap
+    edge, worn, down = edge[:, None] + .55 * mid + .22 * f(11, 40, 200, .8), worn[:, None], down[:, None]
+    lip = (1 - ease(edge, .4, 1.9)) * (.75 + .25 * ease(big + .5 * mid, -1, .8))                               # the arris itself
+    lee = np.exp(-((edge - 4.2) / 2.2) ** 2)                    # dirt lies just inside it
     if look.blows:
-        dent += _hammer(s, w, h, look.blows, look.dents, metres)
-    if look.fine:
-        dent += _hammer(s + 1, w, h, look.fine, look.dents * .34, metres)
-    big, mid, speck = f(2, 3, 24, 1.3), f(3, 14, 140), f(4, 90, 500, .3)
-    low = -(dent - blur(dent, w / 60)) / (dent.std() + .05)     # 1 deep in a dent, -1 on its rim
-    skin = ease(.55 * low + .5 * big + .35 * mid + .22 * speck, .9 - 1.6 * look.skinned, 2.1 - 1.6 * look.skinned)
-    pit = look.pits * ease(.8 * speck + .7 * mid + .3 * low, 1.9, 3.2)
-    height = dent + .06 * mid + .05 * speck - .5 * pit - .12 * skin
-    tone = 1 + .10 * big + .07 * mid + .05 * speck - .20 * np.clip(low, -1.5, 1.5) * .5
-    if look.drawn:
-        d = f(5, 2, 44, .5, .1)
-        height += .09 * look.drawn * d
-        tone += .05 * look.drawn * d
+        dish, ridge = _dishes(s, w, h, look.blows, ppmm)
+        fine, r2 = _dishes(s + 1, w, h, look.blows * .42, ppmm)
+        height, ridge = look.dents * (dish + .16 * fine), np.maximum(ridge, .3 * r2)
+        low = ease(-dish, .35, 1.)
+    else:
+        height = look.dents * (.45 * mid + .10 * f(12, 60, 400, .5))
+        ridge, low = .55 * ease(big + .25 * mid, -.6, 2.4), ease(-mid - .3 * big, .2, 2.)
+    lines = f(5, 3, 480, .15, .03) * ease(big + .4 * mid, -1.2, .8)        # long, thin, in patches, along the bar
+    height = height + .035 * look.drawn * lines
     if look.chased:
-        d = f(6, 4, 480, .5, 9.) * (1 - skin)
-        height += .06 * look.chased * d
-        tone += .045 * look.chased * d
-    c = lin(look.base) * tone[..., None].clip(.35, 1.7)
-    c = mix(c, lin(look.skin) * (1 + .10 * mid + .10 * speck)[..., None].clip(.5, 1.6), .75 * skin)
-    rub = look.rub * ease(-.8 * low + .55 * big - .3 * skin, .1, 1.7)
-    c = mix(c, lin(look.bright) * (1 + .08 * speck)[..., None], .75 * rub)
-    shine = look.gloss * (.42 + .16 * np.clip(-low, -1, 1.5) - .26 * skin + .55 * rub)
-    for amount, colour, k in ((look.rust, (92, 56, 36), 7), (look.green, look.greencolour, 8)):
-        if not amount:
-            continue
-        a = ease(.6 * f(k, 3, 60, 1.2) + .35 * f(k + 10, 3, 90, 1.2, .3) + .35 * low + .14 * speck + .3 * mid, 1.25 - 1.9 * amount, 2.3 - 1.9 * amount)
-        c = mix(c, lin(colour) * (1 + .20 * speck + .16 * mid)[..., None].clip(.4, 1.8), .85 * a)
-        height += a * (.10 + .10 * speck)
-        shine = shine * (1 - .8 * a)
-    return c.clip(0, 1), (height * .001).astype('f4'), np.clip(shine - .3 * pit, .02, 1).astype('f4')
+        c = f(6, 6, 480, .35, 5.) * ease(f(13, 3, 12), -.6, 1.)
+        height = height + .035 * look.chased * c
+        lines = lines * look.drawn + c * look.chased
+    pit = look.pits * ease(speck * .55 + mid * .5 + .3 * low, 1.35, 2.1)
+    height = height - .12 * pit - .35 * lip
+    # Oxide: in the dishes, inside the edges, thick in some places and thin in others. Never on a ridge.
+    dull = np.clip(look.skinned * (.55 + .30 * big + .5 * low + .7 * lee) * (1 - .85 * ridge) * (1 - lip) * (1 - worn), 0, 1)
+    rub = np.clip(look.rub * (.26 * ridge * ease(big + .3 * mid, -1.6, 1.6) * (1 + .22 * lines) + .10 * np.clip(lines, 0, 3)) + lip * (.45 + .55 * look.rub)
+                  + worn * (.45 + .5 * look.rub) * (1 - .4 * low), 0, 1)
+    tone = 1 + .07 * big + .04 * mid + .035 * lines + .025 * speck
+    c = mix(lin(look.base) * tone[..., None], lin(look.skin) * (1 + .05 * mid)[..., None], dull)
+    c = mix(c, lin(look.bright) * (1 + .06 * lines)[..., None].clip(.6, 1.5), .62 * rub)
+    shine = look.gloss * (.16 + .02 * lines + .84 * rub ** 1.2) * (1 - .8 * dull) * (1 - .6 * pit)
+    c = c * (1 - .5 * pit)[..., None]
+    if look.rust:
+        seat = .8 * lee + .45 * low + .55 * f(7, 2, 14, 1.3) + .22 * mid + .12 * speck - .45 * ridge - .5 * worn
+        t = 1.75 - 1.75 * look.rust
+        a = ease(seat, t, t + .5)
+        drops = ease(seat + .5 * f(9, 30, 200, .5), t + .55, t + .9)
+        fall = _run(drops, 16 * ppmm, 0, False) * (1 - down) + _run(drops, 45 * ppmm, 1, True) * down
+        fall = np.clip(fall * (.75 + .25 * (f(10, 20, 220, .6, 9.) * (1 - down) + f(14, 20, 220, .6, .08) * down)), 0, 1)
+        c = mix(c, lin((104, 58, 32)) * (1 + .1 * mid)[..., None], .55 * fall * (1 - a))
+        rust = mix(np.broadcast_to(lin((112, 62, 34)), c.shape), lin((56, 34, 25)), ease(seat, t + .35, t + 1.2))
+        c = mix(c, rust * (1 + .12 * speck + .08 * mid)[..., None].clip(.4, 1.7), .92 * a)
+        shine = shine * (1 - .93 * a) * (1 - .6 * fall)
+        height = height + a * (.05 + .035 * speck + .03 * mid)
+    if look.green:
+        seat = .8 * lee + .45 * low + .55 * f(8, 2, 14, 1.3) + .22 * mid + .12 * speck - .9 * ridge - .5 * worn
+        t = 1.75 - 1.75 * look.green
+        a = ease(seat, t, t + .8)
+        c = mix(c, lin(look.greencolour) * (.55 + .30 * ease(seat, t + .3, t + 1.3) + .05 * speck + .06 * mid)[..., None].clip(.2, 1.4), .85 * a)
+        shine = shine * (1 - .9 * a)
+        height = height + a * .02 * speck
+    return c.clip(0, 1).astype('f4'), (height * .001).astype('f4'), np.clip(shine, .01, 1).astype('f4')
 
 
 def metal(look=IRON, n=1024, metres=METRES):
+    """One metal over the whole sheet, its rows twice as tall as `pair`'s."""
     return *_metal(look, n, n, metres), metres
 
 

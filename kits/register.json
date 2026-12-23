@@ -3,7 +3,7 @@
  "kits": [
   {
    "id": "imperial-frontier",
-   "name": "Imperial frontier",
+   "name": "Imperial frontier (the Gideon kit)",
    "kind": "family",
    "state": "taken in",
    "look": "Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls",
@@ -1018,7 +1018,7 @@
    "state": "in work",
    "look": "Held furniture and goods set out as level designers set them out, with made pieces for what nobody has",
    "folders": [
-    "tools/places/furniture_kit.py",
+    "tools/places/placing",
     "tools/places/layout_kit.py"
    ],
    "places": [],

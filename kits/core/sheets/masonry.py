@@ -13,7 +13,7 @@ how many kinds of stone the masons mixed, and what the climate did afterwards.
 from dataclasses import dataclass, replace
 import numpy as np
 from . import field
-from .field import cavity, courses, ease, mix, noise, scatter
+from .field import cavity, courses, develop, ease, mix, noise, scatter
 
 METRES = 4.
 
@@ -54,6 +54,7 @@ class Stone:
     worn: float = 0.                    # polished by feet or hands: paler, smoother, shinier
     wet: float = 0.                     # standing damp: darker and shinier in the low parts
     shine: float = .13
+    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
     seed: int = 1
 
 
@@ -176,7 +177,7 @@ def stone(look=Stone(), n=2048):
         w = look.wet * ease(.9 * f(20, 2, 14, 1.4) + .9 * (1 - bed) - 60 * (h - look.deep), -.6, .8)
         c *= (1 - .34 * w)[..., None]
         shine = shine + .62 * w
-    return c.clip(0, 1), h.astype('f4'), np.clip(shine, 0, 1).astype('f4'), METRES
+    return *develop(c.clip(0, 1), h.astype('f4'), np.clip(shine, 0, 1).astype('f4'), METRES, 'stone', look.depth), METRES
 
 
 @dataclass(frozen=True)
@@ -193,6 +194,7 @@ class Plaster:
     brush: float = 0.                   # limewash brushed on in streaks
     ribs: float = 0.                    # ridges drawn by hand, 0 to 1
     shine: float = .07
+    depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
     seed: int = 1
 
 
@@ -222,4 +224,4 @@ def plaster(look=Plaster(), n=2048):
         k = (1 - ease(np.abs(f(7, 4, 26, 1.2)), .003, .016)) * ease(f(8, 2, 8), .7 - .9 * look.cracks, 1.6 - .9 * look.cracks) * look.cracks
         c *= (1 - .55 * k)[..., None]
         h = h - .0018 * k
-    return c.clip(0, 1), h.astype('f4'), np.full(S, look.shine, 'f4') * (1 - .5 * gone), METRES
+    return *develop(c.clip(0, 1), h.astype('f4'), np.full(S, look.shine, 'f4') * (1 - .5 * gone), METRES, 'plaster', look.depth), METRES

@@ -172,7 +172,9 @@ def plate(m, at, normal, outline, thick, stock, row, up=(0, 0, 1), col=1.):
         t = t if t @ ((a + b) / 2 - mid) > 0 else -t
         N = x * t[0] + y * t[1]
         L = np.linalg.norm(b - a) / k
-        craft._quad(m, stock.mat, [p(a, -1), p(b, -1), p(b, 1), p(a, 1)], [(0, stock.v(row, .1)), (L, stock.v(row, .1)), (L, stock.v(row, .1 + thick / tall)), (0, stock.v(row, .1 + thick / tall))], np.asarray(col) * 1.08, [N] * 4)
+        rim = 'worn' if 'worn' in stock.rows else row        # hands and weather polish an edge first
+        v = [stock.v(rim, .1), stock.v(rim, min(.9, .1 + thick / stock.tall(rim)))]
+        craft._quad(m, stock.mat, [p(a, -1), p(b, -1), p(b, 1), p(a, 1)], [(0, v[0]), (L, v[0]), (L, v[1]), (0, v[1])], np.asarray(col) * 1.08, [N] * 4)
 
 
 def oval(w, h, n=10, point=0.):
