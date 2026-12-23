@@ -182,8 +182,8 @@ def _field(p, s, x0, x1, holes=()):
 def _recess(p, m, x0, x1, z0, z1, d, *, taper=0., back=True, tint=WHITE, floor=None, up=None, down=True):
     """The four reveals and the back of a hole in a wall."""
     t = taper
-    p.face(m, [(x0, d, z0 + t), (x0, d, z1 - t), (x0, 0, z1), (x0, 0, z0)][::-1], tint=tint)
-    p.face(m, [(x1, 0, z0), (x1, 0, z1), (x1, d, z1 - t), (x1, d, z0 + t)][::-1], tint=tint)
+    p.face(m, [(x0, d, z0 + t), (x0, d, z1 - t), (x0, 0, z1), (x0, 0, z0)], tint=tint)
+    p.face(m, [(x1, 0, z0), (x1, 0, z1), (x1, d, z1 - t), (x1, d, z0 + t)], tint=tint)
     if down:
         p.face(floor or m, [(x0, 0, z0), (x1, 0, z0), (x1, d, z0 + t), (x0, d, z0 + t)], tint=tint)
     for a, b in ((x0, x1),) if up is None else ((x0, up[0]), (up[1], x1)):      # up is a narrower recess that opens over this one
@@ -452,6 +452,9 @@ def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
         else:
             p.box(m, 0, -.015, -r, w, .30, 0, .018, 'xXYz')
             p.solid(0, 0, -r, w, .3, 0)
+    if dz > 1:                                         # the closed end under the head
+        p.face('ashlar', [(w, .285, -dz), (0, .285, -dz), (0, .285, -r), (w, .285, -r)])
+        p.solid(0, 0, -dz, w, .285, -r)
     run = tread * (n - 1)
     p.face(m, [(0, -run, -dz), (w, -run, -dz), (w, -run - .02, -dz), (0, -run - .02, -dz)])
     t = .30
@@ -602,7 +605,7 @@ def well(nx, ny, depth=1.1):
     X, Y = nx * U, ny * U
     for a, L, x, y in ((0, X, 0, Y), (-pi / 2, Y, X, Y), (pi, X, X, 0), (pi / 2, Y, 0, 0)):
         with p.at(x, y, 0, a=a):
-            p.strip('trim', B['mould'], 0, L, [(-.05, -.06), (-.05, .14)])
+            p.strip('trim', B['mould'], 0, L, [(.02, .01), (.02, -.05), (-.05, -.06), (-.05, .14)])
             p.strip('trim', B['fret'], 0, L, [(0, .14), (0, .14 + B['fret'][2])])
             _paint(p, 'fret', 0, L, .14)
             p.rect('ashlar', 0, L, .14 + B['fret'][2], depth)
@@ -677,6 +680,14 @@ def stub(h, w=.34, m='timber'):
 
 # ---------------------------------------------------------------- fixed fittings
 
+def course(n):
+    """A string course where one storey's wall stands on another's with no floor between."""
+    p = Piece(f'Course-{n}')
+    p.box('slab', 0, -.12, -.09, n * U, .02, .03, .022, 'xX', jit=.004)
+    p.box('slab', 0, -.085, -.15, n * U, .02, -.09, .016, 'xXZ')
+    return p
+
+
 def fascia(n, z0=3.0, z1=3.66, m='wave'):
     """The open edge of an upper floor: a painted band between the ceiling below and the paving above. Seen from -y."""
     p = Piece(f'Fascia-{n}-{int(z0 * 100)}-{int(z1 * 100)}-{m}')
@@ -698,14 +709,16 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0.):
     full, run = run, run - foot                      # foot leaves the first treads open to the side
     a = [(0, .02, -rise), (0, .02, guard), (0, -.55, guard), (0, -run - .1, -rise + .80 + foot * .9), (0, -run - .1, -rise)]
     b = [(t, y, z) for _, y, z in a]
-    p.face('ashlar', a)
-    p.face('ashlar', b[::-1])
+    p.face('ashlar', a[::-1])
+    p.face('ashlar', b)
     p.face('slab', [a[4], b[4], b[3], a[3]])
+    p.face('ashlar', [b[0], a[0], a[1], b[1]])
     c = .05
     for (y0, z0), (y1, z1) in (((-run - .15, -rise + .78 + foot * .9), (-.55, guard - .02)), ((-.55, guard - .02), (.04, guard - .02))):
         q = [(-c, y0, z0), (t + c, y0, z0), (t + c, y1, z1), (-c, y1, z1)]
         up = [(x, y, z + .12) for x, y, z in q]
         p.face('slab', up)
+        p.face('slab', q[::-1])
         p.face('slab', [q[3], q[0], up[0], up[3]])
         p.face('slab', [q[1], q[2], up[2], up[1]])
         p.face('slab', [q[0], q[1], up[1], up[0]])
@@ -725,7 +738,7 @@ def hatch(nx, ny, z0, z1):
     X, Y = nx * U, ny * U
     for a, L, x, y in ((0, X, 0, Y), (-pi / 2, Y, X, Y), (pi, X, X, 0), (pi / 2, Y, 0, 0)):
         with p.at(x, y, 0, a=a):
-            p.rect('slab', 0, L, z0, z1, .008, tint=(.8, .76, .7))
+            p.rect('slab', 0, L, z0, z1, .008, tint=(.8, .76, .7), two=True)     # its back shows past the joists
     return p
 
 
@@ -837,7 +850,7 @@ def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
         for i in range(len(A) - 1):
             a0, a1, b0, b1 = A[i], A[i + 1], B_[i], B_[i + 1]
             t = 1 - .14 * p.rng.random()
-            p.face(m, [f(b0, y0), f(a0, y0), f(a1, y0), f(b1, y0)][::-1], tint=(t,) * 3, normals=[(0, -1, 0)] * 4)
+            p.face(m, [f(b0, y0), f(a0, y0), f(a1, y0), f(b1, y0)], tint=(t,) * 3)
             p.face(m, [f(a0, y0), f(a0, y1), f(a1, y1), f(a1, y0)], tint=(t * .72,) * 3)
             p.face(m, [f(b0, y1), f(b0, y0), f(b1, y0), f(b1, y1)], tint=(t * .9,) * 3)
             if not back:
@@ -852,6 +865,8 @@ def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
         _row(p, m, -w / 2 - .3, w / 2 + .3, -.60, 0, 0, .44, each=.8, c=.03, skip='Yz')
         _row(p, m, -w / 2 - .36, w / 2 + .36, -.68, 0, .44, .56, each=.9, c=.03, skip='Y')
         p.solid(-w / 2 - .36, -.66, 0, w / 2 + .36, 0, .56)
+        for x in (-w / 2 - e * rings, w / 2):
+            p.solid(x, -.10 * rings, .56, x + e * rings, 0, h * .62)
         p.socket('lamp', 0, -.42, .56, 0)
     else:
         for x in (-w / 2 - e * rings, w / 2):
@@ -967,6 +982,9 @@ def breach(st, n=4, ph=0, h=4.0, st2=None, w=2.1, up=2.7, thick=.9):
             for t3 in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
                 t = t0 * (.8 + .2 * g.random())
                 p.face('rock', list(t3), tint=(t,) * 3)
+    body = style(st2 or st)['body']                    # its two ends, where the room runs past it
+    p.face(body, [(0, thick, 0), (0, 0, 0), (0, 0, h), (0, thick, h)])
+    p.face(body, [(L, 0, 0), (L, thick, 0), (L, thick, h), (L, 0, h)])
     x0, x1 = c - w / 2 + .05, c + w / 2 - .05
     p.solid(0, 0, 0, x0, thick, h)
     p.solid(x1, 0, 0, L, thick, h)
@@ -1327,4 +1345,4 @@ def lantern(drop=.9):
 MAKERS = {'_style': style, '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
           **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
-                                  ladder, bowl, lantern, parapet, fascia, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}
+                                  ladder, bowl, lantern, parapet, fascia, course, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}}

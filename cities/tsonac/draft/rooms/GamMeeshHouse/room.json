@@ -63,7 +63,7 @@
 {"kind":"flame","at":[5.943,4.641,1.32],
 "radius":3.7,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":11734,"draws":137,"solids":75,"placed":53,"models":41,"sheets":10,"textureMB":36.0,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":11750,"draws":138,"solids":76,"placed":53,"models":41,"sheets":10,"textureMB":36.0,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/c7d8613da61f2da2","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[319.998,319.998,256.2],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/GamMeeshHouse"},

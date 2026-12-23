@@ -10,9 +10,10 @@ DRAFT = ROOT / 'cities/tsonac/draft/rooms'
 
 def judge(name):
     from interior.rooms import ROOMS
+    from roomcell.facing import turned
     from roomcell.prove import lights, prove, standards
     r = ROOMS[name]()
-    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values())
+    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values()), sum(turned(r).values())
 
 
 class Rooms(unittest.TestCase):
@@ -26,14 +27,17 @@ class Rooms(unittest.TestCase):
 
     def test_a_room_behind_every_door(self):
         want = {k: sorted(d['id'] for d in v['doors']) for k, v in self.buildings.items() if v['doors'] and v.get('player_can_enter', True)}
-        self.assertEqual(want, {n: d for n, _, _, d, _ in self.got})
+        self.assertEqual(want, {n: d for n, _, _, d, *_ in self.got})
 
     def test_walked_lit_and_fit_to_furnish(self):
         self.assertEqual({}, {n: f for n, f, *_ in self.got if f})
         self.assertLessEqual(max(m for _, _, m, *_ in self.got), 4)
 
     def test_no_piece_over_the_budget(self):
-        self.assertLessEqual(max(t for *_, t in self.got), 6000)
+        self.assertLessEqual(max(t for *_, t, _ in self.got), 6000)
+
+    def test_every_face_is_turned_to_the_player(self):
+        self.assertEqual({}, {n: b for n, *_, b in self.got if b > .005})
 
     def test_the_record_is_this_build(self):
         c = json.loads((DRAFT / 'counts.json').read_text())

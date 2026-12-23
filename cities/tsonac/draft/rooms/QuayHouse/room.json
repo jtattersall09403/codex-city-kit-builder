@@ -142,7 +142,7 @@
 {"kind":"daylight","at":[0.914,-0.1,1.675],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":21071,"draws":271,"solids":134,"placed":108,"models":72,"sheets":10,"textureMB":36.0,"lights":7},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":21087,"draws":272,"solids":135,"placed":108,"models":72,"sheets":10,"textureMB":36.0,"lights":7},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/cd9acd5ef69331e4","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[0.0,319.998,256.2],
 "yaw":-0.0,"scale":1,"section":"Tsonac/QuayHouse"},

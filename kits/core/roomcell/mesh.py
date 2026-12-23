@@ -43,9 +43,9 @@ def _cut(g):
         a = (c[:, 1, 0] - c[:, 0, 0]) * (c[:, 2, 1] - c[:, 0, 1]) - (c[:, 1, 1] - c[:, 0, 1]) * (c[:, 2, 0] - c[:, 0, 0])
         c[a < 0] = c[a < 0][:, ::-1]
         T3.append(c)
-        for ring in (part.exterior, *part.interiors):
+        for k, ring in enumerate((part.exterior, *part.interiors)):
             q = np.array(ring.coords)
-            R.append(q if ring.is_ccw == (ring is part.exterior) else q[::-1])
+            R.append(q if ring.is_ccw == (k == 0) else q[::-1])
     return np.concatenate(T3) if T3 else np.zeros((0, 3, 2)), R
 
 

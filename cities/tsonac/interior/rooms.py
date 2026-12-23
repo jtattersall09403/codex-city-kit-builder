@@ -200,6 +200,7 @@ BBBCCCDDDAAA
         r.fit('tier' if i == 1 else 'bunk', (2,), 3 * i + 2, 0, 's', dx=.35)
         r.free('screen', (1,), 3 * i + .08, 3.0, 0, z=.15)
     r.beams('log', 2.75, [(0, 3, 12, 'x')])
+    r.free('fascia', (3,), 9, 0, 90, z=0, z0=2.5, z1=3.2, m='wave')
     r.fit('oven', (1.2,), 11, 2, 'e', dx=.5)
     r.fit('bench', (2,), 9, 0, 's', dx=0)
     r.use('store', 10.2, .1, 11.8, .9, 'n', who='guests', id='baggage')
@@ -588,6 +589,8 @@ VVVV
     u.shell()
     r.free('fascia', (2,), 0, 3, 0, z=0, z0=2.36, z1=2.97, m='fret')
     r.free('fascia', (1,), 2, 3, 90, z=0, z0=2.36, z1=2.97, m='fret')
+    for n, x, y, a in ((4, 4, 0, 180), (3, 0, 0, 90), (4, 4, 4, 270)):
+        r.free('course', (n,), x, y, a, z=2.97)
     s = r.free('steps', (2.97, 1.3), 2.53, 4, 0, z=2.97, tread=.235, rise=.2286)
     r.free('stairwall', (round(s.run, 3), 2.97), 2.18, 4, 0, z=2.97, foot=.7)
     u.free('parapet', (2,), 0, 3.2, 0)
