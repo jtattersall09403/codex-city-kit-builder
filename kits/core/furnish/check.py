@@ -66,8 +66,14 @@ def cells(poly, step=.05):
 
 def lamps(record):
     """What lights the room before it is furnished, as `kind`, `at` and `radius`: its `lights`, and its `fires` that give light. A room built for
-    the renderer gives a light's `position`, and a `direction` where it is daylight, and no reach: it counts as reaching as far as a lantern."""
-    out = [l if 'at' in l else dict(kind='daylight' if 'direction' in l else 'lamp', at=l['position'], radius=REACH) for l in record.get('lights') or []]
+    the renderer gives a light's `position`, and a `direction` where it is daylight, and no reach: it counts as reaching as far as a lantern. A small
+    cool light behind a pane is daylight too, and a glow of a few watts reaches as much less far as it is weaker."""
+    out = []
+    for l in record.get('lights') or []:
+        if 'at' not in l:
+            red, _, blue = l.get('color', [1, 1, 0])
+            l = dict(kind='daylight' if 'direction' in l or blue > red else 'lamp', at=l['position'], radius=REACH * min(1, (l.get('watts', 56) / 56) ** .5))
+        out.append(l)
     return out + [dict(kind=f['kind'], at=f.get('light_at') or f['at'], radius=KINDS[f['kind']].get('reach', REACH)) for f in record.get('fires') or [] if f.get('light') and f['kind'] in KINDS]
 
 
@@ -103,7 +109,10 @@ class Floors:
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
         z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
-        self.z = [q for i, q in enumerate(z) if not i or q - z[i - 1] > 2]
+        self.z = []
+        for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
+            if not self.z or q - self.z[-1] > .35:
+                self.z.append(q)
         lo = np.min([p['at'][:2] - np.array(p['size']) / 2 for p in room.parts.values()], 0) - .3
         hi = np.max([p['at'][:2] + np.array(p['size']) / 2 for p in room.parts.values()], 0) + .3
         self.lo = lo
@@ -264,6 +273,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             zs = np.arange(a + .03, max(b - .02, a + .04), .1)
             zs = zs[(zs < t.hi - .35) | (t.t.piece['kind'] != 'over')]        # it is tied to a beam, and a fire's logs are round a pot's foot
             zs = zs[(zs > t.lo + .12) | (t.t.on not in room.parts)]
+            zs = zs[(zs > t.lo + .07) | (not t.t.piece.get('run'))]            # goods along a wall are laid one by one, over a hold's battens too
             if not len(zs):
                 continue
             hit = world.inside(np.array([[x, y, z] for x, y in xy for z in zs]), .005)
@@ -278,7 +288,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                 if gap.any():
                     down[gap] = np.minimum(down[gap], world.cast(np.column_stack((xy[gap] + q, np.full(gap.sum(), t.lo + .2))), [0, 0, -1]))
             off = np.abs(down - .2)
-            if (off > .03).mean() > .1:
+            if (off > (.07 if t.t.piece.get('run') else .03)).mean() > .1:
                 say(i, f'its foot has no level floor under it ({off.max():.2f} m off)')
         elif t.t.on in L:
             fit = L[t.t.on].t.piece.get('bears')

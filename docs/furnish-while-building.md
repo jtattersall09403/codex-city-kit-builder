@@ -33,7 +33,7 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | Field | What it says |
 | --- | --- |
 | `id` | Your own short word for it. Other rows are placed by it |
-| `piece` | A word from `kits/core/furnish/table.json`. `suits` there says whose taste it is |
+| `piece` | A word from `kits/core/furnish/table.json`. `python kits/core/furnish/table.py bed --culture imperial --wealth 2 --wide 2.2` lists what fits: `suits` says whose taste it is, `wealth` runs from 1 (poor) to 4 (rich) |
 | `role` | `bed`, `seat`, `table`, `station`, `container`, `store`, `light`, `dressing` or `goods` |
 | `put` | How it stands to the room or to another piece (below) |
 | `user`, `serves` | Who uses it, and which of the room's needs it meets, in the words of `room.json`'s `serves` |
@@ -62,7 +62,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 ## What the check proves
 
-- The step in from each door is clear. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
+- The step in from each door is clear. Its middle is 0.86 in from the door and it is 1.22 across. Within the swing of the leaf, 1.48 from the door, nobody gets onto a bed or a seat, or works at or opens a thing. With all the furniture solid, someone who comes in still has a way 1.0 wide to every use, every check and every other door that had one before (0.6 where the bare room itself has no more).
 - No piece goes into another or into the building at any height. A piece on the floor has level floor under it, and a piece on a table stands level there: `bears` in the table lists what each table takes. An alchemy set needs the work table or a built ledge.
 - Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
