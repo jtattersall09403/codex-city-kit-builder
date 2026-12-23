@@ -50,7 +50,7 @@
 {"kind":"daylight","at":[-0.1,2.286,1.85],
 "radius":4.8,"strength":1.3,"colour":[1,0.87,0.68],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":3221,"draws":57,"solids":26,"placed":22,"models":21,"sheets":6,"textureMB":22.0,"lights":4},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":3221,"draws":57,"solids":26,"placed":22,"models":21,"sheets":6,"textureMB":22.7,"lights":4},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/e9c2cab20e945175","mesh":"ARGTsoInLightLinedx3p21Slot2151951450","type":"STAT","slot":null,"position":[383.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/Wheelwright"},

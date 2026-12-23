@@ -90,7 +90,7 @@
 {"kind":"flame","at":[0.457,7.829,2.51],
 "radius":1.6,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":8231,"draws":139,"solids":58,"placed":61,"models":37,"sheets":8,"textureMB":34.7,"lights":8},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":8231,"draws":139,"solids":58,"placed":61,"models":37,"sheets":8,"textureMB":35.3,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/54041cb4c4f4ad71","mesh":"ARGTsoInLightLinedSlot3204951450","type":"STAT","slot":null,"position":[576.002,576.002,32.2],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/HuntersHouse"},

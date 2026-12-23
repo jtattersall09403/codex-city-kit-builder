@@ -19,6 +19,12 @@ def material(name, tex, cutouts=('reed',)):
     L = t.links.new
     if name in ('glass', 'sky'):
         e = N('ShaderNodeEmission')
+        if (Path(tex) / f'{name}_g.png').exists():         # panes: what they give out, bars and all
+            g = N('ShaderNodeTexImage')
+            g.image = bpy.data.images.load(str(Path(tex) / f'{name}_g.png'), check_existing=True)
+            L(g.outputs[0], e.inputs[0]); e.inputs[1].default_value = 1.7
+            L(e.outputs[0], out.inputs[0])
+            return m
         e.inputs[0].default_value = (1, .78, .50, 1) if name == 'glass' else (.75, .88, 1, 1)
         e.inputs[1].default_value = 1.9 if name == 'glass' else 4
         L(e.outputs[0], out.inputs[0])

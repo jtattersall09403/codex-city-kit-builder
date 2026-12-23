@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'kits/core'))
 import numpy as np                                      # noqa: E402
-from sheets import field, metal, trim, wood                    # noqa: E402
+from sheets import field, glass, metal, trim, wood                    # noqa: E402
 from sheets.field import N, cavity, ease, grain, mix, noise      # noqa: E402
 from sheets.masonry import Plaster, Stone, of, plaster, stone      # noqa: E402
 
@@ -95,10 +95,15 @@ def bits():
     return c, h, s, m
 
 
+# The diagonal reed lattice that the streets show in every window, here with scraped horn behind it and the day behind that.
+PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((158, 132, 92), .5), ((176, 154, 114), .3), ((134, 118, 82), .2)), lead=(84, 62, 40), bar=.016, raised=.010, clear=.12, tilt=.3, lamp=(250, 214, 158),
+                    inside=.45, even=.9, dirt=.35, seed=23)
+
+
 OWN = dict(slab=(slab, .35), rock=(rock, .75))      # and how far each is brought to the depth of the game's own stone
 ALL = {**{k: ('stone', v) for k, v in STONES.items()}, **{k: ('plaster', v) for k, v in PLASTERS.items()}, 'timber': ('timber', TIMBER),
-       'slab': ('own', None), 'rock': ('own', None), **{k: ('trim', None) for k in trim.SHEETS}, 'bits': ('bits', METALS)}
-USES = dict(stone=('masonry.py',), plaster=('masonry.py',), timber=('wood.py',), own=(), trim=('trim.py', 'carve.py'), bits=('trim.py', 'metal.py'))
+       'slab': ('own', None), 'rock': ('own', None), **{k: ('trim', None) for k in trim.SHEETS}, 'bits': ('bits', METALS), 'glass': ('glass', PANE)}
+USES = dict(stone=('masonry.py',), plaster=('masonry.py',), timber=('wood.py',), own=(), trim=('trim.py', 'carve.py'), bits=('trim.py', 'metal.py'), glass=('masonry.py', 'glass.py'))
 
 
 def mark(name):
@@ -109,11 +114,11 @@ def mark(name):
 def one(job):
     out, name = job
     kind, look = ALL[name]
-    r = dict(stone=stone, plaster=plaster, timber=wood.timber, bits=lambda _: bits())[kind](look) if look else (OWN[name][0] if kind == 'own' else trim.SHEETS[name])()
+    r = dict(stone=stone, plaster=plaster, timber=wood.timber, bits=lambda _: bits(), glass=lambda k: glass.window(k, 512))[kind](look) if look else (OWN[name][0] if kind == 'own' else trim.SHEETS[name])()
     if kind == 'own':
         shine = r[2] if np.ndim(r[2]) else np.full(r[1].shape, r[2], 'f4')
         r = (*field.develop(np.asarray(r[0], 'f4').clip(0, 1), r[1], shine, r[3], 'stone', OWN[name][1]), r[3])
-    field.save(out, name, *r[:4], alpha=r[4] if len(r) > 4 else None)
+    field.save(out, name, *r[:4], **({} if len(r) < 5 else {'glow' if kind == 'glass' else 'alpha': r[4]}))
     (Path(out) / f'{name}.key').write_text(mark(name))
     return name
 

@@ -251,7 +251,7 @@
 {"kind":"flame","at":[5.029,14.299,1.32],
 "radius":2.4,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":74421,"draws":435,"solids":299,"placed":247,"models":117,"sheets":13,"textureMB":48.7,"lights":30},"gates":[{"id":"masons-gate","model":"GateLeaf-150-250","note":"A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.","serves":["old-foundations"]}],
+"mostLightsAtOneSpot":4,"cost":{"triangles":74421,"draws":463,"solids":299,"placed":247,"models":117,"sheets":13,"textureMB":49.3,"lights":30},"gates":[{"id":"masons-gate","model":"GateLeaf-150-250","note":"A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.","serves":["old-foundations"]}],
 "faults":[],
 "refs":[{"id":"tsonac/266a435ef30c449d","mesh":"ARGTsoInPier34292Keeper0","type":"STAT","slot":null,"position":[352.002,224.0,0.0],
 "yaw":-0.0,"scale":1,"section":"Tsonac/Xanmeer"},

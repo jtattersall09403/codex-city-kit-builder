@@ -252,6 +252,11 @@ def door(st, ph=0, n=2, w=DOOR_W, h=DOOR_H, band='glyph'):
     return p
 
 
+def _pane(w, h):
+    """The panes at their true size, one fret in the middle of the opening."""
+    return [(.5 + x * w / 2, .5 + y * h / 2) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
 def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     """A light slot at the exterior window's own height: stepped splay, two bars or a reed panel, glowing pane behind."""
     s = style(st)
@@ -269,7 +274,7 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     with p.at(0, y, 0):
         _recess(p, 'slab', c - w / 2, c + w / 2, z0, z0 + h, .34, back=False)
     yy = y + .34
-    p.face('glass', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    p.face('glass', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=_pane(w, h))
     if kind == 'lattice':
         # The wide window's head steps in, as its outside arch does; reed lattice across the light.
         p.face('screen', [(c - w / 2, y + .16, z0), (c + w / 2, y + .16, z0), (c + w / 2, y + .16, z0 + h), (c - w / 2, y + .16, z0 + h)], uv=[(0, 0), (w / U, 0), (w / U, h / (2 * U)), (0, h / (2 * U))])
@@ -489,11 +494,11 @@ def deck(kind, nx, ny, px=0, py=0, tint=None):
     X, Y = nx * U, ny * U
     dn = lambda m, z, tn, turn=0: p.face(m, [(0, Y, z), (X, Y, z), (X, 0, z), (0, 0, z)], tint=tn, turn=turn)
     if kind == 'slab':
-        dn('ashlar', 0, (.62, .58, .54))
+        dn('flags', 0, (.62, .58, .54))
         k = max(1, round(X / .8))
         for i in range(k):                             # stone planks, every other one hung lower
             if i % 2 == 0:
-                p.box('ashlar', (i + .06) * X / k, 0, -.05 - .02 * p.rng.random(), (i + .94) * X / k, Y, .01, .014, 'yYZ', tint=(.66, .62, .58))
+                p.box('slab', (i + .06) * X / k, 0, -.05 - .02 * p.rng.random(), (i + .94) * X / k, Y, .01, .014, 'yYZ', tint=(.66, .62, .58))
     elif kind == 'pole':
         dn('mat', .17, (.62, .54, .46))
         k = max(1, round(X / .46))
@@ -596,7 +601,7 @@ def gable(span, spring=2.30, st='elder', slot=1):
         if zs:
             z0, z1 = zs[0], zs[-1] + v.rise
             _recess(p, 'slab', W / 2 - sw / 2, W / 2 + sw / 2, z0, z1, .42, back=False)
-            p.face('glass', [(W / 2 - sw / 2, .42, z0), (W / 2 + sw / 2, .42, z0), (W / 2 + sw / 2, .42, z1), (W / 2 - sw / 2, .42, z1)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+            p.face('glass', [(W / 2 - sw / 2, .42, z0), (W / 2 + sw / 2, .42, z0), (W / 2 + sw / 2, .42, z1), (W / 2 - sw / 2, .42, z1)], uv=_pane(sw, z1 - z0))
             p.box('slab', W / 2 - .05, .2, z0, W / 2 + .05, .3, z1, .01, 'zZ')
             p.socket('daylight', W / 2, .05, (z0 + z1) / 2, 0, w=sw, h=z1 - z0)
     p.solid(0, 0, spring, W, .25, v.top)

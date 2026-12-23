@@ -41,7 +41,7 @@
 {"kind":"flame","at":[5.029,0.4,2.05],
 "radius":1.6,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":10369,"draws":61,"solids":33,"placed":32,"models":21,"sheets":7,"textureMB":24.0,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":10369,"draws":61,"solids":33,"placed":32,"models":21,"sheets":7,"textureMB":24.7,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/efcdb9071d568f39","mesh":"ARGTsoInWallStorex3p2120","type":"STAT","slot":null,"position":[512.001,319.998,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CartStore"},

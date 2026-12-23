@@ -54,7 +54,7 @@
 {"kind":"flame","at":[5.156,2.286,1.32],
 "radius":1.6,"strength":1.0,"colour":[1,0.56,0.25],
 "shadow":false}],
-"mostLightsAtOneSpot":4,"cost":{"triangles":3534,"draws":70,"solids":30,"placed":29,"models":23,"sheets":8,"textureMB":38.7,"lights":5},"gates":[],
+"mostLightsAtOneSpot":4,"cost":{"triangles":3534,"draws":74,"solids":30,"placed":29,"models":23,"sheets":8,"textureMB":39.3,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/b05a66f1889e03a6","mesh":"ARGTsoInWallWatch20","type":"STAT","slot":null,"position":[383.999,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/LowWatch"},
