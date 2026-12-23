@@ -10,6 +10,8 @@ from math import cos, sin
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 import shapely
 from shapely.geometry import LineString, Point, Polygon
 if __package__:
@@ -26,6 +28,7 @@ CELL = .05                                             # the floor is read this 
 WIDE, WALK, SLIM = .507, .46, .30                      # half the width kept open to walk; what the game's own walker needs, where a door or an arch gives no more; the least where the bare room has less still
 WORK = .457                                            # half the room of someone working at a thing: 0.91 across, as docs/rooms-for-furnishing.md has it
 TALL = 1.83                                            # how tall a walker is
+RISE = .30                                             # a person steps up this much and no more: more is a climb, and nobody climbs to bed
 STAND, STAND_DEEP = .215, .172                          # and of someone getting onto a seat or a bed: half as wide, half as deep
 STEP, CLEAR = .857, .61                               # a door's walk-through point is this far in from it, and the game's rooms are judged with this much clear all round it
 LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
@@ -108,6 +111,7 @@ class Floors:
     def __init__(self, room, spots, meant=()):
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
+        self.world, self.rises = W, {}
         z = sorted({round(p['at'][2], 1) for p in room.parts.values()})
         self.z = []
         for q in z:                                    # a landing, a dais and a sunk ring are floors of their own; a rug's or a step's height is not
@@ -130,6 +134,31 @@ class Floors:
         self.first = [w[:1] + b[1:] for w, b in zip(self.maps(meant), self.maps(()))]
         self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]
         self.narrow = sorted(set().union(*(h[0] for h in (self.start(i, m) for i, m in enumerate(self.maps(()))))) - set().union(*(h[0] for h in self.home)))
+
+    def stepped(self, p):
+        """Whether whoever stands here came by steps he can take: a dais or a plinth is a floor of its own, and one with no step up to it is walked
+        by nobody. Read from the building's own heights, each cell to the next by no more than RISE. A storey is left to its stair."""
+        i, W = self.floor(p), self.world
+        near = [j for j in range(len(self.z)) if RISE < self.z[i] - self.z[j] < 1.3 and self.bare[j].sum() * CELL ** 2 > 1]
+        if not near or i == self.floor(self.spots['the room'][0]):
+            return True
+        if i not in self.rises:
+            n = self.bare[i].shape
+            top = self.z[i]
+            g = np.stack(np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing='ij'), -1).reshape(-1, 2) * CELL + self.lo + CELL / 2
+            h = top + 1. - W.cast(np.column_stack((g, np.full(len(g), top + 1.))), [0, 0, -1])
+            ok = h > min(self.z[j] for j in near) - .2
+            for up in (.35, .9, 1.5):
+                ok[ok] = ~W.inside(np.column_stack((g[ok], h[ok] + up)))
+            h, ok, k = h.reshape(n), ok.reshape(n), np.arange(len(g)).reshape(n)
+            pairs = [(k[:-1][m], k[1:][m]) for m in [ok[:-1] & ok[1:] & (abs(np.diff(h, axis=0)) <= RISE)]]
+            pairs += [(k[:, :-1][m], k[:, 1:][m]) for m in [ok[:, :-1] & ok[:, 1:] & (abs(np.diff(h, axis=1)) <= RISE)]]
+            u, v = (np.concatenate(q) for q in zip(*pairs))
+            _, part = connected_components(coo_matrix((np.ones(len(u)), (u, v)), shape=(len(g),) * 2), directed=False)
+            part = np.where(ok, part.reshape(n), -1)
+            low = [q for j in near for q, c in zip(*np.unique(part[ok & (abs(h - self.z[j]) < .1)], return_counts=True)) if c * CELL ** 2 > .5]
+            self.rises[i] = np.where(np.isin(part, low) & (abs(h - self.z[i]) < .12), 1, 0)
+        return bool(self.at(self.rises[i], p, .3))
 
     def under(self, t, q, shape):
         """The cells of a storey a thing stands on or hangs low over, read once."""
@@ -397,6 +426,14 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                     xs = cells(body.buffer(-.02), .1)
                     if world.inside(np.array([[x, y, z + h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any():
                         by = 'the building'
+                if by is None:                         # he stands on the floor the thing stands on
+                    low = z + .3 - np.median(world.cast(np.column_stack((xs, np.full(len(xs), z + .3))), [0, 0, -1]))
+                    if o.on and not base and z - 1. < low < z:      # a pot in a hearth, a thing on a ledge: used from the floor before it
+                        pass
+                    elif abs(low - z) > .15:
+                        by = f'the floor there is {abs(z - low):.2f} m {"lower" if low < z else "higher"}'
+                    elif not floors.stepped([*xy, z]):
+                        by = f'it is up a rise nobody steps, over {RISE:.2f} m'
                 if by is None and not lost and not floors.reaches(now, [*xy, z], .45):
                     by = 'no way'
                 first = first or by
