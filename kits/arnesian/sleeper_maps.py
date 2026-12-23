@@ -6,6 +6,7 @@ flags    worn wet paving, 4 m                               roof     long rubbed
 wood     boards, beams, rope, woven reed, 2 m               vine     hanging growth, cut out
 cloth    awning cloth and hides                             glow     reed lattice lit from behind
 """
+from functools import partial
 from pathlib import Path
 import sys
 import numpy as np
@@ -107,34 +108,27 @@ def streaks(n, seed, amount):
     return sat((s - .3) * .55) * amount
 
 
-def wall(out, wet=False, n=2048):
-    ident, dist, U, V = blocks(n, 4., [.62, .44, .70, .50, .40, .66, .68], (.50, 1.55), 31 if wet else 11, warp=.012)
-    ident, dist = split(ident, dist, U, V, 4., 33)
-    base = STONE * (.70 if wet else 1)
-    h, rgb, g, body = stone_field(n, 4., 41 if wet else 21, ident, dist, joint=.007, bevel=.030, tone=.23, joints=.85, moss=.70 if wet else .42, base=base, wear=1.9, rough=.0048)
-    # a few stones carry a pecked spiral or key, the masons' habit
-    s = streaks(n, 77, .85 if not wet else 1.)
-    rgb = rgb * (1 - .46 * s)[..., None]
-    finish('wallwet' if wet else 'wall', out, h, rgb, .16 + .22 * wet + .05 * g, 4.)
+def _srgb(c):
+    return np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055) * 255
 
 
-def flags(out, n=2048):
-    ident, dist, U, V = slabs(n, 4., 17, 51)
-    h, rgb, g, body = stone_field(n, 4., 61, ident, dist, joint=.008, bevel=.030, moss=.06, base=np.array((128, 117, 98.)), rough=.0034, tone=.06, wear=1.5, joints=.55)
-    big, mid = noise(n, 1.4, 68, 3, 14), noise(n, 1.5, 69, 6, 60)
-    wet = step(-.55, .55, big + .35 * mid + .8 * (1 - body))
-    rgb = rgb * (1 - .20 * wet)[..., None]
-    h = h - .7 * wet * (h - blur(h, 14)) * .8
-    finish('flags', out, h, rgb, .22 + .72 * wet, 4.)
+def stones():
+    """Tsonac's one quarry in four uses, for the shared recipe (sheets/masonry.py): great uneven blocks split where they
+    would not lift, pecked with hammer stones, never squared to a line; moss in the joints and rain down the face."""
+    from sheets.masonry import Stone, of
+    w = Stone(base=(150, 137, 110), pale=(178, 166, 136), joint=(48, 43, 32), others=(((126, 113, 86), .28), ((176, 158, 122), .16), ((134, 128, 110), .12)), grain='rock_08', high=(.40, .72), long=(.50, 1.50), split=.30,
+              gap=.016, deep=.022, proud=.010, tilt=.007, rough=.0050, corner=.040, crooked=.010, chips=.42, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
+    return dict(wall=w, wallwet=of(w, base=(112, 106, 84), pale=(142, 138, 112), others=(((96, 90, 70), .3), ((132, 124, 98), .15)), moss=.62, runs=1., wet=.35, seed=2),
+                flags=of(w, lay='slabs', slabs=26, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(146, 136, 113), split=0, tool='none', gap=.022, deep=.014, proud=.004, tilt=.003, rough=.0030, corner=.03, vary=.7, moss=.24, runs=0, wet=1., worn=.45, seed=3),
+                roof=of(w, lay='slabs', slabs=22, base=(130, 119, 97), others=(((120, 110, 90), .3),), pale=(160, 150, 124), split=0, tool='none', gap=.016, deep=.010, proud=.003, tilt=.002, rough=.0030, corner=.03, vary=.5, moss=.42, runs=0, wet=.25, worn=0, seed=4))
 
 
-def roof(out, n=1024):
-    ident, dist, U, V = slabs(n, 4., 17, 73)
-    h, rgb, g, body = stone_field(n, 4., 81, ident, dist, joint=.008, bevel=.03, moss=.36, base=np.array((126, 116, 98.)), rough=.0034, tone=.10, wear=1.4)
-    # even at arm's length and from a hill: any patch bigger than a stone would show the tile
-    wet = step(-.6, .8, noise(n, 1.6, 88, 5, 40))
-    rgb = rgb * (1 - .12 * wet)[..., None]
-    finish('roof', out, h, rgb, .22 + .55 * wet, 4.)
+def quarry(name, out, n=2048):
+    from sheets import masonry
+    c, h, shine, span = masonry.stone(stones()[name], n)
+    if name == 'flags':             # rain stands on it: polished high parts, water in the low
+        shine = sat(shine * 1.5 + .16)
+    finish(name, out, h, _srgb(c), .08 + .9 * shine, span, ao=.45)
 
 
 class Paint:
@@ -204,6 +198,21 @@ def serpent(p, x0, w, y0, h, period, phase=0, wide=.17):
             p.disc(cx, cy, .032 * h / .62, 1)
 
 
+_GRAIN = {}
+
+
+def grain(H, W, seed):
+    """Tone and height of our quarry's stone at the size asked for: a fresh cut of the real photograph (sheets/field.py)."""
+    if not _GRAIN:
+        from sheets import field
+        _GRAIN[0] = field.grain('rock_08')
+    d, h = _GRAIN[0]
+    r = np.random.default_rng(seed)
+    y, x = r.integers(0, d.shape[0], 2)
+    k = [np.arange(y, y + H) % d.shape[0], np.arange(x, x + W) % d.shape[1]]
+    return d[np.ix_(*k)].clip(.4, 1.7), h[np.ix_(*k)]
+
+
 def relief(P, seed, wear=.32, base=STONE, depth=.016, n_edge=2.2):
     """Colour index planes to height and rgb, weathered."""
     H, W = P.shape[:2]
@@ -221,8 +230,9 @@ def relief(P, seed, wear=.32, base=STONE, depth=.016, n_edge=2.2):
     rgb = mix(rgb, base * (1.03 + .08 * C)[..., None], bare * .85)
     grime = sat(1 - nd.gaussian_filter(raised, 6) * 1.3) * sat(.55 + .4 * A) * .35
     rgb = rgb * (1 - grime * sat(paint))[..., None]
-    h = h - bare * .0025
-    return h, rgb
+    d, g = grain(H, W, seed)
+    q = 1. - .6 * sat(paint) * (1 - bare)          # paint fills the grain
+    return h - bare * .0025 + .0022 * g * q, rgb * (d ** q)[..., None]
 
 
 def trim(out, n=2048):
@@ -287,7 +297,8 @@ def trim(out, n=2048):
         g = sat(moss + .4 * big + .35 * mid - .5) * sat(.6 + .4 * fine)
         c = mix(c, MOSS * (1 + .15 * fine)[..., None], g * .75)
         c = c * (1 - .25 * streaks(n, seed + 7, .8)[:m])[..., None]
-        put(row, h + g * .004, c)
+        d, gh = grain(m, n, seed)
+        put(row, h + g * .004 + gh * .0022, c * (d ** .95)[..., None])
     m = int(round(_ROWS['stair'] * k))
     big, mid, fine = noise(n, 1.8, 161, 1, 20)[:m], noise(n, 1.4, 162, 8, 180)[:m], noise(n, .8, 163, 60)[:m]
     y = np.arange(m)[:, None] / k                 # 0..0.29 tread from back to nosing, then riser
@@ -467,23 +478,17 @@ def wood(out, n=1024):
     k = n / 2.
     look = W.Wood(base=(116, 90, 56), grey=.42, wear=.6, checks=.85, knots=6., rings=110., tool='adze', moss=.18, seed=44)
     c, H, shine, _ = W.timber(look, n, 2., {q: b - a for q, (a, b) in WOOD.items()})
-    C = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055) * 255
+    C = _srgb(c)
     spec = .06 + .3 * shine
-    fine, big = noise(n, .7, 402, 30, None, aspect=(6, 1)), noise(n, 1.8, 403, 1, 12)
-    a, b = [int(v * k) for v in WOOD['rope']]
-    x = np.arange(n)[None] / k
-    yy = (np.arange(b - a)[:, None] / k)
-    tw = np.sin((x + yy * .9) * 2 * np.pi / .0625) * .5 + .5
-    round_ = np.sqrt(sat(1 - ((yy - .05) / .05) ** 2))
-    H[a:b] = tw * .006 + round_ * .02
-    C[a:b] = np.array((164, 132, 86.)) * (.5 + .5 * tw[..., None] * round_[..., None] + .08 * fine[a:b][..., None])
-    a, b = [int(v * k) for v in WOOD['weave']]
-    yy, xx = np.mgrid[0:b - a, 0:n] / k
-    i, j = np.floor(yy / .025), np.floor(xx / .0625)
-    over = ((i + j) % 2)
-    s = np.sin((xx % .0625) / .0625 * np.pi) * np.sqrt(np.sin((yy % .025) / .025 * np.pi).clip(0))
-    H[a:b] = (.4 + .6 * over) * s * .008
-    C[a:b] = np.array((172, 142, 88.)) * ((.45 + .55 * over * s + .25 * s) * (1 + .1 * big[a:b]))[..., None]
+    from sheets import fibre as F
+    c, h, sh, _ = F.fibre(F.Fibre(straw=(150, 128, 84), cane=(140, 116, 72), rope=(158, 132, 88), age=.35, wet=.2, weave='plain', strand=.032, lay=.075, seed=3), n)
+    for row, name in (('rope', 'rope'), ('weave', 'mat')):
+        a, b = [int(v * k) for v in WOOD[row]]
+        p, q = [int(round(v * n)) for v in F.rows()[name]]
+        q = q if row == 'rope' else p + b - a
+        fit = lambda v: np.asarray(Image.fromarray(v[p:q].astype('f4')).resize((n, b - a), Image.LANCZOS))
+        H[a:b], spec[a:b] = fit(h), .06 + .3 * fit(sh)
+        C[a:b] = _srgb(np.dstack([fit(c[..., j]) for j in range(3)]).clip(0, 1))
     finish('wood', out, H, C, spec, 2., ao=.35)
 
 
@@ -739,7 +744,14 @@ def months(out, n=2048):
     finish('months', out, H, C, .16, 5.6)
 
 
-ALL = dict(months=months, wall=wall, wallwet=lambda o: wall(o, True), flags=flags, roof=roof, trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
+def metal(out, n=512):
+    """Black iron above, bronze below (sheets/metal.py): straps, pins, hooks and lamp brackets. A metre across."""
+    from sheets import metal as F
+    c, h, shine, span = F.pair(F.of(F.IRON, rust=.55, pits=.7, rub=.25, blows=21, dents=1.3, seed=3), F.of(F.BRONZE, green=.6, rub=.3, seed=3), n)
+    finish('metal', out, h, _srgb(c), .1 + .8 * shine, span, ao=.4)
+
+
+ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
 
 
 def bake(out, only=None):

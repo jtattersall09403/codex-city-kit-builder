@@ -7131,6 +7131,12 @@
    "use": "coursed grey-tan ashlar: every wall"
   },
   {
+   "name": "metal",
+   "metres": 1,
+   "pixels": 512,
+   "use": "black iron and bronze: straps, pins, hooks"
+  },
+  {
    "name": "months",
    "metres": 5.6,
    "pixels": 2048,

@@ -84,6 +84,12 @@ class Mesh:
     def count(self):
         return sum(len(a) for v in self.tri.values() for a in v)
 
+    def take(self, piece, o=(0, 0, 0), A=np.eye(3)):
+        """Add a light-kit piece (lite/mesh.py): its v runs up, ours down."""
+        for mat, lot in piece.parts.items():
+            for P, UV, C, N in lot:
+                self.tri[mat].append(np.concatenate((P @ np.asarray(A).T + o, N @ np.asarray(A).T, np.stack((UV[..., 0], 1 - UV[..., 1]), -1), C), -1))
+
     # -- collision ---------------------------------------------------------------------------------------------
     def hit(self, centre, size, yaw=0., axes=None):
         if axes is None:

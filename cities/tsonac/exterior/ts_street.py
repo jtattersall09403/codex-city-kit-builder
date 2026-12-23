@@ -4,7 +4,7 @@ from math import cos, sin, pi, hypot, atan2
 import numpy as np
 import ts_plan as T
 from ts_plan import U
-from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS
+from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie
 
 at = lambda x, y: np.array((x * U, y * U, T.RASTER.at(x * U, y * U)[1]))
 
@@ -50,6 +50,8 @@ def stall(city, m, o, yaw, w=2.7, green=False):
         K.timber(m, f(x, -.98), f(x, -.98, 2.32), .11)
         K.timber(m, f(x, .95, 2.70), f(x, -1.35, 2.13), .08)
         m.hit(f(x, .8, 1.3), (.14, .14, 2.6), axes=A)
+        for y, z in ((.80, 2.60), (-.98, 2.19)):
+            tie(m, f(x, y, z), .15, .15, A)
     for y, z in ((.80, 2.72), (-.98, 2.30)):
         K.timber(m, f(-w / 2 - .22, y, z), f(w / 2 + .22, y, z), .09)
     K.awning(m, Edge(f(-w / 2 - .15, .95)[:2], f(w / 2 + .15, .95)[:2]), 0, w + .3, o[2] + 2.84, out=2.35, drop=.56, green=green, posts=False)
@@ -180,6 +182,7 @@ def labour(city, m, o):
         K.timber(m, f(x, 2.35), f(x, 2.35, 2.18), .11)
         K.timber(m, f(x, .35, 2.68), f(x, 2.62, 2.08), .08)
         for y, h in ((.62, 2.6), (2.35, 2.2)):
+            tie(m, f(x, y, h - .1), .15, .15)
             m.hit(f(x, y, h / 2), (.13, .13, h))
     for y, z in ((.62, 2.62), (2.35, 2.18)):
         K.timber(m, f(-1.6, y, z), f(1.6, y, z), .09)

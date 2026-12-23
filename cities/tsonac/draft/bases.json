@@ -953,10 +953,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround94.nif",
 "obnd": [
--291,
+-289,
 -539,
 0,
-291,
+290,
 539,
 706
 ]
@@ -980,10 +980,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround95.nif",
 "obnd": [
 -350,
--558,
+-562,
 -1,
 351,
-557,
+561,
 540
 ]
 },
@@ -1100,8 +1100,8 @@
 -152,
 -1,
 415,
-153,
-166
+152,
+152
 ]
 },
 "ARGTsoCrane": {
@@ -1109,12 +1109,12 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoCrane.nif",
 "obnd": [
--388,
--179,
+-378,
+-172,
 -1,
-388,
-179,
-476
+378,
+173,
+479
 ]
 },
 "ARGTsoCarversStone": {

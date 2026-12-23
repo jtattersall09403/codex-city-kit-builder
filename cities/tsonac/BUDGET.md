@@ -6,11 +6,11 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 279,948 | 700,000 | 1,000,000 |
-| Draws | 581 | 2,000 | 2,800 |
+| Triangles | 285,378 | 700,000 | 1,000,000 |
+| Draws | 582 | 2,000 | 2,800 |
 | Placed things | 127 | | |
 | Models | 98 | | |
-| Texture files | 25, 58.8 MB | 90, 340 MB | |
+| Texture files | 27, 59.3 MB | 90, 340 MB | |
 | Lights that cast | 28 of 129 fittings, none with shadow | 24 to 29 | |
 | Lights reaching one lamp | 1 | 6 | 6 |
 | Far cuts | 88 models, 43,351 triangles (0.15 of full) | 0.14 | |
@@ -21,7 +21,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,417 / 7,578 / 8,970 | 5,000 to 15,000 a building | 40,000 |
+| Triangles a model: middle / nine in ten under / most | 1,571 / 7,578 / 8,970 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 5 / 10 | 9 a building | 15 |
 | Texture pixels a metre: one in ten under / middle / nine in ten | 394 / 449 / 506 | 450 to 650 | 950 |
 | Collision triangles a model: middle / most | 180 / 712 | 400 | 1,500 |
@@ -31,11 +31,11 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | Cell | Triangles | Draws | Placed | Collision solids |
 |---|---|---|---|---|
 | 30,34 | 25,612 | 44 | 11 | 108 |
-| 30,35 | 70,832 | 144 | 32 | 299 |
+| 30,35 | 71,248 | 144 | 32 | 299 |
 | 30,36 | 27,676 | 56 | 12 | 153 |
-| 31,34 | 24,537 | 58 | 16 | 142 |
-| 31,35 | 88,385 | 191 | 39 | 636 |
-| 31,36 | 42,906 | 88 | 17 | 206 |
+| 31,34 | 25,049 | 58 | 16 | 142 |
+| 31,35 | 92,727 | 192 | 39 | 636 |
+| 31,36 | 43,066 | 88 | 17 | 206 |
 
 ## Each building and landmark
 
@@ -66,15 +66,15 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoApothecaryStores | 5,876 | 6.5 | 10 | 300 | 826 | 1 |
 | ARGTsoRaftStore | 5,698 | 6.0 | 9 | 312 | 894 | 1 |
 | ARGTsoCaravanHouse | 5,635 | 5.7 | 9 | 264 | 791 | 1 |
+| ARGTsoCrane | 5,580 | 44.6 | 3 | 12 | 104 | 1 |
 | ARGTsoElderWest | 5,420 | 6.3 | 9 | 252 | 932 | 1 |
 | ARGTsoWheelwright | 5,318 | 5.9 | 10 | 288 | 652 | 1 |
 | ARGTsoListeningRoom | 4,928 | 6.4 | 9 | 252 | 843 | 1 |
 | ARGTsoMasonEast | 4,711 | 6.0 | 6 | 216 | 701 | 1 |
 | ARGTsoSmokeHouse | 4,438 | 5.6 | 8 | 204 | 726 | 1 |
 | ARGTsoCartStore | 4,290 | 6.4 | 10 | 252 | 644 | 1 |
-| ARGTsoCrane | 4,220 | 35.6 | 2 | 12 | 104 | 1 |
 | ARGTsoLowWatch | 3,665 | 5.3 | 5 | 180 | 531 | 1 |
-| ARGTsoRaft | 1,988 | 14.1 | 1 | 12 | 88 | 1 |
+| ARGTsoRaft | 2,202 | 15.2 | 1 | 12 | 88 | 1 |
 | ARGTsoMudRing | 1,412 | 7.9 | 2 | 356 | 262 | 1 |
 | ARGTsoHistRing | 1,334 | 3.9 | 2 | 348 | 336 | 1 |
 | ARGTsoLinkWaterStair | 1,030 | 5.4 | 5 | 72 |  | 1 |
@@ -88,32 +88,32 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoGround47 | 2,606 | 5.1 | 7 | 276 | 740 | 1 |
-| ARGTsoGround84 | 2,532 | 6.5 | 8 | 204 | 479 | 1 |
+| ARGTsoGround84 | 3,300 | 8.4 | 8 | 204 | 479 | 1 |
+| ARGTsoGround47 | 2,686 | 5.3 | 7 | 276 | 740 | 1 |
 | ARGTsoGround86 | 2,393 | 5.4 | 6 | 712 | 904 | 1 |
-| ARGTsoGround94 | 2,082 | 5.4 | 7 | 300 | 599 | 1 |
-| ARGTsoGround87 | 2,047 | 5.8 | 6 | 504 | 658 | 1 |
-| ARGTsoGround78 | 2,032 | 6.6 | 8 | 216 | 460 | 1 |
+| ARGTsoGround94 | 2,228 | 5.8 | 7 | 300 | 599 | 1 |
+| ARGTsoGround78 | 2,192 | 7.1 | 8 | 216 | 460 | 1 |
+| ARGTsoGround87 | 2,127 | 6.0 | 6 | 504 | 658 | 1 |
+| ARGTsoGround73 | 2,119 | 7.7 | 6 | 204 | 391 | 1 |
+| ARGTsoGround75 | 2,026 | 7.4 | 6 | 228 | 271 | 1 |
+| ARGTsoGround95 | 2,024 | 4.9 | 6 | 180 | 309 | 1 |
 | ARGTsoGround37 | 2,009 | 5.2 | 6 | 204 | 671 | 1 |
+| ARGTsoGround97 | 1,884 | 5.1 | 9 | 240 | 447 | 1 |
+| ARGTsoGround96 | 1,883 | 4.9 | 6 | 228 | 255 | 1 |
 | ARGTsoGround85 | 1,877 | 4.4 | 7 | 368 | 603 | 1 |
-| ARGTsoGround97 | 1,804 | 4.9 | 9 | 240 | 447 | 1 |
-| ARGTsoGround73 | 1,735 | 6.3 | 6 | 204 | 391 | 1 |
+| ARGTsoGround57 | 1,759 | 10.4 | 6 | 144 | 197 | 1 |
 | ARGTsoGround48 | 1,730 | 5.0 | 5 | 280 | 619 | 1 |
-| ARGTsoGround95 | 1,602 | 3.9 | 6 | 180 | 309 | 1 |
-| ARGTsoGround96 | 1,539 | 4.1 | 6 | 228 | 255 | 1 |
-| ARGTsoGround75 | 1,514 | 5.6 | 6 | 228 | 271 | 1 |
-| ARGTsoGround57 | 1,423 | 8.5 | 6 | 144 | 197 | 1 |
 | ARGTsoGround77 | 1,349 | 4.2 | 5 | 216 | 484 | 1 |
 | ARGTsoGround24 | 1,298 | 3.7 | 5 | 48 | 362 | 1 |
 | ARGTsoGround49 | 1,181 | 7.8 | 5 | 188 | 162 | 1 |
 | ARGTsoGround25 | 1,120 | 3.1 | 4 | 36 | 332 | 1 |
-| ARGTsoGround63 | 929 | 4.8 | 6 | 144 | 277 | 1 |
-| ARGTsoGround67 | 763 | 5.1 | 6 | 108 | 148 | 1 |
+| ARGTsoGround63 | 1,057 | 5.4 | 6 | 144 | 277 | 1 |
+| ARGTsoGround67 | 1,019 | 6.8 | 6 | 108 | 148 | 1 |
+| ARGTsoGround74 | 819 | 9.8 | 3 | 60 | 3 | 1 |
 | ARGTsoGround72 | 750 | 8.8 | 2 | 104 | 6 | 1 |
 | ARGTsoGround26 | 710 | 3.1 | 4 | 36 | 236 | 1 |
 | ARGTsoGround39 | 697 | 9.2 | 2 | 96 | 4 | 1 |
 | ARGTsoGround68 | 661 | 4.1 | 4 | 156 | 287 | 1 |
-| ARGTsoGround74 | 659 | 7.9 | 3 | 60 | 3 | 1 |
 | ARGTsoGround64 | 647 | 6.6 | 5 | 216 | 278 | 1 |
 | ARGTsoGround58 | 579 | 3.4 | 5 | 84 | 218 | 1 |
 | ARGTsoGround46 | 489 | 2.8 | 5 | 84 | 188 | 1 |

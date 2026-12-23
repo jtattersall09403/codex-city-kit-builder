@@ -58,7 +58,7 @@ def main():
         streets={k: [dict(rect=r3(T.m2(q)), z=round(q[4], 3)) for q in rs] for k, rs in T.FLATS.items()},
         stairs=[dict(street=s[0], rect=r3(T.m2(s[1:5])), uphill=s[5], foot=round(s[6], 3), head=round(s[7], 3)) for s in T.STAIRS],
         materials=[dict(name=n, metres=m, pixels=px, use=u) for n, m, px, u in (
-            ('wall', 4, 2048, 'coursed grey-tan ashlar: every wall'), ('months', 5.6, 2048, 'sixteen carved signs: the twelve months of the summit calendar, heron, fern, a watching face, a knot'), ('wallwet', 4, 2048, 'the same stone damp and mossy: quay, retaining walls near water'),
+            ('wall', 4, 2048, 'coursed grey-tan ashlar: every wall'), ('metal', 1, 512, 'black iron and bronze: straps, pins, hooks'), ('months', 5.6, 2048, 'sixteen carved signs: the twelve months of the summit calendar, heron, fern, a watching face, a knot'), ('wallwet', 4, 2048, 'the same stone damp and mossy: quay, retaining walls near water'),
             ('trim', 4, 2048, 'painted serpent frieze, fret, fillets, dressed stone, stair strip, coping'), ('carve', 8, 2048, 'portal field, gate lintel, pier panels, medallions'),
             ('flags', 4, 2048, 'worn wet paving: streets and porches'), ('roof', 4, 1024, 'rubbed roof slabs'), ('soil', 3, 1024, 'leaf mould: beds, planters, root rings'),
             ('wood', 2, 1024, 'boards, beams, rope, log ends, woven reed'), ('vine', 2, 1024, 'hanging growth, cut out'), ('cloth', 1.5, 512, 'awnings, red and green stripe'), ('glow', 1, 256, 'lit reed lattice'))],
