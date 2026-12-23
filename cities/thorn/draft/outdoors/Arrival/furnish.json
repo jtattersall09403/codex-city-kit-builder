@@ -1,7 +1,7 @@
 {
  "room": "Arrival",
  "about": "what came off the last boat",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "stall-1-goods",
@@ -91,5 +91,6 @@
    "at": "zone:A",
    "why": "round the ferry bench: most visitors first set foot here"
   }
- ]
+ ],
+ "narrow": []
 }

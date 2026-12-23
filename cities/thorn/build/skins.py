@@ -1,5 +1,6 @@
 """Thorn's shared sheets: tile sizes, atlas cells and trim strips. The painter is paint.py."""
 import sys
+import numpy as np
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'kits/core'))
@@ -22,6 +23,29 @@ CUTOUT = {'cloth', 'leaf', 'worn'}
 OPEN = dict(door_dres=(0, 0, .25, .5), door_wood=(.25, 0, .5, .5), shop=(.5, 0, 1, .5),
             win_amber=(0, .5, .25, .75), win_lattice=(0, .75, .25, 1), shutter=(.25, .5, .5, .75), win_grille=(.25, .75, .5, 1),
             dark=(.5, .5, .75, .75), louvre=(.5, .75, .75, 1), fret=(.75, .5, 1, .75), gate=(.75, .75, 1, 1))
+GLASS = dict(paneglass='openings', lampglass='openings')      # one sheet, two materials of their own: the game lights a window and a lamp each its own way
+
+
+def glazed(U, c=None):
+    """Which triangles of the openings sheet are lit glass: the three window pictures."""
+    c = U.mean(1) if c is None else c; u, v = c[:, 0] % 1, c[:, 1]; return ((u < .25) & (v > .5)) | ((u < .5) & (v > .75))
+
+
+def lamp(m):
+    """A lamp's glass is told from a window's by one whole turn of the sheet, which draws the same."""
+    m.parts['openings'] = [(P, U+glazed(U)[:, None, None]*np.array([1., 0]), C, N) for P, U, C, N in m.parts['openings']]; return m
+
+
+def panes(m):
+    """Lit glass out of the openings sheet into materials of its own."""
+    rows = m.parts.pop('openings', None)
+    if not rows: return m
+    P, U, C, N = (np.concatenate([r[i] for r in rows]) for i in range(4)); g = glazed(U); hung = g & (U.mean(1)[:, 0] >= 1)
+    for k, q in (('openings', ~g), ('paneglass', g & ~hung), ('lampglass', hung)):
+        if q.any(): m.parts[k] = [(P[q], U[q]-(np.array([1., 0]) if k == 'lampglass' else 0), C[q], N[q])]
+    return m
+
+
 # Strips of the trim sheet: v range and the metres they stand for.
 TRIM = dict(wine=(0, .125, .5), glyphs=(.125, .25, .5), key=(.25, .375, .5), blue=(.375, .5, .5), gold=(.5, .5625, .25),
             cope=(.5625, .6875, .5), fretstone=(.6875, .875, .75), bronze=(.875, .9375, .25), dark=(.9375, 1., .25))

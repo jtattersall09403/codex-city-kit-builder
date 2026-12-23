@@ -1,7 +1,7 @@
 {
  "room": "Market",
  "about": "the richest market of the north-east: every front spills onto the paving, and the middle stays open for the crowd",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "stall-1-goods",
@@ -163,5 +163,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

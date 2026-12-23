@@ -1,7 +1,7 @@
 {
  "room": "FortYard",
  "about": "stores against the walls, the middle bare for drill",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "store-barrel-1",
@@ -91,5 +91,6 @@
    "at": "zone:A",
    "why": "the drill ground and the let-go spot"
   }
- ]
+ ],
+ "narrow": []
 }

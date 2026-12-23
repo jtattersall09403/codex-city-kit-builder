@@ -1,7 +1,7 @@
 {
  "room": "Coldbrine",
  "about": "field baskets come in here every evening",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "stall-1-goods",
@@ -69,5 +69,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

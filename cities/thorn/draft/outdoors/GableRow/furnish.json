@@ -1,7 +1,7 @@
 {
  "room": "GableRow",
  "about": "a covered bend of small rich shops, their best outside",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "back-bench-1",
@@ -27,5 +27,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

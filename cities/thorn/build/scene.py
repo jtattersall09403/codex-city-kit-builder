@@ -156,7 +156,21 @@ def eyes(seed=1):
 
 def one_sided(p):
     """Every surface faces whoever can see it. For the files only: the preview draws both sides."""
-    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, eyes(), (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's'); return p
+    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, eyes(), (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's'); [skins.panes(m) for m in p.pieces.values()]; gather(p); return p
+
+
+def gather(p, most=45.):
+    """The street lamps' glass in one shape a half cell, with the goods that stand there, not one more shape for every house."""
+    g = [r for r in p.refs if r[0].startswith('Dress_')]; at = np.array([r[1][:2] for r in g]); use = {}
+    for r in p.refs: use[r[0]] = use.get(r[0], 0)+1
+    turn = lambda V, a: V@np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1.]])
+    for r in p.refs:
+        m = p.pieces.get(r[0])
+        if not r[0].startswith(('House_', 'Mark_')) or use[r[0]] > 1 or 'lampglass' not in m.parts or not len(at): continue
+        P, U, C, N = (np.concatenate([q[i] for q in m.parts['lampglass']]) for i in range(4)); W, V = turn(P, r[2])+np.array(r[1]), turn(N, r[2]); d = np.hypot(*(W.mean(1)[:, None, :2]-at).transpose(2, 0, 1)); j = d.argmin(1)
+        if d.min(1).max() > most: continue
+        for k in np.unique(j): q = j == k; m2 = p.pieces[g[k][0]]; m2.parts.setdefault('lampglass', []).append((turn(W[q]-np.array(g[k][1]), -g[k][2]), U[q], C[q], turn(V[q], -g[k][2])))
+        del m.parts['lampglass']
 
 
 RILL = []

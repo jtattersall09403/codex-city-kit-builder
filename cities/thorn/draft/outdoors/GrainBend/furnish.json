@@ -1,7 +1,7 @@
 {
  "room": "GrainBend",
  "about": "wages are paid at the bend beside the dyer's trough",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "small-table-1",
@@ -56,5 +56,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

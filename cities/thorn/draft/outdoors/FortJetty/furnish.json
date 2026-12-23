@@ -1,7 +1,7 @@
 {
  "room": "FortJetty",
  "about": "the watch boat's line",
- "table": "c0dc935bdfa1",
+ "table": "112ba13e7d7f",
  "things": [
   {
    "id": "store-barrel-1",
@@ -30,5 +30,6 @@
    "at": "zone:A",
    "why": "narrow"
   }
- ]
+ ],
+ "narrow": []
 }

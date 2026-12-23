@@ -86,6 +86,9 @@ def kit():
         rig.slab(m, (0, -1.1, .765), 3.2, .75, .09); m.solid((0, -1.1, .4), (3.2, .75, .8))
         for y, h in ((1.45, 2.97), (-1.45, 2.5)): rig.rail(m, (-1.95, y, h), (1.95, y, h), .09, .11)
         for x in (-1.4, 1.4): [rig.rail(m, (x+g*.0, -1.1+g*.27, 0), (x, -1.1+g*.27, .72), .09, .09, end='edge') for g in (-1, 1)]; rig.rail(m, (x, -1.42, .3), (x, -.78, .3), .06, .08)
+        for x in (-1.8, 1.8):                                      # knee braces, pegged into post and rail
+            g = -1 if x > 0 else 1
+            for y, h in ((1.45, 3.05), (-1.45, 2.6)): rig.rail(m, (x, y, h-.62), (x+g*.56, y, h-.10), .07, .09)
         K[f'Stall{c.title()}'] = m
         m = Mesh(); cloth(m, [(-1.7, 1.3, 2.35), (1.7, 1.3, 2.35), (1.7, -1.3, 2.2), (-1.7, -1.3, 2.2)], c, .3)
         for x in (-1.62, 1.62):
@@ -108,6 +111,7 @@ def kit():
     m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
     m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m
     lamps(K); [brass(K[k]) for k in ('WallLampBox', 'WallLampBowl', 'WallLampReed', 'WallLamp', 'HangLamp', 'LampPost', 'FireBowl')]
+    for k in ('WallLamp', 'WallLampBox', 'WallLampBowl', 'WallLampReed', 'HangLamp', 'LampPost'): skins.lamp(K[k])
     return K
 
 
