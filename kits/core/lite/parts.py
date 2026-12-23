@@ -13,6 +13,10 @@ def outline(shape, s, h, w, t, seg=4):
     if shape == 'round':
         k = h+t-w/2; A = np.linspace(0, math.pi, 2*seg+1)
         return np.array([(l, h), (r, h)]+[(s+w/2*math.cos(a), k+w/2*math.sin(a)) for a in A])
+    if shape == 'four':         # set out from four centres: round shoulders and a low point, for a wide door or an alcove
+        rise = min(t*.5, w*.55); k = h+t-rise; a = np.linspace(0, math.pi/2, 2*seg+1); y = .84*np.sin(a)**.9+.16*(1-np.cos(a))
+        side = [(s+w/2*math.cos(q), k+rise*b/y[-1]) for q, b in zip(a, y)]
+        return np.array([(l, h), (r, h)]+side+[(2*s-p, b) for p, b in side[-2::-1]])
     # Pointed: two arcs meeting at the crown; the spring is low, so the arch is most of the height.
     rise = min(t*.72, w*1.35); k = h+t-rise; q = np.linspace(0, 1, seg+1)
     side = [(s+w/2*(1-u**1.9), k+rise*u) for u in q]
@@ -57,14 +61,49 @@ def panel(m, f, mat, holes=(), h0=None, h1=None, s0=None, s1=None, tint=None):
     m.poly(mat, P[:4], f.uv(flat[:, 0], flat[:, 1], mat), 1. if tint is None else tint(P), [P[x:x+y] for x, y in hs])
 
 
-def walled(m, f, mat, holes=(), cuts=(), tint=None, sills=(), bare=(), under=None, h0=0., stain=(.80, .75, .68), dado=None, deep=.02):
+class Lay:
+    """How a sheet that is painted as a WALL goes on a wall: its last row at the foot, its first row under the eaves.
+
+        walled(m, f, 'plaster', holes, lay=Lay(f, 'plaster'))
+
+    Skyrim's plaster is laid so on 15 of 15 walls measured in Whiterun and most of Solitude's, and it is what lets one
+    sheet carry damp at the foot and rain from the top. A wall up to 1.45 times the sheet's height takes it once,
+    stretched both ways alike. A taller one takes the foot, then the middle again and again, then the top; the middle repeats without a
+    line (sheets/plaster.py paints it so). foot: where the ground meets the wall, in face metres. A storey that stands on another has
+    no foot of its own: ground=False. One under another's floor has no eaves: crest=False.
+    """
+    BODY = (.26, .70)
+
+    def __init__(self, f, mat, foot=0., top=None, ground=True, crest=True, stretch=1.45):
+        k = TILE.get(mat, 1.); top = f.H if top is None else top; T = max(top-foot, .1); a, b = self.BODY; v0, v1 = (0. if ground else a), (1. if crest else b); one = v1-v0
+        if T < .8*k*one: self.k = k; lo = v1-T/k if crest and not ground else v0; self.rows = [(foot, top, lo, lo+T/k)]          # low: a part of the sheet at its true size
+        else:
+            n = 0
+            while T/(k*(one+n*(b-a))) > stretch: n += 1
+            self.k = q = T/(k*(one+n*(b-a)))*k; self.rows = []; h = foot; v = v0
+            for i in range(n+1): e = v1 if i == n else b; self.rows.append((h, h+(e-v)*q, v, e)); h += (e-v)*q; v = a
+        self.cuts = [r[1] for r in self.rows[:-1]]; self.u0 = f.u0+(f.bl[0]*.37+f.bl[1]*.61+f.L*.23)          # no two walls start at the same place on the sheet
+
+    def uv(self, s, h, mid):
+        s, h = np.broadcast_arrays(np.asarray(s, float), np.asarray(h, float)); r = next((r for r in self.rows if mid < r[1]), self.rows[-1])
+        return np.stack([(s+self.u0)/self.k, r[2]+(h-r[0])/self.k], -1)
+
+
+def mark(m, f, mat, rect, s, h, w, t, out=.008, col=1., flip=False):
+    """One cell of a cut-out sheet laid on a wall at (s, h), its lower left corner: a broken patch, a crack, a notice. Two triangles and no hole cut.
+    rect and the size: sheets/plaster.py CELLS and size(). flip turns it over, so one cell is two marks."""
+    a, b, c, d = rect; a, c = (c, a) if flip else (a, c)
+    m.quad(mat, f.at(s, h, out), f.at(s+w, h, out), f.at(s+w, h+t, out), f.at(s, h+t, out), [(a, b), (c, b), (c, d), (a, d)], col)
+
+
+def walled(m, f, mat, holes=(), cuts=(), tint=None, sills=(), bare=(), under=None, h0=0., stain=(.80, .75, .68), dado=None, deep=.02, lay=None):
     """A wall that shows its age: cut at the given heights so a tint over height is seen, rain under each sill, plaster off to the stone.
 
     sills: (s0, s1, h, fall) in face metres. bare: outlines where the coat is gone, deep metres thick; under is the sheet beneath.
-    dado: (height, colour) of a painted foot with a hard top edge. Every piece shares its corners with its neighbours, so no gap opens.
+    dado: (height, colour) of a painted foot with a hard top edge. lay: a Lay, for a sheet painted as a wall. Every piece shares its corners with its neighbours, so no gap opens.
     """
     wall = Polygon([(0, h0), (f.L, h0), (f.L, f.H), (0, f.H)]).difference(sh.union_all([Polygon(o) for o in holes])); lines = [wall.boundary]; dark = {}
-    cuts = sorted({*cuts, *([dado[0]] if dado else [])})
+    cuts = sorted({*cuts, *([dado[0]] if dado else []), *(lay.cuts if lay else ())})
     for y in cuts:
         if h0+.1 < y < f.H-.1: lines.append(LineString([(0, y), (f.L, y)]) & wall)
     for a, b, y, fall in sills:
@@ -77,7 +116,7 @@ def walled(m, f, mat, holes=(), cuts=(), tint=None, sills=(), bare=(), under=Non
         p = sh.orient_polygons(p); off = gone_ is not None and gone_.contains(c); R = [np.array(r.coords)[:-1] for r in (p.exterior, *p.interiors)]; q = np.concatenate(R); P = f.at(q[:, 0], q[:, 1], -deep if off else 0.); k = under if off else mat
         C = np.ones((len(q), 3)) if tint is None else np.array(tint(P)); C = C*[.92, .92, .92] if off else C*np.where([(round(x, 3), round(y, 3)) in dark for x, y in q], 1, 0)[:, None]*(np.array(stain)-1)+C
         if dado and c.y < dado[0] and not off: C = C*dado[1]
-        i = np.cumsum([0]+[len(r) for r in R]); m.poly(k, P[:i[1]], f.uv(q[:, 0], q[:, 1], k), C, [P[a:b] for a, b in zip(i[1:], i[2:])])
+        i = np.cumsum([0]+[len(r) for r in R]); m.poly(k, P[:i[1]], lay.uv(q[:, 0], q[:, 1], c.y) if lay and not off else f.uv(q[:, 0], q[:, 1], k), C, [P[a:b] for a, b in zip(i[1:], i[2:])])
     for g in gone:
         r = np.array(sh.orient_polygons(g).exterior.coords)
         for a, b in zip(r, r[1:]): m.quad(mat, f.at(*a), f.at(*b), f.at(*b, -deep), f.at(*a, -deep), None, .8)
