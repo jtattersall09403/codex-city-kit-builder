@@ -181,10 +181,10 @@ def pointed(w=.8, n=10):
 
 def openings(o):
     s = Sheet((26, 18, 14)); r = R('op'); A = {k: At(s, v) for k, v in skins.OPEN.items()}
-    def lit(c, x0, y0, x1, y1, n=16):
+    def lit(c, x0, y0, x1, y1, n=40, low=.34, warm=(214, 132, 48)):
         for i in range(n):
             for j in range(n):
-                X, Y = (i+.5)/n, (j+.5)/n; k = math.exp(-((X-.5)**2+(Y-.38)**2)*3.2); q = np.array([236, 150, 52])*(.42+.6*k)*r.uniform(.9, 1.06); c.rect(x0+(x1-x0)*i/n, y0+(y1-y0)*j/n, x0+(x1-x0)*(i+1)/n, y0+(y1-y0)*(j+1)/n, col=np.clip(q, 0, 255), g=np.clip(q*.62, 0, 255), h=0.)
+                X, Y = (i+.5)/n, (j+.5)/n; k = math.exp(-((X-.5)**2+(Y-.40)**2)*4.); q = np.array(warm)*(low+.6*k)*(.93+.07*math.sin(9*X+4*Y)); c.rect(x0+(x1-x0)*i/n, y0+(y1-y0)*j/n, x0+(x1-x0)*(i+1)/n, y0+(y1-y0)*(j+1)/n, col=np.clip(q, 0, 255), g=np.clip(q*.40*(low+.8*k), 0, 255), h=0.)
     W = (78, 50, 32)
     c = A['win_amber']; lit(c, 0, 0, 1, 1)
     for i in range(-4, 5): c.line([(.5+i*.17-.6, -.1), (.5+i*.17+.6, 1.1)], .018, col=W, g=(0, 0, 0), h=.6); c.line([(.5+i*.17+.6, -.1), (.5+i*.17-.6, 1.1)], .018, col=W, g=(0, 0, 0), h=.6)
@@ -207,16 +207,26 @@ def openings(o):
     c = A['gate']; leaf(c, 0, 1, 1, (92, 58, 38), 8, 1)
     for y in (.06, .30, .54, .78): c.rect(0, y, 1, y+.05, col=(112, 88, 48), h=1.3); [c.poly([(x+.014*math.cos(t), y+.025+.014*math.sin(t)) for t in np.linspace(0, 6.28, 8)], col=(214, 166, 80), h=1.8) for x in np.linspace(.05, .95, 9)]
     c.line([(.5, 0), (.5, 1)], .016, col=(14, 9, 7), h=.1); [c.poly([(.5+.09*math.cos(t)*k, .44+.09*math.sin(t)*k) for t in np.linspace(0, 6.28, 16)], col=q, h=v) for k, q, v in ((1, (156, 116, 58), 1.6), (.6, (70, 46, 30), 1.2))]
-    c = A['shop']; lit(c, 0, 0, 1, 1, 20)
-    for i in range(3): y = .16+.22*i; c.rect(.04, y, .96, y+.025, col=(70, 44, 28), g=(12, 5, 1), h=.6); [c.poly([(x-.022, y+.025), (x+.022, y+.025), (x+.026, y+.09), (x, y+.14*r.uniform(.8, 1.1)), (x-.026, y+.09)], col=np.array([[120, 64, 40], [44, 96, 96], [168, 128, 60], [96, 34, 40]][int(r.integers(4))])*.8, g=(26, 12, 4), h=.8) for x in np.arange(.09, .95, .072) if r.random() < .84]
-    c.line([(0, .01), (1, .01), (1, .98), (0, .98), (0, .01)], .04, col=W, g=(0, 0, 0), h=1.)
+    # A shop seen through its front: a lamplit back wall, shelves of ware, a counter's dark below.
+    c = A['shop']; lit(c, 0, 0, 1, 1, 48, .20, (176, 104, 46)); ware = np.array([[132, 72, 44], [46, 92, 92], [160, 124, 66], [104, 40, 44], [92, 78, 58]])
+    def pot(x, y, w, t, col, k):       # a turned jar with a lit side
+        pro = [(.45, 0), (.95, .22), (1., .48), (.62, .74), (.42, .82), (.55, 1.)] if k == 0 else [(.8, 0), (.92, .1), (.92, .82), (.7, 1.)] if k == 1 else [(.5, 0), (1., .5), (1.1, .62)]
+        for a, b, q in ((-1, 1, .62), (-.25, .8, .95), (.2, .55, 1.25)): c.poly([(x+a*w*r_, y+t*v) for r_, v in pro]+[(x+b*w*r_, y+t*v) for r_, v in pro[::-1]], col=np.clip(col*q, 0, 255), g=np.clip(col*q*.10, 0, 255), h=.8)
+    for y, d in ((.34, .15), (.56, .14), (.76, .12)):
+        c.rect(.04, y-.05, .96, y-.026, col=(30, 19, 13), g=(2, 1, 0), h=.2); c.rect(.04, y-.026, .96, y, col=(104, 68, 42), g=(14, 8, 3), h=.6); x = .1
+        while x < .92:
+            w = r.uniform(.018, .034); k = int(r.integers(3))
+            if r.random() < .86: pot(x, y, w, d*r.uniform(.5, .95)*(.6 if k == 2 else 1), ware[int(r.integers(5))], k)
+            x += w*2+r.uniform(.012, .03)
+    c.rect(.03, 0, .97, .2, col=(58, 37, 24), g=(3, 1, 0), h=.7); c.rect(.03, .19, .97, .235, col=(132, 90, 56), g=(18, 10, 4), h=1.); [c.rect(x, 0, x+.012, .19, col=(34, 22, 15), h=.4) for x in np.arange(.12, .95, .13)]
+    c.line([(0, .01), (1, .01), (1, .98), (0, .98), (0, .01)], .035, col=W, g=(0, 0, 0), h=1.)
     c = A['shutter']; [c.rect(i*.5+.02, .02, i*.5+.48, .98, col=(118, 74, 44), h=.8) for i in (0, 1)]; [c.rect(i*.5+.07, y, i*.5+.43, y+.05, col=(80, 48, 30) if k % 2 else (142, 94, 58), h=.5+.4*(k % 2)) for i in (0, 1) for k, y in enumerate(np.arange(.08, .9, .056))]
     c = A['louvre']; [c.rect(.06, y, .94, y+.045, col=np.array([126, 88, 56])*r.uniform(.8, 1.1), h=1.) for y in np.arange(.05, .95, .075)]
     c = A['fret']; lit(c, 0, 0, 1, 1)
     for i in range(4):
         for j in range(4): x, y = (i+.5)/4, (j+.5)/4; c.line([(x+.12*math.cos(t), y+.12*math.sin(t)) for t in np.linspace(0, 6.283, 9)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9)
     [c.line([(0, i/4), (1, i/4)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9) for i in range(5)]; [c.line([(i/4, 0), (i/4, 1)], .04, col=(150, 120, 84), g=(0, 0, 0), h=.9) for i in range(5)]
-    c_, h, a, g = s.out(); f, q = noise('of', 30, .8), noise('og', 3, 1.2, 400, 1., .15); lit_ = g.max(-1) > .12; c_ *= np.where(lit_, 1., .8+.4*q)[..., None]*(1+.15*(f-.5))[..., None]; save(o, 'openings', c_, gaussian_filter(h, 1.2)*.30+.03*q, 8., .22+.1*f, wrap=False, glow=g*(.8+.4*q)[..., None])
+    c_, h, a, g = s.out(); f, q = noise('of', 30, .8), noise('og', 3, 1.2, 400, 1., .15); lit_ = g.max(-1) > .02; c_ *= np.where(lit_, 1., .8+.4*q)[..., None]*(1+.15*(f-.5))[..., None]; save(o, 'openings', c_, gaussian_filter(h, 1.2)*.30+.03*q, 8., .22+.1*f, wrap=False, glow=g*(.8+.4*q)[..., None])
 
 
 def trim(o):
@@ -303,8 +313,8 @@ def leaf(o):
     for i in range(62):
         x = .02+.95*i/61; L = .13*(1-.78*x)*(1.1 if x > .06 else .6)
         for g in (-1, 1): blade(c, k, x, .5, L*1.35, .0065, g*(1.0-.35*x), G((62, 92, 32), (142, 160, 70)), .5)
-    k = 'bloom'; c = A[k]; dens = lambda x, y: (.5-abs(x-.5)*(.75+.5*(1-y)))*1.4+.35*y
-    for i in range(1300):
+    k = 'bloom'; c = A[k]; lobes = [(.5, .82, .40, .13), (.22, .66, .15, .26), (.45, .55, .17, .38), (.68, .62, .16, .30), (.84, .74, .11, .17), (.34, .36, .10, .24), (.60, .30, .08, .22)]; dens = lambda x, y: max(1.-((x-a)/w)**2-((y-b)/h)**2 for a, b, w, h in lobes)*.75+.12
+    for i in range(3000):
         x, y = r.random(2)
         if dens(x, y) < .22+.4*r.random(): continue
         if r.random() < .30: blade(c, k, x, y, .055, .013, r.uniform(0, 6.28), G((56, 88, 34), (122, 146, 58)), .3)
@@ -313,6 +323,7 @@ def leaf(o):
     for i in range(14):
         x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.45, .98); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
         for x_, y_ in P: [blade(c, k, x_, y_, r.uniform(.04, .07), .016, r.uniform(-2.9, -.2), G((58, 84, 30), (134, 148, 60)), r.uniform(.3, .8)) for _ in range(3)]
+    c = A['pot']; [c.rect(-.02, y/20-.05, 1.02, y/20+.06, col=np.array([44, 78, 128])*r.uniform(.86, 1.12)*(1 if y % 9 else .7), a=255, h=.4) for y in range(-1, 22)]; [c.rect(x, 0, x+.012, 1, col=(66, 104, 150), a=255, h=.45) for x in r.random(9)]
     c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
 
 

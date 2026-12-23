@@ -17,7 +17,15 @@ def cloth(m, q, c, sag=.25, n=4, valance=.32, col=1.):
 
 def lantern(m, p, s=1.):
     p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 6, 1., wraps=1); uv = m.parts['openings'][-1]
-    P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, np.broadcast_to([(OPEN['win_amber'][0]+OPEN['win_amber'][2])/2, .62], U.shape).copy(), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.17*s, 0), (.03*s, .16*s)], 6, .8); m.lathe('gilt', p-[0, 0, .04*s], [(.05*s, 0), (.13*s, .05*s)], 6, .7)
+    P, U, C, N = m.parts['openings'].pop(); V = np.stack([U[..., 0]*6-np.floor((U[..., 0]*6).min(1, keepdims=True)+1e-6), np.clip((P[..., 2]-p[2])/(.42*s), 0, 1)], -1); m.parts['openings'].append((P, np.asarray(cell(OPEN['win_grille'], V.reshape(-1, 2)*[.5, .9]+[.03, .05])).reshape(V.shape), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.17*s, 0), (.03*s, .16*s)], 6, .8); m.lathe('gilt', p-[0, 0, .04*s], [(.05*s, 0), (.13*s, .05*s)], 6, .7)
+
+
+def brass(m):
+    """Lamp brackets and bowls take their brass from the bands of the gate leaf, on the openings sheet."""
+    if 'gilt' in m.parts and 'openings' in m.parts:
+        a, b, c, d = OPEN['gate']
+        for P, U, C, N in m.parts.pop('gilt'): m.tris('openings', P, np.stack([a+(c-a)*(.06+.06*(U[..., 0] % 1)), b+(d-b)*(.075+.02*(U[..., 1] % 1))], -1), np.minimum(C*1.3, 1.), N)
+    return m
 
 
 def door(name):
@@ -63,6 +71,7 @@ def kit():
     m = Mesh(); m.lathe('ashlar', (0, 0, 0), [(1.05, 0), (.98, .85), (.74, .85), (.74, .1)], 10, np.array([.7, 1, .9, .3])); m.lathe('water', (0, 0, .45), [(.74, 0), (.01, 0)], 10); [m.box('wood', (g*.95, 0, .6), (.16, .16, 1.9), 0, .9, 1., 'b') for g in (-1, 1)]; m.beam('wood', (-1.2, 0, 2.4), (1.2, 0, 2.4), .18, .2, .9, ends=True); m.lathe('weave', (0, 0, 1.2), [(.16, 0), (.2, .32)], 6); m.solid((0, 0, .45), (1.9, 1.9, .9)); K['Well'] = m
     m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
     m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m
+    [brass(K[k]) for k in ('WallLamp', 'HangLamp', 'LampPost', 'FireBowl')]
     return K
 
 

@@ -92,9 +92,14 @@ def assemble(coarse=False, green=True, shaded=True):
     for a in r: p.put(*a, owner='curtain')
     for lib in (props.kit(), nature.kit()):
         for k, m in lib.items(): p.piece(k, m)
+    shut = sh.union_all([shape(q['footprint']) for q in district()['plots'].values()]+[shape(district()['wall'])]); sh.prepare(shut); cloths = []
     for h in hang:
         k = h['piece']; own = h.get('owner', 'street')
         if k == 'RoofTerrace': [p.put(*r, owner=own+'.roof') for r in props.terrace(h)]; continue
+        if k == 'Awning':          # none where a lane is too narrow, too low, or already roofed from the other side
+            y_, q_ = h['yaw'], np.array(h['at'], float); n_ = np.array([math.sin(y_), -math.cos(y_)]); s_ = np.array([-n_[1], n_[0]])*h['span']/2
+            if shut.distance(sh.Point(q_[:2]+n_*3.)) < .5 or any(np.hypot(*(c-q_[:2]-n_*1.7)) < 2.9 for c in cloths) or max(float(G(*(q_[:2]+n_*o+s_*g))) for o in (.6, 1.7) for g in (-1, 0, 1)) > q_[2]-2.75: continue
+            cloths.append(q_[:2]+n_*1.)
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
     bloom(p, B); street_green(p, B); stalls(p, B)
@@ -125,6 +130,9 @@ def merge(p, B):
 RILLS = [((-134, -96), (-104, -108)), ((-61, -101), (-72, -150)), ((-101, -118), (-62, -128)), ((-92, -102), (-84, -62)), ((-24, -93), (-44, -110)), ((-156, -70), (-112, -88))]
 
 
+RILL = []
+
+
 def rills(out):
     """A stone-kerbed water channel down the middle of the wide streets, flush enough to walk over."""
     from scipy.sparse.csgraph import dijkstra
@@ -139,7 +147,7 @@ def rills(out):
         while path[-1] != s and prev[path[-1]] >= 0: path.append(prev[path[-1]])
         P = np.column_stack((X.ravel()[path], Y.ravel()[path])); P = gaussian_filter1d(P, 5, axis=0, mode='nearest')[::3]; far = [not done or min(np.hypot(*(np.concatenate(done)-q).T)) > 1.3 for q in P]; stop = next((i for i, f in enumerate(far) if not f), len(P)); P = P[:stop] if stop > 5 else P[next((i for i, f in enumerate(far) if f), 0):]; flat = np.array([np.ptp(G(q[0]+np.array([-.4, 0, .4, 0]), q[1]+np.array([0, -.4, 0, .4]))) < .16 for q in P]); P = P[flat]
         if len(P) < 6: continue
-        done.append(P); m = out[f'Rill_{len(done)}'] = Mesh(); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        done.append(P); RILL[:] = done; m = out[f'Rill_{len(done)}'] = Mesh(); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
         prof = [(-.40, -.02, .7), (-.38, .06, 1.), (-.17, .06, .9), (-.15, .02, .4)]; Z = lambda q: np.maximum(np.asarray(G(q[:, 0], q[:, 1])), 0)
         for g_ in (-1, 1):
             R = np.stack([np.column_stack((P+v*o*g_, Z(P+v*o*g_)+h)) for o, h, _ in prof], 1); m.grid('ashlar', R, np.stack(np.broadcast_arrays(np.array([0, .03, .1, .12])[None], S[:, None]/3), -1), np.broadcast_to([c for *_, c in prof], R.shape[:2]), True, g_ > 0)
@@ -166,7 +174,7 @@ MARKETS = dict(Market=7, GableRow=4, SaltCourt=6, Coldbrine=4, Hearing=3, WeighY
 
 def stalls(p, B):
     """Stall frames along the sides of the wide streets, with a clear way past and nothing before a door."""
-    d = district(); r = plan.rnd('stalls'); solid = sh.union_all([shape(q['footprint']) for q in d['plots'].values()]+[shape(d['wall'])]); bound = solid.boundary; doors = [np.array(l['edges'][x['edge']]['a'])*(1-x['t'])+np.array(l['edges'][x['edge']]['b'])*x['t'] for b in B.values() for l in b['lots'] for x in l['doors']]; used = [np.array(q[1][:2]) for q in p.refs if q[4] in ('square', 'monument', 'yard') or q[0] == 'FireBowl']
+    d = district(); r = plan.rnd('stalls'); rill = np.concatenate(RILL) if RILL else np.zeros((1, 2)); solid = sh.union_all([shape(q['footprint']) for q in d['plots'].values()]+[shape(d['wall'])]); bound = solid.boundary; doors = [np.array(l['edges'][x['edge']]['a'])*(1-x['t'])+np.array(l['edges'][x['edge']]['b'])*x['t'] for b in B.values() for l in b['lots'] for x in l['doors']]; used = [np.array(q[1][:2]) for q in p.refs if q[4] in ('square', 'monument', 'yard') or q[0] == 'FireBowl']
     for k, n in MARKETS.items():
         g = shape(d['spaces'][k]['footprint']); x0, y0, x1, y1 = g.bounds; got = 0
         for _ in range(500):
@@ -175,6 +183,7 @@ def stalls(p, B):
             if not g.contains(pt) or not 1.35 < solid.distance(pt) < 1.9: continue
             w = np.array(bound.interpolate(bound.project(pt)).coords[0]); f = (q-w)/np.hypot(*(q-w)); far = q+f*3.6
             if solid.distance(sh.Point(far)) < .9 or solid.distance(sh.Point(q+f*2)) < 1.8 or any(np.hypot(*(q-u)) < 4.2 for u in used) or any(np.hypot(*(q-u)) < 3. for u in doors): continue
+            if np.hypot(*(rill-q-f*.2).T).min() < 1.75: continue
             h = [float(G(*(q+f*a+np.array([-f[1], f[0]])*b))) for a in (-1, 1) for b in (-1.6, 1.6)]
             if np.ptp(h) > .22: continue
             used.append(q); got += 1; p.put('Stall'+['Wine', 'Ochre', 'Rust', 'Indigo', 'Wine'][int(r.integers(5))], (*q, min(h)), math.atan2(f[1], f[0])+math.pi/2, 1., 'stall:'+k)
@@ -200,7 +209,7 @@ def bloom(p, B):
                 a = j*math.pi/2; o = np.array([math.sin(a), -math.cos(a)]); p.put('BloomHang', (x+o[0]*d*s+o[1]*.5*s, y+o[1]*d*s-o[0]*.5*s, z+h*s), a, k*s, 'monument')
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre'), (-69.5, -103.5, 'Rust')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
-    for x, y, k in ((-20.5, -66, 'GrainStack'), (-20.3, -70, 'GrainStack'), (-23.5, -64.5, 'GrainStack'), (-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
+    for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
     for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
 
 
@@ -212,7 +221,7 @@ VIEWS = dict(
 
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
     from lite.show import Stage
-    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey); s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
+    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.5); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
     for k in used:
         g = p.pieces[k].merged()
         if g: s.piece(k, g)

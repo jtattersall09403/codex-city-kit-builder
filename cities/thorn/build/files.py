@@ -47,7 +47,8 @@ def textures(used):
 def write(p, lod, bases):
     t = time.time(); rows = []; used = set()
     for d in (NIFS, LOD): d.mkdir(parents=True, exist_ok=True)
-    for key in bases:
+    for key, b in bases.items():
+        if b.get('stand_in'): continue
         m = p.pieces[key[6:]]; parts = {k: v for k, v in m.merged().items() if k not in UNSEEN}; used |= set(parts); rows.append(dict(path=NIFS/f'{key}.nif', name=key, parts=parts, boxes=m.boxes, hulls=m.hulls))
     for k, m in lod.items(): rows.append(dict(path=LOD/f'ARGTho{k}_lod_0.nif', name=k, far=True, parts={a: b for a, b in m.merged().items() if a not in UNSEEN}))
     keep = {r['path'].name for r in rows}; [f.unlink() for d in (NIFS, LOD) for f in d.glob('ARGTho*.nif') if f.name not in keep]

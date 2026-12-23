@@ -74,9 +74,10 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
             m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
-                Zo = z(*(mid+out*.12).T)
-                for u in np.flatnonzero(low & (Zo < k*rise+.03)):
-                    L = np.hypot(*(e[u]-q[u]))/3; m.quad('ashlar', [*q[u], top-rise-.03], [*e[u], top-rise-.03], [*e[u], top], [*q[u], top], [(0, 0), (L, 0), (L, .07), (0, .07)], .62)
+                Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
+                for u in np.flatnonzero(low & ((Zo < k*rise+.03) | (Zo < top-.015) & ~shut)):          # a riser, or the cheek where the steps end beside plain paving
+                    foot = min(top-rise, Zo[u])-.04
+                    L = np.hypot(*(e[u]-q[u]))/3; a_, b_ = (q[u, 0]*.31+k*.413) % 1, (k*.237) % 1; m.quad('ashlar', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.055), (a_, b_+.055)], [.42, .42, .85, .85])
 
 
 def ramp(m, g, z=G):
@@ -86,12 +87,13 @@ def ramp(m, g, z=G):
 
 def ascent():
     """The claims stair: four flights of twenty-four, eight metres wide, cheeks and bowl plinths."""
-    m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']
+    m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']; rr = np.random.default_rng(24)
     m.solid(((x0+x1)/2, -99.25, z-.3), (8, 1.5, .6)); m.quad('flags', [x0, -100, z], [x1, -100, z], [x1, y, z], [x0, y, z])
     for f in range(4):
         for i in range(24):
-            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(i*.61 % 1, .03+i % 9/9), (i*.61 % 1+8/k, .03+i % 9/9), (i*.61 % 1+8/k, .085+i % 9/9), (i*.61 % 1, .085+i % 9/9)], .8)
-            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(i*.37 % 1, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1), (i*.37 % 1+8/k, i*.139 % 1+.108), (i*.37 % 1, i*.139 % 1+.108)], np.array([1.25, 1.22, 1.15])*(.94+.12*(i*.618 % 1))); y += .325
+            a_, b_, c_, t_, q_ = rr.random(5); c_ = .86+.2*c_
+            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(a_, b_), (a_+8/k, b_), (a_+8/k, b_+.055), (a_, b_+.055)], np.array([.5, .5, .95, .95])*c_)
+            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(t_, q_), (t_+8/k, q_), (t_+8/k, q_+.108), (t_, q_+.108)], np.array([1.25, 1.22, 1.15])*c_); y += .325
         end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0, y, z], [x1, y, z], [x1, end, z], [x0, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):

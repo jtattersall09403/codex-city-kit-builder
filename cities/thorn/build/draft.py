@@ -49,6 +49,7 @@ def records(p):
             home[l['id']] = b['id']
             for d in l['doors']: door[d['id']] = (b['id'], l['id'])
     bases = {}; refs = []; green = []; doors = []; seen = Counter()
+    h = next(r for r in p.refs if r[0] == 'Hist'); lo, hi = p.pieces['Hist'].bounds(); bases[PRE+'Hist'] = dict(edid=PRE+'Hist', sig='STAT', stand_in=True, model=None, obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)]); refs.append(dict(id=wid('hist'), key=PRE+'Hist', pos=world(h[1]), turn=0., scale=1., cell=cell(world(h[1])), section='hist', stand_in=True))     # skyrim-argonia stands its held Hist model here
     for r in sorted(p.refs, key=lambda r: (r[4], r[0], r[1])):
         name, at, yaw, sc, own = r
         if name in STAND_IN: continue
@@ -147,10 +148,10 @@ def far(p):
 
 def run(models=False):
     t = time.time(); OUT.mkdir(exist_ok=True); p = scene.assemble(); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
-    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
+    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
     lamps = [dict(key=PRE+n, at=world(np.array(at)+[0, 0, {'LampPost': 2.4, 'FireBowl': 1.5}.get(n, -.1)]), belongs=own, radius=RADIUS.get(n, 256), shadow=False, flame=n == 'FireBowl') for n, at, own in p.lamps]; lit, most, spot = choose_lights(p, lamps); save('lamps.json', lamps); print(lit, 'of', len(lamps), 'lamps cast light; most on one model', most, ', at one spot', spot)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
-    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases)))
+    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases)-1, placements=len(refs)-1, planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), pitches=sum(len(s['pitches']) for s in sp), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
     save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
     if models:
         import files; files.write(p, lod, bases)

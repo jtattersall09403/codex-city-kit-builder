@@ -63,12 +63,17 @@ def hist(R=22., H=24.):
     m.solid((0, 0, 5), (6, 6, 12)); return m
 
 
+def glazed(m):
+    """A pot's glaze lives on the leaf sheet, so a potted plant is one shape."""
+    for P, U, C, N in m.parts.pop('glaze'): m.tris('leaf', P, cell(LEAF['pot'], np.stack([U[..., 0]*.7 % 1, np.clip(P[..., 2]/.7, 0, 1)], -1)), C, N)
+
+
 def kit():
     r = np.random.default_rng(3); K = dict(PalmTall=palm(8., 2), PalmMid=palm(5.6, 5, 10), TreeSmall=tree(4.6, 2.2, 3, cards=16), TreeWide=tree(6.5, 3.6, 8, cards=26, trunk=.34), Hist=hist())
     m = Mesh(); clump(m, (0, 0, 0), .52, 4.8, 3, 'canopy', r, .62); K['Cypress'] = m
     m = Mesh(); clump(m, (0, 0, 0), .8, 1.3, 3, 'broad', r); K['Shrub'] = m
     m = Mesh(); clump(m, (0, 0, 0), 1.05, 1.5, 4, 'bloom', r); clump(m, (.2, .1, 0), .7, .8, 2, 'broad', r); K['BloomBush'] = m
-    m = Mesh(); m.lathe('glaze', (0, 0, 0), [(.24, 0), (.36, .3), (.34, .52), (.27, .6), (.31, .66)], 8, np.array([.7, 1, 1, 1, .9])*1.); clump(m, (0, 0, .55), .85, 1.5, 3, 'fern', r); m.solid((0, 0, .35), (.6, .6, .7)); K['PotPalm'] = m
+    m = Mesh(); m.lathe('glaze', (0, 0, 0), [(.24, 0), (.36, .3), (.34, .52), (.27, .6), (.31, .66)], 8, np.array([.7, 1, 1, 1, .9])*1.); glazed(m); clump(m, (0, 0, .55), .85, 1.5, 3, 'fern', r); m.solid((0, 0, .35), (.6, .6, .7)); K['PotPalm'] = m
     m = Mesh()
     for s, w, h, d in ((-.8, 1.7, 2.0, .16), (.6, 2.0, 2.7, .10), (0., 2.2, 1.5, .26)): a = np.array([s, -d, 0]); q = [a+[-w/2, 0, -h], a+[w/2, 0, -h], a+[w/2, -.1, .12], a+[-w/2, -.1, .12]]; m.quad('leaf', *q, cell(LEAF['bloom'], SQ), 1., np.broadcast_to([0, -.7, .7], (4, 3)))
     K['BloomHang'] = m        # against a wall that looks to -y, hung from its head
