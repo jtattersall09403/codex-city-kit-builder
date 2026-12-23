@@ -70,7 +70,7 @@ def field():
     for k, z in LEVELS.items():
         pin(sh.contains_xy(shape(d['spaces'][k]['footprint']), X, Y), z, 50.)
     s = STAIR
-    pin((X >= s['x'][0]-.5) & (X <= s['x'][1]+.5) & (Y >= s['y'][0]) & (Y <= s['y'][1]), stairs(Y), 50.)
+    pin((X >= s['x'][0]+.3) & (X <= s['x'][1]-.3) & (Y >= s['y'][0]) & (Y <= s['y'][1]), stairs(Y), 50.)
     pin(sh.contains_xy(sh.box(-80, -60, -44, -36), X, Y), 19.2, 50.)
     for (gx, gy), z in [((-162, -59.76), 4.02), ((-73.17, -154.8), None), ((-13, -94), 2.4), ((-108, -90), 2.4)]:
         z = float(r(gx, gy)) if z is None else z

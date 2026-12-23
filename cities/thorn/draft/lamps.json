@@ -78,7 +78,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    204683.83,
    166532.85,
@@ -91,7 +91,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    205306.17,
    165963.18,
@@ -104,7 +104,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    205242.46,
    165151.74,
@@ -117,7 +117,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    205584.16,
    165813.62,
@@ -130,9 +130,9 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
-   205803.87,
+   205803.84,
    166642.67,
    648.9
   ],
@@ -143,7 +143,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    206523.01,
    165515.38,
@@ -156,9 +156,9 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
-   206432.06,
+   206432.01,
    166642.67,
    766.5
   ],
@@ -169,10 +169,10 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
-   206998.78,
-   166458.58,
+   206998.74,
+   166458.6,
    986.3
   ],
   "belongs": "NineReturn1.2",
@@ -182,7 +182,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    207052.17,
    163176.53,
@@ -195,7 +195,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    206884.02,
    163966.44,
@@ -208,7 +208,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    206335.8,
    161123.31,
@@ -221,7 +221,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    206510.46,
    161536.14,
@@ -234,7 +234,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    205866.23,
    162284.88,
@@ -247,7 +247,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    204758.16,
    163864.71,
@@ -260,7 +260,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    204059.59,
    164351.81,
@@ -299,7 +299,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    205690.9,
    164628.59,
@@ -315,7 +315,7 @@
   "key": "ARGThoWallLamp",
   "at": [
    206271.85,
-   163895.71,
+   163895.7,
    441.7
   ],
   "belongs": "Canal04.1",
@@ -325,7 +325,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    206492.48,
    163863.12,
@@ -338,10 +338,10 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   206781.68,
-   164417.97,
+   206781.61,
+   164417.82,
    566.3
   ],
   "belongs": "Canal04Return1.1",
@@ -351,7 +351,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    206506.64,
    165223.38,
@@ -364,7 +364,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    207135.48,
    165464.78,
@@ -377,7 +377,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    207985.98,
    164649.48,
@@ -390,11 +390,11 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   207328.04,
-   164963.62,
-   786.1
+   207330.54,
+   164972.95,
+   788.9
   ],
   "belongs": "Canal27.1",
   "radius": 256,
@@ -403,11 +403,11 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   207409.5,
-   165268.03,
-   904.4
+   207404.29,
+   165248.5,
+   894.6
   ],
   "belongs": "Canal11.0",
   "radius": 256,
@@ -416,7 +416,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    208095.32,
    165731.44,
@@ -429,7 +429,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    203147.87,
    163510.9,
@@ -442,7 +442,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    201976.51,
    164991.05,
@@ -455,7 +455,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    202708.37,
    164284.93,
@@ -481,7 +481,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    203606.72,
    166434.71,
@@ -520,7 +520,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    205279.05,
    166892.16,
@@ -533,7 +533,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    206216.31,
    166909.96,
@@ -546,7 +546,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    206699.74,
    167306.65,
@@ -572,7 +572,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    204642.04,
    162767.26,
@@ -611,7 +611,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216131.7,
    165986.8,
@@ -624,7 +624,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216901.7,
    166203.1,
@@ -637,7 +637,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216527.9,
    166843.6,
@@ -676,7 +676,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    206571.12,
    160970.25,
@@ -689,7 +689,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    207280.18,
    160457.78,
@@ -702,7 +702,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    207044.8,
    161047.35,
@@ -715,7 +715,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216065.9,
    163903.6,
@@ -728,7 +728,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216870.9,
    163903.6,
@@ -767,7 +767,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    206980.21,
    167185.97,
@@ -780,7 +780,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    207578.54,
    167496.73,
@@ -806,10 +806,10 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209254.06,
-   164870.04,
+   164873.39,
    862.4
   ],
   "belongs": "TearFactors.1",
@@ -819,11 +819,11 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   209838.93,
-   165467.08,
-   877.8
+   209840.4,
+   165461.21,
+   873.6
   ],
   "belongs": "Canal13.0",
   "radius": 256,
@@ -845,7 +845,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216705.7,
    164460.8,
@@ -858,7 +858,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216534.9,
    165569.6,
@@ -873,8 +873,8 @@
  {
   "key": "ARGThoWallLamp",
   "at": [
-   210415.31,
-   163486.28,
+   210415.13,
+   163486.19,
    333.9
   ],
   "belongs": "GuildGranary.0",
@@ -886,7 +886,7 @@
  {
   "key": "ARGThoWallLamp",
   "at": [
-   210866.08,
+   210866.16,
    164543.96,
    343.0
   ],
@@ -910,7 +910,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    202237.54,
    166072.08,
@@ -936,7 +936,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    202786.99,
    165869.92,
@@ -949,7 +949,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    203401.1,
    165521.42,
@@ -962,7 +962,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209638.81,
    161262.2,
@@ -972,10 +972,10 @@
   "radius": 256,
   "shadow": false,
   "flame": false,
-  "light": true
+  "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209251.45,
    160834.23,
@@ -988,7 +988,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209977.33,
    161856.09,
@@ -1001,7 +1001,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    210819.57,
    162007.63,
@@ -1014,7 +1014,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    208251.99,
    165992.69,
@@ -1027,11 +1027,11 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    208080.43,
    166550.44,
-   1505.0
+   1504.3
   ],
   "belongs": "Vicecanons.1",
   "radius": 256,
@@ -1053,11 +1053,11 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   210177.49,
-   165420.12,
-   841.4
+   210177.39,
+   165420.53,
+   840.7
   ],
   "belongs": "Canal19.1",
   "radius": 256,
@@ -1079,7 +1079,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    207299.51,
    161161.31,
@@ -1105,11 +1105,11 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209449.8,
    164401.44,
-   623.0
+   622.3
   ],
   "belongs": "Cardruhn.1",
   "radius": 256,
@@ -1118,7 +1118,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    203048.49,
    164400.65,
@@ -1131,7 +1131,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    203508.99,
    164668.67,
@@ -1144,7 +1144,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    207533.97,
    160308.74,
@@ -1157,7 +1157,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    208322.42,
    160726.53,
@@ -1170,7 +1170,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    207845.82,
    161137.71,
@@ -1183,7 +1183,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    208788.95,
    161369.94,
@@ -1235,7 +1235,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    211221.91,
    162651.79,
@@ -1258,7 +1258,7 @@
   "radius": 256,
   "shadow": false,
   "flame": false,
-  "light": false
+  "light": true
  },
  {
   "key": "ARGThoWallLamp",
@@ -1274,7 +1274,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    211386.4,
    163457.34,
@@ -1287,7 +1287,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216033.7,
    164866.1,
@@ -1300,7 +1300,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216033.7,
    165496.1,
@@ -1313,11 +1313,11 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    209579.48,
    165992.96,
-   1221.5
+   1220.8
   ],
   "belongs": "Riana.0",
   "radius": 256,
@@ -1330,7 +1330,7 @@
   "at": [
    209456.45,
    166550.44,
-   1503.6
+   1502.9
   ],
   "belongs": "Riana.1",
   "radius": 256,
@@ -1339,7 +1339,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    210578.0,
    166345.91,
@@ -1352,10 +1352,10 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
-   210294.41,
-   166643.65,
+   210294.62,
+   166643.33,
    796.6
   ],
   "belongs": "Canal21.1",
@@ -1365,7 +1365,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    204916.98,
    163289.78,
@@ -1378,7 +1378,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    205303.92,
    162764.75,
@@ -1391,7 +1391,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    210310.78,
    167192.77,
@@ -1417,7 +1417,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBowl",
   "at": [
    211916.04,
    164534.8,
@@ -1430,7 +1430,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    195164.89,
    169113.74,
@@ -1443,7 +1443,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    195698.95,
    169113.74,
@@ -1456,7 +1456,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    196470.2,
    169113.74,
@@ -1469,7 +1469,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    196899.26,
    169113.74,
@@ -1482,7 +1482,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    196301.34,
    167510.67,
@@ -1495,7 +1495,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    196730.4,
    167510.67,
@@ -1508,7 +1508,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    194995.65,
    167510.67,
@@ -1521,7 +1521,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    195529.71,
    167510.67,
@@ -1534,7 +1534,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    212810.2,
    164761.1,
@@ -1547,7 +1547,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    212810.2,
    165216.1,
@@ -1560,7 +1560,7 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    212810.2,
    165671.1,
@@ -1573,7 +1573,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampReed",
   "at": [
    212810.2,
    166126.1,
@@ -1586,7 +1586,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    204128.43,
    165578.77,
@@ -1599,13 +1599,26 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    203670.37,
    166150.08,
    478.8
   ],
   "belongs": "OldKeep.1",
+  "radius": 256,
+  "shadow": false,
+  "flame": false,
+  "light": false
+ },
+ {
+  "key": "ARGThoWallLampBox",
+  "at": [
+   216901.7,
+   167662.6,
+   333.9
+  ],
+  "belongs": "Ulvarys.0",
   "radius": 256,
   "shadow": false,
   "flame": false,
@@ -1625,7 +1638,7 @@
   "light": false
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216257.7,
    168292.6,
@@ -1638,13 +1651,26 @@
   "light": true
  },
  {
-  "key": "ARGThoWallLamp",
+  "key": "ARGThoWallLampBox",
   "at": [
    216656.65,
    168427.9,
    333.9
   ],
   "belongs": "Ulvarys.2",
+  "radius": 256,
+  "shadow": false,
+  "flame": false,
+  "light": true
+ },
+ {
+  "key": "ARGThoWallLampBox",
+  "at": [
+   208189.57,
+   163723.5,
+   333.9
+  ],
+  "belongs": "MerchantHall.0",
   "radius": 256,
   "shadow": false,
   "flame": false,

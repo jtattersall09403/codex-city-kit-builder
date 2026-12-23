@@ -2,7 +2,7 @@
 import math
 import numpy as np
 import shapely as sh
-from shapely.geometry import Polygon
+from shapely.geometry import LineString, Polygon
 from .mesh import Mesh, Face, TILE, inset, normal
 
 
@@ -55,6 +55,32 @@ def panel(m, f, mat, holes=(), h0=None, h1=None, s0=None, s1=None, tint=None):
     flat = np.concatenate(rings); P = f.at(flat[:, 0], flat[:, 1]); i = 0; hs = []
     for r in rings[1:]: hs.append((len(rings[0])+i, len(r))); i += len(r)
     m.poly(mat, P[:4], f.uv(flat[:, 0], flat[:, 1], mat), 1. if tint is None else tint(P), [P[x:x+y] for x, y in hs])
+
+
+def walled(m, f, mat, holes=(), cuts=(), tint=None, sills=(), bare=(), under=None, h0=0., stain=(.80, .75, .68), dado=None):
+    """A wall that shows its age: cut at the given heights so a tint over height is seen, rain under each sill, plaster off to the stone.
+
+    sills: (s0, s1, h, fall) in face metres. bare: outlines where the coat is gone; under is the sheet beneath.
+    dado: (height, colour) of a painted foot with a hard top edge. Every piece shares its corners with its neighbours, so no gap opens.
+    """
+    wall = Polygon([(0, h0), (f.L, h0), (f.L, f.H), (0, f.H)]).difference(sh.union_all([Polygon(o) for o in holes])); lines = [wall.boundary]; dark = {}
+    cuts = sorted({*cuts, *([dado[0]] if dado else [])})
+    for y in cuts:
+        if h0+.1 < y < f.H-.1: lines.append(LineString([(0, y), (f.L, y)]) & wall)
+    for a, b, y, fall in sills:
+        for s, w in ((a+.06, .11), (b-.06, .11)):
+            tip = (s+.03, max(h0+.05, y-fall)); t = LineString([(s-w, y), tip, (s+w, y), (s-w, y)]).union(LineString([(s, y), tip])); lines.append(t & wall); dark[(round(s, 3), round(y, 3))] = 1
+    gone = [Polygon(b) & wall for b in bare]; gone = [g for g in gone if g.geom_type == 'Polygon' and g.area > .05]; lines += [g.boundary for g in gone]; gone_ = sh.union_all(gone) if gone else None
+    for p in sh.get_parts(sh.polygonize([sh.union_all(lines, grid_size=1e-4)])):
+        c = p.representative_point()
+        if p.area < 1e-5 or not wall.contains(c): continue
+        p = sh.orient_polygons(p); off = gone_ is not None and gone_.contains(c); R = [np.array(r.coords)[:-1] for r in (p.exterior, *p.interiors)]; q = np.concatenate(R); P = f.at(q[:, 0], q[:, 1], -.02 if off else 0.); k = under if off else mat
+        C = np.ones((len(q), 3)) if tint is None else np.array(tint(P)); C = C*[.92, .92, .92] if off else C*np.where([(round(x, 3), round(y, 3)) in dark for x, y in q], 1, 0)[:, None]*(np.array(stain)-1)+C
+        if dado and c.y < dado[0] and not off: C = C*dado[1]
+        i = np.cumsum([0]+[len(r) for r in R]); m.poly(k, P[:i[1]], f.uv(q[:, 0], q[:, 1], k), C, [P[a:b] for a, b in zip(i[1:], i[2:])])
+    for g in gone:
+        r = np.array(sh.orient_polygons(g).exterior.coords)
+        for a, b in zip(r, r[1:]): m.quad(mat, f.at(*a), f.at(*b), f.at(*b, -.02), f.at(*a, -.02), None, .8)
 
 
 def ringstrip(m, ring, z0, z1, out, mat, strip, flags=None, col=1., top=True, under=True, back=.0):

@@ -7,7 +7,7 @@ import skins
 from skins import OPEN, TRIM, RELIEF, LEAF, cell
 from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE, planar
-from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes
+from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes
 import plan, shell, walls
 from walls import pylon, crest
 from plan import tidy
@@ -18,7 +18,7 @@ CREAM = np.array([1, .96, .88])
 
 def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=None, skip=(), bands=('wine', 'blue'), parapet=1.0, back='win_amber', fins=True, tint=CREAM, deck='flags', hang=None):
     """A great terrace: leaning wall, rhythm of pointed recesses between fins, painted parapet, open deck."""
-    P = np.asarray(poly, float); n = len(P); top = z1+parapet; foot = z0-.5 if foot is None else foot; H = top-foot; T = inset(P, lean*H)
+    P = np.asarray(poly, float); n = len(P); top = z1+parapet; body = Polygon(P); foot = z0-.5 if foot is None else foot; H = top-foot; T = inset(P, lean*H)
     tc = lambda Q: np.interp(Q[:, 2], [foot, foot+.8, foot+3, top-1, top], [.55, .68, .95, 1, .9])[:, None]*tint
     for i in range(n):
         j = (i+1) % n; F = Face([*P[i], foot], [*P[j], foot], [*T[i], top], [*T[j], top]); holes = []; L = F.L; base = z0-foot
@@ -26,14 +26,16 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
             c = max(1, int((L-1.6)/bay)); h = (z1-z0)*arch[1]; mids = [L/2+(k-(c-1)/2)*(L-1.2)/c for k in range(c)]
             for k, s in enumerate(mids):
                 w = arch[0]; isdoor = door and door[0] == i and abs(door[1]*L-s) == min(abs(door[1]*L-x) for x in mids)
+                if door and door[0] == i and not isdoor and abs(door[1]*L-s) < (w+2.53)/2+.55: continue          # the door has this bay
                 if isdoor: s, w, hh = door[1]*L, 2.2*1.15, max(h, 3.3)
                 else: hh = h
+                if not isdoor and not all(body.contains(Point(F.at(s+g*(w/2+.1), 1., -1.3)[:2])) for g in (-1, 1)): continue          # too thin here for a niche
                 o = outline('pointed', s, base+(0 if isdoor else .55), w, hh, 4); holes.append(o)
                 opening(m, F, o, .55, 'plaster', rect=lambda uv, q=('dark' if isdoor else back): cell(OPEN[q], uv)); band(m, F, o, .24, .1, 'ashlar', (0, .08), skipbase=isdoor)
                 if isdoor and hang is not None: hang.append(dict(piece='DoorGreat', at=F.at(s, base, -.45), yaw=F.yaw(), door=door[2], scale=[2.2, 1, 3.]))
             if fins:
                 for s in [(a+b)/2 for a, b in zip(mids, mids[1:])]: fin(m, F, s, .95, .8, 0, H-1.6, .12, col=np.array([.62, .62, 1, 1]))
-        panel(m, F, 'plaster', holes, tint=tc)
+        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), tc, [(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4])
     dd = []
     if door: i = door[0]; a, b = P[i], P[(i+1) % n]; u = (b-a)/np.hypot(*(b-a)); dd = [(a+(b-a)*door[1], (u[1], -u[0]), 2.6, z0, 3.5, 1.2)]
     collide.prism(m, P, foot, z1, lean, dd)
@@ -125,7 +127,7 @@ def shrine(name, l):
     k = min(range(len(P)), key=lambda i: Polygon([P[i], P[(i+1) % len(P)], P[(i+1) % len(P)]+.001]).distance(Point(q))); a, b = P[k], P[(k+1) % len(P)]; t = float((q-a) @ (b-a)/((b-a) @ (b-a)))
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
-    grand(m, P, z0, top, .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
+    grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
     if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); m.add(crown(1.9, 5.6, seg=12), (-17.6, -53.4, top))
     if name == 'SaintRorisReturn1': m.add(crown(5.6, 14.0), (-24.6, -30.0, top)); m.add(crown(2.9, 8.4, seg=12), (-33.4, -30.6, top))
     if name == 'ConclaveOne': m.add(crown(3.1, 9., seg=14), (-43.4, -43.4, top))

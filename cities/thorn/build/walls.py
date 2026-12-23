@@ -144,7 +144,7 @@ def build():
         if min(np.hypot(*(p-g)) for g in gates.values()) < 7.5: continue
         a, b = by.get(i-1 if i else n-1), by.get(i); c = [x for x in (a, b) if x]
         if not c: continue
-        crest_ = max(x['crest'] for x in c); foot = min(x['foot'] for x in c)-.4; H = math.ceil((crest_+3.4-foot)*2)/2; no = sum(x['n'] for x in c); no = no/np.hypot(*no); name = f'WallPylon{int(H*10)}'
+        crest_ = max(x['crest'] for x in c); foot = min(x['foot'] for x in c)-.4; H = float(math.ceil(crest_+3.4-foot)); no = sum(x['n'] for x in c); no = no/np.hypot(*no); name = f'WallPylon{int(H*10)}'
         if name not in out: out[name] = pylon(6.4, 6.0, H, .70); out[name].solid((0, 0, H/2), (5.6, 5.2, H))
         q = p-no*1.6; refs.append((name, (*q, foot), math.atan2(no[1], no[0])+math.pi/2, 1.))
     for k, g in GATES.items():

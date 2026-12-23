@@ -9,14 +9,15 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - The stone market and its low quay, the stilt row, the grain yard, the island with its quays, cranes and houses, and the bridge with stairs down to the stilt deck.
 - Fort Thornmoth on its western rise, the toll road, the south road and the flooded rice beds cut into the land.
 - Walkable collision on every street, stair, deck and bridge. `build/walk.py` reaches 133 of 133 doors from the south gate and every named standing point (`walk.json`). This is a check on the collision geometry, not a walk in the game.
-- Far models for the 199 pieces over 512 units, 64 occlusion planes, 163 lamps of which 76 cast light.
+- Far models for the 196 pieces over 512 units, 64 occlusion planes, 165 lamps of which 77 cast light.
 - What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen to board, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, Llaros Seloth's two lanterns and name board, the field shelter, the toll bar, the fort's jetty, and 65 named points in `draft/spots.json`. `serves` is on every building and open space.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
+- Doors told apart by who lives there (temple, merchant, workshop, old Barsaebic, poor, plank), four wall lamps, painted wall feet, rain runs and bare patches, climbers with a woody foot, treads of long stones, and Thorn's own harbour crane.
 
 ## Checks
 
 - Models are written by `kits/core/lite/nif.py`, which reads each file back. skyrim-argonia's collision reader opens all of them.
-- Surfaces that face away from the player: 0.12 percent of what is seen from the streets, from 1.8 before (`build/faces.py`).
+- Surfaces that face away from the player: 0.13 percent of what is seen from the streets, from 1.5 before the repair step (`build/faces.py`).
 - `tests/test_thorn_light.py` holds the hand-over to `buildings.json`, the land limits and the counts.
 - Every open space was looked at from eye height (`build/tour.py`); the pictures are in `progress/gallery/`.
 
