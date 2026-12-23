@@ -54,7 +54,7 @@ def fit(r, b, *, windows=True, doors=True, storey=0, shift=(0, 0)):
                 taken |= {(*p, d) for p in run}
                 if kind == 'door':
                     r.mark(i, j, d, 'door', n=2, **({'w': q['clear_width'], 'h': q['clear_height']} if q['leaves'] == 1 else {'w': q['clear_width'], 'h': q['clear_height']}))
-                    r.doors.append(dict(wall=q['wall'], centre=q['centre'], yaw=q['yaw'], leaves=q['leaves']))
+                    r.doors.append(dict(id=q['id'], hinge=q['hinge'], at=[i, j, d], wall=q['wall'], centre=q['centre'], yaw=q['yaw'], leaves=q['leaves']))
                 else:
                     r.mark(i, j, d, 'light', 'lattice' if wide else 'slot', n=n, w=round(min(q['width'], n * U - .30), 2), z0=round(q['sill'] - zf, 2), h=round(q['head'] - q['sill'], 2))
                 break

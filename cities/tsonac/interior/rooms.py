@@ -91,6 +91,13 @@ def lamps(r):
             r.put('bowl', (), x / U, y / U, z)
 
 
+def above(u, dx=0, dy=0):
+    """The upper storey's own windows, then its shell."""
+    b = B[u.name]
+    fit(u, b, doors=False, storey=1, shift=(dx, dy))
+    u.shell()
+
+
 def start(r, **k):
     """Doors and windows from the record, then the shell."""
     fit(r, B[r.name], **k)
@@ -299,7 +306,7 @@ CCCCCCCCCDDDD
     r.use('store', .1, .1, 1.8, 1, 'n', who='the mason', id='tool-chest')
     r.bare(12, 5, 'e', 2, 'chisels and lines')
     u.mark(8, 1, 'e', 'opening', n=2, kind='arch')
-    u.shell()
+    above(u, 4, 0)
     u.fit('oven', (1.2,), 2, 4, 'n', dx=.5)
     u.berth(6, 4, 'n', .5)
     u.free('screen', (1,), 6.3, 3.95, 90)
@@ -385,7 +392,7 @@ AAAAAAA
     r.fit('bench', (2,), 1, 0, 's', dx=0, d=.62, h=.82)
     r.use('eat', 2.4, 1.4, 3.8, 2.4, 's', h=.8, who='the household', id='table')
     r.use('store', 6.0, .1, 6.9, 1.3, 'w', who='the household', id='food-and-fuel')
-    u.shell()
+    above(u)
     u.berth(0, 1, 'w', -.9)
     u.use('sleep', 3.4, .1, 5.4, 1, 'n', h=.6, who='kin', id='second-bed')
     u.use('store', 1.9, .1, 3.1, .9, 'n', who='Gam-Meesh', id='clothes')
@@ -616,7 +623,7 @@ BBBBBBBB
     r.use('eat', 6.8, 3.3, 8.4, 4.2, 'n', h=.8, who='guards’ families', id='long-table')
     r.bare(0, 4, 'w', 1, 'route cords')
     u.mark(3, 3, 'e', 'opening', n=2, w=1.22, h=2.2)
-    u.shell()
+    above(u)
     u.berth(0, 3, 'w', -.6)
     u.berth(5, 4, 'n', .55)
     u.fit('bench', (2,), 7, 2, 's', dx=0, out=.17)
@@ -658,7 +665,7 @@ WWWWDDDD
     r.bare(9, 6, 'e', 1, 'smoked fish')
     u.mark(3, 5, 'e', 'opening', n=2, w=1.22, h=2.2)
     u.mark(3, 2, 'e', 'opening', n=2, w=1.22, h=2.2)
-    u.shell()
+    above(u)
     u.berth(5, 6, 'n', .5)
     u.berth(6, 0, 's', -.85)
     u.use('store', 7, 3.3, 7.9, 4.5, 'w', who='the renter', id='rental-chest')
@@ -898,7 +905,8 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     r.use('sit', 1.0, 6.6, 1.9, 9.4, 'e', h=1., who='the elders', id='elders-dais')
     r.use('petition', 18.6, 7, 20.6, 9, 'e', h=.2, fill=0, who='petitioners', id='petition-stand')
     r.bare(0, 7, 'w', 2, 'council banner')
-    r.doors = [dict(wall='E', leaves=2)]
+    q = B['Xanmeer']['doors'][0]
+    r.doors = [dict(id=q['id'], hinge=q['hinge'], at=[23, 8, 'e'], wall='E', centre=q['centre'], yaw=q['yaw'], leaves=2)]
     eye(r, 'door', 22.4, 8, 6, 8)
     eye(r, 'floor', 7.2, 5, 17, 13, tz=1.9)
     eye(r, 'study', 3.4, 4.6, 16, 11.5, z=1.5, tz=1.5)
