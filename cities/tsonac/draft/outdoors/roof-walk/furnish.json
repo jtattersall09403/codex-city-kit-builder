@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b504592831df5019c7",
+ "from": "d8f064bb93cc0b117de28d38d51b3c7e",
  "space": "roof-walk",
  "faults": 0,
  "in_refs": [
@@ -73,15 +73,13 @@
    "piece": "trade table",
    "role": "table",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.6
+    "fills": "cook-table-spot"
    },
    "owner": "the cook row",
    "why": "the shared cooking spills out here",
    "pose": [
-    -7.81,
-    -4.504,
+    7.31,
+    -4.19,
     0.0,
     3.1416
    ],
@@ -131,7 +129,7 @@
    },
    "why": "a place at supper",
    "pose": [
-    13.401,
+    13.405,
     -3.44,
     0.0,
     1.5708
@@ -149,7 +147,7 @@
    },
    "why": "a place at supper",
    "pose": [
-    15.022,
+    15.015,
     -3.44,
     0.0,
     4.7124
@@ -182,8 +180,8 @@
    "owner": "the cook row",
    "why": "kept by the cook row",
    "pose": [
-    9.597,
-    -4.605,
+    19.101,
+    -4.603,
     0.0,
     3.1416
    ],
@@ -201,12 +199,35 @@
    "owner": "the quarry porters",
    "why": "the porters' washing",
    "pose": [
-    3.465,
-    -3.927,
+    3.318,
+    -3.981,
     0.0,
     3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "tan-frame",
+   "piece": "hide frame",
+   "role": "station",
+   "put": {
+    "against": "e",
+    "in": "zone:B",
+    "along": 0.5,
+    "off": 0.2
+   },
+   "user": "the hunters",
+   "serves": [
+    "tanning"
+   ],
+   "why": "hides are scraped and stretched here",
+   "pose": [
+    21.738,
+    2.297,
+    0.0,
+    4.7124
+   ],
+   "form": "Black Marsh.esm:1DE970"
   },
   {
    "id": "tan-barrel",
@@ -303,23 +324,6 @@
    "why": "everyone's way home"
   }
  ],
- "awaiting": [
-  {
-   "id": "tan-frame",
-   "piece": "hide frame",
-   "role": "station",
-   "put": {
-    "against": "e",
-    "in": "zone:B",
-    "along": 0.5,
-    "off": 0.2
-   },
-   "user": "the hunters",
-   "serves": [
-    "tanning"
-   ],
-   "why": "hides are scraped and stretched here"
-  }
- ],
- "table": "c0dc935bdfa1"
+ "awaiting": [],
+ "table": "00162121f402"
 }

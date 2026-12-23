@@ -18,14 +18,14 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | --- | --- | --- | --- |
 | Timber: boards, beams, cut ends | `kits/core/sheets/wood.py`, `timber(Wood(...))` | Gideon's growth rings, knots and drying cracks were the most convincing of five attempts ([compared](images/materials/compare-wood.jpg)). Here they share one sheet, so a timber house is one draw | 1 sheet of 1024, 6 to 17 s to paint |
 | Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs. [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 14 to 21 s |
-| Plaster and limewash | `plaster(Plaster(...))` in the same file | Close grain and a slow change of tone. Large worn patches with hard edges are what makes a wall read as blotchy: put big stains in vertex colour instead ([compared](images/materials/compare-plaster.jpg)). [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 10 to 12 s |
-| Iron, bronze, brass, lead | `kits/core/sheets/metal.py`, `pair(IRON, BRONZE)`, with `metal.LOOK` for the game's file | Metal is read by how it takes light. See "What makes metal read as metal" below. Two metals share one sheet, each with an open face, a strap and a bar whose edges are painted, and a rubbed strip for rivets and hooks. [Three cities](images/materials/recipe-metal.jpg) | 1 sheet of 1024, 2 to 4 s |
+| Plaster, limewash, daub | `kits/core/sheets/plaster.py`, `plaster(Plaster(...))`, laid with `parts.walled(..., lay=Lay(face, mat))`; `decals(...)` for plaster that has fallen, laid with `parts.mark` | It builds the wall in the order a plasterer does (stone, brick, laths or mud, then a rough coat, then washes) and lets weather take it off again. You set each of those, the tool, the cracks, the rain and the damp. See "A plastered wall is painted as a wall" below. [Three cities](images/materials/recipe-plaster.jpg) | 1 sheet of 2048, 14 to 18 s, and 1 cut-out sheet of 1024 for the whole city |
+| Iron, bronze, brass, lead | `kits/core/sheets/metal.py`, `pair(IRON, BRONZE)` (also `LEAD` and `GILT`, gold leaf), with `metal.LOOK` for the game's file | Metal is read by how it takes light. See "What makes metal read as metal" below. Two metals share one sheet, each with an open face, a strap and a bar whose edges are painted, and a rubbed strip for rivets and hooks. [Three cities](images/materials/recipe-metal.jpg) | 1 sheet of 1024, 2 to 4 s |
 | Straps, strap hinges, rivets, drop rings | `kits/core/lite/ironwork.py` | Laid on the work with a thickness that shows, and ending in a shape you must give it. `tools/ironwork_proof.py` shows three doors, three lamps and their chains | 466 triangles a hinge with five rivets, most of them in its rolled eye |
 | Thatch, reed, matting, wicker, rope, bark | `kits/core/sheets/fibre.py`, `fibre(Fibre(...))` | Every strand is its own, in one sheet with a row for each. [Three cities](images/materials/recipe-fibre.jpg) | 1 sheet of 1024, 1 to 3 s |
 | Roof tiles, scales, slates | `kits/core/sheets/roof.py`, `roof(Roof(...))` | Four shapes, with glaze, broken tiles and moss in the laps. [Three cities](images/materials/recipe-roof.jpg) | 1 sheet of 1024, 1 to 2 s |
-| Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Five patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night. [Three cities](images/materials/recipe-glass.jpg) | 1 sheet with its light, 1 to 4 s |
-| Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, with colour carried under the cut so no pale rim shows. [Three cities](images/materials/recipe-cloth.jpg) | 1 cut-out sheet, 1 to 2 s |
-| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, so all of a street's green is one draw. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
+| Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Six patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night. `four(...)` puts four windows on one sheet. [Three cities](images/materials/recipe-glass.jpg) | 1 sheet with its light, 1 to 4 s |
+| Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, bands of woven pattern (`rich`, from Thorn), with colour carried under the cut so no pale rim shows. [Three cities](images/materials/recipe-cloth.jpg) | 1 cut-out sheet, 1 to 2 s |
+| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, chosen from ten with `plants`, so all of a street's green is one draw. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
 | Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 48 a turn of `lashing` for close work or 16 a turn of `turns` for the rest, 18 a pin's head |
 | Cranes, wells, winches, wheels, pulleys | `kits/core/lite/hoist.py` | A rope that meets each wheel at a tangent and runs round it ([the cranes](images/materials/cranes.jpg)) | 4,000 to 9,000 triangles a crane |
 | Damp, rain runs, soot, moss, tide lines, sun | `kits/core/lite/weather.py`, `apply` | Written into vertex colour from your climate, so it adds no texture and no draw. `depth` makes the whole pass lighter or heavier. [Three cities](images/materials/recipe-weather.jpg) | Seconds |
@@ -62,7 +62,7 @@ We stood a wall and four posts of ours beside Skyrim's own, in one light. Ours w
 | --- | --- | --- | --- | --- | --- | --- |
 | Stone | .41 | .13 to .15 | .28 | .19 to .24 | 65 | 72 to 162 |
 | Wood | .40 | .21 to .26 | .27 | .08 to .12 | 70 | 50 to 102 |
-| Plaster | .25 | .04 to .09 | .19 | .05 to .16 | 138 | 159 to 213 |
+| Plaster | .26 | .04 to .09 | .21 | .05 to .16 | 142 | 159 to 213 |
 
 Contrast is how far the brightness strays from its average. Relief is how far the normals lean. The middle tone runs from 0 to 255.
 
@@ -86,6 +86,32 @@ Contrast is how far the brightness strays from its average. Relief is how far th
 - **Let the weather cross the joints.** `stain` lays patches a metre or two wide straight across the blocks.
 
 A pale city is still a pale city. Get its paleness from its hue and from its plaster, and let the game's sun do the rest.
+
+## A plastered wall is painted as a wall
+
+This holds for every sheet that covers a whole thing from edge to edge: **find out how much of the thing one sheet covers, and paint that much of it, with its top and its foot.** A sheet painted as a swatch, to be laid anyhow, can only hold what is true everywhere. That leaves grain and blotches, which is what made our plaster look basic.
+
+We measured Skyrim's plaster sheets and the walls of 22 of its buildings.
+
+| What | Skyrim | What our recipe does |
+| --- | --- | --- |
+| How a sheet lies | The top row is at the eaves and the last row at the foot, on 15 of 15 walls in Whiterun. 51 of 55 in Solitude start at the eaves | `Lay` does the same at any height. A tall wall repeats only the middle |
+| Size of one repeat | 2.7 to 3.7 m | 4 m, stretched to at most 1.45 times |
+| What is on it | Rain drawn down from the eaves, damp and moss at the foot, cracks, old coats | `runs`, `damp`, `moss`, `cracks`, `washes`, `flaked` |
+| Plaster that has fallen | A second, cut-out sheet laid on the wall, 3 to 55 square metres on a building, on 4 of 7 in Whiterun | `decals` and `mark`: two triangles each, no hole cut in the wall |
+| Triangles | 3 to 17 a square metre of wall | Thorn's city came out 11,000 lighter, because no loss is cut into the mesh |
+| Slope of the bumps at 12 to 40, 40 to 120 and 120 to 400 mm | .24 to .28, .14 to .20, .05 to .10 | Raised to that by `develop` |
+
+How to use it:
+
+1. **Decide what the wall is made of first** (`beneath`), and give it the colours of your own stone or brick. It is what shows wherever the plaster fails, so it tells one city from another better than the colour of the wash does.
+2. **Set the shares low.** Each is a share of the area. `flaked=.05` and `fallen=.003` is a well kept town and `flaked=.12` with `fallen=.04` a poor quarter. Fallen plaster in the main sheet comes round again on each repeat, so put most of it in the `decals`.
+3. **Lay the marks where a wall is weak**: a `crack` from the corner of a window, a `foot` where the ground is wet, a `patch` or `scar` on about four walls in ten. Turn and scale each. Tint it as the wall behind it is tinted.
+4. **A storey that stands on another has no foot, and one under a floor has no eaves**: `Lay(..., ground=False)` and `Lay(..., crest=False)`. Indoors set `runs` and `damp` to 0, and the sheet may then be laid anyhow.
+5. **Vertex colour is for what belongs to one building**: the run below this sill, the soot over this hearth, the painted foot of this wall, the dark in this corner.
+6. **Do not paint soft brown clouds.** Skyrim has none. They are what a wall gets when its painter had nothing to say, and from across a street they read as mould.
+
+[Two of Thorn's walls, before and now](images/materials/plaster-before-and-now.jpg), in Thorn's own colours.
 
 ## What makes metal read as metal
 
@@ -118,7 +144,7 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Green runs down in the game's normal maps.** Measured on 271 of Skyrim's own: 242 run down, 23 up, and 6 could not be told. Blender wants the opposite. A sheet packed the wrong way is lit from below and every joint stands out like a ridge. `dds.pack` now measures which way your folder was painted and turns it for you. It stops if a folder mixes the two.
 * **Rain runs go down the wall.** In `field.noise`, a `stretch` above 1 draws marks up and down, and one below 1 draws them sideways. Look at the sheet on an upright wall before you trust it.
 * **An even dark outline round every stone reads as a cartoon.** Vary the joint's width, let some stones touch, and break the corners.
-* **Put weather in vertex colour where it belongs to the building.** Damp at the foot, soot over a hearth and a run below a sill all have a place, and a tiling sheet does not know it. Put only what is true of every metre in the sheet: grain, pores, small chips.
+* **Put weather in the sheet if the sheet knows where it is, and in vertex colour if only the building knows.** Rain from the eaves and damp at the foot belong to every wall, so a sheet laid from eaves to foot carries them. Soot over a hearth and a run below a sill belong to one place. A sheet that repeats both ways holds only grain, pores and small chips.
 * **Leaves that look black are lit from one side only.** Let the material pass light through in the render, and point leaf normals up and outward from the plant.
 * **Repeat shows at a distance before it shows up close.** Look at any sheet laid three by three before using it. One strong mark, such as a crack or a white stone, gives the repeat away.
 * **Do not judge brightness or window glow in our renders.** Judge shape, material and proportion here. Light is judged in the game.

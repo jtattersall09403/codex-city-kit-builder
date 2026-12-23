@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5117fce7786b76f71",
+ "from": "d8f064bb93cc0b1170d5b1359719d6f9",
  "space": "quay",
  "faults": 0,
  "in_refs": [
@@ -49,7 +49,7 @@
    "why": "bound for Thorn",
    "pose": [
     -0.032,
-    -4.679,
+    -4.666,
     0.0,
     3.1416
    ],
@@ -71,7 +71,7 @@
    "why": "bound for Thorn",
    "pose": [
     0.741,
-    -4.557,
+    -4.553,
     0.0,
     3.1416
    ],
@@ -87,8 +87,8 @@
    "owner": "the sap-seller",
    "why": "sap for people about to leave",
    "pose": [
-    -3.226,
-    -4.646,
+    -3.225,
+    -4.65,
     0.0,
     3.1416
    ],
@@ -108,8 +108,8 @@
    "owner": "the sap-seller",
    "why": "sap",
    "pose": [
-    -2.87,
-    -4.646,
+    -2.869,
+    -4.65,
     0.31,
     3.1416
    ],
@@ -130,8 +130,8 @@
    "owner": "the sap-seller",
    "why": "sap",
    "pose": [
-    -3.464,
-    -4.645,
+    -3.463,
+    -4.649,
     0.31,
     3.6652
    ],
@@ -283,8 +283,8 @@
    "owner": "the raft crews",
    "why": "for mending the raft's roof",
    "pose": [
-    3.652,
-    -15.478,
+    3.656,
+    -15.477,
     0.0,
     3.1416
    ],
@@ -303,7 +303,7 @@
    "why": "the catch",
    "pose": [
     3.16,
-    -13.306,
+    -13.296,
     0.0,
     1.5708
    ],
@@ -359,7 +359,7 @@
    "why": "for passengers",
    "pose": [
     0.16,
-    2.704,
+    2.695,
     0.0,
     1.5708
    ],
@@ -378,7 +378,7 @@
    "why": "somebody's things",
    "pose": [
     0.16,
-    4.475,
+    4.478,
     0.0,
     1.5708
    ],
@@ -469,19 +469,6 @@
    "why": "left empty: later in the story a carter sets up here"
   }
  ],
- "awaiting": [
-  {
-   "id": "net-frame",
-   "piece": "fish frame",
-   "role": "store",
-   "put": {
-    "against": "w",
-    "in": "zone:D",
-    "along": 0.5
-   },
-   "owner": "the fishers",
-   "why": "nets and fish hung together"
-  }
- ],
- "table": "c0dc935bdfa1"
+ "awaiting": [],
+ "table": "00162121f402"
 }

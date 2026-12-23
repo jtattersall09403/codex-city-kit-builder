@@ -117,9 +117,10 @@ def stones():
     would not lift, pecked with hammer stones, never squared to a line; moss in the joints and rain down the face."""
     from sheets.masonry import Stone, of
     w = Stone(base=(150, 137, 110), pale=(178, 166, 136), joint=(48, 43, 32), others=(((126, 113, 86), .28), ((176, 158, 122), .16), ((134, 128, 110), .12)), grain='rock_08', high=(.40, .72), long=(.50, 1.50), split=.30,
-              gap=.016, deep=.022, proud=.010, tilt=.007, rough=.0050, corner=.040, crooked=.010, chips=.42, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
+              gap=.016, deep=.022, proud=.010, tilt=.007, rough=.0050, corner=.024, crooked=.010, chips=.52, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
     return dict(wall=w, wallwet=of(w, base=(112, 106, 84), pale=(142, 138, 112), others=(((96, 90, 70), .3), ((132, 124, 98), .15)), moss=.62, runs=1., wet=.35, seed=2),
-                flags=of(w, lay='slabs', slabs=26, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(146, 136, 113), split=0, tool='none', gap=.022, deep=.014, proud=.004, tilt=.003, rough=.0030, corner=.03, vary=.42, moss=.24, runs=0, wet=1., worn=.45, seed=3),
+                flags=of(w, lay='slabs', slabs=44, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(134, 125, 103), joint=(74, 70, 46), split=0, tooled=.6, crooked=.005, gap=.012, deep=.012, proud=.006,
+                         belly=.003, tilt=.005, rough=.0062, corner=.012, chips=.75, vary=.42, moss=.42, mosscolour=(78, 86, 44), runs=0, wet=.6, worn=.18, seed=3),
                 roof=of(w, lay='slabs', slabs=22, base=(130, 119, 97), others=(((120, 110, 90), .3),), pale=(160, 150, 124), split=0, tool='none', gap=.016, deep=.010, proud=.003, tilt=.002, rough=.0030, corner=.03, vary=.5, moss=.42, runs=0, wet=.25, worn=0, seed=4))
 
 
@@ -302,17 +303,21 @@ def trim(out, n=2048):
     m = int(round(_ROWS['stair'] * k))
     big, mid, fine = noise(n, 1.8, 161, 1, 20)[:m], noise(n, 1.4, 162, 8, 180)[:m], noise(n, .8, 163, 60)[:m]
     y = np.arange(m)[:, None] / k                 # 0..0.29 tread from back to nosing, then riser
-    h = mid * .0022 + fine * .0007 + big * .002
-    c = np.array((176, 170, 154.)) * (1 + .09 * big + .06 * mid + .045 * fine)[..., None]
+    # the same quarry as the walls, rubbed paler where feet fall; each stone of a step its own tone
+    d, gh = grain(m, n, 161)
+    h = mid * .0022 + fine * .0008 + big * .002 + gh * .0024
+    c = STONE * 1.04 * (1 + .07 * big + .07 * mid + .045 * fine)[..., None] * (d ** .95)[..., None]
+    joints, tones = [.42, 1.32, 2.02, 3.07, 3.87], np.random.default_rng(16).uniform(.84, 1.12, 5)
+    x_ = np.arange(n) / k
+    c = c * tones[np.searchsorted(joints, x_) % 5][None, :, None]
     nose = np.exp(-((y - .28) / .028) ** 2)
     c = mix(c, PALE * 1.05, (nose * sat(.65 + .3 * mid)) * .55)
     back = np.exp(-(y / .05) ** 2) + np.exp(-((y - .47) / .035) ** 2)
     c = mix(c, DARK * .8, sat(back * .62))
     c = mix(c, MOSS * .95, sat(back * .8 + .3 * big - .35) * .7)
-    under = step(.292, .33, y) * (1 - step(.33, .40, y))
-    c = c * (1 - .20 * under)[..., None]
-    for x in np.cumsum([.4, .9, .7, 1.05, .8]):      # each step its own run of stones
-        x += .02
+    under = step(.286, .315, y)                      # the riser stands in its own nosing's shade, or a flight reads as a ramp from afar
+    c = c * (1 - .42 * under * (1 - .45 * step(.33, .46, y)))[..., None]
+    for x in joints:                                 # each step its own run of stones
         i = int((x % 4) * k)
         c[:, i - 2:i + 2] *= .5
         h[:, i - 2:i + 2] -= .01
@@ -626,16 +631,16 @@ def hides(out, n=1024):
         spine = np.exp(-(np.abs(x + .012 * big[s]) / .055) ** 1.3) * step(.05, .15, y)
         ribs = np.sin((y * 34 + abs(x) * 9 + .5 * big[s])) * np.exp(-((y - .47) / .17) ** 2) * step(.05, .12, abs(x)) * (1 - step(.24, .32, abs(x)))
         flank = np.exp(-((abs(x) - .24) / .07) ** 2) * np.exp(-((y - .42) / .2) ** 2)
-        base = np.array((158, 116, 74.)) if k == 0 else np.array((142, 110, 80.))
-        c = base * (1 + .16 * big[s] + .13 * mid[s] + .06 * fine[s] + .06 * ribs)[..., None]
-        c = mix(c, np.array((74, 47, 29.)), sat(.80 * spine + .22 * step(.4, 1.5, big[s])))
+        base = np.array((186, 148, 104.)) if k == 0 else np.array((170, 142, 108.))
+        c = base * (1 + .09 * big[s] + .05 * mid[s] + .035 * fine[s] + .05 * ribs)[..., None]
+        c = mix(c, np.array((112, 76, 48.)), sat(.62 * spine + .12 * step(.4, 1.5, big[s])))
         c = mix(c, np.array((205, 172, 122.)), sat(.55 * flank * (1 + .5 * mid[s])))
         edge = 1 - step(.0, .020, d)
         c = mix(c, np.array((66, 44, 28.)) * (1 + .3 * fine[s])[..., None], sat(edge * .85))         # hair left at the rim
-        h = .010 * (1 - np.exp(-d / .012)) * -1 + .004 * ribs + .003 * mid[s] + .0008 * fine[s] + .006 * spine
+        h = .010 * (1 - np.exp(-d / .012)) * -1 * .5 + .0018 * ribs + .0006 * mid[s] + .0004 * fine[s] + .002 * spine
         for py, px in ((.04, .36), (.055, -.36), (.745, .42), (.75, -.42), (.13, .36), (.13, -.36), (.50, .345), (.50, -.345), (.95, .06), (.95, -.06)):
             q = np.hypot((x - px) * .5, y - py)
-            h -= .006 * np.exp(-(q / .010) ** 2)
+            h -= .003 * np.exp(-(q / .010) ** 2)
             c = mix(c, np.array((38, 26, 18.)), np.exp(-(q / .0055) ** 4) * .9)
             c = c * (1 + .14 * np.exp(-(q / .03) ** 2))[..., None]
         C[s], H[s], A[s] = c, h, ragged

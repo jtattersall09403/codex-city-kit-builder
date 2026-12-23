@@ -623,17 +623,33 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
 
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
-    n = 1 if m.lod else max(2, round((x1 - x0) / 1.1))
+    """A striped sheet from a wall to a front rail. It hangs slack between its ties, and its front falls over the rail in worn scallops."""
+    from worn import sheet, tube
+    L, r = x1 - x0, m.r
+    bays = max(1, round(L / 1.25))
+    nu, nv = (bays, 2) if m.lod else (bays * 6, 5)
     v0 = 1 / 3 if green else 0.
-    for i in range(n):
-        a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-        for (ya, za, va), (yb, zb, vb) in (((0, 0, 0), (-out * .5, -drop * .5, .22)), ((-out * .5, -drop * .5, .22), (-out, -drop, .44)), ((-out, -drop, .44), (-out - .02, -drop - .2, .49))):
-            # the cloth lies on its poles at the four edges and hangs between them
-            low = lambda j, y: 0. if m.lod else -.15 * (0 if j in (0, n) else 1 if j % 2 else .45) * (1 if y == -out * .5 else .12 if y < 0 else 0)
-            p = [E.at(a, yb, z + zb + low(i, yb)), E.at(b, yb, z + zb + low(i + 1, yb)), E.at(b, ya, z + za + low(i + 1, ya)), E.at(a, ya, z + za + low(i, ya))]
-            uv = [(a / 1.5, v0 + vb * .66), (b / 1.5, v0 + vb * .66), (b / 1.5, v0 + va * .66 + .003), (a / 1.5, v0 + va * .66 + .003)]
-            m.poly('cloth', p, uv)
-            m.poly('cloth', p[::-1], uv[::-1], rgb=.6)
+    seams = [r.uniform(.75, 1.2) for _ in range(bays)]
+    fall = [r.uniform(-.02, .02) for _ in range(nu + 1)]
+    G, V_ = [], []
+    for j in range(nv + 1):
+        t = j / nv
+        row = []
+        for i in range(nu + 1):
+            u = i / nu * bays; b = min(int(u), bays - 1); q = u - b
+            slack = 0 if m.lod else (.15 * sin(pi * t) + .028 * t) * seams[b] * sin(pi * q) ** 1.3 + .02 * sin(pi * t) * sin(3 * u + 5 * t)
+            pull = 0 if m.lod or j < nv else .035 * sin(pi * q)
+            row.append(E.at(x0 + L * i / nu, -out * t + pull, z - drop * t - slack - (.05 * sin(pi * t) if not m.lod else 0)))
+        G.append(row); V_.append(.44 * t)
+    under = .6
+    uv = lambda i, j: ((x0 + L * i / nu) / 1.5, v0 + V_[j] * .66 + .003)
+    sheet(m, 'cloth', G, uv, 1., under)
+    k = 1 if m.lod else 2                                   # the fall over the rail
+    F_ = [[p + E.A @ (0, -.03 - .03 * s * (1 + sin(1.9 * i)), 0) - Z * s * (.13 + .13 * (abs(sin(pi * i / nu * bays * 1.5)) ** .6 if not m.lod else .7) + fall[i]) for i, p in enumerate(G[-1])] for s in np.linspace(0, 1, k + 1)]
+    sheet(m, 'cloth', F_, lambda i, j: ((x0 + L * i / nu) / 1.5, v0 + (.44 + .05 * j / k) * .66), .96, under)
+    if not m.lod:                                           # rolled edges at the wall and down both sides
+        for P in ([q[0] for q in G], [q[-1] for q in G]):
+            tube(m, 'cloth', P, .016, lambda L_, q: (L_ / 1.5, v0 + .02 + q * .03), 4, .8)
     if posts:
         for x in (x0 + .06, x1 - .06):
             q = E.at(x, -out + .05, z - drop - 2.35)

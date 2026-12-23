@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b57058a53d9f5fa830",
+ "from": "d8f064bb93cc0b11cb4d5cba058af347",
  "space": "council-walk",
  "faults": 0,
  "in_refs": [
@@ -21,8 +21,8 @@
    "owner": "the elders",
    "why": "the elders' kitchens cut from it",
    "pose": [
-    9.764,
-    2.349,
+    9.74,
+    2.347,
     -0.0,
     0.0
    ],
@@ -40,8 +40,8 @@
    "owner": "the elders",
    "why": "the elders' kitchens cut from it",
    "pose": [
-    2.065,
-    -2.323,
+    2.086,
+    -2.321,
     -0.0,
     3.1416
    ],
@@ -58,7 +58,7 @@
    },
    "why": "petitioners leave something before they climb",
    "pose": [
-    0.505,
+    0.509,
     -2.096,
     -0.0,
     3.1416
@@ -93,7 +93,7 @@
    "owner": "the council",
    "why": "water for people who wait",
    "pose": [
-    3.144,
+    3.153,
     2.1,
     0.0,
     0.0
@@ -114,7 +114,7 @@
    "owner": "the council",
    "why": "drinking water",
    "pose": [
-    2.907,
+    2.916,
     2.1,
     0.31,
     0.0
@@ -130,5 +130,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

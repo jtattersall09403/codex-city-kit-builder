@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b550398c0424aca2ed",
+ "from": "d8f064bb93cc0b11d5429da6cff83793",
  "space": "hist-square",
  "faults": 0,
  "in_refs": [
@@ -86,7 +86,7 @@
    ],
    "why": "the board players",
    "pose": [
-    8.421,
+    8.425,
     -6.93,
     -0.0,
     1.5708
@@ -107,7 +107,7 @@
    ],
    "why": "the board players",
    "pose": [
-    10.042,
+    10.035,
     -6.93,
     -0.0,
     4.7124
@@ -127,7 +127,7 @@
    "why": "whoever is telling them how to play",
    "pose": [
     9.23,
-    -6.121,
+    -6.124,
     -0.0,
     0.0
    ],
@@ -158,7 +158,7 @@
    },
    "why": "where people kneel to speak to the Hist",
    "pose": [
-    11.357,
+    11.351,
     3.57,
     -0.0,
     4.7124
@@ -177,8 +177,8 @@
    "owner": "the charm seller",
    "why": "charms sold to people who have come to see the Hist",
    "pose": [
-    3.386,
-    -11.896,
+    3.368,
+    -11.856,
     -0.0,
     3.1416
    ],
@@ -216,7 +216,7 @@
    "why": "the rest of the stock",
    "pose": [
     4.595,
-    -11.896,
+    -11.856,
     -0.0,
     3.1416
    ],
@@ -295,8 +295,8 @@
    "owner": "the tree-minders",
    "why": "kept by the pupils",
    "pose": [
-    17.867,
-    6.037,
+    17.858,
+    9.145,
     -0.0,
     4.7124
    ],
@@ -314,8 +314,8 @@
    "owner": "the tree-minders",
    "why": "kept by the pupils",
    "pose": [
-    -15.525,
-    20.248,
+    -15.544,
+    20.246,
     -0.0,
     0.0
    ],
@@ -370,7 +370,7 @@
    "why": "sap for the hall",
    "pose": [
     -1.828,
-    -12.874,
+    -12.877,
     -0.0,
     3.1416
    ],
@@ -385,5 +385,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

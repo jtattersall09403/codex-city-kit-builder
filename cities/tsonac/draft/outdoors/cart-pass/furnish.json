@@ -1,12 +1,11 @@
 {
- "from": "ae7905822640e1b535d8f4653625ef64",
+ "from": "d8f064bb93cc0b115acf978194e6ef1b",
  "space": "cart-pass",
  "faults": 0,
  "in_refs": [
   "pass-cart-2",
   "pass-timber",
   "pass-bench",
-  "pass-tray",
   "pass-hide-table",
   "pass-mats"
  ],
@@ -40,7 +39,7 @@
    "why": "ash and ironwood for wheels",
    "pose": [
     -4.53,
-    -3.04,
+    -2.84,
     -0.0,
     3.1416
    ],
@@ -78,26 +77,6 @@
    "why": "an axe and wedges"
   },
   {
-   "id": "pass-tray",
-   "piece": "tool tray",
-   "role": "dressing",
-   "put": {
-    "at": "pass-bench",
-    "side": "left",
-    "gap": 0.15,
-    "faces": "same"
-   },
-   "owner": "the wheelwright",
-   "why": "the wheelwright's own",
-   "pose": [
-    -7.132,
-    2.86,
-    -0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
-  },
-  {
    "id": "pass-crate-1",
    "piece": "crate",
    "role": "store",
@@ -124,7 +103,7 @@
     "against": "w",
     "in": "zone:A",
     "beside": "pass-crate-1",
-    "to": "left",
+    "to": "right",
     "gap": 0.1
    },
    "owner": "the caravan owners",
@@ -133,7 +112,7 @@
    "why": "caravan water",
    "pose": [
     -11.751,
-    0.115,
+    1.7,
     -0.0,
     1.5708
    ],
@@ -187,7 +166,7 @@
    "owner": "the raft-master",
    "why": "the raft store's oil",
    "pose": [
-    11.723,
+    11.731,
     -3.217,
     -0.0,
     4.7124
@@ -220,5 +199,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

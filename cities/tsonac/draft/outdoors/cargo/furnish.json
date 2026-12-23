@@ -1,12 +1,11 @@
 {
- "from": "ae7905822640e1b59400fcfb128ff7ef",
+ "from": "d8f064bb93cc0b110ac8c17fc8e19a5a",
  "space": "cargo",
  "faults": 0,
  "in_refs": [
   "land-sledge-1",
   "land-sledge-2",
   "yard-banker",
-  "yard-tray",
   "yard-slabs",
   "yard-offcuts"
  ],
@@ -67,29 +66,12 @@
    ],
    "why": "carving is done where buyers can watch",
    "pose": [
-    0.46,
-    -0.71,
+    1.16,
+    3.89,
     0.686,
     0.0
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardBanker"
-  },
-  {
-   "id": "yard-tray",
-   "piece": "tool tray",
-   "role": "dressing",
-   "put": {
-    "fills": "yard-tray-spot"
-   },
-   "owner": "the carvers",
-   "why": "the carver's own",
-   "pose": [
-    2.46,
-    -0.26,
-    0.686,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
   },
   {
    "id": "yard-slabs",
@@ -103,7 +85,7 @@
    "owner": "the carvers",
    "why": "ordered and paid for",
    "pose": [
-    -2.302,
+    -2.301,
     -0.042,
     0.686,
     0.0
@@ -145,6 +127,17 @@
     0.0
    ],
    "form": "ware:OilJar"
+  },
+  {
+   "id": "yard-tools",
+   "role": "goods",
+   "put": {
+    "on": "yard-banker"
+   },
+   "goods": "tools",
+   "why": "the carver's mallets and points, by the work",
+   "owner": "the carvers",
+   "amount": "few"
   }
  ],
  "left_free": [
@@ -155,5 +148,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

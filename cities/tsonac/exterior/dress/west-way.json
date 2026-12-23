@@ -1,10 +1,11 @@
 {"spots": [
-  {"id": "climb-blocks-spot", "at": [-21.4, 44.4], "looks": "w", "size": [1.7, 1.2]}
+  {"id": "climb-blocks-spot", "at": [-21.4, 44.4], "looks": "w", "size": [1.7, 1.2]},
+  {"id": "gate-seat-spot", "at": [-27.0, 36.75], "looks": "e", "size": [0.65, 0.6]}
  ],
  "things": [
-  {"id": "gate-seat", "piece": "stone seat", "role": "seat", "put": {"against": "HighWatch 1", "along": "left"}, "must": true, "serves": ["west-gate"], "why": "the guard sits when no one is looking"},
-  {"id": "gate-jar", "piece": "tall jar", "role": "store", "put": {"beside": "gate-seat", "to": "right", "gap": 0.15, "against": "HighWatch 1"}, "owner": "the watch", "serves": ["west-gate"], "why": "water for people who have climbed the hill"},
-  {"id": "gate-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "gate-jar", "to": "right", "gap": 0.08, "against": "HighWatch 1"}, "owner": "the watch", "why": "the watch's food"},
+  {"id": "gate-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "gate-seat-spot"}, "must": true, "serves": ["west-gate"], "why": "the guard sits when no one is looking"},
+  {"id": "gate-jar", "piece": "tall jar", "role": "store", "put": {"beside": "gate-seat", "to": "left", "gap": 0.15, "against": "HighWatch 1"}, "owner": "the watch", "serves": ["west-gate"], "why": "water for people who have climbed the hill"},
+  {"id": "gate-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "gate-jar", "to": "left", "gap": 0.08, "against": "HighWatch 1"}, "owner": "the watch", "why": "the watch's food"},
   {"id": "climb-blocks", "piece": "block pile", "role": "store", "put": {"fills": "climb-blocks-spot"}, "owner": "the watch", "why": "stone for mending the wall"}
  ],
  "people": [

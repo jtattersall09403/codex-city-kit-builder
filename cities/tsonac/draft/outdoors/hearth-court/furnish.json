@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5d1176e52797b39a5",
+ "from": "d8f064bb93cc0b1169c45bf828da461d",
  "space": "hearth-court",
  "faults": 0,
  "in_refs": [
@@ -40,9 +40,7 @@
    "piece": "household chest",
    "role": "container",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.12
+    "fills": "blade-chest-spot"
    },
    "owner": "the smith",
    "must": true,
@@ -53,8 +51,8 @@
    ],
    "why": "unsold blades overnight",
    "pose": [
-    -0.56,
-    -1.848,
+    -7.31,
+    -1.81,
     -0.0,
     3.1416
    ],
@@ -74,8 +72,8 @@
    "owner": "the smith",
    "why": "bog iron",
    "pose": [
-    0.484,
-    -1.492,
+    -6.266,
+    -2.037,
     -0.0,
     3.1416
    ],
@@ -146,7 +144,7 @@
    "why": "a household's roots",
    "pose": [
     -9.223,
-    1.939,
+    1.964,
     -0.0,
     0.0
    ],
@@ -181,8 +179,8 @@
    "owner": "the smith",
    "why": "grown by the smith's household",
    "pose": [
-    10.387,
-    1.89,
+    10.373,
+    1.888,
     -0.0,
     0.0
    ],
@@ -197,5 +195,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

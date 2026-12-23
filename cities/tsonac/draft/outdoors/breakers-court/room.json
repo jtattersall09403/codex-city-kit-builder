@@ -158,6 +158,36 @@
     2.1,
     2.0
    ]
+  },
+  {
+   "id": "break-blocks-spot",
+   "role": "spot",
+   "position": [
+    1.13,
+    -1.41,
+    -0.0,
+    0.0
+   ],
+   "extent": [
+    1.4,
+    1.2,
+    2.0
+   ]
+  },
+  {
+   "id": "break-offcuts-spot",
+   "role": "spot",
+   "position": [
+    -1.72,
+    -0.91,
+    -0.0,
+    0.0
+   ],
+   "extent": [
+    1.9,
+    1.6,
+    2.0
+   ]
   }
  ],
  "walls": [

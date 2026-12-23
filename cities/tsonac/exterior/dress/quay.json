@@ -4,7 +4,8 @@
   {"id": "wash-rack-spot", "at": [50.3, -14.6], "looks": "w", "size": [2.5, 0.95]},
   {"id": "passengers", "at": [41.3, -5.85], "looks": "s", "size": [3.95, 3.35]},
   {"id": "fish-ledge-spot", "at": [44.3, -21.7], "looks": "e", "size": [1.85, 0.62]},
-  {"id": "sort-1", "at": [46.1, 0.4], "looks": "s", "size": [0.8, 0.8]}
+  {"id": "sort-1", "at": [46.1, 0.4], "looks": "s", "size": [0.8, 0.8]},
+  {"id": "net-frame-spot", "at": [47.3, -6.0], "looks": "e", "size": [2.6, 2.85]}
  ],
  "things": [
   {"id": "raft-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "raft-seat-spot"}, "must": true, "serves": ["raft-boarding"], "why": "the raft-master waits here day and night"},
@@ -18,7 +19,6 @@
   {"id": "root-feed", "role": "goods", "put": {"on": "built bench 1"}, "goods": "household", "owner": "the caller", "amount": "few", "items": ["Here There Be Monsters - Curse of Cipactli.esp:02D173"], "why": "a bundle of leaf"},
   {"id": "wash-stone", "piece": "wash stone", "role": "station", "put": {"fills": "wash-stone-spot"}, "must": true, "serves": ["water-wash"], "why": "cloth is beaten here and rinsed over the edge"},
   {"id": "wash-rack", "piece": "drying rack", "role": "store", "put": {"fills": "wash-rack-spot"}, "owner": "the quay households", "serves": ["water-wash"], "why": "it dries in the wind off the water"},
-  {"id": "net-frame", "piece": "fish frame", "role": "store", "put": {"against": "w", "in": "zone:D", "along": 0.5}, "owner": "the fishers", "why": "nets and fish hung together"},
   {"id": "fish-ledge", "piece": "jar ledge", "role": "store", "put": {"fills": "fish-ledge-spot"}, "owner": "the fishers", "why": "the fishers sort their catch"},
   {"id": "fish-sorted", "role": "goods", "put": {"on": "fish-ledge"}, "goods": "for sale", "owner": "the fishers", "amount": "some", "items": ["Here There Be Monsters - Curse of Cipactli.esp:85C5A2", "Here There Be Monsters - Curse of Cipactli.esp:445196", "Skyrim.esm:0F5ECA"], "why": "fish"},
   {"id": "fish-reeds", "piece": "reed sheaves", "role": "store", "put": {"corner": "sw", "in": "zone:D", "gap": 0.25}, "owner": "the raft crews", "why": "for mending the raft's roof"},

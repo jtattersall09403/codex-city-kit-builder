@@ -2,17 +2,20 @@
   {"id": "back-slabs-spot", "at": [-45.4, -26.25], "looks": "s", "size": [2.4, 1.2]},
   {"id": "back-blocks-spot", "at": [-42.7, -26.25], "looks": "s", "size": [1.4, 1.2]},
   {"id": "back-scaffold-spot", "at": [-28.5, -26.5], "looks": "s", "size": [3.1, 1.85]},
-  {"id": "back-mats-spot", "at": [-38.3, -29.6], "looks": "n", "size": [1.3, 1.0]}
+  {"id": "back-herbs-spot", "at": [-46.9, -29.75], "looks": "n", "size": [1.7, 0.65]},
+  {"id": "back-reeds-spot", "at": [-44.9, -29.4], "looks": "n", "size": [1.3, 1.3]},
+  {"id": "back-mats-spot", "at": [-35.4, -29.5], "looks": "n", "size": [1.3, 1.0]},
+  {"id": "back-seat-spot", "at": [-31.9, -29.7], "looks": "n", "size": [0.65, 0.6]}
  ],
  "things": [
   {"id": "back-slabs", "piece": "slab rack", "role": "store", "put": {"fills": "back-slabs-spot"}, "owner": "the masons", "must": true, "why": "carving taken down from the Xanmeer to be recut"},
   {"id": "back-blocks", "piece": "great block", "role": "store", "put": {"fills": "back-blocks-spot"}, "owner": "the masons", "why": "new stone for the terrace above"},
   {"id": "back-scaffold", "piece": "scaffold", "role": "store", "put": {"fills": "back-scaffold-spot"}, "owner": "the masons", "why": "the lowest course is being repointed"},
   {"id": "back-offcuts", "piece": "offcuts", "role": "store", "put": {"at": "back-blocks", "side": "right", "gap": 0.2, "faces": "same"}, "owner": "the masons", "why": "what came off"},
-  {"id": "back-reeds", "piece": "reed sheaves", "role": "store", "put": {"corner": "sw", "in": "zone:A", "gap": 0.3}, "owner": "the carvers' kin", "why": "drying out of the wind"},
+  {"id": "back-reeds", "piece": "reed sheaves", "role": "store", "put": {"fills": "back-reeds-spot"}, "owner": "the carvers' kin", "why": "drying out of the wind"},
   {"id": "back-mats", "piece": "rolled mats", "role": "store", "put": {"fills": "back-mats-spot"}, "owner": "the carvers' kin", "why": "finished mats"},
-  {"id": "back-seat", "piece": "stone seat", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.95}, "why": "the mat weaver's place, in the morning sun"},
-  {"id": "back-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.75}, "owner": "the dream lodgings", "why": "the lodgers' pot herbs"},
+  {"id": "back-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "back-seat-spot"}, "why": "the mat weaver's place, in the morning sun"},
+  {"id": "back-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "back-herbs-spot"}, "owner": "the dream lodgings", "why": "the lodgers' pot herbs"},
   {"id": "back-wash", "piece": "wash stone", "role": "station", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "owner": "the carvers' kin", "why": "the carvers' kin wash here"},
   {"id": "back-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "along": 0.5, "in": "zone:A"}, "owner": "the carvers' kin", "why": "their washing"}
  ],

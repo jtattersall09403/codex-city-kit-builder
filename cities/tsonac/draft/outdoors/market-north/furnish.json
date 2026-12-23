@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5980e6e88e0f3642c",
+ "from": "d8f064bb93cc0b114893cfc77b5d72eb",
  "space": "market-north",
  "faults": 0,
  "in_refs": [
@@ -190,9 +190,9 @@
    "owner": "the fruit seller",
    "why": "the soft fruit",
    "pose": [
-    -4.487,
-    2.54,
-    1.614,
+    -4.513,
+    2.546,
+    1.536,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -211,9 +211,9 @@
    "owner": "the fruit seller",
    "why": "sold by the bunch",
    "pose": [
-    -3.654,
-    2.47,
-    1.306,
+    -3.456,
+    2.485,
+    1.264,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -247,17 +247,6 @@
    "why": "four ways cross here"
   }
  ],
- "awaiting": [
-  {
-   "id": "fish-frame",
-   "piece": "fish frame",
-   "role": "store",
-   "put": {
-    "fills": "fish-frame-spot"
-   },
-   "owner": "the fish seller",
-   "why": "split fish in the sun"
-  }
- ],
- "table": "c0dc935bdfa1"
+ "awaiting": [],
+ "table": "00162121f402"
 }

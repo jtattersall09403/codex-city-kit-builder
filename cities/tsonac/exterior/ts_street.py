@@ -137,12 +137,14 @@ def calendar(city, m, c, top):
             m.poly('trim', [z + d0 * r0, z + d0 * r1, z + d1 * r1, z + d1 * r0], [(u0, b), (u0, a), (u1, a), (u1, b)], (0, 0, 1), tone)
             if not city.lod:
                 m.poly('trim', [z + d0 * r1 - Z * h, z + d1 * r1 - Z * h, z + d1 * r1, z + d0 * r1], [(u0, b), (u1, b), (u1, b - .02), (u0, b - .02)], (d0 + d1) / 2, .6)
-    ring(1.22, 1.75, .17, 'panels', .92); ring(1.79, 2.50, .13, 'frieze', .88)
-    ring(4.02, 4.40, .05, 'fret', .86)
-    r0, r1, k = 2.57, 3.95, 1 if city.lod else 4
+    ring(.9, 1.225, .075, 'stone2', .62)                    # the bed the oath stone stands in
+    ring(1.22, 1.77, .10, 'panels', .92); ring(1.765, 2.545, .085, 'frieze', .88)
+    ring(2.5, 4.05, .035, 'stone2', .5)                     # the joints between the months, filled
+    ring(4.00, 4.40, .05, 'fret', .86)
+    r0, r1, k = 2.55, 3.995, 1 if city.lod else 4
     for i in range(12):
-        gap = .014
-        h = .09 + (.05 if i == 2 else 0) + m.r.uniform(-.006, .006)          # the month at hand stands proud of the rest
+        gap = .0035
+        h = .058 + (.03 if i == 2 else 0) + m.r.uniform(-.004, .004)          # the month at hand stands proud of the rest
         a0, a1 = pi / 2 - 2 * pi * i / 12 - gap, pi / 2 - 2 * pi * (i + 1) / 12 + gap
         z = np.array((*c[:2], top + h))
         tone = np.full(3, m.r.uniform(.86, 1.08))

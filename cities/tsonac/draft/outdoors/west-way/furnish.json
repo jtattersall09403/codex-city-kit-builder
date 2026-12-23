@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5515b04ac754b7cc4",
+ "from": "d8f064bb93cc0b1197d5300cc041a178",
  "space": "west-way",
  "faults": 0,
  "in_refs": [
@@ -12,8 +12,7 @@
    "piece": "stone seat",
    "role": "seat",
    "put": {
-    "against": "HighWatch 1",
-    "along": "left"
+    "fills": "gate-seat-spot"
    },
    "must": true,
    "serves": [
@@ -21,8 +20,8 @@
    ],
    "why": "the guard sits when no one is looking",
    "pose": [
-    -3.264,
-    2.809,
+    -3.23,
+    4.52,
     0.0,
     1.5708
    ],
@@ -34,7 +33,7 @@
    "role": "store",
    "put": {
     "beside": "gate-seat",
-    "to": "right",
+    "to": "left",
     "gap": 0.15,
     "against": "HighWatch 1"
    },
@@ -44,8 +43,8 @@
    ],
    "why": "water for people who have climbed the hill",
    "pose": [
-    -3.288,
-    3.53,
+    -3.27,
+    3.796,
     0.0,
     1.5708
    ],
@@ -57,15 +56,15 @@
    "role": "store",
    "put": {
     "beside": "gate-jar",
-    "to": "right",
+    "to": "left",
     "gap": 0.08,
     "against": "HighWatch 1"
    },
    "owner": "the watch",
    "why": "the watch's food",
    "pose": [
-    -3.293,
-    4.106,
+    -3.294,
+    3.216,
     0.0,
     1.5708
    ],
@@ -97,5 +96,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

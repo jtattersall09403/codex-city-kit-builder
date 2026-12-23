@@ -1,6 +1,6 @@
 {"spots": [
   {"id": "pass-cart-2-spot", "at": [51.7, 27.7], "looks": "s", "size": [1.5, 2.5]},
-  {"id": "pass-timber-spot", "at": [37.3, 22.1], "looks": "n", "size": [2.95, 1.15]},
+  {"id": "pass-timber-spot", "at": [37.3, 22.3], "looks": "n", "size": [2.95, 1.15]},
   {"id": "pass-bench-spot", "at": [36.2, 28.0], "looks": "s", "size": [1.9, 0.85]},
   {"id": "pass-hide-table-spot", "at": [45.5, 28.6], "looks": "s", "size": [1.9, 0.85]},
   {"id": "pass-mats-spot", "at": [50.6, 22.2], "looks": "n", "size": [1.3, 1.0]}
@@ -10,9 +10,8 @@
   {"id": "pass-timber", "piece": "timber stack", "role": "store", "put": {"fills": "pass-timber-spot"}, "owner": "the wheelwright", "must": true, "why": "ash and ironwood for wheels"},
   {"id": "pass-bench", "piece": "trade table", "role": "table", "put": {"fills": "pass-bench-spot"}, "owner": "the wheelwright", "why": "the wheelwright's bench"},
   {"id": "pass-tools", "role": "goods", "put": {"on": "pass-bench"}, "goods": "tools", "owner": "the wheelwright", "amount": "some", "items": ["Black Marsh weapons 2K.esp:000D6A"], "why": "an axe and wedges"},
-  {"id": "pass-tray", "piece": "tool tray", "role": "dressing", "put": {"at": "pass-bench", "side": "left", "gap": 0.15, "faces": "same"}, "owner": "the wheelwright", "why": "the wheelwright's own"},
   {"id": "pass-crate-1", "piece": "crate", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.62}, "owner": "the caravan owners", "why": "caravan goods"},
-  {"id": "pass-barrel", "piece": "store barrel", "role": "container", "put": {"against": "w", "in": "zone:A", "beside": "pass-crate-1", "to": "left", "gap": 0.1}, "owner": "the caravan owners", "contents": "stock", "lock": 0, "why": "caravan water"},
+  {"id": "pass-barrel", "piece": "store barrel", "role": "container", "put": {"against": "w", "in": "zone:A", "beside": "pass-crate-1", "to": "right", "gap": 0.1}, "owner": "the caravan owners", "contents": "stock", "lock": 0, "why": "caravan water"},
   {"id": "pass-hide-table", "piece": "trade table", "role": "table", "put": {"fills": "pass-hide-table-spot"}, "owner": "the hunters", "must": true, "serves": ["tanning"], "why": "hides are counted before they go down"},
   {"id": "pass-hides", "role": "goods", "put": {"on": "pass-hide-table"}, "goods": "for sale", "owner": "the hunters", "amount": "full", "items": ["Skyrim.esm:0DB5D2", "King of the Murkmire.esp:000A09", "King of the Murkmire.esp:000964", "King of the Murkmire.esp:000864"], "why": "leather and scaled skins"},
   {"id": "pass-jar", "piece": "tall jar", "role": "store", "put": {"against": "RaftStore 2"}, "owner": "the raft-master", "why": "the raft store's oil"},

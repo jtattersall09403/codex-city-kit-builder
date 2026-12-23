@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b5b07667d3a6c37da2",
+ "from": "d8f064bb93cc0b11514041383eb25eab",
  "space": "bank-walk",
  "faults": 0,
  "in_refs": [
@@ -41,7 +41,7 @@
    "why": "sap, settling",
    "pose": [
     -2.562,
-    -5.595,
+    -5.594,
     0.0,
     3.1416
    ],
@@ -76,8 +76,8 @@
    "owner": "the fishers",
    "why": "for the rafts",
    "pose": [
-    -6.815,
-    -3.581,
+    -6.771,
+    -3.578,
     0.0,
     3.1416
    ],
@@ -126,5 +126,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

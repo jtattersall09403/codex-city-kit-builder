@@ -3,8 +3,7 @@
  ],
  "things": [
   {"id": "lane-slabs", "piece": "slab rack", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.15}, "owner": "mason family A", "must": true, "why": "finished work outside the family that made it"},
-  {"id": "lane-bench", "piece": "banker, cap", "role": "station", "put": {"against": "e", "in": "zone:A", "along": 0.2}, "owner": "mason family B", "must": true, "serves": ["owing-work"], "why": "the other family works where the first can see"},
-  {"id": "lane-tray", "piece": "tool tray", "role": "dressing", "put": {"against": "w", "in": "zone:A", "beside": "lane-slabs", "to": "left", "gap": 0.15}, "owner": "mason family B", "why": "mallets and wedges"}
+  {"id": "lane-bench", "piece": "banker, cap", "role": "station", "put": {"against": "e", "in": "zone:A", "along": 0.2}, "owner": "mason family B", "must": true, "serves": ["owing-work"], "why": "the other family works where the first can see"}
  ],
  "people": [
   {"who": "a mason of family B", "at": "lane-bench", "side": "front", "does": "cutting a cap stone", "when": "day"}

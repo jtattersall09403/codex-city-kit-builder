@@ -1,12 +1,11 @@
 {
- "from": "ae7905822640e1b5fade237b0ad4beb5",
+ "from": "d8f064bb93cc0b113a39dd95d72aca3b",
  "space": "breakers-court",
  "faults": 0,
  "in_refs": [
   "break-offcuts",
   "break-blocks",
-  "break-sledge",
-  "break-tray"
+  "break-sledge"
  ],
  "things": [
   {
@@ -57,9 +56,7 @@
    "piece": "offcuts",
    "role": "store",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.66
+    "fills": "break-offcuts-spot"
    },
    "owner": "the quarry crews",
    "serves": [
@@ -67,8 +64,8 @@
    ],
    "why": "what has been broken today",
    "pose": [
-    -1.936,
-    -1.584,
+    -1.72,
+    -0.91,
     -0.0,
     3.1416
    ],
@@ -79,15 +76,13 @@
    "piece": "great block",
    "role": "store",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.49
+    "fills": "break-blocks-spot"
    },
    "owner": "the quarry crews",
    "why": "what has not been broken yet",
    "pose": [
-    1.032,
-    -1.596,
+    1.13,
+    -1.41,
     -0.0,
     3.1416
    ],
@@ -111,27 +106,6 @@
    "form": "ArgoniaOwn.esp:ARGTsoYardSledge"
   },
   {
-   "id": "break-tray",
-   "piece": "tool tray",
-   "role": "dressing",
-   "put": {
-    "beside": "break-blocks",
-    "to": "left",
-    "gap": 0.15,
-    "against": "s",
-    "in": "zone:A"
-   },
-   "owner": "the quarry crews",
-   "why": "hammers and wedges",
-   "pose": [
-    2.333,
-    -1.943,
-    -0.0,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:ARGTsoYardToolTray"
-  },
-  {
    "id": "crew-jar",
    "piece": "tall jar",
    "role": "store",
@@ -143,7 +117,7 @@
    "why": "water for the crews",
    "pose": [
     0.723,
-    4.194,
+    4.189,
     -0.0,
     0.0
    ],
@@ -178,5 +152,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

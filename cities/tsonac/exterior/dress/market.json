@@ -1,7 +1,8 @@
 {"spots": [
   {"id": "eat-table-spot", "at": [24.9, -14.3], "looks": "e", "size": [1.0, 1.0]},
   {"id": "pot-ledge-spot", "at": [20.0, -27.85], "looks": "s", "size": [1.85, 0.6]},
-  {"id": "cloth-rack-spot", "at": [24.4, -20.8], "looks": "e", "size": [2.5, 0.95]}
+  {"id": "cloth-rack-spot", "at": [24.4, -20.8], "looks": "e", "size": [2.5, 0.95]},
+  {"id": "general-table-spot", "at": [15.0, -15.2], "looks": "n", "size": [1.9, 0.8]}
  ],
  "things": [
   {"id": "cloth-rack", "piece": "cloth rack", "role": "store", "put": {"fills": "cloth-rack-spot"}, "owner": "the cloth seller", "must": true, "serves": ["market"], "why": "dyed lengths where everyone from the Thorn road passes them"},
@@ -26,13 +27,12 @@
   {"id": "pot-ledge-jar-2", "piece": "wide jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.52, 0.5], "turn": 40}, "owner": "the potter", "why": "one of the best jars"},
   {"id": "pot-ledge-jar-3", "piece": "lidded basket", "role": "store", "put": {"on": "pot-ledge", "where": [0.9, 0.5]}, "owner": "the potter", "why": "straw for packing them"},
   {"id": "pot-goods", "role": "goods", "put": {"on": "counter-pots"}, "goods": "for sale", "owner": "the potter", "amount": "full", "items": ["Skyrim.esm:0B9BCC", "Skyrim.esm:0B9BD2"], "why": "glazed bowls and pots"},
-  {"id": "general-table", "piece": "trade table", "role": "table", "put": {"against": "w", "in": "zone:LowerMarket N", "along": 0.5}, "owner": "the general trader", "serves": ["market"], "why": "goods brought out from the Lower Market each morning"},
+  {"id": "general-table", "piece": "trade table", "role": "table", "put": {"fills": "general-table-spot"}, "owner": "the general trader", "serves": ["market"], "why": "goods brought out from the Lower Market each morning"},
   {"id": "general-goods", "role": "goods", "put": {"on": "general-table"}, "goods": "for sale", "owner": "the general trader", "amount": "some", "items": ["King of the Murkmire.esp:098ECC", "King of the Murkmire.esp:0A3267", "King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0B7A9B"], "why": "charms, a flute, dolls"},
   {"id": "general-crate", "piece": "crate", "role": "store", "put": {"against": "w", "in": "zone:LowerMarket", "along": 0.3}, "owner": "the general trader", "why": "what came up on the last raft"},
   {"id": "general-barrel", "piece": "store barrel", "role": "container", "put": {"beside": "general-crate", "to": "right", "gap": 0.1, "against": "w", "in": "zone:LowerMarket"}, "owner": "the general trader", "contents": "stock", "lock": 0, "why": "salted fish"},
   {"id": "cloth-hang-2", "piece": "woven star", "role": "dressing", "put": {"over": "counter-cloth", "where": [0.88, 0.35]}, "owner": "the cloth seller", "why": "a pattern to show what can be ordered"},
   {"id": "cooked-hang-2", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "counter-cooked", "where": [0.6, 0.5]}, "owner": "the cook", "why": "the cook's herbs"},
-  {"id": "tools-hang-1", "piece": "wind chimes", "role": "dressing", "put": {"over": "counter-tools", "where": [0.85, 0.4]}, "owner": "the tool seller", "why": "cut from offcuts of the best stone"},
   {"id": "baskets-hang-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.15, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"},
   {"id": "baskets-hang-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.5, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"},
   {"id": "baskets-hang-3", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.85, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"}

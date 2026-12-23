@@ -4,7 +4,7 @@
 four sides. Heights of streets, retaining walls and parapets come from the plan's height map.
 """
 import sys
-from math import pi, hypot, cos, sin, ceil, atan2
+from math import pi, hypot, cos, sin, ceil, atan2, exp
 from pathlib import Path
 import numpy as np
 from shapely import box, Polygon, Point, LineString, constrained_delaunay_triangles, unary_union
@@ -85,7 +85,8 @@ _low = _under()
 def land(x, y):
     k, z, who = R_.at(x, y)
     if k:
-        z = float(_low[int((y / U - T.Y0) / T.STEP), int((x / U - T.X0) / T.STEP)]) - .5
+        z = float(_low[int((y / U - T.Y0) / T.STEP), int((x / U - T.X0) / T.STEP)])
+        z -= .5 if _o.exterior.distance(Point(x, y)) > 2.6 else .15        # at the city's edge the ground comes up to the paving, or a trench runs beside it
         if x > 25.5 * U and y < 11 * U and k != R_.HOUSE or (x > 23 * U and y < -9 * U and z < 3):
             z = min(z, natural(x, y).item())
         return z
@@ -120,7 +121,7 @@ class City:
 def arch_shape(x, z, w, h):
     """Upright sides and a round head, as (x, z) points."""
     r = w / 2
-    n = 8
+    n = 12
     return [(x - r, z), (x + r, z)] + [(x + r * cos(t), z + h - r + r * sin(t)) for t in np.linspace(0, pi, n + 1)]
 
 
@@ -157,14 +158,29 @@ def arch_trim(m, E, x, z, w, h, depth=.5, y=0., ring=True, inside='dark'):
         m.poly('trim', [E.at(x0, y, z0), E.at(x1, y, z1), E.at(x1, y + depth, z1), E.at(x0, y + depth, z0)], [(s / 4, a), ((s + L) / 4, a), ((s + L) / 4, b), (s / 4, b)], n, .85)
         s += L
     if ring and not m.lod:
-        r = w / 2
-        n = 7
+        r, n, deep, out = w / 2, 9, .30, .13                     # wedge-cut stones that meet: nine, worn at their arrises
+        cx, cz = x, z + h - r
+        q = lambda t, R, y_: E.at(cx + R * cos(t), y + y_, cz + R * sin(t))
         for i in range(n):
-            t = pi * (i + .5) / n
-            c = np.array((x + r * cos(t), z + h - r + r * sin(t)))
-            B = E.A @ np.array(((sin(t), 0, cos(t)), (0, 1, 0), (-cos(t), 0, sin(t)))).T.T
-            B = np.stack((E.A @ (sin(t), 0, -cos(t)), E.A @ (0, 1, 0), E.A @ (cos(t), 0, sin(t))), 1)
-            m.block('trim', E.at(c[0], y + .06, c[1]), B, ((r + .16) * pi / n - .012, .28, .36 if i != 3 else .46), STONE1, .02, .008, 'bd', rgb=np.full(3, m.r.uniform(.9, 1.1)))
+            t0, t1 = pi * i / n + .008, pi * (i + 1) / n - .008
+            o_, c_ = out + (.05 if i == n // 2 else m.r.uniform(-.015, .015)), .022
+            R1, k = r + deep + m.r.uniform(-.015, .015), m.r.random()
+            tone, d_ = np.full(3, m.r.uniform(.84, 1.12)), c_ / r
+            face_ = [q(t0 + d_, r + c_, -o_), q(t0 + d_, R1 - c_, -o_), q(t1 - d_, R1 - c_, -o_), q(t1 - d_, r + c_, -o_)]
+            rim = [q(t0, r - .015, -o_ + c_), q(t0, R1, -o_ + c_), q(t1, R1, -o_ + c_), q(t1, r - .015, -o_ + c_)]
+            root = [q(t0, r - .015, .02), q(t0, R1, .02), q(t1, R1, .02), q(t1, r - .015, .02)]
+            W_ = pi * r / n
+            tx = [(k, a), (k + deep / 4, a), (k + deep / 4, a + W_ / 4 * 1.3), (k, a + W_ / 4)]
+            front, mid = E.A @ (0., -1., 0.), (t0 + t1) / 2
+            m.poly('trim', face_, tx, front, tone)
+            side = [E.A @ (sin(t0), 0., -cos(t0)), E.A @ (cos(mid), 0., sin(mid)), E.A @ (-sin(t1), 0., cos(t1)), E.A @ (-cos(mid), 0., -sin(mid))]
+            for e in range(4):
+                g_ = (e + 1) % 4
+                for lo_, hi_, n0, n1, dv in ((rim, face_, side[e], front, .008), (root, rim, side[e], side[e], .035)):
+                    P_ = np.array([lo_[e], lo_[g_], hi_[g_], hi_[e]]); N_ = np.array([n0, n0, n1, n1]); T_ = np.array([(k, b - .001), (k + .07, b - .001), (k + .07, b - .001 - dv), (k, b - .001 - dv)])
+                    if N_.sum(0) @ np.cross(P_[1] - P_[0], P_[2] - P_[0]) < 0:
+                        P_, N_, T_ = P_[::-1], N_[::-1], T_[::-1]
+                    m.poly('trim', P_, T_, N_, tone * (1.08 if lo_ is rim else .82))
         K.band(m, E, x - r - .42, x - r, z + h - r - .16, .16, 'red', .07, y=y)
         K.band(m, E, x + r, x + r + .42, z + h - r - .16, .16, 'red', .07, y=y)
 
@@ -1061,7 +1077,8 @@ def mud_ring(city):
     A = 2 * pi / n
     for i in range(n):
         t = A * (i + .5)
-        if abs(((t + pi) % (2 * pi)) - pi) < .26:
+        if abs(((t + pi) % (2 * pi)) - pi) < .26:          # the way in: a worn sill, level with the quay
+            m.block('trim', (x + (r - .28) * cos(t), y + (r - .28) * sin(t), T.Q - .6), axes(t + pi / 2), (2 * r * sin(A / 2) + .02, .80, .60), CAP, .05, .015, 'd')
             continue
         w = 2 * r * sin(A / 2)
         o = np.array((x + (r - .28) * cos(t), y + (r - .28) * sin(t), T.Q - .6))
@@ -1069,7 +1086,40 @@ def mud_ring(city):
         m.block('trim', o + Z * 1.0, axes(t + pi / 2), (w + .02, .68, .18), CAP, .035, .014, 'd')
         m.hit(o + Z * .6, (w, .6, 1.2), axes=axes(t + pi / 2))
     disc = Point(x, y).buffer(r - .3, quad_segs=6)
-    m.floor('soil', disc, T.Q - .22, 3., rgb=(.62, .5, .42), grid=1.6)
+    if city.lod:
+        m.floor('soil', disc, T.Q - .22, 3., rgb=(.62, .5, .42), grid=1.6)
+    else:                                                    # churned mud: a swell and a sink where the worm comes up, rings run out from it, water lies in the low
+        nr, nt = 15, 40
+        cx, cy = .55, -.35                                   # it never rises quite in the middle
+        ph = [m.r.uniform(0, 6.3) for _ in range(6)]
+        def high(a, b):
+            q = hypot(a - cx, b - cy); w = atan2(b - cy, a - cx)
+            rim = .30 * exp(-((q - 1.25 - .12 * sin(3 * w + ph[0])) / .34) ** 2) * (1 + .3 * sin(5 * w + ph[1]))
+            sink = -.26 * exp(-(q / .85) ** 4)
+            rings = .055 * sin(q * 5.6 + .5 * sin(2 * w + ph[2])) * exp(-max(0, q - 1.4) / 2.2) * (q > 1.3)
+            return rim + sink + rings + .035 * sin(2.7 * a + ph[3]) * sin(3.1 * b + ph[4]) + .012 * sin(9 * a + ph[5]) * sin(8 * b)
+        edge = r - .3
+        G = np.array([[(edge * (j / nr) * cos(2 * pi * i / nt), edge * (j / nr) * sin(2 * pi * i / nt)) for i in range(nt + 1)] for j in range(nr + 1)])
+        H = np.array([[high(*p) for p in row] for row in G]); W_ = T.Q - .215
+        P_ = np.dstack((G + (x, y), H + T.Q - .20))
+        e = .05
+        N_ = np.array([[(-(high(a + e, b) - high(a - e, b)) / (2 * e), -(high(a, b + e) - high(a, b - e)) / (2 * e), 1.) for a, b in row] for row in G]); N_ /= np.linalg.norm(N_, axis=2, keepdims=True)
+        tone = np.clip(.62 + 1.7 * H, .30, 1.0)[..., None] * np.array((.74, .60, .47))
+        for j in range(nr):
+            for i in range(nt):
+                I_ = [(j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1)] if j else [(0, i), (1, i), (1, i + 1)]
+                q = np.array([P_[k] for k in I_])
+                m.poly('soil', q, q[:, :2] / 3., np.array([N_[k] for k in I_]), np.array([tone[k] for k in I_]))
+        w_ = np.array([(x + edge * .985 * cos(2 * pi * i / 24), y + edge * .985 * sin(2 * pi * i / 24), W_ - .012) for i in range(24)])
+        m.poly('soil', w_, w_[:, :2] / 900 + .37, (0, 0, 1), (.22, .20, .15))
+        for _ in range(16):                                  # slow bubbles, standing where the gas comes through
+            a, q, b = m.r.uniform(0, 2 * pi), m.r.uniform(0, .95), m.r.uniform(.05, .13)
+            o = np.array((x + cx + q * cos(a), y + cy + q * sin(a), W_ - .02))
+            U_ = lambda i, h: np.array((cos(i * pi / 3.5) * cos(h), sin(i * pi / 3.5) * cos(h), sin(h)))
+            for h0, h1 in ((0, .55), (.55, 1.1), (1.1, pi / 2)):
+                for i in range(7):
+                    K_ = [U_(i, h0), U_(i + 1, h0), U_(i + 1, h1), U_(i, h1)] if h1 < 1.5 else [U_(i, h0), U_(i + 1, h0), U_(i, h1)]
+                    m.poly('soil', [o + k * b * (1, 1, .75) for k in K_], [(.37 + k[0] * b / 60, .37 + k[1] * b / 60) for k in K_], np.array(K_), (.40, .34, .25))
     for g in constrained_delaunay_triangles(disc).geoms:
         m.slabs.append(np.column_stack((np.array(orient(g).exterior.coords)[:3, :2], np.full(3, T.Q - .22)))[None])
     city.reserve.append(dict(kind='rootworm', pos=[x, y, T.Q - .2], radius=round(r - .6, 2), note='mud, bubbles and the worm'))
@@ -1110,7 +1160,7 @@ def quay(city):
     X = T.QUAY_EDGE
     n = 9
     for yc, w in zip(LANDINGS, (2.4 * U, 2 * U)):
-        K.stair(m, box(X, yc - w / 2, X + n * .3, yc + w / 2), (X + n * .3, yc), (-1, 0), T.Q - n * RISE, T.Q, n, .3)
+        K.stair(m, box(X, yc - w / 2 - .12, X + n * .3, yc + w / 2 + .12), (X + n * .3, yc), (-1, 0), T.Q - n * RISE, T.Q, n, .3)
         for y in (yc - w / 2 - .25, yc + w / 2 + .25):
             K.cheek(m, (X + n * .3, y), (X, y), T.Q - n * RISE, T.Q, .5, .2, posts=(False, False), down=2.4)
     # mooring posts: three trunks bound as one, rope turned about the head, a log fender along the wall between them
@@ -1342,12 +1392,12 @@ def hide(m, o, d, n, w, h, skin=True):
     nu, nv = (1, 1) if m.lod else (4, 5)
     w *= 1.12
     k, flip = r.choice((0, .5)), r.random() < .5
-    t = np.array((1.04, .97, .90)) * r.uniform(.78, 1.12)
+    t = np.array((1.30, 1.22, 1.10)) * r.uniform(.86, 1.12)
     side, lean, swing, ph = r.choice((-1, 1)), r.uniform(-.05, .05), r.uniform(-.06, .06), r.uniform(0, 6.28)
     def at(u, v):            # u across from -1 to 1, v down from 0 to 1
         hung = 1 - .10 * v * u * u                                   # the flanks draw in below the pegs
         z = .05 - h * v - .07 * (1 - u * u) * (1 - v) ** 2           # the back sags between its two pegs
-        out = side * .17 * sin(pi * min(1, v * 1.08)) * (1 - .75 * u * u) + .035 * sin(3.1 * u + ph) * (.3 + v) + lean * v - side * .10 * max(0, v - .6) * u * u * 2
+        out = side * .07 * sin(pi * min(1, v * 1.08)) * (1 - .75 * u * u) + .035 * sin(3.1 * u + ph) * (.3 + v) + lean * v - side * .05 * max(0, v - .6) * u * u * 2
         return o + d * (u * w * .5 * hung + swing * v) + Z * z + n * out
     G = np.array([[at(-1 + 2 * i / nu, j / nv) for i in range(nu + 1)] for j in range(nv + 1)])
     N = np.cross(np.gradient(G, axis=1), -np.gradient(G, axis=0))

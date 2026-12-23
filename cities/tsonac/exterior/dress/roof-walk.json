@@ -1,13 +1,14 @@
 {"spots": [
   {"id": "tan-table-spot", "at": [21.6, 41.2], "looks": "e", "size": [1.95, 0.9]},
   {"id": "tan-barrel-spot", "at": [21.5, 39.2], "looks": "e", "size": [0.9, 0.9]},
-  {"id": "supper", "at": [16.5, 34.5], "looks": "s", "size": [1.1, 1.1]}
+  {"id": "supper", "at": [16.5, 34.5], "looks": "s", "size": [1.1, 1.1]},
+  {"id": "cook-table-spot", "at": [9.6, 33.75], "looks": "n", "size": [1.9, 0.8]}
  ],
  "things": [
   {"id": "bunk-jar", "piece": "tall jar", "role": "store", "put": {"against": "QuarryBunks 1", "along": "left"}, "owner": "the quarry porters", "why": "the porters' water"},
   {"id": "cook-jar", "piece": "tall jar", "role": "store", "put": {"against": "CookRow 1", "along": "left"}, "owner": "the cook row", "why": "three households share it"},
   {"id": "cook-basket", "piece": "wide basket", "role": "store", "put": {"beside": "cook-jar", "to": "right", "gap": 0.08, "against": "CookRow 1"}, "owner": "the cook row", "why": "roots for the evening"},
-  {"id": "cook-table", "piece": "trade table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.6}, "owner": "the cook row", "why": "the shared cooking spills out here"},
+  {"id": "cook-table", "piece": "trade table", "role": "table", "put": {"fills": "cook-table-spot"}, "owner": "the cook row", "why": "the shared cooking spills out here"},
   {"id": "cook-things", "role": "goods", "put": {"on": "cook-table"}, "goods": "kitchen", "owner": "the cook row", "amount": "some", "items": ["King of the Murkmire.esp:005C43", "Skyrim.esm:0B9BCC", "Skyrim.esm:034D22", "Skyrim.esm:064B40"], "why": "flat bread, a bowl, garlic"},
   {"id": "row-table", "piece": "low stone table", "role": "table", "put": {"fills": "supper"}, "why": "the upper street's supper table"},
   {"id": "row-seat-1", "piece": "stone seat, red", "role": "seat", "put": {"at": "row-table", "side": "left", "gap": 0.05}, "why": "a place at supper"},

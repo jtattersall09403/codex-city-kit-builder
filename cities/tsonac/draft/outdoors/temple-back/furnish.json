@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b553d8d673c731cbd3",
+ "from": "d8f064bb93cc0b11210296171572167d",
  "space": "temple-back",
  "faults": 0,
  "in_refs": [
@@ -80,7 +80,7 @@
    "owner": "the masons",
    "why": "what came off",
    "pose": [
-    -7.178,
+    -7.151,
     -14.82,
     -0.0,
     0.0
@@ -92,17 +92,15 @@
    "piece": "reed sheaves",
    "role": "store",
    "put": {
-    "corner": "sw",
-    "in": "zone:A",
-    "gap": 0.3
+    "fills": "back-reeds-spot"
    },
    "owner": "the carvers' kin",
    "why": "drying out of the wind",
    "pose": [
-    -1.378,
-    -18.161,
+    -11.07,
+    -17.97,
     -0.0,
-    3.1746
+    3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardReedSheaves"
   },
@@ -116,8 +114,8 @@
    "owner": "the carvers' kin",
    "why": "finished mats",
    "pose": [
-    -4.47,
-    -18.17,
+    -1.57,
+    -18.07,
     -0.0,
     3.1416
    ],
@@ -128,14 +126,12 @@
    "piece": "stone seat",
    "role": "seat",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.95
+    "fills": "back-seat-spot"
    },
    "why": "the mat weaver's place, in the morning sun",
    "pose": [
-    -16.448,
-    -18.351,
+    1.93,
+    -18.27,
     -0.0,
     3.1416
    ],
@@ -146,15 +142,13 @@
    "piece": "herb trough",
    "role": "store",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.75
+    "fills": "back-herbs-spot"
    },
    "owner": "the dream lodgings",
    "why": "the lodgers' pot herbs",
    "pose": [
-    -9.572,
-    -18.317,
+    -13.07,
+    -18.32,
     -0.0,
     3.1416
    ],
@@ -172,8 +166,8 @@
    "owner": "the carvers' kin",
    "why": "the carvers' kin wash here",
    "pose": [
-    7.456,
-    -18.228,
+    7.461,
+    -18.103,
     -0.0,
     3.1416
    ],
@@ -191,8 +185,8 @@
    "owner": "the carvers' kin",
    "why": "their washing",
    "pose": [
-    -4.424,
-    -18.333,
+    -4.421,
+    -18.35,
     -0.0,
     3.1416
    ],
@@ -207,5 +201,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

@@ -14,9 +14,10 @@ from shapely import MultiPoint, Polygon, box, unary_union
 import ts_street
 from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, tie
 from lean import Mesh
+from worn import dressed, sheet, tube
 
 I = np.eye(3)
-DYE = dict(sky=(.36, .72, .92), ochre=(1.0, .72, .30), madder=(.86, .30, .20), leaf=(.42, .60, .34), plain=(.95, .92, .84), dusk=(.38, .36, .52))
+DYE = dict(sky=(.17, .45, .64), ochre=(.80, .47, .13), madder=(.60, .14, .09), leaf=(.24, .38, .18), plain=(.82, .77, .66), dusk=(.20, .19, .36))
 V = lambda *p: np.array(p, float)
 
 
@@ -26,10 +27,22 @@ def stone(m, p, s, uv=STONE1, A=I, c=.03, j=.012, hide='d', taper=0., rgb=None):
     m.block('trim', np.asarray(p, float), A, s, uv, c, j, hide, taper, rgb)
 
 
+def cut(m, p, s, uv=STONE1, A=I, **k):
+    """A stone somebody stands beside: edges rolled and knocked, faces waved by the chisel."""
+    dressed(m, 'trim', p, s, uv, A, **k)
+
+
 def foot(m, x, y, h, w=.34, d=.46):
-    """A trestle's stone foot: a low plinth, then a shaft that draws in as it rises."""
-    stone(m, (x, y, 0), (w + .10, d + .10, .11), STONE2, c=.02, j=.006)
-    stone(m, (x, y, .11), (w, d, h - .11), STONE1, c=.028, j=.008, hide='du', taper=.035)
+    """A trestle's stone foot: a splayed base, a waist, and a head that spreads again under the boards."""
+    cut(m, (x, y, 0), (w + .12, d + .14, .15), STONE2, r=.035, chips=3, chip=.06, taper=.02, top=False)
+    cut(m, (x, y, .13), (w, d, h - .24), STONE1, r=.02, chips=0, taper=.03, belly=-.025, top=False, damp=False)
+    cut(m, (x, y, h - .13), (w + .06, d + .08, .13), CAP, r=.03, chips=3, chip=.05, damp=False)
+
+
+def pegs(m, at, r=.017):
+    """Heads of the hardwood pins that hold a joint."""
+    for q in at:
+        K.pole(m, np.asarray(q, float) - Z * .01, np.asarray(q, float) + Z * .012, r, 5, 'beam', True, (.52, .44, .36))
 
 
 def wood(m, a, b, w, d=None, c=.016, tone=None):
@@ -40,18 +53,44 @@ def wood(m, a, b, w, d=None, c=.016, tone=None):
     m.block('wood', a, np.stack((x, np.cross(z, x), z), 1), (w, d or w, L), K.timber_uv, c, .004, '', rgb=t)
 
 
-def planks(m, x0, x1, y0, y1, z, t, n, along='x', gap=.012, tone=None):
-    """A top of n heavy boards, their ends not quite even."""
-    s = (y1 - y0 if along == 'x' else x1 - x0) / n
-    for i in range(n):
-        e0, e1 = m.r.uniform(-.015, .015), m.r.uniform(-.015, .015)
-        q = (y0 if along == 'x' else x0) + s * (i + .5)
-        a, b = (V(x0 + e0, q, z), V(x1 + e1, q, z)) if along == 'x' else (V(q, y0 + e0, z), V(q, y1 + e1, z))
-        wood(m, a + Z * t / 2, b + Z * t / 2, s - gap if along == 'x' else s - gap, t, .012, tone)
+def planks(m, x0, x1, y0, y1, z, t, n, along='x', gap=.010, tone=None, pins=()):
+    """A top of n heavy boards of uneven width, their ends not quite level, a little bowed, pinned where they cross what bears them."""
+    lo, hi = (y0, y1) if along == 'x' else (x0, x1)
+    w = np.array([m.r.uniform(.8, 1.2) for _ in range(n)]); e = lo + np.concatenate(([0], np.cumsum(w / w.sum()))) * (hi - lo)
+    for a_, b_ in zip(e, e[1:]):
+        q, b = (a_ + b_) / 2, b_ - a_ - gap
+        e0, e1, up = m.r.uniform(-.035, .02), m.r.uniform(-.02, .035), m.r.uniform(-.004, .006)
+        P = [V(x0 + e0, q, z), V(x1 + e1, q, z)] if along == 'x' else [V(q, y0 + e0, z), V(q, y1 + e1, z)]
+        wood(m, P[0] + Z * (t / 2 + up), P[1] + Z * (t / 2 + up), b, t, min(.022, t * .3), tone)
+        for x in pins:
+            for s in (-.28, .28):
+                pegs(m, [V(x, q + b * s, z + t + up) if along == 'x' else V(q + b * s, x, z + t + up)])
 
 
-def rope(m, c, A, w, d, n=3, sides=0):
-    K.wrap(m, np.asarray(c, float), A, w, d, n, .05, .018, sides)
+def rope(m, c, A, w, d, n=3, sides=0, r=.017):
+    """Rope turned n times round a member at c, each turn standing round: A's third column runs along the member; sides > 0 for a round one of radius w."""
+    A, c = np.asarray(A, float), np.asarray(c, float)
+    if sides:
+        P = [(w * cos(a), w * sin(a), cos(a), sin(a)) for a in np.linspace(0, 2 * pi, max(8, sides) + 1)]
+    else:
+        x, y, k, q = w / 2, d / 2, .012, .38
+        P = [(-x + k, -y, -q, -.92), (x - k, -y, q, -.92), (x, -y + k, .92, -q), (x, y - k, .92, q), (x - k, y, q, .92), (-x + k, y, -q, .92), (-x, y - k, -.92, q), (-x, -y + k, -.92, -q)]
+        P.append(P[0])
+    v0, v1 = [q / 2 for q in K.WOOD['rope']]
+    L = np.concatenate(([0], np.cumsum([np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])]))) / 2
+    rows = []
+    for i in range(3 * n + 1):                          # three lines a turn: the groove, and either shoulder of the round
+        top = i % 3
+        h, z, t = (r * (.25 if top == 0 else 1.75), (i // 3 + (0, .27, .73)[top] - n / 2) * 2 * r, (0, -.55, .55)[top])
+        slip = m.r.uniform(-.15, .15) * r if top else 0
+        rows.append(([c + A @ V(x + a * h, y + b * h, z + slip) for x, y, a, b in P], [A @ (V(a, b, t) / np.linalg.norm((a, b, t))) for _, _, a, b in P], (.5, 1.08, 1.0)[top], (v0 + .1 * (v1 - v0), v0 + .3 * (v1 - v0), v0 + .85 * (v1 - v0))[top], (i // 3) * .19))
+    for (a, na, ca, va, ua), (b, nb, cb, vb, ub) in zip(rows, rows[1:]):
+        for q in range(len(P) - 1):
+            p_, n_ = np.array([a[q], a[q + 1], b[q + 1], b[q]]), np.array([na[q], na[q + 1], nb[q + 1], nb[q]])
+            t_, c_ = np.array([(ua + L[q], va), (ua + L[q + 1], va), (ua + L[q + 1], vb), (ua + L[q], vb)]), np.array([[ca] * 3, [ca] * 3, [cb] * 3, [cb] * 3])
+            if np.cross(p_[1] - p_[0], p_[2] - p_[0]) @ n_.sum(0) < 0:
+                p_, n_, t_, c_ = p_[::-1], n_[::-1], t_[::-1], c_[::-1]
+            m.poly('wood', p_, t_, n_, c_)
 
 
 ALONG_X = np.stack((V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)), 1)      # a frame whose third column runs along x
@@ -62,45 +101,60 @@ def fret(m, x0, x1, y, z, h=.10):
     K.band(m, Edge((x0, y), (x1, y)), 0, x1 - x0, z, h, 'fret', .012, ends=True, bottom=False, u0=0.)
 
 
+def tex(dye='plain', stripe=None, r=0.):
+    """(places on the cloth sheet for metres along and down, colour): plain linen under a dye, or one of the two stripes."""
+    v0 = .672 if stripe is None else stripe / 3 + .004
+    return (lambda a, b: (r + a / 1.5, v0 + min(.32, max(0., b) / 1.5 % .64 if b / 1.5 <= .32 else .32 - abs((b / 1.5) % .64 - .32)))), np.array(DYE[dye] if stripe is None else (1, 1, 1.))
+
+
 def cloth(m, P, dye='plain', stripe=None, under=.62):
     """A sheet of cloth from a grid of points (rows from head to hem), lit smooth and seen from both sides. stripe: 0 red, 1 green."""
     G = np.asarray(P, float)
-    N = np.cross(np.gradient(G, axis=1), -np.gradient(G, axis=0)); N /= np.linalg.norm(N, axis=2, keepdims=True)
-    nv, nu = G.shape[0] - 1, G.shape[1] - 1
-    L = np.linalg.norm(np.diff(G, axis=0), axis=2).mean(1).sum(); W = np.linalg.norm(np.diff(G, axis=1), axis=2).mean(0).sum()
-    v0, u0 = (.672 if stripe is None else stripe / 3 + .004), m.r.random()
-    t = np.array(DYE[dye] if stripe is None else (1, 1, 1.)) * m.r.uniform(.9, 1.05)
-    for j in range(nv):
+    f, t = tex(dye, stripe, m.r.random())
+    U = np.concatenate(([0], np.cumsum(np.linalg.norm(np.diff(G, axis=1), axis=2).mean(0)))); D = np.concatenate(([0], np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2).mean(1))))
+    sheet(m, 'cloth', G, lambda i, j: f(U[i], D[j]), t * m.r.uniform(.92, 1.05), under)
+
+
+def hung(m, x0, x1, y, z, drop, dye='plain', stripe=None, folds=3, back=.35, r=.05, fringe=True):
+    """A length thrown over a rail: gathered into folds that deepen as they fall, its foot uneven, its last threads loose."""
+    nu, nv = 3 * folds + 2, 5
+    r_, w = m.r, x1 - x0
+    ph, lean_, slope = r_.uniform(0, 6), r_.uniform(-.03, .03), r_.uniform(-.05, .05)
+    deep = [r_.uniform(.6, 1.25) for _ in range(nu + 1)]
+    lines = [(-r - .004, -drop * (1 - i / nv) ** 1.15) for i in range(nv)] + [(-r, .0), (-r * .5, r * .86), (r * .5, r * .86), (r, 0.)] + [(r + .004, -drop * back * i / 3) for i in (1, 2, 3)]
+    G = []
+    for a, b in lines:
+        t = max(0., -b) / drop
+        row = []
+        for i in range(nu + 1):
+            u = i / nu
+            fold = -(1 + sin(2 * pi * folds * u + ph)) * deep[i] * (.006 + .085 * t ** .6) * (1 if a < 0 else -1) * (abs(a) >= r)
+            x = x0 + w * (.5 + (u - .5) * (1 - .16 * t)) + lean_ * t + .012 * cos(2 * pi * folds * u + ph) * t
+            row.append(V(x, y + a - .03 * t * (1 if a < 0 else -1) + fold, z + b + (slope * (u - .5) + .012 * sin(9 * u + ph)) * t))
+        G.append(row)
+    cloth(m, G[::-1], dye, stripe)
+    if fringe:
+        f, t = tex(dye, stripe, .3); foot_ = np.array(G[0]); t = t * .9
         for i in range(nu):
-            I4 = ((j + 1, i), (j + 1, i + 1), (j, i + 1), (j, i))
-            p = np.array([G[a] for a in I4]); n = np.array([N[a] for a in I4])
-            f = np.cross(p[1] - p[0], p[2] - p[0])
-            n = n if (n @ f).sum() > 0 else -n
-            uv = [(u0 + b / nu * W / 1.5, v0 + min(.32, L / 1.5) * a / nv) for a, b in I4]
-            m.poly('cloth', p, uv, n, np.array([t] * 4)); m.poly('cloth', p[::-1], uv[::-1], -n[::-1], np.array([t * under] * 4))
+            for q in (.25, .75):
+                a = foot_[i] + (foot_[i + 1] - foot_[i]) * q; e = (foot_[i + 1] - foot_[i]) * .22
+                tip = a - Z * r_.uniform(.05, .085) + V(r_.uniform(-.012, .012), r_.uniform(-.01, .01), 0)
+                P, T = np.array([a - e, tip, a + e]), [f(0, 0), f(.01, .06), f(.02, 0)]
+                n = V(0, -1, 0); m.poly('cloth', P, T, n, t); m.poly('cloth', P[::-1], T[::-1], -n, t * .6)
 
 
-def hung(m, x0, x1, y, z, drop, dye='plain', stripe=None, folds=2, back=.35, r=.05):
-    """A length thrown over a rail: the front fall, the turn over the rail and a shorter fall behind."""
-    nu = 3 * folds
-    ph = m.r.uniform(0, 6)
-    prof = [(-r - .02, -drop), (-r - .03, -drop * .62), (-r - .01, -drop * .25), (-r, 0), (0, r), (r, 0), (r + .02, -drop * back)]
-    G = [[V(x0 + (x1 - x0) * i / nu * (1 - .05 * max(0, -b) / drop) + .025 * (x1 - x0) * max(0, -b) / drop, y + a + (.035 * sin(ph + i * 2.1) * max(0, -b) / drop), z + b) for i in range(nu + 1)] for a, b in prof]
-    cloth(m, G, dye, stripe)
-
-
-def out_(m, p, uv, n, rgb):
+def out_(m, p, uv, n, rgb, mat='wood'):
     """A face turned to look the way its normals do."""
     p, n = np.asarray(p, float), np.asarray(n, float)
     if np.cross(p[1] - p[0], p[2] - p[0]) @ (n if n.ndim == 1 else n.sum(0)) < 0:
         p, uv, n = p[::-1], uv[::-1], n if n.ndim == 1 else n[::-1]
-    m.poly('wood', p, uv, n, rgb)
+    m.poly(mat, p, uv, n, rgb)
 
 
 def rough(m, p, s, yaw=0., uv=STONE2, rgb=None):
     """A lump as it split: no two faces square."""
     A = axes(yaw) @ np.array(((1, 0, 0), (0, cos(t := m.r.uniform(-.12, .12)), -sin(t)), (0, sin(t), cos(t))))
-    stone(m, p, s, uv, A, .035, .05, 'd', m.r.uniform(.02, .07), rgb)
+    dressed(m, 'trim', p, s, uv, A, r=.03, seg=.17, rough=.035, chips=4, chip=.10, taper=m.r.uniform(.02, .06), rgb=rgb, damp=False, soft=.15)
 
 
 CHALK = np.array((1.12, 1.08, .98))          # stone fresh off the chisel
@@ -112,24 +166,24 @@ def banker(m, k=0):
     """A mason's bench with the work on it, half cut."""
     for x in (-.52, .52):
         foot(m, x, 0, .56, .36, .62)
-    planks(m, -.86, .86, -.42, .42, .56, .13, 3)
+    wood(m, (-.42, 0, .24), (.42, 0, .24), .13, .12)
+    planks(m, -.86, .86, -.42, .42, .56, .13, 3, pins=(-.52, .52))
     m.hit((0, 0, .35), (1.72, .84, .69))
     if k == 0:                                  # a block with its sign roughed out, still a stump at the back
         o = V(.18, .06, .69); A = axes(-.09)
-        stone(m, o, (.74, .46, .52), STONE2, A, .03, .02, 'd', rgb=CHALK)
-        K.sign_quad(m, 9, o + Z * .05, A, .44, .44, -.236, (1.1, 1.05, .95))
-        rough(m, o + A @ V(.02, .05, .50), (.62, .34, .13), -.05, rgb=CHALK * .95)
+        cut(m, o, (.74, .46, .50), STONE2, A, r=.022, rough=.007, chips=4, chip=.07, rgb=CHALK, damp=False)
+        K.sign_quad(m, 9, o + Z * .05, A, .42, .42, -.242, (1.1, 1.05, .95))
+        rough(m, o + A @ V(.04, .07, .47), (.58, .30, .15), -.05, rgb=CHALK * .95)
         m.hit(o + Z * .28, (.74, .46, .58), axes=A)
     elif k == 1:                                # a length of cap being run along a line
         o = V(-.04, .08, .69); A = axes(.05)
-        stone(m, o, (1.32, .42, .20), CAP, A, .03, .008, 'd', rgb=CHALK)
-        stone(m, o + A @ V(.33, 0, .20), (.66, .36, .16), CAP, A, .03, .008, 'd', rgb=CHALK)
-        rough(m, o + A @ V(-.34, .02, .19), (.60, .34, .13), .05, rgb=CHALK * .92)
+        cut(m, o, (1.32, .42, .20), CAP, A, r=.02, chips=4, rgb=CHALK, damp=False)
+        cut(m, o + A @ V(.33, 0, .19), (.66, .36, .16), CAP, A, r=.02, chips=3, rgb=CHALK, damp=False)
+        rough(m, o + A @ V(-.34, .02, .18), (.60, .34, .13), .05, rgb=CHALK * .92)
         m.hit(o + Z * .18, (1.32, .42, .36), axes=A)
-    for i in range(6):                          # chips where they fell
-        a = m.r.uniform(-1, 1)
-        w = m.r.uniform(.05, .13)
-        stone(m, (a * .95, -.52 - m.r.random() * .22, -.01), (w, w * .8, w * .5), STONE2, axes(m.r.uniform(0, 3)), .01, .01, 'd', .01, CHALK)
+    for i in range(9):                          # chips where they fell
+        a, w = m.r.uniform(-1, 1), m.r.uniform(.04, .13)
+        m.block('trim', (a * .95, -.50 - m.r.random() * .26, -.01), axes(m.r.uniform(0, 3)), (w, w * .8, w * .45), STONE2, .012, .012, 'd', .012, CHALK)
 
 
 def blocks(m, k=0):
@@ -141,8 +195,8 @@ def blocks(m, k=0):
     z = .12
     for i, row in enumerate(lay):
         for x, w in row:
-            A = axes(r.uniform(-.05, .05)); d, h = r.uniform(.72, .86), (.50, .44)[i]
-            stone(m, (x, r.uniform(-.04, .04), z), (w, d, h), (STONE1, STONE2)[r.random() < .5], A, .045, .03, '' if i == 0 else 'd', rgb=np.array((1.04, 1., .93)) * r.uniform(.85, 1.05))
+            A = axes(r.uniform(-.05, .05)); d, h = r.uniform(.72, .84), (.50, .44)[i]
+            cut(m, (x, r.uniform(-.04, .04), z), (w, d, h), (STONE1, STONE2)[r.random() < .5], A, r=.035, seg=.15, rough=.012, chips=7, chip=.10, rgb=np.array((1.04, 1., .93)) * r.uniform(.85, 1.05), damp=i == 0, soft=.4)
             m.hit((x, 0, z + h / 2), (w, d, h), axes=A)
         z += .50
 
@@ -169,8 +223,8 @@ def slabs(m, k=0):
     x = -.60
     for i, (n, w, h, y) in enumerate((('slabB', .62, 1.16, -.16), ('pierA', .46, 1.30, -.13), ('disc', .68, .78, -.20))):
         o = V(x + w / 2 - .06, y, .14)
-        stone(m, o, (w, .11, h), STONE1, L, .02, .006, 'd', rgb=CHALK * .95)
-        K.carve_quad(m, n, o + L @ V(0, 0, .04), L, w - .07, h - .08, -.058, (1.05, 1.02, .95))
+        cut(m, o, (w, .13, h), STONE1, L, r=.026, seg=.10, rough=.004, chips=8, chip=.055, rgb=CHALK * .95, damp=False)
+        K.carve_quad(m, n, o + L @ V(0, 0, .055), L, w - .11, h - .12, -.0735, (1.05, 1.02, .95))
         x += w + .02
     m.hit((0, .0, .7), (1.7, .42, 1.4))
 
@@ -191,7 +245,7 @@ def timbers(m, k=0):
             for x in (-.8, .8):
                 wood(m, (x, -.5, z + .02), (x, .5, z + .02), .06, .04, .006)
             z += .04
-    rope(m, (.55, 0, .16 + .22), ALONG_X, 1.02, .47, 2)
+    rope(m, (.55, 0, .16 + .22), ALONG_X, 1.02, .47, 3)
     m.hit((0, 0, .32), (L, .98, .5)); m.hit((0, 0, .68), (L, .5, .22))
 
 
@@ -208,8 +262,8 @@ def sledge(m, k=0):
         rope(m, (x, -.86, .30), ALONG_X, .16, .16, 3)
     if k:
         A = axes(.05)
-        stone(m, (0, .18, .29), (.86, 1.02, .62), STONE1, A, .05, .03, 'd', rgb=CHALK * .92)
-        rope(m, (0, .42, .60), ALONG_Y, .66, .90, 2); rope(m, (0, -.10, .60), ALONG_Y, .66, .90, 2)
+        cut(m, (0, .18, .29), (.86, 1.02, .60), STONE1, A, r=.04, seg=.15, rough=.012, chips=7, chip=.10, rgb=CHALK * .92, damp=False, soft=.4)
+        rope(m, (0, .42, .59), ALONG_Y, .61, .87, 2, r=.02); rope(m, (0, -.10, .59), ALONG_Y, .61, .87, 2, r=.02)
         m.hit((0, .18, .6), (.86, 1.02, .62))
     m.hit((0, .02, .15), (.95, 1.9, .29))
 
@@ -245,7 +299,7 @@ def steps(m, k=0):
         fret(m, -x + .02, x - .02, y0 + .008, h * (i + 1) - .155, .09)
     for s in (-1, 1):
         for i in range(3):
-            m.block('wood', V(s * (.58 - .05 * i), -.14 + .14 * i, h * i), I, (.05, .84 - .28 * i - .02, h - .05), K.beam_uv, .006, .002, 'du', rgb=(.72, .67, .60))
+            m.block('wood', V(s * (.565 - .05 * i), .02 + .14 * i, h * i), I, (.05, .78 - .28 * i, h - .05), K.beam_uv, .006, .002, 'du', rgb=(.72, .67, .60))
     w = .20
     P = []
     for i in range(3):
@@ -256,54 +310,76 @@ def steps(m, k=0):
 
 
 def table(m, k=0):
-    """A trestle: hardwood boards on two stone feet, fretted along the edge the buyer sees."""
-    for x in (-.58, .58):
-        foot(m, x, 0, .66, .30, .50)
-    wood(m, (-.78, 0, .70), (.78, 0, .70), .16, .08)
-    planks(m, -.88, .88, -.36, .36, .74, .07, 3)
+    """A trestle: hardwood legs let into stone shoes, a rail wedged through them, boards pinned across the top."""
+    for x in (-.60, .60):
+        for y in (-.24, .24):
+            cut(m, (x * 1.06, y * 1.12, 0), (.24, .24, .19), STONE2, r=.03, chips=3, chip=.06, taper=.02)
+            wood(m, (x * 1.05, y * 1.10, .15), (x * .94, y * .92, .68), .12, .12, .02)
+        wood(m, (x * .94, -.35, .69), (x * .94, .35, .69), .13, .10, .02)
+        wood(m, (x, -.24, .33), (x, .24, .33), .08, .10, .014)
+    wood(m, (-.74, 0, .33), (.74, 0, .33), .09, .11, .016)
+    for x in (-.67, .67):                       # the wedge that keeps the rail
+        wood(m, (x, 0, .24), (x, 0, .44), .035, .06, .006, .62)
+    planks(m, -.88, .88, -.36, .36, .74, .07, 4, pins=(-.56, .56))
     m.hit((0, 0, .40), (1.76, .72, .81))
 
 
 def lowtable(m, k=0):
-    """A low square table of stone to sit round, four of the year's signs let into its top."""
-    stone(m, (0, 0, 0), (.62, .62, .12), STONE2, c=.025)
-    stone(m, (0, 0, .12), (.46, .46, .26), STONE1, hide='du', taper=.04)
-    stone(m, (0, 0, .38), (.92, .92, .12), CAP, c=.03, j=.008, hide='')
-    for i, (x, y) in enumerate(((-1, 1), (1, 1), (-1, -1), (1, -1))):
-        q = (4, 8, 12, 7)[i]
-        a, b, s = x * .19, y * .19, .175
-        m.poly('months', [V(a - s, b - s, .503), V(a + s, b - s, .503), V(a + s, b + s, .503), V(a - s, b + s, .503)], [K.sign_uv(q, *u) for u in ((0, 1), (1, 1), (1, 0), (0, 0))], (0, 0, 1))
+    """A low square table of stone to sit round: a worn slab on four stub feet, a painted fret let in round its edge."""
+    for x in (-.30, .30):
+        for y in (-.30, .30):
+            cut(m, (x, y, 0), (.22, .22, .38), STONE2, r=.035, chips=3, chip=.05, taper=.012, belly=.012, top=False)
+    cut(m, (0, 0, .36), (.94, .94, .14), CAP, r=.035, seg=.10, chips=9, chip=.055, rough=.0015, damp=False)
+    a, b = K.TRIM.rows['fret']
+    q, w = .335, .08
+    for i in range(4):
+        A = axes(i * pi / 2)
+        P = [A @ V(*c, .5035) for c in ((-q, -q), (q, -q), (q - w, -q + w), (-q + w, -q + w))]
+        m.poly('trim', P, [(0, b), (2 * q / 4, b), ((2 * q - w) / 4, a), (w / 4, a)], (0, 0, 1))
     m.hit((0, 0, .25), (.92, .92, .5))
 
 
 def seat(m, k=0):
-    """A stepped stone seat with a folded mat on it."""
-    stone(m, (0, 0, 0), (.56, .50, .15), STONE2, c=.025)
-    stone(m, (0, 0, .15), (.44, .38, .20), STONE1, hide='du', taper=-.02)
-    stone(m, (0, 0, .35), (.54, .48, .09), CAP, c=.022, j=.006, hide='')
-    fret(m, -.19, .19, -.195, .19, .11)
-    P = [[V(x, y, z) for x in (-.235, 0, .235)] for y, z in ((.27, .33), (.262, .448), (0, .458), (-.262, .448), (-.275, .30))]
-    cloth(m, P, ('sky', 'madder', 'ochre')[k])
-    m.hit((0, 0, .22), (.54, .48, .44))
+    """A stone seat, its top worn hollow by those who came before, a folded reed-cloth mat tied over it."""
+    for x in (-.17, .17):
+        cut(m, (x, 0, 0), (.17, .42, .34), STONE1, r=.03, chips=3, chip=.05, taper=-.012, belly=-.018, top=False)
+    cut(m, (0, 0, .13), (.24, .16, .12), STONE2, r=.02, chips=0, top=False)
+    cut(m, (0, 0, .33), (.58, .50, .12), CAP, r=.035, seg=.09, chips=8, chip=.06, rough=.004, dish=.022, damp=False)
+    fret(m, -.19, .19, -.249, .352, .07)
+    r = m.r                                     # the mat: three folds, each a little askew
+    for i in range(3):
+        A, z, w, d = axes(r.uniform(-.06, .06)), .432 + .021 * i, .40 - .008 * i, .33 - .01 * i
+        G = [[A @ V(x, y, 0) + Z * (z + h) for x in np.linspace(-w / 2, w / 2, 5)] for y, h in ((d / 2, 0), (d / 2 + .010, .012), (d / 2, .024), (d / 5, .021), (-d / 5, .021), (-d / 2, .024), (-d / 2 - .010, .012), (-d / 2, 0))]
+        cloth(m, G, ('sky', 'madder', 'ochre')[k])
+        for s in (-1, 1):                       # the open side of the fold
+            P = [A @ V(s * w / 2, y, 0) + Z * (z + h) for y, h in ((-d / 2, 0), (d / 2, 0), (d / 2, .024), (-d / 2, .024))]
+            out_(m, P, [(.1, .70), (.3, .70), (.3, .712), (.1, .712)], axes(0)[:, 0] * s, np.array(DYE[('sky', 'madder', 'ochre')[k]]) * .72, 'cloth')
+    cord = lambda P: tube(m, 'wood', P, .008, lambda L, q: (L / 2, K.WOOD['rope'][0] / 2 + q * (K.WOOD['rope'][1] - K.WOOD['rope'][0]) / 2), 4, 1.)
+    cord([V(-.06, -.18, .425), V(-.06, -.172, .50), V(-.06, 0, .503), V(-.06, .172, .50), V(-.06, .18, .425)])
+    cord([V(-.215, .02, .425), V(-.205, .02, .50), V(-.06, .02, .507), V(.205, .02, .50), V(.215, .02, .425)])
+    m.hit((0, 0, .23), (.56, .48, .46))
 
 
 def clothrack(m, k=0):
     """Lengths of dyed cloth over two rails, for sale or to dry."""
     for x in (-.98, .98):
-        foot(m, x, 0, .30, .26, .40)
-        wood(m, (x, 0, .28), (x, 0, 1.96), .11)
-        wood(m, (x, -.30, 1.42), (x, .06, 1.42), .08)
+        cut(m, (x, 0, 0), (.32, .46, .24), STONE2, r=.035, chips=4, chip=.07, taper=.03)
+        wood(m, (x, 0, .20), (x, 0, 2.02), .115, None, .022)
+        wood(m, (x, -.33, 1.42), (x, .08, 1.42), .085, None, .016)
+        wood(m, (x, -.24, .22), (x, -.03, .72), .08, None, .014)
+        rope(m, (x, 0, 1.42), I, .12, .12, 3)
     for y, z in ((0, 1.90), (-.27, 1.47)):
-        K.pole(m, (-1.16, y, z), (1.16, y, z), .035, 6, 'beam', True)
+        K.pole(m, (-1.16, y, z), (1.16, y, z), .035, 7, 'beam', True)
     for x in (-.98, .98):
-        rope(m, (x, 0, 1.88), I, .11, .11, 4)
+        rope(m, (x, 0, 1.88), I, .12, .12, 4)
+        rope(m, (x, -.27, 1.45), ALONG_Y, .09, .09, 2)
     a, b = ((('sky', None), ('plain', None), ('ochre', None)), (('madder', None), ('dusk', None))) if k == 0 else (((None, 1), ('plain', None), ('sky', None)), (('plain', None), (None, 0)))
-    x = -.86
-    for (d, s), w, dr in zip(a, (.52, .50, .58), (1.35, 1.18, 1.42)):
-        hung(m, x, x + w, 0, 1.90, dr, d or 'plain', s); x += w + .05
-    x = -.74
-    for (d, s), w, dr in zip(b, (.62, .56), (1.0, .88)):
-        hung(m, x, x + w, -.27, 1.47, dr, d or 'plain', s, back=.5); x += w + .22
+    x = -.88
+    for (d, s), w, dr in zip(a, (.50, .46, .60), (1.35, 1.02, 1.46)):
+        hung(m, x, x + w, 0, 1.90, dr, d or 'plain', s, folds=3 if w > .48 else 2); x += w + .08
+    x = -.72
+    for (d, s), w, dr in zip(b, (.60, .44), (1.06, .74)):
+        hung(m, x, x + w, -.27, 1.47, dr, d or 'plain', s, back=.5, folds=3 if w > .5 else 2); x += w + .30
     for x in (-.98, .98):
         m.hit((x, 0, 1.), (.3, .4, 2.))
     m.hit((0, -.1, 1.2), (1.9, .34, 1.5))
@@ -311,31 +387,39 @@ def clothrack(m, k=0):
 
 def cookstone(m, k=0):
     """A cook's hearth for a stall: a stone bench open at the front, its bed for a low fire, two pot holes in the slab over it."""
-    stone(m, (0, 0, 0), (1.62, .86, .14), STONE2, c=.03)
+    cut(m, (0, 0, 0), (1.66, .90, .15), STONE2, r=.035, seg=.14, chips=8, chip=.08)
     for x in (-.62, .62):
-        stone(m, (x, 0, .14), (.30, .78, .52), STONE1, hide='du', c=.03)
+        cut(m, (x, 0, .13), (.30, .78, .54), STONE1, r=.02, seg=.14, chips=0, top=False, damp=False, belly=.008)
     stone(m, (0, .30, .14), (.94, .18, .52), STONE1, hide='dulr', c=.02, rgb=(.42, .36, .32))
     m.poly('soil', [V(-.47, -.38, .145), V(.47, -.38, .145), V(.47, .21, .145), V(-.47, .21, .145)], [(0, 0), (.3, 0), (.3, .2), (0, .2)], (0, 0, 1), (.42, .28, .20))
     top = .66                                   # the slab in pieces about two open holes
     for x0, x1, y0, y1 in ((-.84, .84, .22, .45), (-.84, .84, -.45, -.24), (-.84, -.43, -.24, .22), (-.07, .07, -.24, .22), (.43, .84, -.24, .22)):
-        stone(m, ((x0 + x1) / 2, (y0 + y1) / 2, top), (x1 - x0, y1 - y0, .13), CAP, c=.014, j=.0, hide='', rgb=(.86, .80, .74))
-    fret(m, -.76, -.48, -.392, .30, .15); fret(m, .48, .76, -.392, .30, .15)
+        cut(m, ((x0 + x1) / 2, (y0 + y1) / 2, top), (x1 - x0, y1 - y0, .13), CAP, r=.022, seg=.14, chips=3, chip=.045, rough=.002, rgb=(.86, .80, .74), damp=False)
+    fret(m, -.735, -.515, -.396, .30, .14); fret(m, .515, .735, -.396, .30, .14)
     m.hit((0, 0, .07), (1.62, .86, .14)); m.hit((0, 0, .72), (1.68, .90, .13)); m.hit((0, .25, .4), (1.54, .3, .52))
     for x in (-.62, .62):
         m.hit((x, 0, .4), (.3, .78, .52))
 
 
 def washstone(m, k=0):
-    """A ribbed slab to beat and scrub cloth on, a wet length left over it."""
-    stone(m, (0, .10, 0), (.86, .56, .34), STONE2)
-    a = .34
+    """A sloped trough of stone with a ribbed bed to scrub cloth on, a wet length left over its lip."""
+    for x in (-.26, .26):
+        cut(m, (x, .30, 0), (.24, .26, .42), STONE2, r=.03, chips=2, chip=.05, top=False)
+        cut(m, (x, -.30, 0), (.24, .22, .17), STONE2, r=.03, chips=2, chip=.05, top=False)
+    a = .30
     A = np.array(((1, 0, 0), (0, cos(a), -sin(a)), (0, sin(a), cos(a))))
-    o = V(0, -.02, .26)
-    stone(m, o, (.94, .86, .11), STONE1, A, .025, .008, '')
-    for i in range(7):
-        stone(m, o + A @ V(0, -.33 + .11 * i, .105), (.80, .045, .022), CAP, A, .010, 0, 'd')
-    P = [[o + A @ V(x + .02 * sin(j * 2 + x * 7), y, .155 + z) for x in (.06, .22, .38)] for j, (y, z) in enumerate(((.46, -.12), (.44, .0), (.15, .0), (-.18, .0), (-.44, -.0), (-.48, -.20)))]
-    cloth(m, P, 'sky')
+    o = V(0, -.02, .24)
+    cut(m, o, (.92, .98, .20), STONE1, A, r=.035, chips=9, chip=.07, hollow=(.085, .07), rgb=(1.05, 1.03, .97))
+    for i in range(8):
+        y = -.30 + .075 * i
+        P = [(y - .037, .122), (y - .016, .150), (y + .016, .150), (y + .037, .122)]
+        for (p, z), (q, w) in zip(P, P[1:]):
+            n = A @ V(0, z - w, q - p)
+            m.poly('trim', [o + A @ V(-.365, p, z), o + A @ V(.365, p, z), o + A @ V(.365, q, w), o + A @ V(-.365, q, w)], [CAP('u', *t, .9, .9, .3) for t in ((0, p + .4), (.66, p + .4), (.66, q + .4), (0, q + .4))], n / np.linalg.norm(n), (.95, .94, .90))
+    rows = ((.56, .02), (.50, .19), (.40, .222), (.25, .17), (.05, .166), (-.12, .168))
+    G = [[o + A @ V(-.02 + .30 * u + .02 * sin(j * 2.2 + u * 5), y, z + .010 + .012 * sin(9 * u + j)) for u in np.linspace(0, 1, 7)] for j, (y, z) in enumerate(rows)]
+    G.insert(0, [q + V(0, .02, -.20 - .03 * sin(i)) for i, q in enumerate(G[0])])
+    cloth(m, G, 'sky')
     m.hit((0, 0, .26), (.94, .84, .5))
 
 
@@ -359,7 +443,15 @@ def reeds(m, k=0):
                        [(U0 + h0 * L / 2, v0 + (v1 - v0) * q / 6), (U0 + h0 * L / 2, v0 + (v1 - v0) * (q + 1) / 6), (U0 + h1 * L / 2, v0 + (v1 - v0) * (q + 1) / 6), (U0 + h1 * L / 2, v0 + (v1 - v0) * q / 6)], [e[0], e[1], e[1], e[0]], c * (.7 + .3 * h1))
         rag = [p + d * (L * (1 + m.r.uniform(-.03, .06))) + (s * cos(2 * pi * q / 6) + u * sin(2 * pi * q / 6)) * .17 for q in range(6)]
         out_(m, rag, [(.1 * q, v0 + (v1 - v0) * (q % 2)) for q in range(6)], d, c * .8)
-        rope(m, p + d * L * .415, np.stack((s, -u, d), 1), .105, 0, 3, 7)
+        rope(m, p + d * L * .415, np.stack((s, -u, d), 1), .105, 0, 4, 8)
+        for q in range(16):                              # loose heads and feet, no two of a length
+            b, top_ = m.r.uniform(0, 2 * pi), q < 13
+            e, R_ = s * cos(b) + u * sin(b), .15 if top_ else .14
+            o = p + d * L * (.93 if top_ else .10) + e * R_ * m.r.uniform(.75, 1.02)
+            g = d * (m.r.uniform(.09, .27) if top_ else -m.r.uniform(.08, .12)) + e * m.r.uniform(.01, .07)
+            w_ = np.cross(d, e) * m.r.uniform(.018, .032)
+            t_ = [(.1 * q, v0 + .01), (.1 * q, v0 + .05), (.1 * q + .12, v0 + .03)]
+            out_(m, [o - w_, o + w_, o + g], t_, e, c * 1.05); out_(m, [o + w_ - e * .004, o - w_ - e * .004, o + g - e * .004], t_, -e, c * .6)
     m.hit((0, 0, .8), (.8, .7, 1.6))
 
 
@@ -377,7 +469,13 @@ def mats(m, k=0):
         for s in (-1, 1):
             Q = [p + V(s * L / 2 + e, 0, 0) for p in P]
             uv = [(.05 + r * cos(2 * pi * q / n) * .4, (v0 + v1) / 2 + r * sin(2 * pi * q / n) * .4) for q in range(n)]
-            out_(m, Q, uv, (s, 0, 0), c * .55)
+            out_(m, Q, uv, (s, 0, 0), c * .38)
+            turns_, k_ = 2.6, 22                        # the roll itself, edge on
+            for q in range(k_):
+                a0, a1 = [2 * pi * turns_ * h / k_ + i for h in (q, q + 1)]
+                r0, r1 = [r * (.14 + .80 * h / k_) for h in (q, q + 1)]
+                o, x_ = V(s * (L / 2 + .004) + e, y, z), lambda a, R: V(0, R * cos(a), R * sin(a))
+                out_(m, [o + x_(a0, r0), o + x_(a0, r0 + r * .13), o + x_(a1, r1 + r * .13), o + x_(a1, r1)], [(q * .03, v0 + .01), (q * .03, v0 + .035), (q * .03 + .03, v0 + .035), (q * .03 + .03, v0 + .01)], (s, 0, 0), c * m.r.uniform(.9, 1.1))
         for x in (-.32, .32):
             rope(m, (x + e, y, z), ALONG_X, r - .004, 0, 2, 9)
     m.hit((0, 0, .22), (1.15, .82, .44))
@@ -385,13 +483,14 @@ def mats(m, k=0):
 
 def herbs(m, k=0):
     """A long stone trough of growing pot herbs."""
-    stone(m, (0, 0, 0), (1.44, .40, .12), STONE2, c=.02)
-    stone(m, (0, 0, .12), (1.60, .52, .34), STONE1, hide='u', taper=-.02)
-    fret(m, -.72, .72, -.268, .24, .13)
-    m.poly('soil', [V(-.76, -.22, .455), V(.76, -.22, .455), V(.76, .22, .455), V(-.76, .22, .455)], [(0, 0), (.4, 0), (.4, .1), (0, .1)], (0, 0, 1), (.7, .6, .5))
-    for i in range(11):
-        c = V(-.66 + .132 * i, m.r.uniform(-.10, .10), .43)
-        t, h, b = m.r.uniform(-1.2, 1.2), m.r.uniform(.24, .46), m.r.uniform(.34, .52)
+    for x in (-.52, .52):
+        cut(m, (x, 0, 0), (.26, .42, .13), STONE2, r=.03, chips=2, chip=.05, top=False)
+    cut(m, (0, 0, .11), (1.60, .54, .36), STONE1, r=.04, seg=.13, chips=9, chip=.085, rough=.008, taper=-.02, hollow=(.075, .06), top=False)
+    fret(m, -.66, .66, -.289, .22, .12)
+    m.poly('soil', [V(-.72, -.20, .425), V(.72, -.20, .425), V(.72, .20, .425), V(-.72, .20, .425)], [(0, 0), (.4, 0), (.4, .1), (0, .1)], (0, 0, 1), (.7, .6, .5))
+    for i in range(13):
+        c = V(-.62 + .103 * i, m.r.uniform(-.10, .10), .41)
+        t, h, b = m.r.uniform(-1.2, 1.2), m.r.uniform(.20, .46), m.r.uniform(.30, .50)
         d = V(cos(t), sin(t), 0) * b / 2
         up = Z * h + V(m.r.uniform(-.1, .1), m.r.uniform(-.14, .06), 0)
         lo, hi = np.array((.7, .7, .62)), np.array((1.2, 1.2, .95)) * m.r.uniform(.85, 1.1)
@@ -400,44 +499,70 @@ def herbs(m, k=0):
 
 
 def offering(m, k=0):
-    """A three-stepped stone where thanks are left, its face carved with the sleeping disc."""
-    for i, (w, h) in enumerate(((1.02, .20), (.78, .24), (.58, .22))):
-        stone(m, (0, 0, (0, .20, .44)[i]), (w, w, h), (STONE2, STONE1, CAP)[i], c=.03, hide='d')
+    """A three-stepped stone where thanks are left, its steps worn by hands, its head carved with the sleeping disc."""
+    for i, (w, h) in enumerate(((1.04, .21), (.80, .25), (.60, .23))):
+        cut(m, (0, 0, (0, .20, .44)[i]), (w, w, h), (STONE2, STONE1, CAP)[i], r=.035, seg=.12, chips=(9, 5, 5)[i], chip=(.075, .05, .05)[i], rough=(.006, .004, .0015)[i], damp=i == 0, dish=.0)
     for q in range(4):
         A = axes(q * pi / 2)
-        a, b = A @ V(-.35, -.39, 0), A @ V(.35, -.39, 0)
-        K.band(m, Edge(a[:2], b[:2]), 0, .70, .255, .13, 'fret', .010, ends=False, bottom=False, u0=0.)
-    s = .20
-    m.poly('carve', [V(-s, -s, .663), V(s, -s, .663), V(s, s, .663), V(-s, s, .663)], [((4.2 + 1.5 * u) / 8, (7.85 - 1.5 * v) / 8) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))], (0, 0, 1))
+        a, b = A @ V(-.28, -.390, 0), A @ V(.28, -.390, 0)
+        K.band(m, Edge(a[:2], b[:2]), 0, .56, .265, .115, 'fret', .012, ends=True, bottom=False, u0=0.)
+    s = .165
+    m.poly('carve', [V(-s, -s, .6735), V(s, -s, .6735), V(s, s, .6735), V(-s, s, .6735)], [((4.2 + 1.5 * u) / 8, (7.85 - 1.5 * v) / 8) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))], (0, 0, 1))
     m.hit((0, 0, .10), (1.02, 1.02, .2)); m.hit((0, 0, .43), (.76, .76, .46))
 
 
 def ledge(m, k=0):
     """A long low ledge of stone to stand jars and baskets on, out of the wet."""
     for x in (-.62, .62):
-        stone(m, (x, 0, 0), (.26, .36, .20), STONE2, hide='du', c=.02)
-    stone(m, (0, 0, .20), (1.74, .48, .11), CAP, c=.025, j=.010, hide='')
+        cut(m, (x, 0, 0), (.30, .38, .21), STONE2, r=.035, chips=3, chip=.06, taper=.02, top=False)
+    cut(m, (0, 0, .20), (1.74, .50, .11), CAP, r=.03, seg=.12, chips=11, chip=.07, rough=.004, dish=.008, damp=False)
     m.hit((0, 0, .155), (1.74, .48, .31))
 
 
 def canopy(m, k=0):
-    """Shade for people who wait: a dyed sheet drawn over four posts, laced at each and sagging between."""
-    X, Y = 1.70, 1.45
+    """Shade for people who wait: a dyed sheet drawn by its corners to four posts, sagging between them, its edges rolled and mended."""
+    X, Y, dye = 1.70, 1.45, ('sky', 'ochre', 'madder')[k]
+    top = lambda sy: 2.60 + .20 * (sy > 0)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            stone(m, (sx * X, sy * Y, 0), (.36, .36, .24), STONE2, c=.03, taper=.03)
-            wood(m, (sx * X, sy * Y, .2), (sx * X, sy * Y, 2.62 + .16 * (sy > 0)), .11)
-            tie(m, V(sx * X, sy * Y, 2.46 + .16 * (sy > 0)), .14, .14, I, 4, .013)
+            cut(m, (sx * X, sy * Y, 0), (.38, .38, .28), STONE2, r=.04, chips=4, chip=.08, taper=.035)
+            wood(m, (sx * X, sy * Y, .2), (sx * (X + .03), sy * (Y + .03), top(sy) + .12), .12, None, .026)
+            rope(m, (sx * (X + .03), sy * (Y + .03), top(sy) - .04), I, .12, .12, 4)
             m.hit((sx * X, sy * Y, 1.3), (.2, .2, 2.6))
-    for sy in (-1, 1):
-        K.pole(m, (-X - .14, sy * Y, 2.55 + .08 + .08 * sy), (X + .14, sy * Y, 2.55 + .08 + .08 * sy), .035, 6)
-    G = []
-    for j in range(7):
-        t = j / 6
-        y, z = Y + .12 - (2 * Y + .24) * t, 2.755 - .16 * t
-        G.append([V(-X - .02 + (2 * X + .04) * i / 6, y, z - (.24 * (4 * t * (1 - t)) * (.35 + .65 * 4 * (i / 6) * (1 - i / 6)) )) for i in range(7)])
-    G.append([p + V(0, -.03, -.24 - .03 * (i % 2)) for i, p in enumerate(G[-1])])
-    cloth(m, G, ('sky', 'ochre', 'madder')[k], under=.8)
+    nu, nv = 18, 12
+    G = np.zeros((nv + 1, nu + 1, 3))
+    a, b = X - .16, Y - .16
+    for j in range(nv + 1):
+        for i in range(nu + 1):
+            u, v = 2 * i / nu - 1, 1 - 2 * j / nv
+            eu, ev = 1 - u * u, 1 - v * v
+            G[j, i] = (u * (a - .20 * ev), v * (b - .20 * eu), 2.60 + .10 * (v + 1) - .04 - .17 * (eu + ev) - .12 * eu * ev + .012 * sin(7 * u + 3 * v) * (eu * ev) ** .5)
+    
+    cloth(m, G, dye, under=.78)
+    n = 36                                              # the front falls in worn scallops
+    hem = [np.array([np.interp(q * nu / n, range(nu + 1), G[nv][:, k]) for k in range(3)]) for q in range(n + 1)]
+    fall = [.02 + (.10 + .12 * abs(sin(pi * q / n * 5)) ** .7 + m.r.uniform(-.018, .018)) * min(1, sin(pi * q / n) * 3) for q in range(n + 1)]
+    cloth(m, [[q + V(0, -.012 - .04 * t * (1 + .7 * sin(i * .9)), -f_ * t) for i, (q, f_) in enumerate(zip(hem, fall))] for t in (0, .5, 1)], dye, under=.78)
+    f, t = tex(dye, None, .1)
+    for P in (G[0], G[:, 0], G[:, -1], G[nv]):
+        tube(m, 'cloth', P, .017 if P is not G[nv] else .010, lambda L, q: f(L, .05 + q * .05), 5, t * .82)
+    for (j, i), w, h, d in (((3, 4), 3, 2, 'plain'), ((7, 11), 2, 2, 'plain')):          # mended places
+        Q = np.array([[G[j, i] * (1 - y) * (1 - x) + G[j, i + w] * (1 - y) * x + G[j + h, i] * y * (1 - x) + G[j + h, i + w] * y * x for x in np.linspace(.12, .88, 3)] for y in np.linspace(.12, .88, 3)])
+        Q[..., 2] = [[_height(G, *c[:2]) + .012 for c in row] for row in Q]
+        g, c = tex(d, None, .4); sheet(m, 'cloth', Q, lambda i_, j_: g(i_ * .2, j_ * .2), t * (1.5, 1.2, 1.1), .6)
+    for (j, i), sx, sy in (((0, 0), -1, 1), ((0, nu), 1, 1), ((nv, 0), -1, -1), ((nv, nu), 1, -1)):        # laced to its post, the end left hanging
+        e, q = G[j, i], V(sx * (X + .0), sy * (Y + .0), top(sy) - .04)
+        lace = lambda L, s: (L / 2, K.WOOD['rope'][0] / 2 + s * (K.WOOD['rope'][1] - K.WOOD['rope'][0]) / 2)
+        for o in (-.025, .025):
+            tube(m, 'wood', [e + V(-sx * .06, -sy * .06, .02 + o * .4), e + Z * (.012 + o), q + Z * o], .013, lace, 5)
+        p = q + V(-sx * .02, -sy * .085, -.05)
+        tube(m, 'wood', [p, p + V(.02 * sx, -.012 * sy, -.16), p + V(0, -.004 * sy, -.30 - .05 * m.r.random())], .012, lace, 5)
+
+
+def _height(G, x, y):
+    """How high the sheet G hangs over a spot."""
+    d = np.linalg.norm(G[..., :2] - (x, y), axis=2).ravel(); i = d.argsort()[:4]; w = 1 / (d[i] + 1e-4) ** 2
+    return float((G[..., 2].ravel()[i] * w).sum() / w.sum())
 
 
 def scaffold(m, k=0):
@@ -463,31 +588,14 @@ def scaffold(m, k=0):
         t = (i + .8) / 8.2
         P((.38, -Y - .42 + .4 * t, 2.55 * t), (.84, -Y - .42 + .4 * t, 2.55 * t), .022)
     m.hit((.61, -Y - .22, .9), (.5, .4, 1.8))
-    stone(m, (-.62, .06, D + .08), (.52, .40, .34), STONE1, axes(.2), .035, .02, 'd', rgb=CHALK)
-
-
-def toolbox(m, k=0):
-    """A mason's open tray: mallets of bone-pale wood, wedges and a coil, carried by its bar."""
-    m.block('wood', V(0, 0, 0), I, (.84, .40, .05), K.beam_uv, .008, .002, 'd', rgb=(.8, .74, .66))
-    for s in (-1, 1):
-        m.block('wood', V(0, s * .185, .05), I, (.84, .035, .19), K.beam_uv, .008, .002, 'd', rgb=(.82, .76, .68))
-        m.block('wood', V(s * .40, 0, .05), I, (.04, .34, .40), K.beam_uv, .008, .002, 'd', taper=.04, rgb=(.78, .72, .64))
-    K.pole(m, (-.44, 0, .40), (.44, 0, .40), .024, 6, 'beam', True)
-    for x, y, z, yaw in ((-.15, -.05, .16, .25), (.18, .06, .17, -.4)):       # mallets: a drum of hardwood on a handle
-        A = axes(yaw); o = V(x, y, z)
-        K.pole(m, o - A @ V(.09, 0, 0), o + A @ V(.09, 0, 0), .065, 8, 'end', True, (1.15, 1.05, .9))
-        K.pole(m, o, o + A @ V(0, .0, 0) + A @ V(.02, -.30, .10), .016, 5, cap=True)
-    for i in range(5):
-        x = -.30 + .13 * i
-        m.block('metal', V(x, .11 - .05 * (i % 2), .06), axes(.3 * i), (.045, .05, .15), K.beam_uv, .006, 0, 'd', taper=.016)
-    m.hit((0, 0, .13), (.84, .40, .26))
+    cut(m, (-.62, .06, D + .08), (.52, .40, .34), STONE1, axes(.2), r=.03, chips=5, chip=.07, rgb=CHALK, damp=False)
 
 
 S = 'Saxhleel stoneworkers of Tsonac'
 #   name: (make, k, kind, extras, held pieces it stands in for)
 PIECES = {
-    'banker': (banker, 0, 'station', {}, 'no held piece is a mason\'s bench; the held work table has thin legs and would not bear a block'),
-    'banker, cap': (banker, 1, 'station', {}, 'as the banker'),
+    'banker': (banker, 0, 'station', dict(tops=[(.69, (-.80, -.36, -.26, .36), 0)]), 'no held piece is a mason\'s bench; the held work table has thin legs and would not bear a block'),
+    'banker, cap': (banker, 1, 'station', dict(tops=[(.69, (-.80, -.38, .80, -.17), 0)]), 'as the banker'),
     'block pile': (blocks, 0, 'store', {}, 'held cut stone is Nordic or Imperial ruin stone, a different colour from the city\'s'),
     'great block': (blocks, 1, 'store', {}, 'as the block pile'),
     'offcuts': (offcuts, 0, 'store', {}, 'held rubble is ruin rubble, mossed and grey'),
@@ -515,7 +623,6 @@ PIECES = {
     'canopy': (canopy, 0, 'store', {}, 'held tents and awnings are fur or Imperial canvas'),
     'canopy, ochre': (canopy, 1, 'store', {}, 'as the canopy'),
     'scaffold': (scaffold, 0, 'store', {}, 'held scaffolds are Solitude\'s and the giant\'s camp\'s, squared and nailed'),
-    'tool tray': (toolbox, 0, 'small', {}, 'the held toolbox is Dwarven or Nordic'),
 }
 REST = ('low stone table', 'offering stone', 'jar ledge')          # things lie on these; nobody works at them
 key = lambda name: 'ARGTsoYard' + ''.join(w.capitalize() for w in name.replace(',', '').split())

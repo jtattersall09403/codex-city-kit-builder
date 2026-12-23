@@ -1,16 +1,16 @@
 {"spots": [
-  {"id": "yard-banker-spot", "at": [41.6, 13.0], "looks": "s", "size": [1.85, 1.3]},
   {"id": "yard-offcuts-spot", "at": [45.4, 14.0], "looks": "w", "size": [1.9, 1.4]},
-  {"id": "yard-tray-spot", "at": [43.6, 13.45], "looks": "s", "size": [1.2, 0.8]}
+  {"id": "yard-tray-spot", "at": [43.6, 13.45], "looks": "s", "size": [1.2, 0.8]},
+  {"id": "yard-banker-spot", "at": [42.3, 17.6], "looks": "s", "size": [1.9, 1.5]}
  ],
  "things": [
   {"id": "land-sledge-1", "piece": "loaded sledge", "role": "store", "put": {"against": "e", "in": "zone:C", "along": 0.62}, "owner": "the carvers", "must": true, "serves": ["stone-landing"], "why": "the last block off the raft"},
   {"id": "land-sledge-2", "piece": "sledge", "role": "store", "put": {"against": "n", "in": "zone:C", "along": 0.9}, "owner": "the carvers", "why": "waiting for the next"},
   {"id": "yard-banker", "piece": "banker", "role": "station", "put": {"fills": "yard-banker-spot"}, "user": "a carver", "must": true, "serves": ["stone-landing"], "why": "carving is done where buyers can watch"},
-  {"id": "yard-tray", "piece": "tool tray", "role": "dressing", "put": {"fills": "yard-tray-spot"}, "owner": "the carvers", "why": "the carver's own"},
   {"id": "yard-slabs", "piece": "slab rack", "role": "store", "put": {"against": "n", "in": "zone:CarversYard", "along": 0.2}, "owner": "the carvers", "why": "ordered and paid for"},
   {"id": "yard-offcuts", "piece": "offcuts", "role": "store", "put": {"fills": "yard-offcuts-spot"}, "owner": "the carvers", "why": "swept up at dusk"},
-  {"id": "yard-jar", "piece": "tall jar", "role": "store", "put": {"at": "yard-slabs", "side": "right", "gap": 0.12}, "owner": "the carvers", "why": "water for the grinding"}
+  {"id": "yard-jar", "piece": "tall jar", "role": "store", "put": {"at": "yard-slabs", "side": "right", "gap": 0.12}, "owner": "the carvers", "why": "water for the grinding"},
+  {"id": "yard-tools", "role": "goods", "put": {"on": "yard-banker"}, "goods": "tools", "why": "the carver's mallets and points, by the work", "owner": "the carvers", "amount": "few"}
  ],
  "people": [
   {"who": "a carver", "at": "yard-banker", "side": "front", "does": "cutting a sign", "when": "day"},

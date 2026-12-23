@@ -1,5 +1,5 @@
 {
- "from": "ae7905822640e1b56d525a0c06715362",
+ "from": "d8f064bb93cc0b11495be491cfe679c0",
  "space": "thorn-causeway",
  "faults": 0,
  "in_refs": [
@@ -12,8 +12,7 @@
    "piece": "stone seat",
    "role": "seat",
    "put": {
-    "against": "LowWatch 1",
-    "along": "left"
+    "fills": "thorn-seat-spot"
    },
    "must": true,
    "serves": [
@@ -21,8 +20,8 @@
    ],
    "why": "the guard's place through a long day",
    "pose": [
-    2.812,
-    0.304,
+    2.86,
+    -0.2,
     0.0,
     4.7124
    ],
@@ -44,8 +43,8 @@
    ],
    "why": "water for people off the Thorn road",
    "pose": [
-    2.829,
-    -0.367,
+    2.809,
+    -0.874,
     0.0,
     4.7124
    ],
@@ -64,7 +63,7 @@
    "why": "stone to mend the causeway",
    "pose": [
     -2.623,
-    0.735,
+    0.752,
     0.0,
     1.5708
    ],
@@ -79,5 +78,5 @@
   }
  ],
  "awaiting": [],
- "table": "c0dc935bdfa1"
+ "table": "00162121f402"
 }

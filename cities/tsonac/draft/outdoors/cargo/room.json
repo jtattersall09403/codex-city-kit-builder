@@ -210,21 +210,6 @@
  ],
  "reserves": [
   {
-   "id": "yard-banker-spot",
-   "role": "spot",
-   "position": [
-    0.46,
-    -0.71,
-    0.686,
-    3.1416
-   ],
-   "extent": [
-    1.85,
-    1.3,
-    2.0
-   ]
-  },
-  {
    "id": "yard-offcuts-spot",
    "role": "spot",
    "position": [
@@ -251,6 +236,21 @@
    "extent": [
     1.2,
     0.8,
+    2.0
+   ]
+  },
+  {
+   "id": "yard-banker-spot",
+   "role": "spot",
+   "position": [
+    1.16,
+    3.89,
+    0.686,
+    3.1416
+   ],
+   "extent": [
+    1.9,
+    1.5,
     2.0
    ]
   }
