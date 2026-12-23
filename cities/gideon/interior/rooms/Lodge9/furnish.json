@@ -1,4 +1,4 @@
-{"room": "Lodge9", "about": "She writes down the tide. The ledger table and the signal shelf stand in the light and everything points at them; the old ledgers have the best shelf, dry and in order. The rest is as bare as a watch hut: one bed, one bowl, one good lantern.", "table": "c0dc935bdfa1",
+{"room": "Lodge9", "about": "She writes down the tide. The ledger table and the signal shelf stand in the light and everything points at them; the old ledgers have the best shelf, dry and in order. The rest is as bare as a watch hut: one bed, one bowl, one good lantern.", "table": "04ae9fa582a5", "narrow": [],
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "night-berth"}, "user": "Uxith-Tal", "serves": ["room-lodge9"], "must": true, "why": "the window beside it looks at the channel", "pose": [1.765, 0.408, 0.0, 3.1416], "form": "ware:ReedPallet"},
   {"id": "ledger", "role": "goods", "put": {"on": "ledger table"}, "goods": "papers", "owner": "Uxith-Tal", "amount": "some", "why": "this year's ledger, open, a reed pen and a cup of ink"},

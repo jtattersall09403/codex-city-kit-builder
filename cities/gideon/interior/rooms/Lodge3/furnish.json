@@ -1,4 +1,4 @@
-{"room": "Lodge3", "about": "A mender of canoe cloth. Her long rail of patched sail crosses the whole lodge and everything else gives way to it: she sleeps behind it, eats beside the door, and keeps cloth, not food, on her best shelf.", "table": "c0dc935bdfa1",
+{"room": "Lodge3", "about": "A mender of canoe cloth. Her long rail of patched sail crosses the whole lodge and everything else gives way to it: she sleeps behind it, eats beside the door, and keeps cloth, not food, on her best shelf.", "table": "04ae9fa582a5", "narrow": [],
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "folding-cot"}, "user": "Weesha-Tel", "serves": ["room-lodge3"], "must": true, "why": "behind the rail, with the cloth for a curtain", "pose": [0.04, 2.282, 0.0, 4.6949], "form": "ware:ReedPallet"},
   {"id": "stitch-seat", "piece": "stool", "role": "seat", "put": {"fills": "stitch-idle"}, "user": "Weesha-Tel", "serves": ["room-lodge3"], "must": true, "why": "she works along the rail from this end", "pose": [0.481, -0.596, 0.02, 0.3142], "form": "King of the Murkmire.esp:08EAD4"},
