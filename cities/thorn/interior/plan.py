@@ -80,7 +80,9 @@ def lot_rooms(b, l):
                 s = r.s_of(i, q['at']); L = r.length(i); w = q['w']; m = .12 if q['kind'] == 'door' else .2
                 if q['kind'] == 'door' and not (w/2+m < s < L-w/2-m): s = float(np.clip(s, w/2+m, L-w/2-m)) if L > w+2*m else s
                 if not (w/2+m-.01 <= s <= L-w/2-m+.01): continue
-                t = min(q['t'], r.h-.12-(q['z']-r.z)); r.holes[i].append(Hole(q['kind'], s, w, max(0., q['z']-r.z), t, max(.2, LineString(r.ends(i)).distance(Point(q['at']))) if q['kind'] == 'door' else min(.42, thick[q['edge']]), q.get('ref', '')))
+                t = min(q['t'], r.h-.12-(q['z']-r.z))
+                if q['kind'] == 'window' and q['z']-r.z < .95: up = .95-(q['z']-r.z); q = dict(q, z=q['z']+up); t -= up      # inside, a sill high enough to stand a chest or bench under
+                r.holes[i].append(Hole(q['kind'], s, w, max(0., q['z']-r.z), t, max(.2, LineString(r.ends(i)).distance(Point(q['at']))) if q['kind'] == 'door' else min(.42, thick[q['edge']]), q.get('ref', '')))
                 r.claim(i, s-w/2-.16, s+w/2+.16, q['kind']); break
             else:
                 if q['kind'] == 'door': r.info.setdefault('fault', []).append('door '+q['ref']+' does not land')
@@ -94,7 +96,7 @@ def link(cell, A, B):
     for a in A:
         for b in B:
             dz = b.z-a.z
-            if abs(dz) > 1.25: continue
+            if abs(dz) > 1.25 or (b if dz >= 0 else a).h < .35+1.95 or (a if dz >= 0 else b).h-.1-abs(dz) < 1.95: continue
             for i in range(a.n):
                 for j in range(b.n):
                     p, q = a.ends(i); u = (q-p)/np.hypot(*(q-p)); c, d = b.ends(j); v = (d-c)/np.hypot(*(d-c))
@@ -111,8 +113,7 @@ def link(cell, A, B):
                             if best is None or cost < best[0]: best = (cost, a, i, s1, b, j, s2, w, gap, dz)
                         break
     if not best: return False
-    _, a, i, s1, b, j, s2, w, gap, dz = best; t = min(2.3, min(a.h, b.h)-.35)
-    lowr, hir = (a, b) if dz >= 0 else (b, a); h0 = abs(dz)
+    _, a, i, s1, b, j, s2, w, gap, dz = best; h0 = abs(dz); lowr, hir = (a, b) if dz >= 0 else (b, a); t = min(2.3, hir.h-.35, lowr.h-.1-h0 if h0 > .02 else lowr.h-.35)
     for r, k, s, o in ((a, i, s1, b), (b, j, s2, a)):
         up = o.z-r.z; r.holes[k].append(Hole('link', s, w, max(0., up), t if up <= 0 else t, max(.05, gap/2), o.id, dict(rise=up))); r.claim(k, s-w/2-.15, s+w/2+.15, 'link')
         if up > .02:
@@ -161,9 +162,9 @@ def _cells():
 
 def stair_up(c, rs):
     for lo, up in zip(list(rs), list(rs)[1:]):
-        big = lo.poly.area; wide = 1.35 if big > 150 else 1.1 if big > 70 else .95; avoid = [i for i, k in enumerate(lo.kind) if k == 'street']
+        big = lo.poly.area; wide = [1.35] if big > 150 else []; wide += [1.2] if big > 26 else []; avoid = [i for i, k in enumerate(lo.kind) if k == 'street']
         avoid = {lo.src[i] for i in avoid}; st = None
-        for w, ex, gs in ((wide, 1.05, (.27, .25)), (.9, 1., (.27, .25, .235)), (.8, .9, (.25, .235, .22, .205)), (.72, .72, (.22, .205, .19))):
+        for w, ex, gs in (*((w, 1.1, (.27, .25)) for w in wide), (1.05, 1.05, (.27, .25)), (.95, 1.05, (.27, .25)), (.9, 1., (.27, .25, .235)), (.8, .9, (.25, .235, .22, .205)), (.72, .72, (.22, .205, .19))):
             st = stairs(lo, up, w, gs, avoid, exit=ex)
             if st: break
         if st: seat(lo, up, st); lo.info['well'] = st.well; up.info.setdefault('below', []).append(st)

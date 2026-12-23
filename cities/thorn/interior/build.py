@@ -73,7 +73,7 @@ def doors(c, r, o):
     for i in range(r.n):
         for h in r.holes[i]:
             if h.kind != 'door': continue
-            arch = shells.STYLE[r.style]['arch']; w, t = round(h.w, 2), round(h.t, 2); kind = 'Great' if w > 1.6 else dict(pointed='Dres', round='Keep').get(arch, 'Plank'); kind = 'Velothi' if r.style == 'velothi' else kind; name = f'Door{kind}{"" if kind != "Great" else arch.title()}_{round(w*100)}x{round(t*100)}'
+            arch = dict(shells.STYLE[r.style], **getattr(r, 'look', {}))['arch']; w, t = round(h.w, 2), round(h.t, 2); kind = 'Great' if w > 1.6 else dict(pointed='Dres', round='Keep').get(arch, 'Plank'); kind = 'Velothi' if r.style == 'velothi' else kind; name = f'Door{kind}{"" if kind != "Great" else arch.title()}_{round(w*100)}x{round(t*100)}'
             if name not in c.pieces: c.pieces[name] = fittings.door(kind, arch, w, t)
             at = np.append(r.spot(i, h.s, -.26), r.z+h.h0)-o; yaw = r.yaw(i); c.put(name, at, yaw, kind='DOOR', slot=h.ref); a = r.spot(i, h.s, 1.0)
             c.doors.append(dict(slot=h.ref, room=r.id, at=at.round(3).tolist(), yaw=yaw, arrival=[*(np.append(a, r.z)-o).round(3).tolist(), yaw], width=w, height=t))

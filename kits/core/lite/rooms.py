@@ -267,7 +267,7 @@ def reveal(m, f, o, depth, mat, front=0., splay=0., back=None, backmat='glass', 
     for i in range(n):
         j = (i+1) % n; d = math.dist(o[i], o[j])
         if d < 1e-4 or (not floor and abs(o[i, 1]-o[j, 1]) < 1e-6 and o[i, 1] < o[:, 1].min()+1e-6): run += d; continue
-        m.quad(mat, A[j], A[i], B[i], B[j], [((run+d)/k, 0), (run/k, 0), (run/k, (depth+front)/k), ((run+d)/k, (depth+front)/k)], [col, col, inner, inner]); run += d
+        m.quad(mat, A[i], A[j], B[j], B[i], [(run/k, 0), ((run+d)/k, 0), ((run+d)/k, (depth+front)/k), (run/k, (depth+front)/k)], [col, col, inner, inner]); run += d
     if back:
         lo, hi = q.min(0), q.max(0); uv = (q-lo)/(hi-lo); m.poly(backmat, B, rect(uv) if rect else (q/TILE.get(backmat, 1.)), backcol)
 

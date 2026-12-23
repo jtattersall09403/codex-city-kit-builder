@@ -246,12 +246,19 @@ def finish(c):
         base = list(recipe(c, r)); sg = Q['sign'].get(key(r))
         if sg: n, w = sg; k = min(1+bool(base and base[0].get('fit') in ('hearth', 'altar', 'dais', 'forge')), len(base)); base.insert(k, S('sit' if n in ('backrest', 'rest') else 'look', 'own wall', w, 'showy', n))
         c.pieces = dict(c.pieces); keep = snapshot(c, r); best = None; order = base
-        for turn in range(3):                       # what would not fit is tried again before the rest
-            restore(c, r, keep); missed = fill(c, r, order); cost = sum(3 if q.get('fit') or q['use'] in ('cook', 'sleep', 'sell') else 1 for q in missed)
-            if best is None or cost < best[0]: best = (cost, order)
-            if not missed: break
-            order = missed+[q for q in order if not any(q is z for z in missed)]
-        if best[1] is not order or missed: restore(c, r, keep); missed = fill(c, r, best[1])
+        F = F_.Floor(r); F_.piers(c, r); restore(c, r, keep); wide = []
+        for w in (.58, .45, .34, .27):              # the widest walk the empty room allows, then narrower where furniture needs it
+            F.wide = w
+            if F.joined(): wide.append(w)
+        for w in wide or [.27]:
+            order = base
+            for turn in range(3):                   # what would not fit is tried again before the rest
+                restore(c, r, keep); missed = fill(c, r, order, w); cost = sum(3 if q.get('fit') or q['use'] in ('cook', 'sleep', 'sell') else 1 for q in missed)+dict(zip((.58, .45, .34, .27), (0, .9, 2.5, 4.)))[w]
+                if best is None or cost < best[0]: best = (cost, order, w); full = not missed
+                if not missed: break
+                order = missed+[q for q in order if not any(q is z for z in missed)]
+            if full: break
+        restore(c, r, keep); missed = fill(c, r, best[1], best[2])
         F_.springs(c, r); F_.lights(c, r, r.F, max(1, round(r.poly.area/(24 if sum(x.poly.area for x in c.rooms) < 420 else 34)))); r.missed = [q['role'] for q in missed]
         if not r.F.joined(): c.fault.append(r.id+' has no clear route')
 
@@ -264,8 +271,8 @@ def restore(c, r, keep):
     for k in set(c.pieces)-pieces: del c.pieces[k]
 
 
-def fill(c, r, steps):
-    F = F_.Floor(r); r.F = F; F_.piers(c, r); missed = []
+def fill(c, r, steps, wide=.27):
+    F = F_.Floor(r); F.wide = wide; r.F = F; F_.piers(c, r); missed = []
     for q in steps:
         if not (F_.middle if 'mid' in q else F_.cage if 'cage' in q else F_.put)(c, r, F, q): missed.append(q)
     return missed

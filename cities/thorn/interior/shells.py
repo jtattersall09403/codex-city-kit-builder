@@ -43,7 +43,7 @@ def walls(room, top=None, look=None):
         zone(m, f, 0., k, mat, holes, q['out'], col=f_(np.array(c)*(wash if wash is not None and q.get('washfoot') else 1.)), u0=u0, base=b0, turn=mat in ('boards',) and False)
         if hb: zone(m, f, k, k+hb, 'trim' if q['band'][0] in TRIM else q['band'][0], holes, q['out']+.025, T(q['band'][0]) if q['band'][0] in TRIM else None, f_((1, 1, 1)), u0=u0)
         ch = .2 if q['cornice'] and q['cornice'] in TRIM else 0.; ch = .34 if q['cornice'] == 'wine' else ch; field = q['field']; mid = k+hb; line = q.get('line')
-        if line: zone(m, f, mid, line, field, holes, 0., col=f_(tint*np.asarray(wash)), u0=u0, base=b0); zone(m, f, line, line+.05, 'trim', holes, .012, T('gilt') if q.get('gilt') else T('strap'), f_((1, 1, 1)), u0=u0); mid = line+.05
+        if line: zone(m, f, mid, line, field, holes, 0., col=f_(tint*np.asarray(wash)), u0=u0, base=b0); zone(m, f, line, line+.05, 'trim', holes, .018, T('gilt') if q.get('gilt') else T('strap'), f_((1, 1, 1)), u0=u0); mid = line+.05
         zone(m, f, mid, H-ch, field, holes, 0., col=f_(tint), u0=u0, base=b0)
         if ch: zone(m, f, H-ch, H, 'trim', holes, .07 if q['cornice'] == 'mould' else .03, T(q['cornice']), f_((1, 1, 1)), u0=u0)
         for h, o in zip(room.holes[i], holes): hole(m, room, i, f, h, o, q)
@@ -387,9 +387,7 @@ def ceiling(room, look=None):
         for p in pieces_of(well):
             r = ring_of(p)
             for a, b in zip(r, np.roll(r, -1, 0)):
-                mid = Point((a+b)/2)
-                if g.exterior.distance(mid) < .12: continue
-                L = math.dist(a, b); v = T('plain'); m.quad('trim' if q['rib'] != 'beam' else 'beam', [*a, z], [*b, z], [*b, z+.3], [*a, z+.3], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .15), (0, .15)], .8)
+                L = math.dist(a, b); v = T('plain'); m.quad('trim' if q['rib'] != 'beam' else 'beam', [*b, z], [*a, z], [*a, z+.3], [*b, z+.3], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .15), (0, .15)], .8)
     return m, top
 
 

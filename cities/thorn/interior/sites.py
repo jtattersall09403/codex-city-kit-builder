@@ -50,9 +50,9 @@ def divide(r, most, t=.22):
         e = np.array([d[1], -d[0]]); s = r.ring @ e
         for x in np.linspace(s.min()+1.5, s.max()-1.5, 21):
             if x < s.min()+1.5: continue
-            o = e*x; line = LineString([o-d*90, o+d*90]); c = line & P
+            o = e*x; line = LineString([o-d*900, o+d*900]); c = line & P
             if c.geom_type != 'LineString' or c.length < 1.8 or c.intersects(keep): continue
-            far = lambda sg: Polygon([o-d*90+e*sg*t/2, o+d*90+e*sg*t/2, o+d*90+e*sg*90, o-d*90+e*sg*90]); A, B = P & far(1), P & far(-1)
+            far = lambda sg: Polygon([o-d*900+e*sg*t/2, o+d*900+e*sg*t/2, o+d*900+e*sg*900, o-d*900+e*sg*900]); A, B = P & far(1), P & far(-1)
             if A.geom_type != 'Polygon' or B.geom_type != 'Polygon': continue
             k = min(A.area, B.area)/P.area
             if k < .27 or min(A.area, B.area) < 11: continue
@@ -92,7 +92,7 @@ def divide(r, most, t=.22):
         if not w/2+.2 < L*f < L-w/2-.2: continue
         if ok is None or busy.distance(Point(p)) > ok[0]+.4: ok = (busy.distance(Point(p)), p)
     for x, y in ((a, b), (b, a)):
-        i = next(i for i in range(x.n) if x.kind[i] == 'inner' and x.length(i) > w+.1); s = x.s_of(i, ok[1]); x.holes[i].append(Hole('link', s, w, 0., min(2.3, x.h-.35), t/2, y.id, dict(rise=0.))); x.claim(i, s-w/2-.15, s+w/2+.15, 'link'); x.solid.append(Polygon([x.spot(i, s-w/2), x.spot(i, s+w/2), x.spot(i, s+w/2, .8), x.spot(i, s-w/2, .8)]))
+        i = min((i for i in range(x.n) if x.kind[i] == 'inner' and x.length(i) > w+.1), key=lambda i: sh.LineString(x.ends(i)).distance(sh.Point(ok[1]))); s = x.s_of(i, ok[1]); x.holes[i].append(Hole('link', s, w, 0., min(2.3, x.h-.35), t/2, y.id, dict(rise=0.))); x.claim(i, s-w/2-.15, s+w/2+.15, 'link'); x.solid.append(Polygon([x.spot(i, s-w/2), x.spot(i, s+w/2), x.spot(i, s+w/2, .8), x.spot(i, s-w/2, .8)]))
     return divide(a, most)+divide(b, most)
 
 

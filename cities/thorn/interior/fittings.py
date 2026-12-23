@@ -339,7 +339,7 @@ def piece(c, r, kind, w=None):
 class Floor:
     """What is taken on one room's floor, and whether a person can still get everywhere."""
     def __init__(self, r):
-        self.r = r; self.block = []; self.keys = []; self.keep = list(r.solid); free = r.floor
+        self.r = r; self.wide = .27; self.block = []; self.keys = []; self.keep = list(r.solid); free = r.floor
         for i in range(r.n):
             for h in r.holes[i]:
                 if h.kind in ('door', 'link'): self.keys.append(r.spot(i, h.s, .75 if h.kind == 'door' or not h.data.get('rise', 0) > .2 else .75+.28*math.ceil(h.data['rise']/.2)))
@@ -348,12 +348,12 @@ class Floor:
         for v in r.info.get('void', []): self.block.append(v.buffer(.12))
         for p in r.info.get('piers', []): self.block.append(Point(p).buffer(.36, quad_segs=1))
     def walk(self, extra=()):
-        g = self.r.floor.buffer(-.30)-sh.union_all([b.buffer(.27, quad_segs=2) for b in [*self.block, *extra]]); return g
+        w = self.wide; g = self.r.floor.buffer(-w-.03)-sh.union_all([b.buffer(w, quad_segs=2) for b in [*self.block, *extra]]); return g
     def joined(self, extra=(), keys=()):
         g = self.walk(extra); P = [p for p in sh.get_parts(g) if p.area > .02]; K = [*self.keys, *keys]
         if not K: return True
         near = [min(range(len(P)), key=lambda i: P[i].distance(Point(k))) if P else -1 for k in K]
-        return bool(P) and len(set(near)) == 1 and all(P[near[0]].distance(Point(k)) < .45 for k in K)
+        return bool(P) and len(set(near)) == 1 and all(P[near[0]].distance(Point(k)) < self.wide+.18 for k in K)
 
 
 def tries(r, w, tall, off):
