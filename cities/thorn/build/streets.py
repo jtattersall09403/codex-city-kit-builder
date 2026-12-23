@@ -13,6 +13,7 @@ from plan import street_level
 
 PAVE = dict(Hearing='flags', Market='flags', Cistern='flags', ShrineCourt='flags', WeighYard='setts', ClaimsStair=None)
 RISE = .175
+COPE = skins.TRIM['cope'][0]+.003
 
 
 def steep(poly):
@@ -67,17 +68,20 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
     a, b, c, d = g.bounds; h = .4; xs = np.arange(a-1, c+1+h, h); ys = np.arange(b-1, d+1+h, h); X, Y = np.meshgrid(xs, ys); Z = z(X, Y)
     gen = contourpy.contour_generator(xs, ys, Z, fill_type='OuterOffset'); lo, hi = math.floor(Z.min()/rise), math.ceil(Z.max()/rise)
     for k in range(lo, hi+1):
-        band = polys(gen.filled(k*rise, (k+1)*rise)) & g
+        band = polys(gen.filled(k*rise, (k+1.35)*rise)) & g
         for p in parts(band.simplify(.07)):
             p = sh.orient_polygons(p); r = [np.array(q.coords)[:-1, :2] for q in (p.exterior, *p.interiors)]; flat = np.concatenate(r); t = tri2(r); top = (k+1)*rise
             P = np.column_stack((flat, np.full(len(flat), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
-            m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
+            # A tread is one to three long stones: along the stair by its own axis, from worn front edge to back by the slope.
+            d_ = flat-flat.mean(0); ax = np.linalg.eigh(d_.T @ d_)[1][:, 1]; run = d_ @ ax; w = p.area/max(np.ptp(run), .1); f_ = np.clip((z(*flat.T)-k*rise)/rise, 0, 1)
+            if w < 1.3: m.tris('trim', P[t], np.stack([run/4+k*.377 % 1, COPE+min(.118, w/4)*(.03+.94*f_)], -1)[t], (np.ones((len(P), 3))*(shade(P)*(1.12-.34*f_))[:, None])[t])
+            else: m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
                 Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
                 for u in np.flatnonzero(low & ((Zo < k*rise+.03) | (Zo < top-.015) & ~shut)):          # a riser, or the cheek where the steps end beside plain paving
                     foot = min(top-rise, Zo[u])-.04
-                    L = np.hypot(*(e[u]-q[u]))/3; a_, b_ = (q[u, 0]*.31+k*.413) % 1, (k*.237) % 1; m.quad('ashlar', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.055), (a_, b_+.055)], [.42, .42, .85, .85])
+                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.044), (a_, b_+.044)], [.42, .42, .80, .80])
 
 
 def ramp(m, g, z=G):
@@ -88,13 +92,13 @@ def ramp(m, g, z=G):
 def ascent():
     """The claims stair: four flights of twenty-four, eight metres wide, cheeks and bowl plinths."""
     m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']; rr = np.random.default_rng(24)
-    m.solid(((x0+x1)/2, -99.25, z-.3), (8, 1.5, .6)); m.quad('flags', [x0, -100, z], [x1, -100, z], [x1, y, z], [x0, y, z])
+    m.solid(((x0+x1)/2, -99.25, z-.3), (8, 1.5, .6)); m.quad('flags', [x0-.8, -100, z], [x1+.8, -100, z], [x1+.8, y+.05, z], [x0-.8, y+.05, z])
     for f in range(4):
         for i in range(24):
             a_, b_, c_, t_, q_ = rr.random(5); c_ = .86+.2*c_
-            m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(a_, b_), (a_+8/k, b_), (a_+8/k, b_+.055), (a_, b_+.055)], np.array([.5, .5, .95, .95])*c_)
-            z += RISE; m.quad('ashlar', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(t_, q_), (t_+8/k, q_), (t_+8/k, q_+.108), (t_, q_+.108)], np.array([1.25, 1.22, 1.15])*c_); y += .325
-        end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0, y, z], [x1, y, z], [x1, end, z], [x0, end, z]); y = end
+            m.quad('trim', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(a_, COPE+.04), (a_+2, COPE+.04), (a_+2, COPE+.084), (a_, COPE+.084)], np.array([.5, .5, .95, .95])*c_)
+            z += RISE; m.quad('trim', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(a_, COPE), (a_+2, COPE), (a_+2, COPE+.081), (a_, COPE+.081)], np.array([1.25, 1.22, 1.15])*c_); y += .325
+        end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0-.8, y, z], [x1+.8, y, z], [x1+.8, end, z], [x0-.8, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):
         y = -98.5; z = STAIR['low']
@@ -103,9 +107,9 @@ def ascent():
             top = lambda q: za+(q-ya)/(yb-ya)*(zb-za)+.75
             a, b = (xa, xb)
             m.quad('ashlar', [b, ya, za-.3], [b, yb, zb-.3], [b, yb, top(yb)], [b, ya, top(ya)], None, .8) if side < 0 else m.quad('ashlar', [a, yb, zb-.3], [a, ya, za-.3], [a, ya, top(ya)], [a, yb, top(yb)], None, .8)
-            m.quad('ashlar', [a, yb, zb-1.4], [a, ya, za-1.4], [a, ya, top(ya)], [a, yb, top(yb)], None, .8) if side < 0 else m.quad('ashlar', [b, ya, za-1.4], [b, yb, zb-1.4], [b, yb, top(yb)], [b, ya, top(ya)], None, .8)
+            m.quad('ashlar', [a, yb, zb-3.], [a, ya, za-3.], [a, ya, top(ya)], [a, yb, top(yb)], None, .8) if side < 0 else m.quad('ashlar', [b, ya, za-3.], [b, yb, zb-3.], [b, yb, top(yb)], [b, ya, top(ya)], None, .8)
             m.quad('trim', [a, ya, top(ya)], [b, ya, top(ya)], [b, yb, top(yb)], [a, yb, top(yb)], [(0, .5625), (0, .6875), (2.2, .6875), (2.2, .5625)])
-            m.quad('ashlar', [a, ya, za-1.4], [b, ya, za-1.4], [b, ya, top(ya)], [a, ya, top(ya)]); m.quad('ashlar', [b, yb, zb-.5], [a, yb, zb-.5], [a, yb, top(yb)], [b, yb, top(yb)])
+            m.quad('ashlar', [a, ya, za-3.], [b, ya, za-3.], [b, ya, top(ya)], [a, ya, top(ya)]); m.quad('ashlar', [b, yb, zb-.5], [a, yb, zb-.5], [a, yb, top(yb)], [b, yb, top(yb)])
             m.solid(((a+b)/2, (ya+yb)/2, (za+zb)/2+.3), (.8, 7.8, 5.4))
             hang.append(dict(piece='FireBowl', at=np.array([(a+b)/2, ya+.05, za-.02]), yaw=0.))
             y = yb+1.6; z = zb

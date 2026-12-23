@@ -8,7 +8,7 @@ import skins
 from skins import TRIM, OPEN, RELIEF, CLOTH, cell
 from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE
-from lite.parts import outline, opening, band, panel, ringstrip, roof
+from lite.parts import outline, opening, band, panel, walled, ringstrip, roof
 from ground import district, QUAY, QUAY_Z, SITE
 from plan import FORT_Z
 import streets
@@ -155,6 +155,17 @@ def quayside():
     return out, hang
 
 
+def rear(m, a, b, h, L, G):
+    """The back of the arcade: blind pointed bays where the street lies low enough to see it, a painted frieze under the coping."""
+    F = Face([*a, 2.], [*b, 2.], [*a, h+.9], [*b, h+.9]); F = F if F.out[:2] @ np.array([(b-a)[1], -(b-a)[0]]) > 0 else Face([*b, 2.], [*a, 2.], [*b, h+.9], [*a, h+.9]); holes = []; c = max(1, int(L/2.8))
+    for k in range(c):
+        s = L/2+(k-(c-1)/2)*2.8; z = float(G(*F.at(s, 0, .5)[:2]))-2.; t = min(2.7, F.H-z-1.7)
+        if t < 1.4 or L < 2.4: continue
+        o = outline('pointed', s, z+.45, 1.5, t, 5); holes.append(o); opening(m, F, o, .14, 'plaster', backmat='plaster', rect=lambda uv: uv*.5); band(m, F, o, .2, .07, 'ashlar', (0, .07), skipbase=False)
+    walled(m, F, 'plaster', holes, (1., 1.8, 3.), lambda q: np.interp(q[:, 2], [2.2, 3.2, 4.4, h], [.56, .8, .97, 1.])[:, None]*np.array([1, .96, .88])); u, w = TRIM['wine'][:2]
+    m.quad('trim', *[F.at(x, y, .03) for x, y in ((0, F.H-.5), (L, F.H-.5), (L, F.H-.05), (0, F.H-.05))], [(0, u), (L/4, u), (L/4, w), (0, w)])
+
+
 def yard():
     """Grain yard inside the water gate: flat court with a curved arcaded retaining wall uphill."""
     from ground import G
@@ -168,8 +179,9 @@ def yard():
         for k in range(c):
             if h < 5: break
             o = outline('round', L/2+(k-(c-1)/2)*3.0, .2, 2.1, min(3.2, h-2.8), 3); holes.append(o); opening(m, F, o, .5, 'ashlar', rect=lambda uv: cell(OPEN['win_amber'], uv)); band(m, F, o, .25, .08, 'ashlar', (0, .08))
-        panel(m, F, 'plaster', holes, tint=lambda q: np.interp(q[:, 2], [2.2, 3.4, h], [.6, .92, 1.])[:, None]*np.array([1, .96, .88])); a3, b3 = [*b, h+.9], [*a, h+.9]; m.quad('trim', a3, b3, [*(a+nn*.45), h+.9], [*(b+nn*.45), h+.9], [(0, .5625), (L/4, .5625), (L/4, .6875), (0, .6875)]); m.quad('plaster', [*(a+nn*.45), h-1.2], [*(b+nn*.45), h-1.2], [*(b+nn*.45), h+.9], [*(a+nn*.45), h+.9]); u, w = TRIM['blue'][:2]; m.quad('trim', F.at(0, F.H-.5, .06), F.at(L, F.H-.5, .06), F.at(L, F.H-.02, .06), F.at(0, F.H-.02, .06), [(0, u), (L/4, u), (L/4, w), (0, w)])
-        m.solid([*((a+b)/2+nn*.22), (h+3)/2], (L, .45, h-1.), math.atan2(*(b-a)[::-1]))
+        panel(m, F, 'plaster', holes, tint=lambda q: np.interp(q[:, 2], [2.2, 3.4, h], [.6, .92, 1.])[:, None]*np.array([1, .96, .88])); a3, b3 = [*b, h+.9], [*a, h+.9]; m.quad('trim', a3, b3, [*(a+nn*.55), h+.9], [*(b+nn*.55), h+.9], [(0, .5625), (L/4, .5625), (L/4, .6875), (0, .6875)]); rear(m, a+nn*.55, b+nn*.55, h, L, G); u, w = TRIM['blue'][:2]; m.quad('trim', F.at(0, F.H-.5, .06), F.at(L, F.H-.5, .06), F.at(L, F.H-.02, .06), F.at(0, F.H-.02, .06), [(0, u), (L/4, u), (L/4, w), (0, w)])
+        for e_, g_ in ((a, 1), (b, -1)): q = [[*e_, 2.], [*(e_+nn*.55), 2.], [*(e_+nn*.55), h+.9], [*e_, h+.9]]; m.quad('plaster', *(q if g_ < 0 else q[::-1]), None, [.8, .8, 1., 1.] if g_ < 0 else [1., 1., .8, .8])          # closed at both ends: it is seen from Temple Walk
+        m.solid([*((a+b)/2+nn*.27), (h+3)/2], (L, .55, h-1.), math.atan2(*(b-a)[::-1]))
     c = np.array(g.centroid.coords[0]); hang = [dict(piece='Crane', at=np.array([*(c+[1.5, 2.5]), 2.4]), yaw=2.4, scale=.85)]
     return m, hang
 

@@ -7,7 +7,7 @@ import skins
 from skins import OPEN, TRIM, RELIEF, LEAF, cell
 from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE, planar
-from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes
+from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes
 import plan, shell, walls
 from walls import pylon, crest
 from plan import tidy
@@ -18,7 +18,7 @@ CREAM = np.array([1, .96, .88])
 
 def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=None, skip=(), bands=('wine', 'blue'), parapet=1.0, back='win_amber', fins=True, tint=CREAM, deck='flags', hang=None):
     """A great terrace: leaning wall, rhythm of pointed recesses between fins, painted parapet, open deck."""
-    P = np.asarray(poly, float); n = len(P); top = z1+parapet; foot = z0-.5 if foot is None else foot; H = top-foot; T = inset(P, lean*H)
+    P = np.asarray(poly, float); n = len(P); top = z1+parapet; body = Polygon(P); foot = z0-.5 if foot is None else foot; H = top-foot; T = inset(P, lean*H)
     tc = lambda Q: np.interp(Q[:, 2], [foot, foot+.8, foot+3, top-1, top], [.55, .68, .95, 1, .9])[:, None]*tint
     for i in range(n):
         j = (i+1) % n; F = Face([*P[i], foot], [*P[j], foot], [*T[i], top], [*T[j], top]); holes = []; L = F.L; base = z0-foot
@@ -26,14 +26,16 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
             c = max(1, int((L-1.6)/bay)); h = (z1-z0)*arch[1]; mids = [L/2+(k-(c-1)/2)*(L-1.2)/c for k in range(c)]
             for k, s in enumerate(mids):
                 w = arch[0]; isdoor = door and door[0] == i and abs(door[1]*L-s) == min(abs(door[1]*L-x) for x in mids)
+                if door and door[0] == i and not isdoor and abs(door[1]*L-s) < (w+2.53)/2+.55: continue          # the door has this bay
                 if isdoor: s, w, hh = door[1]*L, 2.2*1.15, max(h, 3.3)
                 else: hh = h
+                if not isdoor and not all(body.contains(Point(F.at(s+g*(w/2+.1), 1., -1.3)[:2])) for g in (-1, 1)): continue          # too thin here for a niche
                 o = outline('pointed', s, base+(0 if isdoor else .55), w, hh, 4); holes.append(o)
                 opening(m, F, o, .55, 'plaster', rect=lambda uv, q=('dark' if isdoor else back): cell(OPEN[q], uv)); band(m, F, o, .24, .1, 'ashlar', (0, .08), skipbase=isdoor)
                 if isdoor and hang is not None: hang.append(dict(piece='DoorGreat', at=F.at(s, base, -.45), yaw=F.yaw(), door=door[2], scale=[2.2, 1, 3.]))
             if fins:
                 for s in [(a+b)/2 for a, b in zip(mids, mids[1:])]: fin(m, F, s, .95, .8, 0, H-1.6, .12, col=np.array([.62, .62, 1, 1]))
-        panel(m, F, 'plaster', holes, tint=tc)
+        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), tc, [(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4])
     dd = []
     if door: i = door[0]; a, b = P[i], P[(i+1) % n]; u = (b-a)/np.hypot(*(b-a)); dd = [(a+(b-a)*door[1], (u[1], -u[0]), 2.6, z0, 3.5, 1.2)]
     collide.prism(m, P, foot, z1, lean, dd)
@@ -125,7 +127,7 @@ def shrine(name, l):
     k = min(range(len(P)), key=lambda i: Polygon([P[i], P[(i+1) % len(P)], P[(i+1) % len(P)]+.001]).distance(Point(q))); a, b = P[k], P[(k+1) % len(P)]; t = float((q-a) @ (b-a)/((b-a) @ (b-a)))
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
-    grand(m, P, z0, top, .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
+    grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
     if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); m.add(crown(1.9, 5.6, seg=12), (-17.6, -53.4, top))
     if name == 'SaintRorisReturn1': m.add(crown(5.6, 14.0), (-24.6, -30.0, top)); m.add(crown(2.9, 8.4, seg=12), (-33.4, -30.6, top))
     if name == 'ConclaveOne': m.add(crown(3.1, 9., seg=14), (-43.4, -43.4, top))
@@ -229,9 +231,9 @@ def gablehall(l):
     ov = .75; run = 0
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         dd = math.hypot(x1-x0, y1-y0); A_, B_, C_, D_ = at(s0+x0, y0, out+ov), at(s0+x1, y1, out+ov), at(s0+x1, y1, -back), at(s0+x0, y0, -back); m.quad('tile', B_, A_, D_, C_, [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)] if x0 < 0 else [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)][::1]); run += dd
-        m.quad('wood', at(s0+x0, y0-.32, out+ov), at(s0+x1, y1-.32, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), None, .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
+        va, vb = TRIM['blue'][:2]; m.quad('trim', at(s0+x0, y0-.40, out+ov), at(s0+x1, y1-.40, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), [((run-dd)/4, va), (run/4, va), (run/4, vb), ((run-dd)/4, vb)], .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
     m.beam('tile', at(s0, H+rise+.06, out+ov), at(s0, H+rise+.06, -back+1.), .34, .24, .9)
-    for g in (-1, 1): m.beam('wood', at(s0+g*.95, H+rise-.85, out+ov+.05), at(s0-g*.8, H+rise+1.45, out+ov+.05), .15, .28, .95, ends=True, up=F.out)
+    shell.spire(m, at(s0, H+rise+.1, out+ov-.12), 1.5)
     # Porch: a tiled lean-to on posts with its own small gable over the door.
     pd = 2.5; ph = h1-.15; pe = 2.55; x0, x1 = .3, L-.3; ds = d['t']*L; gw = 2.1
     for u, v in ((x0, ds-gw), (ds+gw, x1)):
@@ -244,7 +246,8 @@ def gablehall(l):
     for (xa, ya), (xb, yb) in zip(g0, g0[1:]):
         m.quad('tile', at(ds+xb, yb, pd+.7), at(ds+xa, ya, pd+.7), at(ds+xa, ya, 0), at(ds+xb, yb, 0), [(0, .5), (0, 0), (1.3, 0), (1.3, .5)]); m.quad('wood', at(ds+xa, ya-.08, 0), at(ds+xb, yb-.08, 0), at(ds+xb, yb-.08, pd+.7), at(ds+xa, ya-.08, pd+.7), None, .45); m.quad('wood', at(ds+xa, ya-.26, pd+.7), at(ds+xb, yb-.26, pd+.7), at(ds+xb, yb+.04, pd+.7), at(ds+xa, ya+.04, pd+.7), None, 1.)
     m.poly('openings', [at(ds+x, y, pd+.45) for x, y in ((-gw*.62, 2.75), (gw*.62, 2.75), (0, 4.25))], cell(OPEN['win_amber'], [(0, 0), (1, 0), (.5, 1)])); m.beam('wood', at(ds-gw, 2.62, pd+.45), at(ds+gw, 2.62, pd+.45), .2, .26)
-    for g in (-1, 1): post(m, at(ds+g*(gw-.1), 0, pd+.35), 2.6, F.yaw(), 1.35); m.beam('wood', at(ds+g*.42, 4.2, pd+.74), at(ds-g*.36, 5.25, pd+.74), .1, .18, .95, ends=True, up=F.out)
+    for g in (-1, 1): post(m, at(ds+g*(gw-.1), 0, pd+.35), 2.6, F.yaw(), 1.35)
+    shell.spire(m, at(ds, 4.78, pd+.6), .8)
     # Porch floor and steps.
     g_ = l['base']-.5; m.quad('ashlar', at(.1, g_-z0, pd+.6), at(L-.1, g_-z0, pd+.6), at(L-.1, .0, pd+.6), at(.1, .0, pd+.6)); m.quad('flags', at(.1, 0, pd+.6), at(L-.1, 0, pd+.6), at(L-.1, 0, 0), at(.1, 0, 0)); 
     for s, g in ((.1, 1), (L-.1, -1)): q = [at(s, g_-z0, 0), at(s, g_-z0, pd+.6), at(s, 0, pd+.6), at(s, 0, 0)]; m.quad('ashlar', *(q if g > 0 else q[::-1]))

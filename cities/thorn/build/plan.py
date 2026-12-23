@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape, Polygon, LineString, Point
-from ground import district, G, SITE, QUAY_Z
+from ground import district, lots as G, SITE, QUAY_Z
 
 STOREY = dict(stone=3.6, dres=3.3, civic=3.5, velothi=3.4, tile=3.1, timber=3.0, reed=2.9, imperial=3.3)
 LANDMARK = dict(ThornPalace='palace', StoneMarket='stonehall', ConclaveOne='shrine', Votives='shrine',

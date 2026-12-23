@@ -33,8 +33,23 @@ def door(name):
     m = Mesh(); m.quad('openings', (-.5, 0, 0), (.5, 0, 0), (.5, 0, 1), (-.5, 0, 1), cell(OPEN[name], SQ)); m.quad('openings', (.5, .1, 0), (-.5, .1, 0), (-.5, .1, 1), (.5, .1, 1), cell(OPEN[name], SQ), .7); m.solid((0, .05, .5), (1, .1, 1)); return m
 
 
+def tinted(m, c): return Mesh().add(m, tint=np.array(c)) or m
+
+
+def lamps(K):
+    """Three more wall lamps: a square glazed box, a temple bowl on chains, a reed gourd on a bent cane."""
+    lit = lambda n: cell(OPEN[n], SQ)
+    m = Mesh(); m.beam('gilt', (0, 0, .02), (0, -.44, .02), .05, .06, .45); m.beam('gilt', (0, 0, -.3), (0, -.3, 0), .035, .035, .45); m.beam('gilt', (0, -.4, 0), (0, -.4, -.1), .025, .025, .45)
+    m.box('openings', (0, -.4, -.48), (.24, .24, .32), 0, 1., 1., 'bt', lit('win_grille')); m.box('gilt', (0, -.4, -.53), (.29, .29, .05), 0, .4); m.lathe('gilt', (0, -.4, -.16), [(.24, 0), (.03, .13)], 4, .5, phase=math.pi/4, smooth=False); K['WallLampBox'] = m
+    m = Mesh(); m.beam('gilt', (0, 0, .1), (0, -.46, .1), .04, .07, .8); m.beam('gilt', (0, -.46, .06), (0, -.46, .2), .05, .05, .9); [m.beam('gilt', (0, -.42, .1), (.17*math.cos(a), -.42+.17*math.sin(a), -.38), .012, .012, .8) for a in (.5, 2.6, 4.7)]
+    m.lathe('gilt', (0, -.42, -.56), [(.03, 0), (.13, .05), (.19, .16), (.20, .19)], 10, np.array([.5, .7, .9, 1.])); m.poly('openings', [(.18*math.cos(a), -.42+.18*math.sin(a), -.39) for a in np.arange(10)*math.tau/10], cell(OPEN['win_amber'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(10)*math.tau/10])); m.lathe('openings', (0, -.42, -.4), [(.15, 0), (.14, .09), (.08, .17), (.01, .2)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, cell(OPEN['win_amber'], np.stack([.3+.4*np.abs((U[..., 0]*2) % 2-1), .35+(P[..., 2]+.4)*1.5], -1)), C, N)); K['WallLampBowl'] = m
+    m = Mesh(); q = [np.array([0, 0, -.2]), np.array([0, -.2, .06]), np.array([0, -.42, .08]), np.array([0, -.5, -.04])]; [m.beam('gilt', a, b, .035, .035, .4) for a, b in zip(q, q[1:])]
+    m.lathe('openings', (0, -.5, -.52), [(.05, 0), (.16, .09), (.18, .2), (.12, .34), (.04, .44)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); V = np.stack([.1+.8*np.abs(((U[..., 0]*4) % 2)-1), np.clip((P[..., 2]+.52)/.44, .04, .96)], -1); m.parts['openings'].append((P, cell(OPEN['win_lattice'], V), C, N)); K['WallLampReed'] = m
+
+
 def kit():
-    K = dict(DoorDres=door('door_dres'), DoorPlank=door('door_wood'), DoorGreat=door('gate'))
+    K = dict(DoorDres=door('door_dres'), DoorPlank=door('door_wood'), DoorGreat=door('gate'), DoorTemple=tinted(door('gate'), (.72, .92, 1.1)), DoorOld=tinted(door('gate'), (.74, .86, .62)))
+    m = Mesh(); h = door('door_wood'); m.add(h, (-.25, 0, 0), 0, (.49, 1, 1), np.array([1.15, .95, .8])); m.add(h, (.25, .1, 0), math.pi, (.49, 1, 1), np.array([1.15, .95, .8])); K['DoorWork'] = m
     m = door('gate'); g = Mesh().add(m, (0, 0, 0), 0, (3.4, 1.5, 4.2)); K['GateLeaves'] = g
     m = Mesh(); m.beam('gilt', (0, 0, 0), (0, -.42, .06), .05, .05, .6); m.beam('gilt', (0, 0, -.25), (0, -.36, .02), .04, .04, .6); lantern(m, (0, -.42, -.46)); K['WallLamp'] = m
     m = Mesh(); m.beam('gilt', (0, 0, 0), (0, 0, -.7), .03, .03, .5); lantern(m, (0, 0, -1.25), 1.3); K['HangLamp'] = m
@@ -72,7 +87,7 @@ def kit():
     K['Well'] = rig.well()
     m = Mesh(); m.lathe('thatch', (0, 0, 0), [(1.5, 0), (1.55, .7), (1.1, 1.5), (.35, 2.0), (.02, 2.1)], 9); m.solid((0, 0, .9), (2.4, 2.4, 1.8)); K['GrainStack'] = m
     m = Mesh(); a, b, c = (.0, 0, 0), None, None; [m.box('plaster', (x, -.55, 0), (.4, .4, .46), 0, .9, 1.05, 'b') for x in (-1.3, 1.3)]; m.box('plaster', (0, 0, 0), (3., .7, .45), 0, .9, 1., 'b'); m.box('mud', (0, 0, .45), (2.8, .5, .02), 0, 1., 1., 'b'); K['Planter'] = m
-    [brass(K[k]) for k in ('WallLamp', 'HangLamp', 'LampPost', 'FireBowl')]
+    lamps(K); [brass(K[k]) for k in ('WallLampBox', 'WallLampBowl', 'WallLampReed', 'WallLamp', 'HangLamp', 'LampPost', 'FireBowl')]
     return K
 
 

@@ -265,14 +265,17 @@ def trim(o):
     a = strip('blue', (44, 62, 108), (178, 140, 84)); n = 16
     for i in range(n): x = (i+.5)/n; a.line([(x-.03, .5), (x-.012, .74), (x+.012, .26), (x+.03, .5)], .007, col=(196, 162, 100), h=.8); a.poly([(x-.007, .5), (x, .6), (x+.007, .5), (x, .4)], col=(66, 130, 132), h=.8)
     a = strip('gold', (196, 144, 66), (124, 84, 40)); [a.line([(i/32, .25), ((i+.5)/32, .75), ((i+1)/32, .25)], .005, col=(112, 74, 36), h=.2) for i in range(32)]
-    a = strip('cope', (184, 154, 118), (160, 130, 98)); [a.line([(x, 0), (x, 1)], .003, col=(96, 74, 54), h=.1) for x in np.cumsum(r.uniform(.05, .09, 14)) if x < .98]
+    a = strip('cope', (184, 154, 118), (160, 130, 98)); [a.line([(x, 0), (x, 1)], .003, col=(96, 74, 54), h=.1) for x in np.cumsum(r.uniform(.22, .40, 5)) if x < .98]
     a = strip('fretstone', (112, 106, 92), (92, 86, 74)); n = 8
     for i in range(n):
         x = i/n; w = 1/n; q = [(.1, .16), (.1, .84), (.9, .84), (.9, .3), (.3, .3), (.3, .64), (.68, .64), (.68, .48), (.48, .48)]; a.line([(x+u*w, v) for u, v in q], .010, col=(158, 148, 124), h=1.3)
         if i % 2: a.rect(x+.40*w, .40, x+.56*w, .56, col=(60, 142, 134), h=1.2)
     a = strip('bronze', (96, 104, 76), (150, 112, 60)); [a.poly([((i+.5)/28+.009*math.cos(t), .5+.26*math.sin(t)) for t in np.linspace(0, 6.28, 9)], col=(188, 140, 72), h=1.2) for i in range(28)]
     a = strip('dark', (52, 38, 32), (70, 52, 42))
-    c, h, _, _ = s.out(); f, g, w = noise('tf', 20, .9), noise('tg', 3, 1.4), noise('tw', 6, 1.2); wear = ss(.56, .70, w); c = mix(c, C(186, 158, 122), wear*.5); c = mix(c, C(82, 66, 48), ss(.55, .8, g)*.35); c *= (1+.25*(f-.5))[..., None]; save(o, 'trim', c, gaussian_filter(h, 1.4)*.28+.05*f, 8., .22+.25*(1-wear)*f)
+    c, h, _, _ = s.out(); f, g, w = noise('tf', 20, .9), noise('tg', 3, 1.4), noise('tw', 6, 1.2); wear = ss(.56, .70, w); c = mix(c, C(186, 158, 122), wear*.5); c = mix(c, C(82, 66, 48), ss(.55, .8, g)*.35); c *= (1+.25*(f-.5))[..., None]; grain = .05*f
+    v0, v1 = (int(q*N) for q in skins.TRIM['cope'][:2]); st = _blocks(1701, (.36, .33, .31), (600, 900), (1200, 1900), 'rock_08', joint=2, proud=.0, tilt=.0)[0]
+    lum = st.mean(-1); lum = np.clip(lum/gaussian_filter(lum, 90), .55, 1.5)**.3; c[v0:v1] *= lum[v0:v1, :, None]; grain[v0:v1] = .35*(lum[v0:v1]-1)          # copings and treads are cut stone: the grain has no direction
+    save(o, 'trim', c, gaussian_filter(h, 1.4)*.28+grain, 8., .22+.25*(1-wear)*f)
 
 
 def relief(o):

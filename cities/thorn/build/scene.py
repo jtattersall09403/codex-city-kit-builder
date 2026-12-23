@@ -106,6 +106,7 @@ def assemble(coarse=False, green=True, shaded=True):
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
     for a, b in (((-24.6, -30., 32.), (-15.4, -58., 20.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
+    p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
@@ -184,7 +185,12 @@ def street_green(p, B):
                     if not .4/e['length'] < t < 1-.4/e['length'] or r.random() > .5 or any(abs(t-d)*e['length'] < 1.2 for d in door): continue
                     q = a+(c-a)*t+n*.52
                     if np.ptp([float(G(q[0]+x_, q[1]+y_)) for x_, y_ in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .22: continue          # nothing stands on steps
-                    k = ['PotPalm', 'PotPalm', 'BloomBush', 'Shrub'][int(r.integers(4))]; p.put(k, (*q, float(plan.street_level(*q))-.02), float(r.uniform(0, 6)), float(r.uniform(.6, .85)), l['id']+'.pots')
+                    k = ['PotPalm', 'PotPalm', 'BloomClimb', 'Shrub'][int(r.integers(4))]
+                    if k == 'BloomClimb':
+                        w_ = a+(c-a)*t
+                        if l['style'] in ('reed', 'timber') or l['eave']-l['floor'] < 3.1: k = 'Shrub'
+                        else: p.put(k, (*(w_-n*.02), float(plan.street_level(*q))), math.atan2(n[1], n[0])+math.pi/2, float(r.uniform(.95, 1.15)), l['id']); continue
+                    p.put(k, (*q, float(plan.street_level(*q))-.02), float(r.uniform(0, 6)), float(r.uniform(.6, .85)), l['id']+'.pots')
 
 
 MARKETS = dict(Market=7, GableRow=4, SaltCourt=6, Coldbrine=4, Hearing=3, WeighYard=3, Petitioners=3, FortRoad=5, Cistern=2, GrainYard=2, RushWalk=2, BarrackWalk=2, TempleWalk=2)

@@ -11,7 +11,7 @@ from shapely.geometry import Polygon, Point
 import skins
 from skins import OPEN, TRIM, RELIEF, cell
 from lite.mesh import Mesh, Face, inset, TILE
-from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes, ridges
+from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes, ridges
 import plan
 from plan import rnd, buildings
 
@@ -20,8 +20,62 @@ SHOPS = {'Market', 'GrainBend', 'GableRow', 'Cistern', 'SaltCourt', 'WeighYard',
 WALL = dict(dres='plaster', civic='plaster', velothi='plaster', tile='plaster', timber='wood', reed='weave', imperial='rubble')
 FOOT = dict(dres='ashlar', civic='ashlar', velothi='ashlar', tile='ashlar', timber='ashlar', reed='wood', imperial='rubble')
 ROOFMAT = dict(gable='tile', hip='tile', thatch='thatch', barrel='glaze')
-TINTS = dict(dres=[(1, .97, .92), (.96, .88, .76), (1., .92, .80), (.93, .90, .86)], civic=[(1, .97, .93)], velothi=[(1, .96, .88)],
-             tile=[(1, .97, .9), (.95, .85, .68), (.9, .84, .78)], timber=[(1, .95, .9), (.8, .78, .75)], reed=[(1, 1, 1)], imperial=[(1, 1, 1), (.9, .9, .92)])
+TINTS = dict(dres=[(1.08, 1.06, 1.04), (.98, .88, .72), (1.02, .84, .70), (.90, .90, .88), (1.05, .98, .84), (.94, .76, .62)], civic=[(1, .97, .93)], velothi=[(1, .96, .88)],
+             tile=[(1, .97, .9), (.95, .85, .68), (.9, .84, .78)], timber=[(1.45, 1.36, 1.22), (1.12, 1.12, 1.1), (1.3, 1.12, .92)], reed=[(1, 1, 1)], imperial=[(1, 1, 1), (.9, .9, .92)])
+
+
+DADO = [(.80, .52, .42), (.92, .72, .48), (.62, .68, .74), (.70, .62, .54)]
+OUTER = {'WestRim', 'NorthTerraces', 'OldKeep', 'MarketQuarter'}
+
+
+def door_kind(l):
+    """Who lives here, told by the door: temple, merchant, workshop, old Barsaebic, poor; plank for timber, reed and stone houses."""
+    st = l['style']; k = sum(map(ord, l['id'])) % 5
+    if st in ('civic', 'velothi'): return 'temple'
+    if st != 'dres': return 'plank'
+    if any(l['edges'][d['edge']]['faces'] in SHOPS for d in l['doors']): return 'merchant' if k < 3 else 'work'
+    if l['storeys'] == 1 and district_of(l['id']) in OUTER: return 'poor' if k < 4 else 'old'
+    return ('old', 'work', 'merchant', 'old', 'work')[k]
+
+
+def district_of(i):
+    if not hasattr(district_of, 'rows'): district_of.rows = {l['id']: b['district'] for b in buildings().values() for l in b['lots']}
+    return district_of.rows[i]
+
+
+LEAF = dict(temple='DoorTemple', merchant='DoorDres', work='DoorWork', old='DoorOld', poor='DoorPlank', plank='DoorPlank')
+
+
+def doorway(m, f, d, s, kind, st):
+    """Opening outline and its surround. Every kind keeps the lot's own width and height."""
+    w, t = d['width'], d['height']; a, b = s-w/2, s+w/2
+    if kind == 'merchant': o = outline('pointed', s, 0., w, t, 6); band(m, f, o, .26, .10, 'ashlar', (0., .1))
+    elif kind == 'temple':
+        o = outline('pointed', s, 0., w, t, 6); band(m, f, o, .2, .15, 'ashlar', (0., .08)); band(m, f, outline('pointed', s, 0., w+.4, t+.3, 6), .24, .08, 'trim', TRIM['blue'][:2])
+    elif kind == 'old':
+        o = np.array([(a, 0), (b, 0), (b-.2, t), (a+.2, t)]); band(m, f, o, .30, .13, 'ashlar', (0., .12)); lintel(m, f, s, t+.02, w+.75, .46, .22, 'ashlar', 'trim', TRIM['glyphs'])
+    elif kind == 'work': o = outline('rect', s, 0., w, t); band(m, f, o, .22, .07, 'ashlar', (0., .1)); lintel(m, f, s, t-.02, w+.95, .27, .17, 'wood')
+    elif kind == 'poor': o = np.array([(a, 0), (b, 0), (b, t-.34), (b-.3, t), (a+.3, t), (a, t-.34)]); band(m, f, o, .13, .05, 'wood', (0., .065))
+    elif st == 'imperial': o = outline('round', s, 0., w, t, 6); band(m, f, o, .3, .06, 'rubble', (0, .12))
+    else: o = outline('rect', s, 0., w, t); band(m, f, o, .18, .07, 'wood', (0., .09))
+    return o
+
+
+def lintel(m, f, s, y, w, t, out, mat, face=None, strip=None):
+    a, b = s-w/2, s+w/2; q = [f.at(x, h, out) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]; k = [f.at(x, h) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]
+    m.quad(face or mat, *q, [(s % 1, strip[0]), (s % 1+w/4, strip[0]), (s % 1+w/4, strip[1]), (s % 1, strip[1])] if strip else [(0, 0), (w/2, 0), (w/2, .12), (0, .12)], 1.)
+    m.quad(mat, q[3], q[2], k[2], k[3], None, 1.); m.quad(mat, k[0], k[1], q[1], q[0], None, .5); m.quad(mat, k[0], q[0], q[3], k[3], None, .8); m.quad(mat, q[1], k[1], k[2], q[2], None, .8)
+
+
+def aged(m, l, f, wall, holes, tint, sills, h0=0.):
+    """A lime wall with its damp foot, rain runs, patches and, on some houses, a painted foot."""
+    if wall != 'plaster': return panel(m, f, wall, holes, h0=h0, tint=tint)
+    r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); bare = []; solid = sh.union_all([Polygon(o).buffer(.35) for o in holes]) if holes else Polygon()
+    for _ in range(int(r.integers(0, 3)) if f.L > 3 and not h0 else 0):
+        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.8, min(f.H-1.2, 2.9))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.28, .55), np.sin(A)*r.uniform(.16, .30)], 1)*r.uniform(.72, 1.12, 13)[:, None]
+        g = Polygon(q)
+        if g.is_valid and not g.intersects(solid): bare.append(q); solid = solid | g.buffer(.4)
+    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, bare, 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile') else None)
 
 
 def neighbours():
@@ -47,7 +101,7 @@ def beside(l, e):
 def tinter(l, r):
     c = np.array(TINTS[l['style']][int(r.integers(len(TINTS[l['style']])))]); z0 = l['floor']; top = top_of(l)
     def f(P):
-        h = P[:, 2]; k = np.interp(h, [l['base']-.5, z0+.2, z0+1.6, top-.8, top], [.55, .70, .95, 1., .86]); return k[:, None]*c*np.array([1., .93, .82])**np.interp(h, [z0, z0+1.3], [1., 0.])[:, None]
+        h = P[:, 2]; k = np.interp(h, [l['base']-.5, z0+.2, z0+1.6, top-.8, top], [.48, .56, .93, 1.03, .80]); return k[:, None]*c*np.array([1., .93, .82])**np.interp(h, [z0, z0+1.3], [1., 0.])[:, None]
     return f, c
 
 
@@ -88,17 +142,22 @@ def shell(l, coarse=False):
     for i, f in enumerate(faces):
         e = l['edges'][i]
         if side[i] is not None:
+            for c, o in ((i, i-1), ((i+1) % n, (i+1) % n)):          # leaning fronts open a slot at a party wall: a pilaster closes it, drawn by the lower house
+                if street[o] and lean and side[i] >= top-.05 and H > 2:
+                    e_ = P[(o+1) % n]-P[o]; e_ = e_/np.hypot(*e_); q = P[c]+np.array([-e_[1], e_[0]])*(.18+lean*H/2); hh = H-.1; m.box(wall, [*q, l['base']-.6], (.46, .36+lean*H, z0-l['base']+.6+hh), math.atan2(e_[1], e_[0]), .8*colour, .92, 'b')
+            lo = l['base']-.6-z0; h1 = max(side[i]-z0-.3, 0) if side[i] < top-.05 else H if street[i-1] or street[(i+1) % n] else 0.
+            if h1 > .3: u, v = f.at(0, lo), f.at(f.L, lo); u[:2], v[:2] = P[i], P[(i+1) % n]; m.quad(wall, u, v, f.at(f.L, h1), f.at(0, h1), [(0, lo/4), (f.L/4, lo/4), (f.L/4, h1/4), (0, h1/4)], .7*colour)          # down to the footing: a lower street may see it
             if side[i] < top-.05:
                 h0 = max(0, side[i]-z0-.3); hs = []
                 if f.H-h0 > 2.7 and f.L > 2.4:       # a wall standing over its neighbour has its own lights
                     k = max(1, int((f.L-.8)/2.7)); y = max(h0+.9, f.H-(3.1 if flat else 2.0)); o_ = 'pointed' if st in ('dres', 'civic', 'velothi') else 'rect'
                     for q in range(k): o = outline(o_, f.L/2+(q-(k-1)/2)*2.7, y, .62, 1.35 if flat else 1., 2); hs.append(o); opening(m, f, o, .25, wall if wall != 'wood' else 'wood', rect=lambda uv, w_='win_lattice' if (q+i) % 2 else 'win_amber': cell(OPEN[w_], uv))
-                panel(m, f, wall, hs, h0=h0, tint=tint)
+                aged(m, l, f, wall, hs, tint, [(o[:, 0].min(), o[:, 0].max(), o[:, 1].min(), 1.3) for o in hs], h0)
             continue
         front(m, l, f, e, door.get(i), wall, tint, colour, r, hang, i)
     if st in ('dres', 'civic') and H > 3.6:
         for i in range(n):
-            if street[i] and street[i-1] and min(faces[i].L, faces[i-1].L) > 2.6 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1.7 for d in l['doors']): pier(m, P, i, z0, H*.6, lean, colour)
+            if street[i] and street[i-1] and min(faces[i].L, faces[i-1].L) > 2.6 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1.7 for d in l['doors']): pier(m, P, i, z0, H*.6, lean, colour, z0-l['base']+.6)
     cover(m, l, T, top, r, colour, street, False, hang, faces)
     return m, hang
 
@@ -108,14 +167,11 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
     st = l['style']; h = l['storey_m']; holes = []; lime = wall == 'plaster'; pointed = st in ('dres', 'civic', 'velothi'); L = f.L
     seen = e['faces'] not in ('open', 'curtain'); shop = seen and e['faces'] in SHOPS and st in ('dres', 'civic', 'tile', 'velothi')
     if d:
-        s = d['t']*L; o = outline('pointed' if pointed else ('round' if st == 'imperial' else 'rect'), s, 0., d['width'], d['height'], 6)
+        s = d['t']*L; kind = door_kind(l); o = doorway(m, f, d, s, kind, st)
         opening(m, f, o, .38, 'ashlar' if lime else 'wood' if st != 'imperial' else 'rubble', rect=lambda uv: cell(OPEN['dark'], uv)); holes.append(o)
-        if pointed: band(m, f, o, .26, .10, 'ashlar', (0., .1), col=1.)
-        elif st == 'imperial': band(m, f, o, .3, .06, 'rubble', (0, .12))
-        else: band(m, f, o, .18, .07, 'wood', (0., .09))
-        hang.append(dict(piece='DoorDres' if pointed else 'DoorPlank', at=f.at(s, 0., -.30), yaw=f.yaw(), door=d['id'], scale=[d['width'], 1, d['height']]))
-        if seen: hang.append(dict(piece='WallLamp', at=f.at(s+d['width']/2+.62, min(2.35, l['storey_m']-.5), .02), yaw=f.yaw()))
-    bays = max(0, int((L-.9)/(2.9 if st != 'imperial' else 3.4))); mid = [L/2+(k-(bays-1)/2)*(L-.6)/max(bays, 1) for k in range(bays)]
+        hang.append(dict(piece=LEAF[kind], at=f.at(s, 0., -.30), yaw=f.yaw(), door=d['id'], scale=[d['width'], 1, d['height']]))
+        if seen: hang.append(dict(piece=dict(temple='WallLampBowl', plank='WallLampBox', poor='WallLampReed', old='WallLampBowl').get(kind, 'WallLamp') if st != 'reed' else 'WallLampReed', at=f.at(s+d['width']/2+.62, min(2.35, l['storey_m']-.5), .02), yaw=f.yaw()))
+    rain = []; bays = max(0, int((L-.9)/(2.9 if st != 'imperial' else 2.7))); mid = [L/2+(k-(bays-1)/2)*(L-.6)/max(bays, 1) for k in range(bays)]
     if bays == 0 and L > 1.9 and not d: mid = [L/2]
     awn = []
     for fl in range(l['storeys']):
@@ -140,25 +196,29 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if pointed and fl == 0: name = 'fret'
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
             # Sill.
-            sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
+            rain.append((s-w/2-.15, s+w/2+.15, y+y0-.12, min(1.7, y+y0-.2))); sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
                 for g in (-1, 1): board(m, f, s+g*(w/2+.24), y+y0, .44, t*.86)
             if pointed and fl and k % 2 == (len(mid) > 1) and edge(s, 2.2) and l['storeys'] > 1 and r.random() < .85:
                 balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
-    if L > .5: panel(m, f, wall, holes, tint=tint)
+    if L > .5: aged(m, l, f, wall, holes, tint, [q for q in rain if q[3] > .4])
     pent = seen and st in ('tile', 'timber') and l['storeys'] > 1 and L > 2.6 and h > 2.7 and np.ptp(e['ground']) < .7
     if pent: pentice(m, f, h-.02); awn = []
-    if not awn and not pent and seen and st in ('dres', 'civic', 'tile') and L > 3.4 and f.H > 3.4 and r.random() < .5:          # a cloth over the way along the wall
-        s = float(mid[int(r.integers(len(mid)))]) if len(mid) else L/2; hang.append(dict(piece='Awning', at=f.at(min(max(s, 1.6), L-1.6), 2.95, .0), yaw=f.yaw(), span=min(3.4, L-.3), colour=['wine', 'ochre', 'wine', 'rust', 'indigo'][int(r.integers(5))]))
+    if not awn and not pent and seen and st in ('dres', 'civic', 'tile') and L > 3.4 and f.H > 3.4 and r.random() < .5 and not (d and L < 7.5):          # a cloth over the way along the wall
+        free = [q for q in mid if not d or abs(q-d['t']*L) > 1.7+d['width']/2+.95]; s = float(free[int(r.integers(len(free)))]) if free else None if d else L/2
+        if s is not None: hang.append(dict(piece='Awning', at=f.at(min(max(s, 1.6), L-1.6), 2.95, .0), yaw=f.yaw(), span=min(3.4, L-.3), colour=['wine', 'ochre', 'wine', 'rust', 'indigo'][int(r.integers(5))]))
     if awn: hang.append(dict(piece='Awning', at=f.at((awn[0]+awn[-1])/2, 2.95, .0), yaw=f.yaw(), span=awn[-1]-awn[0]+2.5, colour=['wine', 'ochre', 'indigo', 'rust'][int(r.integers(4))]))
     if pointed and L > 3.4:
         gaps = [(a+b)/2 for a, b in zip(mid, mid[1:])] if len(mid) > 1 else []
+        if l['storeys'] > 1 and sum(map(ord, l['id'])) % 2:          # a painted band at the upper floor
+            a_, b_ = TRIM['key' if st == 'civic' else 'wine'][:2]; y = h-.42; q = [f.at(0, y, .012), f.at(L, y, .012), f.at(L, y+.34, .012), f.at(0, y+.34, .012)]
+            if all(o[:, 1].max() < y-.05 or o[:, 1].min() > y+.4 for o in holes): m.quad('trim', *q, [(0, a_), (L/4, a_), (L/4, b_), (0, b_)], .92)
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
-            fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])*1.)
+            fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour)
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
-            for s in np.arange(L/2 % .92+.12, L-.3, .92):
+            for s in np.arange(L/2 % .7+.12, L-.3, .7):
                 if s > .4 and all(not (o[:, 0].min()-.2 < s < o[:, 0].max()+.2 and o[:, 1].min()-.1 < y < o[:, 1].max()+.25) for o in holes) and y-reach_up(f, s) > 2.5: stub(m, f, s, y)
     if pointed and l['storeys'] > 1 and L > 3:          # three cut marks, the city's own sign of a counted house
         s = L/2 if len(mid) % 2 == 0 else L/2+(L-.6)/max(bays, 1)/2; y = f.H-1.95
@@ -182,7 +242,7 @@ def reach_up(f, s):
     q = f.at(s, 0., .3); return float(plan.G(*q[:2]))-q[2]
 
 
-def stub(m, f, s, y, w=.17, d=.38):
+def stub(m, f, s, y, w=.13, d=.27):
     """End of a floor beam: front, top, soffit and cheeks."""
     A = [f.at(s+i*w/2, y+j*w/2, d) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; B = [f.at(s+i*w/2, y+j*w/2, -.02) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; m.quad('wood', *A, [(0, .02), (.08, .02), (.08, .09), (0, .09)], .8)
     for i in range(4): j = (i+1) % 4; m.quad('wood', B[i], B[j], A[j], A[i], [(0, .02), (0, .09), (.2, .09), (.2, .02)], (.5, .85, 1., .85)[i])
@@ -198,14 +258,14 @@ def pentice(m, f, y, d=1.25, drop=.5):
     for s in np.linspace(.35, L-.35, n+1): m.beam('wood', f.at(s, y-1.25, .03), f.at(s, y-drop-.1, d*.82), .13, .15, .8, (.02, .08)); m.beam('wood', f.at(s, y-1.45, .05), f.at(s, y-.12, .05), .15, .12, .85, (.02, .08))
 
 
-def pier(m, P, i, z0, H, lean, col):
+def pier(m, P, i, z0, H, lean, col, deep=.5):
     """A battered corner pier, wide at the foot, dying into the wall."""
     n = len(P); a, b = P[i]-P[i-1], P[(i+1) % n]-P[i]; a, b = a/np.hypot(*a), b/np.hypot(*b)
     if a[0]*b[1]-a[1]*b[0] < .5: return
     q = lambda h, k, out: [np.append(P[i]+(-a*x+b*y)+np.array([a[1], -a[0]])*u*0+(a*out if x == 0 else 0)*1.-(b*out if y == 0 else 0)+(b-a)*lean*h, z0+h) for x, y, u in ((k, 0, 0), (0, 0, 0), (0, k, 0))]
-    L, T = q(-.5, 1.15, .34), q(H, .7, .05)
+    L, T = q(-deep, 1.15, .34), q(H, .7, .05)
     for u, v in ((0, 1), (1, 2)): m.quad('plaster', L[u], L[v], T[v], T[u], None, np.array([.62, .62, 1, 1])[:, None]*col)
-    m.quad('plaster', np.append((P[i]-a*1.15), z0-.5), L[0], T[0], np.append(P[i]-a*.7+(b-a)*lean*H, z0+H), None, .8*col); m.quad('plaster', L[2], np.append(P[i]+b*1.15, z0-.5), np.append(P[i]+b*.7+(b-a)*lean*H, z0+H), T[2], None, .8*col); m.poly('plaster', [T[0], T[1], T[2], np.append(P[i]+(b-a)*(lean*H+.1), z0+H)], None, col)
+    m.quad('plaster', np.append((P[i]-a*1.15), z0-deep), L[0], T[0], np.append(P[i]-a*.7+(b-a)*lean*H, z0+H), None, .8*col); m.quad('plaster', L[2], np.append(P[i]+b*1.15, z0-deep), np.append(P[i]+b*.7+(b-a)*lean*H, z0+H), T[2], None, .8*col); m.poly('plaster', [T[0], T[1], T[2], np.append(P[i]+(b-a)*(lean*H+.1), z0+H)], None, col)
 
 
 def strip(m, f, s, y0, y1, w, out=.07):
@@ -273,7 +333,7 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         i = min((k for k in range(len(Q))), key=lambda k: Ls[k]); j = max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gables = (i, j)
     over = dict(gable=.65, hip=.55, thatch=.7, barrel=.25)[kind]; R = reach(inset(Q, -over), gables)
     if kind == 'gable':
-        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else .6)
+        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else .6, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))
     elif kind == 'hip': rise = min(3.0, R*.62); sec = lambda d: rise*d/R; roof(m, Q, top, sec, 'tile', over, gables, (0., R+1), 0., tails=0 if coarse else .7)
     elif kind == 'thatch': rise = min(3.1, R*.95); sec = lambda d: rise*math.sin(min(d/R, 1)*math.pi/2)**.85; roof(m, Q, top, sec, 'thatch', over, gables, (0., R*.3, R*.65, R+1), 0., .32, 'thatch')
     else: rise = min(2.6, R*.8); sec = lambda d: rise*math.sqrt(max(0, 1-(1-min(d/R, 1))**2)); roof(m, Q, top, sec, 'glaze', over, gables, (0., R*.08, R*.3, R*.6, R+1), 0., .2, 'trim', wall='plaster')
@@ -286,11 +346,16 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
 
 
 def finial(m, Q, i, gables, over, sec, top, st):
-    """Crossed horn boards on a gable's peak."""
+    """A turned gilt spire on a gable's peak: the bud and needle of the domes, small. Never crossed boards."""
     seg = ridges(Q, gables, over, sec, top); a = np.array(Q[i]); b = np.array(Q[(i+1) % len(Q)]); mid = (a+b)/2; ends = [np.array(p) for s in seg for p in s]
     if not ends: return
     p = min(ends, key=lambda q: np.hypot(*(q[:2]-mid))); t = np.append((b-a)/np.hypot(*(b-a)), 0)
-    for g in (-1, 1): m.beam('wood', p+t*g*.7-[0, 0, .45], p-t*g*.55+[0, 0, .8], .1, .2, .9, ends=True)
+    spire(m, p)
+
+
+def spire(m, p, k=1.):
+    a, b = TRIM['gold'][:2]; q = Mesh(); q.lathe('trim', p-[0, 0, .15], [(r*k, z*k) for r, z in ((.12, 0), (.12, .3), (.05, .36), (.16, .5), (.17, .6), (.05, .84), (.025, 1.0), (.004, 1.55))], 8)
+    for P, U, C, N in q.parts['trim']: m.tris('trim', P, np.stack([U[..., 0]*.2, a+(b-a)*(.1+.8*(U[..., 1]*2 % 1))], -1), C, N)
 
 
 def strip_uv(T, i, name):

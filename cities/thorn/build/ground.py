@@ -47,8 +47,9 @@ def stairs(y):
     return f(y)
 
 
-@lru_cache(1)
-def field():
+@lru_cache(2)
+def field(wide=0.):
+    """wide: metres the ascent's height reaches past its cheeks. The lots were published with .8 more, so plan.py still asks for that."""
     d = district()
     xs = np.arange(X0, X1+.1, STEP); ys = np.arange(Y0, Y1+.1, STEP)
     X, Y = np.meshgrid(xs, ys); n = X.size
@@ -70,7 +71,7 @@ def field():
     for k, z in LEVELS.items():
         pin(sh.contains_xy(shape(d['spaces'][k]['footprint']), X, Y), z, 50.)
     s = STAIR
-    pin((X >= s['x'][0]-.5) & (X <= s['x'][1]+.5) & (Y >= s['y'][0]) & (Y <= s['y'][1]), stairs(Y), 50.)
+    pin((X >= s['x'][0]+.3-wide) & (X <= s['x'][1]-.3+wide) & (Y >= s['y'][0]) & (Y <= s['y'][1]), stairs(Y), 50.)
     pin(sh.contains_xy(sh.box(-80, -60, -44, -36), X, Y), 19.2, 50.)
     for (gx, gy), z in [((-162, -59.76), 4.02), ((-73.17, -154.8), None), ((-13, -94), 2.4), ((-108, -90), 2.4)]:
         z = float(r(gx, gy)) if z is None else z
@@ -84,10 +85,13 @@ def field():
     return xs, ys, z.reshape(X.shape), main
 
 
-def G(x, y):
+def lots(x, y): return G(x, y, .8)
+
+
+def G(x, y, wide=0.):
     """Finished street level."""
     x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float))
-    xs, ys, z, main = field()
+    xs, ys, z, main = field(wide)
     out = map_coordinates(z, [((y-Y0)/STEP).ravel(), ((x-X0)/STEP).ravel()], order=1, mode='nearest').reshape(x.shape)
     inside = sh.contains_xy(main, x, y)
     r = relief()

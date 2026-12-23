@@ -135,7 +135,7 @@ def place(p, height):
     p.put('SaltriceQueen', SHIP['at'], 0., 1., own); p.put('Gangplank', (x+sum(SHIP['gap'])/2, -48.55, DECK), 0., 1., own); p.put('DoorPlank', (x+SHIP['castle']-.22, y, SHIP['deck']), math.pi/2, (1.1, 1, 2.1), own+'|'+own+'.door')
     p.put('FerryBench', (59.05, -88.7, DECK), -math.pi/2, 1., 'Arrival'); p.put('LampPost', (58.7, -91.8, DECK), math.pi/2, 1., 'Arrival')
     m, z = fortjetty(height); JET[:] = [z]; p.world('FortJetty', m, 'FortThornmoth'); p.put('Skiff', (-181.5, -19.6, -.02), .06, 1.15, 'FortThornmoth'); p.put('LampPost', (-193.6, -24.2, float(height(-193.6, -24.2))), 0., 1., 'FortThornmoth')
-    B = plan.buildings(); f = [r for r in p.refs if r[0] == 'WallLamp' and r[4].startswith('TwoLanterns.')]; [p.refs.remove(r) for r in f]; d = next(r for r in p.refs if r[4] == 'TwoLanterns.1|TwoLanterns.1.door'); u, n = np.array([math.cos(d[2]), math.sin(d[2]), 0]), np.array([math.sin(d[2]), -math.cos(d[2]), 0]); o = np.array(d[1])+n*.32
+    B = plan.buildings(); f = [r for r in p.refs if r[0].startswith('WallLamp') and r[4].startswith('TwoLanterns.')]; [p.refs.remove(r) for r in f]; d = next(r for r in p.refs if r[4] == 'TwoLanterns.1|TwoLanterns.1.door'); u, n = np.array([math.cos(d[2]), math.sin(d[2]), 0]), np.array([math.sin(d[2]), -math.cos(d[2]), 0]); o = np.array(d[1])+n*.32
     for g in (-1, 1): p.put('LampIron', o+u*g*1.12+[0, 0, 2.25], d[2], 1., 'TwoLanterns.1')
     p.put('NamePlate', o+u*2.05*PLATE+[0, 0, 1.5], d[2], 1., 'TwoLanterns.1')
     d = next(r for r in p.refs if r[4].startswith('Ulvarys.') and '|' in r[4]); n = np.array([math.sin(d[2]), -math.cos(d[2]), 0]); ULV[:] = [np.array(d[1])+n*.5, d[2]]
