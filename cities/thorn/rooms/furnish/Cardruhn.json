@@ -1,0 +1,9 @@
+{"room": "Cardruhn", "about": "Ervyn Cardruhn's household: a trading house that is smaller than its name. Good chest, good shrine, plain food.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "Ervyn Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [2.402, 2.235, 0.0, 4.734], "form": "ware:ReedPallet"},
+  {"id": "bed-b", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "House Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [-2.56, 2.188, 0.0, 4.734], "form": "ware:ReedPallet"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "ancestor-niche-1"}, "goods": "offerings", "owner": "House Cardruhn", "amount": "few", "why": "ash, a candle and something the dead liked", "serves": ["cardruhn-house"]},
+  {"id": "kept-a", "piece": "scroll chest", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.1}, "why": "letters from kin who sold up", "pose": [-3.375, 1.185, 0.0, 1.5708], "form": "King of the Murkmire.esp:0F26C7"},
+  {"id": "kept-b", "piece": "washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.9}, "why": "the good bowl", "pose": [2.116, -1.938, 0.0, 4.4518], "form": "HearthFires.esm:005A1B"}
+ ],
+ "left_free": []}

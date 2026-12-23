@@ -1,0 +1,20 @@
+{"room": "Nine.1", "about": "The last priest of the Nine in Thorn, who cooks for two out of habit.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the priest", "serves": ["nine"], "must": true, "pose": [4.175, -0.899, 0.0, 3.1416], "form": "ware:ReedPallet"},
+  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the priest of the Nine", "contents": "household", "lock": 0, "must": true, "pose": [0.752, -1.049, 0.0, 2.1107], "form": "ware:OakChestStore"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [4.25, 4.812, 0.0, 4.7124], "form": "ware:SplitLogs"},
+  {"id": "desk-a", "piece": "small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "the priest", "serves": ["nine"], "must": true, "pose": [0.281, 0.254, 0.0, 2.1107], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "desk-a", "side": "front"}, "why": "whoever works here sits to it", "user": "the priest", "must": true, "pose": [0.866, 0.605, 0.0, 2.1107], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the priest of the Nine", "amount": "some", "why": "the priest", "serves": ["nine"]},
+  {"id": "table-a", "piece": "work table", "role": "table", "put": {"fills": "table-1"}, "why": "supper, and the day's work before supper", "user": "the priest of the Nine", "serves": ["nine"], "must": true, "pose": [1.183, 2.256, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "seat-b", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the priest of the Nine", "must": true, "pose": [1.865, 2.256, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-c", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "the priest of the Nine", "pose": [0.431, 2.256, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the priest of the Nine", "amount": "few", "why": "bowls for the next meal", "serves": ["nine"]},
+  {"id": "shelf-a", "piece": "open shelf", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "bowls and dry food by the fire", "serves": ["nine"], "pose": [4.242, -4.592, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "kitchen", "owner": "the priest of the Nine", "amount": "few", "why": "in daily use", "serves": ["nine"]},
+  {"id": "store-a", "piece": "store barrel", "role": "container", "put": {"against": "stores-1-wall", "along": 0}, "why": "water", "owner": "the priest of the Nine", "contents": "food", "lock": 0, "pose": [4.19, -2.697, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
+  {"id": "store-b", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "dried shrimp", "pose": [4.313, -3.34, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "kept-a", "piece": "scroll chest", "role": "store", "put": {"at": "berth-1", "side": "left", "gap": 0.05, "faces": "same"}, "why": "births, marriages, and mostly deaths", "pose": [4.175, 0.556, 0.0, 4.7124], "form": "King of the Murkmire.esp:0F26C7"},
+  {"id": "wait-a", "piece": "back bench", "role": "seat", "put": {"against": "wall-1.0-5", "along": 0.9}, "why": "where the other priest sat", "user": "whoever waits", "pose": [2.732, 7.028, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC9"}
+ ],
+ "left_free": []}

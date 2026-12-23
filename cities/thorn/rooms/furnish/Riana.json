@@ -1,0 +1,16 @@
+{"room": "Riana", "about": "A reading room. The books are lent on trust and most come back.", "table": "76dabc515169",
+ "things": [
+  {"id": "desk-a", "piece": "small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "the keeper of the books", "serves": [], "must": true, "pose": [-2.48, -1.53, 0.0, 0.5718], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "desk-a", "side": "front"}, "why": "whoever works here sits to it", "user": "the keeper of the books", "must": true, "pose": [-2.111, -2.104, 0.0, 0.5718], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "the keeper of the books"},
+  {"id": "shelf-a", "piece": "open shelf", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "books", "serves": [], "pose": [2.564, -0.154, 0.0, 4.5472], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "books"},
+  {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "books", "pose": [2.55, 2.192, 1.347, 0.5718], "form": "ware:WallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "books"},
+  {"id": "kept-a", "piece": "scroll chest", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.9}, "why": "books too old to lend", "pose": [-2.489, -2.517, 0.0, 3.1416], "form": "King of the Murkmire.esp:0F26C7"},
+  {"id": "table-a", "piece": "small table", "role": "table", "put": {"against": "wall-0.0-3", "along": 0.3}, "why": "two readers, or one with a large book", "user": "the keeper of the books", "pose": [0.539, -2.246, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-b", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "left", "slide": 0.8}, "why": "one each", "user": "the keeper of the books", "must": true, "pose": [1.321, -2.434, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-c", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the keeper of the books", "pose": [0.539, -1.564, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "table-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "two readers, or one with a large book"}
+ ],
+ "left_free": []}

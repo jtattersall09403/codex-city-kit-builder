@@ -1,0 +1,7 @@
+{"room": "Canal04Return1.3", "about": "An old laundry hand's room: a bed, a chest and her reeds.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "an old laundry hand", "serves": ["homes"], "must": true, "pose": [-0.903, -0.725, 0.0, 0.7647], "form": "ware:ReedPallet"},
+  {"id": "own-a", "piece": "woven star", "role": "dressing", "put": {"hung": "wall-3.0-3", "along": 0.7, "height": 1.75}, "why": "she makes one each winter", "pose": [1.019, -0.991, 1.413, 4.4518], "form": "King of the Murkmire.esp:0C1E68"},
+  {"id": "kept-a", "piece": "wide basket", "role": "store", "put": {"against": "wall-3.0-3", "along": 0.9}, "why": "reeds for the next", "pose": [0.516, -2.0, 0.0, 4.4518], "form": "King of the Murkmire.esp:08EADD"}
+ ],
+ "left_free": []}

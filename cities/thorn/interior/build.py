@@ -142,11 +142,12 @@ def make(c):
     fabric(c); programme.finish(c); reach(c); c.pieces = {k: merge_sheets(m) for k, m in c.pieces.items()}; return c
 
 
-def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag=''):
+def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', furnished=False):
     from lite.inside import Inside
     s = Inside(palette.SKINS, palette.MAPS, palette.CUTOUT, grey=grey); used = {q['piece'] for q in c.refs}
     for k in used: s.piece(k, c.pieces[k].merged())
     for q in c.refs: s.place(q['piece'], q['at'], q['yaw'], q['scale'])
+    if furnished: import dressed; s.piece('furniture', dressed.mesh(c.id).merged()); s.place('furniture', (0, 0, 0), 0., 1.)
     for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(2.4 if l['kind'] != 'day' else 5.), l.get('radius', .12))
     for r in c.rooms:            # the even light a game cell has everywhere: shadowless, weak
         x0, y0, x1, y1 = r.poly.bounds; nx, ny = max(1, round((x1-x0)/4.5)), max(1, round((y1-y0)/4.5)); P = [(x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)]; P = [p for p in P if r.poly.buffer(-.5).contains(Point(p))] or [r.poly.representative_point().coords[0]]
@@ -192,7 +193,7 @@ def _job(q):
         c = make(layout.cells()[k]); n = count(c); line = f"{k:18s} {n['triangles']:6d} tris {n['draws']:3d} draws {n['placed']:3d} placed {n['models']:3d} models {n['sheets']:2d} sheets {n['lights']:2d} lights; heaviest {n['heaviest'][0]} {n['heaviest'][1][0]}  {time.time()-t:.1f} s  "+' '.join(c.fault)
         if loud: print(line)
         if view:
-            V = eyes(c); V = V if view == 'all' else {x: V[x] for x in view.split(',') if x in V}; picture(c, a.out, a.grey, V, tuple(map(int, a.size.split('x'))), a.spp)
+            V = eyes(c); V = V if view == 'all' else {x: V[x] for x in view.split(',') if x in V}; picture(c, a.out, a.grey, V, tuple(map(int, a.size.split('x'))), a.spp, furnished=a.furnished)
         return k, line, None
     except Exception as e:
         if loud: raise
@@ -200,7 +201,7 @@ def _job(q):
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('cells', nargs='*'); a.add_argument('--view', nargs='?', const='all'); a.add_argument('--out', default='/tmp/rooms'); a.add_argument('--grey', action='store_true'); a.add_argument('--spp', type=int, default=8); a.add_argument('--size', default='1000x562'); a = a.parse_args(); t = time.time(); cs = layout.cells(); print('planned', round(time.time()-t, 1), 's')
+    a = argparse.ArgumentParser(); a.add_argument('cells', nargs='*'); a.add_argument('--view', nargs='?', const='all'); a.add_argument('--out', default='/tmp/rooms'); a.add_argument('--grey', action='store_true'); a.add_argument('--furnished', action='store_true', help='with rooms/furnish/<cell>.json as plain shapes'); a.add_argument('--spp', type=int, default=8); a.add_argument('--size', default='1000x562'); a = a.parse_args(); t = time.time(); cs = layout.cells(); print('planned', round(time.time()-t, 1), 's')
     names = a.cells or list(cs)
     if a.view and len(names) == 1: jobs = [(names[0], x) for x in ([a.view] if a.view != 'all' else ['all'])]
     else: jobs = [(k, a.view) for k in names]

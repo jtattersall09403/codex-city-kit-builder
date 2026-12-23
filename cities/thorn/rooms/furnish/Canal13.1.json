@@ -1,0 +1,20 @@
+{"room": "Canal13.1", "about": "A widow and her sister over the bead stringers, who buy the shell and drill it.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-3.067, -0.5, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-2.064, -0.5, 0.0, 1.5708], "form": "ware:RushRug"},
+  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the shell drillers", "contents": "household", "lock": 0, "must": true, "pose": [2.733, 0.703, 0.0, 3.5826], "form": "ware:OakChestStore"},
+  {"id": "bench-a", "piece": "small table", "role": "table", "put": {"against": "bead-stringer-station-1-wall", "along": "middle"}, "why": "the bead stringer's bench, in the best light", "user": "the shell drillers", "serves": ["homes"], "must": true, "pose": [0.82, 0.093, 0.0, 3.5826], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "bench-a", "side": "front"}, "why": "the work is done sitting", "user": "the shell drillers", "must": true, "pose": [0.529, 0.71, 0.0, 3.5826], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the shell drillers", "amount": "some", "why": "thread, a bow drill, a necklace half strung", "serves": ["homes"]},
+  {"id": "stock-a", "piece": "lidded basket", "role": "store", "put": {"at": "bench-a", "side": "left", "gap": 0.06, "faces": "same"}, "why": "beads by colour", "serves": ["homes"], "pose": [1.523, 0.425, 0.0, 3.5826], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "shell to be drilled", "serves": ["homes"], "pose": [0.128, -0.234, 0.0, 3.5826], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "table-a", "piece": "small table", "role": "table", "put": {"fills": "table-1"}, "why": "near the fire, where it is warm to eat", "user": "the shell drillers", "serves": ["homes"], "must": true, "pose": [-0.751, 0.651, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-b", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "front"}, "why": "one each", "user": "the shell drillers", "must": true, "pose": [-0.751, 1.333, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-c", "piece": "stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "the shell drillers", "pose": [-0.751, -0.101, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the shell drillers", "amount": "few", "why": "fish, rice and a jug", "serves": ["homes"]},
+  {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-1.473, -1.42, 1.347, 3.5826], "form": "ware:WallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the shell drillers", "amount": "few", "why": "small things in daily use", "serves": ["homes"]},
+  {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.75}, "why": "for sorting shell", "pose": [3.061, 1.639, 1.365, 4.9574], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "sand and water for drilling", "pose": [-1.967, -1.469, 0.0, 3.5826], "form": "King of the Murkmire.esp:0A3263"}
+ ],
+ "left_free": []}

@@ -7,13 +7,15 @@ Written to work/Thorn/Interiors (not committed): Data/meshes/Argonia/Thorn/*.nif
 one folder a cell with room.json, survey/placements.json and Review/, as tools.places.kit_intake reads them.
 Committed: rooms/<cell>.json (the room's record), interior/budgets.json and BUDGETS.md (counts against docs/skyrim-asset-methods.md).
 """
+import os
+os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
 import hashlib, json, math, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, palette, people, programme, room_solids
+import build, furnishing, palette, people, programme, room_solids
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
@@ -31,21 +33,30 @@ def r3(v): return [round(float(x), 3) for x in v]
 
 def record(c):
     """room.json, as docs/rooms-for-furnishing.md words it."""
-    Q = programme.house(c); B = c.rooms[0].building; o = c.origin; pos = lambda p: [*r3(p[:3]), left(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}
-    for q in c.reserves:
-        if not q.get('use') or not q.get('area') or q['use'] in ('look',): continue
-        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], turn=left(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})))
-    checks = {}; routes = {}; N = {}; ids = []
+    Q = programme.house(c); B = c.rooms[0].building; o = c.origin; pos = lambda p: [*r3(p[:3]), left(p[3])]; d = c.doors[0] if c.doors else None; uses = []; seen = {}; N = {}; ids = []
     for q in c.reserves: N[q['role']] = N.get(q['role'], 0)+1; ids.append(f"{q['role'].replace(' ', '-')}-{N[q['role']]}")
+    for q, qid in zip(c.reserves, ids):
+        if not q.get('use') or not q.get('area') or q['use'] in ('look',): continue
+        k = q['use']; seen[k] = seen.get(k, 0)+1; x, y, w, h = q['area']; uses.append(dict(use=k if seen[k] == 1 else f'{k} {seen[k]}', at=[x, y, q['position'][2]], size=[w, h], room=q['room'], role=q['role'], reserve=qid, turn=left(q['position'][3]), **({'wall': q['wall']} if q['wall'] is not None else {}), **({'note': q['note']} if q['note'] else {}), **({'who': q['who']} if q.get('who') else {})))
+    checks = {}; routes = {}
     for r in c.rooms:
         P = [p-o[:2] for p in r.F.keys]
         for i, p in enumerate(P): checks[f'{programme.key(r)} {i+1}'] = [*r3(p), round(r.z-o[2], 3)]
         for i, s in enumerate(r.stairs): routes[f'{programme.key(r)} stair {i+1}'] = [[*r3(s.foot-o[:2]), round(s.z0-o[2], 3)], *[[*r3(np.mean(t[0], 0)-o[:2]), round(t[1]-o[2], 3)] for t in s.treads[::4]], [*r3(s.head-o[:2]), round(s.z1-o[2], 3)]]
     views = {k: [r3(e), r3(t), l] for k, (e, t, l) in build.eyes(c).items()}
     return dict(shell=c.id, building=Q and c.rooms[0].building, slot=d and d['slot'], arrival=d and [*d['arrival'][:3], turn(d['arrival'][3])], doors=[dict(slot=x['slot'], room=x['room'], position=[*x['at'], left(x['yaw'])], arrival=[*x['arrival'][:3], turn(x['arrival'][3])], width=x['width'], height=x['height']) for x in c.doors],
-        origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'lives': people.lives(B, Q['by']), 'holder': people.SAID.get(B, Q['holder']), 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), serves=people.serves(B), rooms=[dict(id=r.id, serves=people.serves(B, programme.key(r)), floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
+        origin=r3(o), built=dict(**{'for': Q['use'], 'by': Q['by'], 'lives': people.lives(B, Q['by']), 'holder': people.SAID.get(B, Q['holder']), 'sleeps': sum(q['role'] in ('berth', 'watch bunk')*1 and (2 if q['role'] == 'watch bunk' else 1) for q in c.reserves)}), serves=[n for n in people.serves(B) if any(n in people.serves(B, programme.key(r)) for r in c.rooms)], rooms=[dict(id=r.id, serves=people.serves(B, programme.key(r)), floor=round(r.z-o[2], 3), headroom=round(r.info.get('spring', r.h), 2), height=round(r.h, 2), outline=[r3(p-o[:2]) for p in r.ring], area=round(r.poly.area, 1), left_out=r.missed) for r in c.rooms],
         uses=uses, zones=[dict(zone=programme.key(r), lo=[*r3(r.ring.min(0)-o[:2]), round(r.z-o[2], 3)], hi=[*r3(r.ring.max(0)-o[:2]), round(r.z+r.h-o[2], 3)]) for r in c.rooms], reserves=[dict(id=ids[i], role=q['role'], position=pos(q['position']), extent=q['extent'], room=q['room'], **({'built': name(q['fitting'])} if q['fitting'] else {}), **({'note': q['note']} if q['note'] else {}), **({'sleeper' if q['role'] in ('berth', 'watch bunk') else 'who': q['who']} if q.get('who') else {})) for i, q in enumerate(c.reserves) if q['role'] != 'own wall'],
-        walls=[dict(use=ids[i], room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=q['extent'], **({'piece': name(q['fitting'])} if q['fitting'] else {})) for i, q in enumerate(c.reserves) if q['role'] == 'own wall'], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour']), kind='daylight' if l['kind'] == 'day' else l['kind'], size=l.get('radius', .12), radius=l['reach']) for l in c.lights], bounds=dict(low=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), high=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
+        walls=[dict(use=ids[i], room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=q['extent'], **({'piece': name(q['fitting'])} if q['fitting'] else {})) for i, q in enumerate(c.reserves) if q['role'] == 'own wall']+[dict(use=ids[i]+'-wall', room=q['room'], position=pos([*q['position'][:3], q['position'][3]+math.pi]), extent=[round(q['extent'][0]+(.16 if q['role'] in ('pegs', 'wall shelf') else 0), 3), .1, 2.]) for i, q in enumerate(c.reserves) if q.get('wall') is not None and not q['fitting'] and q['role'] not in ('own wall', 'light')]+[dict(use=f'wall-{programme.key(r)}-{i+1}', room=r.id, position=[*r3((r.ring[i]+r.ring[(i+1) % r.n])/2-o[:2]), round(r.z-o[2], 3), left(math.atan2(*(r.ring[(i+1) % r.n]-r.ring[i])[::-1])+math.pi)], extent=[round(float(np.linalg.norm(r.ring[(i+1) % r.n]-r.ring[i])), 3), .1, 2.]) for r in c.rooms for i in range(r.n) if np.linalg.norm(r.ring[(i+1) % r.n]-r.ring[i]) > .7], checks=checks, routes=routes, views=views, lights=[dict(l, colour=r3(l['colour']), kind='daylight' if l['kind'] == 'day' else l['kind'], size=l.get('radius', .12), radius=l['reach']) for l in c.lights], bounds=dict(lo=r3(np.min([p.min(0) for p in [np.c_[r.ring-o[:2], np.full(r.n, r.z-o[2])] for r in c.rooms]], 0)), hi=r3(np.max([np.c_[r.ring-o[:2], np.full(r.n, r.z+r.h-o[2])].max(0) for r in c.rooms], 0))), notes=c.notes+c.fault)
+
+
+def shell(c):
+    """The drawn triangles, for the furnishing check: it then meets jambs, skirtings and carving. Never committed."""
+    out = []
+    for q in c.refs:
+        a = q['yaw']; R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+        out += [np.asarray(v[0]).reshape(-1, 3)@R.T*q['scale']+q['at'] for v in c.pieces[q['piece']].merged().values()]
+    return np.concatenate(out).reshape(-1, 3, 3).astype('f4')
 
 
 def job(k):
@@ -56,12 +67,14 @@ def job(k):
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     F = {q['name']: nif.pack(q, f'Argonia\\{SPACE}', LOOKS) for q in models}
     P = [dict(mesh=name(q['piece']), type=q['kind'], slot=q.get('slot'), position=[round(v*70, 3) for v in q['at']], yaw=turn(q['yaw']), scale=q['scale'], section=k) for q in c.refs]
-    (folder/'room.json').write_text(json.dumps(rec, indent=1)); (folder/'survey/placements.json').write_text(json.dumps(P, indent=1))
+    (folder/'room.json').write_text(json.dumps(rec, indent=1)); (folder/'room.plan.json').write_text(json.dumps(rec)); (folder/'survey/placements.json').write_text(json.dumps(P, indent=1))
     (ROOMS/'solids').mkdir(parents=True, exist_ok=True); room_solids.write(ROOMS/f'solids/{k}.json', c); (folder/'solids.json').write_text((ROOMS/f'solids/{k}.json').read_text()); (ROOMS/f'{k}.json').write_text(json.dumps(rec, separators=(',', ':'))+'\n')
+    np.save(folder/'shell.npy', shell(c))
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms))
     link = folder/'Data'
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
+    furnishing.job((k, False))
     return k, row, P, {name(p): (prints[p], F[name(p)][0], n[p], sorted(c.pieces[p].parts)) for p in used}
 
 

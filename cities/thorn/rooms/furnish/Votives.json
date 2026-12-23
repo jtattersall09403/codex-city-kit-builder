@@ -1,0 +1,16 @@
+{"room": "Votives", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the seller, behind a hanging", "serves": [], "must": true, "pose": [-0.728, 3.975, 0.0, 4.0038], "form": "ware:ReedPallet"},
+  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "the trade's stock, out of a buyer's reach", "owner": "the seller of offerings", "contents": "stock", "lock": 0, "serves": [], "must": true, "pose": [-3.337, 3.847, 0.0, 1.5708], "form": "ware:OakChestStore"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "some", "why": "lamp oil and offerings"},
+  {"id": "shelf-a", "piece": "open shelf", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "the wares a buyer sees first", "serves": [], "pose": [-0.825, 0.185, 0.0, 2.4871], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "full", "why": "in daily use"},
+  {"id": "store-a", "piece": "tall jar", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "lamp oil", "pose": [3.061, -1.748, 0.0, 4.6569], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "store-b", "piece": "tall jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "lamp oil", "pose": [3.028, -2.351, 0.0, 4.6569], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "store-c", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-b", "to": "right", "gap": 0.06}, "why": "the small measure", "pose": [3.033, -2.919, 0.0, 4.6569], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [0.891, 3.005, 1.347, 5.5746], "form": "ware:WallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "full", "why": "small things in daily use"},
+  {"id": "kept-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "temple oil", "pose": [0.907, -1.084, 0.0, 2.2907], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "kept-b", "piece": "washstand", "role": "store", "put": {"at": "berth-1", "side": "right", "gap": 0.05, "faces": "same"}, "why": "oil gets everywhere", "pose": [0.359, 3.044, 0.0, 5.5746], "form": "HearthFires.esm:005A1B"}
+ ],
+ "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -2,12 +2,12 @@
 "totals": {
 "cells": 91,
 "rooms": 256,
-"models": 1091,
+"models": 1092,
 "textures": 31,
 "texture_mb": 69.9,
-"placements": 2574,
+"placements": 2571,
 "doors": 130,
-"solids": 3538,
+"solids": 3539,
 "over": []
 },
 "cells": {
@@ -300,7 +300,7 @@
 "cell": "Canal07",
 "rooms": 3,
 "area": 104,
-"triangles": 13184,
+"triangles": 13594,
 "draws": 62,
 "things": 24,
 "models": 17,
@@ -310,7 +310,7 @@
 "solids": 57,
 "doors": 2,
 "heaviest": [
-2938,
+3348,
 "Canal07_1_1_Walls"
 ],
 "left_out": 2
@@ -1155,7 +1155,7 @@
 "cell": "MothArms",
 "rooms": 3,
 "area": 89,
-"triangles": 8477,
+"triangles": 8887,
 "draws": 50,
 "things": 21,
 "models": 15,
@@ -1165,7 +1165,7 @@
 "solids": 39,
 "doors": 2,
 "heaviest": [
-2090,
+2500,
 "MothArms_1_1_Walls"
 ],
 "left_out": 0
@@ -1174,7 +1174,7 @@
 "cell": "MothBarracks",
 "rooms": 3,
 "area": 115,
-"triangles": 9774,
+"triangles": 10980,
 "draws": 58,
 "things": 25,
 "models": 16,
@@ -1184,7 +1184,7 @@
 "solids": 49,
 "doors": 2,
 "heaviest": [
-2090,
+3320,
 "MothBarracks_0_1_Walls"
 ],
 "left_out": 0
@@ -1193,7 +1193,7 @@
 "cell": "MothBond",
 "rooms": 3,
 "area": 115,
-"triangles": 9829,
+"triangles": 11119,
 "draws": 63,
 "things": 27,
 "models": 21,
@@ -1203,7 +1203,7 @@
 "solids": 47,
 "doors": 2,
 "heaviest": [
-2150,
+3440,
 "MothBond_0_1_Walls"
 ],
 "left_out": 0
@@ -1212,7 +1212,7 @@
 "cell": "MothCaptain",
 "rooms": 3,
 "area": 89,
-"triangles": 8513,
+"triangles": 8923,
 "draws": 56,
 "things": 23,
 "models": 16,
@@ -1222,7 +1222,7 @@
 "solids": 42,
 "doors": 2,
 "heaviest": [
-2090,
+2500,
 "MothCaptain_1_1_Walls"
 ],
 "left_out": 0
@@ -1231,17 +1231,17 @@
 "cell": "Nine",
 "rooms": 1,
 "area": 89,
-"triangles": 16579,
-"draws": 68,
+"triangles": 19169,
+"draws": 71,
 "things": 29,
-"models": 10,
+"models": 11,
 "sheets": 9,
 "lights": 7,
 "reach": 2,
-"solids": 30,
+"solids": 29,
 "doors": 1,
 "heaviest": [
-3668,
+3495,
 "Nine_0_0_Walls"
 ],
 "left_out": 0
@@ -1256,7 +1256,7 @@
 "models": 6,
 "sheets": 9,
 "lights": 7,
-"reach": 4,
+"reach": 3,
 "solids": 13,
 "doors": 1,
 "heaviest": [
@@ -1269,7 +1269,7 @@
 "cell": "NineReturn1",
 "rooms": 2,
 "area": 86,
-"triangles": 7954,
+"triangles": 8364,
 "draws": 47,
 "things": 19,
 "models": 14,
@@ -1279,7 +1279,7 @@
 "solids": 26,
 "doors": 1,
 "heaviest": [
-2786,
+3196,
 "NineReturn1_0_1_Walls"
 ],
 "left_out": 0
@@ -1288,12 +1288,12 @@
 "cell": "NineReturn1.1",
 "rooms": 7,
 "area": 200,
-"triangles": 18984,
+"triangles": 18220,
 "draws": 112,
 "things": 45,
 "models": 32,
 "sheets": 9,
-"lights": 20,
+"lights": 19,
 "reach": 4,
 "solids": 101,
 "doors": 2,
@@ -1326,39 +1326,39 @@
 "cell": "OldKeepReturn1",
 "rooms": 8,
 "area": 316,
-"triangles": 22614,
-"draws": 158,
-"things": 65,
+"triangles": 23868,
+"draws": 154,
+"things": 63,
 "models": 37,
 "sheets": 9,
-"lights": 30,
+"lights": 29,
 "reach": 4,
-"solids": 123,
+"solids": 122,
 "doors": 2,
 "heaviest": [
-1693,
-"OldKeepReturn1_0_0_Walls"
+2155,
+"OldKeepReturn1_0_1b_Walls"
 ],
-"left_out": 0
+"left_out": 1
 },
 "OldKeepReturn1.1": {
 "cell": "OldKeepReturn1.1",
 "rooms": 5,
 "area": 169,
-"triangles": 15535,
-"draws": 90,
-"things": 36,
+"triangles": 16483,
+"draws": 88,
+"things": 35,
 "models": 26,
 "sheets": 9,
 "lights": 20,
 "reach": 4,
-"solids": 68,
+"solids": 66,
 "doors": 1,
 "heaviest": [
-1745,
+2155,
 "OldKeepReturn1_2_1_Walls"
 ],
-"left_out": 0
+"left_out": 1
 },
 "ResinShop": {
 "cell": "ResinShop",
@@ -1573,7 +1573,7 @@
 "cell": "TollClerk",
 "rooms": 4,
 "area": 180,
-"triangles": 15607,
+"triangles": 15989,
 "draws": 85,
 "things": 34,
 "models": 23,
@@ -1725,12 +1725,12 @@
 "cell": "WestForge",
 "rooms": 4,
 "area": 110,
-"triangles": 14287,
+"triangles": 15489,
 "draws": 70,
 "things": 29,
 "models": 23,
 "sheets": 8,
-"lights": 15,
+"lights": 16,
 "reach": 4,
 "solids": 69,
 "doors": 2,
@@ -3902,7 +3902,7 @@
 ]
 },
 "ARGThoInCanal07_1_1_Walls": {
-"triangles": 2938,
+"triangles": 3348,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -7896,7 +7896,7 @@
 ]
 },
 "ARGThoInMothArms_1_1_Walls": {
-"triangles": 2090,
+"triangles": 2500,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -7971,7 +7971,7 @@
 ]
 },
 "ARGThoInMothBarracks_0_1_Walls": {
-"triangles": 2090,
+"triangles": 3320,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8075,7 +8075,7 @@
 ]
 },
 "ARGThoInMothBond_0_1_Walls": {
-"triangles": 2150,
+"triangles": 3440,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8209,7 +8209,7 @@
 ]
 },
 "ARGThoInMothCaptain_1_1_Walls": {
-"triangles": 2090,
+"triangles": 2500,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8340,7 +8340,7 @@
 ]
 },
 "ARGThoInNineReturn1_0_1_Walls": {
-"triangles": 2786,
+"triangles": 3196,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8545,7 +8545,7 @@
 ]
 },
 "ARGThoInNineReturn1_2_0_Walls": {
-"triangles": 2068,
+"triangles": 1304,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8612,7 +8612,7 @@
 ]
 },
 "ARGThoInNine_0_0_Walls": {
-"triangles": 3668,
+"triangles": 3495,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8624,7 +8624,19 @@
 ]
 },
 "ARGThoInNine_0_0_Walls_B": {
-"triangles": 3595,
+"triangles": 3374,
+"shapes": 5,
+"solids": 0,
+"sheets": [
+"dressed",
+"glass",
+"lime",
+"rubble",
+"trim"
+]
+},
+"ARGThoInNine_0_0_Walls_C": {
+"triangles": 3351,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8636,8 +8648,8 @@
 "trim"
 ]
 },
-"ARGThoInNine_0_0_Walls_C": {
-"triangles": 3618,
+"ARGThoInNine_0_0_Walls_D": {
+"triangles": 3441,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -8736,7 +8748,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_0_0b_Walls": {
-"triangles": 1279,
+"triangles": 1661,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8751,7 +8763,7 @@
 "ARGThoInOldKeepReturn1_0_1_Floor": {
 "triangles": 53,
 "shapes": 1,
-"solids": 14,
+"solids": 15,
 "sheets": [
 "boards"
 ]
@@ -8765,7 +8777,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_0_1_Over": {
-"triangles": 706,
+"triangles": 676,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -8774,7 +8786,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_0_1_Walls": {
-"triangles": 1336,
+"triangles": 1335,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8795,7 +8807,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_0_1b_Over": {
-"triangles": 626,
+"triangles": 666,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -8804,7 +8816,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_0_1b_Walls": {
-"triangles": 1336,
+"triangles": 2155,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8940,7 +8952,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_1_1b_Walls": {
-"triangles": 926,
+"triangles": 1336,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8980,7 +8992,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_2_0_Walls": {
-"triangles": 1263,
+"triangles": 1645,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -9028,7 +9040,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_2_1_Walls": {
-"triangles": 1745,
+"triangles": 2155,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -9096,7 +9108,7 @@
 ]
 },
 "ARGThoInOldKeepReturn1_2_2_Walls": {
-"triangles": 1725,
+"triangles": 2135,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -11253,7 +11265,7 @@
 ]
 },
 "ARGThoInTollClerk_1_0_Walls": {
-"triangles": 2176,
+"triangles": 2558,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -12156,7 +12168,7 @@
 ]
 },
 "ARGThoInWestForge_0_0_Walls": {
-"triangles": 1730,
+"triangles": 2112,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12202,7 +12214,7 @@
 ]
 },
 "ARGThoInWestForge_0_1_Walls": {
-"triangles": 1382,
+"triangles": 1792,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -12239,7 +12251,7 @@
 ]
 },
 "ARGThoInWestForge_0_2_Walls": {
-"triangles": 1764,
+"triangles": 2174,
 "shapes": 5,
 "solids": 0,
 "sheets": [

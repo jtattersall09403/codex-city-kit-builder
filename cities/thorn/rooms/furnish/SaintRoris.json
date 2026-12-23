@@ -1,0 +1,14 @@
+{"room": "SaintRoris", "about": "The shrine. The Dunmer built it; both peoples kneel in it.", "table": "76dabc515169",
+ "things": [
+  {"id": "goods-a", "role": "goods", "put": {"on": "altar-1"}, "goods": "offerings", "owner": "the Temple", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["roris-shrine"]},
+  {"id": "bench-a", "piece": "small table", "role": "table", "put": {"against": "wall-0.0-9", "along": 0.5}, "why": "offerings", "user": "the Temple", "serves": ["roris-shrine"], "must": true, "pose": [-1.486, 9.295, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the Temple", "amount": "some", "why": "fruit, a candle, a folded prayer", "serves": ["roris-shrine"]},
+  {"id": "kept-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-9", "along": 0.9}, "why": "oil for the pans", "pose": [3.158, 9.481, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "wait-a", "piece": "back bench", "role": "seat", "put": {"against": "wall-0.0-8", "along": 0.2}, "why": "for those who cannot kneel", "user": "whoever comes", "pose": [3.845, 5.058, 0.0, 4.765], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "wait-b", "piece": "back bench", "role": "seat", "put": {"against": "wall-0.0-6", "along": 0.8}, "why": "for those who cannot kneel", "user": "whoever comes", "pose": [2.514, -0.393, 0.0, 1.5263], "form": "King of the Murkmire.esp:08EAC9"},
+  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.05}, "why": "oil given by the quays", "pose": [3.591, 8.675, 0.0, 4.765], "form": "King of the Murkmire.esp:0A3264"},
+  {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [3.562, 9.221, 0.0, 4.765], "form": "King of the Murkmire.esp:0A3263"},
+  {"id": "table-a", "piece": "small table", "role": "table", "put": {"against": "wall-0.0-8", "along": 0.7}, "why": "more is left than the altar can hold", "pose": [4.146, -3.549, 0.0, 4.765], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "table-a"}, "goods": "offerings", "owner": "the Temple", "amount": "some", "why": "more is left than the altar can hold", "serves": ["roris-shrine"]}
+ ],
+ "left_free": []}

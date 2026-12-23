@@ -1,0 +1,11 @@
+{"room": "Riana.1", "about": "A hall let by the evening, with its keeper asleep behind it.", "table": "76dabc515169",
+ "things": [
+  {"id": "bed-a", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the keeper, behind a hanging", "serves": [], "must": true, "pose": [-3.067, -0.045, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "mat-a", "piece": "rush rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-2.064, -0.045, 0.0, 1.5708], "form": "ware:RushRug"},
+  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the keeper of the books", "contents": "household", "lock": 0, "must": true, "pose": [-0.111, -0.037, 0.0, 3.7134], "form": "ware:OakChestStore"},
+  {"id": "shelf-a", "piece": "open shelf", "role": "store", "put": {"fills": "dresser-1"}, "why": "books", "serves": [], "pose": [-3.292, 1.765, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC5"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "shelf-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "books"},
+  {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.75}, "why": "for feasts", "pose": [-3.362, 0.211, 1.365, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "lantern-a", "piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.2, 0.5]}, "why": "most meetings are after dark", "pose": [-2.157, 0.015, 2.067, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+ ],
+ "left_free": []}

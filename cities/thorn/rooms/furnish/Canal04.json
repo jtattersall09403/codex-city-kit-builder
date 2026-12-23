@@ -1,0 +1,17 @@
+{"room": "Canal04", "about": "Two old store rooms of a field-owning family. The seed rice is here, and the one person trusted to count it.", "table": "76dabc515169",
+ "things": [
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.531, -1.0, 0.0, 2.5672], "form": "ware:SplitLogs"},
+  {"id": "board-a", "piece": "small table", "role": "table", "put": {"against": "wall-0.0-4", "along": 0.88}, "why": "fish is cleaned here", "user": "a field-owning family", "pose": [0.522, 1.759, 0.0, 0.0038], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "a field-owning family", "amount": "some", "why": "what is being cut up", "serves": ["homes"]},
+  {"id": "ledge-a", "piece": "wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-2.051, 1.11, 1.347, 2.5672], "form": "ware:WallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "a field-owning family", "amount": "few", "why": "small things in daily use", "serves": ["homes"]},
+  {"id": "pegs-a", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": 0, "height": 1.55}, "why": "wet clothes", "pose": [2.518, -1.849, 0.965, 2.5672], "form": "ware:CloakRail"},
+  {"id": "kept-a", "piece": "lidded basket", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "this year's seed rice", "pose": [-2.346, 1.524, 0.0, 2.5672], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "chest-a", "piece": "household chest", "role": "container", "put": {"against": "wall-0.1-4", "along": 0.3}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "a field-owning family", "contents": "household", "lock": 0, "must": true, "pose": [-1.222, 1.9, 3.3, 0.0038], "form": "ware:OakChestStore"},
+  {"id": "bench-a", "piece": "small table", "role": "table", "put": {"against": "spinning-1-wall", "along": "middle"}, "why": "spinning", "user": "a field-owning family", "serves": ["homes"], "must": true, "pose": [2.681, -0.978, 3.3, 5.0655], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat-a", "piece": "stool", "role": "seat", "put": {"at": "bench-a", "side": "left"}, "why": "the work is done sitting", "user": "a field-owning family", "must": true, "pose": [2.411, -0.244, 3.3, 3.4947], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "a field-owning family", "amount": "some", "why": "spindle and carding combs", "serves": ["homes"]},
+  {"id": "stock-a", "piece": "lidded basket", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "spun thread", "serves": ["homes"], "pose": [2.948, -1.703, 3.3, 5.0655], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.1}, "why": "fleece", "serves": ["homes"], "pose": [-2.29, 2.009, 3.3, 0.0038], "form": "King of the Murkmire.esp:08EADD"}
+ ],
+ "left_free": []}
