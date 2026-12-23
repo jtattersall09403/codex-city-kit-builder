@@ -296,8 +296,8 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
  s_=np.linspace(0,total,max(2,math.ceil(total/piece)+1))
  q_,n_=along(p,s_);centre=sh.LineString(p[:,:2])
  for side in (-1,1):
-  # Inside a bend the offsets of close stations run back past each other. Leave those out: the wall turns once.
-  edge=q_[:,:2]+side*offset*n_;keep=sh.distance(centre,sh.points(edge))>offset-.03
+  # Inside a bend the offsets of close stations run back past each other. A wall that starts low (`close`) shows it, so there those are left out and the wall turns once.
+  edge=q_[:,:2]+side*offset*n_;keep=(sh.distance(centre,sh.points(edge))>offset-.03)|(close is None)
   s,q,n,edge=s_[keep],q_[keep],n_[keep],edge[keep]
   outer=np.min([ground(*(edge+side*o*n).T) for o in (top*.5,top+.35,top+1.1)],axis=0)
   crest=q[:,2]+.092+.016*SHOULDER

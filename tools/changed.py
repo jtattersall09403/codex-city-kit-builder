@@ -54,7 +54,8 @@ def main():
   if name in wanted:
    for l in (0,1):
     if export.bake(k,s,l,preset):done.append(name+('_lod_0' if l else ''))
- fresh=[r for r,q in zip(refs,layout) if row(q) in new]
+ # The soil and the water are in the layout and never become a model, so a reference is matched to the rows that do.
+ fresh=[r for r,q in zip(refs,[q for q in layout if q[0] not in export.reservations.NO_MESH],strict=True) if row(q) in new]
  a,b=np.load(built/'survey/height.npy'),np.load('survey/height.npy');moved=np.abs(b-a)>.05
  from land import x0,y1
  at=lambda r:(round((y1-r[2])*2),round((r[1]-x0)*2))
