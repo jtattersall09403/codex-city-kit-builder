@@ -6,7 +6,7 @@ import json, math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Point, Polygon, shape
-import harbour, plan, props, skins
+import harbour, plan, props, skins, wares
 from ground import SITE, G, district
 import nature
 from lite import craft
@@ -70,7 +70,7 @@ def ship():
         P = craft.sag(a, b, sag, 7) if sag else [np.asarray(a, float), np.asarray(b, float)]; [nature.tube(m, np.asarray(p, float), np.asarray(q, float), r, r, 4, 'bark', 0., .8) for p, q in zip(P, P[1:])]
     for x, top, y0, y1 in ((1.35, 12.6, (-4.6, 5.4), (5.4, 13.2)), (7.4, 9.4, (3.2, 5.2), (10.3, 9.6))):
         m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.05), [(.05, 0), (.16, .16), (.0, .42)], 6); m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85)
-        q = np.linspace(.04, .96, 9); ang = np.linspace(0, math.tau, 7); u = (B-A)/np.linalg.norm(B-A); v = np.array([0, 1., 0]); k = np.cross(u, v); r = .13+.17*np.sin(math.pi*q)**.6*(1+.25*np.cos(q*34)); C = A+(B-A)*q[:, None]+k*(.2+.1*np.sin(math.pi*q))[:, None]*(1 if k[2] < 0 else -1); R = C[:, None]+r[:, None, None]*(np.cos(ang)[None, :, None]*v+np.sin(ang)[None, :, None]*k); m.grid('sail', R, np.dstack(np.broadcast_arrays(q[:, None]*3, ang[None]/6)), np.broadcast_to(.78+.2*np.cos(ang+.6), R.shape[:2]), True, False)
+        q = np.linspace(.04, .96, 9); ang = np.linspace(0, math.tau, 7); u = (B-A)/np.linalg.norm(B-A); v = np.array([0, 1., 0]); k = np.cross(u, v); r = .13+.17*np.sin(math.pi*q)**.6*(1+.25*np.cos(q*34)); C = A+(B-A)*q[:, None]+k*(.2+.1*np.sin(math.pi*q))[:, None]*(1 if k[2] < 0 else -1); R = C[:, None]+r[:, None, None]*(np.cos(ang)[None, :, None]*v+np.sin(ang)[None, :, None]*k); m.grid('wares', R, wares.band('sack', q[:, None]*3+.62, ang[None]/math.tau), np.broadcast_to(.78+.2*np.cos(ang+.6), R.shape[:2]), True, False)
         for i in range(1, 9, 2): o_ = A+(B-A)*q[i]; m.lathe('bark', o_-[0, 0, .05]+k*.1, [(.02, -.25), (.02, .2)], 4)
         s_ = (x-A[0])/(B[0]-A[0]); X_ = A+(B-A)*s_          # where the yard crosses its mast it is lashed, hoisted and steadied at both ends
         for d_ in (-.16, 0, .16): m.lathe('bark', (x, .13, X_[2]+d_-.04), [(.33, 0), (.36, .04), (.33, .08)], 7, .75)
@@ -100,7 +100,7 @@ def ferry():
     for x in (-1.3, 1.3): m.box('wood', (x, .3, 0), (.15, .15, 2.75), 0, .85, .9, 'b'); m.beam('wood', (x, .45, 2.62), (x, -1.05, 2.42), .11, .14, .85, ends=True); m.beam('wood', (x, .3, 1.75), (x, -.55, 2.42), .08, .1, .8); m.solid((x, .3, 1.3), (.18, .18, 2.6))
     m.quad('thatch', (-1.6, -1.2, 2.5), (1.6, -1.2, 2.5), (1.6, .62, 2.78), (-1.6, .62, 2.78)); m.quad('thatch', (-1.6, .62, 2.70), (1.6, .62, 2.70), (1.6, -1.2, 2.40), (-1.6, -1.2, 2.40), None, .5); m.quad('thatch', (-1.6, -1.2, 2.40), (1.6, -1.2, 2.40), (1.6, -1.2, 2.5), (-1.6, -1.2, 2.5), None, .8); [m.quad('thatch', *(q if g < 0 else q[::-1]), None, .8) for g in (-1, 1) for q in [[(g*1.6, .62, 2.70), (g*1.6, -1.2, 2.40), (g*1.6, -1.2, 2.5), (g*1.6, .62, 2.78)]]]
     x = 2.15; [m.box('wood', (x+g*.5, .3, 0), (.12, .12, 2.1), 0, .85, .9, 'b') for g in (-1, 1)]; m.box('wood', (x, .3, .95), (.98, .06, .95), 0, 1., .85); m.beam('trim', (x-.62, .28, 2.), (x+.62, .28, 2.), .16, .22, 1., (.38, .42)); m.solid((x, .3, 1.), (1.1, .14, 2.))
-    for i in range(4): m.quad('sail', (x-.4, .262, 1.02+.21*i), (x+.4, .262, 1.02+.21*i), (x+.4, .262, 1.18+.21*i), (x-.4, .262, 1.18+.21*i), None, .9); [m.box('wood', (x-.32+.17*j, .255, 1.06+.21*i), (.09 if j < 3 else .05, .012, .05), 0, 1., .5) for j in range(1+(i*2+3) % 4)]
+    for i in range(4): m.quad('wares', (x-.4, .262, 1.02+.21*i), (x+.4, .262, 1.02+.21*i), (x+.4, .262, 1.18+.21*i), (x-.4, .262, 1.18+.21*i), wares.band('sack', [.7, 1.3, 1.3, .7], [0, 0, .15, .15]), .9); [m.box('wood', (x-.32+.17*j, .255, 1.06+.21*i), (.09 if j < 3 else .05, .012, .05), 0, 1., .5) for j in range(1+(i*2+3) % 4)]
     return m
 
 
@@ -120,7 +120,7 @@ def iron():
     return m
 
 
-def plate(): m = Mesh(); m.box('wood', (0, -.04, 0), (1.25, .07, .34), 0, 1., .85); m.beam('trim', (-.66, -.05, .37), (.66, -.05, .37), .1, .08, 1., (.38, .42)); m.beam('trim', (-.66, -.05, -.02), (.66, -.05, -.02), .1, .08, 1., (.38, .42)); m.quad('sail', (-.56, -.078, .05), (.56, -.078, .05), (.56, -.078, .3), (-.56, -.078, .3), None, .8); return m
+def plate(): m = Mesh(); m.box('wood', (0, -.04, 0), (1.25, .07, .34), 0, 1., .85); m.beam('trim', (-.66, -.05, .37), (.66, -.05, .37), .1, .08, 1., (.38, .42)); m.beam('trim', (-.66, -.05, -.02), (.66, -.05, -.02), .1, .08, 1., (.38, .42)); m.quad('wares', (-.56, -.078, .05), (.56, -.078, .05), (.56, -.078, .3), (-.56, -.078, .3), wares.band('sack', [.7, 1.3, 1.3, .7], [0, 0, .2, .2]), .8); return m
 
 
 def tollbar():

@@ -7,7 +7,7 @@ import numpy as np
 from lite import mesh, parts
 
 FINE = ('band', 'fin', 'ringstrip', 'sill', 'board', 'balcony', 'strip', 'rail', 'stub', 'pentice', 'pier', 'finial', 'spiral', 'post', 'spire', 'lintel', 'lattice')
-DROP = {'leaf', 'cloth', 'relief', 'bark', 'weave'}
+DROP = {'leaf', 'worn', 'cloth', 'relief', 'bark', 'weave'}
 
 
 @contextlib.contextmanager

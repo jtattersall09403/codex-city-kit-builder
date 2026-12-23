@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, shape
-import skins, coarse, harbour, paddies, plan, scene, uses
+import skins, coarse, harbour, paddies, plan, scene, dress, uses
 from ground import G, SITE, district, relief
 from lite.mesh import Mesh
 
@@ -164,8 +164,18 @@ def far(p):
     ring = np.array([(-60+q*math.cos(t), -85+q*math.sin(t), h) for q in (260, 420) for t in np.arange(40)*math.tau/40 for h in (6, 40, 130)]); print('far faces', faces.repair(out, [r for r in p.refs if r[0] in out], ring, rays=2500)); return out
 
 
+def dressing(p):
+    """What our own wares stand where, what each counter still wants of the game's loose things, and the game's sets each space asks for, by relation."""
+    q = {k: [] for k in dress.BOOK['spaces']}; [q[r['space']].append(r) for r in p.dressing]; out = []
+    for k, row in dress.BOOK['spaces'].items():
+        out.append(dict(space=k, palette='thorn street', holder=row['holder'], why=row['why'], **({'left_free': row['left_free']} if 'left_free' in row else {}), things=[dict(set=s, id=f"{k.lower()}.{s.replace(' ', '-').replace("'", '')}", holder=row['holder']) for s in dict.fromkeys(row['held'])],
+                        counters=[dict(id=r['id'], at=world((*r['at'][:2], r['at'][2]+.812)), turn=round(math.degrees(-r['yaw'])%360, 1), size=[3.2, .75], bare='the end third and the front edge', goods=r['goods']) for r in q[k] if 'goods' in r],
+                        built=[dict(id=r['id'], set=r['set'], at=world(r['at']), turn=round(math.degrees(-r['yaw'])%360, 1), size=r['size'], holder=r['holder']) for r in q[k]]))
+    return dict(about='docs/spaces-for-dressing.md gives the ground; this says what each space holds. `things` are sets of the game project\'s outdoor code, to be placed by it round our own `built` wares; everything a visitor can pick up comes from these and from `counters`.', spaces=out)
+
+
 def run(models=False):
-    t = time.time(); OUT.mkdir(exist_ok=True); p = scene.one_sided(scene.assemble()); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp))
+    t = time.time(); OUT.mkdir(exist_ok=True); p = scene.one_sided(scene.assemble()); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))
     hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
     lamps = [dict(id=wid('fire', f['fixture'], *np.round(f['at'], 2)), kind=f['kind'], at=world(f['at']), **({'width': f['width']} if 'width' in f else {}), fixture=PRE+f['fixture'] if f['fixture'] in ('FireBowl', 'LampPost') else 'built in', belongs=f['belongs']) for f in scene.fires(p)]; lit, most, spot = choose_lights(p, lamps); save('fires.json', lamps); print(lit, 'of', len(lamps), 'fires cast light; most on one model', most, ', at one spot', spot)
     sp_ = uses.spots(p, scene.height, world, turn); save('spots.json', sp_); occ = occluders(B); save('occluders.json', occ)

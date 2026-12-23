@@ -33,7 +33,7 @@ def eyes(d, p, keep=()):
 
 
 if __name__ == '__main__':
-    big = 2 if '--big' in sys.argv else 1; tag, *names = [q for q in sys.argv[1:] if q != '--big']; p = scene.assemble(); E = eyes(scene.district(), p, names); W = str(scene.SITE.parents[1]/'work/Thorn'); f = [f'{W}/shots/t_{n}.jpg' for n in names]
+    big = 2 if '--big' in sys.argv else 1; tag, *names = [q for q in sys.argv[1:] if q not in ('--big', '--kept')]; p = scene.kept() if '--kept' in sys.argv else scene.assemble(); E = eyes(scene.district(), p, names); W = str(scene.SITE.parents[1]/'work/Thorn'); f = [f'{W}/shots/t_{n}.jpg' for n in names]
     scene.show(p, [dict(name='t_'+n, eye=E[n][0], aim=E[n][1], lens=22) for n in names], W+'/shots', W+'/maps', size=(640*big, 400*big), spp=5+3*big)
     from PIL import Image, ImageDraw; c = 3; I = Image.new('RGB', (c*644, -(-len(f)//c)*404))
     for i, q in enumerate(f): I.paste(Image.open(q).resize((640, 400)), (i % c*644, i//c*404)); ImageDraw.Draw(I).text((i % c*644+8, i//c*404+6), names[i], fill=(255, 255, 255))

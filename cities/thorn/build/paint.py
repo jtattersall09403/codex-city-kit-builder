@@ -62,7 +62,7 @@ def normal(h, strength, wrap=True):
     n = np.stack([-gx*strength, -gy*strength, np.ones_like(h)], -1); return n/np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-KIND = dict(tile='roof', glaze='roof', glyph='stone', thatch='fibre', weave='fibre', bark='wood')          # older painters that end in the shared `develop`
+KIND = dict(glyph='stone', thatch='fibre', weave='fibre', bark='wood')          # older painters that end in the shared `develop`
 
 
 def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
@@ -77,15 +77,15 @@ def save(out, k, col, h, strength, spec, alpha=None, wrap=True, glow=None):
 
 # ---------------------------------------------------------------- walls, ground and timber, by the shared recipes
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'kits/core'))
-from sheets import field, masonry, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
+from sheets import roof as roofs, cloth as cloths, field, masonry, stone, metal as metals, fibre as fibres, wood as woods          # noqa: E402
 
 
-def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1.):
+def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=None):
     """Write a shared recipe's sheet in Thorn's own colour. Its arrays run down the picture, ours run up."""
     if kind: c, h, shine = field.develop(np.clip(c, 0, 1).astype('f4'), h.astype('f4'), np.broadcast_to(np.asarray(shine, 'f4'), h.shape), metres, kind, depth)          # a sheet mixed here ends as the shared ones do
     c = np.clip(c, 0, 1); g = c.mean(-1, keepdims=True); c = g+(c-g)*sat; c = c*(np.array(tone)/c.mean((0, 1))); c = np.clip(np.where(c <= .0031308, c*12.92, 1.055*np.maximum(c, 1e-9)**(1/2.4)-.055), 0, 1)
     n = field.normal(h.astype('f4'), metres)*.5+.5; a = np.clip(np.broadcast_to(shine, h.shape), 0, 1)
-    Image.fromarray((c*255+.5).astype('u1')).save(o/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, a])*255+.5).astype('u1')).save(o/f'{k}_n.png', compress_level=1)
+    Image.fromarray(((np.dstack([c, alpha]) if alpha is not None else c)*255+.5).astype('u1')).save(o/f'{k}.png', compress_level=1); Image.fromarray((np.dstack([n, a])*255+.5).astype('u1')).save(o/f'{k}_n.png', compress_level=1)
 
 
 def plaster(o):
@@ -93,7 +93,7 @@ def plaster(o):
     m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
     c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.09*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
     h = .0012*hd+.0042*q(6, 3, 18, 1.8)+.0008*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
-    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.545, .428, .275), kind='plaster', depth=.7)
+    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .49, .345), kind='plaster', depth=.7)
 
 
 def _blocks(seed, second, *a, **k):
@@ -144,8 +144,86 @@ def rows(o, k, n, m, base, alt, dark, spec, strength):
     save(o, k, c, arch*.42+(1-fv)*.24+.03*f, strength, spec*(.5+.5*arch)*(1-.5*ss(.56, .74, g)))
 
 
-def tile(o): rows(o, 'tile', 12, 7, C(182, 88, 52), C(148, 66, 46), C(92, 80, 52), .35, 9.)
-def glaze(o): rows(o, 'glaze', 12, 7, C(52, 72, 122), C(38, 92, 116), C(48, 56, 58), .95, 9.)
+def tile(o):
+    """Fired barrel tiles in the shared recipe: 12 across and 8 down a 2.4 m repeat."""
+    c, h, s, _ = roofs.roof(roofs.Roof(base=(170, 88, 56), others=(((146, 72, 50), .3), ((184, 112, 74), .22)), across=12, down=8, vary=.34, moss=.22, grime=.55, broken=.12, askew=.4, seed=2), n=N); keep(o, 'tile', c, h, s*.45, 2.4, (.34, .135, .066))
+
+
+def glaze(o):
+    """The same tile glazed: sea blue, with a few teal and violet firings and biscuit showing where the glass has gone."""
+    c, h, s, _ = roofs.roof(roofs.Roof(base=(46, 88, 122), others=(((40, 106, 120), .34), ((58, 72, 118), .18)), across=12, down=8, glaze=.9, vary=.3, moss=.05, broken=.06, askew=.25, grime=.4, seed=3), n=N); keep(o, 'glaze', c, h, s, 2.4, tuple(c.mean((0, 1))))
+
+
+def worn(o):
+    """Where the lime has fallen: the rubble of the wall behind it, cut out along the broken edge of the coat. Cells in skins.WORN."""
+    from sheets.field import noise as fn, ease
+    c, h, s, m = masonry.stone(masonry.Stone(base=(158, 138, 108), pale=(196, 176, 142), others=(((128, 112, 92), .3), ((174, 138, 98), .22)), joint=(140, 122, 94), grain='quarry_wall', high=(.12, .25), long=(.18, .5), flush=.35, gap=.02, deep=.018, corner=.03, chips=.6, vary=.55, seed=6), n=N)
+    q = N/4.; y, x = np.mgrid[0:N, 0:N].astype('f4'); X = (x+.5)/q; Y = 4-(y+.5)/q; wob = .10*fn(6101, 3, 12, 1.2)+.040*fn(6102, 12, 45, 1.2)+.006*fn(6103, 45, 160, .8); D = np.full((N, N), -1., 'f4'); r = np.random.default_rng(61)
+    def cell_(k): u0, v0, u1, v1 = skins.WORN[k]; return (X >= u0*4) & (X < u1*4) & (Y >= v0*4) & (Y < v1*4), X-u0*4, Y-v0*4, (u1-u0)*4, (v1-v0)*4
+    for k in skins.WORN:
+        M, a, b, w, t = cell_(k)
+        if k == 'foot': d = t*.52-b+1.5*wob          # gone from the ground up, tiles along the wall
+        elif k == 'head': d = b-t*.62+.8*wob
+        elif k.startswith('corner'): e = w*(.50+.26*np.sin(b*2.1+(k == 'corner2')*2)); d = np.minimum(e-a+1.3*wob, np.minimum(b, t-b)*1.0-.16+.9*wob)
+        else: d = (1-np.hypot((a-w/2)/(w*.36), (b-t/2)/(t*.34)))*min(w, t)*.42+1.*wob
+        side = np.minimum(np.minimum(a, w-a), np.minimum(b, t-b))-.012          # nothing runs out of its cell
+        if k == 'foot': side = t-b-.012
+        if k == 'head': side = b-.012
+        if k.startswith('corner'): side = np.minimum(w-a, np.minimum(b, t-b))-.012
+        D = np.where(M, np.minimum(d, side), D)
+    lip = 1-ease(D, .012, .034); inner = ease(D, .02, .16)          # the coat's broken edge, then its shadow on the stone
+    up = np.roll(D, int(.05*q), 0); under = 1-ease(up, .0, .06)      # shade under the upper edge
+    lime = np.array([.60, .49, .345], 'f4')*1.12; c = c*(.62+.38*inner)[..., None]*(1-.45*under*(1-lip))[..., None]; res = ease(fn(6104, 3, 40, 1.)-1.6*inner, .1, .7)*(1-lip); c = field.mix(c, lime*.82, .75*res); c = field.mix(c, lime, lip)
+    h = h*.8+.030*lip; near = distance_transform_edt(D < -.01, return_distances=False, return_indices=True); keep(o, 'worn', c[near[0], near[1]], h[near[0], near[1]], .1, m, (.47, .385, .275), alpha=(D > 0).astype('f4'))
+
+
+def wares(o):
+    """What Thorn sells and carries, on one sheet: boards, wicker, sacking, rope and iron, two glazed potteries, dyed bolts, a rug, and fourteen heaps from above."""
+    from sheets.field import noise as fn, ease
+    lin = lambda q: (lambda a: np.where(a <= .04045, a/12.92, ((a+.055)/1.055)**2.4).astype('f4'))(np.asarray(q, float)/255); c = np.zeros((N, N, 3), 'f4'); h = np.zeros((N, N), 'f4'); s = np.full((N, N), .1, 'f4'); r = np.random.default_rng(71)
+    def row(k): a, b = skins.WARES[k]; i0, i1 = round((1-b)*N), round((1-a)*N); return np.s_[i0:i1], np.broadcast_to((np.arange(N)+.5)[None]/N*4, (i1-i0, N)).astype('f4'), np.broadcast_to((1-(np.arange(i1-i0)+.5)/(i1-i0))[:, None], (i1-i0, N)).astype('f4'), (b-a)*4          # u in metres, v from 0 at the foot to 1 at the top
+    big, mid, fine = fn(7101, 2, 16, 1.4), fn(7102, 10, 80, 1.), fn(7103, 80, 500, .3)
+    # boards: from the shared timber recipe
+    wc, wh, ws, _ = woods.timber(woods.Wood(base=(136, 100, 66), grey=.3, wear=.5, checks=.6, knots=5., joints=False, seed=21), n=1024, table={f'board{i}': .25 for i in range(8)}); g, u, v, t = row('boards'); n = g.stop-g.start; k = min(n, 1024); q = lambda a: np.concatenate([a[:k]]*2, 1); c[g][:k], h[g][:k], s[g][:k] = q(wc), q(wh), q(ws); c[g][k:] = c[g][k-1:k]
+    # wicker: withies over and under upright rods
+    g, u, v, t = row('wicker'); a, b = u/.05, v*t/.018; j = np.floor(b).astype(int); over = np.sin(math.pi*(a+(j % 2))); lay = np.sqrt(np.clip(1-((b % 1)*2-1)**2, 0, 1)); tone = np.random.default_rng(5).uniform(.7, 1.2, 64)[j % 64]
+    h[g] = .006*lay*(.6+.4*over); c[g] = lin((178, 132, 78))*(tone*(.42+.58*lay)*(.75+.25*over)*(1+.10*mid[g]))[..., None]; c[g] = field.mix(c[g], lin((108, 70, 40)), ease(over, .8, 1)*0+(np.isin(j % 12, (4, 5)))*.75)
+    # sacking: a coarse weave with a stitched seam and a stencilled mark of the counted house
+    g, u, v, t = row('sack'); w = .5*np.sin(2*math.pi*u/.008)+.5*np.sin(2*math.pi*v*t/.008); h[g] = .0009*w+.006*fn(7104, 3, 20, 1.4)[g]; c[g] = lin((190, 164, 120))*(1+.07*w+.12*mid[g]+.12*big[g]+.06*fine[g])[..., None]
+    m = (u % 1.)-.5; y_ = (v-.52)*t; tri = [(np.abs(m-x_)*1.7+(y_-.02) < .035) & (y_ > -.045) for x_ in (-.09, 0, .09)]; ring_ = np.abs(np.hypot(m, y_*1.0)-.135) < .008; c[g] = field.mix(c[g], lin((96, 34, 36)), .75*(np.any(tri, 0) | (ring_ & (np.abs(y_) < .15)))*ease(fine[g]+mid[g], -1.6, .4))
+    # rope: strands laid slantwise
+    g, u, v, t = row('rope'); b = v*t/.028; p_ = (u/.05+(b % 1)*.8) % 1; round_ = np.sqrt(np.clip(1-((b % 1)*2-1)**2, 0, 1)); h[g] = .010*round_*(.7+.3*np.sin(math.pi*p_)); c[g] = lin((170, 140, 92))*((.35+.65*round_)*(.55+.45*np.sin(math.pi*p_)))[..., None]*(1+.12*mid[g])[..., None]
+    g, u, v, t = row('iron'); c[g] = lin((62, 56, 50))*(1+.25*mid[g]+.2*fine[g])[..., None]; c[g] = field.mix(c[g], lin((112, 62, 34)), .5*ease(mid[g], .3, 1.4)); s[g] = .35; h[g] = .001*mid[g]
+    # two potteries; the pattern runs four times round the sheet, so any jar of a metre and more round shows it whole
+    for k_, base, alt, line, foot in (('sea', (30, 66, 108), (24, 108, 116), (222, 176, 92), (150, 92, 60)), ('earth', (158, 84, 50), (118, 52, 38), (232, 204, 150), (92, 110, 106))):
+        g, u, v, t = row(k_); a = (u*2) % 1; f = lin(base)*(1+.16*mid[g]+.14*big[g])[..., None]; f = field.mix(f, lin(foot)*(1+.2*mid[g])[..., None], ease(v, .15, .10)); band_ = lambda lo, hi: ease(v, lo, lo+.012)*(1-ease(v, hi-.012, hi)); f = field.mix(f, lin(alt), band_(.42, .72))
+        z = np.abs((a*3) % 1-.5)*2; y_ = (v-.42)/.30; st = np.floor(z*5)/5; f = field.mix(f, lin(line), band_(.44, .70)*(np.abs(y_-.12-st*.62) < .07)); f = field.mix(f, lin(line)*.8, band_(.44, .70)*((np.abs(z-.5)+np.abs(y_-(.72 if k_ == 'sea' else .25))*1.0) < .14))
+        for y0 in (.40, .73, .80): f = field.mix(f, lin(line), band_(y0, y0+.022))
+        d_ = np.abs((a*8) % 1-.5)*2; f = field.mix(f, lin(line), band_(.25, .37)*(d_ < (v-.25)/.12)*.9); chip = ease(fn(7110+len(k_), 8, 120, 1.)[g], 1.75, 1.95); f = field.mix(f, lin((176, 134, 98)), chip); thr = .0008*np.sin(2*math.pi*v*46); c[g] = f; h[g] = thr+.002*big[g]-.0012*chip; s[g] = .75*(1-chip)*ease(v, .1, .16)+.1
+    # bolts: eight dyed cloths, each half a metre of the row, folds across it
+    g, u, v, t = row('bolts'); i = np.floor(u*2).astype(int) % 8; dye = lin([(122, 30, 48), (38, 52, 112), (198, 136, 50), (40, 98, 92), (168, 72, 40), (104, 58, 104), (206, 188, 150), (84, 104, 52)])[i]; sec = lin([(210, 164, 84), (208, 172, 104), (110, 36, 40), (222, 198, 140), (226, 188, 116), (214, 172, 108), (128, 44, 48), (218, 190, 110)])[i]; a = (u*2) % 1; f = dye
+    z = np.abs((a*6) % 1-.5)*2; f = np.where(((np.abs(v-.5) < .16) & (np.floor(z*4)/4 > np.abs(v-.5)*5))[..., None], sec, f); f = np.where(((np.abs(v-.24) < .02) | (np.abs(v-.76) < .02))[..., None], sec, f); fold = np.sin(2*math.pi*v*5+.6*mid[g]); h[g] = .005*fold; c[g] = f*(.82+.18*fold+.05*fine[g])[..., None]
+    g, u, v, t = row('rug'); a = (u) % 1; z = np.abs((a*4) % 1-.5)*2; dia = np.floor(z*6)/6+np.abs(v-.5)*1.7; f = np.broadcast_to(lin((116, 34, 40)), (*u.shape, 3)).copy(); f[dia < .85] = lin((34, 48, 92)); f[dia < .62] = lin((204, 150, 76)); f[dia < .42] = lin((116, 34, 40)); f[dia < .2] = lin((214, 190, 140)); e_ = np.minimum(v, 1-v)*t; f[e_ < .05] = lin((204, 150, 76)); f[e_ < .035] = lin((40, 30, 36)); w = np.sin(2*math.pi*u/.012)*np.sin(2*math.pi*v*t/.012); h[g] = .0015*w; c[g] = f*(1+.10*w+.10*mid[g]+.06*fine[g])[..., None]
+    # heaps: many small things, each a round of its own, the higher hiding the lower
+    LOOK = dict(peach=(230, .034, 1., [(222, 128, 62), (206, 84, 56), (232, 168, 84)], .3), plum=(330, .027, 1., [(104, 34, 62), (132, 44, 58), (76, 32, 66)], .45), gourd=(60, .070, .8, [(198, 156, 66), (120, 128, 58), (206, 116, 48)], .25), greens=(420, .060, .34, [(74, 112, 48), (104, 138, 62), (54, 90, 44)], .15), roots=(170, .062, .42, [(150, 104, 72), (176, 128, 92), (122, 84, 66)], .08),
+                fish=(120, .115, .24, [(130, 140, 142), (164, 166, 158), (98, 112, 122)], .7), shell=(260, .034, .8, [(214, 192, 164), (186, 152, 130), (232, 218, 196)], .4), rice=(5200, .0085, .42, [(222, 196, 138), (206, 174, 112), (234, 214, 164)], .1), saffron=(0, 0, 0, [(216, 142, 34)], .05), madder=(0, 0, 0, [(164, 48, 30)], .05), indigo=(0, 0, 0, [(40, 48, 118)], .05), salt=(900, .016, .9, [(226, 220, 208), (206, 200, 192), (238, 234, 226)], .5), coal=(320, .036, .75, [(34, 32, 32), (48, 46, 46), (26, 26, 28)], .3), petals=(900, .022, .6, [(206, 58, 112), (226, 110, 150), (222, 176, 88)], .1))
+    for k_, (n, R_, asp, cols, sh_) in LOOK.items():
+        u0, v0, u1, v1 = skins.HEAPS[k_]; j0, j1 = round(u0*N), round(u1*N); i0, i1 = round((1-v1)*N), round((1-v0)*N); W, T = j1-j0, i1-i0; z = np.zeros((T, W), 'f4'); f = np.broadcast_to(lin(cols[0])*.22, (T, W, 3)).copy(); q = N/4
+        if not n: z = .004*fn(7120+j0, 60, 400, .4)[i0:i1, j0:j1]+.006*mid[i0:i1, j0:j1]; f = lin(cols[0])*(1+.10*fine[i0:i1, j0:j1]+.12*mid[i0:i1, j0:j1])[..., None]
+        for _ in range(n):
+            x_, y_, th, lift, a_ = r.uniform(0, W), r.uniform(0, T), r.uniform(0, math.pi), r.uniform(0, .6)*R_, R_*r.uniform(.8, 1.15); rad = int(a_*q)+2; l0, l1, m0, m1 = max(0, int(x_)-rad), min(W, int(x_)+rad+1), max(0, int(y_)-rad), min(T, int(y_)+rad+1)
+            if l1 <= l0 or m1 <= m0: continue
+            Y, X = np.mgrid[m0:m1, l0:l1]; X = (X-x_)/q/a_; Y = (Y-y_)/q/a_; U = X*math.cos(th)+Y*math.sin(th); V = (-X*math.sin(th)+Y*math.cos(th))/asp
+            if k_ == 'fish': V = V/np.clip(1-np.abs(U+.15)**2.2*.9+(U > .72)*.9, .12, 1.3)
+            if k_ == 'greens': V = V/np.clip(1-np.abs(U)*.55, .3, 1)
+            d_ = 1-U**2-V**2; z1 = lift+R_*asp*.8*np.sqrt(np.clip(d_, 0, 1)); see = (d_ > 0) & (z1 > z[m0:m1, l0:l1]); col = lin(cols[int(r.integers(len(cols)))])*r.uniform(.75, 1.2); tone = (.45+.55*np.sqrt(np.clip(d_, 0, 1)))
+            if k_ in ('greens',): tone = tone*(1-.35*(np.abs(V) < .12))
+            if k_ == 'fish': tone = tone*np.where(V > .1, 1.25, .72); 
+            if k_ == 'peach': col = col*np.where((U+.3*V)[..., None] > .2, [1., .62, .7], [1, 1, 1])
+            z[m0:m1, l0:l1][see] = z1[see]; f[m0:m1, l0:l1][see] = (np.broadcast_to(col, (*see.shape, 3))*tone[..., None])[see]
+        if n: f = f*(.35+.65*ease(z-gaussian_filter(z, 9), -.35*R_, .25*R_))[..., None]*1.35
+        c[i0:i1, j0:j1] = f; h[i0:i1, j0:j1] = z*.8; s[i0:i1, j0:j1] = sh_
+    keep(o, 'wares', np.clip(c, 0, 1), h, s, 4., tuple(np.clip(c, 0, 1).mean((0, 1))))
 
 
 def gilt(o):
@@ -169,7 +247,6 @@ def land(o):
 
 
 def mud(o): f, g = noise('m1', 3, 1.5), noise('m2', 14, 1.1); c = mix(C(74, 72, 50), C(52, 56, 44), ss(.35, .65, f)); save(o, 'mud', c*(.85+.3*g)[..., None], .3*f+.12*g, 1.2, .75+.2*ss(.5, .35, f))
-def sail(o): f, g = noise('sa', 3, 1.6), ((xx*5) % 1 < .02); c = mix(C(216, 198, 160), C(172, 146, 106), ss(.4, .7, f)); save(o, 'sail', c*(1-.3*g)[..., None], .1*f, 5., np.full((N, N), .04))
 
 
 # ---------------------------------------------------------------- atlases
@@ -309,16 +386,13 @@ def relief(o):
 
 
 def cloth(o):
-    s = Sheet((120, 40, 40)); r = R('cl'); pal = dict(wine=((158, 38, 44), (206, 154, 82)), ochre=((214, 158, 66), (140, 52, 38)), indigo=((54, 58, 116), (198, 156, 88)), rust=((186, 84, 48), (222, 176, 104)))
-    for k, rect in skins.CLOTH.items():
-        a = At(s, rect); b, e = pal.get(k, ((142, 30, 36), (208, 158, 78)))
-        if k == 'banner':
-            a.poly([(.08, .06), (.5, .0), (.92, .06), (.92, 1), (.08, 1)], col=b, a=255, h=.3); [a.rect(x, .05, x+.06, 1, col=e, h=.4) for x in (.14, .80)]; a.line([(.5, .30), (.32, .58), (.5, .80), (.68, .58), (.5, .30), (.5, .16)], .05, col=e, h=.5); a.rect(.08, .92, .92, .97, col=e, h=.4); continue
-        a.rect(0, .10, 1, 1, col=b, a=255, h=.3); n = 14 if rect[2]-rect[0] > .9 else 10
-        for i in range(n): x = i/n; a.poly([(x, .11), (x+1/n, .11), (x+.5/n, .01)], col=b, a=255, h=.3); a.poly([(x+.2/n, .13), (x+.8/n, .13), (x+.5/n, .06)], col=e, h=.4)
-        a.rect(0, .15, 1, .20, col=e, h=.4); a.rect(0, .235, 1, .25, col=e, h=.4)
-        for i in range(0, n, 2): a.rect(i/n, .28, (i+.35)/n, .97, col=np.array(b)*.80, h=.3)
-    c, h, a, _ = s.out(); f, g, w = noise('cf', 60, .6), noise('cg', 3, 1.5), noise('cw', 3, 1.3, 60, 1., .2); c = mix(c, C(196, 176, 146), ss(.52, .8, g)*.28)*(.82+.36*w)[..., None]*(1+.12*(f-.5))[..., None]; save(o, 'cloth', c, .3*w+.03*f, 7., np.full((N, N), .05), alpha=(a > .5).astype(float), wrap=False)
+    """The four awnings by the shared recipe, woven all over; the banner is ours and takes a corner of the last row."""
+    c, h, s, m, a = cloths.cloth(cloths.Cloth(cells=dict(wine=((116, 30, 48), (204, 152, 74), 'scallop:rich'), ochre=((196, 134, 56), (112, 38, 42), 'dagged:rich'), indigo=((48, 50, 104), (200, 158, 88), 'scallop:rich'), rust=((160, 66, 42), (214, 168, 98), 'dagged:rich')), fade=.22, dirt=.3, folds=.8, weave=1., seed=2), n=N)
+    s_ = Sheet((116, 30, 48)); b = At(s_, skins.CLOTH['banner']); g, e = (120, 28, 40), (206, 158, 80); b.poly([(.08, .06), (.5, .0), (.92, .06), (.92, 1), (.08, 1)], col=g, a=255, h=.3)
+    [b.rect(x, .05, x+.05, 1, col=e, h=.4) for x in (.13, .82)]; b.line([(.5, .34), (.33, .58), (.5, .82), (.67, .58), (.5, .34), (.5, .2)], .045, col=e, h=.5); b.line([(.5, .46), (.42, .58), (.5, .70), (.58, .58), (.5, .46)], .03, col=e, h=.5); b.rect(.08, .92, .92, .96, col=e, h=.4)
+    for i in range(6): b.poly([(.2+.1*i, .10), (.3+.1*i, .10), (.25+.1*i, .16)], col=e, h=.4)
+    cb, hb, ab, _ = s_.out(); cb, hb, ab = cb[::-1], hb[::-1], ab[::-1]; n = N//4; lin = np.where(cb <= .04045, cb/12.92, ((cb+.055)/1.055)**2.4); sl = np.s_[N-n:, :n]; w = field.noise(77, 2, 40, 1.2, stretch=8., shape=(n, n))
+    c[sl] = lin[sl]*(1+.16*w)[..., None]; h[sl] = .010*w; a[sl] = ab[sl] > .5; keep(o, 'cloth', c, h, s, m, tuple(c.mean((0, 1))), alpha=(a > .5).astype('f4'))
 
 
 def leaf(o):
@@ -370,8 +444,8 @@ def fibre(o):
     c, h, s, m = fibres.fibre(fibres.Fibre(straw=(178, 144, 88), cane=(156, 118, 70), rope=(158, 132, 90), dye=(38, 62, 120), weave='twill', age=.2, seed=7)); keep(o, 'fibre', c, h, s, m, tuple(c.mean((0, 1))))
 
 
-ALL = dict(timber=timber, metal=metal, fibre=fibre, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, sail=sail)
-BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
+ALL = dict(timber=timber, metal=metal, fibre=fibre, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
+BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx
     N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]

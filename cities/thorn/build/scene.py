@@ -72,7 +72,7 @@ def landmesh():
     w = 900.; m.quad('water', (-w, -w, 0), (w, -w, 0), (w, w, 0), (-w, w, 0)); return m
 
 
-def assemble(coarse=False, green=True, shaded=True):
+def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
         for l in b['lots']:
@@ -115,7 +115,8 @@ def assemble(coarse=False, green=True, shaded=True):
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
-    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
+    if dressed and green and not coarse: import dress; dress.place(p, height)
+    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
 
@@ -265,9 +266,17 @@ def fires(p):
     return out
 
 
+KEPT = SITE.parents[1]/'work/Thorn/scene.pkl'
+
+
+def kept():
+    """The last scene shown, whole: for when only sheets, light or the camera changed."""
+    import pickle, __main__; __main__.Place = Place; return pickle.loads(KEPT.read_bytes())
+
+
 def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag=''):
     from lite.show import Stage
-    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.5); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
+    s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=1.9, sun=(36, 146)); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
     for k in used:
         g = p.pieces[k].merged()
         if g: s.piece(k, g)
@@ -279,5 +288,6 @@ def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag='')
 
 if __name__ == '__main__':
     import argparse
-    a = argparse.ArgumentParser(); a.add_argument('views', nargs='*'); a.add_argument('--coarse', action='store_true'); a.add_argument('--grey', action='store_true'); a.add_argument('--out', default='/tmp/thorn'); a.add_argument('--maps'); a.add_argument('--spp', type=int, default=16); a.add_argument('--size', default='1500x940'); a.add_argument('--tag', default=''); a = a.parse_args()
-    show(assemble(a.coarse), a.views or ['Overview'], a.out, a.maps, a.grey, tuple(map(int, a.size.split('x'))), a.spp, a.tag)
+    a = argparse.ArgumentParser(); a.add_argument('views', nargs='*'); a.add_argument('--coarse', action='store_true'); a.add_argument('--grey', action='store_true'); a.add_argument('--kept', action='store_true'); a.add_argument('--out', default='/tmp/thorn'); a.add_argument('--maps'); a.add_argument('--spp', type=int, default=16); a.add_argument('--size', default='1500x940'); a.add_argument('--tag', default=''); a = a.parse_args()
+    import pickle; p = kept() if a.kept else assemble(a.coarse); KEPT.write_bytes(pickle.dumps(p))
+    show(p, a.views or ['Overview'], a.out, a.maps, a.grey, tuple(map(int, a.size.split('x'))), a.spp, a.tag)

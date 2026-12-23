@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, Point
 import skins
-from skins import OPEN, TRIM, RELIEF, cell
+from skins import OPEN, TRIM, RELIEF, WORN, cell
 from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, walled, ringstrip, fin, roof, reach, planes, ridges
 import plan
@@ -68,45 +68,52 @@ def lintel(m, f, s, y, w, t, out, mat, face=None, strip=None):
 
 
 def aged(m, l, f, wall, holes, tint, sills, h0=0.):
-    """A lime wall with its damp foot, rain runs, patches and, on some houses, a painted foot."""
+    """A lime wall with its damp foot, rain runs and fallen lime and, on some houses, a painted foot."""
     if wall != 'plaster': return panel(m, f, wall, holes, h0=h0, tint=tint)
-    r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); bare = []; solid = sh.union_all([Polygon(o).buffer(.35) for o in holes]) if holes else Polygon()
-    for n_ in range(int(r.integers(1, 4)) if f.L > 3 and not h0 else 0):
-        c = np.array([r.uniform(.9, f.L-.9), r.uniform(.75, min(f.H-1.2, 1.7)) if n_ < 2 else r.uniform(1.6, max(1.7, f.H-1.1))]); A = np.arange(13)*math.tau/13+r.uniform(-.15, .15, 13); q = c+np.stack([np.cos(A)*r.uniform(.34, .85), np.sin(A)*r.uniform(.20, .46)], 1)*r.uniform(.62, 1.15, 13)[:, None]
-        g = Polygon(q)
-        if g.is_valid and not g.intersects(solid): bare.append(q); solid = solid | g.buffer(.4)
-    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, bare, 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile') else None, deep=.035)
-    if k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile'):          # the painted foot ends in a painted line, so it reads as brushwork
-        for g in sh.get_parts(sh.box(.0, 1.20, f.L, 1.275).difference(sh.union_all([Polygon(o).buffer(.02) for o in [*holes, *bare]]) if holes or bare else Polygon())):
+    r = rnd(l['id'], 'age', str(round(float(f.bl[0]), 2)), str(round(float(f.bl[1]), 2))); k = sum(map(ord, l['id'])); painted = k % 3 == 0 and not h0 and l['style'] in ('dres', 'tile')
+    walled(m, f, wall, holes, (.6, 1.05, 1.7, 2.8, f.H-.8), tint, sills, (), 'ashlar', h0=h0, dado=(1.22, np.array(DADO[k % 4])) if painted else None)
+    if painted:          # the painted foot ends in a painted line, so it reads as brushwork
+        for g in sh.get_parts(sh.box(.0, 1.20, f.L, 1.275).difference(sh.union_all([Polygon(o).buffer(.02) for o in holes]) if holes else Polygon())):
             if g.geom_type == 'Polygon' and g.area > .003: q = np.array(sh.orient_polygons(g).exterior.coords)[:-1]; P = f.at(q[:, 0], q[:, 1], .006); m.poly('plaster', P, f.uv(q[:, 0], q[:, 1], 'plaster'), np.array(tint(P))*DADO[k % 4]*[.42, .30, .32])
-    if f.L > 1.6: wear(m, f, holes, tint, r, solid)
+    if f.L > .9: fallen(m, l, f, holes, tint, r, h0)
 
 
-def wear(m, f, holes, tint, r, solid):
-    """What the years do to a lime wall, a finger proud of it so no wall is cut: cracks from the corners of its openings, and mends in another batch of lime."""
-    room = Polygon([(.15, .6), (f.L-.15, .6), (f.L-.15, f.H-.35), (.15, f.H-.35)]); shade = lambda q: np.array(tint(f.at(q[:, 0], q[:, 1]))) if tint is not None else np.ones((len(q), 3))
+def flake(m, f, k, s, y, w, t, holes, tint, flip=False, u0=0., out=.011):
+    """One piece of the `worn` sheet laid on a wall: its middle foot at (s, y), cut round every opening."""
+    a, b, c, d = WORN[k]; run = k in ('foot', 'head'); room = sh.box(s-w/2, y, s+w/2, y+t).intersection(sh.box(0, 0, f.L, f.H))
     for o in holes:
-        if r.random() < .3: continue
-        up = r.random() < .6; g = 1 if r.random() < .5 else -1; q = np.array([o[:, 0].max() if g > 0 else o[:, 0].min(), o[:, 1].min()+(o[:, 1].max()-o[:, 1].min())*(.62 if up else 0)])+[g*.1, 0 if up else -.12]
-        n = int(r.integers(4, 7)); step = np.stack([g*r.uniform(.03, .22, n), (1 if up else -1)*r.uniform(.12, .30, n)], 1); X = np.vstack([q, q+np.cumsum(step, 0)]); w = np.linspace(.022, .004, n+1)
-        for k in range(n):
-            a, b = X[k], X[k+1]
-            if not (room.contains(Point(a)) and room.contains(Point(b))): break
-            Q = np.array([a-[w[k], 0], a+[w[k], 0], b+[w[k+1], 0], b-[w[k+1], 0]]); Q = Q if (b-a)[1] > 0 else Q[::-1]; m.quad('plaster', *(f.at(x, y, .006) for x, y in Q), None, shade(Q)*.34)
-    for _ in range(int(r.integers(1, 3+int(f.L > 6)))):
-        n = 11; c = np.array([r.uniform(.6, max(.61, f.L-.6)), r.uniform(.9, max(1., f.H-.8))]); A = np.arange(n)*math.tau/n; Q = c+np.stack([np.cos(A)*r.uniform(.3, 1.0), np.sin(A)*r.uniform(.22, .7)], 1)*r.uniform(.7, 1.15, n)[:, None]; g = Polygon(Q)
-        if not g.is_valid or not room.contains(g) or g.intersects(solid): continue
-        solid = solid | g.buffer(.2); k = np.array([(1.08, 1.07, 1.04), (.90, .90, .90), (.99, .92, .83)][int(r.integers(3))])*shade(Q); P = [f.at(x, y, .014) for x, y in Q]; m.poly('plaster', np.array(P), f.uv(Q[:, 0]+1.7, Q[:, 1]+.9, 'plaster'), k)
-        for i in range(n): j = (i+1) % n; m.quad('plaster', f.at(*Q[i], 0), f.at(*Q[j], 0), P[j], P[i], None, k[i]*(1.05 if Q[j][0] < Q[i][0] else .62))
+        q = Polygon(o)
+        if q.intersects(room): x0, y0, x1, y1 = q.bounds; room = room.difference(sh.box(x0-.02, y0-.02, x1+.02, y1+.02))
+    for g in sh.get_parts(room):
+        if g.geom_type != 'Polygon' or g.area < .02: continue
+        for x0, x1 in zip(*(lambda X: (X[:-1], X[1:]))(np.unique(np.r_[np.array(g.exterior.coords)[:, 0]]))):          # upright slices keep every piece four sided
+            for q in sh.get_parts(g.intersection(sh.box(x0, -1, x1, f.H+1))):
+                if q.geom_type != 'Polygon' or q.area < .004: continue
+                _, y0, _, y1 = q.bounds; X = np.array([x0, x1, x1, x0]); Y = np.array([y0, y0, y1, y1]); p = (X-(s-w/2))/w; p = 1-p if flip else p; U = u0+X/4 if run else a+(c-a)*p; P = f.at(X, Y, out)
+                m.quad('worn', *P, np.stack([U, b+(d-b)*(Y-y)/t], -1), np.array(tint(P))**.6*[1.12, 1.10, 1.04])
 
 
-def quoins(m, a, b, r, z=.45):
-    """The stone of a corner where its lime has gone: long and short courses, seen on both walls. a ends at the corner, b starts there."""
-    for k in range(int(r.integers(3, 7))):
-        h = r.uniform(.22, .34); u, v = (r.uniform(.42, .60), r.uniform(.20, .30))[::1 if k % 2 else -1]; c = r.uniform(.86, 1.08)
-        if z+h > min(a.H, b.H)-.9: break
-        for f, s0, s1 in ((a, a.L-u, a.L+.012), (b, -.012, v)): m.quad('ashlar', f.at(s0, z+.012, .012), f.at(s1, z+.012, .012), f.at(s1, z+h, .012), f.at(s0, z+h, .012), f.uv(np.array([s0, s1, s1, s0])+k*.7, np.array([z, z, z+h, z+h]), 'ashlar'), c)
-        z += h
+def fallen(m, l, f, holes, tint, r, h0):
+    """The years on a lime wall. A house is kept, worn or ragged as a whole; the coat goes first at the foot, the corners and under the parapet."""
+    way = rnd(l['id'], 'way').random(); n = 0 if way < .22 else 1 if way < .68 else 2; low = max(h0, .48); taken = sh.union_all([Polygon(o).buffer(.12) for o in holes]) if holes else Polygon()
+    if n and not h0 and f.L > 1.4 and r.random() < (.45, .9)[n-1]: t = r.uniform(.75, 1.)*(1 if n > 1 else .8); flake(m, f, 'foot', f.L/2, low, f.L, t, holes, tint, u0=r.random())
+    if n and f.L > 2 and r.random() < (.3, .7)[n-1]: t = r.uniform(.32, .5); flake(m, f, 'head', f.L/2, f.H-1.02-t if l['roof'] == 'flat' else f.H-.12-t, f.L, t, holes, tint, u0=r.random())
+    for k in range(int(r.integers(0, 2) if not n else r.integers(1, 2+n+int(f.L > 7)))):
+        for _ in range(8):
+            j = int(r.integers(1, 5)); w, t = ((1.76, 1.08), (.96, 1.4), (.76, .68), (.76, .68))[j-1]; z = r.uniform(.8, 1.35)*(1.15 if n > 1 else .9); w, t = w*z, t*z
+            if f.L < w+.3 or f.H-1.2-low < t: continue
+            s, y = r.uniform(w/2+.1, f.L-w/2-.1), r.uniform(low+.1, f.H-1.1-t); g = sh.box(s-w/2, y, s+w/2, y+t)
+            if g.intersection(taken).area > .12*g.area: continue
+            taken = taken | g; flake(m, f, f'blob{j}', s, y, w, t, holes, tint, bool(r.random() < .5)); break
+
+
+def corners(m, a, b, l, r, ha=(), hb=()):
+    """The stone of a corner where its lime has gone, seen on both walls. a ends at the corner, b starts there."""
+    if rnd(l['id'], 'way').random() < .12: return
+    t = min(2.5*r.uniform(.8, 1.3), min(a.H, b.H)-1.5); y = .48 if r.random() < .7 else r.uniform(.5, max(.51, min(a.H, b.H)-1.1-t))
+    if t < 1: return
+    for f, s, k in ((a, 1, int(r.integers(1, 3))), (b, 0, int(r.integers(1, 3)))):
+        w = {1: 1.2, 2: 1.}[k]*r.uniform(.8, 1.15); w = min(w, f.L*.6); u = f.L-w/2 if s else w/2; tint, _ = tinter(l, r); flake(m, f, f'corner{k}', u, y, w, t, a.holes if s else b.holes, tint, bool(s))
 
 
 def neighbours():
@@ -150,7 +157,7 @@ def shell(l, coarse=False):
         cover(m, l, T, top, r, colour, street, True); return m, hang
     faces = [Face([*P[i], z0], [*P[(i+1) % n], z0], [*T[i], top], [*T[(i+1) % n], top]) for i in range(n)]
     run = 0
-    for f in faces: f.u0 = run; run += f.L
+    for f in faces: f.u0 = run; f.holes = []; run += f.L
     # Foot: a battered stone course from below grade to knee height, broken at doors.
     knee = z0+(.55 if st != 'reed' else .12); O = inset(P, [-.14 if s else 0 for s in street]); Q = inset(P, [lean*(knee-z0) if s else 0 for s in street])
     door = {d['edge']: d for d in l['doors']}
@@ -188,7 +195,7 @@ def shell(l, coarse=False):
     if wall == 'plaster':
         for i in range(n):
             if st in ('dres', 'civic') and H > 3.6 and street[i] and street[i-1] and min(faces[i].L, faces[i-1].L) > 2.6 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1.7 for d in l['doors']): pier(m, P, i, z0, H*.6, lean, colour, z0-l['base']+.6)
-            elif street[i] and street[i-1] and wall == 'plaster' and side[i] is None and side[i-1] is None and min(faces[i].L, faces[i-1].L) > 1.4 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1. for d in l['doors']): quoins(m, faces[i-1], faces[i], rnd(l['id'], 'quoin', str(i)))
+            elif street[i] and street[i-1] and wall == 'plaster' and side[i] is None and side[i-1] is None and min(faces[i].L, faces[i-1].L) > 1.4 and not any(d['edge'] in (i, (i-1) % n) and min(d['t'], 1-d['t'])*faces[d['edge']].L < d['width']/2+1. for d in l['doors']): corners(m, faces[i-1], faces[i], l, rnd(l['id'], 'quoin', str(i)))
     cover(m, l, T, top, r, colour, street, False, hang, faces)
     return m, hang
 
@@ -239,6 +246,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                 balc = True; balcony(m, f, s, y+.05); hang += [dict(piece=q_, at=f.at(s+x_, y+.2, .5), yaw=f.yaw(), scale=k_) for q_, x_, k_ in (('Shrub', -.55, .62), ('BloomBush', .5, .55))]; hang.append(dict(piece='BloomHang' if k % 4 < 2 else 'IvyHang', at=f.at(s+.35, y+1.0, .86), yaw=f.yaw(), scale=.42))
             if pointed and fl and not balc and edge(s, 1.5) and (sum(map(ord, l['id']))+i+2*k+fl) % 2 == 0 and f.H-(y+y0+t) > 1.35: box_.append((s, y+y0, w, t))
     for s, y, w, t in box_: lattice(m, f, s, y-.12, w+.34, t+.22)
+    f.holes = holes
     if L > .5: aged(m, l, f, wall, holes, tint, [q for q in rain if q[3] > .4])
     pent = seen and st in ('tile', 'timber') and l['storeys'] > 1 and L > 2.6 and h > 2.7 and np.ptp(e['ground']) < .7
     if pent: pentice(m, f, h-.02); awn = []
