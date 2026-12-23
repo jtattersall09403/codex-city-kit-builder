@@ -6,6 +6,7 @@ from shapely.geometry import shape, Polygon, Point, LineString, box
 from shapely.ops import unary_union
 import skins
 from skins import TRIM, OPEN, RELIEF, CLOTH, cell
+from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, ringstrip, roof
 from ground import district, QUAY, QUAY_Z, SITE
@@ -56,7 +57,7 @@ def flight(m, c, yaw, w, z0, z1, run=.36, mat='ashlar', cheeks=True):
 
 
 def pave(m, g, z, mat='flags'):
-    g = sh.segmentize(g, 6.)
+    collide.slab(m, g, lambda x, y: np.full(len(x), float(z)), .6, 12., .97); g = sh.segmentize(g, 6.)
     for p in streets.parts(g): streets.floor(m, p, mat, lambda x, y: np.full(len(np.atleast_1d(x)), z), 9.)
 
 
@@ -75,6 +76,7 @@ def bridge():
             A, B = z(a), z(b); m.quad('setts', (a, ys-w, A), (b, ys-w, B), (b, ys+w, B), (a, ys+w, A), None, .95); m.solid(((a+b)/2, ys, (A+B)/2-.3), (b-a+.05, 2*w, .6))
             m.quad('wood', (b, ys-w, B-.55), (a, ys-w, A-.55), (a, ys+w, A-.55), (b, ys+w, B-.55), None, .45)
             for g in (-1, 1):
+                if g > 0 and abs(a+5.5) < .01: flight(m, (-4.55, ys+w-.05), math.pi/2, 1.7, DECK, round(z(-4.55), 2), .34, cheeks=False); continue      # the way down to the reed row
                 y1, y0 = ys+g*(w+.28), ys+g*(w-.12); f = lambda q: q if g < 0 else q[::-1]
                 m.quad('ashlar', *f([(a, y1, A-.6), (b, y1, B-.6), (b, y1, B+.8), (a, y1, A+.8)]), None, .92); m.quad('ashlar', *f([(b, y0, B), (a, y0, A), (a, y0, A+.8), (b, y0, B+.8)]), None, .85)
                 m.quad('trim', *f([(a, y1+g*.05, A+.8), (b, y1+g*.05, B+.8), (b, y0-g*.05, B+.8), (a, y0-g*.05, A+.8)]), [(a/4, .57), (b/4, .57), (b/4, .68), (a/4, .68)]); m.quad('ashlar', *f([(a, y0, A-.6), (b, y0, B-.6), (b, y1, B-.6), (a, y1, A-.6)]), None, .5)

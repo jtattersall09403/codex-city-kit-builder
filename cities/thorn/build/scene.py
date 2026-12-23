@@ -8,7 +8,7 @@ from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString
 from lite.mesh import Mesh
-from lite import shade
+from lite import shade, collide
 from ground import G, district, relief, field, SITE
 
 UNIT = 70.
@@ -37,6 +37,13 @@ def land():
     return r.east, r.north, z
 
 
+def solid(m, l, kind='house'):
+    """A lot's walls as leaning convex blocks, a clear pocket at its door, and the way up to a raised sill."""
+    lean = shell.LEAN if l['style'] in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if l['style'] == 'imperial' else 0.); rows = []
+    for d in l['doors']: e = l['edges'][d['edge']]; q, n = plan.world(e, d['t']); rows.append((q, n, d['width']+.35 if kind == 'house' else 4., l['floor'], d['height']+.2 if kind == 'house' else 4.4, .8 if kind == 'house' else 1.6))
+    collide.prism(m, l['poly'], l['base']-.6, l['eave'], lean, rows)
+
+
 def rice(): land(); return _rice
 
 
@@ -44,8 +51,14 @@ def height(x, y):
     e, n, z = land(); x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float)); return map_coordinates(z, [((y-n[0])/(n[1]-n[0])).ravel(), ((x-e[0])/(e[1]-e[0])).ravel()], order=1, mode='nearest').reshape(x.shape)
 
 
+def ground_tint(X, Y, z):
+    """Land colour: dark and rich by water and in the hollows, dry on the rises, never one flat green."""
+    from scipy.ndimage import gaussian_filter
+    r = np.random.default_rng(8); f = lambda s: (lambda n: n/n.std())(gaussian_filter(r.normal(size=z.shape), s)); a, b = f(3), f(12); wet = np.interp(z, [-.5, .2, 1.4, 6, 14], [1., .85, .35, .1, 0.]); k = np.clip(.80+.07*a+.09*b-.20*wet, .4, 1.1); return k[..., None]*(np.array([1., 1., 1.])+np.clip(b, -1.5, 1.5)[..., None]*[.10, .0, -.05]-wet[..., None]*[.14, .0, .02])
+
+
 def landmesh():
-    x, y, z = land(); m = Mesh(); X, Y = np.meshgrid(x, y); P = np.stack([X, Y, z], -1); m.grid('land', P, P[..., :2]/6., 1., True, True)
+    x, y, z = land(); m = Mesh(); X, Y = np.meshgrid(x, y); P = np.stack([X, Y, z], -1); m.grid('land', P, P[..., :2]/6., ground_tint(X, Y, z), True, True)
     w = 900.; m.quad('water', (-w, -w, 0), (w, -w, 0), (w, w, 0), (-w, w, 0)); return m
 
 
@@ -53,11 +66,14 @@ def assemble(coarse=False, green=True, shaded=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
         for l in b['lots']:
-            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
+            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse);  solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
     marks, mon = landmarks.build()
-    for k, (m, h) in marks.items(): p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
+    lots = {l['id']: (l, b['kind']) for b in B.values() for l in b['lots']}
+    for k, (m, h) in marks.items():
+        if lots[k][1] not in ('palace', 'shrine'): solid(m, *lots[k])
+        p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
-    o, h = streets.build(); hang += h; own = {k: 'streets' for k in o}
+    o, h = streets.build(); hang += h; o['Rills'] = Mesh(); rills(o['Rills']); own = {k: 'streets' for k in o}
     for f in (harbour.bridge, harbour.quayside, harbour.fort): q, h = f(); o |= q; hang += h
     for k, f in (('StoneQuay', harbour.lowquay), ('StiltDeck', harbour.stilts), ('GrainYard', harbour.yard)): o[k], h = f(); hang += h
     q, h = harbour.roads(height); o |= q; hang += h
@@ -78,13 +94,52 @@ def assemble(coarse=False, green=True, shaded=True):
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
     bloom(p, B); street_green(p, B); stalls(p, B)
-    for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -57.9, 19.2), 0., 1., 'Hearing')
+    for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
     for a, b in (((-24.6, -30., 32.), (-15.4, -58., 20.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
-    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land')), 'corners', round(time.time()-t, 1), 's') if shaded else None
+    print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'sail', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
+    if shaded: merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
+
+
+HOUSEHOLD = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Pergola', 'Awning', 'Planter', 'WallLamp', 'HangLamp')
+
+
+def merge(p, B):
+    """What stands on or against a building joins its model: one thing placed and one draw a sheet, not twenty."""
+    lots = {l['id'] for b in B.values() for l in b['lots']}; home = {r[4]: r for r in p.refs if r[0].startswith(('House_', 'Mark_'))}; keep = []; p.lamps = []
+    for r in p.refs:
+        own = r[4].split('|')[0]; own = own[:-5] if own.endswith(('.pots', '.roof')) else own
+        if 'Lamp' in r[0] or r[0] == 'FireBowl': p.lamps.append((r[0], r[1], own))
+        if own in home and '|' not in r[4] and r[0].startswith(HOUSEHOLD): h = home[own]; p.pieces[h[0]].add(p.pieces[r[0]], np.array(r[1])-h[1], r[2], r[3])
+        else: keep.append(r)
+    p.refs = keep
+
+
+RILLS = [((-134, -96), (-104, -108)), ((-61, -101), (-72, -150)), ((-101, -118), (-62, -128)), ((-92, -102), (-84, -62)), ((-24, -93), (-44, -110)), ((-156, -70), (-112, -88))]
+
+
+def rills(m):
+    """A stone-kerbed water channel down the middle of the wide streets, flush enough to walk over."""
+    from scipy.sparse.csgraph import dijkstra
+    from scipy.sparse import coo_matrix
+    from scipy.ndimage import distance_transform_edt, gaussian_filter1d
+    d = district(); x = np.arange(-165, -10, .5); y = np.arange(-156, -50, .5); X, Y = np.meshgrid(x, y); street = sh.union_all([shape(s['footprint']).buffer(.05) for k, s in d['spaces'].items() if k not in ('ClaimsStair', 'Hearing')]); done = []; free = sh.contains_xy(street, X, Y); D = distance_transform_edt(free)*.5; n = X.size; idx = np.arange(n).reshape(X.shape); I, J, W = [], [], []
+    for a, b in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        A = idx[:len(y)-a, max(0, -b):len(x)-max(0, b)]; Q = idx[a:, max(0, b):len(x)-max(0, -b)]; w = math.hypot(a, b)/np.minimum(D.ravel()[A], D.ravel()[Q]).clip(.01)**2; I.append(A.ravel()); J.append(Q.ravel()); W.append(w.ravel())
+    g = coo_matrix((np.concatenate(W), (np.concatenate(I), np.concatenate(J))), (n, n)).tocsr()
+    for a, b in RILLS:
+        s, e = [int(np.argmin(np.hypot(X-q[0], Y-q[1])+(~free)*99)) for q in (a, b)]; _, prev = dijkstra(g, False, s, return_predecessors=True); path = [e]
+        while path[-1] != s and prev[path[-1]] >= 0: path.append(prev[path[-1]])
+        P = np.column_stack((X.ravel()[path], Y.ravel()[path])); P = gaussian_filter1d(P, 5, axis=0, mode='nearest')[::3]; far = [not done or min(np.hypot(*(np.concatenate(done)-q).T)) > 1.3 for q in P]; stop = next((i for i, f in enumerate(far) if not f), len(P)); P = P[:stop] if stop > 5 else P[next((i for i, f in enumerate(far) if f), 0):]; flat = np.array([np.ptp(G(q[0]+np.array([-.4, 0, .4, 0]), q[1]+np.array([0, -.4, 0, .4]))) < .16 for q in P]); P = P[flat]
+        if len(P) < 6: continue
+        done.append(P); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); S = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        prof = [(-.40, -.02, .7), (-.38, .06, 1.), (-.17, .06, .9), (-.15, .02, .4)]; Z = lambda q: np.maximum(np.asarray(G(q[:, 0], q[:, 1])), 0)
+        for g_ in (-1, 1):
+            R = np.stack([np.column_stack((P+v*o*g_, Z(P+v*o*g_)+h)) for o, h, _ in prof], 1); m.grid('ashlar', R, np.stack(np.broadcast_arrays(np.array([0, .03, .1, .12])[None], S[:, None]/3), -1), np.broadcast_to([c for *_, c in prof], R.shape[:2]), True, g_ > 0)
+        R = np.stack([np.column_stack((P+v*o, Z(P+v*o)+.022)) for o in (-.17, .17)], 1); m.grid('mud', R, np.stack(np.broadcast_arrays(np.array([0, .07])[None], S[:, None]/5), -1), .8, True, True)
 
 
 def street_green(p, B):
@@ -141,7 +196,7 @@ def bloom(p, B):
                 a = j*math.pi/2; o = np.array([math.sin(a), -math.cos(a)]); p.put('BloomHang', (x+o[0]*d*s+o[1]*.5*s, y+o[1]*d*s-o[0]*.5*s, z+h*s), a, k*s, 'monument')
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre'), (-69.5, -103.5, 'Rust')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
-    for x, y, k in ((-28, -97, 'GrainStack'), (-25, -99, 'GrainStack'), (-31, -99, 'GrainStack'), (-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
+    for x, y, k in ((-20.5, -66, 'GrainStack'), (-20.3, -70, 'GrainStack'), (-23.5, -64.5, 'GrainStack'), (-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
     for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
 
 

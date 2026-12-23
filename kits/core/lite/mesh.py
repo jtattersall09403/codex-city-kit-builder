@@ -15,6 +15,7 @@ class Mesh:
     def __init__(self):
         self.parts = {}
         self.boxes = []     # collision: centre3, size3, yaw
+        self.hulls = []     # collision: convex blocks as point lists
 
     def _put(self, mat, P, UV, C, N):
         self.parts.setdefault(mat, []).append((P, UV, C, N))
@@ -121,7 +122,12 @@ class Mesh:
                 self._put(mat, P*S @ R.T+np.asarray(at, float), UV, C*tint, M)
         for b in other.boxes:
             p = R @ (np.array(b[:3])*S)+at; self.boxes.append([*p, *(np.array(b[3:6])*S), b[6]+yaw])
+        for h in other.hulls: self.hulls.append(h*S @ R.T+np.asarray(at, float))
         return self
+
+    def hull(self, P):
+        """Convex collision block over these points."""
+        self.hulls.append(np.asarray(P, float).round(3))
 
     def solid(self, c, size, yaw=0.):
         """Collision box, centred on c."""

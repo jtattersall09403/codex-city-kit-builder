@@ -111,10 +111,10 @@ def reach(poly, gables=()):
     return max((d.max() for _, _, d in planes(poly, gables, (0., 1e3))), default=0.)
 
 
-def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thick=.16, soffit='wood', wall=None, col=1., uvflip=False):
+def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thick=.16, soffit='wood', wall=None, col=1., uvflip=False, tails=0.):
     """Pitched roof on a convex outline. section(d) gives height above the eave at distance d in.
 
-    lift raises the eave corners. wall names the material filling the gable ends. Returns ridge height.
+    lift raises the eave corners. tails: metres between rafter ends under the eaves, 0 for none. wall names the material filling the gable ends. Returns ridge height.
     """
     p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); R = reach(o, gables)
     bands = bands or (0., R*.33, R*.66, R+1.); k = TILE.get(mat, 1.); corner = o
@@ -138,7 +138,10 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
                 P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]
                 m.poly(wall, P[np.r_[0, 1, 2:len(P)]])
         else:
-            L = np.hypot(*(b-a)); ts = [0, .5, 1] if lift and L > 3 else [0, 1]
+            L = np.hypot(*(b-a)); v_ = (b-a)/L; w_ = np.array([v_[1], -v_[0]]); l_ = np.hypot(*(p[j]-p[i]))
+            for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
+                q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
+            ts = [0, .5, 1] if lift and L > 3 else [0, 1]
             for u, v in zip(ts, ts[1:]):
                 qa, qb = a+(b-a)*u, a+(b-a)*v; za, zb = up(np.array([qa, qb]), [0, 0])
                 m.quad(soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, .8*col)

@@ -5,6 +5,7 @@ import shapely as sh
 from shapely.geometry import shape, Polygon, Point
 import skins
 from skins import OPEN, TRIM, RELIEF, LEAF, cell
+from lite import collide
 from lite.mesh import Mesh, Face, inset, TILE, planar
 from lite.parts import outline, opening, band, panel, ringstrip, fin, roof, reach, planes
 import plan, shell, walls
@@ -33,6 +34,9 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
             if fins:
                 for s in [(a+b)/2 for a, b in zip(mids, mids[1:])]: fin(m, F, s, .95, .8, 0, H-1.6, .12, col=np.array([.62, .62, 1, 1]))
         panel(m, F, 'plaster', holes, tint=tc)
+    dd = []
+    if door: i = door[0]; a, b = P[i], P[(i+1) % n]; u = (b-a)/np.hypot(*(b-a)); dd = [(a+(b-a)*door[1], (u[1], -u[0]), 2.6, z0, 3.5, 1.2)]
+    collide.prism(m, P, foot, z1, lean, dd)
     ringstrip(m, T, top-.42, top-.02, .1, 'trim', TRIM[bands[0]][:2]); ringstrip(m, T, top-.92, top-.55, .05, 'trim', TRIM[bands[1]][:2])
     I = inset(T, .4)
     for i in range(n):
@@ -175,7 +179,7 @@ def stonehall(l):
         m.quad('relief', [*o[0][:2], z], [*o[1][:2], z], [*o[1][:2], z+h], [*o[0][:2], z+h], cell(RELIEF['mask'], [(0, 0), (1, 0), (1, 1), (0, 1)])) if False else fan(m, F, W/2, z, 2.95)
         t = q(g*(Lh/2+.1), 0, ev+rise+.2); cr = crest(3.4); m.add(recolour(cr, 'trim', (.88, .93)), t, F.yaw())
     # Raised podium of the plot around it.
-    m.solid((*c, (foot+ev)/2), (Lh, W, ev-foot), math.radians(75)); m.solid((*c, ev+2), (Lh, W*.7, 4), math.radians(75))
+    m.solid((*c, ev+2), (Lh, W*.7, 4), math.radians(75))
     return m, hang
 
 
