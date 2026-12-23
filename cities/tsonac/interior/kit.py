@@ -1234,19 +1234,6 @@ def counter(n, d=.62, h=.98, ends=3, face='fret'):
     return p
 
 
-def fuel(p, x, y, z, r):
-    """What a fire burns on: a low heap of ash and half burnt billets leaning in to its middle."""
-    q = p.rng
-    n = 8
-    ring = [(x + r * (.92 + .16 * q.random()) * cos(2 * pi * i / n), y + r * (.92 + .16 * q.random()) * sin(2 * pi * i / n), z) for i in range(n)]
-    for i in range(n):
-        p.face('plaster', [ring[i], ring[(i + 1) % n], (x, y, z + .07)], tint=[(.30, .28, .27), (.30, .28, .27), (.09, .07, .06)])
-    for i in range(5):
-        a = 2 * pi * (i + q.uniform(-.18, .18)) / 5
-        d, k = r * q.uniform(.86, 1.02), q.uniform(.8, 1.1)
-        p.tube('timber', (x + d * cos(a), y + d * sin(a), z + .045), (x - .16 * r * cos(a), y - .16 * r * sin(a), z + .13 + .05 * k), .042 * k, .030 * k, n=6, tint=(.20 * k, .165 * k, .14 * k))
-
-
 def oven(w=1.5, soot=1):
     """The town's domed hearth: an arched fire mouth in a stone dome on a plinth, its flue rising into the wall."""
     p = Piece(f'Oven-{int(w * 100)}')
@@ -1275,17 +1262,16 @@ def oven(w=1.5, soot=1):
     arc = [(mouth * .86 * cos(pi * i / n), b, z0 + mouth * .86 * 1.02 * sin(pi * i / n)) for i in range(n + 1)]
     p.face('slab', arc, tint=(.13, .09, .07))
     p.face('slab', [(-mouth, front, z0 + .004), (mouth, front, z0 + .004), (mouth * .86, b, z0 + .004), (-mouth * .86, b, z0 + .004)], tint=(.16, .12, .10))
-    fuel(p, 0, -d * .62, z0 + .006, .27)
     p.box('slab', -.24, -.40, z0 + R - .10, .24, .02, 3.6, .02, 'YzZ', taper=.03, tint=(.66, .61, .57))
     p.solid(-w / 2 - .12, -d - .2, 0, w / 2 + .12, 0, bh + .1)
     p.solid(-w / 2, -d, bh, w / 2, 0, z0 + R)
     p.solid(-.24, -.4, z0 + R - .1, .24, 0, 3.6)
-    p.socket('fire', 0, -d - .16, z0 + .16, 0, bed=[d * .38 + .16, -.15], reach=4.8 if w < 1.3 else 6.5)      # its light stands at the mouth, its flame inside
+    p.socket('fire', 0, -d - .16, z0 + .16, 0, fire='cook', width=round(mouth * 1.75, 2), bed=[d * .38 + .16, -.15], mouth=1)      # its light stands at the mouth, its flame inside, low enough for the vault
     p.socket('work', 0, -d - .85, 0, 0, w=w + .3, d=.9)
     return p
 
 
-def firepit(r=.62, reach=0):
+def firepit(r=.62):
     """An open hearth in the floor: a ring of kerb stones round clay."""
     p = Piece(f'Firepit-{int(r * 100)}')
     n = 9
@@ -1300,9 +1286,8 @@ def firepit(r=.62, reach=0):
     p.face('slab', pts, tint=(.13, .12, .115))         # ash
     for P, _, _, C in p.tri['slab']:                   # the kerb is burnt black on its inner side
         C *= np.clip((np.hypot(P[:, 0], P[:, 1]) - r + .16) / .24, .16, 1)[:, None]
-    fuel(p, 0, 0, .032, r * .56)
     p.solid(-r - .1, -r - .1, 0, r + .1, r + .1, .19)
-    p.socket('fire', 0, 0, .58, 0, bed=[0, -.54], **(dict(reach=reach) if reach else {}))      # the light stands at the top of the flame
+    p.socket('fire', 0, 0, .58, 0, fire='hearth', width=round(2 * r - .26, 2), bed=[0, -.545])
     return p
 
 
@@ -1369,9 +1354,9 @@ def firebowl(h=1.05, w=.8):
     p.sockets.clear()
     n = 12
     c = lambda r, z, i: (r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), h + z)
-    p.lathe('bits', [(r, h + z) for r, z in ((.17, 0), (.20, .05), (.12, .09), (.34, .17), (.44, .30), (.47, .31), (.42, .29), (.25, .22))], n=n, uv0=(.03, .55), w=.4)
-    p.face('bits', [c(.25, .22, i) for i in range(n)], uv=[(.25 + .2 * cos(2 * pi * i / n), .25 + .2 * sin(2 * pi * i / n)) for i in range(n)], tint=(.3, .26, .24))
-    p.socket('fire', 0, 0, h + .24, 0, reach=4.2)
+    p.lathe('bits', [(r, h + z) for r, z in ((.17, 0), (.20, .05), (.12, .09), (.34, .17), (.44, .30), (.47, .31), (.42, .29), (.33, .24))], n=n, uv0=(.03, .55), w=.4)
+    p.face('bits', [c(.33, .24, i) for i in range(n)], uv=[(.25 + .2 * cos(2 * pi * i / n), .25 + .2 * sin(2 * pi * i / n)) for i in range(n)], tint=(.3, .26, .24))
+    p.socket('fire', 0, 0, h + .24, 0, fire='brazier', width=.66)
     return p
 
 
@@ -1442,7 +1427,7 @@ def bowl(r=.17, out=0.):
     the flame, at the mouth, or it burns the recess out and leaves the room dim."""
     p = Piece(f'Bowl-{int(r * 100)}' + (f'-{int(out * 100)}' if out else ''))
     p.lathe('bits', [(.05, 0), (r * .85, .05), (r, .115), (r * .93, .115), (r * .8, .075), (0, .06)], n=10, uv0=(.03, .55), w=.4)
-    p.socket('flame', 0, -out, .10, 0, **(dict(bed=[out, 0]) if out else {}))
+    p.socket('flame', 0, -out, .10, 0, **(dict(bed=[out, 0], mouth=1) if out else {}))
     return p
 
 

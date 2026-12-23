@@ -23,7 +23,7 @@ from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
 from sheets import metal
-from roomcell.prove import lights, prove, standards
+from roomcell.prove import lit, prove, standards
 
 G = 70.
 FOLDER = 'Argonia\\Tsonac'
@@ -94,9 +94,11 @@ def turn(a):
     return round((a + pi) % (2 * pi), 4)
 
 
-def record(name, r, placed, cost):
+def record(name, r, placed, cost, where=None):
     b = B[name]
-    lit, most = lights(r)
+    fires, other, most = lit(r)
+    for f in fires:
+        f['fixture'] = where[name, f['fixture']] if where else f['fixture']
     doors = []
     for k, d in zip([k for k in r.sockets() if k['role'] == 'door'], order(r)):
         x, y, z = k['at']
@@ -137,7 +139,7 @@ def record(name, r, placed, cost):
         arrival=doors[0]['arrival'], doors=doors, bounds=dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist()), zones=zones,
         checks=checks, routes=r.routes, views={k: [np.round(e, 3).tolist(), np.round(t, 3).tolist(), l] for k, (e, t, l) in r.meta['views'].items()},
         uses=[dict(use=a['use'], at=[round(float(v), 3) for v in a['at']], size=a['size']) for a in r.areas], reserves=reserves,
-        walls=r.walls, lights=[dict(kind=l['kind'], at=l['at'], radius=l['radius'], strength=l['power'], colour=l['colour'], shadow=l['shadow']) for l in lit], mostLightsAtOneSpot=most,
+        walls=r.walls, lights=[dict(kind=l['kind'], at=l['at'], radius=l['radius'], strength=l['power'], colour=l['colour'], shadow=l['shadow']) for l in other], fires=fires, mostLightsAtOneSpot=most,
         cost=cost, gates=getattr(r, 'gates', []), faults=[*prove(r), *f], refs=placed)
 
 
@@ -201,7 +203,7 @@ def main(out=WORK / 'draft'):
             g = got[q['mesh']]
             c.update(triangles=g['triangles'], draws=g['shapes'], solids=g['solids'])
         cost = dict(**c, placed=len(rows), models=len({q['mesh'] for q in rows}), sheets=len(used[n]), textureMB=round(sum(size[m] for m in used[n]) / 2 ** 20, 1))
-        rec = record(n, r, [], cost)
+        rec = record(n, r, [], cost, where)
         for d in rec['doors']:                             # the leaf is the exterior's own model
             x, y, z, a = d['position']
             rows.append(dict(mesh=d['base'], type='DOOR', slot=d['slot'], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-(a + pi) % (2 * pi), 5), scale=1, section=f'Tsonac/{n}'))
@@ -211,7 +213,7 @@ def main(out=WORK / 'draft'):
             rec['states'] = [dict(id=o['id'], now=o['now'], takes=[f['id'] for f, (key, *_) in zip(rec['refs'], r.items) if key.split('-')[0] in o['gone']],
                                   puts=[dict(mesh=where[n, key], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-a, 5), scale=1) for key, x, y, z, a in o['put']])]
         needs.mark(n, rec)
-        cost['lights'] = len(rec['lights'])
+        cost['lights'] = len(rec['lights']) + sum(f['light'] for f in rec['fires'])
         counts['perRoom'][n] = dict(cost, mostLightsAtOneSpot=rec['mostLightsAtOneSpot'], faults=len(rec['faults']))
         (DRAFT / n).mkdir(parents=True, exist_ok=True)
         text = json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace('],"', '],\n"')

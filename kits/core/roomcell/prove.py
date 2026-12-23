@@ -8,14 +8,14 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
+from lite import fire as Fire
 from .mesh import U
 
 S = .10
 BODY, HEAD, STEP = .30, 1.85, .30
-# Reach in metres, strength, colour, whether it may cast shadows. Order is the order they are granted.
+# Reach in metres, strength, colour, whether it may cast shadows. A fire's reach and colour are the game's own (lite/fire.py).
 LIGHTS = dict(cold=(5.5, 1.2, (.42, .74, 1), 0), fire=(6.5, 1.6, (1, .53, .22), 1), daylight=(4.8, 1.3, (1, .87, .68), 0), well=(6.4, 2., (.86, .93, 1), 1), flame=(3.7, 1., (1, .56, .25), 0))
-SMALL = 2.4, 1.6                                        # metres a lamp reaches where its full light would be one too many, tried in turn
-MOST = 4                                               # lights reaching one spot; the game stops at six and the furnishing keeps two
+MOST = 5                                               # lights reaching one spot; the game stops at six and the furnishing keeps one
 
 
 def boxes(room):
@@ -92,12 +92,47 @@ def near(lab, lo, p, r=.75, up=.45):
     return set(np.unique(w[w >= 0]).tolist())
 
 
+def fires(room):
+    """Every fire of the room as a row of docs/fire-kit.md, before it is known which of them give light.
+
+    A fixture's `fire` or `flame` socket says kind and width; `bed` is how far behind and above it the coals or the wick lie. Where a socket has a
+    `mouth`, its light stands at the socket itself, before the recess the flame burns in."""
+    out, n = [], {}
+    for k in room.sockets():
+        if k['role'] not in ('fire', 'flame'):
+            continue
+        b, (x, y, z), w = k.get('bed', (0, 0)), k['at'], k.get('fire', 'candle')
+        n[w] = n.get(w, 0) + 1
+        r = dict(id=f'{w}-{n[w]}', kind=w, at=[round(float(v), 3) for v in (x - sin(k['yaw']) * b[0], y + cos(k['yaw']) * b[0], z + b[1])])
+        if k.get('width'):
+            r['width'] = k['width']
+        r['light'] = True
+        if k.get('mouth'):
+            r['light_at'] = [round(float(v), 3) for v in k['at']]
+        out.append(dict(r, fixture=k['piece']))
+    return out
+
+
+def lit(room):
+    """(the room's fires with `light` settled, its other lights, the most that reach one spot)"""
+    L, most = lights(room)
+    on, rows = {l['fire']: l for l in L if 'fire' in l}, fires(room)
+    for r in rows:
+        if r['id'] not in on:
+            r['light'], r['why'] = False, 'its neighbours light this place, up to the most lights one spot may have'
+            r.pop('light_at', None)
+        elif on[r['id']]['shadow']:
+            r['shadow'] = True
+    return rows, [l for l in L if 'fire' not in l], most
+
+
 def lights(room, most=None):
     """Grant fires first, then the light that shows most of what is still dim, until a spot would be reached by too many. The rest keep their flame and throw no light."""
     cells = room.spots()
     count = np.zeros(len(cells), int)
     out = []
-    ks = [dict(k, kind='well' if k.get('down') else k['role']) for k in room.sockets() if k['role'] in LIGHTS]
+    ks = [dict(k, kind='well' if k.get('down') else k['role']) for k in room.sockets() if k['role'] in LIGHTS and k['role'] not in ('fire', 'flame')]
+    ks += [dict(kind='flame' if q['kind'] == 'candle' else 'fire', fire=q['fire'], at=q['at'], yaw=0., reach=q['radius'], colour=q['colour']) for q in Fire.lights(fires(room))]
     for k in ks:                                       # a window of an upper floor lights that floor and does not use up a place below it
         if k['kind'] == 'daylight' and k['at'][2] > 3.66:
             k.setdefault('reach', 3.9)
@@ -124,16 +159,11 @@ def lights(room, most=None):
         if k['kind'] == 'flame' and any(o['kind'] == 'flame' and np.linalg.norm(p - o['at']) < 2.6 for o in out):
             continue
         if (count[hit] >= MOST).any():
-            if k['kind'] != 'flame' or reach <= SMALL[-1]:
-                continue
-            k['reach'] = next(s for s in SMALL if s < reach)                         # a lamp in a full place may still light its own corner
-            away[id(k)] = far(k)
-            left.append(k)
             continue
         count += hit
         dim &= away[id(k)] >= .8
         want -= lamp[id(k)]
-        out.append(dict(kind=k['kind'], at=[round(float(v), 3) for v in p], radius=reach, power=power, colour=colour,
+        out.append(dict(kind=k['kind'], at=[round(float(v), 3) for v in p], radius=reach, power=power, colour=k.get('colour', colour), **(dict(fire=k['fire']) if 'fire' in k else {}),
                         shadow=bool(shadow and sum(o['shadow'] for o in out) < 2), yaw=round(k['yaw'], 4)))
     return out, int(count.max()) if len(count) else 0
 

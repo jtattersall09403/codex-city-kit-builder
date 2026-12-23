@@ -31,7 +31,7 @@ class Rooms(unittest.TestCase):
 
     def test_walked_lit_and_fit_to_furnish(self):
         self.assertEqual({}, {n: f for n, f, *_ in self.got if f})
-        self.assertLessEqual(max(m for _, _, m, *_ in self.got), 4)
+        self.assertLessEqual(max(m for _, _, m, *_ in self.got), 5)
 
     def test_no_piece_over_the_budget(self):
         self.assertLessEqual(max(t for *_, t, _ in self.got), 6000)

@@ -944,7 +944,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     for i, j in ((4.3, 3.5), (18.7, 3.5), (4.3, 12.5), (18.7, 12.5)):
         r.free('plinth', (), i, j)
     r.free('plinth', (.95, .8), 2.4, 8)
-    r.free('firepit', (.62,), 11.5, 10.4, z=-.92, reach=4.6)          # further, and it would reach the foundations through the floor
+    r.free('firepit', (.62,), 11.5, 10.4, z=-.92)
     r.use('speak', 10, 6.4, 13, 9.6, 's', h=.2, fill=0, who='whoever holds the oath stone', id='debating-floor')
     r.use('sit', 1.0, 6.6, 1.9, 9.4, 'e', h=1., who='the elders', id='elders-dais')
     r.use('petition', 18.6, 7, 20.6, 9, 'e', h=.2, fill=0, who='petitioners', id='petition-stand')
