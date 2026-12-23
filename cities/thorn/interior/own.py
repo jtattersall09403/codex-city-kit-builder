@@ -4,8 +4,9 @@ from functools import lru_cache
 from pathlib import Path
 MADE = Path(__file__).resolve().parents[3]/'kits/core/furnish/made/thorn.json'
 HALLS = {'ThornPalace', 'MerchantHall', 'SaintRoris', 'SaintRorisReturn1', 'Ulvarys', 'ConclaveOne', 'HlaaluHouse'}
-ANY = {'store barrel': 'thorn barrel', 'crate': 'thorn crate', 'tall jar': 'thorn tall jar', 'wide jar': 'thorn wide jar', 'lidded basket': 'thorn lidded basket', 'wide basket': 'thorn wide basket', 'firewood': 'thorn firewood', 'short firewood': 'thorn short firewood', 'washstand': 'thorn washstand', 'scroll chest': 'thorn scroll chest',
-       'arms rack': 'thorn arms rack', 'screen': 'thorn screen', 'wardrobe': 'thorn wardrobe', 'drying rack': 'thorn drying rack', 'loom': 'loom', 'great rug': 'thorn great rug', 'drawer shelf': 'dres drawer shelf', 'scroll shelf': 'dres scroll shelf', 'strong chest': 'dres strapped chest'}
+DYES = {'reed bed': ('reed bed', 'reed striped bed', 'reed wine bed'), 'dres bed': ('dres bed', 'dres wine bed')}          # no two beds of a room alike
+ANY = {'store barrel': 'thorn barrel', 'crate': 'thorn crate', 'tall jar': 'thorn tall jar', 'wide jar': 'thorn wide jar', 'lidded basket': 'thorn lidded basket', 'wide basket': 'thorn wide basket', 'firewood': 'thorn firewood', 'short firewood': 'thorn short firewood', 'washstand': 'thorn washstand', 'scroll chest': 'thorn coffer',
+       'arms rack': 'thorn arms rack', 'screen': 'thorn screen', 'wardrobe': 'thorn wardrobe', 'drying rack': 'thorn drying rack', 'loom': 'loom', 'great rug': 'thorn great rug', 'drawer shelf': 'dres drawer shelf', 'scroll shelf': 'dres lattice shelf', 'strong chest': 'dres strapped chest'}
 HAND = dict(
     dres={'small table': 'dres small table', 'work table': 'dres work table', 'desk': 'dres desk', 'stool': 'dres stool', 'chair': 'dres chair', 'back bench': 'dres settle', 'bench': 'dres bench', 'open shelf': 'dres dresser', 'long shelf': 'dres sideboard', 'household chest': 'dres carved chest', 'sleeping pallet': 'dres bed', 'low bed': 'dres low bed',
           'rush rug': 'thorn rug', 'wall shelf': 'dres wall shelf', 'cloak pegs': 'dres pegs', 'woven panel': 'thorn hanging', 'flat basket': 'thorn small hanging'},
@@ -13,7 +14,7 @@ HAND = dict(
           'rush rug': 'reed rug', 'wall shelf': 'reed wall shelf', 'cloak pegs': 'reed pegs', 'woven panel': 'reed woven panel', 'flat basket': 'reed flat basket', 'woven star': 'reed star', 'scroll shelf': 'reed shelf', 'great rug': 'reed rug'},
     watch={'small table': 'watch small table', 'work table': 'watch work table', 'desk': 'watch small table', 'stool': 'watch stool', 'chair': 'watch stool', 'back bench': 'watch settle', 'bench': 'watch bench', 'open shelf': 'watch open shelf', 'long shelf': 'watch shelf', 'household chest': 'watch locker', 'sleeping pallet': 'watch bunk', 'low bed': 'watch bunk',
            'rush rug': 'reed rug', 'wall shelf': 'watch wall shelf', 'cloak pegs': 'watch pegs', 'woven panel': 'thorn hanging', 'flat basket': 'thorn small hanging', 'woven star': 'reed star'})
-HAND['hall'] = dict(HAND['dres'], **{'small table': 'hall small table', 'work table': 'hall work table', 'desk': 'dres desk', 'stool': 'hall chair', 'chair': 'hall chair', 'open shelf': 'dres scroll shelf', 'household chest': 'hall chest', 'rush rug': 'hall rug', 'woven panel': 'hall hanging'})
+HAND['hall'] = dict(HAND['dres'], **{'small table': 'hall small table', 'work table': 'hall work table', 'desk': 'dres desk', 'stool': 'hall chair', 'chair': 'hall chair', 'open shelf': 'dres lattice shelf', 'household chest': 'hall chest', 'rush rug': 'hall rug', 'woven panel': 'hall hanging'})
 
 
 @lru_cache
@@ -32,4 +33,4 @@ def hand(rec):
 def choose(name, h, n=0):
     """The made piece for the held word `name` in a house of hand h; n turns a mixed house from one hand to the other."""
     if h == 'mixed': h = ('dres', 'reed', 'dres')[n % 3] if name in ('stool', 'chair', 'flat basket', 'woven panel', 'sleeping pallet', 'low bed', 'rush rug', 'household chest') else 'dres' if n % 2 or name not in ('wall shelf', 'cloak pegs') else 'reed'
-    v = HAND[h].get(name) or ANY.get(name); return v if v in made() else name
+    v = HAND[h].get(name) or ANY.get(name); v = DYES[v][n % len(DYES[v])] if v in DYES else v; return v if v in made() else name

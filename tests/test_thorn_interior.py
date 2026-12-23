@@ -45,6 +45,15 @@ class ThornInterior(unittest.TestCase):
         sys.path.insert(0, str(S/'interior')); import walk
         self.assertEqual([(k, lost) for k, _, lost in walk.main() if lost], [])
 
+    def test_every_bed_seat_and_work_place_can_be_reached_with_the_furniture_in(self):
+        sys.path.insert(0, str(S/'interior')); import walk
+        self.assertEqual([(k, bad) for k, _, bad in walk.main_used() if bad], [])
+
+    def test_beds_and_seats_are_as_high_as_people_are_drawn_to_them(self):
+        sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furniture; T = json.loads(furniture.TABLE.read_text())['pieces']
+        for n, e in T.items():
+            if e['kind'] == 'bed': self.assertTrue(furniture.LIE[0] <= e['lie']['z'] <= furniture.LIE[1], n)
+            if e['kind'] == 'seat': self.assertTrue(furniture.SIT[0] <= e['sit']['z'] <= furniture.SIT[1], n)
 
     def test_every_room_is_furnished_without_a_fault(self):
         with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
@@ -52,6 +61,14 @@ class ThornInterior(unittest.TestCase):
 
     def test_every_loose_thing_lies_on_something(self):
         with Pool(4) as p: self.assertEqual([r for r in p.map(loose, sorted(ROOMS)) if r[1]], [])
+
+    def test_own_furniture_is_in_budget_and_measured_as_it_is(self):
+        sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furniture
+        from furnish import check
+        T = json.loads(furniture.TABLE.read_text())['pieces']; self.assertEqual(list(T), furniture.MADE)
+        with Pool(4) as p: R = p.map(furniture.entry, furniture.MADE)
+        for n, e, c in R: self.assertEqual(json.loads(json.dumps(e)), T[n], n); self.assertTrue(c['triangles'] <= 4900 and c['shapes'] <= 7, n)
+        self.assertEqual([n for n in T if check.LOOSE & set(n.split())], [])          # what a player takes is the game's own
 
     def test_every_fire_is_written(self):
         sys.path.insert(0, str(S.parents[1]/'kits/core')); from lite import fire

@@ -20,7 +20,7 @@ import build, furnishing, furniture, goods, own, palette, people, programme, roo
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
-WOOD = {'boards', 'deck', 'beam', 'weave', 'reeds', 'thatch'}
+WOOD = {'joiner', 'boards', 'deck', 'beam', 'weave', 'reeds', 'thatch'}
 LOOKS = {k: dict(gloss=float(v[2]), spec=float(v[3]), glow=1.2 if k in ('glass', 'lampglass') else 0., solid='wood' if k in WOOD else 'metal' if k == 'bronze' else 'stone', **(dict(tint=(1., .75, .45)) if k == 'bronze' else {})) for k, v in palette.SKINS.items()}
 SIZE = {k: 256 if k == 'lampglass' else 2048 if k in ('lime', 'dressed', 'block', 'flag', 'trim', 'rubble') else 1024 for k in palette.SKINS}
 TOP = dict(piece=6000, shapes=8, cell_triangles=1351043, cell_draws=3612, cell_things=1486, sheets=130, lights=44, reach=6)

@@ -126,7 +126,7 @@ def even(c, low=.80, blur=1.2):
 def lime():
     """Limewash brushed over lime plaster, from the shared recipe. Stains are not in it: they have a place, so walls() lays them in vertex colour."""
     timber(); from sheets import plaster
-    c, h, s, m = plaster.plaster(plaster.Plaster(depth=.4, under=(196, 172, 138), flaked=.02, fallen=.002, runs=0, damp=0, cracks=.45, brush=1., wave=.0025, drift=.03, relief=.0016, seed=4))
+    c, h, s, m = plaster.plaster(plaster.Plaster(depth=.4, under=(196, 172, 138), flaked=0, fallen=0, mends=.01, runs=0, damp=0, cracks=.12, brush=1., wave=.0025, drift=.03, relief=.0016, seed=4))
     low = gaussian_filter(c.mean(-1), 90, mode='wrap'); c = c*(c.mean()/low)[..., None]**.5; c = even(c)
     return c*np.array((.72, .625, .48))/c.mean((0, 1)), slopes(h, 1., m), s*2.2
 

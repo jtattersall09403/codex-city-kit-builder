@@ -67,6 +67,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
 - Whoever gets onto a bed or a seat does so beside its own marker (`enter` in the table), so a second bed across its end can shut the first.
+- Every bed, seat, table and chest can be walked to in the solid room, on the floor it stands on: `kits/core/furnish/reach.py` walks it with all the furniture standing and names the one thing to move first. The plan check does not see a bed on a ledge nobody climbs. Run it as you place, not only at the end.
 - Every need of the room is served, and every sleeper has a bed.
 - The room is not bare, no wall is blank and nowhere people are is dark at night (below).
 

@@ -39,7 +39,7 @@ ALONG = dict(fire=[('stores', 'oil, meal and pickles by the fire'), ('fuel', 'dr
              any=[('stores', 'kept here because it is dry'), ('household', 'things nobody has found a place for'), ('stores', 'jars and baskets, some of them empty')])
 
 
-def enrich(F, plan, rec, rows, free):
+def enrich(F, plan, rec, rows, free, reach=None):
     """Adds to F and to the rows until the check has nothing to ask for, or no place is left."""
     ids = {r['id'] for r in rows}; n = {}; zones = {}; H = plan.h; R = rec['rooms']
     for r in R:
@@ -52,11 +52,12 @@ def enrich(F, plan, rec, rows, free):
             if i not in ids: ids.add(i); return i
     solid = lambda: [t for t in F.L.values() if not t.flat and t.lo < t.t.pose[2]+1.9]
     floors = C.Floors.last; shut = set(floors.lost(solid())[0])
-    made = [H.s]
+    made = [H.s]; ask = reach.asked(list(F.room.things.values())) if reach else []
     def add(row, on=None):
         row = dict(row); made[0] += 1; row.update({'piece': own.choose(row['piece'], plan.hand, made[0])} if 'piece' in row else {}); row['id'] = name(row.pop('k')); t, why = F.tries(row)
         if not t: ids.discard(row['id']); return None
         if 'over' not in row['put'] and set(floors.lost(solid())[0])-shut: del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
+        if reach and 'over' not in row['put'] and reach.lost(ask, list(F.room.things.values())): del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
         rows.append(row)
         if on: rows.append(dict(id=name('goods'), role='goods', put={'on': row['id']}, goods=on[0], owner=H.folk, amount='some', why=on[1]))
         return row

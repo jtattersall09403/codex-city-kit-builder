@@ -44,7 +44,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 - A room for every building a player can enter: 91 interiors, 256 rooms, and all 130 doors paired, the door of the trading ship Saltrice Queen among them. Her rooms fit the hull that stands outside.
 - Shells, stairs, vaults and beams, hearths, ovens, counters, cages, altars, basins, lanterns and doors; collision; room bounds; light places.
 - `rooms/<name>.json` for each: who lives there and who built it, every use with the wall or floor kept for it, whose each bed is, what the room serves in `programme.json`, the lights, the routes, the door pairs.
-- Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`): beds, chests, tables, seats, stores, wall shelves, hangings, herbs and pots over the fires.
+- Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`). 58 pieces are Thorn's own, modelled in `interior/furniture.py` from studies of whole furnished rooms: tables, seats, beds, chests, dressers, a loom, racks, screens, rugs and hangings. The rest are pieces the game or a mod holds.
 - Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us.
 - Every hearth, stove, forge and lantern is a row of `fires`, with its light. Lamp glass and window panes are separate materials.
 - Every piece, room and cell inside the budgets. 16 texture sheets.
@@ -63,7 +63,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 
 - No stair fits in GuildGranary, Canal18, Canal22 and at the top of Canal06, so those upper storeys are closed.
 - `checks.py` lists the small rooms with no free wall of 2.4 m, and those whose ways are between 0.9 and 1.2 m wide.
-- Pieces the furniture table does not have yet, named under `wants` in the furnish files: a Dunmer bed, table, chair and hanging, a loom, an anvil, a grindstone, an enchanting table, a drying rack, an arms rack that is not Nordic.
+- Pieces the furniture table does not have yet, named under `wants` in the furnish files: an anvil, a grindstone, an armour workbench, an enchanting table.
 - A few beds and chests that found no place without shutting a way; `interior/furnishing.py` names them.
 
 ## Not possible here

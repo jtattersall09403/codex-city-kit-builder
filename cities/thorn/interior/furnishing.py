@@ -400,7 +400,9 @@ def settle(rec, plan, solids, tris):
     while more: more = [j for i in more for j in kin.get(i, ()) if j in kin and j not in must]; must |= set(more)
     plan.rows.sort(key=lambda e: 3 if e['row']['id'] not in must else 0 if e['row']['role'] == 'bed' else 1 if own.like(e['row'].get('piece')) in ('household chest', 'strong chest', 'reed chest') else 2)
     base = rec; pieces = C.table()['pieces']; world = World(tris, solids) if tris is not None else U.Boxes(solids); first = {e['row']['id']: 0 for e in plan.rows}; need = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; Floors.keep.clear(); Room.keep.clear()
+    from furnish.reach import Used; reach = Used(base, solids); T = lambda room, rows: [room.things[r['id']] for r in rows if r['id'] in room.things]
 
+    seen = [0]
     def run(first, rounds=80):
         first = dict(first); out = {}; rec = base
         for turn in range(rounds):
@@ -428,6 +430,9 @@ def settle(rec, plan, solids, tris):
                 hit = [j for j in hit if j in have and first[j] < len(next(e for e in plan.rows if e['row']['id'] == j)['alts'] or ())]
                 if i == 'room': hit = blame(plan, room, have, rec, first) if 'no way' in w else []
                 if hit: moved.add(max(hit, key=order.get))
+            if not moved:          # the room as a person walks it: what shuts anybody out from a bed, a seat or a work place moves on
+                bad, by = reach.culprit(T(room, rows)); a = len(next((e['alts'] for e in plan.rows if e['row']['id'] == by), None) or ())
+                if bad and by in first and first[by] < a: moved.add(by); seen[0] += 1
             if not moved: break
             for i in moved: first[i] += 1
         return rec, f, faults, room, {i: w for i, w in out.items() if i not in have}, first, F
@@ -447,16 +452,17 @@ def settle(rec, plan, solids, tris):
     import dress
     rec, f, faults, room, out, _, F = best; real = C.Boxes, C.Drawn; C.Boxes = C.Drawn = lambda *a: world
     try:
-        C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free']); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
+        C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free'], reach); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
+        bad, by = reach.culprit(T(room, rows)); faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
-    return rec, f, faults, room, out
+    out = dict(out); plan.moved = seen[0]; return rec, f, faults, room, out
 
 
 def later(words): return any(w in words for w in ('wall is blank', 'it is bare', 'dark at night'))          # what the last pass sees to
 
 
 def key(k):
-    src = b''.join((HERE/n).read_bytes() for n in ('furnishing.py', 'trades.py', 'households.py', 'groups.py', 'dress.py', 'own.py'))+b''.join((ROOT/'kits/core/furnish'/n).read_bytes() for n in ('put.py', 'check.py', 'table.json', 'made/thorn.json'))
+    src = b''.join((HERE/n).read_bytes() for n in ('furnishing.py', 'trades.py', 'households.py', 'groups.py', 'dress.py', 'own.py'))+b''.join((ROOT/'kits/core/furnish'/n).read_bytes() for n in ('put.py', 'check.py', 'reach.py', 'table.json', 'made/thorn.json'))
     return hashlib.sha1(src+(WORK/k/'room.plan.json' if (WORK/k/'room.plan.json').exists() else ROOMS/f'{k}.json').read_bytes()+(ROOMS/f'solids/{k}.json').read_bytes()).hexdigest()
 
 
@@ -474,7 +480,23 @@ def job(a):
     res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res)); return k, *res, time.time()-t
 
 
+def keep(k):
+    """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
+    from furnish.reach import Used
+    path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
+    faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
+    if not faults:
+        head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.write_text('{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'); (WORK/k/'furnish.json').write_text(path.read_text())
+        text = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(text); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))
+    return k, faults
+
+
 def main(want):
+    if '--keep' in want:
+        with Pool(4) as p: R = p.map(keep, [w for w in want if w != '--keep'] or sorted(p.stem for p in ROOMS.glob('*.json')), chunksize=1)
+        for k, faults in R:
+            for i, w in faults: print(k, i, w)
+        print(len(R), 'interiors asked again', sum(bool(f) for _, f in R), 'with a fault'); return sum(len(f) for _, f in R)
     t = time.time(); ks = want or sorted(p.stem for p in ROOMS.glob('*.json'))
     with Pool(4) as p: R = list(p.imap_unordered(job, [(k, bool(want)) for k in ks]))
     for k, n, faults, out, lost, s in sorted(R):

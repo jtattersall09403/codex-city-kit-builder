@@ -14,10 +14,11 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `python plan.py` | fits rooms, stairs and doors to the buildings and lists what does not fit | 15 s |
 | `python export.py` | writes models, textures, placements, `../rooms/*.json` and [BUDGETS.md](BUDGETS.md), then furnishes each room | about 5 min |
 | `python furnishing.py` | furnishes the rooms again from their records, only those whose code or room changed | about 4 min |
+| `python furniture.py` | measures our own furniture again; `--show out.jpg "dres bed" loom` draws the pieces named | 5 s |
 | `python leaks.py` | fires rays from inside each room and finds where the game would draw nothing | 30 s |
 | `python checks.py` | holds each room to `docs/rooms-for-furnishing.md` | 30 s |
 | `python walk.py` | walks every room in its own collision, from each door to every point | 15 s |
-| `python build.py Canal02 --view all` | pictures of a room; `--furnished` adds its furniture as plain shapes | 10 to 20 s |
+| `python build.py Canal02 --view all` | pictures of a room; `--furnished` adds its furniture and loose things | 10 to 20 s |
 | `python plans.py` | measured plans of every storey | 20 s |
 
 ## Where to change what
@@ -32,7 +33,12 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `people.py` | who lives in it and whose each bed is, from `../programme.json` |
 | `furnishing.py` | how a room's needs become furniture, and the search for places the furnishing check accepts |
 | `trades.py`, `households.py`, `groups.py` | what each trade needs at its bench; what is different about each household; whole groups for the larger rooms |
-| `dressed.py` | furniture as plain shapes, for our own pictures only |
+| `furniture.py` | Thorn's own furniture: 58 pieces, modelled, measured into `kits/core/furnish/made/thorn.json` and exported as `Furniture...` models |
+| `own.py` | whose hand made a room's furniture (a Dres joiner, a marsh family, the watch, the city's halls) and which made piece answers a word of the table |
+| `dress.py` | what fills a room once its needs stand: stores, hangings, things along the walls |
+| `goods.py`, `loose.json` | where each loose thing would lie, for our pictures; the game's own are laid from the `goods` rows |
+| `dressed.py` | our pictures of a furnished room. Our own pieces are as exported. Held pieces and loose things are stand-ins at their measured size |
+| `worklog.py`, `worklog.json` | the work log, `../progress/WORKLOG.md` |
 | `ship.py` | the inside of the Saltrice Queen |
 | `palette.py` | the 16 texture sheets and the uses that share one by tint (`ALIAS`) |
 
@@ -58,6 +64,7 @@ furniture: a bed that moved takes its reserve, its use and its waking spot with 
 - `../rooms/<name>.json`: who lives there and who built it, uses, whose each bed is, fires, daylight, routes and door pairs.
 - `../rooms/solids/<name>.json`: the room's solids.
 - `fires`: one row for each hearth, stove, oven, forge, fire pit and lamp ([fire](../../../docs/fire-kit.md)), written by `fittings.py` `burn`.
+- Jars, baskets, barrels, food, arms and tools are never modelled here. A player expects to take them, so they are the game's own.
 - `wants`, in a room's furnish file: pieces the shared table does not have yet.
 - `checks.py` prints every room that falls short of a size in `docs/rooms-for-furnishing.md`.
 
