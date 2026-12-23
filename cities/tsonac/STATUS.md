@@ -1,0 +1,27 @@
+# Tsonac's exterior: where it stands
+
+## Built
+
+- The whole city on its ground: 29 buildings, the Xanmeer with its two flights and summit shrine, 21 streets and courts, 18 stairs, two gates, two bridging rooms, the raft quay and the carvers' yard.
+- Fixed things in the streets: 8 stall frames, 8 fire bowls, 2 drinking basins, 10 benches, 5 carved stones, stone planters, 4 hide frames, 7 sign brackets, the crane, bollards and the mooring raft.
+- 30 doorways with 31 leaves. Each leaf was designed with its building.
+- Collision of boxes and convex solids. The walk test reaches every street, stair and door, and the summit.
+- Models, textures, far cuts, ground patch and draft records, made in about half a minute.
+
+## Measured
+
+The cost of every model and cell is in [BUDGET.md](BUDGET.md). All of it is inside the budgets. Skyrim-argonia's own reader opens every model and agrees with the counts.
+
+Nothing has been loaded in the game.
+
+## Remains
+
+- Pictures are still compared with the studies view by view. Faults seen are written under each picture in `progress/gallery/captions.jsonl`.
+- Stand-ins in the pictures, for the intake to place: the Hist, the trees, planting, rocks, water and waterfalls.
+
+## Not possible here, without the game's files
+
+- Choosing the ground textures. `draft/ground-intent.json` says in words what each stroke should be.
+- Placing the held Hist, trees, plants, signs, fires, smoke and water. Each has its place in `draft/reservations.json`.
+- Seeing frame time, light and the far cuts in the game.
+- Fitting to the pinned province ground. The city stands on the trial ground in `terrain/`, which was rebuilt outside the province build.

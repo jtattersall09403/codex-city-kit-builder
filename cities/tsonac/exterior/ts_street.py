@@ -55,7 +55,7 @@ def stall(city, m, o, yaw, w=2.7, green=False):
     m.hit(f(0, -.55, .43), (w + .1, .78, .86), axes=A)
     city.lamps.append(dict(building='stall', pos=f(w / 2 - .3, -.75, 2.0).round(3).tolist(), kind='lantern'))
     city.reserve.append(dict(kind='stall goods', pos=f(0, -.55, .87).round(3).tolist(), size=[round(w - .2, 2), .6]))
-    city.reserve.append(dict(kind='stall keeper', pos=f(0, .25).round(3).tolist()))
+    city.reserve.append(dict(kind='stall keeper', pos=f(0, .25).round(3).tolist(), yaw=yaw))
 
 
 def basin(city, m, o, yaw, w, d):
@@ -85,6 +85,8 @@ def fixed(city):
     for i, (x, y, yaw) in enumerate(((16.7, -15.2, -pi / 2), (16.7, -12.9, -pi / 2), (16.7, -10.6, -pi / 2), (11.2, -2.75, 0), (14.3, -2.75, 0), (7.6, -17.35, pi), (10.2, -17.35, pi), (5.6, 12.1, pi))):
         stall(city, m, at(x, y), yaw, green=i % 3 == 1)
     basin(city, m, at(-17.2, 15.2), 0, 3.6, 1.9)
+    for x, y, yaw in ((-22.6, 9.6, pi / 2), (-20.4, 8.4, -pi / 2), (-17., 6.65, 0), (-24., 6.65, 0), (-5.4, -15.85, 0), (13., 5.2, 0), (4.6, 13.7, 0), (-6., 13.7, 0), (17.35, 2.4, pi / 2), (3.6, 20.2, 0)):
+        bench(city, m, at(x, y), yaw)
     basin(city, m, at(12.25, -19.4), pi / 2, 2.6, 1.2)
 
 
@@ -114,3 +116,53 @@ def roads(city):
                 for h in range(2):
                     if m.r.random() > .12:
                         m.block('trim', a + (b - a) * (h + .5) / 2 - Z * .22, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.33, .41)), STONE2, .04, .02, 'd')
+
+
+def calendar(city, m, c, top):
+    """The shrine's floor: a turning year in three carved rings about the oath stone."""
+    n = 12 if city.lod else 36
+    rows = K.TRIM.rows
+    for r0, r1, h, row, tone in ((1.30, 1.95, .16, 'panels', .92), (2.0, 2.95, .11, 'frieze', .88), (3.0, 3.75, .06, 'fret', .84), (3.78, 4.15, .03, 'cap', .8)):
+        a, b = rows[row]
+        for i in range(n):
+            t0, t1 = 2 * pi * i / n, 2 * pi * (i + 1) / n
+            d0, d1 = np.array((np.cos(t0), np.sin(t0), 0)), np.array((np.cos(t1), np.sin(t1), 0))
+            u0, u1 = i * r1 * 2 * pi / n / 4, (i + 1) * r1 * 2 * pi / n / 4
+            z = np.array((*c[:2], top + h))
+            m.poly('trim', [z + d0 * r0, z + d0 * r1, z + d1 * r1, z + d1 * r0], [(u0, b), (u0, a), (u1, a), (u1, b)], (0, 0, 1), tone)
+            if not city.lod:
+                m.poly('trim', [z + d0 * r1 - Z * h, z + d1 * r1 - Z * h, z + d1 * r1, z + d0 * r1], [(u0, b), (u1, b), (u1, b - .02), (u0, b - .02)], (d0 + d1) / 2, .6)
+    m.hit(np.array((*c[:2], top + .05)), (6.4, 6.4, .1))
+
+
+def bench(city, m, o, yaw, w=2.4):
+    A, f = local(o, yaw)
+    for s in (-1, 1):
+        m.block('trim', f(s * (w / 2 - .3), 0), A, (.3, .42, .34), STONE2, .03, .012, 'du')
+    m.block('trim', f(0, 0, .33), A, (w, .54, .15), CAP, .035, .012, '')
+    m.hit(f(0, 0, .24), (w, .54, .48), axes=A)
+    city.reserve.append(dict(kind='seat', pos=f(0, 0, .48).round(3).tolist(), yaw=yaw, size=[round(w, 2), .5]))
+
+
+SIGNS = dict(TreeMindersHall='ArgoniaSignDiscSpells', Forge='ArgoniaSignDiscSmith', HuntersHouse='00GV_Banner01', SapSeller='ArgoniaSignDiscSap', LowerMarket='ArgoniaSignDiscTrader', QuayHouse='ArgoniaSignDiscLodge', CarversYard='ArgoniaSignDiscTrader')
+
+
+def signs(city, edge, open_):
+    """A bracket on each trading front, and where its sign hangs. The signs themselves are the project's own."""
+    m = city.new('Street_Signs')
+    for k, mark in SIGNS.items():
+        v = T.BUILD[k]; F = v['floor']
+        fronts = [s for s in 'ESNW' if v['sides'][s]['k'] in open_]
+        if fronts:
+            E = edge(T.m2(v['rect']), fronts[0]); x = .46
+        else:
+            d = next(q for q in city.doors if q['name'] == k); E = Edge(*d['wall']); x = min(E.len - .5, d['x'] + 1.5)
+        z = F + 2.72
+        p = lambda y, h: E.at(x, y, h)
+        K.timber(m, p(.05, z + .30), p(-1.25, z + .30), .10)
+        K.timber(m, p(-.02, z - .28), p(-.78, z + .27), .07)
+        for y in (-.62, -1.1):
+            K.pole(m, p(y, z + .02), p(y, z + .28), .018, 4, 'rope', rgb=(1, 1, 1))
+        city.reserve.append(dict(kind='sign', building=k, pos=p(-.86, z).round(3).tolist(), yaw=E.yaw + pi / 2, size=[.75, .75], note=mark))
+    for (x, y), what in (((-14.05, 23.6), 'WestWay'), ((12.5, -20.9), 'ThornCauseway')):
+        city.reserve.append(dict(kind='sign', building=what, pos=(at(x, y) + Z * 2.7).round(3).tolist(), note='00GV_ArgonianTotem01'))

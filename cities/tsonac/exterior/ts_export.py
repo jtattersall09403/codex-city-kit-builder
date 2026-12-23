@@ -14,6 +14,8 @@ from shapely import Polygon, box, unary_union
 from shapely.geometry.polygon import orient
 import ts_build as B
 import ts_plan as T
+import ts_ground
+import ts_spaces
 from lean import Mesh, shade, axes
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
@@ -31,8 +33,8 @@ LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), tri
 
 
 def tile(p):
-    """A third of a cell, on the world's own cell lines."""
-    return tuple(np.floor((np.asarray(p[:2]) * UNIT + ANCHOR[:2]) / (CELL / 3)).astype(int))
+    """A quarter of a cell, on the world's own cell lines."""
+    return tuple(np.floor((np.asarray(p[:2]) * UNIT + ANCHOR[:2]) / (CELL / 4)).astype(int))
 
 
 def merge_flat(slabs):
@@ -94,7 +96,7 @@ def pieces(c):
             continue
         ground = name.startswith(GROUND)
         if ground or name == 'Xanmeer':
-            f = (lambda p: 'Ground_%d_%d' % tuple(np.array(tile(p)) - tile((0, 0)) + 5)) if ground else (lambda p: 'Xanmeer' + 'SN'[int(p[1] > T.PYR['y'])] + 'WE'[int(p[0] > -34)])
+            f = (lambda p: 'Ground_%d_%d' % tuple(np.array(tile(p)) - tile((0, 0)) + 6)) if ground else (lambda p: 'Xanmeer' + 'SN'[int(p[1] > T.PYR['y'])] + 'WE'[int(p[0] > -34)])
             for mat, a in m.arrays().items():
                 k = np.array([f(p) for p in a[..., :3].mean(1)])
                 for u in np.unique(k):
@@ -109,7 +111,7 @@ def pieces(c):
                     x0, y0, x1, y1 = g.bounds
                     for i in range(tile((x0, y0))[0], tile((x1, y1))[0] + 1):
                         for j in range(tile((x0, y0))[1], tile((x1, y1))[1] + 1):
-                            t = CELL / 3 / UNIT
+                            t = CELL / 4 / UNIT
                             w = g.intersection(box(i * t - ANCHOR[0] / UNIT, j * t - ANCHOR[1] / UNIT, (i + 1) * t - ANCHOR[0] / UNIT, (j + 1) * t - ANCHOR[1] / UNIT))
                             if w.geom_type == 'Polygon' and w.area > .02:
                                 q = np.array(w.exterior.coords)[:-1]
@@ -244,12 +246,10 @@ def main(out=None):
         key = 'ARGTso' + k.replace('_', ''); bd = bases[key]['obnd']
         if max(bd[3] - bd[0], bd[4] - bd[1], bd[5] - bd[2]) <= 512:
             continue
-        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'glow', 'wood')}
+        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'glow', 'wood')} or F[k][1]
         if a:
-            lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', parts=merged(a, o)))
+            lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', far=True, parts=merged(a, o)))
             lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=int(sum(map(len, a.values())))))
-    for r in out.glob('Data/textures/**/*.dds'):
-        pass
     got = nif.write(models, FOLDER, LOOKS)
     far_got = nif.write(lodmodels, FOLDER, LOOKS)
     print('models', len(models), 'lod', len(lodmodels), round(time.time() - t0, 1), 's', flush=True)
@@ -261,14 +261,21 @@ def main(out=None):
         rows[cell[1]].append(dict(id=i, base='ArgoniaOwn.esp:' + key, model=bases[key]['model'], cell=cell, x=w[0], y=w[1], z=w[2], pos=w, rx=0, ry=0, rz=round(-yaw, 6), rot=[0, 0, round(-yaw, 6)], scale=1, section=sec, what=k))
     for cy, q in rows.items():
         (out / f'refs/cy{cy:+04d}.jsonl').write_text(''.join(json.dumps(r, separators=(',', ':')) + '\n' for r in sorted(q, key=lambda r: (r['cell'], r['id']))))
+    (out.parent / 'survey').mkdir(exist_ok=True)       # the form tools/sse_readback.py reads
+    (out.parent / 'survey/placements.json').write_text(json.dumps([dict(mesh=key, type=bases[key]['sig'], slot=None, position=(np.asarray(p) * UNIT).round(3).tolist(), yaw=-yaw, scale=1, section=sec) for k, key, p, yaw, sec in refs]))
     world = lambda p: (ANCHOR + np.asarray(p, float) * UNIT).round(1).tolist()
     lamp, light_count = lights(near.lamps)
     (out / 'lights.json').write_text(json.dumps([dict(id=ident('lamp', i), building=l['building'], kind=l['kind'], pos=world(l['pos']), radius=round(l['radius'] * UNIT), casts=l['light'], shadow=False) for i, l in enumerate(lamp)], indent=0))
-    res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
+    res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), height=r.get('height'), yaw=round(-r['yaw'], 5) if 'yaw' in r else None, bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
     (out / 'reservations.json').write_text(json.dumps(res, indent=0))
     (out / 'interactions.json').write_text(json.dumps(doors, indent=0)); (out / 'bases.json').write_text(json.dumps(bases, indent=0))
     (out / 'LOD').mkdir(exist_ok=True); (out / 'LOD/lod.json').write_text(json.dumps(lod, indent=0))
     ground_ = land_patch(out)
+    spaces, seen = ts_spaces.rows(near, world, {d['building']: d['slot'] for d in doors})
+    (out / 'ground-intent.json').write_text(json.dumps(ts_ground.strokes(world), indent=0)); (out / 'occlusion.json').write_text(json.dumps(ts_ground.planes(world), indent=0))
+    (out / 'spaces.json').write_text(json.dumps(spaces, separators=(',', ':')))
+    for r in seen:
+        print('  space', *r)
     (out / 'registration.json').write_text(json.dumps({'Tsonac': dict(id=NS, project=ANCHOR.tolist(), built=[0, 0], applied_m=[0, 0, 0])}, indent=1))
     # -- what it costs
     pieces_ = {k: dict(**got[k], **table[k], lod=far_got.get(k + '_lod_0', {}).get('triangles')) for k in table}
@@ -282,8 +289,8 @@ def main(out=None):
     (out / 'counts.json').write_text(json.dumps(counts, indent=1))
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'
-    shutil.rmtree(keep, ignore_errors=True); keep.mkdir()
-    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+    keep.mkdir(exist_ok=True); shutil.rmtree(keep / 'refs', ignore_errors=True); shutil.rmtree(keep / 'lod', ignore_errors=True)
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'lights.json', 'spaces.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
         shutil.copy(out / f, keep / f)
     shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
     print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')

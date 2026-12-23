@@ -103,7 +103,7 @@ class Mesh:
         w, d, h = size
         if self.lod:
             chamfer = jitter = 0
-        c, jitter = min(chamfer, .3 * min(w, d, h)), min(jitter, .12 * min(w, d, h))
+        c, jitter = min(chamfer, .3 * min(w - 2 * max(taper, 0), d - 2 * max(taper, 0), h)), min(jitter, .12 * min(w, d, h))
         sx, sy, sz = (-1, 1), (-1, 1), (0, 1)
         corner = {}
         for i in (0, 1):

@@ -684,9 +684,12 @@ def xanmeer(city):
     m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.5, down=True)
     m.hit(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, Rt - .5), (r[2] - r[0], r[3] - r[1], 1.))
     c = np.array(((r[0] + r[2]) / 2, yc, SUMMIT))
-    m.block('trim', c, axes(0), (3.2, 3.2, .24), CAP, .05, .02, 'd')
-    m.block('trim', c + Z * .24, axes(0), (1.7, 1.7, .85), STONE2, .06, .03, 'd')
-    m.hit(c + Z * .5, (1.7, 1.7, 1.1))
+    ts_street.calendar(city, m, c, SUMMIT)
+    m.block('trim', c, axes(0), (1.7, 1.7, .34), CAP, .05, .02, 'd')
+    m.block('trim', c + Z * .34, axes(0), (1.3, 1.3, .62), STONE2, .06, .03, 'd')
+    for f in range(4):
+        K.carve_quad(m, 'fretpanel', c + Z * .38, axes(f * pi / 2), .5, .5, y=-.655)
+    m.hit(c + Z * .48, (1.6, 1.6, .96))
     for x, y in ((-3.6, -5.6), (3.6, 5.6), (3.6, -5.6), (-3.6, 5.6)):
         city.lamps.append(dict(building='Xanmeer', pos=[c[0] + x, c[1] + y, SUMMIT + 2.4], kind='brazier'))
     for i, (r, a, b) in enumerate(tiers[:2]):       # planted terraces
@@ -822,7 +825,7 @@ def hist_ring(city):
     m.floor('soil', d, top + .1, 3.)
     for g in T.BUILD and constrained_delaunay_triangles(d).geoms:
         m.slabs.append(np.column_stack((np.array(orient(g).exterior.coords)[:3, :2], np.full(3, top + .1)))[None])
-    city.reserve.append(dict(kind='hist', pos=[0, 0, round(top + .1, 3)], radius=r - .4, note='the sleeping Hist'))
+    city.reserve.append(dict(kind='hist', pos=[0, 0, round(top + .1, 3)], radius=r - .4, height=10.5, note='the sleeping Hist; keep the crown within 8 m so the portal shows under it'))
     # its younger root-sister in the dream quarter
     k = city.new('SisterRing')
     x, y = -9.8 * U, -18.8 * U
@@ -832,7 +835,7 @@ def hist_ring(city):
         k.hit((x + 2.9 * cos(t), y + 2.9 * sin(t), S + .3), (1.3, .5, .9), yaw=t + pi / 2)
     d = Point(x, y).buffer(2.7, quad_segs=4)
     k.floor('soil', d, S + .5, 3.)
-    city.reserve.append(dict(kind='tree', pos=[x, y, S + .5], radius=2.6, note='a great root-tree'))
+    city.reserve.append(dict(kind='tree', pos=[x, y, S + .5], radius=2.6, height=14., note='a great root-tree'))
 
 
 def mud_ring(city):
@@ -1046,6 +1049,7 @@ def city(lod=0):
     gates(c)
     ts_street.roads(c)
     ts_street.fixed(c)
+    ts_street.signs(c, edge, OPEN)
     links(c)
     K.door_leaf(c.new('Leaf'))
     return c

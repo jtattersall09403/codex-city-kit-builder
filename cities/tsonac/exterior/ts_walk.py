@@ -25,10 +25,10 @@ def soup(c):
     return np.concatenate(out)
 
 
-def main(show=None):
+def walk(c):
+    """(triangles, layer heights [k, y, x], cells reached on foot). Cell (0, 0) stands at (-56, -48)."""
     from embreex import rtcore_scene as rs
     from embreex.mesh_construction import TriangleMesh
-    c = B.city()
     tri = soup(c).astype('f4')
     s = rs.EmbreeScene()
     TriangleMesh(s, tri)
@@ -83,6 +83,12 @@ def main(show=None):
             for q in range(len(L)):
                 if wide[q, a, b] and not seen[q, a, b] and abs(L[q, a, b] - z) <= CLIMB:
                     seen[q, a, b] = True; Q.append((q, a, b))
+    return tri, L, seen
+
+
+def main(show=None):
+    c = B.city()
+    tri, L, seen = walk(c)
     near = lambda x, y, z, r=.6: any(seen[k, j, i] and abs(L[k, j, i] - z) < .5 for j in range(int((y - r + 48) / STEP), int((y + r + 48) / STEP) + 1) for i in range(int((x - r + 56) / STEP), int((x + r + 56) / STEP) + 1) for k in range(len(L)))
     bad = []
     for name, rs_ in T.FLATS.items():

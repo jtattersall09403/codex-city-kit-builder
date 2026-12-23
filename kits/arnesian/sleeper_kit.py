@@ -154,6 +154,14 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
     a, b = TRIM.rows[row]
     u0 = (E.a @ E.d) / 4 if u0 is None else u0
     f = y - proud
+    if x1 - x0 > 9:         # a long strip in lengths, so a merged street or pyramid can be cut into pieces
+        n = ceil((x1 - x0) / 6)
+        for i in range(n):
+            band(m, E, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z, h, row, proud, y, u0, bottom, False, rgb)
+        if ends:
+            for x, e in ((x0, 0), (x1, 1)):
+                band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb)
+        return
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
     m.poly('trim', p, [(u0 + x0 / 4, b), (u0 + x1 / 4, b), (u0 + x1 / 4, a), (u0 + x0 / 4, a)], E.A @ (0, -1, 0), rgb)
     if bottom and proud > .03:

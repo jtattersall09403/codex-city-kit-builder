@@ -75,7 +75,7 @@ def material(name, group):
     g = M / f'{name}_g.png'
     if g.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
-        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .4
+        L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6 if dusk else .4
     return mat
 
 
@@ -124,13 +124,13 @@ sky.sky_type = 'NISHITA'; sky.sun_disc = False
 sky.sun_elevation = radians(4 if dusk else 24); sky.sun_rotation = radians(100)
 sky.air_density = 1.3; sky.dust_density = 1.2
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
-bg.inputs[1].default_value = .10 if dusk else .33
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .3 if dusk else 11; sun.color = (1, .85, .64); sun.angle = .02
+bg.inputs[1].default_value = .85 if dusk else .33
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = .5 if dusk else 11; sun.color = (.8, .7, 1) if dusk else (1, .85, .64); sun.angle = .02
 so = bpy.data.objects.new('sun', sun); S.collection.objects.link(so)
 so.rotation_euler = Vector((-.62, .50, -.52)).to_track_quat('-Z', 'Y').to_euler()
 if not clay:
     for p in json.loads((ROOT / 'lamps.json').read_text()):
-        l = bpy.data.lights.new('l', 'POINT'); l.energy = 60 if dusk else 190; l.color = (1, .56, .22); l.shadow_soft_size = .12
+        l = bpy.data.lights.new('l', 'POINT'); l.energy = 420 if dusk else 190; l.color = (1, .56, .22); l.shadow_soft_size = .12
         o = bpy.data.objects.new('l', l); o.location = p; S.collection.objects.link(o)
 S.render.engine = 'CYCLES'
 S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True
@@ -149,7 +149,7 @@ if not clay:
     t = S.node_tree; t.nodes.clear()
     rl, mx, co_ = t.nodes.new('CompositorNodeRLayers'), t.nodes.new('CompositorNodeMixRGB'), t.nodes.new('CompositorNodeComposite')
     mm = t.nodes.new('CompositorNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .62
-    mx.inputs[2].default_value = (.40, .50, .50, 1) if not dusk else (.05, .07, .10, 1)
+    mx.inputs[2].default_value = (.40, .50, .50, 1) if not dusk else (.13, .13, .22, 1)
     t.links.new(rl.outputs['Mist'], mm.inputs[0]); t.links.new(mm.outputs[0], mx.inputs[0]); t.links.new(rl.outputs['Image'], mx.inputs[1]); t.links.new(mx.outputs[0], co_.inputs[0])
 V = json.loads((HERE / 'ts_views.json').read_text())
 for v in views:

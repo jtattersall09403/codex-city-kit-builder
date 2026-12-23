@@ -1,0 +1,57 @@
+"""The built city and its committed draft agree, and both sit inside the budgets."""
+import json, sys, unittest
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'cities/tsonac/exterior'), str(ROOT / 'kits/core'), str(ROOT / 'kits/arnesian')]
+D = ROOT / 'cities/tsonac/draft'
+read = lambda n: json.loads((D / n).read_text())
+
+
+class Draft(unittest.TestCase):
+    def test_every_reference_has_a_base_and_its_own_id(self):
+        bases = read('bases.json')
+        refs = [json.loads(l) for f in (D / 'refs').glob('*.jsonl') for l in f.read_text().splitlines()]
+        self.assertEqual(len({r['id'] for r in refs}), len(refs))
+        for r in refs:
+            self.assertIn(r['base'].split(':')[1], bases)
+            self.assertEqual(r['cell'], [int(r['x'] // 4096), int(r['y'] // 4096)])
+        self.assertEqual(len(refs), read('counts.json')['references'])
+
+    def test_door_slots_match_the_buildings_list(self):
+        want = {d['id'] for b in json.loads((ROOT / 'cities/tsonac/buildings.json').read_text())['buildings'] for d in b['doors']}
+        got = [d['slot'] for d in read('interactions.json')]
+        self.assertEqual(sorted(got), sorted(want))
+
+    def test_budgets(self):
+        c = read('counts.json')
+        self.assertLess(c['heaviestSquare']['triangles'], 700000)
+        self.assertLess(c['heaviestSquare']['draws'], 2000)
+        self.assertLessEqual(c['lamps']['lights'], 29)
+        self.assertLessEqual(c['lamps']['mostAtOneSpot'], 6)
+        for k, v in c['pieces'].items():
+            self.assertLessEqual(v['shapes'], 10, k)
+            self.assertLess(v['triangles'], 15000, k)
+            if v['triangles'] > 300 and v['area']:
+                self.assertLess(v['triangles'] / v['area'], 45, k)
+        for k, b in read('bases.json').items():
+            self.assertLess(max(b['obnd'][3] - b['obnd'][0], b['obnd'][4] - b['obnd'][1]), (27 if 'Xanmeer' in k else 23) * 70, k)
+
+    def test_every_space_can_be_walked_and_a_market_has_its_pitches(self):
+        for s in read('spaces.json')['spaces']:
+            self.assertTrue(s['ways_in'], s['id'])
+            if s['id'] in ('market', 'quay'):
+                self.assertGreaterEqual(len(s['pitches']), 4)
+
+
+class Built(unittest.TestCase):
+    def test_faces_and_thresholds(self):
+        import ts_build as B, ts_check
+        c = B.city()
+        self.assertEqual(ts_check.winding(c), {})
+        self.assertEqual(ts_check.doors(c), [])
+        n = sum(len(m.arrays()) for m in c.mesh.values())
+        self.assertLess(n, 600)
+
+
+if __name__ == '__main__':
+    unittest.main()
