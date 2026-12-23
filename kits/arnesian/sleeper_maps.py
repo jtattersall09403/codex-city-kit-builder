@@ -584,6 +584,53 @@ def cloth(out, n=1024):
     finish('cloth', out, np.where(skin, crease * .0028 + blot * .003, fold * .006 + weave * .0005), C, .04, 1.5, ao=.4)
 
 
+def hides(out, n=1024):
+    """Two scraped skins side by side, neck down, cut out by alpha: a skin's own outline, smoke at the spine, thin pale flanks, peg holes, a fringe of hair."""
+    C, H, A = np.zeros((n, n, 3), 'f4'), np.zeros((n, n), 'f4'), np.zeros((n, n), bool)
+    big, mid, fine = noise(n, 1.7, 511, 2, 14), noise(n, 1.5, 512, 8, 70), noise(n, .8, 513, 60)
+    # half outline from hind legs to neck: (down, out), both as parts of the skin
+    line = np.array(((.045, 0), (.05, .09), (.035, .20), (.02, .33), (.03, .42), (.075, .45), (.12, .40), (.17, .325), (.25, .30), (.36, .335), (.48, .37), (.58, .355),
+                     (.65, .33), (.69, .37), (.72, .445), (.765, .465), (.80, .43), (.815, .33), (.835, .22), (.88, .15), (.93, .13), (.965, .09), (.975, 0)))
+    w = n // 2
+    for k in range(2):
+        r = np.random.default_rng(520 + k)
+        half = [np.column_stack((line[:, 0] + r.normal(0, .007, len(line)), line[:, 1] * r.uniform(.93, 1.03, len(line)))) for _ in (0, 1)]
+        t = np.linspace(0, len(line) - 1, 160)
+        def smooth(q):
+            q = np.column_stack([np.interp(t, np.arange(len(line)), q[:, j]) for j in (0, 1)])
+            return nd.gaussian_filter1d(q, 3.2, axis=0, mode='nearest')
+        a, b = map(smooth, half)
+        im = Image.new('L', (w * 2, n * 2))
+        ImageDraw.Draw(im).polygon([((.5 + x) * w * 2, y * n * 2) for y, x in a] + [((.5 - x) * w * 2, y * n * 2) for y, x in b[::-1]], fill=255)
+        m = np.asarray(im.resize((w, n), Image.LANCZOS), 'f4') / 255
+        s = (slice(None), slice(k * w, k * w + w))
+        ragged = nd.gaussian_filter(m, 5) + .10 * mid[s] + .06 * fine[s] > .5
+        ragged, _ = nd.label(ragged)
+        ragged = ragged == ragged[n // 2, w // 2]
+        y, x = np.mgrid[0:n, 0:w]
+        y, x = y / n, x / w - .5
+        d = nd.distance_transform_edt(ragged) / n                         # from the edge, in skin lengths
+        spine = np.exp(-(np.abs(x + .012 * big[s]) / .055) ** 1.3) * step(.05, .15, y)
+        ribs = np.sin((y * 34 + abs(x) * 9 + .5 * big[s])) * np.exp(-((y - .47) / .17) ** 2) * step(.05, .12, abs(x)) * (1 - step(.24, .32, abs(x)))
+        flank = np.exp(-((abs(x) - .24) / .07) ** 2) * np.exp(-((y - .42) / .2) ** 2)
+        base = np.array((158, 116, 74.)) if k == 0 else np.array((142, 110, 80.))
+        c = base * (1 + .16 * big[s] + .13 * mid[s] + .06 * fine[s] + .06 * ribs)[..., None]
+        c = mix(c, np.array((74, 47, 29.)), sat(.80 * spine + .22 * step(.4, 1.5, big[s])))
+        c = mix(c, np.array((205, 172, 122.)), sat(.55 * flank * (1 + .5 * mid[s])))
+        edge = 1 - step(.0, .020, d)
+        c = mix(c, np.array((66, 44, 28.)) * (1 + .3 * fine[s])[..., None], sat(edge * .85))         # hair left at the rim
+        h = .010 * (1 - np.exp(-d / .012)) * -1 + .004 * ribs + .003 * mid[s] + .0008 * fine[s] + .006 * spine
+        for py, px in ((.04, .36), (.055, -.36), (.745, .42), (.75, -.42), (.13, .36), (.13, -.36), (.50, .345), (.50, -.345), (.95, .06), (.95, -.06)):
+            q = np.hypot((x - px) * .5, y - py)
+            h -= .006 * np.exp(-(q / .010) ** 2)
+            c = mix(c, np.array((38, 26, 18.)), np.exp(-(q / .0055) ** 4) * .9)
+            c = c * (1 + .14 * np.exp(-(q / .03) ** 2))[..., None]
+        C[s], H[s], A[s] = c, h, ragged
+    idx = nd.distance_transform_edt(~A, return_distances=False, return_indices=True)
+    finish('hide', out, H[idx[0], idx[1]], C[idx[0], idx[1]], .10, 1.7, ao=.5)
+    Image.fromarray(np.dstack((np.asarray(Image.open(out / 'hide.png').convert('RGB')), A.astype('u1') * 255))).save(out / 'hide.png')
+
+
 def glow(out, n=256):
     y, x = np.mgrid[0:n, 0:n] / n
     g = 7
@@ -767,7 +814,7 @@ def metal(out, n=512):
     finish('metal', out, h, _srgb(c), .1 + .8 * shine, span, ao=.4)
 
 
-ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, glow=glow, soil=soil)
+ALL = dict(metal=metal, months=months, **{q: partial(quarry, q) for q in ('wall', 'wallwet', 'flags')}, roof=partial(quarry, 'roof', n=1024), trim=trim, carve=carve, wood=wood, vine=vine, cloth=cloth, hide=hides, glow=glow, soil=soil)
 
 
 def bake(out, only=None):

@@ -41,10 +41,10 @@ def material(name, group):
     if clay:
         mul.inputs[6].default_value = (.55, .53, .5, 1)
         b.inputs['Roughness'].default_value = .9
-    if file.exists() and not (clay and name not in ('vine', 'leaf', 'blade')):
+    if file.exists() and not (clay and name not in ('vine', 'hide', 'leaf', 'blade')):
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(file))
         L.new(t.outputs[0], mul.inputs[6])
-        if name in ('vine', 'leaf', 'blade'):
+        if name in ('vine', 'hide', 'leaf', 'blade'):
             c = N.new('ShaderNodeMath'); c.operation = 'GREATER_THAN'; c.inputs[1].default_value = .5
             L.new(t.outputs[1], c.inputs[0]); L.new(c.outputs[0], b.inputs['Alpha'])
             b.inputs['Transmission Weight'].default_value = 0
@@ -69,7 +69,7 @@ def material(name, group):
         inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; L.new(s.outputs[1], inv.inputs[1])
         c = N.new('ShaderNodeCombineColor'); L.new(s.outputs[0], c.inputs[0]); L.new(inv.outputs[0], c.inputs[1]); L.new(s.outputs[2], c.inputs[2])
         n = N.new('ShaderNodeNormalMap'); n.uv_map = 'UV'; L.new(c.outputs[0], n.inputs['Color']); L.new(n.outputs[0], b.inputs['Normal'])
-        if name == 'vine':          # a leaf is lit from whichever side it is seen
+        if name in ('vine', 'hide'):          # a leaf is lit from whichever side it is seen
             ge = N.new('ShaderNodeNewGeometry'); dt = N.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; sg = N.new('ShaderNodeMath'); sg.operation = 'SIGN'; sc = N.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'
             L.new(n.outputs[0], dt.inputs[0]); L.new(ge.outputs['Incoming'], dt.inputs[1]); L.new(dt.outputs['Value'], sg.inputs[0]); L.new(n.outputs[0], sc.inputs[0]); L.new(sg.outputs[0], sc.inputs['Scale']); L.new(sc.outputs[0], b.inputs['Normal'])
         # specular strength in alpha: wet stone is smoother

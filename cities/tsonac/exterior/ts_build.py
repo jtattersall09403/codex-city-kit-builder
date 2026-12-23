@@ -529,7 +529,7 @@ def roof_tank(city, m, o, A, L, W):
     city.reserve.append(dict(kind='water', pos=(o + Z * .50).round(3).tolist(), size=size.round(2).tolist(), note='a rain cistern on a roof'))
 
 
-def drying_line(m, o, A, L):
+def drying_line(m, o, A, L, skins):
     """Two poles and a rope of skins or cloth drying."""
     if m.lod:
         return
@@ -541,7 +541,7 @@ def drying_line(m, o, A, L):
     for p, q in zip(P, P[1:]):
         K.pole(m, p, q, .015, 3, 'rope', rgb=(1, 1, 1))
         if m.r.random() < .85:
-            hide(m, (p + q) / 2 + Z * .02, A[:, 0], A[:, 1], min(.8, L / 4), m.r.uniform(1.0, 1.4))
+            hide(m, (p + q) / 2 + Z * .02, A[:, 0], A[:, 1], min(.8, L / 4), m.r.uniform(1.0, 1.4), skins)
 
 
 def on_roof(city, m, name, r, R, v):
@@ -583,7 +583,7 @@ def on_roof(city, m, name, r, R, v):
         elif kind == 'tank':
             roof_tank(city, m, o, A, L, W)
         elif kind == 'line':
-            drying_line(m, o, A, L)
+            drying_line(m, o, A, L, name in ('SmokeHouse', 'QuayHouse', 'FruitReturn'))     # homes dry their cloth
         elif kind == 'hatch':
             for j, h in enumerate((.55, .55)):
                 m.block('trim', o + Z * j * .55, A, (L - .08 * j, W - .08 * j, h), STONE2 if j else STONE1, .04, .015, 'd')
@@ -968,7 +968,8 @@ def hist_ring(city):
             N4 = [(*p, 0), (*q, 0), (*q, 0), (*p, 0)]
             m.poly('trim', [(*(p * r), z), (*(q * r), z), (*(q * r), zt - .13), (*(p * r), zt - .13)], [(i * u, b), ((i + 1) * u, b), ((i + 1) * u, a), (i * u, a)], N4, col)
             m.poly('trim', [(*(p * lip), zt - .13), (*(q * lip), zt - .13), (*(q * lip), zt - .02), (*(p * lip), zt - .02)], [(i * u, c1), ((i + 1) * u, c1), ((i + 1) * u, c1 - .03), (i * u, c1 - .03)], N4, col)
-            m.poly('trim', [(*(p * lip), zt - .02), (*(q * lip), zt - .02), (*(q * nxt), zt), (*(p * nxt), zt)], [(i * u, c1), ((i + 1) * u, c1), ((i + 1) * u, c0), (i * u, c0)], (0, 0, 1), col)
+            T4 = np.array([(*(p * lip), zt - .02), (*(q * lip), zt - .02), (*(q * nxt), zt), (*(p * nxt), zt)])
+            m.poly('roof', T4, T4[:, :2] / 4 + .37 * j, (0, 0, 1), col)         # rubbed slabs, as on the roofs
         for i in range(8):
             t = 2 * pi * (i + .5) / 8
             m.hit(((r + nxt) / 2 * cos(t), (r + nxt) / 2 * sin(t), z + step / 2), (r - nxt + .15, 2 * r * sin(pi / 8), step), yaw=t)
@@ -1276,31 +1277,35 @@ def yard_stone(city):
         m.hit(o + Z * 1.05, (1.4, .8, 2.1), axes=A)
 
 
-def hide(m, o, d, n, w, h):
-    """A scraped skin pegged by its hind legs: a skin's outline, a dark spine, edges that curl."""
-    #        down  half width  how far the edge hangs back
-    rows = ((-.02, .50), (.10, .34), (.24, .40), (.50, .43), (.66, .33), (.76, .47), (.85, .30), (1.0, .13))
-    if m.lod:
-        rows = rows[::3] + rows[-1:]
-    t = np.array((1.06, .96, .84)) * m.r.uniform(.72, 1.2)
-    lean, bow = m.r.uniform(-.05, .05), m.r.uniform(.10, .20) * m.r.choice((-1, 1))
-    v0, v1, u0 = .69, .98, m.r.random()
-    P, C, UV = [], [], []
-    for v, x in rows:
-        a, b = (x * w * m.r.uniform(.88, 1.1) for _ in (0, 1))
-        belly = bow * sin(pi * min(1, max(0, v)))
-        z = -v * h
-        P.append([o - d * a + Z * (z + (0 if v > 0 else .05)) + n * (belly * .2 + lean * v), o + Z * (z - (.10 if v < 0 else 0)) + n * (belly + lean * v), o + d * b + Z * (z + (0 if v > 0 else .05)) + n * (belly * .2 + lean * v)])
-        C.append([t * .98, t * (.50 if .1 < v < .95 else .62), t * .98])
-        UV.append([(u0 - a / 1.5, v0 + (v1 - v0) * max(v, 0)), (u0, v0 + (v1 - v0) * max(v, 0)), (u0 + b / 1.5, v0 + (v1 - v0) * max(v, 0))])
-    for i in range(len(rows) - 1):
-        for j in (0, 1):
-            q = [P[i + 1][j], P[i + 1][j + 1], P[i][j + 1], P[i][j]]
-            uv = [UV[i + 1][j], UV[i + 1][j + 1], UV[i][j + 1], UV[i][j]]
-            c = np.array([C[i + 1][j], C[i + 1][j + 1], C[i][j + 1], C[i][j]])
-            f = np.cross(q[1] - q[0], q[2] - q[0]); f /= np.linalg.norm(f)
-            m.poly('cloth', q, uv, f, c)
-            m.poly('cloth', q[::-1], uv[::-1], -f, c[::-1] * .86)
+def hide(m, o, d, n, w, h, skin=True):
+    """A scraped skin pegged by its hind legs: one softly hanging sheet, the skin's outline in its picture. Lit smooth; the sheet is two-sided. With skin off, a length of washed cloth."""
+    r = m.r
+    nu, nv = (1, 1) if m.lod else (4, 5)
+    w *= 1.12
+    k, flip = r.choice((0, .5)), r.random() < .5
+    t = np.array((1.04, .97, .90)) * r.uniform(.78, 1.12)
+    side, lean, swing, ph = r.choice((-1, 1)), r.uniform(-.05, .05), r.uniform(-.06, .06), r.uniform(0, 6.28)
+    def at(u, v):            # u across from -1 to 1, v down from 0 to 1
+        hung = 1 - .10 * v * u * u                                   # the flanks draw in below the pegs
+        z = .05 - h * v - .07 * (1 - u * u) * (1 - v) ** 2           # the back sags between its two pegs
+        out = side * .17 * sin(pi * min(1, v * 1.08)) * (1 - .75 * u * u) + .035 * sin(3.1 * u + ph) * (.3 + v) + lean * v - side * .10 * max(0, v - .6) * u * u * 2
+        return o + d * (u * w * .5 * hung + swing * v) + Z * z + n * out
+    G = np.array([[at(-1 + 2 * i / nu, j / nv) for i in range(nu + 1)] for j in range(nv + 1)])
+    N = np.cross(np.gradient(G, axis=1), -np.gradient(G, axis=0))
+    N /= np.linalg.norm(N, axis=2, keepdims=True)
+    for j in range(nv):
+        for i in range(nu):
+            I = ((j + 1, i), (j + 1, i + 1), (j, i + 1), (j, i))
+            p = np.array([G[a] for a in I]); q = np.array([N[a] for a in I])
+            f = np.cross(p[1] - p[0], p[2] - p[0])
+            uv = [(k + .5 * ((1 - b / nu) if flip else b / nu), a / nv) for a, b in I]
+            q = q if (q @ f).sum() > 0 else -q
+            if skin:
+                m.poly('hide', p, uv, q, np.array([t] * 4))
+            else:
+                uv = [(b / nu * w / 1.5, k * .667 + .01 + .31 * a / nv) for a, b in I]
+                m.poly('cloth', p, uv, q, np.array([t] * 4))
+                m.poly('cloth', p[::-1], uv[::-1], -q[::-1], np.array([t * .86] * 4))
 
 
 def hide_frame(city, name, a, b, z, seed=0):
@@ -1355,6 +1360,11 @@ def links(city):
         m.floor('wood', box(*r), v['z0'], 2., rgb=.6, down=True)
         m.hit(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, (v['z0'] + v['z1']) / 2), (r[2] - r[0], r[3] - r[1], v['z1'] - v['z0']))
         roof(m, r, v['z1'], inner=False, posts=False)
+        for h in v['hosts']:            # a window this room is built against is not lit
+            t = city.mesh[h].tri
+            if 'glow' in t:
+                blind = lambda q: (lambda c: r[0] < c[0] < r[2] and r[1] - .1 < c[1] < r[3] + .1 and v['z0'] - .5 < c[2] < v['z1'] + .8)(q[..., :3].mean((0, 1)) + q[0, 0, 3:6] * .75)
+                t['glow'] = [q for q in t['glow'] if not blind(np.asarray(q))]
 
 
 import ts_street     # noqa: E402  it builds with the helpers above

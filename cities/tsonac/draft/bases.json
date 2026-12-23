@@ -18,10 +18,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoListeningRoom.nif",
 "obnd": [
 -371,
--339,
+-336,
 -163,
-371,
-338,
+370,
+339,
 470
 ]
 },
@@ -56,8 +56,8 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoMarketHomes.nif",
 "obnd": [
--594,
--338,
+-595,
+-339,
 -263,
 674,
 339,
@@ -225,10 +225,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoSmokeHouse.nif",
 "obnd": [
--371,
+-370,
 -418,
 -267,
-371,
+370,
 338,
 616
 ]
@@ -291,10 +291,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoQuayHouse.nif",
 "obnd": [
 -498,
--400,
+-404,
 -35,
-499,
-402,
+498,
+403,
 674
 ]
 },
@@ -317,9 +317,9 @@
 "model": "Argonia\\Tsonac\\ARGTsoFruitReturn.nif",
 "obnd": [
 -499,
--371,
+-368,
 -35,
-499,
+498,
 370,
 490
 ]

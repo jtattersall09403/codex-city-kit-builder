@@ -32,7 +32,7 @@ def tight(c, best=45):
     """The best planes that hold: every level or rising line from a plane meets stone or a shut door (three lines in 4,320 may slip a joint)."""
     from embreex import rtcore_scene as rs
     from embreex.mesh_construction import TriangleMesh
-    tri = [v[:, :, :3] for n, m in c.mesh.items() if n != 'Leaf' for q, v in m.arrays().items() if q not in ('vine', 'cloth')]
+    tri = [v[:, :, :3] for n, m in c.mesh.items() if n != 'Leaf' for q, v in m.arrays().items() if q not in ('vine', 'cloth', 'hide')]
     for d in c.doors:                   # a shut door stops a line of sight
         a, b = np.array((np.cos(d['yaw']), np.sin(d['yaw']), 0)), np.array((0, 0, 1.))
         w, h = (d['size'][0], d['size'][1]) if d.get('double') else B.K.LEAF[:2]

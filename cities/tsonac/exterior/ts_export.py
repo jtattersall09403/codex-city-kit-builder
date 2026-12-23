@@ -31,7 +31,7 @@ CELL, UNIT, NS = 4096, 70., 'tsonac'
 FOLDER = 'Argonia\\Tsonac'
 GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
 LOOKS = dict(wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
-             roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'),
+             roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'), hide=dict(gloss=18, spec=.2, cutout=True, solid='cloth'),
              glow=dict(gloss=30, spec=.3, glow=1.1), soil=dict(gloss=18, spec=.2, solid='dirt'))
 
 
@@ -235,7 +235,7 @@ def main(out=None):
         key = 'ARGTso' + k.replace('_', ''); bd = bases[key]['obnd']
         if max(bd[3] - bd[0], bd[4] - bd[1], bd[5] - bd[2]) <= 512:
             continue
-        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'glow', 'wood')} or F[k][1]
+        a = {m: v for m, v in F[k][1].items() if m not in ('vine', 'cloth', 'hide', 'glow', 'wood')} or F[k][1]
         if a:
             lodmodels.append(dict(path=out / 'LOD/meshes/Argonia/Tsonac' / f'{key}_lod_0.nif', name=key + '_lod_0', far=True, parts=merged(a, o)))
             lod.append(dict(model=bases[key]['model'], lod=f'{FOLDER}\\{key}_lod_0.nif', triangles=int(sum(map(len, a.values())))))

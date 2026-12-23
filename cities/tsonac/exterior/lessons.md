@@ -17,3 +17,6 @@
 | 2026-12-23 | A retaining wall with a gap | A strip 45 cm wide in the plan belonged to nothing | Look for ground no space owns, and close it in the plan | `ts_plan.py`, `BEDS` | None | |
 | 2026-12-23 | Spots for quests that land in a wall | Points typed in by hand | Name a target, then take the nearest ground the walk test proves free | `ts_points.py`, `rows` | 3 seconds | |
 | 2026-12-23 | Which hiding planes really hide | Planes placed by rule. Some could be seen past through a porch | Send 4,320 lines out from each plane, and keep it only if stone stops them | `ts_ground.py`, `tight` | 5 seconds | |
+| 2026-12-23 | A skin or cloth that looks like folded card | Outline cut in the mesh, flat faces | Paint the outline and cut it out by alpha; hang it on a smooth grid of 20 squares | `sleeper_maps.py`, `hides`; `ts_build.py`, `hide` | 40 triangles, one sheet of 1024 | |
+| 2026-12-23 | What is that thing in the picture? | Guessing from the plan | Cast a ray through the pixel and print the piece, its sheet and where it is | `ts_pick.py` | 10 seconds | |
+| 2026-12-23 | Something juts across a stair | Copings laid the full length of each terrace | Cut every coping by the outline of the flights | `ts_build.py`, `xanmeer` | None | |

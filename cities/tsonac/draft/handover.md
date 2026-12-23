@@ -14,7 +14,7 @@ Python 3.12 with numpy, scipy, shapely, embreex, mapbox-earcut and Pillow. A C++
 
 ## Expect
 
-`counts.json` holds every count. In short: 98 models, 27 texture files, 127 placements, 30 door slots with 31 leaves, and one ground patch.
+`counts.json` holds every count. In short: 98 models, 29 texture files, 127 placements, 30 door slots with 31 leaves, and one ground patch.
 
 ## Take it in
 
