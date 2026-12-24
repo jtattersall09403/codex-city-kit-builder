@@ -10,7 +10,8 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | --- | --- | --- |
 | a. Code | Mesh, model writer, sheet packer, corner shade, collision, viewer: `kits/core/lite` | Every kit uses it. A second copy fails the check |
 | b. Recipes | Timber, stone, plaster, metal, straw and rope, tiles, glass, cloth, leaves: `kits/core/sheets` | Every kit uses them with its own settings, so no two walls match |
-| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Take the method, make your own piece |
+| b. Solved coverings | Thatch, reed walls, mats, wattle, boards, shingles, rope, moss and the rest of [solved materials](solved-materials.md): one call each | Call it first, for every surface. A covering laid by hand fails the check |
+| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |
 | d. Family | Parts shared inside one family of kits | Only by the kits of that family |
 | e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |
 | f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree and every loose thing a player takes is held, never made |
@@ -85,15 +86,15 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | none | none | none | none | nothing |
+| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | none | none | none | none | nothing |
-| Thorn, inside | dds, inside, mesh, nif, show | none | masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (2); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | none | none | none | none | nothing |
-| Highwater | collide, dds, inside, mesh, nif, show | none | fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
+| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Ysan | dds, inside, mesh, nif, show | none | cloth, fibre, field | craft | cloth (2); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
+| Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |
-| Fort Thornmoth | none | none | none | none | nothing |
+| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.

@@ -12,6 +12,14 @@ Build the kit first. Put each fix at the lowest level that owns the defect. Make
 
 Before modelling anything, read [Build at Skyrim's cost](docs/cost.md): one page of measured limits, what to do about each, and what the game intake already does for you.
 
+## Solved materials first
+
+The first step for any surface is to call the library's material: `python tools/solved.py list`, [with pictures and costs](docs/solved-materials.md). Thatch, reed walls, mats, wattle, boards, shingles, timber, rope, moss, stone, plaster, tile, rock and metal are solved. Give the call your own shape and your sheet its own colours, and the first thing you lay is the finished thing. Never lay a plain version to improve later. Something the library cannot do is added to the library.
+
+## Furnish each space before you begin the next
+
+A building, a room or an outdoor space is built, furnished, dressed and given its loose things, and then the next one is begun. List the spaces in `cities/<city>/order.json` with the layout. The furniture is placed by what it stands by; the loose things a player can take are the game's own, chosen by you from `python tools/furnished.py held` and written by id. Nothing is drawn, exported, pushed or handed over while a built space stands bare: the tools stop it. Nobody is ever shown a bare room or a stand-in.
+
 ## Studies first
 
 Before modelling a place, look in `cities/<place>/concept/` for the owner's own art, then make its few key [studies](docs/studies.md) with Fal and judge each by [what the owner likes](docs/owner-taste.md). The budget is fixed: three tries for each key study, 8 pictures and 0.50 dollars for a place. A study that stays weak is dropped and that part designed from scratch.
@@ -22,7 +30,7 @@ Read [handing over](docs/handover.md). The cold read is your own: start a reader
 
 ## Delivery order
 
-Use [the work plan](cities/gideon/work.json) and the [review procedure](skills/derive-architecture-kit/references/delivery.md). Reach a measured and visually reviewed 90% on every subject of Level 1, then every subject of Level 2, then every subject of Level 3. Only then work across all three to complete the final checks. Keep earned milestones, current comparisons and verified closure distinct. A change to an unrelated output must leave prior evidence valid. A confirmed regression requires a specific corrective task.
+Use [the work plan](cities/gideon/work.json) and the [review procedure](skills/derive-architecture-kit/references/delivery.md) for Gideon. In every place the materials and coverings come from the library already finished (Level 1), the pieces are made with them at their full quality (Level 2), and the place goes up space by space, each finished before the next (Level 3). A material fault that a review finds is mended in the library, for every place at once. Keep earned milestones, current comparisons and verified closure distinct. A change to an unrelated output must leave prior evidence valid. A confirmed regression requires a specific corrective task.
 
 For a new culture start with [derive-architecture-kit](skills/derive-architecture-kit/SKILL.md). For a new place using the existing traditions start with [build-with-gideon](skills/build-with-gideon/SKILL.md). Both use the same eight technical chapters. Author the complete guide sources in skills/authoring. Run `python tools/refresh_skills.py` before checking in both generated packages. The local archives and receipt live in work/Release and work/Review.
 

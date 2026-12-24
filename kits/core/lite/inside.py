@@ -1,6 +1,21 @@
-"""Look at real built rooms: the lite Stage with a closed, lamp-lit world. Seconds a view."""
+"""Look at real built rooms: the lite Stage with a closed, lamp-lit world. Seconds a view.
+
+    st = Inside(skins, maps); st.piece(...); st.place(...)
+    st.furnish('cities/coldbrine/draft/rooms/Hut')          # every thing of its furnish.json, as plain blocks at its true size and place
+    st.shoot(...)                                           # refuses a room that is not furnished
+
+These are your own working pictures. The pictures people see are drawn on the game's side, with the real pieces in place.
+"""
+import json, sys
+from pathlib import Path
 import numpy as np
 from .show import Stage
+
+
+def _rule():
+    t = str(Path(__file__).resolve().parents[3]/'tools')
+    if t not in sys.path: sys.path.append(t)
+    import furnished; return furnished
 
 
 class Inside(Stage):
@@ -17,3 +32,16 @@ class Inside(Stage):
 
     def lamp(self, at, colour=(1., .62, .30), watts=60., radius=.12, shadow=True):
         L = self.b.data.lights.new('lamp', 'POINT'); L.energy = watts; L.color = colour; L.shadow_soft_size = radius; L.use_shadow = shadow; o = self.b.data.objects.new('lamp', L); o.location = at; self.s.collection.objects.link(o)
+
+    def furnish(self, folder):
+        """The furniture and the goods' own places, as `furnish.json` lays them: blocks, for judging fill, sightlines and ways. Never handed on as a picture."""
+        d = Path(folder); _rule().before_picture(d); from furnish import check; from .mesh import Mesh
+        room = check.check(json.loads((d/'room.json').read_text()), json.loads((d/'furnish.json').read_text()), check.read_solids(d/'solids.json'))[1]; m = Mesh(); self.furnished = d
+        for i, kind, o, a, b in check.shapes(room):
+            o = np.asarray(o, float); o = o[:-1] if np.allclose(o[0], o[-1]) else o; o = o if np.sum(o[:, 0]*np.roll(o[:, 1], -1)-np.roll(o[:, 0], -1)*o[:, 1]) > 0 else o[::-1]; lo, hi = np.column_stack((o, np.full(len(o), a))), np.column_stack((o, np.full(len(o), b)))
+            m.poly('_block', hi); [m.quad('_block', lo[k], lo[(k+1) % len(o)], hi[(k+1) % len(o)], hi[k]) for k in range(len(o))]
+        if m.count: self.skins['_block'] = (1., (.34, .25, .17), 20, .1); self.piece('_furniture', m.merged()); self.place('_furniture')
+
+    def shoot(self, *a, **k):
+        if not getattr(self, 'furnished', None): _rule().before_picture()
+        super().shoot(*a, **k)
