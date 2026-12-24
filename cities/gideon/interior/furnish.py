@@ -7,6 +7,7 @@ sleeping corner, a table with its seats, a wall of stores), told who it is for. 
 """
 import collections
 import json
+import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -35,13 +36,13 @@ WORDS = {                                          # the words the rooms are wri
     'bucket': 'row household .5', 'tub': 'row household .8', 'timber stack': 'row stores 1.6', 'bale': 'row stores .9', 'plant pot': 'row household .5', 'lectern': 'end table', 'easel': 'row household .7',
     'tool rail': 'row tools 1 @1.5', 'pan rail': 'row kitchen 1 @1.5', 'candle rack': 'row household .8 @1.7', 'hanging cloth': 'row clothes 1 @1.6', 'hanging net': 'row tools 1 @1.6'}
 HOLDS = {'store barrel': 'food', 'cupboard': 'kitchen', 'dresser': 'kitchen', 'wardrobe': 'clothes', 'chest of drawers': 'clothes'}
-SMALLER = {'long table': 'square table', 'square table': 'round table', 'round table': 'end table', 'fine square table': 'fine round table', 'narrow table': 'end table', 'desk': 'end table', 'long bench': 'chair', 'chair': 'high stool',
+SMALLER = {'small table': 'saxhleel small table', 'long table': 'square table', 'square table': 'round table', 'round table': 'end table', 'fine square table': 'fine round table', 'narrow table': 'end table', 'desk': 'end table', 'long bench': 'chair', 'chair': 'high stool',
            'fine chair': 'chair', 'armchair': 'fine chair', 'bookcase': 'low shelf', 'mid shelf': 'low shelf', 'low shelf': 'small low shelf', 'small low shelf': 'wall shelf', 'wardrobe': 'chest of drawers', 'chest of drawers': 'night table',
            'cupboard': 'dresser', 'dresser': 'end table', 'end table': 'night table', 'household chest': 'small chest', 'fine chest': 'small chest', 'woven rug': 'small rug', 'tapestry': 'small hanging', 'cloak pegs': 'small hanging',
            'firewood': 'short firewood', 'sack': 'tied sack', 'store barrel': 'wide jar', 'candle stand': 'candle lantern'}      # what stands there where the first does not fit
 ALIKE = {'table': ('table', 'container'), 'store': ('store', 'shelf')}      # an end table does for a table, and it opens
 HANGS = {'cloak pegs': 1.5, 'wall shelf': 1.5, 'tapestry': 1.55, 'wall candle': 1.75, 'shield': 1.7, 'crossed blades': 1.75}       # the middle of a thing on the wall, where it is not 1.6 m
-SETTLED = HERE / 'settled.json'                    # where along its wall each thing was found to fit, written by --settle
+SETTLED = Path(os.environ.get('SETTLED', HERE / 'settled.json'))                    # where along its wall each thing was found to fit, written by --settle
 
 
 def room(fn):
@@ -118,10 +119,10 @@ class Fit:
         self.goods(f'{id}-things', id, goods, amount, meal)
 
     def chest(self, part, why, on=None, along='middle', id='chest'):
-        """The household's one main chest. Nothing lies on its lid, which opens: `on`, what they keep by it, is a short run on the floor beside it."""
-        self.store(id, 'household chest', part, why, along, contents='household', must=True, serves=[self.need])
+        """The household's one main chest. Nothing lies on its lid, which opens: `on`, what they keep by it, hangs on the wall over it, clear of the lid."""
+        self.add(id, 'small chest', 'container', self.by(part, along), why, owner=self.owner, contents='household', lock=0, must=True, serves=[self.need])
         if on:
-            self.row(f'{id}-top', part, 'household', .5, on, 'few')
+            self.row(f'{id}-top', part, 'household', .5, on, 'few', height=1.6)
 
     def shelf(self, id, part, holds, why, kind='kitchen', amount='some', along='middle', height=1.45):
         """A shelf on the wall and what stands on it."""
@@ -286,9 +287,9 @@ def Lodge1():
     f.shelf('bowl-shelf', 'eating side', 'two bowls, two cups, a spare for a guest', 'over the table, out of the damp', amount='few', height=1.55)
     f.store('water', 'tall jar', "boy's tackle", 'he fills it at the landing every morning', .2)
     f.hang('lines', 'flat basket', "boy's tackle", 'his lines are wound round it to dry', .8, 1.5)
-    f.chest('own things', 'by the door, where she can see who goes near it', 'his other shirt, half mended')
+    f.row('own-box', 'own things', 'household', .6, 'a box with a lid that lifts off: her other dress, his winter shirt half mended')
     f.hang('pegs', 'cloak pegs', 'own things', 'her rain cloak and his', height=1.85)
-    f.store('catch-1', 'wide basket', 'bed foot', 'his catch goes to the cookhouse in it', .15)
+    f.store('catch-1', 'wide basket', 'own things', 'his catch goes to the cookhouse in it', .15)
     f.hang('star', 'woven star', 'sleeping side', 'her mother\'s weaving, over the bed', height=1.6)
     f.store('meal', 'wide jar', 'behind the screen', 'root meal, kept from the mice', 'left')
     f.beside('fish', 'lidded basket', 'behind the screen', 'meal', 'right', 'dried fish')
@@ -536,8 +537,8 @@ def Lodge9():
     f.chest('own things', 'by the door', 'a folded cloak')
     f.store('water', 'tall jar', 'water side', 'its level is marked with the hour the last tide turned', .9)
     f.beside('wet', 'wide basket', 'water side', 'water', 'left', 'wet cloths from the morning signals')
-    f.hang('pegs', 'cloak pegs', 'own things', 'the cloak she wears on the shelf outside', height=1.85)
-    f.hang('star', 'woven star', 'sleeping side', 'over the bed', height=1.6)
+    f.hang('pegs', 'cloak pegs', 'sleeping side', 'the cloak she wears on the shelf outside', height=1.85)
+    f.hang('star', 'woven star', 'own things', 'her own, begun and not finished', height=1.6)
     f.hang('hat', 'flat basket', 'water side', 'her hat', .0, 1.5)
     f.hang('tray-2', 'flat basket', 'sealed years', 'cloths are dried on it', height=1.3)
     f.over('chimes', 'wind chimes', 'bed head', 'a west wind holds the tide back an hour', (.6, .6), 1.96)
@@ -617,7 +618,7 @@ def CoastHold():
 
 @room
 def SaltHold():
-    f = Fit('SaltHold', "The hold of a lighter that carries two things: salt up the river and iron with it. Sacks lie level along both sides outside the battens, the better salt is in kegs and a barrel at the two ends, and the iron is by the ladder. "
+    f = Fit('SaltHold', "The hold of a lighter that carries two things: salt up the river and iron with it. Sacks lie level along both sides outside the battens, the better salt is in kegs at the two ends, and the iron is by the ladder. "
             "It is the plainest room in the city, and the evenness of the load is what a visitor sees.", 'Salt lighter')
     f.off = .05
     f.use('aft end', (-2.6, 0, 0), (1.9, 1.2), 'w')
@@ -630,7 +631,8 @@ def SaltHold():
     f.row('kegs', 'aft north', 'stores', .6, 'the better salt in kegs, as many as leave a way past the mast', along=.0)
     f.row('salt-4', 'south side', 'stores', 1.0, 'salt in sacks, as many as opposite', along=.7)
     f.row('iron', 'north side', 'tools', .95, 'iron in bars laid along the boat, low and next to the ladder where it is lifted out first', along=1.)
-    f.store('cask', 'store barrel', 'fore end', 'a full barrel at the bow, to trim her', must=True, serves=[f.need])
+    f.things[0].update(must=True, serves=[f.need])
+    f.row('bow', 'fore end', 'stores', .6, 'kegs at the bow, to trim her')
     f.free.append(dict(id='hull', at='zone:A', why='salt is stowed low, so that the lighter does not roll'))
     return f
 
@@ -874,6 +876,14 @@ def settle(name):
                 if (t.piece['kind'] == 'hung' or hi - w[2] > -.1 and t.piece['kind'] not in ('over', 'rug')) and lo < w[2] + .6 and hi > w[2] - .6 and fc.Laid(t).plan.distance(fc.Point(w[:2])) < (.55 if t.piece['kind'] == 'hung' else .3):
                     bad.append((i, 'it hides a part of a window'))
         hung = [(i, min(q[0] for q in t.layers()), max(q[1] for q in t.layers()), fc.Laid(t).plan) for i, t in room.things.items() if t.piece['kind'] == 'hung' and 'on' not in t.row['put']]
+        for i, t in room.things.items():                   # and there is wall behind all of it, not a post, a rail or the edge of a shelf
+            if t.piece['kind'] == 'hung' and 'on' not in t.row['put']:
+                out = t.way(t.piece.get('front') or '+y')
+                side, lo, hi = np.array([-out[1], out[0]]), min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
+                at = np.array([[*(t.middle() + side * u * t.half(side)), lo + (hi - lo) * v] for u in (-.7, -.35, 0, .35, .7) for v in (.3, .6, .9)])
+                gap = world.cast(at, [*-out, 0])
+                if (gap > t.half(-out) + .3).mean() > .35:
+                    bad.append((i, 'there is no wall behind it'))
         for k, (i, lo, hi, p) in enumerate(hung):          # and nothing hangs in front of another hanging
             bad += [(i, f'it hangs across {j}') for j, a, b, q in hung[:k] if min(hi, b) - max(lo, a) > .04 and p.distance(q) < .1]
         return [q for q in bad if whole or q not in was], room
@@ -1276,6 +1286,10 @@ bed side > small rug : from Rimmen, moth at one corner
 bed side > small hanging : the caravan's flag, kept
 hay and wheels > large crate : tools too big for the house
 hay and wheels > row fuel 1.8 : hay, forked against the wall
+hay and wheels > bale : wool, waiting for the dry road
+hay and wheels > bale : more wool
+hay and wheels > store barrel : axle grease
+hay and wheels > basket : turnips, which are the horse's
 hay and wheels > timber stack : spokes and a shaft, seasoning
 hay and wheels > hanging net : rope and slings
 hay and wheels > ceiling lamp : one lamp for the whole shed
@@ -1381,6 +1395,10 @@ seed chest > row stores 1.2 : last year's seed, not trusted
 drying loft > drying frost mirriam : a day from ready
 drying loft > drying elves ear : two days
 drying loft > hanging basket : flower heads
+loft north > large crate : seed heads between sheets of paper
+loft north > basket : stalks, for kindling
+drying loft > basket : what fell this morning
+drying loft > small barrel : ash, to keep the damp down
 loft north > row stores 2.6 : dried bundles boxed for winter
 loft north > drying elves ear : hung this morning
 loft north > drying frost mirriam : the ones she keeps turning
@@ -1732,6 +1750,9 @@ warded chest > small rug : with a circle woven in it
 warded chest > row household 1.2 : soul gems boxed in wool
 practice floor > straw post : more black than straw
 practice floor > straw post : the new one
+practice floor > large crate : pots to be broken, straw between them
+practice floor > small barrel : lamp oil, moved well back
+practice floor > basket : chalk and rags
 practice floor > row household 1.8 : wet sacks and buckets of sand
 practice floor > tub : water, always full
 walls > tapestry : a swan ship
@@ -1981,10 +2002,18 @@ sword rack > armour stand : light mail
 old nets > row stores 2 : nets in heaps
 old nets > hanging net : left to dry a year ago
 old nets > hanging net : another
+old nets > bale : sailcloth, never opened
+old nets > bale : sailcloth, opened once
+old nets > large crate : anchors too small for any boat now built
+old nets > store barrel : pitch, set hard
 old nets > small barrel : floats
 old nets > large crate : lead weights
 net loft > hanging net : grey with dust
 net loft > hanging net : with the holes half mended
+net loft > large crate : floats, cork and glass
+net loft > bale : netting, new, bought at a bad price
+net loft > small barrel : tar oil
+net loft > basket : shuttles
 net loft > row stores 2.4 : cork, rope and rotten line
 net loft > row tools 1.2 @1.5 : wooden needles
 walls > tapestry : the only thing he bought here
