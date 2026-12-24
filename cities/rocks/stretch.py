@@ -11,6 +11,8 @@ from math import cos, pi, radians, sin
 import numpy as np
 import kit, parts, scene
 from scene import _noise
+sys.path.append(str(scene.ROOT / 'tools'))
+import handover
 
 
 def soft(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
@@ -222,11 +224,11 @@ def edge(c):
     """The great cliff, 60 metres and more, two levels and a cap where the country has them."""
     sea = 'edge' in SEA.get(c, ()); L = Land(c, base=shore() if sea else rolling()); K = L.kind
     if sea: L.water = -.12
-    A = L.chain(['EndLHigh', 'Run10High', 12, 'Run06High', 'OutHigh', 'Run16High', 'InHigh', 'Run06High', -14, 'Run10High', 9, 'EndRHigh'])
+    A = L.chain(['EndLHigh', 'Run10High', 12, 'Run06High', 'OutHigh', 'Run16High', 'InHigh', 'Run10High' if K.stack else 'Run06High', -14, 'Run10High', 9, 'EndRHigh'])
     top = lambda B, runs: L.on(B, runs, 9.8, keep=False); cap = {'Run10High': [('Cap10', 0)], 'Run06High': [('Cap06', 0)], 'Run16High': [('Cap10', 0), ('Cap06', 10)], 'OutHigh': [('CapOut', 0)], 'InHigh': [('CapIn', 0)], 'Stack10': [('Cap10', 0)], 'Stack06': [('Cap06', 0)], 'Stack16': [('Cap06', 0), ('Cap10', 6)], 'StackOut': [('CapOut', 0)], 'StackIn': [('CapIn', 0)]}
     if K.stack:
         L.need('EndLHigh', 'EndRHigh', 'Run10High'); l = L.P['Run10High'].ends[1][0] - L.P['EndLHigh'].ends[1][0]        # the upper level begins and ends over the last whole runs of the lower
-        B = L.on(A, [None, [('EndLHigh', l)], 'Stack06', 'StackOut', 'Stack16', 'StackIn', 'Stack06', [('EndRHigh', 0)], None], 10.)[1:-1]
+        B = L.on(A, [None, [('EndLHigh', l)], 'Stack06', 'StackOut', 'Stack16', 'StackIn', 'Stack10', [('EndRHigh', 0)], None], 10.)[1:-1]
     else: B = A
     if 'cap' in K.has:
         C = top(B, [cap.get(k[0]) for k in B]); a, z = C[0], C[-1]; L.need('CapEndL', 'CapEndR'); l = L.P['CapEndL'].ends[1][0]; r = L.P[z[0]].ends[1][0]
@@ -253,7 +255,7 @@ def bank(c, tag):
     L = Land(c, seed=int(tag), base=lambda X, Y, d: -.55 * soft((-d - .2) / 4.) - .02 * np.clip(-d - 4, 0, 60) + .1 * _noise(np.stack((X, Y, 0 * X), -1), 5, 7, 3) * soft(-d / 3) + .07 * _noise(np.stack((X, Y, 0 * X), -1), 15, 1.7, 3) * soft((-d - .2) / 1.) + .1); L.water = .02
     A = L.chain([*first, f'BankOn{tag}', *has('StepsBank'), *has('Wattle'), f'BankIn{tag}', *has('Logs'), -8, f'BankOn{tag}', f'BankOut{tag}', *has('RampBank'), *has('Laid'), f'BankOn{tag}', *last]); n = [k[0] for k in A]
     for k, i, a, o in (('Boulder12A', 1, 3, 2.5), ('Boulder05A', 1, 5, 1.8), ('Boulder05B', len(A) - 2, 3, 1.6), ('Boulder25A', len(A) - 1, 1, 2.6)):
-        if k in N: L.foot(k, A[i], a, o, sink=.12)
+        if k in N: L.foot(k, A[i], a, o, sink=.03 if '05' in k else .12)
     L.strew(A, (1.1, 2.1), 3., .75); L.tideline(A); own(L, c, 'bank' + tag, A)
     if 'Landing' in N and tag == '15': afloat(L, 'Landing', A[n.index('StepsBank15')], .5, 3.9, 0)
     h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 2.4 + 1.2 * h; near = L.spot(A[1], 6, out + 1.5); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 2.5), L.spot(e, -3, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(e, 3, -2.6))
@@ -327,25 +329,35 @@ def study(c):
     return L
 
 
-def rows(c):
-    """Every piece of the kit side by side, the low ones in front: what there is to choose from. Its pictures are the maker's sheet, no place."""
-    L = Land(c, seed=31); L.levels = [np.array([[x, 900., 0, 0, 1.] for x in (-1., 0, 1.)])]; N = [n for n in L.names if n != 'Landmark'] + ['Landmark'] * ('Landmark' in L.names); L.need(*N); box = {k: L.P[k].bounds() for k in N}
-    high = lambda k: round(float(box[k][1][2]) / 2.2); order = sorted(N, key=lambda k: (k == 'Landmark', high(k), k)); lines, line, x = [], [], 0.
-    for k in order:
-        w = float(box[k][1][0] - box[k][0][0])
-        if line and x + w > (44. if box[k][1][2] < 7 else 34.): lines.append(line); line, x = [], 0.
-        line.append((k, x - float(box[k][0][0]))); x += w + 1.2
-    lines.append(line); y, views, first, y0 = 0., 0, True, 0.
-    for i, line in enumerate(lines):
-        deep = max(float(box[k][1][1] - box[k][0][1]) for k, _ in line); tall = max(float(box[k][1][2]) for k, _ in line); wide = line[-1][1] + float(box[line[-1][0]][1][0]); lo = min(float(box[k][0][1]) for k, _ in line)
-        for k, at in line: L.put(k, at - wide / 2, y - lo, 0.)
-        end = i == len(lines) - 1 or y + deep - y0 > (19. if tall < 7 else 9.); top = tall; y += deep + 2.2 + .55 * (max(float(box[k][1][2]) for k, _ in lines[i + 1]) if i < len(lines) - 1 else 0)
-        if end: views += 1; e = 8. + .30 * (y - y0) + .45 * top; L.view.append(dict(name=f'{c}-rows{views}', eye=(0., y0 - 13. - .1 * top, e), aim=(0., (y0 + y) / 2 - 3, .3 * top), lens=19., size=(1200, 720), spp=8, man=(-23., y0 + 1.))); y += 6.; y0 = y
-    return L
+def large(L):
+    """The pieces of a stretch that tools/handover.py asks to see: {which: (key, '', x, y, z, half its size)} in units."""
+    U = 70.; big = {}
+    for i, (k, at, yaw, s) in enumerate(L.refs):
+        if k not in L.P: continue
+        lo, hi = (np.array(v) for v in L.P[k].bounds()); x, y, z = (lo + hi) / 2 * s; size = float((hi - lo).max()) * s * U
+        if size >= handover.BIG: big[i] = (k, '', (at[0] + x * cos(yaw) - y * sin(yaw)) * U, (at[1] + x * sin(yaw) + y * cos(yaw)) * U, (at[2] + z) * U, size / 2)
+    return big
 
 
-STRETCH = dict(rows=rows, edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes, study=study)
-OF = dict(rows=('rows1', 'rows2', 'rows3', 'rows4', 'rows5'), bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b', 'far'), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
+def whole(L, c, name):
+    """Pictures from further off until every large piece of the stretch stands in one: the lengths side by side as they are used."""
+    big = large(L); saw = lambda eye, aim: set(handover.saw(big, [p * 70. for p in eye], [p * 70. for p in aim])); left = set(big).difference(*[saw(v['eye'], v['aim']) for v in L.view]); E = L.levels[0]; tall = float(E[:, 3].max()); n = 0
+    while left and n < 6:
+        n += 1; best = None
+        for i in range(6, len(E) - 6, 6):
+            for out in (9. + tall, 13. + 1.2 * tall, 18. + 1.4 * tall):
+                for side in (-.7, -.35, 0, .35, .7):
+                    x, y, a = E[i, :3]; o = np.array((sin(a), -cos(a))); f = np.array((cos(a), sin(a))); e = (x, y) + o * out; aim = (x, y) + f * side * out
+                    if min(np.hypot(E[:, 0] - e[0], E[:, 1] - e[1])) < .8 * out or any(np.hypot(r[1][0] - e[0], r[1][1] - e[1]) < 5.5 for r in L.refs): continue
+                    up = max(L.at(*e), getattr(L, 'water', -99)) + 2.2 + .12 * tall; q = len(left & saw((*e, up), (*aim, .4 * tall))) - .02 * out - .3 * abs(side)
+                    if best is None or q > best[0]: best = (q, e, aim, up)
+        if best is None or best[0] < .5: break
+        _, e, aim, up = best; v = dict(name=f'{c}-{name}w{n}', eye=(*map(float, e), float(up)), aim=(*map(float, aim), .4 * tall), lens=20., size=(1200, 720), spp=8, man=next((w['man'] for w in L.view if w['man'] is not None), None)); L.view.append(v); left -= saw(v['eye'], v['aim'])
+    L.unseen = [big[i][0] for i in left]; return L
+
+
+STRETCH = dict(edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes, study=study)
+OF = dict(bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b', 'far'), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
 
 
 def lands(c):
@@ -354,12 +366,12 @@ def lands(c):
         if (k in ('edge', 'foot') and 'cliff' not in K.has) or (k == 'landmark' and c not in kit.countries.LANDMARK): continue
         if k == 'slopes' and c != 'rocks-ridge': continue
         if k[:4] == 'bank' and f'BankOn{k[4:]}' not in kit.names(c): continue
-        out[k] = f
+        out[k] = lambda c, f=f, k=k: whole(f(c), c, k)
     return out
 
 
 if __name__ == '__main__':
     a = [v for v in sys.argv[1:] if v[:2] != '--']; c = a[0]
     for k, f in lands(c).items():                   # a stretch by its name draws all its views, a view by its own only that
-        L = f(c) if len(a) < 2 or k in a[1:] or any(v in OF.get(k, ()) for v in a[1:]) else None
+        L = f(c) if len(a) < 2 or k in a[1:] or any(v in OF.get(k, ()) or v.startswith(k + 'w') for v in a[1:]) else None
         if L and (k in a[1:] or len(a) < 2 or any(v['name'][len(c) + 1:] in a[1:] for v in L.view)): L.draw(() if len(a) < 2 or k in a[1:] else [f'{c}-{v}' for v in a[1:]], '--big' in sys.argv, earth=earth(c, water=getattr(L, 'water', None)))

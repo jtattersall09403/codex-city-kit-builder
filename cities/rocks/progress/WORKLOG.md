@@ -2,6 +2,18 @@
 
 **At 90 or over: 0 of 7 countries (all seven stand; each is at 90 once its own reader has read it).** Brief: `docs/briefs/rocks.md`.
 
+## Where each item stands
+
+| Item | Per cent | Missing against 90 |
+| --- | --- | --- |
+| rocks-mesa | 88 | second look at the cured pictures |
+| banks-mud | 87 | redraw with the cured code, its reading |
+| rocks-black-coast | 86 | redraw, its reading |
+| banks-river | 86 | redraw, its reading |
+| rocks-root-bank | 86 | redraw, its reading |
+| rocks-red-clay | 85 | redraw, its reading |
+| rocks-ridge | 86 | redraw, its reading |
+
 ## The rules that bind this work, checked again before each hand-over
 
 1. A player knows the country from the rock alone. No two kits may be taken for each other in one light.
@@ -47,6 +59,8 @@
 | Two grounds on one sheet | the river's soil and its black stone share one pair | one pair a country |
 | White strips in the river's pictures | stand in for the fall's water, never exported | water is not ours |
 | Studies | seven taken from the lead, 0.357 dollars; this session has no Fal tools and asked for none | `cities/rocks/studies` |
+| Pictures of the large pieces | wide views of each stretch, chosen by the code until every large piece stands in one | a sheet of loose pieces on a lawn showed their open backs, which no place shows |
+| One picture on a long face | between its ends a piece moves its sheet along the beds | one mark came again every 8 metres |
 | Shared sheet | turf, rubble, pebbles, hanging turf, ferns and weed, bark, wattle | one more pair for all seven; its colours are neutral and tinted by vertex colour |
 
 ## Each part, in every country that has it

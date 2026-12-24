@@ -96,11 +96,21 @@ def fan(K, seed, length, high, out, tris=170, blocks=9, size=(.35, 1.1), row=Non
     m.seat = .4; m.high = float(V[:, 2].max()); m.ends = []; return m
 
 
+def grounded(m, level, deep=.18):
+    """What of a small stone lies under `level` goes on down and out to `deep`: on a shore that falls away it still stands in the ground, broad at the foot."""
+    for mat, rows in m.parts.items():
+        low = min(float(P[..., 2].min()) for P, *_ in rows); k = (level + deep) / max(level - low, 1e-3); out = []
+        for P, *r in rows:
+            q = np.clip((level - P[..., 2:]) / max(level - low, 1e-3), 0, 1); out.append((np.concatenate((P[..., :2] * (1 + .55 * q), np.where(q > 0, level - (level - P[..., 2:]) * max(k, 1), P[..., 2:])), -1), *r))
+        m.parts[mat] = out
+    return m
+
+
 def strew(K, seed, w=3.2, d=1.8, count=22):
     """What lies on the ground near any broken face: small stones, a few the size of a head, most of a fist, each sunk in where it stopped."""
     g = np.random.default_rng(seed); m = Mesh()
     for i in range(count):
-        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((20 + 60 * s)), beds=False, joints=0, worn=.22 if not K.earth else .3, sides=8, flat=g.uniform(.5, .8), long=g.uniform(1., 1.6), tint=K.tint, tile=K.tile, sink=.6, grid=32); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
+        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((28 + 60 * s)), beds=False, joints=0, worn=.22 if not K.earth else .3, sides=8, flat=g.uniform(.6, .85), long=g.uniform(1., 1.5), tint=K.tint, tile=K.tile, sink=.6, grid=32); grounded(q, .1 * s); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
     m.far = None; m.seat = .12; m.high = .2; m.ends = []; return m
 
 
@@ -427,7 +437,7 @@ def family(K, only=None):
         if 'cliff' not in K.has: add('StepsBank08', lambda: bank_way(K, s + 154, .8, 'log'))
     if 'hollow' in K.has: add('Hollow', lambda: grown('hollow', hollow(K, s + 160), s + 160))
     add('Strew', lambda: strew(K, s + 165))
-    if 'bank' in K.has: add('StrewWet', lambda: wetted(strew(K, s + 166), .16))      # the same washed out at the edge of water
+    if 'bank' in K.has: add('StrewWet', lambda: wetted(strew(K, s + 166, d=1.0, count=18), .16))      # the same washed out at the edge of water
     for j, (name, f) in enumerate((K.extra or {}).items()): add(name, lambda f=f, j=j: f(K, s + 170 + j))
     return {k: f for k, f in out.items() if k not in K.skip}
 
