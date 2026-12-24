@@ -1,0 +1,199 @@
+"""Solved materials come first. The list, the page made from it, and the check that a kit takes them.
+
+    python tools/solved.py list [WORD]              what is solved, and the call that lays it
+    python tools/solved.py check <city> [--ref R]   every surface comes from the library, or says why not
+    python tools/solved.py page                     writes docs/solved-materials.md
+    python tools/solved.py owe <city> <ref>...       the kits lane only: an older city's present count, which may fall and never rise
+
+The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py` and `cliff.py` over the painters of `kits/core/sheets`; the list is
+`kits/core/solved.json`. `check` finds two things, and `nif.write` asks it before it writes a model:
+
+1. **A row laid by hand.** Your code asks for the thatch, reed, mat, rope or board row of a sheet itself (`stock.v('thatch', ...)`,
+   `rows()['reed']`) instead of giving the sheet to the call that lays it.
+2. **A sheet nobody answers for.** Every sheet your models wear has a row in `cities/<city>/materials.json`:
+
+       {"CbFibre": {"by": "fibre.sheet"},
+        "CbCrust": {"new": "salt crust on a pan's edge", "tried": "cliff.face with a white tint: it breaks like rock, and salt grows in rings",
+                    "since": "2026-12-24", "then": "moss.crust"}}
+
+   `by` is a shared painter your code really calls. `new` says what it is, `tried` which library material you laid first and why it would
+   not do. A new one is moved into the library the day it reads well, and its row becomes `by`; or `only_here` says why no other place
+   could ever want it. One that is older than a day and neither is a fault.
+"""
+import argparse
+import ast
+import datetime
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIST = json.loads((ROOT / 'kits/core/solved.json').read_text())
+OWED = ROOT / 'kits/core/solved_owed.json'
+ROWS = {r: k for k, v in LIST['materials'].items() for r in v['rows']}
+LOOKED = '/research/', '/tests/'
+
+
+def git(*a):
+    return subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True).stdout
+
+
+def row_of(node):
+    """The material whose sheet row a string asks for, or None. 'board0' and f'board{n}' are both the board row."""
+    if isinstance(node, ast.JoinedStr) and node.values and isinstance(node.values[0], ast.Constant):
+        node = node.values[0]
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return ROWS.get(re.sub(r'\d+$', '', node.value))
+    return None
+
+
+def by_hand(text):
+    """[(line, material)] where a file takes a library row to lay it itself."""
+    try:
+        T = ast.parse(text)
+    except SyntaxError:
+        return []
+    out = {}
+    for n in ast.walk(T):
+        a = None
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'v' and n.args:
+            a = n.args[0]
+        elif isinstance(n, ast.Subscript) and re.search(r'(?i)\brows?\b', ast.unparse(n.value)):
+            a = n.slice
+        k = a is not None and row_of(a)
+        if k:
+            out[n.lineno] = k
+    return sorted(out.items())
+
+
+def files(city, ref=None):
+    """{path: text} of a city's Python."""
+    d = f'cities/{city}'
+    if ref:
+        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+
+
+def painters(texts):
+    """The shared painters a city's code really calls."""
+    got = set()
+    for t in texts.values():
+        for p in LIST['painters']:
+            m, f = p.split('.')
+            if m in t and re.search(rf'\b{m}\.{f}\b|from sheets\.{m} import [^\n]*\b{f}\b|from \.*sheets import[^\n]*\b{m}\b[^\0]*\b{f}\(', t):
+                got.add(p)
+    return got
+
+
+def sheets(cost):
+    """The sheets a city's own models wear, by their last name: another city's are its to answer for."""
+    return {s.replace('\\', '/').split('/')[-1]: s for r in cost.values() if isinstance(r, dict) for s in r.get('sheets', ())}
+
+
+def faults(city, texts, said, worn, owed=None, today=None):
+    """Every surface made another way than the library's, as plain sentences."""
+    owed, out = owed or {}, []
+    today = today or datetime.date.today()
+    for f, t in sorted(texts.items()):
+        got = by_hand(t)
+        if len(got) > owed.get('rows', {}).get(f, 0) and not any(q in f for q in LOOKED):
+            for k in dict.fromkeys(k for _, k in got):
+                lines = [str(n) for n, q in got if q == k]
+                out.append(f"{f}:{', '.join(lines[:6])}{' and more' if len(lines) > 6 else ''} lays {k} by hand. Call {' or '.join(LIST['materials'][k]['call'][:2])} (docs/solved-materials.md)")
+    used = painters(texts)
+    for s in sorted(worn):
+        r = said.get(s)
+        if s in owed.get('sheets', ()):
+            continue
+        if r is None:
+            out.append(f'{s}: no row in cities/{city}/materials.json says which library painter made it')
+        elif 'by' in r:
+            if r['by'] not in LIST['painters']:
+                out.append(f"{s}: {r['by']} is no painter of the library")
+            elif r['by'] not in used:
+                out.append(f"{s}: its row says {r['by']}, and no code of {city} calls it")
+        elif len(str(r.get('new', ''))) < 4 or len(str(r.get('tried', ''))) < 25 or not re.fullmatch(r'\d{4}-\d\d-\d\d', str(r.get('since', ''))):
+            out.append(f'{s}: a new material says `new` (what it is), `tried` (which library material you laid first and why it would not do) and `since`')
+        elif not r.get('only_here') and (today - datetime.date.fromisoformat(r['since'])).days > 1:
+            out.append(f"{s}: new since {r['since']} and not yet in the library: move it into kits/core and call it from there, or say in `only_here` why no other place could want it")
+    return out
+
+
+def owed_of(city):
+    return (json.loads(OWED.read_text()) if OWED.is_file() else {}).get(city, {})
+
+
+def check(city, ref=None, worn=None):
+    d = ROOT / 'cities' / city
+    if ref:
+        read = lambda n: json.loads(git('show', f'{ref}:cities/{city}/{n}') or '{}')
+        cost, said = read('draft/cost.json'), read('materials.json')
+    else:
+        read = lambda p: json.loads(p.read_text()) if p.is_file() else {}
+        cost, said = read(d / 'draft/cost.json'), read(d / 'materials.json')
+    return faults(city, files(city, ref), said, sheets(cost) if worn is None else worn, owed_of(city))
+
+
+def before_export(models, looks):
+    """nif.write asks this before it writes: the models of a kit's own city are laid from the library, or nothing is written."""
+    by = {}
+    for q in models:
+        m = re.search(r'cities/([\w-]+)/', Path(q['path']).resolve().as_posix())
+        if m and (ROOT / 'cities' / m[1]).is_dir():
+            by.setdefault(m[1], set()).update(looks.get(k, {}).get('sheet', k).replace('\\', '/').split('/')[-1] for k in q['parts'])
+    bad = [b for city, worn in by.items() for b in check(city, worn=worn)]
+    if bad:
+        raise SystemExit('Nothing is exported while a solved material is made another way:\n  ' + '\n  '.join(bad))
+
+
+def page():
+    o = ['# Solved materials', '', '*Written by `python tools/solved.py page` from `kits/core/solved.json`. Change that, not this page.*', '',
+         '**The first step for any surface is to call one of these.** Each is the best that any city has made, with one call that lays it finished. There is no rough version to put down first and improve later: the first thing you lay is the finished one, in your own colours. Your shapes, colours, wear and patterns are yours, and they are what makes your place unlike the others.', '',
+         '```python', 'from lite import cover, craft', 'from sheets import fibre, wood', "S = fibre.stock('CbFibre')                               # your sheet, painted by fibre.sheet(Fibre(your colours))",
+         "W = craft.Stock('CbWood', wood.rows(), wood.METRES)      # painted by wood.timber(Wood(your timber))", 'cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)', '```', '',
+         '| | Material | Call | Painter | Cost | From |', '| --- | --- | --- | --- | --- | --- |']
+    for k, v in LIST['materials'].items():
+        o.append(f"| ![{k}]({v['picture']}) | **{k}**<br>{v['what']} | `{v['say']}` | `{v['paint']}` | {v['cost']} | {v['from']} |")
+    o += ['', '## Your list', '', 'Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.', '',
+          '## When the library has nothing that will do', '', '1. Lay the nearest library material first and look at it on your piece.', '2. If a setting is missing, add the setting to the library, for everyone, in a small push to main.',
+          "3. If it is truly another material, make it and give it a row with `new`, `tried` and `since`. `tried` says which library material you laid and what was wrong with it.", '4. The day it reads well, move it into the library with a row in `kits/core/solved.json` and a picture, and call it from there. A material no other place could want stays with you, with the reason in `only_here`.', '',
+          '## Cities from before 25 December 2026', '', '`kits/core/solved_owed.json` counts what the older cities still lay by hand. A count may fall and never rise, and nothing there is remade for its own sake. When you mend such a piece for another reason, call the library then.', '']
+    return '\n'.join(o)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('do', choices=('list', 'check', 'page', 'owe'))
+    p.add_argument('what', nargs='?', default='')
+    p.add_argument('at', nargs='*')
+    p.add_argument('--ref')
+    a = p.parse_args(argv)
+    if a.do == 'list':
+        for k, v in LIST['materials'].items():
+            if a.what.lower() in f"{k} {v['what']}".lower():
+                print(f"{k}: {v['what']}\n    {v['say']}\n    painted by {v['paint']}; {v['cost']}")
+    elif a.do == 'page':
+        (ROOT / 'docs/solved-materials.md').write_text(page())
+    elif a.do == 'owe':
+        all_, rows, worn = json.loads(OWED.read_text()) if OWED.is_file() else {}, {}, set()
+        for r in a.at:                                      # an outside and its insides are two branches of one city
+            for f, t in files(a.what, r).items():
+                if n := len(by_hand(t)):
+                    rows[f] = max(n, rows.get(f, 0))
+            for f in git('ls-tree', '-r', '--name-only', r, f'cities/{a.what}').splitlines():
+                if f.endswith('/cost.json'):
+                    worn |= set(sheets(json.loads(git('show', f'{r}:{f}'))))
+        all_[a.what] = dict(rows=rows, sheets=sorted(worn))
+        OWED.write_text(json.dumps(all_, indent=1, sort_keys=True) + '\n')
+        print(a.what, sum(all_[a.what]['rows'].values()), 'by hand,', len(all_[a.what]['sheets']), 'sheets')
+    else:
+        bad = check(a.what, a.ref)
+        print('\n'.join(bad) or f'{a.what}: every surface comes from the library or says why not')
+        return bool(bad)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
