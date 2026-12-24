@@ -21,11 +21,12 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 
 | | Outside | Rooms |
 | --- | --- | --- |
-| Placements | 209, and 21 dressed things in `draft/outdoors` | 224 in four cells |
-| Models | 84, and 46 far models | 118, and each cell's shell |
-| Triangles | 148,733 | 142,613 in all; 59,000 to 63,000 a cell |
+| Placements | 209, and 21 dressed things in `draft/outdoors` | 225 in four cells |
+| Models | 84, and 46 far models | 119 |
+| Triangles | 148,733 | 146,601 in all; 60,000 to 67,000 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
+| Model files in `work/Thornmoth/Data` | 203 in all, far models among them | |
 | Collision | 316 boxes, 128 hulls | 190 boxes |
 | Lamps | 12 and the forge fire; 8 cast light | 18, one light a fixture |
 | Rooms | | 5 in 4 cells: the captain's house and the room over the gate share `MothCaptain` |
@@ -71,8 +72,6 @@ The wall's outer foot, the yard at 10.29, the outlines, floors and door ids of t
 
 Every part has one picture in [progress/pictures](progress/pictures), and what the readers said of each is in `draft/seen.json`.
 
-READ_LINE
-
 ## Left at 90
 
 Small faults, none of them broken:
@@ -80,5 +79,7 @@ Small faults, none of them broken:
 LEFT_LIST
 
 ## Not checked here
+
+The made models are not on a branch `export/fort-thornmoth` (`tools/export.py`, new on main today): this session's brief gives it one branch. The commands above make them again.
 
 Nothing has been loaded in the game: collision, the ways of people, doors in both directions, light and frame time are for the intake to see. The pictures are the preview's.

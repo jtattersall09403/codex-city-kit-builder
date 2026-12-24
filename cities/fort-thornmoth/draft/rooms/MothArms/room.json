@@ -359,8 +359,8 @@
     -1.5708
    ],
    "extent": [
-    1.544,
-    0.469,
+    1.549,
+    0.471,
     1.88
    ],
    "note": "helmets, straps and arrow heads by number"
@@ -455,8 +455,8 @@
     -0.0
    ],
    "extent": [
-    1.544,
-    0.469,
+    1.549,
+    0.471,
     1.88
    ],
    "note": "stores counted in the Legion's day and never since"
@@ -465,14 +465,14 @@
    "id": "spot-spears-b",
    "role": "spot",
    "position": [
-    3.05,
+    3.0,
     -2.68,
     0.0,
     -0.0
    ],
    "extent": [
-    1.32,
-    0.33,
+    1.349,
+    0.359,
     2.221
    ],
    "note": "spears that have been mended"
@@ -481,14 +481,14 @@
    "id": "spot-swords-c",
    "role": "spot",
    "position": [
-    4.35,
+    4.34,
     -2.68,
     0.0,
     -0.0
    ],
    "extent": [
-    1.32,
-    0.33,
+    1.349,
+    0.359,
     2.221
    ],
    "note": "the long ones are for boar"
@@ -540,6 +540,70 @@
     0.743
    ],
    "note": "more of the rope"
+  },
+  {
+   "id": "spot-keg-s",
+   "role": "spot",
+   "position": [
+    5.14,
+    -0.95,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.713,
+    0.702,
+    0.985
+   ],
+   "note": "lamp oil, under the stair"
+  },
+  {
+   "id": "spot-sack-s",
+   "role": "spot",
+   "position": [
+    5.1,
+    -1.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.666
+   ],
+   "note": "rags for the blades"
+  },
+  {
+   "id": "spot-sack-t",
+   "role": "spot",
+   "position": [
+    5.2,
+    -2.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.666
+   ],
+   "note": "more rags"
+  },
+  {
+   "id": "spot-basket-s",
+   "role": "spot",
+   "position": [
+    5.33,
+    -2.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.43,
+    0.442,
+    0.268
+   ],
+   "note": "broken buckles"
   },
   {
    "id": "spot-wheel",
@@ -1070,9 +1134,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.595,
+    5.581,
     -0.051,
-    3.887
+    3.885
    ],
    "yaw": -1.57079,
    "scale": 1.0,
@@ -1250,8 +1314,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.415,
-    -1.295,
+    -5.416,
+    -1.293,
     -0.003
    ],
    "yaw": 1.5708,
@@ -1265,8 +1329,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.445,
-    -2.715,
+    1.443,
+    -2.716,
     -0.002
    ],
    "yaw": -3.14159,
@@ -1590,8 +1654,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.05,
-    -2.695,
+    3.0,
+    -2.681,
     -0.008
    ],
    "yaw": -3.14159,
@@ -1635,8 +1699,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.35,
-    -2.695,
+    4.34,
+    -2.681,
     -0.001
    ],
    "yaw": -3.14159,
@@ -1985,8 +2049,8 @@
   ]
  },
  "cost": {
-  "triangles": 59991,
-  "draws": 109,
+  "triangles": 63362,
+  "draws": 108,
   "placed": 46,
   "models": 38,
   "sheets": [

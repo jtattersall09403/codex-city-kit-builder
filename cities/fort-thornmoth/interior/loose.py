@@ -10,9 +10,9 @@ def book(col=RUST, open_=False):
     slabbed(m, [V3(-.09, -.12, 0), V3(.09, -.12, 0), V3(.09, .12, 0), V3(-.09, .12, 0)], .040, 'reed' if False else 'wares', 1.) if False else None
     from lite.mesh import Mesh as M; blockstone(m, (0, 0, .006), (.165, .225, .032), 0, 'ashlar', BONE*1.5, 1, .003); craft.member(m, V3(0, -.12, .003), V3(0, .12, .003), .18, .006, SPAR, 'edge', col=col*1.1, arris=0); craft.member(m, V3(0, -.12, .041), V3(0, .12, .041), .18, .006, SPAR, 'edge', col=col*1.5, arris=0); craft.member(m, V3(-.088, -.12, .022), V3(-.088, .12, .022), .008, .042, SPAR, 'edge', col=col*1.4, arris=0); return m
 def books(n=3): m = Mesh(); z = 0; [m.add(book((RUST, GREEN, SLATE)[i % 3]), (.01*i, 0, i*.046), .2*i-.2) for i in range(n)]; return m
-def bowl(k='earth'): m = Mesh(); wares.turn(m, k, (0, 0, 0), [(.05, 0), (.10, .035), (.115, .07), (.10, .062), (.05, .02), (0, .018)], 20, .5, [.6, .9, 1.05, .7, .5, .5]); return m
-def cup(): m = Mesh(); wares.turn(m, 'boards', (0, 0, 0), [(.042, 0), (.046, .06), (.044, .12), (.036, .118), (.034, .03), (0, .028)], 9, .5, [.6, .85, 1., .6, .4, .4]); wares.turn(m, 'iron', (0, 0, .085), [(.0475, -.008), (.0475, .008)], 9); return m
-def jug(k='sea'): m = Mesh(); wares.turn(m, k, (0, 0, 0), [(.06, 0), (.10, .07), (.095, .15), (.05, .22), (.055, .27), (.045, .268), (.035, .2), (0, .19)], 11, .5, [.6, .95, 1., .9, 1.05, .5, .3, .2]); [wares.pole(m, a, b, .010, k, 4) for a, b in (((.05, 0, .25), (.115, 0, .20)), ((.115, 0, .20), (.09, 0, .11)))]; return m
+def bowl(k='earth'): m = Mesh(); wares.turn(m, k, (0, 0, 0), [(.05, 0), (.10, .035), (.115, .07), (.10, .062), (.05, .02), (0, .018)], 12, .5, [.6, .9, 1.05, .7, .5, .5]); return m
+def cup(): m = Mesh(); wares.turn(m, 'boards', (0, 0, 0), [(.042, 0), (.046, .06), (.044, .12), (.036, .118), (.034, .03), (0, .028)], 12, .5, [.6, .85, 1., .6, .4, .4]); wares.turn(m, 'iron', (0, 0, .085), [(.0475, -.008), (.0475, .008)], 12); return m
+def jug(k='sea'): m = Mesh(); wares.turn(m, k, (0, 0, 0), [(.06, 0), (.10, .07), (.095, .15), (.05, .22), (.055, .27), (.045, .268), (.035, .2), (0, .19)], 12, .5, [.6, .95, 1., .9, 1.05, .5, .3, .2]); [wares.pole(m, a, b, .010, k, 4) for a, b in (((.05, 0, .25), (.115, 0, .20)), ((.115, 0, .20), (.09, 0, .11)))]; return m
 def bread(): m = Mesh(); A = np.linspace(0, math.tau, 10); G = np.array([[V3(.13*q*math.cos(a), .085*q*math.sin(a), z) for a in A] for q, z in ((.85, 0), (1, .03), (.8, .07), (.35, .09), (0, .092))]); m.grid('wares', G, wares.band('sack', (A*.05)[None], np.linspace(.3, .6, 5)[:, None]), np.array([.85, .55, .3])*1.1, True, False); return m
 def sword(): m = Mesh(); s = Mesh(); blade(s, (0, 0, .62), .62, 1.5); T = s.merged(); [m.tris(k, np.stack([v[0][..., 2]-.35, v[0][..., 0], v[0][..., 1]+.012], -1).reshape(-1, 3, 3), v[1].reshape(-1, 3, 2), v[2].reshape(-1, 3, 3)) for k, v in T.items()]; return m
 def knife(): m = Mesh(); craft.member(m, V3(-.02, 0, .008), V3(.13, 0, .008), .025, .006, IRON, 'strap', col=1.5, taper=.3); trunk(m, V3(-.12, 0, .010), V3(-.02, 0, .010), .011, .011, .8, 5); return m
@@ -22,7 +22,7 @@ def scales(): m = Mesh(); iron(m, (0, 0, 0), (0, 0, .34), .014, .014, 1.3, 1); i
 def paper(n=3): m = Mesh(); g = np.random.default_rng(n); [m.quad('wares', *[V3(*(turn2_(q, a)), .003+i*.002) for q in ((-.10, -.14), (.10, -.14), (.10, .14), (-.10, .14))], wares.band('sack', np.array([0, .2, .2, 0]), np.array([.5, .5, .8, .8])), BONE*1.2) for i in range(n) for a in [g.uniform(-.5, .5)]]; return m
 def turn2_(q, a): return q[0]*math.cos(a)-q[1]*math.sin(a), q[0]*math.sin(a)+q[1]*math.cos(a)
 def scrolls(): m = Mesh(); [tube(m, [V3(-.15, y, z), V3(.15, y, z)], .024, row='mat', n=7, col=1.2) for y, z in ((-.05, .024), (0, .024), (-.025, .066))]; return m
-def pouch(k='salt'): m = Mesh(); wares.turn(m, 'sack', (0, 0, 0), [(.07, 0), (.10, .05), (.08, .11), (.03, .15), (.05, .18), (0, .17)], 9, .5, [.6, .9, 1., .6, 1., .3]); return m
+def pouch(k='salt'): m = Mesh(); wares.turn(m, 'sack', (0, 0, 0), [(.07, 0), (.10, .05), (.08, .11), (.03, .15), (.05, .18), (0, .17)], 12, .5, [.6, .9, 1., .6, 1., .3]); return m
 def openpouch(): m = Mesh(); wares.turn(m, 'sack', (0, 0, 0), [(.10, 0), (.14, .07), (.12, .13), (.135, .15), (.10, .13)], 10, .6, [.6, .9, 1., 1.05, .6]); wares.heap(m, 'salt', (0, 0, .11), .11, .05, 9); return m
 def boots(): 
     m = Mesh()

@@ -44,7 +44,6 @@ def range_(C, W, two, wins, ups=(), arches=(-1.47, 1.47), mats=('bond', 'rubble'
             if q == party: hs = [archway(C, 'Arches', -PARTY, PARTY, y, 1.7, 2.22)(f) for y in arches]; [surround(w, f, h_['o'], .24, .04, red=True) for h_ in hs]
             if q == 'n': hs += [n(C, f, room) for z, n in north if z == k]
             cover(C, w, f, hs, mats[s == two], t, proud=12 if q != party else 5, seed=ord(q))
-            if q == 'n' and s == two: o = patch(f, f.L*.42, 1.5, 1.5, 1.5, np.random.default_rng(8)); P = f.at(o[:, 0], o[:, 1], .012); w.poly('rubble' if mats[1] != 'rubble' else 'bond', P, f.uv(o[:, 0], o[:, 1], 'rubble')+.4, t(P)*[1.1, 1.04, .94])
         C.rooms.append(dict(id=room, floor=0., height=h, box=(x0, x1, -Y, Y))); lots[k] = (x0, x1)
         if s == one: C.crown = vault(C, 'Vault', x0, x1, -Y, Y, 2, SPRING, RISE, fallen=(fallen[0], fallen[1]), seed=int(W))
         else:
@@ -82,8 +81,9 @@ def arms():
     # the hall beside it: what has not been counted yet
     s('bench-w', 'fort workbench', -1.52, -2.45, 'n', 'table', 'straps cut and hilts bound, under the window', show=[('knife', -.3, -.05, .4, 0), ('coil', .45, .1, 0, 0), ('pouch', .1, .12, 0, 0), ('sword', -.2, .14, 0, 0), ('candle', .7, .15, 0, 0)], user=q); goods(C, 'bench-w', 'tools', q, 'a hammer, a knife and thongs of hide', 'some')
     s('shelf-b', 'fort shelves', -1.45, 2.70, 's', 'store', 'stores counted in the Legion\'s day and never since', show=[('coil', -.4, 0, 0, 1), ('coil', 0, 0, 1, 1), ('pouch', .4, 0, 0, 1), ('helm', -.3, 0, .5, 2), ('boots', .2, 0, .2, 2), ('jug', -.45, 0, 0, 3), ('books', .3, 0, .2, 3), ('arrows', 0, 0, 0, 0)]); goods(C, 'shelf-b', 'stores', q, 'boots, rope, a lamp and jars of salve', 'full')
-    s('spears-b', 'issue spear rack', -3.05, 2.68, 's', 'store', 'spears that have been mended'); s('swords-c', 'issue spear rack', -4.35, 2.68, 's', 'store', 'the long ones are for boar')
+    s('spears-b', 'issue spear rack', -3.00, 2.68, 's', 'store', 'spears that have been mended'); s('swords-c', 'issue spear rack', -4.34, 2.68, 's', 'store', 'the long ones are for boar')
     s('crate-c', 'crate', -2.55, 1.14, 'e', 'store', 'arrow shafts'); s('crate-d', 'crate', -2.52, .45, 'e', 'store', 'arrow shafts, a second crate the book does not show'); s('rope-b', 'fort rope crate', -3.35, .75, 's', 'store', 'more of the rope')
+    s('keg-s', 'store barrel', -5.14, .95, 'e', 'store', 'lamp oil, under the stair'); s('sack-s', 'tied sack', -5.1, 1.55, 'e', 'store', 'rags for the blades'); s('sack-t', 'tied sack', -5.2, 2.10, 'e', 'store', 'more rags'); s('basket-s', 'wide basket', -5.33, 2.60, 'e', 'store', 'broken buckles')
     hung(C, 'rail-a', 'fort hook rail rope', 'e', '1.0', .5, 1.35, 'halters and belts, on hooks made good with bone')
     hung(C, 'shields-b', 'shield board', 'w', '1.0', .16, 1.55, 'three more, their faces scraped of whatever they bore')
     # upstairs: a wheel by the window, a bed that is too neat
@@ -103,7 +103,8 @@ def arms():
 # ---- what the bond house and the gate room need beside the common range ---------------------------------------------------------------------
 GATE = (.98, 1.98)
 DARK = np.array([.50, .56, .66])          # old iron, blued and greased
-def barred(m, a, b, w, h, col=1., row=0): craft.member(m, V3(*a), V3(*b), w, h, SPAR, 'edge', arris=0, col=DARK*.55*np.asarray(col/DARK if np.ndim(col) else col))
+def barred(m, a, b, w, h, col=1., row=0):
+    c = (DARK*.55*np.asarray(col/DARK if np.ndim(col) else col)); up = abs(b[2]-a[2]) > .5; forged(m, a, b, w, h, c, .55 if up else .12)          # a bar rusts at its foot
 
 
 def grille(C, name, a, b, gate=None, h=2.12, z=0.):
@@ -145,7 +146,7 @@ def tally(C, name, x, y, z, s, rows=(5, 5, 3), seed=1):
     m = C.p(name); g = np.random.default_rng(seed)
     for k, n in enumerate(rows):
         for i in range(n):
-            a, b = (V3(x, y+k*.21+i*.032+g.uniform(-.005, .005), z), V3(x, y+k*.21+i*.032+g.uniform(-.008, .008), z+g.uniform(.085, .115))) if i < 4 else (V3(x, y+k*.21-.02, z+.02), V3(x, y+k*.21+.125, z+.09)); craft.member(m, a, b, .007, .004, SPAR, 'edge', arris=0, col=np.array([2.0, 1.85, 1.6]), up=(s, 0, 0))
+            a, b = (V3(x, y+k*.21+i*.032+g.uniform(-.005, .005), z), V3(x, y+k*.21+i*.032+g.uniform(-.008, .008), z+g.uniform(.085, .115))) if i < 4 else (V3(x, y+k*.21-.02, z+.02), V3(x, y+k*.21+.125, z+.09)); forged(m, a, b, .003, .009, np.array([.10, .09, .08]))          # cut into the stone, and dark
 
 
 def dwarf(C, name, x, y0, y1, h=1.95, w=.28, seed=3):
@@ -192,6 +193,7 @@ def barracks():
     for i, x in enumerate((-1.02, -3.25, -5.48)): sleeper(3+i, x, 1.72, UP, True, '0.1'); sleeper(6+i, x, -1.72, UP, True, '0.1')
     s('kit', 'fort workbench', -2.1, -2.45, 'n', 'table', 'boots greased and straps mended, under the window', show=[('boots', -.5, 0, .3, 0), ('knife', .1, -.1, .4, 0), ('pouch', .4, .1, 0, 0), ('helm', .65, .1, .3, 0)], user=w); goods(C, 'kit', 'tools', T, 'grease, an awl, a boot with its sole off', 'some')
     s('cross', 'fort armour cross', -5.55, -2.62, 'n', 'store', 'the coat of whoever is on next'); hung(C, 'shields', 'shield board', 'w', '0.0', .82, 1.45, 'three shields painted over', 'dressing') if False else None
+    s('keg-h', 'lidded basket', -6.66, 2.25, 'e', 'store', 'candle ends, under the stair'); s('wash-h', 'wide basket', -6.58, 1.60, 'e', 'store', 'shirts to be boiled'); s('sack-h', 'tied sack', -6.62, .95, 'e', 'store', 'straw for the ticks')
     hung(C, 'rail-hall', 'fort hook rail rope', 'e', '0.0', .5, 1.35, 'halters, a hood, a horn cord'); s('mat-1', 'fort rush mat', -4.0, -.65, 's', 'dressing', 'bare feet and cold flags'); s('mat-2', 'fort rush mat', -2.8, 0, 's', 'dressing', 'down the middle of the loft', z=UP); hung(C, 'cloth', 'fort hanging', 'e', '0.1', .5, 1.45, 'marsh green over the draught from the party wall')
     C.free = [dict(id='free-a', at='enter', why='the watch turns out through here at a run'), dict(id='free-b', at='zone:0.0', wall='w', why='the stair goes up it')]
     hung(C, 'shields', 'shield board', 'n', '0.0', .5, 1.75, 'three shields painted over'); hung(C, 'cloth-w', 'fort hanging', 'w', '0.1', .5, 1.45, 'reed cloth'); hung(C, 'rail-w', 'fort hook rail', 'w', '0.1', .20, 1.35, 'cloaks')
@@ -224,6 +226,7 @@ def bond():
     s('seized', 'fort shelves', 5.02, 2.69, 's', 'store', 'what carts have been relieved of, by month', show=[('carving', -.5, 0, 0, 2), ('shells', -.2, 0, 0, 2), ('boots', .2, 0, .2, 2), ('knife', .5, 0, .4, 2), ('jug', -.4, 0, 0, 1), ('books', 0, 0, .2, 1), ('coil', .42, 0, 0, 1), ('coil', -.3, 0, 0, 0), ('pouch', .3, 0, 0, 0), ('scrolls', .1, 0, .3, 3)]); goods(C, 'seized', 'stores', O, 'false-bottomed jugs, a hollow heel, a carved bird full of dust', 'full')
     s('weigh', 'fort workbench', 1.55, -2.45, 'n', 'table', 'loads are opened and weighed here', show=[('scales', -.4, .05, 0, 0), ('openpouch', .1, 0, 0, 0), ('knife', .4, -.1, .4, 0), ('candle', .66, .12, 0, 0)], user=O); goods(C, 'weigh', 'tools', O, 'a scale, a probe for sacks, a stub of sealing wax', 'some')
     s('spears', 'issue spear rack', 5.52, -2.68, 'n', 'store', 'for whoever stands at the cage'); s('mat-c', 'fort rush mat', 1.8, .38, 's', 'dressing', 'where the guard of the cage stands')
+    s('keg-b', 'store barrel', 6.62, .95, 'w', 'store', 'brine, sealed, under the stair'); s('sack-b', 'tied sack', 6.58, 1.60, 'w', 'store', 'meal, one corner wet'); s('sack-c', 'tied sack', .84, -1.62, 'e', 'store', 'waits to be weighed'); s('sack-e', 'tied sack', .80, -1.10, 'e', 'store', 'weighed, and found short'); s('sack-d', 'tied sack', 6.6, 2.20, 'w', 'store', 'meal')
     # upstairs: the books of it, and a bed for the long nights
     s('book-desk', 'fort mess table', 2.1, -.10, 's', 'table', 'ten years of seizures, being copied fair', z=UP, show=[('openbook', -.6, -.1, 0, 0), ('scrolls', -.1, .1, .3, 0), ('paper', .3, -.1, 0, 0), ('books', .8, .1, .3, 0), ('candle', .05, -.15, 0, 0), ('cup', -.95, .1, 0, 0)], user=q); goods(C, 'book-desk', 'papers', q, 'entries for a cart let through untouched, one every few days, always the same house', 'full'); sit(C, 'bench-u', 'fort bench', 'book-desk', 'for the one who copies', user=q)
     s('records', 'fort shelves', 1.5, 2.69, 's', 'store', 'seizure books', z=UP, show=[('books', -.45, 0, .1, 2), ('books', 0, 0, .2, 2), ('scrolls', .45, 0, 0, 2), ('books', -.3, 0, 0, 1), ('scrolls', .2, 0, .2, 1), ('books', .1, 0, .3, 3), ('books', .4, 0, .1, 0)]); goods(C, 'records', 'papers', O, 'a book for each year the keepers have held the fort', 'full')
@@ -264,8 +267,12 @@ def gateroom(C):
     S = F['s']; d = doorway(C, S, x1-7.95, C.id+'.gate.door', room, w=1.05, t=2.1, name='GateDoor'); cover(C, m, S, [d], 'bond', t, proud=3); cover(C, m, F['n'], [], 'bond', t, proud=6)
     o = outline('round', 4.025-y0, 0., 1.0, 2.1, 4); W = F['w']; surround(m, W, o, .22, .04, red=True); cover(C, m, W, [dict(o=o, through=True)], 'bond', t, proud=9)
     ceiling(C, 'GateCeiling', x0, x1, y0, y1, z=G+h, top=G+h+.24, every=1.2, seed=5); C.rooms.append(dict(id=room, floor=G, height=h, box=(x0, x1, y0, y1)))
-    B = C.p('GateFloor'); joinery.planks(B, 8.35, 9.05, -2.3, -.1, G+.020, 4, .03, 'y', .85, 3); a, b = V3(8.30, -1.55, G+.03), V3(8.30, -.75, G+.03)          # the boards beside the bed; one of them lifts
-    craft.member(B, V3(8.72, -1.52, G+.045), V3(8.74, -.74, G+.115), .16, .030, SPAR, BOARDS[1], arris=.006, col=1.08); B.box('rock', (8.73, -.95, G+.008), (.18, .34, .02), 0, .05)
+    B = C.p('GateFloor'); hx0, hx1, hy0, hy1 = 8.22, 8.98, -1.72, -.72          # the hatch over the slot: a kerb let into the flags, four boards, two strap hinges, a ring
+    for a, b in (((hx0-.05, hy0-.05), (hx1+.05, hy0-.05)), ((hx0-.05, hy1+.05), (hx1+.05, hy1+.05))): beam(B, V3(*a, G+.012), V3(*b, G+.012), .10, .05, .8)
+    for x in (hx0-.05, hx1+.05): beam(B, V3(x, hy0-.10, G+.012), V3(x, hy1+.10, G+.012), .10, .05, .72)
+    joinery.planks(B, hx0+.006, hx1-.006, hy0+.006, hy1-.006, G+.032, 4, .03, 'y', 1.0, 3)
+    for y in (hy0+.22, hy1-.22): forged(B, (hx0-.08, y, G+.040), (hx1-.12, y, G+.038), .055, .010, DARK*.6); tube(B, [V3(hx0-.004, y-.045, G+.044), V3(hx0-.004, y+.045, G+.044)], .011, 'spar', 'edge', 6, DARK*.5); [joinery.nail(B, (x, y, G+.044), (0, 0, 1), .009) for x in np.linspace(hx0+.10, hx1-.18, 4)]
+    c = V3(hx1-.13, (hy0+hy1)/2, G+.040); tube(B, [c+.055*V3(math.cos(t), math.sin(t), 0)+V3(0, 0, .006) for t in np.linspace(0, math.tau, 13)], .008, 'spar', 'edge', 6, DARK*.55); forged(B, c-V3(.06, 0, 0)+V3(-.02, 0, 0), c-V3(.045, 0, 0), .03, .022, DARK*.6)
     hang(C, 'lantern-g', (8.7, 1.4, G+h), G+1.95, 'gate.0', 50); return G, room
 
 
@@ -285,9 +292,11 @@ def captain():
     s('shelf', 'fort shelves', 1.36, 2.69, 's', 'store', 'books of drill and of law, a helmet, a jug', show=[('bookrow', -.30, .04, 0, 2), ('bookrow2', .38, .04, 0, 2), ('scrolls', .1, -.02, .1, 3), ('helm', -.4, 0, .3, 3), ('jug', .45, 0, 0, 3), ('bookrow2', -.32, .04, 0, 1), ('books', .12, 0, .2, 1), ('scrolls', .45, 0, .2, 1), ('boots', -.3, 0, .1, 0), ('coil', .3, 0, 0, 0)]); goods(C, 'shelf', 'papers', q, 'drill, law, a history of the fort with the last chapter in another hand', 'full')
     s('table', 'fort side table', .88, 0, 'e', 'table', 'supper for one', show=[('bowl', -.2, -.05, 0, 0), ('cup', .1, .05, 0, 0), ('bread', .33, -.05, .3, 0), ('candle', 0, .18, 0, 0)], user=q); goods(C, 'table', 'household', q, 'bread and a cold bowl', 'few'); sit(C, 'seat-b', 'fort stool', 'table', 'one stool, where there was a bench', user=q)
     s('barrel', 'store barrel', 1.35, -2.50, 'n', 'store', 'water'); s('mat', 'fort rush mat', 2.98, 1.35, 's', 'dressing', 'under the desk, worn by pacing')
+    s('keg-c', 'store barrel', 5.12, .95, 'w', 'store', 'candles, under the stair'); s('basket-c', 'lidded basket', 5.08, 1.60, 'w', 'store', 'shirts to be mended'); s('crate-e', 'crate', 5.15, 2.35, 'w', 'store', 'his books that never had a shelf')
     # the family's room, swept and not used
     s('bed-f', 'fort bunk bone', 1.12, -1.66, 'e', 'bed', 'made, and not slept in this year', z=UP, user='family'); s('box-f', 'fort chest', 2.55, -2.58, 'n', 'container', 'small clothes, folded, with bog myrtle', z=UP, owner=q, contents='clothes', lock=0); s('table-f', 'fort side table', 3.75, 2.50, 's', 'table', 'letters from Thorn', z=UP, show=[('scrolls', -.2, 0, .3, 0), ('shells', .2, .05, 0, 0), ('candle', .42, .1, 0, 0), ('cup', -.45, .1, 0, 0)], user='family'); goods(C, 'table-f', 'papers', q, 'letters in a round hand that ask when the captain is coming', 'some'); sit(C, 'seat-f', 'fort stool', 'table-f', 'pushed in', user='family')
     hung(C, 'cloth-f', 'fort hanging', 'w', '1.1', .42, 1.45, 'a coverlet hung to keep it from the damp'); hung(C, 'ledge-f', 'fort wall shelf', 'w', '1.1', .78, 1.40, 'a child\'s things', show=[('carving', -.35, 0, 0, 0), ('shells', 0, 0, 0, 0), ('duck' if 'duck' in _show() else 'carving', .35, 0, 1, 0)]); s('mat-f', 'fort rush mat', 2.3, -1.15, 'w', 'dressing', 'beside the bed', z=UP); s('jar-f', 'tall jar', 3.65, -2.50, 'n', 'store', 'dried reed flowers', z=UP); s('basket-f', 'lidded basket', .92, .95, 'e', 'store', 'mending never taken up again', z=UP)
+    s('wash-f', 'fort side table', 2.35, 2.52, 's', 'table', 'a basin and a jug, filled every morning', z=UP, show=[('seabowl', -.12, 0, 0, 0), ('jug', .26, .06, 0, 0), ('pouch', -.42, .05, 0, 0)], user='family'); goods(C, 'wash-f', 'household', q, 'a basin, a jug and a bag of soaproot', 'little'); s('seat-w', 'fort stool', 3.05, .55, 'w', 'seat', 'where mending is done, by the head of the stair', z=UP, user='family'); s('basket-w', 'wide basket', 3.55, .30, 'w', 'store', 'mending, with the needle in it', z=UP); s('mat-e', 'fort rush mat', 3.2, .95, 's', 'dressing', 'bare boards are cold', z=UP);
     # over the gate
     s('bed', 'fort bunk', 9.80, -1.28, 'w', 'bed', 'the captain lies here and hears the carts under the floor', z=G, user=q, must=True, serves=sv); s('box', 'fort locker', 9.92, .22, 'w', 'container', 'a lamp for the window, oil, and a key that is not on the list', z=G, show=[('candle', -.12, .02, 0, 0), ('cup', .15, 0, 0, 0)], owner=q, contents='household', lock=2)
     s('table-g', 'fort side table', 10.0, 2.55, 'w', 'table', 'a tally of carts by the hour, scratched in the wood', z=G, show=[('openbook', 0, 0, 0, 0), ('candle', .4, .1, 0, 0), ('jug', -.38, .08, 0, 0)], user=q); goods(C, 'table-g', 'papers', q, 'a tally: which cart, which hour, who was on the gate', 'some'); sit(C, 'seat-g', 'fort stool', 'table-g', 'with its back to the bed', user=q)

@@ -16,6 +16,19 @@ from lite.mesh import Mesh, Face
 from lite.parts import outline, opening, panel
 import skins
 OPEN = skins.OPEN; cell = skins.cell
+
+
+def bind(m, at, axis, w, n=4, r=.018, h=None, up=(0, 0, 1), close=True):
+    """Cord round a joint, seen from a metre: every turn modelled, and the end tucked and left hanging."""
+    craft.turns(m, at, axis, w, h or w, n, r, ROPE, up=up); f, x, y = craft.frame(np.asarray(at, float), np.asarray(at, float)+np.asarray(axis, float), up); p = np.asarray(at, float)+x*(w/2+r)+f*r*.5
+    tube(m, [p-y*(h or w)*.3, p+x*r*.6, p+x*r*.5+f*r*1.5+V3(0, 0, -max(.05, r*4))], [r*.8, r*.8, r*.5], 'reed', 'rope', 4, .9)
+
+
+def forged(m, a, b, w, h, col, foot=.0, stock=SPAR, row='edge'):
+    """A plain bar of iron or strap of leather: one flat patch of the sheet, so that no wood grain shows; `foot`: how much rust has crept up from its lower end."""
+    t = Mesh(); craft.member(t, V3(*a), V3(*b), w, h, stock, row, arris=0, col=1.); col = np.asarray(col, float)*np.ones(3); z = sorted((a[2], b[2]))
+    for k, (P, UV, N, *_ ) in t.merged().items():
+        P = np.asarray(P).reshape(-1, 3, 3); c = UV.reshape(-1, 2).mean(0); u = c+(UV.reshape(-1, 3, 2)-c)*.015; q = np.clip((P[..., 2]-z[0])/max(z[1]-z[0], .05), 0, 1)[..., None]; m.tris(k, P, u, col*(1-foot*(1-q))+np.array([.44, .22, .11])*foot*(1-q))
 RED = np.array([1.30, .80, .63]); GREY = np.array([.98, .97, .95]); PARTY = .5; DEEP = .56; UP = 3.3; RUN = .27
 
 
@@ -158,7 +171,7 @@ def archway(C, name, x0, x1, y, w, t, z=0., red=True, room=None):
         j = (i+1) % len(o); a, b = o[i], o[j]; P = [V3(x0, y+a[0], z+a[1]), V3(x0, y+b[0], z+b[1]), V3(x1, y+b[0], z+b[1]), V3(x1, y+a[0], z+a[1])]; n = V3(0, -(a[0]+b[0])/2, max(0, 0)-(max((a[1]+b[1])/2-(t-w/2), 0))); n /= max(np.linalg.norm(n), 1e-9); k_ = max(1, round(math.dist(a, b)/.36)); nw = max(1, round(abs(x1-x0)/.55))
         for r_ in range(k_):          # its lining: cut stones turned into the opening, joints broken course by course
             L0, L1 = (P[0]+(P[1]-P[0])*r_/k_, P[3]+(P[2]-P[3])*r_/k_), (P[0]+(P[1]-P[0])*(r_+1)/k_, P[3]+(P[2]-P[3])*(r_+1)/k_); cut = [0, *([.5+.14*(-1)**(i+r_)] if nw > 1 else []), 1]
-            for f0, f1 in zip(cut, cut[1:]): Q = [L0[0]+(L0[1]-L0[0])*f0, L1[0]+(L1[1]-L1[0])*f0, L1[0]+(L1[1]-L1[0])*f1, L0[0]+(L0[1]-L0[0])*f1]; slabbed(m, Q if np.cross(Q[1]-Q[0], Q[2]-Q[1])@n > 0 else Q[::-1], .012, 'ashlar', GREY*.80, .014, i*7+r_)
+            for f0, f1 in zip(cut, cut[1:]): Q = [L0[0]+(L0[1]-L0[0])*f0, L1[0]+(L1[1]-L1[0])*f0, L1[0]+(L1[1]-L1[0])*f1, L0[0]+(L0[1]-L0[0])*f1]; k2 = g.uniform(0, .022); Q = [p+n*k2 for p in Q]; slabbed(m, Q if np.cross(Q[1]-Q[0], Q[2]-Q[1])@n > 0 else Q[::-1], .030, 'ashlar', GREY*g.uniform(.68, .96), .024, i*7+r_)
         _q(m, 'ashlar', P, [(.45, .48), (.46, .48), (.46, .49), (.45, .49)], GREY*.35, [n]*4)
     q = [V3(x0-.14, y-w/2-.02, z-.030), V3(x1+.14, y-w/2-.02, z-.030), V3(x1+.14, y+w/2+.02, z-.030), V3(x0-.14, y+w/2+.02, z-.030)]; [_q(m, 'ashlar', [V3(x0, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z+.03), V3(x0, y+s*(w/2-.004), z+.03)], [(0, .1), (.33, .1), (.33, .13), (0, .13)], GREY*.5, [V3(0, -s, 0)]*4) for s in (-1, 1)]; slabbed(m, q, .034, 'ashlar', GREY*.85, .03, 4)
     return lambda f, flip=False: dict(o=outline('round', abs(y-f.bl[1]), 0., w, t, 4), through=True)

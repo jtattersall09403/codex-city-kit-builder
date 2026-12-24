@@ -314,8 +314,8 @@
     3.14159
    ],
    "extent": [
-    1.32,
-    0.33,
+    1.349,
+    0.359,
     2.221
    ],
    "note": "spears for the walk"
@@ -330,8 +330,8 @@
     1.5708
    ],
    "extent": [
-    1.544,
-    0.469,
+    1.549,
+    0.471,
     1.88
    ],
    "note": "bowls, bread and salt"
@@ -394,8 +394,8 @@
     1.5708
    ],
    "extent": [
-    1.749,
-    0.306,
+    1.761,
+    0.316,
     1.79
    ],
    "note": "so that a stranger has a wall"
@@ -703,6 +703,54 @@
     1.708
    ],
    "note": "the coat of whoever is on next"
+  },
+  {
+   "id": "spot-keg-h",
+   "role": "spot",
+   "position": [
+    -6.66,
+    2.25,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.43,
+    0.486,
+    0.535
+   ],
+   "note": "candle ends, under the stair"
+  },
+  {
+   "id": "spot-wash-h",
+   "role": "spot",
+   "position": [
+    -6.58,
+    1.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.43,
+    0.442,
+    0.268
+   ],
+   "note": "shirts to be boiled"
+  },
+  {
+   "id": "spot-sack-h",
+   "role": "spot",
+   "position": [
+    -6.62,
+    0.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.666
+   ],
+   "note": "straw for the ticks"
   },
   {
    "id": "spot-mat-1",
@@ -1391,9 +1439,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.546,
+    -0.56,
     -0.0,
-    3.887
+    3.885
    ],
    "yaw": -1.57079,
    "scale": 1.0,
@@ -1406,9 +1454,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.095,
+    -7.081,
     0.051,
-    3.887
+    3.885
    ],
    "yaw": 1.5708,
    "scale": 1.0,
@@ -1436,8 +1484,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    6.875,
-    -1.355,
+    6.876,
+    -1.357,
     0.0
    ],
    "yaw": -1.57079,
@@ -1586,7 +1634,7 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.44,
+    4.435,
     1.96,
     0.0
    ],
@@ -1897,7 +1945,7 @@
    "slot": null,
    "position": [
     -3.821,
-    2.837,
+    2.849,
     1.371
    ],
    "yaw": 0.0,
@@ -1912,7 +1960,7 @@
    "slot": null,
    "position": [
     3.68,
-    2.675,
+    2.661,
     0.0
    ],
    "yaw": 1e-05,
@@ -2359,8 +2407,8 @@
   ]
  },
  "cost": {
-  "triangles": 66852,
-  "draws": 140,
+  "triangles": 71550,
+  "draws": 139,
   "placed": 59,
   "models": 39,
   "sheets": [

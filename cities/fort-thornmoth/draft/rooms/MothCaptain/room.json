@@ -406,8 +406,8 @@
     3.14159
    ],
    "extent": [
-    1.32,
-    0.33,
+    1.349,
+    0.359,
     2.221
    ],
    "note": "staves, not spears: the points are off"
@@ -454,8 +454,8 @@
     3.14159
    ],
    "extent": [
-    1.544,
-    0.469,
+    1.549,
+    0.471,
     1.88
    ],
    "note": "books of drill and of law, a helmet, a jug"
@@ -507,6 +507,54 @@
     0.1
    ],
    "note": "under the desk, worn by pacing"
+  },
+  {
+   "id": "spot-keg-c",
+   "role": "spot",
+   "position": [
+    5.12,
+    0.95,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.713,
+    0.702,
+    0.985
+   ],
+   "note": "candles, under the stair"
+  },
+  {
+   "id": "spot-basket-c",
+   "role": "spot",
+   "position": [
+    5.08,
+    1.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.43,
+    0.486,
+    0.535
+   ],
+   "note": "shirts to be mended"
+  },
+  {
+   "id": "spot-crate-e",
+   "role": "spot",
+   "position": [
+    5.15,
+    2.35,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.669,
+    0.466,
+    0.316
+   ],
+   "note": "his books that never had a shelf"
   },
   {
    "id": "spot-bed-f",
@@ -605,6 +653,70 @@
    "note": "mending never taken up again"
   },
   {
+   "id": "spot-wash-f",
+   "role": "spot",
+   "position": [
+    2.35,
+    2.52,
+    3.3,
+    3.14159
+   ],
+   "extent": [
+    1.143,
+    0.634,
+    0.807
+   ],
+   "note": "a basin and a jug, filled every morning"
+  },
+  {
+   "id": "spot-seat-w",
+   "role": "spot",
+   "position": [
+    3.05,
+    0.55,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    0.407,
+    0.394,
+    0.46
+   ],
+   "note": "where mending is done, by the head of the stair"
+  },
+  {
+   "id": "spot-basket-w",
+   "role": "spot",
+   "position": [
+    3.55,
+    0.3,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    0.43,
+    0.442,
+    0.268
+   ],
+   "note": "mending, with the needle in it"
+  },
+  {
+   "id": "spot-mat-e",
+   "role": "spot",
+   "position": [
+    3.2,
+    0.95,
+    3.3,
+    3.14159
+   ],
+   "extent": [
+    2.021,
+    0.996,
+    0.1
+   ],
+   "note": "bare boards are cold"
+  },
+  {
    "id": "spot-bed",
    "role": "berth",
    "position": [
@@ -678,8 +790,8 @@
     -1.5708
    ],
    "extent": [
-    1.32,
-    0.33,
+    1.349,
+    0.359,
     2.221
    ],
    "note": "to hand"
@@ -1382,9 +1494,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.546,
+    0.56,
     -0.347,
-    3.887
+    3.885
    ],
    "yaw": 1.5708,
    "scale": 1.0,
@@ -1458,8 +1570,8 @@
    "slot": null,
    "position": [
     4.482,
-    2.895,
-    0.857
+    2.881,
+    0.855
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -1480,6 +1592,21 @@
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "mat"
+  },
+  {
+   "id": "thornmoth-room-55aaa5f5402c70",
+   "mesh": "ARGFtmRoomFortRushMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.2,
+    0.95,
+    3.3
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "mat-e"
   },
   {
    "id": "thornmoth-room-1dfb159b450303",
@@ -1617,13 +1744,28 @@
    "thing": "seat-g"
   },
   {
+   "id": "thornmoth-room-23d81c5012bd01",
+   "mesh": "ARGFtmRoomFortStool",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.05,
+    0.55,
+    3.3
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "seat-w"
+  },
+  {
    "id": "thornmoth-room-e215a770c3875d",
    "mesh": "ARGFtmRoomFortShelves",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.365,
-    2.705,
+    1.367,
+    2.706,
     -0.003
    ],
    "yaw": 1e-05,
@@ -2045,7 +2187,7 @@
    "slot": null,
    "position": [
     -4.15,
-    2.695,
+    2.681,
     -0.001
    ],
    "yaw": 1e-05,
@@ -2059,7 +2201,7 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.315,
+    7.329,
     1.6,
     4.95
    ],
@@ -2127,6 +2269,21 @@
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "table-g"
+  },
+  {
+   "id": "thornmoth-room-39b532d642473a",
+   "mesh": "ARGFtmRoomFortSideTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.355,
+    2.52,
+    3.296
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "wash-f"
   }
  ],
  "faults": [],
@@ -2366,6 +2523,35 @@
     "shelf": 0
    }
   ],
+  "wash-f": [
+   {
+    "thing": "seabowl",
+    "at": [
+     -0.12,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "jug",
+    "at": [
+     0.26,
+     0.06
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     -0.42,
+     0.05
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
   "box": [
    {
     "thing": "candle",
@@ -2417,9 +2603,9 @@
   ]
  },
  "cost": {
-  "triangles": 60750,
-  "draws": 136,
-  "placed": 60,
+  "triangles": 66219,
+  "draws": 140,
+  "placed": 63,
   "models": 46,
   "sheets": [
    "ashlar",
@@ -2428,7 +2614,6 @@
    "metal",
    "openings",
    "reed",
-   "rock",
    "rubble",
    "spar",
    "wares"

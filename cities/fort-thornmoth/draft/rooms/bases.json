@@ -564,9 +564,9 @@
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCellIrons.nif",
   "obnd": [
    -491,
-   30,
+   29,
    0,
-   -140,
+   -144,
    169,
    108
   ]
@@ -906,7 +906,7 @@
    343,
    728,
    350,
-   356
+   351
   ]
  },
  "ARGFtmRoomCaptainGateWalls": {
@@ -1421,7 +1421,7 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortShelves.nif",
   "obnd": [
-   -54,
+   -55,
    -17,
    0,
    54,
@@ -1499,11 +1499,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomIssueSpearRack.nif",
   "obnd": [
-   -46,
+   -47,
    -12,
    0,
-   46,
-   10,
+   47,
+   12,
    156
   ]
  },

@@ -164,7 +164,7 @@ def pegs_(L=1.15, things=('cloak', 'rope', 'belt', 'hood'), seed=0, col=GREEN):
             h = 1.02 if k == 'cloak' else .55; w = .36 if k == 'cloak' else .22; S = np.linspace(-1, 1, 17); T = np.r_[0, .05, .10, np.linspace(.2, 1, 6)]; s, t = np.meshgrid(S, T); w2 = w*(.30+.70*t**.6-.16*np.exp(-((t-.10)/.05)**2))/2; fold = .035*np.cos(s*11+seed+i+.8*t)*np.clip(t*1.6, .25, 1); X_ = x+s*w2+.02*t; Y_ = -.045-.05*(1-s*s)*t**.5-fold; Z_ = z+.02-h*t-.02*np.cos(3*s)*t; c = (col if k == 'cloak' else RUST)*(1+0*s)[..., None]*(1-.35*np.clip(fold/.035, -1, 1))[..., None]*.8; G = np.stack([X_, Y_, Z_], -1); m.grid('wares', G, wares.band('sack', s*w/2+i, .08+.84*(1-t)), c, True, True)
         elif k == 'rope':
             for r in (.12, .135, .15): A = np.linspace(.35, math.tau+.2, 14); craft.rope(m, [V3(x+r*.62*math.sin(a), -.035-.012*math.sin(3*a+r*50), z-.02-r*1.25+r*1.25*math.cos(a)) for a in A], .012, ROPE, sides=4, tail=False)
-        elif k == 'belt': P = [V3(x, -.05, z+.02), V3(x-.035, -.045, z-.25), V3(x-.02, -.04, z-.52)]; [craft.member(m, a, b, .045, .008, SPAR, 'edge', arris=0, col=.55, up=(0, 1, 0)) for a, b in zip(P, P[1:])]; P = [V3(x, -.055, z+.02), V3(x+.04, -.045, z-.20), V3(x+.03, -.04, z-.44)]; [craft.member(m, a, b, .045, .008, SPAR, 'edge', arris=0, col=.5, up=(0, 1, 0)) for a, b in zip(P, P[1:])]; iron(m, (x-.02, -.048, z-.50), (x-.02, -.048, z-.56), .06, .01, 1.4)
+        elif k == 'belt': P = [V3(x, -.05, z+.02), V3(x-.035, -.045, z-.25), V3(x-.02, -.04, z-.52)]; [forged(m, a, b, .045, .008, np.array([.42, .24, .14])) for a, b in zip(P, P[1:])]; P = [V3(x, -.055, z+.02), V3(x+.04, -.045, z-.20), V3(x+.03, -.04, z-.44)]; [forged(m, a, b, .045, .008, np.array([.38, .21, .12])) for a, b in zip(P, P[1:])]; iron(m, (x-.02, -.048, z-.50), (x-.02, -.048, z-.56), .06, .01, 1.4)
     m.solid((0, 0, .6), (L, .16, 1.2)); return m
 
 
@@ -205,7 +205,9 @@ def spearrack_(L=1.3, n=9, h=2.2, seed=0):
     for i in range(n):
         x = -L/2+.12+(L-.24)*i/(n-1); H = h*g.uniform(.90, 1.02); d = g.uniform(-.03, .03); a, b = V3(x, -.10, .12), V3(x+d, .02+.02*(i % 2), H-.28); trunk(m, a, b, .017, .015, 1.05, 6); f = (b-a)/np.linalg.norm(b-a); craft.member(m, b-f*.03, b+f*.08, .034, .030, IRON, 'bar', col=1.1); L_ = .24+.07*(i % 3 == 0); craft.member(m, b+f*.07, b+f*(.07+L_*.4), .03, .012, IRON, 'strap', col=STEEL*1.4, taper=2.0, up=(0, 1, 0)); craft.member(m, b+f*(.07+L_*.4), b+f*(.07+L_), .062, .012, IRON, 'strap', col=1.5, taper=.12, up=(0, 1, 0))
         if i % 4 == 1: bind(m, b-f*.05, f, .045, 6, .009)
-    craft.rope(m, craft.sag(V3(-L/2+.02, -.02, 1.36), V3(L/2-.02, -.02, 1.36), .07, 7), .011, ROPE, sides=4, tail=False); m.solid((0, 0, .85), (L, .36, 1.7)); return m
+    craft.rope(m, craft.sag(V3(-L/2+.04, -.055, 1.36), V3(L/2-.04, -.055, 1.36), .05, 7), .011, ROPE, sides=5, tail=False)
+    for sx in (-1, 1): X = sx*(L/2-.04); bind(m, V3(X, .10, 1.36), (0, 0, 1), .085, 3, .011); craft.rope(m, [V3(X, -.055, 1.36), V3(X, .0, 1.362), V3(X, .055, 1.36)], .011, ROPE, sides=5, tail=False)          # tied round either post
+    m.solid((0, 0, .85), (L, .36, 1.7)); return m
 
 
 OUTLINE = np.array([(0, 1.), (.42, .97), (.80, .86), (.97, .62), (1., .30), (.96, -.05), (.84, -.38), (.62, -.68), (.32, -.90), (0, -1.), (-.32, -.90), (-.62, -.68), (-.84, -.38), (-.96, -.05), (-1., .30), (-.97, .62), (-.80, .86), (-.42, .97)])          # a marsh leaf, as tall as a chest
@@ -335,7 +337,12 @@ def ducks_():
 def straw_(seed=0, w=1.7, d=1.3):
     """Loose reed trodden flat on the flags."""
     m = Mesh(); g = np.random.default_rng(seed)
-    for i in range(46): a = g.uniform(0, math.tau); r = math.sqrt(g.random()); p = V3(w/2*r*math.cos(a), d/2*r*math.sin(a), .010+.012*g.random()); t = g.uniform(0, math.pi); l = g.uniform(.16, .34); k = V3(math.cos(t), math.sin(t), 0)*l/2; s = V3(-math.sin(t), math.cos(t), 0)*g.uniform(.03, .08); f = g.uniform(0, 1); va, vb = REED.v('thatch', .1), REED.v('thatch', .9); m.quad('reed', p-k-s, p+k-s*.5, p+k+s*.6, p-k+s, [(f, va), (f+l/2, va), (f+l/2, vb), (f, vb)], g.uniform(.8, 1.2), [V3(0, 0, 1)]*4)
+    va = REED.v('thatch', .45)
+    for i in range(150):          # stalk by stalk, thick in the middle, each bent once, thin at the end
+        a = g.uniform(0, math.tau); r = g.random()**.7; t = g.uniform(0, math.pi) if i % 3 else a+1.5; l = g.uniform(.12, .34); k = V3(math.cos(t), math.sin(t), 0)*l/2; n = V3(-math.sin(t), math.cos(t), 0); w_ = g.uniform(.003, .0055); z = .008+.035*g.random()*(1-r)
+        p = V3(w/2*r*math.cos(a), d/2*r*math.sin(a), z); q = p+n*g.uniform(-.03, .03)+V3(0, 0, g.uniform(.002, .02)); c = np.array([1.12, 1.0, .74])*g.uniform(.62, 1.15); f = g.random()
+        for A, B, wa, wb in ((p-k, q, w_*.6, w_), (q, p+k, w_, w_*.3)):
+            m.quad('reed', A-n*wa, B-n*wb, B+V3(0, 0, w_*1.5), A+V3(0, 0, wa*1.5), [(f, va), (f+.1, va), (f+.1, va+.004), (f, va+.004)], c*.8); m.quad('reed', A+V3(0, 0, wa*1.5), B+V3(0, 0, w_*1.5), B+n*wb, A+n*wa, [(f, va), (f+.1, va), (f+.1, va+.004), (f, va+.004)], c)
     return m
 
 
@@ -343,12 +350,12 @@ def mat_(L=1.9, w=.95, seed=0):
     """A rush mat, sewn in widths, one corner lifted."""
     m = Mesh(); va, vb = REED.v('mat', .03), REED.v('mat', .97); X = np.linspace(-L/2, L/2, 8); k = 2
     for j in range(k): y = np.linspace(-w/2+w*j/k, -w/2+w*(j+1)/k, 3); x, Y = np.meshgrid(X, y); Z = .034+.005*np.sin(5*x+seed)*np.sin(6*Y)+.05*np.clip(x/L+Y/w-.86, 0, 1); m.grid('reed', np.stack([x, Y, Z], -1), np.stack([x/2+seed*.2+j*.3, va+(Y-y[0])/(w/k)*(vb-va)], -1), .92+.12*j, True, False)
-    for s in (-1, 1): craft.rope(m, [V3(x, s*w/2, .036+.05*max(0, x/L+s*.5-.86)) for x in X], .013, ROPE, sides=4, col=.8, tail=False); [tube(m, [V3(s*L/2, y, .034), V3(s*(L/2+.05), y+.01, .024)], [.008, .003], row='thatch', n=3) for y in np.linspace(-w/2+.05, w/2-.05, 12)]
+    for s in (-1, 1): craft.rope(m, [V3(x, s*w/2, .036+.05*max(0, x/L+s*.5-.86)) for x in X], .013, ROPE, sides=4, col=.8, tail=False); [tube(m, [V3(s*L/2, y, .034), V3(s*(L/2+.05), y+.01, .024)], [.008, .003], row='thatch', n=3) for y in np.linspace(-w/2+.05, w/2-.05, 12)]; craft.rope(m, [V3(s*L/2, y, .036+(.05*max(0, .5+y/w-.86) if s > 0 else 0)) for y in np.linspace(-w/2, w/2, 5)], .012, ROPE, sides=4, col=.8, tail=False)
     return m
 
 
 def candle(m, at, h=.12, r=.022):
-    at = V3(*at); wares.turn(m, 'earth', at, [(.05, 0), (.065, .012), (.03, .018)], 9, .5); A = np.linspace(0, math.tau, 8); G = np.array([[at+V3(q*math.cos(a), q*math.sin(a), z) for a in A] for z, q in ((.012, r*1.2), (.03, r), (.012+h, r*.95), (.016+h, 0))]); m.grid('wares', G, wares.band('sack', (A*.02)[None], np.array([.8, .85, .9, .92])[:, None]), np.array([1.5, 1.42, 1.2]), True, False); m.tris('lampglass', np.array([[at+V3(-.011, 0, h+.018), at+V3(.011, 0, h+.018), at+V3(0, 0, h+.062)], [at+V3(.011, 0, h+.018), at+V3(-.011, 0, h+.018), at+V3(0, 0, h+.062)]]), np.array([[cell(OPEN['win_amber'], np.array(v)) for v in ((.2, .2), (.3, .2), (.25, .3))]]*2), 1.6)
+    at = V3(*at); wares.turn(m, 'earth', at, [(.05, 0), (.065, .012), (.03, .018)], 12, .5); A = np.linspace(0, math.tau, 8); G = np.array([[at+V3(q*math.cos(a), q*math.sin(a), z) for a in A] for z, q in ((.012, r*1.2), (.03, r), (.012+h, r*.95), (.016+h, 0))]); m.grid('wares', G, wares.band('sack', (A*.02)[None], np.array([.8, .85, .9, .92])[:, None]), np.array([1.5, 1.42, 1.2]), True, False); m.tris('lampglass', np.array([[at+V3(-.011, 0, h+.018), at+V3(.011, 0, h+.018), at+V3(0, 0, h+.062)], [at+V3(.011, 0, h+.018), at+V3(-.011, 0, h+.018), at+V3(0, 0, h+.062)]]), np.array([[cell(OPEN['win_amber'], np.array(v)) for v in ((.2, .2), (.3, .2), (.25, .3))]]*2), 1.6)
 def tablecandle_(): m = Mesh(); candle(m, (0, 0, 0)); return m
 def candlestand_():
     m = Mesh(); iron(m, (0, 0, .05), (0, 0, 1.25), .03, .03, .9, 1); [iron(m, (0, 0, .30), (.24*math.cos(a), .24*math.sin(a), .02), .03, .018) for a in (.5, 2.6, 4.7)]; wares.turn(m, 'iron', (0, 0, 1.25), [(.02, 0), (.12, .012), (.12, .02), (.0, .021)], 10); [candle(m, (.07*math.cos(a), .07*math.sin(a), 1.27), .10+.05*i) for i, a in enumerate((.3, 2.4, 4.5))]; m.solid((0, 0, .6), (.4, .4, 1.3)); return m
