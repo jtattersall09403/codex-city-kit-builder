@@ -97,6 +97,7 @@ def beacon(f):
     for m,w,h,z in [('basalt',.756,.318,-.011),('patina',.701,.119,.19),
                     ('ashlar',.606,.714,.557),('basalt',.68,.092,.918),
                     ('patina',.767,.117,1.003),('freestone',.692,.082,1.088)]:
+        if f.lean:m='patina'                                  # the pedestal is of one stone: one draw
         B(m,0,0,z,w,w,h,.015)
     from light_stock import four_light
     four_light(f)

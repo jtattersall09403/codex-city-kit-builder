@@ -1,5 +1,8 @@
 """One shared sheet for the woods, iron and bronze of a door, so that a leaf is one shape and one draw.
 
+The iron, the bronze and the cut ends of timber on everything else outdoors go onto it too: a few small faces of each stand in
+nearly every street, and each material there was a draw of its own.
+
     python tools/paint_sheets.py work/<City> doorsheet
 
 The sheet is cut in upright strips, one for each material, the grain up the sheet. It repeats up and down and never sideways.
@@ -12,9 +15,12 @@ import numpy as np
 
 NAME = 'doorsheet'
 PIECES = ('Leaf', 'Casement')
+SMALL = ('iron', 'bronze', 'endgrain', 'shadow')                              # what any other piece brings
 SIZE, PAD, TALL = 2048, 16, 1.82                                   # pixels, pixels of the same picture on each side, metres up the sheet
-STRIPS = {'oak': .91, 'cedar': .57, 'endgrain': .368, 'iron': .30, 'bronze': .15}          # metres across
+STRIPS = {'oak': .91, 'cedar': .57, 'endgrain': .368, 'iron': .26, 'bronze': .15, 'shadow': .04}          # metres across
 FULL = ('oak', 'endgrain')
+METAL = ('iron', 'bronze')
+PLAIN = ('shadow',)                                                # one dark colour all over: its faces are drawn small enough to fit
 GLOSS, STRENGTH = 24, .8                                           # what the one shape is lit with; the sheet's mask makes up the difference
 _wide = sum(STRIPS.values())/(1-2*PAD*len(STRIPS)/SIZE)
 
@@ -47,6 +53,27 @@ def _cut(t, at):
     return np.concatenate(out)
 
 
+def _room(t, left, width, least=.002):
+    """A face of a few millimetres is given a few pixels of the sheet: the game stores a place there to about a quarter of one."""
+    q = t[:, :, 6:8]; low = q.min(1); size = np.ptp(q, axis=1); k = np.flatnonzero(((size < least) & (size > 0)).any(1) & (size.max(1) < .06))
+    if not len(k): return
+    grow = np.where(size[k] > 0, np.maximum(least/np.maximum(size[k], 1e-9), 1), 1)
+    q[k] = low[k, None]+(q[k]-low[k, None])*grow[:, None]; q[k, :, 0] -= np.maximum(q[k, :, 0].max(1)-left-width, 0)[:, None]
+
+
+def fits(m, v, scale):
+    """Whether a material's faces go into its strip with few cuts."""
+    t = np.asarray(v, float).reshape(-1, 3, 8); size = np.ptp(t[:, :, 6:8], axis=1)
+    if m in PLAIN: return True
+    return bool((size[:, 0] > 1.5).mean() < .02) if m in FULL else bool((np.ceil(size.min(1)*scale/STRIPS[m])-1).sum() <= max(40, .15*len(t)))
+
+
+def small(out, meta):
+    """The packed rows of any piece with its small metal and its timber ends on the sheet, where they fit."""
+    go = {m: v for m, v in out.items() if m in SMALL and fits(m, v, meta[m][0])}
+    return join(go, meta) | {m: v for m, v in out.items() if m not in go} if go else out
+
+
 def join(out, meta):
     """The packed rows of a door with every material of the sheet moved onto it."""
     rows, rest, where = [], {}, places()
@@ -56,12 +83,18 @@ def join(out, meta):
         if m in FULL:
             for k in range(int(np.floor(t[:, :, 6].min())), int(np.ceil(t[:, :, 6].max()))+1): t = _cut(t, k)
             t[:, :, 6] -= np.floor(t[:, :, 6].mean(1)+1e-9)[:, None]; u = t[:, :, 6]
+        elif m in PLAIN:
+            t[:, :, 6:8] -= t[:, :, 6:8].min(1)[:, None]; t[:, :, 6:8] *= np.minimum(1, .9*STRIPS[m]/scale/np.maximum(np.ptp(t[:, :, 6:8], axis=1).max(1), 1e-9))[:, None, None]; u = t[:, :, 6]*scale/STRIPS[m]
         else:
             size = np.ptp(t[:, :, 6:8], axis=1); turn = (size[:, 0] > size[:, 1]) & (m != 'cedar')
-            t[turn, :, 6:8] = np.stack([-t[turn, :, 7], t[turn, :, 6]], 2); w = STRIPS[m]/scale; low = t[:, :, 6].min(1); room = w-np.ptp(t[:, :, 6], axis=1)
+            t[turn, :, 6:8] = np.stack([-t[turn, :, 7], t[turn, :, 6]], 2); w = STRIPS[m]/scale
+            if m in METAL and (np.ptp(t[:, :, 6], axis=1) > w).any():                       # a plate wider than the strip is cut across it
+                t[:, :, 6] -= t[:, :, 6].min(1)[:, None]
+                for k in range(1, int(np.ceil(t[:, :, 6].max()/w))): t = _cut(t, k*w)
+            low = t[:, :, 6].min(1); room = w-np.ptp(t[:, :, 6], axis=1)
             if (room < -1e-6).any(): raise ValueError(f'{m}: a face {np.ptp(t[:, :, 6], axis=1).max()*scale:.3f} m wide, its strip is {STRIPS[m]}')
             t[:, :, 6] += (low % np.maximum(room, 1e-6)-low)[:, None]; u = t[:, :, 6]/w
-        t[:, :, 6] = left+np.clip(u, 0, 1)*width; t[:, :, 7] /= repeats(m, scale); rows.append(t.reshape(-1, 8))
+        t[:, :, 6] = left+np.clip(u, 0, 1)*width; t[:, :, 7] /= repeats(m, scale); _room(t, left, width); rows.append(t.reshape(-1, 8))
     if rows: rest[NAME] = np.concatenate(rows).astype('<f4')
     return rest
 

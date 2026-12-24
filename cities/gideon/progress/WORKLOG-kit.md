@@ -222,3 +222,11 @@ The owner saw a wall walk that ended at the side of a tower, and asked for a wal
 - **Procession seats:** three shapes to one.
 
 **Checks:** the walked checks find nothing over 4,345 things. The full tests: 1,477 pass, and the four that fail are the four that fail on `main`.
+
+## Fewer draws, and 35 lit lamps
+
+- **Small materials:** the iron, bronze, timber ends and dark recesses of every outdoor piece are drawn from the door sheet too. Each had cost a draw of its own in almost every street. Large sheets of iron keep their own material.
+- **Street lamps:** three shapes to two. Terrace lamps: seven to three, with the pedestal of one stone. The glass keeps its own material so that it can glow.
+- **Counted** with the shared counter (`kits/core/lite/cost.py`), doors and lamps never joined: the heaviest view goes from 1,047 draws to 736, against the kit's limit of 750. It uses 272 materials where it used 555, counting each loose door's own.
+- **Lit lamps:** `cities/gideon/lamps.json` says for each of the 102 outdoor lamps whether it casts a light. 35 do, never nearer than 13.9 m to each other. The others keep their lantern and glowing glass. `tools/lamps.py` chooses them for any city: of each closest pair, the lamp with more light left round it goes dark.
+- **Compared close up**, before and after: a door, a casement, a street lamp and the quay's ironwork. They look the same.

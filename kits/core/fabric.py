@@ -371,10 +371,8 @@ class Fabric:
    from fracture import sharpen
    sharpen(out,self.shears)
   if self.profile=='game' and detail!='master':
-   import doorsheet
-   if self.key in doorsheet.PIECES:
-    import baked
-    if baked.has(doorsheet.NAME):out=doorsheet.join(out,meta)
+   import doorsheet,baked
+   if baked.has(doorsheet.NAME):out=(doorsheet.join if self.key in doorsheet.PIECES else doorsheet.small)(out,meta)
   return out
 
 def site_plan(name):
