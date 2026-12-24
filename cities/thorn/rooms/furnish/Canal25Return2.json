@@ -25,11 +25,11 @@
   {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.75}, "why": "the children made it badly and gave it", "pose": [-4.077, 0.025, 1.343, 1.5708], "form": "thorn:FurnitureReedStar"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.1}, "why": "their good clothes", "pose": [2.66, -4.057, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"},
   {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.0", "along": 0.62, "height": 1.55}, "id": "sign-a", "pose": [-0.929, -4.245, 1.071, 3.1416], "form": "thorn:FurnitureReedPegs"},
-  {"role": "goods", "goods": "fuel", "owner": "the tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "e", "in": "zone:0.0", "along": 1.0}, "id": "along-a", "pose": [3.22, -3.418, 0.0, 4.7124]},
+  {"role": "goods", "goods": "fuel", "owner": "the tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "e", "in": "zone:0.0", "along": 1.0}, "id": "along-a", "pose": [3.223, -3.418, 0.0, 4.7124]},
   {"role": "goods", "goods": "kitchen", "owner": "the tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.0, "put": {"against": "s", "in": "zone:0.0", "along": 0.7}, "id": "along-b", "pose": [-1.5, -3.981, 0.0, 3.1416]},
   {"role": "goods", "goods": "stores", "owner": "the tutor's household", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.6, "put": {"against": "w", "in": "zone:0.0", "along": 0.1}, "id": "along-c", "pose": [-3.793, -1.181, 0.0, 1.5708]},
   {"role": "goods", "goods": "fuel", "owner": "the tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "n", "in": "zone:0.0", "along": 0.3}, "id": "along-d", "pose": [-2.76, 4.035, 0.0, 0.0]},
-  {"role": "goods", "goods": "kitchen", "owner": "the tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.5}, "id": "along-e", "pose": [-0.138, -3.958, 0.0, 3.1941]},
+  {"role": "goods", "goods": "kitchen", "owner": "the tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.5}, "id": "along-e", "pose": [-0.113, -3.958, 0.0, 3.2026]},
   {"role": "goods", "goods": "stores", "owner": "the tutor's household", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.4, "put": {"against": "s", "in": "zone:0.0", "along": 1.0}, "id": "along-f", "pose": [-3.738, -3.984, 0.0, 3.1416]}
  ],
  "left_free": []}

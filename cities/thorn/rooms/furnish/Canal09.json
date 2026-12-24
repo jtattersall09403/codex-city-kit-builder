@@ -32,8 +32,8 @@
   {"piece": "reed stool", "role": "seat", "user": "the wood carver's household", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "left"}, "id": "seat-f", "pose": [1.416, 1.332, 0.01, 4.7124], "form": "thorn:FurnitureReedStool"},
   {"piece": "reed stool", "role": "seat", "user": "the wood carver's household", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "right"}, "id": "seat-g", "pose": [3.094, 1.332, 0.01, 1.5708], "form": "thorn:FurnitureReedStool"},
   {"piece": "reed rug", "role": "dressing", "why": "worn where the chairs are drawn back", "put": {"middle": ["hearth-1", "light-4", "light-4"], "faces": "s"}, "id": "rug-a", "pose": [2.255, 1.333, 0.01, 0.0], "form": "thorn:FurnitureReedRug"},
-  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-a", "pose": [6.518, -0.289, 1.203, 4.7124], "form": "thorn:FurnitureReedStar"},
-  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.1, "height": 1.6}, "id": "sign-b", "pose": [6.384, 1.061, 1.203, 4.7124], "form": "thorn:FurnitureReedStar"},
-  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.8}, "id": "sign-c", "pose": [6.483, -0.439, 1.403, 4.7124], "form": "thorn:FurnitureReedStar"}
+  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-a", "pose": [6.52, -0.289, 1.203, 4.7124], "form": "thorn:FurnitureReedStar"},
+  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.1, "height": 1.6}, "id": "sign-b", "pose": [6.387, 1.061, 1.203, 4.7124], "form": "thorn:FurnitureReedStar"},
+  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.8}, "id": "sign-c", "pose": [6.485, -0.439, 1.403, 4.7124], "form": "thorn:FurnitureReedStar"}
  ],
  "left_free": []}

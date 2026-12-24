@@ -14,11 +14,10 @@
   {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "the shell drillers", "amount": "few", "why": "fish, saltrice and a jug. Here: a pair of felt shoes and a hymnbook with a leaf in it", "serves": ["homes"]},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-1.469, -1.417, 1.33, 3.5826], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the shell drillers", "amount": "few", "why": "small things in daily use. Here: a mended bowl and coins sewn into a pillow", "serves": ["homes"]},
-  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [2.418, 2.435, 1.071, 6.2832], "form": "thorn:FurnitureReedPegs"},
-  {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.75}, "why": "for sorting shell", "pose": [3.204, 1.37, 1.365, 5.0073], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [2.418, 2.443, 1.071, 6.2832], "form": "thorn:FurnitureReedPegs"},
+  {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-1", "along": 0.7, "height": 1.75}, "why": "for sorting shell", "pose": [1.021, 2.564, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "sand and water for drilling", "pose": [-1.961, -1.441, 0.0, 3.5826], "form": "ware:StoreJar"},
-  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-a", "pose": [1.382, 2.466, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "sign-a"}, "goods": "household", "owner": "the shell drillers", "amount": "some", "why": "the good things, out of reach. Here: a sour apple, a cup with no handle and a feather"},
-  {"role": "goods", "goods": "kitchen", "owner": "the shell drillers", "amount": "some", "why": "strung up to dry where the smoke reaches it", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-1.482, 2.427, 1.35, 0.0]}
+  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:1.0", "along": 0.18, "height": 1.5}, "id": "sign-a", "pose": [-1.855, 2.466, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "sign-a"}, "goods": "household", "owner": "the shell drillers", "amount": "some", "why": "the good things, out of reach. Here: a sour apple, a cup with no handle and a feather"}
  ],
  "left_free": []}

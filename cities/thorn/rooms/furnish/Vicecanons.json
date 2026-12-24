@@ -11,8 +11,8 @@
   {"id": "kept-c", "piece": "wide jar", "role": "store", "put": {"at": "kept-b", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-4.246, -0.811, 0.0, 2.2655], "form": "ware:StoreJar"},
   {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-a", "pose": [2.688, -1.859, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the Vicecanons' clerk", "amount": "some", "why": "small tools and spare parts. Here: a jug and three cups for the hearing, a land register and a broken hinge"},
-  {"piece": "reed wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.5}, "id": "sign-b", "pose": [-3.652, -1.812, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
+  {"piece": "reed wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.62, "height": 1.5}, "id": "sign-b", "pose": [-0.983, -1.862, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-d", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the Vicecanons' clerk", "amount": "some", "why": "last year's papers. Here: a judgement awaiting wax, a water ruling and a petition"},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "s", "in": "zone:0.0", "along": 0.62, "height": 1.6}, "id": "sign-c", "pose": [-1.05, -1.873, 1.215, 3.1416], "form": "King of the Murkmire.esp:0157E5"}
+  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.6}, "id": "sign-c", "pose": [-3.905, -1.876, 1.215, 3.1416], "form": "King of the Murkmire.esp:0157E5"}
  ],
  "left_free": []}

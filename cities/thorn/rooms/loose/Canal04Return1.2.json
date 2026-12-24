@@ -31,5 +31,6 @@
   {"id": "loose-29", "edid": "BirdEgg01", "record": "INGR", "on": "household-niche-1", "goods": "goods-e", "pose": [-0.06, -2.381, 0.9, 4.2475], "owner": "the family behind the screen"},
   {"id": "loose-30", "edid": "BirdEgg03", "record": "INGR", "on": "household-niche-1", "goods": "goods-e", "pose": [0.121, -2.505, 0.9, 0.7647], "owner": "the family behind the screen"},
   {"id": "loose-31", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "bed-a", "pose": [2.563, -1.158, 0.0, 1.3124], "owner": "the couple"},
-  {"id": "loose-32", "edid": "BasicTankard01", "record": "MISC", "on": "bed-b", "pose": [3.371, 2.252, 0.0, 5.5279], "owner": "a child or a parent"}
+  {"id": "loose-32", "edid": "BasicTankard01", "record": "MISC", "on": "bed-b", "pose": [3.371, 2.252, 0.0, 5.5279], "owner": "a child or a parent"},
+  {"id": "loose-33", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.755, 2.343, 0.0, 1.5239], "owner": "the family behind the screen"}
  ]}

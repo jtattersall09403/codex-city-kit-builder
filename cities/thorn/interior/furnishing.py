@@ -128,6 +128,7 @@ def stores(p, q):
 def stack(p, q):
     """Goods on the open floor, walked round: a barrel or crate in the middle and the rest against it."""
     K = p.h.stack(p, q); a = p.add('stack', K[0][0], 'store' if K[0][0] != B else 'container', [{'middle': q['id'], 'faces': f} for f in 'snew'], K[0][1], **(dict(owner=p.folk, contents='stock', lock=0) if K[0][0] == B else {}))
+    if K[0][0] == B: p.add('stack', LB, 'store', [{'on': a, 'where': [.5, .5], 'turn': t} for t in (12, -9, 0)], 'one on another, to leave room to walk')          # a crate is opened from above: nothing on its lid
     for (piece, what), side in zip(K[1:], ('left', 'right', 'back', 'left', 'right')): a2 = p.add('stack', piece, 'store', [{'at': a, 'side': side, 'faces': f, 'gap': g} for g in (.04, .1) for f in ('same', 'away')], what)
 
 
@@ -241,6 +242,11 @@ class Fit:
         self.rec, self.w = rec, world; self.room = Room(rec, world, pieces); self.L = {}; self.body = {}; self.sat = set(); D = [self.room.parts[f'door-{i+1}'] for i in range(len(rec['doors']))]
         self.ways = [LineString([p['at'][:2], d['arrival'][:2]]).buffer(.47, cap_style='flat').union(Point(np.array(p['at'][:2])+np.array(p['look'], float)*C.STEP).buffer(C.CLEAR+.02)) for p, d in zip(D, rec['doors'])]; self.leaves = [Point(p['at'][:2]).buffer(C.LEAF+.01) for p in D]; self.z = [d['arrival'][2] for d in rec['doors']]
 
+    def panes(self):
+        """The room's windows, written by the export: [x0, y0, x1, y1, foot, head]."""
+        if not hasattr(self, 'panes_'): f = WORK/self.rec['shell']/'windows.json'; self.panes_ = json.loads(f.read_text()) if f.exists() else []
+        return self.panes_
+
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat
         if not works and 'enter' not in k: return None
@@ -295,6 +301,7 @@ class Fit:
         if kind in ('hung', 'over'):
             for l in self.rec['lights']:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
+        if kind == 'hung' and any(min(t.hi, z1)-max(t.lo, z0) > .04 and t.plan.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.12, cap_style='flat')) for x0, y0, x1, y1, z0, z1 in self.panes()): return 'hangs across a window'
         if kind == 'hung' and backed(self.w, t.t) > .12: return 'hangs over an opening'
         if t.t.piece.get('lid'):
             p = t.plan.buffer(-.05); a, b = t.hi, t.hi+t.t.piece['lid']; xy = C.cells(p)
@@ -492,13 +499,18 @@ def settle(rec, plan, solids, tris):
             gone = set(gone)
             while more := {r['id'] for r in things if r['id'] not in gone and gone & set(U.needs(r))}: gone |= more
             return [r for r in things if r['id'] not in gone]
-        for i in sorted(hard(faults)):
-            at = room.things[i].middle() if i in room.things else None; near = sorted((r['id'] for r in f['things'] if r['id'] not in had and r['id'] in room.things), key=lambda j: 0 if at is None else float(np.hypot(*(room.things[j].middle()-at))))
-            for j in near[:8]:
-                less = without(f['things'], [j]); F2, room2 = C.check(rec, dict(f, things=less), solids, drawn=tris)
-                if i not in hard(F2) and len(hard(F2)) < len(hard(faults)): f = dict(f, things=less); rows, faults, room = less, F2, room2; break
+        def heal(f, faults, room):
+            for i in sorted(hard(faults)):
+                at = room.things[i].middle() if i in room.things else None; near = sorted((r['id'] for r in f['things'] if r['id'] not in had and r['id'] in room.things), key=lambda j: 0 if at is None else float(np.hypot(*(room.things[j].middle()-at))))
+                for j in near[:8]:
+                    less = without(f['things'], [j]); F2, room2 = C.check(rec, dict(f, things=less), solids, drawn=tris)
+                    if i not in hard(F2) and (len(hard(F2)) < len(hard(faults)) or not hard(F2) & hard(faults)): f = dict(f, things=less); rows, faults, room = less, F2, room2; break
+            return f, faults, room
+        for _ in range(6):          # the check speaks of seats nobody can reach only when every way is open: heal again until it is silent
+            was = hard(faults); f, faults, room = heal(f, faults, room); rows = f['things']
+            if not hard(faults) or hard(faults) == was: break
         if any(i == 'room' for i, w in faults if not later(w)):          # several shut a way between them: the last to come go first, then back come those that were not to blame
-            new = [r['id'] for r in f['things'][::-1] if r['id'] not in had and r['id'] in room.things and not C.Laid(room.things[r['id']]).flat]; shut = lambda gone: 'room' in hard(C.check(rec, dict(f, things=without(f['things'], gone)), solids, drawn=tris)[0]); lo, hi = 0, len(new)
+            new = [r['id'] for r in f['things'][::-1] if r['id'] not in had and r['id'] in room.things and room.things[r['id']].piece['kind'] not in ('over', 'hung') and not C.Laid(room.things[r['id']]).flat]; shut = lambda gone: 'room' in hard(C.check(rec, dict(f, things=without(f['things'], gone)), solids, drawn=tris)[0]); lo, hi = 0, len(new)
             if new and not shut(new):
                 while hi-lo > 1:
                     mid = (lo+hi)//2; lo, hi = (lo, mid) if not shut(new[:mid]) else (mid, hi)
@@ -506,7 +518,12 @@ def settle(rec, plan, solids, tris):
                 for i in list(gone[:-1]):
                     if not shut([j for j in gone if j != i]): gone.remove(i)
                 f = dict(f, things=without(f['things'], gone)); rows = f['things']; faults, room = C.check(rec, f, solids, drawn=tris)
-        bad, by = reach.culprit(T(room, rows)); faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
+        f, faults, room = heal(f, faults, room); rows = f['things']          # what the opening of a way brought to light
+        for _ in range(12):          # a seat or a table of this pass that nobody can walk to is not kept
+            bad, by = reach.culprit(T(room, rows)); mine = [i for i in ([by] if by else [])+bad if i not in had]
+            if not mine: break
+            f = dict(f, things=without(f['things'], mine[:1])); rows = f['things']; faults, room = C.check(rec, f, solids, drawn=tris)
+        faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
     out = dict(out); plan.moved = {i: sorted(b) for i, b in seen.items() if i in room.things}; return rec, f, faults, room, out
 

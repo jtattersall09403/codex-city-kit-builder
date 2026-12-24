@@ -65,11 +65,8 @@
   {"id": "loose-63", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-2.645, 4.699, 6.6, 1.5915], "owner": "a servant or apprentice"},
   {"id": "loose-64", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-3.045, 5.583, 6.6, 4.663], "owner": "the laundry household"},
   {"id": "loose-65", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [-2.637, 5.585, 6.6, 4.663], "owner": "the laundry household"},
-  {"id": "loose-66", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [1.257, -0.345, 6.6, 0.0299], "owner": "the laundry household"},
-  {"id": "loose-67", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.69, 4.52, 6.6, 2.3396], "owner": "the laundry household"},
-  {"id": "loose-68", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [-2.191, 4.435, 6.6, 3.6596], "owner": "the laundry household"},
-  {"id": "loose-69", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-c", "pose": [0.561, -2.515, 6.6, 1.1639], "owner": "the couple"},
-  {"id": "loose-70", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.734, -1.398, 6.857, 3.0707], "owner": "the laundry household"},
-  {"id": "loose-71", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [0.603, -1.966, 6.6, 4.8707], "owner": "the laundry household"},
-  {"id": "loose-72", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.672, -1.315, 6.6, 3.183], "owner": "the laundry household"}
+  {"id": "loose-66", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [-1.661, 4.526, 6.6, 2.4538], "owner": "the laundry household"},
+  {"id": "loose-67", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-c", "pose": [0.555, -2.51, 6.6, 1.057], "owner": "the couple"},
+  {"id": "loose-68", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.72, -1.384, 6.857, 3.2501], "owner": "the laundry household"},
+  {"id": "loose-69", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.534, -1.322, 6.6, 3.1157], "owner": "the laundry household"}
  ]}

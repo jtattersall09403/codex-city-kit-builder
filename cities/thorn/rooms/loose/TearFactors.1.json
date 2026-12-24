@@ -1,8 +1,8 @@
 {"room": "TearFactors.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "ALPAClutterScrolls04", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [3.651, 1.415, 0.84, 4.5373], "owner": "the factors of Tear"},
-  {"id": "loose-2", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [3.639, 1.111, 0.84, 6.2063], "owner": "the factors of Tear"},
-  {"id": "loose-3", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [3.703, 1.05, 1.054, 3.126], "owner": "the factors of Tear"},
+  {"id": "loose-1", "edid": "ALPAClutterScrolls04", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [-1.667, 1.526, 0.84, 6.1185], "owner": "the factors of Tear"},
+  {"id": "loose-2", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.362, 1.517, 0.84, 6.2063], "owner": "the factors of Tear"},
+  {"id": "loose-3", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.302, 1.582, 1.054, 4.7072], "owner": "the factors of Tear"},
   {"id": "loose-4", "edid": "SilverGoblet02", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-0.538, 1.871, 1.65, 1.5708], "owner": "the factors of Tear"},
   {"id": "loose-5", "edid": "Saw01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [0.027, 1.878, 1.764, 0.0504], "owner": "the factors of Tear"},
   {"id": "loose-6", "edid": "BlacksmithHammer01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [0.182, 1.848, 2.036, 3.1013], "owner": "the factors of Tear"},
@@ -12,7 +12,8 @@
   {"id": "loose-10", "edid": "Inkwell01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [-1.687, 1.835, 1.65, 3.6863], "owner": "the factors of Tear"},
   {"id": "loose-11", "edid": "Quill01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [-1.747, 1.801, 1.864, 1.6163], "owner": "the factors of Tear"},
   {"id": "loose-12", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [0.718, 0.947, 0.0, 3.0659], "owner": "the factors of Tear"},
-  {"id": "loose-13", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.066, -0.606, 0.0, 0.3869], "owner": "the factors of Tear"},
-  {"id": "loose-14", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.631, -0.697, 0.0, 1.7069], "owner": "the factors of Tear"},
-  {"id": "loose-15", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [1.619, 1.624, 0.0, 3.0813], "owner": "the factors of Tear"}
+  {"id": "loose-13", "edid": "Book2ReligiousAncestorsandtheDunmer", "record": "BOOK", "on": "bed-b", "pose": [1.419, 0.827, 0.029, 3.0244], "owner": "the factors of Tear"},
+  {"id": "loose-14", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [3.783, 1.387, 0.0, 1.6295], "owner": "the factors of Tear"},
+  {"id": "loose-15", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.053, -0.612, 0.0, 0.3728], "owner": "the factors of Tear"},
+  {"id": "loose-16", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-1.598, -0.706, 0.0, 1.6928], "owner": "the factors of Tear"}
  ]}

@@ -51,7 +51,7 @@
   {"id": "kept-o", "piece": "wide basket", "role": "store", "put": {"at": "kept-n", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [3.72, -3.627, 0.01, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "ledge-g", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.0-5", "along": 0.2, "height": 1.4}, "why": "put down here and never moved", "pose": [1.98, 1.783, 1.24, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-j", "role": "goods", "put": {"on": "ledge-g"}, "goods": "household", "owner": "the smith", "amount": "some", "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap", "serves": ["smith"]},
-  {"id": "sign-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-3", "along": 0.25, "height": 1.7}, "why": "to cover a bare wall", "pose": [3.742, -3.826, 1.325, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "sign-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-5", "along": 0.75, "height": 1.7}, "why": "to cover a bare wall", "pose": [5.514, 1.761, 1.325, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.95}, "why": "kept cool against the stone", "pose": [1.459, -3.565, 0.01, 3.1416], "form": "ware:OilJar"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.2", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-3.667, 0.635, 8.666, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
  ],

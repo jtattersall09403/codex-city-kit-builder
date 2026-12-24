@@ -14,10 +14,8 @@
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.9}, "why": "their good clothes", "pose": [-1.392, -2.483, 0.0, 3.1416], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.05}, "why": "filled from the canal each morning", "pose": [-0.77, 2.53, 0.0, 0.0], "form": "thorn:FurnitureThornWashstand"},
   {"piece": "reed pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:0.0", "along": 0.9, "height": 1.55}, "id": "sign-a", "pose": [1.309, 2.766, 1.071, 0.0], "form": "thorn:FurnitureReedPegs"},
-  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "s", "in": "zone:0.0", "along": 0.1, "height": 1.5}, "id": "sign-b", "pose": [1.163, -2.532, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
+  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "s", "in": "zone:0.0", "along": 0.1, "height": 1.5}, "id": "sign-b", "pose": [1.163, -2.582, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "the stilt-house weaver", "amount": "some", "why": "what is wanted at night. Here: a knife for splitting reed and straw, a flower to match a red and a jug of water"},
-  {"role": "goods", "goods": "household", "owner": "the stilt-house weaver", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:0.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-2.008, -1.04, 1.35, 1.5708]},
-  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.5}, "id": "sign-c", "pose": [-1.183, -2.582, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the stilt-house weaver", "amount": "some", "why": "put up here and forgotten. Here: a pattern in knotted cord, a cup of black water and soap in a dish"}
+  {"role": "goods", "goods": "household", "owner": "the stilt-house weaver", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-2.058, -1.694, 1.35, 1.5708]}
  ],
  "left_free": []}

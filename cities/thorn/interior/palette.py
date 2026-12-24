@@ -33,7 +33,7 @@ CUTOUT = set()
 ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 1.), clay=('lime', (.52, .29, .18), .75), thatch=('reeds', (.82, .80, .74), 1.), paving=('dressed', (.86, .84, .80), 1.))
 # The timber sheets are near neutral, and a vertex colour gives each wood its own colour: one sheet, many woods. (beams, boards on walls, boards walked on)
 NEUTRAL = (1., 1.75, 2.9); HONEY = tuple(1/v for v in NEUTRAL); OAK, GREY, TAR, RED, PALE, SCRUB = (.80, .52, .36), (.78, .76, .76), (.36, .24, .17), (.72, .34, .20), (1., .80, .62), (.95, .82, .72)
-WOODS = [(HONEY, HONEY, HONEY), (TAR, OAK, SCRUB), (GREY, GREY, SCRUB), (TAR, RED, OAK), (PALE, HONEY, PALE)]
+WOODS = [(HONEY, HONEY, HONEY), (TAR, OAK, SCRUB), (GREY, GREY, SCRUB), (TAR, RED, OAK), (PALE, HONEY, PALE), (OAK, RED, OAK)]
 WALLWOOD = .88               # boards on walls, doors and furniture are darker than boards walked on
 
 SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 beige_wall_002',

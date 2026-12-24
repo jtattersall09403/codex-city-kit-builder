@@ -57,7 +57,7 @@
   {"id": "ledge-d", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [1.644, 0.162, 4.63, 2.4688], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-l", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "the divers' household", "amount": "some", "why": "small things in daily use. Here: a saucer of buttons' shell, a glove and soap in a dish", "serves": ["homes"]},
   {"id": "pegs-b", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "a lodger's things", "pose": [-0.484, 1.75, 4.37, 2.4688], "form": "thorn:FurnitureReedPegs"},
-  {"id": "sign-d", "piece": "reed woven panel", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [1.684, 0.22, 4.039, 2.4688], "form": "thorn:FurnitureReedWovenPanel"},
+  {"id": "sign-d", "piece": "reed woven panel", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [1.679, 0.213, 4.039, 2.4688], "form": "thorn:FurnitureReedWovenPanel"},
   {"id": "mat-e", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:1.1", "desk-2"], "faces": "n"}, "why": "warm underfoot", "pose": [0.494, 2.714, 3.3, 3.1416], "form": "thorn:FurnitureReedRug"}
  ],
  "left_free": []}

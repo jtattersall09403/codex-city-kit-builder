@@ -448,6 +448,19 @@ def ceiling(room, look=None):
 
 
 # ---------------------------------------------------------------------------------------------- stairs
+def flank(m, P, u, w, ln, z, zs, slope, q, side):
+    """The closed side of a stair, else one blank wall: a row of blind arches that climb with the steps, set back in shade, over a plain foot."""
+    h = lambda s: zs-z+s*slope; s0 = max(.25, (1.2-(zs-z))/slope); n = int((ln-.12-s0)/.86)
+    if n < 1: return
+    flip = np.dot((u[1], -u[0]), w) < 0; A, B = (P, P+u*ln) if not flip else (P+u*ln, P); H = h(ln); f = Face([*A, z], [*B, z], [*A, z+H], [*B, z+H]); at = lambda s: s if not flip else ln-s; wood = q['rib'] in ('beam', 'reeds'); k = TILE[side]
+    for i in range(n):
+        c = ln-.12-.86*(i+.5); t = h(c-.31)-.16-.30; t = min(t, 1.9)
+        if t < .45: continue
+        o = outline('rect' if wood else q['arch'] if q['arch'] in ('round', 'pointed') else 'rect', at(c), .30, .62, t, 4); m.poly(side, f.at(o[:, 0], o[:, 1], .006), o/k, np.interp(o[:, 1], [.3, .3+t], [.62, .42])[:, None]*np.ones(3))
+        band(m, f, o, .085, .035, 'beam' if wood else 'trim', (0., .05) if wood else T('voussoir'), False)
+    L = [f.at(x, y, d) for x, y, d in ((0, .0, .03), (ln, .0, .03), (ln, .2, .03), (0, .2, .03))]; mat = 'beam' if wood else 'trim'; v = (0., .1) if wood else T('mould'); m.quad(mat, *L, [(0, v[0]), (ln/4, v[0]), (ln/4, v[1]), (0, v[1])], .85); m.quad(mat, L[3], L[2], f.at(ln, .2, 0), f.at(0, .2, 0), [(0, v[1]-.01), (ln/4, v[1]-.01), (ln/4, v[1]), (0, v[1])], .95)
+
+
 def stair(room, st, look=None):
     """Treads, risers, the closed side, and a parapet or rail."""
     q = dict(STYLE[room.style]); q.update(look or {}); m = Mesh(); stone = q['rib'] not in ('beam', 'reeds'); top = dict(velothi='block', tsonac='basalt').get(room.style, 'dressed') if stone else 'deck'; tone = np.array(q['foot'][1]) if stone and room.style == 'imperial' else np.ones(3); solids = []; v0, v1 = T('nosing'); z0 = st.z0
@@ -468,6 +481,7 @@ def stair(room, st, look=None):
         if stilt: low = [(ln, max(base, zs+n*rise-.34)), (min(ln, max(0, (base-zs+.34)/rise*g)), base), (0, base)] if zs-.34 < base else [(ln, zs+n*rise-.34), (0, zs-.34)]
         pts = np.array([(0, zs)]+prof+low if zs > base+.01 else prof[:0]+[(0, zs)]+prof+low[:-1]); P = np.column_stack((a+u*pts[:, :1], pts[:, 1])); Q = P+o; U = np.stack([pts[:, 0], pts[:, 1]], 1)/TILE[side]; cw = u[0]*w[1]-u[1]*w[0]
         m.poly(side, Q if cw < 0 else Q[::-1], U if cw < 0 else U[::-1], np.array([.8]*len(Q)))
+        if not stilt and zs-base < .02: flank(m, a+w*.004, u, w, ln, base, zs, rise/g, q, side)
         if not stilt:          # the tall back end, seen where the stair does not end at a wall
             b_ = b+w*.006; q4 = [[*b_, base], [*r, base], [*r, zs+n*rise], [*b_, zs+n*rise]]; m.quad(side, *(q4 if cw < 0 else q4[::-1]), None, .7)
         if stilt:

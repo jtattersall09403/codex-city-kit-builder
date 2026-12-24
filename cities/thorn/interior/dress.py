@@ -10,6 +10,7 @@ import own
 from furnish import check as C, put as U
 FIRE = {'hearth', 'open hearth', 'kitchen bench'}
 HOLY = {'altar', 'shrine'}
+from shapely.geometry import Point
 BARE = {'cell': 'a prisoner is given nothing to pull down', 'strongroom': 'bare walls show at once if anyone has been at them'}
 AT = (.5, .25, .75, .1, .9, .38, .62, 0., 1., .18, .82, .31, .69, .44, .56, .06, .94)
 
@@ -59,8 +60,13 @@ def enrich(F, plan, rec, rows, free, reach=None):
     def add(row, on=None):
         row = dict(row); made[0] += 1; row.update({'piece': own.choose(row['piece'], plan.hand, made[0])} if 'piece' in row else {}); row['id'] = name(row.pop('k')); t, why = F.tries(row)
         if not t: ids.discard(row['id']); return None
+        if not t.flat and t.lo < t.t.pose[2]+1.2 and not {'over', 'hung', 'on'} & set(row['put']) and any(abs(u['at'][2]-t.t.pose[2]) < .6 and t.plan.distance(Point(u['at'][:2])) < .45 for u in rec['uses']): del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None          # never on the spot where somebody stands to use a thing
         if 'over' not in row['put'] and set(floors.lost(solid())[0])-shut: del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
         if reach and 'over' not in row['put'] and set(reach.lost(ask, list(F.room.things.values())))-shut_out: del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
+        if reach and row.get('role') == 'seat':          # its own seats are asked for too, now and with everything set down later
+            mine = F.room.things[row['id']]
+            if reach.lost([mine], list(F.room.things.values())): del F.L[row['id']], F.room.things[row['id']], F.body[row['id']]; ids.discard(row['id']); return None
+            ask.append(mine)
         rows.append(row)
         if on: rows.append(dict(id=name('goods'), role='goods', put={'on': row['id']}, goods=on[0], owner=H.folk, amount='some', why=on[1]))
         return row
@@ -91,7 +97,7 @@ def enrich(F, plan, rec, rows, free, reach=None):
                         if got: return got
 
     # the open middle of a big room: people draw up a table there
-    from shapely.geometry import Polygon, Point; from shapely import maximum_inscribed_circle; from itertools import combinations_with_replacement as pick
+    from shapely.geometry import Polygon; from shapely import maximum_inscribed_circle; from itertools import combinations_with_replacement as pick
     QUIET = {'cell', 'altar', 'shrine', 'open hold floor', 'work floor', 'practice floor', 'confiscation store', 'strongroom', 'devotion point'} | set(BARE)
     for r in R:
         z = 'zone:'+r['id'].split('.', 1)[1]; q = zones[z]
@@ -101,7 +107,9 @@ def enrich(F, plan, rec, rows, free, reach=None):
             some = [z]
             while len(some) < min(18, len(at)): some.append(max((k for k in at if k not in some), key=lambda k: min(np.hypot(*(at[k]-at[o])) for o in some)))
         spots_ = [(np.mean([at[k] for k in c], 0), list(c)) for c in pick(some, 3)]
-        for turn in range(min(4 if r['area'] < 300 else 10, 1+int(r['area']//45))):
+        most = min(4 if r['area'] < 300 else 10, 1+int(r['area']//45)); drawn = 0
+        for turn in range(most*3 if wide_ else most):          # a gallery's well or a pier spoils some spots of a hall: look further before giving up
+            if drawn >= most: break
             g = Polygon(r['outline']).buffer(0)
             for t in F.L.values():
                 if not t.flat and abs(t.t.pose[2]-r['floor']) < .6: g = g-t.plan.envelope
@@ -110,21 +118,39 @@ def enrich(F, plan, rec, rows, free, reach=None):
             for d in rec['doors']:
                 if d['room'] == r['id']: g = g-Point(d['arrival'][:2]).buffer(1.)
             for p in tried_: g = g-Point(p).buffer(1.6)
+            for u in rec['uses']:          # and room to come to each use with a chair drawn out at the table
+                if u['room'] == r['id']: g = g-Point(u['at'][:2]).buffer(.8)
             if g.is_empty or g.area < 4: break
             c = maximum_inscribed_circle(g); m = np.array(c.coords[0]); got = None
             if c.length < 1.75: break
             near = sorted((float(np.hypot(*(p-m))), n) for p, n in spots_ if g.contains(Point(p)))[:12]; kind = 'round table' if turn % 2 == 0 else 'work table'; sale = bool(q['roles'] & {'counter', 'bench', 'hearth', "brokers' table"})
             why = ['wherever there is room, somebody draws up a stool', 'for whoever comes in late', 'moved nearer the light on dark days', 'cards and dice, when the work is done'][(H.s+made[0]) % 4]
+            if wide_ and drawn % 3 == 1:          # not a hall of one table many times over: here two benches face each other across a rug
+                pair_ = a_ = None
+                for d_, n in near:
+                    if pair_: break
+                    a_ = d_ < 1.8 and add(dict(k='seat', piece='back bench', role='seat', user=H.folk, why='where talk goes on after the meeting', put={'middle': n, 'faces': 's'}))
+                    if not a_: continue
+                    pair_ = next((v for g_ in (1.1, 1.3, .9, 1.5) for v in [add(dict(k='seat', piece='back bench', role='seat', user=H.folk, why='drawn up to face the other', put={'at': a_['id'], 'side': 'front', 'gap': g_, 'faces': 'it'}))] if v), None)
+                    if not pair_: del F.L[a_['id']], F.room.things[a_['id']], F.body[a_['id']]; ids.discard(a_['id']); rows.remove(a_); ask[:] = [t for t in ask if t.row['id'] != a_['id']]
+                if pair_: drawn += 1; continue
             for piece in (kind, 'round table', 'small table'):
                 got = next((v for d_, n in near if d_ < (1.8 if wide_ else .9) for f in 'se' for v in [add(dict(k='mid', piece=piece, role='table', user=H.folk, why=why, put={'middle': n, 'faces': f}), ('kitchen', 'cups left from last night') if sale else ('papers', 'what the council has not yet settled') if wide_ else ('household', 'whatever was in somebody\'s hands'))] if v), None)
                 if got: break
             if not got and wide_: tried_.append(m); continue
             if not got: break
-            sat = []
+            drawn += 1; sat = []
             for side in ('front', 'back', 'left', 'right')[:4 if q['area'] > 28 else 3]:
                 sat.append(next((v for slide in (0, .25, -.25) for v in [add(dict(k='seat', piece='stool', role='seat', user=H.folk, why='pulled up to the table', put={'at': got['id'], 'side': side, **({'slide': slide} if slide else {})}))] if v), None))
             if turn % 3 != 2: add(dict(k='rug', piece='rush rug' if turn % 3 else 'great rug', role='dressing', why='worn where the chairs are drawn back', put=dict(got['put']))) or add(dict(k='rug', piece='rush rug', role='dressing', why='worn where the chairs are drawn back', put=dict(got['put'])))          # not every table has one
             if any(sat): F.sat.add(got['id']); F.body[got['id']] = None          # it is used from its stools: what is set down after must leave room for them, not for somebody standing where they are
+            if wide_ and sum(1 for l in C.lamps(rec) if l['kind'] != 'daylight' and np.hypot(*(np.array(l['at'][:2])-m)) < 3.9 and abs(l['at'][2]-r['floor']-1.5) < 2)+sum(1 for t in F.L.values() if t.t.piece.get('light') and np.hypot(*(np.array(t.t.pose[:2])-m)) < 3.9) < 4: add(dict(k='lamp', piece='hanging lantern', role='light', why='hung low enough to read by', put={'over': got['id'], 'where': [.5, .5]}))
+
+        if wide_:          # and no table of a hall stands out of the light: a lantern over it, while the spot has room for one more
+            for i, t in list(F.L.items()):
+                if t.t.piece['kind'] != 'table' or abs(t.t.pose[2]-r['floor']) > .6 or not Polygon(r['outline']).buffer(0).contains(Point(t.t.middle())): continue
+                near_ = [np.hypot(*(np.array(l['at'][:2])-t.t.middle())) for l in C.lamps(rec) if l['kind'] != 'daylight' and abs(l['at'][2]-r['floor']-1.5) < 2]+[np.hypot(*(o.t.middle()-t.t.middle())) for o in F.L.values() if o.t.piece.get('light') and abs(o.t.pose[2]-r['floor']-1.5) < 2]
+                if min(near_, default=9) > 2.6 and sum(d < 3.9 for d in near_) < 4: add(dict(k='lamp', piece='hanging lantern', role='light', why='hung low enough to read by', put={'over': i, 'where': [.5, .5]}))
 
     # the walls
     for turn in range(16):

@@ -83,7 +83,7 @@ def oven(style):
 def stove(style, H):
     """A small raised cooking hearth for a small room: plinth, arched fire mouth, hot plate and a flue to the ceiling."""
     m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .62, .52, 4)
-    zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .42, 'clay', 0., .04, None, 'clay', None, .5, .16); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
+    zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .42, 'clay', 0., .04, 'fill', 'clay', None, .16, .04, True, .03); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
     B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); m.poly('clay', [[-.32, .20, .925], [.32, .20, .925], [.32, .55, .925], [-.32, .55, .925]], None, .14)
     A = [np.array([x, y, .92]) for x, y in ((.40, .18), (-.40, .18), (-.40, 0), (.40, 0))]; q = [np.array([x, y, 1.75]) for x, y in ((.17, .26), (-.17, .26), (-.17, 0), (.17, 0))]
     for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(mat, A[i], A[j], q[j], q[i], None, np.array([.6, .6, .85, .85])[:, None]*np.ones(3)*s)
@@ -573,7 +573,7 @@ def springs(c, r):
         n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
-DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.4, Canal03=1.4, MerchantHall=2.0, NineReturn1=1.7)          # houses of dark board or stone drink the light: their lanterns burn stronger
+DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.9, Canal03=1.4, MerchantHall=2.6, Ulvarys=1.8, NineReturn1=1.7)          # houses of dark board or stone drink the light: their lanterns burn stronger
 
 
 def lights(c, r, F, n):

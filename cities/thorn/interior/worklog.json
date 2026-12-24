@@ -24,7 +24,7 @@
   ],
   "part:plaster": [
    null,
-   "quiet limewash in place of the scratched one; no reader yet",
+   "quiet limewash; no reader marks a sheet by itself",
    "this commit"
   ],
   "part:reed, mat, thatch, glass sheets": [
@@ -63,53 +63,63 @@
    "this commit"
   ],
   "room:Nine": [
-   48,
-   "marked before the altar, the plaster and the light were redone: no altar in view, pews in a loose cluster, bare hall",
+   55,
+   "pews loose, two side niches empty, upper walls plain",
    "this commit"
   ],
   "room:Canal04Return1.3": [
-   45,
-   "marked before the windows and plaster were redone: loose window slabs, drawn cracks, almost nothing in it",
+   44,
+   "very small and nearly empty; the stove takes a third of the view",
    "this commit"
   ],
   "room:DockTavern": [
-   66,
-   "marked before the middle table: empty middle, one orange wood, tidy small things",
+   54,
+   "this view shows no bar; middle table with plain shapes for goods",
    "this commit"
   ],
   "room:ThornPalace": [
-   55,
-   "marked before the pillar left the view: hangings crossed by shelves, one zigzag everywhere, purpose unclear",
+   66,
+   "one table and chairs many times over (facing benches added since); zigzag everywhere",
    "this commit"
   ],
   "room:Cardruhn": [
-   67,
-   "a drawn book that reads as a red block, bare upper walls, plain beds",
+   46,
+   "empty middle of the floor; hood and headboard large in the view",
    "this commit"
   ],
   "room:SaintRoris": [
-   52,
-   "marked before the altar was made solid: thin hoops, one tan block everywhere",
+   63,
+   "overlit, no focal object in this view",
    "this commit"
   ],
   "room:ResinShop": [
-   50,
-   "marked before the ribs and windows were redone: purpose unclear behind its parapet, flat light",
+   35,
+   "marked before its stair wall got arches and its stove soot: blank stair wall, nothing says resin in this view",
    "this commit"
   ],
   "room:NineReturn1.1": [
-   50,
-   "dark, a blank block wall by the stair, nearly empty",
+   40,
+   "marked before its stair got panels: nearly empty stair hall",
    "this commit"
   ],
   "room:Canal19": [
-   68,
-   "marked before the ribs were redone: ribs out of line, scratched plaster, empty niche",
+   62,
+   "long plain walls, bedding a little stiff",
    "this commit"
   ],
   "room:MerchantHall": [
-   62,
-   "marked before its lanterns were raised: gloomy, one brown, no signs of use",
+   57,
+   "dark, one brown; marked before its table lanterns",
+   "this commit"
+  ],
+  "room:Ulvarys": [
+   43,
+   "crates set out at intervals; dark, marked before more light",
+   "this commit"
+  ],
+  "part:goods rows that name what lies there": [
+   95,
+   "none; 788 rows of 881 name their household's own things, no two the same",
    "this commit"
   ]
  }

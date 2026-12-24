@@ -24,7 +24,7 @@
   {"id": "store-b", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "pickled greens", "pose": [-0.774, -3.319, 0.0, 3.8502], "form": "ware:StoreJar"},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"at": "berth-1", "side": "left", "gap": 0.05, "faces": "same"}, "why": "patterns pricked on paper", "pose": [0.793, 5.179, 0.0, 0.0], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "glaze, bought by the jar", "pose": [3.429, 1.563, 0.0, 4.8173], "form": "ware:OilJar"},
-  {"role": "goods", "goods": "fuel", "owner": "the tile painter's household", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "e", "in": "zone:0.0", "along": 0.9}, "id": "along-a", "pose": [3.172, 0.232, 0.0, 4.7124]},
-  {"role": "goods", "goods": "tools", "owner": "the tile painter's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "e", "in": "zone:0.0", "along": 0.18, "height": 1.9}, "wide": 0.8, "id": "wall-a", "pose": [3.415, 3.902, 1.55, 4.8018]}
+  {"role": "goods", "goods": "fuel", "owner": "the tile painter's household", "amount": "some", "why": "dry wood for a week", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.9}, "id": "along-a", "pose": [3.172, 0.122, 0.0, 4.7124]},
+  {"role": "goods", "goods": "tools", "owner": "the tile painter's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "e", "in": "zone:0.0", "along": 0.18, "height": 1.9}, "wide": 0.8, "id": "wall-a", "pose": [3.415, 3.899, 1.55, 4.8014]}
  ],
  "left_free": [{"id": "free-a", "at": "zone:0.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

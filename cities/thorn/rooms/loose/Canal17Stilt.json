@@ -2,17 +2,14 @@
  "loose": [
   {"id": "loose-1", "edid": "Flagon", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.889, 1.753, 1.53, 0.0], "owner": "the stilt-house weaver"},
   {"id": "loose-2", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.89, 1.141, 1.63, 0.0], "owner": "the stilt-house weaver"},
-  {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.451, -2.532, 1.63, 4.5947], "owner": "the stilt-house weaver"},
-  {"id": "loose-4", "edid": "Flagon", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.168, -2.529, 1.63, 4.7124], "owner": "the stilt-house weaver"},
-  {"id": "loose-5", "edid": "GhostToken", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.58, -2.589, 1.63, 1.8678], "owner": "the stilt-house weaver"},
-  {"id": "loose-6", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-b", "pose": [0.643, -2.523, 1.644, 4.726], "owner": "the stilt-house weaver"},
-  {"id": "loose-7", "edid": "BasicTankard01", "record": "MISC", "on": "sign-c", "goods": "goods-c", "pose": [-0.877, -2.579, 1.63, 4.7124], "owner": "the stilt-house weaver"},
-  {"id": "loose-8", "edid": "GiantLichen", "record": "INGR", "on": "sign-c", "goods": "goods-c", "pose": [-0.706, -2.579, 1.759, 2.6728], "owner": "the stilt-house weaver"},
-  {"id": "loose-9", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-c", "goods": "goods-c", "pose": [-1.37, -2.58, 1.73, 4.7124], "owner": "the stilt-house weaver"},
-  {"id": "loose-10", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-c", "goods": "goods-c", "pose": [-1.368, -2.581, 1.901, 4.6446], "owner": "the stilt-house weaver"},
-  {"id": "loose-11", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-2.041, -1.052, 1.609, 1.5708], "owner": "the stilt-house weaver"},
-  {"id": "loose-12", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [0.143, -2.299, 0.0, 6.215], "owner": "the stilt-house weaver"},
-  {"id": "loose-13", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.602, -2.307, 0.257, 6.215], "owner": "the stilt-house weaver"},
-  {"id": "loose-14", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-0.306, -2.38, 0.0, 1.2518], "owner": "the stilt-house weaver"},
-  {"id": "loose-15", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "pose": [-1.959, -2.513, 0.0, 6.2584], "owner": "the stilt-house weaver"}
+  {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.451, -2.582, 1.63, 4.5947], "owner": "the stilt-house weaver"},
+  {"id": "loose-4", "edid": "Flagon", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.168, -2.579, 1.63, 4.7124], "owner": "the stilt-house weaver"},
+  {"id": "loose-5", "edid": "GhostToken", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.58, -2.639, 1.63, 1.8678], "owner": "the stilt-house weaver"},
+  {"id": "loose-6", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-b", "pose": [0.643, -2.573, 1.644, 4.726], "owner": "the stilt-house weaver"},
+  {"id": "loose-7", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-2.133, -1.687, 1.656, 1.5708], "owner": "the stilt-house weaver"},
+  {"id": "loose-8", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-0.003, -2.312, 0.0, 6.1868], "owner": "the stilt-house weaver"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.452, -2.307, 0.257, 6.1868], "owner": "the stilt-house weaver"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-0.456, -2.38, 0.0, 1.2236], "owner": "the stilt-house weaver"},
+  {"id": "loose-11", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.749, -0.52, 0.0, 4.8073], "owner": "the stilt-house weaver"},
+  {"id": "loose-12", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "floor", "pose": [-1.698, -1.054, 0.0, 0.4441], "owner": "the stilt-house weaver"}
  ]}

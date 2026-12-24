@@ -32,16 +32,11 @@
   {"id": "loose-30", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-d", "pose": [4.496, 0.175, 1.55, 2.7405], "owner": "the priest of the Nine"},
   {"id": "loose-31", "edid": "BasicTankard01", "record": "MISC", "on": "ledge-a", "goods": "goods-d", "pose": [4.498, 0.694, 1.55, 0.1143], "owner": "the priest of the Nine"},
   {"id": "loose-32", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-d", "pose": [4.496, 0.325, 1.55, 2.7562], "owner": "the priest of the Nine"},
-  {"id": "loose-33", "edid": "GlazedCandles01", "record": "MISC", "on": "mid-a", "goods": "goods-e", "pose": [1.269, 5.007, 0.84, 3.2696], "owner": "the priest of the Nine"},
-  {"id": "loose-34", "edid": "GlazedGoblet01", "record": "MISC", "on": "mid-a", "goods": "goods-e", "pose": [1.479, 5.008, 0.84, 2.943], "owner": "the priest of the Nine"},
-  {"id": "loose-35", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "mid-a", "goods": "goods-e", "pose": [1.689, 4.889, 0.84, 1.2546], "owner": "the priest of the Nine"},
-  {"id": "loose-36", "edid": "SaltriceNoodles", "record": "ALCH", "on": "mid-a", "goods": "goods-e", "pose": [1.685, 4.891, 0.928, 1.5473], "owner": "the priest of the Nine"},
-  {"id": "loose-37", "edid": "FoodWineBottle02", "record": "ALCH", "on": "mid-a", "goods": "goods-e", "pose": [1.778, 5.158, 0.84, 2.2275], "owner": "the priest of the Nine"},
-  {"id": "loose-38", "edid": "Book2ReligiousSpiritofNirn", "record": "BOOK", "on": "bed-a", "pose": [3.442, -0.034, 0.029, 1.498], "owner": "the priest"},
-  {"id": "loose-39", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [4.301, -6.584, 0.0, 1.5288], "owner": "the priest of the Nine"},
-  {"id": "loose-40", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [-2.503, 4.838, 0.0, 5.1693], "owner": "the priest of the Nine"},
-  {"id": "loose-41", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [1.599, -1.799, 0.0, 5.2545], "owner": "the priest of the Nine"},
-  {"id": "loose-42", "edid": "CastIronPotMedium01", "record": "MISC", "on": "floor", "pose": [1.775, -2.429, 0.0, 1.0113], "owner": "the priest of the Nine"},
-  {"id": "loose-43", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [-1.722, 3.552, 0.0, 5.2715], "owner": "the priest of the Nine"},
-  {"id": "loose-44", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [1.753, 6.798, 0.0, 3.2096], "owner": "the priest of the Nine"}
+  {"id": "loose-33", "edid": "Book2ReligiousSpiritofNirn", "record": "BOOK", "on": "bed-a", "pose": [3.427, -0.027, 0.029, 1.5543], "owner": "the priest"},
+  {"id": "loose-34", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [4.295, -6.601, 0.0, 1.5532], "owner": "the priest of the Nine"},
+  {"id": "loose-35", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [-1.955, 3.929, 0.0, 5.3241], "owner": "the priest of the Nine"},
+  {"id": "loose-36", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [2.137, -2.696, 0.0, 5.2778], "owner": "the priest of the Nine"},
+  {"id": "loose-37", "edid": "CastIronPotMedium01", "record": "MISC", "on": "floor", "pose": [2.315, -3.329, 0.0, 1.0346], "owner": "the priest of the Nine"},
+  {"id": "loose-38", "edid": "Basket01", "record": "MISC", "on": "floor", "pose": [-2.815, 5.173, 0.0, 5.1452], "owner": "the priest of the Nine"},
+  {"id": "loose-39", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [-1.035, 2.567, 0.0, 5.3413], "owner": "the priest of the Nine"}
  ]}

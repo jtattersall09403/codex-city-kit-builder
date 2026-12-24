@@ -116,7 +116,7 @@ def names(text, S):
     return out
 
 
-def tell(k, things):
+def tell(k, things, taken=None):
     """Give every row that lies on a top its own things. The same room is told the same each time."""
     b = k if k in OWN else k.split('.')[0]; r = random.Random(sum(ord(c)*(i+3)**3 for i, c in enumerate(k))); own = OWN.get(b, '').split('|') if b in OWN else []; part = [x for x in own]
     r2 = random.Random(sum(map(ord, b))); r2.shuffle(part)
@@ -129,17 +129,22 @@ def tell(k, things):
             else: x = D[g][i[g] % len(D[g])]; i[g] += 1
             if set(names(x, H)) & {w for y in got for w in names(y, H)}: continue
             got.append(x)
-        q['why'] += SEP+(', '.join(got[:-1])+' and '+got[-1])
+        for _ in range(9):          # no two rooms of the city tell the same
+            line = ', '.join(got[:-1])+' and '+got[-1]
+            if taken is None or line not in taken: break
+            got[-1] = r.choice([x for x in D[g] if x not in got and not set(names(x, H)) & {w for y in got[:-1] for w in names(y, H)}])
+        if taken is not None: taken.add(line)
+        q['why'] += SEP+line
     return things
 
 
 def main():
-    import furnishing; H, N = words(); seen = {}; bad = []
+    import furnishing; H, N = words(); seen = {}; bad = []; taken = set()
     for v in [x for o in OWN.values() for x in o.split('|')]+sum(DECK.values(), []):
         if not names(v, H): bad.append(v)
         if names(v, N): bad.append((v, names(v, N)))
     for f in sorted((ROOMS/'furnish').glob('*.json')):
-        d = json.loads(f.read_text()); tell(f.stem, d['things']); f.write_text(furnishing.text(d))
+        d = json.loads(f.read_text()); tell(f.stem, d['things'], taken); f.write_text(furnishing.text(d))
         for q in d['things']:
             if said(q.get('why', '')): seen.setdefault(said(q['why']), []).append(f.stem)
     twice = {k: v for k, v in seen.items() if len(v) > 1}; print(len(seen), 'rows told,', len(twice), 'told twice,', len(bad), 'phrases to mend'); [print(' ', b) for b in bad]; return bool(bad or twice)
