@@ -81,7 +81,7 @@ The rooms are Imperial shells that Argonian soldiers live in: mats beside old bu
 ## Cost and rules
 
 - **Looks come first.** The bar is the best of Skyrim's own forts and towns. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer.
-- **The budget as it stands.** The fort and Thorn's west side are drawn together, and the city's heaviest view is already 699,000 triangles of 700,000. That view reaches the fort's hill, so spend where a player looks: hold the whole outside of the fort under 60,000 triangles, 15 sheets of which at most 4 are its own, and 12 lights. Each room: 7,000 triangles for its shell. A far model for every piece over 7 metres. This budget will be tightened by frame rate work going on now: merge `main` often and read `docs/cost.md` again when it changes.
+- **The budget as it stands.** The fort and Thorn's west side are drawn together, and the kit's share of one view is 1.0 M triangles and 1,000 draws. Thorn uses 0.7 M. The whole outside of the fort may take up to 150,000 triangles, 12 sheets of which at most 6 are its own, and 12 lights; the river side and the gatehouse carry `big`. Each room: 7,000 triangles for its shell. A far model for every piece over 7 metres. This budget is set again when the game has been walked: merge `main` often and read `docs/cost.md`.
 - **Count as you model:** `python kits/core/lite/cost.py fort-thornmoth <model> ...`, on each piece before the next, and on the whole before each push.
 - **No long bakes.** A step takes seconds or a few minutes.
 - **Doors** are made with their building as one design, each with its partner inside. Nothing Nordic. Nothing moves: hoist, boat and water stand still.

@@ -127,7 +127,7 @@ If you find that you want another new piece, write in one line what you tried fi
 
 ## Cost and rules
 
-- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 120,000 triangles, 250 draws and 6 sheets of its own, the room in the head under 6,000 triangles, and each drowned room under 7,000. Give the figure and the head a far model.
+- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 120,000 triangles, 250 draws and 6 sheets of its own, the room in the head under 6,000 triangles, and each drowned room under 7,000. Give the figure and the head a far model. **Raised since this brief was first written:** the outside may take up to 250,000 triangles and 12 sheets of its own, and each of its great things up to 40,000 (`docs/cost.md`, The budget). Spend it on form and material.
 - **No long bakes.** A step takes seconds or a few minutes.
 - **Doors.** Two only: the slab in the last arch, and the lid of the shaft in the giant's seat, each with its partner inside. Each is made with its frame as one design, and has a slot in `interactions.json`. The head, the tents and the shed are open and have none. No door lies on the sea bed.
 - **Nothing Nordic. Nothing moves:** hoist, boats, water and blocks stand still. If you want a Hist, it is always the game's own model; Ysan has none.

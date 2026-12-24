@@ -8,7 +8,7 @@ We are making a game world on Skyrim Special Edition: the whole of Black Marsh, 
 
 **The one odd thing.** The lake at Highwater drained away in one night, and its giant water lilies are still standing at the height where the water used to be.
 
-**Why it is there.** The lilies grew as tall as the lake was deep. Their stalks had set as hard as horn, so when the water went down a hole twenty years ago the leaves stayed up. Three wardens of the lake live on them. To them the ground is the bottom of the lake, and they hold their breath when they climb down to it.
+**Why it is there.** The lilies grew as tall as the lake was deep. Their stalks had set as hard as horn, so when the water went down a hole twenty years ago the leaves stayed up. Three wardens of the lake live on them. To them the ground is still the bottom of the lake. (Argonians breathe under water: nothing here turns on holding a breath.)
 
 **The outline.** From the road and the barge: a dead flat line drawn across the sky on thin bent legs. At its western end stands one ragged flower as big as a hut, glowing pink at night. A small boat with a mast sits on the line, as if on water. At the east the last leaf droops and trails a beard of moss. **The leaves are all at exactly one height.** That is the whole picture: the eye must put the water back.
 
@@ -105,7 +105,7 @@ Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d a
 
 ## Cost and rules
 
-- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 90,000 triangles, 200 draws and 6 sheets of its own, the flower and the floating house under 6,000 triangles each and the cavern under 12,000. Give the row of leaves with its flower one far model: it is a landmark.
+- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 90,000 triangles, 200 draws and 6 sheets of its own, the flower and the floating house under 6,000 triangles each and the cavern under 12,000. Give the row of leaves with its flower one far model: it is a landmark. **Raised since this brief was first written:** the outside may take up to 250,000 triangles and 12 sheets of its own, and each of its great things up to 40,000 (`docs/cost.md`, The budget). Spend it on form and material.
 - **No long bakes.** A step takes seconds or a few minutes.
 - **Doors.** One only: the way from the hole into the cavern, at the end of the throat, with its partner inside. It is a dark passage and has no leaf. The flower, the boat and the floating house are open.
 - **Nothing Nordic. Nothing moves:** water, leaves, boat, basket and house stand still. Frogs, smoke and the lamp's flame are the game's own. Every Hist is the game's own model, held, never made.
