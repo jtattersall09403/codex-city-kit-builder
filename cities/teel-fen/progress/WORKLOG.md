@@ -40,7 +40,7 @@ the room as horror, and the way down as an invitation. Nothing seemed to stop a 
 
 ## The second sitting, for the pictures of the hand-over
 
-A reader who was told nothing looked at 24 pictures and was hard on them: 13 broken, 11 basic, none good. Every row and what was done is in
+A reader who was told nothing looked at 24 pictures and was hard on them: 14 broken, 10 basic, none good. Every row and what was done is in
 [seen.json](../draft/seen.json). After the cures the pictures were taken again and looked at by the builder; no second reader has seen them.
 
 | Cured | How |
