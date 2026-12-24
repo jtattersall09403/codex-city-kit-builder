@@ -4,6 +4,15 @@ You write `furnish.json` beside `room.json`: the furniture that makes the room w
 
 All sizes are metres. Left and right on a wall are yours as you look at that wall.
 
+## Before the room: what it gives the player
+
+Before you build a room, write what it gives the player: a thing got, a service used or knowledge acted on, never scenery. Read what the city's `PROGRAMME.md` says of the room. Where it says nothing of a give, decide it yourself from who lives there.
+
+- About a fifth of a city's rooms are plain homes, and four homes in five still give something: a locked chest, a book on its shelf, a teacher, a spare key. Most doors open by day.
+- Build the give first, where a visitor finds it: a counter with room in front, a clear floor to teach on, a bed apart from the keeper's.
+- Write it in `gives` in the room's record. The form to copy is Thorn's, one table in code written into every room's record (`cities/thorn/interior/uses.py`, on `build/thorn-interior` until that branch is merged).
+- Invent no new people and add no signs.
+
 ## What to do
 
 1. Read who lives and works in the room, and the needs it serves. Decide what a visitor should notice first, and what each person does there from morning to night.
