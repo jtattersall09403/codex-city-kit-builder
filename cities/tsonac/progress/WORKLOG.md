@@ -2,9 +2,9 @@
 
 Kept by the session that builds the rooms (`build/tsonac-interior`). Each row is judged against the 90 per cent level: reads right to a stranger, walkable, lit, furnished to Skyrim's fullness, passes the checks.
 
-At 90 or over: 15. Under 90: 9. Furthest behind: the raft poles (75), the sap-seller's and inn's walls (80), the masons' templates (80).
+At 90 or over: 13. Under 90: 26. Not judged: 3 rows. Furthest behind: studies: 5 rooms or sets (40), sap-seller (42), caravan house (44).
 
-The marks for looks are my own estimate until the next reading by somebody with no brief; the last such reading, before beds and bedding were made, ran from 44 to 76.
+Marks for rooms as a whole are from a reading on 24 December by a reader with no brief, one picture a room, against a finished room in a released game. They replace my own estimates of 80 to 90, which were far too high. Marks for single made pieces and for the looks of the shells are still my own, so treat them with the same doubt.
 
 | Item | Per cent | What is missing to reach 90 | Commit |
 | --- | --- | --- | --- |
@@ -23,12 +23,30 @@ The marks for looks are my own estimate until the next reading by somebody with 
 | Raft poles | 75 | they stand too straight and alike | this one |
 | Masons' templates | 80 | the cut edges are small at a distance | dcad342 |
 | Stone benches | 85 | one shape for every room | dcad342 |
-| Council hall and foundations | 90 | nothing | this one |
-| Market homes, carvers' homes, high watch, low watch, quarry house, quarry bunks, hunters | 90 | nothing | this one |
-| Sap-seller, quay house | 80 | fuller walls behind the counter and by the oven, as the study has them | in hand |
-| Tree-minders, western elder, eastern elder, dream lodgings, caravan house | 87 | a reading by a stranger | in hand |
-| Gam-Meesh's house, mason west, mason east | 85 | a study each, then the same second look | in hand |
-| Cook row, apothecary, wheelwright, smoke house, raft store, cart store, carvers' yard, fruit return, listening room | 85 | a reading by a stranger | in hand |
 | Cost, by docs/cost.md | 88 | furthest over 1,500: pole bed 2,810, staff 2,481, loom 2,400 | this one |
 | Speed of the dressing tool | 95 | nothing: all rooms in 2 minutes, goes on where it stopped | 8a148d8 |
 | Studies: 5 rooms or sets | 40 | one a room at most; done for the fittings, sap-seller, inn, council hall, market home | in hand |
+| Cook row | 63 | a pole ends in the air; loaves all alike | in hand |
+| Western elder | 62 | bare plaster; cups and scrolls evenly spaced | in hand |
+| Council hall | 62 | bare floor; seat pads read as untextured blocks; small fire | in hand |
+| Mason west, home and workroom | 55 | marks 60 and 50: no tools or work in progress; row of like jars | in hand |
+| Quarry bunks | 58 | post in the way; no beds seen from the door | in hand |
+| Smoke house | 57 | hides all alike; the held frame has since been redrawn | in hand |
+| Tree-minders' hall | 56 | blank stone in front; fan and tree look flat | in hand |
+| Low watch | 55 | no clear purpose; flat ceiling | in hand |
+| Mason east | 55 | no mason's tools; hanging too large | in hand |
+| Eastern elder | 55 | pillar blocks the view in | in hand |
+| Apothecary | 55 | shelves nearly bare; empty trough | in hand |
+| Listening room | 55 | blank sunken floor; no use evident | in hand |
+| Wheelwright | 55 | one wheel, no timber, tools or work on the bench | in hand |
+| High watch | 52 | plain pillar blocks the tank | in hand |
+| Quay house | 50 | pillar hides the room; no seats at the tables seen | in hand |
+| Quarry house | 50 | large empty floor | in hand |
+| Raft store | 50 | loft edge hard to read | in hand |
+| Fruit return | 48 | no fruit; bare corridor; black bench end, since mended | in hand |
+| Cart store | 45 | nothing of carts | in hand |
+| Caravan house | 44 | too dark; wheel half hidden | in hand |
+| Sap-seller | 42 | no still to be seen; narrow and dark | in hand |
+| Carvers' yard | not judged | marked 18 with my camera behind a shelf; to be read again | in hand |
+| Hunters' house | not judged | marked 3 with my camera inside a hide frame; to be read again | in hand |
+| Market homes, carvers' homes, dream lodgings, Gam-Meesh's house | not judged | not in this reading | in hand |
