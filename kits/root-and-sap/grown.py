@@ -75,7 +75,7 @@ class Limb:
     def __init__(self, P, R, k, up, flat, n, u0):
         self.P = spline(P, n) if n else np.asarray(P, float)
         s = np.linspace(0, 1, len(R))
-        self.R = np.interp(np.linspace(0, 1, len(self.P)), s, R) if n else np.asarray(R, float)
+        self.R = np.interp(np.linspace(0, 1, len(self.P)), s, R) if n or len(R) != len(self.P) else np.asarray(R, float)
         self.k, self.flat, self.u0 = k, flat, u0
         self.T, self.A, self.B = frames(self.P, up)
         self.s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(self.P, axis=0), axis=1))]
@@ -103,6 +103,9 @@ class Limb:
             rr = np.where(m, r, rr)
         return best, S, th, rr
 
+    def near_only(self, Q):
+        return self.near(Q)[0]
+
     def point(self, s, th, out=0.):
         s = np.clip(np.asarray(s, float), 0, self.s[-1])
         j = lambda V: np.stack([np.interp(s, self.s, V[:, i]) for i in range(3)], -1)
@@ -113,7 +116,7 @@ class Limb:
 
 class Body:
     def __init__(self, seed=1):
-        self.ops, self.limbs, self.balls, self.rng = [], [], [], np.random.default_rng(seed)
+        self.ops, self.limbs, self.roots, self.balls, self.rng = [], [], [], [], np.random.default_rng(seed)
         self.fine = 1.       # over 1: the bark drawn closer than the sheet's own size
 
     # --- masses
@@ -122,6 +125,31 @@ class Body:
         self.ops.append((1, lambda Q, L=L: L.near(Q)[0], k))
         self.limbs.append(L)
         return L
+
+    def sinew(self, P, R, k=.012, n=0, up=None, flat=1.):
+        """A root of the bundle that a body is made of: like `limb`, but it joins narrowly, so a valley stays between it and the next. Asked only near itself, so a body may have a hundred."""
+        L = Limb(P, R, k, up, flat, n, self.rng.random()*3)
+        m = L.R.max()+max(k, .01)+.09
+        lo, hi = L.P.min(0)-m, L.P.max(0)+m
+
+        def f(Q, L=L):
+            d = np.full(len(Q), 1e3)
+            on = ((Q > lo) & (Q < hi)).all(1)
+            if on.any():
+                d[on] = L.near(Q[on])[0]
+            return d
+        self.ops.append((1, f, k))
+        self.limbs.append(L)
+        self.roots.append(L)
+        return L
+
+    def hollow(self, P, N, reach=(.018, .045, .11), low=.12, power=1.7):
+        """How open each point of the face is, from `low` in a valley to 1 on a ridge: the shade that belongs in the vertex colour."""
+        P, N = np.asarray(P, float), np.asarray(N, float)
+        o = np.zeros(len(P))
+        for h, w in zip(reach, (.4, .35, .25)):
+            o += w*np.clip(self(P+N*h)/h, 0, 1)
+        return low+(1-low)*np.clip(o, 0, 1)**power
 
     def ball(self, c, size, k=.05, turn=None):
         c, h = np.asarray(c, float), np.asarray(np.broadcast_to(size, 3), float)/2

@@ -104,7 +104,7 @@ def line():
     for i, k in enumerate(names):
         g = np.random.default_rng(700+i)
         wob = 1.25*math.sin(i*2.05+.4)+.5*math.sin(i*.9)+g.uniform(-.25, .25)
-        turn = -H+(.62, -.35, .15, -.75, .40, -.10, .85, -.50)[i % 8]+g.uniform(-.14, .14)          # they look back along the line, to the tree
+turn = H+(.55, .10, .85, -.25, .40, 1.05, .0, .70)[i % 8]+g.uniform(-.14, .14)          # they are guards: they look outward, away from the tree and over the walk
         px, py = x, y+wob
         if k.startswith("Figure02"):       # the fork of the two shows from the walk
             turn += H+.3
