@@ -2,6 +2,8 @@
 
     python tools/handover.py add <city> --picture PATH --eye X,Y,Z --look X,Y,Z [--origin X,Y] --what "Fort, from its jetty"
     python tools/handover.py add <city> --picture PATH --room <slot>
+    python tools/handover.py reader <city>                    # the whole message for your own reader subagent
+    python tools/handover.py rows <city> FILE                  # its rows, one JSON object a line, as it wrote them
     python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
     python tools/handover.py cured <city> <picture's file name> "what was done" [--picture NEW]
     python tools/handover.py check <city or draft folder>
@@ -10,7 +12,8 @@ The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stan
 long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
 which picture nobody has read, and which one was found basic or broken and is not cured. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
-The reader is an agent of its own that is told nothing: not the place, not the brief, not what was hard.
+The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
+not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
 """
 import argparse
 import json
@@ -72,19 +75,57 @@ def faults(draft):
     return out if rows else ['no pictures: seen.json is not there'] + out
 
 
+KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] for l in (ROOT / 'docs/rooms-for-furnishing.md').read_text(encoding='utf-8')
+        .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
+
+
+def message(draft):
+    """The reader's whole message: each unread picture with its kind of place, the yardsticks, the form of a row."""
+    rows = [r for r in load(draft) if not r.get('read')]; kinds = sorted({r['kind'] for r in rows if r.get('kind') in KIND})
+    if not rows: return ''
+    table = ''.join(f"\n- {k}: furniture and containers to 10 m2 of floor {KIND[k][0]}, floor covered {KIND[k][1]}, walls used {KIND[k][2]}, things hung to 10 m of wall {KIND[k][3]}, small things to 10 m2 {KIND[k][4]}" for k in kinds)
+    return f"""You are shown pictures of places in a fantasy role playing game, as a player on foot sees them. You know nothing else about them, and you need nothing else. The bar is the finished towns and rooms of Skyrim.
+
+Open every picture at full size. Cut it in tiles (three by three, or closer where there is much in it) and look at each tile by itself. First write down what the tile shows; only then judge it. Look for:
+1. Broken: a thing that floats, sinks or goes through another; a hole, or daylight where a wall should be; a missing face; a picture stretched, smeared or repeated; a thing lying down that is made to hang.
+2. Basic form: a plain box, a bare plane, a straight edge with no trim, joint, thickness or wear; the same thing again and again in the same pose; a roof, stair or rail without its parts.
+3. Basic materials: one flat colour, noise in place of stone, wood or cloth; grain that runs the wrong way; no wet, worn or dirty places.
+4. Empty: bare floor and bare walls where someone lives or works. {'Skyrim measures, the middle room of each kind (barest tenth in brackets):' + table if kinds else ''}
+5. Not itself: after one look, say what the place is and what is done there. If you cannot tell, that is a finding.
+What is one thing seen twice is one finding. Do not judge taste, and do not praise.
+
+The pictures:
+""" + '\n'.join(f"- {r['picture']}: {r.get('kind') or ('a room' if r.get('room') else 'outdoors')}" for r in rows) + """
+
+Answer with one JSON object on a line for each picture, and nothing else:
+{"picture": "<file name>", "read": "good" | "basic" | "broken", "says": "<what the place is, in a few words>. <each finding: which thing, where in the picture, what is missing or wrong>"}"""
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest='do', required=True)
     three = lambda s: [float(v) for v in s.split(',')]
     p = sub.add_parser('add'); p.add_argument('city'); p.add_argument('--picture', required=True); p.add_argument('--eye', type=three); p.add_argument('--look', type=three)
     p.add_argument('--origin', type=three); p.add_argument('--room'); p.add_argument('--what', default='')
+    p.add_argument('--kind', default='', help='the kind of place in a word or two; for a room, a row of docs/rooms-for-furnishing.md: ' + ', '.join(KIND))
     p = sub.add_parser('read'); p.add_argument('city'); p.add_argument('name'); p.add_argument('verdict', choices=('good', 'basic', 'broken')); p.add_argument('says', nargs='?', default='')
     p = sub.add_parser('cured'); p.add_argument('city'); p.add_argument('name'); p.add_argument('how'); p.add_argument('--picture')
+    p = sub.add_parser('reader'); p.add_argument('city')
+    p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
     p = sub.add_parser('check'); p.add_argument('city')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
         got = faults(draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+    if a.do == 'reader':
+        print(message(draft) or 'every picture has been read'); return 0
+    if a.do == 'rows':
+        by, got = {Path(r['picture']).name: r for r in rows}, [json.loads(l) for l in a.file.read_text(encoding='utf-8').splitlines() if l.strip().startswith('{')]
+        for g in got:
+            r = by.get(Path(g['picture']).name)
+            if r is None or g['read'] not in ('good', 'basic', 'broken') or (g['read'] != 'good' and not g.get('says')): ap.error(f'not a row: {g}')
+            r.update(read=g['read'], says=g.get('says', '')); r.pop('cured', None)
+        save(draft, rows); print(f"{len(got)} rows; to cure: {sum(g['read'] != 'good' for g in got)}"); return 0
     if a.do == 'add':
-        row = dict(picture=a.picture, what=a.what)
+        row = dict(picture=a.picture, what=a.what, **(dict(kind=a.kind) if a.kind else {}))
         if a.room: row['room'] = a.room
         elif a.eye and a.look:
             at = (lambda q: [q[0] * UNITS + a.origin[0], q[1] * UNITS + a.origin[1], q[2] * UNITS]) if a.origin else (lambda q: q)

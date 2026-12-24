@@ -328,13 +328,15 @@ def save(kits, file=FILE):
 
 
 def rows(kit):
-    """The faults of fire and of plants in a kit's export, where this checkout has one (kits/core/lite/fire.py and plants.py)."""
+    """The faults of fire, plants and cost in a kit's export, where this checkout has one (kits/core/lite/fire.py, plants.py, cost.py)."""
     sys.path.insert(0, str(ROOT / 'kits/core'))
-    from lite import fire, plants
+    from lite import cost, fire, plants
     out = []
     for d in sorted({'/'.join(f.split('/')[:2]) for f in kit.get('folders', []) if f.startswith('cities/')}):
         for what, by in (('fire', fire), ('plant', plants)):
             out += [(what, f"{kit['id']}: {space}: {b}") for space, bad in by.export(ROOT / d / 'draft') if (space == 'outside') == ('interior' not in kit['id']) for b in bad]
+        if 'interior' not in kit['id'] and (ROOT / d / 'draft/cost.json').exists():
+            out += [('cost', f"{kit['id']}: {b}") for b in cost.faults(d.split('/')[1], ROOT / d / 'draft')]
     return out
 
 

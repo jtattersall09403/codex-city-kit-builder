@@ -1,6 +1,6 @@
 # Staging Gideon for skyrim-argonia
 
-The [hand-over record](handover.md) gives the exact revision, commands, expected counts and open defects of the current draft.
+The [record of the first draft](gideon-first-draft.md) gives the exact revision, commands, expected counts and open defects of the current draft.
 
 These instructions prepare an **unaccepted draft** outside the mod. Use the [queryable survey](survey.md) to identify hosts, intended services and outstanding decisions before staging. A mod maintainer must still merge records, validate in the Creation Kit and test in Skyrim SE. No ESP is emitted.
 
