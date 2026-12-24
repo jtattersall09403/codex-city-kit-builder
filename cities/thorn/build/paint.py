@@ -437,7 +437,7 @@ def metal(o):
 
 
 ALL = dict(timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
-BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
+BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf', 'thatch'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx
     N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]
