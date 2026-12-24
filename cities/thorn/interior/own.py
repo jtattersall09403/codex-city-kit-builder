@@ -13,7 +13,7 @@ HAND = dict(
     reed={'small table': 'reed small table', 'work table': 'reed work table', 'desk': 'reed small table', 'stool': 'reed stool', 'chair': 'reed stool', 'back bench': 'watch settle', 'bench': 'watch bench', 'open shelf': 'reed shelf', 'long shelf': 'reed long shelf', 'household chest': 'reed painted chest', 'sleeping pallet': 'reed bed', 'low bed': 'reed bed',
           'rush rug': 'reed rug', 'wall shelf': 'reed wall shelf', 'cloak pegs': 'reed pegs', 'woven panel': 'reed woven panel', 'flat basket': 'reed flat basket', 'woven star': 'reed star', 'scroll shelf': 'reed shelf', 'great rug': 'reed rug'},
     watch={'small table': 'watch small table', 'work table': 'watch work table', 'desk': 'watch small table', 'stool': 'watch stool', 'chair': 'watch stool', 'back bench': 'watch settle', 'bench': 'watch bench', 'open shelf': 'watch open shelf', 'long shelf': 'watch shelf', 'household chest': 'watch locker', 'sleeping pallet': 'watch bunk', 'low bed': 'watch bunk',
-           'rush rug': 'reed rug', 'wall shelf': 'watch wall shelf', 'cloak pegs': 'watch pegs', 'woven panel': 'thorn hanging', 'flat basket': 'thorn small hanging', 'woven star': 'reed star'})
+           'rush rug': 'reed rug', 'wall shelf': 'watch wall shelf', 'cloak pegs': 'watch pegs', 'woven panel': 'thorn hanging', 'flat basket': 'thorn small hanging', 'woven star': 'thorn small hanging'})
 HAND['hall'] = dict(HAND['dres'], **{'small table': 'hall small table', 'work table': 'hall work table', 'desk': 'dres desk', 'stool': 'hall chair', 'chair': 'hall chair', 'open shelf': 'dres lattice shelf', 'household chest': 'hall chest', 'rush rug': 'hall rug', 'woven panel': 'hall hanging'})
 
 

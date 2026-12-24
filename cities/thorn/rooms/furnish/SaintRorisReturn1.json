@@ -1,4 +1,4 @@
-{"room": "SaintRorisReturn1", "kind": "home", "about": "The priests' house. The healer's room is the busiest room in it.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "SaintRorisReturn1", "kind": "home", "about": "The priests' house. The healer's room is the busiest room in it.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "a sickbed, reached from the side", "user": "the sick", "serves": ["roris-shrine"], "must": true, "pose": [-9.585, -5.389, 0.0, 6.2364], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres low bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the Temple", "serves": ["roris-shrine"], "must": true, "pose": [-0.57, -5.498, 0.0, 3.1277], "form": "thorn:FurnitureDresLowBed"},
@@ -84,7 +84,7 @@
   {"id": "sign-d", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0d-1", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [0.336, 4.11, 1.277, 1.5569], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "mat-b", "piece": "hall rug", "role": "dressing", "put": {"middle": ["zone:0.0d", "light-16"], "faces": "s"}, "why": "warm underfoot", "pose": [4.689, 4.616, 0.0, 0.0], "form": "thorn:FurnitureHallRug"},
   {"id": "kit-d", "piece": "hall chest", "role": "container", "put": {"against": "wall-0.0d-4", "along": 0.5}, "why": "the same again, by the other wall", "owner": "the Temple", "contents": "clothes", "lock": 1, "pose": [4.574, 5.936, 0.0, 0.0787], "form": "thorn:FurnitureHallChest"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-d", "pose": [-6.879, 2.602, 2.199, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [-6.879, 2.602, 2.199, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"role": "goods", "goods": "kitchen", "owner": "the Temple", "amount": "some", "why": "strung up to dry where the smoke reaches it", "put": {"hung": "n", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [-1.451, 5.732, 1.35, 0.0787]},
   {"piece": "dres wall shelf", "role": "store", "why": "bowls and jars the cook reaches for", "put": {"hung": "s", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "id": "sign-e", "pose": [-3.913, -0.356, 1.35, 3.1416], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-o", "role": "goods", "put": {"on": "sign-e"}, "goods": "kitchen", "owner": "the Temple", "amount": "some", "why": "bowls and jars the cook reaches for"},

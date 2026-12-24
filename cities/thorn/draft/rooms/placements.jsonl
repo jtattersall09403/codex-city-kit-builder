@@ -1531,9 +1531,10 @@
 {"mesh":"ARGThoInCounter_imperial_240","type":"STAT","slot":null,"position":[-214.9,-139.342,0.0],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-359.842,205.842,136.5],"yaw":3.14159,"scale":1.0,"section":"MothArms"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-70.0,-205.842,136.5],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
-{"mesh":"ARGThoInOwn_battens_any_180","type":"STAT","slot":null,"position":[179.242,-205.842,0.0],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
-{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[70.0,205.842,136.5],"yaw":3.14159,"scale":1.0,"section":"MothArms"}
-{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[359.842,-205.842,136.5],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
+{"mesh":"ARGThoInOwn_battens_any_140","type":"STAT","slot":null,"position":[193.242,-205.842,0.0],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
+{"mesh":"ARGThoInStove_imperial_30","type":"STAT","slot":null,"position":[394.842,160.342,0.0],"yaw":-1.5708,"scale":1.0,"section":"MothArms"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[35.0,-170.842,136.5],"yaw":1.5708,"scale":1.0,"section":"MothArms"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[394.842,-165.158,136.5],"yaw":-1.5708,"scale":1.0,"section":"MothArms"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[154.0,198.912,367.5],"yaw":3.14159,"scale":1.0,"section":"MothArms"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[72.912,-198.912,367.5],"yaw":-0.0,"scale":1.0,"section":"MothArms"}
 {"mesh":"ARGThoInMothBarracks_0_0_Stair0","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"MothBarracks"}
@@ -1640,6 +1641,8 @@
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-222.373,-70.553,136.5],"yaw":1.38083,"scale":1.0,"section":"Nine"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[289.106,-280.894,136.5],"yaw":-2.11066,"scale":1.0,"section":"Nine"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-296.393,314.395,136.5],"yaw":1.38083,"scale":1.0,"section":"Nine"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-169.501,-345.516,136.5],"yaw":1.38083,"scale":1.0,"section":"Nine"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[320.993,-522.851,136.5],"yaw":-0.46365,"scale":1.0,"section":"Nine"}
 {"mesh":"ARGThoInNine_1_0_Walls","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Nine.1"}
 {"mesh":"ARGThoInNine_1_0_Floor","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Nine.1"}
 {"mesh":"ARGThoInNine_1_0_Over","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Nine.1"}
@@ -1649,6 +1652,8 @@
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-300.333,474.771,136.5],"yaw":1.03094,"scale":1.0,"section":"Nine.1"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[16.301,-53.621,136.5],"yaw":1.03094,"scale":1.0,"section":"Nine.1"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[325.5,121.842,136.5],"yaw":-1.5708,"scale":1.0,"section":"Nine.1"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-142.016,210.575,136.5],"yaw":1.03094,"scale":1.0,"section":"Nine.1"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[325.5,-186.158,136.5],"yaw":-1.5708,"scale":1.0,"section":"Nine.1"}
 {"mesh":"ARGThoInNineReturn1_0_0_Stair0","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"NineReturn1"}
 {"mesh":"ARGThoInNineReturn1_0_0_Walls","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"NineReturn1"}
 {"mesh":"ARGThoInNineReturn1_0_0_Floor","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"NineReturn1"}
@@ -2568,4 +2573,4 @@
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-512.113,177.193,598.5],"yaw":1.48014,"scale":1.0,"section":"WestForge"}
 {"mesh":"ARGThoInForge_imperial","type":"STAT","slot":null,"position":[440.766,-61.528,0.7],"yaw":-1.14931,"scale":1.0,"section":"WestForge"}
 {"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[-56.534,-148.293,137.2],"yaw":1.79018,"scale":1.0,"section":"WestForge"}
-{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[181.822,135.842,137.2],"yaw":3.14159,"scale":1.0,"section":"WestForge"}
+{"mesh":"ARGThoInLamp_imperial","type":"STAT","slot":null,"position":[125.822,135.842,137.2],"yaw":3.14159,"scale":1.0,"section":"WestForge"}

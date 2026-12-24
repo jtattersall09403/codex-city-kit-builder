@@ -13,34 +13,34 @@
  },
  "items": {
   "room:ResinShop": [
-   60,
-   "the hall is too dark; its trade must show from the door",
-   "44fe9192"
+   88,
+   "the far end is dim",
+   "this commit"
   ],
   "room:MothArms": [
-   60,
-   "too dark",
-   "44fe9192"
+   82,
+   "the front hall is still dark stone",
+   "this commit"
   ],
   "room:SaltriceQueen": [
-   60,
-   "the hold is too dark",
-   "44fe9192"
+   85,
+   "one kind of brown throughout",
+   "this commit"
   ],
   "room:ThornPalace": [
-   65,
-   "the council hall is large and plain",
-   "44fe9192"
+   78,
+   "the middle floor of the council hall is still empty",
+   "this commit"
   ],
   "room:Nine": [
-   65,
-   "the hall is plain",
-   "44fe9192"
+   88,
+   "dark high windows on one side",
+   "this commit"
   ],
   "room:SaintRoris": [
-   65,
-   "the hall is plain",
-   "44fe9192"
+   82,
+   "jars stand in for offerings; look again at the altar end",
+   "this commit"
   ],
   "room:Canal09": [
    70,
@@ -135,6 +135,11 @@
   "part:every bed, seat and work place reached on foot": [
    75,
    "the fitter moves what shuts one off; the count comes with the full run",
+   "this commit"
+  ],
+  "part:cost, by docs/cost.md": [
+   93,
+   "none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220",
    "this commit"
   ]
  }

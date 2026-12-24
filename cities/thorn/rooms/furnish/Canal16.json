@@ -1,4 +1,4 @@
-{"room": "Canal16", "kind": "home", "about": "Three hands of the saltrice gang who share a house because it is near the gate. Nobody has much and nobody locks anything.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal16", "kind": "home", "about": "Three hands of the saltrice gang who share a house because it is near the gate. Nobody has much and nobody locks anything.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [-0.419, 1.734, 0.01, 4.7116], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [-8.214, -1.57, 0.01, 6.056], "form": "thorn:FurnitureReedWineBed"},

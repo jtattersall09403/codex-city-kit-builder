@@ -1,4 +1,4 @@
-{"room": "Canal09", "kind": "home", "about": "A wood carver who lives with the work. The good panel is on the wall and the bad one is in the oven.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal09", "kind": "home", "about": "A wood carver who lives with the work. The good panel is on the wall and the bad one is in the oven.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-1.644, 4.058, 0.0, 4.3284], "form": "thorn:FurnitureReedBed"},
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-2.283, 1.533, 0.0, 2.3243], "form": "thorn:FurnitureReedSmallTable"},

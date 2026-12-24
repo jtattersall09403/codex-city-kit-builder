@@ -1,4 +1,4 @@
-{"room": "Canal14", "kind": "home", "about": "The gang foreman's house. Nine people eat here in harvest and two sleep here. The pot is never small.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal14", "kind": "home", "about": "The gang foreman's house. Nine people eat here in harvest and two sleep here. The pot is never small.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [0.245, 2.68, 3.31, 2.7668], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [-5.231, 1.936, 3.31, 5.0475], "form": "thorn:FurnitureReedBed"},
@@ -65,6 +65,6 @@
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-shelf-3-wall", "along": 0.95}, "why": "filled from the canal each morning", "pose": [-0.08, 3.883, 3.31, 0.3351], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-d", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.1-8", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-7.919, 1.335, 4.54, 0.3351], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "the foreman's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "board-a", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [-5.463, 2.099, 1.904, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "board-a", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-5.463, 2.099, 1.904, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
  ],
  "left_free": [{"id": "free-a", "at": "work-floor-1", "why": "kept clear to work on"}]}

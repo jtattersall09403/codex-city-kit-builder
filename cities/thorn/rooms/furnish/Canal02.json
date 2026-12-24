@@ -1,4 +1,4 @@
-{"room": "Canal02", "kind": "home", "about": "A scribe who writes letters for people who cannot. Whoever waits sits at the wall and hears other people's business.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal02", "kind": "home", "about": "A scribe who writes letters for people who cannot. Whoever waits sits at the wall and hears other people's business.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [4.665, -3.401, 3.3, 1.1272], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "an elder", "serves": ["homes"], "must": true, "pose": [-1.389, 2.0, 3.3, 5.0039], "form": "thorn:FurnitureReedBed"},

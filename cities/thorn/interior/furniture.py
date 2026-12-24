@@ -427,11 +427,9 @@ def coil(m, c, R, z, r=.014, n=12, squash=1.):
     A = np.linspace(0, math.tau, n+1); B = np.linspace(0, math.tau, 6); v0, v1, _ = JOIN['jlash']; P = np.stack([np.stack([c[0]+(R+r*np.cos(b))*np.cos(A), c[1]+(R+r*np.cos(b))*np.sin(A)*squash, np.full(n+1, c[2]+z+r*np.sin(b))], -1) for b in B]); UV = np.stack(np.broadcast_arrays(np.linspace(0, round(math.tau*R*1.4, 1), n+1)[None], np.linspace(v0+.002, v1-.002, 6)[:, None]), -1); m.grid('joiner', P, UV, .95)
 
 
-@piece('reed stool', 'stool', 'seat', 'Saxhleel', 'the held stump is kept beside fires; a woven drum has room for a tail', front='+y', round=True)
+@piece('reed stool', 'stool', 'seat', 'Saxhleel', 'the held stump is kept beside fires; a coiled drum is light enough to carry to the fire', front='+y', round=True)
 def _(m):
     h, n = .44, 12; woven(m, (0, 0, 0), [(.178, .0), (.192, .03), (.186, .12), (.170, .23), (.176, .35), (.192, .415), (.186, .435), (.03, .445), (0, .446)], n); coil(m, (0, 0, 0), .186, .012, .013, n)
-    P, U, C, N = (np.concatenate([q[i] for q in m.parts['joiner']]) for i in range(4)); mid = P.mean(1); keep = ~((np.abs(np.arctan2(mid[:, 0], -mid[:, 1])) < math.tau/n) & (mid[:, 2] > .10) & (mid[:, 2] < .27)); m.parts['joiner'] = [(P[keep], U[keep], C[keep], N[keep])]
-    m.lathe('joiner', (0, 0, 0), [(.14, .02), (.14, .30)], 8, .12); m.parts['joiner'][-1] = tuple(x[:, ::-1]*(-1 if i == 3 else 1) for i, x in enumerate(m.parts['joiner'][-1])); form.path(m, 'joiner', [(-.095, -.150, .10), (-.095, -.146, .27), (.095, -.146, .27), (.095, -.150, .10), (-.095, -.150, .10)], .02, .012, JOIN['jlash'][:2], normal=(0, -1, 0))
     prof = [(.186, .02), (.194, .035), (.189, .12), (.174, .23), (.180, .35), (.196, .415), (.190, .436)]
     for i in range(8):          # split cane stitched over the coils, leaning as it climbs
         A = [math.tau*(i+.5)/8+.55*z for _, z in prof]

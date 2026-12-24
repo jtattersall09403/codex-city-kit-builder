@@ -1,4 +1,4 @@
-{"room": "Canal04Return1.1", "kind": "home", "about": "The laundry's overseer and family, with an apprentice above the kettle.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal04Return1.1", "kind": "home", "about": "The laundry's overseer and family, with an apprentice above the kettle.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [-2.869, 4.525, 3.3, 6.2832], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a servant or apprentice", "serves": ["homes"], "must": true, "pose": [-2.975, 3.51, 6.6, 0.0], "form": "thorn:FurnitureReedStripedBed"},

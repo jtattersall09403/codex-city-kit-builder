@@ -1,4 +1,4 @@
-{"room": "Canal08Return1", "kind": "home", "about": "Dyers. Their hands are blue to the wrist, and so is the door. Cloth comes in white and leaves the colour the buyer can pay for.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal08Return1", "kind": "home", "about": "Dyers. Their hands are blue to the wrist, and so is the door. Cloth comes in white and leaves the colour the buyer can pay for.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-2.487, -3.203, 3.3, 1.5708], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bed-b", "piece": "dres low bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.118, -2.302, 3.3, 3.1416], "form": "thorn:FurnitureDresLowBed"},

@@ -1,4 +1,4 @@
-{"room": "Riana.1", "kind": "home", "about": "A hall let by the evening, with its keeper asleep behind it.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Riana.1", "kind": "home", "about": "A hall let by the evening, with its keeper asleep behind it.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the keeper, behind a hanging", "serves": [], "must": true, "pose": [-3.067, -0.045, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.88}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the keeper of the books", "contents": "household", "lock": 0, "must": true, "pose": [-3.17, 1.527, 0.0, 1.5708], "form": "thorn:FurnitureReedPaintedChest"},

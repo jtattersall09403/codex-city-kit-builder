@@ -1,4 +1,4 @@
-{"room": "Canal15", "kind": "home", "about": "A fisher's family at the reed end. The nets have the best room.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal15", "kind": "home", "about": "A fisher's family at the reed end. The nets have the best room.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "sleeping mat or bed", "serves": ["homes"], "must": true, "pose": [-0.076, -2.548, 0.03, 2.3561], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "the fisher's household", "serves": ["homes"], "must": true, "pose": [-2.824, 2.297, 0.03, 4.515], "form": "thorn:FurnitureReedWineBed"},

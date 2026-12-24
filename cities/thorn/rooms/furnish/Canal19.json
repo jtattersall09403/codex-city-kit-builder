@@ -1,4 +1,4 @@
-{"room": "Canal19", "kind": "home", "about": "A Dunmer tile painter's family beside the blue arcade that the grandfather glazed.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal19", "kind": "home", "about": "A Dunmer tile painter's family beside the blue arcade that the grandfather glazed.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.244, 5.167, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-2.317, -0.504, 0.0, 5.7814], "form": "thorn:FurnitureDresWineBed"},

@@ -1,4 +1,4 @@
-{"room": "Canal22", "kind": "home", "about": "One Dunmer clerk's room at the hearing recess: a bed, a chest and clean cuffs.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal22", "kind": "home", "about": "One Dunmer clerk's room at the hearing recess: a bed, a chest and clean cuffs.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the hearing clerk", "serves": ["homes"], "must": true, "pose": [-1.794, 0.508, 0.0, 0.0002], "form": "thorn:FurnitureDresBed"},
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.049, 0.682, 0.0, 6.0245], "form": "ware:SplitLogs"},

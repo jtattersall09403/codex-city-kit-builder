@@ -1,4 +1,4 @@
-{"room": "Canal26.1", "kind": "home", "about": "The apprentice's loom and bed, one room away from being told off.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal26.1", "kind": "home", "about": "The apprentice's loom and bed, one room away from being told off.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the apprentice", "serves": ["homes"], "must": true, "pose": [3.545, 3.539, 0.0, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the apprentice weaver", "contents": "household", "lock": 0, "must": true, "pose": [-0.033, -3.709, 0.0, 3.3291], "form": "thorn:FurnitureDresCarvedChest"},
@@ -18,10 +18,10 @@
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.3}, "why": "filled from the canal each morning", "pose": [3.735, 2.125, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-b", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.0-1", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [2.315, 4.369, 1.23, 0.0831], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.2, 0.2]}, "why": "lit at dusk by whoever is last in", "id": "lamp-g", "pose": [-2.72, -3.087, 2.967, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "dres wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [3.831, 2.309, 1.35, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.2, 0.2]}, "why": "lit at dusk by whoever is last in", "id": "lamp-f", "pose": [-2.72, -3.087, 2.967, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [3.824, 2.317, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "put up here and forgotten"},
-  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:1.0", "along": 0.75, "height": 1.55}, "id": "sign-e", "pose": [3.946, -1.119, 1.071, 4.7124], "form": "thorn:FurnitureReedPegs"},
+  {"piece": "dres pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:1.0", "along": 0.75, "height": 1.55}, "id": "sign-e", "pose": [3.946, -1.141, 1.046, 4.7124], "form": "thorn:FurnitureDresPegs"},
   {"role": "goods", "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "their own baskets and bundles", "wide": 1.0, "put": {"against": "e", "in": "zone:1.0", "along": 0.4}, "id": "along-z\u0099", "pose": [3.683, 1.338, 0.0, 4.7124]},
   {"role": "goods", "goods": "household", "owner": "the apprentice weaver", "amount": "some", "why": "bedding for the cold months", "wide": 0.6, "put": {"against": "w", "in": "zone:1.0", "along": 0.0}, "id": "along-z\u010f", "pose": [-3.287, -4.059, 0.0, 1.5708]}
  ],

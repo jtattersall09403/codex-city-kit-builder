@@ -1,4 +1,4 @@
-{"room": "Canal24Return1", "kind": "home", "about": "Basket makers on the quay. They sell from the doorstep, and what is on the wall is the price list.", "table": "7a09cfffbce7", "narrow": ["0.1 4", "wake-1"],
+{"room": "Canal24Return1", "kind": "home", "about": "Basket makers on the quay. They sell from the doorstep, and what is on the wall is the price list.", "table": "5933a06595dd", "narrow": ["0.1 4", "wake-1"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "a servant or apprentice", "serves": ["homes"], "must": true, "pose": [-4.446, 3.305, 3.0, 1.5708], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.171, 3.305, 3.0, 4.7124], "form": "thorn:FurnitureReedStripedBed"},

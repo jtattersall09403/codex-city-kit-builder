@@ -1,4 +1,4 @@
-{"room": "Canal08", "kind": "home", "about": "Dunmer spice grinders over the market. The shop is all jars and the home upstairs smells of it. Old manners: nobody eats before the shrine is lit.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal08", "kind": "home", "about": "Dunmer spice grinders over the market. The shop is all jars and the home upstairs smells of it. Old manners: nobody eats before the shrine is lit.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [3.119, -3.303, 3.3, 1.5708], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the spice grinders", "contents": "household", "lock": 0, "must": true, "pose": [0.609, -2.444, 3.3, 1.4464], "form": "thorn:FurnitureDresCarvedChest"},

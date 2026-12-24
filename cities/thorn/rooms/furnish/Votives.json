@@ -1,4 +1,4 @@
-{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the seller, behind a hanging", "serves": [], "must": true, "pose": [-0.727, 3.974, 0.0, 4.0038], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "the trade's stock, out of a buyer's reach", "owner": "the seller of offerings", "contents": "stock", "lock": 0, "serves": [], "must": true, "pose": [-3.347, 3.847, 0.0, 1.5708], "form": "thorn:FurnitureDresCarvedChest"},
@@ -21,7 +21,7 @@
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.0", "stores-1"], "faces": "n"}, "why": "warm underfoot", "pose": [1.487, -1.113, 0.0, 3.1416], "form": "thorn:FurnitureThornRug"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "water for the night", "pose": [0.223, -0.659, 0.0, 2.4871], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-0.228, -0.313, 0.0, 2.4871], "form": "ware:StoreJar"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [0.068, -0.109, 2.163, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.068, -0.109, 2.163, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "e", "in": "zone:0.0", "along": 0.5, "height": 1.55}, "id": "sign-b", "pose": [3.381, 0.15, 1.046, 4.7124], "form": "thorn:FurnitureDresPegs"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

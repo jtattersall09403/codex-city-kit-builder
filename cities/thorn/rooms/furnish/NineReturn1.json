@@ -1,4 +1,4 @@
-{"room": "NineReturn1", "kind": "home", "about": "Chapel lodgings, first house: a long table where lodgers eat what the priest can afford.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "NineReturn1", "kind": "home", "about": "Chapel lodgings, first house: a long table where lodgers eat what the priest can afford.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the lodgers", "contents": "household", "lock": 0, "must": true, "pose": [-2.186, -5.22, 3.3, 1.5765], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "table-a", "piece": "dres work table", "role": "table", "put": {"middle": "table-1", "faces": "e"}, "why": "the one table, used for everything", "user": "the lodgers", "serves": [], "must": true, "pose": [-0.877, -3.835, 0.0, 1.5708], "form": "thorn:FurnitureDresWorkTable"},

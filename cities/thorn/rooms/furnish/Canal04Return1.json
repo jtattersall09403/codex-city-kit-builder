@@ -1,4 +1,4 @@
-{"room": "Canal04Return1", "kind": "home", "about": "One laundry worker's room, with the tubs by the door and the bed behind.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal04Return1", "kind": "home", "about": "One laundry worker's room, with the tubs by the door and the bed behind.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the laundry worker", "serves": ["homes"], "must": true, "pose": [-0.153, 2.254, 0.0, 3.9063], "form": "thorn:FurnitureReedBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the laundry worker", "contents": "household", "lock": 0, "must": true, "pose": [-1.6, 0.63, 0.0, 1.5708], "form": "thorn:FurnitureReedPaintedChest"},

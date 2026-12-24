@@ -1,4 +1,4 @@
-{"room": "Cardruhn", "kind": "home", "about": "Ervyn Cardruhn's household: a trading house that is smaller than its name. Good chest, good shrine, plain food.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Cardruhn", "kind": "home", "about": "Ervyn Cardruhn's household: a trading house that is smaller than its name. Good chest, good shrine, plain food.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "Ervyn Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [-2.578, 2.072, 0.0, 4.734], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "House Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [2.401, 2.18, 0.0, 4.734], "form": "thorn:FurnitureDresWineBed"},

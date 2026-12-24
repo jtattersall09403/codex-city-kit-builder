@@ -1,4 +1,4 @@
-{"room": "Canal03Return1", "kind": "home", "about": "Salt packers. Salt draws the damp, so nothing cloth hangs near the work and the beds are upstairs.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal03Return1", "kind": "home", "about": "Salt packers. Salt draws the damp, so nothing cloth hangs near the work and the beds are upstairs.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-5.592, -3.553, 3.34, 4.7124], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "an elder", "serves": ["homes"], "must": true, "pose": [-0.777, 2.509, 3.34, 3.1416], "form": "thorn:FurnitureReedBed"},

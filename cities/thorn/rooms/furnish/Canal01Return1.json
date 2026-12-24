@@ -1,4 +1,4 @@
-{"room": "Canal01Return1", "kind": "home", "about": "Three small homes joined along one walk. They share water, wood and children, so every door has a neighbour's basket by it.", "table": "7a09cfffbce7", "narrow": ["cook"],
+{"room": "Canal01Return1", "kind": "home", "about": "Three small homes joined along one walk. They share water, wood and children, so every door has a neighbour's basket by it.", "table": "5933a06595dd", "narrow": ["cook"],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [4.968, -4.964, 3.3, 4.0929], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "an elder", "serves": ["homes"], "must": true, "pose": [-3.877, -4.992, 3.3, 0.7086], "form": "thorn:FurnitureReedBed"},

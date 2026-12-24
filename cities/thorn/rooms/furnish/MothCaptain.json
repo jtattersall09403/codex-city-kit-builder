@@ -1,4 +1,4 @@
-{"room": "MothCaptain", "kind": "home", "about": "The captain's quarters: an old land-managing family's child who files everything and sleeps badly.", "table": "7a09cfffbce7", "narrow": ["eat"],
+{"room": "MothCaptain", "kind": "home", "about": "The captain's quarters: an old land-managing family's child who files everything and sleeps badly.", "table": "5933a06595dd", "narrow": ["eat"],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the captain, the Dunmer quartermaster and the garrison", "serves": ["fort-services"], "must": true, "pose": [1.63, 2.367, 3.3, 4.7124], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"fills": "chest-1"}, "why": "the pay chest; the captain has the key", "owner": "the captain", "contents": "money", "lock": 3, "serves": ["fort-services"], "must": true, "pose": [1.18, 2.654, 0.0, 0.0], "form": "thorn:FurnitureDresStrappedChest"},

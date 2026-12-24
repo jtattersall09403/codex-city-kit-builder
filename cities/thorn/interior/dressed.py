@@ -37,6 +37,15 @@ def stand_in(n, p):
             R = np.array([[r*.85*np.cos(a), r*.85*np.sin(a), h-.24] for a in np.linspace(0, 6.283, 13)]); [W.round_(m, a, b, .012, 5, 'bronze', ends=False) for a, b in zip(R, R[1:])]; [W.round_(m, (0, 0, h-.24), q, .010, 5, 'bronze', ends=False) for q in R[:-1:2]]; [wax(*q, .16) for q in R[:-1:2]]; wax(0, 0, h-.165, .15, .024)
         elif n == 'table candle': m.lathe('bronze', (0, 0, 0), [(r*.9, 0), (r, .015), (r*.4, .02), (.02, .05), (.02, .08), (.035, .09), (0, .09)], 10); wax(0, 0, .09, h-.14)
         else: W.round_(m, (0, d/2, h*.3), (0, d/2-.02, h*.3), .05, 8, 'bronze'); W.round_(m, (0, d/2-.02, h*.3), (0, -d/4, h*.22), .010, 5, 'bronze'); m.lathe('bronze', (0, -d/4, h*.22), [(.01, 0), (.055, .03), (.05, .035), (0, .03)], 8); wax(0, -d/4, h*.22+.03, h*.45)
+    elif n in ('armour stand', 'shield stand', 'weapon rack'):          # posts and boards with the mail, shields or spears they hold, all plainly drawn
+        if n == 'weapon rack':
+            for x in (-w*.44, w*.44): W.wood(m, x-.03, x+.03, -d*.3, d*.4, 0, h*.62, mat='boards')
+            for z in (.18, h*.55): W.wood(m, -w*.47, w*.47, -.03, .05, z, z+.07, mat='boards')
+            for i, x in enumerate(np.linspace(-w*.33, w*.33, 5)): L = h*(1. if i % 2 else .9); W.round_(m, (x, -.05, .06), (x, .0, L-.24), .013, 6, 'beam'); W.turn(m, 'bronze', (x, .0, L-.25), [(.012, 0), (.035, .07), (.028, .12), (0, .25)], 4, (.55, .58, .62))
+        else:
+            W.round_(m, (0, 0, 0), (0, 0, h*.72), .035, 7, 'beam'); W.wood(m, -w*.35, w*.35, -.04, .04, 0, .07, mat='boards'); W.wood(m, -.04, .04, -d*.4, d*.4, 0, .07, mat='boards')
+            if n == 'armour stand': W.turn(m, 'cloth', (0, 0, h*.40), [(.15, 0), (.16, .10), (.15, .25), (.20, .42), (.19, .50), (.06, .58), (0, .59)], 12, (.42, .22, .16)); W.turn(m, 'bronze', (0, 0, h-.30), [(.10, 0), (.115, .10), (.09, .20), (.03, .27), (0, .29)], 10, (.6, .62, .66))
+            else: [W.round_(m, (0, -.06-.03*i, z), (0, -.03-.03*i, z), .24, 14, 'boards') for i, z in enumerate((h*.35, h*.72))]
     elif n == 'wind chimes': W.round_(m, (0, 0, h-.4), (0, 0, h), .004, 3, 'cloth'); m.lathe('beam', (0, 0, h-.42), [(.14, 0), (.14, .02), (0, .03)], 10); [W.round_(m, (.11*np.cos(a), .11*np.sin(a), h-.45-.12*(i % 3)-.3), (.11*np.cos(a), .11*np.sin(a), h-.42), .010, 5, 'beam', (.95, .9, .75)) for i, a in enumerate(np.arange(7)*.9)]
     elif n == 'feather hanging': W.round_(m, (-w/2, .02, h-.03), (w/2, .02, h-.03), .014, 6); [[m.quad('cloth', *(P if f > 0 else P[::-1]), [(.95, .1), (.96, .1), (.96, .2), (.95, .2)], c) for f in (1, -1)] for i in range(18) for x, c, L in [(-w/2+w*(i+.5)/18, [(.9, .85, .7), (.45, .2, .12), (.2, .35, .33)][i % 3], h*(.55+.4*abs(np.sin(i*.55))))] for P in [[[x, .0, h-.04-L], [x+.026, .0, h-.04-L*.5], [x, .0, h-.04], [x-.026, .0, h-.04-L*.5]]]]
     else: return None

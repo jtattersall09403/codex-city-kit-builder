@@ -453,13 +453,13 @@ def middle(c, r, F, q):
 
 
 def rows(c, r, F, q):
-    """Benches in pairs with an aisle between, one behind another, all looking at the first shrine of the room."""
-    w, d = q['rows']; S = next((z for z in c.reserves if z['role'] == 'shrine' and z['room'] == r.id), None)
+    """Benches in pairs with an aisle between, one behind another, all looking at the first shrine of the room, or at whatever `to` names."""
+    w, d = q['rows']; S = next((z for z in c.reserves if z['role'] == q['to'] and z['room'] == r.id), None)
     if S is None: return False
     t = S['position'][3]; o = np.array([-math.sin(t), math.cos(t)]); a = np.array([o[1], -o[0]]); p0 = np.array(S['position'][:2])+c.origin[:2]; solid = sh.union_all([*F.block, *[k.buffer(-.5) for k in F.keep]]); n = 0          # a kneeler's elbow room may be shared
     for k in range(q['most']):
         for s in (-1, 1):
-            p = p0+o*(q['first']+k*q['step'])+a*s*(w/2+q['aisle']/2); foot = Polygon([p+a*i*w/2+o*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            p = p0+o*(q['first']+k*q['step'])+a*(q['shift']+s*(w/2+q['aisle']/2)); foot = Polygon([p+a*i*w/2+o*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
             if not r.floor.buffer(-.15).contains(foot) or foot.intersects(solid) or not F.joined([foot]): continue
             F.block.append(foot); mark(c, r, q, p, t+math.pi if t <= 0 else t-math.pi, (w, d), None, None, foot, foot.buffer(.3, join_style='mitre')); n += 1
     return n > 0
@@ -550,6 +550,9 @@ def springs(c, r):
         n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
+DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4)          # houses of dark board or stone drink the light: their lanterns burn stronger
+
+
 def lights(c, r, F, n):
     """Lanterns on free wall at head height, spaced apart, and daylight at the windows."""
     st = r.style; done = [np.array(l['at'][:2]) for l in c.lights if l['room'] == r.id]; cand = []
@@ -560,8 +563,8 @@ def lights(c, r, F, n):
             if any(a-.1 < s < b+.1 and k in ('stair', 'well') for a, b, k in r.claims[i]): continue
             if any(q['wall'] == i and q['room'] == r.id and (q['extent'][2] > 1.5 or q['role'] == 'own wall') and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
             cand.append((i, s, r.spot(i, s, .2)-c.origin[:2]))
-    shut = not any(h.kind in ('window', 'shop') for w in r.holes for h in w); glow = min(3.2 if shut else 2.4, max(1., r.poly.area/n/11)*(1.8 if shut else 1.))      # a lantern for a wide room burns brighter
-    for k in range(n):
+    shut = not any(h.kind in ('window', 'shop') for w in r.holes for h in w); glow = min(3.2 if shut else 2.4, max(1., r.poly.area/n/11)*(1.8 if shut else 1.))*DARK.get(r.building, 1.)      # a lantern for a wide room burns brighter
+    for k in range(n+(2 if r.building == 'Nine' else 0)):          # six shrines, and none left dark
         if not cand: break
         q = max(cand, key=lambda x: min([math.dist(x[2], d) for d in done] or [1.])); done.append(q[2]); i, s, p = q; name = f'Lamp_{"imperial" if st == "imperial" else "thorn"}'; c.pieces.setdefault(name, lamp(st)); z = r.z+min(1.95, r.h-.7)-c.origin[2]; c.put(name, [*(r.spot(i, s)-c.origin[:2]), z], r.yaw(i)); burn(c, r, 'lamp', lambda y, h: np.append(p, z-.08), r.yaw(i), name, watts=round(24*glow, 1)); c.reserves.append(dict(role='light', use=None, room=r.id, position=[*np.round(p, 3).tolist(), round(z-.08, 3), round(r.yaw(i), 4)], extent=[.2, .3, .4], fitting=name, note='', wall=i, area=None))
     W = sorted([(h.w*h.t, i, h) for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')], key=lambda x: -x[0])

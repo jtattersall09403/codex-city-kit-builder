@@ -1,4 +1,4 @@
-{"room": "Canal05", "kind": "home", "about": "An eel trap maker by the lower pass. Everything smells of the canal, and dinner is eel.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal05", "kind": "home", "about": "An eel trap maker by the lower pass. Everything smells of the canal, and dinner is eel.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "a servant or apprentice", "serves": ["homes"], "must": true, "pose": [1.487, -6.03, 0.03, 0.747], "form": "thorn:FurnitureReedBed"},
   {"id": "table-a", "piece": "reed small table", "role": "table", "put": {"fills": "table-1"}, "why": "where the household eats", "user": "the trap maker's household", "serves": ["homes"], "must": true, "pose": [0.994, 2.268, 0.0, 4.7018], "form": "thorn:FurnitureReedSmallTable"},

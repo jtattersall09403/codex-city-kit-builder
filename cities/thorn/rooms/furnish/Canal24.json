@@ -1,4 +1,4 @@
-{"room": "Canal24", "kind": "home", "about": "The ferryman has the upper room and the dock family has the rest. The ferryman is never in it, so the children play there.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal24", "kind": "home", "about": "The ferryman has the upper room and the dock family has the rest. The ferryman is never in it, so the children play there.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "Faldren Othril", "serves": ["homes"], "must": true, "pose": [0.539, 0.159, 3.0, 3.1416], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "a child", "serves": ["homes"], "must": true, "pose": [-4.825, 0.343, 3.0, 0.0], "form": "thorn:FurnitureReedStripedBed"},

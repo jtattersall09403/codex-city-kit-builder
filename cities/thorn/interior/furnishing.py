@@ -190,7 +190,11 @@ def counter(p, q):
     p.goods(q['id'], *p.h.counter(p, q)); p.leave(q['id'], 'whoever buys or asks stands here')
 
 
-def rack(p, q): i = p.add('rack', 'long shelf', 'store', p.spot(q), 'spears and bows laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order'); p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch'); p.add('arms', 'weapon rack', 'store', p.cards(), 'what is issued first when the bell goes'); p.add('mail', ['armour stand', 'shield stand'], 'store', p.cards(), 'the coat of whoever is on duty')
+def rack(p, q):
+    """Where arms are kept: two standing racks with their weapons on the spot itself, a shelf for what is laid flat, a notched rack, a coat of mail."""
+    for a in (.05, .95): p.add('arms', 'weapon rack', 'store', p.wall(q, a, 'middle', .3, .7)+p.cards(), 'what is issued first when the bell goes', serves=p.serves)
+    i = p.add('rack', 'long shelf', 'store', p.cards(at=(.25, .75, .5, .1, .9)), 'bows and quivers laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order')
+    p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch'); p.add('mail', ['armour stand', 'shield stand'], 'store', p.cards(), 'the coat of whoever is on duty')
 def bins(p, q): p.goods(q['id'], 'for sale', p.folk, 'full', 'saltrice, loose in the bin')
 def offer(p, q): p.goods(q['id'], 'offerings', p.folk, 'few', p.h.shrine(q))
 def bare(p, q): p.h.hanging(p, q)
@@ -464,7 +468,14 @@ def settle(rec, plan, solids, tris):
     import dress
     rec, f, faults, room, out, _, F = best; real = C.Boxes, C.Drawn; C.Boxes = C.Drawn = lambda *a: world
     try:
-        C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free'], reach); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
+        had = {r['id'] for r in f['things']}; C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free'], reach); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
+        # whatever this pass added goes again where it stops the use of something: the nearest first, until the fault is gone
+        hard = lambda F: {i for i, w in F if not later(w)}
+        for i in sorted(hard(faults)):
+            at = room.things[i].middle() if i in room.things else None; near = sorted((r['id'] for r in f['things'] if r['id'] not in had and r['id'] in room.things), key=lambda j: 0 if at is None else float(np.hypot(*(room.things[j].middle()-at))))
+            for j in near[:8]:
+                less = [r for r in f['things'] if r['id'] != j and r['put'].get('on') != j]; F2, room2 = C.check(rec, dict(f, things=less), solids, drawn=tris)
+                if i not in hard(F2) and len(hard(F2)) < len(hard(faults)): f = dict(f, things=less); rows, faults, room = less, F2, room2; break
         bad, by = reach.culprit(T(room, rows)); faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
     out = dict(out); plan.moved = {i: sorted(b) for i, b in seen.items() if i in room.things}; return rec, f, faults, room, out

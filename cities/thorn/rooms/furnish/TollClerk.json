@@ -1,4 +1,4 @@
-{"room": "TollClerk", "kind": "office", "about": "An Imperial clerk's office with the clerk's own rooms behind it. Three copies of everything.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "TollClerk", "kind": "office", "about": "An Imperial clerk's office with the clerk's own rooms behind it. Three copies of everything.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "an elder", "serves": [], "must": true, "pose": [5.244, -5.841, 3.3, 1.0922], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the eldest daughter or son", "serves": [], "must": true, "pose": [6.564, 1.968, 3.3, 3.1321], "form": "thorn:FurnitureReedStripedBed"},

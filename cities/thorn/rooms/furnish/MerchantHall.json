@@ -1,4 +1,4 @@
-{"room": "MerchantHall", "kind": "hall", "about": "Brokers' hall: deals made at the tables, money counted upstairs. Whoever has nothing to sell sits by the fire and listens.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "MerchantHall", "kind": "hall", "about": "Brokers' hall: deals made at the tables, money counted upstairs. Whoever has nothing to sell sits by the fire and listens.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "hall chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the brokers", "contents": "household", "lock": 0, "must": true, "pose": [-7.933, -5.12, 3.1, 1.5708], "form": "thorn:FurnitureHallChest"},
   {"id": "table-a", "piece": "hall work table", "role": "table", "put": {"middle": "brokers'-table-1", "faces": "s"}, "why": "samples are poured out and priced here", "user": "the brokers", "serves": ["buyers"], "must": true, "pose": [-0.444, 0.995, 0.0, 0.0], "form": "thorn:FurnitureHallWorkTable"},

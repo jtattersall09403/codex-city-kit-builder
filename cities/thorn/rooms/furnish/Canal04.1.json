@@ -1,4 +1,4 @@
-{"room": "Canal04.1", "kind": "home", "about": "Field-owners who dip their own candles, because the grandmother did. Good things are few and all of them old.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal04.1", "kind": "home", "about": "Field-owners who dip their own candles, because the grandmother did. Good things are few and all of them old.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.375, -3.773, 3.3, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "a small child", "serves": ["homes"], "must": true, "pose": [-0.422, 0.828, 3.3, 0.3531], "form": "thorn:FurnitureReedBed"},
@@ -57,7 +57,7 @@
   {"id": "wash-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.2-4", "along": 0.7}, "why": "filled from the canal each morning", "pose": [2.52, -2.273, 6.6, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-e", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.2-4", "along": 0.2, "height": 1.4}, "why": "the same again, by the other wall", "pose": [2.636, 4.057, 7.83, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-k", "role": "goods", "put": {"on": "ledge-e"}, "goods": "household", "owner": "a field-owning family", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "play-floor-1", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [1.401, -0.487, 8.672, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.2", "where": [0.7, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [1.419, 0.289, 8.647, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"role": "goods", "goods": "kitchen", "owner": "a field-owning family", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "e", "in": "zone:1.0", "along": 0.5, "height": 1.7}, "wide": 0.8, "id": "wall-r", "pose": [2.758, 0.333, 1.35, 4.7124]},
   {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "e", "in": "zone:1.1", "along": 0.5, "height": 1.6}, "id": "sign-c", "pose": [2.772, -1.42, 4.514, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"piece": "reed woven panel", "role": "dressing", "why": "keeps the damp of the wall off", "put": {"hung": "e", "in": "zone:1.1", "along": 0.5, "height": 1.5}, "id": "sign-z\u017c", "pose": [2.718, -1.09, 4.039, 4.7124], "form": "thorn:FurnitureReedWovenPanel"},

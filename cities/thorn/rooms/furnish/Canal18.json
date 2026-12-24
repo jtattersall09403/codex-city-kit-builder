@@ -1,4 +1,4 @@
-{"room": "Canal18", "kind": "home", "about": "Four small reed homes at the dock steps, all cousins. Which child belongs where is settled at supper.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal18", "kind": "home", "about": "Four small reed homes at the dock steps, all cousins. Which child belongs where is settled at supper.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [4.235, 7.35, 3.3, 4.3255], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the cousins at the dock steps", "contents": "household", "lock": 0, "must": true, "pose": [2.058, 0.574, 3.3, 2.7547], "form": "thorn:FurnitureReedPaintedChest"},

@@ -1,4 +1,4 @@
-{"room": "Canal25", "kind": "home", "about": "A Dunmer dealer in old Velothi things. The shop shows little and says there is more; the good pieces are upstairs.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Canal25", "kind": "home", "about": "A Dunmer dealer in old Velothi things. The shop shows little and says there is more; the good pieces are upstairs.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "buys old Velothi things", "serves": ["homes"], "must": true, "pose": [-4.193, 2.382, 3.3, 4.9392], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "an old marriage chest", "owner": "the dealer in old things", "contents": "household", "lock": 0, "must": true, "pose": [-0.638, 2.183, 3.3, 4.8613], "form": "thorn:FurnitureDresCarvedChest"},

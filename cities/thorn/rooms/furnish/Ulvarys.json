@@ -1,4 +1,4 @@
-{"room": "Ulvarys", "kind": "office", "about": "A counting-house on top of a warehouse. The factor can see the whole floor from the desk, except one corner.", "table": "7a09cfffbce7", "narrow": [],
+{"room": "Ulvarys", "kind": "office", "about": "A counting-house on top of a warehouse. The factor can see the whole floor from the desk, except one corner.", "table": "5933a06595dd", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the Ulvarys factor and two watchmen", "serves": ["ulvarys"], "must": true, "pose": [-8.03, -9.35, 3.0, 6.2832], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "hall chest", "role": "container", "put": {"fills": "chest-1"}, "why": "the letter chest; the Ulvarys factor has the key", "owner": "the Ulvarys factor", "contents": "papers", "lock": 1, "serves": ["ulvarys"], "must": true, "pose": [-8.313, -8.26, 0.0, 1.5708], "form": "thorn:FurnitureHallChest"},
@@ -96,7 +96,7 @@
   {"id": "goods-l", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the Ulvarys factor", "amount": "some", "why": "small things in daily use", "serves": ["ulvarys"]},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.05}, "why": "water for the night", "pose": [7.495, 8.605, 0.0, 3.5354], "form": "ware:OilJar"},
   {"piece": "candle stand", "role": "light", "put": {"at": "stack-1", "side": "front", "gap": 0.12}, "why": "stood where the lamps do not reach", "id": "stand-c", "pose": [-0.364, -3.72, 0.0, 3.1416], "form": "Skyrim.esm:05F222"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:2.0", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-o", "pose": [3.116, 8.588, 2.113, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:2.0", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-m", "pose": [3.116, 8.588, 2.113, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "dres wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "n", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "id": "sign-c", "pose": [-0.8, 0.649, 1.35, 0.0], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-i", "role": "goods", "put": {"on": "sign-c"}, "goods": "papers", "owner": "the Ulvarys factor", "amount": "some", "why": "last year's papers"},
   {"piece": "thorn small hanging", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "e", "in": "zone:0.0", "along": 0.25, "height": 1.6}, "id": "sign-e", "pose": [6.905, -2.202, 1.177, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
