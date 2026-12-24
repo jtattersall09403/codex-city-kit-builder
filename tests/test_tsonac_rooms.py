@@ -47,6 +47,23 @@ class Rooms(unittest.TestCase):
             self.assertLessEqual(q['draws'], 1085, n)
             self.assertEqual([], json.loads((DRAFT / n / 'room.json').read_text())['faults'], n)
 
+    def test_a_leaf_covers_its_opening(self):
+        """The leaf is modelled from its hinge: hung there, its middle is the middle of the opening, and a pair meets in the middle."""
+        from math import cos, sin
+        for n in {n for n, *_ in self.got}:
+            rec = json.loads((DRAFT / n / 'room.json').read_text())
+            for d in rec['doors']:
+                hung = [q for q in rec['refs'] if q['type'] == 'DOOR' and q['slot'] == d['slot']]
+                self.assertEqual(len(hung), d['leaves'], n)
+                wide = 1.20 if d['leaves'] == 1 else next(q['clear_width'] for q in self.buildings[n]['doors'] if q['id'] == d['slot']) / 2
+                for i, q in enumerate(hung):
+                    x, y = q['position'][0] / 70 + cos(-q['yaw']) * wide / 2, q['position'][1] / 70 + sin(-q['yaw']) * wide / 2
+                    off = ((x - d['position'][0]) ** 2 + (y - d['position'][1]) ** 2) ** .5
+                    self.assertAlmostEqual(off, 0 if d['leaves'] == 1 else wide / 2, delta=.01, msg=n)
+                    if i == 0:                             # its outer face looks away from the room
+                        a = -q['yaw']
+                        self.assertGreater(sin(a) * (d['position'][0] - d['arrival'][0]) - cos(a) * (d['position'][1] - d['arrival'][1]), .9, n)
+
     def test_furnished(self):
         """What the rooms' own code furnishes stands without a fault, and the files in draft are the ones it gives now."""
         from interior import export, furnish, needs

@@ -622,6 +622,7 @@ VVVV
     s = r.free('steps', (2.97, 1.3), 2.53, 4, 0, z=2.97, tread=.235, rise=.2286)
     r.free('stairwall', (round(s.run, 3), 2.97), 2.18, 4, 0, z=2.97, foot=.7)
     u.free('parapet', (2,), 0, 3.2, 0)
+    r.free('net', (1.4, 1.1, 2), 2.17, 3.15, -90, z=-.42)     # the first thing seen: the landing net, drying on the stair's wall
     u.berth(0, 3, 'w', .6, 'the raft-master')
     u.use('store', 1.3, 5.2, 2.3, 5.9, 's', who='the raft-master', id='rope-coils')
     eye(u, 'loft', 3.7, 5.7, .3, 3.6, tz=.9)

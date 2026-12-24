@@ -91,6 +91,9 @@ def sheets(out, used):
     return dds.pack(src, out / 'Data/textures/Argonia/Tsonac', [f'TsoIn_{m}' for m in sorted(used)])
 
 
+LEAF = 1.20                                             # the town's single leaf, hinge to edge
+
+
 def turn(a):
     """From a thing whose front is its -y to one whose front is its +y."""
     return round((a + pi) % (2 * pi), 4)
@@ -210,7 +213,10 @@ def main(out=WORK / 'draft'):
         rec = record(n, r, [], cost, where)
         for d in rec['doors']:                             # the leaf is the exterior's own model
             x, y, z, a = d['position']
-            rows.append(dict(mesh=d['base'], type='DOOR', slot=d['slot'], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-(a + pi) % (2 * pi), 5), scale=1, section=f'Tsonac/{n}'))
+            half = (LEAF if d['leaves'] == 1 else next(q['clear_width'] for q in B[n]['doors'] if q['id'] == d['slot'])) / 2
+            for side in (-1, 1)[:d['leaves']]:             # modelled from its hinge, so it is hung at the jamb, its outer face outward as in the street
+                at = x + side * half * cos(a), y + side * half * sin(a), z
+                rows.append(dict(mesh=d['base'], type='DOOR', slot=d['slot'], position=[round(v * G, 3) for v in at], yaw=round(-(a if side < 0 else a + pi) % (2 * pi), 5), scale=1, section=f'Tsonac/{n}'))
         rec['refs'] = [dict(id=f"tsonac/{hashlib.sha1(f'{n}/{i}/{q['mesh']}'.encode()).hexdigest()[:16]}", **q) for i, q in enumerate(rows)]
         if hasattr(r, 'other'):                            # what goes and what comes when the room changes state
             o = r.other

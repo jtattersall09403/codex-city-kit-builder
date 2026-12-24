@@ -668,12 +668,12 @@ def gourds(w=1.4, n=9, seed=0):
         tone = r.choice(((.80, .58, .34), (.66, .44, .24), (.88, .70, .44), (.56, .36, .20)))
         bind = r.choice((RED, JADE, (1, .95, .84)))
         with p.at(x, -.15, low, a=r.random() * 6, rx=r.uniform(-.06, .06)):
-            q = [(0, 0), (.040, .006), (.078, .045), (.086, .090), (.070, .140), (.036, .178), (.030, .196), (.044, .228), (.040, .262), (.018, .290), (.016, .312)]
-            p.lathe('bits', [(a * k, b * k) for a, b in q], n=11, uv0=(.03, .04), w=.42, tint=tone)
-            p.lathe('plaster', [(.020 * k, .305 * k), (.023 * k, .318 * k), (.019 * k, .336 * k), (0, .340 * k)], n=8, tint=(.40, .13, .08))
-            S.ring(p, (0, 0, .186 * k), (1, 0, 0), (0, 1, 0), .031 * k, .026, .007, 8, bind)
+            q = [(0, 0), (.050, .010), (.086, .062), (.082, .110), (.036, .178), (.031, .198), (.045, .236), (.030, .280), (.016, .312)]
+            p.lathe('bits', [(a * k, b * k) for a, b in q], n=8, uv0=(.03, .04), w=.42, tint=tone)
+            p.lathe('plaster', [(.020 * k, .305 * k), (.023 * k, .318 * k), (.019 * k, .336 * k), (0, .340 * k)], n=5, tint=(.40, .13, .08))
+            S.ring(p, (0, 0, .186 * k), (1, 0, 0), (0, 1, 0), .031 * k, .026, .007, 6, bind)
         for s in (-1, 1):
-            S.bent(p, [(x + s * .030 * k, -.15, low + .190 * k), (x + s * .020, -.15, low + .30 * k), (x + s * .003, -.15, z + .012)], .0055, .0055, 4, 'bits', bind, lambda a, k: (.55 + a, .06 + .03 * k), False)
+            S.bent(p, [(x + s * .030 * k, -.15, low + .190 * k), (x + s * .020, -.15, low + .30 * k), (x + s * .003, -.15, z + .012)], .0055, .0055, 3, 'bits', bind, lambda a, k: (.55 + a, .06 + .03 * k), False)
     return p
 
 
@@ -866,8 +866,8 @@ def fruitbin(w=1.1, kind=0):
                     continue
                 heap = .10 * (1 - (2 * x / w) ** 2) + .05 * (y + d) / d
                 k = size * r.uniform(.86, 1.10)
-                with p.at(x + r.uniform(-.008, .008), y + r.uniform(-.008, .008), h * .74 + heap + lay * size * 1.25, a=r.random() * 6, rx=r.uniform(-.7, .7)):
-                    p.lathe('plaster', [(0, -k * tall), (k * .78, -k * .55 * tall), (k, 0), (k * .74, k * .62 * tall), (0, k * .86 * tall)], n=7, tint=r.choice(tones))
+                with p.at(x + r.uniform(-.018, .018), y + r.uniform(-.018, .018), h * .74 + heap + lay * size * 1.25 + r.uniform(-.014, .014), a=r.random() * 6, rx=r.uniform(-.7, .7)):
+                    p.lathe('plaster', [(0, -k * tall), (k * .78, -k * .55 * tall), (k, 0), (k * .74, k * .62 * tall), (0, k * .86 * tall)][lay * 0 + 1:], n=6, tint=r.choice(tones))
     p.solid(-w / 2, -d, 0, w / 2, 0, h + .12)
     return p
 

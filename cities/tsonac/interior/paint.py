@@ -16,7 +16,7 @@ from sheets.masonry import Plaster, Stone, of, plaster, stone      # noqa: E402
 
 WALL = Stone(base=(129, 117, 100), pale=(168, 156, 136), joint=(103, 91, 74), others=(((116, 105, 89), .28), ((147, 133, 112), .16)), grain='rock_08',
              high=(.30, .52), long=(.48, 1.15), split=.10, gap=.0095, deep=.009, flush=.10, proud=.006, tilt=.004, rough=.0032, corner=.026, crooked=.005,
-             chips=.50, pits=.75, tool='peck', tooled=.45, belly=.006, stain=.4, vary=.55, shine=.14, depth=.75, seed=11)
+             chips=.50, pits=.38, tool='peck', tooled=.32, belly=.006, stain=.55, vary=.55, shine=.14, depth=.75, seed=11)
 STONES = dict(
     ashlar=WALL,
     rubble=of(WALL, base=(126, 113, 93), others=(((112, 100, 82), .3), ((144, 128, 104), .15)), joint=(116, 103, 84), grain='quarry_wall', high=(.18, .33), long=(.24, .66), split=0, gap=.018, deep=.016,
@@ -55,7 +55,7 @@ def slab(seed=51):
     k = ease(noise(seed, 2, 10), -.5, .5)
     det = det * (1 - k) + d2 * k
     hd = hd * (1 - k) + h2 * k
-    c = _stone(seed + 20, det, .3 * noise(seed + 1, 2, 12) + .2, .3)
+    c = _stone(seed + 20, det, .55 * noise(seed + 1, 2, 9) + .2, -.25)
     # Fine diagonal dressing left by a toothed chisel.
     y, x = np.mgrid[0:N, 0:N].astype('f4')
     comb = np.sin(2 * np.pi * (x * 84 + y * 60) / N + 1.6 * noise(seed + 4, 3, 22))
@@ -63,7 +63,7 @@ def slab(seed=51):
     h = .0024 * hd + .00030 * comb
     pits = ease(-noise(seed + 30, 60, 420, .7), 1.4, 2.3)
     h -= .0022 * pits
-    c *= (1 - .42 * pits + .02 * comb)[..., None]
+    c *= (1 - .22 * pits + .02 * comb)[..., None]
     return c, h.astype('f4'), .16, 4.0
 
 
@@ -98,8 +98,8 @@ def bits():
 
 
 # The diagonal reed lattice that the streets show in every window, here with scraped horn behind it and the day behind that.
-PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((158, 132, 92), .5), ((176, 154, 114), .3), ((134, 118, 82), .2)), lead=(84, 62, 40), bar=.016, raised=.010, clear=.2, tilt=.6, lamp=(226, 178, 112),
-                    inside=.75, even=.45, dirt=.6, seed=23)
+PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((164, 150, 122), .4), ((190, 178, 150), .25), ((132, 118, 90), .2), ((108, 100, 78), .15)), lead=(84, 62, 40), bar=.016, raised=.010, clear=.2, tilt=.6, lamp=(222, 200, 160),
+                    inside=.75, even=.2, dirt=.8, seed=23)
 
 
 OWN = dict(slab=(slab, .35), rock=(rock, .75))      # and how far each is brought to the depth of the game's own stone

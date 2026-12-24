@@ -55,12 +55,15 @@ def style(name):
     return s
 
 
+DAY = (.93, .95, 1.)                                   # day under leaves, against which the fires read as fire
+
+
 def _shade(top, tar=0):
     """Damp and dirt at the foot, soot and shade under the ceiling."""
     def f(p, n):
         z = p[2]
-        k = .60 + .40 * min(1, max(0, z / .55)) ** .7
-        k *= 1 - .30 * min(1, max(0, (z - top + .9) / .9)) ** 1.5
+        k = .46 + .54 * min(1, max(0, z / .85)) ** .6
+        k *= 1 - .48 * min(1, max(0, (z - top + 1.2) / 1.2)) ** 1.4
         if n[2] < -.5:
             k *= .62
         if tar and z < tar + .05:                      # tarred to the height of a hung hide
@@ -292,7 +295,14 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     with p.at(0, y, 0):
         _recess(p, 'slab', c - w / 2, c + w / 2, z0, z0 + h, .34, back=False)
     yy = y + .34
-    p.face('glass', [(c - w / 2, yy, z0), (c + w / 2, yy, z0), (c + w / 2, yy, z0 + h), (c - w / 2, yy, z0 + h)], uv=_pane(w, h))
+    # The horn is thick and grimed at the foot and clear at the head, and no two windows were scraped from the same skins.
+    off, warm = p.rng.random() * 3, p.rng.uniform(-.06, .06)
+    cut = (0, .30, .68, 1)
+    grime = (.34, .66, .92, 1.0)
+    for a, b, ka, kb in zip(cut, cut[1:], grime, grime[1:]):
+        q = [(c - w / 2, yy, z0 + h * a), (c + w / 2, yy, z0 + h * a), (c + w / 2, yy, z0 + h * b), (c - w / 2, yy, z0 + h * b)]
+        uv = [(off + .5 + x * w / 2, .5 + (2 * v - 1) * h / 2) for x, v in ((-1, a), (1, a), (1, b), (-1, b))]
+        p.face('glass', q, uv=uv, tint=tuple((ka + kb) / 2 * v for v in (1 + warm, 1, 1 - warm)))
     if kind == 'lattice':
         # The wide window's head steps in, as its outside arch does; reed lattice across the light.
         p.face('screen', [(c - w / 2, y + .16, z0), (c + w / 2, y + .16, z0), (c + w / 2, y + .16, z0 + h), (c - w / 2, y + .16, z0 + h)], uv=[(0, 0), (w / U, 0), (w / U, h / (2 * U)), (0, h / (2 * U))])
@@ -308,7 +318,7 @@ def light(st, ph=0, kind='slot', w=.55, z0=1.45, h=.75, n=1):
     elif kind == 'reed':
         p.face('screen', [(c - w / 2, y + .1, z0), (c + w / 2, y + .1, z0), (c + w / 2, y + .1, z0 + h), (c - w / 2, y + .1, z0 + h)], uv=[(0, 0), (1, 0), (1, h / (2 * U)), (0, h / (2 * U))])
     p.box('slab', X0 - .06, -.088, Z0 - .11, X1 + .06, .02, Z0, .014, 'Y')
-    p.socket('daylight', c, .1, z0 + h / 2, 0, w=w, h=h)
+    p.socket('daylight', c, .1, z0 + h / 2, 0, w=w, h=h, colour=DAY)
     _hull_wall(p, n * U, s['h'])
     return p
 

@@ -128,7 +128,7 @@ WISHES = dict(
         laid('window', 'ledge-1', 'household', 'the innkeeper', 'some', 'cups nobody has cleared')],
     RaftStore=[
         fit('poles', (4, 2.4, .55), 'V A', 'raft poles, shod in bronze', ('pitch', 'rope')), w('coil-3', 'rope coil', 'V A', 'mooring rope', 'gear', 'pitch', 'rope'), w('coil-4', 'rope coil', 'V A', 'tow line', 'gear', 'pitch'),
-        fit('net', (1.9, 1.35, 2), 'V A', 'the landing net, drying', high=1), w('coats', PEG, 'V A', 'oiled coats'), w('lamps', SH, 'A V', 'lamps for the root road', goods=g('tools', 'the raft-master', 'full', 'lamps, wicks and a horn')), w('bait', WB, 'V A', 'what the worm likes', 'own', 'pitch'),
+        w('coats', PEG, 'V A', 'oiled coats'), w('lamps', SH, 'A V', 'lamps for the root road', goods=g('tools', 'the raft-master', 'full', 'lamps, wicks and a horn')), w('bait', WB, 'V A', 'what the worm likes', 'own', 'pitch'),
         w('floats', TRAY, 'V A', 'measures the dues in grain'), w('own-mat', RUG, 'berth-1', 'by the bed'), w('up-star', STAR, 'A_2', 'over the bed'), w('up-jar', WJ, 'A_2 V_2', 'water', 'fares'), w('up-shelf', SH, 'A_2', 'the raft-master\'s own', goods=g('household', 'the raft-master', 'some', 'a cup, a flute and dried fish')),
         w('fish', HB, 'fares gear', 'smoked fish'), w('up-basket', LB, 'A_2', 'clothes', 'fares')],
     Xanmeer=[

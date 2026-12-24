@@ -8,9 +8,9 @@ Marks for whole rooms come from two readings on 24 December, each by a different
 
 | Item | Per cent | What is missing to reach 90 | Commit |
 | --- | --- | --- | --- |
-| Room shells, all 27 | 65 | both readers: one noisy stone on walls, piers and counters; blank piers; identical windows | d7bae9b |
-| Paired doors, collision, bounds | 95 | nothing | d7bae9b |
-| Lights and fires | 60 | both readers: flat, even light; every window the same glow; the smoke house all orange | d7bae9b |
+| Room shells, all 27 | 65 | stone made calmer and corners darker since; to be read again. Both readers said: one noisy stone on walls, piers and counters; blank piers; identical windows | d7bae9b |
+| Paired doors, collision, bounds | 95 | nothing; until 24 December each leaf hung half off its opening, found by the lead's intake, now tested | d7bae9b |
+| Lights and fires | 60 | mark is from before the change: day is now cooler than the fires, windows grimed at the foot and each different; to be read again | d7bae9b |
 | Shared check level with main | 95 | nothing | dcad342 |
 | Beds and bedding: 8 whole beds, 51 places | 90 | nothing | dcad342 |
 | Reach: every bed, seat and work place on the walked floor | 95 | nothing; 10 beds brought down | 8a148d8 |
@@ -24,7 +24,7 @@ Marks for whole rooms come from two readings on 24 December, each by a different
 | Raft poles | 85 | my own mark: remade crooked, two forked | 97e786b |
 | Masons' templates | 80 | the cut edges are small at a distance | dcad342 |
 | Stone benches | 85 | one shape for every room | dcad342 |
-| Cost, by docs/cost.md | 88 | furthest over 1,500: cart 4,270, gourds 3,030, pole bed 2,810, fruit bin 2,730 | this one |
+| Cost, by docs/cost.md | 88 | furthest over 1,500: cart 4,270, pole bed 2,810, staff 2,481; gourds and fruit bins cut by a third and a fifth | this one |
 | Speed of the dressing tool | 95 | nothing: all rooms in 2 minutes, goes on where it stopped | 8a148d8 |
 | Studies: 5 rooms or sets | 40 | one a room at most; done for the fittings, sap-seller, inn, council hall, market home | in hand |
 | Cook row | 62 | was 63: a pole ends in the air; little food | c4d4af3 |
