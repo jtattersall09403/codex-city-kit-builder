@@ -1,0 +1,11 @@
+{"room": "Tower", "about": "the leader sleeps apart, in the stump of the tower", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "dry"}, "user": "their leader", "must": true, "why": "the one dry floor in the ruin, and he keeps it", "pose": [-15.75, 11.3, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "box", "piece": "small chest", "role": "container", "put": {"at": "bed", "side": "right", "gap": 0.35}, "owner": "their leader", "contents": "household", "lock": 1, "why": "his own things, locked against his own people", "pose": [-13.996, 11.3, 0.0, 0.0], "form": "ware:OakChestSmallStore"},
+  {"id": "stand", "piece": "small table", "role": "table", "put": {"at": "bed", "side": "left", "gap": 0.3, "faces": "same"}, "user": "their leader", "why": "a table for his lamp", "pose": [-17.572, 11.3, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "lamp", "piece": "table candle", "role": "light", "put": {"on": "stand"}, "user": "their leader", "why": "he sits up counting", "pose": [-17.575, 11.306, 0.844, 0.0], "form": "Skyrim.esm:0C56C4"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.2}, "user": "their leader", "why": "the best of the metal, which he sells himself", "pose": [-18.059, 8.883, 0.0, 1.5708], "form": "ware:TiedSack"},
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"at": "sack", "side": "left", "gap": 0.15}, "user": "their leader", "why": "what he has taken as his share", "pose": [-18.059, 8.137, 0.0, 1.5708], "form": "ware:OpenCrate"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"at": "bed", "side": "front", "gap": 0.1}, "user": "their leader", "why": "something dry to put his feet on", "pose": [-15.75, 10.203, 0.0, 0.0], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through and the ground they fight on"}]}

@@ -1,0 +1,232 @@
+{
+ "spaces": [
+  {
+   "id": "Camp",
+   "name": "Camp",
+   "use": "yard",
+   "for": "where the band eats and three of them sleep, out of the wind behind the west wall",
+   "holder": "the scavengers",
+   "outline": [
+    [
+     -87345.0,
+     194048.0
+    ],
+    [
+     -86449.0,
+     194048.0
+    ],
+    [
+     -86449.0,
+     194706.0
+    ],
+    [
+     -87345.0,
+     194706.0
+    ]
+   ],
+   "ground": 1934,
+   "ways_in": [
+    {
+     "at": [
+      -86197.0,
+      194146.0,
+      1933.3
+     ],
+     "from": "the yard",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -86197.0,
+       194146.0,
+       1933.3
+      ],
+      [
+       -86687.0,
+       194265.0,
+       1934
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -86197.0,
+      194146.0,
+      2048.3
+     ],
+     "target": [
+      -86687.0,
+      194265.0,
+      1994
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Tower",
+   "name": "Tower",
+   "use": "yard",
+   "for": "the leader sleeps apart, in the stump of the tower",
+   "holder": "their leader",
+   "outline": [
+    [
+     -87569.0,
+     194972.0
+    ],
+    [
+     -87205.0,
+     194972.0
+    ],
+    [
+     -87205.0,
+     195322.0
+    ],
+    [
+     -87569.0,
+     195322.0
+    ]
+   ],
+   "ground": 2006,
+   "ways_in": [
+    {
+     "at": [
+      -87247.0,
+      195000.0,
+      2006.0
+     ],
+     "from": "the yard",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -87247.0,
+       195000.0,
+       2006.0
+      ],
+      [
+       -87387.0,
+       195147.0,
+       2006
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -87247.0,
+      195000.0,
+      2121.0
+     ],
+     "target": [
+      -87387.0,
+      195147.0,
+      2066
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Lookout",
+   "name": "Lookout",
+   "use": "yard",
+   "for": "one of the band watches the gate from the last bay of the east wall",
+   "holder": "the lookout",
+   "outline": [
+    [
+     -85483.0,
+     193712.0
+    ],
+    [
+     -85189.0,
+     193712.0
+    ],
+    [
+     -85189.0,
+     194006.0
+    ],
+    [
+     -85483.0,
+     194006.0
+    ]
+   ],
+   "ground": 1985,
+   "ways_in": [
+    {
+     "at": [
+      -85469.0,
+      193992.0,
+      1978.9
+     ],
+     "from": "the yard",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -85469.0,
+       193992.0,
+       1978.9
+      ],
+      [
+       -85336.0,
+       193859.0,
+       1985
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -85469.0,
+      193992.0,
+      2093.9
+     ],
+     "target": [
+      -85336.0,
+      193859.0,
+      2045
+     ]
+    }
+   ]
+  }
+ ]
+}

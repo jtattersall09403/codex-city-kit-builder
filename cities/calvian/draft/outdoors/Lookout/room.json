@@ -1,0 +1,82 @@
+{
+ "shell": "Lookout",
+ "title": "Lookout",
+ "outdoors": true,
+ "world": [
+  -86267.0,
+  194440.0,
+  1985
+ ],
+ "turn": 0,
+ "operator": "the lookout",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "arrival": [
+  11.4,
+  -6.4,
+  -0.087,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the yard",
+   "kind": "way in",
+   "position": [
+    11.4,
+    -6.4,
+    -0.087,
+    0.0
+   ],
+   "arrival": [
+    11.4,
+    -6.4,
+    -0.087,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "lee",
+   "position": [
+    14.55,
+    -8.4,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    11.2,
+    -10.4,
+    0.0
+   ],
+   "hi": [
+    15.4,
+    -6.2,
+    4.0
+   ],
+   "floor": 17.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Imperial"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "shell": "Camp",
+ "title": "Camp",
+ "outdoors": true,
+ "world": [
+  -86267.0,
+  194440.0,
+  1934
+ ],
+ "turn": 0,
+ "operator": "the scavengers",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "arrival": [
+  1.0,
+  -4.2,
+  -0.01,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the yard",
+   "kind": "way in",
+   "position": [
+    1.0,
+    -4.2,
+    -0.01,
+    0.0
+   ],
+   "arrival": [
+    1.0,
+    -4.2,
+    -0.01,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "hearth",
+   "id": "fire",
+   "position": [
+    -8.6,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.5,
+    1.5,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -15.4,
+    -5.6,
+    0.0
+   ],
+   "hi": [
+    -2.6,
+    3.8,
+    4.0
+   ],
+   "floor": 120.3,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Imperial"
+ }
+}

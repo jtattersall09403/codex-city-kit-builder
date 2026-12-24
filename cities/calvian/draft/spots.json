@@ -1,0 +1,53 @@
+[
+ {
+  "id": "calvian.leader",
+  "need": "calvian",
+  "kind": "stand",
+  "at": [
+   -87345.0,
+   195049.0,
+   2006.0
+  ],
+  "turn": 3.141592653589793,
+  "metres": [
+   -15.4,
+   8.7,
+   28.657
+  ],
+  "for": "the leader, at the tower's gap"
+ },
+ {
+  "id": "calvian.watch",
+  "need": "calvian",
+  "kind": "stand",
+  "at": [
+   -85455.0,
+   193782.0,
+   1985.1
+  ],
+  "turn": 3.141592653589793,
+  "metres": [
+   11.6,
+   -9.4,
+   28.359
+  ],
+  "for": "the lookout, facing the gate"
+ },
+ {
+  "id": "calvian.draw",
+  "need": "calvian",
+  "kind": "stand",
+  "at": [
+   -85602.0,
+   195042.0,
+   1930.4
+  ],
+  "turn": 0.0,
+  "metres": [
+   9.5,
+   8.6,
+   27.577
+  ],
+  "for": "the one who watches the way down to the draw"
+ }
+]

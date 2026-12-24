@@ -1,0 +1,9 @@
+{"room": "Lookout", "about": "one of the band watches the gate from the last bay of the east wall", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "lee"}, "user": "the lookout", "must": true, "why": "the lookout's bed, in reach of the gate", "pose": [14.55, -8.4, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "box", "piece": "saxhleel small table", "role": "table", "put": {"at": "bed", "side": "left", "gap": 0.3}, "user": "the lookout", "why": "a table at the bed's head", "pose": [14.55, -6.791, 0.0, 4.7124], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "seat", "piece": "stool", "role": "seat", "put": {"at": "bed", "side": "front", "gap": 1.3, "faces": "away", "slide": -1}, "user": "the lookout", "why": "where the watch is kept", "pose": [12.555, -9.21, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "kit", "piece": "tied sack", "role": "store", "put": {"at": "box", "side": "left", "gap": 0.15}, "user": "the lookout", "why": "packed, in case the band has to run", "pose": [14.55, -6.1, 0.0, 4.7124], "form": "ware:TiedSack"},
+  {"id": "box-top", "role": "goods", "put": {"on": "box"}, "goods": "kitchen", "owner": "the lookout", "amount": "few", "why": "a bottle, a cup and a knife to pass the watch with"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through and the ground they fight on"}]}

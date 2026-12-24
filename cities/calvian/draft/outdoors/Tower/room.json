@@ -1,0 +1,82 @@
+{
+ "shell": "Tower",
+ "title": "Tower",
+ "outdoors": true,
+ "world": [
+  -86267.0,
+  194440.0,
+  2006
+ ],
+ "turn": 0,
+ "operator": "their leader",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "arrival": [
+  -14.0,
+  8.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the yard",
+   "kind": "way in",
+   "position": [
+    -14.0,
+    8.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -14.0,
+    8.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "dry",
+   "position": [
+    -15.75,
+    11.3,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.6,
+    7.6,
+    0.0
+   ],
+   "hi": [
+    -13.4,
+    12.6,
+    4.0
+   ],
+   "floor": 26.0,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Imperial"
+ }
+}
