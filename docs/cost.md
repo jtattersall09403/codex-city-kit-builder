@@ -23,15 +23,29 @@ Gideon was walked in the game at the same spots before and after its streets wer
 
 ## The budget
 
-For any view a walker can stand in. It is set from the figures above for 30 frames a second at the worst slope measured, and will be set again when the game has been walked: merge `main` often.
+**Every place runs as well as the two best places we have walked.** Jal-Veesa runs at 41 frames a second by day and 39 by night, Helstrom at 37 and 33, and neither has a view that stays under 30. Measured there: one thread of the processor is 88 to 100 in 100 busy at every spot, the graphics card 38 to 50. That thread pays for each draw, about 3 ms a thousand, whatever its triangles. Jal-Veesa's heaviest view has 1,514 draws and is still well inside, so that is the most any view of ours has:
 
 | In the heaviest view | Everything placed | Of that, your kit |
 |---|---|---|
-| Draws, once we have joined what stands close together | 2,000 | 1,000 |
+| Draws, once we have joined what stands close together | 1,520 | 750 |
 | Triangles | 1.5 M | 1.0 M |
 | Lit lamps | 35 | 35 |
 | Lamps outdoors that cast shadows | none | none |
 | Textures | 330, 2048 at most | 90 |
+
+Counted on 24 December with everything in them, dressing and plants included, as our side builds them:
+
+| Place | Draws | Triangles | Materials | Lamps |
+|---|---|---|---|---|
+| Skyrim's five walled cities | 2,099 to 2,890 | 0.54 to 0.92 M | 280 to 364 textures | 20 to 34 |
+| **Jal-Veesa, the bar** | 1,516 | 1.00 M | 227 | 12 |
+| **Helstrom, the bar** | 736 | 0.29 M | 122 | 30 |
+| Tsonac | 1,693 (kit 160) | 1.41 M | 214 | 29 |
+| Thorn with the first fort | 747 (kit 351) | 0.84 M | 45 | 22 |
+| Gideon, before its last cut | 1,869 (kit 857) | 2.19 M | 167 | 55 |
+| Ysan | 505 (kit 86) | 0.28 M | 94 | 11 |
+
+`python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
 
 **A small place has room to spare, and spends it on its looks.** A hamlet, a landing or a camp stands alone in its view: up to 250,000 triangles outside and 12 sheets of its own cost it less than a quarter of a millisecond. Its few great things (a giant, a flower, a house, a cave's walls) carry `big` and may take up to 40,000 each, as Skyrim's own largest buildings do. A smaller figure in an older brief gives way to this. A thing that reads as basic is never left so to save triangles.
 
@@ -40,7 +54,7 @@ For any view a walker can stand in. It is set from the figures above for 30 fram
 | | Skyrim | Gideon now | Your rule |
 |---|---|---|---|
 | Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 1.0 M for the kit |
-| Draws, the same | 2,778 to 3,477 | 914, kit alone | 2,000 for the kit before we join it, 1,000 after |
+| Draws, the same | 2,778 to 3,477 | 914, kit alone | 1,500 for the kit before we join it, 750 after |
 | One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | 5,000 to 15,000; a landmark 40,000 |
 | One kit piece | 284 to 1,583 | 9,740 at the middle | 300 to 1,500, never over 6,000 |
 | Paving, for each m2 seen from above | 1.0 in Solitude, 3.3 in Whiterun; its steps 7.8 | 18.1 | 4; steps 8 |
@@ -78,7 +92,7 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 ## What our side does, so you do not
 
-- Joins every fixed piece in 40 m of ground into one model. Keep your pieces small and separate, with stable ids.
+- Joins every fixed piece in 40 m of ground into one model, and the fixed dressing of each 20 m of ground into another. Keep your pieces small and separate, with stable ids. Doors, fires, plants that sway, things a player takes and lamps are never joined: each is a draw or more of its own, so a door leaf is one sheet, or two with its iron.
 - Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. This rescues a heavy model at some risk; a right-sized model passes through unchanged.
 - Halves textures over 2048, chooses which lamps carry a light, sets their strength by the hour, and places occlusion planes and the far landscape.
 - Makes the walking mesh from your collision.
