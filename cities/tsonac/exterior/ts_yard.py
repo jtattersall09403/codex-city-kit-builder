@@ -103,10 +103,13 @@ def fret(m, x0, x1, y, z, h=.10):
     K.band(m, Edge((x0, y), (x1, y)), 0, x1 - x0, z, h, 'fret', .012, ends=True, bottom=False, u0=0.)
 
 
+PLAIN, BORDER = .25, (.9315, .9965)          # the cloth sheet: how much of it is plain linen from .672 down, and where its woven border lies
+
+
 def tex(dye='plain', stripe=None, r=0.):
     """(places on the cloth sheet for metres along and down, colour): plain linen under a dye, or one of the two stripes."""
     v0 = .672 if stripe is None else stripe / 3 + .004
-    return (lambda a, b: (r + a / 1.5, v0 + min(.32, max(0., b) / 1.5 % .64 if b / 1.5 <= .32 else .32 - abs((b / 1.5) % .64 - .32)))), np.array(DYE[dye] if stripe is None else (1, 1, 1.))
+    return (lambda a, b: (r + a / 1.5, v0 + (PLAIN - abs(max(0., b) / 1.5 % (2 * PLAIN) - PLAIN) if stripe is None else min(.32, max(0., b) / 1.5 % .64 if b / 1.5 <= .32 else .32 - abs((b / 1.5) % .64 - .32))))), np.array(DYE[dye] if stripe is None else (1, 1, 1.))
 
 
 def cloth(m, P, dye='plain', stripe=None, under=.62):
@@ -290,6 +293,50 @@ def cart(m, k=0):
     m.hit((0, .08, .75), (1.0, 1.46, .5)); m.hit((0, .14, .4), (1.36, .9, .8)); m.hit((0, -1.0, .6), (.95, .75, .12))
 
 
+def runner(m, h, dye):
+    """A length of hand-loomed cloth laid up three steps: it rolls over each edge, hangs slack off it and never quite reaches the corner, with a woven border down both sides and its last threads loose at the front."""
+    r, w = m.r, .205; ph, skew = r.uniform(0, 6), r.uniform(-.012, .012)
+    P = [(-.452, h - .235, 1.), (-.462, h - .15, .8), (-.452, h - .055, .5)]                                   # (y, z, how loose it is there), front hem first
+    for i in range(3):
+        y, z = -.43 + .28 * i, h * (i + 1)
+        P += [(y - .008, z - .010, .15), (y + .016, z + .007, .05), (y + .13, z + .005, .12)]
+        if i < 2:
+            P += [(y + .215, z + .012, .5), (y + .252, z + .055, .75), (y + .256, z + .15, .7), (y + .262, z + .225, .4)]
+    P += [(.405, h * 3 + .006, .05), (.436, h * 3 - .012, .2), (.446, h * 3 - .13, .8)]
+    u = np.array((-1, -.76, -.5, -.25, 0, .25, .5, .76, 1.)); Y = np.array(P); T_ = np.gradient(Y[:, :2], axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]; out = np.column_stack((-T_[:, 1], T_[:, 0]))
+    G, C = [], []; d = np.array(DYE[dye]); d = d * .74 + np.array((.80, .74, .60)) * .26                        # an old dye, washed pale
+    for j, (y, z, slack) in enumerate(P):
+        f = np.array([.5 + .5 * sin(5.2 * a + ph + .22 * j) for a in u]) ** 1.5 * .050 * slack + .003 * np.sin(9 * u + j) * (slack > .1)
+        ends = .010 * sin(1.7 * j + ph) if slack > .3 else .004 * sin(1.7 * j)
+        droop = np.where(j == 0, .016 * np.sin(3.1 * u + ph) - .010 * np.abs(u), 0)
+        G.append([V(a * w * (1 - .05 * slack) + ends + skew * j / 6, y + o[0] * q, z + o[1] * q + e) for a, q, e, o in zip(u, f, droop, [out[j]] * 9)])
+        fade = 1 + .10 * sin(.9 * j + 2 * ph) + (.13 if slack < .1 else 0); C.append([d * fade * (1 + .09 * sin(3 * a + .7 * j + ph)) * (.66 + .34 * min(1, q / .024 + (slack < .3))) for a, q in zip(u, f)])
+    G, C = np.array(G)[::-1], np.array(C)[::-1]; L = np.concatenate(([0], np.cumsum(np.linalg.norm(np.diff(G[:, 4], axis=0), axis=1)))); q0 = r.random(); s_ = 1.
+    main = lambda i, j: (q0 + L[j] / s_, .674 + (u[i + 1] + .76) * w / s_ * .78)
+    pale = np.array((.93, .86, .74)); n = len(G)
+    for a, b, rows, under in ((0, n, None, 0), (n - 5, n, None, 1)):
+        g, c = G[a:b], C[a:b]; edge = c / d * pale
+        for part, col, t in ((slice(1, 8), c, lambda i, j: main(i, j + a)), (slice(0, 2), edge, lambda i, j: (q0 + L[j + a] / s_, BORDER[i])), (slice(7, 9), edge, lambda i, j: (q0 + L[j + a] / s_, BORDER[1 - i]))):
+            lay(m, g[:, part], t, col[:, part], bool(under))
+    hem = G[-1]                                         # the warp ends, left loose
+    for i in range(8):
+        for t in (.25, .75):
+            p = hem[i] * (1 - t) + hem[i + 1] * t; a = r.uniform(-.008, .008); l = r.uniform(.035, .055)
+            q = np.array([p + V(-.011, 0, .004), p + V(.011, 0, .004), p + V(a + .003, -.004, -l), p + V(a - .003, -.004, -l)])[[3, 2, 1, 0]]; x = [(q0 + v[0], .70 + v[2] - p[2] + .06) for v in q]
+            m.poly('cloth', q, x, V(0, -1, 0), pale * .95); m.poly('cloth', q[::-1], x[::-1], V(0, 1, 0), pale * .6)
+
+
+def lay(m, G, t, C, back=False):
+    """One face of a cloth from a grid of points, rows from head to hem, lit smooth. back: the side that lies down."""
+    N = np.cross(np.gradient(G, axis=1), -np.gradient(G, axis=0)); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-12; s = -1 if back else 1
+    for j in range(G.shape[0] - 1):
+        for i in range(G.shape[1] - 1):
+            q = [(j + 1, i), (j + 1, i + 1), (j, i + 1), (j, i)]
+            for o in ((0, 1, 2), (0, 2, 3)):
+                v = [q[x] for x in (o[::-1] if back else o)]
+                m.poly('cloth', np.array([G[a] for a in v]) - (.004 * np.array([N[a] for a in v]) if back else 0), np.array([t(b, a) for a, b in v]), np.array([N[a] for a in v]) * s, np.array([C[a] for a in v]) * (.6 if back else 1))
+
+
 def steps(m, k=0):
     """Three stepped shelves for a stall's goods, a runner of dyed cloth down the middle: the Xanmeer in little."""
     h = .27
@@ -299,20 +346,18 @@ def steps(m, k=0):
         x = .56
         m.block('wood', V(0, y0 + .03, 0), I, (2 * x, .04, h * (i + 1) - .05), K.beam_uv, .006, .002, 'du', rgb=(.8, .74, .66))
         fret(m, -x + .02, x - .02, y0 + .008, h * (i + 1) - .155, .09)
-    for s in (-1, 1):
-        for i in range(3):
-            m.block('wood', V(s * .535, .02 + .14 * i, h * i), I, (.05, .78 - .28 * i, h - (.05 if i == 2 else 0)), K.beam_uv, .006, .002, 'du', rgb=(.72, .67, .60))
+    for s in (-1, 1):                                   # each side is upright boards, no two of a width or a colour, held by a batten
+        w_ = np.array([m.r.uniform(.8, 1.25) for _ in range(6)]); e = -.37 + np.concatenate(([0], np.cumsum(w_ / w_.sum()))) * .78
+        for a, b in zip(e, e[1:]):
+            top_ = h * (1 + sum((a + b) / 2 > y for y in (-.12, .16))) - .05; t = m.r.uniform(.66, 1.08)
+            m.block('wood', V(s * (.535 + m.r.uniform(-.004, .004)), (a + b) / 2, 0), I, (.04, b - a - .006, top_), K.timber_uv, .007, .003, 'dur' if s < 0 else 'dul', rgb=np.array((1., .93, .83)) * t)
+        m.block('wood', V(s * .567, .02, .05), I, (.026, .74, .055), K.beam_uv, .006, .002, 'dl' if s > 0 else 'dr', rgb=(.62, .56, .48))
     for i in range(3):                                  # pinned at both ends, and a worn pale line where goods are slid on and off
         y0, x = -.42 + .28 * i, .535
         pegs(m, [V(s_ * x, y0 + t, h * (i + 1) + .001) for s_ in (-1, 1) for t in (.06, .22)], .014)
         for s_ in (-1, 1):
             m.block('wood', V(s_ * (x - .11), y0 + .05, h * (i + 1) - .085), I, (.16, .05, .035), K.beam_uv, .008, .002, 'bu', rgb=(.60, .55, .48))      # a cleat under the tread
-    w = .20
-    P = []
-    for i in range(3):
-        P += [(-.425 + .28 * i, h * (i + 1) - .20 if i == 0 else h * i + .006), (-.427 + .28 * i, h * (i + 1) + .003)]
-    P.append((.425, h * 3 + .004)); P.append((.435, h * 3 - .14))
-    cloth(m, [[V(x, y, z) for x in (-w, w)] for y, z in P[::-1]], ('sky', 'ochre')[k])
+    runner(m, h, ('sky', 'ochre')[k])
     m.hit((0, .0, .14), (1.28, .86, .27)); m.hit((0, .14, .40), (1.2, .56, .27)); m.hit((0, .28, .67), (1.1, .28, .27))
 
 

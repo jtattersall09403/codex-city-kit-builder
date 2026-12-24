@@ -567,8 +567,18 @@ def cloth(out, n=1024):
     linen = y >= 2 / 3
     C = np.where(linen[..., None], np.array((214, 206, 188.)), C)
     slub = noise(n, .8, 504, 8, 200, aspect=(6, 1))
-    C = C * (1 + .10 * big + .05 * weave + np.where(linen, .05 * slub, 0))[..., None]
-    finish('cloth', out, fold * .006 + weave * .0005, C, .04, 1.5, ao=.4)
+    # hand-loomed: threads four pixels (6 mm) wide going over and under, some thick, some thin
+    q = 4; X, Y = np.meshgrid(np.arange(n), np.arange(n)); r = np.random.default_rng(505)
+    warp, weft = 1 + .16 * r.standard_normal(n // q)[X // q], 1 + .22 * r.standard_normal(n // q)[Y // q]
+    a, b = np.sin(np.pi * (X % q + .5) / q), np.sin(np.pi * (Y % q + .5) / q); over = (X // q + Y // q) % 2 == 0
+    yarn = np.where(over, a * warp * (.62 + .38 * b), b * weft * (.62 + .38 * a)); yarn = np.clip(yarn, 0, 1.5)
+    # a woven border along the foot of the sheet: stepped diamonds, dark on undyed, in whole threads
+    top = 952; i, j = (X // q) % 32, (Y - top) // q; mark = np.abs(np.abs(i - 15.5) // 2 + np.abs(j - 8.5) // 1.5 - 5) < 1
+    mark |= (np.abs(i - 15.5) < 2) & (np.abs(j - 8.5) < 2); mark |= (j == 0) | (j == 1) | (j == 16) | (j == 17)
+    strip = Y >= top
+    C = np.where((strip & mark)[..., None], np.array((74, 62, 58.)), C)
+    C = C * (1 + .10 * big + .04 * weave + np.where(linen, .05 * slub, 0) + .30 * (yarn - .72))[..., None]
+    finish('cloth', out, fold * .006 + weave * .0004 + yarn * .0011, C, .04, 1.5, ao=.4)
 
 
 def hides(out, n=1024):

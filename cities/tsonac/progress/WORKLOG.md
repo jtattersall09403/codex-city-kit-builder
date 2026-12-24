@@ -79,3 +79,4 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | check | files read back by the game-side reader | 100 | measured | nothing | 4b0f54d |
 | check | furnishing check, 21 spaces | 100 | measured | nothing | 4b0f54d |
 | check | walk test: every street, stair, door, seat and work place | 100 | measured | nothing | 4b0f54d |
+| piece | stepped stall stands and the woven cloth sheet | 90 | own mark | the yellow stand alone is placed; not seen in the game | this commit |

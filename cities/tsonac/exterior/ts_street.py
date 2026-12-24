@@ -125,7 +125,10 @@ def roads(city):
                 v = np.array((-u[1], u[0], 0)); v /= np.linalg.norm(v)
                 for h in range(2):
                     if m.r.random() > .03:
-                        m.block('trim', a + (b - a) * (h + .5) / 2 - Z * .52, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.63, .71)), STONE2, .04, .02, 'd')
+                        o, A, s = a + (b - a) * (h + .5) / 2 - Z * .52, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.63, .71))
+                        m.block('trim', o, A, s, STONE2, .04, .02, 'd')
+                        x, y = s[0] / 2, s[1] / 2                    # closed below, for an eye in the field that sees up into it
+                        m.poly('trim', [o + A @ np.array(q_) for q_ in ((-x, -y, .05), (-x, y, .05), (x, y, .05), (x, -y, .05))], [(q_ / 4, K.TRIM.rows['stone2'][e_]) for q_, e_ in ((0, 0), (0, 1), (2 * x, 1), (2 * x, 0))], -A[:, 2], .4)
 
 
 def calendar(city, m, c, top):

@@ -459,7 +459,7 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoGround49.nif",
 "obnd": [
--354,
+-362,
 -517,
 -1,
 354,
@@ -1188,7 +1188,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround72.nif",
 "obnd": [
 -238,
--518,
+-519,
 -1,
 239,
 518,
@@ -1201,7 +1201,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround81.nif",
 "obnd": [
 -342,
--339,
+-340,
 -1,
 342,
 339,
@@ -1513,10 +1513,10 @@
 "model": "Argonia\\Tsonac\\ARGTsoYardGoodsStepsOchre.nif",
 "obnd": [
 -45,
--31,
--1,
+-36,
+-3,
 45,
-31,
+34,
 58
 ]
 },

@@ -1562,7 +1562,7 @@ def hide(m, o, d, n, w, h, skin=True):
             if skin:
                 m.poly('hide', p, uv, q, np.array([t * (1.06 - .20 * abs(2 * b / nu - 1) ** 2 - .10 * (a / nv) ** 2) for a, b in I]))
             else:
-                uv = [(b / nu * w / 1.5, k * .667 + .01 + .31 * a / nv) for a, b in I]
+                uv = [(b / nu * w / 1.5, k * .667 + .01 + (.31, .31, .24)[int(k)] * a / nv) for a, b in I]
                 m.poly('cloth', p, uv, q, np.array([t] * 4))
                 m.poly('cloth', p[::-1], uv[::-1], -q[::-1], np.array([t * .86] * 4))
 

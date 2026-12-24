@@ -88,6 +88,7 @@ def solids(boxes, plates, o):
 
 def pieces(c):
     """{key: (origin, parts, boxes, plates)} in city metres: one a building; streets by tile; the pyramid in quarters."""
+    stood = {r['what']: np.array(r['pos'], float) - ANCHOR for f in sorted((B.HERE.parent / 'draft/refs').glob('*.jsonl')) for r in map(json.loads, f.read_text().splitlines())}
     acc = {}
 
     def put(key, arrays=None, boxes=(), plates=()):
@@ -134,7 +135,8 @@ def pieces(c):
         o = np.array((*((q.min(0) + q.max(0)) / 2)[:2], q[:, 2].min()))
         if k in T.BUILD:
             r = T.m2(T.BUILD[k]['rect']); o = np.array(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, T.BUILD[k]['floor']))
-        out[k] = (np.round(o * UNIT) / UNIT, a, b, p)
+        o = np.round(o * UNIT); was = stood.get(k)
+        out[k] = ((was if was is not None and abs(was - o).max() <= 16 else o) / UNIT, a, b, p)      # a model keeps the origin it was taken in with, or every small change would move its reference
     return out
 
 
