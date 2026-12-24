@@ -62,12 +62,7 @@
  {
   "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaPileMiddle_lod_0.nif",
-  "triangles": 114
- },
- {
-  "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
-  "lod": "Argonia\\Tsonac\\ARGYsaPileSmall_lod_0.nif",
-  "triangles": 134
+  "triangles": 124
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
@@ -98,5 +93,15 @@
   "model": "Argonia\\Tsonac\\ARGYsaHaulGiant.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaHaulGiant_lod_0.nif",
   "triangles": 328
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaFallenA.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaFallenA_lod_0.nif",
+  "triangles": 0
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaFallenB.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaFallenB_lod_0.nif",
+  "triangles": 0
  }
 ]

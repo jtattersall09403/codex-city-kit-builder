@@ -39,6 +39,7 @@ SITE = [
     *[(k, *GIANT[:2], GIANT[2], GIANT[3], w) for k, w in (("GiantTrunk", "the giant, its trunk, neck and stump"), ("GiantLegs", "the giant, its legs, its lap and the stairs"), ("GiantArm", "the giant, its arm and hand"), ("GiantTail", "the giant, its tail"))],
     ("SeatLid", _lid[0], _lid[1], GIANT[2], _lid[2], "the lid of the shaft at the giant's seat"),
     *[(k, *HEAD[:2], HEAD[2], HEAD[3], w) for k, w in (("Head", "the giant's head"), ("HeadHall", "the hall in the giant's head"), ("Tongue", "the giant's tongue, the way up into its mouth"))],
+    *[(k, *at(GIANT, 0, 0)[:2], GIANT[2], GIANT[3], w) for k, w in (("FallenA", "what has come down round the giant, by its hand"), ("FallenB", "what has come down round the giant, by its tail"))],
     ("Scaffold", *at(GIANT, 0, 0)[:2], GIANT[2], GIANT[3], "the scaffold and the ramp at the unfinished arm"),
     ("PileGreat", -58.5, 31.0, H, None, "north shore, west pile"),
     ("PileLow", -40.4, 21.6, 0, None, "north shore, east pile"),

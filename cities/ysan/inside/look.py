@@ -41,7 +41,7 @@ def main(argv):
             S.lamp((eye[0]+.2, eye[1]+.2, eye[2]+.15), (1., .72, .42), 60, .08)
             hand = (set(S.b.data.objects)-was).pop()
         water.hide_render = v in insides.DRY
-        S.shoot(Path(out)/(v.replace("/", "-")+".jpg"), eye, aim, lens, size=(1100, 690), spp=20, exposure=.5)
+        S.shoot(Path(out)/(v.replace("/", "-")+".jpg"), eye, aim, lens, size=(1100, 690), spp=20, exposure=1.1 if v in ("DrownedHall/chamber", "DrownedHall/round", "HeadHall/in", "HeadHall/back") else .5)
 
 
 main(sys.argv[1:])

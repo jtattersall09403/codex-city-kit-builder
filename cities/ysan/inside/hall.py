@@ -407,12 +407,20 @@ def piers(M, R):
         o, T, U, N_ = np.array([*(m+n*.012), UP+1.18]), np.array([*t, 0]), np.array([0, 0, 1.]), np.array([*n, 0])
         k = 16
         a = np.linspace(0, math.tau, k+1)
-        prof = [(.50, -.02), (.47, .07), (.37, .08), (.345, .02), (.30, .02), (.27, .085), (.10, .13), (0., .135)]
+        gone = i in (3, 8)        # two have been levered out, and their beds are bare
+        prof = [(.50, -.02), (.47, .07), (.37, .08), (.345, .02), (.30, .02)]+([(.27, .005), (.10, -.004), (0., -.004)] if gone else [(.27, .085), (.10, .13), (0., .135)])
         G = np.array([o+T*(np.cos(a)*u)[:, None]*1.02+U*(np.sin(a)*u)[:, None]*.92+N_*v for u, v in prof])
         col = np.array([.55, 1.02, 1.05, .45, .45, 1.0, 1.06, 1.06])[:, None, None]*np.array([1., .98, .93])*R.uniform(.85, 1.)
         UV = np.stack(np.broadcast_arrays((T[None, None]*G).sum(-1)/3+R.random(), G[..., 2]/3), -1)
         up = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ N_ > 0
-        M.grid(OLD, G, UV, col*np.ones(G.shape), flip=not up)
+        col = col*np.ones(G.shape)
+        M.grid(OLD, G[:6], UV[:6], col[:6]*([[[1.]]]*5+[[[.45 if gone else 1.]]]), flip=not up)
+        M.grid(OLD if gone else STONE, G[5:], UV[5:], col[5:]*(.40 if gone else np.array([1., .80, .46])*R.uniform(.72, .95)), flip=not up)       # the ball is let in, of a yellow stone the walls have none of
+        for s in range(9):       # a course of square studs under the first ring
+            e = o+T*(s-4)*.158*np.linalg.norm(p-q)/1.86+U*1.0
+            block(M, e+(-.05, -.05, -.055), e+(.05, .05, .055), R, np.array([1., .98, .94])*R.uniform(.7, 1.05), show="nsewtb", mat=OLD, turn=(np.stack([T, -N_, U], 1) if np.linalg.det(np.stack([T, -N_, U], 1)) > 0 else np.stack([-T, -N_, U], 1), e), wear=0) if R.random() > .1 else None
+        if gone:
+            continue
         s = [o+U*dz+T*dx+N_*.137 for dx, dz in ((0, -.20), (.035, 0), (0, .20), (-.035, 0))]       # its slit
         M.quad(OLD, *(s if np.cross(s[1]-s[0], s[2]-s[0]) @ N_ > 0 else s[::-1]), None, .22)
 

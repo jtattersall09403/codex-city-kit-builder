@@ -244,10 +244,10 @@
   "sig": "STAT",
   "obnd": [
    -260,
-   -253,
+   -255,
    -25,
-   251,
-   260,
+   258,
+   259,
    504
   ]
  },
@@ -255,11 +255,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
   "sig": "STAT",
   "obnd": [
-   -257,
-   -254,
+   -260,
+   -258,
    -25,
-   255,
    260,
+   261,
    403
   ]
  },
@@ -267,11 +267,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
   "sig": "STAT",
   "obnd": [
-   -255,
    -256,
+   -252,
    -25,
-   258,
-   259,
+   254,
+   255,
    458
   ]
  },
@@ -279,11 +279,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
   "sig": "STAT",
   "obnd": [
-   -248,
+   -249,
    -261,
    -25,
-   248,
-   258,
+   247,
+   261,
    190
   ]
  },
@@ -291,12 +291,12 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
   "sig": "STAT",
   "obnd": [
-   -256,
+   -253,
    -327,
    -25,
    327,
-   255,
-   354
+   259,
+   363
   ]
  },
  "ARGYsaLintel": {
@@ -429,6 +429,30 @@
    135,
    95,
    28
+  ]
+ },
+ "ARGYsaFallenA": {
+  "model": "Argonia\\Tsonac\\ARGYsaFallenA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1759,
+   -482,
+   -18,
+   -89,
+   1178,
+   53
+  ]
+ },
+ "ARGYsaFallenB": {
+  "model": "Argonia\\Tsonac\\ARGYsaFallenB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -177,
+   -962,
+   -30,
+   1185,
+   1210,
+   42
   ]
  }
 }

@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from stock import RUBBLE, SEA, SLAB, STONE, WOOD, beam, block, craft, mesh, rand, spin, tone
+from stock import ROPE, RUBBLE, SEA, SLAB, STONE, WOOD, beam, block, craft, mesh, rand, spin, tone
 
 # name: blocks a side, one block's length, its height, courses, how much of the last course is gone, a stair or not
 PILES = dict(
@@ -17,6 +17,7 @@ PILES = dict(
     Small=dict(n=6, a=1.14, h=.74, courses=9, gone=.5),
     Low=dict(n=5, a=1.38, h=.98, courses=3, gone=.6),
     Stair=dict(n=6, a=1.14, h=.74, courses=7, gone=0, stair=True))
+SLUNG = dict(Great=[(0, .6), (1, -1.4)], Middle=[(3, .4)], Small=[(0, -.9)], Stair=[(3, 1.2)])        # which side, how far along
 GAP, BEARER, DEEP = .035, .11, .35
 
 
@@ -36,9 +37,22 @@ def pile(name, n, a, h, courses, gone, stair=False):
             z += BEARER
         shift = R.uniform(-.03, .03, ), R.uniform(-.03, .03)
         cx, cy = R.choice([(-1, -1), (1, -1), (1, 1), (-1, 1)])       # the last course is being taken from one corner
+        long = {}       # on two faces some blocks are two lengths in one: no course has the joints of the one under it
+        if not last and k != courses-2 and not (stair and k == 0):
+            for face in range(4):
+                q = R.choice((0, 1, 1, 2))
+                while q+1 < n-1 or (q+1 == n-1 and q > 0):
+                    if q > 0 and q+1 < n-1 and R.random() < .55:
+                        u, v = ((q, 0), (q+1, 0)) if face == 0 else ((q, n-1), (q+1, n-1)) if face == 1 else ((0, q), (0, q+1)) if face == 2 else ((n-1, q), (n-1, q+1))
+                        long[u], long[v] = v, None
+                        q += 1
+                    q += 1
         for i in range(n):
             for j in range(n):
                 edge = i in (0, n-1) or j in (0, n-1)
+                if long.get((i, j), 0) is None:
+                    top[i, j] = z+h
+                    continue
                 near = (cx*(i-(n-1)/2)+cy*(j-(n-1)/2))/(n-1)
                 if last and gone and near > 1-2*gone+R.uniform(-.12, .12):
                     continue
@@ -49,6 +63,8 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 j1, j2 = R.uniform(0, .035), R.uniform(0, .035)       # none sits quite true
                 lo = (x0+GAP/2+(j1 if i == 0 else 0), y0+GAP/2+(j2 if j == 0 else 0), z)
                 hi = (x0+a-GAP/2-(j2 if i == n-1 else 0), y0+a-GAP/2-(j1 if j == n-1 else 0), z+h+R.uniform(-.012, 0))
+                if (i, j) in long:
+                    hi = (hi[0]+a*(long[i, j][0]-i), hi[1]+a*(long[i, j][1]-j), hi[2])
                 if last or (under and not edge):
                     show = "nsewt" if last else "t"
                 else:
@@ -83,8 +99,24 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 M.solid((-w+(i+.5)*a, -w+(j0+j1+1)/2*a, full+h/2), (a, (j1-j0+1)*a, h))
     if stair:
         flight(M, w, full, R)
+    ropes(M, R, w, full, SLUNG.get(name, ()))
     shade(M, w, z)
     return M
+
+
+def ropes(M, R, w, full, which):
+    """A sling left over the edge of a pile where the last lift was made: two falls of rope down the face, a loop at each foot, and the boards that spare the arris."""
+    for side, x in which:
+        A = spin(side*math.pi/2)
+        put = lambda p: A @ np.array(p, float)
+        foot = []
+        for q in (-.34, .34):
+            f = full-R.uniform(1.5, 2.6)
+            foot.append(put((x+q*1.1, -w-.13, f)))
+            P = [put((x+q*.6, -w+1.1, full+.05)), put((x+q, -w+.25, full+.09)), put((x+q, -w-.09, full+.05)), put((x+q, -w-.14, full-.35)), foot[-1]]
+            craft.rope(M, P, .034, ROPE, sides=5, tail=False)
+            beam(M, put((x+q-.16, -w-.02, full+.03)), put((x+q+.16, -w-.02, full+.03)), .16, .055, R, arris=0)
+        craft.rope(M, craft.sag(*foot, .32, 6), .034, ROPE, sides=5, tail=False)
 
 
 def knobs(M, R, lo, hi, yaw, mid, show, c):

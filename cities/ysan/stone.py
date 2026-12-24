@@ -87,6 +87,18 @@ def tone(ch, new, z):
     return OLD*g*np.array([k, k**.72, k**1.05])
 
 
+def rain(P, N):
+    """Rain on old stone: dark runs down its walls, thinner pale ones of lime between them, straight down whatever way a stone lies; the tops greener."""
+    x, y, z = np.asarray(P, float).T
+    u = x*.8+y*.7
+    w = np.sin(2.3*u)+np.sin(4.7*u+1.3)
+    far = .5+.5*np.sin(.42*z+1.7*np.sin(.6*u))
+    side = np.clip(1.2-1.6*np.abs(N[:, 2]), 0, 1)
+    k = 1-.62*np.clip(w-.2, 0, 1)*(.35+.65*far)*side+.75*np.clip(-w-.6, 0, 1)*(1.1-far)*side
+    top = np.clip(1.6*N[:, 2]-.7, 0, 1)*np.interp(z, [0, 12, 22], [1., .8, .3])
+    return k[:, None]*(1-top[:, None]*np.array([.24, .06, .30]))
+
+
 def new_giant(c, ch):
     """The mending: scattered low down, more of it high up and by the unfinished side, in drifts."""
     x, y, z = c
@@ -178,6 +190,8 @@ def giant_pieces(faces=3000):
         out[name].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     T = B[~((B.mean(1)[:, 1] < 2.0) & (abs(B.mean(1)[:, 0]) < 10.5) & (B.mean(1)[:, 2] > 4)) & (B.mean(1)[:, 0] >= -9.2)]
     out["GiantLegs"].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    for m in out.values():
+        m.shade(rain)
     R = rand("ysan giant's steps")
     giant.steps(out["GiantLegs"], R, block, plain)
     giant.rim(out["GiantTrunk"], R, plain)
