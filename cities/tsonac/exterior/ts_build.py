@@ -694,7 +694,7 @@ def planter(city, m, o, A, w=1.6, d=.9, h=.5):
     p = np.array(((-w / 2 + .1, -d / 2 + .1, h - .1), (w / 2 - .1, -d / 2 + .1, h - .1), (w / 2 - .1, d / 2 - .1, h - .1), (-w / 2 + .1, d / 2 - .1, h - .1)))
     m.poly('soil', p @ A.T + o, p[:, :2] / 2, (0, 0, 1))
     m.hit(o + Z * h / 2, (w, d, h), axes=A)
-    city.reserve.append(dict(kind='planter', pos=(o + Z * (h - .1)).round(3).tolist(), size=[round(w - .3, 2), round(d - .3, 2)]))
+    city.reserve.append(dict(kind='planter', pos=(o + Z * (h - .1)).round(3).tolist(), size=[round(w - .3, 2), round(d - .3, 2)], along=[float(v) for v in A[:2, 0]]))
 
 
 # -- streets -------------------------------------------------------------------------------------------------------
@@ -818,7 +818,7 @@ def streets(city):
             m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
         for p in getattr(g, 'geoms', [g]):
             borders(city, m, p.bounds, q[4], bed=True)
-            city.reserve.append(dict(kind='planting', pos=[*p.centroid.coords[0], q[4]], bounds=[round(v, 2) for v in p.bounds], area=round(p.area, 1)))
+            city.reserve.append(dict(kind='planting', pos=[*p.centroid.coords[0], q[4]], bounds=[round(v, 2) for v in p.bounds], area=round(p.area, 1), poly=p))
     seams(city)
 
 

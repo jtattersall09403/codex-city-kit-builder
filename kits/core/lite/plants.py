@@ -37,7 +37,7 @@ KINDS = {
 }
 POT = re.compile(r'(plant|flower)_?-?(pot|tub|bed|box|trough)|planter|jardini', re.I)
 GROWN = re.compile(r'\b(shrub|bush|fern|palm|tree|cypress|banana|reed|hist|frond|sapling)s?\b|\b(bloom|ivy|creeper|vine)s?( (hang|climb))?$', re.I)
-MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber', re.I)     # a thing about a plant, or a climber on its wall: no plant of the kit's own
+MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber|hall|house|sheaves|sheaf', re.I)     # a thing about a plant, a building named for one, cut reed, or a climber on its wall: no plant of the kit's own
 
 
 def words(key): return ' '.join(re.findall('[A-Z]?[a-z]+|[A-Z]+(?![a-z])', key))
@@ -81,10 +81,11 @@ def export(draft):
     """[(space, faults)] of a city's draft folder, the outside first."""
     draft = Path(draft); out = []; lines = lambda q: [json.loads(x) for x in q.read_text().splitlines() if x.strip()] if q.exists() else []
     reach = {k: max(abs(b['obnd'][i]) for i in (0, 1, 3, 4)) for q in (draft/'bases.json', draft/'rooms/bases.json') for k, b in _json(q, {}).items() if b.get('obnd')}
+    asked = {k for q in (draft/'bases.json', draft/'rooms/bases.json') for k, b in _json(q, {}).items() if b.get('standIn')}       # a name and a spot for the game's own Hist: no model
     rows = [r for q in (draft/'refs.jsonl', draft/'planting.jsonl', *sorted((draft/'refs').glob('*.jsonl'))) for r in lines(q)]
     if rows or (draft/'plants.json').exists():
         key = lambda r: r.get('key') or str(r.get('base', '')).split(':')[-1]
-        out.append(('outside', faults(_json(draft/'plants.json'), [(key(r), r['pos'], reach.get(key(r), 70)*r.get('scale', 1)) for r in rows], UNITS)))
+        out.append(('outside', faults(_json(draft/'plants.json'), [(key(r), r['pos'], reach.get(key(r), 70)*r.get('scale', 1)) for r in rows if key(r) not in asked], UNITS)))
     put = {}
     for r in lines(draft/'rooms/placements.jsonl'): put.setdefault(r['section'], []).append(r)
     for q in sorted([*(draft/'rooms').glob('*/room.json'), *(draft.parent/'rooms').glob('*.json')]):

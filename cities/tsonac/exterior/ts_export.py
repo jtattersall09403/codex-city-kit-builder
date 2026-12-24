@@ -20,7 +20,7 @@ import ts_points
 from ts_walk import walk
 from lean import Mesh, shade, warm, axes
 from ts_street import lights, fires
-import ts_dress, ts_yard
+import ts_dress, ts_yard, ts_plants
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'kits/core'))
@@ -287,6 +287,8 @@ def main(out=None):
     (out / 'fires.json').write_text(json.dumps(fires(lamp, lambda i: ident('fire', i), world), indent=0))
     res = [dict(id=ident('spot', i, r['kind']), role=r['kind'], building=r.get('building'), pos=world(r['pos']), extent=r.get('size') or ([r['radius'] * 2] * 2 if 'radius' in r else None), height=r.get('height'), yaw=round(-r['yaw'], 5) if 'yaw' in r else None, bounds=[world((*r['bounds'][:2], 0))[:2], world((*r['bounds'][2:], 0))[:2]] if 'bounds' in r else None, note=r.get('note')) for i, r in enumerate(near.reserve)]
     (out / 'reservations.json').write_text(json.dumps(res, indent=0))
+    grown = [{k: v for k, v in dict(q, id=ident('plant', q['what']), at=world(q['at'])).items() if k != 'what'} for q in ts_plants.rows(near)]
+    (out / 'plants.json').write_text('[\n' + ',\n'.join(json.dumps(q) for q in grown) + '\n]\n')
     (out / 'interactions.json').write_text(json.dumps(doors, indent=0)); (out / 'bases.json').write_text(json.dumps(bases, indent=0))
     (out / 'LOD').mkdir(exist_ok=True); (out / 'LOD/lod.json').write_text(json.dumps(lod, indent=0))
     ground_ = land_patch(out)
@@ -316,7 +318,7 @@ def main(out=None):
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'
     keep.mkdir(exist_ok=True); shutil.rmtree(keep / 'refs', ignore_errors=True); shutil.rmtree(keep / 'lod', ignore_errors=True)
-    for f in ('bases.json', 'interactions.json', 'reservations.json', 'fires.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'plants.json', 'fires.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
         shutil.copy(out / f, keep / f)
     shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
     print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')

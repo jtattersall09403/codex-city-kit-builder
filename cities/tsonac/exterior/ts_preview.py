@@ -196,18 +196,15 @@ def scene(city, land):
         n += 1
         if n > 3400:
             break
-    # plants in the kit's own beds and planters
-    for r in city.reserve:
-        if r['kind'] == 'planter':
-            for j in range(2):
-                rocks.add(plants[g.integers(8)], np.array(r['pos']) + (g.uniform(-.3, .3), g.uniform(-.3, .3), 0), g.uniform(0, 6), g.uniform(.75, 1.35))
-        if r['kind'] == 'planting':
-            x0, y0, x1, y1 = r['bounds']
-            for j in range(int((x1 - x0) * (y1 - y0) / 1.7)):
-                x, y = g.uniform(x0 + .4, x1 - .4), g.uniform(y0 + .4, y1 - .4)
-                kk, zz, who = T.RASTER.at(x, y)
-                if kk == T.RASTER.BED and hypot(x - 9.8 * -T.U, y + 18.8 * T.U) > 2.6:
-                    rocks.add(plants[g.integers(8)], (x, y, r['pos'][2]), g.uniform(0, 6), g.uniform(.8, 2.1))
+    # what is asked for in the kit's own beds and pots (ts_plants.py), in this preview's own leaves: where and how big, not which plant
+    import ts_plants
+    high = [max(a[..., 2].max() for a in t.arrays().values()) for t in plants]
+    for n_, q in enumerate(ts_plants.rows(city)):
+        if q['kind'] in ('tree', 'slim', 'banana'):
+            if not q['what'].startswith('root'):
+                where.append((n_ % 6, *q['at'], q['turn'], q['tall'] / 17., 1))
+            continue
+        i = n_ % 8; rocks.add(plants[i], q['at'], q['turn'], min(q['tall'] / high[i], q['wide'] / 1.3))
     lamps = Mesh('lanterns')
     for q in city.reserve:
         if q['kind'] == 'water' and 'roof' in q.get('note', ''):
