@@ -134,11 +134,13 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 **Left free.** A large bare floor reads as unfinished unless there is a reason. Give the reason in `left_free`.
 
-**Beds.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
+**Beds.** The sleeping pallet is 2.0 by 0.82 with its blanket, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
 
 ## The table
 
 `table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
+
+`loose.json` gives the size of every held food, ingredient, hide, gem, ingot and piece of clutter a player can take, by kind: how many there are, the middle size, the largest, and each one. Use it to give a stall top, a shelf or a rack its depth and the room over it. A `goods` row still says only the kind and how full.
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
 
