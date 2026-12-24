@@ -22,14 +22,25 @@ the room as horror, and the way down as an invitation. Nothing seemed to stop a 
 |---|---|
 | A square hole in a head of the fifth kind | the block of space it was cut from was too short; cured for every figure, and a test looks for it |
 | White slivers on the end wall of the room | more places to look from when thin faces are closed |
-| Hands that seem to hang in the air | all 194 do reach the wall, by measurement; now each arm starts as a thin root that lies along the grain of the wall and thickens |
+| Hands that seem to hang in the air | cured later, see the next table |
 | Flat strips of orange | the amber sheet is laid smaller and has dark strands in it |
 | A plate under the kneeling woman | the mud she is grown into is hardly wider than she is |
 | A beam in the sky beside the beast | an elbow of the line near the eye: the picture is taken from further on |
 
+## What the lead asked for after the first hand-over
+
+| Where | What was done |
+|---|---|
+| The room of hands: arms that hang in the air, threads that float | arms, ribs and threads stood on the smooth curve of the wall, and the drawn wall of flat faces lies some centimetres away from it. They now start on the drawn faces, and a root spreads from the foot of every arm over the wood |
+| The same room: too dark by the way in | daylight comes in at the gap, the hands are paler than the wall, and hands with fingers begin a metre from the way in |
+| Its wall close to | the bark is laid by true metres, two and a half times finer |
+| The egg | fourteen strands wrap it and cross, five seams run up it, the doorway and the torn edge have thick lips, and roots cross on the wall behind the doorway |
+| The first figures of the line | each of the last four kinds stands in its own pose and height, and no two neighbours turn the same way |
+| The beast's back | eleven ribs, five long roots and sixteen broken ones along the spine, on the far model too |
+
 ## Left at 90
 
-- A few slivers a millimetre or two wide can be seen from behind: 22 of 81,360 faces outside, 12 of 13,838 in the room of hands.
+- A few slivers a millimetre or two wide can be seen from behind: 23 of 82,544 faces outside, 14 of 13,686 in the room of hands.
 - The bank behind the arch of the slump has straight edges close to, and a hair of sky shows between its strands. The marsh's own plants stand there in the game.
 - Looking along the room, some arms are seen end on against the dark and can pass for broken roots at first.
 - The hearth is a low ring of mud and reads as a slab until its fire is lit.
@@ -56,8 +67,9 @@ the room as horror, and the way down as an invitation. Nothing seemed to stop a 
 | `vision` is at (74, -14) looking a little south of west | found by rays: the tree, the last figure and the beast's back come within 38 degrees, and most is seen of all three |
 | No floor of ours lies in the beast | the marsh is its floor, made level at 1.98 |
 | The way into the egg begins outside its shell in the furnishing check | there is no leaf to swing inside |
-| The hands stand in thirty groups that each reach one way, with bare wall between | two hundred spread evenly looked like a pattern, and no two groups are alike |
+| The hands stand in thirty groups that each reach one way, with bare wall between | hands spread evenly looked like a pattern, and no two groups are alike |
 | The room of hands is one surface in four lengths and holds no furniture | nobody lives there, and the game can leave out the lengths that are not in view |
+| The room has 141 hands and no longer 194 | each now has a root round its foot, and the limit for the room is the same |
 | Faces of the hands that nobody can see from the way through are left out | the faces saved are enough for a dozen more hands |
 | Sleeping mats, not beds with frames, in the egg | the three who live there are poor |
 | The mat at the tree lies more than 6 metres from its middle | by the brief, nothing of ours goes into that ring |

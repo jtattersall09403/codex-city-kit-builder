@@ -33,12 +33,12 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 
 | What | Triangles | Limit | Draws |
 |---|---|---|---|
-| All of it, outside | 81,381 | 110,000 | 67 of 220 |
-| A figure, the heaviest | under 2,200 | 2,200 | 1 or 2 |
-| The last figure, and with her face | 3,627 and 4,332 | 4,500 | 2 |
-| The beast, and its far model | 8,433 and 1,130 | 9,000 | 1 |
-| The egg with its inside, and its far model | 3,854 and 421 | 5,000 | 3 |
-| The room of hands, 194 hands | 13,838 | 14,000 | 13 |
+| All of it, outside | 82,565 | 110,000 | 67 of 220 |
+| A figure, the heaviest | 2,200 | 2,200 | 1 or 2 |
+| The last figure, and with her face | 3,628 and 4,332 | 4,500 | 2 |
+| The beast, and its far model | 8,892 and 1,569 | 9,000 | 1 |
+| The egg with its inside, and its far model | 4,926 and 481 | 5,000 | 3 |
+| The room of hands, 141 hands | 13,686 | 14,000 | 13 |
 
 ## What is still to be put in from the game's own pieces
 
@@ -50,6 +50,7 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
   `size` is the most room there is.
 - The straw hat, the scarf, the bowl and the spears have a spot each marked `ours: held`, which means a ready-made piece from the game or its mods; no number was found for these.
 - The light from above in the room of hands is a `daylight` row with the foot of its beam; the beam itself is the game's own piece.
+- Two more lights there have rows in `room.json`: `gap`, the daylight that comes in with a person, and `amber`. Without `gap` the hands by the way in are hard to see.
 - Ground cover: the marsh's own. The tufts in the pictures are for the pictures alone.
 
 ## What differs from the [brief](../../../docs/briefs/teel-fen.md)
@@ -61,3 +62,8 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 ## What is left
 
 See "Left at 90" in the [work log](../progress/WORKLOG.md).
+
+## Its pictures
+
+`seen.json` says which pieces stand in each picture of the gallery, and what a reader who was told nothing said of it. Check it with
+`python3 tools/handover.py check teel-fen`.

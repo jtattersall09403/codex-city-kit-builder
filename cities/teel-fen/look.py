@@ -75,4 +75,5 @@ def main():
         S.shoot(Path(out)/f"{v}.jpg", eye, aim, lens, size=(1280, 803) if big else (900, 565), spp=20 if big else 14)
 
 
-main()
+if __name__ == "__main__":
+    main()
