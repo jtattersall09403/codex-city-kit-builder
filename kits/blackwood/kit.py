@@ -23,7 +23,7 @@ def curtain(f,gate=False,trim=0):
    B('freestone',s*(r+.209),-1.115,.71+h*(j+.5),.415,.24+f.r.random()*.06,h-.008,.014)
  if not gate:
   B('splash',0,-.901,-1.88,r*2,.49,4.23,.02)
-  B('freestone',0,-.897,.279,r*2,.52,.113,.012)
+  B('freestone',0,-.897,.279,r*2,.52,.113,.012,True)
  for i in range(19):
   a=i*pi/19;b=(i+1)*pi/19
   x,z=r*cos(a),spring+r*sin(a);X,Z=r*cos(b),spring+r*sin(b)
@@ -94,7 +94,8 @@ def garland(f,width=2.6,height=2):
 
 from carving import banner as flag,relief,spout,repairs,tablet
 def tower(f,roof=True,*,design=None):
- B=f.box
+ # Nobody stands within 10 m of the shaft's courses and corbels above the door: a 2 cm edge there is under a pixel or two.
+ B=f.box;f.plain_above=4.2
  for z,h,w,m in [(-1.55,5.2,5.64,'splash'),(1.12,.24,5.63,'freestone'),(1.36,.25,5.44,'freestone'),(5.97,9.04,5.03,'oldstone'),(8.96,.15,5.25,'freestone'),(10.18,.37,5.69,'freestone'),(10.46,.21,5.94,'ivory'),(10.92,.75,5.64,'oldstone'),(11.37,.16,5.81,'freestone')]:
   B(m,0,0,z,w,w,h,.025,h>.7)
  for j in range(4):
@@ -134,6 +135,11 @@ def tower(f,roof=True,*,design=None):
     for x in (-2.4,-1.2,0,1.2):
      B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
+ if not roof:
+  # The fighting floor, and the parapet round it.
+  f.hit(0,0,11.35,5.6,5.6,.2)
+  for a in range(4):
+   with f.at(a=a*pi/2):f.hit(0,-2.4,11.99,5.6,.74,1.15)
  if roof:
   hip(f,6.30,6.30,14.69,2.46,.13,'umber',lined=True)
   # Weather the termination over all four half-round caps. A seated

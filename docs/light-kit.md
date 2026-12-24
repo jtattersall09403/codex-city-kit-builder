@@ -26,6 +26,11 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 - Collision is boxes and convex hulls under one list shape, static layer. No triangle collision: it needs Havok's own tree, which none of our writers can make. A vault or a battered wall is a few hulls. Stairs are boxes a tread or a hull ramp.
 - `lean.shade` (ray-cast corner shade into vertex colour) is the one shade step. [tsonac-exterior] moves it to `kits/core/lite/shade.py` on main when convenient.
 
+**One side.** Skyrim draws a face from its front alone, unless its look says `two`. The previews (`lite/show.py`, `kits/materials/finish.py`)
+do the same, so a face turned about shows as a hole; a preview of your own must too (`Stage.front`). The one check, run on the whole
+city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whose back somebody at `eyes` can see. Set eyes on every
+street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
+
 ## 2. The sheets
 - The painters and shared sheets live in `kits/core/sheets/` on main. [Materials and methods](materials-and-methods.md) says which one to use for each material and what each city sets for itself. A city paints its own timber, stone and plaster from them, with its own colour, working and age, so no two cities share a wall.
 - A sheet that carries a city's character (its stone, plaster, carved trim, painted bands) lives in `cities/<city>/sheets/` and is shared by that city's outside and inside. The two sessions of one city never paint the same material twice: read the other's list first.

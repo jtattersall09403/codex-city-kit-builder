@@ -196,11 +196,14 @@ def fitted(name):
   except ValueError:_fail('road wing key')
   if name!='_'.join(map(str,('RoadWing',w,h,*flush))) or flush not in ([],[0]) or not (6<=w<=40 and 6<=h<=140):_fail('road wing key')
   def wing(f):
+   # The shoulder is a floor to whoever steps off the road onto it.
+   f.hit(0,0,-h*.05,w*.1,WING,h*.1)
    f.box('splash',0,0,-h*.05,w*.1,WING,h*.1,.02,True)
    f.box('patina',0,0,-.47,w*.1+.1,WING+.1,.16,.012)
    if flush:return
    f.box('splash',w*.05-.285,0,.072,.57,WING,.144,.01,True)
    f.box('patina',w*.05-.27,0,.219,.6,WING+.04,.15,.012)
+   f.hit(w*.05-.27,0,.147,.6,WING+.04,.294)
   return wing
  try:w,d,h=map(int,name.split('_')[1:])
  except ValueError:_fail('road pier key')
@@ -282,25 +285,42 @@ def breaks(line,width):
   n=unit(np.array([-(u+v)[1],(u+v)[0]]));r=width/2+SHOULDER+.4
   out.append([(p[i,:2]-n*r).tolist(),(p[i,:2]+n*r).tolist()])
  return out
-def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,piece=2.4,skip=()):
+def _coping(f,rows,long=1.35,joint=.007):
+ """The coping laid as stones of a pace or so, each with its own piece of the sheet and a hair higher or lower than the next."""
+ import random
+ r=random.Random(repr(np.round(rows[0][0],2).tolist()))
+ for a,b in zip(rows,rows[1:]):
+  a,b=np.asarray(a,float),np.asarray(b,float);L=np.linalg.norm(b-a,axis=1).min();k=max(1,math.ceil(L/long)) if not f.lod else 1;t=np.linspace(0,1,k+1)
+  if k>1:t[1:-1]+=[r.uniform(-.12,.12)/k for _ in range(k-1)]
+  g=joint/max(L,.1) if not f.lod else 0.
+  for u,v in zip(t,t[1:]):
+   up=np.array([[0,0,0],[0,0,0],[0,0,1],[0,0,1]])*(r.uniform(-.004,.006) if not f.lod else 0.);u+=g/2;v-=g/2
+   f.loft('patina',[a+(b-a)*u+up,a+(b-a)*v+up],(r.random(),r.random()))
+def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,piece=2.4,skip=(),close=None):
  """Retaining walls where the shoulder stands above the sampled ground.
 
  Returns {key: builder} and placements [key, x, y, z]. A wall starts
  at the shoulder edge, steps its footing to the bed and returns one
- station into the bank at both ends.
+ station into the bank at both ends. `close` carries each wall on past that
+ for as long as the shoulder's lip stands higher than this over the ground.
  """
  p=_line(line);total=chain(p)[-1];walls={};rows=[];survey=[]
  offset=width/2+SHOULDER-.02
  blocked=sh.union_all([footprint(k,width/2+SHOULDER+1) for k in crossings]+list(skip)) if (crossings or len(skip)) else sh.Polygon()
- s=np.linspace(0,total,max(2,math.ceil(total/piece)+1))
- q,n=along(p,s)
+ s_=np.linspace(0,total,max(2,math.ceil(total/piece)+1))
+ q_,n_=along(p,s_);centre=sh.LineString(p[:,:2])
  for side in (-1,1):
-  edge=q[:,:2]+side*offset*n
+  # Inside a bend the offsets of close stations run back past each other. A wall that starts low (`close`) shows it, so there those are left out and the wall turns once.
+  edge=q_[:,:2]+side*offset*n_;keep=(sh.distance(centre,sh.points(edge))>offset-.03)|(close is None)
+  s,q,n,edge=s_[keep],q_[keep],n_[keep],edge[keep]
   outer=np.min([ground(*(edge+side*o*n).T) for o in (top*.5,top+.35,top+1.1)],axis=0)
   crest=q[:,2]+.092+.016*SHOULDER
   open_=~sh.intersects_xy(blocked,*edge.T)
   need=(crest-outer>least)&open_
   grown=need.copy();grown[1:]|=need[:-1];grown[:-1]|=need[1:];grown&=open_
+  if close is not None:
+   lip=(crest-outer>close)&open_
+   for _ in s:grown[1:]|=grown[:-1]&lip[1:];grown[:-1]|=grown[1:]&lip[:-1]
   ends=np.flatnonzero(np.diff(np.r_[0,grown.astype(int),0]))
   for i,j in zip(ends[::2],ends[1::2]):
    if j-i<2 or not need[i:j].any():continue
@@ -321,9 +341,13 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
     hulls=[]
     for m,l in zip(idx,idx[1:]):
      mid=(np.r_[edge[m],0]+np.r_[edge[l],0])/2-origin;run=edge[l]-edge[m];L=np.linalg.norm(run);a_=atan2(run[1],run[0])
-     hi=max(crest[m],crest[l])+.13;h=hi-base;t=top+batter*h
-     v=np.r_[side*(n[m]+n[l])/2,0]
-     hulls.append((*(mid+v*t/2)[:2],(hi+base)/2,a_,L+.03,t,h))
+     hi=(crest[m]+crest[l])/2+.13;h=hi-base;v=np.r_[side*(n[m]+n[l])/2,0];v/=np.linalg.norm(v)
+     # The coping's box follows its fall and the wall's leans with the batter: a level box in a level
+     # box stood half a metre over the low end and as far out from the face.
+     u=unit(np.r_[run,crest[l]-crest[m]]);lean=unit(v*batter-[0,0,1.])
+     for axis,down,c,size in ((u,np.cross(u,v),mid+v*(top+.04)/2+[0,0,hi-.075],(np.linalg.norm([L,crest[l]-crest[m]])+.03,top+.1,.15)),
+                              (np.r_[run,0]/L,lean,mid+v*(top/2+batter*h/2)+[0,0,(base+hi)/2-.08],(L+.03,top,h-.16))):
+      w_=np.cross(down,axis);R=np.stack([axis,w_,np.cross(axis,w_)],axis=1);hulls.append((c,R,size))
     # A run cut short by a seat, a meeting route or the end of the line still stands above its bank.
     # Return it under the shoulder so the end is closed.
     returns=[]
@@ -334,11 +358,11 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
      returns.append((*c[:2],base+h/2,atan2(n[m][1],n[m][0]),1.52,.5,h))
     name='RoadWall'+sha256(np.round(np.r_[np.ravel(rings),np.ravel(cope),np.ravel(returns),origin],4).astype('<f8').tobytes()).hexdigest()[:10]
     def build(f,rings=rings,cope=cope,hulls=hulls,returns=returns):
-     f.loft('splash',rings);f.loft('patina',cope)
+     f.loft('splash',rings);_coping(f,cope)
      for x,y,z,a_,L,t,h in returns:
       with f.at(x,y,z,a_):f.box('splash',0,0,0,L,t,h,.01,True)
-     for x,y,z,a_,L,t,h in hulls:
-      with f.at(x,y,z,a_):f.hit(0,0,0,L,t,h)
+     for c,R,size in hulls:
+      with f.at(*c,axes=R):f.hit(0,0,0,*size)
     walls[name]=build;rows.append([name,*origin])
     survey.append(dict(side=side,start=round(float(s[a]),1),end=round(float(s[b]),1),height=round(float((crest[idx]-outer[idx]).max()),2),footing=round(base,2)))
  return walls,rows,survey
@@ -391,8 +415,8 @@ def install(lib,put,crossings,ground,*,width,span_width=None,network=None,retain
  crossings is {group name: [crossing, ...]}; span_width(name) gives the carriageway each
  group carries (default width). retain is {route: options} in placement order. Options
  give `stations` (default network[route]), `crossings` (default every span), `skip`
- footprints and any revet keyword. Each wall keeps clear of every other carriageway in
- network, {name: stations} with width(name). Returns dict(piers, cut, walls, walks) where
+ footprints, `clear` and any revet keyword. Each wall keeps `clear` metres (.6) off the
+ footway of every other carriageway in network, {name: stations} with width(name). Returns dict(piers, cut, walls, walks) where
  cut is the collision cut for lanes.install. With later=True no wall is placed until
  works['retain']() runs, so a site can place other work between spans and walls.
  """
@@ -405,7 +429,8 @@ def install(lib,put,crossings,ground,*,width,span_width=None,network=None,retain
   for name,options in dict(retain).items():
    options=dict(options);line=options.pop('stations',None)
    line=network[name] if line is None else line;w=width(name)
-   others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+SHOULDER+.6,cap_style='flat') for j,p in network.items() if j!=name]
+   clear=options.pop('clear',.6)
+   others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+SHOULDER+clear,cap_style='flat') for j,p in network.items() if j!=name]
    reach=options.pop('reach',None)
    made,rows,works['walls'][name]=revet(line,w,ground,options.pop('crossings',found),skip=[*options.pop('skip',()),*others],**options)
    lib.update(made)

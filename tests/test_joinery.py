@@ -58,9 +58,9 @@ class GameWood(unittest.TestCase):
             self.assertEqual(set(mesh),{'oak','endgrain'})
             self.assertLessEqual(sum(len(v)//3 for v in mesh.values()),budget)
 
-    def test_board_ends_keep_the_source_shoulders(self):
-        # Distances along the stock in metres. Preserve both bevels and
-        # their adjacent shaping stations while skipping field resampling.
+    def test_game_board_keeps_its_ends_and_little_else(self):
+        # Distances along the stock in metres. The game's board is as long as the
+        # full one; its shoulders are millimetres and belong to the normal map.
         def stations(profile):
             f=Fabric('Contact')
             f.profile=profile
@@ -68,9 +68,9 @@ class GameWood(unittest.TestCase):
             return sorted({round(x,6) for p,_,_ in f.faces['oak'] for x in p[:,0]})
         master=stations('source')
         game=stations('game')
-        self.assertEqual(master[:3]+master[-3:],game[:3]+game[-3:])
-        self.assertEqual(len(game),9)
-        self.assertTrue(set(game)<=set(master))
+        self.assertEqual((master[0],master[-1]),(game[0],game[-1]))
+        self.assertLessEqual(len(game),4)
+        self.assertGreater(len(master),4*len(game))
         self.assertGreater(game[1]-game[0],.005)
 
     def test_gallery_knee(self):
