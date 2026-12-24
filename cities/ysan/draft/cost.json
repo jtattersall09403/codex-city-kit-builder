@@ -330,8 +330,9 @@
 "radius": 2092.5
 },
 "ARGYsaHead": {
-"triangles": 23576,
+"triangles": 23776,
 "sheets": [
+"TsoIn_rubble",
 "YsaBand",
 "YsaScale",
 "YsaSea",
@@ -339,10 +340,10 @@
 ],
 "middle": [
 -0.6,
--10.7,
-302.3
+-14.5,
+301.1
 ],
-"radius": 744.1,
+"radius": 747.7,
 "big": true
 },
 "ARGYsaHeadBoards": {
@@ -375,17 +376,17 @@
 "radius": 384.4
 },
 "ARGYsaHeadLife": {
-"triangles": 1916,
+"triangles": 2076,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre"
 ],
 "middle": [
 17.5,
-278.3,
+292.2,
 166.0
 ],
-"radius": 292.9
+"radius": 281.9
 },
 "ARGYsaHeadSteps": {
 "triangles": 412,

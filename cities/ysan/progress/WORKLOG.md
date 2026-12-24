@@ -1,6 +1,6 @@
 # Ysan: work log
 
-At 90 or over: 7 of 7 that are this session's. Finished. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 3 of 3 (the outside, the drowned hall, the divers' room). By the lead's method: read cold, the plainly wrong cured in one round, nothing broken.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
@@ -57,3 +57,11 @@ The four things the lead sent back on 24 December are cured:
 Then, from the south, the belly has pale plates, so that the body stands apart from the knees. The backing behind the stones has fewer triangles; a test sends rays at the giant and the head from all round and finds no sky. One of the shed's two lanterns glows without a light, because the other hangs 4.9 m away.
 
 The two rooms were measured against `docs/rooms-for-furnishing.md`. The divers' home: 27% of its floor is covered by furniture and 62% of its wall used; with the steps built into it, 37% and 86%. The middle for a home is 28% and 73%, so nothing is added. In the drowned temple the benches with the figures take both long walls of the hall, and the block and jars stand in the dry room.
+
+## 24 December, the four studies and the last round
+
+- **Built from the studies:** the giant's body, the head, the drowned hall and the shop in the hand. The choices are in the files of each piece.
+- **First cold reading, 26 pictures:** 14 good, 12 basic, none broken. Cured: the back of the head was a flat wall, and now ends in a broken neck with its packing showing; the awning hangs in folds with a loose hem; the mat in the mouth is the library's `cover.mat`; the haulway has a bed of trodden stone; three pictures have a new viewpoint.
+- **Answered as meant:** the rooms' furniture, the shop's goods and the ground are the game's own and are left out of the pictures; the piles are a stone yard, not houses.
+- **Second reading of the nine changed pictures:** six good. The back of the head was cured once more and read once more; what is left is in `draft/handover.md`.
+- **Found on `main`:** `kits/core/lite/nif.py` used `sys` without importing it, so no city could be built. Mended here.

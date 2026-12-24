@@ -8,7 +8,7 @@ import giant
 import head
 from works import lamp
 from bands import row
-from stock import BAND, SCALE, SEA, STONE, block, mesh, rand, tone as plain
+from stock import RUBBLE, BAND, SCALE, SEA, STONE, block, mesh, rand, tone as plain
 
 LEVELS = [-1.4, .02, 1.3, 2.55, 3.8, 5.02, 6.3, 7.55, 8.8, 10.1, 11.4, 12.7, 13.95, 15.2, 16.4, 17.6, 18.8, 19.95, 21.1, 22.0, 23.2, 24.9]
 HEADS = [-1.2, .12, 1.0, 2.0, 2.98, 3.95, 4.93, 5.9, 6.85, 7.8, 8.6, 10.]
@@ -161,6 +161,8 @@ def head_paint(k, site, c, n, ch):
     col = tone(ch, new, c[2]*1.6)
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
     side = 1 if c[0] >= 0 else -1
+    if c[1] < -7.4 and head.bony(p)[0] > .15:       # the break: each stone stands out or back as it tore, pale where it is fresh
+        look.update(out=ch.uniform(-.08, .22), col=col*ch.uniform(.85, 1.35))
     if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and c[1] > -7.9 and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
         def uv(P, N):
             u = P[:, 0] if abs(n[1]) > .6 else P[:, 1] if abs(n[2]) < .6 else P[:, 0]
@@ -439,8 +441,10 @@ def head_piece(faces=1900):
         return q
     form.built(S, head.whole, (-6, -9.9, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
                drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6) or (c[1] < -7.4 and head.bony(c[None])[0] > .15 and ch.random() < (.62 if n[1] < -.6 else .34)))
-    B = form.skin(lambda P: head.whole(P)+.24, (-6, -9.9, -1), (6, 10.2, 9.6), .2, 700)
-    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    B = form.skin(lambda P: head.whole(P)+.17, (-6, -9.9, -1), (6, 10.2, 9.6), .2, 900)
+    torn = (B[:, :, 1].mean(1) < -6.6)       # the packing of rubble and lime behind the stones, open to the day at the break
+    M.tris(SEA, B[~torn], mesh.planar(B[~torn].reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    M.tris(RUBBLE, B[torn], mesh.planar(B[torn].reshape(-1, 3), RUBBLE, np.array([0, 1., 0])), .62)
     thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
     B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)

@@ -1,4 +1,4 @@
-{"room": "HeadHall", "kind": "home", "about": "a home for two who work the water, with no door to shut; the steps to the eye are the coolest seat in Ysan", "narrow": [], "table": "4458346f72b7",
+{"room": "HeadHall", "kind": "home", "about": "a home for two who work the water, with no door to shut; the steps to the eye are the coolest seat in Ysan", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "user": "Tsatva-Ru the diver", "must": true, "why": "she sleeps along the jaw, her head to the back", "pose": [-10.807, 11.223, 0.0, 5.4105], "form": "ware:ReedPallet"},
   {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "user": "the boatman", "must": true, "why": "he sleeps across the back, out of the draught", "pose": [-13.68, 12.532, 0.0, 3.8397], "form": "ware:ReedPallet"},
