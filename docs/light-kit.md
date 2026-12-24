@@ -30,6 +30,8 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 do the same, so a face turned about shows as a hole; a preview of your own must too (`Stage.front`). The one check, run on the whole
 city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whose back somebody at `eyes` can see. Set eyes on every
 street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
+A thin sheet with two sides: cut both along the same corner to corner, `a, b, c, d` in front and `a, d, c, b` behind. With `d, c, b, a` behind, a twisted
+sheet crosses itself. Two sides that are both turned about look right in a picture, because the far one shows: only `backs` finds them.
 
 A doorway stands on the foot of its wall, so it is a notch in the wall's outline and never a hole inside it: `parts.panel` cuts both.
 Before a hand-over `lite.leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door'))` must be empty: it lists every leaf that is not
