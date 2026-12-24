@@ -42,7 +42,7 @@ class Land:
             if not isinstance(k, str): yaw += radians(k); continue
             if was and (dies(k) or dies(was)): l = DIES + .65 * any(q.endswith('30') for q in (k, was) if dies(q)); x, y = x - l * cos(yaw), y - l * sin(yaw)      # the end of a bank that dies away goes into its neighbour, or a cleft of turf stands open between them
             was = k
-            b = self.P[k].ends[1]; c, s = cos(yaw), sin(yaw); e = (.45 if k.endswith('30') else .12) * dies(k) * (len(names) > 1); out.append((k, x - e * s, y + e * c, z, yaw)); S.append(self.line(k, x - e * s, y + e * c, z, yaw));      # and a little behind it, so that its turf comes down inside it
+            b = self.P[k].ends[1]; c, s = cos(yaw), sin(yaw); e = (.80 if k.endswith('30') else .12) * dies(k) * (len(names) > 1); out.append((k, x - e * s, y + e * c, z, yaw)); S.append(self.line(k, x - e * s, y + e * c, z, yaw));      # and a little behind it, so that its turf comes down inside it
             x, y = x + b[0] * c - b[1] * s, y + b[0] * s + b[1] * c; yaw += b[2]
         self.levels.append(np.concatenate(S)); self.refs += [(k, (a, b, h), t, 1.) for k, a, b, h, t in out]; return out
 
@@ -107,7 +107,7 @@ class Land:
                 if self.g.random() > share: continue
                 u = a + self.g.uniform(-.6, .6)
                 for o in np.arange(.8, 7., .2):
-                    if self.at(*self.spot(r, u, o)) < self.water + .02: self.foot('Strew', r, u, o - self.g.uniform(-.2, .7), r[4] * 0 + self.g.normal(0, .3), sink=.04, scale=self.g.uniform(.6, 1.)); break
+                    if self.at(*self.spot(r, u, o)) < self.water + .02: self.foot('StrewWet' if 'StrewWet' in self.names else 'Strew', r, u, o - self.g.uniform(-.2, .7), r[4] * 0 + self.g.normal(0, .3), sink=.04, scale=self.g.uniform(.6, 1.)); break
         return self
 
     def strewn(self, r, n=14):
@@ -130,7 +130,8 @@ class Land:
         """earth(X, Y, Z, d) -> (colour, share of bare soil)."""
         E = np.concatenate(self.levels); R = np.array([r[1][:2] for r in self.refs]); lo, hi = np.minimum(E[:, :2].min(0), R.min(0)) - 26, np.maximum(E[:, :2].max(0), R.max(0)) + 26; made = {}
         def field(a, b, s, sink=0., hole=None):
-            X, Y = np.meshgrid(np.arange(a[0], b[0] + s, s), np.arange(a[1], b[1] + s, s)); Z, d = self.height(X, Y); Z = Z - sink; col, bare = earth(X, Y, Z, d); gy, gx = np.gradient(Z, s); fall = np.hypot(gx, gy); k = soft((fall - .85 + .5 * _noise(np.stack((X, Y, Z), -1), 41, 3.1, 3)) / .5) * (s < 5); k = np.where(k > bare, torn(np.stack((X, Y, Z), -1), k), 0.); col = blend(k, np.array(EARTH[self.country]['soil']) * .85, col); bare = np.maximum(k, bare)      # turf does not stay on what is too steep for it
+            from scipy.ndimage import gaussian_filter
+            X, Y = np.meshgrid(np.arange(a[0], b[0] + s, s), np.arange(a[1], b[1] + s, s)); Z, d = self.height(X, Y); Z = Z - sink; col, bare = earth(X, Y, Z, d); gy, gx = np.gradient(gaussian_filter(Z, .9 / s), s); fall = np.hypot(gx, gy); k = soft((fall - .85 + .5 * _noise(np.stack((X, Y, Z), -1), 41, 3.1, 3)) / .5) * (s < 5); k = np.where(k > bare, torn(np.stack((X, Y, Z), -1), k), 0.); col = blend(k, np.array(EARTH[self.country]['soil']) * .85, col); bare = np.maximum(k, bare)      # turf does not stay on what is too steep for it
             m = scene.Mesh(); P = np.stack((X, Y, Z), -1); uv = np.stack((X, Y), -1) / 3.; i = np.arange(X.size).reshape(X.shape); T = np.concatenate((np.stack((i[:-1, :-1], i[:-1, 1:], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[1:, :-1]), -1).reshape(-1, 3))); p = P.reshape(-1, 3); n = np.zeros_like(p); f = np.cross(p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]); np.add.at(n, T.ravel(), np.repeat(f, 3, 0)); n /= np.linalg.norm(n, axis=1, keepdims=True); k = (bare.reshape(-1)[T].mean(1) > .5) & (s < 5); T, f, k = (T, f, k) if hole is None else (lambda o: (T[o], f[o], k[o]))(~((p[T].mean(1)[:, :2] > hole[0] + 9) & (p[T].mean(1)[:, :2] < hole[1] - 9)).all(1)); u = np.abs(f) / np.linalg.norm(f, axis=1, keepdims=True); steep = u[:, 2] < .72; tuv = uv.reshape(-1, 2)[T]; q = p[T]; tuv[steep] = np.where((u[:, 0] > u[:, 1])[:, None, None], q[..., [1, 2]], q[..., [0, 2]])[steep] / 3.      # a slope takes its sheet from the front
             for mat, q in (('ground', ~k), ('soil', k)):
                 if q.any(): m._put(mat, p[T[q]], tuv[q], col.reshape(-1, 3)[T[q]], n[T[q]])
@@ -192,7 +193,7 @@ def blend(b, soil, turf): k = soft((b - .3) / .4)[..., None]; return soil * k + 
 def earth(country, bare=None, water=None):
     e = dict(EARTH[country]); e['turf'] = np.array(kit.countries.KINDS[country].bank.turf) * match()
     def f(X, Y, Z, d):
-        P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < 1.4) * soft((1.7 - Z + .5 * n) / 1.)
+        P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < (1.4 if water is not None else 5.)) * soft((1.7 - Z + .5 * n) / 1.)
         if water is not None: b = np.maximum(b, soft((water + e.get('wet', .5) + .15 * n - Z) / .2))
         b = torn(P, b); c = blend(b, np.array(e['soil']) * (1 + .18 * n)[..., None], np.array(e['turf']) * (1 + .22 * n + .22 * m)[..., None])
         if water is not None: q = _noise(P, 28, .9, 2); c = c * ((1 - .25 * soft((water + .30 - Z) / .3)) * (1 - .58 * soft((water + .085 + .035 * q - Z) / .035)) * (1 - .60 * soft((water + .035 + .018 * q - Z) / .02)))[..., None]       # damp to a hand over the water, and wet at it
@@ -243,7 +244,7 @@ def foot(c):
     L.foot('OutcropTall', A[7], 7, 11, sink=.5); L.foot('OutcropMid', A[0], 3, 10, sink=.45); L.foot('OutcropLow', A[2], 13, 7, sink=.3); L.foot('Ledge', A[4], -2, 7, sink=.2); L.foot('Shelf', A[7], 14, 6, sink=.3); L.foot('Talus', A[7], 1, .3, 0); L.foot('Fallen', A[4], 1, .4, 0)
     for k, i, a, o in (('Boulder25B', 2, 9, 6), ('Boulder12A', 5, 2, 6), ('Boulder05A', 5, 5, 7), ('Boulder12B', 7, 3, 7), ('Boulder25A', 0, 5, 5), ('Boulder05B', 2, 1, 7)): L.foot(k, A[i], a, o, sink=.1)
     L.strew(A, (.9, 3.)); L.strew(A, (3., 9.), 5., .5)
-    s = A[2]; L.shot(f'{c}-stair', L.spot(s, -2.5, 11), L.spot(s, 4.6, 0), 2.2, 2.4, 24, L.spot(s, 1.4, 2.2)); h = A[5]; L.shot(f'{c}-hollow', L.spot(h, 6, 14), L.spot(h, 4.6, 0), 1.7, 2., 24, L.spot(h, 5, 2.5)); r = A[7]; L.shot(f'{c}-right', L.spot(r, 12, 25), L.spot(r, 9, 0), 1.9, 2.4, 25, L.spot(r, 9, 4)); l = A[0]; L.shot(f'{c}-left', L.spot(l, 9, 22), L.spot(l, 5, 0), 1.9, 2., 25); return L
+    s = A[2]; L.shot(f'{c}-stair', L.spot(s, -2.5, 11), L.spot(s, 4.6, 0), 2.2, 2.4, 24, L.spot(s, 1.4, 2.2)); h = A[5]; [L.foot('Strew', h, a, o, 0, scale=z) for a, o, z in ((3.6, -1.2, 1.), (6.4, -1.6, .8), (5., -2.3, 1.)) if 'Strew' in L.names]; L.shot(f'{c}-hollow', L.spot(h, 6, 14), L.spot(h, 4.6, 0), 1.7, 2., 24, L.spot(h, 5, 2.5)); r = A[7]; L.shot(f'{c}-right', L.spot(r, 12, 25), L.spot(r, 9, 0), 1.9, 2.4, 25, L.spot(r, 9, 4)); l = A[0]; L.shot(f'{c}-left', L.spot(l, 9, 22), L.spot(l, 5, 0), 1.9, 2., 25); return L
 
 
 def bank(c, tag):

@@ -100,7 +100,7 @@ def strew(K, seed, w=3.2, d=1.8, count=22):
     """What lies on the ground near any broken face: small stones, a few the size of a head, most of a fist, each sunk in where it stopped."""
     g = np.random.default_rng(seed); m = Mesh()
     for i in range(count):
-        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((10 + 40 * s)), beds=False, joints=0, worn=.12 if not K.earth else .3, sides=6, flat=g.uniform(.5, .8), long=g.uniform(1., 1.6), tint=K.tint, tile=K.tile, sink=.6, grid=32); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
+        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((20 + 60 * s)), beds=False, joints=0, worn=.22 if not K.earth else .3, sides=8, flat=g.uniform(.5, .8), long=g.uniform(1., 1.6), tint=K.tint, tile=K.tile, sink=.6, grid=32); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
     m.far = None; m.seat = .12; m.high = .2; m.ends = []; return m
 
 
@@ -326,8 +326,9 @@ def landing(K, seed, w=4., d=3., high=.55):
 def hollow(K, seed, high=5., wide=5.2, tall=2.9, deep=3.8, length=10.):
     """A shelter under the face. The land must stay at the foot's level as far in as it goes, so its own top reaches back over it."""
     own = K.shape and K.shape(seed, length, high) if K.id != 'rocks-black-coast' else None
+    cut = np.random.default_rng(seed + 21).uniform(-1, 1, (23, 23))      # rock comes away in blocks: its roof and back step in and out by whole ones
     def bite(s, z, d):
-        d = own(s, z, d) if own else d; x = (s - length / 2 + .35 * np.sin(z * 1.3)) / (wide / 2 * (1 + .08 * np.sin(s * 2.2))); top = tall * np.sqrt(np.clip(1 - np.abs(x) ** 2.4, 0, 1)) * (1 + .10 * _noise(np.stack((s, 0 * s, 0 * s), -1), seed + 3, 1.8, 2)); q = ease((top - z) / .55) * (np.abs(x) < 1) * (z > -.02); back = deep * ease((1 - np.abs(x)) / .45) * ease((top - z) / (tall * .55)) ** .7; return d - q * np.maximum(back, 0)
+        d = own(s, z, d) if own else d; x = (s - length / 2 + .35 * np.sin(z * 1.3)) / (wide / 2 * (1 + .08 * np.sin(s * 2.2))); top = tall * np.sqrt(np.clip(1 - np.abs(x) ** 2.4, 0, 1)) * (1 + .10 * _noise(np.stack((s, 0 * s, 0 * s), -1), seed + 3, 1.8, 2) + (0 if K.earth else .07) * cut[22, np.floor(s / .8).astype(int) % 23]); q = ease((top - z) / (.55 if K.earth else .42)) * (np.abs(x) < 1) * (z > -.02); back = deep * ease((1 - np.abs(x)) / .45) * ease((top - z) / (tall * .55)) ** .7 * (1 + (0 if K.earth else .13) * cut[np.floor(z / .62).astype(int) % 23, np.floor(s / 1.15 + .4 * (np.floor(z / .62) % 2)).astype(int) % 23]); return d * (1 - .7 * q) - q * np.maximum(back, 0)
     m = run(K.cliff, seed, length, high, shape=bite, tris=min(1040, K.limit), tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
 
 
@@ -384,7 +385,7 @@ def arch(K, seed, span=7., high=6., thick=1.5, foot=1.9, tris=1450, cell=1.5, C=
 
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
-    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
+    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (fringe(K, m, np.random.default_rng(seed + 9), K.fringe) if K.fringe and K.turfed and name in ('run', 'stair', 'hollow') else None, K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[2]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
     def add(name, f): out[name] = (lambda f=f, z=.18 * (name == 'Landing') + .14 * name.endswith('04'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):
@@ -409,7 +410,7 @@ def family(K, only=None):
             return m
         add('Talus', talus); add('Fallen', lambda: fallen(K, s + 53))
     if 'loose' in K.has:
-        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 520), ('OutcropMid', 3., 2.1, 3., 1000), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(replace(C, **(K.crag or {})), q, (L, W), h, taper=.30 if not K.crag else .16, crown=.55, sides=6, square=.75 if not K.crag else .95, seat=1.6 if h > 2 else 1.1, tris=min(n, K.limit - 30), tint=t, tile=K.tile, limit=1500), q))
+        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 760), ('OutcropMid', 3., 2.1, 3., 1400), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(replace(C, **(K.crag or {})), q, (L, W), h, taper=.30 if not K.crag else .16, crown=.55, sides=6, square=.75 if not K.crag else .95, seat=1.6 if h > 2 else 1.1, tris=min(n, K.limit - 30), tint=t, tile=K.tile, limit=1500), q))
         for j, (tag, k) in enumerate((('05', .5), ('12', 1.2), ('25', 2.5), ('50', 5.))):
             for i, v in enumerate('AB'): add(f'Boulder{tag}{v}', lambda k=k, q=s + 70 + 2 * j + i, i=i: boulder(C, q, k, parts=1 + (i and k > 1), tint=t, tile=K.tile, **{**dict(flat=(.72, .6)[i], long=(1.2, 1.5)[i]), **(K.talus or {})}))
         add('Ledge', lambda: slab(K, s + 80, 4.4, 3., .7, 420)); add('Shelf', lambda: slab(K, s + 81, 6.4, 4.6, 1.5, 760))
@@ -426,6 +427,7 @@ def family(K, only=None):
         if 'cliff' not in K.has: add('StepsBank08', lambda: bank_way(K, s + 154, .8, 'log'))
     if 'hollow' in K.has: add('Hollow', lambda: grown('hollow', hollow(K, s + 160), s + 160))
     add('Strew', lambda: strew(K, s + 165))
+    if 'bank' in K.has: add('StrewWet', lambda: wetted(strew(K, s + 166), .16))      # the same washed out at the edge of water
     for j, (name, f) in enumerate((K.extra or {}).items()): add(name, lambda f=f, j=j: f(K, s + 170 + j))
     return {k: f for k, f in out.items() if k not in K.skip}
 
