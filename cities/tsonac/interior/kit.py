@@ -1173,7 +1173,7 @@ def bench(n, d=.46, h=.46, ends=3):
     """Stone seat along a wall, n cells: slabs on two or three feet, or solid."""
     p = Piece(f'Bench-{n}-{int(d * 100)}-{ends}')
     L = n * U
-    p.strip('trim', B['course'], 0, L, [(-d + .05, 0), (-d + .05, h - .12)], tint=(.8, .76, .72))
+    _row(p, 'slab', 0, L, -d + .05, 0, 0, h - .12, each=.72, c=.020, skip='YzZ', out=.012)
     _row(p, 'slab', 0, L, -d, .02, h - .12, h, each=1.15, c=.026, skip='Yz' + ('' if ends & 1 else '<') + ('' if ends & 2 else '>'), out=.02)
     for k, x in ((1, 0), (2, L)):
         if ends & k:

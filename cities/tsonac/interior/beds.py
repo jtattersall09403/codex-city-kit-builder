@@ -43,9 +43,9 @@ def _pegged(p):
             p.box('timber', sx * x - t, sy * y - t, 0, sx * x + t, sy * y + t, top, .012, 'z', taper=.004)
             p.box('timber', sx * x - .018, sy * (y + t) - .012, Z - .085, sx * x + .018, sy * (y + t) + .012, Z - .035, .004)      # the tenon's end
         p.box('timber', sx * (x - .006) - .022, -y + t, Z - .10, sx * (x - .006) + .022, y - t, Z + .012, .010, 'yY')
-        for yy in np.linspace(-y + .25, y - .25, 4):
+        for yy in np.linspace(-y + .28, y - .28, 3):
             for d in (-.016, .016):
-                S.ring(p, (sx * (x - .006), yy + d, Z - .044), (1, 0, 0), (0, 0, 1), .034, .020, .008, 8, squash=1.75)
+                S.ring(p, (sx * (x - .006), yy + d, Z - .044), (1, 0, 0), (0, 0, 1), .034, .020, .008, 6, squash=1.75)
     for sy in (-1, 1):
         p.box('timber', -x + t, sy * (y - .006) - .022, Z - .10, x - t, sy * (y - .006) + .022, Z + .012, .010, 'xX')
     p.box('timber', -x + t, y - .020, Z + .13, x - t, y + .014, Z + .36, .010, 'xX')
@@ -109,9 +109,9 @@ def _stone(p):
 
 
 def _slats(p, x, y):
-    for i in range(6):
-        yy = -y + .17 + (2 * y - .34) * i / 5
-        p.box('timber', -x + .02, yy - .045, Z - .028, x - .02, yy + .045, Z - .006, .004, 'xXz')
+    for i in range(4):                                  # the mattress hides them but for their ends
+        yy = -y + .20 + (2 * y - .40) * i / 3
+        p.box('timber', -x + .02, yy - .045, Z - .028, x - .02, yy + .045, Z - .006, 0, 'xXZ')
 
 
 @lru_cache(None)

@@ -91,7 +91,7 @@
 {"id":"candle-3","kind":"candle","at":[7.771,0.14,2.05],
 "light":true,"light_at":[7.771,0.4,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":9842,"draws":76,"solids":39,"placed":37,"models":23,"sheets":9,"textureMB":34.7,"lights":8},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":9926,"draws":75,"solids":39,"placed":37,"models":23,"sheets":9,"textureMB":34.7,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/03fceeb56173f321","mesh":"ARGTsoInLightStoreSlot2151951450","type":"STAT","slot":null,"position":[703.997,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/FruitReturn"},

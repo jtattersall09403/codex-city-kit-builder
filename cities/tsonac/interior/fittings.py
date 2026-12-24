@@ -39,7 +39,7 @@ def knots(w=1.7, n=15, z=2.05, longest=1.25):
                 f = (.12 + .80 * (g + r.random() * .7) / k)
                 with p.at(x + q * f, y, z - L * f, a=r.random() * 3, rx=r.uniform(-.25, .25)):
                     big = r.choice((1, 1, 1.5))          # an overhand knot, or a long one for a thing that lasted
-                    p.lathe('bits', [(.004, -.024 * big), (.021, -.009 * big), (.021, .009 * big), (.004, .024 * big)], n=5, uv0=(.75, .1), w=.06, tint=c)
+                    p.lathe('bits', [(0, -.024 * big), (.021, 0), (0, .024 * big)], n=5, uv0=(.75, .1), w=.06, tint=c)
             with p.at(x + q * .8, y, z - L):             # its end frayed
                 p.lathe('bits', [(.020, -.085), (.008, 0)], n=5, uv0=(.75, .1), w=.05, tint=tuple(v * .9 for v in c))
     return p
@@ -230,21 +230,22 @@ def templates(w=1.9, n=5):
             t0 = -(z + .018 - top)
             for d in (-.020, .020):
                 S.bent(p, [(0, 0, .006), (d * .8, .002, t0 * .5), (d, .004, t0 - .045)], .0048, .0048, 4, 'bits', (1, .95, .84), lambda a, k: (.55 + a, .06 + .02 * k), False)
-            # one board: a straight back edge, the other cut to the moulding, its corners worn round
-            q = [(-.15, -L), *((-.15 + a, z_ - L) for z_, a in s), (-.15, 0)]
+            # one board, hung by its long straight edge; the moulding is cut along the other, so it is read as the stone will lie
             f, b = .011, 2 * r.random()
             tone = r.choice(((1, .96, .90), (.86, .80, .72), (.94, .90, .86)))
+            s = [(za * .52 - L * .26, t0 - .07 - a) for za, a in s]
+            uv = lambda x_, z_: (b + x_ / 2, .34 - .13 * (t0 - z_) / .42)
             for y, k in ((-f, 1), (f, -1)):
-                for (za, a), (zb, c) in zip(s, s[1:]):
-                    m = [(-.15, y, t0 + za - L), (-.15 + a, y, t0 + za - L), (-.15 + c, y, t0 + zb - L), (-.15, y, t0 + zb - L)]
-                    uv = [(b + v[2] / 2, .34 - .13 * (v[0] + .15) / .33) for v in m]
-                    p.face('timber', m[::k], uv=uv[::k], tint=tone if k > 0 else (.6, .6, .6))
+                for (xa, a), (xb, c) in zip(s, s[1:]):
+                    m = [(xa, y, a), (xb, y, c), (xb, y, t0), (xa, y, t0)]
+                    p.face('timber', m[::k], uv=[uv(v[0], v[2]) for v in m[::k]], tint=tone if k > 0 else (.6, .6, .6))
+            q = [(s[-1][0], t0), (s[0][0], t0), *s]      # round its edge
             for (xa, za), (xb, zb) in zip(q, q[1:] + q[:1]):
                 if hypot(xb - xa, zb - za) > .001:
-                    p.face('timber', [(xa, f, t0 + za), (xa, -f, t0 + za), (xb, -f, t0 + zb), (xb, f, t0 + zb)][::-1], uv=[(b, .19), (b, .20), (b + hypot(xb - xa, zb - za) / 2, .20), (b + hypot(xb - xa, zb - za) / 2, .19)][::-1], tint=(.72, .66, .58))
+                    p.face('timber', [(xa, f, za), (xa, -f, za), (xb, -f, zb), (xb, f, zb)][::-1], uv=[(b, .19), (b, .20), (b + hypot(xb - xa, zb - za) / 2, .20), (b + hypot(xb - xa, zb - za) / 2, .19)][::-1], tint=(.72, .66, .58))
             for g in range(1 + i % 3):                  # the family's strokes
-                zz = t0 - L * .5 - g * .026
-                p.face('plaster', [(-.142, -f - .0012, zz), (-.075, -f - .0012, zz + .006), (-.074, -f - .0012, zz + .015), (-.142, -f - .0012, zz + .010)], tint=(.62, .20, .14))
+                xx = -L * .22 + g * .026
+                p.face('plaster', [(xx, -f - .0012, t0 - .062), (xx + .011, -f - .0012, t0 - .064), (xx + .013, -f - .0012, t0 - .016), (xx + .003, -f - .0012, t0 - .015)], tint=(.62, .20, .14))
     return p
 
 
@@ -416,36 +417,49 @@ def vat(r=.40, h=.92, lid=1):
 
 
 def quern(w=.72):
-    """A grinding slab: a block with its top worn to a hollow by years of the roller that lies across it, a lip cut for the meal to run over."""
+    """A saddle stone: one long boulder, flat above and round below, set sloping on two rough blocks. Years of the roller have worn its back to a hollow, high
+    at the end where the grinder kneels and open at the foot, where the meal runs out over the lip."""
     p = Piece(f'Quern-{int(w * 100)}')
-    h, a, b = .50, w / 2, w / 2 + .06
-    p.box('slab', -a, -b, h - .24, a, b, h - .06, .035, 'Z', jit=.010, tint=(.90, .86, .80))
-    for y in (-b + .13, b - .13):                        # it stands on two feet cut from the same block
-        p.box('slab', -a + .05, y - .10, 0, a - .05, y + .10, h - .225, .030, 'zZ', jit=.012, taper=-.018, tint=(.80, .76, .70))
-    n, m = 8, 10
+    r, a, b = p.rng, w / 2, w / 2 + .10
+    for y, h in ((-b * .56, .27), (b * .52, .36)):       # what it rests on: two stones picked for their height, not squared
+        with p.at(r.uniform(-.01, .01), y, 0, a=r.uniform(-.07, .07)):
+            p.box('slab', -a * .74, -.105, 0, a * .74, .105, h, .034, 'zZ', jit=.020, taper=.030, tint=(.74, .70, .65))
+    m, n = 12, 16
     q, c = np.zeros((m + 1, n + 1, 3)), np.ones((m + 1, n + 1, 3))
     for i in range(m + 1):
+        t = 2 * i / m - 1                               # -1 the foot, 1 the head
+        y = b * sin(t * pi / 2) ** 1 if abs(t) < 1 else b * t
+        full = max(0, 1 - abs(y / (b * 1.02)) ** 3.2) ** .5
+        hx = a * (.30 + .70 * full) * (1 + .03 * sin(5 * y + 1))
+        top, deep = .47 + .10 * y / b - .035 * (1 - full), .165 * (.35 + .65 * full)
         for j in range(n + 1):
-            x, y = 2 * j / n - 1, 2 * i / m - 1
-            rim = max(abs(x), abs(y)) ** 7
-            dip = .060 * max(0, 1 - abs(x / .84) ** 2.6) * (1 - ((y - .05) / 1.0) ** 4 if y > .05 else 1 - .45 * ((.05 - y) / 1.05) ** 2)     # it runs out over the front
-            q[i, j] = (x * (a - .022), y * (b - .022), h + .004 * sin(5 * x + 4 * y) - dip - .016 * rim * (dip < .012))
-            c[i, j] = np.array((.96, .93, .88)) * (1 - .16 * (dip > .02)) if dip < .05 else np.array((.90, .85, .74))
-    S.grid(p, 'slab', q + (0, 0, 0), lambda i, j: ((q[i, j][0] + .5) / 3.657, (q[i, j][1] + .5) / 3.657), c, about=(0, 0, 0))
-    ring = [q[0, j] for j in range(n + 1)] + [q[i, n] for i in range(1, m + 1)] + [q[m, j] for j in range(n - 1, -1, -1)] + [q[i, 0] for i in range(m - 1, 0, -1)]
-    for u, v in zip(ring, ring[1:] + ring[:1]):         # from its edge down to the block
-        k = 1.02
-        lo = lambda e: np.array([np.clip(e[0] * k, -a + .022, a - .022) if abs(e[0]) < a - .03 else np.sign(e[0]) * (a - .024), np.clip(e[1] * k, -b + .022, b - .022) if abs(e[1]) < b - .03 else np.sign(e[1]) * (b - .024), h - .075])
-        f = [lo(u), lo(v), v, u]
-        f = f if np.cross(f[1] - f[0], f[2] - f[0]) @ (np.mean(f, 0) * (1, 1, 0)) > 0 else f[::-1]
-        p.face('slab', f, tint=(.88, .84, .78))
+            k = j / n
+            if k <= .5:                                 # over the back, from one rim to the other
+                u = 1 - 4 * k
+                dip = .062 * max(0, 1 - abs(u / .80) ** 2.4) * (min(1, (b - y) / (.45 * b)) if y > 0 else 1) * (full ** .5)
+                q[i, j] = (hx * u, y, top - dip + .010 * (abs(u) > .8) * sin(7 * y + 2 * u))
+                worn = dip > .012
+                c[i, j] = (.99, .96, .90) if worn else (.84, .80, .74)
+                if worn and y < -.25 * b and abs(u) < .6:
+                    c[i, j] = (1.0, .93, .76)           # meal
+            else:                                       # and round its belly
+                e = pi * (k - .5) * 2
+                q[i, j] = (-hx * cos(e) * (1 + .06 * sin(e)), y, top - deep * sin(e) ** .8 + .006 * sin(9 * y + 4 * e))
+                c[i, j] = np.array((.80, .76, .70)) * (1 - .35 * sin(e))
+    S.grid(p, 'slab', q, lambda i, j: ((q[i, j][1] + .6) / 3.657, .1 + (j / n) * (3.2 * a) / 3.657), c, shut=True)
+    for i, s in ((0, -1), (m, 1)):
+        o = q[i, :-1]
+        f = np.cross(o[4] - o[0], o[10] - o[0])[1] * s > 0
+        p.face('slab', o if f else o[::-1], tint=(.70, .66, .60))
     t = 2 * pi * np.arange(11) / 10
-    xs, rr = [-a * .80, -a * .77, -a * .4, 0, a * .4, a * .77, a * .80], [.024, .040, .050, .053, .050, .040, .024]
-    S.grid(p, 'slab', np.array([[(x, -.02 + e * cos(v), h - .012 + e * sin(v)) for v in t] for x, e in zip(xs, rr)]), lambda i, j: (.2 + (xs[i] + a) / 3.657, .3 + .28 * j / 10 / 3.657), (.50, .47, .44), shut=True)
+    L, y, z = a * 1.12, .10, .47 + .10 * .10 / b - .060   # the roller, longer than the stone is wide, so that a hand holds each end
+    xs, rr = [-L, -L * .97, -L * .62, 0, L * .62, L * .97, L], [.020, .036, .044, .052, .044, .036, .020]
+    tilt = lambda x: .05 * x
+    S.grid(p, 'slab', np.array([[(x, y + tilt(x) + e * cos(v), z + .058 + e * sin(v)) for v in t] for x, e in zip(xs, rr)]), lambda i, j: (.2 + (xs[i] + L) / 3.657, .3 + .28 * j / 10 / 3.657), (.56, .53, .50), shut=True)
     for x, e, s in ((xs[0], rr[0], -1), (xs[-1], rr[-1], 1)):
-        o = [(x, -.02 + e * cos(v), h - .012 + e * sin(v)) for v in t[:-1]]
-        p.face('slab', o if s > 0 else o[::-1], tint=(.46, .43, .40))
-    p.solid(-a, -b, 0, a, b, h + .05)
+        o = [(x, y + tilt(x) + e * cos(v), z + .058 + e * sin(v)) for v in t[:-1]]
+        p.face('slab', o if s > 0 else o[::-1], tint=(.50, .47, .44))
+    p.solid(-a, -b, 0, a, b, .55)
     return p
 
 
@@ -476,59 +490,4 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
     return p
 
 
-def bedstead(w=.90, l=2.0, h=.40):
-    """The frame itself: four squared posts, rails tenoned through them and pegged, a plank at the head, cord wound round the rails to carry the mattress."""
-    p = Piece(f'Bedstead-{int(w * 100)}-{int(l * 100)}-{int(h * 100)}')
-    x, y, t = w / 2 - .045, l / 2 - .045, .045
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            top = h + (.42 if sy > 0 else .20)
-            p.box('timber', sx * x - t, sy * y - t, 0, sx * x + t, sy * y + t, top, .012, 'z', taper=.004)
-            p.box('timber', sx * (x + t) - .012, sy * y - .018, h - .085, sx * (x + t) + .012, sy * y + .018, h - .035, .004)      # the tenon's end, and its peg
-            p.box('timber', sx * x - .018, sy * (y + t) - .012, h - .105, sx * x + .018, sy * (y + t) + .012, h - .055, .004)
-        p.box('timber', sx * (x - .012) - .024, -y + t, h - .12, sx * (x - .012) + .024, y - t, h - .01, .010, 'yY')
-        for yy in np.linspace(-y + .25, y - .25, 4):
-            for d in (-.016, .016):
-                S.ring(p, (sx * (x - .012), yy + d, h - .065), (1, 0, 0), (0, 0, 1), .036, .020, .009, 8, squash=1.75)
-    for sy in (-1, 1):
-        p.box('timber', -x + t, sy * (y - .012) - .024, h - .12, x - t, sy * (y - .012) + .024, h - .01, .010, 'xX')
-    p.box('timber', -x + t, y - .020, h + .12, x - t, y + .014, h + .34, .010, 'xX')
-    for i in range(7):
-        yy = -y + .16 + (2 * y - .32) * i / 6
-        p.box('timber', -x, yy - .045, h - .045, x, yy + .045, h - .022, .005, 'xXz')
-    p.solid(-w / 2, -l / 2, 0, w / 2, l / 2, h)
-    return p
-
-
-def bedding(w=.80, l=1.90, style='thrown', seed=0, hang=.30):
-    """What lies on a bed, laid on its slats: a plaited straw mattress, a pillow, and blankets off the loom. Its head is at +y and its lowest cloth `hang`
-    under the slats, so a held bed stays the bed that is slept in and this is only what is on it.
-
-    thrown: got up from in a hurry. made: spread, turned back, a second blanket folded at the foot. lent: a rolled mat and one folded blanket, for whoever
-    comes. skin: a hunter's, a skin over the feet."""
-    p = Piece(f'Bedding-{int(w * 100)}-{int(l * 100)}-{style}-{seed}-{int(hang * 100)}')
-    a, b = ('blanket-a', 'blanket-b')[::1 if seed % 2 == 0 else -1]
-    h = .085 if style == 'lent' else .105
-    straw = ((1, .98, .94), (.92, .88, .80), (.98, .92, .78))[seed % 3]
-    S.mattress(p, w, l, h, seed, straw)
-    top, head = h * .97, l / 2
-    if style in ('thrown', 'lent'):
-        S.roll(p, w * .82, .078, (0, head - .15, top - .012), straw)
-    else:
-        S.cushion(p, w * .80, .36, .15, (.01, head - .22, top - .015), .05, b)
-    least = -hang
-    if style == 'thrown':
-        S.throw(p, w, top, least, 1.9, .92, y=-.06, slew=.30, down=(hang + h - .02, .20), cloth=a, seed=seed)
-        S.folded(p, .44, .32, .030, 3, (.05, -head + .24, top), .10, b)
-    elif style == 'made':
-        S.throw(p, w, top, least, 1.9, l * .60, y=-.12, slew=.03, down=(.30, .26), cloth=a, seed=seed, gather=.05, soft=.012)
-        S.folded(p, w * .84, .30, .032, 2, (0, -head + .23, top + .012), -.03, b)
-    elif style == 'lent':
-        S.folded(p, .50, .36, .034, 4, (-.02, -head + .30, top), -.08, a)
-    else:
-        S.throw(p, w, top, least, 1.9, .86, y=.12, slew=.10, down=(.26, .30), cloth=a, seed=seed)
-        S.pelt(p, w, top + .012, -head + .52, a=.08, seed=seed)
-    return p
-
-
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, bedding, bedstead)}
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern)}

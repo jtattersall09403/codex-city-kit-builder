@@ -1,4 +1,4 @@
-{"room": "FruitReturn", "kind": "shop", "about": "The fruit seller's cool store. Each bin holds one kind so that rot in one does not reach the next, soft fruit is on the slab where it is looked at first, and the sorting is done standing by the door.", "table": "7a09cfffbce7", "fixed": {"ARGTsoInTrays95503": "pegged into their rack"}, "narrow": [],
+{"room": "FruitReturn", "kind": "shop", "about": "The fruit seller's cool store. Each bin holds one kind so that rot in one does not reach the next, soft fruit is on the slab where it is looked at first, and the sorting is done standing by the door.", "table": "5933a06595dd", "fixed": {"ARGTsoInTrays95503": "pegged into their rack"}, "narrow": [],
  "things": [
   {"id": "bin-1a", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "store", "along": 0.12}, "why": "pickled fruit", "pose": [1.981, 0.37, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "bin-1b", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "store", "beside": "bin-1a", "to": "right"}, "why": "pickled fruit", "pose": [1.403, 0.357, 0.0, 3.1416], "form": "ware:StoreJar"},

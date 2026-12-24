@@ -93,7 +93,7 @@ def lash(p, at, a, b, ra, rb, tail=0., tint=WHITE):
         w /= np.linalg.norm(w)
         side = np.cross(w, n)
         for k in (-.5, .5):
-            ring(p, np.asarray(at) + side * k * .024, w, n, (ra + rb) * .80 + .008, .022, .010, 8, tint, squash=1.22)
+            ring(p, np.asarray(at) + side * k * .024, w, n, (ra + rb) * .80 + .008, .022, .010, 6, tint, squash=1.22)
     if tail:
         x = np.asarray(at, 'f8') - n * np.sign(n[1] or 1) * (ra + rb + .012)
         r = p.rng
@@ -187,7 +187,7 @@ def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='b
     rad = .035                                          # `rail`: how far the frame stands out past the mattress, for the cloth to clear
     parts = [(-e - .012, -down[0]), (-e - .016, -down[0] * .66), (-e - .014, -down[0] * .33), (-e - .006, -.035), (-e + rad * .8, .004), (-e * .55, .012), (0, .006), (e * .55, .012), (e - rad * .8, .004), (e + .006, -.035), (e + .014, -down[1] * .33),
              (e + .016, -down[1] * .66), (e + .012, -down[1])]
-    m, n = len(parts), 14
+    m, n = len(parts), 11
     d = np.r_[0, np.cumsum([hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(parts, parts[1:])])]
     ph = r.uniform(0, 6.28, 3)
     q, dark = np.zeros((m, n + 1, 3)), np.ones((m, n + 1, 3))
@@ -205,11 +205,11 @@ def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='b
     k = m // 2                                          # each half of it is an end of the same cloth, its fringe at the bottom
     for lo, hi, sg in ((0, k, 1), (k, m - 1, -1)):
         ends = (lambda i: d[i] / max(d[-1] / 2, long / 2)) if sg > 0 else (lambda i: (d[-1] - d[i]) / max(d[-1] / 2, long / 2))
-        grid_part(p, q, lo, hi, lambda i, j: cell(cloth, j / n, min(.999, ends(i))), dark * np.asarray(tint))
+        grid_part(p, q, lo, hi, lambda i, j: cell(cloth, j / n, min(.999, ends(i))), dark * np.asarray(tint), lambda i: i < 4 or i > 7)
 
 
-def grid_part(p, q, lo, hi, uv, c):
-    """Rows lo to hi of a cloth, its normals those of the whole, seen from both sides."""
+def grid_part(p, q, lo, hi, uv, c, back=None):
+    """Rows lo to hi of a cloth, its normals those of the whole, seen from both sides; `back(i)` says in which rows its under side can be seen at all."""
     n = np.cross(np.gradient(q, axis=1), np.gradient(q, axis=0))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
     mid = n[q.shape[0] // 2, q.shape[1] // 2][2]
@@ -219,6 +219,8 @@ def grid_part(p, q, lo, hi, uv, c):
             at = at if mid > 0 else at[::-1]
             w, N, C = [uv(*a) for a in at], [n[a] * (1 if mid > 0 else -1) for a in at], np.array([c[a] for a in at])
             p.face('soft', [q[a] for a in at], uv=w, normals=N, tint=C)
+            if back and not back(i):
+                continue
             p.face('soft', [q[a] - v * .003 for a, v in zip(at, N)][::-1], uv=w[::-1], normals=[-v for v in N][::-1], tint=C[::-1] * .86)      # cloth has two sides and a thickness
 
 
@@ -258,7 +260,7 @@ def pelt(p, bed, top, y, w=.95, l=1.45, down=.2, a=0., tint=WHITE, seed=0, rail=
             s = 1 if x > 0 else -1
             bend = min(over, .05)
             q[i, j] = (s * (min(abs(x), e - .02) + bend * .62 + rail * min(1, over / .07) + .012 * (over > .05) * (1 + sin(8 * yy + s))), y + yy, top + .012 + .006 * sin(6 * x + 4 * yy + seed) - max(0, over - .02))
-    grid_part(p, q, 0, m, lambda i, j: cell('skin', j / n, i / m), np.broadcast_to(np.asarray(tint, 'f8'), q.shape))
+    grid_part(p, q, 0, m, lambda i, j: cell('skin', j / n, i / m), np.broadcast_to(np.asarray(tint, 'f8'), q.shape), lambda i: abs(q[i:i + 2, n // 2, 0]).max() > e - .03)
 
 
 def sheet(p, mat, q, uv, tint=WHITE):
