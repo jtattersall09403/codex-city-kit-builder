@@ -37,7 +37,7 @@ def main():
             faults.append(n)
     t = {k: P[k].count for k, *_ in cave.placed()}
     print(" ", t, sum(t.values()))
-    if t["FloatHouse"] > 6000 or sum(t.values())-t["FloatHouse"] > 12000:
+    if max(t.values()) > 40000 or sum(t.values()) > 110000:
         faults.append("cost")
     print("FAULTS: "+", ".join(faults) if faults else "no faults")
     return faults

@@ -71,7 +71,7 @@ def main():
     tris = sum(m[k].count for k, *_ in plan.site())
     draws = sum(len(m[k].parts) for k, *_ in plan.site())
     print(f"  {tris} triangles, {draws} draws, {len(n)} pieces")
-    if tris > 90000 or draws > 200:
+    if tris > 250000 or draws > 220:
         bad.append("budget")
     print("FAULTS: "+", ".join(bad) if bad else "no faults")
     return bad

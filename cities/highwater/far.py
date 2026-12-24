@@ -16,7 +16,7 @@ import leaves
 import models
 import plan
 import throat
-from stock import FIBRE, HORN, LEAF, MOSS, PETAL, ROCK, TIMBER, UNDER, mesh
+from stock import FIBRE, HORN, LEAF, MOSS, ROCK, TIMBER, UNDER, mesh
 from lite.mesh import TILE
 
 OVER = 512/70
@@ -122,9 +122,11 @@ def whole_flower():
         P = own(mesh.Mesh(), a, spine, half, R, **k)
         r, c = len(P)-1, len(P[0])-1
         i, j = sorted({0, round(r*.35), round(r*.7), r}), sorted({0, round(c/2), c})
-        x0, x1 = flower.CELL[k.get("cell", "outside")]
+        if r < 8:
+            return P              # the small scales at their feet are not seen from there
+        mat, x0, x1 = flower.CELL[k.get("cell", "outside")]
         UV = np.array([[(x0+.02+(x1-x0-.04)*q/c, .01+.98*p/r) for q in j] for p in i])
-        two(M, PETAL, P[np.ix_(i, j)], UV, lambda p: np.array([p[0], p[1], .5]))
+        two(M, mat, P[np.ix_(i, j)], UV, lambda p: np.array([p[0], p[1], .5]))
     try:
         flower.petal, flower.thread, flower.solids = petal, lambda *a, **k: None, lambda *a: None
         flower.shell()
@@ -147,15 +149,18 @@ def moss(near):
 
 
 def stalk(near):
-    """Six sides, every fifth ring."""
+    """Six sides, five rings, measured from the near one's own skin at five heights."""
     M = mesh.Mesh()
-    P = np.concatenate([r[0] for r in near.parts[HORN]])
-    n = len(P)//24                                          # rings of twelve sides, two triangles each
-    P = P.reshape(n, 12, 2, 3, 3)
-    ring = np.array([P[i, :, 0, 0] for i in range(n)]+[P[n-1, :, 0, 2]])
-    k = np.linspace(0, n, 4 if n < 16 else 5).round().astype(int)
-    for a, b in zip(k, k[1:]):
-        A, B = ring[a][::2], ring[b][::2]
+    P = np.concatenate([r[0] for r in near.parts[HORN]]).reshape(-1, 3)
+    lo, hi = P[:, 2].min(), P[:, 2].max()
+    rings = []
+    for t in (0, .28, .52, .76, 1.):
+        z = lo+(hi-lo)*t
+        q = P[np.argsort(np.abs(P[:, 2]-z))[:70]]
+        c = np.median(q[:, :2], 0)
+        r = np.median(np.linalg.norm(q[:, :2]-c, axis=1))
+        rings.append([(c[0]+r*math.cos(a), c[1]+r*math.sin(a), z) for a in np.arange(6)*math.tau/6])
+    for A, B in zip(np.array(rings), np.array(rings)[1:]):
         c = A.mean(0)
         for j in range(6):
             q = [A[j], A[(j+1) % 6], B[(j+1) % 6], B[j]]

@@ -73,7 +73,7 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
-HOLE = 15000                     # triangles
+HOLE = 11500                     # triangles
 
 
 def outside(stake=0.):
@@ -99,7 +99,7 @@ def outside(stake=0.):
         d = ((e-1)*min(p, q, t)).astype("f4")
         far = np.minimum(far, d)-.10*np.exp(-np.abs(far-d)/.18)
     own, join, _ = sculpt.beds(P, 44, thick=(.24, .62), block=(.7, 2.1), turn=.35, dip=(.10, .05), sag=.10, lost=.07, rounded=.10)
-    rock = -far-.30*own-.15*join-.07*sculpt.noise(P, 46, .8, 3)+.05
+    rock = -far-.30*own-.15*join-.07*sculpt.noise(P, 46, .8, 3)+.05-np.maximum(0, -y-.50)*1.6*np.clip((z-.4)/.5, 0, 1)
     lead = np.array([(0., -q, -.05) for q in np.arange(3., .1, -.2)])       # it opens to the front, wider as it comes out
     path, wide = np.concatenate([lead, way]), np.r_[r[0]*np.linspace(1.35, 1.02, len(lead)), r]
     near, i = cKDTree(path+Z*(FLAT*wide)[:, None]).query(P, workers=-1)

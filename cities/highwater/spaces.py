@@ -310,7 +310,7 @@ def cavern():
     h = lambda x, y, z=0.: (X+x, Y+y, dz+z)
     bz = lambda x, y: round(float(cave.bed(x, y)), 3)
     R = [res("berth", "berth", h(2.28, -1.44), 0., (2.05, .92, 1.)), res("stove", "hearth", h(2.93, .55), H, (1.3, .8, 1.)), res("board", "table", h(1.02, 1.44), math.pi, (.95, .9, .9)), res("chest", "chest", h(-.75, -1.12), -H, (1.22, .64, .8)),
-         res("under-shelf", "store", h(-.40, 1.62), math.pi, (.55, .52, .8)), res("wood", "store", h(3.05, 1.55), H, (.66, .40, .5)), res("shelf", "top", h(-.27, 1.82, 1.875), math.pi, (1.35, .24, .5), True), res("aisle", "floor", h(1.0, -.25), 0., (2.0, 1.02, .1)),
+         res("under-shelf", "store", h(-.40, 1.60), math.pi, (.55, .52, .8)), res("mending", "seat", h(.33, -1.58), 0., (1.52, .60, 1.)), res("stores", "store", h(2.12, 1.62), math.pi, (.96, .56, 1.65)), res("wood", "store", h(3.05, 1.56), H, (.66, .40, .5)), res("shelf", "top", h(-.27, 1.82, 1.875), math.pi, (1.35, .24, .5), True), res("aisle", "floor", h(1.0, -.25), 0., (2.0, 1.02, .1)),
          res("rail", "station", h(-3.75, -1.7), -H, (2.2, .3, 1.), True), res("porch-n", "store", h(-1.72, 2.36), H, (.8, .9, 1.1)), res("porch-s", "store", h(-1.55, -2.4), H, (.5, .5, .7)), res("porch-c", "store", h(-2.5, -2.42), 0., (.5, .5, .3))]
     spots = [dict(id="basket", kind="thing", at=[*cave.BASKET[:2], round(cave.BASKET[2]-.70, 3)], turn=0., **{"for": "the daughter's basket on its line, over the beach: the held hung basket, its rim a metre and a half over the stone"}),
              dict(id="strongbox", kind="container", at=[6.2, -1.6, bz(6.2, -1.6)], turn=.7, **{"for": "on the lake's bottom, 4 m down, behind the anchor"}),
@@ -346,10 +346,13 @@ def cavern():
               it("jar", "wide jar", "store", "lamp oil, let down in the basket", SINKS, fills="under-shelf"), it("wood", "short firewood", "store", "drift, dried by the stove", SINKS, fills="wood"), goods("shelf-top", "shelf", "household", "a cup, a doll, a shell and a wooden toy", SINKS, "some"),
               it("rug", "rush rug", "dressing", "the third one: the damp takes them", SINKS, fills="aisle"), it("catch", "fish basket", "store", "small pale fish", SINKS, fills="porch-n"), it("coil", "rope coil", "store", "the spare mooring line", SINKS, fills="porch-c"),
               it("seat", "stool", "seat", "at the rail, all day, if there are days", SINKS, at="rail", side="front", gap=.32, slide=0),
+              it("mending", "back bench", "seat", "where she mends her net when the water is too cold to look at", SINKS, fills="mending"), it("stores", "open shelf", "store", "everything the basket brought down, in the order it came", SINKS, fills="stores"),
+              goods("stores-goods", "stores", "kitchen", "jars, a pot, a basket of roots, a lamp", SINKS, "some"),
+              it("net", "small hanging", "dressing", "a square of old net with floats, her daughter's first", SINKS, hung="s", height=1.55, along=.52, **{"in": "zone:H"}), it("dried", "hanging fish", "dressing", "drying by the stove", SINKS, hung="e", height=1.7, along=.88, **{"in": "zone:H"}),
               it("cloaks", "cloak pegs", "dressing", "two cloaks, and the smaller is not hers", SINKS, hung="e", height=1.75, along=.14, **{"in": "zone:H"}), it("bag", "lidded basket", "store", "every basket that came down and has not gone up again", SINKS, fills="porch-s"),
               it("bag-2", "deep basket", "store", "the same", SINKS, at="bag", side="left", gap=.08), it("oil", "murk jar", "store", "salve for the hands", SINKS, at="jar", side="right", gap=.06)]
     furnish = dict(room="Cavern", kind="ring", about="an old woman's one room on the water, and nothing else of anybody's", things=things,
-                   left_free=[dict(id="beach", at="zone:B", why="bare stone: the first sight of the house is kept clean"), dict(id="porch", at="zone:P", why="the way in, and her rail"), *[dict(id="wall-"+q, at="zone:H", wall=q, why="reed: it carries no weight, and the shelf stands on pegs in the posts") for q in "nsw"]])
+                   left_free=[dict(id="beach", at="zone:B", why="bare stone: the first sight of the house is kept clean"), dict(id="porch", at="zone:P", why="the way in, and her rail"), *[dict(id="wall-"+q, at="zone:H", wall=q, why="the door and the window: nothing hangs there") for q in "w"], dict(id="wall-n", at="zone:H", wall="n", why="the shelf of the house itself and its window are there, and the stores beside them")])
     write(D/"rooms"/"Cavern", room, furnish, S, "Cavern")
     out, o = plan.HOLE, SITE["HoleDark"]
     w0, _ = throat.spiral(10)

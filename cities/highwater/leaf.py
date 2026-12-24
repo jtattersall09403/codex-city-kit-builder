@@ -17,9 +17,9 @@ from lite import collide
 from lite.mesh import TILE
 
 MAIN, FINE = 13, 104                                   # ribs at the stalk; columns at the rim for solids and far models
-CLOSE = 208                                            # columns at the rim of the model itself
+CLOSE = 156                                            # columns at the rim of the model itself
 RINGS = (0., .08, .16, .26, .37, .48, .58, .67, .76, .84, .92, 1.)
-HALF = 5                                               # up to this ring half the columns do
+HALF = 4                                               # up to this ring a third of the columns do
 APEX = .30                                             # how near the stalk the notch comes
 THIN = .11                                             # the skin, from its top to its under side
 RIM = 1.0
@@ -175,14 +175,16 @@ class Leaf:
     def mesh(self):
         M = mesh.Mesh()
         F, H, card = np.array(RINGS), self.holes(), self.cards()
-        for lo, hi, n in ((0, HALF, CLOSE//2), (HALF, len(F)-1, CLOSE)):
+        for lo, hi, n in ((0, HALF, CLOSE//3), (HALF, len(F)-1, CLOSE)):
             f, s = np.meshgrid(F[lo:hi+1], np.arange(n+1)/n, indexing="ij")
             P = self.floor(s, f)
             if n == CLOSE:                       # its inner edge is the coarser part's own edge, or a crack shows
-                P[0, 1::2] = (P[0, 0:-1:2]+P[0, 2::2])/2
+                for j in (1, 2):
+                    P[0, j::3] = P[0, 0:-1:3]+(P[0, 3::3]-P[0, 0:-1:3])*j/3
             U = np.concatenate([P[..., :2], (self.deck(P[..., :2])-THIN)[..., None]], -1)
             if n == CLOSE:
-                U[0, 1::2] = (U[0, 0:-1:2]+U[0, 2::2])/2
+                for j in (1, 2):
+                    U[0, j::3] = U[0, 0:-1:3]+(U[0, 3::3]-U[0, 0:-1:3])*j/3
             bite = np.full(f.shape, 9.)
             for h in H:
                 g = self.bite(h, P[..., :2])
@@ -203,6 +205,15 @@ class Leaf:
                     c = np.clip((.70+.30*np.clip(f*1.5, 0, 1))[..., None]*np.where(bite < 1.4, .5, 1.)[..., None]*np.ones(3), 0, 1)
                     v = Q[..., :2]/TILE[UNDER]+self.r*.7
                     uv = np.stack([v[:-1, :-1], v[1:, :-1], v[1:, 1:], v[:-1, 1:]], 2)
+                    pair = np.zeros_like(on)      # below, away from what is cut, two rings go together
+                    calm = (bite[:-1, :-1] > 1.3) & (bite[1:, :-1] > 1.3) & (bite[1:, 1:] > 1.3) & (bite[:-1, 1:] > 1.3)
+                    for i in range(0, len(on)-1, 2):
+                        pair[i] = pair[i+1] = calm[i] & calm[i+1]
+                    I = np.arange(0, len(Q)-len(Q) % 2+1, 2)
+                    I = I[I < len(Q)]
+                    w = v[I]
+                    self.faces(M, UNDER, Q[I], N[I], np.stack([w[:-1, :-1], w[1:, :-1], w[1:, 1:], w[:-1, 1:]], 2), c[I], pair[I[:-1]], True)
+                    on = on & ~pair
                     self.faces(M, UNDER, Q, N, uv, c, on, True)
                     continue
                 c = self.tone(Q, f, bite)
@@ -252,7 +263,7 @@ class Leaf:
                 out.append((1, (c+a*(1-(1-g)**2.2))/FINE, f))
                 for b in (-1, 1):
                     k = f2+R.uniform(-.06, .04)
-                    f = np.linspace(k-.01, 1., 6)
+                    f = np.linspace(k-.01, 1., 5)
                     g = np.clip((f-k)/(1-k), 0, 1)
                     s = c+a*(1-(1-np.clip((f-f1)/(f2-f1), 0, 1))**2.2)
                     out.append((2, (s+b*(1-(1-g)**2.4))/FINE, f))
@@ -280,7 +291,7 @@ class Leaf:
         for rank, s, f in self.tree():
             if rank == 2:
                 continue
-            f = np.linspace(f[0], f[-1] if rank == 0 else min(.965, f[-1]+.10), 9)
+            f = np.linspace(f[0], f[-1] if rank == 0 else min(.965, f[-1]+.10), 7)
             s = np.interp(f, np.linspace(f[0], f[-1], len(s)), s)
             P = self.floor(s, f)
             P[:, 2] = self.deck(P[:, :2])-.012
@@ -288,7 +299,7 @@ class Leaf:
             wide = np.interp(f, [0, .35, .8, 1.], [.150, .115, .060, .035])*R.uniform(.88, 1.15)
             high = np.interp(f, [0, .10, .35, .8, 1.], [.03, .125, .105, .050, .018])*R.uniform(.85, 1.1)*k*(1+.12*np.sin(f*31+R.random()*6))
             if rank == 1:
-                high, wide = high*np.r_[.55, .85, np.ones(6), .3], wide*np.r_[.8, .95, np.ones(6), .5]
+                high, wide = high*np.r_[.55, .90, np.ones(4), .3], wide*np.r_[.8, .97, np.ones(4), .5]
             else:
                 high[-1] *= .8
             self.ridge(M, P, wide, high, False, np.array([.68, .92, .44])*R.uniform(.80, .98), "vein", 5)
@@ -313,8 +324,8 @@ class Leaf:
                 if up > .12:
                     P = np.concatenate([P[:-1], [e-o*.10, e+o*.035+(0, 0, .10), e+o*.075+(0, 0, up*.55), e+o*.10+(0, 0, up)]])
                     w, d, swell = np.r_[w[:-1], w[-1], .040, .030, .010], np.r_[d[:-1], .105, .085, .055, .012], None
-            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5 if rank == 2 else 7)
-        for f0, step, first in ((.27, 8, 4), (.50, 4, 2), (.68, 4, 2), (.85, 2, 1)):       # the ties across: none straight, none at one distance from the stalk
+            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5)
+        for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 4, 1)):       # the ties across: none straight, none at one distance from the stalk
             S = np.arange(first, FINE-first+1, step)
             at = f0+np.array([R.uniform(-.035, .035) for _ in S])
             for i in range(len(S)-1):
@@ -322,7 +333,7 @@ class Leaf:
                 f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
                 P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
                 sag = 1-.30*np.sin(g*math.pi)
-                self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, R.uniform(.78, .95)*np.ones(3), fine=5 if step > 4 else 3)
+                self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, R.uniform(.78, .95)*np.ones(3), fine=3)
 
     def outline(self, n=FINE, m=5):
         """The rim's line, once round against the clock from one side of the notch to the other: points, how high."""
@@ -382,10 +393,10 @@ class Leaf:
                 room[a] = .40*np.linalg.norm(P[b_]-P[a], axis=1).min()
         room[top] = .02
         # the section, a line walked up from the floor by its slope: outward at first, then up, then over
-        K = 11
+        K = 9
         t = np.linspace(0, 1, K)
         foot = np.minimum(.30, .30*np.clip(h*2.2, .15, 1))
-        u = np.array([0, .06, .13, .21, .32, .46, .60, .72, .82, .91, 1.])
+        u = np.array([0, .08, .20, .36, .54, .68, .81, .91, 1.])
         turn = np.interp(u, [0, .06, .21, .32, 1], [1.42, 1.15, .42, .0, .0])[:, None]+lean[None]*np.interp(u, [.2, .5, 1], [0, 1, 1.4])[:, None]
         turn = turn+curl[None]*math.pi*np.clip((u[:, None]-.46)/.54, 0, 1)**1.5
         step = np.diff(u)[:, None]*(h*1.16+foot*.45)[None]
@@ -400,7 +411,7 @@ class Leaf:
         z0 = self.deck(P)
         at = lambda x, y: np.concatenate([P+out*np.asarray(x)[:, None], (z0+y)[:, None]], -1)
         I = np.array([at(X[k], Y[k]) for k in range(K)])
-        O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (10, 9, 8, 6, 4)]
+        O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (8, 7, 5, 3)]
         O = np.array([*O, at(np.where(on, .02, .0), -THIN*.55+0*h), at(np.where(on, -.14, -.03), 0*h-THIN-.014)])
         lip = np.array([I[-1], at((X[-1]+nx[-1]*th[-1]*.5)+np.sin(turn[-1])*th[-1]*.55, (Y[-1]+ny[-1]*th[-1]*.5)+np.cos(turn[-1])*th[-1]*.55), O[0]])
         close = lambda Q: np.concatenate([Q, Q[:, :1]], 1)

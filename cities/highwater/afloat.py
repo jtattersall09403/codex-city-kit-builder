@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from stock import FIBRE, HORN, LEAF, ROPE, WOOD, beam, mesh, pole, rand, unit
+from stock import FIBRE, HORN, HORNS, LEAF, LEAF2, ROPE, WOOD, beam, mat, mesh, pole, rand, unit
 from lite import craft
 from lite.mesh import TILE
 from sheets import fibre
@@ -19,7 +19,7 @@ EAVE, RIDGE = 2.34, 3.30               # over the deck
 DOOR = (-.25, 1.05)                    # along the west wall: its two sides
 WIN = (-1.45, -.70, 1.0, 1.75)         # the west wall's window: y0, y1, z0, z1
 WIN2 = (.6, 1.5, 1.05, 1.7)            # the north wall's: x0, x1, z0, z1
-T = .07
+T = .13                                # a wall: reed outside and in, with the poles between
 LAMP = (-1.02, -1.075, DECK+1.12)      # hangs in the window
 
 
@@ -58,36 +58,60 @@ def wall(M, a, b, holes, top, out):
                 n = np.asarray(out)*off
                 skin(M, a+d*s+n, a+d*e+n, DECK+lo, DECK+hi, .9 if face > 0 else .8, flip=(d[0]*out[1]-d[1]*out[0] > 0) == (face > 0))
             c = a+d*m
-            M.solid((*c, DECK+(lo+hi)/2), (e-s, .14, hi-lo), math.atan2(d[1], d[0]))
+            M.solid((*c, DECK+(lo+hi)/2), (e-s, .16, hi-lo), math.atan2(d[1], d[0]))
 
 
 def roof(M, R):
-    """One dead leaf, its red side in, laid over the ridge and tied down: its edge hangs and is torn."""
-    n, m = 14, 8
+    """One dead leaf, its red side in, laid over the ridge and tied down. Its ribs stand up as cords, the skin has sunk between them, its edge hangs, curled and torn; two
+    smaller ones are laid over the worn places."""
     cx = (X0+X1)/2-.55
-    A = np.linspace(0, math.tau, 2*n+1)
-    F = np.linspace(0, 1, m//2+1)
     rx, ry = 3.65, 2.92
 
     def top(x, y):
         s = abs(y)
         z = RIDGE+.10-(RIDGE-EAVE)*s/Y
         return DECK+z-.05*math.sin((x-X0)*math.pi/2.2)**2-max(0, s-Y-.12)*.35-max(0, abs(x-cx)-2.9)*.30
+    many, ribs_ = 78, 13
+    A = np.linspace(0, math.tau, many+1)
+    F = np.array([0, .14, .30, .46, .62, .76, .87, .95, 1.])
+    tear = np.array([1-.16*max(0, 1-abs(((j-c+many/2) % many)-many/2)/1.6) for j in range(many+1) for c in [min((9, 23, 40, 61, 71), key=lambda q: abs(((j-q+many/2) % many)-many/2))]])
+    ragged = np.array([R.uniform(-.018, .018) for _ in range(many)])
+    ragged = np.r_[ragged, ragged[0]]
+    skins = []
     for up in (1, 0):
-        P = np.zeros((len(F), len(A), 3))
+        P = np.zeros((len(F), many+1, 3))
         for i, f in enumerate(F):
             for j, a in enumerate(A):
-                q = 1+.045*math.sin(5*a+1)+.035*math.sin(11*a)*(f > .9)
-                # squarer than round, so that it covers the corners
-                k = (abs(math.cos(a))**3.2+abs(math.sin(a))**3.2)**(-1/3.2)
+                q = (1+.045*math.sin(5*a+1))*(1 if f < .9 else (1+(tear[j]-1+ragged[j])*(f-.87)/.13))
+                k = (abs(math.cos(a))**3.2+abs(math.sin(a))**3.2)**(-1/3.2)          # squarer than round, so that it covers the corners
                 x, y = cx+rx*f*q*k*math.cos(a), ry*f*q*k*math.sin(a)
-                P[i, j] = x, y, top(x, y)-(.05*(1+math.sin(7*a)) if f == 1 else 0)-(0 if up else .045)
-        mat = LEAF
-        tint = np.array([1.05, .74, .46])*.72 if up else np.array([.85, .50, .36])*.62
-        M.grid(mat, P, np.stack(np.broadcast_arrays(np.linspace(0, 4., len(A))[None], F[:, None]*3.4/TILE[mat]), -1), np.ones((len(F), len(A), 3))*tint*np.linspace(1.05, .85, len(F))[:, None, None], True, flip=bool(up))
-        if up:
-            e = P[-1]
-    M.grid(HORN, np.array([e, e-(0, 0, .05)]), np.stack(np.broadcast_arrays(np.linspace(0, 6, len(A))[None], np.array([.21, .23])[:, None]), -1), .6, True, flip=True)
+                rib = abs(((a/math.tau*ribs_) % 1)*2-1)                                # 1 on a rib
+                form = .030*rib**6-.030*(1-rib)*min(1, f*3)+.012*math.sin(f*22+3*a)*f
+                hang = max(0, f-.80)/.20
+                P[i, j] = x, y, top(x, y)+form-hang**2*(.11+.07*math.sin(4*a)+.05*math.sin(9*a+2))-(0 if up else .035)
+        skins.append(P)
+        share = np.linspace(0, 4., many+1)
+        tint = np.array([1.10, .72, .44])*.74 if up else np.array([.85, .50, .36])*.62
+        rib = np.array([abs(((a/math.tau*ribs_) % 1)*2-1) for a in A])
+        C = tint*np.linspace(1.05, .80, len(F))[:, None, None]*(.78+.30*rib)[None, :, None]*np.array([1+.10*math.sin(j*.7+i) for i in range(len(F)) for j in range(many+1)]).reshape(len(F), many+1, 1)
+        M.grid(LEAF, P, np.stack(np.broadcast_arrays(share[None], F[:, None]*3.4/TILE[LEAF]), -1), np.clip(C, 0, 1), True, flip=bool(up))
+    e, u = skins[0][-1], skins[1][-1]
+    M.grid(HORN, np.array([e, u]), np.stack(np.broadcast_arrays(np.linspace(0, 6, many+1)[None], np.array([.21, .23])[:, None]), -1), .6, True, flip=True)
+    for ox, oy, w, l, turn, k in ((-1.9, 1.25, .95, 1.15, .5, 0), (1.6, -1.35, 1.05, .9, 2.1, 1)):      # the two that patch it
+        n = 26
+        T_ = np.linspace(0, math.tau, n+1)
+        G = np.array([0, .4, .75, 1.])
+        wob = [1+.07*math.sin(3*t+turn)+.06*math.sin(7*t)-(.35 if j in (0, n) else 0) for j, t in enumerate(T_)]
+        Q = np.array([[(ox+g*o*w*math.cos(t+turn), oy+g*o*l*math.sin(t+turn), 0) for t, o in zip(T_, wob)] for g in G])
+        for a in range(len(G)):
+            for b in range(n+1):
+                r_ = math.atan2((Q[a, b, 1])/ry, (Q[a, b, 0]-cx)/rx)
+                rib = abs(((r_/math.tau*ribs_) % 1)*2-1)
+                Q[a, b, 2] = top(*Q[a, b, :2])+.045+.022*rib**4+.030*G[a]**6*(1+math.sin(b*1.9))
+        uv = np.stack(np.broadcast_arrays(np.linspace(0, 3., n+1)[None], G[:, None]*1.1/4+.3), -1)
+        c = np.array([1.0, .66, .36])*(.62+.08*k)
+        M.grid(LEAF2, Q, uv, np.clip(c*np.linspace(1.1, .75, 4)[:, None, None]*np.ones((4, n+1, 3)), 0, 1), True, flip=True)
+        M.grid(HORN, np.array([Q[-1], Q[-1]-(0, 0, .05)]), np.stack(np.broadcast_arrays(np.linspace(0, 2, n+1)[None], np.array([.21, .23])[:, None]), -1), .5, True, flip=True)
     # its ribs under it, over the rafters
     for s in (-1, 1):
         for x in np.linspace(X0+.15, X1-.15, 5):
@@ -95,11 +119,61 @@ def roof(M, R):
             pole(M, a, b, .042, R, 6, .62)
         # a line over the leaf, and stones' weight is not needed: two ropes hold it
     for x in (X0+.75, X1-.6):
-        P = [(x, y, top(x, y)+.022) for y in np.linspace(-Y-.75, Y+.75, 9)]
+        P = [(x, y, top(x, y)+.052) for y in np.linspace(-Y-.75, Y+.75, 9)]
         craft.rope(M, P, .014, ROPE, sides=4)
         for s in (-1, 1):
             craft.rope(M, [P[0 if s < 0 else -1], (x, s*(HY-.12), DECK+.05)], .013, ROPE, sides=4)
     return top
+
+
+def linings(M, R):
+    """What is seen of a wall's thickness: boards round the door and the two windows, let in between the reed of its two faces; a sill that stands out; and a mat on two
+    poles over each window, propped open on a stick."""
+    x, y = X0-.05, Y+.05
+    deep = T+.07
+    for q in DOOR:
+        beam(M, (x, q, DECK-.01), (x, q, DECK+2.25), deep, .035, R, up=(0, 1., 0))
+    beam(M, (x, DOOR[0]-.04, DECK+2.245), (x, DOOR[1]+.04, DECK+2.245), deep, .035, R)
+    beam(M, (x, DOOR[0], DECK+.022), (x, DOOR[1], DECK+.022), deep+.06, .045, R, col=.95)
+    for q in WIN[:2]:
+        beam(M, (x, q, DECK+WIN[2]), (x, q, DECK+WIN[3]), deep, .03, R, up=(0, 1., 0))
+    for q in WIN2[:2]:
+        beam(M, (q, y, DECK+WIN2[2]), (q, y, DECK+WIN2[3]), deep, .03, R, up=(1., 0, 0))
+    for z, k in ((0, .10), (1, .0)):
+        beam(M, (x, WIN[0]-.06, DECK+WIN[2+z]), (x, WIN[1]+.06, DECK+WIN[2+z]), deep+k, .035, R)
+        beam(M, (WIN2[0]-.06, y, DECK+WIN2[2+z]), (WIN2[1]+.06, y, DECK+WIN2[2+z]), deep+k, .035, R)
+    for o, along, out, half, top_, long in ((np.array([x-.12, (WIN[0]+WIN[1])/2, 0]), np.array([0, 1., 0]), np.array([-1., 0, 0]), (WIN[1]-WIN[0])/2+.07, WIN[3]+.05, .80), (np.array([(WIN2[0]+WIN2[1])/2, y+.12, 0]), np.array([1., 0, 0]), np.array([0, 1., 0]), (WIN2[1]-WIN2[0])/2+.07, WIN2[3]+.05, .72)):
+        a = math.radians(52)
+        d = out*math.sin(a)-np.array([0, 0, math.cos(a)])
+        h = o+(0, 0, DECK+top_)
+        P = [[h+along*half*u+d*long*v+np.array([0, 0, -.035*math.sin(math.pi*v)*(1-u*u)]) for u in np.linspace(-1, 1, 5)] for v in np.linspace(0, 1, 5)]
+        mat(M, P, out+(0, 0, 1.), R, .030, .78, .10)
+        for v, r in ((.02, .024), (.97, .018)):
+            pole(M, h+d*long*v-along*(half+.07)-(0, 0, .035), h+d*long*v+along*(half+.07)-(0, 0, .035), r, R, 5)
+        for s in (-1, 1):
+            craft.turns(M, h+along*s*(half-.06), along, .075, .085, 2, .010, ROPE)
+        pole(M, o+along*half*.55+(0, 0, DECK+top_-(WIN[3]-WIN[2])+.0), h+d*long*.93+along*half*.40-(0, 0, .04), .016, R, 5)
+
+
+def panels(M, R):
+    """The room's walls as they are seen from inside: between the posts, under the rail, a panel of plaited reed is laced into the frame against the standing reed of the
+    wall, no two of one weave's age; over the head of the bed one goes up to the plate."""
+    lo, hi = DECK+.05, DECK+.92
+    f = .012
+    ye, xe = Y-.015-f, X1-.015-f
+    runs = [(( .39-1.47, -ye), (.31, -ye), (0, 1.), lo, hi), ((.39, -ye), (1.81, -ye), (0, 1.), lo, hi), ((1.89, -ye), (X1-.07, -ye), (0, 1.), lo, DECK+1.62),
+            ((X0+.07, ye), (.31, ye), (0, -1.), lo, hi), ((.39, ye), (1.81, ye), (0, -1.), lo, hi), ((1.89, ye), (X1-.07, ye), (0, -1.), lo, hi),
+            ((xe, -Y+.07), (xe, -.69), (-1., 0), lo, DECK+1.62), ((xe, -.61), (xe, .61), (-1., 0), lo, hi), ((xe, .69), (xe, Y-.07), (-1., 0), lo, hi)]
+    for a, b, out, z0, z1 in runs:
+        a, b, o = np.array([*a, 0]), np.array([*b, 0]), np.array([*out, 0])
+        k = R.uniform(.62, .92)
+        P = [[a+(b-a)*u+o*(.006+.012*math.sin(u*9+v*4+k*30)**2)+(0, 0, z1+(z0-z1)*v+R.uniform(-.006, .006)) for u in np.linspace(0, 1, 5)] for v in np.linspace(0, 1, 4)]
+        mat(M, P, o, R, .016, k*np.array([1., R.uniform(.90, 1.), R.uniform(.76, .96)]), .05, sides=3)
+        for v in (.25, .75):                    # laced to the post at both ends
+            for p, s in ((a, 1), (b, -1)):
+                q = p+(b-a)/np.linalg.norm(b-a)*s*.05+o*.02+(0, 0, z0+(z1-z0)*v)
+                g = (b-a)/np.linalg.norm(b-a)*-s*.075
+                craft.rope(M, [q, q+g*.5+o*.055+(0, 0, .02), q+g+o*.03+(0, 0, -.01)], .007, ROPE, sides=3)
 
 
 def house():
@@ -123,6 +197,10 @@ def house():
         x += w
         k += 1
     M.solid((0, 0, DECK/2-.25), (2*HX, 2*HY, DECK+.5))
+    for x_ in (-HX+.45, HX-.45):                     # every other log is tied to the beam that crosses it
+        for i in range(0, n, 2):
+            y = -HY+.25+(2*HY-.5)*i/(n-1)
+            craft.turns(M, (x_, y, .20), (0, 1., 0), .24, .46, 2, .016, ROPE)
     # the frame
     corners = [(X0-.05, -Y-.05), (X0-.05, Y+.05), (X1+.05, -Y-.05), (X1+.05, Y+.05)]
     for p in corners:
@@ -166,8 +244,8 @@ def house():
     # lacing on the walls: three thin poles along, tied
     for z in (.32, 2.02):
         for s in (-1, 1):
-            pole(M, (X0-.1, s*(Y+.11), DECK+z), (X1+.1, s*(Y+.11), DECK+z), .022, R, 5)
-        pole(M, (X1+.11, -Y-.05, DECK+z), (X1+.11, Y+.05, DECK+z), .022, R, 5)
+            pole(M, (X0-.1, s*(Y+.137), DECK+z), (X1+.1, s*(Y+.137), DECK+z), .022, R, 5)
+        pole(M, (X1+.137, -Y-.05, DECK+z), (X1+.137, Y+.05, DECK+z), .022, R, 5)
     # the frame as it is seen from inside: posts between the corners, a rail at the height of a hip, braces to the plate, two ties under the roof
     xs, xe, ys = X0+.03, X1-.03, Y-.03
     bar = lambda a, b, r, col=None: pole(M, a, b, r, R, 6, col, .92, False)
@@ -199,6 +277,8 @@ def house():
         bar((x_, -Y-.02, DECK+EAVE+.05), (x_, Y+.02, DECK+EAVE+.05), .052)
         for s in (-1, 1):
             craft.turns(M, (x_, s*(ys-.02), DECK+EAVE+.03), (0, 1., 0), .125, .16, 3, .013, ROPE)
+    linings(M, R)
+    panels(M, R)
     # the shelf on the north wall, two boards on pegs: built in, its goods held
     for z in (1.86,):
         beam(M, (X0+.1, Y-.13, DECK+z), (.45, Y-.13, DECK+z), .24, .03, R)

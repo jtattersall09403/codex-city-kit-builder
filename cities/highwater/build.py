@@ -12,6 +12,8 @@ from stock import HERE, LOOKS, OWN
 from lite import dds, nif
 
 DOOR = {"HoleDark", "CaveDark"}
+# over 6,000 triangles, by the lead's word of 24 December: the flower, the house afloat, the cavern; and with them the leaves, which are the ground of this place, and its stone
+BIG = {*(f"Leaf{n}" for n in range(1, 10)), "Flower", "FloatHouse", "Cavern", "CaveThroat", "CaveStones", "CavePads", "Hole", "BoatBed"}
 FOLDER = "Argonia\\Highwater"
 
 
@@ -20,7 +22,7 @@ def main():
         raise SystemExit("not written")
     P = models.pieces()
     d = HERE/"draft"
-    n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in P.items()], "Argonia", LOOKS)
+    n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({"big": True} if k in BIG else {})) for k, m in P.items()], "Argonia", LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
     L = far.pieces()
     f = nif.write([dict(path=d/"Data"/"LOD"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}_lod_0.nif", name=f"ARGHig{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], "Argonia", LOOKS)

@@ -5,8 +5,9 @@ import math
 import numpy as np
 
 import home
-from stock import FIBRE, ROCK, ROPE, mesh, pole, rand
+from stock import FIBRE, ROCK, ROPE, TIMBER, mat, mesh, pole, rand, spike
 from lite import craft
+from sheets import fibre
 
 CLAY = np.array([1., .66, .46])
 POT = .36                    # the pot's foot over the leaf; its ears are .74 higher
@@ -110,13 +111,11 @@ def rack():
     pole(M, (-1.24, 0, 1.94), (1.24, 0, 1.94), .034, R, 6)
     for y in (-.165, .165):
         pole(M, (-1.16, y, BAR), (1.16, y, BAR), .022, R, 5)
-    v0, v1 = home.fibre_rows()["mat"]
-    X = np.linspace(-1.12, 1.12, 7)
-    for s in (-1, 1):
-        P = np.array([[(x+.02*math.sin(3*i), s*(.02+.50*k/3), 2.02-.40*(k/3)**1.25-.03*(i % 2)*(k == 3)) for i, x in enumerate(X)] for k in range(4)])
-        UV = np.array([[(x/2, 1-(v0+(v1-v0)*(.02+.96*k/3))) for x in X] for k in range(4)])
-        for under in (False, True):
-            M.grid(FIBRE, P-(0, 0, .018*under), UV, .45 if under else .72, True, flip=(s > 0) == under)
+    for s in (-1, 1):                      # two old mats over it, blackened from below
+        for i, (a, b) in enumerate(((-1.18, .10), (-.02, 1.20))):
+            low, lean = R.uniform(.50, .62), R.uniform(-.04, .04)
+            P = [[(a+(b-a)*x+lean*t, s*(.015+low*t), 2.03+.025*i-.44*t**1.3-.075*math.sin(math.pi*t)*math.sin(math.pi*x)-.05*t*math.sin(x*7+i*2+s)) for x in np.linspace(0, 1, 6)] for t in np.linspace(0, 1, 6)]
+            mat(M, P, (0, s*.6, 1.), R, .032, R.uniform(.55, .70)*np.array([1., .93, .82]), .16)
     return M
 
 
@@ -148,12 +147,18 @@ def stand():
 
 
 def bundles():
-    """Reed, cut and tied, put by for mending: three lie, one on them. They are sat on."""
-    M, R = mesh.Mesh(), rand("highwater bundles")
-    for y, z, l in ((-.44, .19, 1.7), (.02, .20, 1.9), (.47, .19, 1.75), (-.20, .52, 1.6)):
-        home.bundle(M, (-l/2, y, z), (l/2, y+R.uniform(-.05, .05), z), .225, R, 2)
+    """Reed, cut and tied, put by for mending: three lie as they were thrown down, one on them and one shorter against the end. They are sat on."""
+    M, R = mesh.Mesh(), rand("highwater bundles 2")
+    for (x, y, z), a, l, r, t in (((.03, -.45, .165), .05, 1.72, .215, 3), ((-.06, .03, .185), -.07, 1.98, .235, 3), ((.08, .50, .150), .10, 1.55, .19, 2), ((-.02, -.19, .50), -.10, 1.62, .205, 3), ((.12, .28, .455), .16, 1.35, .145, 2)):
+        e = np.array([math.cos(a), math.sin(a), 0])*l/2
+        home.bundle(M, np.array([x, y, z])-e, np.array([x, y, z])+e, r, R, t)
+    r0, r1 = fibre.rows()["reed"]
+    for _ in range(26):                      # what fell out of them
+        x, y, a, l = R.uniform(-1.1, 1.1), R.choice((-1, 1))*R.uniform(.62, .95), R.uniform(-.9, .9), R.uniform(.25, .7)
+        g, h = R.uniform(r0+.01, r1-.03), R.random()
+        spike(M, (x, y, .012), (x+l*math.cos(a), y+l*math.sin(a), .010), .009, [(h, 1-g), (h, 1-g-.012), (h+l/2, 1-g)], R.uniform(.6, .95))
     M.solid((0, 0, .19), (1.7, 1.35, .38))
-    M.solid((0, -.20, .55), (1.5, .42, .34))
+    M.solid((0, -.15, .55), (1.5, .5, .30))
     return M
 
 
@@ -167,14 +172,70 @@ def gutting():
 
 
 def post():
-    """The shrine's post: the shoot is bound to it (the game's own, never made)."""
+    """The shrine's post, hewn from one trunk by the first warden: scales cut round its foot, a cord cut round and round it, a band of water, and for its head a lily that has
+    not opened. The shoot is bound to its front (the game's own, never made)."""
     M, R = mesh.Mesh(), rand("highwater shrine")
-    pole(M, (0, 0, -.4), (.02, .01, 1.62), .065, R, 7, .8)
-    for z, n in ((.42, 4), (.88, 5), (1.32, 4)):
-        craft.lashing(M, (.01, .045, z), (0, 0, 1.), .19, .24, n, .013, ROPE)
-    for i, (x, y) in enumerate(((-.42, .10), (-.33, .36), (.0, .48), (.34, .34), (.43, .06))):
-        stone(M, (x, y, -.08), (.24, .20, .19), R, .85)
-    M.solid((0, .05, .6), (.35, .4, 1.3))
+    SC = .15                                    # a row of scales
+    Zs = np.r_[-.4, 0., [k*SC+.02+q for k in range(4) for q in (0., .012, .045, .085, .120, .145)], .62, .645, .67, .70, np.linspace(.73, 1.05, 7), 1.075, 1.10, 1.13, 1.16, 1.19, np.linspace(1.22, 1.74, 9)]
+    n = 40
+    A = np.linspace(0, math.tau, n+1)
+
+    def cut(a, z):
+        """The carving: how far the wood stands out there."""
+        r = .118-.012*np.clip(z, 0, 1.2)+.006*math.sin(2*a+1)
+        if .02 <= z < .619:                         # scales, each row set between the last, their points up and standing off
+            k = (z-.02)/SC
+            row = math.floor(k+1e-6)
+            u = ((a/math.tau*6+.5*(row % 2)) % 1)*2-1
+            w = (k-row)/.967
+            form = 1-abs(u)**2.6-w**2.4*.98
+            return r-.030+.050*np.clip(form*2.2, 0, 1)*(.55+.45*w)+.010*math.exp(-(u/.16)**2)*(form > 0)
+        if z < .71 or 1.06 < z < 1.20:
+            return r+(.020 if abs(z-.645) < .01 or abs(z-1.10) < .01 or abs(z-1.16) < .01 else -.022)
+        if z < 1.06:                                # the cord: three strands that wind up it
+            return r-.026+.046*abs(math.sin((a+z*6.)*1.5))**.8
+        if z > 1.2:                                 # the closed flower: six petals, their edges cut deep, turned a little
+            t = (z-1.21)/.53
+            q = a+.7*t
+            body = np.interp(t, [0, .12, .42, .72, .92, 1.], [.088, .122, .148, .104, .050, .012])
+            e = abs(((q/math.tau*6) % 1)*2-1)
+            return body*(1-.30*e**4+.05*math.exp(-(e/.16)**2)*(t < .9))
+        return r
+    P = np.array([[(cut(a, z)*math.cos(a)+.012*math.sin(z*2.1), -.06+cut(a, z)*math.sin(a)+.010*math.sin(z*1.7), z+.008*math.sin(3*a)*(z > 1.25)) for a in A] for z in Zs])
+    rel = np.array([[cut(a, z) for a in A] for z in Zs])
+    low = np.array([np.convolve(np.r_[q[-4:-1], q, q[1:4]], np.ones(7)/7, "valid") for q in rel])
+    worn = np.clip(.78+(rel-low)*24, .22, 1.25)*np.interp(Zs, [-.1, .25, .6, 1.8], [.55, .80, 1., 1.05])[:, None]
+    UV = np.stack([np.broadcast_to((Zs/2)[:, None], rel.shape), np.array([[1-(.13+.11*abs((j/n*6) % 2-1)) for j in range(n+1)] for _ in Zs])], -1)
+    bud = np.clip((Zs-1.19)/.06, 0, 1)[:, None, None]
+    M.grid(TIMBER, P, UV, np.clip(worn[..., None]*(1-bud*np.array([0, .24, .26])), 0, 1.1), True, flip=np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]*(1, 1, 0)+(0, .06, 0)) < 0)
+    # bound with a flat band of plaited reed under the flower, and tied with cords that hold the shoot; from the band, small things on strings
+    craft.lashing(M, (.02, -.045, 1.135), (0, 0, 1.), .235, .235, 3, .015, ROPE)
+    def hug(z, r):          # a cord's way round the post and the shoot before it: the shoot is a hand thick
+        T = np.linspace(0, math.tau, 40)[:-1]
+        c = np.array([(q[0]+p*math.cos(t), q[1]+p*math.sin(t)) for q, p in (((.02, -.05), .128), ((.02, .105), .050)) for t in T])
+        from scipy.spatial import ConvexHull
+        V = c[ConvexHull(c).vertices]
+        V = V[::max(1, len(V)//10)]
+        return [np.array([*(p+unit2(p-(.02, .0))*r), z+.030*math.sin(4*math.atan2(p[1], p[0])+z*9)*.3]) for p in V]
+    unit2 = lambda v: np.asarray(v)/np.linalg.norm(v)
+    for z, k in ((.66, 3), (.98, 4)):
+        path = []
+        for i in range(k):
+            ring = hug(z+i*.021, .009)
+            path += [p+(0, 0, .021*j/len(ring)) for j, p in enumerate(ring)]
+        craft.rope(M, path+[path[-1]+(.03, .02, -.05), path[-1]+(.035, .025, -.15)], .010, ROPE, sides=4)
+    for i in range(5):
+        a = -math.pi/2+(i-2)*.55+R.uniform(-.06, .06)
+        o = np.array([.02+.140*math.cos(a), -.045+.140*math.sin(a), 1.13])
+        l = R.uniform(.16, .36)
+        craft.rope(M, [o, o+(.006, 0, -l*.5), o+(0, 0, -l)], .0045, ROPE, sides=3)
+        cobble(M, o+(0, 0, -l-.045), (.032, .026, .055), R, .95)
+        if i % 2:
+            cobble(M, o+(0, 0, -l*.55-.02), (.026, .026, .030), R, 1.1)
+    home.bundle(M, (.16, -.20, .02), (.10, -.115, .74), .040, R, 2, 6, 8)       # a sheaf of the year's reed, tied against its back
+    for i, (x, y) in enumerate(((-.42, .10), (-.36, .33), (-.16, .47), (.08, .50), (.31, .37), (.43, .10), (.36, -.20), (-.33, -.22))):
+        stone(M, (x, y, -.08), (R.uniform(.19, .29), R.uniform(.17, .25), R.uniform(.15, .22)), R, R.uniform(.7, .95))
+    M.solid((0, .0, .6), (.35, .45, 1.3))
     return M
 
 

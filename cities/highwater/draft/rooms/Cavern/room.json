@@ -485,7 +485,7 @@
    "role": "store",
    "position": [
     -1.4,
-    5.22,
+    5.2,
     0.44,
     3.1416
    ],
@@ -497,11 +497,43 @@
    "built": false
   },
   {
+   "id": "mending",
+   "role": "seat",
+   "position": [
+    -0.67,
+    2.02,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.52,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "stores",
+   "role": "store",
+   "position": [
+    1.12,
+    5.22,
+    0.44,
+    3.1416
+   ],
+   "extent": [
+    0.96,
+    0.56,
+    1.65
+   ],
+   "built": false
+  },
+  {
    "id": "wood",
    "role": "store",
    "position": [
     2.05,
-    5.15,
+    5.16,
     0.44,
     1.5708
    ],
@@ -889,6 +921,20 @@
    "section": "highwater/Cavern"
   },
   {
+   "id": "highwater/10ee271a288698ae",
+   "mesh": "ARGHigCaveStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
    "id": "highwater/e8cefaad187c995b",
    "mesh": "ARGHigCaveStalks",
    "type": "STAT",
@@ -974,10 +1020,10 @@
   }
  ],
  "cost": {
-  "triangles": 17768,
-  "draws": 16,
-  "placed": 9,
-  "models": 9,
-  "solids": 3612
+  "triangles": 94404,
+  "draws": 18,
+  "placed": 10,
+  "models": 10,
+  "solids": 3853
  }
 }

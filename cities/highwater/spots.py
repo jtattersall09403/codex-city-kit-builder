@@ -34,7 +34,7 @@ def rows():
     q = leaves.rim(9, leaves.LEAN[9][0]-9)
     hank = (q[0]+.13*math.cos(a), q[1]+.13*math.sin(a), q[2]-.10)
     put("thing.mn02.sithis-beard", "thing", hank, (hank[0]+math.cos(a), hank[1]+math.sin(a)), "the one hank that is picked: the held grey moss, hung by its top from the low rim in the gap of the curtain")
-    c1 = low(2., 2.)
+    c1 = low(2., 2.8)
     put("npc.mn02.crocodile-1", "beast", c1, low(9, 3), "main quest 2: in the shallows by the low rim, its back to the rim")
     c2 = low(6., .2)
     put("npc.mn02.crocodile-2", "beast", c2, (c2[0]+5, c2[1]), "main quest 2: further out, looking east")

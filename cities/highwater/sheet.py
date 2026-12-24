@@ -4,7 +4,7 @@ HigLeaf   the leaf from above: four panes across, a rib on each quarter, side ve
 HigLeafB  four panes more. HigRim: the edge turned up, three rows of 4 m.
 HigUnder  the leaf from below: dark red skin, raised veins; its glow is the sun through the skin. 4 m, tiles both ways.
 HigHorn   rows 3 m long (stock.ROWS): the stalk's banded skin, a rib's side, the lip of a rim, a pale vein.
-HigPetal  three long cells (flower.CELL): a petal from inside, from outside, and a green one. The glow is the lamp through it.
+HigPetal  a petal from inside, whole. HigPetalB: from outside, and a green one (flower.CELL). The glow is the lamp through it.
 HigMoss   eight hanging locks of grey moss, cut out.
 HigRock   bedded stone that water has been at, the beds level (along u). 4 m, tiles both ways.
 """
@@ -69,7 +69,7 @@ def top(seed=11):
             dd, oo, ww = d[on], out[on], wy[on]
             S, V = np.zeros(dd.shape, "f4"), np.zeros(dd.shape, "f4")
             for k in range(m):
-                line = at[k]+climb[k]*(dd*2)**bow[k]+.040*ww
+                line = at[k]+climb[k]*(dd*2)**bow[k]+.014*ww
                 for off, w in ((0., 1.), (.22*g.uniform(.6, 1.4), .6)):            # the vein, and a branch that parts from it half way
                     q = np.abs((oo-line-(off*np.clip((dd-.17)/.33, 0, 1) if off else 0)+LONG/2) % LONG-LONG/2)
                     here = 1-ease(dd, end[k]-.22, end[k])
@@ -217,45 +217,66 @@ def horn(seed=51):
     return C, h, s, 3., None, None
 
 
-def petal(seed=71):
-    """Old paper: a strong middle vein, veins that fork from the foot and run together at the tip, fine cross threads, folds, a brown torn edge."""
+def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420, .290, .200), 9),), lamps=((.80, .42, .40),)):
+    """Old paper: a strong middle vein, veins that fork from the foot and run together at the tip with cross threads between, long folds, bruises, a brown edge that has
+    split. cells: from, to, its paper, its foot, its tip, how many veins to a side."""
     y, x = np.mgrid[0:N, 0:N].astype("f4")/N
     t = 1-y                          # 0 at a petal's foot
     C, h, G = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N, 3), "f4")
     fine = .5*noise(seed, 8, 300, .7)
     crease = noise(seed+1, 4, 60, 1.1)
     big = noise(seed+3, 2, 12, 1.4)
-    paper, _, _ = net(seed+11, 34, .010)
-    thread = 1-ease(paper, 0, .22)
-    for k, (x0, x1, base, foot, tip, n) in enumerate(((0., .4, A(.690, .585, .480), A(.520, .330, .270), A(.420, .290, .200), 5), (.4, .8, A(.610, .490, .390), A(.300, .235, .125), A(.330, .215, .135), 5), (.8, 1., A(.235, .205, .095), A(.170, .150, .060), A(.210, .120, .070), 4))):
+    long = noise(seed+4, 4, 90, .9, stretch=6.)                      # folds and fibres that run from foot to tip
+    paper, _, _ = net(seed+11, 40, .003)
+    thread = 1-ease(paper, 0, .20)
+    for k, (x0, x1, base, foot, tip, n) in enumerate(cells):
+        g = np.random.default_rng(seed+k)
         on = (x >= x0) & (x < x1)
         u = (x-x0)/(x1-x0)*2-1
         form = np.interp(t, (0, .15, .36, .55, .74, .90, 1.), (.62, .80, 1., 1., .95, .80, .55)).astype("f4")
-        a = np.abs(u/form)+.010*crease                              # 0 the middle, 1 the edge: the veins bow out and close again
-        vein = np.zeros((N, N), "f4")
-        for i in range(1, n+1):
-            at = i/(n+.6)
-            vein = np.maximum(vein, np.exp(-((a-at)/(.011*(1.15-.6*t)))**2))
-            fork = at-.5/(n+.6)*ease(t, .22+.05*(i % 3), .62)          # and a branch that leaves it on its way up
-            vein = np.maximum(vein, .75*np.exp(-((a-fork)/.008)**2)*ease(t, .24, .34))
-        mid = np.exp(-(a/(.040*(1.1-.7*t)))**2)
-        c = mix(np.broadcast_to(base, (N, N, 3)), foot, ease(.34-t+.05*big, 0, .34))
-        c = mix(c, tip, .85*ease(t+.05*big+.04*crease, .74, 1.02))
-        c = c*(1+.06*fine+.10*crease)[..., None]
-        c = mix(c, c*A(.80, .70, .62), .30*thread)
-        c = mix(c, c*A(.62, .44, .38), .75*vein)
+        q = u/form+.010*big+.0015*crease                              # 0 the middle, 1 and -1 the edges: the veins bow out and close again
+        a = np.abs(q)
+        vein, dip = np.zeros((N, N), "f4"), np.full((N, N), 9., "f4")
+        for s_ in (-1, 1):
+            for i in range(1, n+1):
+                at = (i+g.uniform(-.28, .28))/(n+.6)
+                wide = g.uniform(.6, 1.15)*2.2/n
+                w = at+.010*np.sin(t*g.uniform(5, 11)+g.uniform(0, 6))
+                part = g.uniform(.12, .55)
+                lines = [(w, 1.)]
+                for _ in range(g.integers(1, 3)):                    # branches that leave it on its way up
+                    lines.append((w+g.choice((-1, 1))*.55/(n+.6)*ease(t, part, part+g.uniform(.25, .45)), .7))
+                    part = g.uniform(.3, .75)
+                for l, p in lines:
+                    d = np.abs(s_*q-l)
+                    v = np.exp(-(d/(.050*wide*p*(1.15-.6*t)))**2)*p
+                    vein = np.maximum(vein, v)
+                    dip = np.minimum(dip, d*n)
+        mid = np.exp(-(a/(.030*(1.1-.7*t)))**2)
+        puff = ease(dip, 0, .45)
+        c = mix(np.broadcast_to(A(*base), (N, N, 3)), A(*foot), ease(.34-t+.05*big, 0, .34))
+        c = mix(c, A(*tip), .85*ease(t+.05*big+.04*crease, .74, 1.02))
+        c = c*(1+.04*fine+.035*crease+.045*long)[..., None]
+        c = mix(c, c*A(.84, .74, .68), .8*(1-puff))
+        c = mix(c, c*A(.80, .70, .62), .22*thread)
+        c = mix(c, c*A(.58, .40, .34), .55*vein)
         c = mix(c, c*A(.55, .38, .32), .80*mid)
-        stain = ease(noise(seed+7, 3, 40, 1.2), 1.2, 2.2)
-        c = mix(c, A(.260, .160, .085), .55*stain)
-        edge = ease(np.abs(u)+.05*crease+.02*fine, .84, 1.)
-        c = mix(c, A(.230, .130, .070), .8*edge)
-        hh = .010*vein+.020*mid+.0016*thread+.0006*fine+.008*crease
-        light = (.55+.45*ease(t, 0, .5))*(1-.45*vein)*(1-.75*mid)*(1-.12*thread)*(1-.5*stain)*(1-.35*edge)*(1+.10*crease)
-        lamp = {0: A(.80, .42, .40), 1: A(.72, .30, .32), 2: A(.08, .05, .02)}[k]
-        C[on], h[on], G[on] = c[on], hh[on], (light[..., None]*lamp)[on]
+        bruise = ease(noise(seed+7+k, 2, 60, 1.35, stretch=2.2), .9, 2.6)
+        ring = ease(bruise, 0., .4)*(1-ease(bruise, .4, 1.))
+        c = mix(c, A(.330, .200, .130), .60*bruise)
+        c = mix(c, A(.200, .110, .070), .22*ring)
+        edge = ease(np.abs(u)+.05*crease+.02*fine, .86, 1.)
+        c = mix(c, A(.230, .130, .070), .85*edge)
+        hh = .009*vein+.020*mid+.012*puff+.0010*thread+.0004*fine+.003*crease+.003*long
+        light = (.55+.45*ease(t, 0, .5))*(1-.45*vein)*(1-.75*mid)*(1-.10*thread)*(1-.5*bruise)*(1-.35*edge)*(.86+.14*puff)*(1+.03*long)
+        C[on], h[on], G[on] = c[on], hh[on], (light[..., None]*A(*lamps[k]))[on]
     s = np.full((N, N), .10, "f4")
-    C, h, s = develop(C.clip(0, 1), h.astype("f4"), s, 4., "plaster", .5)
+    C, h, s = develop(C.clip(0, 1), h.astype("f4"), s, 4., "plaster", .55)
     return C, h, s, 4., None, G.clip(0, 1)
+
+
+def petal_back():
+    return petal(171, ((0., .74, (.610, .490, .390), (.300, .235, .125), (.330, .215, .135), 8), (.74, 1., (.235, .205, .095), (.170, .150, .060), (.210, .120, .070), 5)), ((.72, .30, .32), (.08, .05, .02)))
 
 
 def moss(seed=9):
@@ -323,27 +344,28 @@ def rock(seed=91):
 
     def chips(q, n, lean, wide):
         """A face broken into flat pieces, each leaning its own way; and how near its edge a point lies."""
-        a, own, m = net(q, n, .0035)
+        a, own, m = net(q, n, .006)
         r = np.random.default_rng(q)
         P = np.random.default_rng(q).random((m, 2))
         dx, dy = (x-P[own, 0]+.5) % 1-.5, (y-P[own, 1]+.5) % 1-.5
         t = r.normal(0, lean, (m, 2))
         return blur(((dx*t[own, 0]+dy*t[own, 1])*4+r.normal(0, lean*.10, m)[own]).astype("f4"), wide), a
-    f1, a1 = chips(seed+12, 6, .13, 9.)
-    f2, a2 = chips(seed+13, 17, .12, 4.)
+    f1, a1 = chips(seed+12, 5, .10, 9.)
+    f2, a2 = chips(seed+13, 17, .11, 5.)
+    f1, f2 = f1*(.45+.55*ease(noise(seed+31, 2, 10, 1.3), -.6, .9)), f2*ease(noise(seed+32, 2, 14, 1.2), -.1, 1.2)          # broken here, worn smooth there
     pit = ease(noise(seed+17, 50, 300, .6), 1.9, 2.8)
-    h = f1+.55*f2+.010*big+.004*mid-.003*pit+.0060*hd
+    h = f1+.55*f2+.012*big+.003*mid-.004*pit+.0060*hd
     worn = cavity(h.astype("f4"), 10)
     C = mix(A(.150, .143, .124), A(.212, .200, .168), ease(big+.7*mid, -1.6, 1.7))
     C = C*np.clip(1+.60*(det-1), .6, 1.5)[..., None]
-    C = mix(C, A(.285, .270, .224), .30*ease(worn, .50, 1.))
-    C = mix(C, A(.075, .072, .062), .40*ease(-worn, .35, .95))
+    C = mix(C, A(.285, .270, .224), .20*ease(worn, .45, 1.))
+    C = mix(C, A(.075, .072, .062), .26*ease(-worn, .35, .95))
     C = mix(C, A(.070, .067, .058), .45*pit)
     C = mix(C, A(.088, .098, .060), .38*ease(noise(seed+8, 2, 22, 1.2), .5, 2.))
     C = mix(C, A(.205, .130, .074), .34*ease(noise(seed+9, 3, 24, 1.2), 1.0, 2.2))
     s = np.clip(.42+.18*ease(big, -1, 1.2)-.2*pit, .04, 1)
-    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .55)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .42)
     return C, h, s, 4., None, None
 
 
-OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigMoss=moss, HigRock=rock)
+OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigPetalB=petal_back, HigMoss=moss, HigRock=rock)

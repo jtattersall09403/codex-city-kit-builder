@@ -103,7 +103,7 @@ def carved():
     tone = tone*(1+.10*sculpt.noise(V[None], 31, 2.4, 2)[0])
     zz = V[:, 2]
     inner = V[:, 0] < SPLIT
-    k = np.interp(zz, [-4.5, -.5, .02, .22, .50, .95, 1.5, 9., 12.], [.34, .36, .38, .46, .74, 1.06, 1., .92, .72])        # black where it is under water, dark and wet over it, then the pale line of the old level
+    k = np.interp(zz, [-4.5, -.5, .02, .22, .50, .95, 1.5, 9., 12.], [.30, .30, .26, .34, .66, 1.08, 1., .92, .72])        # black where it is under water, dark and wet over it, then the pale line of the old level
     k = np.where((V[:, 0] < -24.5) & (np.abs(V[:, 1]) < 9) & (zz > .3), np.maximum(k, .92), k)
     foot = np.interp(cKDTree(way[:, :2]).query(V[:, :2])[0], [0, 1.], [.80, 1.])
     col = (tone*np.where(inner, .92*foot, k))[:, None]*np.array([.98, 1., 1.0])
@@ -139,13 +139,13 @@ def stones():
         x, y = [(q-abs(R.gauss(0, 1.5))-.2)*f(a) for f in (math.cos, math.sin)]
         if x > -21 or abs(y) < 2.6 or float(bed(x, y)) < -.35:
             continue
-        spots.append((x, y, float(bed(x, y)), min(.62, .13+abs(R.gauss(0, .16)))))
+        spots.append((x, y, float(bed(x, y)), min(1.0, .18+abs(R.gauss(0, .26)))))
     for x, y, z, r, t in SHORE[:6]:
         for _ in range(9):
             a, d = R.uniform(0, 6.28), R.uniform(1.0, 1.7)
             u, v = x+r[0]*d*math.cos(a), y+r[1]*d*math.sin(a)
             if abs(v) > 2.6:
-                spots.append((u, v, float(bed(u, v)), R.uniform(.12, .40)))
+                spots.append((u, v, float(bed(u, v)), R.uniform(.18, .62)))
     V, T, _ = carved()                       # each lies on the rock as it was cut
     from scipy.spatial import cKDTree
     V = V[(V[:, 2] < 1.9) & (V[:, 0] < -12)]

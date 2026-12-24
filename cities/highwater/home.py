@@ -8,8 +8,9 @@ import math
 
 import numpy as np
 
-from stock import FIBRE, HORN, HORNS, ROPE, mesh, pole, rand, unit
+from stock import FIBRE, HORN, HORNS, ROPE, mat, mesh, pole, rand, spike, unit
 from lite import craft
+from sheets import fibre
 
 BASE, SIZE, KEEL = "ArgoniaOwn.esp:00C014", .85, .64
 LONG, BEAM = 5.0*SIZE, 1.8*SIZE
@@ -20,7 +21,6 @@ POST, RIDGE, EAVE = 1.98, 3.55, 2.05
 
 
 def fibre_rows():
-    from sheets import fibre
     return fibre.rows()
 
 
@@ -39,41 +39,69 @@ def spots(face):
             ("home.lantern", "light", *on(LANTERN), a, "a lantern hung from the front end of the tilt's ridge")]
 
 
-def bundle(M, a, b, r, R, ties=3):
-    """A bundle of reeds, tied: a soft thick roll."""
+def bundle(M, a, b, r, R, ties=3, fine=12, frays=20):
+    """A bundle of reeds tied by hand: it bends, it lies flat where it rests, each tie bites in at its own place and the reeds swell between; the ends are cut uneven,
+    some reeds have slipped, some are broken over."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     f, x, y = craft.frame(a, b)
-    from sheets import fibre
+    if y[2] < 0:
+        x, y = -x, -y
     v0, v1 = fibre.rows()["reed"]
     L = np.linalg.norm(b-a)
-    s = np.array([0, .04, .28, .5, .72, .96, 1.])
-    q = r*np.array([.62, .95, .86, 1.04, .88, .97, .60])
-    A = np.linspace(0, math.tau, 9)
-    P = np.array([[a+(b-a)*t+(x*math.cos(k)+y*.82*math.sin(k))*w for k in A] for t, w in zip(s, q)])
-    UV = np.stack(np.broadcast_arrays((s*L/2+R.random())[:, None], 1-(v0+(v1-v0)*(.04+.92*np.abs((np.linspace(0, 2, 9)) % 2-1)))[None]), -1)
-    M.grid(FIBRE, P, UV, R.uniform(.72, .95), True, flip=True)
-    for k, t in ((0, .55), (-1, .7)):       # the cut ends of the reeds
-        q = P[k, :-1]
-        c = q.mean(0)+(f if k else -f)*.02
-        for i in range(8):
-            z = [c, q[i], q[(i+1) % 8]]
-            if np.cross(z[1]-z[0], z[2]-z[0]) @ (f if k else -f) < 0:
-                z = z[::-1]
-            M.tris(FIBRE, z, [(.02*j, 1-(v0+.01+.02*(j % 2))) for j in range(3)], t)
-    for t in np.linspace(.2, .8, ties):
-        craft.turns(M, a+(b-a)*t, f, r*1.55, r*1.35, 2, .016, ROPE)
+    at = sorted(np.clip((i+.5)/ties+R.uniform(-.09, .09), .12, .88) for i in range(ties))
+    s = [0., .05]
+    for k, t in enumerate(at):
+        s += [t-.035, t, t+.035]
+        if k+1 < len(at):
+            s.append((t+at[k+1])/2)
+    s = np.array(sorted({*s, .95, 1.}))
+    bite = [R.uniform(.70, .84) for _ in at]
+    q = np.array([min([1.06]+[w+(1.06-w)*min(1, abs(t-c)/.10)**.7 for c, w in zip(at, bite)]) for t in s])
+    q[0], q[-1] = q[1]*R.uniform(.80, 1.05), q[-2]*R.uniform(.80, 1.05)
+    A = np.linspace(0, math.tau, fine+1)
+    ph = [R.uniform(0, 6) for _ in range(4)]
+    lump = lambda t, k: 1+.055*math.sin(3*k+ph[0]+t*3)+.045*math.sin(5*k+ph[1]-t*4)
+    bow, lift = R.uniform(-.10, .10)*r*3, R.uniform(-.02, .08)
+    mid = np.array([a+(b-a)*t+x*bow*math.sin(math.pi*t)+y*lift*(2*t-1)**2 for t in s])
+    P = np.array([[m+(x*math.cos(k)*1.05+y*max(math.sin(k), -.62)*.90)*r*w*lump(t, k) for k in A] for m, t, w in zip(mid, s, q)])
+    turn = R.uniform(-.5, .5)          # the reeds do not lie quite straight
+    UV = np.stack([np.broadcast_to((s*L/2+R.random())[:, None], P.shape[:2]), np.array([[1-(v0+(v1-v0)*(.04+.92*abs((j/fine*2+turn*t) % 2-1))) for j in range(fine+1)] for t in s])], -1)
+    c = R.uniform(.70, .98)*np.array([1., R.uniform(.93, 1.), R.uniform(.82, 1.)])
+    C = np.array([[c*(.72+.28*min(1, max(0, .75+math.sin(k)*.5)))*(.62+.38*min(1, min(abs(t-z) for z in at)/.05)) for k in A] for t in s])
+    M.grid(FIBRE, P, UV, C, True, flip=np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-mid[0]) < 0)
+    for k, e in ((0, -f), (-1, f)):       # its end: a hollow face of cut reeds, and those that stand out of it
+        ring = P[k, :-1]
+        o = mid[k]-e*.03
+        for i in range(fine):
+            z = [o, ring[i], ring[(i+1) % fine]]
+            if np.cross(z[1]-z[0], z[2]-z[0]) @ e < 0:
+                z = [z[0], z[2], z[1]]
+            M.tris(FIBRE, z, [(.02*j, 1-(v0+.01+.02*(j % 2))) for j in range(3)], .42)
+        for _ in range(frays//2):
+            t, w = R.uniform(0, math.tau), math.sqrt(R.uniform(.05, 1.))
+            p = mid[k]+(x*math.cos(t)+y*max(math.sin(t), -.6)*.9)*r*q[k]*w*.94
+            g, h = R.uniform(v0+.01, v1-.03), R.random()
+            tip = p+e*R.uniform(.05, .20)+(x*math.cos(t)+y*math.sin(t))*R.uniform(0, .07)*w-np.array([0, 0, R.uniform(0, .04)])
+            spike(M, p-e*.04, tip, R.uniform(.010, .017), [(h, 1-g), (h, 1-g-.015), (h+.10, 1-g)], c*R.uniform(.7, 1.1))
+    for t, w in zip(at, bite):
+        m = a+(b-a)*t+x*bow*math.sin(math.pi*t)+y*(lift*(2*t-1)**2+.13*r*w)
+        n = R.choice((2, 3))
+        craft.turns(M, m, f+x*R.uniform(-.10, .10), 2.16*r*w, 1.62*r*w, n, .013, ROPE)
+        if frays > 8:                         # the knot, and its two ends
+            k0 = m+y*.80*r*w+x*R.uniform(-.4, .4)*r
+            for d in (-1, 1):
+                craft.rope(M, [k0, k0+x*d*.05+y*.03, k0+x*d*R.uniform(.08, .13)+f*R.uniform(-.05, .05)+y*.004], .009, ROPE, sides=3)
     return M
 
 
 def pieces():
-    from sheets import fibre
     M, R = mesh.Mesh(), rand("highwater boat")
     # reed bundles across under the keel's sides, where a hull would roll
     for x in (-2.9, -1.0, .9, 2.8):
         w = 1.32 if abs(x) < 2 else 1.0
         for s in (-1, 1):
-            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2)
-            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 2)
+            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 8, 8)
+            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 2, 8, 8)
     # the tilt: four poles on the leaf, a ridge, two eaves, mats over them
     x0, x1 = -LONG-.15, -.95
     for x in (x0, x1):
@@ -88,31 +116,30 @@ def pieces():
     e = POST*(1-(EAVE/ (RIDGE+.1)))+.10
     for s in (-1, 1):
         pole(M, (x0-.22, s*(e+.06), EAVE), (x1+.22, s*(e+.06), EAVE+.02), .036, R, 5)
-    v0, v1 = fibre.rows()["mat"]
-    n, m = 8, 4
-    X = np.linspace(x0-.16, x1+.16, n+1)
+    slope = lambda s, t: np.array([0, s*t*(e+.06), RIDGE+.07-(RIDGE-EAVE+.02)*t])
     for s in (-1, 1):
-        t = np.linspace(0, 1, m+1)
-        dip = .07*np.sin(np.pi*t)
-        P = np.array([[(x+.03*math.sin(i*2.1+k), s*(k/m*(e+.34)), RIDGE+.10-(RIDGE-EAVE+.30)*k/m-dip[k]*(1+.5*math.sin(i*1.3))-(.05*(i % 2) if k == m else 0)) for i, x in enumerate(X)] for k in range(m+1)])
-        L = 2.1
-        UV = np.array([[((x-x0)/2, 1-(v0+(v1-v0)*min(1, max(0, (k/m*L*1.0) % 1.0001 if k < m else 1.)))) for x in X] for k in range(m+1)])
-        UV = np.array([[((x-x0)/2.*1.0, 1-(v0+(v1-v0)*(.02+.96*abs((k/m*2) % 2-1)))) for x in X] for k in range(m+1)])
-        skin = []
-        for up in (0, 1):
-            Q = P-up*.040*unit(np.array([0, s*(RIDGE-EAVE+.30), e+.34]))       # inward from the slope, not straight down: on a steep mat the two would cross
-            Q[0, :, 1] = 0.             # at the ridge the two sides meet
-            skin.append(Q)
-            M.grid(FIBRE, Q, UV, .66 if up else .92, True, flip=(s > 0) == bool(up))
-        A, B = skin                  # the hem: the mat's edge, a hand's turn of reed that closes it at both ends and along the eave
-        edge = [(k, 0) for k in range(m+1)]+[(m, i) for i in range(1, n+1)]+[(k, n) for k in range(m-1, -1, -1)]
-        mid = A.reshape(-1, 3).mean(0)
-        for a, b in zip(edge, edge[1:]):
-            q = [A[a], A[b], B[b], B[a]]
-            uv = [(0, 1-v0-.01), (.2, 1-v0-.01), (.2, 1-v0-.03), (0, 1-v0-.03)]
-            if np.cross(q[1]-q[0], q[2]-q[0]) @ (q[0]+q[1]-2*mid) < 0:
-                q, uv = q[::-1], uv[::-1]
-            M.quad(FIBRE, *q, uv, .75)
+        for x in np.linspace(x0+.95, x1-.95, 2):       # rafters between, thin and not straight
+            pole(M, (x+R.uniform(-.1, .1), 0, RIDGE+.05), np.array([x, 0, 0])+slope(s, 1.10), .030, R, 5)
+        span = np.linspace(x0-.16, x1+.16, 4)
+        for i in range(3):                         # three mats to a side, each lapped over the next, each with its own sag
+            a_, b_ = span[i]-.09, span[i+1]+.09
+            over, long = .050+.030*(i != 1), R.uniform(1.10, 1.24)
+            deep, lean = R.uniform(.09, .15), R.uniform(-.05, .05)
+            P = []
+            for k, t in enumerate(np.linspace(0, long, 7)):
+                row = []
+                for x in np.linspace(0, 1, 7):
+                    p = slope(s, t)+(a_+(b_-a_)*x+lean*t, 0, over)
+                    p[2] -= deep*math.sin(math.pi*min(1, t))*math.sin(math.pi*x)+max(0, t-1)*.22*(1+.7*math.sin(x*9+i))
+                    if k == 0:
+                        p[1] = s*.012
+                    row.append(p)
+                P.append(row)
+            mat(M, P, (0, s*.5, 1.), R, .036, R.uniform(.80, 1.)*np.array([1., .97, R.uniform(.82, .96)]), .17)
+            for x in (a_+.14, b_-.14):              # tied down to the pole at the eave
+                craft.turns(M, (x, s*(e+.06), EAVE+.035), (1., 0, 0), .10, .14, 2, .011, ROPE)
+                q = np.array([x, s*(e+.13), EAVE-.02])
+                craft.rope(M, [q, q+(.02, s*.02, -.12), q+(R.uniform(-.04, .04), s*.01, -R.uniform(.2, .34))], .008, ROPE, sides=3)
     for x in (x0, x1):
         for s in (-1, 1):
             craft.turns(M, (x, s*(e+.06), EAVE+.02), (1., 0, 0), .085, .09, 3, .012, ROPE)

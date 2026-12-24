@@ -3,143 +3,143 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf1.nif",
   "sig": "STAT",
   "obnd": [
-   -642,
-   -632,
-   -39,
-   638,
-   652,
-   85
+   -649,
+   -630,
+   -49,
+   650,
+   660,
+   88
   ]
  },
  "ARGHigLeaf2": {
   "model": "Argonia\\Highwater\\ARGHigLeaf2.nif",
   "sig": "STAT",
   "obnd": [
-   -617,
-   -556,
-   -374,
-   616,
-   555,
-   66
+   -634,
+   -553,
+   -378,
+   615,
+   571,
+   78
   ]
  },
  "ARGHigTreads2": {
   "model": "Argonia\\Highwater\\ARGHigTreads2.nif",
   "sig": "STAT",
   "obnd": [
-   -114,
+   -116,
    -484,
    -365,
-   115,
-   518,
-   17
+   110,
+   517,
+   16
   ]
  },
  "ARGHigLeaf3": {
   "model": "Argonia\\Highwater\\ARGHigLeaf3.nif",
   "sig": "STAT",
   "obnd": [
-   -614,
-   -638,
-   -39,
-   618,
-   628,
-   84
+   -622,
+   -650,
+   -50,
+   627,
+   637,
+   85
   ]
  },
  "ARGHigLeaf4": {
   "model": "Argonia\\Highwater\\ARGHigLeaf4.nif",
   "sig": "STAT",
   "obnd": [
-   -630,
-   -639,
-   -74,
-   625,
-   719,
-   88
+   -638,
+   -645,
+   -77,
+   635,
+   716,
+   87
   ]
  },
  "ARGHigLeaf5": {
   "model": "Argonia\\Highwater\\ARGHigLeaf5.nif",
   "sig": "STAT",
   "obnd": [
-   -588,
+   -604,
    -598,
-   -41,
-   602,
-   593,
-   79
+   -54,
+   614,
+   599,
+   87
   ]
  },
  "ARGHigLeaf6": {
   "model": "Argonia\\Highwater\\ARGHigLeaf6.nif",
   "sig": "STAT",
   "obnd": [
-   -584,
-   -589,
-   -39,
-   575,
-   577,
-   81
+   -598,
+   -601,
+   -50,
+   590,
+   585,
+   85
   ]
  },
  "ARGHigLeaf7": {
   "model": "Argonia\\Highwater\\ARGHigLeaf7.nif",
   "sig": "STAT",
   "obnd": [
-   -609,
-   -608,
-   -39,
-   614,
-   639,
-   81
+   -626,
+   -614,
+   -53,
+   615,
+   648,
+   85
   ]
  },
  "ARGHigLeaf8": {
   "model": "Argonia\\Highwater\\ARGHigLeaf8.nif",
   "sig": "STAT",
   "obnd": [
-   -582,
-   -574,
-   -39,
-   585,
-   565,
-   87
+   -601,
+   -577,
+   -51,
+   586,
+   570,
+   86
   ]
  },
  "ARGHigLeaf9": {
   "model": "Argonia\\Highwater\\ARGHigLeaf9.nif",
   "sig": "STAT",
   "obnd": [
-   -553,
-   -564,
-   -338,
-   581,
-   568,
-   63
+   -560,
+   -561,
+   -342,
+   571,
+   566,
+   62
   ]
  },
  "ARGHigTreads9": {
   "model": "Argonia\\Highwater\\ARGHigTreads9.nif",
   "sig": "STAT",
   "obnd": [
-   -430,
-   -294,
-   -312,
-   414,
-   290,
-   -24
+   -431,
+   -297,
+   -313,
+   412,
+   286,
+   -25
   ]
  },
  "ARGHigStalk1": {
   "model": "Argonia\\Highwater\\ARGHigStalk1.nif",
   "sig": "STAT",
   "obnd": [
-   -148,
-   -68,
-   -552,
-   83,
-   153,
+   -213,
+   -73,
+   -569,
+   82,
+   224,
    -9
   ]
  },
@@ -147,11 +147,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk3.nif",
   "sig": "STAT",
   "obnd": [
-   -74,
-   -102,
-   -589,
-   216,
-   88,
+   -76,
+   -219,
+   -603,
+   262,
+   89,
    -9
   ]
  },
@@ -159,11 +159,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk4.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
-   -133,
-   -387,
-   98,
-   51,
+   -115,
+   -199,
+   -394,
+   157,
+   64,
    -9
   ]
  },
@@ -171,11 +171,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk5.nif",
   "sig": "STAT",
   "obnd": [
-   -205,
-   -107,
-   -388,
+   -276,
+   -187,
+   -401,
    61,
-   82,
+   85,
    -9
   ]
  },
@@ -183,11 +183,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk6.nif",
   "sig": "STAT",
   "obnd": [
-   -76,
-   -54,
-   -433,
-   161,
-   189,
+   -79,
+   -63,
+   -442,
+   197,
+   280,
    -9
   ]
  },
@@ -195,11 +195,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk7.nif",
   "sig": "STAT",
   "obnd": [
-   -213,
+   -257,
    -104,
-   -489,
-   59,
-   86,
+   -502,
+   70,
+   140,
    -9
   ]
  },
@@ -207,11 +207,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk8.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
-   -78,
-   -584,
-   157,
-   166,
+   -58,
+   -81,
+   -596,
+   220,
+   255,
    -9
   ]
  },
@@ -219,24 +219,24 @@
   "model": "Argonia\\Highwater\\ARGHigStalk2.nif",
   "sig": "STAT",
   "obnd": [
-   -160,
-   -294,
-   -559,
-   177,
-   49,
-   -156
+   -236,
+   -368,
+   -574,
+   178,
+   61,
+   -153
   ]
  },
  "ARGHigStalk9": {
   "model": "Argonia\\Highwater\\ARGHigStalk9.nif",
   "sig": "STAT",
   "obnd": [
-   -270,
-   -52,
-   -583,
-   111,
-   196,
-   -170
+   -366,
+   -66,
+   -593,
+   114,
+   221,
+   -161
   ]
  },
  "ARGHigMoss9": {
@@ -339,19 +339,19 @@
   "model": "Argonia\\Highwater\\ARGHigFlower.nif",
   "sig": "STAT",
   "obnd": [
-   -414,
-   -412,
-   -6,
-   402,
-   446,
-   506
+   -483,
+   -489,
+   -7,
+   476,
+   471,
+   512
   ]
  },
  "ARGHigBoatBed": {
   "model": "Argonia\\Highwater\\ARGHigBoatBed.nif",
   "sig": "STAT",
   "obnd": [
-   -329,
+   -331,
    -172,
    -4,
    399,
@@ -376,10 +376,10 @@
   "sig": "STAT",
   "obnd": [
    -87,
-   -46,
+   -55,
    -1,
    87,
-   46,
+   51,
    162
   ]
  },
@@ -411,11 +411,11 @@
   "model": "Argonia\\Highwater\\ARGHigBundles.nif",
   "sig": "STAT",
   "obnd": [
-   -68,
-   -48,
-   -1,
-   68,
-   50,
+   -86,
+   -78,
+   0,
+   103,
+   91,
    50
   ]
  },
@@ -435,23 +435,23 @@
   "model": "Argonia\\Highwater\\ARGHigShrinePost.nif",
   "sig": "STAT",
   "obnd": [
-   -38,
-   -5,
-   -29,
+   -41,
+   -22,
+   -28,
    38,
-   41,
-   114
+   43,
+   123
   ]
  },
  "ARGHigHole": {
   "model": "Argonia\\Highwater\\ARGHigHole.nif",
   "sig": "STAT",
   "obnd": [
-   -451,
-   -140,
-   -158,
-   189,
-   374,
+   -460,
+   -145,
+   -97,
+   264,
+   377,
    257
   ]
  },
@@ -459,72 +459,84 @@
   "model": "Argonia\\Highwater\\ARGHigHoleDark.nif",
   "sig": "DOOR",
   "obnd": [
-   -301,
-   146,
-   -53,
-   -238,
-   319,
-   110
+   -324,
+   123,
+   -95,
+   -218,
+   337,
+   144
   ]
  },
  "ARGHigCaveThroat": {
   "model": "Argonia\\Highwater\\ARGHigCaveThroat.nif",
   "sig": "STAT",
   "obnd": [
-   -3112,
-   -336,
-   -62,
-   -2065,
-   716,
-   721
+   -3118,
+   -264,
+   -22,
+   -2185,
+   819,
+   757
   ]
  },
  "ARGHigCaveDark": {
   "model": "Argonia\\Highwater\\ARGHigCaveDark.nif",
   "sig": "DOOR",
   "obnd": [
-   -2710,
-   414,
-   542,
-   -2694,
-   629,
-   721
+   -2718,
+   319,
+   437,
+   -2689,
+   725,
+   802
   ]
  },
  "ARGHigCavern": {
   "model": "Argonia\\Highwater\\ARGHigCavern.nif",
   "sig": "STAT",
   "obnd": [
-   -2415,
-   -1764,
-   -304,
-   2710,
-   1764,
-   1000
+   -2290,
+   -1755,
+   -315,
+   2683,
+   1615,
+   950
+  ]
+ },
+ "ARGHigCaveStones": {
+  "model": "Argonia\\Highwater\\ARGHigCaveStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2305,
+   -1420,
+   -188,
+   2339,
+   1481,
+   130
   ]
  },
  "ARGHigCaveStalks": {
   "model": "Argonia\\Highwater\\ARGHigCaveStalks.nif",
   "sig": "STAT",
   "obnd": [
-   -1719,
+   -1747,
    -1066,
-   -364,
-   2021,
-   1145,
-   998
+   -382,
+   2022,
+   1150,
+   1002
   ]
  },
  "ARGHigCavePads": {
   "model": "Argonia\\Highwater\\ARGHigCavePads.nif",
   "sig": "STAT",
   "obnd": [
-   -1840,
-   -616,
-   -4,
-   1636,
+   -1843,
+   -623,
+   -7,
+   1618,
    817,
-   31
+   35
   ]
  },
  "ARGHigCaveLine": {
@@ -569,10 +581,10 @@
   "obnd": [
    -378,
    -215,
-   -14,
-   309,
+   -17,
+   308,
    596,
-   270
+   272
   ]
  }
 }
