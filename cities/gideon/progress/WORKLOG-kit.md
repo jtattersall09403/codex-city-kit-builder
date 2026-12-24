@@ -1,22 +1,23 @@
 # Gideon's kit: work log
 
-At 90 or over: 9. Under 90: 11. Furthest behind: the second look, the great halls' lamps, the pier and hatch of the South Watch.
+At 90 or over: 16. Under 90: 5. Furthest behind: the pier and hatch of the South Watch, its ground floor, the common below the castle. All three wait for a look with the game's own furniture in place.
 
 Per cent is against the 90 per cent level.
 
 | Item | Per cent | What is missing | Commit |
 |---|---:|---|---|
-| 7 Second look at everything | 5 | views along seven streets are set; not looked at yet | |
-| 5 Glass and candles of the great halls' lamps | 70 | the glass is `amber`, a material of its own; the rows' kinds are asked for on pull request 8 | |
-| 8 Watch: ground floor and terrace | 75 | a covered cargo made; the held pieces seen only as plain stand-ins | this one |
-| 8 Watch: pier, landing, lantern floor, hatch | 70 | held pieces only; must be laid beside what the game already has there | this one |
-| 8 Castle: common, yam beds, stair foot | 75 | held pieces only; the held pieces seen only as plain stand-ins | this one |
-| 8 Castle: the ward | 80 | a mat shelter, a stone sledge and a stone stack made; the held pieces seen only as plain stand-ins | this one |
-| Furniture: beds, seats and work places outdoors | 85 | no beds outdoors; every seat and work place is reached and used in the check | this one |
-| 4 Small banks | 85 | most were earth hidden inside retaining walls; the visible one is a wall. North Rise's coping is long and plain | this one |
-| 6d Repeated drips on the retaining walls | 80 | still seen as a rhythm on the long north wall | 17c7f97 |
-| 6b Heron plaque | 85 | carved again; not seen from the street since the last touch to its wings | 17c7f97 |
-| 6e, 6f, 6g Gate brick courses, blind arches, crossbar | 85 | cured; the blind arches not yet seen close from the street | 17c7f97 |
+| 8 Watch: pier, landing, lantern floor, hatch | 80 | held pieces only; must be laid beside what the game already has there, and looked at with the real models, which this side does not hold | this one |
+| 8 Watch: ground floor and terrace | 85 | not yet looked at with the real models of the held pieces | this one |
+| 8 Castle: common, yam beds, stair foot | 85 | held pieces only; the same look is owed | this one |
+| 8 Castle: the ward | 85 | the same look is owed | this one |
+| Cost, by docs/cost.md | 85 | all placements together 63.9 to 12.8 million triangles; 129 of 623 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
+| 7 Second look at everything | 90 | footway edges over lower yards, an open slot 12 m long beside North Rise and the plain coping cured; a hand-sized dark corner is left at the end of the slot, and streaks on the north wall still repeat | this one |
+| 5 Glass and candles of the great halls' lamps | 90 | the glass is a material of its own; the rooms' session writes the `kind` in its rows (pull request 8, 00:38) | 17c7f97 |
+| Furniture: beds, seats and work places outdoors | 90 | no beds outdoors; every seat and work place is reached and used in the check | this one |
+| 4 Small banks | 90 | North Rise's coping is now laid in single stones | this one |
+| 6d Repeated drips on the retaining walls | 90 | four bays in place of one; a faint rhythm on the long north wall | 17c7f97 |
+| 6b Heron plaque | 90 | carved again; it hangs indoors, not in a street | 17c7f97 |
+| 6e, 6f, 6g Gate brick courses, blind arches, crossbar | 90 | blind arches seen from Pilgrim Lane | 17c7f97 |
 | Check: every walked surface is solid | 90 | | 28f4fb3 |
 | Check: no bank where people walk | 90 | | 28f4fb3 |
 | 1 Windows that can be lit | 90 | | 17c7f97 |

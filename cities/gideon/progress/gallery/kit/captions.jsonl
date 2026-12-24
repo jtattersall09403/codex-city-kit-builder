@@ -18,13 +18,20 @@
 {"file": "governor-wall-after.jpg", "at": "kit (3, 4)", "title": "Governor's mansion, after", "note": "Patch upright and set in broken plaster, quarries leaded. The banner still hangs over the patch."}
 {"file": "windows-street-before.jpg", "at": "kit (-22, -38)", "title": "Windows on Blackwood Way, before", "note": "Plaster was blotched from edge to edge."}
 {"file": "windows-street-after.jpg", "at": "kit (-22, -38)", "title": "Windows on Blackwood Way, after", "note": "Gideon's own plaster: mostly sound, worn at the foot and under sills. The glass is a material of its own, set behind the bars."}
-{"file": "yard-giovesse-common-1.jpg", "at": "kit (114, 60)", "title": "The common below Castle Giovesse", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-giovesse-yams-1.jpg", "at": "kit (136, 64)", "title": "The yam beds", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-giovesse-stair-1.jpg", "at": "kit (125, 58)", "title": "Foot of the castle stair", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-giovesse-ward-1.jpg", "at": "kit (113, 79)", "title": "The ruined ward, the watcher's shelter", "note": "The mat shelter is made here. The desk, stool and chest under it are plain stand-ins for the game's own furniture."}
-{"file": "yard-giovesse-ward-2.jpg", "at": "kit (135, 73)", "title": "The ruined ward, stone made ready to move", "note": "The sledge, the stones on it and the stack behind are made here. The casks and sacks are plain stand-ins."}
-{"file": "yard-watch-pier-1.jpg", "at": "South Watch", "title": "The pier", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-watch-pier-3.jpg", "at": "South Watch", "title": "The landing", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-cargo-close.jpg", "at": "South Watch", "title": "Covered cargo on the terrace", "note": "Two crates and a cask under tied mats, made here. The cask and sacks beside it are plain stand-ins."}
-{"file": "yard-watch-lantern-1.jpg", "at": "South Watch", "title": "The broken lantern floor", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
-{"file": "yard-watch-hatch-1.jpg", "at": "South Watch", "title": "The hidden hatch", "note": "Where each thing stands. The furniture is drawn as plain stand-ins; the game's own models go in its place."}
+{"file": "rise-slot-before.jpg", "at": "kit (37, 4)", "title": "Beside North Rise, before", "note": "An open slot, 12 m long and up to 6 m deep, lay between the footway and the terrace wall."}
+{"file": "rise-slot-after.jpg", "at": "kit (37, 4)", "title": "Beside North Rise, after", "note": "The footway is carried across to the wall. One hand-sized dark corner is left where the walls meet."}
+{"file": "rise-coping-before.jpg", "at": "kit (36, 10)", "title": "Wall at the head of North Rise, before", "note": "The coping was one long plain strip."}
+{"file": "rise-coping-after.jpg", "at": "kit (36, 10)", "title": "Wall at the head of North Rise, after", "note": "The coping is laid in single stones; from here the joints are faint. The street behind the footway no longer has a hole in it."}
+{"file": "footway-edge-before.jpg", "at": "kit (-44, 29)", "title": "Footway by the bathhouse, its edge, before", "note": "The edge over the lower yard was a bare dark line."}
+{"file": "footway-edge-after.jpg", "at": "kit (-44, 29)", "title": "Footway by the bathhouse, its edge, after", "note": "Edge stones along it. One short dark piece is left where the kerb ends."}
+{"file": "cost-roof-before.jpg", "at": "kit (-7, 13)", "title": "The largest roof, on the Governor's mansion, before", "note": "610,000 triangles."}
+{"file": "cost-roof-after.jpg", "at": "kit (-7, 13)", "title": "The largest roof, on the Governor's mansion, after", "note": "102,000 triangles. Still over the figure for one building: every tile is a real one."}
+{"file": "cost-belvedere-before.jpg", "at": "kit (4, -64)", "title": "A gate tower with its belvedere, before", "note": "263,000 triangles."}
+{"file": "cost-belvedere-after.jpg", "at": "kit (4, -64)", "title": "A gate tower with its belvedere, after", "note": "38,000 triangles. The corner stones have sharper edges than before."}
+{"file": "cost-house-before.jpg", "at": "kit (-22, -38)", "title": "House bays on Blackwood Way, before", "note": "Up to 35,000 triangles a bay."}
+{"file": "cost-house-after.jpg", "at": "kit (-22, -38)", "title": "House bays on Blackwood Way, after", "note": "3,000 to 4,000 triangles a bay."}
+{"file": "cost-lodge-before.jpg", "at": "kit (-126, 49)", "title": "A reed lodge on the river, before", "note": "219,000 triangles."}
+{"file": "cost-lodge-after.jpg", "at": "kit (-126, 49)", "title": "A reed lodge on the river, after", "note": "53,000 triangles. Still over the figure for one building."}
+{"file": "yard-shelter.jpg", "at": "kit (113, 79)", "title": "The watcher's shelter in the ruined ward", "note": "Posts, lashings and mat made here. The desk, stool and chest that stand under it are the game's own and are left out of the picture. The mat wall is in shade."}
+{"file": "yard-sledge.jpg", "at": "kit (133, 74)", "title": "Stone made ready to move, the ruined ward", "note": "The sledge, its load and the stack behind are made here. The casks and sacks beside them are left out."}
+{"file": "yard-cargo.jpg", "at": "South Watch", "title": "Covered cargo on the terrace", "note": "Two crates and a cask under tied mats. The mats' grain is coarse from this near. The cask and sacks beside it are left out."}

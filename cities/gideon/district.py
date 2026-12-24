@@ -21,6 +21,23 @@ def rise_walk(f):
   ring=[a,b,c,d];up=np.cross(b-a,d-a)[2]>0;f.face('wash',ring if up else ring[::-1])
   m=(a+b+c+d)/4;run=d-a
   with f.at(m[0],m[1],z,atan2(run[1],run[0])):f.hit(0,0,-.1,np.linalg.norm(run)+.05,np.linalg.norm(b-a),.2)
+FACE=35.42;FOOT=-5.02                       # the terrace's own wall in x; where the street's retaining wall takes over in y
+def rise_ledge(f,line):
+ """The climb's footway carried across to the terrace wall. A slot 0.4 to 2.5 m wide and 6 m deep lay open between them."""
+ import roadway
+ p=np.asarray(line,float);s=np.linspace(0,roadway.chain(p)[-1],400);q,n=roadway.along(p,s);half=width('North Rise')/2+roadway.SHOULDER
+ e=min((q[:,:2]+o*half*n for o in (1,-1)),key=lambda v:v[:,0].mean());z=q[:,2]+.092+.016*roadway.SHOULDER
+ k=(e[:,1]>FOOT-1)&(e[:,1]<8)&(e[:,0]>FACE)&(e[:,0]<40);o=np.argsort(e[k,1]);y=np.linspace(FOOT,7.05,9)
+ x,z=(np.interp(y,e[k,1][o],v[k][o]) for v in (e[:,0]+.07,z-.006))   # tucked under the footway's edge
+ end=x[0];x[0]+=.3;z[0]-=.004             # under the corner where the street's own wall turns in
+ for i in range(8):
+  a,b=(x[i],y[i],z[i]),(x[i+1],y[i+1],z[i+1]);c,d=(FACE,y[i+1],z[i+1]),(FACE,y[i],z[i])
+  f.face('wash',[a,b,c,d]);m=np.mean([a,b,c,d],axis=0);w=(x[i]+x[i+1])/2-FACE;run=np.subtract(b,a);t=atan2(run[2],run[1])
+  with f.at(*m,axes=np.array([[1,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])):f.hit(0,0,-.15,w+.06,np.hypot(run[1],run[2])+.04,.3)
+ # The low end stands on a wall of its own with the same coping as the street's.
+ w=end-FACE;m=(end+FACE)/2;top=z[0]+.134;foot=2.1
+ f.box('splash',m,FOOT-.2,(top-.13+foot)/2,w,.5,top-.13-foot,0);f.box('patina',m,FOOT-.21,top-.075,w+.04,.6,.15,.02)
+ f.hit(m,FOOT-.21,(top+foot)/2,w,.56,top-foot)
 def _east(q,n):return 1 if n[0][0]>0 else -1
 def build(lib,put):
  install(lib)
@@ -309,7 +326,13 @@ def build(lib,put):
  for key,x,y,z,yaw,section in json.loads(Path('plans/outdoors-made.json').read_text()):put(key,x,y,z,yaw,section)
  public_space.finalise(scene or (),rect,sample,roads,width)
  if scene is not None:
+  import edging
+  lib['RiseLedge']=lambda f,line=rising():rise_ledge(f,line);put('RiseLedge',0,0,0,0,'Road walls')
+  edging.install(lib,put,[r for r in scene if r[0][:5] in ('LaneE','LaneW','YardE','YardW')],ends=[roads[k][0][:2] for k in ('Bath approach','Forge approach','Common entry')])
+ if scene is not None:
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
+ # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms never pass here with it.
+ roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  print('Buildings',len(homes),flush=True)

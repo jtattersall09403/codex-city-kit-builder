@@ -86,8 +86,8 @@
    "must": true,
    "why": "two crates and a cask under mats, waiting for dark, when they go down the hatch",
    "pose": [
-    3.696,
-    -0.924,
+    3.695,
+    -0.925,
     -0.003,
     4.7124
    ],
@@ -109,7 +109,7 @@
    "why": "brandy",
    "pose": [
     3.6,
-    -2.818,
+    -2.82,
     -0.003,
     4.7124
    ],
@@ -128,7 +128,7 @@
    "why": "salt",
    "pose": [
     3.6,
-    -3.535,
+    -3.537,
     -0.003,
     4.7124
    ],
@@ -145,7 +145,7 @@
    },
    "why": "for the hatch",
    "pose": [
-    2.388,
+    2.389,
     -1.0,
     -0.003,
     4.7124
@@ -169,7 +169,7 @@
   }
  ],
  "narrow": [],
- "table": "7a09cfffbce7",
+ "table": "5933a06595dd",
  "faults": 0,
  "in_refs": [
   "cargo-pile"

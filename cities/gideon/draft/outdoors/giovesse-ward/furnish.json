@@ -13,7 +13,7 @@
    "must": true,
    "why": "he built it himself against the rain; the hanging mat keeps the wind off his papers",
    "pose": [
-    -10.714,
+    -10.713,
     1.1,
     0.0,
     1.5708
@@ -49,8 +49,8 @@
    "must": true,
    "why": "the next load, sorted by height",
    "pose": [
-    14.976,
-    -4.839,
+    14.974,
+    -4.833,
     0.0,
     3.1416
    ],
@@ -339,7 +339,7 @@
   }
  ],
  "narrow": [],
- "table": "7a09cfffbce7",
+ "table": "5933a06595dd",
  "faults": 0,
  "in_refs": [
   "watch-roof",
