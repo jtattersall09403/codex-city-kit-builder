@@ -319,16 +319,21 @@ def descent(f,p):
             x=start-i*d
             z=.326-r*i
             B('oldstone',x,s*2.259,z-.707,d+.024,.925,1.441,.008,True)
-            B('smoked',x,s*2.238,z+.071,d+.016,.873,.144,.013)
-            B('wet',x,s*2.221,z+.159,d+.027,.908,.084,.012)
-            if not f.lod:
-                f.beam('patina',(x-.166,s*1.883,z+.199),(x+.153,s*1.883,z+.227),.045,.041,.006)
+        # Over them one raking kerb a side and a lower one along the treads, each a solid string with a cap laid on it.
+        a,b=start+d*.5,end-d*.5;fall_=r*(n-1)
+        for y,w,z in ((2.254,.937,.548),(1.741,.508,.272)):
+            m=start-d*.5
+            for mat,lo,hi,g,t in (('oldstone',-.43,0.,0.,w),('patina',-.004,.074,.021,w+.042)):
+                f.slab(mat,[(m,z+lo),(a+g,z+lo),(a+g,z+hi),(m,z+hi)],s*y,t)
+                f.slab(mat,[(b-g,z-fall_+lo),(m,z+lo),(m,z+hi),(b-g,z-fall_+hi)],s*y,t)
         B('splash',1.921,s*2.161,-D-.128,2.128,1.282,.291,.011,True)
     # Reduced beam depth where the muddy saddle passes over the drain.
     B('oldstone',0,0,2.372,P+.064,P+.128,.175,.005,True)
     for x in (-2.394,-.928,.636,2.159):
         B('oak',x,0,2.203,.196,P-.159,.216,.013)
-        for s in (-1,1):f.beam('drift',(x,s*2.374,1.697),(x,s*1.845,2.178),.144,.171,.009)
+        for s in (-1,1):
+            # A brace foots in the wall; over the way through there is no wall to foot in, and none stands.
+            if s>0 or abs(x+.793)>1.12:f.beam('drift',(x,s*2.752,1.353),(x,s*1.845,2.178),.144,.171,.009)
     with f.at(0,A,-D,pi):wall(f,h=3.408,seed=45)
     with f.at(0,-A,-D):partition(f,.949,-.793,2.01,.411,3.415)
     with f.at(-A,0,-D,-pi/2):partition(f,1.339,-.123,2.064,.669,3.449)
@@ -390,18 +395,11 @@ def inner(f,motif=None):
             f.beam('drift',(s*1.823,.555,2.091),(s*.919,.591,3.118),.179,.202,.011)
 
 def exposed_edges(f,p,kind,index,batter):
-    # Leave the walkable treads and occupied landing clear. Dose exposed
-    # pier corners in the splash zone and the alternating outside cheeks.
+    # Leave the stair and occupied landing clear. Dose exposed pier corners in the splash zone.
     if f.lod:return
     from weathering import Loss
     marks=[]
-    if kind=='descent':
-        for i in (0,2,3,p['risers']-1):
-            side=-1 if i%3 else 1
-            x=A-.21-i*p['going']+.019*sin(5*i)
-            marks.append(Loss('patina',(x,side*1.497,.239-i*p['rise']),
-                (.13,side,-.82),(.117,.068,.057),.023,.041,19*i))
-    elif kind!='landing':
+    if kind not in ('descent','landing'):             # the stair's raking kerbs are whole
         for j,s in enumerate((1,-1)):
             t=1 if (index+j)%2 else -1
             z=.889+.317*((index+2*j)%4)

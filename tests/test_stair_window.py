@@ -15,14 +15,15 @@ class StairWindow(unittest.TestCase):
         homestead.register(lib)
         f = Fabric('Home23', 0)
         lib['Home23'](f)
-        h = homestead.House('23', homestead.site_plan('homestead.json')['23']) if hasattr(homestead, 'site_plan') else None
+        h = next(q for q in homestead.houses() if q.shell == 'Home23')
         panes = [p for p, _, _ in f.faces['quarry'] if min(q[1] for q in p) > 1.2 and max(q[2] for q in p) < 3.2]
         self.assertTrue(panes, 'the back window beside the stair stands')
         run = [p for p in panes if max(abs(q[0]) for q in p) < .7]
         self.assertFalse(run, 'the bay the flight climbs over has no glass')
-        if h is not None:
-            self.assertTrue(h.crossed(0, 1))
-            self.assertFalse(h.crossed(1, 1), 'over the top flight there is none to cross')
+        self.assertTrue(h.crossed(0, 1))
+        self.assertFalse(h.crossed(1, 1), 'over the top flight there is none to cross')
+        h.plain_stair = False
+        self.assertFalse(h.crossed(0, 1), 'a city that did not ask keeps its light')
 
 
 if __name__ == '__main__':

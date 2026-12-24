@@ -87,8 +87,9 @@ class House:
               views=self.views,reserves=self.reserves,checks=self.checks,routes=self.routes,
               parts=[['Casement',*self.gallery]] if self.gallery else [])
  def crossed(self,j,l):
-  """Whether the flight of storey j climbs over the glass of rear bay l: that bay is built blind, whatever the wall schedule says."""
-  if j+1>=self.levels:return False
+  """Whether the flight of storey j climbs over the glass of rear bay l: that bay is built blind, whatever the wall schedule says.
+  Asked for by the city (`plain_stair`): Thorn's homes, on the same frame, keep their light there."""
+  if not getattr(self,'plain_stair',False) or j+1>=self.levels:return False
   x=((self.n-1)/2-l)*3.2;run=self.flight[1]
   if x+.58<=self.left or x-.58>=self.right:return False
   low,high=(max(0,min(1,(x+s*.58-self.left)/run))*H for s in (-1,1))
@@ -355,7 +356,9 @@ def stair(f,n,run,depth,top,*,open_guard=False):
  B('oak',run/2,-.056,H-.164,run+.192,.137,.271,.008,hit=open_guard)
 
 def houses():
- for k,spec in site_plan('homestead.json').items():yield House(k,spec)
+ for k,spec in site_plan('homestead.json').items():
+  h=House(k,spec);h.plain_stair=True
+  yield h
 def register(lib):
  for h in houses():lib[h.shell]=h.build
 def rooms():return {h.name:h.room() for h in houses()}
