@@ -16,7 +16,7 @@ OWN = dict(bond=skins.SKINS['bond'],
            reed=(2., (.26, .21, .12), 14, .1),                            # all the keepers tie and weave, by sheets/fibre.py: rows thatch, reed, mat, mud (its 'cane'), rope, braid, bark
            spar=(2., (.15, .11, .07), 22, .2))                            # their timber, by sheets/wood.py: boards, beams, cut ends
 ROCK = dict(rock=skins.SKINS['rock'])                                     # the bluff's stone: registered with the rocks, for every kit of this river
-SHARED = ('ashlar', 'rubble', 'tile', 'wood', 'metal', 'wares', 'leaf', 'openings')
+SHARED = ('ashlar', 'rubble', 'tile', 'metal', 'wares', 'leaf', 'openings')
 SKINS = {**{k: skins.SKINS[k] for k in SHARED}, **ROCK, **OWN, **{k: skins.SKINS[k] for k in ('land', 'water', 'mud')}}
 mesh.TILE.update({k: v[0] for k, v in SKINS.items()})
 CUTOUT = {'leaf'}
@@ -33,10 +33,18 @@ for i in range(4): a, b = C[i], C[(i+1) % 4]; u = (b-a)/40.; SIDES.append((a, u,
 def turn2(a, b): return float(a[0]*b[1]-a[1]*b[0])                        # which way b lies from a, seen from above
 
 
+def oursheet(m):
+    """Thorn's plain planks, on the few things borrowed from it, go over to the boards of the fort's own timber: one sheet the fewer to load."""
+    if 'wood' in m.parts:
+        for P, UV, *rest in m.parts.pop('wood'):
+            UV = np.array(UV, float); S = UV.reshape(-1, 3, 2); v = S[..., 1]; lo = v.min(1, keepdims=True); k = np.maximum(v.max(1, keepdims=True)-np.floor(lo+1e-6), 1.); S[..., 1] = (v-np.floor(lo+1e-6))/k*.5; m.parts.setdefault('spar', []).append((P, S.reshape(UV.shape), *rest))
+    return m
+
+
 class Place:
     """{piece: Mesh} and placements (piece, position, yaw, scale, owner)."""
     def __init__(self): self.pieces = {}; self.refs = []; self.lamps = []; self.plants = []; self.people = []
-    def piece(self, name, m): self.pieces[name] = m
+    def piece(self, name, m): self.pieces[name] = oursheet(m)
     def put(self, name, at=(0, 0, 0), yaw=0., scale=1., owner=''): self.refs.append((name, tuple(map(float, at)), float(yaw), scale, owner))
     def world(self, name, m, owner=''):
         """A one-off mass drawn in place: its file is local to the middle of its foot."""

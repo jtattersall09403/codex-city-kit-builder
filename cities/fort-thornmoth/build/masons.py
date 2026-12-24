@@ -118,7 +118,7 @@ def shaft(m, c, h, top, taper, r, slits=(), foot=FOOT, mat='bond', lit=()):
 
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
     if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
-    sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='wood' if mat == 'tile' else 'thatch', col=col)
+    sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='spar' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
         for a, b in ridges(q, (), over, sec, z):
             if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
@@ -166,7 +166,7 @@ def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
     P = lambda s, e, h: np.array([*(a+u*s+n*e), z+h]); L = s1-s0; N = max(2, round(L/2.6)+1); y = math.atan2(u[1], u[0])
     if mat == 'tile':
         k = TILE[mat]; r_ = math.hypot(d+.4, hi-lo); q = [P(s0-.3, d+.4, lo-.1), P(s1+.3, d+.4, lo-.1), P(s1+.3, 0, hi), P(s0-.3, 0, hi)]; q = q if np.cross(q[1]-q[0], q[3]-q[0])[2] > 0 else [q[1], q[0], q[3], q[2]]; m.quad(mat, *q, [(0, 0), ((L+.6)/k, 0), ((L+.6)/k, r_/k), (0, r_/k)], [.72, .72, 1., 1.]); under = [v-[0, 0, .14] for v in q]; m.quad('wood', *under[::-1], None, .45)
-        for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('wood', under[i], under[j], q[j], q[i], None, .8)
+        for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('spar', under[i], under[j], q[j], q[i], None, .8)
     for s in np.linspace(s0+.1, s1-.1, N):
         m.box('ashlar', P(s, d, -.1), (.42, .42, .34), y, .85, .85, 'b'); trunk(m, P(s, d, .2), P(s, d, lo-.02), .10, .09, .9, bend=.02); beam(m, P(s, 0, hi-.32), P(s, d+.3, lo-.18), .11, .14, .75); bind(m, P(s, d, lo-.22), (0, 0, 1), .22, 4, .018); m.solid(P(s, d, lo/2), (.25, .25, lo), 0.)
     trunk(m, P(s0-.35, d, lo-.1), P(s1+.35, d, lo-.1), .09, .08, .85)

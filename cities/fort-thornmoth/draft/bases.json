@@ -376,17 +376,56 @@
    141
   ]
  },
- "ARGFtmCliffBack": {
-  "edid": "ARGFtmCliffBack",
+ "ARGFtmCliffCragN": {
+  "edid": "ARGFtmCliffCragN",
   "sig": "STAT",
-  "model": "Argonia\\Thornmoth\\ARGFtmCliffBack.nif",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffCragN.nif",
   "obnd": [
-   -2280,
-   -515,
+   -918,
+   -265,
    0,
-   2280,
-   515,
-   458
+   918,
+   265,
+   655
+  ]
+ },
+ "ARGFtmCliffCragNW": {
+  "edid": "ARGFtmCliffCragNW",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffCragNW.nif",
+  "obnd": [
+   -902,
+   -684,
+   -1,
+   902,
+   684,
+   670
+  ]
+ },
+ "ARGFtmCliffCragS": {
+  "edid": "ARGFtmCliffCragS",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffCragS.nif",
+  "obnd": [
+   -1266,
+   -401,
+   -1,
+   1266,
+   400,
+   642
+  ]
+ },
+ "ARGFtmCliffCragSW": {
+  "edid": "ARGFtmCliffCragSW",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffCragSW.nif",
+  "obnd": [
+   -688,
+   -666,
+   -1,
+   687,
+   667,
+   682
   ]
  },
  "ARGFtmCliffCutN": {
@@ -415,30 +454,17 @@
    397
   ]
  },
- "ARGFtmCliffNorth": {
-  "edid": "ARGFtmCliffNorth",
-  "sig": "STAT",
-  "model": "Argonia\\Thornmoth\\ARGFtmCliffNorth.nif",
-  "obnd": [
-   -1794,
-   -585,
-   0,
-   1794,
-   585,
-   429
-  ]
- },
  "ARGFtmCliffRiver": {
   "edid": "ARGFtmCliffRiver",
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmCliffRiver.nif",
   "obnd": [
-   -479,
-   -766,
+   -382,
+   -373,
    -1,
-   480,
-   765,
-   562
+   382,
+   373,
+   471
   ]
  },
  "ARGFtmCliffShoreN": {
@@ -478,6 +504,32 @@
    314,
    484,
    516
+  ]
+ },
+ "ARGFtmCliffToll": {
+  "edid": "ARGFtmCliffToll",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffToll.nif",
+  "obnd": [
+   -676,
+   -363,
+   0,
+   676,
+   363,
+   366
+  ]
+ },
+ "ARGFtmCliffTollS": {
+  "edid": "ARGFtmCliffTollS",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCliffTollS.nif",
+  "obnd": [
+   -604,
+   -337,
+   -1,
+   603,
+   338,
+   700
   ]
  },
  "ARGFtmFallenBlock": {
@@ -545,6 +597,32 @@
    73
   ]
  },
+ "ARGFtmCistern": {
+  "edid": "ARGFtmCistern",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCistern.nif",
+  "obnd": [
+   -140,
+   -140,
+   0,
+   140,
+   140,
+   437
+  ]
+ },
+ "ARGFtmCords": {
+  "edid": "ARGFtmCords",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmCords.nif",
+  "obnd": [
+   -1240,
+   -1017,
+   0,
+   1240,
+   1017,
+   305
+  ]
+ },
  "ARGFtmCourt": {
   "edid": "ARGFtmCourt",
   "sig": "STAT",
@@ -597,6 +675,19 @@
    833
   ]
  },
+ "ARGFtmMusterRoof": {
+  "edid": "ARGFtmMusterRoof",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmMusterRoof.nif",
+  "obnd": [
+   -325,
+   -164,
+   -1,
+   325,
+   164,
+   320
+  ]
+ },
  "ARGFtmOutworksEast": {
   "edid": "ARGFtmOutworksEast",
   "sig": "STAT",
@@ -607,7 +698,7 @@
    -1,
    702,
    683,
-   479
+   474
   ]
  },
  "ARGFtmOutworksNorth": {
@@ -617,10 +708,10 @@
   "obnd": [
    -196,
    -65,
-   -1,
+   0,
    196,
    65,
-   152
+   164
   ]
  },
  "ARGFtmOutworksWest": {
@@ -630,10 +721,10 @@
   "obnd": [
    -342,
    -1135,
-   -1,
+   0,
    342,
-   1135,
-   332
+   1136,
+   544
   ]
  },
  "ARGFtmPlantPot": {
@@ -675,6 +766,71 @@
    285
   ]
  },
+ "ARGFtmRootsEast": {
+  "edid": "ARGFtmRootsEast",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmRootsEast.nif",
+  "obnd": [
+   -262,
+   -446,
+   0,
+   262,
+   446,
+   689
+  ]
+ },
+ "ARGFtmRootsNorth": {
+  "edid": "ARGFtmRootsNorth",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmRootsNorth.nif",
+  "obnd": [
+   -462,
+   -404,
+   0,
+   462,
+   403,
+   791
+  ]
+ },
+ "ARGFtmRootsSouth": {
+  "edid": "ARGFtmRootsSouth",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmRootsSouth.nif",
+  "obnd": [
+   -393,
+   -354,
+   -1,
+   393,
+   355,
+   902
+  ]
+ },
+ "ARGFtmRootsTower": {
+  "edid": "ARGFtmRootsTower",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmRootsTower.nif",
+  "obnd": [
+   -626,
+   -461,
+   -1,
+   627,
+   462,
+   1104
+  ]
+ },
+ "ARGFtmRootsWest": {
+  "edid": "ARGFtmRootsWest",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmRootsWest.nif",
+  "obnd": [
+   -349,
+   -656,
+   -1,
+   348,
+   657,
+   936
+  ]
+ },
  "ARGFtmToll": {
   "edid": "ARGFtmToll",
   "sig": "STAT",
@@ -693,12 +849,25 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmTowerBroken.nif",
   "obnd": [
-   -249,
-   -250,
+   -232,
+   -232,
    -1,
-   249,
-   249,
-   1175
+   232,
+   232,
+   876
+  ]
+ },
+ "ARGFtmTowerHive": {
+  "edid": "ARGFtmTowerHive",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmTowerHive.nif",
+  "obnd": [
+   -355,
+   -310,
+   -1,
+   355,
+   310,
+   1048
   ]
  },
  "ARGFtmTowerLegion": {
@@ -868,6 +1037,19 @@
    1099,
    925,
    970
+  ]
+ },
+ "ARGFtmReedWay": {
+  "edid": "ARGFtmReedWay",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmReedWay.nif",
+  "obnd": [
+   -377,
+   -120,
+   0,
+   378,
+   120,
+   536
   ]
  },
  "ARGFtmRiverGate": {

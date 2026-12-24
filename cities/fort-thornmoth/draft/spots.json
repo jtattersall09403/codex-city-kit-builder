@@ -242,16 +242,16 @@
   "need": "fort-garrison",
   "kind": "stand",
   "at": [
-   194738.3,
-   166912.2,
-   1241.8
+   197356.3,
+   169509.2,
+   1246.7
   ],
-  "turn": 3.92699,
-  "for": "the lookout under the reed roof of the broken tower",
+  "turn": 2.03444,
+  "for": "the lookout at the door of the reed hive on the broken tower",
   "metres": [
-   -263.4,
-   -55.0,
-   17.74
+   -226.0,
+   -17.9,
+   17.81
   ]
  },
  {
@@ -259,15 +259,15 @@
   "need": "fort-garrison",
   "kind": "thing",
   "at": [
-   194598.3,
-   167094.2,
+   197174.3,
+   169670.2,
    1127.7
   ],
   "turn": 1.5708,
   "for": "new: behind the stone that stands proud, room for one small thing",
   "metres": [
-   -265.4,
-   -52.4,
+   -228.6,
+   -15.6,
    16.11
   ]
  },

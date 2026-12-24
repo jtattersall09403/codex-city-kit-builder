@@ -4,6 +4,7 @@ import numpy as np
 from kit import *
 from masons import *
 from fittings import *
+import mending
 
 AT = C+np.array([(1.6, 1.6), (-1.6, 1.6), (-1.6, -1.6), (1.6, -1.6)]); HALF, HEAD = 3.3, 2.55          # the middles; half a side at the foot; the walk room's height
 DOORS = {0: ((1, (-255., -53.8)), (2, (-263.8, -45.))), 1: ((3, (-235., -53.8)), (2, (-226.2, -45.))), 2: ((3, (-235., -16.2)), (0, (-226.2, -25.))), 3: ((1, (-255., -16.2)), (0, (-263.8, -25.)))}          # which faces the walk goes through
@@ -34,13 +35,13 @@ def shaft2(m, k0, top, taper, r, slits=(), lit=(), rough=None, open_=False, crow
 
 
 def legion():
-    """South-east, by the road: whole, as the Legion left it."""
-    m = Mesh(); r = np.random.default_rng(41); t = shaft2(m, 1, Z+8.6, .62, r, ((.5, Z+2.6),)); s = inset(t, -.38); storey(m, s, Z+8.6, Z+11.2, r, lit=(1,)); cap(m, s, Z+11.2, .85, .62); return m
+    """South-west, over the jungle gate: whole, as the Legion left it."""
+    m = Mesh(); r = np.random.default_rng(41); t = shaft2(m, 0, Z+8.6, .62, r, ((.5, Z+2.6),)); s = inset(t, -.38); storey(m, s, Z+8.6, Z+11.2, r, lit=(1,)); cap(m, s, Z+11.2, .85, .62); return m
 
 
 def watch():
-    """North-east, over the river: two rooms high, with an open lantern where the watch stands by its bell."""
-    m = Mesh(); r = np.random.default_rng(42); t = shaft2(m, 2, Z+11.2, .80, r, ((.5, Z+2.4), (.5, Z+8.8)), lit=((1, 1),)); s = inset(t, -.36); storey(m, s, Z+11.2, Z+13.7, r, lit=(1,)); z = Z+13.7; q = inset(s, -.12); m.poly('ashlar', np.column_stack((s, np.full(4, z))), None, .85)
+    """South-east, where the road comes up from the river: two rooms high, with an open lantern where the watch stands by its bell."""
+    m = Mesh(); r = np.random.default_rng(42); t = shaft2(m, 1, Z+11.2, .80, r, ((.5, Z+2.4), (.5, Z+8.8)), lit=((1, 1),)); s = inset(t, -.36); storey(m, s, Z+11.2, Z+13.7, r, lit=(1,)); z = Z+13.7; q = inset(s, -.12); m.poly('ashlar', np.column_stack((s, np.full(4, z))), None, .85)
     for k in range(4): a, b = q[k], q[(k+1) % 4]; L = np.hypot(*(b-a)); u = (b-a)/L; y = math.atan2(u[1], u[0]); c = (a+b)/2+np.array([-u[1], u[0]])*.2; m.box('bond', [*c, z-.05], (L, .4, .95), y, .92, 1., 'b'); m.box('ashlar', [*c, z+.9], (L+.12, .54, .13), y, .92, .97, '')
     p = inset(s, .30)
     for k in range(4): a, b = p[k], p[(k+1) % 4]; beam(m, [*a, z+.9], [*a, z+3.05], .28, .28, .95, ends=False); beam(m, [*a, z+2.92], [*b, z+2.92], .22, .24, .8, ends=False); [beam(m, [*(p0+(p1-p0)*.02), z+2.05], [*(p0+(p1-p0)*.22), z+2.82], .13, .15, .8, ends=False) for p0, p1 in ((a, b), (b, a))]; bind(m, (*a, z+2.62), (0, 0, 1), .36, 5, .022)
@@ -58,8 +59,8 @@ def signal():
 
 
 def broken():
-    """South-west: its head came down long ago. Open to the sky above the walk's room but for a reed roof on river poles, a lookout under it, and one stone that comes out."""
-    m = Mesh(); r = np.random.default_rng(44); z0 = Z+6.5; t = shaft2(m, 0, z0, .5, r, ((.5, Z+2.8),), open_=True); H = [.0, 1.5, 2.6, .8]; i = inset(t, 1.0)
+    """North-east, over the river stair: its head came down long ago. Open to the sky above the walk's room but for the reed hive that the keepers wove over it, a lookout in it, and one stone that comes out."""
+    m = Mesh(); r = np.random.default_rng(44); z0 = Z+6.5; t = shaft2(m, 2, z0, .5, r, ((.5, Z+2.8),), open_=True); H = [1.7, .2, .7, 2.4]; i = inset(t, 1.0)
     for k in range(4):          # the crown, high at one corner, its inside the settlers' never saw
         j = (k+1) % 4; a, b = t[k], t[j]; S = np.linspace(0, 1, 7); h = H[k]+(H[j]-H[k])*S+np.r_[0, r.uniform(-.42, .42, 5), 0]; h = np.maximum(h, .05); o_, n_ = a+(b-a)*S[:, None], i[k]+(i[j]-i[k])*S[:, None]; L = np.hypot(*(b-a))/6
         for x in range(6):          # stone by stone: the break steps, it does not slope
@@ -67,17 +68,13 @@ def broken():
             for e, g in ((x, -1), (x+1, 1)):
                 zn = z0 if not 0 <= x+g < 6 else z0+max(h[x+g], h[x+g+1])-(.12 if (x+g) % 2 else 0)
                 if zn < z1-.03: q = [[*o_[e], zn], [*n_[e], zn], [*n_[e], z1], [*o_[e], z1]]; m.quad('rubble', *(q if g > 0 else q[::-1]), None, .75)
-    p = inset(t, .55); E_ = Z+10.1
-    for k in range(4): a, b = p[k], p[(k+1) % 4]; trunk(m, [*a, z0-.3], [*a, E_+.05], .13, .11, .9, 7, bend=.03); trunk(m, [*(a+(a-b)/np.hypot(*(b-a))*.35), E_-.08], [*(b+(b-a)/np.hypot(*(b-a))*.35), E_-.08], .10, .09, .8); bind(m, (*a, E_-.22), (0, 0, 1), .30, 5, .024); [trunk(m, [*a, E_-1.0], [*(a+(q-a)*.17), E_-.12], .05, .05, .8, 5, cap=False) for q in (b, p[k-1])]
-    matting(m, p[0], p[1], z0+1.25, 1.75, seed=1); matting(m, p[3], p[0], z0+1.0, 1.9, seed=2)          # mats on the weather side
-    thatched(m, p, E_, lambda d: 3.0*math.sin(min(d/3.4, 1)*1.42)**1.05, .95, (), .82, .72, .17, seed=6, fine=True)
-    I = inset(t, 1.05); z = z0+.9; boards(m, I[0], (1, 0), (0, 1), I[1][0]-I[0][0], 1.75, z, .28, .07, .9, 5); trunk(m, (*I[0]+[0, 1.7], z-.16) if False else (I[0][0], I[0][1]+1.7, z-.15), (I[1][0], I[0][1]+1.7, z-.15), .08, .08, .8); m.solid(((I[0][0]+I[1][0])/2, I[0][1]+.88, z-.05), (I[1][0]-I[0][0], 1.75, .14)); import wares
+    I = inset(t, 1.05); z = z0+1.0; boards(m, I[0], (1, 0), (0, 1), I[1][0]-I[0][0], 1.75, z, .28, .07, .9, 5); trunk(m, (*I[0]+[0, 1.7], z-.16) if False else (I[0][0], I[0][1]+1.7, z-.15), (I[1][0], I[0][1]+1.7, z-.15), .08, .08, .8); m.solid(((I[0][0]+I[1][0])/2, I[0][1]+.88, z-.05), (I[1][0]-I[0][0], 1.75, .14)); import wares
     g = wares.ladder(2.4, 3); m.add(g, (I[1][0]-1.05, I[0][1]+2.05, WALK), math.pi)
     f = Face((I[0][0], I[3][1]-.2, WALK), (I[0][0], I[0][1]+.2, WALK), (I[0][0], I[3][1]-.2, WALK+3), (I[0][0], I[0][1]+.2, WALK+3)); s = f.L*.32; q = f.at([s-.24, s+.24, s+.24, s-.24], [.62, .62, .98, .98], .10); m.quad('ashlar', *q, None, 1.05); m.beam('ashlar', f.at(s-.28, .56, .06), f.at(s+.28, .56, .06), .13, .09, .9, ends=True)          # the shelf stone: one block a finger proud, and room for something on it
     return m
 
 
-NICHE = (AT[0][0]-2.0, AT[0][1]+1.0, WALK+.62)
+NICHE = (AT[2][0]-2.0, AT[2][1]+1.0, WALK+.62)
 
 
-def build(): return dict(TowerLegion=legion(), TowerWatch=watch(), TowerSignal=signal(), TowerBroken=broken())
+def build(): return dict(TowerLegion=legion(), TowerWatch=watch(), TowerSignal=signal(), TowerBroken=broken(), TowerHive=mending.hive())

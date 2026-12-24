@@ -11,14 +11,7 @@
     "fills": "armour-bench-1-spot"
    },
    "user": "the quartermaster",
-   "why": "the garrison's armour is mended here, and nobody is shown the rust",
-   "pose": [
-    -0.9,
-    -15.9,
-    -0.01,
-    0.0
-   ],
-   "form": "Skyrim.esm:0D932F"
+   "why": "the garrison's armour is mended here, and nobody is shown the rust"
   },
   {
    "id": "grindstone-1",
@@ -28,14 +21,7 @@
     "fills": "grindstone-1-spot"
    },
    "user": "the garrison",
-   "why": "edges are kept here",
-   "pose": [
-    0.9,
-    -14.8,
-    -0.01,
-    0.0
-   ],
-   "form": "Skyrim.esm:06E9C2"
+   "why": "edges are kept here"
   },
   {
    "id": "straw-post-1",
@@ -45,14 +31,7 @@
     "fills": "straw-post-1-spot"
    },
    "user": "the captain",
-   "why": "the captain's straw man for beginners",
-   "pose": [
-    6.8,
-    -2.6,
-    -0.01,
-    4.7124
-   ],
-   "form": "Skyrim.esm:0AAA35"
+   "why": "the captain's straw man for beginners"
   },
   {
    "id": "weapon-rack-1",
@@ -62,14 +41,7 @@
     "fills": "weapon-rack-1-spot"
    },
    "user": "the garrison",
-   "why": "drill spears, taken up on the way to the square",
-   "pose": [
-    -17.9,
-    8.4,
-    -0.01,
-    1.5708
-   ],
-   "form": "Valenwood.esp:227525"
+   "why": "drill spears, taken up on the way to the square"
   },
   {
    "id": "shield-stand-1",
@@ -79,14 +51,7 @@
     "fills": "shield-stand-1-spot"
    },
    "user": "the captain",
-   "why": "shields for the captain's pupils",
-   "pose": [
-    6.6,
-    3.4,
-    -0.01,
-    0.0
-   ],
-   "form": "Valenwood.esp:22751F"
+   "why": "shields for the captain's pupils"
   },
   {
    "id": "back-bench-1",
@@ -96,14 +61,7 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the watch",
-   "why": "the bench in the shade, for whoever is off watch",
-   "pose": [
-    -17.2,
-    3.1,
-    -0.01,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAC9"
+   "why": "the bench in the shade, for whoever is off watch"
   },
   {
    "id": "store-barrel-1",
@@ -116,14 +74,7 @@
    "why": "salt fish for the week",
    "owner": "the garrison",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -12.551,
-    10.487,
-    -0.01,
-    0.0
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "tall-jar-1",
@@ -133,14 +84,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the captain",
-   "why": "oil for the lamps",
-   "pose": [
-    1.4,
-    10.8,
-    -0.01,
-    0.0
-   ],
-   "form": "ware:OilJar"
+   "why": "oil for the lamps"
   },
   {
    "id": "chopping-block-1",
@@ -150,14 +94,7 @@
     "fills": "chopping-block-1-spot"
    },
    "user": "the garrison",
-   "why": "wood for the brazier is split here",
-   "pose": [
-    7.4,
-    -8.7,
-    -0.01,
-    0.4
-   ],
-   "form": "Skyrim.esm:02F590"
+   "why": "wood for the brazier is split here"
   },
   {
    "id": "fish-frame-1",
@@ -167,14 +104,7 @@
     "fills": "fish-frame-1-spot"
    },
    "user": "the gaoler",
-   "why": "eels dry here for the cells and for the ducks",
-   "pose": [
-    -13.689,
-    -8.01,
-    -0.01,
-    0.2
-   ],
-   "form": "ArgonianLakeHouse.esl:000036"
+   "why": "eels dry here for the cells and for the ducks"
   },
   {
    "id": "crateshut-1-goods",
@@ -199,6 +129,5 @@
    "at": "weapon-rack-1",
    "why": "its weapons are its own"
   }
- ],
- "narrow": []
+ ]
 }

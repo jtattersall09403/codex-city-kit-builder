@@ -31,13 +31,13 @@ def height(x, y):
 
 
 def tint(X, Y, z):
-    """The preview's ground: grass, with earth where feet, hooves and rain keep it open."""
+    """The preview's ground: the jungle's floor of moss and fallen leaf, with earth where feet, hooves and rain keep it open."""
     from scipy.ndimage import gaussian_filter
     r = np.random.default_rng(8); f = lambda s: (lambda n: n/n.std())(gaussian_filter(r.normal(size=z.shape), s)); a, b = f(3), f(12); wet = np.interp(z, [-.5, .2, 1.4, 6, 14], [1., .85, .35, .1, 0.]); k = np.clip(.80+.07*a+.09*b-.20*wet, .4, 1.1); g = k[..., None]*(np.array([1., 1., 1.])+np.clip(b, -1.5, 1.5)[..., None]*[.10, .0, -.05]-wet[..., None]*[.14, .0, .02]); w = bare(X, Y)
-    w = np.clip(w*(1+.35*a)+.10*np.clip(a, 0, 2), 0, 1)[..., None]; return g*(1-w)+k[..., None]*np.array([1.05, .80, .70])*w
+    litter = np.clip(.5+.45*b+.30*a, 0, 1)[..., None]; g = g*(np.array([.66, .66, .50])*(1-litter)+np.array([.60, .47, .40])*litter); w = np.clip(w*(1+.35*a)+.10*np.clip(a, 0, 2), 0, 1)[..., None]; return g*(1-w)+k[..., None]*np.array([.84, .66, .58])*w
 
 
-PATHS = [[(-216.5, -31.), (-214.8, -26.5), (-217., -22.6)], [(-222., -40.), (-222.4, -48.), (-222., -57.)], [(-267.5, -31.), (-270., -22.), (-269., -10.), (-262., -9.)], [(-224.5, -57.5), (-245., -58.6), (-268., -57.5)]]          # where the watch walks outside its walls
+PATHS = [[(-216.5, -31.), (-214.8, -26.5), (-217., -22.6)]]          # where the watch walks outside its walls
 
 
 def bare(X, Y):

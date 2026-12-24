@@ -11,14 +11,7 @@
     "fills": "stool-1-spot"
    },
    "user": "the watch",
-   "why": "a stool where the parapet is low",
-   "pose": [
-    0.55,
-    0.4,
-    -0.02,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "why": "a stool where the parapet is low"
   },
   {
    "id": "store-barrel-1",
@@ -31,14 +24,7 @@
    "why": "arrows and dry cord",
    "owner": "the watch",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    8.261,
-    0.09,
-    -0.02,
-    1.5708
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "crateshut-1-goods",
@@ -58,6 +44,5 @@
    "at": "zone:A",
    "why": "the watch goes by"
   }
- ],
- "narrow": []
+ ]
 }

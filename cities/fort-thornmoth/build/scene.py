@@ -19,7 +19,7 @@ def assemble(shaded=True, dressed=True):
     for i in (1, 3): a, u, n, y = SIDES[i]; [p.put('Brazier', (*(a+u*(20+g*4.0)+n*3.3), Z-.02), 0., 1., 'fort') for g in (-1, 1)]
     o, h = river.build(hill.height); [p.world(k, m, 'river') for k, m in o.items()]; [p.put(*q, 'river') for q in h]
     clear = sh.union_all([bluff.QUAYS.buffer(1.2), sh.box(-219, -25.5, -205.8, -13), sh.LineString(bluff.ROAD).buffer(3.4), sh.LineString(bluff.TOLL).buffer(3.4), sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.box(-196, -31.5, -187, -26.5), sh.box(-194, -24, -177, -20)]); bluff.place(p, hill.height, clear)
-    import outworks; outworks.build(p)
+    import outworks, mending; outworks.build(p); p.world('ReedWay', mending.reedway(), 'river'); lie = mending.Lie(np.concatenate(bluff.ROCKS), hill.height); [p.world(k, m, 'fort') for k, m in mending.roots(lie).items()]
     if not dressed: return p
     import yard, growth; p.piece('PlantPot', growth.pot()); [p.put('PlantPot', (x, y, Z+.03 if x < -225 else float(hill.height(x, y))+.03), i*.7, 1., 'fort') for i, (x, y) in enumerate(growth.POTS)]; yard.place(p); p.plants = growth.rows(p); p.lamps = fires(p)
     if shaded: print('shaded', shade.place(p.pieces, p.refs, [hill.landmesh().merged()['land'][0]], skip=('leaf', 'openings', 'land'), store=WORK/'shade.pkl'))

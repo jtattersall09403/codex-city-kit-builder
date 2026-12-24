@@ -44,7 +44,7 @@ def eyes():
     r = np.random.default_rng(4); E = [(x, y, Z+h) for x in np.arange(-262, -227, 2.6) for y in np.arange(-52.5, -17, 2.6) for h in (1.6, 6.8)]; E += [(x+r.uniform(-1, 1), y+r.uniform(-1, 1), float(hill.height(x, y))+h) for x in np.arange(-296, -172, 6.) for y in np.arange(-94, 26, 6.) for h in (1.7, 8.) if float(hill.height(x, y)) > -1.5]
     E += [(x, y, QUAY+h) for x in np.arange(-206, -193, 1.6) for y in np.arange(-31, -10, 1.6) for h in (1.5, 3.4)]; E += [(x, -22, QUAY+1.6) for x in np.arange(-192, -178, 2.)]
     for i in range(4): a, u, n, _ = SIDES[i]; E += [(*(a+u*s-n*1.2), WALK+1.6) for s in np.arange(2, 39, 1.3)]
-    E += [(*(crown.AT[k]+np.array(d)), z) for k, z in ((0, WALK+1.6), (1, WALK+1.6), (2, WALK+1.6), (3, WALK+1.6), (0, Z+9.2), (2, Z+15.3), (3, Z+9.3)) for d in ((0, 0), (.9, .9), (-.9, .9), (.9, -.9), (-.9, -.9))]; E += [(-245+q*math.cos(t), -35+q*math.sin(t), h) for q, h in ((60, 14), (75, 34), (90, 6), (46, 46)) for t in np.arange(36)*math.tau/36]; return np.array(E)
+    E += [(*(crown.AT[k]+np.array(d)), z) for k, z in ((0, WALK+1.6), (1, WALK+1.6), (2, WALK+1.6), (3, WALK+1.6), (0, Z+10.), (1, Z+15.3), (2, Z+7.6), (3, Z+9.3)) for d in ((0, 0), (.9, .9), (-.9, .9), (.9, -.9), (-.9, -.9))]; E += [(-245+q*math.cos(t), -35+q*math.sin(t), h) for q, h in ((60, 14), (75, 34), (90, 6), (46, 46)) for t in np.arange(36)*math.tau/36]; return np.array(E)
 
 
 def one_sided(p):
@@ -96,7 +96,7 @@ def occluders():
         for s0, s1 in (((3.4, 15.2), (24.8, 36.6)) if i in (1, 3) else ((3.4, 36.6),) if i == 0 else ((3.4, 24.), (30., 36.6))): out.append((a+u*s0-n*.9, a+u*s1-n*.9, FOOT+.3, WALK-.3, 'curtain'))
     import ranges
     for l in ranges.LOTS: q = np.array(l['poly'], float); c = q.mean(0); w = np.ptp(q[:, 0])/2-.8; out.append((c-[w, 0], c+[w, 0], l['floor']+.1, l['eave']-.4, l['id']))
-    for k, z in ((1, Z+8.), (2, Z+10.)): c = crown.AT[k]; out += [(c-[2., 0], c+[2., 0], FOOT+.3, WALK-.3, 'tower'), (c-[0, 2.], c+[0, 2.], FOOT+.3, WALK-.3, 'tower')]
+    for k, z in ((0, Z+8.), (1, Z+10.)): c = crown.AT[k]; out += [(c-[2., 0], c+[2., 0], FOOT+.3, WALK-.3, 'tower'), (c-[0, 2.], c+[0, 2.], FOOT+.3, WALK-.3, 'tower')]
     return [dict(at=world([*(a+b)/2, (z0+z1)/2]), turn=turn(math.atan2(*(b-a)[::-1])), wide=round(float(np.hypot(*(b-a)))*U, 1), high=round((z1-z0)*U, 1), inside=k) for a, b, z0, z1, k in out]
 
 

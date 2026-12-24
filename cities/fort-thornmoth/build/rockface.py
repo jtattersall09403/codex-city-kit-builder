@@ -18,7 +18,7 @@ def _line(line, step):
     Q = np.column_stack([PchipInterpolator(s, P[:, k])(S) for k in (0, 1)]) if len(P) > 2 else np.column_stack([np.interp(S, s, P[:, k]) for k in (0, 1)]); t = np.gradient(Q, axis=0); t /= np.hypot(*t.T)[:, None]; return s, S, Q, np.column_stack((t[:, 1], -t[:, 0]))
 
 
-def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05, lean=OUT, turf=0):
+def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05, lean=OUT, turf=0, back=0.):
     import fast_simplification as fs
     r = np.random.default_rng(seed); s, S, Q, N = _line(line, step); B = np.interp(S, s, brow); F = np.interp(S, s, foot); L = S[-1]; end = np.clip(np.minimum(S/3. if ends[0] else 9., (L-S)/3. if ends[1] else 9.), 0, 1)**.7
     top = float(B.max()); low = float(F.min())-1.1; R = np.arange(0, 1.0001, step/max(top-low, 1.5)); H, X = np.meshgrid(R, S, indexing='ij'); z0 = F-1.1; Zz = z0+(B-z0)*H          # rows follow brow and foot
@@ -30,6 +30,8 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
     out -= .28*np.exp(-(np.minimum(t, 1-t)*(edges[k]-edges[k-1])/.13)**2)*np.clip(.6+_noise(np.stack([X, Zz, X*0], -1), seed+9, 4., 2), .1, 1.2)          # the soft bed joints weather back
     P3 = np.stack([X, Zz, X*0], -1); out += .55*_noise(P3, seed+11, 6., 3)+.10*_noise(P3, seed+12, .9, 2); stand = lean*(1-H)**1.15; d = (stand+.35+np.clip(out, -.25, 2.))*(.25+.75*end); d = np.where(H > .985, -.7, d); hgt = Zz-.42*np.clip(d-.2, 0, 2)*np.clip((H-.80)/.2, 0, 1)-(1-end)*(Zz-z0)*.45*H
     V = np.stack([Q[None, :, 0]+N[None, :, 0]*d, Q[None, :, 1]+N[None, :, 1]*d, hgt-np.where(H > .985, .12, 0)], -1); a, b = H.shape; i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
+    if back:          # the rock goes on behind its brow to the wall that stands on it
+        ex = [np.stack([Q[:, 0]-N[:, 0]*back*t, Q[:, 1]-N[:, 1]*back*t, B-.10+(.10+.45*np.abs(_noise(np.stack([S, S*0+t*3, S*0], -1), seed+21, 2.2, 2)))*(1 if t < 1 else .7)], -1) for t in (.28, .62, 1.)]; V = np.concatenate([V[:-1], np.stack(ex)]); a = len(V); i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
     v0 = V.reshape(-1, 3); n = np.cross(v0[T_[:, 1]]-v0[T_[:, 0]], v0[T_[:, 2]]-v0[T_[:, 0]]); want = np.repeat(np.repeat(N[None, :-1], a-1, 0).reshape(-1, 2), 2, 0)
     if (n[:, :2]*want).sum() < 0: T_ = T_[:, ::-1]
     v, f = fs.simplify(v0.astype('f4'), T_.astype('i4'), target_count=int(tris), agg=8); v = v.astype(float); skin(m, v, f, seed, moss, top, turf=turf)

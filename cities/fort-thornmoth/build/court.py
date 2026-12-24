@@ -61,6 +61,10 @@ def shrine(m):
 def smith(m):
     """Between the bond house and the arms store: a tiled roof on river poles where the garrison's armour is mended."""
     x0, x1 = -246.75, -243.25; a = np.array([x0, Y0+T]); leanto(m, a, np.array([1., 0]), np.array([0, 1.]), .1, x1-x0-.1, 5.0, Z, 4.1, 2.75, 'tile', 3); canes(m, (x0+.25, -52.6), (x0+.25, -49.4), Z, 1.9, seed=8); beam(m, (x0+.6, -53.05, Z+1.55), (x1-.6, -53.05, Z+1.55), .1, .14, .85); [m.lathe('metal', (x, -52.97, Z+1.42), [(.02, 0), (.02, .1)], 4, .7) for x in np.linspace(x0+.9, x1-.9, 5)]
+    import wares; y = -52.55; boards(m, (x0+.75, y-.36, 0), (1, 0), (0, 1), 2.1, .72, Z+.86, .24, .09, .85, 6); [beam(m, (x0+.75+a, y+b, Z), (x0+.75+a, y+b, Z+.78), .13, .13, .8) for a in (.15, 1.95) for b in (-.24, .24)]; boards(m, (x0+.85, y-.28, 0), (1, 0), (0, 1), 1.9, .56, Z+.26, .28, .05, .7, 8); m.solid((x0+1.8, y, Z+.45), (2.1, .72, .9))          # the mender's own bench, its shelf, what hangs over it
+    m.add(wares.basket('salt', .22, .26), (x0+1.2, y, Z+.28)); m.add(wares.coil(.2, 3), (x0+2.2, y, Z+.28)); m.add(wares.basket(None, .17, .18), (x0+1.1, y+.05, Z+.87)); [m.beam('metal', (x0+1.6+i*.26, y-.1, Z+.90), (x0+1.68+i*.26, y+.22-.05*i, Z+.90), .035, .03, .75) for i in range(4)]
+    for i, x in enumerate(np.linspace(x0+.9, x1-.9, 5)): craft.rope(m, [(x, -52.93, Z+1.5), (x-.05, -52.92, Z+1.25), (x-.03, -52.92, Z+.98-.05*(i % 3)), (x+.05, -52.92, Z+1.02), (x+.05, -52.92, Z+1.3), (x, -52.93, Z+1.5)], .017, ROPE, sides=4, tail=False)
+    for i, x in enumerate((x0+.32, x0+.32)): c = np.array([x+.03, -50.4-1.05*i, Z+1.25]); [m.poly('reed', [c+[.02+.03*(1-k), R*math.cos(t), R*math.sin(t)] for t in np.arange(10)*math.tau/10], [(.5+.4*math.cos(t), REED.v('mat', .5+.42*math.sin(t))) for t in np.arange(10)*math.tau/10], k*.95) for k, R in ((.8, .38), (1.1, .22))]          # reed shields drying
 
 
 def trough(m):
@@ -80,4 +84,4 @@ def drill(m):
 
 
 def build():
-    y = Mesh(); floor(y); w = Mesh(); ways(w); drain(w); shrine(w); smith(w); trough(w); drill(w); return dict(Court=y, CourtWorks=w)
+    y = Mesh(); floor(y); w = Mesh(); ways(w); drain(w); shrine(w); smith(w); trough(w); drill(w); import mending; return dict(Court=y, CourtWorks=w, MusterRoof=mending.muster(), Cistern=mending.well(), Cords=mending.cords())
