@@ -31,6 +31,17 @@ class Unmet(unittest.TestCase):
     def test_the_shared_check_finds_a_face_turned_about(self):
         T = box(); eyes = np.array([[30., 0, 2], [0, 30., 2], [0, -30., 2], [-30., 0, 2]]); self.assertFalse(faces.backs(T, eyes)); T[8] = T[8][::-1]; self.assertEqual(list(faces.backs(T, eyes)), [8])
 
+    def test_a_back_under_a_thin_overlay_is_hidden_and_a_sheet_laid_twice_is_right(self):
+        """Thorn's rooms: the back of a panel 3 mm under its painted band, and a cloth with a face each way."""
+        x = np.array([[0, -1, 0], [0, 1, 0], [0, 1, 3], [0, -1, 3]], float); towards = np.array([x[[0, 1, 2]], x[[0, 2, 3]]]); eyes = np.array([[4., 0, 1.7], [3., .5, 1.7]]); away = towards[:, ::-1]
+        self.assertEqual(sorted(faces.backs(away, eyes)), [0, 1]); self.assertFalse(faces.backs(np.concatenate([away-[.003, 0, 0], towards]), eyes)); self.assertFalse(faces.backs(np.concatenate([away, towards]), eyes))
+        self.assertTrue(faces.backs(np.concatenate([away, away]), eyes))
+        other = np.array([x[[1, 2, 3]], x[[1, 3, 0]]]); self.assertFalse(faces.backs(np.concatenate([away, other]), eyes))          # its two sides cut along other diagonals (Tsonac)
+
+    def test_a_closed_post_shows_no_back(self):
+        T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
+        self.assertFalse(faces.backs(T, eyes, least=1e-4))
+
     def test_the_previews_draw_one_side(self):
         for f in ('kits/core/lite/show.py', 'kits/materials/finish.py'): self.assertIn("'Backfacing'", (Path(__file__).resolve().parents[1]/f).read_text())
 
