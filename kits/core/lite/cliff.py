@@ -202,7 +202,7 @@ def dress(m, C, P, uv, col, N, tile=TILE):
 
 def lay(m, row, P, along, across, col, N, mat='cover', fold=True, wide=None):
     """Triangles on one row of the shared sheet. along and across: metres at each corner. Where a surface is wider than the row it is
-    cut on the row's edge and the picture is turned back, so it meets itself."""
+    cut on the row's edge and the picture is turned back, so it meets itself; a row of stone is also moved along there, so no figure stands over its own reflection."""
     from sheets.cliff import COVER, ROWS
     p, q = ROWS[row] if isinstance(row, str) else row; wide = wide or COVER; high = (q - p) * wide; P = np.asarray(P, float).reshape(-1, 3, 3); n = len(P); col = np.broadcast_to(col, P.shape) if np.ndim(col) != 1 or len(np.atleast_1d(col)) == 3 else col
     A = np.concatenate((P, np.broadcast_to(np.asarray(N, float), P.shape), col, np.asarray(along, float).reshape(n, 3, 1), np.asarray(across, float).reshape(n, 3, 1) / high), -1); todo = list(A); out = []
@@ -212,7 +212,7 @@ def lay(m, row, P, along, across, col, N, mat='cover', fold=True, wide=None):
             out.append(t); continue
         up = v > c; k = int(np.flatnonzero(up == (up.sum() == 1))[0]); a, b, d = t[k], t[(k + 1) % 3], t[(k + 2) % 3]; ab = a + (b - a) * (c - a[10]) / (b[10] - a[10]); ad = a + (d - a) * (c - a[10]) / (d[10] - a[10]); ab[10] = ad[10] = c
         todo += [np.stack((a, ab, ad))] + [x for x in (np.stack((ab, b, d)), np.stack((ab, d, ad))) if np.linalg.norm(np.cross(x[1, :3] - x[0, :3], x[2, :3] - x[0, :3])) > 1e-6]
-    A = np.array(out); band = np.floor(A[..., 10].mean(1) + 1e-9); f = A[..., 10] - band[:, None]; f = np.clip(np.where(band[:, None] % 2 == 0, f, 1 - f), .012, .988); m._put(mat, A[..., :3], np.stack((A[..., 9] / wide, 1 - (p + (q - p) * f)), -1), A[..., 6:9], A[..., 3:6])
+    A = np.array(out); band = np.floor(A[..., 10].mean(1) + 1e-9); f = A[..., 10] - band[:, None]; f = np.clip(np.where(band[:, None] % 2 == 0, f, 1 - f), .012, .988); m._put(mat, A[..., :3], np.stack((A[..., 9] / wide + (0 if isinstance(row, str) else (band * .381966 % 1)[:, None]), 1 - (p + (q - p) * f)), -1), A[..., 6:9], A[..., 3:6])
 
 
 def tube(m, path, r, sides=5, col=1., row='bark', slide=0., cap=False, flat=1.):
@@ -221,7 +221,7 @@ def tube(m, path, r, sides=5, col=1., row='bark', slide=0., cap=False, flat=1.):
     X = np.asarray(path, float); r = np.broadcast_to(np.asarray(r, float), len(X)); f = np.gradient(X, axis=0); f /= np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-9); up = np.array((0, 0, 1.)) if abs(f[0, 2]) < .9 else np.array((0, 1., 0)); rows, nor = [], []
     for x, d, q in zip(X, f, r):
         a = np.cross(d, up); a /= max(np.linalg.norm(a), 1e-9); up = np.cross(a, d); t = np.arange(sides + 1) * 2 * pi / sides; n = np.cos(t)[:, None] * a + np.sin(t)[:, None] * up; rows.append(x + q * n * 1.); nor.append(n)
-    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.03 + .94 * np.abs(np.arange(sides + 1) / sides * 2 - 1))); C = np.broadcast_to(np.asarray(col, float).reshape(-1, 1) if np.ndim(col) else np.full((len(X), 1), float(col)), (len(X), 1))
+    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.08 + .84 * np.minimum(np.arange(sides + 1) / (sides // 2), (sides - np.arange(sides + 1)) / (sides - sides // 2)))); C = np.broadcast_to(np.asarray(col, float).reshape(-1, 1) if np.ndim(col) else np.full((len(X), 1), float(col)), (len(X), 1))
     i = np.arange(len(X) * (sides + 1)).reshape(len(X), -1); F = np.concatenate((np.stack((i[:-1, :-1], i[1:, :-1], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[:-1, 1:]), -1).reshape(-1, 3)))
     uv = np.stack(np.broadcast_arrays(L[:, None] / COVER, V), -1).reshape(-1, 2); g = P.reshape(-1, 3)[F]; ok = (np.cross(g[:, 1] - g[:, 0], g[:, 2] - g[:, 0]) * K.reshape(-1, 3)[F].mean(1)).sum(-1); F = np.where((ok < 0)[:, None], F[:, ::-1], F)
     m._put('cover', P.reshape(-1, 3)[F], uv[F], np.repeat(np.broadcast_to(C, (len(X), sides + 1)).reshape(-1, 1), 3, 1)[F], K.reshape(-1, 3)[F])
@@ -246,9 +246,9 @@ def card(m, a, b, down, cell=None, row='cells', col=1., bow=0., N=None, slide=0.
         m.quad('cover', L[k], R[k], R[k + 1], L[k + 1], [(u[0], V[k]), (u[1], V[k]), (u[1], V[k + 1]), (u[0], V[k + 1])], col, None if N is None else np.broadcast_to(np.asarray(N, float), (4, 3)))
 
 
-def boxed(V, T, u, tile, shift=(0, 0)):
+def boxed(V, T, u, tile, shift=(0, 0), level=1.05):
     """Each face takes the sheet from the side it looks to. V is along, out, up, so beds stay level and joints stay upright."""
-    p = V[T]; a = np.abs(u * (1.15, 1, 1.05)).argmax(1); uv = np.empty((len(T), 3, 2)); U, W = tile
+    p = V[T]; a = np.abs(u * (1.15, 1, level)).argmax(1); uv = np.empty((len(T), 3, 2)); U, W = tile
     for k, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
         q = a == k; uv[q] = np.stack((p[q][..., i] / U, 1 + p[q][..., j] / W), -1) + (np.array(shift) if k == 1 else (.37 * (k + 1), 0 if k == 0 else .21))
     return uv
@@ -309,7 +309,7 @@ def _finish(C, V, F, I, tris, tint, cover, length, turn, radius, high, seat, sol
     X = V.reshape(-1, 3); tree = cKDTree(X); tile = tile or (length / max(1, round(length / TILE[0])) if length else TILE[0], TILE[1])
     def made(n):
         v, t = simplify(X, F, n); i = tree.query(v)[1]; info = {k: a.reshape(-1)[i] for k, a in I.items()}; W = bend(v, length, turn, radius); N, _ = normals(W, t); _, u = normals(v, t)
-        c = (info['top'][t].mean(1) > .3) & (u[:, 2] < -.45) & (v[t][..., 2].mean(1) > -.3) if cover else np.zeros(len(t), bool); m = paint(C, v, t, N, u, info, tint, boxed(v, t, u, tile), c, W); return m
+        c = (info['top'][t].mean(1) > .45) & (u[:, 2] < -.62) & (v[t][..., 2].mean(1) > -.3) if cover else np.zeros(len(t), bool); uv = boxed(v, t, u, tile, level=.45 if C.row else 1.05); uv[..., 1] -= C.dip * v[t][..., 0] / tile[1] * (np.abs(u[:, 1:2]) > .5); m = paint(C, v, t, N, u, info, tint, uv, c, W); return m
     m = made(tris); m.far = made(max(36, tris * .15)); m.seat = seat; m.high = high
     P = bend(V, length, turn, radius); mid = radians(turn) / 2; m.hulls = [q for q in solids(P, solid * np.array((-sin(mid), cos(mid), -.35)), limit=most)]
     e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; m.length = float(length); return m
@@ -333,6 +333,8 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
         d = shape(A, Z, d)
     elif high > 1.5:                                # its top edge is broken back, never a brim
         d = d - .5 * size * ease((Z / top - .80) / .2) ** 1.5 - np.maximum(d, 0) * ease((Z / top - .7) / .2)
+    else:                                           # nor has a low one: no bed at its edge stands out over the one below
+        d = np.where(Z > .4 * top, np.minimum.accumulate(np.where(Z > .4 * top, d, 9.), 0), d) - .10 * size * ease((Z / top - .75) / .25)
     k = float(np.clip(C.wear * min(1, r) / h, .5, 7)); d = gaussian_filter(d, k, mode=('nearest', 'wrap')); ring = lambda R, d: (R * half[0] + d, R * half[1] + d)
     x, y = ring(R, d); rows = [np.stack((np.cos(A) * x, np.sin(A) * y, Z), -1)]; nt = max(4, round(r * .9 / h / 1.4)); t = np.linspace(0, 1, nt)[1:, None]; edge = rows[0][-1]; c0 = edge.mean(0); f = 1 - t
     c = edge[None] * f[..., None] + c0 * (1 - f[..., None]); zc = edge[:, 2] * f + (1 - f) * (float(np.percentile(edge[:, 2], 70)) + crown * .12 * high); c = np.stack((c[..., 0], c[..., 1], zc + np.minimum(1, r) * C.rough[0] * 1.6 * _noise(np.stack((c[..., 0], c[..., 1], 0 * zc), -1), seed + 11, max(.5, r * .7), 3) * np.sin(pi * np.clip(f, 0, 1)) ** .5), -1); rows.append(c)

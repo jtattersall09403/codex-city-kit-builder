@@ -14,7 +14,7 @@ from lite import shade
 from lite.mesh import Mesh
 import countries, parts
 
-SOURCES = [Path(parts.__file__), ROOT / 'kits/core/lite/cliff.py', ROOT / 'kits/core/lite/rock.py', ROOT / 'kits/core/lite/shade.py']
+SOURCES = [ROOT / 'kits/core/lite/cliff.py', ROOT / 'kits/core/lite/rock.py', ROOT / 'kits/core/lite/shade.py']
 SKIN = (1., (.4, .4, .4), 24, .25)
 
 
@@ -29,21 +29,36 @@ def make(job):
         if q is not None: shade.place({'a': q}, [('a', (0, 0, 0), 0, 1, 'a')], low=.38, reach=2.6)
     if m.ends and not getattr(m, 'prof', None):                                      # the line of its top, for whoever lays ground to it
         V = m.face[0][m.lip]; i = np.linspace(0, len(V) - 1, 33).astype(int); m.prof = V[i][:, [0, 2]].tolist()
+    if m.ends and getattr(m, 'face', None): m.pit = max(0., -float(m.face[0][:m.lip + 1, :, 1].min()))          # how far in its face goes: the ground stays behind that
     m.face = None; m.far = far; f.parent.mkdir(parents=True, exist_ok=True)
     for old in f.parent.glob(f'{country}-{name}-*.pkl'): old.unlink()
     f.write_bytes(pickle.dumps(m)); return m
 
 
-def stamp(c):
-    """What a country's pieces are made from: the shared code, and its own character with the functions it names."""
-    import inspect
-    K = countries.KINDS[c]; f = [v for v in vars(K).values() if callable(v)] + [countries.LANDMARK.get(c)]; own = repr([v for v in vars(K).values() if not callable(v)]) + ''.join(inspect.getsource(v) for v in f if v)
-    return hashlib.sha1(b''.join(p.read_bytes() for p in SOURCES) + own.encode()).hexdigest()[:10]
+def reads(f, seen):
+    """Every function of ours a function calls, as text: a piece is made again only when something it is made with has changed."""
+    if id(f) in seen: return ''
+    seen.add(id(f)); out = []
+    def code(c): out.append(repr((c.co_code, c.co_names, [k for k in c.co_consts if not hasattr(k, 'co_code')]))); n = set(c.co_names); [n.update(code(k)) for k in c.co_consts if hasattr(k, 'co_code')]; return n
+    names_ = code(f.__code__); near = [f.__globals__.get(n) for n in names_] + [c.cell_contents for c in f.__closure__ or ()] + list(f.__defaults__ or ())
+    for v in near:
+        if callable(v) and hasattr(v, '__code__') and Path(v.__code__.co_filename).parent == Path(__file__).parent: out.append(reads(v, seen))
+        elif isinstance(v, (str, int, float, tuple, dict)): out.append(repr(v) if '0x' not in repr(v) else '')
+    return ''.join(sorted(out))
+
+
+SHARED = b''.join(p.read_bytes() for p in SOURCES)
+
+
+def stamp(c, name):
+    """What a piece is made from: the shared code, its country's character, and the functions it is made by."""
+    K = countries.KINDS[c]; f = countries.LANDMARK[c] if name == 'Landmark' else parts.family(K)[name]; seen = set(); own = repr([v for k, v in vars(K).items() if k != 'extra' and not callable(v)]) + reads(f, seen) + ''.join(reads(v, seen) for v in vars(K).values() if callable(v))
+    return hashlib.sha1(SHARED + own.encode()).hexdigest()[:10]
 
 
 def pieces(country, only=None):
-    mark = stamp(country); n = [k for k in names(country) if not only or k in only]
-    with ProcessPoolExecutor(4) as ex: return dict(zip(n, ex.map(make, [(country, k, mark) for k in n])))
+    n = [k for k in names(country) if not only or k in only]
+    with ProcessPoolExecutor(4) as ex: return dict(zip(n, ex.map(make, [(country, k, stamp(country, k)) for k in n])))
 
 
 def grounds():

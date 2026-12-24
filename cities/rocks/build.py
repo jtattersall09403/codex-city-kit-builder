@@ -33,7 +33,7 @@ def main(which):
     for i, c in enumerate(STANDS):
         P = kit.pieces(c); box = lambda m: (lambda lo, hi: [*(math.floor(v * U) for v in lo), *(math.ceil(v * U) for v in hi)])(*m.bounds())
         for j, (k, m) in enumerate(P.items()):
-            n = model(c, k); f = rf'{FOLDER}\{n}'; near.append(dict(path=D / f'Data/meshes/Argonia/Rocks/{n}.nif', parts=m.merged(), boxes=m.boxes, hulls=m.hulls))
+            n = model(c, k); f = rf'{FOLDER}\{n}'; near.append(dict(path=D / f'Data/meshes/Argonia/Rocks/{n}.nif', big=k == 'Landmark', parts=m.merged(), boxes=m.boxes, hulls=m.hulls))
             B[n] = dict(model=f + '.nif', sig='STAT', obnd=box(m), country=c, seat=round(m.seat, 2), high=round(float(m.high), 2), ends=[[round(v, 3) for v in e] for e in m.ends], grows=spots(c, j, m), **({'up': round(m.up, 2)} if getattr(m, 'up', 0) else {}))
             if far(m): away.append(dict(path=D / f'Data/LOD/meshes/Argonia/Rocks/{n}_lod_0.nif', name=f'{n}_lod_0', far=True, parts=m.far.merged())); L.append(dict(model=f + '.nif', lod=f + '_lod_0.nif', triangles=m.far.count))
         for q, (s, f) in enumerate(stretch.lands(c).items()):

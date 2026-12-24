@@ -8,7 +8,7 @@ from lite.cliff import Country, ease
 from lite.rock import _noise
 from sheets.cliff import Face
 from lite.cliff import boulder, run, stand
-from parts import Kind, fan, pillar, put
+from parts import Kind, arch, fan, pillar, put
 
 
 def lit(info, base=.88, curve=.18, crack=.34, tone=.08): return base + curve * info['curve'] - crack * info['open'] + tone * info['tone']
@@ -37,13 +37,13 @@ MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp
 
 def mesa_landmark():
     """The leaning pillar: a column the cliff left behind, 19 m tall, with a piece of the hard cap still on it and a way worn round it."""
-    C = replace(MESA.cliff, setback=.22, chip=.2, foot=(.9, 1.6), wear=.13, crack=(.10, .22), rough=(.05, 1.4)); return pillar(C, 377, (5.3, 4.6), 18.6, mesa_tint, sides=7, taper=.12, out=.5, lean=(2.2, -.6), seat=1.6, crown=.03, square=.9, h=.13)
+    C = replace(MESA.cliff, setback=.22, chip=.2, foot=(.9, 1.6), wear=.13, crack=(.10, .22), rough=(.05, 1.4)); return pillar(C, 377, (5.3, 4.6), 18.6, mesa_tint, sides=7, taper=.12, out=.5, lean=(2.2, -.6), seat=1.6, crown=.03, square=.9, h=.13, tris=7500)
 
 
 # --- the mud banks: Kotherra, Topal Bay, Althii, the bights ---------------------------------------------------------------------
 def mud_tint(P, N, i):
-    z = P[..., 2]; wet = ease((.55 - z + .16 * _noise(P, 41, 2.2, 3)) / .4); drift = np.exp(-((z - .62 - .07 * _noise(P * (1, 1, 0), 42, 2., 2)) / .06) ** 2) * (N[..., 2] < .9); weed = ease(.2 + _noise(P, 43, 1.6, 3)) * ease((.35 - z) / .3)
-    c = lit(i, 1.0, .14, .30, .05); return rgb(c, ((.50, .43, .42), wet), ((.62, .56, .46), .7 * drift), ((.60, .72, .42), .45 * weed))
+    z = P[..., 2]; wet = ease((.62 - z + .16 * _noise(P, 41, 2.2, 3)) / .4); drift = np.exp(-((z - .62 - .07 * _noise(P * (1, 1, 0), 42, 2., 2)) / .06) ** 2) * (N[..., 2] < .9); weed = ease(.2 + _noise(P, 43, 1.6, 3)) * ease((.35 - z) / .3)
+    c = lit(i, .74, .14, .30, .05); return rgb(c, ((.56, .52, .52), wet), ((.62, .56, .46), .7 * drift), ((.60, .72, .42), .45 * weed))
 
 
 def mud_grow(K, name, m, g):
@@ -96,22 +96,30 @@ def drift(K, seed, length=5.):
     m.far = None; m.seat = .05; m.high = .2; m.ends = []; return m
 
 
-MUD = Kind('banks-mud', 'Mud', has=('bank', 'made', 'way'), heights=(('04', .4), ('08', .8), ('15', 1.5)), skip=('Laid15',), tint=mud_tint, grit=(.70, .44, .33), rubble='rubble', grow=mud_grow, fringe=.8,
-           cliff=Country('mud', seed=11), cap=Country('mud', seed=11), bank=Country('mud', seed=12, beds=(.14, .42), proud=.035, joints=(.9, 2.6), setback=.10, block=.03, stagger=.9, tilt=.10, crack=(.06, .07), seam=(.05, .03), wear=.12, rough=(.045, .8), chip=.05, sway=.42, slant=.6, lean=.62, foot=(.75, .30), top=.07, turf=(.82, .95, .55)),
+MUD = Kind('banks-mud', 'Mud', has=('bank', 'made', 'way'), heights=(('04', .4), ('08', .8), ('15', 1.5)), skip=('Laid15',), tint=mud_tint, grit=(.40, .27, .21), rubble='rubble', grow=mud_grow, fringe=.8, roots=(3.2, .9, .03), earth=(.62, .56, .55),
+           cliff=Country('mud', seed=11), cap=Country('mud', seed=11), bank=Country('mud', seed=12, beds=(.14, .42), proud=.05, joints=(1.2, 3.4), setback=.06, block=.015, stagger=.9, tilt=.05, crack=(.10, .06), seam=(.05, .03), wear=.13, rough=(.03, 1.4), chip=.0, sway=.55, slant=.6, lean=-.10, foot=(1.15, .34), top=.07, turf=(.62, .78, .48)),
            extra=dict(Slick=slick, SlickSmall=lambda K, s: slick(K, s, 4., 3.2, .22), Stranded=stranded, StrandedLow=lambda K, s: stranded(K, s, 1.9, .9), Drift=drift))
-MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.045, .022, .014), (.200, .108, .068), (.36, .225, .155)), contrast=.6, beds=9, bed=.35, runs=.15, run=(.09, .055, .04), shine=.55, metres=4., seed=11, depth=.5)
+MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.036, .022, .015), (.150, .092, .063), (.25, .172, .125)), contrast=.42, beds=9, bed=.35, runs=.15, run=(.09, .055, .04), shine=.6, metres=4., seed=11, depth=.26)
 
 
 # --- the black coast: Hatandros' heads, Skeith ------------------------------------------------------------------------------------
 def coast_tint(P, N, i):
     z = P[..., 2]; n = _noise(P, 51, 2.4, 3); wet = ease((1.35 + .35 * n - z) / .35); weed = wet * ease(.55 + .9 * _noise(P, 52, 1.1, 3)) * ease((1.15 + .3 * n - z) / .3); barn = np.exp(-((z - 1.32 - .25 * n) / .20) ** 2) * ease(.35 + _noise(P, 53, .6, 3)); lic = ease(.05 + 1.1 * _noise(P, 54, 2.2, 3)) * ease((z - 3.) / 2.); up = ease((N[..., 2] - .5) / .3)
-    c = lit(i, .92, .2, .36, .10) + .06 * up; return rgb(c, ((.52, .56, .54), .8 * wet), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
+    c = lit(i, .76, .2, .36, .10) + .05 * up; return rgb(c, ((.93, 1.0, .94), 1 + 0 * z), ((.52, .56, .54), .8 * wet), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
+
+
+def coast_shape(q, L, high):
+    """In one part of each run the rock cooled in columns, and the sea has broken them off at every height."""
+    g = np.random.default_rng(q + 7); at = g.uniform(.3, .7) * L; half = min(.30 * L, 3.2); w = .66; tops = g.uniform(-.09, .09, 80); peak = g.uniform(.42, .62) if high > 6 else g.uniform(.5, .7)
+    def f(s, z, d):
+        x = (s - at) / w + .10 * np.sin(z * .9); i = np.floor(x).astype(int); u = x - i - .5; span = np.abs((i + .5) * w / half); m = span < 1; top = high * (peak * (1 - .55 * span ** 1.5) + tops[i % 80]); up = ease((top - z) / .12 + .5); block = .10 * (np.sin((z + 3 * tops[i % 80]) * 2.1 + i) > .93); return d * (1 - .75 * m * up) + m * up * (.95 - .45 * span + 3. * tops[(i * 7 + 3) % 80] - 1.1 * np.abs(u) ** 2.2 - block)
+    return f
 
 
 def coast_grow(K, name, m, g):
     """Weed hangs from the rock as high as the tide reaches."""
     if not getattr(m, 'face', None) or name not in ('run', 'bank', 'outcrop', 'hollow', 'stack'): return
-    V, P = m.face; closed = P is V; n = P.shape[1]; hang(m, P, V[..., 2], g, int(np.clip(m.length * 2.2 if hasattr(m, 'length') and not closed else 12, 5, 26)), (.35, 1.15), ('weed', 'weed2'), (.42, .75), closed)
+    V, P = m.face; closed = P is V; n = P.shape[1]; hang(m, P, V[..., 2], g, int(np.clip(m.length * 2.2 if hasattr(m, 'length') and not closed else 12, 5, 26)), (.35, 1.15), ('weed', 'weed2'), (.42, .75), closed, col=(.5, .75))
 
 
 def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=None):
@@ -127,7 +135,7 @@ def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=N
 
 def ledge_shelf(K, seed, w=9., d=5.5):
     """The step the sea has cut at the foot of the cliff: flat, cracked, holding pools."""
-    m = stand(replace(K.cliff, rough=(.07, 1.3), foot=(.4, .5), notch=(), setback=.3, sway=.2, lean=0.), seed, (w / 2, d / 2), .85, sides=8, taper=.05, crown=.03, square=.6, tris=760, tint=K.tint, seat=1.); K.grow(K, 'outcrop', m, np.random.default_rng(seed)); return m
+    m = stand(replace(K.cliff, rough=(.07, 1.3), foot=(.7, .5), notch=(), setback=.12, block=.08, sway=.2, lean=0., tilt=.04, crack=(.08, .14), beds=(.3, .6)), seed, (w / 2, d / 2), .85, sides=8, taper=.05, crown=.03, square=.6, tris=760, tint=K.tint, seat=1.); K.grow(K, 'outcrop', m, np.random.default_rng(seed)); return m
 
 
 def shingle(K, seed, length=8., out=3.6, high=.7): return fan(K, seed, length, high, out, tris=200, blocks=12, size=(.18, .6), row='pebble')
@@ -143,14 +151,15 @@ def pillars(K, seed):
 
 def coast_landmark():
     """The Grey Tooth: a spire of the black coast, 26 m, with the way the wreckers cut up it."""
-    C = replace(COAST.cliff, setback=.30, chip=.25, foot=(1.4, 1.6), notch=(), wear=.10, crack=(.10, .3)); m = pillar(C, 543, (6.3, 5.2), 26., coast_tint, sides=5, taper=.40, out=.35, wide=1.25, lean=(1.6, -.8), seat=2., crown=.10, square=1., h=.15, tris=3700); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
+    C = replace(COAST.cliff, setback=.34, chip=.3, foot=(1.4, 1.6), notch=(), wear=.08, crack=(.10, .3), sway=.5, slant=.6); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.75, wide=1.3, climb=14., lean=(1.9, -.8), seat=2., crown=.30, square=1., h=.13, tris=7000)
+    q = stand(C, 547, (3.2, 2.8), 15.5, sides=5, taper=.55, square=1., crown=.45, tris=2200, seat=2., tint=coast_tint, lean=(1.5, .4)); far = q.far; put(m, q, (7.6, 1.6, 0)); m.far.add(far, (7.6, 1.6, 0)); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
 
 
-COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.40, .44, .43), grow=coast_grow, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
-             cliff=Country('coast', seed=21, beds=(.9, 3.4), proud=.18, joints=(.7, 2.3), setback=.62, block=.16, stagger=.12, tilt=.09, crack=(.09, .42), seam=(.05, .09), wear=.04, rough=(.07, 1.), slant=.35, chip=.28, sway=.6, lean=.07, foot=(1.0, .7), notch=(1.15, .5, .30), top=.16, turf=(.80, .86, .60)),
+COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.34, .38, .36), grow=coast_grow, shape=coast_shape, out=.12, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
+             cliff=Country('coast', seed=21, beds=(1.6, 5.5), proud=.10, joints=(.6, 2.6), setback=.66, block=.20, stagger=.45, tilt=.16, crack=(.09, .42), seam=(.04, .06), wear=.05, rough=(.10, 1.3), slant=1.1, chip=.34, sway=1.15, lean=.07, foot=(1.0, .7), notch=(1.15, .5, .30), top=.16, turf=(.80, .86, .60)),
              bank=Country('coast', seed=22, beds=(.3, .9), proud=.14, joints=(.5, 1.6), setback=.30, block=.10, stagger=.3, tilt=.1, crack=(.07, .2), wear=.05, rough=(.06, .8), chip=.2, sway=.4, lean=.32, foot=(.7, .5), top=.12, turf=(.80, .86, .60)),
              cap=Country('coast', seed=23, beds=(.4, 1.), proud=.10, joints=(.8, 2.), setback=.30, block=.10, crack=(.08, .3), wear=.05, chip=.2, sway=.3, lean=.05, foot=(0, 1), top=.12, turf=(.80, .86, .60)),
-             extra=dict(SeaLedge=ledge_shelf, Shingle=shingle, Pillars=pillars))
+             extra=dict(SeaLedge=ledge_shelf, Shingle=shingle, Pillars=pillars, Arch=lambda K, s: arch(K, s, 8., 7.5, 2.2, 2.6)))
 COAST_FACE = Face(scans=(('dark_rock_02', 1.), ('rock_face_03', .5)), ramp=((.020, .024, .022), (.098, .112, .102), (.215, .235, .210)), contrast=.95, beds=4, bed=.4, runs=.3, run=(.05, .055, .05), lichen=(((.26, .25, .17), .16, 9),), shine=.3, metres=5., seed=21, depth=.6)
 
 
@@ -160,17 +169,28 @@ def river_tint(P, N, i):
 
 
 def soil_tint(P, N, i):
-    z = P[..., 2]; n = _noise(P, 63, 2.4, 3); wet = ease((.45 + .2 * n - z) / .4); c = lit(i, .98, .14, .30, .06); return rgb(c, ((.50, .46, .43), .85 * wet))
+    z = P[..., 2]; n = _noise(P, 63, 2.4, 3); wet = ease((.45 + .2 * n - z) / .4); c = lit(i, .94, .14, .30, .12); return rgb(c, ((.50, .46, .43), .85 * wet))
 
 
-def river_grow(K, name, m, g):
-    """Rootlets of the turf hang out of a cut bank where the river has taken the soil from under them."""
-    if name != 'bank' or m.high < .7: return
-    V, P = m.face; L = float(V[0, :, 0].max())
-    for _ in range(int(3 + L * .8)):
-        j = int(g.integers(3, P.shape[1] - 3)); a = P[m.lip - 2, j]
-        if a[2] < .6 * m.high: continue
-        l = g.uniform(.35, .75) * min(1.4, m.high); n = np.array((g.normal(0, .12), -1., 0)); p = np.array([a + (0, .1, -.08), a + n * .10 + (0, 0, -.12), a + n * .13 + (g.normal(0, .1), 0, -.5 * l), a + n * .06 + (g.normal(0, .18), 0, -l)]); cliff.tube(m, p, np.array((.030, .028, .02, .010)) * g.uniform(.7, 1.5), 4, .75, slide=g.uniform(0, 4))
+def sod(K, seed):
+    """Pieces of the bank the river has undermined: they lie at its foot with their turf still on, tipped as they fell."""
+    from lite.mesh import Mesh
+    g = np.random.default_rng(seed); m = Mesh()
+    for i, (x, y, k, a) in enumerate(((0, 0, 1.7, .5), (1.75, -.55, 1.25, .75), (.7, -1.15, .7, .2))): put(m, tipped(K, seed + i, k, a), (x, y, .0), g.normal(0, .5))
+    m.far = None; m.seat = .5; m.high = .9; m.ends = []; return m
+
+
+def tipped(K, seed, k, t):
+    """One such piece, `k` metres long, turf up, turned over by `t` toward the water."""
+    from lite.mesh import Mesh
+    g = np.random.default_rng(seed); q = stand(replace(K.bank, foot=(.1, .4), notch=(), hard=(), flute=0., sway=.1, lean=0.), seed, (k * .5, k * .36), k * .42, sides=6, taper=.05, square=.85, crown=.04, tris=130, tint=K.bank_tint or K.tint, cover=True, seat=.4, tile=K.bank_tile); V, P = q.face; edge = P[int(np.abs(V[:, 0, 2] - k * .40).argmin())] if P.ndim == 3 else None
+    if edge is not None:
+        n = len(edge); s = max(3, n // 9)
+        for i in range(0, n, s):
+            a, b = edge[i], edge[(i + s) % n]; o = np.array((a[0] + b[0], a[1] + b[1], 0)) / 2; o /= max(np.linalg.norm(o), 1e-6); a, b = (a, b) if np.cross(b - a, (0, 0, -1.)) @ o > 0 else (b, a); cliff.card(q, a + o * .03 + (0, 0, .05), b + o * .03 + (0, 0, .05), o * .08 - (0, 0, .24), row='fringe', bow=.02, slide=g.uniform(0, 4), col=np.array(K.bank.turf) * .8, N=(*(o[:2] * .6), .8))
+    c, s = cos(t), sin(t); R = np.array(((1, 0, 0), (0, c, -s), (0, s, c)))
+    for mat, rows in q.parts.items(): q.parts[mat] = [(p @ R.T, U, C, N @ R.T) for p, U, C, N in rows]
+    q.hulls = [h @ R.T for h in q.hulls]; return q
 
 
 def point_bar(K, seed, w=9., d=5., high=.42):
@@ -203,55 +223,100 @@ def plunge(K, seed):
 
 
 def river_landmark():
-    """The White Stair: a fall of 12 m over black beds, with the ledge that goes behind the water. The water is the place's to give."""
-    C = replace(RIVER.cliff, sway=.5); L, H = 26., 12.; seed = 641; run_ = L - 6.; b = cliff.layers(C)[0]
+    """The White Stair: a fall of 10 m over black beds, with the ledge that goes behind the water. The water is the place's to give."""
+    C = replace(RIVER.cliff, sway=.5); L, H = 26., 10.4; seed = 641; run_ = L - 6.; b = cliff.layers(C)[0]
     def shape(s, z, d):
         x = (s - L * .52) / 3.6; k = np.clip(np.searchsorted(b, z, 'right') - 1, 0, len(b) - 2); step = b[k]; chute = np.exp(-np.abs(x) ** 2.6); d = d - chute * (1.1 + .10 * step) + chute * .9 * ease(1 - (z - step) / .8) * (z < H - .3)
         t = np.clip((s - 3.) / run_, 0, 1) * H; q = ease((z - t + .12) / .18) * ease((t + 3. - z) / .7) * ease((s - 1.8) / .6) * ease((L - .8 - s) / .6); return d * (1 - q) + q * (np.minimum(d, .2) * .3 - 1.45 - .9 * chute)
-    m = run(C, seed, L, H, shape=shape, tris=2650, limit=3900, tint=RIVER.tint, cover=True, back=4.2, h=.14, most=90, solid=.7); m.deep = 2.4; RIVER.grow(RIVER, 'fall', m, np.random.default_rng(3)); return m
+    m = run(C, seed, L, H, shape=shape, tris=6000, limit=9000, tint=RIVER.tint, cover=True, back=4.2, h=.14, most=90, solid=.7); m.deep = 2.4; return m
 
 
-RIVER = Kind('banks-river', 'River', tint=river_tint, bank_tint=soil_tint, rubble='pebble', grit=(.62, .60, .55), grow=river_grow, fringe=1., limit=1040, talus=dict(worn=.22, sides=9, square=.5),
-             cliff=Country('river', seed=31, row=(.5, 1.), beds=(.35, 1.5), proud=.24, joints=(1.4, 4.), setback=.35, block=.10, stagger=.6, crack=(.09, .2), seam=(.08, .12), wear=.13, rough=(.05, 1.4), chip=.18, sway=.5, lean=.10, foot=(.7, .7), top=.14, turf=(.72, .92, .50)),
-             bank=Country('river', seed=32, row=(0., .5), beds=(.18, .55), proud=.05, joints=(.8, 2.4), setback=.14, block=.04, stagger=1., tilt=.06, crack=(.05, .09), seam=(.05, .035), wear=.08, rough=(.05, .7), chip=.10, sway=.45, lean=-.05, foot=(.95, .42), top=.08, turf=(.72, .92, .50)),
-             cap=Country('river', seed=33, row=(.5, 1.), beds=(.3, .8), proud=.12, joints=(1., 3.), setback=.2, block=.08, wear=.12, chip=.14, sway=.3, lean=0., foot=(0, 1), top=.10, turf=(.72, .92, .50)),
-             extra=dict(PointBar=point_bar, PointBarSmall=lambda K, s: point_bar(K, s, 5., 3., .3), Ford=ford, Plunge=plunge))
+RIVER = Kind('banks-river', 'River', tint=river_tint, bank_tint=soil_tint, rubble='pebble', grit=(.62, .60, .55), grow=None, roots=(2.4, 1.1, .026), out=.3, fringe=1., limit=1180, talus=dict(worn=.22, sides=9, square=.5),
+             cliff=Country('river', seed=31, row=(.32, 1.), beds=(.5, 2.4), proud=.50, joints=(1.6, 4.6), setback=.75, block=.26, stagger=.7, tilt=.12, crack=(.12, .34), seam=(.10, .26), wear=.17, rough=(.10, 1.6), chip=.34, sway=1.2, slant=.9, lean=.12, foot=(.7, .7), top=.14, turf=(.72, .92, .50)),
+             bank=Country('river', seed=32, row=(0., .32), beds=(.12, .42), proud=.11, joints=(.7, 2.2), setback=.14, block=.06, stagger=1., tilt=.05, crack=(.05, .09), seam=(.05, .06), wear=.06, rough=(.045, .8), chip=.12, sway=.6, lean=-.16, foot=(1.05, .40), top=.08, turf=(.72, .92, .50)),
+             cap=Country('river', seed=33, row=(.32, 1.), beds=(.3, .8), proud=.12, joints=(1., 3.), setback=.2, block=.08, wear=.12, chip=.14, sway=.3, lean=0., foot=(0, 1), top=.10, turf=(.72, .92, .50)),
+             extra=dict(PointBar=point_bar, PointBarSmall=lambda K, s: point_bar(K, s, 5., 3., .3), Ford=ford, Plunge=plunge, Sod=sod))
 
 
 def river_sheet():
     """Two grounds on one sheet: above, the silt and gravel a river laid down; below, the black stone it has worn."""
     from sheets.cliff import face
     from sheets.field import N, develop
-    a = face(Face(scans=(('brown_mud_02', 1.), ('excavated_soil_wall', .55)), ramp=((.050, .036, .022), (.190, .140, .088), (.36, .285, .195)), contrast=.75, beds=11, bed=.7, bands=(((.15, .085, .045), .22), ((.27, .24, .185), .18)), runs=.2, run=(.08, .055, .035), shine=.12, metres=5., seed=31), False); b = face(Face(scans=(('rock_face_03', 1.), ('dark_rock_02', .5)), ramp=((.020, .021, .022), (.088, .090, .088), (.20, .205, .195)), contrast=.95, beds=5, bed=.4, runs=.3, run=(.045, .042, .035), shine=.45, metres=5., seed=32), False)
-    c, h, s = (np.concatenate((p[:N // 2], q[:N // 2])) for p, q in zip(a[:3], b[:3])); c, h, s = develop(c.astype('f4'), h.astype('f4'), s.astype('f4'), 5., 'stone', .6); return np.clip(c, 0, 1), h, s, 5.
+    k = int(.32 * N); a = face(Face(scans=(('brown_mud_02', 1.), ('excavated_soil_wall', .55)), ramp=((.026, .020, .014), (.098, .076, .054), (.21, .172, .125)), contrast=.8, beds=13, bed=.7, bands=(((.030, .027, .024), .30), ((.165, .140, .105), .14)), runs=.2, run=(.08, .055, .035), shine=.12, metres=5., seed=31), False); b = face(Face(scans=(('rock_face_03', 1.), ('dark_rock_02', .5)), ramp=((.014, .015, .016), (.060, .062, .060), (.150, .155, .145)), contrast=.9, beds=5, bed=.4, runs=.3, run=(.045, .042, .035), shine=.45, metres=5., seed=32), False)
+    c, h, s = (np.concatenate((p[:k], q[k:])) for p, q in zip(a[:3], b[:3])); c, h, s = develop(c.astype('f4'), h.astype('f4'), s.astype('f4'), 5., 'stone', .6); return np.clip(c, 0, 1), h, s, 5.
 
 
 # --- the root banks: Murkwood, the Arnesian jungle, Blackwood ---------------------------------------------------------------------
 def root_tint(P, N, i):
-    z = P[..., 2]; n = _noise(P, 71, 2.1, 3); shelf = ease((N[..., 2] - .22 + .45 * n) / .35); drip = ease(.6 * _noise(P * (1, 1, .14), 72, 1.1, 3) + .35) * (N[..., 2] < .5); c = lit(i, .90, .2, .38, .08); return rgb(c, ((.55, .60, .52), .7 * drip), ((.62, 1.25, .34), .85 * shelf), ((.55, .55, .50), ease((.5 - z) / .6)))
+    z = P[..., 2]; n = _noise(P, 71, 2.1, 3); shelf = ease((N[..., 2] - .22 + .45 * n) / .35); drip = ease(.6 * _noise(P * (1, 1, .14), 72, 1.1, 3) + .35) * (N[..., 2] < .5); c = lit(i, .90, .2, .38, .08); return rgb(c, ((.55, .60, .52), .7 * drip), ((.64, .84, .44), .80 * shelf), ((.55, .55, .50), ease((.5 - z) / .6)))
 
 
 def root_grow(K, name, m, g):
-    """The trees above hold the bank together: roots come over its lip, part round what stands out, and go to ground. Ferns and moss sit where water drips."""
-    if not getattr(m, 'face', None): return
+    """The trees above hold the bank together. A few great roots pour over its lip, part as they go down, cross each other, and go to
+    ground or into the rock, thick to thin. Ferns and moss sit where water drips."""
+    if not getattr(m, 'face', None) or name == 'cap': return
     V, P = m.face
     if name in ('outcrop', 'stack'): hang(m, P, V[..., 2], g, 7, (.5, m.high * .8), ('beard', 'fern'), (.4, .8), True); return
-    if name == 'cap': return
-    L = float(np.ptp(V[0, :, 0])); down = V[..., 2]; low = min(1., m.high / 5); n = max(2, int(L * (.42 if m.high > 6 else .62))); step = L / (P.shape[1] - 1); X = np.linspace(.5, L - .5, n) + g.uniform(-.35, .35, n)
-    for x in X:
-        j = float(np.clip(x / step, 2, P.shape[1] - 3)); r = g.uniform(.09, .24) * (.55 + .45 * low) * (1.25 if m.high > 6 else 1.); top = float(down[m.lip, int(j)])
-        if top < .5: continue
-        for limb in range(1 + int(g.random() < .55)):
-            q = j + limb * g.choice((-1, 1)) * 1.; w = g.normal(0, .25) + limb * g.choice((-1, 1)) * .5; pts = [P[min(m.lip + 4, len(P) - 1), int(j)] + (0, .25, -.05), P[m.lip, int(j)] + (0, -.4 * r, .5 * r)]; z = top - .3 * top * limb * .6; R = [r * 1.1, r * 1.05]; f = r * (.72 if limb else 1.)
-            while z > -.3:
-                z -= g.uniform(.45, .8) * (.5 + .5 * low); w = .55 * w + g.normal(0, .30); q = float(np.clip(q + w * (.5 + .5 * low) * .5 / step, 2, P.shape[1] - 3)); k = int(np.abs(down[:m.lip, int(q)] - z).argmin()); near = P[max(0, k - 3):k + 4, max(0, int(q) - 2):int(q) + 3].reshape(-1, 3); a = P[k, int(q)]; f *= .93; pts.append(np.array((a[0], near[:, 1].min() if m.length == L or abs(m.ends[1][2]) < .01 else a[1], a[2])) + (0, -.35 * f, 0)); R.append(f)
-            cliff.tube(m, pts, R, 6 if r > .13 else 5, np.linspace(.95, .55, len(pts)) * g.uniform(.8, 1.05), slide=g.uniform(0, 4))
-    hang(m, P, down, g, int(3 + L * .7), (.25 * m.high, .92 * m.high), ('fern', 'fern', 'beard', 'moss'), (.35, .85), False, (.6, .95))
+    L = float(np.ptp(V[0, :, 0])); low = min(1., m.high / 5); mouth = L / 2 if name == 'hollow' else 0.; x = g.uniform(.3, 1.6)
+    while x < L - .3:
+        big = g.random() < .55; r = (g.uniform(.24, .38) if big else g.uniform(.11, .19)) * (.42 + .58 * low) * (1.15 if m.high > 6 else 1.)
+        if name != 'stair' or not 1.4 < x < L - 1.4:
+            def goal(at, wide):
+                e = at + g.normal(0, wide) * m.high
+                if name == 'hollow' and abs(e - L / 2) < 3.: e = L / 2 + 3. * (1 if e > L / 2 else -1) + g.normal(0, .2)
+                if name == 'stair': e = min(max(e, .2), 1.3) if x < L / 2 else max(min(e, L - .2), L - 1.3)
+                return min(max(e, .1), L - .1)
+            way = root(m, x, None, goal(x, .16), -.35, r, g, shy=mouth)
+            for _ in range(int(g.integers(2, 5)) if big and way else 0):
+                k = int(g.integers(3, max(4, int(len(way) * .7)))); q, z, f, at = way[min(k, len(way) - 1)]; root(m, q, (z, at), goal(q, .26), -.35 if g.random() < .6 else g.uniform(.05, .5) * z, f * g.uniform(.45, .8), g, shy=mouth)
+        x += g.uniform(1.7, 4.2) * (.55 + .45 * low) if big else g.uniform(.6, 2.) * (.55 + .45 * low)
+    hang(m, P, V[..., 2], g, int(3 + L * .7), (.25 * m.high, .92 * m.high), ('fern', 'fern2', 'beard', 'moss'), (.35, .85), False, (.6, .95))
+
+
+def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
+    """One root down a face: from under the turf and over the lip at x, or out of another root at start=(z, point); it feels its way
+    along the hollows of the rock to height `to` at `end`. Gives its way as [(x, z, thickness, point)]."""
+    from scipy.interpolate import CubicSpline
+    V, P = m.face; step = float(np.ptp(V[0, :, 0])) / (P.shape[1] - 1); col = lambda q: int(np.clip(round(q / step), 4, P.shape[1] - 5)); j = col(x); top = float(V[m.lip, j, 2]) if start is None else start[0]
+    if top < .45 or top - to < .5: return []
+    def out(i, k):                                  # its way out there, and how far the rock stands out round it
+        a = P[0, min(i + 9, P.shape[1] - 1)] - P[0, max(i - 9, 0)]; o = np.array((a[1], -a[0], 0)); o /= max(np.linalg.norm(o), 1e-9); w = P[max(0, k - 3):k + 4, max(0, i - 2):i + 3].reshape(-1, 3); return o, float((w @ o).max())
+    if start is None:
+        s = g.uniform(-.8, .8); j0 = col(x + s); k0 = m.lip + int(np.abs(np.linalg.norm(P[m.lip:, j, :2] - P[m.lip, j, :2], axis=1) - back).argmin()); k1 = (m.lip * 2 + k0) // 3; o, far = out(j, m.lip - 2); lip = P[m.lip, j]; pts = [P[k0, j0] - (0, 0, .15 + r), P[k1, col(x + s * .4)] - (0, 0, .25 * r), lip + (0, 0, -.05 * r), lip + o * (far - lip @ o + .35 * r) - (0, 0, .9 * r + .1)]; R = [r * .5, r * .8, r, r * 1.05]; Q = [x] * 4; H = [top] * 3 + [top - r]
+    else: pts, R, Q, H = [start[1]], [r], [x], [top]
+    n = int(np.clip((top - to) / .74, 3, 12)); q = x; dz = (H[-1] - to) / n; f = r
+    for i in range(1, n + 1):
+        z = H[3 if start is None else 0] - dz * i; v = i / n; want = x + (end - x) * v; c = q + np.linspace(-.8, .8, 9) * dz; best = []
+        for u in c:
+            if shy and abs(u - shy) < 2.85 and z < 3.6: u = shy + 2.85 * (1 if u > shy else -1)
+            a = col(u); k = int(np.abs(V[: m.lip, a, 2] - z).argmin()); o, far = out(a, k); best.append((far - P[k, a] @ o * 0 - (P[0, a] @ o), a, k, o, far, u))
+        mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1 - .60 * v); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
+    X = np.array(pts); X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]
+    if to > 0: X[-1] -= o * (r * .9)                  # it goes back into the rock
+    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * 1.2) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, np.linspace(.92, .5, len(u)) * g.uniform(.75, 1.05), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+
+
+def root_arch(K, seed, span=4.6, high=3.4):
+    """Roots that met over a path and grew into one another. A walker goes under them, and over them who can climb."""
+    from lite.mesh import Mesh
+    g = np.random.default_rng(seed); m = Mesh(); n = 15; t = np.linspace(0, 1, n); body = lambda t: np.stack((-np.cos(pi * t) * (span / 2 + .45), .30 * np.sin(pi * t * 2 + 1), np.sin(pi * t) ** .75 * high), 1)
+    for i in range(11):
+        r = g.uniform(.20, .30) if i < 4 else g.uniform(.07, .15); a = i * 2.4 + g.uniform(-.3, .3); tw = g.uniform(1.5, 4.) * g.choice((-1, 1)); q = (.30 if i < 4 else .46) * (1 + 1.5 * np.abs(np.cos(pi * t)) ** 4); s0, s1 = (0, 1) if i < 5 else sorted((g.uniform(-.0, .3), g.uniform(.6, 1.))); s = s0 + (s1 - s0) * t; c = body(s); b = body(np.clip(s + .02, 0, 1)) - body(np.clip(s - .02, 0, 1)); b /= np.linalg.norm(b, axis=1, keepdims=True); nx = np.stack((-b[:, 2], 0 * t, b[:, 0]), 1); w = a + tw * t; p = c + nx * (np.cos(w) * q)[:, None] + np.array((0, 1., 0)) * (np.sin(w) * q * 1.25)[:, None]
+        if s0 == 0: p[0, 2] = -.6
+        if s1 == 1 or s1 > .97: p[-1, 2] = -.6
+        cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[1 if s0 == 0 else .4, np.ones(n - 2), 1 if s1 == 1 else .3], 7 if i < 4 else 5, (.62 + .3 * np.sin(pi * s)) * g.uniform(.8, 1.05), slide=g.uniform(0, 4))
+    for x in (-1, 1):
+        for i in range(5): a = g.uniform(-2.2, 2.2) + (pi if x < 0 else 0); o = np.array((x * (span / 2 + .45), 0, 0)); l = g.uniform(.9, 2.); d = np.array((cos(a), sin(a), 0)); cliff.tube(m, [o + d * .2 + (0, 0, .75), o + d * .5 + (0, 0, .30), o + d * .75 * l + (g.normal(0, .15), g.normal(0, .15), .06), o + d * l * 1.15 - (0, 0, .25)], np.array((.19, .16, .10, .05)) * g.uniform(.7, 1.2), 6, np.linspace(.7, .45, 4), slide=g.uniform(0, 4))
+    c = body(np.linspace(.12, .88, 9))
+    for q in c: a = g.uniform(-.5, .5); s = g.uniform(.4, .75); d = np.array((cos(a), sin(a), 0)) * s * .5; y = g.choice((-1, 1)); o = q + (0, y * .5, .1); x, e = (o - d, o + d) if y < 0 else (o + d, o - d); cliff.card(m, x, e, (0, y * .15, -s), cell=('beard', 'fern', 'moss')[int(g.integers(3))], col=g.uniform(.6, .95), bow=.05, N=(0, y * .8, .6))
+    from scipy.spatial import ConvexHull
+    for k in range(8): e = body(np.array((k / 8, k / 8 + .0625, (k + 1) / 8))); p = np.concatenate([e + (x, y, z) for x in (0,) for y in (-.55, .55) for z in (-.45, .45)]); m.hull(p[ConvexHull(p, qhull_options='QJ').vertices])
+    m.far = None; m.seat = .6; m.high = high; m.ends = []; return m
 
 
 def root_landmark():
     """The Held Rock: a crag of 14 m that the jungle has by the throat; its roots are the stair."""
-    C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.5, wide=1.35, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=2700, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
+    C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.5, wide=1.35, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=6500, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
     for i in range(13):
         a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.55, 1.); pts, R = [], []; w = g.normal(0, .5)
         while z > -.4:
@@ -263,25 +328,29 @@ def root_landmark():
 ROOT_ = Kind('rocks-root-bank', 'Root', tint=root_tint, rubble='rubble', grit=(.24, .27, .17), grow=root_grow, fringe=1., talus=dict(worn=.16, sides=8, square=.6), limit=1080,
              cliff=Country('root', seed=41, beds=(.5, 1.8), proud=.26, joints=(1.2, 3.6), setback=.42, block=.12, stagger=.6, crack=(.10, .28), seam=(.08, .14), wear=.10, rough=(.07, 1.1), chip=.22, sway=.6, lean=.08, foot=(.8, .8), top=.16, turf=(.50, .74, .36), area=6.5),
              bank=Country('root', seed=42, beds=(.3, .8), proud=.12, joints=(.8, 2.4), setback=.22, block=.06, stagger=.9, crack=(.07, .14), seam=(.06, .07), wear=.11, rough=(.07, .8), chip=.14, sway=.5, lean=.10, foot=(.7, .5), top=.12, turf=(.50, .74, .36)),
-             cap=Country('root', seed=43, beds=(.3, .8), proud=.12, joints=(1., 2.6), setback=.24, block=.08, wear=.10, chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(.50, .74, .36)))
-ROOT_FACE = Face(scans=(('rock_wall_02', 1.), ('mossy_rock', .45)), ramp=((.014, .017, .012), (.082, .090, .066), (.19, .20, .155)), contrast=.95, beds=5, bed=.45, runs=.45, run=(.028, .032, .022), lichen=(((.055, .095, .022), .34, 5), ((.17, .20, .12), .12, 14)), shine=.42, metres=5., seed=41, depth=.7)
+             cap=Country('root', seed=43, beds=(.3, .8), proud=.12, joints=(1., 2.6), setback=.24, block=.08, wear=.10, chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(.50, .74, .36)), out=.2, extra=dict(RootArch=root_arch))
+ROOT_FACE = Face(scans=(('rock_wall_02', 1.), ('mossy_rock', .45)), ramp=((.014, .017, .012), (.082, .090, .066), (.19, .20, .155)), contrast=.95, beds=5, bed=.45, runs=.45, run=(.028, .032, .022), lichen=(((.050, .076, .026), .34, 5), ((.17, .20, .12), .12, 14)), shine=.42, metres=5., seed=41, depth=.7)
 
 
 # --- red clay: Okuwun-Rahei, the rises of Hatandros Bight, Nushara's mounds ---------------------------------------------------------
 def clay_tint(P, N, i):
     z = P[..., 2]; band = np.zeros_like(z)
     for h, thick, _ in CLAY.cliff.hard: band = np.maximum(band, ease((thick / 2 + .10 - np.abs(z - h)) / .14))
-    n = _noise(P * (.3, .3, 1), 81, 2.2, 3); wash = ease(.5 + _noise(P * (1, 1, .1), 82, 1., 3)) * (N[..., 2] < .6); c = lit(i, .92, .22, .26, .05); return rgb(c, ((.72, .55, .50), .8 * band * i['own']), ((1.10, .92, .74), .6 * ease(.3 + n)), ((.82, .74, .70), .45 * wash), ((.62, .56, .54), ease((.35 - z) / .4)))
+    n = _noise(P * (.3, .3, 1), 81, 2.2, 3); wash = ease(.5 + _noise(P * (1, 1, .1), 82, 1., 3)) * (N[..., 2] < .6); c = lit(i, .92, .22, .26, .05); return rgb(c, ((.72, .55, .50), .8 * band * i['own']), ((1.04, .92, .82), .5 * ease(.3 + n)), ((.82, .74, .70), .45 * wash), ((.62, .56, .54), ease((.35 - z) / .4)))
+
+
+def clay_shape(q, L, high):
+    """Rain has cut it: sharp gullies that start near the top, run together and widen as they go down, with knife-edged ribs between."""
+    def f(s, z, d):
+        t = np.clip(1 - z / high, 0, 1.1); a, b = (np.abs(_noise(np.stack((s + .35 * np.sin(z * .8 + q), 0 * s, z * k), -1), q + i, w, 2)) for i, k, w in ((3, .16, 3.4), (4, .28, 1.25))); return d + ease((high - z) / 1.2) * ((.35 + 1.5 * t) * (2.1 * np.minimum(a, .55) - .55) + (.22 + .40 * t) * (2. * np.minimum(b, .5) - .45))
+    return f
 
 
 def slump(K, seed, w=6.5):
     """A piece of the rise that came away whole and slid: it keeps its turf, tipped back, and has cracked across."""
     from lite.mesh import Mesh
     g = np.random.default_rng(seed); m = fan(K, seed, w, 1.0, 3.2, tris=150, blocks=5, size=(.3, .7))
-    for i, (x, y, k, t) in enumerate(((1.9, -.9, 2.5, .34), (4.3, -1.2, 2.0, .28), (3.2, -2.4, 1.2, .2))):
-        q = stand(replace(K.bank, foot=(.2, .5), hard=(), sway=.1), seed + i, (k * .5, k * .38), k * .55, sides=5, taper=.14, square=.9, crown=.05, tris=170, tint=K.bank_tint or K.tint, cover=True, seat=.5); c, s = cos(t), sin(t); R = np.array(((1, 0, 0), (0, c, s), (0, -s, c)))
-        for mat, rows in q.parts.items(): q.parts[mat] = [(P @ R.T, U, C_, N @ R.T) for P, U, C_, N in rows]
-        q.hulls = [h @ R.T for h in q.hulls]; put(m, q, (x, y, .22), g.normal(0, .35))
+    for i, (x, y, k, a) in enumerate(((1.9, -.9, 2.5, -.34), (4.3, -1.2, 2.0, -.28), (3.2, -2.4, 1.2, .25))): put(m, tipped(K, seed + i, k, a), (x, y, .22), g.normal(0, .35))
     m.seat = .5; m.high = 1.8; return m
 
 
@@ -290,18 +359,26 @@ def mound(K, seed):
     m = stand(replace(K.cliff, hard=((1.5, .22, .22),), foot=(1.4, .9)), seed, (3.6, 3.), 3.2, sides=9, taper=.42, crown=.35, square=.25, tris=900, tint=K.tint, cover=True, seat=1.); return m
 
 
+def pinnacles(K, seed):
+    """What rain leaves where a harder lump kept the clay under it dry: a few sharp cones, close together."""
+    from lite.mesh import Mesh
+    g = np.random.default_rng(seed); m = Mesh(); far = Mesh()
+    for i, (x, y, h, w) in enumerate(((0, 0, 4.6, 1.55), (2.3, .5, 3.3, 1.25), (-1.9, .7, 2.7, 1.1), (1.1, -1.2, 1.9, .85))): q = stand(replace(K.cliff, foot=(.7, .8), hard=((h * .42, .16, .12),), flute=.34, setback=.12, lean=0., sway=.2), seed + i, (w, w * .9), h, sides=8, taper=.70, crown=.10, square=.25, tris=300, tint=K.tint, seat=1., lean=(g.normal(0, .15), 0)); far.add(q.far, (x, y, 0)); put(m, q, (x, y, 0))
+    m.far = far; m.seat = 1.; m.high = 4.6; m.ends = []; return m
+
+
 def clay_landmark():
     """The Red Chair: what is left of a rise when rain has had the rest: 15 m, a hard red seat at every band."""
-    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.30, wide=1.35, pitch=5., seat=1.8, crown=.05, square=.35, h=.14, tris=3700)
+    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.30, wide=1.35, pitch=5., seat=1.8, crown=.05, square=.35, h=.14, tris=7000)
 
 
-_clay = dict(proud=.05, joints=(1.3, 2.9), setback=.45, block=.0, stagger=0., slant=.35, chip=.0, seam=(.05, .05), wear=.07)
-CLAY = Kind('rocks-red-clay', 'Clay', tint=clay_tint, rubble='rubble', grit=(.62, .30, .19), fringe=.6, talus=dict(worn=.20, sides=7, square=.6), skip=('Laid15',),
-            cliff=Country('clay', seed=51, beds=(.5, 1.7), flute=.62, hard=((1.75, .26, .20), (4.3, .30, .26), (7.4, .34, .28)), lean=.16, foot=(1.3, 1.1), rough=(.06, .8), sway=.8, top=.22, turf=(1.0, .92, .46), **_clay),
+_clay = dict(proud=.06, joints=(3., 7.), setback=.12, crack=(.06, .02), block=.0, stagger=0., slant=.35, chip=.0, seam=(.05, .05), wear=.07)
+CLAY = Kind('rocks-red-clay', 'Clay', tint=clay_tint, rubble='rubble', shape=clay_shape, grit=(.80, .40, .27), fringe=.6, talus=dict(worn=.20, sides=7, square=.6), skip=('Laid15',),
+            cliff=Country('clay', seed=51, beds=(.5, 1.7), flute=.62, hard=((1.75, .22, .16), (4.3, .26, .22), (7.4, .30, .24)), lean=.24, foot=(1.5, 1.2), rough=(.06, .8), sway=.8, top=.22, turf=(1.0, .92, .46), **_clay),
             bank=Country('clay', seed=52, beds=(.3, .8), flute=.26, hard=((1.02, .16, .10),), lean=.26, foot=(.7, .5), rough=(.05, .6), sway=.5, top=.12, turf=(1.0, .92, .46), **{**_clay, 'joints': (.7, 1.6), 'setback': .2}),
-            cap=Country('clay', seed=53, beds=(.3, .6), joints=(1., 2.6), setback=.18, block=.07, crack=(.08, .22), wear=.06, rough=(.05, .8), chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(1.0, .92, .46)),
-            extra=dict(Slump=slump, Mound=mound))
-CLAY_FACE = Face(scans=(('excavated_soil_wall', 1.), ('brown_mud', .55)), ramp=((.11, .032, .016), (.40, .150, .075), (.60, .29, .165)), contrast=1.3, beds=10, bed=.65, bands=(((.27, .075, .040), .26), ((.52, .30, .19), .16)), runs=.4, run=(.24, .085, .045), dust=.12, shine=.10, metres=5., seed=51, depth=.55)
+            cap=Country('clay', seed=53, beds=(.3, .6), joints=(2., 4.6), setback=.18, block=.03, crack=(.08, .06), wear=.06, rough=(.05, .8), chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(1.0, .92, .46)),
+            extra=dict(Slump=slump, Mound=mound, Pinnacles=pinnacles, ClayArch=lambda K, s: arch(K, s, 6., 6., 1.9, 3., cell=2.6, C=replace(K.cliff, proud=.12), cover=True)))
+CLAY_FACE = Face(scans=(('excavated_soil_wall', 1.), ('brown_mud', .55)), ramp=((.085, .030, .018), (.265, .105, .060), (.375, .178, .105)), contrast=.62, beds=8, bed=.16, bands=(((.20, .065, .040), .20), ((.31, .155, .095), .10)), runs=.45, run=(.20, .075, .042), dust=.04, shine=.10, metres=5., seed=51, depth=.75)
 
 
 # --- the grey ridges: Aunike, the Valley of Storms, Aphon --------------------------------------------------------------------------
@@ -311,26 +388,31 @@ def ridge_tint(P, N, i):
 
 def slope(K, seed, length=10., high=3.6):
     """The long side of a tilted bed: a slab you can walk up, stepped where a sheet of it has gone."""
-    C = replace(K.cliff, lean=1.75, dip=0., beds=(.5, 1.3), proud=.30, joints=(2., 5.), setback=.10, block=.10, crack=(.08, .10), foot=(.5, .4), sway=.5, chip=.05, seed=K.cliff.seed + 7); m = run(C, seed, length, high, tris=int(74 * length), tint=K.tint, cover=False, back=2.2, seat=.8, h=.10, solid=.8); m.set_back = 1.75 * high + .6; return m
+    C = replace(K.cliff, lean=1.75, dip=0., beds=(.35, 1.), proud=.42, top=.06, joints=(2., 5.), setback=.14, block=.16, crack=(.08, .10), foot=(.5, .4), sway=.5, chip=.05, seed=K.cliff.seed + 7); m = run(C, seed, length, high, tris=int(74 * length), tint=K.tint, cover=False, back=2.2, seat=.8, h=.10, solid=.8); m.set_back = 1.75 * high + .6; return m
 
 
 def tilted(K, seed):
     """Beds on edge breaking through the grass, all leaning one way."""
     from lite.mesh import Mesh
     g = np.random.default_rng(seed); m = Mesh(); far = Mesh()
-    for i, (x, w, h, d) in enumerate(((0, 2.3, 1.5, .5), (1.0, 2.9, 2.3, .6), (2.1, 2.5, 1.7, .5), (3.1, 1.7, .9, .45))):
-        q = stand(replace(K.cliff, dip=0., foot=(.1, .5), setback=.14, sway=.12, chip=.12), seed + i, (d * .62, w / 2), h, sides=5, taper=.30, square=1., crown=.25, tris=210, tint=K.tint, seat=.9, lean=(.75 * h, 0)); a = g.normal(0, .06); far.add(q.far, (x, g.normal(0, .3), 0), a); m.add(q, (x, g.normal(0, .3), 0), a, 1.)
-    m.far = far; m.seat = .9; m.high = 2.3; m.ends = []; return m
+    for i, (x, y, k, dip) in enumerate(((0, .2, 2.9, .92), (1.0, -.3, 3.7, .98), (2.1, .3, 2.7, .90), (2.9, -.5, 1.6, 1.02), (-1.0, -.6, 1.3, .7))):
+        q = boulder(K.cliff, seed + i, k, tris=int(110 * k), tint=K.tint, tile=K.tile, worn=.05, sides=5, flat=.26, long=1.15, joints=1, sink=.0); c, s = cos(dip), sin(dip); R = np.array(((c, 0, s), (0, 1, 0), (-s, 0, c)))
+        for p in (q, q.far) if q.far else (q,):
+            for mat, rows in p.parts.items(): p.parts[mat] = [(P @ R.T, U, C, N @ R.T) for P, U, C, N in rows]
+        q.hulls = [h @ R.T for h in q.hulls]; z = -.18 * k
+        if q.far: far.add(q.far, (x, y, z), g.normal(0, .06))
+        put(m, q, (x, y, z), g.normal(0, .06))
+    m.far = far if far.parts else None; m.seat = .6; m.high = 2.3; m.ends = []; return m
 
 
 def ridge_landmark():
     """The Listening Stone: the summit rock of a ridge, 13 m, all its beds tipped to the west, and a way up between them."""
-    C = replace(RIDGE.cliff, dip=0., setback=.34, chip=.28, foot=(1., 1.2), wear=.06); return pillar(C, 943, (5.8, 4.4), 13.5, ridge_tint, sides=5, taper=.30, out=.45, wide=1.3, pitch=5., lean=(3.2, .4), seat=1.8, crown=.22, square=1., h=.13, tris=3700)
+    C = replace(RIDGE.cliff, dip=0., setback=.34, chip=.28, foot=(1., 1.2), wear=.06); return pillar(C, 943, (5.8, 4.4), 13.5, ridge_tint, sides=5, taper=.34, out=.7, wide=1.3, pitch=5., climb=10.5, lean=(3.4, .4), seat=1.8, crown=.22, square=1., h=.13, tris=7000)
 
 
 _ridge = dict(joints=(.8, 2.8), tilt=.10, slant=1.3, chip=.24, wear=.045, turf=(1.02, .98, .62))
 RIDGE = Kind('rocks-ridge', 'Ridge', tint=ridge_tint, grit=(.44, .43, .39), fringe=.7, talus=dict(worn=.07, sides=5, flat=.5),
-             cliff=Country('ridge', seed=61, beds=(.35, 1.5), proud=.30, dip=.30, setback=.42, block=.18, stagger=.7, crack=(.08, .30), seam=(.06, .14), rough=(.06, .9), sway=.6, lean=.10, foot=(.7, .8), top=.30, **_ridge),
+             cliff=Country('ridge', seed=61, beds=(.35, 1.5), proud=.32, dip=.42, setback=.42, block=.18, stagger=.7, crack=(.08, .30), seam=(.06, .14), rough=(.06, .9), sway=.6, lean=.10, foot=(.7, .8), top=.30, **_ridge),
              bank=Country('ridge', seed=62, beds=(.2, .6), proud=.14, dip=.22, setback=.2, block=.08, stagger=.8, crack=(.06, .14), seam=(.05, .07), rough=(.05, .7), sway=.4, lean=.30, foot=(.6, .5), top=.12, **{**_ridge, 'slant': .6}),
              cap=Country('ridge', seed=63, beds=(.25, .7), proud=.14, dip=.16, setback=.24, block=.10, stagger=.6, rough=(.05, .8), sway=.4, lean=0., foot=(0, 1), top=.14, **_ridge),
              extra=dict(Slope06=lambda K, s: slope(K, s, 6.), Slope10=slope, Tilted=tilted))

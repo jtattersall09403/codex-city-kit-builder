@@ -18,7 +18,7 @@ def soft(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 
 class Land:
     def __init__(self, country, seed=4, base=None):
-        self.country = country; self.kind = kit.countries.KINDS[country]; self.names = kit.names(country); self.P = {}; self.refs = []; self.levels = []; self.g = np.random.default_rng(seed); self.base = base or (lambda X, Y, d: 0 * X); self.view = []
+        self.country = country; self.kind = kit.countries.KINDS[country]; self.names = kit.names(country); self.P = {}; self.refs = []; self.levels = []; self.g = np.random.default_rng(seed); self.base = base or (lambda X, Y, d: 0 * X); self.view = []; self.loose = {}
 
     def need(self, *names):
         new = [n for n in names if n not in self.P]
@@ -32,7 +32,7 @@ class Land:
         m = self.P[k]; b = m.ends[1]; c, s = cos(yaw), sin(yaw); prof = np.array(m.prof); L = m.length; n = max(6, int(L / .3)); t = np.linspace(0, 1, n); H = np.interp(t * L, prof[:, 0], prof[:, 1]); a = b[2]
         if abs(a) > .01: r = np.hypot(b[0], b[1]) / (2 * abs(sin(a / 2))) * np.sign(a); u, v, h = r * np.sin(t * a), r * (1 - np.cos(t * a)), t * a
         else: u, v, h = t * b[0], t * 0, t * 0
-        deep = np.full(n, m.set_back) if hasattr(m, 'set_back') else np.full(n, 1.) if not hasattr(m, 'deep') else 1. + m.deep * soft((1 - np.abs(2 * t - 1)) * 2.2); return np.stack((x + u * c - v * s, y + u * s + v * c, yaw + h, z + H, deep), 1)
+        deep = np.full(n, m.set_back) if hasattr(m, 'set_back') else np.full(n, float(np.clip(getattr(m, 'pit', 0) + .4, 1., 2.2))) if not hasattr(m, 'deep') else 1. + m.deep * soft((1 - np.abs(2 * t - 1)) * 2.2); return np.stack((x + u * c - v * s, y + u * s + v * c, yaw + h, z + H, deep), 1)
 
     def chain(self, names, x=0., y=0., z=0., yaw=0.):
         """names: piece keys, or numbers (degrees turned at that joint), or (metres,) left open. Gives [(key, x, y, z, yaw)]."""
@@ -87,30 +87,32 @@ class Land:
             return m.merged()
         made['g'] = field(lo, hi, step); made['far'] = field(lo - 380, hi + 380, 8., .25, (lo, hi)); refs = [*self.refs, ('g', (0, 0, 0), 0, 1), ('far', (0, 0, 0), 0, 1)]
         if hasattr(self, 'water'): q = scene.Mesh(); a, b = lo - 380, hi + 380; q.quad('water', (a[0], a[1], self.water), (b[0], a[1], self.water), (b[0], b[1], self.water), (a[0], b[1], self.water)); made['w'] = q.merged(); refs.append(('w', (0, 0, 0), 0, 1))
+        for k, (q, at, yaw) in self.loose.items(): made[k] = q; refs.append((k, at, yaw, 1))
         views = [dict(v) for v in self.view if not pick or v['name'] in pick]; made['man'] = scene.person()
         for v in views:
             man = v.pop('man')
             if man is not None: refs.append(('man', (*man, self.at(*man)), .6, 1))
             if big: v.update(size=(1500, 900), spp=12)
-        scene.draw(f'{self.country}-{views[0]["name"]}', {**self.P, **made}, refs, views, skins=kit.skins(), **EARTH[self.country].get('light', {}))
+        scene.draw(f'{self.country}-{views[0]["name"]}', {**self.P, **made}, refs, views, skins={**kit.skins(), 'white': (1., (.72, .76, .76), 10, .3), 'water': (1., EARTH[self.country].get('water', (.012, .016, .010)), 90, .5)}, **EARTH[self.country].get('light', {}))
 
 
 # what each country's ground is, in a picture: colour of turf and of soil, how much of it lies bare before the face, and the light there
 EARTH = {
     'rocks-mesa': dict(turf=(.24, .29, .09), soil=(1.1, .98, .78), bare=6.),
-    'banks-mud': dict(turf=(.17, .24, .085), soil=(.30, .165, .115), bare=30., wet=1.),
-    'rocks-black-coast': dict(turf=(.20, .24, .12), soil=(.19, .215, .20), bare=14.),
-    'banks-river': dict(turf=(.15, .24, .075), soil=(.24, .20, .15), bare=4.),
-    'rocks-root-bank': dict(turf=(.085, .14, .035), soil=(.10, .085, .055), bare=5., light=dict(sun=(58, 190))),
-    'rocks-red-clay': dict(turf=(.24, .24, .09), soil=(.62, .26, .14), bare=8.),
+    'banks-mud': dict(turf=(.17, .24, .085), soil=(.20, .125, .092), bare=9., wet=.35, water=(.030, .024, .012)),
+    'rocks-black-coast': dict(turf=(.20, .24, .12), soil=(.19, .215, .20), bare=14., water=(.010, .026, .026)),
+    'banks-river': dict(turf=(.11, .165, .06), soil=(.15, .13, .105), bare=4., water=(.012, .009, .004)),
+    'rocks-root-bank': dict(turf=(.062, .095, .03), soil=(.10, .085, .055), bare=5., light=dict(sun=(58, 190))),
+    'rocks-red-clay': dict(turf=(.24, .24, .09), soil=(.62, .26, .14), bare=8., water=(.05, .05, .03)),
     'rocks-ridge': dict(turf=(.21, .23, .105), soil=(.40, .39, .35), bare=3.),
 }
 # what no other country has, and where it stands: stretch -> (piece, which of the chain, metres along, metres out, turn, sunk)
 OWN = {
     'banks-mud': dict(bank04=[('Slick', 1, 6, 5.5, .2, .30), ('SlickSmall', -2, 3, 4.5, 1., .24), ('Drift', 1, 1, .9, .1, .02), ('StrandedLow', -2, 6, 3., 0, .1)], bank08=[('Stranded', 1, 5, 3.4, 1., .1), ('SlickSmall', -2, 4, 4., .4, .25), ('Drift', -2, 1, .8, 0, .02)], bank15=[('StrandedLow', 1, 2.2, 2.6, 0, .1), ('Stranded', -2, 5, 3.2, 2., .1), ('Slick', 5, 5, 6., 0, .32)]),
-    'rocks-black-coast': dict(edge=[('Pillars', 1, 1, 9, .4, .2), ('SeaLedge', 4, 11, 4.5, .1, .25), ('Shingle', 7, 0, .4, 0, .0)], foot=[('Shingle', 7, 4, .4, 0, 0.), ('Pillars', 0, 1, 8, 0, .1)]),
-    'banks-river': dict(bank15=[('PointBar', 5, 4, 4.6, .15, .16), ('PointBarSmall', -2, 4, 3.6, -.2, .14)], bank08=[('Ford', 1, 5, 2., -1.25, .32), ('PointBarSmall', -2, 5, 3.6, .1, .14)]),
-    'rocks-red-clay': dict(edge=[('Slump', 4, 6.5, .6, 0, .1)], foot=[('Mound', 0, 1.5, 9, 0, .1), ('Slump', 7, 9, .5, 0, .1)]),
+    'rocks-black-coast': dict(edge=[('Pillars', 1, 1, 9, .4, .2), ('SeaLedge', 4, 11, 4.5, .1, .25), ('Shingle', 7, 0, .4, 0, .0), ('Arch', 3, 1.5, 4., -1.2, .3)], foot=[('Shingle', 7, 4, .4, 0, 0.), ('Pillars', 0, 1, 8, 0, .1)]),
+    'banks-river': dict(bank15=[('PointBar', 5, 4, 4.6, .15, .16), ('PointBarSmall', -2, 4, 3.6, -.2, .14), ('Sod', 1, 3., 1.5, .1, .05), ('Sod', -2, 3, 1.4, .3, .05)], bank08=[('Sod', 1, 6.5, 1.3, -.2, .1), ('Ford', 1, 5, 2., -1.25, .32), ('PointBarSmall', -2, 5, 3.6, .1, .14)]),
+    'rocks-red-clay': dict(edge=[('Slump', 4, 6.5, .6, 0, .1), ('Pinnacles', 1, 2, 7, .3, .2)], foot=[('Mound', 0, 1.5, 9, 0, .1), ('Slump', 7, 9, .5, 0, .1), ('ClayArch', 0, 5, 5, .3, .3), ('Pinnacles', 4, 2, 9, 0, .2)]),
+    'rocks-root-bank': dict(foot=[('RootArch', 7, 5, 6.5, .5, .1)], landmark=[]),
     'rocks-ridge': dict(foot=[('Tilted', 0, 1, 8, .2, .1)]),
 }
 SEA = {'rocks-black-coast': ('edge',)}               # stretches that stand in water
@@ -127,8 +129,14 @@ def earth(country, bare=None, water=None):
     return f
 
 
+AFLOAT = dict(Slick=.10, SlickSmall=.07, PointBar=.12, PointBarSmall=.08, Ford=.12, Landing=.18, SeaLedge=.45)       # what is set by the water's level: how deep its ground line lies under it
+
+
 def own(L, c, s, A):
-    for k, i, a, o, turn, sink in OWN.get(c, {}).get(s, ()): L.foot(k, A[i], a, o, turn, sink)
+    for k, i, a, o, turn, sink in OWN.get(c, {}).get(s, ()): afloat(L, k, A[i], a, o, turn) if k in AFLOAT and hasattr(L, 'water') else L.foot(k, A[i], a, o, turn, sink)
+
+
+def afloat(L, k, ref, a, o, turn): x, y = L.spot(ref, a, o); L.put(k, x, y, L.water - AFLOAT[k], ref[4] + turn)
 
 
 def shore(depth=1.3): return lambda X, Y, d: .1 * _noise(np.stack((X, Y, 0 * X), -1), 6, 9, 3) * soft(-d / 3) - depth * soft((-d - 1.) / 22.) - .02 * np.clip(-d - 20, 0, 60)
@@ -142,7 +150,7 @@ def edge(c):
     sea = 'edge' in SEA.get(c, ()); L = Land(c, base=shore() if sea else rolling()); K = L.kind
     if sea: L.water = -.12
     A = L.chain(['EndLHigh', 'Run10High', 12, 'Run06High', 'OutHigh', 'Run16High', 'InHigh', 'Run06High', -14, 'Run10High', 9, 'EndRHigh'])
-    top = lambda B, runs: L.on(B, runs, 10., keep=False); cap = {'Run10High': [('Cap10', 0)], 'Run06High': [('Cap06', 0)], 'Run16High': [('Cap10', 0), ('Cap06', 10)], 'OutHigh': [('CapOut', 0)], 'InHigh': [('CapIn', 0)], 'Stack10': [('Cap10', 0)], 'Stack06': [('Cap06', 0)], 'Stack16': [('Cap06', 0), ('Cap10', 6)], 'StackOut': [('CapOut', 0)], 'StackIn': [('CapIn', 0)]}
+    top = lambda B, runs: L.on(B, runs, 9.8, keep=False); cap = {'Run10High': [('Cap10', 0)], 'Run06High': [('Cap06', 0)], 'Run16High': [('Cap10', 0), ('Cap06', 10)], 'OutHigh': [('CapOut', 0)], 'InHigh': [('CapIn', 0)], 'Stack10': [('Cap10', 0)], 'Stack06': [('Cap06', 0)], 'Stack16': [('Cap06', 0), ('Cap10', 6)], 'StackOut': [('CapOut', 0)], 'StackIn': [('CapIn', 0)]}
     if K.stack:
         B = L.on(A, [None, 'Stack10', 'Stack06', 'StackOut', 'Stack16', 'StackIn', 'Stack06', 'Stack10', None], 10.); e0, e1 = B[0], B[-1]
         L.need('EndLHigh', 'EndRHigh'); m = L.P['EndLHigh'].ends[1]; q = ('EndLHigh', e0[1] - m[0] * cos(e0[4]), e0[2] - m[0] * sin(e0[4]), 10., e0[4]); r = L.P['Stack10'].ends[1]; w = ('EndRHigh', e1[1] + r[0] * cos(e1[4]), e1[2] + r[0] * sin(e1[4]), 10., e1[4])
@@ -175,8 +183,8 @@ def bank(c, tag):
     for k, i, a, o in (('Boulder12A', 1, 3, 2.5), ('Boulder05A', 1, 5, 1.8), ('Boulder05B', len(A) - 2, 3, 1.6), ('Boulder25A', len(A) - 1, 1, 2.6)):
         if k in N: L.foot(k, A[i], a, o, sink=.12)
     own(L, c, 'bank' + tag, A)
-    if 'Landing' in N and tag == '15': L.foot('Landing', A[n.index('StepsBank15')], .5, 4.1, 0, sink=.35)
-    h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 5.5 + 2. * h; near = L.spot(A[1], 7, out + 3); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.6 + .2 * h, .5 + .3 * h, 24, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 5), L.spot(e, -3, 0), 1.6 + .2 * h, .5 + .3 * h, 24, L.spot(e, 3, -2.6)); return L
+    if 'Landing' in N and tag == '15': afloat(L, 'Landing', A[n.index('StepsBank15')], .5, 3.9, 0)
+    h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 2.4 + 1.2 * h; near = L.spot(A[1], 6, out + 1.5); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 2.5), L.spot(e, -3, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(e, 3, -2.6)); return L
 
 
 def slopes(c):
@@ -185,9 +193,19 @@ def slopes(c):
     L.shot(f'{c}-slopes', L.spot(A[1], 12, 21), L.spot(A[1], 7, 0), 1.8, 1.3, 24, L.spot(A[1], 7, -3.6)); return L
 
 
+def falling(high, wide=3.1, at=13.5):
+    """White water, for the picture only: the place gives its own."""
+    m = scene.Mesh(); g = np.random.default_rng(4)
+    for i in range(90):
+        x = at + g.uniform(-.5, .5) * wide; w = g.uniform(.05, .20); c = .30 + .42 * g.random(); z = np.linspace(high, g.uniform(-.2, 6.) if i % 3 == 0 else -.2, 12); u = np.linspace(0, 1, 12); y = np.where(u < .05, 1.6, .75 - 1.5 * np.sqrt(np.clip(1 - z / high, 0, 1)) - .1 * g.random()); f = 1 + .9 * u
+        for k in range(11): m.quad('white', *[(x + (x - at) * .5 * u[j] + s * w / 2 * f[j], y[j], z[j]) for s, j in ((-1, k + 1), (1, k + 1), (1, k), (-1, k))], col=(c, c, c))
+    for i in range(26): a, r_ = g.uniform(0, 6.28), g.uniform(.3, 2.6); s = g.uniform(.25, .7); o = np.array((at + cos(a) * r_, -1.6 - abs(sin(a)) * r_ * .8, -.135 + .004 * i)); m.quad('white', o + (-s, -s * .6, 0), o + (s, -s * .4, 0), o + (s * .7, s * .6, 0), o + (-s * .8, s * .4, 0), col=(.6, .62, .6))
+    return m.merged()
+
+
 def fall(c):
     """The river comes over the edge. The water is the place's; what stands in the picture for it is never exported."""
-    L = Land(c, seed=17, base=lambda X, Y, d: -.9 * soft((-d - .5) / 5.) - .01 * np.clip(-d - 6, 0, 60) + .1); L.water = -.15; A = L.chain(['EndLHigh', 'Run06High', 'Landmark', 'Run06High', 'EndRHigh']); L.foot('Plunge', A[2], 13.5, 1.4, 0, .1); L.foot('Ford', A[2], 11, 15., 0., .02); L.foot('PointBar', A[2], 25, 9, 2.8, .1); L.foot('Boulder50B', A[1], 2, 5); L.foot('Boulder25A', A[3], 2, 4); L.foot('Boulder25B', A[2], 5, 4.5); L.foot('Boulder12B', A[2], 8, 6)
+    L = Land(c, seed=17, base=lambda X, Y, d: -.9 * soft((-d - .5) / 5.) - .01 * np.clip(-d - 6, 0, 60) + .1); L.water = -.15; A = L.chain(['EndLHigh', 'Run06High', 'Landmark', 'Run06High', 'EndRHigh']); L.foot('Plunge', A[2], 13.5, 1.4, 0, .1); afloat(L, 'Ford', A[2], 11, 15., 0.); afloat(L, 'PointBar', A[2], 25, 9, 2.8); L.loose['falling'] = (falling(10.2), L.refs[2][1], L.refs[2][2]); L.foot('Boulder50B', A[1], 2, 5); L.foot('Boulder25A', A[3], 2, 4); L.foot('Boulder25B', A[2], 5, 4.5); L.foot('Boulder12B', A[2], 8, 6)
     L.shot(f'{c}-fall', L.spot(A[2], 9, 30), L.spot(A[2], 13, 0), 2.2, 5.2, 24, L.spot(A[2], 3.2, 2.5)); return L
 
 
@@ -195,7 +213,7 @@ def landmark(c):
     if c == 'banks-river': return fall(c)
     L = Land(c, seed=11, base=rolling(.5, 18, 12)); L.levels = [np.array([[x, 400., 0, 0, 1.] for x in (-1., 0, 1.)])]; L.put('Landmark', 0, 0, -.1); m = L.P['Landmark']; h = m.bounds()[1][2]
     for k, x, y in (('Boulder25A', 7.5, -3), ('Boulder12A', 6, -6), ('Boulder50B', -9.5, -1.5), ('Boulder12B', -6.5, -6), ('Boulder05A', 4.5, -7.5), ('Boulder05B', -2, -8.), ('OutcropLow', 12, 4)): L.put(k, x, y, L.at(x, y) - .1, L.g.uniform(0, 6))
-    L.shot(f'{c}-landmark', np.array((h * .35, -h * 1.45)), np.array((0, 0.)), 1.8, h * .46, 26, np.array((-1.5, -6.6))); return L
+    y = m.bounds()[0][1]; L.shot(f'{c}-landmark', np.array((h * .35, -h * 1.45)), np.array((0, 0.)), 1.8, h * .46, 26, np.array((-1.5, y - .6))); return L
 
 
 STRETCH = dict(edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes)
