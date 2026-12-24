@@ -31,6 +31,10 @@ do the same, so a face turned about shows as a hole; a preview of your own must 
 city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whose back somebody at `eyes` can see. Set eyes on every
 street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
 
+A doorway stands on the foot of its wall, so it is a notch in the wall's outline and never a hole inside it: `parts.panel` cuts both.
+Before a hand-over `lite.leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door'))` must be empty: it lists every leaf that is not
+seen from the step in front of it, with what stands before it.
+
 ## 2. The sheets
 - The painters and shared sheets live in `kits/core/sheets/` on main. [Materials and methods](materials-and-methods.md) says which one to use for each material and what each city sets for itself. A city paints its own timber, stone and plaster from them, with its own colour, working and age, so no two cities share a wall.
 - A sheet that carries a city's character (its stone, plaster, carved trim, painted bands) lives in `cities/<city>/sheets/` and is shared by that city's outside and inside. The two sessions of one city never paint the same material twice: read the other's list first.
