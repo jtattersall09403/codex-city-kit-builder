@@ -395,7 +395,7 @@ AAAAAAAAA
     r.use('eat', .7, 4.4, 2.1, 5.3, 'e', h=.8, who='the family', id='table')
     r.bare(8, 1, 'e', 1, 'seam drawings')
     eye(r, 'door', 2.4, .6, 7.6, 3.4)
-    eye(r, 'home', 4.4, 4.3, 1, 6.4)
+    eye(r, 'home', 3.5, 4.4, .9, 6.9)
     return r
 
 
