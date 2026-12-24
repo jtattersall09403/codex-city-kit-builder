@@ -826,6 +826,25 @@ def spoking(r0=.50):
     return p
 
 
+def flakes(w=2.2, d=1.6, n=46, seed=0):
+    """Stone chips where a mason has stood: thickest near the middle, thin flakes with one thick side, a few lumps."""
+    p = Piece(f'Flakes-{int(w * 100)}-{int(d * 100)}-{n}-{seed}')
+    r = p.rng
+    for i in range(n):
+        t, k = r.uniform(0, 2 * pi), .50 + .5 * r.random() ** 1.7
+        c = r.uniform(.08, .125) if i < n // 8 else r.uniform(.028, .065)
+        with p.at(k * w / 2 * cos(t), k * d / 2 * sin(t), c * .14, a=r.uniform(0, 6.28), rx=r.uniform(-.10, .10), ry=r.uniform(-.10, .10)):
+            e = r.uniform(.55, .95)
+            q = [(-c, -c * e * .6), (c * .5, -c * e), (c, c * .1), (c * .2, c * e)]
+            top = [(x * .7, y * .7, c * (.28 if j < 2 else .5)) for j, (x, y) in enumerate(q)]
+            tone = ((1, .97, .90), (.84, .80, .72), (.94, .86, .74))[i % 3]
+            p.face('plaster', top, tint=tone)
+            for j in range(4):
+                m = (j + 1) % 4
+                p.face('plaster', [(*q[j], -c * .26), (*q[m], -c * .26), top[m], top[j]], tint=tuple(v * .84 for v in tone))
+    return p
+
+
 def planks(w=1.2, h=2.2, n=7, seed=0):
     """Sawn boards and split billets stood up to season against the wall, each its own width and length, a rail across to keep them from walking."""
     p = Piece(f'Planks-{int(w * 100)}-{int(h * 100)}-{n}-{seed}')
@@ -1211,4 +1230,4 @@ def potframe(r=.80, high=1.92, low=.46):
 
 
 
-MAKERS = {f.__name__: f for f in (potframe, knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, paddles, bellows, sparpost, herbrack)}
+MAKERS = {f.__name__: f for f in (potframe, knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, flakes, banker, bales, sledge, drum, butt, paddles, bellows, sparpost, herbrack)}

@@ -40,6 +40,8 @@
   {"id": "long-table", "piece": "saxhleel square table", "role": "table", "put": {"against": "n", "in": "zone:A", "along": 0.5}, "why": "all three eat here and share out the day's kill", "user": "the hunters", "pose": [4.127, 4.662, 0.0, 0.0], "form": "King of the Murkmire.esp:0259F8"},
   {"id": "long-table-goods", "role": "goods", "put": {"on": "long-table"}, "goods": "kitchen", "owner": "the hunters", "amount": "some", "why": "roast fowl, a jug and three bowls"},
   {"id": "long-1", "piece": "stool", "role": "seat", "put": {"at": "long-table", "side": "left"}, "why": "one each", "user": "the hunters", "pose": [3.071, 4.662, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "long-2", "piece": "stool", "role": "seat", "put": {"at": "long-table", "side": "right"}, "why": "one each", "user": "the hunters", "pose": [5.179, 4.662, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"}
+  {"id": "long-2", "piece": "stool", "role": "seat", "put": {"at": "long-table", "side": "right"}, "why": "one each", "user": "the hunters", "pose": [5.179, 4.662, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "catch", "piece": "fish basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.12}, "why": "the day's fish, still wet", "owner": "the hunters", "contents": "food", "lock": 0, "pose": [1.345, 5.028, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "arrow-chest", "piece": "saxhleel log chest", "role": "container", "put": {"against": "w", "in": "zone:B", "along": 0.25}, "why": "shafts, feathers and glue", "owner": "the hunters", "contents": "stock", "lock": 0, "pose": [0.439, 6.491, 0.15, 1.5708], "form": "King of the Murkmire.esp:030A3B"}
  ],
  "left_free": [{"id": "drain-side", "at": "fleshing-stand", "why": "a carcass is laid out by the drain"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

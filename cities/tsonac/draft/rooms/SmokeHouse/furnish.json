@@ -26,6 +26,7 @@
   {"id": "fuel-2", "piece": "firewood", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 1}, "why": "dry wood, to start it", "pose": [7.584, 6.965, 0.0, 0.0], "form": "ware:SplitLogs"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"against": "e", "in": "zone:A", "along": 0.88}, "why": "the night watcher", "user": "hide workers", "pose": [7.891, 3.28, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "split", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.88}, "why": "river fish are split here before they are smoked", "user": "hide workers", "pose": [4.717, 0.56, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
-  {"id": "split-goods", "role": "goods", "put": {"on": "split"}, "goods": "kitchen", "owner": "the hunters", "amount": "full", "why": "fish, knives and a bowl of salt"}
+  {"id": "split-goods", "role": "goods", "put": {"on": "split"}, "goods": "kitchen", "owner": "the hunters", "amount": "full", "why": "fish, knives and a bowl of salt"},
+  {"id": "landed", "piece": "fish basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "fish as they came off the raft", "owner": "the hunters", "contents": "food", "lock": 0, "pose": [5.068, 6.826, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADB"}
  ],
  "left_free": [{"id": "turning", "at": "turning-side", "why": "two people turn a hide on its pole here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}, {"id": "unlit-store-2", "at": "store 2", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

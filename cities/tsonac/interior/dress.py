@@ -254,6 +254,10 @@ BARE = {'TreeMindersHall': (('C', 'w', 'the screen with the corded tree is this 
 # One more working part of the same life for a room that stood barer than Skyrim's of its kind (full.py counts it). Found a place in the room as it is:
 # `dress.py --also Room` moves nothing that stands there. A piece written "a|b" is the first of them that fits.
 ALSO = dict(
+    Xanmeer=[
+        w('oath-urn', 'great urn', 'zone:A', 'oil given by the raft folk, a jar from each family', user='the council'), w('oath-urn-2', 'painted urn', 'zone:A', 'ash of old records', user='the council'),
+        w('petition', 'saxhleel back bench', 'zone:A', 'whoever has a case waits here to be called', user='petitioners'), w('scribe-desk', 'desk|work table', 'zone:A', 'what is agreed is written down here', user='the council', goods=g('papers', 'the council', 'full', 'scrolls, ink and an open record')),
+        w('scribe-chair', 'saxhleel chair|stool', '@scribe-desk', 'whoever writes sits to it', user='the council'), w('cases', 'saxhleel bookcase|saxhleel mid shelf', 'zone:A', 'judgements by year', user='the council', goods=g('papers', 'the council', 'full', 'bound judgements and rolled claims'))],
     LowWatch=[w('spears', 'weapon rack', 'zone:A', 'both watchmen reach their arms from bed', 'seized', 'table', user='the watch')],
     GamMeeshHouse=[w('loft-shelf', 'wall shelf', 'zone:B', 'what the two of them read and mend by the lamp', 'clothes', goods=g('household', 'kin', 'full', 'cups, a book and a flute')),
         w('loft-pegs', 'cloak pegs', 'zone:B', 'clothes for the forge and clothes for the street', 'clothes')],
@@ -262,10 +266,17 @@ ALSO = dict(
     CaravanHouse=[w('food', 'store barrel', 'zone:A', 'meal for the families', 'wood', owner='the owners', contents='food', lock=0), w('goods-5', 'tall jar', 'zone:A', 'oil for the next journey', 'ledgers', 'food'),
         w('mat-desk', 'rush rug', 'ledger-desk counter-1', 'guards come in with the road on their feet')],
     HuntersHouse=[
+        w('block', 'chopping block', 'zone:A', 'joints are cut on this, by the drain', user='the hunters'),
+        w('catch', 'fish basket|wicker basket', 'zone:A', 'the day\'s fish, still wet', 'food', 'block', owner='the hunters', contents='food', lock=0),
+        w('arrow-chest', 'saxhleel log chest|small chest', 'zone:A zone:B', 'shafts, feathers and glue', owner='the hunters', contents='stock', lock=0),
         w('long-table', 'saxhleel square table|round table', 'zone:A', 'all three eat here and share out the day\'s kill', 'kit', user='the hunters', goods=g('kitchen', 'the hunters', 'some', 'roast fowl, a jug and three bowls')),
         w('long-1', 'stool', '@long-table', 'one each', user='the hunters'), w('long-2', 'stool', '@long-table', 'one each', user='the hunters'),
         w('furs', 'saxhleel low sideboard', 'zone:A zone:B', 'wraps and boots for wet nights', owner='the hunters', contents='household', lock=0)],
     SmokeHouse=[
+        w('gutting', 'chopping block', 'zone:A', 'fish are headed and gutted on this', 'brine', 'salt', user='hide workers'),
+        w('landed', 'fish basket|wicker basket', 'zone:A', 'fish as they came off the raft', 'gutting', owner='the hunters', contents='food', lock=0),
+        w('orders', 'saxhleel log chest', 'zone:A', 'cured skins, folded and paid for', owner='the hunters', contents='stock', lock=1),
+        w('wait', 'saxhleel back bench|back bench', 'zone:A', 'whoever brings a skin waits here for its price', user='sellers of skins'),
         w('split', 'long table|work table', 'zone:A', 'river fish are split here before they are smoked', 'salt-2', user='hide workers', goods=g('kitchen', 'the hunters', 'full', 'fish, knives and a bowl of salt')),
         w('pack', 'work table|small table', 'zone:A', 'smoked fish and folded skins are packed here for the raft', 'cured', user='the hunters', goods=g('for sale', 'the hunters', 'full', 'smoked fish in leaf, meat and cord'))],
     ApothecaryStores=[
@@ -273,10 +284,17 @@ ALSO = dict(
         w('pound', 'work table|small table', 'zone:A', 'bark is pounded here to thicken the resin', 'bark', user='the herbalists', goods=g('tools', 'the herbalists', 'full', 'a mortar, bark and a scoop')),
         w('empties', 'saxhleel mid shelf|open shelf', 'zone:A', 'washed jars, sorted by size', user='the herbalists', goods=g('household', 'the herbalists', 'full', 'empty jars'))],
     CarversHomes=[
-        w('finished', 'saxhleel mid shelf|open shelf', 'zone:A zone:C', 'finished carvings, waiting for whoever ordered them', 'food-w', user='the western household', goods=g('for sale', 'the western household', 'full', 'small carved animals, bowls and a mask')),
+        w('spun', 'cloth rack', 'zone:D zone:B', 'their wet things, turned to the oven', user='the eastern household'),
+        w('elder-chair', 'wicker armchair|woven chair', 'zone:D zone:B', 'a soft seat, turned to the carving', user='the eastern household'),
+        w('log-w', 'saxhleel log chest|small chest', 'zone:A zone:C', 'work clothes and leather aprons', owner='the western household', contents='household', lock=0),
+        w('meal-sack', 'sack|tied sack', 'zone:A', 'root flour', 'food-w', owner='the western household', contents='food', lock=0),
         w('robes-w', 'saxhleel low sideboard|household chest', 'zone:C zone:A', 'bedding and winter wraps', owner='the western household', contents='household', lock=0),
         w('dresser-e', 'saxhleel wardrobe|saxhleel low sideboard', 'zone:D zone:B', 'more clothes than the neighbours own', owner='the eastern household', contents='household', lock=1)],
     MasonWest=[
+        w('block-w', 'chopping block', 'zone:A', 'wedges are split on this', 'wedges', user='the apprentice'),
+        w('mallets', 'saxhleel log chest', 'zone:A', 'mallets, wet cloths and old gloves', owner='the mason', contents='stock', lock=0),
+        w('drying', 'cloth rack', 'zone:C', 'dusty clothes, washed and hung by the oven', user='the family'),
+        w('old-chair', 'wicker armchair|woven chair', 'zone:C zone:D', 'he rests his back here after the bench', user='the mason'),
         w('apprentice', 'work table|small table', 'zone:A', 'the apprentice cuts practice marks here', user='the apprentice', goods=g('tools', 'the mason', 'some', 'a practice stone, a chisel and a mallet')), w('apprentice-seat', 'stool', '@apprentice', 'the apprentice sits to it', user='the apprentice'),
         w('seam', 'saxhleel low sideboard', 'zone:A', 'flat drawers of drawings, one for each bed of the quarry', owner='the mason', contents='stock', lock=1),
         w('samples', 'long shelf|open shelf', 'zone:A', 'thin slabs, sorted by the bed they were cut from', user='the mason', goods=g('tools', 'the mason', 'full', 'sample stones, line and pegs'))])

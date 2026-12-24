@@ -349,6 +349,8 @@ CCCCCCCCCDDDD
     r.free('table', (2.2, .95), 1.5, 2.8, 90)
     r.fit('sconce', (), 11, 0, 's', dx=.5, up=1.95)
     r.free('block', (), 7.4, 3.6, 12)
+    r.free('flakes', (3.0, 2.6, 84), 7.4, 3.6, 12)
+    r.free('flakes', (2.6, 3.0, 60, 1), 2.1, 2.8)
     r.use('work', 2.1, 2, 3, 3.6, 'e', fill=0, who='the mason', id='measuring-bench')
     r.use('store', .1, .1, 1.8, 1, 'n', who='the mason', id='tool-chest')
     r.bare(12, 5, 'e', 2, 'chisels and lines')
@@ -368,7 +370,7 @@ CCCCCCCCCDDDD
     r.stack(u, 4, 0)
     eye(r, 'door', 12.3, 1.1, 1, 4.2)
     eye(r, 'bench', 3.3, 5.3, .8, .6)
-    eye(r, 'work', 6.4, 5.2, .9, 1.6)
+    eye(r, 'work', 5.9, 3.7, .7, 2.5, tz=.95)
     return r
 
 
@@ -556,12 +558,13 @@ def SmokeHouse():
         for y in (2.6, 6.2):
             r.free('stub', (3.9,), x, y)
     for x in (3.2, 4.5, 5.8):
-        r.free('hangpole', (3.7,), x, 4.4, 90, z=2.86)
+        r.free('hangpole', (3.7,), x, 4.4, 90, z=2.94 if x == 4.5 else 2.86)
         r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
-        r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
+        if x != 4.5:                                       # the middle pole, over the fires, is for fish
+            r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
         r.free('hides', (3.2, 3, .95, int(x) + 9), x, 4.4, 90, z=4.26)
-    r.free('firepit', (.62,), 4.5, 3.5)
-    r.free('firepit', (.62,), 4.5, 4.95)
+    r.free('firepit', (.62,), 4.5, 3.45)
+    r.free('firepit', (.62,), 4.5, 5.02)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
     r.free('counter', (1.4,), 3.95, 1.42, -90, face='jade', ends=1, wash='chalk')       # by the door, its face to whoever comes in
     r.use('sell', 2.2, .3, 3.1, 1.5, 'w', fill=0, who='buyers', id='before-counter')

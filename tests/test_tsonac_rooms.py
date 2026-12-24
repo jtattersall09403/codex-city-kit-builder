@@ -39,7 +39,41 @@ def cuts(name):
     return name, out
 
 
+SHELL = 'Wall', 'Light', 'Party', 'Niche', 'Screen'          # what a piece may lean on: the furnishing check has these already
+
+
+def bites(name):
+    """Furniture that stands in one of our own fittings: a barrel in an oven, a shelf before the boards on the wall behind it."""
+    import numpy as np
+    from interior import export, furnish, needs, rooms
+    r = rooms.build(name)
+    rec = export.record(name, r, [], {})
+    needs.mark(name, rec)
+    made, out = [], []
+    for key, x, y, z, a in r.items:
+        if key.split('-')[0] not in SHELL:
+            T = np.concatenate([np.array([t[0] for t in q]) for q in r.pieces[key].tri.values()])
+            c, s = np.cos(a), np.sin(a)
+            made.append((key, np.concatenate([T.reshape(-1, 3), T.mean(1), (T + T[:, [1, 2, 0]]).reshape(-1, 3) / 2]) @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + (x, y, z)))
+    for t in furnish.furnish(name, r, rec)[2].things.values():
+        if not t.piece.get('size'):
+            continue
+        (x, y, z), c, s = t.piece['size'], abs(np.cos(t.pose[3])), abs(np.sin(t.pose[3]))
+        h, at = np.array([(x * c + y * s) / 2, (x * s + y * c) / 2, 0]), np.array(t.pose[:3], 'f8')
+        lo, hi = at - h, at + h + (0, 0, z)
+        for key, V in made:
+            o = np.minimum(hi, V.max(0)) - np.maximum(lo, V.min(0))
+            if (o > (.012 if key.split('-')[0] in ('Templates', 'Knots', 'Hangboards', 'Cords') else .04)).all() and ((V > lo + .02) & (V < hi - .02)).all(1).sum() > 10:
+                out.append(f'{t.id} goes into {key}: {np.round(o, 2).tolist()}')
+    return name, out
+
+
 class Rooms(unittest.TestCase):
+    def test_no_furniture_stands_in_a_fitting(self):
+        from interior.rooms import ROOMS
+        with ProcessPoolExecutor(4) as ex:
+            self.assertEqual({}, {n: b for n, b in ex.map(bites, ROOMS) if b})
+
     @classmethod
     def setUpClass(cls):
         from interior.rooms import ROOMS

@@ -227,7 +227,7 @@ def carvers_homes():
         t('table-e', 'work table', 'table', {'against': 's', 'in': 'zone:B', 'along': .5}, 'a longer table than the neighbours have', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern carver'), seat('e-2', 'table-e', 'right', 'the eastern carver\'s kin'),
         on('chest-e', CHEST, 'e', 'B', .32, 'the good cloth and the money', 'container', owner=b, contents='household', lock=2, must=True), by('jar-e', 'tall jar', 'chest-e', 'right', 'oil, bought by the jar', 'e', 'B'),
         on('food-e', BARREL, 'e', 'B', .95, 'meal and smoked fish', 'container', owner=b, contents='food', lock=0),
-        hung('cloth-e', 'woven panel', 'n', 'B', .1, 1.45, 'seen through the hatch'), hung('pegs-w', 'cloak pegs', 'e', 'C', .6, 1.5, 'work smocks'), hung('star-e', 'woven star', 'e', 'D', .5, 1.75, 'over the beds'),
+        hung('cloth-e', 'woven panel', 'n', 'B', .1, 1.45, 'seen through the hatch'), hung('pegs-w', 'cloak pegs', 'e', 'C', .6, 1.5, 'work smocks'), hung('star-e', 'woven star', 'e', 'D', .5, 2.06, 'over the beds'),
         hung('tray-w', 'flat basket', 'n', 'A', .95, 1.75, 'the bread tray'), t('mat-e', RUG, 'dressing', {'at': 'berth-3', 'side': 'front', 'gap': .02}, 'only this side has mats'), t('mat-e2', RUG, 'dressing', {'at': 'berth-4', 'side': 'front', 'gap': .02}, 'only this side has mats'),
         goods('carving', 'bench', 'tools', a, 'full', 'a half cut serpent and the chisels'), goods('meal-w', 'table-w', 'kitchen', a, 'few', 'a pot and two spoons'), goods('meal-e', 'table-e', 'kitchen', b, 'full', 'more dishes than two people need'),
         goods('stones', 'ledge-1', 'tools', a, 'some', 'pattern stones'), goods('cloth', 'chest-e', 'household', b, 'few', 'a robe folded where it shows')],
