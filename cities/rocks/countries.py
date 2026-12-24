@@ -104,7 +104,7 @@ def drift(K, seed, length=5.):
     m.far = None; m.seat = .05; m.high = .2; m.ends = []; return m
 
 
-MUD = Kind('banks-mud', 'Mud', has=('bank', 'made', 'way'), heights=(('04', .4), ('08', .8), ('15', 1.5)), skip=('Laid15',), tint=mud_tint, grit=(.40, .27, .21), rubble='rubble', grow=mud_grow, fringe=.8, roots=(3.2, .9, .03), earth=(.62, .56, .55),
+MUD = Kind('banks-mud', 'Mud', has=('bank', 'made', 'way'), heights=(('04', .4), ('08', .8), ('15', 1.5)), skip=('Laid15',), tint=mud_tint, grit=(.40, .27, .21), rubble='rubble', grow=mud_grow, fringe=.8, roots=(2.6, .9, .032), earth=(.62, .56, .55),
            cliff=Country('mud', seed=11), cap=Country('mud', seed=11), bank=Country('mud', seed=12, start=0.75, beds=(.14, .42), proud=.05, joints=(1.2, 3.4), setback=.06, block=.015, stagger=.9, tilt=.05, crack=(.10, .06), seam=(.05, .03), wear=.13, rough=(.03, 1.4), chip=.0, sway=.55, slant=.6, lean=-.10, foot=(1.15, .34), top=.07, turf=(.62, .78, .48)),
            extra=dict(Slick=slick, SlickSmall=lambda K, s: slick(K, s, 4., 3.2, .22), Stranded=stranded, StrandedLow=lambda K, s: stranded(K, s, 1.9, .9), Drift=drift))
 MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.036, .022, .015), (.150, .092, .063), (.25, .172, .125)), contrast=.42, beds=9, bed=.35, runs=.15, run=(.09, .055, .04), shine=.6, metres=8., seed=11, depth=.26)
@@ -276,9 +276,9 @@ def root_grow(K, name, m, g):
                 if name == 'stair': e = min(max(e, .2), 1.3) if x < L / 2 else max(min(e, L - .2), L - 1.3)
                 return min(max(e, .1), L - .1)
             way = root(m, x, None, goal(x, .16), -.35, r, g, shy=mouth)
-            for _ in range(int(g.integers(2, 5)) if big and way else 0):
+            for _ in range(int(g.integers(2, 4)) if big and way else 0):
                 k = int(g.integers(3, max(4, int(len(way) * .7)))); q, z, f, at = way[min(k, len(way) - 1)]; root(m, q, (z, at), goal(q, .26), -.35 if g.random() < .6 else g.uniform(.05, .5) * z, f * g.uniform(.45, .8), g, shy=mouth)
-        x += g.uniform(1.7, 4.2) * (.55 + .45 * low) if big else g.uniform(.6, 2.) * (.55 + .45 * low)
+        x += g.uniform(2.0, 4.8) * (.55 + .45 * low) if big else g.uniform(.6, 2.) * (.55 + .45 * low)
     hang(m, P, V[..., 2], g, int(3 + L * .7), (.25 * m.high, .92 * m.high), ('beard', 'beard', 'moss'), (.35, .85), False, (.6, .95))
 
 
@@ -302,7 +302,7 @@ def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
         mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1 - .60 * v); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
     X = np.array(pts); s_ = 4 if start is None else 1; X[s_:-1, :2] = .25 * X[s_ - 1:-2, :2] + .5 * X[s_:-1, :2] + .25 * X[s_ + 1:, :2]; X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]
     if to > 0: X[-1] -= o * (r * .9)                  # it goes back into the rock
-    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * 1.2) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, np.linspace(.92, .5, len(u)) * g.uniform(.75, 1.05), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, np.linspace(.92, .5, len(u)) * g.uniform(.75, 1.05), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
 
 
 def root_arch(K, seed, span=4.6, high=3.4):

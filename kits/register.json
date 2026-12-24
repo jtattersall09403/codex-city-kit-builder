@@ -1295,7 +1295,7 @@
    "picture": "images/kits/rocks-mesa.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "dcd0e1eb",
+   "commit": "7eb483e6",
    "folders": [
     "cities/rocks"
    ],
@@ -1321,7 +1321,7 @@
    "picture": "images/kits/banks-mud.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "ea901746",
+   "commit": "7eb483e6",
    "folders": [
     "cities/rocks"
    ],
@@ -1335,9 +1335,9 @@
    "models": [
     "rocks:ARGRokMud"
    ],
-   "pieces": "27: banks of 4 and 8 m by 0.4, 0.8 and 1.5 m with corners, banks held by wattle and logs, steps, ramp and landing; its own: slicks for the tide flat; stranded mangrove roots; a drift line",
-   "cost": "banks 530 to 1,660; banks held up 690 to 1,070; ways up 1,118 to 1,706 triangles; 7 far models of 54 to 241; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
-   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMud, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the bank with its ground line at the water. Lay `Slick` and `SlickSmall` before it so that the water covers their edges, and `Drift` along the high-water mark. There is no cliff, cap, scree, boulder, hollow, laid stone or landmark: mud has none, and its people have no stone. Half a page with pictures: cities/rocks/use/banks-mud.md",
+   "pieces": "29: banks of 4 and 8 m by 0.4, 0.8 and 1.5 m with corners, banks held by wattle and logs, steps, ramp and landing; its own: slicks for the tide flat; stranded mangrove roots; a drift line",
+   "cost": "scree, talus, fallen slab and small loose stones 1,734 to 2,142; banks 594 to 5,694; banks held up 2,207 to 5,086; ways up 3,746 to 5,632 triangles; 7 far models of 46 to 151; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMud, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the bank with its ground line at the water. Lay `Slick` and `SlickSmall` before it so that the water covers their edges, and `Drift` along the high-water mark. There is no cliff, cap, scree, boulder, hollow, laid stone or landmark: the mud country has none. Half a page with pictures: cities/rocks/use/banks-mud.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
   },

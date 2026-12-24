@@ -1,13 +1,13 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 1 of 7.** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 2 of 7.** Brief: `docs/briefs/rocks.md`.
 
 ## Where each item stands
 
 | Item | Per cent | Missing against 90 |
 | --- | --- | --- |
 | rocks-mesa | 90 | handed over; left at 90: outcrops a little soft, a stair's side plain, no damp line at the foot of its banks |
-| banks-mud | 87 | redraw with the cured code, its reading |
+| banks-mud | 90 | handed over; left at 90: a smooth turf edge, crab holes without depth, the wattle's ends not turned back |
 | rocks-black-coast | 86 | redraw, its reading |
 | banks-river | 86 | redraw, its reading |
 | rocks-root-bank | 86 | redraw, its reading |

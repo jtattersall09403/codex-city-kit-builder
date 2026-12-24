@@ -150,7 +150,7 @@ class Land:
                 if k in self.P and getattr(self.P[k], 'turf', None) is not None and not k.startswith('Stack'):
                     if k + ' grass' not in made: made[k + ' grass'] = parts.tufts(K, self.P[k], np.random.default_rng(len(made)))
                     if made[k + ' grass'].count: refs.append((k + ' grass', at, yaw, s))
-            L = E[g.integers(0, len(E), 5600)]; o = 1.6 + 16 * g.random(len(L)) ** 1.7; o[2600:] = -3 - 30 * g.random(len(L) - 2600); X = L[:, 0] - np.sin(L[:, 2]) * o + g.normal(0, .5, len(L)); Y = L[:, 1] + np.cos(L[:, 2]) * o + g.normal(0, .5, len(L)); Z, d = self.height(X[None], Y[None]); _, bare = earth(X[None], Y[None], Z, d); ok = (((d[0] > 1.2) & (Z[0] > L[:, 3] - .3)) | (d[0] < -2.5)) & (bare[0] < .2) & (Z[0] > getattr(self, 'water', -99) + .3); f = scene.Mesh(); parts.blades(K, f, np.stack((X, Y, Z[0]), 1)[ok], g)
+            L = E[g.integers(0, len(E), 5600)]; o = 1.6 + 16 * g.random(len(L)) ** 1.7; o[2600:] = -3 - 30 * g.random(len(L) - 2600); X = L[:, 0] - np.sin(L[:, 2]) * o + g.normal(0, .5, len(L)); Y = L[:, 1] + np.cos(L[:, 2]) * o + g.normal(0, .5, len(L)); Z, d = self.height(X[None], Y[None]); _, bare = earth(X[None], Y[None], Z, d); ok = (((d[0] > 1.2) & (Z[0] > L[:, 3] - .3) & (L[:, 3] > .8 * np.median(E[:, 3]))) | (d[0] < -2.5)) & (bare[0] < .2) & (Z[0] > getattr(self, 'water', -99) + .3); f = scene.Mesh(); parts.blades(K, f, np.stack((X, Y, Z[0]), 1)[ok], g)
             if f.count: made['grass'] = f; refs.append(('grass', (0, 0, 0), 0, 1))
         views = [dict(v) for v in self.view if not pick or v['name'] in pick]; made['man'] = scene.person()
         for v in views:
