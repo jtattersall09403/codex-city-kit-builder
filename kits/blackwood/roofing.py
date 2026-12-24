@@ -11,6 +11,7 @@ starters and crests have inner returns. Buried game backs can share
 the sheathing. Every piece uses its own kiln phase and developed
 UV in metres. The site sampler handles edge wear on the exposed arrises.
 """
+from functools import partial
 from math import pi, cos, sin, hypot
 import numpy as np
 # Field tiles without the thickness of their mouths, for a city built by docs/cost.md. A kit turns it on.
@@ -280,7 +281,7 @@ def tile_sheet(f,corners,at,foot=None):
     foot is the height of the board the lowest edge stands over: the mouths of the covers there are closed down to the pans."""
     # Two roofs of one house never show the same tiles side by side.
     n=sum(map(ord,f.key))+7*len(f.faces['rooftile']);a,b=n*5%LANES,n*7%COURSES;corners=[tuple(map(float,c)) for c in corners]
-    us=[at(c)[0] for c in corners];low=min(at(c)[1] for c in corners);line=[(k+u,h) for k in range(int(min(us))-1,int(max(us))+2) for u,h in (RIPPLE if f.org[2]<14 else ((0.,0.),(.5,.066)))]          # fourteen metres up, a cover is one fold
+    us=[at(c)[0] for c in corners];low=min(at(c)[1] for c in corners);line=[(min(us)-1,.033),(max(us)+1,.033)] if f.org[2]>14 else [(k+u,h) for k in range(int(min(us))-1,int(max(us))+2) for u,h in RIPPLE]          # fourteen metres up the covers over the first course are drawn by the sheet's own map
     for (u,h),(w,g) in zip(line,line[1:]):
         p=_cut(corners,at,u,1);p=_cut(p,at,w,-1) if len(p)>2 else p
         if len(p)<3:continue
@@ -289,14 +290,23 @@ def tile_sheet(f,corners,at,foot=None):
         if h==g and h:
             e=sorted((c for c in p if at(c)[1]<low+1e-6),key=lambda c:at(c)[0])
             if len(e)>1:
-                m=abs(e[-1][0]-e[0][0])*.54;l,r=e[0],e[-1];f.face('smoked',[(l[0]-m,l[1]+.003,l[2]),(r[0]+m,r[1]+.003,r[2]),(r[0],r[1]+.003,r[2]+h),(l[0],l[1]+.003,l[2]+h)])
+                m=abs(e[-1][0]-e[0][0])*.54*(len(line)>2);l,r=e[0],e[-1];f.face('smoked',[(l[0]-m,l[1]+.003,l[2]),(r[0]+m,r[1]+.003,r[2]),(r[0],r[1]+.003,r[2]+h),(l[0],l[1]+.003,l[2]+h)])
+
+
+def rafter(f,m,p,q,w,d,_=0):
+    """A rafter's foot under the eave: its bed, two cheeks and the sawn end. Its back is against the roof, its head in the wall."""
+    (x,y,z),(_,Y,Z)=p,q;L=hypot(Y-y,Z-z);c,s=(Y-y)/L,(Z-z)/L;h=d/2;w=w/2;shift=(f.r.random(),f.r.random())
+    at=lambda i,j,e:(x+i*w,(Y if e else y)-j*h*s,(Z if e else z)+j*h*c)
+    f.face(m,[at(-1,-1,1),at(1,-1,1),at(1,-1,0),at(-1,-1,0)],shift,[(-w,L),(w,L),(w,0),(-w,0)])
+    for i in (-1,1):f.face(m,[at(i,-1,0),at(i,-1,1),at(i,1,1),at(i,1,0)][::-i],shift,[(-h,0),(-h,L),(h,L),(h,0)][::-i])
+    f.face('endgrain',[at(-1,-1,0),at(1,-1,0),at(1,1,0),at(-1,1,0)],(.5,.5),[(-w,-h),(w,-h),(w,h),(-w,h)])
 
 
 def eave_cover(f,x,a,b,base,r,mat):
     """A cover of the first course: a thick mouth, the bore dark. Its head sinks under the sheet."""
-    high=f.org[2]>9 or f.plain_above is not None
+    high=f.org[2]>9 or f.plain_above is not None or f.key.startswith('Pan')          # the narrow roofs ride six to thirteen metres up
     # The roofs of houses are never under five metres up.
-    n=3 if f.org[2]>14 else 4 if high or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
+    n=2 if f.org[2]>14 else 3 if high or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
     arc=lambda r,y,z:[(x+r*cos(q),y+lean*cos(q),z+r*sin(q)) for q in t]
     out,bore,head=arc(r,a,base),arc(r-thick,a+.002,base),arc(r*.86,b,base-.034);u=[r*q for q in t]
     for j in range(n):
@@ -396,6 +406,7 @@ def _crest(f,length,distant='clay'):
             a=length*i/n-.033+f.r.uniform(-.006,.006);b=(i+1)*length/n+.02;r=f.r.uniform(.181,.188);m='smoked' if f.r.random()<.21 else 'fired';s=(f.r.random(),f.r.random());run=pi*r/5
             k=3 if f.org[2]>9 or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 5;run=pi*r/k
             row=lambda r,y,z=0:[(-r,y,-.173+z)]+[(r*cos(pi-j*pi/k),y,-.049+z+r*sin(j*pi/k)) for j in range(k+1)]+[(r,y,-.173+z)]
+            if f.org[2]>14:k=1;run=1.2*r;row=lambda r,y,z=0:[(-r,y,-.173),(-.6*r,y,.8*r-.049),(.6*r,y,.8*r-.049),(r,y,-.173)]          # three faces, the steps of the lap kept
             p,q,e=row(r,a),row(r-.029,b),row(r-.03,a);u=[-k/2*run-.124]+[(j-k/2)*run for j in range(k+1)]+[k/2*run+.124]
             from polish import rolled_normals
             rolled_normals(f,m,[p,q])
@@ -591,7 +602,7 @@ def pan(f,d,*,distant='clay'):
             if not f.lod:
                 for j in range(6):
                     x=3.2*((j+.5)/6-.5)
-                    f.beam('oak',(x,-W,-.239),(x,-W+.62,-.11),.151,.159,.009)
+                    (partial(rafter,f) if f.lean else f.beam)('oak',(x,-W,-.239),(x,-W+.62,-.11),.151,.159,.009)
                     _rivet(f,(x,-W-.015,-.252),(0,-1,0),.018)
     ridge(f,3.2,H,distant=distant)
     for s in (-1,1):f.socket('seam',s*1.6,0,H)
@@ -730,7 +741,7 @@ def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False,projecting=Fa
                 if f.lod:state=f.r.getstate()
                 for i in range(int(width/.53)):
                     x=-width/2+.26+i*.53
-                    f.beam('cedar',(x,-depth/2,-.219),(x,-depth/2+.74,-.081),.106,.124,.009)
+                    (partial(rafter,f) if f.lean else f.beam)('cedar',(x,-depth/2,-.219),(x,-depth/2+.74,-.081),.106,.124,.009)
                 if f.lod:f.r.setstate(state)
     if ridge:seam(f,(-ridge/2,0,z+h+.068),(ridge/2,0,z+h+.068),projecting=projecting)
 

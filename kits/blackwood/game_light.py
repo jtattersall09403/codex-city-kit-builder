@@ -27,7 +27,7 @@ def mount(f):
     bar(f,'iron',(0,-.049,-.5655),(0,-.049,.2155),.132,.178)
     bar(f,'iron',(0,.033,0),(0,-1.116,0),.068,.075)
     bar(f,'iron',(0,-.115,-.471),(0,-.67,-.017),.045,.043)
-    bar(f,'bronze',(0,-1.081,0),(0,-1.185,0),.111,n=6 if f.lod else 10)
+    bar(f,'bronze',(0,-1.081,0),(0,-1.185,0),.111,n=6 if f.lod else 8)
     if f.lod:return
     for z in (.102,-.208,-.474):
         bar(f,'bronze',(0,-.13,z),(0,-.164,z),.062,n=6)
@@ -36,12 +36,12 @@ def mount(f):
         rows=[]
         for a in np.linspace(0,2.49*pi,15 if f.lean else 18):
             rows.append([(x,y+(r-.012*a+t)*sin(a),z+(r-.012*a+t)*cos(a)) for x,t in
-                        ((-.012,-.012),(-.012,.012),(.012,.012),(.012,-.012))])
+                        (((-.012,-.012),(0.,.014),(.012,-.012)) if f.lean else ((-.012,-.012),(-.012,.012),(.012,.012),(.012,-.012)))])
         f.loft('iron',rows)
 
 def _eye(f,top):
     r=(top-.316+.011)*.5
-    n,segs=(8,3) if f.lod else (8,3) if f.lean else (16,5)
+    n,segs=(8,3) if f.lod else (7,3) if f.lean else (16,5)
     rows=[]
     for j in range(n):
         a=tau*j/n
@@ -89,9 +89,9 @@ def lantern(f,wall,eye):
         fold(f,'bronze',[(-.302,.022),(-.29,.031),(-.27,.026),(-.26,.049),(-.25,.042),(-.24,.071),(-.211,.059)],6)
     elif f.lean:
         # The hood, the cup, the drip and the pan below: every shape that shows against the light, none of the pins, seams and small stays.
-        fold(f,'iron',[(-.219,.138),(-.202,.158),(-.182,.165),(-.147,.149)])
+        fold(f,'iron',[(-.219,.138),(-.186,.166),(-.147,.149)])
         fold(f,'iron',[(.143,.176),(.206,.218),(.248,.123),(.3,.06),(.343,.045)])
-        fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.263,.03),(-.256,.049),(-.24,.073),(-.215,.072)],6)
+        fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.262,.034),(-.24,.073),(-.215,.072)],6)
         fold(f,'bronze',[(.329,.05),(.336,.076),(.345,.043)],6)
         f.loft('bronze',[[(x*r,y*r,z) for x,y in ((cos(tau*j/6),sin(tau*j/6)) for j in range(6))] for z,r in ((.139,.163),(.184,.216))],cap=False)
     else:
@@ -115,7 +115,11 @@ def lantern(f,wall,eye):
     screens(f,-.161,.131,.157,.156,6)
     for i in range(6):
         with f.at(a=i*pi/3):
-            if f.lod or f.lean:bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
+            if f.lean:
+                # The front of the stay and its two sides: the back is on the glass, the ends are in the hood and the cup.
+                a,b=[[(r+x,y,z) for x,y in ((-.013,-.0145),(.013,-.0145),(.013,.0145),(-.013,.0145))] for r,z in ((.132,-.161),(.157,.157))]
+                for j in range(3):f.face('iron',[a[j],a[j+1],b[j+1],b[j]])
+            elif f.lod:bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
             else:_stile(f)
             if f.lod or f.lean:continue
             for z,x in ((-.13,.135),(.126,.155)):

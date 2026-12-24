@@ -17,6 +17,12 @@ def stone(f,m,x,y,z,w,d,h,b,*,exposed=False):
     shift=(f.r.random(),f.r.random())
     if getattr(f,'lean',False):
         e=.016;a,c=w/2,d/2;ring=[(x-a,y-c+e),(x-a+e,y-c),(x+a-e,y-c),(x+a,y-c+e),(x+a,y+c),(x-a,y+c)]
+        if not f.around:
+            # Set in a wall: its front, its two knocked edges and its two returns. The back and the beds are in the masonry.
+            u=0.;run=[ring[5],*ring[:5]]
+            for p,q in zip(run,run[1:]):
+                v=u+dist(p,q);f.face(m,[(*p,z-h/2),(*q,z-h/2),(*q,z+h/2),(*p,z+h/2)],shift,[(u,-h/2),(v,-h/2),(v,h/2),(u,h/2)]);u=v
+            return
         return f.loft(m,[[(*p,t) for p in ring] for t in (z-h/2,z+h/2)],shift)
     count=ceil(h/1.88)
     previous=z-.5*h

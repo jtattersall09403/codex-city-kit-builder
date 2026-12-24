@@ -485,8 +485,9 @@ def ferrule(f,x,y,z,stock,height,metal='iron',*,game_error=None):
  n=math.ceil(circle(corner,12,metal)/4)
  if game_error is not None and getattr(f,'profile','source')=='game':
   n=max(3,math.ceil(pi/4/math.acos(1-min(.5,game_error/corner))))
+ if getattr(f,'lean',False):n=1
  rings=[]
- for h,t in ((-.5,.56),(-.469,.18),(-.414,0),(.414,0),(.469,.18),(.5,.56),(.5,1.36),(-.5,1.36)):
+ for h,t in (((-.5,.5),(-.42,0),(.42,0),(.5,.5)) if getattr(f,'lean',False) else ((-.5,.56),(-.469,.18),(-.414,0),(.414,0),(.469,.18),(.5,.56),(.5,1.36),(-.5,1.36))):
   row=[]
   for j,(u,v) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
    for k in range(n+1):
@@ -494,7 +495,7 @@ def ferrule(f,x,y,z,stock,height,metal='iron',*,game_error=None):
     r=corner-t*gauge
     row.append((x+centre*u+r*cos(theta),y+centre*v+r*sin(theta),z+h*height))
   rings.append(row)
- f.loft(metal,rings+[rings[0]],cap=False)
+ f.loft(metal,rings if getattr(f,'lean',False) else rings+[rings[0]],cap=False)
  R=.203*height
  with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
   f.turn(metal,0,0,[(-outer-.47*R,.61*R),(-outer-.25*R,R),(-outer+.31*R,R),

@@ -123,10 +123,15 @@ def tower(f,roof=True,*,design=None):
     if j%2==0:tablet(f,design)
     if j==0:repairs(f)
     with f.at(-1.83,-2.64,8.86):spout(f)
+    if f.lean:
+     # Four courses, each to its own depth: their fronts and the ledges between, the ends are inside the corner stones.
+     outs=[2.53+.05+.023*f.r.random() for _ in range(4)];s=(f.r.random(),f.r.random());cut=[]
+     for row,o in enumerate(outs):cut+=[(o,1.4775+.381*row),(o,1.8585+.381*row)]
+     for (o,l),(p,t) in zip([(2.5,cut[0][1])]+cut,cut+[(2.5,cut[-1][1])]):f.face('patina',[(-2.36,-o,l),(2.36,-o,l),(2.36,-p,t),(-2.36,-p,t)],s)
     for row in range(4):
      if f.lean:
       # One course, and on it each stone's own face.
-      out=.066+.026*f.r.random();z=1.665+.381*row;B('patina',0,-2.53,z,4.71,2*out,.375)
+      out=outs[row]-2.53;z=1.665+.381*row
       for idx in range(5):
        a=(idx-2)*.944;y=-2.53-out-.002;f.face('patina',[(a-.468,y,z-.186),(a+.468,y,z-.186),(a+.468,y,z+.186),(a-.468,y,z+.186)],(f.r.random(),f.r.random()))
       continue
@@ -137,27 +142,38 @@ def tower(f,roof=True,*,design=None):
     cut=partial(bracket,f) if f.lean else B
     cut('freestone',x,-2.57,9.73,.39,.47,.69,**({} if f.lean else dict(b=.022)))
     cut('freestone',x,-2.65,9.921,.505,.52,.252,**({} if f.lean else dict(b=.02)))
-    if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,4,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
+    if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,3,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
    for k in range(12):
+    if f.lean and k%2==0:
+     # The narrow stones: four sides, the bed and the top are covered by the wide ones.
+     a,b,p,q,l,t=1.964,2.584,-2.606,-1.996,1.525+k*.63,2.155+k*.63;s=(f.r.random(),f.r.random());ring=[(a,p),(b,p),(b,q),(a,q)]
+     for (x,y),(u,v) in zip(ring,ring[1:]+ring[:1]):f.face('freestone',[(x,y,l),(u,v,l),(u,v,t),(x,y,t)],s)
+     continue
     B('freestone',2.274,-2.301,1.84+k*.63,.62+.16*(k%2),.61,.619,.024)
    for x in ((-1.2,1.2) if j%2==0 else ()):
     for z in (4.44,7.28):
-     B('shadow',x,-2.523,z,.184,.044,1.22)
-     for s in (1,-1):B('freestone',x+s*.16,-2.538,z,.143,.18,1.25,.009)
+     if f.lean:f.face('shadow',[(x-.092,-2.545,z-.61),(x+.092,-2.545,z-.61),(x+.092,-2.545,z+.61),(x-.092,-2.545,z+.61)])
+     else:B('shadow',x,-2.523,z,.184,.044,1.22)
+     for s in (1,-1):
+      if f.lean:
+       # A jamb: its front and its two sides.
+       a,b=x+s*.16-.0715,x+s*.16+.0715;u=(f.r.random(),f.r.random());run=[(a,-2.5),(a,-2.628),(b,-2.628),(b,-2.5)]
+       for (p,q),(c,d) in zip(run,run[1:]):f.face('freestone',[(p,q,z-.625),(c,d,z-.625),(c,d,z+.625),(p,q,z+.625)],u)
+      else:B('freestone',x+s*.16,-2.538,z,.143,.18,1.25,.009)
      B('freestone',x,-2.55,z+.68,.54,.19,.16,.017)
      B('freestone',x,-2.55,z-.67,.59,.26,.14,.017)
    if roof:
     for x in (-2.46,-1.23,0,1.23):
      if x==-2.46:B('oldstone',x,-2.46,12.54,.493,.493,2.274,.014)
      else:
-      if f.lean:post(f,'patina',x,-2.46,[(11.45,.24),(11.74,.142),(13.17,.134),(13.46,.234)],6)
+      if f.lean:post(f,'patina',x,-2.46,[(11.45,.24),(11.74,.142),(13.17,.134),(13.46,.234)],5)
       else:f.turn('patina',x,-2.46, [(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],12)
       B('freestone',x,-2.46,13.476,.505,.532,.177,.014)
-     if f.lean:overhead(f,x+.615,-2.46,13.558,.41,.18,.427,6,.464,back=True)
+     if f.lean:overhead(f,x+.615,-2.46,13.558,.41,.18,.427,5,.464,back=True)
      else:f.arch('patina',x+.615,-2.46,13.558,.41,.18,.427,9,rise=.464)
      if not f.lod and not f.lean:f.arch('freestone',x+.615,-2.61,13.558,.417,.066,.214,9,rise=.464)
     B('oldstone',0,-2.46,14.154,5.417,.44,.323,.012)
-    B('patina',0,-2.53,14.358,5.696,.548,.159,.012)
+    B('patina',0,-2.53,14.358,5.696,.548,.159,0 if f.lean else .012)
     B('oak',0,-2.53,14.52,5.77,.523,.184,.014)
    else:
     for x in (-2.4,-1.2,0,1.2):

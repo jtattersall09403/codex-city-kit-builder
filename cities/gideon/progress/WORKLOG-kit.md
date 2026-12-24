@@ -145,3 +145,25 @@ The lead measured 1.78 million triangles there after the cut, on `916f0bd`; the 
 - The end tile of a ridge shows its corners from very close.
 - The brick laid bare on the wall towers has blocky edges.
 - A straight dark line crosses the reed cabin's roof where its two layers meet.
+
+## 24 December, evening: the last 50,000 triangles of the heaviest view
+
+The count at `e1af918` was 1,649,750 in the view, against 1,600,000. Cut from the list given with it:
+
+| Model | Before | Now | Asked |
+|---|---|---|---|
+| Belvedere | 6,717 | 5,134 | 4,700 |
+| Pan1, Pan2 | 988 | 720 | 760 |
+| ashlarlight | 680 | 542 | 560 |
+| Davit | 12,313 | 8,890 | 8,000 |
+| WallLamp | 644 | 545 | 540 |
+| Loggia | 2,490 | 1,976 | not asked |
+
+- **Roofs:** a cover tile at the eave has three sides on the narrow roofs and two on the turrets. The turrets' tiles above the first row are drawn by the tile sheet. Rafter feet have only the faces that show.
+- **Turrets:** the narrow corner stones have no top or bed, because the wide ones cover them. Spout pipes, slits, posts and the finial are cut simpler.
+- **Windows and lamps:** glazing bars, jamb stones and lamp stays have no back.
+- **Quay crane:** small pins have six sides, wound rope shows its outer half, and salt and moss are single faces.
+- **Tried and put back:** simpler leaves on the Loggia's capitals. They read as plain grooves.
+- **Two faults found and cured:** the spout pipes were inside out, and a thin line ran out past the turret roofs.
+
+**Checks:** the walked checks find nothing over 4,346 things. The full tests: 1,465 pass, and the four that fail are the four that fail on `main`. No door leaf, casement, hatch or gate model changed.
