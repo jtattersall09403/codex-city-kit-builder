@@ -21,7 +21,7 @@ CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
 METAL = {'iron', 'bronze'}
-WOOD = {'oak', 'kit_oak', 'kit_cedar'}
+WOOD = {'oak', 'kit_oak', 'kit_cedar', 'kit_drift'}
 PLAIN = {'amber', 'glaze'}      # glass is lit, not painted
 MORE = dict(patina=(.52, .48, .41), worn=(.52, .50, .46), wet=(.38, .36, .33), damp=(.42, .40, .35), splash=(.45, .43, .38), shadow=(.12, .11, .10), lozenge=(.45, .20, .16), brocade=(.45, .16, .12), wash=(.78, .72, .60))
 
@@ -35,6 +35,7 @@ def painted(sheets):
     import os
     import shutil
     import subprocess
+    from PIL import Image
     at = ROOT / 'work/kit-sheets'
     done = at / 'done.txt'
     if not done.exists():
@@ -52,8 +53,33 @@ def painted(sheets):
             out[k] = v[0]
             for a in ('', '_n'):
                 if not (sheets / f'kit_{k}{a}.png').exists():
-                    shutil.copyfile(at / f'materials/{k}{a}.png', sheets / f'kit_{k}{a}.png')
+                    q = Image.open(at / f'materials/{k}{a}.png').convert('RGB')
+                    rough = at / f'materials/{k}_r.png'
+                    if a and rough.exists():               # how dull it is goes where the picture looks for it: 0 is .95, 1 is DULL
+                        r = np.asarray(Image.open(rough).convert('L'), float) / 255
+                        q.putalpha(Image.fromarray((np.clip((.95 - r) / (.95 - DULL), 0, 1) * 255).astype('u1')))
+                    q.save(sheets / f'kit_{k}{a}.png', compress_level=1)
     return out
+
+
+DULL = (1.05 - .13 * 6) * .75                      # what lite/show.py makes of a gloss of 64 where the sheet shines most
+
+
+def smooth(t, most=38):
+    """A normal for each corner: the faces that meet there within `most` degrees are one round surface, as the builder shades them."""
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    flat = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    v = np.unique(np.round(t.reshape(-1, 3) * 500).astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+    o = np.argsort(v, kind='stable')
+    size = np.bincount(v)
+    first, out, f = np.cumsum(size) - size, np.zeros((len(v), 3)), np.repeat(np.arange(len(t)), 3)
+    for step in range(int(min(size.max(), 64))):              # each corner meets the step-th corner of its point
+        i = np.where(size[v] > step)[0]
+        j = f[o[first[v[i]] + step]]
+        near = (flat[f[i]] * flat[j]).sum(1) > math.cos(math.radians(most))
+        out[i[near]] += n[j[near]]
+    long = np.linalg.norm(out, axis=1, keepdims=True)
+    return np.where(long > 1e-12, out / np.maximum(long, 1e-12), np.repeat(flat, 3, 0)).reshape(-1, 3, 3)
 
 
 def boxed(t, metres):
@@ -110,7 +136,7 @@ def grouped(t, colours, kinds, metres):
         uv, n = (grained if k in WOOD else boxed)(t[i], metres.get(k, 1.))
         if k in WOOD and k != 'oak':                             # the city's timber is painted with its grain up the sheet
             uv = uv[..., ::-1]
-        out[k] = [t[i], uv, np.repeat(colours[i][:, None], 3, 1), n]
+        out[k] = [t[i], uv, np.repeat(colours[i][:, None], 3, 1), smooth(t[i]) if k.startswith('kit_') else n]
     return out
 
 
@@ -125,6 +151,102 @@ def prism(o, a, b):
     c, out = r.mean(0), []
     for q, w in zip(r, np.roll(r, -1, 0)):
         out += [((*q, a), (*w, a), (*w, b)), ((*q, a), (*w, b), (*q, b)), ((*q, b), (*w, b), (*c, b)), ((*w, a), (*q, a), (*c, a))]
+    return out
+
+
+def turned(r, n=8):
+    a = np.arange(n) * math.tau / n
+    return np.column_stack((np.cos(a), np.sin(a))) * r
+
+
+def goods(room, things, uses=(), world=None):
+    """What the game lays on tops and shelves by the goods rows, as pale shapes: jars, boxes and books by the kind and the amount of each row.
+    The loose pieces are the game's and are laid by its side; a picture without them would show empty shops."""
+    out = []
+    for q in things:
+        on = room.things.get((q.get('put') or {}).get('on')) if q.get('role') == 'goods' else None
+        if on is None or not on.piece.get('tops'):
+            continue
+        r = np.random.default_rng(sum(map(ord, q['id'])))
+        x, y, z, yaw = on.pose
+        c, s = math.cos(yaw), math.sin(yaw)
+        tops = on.piece['tops']
+        shelf = on.piece['kind'] in ('shelf', 'hung', 'store')
+        full = {'few': .3, 'some': .55}.get(q.get('amount'), .85) + .1 * shelf
+        for top in tops:
+            o = np.array(top['outline'], float)
+            lo, hi, head = o.min(0) + .06, o.max(0) - .06, (top.get('head') or .5) - .04
+            u = lo[0]
+            while u < hi[0] - .05 and head > .08:
+                kind = r.choice(['book', 'book', 'box'] if q['goods'] == 'papers' else ['jar', 'jar', 'bowl', 'box'])
+                w = {'book': r.uniform(.10, .30), 'box': r.uniform(.16, .28), 'bowl': r.uniform(.14, .22), 'jar': r.uniform(.09, .17)}[kind]
+                if u + w > hi[0]:
+                    break
+                deep = max(hi[1] - lo[1], .02)
+                at = np.array([u + w / 2, r.uniform(lo[1] + min(w, deep) / 2, hi[1] - min(w, deep) / 2) if deep > w else (lo[1] + hi[1]) / 2])
+                base = z + top['z']
+
+                def put(shape, a, b):
+                    p = np.asarray(shape) + at
+                    out.extend(prism(np.column_stack((p[:, 0] * c - p[:, 1] * s + x, p[:, 0] * s + p[:, 1] * c + y)), base + a, base + b))
+                box = lambda p, d, m=0.: [(m - p, -d), (m + p, -d), (m + p, d), (m - p, d)]
+                if r.random() < full:
+                    if kind == 'book' and shelf and head > .24:                 # a row of spines, no two of one height
+                        k = max(2, int(w / .05))
+                        for i in range(k):
+                            put(box(w / k * .46, min(deep / 2, .085), (i + .5) * w / k - w / 2), 0, min(head, r.uniform(.19, .29)))
+                    elif kind == 'book':
+                        put(box(.10, .075), 0, .045)
+                        put(box(.085, .065, .01), .045, .085)
+                    elif kind == 'box':
+                        t = min(head, r.uniform(.10, .18))
+                        put(box(w / 2, min(deep / 2, w * .4)), 0, t * .75)
+                        put(box(w / 2 + .008, min(deep / 2, w * .4 + .008)), t * .75, t)
+                    elif kind == 'bowl':
+                        put(turned(w * .28), 0, .025)
+                        put(turned(w / 2), .025, .075)
+                    else:
+                        t = min(head, r.uniform(.15, .27))
+                        put(turned(w * .38), 0, t * .15)
+                        put(turned(w / 2), t * .15, t * .62)
+                        put(turned(w * .30), t * .62, t * .86)
+                        put(turned(w * .37), t * .86, t)
+                u += w + r.uniform(.03, .10)
+    at = {u['use']: u for u in uses}
+    for q in things:                                              # and on what is built in: a bench, a ledge, a counter, found from above
+        u = at.get((q.get('put') or {}).get('on')) if q.get('role') == 'goods' else None
+        if u is None:
+            continue
+        r = np.random.default_rng(sum(map(ord, q['id'])))
+        g = np.array([(u['at'][0] + x, u['at'][1] + y, u['at'][2] + 1.45) for x in np.arange(-.9, .95, .12) for y in np.arange(-.9, .95, .12)])
+        ring = np.array([(0, 0), (.09, 0), (-.09, 0), (0, .09), (0, -.09)])
+        h = np.array([world.cast(g + (*d, 0.), [0, 0, -1.]) for d in ring])
+        z = g[:, 2] - h[0]
+        good = g[(np.ptp(h, 0) < .025) & (z > u['at'][2] + .55) & (z < u['at'][2] + 1.15)]
+        top = z[(np.ptp(h, 0) < .025) & (z > u['at'][2] + .55) & (z < u['at'][2] + 1.15)]
+        kept = []
+        for i in r.permutation(len(good)):
+            if all(np.linalg.norm(good[i, :2] - k) > .24 for k in kept) and len(kept) < {'few': 3, 'some': 5}.get(q.get('amount'), 8):
+                kept.append(good[i, :2])
+                t, w = r.uniform(.12, .24), r.uniform(.045, .08)
+                for a, b, k in ((0, t * .6, 1), (t * .6, t * .85, .6), (t * .85, t, .75)) if r.random() < .6 else ((0, .05, 1.2), (.05, .09, 1.05)):
+                    out.extend(prism(turned(w * k) + good[i, :2], top[i] + a, top[i] + b))
+    return out
+
+
+def logs(fires):
+    """A fire laid ready, pale as every piece of the game's: the flame itself is the game's too."""
+    out = []
+    for f in fires or ():
+        if f.get('kind') in ('hearth', 'forge') and f.get('light_at'):
+            x, y, z = f['at']
+            d = np.array(f['light_at'][:2], float) - (x, y)
+            d /= max(np.linalg.norm(d), 1e-6)
+            w = np.array([-d[1], d[0]])
+            long = min(f.get('width', .8), 1.) * .32
+            for a, b, h, k in ((-.10, 0, 0, 1.), (.10, 0, 0, .95), (0, .02, .11, .85)):
+                m = np.array([x, y]) + d * a + w * b
+                out += prism([m - w * long * k - d * .055, m + w * long * k - d * .055, m + w * long * k + d * .055, m - w * long * k + d * .055], z + h, z + h + .11)
     return out
 
 
@@ -195,7 +317,7 @@ def draw(name):
     look[real] = 1.
     K = np.array([f'kit_{n}' if r else k for n, r, k in zip(names, real, K)])
     skins = dict(J.SKINS, lime=(4., None, 12, .1), iron=(1., (1., 1., 1.), 60, .6), amber=(1., (1., 1., 1.), 30, .3), clay=(1., (1., 1., 1.), 6, .05))
-    skins.update({f'kit_{n}': (own[n], None, 60 if n in STONE else 120 if n in METAL else 20, .5 if n in METAL else .15) for n, r in zip(names, real) if r})
+    skins.update({f'kit_{n}': (own[n], None, 64, .5 if n in METAL else .3) for n, r in zip(names, real) if r})
     s = Inside(skins, J.SHEETS, (), ambient=.38, lit='none')
     s.hard, s.both = {'cloth'}, s.both | J.TWO | {'clay'}
     s.piece('shell', grouped(np.asarray(t, float), look[m], K[m], dict(J.METRES, lime=4., **{f'kit_{n}': own[n] for n in own})))
@@ -210,6 +332,7 @@ def draw(name):
     shapes = [(i, o, a, b) for i, _, o, a, b in fc.shapes(room)]
     eye, at = standpoint(e, np.asarray(t, float), shapes, made)
     A = [q for i, o, a, b in shapes if i not in made for q in prism(o, a, b)]
+    A += goods(room, fit['things'], e.record.get('uses') or (), room.world) + logs(e.record.get('fires'))
     if A:
         A = np.array(A, float)
         s.piece('held', grouped(A, np.tile(np.array(CLAY) ** 2.2, (len(A), 1)), np.full(len(A), 'clay'), {}))

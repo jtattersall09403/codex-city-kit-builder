@@ -41,7 +41,7 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 |---|---|---|
 | The civic council | `CouncilSeat` | the Speaker's chair under the heron, two seats on each side with a candelabrum before them, the register open on its lectern; the city's acts in rolls on both wings' walls |
 | | `HearingHall` | the judge's bench, the clerk's desks, sentences and appeals in rolls downstairs and up |
-| | `Archive` | long survey rolls on the wall opposite the shelves, the chained register, a candelabrum kept away from the paper |
+| | `Archive` | the pigeonhole case with its survey rolls, the chained register, a candelabrum kept away from the paper |
 | | `HomeCastleGateTollHouse` | the toll rolls over the counting desk, with a candelabrum |
 | The council's watch | `Custody` | the register open on the high desk, the cells, the arms rack upstairs, a map of the rounds |
 | | `Home32` | the arms rack, the map of the bay, a month's reports to a roll |
@@ -57,9 +57,28 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 
 **Made for this:** the roll rack, the sea chart in two shapes, the sample case and the votive stand. A barred counter was made and taken out again, because the Ring has one built in.
 
-**Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth went from 922 triangles to 634. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
+**Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth has 922 triangles: it hangs in folds. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
 
 **Read cold.** A reader given only the furniture lists, with no owners, placed eleven of the fourteen rooms rightly, took `WatchCellar` for a trader's store and could not say whose (the contraband is meant to pass for that), took `HomeCastleBankFactors` for a harbour master's home, and took `Retreat` for a poor herb seller's. The chalk board, the herbs and the letter rack that said so are out of `Retreat`, and the candles are in.
+
+**Fuller rooms.** `full.py` measured all 62 rooms before and after another working part was put into each that had space for it: 33 rooms changed. The middle room went from 16 to 18 % of its floor covered and from 63 to 64 % of its walls used. The largest changes on floor covered:
+
+| Room | Before | After |
+|---|---|---|
+| `Home26` | 15 % | 22 % |
+| `Home21` | 13 % | 19 % |
+| `Lodge4` | 12 % | 18 % |
+| `Home34` | 15 % | 20 % |
+| `Home35` | 10 % | 15 % |
+| `HomeHerbalist` | 15 % | 20 % |
+| `RuctionHall` | 3 % | 7 % (the sand of the ring stays bare) |
+| `WatchCellar` | 5 % | 9 % |
+
+Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A search over every wall and every open spot of `Home23`, `Home24`, `Home37`, `Home41` and `Shopfloor` found no place 0.6 m square that leaves the way through the room open, so nothing was added there.
+
+**Hung clear.** The rooms' files did not say where the glass is, so shelves and cloths had been hung across windows, and some hung things hung before others. `pack.py --windows` now writes each room's panes from its drawn walls into `windows.json`, and the shared check refuses both faults. 40 rooms had one: 54 things moved along their wall, and what fitted nowhere came down. In `Archive` that is the roll rack and the letter rack: no wall there has 1.2 m free of its windows and its door.
+
+**What the pictures show.** `draw.py` paints the shells with the kit's own sheets, made once by `kits/materials` into `work/kit-sheets`. Held furniture is a plain pale shape. `WatchCellar` is drawn from the surfaces its room code makes.
 
 **Left at 90**
 
@@ -67,7 +86,7 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 - The sample case is in `HomeCompany` alone. In the factor's house it would close the way to the store boards, which already show a basket from each hold.
 - `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
 - The Company's banner belongs in `HomeCompany` and is hung by the game side.
-- `WatchCellar` was placed against the solid shapes of its shell, because its drawn walls are not on the data branch.
+- `WatchCellar` was placed against the solid shapes of its shell and is drawn from them.
 
 ## Left at 90
 
@@ -85,27 +104,27 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 | drawer cabinet | `GidFurnDrawerCabinet` | 3016 | 7 rooms | an apothecary, a spice or a relic dealer | tried: chest of drawers (three great drawers), cupboard (doors) |
 | grain bins | `GidFurnGrainBins` | 1556 | Home20, Home26 | meal, seed, spice or salt sold by the scoop | tried: low shelf, store barrel (what is in it cannot be seen from the front) |
 | cooling rack | `GidFurnCoolingRack` | 1228 | Home28, Home34 | a bakehouse or a smokehouse: air goes through every shelf | tried: mid shelf, open shelf (solid boards hold the damp) |
-| crockery rack | `GidFurnCrockeryRack` | 460 | 11 rooms | a kitchen that has plates enough to show | tried: wall shelf (one board) |
-| letter rack | `GidFurnLetterRack` | 730 | 14 rooms | a clerk, a courier, a copyist: a hole for each name | tried: wall shelf (papers slide off it) |
-| peg shelf | `GidFurnPegShelf` | 388 | 32 rooms | by a door or a bed: a ledge over a row of turned pegs | tried: wall shelf, cloak pegs (one or the other) |
-| price board | `GidFurnPriceBoard` | 326 | 11 rooms | whoever sells over a counter | tried: painting, small hanging (neither can be written on) |
-| tally board | `GidFurnTallyBoard` | 1698 | 21 rooms | a store, a hold, a watch: a peg moved for each load | tried: small hanging, wall map (nothing on them counts) |
-| red wall cloth | `GidFurnRedWallCloth` | 634 | 20 rooms | a household with some money | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
-| striped wall cloth | `GidFurnStripedWallCloth` | 634 | 18 rooms | anyone by the water: it was an awning once | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
-| ochre wall cloth | `GidFurnOchreWallCloth` | 634 | 25 rooms | marsh dye on town wool | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| crockery rack | `GidFurnCrockeryRack` | 460 | 10 rooms | a kitchen that has plates enough to show | tried: wall shelf (one board) |
+| letter rack | `GidFurnLetterRack` | 730 | 11 rooms | a clerk, a courier, a copyist: a hole for each name | tried: wall shelf (papers slide off it) |
+| peg shelf | `GidFurnPegShelf` | 388 | 30 rooms | by a door or a bed: a ledge over a row of turned pegs | tried: wall shelf, cloak pegs (one or the other) |
+| price board | `GidFurnPriceBoard` | 392 | 11 rooms | whoever sells over a counter | tried: painting, small hanging (neither can be written on) |
+| tally board | `GidFurnTallyBoard` | 1454 | 20 rooms | a store, a hold, a watch: a peg moved for each load | tried: small hanging, wall map (nothing on them counts) |
+| red wall cloth | `GidFurnRedWallCloth` | 922 | 19 rooms | a household with some money | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| striped wall cloth | `GidFurnStripedWallCloth` | 922 | 18 rooms | anyone by the water: it was an awning once | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| ochre wall cloth | `GidFurnOchreWallCloth` | 922 | 25 rooms | marsh dye on town wool | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
 | rush wall mat | `GidFurnRushWallMat` | 420 | 23 rooms | poor or plain rooms: it keeps the damp off the bed | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
 | red floor rug | `GidFurnRedFloorRug` | 192 | 9 rooms | beside a bed or before a hearth, in a house with some money | tried: small rug, woven rug (the same two in every house of the town) |
 | ochre floor rug | `GidFurnOchreFloorRug` | 192 | 13 rooms | marsh dye on town wool, before a bed | tried: small rug, woven rug (the same two in every house of the town) |
 | rush floor mat | `GidFurnRushFloorMat` | 320 | 11 rooms | poor or working rooms: three strips of plaited rush sewn side by side | tried: small rug, woven rug (the same two in every house of the town) |
 | pot frame | `GidFurnPotFrame` | 708 | 27 rooms | a hearth: the pot hangs from its two hooks, over the fire | tried: none is held: the iron pot has two ears to hang by and nothing to hang from |
 | pigeonhole case | `GidFurnPigeonholeCase` | 2110 | Archive, CouncilSeat, Home25 | rolls, bonds, bills of lading: a hole to a ship or a family | tried: bookcase, mid shelf (rolls roll out of them) |
-| clerk's high desk | `GidFurnClerksHighDesk` | 672 | 8 rooms | a counting house: he stands to it all day | tried: desk (a sitter's) |
+| clerk's high desk | `GidFurnClerksHighDesk` | 672 | 7 rooms | a counting house: he stands to it all day | tried: desk (a sitter's) |
 | lectern | `GidFurnLectern` | 1012 | 7 rooms | one book kept open: a temple, a court, a singer, a copyist | tried: desk, end table (flat, and a sitter's) |
 | panelled settle | `GidFurnPanelledSettle` | 694 | 12 rooms | an inn, a waiting room, a guild: its back keeps the draught off | tried: long bench, back bench (no back, or a low one) |
 | panelled screen | `GidFurnPanelledScreen` | 1141 | 7 rooms | a bed in a room others walk through, a bath, a vestry | tried: cloth rack, tapestry (one can be seen through, one needs a wall) |
 | offering table | `GidFurnOfferingTable` | 1590 | Dibellaseum | a shrine room or a vestry | tried: end table, narrow table (kitchen tables) |
 | court rail | `GidFurnCourtRail` | 2000 | HearingHall, Home25 | where the public must stop: a court, a bank | tried: long bench, counter (it must be seen through) |
-| roll rack | `GidFurnRollRack` | 1192 | Archive, CouncilSeat, HearingHall, Home32, HomeCastleGateTollHouse | the council and its court: what was decided, rolled, tied and kept in sight | tried: letter rack, pigeonhole case (letters, not records; the case stands on the floor) |
+| roll rack | `GidFurnRollRack` | 1192 | CouncilSeat, HearingHall, Home32, HomeCastleGateTollHouse | the council and its court: what was decided, rolled, tied and kept in sight | tried: letter rack, pigeonhole case (letters, not records; the case stands on the floor) |
 | sea chart | `GidFurnSeaChart` | 520 | HomeCastleBankFactors | a house that lives by ships: its own water, drawn large | tried: wall map (all of Tamriel and no harbour in it), painting (a ship and no course) |
 | narrow sea chart | `GidFurnNarrowSeaChart` | 520 | HomeCompany | the same house, where the wall seen from the door is a narrow one | tried: tapestry, small hanging (cloth, and nothing on them says ships) |
 | sample case | `GidFurnSampleCase` | 1026 | HomeCompany | a merchant house: a box from each hold, open for a buyer's hand | tried: low shelf, crate (nothing on them shows what the house sells) |
@@ -156,65 +175,65 @@ Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): 61 rooms looked
 
 | Room | State | Gives the player | Reader's mark | Still missing | Commit |
 |---|---|---|---|---|---|
-| Archive | handed over | buy or read books and copies of old deeds; a skill book on the stacks | - | the lead's sitting | a6d13b06 |
-| BathInn | handed over | food and drink, a rented bed, a cooking pot; her locked takings | - | the lead's sitting | b0b9d78c |
-| CoastHold | handed over | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | - | the lead's sitting | 4186cb8b |
-| CouncilSeat | handed over | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | - | the lead's sitting | 067776e2 |
-| Custody | handed over | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | - | the lead's sitting | a6d13b06 |
-| Dibellaseum | handed over | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | the lead's sitting | b0b9d78c |
-| HearingHall | handed over | a quest: a letter is handed to the judge at her seat; sealed orders, locked | - | the lead's sitting | 39fea187 |
-| Home14 | handed over | a way on: her road map marks the waystation where bandits hold a carter and their chest | - | the lead's sitting | b0b9d78c |
-| Home15 | handed over | candles, torches and lamp oil for the ruins, and offerings, for sale | - | the lead's sitting | 3334d721 |
-| Home16 | handed over | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | - | the lead's sitting | 3334d721 |
-| Home17 | handed over | alchemy ingredients by the basket, more than her stall has; a locked chest of seed, its key on the nail above | - | the lead's sitting | b0b9d78c |
-| Home18 | handed over | a dealer in costly things: spice, wine, silver, jewellery; he also teaches Speech here; bribes he turned down, locked | - | the lead's sitting | b0b9d78c |
-| Home19 | handed over | a Speech skill book beside her stool | - | the lead's sitting | b0b9d78c |
-| Home20 | handed over | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | - | the lead's sitting | b0b9d78c |
-| Home21 | handed over | a bakery: bread, flat bread and flour over the counter | - | the lead's sitting | b0b9d78c |
-| Home22 | handed over | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | - | the lead's sitting | 2c728fd0 |
-| Home23 | handed over | a way on: a dead courier's last letter, which tells where his strongbox stands | - | the lead's sitting | 2c728fd0 |
-| Home24 | handed over | smoked eel and fish for sale where they are smoked | - | the lead's sitting | b0b9d78c |
-| Home25 | handed over | the bank's locked strongbox, the hardest lock in the city | - | the lead's sitting | b0b9d78c |
-| Home26 | handed over | the spice mill sells what a cook needs: salt, flour, spice, greens and seed | - | the lead's sitting | b0b9d78c |
-| Home27 | handed over | a trainer: Earanwe, Destruction, on her practice floor; a warded chest, locked; a Conjuration skill book on the shelf that pupils may use | - | the lead's sitting | 067776e2 |
-| Home28 | handed over | hot food and drink at the shared tables; a locked chest, her share | - | the lead's sitting | b0b9d78c |
-| Home29 | handed over | patched boots, cloaks and light armour sold cheap; robes pilgrims never fetched | - | the lead's sitting | b0b9d78c |
-| Home30 | handed over | a Smithing skill book with his tools | - | the lead's sitting | b0b9d78c |
-| Home31 | handed over | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | - | the lead's sitting | b0b9d78c |
-| Home32 | handed over | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | - | the lead's sitting | b0b9d78c |
-| Home33 | handed over | the judge's private letters, in a locked chest of drawers | - | the lead's sitting | b0b9d78c |
-| Home34 | handed over | a pilgrim's bed to let; baskets of herbs for sale | - | the lead's sitting | 067776e2 |
-| Home35 | handed over | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | - | the lead's sitting | 067776e2 |
-| Home36 | handed over | the Speaker's family things, in a locked cabinet | - | the lead's sitting | 2c728fd0 |
-| Home37 | handed over | boots, gloves and leather for sale; she buys hides | - | the lead's sitting | 067776e2 |
-| Home38 | handed over | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | - | the lead's sitting | 067776e2 |
-| Home39 | handed over | raw fish, roe and scales for sale, to cook or to brew | - | the lead's sitting | 2c728fd0 |
-| Home40 | handed over | the fixer's own store: two locked chests, one of them what he is owed | - | the lead's sitting | a6d13b06 |
-| Home41 | handed over | her stake for the next fight, in a locked chest | - | the lead's sitting | 067776e2 |
-| HomeCastleBankFactors | handed over | customs seals and what was taken at the quay, locked | - | the lead's sitting | a6d13b06 |
-| HomeCastleBankTallyHouse | handed over | the bank's tallies of who owes what, locked | - | the lead's sitting | 067776e2 |
-| HomeCastleGateTollHouse | handed over | the toll money, locked, one floor below where they sleep | - | the lead's sitting | a6d13b06 |
-| HomeCompany | handed over | a quest: the player signs on with the Company; Destruction and Conjuration spells for sale; the locked strongroom | - | the lead's sitting | 067776e2 |
-| HomeDyer | handed over | a clothier: dyed shirts, gowns, hoods and cloaks | - | the lead's sitting | 067776e2 |
-| HomeHerbalist | handed over | potions and herbs for sale; an alchemy bench anyone may use | - | the lead's sitting | 067776e2 |
-| HomeUpperGateEelSeller | handed over | a way on: a letter from her family at Giovesse about the gaoler's chest under the old castle | - | the lead's sitting | 067776e2 |
-| HomeUpperGateHerbDryer | handed over | dried herbs for potions, sold off the drying beams | - | the lead's sitting | 067776e2 |
-| HomeWeaver | handed over | she buys linen, flax and cloth from anyone; her fine linen, in a locked chest | - | the lead's sitting | 067776e2 |
-| Lodge1 | handed over | pearls and old coins the boy has dived up, in the basket of floats | - | the lead's sitting | 067776e2 |
-| Lodge2 | handed over | arrows for sale: bone heads on reed shafts | - | the lead's sitting | 067776e2 |
-| Lodge3 | handed over | waxed hoods, cloaks and gloves of canoe cloth for sale | - | the lead's sitting | 067776e2 |
-| Lodge4 | handed over | his channel chart, which shows where the bay's wrecks lie; the ferry money, locked | - | the lead's sitting | 067776e2 |
-| Lodge5 | handed over | a cooking pot anyone may use, with fish and roots there for the taking | - | the lead's sitting | a6d13b06 |
-| Lodge6 | handed over | finished cord and the roper's money, in a locked chest | - | the lead's sitting | 4186cb8b |
-| Lodge7 | handed over | a trainer: Ree-Sheeh, Alchemy; remedies for sale; an Alchemy skill book | - | the lead's sitting | 067776e2 |
-| Lodge8 | handed over | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | - | the lead's sitting | 067776e2 |
-| Lodge9 | handed over | her teacher's ledgers of every ship lost in the bay, in a locked chest | - | the lead's sitting | 067776e2 |
-| PlaitCabin | handed over | river pearls and shells for trade, in a lidded basket | - | the lead's sitting | a6d13b06 |
-| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | 9a84fd94 |
-| RiverCabin | handed over | the captain's locked strongbox | - | the lead's sitting | 4186cb8b |
-| RuctionHall | handed over | a quest: the fights; Drusus Faleria buys stolen goods; his locked goods | - | the lead's sitting | b0b9d78c |
-| SaltHold | handed over | iron bars by the ladder, light enough to steal | - | the lead's sitting | 14a129d1 |
-| Shopfloor | handed over | general goods for sale; his locked takings | - | the lead's sitting | 067776e2 |
-| SmithyShop | handed over | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | the lead's sitting | a6d13b06 |
-| Vesting | handed over | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | - | the lead's sitting | a6d13b06 |
-| WatchCellar | no fault | the smugglers' strongroom chest, locked; the tally that says which night | - | to be looked at from its views; the lead's sitting | 067776e2 |
+| Archive | handed over | buy or read books and copies of old deeds; a skill book on the stacks | - | the lead's sitting | 6abeed0d |
+| BathInn | handed over | food and drink, a rented bed, a cooking pot; her locked takings | - | the lead's sitting | 6abeed0d |
+| CoastHold | handed over | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | - | the lead's sitting | 6abeed0d |
+| CouncilSeat | handed over | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | - | the lead's sitting | 6abeed0d |
+| Custody | handed over | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | - | the lead's sitting | 6abeed0d |
+| Dibellaseum | handed over | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | the lead's sitting | b8fb031b |
+| HearingHall | handed over | a quest: a letter is handed to the judge at her seat; sealed orders, locked | - | the lead's sitting | 6abeed0d |
+| Home14 | handed over | a way on: her road map marks the waystation where bandits hold a carter and their chest | - | the lead's sitting | 6abeed0d |
+| Home15 | handed over | candles, torches and lamp oil for the ruins, and offerings, for sale | - | the lead's sitting | 6abeed0d |
+| Home16 | handed over | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | - | the lead's sitting | 6abeed0d |
+| Home17 | handed over | alchemy ingredients by the basket, more than her stall has; a locked chest of seed, its key on the nail above | - | the lead's sitting | 6abeed0d |
+| Home18 | handed over | a dealer in costly things: spice, wine, silver, jewellery; he also teaches Speech here; bribes he turned down, locked | - | the lead's sitting | 6abeed0d |
+| Home19 | handed over | a Speech skill book beside her stool | - | the lead's sitting | 6abeed0d |
+| Home20 | handed over | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | - | the lead's sitting | 6abeed0d |
+| Home21 | handed over | a bakery: bread, flat bread and flour over the counter | - | the lead's sitting | 6abeed0d |
+| Home22 | handed over | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | - | the lead's sitting | 6abeed0d |
+| Home23 | handed over | a way on: a dead courier's last letter, which tells where his strongbox stands | - | the lead's sitting | 6abeed0d |
+| Home24 | handed over | smoked eel and fish for sale where they are smoked | - | the lead's sitting | 6abeed0d |
+| Home25 | handed over | the bank's locked strongbox, the hardest lock in the city | - | the lead's sitting | 6abeed0d |
+| Home26 | handed over | the spice mill sells what a cook needs: salt, flour, spice, greens and seed | - | the lead's sitting | 6abeed0d |
+| Home27 | handed over | a trainer: Earanwe, Destruction, on her practice floor; a warded chest, locked; a Conjuration skill book on the shelf that pupils may use | - | the lead's sitting | 6abeed0d |
+| Home28 | handed over | hot food and drink at the shared tables; a locked chest, her share | - | the lead's sitting | 6abeed0d |
+| Home29 | handed over | patched boots, cloaks and light armour sold cheap; robes pilgrims never fetched | - | the lead's sitting | 6abeed0d |
+| Home30 | handed over | a Smithing skill book with his tools | - | the lead's sitting | 6abeed0d |
+| Home31 | handed over | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | - | the lead's sitting | 6abeed0d |
+| Home32 | handed over | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | - | the lead's sitting | 6abeed0d |
+| Home33 | handed over | the judge's private letters, in a locked chest of drawers | - | the lead's sitting | 6abeed0d |
+| Home34 | handed over | a pilgrim's bed to let; baskets of herbs for sale | - | the lead's sitting | 6abeed0d |
+| Home35 | handed over | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | - | the lead's sitting | 6abeed0d |
+| Home36 | handed over | the Speaker's family things, in a locked cabinet | - | the lead's sitting | 6abeed0d |
+| Home37 | handed over | boots, gloves and leather for sale; she buys hides | - | the lead's sitting | 6abeed0d |
+| Home38 | handed over | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | - | the lead's sitting | 6abeed0d |
+| Home39 | handed over | raw fish, roe and scales for sale, to cook or to brew | - | the lead's sitting | 6abeed0d |
+| Home40 | handed over | the fixer's own store: two locked chests, one of them what he is owed | - | the lead's sitting | 6abeed0d |
+| Home41 | handed over | her stake for the next fight, in a locked chest | - | the lead's sitting | 6abeed0d |
+| HomeCastleBankFactors | handed over | customs seals and what was taken at the quay, locked | - | the lead's sitting | 6abeed0d |
+| HomeCastleBankTallyHouse | handed over | the bank's tallies of who owes what, locked | - | the lead's sitting | 6abeed0d |
+| HomeCastleGateTollHouse | handed over | the toll money, locked, one floor below where they sleep | - | the lead's sitting | 6abeed0d |
+| HomeCompany | handed over | a quest: the player signs on with the Company; Destruction and Conjuration spells for sale; the locked strongroom | - | the lead's sitting | 6abeed0d |
+| HomeDyer | handed over | a clothier: dyed shirts, gowns, hoods and cloaks | - | the lead's sitting | 6abeed0d |
+| HomeHerbalist | handed over | potions and herbs for sale; an alchemy bench anyone may use | - | the lead's sitting | 6abeed0d |
+| HomeUpperGateEelSeller | handed over | a way on: a letter from her family at Giovesse about the gaoler's chest under the old castle | - | the lead's sitting | 6abeed0d |
+| HomeUpperGateHerbDryer | handed over | dried herbs for potions, sold off the drying beams | - | the lead's sitting | 6abeed0d |
+| HomeWeaver | handed over | she buys linen, flax and cloth from anyone; her fine linen, in a locked chest | - | the lead's sitting | 6abeed0d |
+| Lodge1 | handed over | pearls and old coins the boy has dived up, in the basket of floats | - | the lead's sitting | 6abeed0d |
+| Lodge2 | handed over | arrows for sale: bone heads on reed shafts | - | the lead's sitting | 6abeed0d |
+| Lodge3 | handed over | waxed hoods, cloaks and gloves of canoe cloth for sale | - | the lead's sitting | 6abeed0d |
+| Lodge4 | handed over | his channel chart, which shows where the bay's wrecks lie; the ferry money, locked | - | the lead's sitting | 6abeed0d |
+| Lodge5 | handed over | a cooking pot anyone may use, with fish and roots there for the taking | - | the lead's sitting | 6abeed0d |
+| Lodge6 | handed over | finished cord and the roper's money, in a locked chest | - | the lead's sitting | 6abeed0d |
+| Lodge7 | handed over | a trainer: Ree-Sheeh, Alchemy; remedies for sale; an Alchemy skill book | - | the lead's sitting | 6abeed0d |
+| Lodge8 | handed over | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | - | the lead's sitting | 6abeed0d |
+| Lodge9 | handed over | her teacher's ledgers of every ship lost in the bay, in a locked chest | - | the lead's sitting | 6abeed0d |
+| PlaitCabin | handed over | river pearls and shells for trade, in a lidded basket | - | the lead's sitting | 6abeed0d |
+| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | b8fb031b |
+| RiverCabin | handed over | the captain's locked strongbox | - | the lead's sitting | 6abeed0d |
+| RuctionHall | handed over | a quest: the fights; Drusus Faleria buys stolen goods; his locked goods | - | the lead's sitting | 6abeed0d |
+| SaltHold | handed over | iron bars by the ladder, light enough to steal | - | the lead's sitting | 6abeed0d |
+| Shopfloor | handed over | general goods for sale; his locked takings | - | the lead's sitting | 6abeed0d |
+| SmithyShop | handed over | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | the lead's sitting | 6abeed0d |
+| Vesting | handed over | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | - | the lead's sitting | 6abeed0d |
+| WatchCellar | no fault | the smugglers' strongroom chest, locked; the tally that says which night | - | to be looked at from its views; the lead's sitting | 6abeed0d |
