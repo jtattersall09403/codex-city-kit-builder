@@ -1,4 +1,4 @@
-{"room": "HomeCastleBankTallyHouse", "kind": "home", "about": "Two clerks who work for the same bank and share a house to save rent. One is neat and one is not, and a visitor can tell whose side is whose from the ink.", "narrow": [], "table": "5933a06595dd",
+{"room": "HomeCastleBankTallyHouse", "kind": "home", "about": "Two clerks who work for the same bank and share a house to save rent. One is neat and one is not, and a visitor can tell whose side is whose from the ink.", "narrow": [], "table": "ade9c940ca85",
  "things": [
   {"id": "firewood-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"in": "zone:A", "against": "n", "along": 0.71}, "user": "Wets-the-Ink", "serves": ["room-homecastlebanktallyhouse"], "must": true, "why": "never made; Yusra will not have the ink upstairs", "pose": [-1.275, 2.787, 0.012, 1.5708], "form": "ware:NarrowBed"},
   {"id": "store-boards-goods", "role": "goods", "put": {"on": "store boards"}, "goods": "household", "owner": "Wets-the-Ink", "amount": "full", "why": "two of everything, each marked"},
@@ -16,7 +16,7 @@
   {"id": "two-beds-small-rug", "piece": "small rug", "role": "dressing", "put": {"middle": "two beds"}, "why": "Yusra's, beaten weekly", "pose": [3.7, 2.0, 3.4, 0.0], "form": "Skyrim.esm:0BF9D1"},
   {"id": "yusras-things-small-chest", "piece": "small chest", "role": "container", "put": {"against": "e", "in": "Yusra's things", "along": 0.0}, "owner": "Wets-the-Ink", "lock": 0, "contents": "household", "why": "folded", "pose": [4.711, 1.119, 3.4, 4.7124], "form": "ware:OakChestSmallStore"},
   {"id": "yusras-things-mirror", "piece": "mirror", "role": "dressing", "put": {"in": "Yusra's things", "height": 1.6, "hung": "e", "along": 0}, "why": "clean", "pose": [4.916, 1.212, 4.51, 4.7124], "form": "Journey to Baan Malur.esp:2E4CBE"},
-  {"id": "yusras-things-low-shelf", "piece": "wall shelf", "role": "store", "put": {"in": "two beds", "height": 1.5, "hung": "e", "along": 0}, "why": "in height order", "pose": [4.823, 2.177, 4.747, 4.7124], "form": "ware:WallShelf"},
+  {"id": "yusras-things-low-shelf", "piece": "wall shelf", "role": "store", "put": {"in": "zone:B", "height": 1.5, "hung": "e", "along": 0.0}, "why": "in height order", "pose": [4.823, 2.507, 4.747, 4.7124], "form": "ware:WallShelf"},
   {"id": "yusras-things-low-shelf-holds", "role": "goods", "put": {"on": "yusras-things-low-shelf"}, "goods": "household", "owner": "Wets-the-Ink", "amount": "full", "why": "jars, books, a comb"},
   {"id": "washing-goods", "role": "goods", "put": {"in": "zone:B", "height": 1.6, "hung": "s", "along": 0.64}, "goods": "clothes", "wide": 1.0, "owner": "Wets-the-Ink", "amount": "full", "why": "shirts, some of them grey", "pose": [-0.238, 0.502, 4.65, 3.1416]},
   {"id": "washing-washstand", "piece": "washstand", "role": "store", "put": {"in": "zone:B", "against": "n", "along": 0.64}, "why": "scrubbed by Yusra", "pose": [1.864, 2.893, 3.4, 0.0], "form": "HearthFires.esm:005A1B"},

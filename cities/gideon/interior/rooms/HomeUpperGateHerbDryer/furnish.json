@@ -1,4 +1,4 @@
-{"room": "HomeUpperGateHerbDryer", "kind": "home", "about": "Two herb dryers. The deep sill is covered with leaves to be turned, bunches hang from every beam on both floors, and the bed is the one place with nothing over it.", "narrow": [], "table": "5933a06595dd",
+{"room": "HomeUpperGateHerbDryer", "kind": "home", "about": "Two herb dryers. The deep sill is covered with leaves to be turned, bunches hang from every beam on both floors, and the bed is the one place with nothing over it.", "narrow": [], "table": "ade9c940ca85",
  "things": [
   {"id": "fresh-cut-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"in": "zone:A", "against": "n", "along": 0.21}, "user": "Hul-Xeeth", "serves": ["room-homeuppergateherbdryer"], "must": true, "why": "down here under what was cut today; nothing over it", "pose": [-1.374, 2.787, 0.012, 1.5708], "form": "ware:NarrowBed"},
   {"id": "fresh-cut-drying-elves-ear", "piece": "drying elves ear", "role": "dressing", "put": {"over": "fresh cut", "where": [0.5, 0.5]}, "why": "the first of it, up already", "pose": [4.371, 1.496, 2.101, 0.0], "form": "Skyrim.esm:034D2D"},

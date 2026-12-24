@@ -25,7 +25,8 @@ from furnish.put import needs                                            # noqa:
 ROOMS = {}
 KINDS = dict(Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25='office', Home28='inn', Home39='works', BathInn='inn', HomeCompany='office', Dibellaseum='temple', Vesting='store', Custody='guard', Archive='office', HearingHall='hall',
              CouncilSeat='hall', RuctionHall='ring')                                   # how full a room is meant to be goes by this; the rest are homes
-OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')]}
+OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')],
+        'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', why='the long boards on this wall are built, with the tally sticks and lost things on them')]}
 PIECES = fc.table()['pieces']
 WORDS = {                                          # the words the rooms are written in: the shared table's, or a run of goods where the thing itself is a loose one
     'bed': 'narrow bed', 'good bed': 'fine narrow bed', 'good chair': 'fine chair', 'plain stool': 'high stool', 'plain bench': 'long bench', 'settle': 'long bench',
@@ -880,9 +881,9 @@ def settle(name):
             if t.piece['kind'] == 'hung' and 'on' not in t.row['put']:
                 out = t.way(t.piece.get('front') or '+y')
                 side, lo, hi = np.array([-out[1], out[0]]), min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
-                at = np.array([[*(t.middle() + side * u * t.half(side)), lo + (hi - lo) * v] for u in (-.7, -.35, 0, .35, .7) for v in (.3, .6, .9)])
+                at = np.array([[*(t.middle() + side * u * t.half(side)), lo + (hi - lo) * v] for u in np.linspace(-.85, .85, 9) for v in (.2, .5, .8)])
                 gap = world.cast(at, [*-out, 0])
-                if (gap > t.half(-out) + .3).mean() > .35:
+                if (gap > t.half(-out) + .3).mean() > .2:
                     bad.append((i, 'there is no wall behind it'))
         for k, (i, lo, hi, p) in enumerate(hung):          # and nothing hangs in front of another hanging
             bad += [(i, f'it hangs across {j}') for j, a, b, q in hung[:k] if min(hi, b) - max(lo, a) > .04 and p.distance(q) < .1]
@@ -2663,6 +2664,9 @@ knives > tool rail : knives by length
 !scraps > tub : what is not kept
 scraps > tub : what is
 scraps > small barrel : salt
+scraps > cloak pegs : wet aprons, the morning's
+scraps > small hanging : tide times, chalked over
+knives > small hanging : who owes the room a day
 ledge * tools full : a stone, scales everywhere, a wet cloth
 walls > slate : whose turn, whose fish
 walls > cloak pegs : wet aprons
@@ -3185,10 +3189,12 @@ def main(argv):
             kept = json.loads(SETTLED.read_text()) if SETTLED.exists() else {}
             if '--anew' in argv:
                 kept = {k: v for k, v in kept.items() if k not in names}
-                SETTLED.write_text(json.dumps(kept))
+            for k in names:                            # what filled the room up is found again after the rest has moved
+                kept.get(k, {}).pop('+', None)
+            SETTLED.write_text(json.dumps(kept))
             for name, found, bad in pool.map(settle, names):
                 was = kept.get(name, {})
-                kept[name] = {**was, **found, **({'+': was.get('+', []) + found.get('+', [])} if '+' in was or '+' in found else {})}
+                kept[name] = {**was, **found}
                 SETTLED.write_text(json.dumps(kept))
                 print(f'{name}: {len(found)} moved', *(f'\n   {b[:230]}' for b in bad), flush=True)
         text = '{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(kept.items()) if v) + '\n}\n'

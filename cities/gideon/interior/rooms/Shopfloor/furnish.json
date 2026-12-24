@@ -1,4 +1,4 @@
-{"room": "Shopfloor", "kind": "shop", "about": "A general store four generations deep. The counter runs out from the hearth with everything small and stealable behind it; torches, pots and cloth stand where a hand can reach. One basket by the counter is packed for his brother held at Slough Point.", "narrow": [], "table": "5933a06595dd",
+{"room": "Shopfloor", "kind": "shop", "about": "A general store four generations deep. The counter runs out from the hearth with everything small and stealable behind it; torches, pots and cloth stand where a hand can reach. One basket by the counter is packed for his brother held at Slough Point.", "narrow": [], "table": "ade9c940ca85",
  "things": [
   {"id": "behind-the-counter-mid-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "behind the counter", "against": "w", "along": 0.5}, "serves": ["room-shopfloor"], "must": true, "why": "small and stealable things, at his back", "pose": [-4.112, 1.64, 0.0, 1.5708], "form": "Skyrim.esm:0E2626"},
   {"id": "behind-the-counter-mid-shelf-holds", "role": "goods", "put": {"on": "behind-the-counter-mid-shelf"}, "goods": "for sale", "owner": "Titus Faenius", "amount": "full", "why": "needles, knives, spice, buttons in jars"},
@@ -43,6 +43,6 @@
   {"id": "wall-small-hanging-7", "piece": "small hanging", "role": "dressing", "why": "the founder's licence", "put": {"hung": "w", "in": "zone:C", "along": 0.7, "height": 1.6}, "pose": [-4.458, 0.977, 4.45, 1.5708], "form": "ware:WallCloth"},
   {"id": "wall-cloak-pegs-9", "piece": "cloak pegs", "role": "dressing", "why": "aprons", "put": {"hung": "e", "in": "zone:C", "along": 0.7, "height": 1.5}, "pose": [4.398, -0.868, 4.315, 4.7124], "form": "ware:CloakRail"},
   {"id": "wall-goods-11", "role": "goods", "goods": "tools", "amount": "full", "wide": 1.0, "owner": "Titus Faenius", "why": "ladles and scoops", "put": {"hung": "n", "in": "zone:C", "along": 0.5, "height": 1.5}, "pose": [1.72, 2.618, 4.55, 0.0]},
-  {"id": "stock-on-the-turn-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "stock on the turn", "hung": "n", "along": 0.5}, "pose": [4.001, 2.312, 3.139, 0.0], "form": "Skyrim.esm:05D6E4"}
+  {"id": "stock-on-the-turn-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "stock on the turn", "hung": "e", "along": 0.5}, "pose": [4.422, 1.899, 3.139, 4.7124], "form": "Skyrim.esm:05D6E4"}
  ],
  "left_free": []}
