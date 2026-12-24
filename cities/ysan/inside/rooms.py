@@ -165,8 +165,8 @@ def headhall():
     H = math.pi/2
     C = np.array([w(u, v)[:2] for u in (-2.5, 2.5) for v in (-5.1, -.3)])
     DIVER, BOAT = "Tsatva-Ru the diver", "the boatman"
-    res = [put("berth-1", "berth", 1.90, -3.30, H, (2.1, .95, 1.3)), put("berth-2", "berth", -.95, -4.58, 0., (2.1, .95, 1.3)), put("back", "chest", .60, -4.72, 0., (1.2, .65, .8)), put("board", "table", 1.90, -.98, H, (1.4, .95, .9)),
-           put("jars", "store", 1.80, -4.72, 0., (.75, .6, 1.2)), put("steps", "way", -2.08, -1.7, 0., (.9, 3.2, 3.), True), put("aisle", "floor", .15, -2.5, H, (2.0, 1.02, .1)), put("foot", "store", -1.15, -.62, math.pi, (.6, .6, .6)), put("oils", "store", 1.30, -4.85, 0., (.32, .32, .4)), put("floats", "store", -2.20, -.75, 0., (.5, .5, .6)), put("line", "store", -1.62, -.70, math.pi, (.5, .5, .3))]
+    res = [put("berth-1", "berth", 1.90, -3.30, H, (2.1, .95, 1.3)), put("berth-2", "berth", -.95, -4.66, 0., (2.1, .95, 1.3)), put("back", "chest", .60, -4.72, 0., (1.2, .65, .8)), put("board", "table", 1.90, -.98, H, (1.4, .95, .9)),
+           put("jars", "store", 1.80, -4.72, 0., (.75, .6, 1.2)), put("steps", "way", -2.08, -1.7, 0., (.9, 3.2, 3.), True), put("aisle", "floor", .15, -2.5, H, (2.0, 1.02, .1)), put("foot", "store", -1.15, -.62, math.pi, (.6, .6, .6)), put("oils", "store", 1.30, -4.85, 0., (.32, .32, .4)), put("floats", "store", -1.33, -1.85, -H, (.5, .5, .6)), put("line", "store", -1.33, -1.25, -H, (.5, .5, .3))]
     room = dict(
         shell="HeadHall", slot="HeadHall", title="The Giant's Mouth", outdoors=True, world=[plan.ANCHOR[0], plan.ANCHOR[1], round(z0*U, 1)], turn=0,
         about="The divers' home, inside the giant's head. You walk in over the tongue. Two pallets lie at the back, a table with the week's finds stands by the jaw, and steps of spare blocks go up to the empty eye and out over the brow.",

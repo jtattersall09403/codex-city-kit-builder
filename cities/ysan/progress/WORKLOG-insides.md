@@ -1,6 +1,6 @@
 # Ysan's insides: work log
 
-At 90 or over: 6 of 7. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 7 of 7. Finished. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
@@ -9,7 +9,7 @@ At 90 or over: 6 of 7. The count is against the 90 per cent bar of `docs/when-to
 | 3. Side cell with the reward's chest | 90 | | this one |
 | 4. Dry upper chamber and the shaft's foot | 90 | | this one |
 | 5. The two doors' inside halves | 90 | | this one |
-| 6. The room in the giant's head | 80 | the shell's open joints, loose teeth and smeared stones, and the way up to the empty eye: all in the outside's files, asked for on pull request 10 | this one |
+| 6. The room in the giant's head | 90 | | this one |
 | 7. Records, export, one reader sitting, handover | 90 | | this one |
 
 ## Choices, with reasons
@@ -18,7 +18,7 @@ At 90 or over: 6 of 7. The count is against the 90 per cent bar of `docs/when-to
 - The insides have a stone sheet of their own, YsaDeep. Tried first: YsaSea, whose thumb-wide holes read as spots at arm's length.
 - The figures are lofted by hand from sections. Tried first: thinning a mass to 240 triangles, which lost the face.
 - The dry side cell is where the place's reward stands, so the three lintels are over three ways worth taking.
-- The head's shell belongs to the outside's files. The steps to the empty eye (`headroom.py`) are used only when that shell has room for them.
+- The head's shell belongs to the outside's files. The steps to the empty eye (`headroom.py`) are used, now that the shell has room for them.
 - The divers laid boards of broken boats over the head's stone floor (`headroom.py`). The laid stones rise and dip by 5 cm, and furniture needs a level floor.
 - The pottery and the chest in the drowned hall stand only on the two dry floors. Nothing loose is left in the water.
 
@@ -27,7 +27,8 @@ At 90 or over: 6 of 7. The count is against the 90 per cent bar of `docs/when-to
 A reader with no brief took the hall for a sunken temple with a dry chamber for offerings, and the head for a one-room home. Nothing was shown to stop a player.
 
 - **Cured**: the stone sheet was smeared down the sloping edges of laid stones, worst in the shaft's stair. `lay.py` now runs the sheet on down the edge, in every room.
-- **Passed to the outside**: the head's shell, as in item 6.
+- **The head's shell**, as cured in the outside's files, was then checked from inside: no gap shows but the mouth and the eye (rays cast from seven views). The climb to the eye has steps of 0.3 m and at least 2.15 m of headroom.
+- The basket and the rope stood where the steps go: they stand beside them now. The second bed is nearer the wall, clear of the steps' foot.
 
 ## Left at 90
 
@@ -36,3 +37,4 @@ A reader with no brief took the hall for a sunken temple with a dry chamber for 
 - The doorways off the hall are black without a torch.
 - Wide dark joints between the floor stones of the upper chamber and at the side cell's threshold.
 - The opening over the empty block is burnt out to white in our pictures.
+- The wall stones in the head's room are dark between the lamp and the mouth.
