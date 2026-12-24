@@ -15,7 +15,7 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 1. **The whole place, coarse, first.** Every building, street, wall, stair, quay and door at its true size, one mesh a building, painted from the shared recipes from the first export, every door reached on foot, cost measured. Under two hours. Thorn and Tsonac both stood whole in under two hours this way; Thorn's earlier start on finished parts gave trial walls and no city in four and a half. Begin with the outline: black against the sky from its three main ways in, beside every other city at one scale. If a stranger cannot tell them apart, change the plan now. Use at most half of the budget here.
 2. **Make the list by code.** For each material, how many square metres a walker sees and from how near; for each kind of part, its count, its nearest eye and its share of the street views. Work from the top.
 3. **Then rounds, all three levels at once.** Level 1 is the material, level 2 the part, level 3 the building and street. Each owns its faults, and none waits for another. Draw the same twelve stands; take the worst few faults that share a level; mend them at the lowest level that cures them everywhere; remake only what they touch; draw the stands again; measure the cost; commit. When one subject comes back three times, change the method, not the setting.
-4. **A place that stands whole is not finished.** It is finished when every subject, seen in its street, scores 90 in 100 with a reader who has no brief. A part alone on a bench is never evidence.
+4. **Then one reader, once, and stop at 90 per cent.** When the rounds have cured what you can see yourself, one reader with no brief looks at every subject in its street, one time. [When a piece of work is finished](when-to-stop.md) says what is cured from that and what is only written down. A part alone on a bench is never evidence.
 5. **The insides start when step 1 is walked**, from its shells, storeys, openings and door ids, and run beside the rounds.
 6. **Keep a round short.** No bake. Any step over about 3 minutes remembers its work, or is cut up, or goes. Never run the whole city to look at one street. Small change, one look, commit.
 
@@ -30,6 +30,10 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 do the same, so a face turned about shows as a hole; a preview of your own must too (`Stage.front`). The one check, run on the whole
 city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whose back somebody at `eyes` can see. Set eyes on every
 street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
+
+A doorway stands on the foot of its wall, so it is a notch in the wall's outline and never a hole inside it: `parts.panel` cuts both.
+Before a hand-over `lite.leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door'))` must be empty: it lists every leaf that is not
+seen from the step in front of it, with what stands before it.
 
 ## 2. The sheets
 - The painters and shared sheets live in `kits/core/sheets/` on main. [Materials and methods](materials-and-methods.md) says which one to use for each material and what each city sets for itself. A city paints its own timber, stone and plaster from them, with its own colour, working and age, so no two cities share a wall.
