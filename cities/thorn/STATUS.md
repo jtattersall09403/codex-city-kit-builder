@@ -9,14 +9,14 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - The stone market and its low quay, the stilt row, the grain yard, the island with its quays, cranes and houses, and the bridge with stairs down to the stilt deck.
 - Fort Thornmoth on its western rise, the toll road, the south road and the flooded rice beds cut into the land.
 - Walkable collision on every street, stair, deck and bridge. `build/walk.py` reaches 133 of 133 doors from the south gate and every named standing point (`walk.json`). This is a check on the collision geometry, not a walk in the game.
-- Far models for the 196 pieces over 512 units, 64 occlusion planes, 165 lamps of which 35 cast light.
+- Far models for the 218 pieces over 512 units, 64 occlusion planes, 165 lamps of which 35 cast light.
 - What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen to board, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, Llaros Seloth's two lanterns and name board, the field shelter, the toll bar, the fort's jetty, and 65 named points in `draft/spots.json`. `serves` is on every building and open space.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
 - Doors told apart by who lives there (temple, merchant, workshop, old Barsaebic, poor, plank), four wall lamps, painted wall feet, rain runs and bare patches, treads of long stones, and Thorn's own harbour crane.
 - Gables of the quay and merchant houses end in a turned gilt spire over painted barge boards. Nothing crossed, nothing Nordic.
 
 - The 61 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods (stalls, carts, sacks, casks, crates, bales, large jars, timber, stone) in one draw for each half cell, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us. Steps, landings and the ways people and carts take are kept clear, so the stair lanes carry flags overhead instead.
-- Climbers and spills of bougainvillea on 62 walls, each built to its wall by `kits/core/lite/climber.py`, and 608 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them (`build/green.py`). `planting.jsonl` is gone; wild trees and reeds are left out.
+- Climbers and spills of bougainvillea on 62 walls, each built to its wall by `kits/core/lite/climber.py`, and 607 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them (`build/green.py`). `planting.jsonl` is gone; wild trees and reeds are left out.
 - Things hung on bare walls, and pails, brooms, baskets, mats, brushwood and tiles by the doors.
 - Six trade signs and six faction banners, all the game's own pieces, as rows with the spot by each door (`build/signs.py`). Thorn itself has no mark.
 - Window glass and lamp glass are materials of their own, `paneglass` and `lampglass`.

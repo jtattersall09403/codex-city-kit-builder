@@ -27,7 +27,7 @@ python draft.py --models                         # records, models, sheets as DD
 | `occluders.json` | upright planes inside solid walls: centre, turn, width, height |
 | `land.npz` | heights in the game's grid with a weight that falls to 0 at the edge; row 0 is north |
 | `ground-intent.json` | ground paint by plain name, and the ground build the land was cut from |
-| `reservations.json` | the Hist, two ship berths, and still water in basins with its level |
+| `reservations.json` | the Hist, two ship berths, still water in basins with its level, and the held trade signs (6) and faction banners (6) by their doors |
 | `spaces.json` | the dressing plan for 61 open spaces, 8 of them outside the streets (`outside: true`), each with the needs it `serves` |
 | `spots.json` | 65 named points for people and things: need, kind, position, turn (a person at 0 faces north) |
 | `lod.json` | full and far triangle counts for each far model |
