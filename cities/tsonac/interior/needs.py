@@ -19,14 +19,14 @@ NEEDS = dict(
     SmokeHouse={'tanning': ['work', 'turning-side']},
     RaftStore={'raft-boarding': ['store', 'store 2', 'sleep'], 'root-landing': ['sleep 2']},
     LowWatch={'thorn-gate': ['guard'], 'watch-beds': ['sleep', 'sleep 2']},
-    HighWatch={'west-gate': ['store'], 'watch-beds': ['sleep', 'sleep 2', 'sleep 3', 'sleep 4']},
+    HighWatch={'west-gate': ['store'], 'watch-beds': ['sleep', 'sleep 2']},
     FruitReturn={'market': ['work', 'store']},
     MasonWest={'rival-masons': ['work', 'eat', 'measuring-bench']},
     MasonEast={'rival-masons': ['work', 'eat', 'survey-slab']},
 )
 BEDS = dict(
     TreeMindersHall=['akeeta-sul', 'pupil'], DreamLodgings=[*['*dream-visitor'] * 3, '*a stranger'], ElderWest=['elders', '*kin of the elder'], ElderEast=['elders', 'elders'],
-    HighWatch=['watch'] * 4, LowWatch=['watch', 'watch'], MasonWest=['masons', 'masons'], MasonEast=['masons', '*children of the masons'], QuarryHouse=['quarry-crew'] * 4,
+    HighWatch=['watch', 'watch'], LowWatch=['watch', 'watch'], MasonWest=['masons', 'masons'], MasonEast=['masons', '*children of the masons'], QuarryHouse=['quarry-crew'] * 4,
     QuarryBunks=[*['quarry-crew'] * 4, '*lodger'], GamMeeshHouse=['gam-meesh', '*kin of Gam-Meesh'], HuntersHouse=['hunters'] * 3, Wheelwright=['wheelwright'],
     RaftStore=['raft-master', 'worm-caller'], CaravanHouse=['caravan-owners', 'caravan-owners', 'guard-widow', 'guard-widow'],
     QuayHouse=['thorn-buyers', 'thorn-buyers', '*the visitor who rents it', 'innkeeper'], SapSeller=['sap-seller', '*kin of the sap-seller'],

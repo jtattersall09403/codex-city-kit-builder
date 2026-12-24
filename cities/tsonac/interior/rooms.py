@@ -304,7 +304,7 @@ AAAAAACCCC
 @room
 def HighWatch():
     """The west watch's shelter over the hill's cistern. Rain comes in by the roof well and stands in a deep stone tank; two watch
-    beds on each dry wall are all the comfort."""
+    beds and a spear rail are all the comfort."""
     r = new('HighWatch', box(10, 7), dict(A=Z('watch', 'slab', 3.05)))
     r.holes = [(4, 4, 2, 2)]
     start(r)
@@ -312,8 +312,6 @@ def HighWatch():
     r.free('drain', (3,), 6.4, 4.2, 0)
     r.berth(0, 5, 'w', -1.4)
     r.berth(2, 0, 's', .6)
-    r.berth(0, 1, 'w', .22)                                 # four sleep here, so that a third of the city's twelve guards always can, with the two below
-    r.berth(4, 0, 's', .05)
     r.free('stub', (2.75,), 3, 3.2, 90, m='slab')
     r.free('stub', (2.75,), 7, 3.2, 90, m='slab')
     r.beams('log', 2.75, [(0, 3.2, 10, 'x')])
