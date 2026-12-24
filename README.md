@@ -16,6 +16,8 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | I want to… | Start here |
 | --- | --- |
 | Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
+| Know the owner's rulings before you start, and settle them before you hand over | [The rulings your session is held to](docs/rulings-ledger.md) |
+| Know when a piece of work is finished, and stop there | [When a piece of work is finished](docs/when-to-stop.md) |
 | Model at the right cost, on one page | [Build at Skyrim's cost](docs/cost.md) |
 | Keep a piece, a building and a city at Skyrim's own cost | [Skyrim asset methods and budget](docs/skyrim-asset-methods.md) |
 | Paint wood, stone, plaster or a frieze, shade a piece or render it | [Materials and methods every kit shares](docs/materials-and-methods.md) |

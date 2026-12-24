@@ -21,10 +21,17 @@ class Unseen(unittest.TestCase):
     def test_a_soffit_over_a_street_stays(self):
         floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); self.assertFalse(unseen.hidden(np.concatenate([floor, box((-1, -1, 3), (1, 1, 4))]), self.ground).any())
 
-    def test_a_cut_out_hides_nothing_and_a_wall_is_asked_all_over(self):
-        floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); wall = box((-5, 0, 0), (5, 1, 6)); lime = wall[4:6]-[0, .02, 0]; T = np.concatenate([floor, wall, lime]); thin = np.arange(len(T)) >= 14
-        self.assertTrue(unseen.hidden(T, self.ground)[6:8].all()); self.assertFalse(unseen.hidden(T, self.ground, ~thin, thin)[6:8].any())          # broken lime before a wall: the wall shows through it
-        c = wall[4].mean(0); Q = wall[4]; spots = np.concatenate([box(p-[.5, .3, .5], p+[.5, -.02, .5]) for p in (unseen.SPOTS @ Q)]); self.assertFalse(unseen.hidden(np.concatenate([floor, wall, spots]), self.ground)[6])          # crates before its four points
+    def test_a_wall_behind_a_cut_out_stays(self):
+        """Thorn's fallen plaster is a picture with holes, 11 mm before its wall: the wall behind it was left out, and the house had holes."""
+        from lite.mesh import Mesh
+        def house(): m = Mesh(); m.box('plaster', (0, .5, 0), (4, 1, 3)); m.quad('worn', (-2, -.011, 0), (2, -.011, 0), (2, -.011, 3), (-2, -.011, 3)); return m
+        front = lambda m: sum(int((np.abs(np.asarray(q[0])[..., 1]).max(1) < 1e-6).sum()) for q in m.parts['plaster'])
+        for clear, left in (((), 0), (('worn',), 2)):
+            P = {'House': house()}; unseen.drop(P, [('House', (0, 0, 0), 0., 1., 'h')], self.ground, clear=clear); self.assertEqual(front(P['House']), left)
+
+    def test_a_wall_is_asked_all_over(self):
+        floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); wall = box((-5, 0, 0), (5, 1, 6))
+        crates = np.concatenate([box(p-[.5, .3, .5], p+[.5, -.02, .5]) for p in unseen.SPOTS @ wall[4]]); self.assertFalse(unseen.hidden(np.concatenate([floor, wall, crates]), self.ground)[6])          # crates stand before its four points
 
 
 if __name__ == '__main__': unittest.main()
