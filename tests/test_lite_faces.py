@@ -36,6 +36,11 @@ class Unmet(unittest.TestCase):
         x = np.array([[0, -1, 0], [0, 1, 0], [0, 1, 3], [0, -1, 3]], float); towards = np.array([x[[0, 1, 2]], x[[0, 2, 3]]]); eyes = np.array([[4., 0, 1.7], [3., .5, 1.7]]); away = towards[:, ::-1]
         self.assertEqual(sorted(faces.backs(away, eyes)), [0, 1]); self.assertFalse(faces.backs(np.concatenate([away-[.003, 0, 0], towards]), eyes)); self.assertFalse(faces.backs(np.concatenate([away, towards]), eyes))
         self.assertTrue(faces.backs(np.concatenate([away, away]), eyes))
+        other = np.array([x[[1, 2, 3]], x[[1, 3, 0]]]); self.assertFalse(faces.backs(np.concatenate([away, other]), eyes))          # its two sides cut along other diagonals (Tsonac)
+
+    def test_a_closed_post_shows_no_back(self):
+        T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
+        self.assertFalse(faces.backs(T, eyes, least=1e-4))
 
     def test_a_closed_post_shows_no_back(self):
         T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
