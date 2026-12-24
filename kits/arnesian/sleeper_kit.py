@@ -168,9 +168,9 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
             a, b = (x0 + q + (L - 2 * q) * j / N for j in (i, i + 1))
             uv = [(a / 4, v1), (b / 4, v1), (b / 4, v0), (a / 4, v0)]
             if 'f' not in hide:
-                m.poly('trim', [E.at(a, f + q, z), E.at(b, f + q, z), E.at(b, f + q, z + h - q), E.at(a, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .22)
+                m.poly('trim', [E.at(a, f + q, z), E.at(b, f + q, z), E.at(b, f + q, z + h - q), E.at(a, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .34)
             if 'u' not in hide:
-                m.poly('trim', [E.at(a, f + q, z + h - q), E.at(b, f + q, z + h - q), E.at(b, back, z + h - q), E.at(a, back, z + h - q)], uv, (0, 0, 1), .22)
+                m.poly('trim', [E.at(a, f + q, z + h - q), E.at(b, f + q, z + h - q), E.at(b, back, z + h - q), E.at(a, back, z + h - q)], uv, (0, 0, 1), .34)
 
 
 def fitted(row, x0, x1, h):

@@ -117,11 +117,11 @@ def stones():
     would not lift, pecked with hammer stones, never squared to a line; moss in the joints and rain down the face."""
     from sheets.masonry import Stone, of
     w = Stone(base=(150, 137, 110), pale=(178, 166, 136), joint=(48, 43, 32), others=(((126, 113, 86), .28), ((176, 158, 122), .16), ((134, 128, 110), .12)), grain='rock_08', high=(.40, .72), long=(.50, 1.50), split=.30,
-              gap=.016, deep=.022, proud=.010, tilt=.007, rough=.0050, corner=.024, crooked=.010, chips=.52, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
+              gap=.012, deep=.016, proud=.010, tilt=.007, rough=.0050, corner=.024, crooked=.0055, chips=.24, pits=.8, tool='peck', vary=1., moss=.46, mosscolour=(88, 98, 46), runs=1., seed=1)
     return dict(wall=w, wallwet=of(w, base=(112, 106, 84), pale=(142, 138, 112), others=(((96, 90, 70), .3), ((132, 124, 98), .15)), moss=.62, runs=1., wet=.35, seed=2),
                 flags=of(w, lay='slabs', slabs=44, base=(116, 107, 88), others=(((102, 95, 80), .3), ((132, 117, 91), .12)), pale=(134, 125, 103), joint=(74, 70, 46), split=0, tooled=.6, crooked=.005, gap=.012, deep=.012, proud=.006,
                          belly=.003, tilt=.005, rough=.0062, corner=.012, chips=.75, vary=.42, moss=.42, mosscolour=(78, 86, 44), runs=0, wet=.6, worn=.18, seed=3),
-                roof=of(w, lay='slabs', slabs=22, base=(130, 119, 97), others=(((120, 110, 90), .3),), pale=(160, 150, 124), split=0, tool='none', gap=.016, deep=.010, proud=.003, tilt=.002, rough=.0030, corner=.03, vary=.5, moss=.42, runs=0, wet=.25, worn=0, seed=4))
+                roof=of(w, lay='slabs', slabs=22, base=(130, 119, 97), others=(((120, 110, 90), .3),), pale=(160, 150, 124), split=0, crooked=.010, chips=.52, tool='none', gap=.016, deep=.010, proud=.003, tilt=.002, rough=.0030, corner=.03, vary=.5, moss=.42, runs=0, wet=.25, worn=0, seed=4))
 
 
 def quarry(name, out, n=2048):
