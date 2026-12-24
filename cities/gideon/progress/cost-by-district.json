@@ -2,29 +2,29 @@
  "note": "Models of the export for docs/cost.md, by district. A model stands in the first district that uses it; also: the others. Triangles near.",
  "totals": {
   "walls, gates, bridges, roads": {
-   "models": 346,
+   "models": 353,
    "before": 24421976,
-   "after": 4409444
+   "after": 4392082
   },
   "upper town": {
    "models": 65,
    "before": 10899301,
-   "after": 1989270
+   "after": 1979155
   },
   "lower town, east": {
    "models": 68,
    "before": 9073551,
-   "after": 1800037
+   "after": 1797487
   },
   "lower town, west": {
-   "models": 74,
+   "models": 77,
    "before": 4529652,
-   "after": 949970
+   "after": 960858
   },
   "river and quay": {
-   "models": 69,
+   "models": 72,
    "before": 12545574,
-   "after": 2883913
+   "after": 2202932
   },
   "castle and watch": {
    "models": 44,
@@ -41,12 +41,12 @@
    },
    "BarredArch": {
     "before": 50194,
-    "after": 26122,
+    "after": 24929,
     "placed": 1
    },
    "Bastion": {
     "before": 45529,
-    "after": 8840,
+    "after": 8834,
     "placed": 6,
     "also": [
      "river and quay"
@@ -54,7 +54,7 @@
    },
    "Belvedere": {
     "before": 262600,
-    "after": 38271,
+    "after": 38265,
     "placed": 14
    },
    "Causeway": {
@@ -96,7 +96,7 @@
    },
    "FootEdgeE0S1": {
     "before": null,
-    "after": 240,
+    "after": 250,
     "placed": 1
    },
    "FootEdgeE0S2": {
@@ -131,7 +131,7 @@
    },
    "FootEdgeE1S2": {
     "before": null,
-    "after": 520,
+    "after": 530,
     "placed": 1
    },
    "FootEdgeE2N0": {
@@ -154,9 +154,39 @@
     "after": 280,
     "placed": 1
    },
+   "FootEdgeE3N2": {
+    "before": null,
+    "after": 20,
+    "placed": 1
+   },
+   "FootEdgeE4N2": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE5N2": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE6S4": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE8N0": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE9N1": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
    "FootEdgeW1N1": {
     "before": null,
-    "after": 680,
+    "after": 690,
     "placed": 1
    },
    "FootEdgeW1S1": {
@@ -166,12 +196,12 @@
    },
    "FootEdgeW1S2": {
     "before": null,
-    "after": 640,
+    "after": 660,
     "placed": 1
    },
    "FootEdgeW1S3": {
     "before": null,
-    "after": 480,
+    "after": 490,
     "placed": 1
    },
    "FootEdgeW2N0": {
@@ -181,7 +211,7 @@
    },
    "FootEdgeW2N1": {
     "before": null,
-    "after": 640,
+    "after": 650,
     "placed": 1
    },
    "FootEdgeW2S1": {
@@ -191,7 +221,7 @@
    },
    "FootEdgeW2S2": {
     "before": null,
-    "after": 230,
+    "after": 240,
     "placed": 1
    },
    "FootEdgeW3N0": {
@@ -214,6 +244,11 @@
     "after": 220,
     "placed": 1
    },
+   "FootEdgeW3S7": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
    "FootEdgeW4N0": {
     "before": null,
     "after": 120,
@@ -231,17 +266,17 @@
    },
    "Fulcrum0": {
     "before": 3854,
-    "after": 1922,
+    "after": 1706,
     "placed": 3
    },
    "Fulcrum1": {
     "before": 4202,
-    "after": 2132,
+    "after": 1772,
     "placed": 3
    },
    "Fulcrum2": {
     "before": 3884,
-    "after": 1922,
+    "after": 1764,
     "placed": 2
    },
    "Ivy": {
@@ -258,32 +293,32 @@
    },
    "IvyMat0": {
     "before": 2696,
-    "after": 2568,
+    "after": 2563,
     "placed": 8
    },
    "IvyMat1": {
     "before": 2916,
-    "after": 2748,
+    "after": 2731,
     "placed": 7
    },
    "IvyMat2": {
     "before": 2736,
-    "after": 2568,
+    "after": 2559,
     "placed": 7
    },
    "IvyMat3": {
     "before": 2936,
-    "after": 2718,
+    "after": 2710,
     "placed": 7
    },
    "IvyPlotTipped": {
     "before": 9885,
-    "after": 5531,
+    "after": 5434,
     "placed": 5
    },
    "IvyPlotWet": {
     "before": 12469,
-    "after": 6603,
+    "after": 6474,
     "placed": 2
    },
    "IvyRunA": {
@@ -744,27 +779,27 @@
    },
    "Lunette64a280c5c1c2": {
     "before": 14455,
-    "after": 9936,
+    "after": 9395,
     "placed": 1
    },
    "OgiveCrown": {
     "before": 75995,
-    "after": 31428,
+    "after": 30143,
     "placed": 1
    },
    "OgiveHalf": {
     "before": 30945,
-    "after": 12826,
+    "after": 11906,
     "placed": 2
    },
    "OgiveScar": {
     "before": 33717,
-    "after": 14103,
+    "after": 12876,
     "placed": 1
    },
    "OgiveWound": {
     "before": 34825,
-    "after": 14139,
+    "after": 13373,
     "placed": 2
    },
    "OldArc4": {
@@ -794,52 +829,52 @@
    },
    "PavementBed361983765627": {
     "before": 16653,
-    "after": 10964,
+    "after": 10831,
     "placed": 1
    },
    "PavementStair0301bfbaebad": {
     "before": 22805,
-    "after": 7441,
+    "after": 7239,
     "placed": 1
    },
    "PavementWalkac09276d8a70": {
     "before": 283198,
-    "after": 36112,
+    "after": 35754,
     "placed": 1
    },
    "Pinnacle0": {
     "before": 2068,
-    "after": 1056,
+    "after": 900,
     "placed": 4
    },
    "Pinnacle1": {
     "before": 2496,
-    "after": 958,
+    "after": 844,
     "placed": 3
    },
    "Pinnacle2": {
     "before": 1858,
-    "after": 1054,
+    "after": 898,
     "placed": 3
    },
    "Pinnacle3": {
     "before": 2954,
-    "after": 1056,
+    "after": 900,
     "placed": 5
    },
    "Pinnacle4": {
     "before": 2704,
-    "after": 958,
+    "after": 841,
     "placed": 3
    },
    "Pinnacle5": {
     "before": 2124,
-    "after": 1056,
+    "after": 902,
     "placed": 4
    },
    "Pinnacle6": {
     "before": 2690,
-    "after": 1054,
+    "after": 897,
     "placed": 2
    },
    "Precinct426667G1": {
@@ -854,7 +889,7 @@
    },
    "Precinct426667G3": {
     "before": 7498,
-    "after": 3319,
+    "after": 3305,
     "placed": 1
    },
    "Precinct426667G4": {
@@ -864,7 +899,7 @@
    },
    "Precinct426667G5": {
     "before": 8248,
-    "after": 3668,
+    "after": 3602,
     "placed": 1
    },
    "Precinct464000G1": {
@@ -879,7 +914,7 @@
    },
    "Precinct464000G3": {
     "before": 7749,
-    "after": 3331,
+    "after": 3319,
     "placed": 1
    },
    "Precinct464000G4": {
@@ -904,17 +939,17 @@
    },
    "Precinct480000G2": {
     "before": 7333,
-    "after": 2819,
+    "after": 2807,
     "placed": 1
    },
    "Precinct480000G3": {
     "before": 8216,
-    "after": 3406,
+    "after": 3341,
     "placed": 2
    },
    "Precinct487955G3": {
     "before": 8104,
-    "after": 3333,
+    "after": 3321,
     "placed": 1
    },
    "Precinct490000G1": {
@@ -924,7 +959,7 @@
    },
    "Precinct490000G3": {
     "before": 8104,
-    "after": 3341,
+    "after": 3333,
     "placed": 1
    },
    "Precinct548000G1": {
@@ -1460,7 +1495,7 @@
    },
    "Throat": {
     "before": 89657,
-    "after": 24946,
+    "after": 24594,
     "placed": 5,
     "also": [
      "river and quay"
@@ -1801,7 +1836,7 @@
    },
    "bricklightB": {
     "before": 31601,
-    "after": 5372,
+    "after": 5368,
     "placed": 22,
     "also": [
      "lower town, east",
@@ -1820,7 +1855,7 @@
    },
    "ochrelight": {
     "before": 24683,
-    "after": 3196,
+    "after": 3195,
     "placed": 84,
     "also": [
      "upper town",
@@ -1830,7 +1865,7 @@
    },
    "ochrelightB": {
     "before": 24738,
-    "after": 3215,
+    "after": 3212,
     "placed": 115,
     "also": [
      "upper town",
@@ -1882,7 +1917,7 @@
    },
    "Balustrade10": {
     "before": 15480,
-    "after": 2000,
+    "after": 1842,
     "placed": 1
    },
    "Border": {
@@ -1910,7 +1945,7 @@
    },
    "Colonnade": {
     "before": 18354,
-    "after": 3815,
+    "after": 4220,
     "placed": 13
    },
    "Compass": {
@@ -1920,7 +1955,7 @@
    },
    "Cornice": {
     "before": 4762,
-    "after": 478,
+    "after": 474,
     "placed": 57
    },
    "DormerHip3": {
@@ -1943,7 +1978,7 @@
    },
    "Gable": {
     "before": 136096,
-    "after": 25072,
+    "after": 24978,
     "placed": 2
    },
    "Grate": {
@@ -2014,7 +2049,7 @@
    },
    "Paired": {
     "before": 19017,
-    "after": 3419,
+    "after": 3315,
     "placed": 14
    },
    "Pent": {
@@ -2110,12 +2145,12 @@
    },
    "Pronaos": {
     "before": 91547,
-    "after": 17697,
+    "after": 17267,
     "placed": 1
    },
    "Rail": {
     "before": 12428,
-    "after": 1616,
+    "after": 1504,
     "placed": 90,
     "also": [
      "river and quay"
@@ -2218,7 +2253,7 @@
    },
    "WallFont": {
     "before": 9902,
-    "after": 4701,
+    "after": 4681,
     "placed": 4,
     "also": [
      "lower town, west"
@@ -2240,7 +2275,7 @@
    },
    "ashlarlight": {
     "before": 24649,
-    "after": 3938,
+    "after": 3915,
     "placed": 120,
     "also": [
      "lower town, east",
@@ -2375,7 +2410,7 @@
    },
    "Grille": {
     "before": 24160,
-    "after": 4117,
+    "after": 4091,
     "placed": 16,
     "also": [
      "lower town, west"
@@ -2508,7 +2543,7 @@
    },
    "Shard": {
     "before": 15688,
-    "after": 3676,
+    "after": 3245,
     "placed": 2
    },
    "SoakerPan2_3200_2500": {
@@ -2537,12 +2572,12 @@
    },
    "Stele": {
     "before": 15480,
-    "after": 2968,
+    "after": 2757,
     "placed": 2
    },
    "SteleFoot": {
     "before": 11060,
-    "after": 2809,
+    "after": 2738,
     "placed": 2
    },
    "Stoop": {
@@ -2613,7 +2648,7 @@
    },
    "Twyllbek": {
     "before": 12882,
-    "after": 2930,
+    "after": 2576,
     "placed": 2
    },
    "WardBrickPortal": {
@@ -2731,7 +2766,7 @@
    },
    "CloisterArc": {
     "before": 20147,
-    "after": 5633,
+    "after": 5970,
     "placed": 4
    },
    "DormerHip2": {
@@ -2889,6 +2924,11 @@
     "after": 790,
     "placed": 18
    },
+   "RimBlind": {
+    "before": null,
+    "after": 854,
+    "placed": 5
+   },
    "RimCellar": {
     "before": 6617,
     "after": 2258,
@@ -2999,10 +3039,20 @@
     "after": 1416,
     "placed": 1
    },
+   "RimSpout": {
+    "before": null,
+    "after": 194,
+    "placed": 4
+   },
    "RimStall": {
     "before": 14006,
     "after": 2512,
     "placed": 3
+   },
+   "RimTie": {
+    "before": null,
+    "after": 642,
+    "placed": 7
    },
    "RimValance": {
     "before": 4028,
@@ -3113,12 +3163,12 @@
    },
    "Canoe": {
     "before": 35495,
-    "after": 6237,
+    "after": 3525,
     "placed": 6
    },
    "Capstan": {
     "before": 22683,
-    "after": 11442,
+    "after": 5454,
     "placed": 2
    },
    "Coaster": {
@@ -3153,22 +3203,22 @@
    },
    "EndTie": {
     "before": 8400,
-    "after": 4696,
+    "after": 744,
     "placed": 9
    },
    "Fender": {
     "before": 7131,
-    "after": 4416,
+    "after": 1224,
     "placed": 6
    },
    "Ferry": {
     "before": 83321,
-    "after": 20134,
+    "after": 9723,
     "placed": 2
    },
    "Float": {
     "before": 41226,
-    "after": 6040,
+    "after": 3328,
     "placed": 2
    },
    "Gangway": {
@@ -3186,7 +3236,7 @@
    },
    "HeadSpar": {
     "before": 18258,
-    "after": 10778,
+    "after": 7969,
     "placed": 1
    },
    "Landing": {
@@ -3199,14 +3249,29 @@
     "after": 28799,
     "placed": 1
    },
+   "LodgeReed": {
+    "before": null,
+    "after": 2484,
+    "placed": 6
+   },
+   "LodgeRope": {
+    "before": null,
+    "after": 1056,
+    "placed": 6
+   },
+   "LodgeTraps": {
+    "before": null,
+    "after": 1884,
+    "placed": 6
+   },
    "Loggia": {
     "before": 16582,
-    "after": 4155,
+    "after": 4031,
     "placed": 15
    },
    "LowStage": {
     "before": 21364,
-    "after": 5872,
+    "after": 2181,
     "placed": 9
    },
    "MarkTower": {
@@ -3276,7 +3341,7 @@
    },
    "PileLight": {
     "before": 35208,
-    "after": 10149,
+    "after": 2945,
     "placed": 5
    },
    "PileSister": {
@@ -3296,7 +3361,7 @@
    },
    "QuayRespond": {
     "before": 13067,
-    "after": 2794,
+    "after": 2670,
     "placed": 3
    },
    "QuayReturn": {
@@ -3321,7 +3386,7 @@
    },
    "Rig": {
     "before": 100343,
-    "after": 39198,
+    "after": 31928,
     "placed": 2
    },
    "RingBitt": {
@@ -3331,12 +3396,12 @@
    },
    "Ropewalk": {
     "before": 27819,
-    "after": 6836,
+    "after": 2756,
     "placed": 62
    },
    "Saxhleel": {
     "before": 219114,
-    "after": 52673,
+    "after": 47380,
     "placed": 9
    },
    "Slip": {
@@ -3346,7 +3411,7 @@
    },
    "Stake": {
     "before": 5430,
-    "after": 2150,
+    "after": 322,
     "placed": 10
    },
    "Strongbox": {
@@ -3361,12 +3426,12 @@
    },
    "ThatchHem": {
     "before": 26992,
-    "after": 15746,
+    "after": 13552,
     "placed": 9
    },
    "TideStaff": {
     "before": 3815,
-    "after": 1739,
+    "after": 1654,
     "placed": 2
    },
    "TowerStep": {
@@ -3376,7 +3441,7 @@
    },
    "Trestle": {
     "before": 87936,
-    "after": 14342,
+    "after": 3359,
     "placed": 9
    },
    "Turn": {
@@ -3386,12 +3451,12 @@
    },
    "TwinDeck": {
     "before": 87125,
-    "after": 20878,
+    "after": 8734,
     "placed": 1
    },
    "Walk": {
     "before": 53682,
-    "after": 12088,
+    "after": 9729,
     "placed": 23
    },
    "WarpEye": {
@@ -3416,7 +3481,7 @@
    },
    "WatchRoof": {
     "before": 373124,
-    "after": 43932,
+    "after": 43894,
     "placed": 1
    },
    "WatchTurn": {
@@ -3436,7 +3501,7 @@
    },
    "Wherry": {
     "before": 59608,
-    "after": 11492,
+    "after": 5786,
     "placed": 2
    }
   },

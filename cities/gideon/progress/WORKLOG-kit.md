@@ -11,11 +11,15 @@ A first reader here, on 24 December, marked ten pictures: the three yard pieces 
 | Black corner beside North Rise, dark cube on the pier | cured |
 | Lumpy drainpipe with tufts | a plain clay pipe |
 | Bare streets | 41 pots and tubs by the doors, a row for each plant in `draft/plants.json`; people and goods are the game's |
-| Marks repeat in the plaster; the arena's wall repeats one bay; streaks on the retaining walls; thatch in regular rings; nothing in use on the lodge's deck | **open** |
+| The arena's wall repeats one bay | walled-up windows, rainspouts and tie bars on 16 of its bays |
+| Nothing in use on the lodge's deck | eel traps, cut reed or rope on two corners of each |
+| Streaks on the retaining walls | four kinds of bay already; not changed again |
+| Thatch in regular rings | **open**: left, because thatch is laid in courses |
+| Marks repeat in the plaster | **open**: more kinds of house bay would rename wall pieces and move their ids |
 
-From the second walk: F018 and F019 are not in the present models. F024, F025 and the mansion's columns of F028 are cured. **Open:** F027 (a kerb ends in a short dark piece by the bathhouse), F028's pale arch inside the Coach Gate (not found), F029 (no spot known), F030.
+From the second walk: F018, F019, F024, F025 closed by the lead. F027 cured: edge stones begin where a kerb stops, so the bathhouse kerb no longer ends in a dark piece. F028 cured: the arch was the cloister's, in bare ivory; every ivory face outdoors is now the city's freestone. F029: the lead looks for the spot. F030 left as it is: a pier of corner stones stands between the tower's courses and the wall's, as where one is built against the other.
 
-**A claim of mine that was wrong:** commit 93f486e says 963 m of edge stones were laid. It laid 9.5 m. About 961 m are laid since 24 December, 28 pieces.
+**A claim of mine that was wrong:** commit 93f486e says 963 m of edge stones were laid. It laid 9.5 m. About 961 m are laid since 24 December, 28 pieces, and 15 m more where kerbs stop short.
 
 Per cent below is my own mark, not a reader's.
 
@@ -25,8 +29,8 @@ Per cent below is my own mark, not a reader's.
 | 8 Watch: ground floor and terrace | 85 | not yet looked at with the real models of the held pieces | this one |
 | 8 Castle: common, yam beds, stair foot | 85 | held pieces only; the same look is owed | this one |
 | 8 Castle: the ward | 85 | the same look is owed | this one |
-| Cost, by docs/cost.md | 85 | all placements together 63.9 to 12.6 million triangles; 129 of 623 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
-| 7 Second look at everything | 80 | the open rows above | this one |
+| Cost, by docs/cost.md | 85 | all placements together 63.9 to 11.9 million triangles; 122 of 623 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
+| 7 Second look at everything | 80 | the open rows above, and a reading beside Skyrim's own places | this one |
 | 5 Glass and candles of the great halls' lamps | 90 | the glass is a material of its own; the rooms' session writes the `kind` in its rows (pull request 8, 00:38) | 17c7f97 |
 | Furniture: beds, seats and work places outdoors | 90 | no beds outdoors; every seat and work place is reached and used in the check | this one |
 | 4 Small banks | 90 | North Rise's coping is now laid in single stones | this one |
