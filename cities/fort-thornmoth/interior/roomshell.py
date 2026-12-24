@@ -16,7 +16,7 @@ from lite.mesh import Mesh, Face
 from lite.parts import outline, opening, panel
 import skins
 OPEN = skins.OPEN; cell = skins.cell
-RED = np.array([1.55, .74, .52]); GREY = np.array([.98, .97, .95]); PARTY = .5; DEEP = .56; UP = 3.3; RUN = .27
+RED = np.array([1.30, .80, .63]); GREY = np.array([.98, .97, .95]); PARTY = .5; DEEP = .56; UP = 3.3; RUN = .27
 
 
 class Cell:
@@ -66,6 +66,7 @@ def floor(C, m, x0, x1, y0, y1, z=0., seed=0, hole=None, solid=True):
             if b-a < .12: continue
             j = g.uniform(.006, .018, 4); q = [V3(a+j[0], y+j[1], z-.03), V3(b-j[2], y+j[0], z-.03), V3(b-j[1], y+d-j[3], z-.03), V3(a+j[3], y+d-j[2], z-.03)]; c = np.array([.92, .90, .86])*(.86+.20*noise(np.array([a*2, y*2, 0.])))*g.uniform(.85, 1.1); slabbed(m, q, .030+g.uniform(-.006, .006), 'ashlar', c, .024, seed)
         y += d
+    for p, q, n in (((x0, y1), (x1, y1), V3(0, -1, 0)), ((x1, y0), (x0, y0), V3(0, 1, 0)), ((x0, y0), (x0, y1), V3(1, 0, 0)), ((x1, y1), (x1, y0), V3(-1, 0, 0))): L = math.dist(p, q)/3; _q(m, 'ashlar', [V3(*p, z-.045), V3(*q, z-.045), V3(*q, z+.012), V3(*p, z+.012)][::1], [(0, .1), (L, .1), (L, .12), (0, .12)], GREY*.45, [n]*4)          # the wall goes down past the flags
     if solid: C.solid(((x0+x1)/2, (y0+y1)/2, z-.15), (x1-x0+1., y1-y0+1., .3))
 
 
@@ -152,7 +153,7 @@ def archway(C, name, x0, x1, y, w, t, z=0., red=True, room=None):
     m = C.p(name); o = outline('round', 0., 0., w, t, 4); g = np.random.default_rng(int(y*10) % 97)
     for i in range(1, len(o)):
         j = (i+1) % len(o); a, b = o[i], o[j]; P = [V3(x0, y+a[0], z+a[1]), V3(x0, y+b[0], z+b[1]), V3(x1, y+b[0], z+b[1]), V3(x1, y+a[0], z+a[1])]; n = V3(0, -(a[0]+b[0])/2, max(0, 0)-(max((a[1]+b[1])/2-(t-w/2), 0))); n /= max(np.linalg.norm(n), 1e-9); u = i*.21; _q(m, 'ashlar', P, [(u, .1), (u+math.dist(a, b)/3, .1), (u+math.dist(a, b)/3, .1+abs(x1-x0)/3), (u, .1+abs(x1-x0)/3)], GREY*.74, [n]*4)
-    q = [V3(x0, y-w/2, z-.030), V3(x1, y-w/2, z-.030), V3(x1, y+w/2, z-.030), V3(x0, y+w/2, z-.030)]; slabbed(m, q, .034, 'ashlar', GREY*.85, .03, 4)
+    q = [V3(x0-.14, y-w/2-.02, z-.030), V3(x1+.14, y-w/2-.02, z-.030), V3(x1+.14, y+w/2+.02, z-.030), V3(x0-.14, y+w/2+.02, z-.030)]; [_q(m, 'ashlar', [V3(x0, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z+.03), V3(x0, y+s*(w/2-.004), z+.03)], [(0, .1), (.33, .1), (.33, .13), (0, .13)], GREY*.5, [V3(0, -s, 0)]*4) for s in (-1, 1)]; slabbed(m, q, .034, 'ashlar', GREY*.85, .03, 4)
     return lambda f, flip=False: dict(o=outline('round', abs(y-f.bl[1]), 0., w, t, 4), through=True)
 
 
@@ -225,6 +226,7 @@ def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True,
         if corbel:
             for y, s in ((y0, 1), (y1, -1)):
                 if not (hole and hole[0]-.1 < x < hole[1]+.1): blockstone(m, (x, y+s*.13, z-h-.22), (.26, .28, .22), 0, col=GREY*.85, seed=i, skip='t')
+    if not hole: [beam(m, V3(*p, z-.03), V3(*q, z-.03), .16, .15, .70) for p, q in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1)))]          # wall plates close the head of the wall
     if hole:
         a, b, c, d = hole
         for p, q in (((a, c), (b, c)), ((a, d), (b, d)), ((a, c), (a, d))): beam(m, V3(*p, z-.09), V3(*q, z-.09), .14, .20, .8)
@@ -292,4 +294,4 @@ def hang(C, id, at, foot, room, watts=70., radius=4.6):
     """A lantern hung from `at` so that its foot stands at `foot`."""
     at = V3(*at); top = foot+.42; m = C.p('Lamps'); m.add(lantern(), (at[0], at[1], top)); craft.member(m, V3(*at[:2], at[2]), V3(*at[:2], at[2]-.05), .09, .09, IRON, 'strap')
     if at[2]-top > .12: craft.rope(m, [at-V3(0, 0, .03), (at+V3(at[0], at[1], top))/2+V3(.004, 0, 0), V3(at[0], at[1], top-.02)], .012, ROPE, sides=5, tail=False)
-    C.fires.append(dict(id=id, kind='lantern', at=[float(at[0]), float(at[1]), foot+.10], fixture='Lamps', room=room, light=True)); C.lights.append(dict(at=[float(at[0]), float(at[1]), foot+.14], colour=[1., .66, .36], watts=watts, radius=radius, kind='lantern', room=room, size=.07))
+    C.fires.append(dict(id=id, kind='lantern', at=[float(at[0]), float(at[1]), foot+.10], fixture='Lamps', room=room, light=True)); C.lights.append(dict(at=[float(at[0]), float(at[1]), foot+.14], colour=[1., .72, .45], watts=watts*1.35, radius=radius, kind='lantern', room=room, size=.07))

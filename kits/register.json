@@ -1334,7 +1334,11 @@
     "thornmoth:ARGFtm"
    ],
    "own": [
-    "the bluff, the tiled wall stone, the four towers and the river stair"
+    "the bluff's outcrops and the river stair",
+    "the four towers, one broken and roofed as a reed hive",
+    "the covered wall walk on struts",
+    "the low vault on red ribs, mended with poles and reed",
+    "the Legion furniture cut down and laced with reed"
    ],
    "held": [
     "every Hist tree",
@@ -1342,7 +1346,38 @@
    ],
    "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
    "repo": "kits",
-   "updated": "2026-12-24"
+   "updated": "2026-12-24",
+   "borrows": [
+    {
+     "file": "cities/thorn/build/coarse.py",
+     "why": "the far cut, the same as the city it stands beside"
+    },
+    {
+     "file": "cities/thorn/build/green.py",
+     "why": "Thorn's plant rows"
+    },
+    {
+     "file": "cities/thorn/build/paint.py",
+     "why": "its sheet painters"
+    },
+    {
+     "file": "cities/thorn/build/plan.py",
+     "why": "the ranges' outlines and door ids, which stand still"
+    },
+    {
+     "file": "cities/thorn/build/props.py",
+     "why": "far stand-ins of the same city"
+    },
+    {
+     "file": "cities/thorn/build/skins.py",
+     "why": "one set of sheets for both, so that crossing the river loads no new ones"
+    },
+    {
+     "file": "cities/thorn/build/wares.py",
+     "why": "barrels, jars and sacks of the same makers"
+    }
+   ],
+   "cost": "147,803 triangles, 66 draws and 12 sheets in the heaviest 25 cells; four room shells (five rooms) of 49,000 to 57,000 triangles, no sheet more"
   },
   {
    "id": "dressing",

@@ -23,6 +23,7 @@ def curtain(m, side, s0, s1, r, head='stone', holes=(), patches=(), ends=(0, 0),
         for c, d in zip(cuts(L, 5), cuts(L, 5)[1:]): [panel(m, g, 'bond', hb, h0, h1, c, d, lambda V: tb(V)*.92) for h0, h1 in ((0, 1.6), (1.6, g.H))]
     for p, q in zip(cuts(L, 3.2)+s0, (cuts(L, 3.2)+s0)[1:]):
         k = .80+.10*r.random(); m.quad('ashlar', P(p, IN, WALK), P(q, IN, WALK), P(q, T+.12, WALK), P(p, T+.12, WALK), None, [[k*.8]*3, [k*.8]*3, [k*1.1]*3, [k*1.1]*3]); m.quad('ashlar', P(q, T+.12, WALK-.16), P(p, T+.12, WALK-.16), P(p, T+.12, WALK), P(q, T+.12, WALK), None, .8); m.quad('ashlar', P(q, T, WALK-.16), P(p, T, WALK-.16), P(p, T+.12, WALK-.16), P(q, T+.12, WALK-.16), None, .4)
+        if back: [m.box('ashlar', P(p+(q-p)*(i+.5)/3, T-.01, WALK-.02), ((q-p)/3-.012, .24, .13+.03*((i+int(p)) % 2)), y, np.array([1., .97, .9])*r.uniform(.78, 1.02), .97, 'bew') for i in range(3)]          # a low kerb over the drop
         if head == 'stone': m.quad('bond', P(q, IN, WALK), P(p, IN, WALK), P(p, IN, zt), P(q, IN, zt), None, .8); m.quad('ashlar', P(p, o, zt), P(q, o, zt), P(q, IN, zt), P(p, IN, zt), None, .85)
     if head == 'stone':
         merlons(m, a, u, n, s0, s1, zt, r, y, off=o+(IN-o)/2, thick=IN-o-.02, lost=lost, gaps=hurdles)

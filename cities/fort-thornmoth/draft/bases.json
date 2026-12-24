@@ -581,7 +581,7 @@
    -26,
    243,
    181,
-   162
+   163
   ]
  },
  "ARGFtmFallenSlab": {
@@ -772,11 +772,11 @@
   "model": "Argonia\\Thornmoth\\ARGFtmRoadWest.nif",
   "obnd": [
    -895,
-   -340,
+   -336,
    -1,
-   896,
-   339,
-   290
+   894,
+   335,
+   291
   ]
  },
  "ARGFtmRootsEast": {
@@ -784,12 +784,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsEast.nif",
   "obnd": [
-   -270,
-   -540,
-   -1,
-   271,
-   539,
-   872
+   -264,
+   -477,
+   0,
+   263,
+   477,
+   794
   ]
  },
  "ARGFtmRootsNorth": {
@@ -797,12 +797,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsNorth.nif",
   "obnd": [
-   -485,
-   -426,
+   -413,
+   -381,
    0,
-   484,
-   426,
-   802
+   412,
+   381,
+   785
   ]
  },
  "ARGFtmRootsSouth": {
@@ -810,12 +810,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsSouth.nif",
   "obnd": [
-   -429,
-   -382,
+   -539,
+   -365,
    -1,
-   429,
-   381,
-   923
+   540,
+   365,
+   939
   ]
  },
  "ARGFtmRootsTower": {
@@ -823,12 +823,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsTower.nif",
   "obnd": [
-   -744,
-   -419,
-   0,
-   745,
-   419,
-   1211
+   -837,
+   -530,
+   -1,
+   837,
+   530,
+   1213
   ]
  },
  "ARGFtmRootsWest": {
@@ -836,12 +836,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsWest.nif",
   "obnd": [
-   -355,
-   -755,
-   0,
-   355,
-   755,
-   993
+   -319,
+   -796,
+   -1,
+   320,
+   796,
+   991
   ]
  },
  "ARGFtmToll": {
@@ -849,12 +849,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmToll.nif",
   "obnd": [
-   -1692,
-   -901,
+   -1704,
+   -905,
    -1,
-   1692,
-   901,
-   742
+   1704,
+   904,
+   743
   ]
  },
  "ARGFtmTowerBroken": {
@@ -953,10 +953,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmWallN.nif",
   "obnd": [
-   -1126,
+   -1127,
    -104,
    -1,
-   1126,
+   1127,
    105,
    756
   ]
@@ -966,10 +966,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmWallS.nif",
   "obnd": [
-   -1124,
+   -1120,
    -105,
    -1,
-   1124,
+   1120,
    104,
    756
   ]

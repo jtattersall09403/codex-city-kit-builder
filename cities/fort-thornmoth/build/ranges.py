@@ -6,7 +6,7 @@ import plan, carpentry
 from kit import *
 from masons import *
 from fittings import *
-from gates import tilt
+from gates import tilt, unlit
 
 STY = {          # what each part of a range is made of, and what it does toward the court: (window places, their kind)
     'MothBarracks.0': dict(low='bond', high='mud', win=(.17, .83), up=(.2, .5, .8), lit=(1,), shut=(0,)), 'MothBarracks.1': dict(low='rubble', win=(.2, .82), lit=(0,), shut=(1,)),
@@ -48,23 +48,28 @@ def one(l, r):
     over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over-.12); sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
     rolls(m, Q, e, sec, over, col=.95)
     for a, c in ridges(Q, (), over, sec, e):
-        if math.dist(a, c) > .3: ridgetiles(m, np.add(a, (0, 0, .06)), np.add(c, (0, 0, .06)))
+        if math.dist(a, c) > .3: bedded(m, a, c)
     c = q.mean(0); m.solid((*c, (b+e)/2), (abs(np.ptp(q[:, 0])), abs(np.ptp(q[:, 1])), e-b)); return m, door
 
 
 def coat(m, f, holes, h0, h1, tn):
     """The keepers' mud wall on any face, in the coat's own rows of .36 m, cut round its openings."""
     from shapely.geometry import Polygon, box
-    H = sh.union_all([Polygon(o) for o in holes]) if holes else Polygon(); n = max(1, round((h1-h0)/.5)); va, vb = REED.v('cane', .97), REED.v('cane', .03); g = np.random.default_rng(int(f.L*100))
-    for i in range(n):
-        y0, y1 = h0+(h1-h0)*i/n, h0+(h1-h0)*(i+1)/n; u = g.uniform(0, 1); c = g.uniform(.9, 1.06)
-        for p in sh.get_parts(box(0, y0, f.L, y1).difference(H)):
+    H = sh.union_all([Polygon(o) for o in holes]) if holes else Polygon(); V = lambda t: REED.v('cane', .97-.94*t); g = np.random.default_rng(abs(int(f.at(0, 0)[0]*7+f.at(0, 0)[1]*13+f.L*100)))
+    def lay(x0, y0, x1, y1, uv, c):
+        for p in sh.get_parts(box(x0, y0, x1, y1).difference(H)):
             if p.geom_type != 'Polygon' or p.area < .004: continue
-            q = np.array(sh.geometry.polygon.orient(p).exterior.coords)[:-1]; m.poly('reed', f.at(q[:, 0], q[:, 1]), np.column_stack((u+q[:, 0]/2, va+(vb-va)*(q[:, 1]-y0)/(y1-y0))), tn(f.at(q[:, 0], q[:, 1]))*c*np.array([1.05, 1., .9]))
+            q = np.array(sh.geometry.polygon.orient(p).exterior.coords)[:-1]; m.poly('reed', f.at(q[:, 0], q[:, 1]), uv(q[:, 0], q[:, 1]), tn(f.at(q[:, 0], q[:, 1]))*c*np.array([1.05, 1., .9]))
+    foot = min(h0+.36, h1); u = g.uniform(0, 1); lay(0, h0, f.L, foot, lambda x, y: np.column_stack((u+x/2, [V((t-h0)/.36) for t in y])), .95)          # the coat has fallen from the lowest courses, where the rain splashes
+    n = max(1, round((h1-foot)/.9)); k = max(1, round(f.L/.8)); w, t = f.L/k, max(h1-foot, .01)/n; far_ = g.integers(0, 2)
+    for i in range(k):          # above them one skin of river mud, trowelled on
+        for j in range(n):
+            if h1-foot < .05: continue
+            a, b = (.590, .685) if (i+far_) % 2 else (.685, .590); lay(i*w, foot+j*t, (i+1)*w, foot+(j+1)*t, lambda x, y, i=i, j=j, a=a, b=b: np.column_stack((a+(b-a)*(x/w-i), [V(.04+.92*(s if j % 2 else 1-s)) for s in (y-foot)/t-j])), 1.)
 
 
 def window(m, f, s, y, lit, shut, bars, hs, w=.85, t=1.35):
-    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille' if lit or bars else 'win_lattice'], uv)); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
+    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille'], uv)); lit or bars or unlit(m); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
     if bars: [m.beam('metal', f.at(x, y, -.06), f.at(x, y+t-.05-.3*abs(x-s)/w, -.06), .035, .035, .6) for x in np.linspace(s-w/2+.12, s+w/2-.12, 4)]
     if shut: tilt(m, f, s, y, w+.12, t-.02)
 

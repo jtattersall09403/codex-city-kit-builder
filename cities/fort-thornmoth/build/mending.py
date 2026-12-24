@@ -13,11 +13,13 @@ def _q(m, mat, P, uv, col, N):
     m.quad(mat, *P, uv, col, N)
 
 
+from carpentry import BOARDS
 V3 = lambda *p: np.array(p, float)
 
 
 def tube(m, P, R, mat='reed', row='rope', n=6, col=1., sy=1., long=.5, vary=0., closed=False, gen=None):
     """A bent round thing along points: its strip of the sheet goes once round it. A row is narrow, so its fibres run along."""
+    if np.ndim(col) == 1 and len(col) == 3 and len(P) != 3: col = np.tile(np.asarray(col, float), (len(P), 1))          # one colour, not one shade a point
     P = np.asarray(P, float); R = np.broadcast_to(np.asarray(R, float), len(P)); K = REED if mat == 'reed' else SPAR; T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; x = np.cross(T[0], (0, 0, 1.) if abs(T[0][2]) < .9 else (1., 0, 0)); x /= np.linalg.norm(x); X = []
     for t in T: x = x-t*(x@t); x /= np.linalg.norm(x); X.append(x)
     X = np.array(X); Y = np.cross(T, X); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; A = np.linspace(0, math.tau, n+1); lob = np.ones((len(P), n+1)) if gen is None else 1+vary*gen.uniform(-1, 1, (len(P), n+1)); lob[:, -1] = lob[:, 0]
@@ -40,7 +42,8 @@ def ha(a, h, d=0.): r = (hr(h)+d)*(1+.018*math.sin(3*a+1.)+.012*math.sin(5*a)); 
 def hive(lofty=True):
     """A basket as tall as the tower under it: reed in thirteen courses over bent poles that spring from the broken stone, hooped with withies, a round door and a stage over the river stair."""
     m = Mesh(); g = np.random.default_rng(612); H = np.r_[-.55, np.cumsum(np.full(13, 1.))*(11.7+.55)/13-.55]; dz = LOFT-HZ
-    inside = lambda a, h0, h1: abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr((h0+h1)/2) < DOOR_W-.06 and h1 > dz+.05 and h0 < dz+1.86
+    WAYS = (math.pi, -math.pi/2); by = lambda a, d: abs((a-d+math.pi) % math.tau-math.pi)          # and where the wall walk goes through, west and south
+    inside = lambda a, h0, h1: h0 < .8 and any(by(a, d)*hr((h0+h1)/2) < .80 for d in WAYS) or abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr((h0+h1)/2) < DOOR_W-.06 and h1 > dz+.05 and h0 < dz+1.86
     for c in range(13):
         h0, h1 = H[c], H[c+1]; n = max(7, round(math.tau*hr(h0)/.75)); off = g.uniform(0, 1); A = (np.arange(n+1)+off+np.r_[g.uniform(-.17, .17, n), 0])*math.tau/n; A[-1] = A[0]+math.tau; th = .20 if c else .26; dr = g.uniform(0, .17, n+1); dr[-1] = dr[0]; slope = (hr(h1)-hr(h0))/(h1-h0)
         for i in range(n):
@@ -54,27 +57,31 @@ def hive(lofty=True):
     # withies round every other course, tied where they pass a pole
     ribs = np.arange(9)*math.tau/9+.18
     for c, h in enumerate((.95, 2.7, 4.6, 6.5, 8.4, 10.2)):
-        A = np.linspace(0, math.tau, 19 if h < 7 else 15); near = [abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr(h) < DOOR_W+.1 and dz < h < dz+1.9 for a in A]; P = [ha(a, h+.05*math.sin(4*a+c), .20) for a in A]; run = []
+        A = np.linspace(0, math.tau, 17 if h < 7 else 13); near = [abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr(h) < DOOR_W+.1 and dz < h < dz+1.9 for a in A]; P = [ha(a, h+.05*math.sin(4*a+c), .20) for a in A]; run = []
         if any(near): i = [k for k in range(len(A)) if near[k]]; P = P[max(i):-1]+P[:min(i)+1]
         tube(m, P, .062 if c % 2 else .05, row='rope' if c % 2 else 'bark', n=4, col=.95)
     # the poles: sprung from the broken stone outside, bent over the reed, tied together above it like a brush
     for i, a in enumerate(ribs):
         if abs((a-DOOR_A+math.pi) % math.tau-math.pi) < .30: a += .36 if (a-DOOR_A) > 0 else -.36
         Hh = [-1.75, -.7, .6, 2.6, 4.8, 7., 9., 10.8, 11.9]; P = [ha(a, max(h, -.55), .28)+V3(0, 0, min(h+.55, 0)) for h in Hh]; P[0] = P[0]-V3(math.cos(a), math.sin(a), 0)*.05; tip = ha(a+math.pi, 11.9, .10+.05*(i % 3))+V3(-math.cos(a)*.34, -math.sin(a)*.34, .95+.35*((i*5) % 4)/3); P.append(tip); tube(m, P, np.r_[np.linspace(.105, .055, len(P)-1), .022], 'spar', 'beam0' if i % 2 else 'beam1', 5, .95)
-        for h in (.95, 4.2, 7.5): bind(m, ha(a, h, .26), (0, 0, 1), .24, 4, .02)
+        for h in (.95, 4.2)+((7.5,) if i % 2 else ()): bind(m, ha(a, h, .26), (0, 0, 1), .24, 4, .02)
         q = P[0]; b = V3(math.cos(a), math.sin(a), 0); trunk(m, q-b*1.1+[0, 0, .25], q+b*.30+[0, 0, .25], .055, .045, 1.5, 5); bind(m, q+[0, 0, .28], (0, 0, 1), .26, 4, .022)          # a bone pin through the stone holds its foot
     bind(m, ha(0, 11.9)-[hr(11.9), 0, -.10], (0, 0, 1), .62, 9, .03)
     # the lining: what is seen from the loft and through the door
-    A = np.linspace(0, math.tau, 15); L = [-.3, 1.0, 2.9, 5., 7.2, 9.4, 11.2]; va, vb = REED.v('reed', .03), REED.v('reed', .97)
+    A = np.linspace(0, math.tau, 15); L = [-.3, 1.0, 2.9, 6., 11.2]; va, vb = REED.v('reed', .03), REED.v('reed', .97)
     for h0, h1 in zip(L, L[1:]):
         for i in range(14):
             am = (A[i]+A[i+1])/2
             if abs((am-DOOR_A+math.pi) % math.tau-math.pi) < .20 and h0 == 1.0: continue
+            if h0 < 0 and any(by(am, d) < .24 for d in WAYS): continue
             q = [ha(A[i+1], h0, -.06), ha(A[i], h0, -.06), ha(A[i], h1, -.06), ha(A[i+1], h1, -.06)]; n = -V3(math.cos(am), math.sin(am), .2); _q(m, 'reed', q, [(0, va), (0, vb), ((h1-h0)/2, vb), ((h1-h0)/2, va)], [np.full(3, .52)]*2+[np.full(3, .38)]*2, [n]*4)
     # the door: a rolled hoop of long reed, and the thickness of the wall behind it
     u = V3(-math.sin(DOOR_A), math.cos(DOOR_A), 0); o = V3(math.cos(DOOR_A), math.sin(DOOR_A), 0); mid = lambda s, h, d: ha(DOOR_A+s/hr(h), h, d); arc = [(-DOOR_W, 0.)]+[(-DOOR_W*math.cos(t), .98+.96*math.sin(t)) for t in np.linspace(0, math.pi, 9)]+[(DOOR_W, 0.)]; P = [mid(s, dz+h, .26) for s, h in arc]; tube(m, P, .165, row='thatch', n=7, col=1.02, long=.5); [bind(m, P[i], P[i+1]-P[i-1], .35, 4, .022) for i in (1, 3, 5, 7, 9)]
     Q = [mid(s*1.02, dz+h, -.10) for s, h in arc]
     for i in range(len(P)-1): c = (P[i]+Q[i+1])/2; n = mid(0, dz+.9, .1)-c; _q(m, 'reed', [P[i], P[i+1], Q[i+1], Q[i]], [(0, va), (0, vb), (.2, vb), (.2, va)], .5, [n/np.linalg.norm(n)]*4)
+    for d in WAYS:          # the walk's own two doors: the skirt is lifted over a bent hoop, reed laid back to the stone
+        arc = [(-.70, -1.32), (-.71, -.5)]+[(-.70*math.cos(t), .28+.70*math.sin(t)) for t in np.linspace(0, math.pi, 7)]+[(.71, -.5), (.70, -1.32)]; hoop = lambda s, h, o_: ha(d+s/hr(.3), max(h, -.55), o_)+V3(0, 0, min(h+.55, 0)); P = [hoop(s, h, .24) for s, h in arc]; tube(m, P, .15, row='thatch', n=5, col=1.0, long=.5); [bind(m, P[i], P[i+1]-P[i-1], .32, 4, .022) for i in (1, 3, 5, 7, 9)]; Q = [hoop(s*1.01, h, -.95) for s, h in arc]; [m.box('ashlar', hoop(s, -1.58, .10), (.62, .40, .27), d, .8, 1., '') for s in (-.70, .70)]          # each leg on a stone built into the drum
+        for i in range(len(P)-1): c = (P[i]+Q[i+1])/2; n = hoop(0, -.2, -.3)-c; _q(m, 'reed', [P[i], P[i+1], Q[i+1], Q[i]], [(0, va), (0, vb), (.5, vb), (.5, va)], .55, [n/np.linalg.norm(n)]*4)
     # the stage before it, on poles braced to the drum
     c = ha(DOOR_A, dz, 0); w, l = 2.9, 1.75; base = c-o*.75; corner = base-u*(w/2); boards(m, corner, o[:2], u[:2], l+.75, w, LOFT, .27, .07, .95, 9, over=.12)
     for s in (-.42, .42): a = base+u*w*s-[0, 0, .16]; b = a+o*(l+.62); trunk(m, a, b, .10, .085, .9, 6); trunk(m, b-o*.35-[0, 0, .05], a+o*.15-[0, 0, 2.05], .085, .075, .85, 6); bind(m, b-o*.4-[0, 0, .05], o, .28, 5, .024)
@@ -84,7 +91,7 @@ def hive(lofty=True):
     for a, b in ((B[0], R[0]), (R[0], R[1]), (R[1], B[1])): [trunk(m, a+[0, 0, h]-(b-a)*.04, b+[0, 0, h]+(b-a)*.04, .04, .036, .9, 5) for h in (.92,)]; e = [a+[0, 0, .10], b+[0, 0, .10], b+[0, 0, .84], a+[0, 0, .84]]; W = np.linalg.norm(b-a)/2; q0, q1 = REED.v('mat', .97), REED.v('mat', .03); twoface(m, e, [(0, q0), (W, q0), (W, q1), (0, q1)], .92)
     craft.rope(m, craft.sag(R[1]+[0, 0, 1.75], R[1]+o*.35+[0, 0, .75], .02, 3), .016, ROPE, sides=3, tail=False)
     m.solid(base+o*1.2-[0, 0, .06], (2.4, w, .14), DOOR_A)
-    for i in range(12): a = (i+.5)*math.tau/12; abs((a-DOOR_A+math.pi) % math.tau-math.pi) > .3 and m.solid(ha(a, 2.4, 0), (.4, 2.05, 6.), a)
+    for i in range(12): a = (i+.5)*math.tau/12; abs((a-DOOR_A+math.pi) % math.tau-math.pi) > .3 and m.solid(ha(a, 2.4+(.75 if min(by(a, d) for d in WAYS) < .5 else 0), 0), (.4, 2.05, 6.-(1.5 if min(by(a, d) for d in WAYS) < .5 else 0)), a)
     return m
 
 
@@ -202,7 +209,7 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
                 for i in range(1, k+1): zz = zl-(zl-t)*i/(k+1); P.append(V3(*(qf+u*g.uniform(-.09, .09)+o*.05*i), zz)); R.append(r)
                 q2 = qf+o*.25; t = max(lie(*q2), t)
             P.append(V3(*q2, t+r*.35)); R.append(r); gone += np.hypot(*(q2-q)); q = q2; zl = t
-        P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', 'beam0' if g.random() < .5 else 'beam1', 5 if r0 > .15 else 4, C_, vary=.16, gen=g); return P, R
+        P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', BOARDS[int(g.integers(4))], 5 if r0 > .15 else 4, C_, vary=.16, gen=g); return P, R
     for i in range(count):
         s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -.75); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -.28), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
         if r > thick*.8:
@@ -210,20 +217,26 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
         if inner is not None and i % 3 == 0:          # and some go down on the court's side
             zz = [top+.1, *np.arange(top-.5, inner+.1, -.75), inner-.05]; w = 0; Q = [back+[0, 0, .1]]
             for z in zz: w += g.uniform(-.22, .22); Q.append(V3(*(a+u*(s+w)-n*(T+.05)), z))
-            Q += [Q[-1]+V3(*(-n*.5+u*g.uniform(-.3, .3)), .03), Q[-1]+V3(*(-n*1.1), -.12)]; tube(m, Q, np.linspace(r*.8, .02, len(Q)), 'spar', 'beam1', 5, .95, vary=.14, gen=g)
+            Q += [Q[-1]+V3(*(-n*.5+u*g.uniform(-.3, .3)), .03), Q[-1]+V3(*(-n*1.1), -.12)]; tube(m, Q, np.linspace(r*.8, .02, len(Q)), 'spar', BOARDS[2], 5, .95, vary=.14, gen=g)
 
 
-def bole(m, c, z, h, r, seed, shy=None):
+def bole(m, c, z, h, r, seed, shy=None, down=None):
     """The old stem itself, sat on the wall's head: fluted, split in two, broken off short where the storm took it."""
     g = np.random.default_rng(seed); P = [V3(c[0]+g.normal(0, .08), c[1]+g.normal(0, .08), z+h*t) for t in (-.1, .12, .35, .6, .8)]; T_ = np.linspace(-.12, .86, 8)
     for j in range(6):          # not one stem but the stems of a strangler, grown together round what they killed
-        a0 = j*math.tau/6+g.uniform(-.3, .3); tw = g.uniform(.5, 1.1)*(1 if j % 3 else -1); tube(m, [V3(c[0]+math.cos(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), c[1]+math.sin(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), z+h*t) for t in T_], [r*q*g.uniform(.85, 1.15) for q in (.46, .44, .40, .37, .35, .33, .30, .16)], 'spar', ('beam0', 'beam1')[j % 2], 5, np.array([[.62], [.8], [.95], [1.], [1.05], [1.05], [1.], [.9]])*np.array([1.02, 1., .9]), vary=.12, gen=g)
+        a0 = j*math.tau/6+g.uniform(-.3, .3); tw = g.uniform(.5, 1.1)*(1 if j % 3 else -1); tube(m, [V3(c[0]+math.cos(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), c[1]+math.sin(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), z+h*t) for t in T_], [r*q*g.uniform(.85, 1.15) for q in (.46, .44, .40, .37, .35, .33, .30, .16)], 'spar', BOARDS[j % 4], 5, np.array([[.62], [.8], [.95], [1.], [1.05], [1.05], [1.], [.9]])*np.array([1.02, 1., .9]), vary=.12, gen=g)
+        if down is not None:          # the stems on the outside go on down the wall as its great roots
+            u, n, foot = down; o = np.array([math.cos(a0), math.sin(a0)])
+            if o@n > -.2:
+                q0 = V3(c[0]+math.cos(a0-tw*.12)*r*1.4, c[1]+math.sin(a0-tw*.12)*r*1.4, z-.12*h); sg = 1 if o@u >= 0 else -1; hi = lambda t, k: V3(c[0]+(q0[0]-c[0])*k, c[1]+(q0[1]-c[1])*k, z+t*h); Q = [hi(.52, .30), hi(.28, .72), q0]; k = 0.; zz = q0[2]
+                while zz > foot(*Q[-1][:2])+.1: zz -= g.uniform(.45, .7); k = min(k+g.uniform(.10, .34), 1.5); f = min(1, (q0[2]-zz)/1.2); e = max(0, (np.array(q0[:2])-c[:2])@n)*(1-f)+.42*f+LEAN*(q0[2]-zz); w = (np.array(q0[:2])-c[:2])@u; Q.append(V3(*(np.array(c[:2])+u*(w+sg*k)+n*e), max(zz, foot(*Q[-1][:2])-.05)))
+                e = Q[-1]; Q += [V3(*(e[:2]+n*.5+u*sg*.3), foot(*(e[:2]+n*.5+u*sg*.3))+.02), V3(*(e[:2]+n*1.1+u*sg*.5), foot(*(e[:2]+n*1.1+u*sg*.5))-.2)]; tube(m, Q, np.r_[r*.16, r*.40, np.linspace(r*.50, r*.36, len(Q)-3), .03], 'spar', BOARDS[j % 4], 6, np.linspace(1., .7, len(Q))[:, None]*np.array([1.02, 1., .9]), vary=.14, gen=g)
     for i in range(6):
         a = i*1.05+g.uniform(-.35, .35)
         if shy is not None and math.cos(a+.15)*shy[0]+math.sin(a+.15)*shy[1] > .25: continue          # no bough grows into a roof
-        l = g.uniform(1.1, 2.1); up = g.uniform(.35, .9); b = P[-1]-[0, 0, g.uniform(0, .5)]; Q = [b]+[b+V3(math.cos(a+.25*t)*l*t, math.sin(a+.25*t)*l*t, up*math.sin(t*2.6)*l*.55)+g.normal(0, .05, 3) for t in (.25, .5, .75, 1.)]; tube(m, Q, [r*k for k in (.42, .32, .22, .13, .03)], 'spar', 'beam1', 5, 1.0, vary=.15, gen=g)
+        l = g.uniform(1.1, 2.1); up = g.uniform(.35, .9); b = P[-1]-[0, 0, g.uniform(0, .5)]; Q = [b]+[b+V3(math.cos(a+.25*t)*l*t, math.sin(a+.25*t)*l*t, up*math.sin(t*2.6)*l*.55)+g.normal(0, .05, 3) for t in (.25, .5, .75, 1.)]; tube(m, Q, [r*k for k in (.42, .32, .22, .13, .03)], 'spar', BOARDS[2], 5, 1.0, vary=.15, gen=g)
         for t_ in (2, 3):          # and its twigs
-            for y in (-1, 1): d = V3(math.cos(a+y*.9), math.sin(a+y*.9), g.uniform(.2, .7))*l*g.uniform(.18, .34); tube(m, [Q[t_], Q[t_]+d*.55+V3(0, 0, .04), Q[t_]+d], [r*.11, r*.07, .008], 'spar', 'beam1', 3, .95)
+            for y in (-1, 1): d = V3(math.cos(a+y*.9), math.sin(a+y*.9), g.uniform(.2, .7))*l*g.uniform(.18, .34); tube(m, [Q[t_], Q[t_]+d*.55+V3(0, 0, .04), Q[t_]+d], [r*.11, r*.07, .008], 'spar', BOARDS[2], 3, .95)
 
 
 HOSTS = [('RootsEast', 1, 25.2, 28.4, 7, 1.5), ('RootsWest', 3, 31.0, 35.0, 8, 2.0), ('RootsNorth', 2, 24.2, 28.6, 9, 1.7), ('RootsSouth', 0, 4.6, 8.2, 10, 1.7)]
@@ -233,9 +246,9 @@ def roots(lie):
     """{piece: mesh}: where the wall would have fallen without it."""
     out = {}
     for k, side, s0, s1, seed, sp in HOSTS:
-        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 9 if k != 'RootsWest' else 8, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
-        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy=(0, 1.) if k == 'RootsEast' else None)
-        from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.35, seed=seed+3)
+        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 7 if k == 'RootsNorth' else 6, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
+        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy=(0, 1.) if k == 'RootsEast' else None, down=(np.asarray(u, float), np.asarray(n, float), lie))
+        from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.12, seed=seed+3)
         out[k] = m
     from crown import AT, HALF
     c = AT[2]; m = Mesh(); n = np.array([0., 1.]); u = np.array([-1., 0]); strangler(m, c+[3.3, 3.3], u, n, .045, .4, 4.2, Z+7.2, lie, 77, 6, .17, 1.4, 5.); n = np.array([1., 0]); u = np.array([0., 1.]); strangler(m, c+[3.3, -3.3], u, n, .045, 3.6, 6.2, Z+7.4, lie, 78, 5, .17, 1.2, 1.6); out['RootsTower'] = m; return out

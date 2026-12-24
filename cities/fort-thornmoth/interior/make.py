@@ -68,15 +68,18 @@ def draw(names, tag='', size=(1400, 860), spp=40):
     by = {}
     for n in names: a, _, v = n.partition(':'); by.setdefault(a, []).extend([v] if v else [])
     for id, views in by.items():
-        L = Laid(id); L.check(); C = L.C; S = Inside(look, maps, skins.CUTOUT, ambient=.055, tone=(.80, .90, 1.)); S.s.view_settings.look = 'None'; base = S.material
+        L = Laid(id); L.check(); C = L.C; S = Inside(look, maps, skins.CUTOUT, ambient=.17, tone=(.86, .90, .96)); S.s.view_settings.look = 'None'; base = S.material
         def material(k):
             new = k not in S.mats; m = base(k if k not in ('paneglass', 'lampglass') else k)
             if new and k in ('paneglass', 'lampglass'):
                 n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; t = n.new('ShaderNodeTexImage'); t.image = S.b.data.images.load(str(maps/'openings.png')); mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'; mx.inputs[0].default_value = .72 if k == 'paneglass' else .35; mx.inputs[7].default_value = (.72, .86, 1., 1) if k == 'paneglass' else (1., .62, .25, 1); l.new(t.outputs[0], mx.inputs[6]); l.new(mx.outputs[2], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 2.6 if k == 'paneglass' else 7.; l.new(t.outputs[0], p.inputs['Base Color'])
+            if new and k == 'lampglass':          # horn lets its own light out
+                n, l = m.node_tree.nodes, m.node_tree.links; out = next(q for q in n if q.type == 'OUTPUT_MATERIAL'); old = out.inputs['Surface'].links[0].from_socket; p = n.new('ShaderNodeLightPath'); c = n.new('ShaderNodeBsdfTransparent'); x = n.new('ShaderNodeMixShader'); l.new(p.outputs['Is Shadow Ray'], x.inputs[0]); l.new(old, x.inputs[1]); l.new(c.outputs[0], x.inputs[2]); l.new(x.outputs[0], out.inputs['Surface'])
             return m
         S.material = material; yaw = C.turn
         for k, m in C.pieces.items(): S.piece(k, m.merged()); S.place(k, (0, 0, 0), yaw)
         lf = joinery.oursheet_(R.leaf()); S.piece('Leaf', lf.merged()); [S.place('Leaf', L.t(at), y+yaw) for _, at, y in C.leaves]
+        if getattr(C, 'gates', None): S.piece('CellGate', joinery.oursheet_(R.gateleaf()).merged()); [S.place('CellGate', L.t(at), y+yaw) for at, y in C.gates]
         for i, th in L.room.things.items():
             w = th.row.get('piece')
             if th.row['role'] == 'goods':
@@ -97,8 +100,8 @@ def draw(names, tag='', size=(1400, 860), spp=40):
         for l in C.lights:
             p = L.t(l['at'])
             if l['kind'] == 'daylight': S.lamp(p, l['colour'], l['watts'], l['size'])
-            else: S.lamp(p, l['colour'], l['watts'], l['size'])
-        for v in views or list(C.views): e, a, lens = L.record['views'][v]; t0 = time.time(); S.shoot(str(WORK/f'shots/{id}_{v}{tag}.jpg'), e, a, lens=lens, size=size, spp=spp, exposure=.55); print('shot', id, v, round(time.time()-t0, 1), 's', flush=True)
+            else: S.lamp(p, l['colour'], l['watts']*.55, l['size']); S.lamp([p[0], p[1], p[2]-.24], l['colour'], l['watts']*.75, l['size'])          # the game's light is not stopped by its own tray
+        for v in views or list(C.views): e, a, lens = L.record['views'][v]; t0 = time.time(); S.shoot(str(WORK/f'shots/{id}_{v}{tag}.jpg'), e, a, lens=lens, size=size, spp=spp, exposure=.75); print('shot', id, v, round(time.time()-t0, 1), 's', flush=True)
 
 
 if __name__ == '__main__':

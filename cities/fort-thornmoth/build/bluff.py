@@ -55,8 +55,8 @@ def stones():
     from lite.rock import carve
     B = dict(worn=.10, rough=.07, moss=.5, sides=10); K = {}
     K['Block'] = carve(411, [((0, 0, .5), (1.35, 1.0, .95))], 150, beds=(.62, .16, (.12, -.1)), depth=.5, grid=52, **B); K['Slab'] = carve(422, [((0, 0, .25), (1.7, 1.15, .55)), ((1.1, .5, .1), (.9, .8, .5))], 112, beds=(.40, .16, (-.18, .1)), depth=.45, grid=52, **B)
-    K['Outcrop'] = carve(455, [((0, 0, .45), (3.3, 1.9, 1.7)), ((1.5, .5, .15), (1.9, 1.5, 1.2)), ((-1.5, -.35, .05), (1.7, 1.4, 1.0)), ((.4, -.9, -.1), (1.5, 1.0, .8))], 290, beds=(.46, .16, (.12, -.08)), depth=.5, grid=72, **B); K['Ledge'] = carve(466, [((0, 0, .3), (2.5, 1.5, 1.2)), ((-1.1, .4, .05), (1.4, 1.2, .8))], 180, beds=(.38, .16, (-.1, .1)), depth=.45, grid=64, **B)
-    K['Marker'] = carve(477, [((0, 0, .55), (.52, .44, 1.5)), ((.06, 0, 1.15), (.34, .36, .55))], 130, depth=.22, grid=54, worn=.14, rough=.05, moss=.5, sides=9); K['Boulder'] = carve(433, [((0, 0, .35), (.95, .8, .75))], 96, depth=.4, grid=44, worn=.24, rough=.06, moss=.55, sides=11); K['Heap'] = carve(444, [((0, 0, .15), (.62, .5, .42)), ((.8, .3, .05), (.42, .38, .3)), ((.2, -.7, 0), (.36, .4, .28)), ((-.7, -.35, 0), (.3, .3, .24))], 62, depth=.25, grid=60, worn=.2, rough=.05, moss=.4, sides=10)
+    K['Outcrop'] = carve(455, [((0, 0, .45), (3.3, 1.9, 1.7)), ((1.5, .5, .15), (1.9, 1.5, 1.2)), ((-1.5, -.35, .05), (1.7, 1.4, 1.0)), ((.4, -.9, -.1), (1.5, 1.0, .8))], 250, beds=(.46, .16, (.12, -.08)), depth=.5, grid=72, **B); K['Ledge'] = carve(466, [((0, 0, .3), (2.5, 1.5, 1.2)), ((-1.1, .4, .05), (1.4, 1.2, .8))], 156, beds=(.38, .16, (-.1, .1)), depth=.45, grid=64, **B)
+    K['Marker'] = carve(477, [((0, 0, .55), (.52, .44, 1.5)), ((.06, 0, 1.15), (.34, .36, .55))], 130, depth=.22, grid=54, worn=.14, rough=.05, moss=.5, sides=9); K['Boulder'] = carve(433, [((0, 0, .35), (.95, .8, .75))], 84, depth=.4, grid=44, worn=.24, rough=.06, moss=.55, sides=11); K['Heap'] = carve(444, [((0, 0, .15), (.62, .5, .42)), ((.8, .3, .05), (.42, .38, .3)), ((.2, -.7, 0), (.36, .4, .28)), ((-.7, -.35, 0), (.3, .3, .24))], 62, depth=.25, grid=60, worn=.2, rough=.05, moss=.4, sides=10)
     return {'Fallen'+k: m for k, m in K.items()}
 
 
@@ -73,7 +73,7 @@ def place(p, height, clear):
     for k, (line, brow, foot, n, seed, a) in CLIFFS.items():
         if 'crop' in a: outcrops(p, height, line, seed); continue
         m = Mesh(); rockface.face(m, line, brow, FEET[k], seed, n, **a); ROCKS += [v[0].reshape(-1, 3, 3) for v in m.merged().values()]; p.world('Cliff'+k, m, 'bluff')
-    [p.piece(k, m) for k, m in stones().items()]; [p.put(k, (x, y, z), a, s, 'bluff') for k, x, y, z, a, s in (('FallenOutcrop', -212.9, -16.7, 6.75, 1.75, .66), ('FallenOutcrop', -220.4, -14.5, 6.9, 1.5, .92), ('FallenLedge', -218.0, -13.4, 5.3, 2.3, .85), ('FallenLedge', -211.0, -26.0, 5.9, 1.2, .5))]          # where the hill was cut for the river stair
+    [p.piece(k, m) for k, m in stones().items()]; [p.put(k, (x, y, z), a, s, 'bluff') for k, x, y, z, a, s in (('FallenOutcrop', -212.9, -16.7, 6.75, 1.75, .66), ('FallenOutcrop', -220.4, -14.5, 6.9, 1.5, .92), ('FallenLedge', -218.0, -13.4, 5.3, 2.3, .85), ('FallenLedge', -211.0, -26.0, 5.9, 1.2, .5), ('FallenOutcrop', -218.2, -12.0, 8.0, .4, .55), ('FallenLedge', -212.9, -16.6, 8.75, 1.75, .62))]          # where the hill was cut for the river stair
     r = np.random.default_rng(77); put = []
     for k, (line, brow, foot, _, _, a) in CLIFFS.items():
         _, S, Q, N = rockface._line(line, .5); low = 'lean' in a; n = int(S[-1]/(6.8 if low else 5.6))

@@ -65,12 +65,18 @@ def corbels(m, F, z0, skip=None):
         m.box('ashlar', [*(F.at(s, 0)[:2]), z0-.48], (.26, .40, .48), F.yaw(), .82, 1., 'tn')
 
 
+def unlit(m):
+    """The last window laid, with nobody behind it."""
+    g = m.parts.get('openings')
+    if g: g[-1] = (g[-1][0], g[-1][1], np.asarray(g[-1][2])*[.20, .30, .42], g[-1][3])
+
+
 def east():
     m = Mesh(); r = np.random.default_rng(51); f, g, P, o = body(m, 1, STOREY, r, weather(Z, STOREY)); n = SIDES[1][2]; w = WIDE; q = np.array([P(-w, OUT, 0)[:2], P(w, OUT, 0)[:2], P(w, IN_, 0)[:2], P(-w, IN_, 0)[:2]]); s_ = inset(q, -.30); z0, z1 = STOREY, STOREY+2.75
     for k in range(4):          # the captain's room over the road: low, shuttered in reed, one window lit toward the city
         a_, b_ = s_[k], s_[(k+1) % 4]; F = Face([*a_, z0], [*b_, z0], [*a_, z1], [*b_, z1]); hs = []; tn = weather(z0-9, z1); at = {0: (.13, .33, .5, .67, .87), 1: (.5,), 2: (.2, .5, .8), 3: ()}[k]
         for i, x in enumerate(at):
-            lit = k == 0 and i == 1; o_ = outline('round', F.L*x, .85, .9, 1.4, 2); hs.append(o_); opening(m, F, o_, .3, 'ashlar', rect=lambda uv, l=lit: cell(OPEN['win_grille' if l else 'dark'], uv)); band(m, F, o_, .17, .05, 'ashlar', (0, .08))
+            lit = k == 0 and i == 1; o_ = outline('round', F.L*x, .85, .9, 1.4, 2); hs.append(o_); opening(m, F, o_, .3, 'ashlar', rect=lambda uv, l=lit: cell(OPEN['win_grille'], uv)); lit or unlit(m); band(m, F, o_, .17, .05, 'ashlar', (0, .08))
             if not lit and (k, i) in ((0, 0), (0, 3), (2, 1)): tilt(m, F, F.L*x, .85)
         if k == 3:          # the small door from the wall walk
             s = float((P(-w-.3, -1.24, 0)[:2]-a_)@((b_-a_)/F.L)); o_ = outline('round', s, 0., .98, 2.02, 4); hs.append(o_); opening(m, F, o_, .3, 'ashlar', back=False); band(m, F, o_, .2, .06, 'ashlar', (0, .1)); q_ = F.at([s-.5, s+.5, s+.5, s-.5], .012, [.05, .05, -.35, -.35]); m.quad('ashlar', *q_, None, .7); DOOR.append((F.at(s, 0, -.12), F.yaw())); o2 = outline('round', F.L-1.0, .95, .7, 1.2, 2); hs.append(o2); opening(m, F, o2, .3, 'ashlar', rect=lambda uv: cell(OPEN['dark'], uv)); band(m, F, o2, .15, .05, 'ashlar', (0, .08))
@@ -144,15 +150,15 @@ def setstone(m, c, l, b, yaw, r):
 
 def road(line, seed, w=1.55):
     """The cart way as it lies in the earth: old setts sunk in mud, two ruts, broken edges. It never makes a step."""
-    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/.62)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); C_[1:-1] = C_[1:-1]*.5+(C_[:-2]+C_[2:])*.25; t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.70, -.30, .30, .70, 1]); W = w*(1+r.uniform(-.13, .13, (N+1, 2))); E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))])
+    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/.45)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); C_[1:-1] = C_[1:-1]*.5+(C_[:-2]+C_[2:])*.25; t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.70, -.30, .30, .70, 1]); W = 1+r.uniform(-.16, .16, (N+1, 2)); W[1:-1] = (W[:-2]+2*W[1:-1]+W[2:])/4; W[[0, -1]] = 1; W = w*W; E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))])
     sink = np.zeros((N+1, 6)); sink[:, [1, 2, 3, 4]] = [.03, .05, .05, .03]; sink[:, [0, 5]] = -r.uniform(.03, .13, (N+1, 2)); sink[:, [1, 4]] -= np.maximum(0, r.normal(-.03, .05, (N+1, 2))); H_ = hill.height(E[..., 0], E[..., 1])+sink          # mud comes over it unevenly
     k = np.ones((N+1, 6, 1))*np.array([.55, .74, 1.05, 1.05, .74, .55])[None, :, None]*np.array([1.1, .93, .68]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True)
     for g in (0, 5):          # the stones that held its edge: river stone, no two of a size, trodden in, some gone
         s = .3
         while s < L.length-.3:
-            l = r.uniform(.26, .62); s += l+r.uniform(.02, .10)
-            if r.random() < .20: s += r.uniform(.2, .9); continue
-            f = s/L.length*N; i = min(int(f), N-1); q = E[i, g]*(1-f+i)+E[i+1, g]*(f-i); c = C_[i]*(1-f+i)+C_[i+1]*(f-i); q = q+(c-q)/np.hypot(*(c-q))*r.uniform(.02, .20); e = t[i]; setstone(m, (*q, float(hill.height(*q))+r.uniform(.015, .055)), l, r.uniform(.22, .36), math.atan2(e[1], e[0])+r.normal(0, .14), r)
+            l = r.uniform(.26, .62); s += l+r.uniform(.0, .05)
+            if r.random() < .09: s += r.uniform(.1, .4); continue
+            f = s/L.length*N; i = min(int(f), N-1); q = E[i, g]*(1-f+i)+E[i+1, g]*(f-i); c = C_[i]*(1-f+i)+C_[i+1]*(f-i); q = q+(c-q)/np.hypot(*(c-q))*r.uniform(-.02, .10); e = t[i]; setstone(m, (*q, float(hill.height(*q))+r.uniform(.015, .055)), l, r.uniform(.22, .36), math.atan2(e[1], e[0])+r.normal(0, .14), r)
     return m
 
 

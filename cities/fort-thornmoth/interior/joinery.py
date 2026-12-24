@@ -9,7 +9,7 @@ from lite.mesh import Mesh
 from mending import _q
 from carpentry import _rng
 
-GREEN, BONE, RUST, SLATE = np.array([.46, .62, .36]), np.array([1.22, 1.14, .98]), np.array([.92, .52, .36]), np.array([.55, .62, .66])
+GREEN, BONE, RUST, SLATE = np.array([.46, .62, .36]), np.array([1.22, 1.14, .98]), np.array([.80, .50, .38]), np.array([.55, .62, .66])
 
 
 def bar(m, a, b, w, h, col=.9, row='beam0', ar=.012, up=(0, 0, 1), seed=0): craft.member(m, V3(*a), V3(*b), w, h, SPAR, row, arris=ar, col=col, seed=seed, up=up)
@@ -162,8 +162,12 @@ def pegs_(L=1.15, things=('cloak', 'rope', 'belt', 'hood'), seed=0, col=GREEN):
     m.solid((0, 0, .6), (L, .16, 1.2)); return m
 
 
+STEEL = np.array([1.25, 1.50, 1.95])          # a kept blade beside the old iron of straps and hinges
+
+
 def blade(m, p, L=.62, col=1.5, tilt=0.):
     """A Legion short sword, point down, from its guard p."""
+    col = STEEL*col
     x, y, z = p; t = math.tan(tilt); a, b = V3(x, y, z), V3(x+t*L, y, z-L); craft.member(m, a, a+(b-a)*.86, .052, .012, IRON, 'strap', col=col, up=(0, 1, 0)); craft.member(m, a+(b-a)*.86, b, .036, .010, IRON, 'strap', col=col, taper=.2, up=(0, 1, 0)); iron(m, (x-.075, y, z+.012), (x+.075, y, z+.012), .026, .024, 1.2, 1); trunk(m, V3(x, y, z+.02), V3(x-t*.12, y, z+.13), .015, .015, .7, 6); blockstone(m, (x-t*.13, y, z+.125), (.036, .036, .036), 0, 'metal', 1.3, 0, .010)
 
 
@@ -189,20 +193,24 @@ def spearrack_(L=1.3, n=9, h=2.2, seed=0):
     for sx in (-1, 1): bar(m, (sx*(L/2-.04), .10, 0), (sx*(L/2-.04), .10, 1.66), .08, .08, .85); bar(m, (sx*(L/2-.04), -.17, .04), (sx*(L/2-.04), .14, .04), .08, .07, .8)
     bar(m, (-L/2, .06, 1.52), (L/2, .06, 1.52), .09, .06, .95, 'beam1'); bar(m, (-L/2, -.10, .10), (L/2, -.10, .10), .10, .06, .85, 'beam1'); bar(m, (-L/2, .115, .85), (L/2, .115, .85), .025, .14, .8, 'board1')
     for i in range(n):
-        x = -L/2+.12+(L-.24)*i/(n-1); H = h*g.uniform(.90, 1.02); d = g.uniform(-.03, .03); a, b = V3(x, -.10, .12), V3(x+d, .02+.02*(i % 2), H-.28); trunk(m, a, b, .017, .015, 1.05, 6); f = (b-a)/np.linalg.norm(b-a); craft.member(m, b-f*.03, b+f*.08, .034, .030, IRON, 'bar', col=1.1); L_ = .24+.07*(i % 3 == 0); craft.member(m, b+f*.07, b+f*(.07+L_*.4), .03, .012, IRON, 'strap', col=1.4, taper=2.0, up=(0, 1, 0)); craft.member(m, b+f*(.07+L_*.4), b+f*(.07+L_), .062, .012, IRON, 'strap', col=1.5, taper=.12, up=(0, 1, 0))
+        x = -L/2+.12+(L-.24)*i/(n-1); H = h*g.uniform(.90, 1.02); d = g.uniform(-.03, .03); a, b = V3(x, -.10, .12), V3(x+d, .02+.02*(i % 2), H-.28); trunk(m, a, b, .017, .015, 1.05, 6); f = (b-a)/np.linalg.norm(b-a); craft.member(m, b-f*.03, b+f*.08, .034, .030, IRON, 'bar', col=1.1); L_ = .24+.07*(i % 3 == 0); craft.member(m, b+f*.07, b+f*(.07+L_*.4), .03, .012, IRON, 'strap', col=STEEL*1.4, taper=2.0, up=(0, 1, 0)); craft.member(m, b+f*(.07+L_*.4), b+f*(.07+L_), .062, .012, IRON, 'strap', col=1.5, taper=.12, up=(0, 1, 0))
         if i % 4 == 1: bind(m, b-f*.05, f, .045, 6, .009)
     craft.rope(m, craft.sag(V3(-L/2+.02, -.02, 1.36), V3(L/2-.02, -.02, 1.36), .07, 7), .011, ROPE, sides=4, tail=False); m.solid((0, 0, .85), (L, .36, 1.7)); return m
 
 
+OUTLINE = np.array([(0, 1.), (.42, .97), (.80, .86), (.97, .62), (1., .30), (.96, -.05), (.84, -.38), (.62, -.68), (.32, -.90), (0, -1.), (-.32, -.90), (-.62, -.68), (-.84, -.38), (-.96, -.05), (-1., .30), (-.97, .62), (-.80, .86), (-.42, .97)])          # a marsh leaf, as tall as a chest
+
+
 def shield(m, c, r=.36, col=GREEN, yaw=0., boss=True, tall=1.32, dent=0):
-    """A round-topped marsh shield: boards under painted hide, an iron rim, a boss."""
-    c = V3(*c); A = np.linspace(0, math.tau, 17)[:-1]; out = np.array([(r*math.cos(a), r*tall*math.sin(a) if math.sin(a) > 0 else r*1.25*math.sin(a)*(1-.12*abs(math.cos(a)))) for a in A]); dome = lambda q: -.055*(1-np.clip(np.hypot(q[..., 0]/r, q[..., 1]/(r*1.3)), 0, 1)**2)
-    R = [1., .93, .55, .20]; G = np.array([[[x*k, float(dome(np.array([x*k, y*k])))-(.0 if j else -.0), y*k] for x, y in np.r_[out, out[:1]]] for j, k in enumerate(R)])+c; U = np.arange(17)/16*1.5; tint = np.array([.5, .72, 1., 1.05])[:, None, None]*np.asarray(col)
-    m.grid('wares', G, wares.band('sack', U[None], np.array([.1, .2, .55, .9])[:, None]), np.broadcast_to(tint, (4, 17, 3)), True, False); m.poly('wares', G[-1][:-1], wares.band('sack', .5+.1*out[:, 0], .5+.1*out[:, 1]), np.asarray(col)*1.0)
-    P = [c+V3(x*1.0, -.006, y) for x, y in np.r_[out, out[:1]]]
-    for a, b in zip(P, P[1:]): craft.member(m, a, b, .030, .030, IRON, 'bar', col=1.0, arris=0, ends=(False, False))
-    if boss: wares.turn(m, 'iron', (0, 0, 0), [(0, 0)], 4) if False else [m.tris('metal', np.array([[c+V3(.085*math.cos(a), -.050, .085*math.sin(a)), c+V3(.085*math.cos(b), -.050, .085*math.sin(b)), c+V3(0, -.105, 0)]]), np.array([[(0, .3), (.1, .3), (.05, .4)]]), 1.2) for a, b in zip(np.linspace(0, math.tau, 9), np.linspace(0, math.tau, 9)[1:])]
-    for t in (-.5, .5): craft.member(m, c+V3(-r*.8, -.045+.02, t*r), c+V3(r*.8, -.045+.02, t*r), .03, .008, IRON, 'strap', col=.8, up=(0, 1, 0))
+    """A leaf-shaped marsh shield, broad at the shoulder and pointed at the foot: hide over split cane bent round a rib of bone, a rim of iron strap."""
+    c = V3(*c); w, h = r*.80, r*1.26; out = OUTLINE[::-1]*[w, h]; loop = np.r_[out, out[:1]]; n = len(loop); dome = lambda x, y: -.085*(1-(x/w)**2)-.02*(1-(y/h)**2)
+    R = [1., .90, .5, .12]; G = np.array([[[x*k, dome(x*k, y*k), y*k] for x, y in loop] for k in R])+c; uv = np.array([[(.5+x*k*.9, .5+y*k*.9) for x, y in loop] for k in R]); tint = np.array([.55, .85, 1., 1.05])[:, None, None]*np.asarray(col)
+    m.grid('wares', G, wares.band('sack', uv[..., 0], np.clip(uv[..., 1], .04, .96)), np.broadcast_to(tint, (4, n, 3)), True, False); m.poly('wares', G[-1][:-1], wares.band('sack', uv[-1][:-1, 0], uv[-1][:-1, 1]), np.asarray(col)*1.0)
+    P = G[0]
+    for a, b in zip(P, P[1:]): craft.member(m, a, b, .026, .030, IRON, 'bar', col=1.0, arris=0, ends=(False, False))
+    if boss:
+        S = [c+V3(0, dome(0, y*h)-.012, y*h) for y in (-.90, -.45, 0, .45, .88)]; tube(m, S, [.010, .020, .026, .020, .012], 'reed', 'rope', 6, 1.35)          # the bone rib
+        for y in (-.42, .46): x_ = w*.93; [craft.member(m, c+V3(p*x_, dome(p*x_, y*h)-.008, y*h), c+V3(q*x_, dome(q*x_, y*h)-.008, y*h), .030, .008, IRON, 'strap', col=.8, up=(0, 1, 0)) for p, q in ((-1, -.5), (-.5, 0), (0, .5), (.5, 1))]
 
 
 def shields_(L=1.7, n=3, cols=(GREEN, BONE*.8, RUST), h=1.0, chain=True):
@@ -269,7 +277,7 @@ def standarmour_():
     helmet(m, V3(0, 0, 1.50)); m.solid((0, 0, .8), (.5, .4, 1.6)); return m
 
 
-def helmet(m, c, col=1.15):
+def helmet(m, c, col=np.array([1.05, 1.2, 1.45])):
     A = np.linspace(0, math.tau, 11); q = [(.0, .115), (.09, .12), (.16, .10), (.205, .055), (.215, .005)]; G = np.array([[c+V3(r*math.cos(a), r*1.12*math.sin(a), z) for a in A] for z, r in q]); m.grid('metal', G, np.stack(np.broadcast_arrays((A/math.tau*.5)[None], np.linspace(.32, .48, 5)[:, None]), -1), col, True, False); [craft.member(m, c+V3(.112*math.cos(a), .125*math.sin(a), .005), c+V3(.112*math.cos(b), .125*math.sin(b), .005), .02, .03, IRON, 'bar', col=1.1, arris=0) for a, b in zip(A, A[1:])]
     for s in (-1, 1): craft.member(m, c+V3(s*.085, -.10, .02), c+V3(s*.075, -.105, -.11), .06, .008, IRON, 'strap', col=1.05, up=(0, 1, 0))
     craft.member(m, c+V3(0, -.115, .20), c+V3(0, .115, .20), .02, .035, IRON, 'bar', col=1.2); return m

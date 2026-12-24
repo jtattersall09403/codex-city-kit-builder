@@ -68,6 +68,9 @@ def smith(m):
         elif i in (1, 4): trunk(m, (x, -52.93, Z+1.0), (x, -52.93, Z+1.44), .018, .016, 1.1, 5); m.box('metal', (x, -52.93, Z+1.38), (.17, .06, .07), 0, .8, .96)
         else: m.beam('metal', (x, -52.93, Z+1.46), (x, -52.94, Z+.95), .05, .014, 1.5)
     forge(m, x1-.86, -52.60)
+    m.box('bond', (x1-.86, -53.12, Z+.02), (1.9, .03, 3.6), 0, .16, .7, 'b'); m.box('spar', (x0+1.25, -53.13, Z+.98), (1.7, .04, .62), 0, .55)          # soot up the wall; a board behind the tools
+    for i in range(4): m.beam('metal', (x0+.55+i*.17, -52.42, Z+.915), (x0+.62+i*.14, -52.75, Z+.915), .05, .022, (.62, .70, .86))          # blanks waiting to be drawn out
+    m.box('metal', (x0+1.62, -52.5, Z+.90), (.20, .20, .19), .3, (.52, .58, .70), .62, 'b')          # a helmet's bowl, turned over
     for i in range(2): c = np.array([x0+.36, -50.35-1.0*i, Z+1.35]); [m.poly('reed', [c+[.02+.03*(1-k), R*math.cos(t), R*math.sin(t)] for t in np.arange(12)*math.tau/12], [(.5+.4*math.cos(t), REED.v('mat', .5+.42*math.sin(t))) for t in np.arange(12)*math.tau/12], k*.95) for k, R in ((.8, .38), (1.1, .22))]; m.lathe('metal', c+[.05, 0, -.05], [(.085, 0), (.085, .1)], 8, .8) if False else None          # reed shields drying
 
 
@@ -78,7 +81,7 @@ def forge(m, x, y):
     """A small hearth of old tile and river stone against the wall: a bed of coals, a hood on an iron strap, its flue through the roof; bellows, an anvil on a stump, a slack tub."""
     w, d, h = 1.26, .95, .80; tn = lambda V: np.clip(.95-.5*np.clip((np.asarray(V)[..., 2:]-Z-.5)/.4, 0, 1), .3, 1)*np.array([1., .95, .88])
     for a, b, l, t in ((0, -d/2+.10, w, .20), (0, d/2-.10, w, .20), (-w/2+.10, 0, .20, d-.4), (w/2-.10, 0, .20, d-.4)): m.box('rubble', (x+a, y+b, Z-.05), (l, t, h+.05), 0, .72, 1., 'b'); m.box('ashlar', (x+a, y+b, Z+h), (l+.04, t+.04, .10), 0, .55, .96, 'b')
-    G = np.array([[[x+u*(w/2-.18), y+v*(d/2-.18), Z+h-.02+.09*(1-u*u)*(1-v*v)+.012*math.sin(9*u+7*v)] for u in np.linspace(-1, 1, 5)] for v in np.linspace(-1, 1, 5)]); m.grid('rock', G, G[..., :2]*1.3, .20)
+    G = np.array([[[x+u*(w/2-.18), y+v*(d/2-.18), Z+h+.07+.10*(1-u*u)*(1-v*v)+.022*math.sin(9*u+7*v)] for u in np.linspace(-1, 1, 5)] for v in np.linspace(-1, 1, 5)]); m.grid('rock', G, G[..., :2]*1.3, .20)
     q0 = [(x-w/2-.02, y-d/2-.02), (x+w/2+.02, y-d/2-.02), (x+w/2+.02, y+d/2-.1), (x-w/2-.02, y+d/2-.1)]; q1 = [(x-.24, y-.42), (x+.24, y-.42), (x+.24, y+.02), (x-.24, y+.02)]; z0, z1 = Z+1.62, Z+2.42
     for k in range(4): j = (k+1) % 4; m.quad('bond', (*q0[k], z0), (*q0[j], z0), (*q1[j], z1), (*q1[k], z1), None, [.62, .62, .45, .45]); m.quad('bond', (*q0[j], z0+.02), (*q0[k], z0+.02), (*q1[k], z1), (*q1[j], z1), None, .16); m.beam('metal', (*q0[k], z0), (*q0[j], z0), .05, .07, .7)
     m.box('bond', (x, y-.20, z1-.02), (.50, .46, 2.55), 0, .8, .97, 'b'); m.box('ashlar', (x, y-.20, z1+2.45), (.68, .64, .12), 0, .7, .94)
@@ -90,7 +93,7 @@ def forge(m, x, y):
     for i in range(6): m.quad('reed', R_[i], R_[i+1], U_[i+1], U_[i], [(0, REED.v('mat', .3)), (.2, REED.v('mat', .3)), (.2, REED.v('mat', .45)), (0, REED.v('mat', .45))], [.55, .4, .28])
     m.beam('metal', P(.45, 0, .04), (x-w/2+.12, y+.18, Z+h+.06), .05, .05, .6); [trunk(m, (bx+a, by+b, Z), (bx+a, by+b, Z+.66), .04, .035, .8, 5) for a, b in ((-.28, -.12), (-.28, .12), (.14, 0))]
     ax, ay = x-.62, y+1.18; m.lathe('spar', (ax, ay, Z), [(.25, 0), (.24, .52), (.235, .54), (0, .54)], 9, [.7, .95, 1., 1.])          # the anvil
-    m.box('metal', (ax, ay, Z+.53), (.30, .20, .08), .25, (.34, .40, .52), .8, 'b'); m.box('metal', (ax, ay, Z+.60), (.16, .11, .08), .25, (.30, .36, .47), .98, 'b'); m.box('metal', (ax, ay, Z+.67), (.36, .13, .11), .25, (.52, .62, .82), 1., 'b'); c, s_ = math.cos(.25), math.sin(.25); A = np.array([ax+.18*c, ay+.18*s_, Z+.735]); m.beam('metal', A, A+[.22*c, .22*s_, .02], .10, .08, (.50, .60, .80)); m.beam('metal', (ax-.10, ay-.05, Z+.80), (ax+.12, ay+.10, Z+.80), .035, .035, 1.1); m.solid((ax, ay, Z+.4), (.5, .5, .8))
+    m.box('metal', (ax, ay, Z+.53), (.30, .20, .08), .25, (.09, .11, .16), .8, 'b'); m.box('metal', (ax, ay, Z+.60), (.16, .11, .08), .25, (.08, .10, .15), .98, 'b'); m.box('metal', (ax, ay, Z+.67), (.36, .13, .11), .25, (.15, .19, .28), 1., 'b'); c, s_ = math.cos(.25), math.sin(.25); A = np.array([ax+.18*c, ay+.18*s_, Z+.735]); m.beam('metal', A, A+[.22*c, .22*s_, .02], .10, .08, (.14, .18, .27)); m.beam('metal', (ax-.10, ay-.05, Z+.80), (ax+.12, ay+.10, Z+.80), .035, .035, 1.1); m.solid((ax, ay, Z+.4), (.5, .5, .8))
     import wares; m.add(wares.barrel(.52, .25, 5), (x+.36, y+.86, Z)); m.solid((x+.36, y+.86, Z+.28), (.5, .5, .56)); g = np.random.default_rng(4)
     for i in range(9): a = g.uniform(0, 6.3); r = g.uniform(.05, .30); s = g.uniform(.06, .13); m.box('rock', (x-.1+r*math.cos(a), y+.62+r*.5*math.sin(a), Z), (s, s*.8, s*.7), a, .22, .7, 'b')          # spilt charcoal
 

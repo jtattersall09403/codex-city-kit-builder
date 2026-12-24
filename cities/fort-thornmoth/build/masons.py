@@ -67,9 +67,9 @@ def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.0
         zz = z          # laid, not cut: courses of squared stone, each with its own length and joint
         while zz < z+h-.05:
             t = min(r.uniform(.24, .36), z+h-zz); t = z+h-zz if z+h-zz-t < .14 else t; x0 = r.uniform(-.18, .18)
-            for p_, q_, hid in ((-.51, x0-.008, 'e'), (x0+.008, .51, 'w')): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.010), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''))
+            for p_, q_, hid in ((-.51, x0-.008, 'e'), (x0+.008, .51, 'w')): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.002), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''))
             zz += t
-        m.box('ashlar', [*c, z], (1.0, thick-.03, h-.03), y, .30, 1., 't')          # the mortared heart: no light comes through a joint
+        m.box('ashlar', [*c, z], (1.008, thick-.016, h-.02), y, .42, 1., 't')          # the mortared heart: no light comes through a joint
         if h > .5: m.box('ashlar', [*c, z+h-.01], (1.09, thick+.09, .13), y, r.uniform(.7, .95), .86)
 
 
@@ -146,13 +146,18 @@ def ridgetiles(m, a, b, r=.15, col=1., seed=0):
         e = E[0]; T_ = [[e[0], e[k+1], e[k]] for k in (1, 2)]; T_ = [w_ if np.cross(w_[1]-w_[0], w_[2]-w_[0])@t < 0 else w_[::-1] for w_ in T_]; m.tris('ashlar' if i == 0 else 'tile', np.array(T_), np.tile([[u-.02, v], [u+.02, v], [u, v+.03]], (2, 1, 1)), .8 if i == 0 else .32)
 
 
+def bedded(m, a, b):
+    """A hip or ridge as it is made: a fillet of mortar over the cut ends of the tiles, then the round tiles. No sky through it."""
+    a, b = np.asarray(a, float), np.asarray(b, float); m.beam('ashlar', a+[0, 0, .015], b+[0, 0, .015], .30, .13, np.array([.80, .70, .62]), None, ends=True); ridgetiles(m, a+[0, 0, .06], b+[0, 0, .06])
+
+
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
     if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
     sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='spar' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
         rolls(m, q, z, sec, over, col=col)
         for a, b in ridges(q, (), over, sec, z):
-            if math.dist(a, b) > .3: ridgetiles(m, np.add(a, (0, 0, .06)), np.add(b, (0, 0, .06)))
+            if math.dist(a, b) > .3: bedded(m, a, b)
         c = q.mean(0); m.lathe('ashlar', (*c, top-.12), [(.30, 0), (.22, .22), (.12, .30), (.24, .46), (.24, .62), (.02, .84)], 6, .85)
     return top
 
@@ -189,7 +194,11 @@ def gallery(m, a, u, n, s0, s1, H):
     boards(m, P(s0-.15, -.4, 0), u, n, s1-s0+.3, d+.45, w+.15, .27, seed=8); [trunk(m, P(s0-.3, x, z), P(s1+.3, x, z), .065, .055, .85) for x, z in ((d+.03, w+2.2), (-.75, w+2.95), (d+.08, w+1.02))]
     for i, (p, q) in enumerate(zip(S, S[1:])): canes(m, P(p+.05, d+.10, 0)[:2], P(q-.05, d+.10, 0)[:2], w-.18, (1.35, 1.95, 1.2, 1.7)[i], (1.35, 1.85, 1.3, 1.55)[i], seed=i, ragged=.07, ties=(.18, .82))
     canes(m, P(s0-.08, -.35, 0)[:2], P(s0-.08, d, 0)[:2], w, 1.45, seed=7, ties=(.5,)); canes(m, P(s1+.08, d, 0)[:2], P(s1+.08, -.35, 0)[:2], w, 1.45, seed=8, ties=(.5,))
-    q = np.array([P(s0-.1, d+.05, 0)[:2], P(s1+.1, d+.05, 0)[:2], P(s1+.1, -.95, 0)[:2], P(s0-.1, -.95, 0)[:2]]); thatched(m, q, w+2.05, lambda x: 1.75*math.sin(min(x/1.65, 1)*1.45)**.95, .55, (), .62, .62, .13, seed=4); m.solid([*(a+u*(s0+s1)/2+n*.45), w], (s1-s0, 1.9, .3), math.atan2(u[1], u[0]))
+    q = np.array([P(s0-.1, d+.05, 0)[:2], P(s1+.1, d+.05, 0)[:2], P(s1+.1, -.95, 0)[:2], P(s0-.1, -.95, 0)[:2]]); thatched(m, q, w+2.05, lambda x: 1.75*math.sin(min(x/1.65, 1)*1.45)**.95, .55, (1, 3), .62, .62, .13, seed=4); m.solid([*(a+u*(s0+s1)/2+n*.45), w], (s1-s0, 1.9, .3), math.atan2(u[1], u[0]))
+    from fittings import REED; rv = lambda k: REED.v('mat', .04+.9*min(max(k, 0), 1.75)/1.75)
+    for s in (s0+.02, s1-.02):          # the ends closed with a plaited panel under the straw
+        E = np.linspace(-.95, d+.05, 9); hz = [max(0., 1.75*math.sin(max(0., min(min(e+.95, d+.05-e)/1.65, 1))*1.45)**.95-.03) for e in E]
+        for i in range(8): q_ = [P(s, E[i], w+2.0), P(s, E[i+1], w+2.0), P(s, E[i+1], w+2.05+hz[i+1]), P(s, E[i], w+2.05+hz[i])]; uv = [(E[i]/2, rv(0)), (E[i+1]/2, rv(0)), (E[i+1]/2, rv(hz[i+1])), (E[i]/2, rv(hz[i]))]; [m.quad('reed', *q_[::o], uv[::o], .8) for o in (1, -1)]
 
 
 def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
@@ -200,4 +209,8 @@ def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
         for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('spar', under[i], under[j], q[j], q[i], None, .8)
     for s in np.linspace(s0+.1, s1-.1, N):
         m.box('ashlar', P(s, d, -.1), (.42, .42, .34), y, .85, .85, 'b'); trunk(m, P(s, d, .2), P(s, d, lo-.02), .10, .09, .9, bend=.02); beam(m, P(s, 0, hi-.32), P(s, d+.3, lo-.18), .11, .14, .75); bind(m, P(s, d, lo-.22), (0, 0, 1), .22, 4, .018); m.solid(P(s, d, lo/2), (.25, .25, lo), 0.)
+    for s, g in ((s, g) for s in np.linspace(s0+.1, s1-.1, N) for g in (-1, 1)):          # knee braces, and a stone built into the wall where there is one
+        if s0-.05 < s+g*.62 < s1+.05: beam(m, P(s, d, lo-.80), P(s+g*.62, d, lo-.17), .085, .085, .78)
+    if N == 2: [m.box('ashlar', P(s, d, lo-.52), (.36, .34, .36), y, .85, 1.12, '') for s in (s0-.12, s1+.12)]
+    if mat == 'tile': [beam(m, P(s, d-.35, lo+.02), P(s, d+.52, lo-.30), .08, .10, .82) for s in np.arange(s0+.15, s1, .47)]
     trunk(m, P(s0-.35, d, lo-.1), P(s1+.35, d, lo-.1), .09, .08, .85)

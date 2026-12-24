@@ -1,0 +1,1536 @@
+{
+ "ARGFtmRoomArmsArches": {
+  "edid": "ARGFtmRoomArmsArches",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsArches.nif",
+  "obnd": [
+   -35,
+   -163,
+   -3,
+   35,
+   163,
+   156
+  ]
+ },
+ "ARGFtmRoomArmsDoors": {
+  "edid": "ARGFtmRoomArmsDoors",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsDoors.nif",
+  "obnd": [
+   -291,
+   -237,
+   -3,
+   292,
+   -194,
+   180
+  ]
+ },
+ "ARGFtmRoomArmsHall": {
+  "edid": "ARGFtmRoomArmsHall",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsHall.nif",
+  "obnd": [
+   -400,
+   -208,
+   174,
+   -35,
+   208,
+   211
+  ]
+ },
+ "ARGFtmRoomArmsHallBoards": {
+  "edid": "ARGFtmRoomArmsHallBoards",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsHallBoards.nif",
+  "obnd": [
+   -395,
+   -206,
+   226,
+   -35,
+   206,
+   232
+  ]
+ },
+ "ARGFtmRoomArmsHallFloor": {
+  "edid": "ARGFtmRoomArmsHallFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsHallFloor.nif",
+  "obnd": [
+   -395,
+   -206,
+   -3,
+   -35,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomArmsHallWalls": {
+  "edid": "ARGFtmRoomArmsHallWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsHallWalls.nif",
+  "obnd": [
+   -395,
+   -206,
+   0,
+   -35,
+   206,
+   210
+  ]
+ },
+ "ARGFtmRoomArmsHallWindows": {
+  "edid": "ARGFtmRoomArmsHallWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsHallWindows.nif",
+  "obnd": [
+   -398,
+   -246,
+   52,
+   -37,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomArmsLamps": {
+  "edid": "ARGFtmRoomArmsLamps",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsLamps.nif",
+  "obnd": [
+   -179,
+   -114,
+   141,
+   226,
+   114,
+   400
+  ]
+ },
+ "ARGFtmRoomArmsLoftWalls": {
+  "edid": "ARGFtmRoomArmsLoftWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsLoftWalls.nif",
+  "obnd": [
+   -395,
+   -206,
+   231,
+   -35,
+   206,
+   511
+  ]
+ },
+ "ARGFtmRoomArmsLoftWindows": {
+  "edid": "ARGFtmRoomArmsLoftWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsLoftWindows.nif",
+  "obnd": [
+   -386,
+   -239,
+   260,
+   -48,
+   -198,
+   405
+  ]
+ },
+ "ARGFtmRoomArmsMending": {
+  "edid": "ARGFtmRoomArmsMending",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsMending.nif",
+  "obnd": [
+   223,
+   8,
+   193,
+   401,
+   198,
+   246
+  ]
+ },
+ "ARGFtmRoomArmsRail": {
+  "edid": "ARGFtmRoomArmsRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsRail.nif",
+  "obnd": [
+   -398,
+   -57,
+   231,
+   -314,
+   140,
+   305
+  ]
+ },
+ "ARGFtmRoomArmsRoof": {
+  "edid": "ARGFtmRoomArmsRoof",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsRoof.nif",
+  "obnd": [
+   -395,
+   -210,
+   231,
+   -35,
+   210,
+   511
+  ]
+ },
+ "ARGFtmRoomArmsStair": {
+  "edid": "ARGFtmRoomArmsStair",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsStair.nif",
+  "obnd": [
+   -393,
+   -124,
+   -6,
+   -321,
+   139,
+   295
+  ]
+ },
+ "ARGFtmRoomArmsVaultFloor": {
+  "edid": "ARGFtmRoomArmsVaultFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultFloor.nif",
+  "obnd": [
+   35,
+   -206,
+   -3,
+   395,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomArmsVaultPiers": {
+  "edid": "ARGFtmRoomArmsVaultPiers",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultPiers.nif",
+  "obnd": [
+   28,
+   -212,
+   0,
+   402,
+   212,
+   103
+  ]
+ },
+ "ARGFtmRoomArmsVaultRibs": {
+  "edid": "ARGFtmRoomArmsVaultRibs",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultRibs.nif",
+  "obnd": [
+   31,
+   -212,
+   100,
+   399,
+   212,
+   225
+  ]
+ },
+ "ARGFtmRoomArmsVaultWalls": {
+  "edid": "ARGFtmRoomArmsVaultWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   0,
+   395,
+   206,
+   227
+  ]
+ },
+ "ARGFtmRoomArmsVaultWeb": {
+  "edid": "ARGFtmRoomArmsVaultWeb",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultWeb.nif",
+  "obnd": [
+   35,
+   -206,
+   101,
+   395,
+   206,
+   224
+  ]
+ },
+ "ARGFtmRoomArmsVaultWindows": {
+  "edid": "ARGFtmRoomArmsVaultWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsVaultWindows.nif",
+  "obnd": [
+   37,
+   -246,
+   52,
+   398,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomBarracksArches": {
+  "edid": "ARGFtmRoomBarracksArches",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksArches.nif",
+  "obnd": [
+   -35,
+   -163,
+   -3,
+   35,
+   163,
+   156
+  ]
+ },
+ "ARGFtmRoomBarracksDoors": {
+  "edid": "ARGFtmRoomBarracksDoors",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksDoors.nif",
+  "obnd": [
+   -345,
+   -237,
+   -3,
+   345,
+   -194,
+   180
+  ]
+ },
+ "ARGFtmRoomBarracksHall": {
+  "edid": "ARGFtmRoomBarracksHall",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksHall.nif",
+  "obnd": [
+   -505,
+   -208,
+   174,
+   -35,
+   208,
+   211
+  ]
+ },
+ "ARGFtmRoomBarracksHallBoards": {
+  "edid": "ARGFtmRoomBarracksHallBoards",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksHallBoards.nif",
+  "obnd": [
+   -500,
+   -206,
+   227,
+   -35,
+   206,
+   232
+  ]
+ },
+ "ARGFtmRoomBarracksHallFloor": {
+  "edid": "ARGFtmRoomBarracksHallFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksHallFloor.nif",
+  "obnd": [
+   -500,
+   -206,
+   -3,
+   -35,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomBarracksHallWalls": {
+  "edid": "ARGFtmRoomBarracksHallWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksHallWalls.nif",
+  "obnd": [
+   -500,
+   -206,
+   0,
+   -35,
+   206,
+   210
+  ]
+ },
+ "ARGFtmRoomBarracksHallWindows": {
+  "edid": "ARGFtmRoomBarracksHallWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksHallWindows.nif",
+  "obnd": [
+   -496,
+   -246,
+   52,
+   -42,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomBarracksLamps": {
+  "edid": "ARGFtmRoomBarracksLamps",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksLamps.nif",
+  "obnd": [
+   -242,
+   -114,
+   142,
+   278,
+   114,
+   400
+  ]
+ },
+ "ARGFtmRoomBarracksLoftWalls": {
+  "edid": "ARGFtmRoomBarracksLoftWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksLoftWalls.nif",
+  "obnd": [
+   -500,
+   -206,
+   231,
+   -35,
+   206,
+   511
+  ]
+ },
+ "ARGFtmRoomBarracksLoftWindows": {
+  "edid": "ARGFtmRoomBarracksLoftWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksLoftWindows.nif",
+  "obnd": [
+   -488,
+   -239,
+   260,
+   -51,
+   -198,
+   405
+  ]
+ },
+ "ARGFtmRoomBarracksMending": {
+  "edid": "ARGFtmRoomBarracksMending",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksMending.nif",
+  "obnd": [
+   278,
+   8,
+   193,
+   505,
+   198,
+   246
+  ]
+ },
+ "ARGFtmRoomBarracksRail": {
+  "edid": "ARGFtmRoomBarracksRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksRail.nif",
+  "obnd": [
+   -503,
+   -57,
+   231,
+   -419,
+   140,
+   305
+  ]
+ },
+ "ARGFtmRoomBarracksRoof": {
+  "edid": "ARGFtmRoomBarracksRoof",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksRoof.nif",
+  "obnd": [
+   -500,
+   -210,
+   231,
+   -35,
+   210,
+   511
+  ]
+ },
+ "ARGFtmRoomBarracksStair": {
+  "edid": "ARGFtmRoomBarracksStair",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksStair.nif",
+  "obnd": [
+   -498,
+   -124,
+   -6,
+   -426,
+   139,
+   295
+  ]
+ },
+ "ARGFtmRoomBarracksVaultFloor": {
+  "edid": "ARGFtmRoomBarracksVaultFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultFloor.nif",
+  "obnd": [
+   35,
+   -206,
+   -3,
+   500,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomBarracksVaultPiers": {
+  "edid": "ARGFtmRoomBarracksVaultPiers",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultPiers.nif",
+  "obnd": [
+   28,
+   -212,
+   0,
+   507,
+   212,
+   103
+  ]
+ },
+ "ARGFtmRoomBarracksVaultRibs": {
+  "edid": "ARGFtmRoomBarracksVaultRibs",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultRibs.nif",
+  "obnd": [
+   32,
+   -213,
+   99,
+   503,
+   213,
+   225
+  ]
+ },
+ "ARGFtmRoomBarracksVaultWalls": {
+  "edid": "ARGFtmRoomBarracksVaultWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   0,
+   500,
+   206,
+   227
+  ]
+ },
+ "ARGFtmRoomBarracksVaultWeb": {
+  "edid": "ARGFtmRoomBarracksVaultWeb",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultWeb.nif",
+  "obnd": [
+   35,
+   -206,
+   101,
+   500,
+   206,
+   224
+  ]
+ },
+ "ARGFtmRoomBarracksVaultWindows": {
+  "edid": "ARGFtmRoomBarracksVaultWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksVaultWindows.nif",
+  "obnd": [
+   43,
+   -246,
+   52,
+   496,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomBondArches": {
+  "edid": "ARGFtmRoomBondArches",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondArches.nif",
+  "obnd": [
+   -35,
+   -163,
+   -3,
+   35,
+   -43,
+   156
+  ]
+ },
+ "ARGFtmRoomBondCageBars": {
+  "edid": "ARGFtmRoomBondCageBars",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCageBars.nif",
+  "obnd": [
+   31,
+   65,
+   0,
+   217,
+   209,
+   154
+  ]
+ },
+ "ARGFtmRoomBondCellBars": {
+  "edid": "ARGFtmRoomBondCellBars",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCellBars.nif",
+  "obnd": [
+   -503,
+   2,
+   0,
+   -31,
+   14,
+   154
+  ]
+ },
+ "ARGFtmRoomBondCellWall": {
+  "edid": "ARGFtmRoomBondCellWall",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCellWall.nif",
+  "obnd": [
+   -279,
+   11,
+   0,
+   -256,
+   206,
+   137
+  ]
+ },
+ "ARGFtmRoomBondDoors": {
+  "edid": "ARGFtmRoomBondDoors",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondDoors.nif",
+  "obnd": [
+   -345,
+   -237,
+   -3,
+   345,
+   -194,
+   180
+  ]
+ },
+ "ARGFtmRoomBondHall": {
+  "edid": "ARGFtmRoomBondHall",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondHall.nif",
+  "obnd": [
+   35,
+   -208,
+   174,
+   500,
+   208,
+   211
+  ]
+ },
+ "ARGFtmRoomBondHallBoards": {
+  "edid": "ARGFtmRoomBondHallBoards",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondHallBoards.nif",
+  "obnd": [
+   35,
+   -206,
+   226,
+   500,
+   206,
+   232
+  ]
+ },
+ "ARGFtmRoomBondHallFloor": {
+  "edid": "ARGFtmRoomBondHallFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondHallFloor.nif",
+  "obnd": [
+   35,
+   -206,
+   -3,
+   500,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomBondHallWalls": {
+  "edid": "ARGFtmRoomBondHallWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondHallWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   0,
+   500,
+   206,
+   210
+  ]
+ },
+ "ARGFtmRoomBondHallWindows": {
+  "edid": "ARGFtmRoomBondHallWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondHallWindows.nif",
+  "obnd": [
+   43,
+   -246,
+   52,
+   496,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomBondLamps": {
+  "edid": "ARGFtmRoomBondLamps",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondLamps.nif",
+  "obnd": [
+   -403,
+   -114,
+   142,
+   242,
+   77,
+   400
+  ]
+ },
+ "ARGFtmRoomBondLoftWalls": {
+  "edid": "ARGFtmRoomBondLoftWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondLoftWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   231,
+   500,
+   206,
+   511
+  ]
+ },
+ "ARGFtmRoomBondLoftWindows": {
+  "edid": "ARGFtmRoomBondLoftWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondLoftWindows.nif",
+  "obnd": [
+   50,
+   -239,
+   260,
+   489,
+   -198,
+   405
+  ]
+ },
+ "ARGFtmRoomBondMending": {
+  "edid": "ARGFtmRoomBondMending",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondMending.nif",
+  "obnd": [
+   -257,
+   8,
+   193,
+   -30,
+   198,
+   246
+  ]
+ },
+ "ARGFtmRoomBondRail": {
+  "edid": "ARGFtmRoomBondRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondRail.nif",
+  "obnd": [
+   419,
+   -57,
+   231,
+   503,
+   140,
+   305
+  ]
+ },
+ "ARGFtmRoomBondRoof": {
+  "edid": "ARGFtmRoomBondRoof",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondRoof.nif",
+  "obnd": [
+   35,
+   -210,
+   231,
+   500,
+   210,
+   511
+  ]
+ },
+ "ARGFtmRoomBondStair": {
+  "edid": "ARGFtmRoomBondStair",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondStair.nif",
+  "obnd": [
+   426,
+   -124,
+   -6,
+   498,
+   139,
+   295
+  ]
+ },
+ "ARGFtmRoomBondVaultFloor": {
+  "edid": "ARGFtmRoomBondVaultFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultFloor.nif",
+  "obnd": [
+   -500,
+   -206,
+   -3,
+   -35,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomBondVaultPiers": {
+  "edid": "ARGFtmRoomBondVaultPiers",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultPiers.nif",
+  "obnd": [
+   -507,
+   -212,
+   0,
+   -28,
+   212,
+   103
+  ]
+ },
+ "ARGFtmRoomBondVaultRibs": {
+  "edid": "ARGFtmRoomBondVaultRibs",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultRibs.nif",
+  "obnd": [
+   -503,
+   -213,
+   99,
+   -32,
+   213,
+   225
+  ]
+ },
+ "ARGFtmRoomBondVaultWalls": {
+  "edid": "ARGFtmRoomBondVaultWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultWalls.nif",
+  "obnd": [
+   -500,
+   -206,
+   0,
+   -35,
+   206,
+   227
+  ]
+ },
+ "ARGFtmRoomBondVaultWeb": {
+  "edid": "ARGFtmRoomBondVaultWeb",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultWeb.nif",
+  "obnd": [
+   -500,
+   -206,
+   101,
+   -35,
+   206,
+   224
+  ]
+ },
+ "ARGFtmRoomBondVaultWindows": {
+  "edid": "ARGFtmRoomBondVaultWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondVaultWindows.nif",
+  "obnd": [
+   -496,
+   -246,
+   52,
+   -42,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomCaptainArches": {
+  "edid": "ARGFtmRoomCaptainArches",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainArches.nif",
+  "obnd": [
+   -35,
+   -163,
+   -3,
+   35,
+   163,
+   156
+  ]
+ },
+ "ARGFtmRoomCaptainDoors": {
+  "edid": "ARGFtmRoomCaptainDoors",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainDoors.nif",
+  "obnd": [
+   -291,
+   -237,
+   -3,
+   292,
+   -194,
+   180
+  ]
+ },
+ "ARGFtmRoomCaptainGateCeiling": {
+  "edid": "ARGFtmRoomCaptainGateCeiling",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateCeiling.nif",
+  "obnd": [
+   493,
+   -240,
+   484,
+   728,
+   352,
+   521
+  ]
+ },
+ "ARGFtmRoomCaptainGateCeilingBoards": {
+  "edid": "ARGFtmRoomCaptainGateCeilingBoards",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateCeilingBoards.nif",
+  "obnd": [
+   493,
+   -238,
+   530,
+   728,
+   350,
+   536
+  ]
+ },
+ "ARGFtmRoomCaptainGateDoor": {
+  "edid": "ARGFtmRoomCaptainGateDoor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateDoor.nif",
+  "obnd": [
+   486,
+   -269,
+   344,
+   627,
+   -226,
+   519
+  ]
+ },
+ "ARGFtmRoomCaptainGateFloor": {
+  "edid": "ARGFtmRoomCaptainGateFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateFloor.nif",
+  "obnd": [
+   493,
+   -238,
+   344,
+   728,
+   350,
+   356
+  ]
+ },
+ "ARGFtmRoomCaptainGateWalls": {
+  "edid": "ARGFtmRoomCaptainGateWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateWalls.nif",
+  "obnd": [
+   493,
+   -239,
+   346,
+   729,
+   350,
+   518
+  ]
+ },
+ "ARGFtmRoomCaptainGateWindows": {
+  "edid": "ARGFtmRoomCaptainGateWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateWindows.nif",
+  "obnd": [
+   720,
+   -255,
+   382,
+   761,
+   354,
+   525
+  ]
+ },
+ "ARGFtmRoomCaptainHall": {
+  "edid": "ARGFtmRoomCaptainHall",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainHall.nif",
+  "obnd": [
+   35,
+   -208,
+   174,
+   395,
+   208,
+   211
+  ]
+ },
+ "ARGFtmRoomCaptainHallBoards": {
+  "edid": "ARGFtmRoomCaptainHallBoards",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainHallBoards.nif",
+  "obnd": [
+   35,
+   -206,
+   226,
+   395,
+   206,
+   232
+  ]
+ },
+ "ARGFtmRoomCaptainHallFloor": {
+  "edid": "ARGFtmRoomCaptainHallFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainHallFloor.nif",
+  "obnd": [
+   35,
+   -206,
+   -3,
+   395,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomCaptainHallWalls": {
+  "edid": "ARGFtmRoomCaptainHallWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainHallWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   0,
+   395,
+   206,
+   210
+  ]
+ },
+ "ARGFtmRoomCaptainHallWindows": {
+  "edid": "ARGFtmRoomCaptainHallWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainHallWindows.nif",
+  "obnd": [
+   37,
+   -246,
+   52,
+   398,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomCaptainLamps": {
+  "edid": "ARGFtmRoomCaptainLamps",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainLamps.nif",
+  "obnd": [
+   -226,
+   -114,
+   142,
+   620,
+   114,
+   513
+  ]
+ },
+ "ARGFtmRoomCaptainLoftWalls": {
+  "edid": "ARGFtmRoomCaptainLoftWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainLoftWalls.nif",
+  "obnd": [
+   35,
+   -206,
+   231,
+   395,
+   206,
+   511
+  ]
+ },
+ "ARGFtmRoomCaptainLoftWay": {
+  "edid": "ARGFtmRoomCaptainLoftWay",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainLoftWay.nif",
+  "obnd": [
+   55,
+   202,
+   228,
+   172,
+   248,
+   395
+  ]
+ },
+ "ARGFtmRoomCaptainLoftWindows": {
+  "edid": "ARGFtmRoomCaptainLoftWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainLoftWindows.nif",
+  "obnd": [
+   47,
+   -239,
+   260,
+   387,
+   -198,
+   405
+  ]
+ },
+ "ARGFtmRoomCaptainMending": {
+  "edid": "ARGFtmRoomCaptainMending",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainMending.nif",
+  "obnd": [
+   -207,
+   8,
+   193,
+   -28,
+   198,
+   246
+  ]
+ },
+ "ARGFtmRoomCaptainPassage": {
+  "edid": "ARGFtmRoomCaptainPassage",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainPassage.nif",
+  "obnd": [
+   70,
+   245,
+   227,
+   501,
+   319,
+   511
+  ]
+ },
+ "ARGFtmRoomCaptainRail": {
+  "edid": "ARGFtmRoomCaptainRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainRail.nif",
+  "obnd": [
+   314,
+   -57,
+   231,
+   398,
+   140,
+   305
+  ]
+ },
+ "ARGFtmRoomCaptainRoof": {
+  "edid": "ARGFtmRoomCaptainRoof",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainRoof.nif",
+  "obnd": [
+   35,
+   -210,
+   231,
+   395,
+   210,
+   511
+  ]
+ },
+ "ARGFtmRoomCaptainStair": {
+  "edid": "ARGFtmRoomCaptainStair",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainStair.nif",
+  "obnd": [
+   321,
+   -124,
+   -6,
+   393,
+   139,
+   295
+  ]
+ },
+ "ARGFtmRoomCaptainVaultFloor": {
+  "edid": "ARGFtmRoomCaptainVaultFloor",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultFloor.nif",
+  "obnd": [
+   -395,
+   -206,
+   -3,
+   -35,
+   206,
+   1
+  ]
+ },
+ "ARGFtmRoomCaptainVaultPiers": {
+  "edid": "ARGFtmRoomCaptainVaultPiers",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultPiers.nif",
+  "obnd": [
+   -402,
+   -212,
+   0,
+   -28,
+   212,
+   103
+  ]
+ },
+ "ARGFtmRoomCaptainVaultRibs": {
+  "edid": "ARGFtmRoomCaptainVaultRibs",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultRibs.nif",
+  "obnd": [
+   -399,
+   -212,
+   100,
+   -31,
+   212,
+   225
+  ]
+ },
+ "ARGFtmRoomCaptainVaultWalls": {
+  "edid": "ARGFtmRoomCaptainVaultWalls",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultWalls.nif",
+  "obnd": [
+   -395,
+   -206,
+   -1,
+   -35,
+   206,
+   227
+  ]
+ },
+ "ARGFtmRoomCaptainVaultWeb": {
+  "edid": "ARGFtmRoomCaptainVaultWeb",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultWeb.nif",
+  "obnd": [
+   -395,
+   -206,
+   101,
+   -35,
+   206,
+   224
+  ]
+ },
+ "ARGFtmRoomCaptainVaultWindows": {
+  "edid": "ARGFtmRoomCaptainVaultWindows",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainVaultWindows.nif",
+  "obnd": [
+   -398,
+   -246,
+   52,
+   -37,
+   -198,
+   204
+  ]
+ },
+ "ARGFtmRoomCellGate": {
+  "edid": "ARGFtmRoomCellGate",
+  "sig": "DOOR",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCellGate.nif",
+  "obnd": [
+   -3,
+   -3,
+   2,
+   68,
+   3,
+   139
+  ]
+ },
+ "ARGFtmRoomFortArmourCross": {
+  "edid": "ARGFtmRoomFortArmourCross",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortArmourCross.nif",
+  "obnd": [
+   -20,
+   -14,
+   0,
+   20,
+   14,
+   121
+  ]
+ },
+ "ARGFtmRoomFortBench": {
+  "edid": "ARGFtmRoomFortBench",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortBench.nif",
+  "obnd": [
+   -68,
+   -11,
+   -1,
+   67,
+   11,
+   32
+  ]
+ },
+ "ARGFtmRoomFortBunk": {
+  "edid": "ARGFtmRoomFortBunk",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortBunk.nif",
+  "obnd": [
+   -35,
+   -74,
+   0,
+   35,
+   75,
+   71
+  ]
+ },
+ "ARGFtmRoomFortBunkBone": {
+  "edid": "ARGFtmRoomFortBunkBone",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortBunkBone.nif",
+  "obnd": [
+   -35,
+   -74,
+   0,
+   35,
+   75,
+   71
+  ]
+ },
+ "ARGFtmRoomFortBunkRust": {
+  "edid": "ARGFtmRoomFortBunkRust",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortBunkRust.nif",
+  "obnd": [
+   -35,
+   -74,
+   0,
+   35,
+   75,
+   71
+  ]
+ },
+ "ARGFtmRoomFortChest": {
+  "edid": "ARGFtmRoomFortChest",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortChest.nif",
+  "obnd": [
+   -39,
+   -24,
+   0,
+   39,
+   20,
+   42
+  ]
+ },
+ "ARGFtmRoomFortDesk": {
+  "edid": "ARGFtmRoomFortDesk",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortDesk.nif",
+  "obnd": [
+   -52,
+   -25,
+   0,
+   52,
+   25,
+   81
+  ]
+ },
+ "ARGFtmRoomFortHanging": {
+  "edid": "ARGFtmRoomFortHanging",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHanging.nif",
+  "obnd": [
+   -53,
+   -5,
+   0,
+   53,
+   3,
+   122
+  ]
+ },
+ "ARGFtmRoomFortHookRail": {
+  "edid": "ARGFtmRoomFortHookRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHookRail.nif",
+  "obnd": [
+   -44,
+   -10,
+   7,
+   41,
+   4,
+   83
+  ]
+ },
+ "ARGFtmRoomFortHookRailRope": {
+  "edid": "ARGFtmRoomFortHookRailRope",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHookRailRope.nif",
+  "obnd": [
+   -41,
+   -9,
+   7,
+   46,
+   4,
+   83
+  ]
+ },
+ "ARGFtmRoomFortLocker": {
+  "edid": "ARGFtmRoomFortLocker",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortLocker.nif",
+  "obnd": [
+   -25,
+   -19,
+   0,
+   25,
+   18,
+   38
+  ]
+ },
+ "ARGFtmRoomFortMessTable": {
+  "edid": "ARGFtmRoomFortMessTable",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortMessTable.nif",
+  "obnd": [
+   -85,
+   -30,
+   -1,
+   85,
+   30,
+   58
+  ]
+ },
+ "ARGFtmRoomFortNestBox": {
+  "edid": "ARGFtmRoomFortNestBox",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortNestBox.nif",
+  "obnd": [
+   -41,
+   -28,
+   0,
+   40,
+   28,
+   24
+  ]
+ },
+ "ARGFtmRoomFortReedScreen": {
+  "edid": "ARGFtmRoomFortReedScreen",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortReedScreen.nif",
+  "obnd": [
+   -61,
+   -11,
+   0,
+   61,
+   11,
+   126
+  ]
+ },
+ "ARGFtmRoomFortRopeCrate": {
+  "edid": "ARGFtmRoomFortRopeCrate",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortRopeCrate.nif",
+  "obnd": [
+   -31,
+   -30,
+   0,
+   31,
+   29,
+   56
+  ]
+ },
+ "ARGFtmRoomFortRushMat": {
+  "edid": "ARGFtmRoomFortRushMat",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortRushMat.nif",
+  "obnd": [
+   -71,
+   -35,
+   0,
+   71,
+   35,
+   3
+  ]
+ },
+ "ARGFtmRoomFortShelves": {
+  "edid": "ARGFtmRoomFortShelves",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortShelves.nif",
+  "obnd": [
+   -54,
+   -17,
+   0,
+   54,
+   15,
+   132
+  ]
+ },
+ "ARGFtmRoomFortSideTable": {
+  "edid": "ARGFtmRoomFortSideTable",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortSideTable.nif",
+  "obnd": [
+   -40,
+   -22,
+   -1,
+   39,
+   22,
+   56
+  ]
+ },
+ "ARGFtmRoomFortStool": {
+  "edid": "ARGFtmRoomFortStool",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortStool.nif",
+  "obnd": [
+   -14,
+   -14,
+   -1,
+   14,
+   14,
+   32
+  ]
+ },
+ "ARGFtmRoomFortWallShelf": {
+  "edid": "ARGFtmRoomFortWallShelf",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortWallShelf.nif",
+  "obnd": [
+   -47,
+   -9,
+   0,
+   46,
+   10,
+   22
+  ]
+ },
+ "ARGFtmRoomFortWorkbench": {
+  "edid": "ARGFtmRoomFortWorkbench",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortWorkbench.nif",
+  "obnd": [
+   -61,
+   -39,
+   -1,
+   61,
+   25,
+   75
+  ]
+ },
+ "ARGFtmRoomIssueCounter": {
+  "edid": "ARGFtmRoomIssueCounter",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomIssueCounter.nif",
+  "obnd": [
+   -95,
+   -26,
+   0,
+   95,
+   26,
+   68
+  ]
+ },
+ "ARGFtmRoomIssueSpearRack": {
+  "edid": "ARGFtmRoomIssueSpearRack",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomIssueSpearRack.nif",
+  "obnd": [
+   -46,
+   -12,
+   0,
+   46,
+   10,
+   156
+  ]
+ },
+ "ARGFtmRoomIssueSwordRack": {
+  "edid": "ARGFtmRoomIssueSwordRack",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomIssueSwordRack.nif",
+  "obnd": [
+   -63,
+   -11,
+   0,
+   63,
+   10,
+   135
+  ]
+ },
+ "ARGFtmRoomLeaf": {
+  "edid": "ARGFtmRoomLeaf",
+  "sig": "DOOR",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomLeaf.nif",
+  "obnd": [
+   -44,
+   -12,
+   1,
+   44,
+   0,
+   154
+  ]
+ },
+ "ARGFtmRoomShieldBoard": {
+  "edid": "ARGFtmRoomShieldBoard",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomShieldBoard.nif",
+  "obnd": [
+   -60,
+   -9,
+   8,
+   60,
+   5,
+   62
+  ]
+ }
+}

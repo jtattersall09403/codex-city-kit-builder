@@ -2,7 +2,7 @@
 
     python export.py [--models]      records to cities/fort-thornmoth/draft; with --models NIF and DDS to work/Thornmoth/Data
 """
-import argparse, hashlib, json, math, shutil, time
+import argparse, hashlib, json, math, pickle, shutil, time
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -50,7 +50,8 @@ def eyes():
 def one_sided(p):
     """Every surface faces whoever can see it; what nobody can see is left out."""
     ground = mesh.Mesh(); ground.parts['earth'] = [tuple(v) for v in hill.landmesh().parts['land']]; own = p.refs; p.pieces['_Earth'] = ground; p.refs = own+[('_Earth', (0, 0, 0), 0., 1., 'fort')]          # the hill hides the backs of its rocks
-    t = time.time(); T = faces.world(p.pieces, p.refs, NO)[0]; E = faces.outside(T, eyes()); a = faces.repair(p.pieces, p.refs, E, NO); b = faces.mend(p.pieces, p.refs, E, NO); p.refs = own; del p.pieces['_Earth']; n = sum(p.pieces[r[0]].count for r in p.refs); g = unseen.drop(p.pieces, p.refs, hill.height, skip=('leaf',)); print('faces turned', a, b, 'left out', n-sum(p.pieces[r[0]].count for r in p.refs), round(time.time()-t, 1), 's'); return E
+    whole = {k: v for k, v in p.pieces.items() if k.startswith('Fallen')}; whole = pickle.dumps(whole)          # a carved stone is closed: it keeps every face
+    t = time.time(); T = faces.world(p.pieces, p.refs, NO)[0]; E = faces.outside(T, eyes()); a = faces.repair(p.pieces, p.refs, E, NO); b = faces.mend(p.pieces, p.refs, E, NO); p.refs = own; del p.pieces['_Earth']; n = sum(p.pieces[r[0]].count for r in p.refs); g = unseen.drop(p.pieces, p.refs, hill.height, skip=('leaf',)); p.pieces.update(pickle.loads(whole)); print('faces turned', a, b, 'left out', n-sum(p.pieces[r[0]].count for r in p.refs), round(time.time()-t, 1), 's'); return E
 
 
 ENTRY = {'MothCaptain.gate.door': ('MothCaptain', 'MothCaptain.gate')}
