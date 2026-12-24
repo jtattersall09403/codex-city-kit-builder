@@ -208,7 +208,7 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             L = np.hypot(*(b-a)); v_ = (b-a)/L; w_ = np.array([v_[1], -v_[0]]); l_ = np.hypot(*(p[j]-p[i]))
             for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
                 q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
-            ts = [0, .5, 1] if lift and L > 3 else [0, 1]
+            ts = [0, 1]          # the slope's edge runs straight from corner to corner, so the boards under it do too
             for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
                 qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)
             for u, v in zip(ts, ts[1:]):
@@ -219,12 +219,12 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
     return z+section(R), R
 
 
-def ridges(poly, gables, over, section, z):
-    """Ridge and hip lines of a roof as 3D segments, for caps."""
+def ridges(poly, gables, over, section, z, bands=None):
+    """Ridge and hip lines of a roof as 3D segments, for caps. Give roof()'s own bands where the section curves, so the cap bends with the slope."""
     p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); seg = {}
-    for i, q, d in planes(o, gables, (0., 1e3)):
+    for i, q, d in planes(o, gables, bands or (0., 1e3)):
         for a in range(len(q)):
             b = (a+1) % len(q)
             if d[a] < .02 and d[b] < .02: continue
-            key = tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])); seg.setdefault(key, []).append((q[a], d[a], q[b], d[b]))
-    return [([*v[0][0], z+section(v[0][1])], [*v[0][2], z+section(v[0][3])]) for v in seg.values() if len(v) > 1]
+            key = tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])); seg.setdefault(key, []).append((q[a], d[a], q[b], d[b], i))
+    return [([*v[0][0], z+section(v[0][1])], [*v[0][2], z+section(v[0][3])]) for v in seg.values() if len({w[4] for w in v}) > 1]

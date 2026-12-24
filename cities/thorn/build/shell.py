@@ -410,8 +410,8 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     else: rise = min(2.6, R*.8); sec = lambda d: rise*math.sqrt(max(0, 1-(1-min(d/R, 1))**2)); roof(m, Q, top, sec, 'glaze', over, gables, (0., R*.08, R*.3, R*.6, R+1), 0., .2, 'trim', wall='plaster')
     if coarse: return
     if kind in ('gable', 'hip'):
-        for a, b in ridges(Q, gables, over, sec, top):
-            if math.dist(a, b) > .6: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
+        for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
+            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
     if kind == 'barrel':          # a glazed ridge between two spires
         for a, b in ridges(Q, gables, over, sec, top):

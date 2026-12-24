@@ -188,6 +188,13 @@ def yard():
 
 
 # ------------------------------------------------------------------ the fort
+def banners():
+    """Where the garrison's own banner hangs, two at each gate of the fort: the top of the cloth, its turn and its size. The game's piece, never a mark of ours."""
+    C = np.array([(-265., -55.), (-225., -55.), (-225., -15.), (-265., -15.)]); out = []
+    for i in (1, 3): u = (C[(i+1) % 4]-C[i])/40.; n = np.array([u[1], -u[0]]); out += [dict(at=(*(C[i]+u*(20+g*3.7)+n*1.17), FORT_Z+5.9), yaw=math.atan2(u[1], u[0]), size=[1., 3.]) for g in (-1, 1)]
+    return out
+
+
 def fort():
     """Four square towers, battlemented rubble wall, east and west gates and the jetty postern."""
     m = Mesh(); z = FORT_Z; hang = []; X0, Y0, X1, Y1 = -265., -55., -225., -15.; H = 6.2; T = 1.8; R = Mesh()
@@ -209,8 +216,7 @@ def fort():
         for s, wd, h in outs: m.solid([*(a+u*s-n*T/2), z+(h+H)/2], (wd, T, H-h), y)
         if i in gate:
             for g in (-1, 1):
-                q = a+u*(20+g*3.7)+n*.3; m.box('rubble', [*q, foot], (1.7, 1.6, H+3.5+.9), y, .9, .9, 'b'); m.solid([*q, z+2], (1.6, 1.5, 9), y); o = F.at(20+g*3.7, 6.4, 1.02); w_ = np.array([*u, 0])*.5
-                m.quad('cloth', o-w_, o+w_, o+w_+[0, 0, 3.], o-w_+[0, 0, 3.], cell(CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)])); hang.append(dict(piece='FireBowl', at=np.array([*(a+u*(20+g*3.0)+n*2.2), z]), yaw=0.))
+                q = a+u*(20+g*3.7)+n*.3; m.box('rubble', [*q, foot], (1.7, 1.6, H+3.5+.9), y, .9, .9, 'b'); m.solid([*q, z+2], (1.6, 1.5, 9), y); hang.append(dict(piece='FireBowl', at=np.array([*(a+u*(20+g*3.0)+n*2.2), z]), yaw=0.))
             hang.append(dict(piece='GateLeaves', at=np.array([*(a+u*20-n*1.2), z+.02]), yaw=y, door=f'Fort{gate[i][0]}'))
     m2 = Mesh()
     for i, (x, y) in enumerate(C+np.array([(1.6, 1.6), (-1.6, 1.6), (-1.6, -1.6), (1.6, -1.6)])):

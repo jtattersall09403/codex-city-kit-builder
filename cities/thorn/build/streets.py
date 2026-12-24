@@ -31,7 +31,7 @@ def polys(f):
     return unary_union(out) if out else Polygon()
 
 
-def parts(g): return [p for p in sh.get_parts(g) if p.geom_type == 'Polygon' and p.area > .02]
+def parts(g, least=.02): return [p for p in sh.get_parts(g) if p.geom_type == 'Polygon' and p.area > least]
 
 
 def floor(m, g, mat, z, cellsize=3., tint=1., uvrot=0.):
@@ -64,12 +64,12 @@ def shade(P):
 
 
 def steps(m, g, mat='setts', rise=RISE, z=G):
-    """Risers follow the contours of the ground, so a lane can bend while it climbs."""
-    a, b, c, d = g.bounds; h = .4; xs = np.arange(a-1, c+1+h, h); ys = np.arange(b-1, d+1+h, h); X, Y = np.meshgrid(xs, ys); Z = z(X, Y)
+    """Risers follow the contours of the ground, so a lane can bend while it climbs. The ground is read on one grid for the whole city, so two squares of paving agree on their steps."""
+    a, b, c, d = g.bounds; h = .4; xs = np.arange(math.floor((a-1)/h), (c+1)/h+1)*h; ys = np.arange(math.floor((b-1)/h), (d+1)/h+1)*h; X, Y = np.meshgrid(xs, ys); Z = z(X, Y)
     gen = contourpy.contour_generator(xs, ys, Z, fill_type='OuterOffset'); lo, hi = math.floor(Z.min()/rise), math.ceil(Z.max()/rise)
     for k in range(lo, hi+1):
         band = polys(gen.filled(k*rise, (k+1.35)*rise)) & g
-        for p in parts(band.simplify(.07)):
+        for p in parts(band.simplify(.07), .004):
             p = sh.orient_polygons(p); r = [np.array(q.coords)[:-1, :2] for q in (p.exterior, *p.interiors)]; flat = np.concatenate(r); t = tri2(r); top = (k+1)*rise
             P = np.column_stack((flat, np.full(len(flat), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
             # A tread is one to three long stones: along the stair by its own axis, from worn front edge to back by the slope.
@@ -77,9 +77,9 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
             if w < 1.3:
                 n_ = max(1, round(np.ptp(run)/2.1)); cut = np.linspace(run.min(), run.max(), n_+1); o = flat.mean(0); y = np.array([-ax[1], ax[0]]); far_ = np.abs(d_ @ y).max()+1          # each stone by its own axis, so the grain runs true round a bend
                 for u0, u1 in zip(cut, cut[1:]):
-                    for s_ in parts(p & Polygon([o+ax*u+y*v for u, v in ((u0, -far_), (u1, -far_), (u1, far_), (u0, far_))])) if n_ > 1 else [p]:
+                    for s_ in parts(p & Polygon([o+ax*u+y*v for u, v in ((u0, -far_), (u1, -far_), (u1, far_), (u0, far_))]), .0005) if n_ > 1 else [p]:          # a thin stone left out is a hole in the step
                         s_ = sh.orient_polygons(s_); rr = [np.array(q.coords)[:-1, :2] for q in (s_.exterior, *s_.interiors)]; F_ = np.concatenate(rr)
-                        if len(F_) < 3 or s_.area < .004: continue
+                        if len(F_) < 3: continue
                         t = tri2(rr); P = np.column_stack((F_, np.full(len(F_), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t); D_ = F_-F_.mean(0); A = np.linalg.eigh(D_.T @ D_)[1][:, 1]; A = A*(1 if A @ ax > 0 else -1); B_ = D_ @ [-A[1], A[0]]; f_ = np.clip((z(*F_.T)-k*rise)/rise, 0, 1); B_ = B_ if np.sum(B_*(f_-f_.mean())) >= 0 else -B_; v = COPE+.004+(B_-B_.min())/max(np.ptp(B_), .47)*.110
                         own = math.sin(k*12.99+u0*7.3)*43.7; own -= math.floor(own); m.tris('trim', P[t], np.stack([D_ @ A/4+(k*.377+u0*.61) % 1, v], -1)[t], (np.ones((len(P), 3))*np.array([1., .985+.03*own, .95+.09*own])*(shade(P)*(1.12-.34*f_)*(.80+.34*own))[:, None])[t])          # no two stones off one bed
             else: m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
@@ -87,8 +87,8 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
                 Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
                 for u in np.flatnonzero(low & ((Zo < top+.2*rise) | shut)):          # every edge but the one under the next tread; leaning walls stand clear of a step, so it closes there too
-                    foot = min(top-rise, Zo[u])-.12
-                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_, b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], [.42, .42, .92, .92] if tile else [.42, .42, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
+                    foot = min(top-rise, Zo[u])-.12; deep = foot if k % 6 == 3 and not shut[u] else foot-rise; dim = max(.80-.38*(top-deep)/(top-foot), .08)          # one step deeper than the tread before it, which may have been too thin to lay
+                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_+.044-.044*(top-deep)/(top-foot), b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], deep], [*e[u], deep], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], [.42, .42, .92, .92] if tile else [dim, dim, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
 
 
 def cliffs(u, over=1.5):
@@ -103,7 +103,7 @@ def bank(m, g, cell=.5, stairs=None):
     k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds
     for x in np.arange(math.floor(a/cell)*cell, c, cell):
         for y in np.arange(math.floor(b/cell)*cell, d, cell):
-            for p in parts(g & box(x, y, x+cell, y+cell)):
+            for p in parts(g & box(x, y, x+cell, y+cell), .004):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
                 w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
@@ -181,6 +181,11 @@ def ascent():
     return m, hang
 
 
+def closed(u, others, narrow=.32):
+    """A strip narrower than a foot that no street claims is a slit in the steps: it is paved, but never over another paving."""
+    return u | u.buffer(narrow/2, join_style=2).buffer(-narrow/2, join_style=2).difference(others)
+
+
 def split_cells(g, size=29.257):
     """Half a game cell: one paving piece never spans more than that."""
     a, b, c, d = g.bounds
@@ -206,14 +211,16 @@ def build():
     thin = unary_union([q for q in parts(fall.difference(fall.buffer(-.45).buffer(.55)).buffer(.01)) if q.area > .01]); flights = []
     for mat, gs in groups.items():
         u = unary_union(gs).difference(pool if mat == 'flags' else unary_union(groups.get('flags', [])).buffer(.001)).difference(fall.difference(thin))          # one paving at a time: two at one height would fight for the eye
+        u = closed(u, unary_union([pool, *[q for k_, v_ in groups.items() if k_ != mat for q in v_]]))
+        S_ = steep(u); S_ = unary_union([p for p in parts(S_.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & u; S_ = unary_union([S_, *[p for p in parts(u.difference(S_)) if p.area < 3 and p.buffer(.1).intersects(S_)]]) & u          # no sliver of sloping paving left between a stair and a wall; found for the city whole, so a stair does not break off where two squares meet
         for (i, j), g in split_cells(u):
-            m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & g; s = unary_union([s, *[p for p in parts(g.difference(s)) if p.area < 3 and p.buffer(.1).intersects(s)]]) & g          # no sliver of sloping paving left between a stair and a wall
+            m = Mesh(); s = S_ & g
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s); flights.append(s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
     flights = unary_union(flights); sh.prepare(flights)          # beside a stair the masonry keeps under the treads, or crumbs of it stand between them
     held = held.difference(flights.buffer(.001))
-    for (i, j), g in split_cells(held):
+    for (i, j), g in split_cells(held, 29.5):          # on the masonry's own half-metre grid, or a strip a finger wide falls out between two squares
         k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if k: bank(out[k], g, stairs=flights); collide.slab(out[k], g, G, .5, 1.5, .95)
     for a, b, n, za, zb, low in brinks():

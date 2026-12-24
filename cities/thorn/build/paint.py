@@ -411,10 +411,10 @@ def relief(o):
 
 
 def cloth(o):
-    """The four awnings by the shared recipe, woven all over; the banner is ours and takes a corner of the last row."""
+    """The four awnings by the shared recipe, woven all over; the plain hanging of the city wall takes a corner of the last row. It carries no mark: a banner is a faction's, and no town has one."""
     c, h, s, m, a = cloths.cloth(cloths.Cloth(cells=dict(wine=((116, 30, 48), (204, 152, 74), 'scallop:rich'), ochre=((196, 134, 56), (112, 38, 42), 'dagged:rich'), indigo=((48, 50, 104), (200, 158, 88), 'scallop:rich'), rust=((160, 66, 42), (214, 168, 98), 'dagged:rich')), fade=.22, dirt=.3, folds=.8, weave=1., seed=2), n=N)
     s_ = Sheet((116, 30, 48)); b = At(s_, skins.CLOTH['banner']); g, e = (120, 28, 40), (206, 158, 80); b.poly([(.08, .06), (.5, .0), (.92, .06), (.92, 1), (.08, 1)], col=g, a=255, h=.3)
-    [b.rect(x, .05, x+.05, 1, col=e, h=.4) for x in (.13, .82)]; b.line([(.5, .34), (.33, .58), (.5, .82), (.67, .58), (.5, .34), (.5, .2)], .045, col=e, h=.5); b.line([(.5, .46), (.42, .58), (.5, .70), (.58, .58), (.5, .46)], .03, col=e, h=.5); b.rect(.08, .92, .92, .96, col=e, h=.4)
+    [b.rect(x, .05, x+.05, 1, col=e, h=.4) for x in (.13, .82)]; [b.rect(.18, y, .82, y+.018, col=e, h=.4) for y in (.30, .34, .60, .64)]; b.rect(.08, .92, .92, .96, col=e, h=.4)
     for i in range(6): b.poly([(.2+.1*i, .10), (.3+.1*i, .10), (.25+.1*i, .16)], col=e, h=.4)
     cb, hb, ab, _ = s_.out(); cb, hb, ab = cb[::-1], hb[::-1], ab[::-1]; n = N//4; lin = np.where(cb <= .04045, cb/12.92, ((cb+.055)/1.055)**2.4); sl = np.s_[N-n:, :n]; w = field.noise(77, 2, 40, 1.2, stretch=8., shape=(n, n))
     c[sl] = lin[sl]*(1+.16*w)[..., None]; h[sl] = .010*w; a[sl] = ab[sl] > .5; keep(o, 'cloth', c, h, s, m, tuple(c.mean((0, 1))), alpha=(a > .5).astype('f4'))
