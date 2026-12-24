@@ -133,7 +133,7 @@ class Look:
                 l.shape = 'RECTANGLE'
                 l.size, l.size_y = w, h
                 l.energy = (150 if not k.get('down') else 75) * min(w * h, .8 if not k.get('down') else 3.2) * extra
-                l.color = (1, .86, .66) if not k.get('down') else (.82, .92, 1)
+                l.color = k.get('colour', (1, .86, .66)) if not k.get('down') else (.82, .92, 1)      # as the room's record gives it to the game
                 o = bpy.data.objects.new('day', l)
                 o.location = k['at']
                 d = Vector((-sin(k['yaw']) * -1, -cos(k['yaw']), -.45)) if not k.get('down') else Vector((.12, .1, -1))
