@@ -62,7 +62,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
-| ![The pieces rooms and streets still lack](images/kits/dressing.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | exported, `build/dressing` | 0 | 460,684 triangles in 332 models, 70 to 3,668 a piece, most of them 600 to 2,000; one sheet each, four sheets of 1024 in all |
+| ![The pieces rooms and streets still lack](images/kits/dressing.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | exported, `build/dressing` | 0 | 461,258 triangles in 332 models, 70 to 3,668 a piece, most of them 600 to 2,000; one sheet each, four sheets of 1024 in all |
 
 ## Roads and bridges
 

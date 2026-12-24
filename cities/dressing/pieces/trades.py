@@ -122,28 +122,28 @@ def heap(k, c, W, D, H, seed, col, n=22):
     k.m.grid(S.mat, G, U, t[..., None]*col, True)
 
 
-def dust(k, c, W, D, H, seed, col=None, crumbs=900):
+def dust(k, c, W, D, H, seed, col=None, crumbs=1250, shade_=1.):
     """Sawdust: a low soft mound, all of it covered in loose grain that lies thinner and thinner over the floor beyond. No edge is drawn anywhere: the mound ends under its own grain. Returns the height of the mound over a place."""
-    col = np.array(col or dict(arg=(1., .80, .54), imp=(1., .78, .50), dun=(.92, .58, .40), poo=(.90, .80, .62))[k.make]); c = np.asarray(c, float); S = k.S; n = 28; lobes = [(1., 0., 0., 1.), (.55, .22, -.16, .75), (.45, -.25, .15, .6)]
+    col = np.array(col or dict(arg=(1., .80, .54), imp=(1., .78, .50), dun=(.92, .58, .40), poo=(.90, .80, .62))[k.make]); c = np.asarray(c, float); S = k.S; n = 26; lobes = [(1., 0., 0., 1.), (.55, .22, -.16, .75), (.45, -.25, .15, .6)]
     def high(x, y):
         """Height over (x, y), measured from the mound's middle: three pourings that ran together."""
-        return max(H*q*max(0, 1-((x-a*W)/(W*.44*w))**2-((y-b*D)/(D*.44*w))**2)**1.7 for w, a, b, q in lobes)*(1+.25*math.sin(23*x+seed)*math.sin(19*y+2*seed))
-    A = np.linspace(0, math.tau, n+1); G = []; T = []
-    for g, r in enumerate((1., .8, .6, .4, .2, 0.)):
+        return max(H*q*max(0, 1-((x-a*W)/(W*.44*w))**2-((y-b*D)/(D*.44*w))**2)**1.35 for w, a, b, q in lobes)*(1+.25*math.sin(23*x+seed)*math.sin(19*y+2*seed))
+    A = np.linspace(0, math.tau, n+1); G = []; T = []; R = [1., .84, .66, .46, .24, 0.]; edge = lambda a: 1+.10*math.sin(3*a+seed)+.07*math.sin(5*a+2.1*seed)+.04*math.sin(9*a+seed)
+    for g, r in enumerate(R):                             # a soft outline, lying down on the floor all round
         row = []
-        for u, a in enumerate(A): o = r*(1+.14*math.sin(3*a+seed)*r+(.34*(chance(u % n, seed, 31)-.6) if g == 0 else 0)); x, y = math.cos(a)*W*.40*o, math.sin(a)*D*.40*o; row.append(c+(x, y, high(x, y)+(.0005 if g == 0 else .0015)))
-        G.append(row); T.append([(.62, .78, .92, .98, 1., 1.)[g]*(.86+.22*chance(i % n, g, seed)) for i in range(n+1)])
-    G = np.array(G); k.m.grid(S.mat, G, np.stack((.3+(G[..., 0]-c[0])/S.metres/9, S.v('bone', .4+(G[..., 1]-c[1])/9)), -1), np.array(T)[..., None]*col, True)       # a flat tone: the grain is real
+        for u, a in enumerate(A): o = r*(1+(edge(a)-1)*r); x, y = math.cos(a)*W*.36*o, math.sin(a)*D*.36*o; row.append(c+(x, y, 0. if g == 0 else high(x, y)+.0022))
+        G.append(row); T.append([(.74, .86, .94, 1., 1.04, 1.06)[g]*(.90+.18*chance(i % n, g, seed)) for i in range(n+1)])
+    k.m.grid(S.mat, np.array(G), np.array([[(.3+a*.20, S.v('dust', g % 2)) for a in A] for g in range(len(R))]), np.array(T)[..., None]*col*shade_, True)       # the row of grain runs round it, there and back from ring to ring
     P, U, C_ = [], [], []
-    for i in range(crumbs):
-        a = chance(i, seed, 1)*math.tau; q = (.50*math.sqrt(chance(i, seed, 3)) if i % 3 else .30+.42*chance(i, seed, 3)**1.5)*(1+.18*math.sin(3*a+seed)); x, y = math.cos(a)*W*q, math.sin(a)*D*q; g = (.0034+.0075*chance(i, seed, 4)**2); b = chance(i, 9)*6; p = c+(x, y, high(x, y)+.0030); e = .45*g
-        P += [p+(math.cos(b)*g, math.sin(b)*g, 0), p+(math.cos(b+2.2)*g, math.sin(b+2.2)*g, e), p+(math.cos(b+4.1)*g, math.sin(b+4.1)*g, e*chance(i, 5))]; U += [(.3, S.v('bone', .4)), (.301, S.v('bone', .4)), (.3, S.v('bone', .41))]; C_ += [col*(.42+.95*chance(i, 6))]*3
+    for i in range(crumbs):                               # loose grain: thick over the outline, fewer and fewer beyond it, coarse chips among the fine
+        a = i*2.39996+chance(i, seed, 1); e = chance(i, 3, seed); q = (.34*math.sqrt(e) if i % 5 == 0 else .30-.045*math.log(1-.985*e))*edge(a); x, y = math.cos(a)*W*q, math.sin(a)*D*q; far = max(0., q-.36); g = (.0032+.0050*chance(i, seed, 4)**2)*(1.5 if i % 17 == 0 else 1.)*(1-min(.4, far*2)); b = chance(i, 9)*6; p = c+(x, y, high(x, y)+(.0030 if q < .36 else .0008)); e = .40*g
+        P += [p+(math.cos(b)*g, math.sin(b)*g, 0), p+(math.cos(b+2.2)*g, math.sin(b+2.2)*g, e), p+(math.cos(b+4.1)*g, math.sin(b+4.1)*g, e*chance(i, 5))]; U += [(.3, S.v('dust', .4)), (.306, S.v('dust', .4)), (.3, S.v('dust', .5))]; C_ += [col*shade_**.5*(.62+.60*chance(i, 6))]*3
     k.m.tris(S.mat, P, U, np.array(C_)); return lambda x, y: high(x-c[0], y-c[1])
 
 
 def shaving(k, p, d, L, w, r, col, seed, ground=lambda x, y: 0.):
     """One long thin shaving off a plane, lying where it fell: loose turns that tighten toward its end, always resting on what is under them. Both faces drawn."""
-    p, d = np.asarray(p, float), craft.unit(np.array((d[0], d[1], 0.))); s = np.array((-d[1], d[0], 0.)); turns_ = L/(math.tau*r*.8); m = max(8, min(20, round(turns_*8))); S = k.S; k.n += 1; P = []; bend = 1.6*(chance(seed, 21)-.5)
+    p, d = np.asarray(p, float), craft.unit(np.array((d[0], d[1], 0.))); s = np.array((-d[1], d[0], 0.)); turns_ = L/(math.tau*r*.8); m = max(7, min(12, round(turns_*7))); S = k.S; k.n += 1; P = []; bend = 1.6*(chance(seed, 21)-.5)
     for i in range(m+1):
         t = i/m; a = t*turns_*math.tau; q = r*(1.15-.55*t); f = d*math.cos(bend*t)+s*math.sin(bend*t); o = p+f*(t*L*.40+math.sin(a)*q); P.append(np.array((o[0], o[1], p[2]*(1-.6*t)+ground(o[0], o[1])+q*(1-math.cos(a))+.0015)))
     u0 = chance(k.n, 4); G = np.array([[q-s*w/2*(1-.5*(i == m)), q+s*w/2*(1-.5*(i == m))+Z*.15*w] for i, q in enumerate(P)]); U = np.array([[(u0+i*L/m/S.metres, S.v('bone', .1)), (u0+i*L/m/S.metres, S.v('bone', .6))] for i in range(m+1)]); T = np.array([[(1.06, .92)[g]*(.86+.14*math.sin(i*1.7+seed)) for g in (0, 1)] for i in range(m+1)])[..., None]*np.asarray(col); k.m.grid(S.mat, G, U, T, True); k.back(.80, .0006)
@@ -152,17 +152,18 @@ def shaving(k, p, d, L, w, r, col, seed, ground=lambda x, y: 0.):
 CURL = dict(arg=(1., .82, .54), imp=(1., .80, .52), dun=(.94, .62, .42), poo=(.94, .84, .64))      # new wood is far paler than the sheet's old boards, so shavings and dust are cut from the palest row
 
 
-@shape('sawdust on the floor', 'Sawdust', 'heap', (.78, .54, .07), tried='no dust or chip is held', rooms='under any bench or trestle where wood is cut', wall=False, stand=False)
+@shape('sawdust on the floor', 'Sawdust', 'heap', (.78, .54, .10), tried='no dust or chip is held', rooms='under any bench or trestle where wood is cut', wall=False, stand=False)
 def _(k):
-    q = k.no; high = dust(k, (0, -.24, 0), .50, .34, .034, 3+3*q)
-    for i in range(9): a, r = i*2.4+q, .21*math.sqrt(chance(i, 3, q)); shaving(k, (math.cos(a)*r*1.1, -.24+math.sin(a)*r*.75, 0), (math.cos(a*3), math.sin(a*3), 0), .13+.12*chance(i, 5, q), .008+.006*chance(i, 6), .010+.007*chance(i, 7), np.array(CURL[k.make])*(1.+.35*chance(i, 8)), i+q, high)
+    q = k.no; high = dust(k, (0, -.24, 0), .60, .42, .058, 3+3*q, shade_=.86)
+    for i in range(11): a, r = i*2.4+q, .22*math.sqrt(chance(i, 3, q)); shaving(k, (math.cos(a)*r*1.1, -.24+math.sin(a)*r*.75, 0), (math.cos(a*3), math.sin(a*3), 0), .14+.12*chance(i, 5, q), .012+.006*chance(i, 6), .011+.007*chance(i, 7), np.array(CURL[k.make])*(1.05+.30*chance(i, 8)), i+q, lambda x, y: high(x, y)+.003)
 
 
 @shape('heap of shavings', 'Shavings', 'heap', (.80, .56, .17), tried='no dust or chip is held', rooms='beside a joiner\'s bench, a cooper, a boat builder', wall=False, stand=False)
 def _(k):
-    q = k.no; dust(k, (0, -.25, 0), .50, .34, .014, 7+3*q, crumbs=760); pile = lambda x, y: .075*max(0, 1-(x/.21)**2-((y+.25)/.155)**2)
-    for i in range(34):                                   # curls heaped loosely, the last ones lying by themselves
-        a = i*2.4+q; r = .21*((i+.5)/34)**.60; shaving(k, (math.cos(a)*r, -.25+math.sin(a)*r*.72, .020*(i % 3)*(r < .15)), (math.cos(a*2.7+q), math.sin(a*2.7+q), 0), .17+.18*chance(i, 5, q), .011+.009*chance(i, 6), .012+.009*chance(i, 7), np.array(CURL[k.make])*(.95+.45*chance(i, 8)), i+3*q, pile)
+    q = k.no; high = dust(k, (0, -.25, 0), .46, .32, .040, 7+3*q, crumbs=420, shade_=.62); pile = lambda x, y: .100*max(0, 1-(x/.215)**2-((y+.25)/.16)**2)**.8      # the dust under them lies in their shade
+    for i in range(62):                                   # curls from the floor to the top of the heap, large and small, the last ones lying by themselves
+        a = i*2.4+q; r = .225*((i+.5)/62)**.52; deep = .62+.38*chance(i, 11, q); big = .6+.9*chance(i, 6, q)**2; L = min(.21, (.13+.10*chance(i, 5, q))*big); b = math.tau*chance(i, 12, q); d = np.array((math.cos(b), math.sin(b), 0))
+        shaving(k, np.array((math.cos(a)*r, -.25+math.sin(a)*r*.72, 0))-d*L*.2, d, L, .015*big+.004, .013*big+.002, np.array(CURL[k.make])*(.80+.60*chance(i, 8)), i+3*q, lambda x, y: max(high(x, y), pile(x, y)*deep))
 
 
 @shape('heap of offcuts', 'Offcuts', 'heap', (.62, .42, .26), tried='held wood is whole logs', rooms='under a bench, beside a hearth, a joiner, a boat builder', wall=False, stand=False)

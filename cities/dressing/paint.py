@@ -1,7 +1,7 @@
 """python cities/dressing/paint.py [make ...]     The kit's four sheets, one for each make, into work/dressing/maps.
 
 Every make has one sheet of 1024 over two metres, and every sheet has the same rows (ROWS), so a shape is drawn once and any make
-can wear it. The rows are cut from the shared painters in kits/core/sheets. Only clay, bone, shell and plain cloth are drawn here.
+can wear it. The rows are cut from the shared painters in kits/core/sheets. Only clay, bone, shell, plain cloth and sawdust are drawn here.
 Everything runs along U. Cloth, clay and shell are pale on purpose: the colour a piece wants is laid on them by vertex colour.
 """
 import hashlib
@@ -21,7 +21,7 @@ OUT = ROOT/'work/dressing/maps'
 METRES, N = 2., 1024
 MAKES = dict(arg='ArgDreMarsh', imp='ArgDreOak', dun='ArgDreRed', poo='ArgDreDrift')
 WOOD = dict(board0=.22, board1=.22, paint=.16, beam0=.13, beam1=.13, end=.125)
-REST = dict(reed=.12, mat=.17, cane=.18, rope=.06, braid=.07, bark=.05, cloth=.15, clay=.10, bone=.045, shell=.025, strap=.045)
+REST = dict(reed=.12, mat=.17, cane=.18, rope=.06, braid=.07, bark=.05, cloth=.10, dust=.05, clay=.10, bone=.045, shell=.025, strap=.045)
 ROWS = {**WOOD, **REST}
 assert abs(sum(ROWS.values())-METRES) < 1e-6, sum(ROWS.values())
 
@@ -85,7 +85,10 @@ def own(look, seed):
     fold = f(seed+10, 2, 14, 1.2, 9.)
     c = lin((214, 202, 176))*(1+.05*warp*weft+.055*slub+.05*fine+.10*fold)[..., None]; c = mix(c, lin((150, 128, 96)), .30*ease(big+.4*mid, .6, 2.2))
     cloth = (c, .0006*fold*3+.00016*slub+.00012*warp*weft, np.full((N, N), .04, 'f4'))
-    return dict(clay=clay[:3], bone=bone[:3], shell=shell, cloth=cloth)
+    speck, clump = np.random.default_rng(seed+13).standard_normal((N, N)).astype('f4'), f(seed+14, 40, 300, .4)
+    speck = speck+.6*(np.roll(speck, 1, 0)+np.roll(speck, 1, 1)); speck /= speck.std(); c = lin((206, 188, 150))*np.clip(1+.26*speck+.12*clump, .25, 1.6)[..., None]      # sawdust: grain by grain, pale and dark
+    dust = (c, .0011*speck+.0010*clump, np.full((N, N), .03, 'f4'))
+    return dict(clay=clay[:3], bone=bone[:3], shell=shell, cloth=cloth, dust=dust)
 
 
 def sheet(make):

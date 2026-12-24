@@ -45,7 +45,7 @@ def person(h=1.83):
 
 
 def stage(ambient=.55, **k):
-    paint.main(); room(); skins = {**LOOKS, 'plain': (2., None, 10., .1), 'boards': (2., None, 20., .2), 'figure': (1., (.36, .37, .40), 8., .1), 'wax': (1., (.86, .80, .64), 40., .3)}
+    paint.main(); room(); skins = {**LOOKS, 'plain': (2., None, 10., .1), 'boards': (2., None, 20., .2), 'figure': (1., (.36, .37, .40), 8., .1), 'blown': (1., (.62, .66, .60), 160., 1.), 'wax': (1., (.86, .80, .64), 40., .3)}
     s = Inside(skins, paint.OUT, (), ambient=ambient, **k); s.both.add('figure'); s.known = set(); return s
 
 
