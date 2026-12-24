@@ -1,58 +1,58 @@
 {
 "ARGRokClayBank4x08": {
-"triangles": 189,
+"triangles": 511,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-43.2,
-1.8
+57.9,
+-13.1
 ],
-"radius": 181.8
+"radius": 196.4
 },
 "ARGRokClayBank4x15": {
-"triangles": 229,
+"triangles": 586,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-28.3,
-25.9
+27.0,
+11.0
 ],
-"radius": 197.9
+"radius": 205.8
 },
 "ARGRokClayBank4x30": {
-"triangles": 297,
+"triangles": 872,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-50.0,
-82.2
+49.8,
+66.3
 ],
-"radius": 228.1
+"radius": 239.0
 },
 "ARGRokClayBank8x08": {
-"triangles": 377,
+"triangles": 913,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-27.0,
-5.2
+36.2,
+-9.5
 ],
-"radius": 304.9
+"radius": 313.3
 },
 "ARGRokClayBank8x15": {
-"triangles": 408,
+"triangles": 1108,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
@@ -60,12 +60,12 @@
 "middle": [
 280.0,
 57.7,
-26.1
+10.7
 ],
-"radius": 314.4
+"radius": 319.2
 },
 "ARGRokClayBank8x30": {
-"triangles": 554,
+"triangles": 1519,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
@@ -73,300 +73,300 @@
 "middle": [
 280.0,
 49.0,
-84.2
+69.5
 ],
-"radius": 337.5
+"radius": 345.6
 },
 "ARGRokClayBankIn08": {
-"triangles": 200,
+"triangles": 494,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-142.6,
+144.1,
 2.6,
-8.0
+10.8
 ],
-"radius": 234.5
+"radius": 234.0
 },
 "ARGRokClayBankIn15": {
-"triangles": 238,
+"triangles": 572,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-139.7,
+146.6,
 7.2,
-30.8
+32.2
 ],
-"radius": 248.7
+"radius": 251.7
 },
 "ARGRokClayBankIn30": {
-"triangles": 295,
+"triangles": 810,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-154.1,
-20.1,
-86.5
+161.5,
+19.3,
+89.7
 ],
-"radius": 288.5
+"radius": 292.6
 },
 "ARGRokClayBankOn08": {
-"triangles": 375,
+"triangles": 966,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-41.0,
-7.4
+38.1,
+9.8
 ],
-"radius": 339.4
+"radius": 338.8
 },
 "ARGRokClayBankOn15": {
-"triangles": 445,
+"triangles": 1108,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-280.0,
-53.5,
-35.5
+280.8,
+53.4,
+38.9
 ],
-"radius": 346.9
+"radius": 348.4
 },
 "ARGRokClayBankOn30": {
-"triangles": 610,
+"triangles": 1640,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-278.1,
-67.0,
-84.8
+281.2,
+67.7,
+87.1
 ],
-"radius": 367.9
+"radius": 368.3
 },
 "ARGRokClayBankOut08": {
-"triangles": 182,
+"triangles": 485,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-89.9,
-76.6,
-7.0
+91.1,
+76.9,
+9.6
 ],
-"radius": 183.9
+"radius": 184.0
 },
 "ARGRokClayBankOut15": {
-"triangles": 230,
+"triangles": 585,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 101.5,
-71.8,
-30.6
+68.8,
+32.7
 ],
-"radius": 208.9
+"radius": 211.6
 },
 "ARGRokClayBankOut30": {
-"triangles": 301,
+"triangles": 763,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-99.0,
-75.3,
-86.7
+101.5,
+76.8,
+89.7
 ],
-"radius": 238.0
+"radius": 239.8
 },
 "ARGRokClayBoulder05A": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
 0.4,
--0.3,
-7.1
+0.0,
+6.9
 ],
-"radius": 25.0
+"radius": 25.5
 },
 "ARGRokClayBoulder05B": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--0.3,
--0.5,
+-0.4,
+-0.4,
 4.8
 ],
-"radius": 22.3
+"radius": 22.8
 },
 "ARGRokClayBoulder12A": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--2.8,
--1.5,
-15.9
+-2.2,
+-1.4,
+16.3
 ],
-"radius": 60.5
+"radius": 60.0
 },
 "ARGRokClayBoulder12B": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
-7.7,
--2.1,
-12.5
+7.4,
+-1.8,
+11.7
 ],
-"radius": 62.7
+"radius": 63.5
 },
 "ARGRokClayBoulder25A": {
-"triangles": 286,
+"triangles": 748,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--1.1,
-4.1,
-33.3
+-1.4,
+4.7,
+33.6
 ],
-"radius": 121.9
+"radius": 124.0
 },
 "ARGRokClayBoulder25B": {
-"triangles": 286,
+"triangles": 747,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--9.1,
-18.4,
-33.8
+-8.7,
+18.2,
+32.6
 ],
-"radius": 124.6
+"radius": 125.7
 },
 "ARGRokClayBoulder50A": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--16.5,
-5.7,
-59.6
+-17.3,
+6.4,
+58.1
 ],
-"radius": 251.9
+"radius": 254.0
 },
 "ARGRokClayBoulder50B": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
-9.9,
-25.5,
-67.5
+11.0,
+26.3,
+67.0
 ],
-"radius": 266.9
+"radius": 274.9
 },
 "ARGRokClayCap06": {
-"triangles": 368,
+"triangles": 862,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-211.3,
-51.3,
-37.1
+210.0,
+54.1,
+39.4
 ],
-"radius": 284.5
+"radius": 281.9
 },
 "ARGRokClayCap10": {
-"triangles": 583,
+"triangles": 1408,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 350.0,
-71.8,
-41.2
+72.2,
+43.2
 ],
-"radius": 407.6
+"radius": 407.7
 },
 "ARGRokClayCapEndL": {
-"triangles": 286,
+"triangles": 726,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-192.5,
-89.8,
-0.4
+192.7,
+91.1,
+21.8
 ],
-"radius": 250.7
+"radius": 246.7
 },
 "ARGRokClayCapEndR": {
-"triangles": 298,
+"triangles": 758,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-157.5,
-66.0,
--1.2
+157.6,
+74.9,
+19.9
 ],
 "radius": 249.6
 },
 "ARGRokClayCapIn": {
-"triangles": 328,
+"triangles": 830,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-204.2,
--16.7,
-34.3
+278.3,
+-64.6,
+40.4
 ],
-"radius": 314.8
+"radius": 393.1
 },
 "ARGRokClayCapOut": {
-"triangles": 312,
+"triangles": 652,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-125.4,
-95.2,
-36.8
+49.4,
+67.3,
+37.8
 ],
-"radius": 223.2
+"radius": 157.2
 },
 "ARGRokClayClayArch": {
 "triangles": 1537,
@@ -382,7 +382,7 @@
 "radius": 544.7
 },
 "ARGRokClayEndL": {
-"triangles": 542,
+"triangles": 1530,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
@@ -390,25 +390,25 @@
 "middle": [
 297.5,
 -5.4,
-137.0
+136.1
 ],
-"radius": 456.4
+"radius": 458.6
 },
 "ARGRokClayEndLHigh": {
-"triangles": 1445,
+"triangles": 3949,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-437.5,
-50.0,
-310.0
+438.4,
+48.4,
+306.8
 ],
-"radius": 661.9
+"radius": 666.9
 },
 "ARGRokClayEndR": {
-"triangles": 553,
+"triangles": 1487,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
@@ -416,210 +416,210 @@
 "middle": [
 262.5,
 29.0,
-145.4
+143.3
 ],
-"radius": 441.3
+"radius": 444.0
 },
 "ARGRokClayEndRHigh": {
-"triangles": 1382,
+"triangles": 3918,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-402.5,
+403.1,
 58.2,
-310.1
+305.8
 ],
-"radius": 658.0
+"radius": 663.4
 },
 "ARGRokClayFallen": {
-"triangles": 1020,
+"triangles": 2656,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
-223.6,
--145.3,
-50.6
+225.7,
+-143.1,
+49.6
 ],
-"radius": 272.0
+"radius": 276.1
 },
 "ARGRokClayHollow": {
-"triangles": 1541,
+"triangles": 3700,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-350.0,
+349.6,
 159.8,
-144.5
+146.3
 ],
-"radius": 601.2
+"radius": 602.1
 },
 "ARGRokClayIn": {
-"triangles": 389,
+"triangles": 1156,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 247.1,
-13.7,
-135.3
+13.6,
+136.8
 ],
-"radius": 440.1
+"radius": 440.9
 },
 "ARGRokClayInHigh": {
-"triangles": 641,
+"triangles": 1767,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-276.1,
-45.6,
-310.5
+295.4,
+50.6,
+311.7
 ],
-"radius": 582.2
+"radius": 597.0
 },
 "ARGRokClayLanding": {
-"triangles": 1118,
+"triangles": 5632,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-103.9,
-17.0
+105.1,
+14.7
 ],
-"radius": 208.5
+"radius": 214.2
 },
 "ARGRokClayLandmark": {
-"triangles": 7000,
+"triangles": 5800,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--22.8,
+-22.7,
 -2.6,
-466.4
+466.2
 ],
 "radius": 959.9,
 "big": true
 },
 "ARGRokClayLedge": {
-"triangles": 420,
+"triangles": 1092,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--4.0,
-4.7,
--4.6
+12.1,
+-2.5,
+-6.5
 ],
-"radius": 208.5
+"radius": 230.7
 },
 "ARGRokClayLogs15": {
-"triangles": 684,
+"triangles": 2175,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-135.9,
-45.9,
-22.3
+137.7,
+41.0,
+22.0
 ],
-"radius": 241.0
+"radius": 230.0
 },
 "ARGRokClayMound": {
-"triangles": 940,
+"triangles": 2759,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
--31.5,
--18.3,
-96.7
+-31.3,
+-18.7,
+97.7
 ],
-"radius": 492.8
+"radius": 493.5
 },
 "ARGRokClayOut": {
-"triangles": 323,
+"triangles": 860,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-173.2,
-23.5,
-135.7
+171.9,
+35.3,
+137.1
 ],
-"radius": 396.0
+"radius": 402.8
 },
 "ARGRokClayOutHigh": {
-"triangles": 483,
+"triangles": 1360,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-151.2,
-85.8,
-310.9
+150.1,
+91.7,
+311.9
 ],
-"radius": 511.0
+"radius": 515.2
 },
 "ARGRokClayOutcropLow": {
-"triangles": 520,
+"triangles": 1976,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
-6.5,
-6.0,
+6.1,
+5.3,
 16.5
 ],
-"radius": 448.7
+"radius": 449.3
 },
 "ARGRokClayOutcropMid": {
-"triangles": 999,
+"triangles": 3640,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--18.7,
+-18.6,
 3.7,
-62.2
+62.5
 ],
-"radius": 434.6
+"radius": 434.8
 },
 "ARGRokClayOutcropTall": {
-"triangles": 1449,
+"triangles": 3770,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--27.7,
--16.4,
-150.2
+-28.9,
+-15.8,
+149.6
 ],
-"radius": 530.3
+"radius": 530.4
 },
 "ARGRokClayPinnacles": {
-"triangles": 1165,
+"triangles": 3081,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
-18.0,
--7.2,
-129.2
+18.4,
+-6.9,
+130.0
 ],
-"radius": 352.7
+"radius": 353.4
 },
 "ARGRokClayRampBank15": {
 "triangles": 1330,
@@ -635,72 +635,72 @@
 "radius": 389.6
 },
 "ARGRokClayRun06": {
-"triangles": 440,
+"triangles": 1203,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-210.0,
-41.0,
-136.9
+211.0,
+44.5,
+139.1
 ],
-"radius": 417.9
+"radius": 421.9
 },
 "ARGRokClayRun06High": {
-"triangles": 710,
+"triangles": 1986,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-210.0,
-77.8,
-318.0
+210.4,
+80.6,
+319.5
 ],
-"radius": 556.0
+"radius": 558.8
 },
 "ARGRokClayRun10": {
-"triangles": 721,
+"triangles": 2040,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-350.0,
--2.9,
-141.6
+350.2,
+-2.0,
+143.1
 ],
-"radius": 517.5
+"radius": 518.9
 },
 "ARGRokClayRun10High": {
-"triangles": 1195,
+"triangles": 3282,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-350.0,
-78.4,
-319.0
+350.8,
+78.1,
+321.3
 ],
-"radius": 635.7
+"radius": 637.9
 },
 "ARGRokClayRun16": {
-"triangles": 1165,
+"triangles": 3114,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-560.0,
-0.9,
-142.1
+559.2,
+-2.0,
+144.2
 ],
-"radius": 691.9
+"radius": 694.4
 },
 "ARGRokClayRun16High": {
-"triangles": 1682,
+"triangles": 4792,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
@@ -708,125 +708,149 @@
 "middle": [
 560.0,
 44.5,
-317.1
+318.8
 ],
-"radius": 780.8
+"radius": 781.7
 },
 "ARGRokClayScree06": {
-"triangles": 764,
+"triangles": 2485,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 210.0,
--78.0,
-31.4
+-77.8,
+31.6
 ],
 "radius": 249.4
 },
 "ARGRokClayScree10": {
-"triangles": 1309,
+"triangles": 3942,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 350.0,
--135.3,
-70.6
+-135.0,
+72.7
 ],
-"radius": 404.9
+"radius": 405.3
 },
 "ARGRokClayShelf": {
-"triangles": 760,
+"triangles": 1976,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
--28.4,
-0.4,
-22.0
+-6.5,
+-18.4,
+23.5
 ],
-"radius": 305.1
+"radius": 322.0
 },
 "ARGRokClaySlump": {
-"triangles": 1184,
+"triangles": 3228,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 227.5,
--108.2,
-35.6
+-107.8,
+36.1
 ],
-"radius": 281.7
+"radius": 281.6
 },
 "ARGRokClayStairCliff": {
-"triangles": 1440,
+"triangles": 3299,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-350.0,
+350.3,
 18.1,
-135.5
+137.0
 ],
-"radius": 546.9
+"radius": 547.7
 },
 "ARGRokClayStepsBank15": {
-"triangles": 870,
+"triangles": 2854,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-175.0,
-149.5,
-33.6
+175.6,
+149.3,
+36.4
 ],
-"radius": 314.4
+"radius": 315.1
+},
+"ARGRokClayStrew": {
+"triangles": 2058,
+"sheets": [
+"Rocks\\clay"
+],
+"middle": [
+2.9,
+4.6,
+-3.7
+],
+"radius": 103.1
+},
+"ARGRokClayStrewWet": {
+"triangles": 1784,
+"sheets": [
+"Rocks\\clay"
+],
+"middle": [
+-2.5,
+4.7,
+-2.6
+],
+"radius": 106.0
 },
 "ARGRokClayTalus": {
-"triangles": 1366,
+"triangles": 3815,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
 245.0,
--82.9,
-36.6
+-83.6,
+36.2
 ],
-"radius": 287.4
+"radius": 287.7
 },
 "ARGRokClayWattle08": {
-"triangles": 854,
+"triangles": 3607,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-140.2,
-46.0,
-13.5
+140.8,
+48.3,
+13.6
 ],
-"radius": 231.5
+"radius": 224.4
 },
 "ARGRokClayWattle15": {
-"triangles": 1020,
+"triangles": 5119,
 "sheets": [
 "Rocks\\clay",
 "Rocks\\cover"
 ],
 "middle": [
-140.6,
-55.0,
-37.4
+140.9,
+46.2,
+37.9
 ],
-"radius": 240.4
+"radius": 233.0
 },
 "ARGRokCoastArch": {
 "triangles": 1449,
@@ -841,214 +865,214 @@
 "radius": 645.5
 },
 "ARGRokCoastBank4x08": {
-"triangles": 197,
+"triangles": 557,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-57.5,
--13.8
+67.2,
+-31.0
 ],
-"radius": 197.4
+"radius": 211.1
 },
 "ARGRokCoastBank4x15": {
-"triangles": 242,
+"triangles": 637,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-23.6,
-13.7
+35.0,
+-0.0
 ],
-"radius": 206.5
+"radius": 222.1
 },
 "ARGRokCoastBank4x30": {
-"triangles": 327,
+"triangles": 892,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-139.4,
-45.1,
-70.3
+140.0,
+48.3,
+55.1
 ],
-"radius": 245.7
+"radius": 258.7
 },
 "ARGRokCoastBank8x08": {
-"triangles": 359,
+"triangles": 1028,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-69.4,
--12.4
+69.6,
+-21.6
 ],
-"radius": 313.0
+"radius": 316.9
 },
 "ARGRokCoastBank8x15": {
-"triangles": 451,
+"triangles": 1202,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-84.4,
-16.2
+84.5,
+-1.2
 ],
-"radius": 327.1
+"radius": 334.8
 },
 "ARGRokCoastBank8x30": {
-"triangles": 615,
+"triangles": 1723,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-38.2,
-65.8
+34.5,
+50.7
 ],
-"radius": 356.2
+"radius": 362.5
 },
 "ARGRokCoastBankIn08": {
-"triangles": 224,
+"triangles": 585,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 140.4,
-9.5,
-8.8
+2.5,
+11.2
 ],
-"radius": 235.6
+"radius": 240.0
 },
 "ARGRokCoastBankIn15": {
-"triangles": 251,
+"triangles": 680,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-140.5,
-13.9,
-30.6
+151.9,
+11.7,
+32.8
 ],
-"radius": 264.6
+"radius": 259.1
 },
 "ARGRokCoastBankIn30": {
-"triangles": 298,
+"triangles": 826,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-147.9,
-24.1,
-82.2
+165.7,
+21.8,
+84.4
 ],
-"radius": 301.2
+"radius": 294.5
 },
 "ARGRokCoastBankOn08": {
-"triangles": 418,
+"triangles": 1105,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-280.0,
-35.9,
-6.5
+289.2,
+37.6,
+8.6
 ],
-"radius": 342.0
+"radius": 351.3
 },
 "ARGRokCoastBankOn15": {
-"triangles": 508,
+"triangles": 1364,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-288.3,
-40.7,
-32.4
+299.3,
+42.2,
+35.5
 ],
-"radius": 359.5
+"radius": 369.4
 },
 "ARGRokCoastBankOn30": {
-"triangles": 647,
+"triangles": 1658,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-270.9,
-50.9,
-88.1
+296.5,
+52.7,
+91.6
 ],
-"radius": 398.0
+"radius": 390.2
 },
 "ARGRokCoastBankOut08": {
-"triangles": 211,
+"triangles": 572,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-93.3,
+94.8,
 76.0,
-5.4
+7.9
 ],
-"radius": 190.4
+"radius": 190.0
 },
 "ARGRokCoastBankOut15": {
-"triangles": 245,
+"triangles": 625,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-103.3,
-69.4,
-33.2
+85.4,
+68.7,
+36.1
 ],
-"radius": 214.7
+"radius": 229.6
 },
 "ARGRokCoastBankOut30": {
-"triangles": 320,
+"triangles": 749,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-101.7,
-75.2,
-81.9
+94.8,
+72.7,
+84.4
 ],
-"radius": 239.3
+"radius": 247.9
 },
 "ARGRokCoastBoulder05A": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
-1.1,
-1.3,
-6.3
+1.0,
+1.2,
+6.4
 ],
-"radius": 25.6
+"radius": 26.0
 },
 "ARGRokCoastBoulder05B": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\coast"
 ],
@@ -1060,324 +1084,324 @@
 "radius": 23.5
 },
 "ARGRokCoastBoulder12A": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
-1.2,
--1.4,
-17.5
+1.1,
+-1.0,
+16.9
 ],
-"radius": 56.6
+"radius": 56.7
 },
 "ARGRokCoastBoulder12B": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--0.3,
--7.7,
-9.8
+0.4,
+-8.6,
+10.3
 ],
-"radius": 60.2
+"radius": 60.5
 },
 "ARGRokCoastBoulder25A": {
-"triangles": 279,
+"triangles": 748,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--2.9,
--7.4,
+-2.6,
+-7.8,
 30.2
 ],
-"radius": 131.3
+"radius": 131.5
 },
 "ARGRokCoastBoulder25B": {
-"triangles": 286,
+"triangles": 748,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--4.1,
-11.4,
-25.3
+-1.9,
+11.0,
+25.2
 ],
-"radius": 122.2
+"radius": 123.2
 },
 "ARGRokCoastBoulder50A": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--11.7,
-19.4,
-60.0
+-11.0,
+17.1,
+60.8
 ],
-"radius": 254.3
+"radius": 256.8
 },
 "ARGRokCoastBoulder50B": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--6.5,
-30.7,
-55.4
+-4.7,
+31.1,
+56.7
 ],
-"radius": 259.4
+"radius": 265.4
 },
 "ARGRokCoastCap06": {
-"triangles": 339,
+"triangles": 764,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-210.0,
-99.3,
-37.5
+210.8,
+98.5,
+39.6
 ],
-"radius": 279.5
+"radius": 280.8
 },
 "ARGRokCoastCap10": {
-"triangles": 529,
+"triangles": 1290,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-352.5,
-101.8,
-38.5
+350.2,
+100.6,
+40.1
 ],
-"radius": 412.1
+"radius": 410.5
 },
 "ARGRokCoastCapEndL": {
-"triangles": 262,
+"triangles": 669,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-195.2,
-95.4,
-2.9
+192.5,
+97.9,
+19.4
 ],
-"radius": 248.1
+"radius": 244.3
 },
 "ARGRokCoastCapEndR": {
-"triangles": 268,
+"triangles": 681,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 157.5,
-107.3,
-2.2
+110.5,
+18.6
 ],
-"radius": 241.4
+"radius": 239.1
 },
 "ARGRokCoastCapIn": {
-"triangles": 290,
+"triangles": 774,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-224.1,
-0.9,
-35.5
+238.6,
+-4.1,
+40.6
 ],
-"radius": 333.7
+"radius": 353.4
 },
 "ARGRokCoastCapOut": {
-"triangles": 263,
+"triangles": 553,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-111.2,
-116.7,
-36.7
+89.7,
+104.6,
+38.9
 ],
-"radius": 202.6
+"radius": 179.6
 },
 "ARGRokCoastEndL": {
-"triangles": 611,
+"triangles": 1864,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-297.5,
-96.7,
-128.2
+298.7,
+93.8,
+112.3
 ],
-"radius": 417.2
+"radius": 430.0
 },
 "ARGRokCoastEndLHigh": {
-"triangles": 1469,
+"triangles": 4148,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-437.5,
-51.6,
-302.1
+437.1,
+52.1,
+286.6
 ],
-"radius": 627.2
+"radius": 640.9
 },
 "ARGRokCoastEndR": {
-"triangles": 588,
+"triangles": 1699,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-262.5,
--7.8,
-126.7
+246.6,
+1.7,
+110.8
 ],
-"radius": 423.9
+"radius": 450.0
 },
 "ARGRokCoastEndRHigh": {
-"triangles": 1493,
+"triangles": 4226,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-402.5,
-67.4,
-305.2
+395.5,
+66.5,
+285.9
 ],
-"radius": 631.1
+"radius": 652.9
 },
 "ARGRokCoastFallen": {
-"triangles": 853,
+"triangles": 2226,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
-208.9,
--144.7,
-65.7
+210.3,
+-144.8,
+67.5
 ],
-"radius": 276.6
+"radius": 278.2
 },
 "ARGRokCoastHollow": {
-"triangles": 1645,
+"triangles": 3934,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-330.0,
-246.9,
-140.8
+350.0,
+246.8,
+142.3
 ],
-"radius": 569.1
+"radius": 555.7
 },
 "ARGRokCoastIn": {
-"triangles": 435,
+"triangles": 1213,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-204.7,
+233.9,
 -11.3,
-143.4
+145.0
 ],
-"radius": 405.7
+"radius": 412.7
 },
 "ARGRokCoastInHigh": {
-"triangles": 671,
+"triangles": 1887,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-212.2,
+239.3,
 7.1,
-316.2
+317.7
 ],
-"radius": 536.1
+"radius": 539.0
 },
 "ARGRokCoastLaid15": {
-"triangles": 829,
+"triangles": 2405,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-143.1,
-60.7,
-35.1
+140.9,
+67.9,
+36.7
 ],
-"radius": 237.0
+"radius": 231.9
 },
 "ARGRokCoastLanding": {
-"triangles": 1080,
+"triangles": 5724,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-104.8,
-11.5
+105.2,
+12.5
 ],
-"radius": 207.1
+"radius": 213.5
 },
 "ARGRokCoastLandmark": {
-"triangles": 9246,
+"triangles": 10496,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-84.1,
-41.1,
+83.4,
+40.5,
 883.4
 ],
-"radius": 1428.2,
+"radius": 1427.9,
 "big": true
 },
 "ARGRokCoastLedge": {
-"triangles": 416,
+"triangles": 991,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
-2.1,
--5.2,
--5.1
+-6.7,
+-16.2,
+-4.6
 ],
-"radius": 210.8
+"radius": 214.6
 },
 "ARGRokCoastLogs15": {
-"triangles": 734,
+"triangles": 2186,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-133.4,
-46.8,
-18.8
+138.9,
+40.1,
+18.5
 ],
-"radius": 238.5
+"radius": 229.4
 },
 "ARGRokCoastOut": {
-"triangles": 356,
+"triangles": 989,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1385,72 +1409,72 @@
 "middle": [
 137.1,
 108.0,
-139.6
+141.4
 ],
-"radius": 336.6
+"radius": 337.8
 },
 "ARGRokCoastOutHigh": {
-"triangles": 530,
+"triangles": 1412,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-127.5,
-92.8,
-312.1
+139.5,
+92.5,
+313.5
 ],
-"radius": 470.9
+"radius": 467.8
 },
 "ARGRokCoastOutcropLow": {
-"triangles": 566,
+"triangles": 2069,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--47.4,
--23.2,
-16.0
+-47.2,
+-23.8,
+15.5
 ],
-"radius": 380.0
+"radius": 379.1
 },
 "ARGRokCoastOutcropMid": {
-"triangles": 1047,
+"triangles": 3292,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--45.9,
-4.3,
-62.3
+-45.4,
+4.0,
+62.6
 ],
-"radius": 420.3
+"radius": 420.6
 },
 "ARGRokCoastOutcropTall": {
-"triangles": 1278,
+"triangles": 3293,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--25.1,
--31.1,
-185.5
+-25.3,
+-31.3,
+185.1
 ],
-"radius": 462.0
+"radius": 460.8
 },
 "ARGRokCoastPillars": {
-"triangles": 1434,
+"triangles": 3640,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-120.6,
-10.4,
-208.7
+120.4,
+9.9,
+208.8
 ],
 "radius": 451.7
 },
@@ -1468,808 +1492,832 @@
 "radius": 396.1
 },
 "ARGRokCoastRun06": {
-"triangles": 505,
+"triangles": 1434,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-219.7,
-95.9,
-139.1
+221.8,
+97.7,
+140.6
 ],
-"radius": 380.2
+"radius": 383.3
 },
 "ARGRokCoastRun06High": {
-"triangles": 796,
+"triangles": 2198,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-209.4,
+200.4,
 135.6,
-312.2
+313.8
 ],
-"radius": 524.6
+"radius": 523.2
 },
 "ARGRokCoastRun10": {
-"triangles": 830,
+"triangles": 2246,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-336.6,
-97.8,
-139.0
-],
-"radius": 508.3
-},
-"ARGRokCoastRun10High": {
-"triangles": 1322,
-"sheets": [
-"Rocks\\coast",
-"Rocks\\cover"
-],
-"middle": [
-350.0,
-63.2,
-312.9
-],
-"radius": 579.3
-},
-"ARGRokCoastRun16": {
-"triangles": 1264,
-"sheets": [
-"Rocks\\coast",
-"Rocks\\cover"
-],
-"middle": [
-552.4,
-19.5,
+350.2,
+98.5,
 140.4
 ],
-"radius": 676.6
+"radius": 519.5
 },
-"ARGRokCoastRun16High": {
-"triangles": 1563,
+"ARGRokCoastRun10High": {
+"triangles": 3665,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-547.8,
-58.7,
-318.8
+349.9,
+63.6,
+314.6
 ],
-"radius": 766.6
+"radius": 580.5
+},
+"ARGRokCoastRun16": {
+"triangles": 3496,
+"sheets": [
+"Rocks\\coast",
+"Rocks\\cover"
+],
+"middle": [
+550.3,
+18.6,
+142.5
+],
+"radius": 679.4
+},
+"ARGRokCoastRun16High": {
+"triangles": 4479,
+"sheets": [
+"Rocks\\coast",
+"Rocks\\cover"
+],
+"middle": [
+548.8,
+58.7,
+321.1
+],
+"radius": 767.9
 },
 "ARGRokCoastScree06": {
-"triangles": 755,
+"triangles": 2462,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 210.0,
--80.4,
-32.7
+-80.0,
+35.0
 ],
-"radius": 250.9
+"radius": 251.3
 },
 "ARGRokCoastScree10": {
-"triangles": 1332,
+"triangles": 3798,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 350.0,
--136.3,
-77.3
+-136.4,
+78.7
 ],
-"radius": 407.0
+"radius": 407.5
 },
 "ARGRokCoastSeaLedge": {
-"triangles": 805,
+"triangles": 2072,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--7.8,
+-8.1,
 3.1,
 1.3
 ],
 "radius": 440.4
 },
 "ARGRokCoastShelf": {
-"triangles": 760,
+"triangles": 1975,
 "sheets": [
 "Rocks\\coast"
 ],
 "middle": [
--24.4,
--20.2,
-23.3
+18.9,
+16.3,
+24.0
 ],
-"radius": 311.3
+"radius": 338.5
 },
 "ARGRokCoastShingle": {
-"triangles": 1030,
+"triangles": 3140,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
--97.6,
-6.1
+-98.2,
+7.3
 ],
-"radius": 314.9
+"radius": 315.3
 },
 "ARGRokCoastStairCliff": {
-"triangles": 1490,
+"triangles": 3441,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-350.0,
-84.6,
-138.1
+350.4,
+88.2,
+140.1
 ],
-"radius": 501.1
+"radius": 503.6
 },
 "ARGRokCoastStepsBank15": {
-"triangles": 906,
+"triangles": 2941,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-182.8,
-151.6,
-31.8
+176.1,
+152.7,
+34.2
 ],
-"radius": 324.2
+"radius": 319.7
+},
+"ARGRokCoastStrew": {
+"triangles": 2158,
+"sheets": [
+"Rocks\\coast"
+],
+"middle": [
+-10.0,
+0.9,
+-3.2
+],
+"radius": 113.2
+},
+"ARGRokCoastStrewWet": {
+"triangles": 1710,
+"sheets": [
+"Rocks\\coast"
+],
+"middle": [
+-23.5,
+0.4,
+-3.3
+],
+"radius": 74.4
 },
 "ARGRokCoastTalus": {
-"triangles": 1315,
+"triangles": 3536,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 245.0,
--99.2,
-35.7
+-98.9,
+35.2
 ],
 "radius": 295.8
 },
 "ARGRokCoastWattle08": {
-"triangles": 846,
+"triangles": 3612,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-140.1,
-51.4,
-13.3
+140.0,
+48.4,
+14.8
 ],
-"radius": 229.6
+"radius": 221.4
 },
 "ARGRokCoastWattle15": {
-"triangles": 1025,
+"triangles": 5048,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-143.3,
-50.3,
-34.9
+139.8,
+48.4,
+38.8
 ],
-"radius": 242.6
+"radius": 230.3
 },
 "ARGRokMesaBank4x08": {
-"triangles": 197,
+"triangles": 715,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 140.0,
-82.4,
-6.1
+83.9,
+-26.3
 ],
-"radius": 178.6
+"radius": 205.7
 },
 "ARGRokMesaBank4x15": {
-"triangles": 221,
+"triangles": 857,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 140.0,
-53.8,
-24.8
+76.8,
+-3.7
 ],
-"radius": 192.6
+"radius": 217.8
 },
 "ARGRokMesaBank4x30": {
-"triangles": 293,
+"triangles": 1230,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 140.0,
-41.5,
-79.8
+58.3,
+50.4
 ],
-"radius": 224.8
+"radius": 256.3
 },
 "ARGRokMesaBank8x08": {
-"triangles": 328,
+"triangles": 1281,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 280.0,
-66.4,
-3.1
+62.5,
+-26.8
 ],
-"radius": 307.4
+"radius": 317.7
 },
 "ARGRokMesaBank8x15": {
-"triangles": 410,
+"triangles": 1613,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 280.0,
-59.2,
-27.2
+83.2,
+-5.7
 ],
-"radius": 312.5
+"radius": 335.0
 },
 "ARGRokMesaBank8x30": {
-"triangles": 552,
+"triangles": 2303,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 280.0,
-58.0,
-82.5
+61.5,
+55.2
 ],
-"radius": 338.3
+"radius": 357.1
 },
 "ARGRokMesaBankIn08": {
-"triangles": 201,
+"triangles": 676,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-133.9,
-12.3,
-6.1
+142.8,
+5.5,
+7.4
 ],
-"radius": 229.5
+"radius": 233.0
 },
 "ARGRokMesaBankIn15": {
-"triangles": 231,
+"triangles": 826,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-143.5,
-6.6,
-30.8
+143.6,
+4.0,
+31.9
 ],
-"radius": 246.2
+"radius": 244.7
 },
 "ARGRokMesaBankIn30": {
-"triangles": 314,
+"triangles": 1082,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-160.4,
-26.0,
-83.0
+157.6,
+21.0,
+84.5
 ],
-"radius": 288.3
+"radius": 285.6
 },
 "ARGRokMesaBankOn08": {
-"triangles": 379,
+"triangles": 1350,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-281.5,
-47.2,
-10.6
+280.4,
+61.9,
+13.4
 ],
-"radius": 342.4
+"radius": 337.9
 },
 "ARGRokMesaBankOn15": {
-"triangles": 467,
+"triangles": 1667,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-283.1,
-43.8,
-30.9
+280.0,
+51.9,
+32.4
 ],
-"radius": 351.1
+"radius": 348.3
 },
 "ARGRokMesaBankOn30": {
-"triangles": 646,
+"triangles": 2365,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-280.8,
-90.1,
-86.5
+280.6,
+72.6,
+89.6
 ],
-"radius": 373.0
+"radius": 370.5
 },
 "ARGRokMesaBankOut08": {
-"triangles": 193,
+"triangles": 640,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-81.8,
-93.6,
-8.0
+87.9,
+83.2,
+10.1
 ],
-"radius": 179.4
+"radius": 179.0
 },
 "ARGRokMesaBankOut15": {
-"triangles": 246,
+"triangles": 763,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-90.3,
-80.7,
-33.6
+94.7,
+76.9,
+35.6
 ],
-"radius": 195.1
+"radius": 199.7
 },
 "ARGRokMesaBankOut30": {
-"triangles": 289,
+"triangles": 1083,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-89.2,
-83.9,
-84.8
+95.0,
+81.6,
+87.0
 ],
-"radius": 230.9
+"radius": 231.3
 },
 "ARGRokMesaBoulder05A": {
-"triangles": 60,
+"triangles": 155,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
 -0.5,
-0.2,
-7.2
+0.1,
+6.8
 ],
-"radius": 26.6
+"radius": 26.8
 },
 "ARGRokMesaBoulder05B": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-2.2,
--0.5,
-5.6
+2.6,
+-0.2,
+5.5
 ],
-"radius": 23.5
+"radius": 23.2
 },
 "ARGRokMesaBoulder12A": {
-"triangles": 130,
+"triangles": 346,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-1.8,
+2.3,
 0.2,
-13.8
+14.5
 ],
-"radius": 59.9
+"radius": 60.7
 },
 "ARGRokMesaBoulder12B": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-4.7,
-0.0,
-11.0
+3.4,
+0.1,
+11.1
 ],
-"radius": 58.2
+"radius": 59.6
 },
 "ARGRokMesaBoulder25A": {
-"triangles": 286,
+"triangles": 743,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
--13.0,
-6.1,
-34.4
+-11.6,
+7.7,
+35.2
 ],
-"radius": 142.8
+"radius": 144.7
 },
 "ARGRokMesaBoulder25B": {
-"triangles": 285,
+"triangles": 748,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-1.9,
+3.0,
 -9.7,
-25.3
+25.0
 ],
-"radius": 144.8
+"radius": 146.3
 },
 "ARGRokMesaBoulder50A": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-5.1,
-6.2,
-75.5
+6.4,
+7.3,
+74.4
 ],
-"radius": 268.5
+"radius": 272.3
 },
 "ARGRokMesaBoulder50B": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-2.1,
-22.2,
-57.1
+1.0,
+22.3,
+56.3
 ],
-"radius": 235.1
+"radius": 242.1
 },
 "ARGRokMesaCap06": {
-"triangles": 355,
+"triangles": 899,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 210.0,
-21.8,
-62.8
+20.8,
+65.3
 ],
-"radius": 284.9
+"radius": 282.6
 },
 "ARGRokMesaCap10": {
-"triangles": 586,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-350.4,
-37.8,
-63.7
-],
-"radius": 414.2
-},
-"ARGRokMesaCapEndL": {
-"triangles": 291,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-194.5,
-51.7,
-24.6
-],
-"radius": 257.6
-},
-"ARGRokMesaCapEndR": {
-"triangles": 288,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-156.6,
-58.3,
-24.7
-],
-"radius": 261.0
-},
-"ARGRokMesaCapIn": {
-"triangles": 321,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-196.1,
--49.8,
-66.3
-],
-"radius": 306.9
-},
-"ARGRokMesaCapOut": {
-"triangles": 286,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-134.0,
-70.5,
-65.0
-],
-"radius": 235.8
-},
-"ARGRokMesaEndL": {
-"triangles": 557,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-297.5,
-93.0,
-126.4
-],
-"radius": 396.3
-},
-"ARGRokMesaEndLHigh": {
-"triangles": 1405,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-437.5,
-99.8,
-301.7
-],
-"radius": 610.0
-},
-"ARGRokMesaEndR": {
-"triangles": 554,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-262.5,
-55.4,
-124.6
-],
-"radius": 401.6
-},
-"ARGRokMesaEndRHigh": {
-"triangles": 1396,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-402.5,
-69.3,
-300.9
-],
-"radius": 616.3
-},
-"ARGRokMesaFallen": {
-"triangles": 1020,
-"sheets": [
-"Rocks\\mesa"
-],
-"middle": [
-222.8,
--149.6,
-65.6
-],
-"radius": 270.3
-},
-"ARGRokMesaHollow": {
-"triangles": 1452,
+"triangles": 1473,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 350.0,
-196.5,
-137.7
+37.4,
+66.1
 ],
-"radius": 525.1
+"radius": 410.1
 },
-"ARGRokMesaIn": {
-"triangles": 377,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-226.2,
--4.3,
-136.4
-],
-"radius": 397.0
-},
-"ARGRokMesaInHigh": {
-"triangles": 629,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-237.2,
-2.9,
-313.9
-],
-"radius": 525.3
-},
-"ARGRokMesaLaid15": {
-"triangles": 834,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-145.5,
-57.9,
-35.6
-],
-"radius": 242.3
-},
-"ARGRokMesaLanding": {
-"triangles": 1080,
-"sheets": [
-"Rocks\\cover"
-],
-"middle": [
-140.0,
-105.0,
-16.9
-],
-"radius": 209.0
-},
-"ARGRokMesaLandmark": {
-"triangles": 7500,
-"sheets": [
-"Rocks\\mesa"
-],
-"middle": [
--6.2,
--21.0,
-600.2
-],
-"radius": 915.2,
-"big": true
-},
-"ARGRokMesaLedge": {
-"triangles": 420,
-"sheets": [
-"Rocks\\mesa"
-],
-"middle": [
-13.2,
--6.2,
--5.6
-],
-"radius": 191.0
-},
-"ARGRokMesaLogs15": {
+"ARGRokMesaCapEndL": {
 "triangles": 730,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-138.7,
-50.4,
-20.5
+193.6,
+56.6,
+47.4
 ],
-"radius": 243.0
+"radius": 254.5
+},
+"ARGRokMesaCapEndR": {
+"triangles": 768,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+157.5,
+62.1,
+46.6
+],
+"radius": 256.3
+},
+"ARGRokMesaCapIn": {
+"triangles": 823,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+197.4,
+-51.3,
+68.6
+],
+"radius": 304.0
+},
+"ARGRokMesaCapOut": {
+"triangles": 775,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+137.4,
+82.6,
+66.5
+],
+"radius": 247.0
+},
+"ARGRokMesaEndL": {
+"triangles": 1556,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+297.5,
+131.1,
+110.7
+],
+"radius": 416.3
+},
+"ARGRokMesaEndLHigh": {
+"triangles": 3893,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+438.3,
+132.2,
+284.9
+],
+"radius": 628.3
+},
+"ARGRokMesaEndR": {
+"triangles": 1572,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+262.5,
+79.8,
+109.4
+],
+"radius": 412.4
+},
+"ARGRokMesaEndRHigh": {
+"triangles": 3917,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+401.9,
+119.3,
+283.4
+],
+"radius": 630.3
+},
+"ARGRokMesaFallen": {
+"triangles": 2648,
+"sheets": [
+"Rocks\\mesa"
+],
+"middle": [
+223.6,
+-149.0,
+65.3
+],
+"radius": 271.4
+},
+"ARGRokMesaHollow": {
+"triangles": 3634,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+350.1,
+194.8,
+139.1
+],
+"radius": 519.5
+},
+"ARGRokMesaIn": {
+"triangles": 1044,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+221.4,
+-9.3,
+138.6
+],
+"radius": 389.5
+},
+"ARGRokMesaInHigh": {
+"triangles": 1731,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+232.8,
+4.0,
+315.6
+],
+"radius": 522.4
+},
+"ARGRokMesaLaid15": {
+"triangles": 2469,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+143.8,
+69.2,
+37.2
+],
+"radius": 232.0
+},
+"ARGRokMesaLanding": {
+"triangles": 5632,
+"sheets": [
+"Rocks\\cover"
+],
+"middle": [
+140.0,
+105.4,
+15.0
+],
+"radius": 214.3
+},
+"ARGRokMesaLandmark": {
+"triangles": 5799,
+"sheets": [
+"Rocks\\mesa"
+],
+"middle": [
+-18.0,
+0.6,
+620.8
+],
+"radius": 934.3,
+"big": true
+},
+"ARGRokMesaLedge": {
+"triangles": 1080,
+"sheets": [
+"Rocks\\mesa"
+],
+"middle": [
+1.6,
+21.5,
+-5.6
+],
+"radius": 242.4
+},
+"ARGRokMesaLogs15": {
+"triangles": 2226,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+141.7,
+41.0,
+20.0
+],
+"radius": 229.6
 },
 "ARGRokMesaOut": {
-"triangles": 314,
+"triangles": 872,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-120.6,
-99.1,
-135.8
+114.8,
+110.9,
+137.6
 ],
-"radius": 310.0
+"radius": 299.6
 },
 "ARGRokMesaOutHigh": {
-"triangles": 490,
+"triangles": 1395,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-120.6,
-107.8,
-310.1
+114.8,
+125.2,
+312.1
 ],
-"radius": 451.1
+"radius": 448.9
 },
 "ARGRokMesaOutcropLow": {
-"triangles": 520,
+"triangles": 1975,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-17.6,
--4.0,
-23.0
+31.2,
+20.0,
+22.8
 ],
-"radius": 318.8
+"radius": 265.7
 },
 "ARGRokMesaOutcropMid": {
-"triangles": 1000,
+"triangles": 3640,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
--17.3,
--28.1,
-51.0
+-25.2,
+-38.4,
+50.6
 ],
-"radius": 419.9
+"radius": 358.6
 },
 "ARGRokMesaOutcropTall": {
-"triangles": 1449,
+"triangles": 3769,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
--11.5,
-36.3,
-185.2
+-15.5,
+-9.6,
+185.0
 ],
-"radius": 531.2
+"radius": 488.1
 },
 "ARGRokMesaRampBank15": {
 "triangles": 1314,
@@ -2285,85 +2333,85 @@
 "radius": 388.5
 },
 "ARGRokMesaRun06": {
-"triangles": 445,
+"triangles": 1308,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 210.0,
-95.8,
-136.0
-],
-"radius": 363.4
-},
-"ARGRokMesaRun06High": {
-"triangles": 717,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-210.0,
-101.4,
-310.8
-],
-"radius": 488.3
-},
-"ARGRokMesaRun10": {
-"triangles": 737,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\mesa"
-],
-"middle": [
-350.0,
-92.6,
+94.6,
 138.0
 ],
-"radius": 469.1
+"radius": 358.2
+},
+"ARGRokMesaRun06High": {
+"triangles": 2018,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+210.2,
+94.9,
+312.9
+],
+"radius": 483.6
+},
+"ARGRokMesaRun10": {
+"triangles": 2062,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\mesa"
+],
+"middle": [
+350.5,
+93.5,
+139.9
+],
+"radius": 465.7
 },
 "ARGRokMesaRun10High": {
-"triangles": 1158,
+"triangles": 3365,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 350.0,
-94.7,
-311.7
+98.2,
+313.6
 ],
-"radius": 576.5
+"radius": 573.6
 },
 "ARGRokMesaRun16": {
-"triangles": 1124,
+"triangles": 3230,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-560.0,
-97.3,
-138.8
+560.5,
+65.4,
+140.2
 ],
-"radius": 653.9
+"radius": 652.8
 },
 "ARGRokMesaRun16High": {
-"triangles": 1684,
+"triangles": 4934,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-560.0,
-67.1,
-313.3
+560.4,
+69.4,
+315.0
 ],
-"radius": 732.5
+"radius": 733.3
 },
 "ARGRokMesaScree06": {
-"triangles": 732,
+"triangles": 2435,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
@@ -2371,12 +2419,12 @@
 "middle": [
 210.0,
 -77.3,
-30.9
+35.9
 ],
-"radius": 248.9
+"radius": 250.2
 },
 "ARGRokMesaScree10": {
-"triangles": 1252,
+"triangles": 3867,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
@@ -2384,346 +2432,370 @@
 "middle": [
 350.0,
 -138.1,
-83.9
+83.8
 ],
-"radius": 409.6
+"radius": 411.0
 },
 "ARGRokMesaShelf": {
-"triangles": 760,
+"triangles": 1975,
 "sheets": [
 "Rocks\\mesa"
 ],
 "middle": [
-23.5,
--17.4,
-23.2
+15.8,
+6.8,
+23.8
 ],
-"radius": 307.6
+"radius": 348.5
 },
 "ARGRokMesaStack06": {
-"triangles": 726,
+"triangles": 1830,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 210.0,
-103.1,
-335.3
+99.8,
+336.7
 ],
-"radius": 475.4
+"radius": 468.6
 },
 "ARGRokMesaStack10": {
-"triangles": 1168,
+"triangles": 3007,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 350.0,
-111.5,
-335.0
+107.7,
+336.9
 ],
-"radius": 554.9
+"radius": 555.6
 },
 "ARGRokMesaStack16": {
-"triangles": 1675,
+"triangles": 4365,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 560.0,
-113.2,
-334.2
+112.0,
+336.0
 ],
-"radius": 717.8
+"radius": 720.1
 },
 "ARGRokMesaStackIn": {
-"triangles": 646,
+"triangles": 1568,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-231.8,
-10.9,
-330.8
+232.8,
+24.3,
+332.5
 ],
-"radius": 500.5
+"radius": 507.2
 },
 "ARGRokMesaStackOut": {
-"triangles": 506,
+"triangles": 1250,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-109.8,
-122.4,
-334.4
+104.0,
+131.1,
+336.5
 ],
-"radius": 425.1
+"radius": 427.9
 },
 "ARGRokMesaStairCliff": {
-"triangles": 1466,
+"triangles": 3438,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-350.0,
-100.8,
-137.6
+350.1,
+112.4,
+139.1
 ],
-"radius": 494.0
+"radius": 491.2
 },
 "ARGRokMesaStepsBank15": {
-"triangles": 906,
+"triangles": 2921,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-176.5,
+175.8,
 148.9,
-30.7
+32.2
 ],
-"radius": 314.1
+"radius": 312.8
+},
+"ARGRokMesaStrew": {
+"triangles": 2180,
+"sheets": [
+"Rocks\\mesa"
+],
+"middle": [
+-13.8,
+9.9,
+-2.2
+],
+"radius": 103.4
+},
+"ARGRokMesaStrewWet": {
+"triangles": 1714,
+"sheets": [
+"Rocks\\mesa"
+],
+"middle": [
+8.1,
+2.3,
+-3.0
+],
+"radius": 100.7
 },
 "ARGRokMesaTalus": {
-"triangles": 1365,
+"triangles": 3788,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
 245.0,
--75.2,
-36.5
+-75.7,
+35.8
 ],
 "radius": 285.7
 },
 "ARGRokMesaWattle08": {
-"triangles": 886,
+"triangles": 3504,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-131.9,
-54.9,
-11.2
+140.7,
+49.7,
+11.3
 ],
-"radius": 229.6
+"radius": 223.2
 },
 "ARGRokMesaWattle15": {
-"triangles": 1024,
+"triangles": 5092,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mesa"
 ],
 "middle": [
-149.6,
-52.8,
-38.4
+141.5,
+49.0,
+36.4
 ],
-"radius": 239.6
+"radius": 227.1
 },
 "ARGRokMudBank4x04": {
-"triangles": 530,
+"triangles": 668,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 140.0,
-50.1,
--17.6
+71.0,
+-32.5
 ],
-"radius": 177.9
+"radius": 193.7
 },
 "ARGRokMudBank4x08": {
-"triangles": 576,
+"triangles": 1565,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 140.0,
-70.3,
--2.6
+87.6,
+-16.5
 ],
-"radius": 180.3
+"radius": 195.4
 },
 "ARGRokMudBank4x15": {
-"triangles": 680,
+"triangles": 2513,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 140.0,
-27.3,
-23.0
+33.6,
+7.6
 ],
-"radius": 194.5
+"radius": 207.9
 },
 "ARGRokMudBank8x04": {
-"triangles": 1189,
+"triangles": 1080,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 280.0,
-62.2,
--16.2
+78.2,
+-31.4
 ],
-"radius": 300.4
+"radius": 307.9
 },
 "ARGRokMudBank8x08": {
-"triangles": 1375,
+"triangles": 4651,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 280.0,
-25.9,
--2.1
+44.1,
+-16.4
 ],
-"radius": 307.0
+"radius": 318.3
 },
 "ARGRokMudBank8x15": {
-"triangles": 1391,
+"triangles": 5552,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 280.0,
-39.5,
-20.3
+50.9,
+4.7
 ],
-"radius": 311.6
+"radius": 321.6
 },
 "ARGRokMudBankIn04": {
-"triangles": 703,
+"triangles": 613,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-142.3,
-6.8,
--7.1
+134.5,
+0.2,
+-5.1
 ],
-"radius": 229.9
+"radius": 217.7
 },
 "ARGRokMudBankIn08": {
-"triangles": 764,
+"triangles": 3337,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-134.6,
--1.9,
-8.2
+142.9,
+-6.5,
+10.2
 ],
-"radius": 225.9
+"radius": 230.2
 },
 "ARGRokMudBankIn15": {
-"triangles": 774,
+"triangles": 3116,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 132.0,
--16.5,
-30.8
+-16.6,
+32.7
 ],
-"radius": 233.2
+"radius": 234.0
 },
 "ARGRokMudBankOn04": {
-"triangles": 1453,
+"triangles": 1071,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-281.1,
-53.1,
--6.9
+280.5,
+57.0,
+-5.4
 ],
-"radius": 333.0
+"radius": 330.6
 },
 "ARGRokMudBankOn08": {
-"triangles": 1562,
+"triangles": 6320,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-279.9,
-38.8,
-7.6
+279.5,
+35.4,
+9.8
 ],
-"radius": 338.7
+"radius": 335.2
 },
 "ARGRokMudBankOn15": {
-"triangles": 1660,
+"triangles": 6870,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-279.4,
-5.3,
-30.9
+280.4,
+4.0,
+33.0
 ],
-"radius": 353.6
+"radius": 348.4
 },
 "ARGRokMudBankOut04": {
-"triangles": 762,
+"triangles": 594,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-81.1,
-89.7,
--6.8
+81.6,
+91.8,
+-4.8
 ],
-"radius": 174.6
+"radius": 170.4
 },
 "ARGRokMudBankOut08": {
-"triangles": 774,
+"triangles": 3293,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-89.6,
-77.8,
-6.7
+91.5,
+74.5,
+8.5
 ],
-"radius": 183.3
+"radius": 180.6
 },
 "ARGRokMudBankOut15": {
-"triangles": 813,
+"triangles": 3553,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-107.8,
-53.8,
-31.3
+107.9,
+54.5,
+32.7
 ],
-"radius": 211.1
+"radius": 211.6
 },
 "ARGRokMudDrift": {
 "triangles": 492,
@@ -2731,52 +2803,52 @@
 "Rocks\\cover"
 ],
 "middle": [
-175.2,
-0.8,
-3.1
+189.6,
+2.1,
+3.9
 ],
-"radius": 195.5
+"radius": 181.5
 },
 "ARGRokMudLanding": {
-"triangles": 1118,
+"triangles": 5632,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
 104.8,
-13.8
+15.7
 ],
-"radius": 207.7
+"radius": 214.5
 },
 "ARGRokMudLogs15": {
-"triangles": 690,
+"triangles": 2207,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-140.4,
-49.9,
-22.6
+140.5,
+40.2,
+20.3
 ],
-"radius": 239.3
+"radius": 229.9
 },
 "ARGRokMudRampBank15": {
-"triangles": 1706,
+"triangles": 4554,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-279.8,
-116.1,
-34.2
+278.9,
+115.9,
+36.9
 ],
-"radius": 392.9
+"radius": 390.0
 },
 "ARGRokMudSlick": {
-"triangles": 420,
+"triangles": 600,
 "sheets": [
 "Rocks\\mud"
 ],
@@ -2788,7 +2860,7 @@
 "radius": 301.6
 },
 "ARGRokMudSlickSmall": {
-"triangles": 419,
+"triangles": 599,
 "sheets": [
 "Rocks\\mud"
 ],
@@ -2800,679 +2872,703 @@
 "radius": 179.9
 },
 "ARGRokMudStepsBank08": {
-"triangles": 1275,
+"triangles": 4844,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-173.1,
-95.1,
-9.7
+175.0,
+93.7,
+12.5
 ],
-"radius": 284.4
+"radius": 283.1
 },
 "ARGRokMudStepsBank15": {
-"triangles": 1557,
+"triangles": 4779,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
 176.2,
-145.6,
-31.4
+145.0,
+33.4
 ],
-"radius": 318.3
+"radius": 318.5
 },
 "ARGRokMudStranded": {
-"triangles": 984,
+"triangles": 2024,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
--10.6,
--11.3,
-46.4
+-8.6,
+-9.6,
+32.8
 ],
-"radius": 134.8
+"radius": 149.8
 },
 "ARGRokMudStrandedLow": {
-"triangles": 904,
+"triangles": 1824,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
--6.7,
--5.8,
-22.2
+-6.8,
+-6.2,
+9.9
 ],
-"radius": 105.1
+"radius": 122.8
+},
+"ARGRokMudStrew": {
+"triangles": 2142,
+"sheets": [
+"Rocks\\mud"
+],
+"middle": [
+1.9,
+8.2,
+-3.5
+],
+"radius": 102.6
+},
+"ARGRokMudStrewWet": {
+"triangles": 1734,
+"sheets": [
+"Rocks\\mud"
+],
+"middle": [
+-6.1,
+-0.1,
+-3.1
+],
+"radius": 95.3
 },
 "ARGRokMudWattle08": {
-"triangles": 833,
+"triangles": 3542,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-140.0,
-51.0,
-13.2
+141.4,
+49.5,
+12.1
 ],
-"radius": 228.7
+"radius": 219.9
 },
 "ARGRokMudWattle15": {
-"triangles": 1070,
+"triangles": 5086,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\mud"
 ],
 "middle": [
-138.9,
-46.0,
-37.0
+140.3,
+50.2,
+37.9
 ],
-"radius": 238.0
+"radius": 229.5
 },
 "ARGRokRidgeBank4x08": {
-"triangles": 196,
+"triangles": 512,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 140.0,
-61.1,
--1.4
+74.1,
+-13.5
 ],
-"radius": 184.8
+"radius": 198.5
 },
 "ARGRokRidgeBank4x15": {
-"triangles": 232,
+"triangles": 633,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 140.0,
-41.9,
-25.0
+42.2,
+9.2
 ],
-"radius": 204.1
+"radius": 213.5
 },
 "ARGRokRidgeBank4x30": {
-"triangles": 288,
+"triangles": 859,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 140.0,
-61.5,
-73.3
+62.7,
+57.3
 ],
-"radius": 234.6
+"radius": 246.2
 },
 "ARGRokRidgeBank8x08": {
-"triangles": 312,
+"triangles": 931,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 280.0,
-57.2,
--0.8
+74.3,
+-14.4
 ],
-"radius": 306.4
+"radius": 317.4
 },
 "ARGRokRidgeBank8x15": {
-"triangles": 396,
+"triangles": 1043,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 280.0,
-25.1,
-23.1
+28.1,
+10.6
 ],
-"radius": 321.0
+"radius": 327.7
 },
 "ARGRokRidgeBank8x30": {
-"triangles": 556,
+"triangles": 1610,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 280.0,
-72.5,
-81.8
+75.7,
+60.4
 ],
-"radius": 340.0
+"radius": 351.6
 },
 "ARGRokRidgeBankIn08": {
-"triangles": 185,
+"triangles": 509,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-140.6,
-4.4,
-9.4
+142.0,
+5.2,
+12.5
 ],
-"radius": 232.1
+"radius": 236.7
 },
 "ARGRokRidgeBankIn15": {
-"triangles": 229,
+"triangles": 585,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-152.1,
-9.6,
-29.8
+154.0,
+7.7,
+31.6
 ],
-"radius": 258.3
+"radius": 258.6
 },
 "ARGRokRidgeBankIn30": {
-"triangles": 283,
+"triangles": 771,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-162.1,
-30.1,
-86.2
+163.6,
+26.6,
+89.8
 ],
-"radius": 295.9
+"radius": 298.6
 },
 "ARGRokRidgeBankOn08": {
-"triangles": 383,
+"triangles": 996,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 280.0,
-68.7,
-8.2
+68.9,
+11.8
 ],
-"radius": 341.0
+"radius": 342.1
 },
 "ARGRokRidgeBankOn15": {
-"triangles": 449,
+"triangles": 1199,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-280.6,
-52.5,
-34.2
+280.2,
+49.9,
+37.1
 ],
-"radius": 354.4
+"radius": 352.9
 },
 "ARGRokRidgeBankOn30": {
-"triangles": 591,
+"triangles": 1581,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-280.6,
-61.1,
-84.6
+280.8,
+61.4,
+87.3
 ],
-"radius": 372.4
+"radius": 371.2
 },
 "ARGRokRidgeBankOut08": {
-"triangles": 189,
+"triangles": 486,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-91.9,
+92.0,
 79.6,
-5.5
+7.3
 ],
-"radius": 184.4
+"radius": 185.0
 },
 "ARGRokRidgeBankOut15": {
-"triangles": 225,
+"triangles": 609,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-101.2,
-72.9,
-35.4
+99.7,
+75.7,
+38.1
 ],
-"radius": 207.7
+"radius": 211.8
 },
 "ARGRokRidgeBankOut30": {
-"triangles": 284,
+"triangles": 739,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-98.3,
-81.2,
-81.9
+100.5,
+83.0,
+84.3
 ],
-"radius": 237.8
+"radius": 239.1
 },
 "ARGRokRidgeBoulder05A": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--0.5,
-0.9,
-5.5
+-0.3,
+1.0,
+5.3
 ],
-"radius": 25.3
+"radius": 26.1
 },
 "ARGRokRidgeBoulder05B": {
-"triangles": 57,
+"triangles": 156,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--0.1,
-0.0,
+0.1,
+0.3,
 4.4
 ],
-"radius": 21.6
+"radius": 22.2
 },
 "ARGRokRidgeBoulder12A": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--2.8,
--3.0,
-10.0
+-2.2,
+-2.2,
+10.3
 ],
-"radius": 62.4
+"radius": 63.1
 },
 "ARGRokRidgeBoulder12B": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
-3.3,
--1.8,
-9.1
+3.7,
+-2.6,
+8.4
 ],
-"radius": 61.4
+"radius": 61.6
 },
 "ARGRokRidgeBoulder25A": {
-"triangles": 286,
+"triangles": 748,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--1.0,
--8.3,
+1.0,
+-9.0,
 16.2
 ],
-"radius": 113.8
+"radius": 115.5
 },
 "ARGRokRidgeBoulder25B": {
-"triangles": 286,
+"triangles": 748,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--10.8,
--2.4,
-21.1
+-9.5,
+-3.3,
+20.4
 ],
-"radius": 117.3
+"radius": 120.0
 },
 "ARGRokRidgeBoulder50A": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--3.6,
--14.9,
-49.0
+-15.5,
+-19.0,
+50.6
 ],
-"radius": 259.7
+"radius": 270.7
 },
 "ARGRokRidgeBoulder50B": {
-"triangles": 596,
+"triangles": 1547,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
-8.6,
--17.3,
-40.5
+7.3,
+-16.8,
+42.5
 ],
-"radius": 234.5
+"radius": 235.9
 },
 "ARGRokRidgeCap06": {
-"triangles": 362,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-210.0,
-76.0,
-41.1
-],
-"radius": 278.1
-},
-"ARGRokRidgeCap10": {
-"triangles": 590,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-351.8,
-43.9,
-38.4
-],
-"radius": 410.9
-},
-"ARGRokRidgeCapEndL": {
-"triangles": 323,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-192.5,
-52.8,
-13.0
-],
-"radius": 243.1
-},
-"ARGRokRidgeCapEndR": {
-"triangles": 333,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-155.3,
-94.9,
-8.1
-],
-"radius": 253.9
-},
-"ARGRokRidgeCapIn": {
-"triangles": 335,
+"triangles": 909,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 210.7,
--10.9,
-35.1
+74.0,
+43.1
 ],
-"radius": 326.6
+"radius": 279.8
 },
-"ARGRokRidgeCapOut": {
-"triangles": 324,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-122.5,
-107.2,
-37.0
-],
-"radius": 223.4
-},
-"ARGRokRidgeEndL": {
-"triangles": 547,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-297.5,
-72.6,
-152.8
-],
-"radius": 408.8
-},
-"ARGRokRidgeEndLHigh": {
-"triangles": 1349,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-437.5,
-82.3,
-313.7
-],
-"radius": 619.6
-},
-"ARGRokRidgeEndR": {
-"triangles": 555,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-262.5,
-84.8,
-135.1
-],
-"radius": 400.6
-},
-"ARGRokRidgeEndRHigh": {
-"triangles": 1353,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\ridge"
-],
-"middle": [
-402.5,
-93.8,
-310.2
-],
-"radius": 609.7
-},
-"ARGRokRidgeFallen": {
-"triangles": 1020,
-"sheets": [
-"Rocks\\ridge"
-],
-"middle": [
-224.3,
--150.5,
-53.4
-],
-"radius": 268.2
-},
-"ARGRokRidgeHollow": {
-"triangles": 1588,
+"ARGRokRidgeCap10": {
+"triangles": 1460,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 350.0,
-209.0,
-143.0
+40.2,
+40.9
 ],
-"radius": 546.7
+"radius": 410.5
+},
+"ARGRokRidgeCapEndL": {
+"triangles": 786,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+193.6,
+53.5,
+22.1
+],
+"radius": 246.8
+},
+"ARGRokRidgeCapEndR": {
+"triangles": 816,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+157.5,
+98.2,
+17.1
+],
+"radius": 253.2
+},
+"ARGRokRidgeCapIn": {
+"triangles": 872,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+247.5,
+-20.6,
+37.1
+],
+"radius": 366.7
+},
+"ARGRokRidgeCapOut": {
+"triangles": 729,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+95.4,
+78.1,
+39.2
+],
+"radius": 188.5
+},
+"ARGRokRidgeEndL": {
+"triangles": 1609,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+297.5,
+76.6,
+137.9
+],
+"radius": 421.1
+},
+"ARGRokRidgeEndLHigh": {
+"triangles": 3885,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+438.3,
+91.8,
+299.8
+],
+"radius": 633.6
+},
+"ARGRokRidgeEndR": {
+"triangles": 1542,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+262.5,
+86.4,
+121.6
+],
+"radius": 412.0
+},
+"ARGRokRidgeEndRHigh": {
+"triangles": 3856,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+402.6,
+97.0,
+290.6
+],
+"radius": 625.7
+},
+"ARGRokRidgeFallen": {
+"triangles": 2655,
+"sheets": [
+"Rocks\\ridge"
+],
+"middle": [
+225.2,
+-150.6,
+52.5
+],
+"radius": 269.6
+},
+"ARGRokRidgeHollow": {
+"triangles": 3761,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\ridge"
+],
+"middle": [
+351.1,
+209.0,
+144.5
+],
+"radius": 548.1
 },
 "ARGRokRidgeIn": {
-"triangles": 367,
+"triangles": 1109,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-214.0,
--14.7,
-144.7
+218.6,
+-16.0,
+147.3
 ],
-"radius": 393.6
+"radius": 398.6
 },
 "ARGRokRidgeInHigh": {
-"triangles": 598,
+"triangles": 1790,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-252.2,
-10.0,
-318.5
+251.6,
+16.8,
+320.2
 ],
-"radius": 543.6
+"radius": 549.3
 },
 "ARGRokRidgeLaid15": {
-"triangles": 817,
+"triangles": 2424,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-142.6,
-59.1,
-33.4
+140.5,
+69.3,
+35.1
 ],
-"radius": 232.5
+"radius": 229.4
 },
 "ARGRokRidgeLanding": {
-"triangles": 1118,
+"triangles": 5724,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
-139.6,
-104.4,
-13.7
+140.0,
+104.9,
+15.2
 ],
-"radius": 207.9
+"radius": 214.6
 },
 "ARGRokRidgeLandmark": {
-"triangles": 6999,
+"triangles": 5798,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
-51.9,
--3.1,
-459.0
+52.1,
+-3.3,
+459.1
 ],
-"radius": 937.2,
+"radius": 937.3,
 "big": true
 },
 "ARGRokRidgeLedge": {
-"triangles": 419,
+"triangles": 1022,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--11.8,
-22.9,
--5.7
+-0.7,
+11.9,
+-4.5
 ],
-"radius": 208.2
+"radius": 186.6
 },
 "ARGRokRidgeLogs15": {
-"triangles": 724,
+"triangles": 2138,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-140.4,
-46.9,
-18.9
+142.3,
+41.3,
+23.6
 ],
-"radius": 230.3
+"radius": 231.6
 },
 "ARGRokRidgeOut": {
-"triangles": 292,
+"triangles": 859,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-131.9,
-85.1,
-135.6
+137.1,
+88.6,
+136.5
 ],
-"radius": 319.9
+"radius": 325.1
 },
 "ARGRokRidgeOutHigh": {
-"triangles": 481,
+"triangles": 1375,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-132.1,
-101.4,
-313.4
+137.3,
+107.0,
+315.4
 ],
-"radius": 464.5
+"radius": 474.5
 },
 "ARGRokRidgeOutcropLow": {
-"triangles": 519,
+"triangles": 1976,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--21.4,
-29.7,
-16.1
+-21.1,
+29.4,
+15.9
 ],
-"radius": 326.4
+"radius": 326.7
 },
 "ARGRokRidgeOutcropMid": {
-"triangles": 999,
+"triangles": 3640,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--24.0,
--17.6,
-60.8
+-24.8,
+-17.1,
+60.5
 ],
-"radius": 379.8
+"radius": 379.4
 },
 "ARGRokRidgeOutcropTall": {
-"triangles": 1449,
+"triangles": 3769,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--16.8,
-5.8,
-209.6
+-17.5,
+6.1,
+210.3
 ],
-"radius": 474.1
+"radius": 474.0
 },
 "ARGRokRidgeRampBank15": {
 "triangles": 1278,
@@ -3488,85 +3584,85 @@
 "radius": 384.5
 },
 "ARGRokRidgeRun06": {
-"triangles": 404,
+"triangles": 1209,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-210.0,
+210.1,
 52.6,
-145.6
+147.6
 ],
-"radius": 365.3
+"radius": 366.6
 },
 "ARGRokRidgeRun06High": {
-"triangles": 703,
+"triangles": 1975,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-210.0,
-73.4,
-311.4
+210.3,
+78.3,
+312.1
 ],
-"radius": 495.0
+"radius": 497.3
 },
 "ARGRokRidgeRun10": {
-"triangles": 724,
+"triangles": 2106,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-350.0,
+351.1,
 87.2,
-150.0
+152.5
 ],
-"radius": 479.5
+"radius": 481.6
 },
 "ARGRokRidgeRun10High": {
-"triangles": 1159,
+"triangles": 3306,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-350.0,
-109.1,
-321.5
+350.8,
+108.0,
+322.6
 ],
-"radius": 592.1
+"radius": 593.7
 },
 "ARGRokRidgeRun16": {
-"triangles": 1126,
+"triangles": 3302,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-560.0,
-61.4,
-153.8
+560.9,
+59.5,
+155.9
 ],
-"radius": 670.5
+"radius": 672.7
 },
 "ARGRokRidgeRun16High": {
-"triangles": 1669,
+"triangles": 4859,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-560.0,
-87.4,
-314.9
+561.3,
+91.9,
+315.9
 ],
-"radius": 737.0
+"radius": 740.4
 },
 "ARGRokRidgeScree06": {
-"triangles": 781,
+"triangles": 2541,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
@@ -3574,61 +3670,61 @@
 "middle": [
 210.0,
 -93.4,
-43.3
+46.5
 ],
-"radius": 260.2
+"radius": 261.2
 },
 "ARGRokRidgeScree10": {
-"triangles": 1166,
+"triangles": 3705,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 350.0,
--105.4,
-44.0
+-105.7,
+45.9
 ],
-"radius": 386.8
+"radius": 387.3
 },
 "ARGRokRidgeShelf": {
-"triangles": 760,
+"triangles": 1976,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
--1.2,
-0.1,
-24.2
+-9.7,
+13.5,
+24.7
 ],
-"radius": 317.6
+"radius": 353.4
 },
 "ARGRokRidgeSlope06": {
-"triangles": 443,
+"triangles": 1153,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
 210.0,
 236.0,
-101.1
+101.0
 ],
 "radius": 489.8
 },
 "ARGRokRidgeSlope10": {
-"triangles": 739,
+"triangles": 1923,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
 350.0,
-209.5,
-101.6
+209.8,
+101.5
 ],
-"radius": 564.4
+"radius": 564.7
 },
 "ARGRokRidgeStairCliff": {
-"triangles": 1469,
+"triangles": 3442,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
@@ -3636,585 +3732,609 @@
 "middle": [
 350.0,
 130.2,
-141.5
+143.3
 ],
-"radius": 492.0
+"radius": 492.8
 },
 "ARGRokRidgeStepsBank15": {
-"triangles": 876,
+"triangles": 2841,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-175.6,
-150.2,
-33.3
+175.0,
+155.2,
+36.2
 ],
-"radius": 315.6
+"radius": 317.8
+},
+"ARGRokRidgeStrew": {
+"triangles": 2207,
+"sheets": [
+"Rocks\\ridge"
+],
+"middle": [
+1.9,
+0.0,
+-2.8
+],
+"radius": 121.1
+},
+"ARGRokRidgeStrewWet": {
+"triangles": 1674,
+"sheets": [
+"Rocks\\ridge"
+],
+"middle": [
+15.3,
+2.9,
+-3.4
+],
+"radius": 99.9
 },
 "ARGRokRidgeTalus": {
-"triangles": 1419,
+"triangles": 3865,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
 245.0,
--92.8,
-35.1
+-93.6,
+36.4
 ],
-"radius": 297.3
+"radius": 297.6
 },
 "ARGRokRidgeTilted": {
-"triangles": 1340,
+"triangles": 3484,
 "sheets": [
 "Rocks\\ridge"
 ],
 "middle": [
-72.6,
--17.6,
--41.2
+72.7,
+-19.4,
+-38.2
 ],
-"radius": 228.9
+"radius": 233.3
 },
 "ARGRokRidgeWattle08": {
-"triangles": 903,
+"triangles": 3492,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-139.2,
-44.7,
-10.4
+138.9,
+49.1,
+14.1
 ],
-"radius": 226.7
+"radius": 221.3
 },
 "ARGRokRidgeWattle15": {
-"triangles": 1018,
+"triangles": 5045,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\ridge"
 ],
 "middle": [
-140.2,
-48.1,
-37.1
+141.9,
+50.1,
+36.3
 ],
-"radius": 232.8
+"radius": 227.5
 },
 "ARGRokRiverBank4x08": {
-"triangles": 424,
+"triangles": 1592,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 140.0,
-51.0,
--1.2
+68.5,
+-14.5
 ],
-"radius": 182.0
+"radius": 198.5
 },
 "ARGRokRiverBank4x15": {
-"triangles": 562,
+"triangles": 2467,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 140.0,
-2.0,
-23.3
+12.6,
+7.6
 ],
-"radius": 194.9
+"radius": 208.5
 },
 "ARGRokRiverBank4x30": {
-"triangles": 716,
+"triangles": 2692,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 140.0,
-70.6,
-78.0
+80.1,
+64.1
 ],
-"radius": 221.4
+"radius": 236.1
 },
 "ARGRokRiverBank8x08": {
-"triangles": 941,
+"triangles": 4544,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 280.0,
-70.1,
-1.4
+91.7,
+-15.3
 ],
-"radius": 309.7
+"radius": 322.1
 },
 "ARGRokRiverBank8x15": {
-"triangles": 990,
+"triangles": 4253,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 280.0,
-7.4,
-25.1
+10.7,
+10.6
 ],
-"radius": 315.2
+"radius": 321.9
 },
 "ARGRokRiverBank8x30": {
-"triangles": 1360,
+"triangles": 5499,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 280.0,
-34.4,
-79.9
+43.1,
+64.7
 ],
-"radius": 334.5
+"radius": 345.3
 },
 "ARGRokRiverBankIn08": {
-"triangles": 524,
+"triangles": 2383,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-136.3,
--1.5,
-8.1
+138.3,
+0.5,
+10.5
 ],
-"radius": 229.3
+"radius": 230.0
 },
 "ARGRokRiverBankIn15": {
-"triangles": 620,
+"triangles": 2354,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-129.4,
+131.8,
 -19.1,
-32.0
+34.5
 ],
-"radius": 232.0
+"radius": 231.2
 },
 "ARGRokRiverBankIn30": {
-"triangles": 692,
+"triangles": 2882,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-121.0,
--29.1,
-84.9
+123.0,
+-25.5,
+87.3
 ],
-"radius": 243.9
+"radius": 245.8
 },
 "ARGRokRiverBankOn08": {
-"triangles": 1120,
+"triangles": 5293,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-277.5,
-42.6,
-6.9
+280.5,
+44.6,
+8.8
 ],
-"radius": 338.7
+"radius": 337.4
 },
 "ARGRokRiverBankOn15": {
-"triangles": 1304,
+"triangles": 5179,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-280.6,
-27.8,
-31.5
+280.3,
+28.4,
+33.4
 ],
-"radius": 343.2
+"radius": 341.4
 },
 "ARGRokRiverBankOn30": {
-"triangles": 1442,
+"triangles": 5724,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-280.6,
--9.1,
-82.7
+278.7,
+-5.7,
+84.4
 ],
-"radius": 360.3
+"radius": 359.4
 },
 "ARGRokRiverBankOut08": {
-"triangles": 529,
+"triangles": 3025,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-89.7,
-77.1,
-5.7
+90.7,
+77.8,
+7.7
 ],
-"radius": 180.0
+"radius": 180.2
 },
 "ARGRokRiverBankOut15": {
-"triangles": 613,
+"triangles": 2117,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-104.3,
-57.4,
-31.1
+105.4,
+53.6,
+33.2
 ],
-"radius": 208.4
+"radius": 205.5
 },
 "ARGRokRiverBankOut30": {
-"triangles": 691,
+"triangles": 2931,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-105.8,
-50.9,
-82.7
+105.0,
+51.5,
+85.5
 ],
-"radius": 230.4
+"radius": 230.7
 },
 "ARGRokRiverBoulder05A": {
-"triangles": 60,
-"sheets": [
-"Rocks\\river"
-],
-"middle": [
-1.7,
--1.2,
-6.0
-],
-"radius": 26.8
-},
-"ARGRokRiverBoulder05B": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
 1.5,
--0.8,
-5.4
+-0.7,
+5.8
 ],
-"radius": 23.3
+"radius": 26.4
+},
+"ARGRokRiverBoulder05B": {
+"triangles": 156,
+"sheets": [
+"Rocks\\river"
+],
+"middle": [
+1.5,
+-1.1,
+5.0
+],
+"radius": 23.7
 },
 "ARGRokRiverBoulder12A": {
-"triangles": 132,
+"triangles": 370,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-1.3,
-3.5,
+0.0,
+4.0,
 17.9
 ],
-"radius": 59.5
+"radius": 60.4
 },
 "ARGRokRiverBoulder12B": {
-"triangles": 132,
+"triangles": 346,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-5.1,
-8.5,
-12.3
+5.9,
+7.6,
+11.9
 ],
-"radius": 59.3
+"radius": 60.4
 },
 "ARGRokRiverBoulder25A": {
-"triangles": 299,
+"triangles": 830,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-0.8,
--1.7,
-32.6
+0.7,
+-1.6,
+32.8
 ],
-"radius": 120.3
+"radius": 121.3
 },
 "ARGRokRiverBoulder25B": {
-"triangles": 296,
+"triangles": 748,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--5.3,
-5.8,
-23.5
+-6.0,
+6.5,
+23.6
 ],
-"radius": 124.9
+"radius": 125.7
 },
 "ARGRokRiverBoulder50A": {
-"triangles": 805,
+"triangles": 1678,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--2.9,
-3.2,
-74.6
+-3.2,
+2.1,
+74.4
 ],
-"radius": 285.2
+"radius": 289.7
 },
 "ARGRokRiverBoulder50B": {
-"triangles": 754,
+"triangles": 1652,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--22.0,
--8.9,
+-21.1,
+-8.1,
 49.2
 ],
-"radius": 238.6
+"radius": 239.7
 },
 "ARGRokRiverCap06": {
-"triangles": 350,
+"triangles": 810,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-210.4,
-51.8,
-38.9
+211.2,
+52.9,
+41.3
 ],
-"radius": 288.3
+"radius": 284.5
 },
 "ARGRokRiverCap10": {
-"triangles": 533,
+"triangles": 1289,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-351.4,
-66.4,
-37.6
+351.1,
+67.1,
+39.8
 ],
-"radius": 413.0
+"radius": 408.1
 },
 "ARGRokRiverCapEndL": {
-"triangles": 288,
+"triangles": 623,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-194.3,
-110.2,
-9.6
+193.2,
+119.2,
+17.7
 ],
-"radius": 253.9
+"radius": 257.6
 },
 "ARGRokRiverCapEndR": {
-"triangles": 252,
+"triangles": 659,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-155.8,
-123.1,
-4.9
+157.5,
+118.2,
+13.8
 ],
-"radius": 262.7
+"radius": 259.0
 },
 "ARGRokRiverCapIn": {
-"triangles": 287,
+"triangles": 685,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-220.3,
--17.7,
-37.9
+250.5,
+-39.9,
+42.4
 ],
-"radius": 324.7
+"radius": 359.2
 },
 "ARGRokRiverCapOut": {
-"triangles": 254,
+"triangles": 630,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-119.1,
-113.0,
-38.8
+83.9,
+83.2,
+40.0
 ],
-"radius": 222.7
+"radius": 176.2
 },
 "ARGRokRiverEndL": {
-"triangles": 609,
+"triangles": 1628,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 297.5,
-91.7,
-138.3
+91.8,
+125.2
 ],
-"radius": 411.5
+"radius": 421.2
 },
 "ARGRokRiverEndLHigh": {
-"triangles": 1587,
+"triangles": 3933,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-437.5,
-64.9,
-313.0
+438.5,
+66.1,
+298.1
 ],
-"radius": 645.1
+"radius": 657.8
 },
 "ARGRokRiverEndR": {
-"triangles": 624,
+"triangles": 1716,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 262.5,
-97.4,
-137.8
+99.7,
+123.1
 ],
-"radius": 412.8
+"radius": 424.6
 },
 "ARGRokRiverEndRHigh": {
-"triangles": 1640,
+"triangles": 3977,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-402.5,
-55.7,
-314.6
+404.1,
+55.6,
+299.1
 ],
-"radius": 628.9
+"radius": 642.2
 },
 "ARGRokRiverFallen": {
-"triangles": 902,
+"triangles": 2096,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-205.2,
--151.1,
-56.0
+205.0,
+-150.3,
+56.4
 ],
-"radius": 277.2
+"radius": 284.1
 },
 "ARGRokRiverFord": {
-"triangles": 915,
+"triangles": 2434,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-218.8,
-8.9,
-4.2
+219.3,
+8.8,
+3.9
 ],
-"radius": 277.9
+"radius": 277.4
 },
 "ARGRokRiverHollow": {
-"triangles": 1728,
+"triangles": 4033,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-350.0,
-189.5,
-143.4
+350.6,
+191.1,
+145.3
 ],
-"radius": 546.6
+"radius": 548.1
 },
 "ARGRokRiverIn": {
-"triangles": 437,
+"triangles": 1202,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-248.3,
-5.8,
-140.5
+247.7,
+5.1,
+142.3
 ],
-"radius": 431.0
+"radius": 432.6
 },
 "ARGRokRiverInHigh": {
-"triangles": 782,
+"triangles": 1893,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-242.7,
-4.2,
-312.5
+250.7,
+9.5,
+314.5
 ],
-"radius": 537.3
+"radius": 545.8
 },
 "ARGRokRiverLaid15": {
-"triangles": 968,
+"triangles": 2524,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-140.5,
-61.5,
+139.5,
+71.4,
 35.1
 ],
-"radius": 233.1
+"radius": 228.0
 },
 "ARGRokRiverLanding": {
-"triangles": 1118,
+"triangles": 5724,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-105.0,
-11.7
+105.1,
+15.4
 ],
-"radius": 207.2
+"radius": 214.5
 },
 "ARGRokRiverLandmark": {
-"triangles": 7853,
+"triangles": 7451,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
@@ -4222,112 +4342,112 @@
 "middle": [
 910.0,
 200.1,
-330.7
+332.5
 ],
-"radius": 1080.7,
+"radius": 1081.4,
 "big": true
 },
 "ARGRokRiverLedge": {
-"triangles": 439,
+"triangles": 902,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--15.7,
-6.2,
--6.4
+57.0,
+14.6,
+-5.0
 ],
-"radius": 210.4
+"radius": 170.3
 },
 "ARGRokRiverLogs15": {
-"triangles": 854,
+"triangles": 2228,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-139.4,
-42.7,
-20.6
+138.0,
+41.2,
+21.6
 ],
-"radius": 233.2
+"radius": 230.6
 },
 "ARGRokRiverOut": {
-"triangles": 364,
+"triangles": 978,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 140.6,
-83.3,
-136.5
+95.2,
+138.3
 ],
-"radius": 340.5
+"radius": 347.5
 },
 "ARGRokRiverOutHigh": {
-"triangles": 652,
+"triangles": 1574,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-144.4,
-98.0,
-313.1
+144.7,
+97.7,
+315.1
 ],
-"radius": 481.1
+"radius": 483.3
 },
 "ARGRokRiverOutcropLow": {
-"triangles": 608,
+"triangles": 2195,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--9.5,
+-7.8,
 -23.0,
-22.2
+21.8
 ],
-"radius": 400.5
+"radius": 401.7
 },
 "ARGRokRiverOutcropMid": {
-"triangles": 1180,
+"triangles": 3439,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--2.5,
--0.2,
-58.1
+-2.8,
+-0.6,
+59.2
 ],
-"radius": 314.6
+"radius": 316.1
 },
 "ARGRokRiverOutcropTall": {
-"triangles": 1493,
+"triangles": 3373,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
 11.8,
--40.0,
-213.3
+-39.8,
+213.5
 ],
-"radius": 487.4
+"radius": 487.1
 },
 "ARGRokRiverPlunge": {
-"triangles": 828,
+"triangles": 2093,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
--4.6,
--97.0,
--0.7
+-3.3,
+-96.2,
+-2.1
 ],
-"radius": 365.2
+"radius": 365.3
 },
 "ARGRokRiverPointBar": {
-"triangles": 999,
+"triangles": 1616,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
@@ -4335,12 +4455,12 @@
 "middle": [
 0.0,
 0.0,
-6.0
+5.8
 ],
 "radius": 361.4
 },
 "ARGRokRiverPointBarSmall": {
-"triangles": 895,
+"triangles": 1641,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
@@ -4350,7 +4470,7 @@
 0.0,
 0.4
 ],
-"radius": 205.3
+"radius": 205.4
 },
 "ARGRokRiverRampBank15": {
 "triangles": 1913,
@@ -4366,98 +4486,98 @@
 "radius": 391.1
 },
 "ARGRokRiverRun06": {
-"triangles": 480,
+"triangles": 1287,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-210.0,
-76.4,
-136.5
+211.1,
+77.5,
+138.3
 ],
-"radius": 384.6
+"radius": 385.7
 },
 "ARGRokRiverRun06High": {
-"triangles": 952,
+"triangles": 2295,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-210.0,
-47.4,
-316.1
+210.4,
+47.2,
+317.6
 ],
-"radius": 510.7
+"radius": 512.2
 },
 "ARGRokRiverRun10": {
-"triangles": 799,
+"triangles": 2200,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 350.0,
-98.7,
-140.0
+99.3,
+141.6
 ],
-"radius": 499.6
+"radius": 500.0
 },
 "ARGRokRiverRun10High": {
-"triangles": 1502,
+"triangles": 3597,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 350.0,
-69.8,
-315.8
+68.9,
+317.4
 ],
-"radius": 600.5
+"radius": 601.9
 },
 "ARGRokRiverRun16": {
-"triangles": 1298,
+"triangles": 3498,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-560.0,
-130.0,
-142.4
+561.7,
+130.8,
+144.5
 ],
-"radius": 671.4
+"radius": 673.8
 },
 "ARGRokRiverRun16High": {
-"triangles": 1769,
+"triangles": 4330,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 560.0,
-75.0,
-318.0
+75.3,
+320.0
 ],
-"radius": 756.0
+"radius": 757.2
 },
 "ARGRokRiverScree06": {
-"triangles": 791,
+"triangles": 2507,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 210.0,
--89.5,
-37.5
+-89.4,
+37.3
 ],
-"radius": 256.6
+"radius": 256.5
 },
 "ARGRokRiverScree10": {
-"triangles": 1395,
+"triangles": 3819,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
@@ -4465,700 +4585,724 @@
 "middle": [
 350.0,
 -138.1,
-105.4
+107.9
 ],
-"radius": 417.0
+"radius": 416.9
 },
 "ARGRokRiverShelf": {
-"triangles": 831,
+"triangles": 2228,
 "sheets": [
 "Rocks\\river"
 ],
 "middle": [
-10.8,
-7.4,
-23.4
+-6.6,
+-38.2,
+24.2
 ],
-"radius": 351.6
+"radius": 381.1
 },
 "ARGRokRiverSod": {
-"triangles": 686,
+"triangles": 1445,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-57.3,
--21.5,
-11.1
+56.9,
+-22.2,
+12.5
 ],
-"radius": 155.1
+"radius": 155.8
 },
 "ARGRokRiverStairCliff": {
-"triangles": 1661,
+"triangles": 3605,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-350.0,
-130.0,
-139.3
+350.7,
+131.0,
+141.0
 ],
-"radius": 494.5
+"radius": 495.4
 },
 "ARGRokRiverStepsBank15": {
-"triangles": 1421,
+"triangles": 4886,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
-174.4,
-144.1,
-32.7
+175.9,
+150.4,
+35.2
 ],
-"radius": 322.4
+"radius": 325.9
+},
+"ARGRokRiverStrew": {
+"triangles": 2062,
+"sheets": [
+"Rocks\\river"
+],
+"middle": [
+10.6,
+-2.5,
+-4.3
+],
+"radius": 118.1
+},
+"ARGRokRiverStrewWet": {
+"triangles": 1654,
+"sheets": [
+"Rocks\\river"
+],
+"middle": [
+20.3,
+0.1,
+-4.3
+],
+"radius": 91.9
 },
 "ARGRokRiverTalus": {
-"triangles": 1245,
+"triangles": 3408,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 245.0,
--83.2,
-27.1
+-84.5,
+27.2
 ],
-"radius": 292.1
+"radius": 292.0
 },
 "ARGRokRiverWattle08": {
-"triangles": 983,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\river"
-],
-"middle": [
-136.1,
-49.1,
-12.8
-],
-"radius": 232.1
-},
-"ARGRokRiverWattle15": {
-"triangles": 1188,
+"triangles": 3601,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\river"
 ],
 "middle": [
 138.4,
-52.2,
-38.2
+48.7,
+13.6
 ],
-"radius": 236.5
+"radius": 221.3
+},
+"ARGRokRiverWattle15": {
+"triangles": 5115,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\river"
+],
+"middle": [
+142.9,
+50.1,
+37.7
+],
+"radius": 229.9
 },
 "ARGRokRootBank4x08": {
-"triangles": 393,
+"triangles": 707,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 140.0,
-47.4,
--2.4
+62.7,
+-20.7
 ],
-"radius": 187.2
+"radius": 204.4
 },
 "ARGRokRootBank4x15": {
-"triangles": 561,
-"sheets": [
-"Rocks\\cover",
-"Rocks\\root"
-],
-"middle": [
-136.1,
-51.4,
-16.3
-],
-"radius": 207.6
-},
-"ARGRokRootBank4x30": {
-"triangles": 769,
+"triangles": 987,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 140.0,
-53.3,
-80.2
+73.5,
+10.7
 ],
-"radius": 223.7
+"radius": 215.8
+},
+"ARGRokRootBank4x30": {
+"triangles": 1275,
+"sheets": [
+"Rocks\\cover",
+"Rocks\\root"
+],
+"middle": [
+150.1,
+59.9,
+61.9
+],
+"radius": 244.1
 },
 "ARGRokRootBank8x08": {
-"triangles": 1052,
+"triangles": 1511,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 280.0,
-62.2,
--0.8
+79.4,
+-17.2
 ],
-"radius": 309.0
+"radius": 321.1
 },
 "ARGRokRootBank8x15": {
-"triangles": 1005,
+"triangles": 2125,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 280.0,
-33.4,
-24.9
+45.6,
+8.1
 ],
-"radius": 312.8
+"radius": 322.3
 },
 "ARGRokRootBank8x30": {
-"triangles": 1574,
+"triangles": 2260,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 280.0,
-57.1,
-84.3
+67.3,
+67.1
 ],
-"radius": 337.9
+"radius": 351.8
 },
 "ARGRokRootBankIn08": {
-"triangles": 603,
+"triangles": 1121,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-139.7,
-1.8,
-8.8
+136.4,
+1.9,
+11.2
 ],
-"radius": 242.0
+"radius": 242.4
 },
 "ARGRokRootBankIn15": {
-"triangles": 698,
+"triangles": 1154,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-136.5,
--6.2,
-33.3
+137.6,
+1.4,
+35.8
 ],
-"radius": 238.3
+"radius": 242.9
 },
 "ARGRokRootBankIn30": {
-"triangles": 669,
+"triangles": 1269,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-144.3,
+140.3,
 5.0,
-85.1
+85.3
 ],
-"radius": 276.2
+"radius": 279.0
 },
 "ARGRokRootBankOn08": {
-"triangles": 1348,
+"triangles": 2008,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-281.7,
-68.6,
-9.0
+280.5,
+70.9,
+9.1
 ],
-"radius": 358.2
+"radius": 337.2
 },
 "ARGRokRootBankOn15": {
-"triangles": 1482,
+"triangles": 2166,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-271.2,
-31.5,
-37.5
+289.8,
+30.4,
+40.7
 ],
-"radius": 358.7
+"radius": 355.8
 },
 "ARGRokRootBankOn30": {
-"triangles": 1769,
+"triangles": 2480,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-282.0,
-41.8,
-87.5
+273.1,
+45.5,
+90.5
 ],
-"radius": 368.3
+"radius": 373.0
 },
 "ARGRokRootBankOut08": {
-"triangles": 583,
+"triangles": 935,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-85.1,
-93.1,
-8.2
+90.8,
+80.1,
+7.9
 ],
-"radius": 185.8
+"radius": 179.5
 },
 "ARGRokRootBankOut15": {
-"triangles": 614,
+"triangles": 1229,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-90.3,
-68.2,
-33.6
+91.4,
+71.8,
+36.3
 ],
-"radius": 205.4
+"radius": 210.0
 },
 "ARGRokRootBankOut30": {
-"triangles": 620,
+"triangles": 1280,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-95.5,
-65.4,
-87.2
+98.5,
+63.2,
+86.7
 ],
-"radius": 233.4
+"radius": 235.7
 },
 "ARGRokRootBoulder05A": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--0.4,
+-0.7,
 0.4,
-5.7
+5.8
 ],
-"radius": 24.7
+"radius": 24.9
 },
 "ARGRokRootBoulder05B": {
-"triangles": 60,
+"triangles": 156,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--1.4,
-1.2,
-6.3
+-0.5,
+1.1,
+6.2
 ],
-"radius": 22.2
+"radius": 22.6
 },
 "ARGRokRootBoulder12A": {
-"triangles": 132,
+"triangles": 343,
+"sheets": [
+"Rocks\\root"
+],
+"middle": [
+4.5,
+4.5,
+11.3
+],
+"radius": 65.8
+},
+"ARGRokRootBoulder12B": {
+"triangles": 346,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
 4.4,
-4.7,
-12.6
+4.0,
+12.7
 ],
-"radius": 65.0
-},
-"ARGRokRootBoulder12B": {
-"triangles": 132,
-"sheets": [
-"Rocks\\root"
-],
-"middle": [
-3.5,
-4.2,
-12.3
-],
-"radius": 59.2
+"radius": 59.9
 },
 "ARGRokRootBoulder25A": {
-"triangles": 286,
+"triangles": 746,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--5.0,
--5.8,
-26.5
+-4.9,
+-6.8,
+26.6
 ],
-"radius": 124.3
+"radius": 124.1
 },
 "ARGRokRootBoulder25B": {
-"triangles": 286,
+"triangles": 748,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--8.1,
--14.2,
-24.7
+-8.6,
+-13.9,
+23.0
 ],
-"radius": 123.0
+"radius": 125.0
 },
 "ARGRokRootBoulder50A": {
-"triangles": 596,
+"triangles": 1547,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--2.4,
 -4.0,
-55.0
+-1.1,
+53.3
 ],
-"radius": 274.5
+"radius": 277.1
 },
 "ARGRokRootBoulder50B": {
-"triangles": 596,
+"triangles": 1548,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--29.2,
--4.3,
-47.7
+-27.9,
+-4.1,
+46.8
 ],
-"radius": 232.3
+"radius": 233.9
 },
 "ARGRokRootCap06": {
-"triangles": 302,
+"triangles": 700,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-210.0,
-93.2,
-40.1
+210.9,
+90.4,
+42.5
 ],
-"radius": 277.9
+"radius": 276.7
 },
 "ARGRokRootCap10": {
-"triangles": 485,
+"triangles": 1129,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-349.1,
-94.7,
-35.4
+350.2,
+93.9,
+37.5
 ],
-"radius": 410.3
+"radius": 406.9
 },
 "ARGRokRootCapEndL": {
-"triangles": 262,
+"triangles": 672,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-196.5,
-111.0,
-5.8
+193.7,
+109.8,
+20.7
 ],
-"radius": 253.7
+"radius": 249.6
 },
 "ARGRokRootCapEndR": {
-"triangles": 255,
+"triangles": 637,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-155.2,
-103.4,
-1.6
+157.5,
+98.1,
+16.6
 ],
-"radius": 254.9
+"radius": 245.9
 },
 "ARGRokRootCapIn": {
-"triangles": 260,
+"triangles": 664,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-211.7,
--7.0,
-39.2
+245.1,
+-15.7,
+41.4
 ],
-"radius": 323.5
+"radius": 356.6
 },
 "ARGRokRootCapOut": {
-"triangles": 270,
+"triangles": 638,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-112.3,
-115.2,
-38.8
+91.4,
+107.1,
+40.1
 ],
-"radius": 220.9
+"radius": 191.8
 },
 "ARGRokRootEndL": {
-"triangles": 1282,
+"triangles": 2140,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-297.5,
+298.6,
 83.8,
-144.7
+136.0
 ],
-"radius": 409.1
+"radius": 414.2
 },
 "ARGRokRootEndLHigh": {
-"triangles": 2659,
+"triangles": 4539,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-438.0,
-48.1,
-319.5
+438.7,
+57.1,
+305.4
 ],
-"radius": 621.6
+"radius": 628.7
 },
 "ARGRokRootEndR": {
-"triangles": 1420,
+"triangles": 2252,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 262.5,
-76.4,
-141.2
+76.9,
+132.6
 ],
-"radius": 404.5
+"radius": 410.3
 },
 "ARGRokRootEndRHigh": {
-"triangles": 2621,
+"triangles": 4471,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 402.5,
-62.9,
-314.7
+62.7,
+305.5
 ],
-"radius": 616.4
+"radius": 624.2
 },
 "ARGRokRootFallen": {
-"triangles": 732,
+"triangles": 1906,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
-219.8,
--142.7,
-54.1
+220.6,
+-143.3,
+53.6
 ],
-"radius": 270.0
+"radius": 272.6
 },
 "ARGRokRootHollow": {
-"triangles": 3249,
+"triangles": 5427,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-359.2,
-187.4,
-146.5
+365.6,
+188.7,
+144.0
 ],
-"radius": 530.3
+"radius": 534.5
 },
 "ARGRokRootIn": {
-"triangles": 1296,
+"triangles": 1877,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-214.0,
+225.0,
 -13.7,
-139.2
+140.2
 ],
-"radius": 398.5
+"radius": 412.1
 },
 "ARGRokRootInHigh": {
-"triangles": 1659,
+"triangles": 2570,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-227.4,
+236.1,
 -7.4,
-319.5
+315.7
 ],
-"radius": 529.9
+"radius": 531.3
 },
 "ARGRokRootLaid15": {
-"triangles": 812,
+"triangles": 2424,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-143.4,
-58.8,
-34.0
+141.5,
+71.7,
+34.9
 ],
-"radius": 232.6
+"radius": 226.2
 },
 "ARGRokRootLanding": {
-"triangles": 1080,
+"triangles": 5816,
 "sheets": [
 "Rocks\\cover"
 ],
 "middle": [
-139.8,
-104.9,
-14.2
+140.0,
+105.6,
+7.3
 ],
-"radius": 208.5
+"radius": 211.3
 },
 "ARGRokRootLandmark": {
-"triangles": 9063,
+"triangles": 8959,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
--29.1,
-36.0,
-465.7
+-29.3,
+35.9,
+467.3
 ],
-"radius": 859.2,
+"radius": 860.1,
 "big": true
 },
 "ARGRokRootLedge": {
-"triangles": 420,
+"triangles": 1092,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--2.9,
--0.1,
--4.4
+7.6,
+18.8,
+-4.1
 ],
-"radius": 231.8
+"radius": 219.9
 },
 "ARGRokRootLogs15": {
-"triangles": 690,
+"triangles": 2128,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-138.5,
-47.7,
-20.5
+137.5,
+40.8,
+21.6
 ],
-"radius": 232.3
+"radius": 230.6
 },
 "ARGRokRootOut": {
-"triangles": 1062,
+"triangles": 1548,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-139.6,
-86.3,
-142.9
+138.3,
+87.9,
+144.6
 ],
-"radius": 330.7
+"radius": 332.7
 },
 "ARGRokRootOutHigh": {
-"triangles": 1232,
+"triangles": 1939,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-136.8,
-88.7,
-314.6
+135.5,
+94.9,
+321.9
 ],
-"radius": 471.3
+"radius": 478.9
 },
 "ARGRokRootOutcropLow": {
-"triangles": 548,
+"triangles": 2035,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-1.6,
--16.9,
-19.2
+1.1,
+-17.5,
+19.1
 ],
-"radius": 333.4
+"radius": 332.7
 },
 "ARGRokRootOutcropMid": {
-"triangles": 1028,
+"triangles": 2789,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 -13.9,
--11.4,
+-10.8,
 73.6
 ],
-"radius": 382.6
+"radius": 383.7
 },
 "ARGRokRootOutcropTall": {
-"triangles": 1077,
+"triangles": 2790,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
--27.8,
--3.7,
-177.7
+-26.1,
+-3.5,
+177.8
 ],
-"radius": 469.8
+"radius": 468.5
 },
 "ARGRokRootRampBank15": {
 "triangles": 2496,
@@ -5186,98 +5330,98 @@
 "radius": 369.4
 },
 "ARGRokRootRun06": {
-"triangles": 1359,
+"triangles": 2024,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-210.0,
-54.5,
-142.2
+211.2,
+56.3,
+143.9
 ],
-"radius": 364.5
+"radius": 367.2
 },
 "ARGRokRootRun06High": {
-"triangles": 2091,
+"triangles": 3125,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-210.0,
-80.0,
-319.1
+210.9,
+83.6,
+317.0
 ],
-"radius": 499.0
+"radius": 498.8
 },
 "ARGRokRootRun10": {
-"triangles": 2190,
+"triangles": 3263,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-350.1,
-65.1,
-140.6
+350.3,
+65.0,
+142.1
 ],
-"radius": 471.0
+"radius": 471.9
 },
 "ARGRokRootRun10High": {
-"triangles": 3473,
+"triangles": 5114,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-346.6,
-89.8,
-321.1
+342.5,
+92.8,
+320.1
 ],
-"radius": 589.4
+"radius": 593.5
 },
 "ARGRokRootRun16": {
-"triangles": 3526,
+"triangles": 5251,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-561.5,
-51.8,
-142.8
+560.5,
+52.3,
+143.3
 ],
-"radius": 663.7
+"radius": 663.0
 },
 "ARGRokRootRun16High": {
-"triangles": 4199,
+"triangles": 6646,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-553.4,
-72.5,
-318.2
+554.0,
+74.6,
+317.9
 ],
-"radius": 748.0
+"radius": 748.8
 },
 "ARGRokRootScree06": {
-"triangles": 663,
+"triangles": 2227,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 210.0,
--74.9,
-29.6
+-75.0,
+32.3
 ],
-"radius": 247.8
+"radius": 248.4
 },
 "ARGRokRootScree10": {
-"triangles": 1083,
+"triangles": 3404,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
@@ -5285,85 +5429,109 @@
 "middle": [
 350.0,
 -138.1,
-76.4
+80.0
 ],
-"radius": 407.6
+"radius": 408.6
 },
 "ARGRokRootShelf": {
-"triangles": 760,
+"triangles": 1976,
 "sheets": [
 "Rocks\\root"
 ],
 "middle": [
--22.6,
--9.0,
-22.4
+-14.8,
+8.3,
+23.1
 ],
-"radius": 315.8
+"radius": 327.2
 },
 "ARGRokRootStairCliff": {
-"triangles": 2095,
+"triangles": 4204,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-350.0,
-101.5,
-140.8
+348.5,
+102.1,
+143.0
 ],
-"radius": 495.4
+"radius": 499.0
 },
 "ARGRokRootStepsBank15": {
-"triangles": 1414,
+"triangles": 3459,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-166.9,
-148.1,
-32.6
+175.7,
+147.7,
+35.2
 ],
-"radius": 328.3
+"radius": 312.7
+},
+"ARGRokRootStrew": {
+"triangles": 2226,
+"sheets": [
+"Rocks\\root"
+],
+"middle": [
+1.3,
+-3.7,
+-3.1
+],
+"radius": 119.7
+},
+"ARGRokRootStrewWet": {
+"triangles": 1770,
+"sheets": [
+"Rocks\\root"
+],
+"middle": [
+0.3,
+5.6,
+-4.0
+],
+"radius": 116.6
 },
 "ARGRokRootTalus": {
-"triangles": 1126,
+"triangles": 3091,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
 245.0,
--92.0,
-40.2
+-90.6,
+39.7
 ],
-"radius": 293.5
+"radius": 292.8
 },
 "ARGRokRootWattle08": {
-"triangles": 849,
+"triangles": 3553,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-141.6,
-47.9,
-12.6
+140.0,
+48.9,
+13.7
 ],
-"radius": 221.9
+"radius": 217.4
 },
 "ARGRokRootWattle15": {
-"triangles": 1070,
+"triangles": 5089,
 "sheets": [
 "Rocks\\cover",
 "Rocks\\root"
 ],
 "middle": [
-142.1,
-50.6,
-37.8
+140.6,
+49.0,
+38.5
 ],
-"radius": 235.5
+"radius": 228.7
 }
 }

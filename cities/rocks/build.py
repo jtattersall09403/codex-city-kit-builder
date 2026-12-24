@@ -36,9 +36,9 @@ def main(which):
             n = model(c, k); f = rf'{FOLDER}\{n}'; near.append(dict(path=D / f'Data/meshes/Argonia/Rocks/{n}.nif', big=k == 'Landmark', parts=m.merged(), boxes=m.boxes, hulls=m.hulls))
             B[n] = dict(model=f + '.nif', sig='STAT', obnd=box(m), country=c, seat=round(m.seat, 2), high=round(float(m.high), 2), ends=[[round(v, 3) for v in e] for e in m.ends], grows=spots(c, j, m), **({'up': round(m.up, 2)} if getattr(m, 'up', 0) else {}))
             if far(m): away.append(dict(path=D / f'Data/LOD/meshes/Argonia/Rocks/{n}_lod_0.nif', name=f'{n}_lod_0', far=True, parts=m.far.merged())); L.append(dict(model=f + '.nif', lod=f + '_lod_0.nif', triangles=m.far.count))
-        for q, (s, f) in enumerate(stretch.lands(c).items()):
-            T = f(c)
+        for q, (s, T) in enumerate(stretch.chosen(c).items()):
             for r, (k, at, yaw, scale) in enumerate(T.refs):
+                if r not in T.shown: continue
                 n = model(c, k); R.append(dict(id=f"rocks/{hashlib.sha1(f'{c}/{s}/{r}'.encode()).hexdigest()[:16]}", key=n, section=f'{c} {s}', pos=[round(at[0] * U + q * 20000, 1), round(at[1] * U + i * 30000, 1), round(at[2] * U, 1)], turn=round(-yaw % (2 * math.pi), 4), scale=scale, what=s))
     a = nif.write(near, 'Argonia', LOOKS); b = nif.write(away, 'Argonia', LOOKS); dump = lambda rows: '[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n'
     (D / 'bases.json').write_text('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in B.items()) + '\n}\n'); (D / 'lod/lod.json').write_text(dump(L)); (D / 'refs.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in R))

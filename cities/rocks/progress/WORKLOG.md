@@ -1,12 +1,12 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 0 of 7 countries (all seven stand; each is at 90 once its own reader has read it).** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 1 of 7.** Brief: `docs/briefs/rocks.md`.
 
 ## Where each item stands
 
 | Item | Per cent | Missing against 90 |
 | --- | --- | --- |
-| rocks-mesa | 88 | second look at the cured pictures |
+| rocks-mesa | 90 | handed over; left at 90: outcrops a little soft, a stair's side plain, no damp line at the foot of its banks |
 | banks-mud | 87 | redraw with the cured code, its reading |
 | rocks-black-coast | 86 | redraw, its reading |
 | banks-river | 86 | redraw, its reading |

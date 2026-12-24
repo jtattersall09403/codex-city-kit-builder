@@ -344,7 +344,8 @@ def large(L):
 
 def whole(L, c, name):
     """Pictures from further off until every large piece of the stretch stands in one: the lengths side by side as they are used."""
-    big = large(L); saw = lambda eye, aim: set(handover.saw(big, [p * 70. for p in eye], [p * 70. for p in aim])); left = set(big).difference(*[saw(v['eye'], v['aim']) for v in L.view]); E = L.levels[0]; tall = float(E[:, 3].max()); n = 0
+    big = large(L); saw = lambda eye, aim: set(handover.saw(big, [p * 70. for p in eye], [p * 70. for p in aim])); left = set(big).difference(*[saw(v['eye'], v['aim']) for v in L.view])
+    E = L.levels[0]; tall = float(E[:, 3].max()); n = 0
     while left and n < 6:
         n += 1; best = None
         for i in range(6, len(E) - 6, 6):
@@ -371,6 +372,20 @@ def lands(c):
         if k[:4] == 'bank' and f'BankOn{k[4:]}' not in kit.names(c): continue
         out[k] = lambda c, f=f, k=k: whole(f(c), c, k)
     return out
+
+
+
+def chosen(c):
+    """What is handed over: of each stretch its first picture (and the one from afar), then only such as show a large piece of the kit for the first time.
+    {stretch: Land}, each with its pictures and `shown`, the numbers of the pieces that stand in one: the draft holds those, so nothing in it is unseen."""
+    S = {k: f(c) for k, f in lands(c).items()}; big = {k: large(L) for k, L in S.items()}; saw = {(k, v['name']): set(handover.saw(big[k], [p * 70. for p in v['eye']], [p * 70. for p in v['aim']])) for k, L in S.items() for v in L.view}
+    keep = [(k, v['name']) for k, L in S.items() for i, v in enumerate(L.view) if not i or v['name'].endswith('-far')]; kinds = lambda q: {big[q[0]][i][0] for i in saw[q]}; want = {r[0] for b in big.values() for r in b.values()}.difference(*map(kinds, keep))
+    while want:
+        q = max(saw, key=lambda q: len(want & kinds(q)))
+        if not want & kinds(q): break
+        keep.append(q); want -= kinds(q)
+    for k, L in S.items(): L.view = [v for v in L.view if (k, v['name']) in keep]; seen = set().union(*[saw[k, v['name']] for v in L.view]); L.shown = [i for i in range(len(L.refs)) if i not in big[k] or i in seen]; L.missing = want
+    return S
 
 
 if __name__ == '__main__':
