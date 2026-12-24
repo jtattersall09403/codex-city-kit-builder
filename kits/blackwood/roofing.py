@@ -100,7 +100,7 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
         if fan:n=12
         elif crest and not starter:n=8
         elif not crest:n=4
-    if game and SLENDER and not terminal and not f.lod:n=6 if fan or crest else 4
+    if game and SLENDER and not terminal and not f.lod:n=8 if fan or crest else 5
     chip=max(1,min(n-1,round(strike*n/gauge))) if strike>0 else -1
     thick=.022 if crest else .016
     end=r-(.029 if crest else .019) if tail_radius is None else tail_radius
@@ -159,10 +159,10 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
     if game and pan and SLENDER and not f.lod:
         # Above the first course the 16 mm of clay at a mouth is less than a pixel from any place a person can
         # stand. The barrel keeps its crown and its step over the course below. Its mouth is closed by one dark face.
-        k=[0,n//2,n];top=[(mouth[j],(u[j],mouth[j][1]-a)) for j in range(n+1)]
-        for i,j in zip(k,k[1:]):
-            f.face(mat,[mouth[t] for t in range(j,i-1,-1)]+[head[i],head[j]],phase,
-                   [(u[t],mouth[t][1]-a) for t in range(j,i-1,-1)]+[(u[i],b-a),(u[j],b-a)])
+        # Five faces round the crown: at 36 degrees apart they still shade as one curve; four do not.
+        for i in range(n):
+            f.face(mat,[mouth[i+1],mouth[i],head[i],head[i+1]],phase,
+                   [(u[i+1],mouth[i+1][1]-a),(u[i],mouth[i][1]-a),(u[i],b-a),(u[i+1],b-a)])
         f.face('smoked',[(q[0],q[1]+.006,q[2]) for q in mouth],phase)
         return
     if game and (fan or crest and not starter or pan) and not terminal:
