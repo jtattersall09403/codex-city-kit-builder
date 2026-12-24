@@ -24,10 +24,13 @@ class FoldTest(unittest.TestCase):
             xyz,i=np.unique(v[:,:3].astype(float),axis=0,return_inverse=True)
             tris=i.reshape(-1,3)
             edges=np.stack([tris,np.roll(tris,1,axis=1)],axis=2).reshape(-1,2)
+            if pf=='game':
+                # No underside: on a twisted course it folds the other way and comes up through the face.
+                t=xyz[tris];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);n/=np.linalg.norm(n,axis=1)[:,None]
+                self.assertGreater(n[:,2].min(),-.5);self.assertLessEqual(len(tris),28);continue
             self.assertTrue((np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)[1]==2).all())
             self.assertEqual(len(np.unique(edges,axis=0)),len(edges))
             self.assertGreater(np.linalg.det(xyz[tris]-xyz.mean(0)).sum(),0.)
-            if pf=='game':self.assertLessEqual(len(tris),28)
 
     def test_bedded(self):
         f=Fabric('Overlap',profile='game')

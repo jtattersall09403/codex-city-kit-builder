@@ -96,7 +96,8 @@ def fold(f,points,*,starter=False):
         distance=np.r_[0,np.cumsum(np.linalg.norm(np.diff(row+row[:1],axis=0),axis=1))]
         uv.append([(np.linalg.norm(u-v),d) for u,v,d in zip(row+row[:1],rows[0]+rows[0][:1],distance)])
     for left,right,p,q in zip(rows,rows[1:],uv,uv[1:]):
-        for i in range(5 if closed else 3):
+        # On a twisted course the underside folds the other way and comes up through the face. The game's lies on boards: it needs none.
+        for i in range(3 if game else 5):
             k=(i+1)%5
             f.face('fired',[left[i],right[i],right[k],left[k]],phase,
                    [p[i],q[i],q[i+1],p[i+1]])

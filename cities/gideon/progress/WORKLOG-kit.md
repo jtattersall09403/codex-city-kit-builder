@@ -171,3 +171,31 @@ The count at `e1af918` was 1,649,750 in the view, against 1,600,000. Cut from th
 **Nine pictures with the lighter models**, asked for by the lead: the harbour front, the arena, the bathhouse, South Watch and Castle Giovesse from its road (`final-*.jpg`).
 
 **Left at 90:** from the air right beside a turret, the tiles of its roof look flat. Nobody can stand there: the wall walk is below the roof.
+
+## The stranger's reading
+
+A reader who was told only "a walled marsh-river town" read 21 clean pictures, one or more of every quarter and outlying place, and named what looked wrong. The rows are in `cities/gideon/draft/seen.json`, in the reader's terms. The pictures are `final-*.jpg`.
+
+**Cured, each in the shared code:**
+- **Castle Giovesse:** the buttresses had a dark slit down the middle, and dark green blocks at their feet. The two halves now meet, and the feet are the wall's own stone.
+- **The road walls:** at the inside of a bend one run of edge stones overshot the next, with a black gap under it. The wall now turns the bend in one piece, on every road.
+- **The small roofs at street bends:** black slits showed above the eave. The underside of the first course came up through it. The game's model has no underside there now.
+- **The quay:** an open slot stood between two lengths of wall beside each landing stair. The piers now meet.
+
+**Read as faults, looked at close, and sound:** the landing stairs (the first picture hid the steps, so it is taken again); the road's joint with the south bridge; the ivy at the castle's corner, which hangs on the wall's far face; the brace under the jetty, whose foot is under water.
+
+**Left at 90:**
+- Wall walk by the south gate: it ends at a tower with no doorway. No stair leads onto the wall walk: the quay's stair climbs past it, to the gallery over the west wall five metres higher.
+- Lean-to roofs below the terrace: they end against its wall, across the arches, under a strip of lead. They are whole.
+- A flat dark shard on the water west of the reed houses: it is the tip of a mud bank in the marsh, which breaks the water by a few centimetres.
+- Bathhouse: nothing on its front says bath. It has its inn's cup sign. Steam, which is the game's own, would say it best.
+- Reed moorings and houses: few boats and nets, and the houses share a model.
+- Arena: the plaster panels repeat, and the sand is flat.
+- South Watch: it leans, by design, and the stair looks buried from the water. It is whole.
+- Castle Giovesse: the rubble on the wall tops is all of one size, and the court is bare ground.
+- South bridge: a plain flat deck on square piers.
+- Dark damp bands on the terrace walls have hard edges.
+- Back of the long house by the gate: blank brick. The gate court and the wide street have few goods.
+- Furled sails in the harbour: their folds look alike.
+
+**Checks:** the walked checks find nothing over 4,345 things. The full tests: 1,473 pass, and the four that fail are the four that fail on `main`.
