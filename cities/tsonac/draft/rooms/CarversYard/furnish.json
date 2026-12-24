@@ -10,7 +10,7 @@
   {"id": "on-show", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the carver family", "amount": "some", "why": "the piece being argued over"},
   {"id": "chisels", "role": "goods", "put": {"on": "shelf-1"}, "goods": "tools", "owner": "the carver family", "amount": "some", "why": "chisels put up for the night"},
   {"id": "rasps", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 1, "height": 1.55}, "why": "rasps and wax", "pose": [0.894, 0.186, 1.397, 3.1416], "form": "ware:WallShelf"},
-  {"id": "rasps-goods", "role": "goods", "put": {"on": "rasps"}, "goods": "tools", "owner": "the carver family", "amount": "full", "why": "rasps, wax and a brush"},
+  {"id": "rasps-goods", "role": "goods", "put": {"on": "rasps"}, "goods": "tools", "owner": "the carver family", "amount": "full", "why": "chisels, wax and a mallet"},
   {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "counter-1", "side": "front", "gap": 0.02}, "why": "dropped stone should not break", "pose": [1.463, 1.224, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "small", "piece": "hanging basket", "role": "dressing", "put": {"over": "patterns", "where": [0.5, 0.15]}, "why": "packing straw", "pose": [3.257, 2.285, 2.259, 0.0], "form": "ware:HungBasket"},
   {"id": "water", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "patterns", "to": "right"}, "why": "water, to lay the dust", "pose": [3.298, 1.834, 0.0, 4.7124], "form": "ware:StoreJar"}

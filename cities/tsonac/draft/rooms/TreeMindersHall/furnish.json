@@ -26,7 +26,7 @@
   {"id": "wait", "piece": "back bench", "role": "seat", "put": {"against": "n", "in": "zone:A", "along": 0}, "why": "whoever waits for a turn at the screen", "user": "visitors", "pose": [0.908, 6.889, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "mat-minder", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [1.574, 1.187, 0.0, 1.5708], "form": "ware:RushRug"},
   {"id": "pupil-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:B", "along": 0.12, "height": 1.55}, "why": "the pupil's few things", "pose": [0.969, 2.4, 1.397, 0.0], "form": "ware:WallShelf"},
-  {"id": "pupil-shelf-goods", "role": "goods", "put": {"on": "pupil-shelf"}, "goods": "household", "owner": "the pupil", "amount": "some", "why": "a comb, a flute and a borrowed scroll"},
+  {"id": "pupil-shelf-goods", "role": "goods", "put": {"on": "pupil-shelf"}, "goods": "household", "owner": "the pupil", "amount": "some", "why": "a flute, a cup and a borrowed scroll"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "e", "in": "zone:B", "along": 0.5, "height": 1.8}, "why": "over the beds", "pose": [3.417, 1.904, 1.464, 4.7124], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.75}, "why": "offerings are carried on it", "pose": [5.027, 7.23, 1.365, 6.2447], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "bark", "piece": "drying elves ear", "role": "dressing", "put": {"over": "counter-1", "where": [0.5, 0.5]}, "why": "bark and leaf drying over the work", "pose": [7.223, 2.067, 2.671, 0.0], "form": "Skyrim.esm:034D2D"},

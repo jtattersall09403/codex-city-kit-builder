@@ -80,7 +80,7 @@
 "fixture":"ARGTsoInOven135"},
 {"id":"hearth-1","kind":"hearth","at":[1.783,2.971,0.035],
 "width":0.74,"light":true,"fixture":"ARGTsoInFirepit50","shadow":true}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":11956,"draws":90,"solids":41,"placed":36,"models":32,"sheets":10,"textureMB":43.3,"lights":9},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":11961,"draws":90,"solids":41,"placed":36,"models":32,"sheets":10,"textureMB":43.3,"lights":9},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/65fdb397b7e243ee","mesh":"ARGTsoInNicheWorkShelf20","type":"STAT","slot":null,"position":[831.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CookRow"},

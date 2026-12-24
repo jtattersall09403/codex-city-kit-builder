@@ -31,7 +31,7 @@
   {"id": "dust", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "bench", "to": "right"}, "why": "chips, swept up twice a day", "pose": [1.912, 6.999, 0.0, 6.2143], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "water-w", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food-w", "to": "left"}, "why": "water, for the stone and the pot", "pose": [3.943, 6.978, 0.0, 0.0], "form": "ware:OilJar"},
   {"id": "shelf-w", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "crocks and rasps together", "pose": [3.12, 3.181, 1.397, 3.1416], "form": "ware:WallShelf"},
-  {"id": "shelf-w-goods", "role": "goods", "put": {"on": "shelf-w"}, "goods": "household", "owner": "the western household", "amount": "full", "why": "crocks, and rasps among them"},
+  {"id": "shelf-w-goods", "role": "goods", "put": {"on": "shelf-w"}, "goods": "household", "owner": "the western household", "amount": "full", "why": "crocks, chisels and a book on carving"},
   {"id": "roots-w", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "table-w", "where": [0.3, 0.3]}, "why": "strung roots", "pose": [1.608, 3.265, 2.2, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "star-w", "piece": "woven star", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.5, "height": 1.8}, "why": "over the beds", "pose": [3.121, 0.08, 1.464, 3.1416], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "basket-w", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.12}, "why": "clothes that need mending", "pose": [0.99, 6.997, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},

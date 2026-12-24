@@ -45,7 +45,7 @@
   {"id": "makings", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the sap-seller", "amount": "some", "why": "knives, bowls and a scoop"},
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the household", "amount": "few", "why": "the last meal"},
   {"id": "ware-3", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0.75, "height": 1.55}, "why": "funnels and strainers where the hand finds them", "pose": [2.19, 5.821, 1.397, 3.1416], "form": "ware:WallShelf"},
-  {"id": "ware-3-goods", "role": "goods", "put": {"on": "ware-3"}, "goods": "tools", "owner": "the sap-seller", "amount": "full", "why": "funnels, strainers and a knife"},
+  {"id": "ware-3-goods", "role": "goods", "put": {"on": "ware-3"}, "goods": "tools", "owner": "the sap-seller", "amount": "full", "why": "bottles, a ladle and a knife"},
   {"id": "spouts", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.55}, "why": "tapping gear", "pose": [7.112, 6.202, 0.965, 4.7124], "form": "ware:CloakRail"},
   {"id": "sap-3", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "the thin sap, for lamps", "pose": [5.345, 9.684, 0.0, 0.0], "form": "ware:OilJar"},
   {"id": "thin", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food", "to": "right"}, "why": "strainer cloths", "pose": [2.053, 9.703, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},

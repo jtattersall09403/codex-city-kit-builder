@@ -29,7 +29,7 @@
   {"id": "eggs", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "stock-2", "to": "right"}, "why": "eggs in straw", "pose": [2.298, 5.169, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "water-w", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "pickles", "pose": [2.807, 5.126, 0.0, 0.0], "form": "ware:StoreJar"},
   {"id": "shelf-w", "piece": "wall shelf", "role": "store", "put": {"hung": "w", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "spice for the stall", "pose": [0.157, 1.953, 1.397, 1.5708], "form": "ware:WallShelf"},
-  {"id": "shelf-w-goods", "role": "goods", "put": {"on": "shelf-w"}, "goods": "for sale", "owner": "the western family", "amount": "full", "why": "spice in twists of leaf"},
+  {"id": "shelf-w-goods", "role": "goods", "put": {"on": "shelf-w"}, "goods": "for sale", "owner": "the western family", "amount": "full", "why": "herbs in twists of leaf"},
   {"id": "star-w", "piece": "woven star", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.8}, "why": "over the bed", "pose": [5.246, 2.677, 1.464, 4.7124], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "mat-w", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [1.574, 1.141, 0.0, 1.5708], "form": "ware:RushRug"},
   {"id": "eels", "piece": "hanging basket", "role": "dressing", "put": {"over": "stock-1", "where": [0.5, 0.5]}, "why": "smoked eel", "pose": [0.666, 5.117, 2.305, 0.0], "form": "ware:HungBasket"},

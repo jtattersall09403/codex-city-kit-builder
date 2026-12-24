@@ -98,7 +98,7 @@ def behind(room, **k):
     A = np.linalg.norm(N, axis=1) / 2
     out = {}
     ring = lambda q: min(tuple(map(tuple, np.roll(q, -i, 0))) for i in range(3))         # its corners in turn, whichever is named first
-    Q = np.round(T * 2000).astype(int)
+    Q = np.round(T * 2000 + .3137).astype(int)                                           # off the round numbers, where two equal corners could part
     whole = {ring(q) for q in Q}
     for t, e in sorted(faces.backs(T, E, **k).items(), key=lambda q: -A[q[0]]):
         if ring(Q[t][::-1]) in whole:                  # its other side lies on it: seen edge on, the shared check slides past that side

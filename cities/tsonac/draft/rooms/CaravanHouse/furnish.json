@@ -27,7 +27,7 @@
   {"id": "packs", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "the guards' cloaks", "pose": [1.653, 0.223, 0.965, 3.1416], "form": "ware:CloakRail"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.75}, "why": "a tray for eight", "pose": [4.114, 5.426, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "w", "in": "zone:A", "along": 1, "height": 1.55}, "why": "tallies and seals", "pose": [0.157, 4.763, 1.397, 1.5708], "form": "ware:WallShelf"},
-  {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "papers", "owner": "the owners", "amount": "full", "why": "tallies, seals and a road book"},
+  {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "papers", "owner": "the owners", "amount": "full", "why": "tallies, wax and a road book"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.5, 0.5]}, "why": "dried fish", "pose": [7.76, 3.422, 2.324, 0.0], "form": "ware:HungBasket"},
   {"id": "onions", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "ledge-1", "where": [0.3, 0.3]}, "why": "for the pot", "pose": [6.726, 5.29, 0.69, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "mat-desk", "piece": "rush rug", "role": "dressing", "put": {"at": "counter-1", "side": "front", "gap": 0.02}, "why": "guards come in with the road on their feet", "pose": [3.017, 2.067, 0.0, 0.0], "form": "ware:RushRug"},

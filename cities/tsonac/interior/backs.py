@@ -54,8 +54,8 @@ def main(names):
                 again += [name] * bool(got)
                 for (k, m), v in got.items():
                     n, ids = rows.setdefault(k, {}).get(m, (None, []))
-                    first = v['n'] - len(ids)            # as the maker makes it, before any second side
-                    n = first if n is None else n
+                    if n is None or v['n'] != n + len(ids):       # its maker has changed since: what was named is no longer the same triangle
+                        n, ids = v['n'], []
                     if v['area'] > MOST and not turn:
                         print(f"look first: {name} {k} {m} {v['area']:.2f} m2 at {v['at']} from {v['eye']}")
                     rows[k][m] = [n, sorted(set(ids) | {i for i in v['ids'] if i < n})]

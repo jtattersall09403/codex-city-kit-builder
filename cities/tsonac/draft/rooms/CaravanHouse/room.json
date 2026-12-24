@@ -151,7 +151,7 @@
 {"id":"candle-5","kind":"candle","at":[4.114,4.431,5.71],
 "light":true,"light_at":[4.114,4.171,5.71],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":13384,"draws":152,"solids":90,"placed":68,"models":46,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":13389,"draws":152,"solids":90,"placed":68,"models":46,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/83234de222906a81","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[255.997,0.0,256.2],
 "yaw":-1.5708,"scale":1,"section":"Tsonac/CaravanHouse"},

@@ -129,7 +129,7 @@
 {"id":"candle-3","kind":"candle","at":[0.14,4.114,2.05],
 "light":true,"light_at":[0.4,4.114,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":21679,"draws":149,"solids":66,"placed":65,"models":40,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":21684,"draws":149,"solids":66,"placed":65,"models":40,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/e96006f518e10a91","mesh":"ARGTsoInLightElderx3p22Slot3220951450","type":"STAT","slot":null,"position":[767.998,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/DreamLodgings"},

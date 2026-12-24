@@ -29,7 +29,7 @@
   {"id": "herbs", "piece": "drying elves ear", "role": "dressing", "put": {"over": "table", "where": [0.85, 0.5]}, "why": "for the pot", "pose": [2.142, 4.916, 2.329, 0.0], "form": "Skyrim.esm:034D2D"},
   {"id": "oil", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:B", "along": 0.63}, "why": "lamp oil", "pose": [8.795, 3.827, 0.0, 4.7124], "form": "ware:StoreJar"},
   {"id": "bed-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "e", "in": "zone:B", "along": 1, "height": 1.55}, "why": "a cup and a comb", "pose": [8.876, 3.653, 1.397, 4.7124], "form": "ware:WallShelf"},
-  {"id": "bed-shelf-goods", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "the elder", "amount": "some", "why": "a cup, a comb and a borrowed book"},
+  {"id": "bed-shelf-goods", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "the elder", "amount": "some", "why": "a cup, a candle and a borrowed book"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "clothes", "where": [0.5, 0.15]}, "why": "dried fish", "pose": [4.9, 0.265, 2.694, 0.0], "form": "ware:HungBasket"},
   {"id": "callers", "role": "goods", "put": {"on": "ledge-1"}, "goods": "household", "owner": "the household", "amount": "few", "why": "cups for callers"}
  ],
