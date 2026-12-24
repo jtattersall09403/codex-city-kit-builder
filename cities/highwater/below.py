@@ -24,7 +24,7 @@ LIGHTS = [dict(id="window", at=(R[0]+afloat.LAMP[0], R[1]+afloat.LAMP[1], afloat
           dict(id="day", at=(-38., 4.6, 6.6), watts=130., colour=(.72, .86, .80), radius=9., strength=1.0, shadow=False, fixture="what is left of the day, down the throat")]
 
 
-AMBIENT = dict(up=(.050, .078, .086), down=(.020, .022, .024), sides=(.034, .048, .054))
+AMBIENT = dict(up=(.070, .108, .118), down=(.028, .031, .034), sides=(.048, .067, .075))
 
 
 def ambient(S, k):
@@ -65,6 +65,9 @@ def main(out, want):
         S.place("W", (0, 0, 0), 0, 1.)
     for q in LIGHTS:
         S.lamp(q["at"], q["colour"], q["watts"], .1, q["shadow"])
+    for o in S.b.data.objects:       # the water shows the lit window, never a bare point of light
+        if o.type == "LIGHT":
+            o.visible_glossy = False
     size = tuple(int(v) for v in os.environ.get("SIZE", "1200x750").split("x"))
     for w in want:
         eye, aim, lens = VIEWS[w]

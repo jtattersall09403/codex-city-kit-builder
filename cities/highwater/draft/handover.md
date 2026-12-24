@@ -34,7 +34,7 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 70,314 in 75 draws | 90,000 in 200 |
+| Outside | 71,114 in 75 draws | 90,000 in 200 |
 | The flower | 4,329 | 6,000 |
 | The floating house | 5,110 | 6,000 |
 | The cavern without the house | 11,592 | 12,000 |

@@ -146,9 +146,37 @@ class Leaf:
         U = np.concatenate([xy, (self.deck(xy)-THIN)[..., None]], -1)
         c = np.clip((.70+.30*np.clip(f*1.5, 0, 1))[..., None]*(1-.22*old(U)), 0, 1)
         self.skin(M, UNDER, U, xy/TILE[UNDER]+self.r*.7, c, {(i, k+1) for i, k in gone}, True)
-        for i, k in gone:       # the cut edge of an eaten pane
-            q = [self.xy(a/FINE, b) for a, b in ((2*k+1, F[i]), (2*k+1, F[i+1]), (2*k+3, F[i+1]), (2*k+3, F[i]))]
-            q = [np.array([*p, self.deck(p)]) for p in q]
+        for i, k in sorted(gone):       # what is left of an eaten pane round its uneven hole, above and below, and the cut edge
+            c = [((2*k+1)/FINE, F[i]), ((2*k+2)/FINE, F[i]), ((2*k+3)/FINE, F[i]), ((2*k+3)/FINE, (F[i]+F[i+1])/2), ((2*k+3)/FINE, F[i+1]), ((2*k+2)/FINE, F[i+1]), ((2*k+1)/FINE, F[i+1]), ((2*k+1)/FINE, (F[i]+F[i+1])/2)]
+            def at(a, b, top):       # the very corners the skins round it have, or a crack shows
+                p = self.xy(a, b)
+                n = round(a*FINE)
+                if top and i == 5 and b == F[5] and n % 2:
+                    return (at((n-1)/FINE, b, 1)+at((n+1)/FINE, b, 1))/2
+                return np.array([*p, float(self.deck(p))+((-.02 if n % 2 else .035)*min(max((b-.64)*5, 0), 1) if top else 0)])
+            O = []
+            for top in (1, 0):
+                o = [at(a, b, top) for a, b in c]
+                o[3], o[7] = (o[2]+o[4])/2, (o[6]+o[0])/2
+                if not top:
+                    o[1], o[5] = (o[0]+o[2])/2, (o[4]+o[6])/2
+                O.append(np.array(o))
+            m = O[0].mean(0)
+            w = np.array([R.uniform(.40, .86)*(.80 if j % 2 == 0 else 1.) for j in range(8)])[:, None]
+            q = m+(O[0]-m)*w
+            shade = tone(O[0], np.array([b for _, b in c]), np.array([1, 0, 1, 1, 1, 0, 1, 1], bool))
+            for a in range(8):
+                b = (a+1) % 8
+                for mat, o, z in ((LEAF, O[0], 0.), (UNDER, O[1], -THIN)):
+                    g_ = [p+(0, 0, z) for p in (o[a], o[b], q[b], q[a])]
+                    u_ = [p[:2]/TILE[mat]+(self.r if mat == LEAF else self.r*.7) for p in g_]
+                    t = [shade[a], shade[b], shade[b]*.8, shade[a]*.8] if mat == LEAF else [np.ones(3)*.9]*4
+                    if (np.cross(g_[1]-g_[0], g_[2]-g_[0])[2] > 0) != (mat == LEAF):
+                        g_, u_, t = [[k[0], k[3], k[2], k[1]] for k in (g_, u_, t)]
+                    M.quad(mat, *g_, u_, np.clip(np.array(t), 0, 1), [(0, 0, 1. if mat == LEAF else -1.)]*4)
+            q = list(q)
+            if np.cross(q[2]-q[0], q[4]-q[0])[2] < 0:      # the cut edge looks into the hole
+                q = q[::-1]
             for a, b in zip(q, q[1:]+q[:1]):
                 d = np.array([0, 0, THIN+.02])
                 v = HORNS.v("lip", [.1, .8])
@@ -230,9 +258,16 @@ class Leaf:
         h = np.maximum(h+nib, .03)
         pleat = np.where(np.arange(n) % 2 == 1, .05, -.02)*(np.arange(n) <= FINE)
         lean = (.03+pleat)*np.clip(h, 0, 1)+.16*np.clip((.95-h)*(h > .1), 0, .5)       # a torn end hangs outward
-        at = lambda d, z: np.concatenate([P+out*np.reshape(d, (-1, 1)), np.reshape(z0+z, (-1, 1))], -1)
+        room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
+        top = FINE+5                  # the notch's end, where the sides meet
+        one, two = np.arange(FINE, top), np.r_[np.arange(top+1, n), 0]
+        for A, B in ((one, two), (two, one)):
+            for a in A:
+                room[a] = .40*np.linalg.norm(P[B]-P[a], axis=1).min()
+        room[top] = .02
+        at = lambda d, z, k=1.: np.concatenate([P+out*np.reshape(np.minimum(np.broadcast_to(d, n), room*k), (-1, 1)), np.reshape(z0+z, (-1, 1))], -1)
         lip = np.minimum(.035+.015*h, .05)
-        inner = [at(-.26*np.clip(h*2, .2, 1), 0*h-.05), at(-.03+0*h, np.minimum(.16, h*.5)), at(lean, h)]
+        inner = [at(-.26*np.clip(h*2, .2, 1), 0*h-.05), at(-.03+0*h, np.minimum(.16, h*.5), .6), at(lean, h, .6)]
         outer = [at(lean+lip*2, h-.012), at(.10+0*h, np.minimum(.22, h*.4)), at(-.08+0*h, 0*h-THIN-.012)]
         L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0)-P, axis=1))]
         i = np.r_[np.arange(n), 0]

@@ -37,4 +37,5 @@ def lamps(S, night):
         L.energy, L.color, L.shadow_soft_size = power*(1. if night else .5), colour, .12
         o = S.b.data.objects.new("lamp", L)
         o.location = (x, y, z)
+        o.visible_glossy = False
         S.s.collection.objects.link(o)

@@ -49,3 +49,27 @@ At 90 or over: 8 of 8. The count is against the 90 per cent bar of `docs/when-to
 
 ## Left at 90
 
+The reader's sitting: one reader without a brief, 26 pictures. In their words: "a reed-cutters' or fishers' home on giant red-bellied lily pads standing on stalks over a creek", with "a black lake cavern, where smaller pads are stepping stones to a lit raft hut".
+
+Cured from it:
+
+- Rain stood proud of its hollow on the leaf. The water now reaches past the hollow's edge, so the shore is where leaf and water meet.
+- Eaten panes were square slots. Each is now an uneven hole in what is left of the pane, on the same corners as the skin round it.
+- In a leaf's notch one side's rim came through the other. Neither may now bulge past the middle. The first cure missed the points beside the notch's end; the follow-up look found it, and the second took.
+- Rope turns stood off their posts.
+- The lamps showed in the water as white blazes: a fault of the pictures alone.
+- The cavern's ambient light is up by two fifths, so that its walls and the way out can be made out.
+- Before the sitting: planks went down through the leaves' lips on both sides of the ramp and at the broken leaf. They now lie on the lips. The cave's stone looked like hair, and was painted again.
+
+- The cavern's far walls repeated every four metres and read as fur. One sheet now covers 10.5 metres, with stains and paler faces metres across.
+
+Not cured:
+
+- The stamens have five flat sides, and the petals are straight between eight rows. The flower is at 4,329 triangles of 6,000.
+- The throat is very round, inside and at its mouth. The brief asks for a snail's winding, smooth.
+- The reed bundles under the boat are alike.
+- The rope's round post on the boat's leaf, which is the leaf's own knot, reads as a pot until the boat is there.
+- The shrine's post is bare until the held shoot is bound to it.
+- The ramp's low lip hangs over the bank at its two ends. Its middle, where people walk, lies on the grass.
+- The raft's logs under the porch come close to the last young leaf. Two thin logs lie on that leaf as a step.
+- The two loose logs, the rail and the porch posts of the house are close in tone.

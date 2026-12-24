@@ -128,7 +128,7 @@ def ponds():
         if "pond" in s:
             x, y, r = s["pond"]
             p = leaves.on(n, x, y, -.045)
-            out.append((*[round(float(v), 3) for v in p], round(r*.90, 2)))
+            out.append((*[round(float(v), 3) for v in p], round(r*1.24, 2)))
     return out
 
 

@@ -124,7 +124,7 @@ def outside(stake=0.):
     # the crack the basket's line goes down: a stake, the line, its spare turns
     p = np.array([STAKE[0], STAKE[1], stake])
     pole(M, p+(0, 0, -.5), p+(.05, .0, 1.05), .07, R, 7)
-    craft.lashing(M, p+(.04, 0, .82), (0, 0, 1.), .135, .135, 5, .014, ROPE)
+    craft.lashing(M, p+(.04, 0, .82), (0, 0, 1.), .112, .112, 5, .014, ROPE)
     c = p+(.85, .25, 0)                   # a little spout-hole of the same stone, the line gone down it
     path = craft.sag(p+(.09, .02, .80), c+(-.08, 0, .24), .05, 5)+[c+(-.03, 0, .12), c+(0, 0, -.1)]
     craft.rope(M, path, .013, ROPE, sides=5)

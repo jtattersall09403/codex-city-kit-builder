@@ -45,7 +45,7 @@ def fireside():
         d = np.array([math.cos(a), math.sin(a), 0])
         pole(M, d*.92, top-d*.10+(0, 0, .12), .034, R, 6)
         M.solid(d*.80+(0, 0, .3), (.12, .12, .6))
-    craft.lashing(M, top, (0, 0, 1.), .115, .115, 4, .012, ROPE)
+    craft.lashing(M, top, (0, 0, 1.), .100, .100, 4, .012, ROPE)
     craft.rope(M, [top+(0, 0, -.02), (0, 0, POT+.93)], .011, ROPE, sides=4)
     for s in (-1, 1):
         craft.rope(M, [(0, 0, POT+.94), (s*.223, 0, POT+.735)], .009, ROPE, sides=4)

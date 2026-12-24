@@ -58,7 +58,7 @@ def crossing(k, wide, ropes):
         a, b = p-f*.35+s*e*(wide/2+.42), q+f*.35+s*e*(wide/2+.42)
         for x in (a, b):
             pole(M, x-Z*.25, x+Z*1.02, .05, R, 6)
-            craft.lashing(M, x+Z*.93, Z, .10, .10, 4, .017, ROPE)
+            craft.lashing(M, x+Z*.93, Z, .080, .080, 4, .017, ROPE)
         L = craft.sag(a+Z*.93, b+Z*.93, .06*np.linalg.norm(b-a)/2, 10)
         craft.rope(M, L, .020, ROPE, sides=5)
     return M

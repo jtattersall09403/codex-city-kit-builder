@@ -43,6 +43,9 @@ def bed(x, y):
     return z+.03*np.sin(x*2.1)*np.sin(y*1.7)
 
 
+WIDE = 10.5       # metres of wall to one sheet
+
+
 def hollow():
     M = mesh.Mesh()
     g = np.random.default_rng(17)
@@ -63,16 +66,19 @@ def hollow():
         P[i, :, 2] = bed(x*.985, y*.985)-.5 if z is None else z+(.55*N1[i]/N1.std()*(i > 5) if i < len(prof)-1 else 0)
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 0], axis=0), axis=1))]
     U = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[4], axis=0), axis=1))]
-    U *= round(U[-1]/4)*4/U[-1]
-    UV = np.stack(np.broadcast_arrays(U[None], run[:, None]), -1)/4.
+    U *= round(U[-1]/WIDE)*WIDE/U[-1]
+    UV = np.stack(np.broadcast_arrays(U[None], run[:, None]), -1)/WIDE        # the walls are seen across the lake: at four metres the sheet came round again and again and read as fur
     cut = 7                      # above this row the sheet is laid on from below, or it would be pinched where the roof closes
     c = np.interp(P[..., 2], [-4, -.3, .1, .9, 3, 9, 12], [.42, .50, .55, 1., .86, .66, .5])
+    big = gaussian_filter(g.normal(0, 1, (len(prof), n)), (.8, 1.5), mode=("nearest", "wrap"))
+    big = np.concatenate([big, big[:, :1]], 1)
+    c = np.clip(c*(1+.24*np.clip(big/big.std(), -1.6, 1.6)), .2, 1.)       # stains and paler faces metres across
     hole = (np.abs(A[:-1]+math.pi/n) > math.pi-.115)       # the wall is open where the throat comes in
     G = mesh.Mesh()
     G.grid(ROCK, P, UV, c, True, flip=False)
     for r in G.parts[ROCK]:
         high = np.asarray(r[0])[:, :, 2].min(1) > prof[cut][1]-1.2
-        r[1][high] = np.asarray(r[0])[high][:, :, :2]/4.
+        r[1][high] = np.asarray(r[0])[high][:, :, :2]/WIDE
     T, uv, C, N = [np.concatenate([r[k] for r in G.parts[ROCK]]) for k in range(4)]
     mid = T.mean(1)
     if (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]) @ np.array([0, 0, 1.]))[mid[:, 2] > 10.5].mean() > 0:
