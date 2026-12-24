@@ -1,16 +1,34 @@
 """Paint into a built city the sheets a changed kit asks for: python tools/paint_sheets.py work/<City> [name...]
 
 The tiled roof picture and its like (kits/materials/baked.py), and the see-through leaves. Needed once after a change to one of them;
-the rest of the city's sheets stay as they are. Seconds each."""
-import os, sys, time
+the rest of the city's sheets stay as they are. A sheet whose rows, sheets and code are as they were is left."""
+import hashlib, inspect, os, sys, time
 from pathlib import Path
+
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT/p) for p in ('cities/gideon', 'kits/blackwood', 'kits/core', 'kits/materials')]
+
+
+KEYS = {}
+
+
+def same(root, name, parts, code, painter, **more):
+    """Whether the sheet on disk was painted from these very rows, sheets and code: then it is left as it is."""
+    h = hashlib.sha256(repr(sorted(more.items())).encode()+inspect.getsource(code).encode()+inspect.getsource(painter).encode())
+    for m in sorted({*parts, 'smoked', 'rush', 'earth'}):                                  # ... the last three: what lies under a patch
+        h.update(m.encode()+np.asarray(parts.get(m, ())).tobytes())
+        for f in sorted(root.glob(f'{m}*.png')):
+            if f.stem.split('_')[0] == m and m != name: h.update(f.name.encode()+hashlib.sha256(f.read_bytes()).digest())
+    KEYS[name] = h.hexdigest(); f = root/f'{name}.painted'
+    return (root/f'{name}.png').is_file() and f.is_file() and f.read_text() == KEYS[name]
 
 
 def rooftile(root):
     import baked, json, roofing
     from fabric import Fabric
     f = Fabric('RoofPatch'); f.profile = 'source'; roofing.tile_patch(f); meta = json.loads((root/'index.json').read_bytes()); parts = plain(f, meta)
+    if same(root, 'rooftile', parts, baked, rooftile): return
     baked.save(root, 'rooftile', baked.look(parts, roofing.LANES*roofing.GAUGE[0], roofing.SHEET, root, under=roofing.ripple), roofing.SHEET)
 
 
@@ -18,14 +36,18 @@ def thatch(root):
     import baked, json, thatching
     from fabric import Fabric
     f = Fabric('ThatchPatch'); f.profile = 'source'; thatching.patch(f); meta = json.loads((root/'index.json').read_bytes())
-    baked.save(root, 'thatch', baked.look(plain(f, meta), thatching.SHEAVES*thatching.GAUGE[0], thatching.SHEET, root, floor='rush', reach=.3), thatching.SHEET)
+    parts = plain(f, meta)
+    if same(root, 'thatch', parts, baked, thatch, roof=thatching.SHEET): return
+    baked.save(root, 'thatch', baked.look(parts, thatching.SHEAVES*thatching.GAUGE[0], thatching.SHEET, root, floor='rush', reach=.3), thatching.SHEET)
 
 
 def courtstone(root):
     import baked, json, reedcourt as R
     from fabric import Fabric
     f = Fabric('CourtPatch'); f.profile = 'source'; R.court_patch(f); meta = json.loads((root/'index.json').read_bytes())
-    a = baked.look(plain(f, meta), R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12, shade=(.62, 1.03)); a[..., 6] = a[..., 6].clip(120)          # a wet stone's steep edge would flash white
+    parts = plain(f, meta)
+    if same(root, 'courtstone', parts, baked, courtstone, roof=R.SHEET): return
+    a = baked.look(parts, R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12, shade=(.62, 1.03)); a[..., 6] = a[..., 6].clip(120)          # a wet stone's steep edge would flash white
     baked.save(root, 'courtstone', a, R.SHEET)
 
 
@@ -39,7 +61,9 @@ def plain(f, meta):
 
 
 def leafcards(root):
-    import leafsheet; leafsheet.bake(root.parent); fringe(root)
+    import leafsheet
+    if same(root, 'leafcards', {}, leafsheet, fringe): return
+    leafsheet.bake(root.parent); fringe(root)
 
 
 def fringe(root):
@@ -63,4 +87,4 @@ def fringe(root):
 SHEETS = dict(rooftile=rooftile, thatch=thatch, courtstone=courtstone, leafcards=leafcards)
 if __name__ == '__main__':
     root = Path(sys.argv[1]).resolve()/'materials'
-    for n in sys.argv[2:] or SHEETS: t = time.time(); SHEETS[n](root); print('painted', n, round(time.time()-t), 's')
+    for n in sys.argv[2:] or SHEETS: t = time.time(); SHEETS[n](root); f = root/f'{n}.painted'; left = f.is_file() and f.read_text() == KEYS[n]; f.write_text(KEYS[n]); print('left as it is' if left else 'painted', n, round(time.time()-t), 's')

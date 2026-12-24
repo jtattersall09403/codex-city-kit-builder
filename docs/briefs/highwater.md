@@ -73,7 +73,13 @@ The beasts at leaf 9 stay 100 metres and more from the flower and the boat: noth
 
 There is a small shrine at the foot of leaf 2: a cut shoot of a Hist bound to a post, held, not made.
 
+## What a hand-over carries
+
+One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader who is told nothing, and what it finds basic or broken is cured. `python tools/handover.py check highwater` passes. A hand-over without them is sent back.
+
 ## What to reuse, and what is truly new
+
+Rocks and cliffs: look in "Rocks and cliffs" of [every kit](../kits.md) first. Where a kit there looks right for this country, use it. Where none does, you may make one: sculpt it with `kits/core/lite/rock.py`, by Skyrim's methods, and give it its own row (kind `rocks`, with a picture, the pieces, the measured cost and how to take it) in the same push.
 
 Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d and e are not.
 
