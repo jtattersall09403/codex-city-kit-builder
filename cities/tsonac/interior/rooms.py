@@ -233,6 +233,7 @@ BBBCCCDDDAAA
     r.bare(2, 5, 'n', 1, 'mats airing')
     eye(r, 'door', 8.4, 5.4, .5, 2.2)
     eye(r, 'hearth', 7.2, 4.8, 11.4, 1)
+    eye(r, 'bay', 3.4, 5.2, 1.5, .4)
     return r
 
 
@@ -320,7 +321,7 @@ def HighWatch():
     r.use('store', 8.2, 5.7, 9.8, 6.7, 's', who='the watch', id='pitchers')
     eye(r, 'door', 8.6, .7, 3.6, 6)
     eye(r, 'tank', 1.5, 1.9, 5.6, 6)
-    eye(r, 'arms', 4.6, 1.2, 9.4, 5.6)
+    eye(r, 'arms', 3.4, 2.3, 9.4, 2.9)
     return r
 
 
@@ -366,6 +367,7 @@ CCCCCCCCCDDDD
     r.stack(u, 4, 0)
     eye(r, 'door', 12.3, 1.1, 1, 4.2)
     eye(r, 'bench', 3.3, 5.3, .8, .6)
+    eye(r, 'work', 6.4, 5.2, .9, 1.6)
     return r
 
 
@@ -446,7 +448,7 @@ AAAAAAA
     u.berth(0, 1, 'w', -.9)
     u.use('sleep', 3.2, .1, 5.55, 1.15, 'n', h=.6, who='kin', id='second-bed')
     u.use('store', 1.9, .1, 3.1, .9, 'n', who='Gam-Meesh', id='clothes')
-    eye(u, 'loft', 5.4, 2.4, .4, .5)
+    eye(u, 'loft', 1.1, 4.1, 6.0, .9)
     r.stack(u)
     eye(r, 'door', 4.8, .5, 2, 4)
     eye(r, 'hearth', .8, .6, 6.4, 3.4)
@@ -473,7 +475,7 @@ def QuarryBunks():
     r.bare(11, 3, 'e', 1, 'ropes')
     eye(r, 'door', 6.2, .6, 1, 5)
     eye(r, 'east', 1.4, 2.8, 11.4, 2)
-    eye(r, 'beds', 6.4, 1.0, 2.0, 5.7)
+    eye(r, 'beds', 3.6, 1.7, 2.2, 5.8)
     return r
 
 
@@ -605,6 +607,7 @@ def Wheelwright():
     r.bare(2, 3, 'n', 1, 'spokeshaves')
     eye(r, 'door', 5.4, .5, 1, 3.2)
     eye(r, 'wheels', .6, 3.3, 5.4, .9)
+    eye(r, 'tools', 5.3, 2.4, .3, 1.8)
     return r
 
 
@@ -849,6 +852,7 @@ def FruitReturn():
     r.use('work', 9, .8, 10.6, 2.2, 'w', h=.2, fill=0, who='the fruit seller', id='sorting-floor')
     eye(r, 'door', 10.1, 3.4, 3, 1.2)
     eye(r, 'bins', .6, 2.8, 10, .8)
+    eye(r, 'sorting', 5.0, 2.7, 10.6, .7)
     return r
 
 
@@ -890,6 +894,7 @@ CCCCCCCDDDDDDDD
     r.bare(14, 3, 'e', 1, 'pattern stones')
     eye(r, 'west', 3.6, 7.3, 5, 1.8)
     eye(r, 'east', 12, 7.3, 8, 2.4)
+    eye(r, 'bench', 4.6, 5.6, .5, 3.6)
     return r
 
 

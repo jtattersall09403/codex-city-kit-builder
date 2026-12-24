@@ -99,6 +99,62 @@ def _shaped(p, t, mat, tint):
             for i in range(3):
                 a = 2 * pi * i / 3 + .5
                 p.tube('timber', (x * .86 * cos(a), x * .86 * sin(a), 0), (x * .55 * cos(a), x * .55 * sin(a), h - .05), .022, .028, n=7, tint=tint)
+        elif word == 'wall shelf':                      # a board on two brackets, pegged to the wall
+            wood(-x, -y, h - .038, x, y, h)
+            for sx in (-1, 1):
+                c = sx * x * .68
+                wood(c - .028, y - .045, .02, c + .028, y, h - .038, k=.8)
+                wood(c - .024, -y + .05, h - .085, c + .024, y - .045, h - .038, k=.8)
+                p.tube('timber', (c, y - .04, .06), (c, -y + .08, h - .075), .018, n=6, tint=tint)
+        elif word == 'alchemy set':                     # mortar, burner with its flask, bottles and a dish on a low board
+            wood(-x * .80, -y * .55, 0, x * .80, y * .55, .030)
+            glass = ((.40, .66, .58), (.72, .42, .28), (.50, .44, .66), (.80, .72, .46))
+            jar = lambda u, v, prof, m='bits', c=(.6, .6, .6), z=.030: [p.lathe(m, [(a, b) for a, b in prof], n=14, uv0=(.03, .04), w=.4, tint=c) for _ in (0,)]
+            def put(u, v, prof, m='bits', c=(.6, .6, .6), z=.030):
+                with p.at(u, v, z):
+                    jar(u, v, prof, m, c)
+            put(-.22, -.06, [(.05, 0), (.06, .02), (.045, .03), (.085, .10), (.088, .11), (.075, .11), (0, .05)], 'slab', (.8, .78, .72))
+            p.tube('slab', (-.22, -.06, .10), (-.15, -.02, .23), .015, .020, n=7, tint=(.7, .68, .62))
+            for a in (0, 2.1, 4.2):
+                p.tube('bits', (.06 + .075 * cos(a), .02 + .075 * sin(a), .030), (.06 + .05 * cos(a), .02 + .05 * sin(a), .15), .006, n=4, tint=(.4, .4, .4))
+            put(.06, .02, [(.05, .13), (.075, .16), (.080, .20), (.055, .245), (.020, .27), (.018, .315), (.026, .316), (0, .31)], c=glass[0])
+            put(.06, .02, [(.028, 0), (.034, .02), (.012, .05), (0, .05)], c=(.8, .6, .3))
+            p.tube('bits', (.06, .02, .335), (.25, .05, .25), .008, .006, n=5, tint=(.7, .5, .3))
+            put(.26, .06, [(.03, 0), (.048, .05), (.045, .12), (.018, .16), (.022, .21), (0, .20)], c=glass[1])
+            for i, (u, v) in enumerate(((-.05, .13), (.02, .15), (-.13, .12), (.17, -.12))):
+                put(u, v, [(.024, 0), (.030, .01), (.030, .07), (.012, .095), (.016, .125), (0, .12)], c=glass[i])
+            put(.02, -.13, [(.03, 0), (.065, .025), (.07, .035), (0, .014)], c=(.76, .60, .48))
+        elif word == 'weapon rack':                     # spears, a sword and a round shield, held between two rails
+            for sx in (-1, 1):
+                wood(sx * (x - .035) - .035, y - .08, 0, sx * (x - .035) + .035, y - .01, h * .86, k=.8)
+            wood(-x, y - .17, .10, x, y - .02, .15), wood(-x, y - .15, 1.38, x, y - .08, 1.45)
+            for i, u in enumerate((-.31, -.17, -.04)):
+                k = r.uniform(-.02, .03)
+                p.tube('timber', (u, y - .19, .15), (u + k, y - .13, 1.98 - .06 * i), .015, .013, n=7, tint=(.72, .6, .46))
+                b, z = np.array((u + k, y - .13, 1.96 - .06 * i)), .30
+                for sd in (-1, 1):                       # a leaf blade, ridged
+                    p.face('bits', [b + (0, -.012, 0), b + (sd * .045, 0, .09), b + (0, 0, z), b + (0, -.012, .09)][::sd], tint=(.72, .74, .74), two=True)
+                p.tube('bits', b - (0, 0, .07), b + (0, 0, .02), .019, .014, n=7, tint=(.55, .5, .42))
+                p.tube('plaster', b - (0, 0, .16), b - (0, 0, .07), .024, .017, n=6, tint=((.60, .24, .18), (.24, .46, .42), (.74, .60, .30))[i])
+            for i in range(20):                          # the shield: hide over a wicker round, with a boss
+                a, b = 2 * pi * i / 20, 2 * pi * (i + 1) / 20
+                c = np.array((.24, y - .20, .98))
+                q = lambda t, k, d: c + (k * cos(t), d, k * sin(t))
+                p.face('mat', [q(a, .06, -.05), q(a, .20, -.025), q(b, .20, -.025), q(b, .06, -.05)], tint=(.80, .44, .28), two=True)
+                p.face('timber', [q(a, .20, -.025), q(a, .235, .01), q(b, .235, .01), q(b, .20, -.025)], tint=(.55, .45, .36), two=True)
+                p.face('bits', [q(a, 0, -.085), q(a, .06, -.05), q(b, .06, -.05)], tint=(.75, .62, .40), two=True)
+        elif word == 'woven star':                      # split leaf plaited into a pointed star about a ring
+            c, R = np.array((0, 0, h * .46)), min(x, h * .46)
+            for i in range(8):
+                a, k = 2 * pi * i / 8 + pi / 8, 1. if i % 2 else .74
+                u, v = np.array((cos(a), 0, sin(a))), np.array((-sin(a), 0, cos(a)))
+                col = ((.95, .80, .52), (.78, .38, .24))[i % 2]
+                for sd in (-1, 1):
+                    p.face('mat', [c + (0, -.05, 0), c + u * R * .42 + v * sd * R * .20 + (0, -.030, 0), c + u * R * k + (0, -.014, 0), c + u * R * .42 + (0, -.052, 0)][::sd], tint=tuple(q * (1 if sd > 0 else .82) for q in col), two=True)
+            for i in range(16):
+                a, b = 2 * pi * i / 16, 2 * pi * (i + 1) / 16
+                p.tube('bits', c + (R * .26 * cos(a), -.055, R * .26 * sin(a)), c + (R * .26 * cos(b), -.055, R * .26 * sin(b)), .014, n=5, caps=False, uvw=lambda e, f: (.75 + .05 * f, .1 + .1 * e))
+            p.tube('bits', c + (0, -.01, R * .7), c + (0, y - .01, h * .62), .006, n=4, caps=False, uvw=lambda e, f: (.75 + .02 * f, .1 + .3 * e))
         elif word == 'rope coil':
             for i in range(4):
                 q, z = min(x, y) - .03 - .012 * (i % 2), .028 + .032 * i
@@ -117,12 +173,20 @@ def _shaped(p, t, mat, tint):
                         p.face('plaster', [A[j], B[j], B[(j + 1) % 8], A[(j + 1) % 8]], tint=tuple(v * (1 if j % 4 else .7) for v in c))
                 e, z = np.array((-u[1], u[0], 0)), top - L * .82
                 p.face('plaster', [q + (0, 0, z), q + e * .055 + (0, 0, z - L * .18), q + (0, 0, z - L * .10), q - e * .055 + (0, 0, z - L * .18)], tint=tuple(.7 * v for v in c), two=True)
-        elif word == 'firewood':
-            for i in range(17):
-                row = 0 if i < 6 else 1 if i < 11 else 2 if i < 15 else 3
-                k = i - (0, 6, 11, 15)[row]
-                q = h / 8.2
-                p.tube('timber', (-x + r.uniform(0, .06), -y + q + q * row + k * (d - 2 * q - 2 * q * row) / max(1, (5, 4, 3, 1)[row]), q + 1.75 * q * row), (x - r.uniform(0, .06), -y + q + q * row + k * (d - 2 * q - 2 * q * row) / max(1, (5, 4, 3, 1)[row]), q + 1.75 * q * row), q * r.uniform(.8, .98), n=7, tint=tint)
+        elif word in ('firewood', 'short firewood'):    # split and round lengths as they were thrown up
+            z0, rows_ = 0., max(2, round(h / .125))
+            for row in range(rows_):
+                q = h / (2 * rows_ - .3 * (rows_ - 1)) * 1.02
+                n = max(1, round((d - 1.1 * row * q) / (2.05 * q)))
+                for k in range(n):
+                    e, v = q * r.uniform(.72, 1.04), -y + q + .55 * q * row + k * (d - 2 * q - 1.1 * q * row) / max(1, n - 1)
+                    a, b = -x + r.uniform(0, .10), x - r.uniform(0, .10)
+                    zz, m = q + 1.72 * q * row - (q - e), r.choice((5, 6, 8))
+                    lie = r.uniform(-.015, .015)
+                    c = r.choice(((.62, .52, .42), (.48, .40, .34), (.70, .58, .44), (.55, .50, .46)))
+                    p.tube('timber', (a, v + lie, zz), (b, v - lie, zz + r.uniform(-.006, .006)), e, e * r.uniform(.80, .98), n=m, caps=False, a0=r.random() * 3, tint=c)
+                    for X, sg in ((a, -1), (b, 1)):      # pale cut ends
+                        p.tube('timber', (X - .004 * sg, v + (lie if sg < 0 else -lie), zz), (X, v + (lie if sg < 0 else -lie), zz), e * .80, n=m, tint=(1., .86, .66))
         else:
             return False
     return True
@@ -250,12 +314,24 @@ def furniture(room, record):
                         p.tube('plaster', (x, y, z), (mx + (x - mx) * .15, my + (y - my) * .15, size[2] * .85), .020, .006, n=4, tint=r.choice(((.36, .44, .22), (.46, .50, .28), (.50, .44, .26))))
                 else:
                     side = t.piece['front'][1] == 'x'
-                    for i in range(13):
-                        a = pi * (i + .5) / 13
-                        u, v = size[1 if side else 0] * .48 * cos(a), size[2] * (.12 + .86 * sin(a))
-                        end = (mx, my + u, v) if side else (mx + u, my, v)
-                        p.tube('plaster', (mx, my, size[2] * .10), end, .016, .034, n=5, tint=((.22, .60, .52), (.78, .24, .18), (.88, .74, .36))[i % 3])
-                    p.box('bits', mx - .07, my - .03, 0, mx + .07, my + .03, .15, .01, 'z', tint=(.9, .8, .6))
+                    W, H = size[1 if side else 0] * .49, size[2]
+                    out = -.5 * size[0 if side else 1] * (1 if t.piece['front'][0] == '-' else -1)
+                    at = (lambda e, o, z: (mx + out * o, my + e, z)) if side else (lambda e, o, z: (mx + e, my + out * o, z))
+                    for ring, (m, k, o) in enumerate(((15, 1., .2), (11, .70, .5))):       # two ranks of plumes, the short ones before the long
+                        for i in range(m):
+                            a = pi * (i + .5) / m + r.uniform(-.03, .03)
+                            u, v = np.array((cos(a), sin(a))), np.array((-sin(a), cos(a)))
+                            L = k * r.uniform(.90, 1.) * min(W / max(abs(u[0]), .01), H * .86 / max(u[1], .01), max(W, H * .86))
+                            c = (((.22, .60, .52), (.78, .24, .18), (.88, .74, .36)), ((.86, .80, .66), (.20, .42, .44), (.62, .20, .16)))[ring][i % 3]
+                            pt = lambda f, w: at(*(lambda q: (q[0], o + .35 * f, H * .12 + q[1]))(u * L * f + v * w))
+                            for sd in (-1, 1):
+                                w = [(.18, .004), (.45, .026), (.74, .040), (.92, .030), (1., .004)]
+                                for (f0, w0), (f1, w1) in zip(w, w[1:]):
+                                    dark = .62 if f1 > .92 else 1 if sd > 0 else .84
+                                    p.face('plaster', [pt(f0, 0), pt(f0, sd * w0), pt(f1, sd * w1), pt(f1, 0)], tint=tuple(q * dark for q in c), two=True)
+                            p.tube('bits', pt(.05, 0), pt(.95, 0), .004, .0015, n=3, caps=False, tint=(.9, .84, .7))
+                    for f in range(6):                  # bound with cord to a half round of cane
+                        p.tube('bits', at(-.12 + .015 * abs(f - 2.5), .75, H * .03 + .022 * f), at(.12 - .015 * abs(f - 2.5), .75, H * .03 + .022 * f), .012, n=5, uvw=lambda a, b: (.75 + .05 * b, .1 + .3 * a))
             continue
         for a, b, outs in ls:
             for q in outs:
@@ -263,27 +339,31 @@ def furniture(room, record):
         if t.row['piece'] == 'woven panel':             # the rod it hangs by, and its two cords
             f = t.piece['front']
             with p.at(*t.pose[:3], a=t.pose[3]):
-                at = (lambda e, z: (mx, my + e, z)) if f[1] == 'x' else (lambda e, z: (mx + e, my, z))
+                g = (.5 * size[0 if f[1] == 'x' else 1] + .012) * (1 if f[0] == '+' else -1)
+                at = (lambda e, z: (mx + g, my + e, z)) if f[1] == 'x' else (lambda e, z: (mx + e, my + g, z))
                 e = size[1 if f[1] == 'x' else 0] / 2
-                p.tube('timber', at(-e - .07, size[2] - .01), at(e + .07, size[2] - .01), .020, n=7, tint=(.7, .58, .44))
+                p.tube('timber', at(-e - .08, size[2] - .03), at(e + .08, size[2] - .03), .024, n=8, tint=(.62, .48, .36))
+                for k in range(7):                      # its loops over the rod
+                    q = e * (k / 3 - 1) * .92
+                    p.box('mat', *np.minimum(at(q - .02, size[2] - .075), at(q + .02, size[2])) - .008, *np.maximum(at(q - .02, size[2] - .075), at(q + .02, size[2])) + .008, .004, tint=(.80, .40, .26))
                 for s in (-1, 1):
                     p.tube('bits', at(s * e * .8, size[2]), at(0, size[2] + .16), .006, n=4, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .3 * a))
     return p
 
 
 # What the words of a goods row call for: each word brings its own things, so that a table of arrows does not look like a table of supper.
-WORDS = {'bottle essence draught jar potion crock sap filled': 'bottle bottle jar', 'bread loaf': 'loaf', 'meal supper dishes pot bowls bowl stew': 'bowl bowl cup spoon loaf jar', 'cups mugs': 'cup cup', 'jug': 'jar', 'fruit honey': 'fruit fruit',
-         'fish meat leaf': 'fish fish fish', 'pelt tunic coat robe folded cloth washing': 'cloth', 'knife knives scraper chisel file blade tongs points auger tools': 'knife bar knife', 'mallet hammer': 'mallet', 'arrow feather quiver': 'arrows arrows',
+WORDS = {'bottle essence draught jar potion crock sap filled': 'bottle bottle jar', 'bread loaf': 'loaf', 'meal supper dishes pot bowls bowl stew': 'bowl bowl cup spoon loaf jar', 'cups mugs': 'cup cup', 'jug': 'jar', 'fruit honey': 'fruits fruits',
+         'fish meat leaf': 'fish fish fish', 'pelt tunic coat robe folded cloth washing': 'cloth', 'knife knives scraper chisel file blade tongs points auger tools': 'knife bar knife', 'mallet hammer': 'mallet', 'chisel rasp file auger tool': 'toolpot', 'practice cut carving carved piece figure figures argued': 'figure figure', 'cards': 'open', 'boots gloves': 'cloth', 'lamp horn whistle flute': 'lamp', 'mortar': 'mortar', 'arrow feather quiver': 'arrows arrows',
          'cord rope strap snare': 'coil', 'stone slab pattern template sample wedge': 'stone stone', 'root flour egg dough': 'root root bowl', 'scroll letter roll drawing claims register judgement dream teaching receipt price tally figures': 'scroll scroll open', 'book': 'book',
          'herb': 'herbs herbs', 'spoon ladle scoop': 'spoon', 'carved toy animals serpent': 'stone jar', 'hide skin': 'cloth', 'soap': 'box'}
-WIDE = dict(scroll=.13, open=.17, book=.13, cup=.05, bowl=.10, jar=.075, loaf=.10, bar=.14, box=.10, bundle=.10, bottle=.05, spoon=.12, fruit=.05, fish=.17, cloth=.17, knife=.13, mallet=.15, arrows=.34, coil=.12, stone=.10, root=.10, herbs=.15)
+WIDE = dict(scroll=.13, open=.17, book=.13, cup=.05, bowl=.10, jar=.075, loaf=.10, bar=.14, box=.10, bundle=.10, fruits=.19, toolpot=.09, figure=.07, lamp=.10, mortar=.10, bottle=.05, spoon=.12, fruit=.05, fish=.17, cloth=.17, knife=.13, mallet=.15, arrows=.34, coil=.12, stone=.10, root=.10, herbs=.15)
 
 
 def _kinds(g):
     """The kinds of thing a goods row speaks of; its own class of goods where its words call for nothing here."""
     said = re.findall(r'[a-z]+', str(g.get('why', '')).lower())
     out = [k for ws, ks in WORDS.items() if any(a.startswith(w.rstrip('s')) for w in ws.split() for a in said) for k in ks.split()]
-    return out or dict(papers=['scroll', 'scroll', 'book', 'cup'], kitchen=['bowl', 'jar', 'cup', 'loaf', 'spoon'], tools=['bar', 'knife', 'mallet', 'box', 'coil']).get(g['goods'], ['jar', 'bowl', 'box', 'cup', 'bundle', 'cloth'])
+    return (out * 2 if out else []) + dict(papers=['scroll', 'open', 'book', 'scroll', 'box'], kitchen=['bowl', 'jar', 'cup', 'loaf', 'spoon'], tools=['bar', 'knife', 'mallet', 'box', 'coil']).get(g['goods'], ['jar', 'bowl', 'box', 'cup', 'bundle', 'cloth'])[:0 if len(out) > 1 else 3 if out else 9]
 
 
 def _thing(p, k, r, tone):
@@ -299,6 +379,45 @@ def _thing(p, k, r, tone):
     elif k == 'fruit':
         q = r.uniform(.034, .048)
         p.lathe('plaster', [(q * .45, 0), (q * .92, q * .45), (q, q * .95), (q * .7, q * 1.55), (q * .15, q * 1.75), (0, q * 1.65)], n=9, uv0=(0, 0), w=.2, tint=r.choice(((.80, .46, .18), (.66, .24, .14), (.62, .60, .22), (.84, .66, .28))))
+    elif k == 'fruits':                                 # a shallow basket, heaped
+        p.lathe('mat', [(.09, 0), (.13, .02), (.155, .06), (.162, .066), (.15, .066), (.12, .03), (0, .02)], n=14, uv0=(0, 0), w=1., tint=STRAW)
+        c = r.choice(((.80, .46, .18), (.66, .24, .14), (.62, .60, .22), (.84, .66, .28)))
+        for i in range(11):
+            a, d, q = 2.4 * i, .038 * i ** .5 if i else 0, r.uniform(.030, .038)
+            with p.at(d * cos(a), d * sin(a), .066 - .28 * d, a=a):
+                p.lathe('plaster', [(q * .45, -q * .5), (q * .95, 0), (q, q * .5), (q * .65, q * 1.1), (0, q * 1.2)], n=8, uv0=(0, 0), w=.2, tint=tuple(v * r.uniform(.8, 1.1) for v in c))
+    elif k == 'toolpot':                                # a crock of handles and points
+        p.lathe('bits', [(.045, 0), (.058, .02), (.056, .10), (.062, .11), (.050, .11), (0, .03)], n=11, uv0=(.03, .04), w=.4, tint=CLAY)
+        for i in range(6):
+            a, q = i * 1.05, r.uniform(.16, .25)
+            u = np.array((cos(a) * .065, sin(a) * .065, q))
+            tip((cos(a) * .02, sin(a) * .02, .03), u, .008, .012, c=r.choice(((.8, .66, .5), (.6, .46, .34))))
+            if i % 2:
+                p.tube('bits', u, u * 1.22, .010, .013, n=4, tint=(.62, .62, .62))
+    elif k == 'figure':                                 # a small carved beast sitting on its tail
+        c = r.choice(((1, .95, .84), (.56, .72, .64), (.70, .52, .40)))
+        m = 'timber' if c[0] == .70 else 'slab'
+        h = r.uniform(.8, 1.3)
+        p.box(m, -.045, -.040, 0, .045, .040, .020 * h, .006, 'z', tint=c)
+        with p.at(0, 0, .020 * h):
+            p.lathe(m, [(.034, 0), (.040, .03 * h), (.028, .075 * h), (.016, .09 * h), (0, .09 * h)], n=8, uv0=(0, 0), w=.3, tint=c)
+        tip((0, .006, .10 * h), (0, -.052, .118 * h), .024, .011, m, 6, c)
+        for t in (-1, 1):
+            tip((t * .020, 0, .07 * h), (t * .028, -.034, .022 * h), .010, .008, m, 5, c)
+            tip((t * .010, .012, .125 * h), (t * .016, .034, .15 * h), .008, .002, m, 4, c)
+    elif k == 'lamp':
+        p.lathe('bits', [(.035, 0), (.06, .02), (.075, .04), (.07, .055), (.02, .06), (0, .05)], n=12, uv0=(.03, .04), w=.4, tint=(.70, .56, .36))
+        tip((.05, 0, .045), (.105, 0, .058), .018, .012, 'bits', 6, (.70, .56, .36))
+    elif k == 'mortar':
+        p.lathe('slab', [(.05, 0), (.06, .02), (.045, .035), (.080, .10), (.083, .11), (.07, .11), (0, .05)], n=12, uv0=(0, 0), w=.4, tint=(.85, .82, .75))
+        tip((0, 0, .08), (.07, .03, .20), .012, .018, 'slab', 6, (.75, .72, .65))
+    elif k == 'loaf':                                   # scored across, floured
+        for i in range(6):
+            w0, w1 = (sin(pi * (i + .15) / 6.3), sin(pi * (i + 1.15) / 6.3))
+            for j in range(6):
+                a, b = pi * j / 6, pi * (j + 1) / 6
+                q = lambda x, w, t: (x, .055 * w * cos(t), .062 * w * sin(t) * (1 - .10 * (i % 2)))
+                p.face('plaster', [q(-.10 + .033 * i, w0, a), q(-.10 + .033 * (i + 1), w1, a), q(-.10 + .033 * (i + 1), w1, b), q(-.10 + .033 * i, w0, b)], tint=((.70, .46, .24), (.84, .64, .40))[j in (2, 3) and i % 2])
     elif k == 'fish':                                   # on its side, tail to one end
         c, w = r.choice(((.60, .48, .34), (.50, .42, .34), (.68, .56, .38))), []
         for x, b, z in ((-.17, .006, .010), (-.10, .034, .030), (.0, .046, .036), (.09, .034, .030), (.15, .010, .014)):
@@ -377,7 +496,7 @@ def loose(p, rows, room, record):
         for q, z in tops:
             lo, hi = q.min(0) + .10, q.max(0) - .10
             size = np.maximum(hi - lo, 0)
-            n = max(1, round({'few': 3, 'some': 7, 'full': 14}.get(g['amount'], 4) * min(1.6, max(size.max(), .3) / 1.2)))
+            n = max(1, round({'few': 3, 'some': 9, 'full': 16}.get(g['amount'], 4) * min(1.6, max(size.max(), .3) / 1.2)))
             had = []
             for _ in range(n * 6):
                 x, y = (lo[0] + size[0] * r.random(), lo[1] + size[1] * r.random())
@@ -393,7 +512,10 @@ def loose(p, rows, room, record):
                     elif k in ('bowl', 'cup', 'jar', 'loaf', 'bundle'):
                         prof = dict(bowl=[(.045, 0), (.09, .035), (.10, .06), (.085, .055), (0, .02)], cup=[(.03, 0), (.042, .03), (.04, .085), (.032, .08), (0, .02)], jar=[(.045, 0), (.072, .06), (.06, .13), (.035, .15), (.045, .18), (0, .18)],
                                     loaf=[(.09, 0), (.10, .03), (.06, .07), (0, .08)], bundle=[(.05, 0), (.09, .05), (.03, .11), (.05, .15), (0, .14)])[k]
-                        p.lathe('bits', prof, n=9, uv0=(.03, .04), w=.4, tint=tone)
+                        p.lathe('bits', prof, n=11, uv0=(.03, .04), w=.4, tint=tone)
+                        if k == 'bowl' and g['goods'] == 'kitchen':       # there is food in it
+                            with p.at(0, 0, .040):
+                                p.lathe('plaster', [(.088, 0), (.05, .008), (0, .010)], n=9, uv0=(0, 0), w=.2, tint=r.choice(((.50, .30, .14), (.62, .52, .26), (.36, .40, .18))))
                     elif k == 'scroll':
                         p.tube('plaster', (-.13, 0, .025), (.13, 0, .025), .022, n=6, tint=(.95, .86, .66))
                     elif k == 'bar':

@@ -135,12 +135,13 @@ def bed(word):
         e = dict(cloth=a, seed=seed, rail=.062)
         if style == 'thrown':
             S.throw(p, w, top, -.32, 1.9, .90, y=-.04, slew=.28 * (1 if seed % 4 else -1), down=(.36, .22), **e)
-            S.folded(p, .42, .31, .028, 3, (.05, foot + .22, top), .10, b)
+            S.folded(p, w * .74, .27, .040, 2, (.02, foot + .20, top), .08, b)
         elif style == 'made':
             S.throw(p, w, top, -.32, 1.9, 1.14, y=-.14, slew=.03, down=(.30, .27), gather=.05, soft=.012, **e)
             S.folded(p, w * .84, .29, .030, 2, (0, foot + .22, top + .012), -.03, b)
         elif style == 'lent':
-            S.folded(p, .48, .35, .032, 4, (-.02, foot + .29, top), -.08, a)
+            S.throw(p, w, top, -.32, .80, .80, y=foot + .52, slew=.05, down=(.24, .30), gather=.06, soft=.016, **e)       # the guest's own blanket over the foot, as it is left ready
+            S.folded(p, w * .80, .24, .040, 2, (0, foot + .98, top + .006), -.04, b)
         else:
             S.throw(p, w, top, -.32, 1.9, .84, y=.12, slew=.10, down=(.26, .30), **e)
             S.pelt(p, w, top + .012, foot + .52, a=.08, seed=seed, rail=.062)

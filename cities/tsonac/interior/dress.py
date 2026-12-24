@@ -254,6 +254,10 @@ BARE = {'TreeMindersHall': (('C', 'w', 'the screen with the corded tree is this 
 # One more working part of the same life for a room that stood barer than Skyrim's of its kind (full.py counts it). Found a place in the room as it is:
 # `dress.py --also Room` moves nothing that stands there. A piece written "a|b" is the first of them that fits.
 ALSO = dict(
+    LowWatch=[w('spears', 'weapon rack', 'zone:A', 'both watchmen reach their arms from bed', 'seized', 'table', user='the watch')],
+    GamMeeshHouse=[w('loft-shelf', 'wall shelf', 'zone:B', 'what the two of them read and mend by the lamp', 'clothes', goods=g('household', 'kin', 'full', 'cups, a book and a flute')),
+        w('loft-pegs', 'cloak pegs', 'zone:B', 'clothes for the forge and clothes for the street', 'clothes')],
+    FruitReturn=[w('scale', 'crate', 'zone:A', 'what was packed today', 'takings', owner='the fruit seller', contents='food', lock=0)],
     HighWatch=[w('spears', 'weapon rack', 'zone:A', 'the watch takes its arms from here at the bell', 'kit', user='the watch')],
     CaravanHouse=[w('food', 'store barrel', 'zone:A', 'meal for the families', 'wood', owner='the owners', contents='food', lock=0), w('goods-5', 'tall jar', 'zone:A', 'oil for the next journey', 'ledgers', 'food'),
         w('mat-desk', 'rush rug', 'ledger-desk counter-1', 'guards come in with the road on their feet')],
@@ -265,7 +269,8 @@ ALSO = dict(
         w('split', 'long table|work table', 'zone:A', 'river fish are split here before they are smoked', 'salt-2', user='hide workers', goods=g('kitchen', 'the hunters', 'full', 'fish, knives and a bowl of salt')),
         w('pack', 'work table|small table', 'zone:A', 'smoked fish and folded skins are packed here for the raft', 'cured', user='the hunters', goods=g('for sale', 'the hunters', 'full', 'smoked fish in leaf, meat and cord'))],
     ApothecaryStores=[
-        w('pound', 'work table|small table', 'zone:A', 'bark is pounded here to thicken the resin', 'bark', user='the herbalists', goods=g('tools', 'the herbalists', 'some', 'a mortar, bark and a scoop')),
+        w('sacks', 'crate', 'zone:A', 'dry bark by the crate, off the wet floor', 'cloths', 'racks', owner='the herbalists', contents='ingredient', lock=0),
+        w('pound', 'work table|small table', 'zone:A', 'bark is pounded here to thicken the resin', 'bark', user='the herbalists', goods=g('tools', 'the herbalists', 'full', 'a mortar, bark and a scoop')),
         w('empties', 'saxhleel mid shelf|open shelf', 'zone:A', 'washed jars, sorted by size', user='the herbalists', goods=g('household', 'the herbalists', 'full', 'empty jars'))],
     CarversHomes=[
         w('finished', 'saxhleel mid shelf|open shelf', 'zone:A zone:C', 'finished carvings, waiting for whoever ordered them', 'food-w', user='the western household', goods=g('for sale', 'the western household', 'full', 'small carved animals, bowls and a mask')),

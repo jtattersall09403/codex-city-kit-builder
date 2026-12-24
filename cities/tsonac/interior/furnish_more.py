@@ -51,7 +51,7 @@ def apothecary_stores():
         hung('aprons', 'cloak pegs', 's', 'A', .5, 1.55, 'resin never washes out, so aprons stay here'),
         over('strings-1', 'drying frost mirriam', 'counter-1', [.08, .5], 'dries over the board, clear of the hands'),
         over('strings-2', 'drying elves ear', 'counter-1', [.92, .5], 'dries over the board, clear of the hands'),
-        goods('draining', 'counter-1', 'tools', me, 'some', 'ladles, bowls and a scoop'), goods('jars', 'racks', 'household', me, 'full', 'empty jars and a book on potions'),
+        goods('draining', 'counter-1', 'tools', me, 'full', 'ladles, bowls, knives and bark'), goods('jars', 'racks', 'household', me, 'full', 'empty jars and a book on potions'),
         goods('ready', 'shelf-1', 'for sale', me, 'full', 'filled jars waiting to go up to the shop')],
         left_free=[free('board-side', 'draining-board', 'two people carry a full jar between them here')])
 
@@ -83,8 +83,8 @@ def carvers_yard():
         on('patterns', 'open shelf', 'e', 'A', .4, 'finished figures by size', user=me, serves=['general-trade'], must=True),
         hung('sample', 'woven panel', 'n', 'A', .72, 1.45, 'the pattern most buyers ask for'),
         t('stool', STOOL, 'seat', {'against': 'w', 'in': 'zone:A', 'along': .5}, 'a price takes time', user='customers', must=True),
-        goods('figures', 'patterns', 'for sale', me, 'full', 'small carved figures and bowls'), goods('on-show', 'counter-1', 'for sale', me, 'some', 'the piece being argued over'),
-        goods('chisels', 'shelf-1', 'tools', me, 'some', 'chisels put up for the night')],
+        goods('figures', 'patterns', 'for sale', me, 'full', 'small carved figures and bowls'), goods('on-show', 'counter-1', 'for sale', me, 'some', 'carved figures, and the chisels they were cut with'),
+        goods('chisels', 'shelf-1', 'tools', me, 'full', 'chisels, mallets and half cut figures put up for the night')],
         left_free=[free('floor', 'clear-floor', 'two people stand here with a carving between them')])
 
 
@@ -103,7 +103,7 @@ def fruit_return():
         hung('trays-2', 'flat basket', 'n', 'A', .05, 1.7, 'carrying trays'),
         over('strung-1', 'drying frost mirriam', 'ledge-1', [.15, .5], 'strung fruit drying in the draught'), over('strung-2', 'hanging basket', 'ledge-1', [.5, .5], 'eggs and soft berries, away from rats'),
         over('strung-3', 'drying frost mirriam', 'ledge-1', [.85, .5], 'strung fruit drying in the draught'),
-        goods('soft', 'ledge-1', 'for sale', me, 'full', 'soft fruit, to be sold today'), goods('sorted', 'sorting', 'for sale', me, 'some', 'half sorted')],
+        goods('soft', 'ledge-1', 'for sale', me, 'full', 'soft fruit, to be sold today'), goods('sorted', 'sorting', 'for sale', me, 'full', 'fruit, half sorted')],
         left_free=[free('sluice', 'sorting-floor', 'the floor is washed down here every dusk')])
 
 
@@ -120,7 +120,7 @@ def low_watch():
         hung('cloaks', 'cloak pegs', 'w', 'A', .08, 1.55, 'wet cloaks, near no bed'), hung('sign', 'woven star', 'w', 'A', .85, 1.75, 'nailed up by somebody\'s mother'),
         
         goods('game', 'table', 'household', me, 'some', 'cups, cards and the gate book')],
-        left_free=[free('gate-side', 'guard', 'whoever is stopped at the gate stands here')])
+        left_free=[free('rack', 'spears', 'its arms are fixed on it'), free('gate-side', 'guard', 'whoever is stopped at the gate stands here')])
 
 
 def high_watch():
@@ -165,8 +165,8 @@ def smoke_house():
         on('salt', BARREL, 'w', 'A', .6, 'salt, dry in the west corner', 'container', owner=me, contents='food', lock=0, must=True), by('salt-2', BARREL, 'salt', 'right', 'the second barrel', 'w', 'A'),
         by('brine', 'tall jar', 'salt', 'left', 'brine for the fish', 'w', 'A'),
         on('cured', CHEST, 'e', 'A', .5, 'cured skins, folded and locked', 'container', owner=me, contents='stock', lock=1, serves=['tanning'], must=True), by('bundles', 'lidded basket', 'cured', 'left', 'smoked fish in leaf', 'e', 'A'),
-        on('scraping', 'work table', 'n', 'A', .5, 'hides are scraped before they hang', 'table', user='hide workers', must=True),
-        t('scraps', 'wide basket', 'store', {'at': 'scraping', 'side': 'right'}, 'scraps, for the dogs'),
+        on('scraping', 'work table', 'n', 'A', .36, 'hides are scraped before they hang', 'table', user='hide workers', must=True),
+        t('scraps', 'wide basket', 'store', {'at': 'scraping', 'side': 'left'}, 'scraps, for the dogs'),
         on('fuel', 'firewood', 'w', 'A', .1, 'green wood, for smoke more than heat'),
         t('rest', 'bench', 'seat', {'against': 's', 'in': 'zone:A', 'along': .1}, 'smoke has to be watched all night', user='hide workers', must=True),
         hung('knives', 'wall shelf', 'n', 'A', .5, 1.55, 'scrapers and hooks', 'store', user='hide workers'), hung('aprons', 'cloak pegs', 'n', 'A', .12, 1.55, 'greasy aprons'),
@@ -190,7 +190,7 @@ def gam_meesh():
         t('loft-mat', RUG, 'dressing', {'at': 'berth-1', 'side': 'front', 'gap': .02}, 'boards are loud under claws'),
         on('loft-basket', 'lidded basket', 'e', 'B', .25, 'bedding for guests'), 
         goods('tools', 'ledge-1', 'tools', me, 'full', 'files, tongs and a blade being fitted'), goods('meal', 'table', 'kitchen', kin, 'some', 'the meal'), goods('cups', 'shelf-1', 'household', kin, 'full', 'cups, bowls and a book on forge work'),
-        goods('folded', 'clothes', 'household', kin, 'few', 'a folded tunic')],
+        goods('folded', 'clothes', 'household', kin, 'some', 'a folded tunic')],
         left_free=[free('oven-front', 'zone:A', 'the oven is worked from here')])
 
 
@@ -311,7 +311,7 @@ def tree_minders_hall():
         t('mat-1', RUG, 'dressing', {'middle': 'teaching-mat'}, 'pupils sit on the floor before the screen'),
         t('order-table', 'work table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'members of the order write here', user=order, serves=need, must=True), seat('order-1', 'order-table', 'front', order), seat('order-2', 'order-table', 'right', order),
         t('order-chest', CHEST, 'container', {'against': 'n', 'in': 'zone:A', 'along': .62}, 'the order\'s own books and dues', owner=order, contents='stock', lock=3, must=True), t('scrolls', 'scroll chest', 'store', {'against': 'n', 'in': 'zone:A', 'along': .22}, 'teachings, lent to nobody'),
-        t('pupil-chest', 'small chest', 'container', {'against': 's', 'in': 'zone:B', 'along': .5}, 'all the pupil owns', owner='the pupil', contents='household', lock=1, must=True), hung('robes', 'cloak pegs', 's', 'B', .35, 1.55, 'robes of the order'), 
+        t('pupil-chest', 'small chest', 'container', {'against': 's', 'in': 'zone:B', 'along': .15}, 'all the pupil owns', owner='the pupil', contents='household', lock=1, must=True), hung('robes', 'cloak pegs', 's', 'B', .35, 1.55, 'robes of the order'), 
         hung('banner', 'woven panel', 'n', 'A', .98, 1.5, 'the banner of the Sisei-Xul'), hung('feathers', 'feather hanging', 'n', 'B', .62, 1.7, 'an offering from the first pupil'),
         t('offerings', 'wide basket', 'store', {'at': 'counter-1', 'side': 'right'}, 'what people bring for the tree'),
         goods('spells', 'spell-shelf', 'for sale', me, 'full', 'scrolls, dust and two staves'), goods('counter', 'counter-1', 'for sale', me, 'some', 'a scroll unrolled for a buyer'), goods('writing', 'order-table', 'papers', order, 'full', 'a teaching being copied'),
