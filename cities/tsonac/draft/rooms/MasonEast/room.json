@@ -1,5 +1,4 @@
 {"shell":"MasonEast","slot":"Tsonac/MasonEast.1","title":"Mason's House","about":"The rival family, who trade from the front room. A stone counter faces the door, the disputed seam is drawn on the survey slab under the wide window, and a plank wall keeps buyers out of the home.","turns":"counter-clockwise seen from above, radians; a turned thing looks along its own +y","built":{"for":"Mason's House: The rival mason's household","by":"Saxhleel","holder":"Mason family B","sleeps":2},"gives":{"who":"Skeel-Ixta, Ruxan-Tel","before":"home","use":"home and mason's office","open":"no","lock":"Adept","gives":[{"kind":"treasure","what":"a locked chest from the sale of dressed stone","new":true,"at":["contracts"]},
-{"kind":"skill-book","what":"Smithing or its like, of the trade","new":true,"at":["quote"]},
 {"kind":"knowledge","what":"Ruxan-Tel says where the north seam lies, which he found and lost","new":true,"at":["survey-slab"]}],
 "why":"p46; need rival-masons","made":""},"lives":[{"who":"the rival mason","use":"work station","at":"survey-slab"},
 {"who":"children","use":"berth","at":"berth-3"}],

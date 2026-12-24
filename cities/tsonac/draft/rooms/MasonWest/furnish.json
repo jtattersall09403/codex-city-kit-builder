@@ -32,7 +32,7 @@
   {"id": "chips", "piece": "wide basket", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "templates", "to": "left"}, "why": "clean chips, sold for paths", "pose": [11.651, 5.083, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "water-w", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.75}, "why": "water for the saw", "pose": [3.112, 0.291, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "pegs-w", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "dusty cloaks stay down here", "pose": [5.938, 5.341, 0.965, 0.0], "form": "ware:CloakRail"},
-  {"id": "tool-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0.25, "height": 1.55}, "why": "plumb bobs and chalk", "pose": [8.553, 0.171, 1.397, 3.1416], "form": "ware:WallShelf"},
+  {"id": "tool-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0.12, "height": 1.55}, "why": "plumb bobs and chalk", "pose": [9.91, 0.267, 1.397, 3.1416], "form": "ware:WallShelf"},
   {"id": "tool-shelf-goods", "role": "goods", "put": {"on": "tool-shelf"}, "goods": "tools", "owner": "the mason", "amount": "full", "why": "a hammer, chisels and cord"},
   {"id": "lamp-oil", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.88}, "why": "the slab is worked by lamp from noon", "pose": [10.256, 5.212, 0.0, 0.0], "form": "ware:StoreJar"},
   {"id": "crate-2", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "bronze clamps", "pose": [8.743, 5.242, 0.0, 0.0], "form": "ware:OpenCrate"},

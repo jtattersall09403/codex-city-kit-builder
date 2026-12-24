@@ -1049,9 +1049,10 @@ def paddles(n=4, seed=0):
                         p.face('plaster', f[::o], uv=uv[::o], tint=np.array(c[::o]))
             for k in range(3):
                 S.ring(p, (0, 0, -L * .46 - .022 * k), (1, 0, 0), (0, 1, 0), .023, .013, .008, 7, RED if k == 1 else (1, .95, .84))
-    for i in range(4):                                  # floats: gourds on a cord, the lowest the largest
+    S.bent(p, [(W / 2 + .20, -.03, z + .045), (W / 2 + .20, -.12, z + .055), (W / 2 + .20, -.14, z + .10)], .016, .011, 6)
+    S.bent(p, [(W / 2 + .20, -.11, z + .075), (W / 2 + .20, -.11, z - .92)], .010, .010, 5, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+    for i in range(4):                                  # floats: gourds on a cord from its own peg, the lowest the largest
         x, zz, g = W / 2 + .20 + .02 * (-1) ** i, z - .16 - .235 * i, .070 + .010 * i
-        S.bent(p, [(x, -.055, zz + .17), (x, -.11, zz)], .007, .007, 4, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
         with p.at(x, -.11, zz):
             p.lathe('bits', [(0, -g), (g * .8, -g * .72), (g, -g * .1), (g * .74, g * .62), (g * .32, g * 1.0), (g * .26, g * 1.35), (0, g * 1.4)], n=9, uv0=(.03, .04), w=.2, tint=((.86, .62, .34), (.78, .70, .46))[i % 2])
     p.solid(-W / 2 - .06, -.16, .35, W / 2 + .34, 0, z + .1)

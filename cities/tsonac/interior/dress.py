@@ -194,7 +194,7 @@ WISHES = dict(
         w('harness-3', PEG, 'A', 'the old set, for parts'), w('tools', SH, 'A', 'awls and wax', goods=g('tools', 'the caravan owners', 'full', 'knives, wax and cord')), w('sacks', LB, 'A', 'nose bags', 'feed-1', 'feed-3'), w('oil', J, 'A', 'lamp oil for the road', 'grease', 'feed-3'),
         w('hang-1', HB, 'tack feed-1', 'medicine for the beasts, out of their reach'), w('hang-2', MIRR, 'feed-1 feed-2 tack', 'fly weed')],
     CarversYard=[
-        fit('carving', ('tree', .66, 1.3), 'A', 'half done: a buyer pays by watching it grow', ('blanks', 'stool')), fit('templates', (1.1, 3), 'A', 'borders by number', high=1),
+        fit('carving', ('tree', .66, 1.3), 'A', 'half done: a buyer pays by watching it grow', ('blanks', 'stool')), fit('carving', ('serpent', .6, 1.15), 'A', 'borders by number', high=1),
         w('rasps', SH, 'A', 'rasps and wax', goods=g('tools', 'the carver family', 'full', 'chisels, wax and a mallet')), w('aprons', PEG, 'A', 'aprons'), w('mat', RUG, 'counter-1', 'dropped stone should not break'), w('small', HB, 'counter-1 blanks patterns', 'packing straw'), w('water', WJ, 'A', 'water, to lay the dust', 'dust', 'patterns')],
     FruitReturn=[
         *(fit('fruitbin', (w, k), 'store store_2 store_3 A', why, ('bin-1a', 'bin-2a', 'bin-3a', 'takings')) for w, k, why in ((1.1, 0, 'this week\'s, bruised ones already out'), (1.0, 1, 'green, to ripen in the dark'), (1.1, 2, 'the kind that travels'), (.9, 0, 'for the inn'))),

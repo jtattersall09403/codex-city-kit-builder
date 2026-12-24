@@ -95,7 +95,7 @@
    "faults": 0
   },
   "MasonWest": {
-   "triangles": 25839,
+   "triangles": 25842,
    "draws": 196,
    "solids": 113,
    "placed": 91,
@@ -215,7 +215,7 @@
    "faults": 0
   },
   "RaftStore": {
-   "triangles": 16299,
+   "triangles": 16309,
    "draws": 96,
    "solids": 66,
    "placed": 49,
@@ -227,13 +227,13 @@
    "faults": 0
   },
   "CarversYard": {
-   "triangles": 4604,
+   "triangles": 5201,
    "draws": 47,
-   "solids": 19,
+   "solids": 20,
    "placed": 19,
    "models": 17,
-   "sheets": 8,
-   "textureMB": 42.7,
+   "sheets": 7,
+   "textureMB": 40.7,
    "lights": 2,
    "mostLightsAtOneSpot": 2,
    "faults": 0
@@ -385,8 +385,8 @@
    "solids": 1
   },
   "ARGTsoInBanker125": {
-   "triangles": 471,
-   "corners": 1042,
+   "triangles": 472,
+   "corners": 1044,
    "shapes": 2,
    "solids": 1
   },
@@ -729,6 +729,12 @@
   "ARGTsoInCarvingMaze72135": {
    "triangles": 756,
    "corners": 1462,
+   "shapes": 3,
+   "solids": 1
+  },
+  "ARGTsoInCarvingSerpent60114": {
+   "triangles": 1263,
+   "corners": 2319,
    "shapes": 3,
    "solids": 1
   },
@@ -1820,13 +1826,13 @@
   },
   "ARGTsoInFascia1236297Fret": {
    "triangles": 303,
-   "corners": 523,
+   "corners": 524,
    "shapes": 2,
    "solids": 1
   },
   "ARGTsoInFascia2236297Fret": {
    "triangles": 501,
-   "corners": 853,
+   "corners": 854,
    "shapes": 2,
    "solids": 1
   },
@@ -3319,8 +3325,8 @@
    "solids": 1
   },
   "ARGTsoInLightMasonSlot32401141451": {
-   "triangles": 224,
-   "corners": 440,
+   "triangles": 225,
+   "corners": 443,
    "shapes": 5,
    "solids": 1
   },
@@ -4249,8 +4255,8 @@
    "solids": 0
   },
   "ARGTsoInPaddles30": {
-   "triangles": 1313,
-   "corners": 1255,
+   "triangles": 1323,
+   "corners": 1257,
    "shapes": 3,
    "solids": 1
   },
@@ -4967,12 +4973,6 @@
    "corners": 157,
    "shapes": 1,
    "solids": 2
-  },
-  "ARGTsoInTemplates1103": {
-   "triangles": 666,
-   "corners": 837,
-   "shapes": 3,
-   "solids": 0
   },
   "ARGTsoInTemplates1404": {
    "triangles": 809,
@@ -6020,19 +6020,19 @@
   },
   "ARGTsoInWell2x1": {
    "triangles": 1289,
-   "corners": 2185,
+   "corners": 2189,
    "shapes": 3,
    "solids": 1
   },
   "ARGTsoInWell2x2": {
    "triangles": 1677,
-   "corners": 2823,
+   "corners": 2827,
    "shapes": 3,
    "solids": 1
   },
   "ARGTsoInWell3x2": {
    "triangles": 2070,
-   "corners": 3480,
+   "corners": 3484,
    "shapes": 3,
    "solids": 1
   },

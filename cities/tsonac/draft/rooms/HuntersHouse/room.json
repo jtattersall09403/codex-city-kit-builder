@@ -1,7 +1,6 @@
 {"shell":"HuntersHouse","slot":"Tsonac/HuntersHouse.1","title":"Hunters' House","about":"The hunters' lodge. A square room about a stone drain where hides are fleshed, four trunk posts, hanging poles over all; the party sleeps dry on a boarded floor at the back, one low step up.","turns":"counter-clockwise seen from above, radians; a turned thing looks along its own +y","built":{"for":"Hunters' House: Hunters and hide preparation","by":"Saxhleel","holder":"The hunters","sleeps":3},"gives":{"who":"Ajum-Wei, Tee-Zahkul, Nal-Ushei","before":"home","use":"the hunters' lodge","open":"8 to 18","lock":"Novice at night","gives":[{"kind":"trainer","what":"Archery, from Ajum-Wei","new":true,"at":["fit:butt"]},
-{"kind":"skill-book","what":"Archery, among the bows","new":true,"at":["book-shelf"]},
 {"kind":"treasure","what":"the hunters' locked chest of pelts and money","new":true,"at":["skins"]}],
-"why":"p58: leader of the hunters; p13: the tanning rack stands outside its door","made":"a target of plaited reed; a shelf for the book"},"lives":[{"who":"the hunters","use":"work station","at":"fleshing-stand"},
+"why":"p58: leader of the hunters; p13: the tanning rack stands outside its door","made":"a target of plaited reed"},"lives":[{"who":"the hunters","use":"work station","at":"fleshing-stand"},
 {"who":"the hunters","use":"berth","at":"third-bed"}],
 "arrival":[1.829,0.54,0.0,6.2832],
 "doors":[{"slot":"Tsonac/HuntersHouse.1","base":"ARGTsoLeaf","kind":"entry","leaves":1,"position":[1.829,-0.46,0.0,6.283],

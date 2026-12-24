@@ -412,6 +412,9 @@ class Piece:
                     i, dy = np.array([[0, 0, 1], [0, 1, 1]]), np.array([[-h, 0, 0], [-h, 0, -h]]) + y
                     f = e[:, i]                                # two triangles a side: (n, 2, 3, 2)
                     w = np.stack([f[..., 0], np.broadcast_to(dy, f.shape[:3]), f[..., 1]], -1).reshape(-1, 3, 3)
+                    d = (e[:, 1] - e[:, 0])[:, ::-1] * (-1, 1)          # its picture has a little width from front to back, or the light on it has no direction
+                    d = d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9) * min(h, .012)
+                    f = f + d[:, None, None] * np.array([[0, 1, 1], [0, 1, 0]])[None, :, :, None]
                     self._many(mat, w, f.reshape(-1, 3, 2), u0, v0, s, tall, tuple(side * v for v in tint))
 
     def _many(self, mat, P, xz, u0, v0, s, tall, tint):

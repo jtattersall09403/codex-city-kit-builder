@@ -403,6 +403,19 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
             for i, t in L.items():
                 if any(b > z + 1.1 and a < z + 1.8 and p.intersects(front) for a, b, p in t.layers):
                     say(i, f"it is before {q['id']}, which nobody could reach")
+    for k, way in (record.get('routes') or {}).items():        # nor over a stair, where whoever climbs meets it at a height nobody would hang it at
+        for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
+            if abs(z1 - z0) < .3:
+                continue
+            for i, t in L.items():
+                for a, b, p in t.layers:
+                    met = LineString([(x0, y0), (x1, y1)]).buffer(.40, cap_style='flat').intersection(p)
+                    if t.flat or met.is_empty:
+                        continue
+                    z = z0 + (z1 - z0) * LineString([(x0, y0), (x1, y1)]).project(met.centroid, normalized=True)
+                    if b > z + .3 and a < z + 1.9:
+                        say(i, f'it hangs over the stair {k}, in the way of whoever climbs it')
+                        break
     lids = {i: (t.hi, t.hi + t.t.piece['lid'], t.plan.buffer(-.05)) for i, t in L.items() if t.t.piece.get('lid')}
     for i, (a, b, p) in lids.items():                  # a lid swings clear
         for j, o in L.items():

@@ -12,7 +12,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | CaravanHouse | 13,391 | 152 | 68 | 46 | 10 | 54.0 | 8 |
 | CartStore | 15,237 | 97 | 38 | 27 | 9 | 37.3 | 5 |
 | CarversHomes | 43,202 | 239 | 90 | 73 | 10 | 54.0 | 12 |
-| CarversYard | 4,604 | 47 | 19 | 17 | 8 | 42.7 | 2 |
+| CarversYard | 5,201 | 47 | 19 | 17 | 7 | 40.7 | 2 |
 | CookRow | 13,137 | 90 | 36 | 32 | 10 | 43.3 | 9 |
 | DreamLodgings | 21,684 | 149 | 65 | 40 | 10 | 54.0 | 8 |
 | ElderEast | 28,516 | 134 | 51 | 43 | 11 | 54.0 | 8 |
@@ -25,11 +25,11 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | LowWatch | 4,443 | 71 | 28 | 23 | 10 | 52.0 | 5 |
 | MarketHomes | 30,170 | 208 | 74 | 65 | 12 | 54.0 | 9 |
 | MasonEast | 17,238 | 120 | 48 | 40 | 11 | 56.0 | 6 |
-| MasonWest | 25,839 | 196 | 91 | 69 | 12 | 49.3 | 12 |
+| MasonWest | 25,842 | 196 | 91 | 69 | 12 | 49.3 | 12 |
 | QuarryBunks | 16,848 | 105 | 53 | 27 | 10 | 48.0 | 9 |
 | QuarryHouse | 13,201 | 71 | 35 | 25 | 10 | 37.3 | 9 |
 | QuayHouse | 16,916 | 268 | 108 | 71 | 9 | 43.3 | 13 |
-| RaftStore | 16,299 | 96 | 49 | 36 | 11 | 47.3 | 5 |
+| RaftStore | 16,309 | 96 | 49 | 36 | 11 | 47.3 | 5 |
 | SapSeller | 27,122 | 139 | 57 | 42 | 10 | 45.3 | 7 |
 | SmokeHouse | 34,910 | 139 | 69 | 38 | 12 | 56.0 | 8 |
 | TreeMindersHall | 27,261 | 154 | 65 | 47 | 8 | 41.3 | 10 |
