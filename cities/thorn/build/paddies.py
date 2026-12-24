@@ -59,9 +59,10 @@ def build(rows):
                 l = inner & LineString([o+v*s-u*40, o+v*s+u*40])
                 for part in sh.get_parts(l):
                     if part.geom_type != 'LineString' or part.length < 1.2: continue
-                    w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.8))
+                    w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.1))
                     for i in range(n):
-                        p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], cell(G, sq), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
+                        p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; mid = (p0+p1)/2+v*r.uniform(-.2, .2); g_ = (1-2*(i % 2))*r.uniform(.45, .85); k_ = (f*math.cos(g_)+v*math.sin(g_))*L/n*.48; p0, p1 = mid-k_, mid+k_          # clumps turned to and fro across the row: a straight sheet is a line of ladders to whoever stands at its end
+                        j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], cell(G, sq), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
         w = q.exterior; g = np.random.default_rng(int(abs(c.x*7+c.y*3)))          # grass and weed grown out over the water's edge, in clumps: a field's shore is never a ruled line
         for s in np.cumsum(g.choice([.45, .7, 1.1, 2.4], int(w.length/1.1))):
             if s >= w.length: break
