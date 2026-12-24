@@ -265,28 +265,77 @@ class Fit:
         # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
         if self.things:
-            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, gives=GIVES.get(self.name, ''), things=self.things,
+            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, use=USES[self.name]['use'], open=USES[self.name]['open'], gives=USES[self.name]['gives'], things=self.things,
                                                               left_free=[*self.free, *(dict(id=f"{r['id']}-full", at=r['id'], why='its weapons are fixed to it') for r in self.things if r.get('piece') == 'weapon rack'), *OPEN.get(self.name, [])])))
 
 
-# What a player can do in each room: a service, a thing a quest does there, or a chest its rows say is locked. Taken from the programme and the rows, nothing
-# hoped for: '' where the room gives nothing. Work its people do elsewhere (a stall, a gate) does not count here.
-GIVES = dict(
-    Archive='', HearingHall='a quest: a letter is handed to the judge at her seat',
-    BathInn='an inn: food and drink, a rented bed, a cooking pot, a singer\'s spot; her locked takings',
-    CouncilSeat='a trainer: Cassius Nerva teaches Speech; the council hears petitions; the Speaker\'s locked letters',
-    Custody='the jail: a sentence is served here; locked chests of stolen goods and of a prisoner\'s own things',
-    Dibellaseum='a blessing at the altar; spells for sale and a trainer: Calvia Ennodius', Retreat='', Vesting='a quest: two people in hiding stand and talk to the player',
-    HomeCompany='a quest: the player signs on with the Company, and in one ending has the Master\'s bed; spells for sale: Earanwe; the locked strongroom',
-    HomeHerbalist='a merchant: Meeh-Sei\'s potions and herbs; an alchemy bench', Shopfloor='a merchant: Titus Faenius\'s general goods; his locked takings',
-    SmithyShop='a merchant: Gaxeel Ironhand\'s arms and iron; a forge, a grindstone and an armour bench',
-    RuctionHall='a quest: the fights in the Ring; a merchant: Drusus Faleria buys and sells what others will not; his locked goods',
-    Home28='a locked chest: her share of the takings', Home25='the bank\'s locked strongbox', Home39='', Lodge5='',
-    Home16='a locked case: the relic he shows last; a locked chest of maps and money', Home18='a locked chest: the bribes he turned down, noted', Home20='a locked cupboard: the deed to the Hist garden',
-    Home22='a locked chest: her takings', Home33='a locked drawer: the judge\'s private letters', Home35='a locked chest: his pay', Home36='a locked cabinet: the Speaker\'s family things',
-    Home40='two locked chests: the fixer\'s linen and what he is owed',
-    HomeCastleBankFactors='a locked chest: customs seals and what was taken', HomeCastleBankTallyHouse='a locked chest: bank tallies', HomeCastleGateTollHouse='a locked chest: the toll money',
-    HomeWeaver='a locked chest: her fine linen', RiverCabin='the captain\'s locked strongbox', Home17='a locked chest of seed, its key on the nail above')
+# What every building is for: who has it, its use before and now, when its door is open ('-': locked, or a boat's own), what a player can do or take there, the
+# things of the room it sits on, the record that supports it, and what the people and stock records follow. A give is a service, a quest, a chest our rows say
+# is locked, a thing worth taking, or word of a place that has one. A view, or a trade only watched, is none.
+USES = """
+Archive | Lucan Severinus | office | shop | 8-18 | buy or read books and copies of old deeds; a Speech skill book among them | intake-goods; east-shelves-bookcase-holds | he copies what the court files and knows old inscriptions; nobody else in the city sells books | he works here 8-18, not 9-17; gains a bookseller's stock
+BathInn | Junia Seeleesh | inn | inn | always | food and drink, a rented bed, a cooking pot; her locked takings | her-room-small-chest | place record: the inn's food, its bed and its pot |
+CoastHold | the Soulrest coaster | boat | boat | - | a locked crate somebody paid extra to hide; Soulrest cargo a thief can take | load-12 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard | the crate load-12 is a locked container
+CouncilSeat | the council: Aurelia Hul-Keeth, Cassius Nerva | hall | hall | 8-18 | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | private-letters-fine-chest | place record: the Expert Speech trainer | Cassius is here 8-13 only
+Custody | Captain Arrius, Gaius Torquis, Seeka-Neth | jail | jail | always | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | evidence-stol-household-chest; evidence-plcn-household-chest | the city keeps written law and a watch |
+Dibellaseum | Calvia Ennodius, Ysolde Marrec | temple | temple | always | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | place record: the blessing, the spells and the trainer |
+HearingHall | Hortensia Vel | court | court | 8-18 | a quest: a letter is handed to the judge at her seat; sealed orders, locked | judges-books-strongbox | the Company's quests end one way at this court |
+Home14 | Ma'zahra | home | store | 6-20 | a way on: her road map marks the waystation where bandits hold a carter and their chest | parcels-to-deliver-wall-map | she drives the old roads; Nine Reeds Waystation has the bandits and the chest | the carters' store, open while she is at the gate; a note on the map
+Home15 | Dips-the-Wick | home | shop | 14-18 | candles, torches and lamp oil for the ruins, and offerings, for sale | finished-candles-mid-shelf-holds | he dips the temple's candles and already sells at its door | temple door 8-13, here 14-18; gains a small stock
+Home16 | Ovinius Calo | home | shop | 15-20 | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | viewing-table-square-table-holds; locked-case-fine-chest; digging-gear-household-chest | he buys what the diggers carry back; the room already has his viewing table | his stall hours 6-14 stay as the main quest needs; gains a trader's stock
+Home17 | Oleen-Ta | home | shop | 14-18 | alchemy ingredients by the basket, more than her stall has; a locked chest of seed, its key on the nail above | stall-baskets-goods; seed-chest-small-chest | she sorts all that Hixinoag sends | stall 8-13, here 14-18; one trader with one stock, in two places
+Home18 | Cassius Nerva | home | shop | 14-19 | a dealer in costly things: spice, wine, silver, jewellery; he also teaches Speech here; bribes he turned down, locked | bargaining-table-square-table-holds; council-papers-small-chest | a spice broker, and the room is laid out for a buyer | mansion 8-13, here 14-19; gains a trader's stock
+Home19 | Ysolde Marrec | home | home | - | a way on: the song sheets on her stand mark the walk to the singing hall at Kyrenos | costumes-household-chest | she walks to Kyrenos to hear its columns sing | a note among her songs
+Home20 | Heem-Tolu | home | guest house | always | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | spare-beds-narrow-bed; cupboard-side-cupboard | she keeps the rootworm stop; the room below is already the riders' | new bed, free to all; her own floor things stay hers
+Home21 | Pullus Deeh | home | shop | 6-12 | a bakery: bread, flat bread and flour over the counter | bread-to-go-out-small-low-shelf | he bakes for the arcade and already sells at the arena | bakes and sells here 6-12, the arena stand after 13 as now
+Home22 | Ri'shana | home | store | 8-12 | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | pots-in-straw-goods; bed-side-small-chest | she trades up from the Onkobra on the coaster | here 8-12, market 13-18, so that the Spice market has a seller all day; gains a small stock a traveller can use
+Home23 | Faendir | home | home | - | a way on: a dead courier's last letter, which tells where his strongbox stands | own-things-small-chest | he runs the letters; Aldanus Watchtower has the courier's strongbox | the letter is in the chest; no new quest
+Home24 | Smokes-the-Eel | home | workshop | 12-17 | smoked eel and fish for sale where they are smoked | smoked-eels-goods | he smokes it here and sells it at the fish court | fish court 6-11, here 12-17
+Home25 | Flavia Castellan, Yusra at-Hadri, Wets-the-Ink | bank | bank | 8-18 | the bank's locked strongbox, the hardest lock in the city | strongbox-fine-chest | the counting house of the Leyawiin trade |
+Home26 | Vibius Tsaxi | home | workshop | 14-18 | the spice mill sells what a cook needs: salt, flour, spice, greens and seed | stall-produce-goods | he grinds the garden ward's seed here | stall 8-13, here 14-18
+Home27 | Earanwe | home | trainer | 20-22 | a trainer: Earanwe, Destruction, on her practice floor; a warded chest, locked; a Conjuration skill book on the shelf that pupils may use | lesson-table-long-table; warded-chest-household-chest; book-wall-bookcase-2-holds | the Company's mage; the room has a lesson table and scorched targets | gains Journeyman training; at the Company house 8-19, here 20-22
+Home28 | Sabina Hissel | eating house | eating house | 10-21 | hot food and drink at the shared tables; a locked chest, her share | own-chest-household-chest | she serves stew and Leyawiin bread to the arcade | gains a food seller's stock; the door is open 10-21
+Home29 | Faustina Ree | home | shop | 14-18 | patched boots, cloaks and light armour sold cheap; robes pilgrims never fetched | pilgrims-cloaks-goods; boots-waiting-goods | she mends pilgrims' and fighters' gear | arena bay 8-13, here 14-18; gains a second-hand stock
+Home30 | Gaxeel Ironhand | home | home | - | a Smithing skill book with his tools | river-things-household-chest | the city's smith, and a skill book belongs where its owner has the skill | one book
+Home31 | Lucan Severinus | home | home | - | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | his-own-desk-desk-holds | he walks out to copy that lintel; Dorianth has the strongroom chest | a note on his own desk
+Home32 | Captain Severus Arrius | home | office | 8-20 | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | bay-map-wall-map; report-table-square-table-holds | he rows down to South Watch himself when they grow bold | open 8-20; he hears reports 18-20; the floor above is his own
+Home33 | Hortensia Vel | home | home | - | the judge's private letters, in a locked drawer | private-letters-desk | the city's judge |
+Home34 | Neeta Kur | home | guest house | 13-20 | a pilgrim's bed to let; baskets of herbs for sale | dyed-reed-narrow-bed; herbs-to-sell-goods | she already sells to pilgrims at the Pilgrim court | Pilgrim court 7-12, here 13-20; lets one bed, cheaper than the baths
+Home35 | Hamid al-Tarik | home | trainer | 20-22 | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay, locked | net-loft-straw-post; bed-side-small-chest | a Redguard sellsword with practice blades and an empty loft | gains Journeyman training; Company house 8-19, here 20-22
+Home36 | Aurelia Hul-Keeth | home | home | - | the Speaker's family things, in a locked cabinet | family-cabinet-fine-chest | the richest household in the city |
+Home37 | Uta-Meeh | home | shop | 8-18 | boots, gloves and leather for sale; she buys hides | finished-pairs-mid-shelf-holds | she makes the watch's boots, and buys hides from Nul-Sakeesh | already works here 8-18; gains a stock
+Home38 | Tavius Sharp-Tooth | home | store | 6-11 | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | salt-fish-goods; larder-chest-small-chest | he buys all the Olvani catch and hates the toll | here 6-11, fish court 12-17, after Smokes-the-Eel leaves it; the small chest is locked
+Home39 | Okeel-Wan | workshop | workshop | 6-18 | raw fish, roe and scales for sale, to cook or to brew | hung-fish-goods | he fishes the moat and cuts the catch here | gains a small stock, sold 13-17
+Home40 | Drusus Faleria | home | hideout | - | the fixer's own store: two locked chests, one of them what he is owed | linen-chest-household-chest; locked-shelf-small-chest | he buys what is stolen; the pilgrims' wash room is his cover |
+Home41 | Khajiit-Who-Strikes | home | home | - | her stake for the next fight, in a locked chest | wraps-chest-small-chest | the Ring's novice; its fighters play for stakes | the small chest is locked
+HomeCastleBankFactors | Nuxal-Tei, Varro Hixeet | home | home | - | customs seals and what was taken at the quay, locked | customs-chest-household-chest | the harbour's officer lives here |
+HomeCastleBankTallyHouse | Yusra at-Hadri, Wets-the-Ink | home | home | - | the bank's tallies of who owes what, locked | tally-chest-household-chest | the bank's two clerks live here |
+HomeCastleGateTollHouse | Marcia Tullus, Teeka-Vel | home | office | 6-20 | the toll money, locked, one floor below where they sleep | tally-chest-household-chest | the two gates' toll is counted here | open 6-20; the clerks are at the gates by day
+HomeCompany | Opilia Cassena, Earanwe, Nuxal-Tei, Hamid al-Tarik | hall | hall | 8-20 | a quest: the player signs on with the Company; Destruction and Conjuration spells for sale; the locked strongroom | signing-desk-desk; strongroom-household-chest | the Company's quests begin and end here |
+HomeDyer | Dyes-Her-Hands | home | shop | 8-18 | a clothier: dyed shirts, gowns, hoods and cloaks | vat-side-small-low-shelf | she dyes the weaver's linen; nobody else in the city sells clothes | already works here 8-18; gains a clothier's stock, the weaver's work with it
+HomeHerbalist | Meeh-Sei | shop | shop | 8-20 | potions and herbs for sale; an alchemy bench anyone may use | - | place record: the apothecary and her bench |
+HomeUpperGateEelSeller | Neetra-Ussa, Okeel-Wan | home | home | - | a way on: a letter from her family at Giovesse about the gaoler's chest under the old castle | family-chest-small-chest | her family came from Giovesse, which has that chest | the letter is in the chest, unlocked
+HomeUpperGateHerbDryer | Tsalla-Mei, Hul-Xeeth | home | shop | 7-17 | dried herbs for potions, sold off the drying beams | dried-and-tied-goods | Hul-Xeeth dries them here all day | he sells here while she is at the gate; the two sell from one stock
+HomeWeaver | Gemma Ruso | home | workshop | 8-18 | she buys linen, flax and cloth from anyone; her fine linen, in a locked chest | finished-linen-household-chest | she weaves for the baths and the temple | already works here 8-18; buys cloth, sells through the dyer
+Lodge1 | Jeela-Ruus, Paxa | home | home | - | pearls and old coins the boy has dived up, in the basket of floats | floats | he fishes from the landing all day | a few small finds, in plain sight
+Lodge2 | Hixal | home | workshop | 8-18 | arrows for sale: bone heads on reed shafts | needles | he cuts bone and reed to fine points already; no shop here has arrows as its trade | already works here 8-18; gains a fletcher's stock
+Lodge3 | Weesha-Tel | home | workshop | 8-18 | waxed hoods, cloaks and gloves of canoe cloth for sale | cloth; hoods | she stitches canoe cloth and wax thread | already works here 8-18; gains a small stock
+Lodge4 | Seeks-Kesh | home | home | - | a way on: his chart of the channels to Teth-Kasa Station, with the safe landing marked | chest | he buys fish and rope there | the chart is in the chest
+Lodge5 | all the lodges | cookhouse | public | always | a cooking pot anyone may use, with fish and roots there for the taking | - | the one fire of the water district | the door is never locked; the food is nobody's
+Lodge6 | Tsux-Nei | home | workshop | 8-18 | shields and light armour of plaited reed for sale | hanks | he dresses reed fibre; our items plan has reed armour | already works here 8-18; gains a small stock
+Lodge7 | Ree-Sheeh | home | trainer | 12-18 | a trainer: Ree-Sheeh, Alchemy; remedies for sale; an Alchemy skill book | remedies-things; racked | she tends the Hist cutting and works the lodges' only burner | herb boat 6-11, here 12-18; gains Journeyman training and a small stock
+Lodge8 | Moon-Shell | home | workshop | 8-18 | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | racked; rolls | he shapes long blades on a shaving horse and paddles out to Pelaxis | already works here 8-18; gains a bowyer's stock
+Lodge9 | Uxith-Tal | home | workshop | 5-21 | her teacher's ledgers of every ship lost in the bay, in a locked chest | sealed | she writes the tide's ledger | the station is open while she watches
+PlaitCabin | the visiting canoe family | boat | boat | - | river pearls and shells for trade, in a lidded basket | basket-3 | river people carry what they trade | a few small finds in one basket
+Retreat | Calvia Ennodius | home | home | - | a Restoration skill book among her eleven; her letters, locked | own-chest-small-chest | she teaches Restoration | one book; the chest is locked
+RiverCabin | the Soulrest coaster | boat | boat | - | the captain's locked strongbox | strongbox | the takings of the Soulrest run |
+RuctionHall | Drusus Faleria | fighting hall | fighting hall | 14-4 | a quest: the fights; Drusus Faleria buys stolen goods; his locked goods | locked-goods-household-chest | the Ring, and the city's one fence |
+SaltHold | the Salt lighter | boat | boat | - | iron bars by the ladder, light enough to steal | iron | she carries salt and iron up the river | the bars can be picked up; taking them is theft
+Shopfloor | Titus Faenius | shop | shop | 8-20 | general goods for sale; his locked takings | behind-the-counter-small-chest | place record: the general trader |
+SmithyShop | Gaxeel Ironhand | shop | shop | 8-20 | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | place record: the smith and his four stations |
+Vesting | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player | - | the priestess hides people here until a boat takes them |
+"""
+USES = {r[0]: dict(zip(('who', 'before', 'use', 'open', 'gives', 'on', 'because', 'follow'), r[1:])) for r in ([c.strip() for c in line.split('|')] for line in USES.strip().split('\n'))}
 
 
 # ---------------------------------------------------------------- the reed lodges
@@ -344,7 +393,7 @@ def Lodge2():
     f.bed('bedroll', 'Hixal', 'the dark side of the lodge: he is asleep before the light goes')
     f.add('work-seat', 'stool', 'seat', dict(fills='needle-work'), 'he sits to the block here from eight to six', must=True, user='Hixal', serves=[f.need])
     f.goods('cutting', 'block', 'tools', 'some', 'a knife, a chisel and the bone he is cutting')
-    f.goods('needles', 'needle bench', 'for sale', 'full', 'finished bone pegs by size, a shell of them at one end and reed ones at the other')
+    f.goods('needles', 'needle bench', 'for sale', 'full', 'arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with')
     f.goods('bundles', 'bundle rack', 'tools', 'full', 'split reed in bundles, the oldest in front')
     f.table('eating side', dict(right=('Hixal', 'his own'), **{'front': ('a buyer', 'a fisher sits here to try a needle')}), 'one bowl, one cup and a carved peg somebody has ordered',
             'he clears it only to eat', amount='few', along=.3)
@@ -381,7 +430,7 @@ def Lodge3():
     f.chest('own things', 'beside the door', 'her own dress, patched like the sails')
     f.hang('pegs', 'cloak pegs', 'own things', 'two cloaks a boatman has not paid for', height=1.85)
     f.add('cloth-shelf', 'open shelf', 'store', f.by('cloth store', 'right'), 'whole cloth folded by colour, on the wall under the east window', user='Weesha-Tel', serves=[f.need], must=True)
-    f.goods('cloth', 'cloth-shelf', 'tools', 'full', 'folded linen, cord and hanks of twine')
+    f.goods('cloth', 'cloth-shelf', 'for sale', 'full', 'waxed coats, hats and gloves, folded, and hanks of twine')
     f.store('dye', 'wide jar', 'dye side', 'tan bark, that keeps rot out of the cloth', .1)
     f.store('thread', 'lidded basket', 'thread side', 'thread', .75)
     f.beside('offcuts', 'wide basket', 'dye side', 'torn', 'right', 'offcuts, too good to burn')
@@ -404,7 +453,7 @@ def Lodge4():
     f.over('lantern', 'hanging lantern', 'watch side', 'he leaves before dawn as often as not', (.6, .4), 1.96, role='light')
     f.table('eating side', {'front': ('Seeks-Kesh', 'his, the door in sight'), 'right': ('a skipper', 'a skipper sits here to fix the hour')}, 'bread, river fish and a cup',
             'by the door, for a man who eats and goes')
-    f.chest('own things', 'the first thing to hand by the door', 'a dry shirt')
+    f.chest('own things', 'his charts, the first thing to hand by the door', 'a dry shirt')
     f.hang('pegs', 'cloak pegs', 'stores', 'oiled cloaks for the deck', .3, height=1.45)
     f.add('charts', 'open shelf', 'store', f.by('chart shelf'), 'his own marks for every channel in the harbour', user='Seeks-Kesh', serves=[f.need], must=True)
     f.goods('chart-rolls', 'charts', 'papers', 'full', 'rolled channel charts, a few clay jars, and shells to hold them flat')
@@ -472,7 +521,7 @@ def Lodge6():
     f.bed('sleeping-mat', 'Tsux-Nei', 'on the boards, up out of the scrapings')
     f.add('scrape-seat', 'stool', 'seat', dict(fills='splicing-idle'), 'he sits to the bench with the light behind him', must=True, user='Tsux-Nei', serves=[f.need])
     f.goods('scraping', 'scraping bench', 'tools', 'full', 'reed under the blade, a scraper, a heap of wet fibre')
-    f.goods('hanks', 'cordage rack', 'for sale', 'full', 'hanks tied for the roper, and the first arm\'s length of a cord he tried himself')
+    f.goods('hanks', 'cordage rack', 'for sale', 'full', 'shields and coats of plaited reed, and hanks tied for the roper')
     f.table('eating side', {'front': ('Tsux-Nei', 'his'), 'right': ('the roper\'s boy', 'the roper\'s boy waits here on collecting day')}, 'a bowl from the cookhouse to take back, a cup',
             'the end of the room with no reed in it', amount='few', along=.3)
     f.hang('eat-tray', 'flat basket', 'eating side', 'what he carries his bowl home on', height=1.5)
@@ -532,7 +581,7 @@ def Lodge8():
     f.bed('sleeping-mat', 'Moon-Shell', 'the side the shavings do not fly')
     f.add('horse-seat', 'stool', 'seat', dict(fills='stool'), 'he turns round on it to sand what he has shaved', must=True, user='Moon-Shell', serves=[f.need])
     f.goods('shaving', 'shaving horse', 'tools', 'some', 'a draw knife and a blade half shaped')
-    f.goods('racked', 'paddle rack', 'for sale', 'full', 'paddles, short and long')
+    f.goods('racked', 'paddle rack', 'for sale', 'full', 'bows, staves and paddles, short and long')
     f.table('drawing side', {'right': ('Moon-Shell', 'his'), 'front': ('a boatman', 'a boatman who asks about the drawings is not let go soon')}, 'a hull drawn on bark, a bowl on top of it, a cup',
             'he eats over his drawings', goods='papers')
     f.shelf('models', 'hull wall', 'three hulls whittled from offcuts', 'where he sees them from the horse', 'household', 'some', height=1.5)
@@ -636,14 +685,14 @@ def CoastHold():
     f.use('fore port', (3.6, .5, 0), (2.4, 1.4), 'n')
     f.use("ship's stores", (3.8, -.5, 0), (2.8, 1.4), 's')
     for i, (piece, part, why, along) in enumerate([
-            ('tall jar', 'aft port', 'lamp oil, its neck tied down', 0.), ('wide jar', 'aft port', 'resin', .5), ('murk jar', 'aft port', 'a small one, wrapped, somebody paid extra', 1.),
+            ('tall jar', 'aft port', 'lamp oil, its neck tied down', 0.), ('wide jar', 'aft port', 'resin', .5), ('murk jar', 'aft port', 'a small one, wrapped', 1.),
             ('deep basket', 'aft starboard', 'dried herb', 0.), ('wicker basket', 'aft starboard', 'reed cloth, folded', .4), ('deep basket', 'aft starboard', 'more herb', .7), ('net basket', 'aft starboard', 'floats', 1.),
             ('sack', 'mast port', 'rice, the heaviest thing aboard, by the mast', .1), ('tied sack', 'mast port', 'rice', .4), ('tied sack', 'mast port', 'beans, slipped off the pile', .7), ('sack', 'mast port', 'rice', 1.),
-            ('crate', 'fore port', 'lamps from the Company, packed in straw', .1), ('crate', 'fore port', 'bowls; the lid is not nailed down yet', .8), ('fish basket', 'fore port', 'empty, going home', .5),
+            ('crate', 'fore port', 'lamps, its paper says; it is locked, and somebody paid extra; the captain has the key', .1), ('crate', 'fore port', 'bowls; the lid is not nailed down yet', .8), ('fish basket', 'fore port', 'empty, going home', .5),
             ('crate', 'mast starboard', 'candles', .9), ('rope coil', "ship's stores", 'the spare line', .3)]):
         f.store(f'load-{i + 1}', piece, part, why, along)
     f.row('straw', 'mast port', 'stores', .5, 'odd small jars pushed in where they fit', 'some', along=.55)
-    f.row('late', 'fore port', 'for sale', .6, 'what came aboard last', 'some')
+    f.row('late', 'fore port', 'for sale', .6, 'what came aboard last', 'full')
     f.store('cask-1', 'store barrel', 'mast starboard', 'smoked eel for Soulrest', .35, must=True, serves=[f.need])
     f.store('water', 'tall jar', "ship's stores", 'drinking water', 1., must=True, serves=[f.need])
     f.beside('water-2', 'wide jar', "ship's stores", 'water', 'left', 'and more of it')
@@ -1620,7 +1669,8 @@ case papers > bookcase : every paper back to the first deed = papers full rolled
 garden seed > row stores 1.6 : seed in small sacks
 garden seed > low shelf : bulbs = stores full garlic and bulbs in clay pots, a scoop
 garden seed > hanging basket : pods, drying
-spare beds > row household 1.6 : straw mats rolled and tied, for a night when nobody can leave
+!spare beds > bed : any rider, free, made up for a night when nobody can leave
+spare beds > row household 1.6 : straw mats rolled and tied, for the ones who come after
 spare beds > large crate : blankets
 spare beds > cloak pegs : nightshirts, all one size
 walls > tapestry : water, and something in it
@@ -1646,7 +1696,7 @@ flour store > row stores 2 : flour, kept up off the floor
 flour store > small barrel : yeast, warm by the wall
 cooling racks > standing shelf : this morning's = for sale full round loaves, some gone from the front
 cooling racks > low shelf : flat breads = for sale full flat breads in stacks
-bread to go out > row for sale 1.8 : baskets with a name on each
+!bread to go out > small low shelf : he sells across it from six to noon = for sale full bread by the loaf, flat bread, flour in small jars
 bread to go out > slate : who owes
 !eating table > square table : small, he eats standing as often as not = kitchen some the loaf that split, butter
 eating table < front chair : Pullus Deeh, at noon, which is his evening
@@ -1847,7 +1897,7 @@ more > row household 1.6 : books not yet unpacked
 more > row stores 1.4 : charcoal
 """)
 rows('Home29', """
-!boots waiting > row household 2 : boots in pairs, waiting
+!boots waiting > row household 2 : boots in pairs, some waiting for their owner and some for a buyer
 boots waiting > row clothes 1 @1.5 : coats waiting for elbows
 !mending table > side table : upstairs, where it is quiet; she eats at it too = tools full a good knife, leather, a bowl from the cookhouse
 mending table < front plain stool : Faustina Ree, hers; the leg is mended
@@ -1858,7 +1908,7 @@ own chest > household chest : patched at two corners, and it holds what patches 
 own chest > small hanging : squares of everything she has ever mended
 !bedroll > bed : the cover is all patches
 bed side > small rug : plaited from what was too small to sew
-pilgrims' cloaks > row clothes 1.4 @1.6 : robes pilgrims left and never fetched
+pilgrims' cloaks > row clothes 1.4 @1.6 : robes and hoods pilgrims never fetched, mended and for sale
 padding and wraps > row household 1.4 : wadding, bandage rolls for the ring
 padding and wraps > small crate : buttons
 rags by colour > standing shelf : by colour, since she has the time = household full folded rags, red to blue
@@ -2040,6 +2090,7 @@ own things > household chest : clothes, with a basket for each kind
 own things > small hanging : her mother's knot
 dyed reed > row stores 1.6 : red, black and green reed, in hanks
 dyed reed > row household 1 @1.6 : hanks drying
+!dyed reed > bed : a pilgrim, who pays by the night
 brought from Hixinoag > row household 1.4 : baskets from home, not for sale
 brought from Hixinoag > small chest : letters, and a lump of home clay
 big baskets > row stores 1.8 : baskets as tall as a child
@@ -2090,6 +2141,7 @@ net loft > hanging net : with the holes half mended
 net loft > large crate : floats, cork and glass
 net loft > bale : netting, new, bought at a bad price
 net loft > small barrel : tar oil
+!net loft > straw post : for whoever pays to learn, with room to swing
 net loft > basket : shuttles
 net loft > row stores 2.4 : cork, rope and rotten line
 net loft > row tools 1.2 @1.5 : wooden paddles
@@ -2192,7 +2244,7 @@ toll receipts > side table : a complaint, fifth draft = papers full receipts in 
 toll receipts < front plain stool : Tavius Sharp-Tooth, nightly
 toll receipts > low shelf : earlier years = papers full receipts, boxed
 spare baskets > row household 1.4 : fish baskets, empty
-larder chest > small chest : ham, away from the smell
+larder chest > small chest : the toll receipts, and the money with them; he has the key
 larder chest > row stores 1 : potatoes, flour
 walls > wall map : the river, with every landing and its toll
 walls > small hanging : the largest eel, traced
@@ -2251,7 +2303,7 @@ caravan keepsakes > low table : = offerings some a horn, a braid of horse hair, 
 caravan keepsakes > woven rug : from the tent she was born in
 spare beds > row household 1.4 : mats for fighters who cannot get home
 spare beds > row clothes .8 @1.5 : their coats
-wraps chest > small chest : clean wraps, rolled
+wraps chest > small chest : her stake for the next fight, under the clean wraps; she has the key
 wraps chest > hanging cloth : more, drying
 walls > tapestry : a tent door
 walls > small hanging : a list of names, four crossed through
@@ -2294,11 +2346,9 @@ cook side > short firewood : a good deal goes under the vat
 eating table > side table : red rings on it = kitchen some a pie, a cup that will never be clean
 eating table < front plain stool : Dyes-Her-Hands, hers
 eating table ^ candle : she matches colour by day only
-linen to dye > row stores 1.4 : white linen from the weaver
-linen to dye > basket : with a tag
 wet cloth > hanging cloth : red, dripping
 wet cloth > hanging cloth : a second time through
-wet cloth > row household 1 : buckets
+!vat side > small low shelf : what is dry and dyed, for sale = for sale full shirts and gowns folded by colour, a hood on top, gloves
 !vat side > plain stool : Dyes-Her-Hands, stirring, on it to reach
 vat side > bucket : for the drain
 vat side > tool rail : paddles, each a colour
@@ -2320,7 +2370,7 @@ walls > tapestry : every red she can make
 walls > small hanging : a hand print
 walls > tool rail : tongs
 walls > small hanging : a bird, in weld yellow
-more > row stores 1.4 : madder, unpacked
+more > row stores 1.4 : madder, unpacked, and white linen from the weaver
 more > row household 1.2 : cloth to send back
 walls > row tools .8 @1.6 : scoops and strainers
 """)
@@ -2981,7 +3031,7 @@ more > row stores 1 : lamp oil, straw
 more > row household 1 : blankets, counted
 """)
 rows('Archive', """
-!intake > row household 1 : papers handed in today
+!intake > row household 1 : papers handed in today, and books and fair copies for sale
 waiting bench > plain bench : people with deeds under their arms
 waiting bench > small hanging : what a copy costs
 waiting bench > cloak pegs : wet cloaks stay at this end
@@ -3272,20 +3322,76 @@ def gallery(names):
     f.write_text(''.join(json.dumps(q, ensure_ascii=False) + '\n' for q in lines.values()))
 
 
+OTHERS = """
+Gardens | Heem-Tolu | the rootworm to Helstrom | gideon give 0
+Port | Seeks-Kesh | the boat to Soulrest | gideon give 1
+Port customs | Varro Hixeet | the bonded chest of goods held for the toll, locked | the chest is built into the customs table
+East | Ma'zahra | the coach to Gul-Tej, Slough Point and Soulrest | gideon give 17
+North | Neetra-Ussa, Tsalla-Mei | fresh eel and dried herbs for sale | gideon gives 19 and 20
+Fishmongers back court | Smokes-the-Eel, Tavius Sharp-Tooth | smoked eel, salt fish and shellfish for sale | gideon gives 21 and 22
+Arena | Khajiit-Who-Strikes | the way in to the fights below | the Ring's quests start under it
+Ruction Ring | Drusus Faleria | the fights and the fence: the room RuctionHall above | gideon give 15
+West arena yard | Faustina Ree, Gaxeel Ironhand | gear mended and sold at the two bays | the shears and anvil signs
+South arena yard | Ovinius Calo | relics for sale, and a main quest at his counter | gideon need 0
+East arena yard | Vibius Tsaxi | greens, seed and small game for sale | gideon give 25
+Temple | Dips-the-Wick | offerings and candles for sale | the temple entry seller
+Forge lean-to | Gaxeel Ironhand | the smith's overflow: nothing of its own, it serves the forge beside it | -
+Fighters passage | nobody | a way through to the arena, no room | -
+Quay | nobody | a gate, no room | -
+Water | nobody | a gate, no room | -
+South | nobody | a gate, no room | -
+Curtain | nobody | wall towers, solid, no room | -
+Saxhleel | Jeela-Ruus | the walks between the nine lodges, each with its own row above | -
+Twyllbek cellar | nobody | the closed Ayleid quarter: designed, no way in is built yet | -
+Soulrest coaster | Seeks-Kesh | the locked strongbox: the room RiverCabin above | -
+Coaster hold | the Soulrest coaster | the locked crate: the room CoastHold above | -
+Salt lighter | the Salt lighter | iron to steal: the room SaltHold above | -
+Tide-Born visitor | the visiting canoe family | pearls and shells: the room PlaitCabin above | -
+Giovesse | nobody | the gaoler's chest, in the gaol under the court | giovesse give 0
+Giovesse common | the squatters | yams and swamp fungus to gather, a free bedroll in the hut | giovesse gives 1 and 2
+Giovesse tower | nobody | a ruin with no door, left as built | -
+Watch | the smugglers | the smugglers' post, a fight | the main quest goes there
+South Watch | the smugglers | the locked chest in the inner room | the main quest goes there
+"""
+
+
+def purposes():
+    """cities/gideon/progress/WHAT-EACH-BUILDING-IS-FOR.md, from USES and OTHERS."""
+    homes, day = sum(u['use'] == 'home' for u in USES.values()), [n for n, u in USES.items() if u['open'] == 'always' or u['open'] != '-' and int(u['open'].split('-')[0]) < 18]
+    line = lambda n, u: f"| `{n}` | {u['who']} | {u['before']} | {'**' + u['use'] + '**' if u['use'] != u['before'] else u['use']} | {u['open'] if u['open'] != '-' else 'locked, or a boat'} | {u['gives']} | {u['on']} | {u['because']} |"
+    text = ["# What each of Gideon's buildings is for", '', "Written by `furnish.py --worklog` from the one table in `furnish.py`. The people, stock and furnishing records follow it. Nobody is new, nobody is renamed, and no shell is changed.", '',
+            '| Measure | Gideon now | The mark we aim at |', '|---|---|---|', f"| Buildings that are only homes | {homes} of {len(USES)}, {homes / len(USES):.0%} | about a fifth |",
+            f"| Doors open for some part of the day | {len(day)} of {len(USES)}, {len(day) / len(USES):.0%} | about 60% |", f"| Buildings that give the player something | {sum(bool(u['gives']) for u in USES.values())} of {len(USES)} | four homes in five |",
+            f"| Buildings with a new use | {sum(u['use'] != u['before'] for u in USES.values())} | - |", '', '## The 61 rooms', '', '| Room | Who has it | Use before | Use now | Open | What a player gets | On which things | Why |', '|---|---|---|---|---|---|---|---|', *(line(n, u) for n, u in USES.items()),
+            '', '## What the people and stock records follow', '', '| Room | Change |', '|---|---|', *(f"| `{n}` | {u['follow']} |" for n, u in USES.items() if u['follow']),
+            '', '## The other 29 spaces', '', 'These are gates, yards, boats and the two ruins. Those marked "no room" have no door, so they need no use of their own.', '', '| Space | Who | What a player gets | Record |', '|---|---|---|---|', *('| ' + r + ' |' for r in OTHERS.strip().split('\n'))]
+    (ROOT / 'cities/gideon/progress/WHAT-EACH-BUILDING-IS-FOR.md').write_text('\n'.join(text) + '\n')
+
+
+def faults(name):
+    """What the check finds in a room as its files stand."""
+    d = HERE / 'rooms' / name
+    if not (d / 'furnish.json').exists():
+        return []
+    return list(fc.check(json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text()), fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)[0])
+
+
 def worklog():
     """cities/gideon/progress/WORKLOG.md, one row a room, from the rooms as they are: read before choosing what to do next."""
     import subprocess
     done, looked = (set((HERE / f).read_text().split()) if (HERE / f).exists() else set() for f in ('done.txt', 'looked.txt'))
     marks = json.loads((HERE / 'marks.json').read_text()) if (HERE / 'marks.json').exists() else {}      # {room: [a reader's mark, the first thing they would change]}
-    out = []
-    for name in sorted(p.parent.name for p in (HERE / 'rooms').glob('*/room.json')):
+    out, names = [], sorted(p.parent.name for p in (HERE / 'rooms').glob('*/room.json'))
+    with ProcessPoolExecutor(4) as pool:
+        found = dict(zip(names, pool.map(faults, names)))
+    for name in names:
         d = HERE / 'rooms' / name
         rec, f = json.loads((d / 'room.json').read_text()), d / 'furnish.json'
         if not f.exists():
             out.append(((0, -99), name, 'planned; no furniture yet', '-', 'empty'))
             continue
         fit = json.loads(f.read_text())
-        bad, room = fc.check(rec, fit, fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)
+        bad = found[name]
         at = (2, marks[name][0]) if name in marks and not bad else (1, 0) if not bad else (0, -len(bad))
         state = 'handed over' if name in done and not bad else 'no fault, looked at' if not bad and name in looked else 'no fault' if not bad else 'faults'
         want = [f"{len(bad)} faults: {'; '.join(f'{i}, {w}' for i, w in bad)[:140]}"] if bad else []
@@ -3302,15 +3408,28 @@ def worklog():
             '| For every room | How it stands |', '|---|---|',
             f'| Beds and seats that can be reached and got into | {len(beds)} beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |',
             '| Bedding | every bed used is a held piece that brings its own; nothing is laid on it |',
-            f"| What it gives the player | {sum(bool(GIVES.get(r[1])) for r in out)} of {len(out)} rooms give something; the rest are empty in `gives` of furnish.json. A lock is what our row says: it is set when the room is taken in |",
-            '| Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |', '',
-            "| Room | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|', *(f"| {n} | {t} | {GIVES.get(n) or '-'} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
+            f"| What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |",
+            '| Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |',
+            '', '| Ruling we work to | How the rooms meet it |', '|---|---|',
+            '| Every interior serves the player | all 61 rooms give something to do or take; the uses were changed for it |',
+            '| A view is not a give | no row of the table counts a view or a trade only watched |',
+            '| Nobody new, no shell rebuilt | each new use belongs to a person who already lives or works there; furniture was added to five rooms, and goods were given a new purpose in ten more |',
+            '| Wares on show are what the trader sells | the table points to the goods row in each shop; the stock lists must match those rows |',
+            '| Loose things are held ones | every loose thing a row asks for is on the held list; none is made |',
+            '| Placed by the real shapes, in one run | each thing stands by a wall, a corner or another thing, and is tested against the triangles of the room and of every other thing |',
+            '| Ways stay clear | 1.0 m is left to every part of every room |',
+            '| A pot hangs over its own fire, and nothing burns aboard a boat | no fire or pot in the four boat rooms |',
+            "| Not under-furnished | no room has fewer pieces than the range measured in the game's own rooms for the same floor; the boat holds are over it, and more would close the way past the mast |",
+            "| Locks by wealth | a door marked locked in the table takes its household's lock when the rooms are taken in |",
+            '',
+            "| Room | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|', *(f"| {n} | {t} | {USES[n]['gives']} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
     (ROOT / 'cities/gideon/progress/WORKLOG.md').write_text('\n'.join(text) + '\n')
     print(text[2])
 
 
 def main(argv):
     if '--worklog' in argv:
+        purposes()
         return worklog()
     if '--gallery' in argv:
         return gallery([a for a in argv if not a.startswith('-')])
