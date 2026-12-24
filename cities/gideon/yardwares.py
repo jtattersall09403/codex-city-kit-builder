@@ -14,7 +14,7 @@ def _mat(f,P,nu,nv,edge=.018,seed=1.,mat='wicker',bind=True):
    a=g[min(i+1,nu)][j]-g[max(i-1,0)][j];b=g[i][min(j+1,nv)]-g[i][max(j-1,0)];n=np.cross(a,b);n=n/(np.linalg.norm(n)+1e-9);p=g[i][j].copy()
    if i in(0,nu):p+=unit(a)*edge*sin(7.3*j+seed*5+i)
    if j in(0,nv):p+=unit(b)*edge*sin(5.9*i+seed*3+j)
-   row.append((p+n*.007,p-n*.007,(across[j],along[i])))
+   row.append((p-n*.007,p+n*.007,(across[j],along[i])))
   rows.append(row)
  skin(f,rows,lambda i,j:mat)
  if bind and not f.lod:

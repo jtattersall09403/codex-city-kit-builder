@@ -156,7 +156,7 @@ def _round_bed(f):
         for u,v,r,w in [(a,b,4.85,0),(b,a,.432,-1)]:
             p0,p1=(p[w],q[w]) if not w else (q[w],p[w])
             f.face('rush',[_pt(u,r,-.159),_pt(v,r,-.159),p1,p0])
-        f.face('shadow',[p[-1],q[-1],(0,0,6.671)])
+        f.face('shadow',[q[-1],p[-1],(0,0,6.671)])
 
 
 def _crown(f,rng):

@@ -40,7 +40,9 @@ def growth(f,name):
   if not cards:
    for k in range(4):leaf(r+(tip-r)*(k/3)+[q.uniform(-.12,.12),0,q.uniform(0,.07)],q.choice((-1,1)),q.uniform(.07,.14),q.uniform(-1.2,1.2))
    continue
-  sprig(f,r,tip,q.uniform(.3,.42),(q.uniform(-.4,.4),-.35,1),tile=1,trim=True,pair=False,bow=.07)
+  # Cards stand on the ledge and lean out over its edge. Laid flat they are a dark line to anybody in the street below.
+  for lean,rise in ((-q.uniform(.02,.08),q.uniform(.2,.3)),(-q.uniform(.17,.25),q.uniform(.02,.1))):
+   top=r+[q.uniform(-.14,.14),lean,rise];sprig(f,r+[q.uniform(-.06,.06),-.02,0],top,q.uniform(.32,.44),(q.uniform(-.45,.45),-1,.45),tile=q.choice((1,3)),trim=True,pair=False,bow=.07)
  # Shoots: close where the growth is heavy, single and short between.
  for i in range(13 if main else 9):
   for _ in range(20):

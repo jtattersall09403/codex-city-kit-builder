@@ -1,7 +1,8 @@
 """Worn public edges, rainwater and door transitions. Measured at the finished road datum."""
 from fabric import *
 RISE=.359
-def stone(f,m,w,d,h,traffic=False):
+def stone(f,m,w,d,h,traffic=False,back=False):
+ # `back` closes the side a wall usually hides: for a coping that is seen from both sides.
  # Spall and scoop the tread where feet turn, protect the back that beds into the wall.
  if f.lod:
   f.box(m,0,0,-h/2,w,d,h)
@@ -24,7 +25,7 @@ def stone(f,m,w,d,h,traffic=False):
  t=[-a]+list(np.linspace(-a+.033,a-.033,n))+[a]
  profiles=[profile(x) for x in t]
  for u,v in zip(profiles,profiles[1:]):
-  for i in range(1,len(u)):
+  for i in range(0 if back else 1,len(u)):
    # local axis X. Lower bedding is concealed.
    f.face(m,[u[i-1],v[i-1],v[i],u[i]],shift)
  for e,p in [(-1,profiles[0]),(1,profiles[-1])]:

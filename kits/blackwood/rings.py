@@ -134,7 +134,7 @@ def drum(f,u=1.,d=0.):
   f.box('patina',-1.151*u,-13.347-d,z,.484,.748,.136,.016)
  f.box('patina',-1.151*u,-13.347-d,6.273,.524,.792,.188,.023)
  for i in range(3):
-  with f.at((i-1)*.792*u,-13.28-d,6.157+f.r.uniform(0,.017)):stone(f,'patina',.788*u,.661,.187)
+  with f.at((i-1)*.792*u,-13.28-d,6.157+f.r.uniform(0,.017)):stone(f,'patina',.788*u,.661,.187,back=True)
  f.socket('banner',0,-13.624-d,6.005)
 def base(f,u=1.,d=0.):
  f.box('splash',0,-13.493-d,.282,2.374*u,.345,1.124,.016,True)

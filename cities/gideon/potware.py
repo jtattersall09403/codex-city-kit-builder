@@ -41,7 +41,7 @@ def trough(f):
   # Raised fillets make the panel.
   for z in (.165,.345):f.box('freestone',0,-W-.001,z,1.04,.03,.026,.006)
   for x in (-.507,.507):f.box('freestone',x,-W-.001,.255,.026,.03,.154,.006)
- z=SOIL['StreetTrough'];m=[(-.55,-.13),(-.2,-.14),(.2,-.14),(.55,-.13),(.55,.13),(.2,.14),(-.2,.14),(-.55,.13)];top=(q.uniform(-.1,.1),0,z+.02);g=[(x,y,z-.014+q.uniform(-.006,.006)) for x,y in m]
+ z=SOIL['StreetTrough'];m=[(-.558,-.144),(-.2,-.146),(.2,-.146),(.558,-.144),(.558,.144),(.2,.146),(-.2,.146),(-.558,.144)];top=(q.uniform(-.1,.1),0,z+.02);g=[(x,y,z-.014+q.uniform(-.006,.006)) for x,y in m]
  for i in range(8):f.face('earth',[g[i],g[(i+1)%8],top])
  f.hit(0,0,.22,1.3,.45,.44)
 STOCK=dict(StreetTrough=trough,StreetPotRound=pot,StreetPotTall=jar,StreetTub=tub)

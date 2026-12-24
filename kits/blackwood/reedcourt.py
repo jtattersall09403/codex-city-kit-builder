@@ -219,7 +219,7 @@ def yambed(f,L=3.4,W=2.0):
   for t in np.linspace(-1,1,5 if f.lod else 15):
    y=t*(L/2-.24);k=max(.25,1-abs(t)**6)
    hi=.2*k*(1+.12*sin(3.1*y+i))
-   rings.append([(x+pitch*.47*cos(u)*(1+.05*sin(4*y+i)),y,.12+hi*max(0,sin(u))) for u in np.linspace(0,pi,4 if f.lod else 8)])
+   rings.append([(x+pitch*.47*cos(u)*(1+.05*sin(4*y+i)),y,.12+hi*max(0,sin(u))) for u in np.linspace(pi,0,4 if f.lod else 8)])
   f.loft('earth',rings)
   hills=max(2,round((L-.9)/.82))
   for j in range(hills):

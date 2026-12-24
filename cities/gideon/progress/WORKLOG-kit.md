@@ -23,6 +23,11 @@ Found and cured since the second walk:
 
 - The bath gallery's end wall stood 25 cm over the pavement. A wall bay in a passage now has a foot (`kits/core/returns.py`). All 800 ground-floor bays were measured: no other one hangs.
 - The side faces of the roads looked inward, so the game drew nothing there (found by the lead). They look out now (`kits/core/lanes.py`), and seven open spots have an underside (`road-edges.json`). All 261 m of road edge a person can see faces outward.
+- Six kinds of piece faced the wrong way, so the game drew nothing there: the mats of the shelter and the covered cargo, the yam ridges, the eel traps and reed bundles, the back of the ring wall's coping and the smoke hole of the thatched halls. Cured where they are made, with tests (`tests/test_wound_outward.py`).
+- The shared check named 34,957 faces, nearly all of closed things: a ray can slip along the joint of two triangles. It now looks again from three spots close by. 12,006 are left, 115 m² in the whole city, slivers of thatch, moss and tile ends.
+- The ivy and creepers are see-through leaf cards (`KIT_LEAFCARDS=1`), as Skyrim makes them: the green goes from 855,000 triangles to about half.
+
+**Open, from the lead (07:14 to 07:27):** Gideon's cost against `docs/cost.md`. Roofs first, then the wall towers, the window bays, thatch, wall, paving and port.
 
 Tried and dropped: leaving out the triangles of the largest roofs that nobody can see from outside. It is 7 to 14 per cent of a piece, at about 25 seconds a piece to find them. Three coats for stone and brick bays, as the plaster has: beside the city as it is, from four streets and the courthouse yard, the difference could hardly be seen, and it renamed 160 more walls.
 

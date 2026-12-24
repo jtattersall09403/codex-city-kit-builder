@@ -17,10 +17,10 @@ def _trap(f,x,y,z,a,L=.92,r=.17,tilt=0.):
  at=lambda k,j:(j/n*tau*r*1.5,rows[k][0]*L*1.5)
  for k in range(len(rows)-1):
   for j in range(n):
-   i=j+1;f.face('wicker',[g[k][j],g[k][i],g[k+1][i],g[k+1][j]][::-1],uv=[at(k,j),at(k,i),at(k+1,i),at(k+1,j)][::-1])
+   i=j+1;f.face('wicker',[g[k][j],g[k][i],g[k+1][i],g[k+1][j]],uv=[at(k,j),at(k,i),at(k+1,i),at(k+1,j)])
  inner=[P(.24*L,q+j*tau/n,r*.2) for j in range(n+1)]
- for j in range(n):f.face('wicker',[g[0][j],g[0][j+1],inner[j+1],inner[j]],uv=[at(0,j),at(0,j+1),at(2,j+1),at(2,j)])
- f.face('shadow',inner[:-1]);f.face('wicker',g[-1][:-1][::-1])
+ for j in range(n):f.face('wicker',[inner[j],inner[j+1],g[0][j+1],g[0][j]],uv=[at(2,j),at(2,j+1),at(0,j+1),at(0,j)])
+ f.face('shadow',inner[:-1][::-1]);f.face('wicker',g[-1][:-1])
  if f.lod:return
  for t,R in ((.05,r*.95),(.36,r*1.0),(.68,r*.84),(.97,r*.34)):strand(f,np.array([P(t*L,k*tau/14,R+.006) for k in range(15)]),.011,sides=4)
 def _coil(f,x,y,r=.2,turns=3,cord=.019):
@@ -39,8 +39,8 @@ def reed(f):
   c,s=cos(a),sin(a);n=6 if f.lod else 9;R=[.13,.118,.108,.125];X=[-.56,-.24,.22,.6];e=f.r.random()*tau
   g=[[(x*c-r*cos(e+j*tau/n)*s,y+x*s+r*cos(e+j*tau/n)*c,z+r*.92*sin(e+j*tau/n)) for j in range(n+1)] for x,r in zip(X,R)]
   for k in range(3):
-   for j in range(n):f.face('rush',[g[k][j],g[k][j+1],g[k+1][j+1],g[k+1][j]][::-1],uv=[(j*.09,X[k]),(j*.09+.09,X[k]),(j*.09+.09,X[k+1]),(j*.09,X[k+1])][::-1])
-  for w in (g[0][:-1],g[-1][:-1][::-1]):f.face('rush',w)
+   for j in range(n):f.face('rush',[g[k][j],g[k][j+1],g[k+1][j+1],g[k+1][j]],uv=[(j*.09,X[k]),(j*.09+.09,X[k]),(j*.09+.09,X[k+1]),(j*.09,X[k+1])])
+  for w in (g[0][:-1][::-1],g[-1][:-1]):f.face('rush',w)
   if f.lod:continue
   for k in range(9):
    t=f.r.random()*tau;q=.1*f.r.random();x=.58;b=(x*c-q*cos(t)*s,y+x*s+q*cos(t)*c,z+q*sin(t));l=f.r.uniform(.05,.16);f.beam('straw',b,(b[0]+l*c,b[1]+l*s+f.r.uniform(-.02,.02),b[2]+f.r.uniform(-.02,.02)),.011,rounds=4)

@@ -108,7 +108,7 @@ def hanging(f,path,diameter,index,*,broad):
     keep={0,count}
     for j,(a,b) in enumerate(zip(anchors,anchors[1:])):
         phase=index*3.731+j*2.194
-        keep.update((a,(a+b)//2))
+        keep.add(int(a) if a<=count else count)          # the leaves hide the stem between two of their nodes
         tip=pts[b-1]+[.066*sin(phase),-.071,-(.198 if broad else .156)]
         width=(.438 if broad else .396)*(1+.117*cos(phase))
         normal=((.5 if broad else .378)*sin(phase+.83),-1,.12)
