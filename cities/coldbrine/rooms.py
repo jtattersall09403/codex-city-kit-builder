@@ -1,0 +1,538 @@
+"""The three rooms of the yard, each in the metres of its own building: the pan-house, the overseer's hut, the bunk shed. Their outsides are in yard.py; the doors stand where those have them."""
+import hashlib
+import math
+import pickle
+
+import numpy as np
+
+import salt
+from spots import DOORS
+from stock import CRUST, FE, FIBRE, FLOOR, HERE, O, OLD, PANE, ROPE, RUST, SALT, T as TARRED, TAR, WALL, beam, board, craft, curve, mesh, rand, tube, unit
+from yard import CHIMNEYS, DH, DW, HH, HT, HW, ROW, SH, SHH, SW, WINDOW, backing, boarded, door_frame, lump, stone
+from lite import hoist
+
+EARTH, SOOT = np.array((.46, .37, .29)), np.array((.10, .09, .085))
+
+
+def arch(y, Y, wall, high):
+    return wall+high*max(0., 1-abs(y/Y)**1.9)**.72
+
+
+def vault(M, R, X, Y, wall, high, mat, step=1.15, ribs=TARRED, col=.6):
+    """The inside of a roof like a boat: reed or boards over bent ribs, with purlins; its ends closed."""
+    n = 14
+    ys = Y*np.sin(np.linspace(-math.pi/2, math.pi/2, n+1))
+    P = np.array([[(x, y, arch(y, Y, wall, high)) for y in ys] for x in np.linspace(-X, X, max(2, round(2*X/1.2))+1)])
+    s = np.r_[0, np.cumsum(np.hypot(np.diff(ys), np.diff([arch(y, Y, wall, high) for y in ys])))]
+    if mat == "reed":
+        a, b = ROW["thatch"]
+        w = (b-a)*2.
+        UV = np.array([[(v/2.+i*.31, 1-(a+.004+(b-a-.008)*(i % 2))) for v in s] for i in range(len(P))])
+        m = FIBRE
+    else:
+        r = (TARRED.rows["board0"][0], TARRED.rows["board3"][1])
+        UV = np.array([[(p[0]/2., 1-(r[0]+.01+(r[1]-r[0]-.02)*((v*1.4) % 1))) for v, p in zip(s, row)] for row in P])
+        UV = np.array([[(p[0]/2., 1-(r[0]+.01+(r[1]-r[0]-.02)*(j % 2))) for j, p in enumerate(row)] for row in P])
+        m = TAR
+    c = np.array([[col*(.62+.38*abs(y/Y))*(1+.10*math.sin(i*2.3+j)) for j, y in enumerate(ys)] for i in range(len(P))])
+    f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, 1., -.3]) < 0
+    M.grid(m, P, UV, c, True, flip=bool(f))
+    xs = np.linspace(-X+.10, X-.10, max(3, round(2*X/step)))
+    for x in xs:
+        Q = [np.array([x, y, arch(y, Y, wall, high)-.07]) for y in ys[::2]]
+        craft.bent(M, Q, .11, .13, ribs, "beam0", arris=.012, col=R.uniform(.6, .85), up=(1, 0, 0))
+    for t in (.26, .5, .74):
+        for q in ((-1, 1) if t < .74 else (-1, 1)):
+            y = q*Y*(1-t)*1.2
+            tube(M, OLD, [np.array([x, y, arch(y, Y, wall, high)-.02]) for x in np.linspace(-X, X, 5)], .045, 6, .5)
+    return xs
+
+
+def ends(M, R, X, Y, wall, high, out=0, S=TARRED):
+    for q in (-1, 1):
+        a, b = ((q*X, -Y*q), (q*X, Y*q))
+        y_at = lambda c, q=q: (-Y+c)*q
+        backing(M, a, b, 0, wall, (-q, 0))
+        ys = np.linspace(-Y, Y, 13)
+        ring = [(q*(X+.02), y, arch(y, Y, wall, high)) for y in ys]+[(q*(X+.02), Y, wall-.1), (q*(X+.02), -Y, wall-.1)]
+        _poly(M, TAR, ring, (-q, 0, 0), .16)
+        boarded(M, R, a, b, .0, lambda c: arch((-Y+c), Y, wall, high)-.02, (-q, 0), S=S, col=(.5, .85))
+
+
+def _poly(M, mat, ring, n, col, uv=None):
+    ring = [np.asarray(p, float) for p in ring]
+    c = sum((np.cross(ring[i]-ring[0], ring[i+1]-ring[0]) for i in range(1, len(ring)-1)), np.zeros(3))
+    M.poly(mat, ring if c @ np.asarray(n, float) > 0 else ring[::-1], uv, col)
+
+
+def long_walls(M, R, X, Y, wall, door, vents, S=TARRED, foot=None):
+    """The two long walls inside. door: (side, x, w, h); vents: {side: [(x0, x1, z0, z1)]} with the day in them."""
+    for side in (-1, 1):
+        a, b = (-X, side*Y), (X, side*Y)
+        gp = [(v[0]+X, v[1]+X, v[2], v[3]) for v in vents.get(side, ())]
+        if door[0] == side:
+            gp = [(door[1]-door[2]/2+X-.18, door[1]+door[2]/2+X+.18, 0., door[3]+.1), *gp]
+        backing(M, a, b, 0, wall+.05, (0, -side), gp)
+        boarded(M, R, a, b, .0, wall+.05, (0, -side), S=S, gaps=gp, col=(.5, .85))
+        for v in vents.get(side, ()):
+            y = side*(Y+.10)
+            _poly(M, PANE, [(v[0]-.05, y, v[2]-.05), (v[1]+.05, y, v[2]-.05), (v[1]+.05, y, v[3]+.05), (v[0]-.05, y, v[3]+.05)], (0, -side, 0), (1., 1., 1.), [(.02, .02), (.03, .02), (.03, .03), (.02, .03)])
+            for z in (v[2], v[3]):
+                craft.member(M, (v[0]-.1, side*(Y-.04), z), (v[1]+.1, side*(Y-.04), z), .14, .08, O, "edge", col=.8)
+            for i in range(4):
+                z = v[2]+(i+.5)*(v[3]-v[2])/4
+                craft.member(M, (v[0], side*(Y+.03), z), (v[1], side*(Y+.03), z), .12, .016, O, "board0", up=(0, side*.7, .7), col=.5, arris=0.)
+        M.solid((0, side*(Y+.12), 1.3), (2*X, .24, 2.8)) if door[0] != side else [M.solid(((p+q)/2, side*(Y+.12), 1.3), (q-p, .24, 2.8)) for p, q in ((-X, door[1]-door[2]/2), (door[1]+door[2]/2, X))]
+    for q in (-1, 1):
+        M.solid((q*(X+.12), 0, 1.6), (.24, 2*Y, 3.6))
+
+
+def doorway(M, R, door, Y, S=TARRED):
+    side, x, w, h = door
+    door_frame(M, R, x, side*(Y-.02), -side, w, h, S=S, deep=.26)
+    e = [(x-w/2-.2, side*(Y+.20), 0), (x+w/2+.2, side*(Y+.20), 0), (x+w/2+.2, side*(Y+.20), h+.15), (x-w/2-.2, side*(Y+.20), h+.15)]
+    _poly(M, TAR, e, (0, -side, 0), (.01, .01, .01), [(0, .9), (.1, .9), (.1, .95), (0, .95)])
+
+
+def earth(M, X, Y, tint, bumps=.02, worn=(), mat=FLOOR):
+    """A trodden floor, dark along the walls and pale where feet go. worn: (x, y, r, how much lighter)."""
+    nx, ny = max(4, round(2*X/.6)), max(4, round(2*Y/.6))
+    P = np.array([[(x, y, bumps*math.sin(x*2.1)*math.sin(y*2.7)-bumps) for y in np.linspace(-Y, Y, ny+1)] for x in np.linspace(-X, X, nx+1)])
+    k = np.minimum(X-np.abs(P[..., 0]), Y-np.abs(P[..., 1]))
+    c = np.interp(k, [0, .5, 1.2], [.42, .78, 1.])
+    for x, y, r, m in worn:
+        c = c*(1+m*np.exp(-((P[..., 0]-x)**2+(P[..., 1]-y)**2)/(r*r)))
+    M.grid(mat, P, P[..., :2]/4., np.clip(c[..., None]*np.asarray(tint), 0, 1), True, flip=True)
+    if np.asarray(M.parts[mat][-1][3])[0, 0, 2] < 0:
+        M.parts[mat].pop()
+        M.grid(mat, P, P[..., :2]/4., np.clip(c[..., None]*np.asarray(tint), 0, 1), True)
+    M.solid((0, 0, -.25), (2*X, 2*Y, .46))
+
+
+# ---- the pan-house ----------------------------------------------------------------------------------------------------------------------------------------
+
+P_X, P_Y, P_WALL, P_HIGH = 9., 3.5, 2.45, 2.95
+PAN = dict(x=[-4.35+i*2.05 for i in range(6)], y=.45, w=1.80, d=2.40, top=.86)
+LOFT = (-9., -5.75, 2.42)                                  # from, to, its floor
+P_DOOR = (-1, DOORS["PanHouse"][0], DW, DH)
+FIRES = {}
+
+
+def pan(M, R, g, i, x):
+    """A wide iron pan over its trench: two banks of fieldstone, the fire between them, a rim white with what has boiled over. Each is at its own stage."""
+    y, w, d, top = PAN["y"], PAN["w"], PAN["d"], PAN["top"]
+    for s in (-1, 1):                                      # the banks
+        c = x+s*(w/2-.13)
+        Q = [(c-.20, y-d/2-.05), (c+.20, y-d/2-.02), (c+.19, y+d/2+.06), (c-.19, y+d/2+.02)]
+        h = top-.30
+        for k in range(4):
+            a, b = Q[k], Q[(k+1) % 4]
+            n = max(1, round(math.dist(a, b)/.6))
+            G = np.array([[(a[0]+(b[0]-a[0])*t/n+.012*math.sin(t*3+z*9), a[1]+(b[1]-a[1])*t/n, z) for z in (-.05, h*.5, h)] for t in range(n+1)])
+            nn = np.array([b[1]-a[1], a[0]-b[0], 0])
+            f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ nn < 0
+            hot = SOOT*2.2 if (k == 1 and s < 0 or k == 3 and s > 0) else np.array((.62, .58, .54))
+            M.grid(WALL, G, np.array([[(t*.15+i*.3+k*.2, z/4.) for z in (0, h*.5, h)] for t in range(n+1)]), np.array([.55, .8, 1.])[None, :, None]*hot*np.ones((n+1, 1, 1)), True, flip=bool(f))
+        M.solid((c, y, h/2), (.40, d+.1, h))
+        lump(M, R, (c+R.uniform(-.05, .05), y-d/2-.12, .0), R.uniform(.16, .3), .07)
+    M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
+    for k in range(4):                                     # what is left of the fuel
+        a = R.uniform(-.5, .5)
+        yy = y-d/2+.15+k*.62
+        tube(M, OLD, [np.array([x-.33, yy+a*.3, .08]), np.array([x+.30, yy-a*.3, .13])], [.055, .045], 6, .22, cap=True)
+    # the tray
+    z0, z1 = top-.30, top
+    A = lambda k, z, o=0.: [np.array([x+sx*(w/2-k), y+sy*(d/2-k), z]) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    lo, up, inn, bed = A(.10, z0), A(-.02, z1), A(.035, z1), A(.13, z0+.05)
+    lip = A(-.055, z1-.03)
+    for a, b, col, o in ((lo, lip, .55, 1), (lip, up, .9, 1), (up, inn, 1., 0), (inn, bed, .5, -1)):
+        for k in range(4):
+            q = [a[k], a[(k+1) % 4], b[(k+1) % 4], b[k]]
+            mid = sum(q)/4-np.array([x, y, 0])
+            n = np.array([mid[0], mid[1], 0])*o if o else np.array([0, 0, 1.])
+            L = np.linalg.norm(q[1]-q[0])
+            r = RUST.rows["plate"] if "plate" in RUST.rows else (.5, .7)
+            uv = [(0, 1-r[1]+.01), (L, 1-r[1]+.01), (L, 1-r[0]-.01), (0, 1-r[0]-.01)]
+            if np.cross(q[1]-q[0], q[2]-q[0]) @ n < 0:
+                q, uv = q[::-1], uv[::-1]
+            M.quad(RUST.mat, *q, uv, col)
+    _poly(M, RUST.mat, lo, (0, 0, -1), .3)
+    for k in range(4):                                     # rivets along the seam, and crust that has run over the rim
+        a, b = up[k], up[(k+1) % 4]
+        for t in np.linspace(.08, .92, 7 if k % 2 == 0 else 9):
+            p = a+(b-a)*t
+            o = np.array([p[0]-x, p[1]-y, 0])
+            o = np.array([np.sign(o[0]), 0, 0]) if k % 2 else np.array([0, np.sign(o[1]), 0])
+            craft.pin(M, p+[0, 0, -.12]-o*.03, p+[0, 0, -.12]+o*.022, .018, RUST, "worn", sides=5, heads=(False, True))
+    full = (.20, .17, .10, .23, .14, .19)[i]
+    col = [(.34, .52, .47), (.62, .66, .60), (.97, .95, .92), (.26, .42, .39), (.93, .90, .86), (.50, .58, .54)][i]
+    G = np.array([[(x+u*(w/2-.10), y+v*(d/2-.10), z0+.05+full+(.045*max(0, math.sin(u*5+i)*math.sin(v*6+i*2)) if i in (2, 4) else 0)+(.05 if max(abs(u), abs(v)) > .98 else 0)) for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
+    edge = np.array([[1. if max(abs(u), abs(v)) > .7 else 0. for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
+    c = np.asarray(col)*(1-edge[..., None])+edge[..., None]
+    M.grid(CRUST if i in (2, 4) else FLOOR, G, G[..., :2]/3., np.clip(c, 0, 1), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    for k in range(9):                                     # tongues down the outside
+        s = R.choice((-1, 1))
+        if R.random() < .5:
+            p, o = np.array([x+R.uniform(-.8, .8), y+s*(d/2+.03), z1+.005]), np.array([0, s, 0.])
+        else:
+            p, o = np.array([x+s*(w/2+.03), y+R.uniform(-1.05, 1.05), z1+.005]), np.array([s, 0, 0.])
+        t = np.array([-o[1], o[0], 0])
+        L, ww = R.uniform(.12, .42), R.uniform(.07, .18)
+        rows = []
+        for h, q, b in ((0., 1.15, -.10), (.0, 1.2, .02), (L*.35, 1., .045), (L*.75, .6, .05), (L, .12, .03)):
+            rows.append([p+o*(b if j == 1 else b-.03)+t*ww*q*(j-1)-[0, 0, h-(.02 if b < 0 else 0)] for j in range(3)])
+        H = np.array(rows)
+        n = np.cross(H[2, 1]-H[2, 0], H[3, 0]-H[2, 0])
+        M.grid(CRUST, H, np.array([[(j*.05, r*.05) for j in range(3)] for r in range(5)]), np.array([1., 1., .97, .9, .8])[:, None].repeat(3, 1), True, flip=bool(n @ o < 0))
+    M.solid((x, y, (z0+z1)/2), (w+.06, d+.06, .32))
+    FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.35, 3), .06], width=.95, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
+
+
+def pan_house():
+    M = mesh.Mesh()
+    R, g = rand("pan-house inside"), np.random.default_rng(41)
+    X, Y, W, H = P_X, P_Y, P_WALL, P_HIGH
+    earth(M, X, Y, EARTH*(.92, .95, 1.), .015, [(0, -2.1, 2.6, .35), (4, -2.1, 2., .35), (0, 2.6, 3., .25)])
+    vents = {-1: [(-3.9, -2.5, 1.45, 2.02), (-.6, .8, 1.45, 2.02), (2.4, 3.6, 1.45, 2.02)], 1: [(-.4, 1., 1.35, 1.95), (6.4, 7.6, 1.35, 1.95)]}
+    long_walls(M, R, X, Y, W, P_DOOR, vents)
+    ends(M, R, X, Y, W, H)
+    doorway(M, R, P_DOOR, Y)
+    vault(M, R, X, Y, W, H, "reed", 2.25, col=.62)
+    # the frame of the house: posts at the walls, tie beams black with smoke, each white where the steam has dried on it
+    for x in (-5.6, -3.3, -1.05, 1.2, 3.35, 7.2):
+        for s in (-1, 1):
+            if s < 0 and abs(x-P_DOOR[1]) < 1.:
+                continue
+            craft.member(M, (x, s*(Y-.13), -.05), (x, s*(Y-.13), W-.05), .20, .20, TARRED, "beam0", col=.8, arris=.018)
+            M.solid((x, s*(Y-.13), W/2), (.2, .2, W))
+            craft.member(M, (x, s*(Y-.15), W-.75), (x, s*(Y-.75), W+.05), .10, .13, TARRED, "beam1", up=(1, 0, 0), col=.7)
+        craft.bent(M, curve([(x, -Y+.05, W+.05), (x, 0, W+.16), (x, Y-.05, W+.05)], 4), .20, .24, TARRED, "beam1", arris=.02, col=.75)
+        for k in range(R.randrange(3, 6)):                  # salt that hangs under them, in short thick teeth
+            y = R.uniform(-1.2, 2.4)
+            L = R.uniform(.08, .30)
+            tube(M, CRUST, [np.array([x+R.uniform(-.05, .05), y, W+.05]), np.array([x, y, W-.02-L*.5]), np.array([x, y, W-.02-L])], [.05, .032, .006], 6, 1.)
+    M.hull([(x, y, z) for x in (-X, X) for y, z in ((-Y, W), (Y, W), (0, W+H), (0, W+H+.2), (-Y, W+.2), (Y, W+.2))]) if False else None
+    for i, x in enumerate(PAN["x"]):
+        pan(M, R, g, i, x)
+    for x, y, _ in CHIMNEYS:                               # the two stacks, standing on the stokers' side, a black mouth in each
+        y = 2.72
+        A = np.linspace(0, math.tau, 13)
+        Z = [-.05, .7, 1.3, 2.0, 2.9, 4.4]
+        rr = [.66, .62, .56, .46, .40, .38]
+        G = np.array([[(x+r*1.05*(1+.05*math.sin(3*a+z))*math.cos(a), y+r*(1+.05*math.cos(2*a+z))*math.sin(a), z) for a in A] for z, r in zip(Z, rr)])
+        G[:, -1] = G[:, 0]
+        M.grid(WALL, G, np.array([[(a*.10+x, z/4.) for a in A] for z in Z]), np.array([.5, .72, .8, .7, .5, .3])[:, None].repeat(13, 1), True)
+        M.solid((x, y, 2.2), (1.15, 1.1, 4.4))
+        craft.member(M, (x-.36, y-.60, .92), (x+.36, y-.60, .92), .20, .16, WALL_STOCK, "all", col=.8)
+        _poly(M, TAR, [(x-.26, y-.665, .05), (x+.26, y-.665, .05), (x+.26, y-.64, .84), (x-.26, y-.64, .84)], (0, -1, 0), (.012, .011, .010), [(0, .9), (.1, .9), (.1, .95), (0, .95)])
+        lump(M, R, (x-.6, y-.5, 0), .3, .10)
+    # the drying shelf along the back wall: slats that slope, white with what has drained
+    for a, b in ((-3.5, -.6), (1.0, 3.3)):
+        if any(a < c[0]+.7 and b > c[0]-.7 for c in CHIMNEYS):
+            b = min(b, min(c[0] for c in CHIMNEYS if c[0] > a)-.75)
+        for x in np.linspace(a+.1, b-.1, 3):
+            craft.member(M, (x, Y-.12, 1.02), (x, Y-.74, .92), .07, .09, O, "edge", col=.7)
+            craft.member(M, (x, Y-.12, .45), (x, Y-.66, .92), .06, .07, O, "edge", col=.65)
+        for k in range(5):
+            board(M, (a, Y-.18-k*.13, 1.075-k*.021), (b, Y-.18-k*.13, 1.075-k*.021), .095, .03, R, arris=.004)
+        for k in range(4):
+            lump(M, R, (R.uniform(a+.3, b-.3), Y-.42, 1.06), R.uniform(.12, .2), R.uniform(.08, .16))
+        M.solid(((a+b)/2, Y-.42, 1.02), (b-a, .66, .12))
+    # the loft end, where the two hands sleep over the warm: a stair up it, a rail, their floor
+    x0, x1, z = LOFT
+    for x in (x0+.2, (x0+x1)/2, x1-.1):
+        craft.member(M, (x, -Y+.1, z-.20), (x, Y-.1, z-.20), .18, .20, TARRED, "beam0", col=.75)
+    for y in (-.95, 1.35):
+        craft.member(M, (x1-.1, y, -.05), (x1-.1, y, z-.3), .20, .20, TARRED, "beam1", col=.8, arris=.018)
+        M.solid((x1-.1, y, z/2), (.2, .2, z))
+    y = -Y
+    while y < Y-.03:
+        w = min(R.uniform(.2, .3), Y-y)
+        board(M, (x0, y+w/2, z-.03), (x1+.05, y+w/2, z-.03+R.uniform(-.004, .004)), w-.010, .055, R)
+        y += w
+    M.solid(((x0+x1)/2, 0, z-.12), (x1-x0+.05, 2*Y, .24))
+    sy0, sy1, n = -Y+.12, -Y+1.12, 11                      # the stair along the front wall
+    sx = x1+.02
+    run = .27
+    for i in range(n):
+        zt = z*(n-1-i+.0)/n+z/n*.0
+        xx = sx+run*(i+.5)
+        board(M, (xx, sy0, z-(i+1)*z/(n+1)-.02), (xx, sy1, z-(i+1)*z/(n+1)-.02), .29, .05, R)
+    for y in (sy0+.05, sy1-.03):
+        craft.member(M, (sx-.05, y, z-.16), (sx+run*n+.15, y, .02), .07, .24, TARRED, "board1", col=.75)
+    M.hull([(sx, y, z-dz) for y in (sy0, sy1) for dz in (0., .25)]+[(sx+run*(n+1), y, .0-dz) for y in (sy0, sy1) for dz in (0., .1)])
+    rail = [np.array([x1-.02, yy, z]) for yy in (sy1+.1, .1, 1.7, Y-.15)]
+    for p in rail:
+        beam(M, p-[0, 0, .2], p+[0, 0, 1.0], .09, .09, R, S=O)
+    for h in (.52, .96):
+        tube(M, OLD, [p+[0, 0, h] for p in rail], .042, 6, .85)
+    M.solid((x1-.02, (sy1+.1+Y-.15)/2, z+.5), (.08, Y-.25-sy1, 1.0))
+    hand = [np.array([sx+run*(n-1), sy1-.02, 0]), np.array([sx+run*(n-1), sy1-.02, 1.15]), np.array([sx-.0, sy1-.02, z+.95])]
+    tube(M, OLD, hand[1:], .040, 6, .85)
+    beam(M, hand[0], hand[1]+[0, 0, .05], .09, .09, R, S=O)
+    import mine
+    mine.lamp(M, g, (x0+.35, .3, z))
+    FIRES["PanHouse"].append(dict(id="loft-lamp", kind="candle", at=[round(float(v), 3) for v in mine.LAMPS.pop()], light=True, fixture="built in"))
+    # by the door: a trough hewn from one log, for the brine that is carried in
+    x, y = 8.15, -1.2
+    outer = [(-.30, .0), (-.34, .34), (-.31, .50), (-.24, .50), (-.20, .22), (.20, .22), (.24, .50), (.31, .50), (.34, .34), (.30, .0)]
+    G = np.array([[(x+u, y+t, h) for u, h in outer] for t in (-1.2, -.4, .4, 1.2)])
+    f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ np.array([-1., 0, 0]) < 0
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(outer), axis=0).T))]
+    r = O.rows["board0"][0], O.rows["board3"][1]
+    M.grid(OLD, G, np.array([[(t*.5, 1-(r[0]+.01+(r[1]-r[0]-.02)*v/s[-1])) for v in s] for t in (-1.2, -.4, .4, 1.2)]), np.array([.55, .8, .9, 1., .6, .5, .9, 1., .8, .55])[None].repeat(4, 0), True, flip=bool(f))
+    for t, n_ in ((-1.2, -1), (1.2, 1)):
+        _poly(M, OLD, [(x+u, y+t, h) for u, h in ((-.30, 0), (-.34, .34), (-.31, .50), (.31, .50), (.34, .34), (.30, 0))], (0, n_, 0), .7)
+        _poly(M, OLD, [(x+u, y+t-n_*.12, h) for u, h in ((-.22, .2), (-.24, .5), (.24, .5), (.22, .2))], (0, -n_, 0), .5)
+    _poly(M, FLOOR, [(x+u, y+t, .37) for u, t in ((-.21, -1.08), (.21, -1.08), (.21, 1.08), (-.21, 1.08))], (0, 0, 1), (.42, .55, .52))
+    M.solid((x, y, .25), (.68, 2.4, .5))
+    lump(M, R, (x-.25, y+.9, .48), .14, .06)
+    for x, y in ((-2.2, -1.1), (.2, 2.6), (6.9, 2.9), (3.0, -1.0), (8.2, 2.7)):
+        lump(M, R, (x, y, -.01), R.uniform(.2, .45), R.uniform(.05, .13))
+    return M
+
+
+WALL_STOCK = craft.Stock(WALL, {"all": (.1, .5)}, 4., "stone")
+
+
+# ---- the hut ----------------------------------------------------------------------------------------------------------------------------------------------
+
+H_X, H_Y, H_WALL, H_HIGH = HT["x"]-.12, HT["y"]-.12, 2.55, 1.75
+H_DOOR = (1, DOORS["Hut"][0], HW, HH)
+STOVE = (1.72, .55)
+
+
+def hut():
+    """One dry room, lined like the inside of a wing: he can see the shed's door from his board, his bed and his stove."""
+    M = mesh.Mesh()
+    R, g = rand("hut inside"), np.random.default_rng(42)
+    X, Y, W, H = H_X, H_Y, H_WALL, H_HIGH
+    y = -Y
+    while y < Y-.03:                                       # a boarded floor, the only one in the yard
+        w = min(R.uniform(.2, .32), Y-y)
+        board(M, (-X, y+w/2, -.027), (X, y+w/2, -.027+R.uniform(-.004, .004)), w-.010, .055, R, S=O, col=R.uniform(.55, .9))
+        y += w
+    M.solid((0, 0, -.25), (2*X, 2*Y, .46))
+    long_walls(M, R, X, Y, W, H_DOOR, {})
+    # the ends, the west one with the window that looks at the shed
+    wy, z0, z1, hw = WINDOW[1], 1.02, 1.98, .45
+    for q in (-1, 1):
+        a, b = (q*X, -Y), (q*X, Y)
+        gp = [(wy-hw+Y, wy+hw+Y, z0, z1)] if q < 0 else []
+        ys = np.linspace(-Y, Y, 13)
+        backing(M, a, b, 0, W, (-q, 0), gp)
+        _poly(M, TAR, [(q*(X+.02), y, arch(y, Y, W, H)) for y in ys]+[(q*(X+.02), Y, W-.02), (q*(X+.02), -Y, W-.02)], (-q, 0, 0), .16)
+        boarded(M, R, a, b, .0, lambda c: arch(-Y+c, Y, W, H)-.02, (-q, 0), S=TARRED, gaps=gp, col=(.55, .9))
+    p = lambda y, z, o: np.array([-X+o, wy+y, z])
+    _poly(M, PANE, [p(-.42, 1.06, -.10), p(.42, 1.06, -.10), p(.42, 1.94, -.10), p(-.42, 1.94, -.10)], (1, 0, 0), 1., [(0, 0), (1, 0), (1, 1), (0, 1)])
+    for z in (1.0, 2.0):
+        craft.member(M, p(-.62, z, .04), p(.62, z, .04), .26, .12, TARRED, "beam0", col=.95, arris=.012)
+    for y in (-.48, .48):
+        craft.member(M, p(y, 1.0, .04), p(y, 2.0, .04), .11, .22, TARRED, "beam1", up=(1, 0, 0), col=.95, arris=.012)
+    doorway(M, R, H_DOOR, Y)
+    xs = vault(M, R, X, Y, W, H, "board", 1.0, col=.7)
+    # the spine under the roof, and posts in three swellings, as outside
+    craft.member(M, (-X, 0, W+H-.16), (X, 0, W+H-.16), .20, .24, TARRED, "beam0", col=.95, arris=.03)
+    for x in (-X+.12, X-.12):
+        for y in (-Y+.12, Y-.12):
+            craft.member(M, (x, y, 0), (x, y, W), .19, .19, TARRED, "beam0", col=.95, arris=.02)
+            M.solid((x, y, W/2), (.2, .2, W))
+            for z in (.45, 1.25, 2.1):
+                craft.turned(M, (x, y, z-.07), (0, 0, 1), [(0, .12), (.04, .155), (.10, .155), (.14, .12)], TARRED, "beam1", 8)
+    craft.bent(M, curve([(0, -Y+.05, W), (0, 0, W+.20), (0, Y-.05, W)], 4), .18, .22, TARRED, "beam1", arris=.02, col=.9)
+    # his stove: a belly of clay on a slab, its pipe up through the roof
+    x, y = STOVE
+    ring = [(x+.62*math.cos(t)*(1+.05*math.sin(3*t)), y+.60*math.sin(t)*(1+.05*math.cos(2*t)), .07) for t in np.linspace(0, math.tau, 12)[:-1]]
+    _poly(M, WALL, ring, (0, 0, 1), .85)
+    for a, b in zip(ring, ring[1:]+ring[:1]):
+        a, b = np.array(a), np.array(b)
+        q = [a-[0, 0, .08], b-[0, 0, .08], b, a]
+        M.quad(WALL, *q, None, .55)
+    prof = [(.30, .06), (.42, .22), (.46, .45), (.42, .70), (.28, .95), (.17, 1.10), (.14, 1.4), (.125, 2.6), (.12, 3.9)]
+    A = np.linspace(0, math.tau, 17)
+    G = np.array([[(x+r*(1+.03*math.sin(3*a+h*4))*math.cos(a), y+r*(1+.03*math.sin(2*a+h*3))*math.sin(a), h) for a in A] for r, h in prof])
+    G[:, -1] = G[:, 0]
+    clay = np.array((.56, .36, .25))
+    M.grid(FLOOR, G, np.array([[(a*.12, h*.3) for a in A] for r, h in prof]), np.array([.5, .8, 1., 1., .9, .7, .8, .7, .4])[:, None, None]*clay*np.ones((1, 17, 1)), True)
+    for z in (.70, 1.10):
+        r = float(np.interp(z, [h for _, h in prof], [r for r, _ in prof]))
+        hoist.ring(M, (x, y, z), (0, 0, 1), r+.012, .012, .035, RUST, "strap", n=16)
+    d = np.array([-1., -.15, 0])/np.hypot(1, .15)          # its mouth, to the room
+    s = np.array([-d[1], d[0], 0])
+    c = np.array([x, y, .36])+d*.462
+    e = [c+s*(.155*math.cos(t))+np.array([0, 0, .145*math.sin(t)]) for t in np.linspace(0, math.tau, 13)[:-1]]
+    _poly(M, TAR, e, d, (.02, .014, .01), [(.01, .9)]*12 if False else [(.05+.04*math.cos(t), .92+.02*math.sin(t)) for t in np.linspace(0, math.tau, 13)[:-1]])
+    craft.rope(M, [q+d*.012 for q in (*e, e[0])], .028, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", sides=6, col=(.42, .27, .19), tail=False)
+    M.solid((x, y, .5), (.86, .86, 1.0))
+    M.solid((x, y, .035), (1.2, 1.16, .07))
+    FIRES.setdefault("Hut", []).append(dict(id="stove", kind="shut", at=[round(float(v), 3) for v in c], light=False, why="a slit of glow only"))
+    # built along the south wall: his board under the window's light and a shelf over it, all of one plank
+    board(M, (-X+.02, -Y+.30, .76), (-.55, -Y+.30, .76), .56, .06, R, S=TARRED, col=.95)
+    for x in (-X+.35, -1.7, -.75):
+        craft.member(M, (x, -Y+.04, .30), (x, -Y+.50, .72), .08, .10, TARRED, "beam1", up=(1, 0, 0), col=.8)
+    M.solid((-X/2-.28, -Y+.30, .76), (X-.55, .56, .07))
+    board(M, (-X+.10, -Y+.16, 1.62), (-.70, -Y+.16, 1.62), .26, .04, R, S=TARRED, col=.9)
+    for x in (-X+.35, -.95):
+        craft.member(M, (x, -Y+.03, 1.36), (x, -Y+.25, 1.59), .05, .06, TARRED, "edge", up=(1, 0, 0), col=.8)
+    # a rail of pegs by the door, and the hook where the key hangs, by itself
+    craft.member(M, (.20, Y-.055, 1.68), (2.2, Y-.055, 1.68), .10, .05, TARRED, "board1", up=(0, 1, 0), col=.95) if False else board(M, (.05, Y-.06, 1.68), (2.2, Y-.06, 1.68), .12, .04, R, S=TARRED, col=.95, up=(0, -1, 0))
+    for x in np.arange(.25, 2.15, .30):
+        craft.pin(M, (x, Y-.05, 1.67), (x, Y-.21, 1.72), .016, O, "end", sides=6, heads=(False, True))
+    hoist.hook(M, (-2.15, Y-.10, 1.58), .035, .008, FE, "bar")
+    # one crab's shell plate over the bed's head, salt on its edge
+    q = np.array([X-.10, -1.05, 1.72])
+    A = np.linspace(0, math.tau, 19)
+    G = np.array([[q+np.array([-.20*math.cos(k*math.pi/2)-.0, .52*math.sin(k*math.pi/2)*math.cos(a)*(1+.05*math.cos(9*a)), .36*math.sin(k*math.pi/2)*math.sin(a)*(1+.06*math.cos(7*a))]) for a in A] for k in (.02, .4, .75, 1.)])
+    G[:, -1] = G[:, 0]
+    f = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[0] > 0
+    M.grid(FLOOR, G, np.array([[(a*.1, k*.2) for a in A] for k in range(4)]), np.array([1., .85, .7, 1.25])[:, None, None]*np.array((.50, .28, .20))*np.ones((1, 19, 1)), True, flip=bool(f))
+    return M
+
+
+# ---- the shed ---------------------------------------------------------------------------------------------------------------------------------------------
+
+S_X, S_Y, S_WALL, S_HIGH = SH["x"]-.10, SH["y"]-.10, 2.12, 1.35
+S_DOOR = (-1, DOORS["Shed"][0], SW, SHH-.04)
+MATS = [(-3.45, 1.35), (-2.05, 1.35), (-.65, 1.35), (.75, 1.35), (2.15, 1.35), (3.45, 1.35)]          # where the six lie, their heads to the back wall
+
+
+def shed():
+    """Reed and poles, a floor of earth, no window. Six hollows in old reed show where six lie, close, their heads to the back."""
+    M = mesh.Mesh()
+    R, g = rand("shed inside"), np.random.default_rng(43)
+    X, Y, W, H = S_X, S_Y, S_WALL, S_HIGH
+    earth(M, X, Y, EARTH*(.80, .80, .82), .02, [(1.2, -1.6, 1.4, .5), (0, -.7, 2.5, .25)])
+    a, b = ROW["reed"]
+    for p, q, o, gap in (((-X, -Y), (X, -Y), (0, 1), (S_DOOR[1]+X-SW/2-.14, S_DOOR[1]+X+SW/2+.14)), ((X, Y), (-X, Y), (0, -1), None), ((X, -Y), (X, Y), (-1, 0), None), ((-X, Y), (-X, -Y), (1, 0), None)):
+        p, q, o = np.array(p), np.array(q), np.array(o)
+        L = np.linalg.norm(q-p)
+        d = (q-p)/L
+        ends_ = abs(o[0]) > 0
+        for s0, s1 in [(0, L)] if gap is None else [(0, gap[0]), (gap[1], L)]:
+            n = max(2, round((s1-s0)/.42))
+            S = np.linspace(s0, s1, n+1)
+            top = (lambda s: arch((p+d*s)[1], Y, W, H)) if ends_ else (lambda s: W+.02)
+            hs = [0, .6, 1.2, 1.8, 2.4, 3.0, 3.6]
+            for h, (z0, z1) in enumerate(zip(hs, hs[1:])):
+                if z0 > max(top(s) for s in S):
+                    break
+                G = np.array([[(*(p+d*s+o*(u+.02*math.sin(s*5+h))), min(z+.02*math.sin(s*4+h), top(s)+.03)) for s in S] for z, u in ((z0-.02, .05+.012*(h % 2)), (z1, .02))])
+                UV = np.array([[(z/2.+h*.37, 1-(a+.004+(b-a-.008)*((i+h) % 2))) for i in range(len(S))] for z in (z0, z1)])
+                c = np.array([[k*(1+.10*math.sin(s*3+h)) for s in S] for k in ((.42 if h == 0 else .62), .78)])[..., None]*np.array((1., .93, .84))
+                k_ = len(S)//2
+                f = np.cross(G[0, k_]-G[0, k_-1], G[1, k_]-G[0, k_]) @ np.r_[o, 0] < 0
+                M.grid(FIBRE, G, UV, c, True, flip=bool(f))
+            for z in (.45, 1.05, 1.68):
+                tube(M, OLD, [np.array([*(p+d*s+o*.085), z+.015*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, 4)], .028, 5, .65)
+                for s in np.linspace(s0+.3, s1-.3, max(2, round((s1-s0)/.95))):
+                    craft.turns(M, (*(p+d*s+o*.07), z), (*d, 0), .10, .12, 2, .010, ROPE)
+        for s in np.linspace(0, L, round(L/2.1)+1)[:-1]:
+            if gap and gap[0]-.1 < s < gap[1]+.1:
+                continue
+            f = p+d*s+o*.12+d*(.12 if s == 0 else 0)
+            zt = arch(f[1], Y, W, H) if ends_ else W+.05
+            tube(M, OLD, [np.array([*f, -.1]), np.array([*(f+d*R.uniform(-.04, .04)), zt/2]), np.array([*f, zt])], [.075, .068, .06], 7, R.uniform(.6, .8))
+        if gap is None:
+            m = (p+q)/2-o*.1
+            M.solid((*m, 1.6), (abs(d[0])*L+.2, abs(d[1])*L+.2, 3.4))
+        else:
+            for s0, s1 in ((0, gap[0]), (gap[1], L)):
+                M.solid((*(p+d*(s0+s1)/2-o*.1), 1.3), (s1-s0, .2, 2.8))
+    doorway(M, R, S_DOOR, Y, S=O)
+    vault(M, R, X, Y, W, H, "reed", 1.7, ribs=O, col=.55)
+    for x in (-1.45, 1.45):                                # two poles in the middle, polished at the height of a hand
+        P = [np.array([x, .05, -.1]), np.array([x+.03, .0, 1.2]), np.array([x, 0, arch(0, Y, W, H)-.10])]
+        tube(M, OLD, P, [.085, .078, .07], 8, [.6, 1., .6])
+        M.solid((x, 0, 1.6), (.17, .17, 3.2))
+        for z in (1.72, 1.80):
+            craft.pin(M, (x-.17, 0, z), (x+.17, 0, z+.02), .018, O, "end", sides=6)
+        lamp_ = None
+    craft.rope(M, [np.array([-1.45, 0, 1.95]), np.array([-.7, 0, 1.86]), np.array([0, 0, 1.83]), np.array([.7, 0, 1.86]), np.array([1.45, 0, 1.95])], .012, ROPE)
+    # old reed under each of the six, trodden to the shape of who lies there, and a sill of split logs at their feet
+    for i, (x, y) in enumerate(MATS):
+        for k in range(26):
+            u, v = R.gauss(0, .30), R.uniform(-.98, .98)
+            r = R.uniform(.25, .5)
+            t = R.uniform(-.7, .7)+(math.pi/2 if R.random() < .4 else 0)
+            p, q = np.array([x+u-r*math.cos(t), y+v-r*math.sin(t), .015+.05*R.random()]), np.array([x+u+r*math.cos(t), y+v+r*math.sin(t), .015+.04*R.random()])
+            p[:2], q[:2] = np.clip(p[:2], (x-.60, y-1.03), (x+.60, min(y+1.08, Y-.08))), np.clip(q[:2], (x-.60, y-1.03), (x+.60, min(y+1.08, Y-.08)))
+            n = np.array([-(q-p)[1], (q-p)[0], 0])
+            n = n/max(np.linalg.norm(n), 1e-6)*R.uniform(.05, .10)
+            c = R.uniform(.55, .95)
+            v0 = 1-(a+R.uniform(.01, (b-a)*.6))
+            e = [p-n, q-n, q+n, p+n]
+            uv = [(0, v0-.05), (r, v0-.05), (r, v0), (0, v0)]
+            if np.cross(e[1]-e[0], e[2]-e[0])[2] < 0:
+                e, uv = e[::-1], uv[::-1]
+            M.quad(FIBRE, *e, uv, (c, c*.94, c*.80))
+        bed = [(x+.60*math.copysign(abs(math.cos(t))**.5, math.cos(t)), y+1.04*math.copysign(abs(math.sin(t))**.5, math.sin(t)), .012) for t in np.linspace(0, math.tau, 17)[:-1]]
+        _poly(M, FIBRE, bed, (0, 0, 1), (.46, .42, .33), [(q[1]/2., 1-(a+.01+(b-a-.02)*(q[0]-x+.62)/1.24)) for q in bed])
+    for x0, x1 in ((-4.0, -1.35), (-1.25, 1.35), (1.45, 4.0)):
+        tube(M, OLD, [np.array([x0, .21, .055]), np.array([(x0+x1)/2, .20, .07]), np.array([x1, .21, .055])], .07, 7, .75, cap=True)
+    # one lamp that is theirs: a lump of salt on the sill by the door, burning whatever drips from the pan-house lamps
+    import mine
+    n = len(mine.LAMPS)
+    mine.lamp(M, g, (-.35, -Y+.42, .47))
+    p = mine.LAMPS.pop()
+    stone(M, (-.35, -Y+.42, .20), (.42, .40, .52), R, .8)
+    M.solid((-.35, -Y+.42, .23), (.42, .40, .47))
+    FIRES.setdefault("Shed", []).append(dict(id="lamp", kind="candle", at=[round(float(v), 3) for v in p], light=True, shadow=True, fixture="built in"))
+    return M
+
+
+LEAF = dict(PanHouse=("PanHouseDoor", P_DOOR, P_Y), Hut=("HutDoor", H_DOOR, H_Y), Shed=("ShedDoor", S_DOOR, S_Y))
+MAKE = dict(PanHouse=pan_house, Hut=hut, Shed=shed)
+VIEWS = dict(
+    PanHouse=dict(pans=((8.0, -2.9, 1.9), (-3.5, .6, 1.1), 17), pans2=((-3.2, 2.75, 1.75), (5., -.6, 1.2), 16), loft=((-6.05, -1.9, 4.15), (-8.7, 1.6, 2.9), 14), overpans=((-6.1, -.3, 4.0), (4., .4, .9), 17), door=((2.0, -2.6, 1.8), (8.4, -1.6, 1.1), 15)),
+    Hut=dict(room=((2.45, -1.75, 1.85), (-2.0, .6, 1.1), 15), stove=((-2.45, -1.0, 1.8), (2.2, .4, 1.1), 15)),
+    Shed=dict(shed_in=((3.7, -2.05, 1.75), (-2.4, 1.0, .7), 15), shed_door=((-3.6, .0, 1.7), (1.8, -1.9, 1.1), 15)))
+DAY = (.86, .93, 1.)
+LIGHTS = dict(
+    PanHouse=[dict(id="vents", at=(-1.5, -3.0, 1.9), colour=DAY, watts=260., soft=.5, radius=7., shadow=False, fixture="the day through the front vents"), dict(id="vents-east", at=(6.6, 2.9, 1.8), colour=DAY, watts=220., soft=.5, radius=6., shadow=False, fixture="the day through the east vents")],
+    Hut=[dict(id="window", at=(-2.3, -.35, 1.6), colour=(1., .93, .80), watts=260., soft=.4, radius=6., shadow=True, fixture="the day in the window")],
+    Shed=[dict(id="chinks", at=(-2.6, -.6, 1.9), colour=DAY, watts=110., soft=.8, radius=7., shadow=False, fixture="what comes through the reed")])
+AMBIENT = dict(PanHouse=((.27, .235, .20), (.20, .175, .15), (.24, .21, .18)), Hut=((.30, .265, .22), (.21, .19, .165), (.27, .235, .20)), Shed=((.20, .195, .175), (.14, .135, .12), (.18, .175, .155)))
+
+
+def models(room):
+    sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in ("rooms", "mine", "salt", "stock", "yard", "land"))).hexdigest()
+    f = HERE/"draft"/"maps"/f"room-{room}.pkl"
+    if f.exists():
+        s, q = pickle.loads(f.read_bytes())
+        if s == sig:
+            return q
+    import yard
+    k, door, _ = LEAF[room]
+    FIRES.pop(room, None)
+    P = {room+"Inside": MAKE[room](), k: yard.pieces_leaf(k)}
+    q = dict(parts={n: (m.parts, m.boxes, m.hulls) for n, m in P.items()}, fires=FIRES[room])
+    f.write_bytes(pickle.dumps((sig, q)))
+    return q
+
+
+def meshes(room):
+    out = {}
+    for k, (a, b, c) in models(room)["parts"].items():
+        m = out[k] = mesh.Mesh()
+        m.parts, m.boxes, m.hulls = a, b, c
+    return out
+
+
+def placed(room):
+    k, (side, x, w, h), Y = LEAF[room]
+    return [(room+"Inside", 0., 0., 0., 0.), (k, x+side*-w/2, side*(Y+.03), 0. if side > 0 else math.pi, 0.)]
+
+
+def scene(room):
+    from lite import fire
+    q = models(room)
+    lights = LIGHTS[room]+[dict(at=l["at"], colour=(1., .52, .22) if l["kind"] != "candle" else (1., .62, .30), watts=(200. if l["kind"] != "candle" else 95.), soft=.10, radius=l["radius"]) for l in fire.lights(q["fires"])]
+    if room == "Hut":
+        lights.append(dict(at=(1.05, .45, .42), colour=(1., .42, .15), watts=60., soft=.08))
+    return dict(pieces={k: m.merged() for k, m in meshes(room).items()}, placed=placed(room), fires=q["fires"], lights=lights, ambient=AMBIENT[room], views=VIEWS[room], haze=0., exposure=1.0)
+
+
+if __name__ == "__main__":
+    for r in MAKE:
+        for k, m in meshes(r).items():
+            print(r, k, m.count, m.bounds()[0].round(2), m.bounds()[1].round(2))

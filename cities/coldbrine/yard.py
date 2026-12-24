@@ -760,6 +760,10 @@ def pieces():
     return dict(PanHouse=pan_house(), Headframe=headframe(), Hut=hut(), Shed=shed(), CookFire=cook_fire(), PanHouseDoor=leaf(DW, DH, T, seed=1), HutDoor=leaf(HW, HH, T, seed=2), ShedDoor=leaf(SW, SHH, O, "shed", seed=3), ShedBar=shed_bar())
 
 
+def pieces_leaf(k):
+    return dict(PanHouseDoor=lambda: leaf(DW, DH, T, seed=1), HutDoor=lambda: leaf(HW, HH, T, seed=2), ShedDoor=lambda: leaf(SW, SHH, O, "shed", seed=3))[k]()
+
+
 def leaves():
     """Each leaf in its frame: (piece, building, x, y, turn, z) in the building's metres. A leaf's x runs from its hinge and its +y looks out."""
     a, b, c = DOORS["PanHouse"], DOORS["Hut"], DOORS["Shed"]
