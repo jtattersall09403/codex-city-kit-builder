@@ -252,7 +252,7 @@ def shingles(m, surface, stock, course=.34, wide=.30, thick=.034, col=1., seed=0
         if under:
             k, V = max(1, round(L/1.4)), (stock.v('board1', .05), stock.v('board1', .95))
             for j in range(k):
-                q = [S(u, d)-normal(u, max(d, .01))*.02 for u, d in ((j/k, d0), (j/k, D[c+1]), ((j+1)/k, D[c+1]), ((j+1)/k, d0))]
+                q = [S(u, d)-normal(u, max(d, .01))*.02 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
                 for w in (-1, 1):                               # the boards beneath: dark between two shingles, and a ceiling from below
                     craft._quad(m, stock.mat, [p+w*.004*normal((j+.5)/k, (d0+d1)/2) for p in q], [(j*.7, V[0]), (j*.7, V[1]), (j*.7+.7, V[1]), (j*.7+.7, V[0])], (.42 if w < 0 else .2)*col, [w*normal((j+.5)/k, (d0+d1)/2)]*4)
 
