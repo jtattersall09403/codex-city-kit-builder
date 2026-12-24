@@ -34,9 +34,9 @@ def mesa_cap(P, N, i):
 
 
 MESA = Kind('rocks-mesa', 'Mesa', stack=True, crag=dict(setback=.6, block=.26, wear=.08, joints=(.9, 2.4), beds=(.35, 1.2), stagger=.45, proud=.34, crack=(.08, .4), seam=(.07, .13), chip=.26), out=1.0, thick=1.9, cap_tint=mesa_cap, grit=(1.05, .98, .84), tint=mesa_tint,
-            cliff=Country('mesa', seed=3, beds=(.45, 3.), proud=.2, joints=(1., 3.8), setback=.45, block=.13, stagger=.2, crack=(.07, .3), seam=(.06, .1), wear=.05, lean=.045, foot=(.45, .9), turf=(1.15, 1.02, .72)),
-            bank=Country('mesa', seed=4, beds=(.3, 1.), proud=.17, joints=(1.1, 3.), setback=.26, block=.11, stagger=.35, crack=(.06, .22), seam=(.05, .10), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
-            cap=Country('mesa', seed=5, beds=(.35, .8), proud=.10, joints=(1.2, 3.), setback=.22, block=.08, stagger=.3, crack=(.07, .3), seam=(.05, .08), wear=.05, lean=.0, foot=(0, 1), chip=.16, sway=.25, slant=.2, top=.08, turf=(1.15, 1.02, .72)),
+            cliff=Country('mesa', seed=3, start=.6875, beds=(.4, 2.1), proud=.26, joints=(1., 3.2), setback=.5, block=.19, stagger=.2, crack=(.07, .3), seam=(.06, .1), wear=.05, lean=.045, foot=(.45, .9), turf=(1.15, 1.02, .72)),
+            bank=Country('mesa', seed=4, start=.6875, beds=(.28, .8), proud=.24, joints=(.7, 2.), setback=.42, block=.20, stagger=.4, crack=(.07, .34), seam=(.06, .13), wear=.06, rough=(.06, .8), chip=.24, sway=.3, lean=.16, foot=(.5, .5), turf=(1.15, 1.02, .72)),
+            cap=Country('mesa', seed=5, start=.6875, beds=(.35, .8), proud=.10, joints=(1.2, 3.), setback=.22, block=.08, stagger=.3, crack=(.07, .3), seam=(.05, .08), wear=.05, lean=.0, foot=(0, 1), chip=.16, sway=.25, slant=.2, top=.08, turf=(1.15, 1.02, .72)),
             talus=dict(worn=.06, sides=6))
 MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp=((.30, .24, .17), (.66, .60, .48), (.82, .78, .67)), beds=6, bed=.5, metres=8., runs=.25, run=(.24, .19, .13), dust=.35, contrast=.52, hide=((.85, .32, .13), (.172, .90, .075)), seed=4, depth=.35)
 
@@ -105,7 +105,7 @@ def drift(K, seed, length=5.):
 
 
 MUD = Kind('banks-mud', 'Mud', has=('bank', 'made', 'way'), heights=(('04', .4), ('08', .8), ('15', 1.5)), skip=('Laid15',), tint=mud_tint, grit=(.40, .27, .21), rubble='rubble', grow=mud_grow, fringe=.8, roots=(3.2, .9, .03), earth=(.62, .56, .55),
-           cliff=Country('mud', seed=11), cap=Country('mud', seed=11), bank=Country('mud', seed=12, beds=(.14, .42), proud=.05, joints=(1.2, 3.4), setback=.06, block=.015, stagger=.9, tilt=.05, crack=(.10, .06), seam=(.05, .03), wear=.13, rough=(.03, 1.4), chip=.0, sway=.55, slant=.6, lean=-.10, foot=(1.15, .34), top=.07, turf=(.62, .78, .48)),
+           cliff=Country('mud', seed=11), cap=Country('mud', seed=11), bank=Country('mud', seed=12, start=0.75, beds=(.14, .42), proud=.05, joints=(1.2, 3.4), setback=.06, block=.015, stagger=.9, tilt=.05, crack=(.10, .06), seam=(.05, .03), wear=.13, rough=(.03, 1.4), chip=.0, sway=.55, slant=.6, lean=-.10, foot=(1.15, .34), top=.07, turf=(.62, .78, .48)),
            extra=dict(Slick=slick, SlickSmall=lambda K, s: slick(K, s, 4., 3.2, .22), Stranded=stranded, StrandedLow=lambda K, s: stranded(K, s, 1.9, .9), Drift=drift))
 MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.036, .022, .015), (.150, .092, .063), (.25, .172, .125)), contrast=.42, beds=9, bed=.35, runs=.15, run=(.09, .055, .04), shine=.6, metres=8., seed=11, depth=.26)
 
@@ -167,9 +167,9 @@ def coast_landmark():
 
 
 COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.27, .30, .285), grow=coast_grow, shape=coast_shape, out=.12, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
-             cliff=Country('coast', seed=21, beds=(1.6, 5.5), proud=.10, joints=(.6, 2.6), setback=.66, block=.20, stagger=.45, tilt=.16, crack=(.09, .42), seam=(.04, .06), wear=.05, rough=(.10, 1.3), slant=1.1, chip=.34, sway=1.15, lean=.07, foot=(1.0, .7), notch=(1.15, .5, .30), top=.16, turf=(.80, .86, .60)),
-             bank=Country('coast', seed=22, beds=(.3, .9), proud=.14, joints=(.5, 1.6), setback=.30, block=.10, stagger=.3, tilt=.1, crack=(.07, .2), wear=.05, rough=(.06, .8), chip=.2, sway=.4, lean=.32, foot=(.7, .5), top=.12, turf=(.80, .86, .60)),
-             cap=Country('coast', seed=23, beds=(.4, 1.), proud=.10, joints=(.8, 2.), setback=.30, block=.10, crack=(.08, .3), wear=.05, chip=.2, sway=.3, lean=.05, foot=(0, 1), top=.12, turf=(.80, .86, .60)),
+             cliff=Country('coast', seed=21, start=0.703, beds=(1.6, 5.5), proud=.10, joints=(.6, 2.6), setback=.66, block=.20, stagger=.45, tilt=.16, crack=(.09, .42), seam=(.04, .06), wear=.05, rough=(.10, 1.3), slant=1.1, chip=.34, sway=1.15, lean=.07, foot=(1.0, .7), notch=(1.15, .5, .30), top=.16, turf=(.80, .86, .60)),
+             bank=Country('coast', seed=22, start=0.703, beds=(.3, .9), proud=.14, joints=(.5, 1.6), setback=.30, block=.10, stagger=.3, tilt=.1, crack=(.07, .2), wear=.05, rough=(.06, .8), chip=.2, sway=.4, lean=.32, foot=(.7, .5), top=.12, turf=(.80, .86, .60)),
+             cap=Country('coast', seed=23, start=0.703, beds=(.4, 1.), proud=.10, joints=(.8, 2.), setback=.30, block=.10, crack=(.08, .3), wear=.05, chip=.2, sway=.3, lean=.05, foot=(0, 1), top=.12, turf=(.80, .86, .60)),
              extra=dict(SeaLedge=ledge_shelf, Shingle=shingle, Pillars=pillars, Arch=lambda K, s: arch(K, s, 8., 7.5, 2.2, 2.6)))
 COAST_FACE = Face(scans=(('dark_rock_02', 1.), ('rock_face_03', .5)), ramp=((.020, .024, .022), (.098, .112, .102), (.215, .235, .210)), contrast=.95, beds=4, bed=.4, runs=.3, run=(.05, .055, .05), lichen=(((.26, .25, .17), .16, 9),), shine=.3, metres=8., seed=21, depth=.6)
 
@@ -241,9 +241,9 @@ def river_landmark():
 
 
 RIVER = Kind('banks-river', 'River', tint=river_tint, bank_tint=soil_tint, rubble='pebble', grit=(.34, .335, .31), grow=None, roots=(2.4, 1.1, .026), out=.3, fringe=1., limit=1180, talus=dict(worn=.22, sides=9, square=.5),
-             cliff=Country('river', seed=31, row=(.32, 1.), beds=(.5, 2.4), proud=.50, joints=(1.6, 4.6), setback=.75, block=.26, stagger=.7, tilt=.12, crack=(.12, .34), seam=(.10, .26), wear=.17, rough=(.10, 1.6), chip=.34, sway=1.2, slant=.9, lean=.12, foot=(.7, .7), top=.14, turf=(.72, .92, .50)),
-             bank=Country('river', seed=32, row=(0., .32), beds=(.12, .42), proud=.11, joints=(.7, 2.2), setback=.14, block=.06, stagger=1., tilt=.05, crack=(.05, .09), seam=(.05, .06), wear=.06, rough=(.045, .8), chip=.12, sway=.6, lean=-.16, foot=(1.05, .40), top=.08, turf=(.72, .92, .50)),
-             cap=Country('river', seed=33, row=(.32, 1.), beds=(.3, .8), proud=.12, joints=(1., 3.), setback=.2, block=.08, wear=.12, chip=.14, sway=.3, lean=0., foot=(0, 1), top=.10, turf=(.72, .92, .50)),
+             cliff=Country('river', seed=31, start=0.4375, row=(.32, 1.), beds=(.5, 2.4), proud=.50, joints=(1.6, 4.6), setback=.75, block=.26, stagger=.7, tilt=.12, crack=(.12, .34), seam=(.10, .26), wear=.17, rough=(.10, 1.6), chip=.34, sway=1.2, slant=.9, lean=.12, foot=(.7, .7), top=.14, turf=(.72, .92, .50)),
+             bank=Country('river', seed=32, start=0.4375, row=(0., .32), beds=(.12, .42), proud=.11, joints=(.7, 2.2), setback=.14, block=.06, stagger=1., tilt=.05, crack=(.05, .09), seam=(.05, .06), wear=.06, rough=(.045, .8), chip=.12, sway=.6, lean=-.16, foot=(1.05, .40), top=.08, turf=(.72, .92, .50)),
+             cap=Country('river', seed=33, start=0.4375, row=(.32, 1.), beds=(.3, .8), proud=.12, joints=(1., 3.), setback=.2, block=.08, wear=.12, chip=.14, sway=.3, lean=0., foot=(0, 1), top=.10, turf=(.72, .92, .50)),
              extra=dict(PointBar=point_bar, PointBarSmall=lambda K, s: point_bar(K, s, 5., 3., .3), Ford=ford, Plunge=plunge, Sod=sod))
 
 
@@ -335,9 +335,9 @@ def root_landmark():
 
 
 ROOT_ = Kind('rocks-root-bank', 'Root', tint=root_tint, rubble='rubble', grit=(.24, .27, .17), grow=root_grow, fringe=1., talus=dict(worn=.16, sides=8, square=.6), limit=1080,
-             cliff=Country('root', seed=41, beds=(.5, 1.8), proud=.26, joints=(1.2, 3.6), setback=.42, block=.12, stagger=.6, crack=(.10, .28), seam=(.08, .14), wear=.10, rough=(.07, 1.1), chip=.22, sway=.6, lean=.08, foot=(.8, .8), top=.16, turf=(.46, .62, .42), area=6.5),
-             bank=Country('root', seed=42, beds=(.3, .8), proud=.12, joints=(.8, 2.4), setback=.22, block=.06, stagger=.9, crack=(.07, .14), seam=(.06, .07), wear=.11, rough=(.07, .8), chip=.14, sway=.5, lean=.10, foot=(.7, .5), top=.12, turf=(.46, .62, .42)),
-             cap=Country('root', seed=43, beds=(.3, .8), proud=.12, joints=(1., 2.6), setback=.24, block=.08, wear=.10, chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(.46, .62, .42)), out=.2, extra=dict(RootArch=root_arch))
+             cliff=Country('root', seed=41, start=0.344, beds=(.5, 1.8), proud=.26, joints=(1.2, 3.6), setback=.42, block=.12, stagger=.6, crack=(.10, .28), seam=(.08, .14), wear=.10, rough=(.07, 1.1), chip=.22, sway=.6, lean=.08, foot=(.8, .8), top=.16, turf=(.46, .62, .42), area=6.5),
+             bank=Country('root', seed=42, start=0.344, beds=(.3, .8), proud=.12, joints=(.8, 2.4), setback=.22, block=.06, stagger=.9, crack=(.07, .14), seam=(.06, .07), wear=.11, rough=(.07, .8), chip=.14, sway=.5, lean=.10, foot=(.7, .5), top=.12, turf=(.46, .62, .42)),
+             cap=Country('root', seed=43, start=0.344, beds=(.3, .8), proud=.12, joints=(1., 2.6), setback=.24, block=.08, wear=.10, chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(.46, .62, .42)), out=.2, extra=dict(RootArch=root_arch))
 ROOT_FACE = Face(scans=(('rock_wall_02', 1.), ('mossy_rock', .45)), ramp=((.014, .017, .012), (.082, .090, .066), (.19, .20, .155)), contrast=.95, beds=5, bed=.45, runs=.45, run=(.028, .032, .022), lichen=(((.050, .076, .026), .34, 5), ((.17, .20, .12), .12, 14)), shine=.42, metres=8., seed=41, depth=.7)
 
 
@@ -383,9 +383,9 @@ def clay_landmark():
 
 _clay = dict(proud=.06, joints=(3., 7.), setback=.12, crack=(.06, .02), block=.0, stagger=0., slant=.35, chip=.0, seam=(.05, .05), wear=.07)
 CLAY = Kind('rocks-red-clay', 'Clay', tint=clay_tint, rubble='rubble', shape=clay_shape, grit=(.52, .215, .135), fringe=.6, talus=dict(worn=.20, sides=7, square=.6), skip=('Laid15',),
-            cliff=Country('clay', seed=51, beds=(.5, 1.7), flute=.62, hard=((1.75, .22, .16), (4.3, .26, .22), (7.4, .30, .24)), lean=.24, foot=(1.5, 1.2), rough=(.06, .8), sway=.8, top=.22, turf=(1.0, .92, .46), **_clay),
-            bank=Country('clay', seed=52, beds=(.3, .8), flute=.26, hard=((1.02, .16, .10),), lean=.26, foot=(.7, .5), rough=(.05, .6), sway=.5, top=.12, turf=(1.0, .92, .46), **{**_clay, 'joints': (.7, 1.6), 'setback': .2}),
-            cap=Country('clay', seed=53, beds=(.3, .6), joints=(2., 4.6), setback=.18, block=.03, crack=(.08, .06), wear=.06, rough=(.05, .8), chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(1.0, .92, .46)),
+            cliff=Country('clay', seed=51, start=0.3125, beds=(.5, 1.7), flute=.62, hard=((1.75, .22, .16), (4.3, .26, .22), (7.4, .30, .24)), lean=.24, foot=(1.5, 1.2), rough=(.06, .8), sway=.8, top=.22, turf=(1.0, .92, .46), **_clay),
+            bank=Country('clay', seed=52, start=0.3125, beds=(.3, .8), flute=.26, hard=((1.02, .16, .10),), lean=.26, foot=(.7, .5), rough=(.05, .6), sway=.5, top=.12, turf=(1.0, .92, .46), **{**_clay, 'joints': (.7, 1.6), 'setback': .2}),
+            cap=Country('clay', seed=53, start=0.3125, beds=(.3, .6), joints=(2., 4.6), setback=.18, block=.03, crack=(.08, .06), wear=.06, rough=(.05, .8), chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(1.0, .92, .46)),
             extra=dict(Slump=slump, Mound=mound, Pinnacles=pinnacles, ClayArch=lambda K, s: arch(K, s, 6., 6., 1.9, 3., cell=2.6, C=replace(K.cliff, proud=.12), cover=True)))
 CLAY_FACE = Face(scans=(('excavated_soil_wall', 1.), ('brown_mud', .55)), ramp=((.085, .030, .018), (.265, .105, .060), (.375, .178, .105)), contrast=.62, beds=8, bed=.16, bands=(((.20, .065, .040), .20), ((.31, .155, .095), .10)), runs=.45, run=(.20, .075, .042), dust=.04, shine=.10, metres=8., seed=51, depth=.75)
 
@@ -421,9 +421,9 @@ def ridge_landmark():
 
 _ridge = dict(joints=(.8, 2.8), tilt=.10, slant=1.3, chip=.24, wear=.045, turf=(1.02, .98, .62))
 RIDGE = Kind('rocks-ridge', 'Ridge', tint=ridge_tint, grit=(.44, .43, .39), fringe=.7, talus=dict(worn=.07, sides=5, flat=.5),
-             cliff=Country('ridge', seed=61, beds=(.35, 1.5), proud=.32, dip=.42, setback=.42, block=.18, stagger=.7, crack=(.08, .30), seam=(.06, .14), rough=(.06, .9), sway=.6, lean=.10, foot=(.7, .8), top=.30, **_ridge),
-             bank=Country('ridge', seed=62, beds=(.2, .6), proud=.14, dip=.22, setback=.2, block=.08, stagger=.8, crack=(.06, .14), seam=(.05, .07), rough=(.05, .7), sway=.4, lean=.30, foot=(.6, .5), top=.12, **{**_ridge, 'slant': .6}),
-             cap=Country('ridge', seed=63, beds=(.25, .7), proud=.14, dip=.16, setback=.24, block=.10, stagger=.6, rough=(.05, .8), sway=.4, lean=0., foot=(0, 1), top=.14, **_ridge),
+             cliff=Country('ridge', seed=61, start=0.0625, beds=(.35, 1.5), proud=.32, dip=.42, setback=.42, block=.18, stagger=.7, crack=(.08, .30), seam=(.06, .14), rough=(.06, .9), sway=.6, lean=.10, foot=(.7, .8), top=.30, **_ridge),
+             bank=Country('ridge', seed=62, start=0.0625, beds=(.2, .6), proud=.14, dip=.22, setback=.2, block=.08, stagger=.8, crack=(.06, .14), seam=(.05, .07), rough=(.05, .7), sway=.4, lean=.30, foot=(.6, .5), top=.12, **{**_ridge, 'slant': .6}),
+             cap=Country('ridge', seed=63, start=0.0625, beds=(.25, .7), proud=.14, dip=.16, setback=.24, block=.10, stagger=.6, rough=(.05, .8), sway=.4, lean=0., foot=(0, 1), top=.14, **_ridge),
              extra=dict(Slope06=lambda K, s: slope(K, s, 6.), Slope10=slope, Tilted=tilted))
 RIDGE_FACE = Face(scans=(('cliff_side', 1.), ('marble_cliff_05', .45)), ramp=((.050, .048, .042), (.215, .212, .195), (.40, .395, .365)), contrast=.85, beds=7, bed=.5, runs=.25, run=(.10, .095, .08), lichen=(((.42, .43, .33), .26, 10), ((.36, .27, .10), .10, 16), ((.10, .105, .085), .20, 7)), shine=.12, metres=8., seed=61, depth=.5)
 

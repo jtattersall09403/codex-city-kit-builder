@@ -54,7 +54,7 @@ def fringe(K, m, g, share, col=None, deep=1.):
         w = g.uniform(.45, 1.35); w = min(w, L[-1] - x - .02)
         if g.random() < share:
             n = 5; q = np.linspace(x, x + w, n); a = at(q); e = a[-1] - a[0]; o = np.array((e[1], -e[0], 0.)); o /= max(np.linalg.norm(o), 1e-9); l = g.uniform(.24, .50) * deep * np.clip(np.sin(pi * np.linspace(.04, .96, n)) ** .7 * g.uniform(.65, 1.15, n), .12, 1); lean = g.normal(0, .10); s = g.uniform(0, 4); c = col * g.uniform(.72, 1.05); far_ = g.uniform(.00, .05)
-            if np.abs(np.diff(a[:, 2])).max() < .3: _tongue(m, a - o * .025 + (0, 0, .015), o, e / max(np.linalg.norm(e), 1e-9), l, far_, lean, s, w, c)
+            if np.abs(np.diff(a[:, 2])).max() < min(.3, .16 * w): _tongue(m, a - o * .025 + (0, 0, .015), o, e / max(np.linalg.norm(e), 1e-9), l, far_, lean, s, w, c)
         x += w * g.uniform(.45, .95)
     return m
 
@@ -131,7 +131,7 @@ def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
 
 
 def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
-    B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * 13 + 60, 130, 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, solid=.5, most=20)
+    B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * (21 if K.crag else 13) + 60, 130, 1300 if K.crag else 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, solid=.5, most=20)
     B = replace(B, lean=B.lean, foot=(B.foot[0] * min(1, high / 1.5), B.foot[1] * min(1., high / 1.5)), top=min(B.top * 1.3, .16 * high)); m = run(B, seed, length, high, turn=turn, radius=3., **{**a, **more})
     m.bare = bare
     if K.roots and high > .6: rooted(K, m, g, bare=bare)
@@ -153,7 +153,7 @@ def tufts(K, q, g, many=12.):
     m = Mesh(); T = q.turf; top = T[5:] if len(T) > 8 else T; L = float(np.linalg.norm(np.diff(top[0], axis=0), axis=1).sum()); n = len(top); far = np.linalg.norm(top - top[:1], axis=2).mean(1); far = far / max(far[-1], 1e-6); bare = getattr(q, 'bare', None); high = np.percentile(top[..., 2], 80)
     for _ in range(int(L * many)):
         j = int(g.integers(top.shape[1])); r = g.random(); f = g.uniform(0, .14) if r < .45 else g.uniform(.1, .8); p = top[int(np.abs(far - f).argmin()), j]
-        if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .5, high * .5): continue
+        if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .4, high * .8): continue
         blades(K, m, [p], g)
     return m
 
