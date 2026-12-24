@@ -802,6 +802,7 @@ def streets(city):
             K.cheek(m, p - w * .24, q - w * .24, a, b, .48, .40, down=.7)
             zz = [(0, low - .4), (E.len, low - .4), (E.len, b if up_ else a), (0, a if up_ else b)]
             face(m, E, Polygon(zz).buffer(0), -.004, foot=low)
+    way = None
     for name in T.FLATS:
         m = city.mesh.get('Street_' + name) or city.new('Street_' + name)
         own = sum(ord(c) * (i + 1) for i, c in enumerate(name))
@@ -818,8 +819,10 @@ def streets(city):
             g = box(*r)
             if name == 'Quay':
                 g = g.difference(Point(*T.RING[:2]).buffer(T.RING[2] - .3, quad_segs=6))
+            if name == 'HistSquare' and not city.lod:
+                way = way if q is not T.FLATS[name][0] else procession(m, q[4], tone); g = g.difference(way)
             m.floor('flags', g, q[4], 4., grid=0 if city.lod else .8 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
-            for t in constrained_delaunay_triangles(g).geoms:
+            for t in constrained_delaunay_triangles(box(*r) if name == 'HistSquare' else g).geoms:
                 m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
             borders(city, m, r, q[4])
     m = city.new('Beds')
@@ -1171,6 +1174,42 @@ def serpent(m, o, yaw):
 
 
 # -- rings, quay, gates, links --------------------------------------------------------------------------------------
+def procession(m, z, tone):
+    """The way everybody walks to the temple: up the street's steps, round the Hist and to the painted door, in squared slabs between two bands of worn fret that stand a thumb's height proud. The flagstones are cut out for it. Returns what they leave free."""
+    n = 40; W, F, H = 1.62, .34, .035; f0, f1 = TRIM.rows['fret']; r0, r1 = 8.6, 10.2; at = lambda t: np.array((cos(t), sin(t)))
+    disc = lambda r: Polygon([r * at(2 * pi * i / n) for i in range(n)])
+    worn = lambda x, y, z_: tuple(k_ * v for k_, v in zip((.62, .80, .74), tone(x, y, z_))); pale = lambda x, y, z_: tuple(1.06 * v for v in tone(x, y, z_))
+    v0, v1 = TRIM.rows['cap']
+
+    def side(a, b, out):                    # the edge of a raised band, from the flagstones up
+        L = np.linalg.norm(b - a) / 4; m.poly('trim', [(*a, z - .01), (*b, z - .01), (*b, z + H), (*a, z + H)], [(0, v0 + .012), (L, v0 + .012), (L, v0), (0, v0)], (*(out / np.linalg.norm(out)), 0.), .55)
+    k = round(2 * pi * r1 / 4)                                          # the fret and the courses close after a whole number of repeats
+    for i in range(n):
+        a, b = at(2 * pi * i / n), at(2 * pi * (i + 1) / n)
+        for lo, hi, mat, v in (*((u, w, 'wall', ((r1 - F - u) / 4, (r1 - F - w) / 4)) for u, w in ((r0, r0 + .30), (r0 + .30, r1 - F - .22), (r1 - F - .22, r1 - F))), (r1 - F, r1, 'trim', (f1, f0))):
+            h = z + H * (mat == 'trim'); p = [(*(a * lo), h), (*(a * hi), h), (*(b * hi), h), (*(b * lo), h)]; t = worn if mat == 'trim' else pale
+            m.poly(mat, p, [(k * i / n, v[0]), (k * i / n, v[1]), (k * (i + 1) / n, v[1]), (k * (i + 1) / n, v[0])], (0, 0, 1), np.array([t(*q) for q in p]))
+            if mat == 'trim':
+                for c, e, o, rr in ((a, b, 1, r1), (b, a, -1, lo)): side(c * rr, e * rr, o * (a + b) / 2)
+    way = [disc(r1)]
+    # from the temple's steps, and from the head of the market's stair
+    for x0, x1, y in ((-10.1 * U + 2.2 + 4 * .36, 0., T.PYR['y']), (0., 14.63, -8.25)):
+        lanes = [(x0, x1, y - W + p, y - W + q, m_) for p, q, m_ in ((0, F, 'trim'), (F, F + .22, 'wall'), (F + .22, 2 * W - F - .22, 'wall'), (2 * W - F - .22, 2 * W - F, 'wall'), (2 * W - F, 2 * W, 'trim'))]
+        for i, (a0, a1, lo, hi, mat) in enumerate(lanes):
+            h = z + H * (mat == 'trim')
+            for g in [q for j in range(8) for q in [box(a0 + (a1 - a0) * j / 8, lo, a0 + (a1 - a0) * (j + 1) / 8, hi).difference(way[0])] if q.area > 1e-4]:
+                if mat == 'trim':
+                    c = np.array(orient(g).exterior.coords)[:, :2]
+                    for a, b in zip(c, c[1:]):
+                        if abs(a[1] - b[1]) < 1e-6 or a[0] == b[0] in (x0, x1): side(a, b, np.array((b[1] - a[1], a[0] - b[0])))
+                for t in constrained_delaunay_triangles(g).geoms:
+                    p = np.array(orient(t).exterior.coords)[:3, :2]; v = (p[:, 1] - lo) / F if mat == 'trim' else (p[:, 1] - y + W - F) / 4
+                    m.poly(mat, [(*q, h) for q in p], np.column_stack((p[:, 0] / 4, v if mat == 'wall' else f0 + (f1 - f0) * (1 - v if i == 4 else v))), (0, 0, 1), np.array([(worn if mat == 'trim' else pale)(*q, z) for q in p]))
+        way.append(box(x0, y - W, x1, y + W))
+    from shapely.ops import unary_union
+    return unary_union(way)
+
+
 def hist_ring(city):
     """Four carved rings of steps round an open root bed. The tree is the game's own."""
     m = city.new('HistRing')

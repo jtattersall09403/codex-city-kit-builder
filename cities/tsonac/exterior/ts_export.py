@@ -24,7 +24,7 @@ import ts_dress, ts_yard, ts_plants
 from ts_scene import place_doors
 ROOT = B.HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'kits/core'))
-from lite import nif, dds
+from lite import nif, dds, strip
 from scipy.spatial import ConvexHull
 
 ANCHOR = np.array((127017., 145408., 0.))       # place `tsonac` in skyrim-argonia's records; the sea stands at 0
@@ -32,8 +32,10 @@ CELL, UNIT, NS = 4096, 70., 'tsonac'
 FOLDER = 'Argonia\\Tsonac'
 GROUND = ('Street_', 'Beds', 'Planters', 'Frames', 'QuayWorks')
 LOOKS = dict(rock=dict(gloss=34, spec=.5), wall=dict(gloss=38, spec=.55), wallwet=dict(gloss=60, spec=.8), trim=dict(gloss=38, spec=.55), carve=dict(gloss=38, spec=.5), months=dict(gloss=38, spec=.5), flags=dict(gloss=78, spec=1.),
-             roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), cloth=dict(gloss=12, spec=.15, solid='cloth'), hide=dict(gloss=18, spec=.2, cutout=True, solid='cloth'),
-             glow=dict(gloss=30, spec=.3, glow=1.1), lantern=dict(gloss=30, spec=.3, glow=1.3), soil=dict(gloss=18, spec=.2, solid='dirt'))
+             roof=dict(gloss=64, spec=.8), wood=dict(gloss=30, spec=.4, solid='wood'), metal=dict(gloss=70, spec=.9, solid='metal'), vine=dict(gloss=20, spec=.3, cutout=True), small=dict(gloss=20, spec=.3, solid='cloth', glow=1.1), hide=dict(gloss=18, spec=.2, cutout=True, solid='cloth'),
+             soil=dict(gloss=18, spec=.2, solid='dirt'))
+
+SMALL = strip.Strip('small', 2048, dict(cloth=(1024, .5), glow=(256, 1.), lantern=(128, 1., 1.18)))       # lattice, lantern panes and awning cloth are one draw
 
 
 def tile(p):
@@ -141,7 +143,7 @@ def pieces(c):
 
 
 def merged(a, o):
-    return {m: (v[..., :3] - o, np.dstack((v[..., 6], 1 - v[..., 7])), v[..., 8:11].clip(0, 1), v[..., 3:6]) for m, v in a.items()}
+    return {m: (v[..., :3] - o, np.dstack((v[..., 6], 1 - v[..., 7])), v[..., 8:11].clip(0, 1), v[..., 3:6]) for m, v in SMALL.put(a).items()}
 
 
 def bounds(parts):
@@ -203,7 +205,7 @@ def main(out=None):
         near_boxes = bs + ([b for b in stray if min(N, key=lambda q: 1e9 if N[q][0] is None else math.dist(N[q][0][:2], b[0][:2])) == k] if stray else [])
         boxes, hulls = solids(near_boxes, ps, o)
         parts = merged(a, o)
-        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=boxes, hulls=hulls))
+        models.append(dict(path=out / 'Data/meshes/Argonia/Tsonac' / (key + '.nif'), name=key, parts=parts, boxes=boxes, hulls=hulls, big=k in T.BUILD or k.startswith('Xanmeer')))
         bases[key] = dict(edid=key, sig='STAT', model=f'{FOLDER}\\{key}.nif', obnd=bounds(parts))
         table[key] = dict(area=round(float(sum(np.linalg.norm(np.cross(v[0][:, 1] - v[0][:, 0], v[0][:, 2] - v[0][:, 0]), axis=1).sum() / 2 for v in parts.values())), 1), boxes=len(boxes), hulls=len(hulls))
         refs.append((k, key, o, 0., 'Tsonac/' + SECTION.get(k, 'streets')))
@@ -271,6 +273,7 @@ def main(out=None):
     got = nif.write(models, FOLDER, LOOKS)
     far_got = nif.write(lodmodels, FOLDER, LOOKS)
     print('models', len(models), 'lod', len(lodmodels), round(time.time() - t0, 1), 's', flush=True)
+    SMALL.paint(ROOT / 'work/ts/maps')
     tex = dds.pack(ROOT / 'work/ts/maps', out / 'Data/textures/Argonia/Tsonac', sorted(LOOKS))
     print('textures', len(tex), round(sum(v[2] for v in tex.values()) / 2 ** 20, 1), 'MB', round(time.time() - t0, 1), 's', flush=True)
     for r in near.reserve:          # the Hist: a name, a spot and a height for the intake to stand the held tree on; no model
@@ -320,7 +323,7 @@ def main(out=None):
     (out / 'integration.json').write_text(json.dumps(dict(status='Draft records; allocate project ids, blend LAND by its weight, hang the lamps, plant the reserves.', references=len(refs), reservations=len(res), bases=len(bases), units=UNIT, water=0, grid=CELL), indent=1))
     keep = B.HERE.parent / 'draft'
     keep.mkdir(exist_ok=True); shutil.rmtree(keep / 'refs', ignore_errors=True); shutil.rmtree(keep / 'lod', ignore_errors=True)
-    for f in ('bases.json', 'interactions.json', 'reservations.json', 'plants.json', 'fires.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'LAND.npz'):
+    for f in ('bases.json', 'interactions.json', 'reservations.json', 'plants.json', 'fires.json', 'spaces.json', 'points.json', 'ground-intent.json', 'occlusion.json', 'registration.json', 'integration.json', 'counts.json', 'cost.json', 'LAND.npz'):
         shutil.copy(out / f, keep / f)
     shutil.copytree(out / 'refs', keep / 'refs'); (keep / 'lod').mkdir(); shutil.copy(out / 'LOD/lod.json', keep / 'lod/lod.json')
     print({k: v for k, v in counts.items() if k not in ('cells', 'pieces')}, round(time.time() - t0, 1), 's')

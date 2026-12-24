@@ -64,6 +64,13 @@ class Draft(unittest.TestCase):
                 self.assertTrue(q['at'].startswith(('counter-', 'built bench')) or q['at'] in {r['id'] for r in f['things']}, q)
 
 
+class Cost(unittest.TestCase):
+    def test_a_house_is_drawn_in_few_pieces(self):
+        """docs/cost.md: nine sheets a model. The two houses with hides hung on them and the temple have ten."""
+        c = json.loads((D / 'cost.json').read_text())
+        self.assertEqual({}, {k: len(v['sheets']) for k, v in c.items() if len(v['sheets']) > (10 if k in ('ARGTsoQuayHouse', 'ARGTsoFruitReturn') or 'Xanmeer' in k else 9)})
+
+
 class Built(unittest.TestCase):
     def test_faces_and_thresholds(self):
         import ts_build as B, ts_check

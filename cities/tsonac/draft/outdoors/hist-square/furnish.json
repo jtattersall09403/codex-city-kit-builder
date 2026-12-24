@@ -1,5 +1,5 @@
 {
- "from": "a667d19a9e86763e0973f234efd29aea",
+ "from": "89acd877961c7ebc063f2bb3f0c7085d",
  "space": "hist-square",
  "faults": 0,
  "in_refs": [
@@ -153,12 +153,12 @@
    "role": "dressing",
    "put": {
     "at": "hist-offering",
-    "side": "front",
+    "side": "back",
     "gap": 0.3
    },
    "why": "where people kneel to speak to the Hist",
    "pose": [
-    11.351,
+    14.108,
     3.57,
     -0.0,
     4.7124

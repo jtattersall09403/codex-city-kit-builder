@@ -10,7 +10,7 @@
   {"id": "eve-seat-2", "piece": "stone seat, red", "role": "seat", "put": {"at": "eve-table", "side": "right", "gap": 0.05}, "serves": ["evening-seats"], "why": "the board players"},
   {"id": "eve-seat-3", "piece": "stone seat, ochre", "role": "seat", "put": {"at": "eve-table", "side": "back", "gap": 0.05, "faces": "it"}, "why": "whoever is telling them how to play"},
   {"id": "eve-goods", "role": "goods", "put": {"on": "eve-table"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:0B9BCC"], "why": "two cups"},
-  {"id": "hall-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "hist-offering", "side": "front", "gap": 0.3}, "why": "where people kneel to speak to the Hist"},
+  {"id": "hall-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "hist-offering", "side": "back", "gap": 0.3}, "why": "where people kneel to speak to the Hist"},
   {"id": "charm-table", "piece": "trade table", "role": "table", "put": {"against": "s", "in": "zone:C", "along": 0.86}, "owner": "the charm seller", "why": "charms sold to people who have come to see the Hist"},
   {"id": "charm-goods", "role": "goods", "put": {"on": "charm-table"}, "goods": "for sale", "owner": "the charm seller", "amount": "full", "items": ["King of the Murkmire.esp:0A3267", "King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0F7AE7", "King of the Murkmire.esp:0F7AE8", "King of the Murkmire.esp:098ECC"], "why": "carved amulets and dolls"},
   {"id": "charm-basket", "piece": "lidded basket", "role": "store", "put": {"at": "charm-table", "side": "left", "gap": 0.08}, "owner": "the charm seller", "why": "the rest of the stock"},

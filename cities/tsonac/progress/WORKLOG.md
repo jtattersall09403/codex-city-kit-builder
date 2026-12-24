@@ -4,6 +4,12 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 
 **Finished to the 90 per cent rule: one sitting by a reader with no brief, twenty views, nothing found broken.** The reader’s marks are 70 to 88 beside a street in a released game, 80 on average. They guide the next round and stop nothing.
 
+**After the sitting, 24 December:**
+
+- **The square:** a way of squared slabs between raised, carved bands runs from the market's stair, round the Hist and to the temple door. The kneeling mat moved to the outer side of the offering stone, because the ring's band passes where it lay.
+- **Draws:** awning cloth, window lattice and lantern panes share one sheet (`kits/core/lite/strip.py`). The houses went from 11 sheets to 9. Two houses with hides on them still have 10, because no sheet with cut-out pictures has room for the hides.
+- **Looked at and left:** the slits of light in the quay's awning are the preview's; rays found no hole in the cloth. The masons' lane's footbridge and the temple's plain back wall stay, because neither is on the main street, the quay or the temple steps.
+
 **Left at 90**, not cured now:
 
 - One flagstone sheet covers every street and court, and the wall stone varies little.
@@ -26,7 +32,7 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | space | market | 82 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
 | space | breakers’ court | 78 | sitting | left at 90: plain stone sides | this commit |
 | space | hearth court | 78 | reader | left at 90: cloth stiff | b1d5f6f |
-| space | Hist Square | 76 | sitting | left at 90: flagstones repeat; the tree is a stand-in | this commit |
+| space | Hist Square | 76 | sitting | a paved way now runs through it (24 December); left at 90: flagstones repeat beside it; the tree is a stand-in | this commit |
 | space | masons’ lane | 70 | sitting | left at 90: the footbridge at its head hides the way on | this commit |
 | space | cargo court | 82 | own | left at 90: not yet judged by a stranger | 4b0f54d |
 | space | cart pass | 82 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |

@@ -740,6 +740,32 @@
 722
 ]
 },
+"ARGTsoGround55": {
+"edid": "ARGTsoGround55",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround55.nif",
+"obnd": [
+-564,
+-512,
+-1,
+563,
+512,
+3
+]
+},
+"ARGTsoGround65": {
+"edid": "ARGTsoGround65",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGround65.nif",
+"obnd": [
+-573,
+-512,
+0,
+564,
+512,
+238
+]
+},
 "ARGTsoGround44": {
 "edid": "ARGTsoGround44",
 "sig": "STAT",
@@ -751,19 +777,6 @@
 563,
 512,
 232
-]
-},
-"ARGTsoGround45": {
-"edid": "ARGTsoGround45",
-"sig": "STAT",
-"model": "Argonia\\Tsonac\\ARGTsoGround45.nif",
-"obnd": [
--193,
--512,
-0,
-192,
-512,
-117
 ]
 },
 "ARGTsoGround54": {
@@ -779,19 +792,6 @@
 79
 ]
 },
-"ARGTsoGround55": {
-"edid": "ARGTsoGround55",
-"sig": "STAT",
-"model": "Argonia\\Tsonac\\ARGTsoGround55.nif",
-"obnd": [
--564,
--512,
-0,
-563,
-512,
-0
-]
-},
 "ARGTsoGround64": {
 "edid": "ARGTsoGround64",
 "sig": "STAT",
@@ -805,17 +805,17 @@
 382
 ]
 },
-"ARGTsoGround65": {
-"edid": "ARGTsoGround65",
+"ARGTsoGround45": {
+"edid": "ARGTsoGround45",
 "sig": "STAT",
-"model": "Argonia\\Tsonac\\ARGTsoGround65.nif",
+"model": "Argonia\\Tsonac\\ARGTsoGround45.nif",
 "obnd": [
--564,
+-193,
 -512,
 0,
-564,
+192,
 512,
-238
+117
 ]
 },
 "ARGTsoGround26": {
