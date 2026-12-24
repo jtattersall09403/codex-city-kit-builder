@@ -27,6 +27,8 @@ def make(job):
     K = countries.KINDS[country]; m = countries.LANDMARK[country]() if name == 'Landmark' else parts.family(K)[name](); far = getattr(m, 'far', None)
     for q in (m, far):
         if q is not None: shade.place({'a': q}, [('a', (0, 0, 0), 0, 1, 'a')], low=.38, reach=2.6)
+    if m.ends and not getattr(m, 'prof', None):                                      # the line of its top, for whoever lays ground to it
+        V = m.face[0][m.lip]; i = np.linspace(0, len(V) - 1, 33).astype(int); m.prof = V[i][:, [0, 2]].tolist()
     m.face = None; m.far = far; f.parent.mkdir(parents=True, exist_ok=True)
     for old in f.parent.glob(f'{country}-{name}-*.pkl'): old.unlink()
     f.write_bytes(pickle.dumps(m)); return m
@@ -37,8 +39,17 @@ def pieces(country, only=None):
     with ProcessPoolExecutor(4) as ex: return dict(zip(n, ex.map(make, [(country, k, stamp) for k in n])))
 
 
+def grounds():
+    """Earth for pictures only: turf and trodden soil, plain enough to take a colour. Never exported."""
+    from PIL import Image
+    from sheets.cliff import scan
+    for k, n, c in (('ground', 'leafy_grass', .75), ('soil', 'brown_mud_03', .6)):
+        L = scan(n)[0] ** c; a = np.clip(.5 * L / np.median(L), 0, 1) ** (1 / 2.2); Image.fromarray((np.repeat(a[..., None], 3, -1) * 255).astype('u1')).resize((1024, 1024)).save(MAPS / f'{k}.png')
+
+
 def sheets(which):
     from sheets import cliff, field
+    grounds()
     for k in which or ['cover', *countries.SHEETS]:
         t = time.time(); field.save(MAPS, k, *(cliff.cover() if k == 'cover' else countries.SHEETS[k]() if callable(countries.SHEETS[k]) else cliff.face(countries.SHEETS[k]))); shutil.move(MAPS / f'{k}_d.png', MAPS / f'{k}.png'); print(k, round(time.time() - t, 1), 's')
 

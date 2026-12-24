@@ -12,7 +12,7 @@ from lite.rock import _noise
 WORK = ROOT / 'work/rk'
 MAPS = WORK / 'maps'
 BLENDER = os.environ.get('BLENDER', str(ROOT / 'work/scratch/blender/blender'))
-SKINS = dict(mesa=(1., (.5, .45, .36), 20, .25), figure=(1., (.10, .035, .02), 20, .2), skin=(1., (.06, .09, .05), 20, .2), ground=(1., (.10, .13, .04), 10, .1), water=(1., (.02, .035, .03), 80, .5), far=(1., (.2, .25, .2), 10, .1))
+SKINS = dict(mesa=(1., (.5, .45, .36), 20, .25), soil=(1., (.1, .08, .05), 10, .1), figure=(1., (.10, .035, .02), 20, .2), skin=(1., (.06, .09, .05), 20, .2), ground=(1., (.10, .13, .04), 10, .1), water=(1., (.02, .035, .03), 80, .5), far=(1., (.2, .25, .2), 10, .1))
 
 
 def person():

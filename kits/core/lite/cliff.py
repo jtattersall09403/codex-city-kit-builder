@@ -305,7 +305,7 @@ def _finish(C, V, F, I, tris, tint, cover, length, turn, radius, high, seat, sol
         c = (info['top'][t].mean(1) > .3) & (u[:, 2] < -.45) & (v[t][..., 2].mean(1) > -.3) if cover else np.zeros(len(t), bool); m = paint(C, v, t, N, u, info, tint, boxed(v, t, u, tile), c, W); return m
     m = made(tris); m.far = made(max(36, tris * .15)); m.seat = seat; m.high = high
     P = bend(V, length, turn, radius); mid = radians(turn) / 2; m.hulls = [q for q in solids(P, solid * np.array((-sin(mid), cos(mid), -.35)), limit=most)]
-    e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; return m
+    e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; m.length = float(length); return m
 
 
 def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=None, limit=900, crown=.35, tint=None, cover=False, square=.5, shape=None, h=None, most=24, tile=None, belly=0.):

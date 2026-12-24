@@ -121,7 +121,7 @@ def held(K, seed, what, length, high):
     if what == 'stone':                             # laid dry: the country's own stone, picked for size, leaned into the hill
         C = replace(K.cliff, beds=(.20, .40), proud=.02, joints=(.30, .85), stagger=1., setback=.0, block=.055, tilt=.05, crack=(.030, .10), seam=(.026, .10), wear=.03, rough=(.018, .5), warp=.05, slant=.06, chip=.05, sway=.05, lean=.12, foot=(.05, .3), notch=(), flute=0, dip=0, hard=(), top=.05, seed=K.cliff.seed + 70)
         m = run(C, seed, length, high, seat=.5, back=1.7, tris=int(170 * length * high ** .7 / 1.6), h=.045, cover=K.turfed, tint=K.tint, most=16, ends=(True, True), tile=K.tile); cheeks(K, m, seed, length, high)
-        return _held(m, g, high)
+        return _held(m, g, high, length)
     if what == 'wattle':
         nx, nz = round(length / .34), max(3, round(high / .4)); x, z = np.linspace(0, length, nx), np.linspace(-.35, high, nz); X, Z = np.meshgrid(x, z); D = -.10 + .10 * np.clip(Z / high, 0, 1) - .07 * _noise(np.stack((X, 0 * X, Z), -1), seed, 1.6, 2) - .025 * np.cos(2 * pi * X / .62); Z = Z + (Z > high - .05) * .05 * _noise(np.stack((X, 0 * X, 0 * X), -1), seed + 2, .7, 2); P = np.stack((X, D, Z), -1); F = cliff.grid(nz, nx); p = P.reshape(-1, 3)[F]; v, f = P.reshape(-1, 3), F
         N, u = cliff.normals(v, f, .2); f = f[:, ::-1] if u[:, 1].mean() > 0 else f; N, u = cliff.normals(v, f, .2); p = v[f]; damp = .50 + .42 * np.clip((p[..., 2] - .05) / .7, 0, 1) + .10 * _noise(p, seed + 4, 1.1, 2); lay(m, 'wattle', p, p[..., 0], p[..., 2] + .35, np.clip(damp, .3, 1)[..., None], N); stakes(m, g, length, high)
@@ -133,11 +133,11 @@ def held(K, seed, what, length, high):
             b = g.uniform(-.03, .03, 4); L = np.linspace(-.22 - g.uniform(0, .2), length + .22 + g.uniform(0, .2), 4); tube(m, np.stack((L, -.06 + .05 * n * r + b, z + r + b[::-1] * .5), 1), r * np.array((1.08, 1.04, 1.0, .95))[::(-1) ** n], 8, wood(g, .5 + .4 * min(1, z / high + .3)), slide=g.uniform(0, 4), cap=True); z += 2 * r * .97; n += 1
         stakes(m, g, length, high * .8, gap=length / 3.2, y=-r - .14, over=.35, r=.085, lean=.06, sunk=1.); m.solid((length / 2, 0, high / 2), (length + .3, 2 * r + .1, high))
     behind(K, m, g, length, high); cheeks(K, m, seed, length, high)
-    return _held(m, g, high)
+    return _held(m, g, high, length)
 
 
-def _held(m, g, high):
-    m.far = None; m.seat = .35; m.high = high; m.ends = []; return m
+def _held(m, g, high, length=0.):
+    m.far = None; m.seat = .35; m.high = high; m.ends = [(0., 0., 0.), (length, 0., 0.)] if length else []; m.length = length; m.prof = [[0., high], [length, high]] if length else None; return m
 
 
 def tread(K, m, g, a, b, deep, z, thick, how, tint):
@@ -161,7 +161,7 @@ def cliff_stair(K, seed, high=5., how='stone', wide=1.5):
         t = np.clip((s - x0) / go * rise, 0, high) - .16; q = ease((z - t) / .10 + .5) * ease((s - x0 + 1.3) / .5) * ease((length - x0 + 1.4 - s) / .5); return d * (1 - q) + q * (np.minimum(d, .1) * .35 - wide) + (1 - q) * .18
     m = run(K.cliff, seed, length, high, shape=slot, tris=940, tint=K.tint, cover=K.turfed, back=2.8, limit=1500, tile=K.tile)
     for i in range(n): tread(K, m, g, (x0 + i * go, .02 - g.uniform(0, .05)), (x0 + i * go, wide + .12), 0, 0, 0, 'none', K.tint) if False else _riser(K, m, g, x0 + i * go, go, (i + 1) * rise, rise, wide, how)
-    m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); return m
+    m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
 
 
 def _riser(K, m, g, x, go, z, rise, wide, how):
@@ -203,33 +203,32 @@ def hollow(K, seed, high=5., wide=5.2, tall=2.9, deep=3.8, length=10.):
     m = run(K.cliff, seed, length, high, shape=bite, tris=1040, tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
 
 
-def pillar(C, seed, half, high, tint, pitch=5.2, wide=1.25, room=2.7, start=-1.2, tris=3600, tile=None, **more):
-    """A great rock with a way up it: a ledge that winds round to the top, wide enough to walk, never steeper than 25 degrees."""
-    way = lambda a, turn: (np.mod(a - start, 2 * pi) / (2 * pi) + turn) * pitch; turns = int(np.ceil(high / pitch)) + 1
+def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, tris=3600, tile=None, **more):
+    """A great rock with a way up it: its beds break back in one ledge that winds round to the top, wide enough to walk, never steeper
+    than 25 degrees. Between one round and the next the face leans out over the ledge by about `out` metres, as cliffs do."""
+    g = np.random.default_rng(seed + 3); w1, w2 = g.uniform(0, 6.28, 2); turns = int(np.ceil(high / pitch)) + 1
+    def way(a, k): return ((np.mod(a - start, 2 * pi)) / (2 * pi) + k) * pitch + .28 * np.sin(2 * a + w1) * np.minimum(1, k + 1) - .28 * np.sin(2 * start + w1)
     def shape(a, z, d):
-        for k in range(turns):
-            f = way(a, k); f = np.where(f > high - .3, 99, f); q = ease((z - f + .12) / .16) * ease((f + room - z) / .5); d = d * (1 - q) + q * np.minimum(d * .25 - wide, d)
-        return d
-    m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; core = []; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
+        last = np.zeros_like(z); f0 = np.full_like(z, -9.); f1 = way(a, 0)
+        for k in range(turns): f = way(a, k); f = np.where(f > high - .4, 99, f); last = np.where(z > f - .06, k + 1, last); f0 = np.where(z > f - .06, f, f0); f1 = np.where(z > f - .06, way(a, k + 1), f1)
+        t = np.clip((z - f0) / np.maximum(np.minimum(f1, high) - f0, .5), 0, 1); w = wide * (1 + .18 * np.sin(3 * a + w2) + .12 * np.sin(z * 1.7 + a)); step = np.where(last > 0, -last * (w - out) - out * (1 - ease((t - .28) / .7)), 0)
+        near = np.exp(-((z - f0) / .9) ** 2) * (last > 0); return d * (1 - .75 * near) + step - .9 * ease((z - high + 1.5) / 1.5) ** 1.5
+    m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
     from scipy.spatial import ConvexHull
     def hull(P): m.hulls.append(P[ConvexHull(P, qhull_options='QJ').vertices])
-    m.hulls = []; side = 14; nz = int((V[:, 0, 2] < V[-1, 0, 2] + 9).sum()); a = np.arange(n) * 2 * pi / n; mid = lambda z: lean * (max(z, 0) / high) ** 1.2
+    m.hulls = []; side = 14; a = np.arange(n) * 2 * pi / n; mid = lambda z: lean * (max(z, 0) / high) ** 1.2
     for i in range(side):                           # what lies between one round of the ledge and the next, a wedge at a time
         c = np.arange(i * n // side, (i + 1) * n // side + 1) % n; c = c[::max(1, len(c) // 3)]; P = V[:, c]
         for k in range(-1, turns):
-            top = way(a[c], k); low = way(a[c], k - 1) + room - .25; low = np.where(low > high - .6, 99, low); top = np.where(top > high - .3, 99, top); q = (P[..., 2] <= top + .04) & (P[..., 2] >= low)
-            if k < 0: q = P[..., 2] <= .0
+            low = way(a[c], k) if k >= 0 else np.full(len(c), -9.); top = way(a[c], k + 1); top = np.where(top > high - .4, 99, top); q = (P[..., 2] <= top + .05) & (P[..., 2] >= low + .02)
             if q.sum() < 6 or np.ptp(P[..., 2][q]) < .15: continue
             X = P[q]; z = X[:, 2].min(), X[:, 2].max(); X = X[::max(1, len(X) // 40)]; hull(np.concatenate((X, [(*mid(v), v) for v in z])))
-    for z0 in np.arange(-1, high, 2.6):             # and the core the ledge is cut back to
-        q = V[(V[..., 2] >= z0) & (V[..., 2] <= z0 + 2.6)]
-        if len(q) > 20: o = np.array([(*mid(v), v) for v in q[:, 2]]); r = np.percentile(np.linalg.norm(q[:, :2] - o[:, :2], axis=1), 12); hull(np.array([(*(mid(v) + r * np.array((cos(e), sin(e)))), v) for v in (z0, min(z0 + 2.6, high)) for e in np.arange(8) * pi / 4]))
     return m
 
 
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
-    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile)
+    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed)
     def add(name, f): out[name] = f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):

@@ -31,14 +31,17 @@ MESA = Kind('rocks-mesa', 'Mesa', stack=True, grit=(1., .95, .84), tint=mesa_tin
             bank=Country('mesa', seed=4, beds=(.25, .8), proud=.10, joints=(.7, 2.2), setback=.18, block=.08, stagger=.7, crack=(.05, .12), seam=(.05, .08), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
             cap=Country('mesa', seed=5, beds=(.35, .8), proud=.10, joints=(1.2, 3.), setback=.22, block=.08, stagger=.3, crack=(.07, .3), seam=(.05, .08), wear=.05, lean=.0, foot=(0, 1), chip=.16, sway=.25, slant=.2, top=.08, turf=(1.15, 1.02, .72)),
             talus=dict(worn=.06, sides=6))
-MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp=((.30, .24, .17), (.66, .60, .48), (.82, .78, .67)), beds=6, bed=.5, metres=5., runs=.25, run=(.24, .19, .13), dust=.35, contrast=.52, hide=((.85, .32, .13),), seed=4, depth=.35)
+MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp=((.30, .24, .17), (.66, .60, .48), (.82, .78, .67)), beds=6, bed=.5, metres=5., runs=.25, run=(.24, .19, .13), dust=.35, contrast=.52, hide=((.85, .32, .13), (.172, .90, .075)), seed=4, depth=.35)
 
 
 def mesa_landmark():
     """The leaning pillar: a column the cliff left behind, 19 m tall, with a piece of the hard cap still on it and a way worn round it."""
-    C = replace(MESA.cliff, setback=.35, chip=.3, foot=(.9, 1.6), hard=((17.6, 2.0, .6),)); return pillar(C, 377, (3.9, 3.3), 19., mesa_tint, sides=6, taper=.24, lean=(2.0, -.6), seat=1.6, crown=.03, square=.8, belly=-.08, h=.12)
+    C = replace(MESA.cliff, setback=.22, chip=.2, foot=(.9, 1.6), wear=.13, crack=(.10, .22), rough=(.05, 1.4)); return pillar(C, 377, (5.3, 4.6), 18.6, mesa_tint, sides=7, taper=.12, out=.5, lean=(2.2, -.6), seat=1.6, crown=.03, square=.9, h=.13)
 
 
 KINDS = {k.id: k for k in (MESA,)}
 SHEETS = {'mesa': MESA_FACE}
 LANDMARK = {'rocks-mesa': mesa_landmark}
+GROWS = {'rocks-mesa': ('dry grass', 'thornbush', 'low shrub')}
+SHINE = {}
+UNDERFOOT = {}
