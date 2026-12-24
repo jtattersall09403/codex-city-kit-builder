@@ -1,4 +1,4 @@
-{"room": "RaftStore", "kind": "store", "about": "The raft-master's store. Everything below is rope, poles and pitch in the order it goes on a raft; the caller's bed is under the loft and the raft-master sleeps above the stock, where theft would wake anyone.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "RaftStore", "kind": "store", "about": "The raft-master's store. Everything below is rope, poles and pitch in the order it goes on a raft; the caller's bed is under the loft and the raft-master sleeps above the stock, where theft would wake anyone.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "pole bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "over the stock", "user": "the raft-master", "must": true, "pose": [0.536, 4.352, 2.97, 0.0], "form": "made:tsonac:Bed-Pole"},
   {"id": "bed-2", "piece": "pole bed left open", "role": "bed", "put": {"fills": "berth-2"}, "why": "under the loft, first down to the water", "user": "the one who calls the worm", "must": true, "pose": [1.108, 4.948, 0.0, 4.7124], "form": "made:tsonac:Bed-Pole-Left-Open"},

@@ -1,4 +1,4 @@
-{"room": "QuarryHouse", "kind": "guard", "about": "The crew's lodge. Four sleep in lashed beds, one in each corner, a pair to each end so that two shifts do not wake each other. They eat in the middle and share one chest; everything else is boots, picks and rope.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "QuarryHouse", "kind": "guard", "about": "The crew's lodge. Four sleep in lashed beds, one in each corner, a pair to each end so that two shifts do not wake each other. They eat in the middle and share one chest; everything else is boots, picks and rope.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "pole bed left open", "role": "bed", "put": {"fills": "berth-1"}, "why": "the west end, for the shift that is up first", "user": "the crew", "must": true, "pose": [1.885, 3.119, 0.0, 4.7124], "form": "made:tsonac:Bed-Pole-Left-Open"},
   {"id": "bed-3", "piece": "pegged bed for a guest", "role": "bed", "put": {"fills": "berth-3"}, "why": "under the packs", "user": "the crew", "must": true, "pose": [0.536, 1.068, 0.0, 0.0], "form": "made:tsonac:Bed-Pegged-For-A-Guest"},

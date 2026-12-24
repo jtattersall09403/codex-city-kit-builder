@@ -1,4 +1,4 @@
-{"room": "HighWatch", "kind": "guard", "about": "The west watch's shelter. The cistern takes the middle, so the two watchers live along the dry walls: a table by the door, jars for whoever comes for water, and the beds as far from the drip as they go.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "HighWatch", "kind": "guard", "about": "The west watch's shelter. The cistern takes the middle, so the two watchers live along the dry walls: a table by the door, jars for whoever comes for water, and the beds as far from the drip as they go.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "stone bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "under the west window", "user": "a watcher", "must": true, "pose": [0.536, 4.341, 0.0, 0.0], "form": "made:tsonac:Bed-Stone"},
   {"id": "bed-2", "piece": "stone bed for a guest", "role": "bed", "put": {"fills": "berth-2"}, "why": "in the corner, out of the draught", "user": "a watcher", "must": true, "serves": ["watch-beds"], "pose": [1.146, 0.53, 0.0, 1.5708], "form": "made:tsonac:Bed-Stone-For-A-Guest"},

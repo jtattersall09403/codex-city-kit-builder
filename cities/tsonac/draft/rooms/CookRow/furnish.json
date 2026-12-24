@@ -1,4 +1,4 @@
-{"room": "CookRow", "kind": "works", "about": "Three households cook here and trust each other to a point. Each has a table and a locked barrel by its own hearth end; jars, firewood and the washing up are shared.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "CookRow", "kind": "works", "about": "Three households cook here and trust each other to a point. Each has a table and a locked barrel by its own hearth end; jars, firewood and the washing up are shared.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "board-1", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.2}, "why": "faces its own hearth", "user": "the first household", "must": true, "pose": [8.09, 0.484, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
   {"id": "board-2", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.8}, "why": "faces its own hearth", "user": "the third household", "must": true, "pose": [2.812, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},

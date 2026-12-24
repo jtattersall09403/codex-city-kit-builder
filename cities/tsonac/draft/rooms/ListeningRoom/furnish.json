@@ -1,4 +1,4 @@
-{"room": "ListeningRoom", "kind": "temple", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "ListeningRoom", "kind": "temple", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "mid-mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "listening-floor"}, "why": "whoever is telling a dream sits in the middle", "pose": [4.571, 2.971, -0.46, 0.0], "form": "ware:RushRug"},
   {"id": "stall-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 0.78}, "why": "for what is said alone", "user": "one dreamer", "must": true, "serves": ["dream-visitors", "tree-minders-hall"], "pose": [0.351, 4.319, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},

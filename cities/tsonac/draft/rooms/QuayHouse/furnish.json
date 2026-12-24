@@ -1,4 +1,4 @@
-{"room": "QuayHouse", "kind": "inn", "about": "The inn over the quay. Tables by the windows, the keeper's counter by the hearth, barrels in reach behind it. Above, each guest's room has a chest: the renter's is modest, the Thorn buyers' room is full of samples.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "QuayHouse", "kind": "inn", "about": "The inn over the quay. Tables by the windows, the keeper's counter by the hearth, barrels in reach behind it. Above, each guest's room has a chest: the renter's is modest, the Thorn buyers' room is full of samples.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "long-table", "piece": "work table", "role": "table", "put": {"at": "ledge-2", "side": "front", "gap": 0.15}, "why": "the window table, its bench the stone ledge", "user": "guests", "serves": ["inn"], "must": true, "pose": [8.075, 2.286, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC7"},
   {"id": "s-2", "piece": "stool", "role": "seat", "put": {"at": "long-table", "side": "front"}, "why": "one each", "user": "guests", "must": true, "pose": [7.393, 2.286, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},

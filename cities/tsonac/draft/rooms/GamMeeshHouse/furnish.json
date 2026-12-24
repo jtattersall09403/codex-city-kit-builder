@@ -1,4 +1,4 @@
-{"room": "GamMeeshHouse", "kind": "home", "about": "The smith's home. Work follows the smith indoors: the tool ledge is by the door and fuel for the forge is stacked under the stair side. The household eats in the middle, near the oven the forge keeps warm, and sleeps in the loft.", "table": "5933a06595dd", "fixed": {}, "narrow": [],
+{"room": "GamMeeshHouse", "kind": "home", "about": "The smith's home. Work follows the smith indoors: the tool ledge is by the door and fuel for the forge is stacked under the stair side. The household eats in the middle, near the oven the forge keeps warm, and sleeps in the loft.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "pegged bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "in the loft over the oven", "user": "Gam-Meesh", "must": true, "pose": [0.534, 1.141, 3.66, 0.0], "form": "made:tsonac:Bed-Pegged"},
   {"id": "bed-second-bed", "piece": "pegged bed left open", "role": "bed", "put": {"fills": "second-bed"}, "why": "across the loft, by the stair head", "user": "kin", "must": true, "pose": [4.0, 0.574, 3.66, 1.5708], "form": "made:tsonac:Bed-Pegged-Left-Open"},
