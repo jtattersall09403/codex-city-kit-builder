@@ -125,7 +125,7 @@ def bank(m, g, cell=.5, stairs=None):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
                 w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
-                m.tris('ashlar', P[t], (np.column_stack((q @ [-math.sin(w), math.cos(w)], z))/k)[t], np.full((len(P), 3), .92)[t])
+                m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], np.full((len(P), 3), .92)[t])
     for p in parts(g):
         q = np.array(sh.orient_polygons(p.simplify(.3)).exterior.coords)[:, :2]
         for u, v in zip(q, q[1:]):
