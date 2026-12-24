@@ -477,7 +477,7 @@ class Leaf:
         low = (h < .85) & on
         h = np.where(low & (h > .15), h*(1+.17*wave(.9)+.05*g.uniform(-1, 1, n)), h)      # where it has broken down its edge goes up and down
         curl = np.where(on, np.clip(curl, .02, 1.15), .03)
-        h = np.maximum(h, np.where(on, .085, .05))                            # over the swell of the floor, or a slit stands open along the edge
+        h = np.maximum(h, np.where(on, .085, .022))                            # over the swell of the floor, or a slit stands open along the edge
         lean = np.where(on, .07+.10*wave(4.1)+.05*wave(.9), .0)
         thick = np.where(on, 1+.30*wave(2.3), .7)
         room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
@@ -524,9 +524,10 @@ class Leaf:
         up = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I[:, :-1], axis=0), axis=2).mean(1))]
         up = up/max(up[-1], 1e-6)
         dry = np.array([1.05, .98, .90])
+        worn_ = close(np.where(on, 1., np.clip((h-.10)/.45, 0, 1))[None])               # nothing where the notch's edge has sunk to the floor: green as the floor is, or it reads as a plank left lying there
         shade = np.interp(up, [0, .15, .5, 1.], [.70, .84, 1., 1.08])[:, None, None]
         flick = (.92+.10*wave(1.1))[None, :, None]
-        c = close(np.clip(self.tint*(1+(dry-1)*up[:, None, None])*shade*flick, 0, 1)*np.ones((K, n, 3)))
+        c = close(np.clip(self.tint*(1+(dry-1)*up[:, None, None])*(shade*worn_[:, :-1, None]+1.05*(1-worn_[:, :-1, None]))*flick, 0, 1)*np.ones((K, n, 3)))
         NI = self.sides(I)
         for r in range(3):
             for fl in (False, True):
@@ -536,11 +537,12 @@ class Leaf:
                 a, b = band[:-1]-cell, band[1:]-cell
                 a, b = (1-a, 1-b) if fl else (a, b)
                 run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=2), 0)])
-                v = (2-r)/3+.004+np.maximum(run+np.maximum(1.27-run[-1:], 0)*np.linspace(.0, 1, K)[:, None]**2, 0)/np.maximum(run[-1:], 1.27)*.325          # its brown edge is painted at the top of the row, however low the rim
+                v = (2-r)/3+.004+np.maximum(run+np.maximum(1.27-run[-1:], 0)*(worn_*np.linspace(.0, 1, K)[:, None]**2+.35*(1-worn_)), 0)/np.maximum(run[-1:], 1.27)*.325          # its brown edge is painted at the top of the row, however low the rim
                 uv = np.stack([np.stack([np.broadcast_to(a, (K-1, n)), v[:-1, :-1]], -1), np.stack([np.broadcast_to(a, (K-1, n)), v[1:, :-1]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[1:, 1:]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[:-1, 1:]], -1)], 2)
                 self.faces(M, RIMS, I, NI, uv, c, np.broadcast_to(k, (K-1, n)), False)
         k = np.clip(.5+.55*wave(1.9), 0, 1)[None, :, None]                    # dry and brown here, still green there, black where it rots: one colour all round reads as a strip laid on
         worn = (np.array([.96, .80, .58])*(1-k)+np.array([.46, .56, .26])*k)*(1-.55*np.clip(wave(2.7)-.45, 0, 1))[None, :, None]
+        worn = worn*worn_[:, :-1, None]+np.array([.50, .70, .32])*(1-worn_[:, :-1, None])
         a, b, e = HORNS.v("lip", [.1, .45, .8])
         uv = np.stack(np.broadcast_arrays((L/3)[None], np.array([a, b, e])[:, None]), -1)
         q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
@@ -556,7 +558,7 @@ class Leaf:
                     continue
                 a, b = band[:-1]-cell, band[1:]-cell
                 a, b = (1-a, 1-b) if fl else (a, b)
-                v = (3-r)/3-.004-run/np.maximum(run[-1:], 1.27)*.325
+                v = (3-r)/3-.004-(run+.12*(1-worn_))/np.maximum(run[-1:]+.12, 1.27)*.325
                 uv = np.stack([np.stack([np.broadcast_to(e, (len(O)-1, n)), v[p:len(O)-1+p, q:n+q]], -1) for e, p, q in ((a, 0, 0), (a, 1, 0), (b, 1, 1), (b, 0, 1))], 2)
                 self.faces(M, SKIRT, O, NO, uv, np.clip(c, 0, 1), np.broadcast_to(k, (len(O)-1, n)), False)
 
