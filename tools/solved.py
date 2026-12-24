@@ -138,6 +138,9 @@ def check(city, ref=None, worn=None):
 
 def before_export(models, looks):
     """nif.write asks this before it writes: the models of a kit's own city are laid from the library, or nothing is written."""
+    sys.path.append(str(ROOT / 'tools'))
+    import main_check
+    main_check.on()                       # no push to main without its check
     by = {}
     for q in models:
         m = re.search(r'cities/([\w-]+)/', Path(q['path']).resolve().as_posix())
