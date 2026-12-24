@@ -192,6 +192,30 @@ def _(m): table(m, .92, .84, .84)
 def _(m): table(m, 1.42, .84, .84, n=4, seed=3)
 
 
+def disc(m, r, z, t, n=5, sides=20, seed=1):
+    """A round top of n boards, each its own shade, sawn to the circle, with a carved rim bent round it."""
+    from shapely.geometry import Point, box
+    G = np.random.default_rng(seed); C = Point(0, 0).buffer(r-.012, quad_segs=sides//4); q = np.linspace(-r, r, n+1); q[1:-1] += G.uniform(-.03, .03, n-1); A = np.linspace(0, math.tau, sides+1); v0, v1, _ = JOIN['jstep']
+    for a, b in zip(q, q[1:]): plate(m, np.array(C.intersection(box(-r, a+.002, r, b-.002)).exterior.coords)[:-1], (0, 0, z-t/2-G.uniform(0, .0015)), (1, 0, 0), (0, 1, 0), t, col=G.uniform(.86, 1.), back=False)
+    D = np.column_stack((np.cos(A), np.sin(A), A*0)); up = np.array([0, 0, 1.]); at = lambda i, k, h: D[i]*k+up*h
+    for i in range(sides):
+        j = i+1; u, w = i*math.tau*r/sides/2, j*math.tau*r/sides/2; m.quad('joiner', at(i, r, z-.055), at(j, r, z-.055), at(j, r, z-.008), at(i, r, z-.008), [(u, v0), (w, v0), (w, v1), (u, v1)], 1., [D[i], D[j], D[j], D[i]])
+        m.quad('joiner', at(i, r, z-.008), at(j, r, z-.008), at(j, r-.014, z+.001), at(i, r-.014, z+.001), [(u, .02), (w, .02), (w, .03), (u, .03)], .95); m.quad('joiner', at(j, r, z-.055), at(i, r, z-.055), at(i, r-.06, z-.055), at(j, r-.06, z-.055), [(w, .02), (u, .02), (u, .05), (w, .05)], .6)
+
+
+@piece('dres round table', 'round table', 'table', 'Dunmer', MADE, tops=[(.84, .40, .40)])
+def _(m):
+    h, r = .84, .60; disc(m, r, h, .034, seed=6)
+    loft(m, [(0, 0, .10, .085, .085), (0, 0, .17, .085, .085), (0, 0, .19, .062, .062), (0, 0, .30, .056, .056), (0, 0, .46, .088, .088), (0, 0, .52, .092, .092), (0, 0, .60, .060, .060), (0, 0, .64, .080, .080), (0, 0, h-.05, .080, .080)], cap=False)
+    F = [(.06, .17), (.06, .085), (.24, .055), (.34, 0), (.47, 0), (.47, .05), (.40, .075), (.30, .13), (.16, .20)]; B = [(.06, h-.05), (.06, h-.24), (.10, h-.22), (.20, h-.13), (.34, h-.095), (.46, h-.085), (.46, h-.05)]
+    for k in range(4):
+        a = math.pi/4+k*math.pi/2; U = (math.cos(a), math.sin(a), 0)
+        for o in (F, B): plate(m, o, (0, 0, 0), U, (0, 0, 1), .046, col=.95)
+        c = k*math.pi/2; n = (math.cos(c), math.sin(c), 0); stone(m, (n[0]*.0915, n[1]*.0915, .505), n, .022)
+@piece('hall round table', 'fine round table', 'table', 'hall', 'as the hall\'s other tables', tops=[(.84, .40, .40)])
+def _(m): PIECES['dres round table']['make'](m)
+
+
 @piece('dres desk', 'desk', 'table', 'Dunmer', 'no desk is held but Nordic ones', tops=[(.82, .60, .30)])
 def _(m):
     w, d, h = 1.26, .66, .82; boards(m, -w/2, w/2, -d/2, d/2, h-.032, h, 2, seed=5); x, y = w/2-.07, d/2-.07; g = h-.032
@@ -436,6 +460,17 @@ def _(m):
         form.path(m, 'joiner', [((q-.009)*math.cos(a), (q-.009)*math.sin(a), z) for (q, z), a in zip(prof, A)], .014, .006, JOIN['jlash'][:2], col=1.3, normal=[(math.cos(a), math.sin(a), 0) for a in A])
     u0, v0, u1, v1 = PLAIT; t = np.linspace(0, math.tau, n+1); C = lambda q, z: [np.array([q*math.cos(a), q*math.sin(a), z]) for a in t]; uv = lambda q: [((u0+u1)/2+q*math.cos(a)*.7, (v0+v1)/2+q*math.sin(a)*.55) for a in t]
     m.grid('weave', np.array([C(.150, .4475), C(.075, .4495), C(.001, .450)]), np.array([uv(.150), uv(.075), uv(.001)]), .95); [round_(m, p, q, .008, 4, 'cloth', (.55, .20, .16), ends=False) for R in (C(.153, .448),) for p, q in zip(R, R[1:])]
+
+
+@piece('reed round table', 'round table', 'table', 'Saxhleel', MARSH, tops=[(.80, .38, .38)])
+def _(m):
+    h, n = .80, 9          # canes crossed about a waist and bound there, a plaited top inside a coiled rim
+    for s_ in (1, -1):
+        for k in range(n):
+            a = math.tau*k/n+(.17 if s_ < 0 else 0); b = a+s_*math.tau*.36; r = .40+(.012 if s_ > 0 else -.012); round_(m, (r*math.cos(a), r*math.sin(a), 0), (r*math.cos(b), r*math.sin(b), h-.05), .016, 6, col=.88+.12*(k % 3)/2)
+    coil(m, (0, 0, 0), .405, .055, .017, 16); coil(m, (0, 0, 0), .20, .375, .022, 14); coil(m, (0, 0, 0), .42, h-.065, .018, 16)
+    N = 20; u0, v0, u1, v1 = PLAIT; t = np.linspace(0, math.tau, N+1); C = lambda q, z: [np.array([q*math.cos(a), q*math.sin(a), z]) for a in t]; uv = lambda q: [((u0+u1)/2+(u1-u0)*.5*q/.56*math.cos(a), (v0+v1)/2+(v1-v0)*.5*q/.56*math.sin(a)) for a in t]
+    woven(m, (0, 0, 0), [(.42, h-.05), (.555, h-.035), (.575, h-.01)], N); m.grid('weave', np.array([C(.560, h-.002), C(.30, h), C(.001, h)]), np.array([uv(.56), uv(.30), uv(.001)]), .95); coil(m, (0, 0, 0), .565, h-.012, .017, N)
 
 
 @piece('reed shelf', 'open shelf', 'shelf', 'Saxhleel', MARSH, tops=[(.30, .42, .17), (.72, .42, .17), (1.12, .42, .17), (1.50, .42, .17)])

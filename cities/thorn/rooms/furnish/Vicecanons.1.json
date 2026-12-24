@@ -1,4 +1,4 @@
-{"room": "Vicecanons.1", "kind": "office", "about": "The hearing room. Two benches, equal in height, and the factor between them.", "table": "5933a06595dd", "narrow": [],
+{"room": "Vicecanons.1", "kind": "office", "about": "The hearing room. Two benches, equal in height, and the factor between them.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "the clerk", "serves": ["vicecanons-hall", "factor-teaches"], "must": true, "pose": [2.731, -1.428, 0.0, 2.8838], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "desk-a", "side": "left", "slide": -0.8}, "why": "whoever works here sits to it", "user": "the clerk", "must": true, "pose": [3.457, -1.447, 0.0, 1.313], "form": "thorn:FurnitureReedStool"},
@@ -8,7 +8,7 @@
   {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.12}, "why": "the log is handed over here", "serves": ["vicecanons-hall", "factor-teaches"], "pose": [-3.154, 2.366, 0.0, 0.0], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "papers", "owner": "the Vicecanons", "amount": "some", "why": "the log is handed over here", "serves": ["vicecanons-hall", "factor-teaches"]},
   {"id": "goods-c", "role": "goods", "put": {"on": "factor's-bench-1"}, "goods": "papers", "owner": "the Vicecanons", "amount": "some", "why": "both claimants see each other and the factor", "serves": ["vicecanons-hall", "factor-teaches"]},
-  {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-3", "along": 0.5, "height": 1.75}, "why": "the law here is the elders' law", "pose": [5.329, 0.12, 1.316, 4.7124], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-3", "along": 0.3, "height": 1.75}, "why": "the law here is the elders' law", "pose": [5.329, 0.899, 1.316, 4.7124], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.9}, "why": "judgements to be read back", "pose": [-4.659, 2.133, 0.0, 1.2847], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wait-a", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.8}, "why": "anyone may listen", "user": "whoever comes", "pose": [2.959, 2.319, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"},
   {"id": "wait-b", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.35}, "why": "anyone may listen", "user": "whoever comes", "pose": [-0.977, 2.269, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"},

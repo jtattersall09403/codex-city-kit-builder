@@ -1,4 +1,4 @@
-{"room": "Canal16Stilt", "kind": "home", "about": "An eel catcher and a child on stilts over the water. The floor hatch is the larder.", "table": "5933a06595dd", "narrow": ["cook"],
+{"room": "Canal16Stilt", "kind": "home", "about": "An eel catcher and a child on stilts over the water. The floor hatch is the larder.", "table": "ade9c940ca85", "narrow": ["cook"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the eel catcher", "serves": ["homes"], "must": true, "pose": [-1.675, -1.71, 0.0, 0.0], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the eel catcher", "serves": ["homes"], "must": true, "pose": [0.0, 2.265, 0.0, 4.7124], "form": "thorn:FurnitureReedWineBed"},
@@ -6,11 +6,16 @@
   {"id": "store-b", "piece": "store barrel", "role": "container", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "eels in brine", "owner": "the eel catcher", "contents": "food", "lock": 0, "pose": [1.71, -2.122, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
   {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [2.076, 1.23, 1.071, 4.7124], "form": "thorn:FurnitureReedPegs"},
   {"id": "own-a", "piece": "hanging basket", "role": "dressing", "put": {"over": "open-hearth-1", "where": [0.5, 0.5]}, "why": "line and hooks, out of the child's reach", "pose": [-0.398, -0.05, 3.652, 0.0], "form": "ware:HungBasket"},
-  {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-1", "along": 0.5, "height": 1.4}, "why": "the one shelf of the room", "pose": [-0.005, 2.532, 1.23, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.2, "height": 1.4}, "why": "the one shelf of the room", "pose": [-1.992, -1.328, 1.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-a", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the eel catcher", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "water for the night", "pose": [1.794, 2.208, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.794, 1.64, 0.0, 4.7124], "form": "ware:StoreJar"},
-  {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "s", "in": "zone:0.0", "along": 0.5, "height": 1.6}, "id": "sign-a", "pose": [0.0, -2.727, 1.166, 3.1416], "form": "King of the Murkmire.esp:0C1E5C"},
-  {"piece": "reed pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "w", "in": "zone:0.0", "along": 0.5, "height": 1.55}, "id": "sign-b", "pose": [-1.956, -0.05, 1.071, 1.5708], "form": "thorn:FurnitureReedPegs"}
+  {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "n", "in": "zone:0.0", "along": 0.1, "height": 1.6}, "id": "sign-d", "pose": [-1.262, 2.572, 1.166, 0.0], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"piece": "reed pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "s", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-g", "pose": [-0.818, -2.646, 1.071, 3.1416], "form": "thorn:FurnitureReedPegs"},
+  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "w", "in": "zone:0.0", "along": 0.25, "height": 1.7}, "id": "sign-z", "pose": [-1.942, -1.115, 1.53, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "sign-z"}, "goods": "household", "owner": "the eel catcher", "amount": "some", "why": "what is wanted at night"},
+  {"role": "goods", "goods": "household", "owner": "the eel catcher", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [1.232, 2.648, 1.35, 0.0]},
+  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "id": "sign-zv", "pose": [-1.927, 1.964, 1.53, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "sign-zv"}, "goods": "household", "owner": "the eel catcher", "amount": "some", "why": "put up here and forgotten"}
  ],
  "left_free": []}

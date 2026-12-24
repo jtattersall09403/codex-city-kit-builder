@@ -24,7 +24,7 @@
   {"id": "loose-22", "edid": "BasicTankard01", "record": "MISC", "on": "shelf-a", "goods": "goods-d", "pose": [6.523, -2.658, 0.62, 5.9396], "owner": "the gaoler"},
   {"id": "loose-23", "edid": "BasicTankard01", "record": "MISC", "on": "shelf-a", "goods": "goods-d", "pose": [6.366, -2.593, 0.62, 2.3329], "owner": "the gaoler"},
   {"id": "loose-24", "edid": "JeelSa", "record": "ALCH", "on": "shelf-a", "goods": "goods-d", "pose": [6.79, -2.629, 1.46, 4.2884], "owner": "the gaoler"},
-  {"id": "loose-25", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-e", "pose": [0.773, 1.501, 1.641, 3.1416], "owner": "the gaoler"},
+  {"id": "loose-25", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-e", "pose": [6.988, 1.163, 1.641, 0.0], "owner": "the gaoler"},
   {"id": "loose-26", "edid": "MudcrabToken", "record": "MISC", "on": "sign-b", "goods": "goods-f", "pose": [-3.759, 2.602, 4.941, 4.5544], "owner": "the gaoler"},
   {"id": "loose-27", "edid": "MudcrabToken", "record": "MISC", "on": "sign-b", "goods": "goods-f", "pose": [-3.819, 2.574, 4.941, 0.3703], "owner": "the gaoler"},
   {"id": "loose-28", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "sign-b", "goods": "goods-f", "pose": [-3.472, 2.603, 5.041, 0.0], "owner": "the gaoler"},
@@ -41,10 +41,8 @@
   {"id": "loose-39", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-0.881, 0.957, 3.557, 1.6512], "owner": "the gaoler"},
   {"id": "loose-40", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-b", "pose": [2.371, -1.81, 0.0, 6.1819], "owner": "the gaoler"},
   {"id": "loose-41", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [2.29, 2.504, 0.0, 3.1822], "owner": "the gaoler"},
-  {"id": "loose-42", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [2.343, 1.907, 0.0, 5.1022], "owner": "the gaoler"},
-  {"id": "loose-43", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [6.747, -1.096, 0.257, 1.5971], "owner": "the gaoler"},
-  {"id": "loose-44", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [6.257, -0.858, 0.257, 2.6771], "owner": "the gaoler"},
-  {"id": "loose-45", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [5.146, 2.542, 0.0, 3.1792], "owner": "the gaoler"},
-  {"id": "loose-46", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [5.479, 2.537, 0.0, 3.1792], "owner": "the gaoler"},
-  {"id": "loose-47", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [5.425, 2.192, 0.0, 5.3392], "owner": "the gaoler"}
+  {"id": "loose-42", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [6.747, -1.096, 0.257, 1.5971], "owner": "the gaoler"},
+  {"id": "loose-43", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [6.257, -0.858, 0.257, 2.6771], "owner": "the gaoler"},
+  {"id": "loose-44", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [5.146, 2.542, 0.0, 3.1792], "owner": "the gaoler"},
+  {"id": "loose-45", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [5.479, 2.537, 0.0, 3.1792], "owner": "the gaoler"}
  ]}

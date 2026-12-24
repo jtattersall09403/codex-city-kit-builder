@@ -126,7 +126,7 @@ def even(c, low=.80, blur=1.2):
 def lime():
     """Limewash brushed over lime plaster, from the shared recipe. Stains are not in it: they have a place, so walls() lays them in vertex colour."""
     timber(); from sheets import plaster
-    c, h, s, m = plaster.plaster(plaster.Plaster(depth=.4, under=(196, 172, 138), flaked=0, fallen=0, mends=.01, runs=0, damp=0, cracks=.12, brush=1., wave=.0025, drift=.03, relief=.0016, seed=4))
+    c, h, s, m = plaster.plaster(plaster.Plaster(depth=.27, under=(196, 172, 138), flaked=0, fallen=0, mends=0., runs=0, damp=0, cracks=0., trowel=.35, brush=.12, wave=.004, drift=.05, relief=.0006, grain='white_plaster_rough_01', seed=4))
     low = gaussian_filter(c.mean(-1), 90, mode='wrap'); c = c*(c.mean()/low)[..., None]**.5; c = even(c)
     return c*np.array((.72, .625, .48))/c.mean((0, 1)), slopes(h, 1., m), s*2.2
 
@@ -155,14 +155,14 @@ def courses(rows, seed, joint=.012, period=4., jitter=.35):
 def dressed():
     """Thorn's warm cut stone, from the shared recipe: fine joints, faces combed on the slant, a little difference from block to block."""
     timber(); from sheets import masonry
-    c, h, s, m = masonry.stone(masonry.Stone(base=(190, 172, 142), pale=(212, 198, 170), joint=(128, 110, 86), depth=.45, others=(((182, 162, 130), .2),), grain='rock_01', high=(.42, .58), long=(.8, 1.4), gap=.006, deep=.008, proud=.002, tilt=.001, rough=.0016, corner=.018, crooked=.003, tool='comb', chips=.35, pits=.35, vary=.4, seed=5), N)
+    c, h, s, m = masonry.stone(masonry.Stone(base=(190, 172, 142), pale=(212, 198, 170), joint=(158, 140, 112), depth=.42, others=(((178, 156, 122), .3),), grain='rock_01', high=(.34, .52), long=(.6, 1.3), gap=.007, deep=.005, proud=.003, tilt=.0015, rough=.0018, corner=.012, crooked=.004, tool='none', chips=.45, pits=.5, vary=.75, flush=.45, seed=5), N)
     c = np.clip(c, .004, 1); return c*np.array((.475, .39, .277))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 
 
 def basalt():
     """The old city's dark stone, from the shared recipe: long blocks dressed with a stone hammer, one kind of stone, damp in the joints."""
     timber(); from sheets import masonry
-    c, h, s, m = masonry.stone(masonry.Stone(base=(92, 92, 88), pale=(128, 126, 118), joint=(50, 48, 43), depth=.6, others=(((98, 92, 82), .15),), grain='rock_08', high=(.48, .70), long=(.8, 1.7), gap=.009, deep=.012, proud=.004, rough=.0022, corner=.04, tool='peck', chips=.6, moss=.12, vary=.5, runs=.15, seed=15), N)
+    c, h, s, m = masonry.stone(masonry.Stone(base=(92, 92, 88), pale=(128, 126, 118), joint=(74, 71, 64), depth=.6, flush=.35, others=(((98, 92, 82), .15),), grain='rock_08', high=(.48, .70), long=(.8, 1.7), gap=.009, deep=.012, proud=.004, rough=.0022, corner=.04, tool='peck', chips=.6, moss=.12, vary=.5, runs=.15, seed=15), N)
     c = np.clip(c, .004, 1); return c*np.array((.150, .150, .140))/c.mean((0, 1)), slopes(h, 1., m)[..., :2], s
 
 
@@ -276,7 +276,7 @@ def trim():
     h, y = size('carved'); f = np.zeros((h, N), 'f4'); in_ = (y > .2) & (y < .8); f[in_[:, 0]] = key(N, int(in_.sum()), 128, 'step'); e = border(h, y, .12); g = soft(np.maximum(f, e), 1.1); put('carved', g, mix(g, wood*.30, wood*1.45), .35, wd, mm, 1.3)
     h, y = size('gilt'); p = np.sqrt(np.clip(1-(2*y-1)**2, 0, 1))*np.ones((1, N)); wear = np.clip(noise(104, 40, 5)[:h]*3-1.3, 0, 1); put('gilt', p, mix(wear, gold*np.ones((h, N, 1)), lime*.5), .95)
     # voussoir: arch stones end to end
-    h, y = size('voussoir'); R = np.random.default_rng(8); k = 13; cut = np.sort((np.arange(k)+R.uniform(-.12, .12, k))*4/k % 4); i = np.searchsorted(cut, x[0]) % k; dx = np.minimum((x[0]-cut[i-1]) % 4, (cut[i]-x[0]) % 4); d = np.minimum(dx[None], np.minimum(y, 1-y)*.35+.004); g = np.clip(d/.012-.2, 0, 1); tone = R.uniform(.82, 1.12, k)[i][None, :, None]; put('voussoir', g, mix(g, lime*.35, lime)*tone, .35)
+    h, y = size('voussoir'); R = np.random.default_rng(8); k = 13; cut = np.sort((np.arange(k)+R.uniform(-.12, .12, k))*4/k % 4); i = np.searchsorted(cut, x[0]) % k; dx = np.minimum((x[0]-cut[i-1]) % 4, (cut[i]-x[0]) % 4); d = np.minimum(dx[None], np.minimum(y, 1-y)*.35+.004); g = np.clip(d/.012-.2, 0, 1); tone = R.uniform(.82, 1.12, k)[i][None, :, None]; put('voussoir', g, mix(g, lime*.68, lime)*tone, .35)
     h, y = size('nosing'); R = np.random.default_rng(9); k = 6; cut = np.sort((np.arange(k)+R.uniform(-.2, .2, k))*4/k % 4); i = np.searchsorted(cut, x[0]) % k; dx = np.minimum((x[0]-cut[i-1]) % 4, (cut[i]-x[0]) % 4); g = np.clip(dx[None]/.010, 0, 1)*np.interp(y, [0, .72, .76, .94, 1], [.6, .6, 1, 1, .7]); wear = np.interp(y, [0, .7, .9, 1], [.55, .72, 1.05, 1.15]); put('nosing', g, lime*(wear*(.5+.5*np.clip(dx/.01, 0, 1))[None])[..., None], .45)
     # glyph: Tsonac stones, squares within squares and a waterline, teal in the cuts
     h, y = size('glyph'); X = x % .5-.25; Y = (y-.5)*.5; r = np.maximum(np.abs(X), np.abs(Y)); cut = np.maximum.reduce([np.clip(1-np.abs(r-v)/.010, 0, 1) for v in (.19, .125, .06)]); alt = ((x/.5).astype(int) % 2 == 1); wave = np.clip(1-np.abs(Y-.05*np.sign(np.sin(x*math.tau/.125)))/.012, 0, 1)*(r < .16); wave2 = np.clip(1-np.abs(Y+.09)/.01, 0, 1)*(r < .16); cut2 = np.maximum.reduce([np.clip(1-np.abs(r-.19)/.010, 0, 1), wave, wave2]); cut = np.where(alt, cut2, cut); jt = np.clip(np.minimum(x % .5, .5-x % .5)/.008, 0, 1); g = jt*(1-.8*cut); put('glyph', g, mix(cut*np.clip(noise(105, 14, 4)[:h]+.65, 0, 1), dark*1.3*np.ones((h, N, 1))*(.4+.6*jt[..., None]), teal*1.1), .55, amp=1.2)

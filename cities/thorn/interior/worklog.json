@@ -1,81 +1,31 @@
 {
  "else": {
   "room": [
-   70,
-   "refurnished with Thorn's own pieces; not yet looked at tile by tile since",
-   "44fe9192"
+   null,
+   "no reader has marked it",
+   "this commit"
   ],
   "made piece": [
-   90,
-   "none that shows at arm's length; read tile by tile",
+   null,
+   "no reader has marked it",
    "this commit"
   ]
  },
  "items": {
-  "room:ResinShop": [
-   88,
-   "the far end is dim",
-   "this commit"
-  ],
-  "room:MothArms": [
-   82,
-   "the front hall is still dark stone",
-   "this commit"
-  ],
-  "room:SaltriceQueen": [
-   85,
-   "one kind of brown throughout",
-   "this commit"
-  ],
-  "room:ThornPalace": [
-   78,
-   "the middle floor of the council hall is still empty",
-   "this commit"
-  ],
-  "room:Nine": [
-   88,
-   "dark high windows on one side",
-   "this commit"
-  ],
-  "room:SaintRoris": [
-   82,
-   "jars stand in for offerings; look again at the altar end",
-   "this commit"
-  ],
-  "room:Canal09": [
-   70,
-   "full enough for the check; not yet looked at tile by tile",
-   "this commit"
-  ],
-  "room:Canal17": [
-   70,
-   "full enough for the check; not yet looked at tile by tile",
-   "this commit"
-  ],
-  "room:Canal04Return1.3": [
-   60,
-   "nothing loose in it",
-   "44fe9192"
-  ],
-  "room:NineReturn1.1": [
-   62,
-   "one room to prove lit",
-   "44fe9192"
-  ],
   "part:furnishing check, all 91": [
    75,
    "full run is going, with room kinds, the smithy pieces the game holds, and lights before hangings",
    "this commit"
   ],
   "part:furniture as game models": [
-   50,
-   "code written, export not yet run",
-   "44fe9192"
+   92,
+   "64 pieces exported and in budget; how they look is marked piece by piece",
+   "this commit"
   ],
   "part:plaster": [
-   80,
-   "moved to the shared recipe; marks and cracks for poor rooms still to lay",
-   "44fe9192"
+   null,
+   "quiet limewash in place of the scratched one; no reader yet",
+   "this commit"
   ],
   "part:reed, mat, thatch, glass sheets": [
    65,
@@ -97,36 +47,6 @@
    "none; walked in the rooms' collision",
    "f03a15cc"
   ],
-  "piece:reed stool": [
-   85,
-   "the cane is a set of straight lines",
-   "this commit"
-  ],
-  "piece:watch bench": [
-   85,
-   "all one tone of wood",
-   "this commit"
-  ],
-  "piece:watch wall shelf": [
-   85,
-   "all one tone of wood",
-   "this commit"
-  ],
-  "piece:thorn drying rack": [
-   86,
-   "the washing hangs too evenly",
-   "this commit"
-  ],
-  "piece:reed star": [
-   86,
-   "thin tassels",
-   "this commit"
-  ],
-  "piece:watch bunk": [
-   88,
-   "the blanket lies flat",
-   "this commit"
-  ],
   "part:beds": [
    88,
    "seven models with frame, mattress, pillow and blanket at the height people lie at; pillow edges a little sharp",
@@ -140,6 +60,56 @@
   "part:cost, by docs/cost.md": [
    93,
    "none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220",
+   "this commit"
+  ],
+  "room:Nine": [
+   48,
+   "marked before the altar, the plaster and the light were redone: no altar in view, pews in a loose cluster, bare hall",
+   "this commit"
+  ],
+  "room:Canal04Return1.3": [
+   45,
+   "marked before the windows and plaster were redone: loose window slabs, drawn cracks, almost nothing in it",
+   "this commit"
+  ],
+  "room:DockTavern": [
+   66,
+   "marked before the middle table: empty middle, one orange wood, tidy small things",
+   "this commit"
+  ],
+  "room:ThornPalace": [
+   55,
+   "marked before the pillar left the view: hangings crossed by shelves, one zigzag everywhere, purpose unclear",
+   "this commit"
+  ],
+  "room:Cardruhn": [
+   67,
+   "a drawn book that reads as a red block, bare upper walls, plain beds",
+   "this commit"
+  ],
+  "room:SaintRoris": [
+   52,
+   "marked before the altar was made solid: thin hoops, one tan block everywhere",
+   "this commit"
+  ],
+  "room:ResinShop": [
+   50,
+   "marked before the ribs and windows were redone: purpose unclear behind its parapet, flat light",
+   "this commit"
+  ],
+  "room:NineReturn1.1": [
+   50,
+   "dark, a blank block wall by the stair, nearly empty",
+   "this commit"
+  ],
+  "room:Canal19": [
+   68,
+   "marked before the ribs were redone: ribs out of line, scratched plaster, empty niche",
+   "this commit"
+  ],
+  "room:MerchantHall": [
+   62,
+   "marked before its lanterns were raised: gloomy, one brown, no signs of use",
    "this commit"
   ]
  }

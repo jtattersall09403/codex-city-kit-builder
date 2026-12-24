@@ -1,4 +1,4 @@
-{"room": "Canal27.1", "kind": "home", "about": "A porter's family above. They are saving for a boat and the money is in the oil jar.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal27.1", "kind": "home", "about": "A porter's family above. They are saving for a boat and the money is in the oil jar.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [7.766, 0.946, 0.0, 3.1416], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-2.097, -0.677, 0.0, 1.4914], "form": "thorn:FurnitureReedStripedBed"},
@@ -20,7 +20,7 @@
   {"id": "kit-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.2}, "why": "spare bedding", "owner": "the porter's household", "contents": "clothes", "lock": 1, "pose": [4.723, -1.338, 0.0, 3.0622], "form": "thorn:FurnitureReedPaintedChest"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.1}, "why": "their good clothes", "pose": [6.41, -1.542, 0.0, 3.0622], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.05}, "why": "filled from the canal each morning", "pose": [7.314, -1.586, 0.0, 3.0622], "form": "thorn:FurnitureThornWashstand"},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-b", "pose": [-2.633, 1.972, 1.215, 0.0], "form": "King of the Murkmire.esp:0157E5"},
+  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-b", "pose": [-2.646, 1.972, 1.215, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"piece": "reed woven panel", "role": "dressing", "why": "keeps the damp of the wall off", "put": {"hung": "e", "in": "zone:1.0", "along": 0.5, "height": 1.5}, "id": "sign-c", "pose": [8.144, 0.039, 0.739, 4.7124], "form": "thorn:FurnitureReedWovenPanel"},
   {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-z\u01c1", "pose": [-4.383, 1.959, 1.193, 0.0], "form": "thorn:FurnitureReedStar"},
   {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.6}, "id": "sign-z\u01c4", "pose": [4.018, 1.969, 1.166, 0.0], "form": "King of the Murkmire.esp:0C1E5C"},

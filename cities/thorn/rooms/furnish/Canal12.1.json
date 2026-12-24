@@ -1,4 +1,4 @@
-{"room": "Canal12.1", "kind": "home", "about": "The younger branch of the same field-owning family. They carve stone in the dry months and are proud of it.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal12.1", "kind": "home", "about": "The younger branch of the same field-owning family. They carve stone in the dry months and are proud of it.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.315, -7.118, 0.0, 0.1085], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-0.706, -3.529, 0.0, 0.1085], "form": "thorn:FurnitureReedStripedBed"},
@@ -30,9 +30,7 @@
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.05}, "why": "filled from the canal each morning", "pose": [2.117, 7.954, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.0-4", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [2.256, 6.016, 1.23, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-f", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the younger field-owners", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"role": "goods", "goods": "kitchen", "owner": "the younger field-owners", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "e", "in": "zone:1.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [2.08, -3.493, 1.35, 4.7124]},
-  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "e", "in": "zone:1.0", "along": 0.5, "height": 1.5}, "id": "sign-a", "pose": [2.192, 1.835, 1.33, 4.6813], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-g", "role": "goods", "put": {"on": "sign-a"}, "goods": "household", "owner": "the younger field-owners", "amount": "some", "why": "the good things, out of reach"},
-  {"role": "goods", "goods": "kitchen", "owner": "the younger field-owners", "amount": "some", "why": "strung up to dry where the smoke reaches it", "put": {"hung": "e", "in": "zone:1.0", "along": 0.62, "height": 1.7}, "wide": 1.2, "id": "wall-l", "pose": [2.293, -0.037, 1.35, 4.7124]}
+  {"role": "goods", "goods": "kitchen", "owner": "the younger field-owners", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "e", "in": "zone:1.0", "along": 0.62, "height": 1.7}, "wide": 1.2, "id": "wall-g", "pose": [2.293, -0.037, 1.35, 4.7124]},
+  {"role": "goods", "goods": "kitchen", "owner": "the younger field-owners", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "e", "in": "zone:1.0", "along": 0.7}, "id": "along-m", "pose": [2.065, -0.895, 0.0, 4.7124]}
  ],
  "left_free": []}

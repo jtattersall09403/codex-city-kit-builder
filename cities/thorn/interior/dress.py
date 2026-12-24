@@ -90,6 +90,33 @@ def enrich(F, plan, rec, rows, free, reach=None):
                         got = add(dict(base, put={how: side, 'in': z, 'along': a, 'height': v}, **({'wide': w} if w else {})), on)
                         if got: return got
 
+    # the open middle of a big room: people draw up a table there
+    from shapely.geometry import Polygon, Point; from shapely import maximum_inscribed_circle; from itertools import combinations_with_replacement as pick
+    QUIET = {'cell', 'altar', 'shrine', 'open hold floor', 'work floor', 'practice floor', 'confiscation store', 'strongroom', 'devotion point'} | set(BARE)
+    for r in R:
+        z = 'zone:'+r['id'].split('.', 1)[1]; q = zones[z]
+        if q['roles'] & QUIET or any('floor' in x or 'shrine' in x for x in q['roles']) or r['area'] < 16: continue
+        names = [z]+[x['id'] for x in rec['reserves'] if x['room'] == r['id']]; at = {k: np.array(F.room.spot(k)[0][:2]) for k in names if k in F.room.parts or k == z}; spots_ = [(np.mean([at[k] for k in c], 0), list(c)) for c in pick(list(at)[:14], 3)]
+        for turn in range(min(4, 1+int(r['area']//45))):
+            g = Polygon(r['outline']).buffer(0)
+            for t in F.L.values():
+                if not t.flat and abs(t.t.pose[2]-r['floor']) < .6: g = g-t.plan.envelope
+            for x in rec['reserves']:
+                if x['room'] == r['id'] and x['role'] != 'light': g = g-Point(x['position'][:2]).buffer(.45)
+            for d in rec['doors']:
+                if d['room'] == r['id']: g = g-Point(d['arrival'][:2]).buffer(1.)
+            if g.is_empty or g.area < 4: break
+            c = maximum_inscribed_circle(g); m = np.array(c.coords[0]); got = None
+            if c.length < 1.75: break
+            near = sorted((float(np.hypot(*(p-m))), n) for p, n in spots_ if g.contains(Point(p)))[:12]; kind = 'round table' if turn % 2 == 0 else 'work table'; sale = bool(q['roles'] & {'counter', 'bench', 'hearth', "brokers' table"})
+            why = ['wherever there is room, somebody draws up a stool', 'for whoever comes in late', 'moved nearer the light on dark days', 'cards and dice, when the work is done'][(H.s+made[0]) % 4]
+            for piece in (kind, 'round table', 'small table'):
+                got = next((v for d_, n in near if d_ < .9 for f in 'se' for v in [add(dict(k='mid', piece=piece, role='table', user=H.folk, why=why, put={'middle': n, 'faces': f}), ('kitchen', 'cups left from last night') if sale else ('household', 'whatever was in somebody\'s hands'))] if v), None)
+                if got: break
+            if not got: break
+            for side in ('front', 'back', 'left', 'right')[:4 if q['area'] > 28 else 3]:
+                next((v for slide in (0, .25, -.25) for v in [add(dict(k='seat', piece='stool', role='seat', user=H.folk, why='pulled up to the table', put={'at': got['id'], 'side': side, **({'slide': slide} if slide else {})}))] if v), None)
+
     # the walls
     for turn in range(16):
         B = [b for b in C.blank(rec, F.room) if b[0] in zones and b[0] not in named and not any(q['at'] == b[0] and q.get('wall') == b[1] for q in free)]
@@ -118,6 +145,10 @@ def enrich(F, plan, rec, rows, free, reach=None):
                     if got: break
                 if got: break
         if not got and not any(r in q['roles'] for r in BARE): got = next((g for side in np.roll(list('nesw'), q['turn']) for g in [hang(z, str(side))] if g), None)          # no floor left: up the walls
+        if not got and not any(r in q['roles'] for r in BARE):          # nor wall: from the beams
+            for piece, why in (('hanging basket', 'kept from the mice'), ('drying elves ear', 'hung to dry where the air moves'), ('drying frost mirriam', 'dried for the winter')):
+                got = next((g for v in ((.2, .2), (.8, .8), (.2, .8), (.8, .2), (.5, .2), (.5, .8), (.2, .5), (.8, .5)) for g in [add(dict(k='dry', piece=piece, role='dressing', why=why, put={'over': z, 'where': list(v)}))] if g), None)
+                if got: break
         if got: q['stands'] += round(got.get('wide', .5)/.5)
         else: floors_done.add(z)
     return rows, free

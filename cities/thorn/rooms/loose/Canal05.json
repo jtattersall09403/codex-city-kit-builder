@@ -1,7 +1,7 @@
 {"room": "Canal05", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
   {"id": "loose-1", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [0.986, 2.378, 0.8, 1.4769], "owner": "the trap maker's household"},
-  {"id": "loose-2", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [0.991, 2.375, 0.855, 1.01], "owner": "the trap maker's household"},
+  {"id": "loose-2", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [0.991, 2.375, 0.855, 1.2901], "owner": "the trap maker's household"},
   {"id": "loose-3", "edid": "BasicTankard01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [1.208, 2.266, 0.8, 4.109], "owner": "the trap maker's household"},
   {"id": "loose-4", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "table-a", "goods": "goods-a", "pose": [0.834, 1.988, 0.8, 5.7587], "owner": "the trap maker's household"},
   {"id": "loose-5", "edid": "FoodSalmon", "record": "ALCH", "on": "board-a", "goods": "goods-b", "pose": [2.321, 0.921, 0.8, 1.8981], "owner": "the trap maker's household"},
@@ -16,11 +16,9 @@
   {"id": "loose-14", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-0.821, 0.532, 0.257, 4.2461], "owner": "the trap maker's household"},
   {"id": "loose-15", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-1.187, 0.923, 0.0, 4.7261], "owner": "the trap maker's household"},
   {"id": "loose-16", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [0.754, 5.509, 0.0, 4.303], "owner": "the trap maker's household"},
-  {"id": "loose-17", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [1.221, 5.652, 0.0, 4.423], "owner": "the trap maker's household"},
-  {"id": "loose-18", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [1.502, -4.85, 0.03, 0.857], "owner": "a servant or apprentice"},
-  {"id": "loose-19", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.857, -0.766, 0.287, 3.079], "owner": "the trap maker's household"},
-  {"id": "loose-20", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.386, -0.769, 0.287, 3.079], "owner": "the trap maker's household"},
-  {"id": "loose-21", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [2.405, -3.783, 0.03, 1.5947], "owner": "the trap maker's household"},
-  {"id": "loose-22", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [2.269, -3.208, 0.03, 2.3147], "owner": "the trap maker's household"},
-  {"id": "loose-23", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [1.934, -3.561, 0.03, 2.6747], "owner": "the trap maker's household"}
+  {"id": "loose-17", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [1.502, -4.85, 0.03, 0.857], "owner": "a servant or apprentice"},
+  {"id": "loose-18", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.857, -0.766, 0.287, 3.079], "owner": "the trap maker's household"},
+  {"id": "loose-19", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.386, -0.769, 0.287, 3.079], "owner": "the trap maker's household"},
+  {"id": "loose-20", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [2.405, -3.783, 0.03, 1.5947], "owner": "the trap maker's household"},
+  {"id": "loose-21", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [2.439, -3.265, 0.03, 2.1947], "owner": "the trap maker's household"}
  ]}

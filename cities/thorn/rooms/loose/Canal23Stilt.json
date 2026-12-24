@@ -5,10 +5,14 @@
   {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.823, 1.355, 0.8, 0.1403], "owner": "the ferry hand"},
   {"id": "loose-4", "edid": "Spigot01", "record": "ACTI", "on": "bench-a", "goods": "goods-a", "pose": [-1.732, 1.81, 0.8, 6.2132], "owner": "the ferry hand"},
   {"id": "loose-5", "edid": "BlacksmithHammer01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.642, 2.17, 1.186, 1.5357], "owner": "the ferry hand"},
-  {"id": "loose-6", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.797, 2.448, 0.257, 3.2171], "owner": "the ferry hand"},
-  {"id": "loose-7", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.686, 1.916, 0.257, 5.0171], "owner": "the ferry hand"},
-  {"id": "loose-8", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.316, 2.519, 0.0, 4.4171], "owner": "the ferry hand"},
-  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [0.444, -2.346, 0.0, 0.0069], "owner": "the ferry hand"},
-  {"id": "loose-10", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [0.12, -2.034, 0.0, 0.9669], "owner": "the ferry hand"},
-  {"id": "loose-11", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [0.612, -1.919, 0.0, 0.4869], "owner": "the ferry hand"}
+  {"id": "loose-6", "edid": "MudcrabToken", "record": "MISC", "on": "sign-o", "goods": "goods-b", "pose": [1.128, -2.58, 1.63, 4.1611], "owner": "the ferry hand"},
+  {"id": "loose-7", "edid": "MudcrabToken", "record": "MISC", "on": "sign-o", "goods": "goods-b", "pose": [1.188, -2.61, 1.63, 4.6329], "owner": "the ferry hand"},
+  {"id": "loose-8", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "sign-o", "goods": "goods-b", "pose": [1.501, -2.58, 1.73, 3.0568], "owner": "the ferry hand"},
+  {"id": "loose-9", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-e", "pose": [-1.228, -2.681, 1.614, 3.1416], "owner": "the ferry hand"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [-0.953, -1.008, 0.0, 4.6755], "owner": "teaches picking pockets"},
+  {"id": "loose-11", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.755, 2.406, 0.257, 1.6293], "owner": "the ferry hand"},
+  {"id": "loose-12", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.639, 1.846, 0.257, 3.4293], "owner": "the ferry hand"},
+  {"id": "loose-13", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.001, 2.391, 0.0, 3.1214], "owner": "the ferry hand"},
+  {"id": "loose-14", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [0.479, 2.394, 0.0, 3.1214], "owner": "the ferry hand"},
+  {"id": "loose-15", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [-0.512, 2.466, 0.0, 4.3214], "owner": "the ferry hand"}
  ]}

@@ -156,11 +156,11 @@ def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', fu
     for k in used: s.piece(k, c.pieces[k].merged())
     for q in c.refs: s.place(q['piece'], q['at'], q['yaw'], q['scale'])
     if furnished: import dressed; s.piece('furniture', dressed.mesh(c.id).merged()); s.place('furniture', (0, 0, 0), 0., 1.)
-    for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(2.4 if l['kind'] != 'day' else 5.), l.get('radius', .12))
+    for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(3.6 if l['kind'] != 'day' else 3.2), l.get('radius', .12))
     for r in c.rooms:            # the even light a game cell has everywhere: shadowless, weak
         x0, y0, x1, y1 = r.poly.bounds; nx, ny = max(1, round((x1-x0)/4.5)), max(1, round((y1-y0)/4.5)); P = [(x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)]; P = [p for p in P if r.poly.buffer(-.5).contains(Point(p))] or [r.poly.representative_point().coords[0]]
         if r.info.get('dome'): P.append(tuple(r.info['dome']['at']))
-        for x, y in P: s.lamp([x-c.origin[0], y-c.origin[1], r.z-c.origin[2]+min(r.h, 5)*.55], (1., .93, .84), r.poly.area*1.25/len(P)*max(1, r.h/3.2), .6, False)
+        for x, y in P: s.lamp([x-c.origin[0], y-c.origin[1], r.z-c.origin[2]+min(r.h, 5)*.55], (1., .93, .84), r.poly.area*.8/len(P)*max(1, r.h/3.2), .6, False)
     fire.draw(s.b, c.fires)
     made = []; Path(out).mkdir(parents=True, exist_ok=True)
     for name, (eye, aim, lens) in (views or eyes(c)).items(): p = Path(out)/f'{c.id}-{name}{tag}.jpg'; s.shoot(p, eye, aim, lens, size, spp, .6); made.append(p)
@@ -179,11 +179,11 @@ def eyes(c, n=2):
             for k, a in enumerate(A):
                 ray = LineString([p, p+30*np.array([math.cos(a), math.sin(a)])]); h = ray.intersection(wall); D[k] = Point(p).distance(h) if not h.is_empty else 0.
                 if tall is not None and ray.intersects(tall): D[k] = min(D[k], Point(p).distance(ray.intersection(tall)))
-            F2 = np.minimum(D, 11); s = np.array([sum(F2[(k+j) % 48]*(1 if abs(j) < 5 else .7) for j in range(-6, 7)) for k in range(48)]); k = int(s.argmax()); cand.append((s[k], p, A[k], np.sort(F2[(k+np.arange(-6, 7)) % 48])[2]))
+            F2 = np.minimum(D, 11); s = np.array([sum(F2[(k+j) % 48]*(1 if abs(j) < 5 else .7) for j in range(-6, 7)) for k in range(48)]); k = int(s.argmax()); cand.append((s[k]*(.6 if tall is not None and tall.distance(Point(p)) < 1.5 else 1.), p, A[k], np.sort(F2[(k+np.arange(-6, 7)) % 48])[2]))
         d = [np.array(x['arrival'][:2])+o[:2] for x in c.doors if x['room'] == r.id]; size = math.sqrt(r.poly.area); first = max(cand, key=lambda x: x[0]*(1-.25*(min(np.hypot(*(x[1]-q)) for q in d)/size if d else 0))); second = max(cand, key=lambda x: x[0]*(.5+.5*min(1, np.hypot(*(x[1]-first[1]))/size)*(1-math.cos(x[2]-first[2]))/2))
         key = next((q for w in ('altar', 'counter', 'open hearth', 'hearth', 'forge', 'factor\'s bench', 'public balance', 'own wall') for q in c.reserves if q['room'] == r.id and q['role'] == w), None)
         if key is not None:          # a third eye on what the room is for
-            at = np.array(key['position'][:2])+o[:2]; n = np.array([-math.sin(key['position'][3]), math.cos(key['position'][3])]); good = [(-abs(math.dist(p, at)-min(6.5, size*.9))-2.5*abs(float(np.linalg.det(np.array([n, (p-at)/max(math.dist(p, at), .1)]))))-(4 if (p-at) @ n < .5 and key['wall'] is not None else 0)-3*bool(tall is not None and LineString([p, at]).intersects(tall.buffer(-.12))), i) for i, (_, p, _, _) in enumerate(cand) if r.poly.buffer(-.05).contains(LineString([p, p+(at-p)*.85]))]
+            at = np.array(key['position'][:2])+o[:2]; n = np.array([-math.sin(key['position'][3]), math.cos(key['position'][3])]); good = [(-abs(math.dist(p, at)-min(6.5, size*.9))-2.5*abs(float(np.linalg.det(np.array([n, (p-at)/max(math.dist(p, at), .1)]))))-(4 if (p-at) @ n < .5 and key['wall'] is not None else 0)-3*bool(tall is not None and LineString([p, at]).intersects(tall.buffer(-.12)))-3*bool(tall is not None and tall.distance(Point(p)) < 1.5), i) for i, (_, p, _, _) in enumerate(cand) if r.poly.buffer(-.05).contains(LineString([p, p+(at-p)*.85]))]
             if good: p = cand[max(good)[1]][1]; V[key_(r)+'c'] = ([*(p-o[:2]), z+1.62], [*(at-o[:2]), z+1.3], 18)
         for t, (_, p, a, _) in zip('ab', (first, second)): V[key_(r)+t] = ([*(p-o[:2]), z+1.62], [*(p-o[:2]+5*np.array([math.cos(a), math.sin(a)])), z+1.40], 16)
     return V

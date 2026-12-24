@@ -1,4 +1,4 @@
-{"room": "TearFactors", "kind": "home", "about": "A common room for traders from Tear, with a keeper who hears every price first.", "table": "5933a06595dd", "narrow": [],
+{"room": "TearFactors", "kind": "home", "about": "A common room for traders from Tear, with a keeper who hears every price first.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "table-a", "piece": "dres small table", "role": "table", "put": {"against": "wall-0.0-1", "along": 0.5}, "why": "near the fire, where it is warm to eat", "user": "the keeper of the lodging", "serves": [], "must": true, "pose": [-3.707, -1.4, 0.0, 1.5708], "form": "thorn:FurnitureDresSmallTable"},
   {"id": "seat-a", "piece": "dres chair", "role": "seat", "put": {"at": "table-a", "side": "right", "slide": 0.8}, "why": "one each", "user": "the keeper of the lodging", "must": true, "pose": [-3.559, -0.663, 0.0, 0.0], "form": "thorn:FurnitureDresChair"},

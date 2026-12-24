@@ -18,6 +18,7 @@ import numpy as np
 from shapely.geometry import Point, LineString, Polygon
 from furnish import check as C
 from furnish import put as U
+from furnish.put import backed
 import groups
 import households as H
 import own
@@ -200,7 +201,7 @@ def offer(p, q): p.goods(q['id'], 'offerings', p.folk, 'few', p.h.shrine(q))
 def bare(p, q): p.h.hanging(p, q)
 def clear(p, q): p.leave(q['id'], q.get('note') or {'guard post': 'a guard stands here', 'open hearth': 'the household sits round it'}.get(q['role'], 'kept clear for its use'))
 def rugged(p, q): p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'sewn'], 'soft floor for the children'); clear(p, q)
-def pew(p, q): p.add('pew', 'back bench', 'seat', [{'fills': q['id']}], 'faces the first shrine', must=True, user='worshippers', serves=p.serves)
+def pew(p, q): p.add('pew', 'back bench', 'seat', [{'fills': q['id']}], q.get('note') or 'faces the first shrine', must=True, user='worshippers', serves=p.serves)
 def game(what, piece=None, by='the smith'):
     """A usable piece the game holds; where none is held yet its spot is kept and the piece is asked for."""
     if piece is None: return lambda p, q: (p.wants.append(f"{what}, usable, for {q['id']}"), p.leave(q['id'], f'{what} stands here: the game\'s own usable piece, not yet in the table'))
@@ -285,6 +286,7 @@ class Fit:
         if kind in ('hung', 'over'):
             for l in self.rec['lights']:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
+        if kind == 'hung' and backed(self.w, t.t) > .12: return 'hangs over an opening'
         if t.t.piece.get('lid'):
             p = t.plan.buffer(-.05); a, b = t.hi, t.hi+t.t.piece['lid']; xy = C.cells(p)
             if self.w.inside(np.array([[x, y, z] for x, y in xy for z in np.arange(a+.05, b, .1)]), .005).any(): return 'its lid meets the building'
@@ -319,6 +321,12 @@ class World(U.Drawn):
 class Room(U.Room):
     """The shared Room, each stretch of bare wall measured once an interior."""
     keep = {}
+
+    def __init__(self, record, world, pieces):
+        k = json.dumps(record, sort_keys=True, default=str)          # another interior, or this one built anew: nothing measured before holds
+        if Room.now != (k, len(getattr(world, 't', getattr(world, 'c', ())))): Room.now = (k, len(getattr(world, 't', getattr(world, 'c', ())))); Room.keep.clear(); Floors.keep.clear()
+        super().__init__(record, world, pieces)
+    now = None
 
     def once(self, name, *a):
         k = (name, *[np.asarray(v, float).round(4).tobytes() for v in a])
@@ -508,7 +516,7 @@ def keep(k):
     """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
     from furnish.reach import Used
     path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
-    Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
+    Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]+[[i, 'it hangs over an opening'] for i, t in room.things.items() if sh.exists() and t.piece['kind'] == 'hung' and backed(C.Drawn(np.load(sh), S_), t) < .92]
     if not faults:
         head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.write_text('{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'); (WORK/k/'furnish.json').write_text(path.read_text())
         text = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(text); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))

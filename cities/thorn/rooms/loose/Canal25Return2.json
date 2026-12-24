@@ -8,7 +8,7 @@
   {"id": "loose-6", "edid": "Charcoal", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.393, 3.803, 0.9, 0.9231], "owner": "the tutor's household"},
   {"id": "loose-7", "edid": "PaperRoll", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.061, 4.043, 0.829, 3.1312], "owner": "the tutor's household"},
   {"id": "loose-8", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.991, 0.474, 0.8, 5.996], "owner": "the tutor's household"},
-  {"id": "loose-9", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.996, 0.473, 0.875, 5.8229], "owner": "the tutor's household"},
+  {"id": "loose-9", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.996, 0.473, 0.875, 5.9268], "owner": "the tutor's household"},
   {"id": "loose-10", "edid": "GlazedPlate01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-0.992, 0.083, 0.8, 4.4457], "owner": "the tutor's household"},
   {"id": "loose-11", "edid": "FrogLegCooked", "record": "ALCH", "on": "table-a", "goods": "goods-b", "pose": [-0.972, 0.048, 0.83, 4.6808], "owner": "the tutor's household"},
   {"id": "loose-12", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [-1.022, -0.216, 0.8, 1.9633], "owner": "the tutor's household"},
@@ -42,6 +42,6 @@
   {"id": "loose-40", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "goods": "along-zj", "pose": [3.234, -3.98, 0.0, 1.6466], "owner": "the tutor's household"},
   {"id": "loose-41", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "goods": "along-zj", "pose": [3.273, -3.511, 0.0, 2.2466], "owner": "the tutor's household"},
   {"id": "loose-42", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-zj", "pose": [3.15, -3.034, 0.257, 1.6403], "owner": "the tutor's household"},
-  {"id": "loose-43", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-z\u0094", "pose": [-1.36, -3.957, 0.0, 0.0377], "owner": "the tutor's household"},
-  {"id": "loose-44", "edid": "CastIronPotSmall01", "record": "MISC", "on": "floor", "goods": "along-z\u0094", "pose": [-0.563, -3.94, 0.0, 0.0377], "owner": "the tutor's household"}
+  {"id": "loose-43", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-z\u00a4", "pose": [-1.695, -3.98, 0.0, 0.0097], "owner": "the tutor's household"},
+  {"id": "loose-44", "edid": "CastIronPotSmall01", "record": "MISC", "on": "floor", "goods": "along-z\u00a4", "pose": [-0.896, -3.975, 0.0, 0.0097], "owner": "the tutor's household"}
  ]}

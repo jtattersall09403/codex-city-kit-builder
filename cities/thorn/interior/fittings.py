@@ -205,35 +205,38 @@ def rails(style, w, h=2.1):
     m.boxes.append([0, .22, h/2, w, .14, h, 0.]); return m
 
 
+def sun9(m, z0, k=1., back=0.):
+    """The Nine's sign: a gilt sun with nine rays, raised on a painted recess. k: how much larger than a side shrine's."""
+    v0, v1 = T('gilt'); vm = (v0+v1)/2; P = lambda q, a, y: np.array([q*k*math.sin(a), back+y*k, z0+q*k*math.cos(a)]); s9 = math.tau/18
+    for i in range(9):
+        for j, (R, g) in enumerate(((.40, .085), (.27, .06))):          # long rays, and short ones between them
+            a = math.tau*i/9+j*s9; tip, l, c, rt = P(R, a, .052), P(.13, a-g*2.6, .05), P(.13, a, .078), P(.13, a+g*2.6, .05); m.tris('trim', [l, tip, c], [(0, v0), (R/4, vm), (0, vm)], 1.2); m.tris('trim', [c, tip, rt], [(0, vm), (R/4, vm), (0, v1)], 1.0)
+    for i in range(18):          # the face: a low boss with a rim
+        a, b = i*s9, (i+1)*s9
+        for q0, y0, q1, y1, c in ((.155, .05, .145, .085, .9), (.145, .085, .12, .085, 1.25), (.12, .085, .0, .11, 1.1)):
+            A = [P(q0, a, y0), P(q1, a, y1), P(q1, b, y1), P(q0, b, y0)]; uv = [(q0*a/4, v0), (q0*a/4, vm), (q0*b/4, vm), (q0*b/4, v0)]
+            m.tris('trim', [A[3], A[1], A[0]], [uv[3], uv[1], uv[0]], c); q1 and m.tris('trim', [A[3], A[2], A[1]], [uv[3], uv[2], uv[1]], c)
+
+
 def niche(style, w=.95, h=2.2, sun=False):
     """A household shrine: a framed recess with a shelf for the ancestors' things."""
     m = Mesh(); d = .30; a = 'pointed' if style in ('dres', 'civic', 'velothi') else 'round' if style == 'imperial' else 'rect'; mat = body(style); s = tone(style); f = front(-w/2, w/2, d, 0, h); o = outline(a, w/2, .92, w-.38, h-1.1, 4)
     zone(m, f, 0, h, mat, [o], 0., None, lambda s_, y: np.interp(y, [0, .5], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); B(m, mat, -w/2, w/2, 0, d, 0, h, .85*s, 'nsb'); reveal(m, f, o, d-.04, 'trim' if False else mat, 0., 0., 'fill', 'dome' if sun else dict(velothi='dome', dres='ochre').get(style, mat), (lambda uv: uv*[1, .9]+[0, .03]) if sun else None, .8, .55, True, .7)
-    if sun:          # one of the Nine: a gilt sun with nine rays, raised on the painted recess
-        z0 = 1.98; v0, v1 = T('gilt'); vm = (v0+v1)/2; P = lambda q, a, y: np.array([q*math.sin(a), y, z0+q*math.cos(a)]); s9 = math.tau/18
-        for i in range(9):
-            for j, (R, g) in enumerate(((.40, .085), (.27, .06))):          # long rays, and short ones between them
-                a = math.tau*i/9+j*s9; tip, l, k, rt = P(R, a, .052), P(.13, a-g*2.6, .05), P(.13, a, .078), P(.13, a+g*2.6, .05); m.tris('trim', [l, tip, k], [(0, v0), (R/4, vm), (0, vm)], 1.2); m.tris('trim', [k, tip, rt], [(0, vm), (R/4, vm), (0, v1)], 1.0)
-        for i in range(18):          # the face: a low boss with a rim
-            a, b = i*s9, (i+1)*s9
-            for q0, y0, q1, y1, c in ((.155, .05, .145, .085, .9), (.145, .085, .12, .085, 1.25), (.12, .085, .0, .11, 1.1)):
-                A = [P(q0, a, y0), P(q1, a, y1), P(q1, b, y1), P(q0, b, y0)]; uv = [(q0*a/4, v0), (q0*a/4, vm), (q0*b/4, vm), (q0*b/4, v0)]
-                m.tris('trim', [A[3], A[1], A[0]], [uv[3], uv[1], uv[0]], c); q1 and m.tris('trim', [A[3], A[2], A[1]], [uv[3], uv[2], uv[1]], c)
+    if sun: sun9(m, 1.98)
     band(m, f, o, .10, .035, 'trim', T(dict(dres='gilt', velothi='bluetile', civic='gilt', tile='teal').get(style, 'voussoir')), False); B(m, 'trim', -w/2-.05, w/2+.05, 0, d+.12, .80, .90, 1., 's', 'nosing'); B(m, 'trim', -w/2-.015, w/2+.015, 0, d+.02, .42, .66, 1., 'sbt', dict(dres='fret', velothi='mould', civic='wine', tile='teal').get(style, 'carved')); m.boxes.append([0, .15, h/2, w, .3, h, 0.]); return m
 
 
 def altar(style='velothi', big=True):
-    """The devotion wall of a shrine: steps, altar block, and a tall recess framed in blue glaze and gilt."""
-    m = Mesh(); w, h = 2.3, 3.5; d = .42; f = front(-w/2, w/2, d, .45, h); o = outline('pointed', w/2, .75, 1.15, 2.0, 5); O = outline('pointed', w/2, .02, w-.05, h-.47, 5)
-    g = sh.Polygon(O)-sh.Polygon(o)
-    for p in pieces_of(g): 
-        r = [np.array(p.exterior.coords)[:-1]]+[np.array(q.coords)[:-1] for q in p.interiors]; r = [ring_of(sh.Polygon(r[0]))]+[ring_of(sh.Polygon(x))[::-1] for x in r[1:]]; al = np.concatenate(r); v = T('bluetile'); uv = np.stack([al[:, 0]/4*1.0, v[0]+.012+(al[:, 1]/.32 % 1)*0+.0*al[:, 1]], -1)
-        # blue glazed field laid as three strips following the arch
-    for a, s0, s1 in ((o, 0., .30),):
-        band(m, f, a, .12, .10, 'trim', T('gilt'), True); 
-    A = outline('pointed', w/2, .75, 1.15+.24, 2.0+.14, 5); band(m, f, A, .34, .05, 'trim', T('bluetile'), True); C = outline('pointed', w/2, .75, 1.15+.92, 2.0+.54, 5); band(m, f, C, .10, .10, 'trim', T('gilt'), True)
-    reveal(m, f, o, .38, 'block', .1, .08, 'fill', 'dome', lambda uv: uv*[1, .9]+[0, .03], .9, .7, True, .9); B(m, 'block', -w/2, w/2, 0, .10, 0, h-.3, .8, 'sb'); B(m, 'block', -w/2-.02, w/2+.02, 0, d+.02, 0, 1.2, .9, 'sb')
+    """The devotion wall of a shrine: steps, altar block, and behind it a solid pier with a deep lit recess. The Dunmer's is pointed, in blue glaze and gilt; the Nine's is round, with their sun."""
+    m = Mesh(); nine = style == 'imperial'; w, h = (1.96, 3.7) if nine else (2.3, 3.6); d = .42; mat = 'dressed' if nine else 'block'; tint = tone(style); kind = 'round' if nine else 'pointed'; f = front(-w/2, w/2, d, .45, h); o = outline(kind, w/2, .75, 1.35, 2.05, 6)
+    zone(m, f, 0, h-.45, mat, [o], 0., None, lambda s_, y: np.interp(y, [0, 1.], [.78, 1.])[:, None]*np.ones(3)*tint, corner=0); B(m, mat, -w/2, w/2, 0, d, 0, h, .88*tint, 'nsb'); B(m, mat, -w/2, w/2, d-.01, d, 0, .46, .8*tint, 'sbtwe')
+    reveal(m, f, o, .36, mat, .04, 0., 'fill', 'dome', lambda uv: uv*[1, .9]+[0, .03], .9, .7, True, .9)
+    band(m, f, o, .11, .06, 'trim', T('gilt'), True); A = outline(kind, w/2, .75, 1.35+.22, 2.05+.12, 6); band(m, f, A, .26, .035, 'trim', T('voussoir' if nine else 'bluetile'), True)
+    for x in (-1, 1): B(m, 'trim', x*(w/2-.11)-.11, x*(w/2-.11)+.11, 0, d+.07, 1.0, h-.22, tint, 'sb', 'plain'); B(m, 'trim', x*(w/2-.11)-.14, x*(w/2-.11)+.14, 0, d+.10, h-.50, h-.24, 1., 'sb', 'gilt')          # a slim pier each side to carry the head
+    B(m, 'trim', -w/2-.09, w/2+.09, 0, d+.15, h-.22, h, tint, 's', 'mould'); B(m, 'trim', -w/2-.03, w/2+.03, 0, d+.08, .98, 1.10, tint, 'sb', 'nosing')
+    if nine: sun9(m, 2.18, 1.35, .04)
     for k, (r, z) in enumerate(((1.95, .15), (1.6, .30), (1.25, .45))):
+        r *= .82 if nine else 1.
         A_ = np.linspace(0, math.pi, 13); P = np.column_stack((r*np.cos(A_), .1+r*.82*np.sin(A_)))
         m.poly('dressed', np.column_stack((P, np.full(13, z))), None, .95)
         for i in range(12): L = math.dist(P[i], P[i+1]); v = T('nosing'); m.quad('trim', [*P[i], z-.15], [*P[i+1], z-.15], [*P[i+1], z], [*P[i], z], [(i*L/4, v[0]), ((i+1)*L/4, v[0]), ((i+1)*L/4, v[1]), (i*L/4, v[1])], .95)
@@ -336,7 +339,7 @@ def balance(style='tsonac'):
 
 # piece -> (maker, width, depth, clear floor in front, tall enough to need a wall without a window)
 KIT = dict(stove=(stove, 1.14, .7, .95, True), hearth=(hearth, 1.95, .8, 1.1, True), oven=(oven, 1.65, 1.05, .9, True), forge=(forge, 2.25, 1.25, 1.2, True), counter=(counter, None, .66, .7, False), press=(press, None, .42, .7, True), bench=(bench, None, .46, .5, False),
-           bunk=(bunk, 2.3, 1.02, .6, False), tiers=(bunk, 2.1, 1.02, .6, True), bins=(bins, None, 1.2, .8, False), worktop=(worktop, None, .7, .8, False), rest=(readingrest, None, .58, .75, False), basin=(basin, 1.0, .6, .6, False), rails=(rails, None, .32, .7, True), niche=(niche, .98, .42, .8, True), altar=(altar, 3.9, 1.75, 1.5, True), niche9=(niche, 1.5, .42, .9, True), dais=(dais, 3.2, 2.5, 1.5, False))
+           bunk=(bunk, 2.3, 1.02, .6, False), tiers=(bunk, 2.1, 1.02, .6, True), bins=(bins, None, 1.2, .8, False), worktop=(worktop, None, .7, .8, False), rest=(readingrest, None, .58, .75, False), basin=(basin, 1.0, .6, .6, False), rails=(rails, None, .32, .7, True), niche=(niche, .98, .42, .8, True), altar=(altar, 3.9, 1.75, 1.5, True), altar9=(altar, 2.04, 1.75, 1.5, True), niche9=(niche, 1.5, .42, .9, True), dais=(dais, 3.2, 2.5, 1.5, False))
 
 
 def piece(c, r, kind, w=None):
@@ -351,6 +354,7 @@ def piece(c, r, kind, w=None):
     elif kind in signs.SIGNS: w = w or signs.SIGNS[kind][1]; name = f'Own_{kind}_{st if kind in ("ledge", "backrest") else "any"}_{round(w*100)}'; make = lambda: signs.SIGNS[kind][0](st, w)
     elif KIT[kind][1] is None: name = f'{kind.title()}_{st}_{round(w*100)}'; make = lambda: KIT[kind][0](st, w)
     elif kind == 'altar': name = 'Altar_velothi'; make = altar
+    elif kind == 'altar9': name = 'Altar_nine'; make = lambda: altar('imperial')
     else: name = f'{kind.title()}_{st}'; make = lambda: KIT[kind][0](st)
     if name not in c.pieces: c.pieces[name] = make()
     return name
@@ -550,7 +554,7 @@ def springs(c, r):
         n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
-DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4)          # houses of dark board or stone drink the light: their lanterns burn stronger
+DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.4, Canal03=1.4, MerchantHall=2.0)          # houses of dark board or stone drink the light: their lanterns burn stronger
 
 
 def lights(c, r, F, n):

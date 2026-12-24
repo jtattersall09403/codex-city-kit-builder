@@ -294,6 +294,7 @@ def floors(k, lot, world, things, put, out=()):
         keep = [sh.Point(p[:2]).buffer(.62) for p in rec['checks'].values() if near(p)]+[sh.Point(d['arrival'][:2]).buffer(1.1) for d in rec['doors'] if near(d['arrival'])]+[spot(d['position'], (d['width']+.3, 1.5), d['position'][3]) for d in rec['doors'] if near(d['position'])]
         keep += [sh.Point(u['at'][:2]).buffer(.6) for u in rec['uses'] if near(u['at'])]+[spot(q['position'], q['extent'], q['position'][3], .1) for i, q in Q.items() if near(q['position']) and i not in held and q['role'] != 'light']
         keep += [sh.Point(np.array(t.middle())+t.way(t.piece['front'])*(t.half(t.way(t.piece['front']))+.35)).buffer(.35) for t in T if abs(t.pose[2]-z) < .6 and t.piece['kind'] not in ('hung', 'over', 'rug')]
+        keep += [Polygon(q).buffer(-.12) for t in T if t.piece['kind'] == 'rug' and abs(t.pose[2]-z) < .3 for lo, hi, O in t.layers() for q in O]          # a rug is walked on
         free = bare-unary_union(keep); walk = floor.buffer(-.02)-unary_union([q.buffer(.33) for q in stand]); base = max((q.area for q in getattr(walk, 'geoms', [walk])), default=0)
         def try_(text, cands, on, owner, goods=None, gap=.7):
             nonlocal free, walk, base
@@ -310,7 +311,9 @@ def floors(k, lot, world, things, put, out=()):
                         for r in (max(hx, hy)+max(hx2, hy2)+.01, max(hx, hy)+max(hx2, hy2)+.12):
                             p2 = at+[math.cos(u)*r, math.sin(u)*r]; q2 = rect(p2, a+.4*u, hx2, hy2)
                             if t.free.contains(q2) and not any(q2.intersects(m) for m in mine):
-                                w = o.exterior.distance(sh.Point(p2)); best = min(best, (w, r, tuple(p2), a+.4*u)) if best else (w, r, tuple(p2), a+.4*u)
+                                w = o.exterior.distance(sh.Point(p2))
+                                if on == 'floor' and w > max(hx2, hy2)+.3 and all(q.distance(q2) > .2 for q in stand): continue          # beside its fellow, but out on the open floor
+                                best = min(best, (w, r, tuple(p2), a+.4*u)) if best else (w, r, tuple(p2), a+.4*u)
                     if best: _, _, p2, a2 = best; mine.append(rect(p2, a2, hx2, hy2)); got += [(e2, np.array(p2), z+j*h2, a2, hx2, hy2) for j in range(up2)]
                 M = unary_union(mine); after = walk-M.buffer(.33); big = max((g.area for g in getattr(after, 'geoms', [after])), default=0)
                 if big < base-M.buffer(.33).area-.25: continue          # it would shut somebody in
@@ -358,7 +361,7 @@ def group(t, free, taken, items, share, r, boards):
             if first is None: return None
             continue
         p, a, q, at = best; first = at if first is None else first; mine.append(q); z = t.z
-        for j in range(up): got.append((e, p+[r.uniform(-.008, .008), r.uniform(-.008, .008)] if j else p, z+step*j, a+(r.uniform(-.5, .5) if j else 0), hx, hy))
+        for j in range(up): got.append((e, p+[r.uniform(-.008, .008), r.uniform(-.008, .008)] if j else p, z+step*j, a+(r.uniform(-.2, .2) if j else 0), hx, hy))
         if over and over in SIZE:
             hz = z+step*(up-1)+(.03 if 'Plate' in e else .045); got.append((over, p+[r.uniform(-.015, .015), r.uniform(-.015, .015)], hz, a+r.uniform(-.6, .6), *small(over)[1:3]))
     taken += mine; return got or None

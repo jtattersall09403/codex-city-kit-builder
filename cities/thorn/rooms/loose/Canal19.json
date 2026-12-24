@@ -42,12 +42,7 @@
   {"id": "loose-40", "edid": "Pearl", "record": "INGR", "on": "ancestor-niche-1", "goods": "goods-e", "pose": [3.532, 0.508, 0.914, 1.6758], "owner": "the tile painter's household"},
   {"id": "loose-41", "edid": "JazBay", "record": "INGR", "on": "ancestor-niche-1", "goods": "goods-e", "pose": [3.491, 1.031, 0.943, 3.2264], "owner": "the tile painter's household"},
   {"id": "loose-42", "edid": "JazBay", "record": "INGR", "on": "ancestor-niche-1", "goods": "goods-e", "pose": [3.503, 0.912, 0.943, 3.2466], "owner": "the tile painter's household"},
-  {"id": "loose-43", "edid": "HangingFrostMirriam", "record": "FLOR", "on": "wall", "goods": "wall-zz", "pose": [-2.897, -1.43, 2.102, 1.5708], "owner": "the tile painter's household"},
+  {"id": "loose-43", "edid": "WallBasket04", "record": "STAT", "on": "wall", "goods": "wall-z\u0279", "pose": [3.44, 3.93, 1.587, 4.7124], "owner": "the tile painter's household"},
   {"id": "loose-44", "edid": "GlazedJugSmall01", "record": "MISC", "on": "bed-a", "pose": [3.132, 4.435, 0.0, 3.0394], "owner": "the couple"},
-  {"id": "loose-45", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-b", "pose": [-2.123, -1.434, 0.0, 4.1603], "owner": "a child or a parent"},
-  {"id": "loose-46", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [2.366, -0.573, 0.0, 0.6813], "owner": "the tile painter's household"},
-  {"id": "loose-47", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [2.699, -0.154, 0.0, 1.0413], "owner": "the tile painter's household"},
-  {"id": "loose-48", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [2.068, -0.085, 0.0, 1.5213], "owner": "the tile painter's household"},
-  {"id": "loose-49", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [0.29, -2.358, 0.0, 0.7118], "owner": "the tile painter's household"},
-  {"id": "loose-50", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [-0.089, -1.975, 0.0, 1.6718], "owner": "the tile painter's household"}
+  {"id": "loose-45", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-b", "pose": [-2.123, -1.434, 0.0, 4.1603], "owner": "a child or a parent"}
  ]}

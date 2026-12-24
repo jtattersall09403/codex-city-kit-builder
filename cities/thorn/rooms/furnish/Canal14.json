@@ -1,4 +1,4 @@
-{"room": "Canal14", "kind": "home", "about": "The gang foreman's house. Nine people eat here in harvest and two sleep here. The pot is never small.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal14", "kind": "home", "about": "The gang foreman's house. Nine people eat here in harvest and two sleep here. The pot is never small.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [0.245, 2.68, 3.31, 2.7668], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "away from the door", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [-5.231, 1.936, 3.31, 5.0475], "form": "thorn:FurnitureReedBed"},
@@ -45,7 +45,6 @@
   {"id": "board-a", "piece": "reed small table", "role": "table", "put": {"against": "kitchen-bench-1-wall", "along": 0.9}, "why": "dough and greens", "user": "the foreman's household", "pose": [-5.466, 2.085, 0.01, 0.3351], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "goods-e", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "the foreman's household", "amount": "some", "why": "what is being cut up", "serves": ["homes"]},
   {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-7.225, 0.05, 1.081, 2.7665], "form": "thorn:FurnitureReedPegs"},
-  {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-8", "along": 0.5, "height": 1.75}, "why": "given by the gang after the flood year", "pose": [-8.571, 1.802, 1.326, 0.0172], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "own-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-9", "along": 0.5, "height": 1.75}, "why": "rice is served from it", "pose": [-9.602, 1.51, 1.375, 0.8771], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-8", "along": 0.05}, "why": "oil and pickled greens", "pose": [-8.963, 1.603, 0.01, 0.0172], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-8.395, 1.613, 0.01, 0.0172], "form": "ware:StoreJar"},

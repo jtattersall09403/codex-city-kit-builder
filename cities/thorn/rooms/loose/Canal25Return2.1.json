@@ -15,9 +15,9 @@
   {"id": "loose-13", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "table-a", "goods": "goods-b", "pose": [0.495, -0.04, 0.8, 1.7211], "owner": "the upper tutor's household"},
   {"id": "loose-14", "edid": "GlazedCup01", "record": "MISC", "on": "table-a", "goods": "goods-b", "pose": [0.508, 0.477, 0.8, 0.8954], "owner": "the upper tutor's household"},
   {"id": "loose-15", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.577, -1.647, 0.3, 1.8963], "owner": "the upper tutor's household"},
-  {"id": "loose-16", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.576, -1.645, 0.355, 2.3815], "owner": "the upper tutor's household"},
-  {"id": "loose-17", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.581, -1.645, 0.41, 2.1182], "owner": "the upper tutor's household"},
-  {"id": "loose-18", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.582, -1.654, 0.465, 1.4317], "owner": "the upper tutor's household"},
+  {"id": "loose-16", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.576, -1.645, 0.355, 2.0904], "owner": "the upper tutor's household"},
+  {"id": "loose-17", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.581, -1.645, 0.41, 1.985], "owner": "the upper tutor's household"},
+  {"id": "loose-18", "edid": "BasicWoodenPlate01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.583, -1.655, 0.465, 1.7105], "owner": "the upper tutor's household"},
   {"id": "loose-19", "edid": "GlazedCup01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.527, -1.79, 0.72, 2.9222], "owner": "the upper tutor's household"},
   {"id": "loose-20", "edid": "GlazedCup01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.614, -1.629, 0.72, 5.154], "owner": "the upper tutor's household"},
   {"id": "loose-21", "edid": "GlazedCup01", "record": "MISC", "on": "shelf-a", "goods": "goods-c", "pose": [-1.606, -1.468, 0.72, 1.5651], "owner": "the upper tutor's household"},
@@ -37,9 +37,9 @@
   {"id": "loose-35", "edid": "MudcrabToken", "record": "MISC", "on": "household-niche-1", "goods": "goods-e", "pose": [3.103, 2.663, 0.9, 4.0949], "owner": "the upper tutor's household"},
   {"id": "loose-36", "edid": "MudcrabToken", "record": "MISC", "on": "household-niche-1", "goods": "goods-e", "pose": [3.095, 2.573, 0.9, 3.2809], "owner": "the upper tutor's household"},
   {"id": "loose-37", "edid": "GhostToken", "record": "MISC", "on": "household-niche-1", "goods": "goods-e", "pose": [3.157, 2.96, 0.9, 2.4764], "owner": "the upper tutor's household"},
-  {"id": "loose-38", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [-1.393, 3.378, 0.029, 0.2453], "owner": "the couple"},
-  {"id": "loose-39", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-b", "pose": [1.946, 2.079, 0.0, 1.6063], "owner": "a child or a parent"},
-  {"id": "loose-40", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-z\u00d5", "pose": [2.726, -2.141, 0.257, 1.5499], "owner": "the upper tutor's household"},
-  {"id": "loose-41", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "goods": "along-z\u00d5", "pose": [2.614, -2.687, 0.257, 3.3499], "owner": "the upper tutor's household"},
-  {"id": "loose-42", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "goods": "along-z\u00d5", "pose": [2.29, -2.369, 0.0, 2.9899], "owner": "the upper tutor's household"}
+  {"id": "loose-38", "edid": "WallBasket03", "record": "STAT", "on": "wall", "goods": "wall-c", "pose": [0.288, -4.762, 1.577, 3.1416], "owner": "the upper tutor's household"},
+  {"id": "loose-39", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [-1.393, 3.378, 0.029, 0.2453], "owner": "the couple"},
+  {"id": "loose-40", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-b", "pose": [1.946, 2.079, 0.0, 1.6063], "owner": "a child or a parent"},
+  {"id": "loose-41", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "goods": "along-z\u00d3", "pose": [2.725, -2.148, 0.257, 1.5678], "owner": "the upper tutor's household"},
+  {"id": "loose-42", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "goods": "along-z\u00d3", "pose": [2.62, -2.66, 0.257, 3.3678], "owner": "the upper tutor's household"}
  ]}

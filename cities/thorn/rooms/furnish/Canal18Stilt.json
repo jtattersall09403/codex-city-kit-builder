@@ -1,4 +1,4 @@
-{"room": "Canal18Stilt", "kind": "home", "about": "An old couple who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal18Stilt", "kind": "home", "about": "An old couple who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the old couple", "serves": ["homes"], "must": true, "pose": [0.0, 2.265, 0.0, 4.7124], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "the old couple", "serves": ["homes"], "must": true, "pose": [-1.675, -1.71, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},
@@ -6,15 +6,17 @@
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-b", "side": "right", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-1.676, 0.253, 0.0, 1.5708], "form": "thorn:FurnitureReedRug"},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [1.992, 1.915, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-a", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the old couple", "amount": "few", "why": "small things in daily use", "serves": ["homes"]},
-  {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.75}, "why": "they are asked about old boundaries", "pose": [-2.037, -0.05, 1.316, 1.5708], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.75}, "why": "they are asked about old boundaries", "pose": [2.087, 1.897, 1.316, 4.7124], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.9}, "why": "her medicine", "pose": [-1.83, 1.928, 0.0, 1.5708], "form": "ware:StoreJar"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.1}, "why": "their good clothes", "pose": [1.396, -2.583, 0.0, 3.1416], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "filled from the canal each morning", "pose": [1.865, 2.204, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "ledge-b", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-1.942, -0.055, 1.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "ledge-b", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-1.992, -1.328, 1.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the old couple", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.08}, "why": "clothes for the other season", "pose": [-1.474, 2.446, 0.0, 0.0], "form": "ware:OpenCrate"},
-  {"role": "goods", "goods": "tools", "owner": "the old couple", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:0.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-0.0, 2.598, 1.35, 0.0]},
-  {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "s", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "id": "sign-a", "pose": [0.005, -2.632, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the old couple", "amount": "some", "why": "small tools and spare parts"}
+  {"role": "goods", "goods": "tools", "owner": "the old couple", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "wide": 1.2, "id": "wall-d", "pose": [-1.232, 2.648, 1.35, 0.0]},
+  {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.5}, "id": "sign-e", "pose": [-1.18, -2.682, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-c", "role": "goods", "put": {"on": "sign-e"}, "goods": "tools", "owner": "the old couple", "amount": "some", "why": "small tools and spare parts"},
+  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.6}, "id": "sign-h", "pose": [-2.09, 1.141, 1.215, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
+  {"piece": "reed woven panel", "role": "dressing", "why": "keeps the damp of the wall off", "put": {"hung": "s", "in": "zone:0.0", "along": 0.1, "height": 1.5}, "id": "sign-l", "pose": [1.229, -2.611, 0.739, 3.1416], "form": "thorn:FurnitureReedWovenPanel"}
  ],
  "left_free": []}

@@ -1,4 +1,4 @@
-{"room": "Canal21", "kind": "home", "about": "An old Dunmer woman who sells herbs and prays for a stolen mask. The place where it hung is kept bare.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal21", "kind": "home", "about": "An old Dunmer woman who sells herbs and prays for a stolen mask. The place where it hung is kept bare.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "wants an ancestor mask brought back", "serves": ["homes"], "must": true, "pose": [1.127, -3.362, 0.0, 1.5708], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "herb-seller-station-1-wall", "along": "middle"}, "why": "the herb seller's bench, in the best light", "user": "the old woman of the shrine court", "serves": ["homes"], "must": true, "pose": [3.906, -3.312, 0.0, 3.1416], "form": "thorn:FurnitureDresSmallTable"},
@@ -23,6 +23,6 @@
   {"id": "pegs-b", "piece": "dres pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-1.005, 1.011, 1.056, 5.2787], "form": "thorn:FurnitureDresPegs"},
   {"id": "own-a", "piece": "drying elves ear", "role": "dressing", "put": {"over": "table-1", "where": [0.2, 0.5]}, "why": "what she did not sell", "pose": [-2.987, -0.802, 1.977, 0.0], "form": "Skyrim.esm:034D2D"},
   {"id": "cask-a", "piece": "store barrel", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.06}, "why": "water, carried in each morning", "owner": "the old woman of the shrine court", "contents": "food", "lock": 0, "pose": [-0.984, -3.187, 0.01, 3.1416], "form": "ware:OakBarrelStore"},
-  {"id": "sign-a", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-1.0-3", "along": 0.5, "height": 1.5}, "why": "the best one, used at feasts", "pose": [-0.707, -1.026, 0.757, 4.7534], "form": "thorn:FurnitureThornHanging"}
+  {"id": "sign-a", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.5}, "why": "the best one, used at feasts", "pose": [-4.301, -1.517, 0.757, 1.3872], "form": "thorn:FurnitureThornHanging"}
  ],
  "left_free": []}

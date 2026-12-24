@@ -1,4 +1,4 @@
-{"room": "Canal25Return2", "kind": "home", "about": "A tutor who teaches letters to field children before work.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal25Return2", "kind": "home", "about": "A tutor who teaches letters to field children before work.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-3.675, 3.258, 0.0, 0.0], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [1.275, 2.326, 0.0, 3.4706], "form": "thorn:FurnitureReedWineBed"},
@@ -24,9 +24,10 @@
   {"id": "wait-a", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-3", "along": 0.9}, "why": "pupils sit in a row", "user": "whoever waits", "pose": [-2.76, -3.937, 0.0, 3.1427], "form": "thorn:FurnitureWatchSettle"},
   {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.75}, "why": "the children made it badly and gave it", "pose": [-4.077, 0.025, 1.343, 1.5708], "form": "thorn:FurnitureReedStar"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.1}, "why": "their good clothes", "pose": [2.66, -4.057, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"},
-  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-c", "pose": [-1.855, -4.145, 1.071, 3.1416], "form": "thorn:FurnitureReedPegs"},
+  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.0", "along": 0.62, "height": 1.55}, "id": "sign-g", "pose": [-0.929, -4.245, 1.071, 3.1416], "form": "thorn:FurnitureReedPegs"},
   {"role": "goods", "goods": "fuel", "owner": "the tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "e", "in": "zone:0.0", "along": 1.0}, "id": "along-zj", "pose": [3.22, -3.418, 0.0, 4.7124]},
-  {"role": "goods", "goods": "kitchen", "owner": "the tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.6}, "id": "along-z\u0094", "pose": [-0.737, -3.951, 0.0, 3.1416]},
-  {"role": "goods", "goods": "stores", "owner": "the tutor's household", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.6, "put": {"against": "w", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u00f0", "pose": [-3.793, -1.181, 0.0, 1.5708]}
+  {"role": "goods", "goods": "kitchen", "owner": "the tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.0, "put": {"against": "s", "in": "zone:0.0", "along": 0.7}, "id": "along-z\u00a4", "pose": [-1.5, -3.981, 0.0, 3.1416]},
+  {"role": "goods", "goods": "stores", "owner": "the tutor's household", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.6, "put": {"against": "w", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u0100", "pose": [-3.793, -1.181, 0.0, 1.5708]},
+  {"role": "goods", "goods": "fuel", "owner": "the tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "n", "in": "zone:0.0", "along": 0.3}, "id": "along-z\u0162", "pose": [-2.76, 4.035, 0.0, 0.0]}
  ],
  "left_free": []}

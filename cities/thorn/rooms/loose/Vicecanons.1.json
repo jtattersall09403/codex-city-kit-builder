@@ -38,11 +38,9 @@
   {"id": "loose-36", "edid": "BasicTankard01", "record": "MISC", "on": "sign-d", "goods": "goods-f", "pose": [3.076, 2.55, 1.63, 1.446], "owner": "the Vicecanons"},
   {"id": "loose-37", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-2.03, 2.606, 1.585, 0.0], "owner": "the Vicecanons"},
   {"id": "loose-38", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-2.607, -0.099, 0.0, 5.9537], "owner": "the Vicecanons"},
-  {"id": "loose-39", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-3.151, 0.162, 0.0, 0.7505], "owner": "the Vicecanons"},
-  {"id": "loose-40", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [1.736, 2.405, 0.0, 3.1615], "owner": "the Vicecanons"},
-  {"id": "loose-41", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [1.939, 1.902, 0.0, 5.2015], "owner": "the Vicecanons"},
-  {"id": "loose-42", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-2.009, 2.32, 0.0, 3.1258], "owner": "the Vicecanons"},
-  {"id": "loose-43", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [-1.978, 1.765, 0.0, 5.0458], "owner": "the Vicecanons"},
-  {"id": "loose-44", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.454, -0.414, 0.0, 6.0337], "owner": "the Vicecanons"},
-  {"id": "loose-45", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "pose": [-1.26, 0.066, 0.0, 0.2305], "owner": "the Vicecanons"}
+  {"id": "loose-39", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [1.736, 2.405, 0.0, 3.1615], "owner": "the Vicecanons"},
+  {"id": "loose-40", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [1.939, 1.902, 0.0, 5.2015], "owner": "the Vicecanons"},
+  {"id": "loose-41", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-2.009, 2.32, 0.0, 3.1258], "owner": "the Vicecanons"},
+  {"id": "loose-42", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [-1.978, 1.765, 0.0, 5.0458], "owner": "the Vicecanons"},
+  {"id": "loose-43", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [-1.454, -0.414, 0.0, 6.0337], "owner": "the Vicecanons"}
  ]}

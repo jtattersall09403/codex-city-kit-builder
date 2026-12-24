@@ -1,4 +1,4 @@
-{"room": "MothBond", "kind": "store", "about": "The lock-up. Two cells, a gaoler who cooks for them, and a store of what was taken.", "table": "5933a06595dd", "narrow": [],
+{"room": "MothBond", "kind": "store", "about": "The lock-up. Two cells, a gaoler who cooks for them, and a store of what was taken.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "the gaoler", "serves": ["fort-cells"], "must": true, "pose": [1.631, -2.466, 0.0, 1.5708], "form": "thorn:FurnitureWatchBunk"},
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "wall-0.1-4", "along": 0.5}, "why": "evidence; the gaoler has the key", "owner": "the gaoler", "contents": "evidence", "lock": 3, "serves": ["fort-cells"], "must": true, "pose": [-0.857, -0.353, 3.3, 4.7124], "form": "thorn:FurnitureDresStrappedChest"},
@@ -35,12 +35,12 @@
   {"id": "kit-a", "piece": "watch locker", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.2}, "why": "spare bedding", "owner": "the gaoler", "contents": "clothes", "lock": 1, "pose": [0.885, -1.425, 0.0, 1.5708], "form": "thorn:FurnitureWatchLocker"},
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.5}, "why": "their good clothes", "pose": [6.76, -0.0, 0.0, 4.7124], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.3}, "why": "filled from the canal each morning", "pose": [6.836, 1.054, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "ledge-a", "piece": "watch wall shelf", "role": "store", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [0.771, 1.304, 1.241, 1.5708], "form": "thorn:FurnitureWatchWallShelf"},
+  {"id": "ledge-a", "piece": "watch wall shelf", "role": "store", "put": {"hung": "wall-1.0-4", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [6.99, 1.36, 1.241, 4.7124], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the gaoler", "amount": "some", "why": "small things in daily use", "serves": ["fort-cells"]},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.1", "where": [0.5, 0.7]}, "why": "lit at dusk by whoever is last in", "id": "lamp-e", "pose": [-3.771, 1.377, 6.449, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "watch wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "n", "in": "zone:0.1", "along": 0.5, "height": 1.5}, "id": "sign-b", "pose": [-3.771, 2.606, 4.641, 0.0], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-f", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "the gaoler", "amount": "some", "why": "put up here and forgotten"},
-  {"piece": "watch pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.1", "along": 0.5, "height": 1.55}, "id": "sign-c", "pose": [-2.584, -2.673, 4.391, 3.1416], "form": "thorn:FurnitureWatchPegs"},
+  {"piece": "watch pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.1", "along": 0.5, "height": 1.7}, "id": "sign-t", "pose": [-3.771, -2.768, 4.541, 3.1416], "form": "thorn:FurnitureWatchPegs"},
   {"role": "goods", "goods": "kitchen", "owner": "the gaoler", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.1", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-6.95, -0.0, 4.65, 1.5708]}
  ],
  "left_free": [{"id": "free-a", "at": "zone:0.0", "wall": "s", "why": "a prisoner is given nothing to pull down"}, {"id": "free-b", "at": "zone:0.0", "wall": "w", "why": "a prisoner is given nothing to pull down"}]}

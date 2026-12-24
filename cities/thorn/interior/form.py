@@ -99,12 +99,15 @@ def stones(m, f, o, w, out, skipbase=True, col=1., size=.29, seed=1, alternate=.
     N = np.zeros((m_, 2)); sharp = np.zeros(m_, bool)
     for i in range(m_):
         a, b = (nrm[i-1] if i else (nrm[-1] if not skipbase else nrm[0])), (nrm[i] if i < m_-1 else (nrm[0] if not skipbase else nrm[-1])); N[i] = (a+b)/max(1+a@b, 1.15); sharp[i] = a@b < .92 or i in (0, m_-1)
-    at = lambda s: np.array([np.interp(s, run, pts[:, 0]), np.interp(s, run, pts[:, 1])]); nat = lambda s: np.array([np.interp(s, run, N[:, 0]), np.interp(s, run, N[:, 1])]); G = np.random.default_rng(seed); cut = np.flatnonzero(sharp); v0, v1 = T('voussoir'); v0, v1 = v0+(v1-v0)*.06, v1-(v1-v0)*.06; x = 0
+    at = lambda s: np.array([np.interp(s, run, pts[:, 0]), np.interp(s, run, pts[:, 1])]); nat = lambda s: np.array([np.interp(s, run, N[:, 0]), np.interp(s, run, N[:, 1])]); G = np.random.default_rng(seed); cut = np.flatnonzero(sharp); peak = [run[i] for i in cut[1:-1] if skipbase and pts[i, 1] > pts[:, 1].max()-1e-3 and 0 < nrm[i-1]@nrm[i] < .92]          # a pointed head is closed by one stone, never by two that meet in a slit
+    cut = [c for c in cut if run[c] not in peak]; v0, v1 = T('voussoir'); v0, v1 = v0+(v1-v0)*.06, v1-(v1-v0)*.06; x = 0
     for a, b in zip(run[cut], run[cut][1:]):
-        n = max(1, round((b-a)/size)); e = np.linspace(a, b, n+1); e[1:-1] += G.uniform(-.1, .1, n-1)*(b-a)/n
+        n = max(1, round((b-a)/size)); n += (n % 2 == 0) and any(a < p < b for p in peak); e = np.linspace(a, b, n+1); e[1:-1] += G.uniform(-.1, .1, n-1)*(b-a)/n
+        for p in peak:
+            if a < p < b and n > 2: k = n//2; g_ = min(p-e[k-1], e[k+2]-p, size)*.55; e[k], e[k+1] = p-g_, p+g_
         for i in range(n):
-            s0, s1 = e[i]+.005, e[i+1]-.005; al = alternate if b-a > .9 or skipbase is False else alternate*.4; W = w*(1+al*((x % 2)*2-1)+G.uniform(-.03, .03)); p = out+G.uniform(-.006, .006); c = min(.014, p*.45); tone = col*G.uniform(.86, 1.); j = int(G.integers(13)); U = lambda t: (j+.17+.66*t)*4/13/4; x += 1
-            S = [s0, s1] if abs(nat(s0)@nat(s1)/np.linalg.norm(nat(s0))/np.linalg.norm(nat(s1))) > .995 else [s0, (s0+s1)/2, s1]; q = lambda s, r: at(s)+nat(s)*r; t = [(s-s0)/(s1-s0) for s in S]; M = lambda s, r, h: f.at(*q(s, r), h)
+            s0, s1 = e[i]+.0025, e[i+1]-.0025; al = alternate if b-a > .9 or skipbase is False else alternate*.4; W = w*(1+al*((x % 2)*2-1)+G.uniform(-.03, .03)); p = out+G.uniform(-.006, .006); c = min(.014, p*.45); tone = col*G.uniform(.86, 1.); j = int(G.integers(13)); U = lambda t: (j+.17+.66*t)*4/13/4; x += 1
+            mid = next((p for p in peak if s0 < p < s1), (s0+s1)/2); S = [s0, s1] if mid not in peak and abs(nat(s0)@nat(s1)/np.linalg.norm(nat(s0))/np.linalg.norm(nat(s1))) > .995 else [s0, mid, s1]; q = lambda s, r: at(s)+nat(s)*r; t = [(s-s0)/(s1-s0) for s in S]; M = lambda s, r, h: f.at(*q(s, r), h)
             up = f.at(0, 0, 1)-f.at(0, 0, 0); side = lambda s, r: (lambda g: f.at(*(g), 0)-f.at(0, 0, 0))(nat(s)/np.linalg.norm(nat(s))*r)
             C = lambda k: np.full((4, 3), k*tone)
             def quad(Q, NN, UV, k):
@@ -120,7 +123,7 @@ def stones(m, f, o, w, out, skipbase=True, col=1., size=.29, seed=1, alternate=.
             for g, sg, y in ((S[0], 1, U(0)), (S[-1], -1, U(1))):
                 h = g+sg*c; along = (at(g-sg*.004)-at(g+sg*.004)); along = f.at(*(along/max(np.linalg.norm(along), 1e-9)), 0)-f.at(0, 0, 0)
                 if np.linalg.norm(along) < .5: along = -sg*(f.at(*(at(S[-1])-at(S[0])), 0)-f.at(0, 0, 0)); along /= np.linalg.norm(along)
-                quad([M(h, c, p), M(h, W-c, p), M(g, W, p-c), M(g, 0, p-c)], [up, up, along, along], [(y, v0), (y, v1), (y, v1), (y, v0)], .8); quad([M(g, 0, p-c), M(g, W, p-c), M(g, W, 0), M(g, 0, 0)], [along]*4, [(y, v0), (y, v1), (y, v1), (y, v0)], .42)
+                quad([M(h, c, p), M(h, W-c, p), M(g, W, p-c), M(g, 0, p-c)], [up, up, along, along], [(y, v0), (y, v1), (y, v1), (y, v0)], .9); quad([M(g, 0, p-c), M(g, W, p-c), M(g, W, 0), M(g, 0, 0)], [along]*4, [(y, v0), (y, v1), (y, v1), (y, v0)], .66)
 
 
 PROFILE = dict(mould=((0, 0.), (0, .012), (.16, .020), (.24, .046), (.42, .054), (.58, .070), (.74, .098), (.82, .118), (1., .122), (1., 0.)), flat=((0, 0.), (0, .008), (.05, .032), (.88, .034), (.93, .060), (1., .062), (1., 0.)))

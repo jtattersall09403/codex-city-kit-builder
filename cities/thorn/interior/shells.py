@@ -86,9 +86,9 @@ def hole(m, room, i, f, h, o, q):
     """What stands in an opening: its thickness, its surround, and light or a leaf behind it."""
     rv = q['reveal']; fm, fw, fo = q['frame']; strip = T(fm) if fm in TRIM else (0., fw/TILE[fm]); mat = 'trim' if fm in TRIM else fm; proud = (q['out'] if h.h0 < q['knee'] else 0)+.0
     if h.kind in ('window', 'shop'):
-        reveal(m, f, o, h.depth, rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glass', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .8)
-        form.stones(m, f, o, fw*.8, fo, False, seed=i*7+int(h.s*10)) if fm == 'voussoir' else band(m, f, o, fw*.8, fo, mat, strip, False)
-        a, b, y, d = h.s-h.w/2-.12, h.s+h.w/2+.12, h.h0, fo+.07; V = lambda s, y, d: f.at(s, y, d)          # a sill to put things on
+        reveal(m, f, o, h.depth, rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glass', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .55)
+        form.stones(m, f, o, fw*.8, fo, True, seed=i*7+int(h.s*10)) if fm == 'voussoir' else band(m, f, o, fw*.8, fo, mat, strip, False)
+        g_ = max(.12, fw*.8+.05) if fm == 'voussoir' else .12; a, b, y, d = h.s-h.w/2-g_, h.s+h.w/2+g_, h.h0, fo+.07; V = lambda s, y, d: f.at(s, y, d)          # a sill to put things on
         for A, B, C, D, c in ((V(a, y-.09, d), V(b, y-.09, d), V(b, y+.01, d), V(a, y+.01, d), .95), (V(a, y+.01, d), V(b, y+.01, d), V(b, y+.01, -.05), V(a, y+.01, -.05), 1.05), (V(a, y-.09, 0), V(b, y-.09, 0), V(b, y-.09, d), V(a, y-.09, d), .5), (V(a, y-.09, 0), V(a, y-.09, d), V(a, y+.01, d), V(a, y+.01, 0), .7), (V(b, y-.09, d), V(b, y-.09, 0), V(b, y+.01, 0), V(b, y+.01, d), .7)): m.quad('trim' if mat == 'trim' else mat, A, B, C, D, _uvq(A, B, C, 'plain') if mat == 'trim' else None, min(c, 1.))
     else:
         dep = .32 if h.kind == 'door' else h.depth+.01
@@ -250,8 +250,9 @@ def vault(m, room, q, mat=None, spring=None, ribs=True):
         for i in range(n):
             a, b = R_[i], R_[(i+1) % n]; L = np.hypot(*(b-a)); u = (b-a)/L; w = np.array([-u[1], u[0]])
             if i in gables: continue
-            for k in range(1, max(1, round(L/3.1))):
-                s = L*k/max(1, round(L/3.1)); c = a+u*s; far = R
+            mid = (R_.max(0)+R_.min(0))/2; at_ = (mid-a) @ u          # every rib keeps one spacing out from the room's middle, so two from facing walls meet at the crown
+            for s in [at_+3.*k for k in range(-9, 10) if L > 4.2 and .7 < at_+3.*k < L-.7]:
+                c = a+u*s; far = R
                 for j in range(n):
                     if j == i or j in gables: continue
                     e = R_[(j+1) % n]-R_[j]; e /= np.hypot(*e); o = np.array([-e[1], e[0]]); den = 1-w @ o

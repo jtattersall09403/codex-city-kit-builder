@@ -1,4 +1,4 @@
-{"room": "Canal05Return1", "kind": "home", "about": "A mat weaver whose own floor is bare: every mat is sold.", "table": "5933a06595dd", "narrow": [],
+{"room": "Canal05Return1", "kind": "home", "about": "A mat weaver whose own floor is bare: every mat is sold.", "table": "ade9c940ca85", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [1.163, -3.273, 3.37, 2.9617], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-0.1-1", "along": 0.5}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the mat weaver's household", "contents": "household", "lock": 0, "must": true, "pose": [-0.357, -0.159, 3.37, 0.0], "form": "thorn:FurnitureReedPaintedChest"},
@@ -44,14 +44,13 @@
   {"id": "store-e", "piece": "crate", "role": "store", "put": {"against": "stores-2-wall", "beside": "store-d", "to": "right", "gap": 0.06}, "why": "tools lent and brought back", "pose": [-2.536, 1.552, 0.0, 1.5708], "form": "ware:OpenCrate"},
   {"id": "kept-c", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.9}, "why": "water to keep the rush soft", "pose": [-2.474, 5.808, 0.0, 1.5708], "form": "ware:OilJar"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.05}, "why": "kept cool against the stone", "pose": [2.284, 1.067, 0.0, 3.1416], "form": "ware:OilJar"},
-  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:0.1", "along": 0.5, "height": 1.5}, "id": "sign-c", "pose": [-0.304, 0.037, 4.7, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:0.1", "along": 0.5, "height": 1.5}, "id": "sign-c", "pose": [-0.304, -0.065, 4.7, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "what is wanted at night"},
-  {"role": "goods", "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:0.1", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-2.608, -3.286, 4.72, 1.5708]},
-  {"role": "goods", "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:1.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [-2.758, 4.553, 1.35, 1.5708]},
-  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:0.1", "along": 0.25, "height": 1.5}, "id": "sign-e", "pose": [-2.572, -4.812, 4.7, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-h", "role": "goods", "put": {"on": "sign-e"}, "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "put up here and forgotten"},
-  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-g", "pose": [-2.692, 2.562, 1.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-i", "role": "goods", "put": {"on": "sign-g"}, "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "put up here and forgotten"},
-  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "w", "in": "zone:0.1", "along": 0.75, "height": 1.55}, "id": "sign-j", "pose": [-2.656, -1.829, 4.441, 1.5708], "form": "thorn:FurnitureReedPegs"}
+  {"role": "goods", "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:0.1", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-2.668, -3.316, 4.72, 1.5708]},
+  {"role": "goods", "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:1.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [-2.758, 4.613, 1.35, 1.5708]},
+  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:0.1", "along": 0.9, "height": 1.5}, "id": "sign-h", "pose": [-2.572, -1.041, 4.7, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-h", "role": "goods", "put": {"on": "sign-h"}, "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "put up here and forgotten"},
+  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-j", "pose": [-2.692, 2.562, 1.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-i", "role": "goods", "put": {"on": "sign-j"}, "goods": "household", "owner": "the mat weaver's household", "amount": "some", "why": "put up here and forgotten"}
  ],
  "left_free": [{"id": "free-a", "at": "work-floor-1", "why": "kept clear to work on"}]}

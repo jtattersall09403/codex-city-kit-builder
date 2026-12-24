@@ -33,10 +33,9 @@
   {"id": "loose-31", "edid": "Garlic", "record": "INGR", "on": "board-a", "goods": "goods-c", "pose": [-2.678, 2.525, 0.829, 5.1446], "owner": "the gang hands"},
   {"id": "loose-32", "edid": "MudcrabToken", "record": "MISC", "on": "household-niche-1", "goods": "goods-d", "pose": [-0.502, 3.32, 0.9, 4.7843], "owner": "the gang hands"},
   {"id": "loose-33", "edid": "MudcrabToken", "record": "MISC", "on": "household-niche-1", "goods": "goods-d", "pose": [-0.419, 3.35, 0.9, 2.6141], "owner": "the gang hands"},
-  {"id": "loose-34", "edid": "01fishhanging2", "record": "STAT", "on": "wall", "goods": "wall-z\u029b", "pose": [4.402, 0.125, 1.336, 4.7124], "owner": "the gang hands"},
-  {"id": "loose-35", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-z\u029b", "pose": [4.431, -0.211, 1.273, 4.7124], "owner": "the gang hands"},
-  {"id": "loose-36", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [1.278, 3.425, 0.0, 3.565], "owner": "a saltrice gang and its foreman"},
-  {"id": "loose-37", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-3.449, -2.757, 0.0, 1.9392], "owner": "a saltrice gang and its foreman"},
-  {"id": "loose-38", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-zt", "pose": [4.224, -0.814, 0.257, 1.4805], "owner": "the gang hands"},
-  {"id": "loose-39", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-zt", "pose": [4.428, -0.275, 0.257, 1.9605], "owner": "the gang hands"}
+  {"id": "loose-34", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [0.728, 3.459, 0.0, 1.9983], "owner": "a saltrice gang and its foreman"},
+  {"id": "loose-35", "edid": "GlazedCup01", "record": "MISC", "on": "bed-b", "pose": [-2.343, -4.342, 0.0, 5.194], "owner": "a saltrice gang and its foreman"},
+  {"id": "loose-36", "edid": "Firewood01", "record": "MISC", "on": "floor", "goods": "along-zt", "pose": [4.176, -0.627, 0.0, 3.1423], "owner": "the gang hands"},
+  {"id": "loose-37", "edid": "Firewood01", "record": "MISC", "on": "floor", "goods": "along-zt", "pose": [4.18, -0.64, 0.075, 3.0398], "owner": "the gang hands"},
+  {"id": "loose-38", "edid": "Firewood01", "record": "MISC", "on": "floor", "goods": "along-zt", "pose": [4.176, -0.631, 0.15, 3.1726], "owner": "the gang hands"}
  ]}

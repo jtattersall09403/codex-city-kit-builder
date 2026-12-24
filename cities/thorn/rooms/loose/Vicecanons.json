@@ -14,15 +14,15 @@
   {"id": "loose-12", "edid": "Saw01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [2.621, -1.886, 1.744, 0.0692], "owner": "the Vicecanons' clerk"},
   {"id": "loose-13", "edid": "BlacksmithHammer01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [2.926, -1.916, 2.016, 0.1433], "owner": "the Vicecanons' clerk"},
   {"id": "loose-14", "edid": "BasicKnife01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [2.964, -1.777, 1.63, 1.6078], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-15", "edid": "PaperRoll", "record": "MISC", "on": "sign-e", "goods": "goods-d", "pose": [-2.036, -1.739, 1.659, 2.9869], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-16", "edid": "Inkwell01", "record": "MISC", "on": "sign-e", "goods": "goods-d", "pose": [-2.634, -1.74, 1.63, 4.4634], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-17", "edid": "Quill01", "record": "MISC", "on": "sign-e", "goods": "goods-d", "pose": [-2.574, -1.804, 1.844, 1.606], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-18", "edid": "Inkwell01", "record": "MISC", "on": "sign-e", "goods": "goods-d", "pose": [-2.334, -1.768, 1.63, 1.5426], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-19", "edid": "Quill01", "record": "MISC", "on": "sign-e", "goods": "goods-d", "pose": [-2.423, -1.764, 1.844, 4.5725], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-15", "edid": "PaperRoll", "record": "MISC", "on": "sign-g", "goods": "goods-d", "pose": [-3.326, -1.739, 1.659, 2.9869], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-16", "edid": "Inkwell01", "record": "MISC", "on": "sign-g", "goods": "goods-d", "pose": [-3.924, -1.74, 1.63, 4.4634], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-17", "edid": "Quill01", "record": "MISC", "on": "sign-g", "goods": "goods-d", "pose": [-3.864, -1.804, 1.844, 1.606], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-18", "edid": "Inkwell01", "record": "MISC", "on": "sign-g", "goods": "goods-d", "pose": [-3.624, -1.768, 1.63, 1.5426], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-19", "edid": "Quill01", "record": "MISC", "on": "sign-g", "goods": "goods-d", "pose": [-3.713, -1.764, 1.844, 4.5725], "owner": "the Vicecanons' clerk"},
   {"id": "loose-20", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [5.114, -1.608, 0.0, 6.2011], "owner": "the Vicecanons' clerk"},
   {"id": "loose-21", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [4.507, -1.515, 0.0, 1.1179], "owner": "the Vicecanons' clerk"},
   {"id": "loose-22", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-0.841, 0.443, 0.0, 2.9652], "owner": "the Vicecanons' clerk"},
   {"id": "loose-23", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-1.388, 0.517, 0.0, 4.1652], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-24", "edid": "GlazedPot01", "record": "MISC", "on": "floor", "pose": [-0.471, -0.016, 0.0, 5.1252], "owner": "the Vicecanons' clerk"},
-  {"id": "loose-25", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-0.902, -1.637, 0.0, 6.2377], "owner": "the Vicecanons' clerk"}
+  {"id": "loose-24", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-0.902, -1.637, 0.0, 6.2377], "owner": "the Vicecanons' clerk"},
+  {"id": "loose-25", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [-1.031, -1.088, 0.0, 0.6745], "owner": "the Vicecanons' clerk"}
  ]}
