@@ -25,7 +25,9 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Roof tiles, scales, slates | `kits/core/sheets/roof.py`, `roof(Roof(...))` | Four shapes, with glaze, broken tiles and moss in the laps. [Three cities](images/materials/recipe-roof.jpg) | 1 sheet of 1024, 1 to 2 s |
 | Windows that glow | `kits/core/sheets/glass.py`, `window(Window(...))` | Six patterns of bars. The bars stay dark in the light sheet, so the pattern shows at night. `four(...)` puts four windows on one sheet. [Three cities](images/materials/recipe-glass.jpg) | 1 sheet with its light, 1 to 4 s |
 | Banners, awnings, hides | `kits/core/sheets/cloth.py`, `cloth(Cloth(...))` | A real weave and a cut edge, bands of woven pattern (`rich`, from Thorn), with colour carried under the cut so no pale rim shows. [Three cities](images/materials/recipe-cloth.jpg) | 1 cut-out sheet, 1 to 2 s |
-| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight plants on one sheet, chosen from ten with `plants`, so all of a street's green is one draw. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
+| Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight pictures on one sheet, chosen from fourteen with `plants`, so all of a street's green is one draw. `leaf.CLIMBER` is the four a climber needs. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
+| Creepers, flowering climbers, green over a parapet | `kits/core/lite/climber.py`, `wall`, `climb`, `spill` | Built in depth from many small bent pieces, and shaped to your own wall, its lean, doors and windows. See "What makes a plant look grown" below | 900 to 2,600 triangles each, in the wall's own model |
+| Potted plants, ferns, bushes, garden trees | `kits/core/lite/plants.py` | You say what grows where and how tall; the game's own plant goes there ([plants](plant-kit.md)) | None: no such plant is ever exported |
 | Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 48 a turn of `lashing` for close work or 16 a turn of `turns` for the rest, 18 a pin's head |
 | Cranes, wells, winches, wheels, pulleys | `kits/core/lite/hoist.py` | A rope that meets each wheel at a tangent and runs round it ([the cranes](images/materials/cranes.jpg)) | 4,000 to 9,000 triangles a crane |
 | Damp, rain runs, soot, moss, tide lines, sun | `kits/core/lite/weather.py`, `apply` | Written into vertex colour from your climate, so it adds no texture and no draw. `depth` makes the whole pass lighter or heavier. [Three cities](images/materials/recipe-weather.jpg) | Seconds |
@@ -53,6 +55,18 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 9. **Do not repeat exactly.** Slide the grain, lean a band by one degree, turn a beam end for end. The helpers do this from a seed.
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
+
+## What makes a plant look grown
+
+Thorn's creepers were one flat picture on the plaster, its potted ferns three crossed cards and its roof trees round blobs. [The same street before and after](images/materials/plants-street.jpg). [Plants](plant-kit.md) has the numbers we measured in Skyrim and the code to call.
+
+1. **Never one sheet.** Many pieces about half a metre across, each bent, laid two deep.
+2. **Stand it off the wall.** The first leaves lie 5 cm out and nearly flat. The next stand 12 cm out and tilt 20 degrees. A few reach 20 to 30 cm and tilt 45 or more. Those few make the shadow on the wall and the outline from the side.
+3. **Darken the inside.** Vertex colour is about half on the leaves next to the wall and full on the outermost.
+4. **Show how it lives.** Stems from one root, bare at the foot, and leaf thickest near the top. Loose shoots hang from its head and are of uneven length.
+5. **Flowers are things of their own.** Small round heads outside the leaf, gathered in drifts, never spread evenly.
+6. **Keep the green dark.** Skyrim's ivy averages 70 72 22. A bright even green reads as plastic.
+7. **Ask for whatever has a trunk or a pot.** The game's own ferns, bushes and trees are better than any we can make for the cost.
 
 ## Depth: why our surfaces looked flat, and the cure
 

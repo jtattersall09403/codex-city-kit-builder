@@ -118,6 +118,10 @@ def test_cut_outs_keep_colour_under_the_cut():
         a = r[4]
         assert .15 < (a > .5).mean() < .95
         assert np.abs(r[0][a < .5].mean(0) - r[0][a > .5].mean(0)).max() < .15
+    climb = leaf.leaf(leaf.Leaf(plants=(*leaf.CLIMBER, 'bush', 'fern', 'ivy', 'bloom')), 512)     # a climber's pictures: ragged, holed, each in its cell
+    for n, (u0, v0, u1, v1) in list(leaf.cells(leaf.Leaf(plants=(*leaf.CLIMBER, 'bush', 'fern', 'ivy', 'bloom'))).items())[:4]:
+        cell = climb[4][int(v0 * 512):int(v1 * 512), int(u0 * 512):int(u1 * 512)] > .5
+        assert .15 < cell.mean() < .75 and not cell[:, 0].any() and not cell[:, -1].any(), n
     assert len(leaf.CELLS) == 8 and all(0 <= v <= 1 for c in leaf.CELLS.values() for v in c)
 
 
