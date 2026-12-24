@@ -89,3 +89,12 @@ The rulings read on 24 December that bear on this work, one line each:
 - **Gate arches:** the joints are drawn on both sides, not only the outer one.
 - **Crane quay:** the slabs had lost their joints. They have them again, over a dark bed.
 - **Cut further:** arches, tiles and ridge tiles more than nine metres up, balusters, the boats' bronze waves, ivy stems, nails in the walkways, the harbour crane.
+
+## 24 December: the Spice market's two stalls, and the last of the cost
+
+- **Two stalls made from the kit's own pieces** (`cities/gideon/yardwares.py`, where they stand: `cities/gideon/market-stalls.json`). The herb stall takes the market arcade's counter and striped cloth. The pottery stall is three steps of boards under reed mats. Both leave the street and every door clear, and hold no goods.
+- **Striped cloths:** half the triangles, the same sag.
+- **A third reader compared nine pairs without being told which was which.** Cured, because they were plainly wrong: gutters on level streets had lost their joints, the boats' window arches had corners and a stone's keystone, wet slabs in the reed court had an edge that flashed white.
+- **The lead's rule from now on:** one reading per piece of work, and only what is plainly broken is cured.
+- **Left at 90:** the thatch is a little coarser up close; the balls on the garden posts show their facets up close; the paving of the reed court is more even than before; ivy, moss and cord have small bare backs that show only from under them.
+- **Checks:** both walked checks find nothing over 4,346 things. The full tests: 1,462 pass, and the four that fail are the four that fail on `main`.

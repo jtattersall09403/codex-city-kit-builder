@@ -186,5 +186,51 @@ def cargo(f):
  _cord(f,[(.8,-.69,.27),(.84,-.75,.1),(.9,-.84,.02),(1.06,-.93,.018),(1.24,-.86,.018),(1.26,-.7,.018),(1.12,-.62,.02),(1.02,-.72,.045),(1.14,-.83,.045),(1.34,-.8,.02),(1.46,-.66,.018)],.016)
  f.hit(-.68,0,.46,.96,1.08,.9);f.hit(.45,0,.35,1.3,1.0,.68)
 
+def herbstall(f):
+ """The Spice market's herb stall: the arcade's own sale counter and striped cloth on four posts of its own, two shelves behind the seller."""
+ import fittings,market_walk
+ with f.at(0,-.36,0):market_walk.stall(f)
+ for s in(-1,1):
+  f.box('patina',s*1.2,.78,.05,.3,.3,.14,.012)
+  f.box('oak',s*1.2,.78,1.38,.115,.115,2.56,.008);f.hit(s*1.2,.78,1.3,.14,.14,2.6)
+  f.beam('oak',(s*1.2,.72,1.62),(s*1.2,.1,2.06),.07,.085,.005)
+ f.box('oak',0,.79,2.64,2.72,.13,.13,.009)
+ with f.at(0,.72,2.70):fittings.hood(f)
+ for z,d in((.98,.34),(1.46,.27)):
+  f.box('cedar',0,.80,z,2.3,d,.042,.004);f.hit(0,.80,z,2.3,d,.05)
+  for s in(-1,1):f.beam('oak',(s*1.2,.75,z-.2),(s*.98,.75,z-.02),.05,.05,.003)
+ f.box('drift',0,.82,.5,2.28,.035,.82,.004)
+ # Pegs along the rail, for bunches hung up to dry.
+ if not f.lod:
+  for i in range(7):f.beam('cedar',((i-3)*.31,.73,2.33),((i-3)*.31,.6,2.36),.026,rounds=5)
+ f.box('oak',0,.79,2.33,2.3,.05,.1,.004)
+ f.socket('counter',0,-.36,.892);f.socket('shelf',0,.78,1.0);f.socket('seller',0,.3,0)
+
+def potstall(f):
+ """The Spice market's pottery stall: reed mats on barked poles over a stepped bench where pots stand in three rows."""
+ W,F,B,H,L=1.34,-.86,.72,2.42,2.06;slope=lambda y:H+(L-H)*(y-F)/(B-F)
+ for s in(-1,1):
+  _pole(f,(s*W+s*.03,F-.02,-.1),(s*W,F,H+.02),.105);f.hit(s*W,F,H/2,.12,.12,H)
+  _pole(f,(s*W+s*.02,B+.02,-.1),(s*W,B,L+.04),.1);f.hit(s*W,B,L/2,.12,.12,L)
+  _pole(f,(s*W,F+.55,.05),(s*W,F+.04,1.2),.065);_lash(f,s*W,F,H-.06,.078);_lash(f,s*W,B,L-.05,.075);_lash(f,s*W,F+.05,1.17,.07)
+ _pole(f,(-W-.22,F,H+.03),(W+.2,F+.02,H+.01),.085);_pole(f,(-W-.2,B,L+.03),(W+.24,B,L+.02),.085)
+ xs=(-1.2,-.41,.38,1.18)
+ for i,x in enumerate(xs):_pole(f,(x,F-.28,slope(F-.28)+.1),(x+.03*sin(i*2.7),B+.2,slope(B+.2)+.09),.055)
+ def lap(y0,y1,lift,x0,x1,s):
+  def P(u,v):
+   x=x0+(x1-x0)*u;y=y0+(y1-y0)*v;z=slope(y)+.14+lift-.12*min(abs(x-a) for a in xs)-.015*sin(pi*v)*(1+sin(4*x+s))
+   return x,y,z-(max(0,F-.2-y)*.8)
+  _mat(f,P,9,4,seed=s,mat='rush',bind=False)
+ lap(-.12,.98,0,-1.52,1.49,1);lap(-1.22,.04,.025,-1.49,1.53,2.6)
+ # Three steps of boards on stone, the lowest to the street. Large jars stand on the ground beside it.
+ for y,z,d in((-.62,.36,.36),(-.27,.62,.36),(.08,.88,.36)):
+  for i in(-1,1):f.box('drift' if i<0 else 'oak',.01*i,y+i*.088,z-.024,2.3+.03*i,.172,.048,.005)
+  f.hit(0,y,z/2,2.3,d,z)
+  f.box('drift',0,y-.145,z-.15,2.2,.03,.2,.003)
+  for s in(-1,0,1):_block(f,s*1.0,y+.02,-.03,.24,.27,z-.02,s*.2)
+ _mat(f,lambda u,v:(-1.2+2.4*u,B-.06+.02*sin(9*u),.12+(L-.2)*v),8,5,seed=4.)
+ f.hit(0,B-.04,1.05,2.4,.06,1.9)
+ f.socket('counter',0,.08,.88);f.socket('counter',0,-.27,.62);f.socket('counter',0,-.62,.36);f.socket('seller',1.75,0,0)
+
 PIECES={'mat shelter':('YardMatShelter',shelter,'over'),'stone sledge':('YardStoneSledge',sledge,'store'),'stone stack':('YardStoneStack',stack,'store'),'covered cargo':('YardCoveredCargo',cargo,'store')}
-def register(lib):lib.update({k:b for k,b,_ in PIECES.values()})
+def register(lib):lib.update({k:b for k,b,_ in PIECES.values()});lib.update(SpiceHerbStall=herbstall,SpicePotStall=potstall)

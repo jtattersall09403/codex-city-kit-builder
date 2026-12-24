@@ -325,7 +325,8 @@ def build(lib,put):
  # What the people of the castle and the Watch built in their yards. outdoors.py works out where each stands.
  import yardwares
  yardwares.register(lib)
- for key,x,y,z,yaw,section in json.loads(Path('plans/outdoors-made.json').read_text()):put(key,x,y,z,yaw,section)
+ for made in ('outdoors-made','market-stalls'):
+  for key,x,y,z,yaw,section in json.loads(Path(f'plans/{made}.json').read_text()):put(key,x,y,z,yaw,section)
  public_space.finalise(scene or (),rect,sample,roads,width)
  if scene is not None:
   import edging
@@ -345,7 +346,7 @@ def build(lib,put):
   from fabric import Fabric
   # Every piece at Skyrim's cost but the doors, which stay as they were taken in.
   Fabric.LEAN=staticmethod(lambda k:not any(w in k for w in ('Leaf','entry','Portal','Gate','Hatch','Casement','Cheek')))
-  Fabric.EASED=staticmethod(lambda key:key.startswith(('Ogive','Barred','Keep','Ruin','Delta','Ducal')))         # the castle's ruins: worn blocks
+  Fabric.EASED=staticmethod(lambda key:key.startswith(('Ogive','Barred','Keep','Ruin','Delta','Ducal','UrnPier')))         # the castle's ruins: worn blocks
   if scene is not None:
    import coats;coats.install(lib,scene)
   import dressing;dressing.install(lib)
