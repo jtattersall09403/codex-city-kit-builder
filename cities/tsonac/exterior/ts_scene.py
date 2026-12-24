@@ -1,5 +1,5 @@
 """Build, shade and store the scene the renderer reads. `python ts_scene.py [--land]` (land and jungle are cached)."""
-import sys, time, json, pickle
+import os, sys, time, json, pickle
 from pathlib import Path
 import numpy as np
 import ts_build as B
@@ -80,7 +80,7 @@ def furniture():
     t = np.array(tri, float); N = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
     a = np.zeros((len(t), 3, 11)); a[..., :3] = t; a[..., 3:6] = N[:, None]; a[..., 6:8] = t[..., :2] * .3; a[..., 8:11] = np.array(rgb)[:, None] ** 2.2 * 1.6
     plain.tri['plain'] = [a]
-    return [ours, plain]
+    return [ours] + [plain] * (os.environ.get('MARKERS') == '1')       # marker shapes are for the builder's own eye: no picture anyone is shown carries them
 
 
 def main():

@@ -25,11 +25,11 @@
  },
  "heaviestSquare": {
   "refs": 369,
-  "triangles": 542451,
+  "triangles": 545135,
   "draws": 979,
   "solids": 2053
  },
- "lodTriangles": 47805,
+ "lodTriangles": 48997,
  "rocks": 154,
  "yard": 88,
  "cells": {
@@ -59,7 +59,7 @@
   },
   "30,35": {
    "refs": 64,
-   "triangles": 114682,
+   "triangles": 117366,
    "draws": 213,
    "solids": 369
   },
@@ -382,41 +382,41 @@
    "lod": 968
   },
   "ARGTsoXanmeerNE": {
-   "triangles": 6836,
-   "corners": 9156,
+   "triangles": 7986,
+   "corners": 11139,
    "shapes": 10,
    "solids": 13,
-   "area": 2123.6,
+   "area": 2118.3,
    "boxes": 10,
    "hulls": 3,
-   "lod": 1056
+   "lod": 1652
   },
   "ARGTsoXanmeerNW": {
-   "triangles": 9742,
-   "corners": 12735,
+   "triangles": 9796,
+   "corners": 12770,
    "shapes": 10,
    "solids": 22,
-   "area": 2143.2,
+   "area": 2157.3,
    "boxes": 22,
    "hulls": 0,
    "lod": 1287
   },
   "ARGTsoXanmeerSE": {
-   "triangles": 6888,
-   "corners": 9196,
+   "triangles": 8362,
+   "corners": 11552,
    "shapes": 10,
    "solids": 24,
-   "area": 2173.7,
+   "area": 2204.6,
    "boxes": 20,
    "hulls": 4,
-   "lod": 1077
+   "lod": 1673
   },
   "ARGTsoXanmeerSW": {
-   "triangles": 9204,
-   "corners": 12095,
+   "triangles": 9210,
+   "corners": 12100,
    "shapes": 10,
    "solids": 34,
-   "area": 2138.4,
+   "area": 2155.9,
    "boxes": 33,
    "hulls": 1,
    "lod": 1217

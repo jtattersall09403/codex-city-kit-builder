@@ -1013,8 +1013,98 @@ def portal(city, m, yc):
         ts_street.brazier(city, m, np.array((p[2] - .5, yc + s * (w / 2 - .5), dz - .02)), 'Xanmeer')
 
 
+def bust(m, o, A, size=1.12):
+    """A crested Saxhleel head and shoulders carved in the round, worn smooth: neck, jaws a little apart, lidded eyes, a fan of swept spines. It looks along -A's second column."""
+    v0, v1 = K.TRIM.rows['stone']; ns = 8 if m.lod else 14
+    P_ = lambda x, y, z: o + A @ (np.array((x, y, z)) * size)
+
+    def loft(rings, tone=1., cap=True, sq=.85):
+        """Rings of (y, z, half width, half depth, lean): the lean turns a ring from lying flat to facing the snout."""
+        R = []
+        for y, z, w, d, a in rings:
+            t = np.linspace(0, 2 * pi, ns + 1)
+            c, e = np.sign(np.cos(t)) * abs(np.cos(t)) ** sq, np.sign(np.sin(t)) * abs(np.sin(t)) ** sq
+            R.append([P_(w * x, y + d * f * cos(a), z + d * f * sin(a)) for x, f in zip(c, e)])
+        R = np.array(R); mid = R[:, :-1].mean(1)
+        N = np.cross(np.gradient(R, axis=1), np.gradient(R, axis=0)); N[:, 0] = N[:, -1] = N[:, 0] + N[:, -1]
+        N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+        if (N[1:-1] * (R - mid[:, None])[1:-1]).sum() < 0:
+            N = -N
+        L = np.concatenate(([0], np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))))
+        V_ = lambda i: v0 + (v1 - v0) * (.12 + .76 * abs((2 * i / ns) % 2 - 1))
+        for q in range(len(R) - 1):
+            for i in range(ns):
+                k_ = [(q, i), (q, i + 1), (q + 1, i + 1), (q + 1, i)]; f = np.array([R[c] for c in k_]); g = np.array([N[c] for c in k_]); t_ = [(L[c[0]] / 4, V_(c[1])) for c in k_]
+                if np.cross(f[2] - f[0], f[3] - f[1]) @ g.sum(0) < 0:
+                    f, g, t_ = f[::-1], g[::-1], t_[::-1]
+                shade_ = np.array([np.full(3, tone * (.86 + .22 * max(0, n_[2]) - .26 * max(0, -n_[2]))) for n_ in g])
+                for c in ([0, 1, 2], [0, 2, 3]):
+                    if np.linalg.norm(np.cross(f[c[1]] - f[c[0]], f[c[2]] - f[c[0]])) > 1e-6:
+                        m.poly('trim', f[c], [t_[x] for x in c], g[c], shade_[c])
+        if cap:
+            for q, inner in ((-1, -2), (0, 1)):
+                f = R[q][:-1]; n_ = mid[q] - mid[inner]; n_ /= np.linalg.norm(n_)
+                for i in range(1, ns - 1):
+                    c = f[[0, i, i + 1]]
+                    if np.cross(c[1] - c[0], c[2] - c[0]) @ n_ < 0:
+                        c = c[::-1]
+                    m.poly('trim', c, [((x - f[0]) @ A[:, 0] / 4, v0 + .05 + abs((x - f[0]) @ Z) / 4) for x in c], n_, tone * .8)
+    body = [(.10, 0, .56, .45, 0), (.10, .12, .56, .46, 0), (.11, .32, .50, .42, .05), (.13, .50, .40, .36, .10), (.16, .68, .32, .32, .15), (.15, .84, .285, .30, .35), (.09, .98, .27, .27, .7)]
+    loft(body, .92, cap=False, sq=.62)                                       # shoulders and neck
+    loft([(.30, .93, .15, .15, 1.0), (.18, 1.04, .25, .22, 1.2), (.02, 1.10, .28, .22, 1.4), (-.13, 1.105, .27, .195, 1.5), (-.24, 1.065, .215, .15, 1.6), (-.40, 1.02, .175, .118, 1.66), (-.60, .975, .14, .088, 1.70), (-.78, .94, .105, .060, 1.74), (-.86, .925, .075, .036, 1.74)], sq=.6)      # skull and upper jaw, a wedge
+    loft([(.06, .90, .235, .10, 1.5), (-.12, .855, .215, .075, 1.55), (-.36, .845, .15, .050, 1.57), (-.60, .845, .115, .036, 1.57), (-.77, .845, .080, .024, 1.57)], tone=.86, sq=.6)       # lower jaw
+    loft([(-.02, .925, .20, .05, 1.57), (-.40, .895, .135, .030, 1.57), (-.72, .875, .085, .016, 1.57)], tone=.26, cap=False)      # the dark between them
+    B = lambda x, y, z, w, d, h, turn, tone: m.block('trim', P_(x, y, z), A @ axes(turn), (w * size, d * size, h * size), STONE1, min(.02, .2 * w, .2 * h) * size, 0, 'd', taper=min(.022, .28 * min(w, d)) * size, rgb=(tone,) * 3)
+    for s in (-1, 1):
+        B(s * .195, -.12, 1.205, .13, .36, .11, s * .22, 1.08)                    # brow ridge over
+        B(s * .245, -.17, 1.09, .06, .17, .115, s * .22, .30)                     # a deep-set eye, lidded
+        B(s * .268, -.175, 1.115, .045, .10, .055, s * .22, 1.2)
+        B(s * .055, -.77, .99, .05, .09, .035, 0, .9)                            # nostrils
+        for n_ in range(4):                                                      # teeth of the upper jaw over the lower
+            B(s * (.150 - .012 * n_), -.36 - .10 * n_, .845, .03, .035, .075, s * .1, 1.12)
+    # the crest: broad spines in a fan, longest on the crown, swept up and back
+    row = [(0, -.05, 1.27, .42, 1.12), (0, .06, 1.27, .62, .92), (0, .17, 1.22, .74, .70), (0, .26, 1.13, .74, .47), (0, .32, 1.01, .66, .24), (0, .37, .88, .54, .02), (0, .41, .74, .42, -.18), (0, .44, .60, .30, -.34)]
+    side = [(.13, .03, 1.24, .46, .84), (.19, .13, 1.16, .54, .56), (.22, .20, 1.03, .52, .30), (.23, .25, .89, .42, .06), (.24, .10, .93, .24, .0)]
+    for x, y, z, l, a in row + [(s * q[0], *q[1:]) for q in side for s in (-1, 1)]:
+        d = np.array((x * 1.5, cos(a), sin(a) + .05)); d /= np.linalg.norm(d)
+        u = np.array((1., 0, 0)); u -= d * (u @ d); u /= np.linalg.norm(u); w = np.cross(d, u)
+        b = np.array((x, y, z)) - d * .12; g = .085 if abs(x) < .01 else .07
+        r0 = [b + u * g * .45, b + w * g * 1.05, b - u * g * .45, b - w * g * 1.05]; mid = b + d * l * .55 + Z * .02; r1 = [mid + (v - b) * .92 for v in r0]; tip = b + d * (l + .10) + Z * .06
+        for i in range(4):
+            j = (i + 1) % 4
+            for f in ((r0[i], r0[j], r1[j]), (r0[i], r1[j], r1[i]), (r1[i], r1[j], tip)):
+                f = np.array(f); n_ = np.cross(f[1] - f[0], f[2] - f[0]); n_ /= np.linalg.norm(n_)
+                if n_ @ (f.mean(0) - (b + d * ((f.mean(0) - b) @ d))) < 0:
+                    f, n_ = f[::-1], -n_
+                nn = A @ n_
+                m.poly('trim', [P_(*v) for v in f], [((v @ d) / 4, v0 + .03 + abs(v @ w - b @ w) / 4 + .02) for v in f], nn, [np.full(3, .72 + .36 * min(1, max(0, (v - b) @ d / l))) for v in f])
+    if not m.lod:                                            # scales down the throat and breast, each row lapped by the one above
+        Y_, Z_, W_, D_ = np.array([b[:4] for b in body]).T
+        for n_, z in enumerate((.17, .29, .41, .53, .65, .77, .88)):
+            for q in range(-4, 5):
+                t = -pi / 2 + (q + .5 * (n_ % 2)) * .34
+                def at(t, z, out):
+                    y, w, d = np.interp(z, Z_, Y_), np.interp(z, Z_, W_), np.interp(z, Z_, D_)
+                    c, e = np.sign(cos(t)) * abs(cos(t)) ** .62, np.sign(sin(t)) * abs(sin(t)) ** .62
+                    return P_((w + out) * c, y + (d + out) * e, z)
+                a, b, c, tip = at(t - .165, z, .006), at(t + .165, z, .006), at(t, z + .02, .02), at(t, z - .13, .042)
+                l, r = at(t - .15, z - .07, .034), at(t + .15, z - .07, .034)
+                tone = m.r.uniform(.86, 1.10)
+                for f, g in (((a, l, c), 1.05), ((c, l, tip), 1.1), ((c, tip, r), 1.1), ((c, r, b), 1.05)):
+                    f = np.array(f); nn = np.cross(f[1] - f[0], f[2] - f[0]); nn /= np.linalg.norm(nn)
+                    out_ = f.mean(0) - P_(0, .12, z)
+                    if nn @ out_ < 0:
+                        f, nn = f[::-1], -nn
+                    m.poly('trim', f, [((v - o) @ A[:, 0] / 4 + n_ * .1, v0 + .04 + abs((v - o) @ Z) % .5 / 4) for v in f], nn, tone * g * (.9 + .15 * max(0, nn[2])))
+                for f in ((l, tip), (tip, r)):               # the lip under each scale, in its own shade
+                    f = np.array((f[0], f[1], (f[0] + f[1]) / 2 - (f[0] + f[1] - 2 * P_(0, .12, z)) / 2 * .12)); nn = np.cross(f[1] - f[0], f[2] - f[0]); nn /= np.linalg.norm(nn)
+                    if nn[2] > 0:
+                        f, nn = f[::-1], -nn
+                    m.poly('trim', f, [(0, v0 + .05), (.02, v0 + .05), (.01, v0 + .06)], nn, .3)
+
+
 def serpent(m, o, yaw):
-    """A carved serpent head at rest on its plinth: few blocks, strong shape."""
+    """A crested watcher of the council on its plinth."""
     A = axes(yaw)
     m.block('trim', o, A, (1.35, 1.35, .3), CAP, .04, .015, 'd')
     m.block('trim', o + Z * .3, A, (1.1, 1.1, .95), STONE2, .04, .015, 'du')
@@ -1022,15 +1112,7 @@ def serpent(m, o, yaw):
         B = A @ axes(f * pi / 2)
         K.carve_quad(m, 'medal', o + Z * .36, B, .82, .82, y=-.565)
     m.block('trim', o + Z * 1.25, A, (1.3, 1.3, .2), CAP, .04, .015, '')
-    q = o + Z * 1.45
-    m.block('trim', q + A @ (0, .18, 0), A, (.92, .82, .52), STONE1, .1, .006, 'd', taper=.05)
-    m.block('trim', q + A @ (0, .30, .5), A, (.80, .62, .62), STONE1, .12, .006, 'd', taper=.09)
-    m.block('trim', q + A @ (0, -.36, .62), A, (.62, .92, .34), STONE1, .1, .006, '', taper=.08)
-    m.block('trim', q + A @ (0, -.30, .40), A, (.52, .72, .16), STONE2, .05, .006, '')
-    for s in (-1, 1):
-        m.block('trim', q + A @ (s * .30, -.02, .88), A, (.2, .36, .2), CAP, .05, .01, 'd')
-        for i in range(3):
-            m.block('trim', q + A @ (s * (.12 + .02 * i), .34 + .14 * i, 1.0 - .22 * i), A @ axes(s * .2), (.12, .34, .34), STONE1, .03, .01, 'd', taper=.03)
+    bust(m, o + Z * 1.44, A)
     m.hit(o + Z * 1.2, (1.35, 1.5, 2.4), axes=A)
 
 

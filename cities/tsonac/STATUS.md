@@ -30,6 +30,6 @@ Nothing has been loaded in the game.
 
 - Choosing the ground textures. `draft/ground-intent.json` says in words what each stroke should be.
 - Placing the held Hist, trees, plants, signs, fires, smoke and water. Each has its place in `draft/reservations.json`.
-- Placing the held furniture and loose goods of `draft/outdoors/`. Three rows wait for the shared table to measure a hide frame and a fish frame.
+- Placing the held furniture and loose goods of `draft/outdoors/`.
 - Seeing frame time, light and the far cuts in the game.
 - Fitting to the pinned province ground. The city stands on the trial ground in `terrain/`, which was rebuilt outside the province build.

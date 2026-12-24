@@ -358,28 +358,54 @@ def carve(out, n=2048):
     def size(name):
         x0, y0, x1, y1 = CARVE[name]
         return x1 - x0, y1 - y0
-    # portal field: mirrored scrolls climbing to a brow with two eyes
+    # portal field, a door front in parts: the sleeper's brow and open eye over the door, stepped water at its ends, a framed panel each side
     w, h = size('portal')
     p = Paint(w, h, k)
-    p.rect(0, 0, w, h, 2)
+    p.rect(0, 0, w, h, 0)
+    L = lambda *q: np.column_stack([np.concatenate([np.linspace(a[n_], b[n_], 60) for a, b in zip(q, q[1:])]) for n_ in (0, 1)])
+    def line(q, wide, c, cream=.045, taper=None):
+        p.stroke(q, wide + cream, 3, taper); p.stroke(q, wide, c, taper)
+    p.rect(.10, .10, w - .10, .84, 3); p.rect(.135, .135, w - .135, .805, 2)
     for s in (-1, 1):
         fx = lambda x: w / 2 + s * x
-        for j, (x, y, r, t) in enumerate(((1.55, .75, .42, 1.7), (1.62, 1.75, .36, 1.6), (1.62, 2.65, .34, 1.6), (1.66, 3.4, .28, 1.4), (.72, .62, .34, 1.6))):
-            q = spiral(0, 0, r, t, .6 + j, 1 if j % 2 else -1)
-            q = np.column_stack((fx(x) + s * q[:, 0], y + q[:, 1]))
-            p.stroke(q, .16, 3, np.linspace(1, .45, len(q)))
-            p.stroke(q, .115, 1, np.linspace(1, .45, len(q)))
-            p.disc(fx(x), y, .07, 3)
-        xs = np.linspace(0, 1, 160)
-        brow = np.column_stack((fx(.05 + 1.95 * xs), .38 - .22 * np.sin(np.pi * xs) + .5 * xs ** 3))
-        p.stroke(brow, .17, 3)
-        p.stroke(brow, .12, 1)
-        p.disc(fx(.55), .62, .13, 3)
-        p.disc(fx(.55), .62, .09, 4)
-        p.disc(fx(.55), .62, .045, 3)
-        side = np.column_stack((fx(1.18 + .07 * np.sin(np.linspace(0, 12, 200))), np.linspace(1.1, 3.75, 200)))
-        p.stroke(side, .11, 3)
-        p.stroke(side, .07, 1)
+        t = np.linspace(0, 1, 160)
+        for wide, x0, x1, y0, lift, c in ((.115, .03, 1.20, .70, .44, 1), (.05, .20, 1.03, .715, .29, 5), (.05, .33, .90, .735, .17, 1)):
+            line(np.column_stack((fx(x0 + (x1 - x0) * t), y0 - lift * np.sin(np.pi * t) ** .8)), wide, c)
+        for n_ in range(3):                                  # water going down in steps from the brow to the corner
+            x0 = 1.27 + .22 * n_
+            p.fill([(fx(x0), .79), (fx(x0), .29 + .13 * n_), (fx(x0 + .22), .29 + .13 * n_), (fx(x0 + .22), .79)], 1)
+            line(L((fx(x0), .76), (fx(x0), .29 + .13 * n_), (fx(x0 + .22), .29 + .13 * n_)), .02, 3, .012)
+            p.disc(fx(x0 + .11), .66, .045, 3); p.disc(fx(x0 + .11), .66, .022, 4)
+        # side panel: half sun, climbing serpent, square key
+        a, b = sorted((fx(1.10), fx(2.00)))
+        p.rect(a, .95, b, h - .10, 3); p.rect(a + .035, .985, b - .035, h - .135, 5)
+        c = (a + b) / 2
+        p.rect(a + .09, 1.04, b - .09, 1.50, 3); p.rect(a + .115, 1.065, b - .115, 1.475, 1)
+        for r_, q in ((.30, 3), (.275, 2), (.19, 3), (.165, 1), (.085, 3), (.06, 4)):
+            u = np.linspace(np.pi, 2 * np.pi, 60); p.fill(np.column_stack((c + r_ * np.cos(u), 1.475 + r_ * np.sin(u))), q)
+        for q in range(7):
+            u = np.pi * (1 + (q + .5) / 7); p.disc(c + .235 * np.cos(u), 1.475 + .235 * np.sin(u), .02, 3)
+        y0, y1 = 1.57, 3.02
+        p.rect(a + .09, y0, b - .09, y1, 3); p.rect(a + .115, y0 + .025, b - .115, y1 - .025, 2)
+        y = np.linspace(y0 + .10, y1 - .05, 300); f = (y - y0) / (y1 - y0)
+        wave = lambda y_: c + s * .13 * np.sin(2 * np.pi * 1.5 * (y_ - y0) / (y1 - y0))
+        for n_ in range(3):                                  # a curl grown out of every bend, joined to the body
+            ym = y0 + (y1 - y0) * (n_ + .5) / 3; side = s * (1 if n_ % 2 == 0 else -1); r_ = .125
+            cx = wave(ym) - side * .27
+            sp = spiral(0, 0, r_, 1.35, np.pi * .5, -1); sp = np.column_stack((cx + side * -sp[:, 0], ym + .02 + sp[:, 1]))
+            line(np.vstack((L((wave(ym + .15), ym + .19), tuple(sp[0])), sp)), .05, 1, .035, np.concatenate((np.ones(60), np.linspace(1, .5, len(sp)))))
+            p.disc(cx, ym + .02, .03, 3)
+        line(np.column_stack((wave(y), y)), .125, 1, .05, .55 + .45 * np.minimum(1, f * 2.2))
+        for n_ in range(10):
+            ye = y0 + .30 + n_ * .115; p.disc(wave(ye), ye, .018, 3)
+        p.disc(wave(y0 + .13), y0 + .13, .085, 3); p.disc(wave(y0 + .13), y0 + .13, .062, 1); p.disc(wave(y0 + .13), y0 + .12, .03, 3); p.disc(wave(y0 + .13), y0 + .12, .017, 4)
+        p.rect(a + .09, 3.09, b - .09, 3.61, 3); p.rect(a + .115, 3.115, b - .115, 3.585, 1)
+        X = lambda v: c + s * v
+        line(L((X(-.27), 3.54), (X(-.27), 3.17), (X(.27), 3.17), (X(.27), 3.53), (X(-.13), 3.53), (X(-.13), 3.29), (X(.14), 3.29), (X(.14), 3.41), (X(-.02), 3.41)), .048, 5, .0)
+    u = np.linspace(0, np.pi, 60)                             # the eye: lidded, slit, awake
+    eye = np.vstack((np.column_stack((w / 2 - .20 * np.cos(u), .47 - .17 * np.sin(u))), np.column_stack((w / 2 + .20 * np.cos(u), .47 + .17 * np.sin(u)))))
+    p.fill(eye, 3); line(eye, .03, 1, .03); p.disc(w / 2, .47, .115, 1); p.disc(w / 2, .47, .09, 3)
+    p.fill([(w / 2, .37), (w / 2 + .03, .47), (w / 2, .57), (w / 2 - .03, .47)], 4)
     for a in ((0, 0, w, .07), (0, h - .06, w, h), (0, 0, .07, h), (w - .07, 0, w, h)):
         p.rect(*a, 5)
     put('portal', p, 201)
