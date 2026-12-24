@@ -56,10 +56,10 @@ def stack(f,x,y,z,sections=5):
     if not isinstance(sections,int) or sections<1:raise ValueError('Expected pipe sections')
     path=[]
     for i in range(sections):
-        stations=[(0,.094),(.55,.117),(.572,.133),(.622,.133),(.633,.118)]
-        if i+1<sections:stations.extend([(.666,.118),(.672,.114),(.675,.096)])
-        else:stations.append((.68,.118))
-        if f.lod:stations=[stations[0],(.56,.133),(.628,.133)]+([(.68,.118)] if i+1==sections else [])
+        stations=[(0,.1),(.563,.104),(.569,.13),(.642,.13),(.65,.121)]      # a straight barrel in a plain collar
+        if i+1<sections:stations.extend([(.666,.12),(.672,.114),(.675,.1)])
+        else:stations.append((.68,.12))
+        if f.lod:stations=[stations[0],(.565,.13),(.645,.13)]+([(.68,.12)] if i+1==sections else [])
         path.extend((z+i*.68+h,r) for h,r in stations)
     vessel(f,x,y,path,.076)
 

@@ -94,7 +94,7 @@ def yard_edges(polygons,spaces,seed):
      yield slot,(x,y,zone['centre'][2]),a,'edge'
 
 def stock(kit,seed,slot,context,zone):
- wet=zone.get('material')=='damp' or any(w in zone.get('purpose','') for w in ('water','drain','runoff','basin'))
+ wet=zone.get('wet') or zone.get('material')=='damp' or any(w in zone.get('purpose','') for w in ('water','drain','runoff','basin'))
  dock=any(w in (zone['name']+' '+zone.get('purpose','')).lower() for w in ('quay','fish','landing','netmaker','offload'))
  weights={'drain':5 if wet or context=='kerb' else 1,'cover':3 if zone['kind'] in ('court','yard') else 1}
  choices=[]

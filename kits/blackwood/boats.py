@@ -283,6 +283,9 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
     f.face('drift',[pt(t,side,z),pt(t,side,w,lap),pt(t,side,w)][::t*side])
   for z in [deck-.33,deck+.074]:f.beam('cedar',pt(t,-1,z),pt(t,1,z),.119)
  f.beam('oak',(-L*.454,0,-draft*.88),(-L*.514,0,deck+1.966),.274,.326,.018)
+ # The deck bellies out past the straight boxes of the hold.
+ from lite.collide import carry
+ carry(f,above=deck-.1,below=deck+.9,skin=.05)
  # scrolled stem, rubbed gilt backing and strakes
  for s in [-1,1]:
   f.slab('redcedar',[(-L*.504,deck+1.964),(-L*.463,deck+.456),(-L*.416,deck+.224)],s*.103,.131)
@@ -313,7 +316,7 @@ def deckhouse(f):
   for j in range(3):
    y=.64+j*1.19
    B('drift',s*1.437,y,1.066,.199,1.191,2.536,.013,True)
-   B('glaze',s*1.552,y,1.383,.054,.774,1.024)
+   B('quarry',s*1.552,y,1.383,.054,.774,1.024)
    with f.at(1.57*s,y,0,s*pi/2):
     B('cedar',0,-.015,.801,1.05,.171,.123,.014)
     for x in [-.428,.428]:B('cedar',x,0,1.35,.103,.148,1.113,.009)

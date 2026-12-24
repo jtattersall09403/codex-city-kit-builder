@@ -53,7 +53,7 @@ class HullSeats(TestCase):
                 r=np.linalg.norm(offset[:,:2],axis=1)
                 ends_in_z=abs(abs(offset[:,2]-.066)-.066)<.006
                 points=np.unique(cord[(r>.071)&(r<.104)&ends_in_z],axis=0)
-                self.assertEqual(len(points),40)
+                self.assertEqual(len(points),20)
                 outward=points-[x,y,z]
                 outward[:,2]=0
                 outward/=np.linalg.norm(outward,axis=1,keepdims=True)

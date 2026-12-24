@@ -104,6 +104,10 @@ def prepare():
             if source.name in files:raise RuntimeError('source name collision '+source.name)
             files[source.name]=str(source.relative_to(ROOT))
             shutil.copyfile(source,OUT/'src'/source.name)
+    # The light kit is a package: a site's own code asks it for floors under drawn ground and for the walk checks.
+    shutil.copytree(ROOT/'kits/core/lite',OUT/'src/lite',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+    # So are the shared sheet recipes, which paint this kit's plaster.
+    shutil.copytree(ROOT/'kits/core/sheets',OUT/'src/sheets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
     for name in ('bc3_audit.py','colour_audit.py'):
         files[name]='tools/'+name
         shutil.copyfile(ROOT/files[name],OUT/'src'/name)
@@ -231,7 +235,7 @@ def run_task(args):
     if args.task=='plan':return plan(args.input or ROOT/'examples/trades.json')
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):
-        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','signpaint','finish'):
+        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','plasterwork','signpaint','finish'):
             if m=='finish':run(sys.executable,'src/grey_oak.py','--ends')
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return

@@ -66,6 +66,8 @@ class Libraries(unittest.TestCase):
                 libraries=[], driver='sample', sourceFolders=['workshop/lab'])))
             (lab / 'sample.py').write_text('result = 7')
             (root / 'tools').mkdir()
+            for part in ('lite', 'sheets'):
+                (root / 'kits/core' / part).mkdir(parents=True)
             for name in ('bc3_audit.py', 'colour_audit.py'):
                 (root / 'tools' / name).touch()
             out = root / 'prepared'

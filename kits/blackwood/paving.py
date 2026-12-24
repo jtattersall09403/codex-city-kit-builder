@@ -23,7 +23,7 @@ def causeway(f,*,laid=False):
  f.hit(0,0,-.468,6.37,4,.936)
  B('splash',0,0,-.548,6.37,4,.776)
  B('basalt',0,0,-.107,4.87,4,.136)
- if f.lod and not (laid and f.profile=='game'):B('damp',0,0,-.045,4.86,4,.09)
+ if f.lod and not (laid and f.profile=='game'):B('wet',0,0,-.045,4.86,4,.09)
  else:
   for j in range(10):
    y=-1.8+j*.4
@@ -114,4 +114,4 @@ def viaduct(f):
     f.hit(0,0,.327,6.275,L+.012,.648)
  for i in range(8):
   for j in range(11):
-   f.box('basalt' if i%5 else ('damp' if f.lod else settled_flags.single('damp')),(j-5)*.486,(i-3.5)*.8,-.045-.007*abs(j-5),.478,.795,.123,.009)
+   f.box('basalt' if i%5 else 'wet',(j-5)*.486,(i-3.5)*.8,-.045-.007*abs(j-5),.478,.795,.123,.009)

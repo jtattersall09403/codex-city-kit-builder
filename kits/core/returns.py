@@ -139,8 +139,12 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None
  stamp=r.round(6).tobytes()+bytes([levels,int(passage)])+(bytes(seal) if any(seal) else b'')
  if turn:stamp+=json.dumps(turn,sort_keys=True).encode()
  key='Saddle'+hashlib.sha256(stamp).hexdigest()[:12]
+ feet=[]
  def build(f):
   saddle(f,r,levels,passage)
+  # An arch brings its own piers down to the street. A wall bay in a passage has only air under it without this.
+  for (x,y),angle,w in feet:
+   with f.at(x,y,0,angle):f.box('ashlar',0,.17,-.23,w,.34,.47,hit=True)
   if seal[0]:partywall(f,p,q,a,b,levels)
   if seal[1]:partywall(f,a,b,p,q,levels)
   if turn:
@@ -172,6 +176,7 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None
     opening='solid' if (side and (j%2 or not lv)) or spacing<2.22 else 'light'
     if passage and not lv:k='PassageArch' if throat(poly,mid,angle)>=1.66 else 'bricksolid'
     else:k=select(wall+opening,j,lv,side)
+    if passage and not lv and k=='bricksolid':feet.append((tuple(mid),angle,spacing))
     A(k,*mid,lv*3.4,angle,spacing/3.2)
    if not side:
     sx=spacing/3.2;inward=np.array([-sin(angle),cos(angle)])
