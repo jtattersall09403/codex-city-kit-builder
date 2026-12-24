@@ -1408,10 +1408,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoYardBanker.nif",
 "obnd": [
--68,
--58,
+-64,
+-51,
 -1,
-62,
+67,
 30,
 93
 ]
@@ -1421,11 +1421,11 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoYardBankerCap.nif",
 "obnd": [
--63,
--54,
+-61,
+-58,
 -1,
-62,
-30,
+63,
+29,
 73
 ]
 },
@@ -1448,7 +1448,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoYardCanopy.nif",
 "obnd": [
 -133,
--116,
+-115,
 0,
 133,
 115,
@@ -1474,7 +1474,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoYardClothRack.nif",
 "obnd": [
 -82,
--41,
+-40,
 0,
 82,
 16,
@@ -1500,7 +1500,7 @@
 "model": "Argonia\\Tsonac\\ARGTsoYardDryingRack.nif",
 "obnd": [
 -82,
--40,
+-38,
 0,
 82,
 17,
@@ -1554,9 +1554,9 @@
 -58,
 -23,
 0,
-59,
+58,
 21,
-61
+64
 ]
 },
 "ARGTsoYardJarLedge": {
@@ -1633,8 +1633,8 @@
 -33,
 -2,
 39,
-33,
-131
+35,
+132
 ]
 },
 "ARGTsoYardRolledMats": {
@@ -1642,10 +1642,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoYardRolledMats.nif",
 "obnd": [
--41,
+-43,
 -30,
 -2,
-42,
+40,
 31,
 36
 ]
@@ -1655,10 +1655,10 @@
 "sig": "STAT",
 "model": "Argonia\\Tsonac\\ARGTsoYardScaffold.nif",
 "obnd": [
--104,
+-106,
 -66,
 -1,
-106,
+105,
 44,
 211
 ]

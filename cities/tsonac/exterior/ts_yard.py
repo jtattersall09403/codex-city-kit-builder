@@ -34,9 +34,9 @@ def cut(m, p, s, uv=STONE1, A=I, **k):
 
 def foot(m, x, y, h, w=.34, d=.46):
     """A trestle's stone foot: a splayed base, a waist, and a head that spreads again under the boards."""
-    cut(m, (x, y, 0), (w + .12, d + .14, .15), STONE2, r=.035, chips=3, chip=.06, taper=.02, top=False)
-    cut(m, (x, y, .13), (w, d, h - .24), STONE1, r=.02, chips=0, taper=.03, belly=-.025, top=False, damp=False)
-    cut(m, (x, y, h - .13), (w + .06, d + .08, .13), CAP, r=.03, chips=3, chip=.05, damp=False)
+    cut(m, (x, y, 0), (w + .12, d + .14, .15), STONE2, r=.035, seg=.24, chips=3, chip=.06, taper=.02, top=False)
+    cut(m, (x, y, .13), (w, d, h - .24), STONE1, r=.02, seg=.24, chips=0, taper=.03, belly=-.025, top=False, damp=False)
+    cut(m, (x, y, h - .13), (w + .06, d + .08, .13), CAP, r=.03, seg=.24, chips=3, chip=.05, damp=False)
 
 
 def pegs(m, at, r=.017):
@@ -79,12 +79,13 @@ def rope(m, c, A, w, d, n=3, sides=0, r=.017):
     v0, v1 = [q / 2 for q in K.WOOD['rope']]
     L = np.concatenate(([0], np.cumsum([np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])]))) / 2
     rows = []
-    for i in range(3 * n + 1):                          # three lines a turn: the groove, and either shoulder of the round
-        top = i % 3
-        h, z, t = (r * (.25 if top == 0 else 1.75), (i // 3 + (0, .27, .73)[top] - n / 2) * 2 * r, (0, -.55, .55)[top])
+    for i in range(2 * n + 1):                          # two lines a turn, groove and crest: the strands are the sheet's
+        top = i % 2
+        h, z, t = (r * (.25 if top == 0 else 1.75), (i / 2 - n / 2) * 2 * r, 0.)
         slip = m.r.uniform(-.15, .15) * r if top else 0
-        rows.append(([c + A @ V(x + a * h, y + b * h, z + slip) for x, y, a, b in P], [A @ (V(a, b, t) / np.linalg.norm((a, b, t))) for _, _, a, b in P], (.5, 1.08, 1.0)[top], (v0 + .1 * (v1 - v0), v0 + .3 * (v1 - v0), v0 + .85 * (v1 - v0))[top], (i // 3) * .19))
+        rows.append(([c + A @ V(x + a * h, y + b * h, z + slip) for x, y, a, b in P], [A @ (V(a, b, t) / np.linalg.norm((a, b, t))) for _, _, a, b in P], (.5, 1.06)[top], (v0 + .08 * (v1 - v0), v0 + .55 * (v1 - v0))[top], (i // 2) * .19))
     for (a, na, ca, va, ua), (b, nb, cb, vb, ub) in zip(rows, rows[1:]):
+        vb = vb if vb > va else v0 + .95 * (v1 - v0)     # down the far side of the round the strand runs on, never back
         for q in range(len(P) - 1):
             p_, n_ = np.array([a[q], a[q + 1], b[q + 1], b[q]]), np.array([na[q], na[q + 1], nb[q + 1], nb[q]])
             t_, c_ = np.array([(ua + L[q], va), (ua + L[q + 1], va), (ua + L[q + 1], vb), (ua + L[q], vb)]), np.array([[ca] * 3, [ca] * 3, [cb] * 3, [cb] * 3])
@@ -117,11 +118,11 @@ def cloth(m, P, dye='plain', stripe=None, under=.62):
 
 def hung(m, x0, x1, y, z, drop, dye='plain', stripe=None, folds=3, back=.35, r=.05, fringe=True):
     """A length thrown over a rail: gathered into folds that deepen as they fall, its foot uneven, its last threads loose."""
-    nu, nv = 3 * folds + 2, 5
+    nu, nv = 3 * folds + 1, 4
     r_, w = m.r, x1 - x0
     ph, lean_, slope = r_.uniform(0, 6), r_.uniform(-.03, .03), r_.uniform(-.05, .05)
     deep = [r_.uniform(.6, 1.25) for _ in range(nu + 1)]
-    lines = [(-r - .004, -drop * (1 - i / nv) ** 1.15) for i in range(nv)] + [(-r, .0), (-r * .5, r * .86), (r * .5, r * .86), (r, 0.)] + [(r + .004, -drop * back * i / 3) for i in (1, 2, 3)]
+    lines = [(-r - .004, -drop * (1 - i / nv) ** 1.15) for i in range(nv)] + [(-r, .0), (-r * .5, r * .86), (r * .5, r * .86), (r, 0.)] + [(r + .004, -drop * back)]
     G = []
     for a, b in lines:
         t = max(0., -b) / drop
@@ -415,7 +416,7 @@ def washstone(m, k=0):
         P = [(y - .037, .122), (y - .016, .150), (y + .016, .150), (y + .037, .122)]
         for (p, z), (q, w) in zip(P, P[1:]):
             n = A @ V(0, z - w, q - p)
-            m.poly('trim', [o + A @ V(-.365, p, z), o + A @ V(.365, p, z), o + A @ V(.365, q, w), o + A @ V(-.365, q, w)], [CAP('u', *t, .9, .9, .3) for t in ((0, p + .4), (.66, p + .4), (.66, q + .4), (0, q + .4))], n / np.linalg.norm(n), (.95, .94, .90))
+            m.poly('trim', [o + A @ V(-.365, p, z), o + A @ V(.365, p, z), o + A @ V(.365, q, w), o + A @ V(-.365, q, w)], [CAP('u', *t, .9, .9, .3) for t in ((0, p + .4), (.66, p + .4), (.66, q + .4), (0, q + .4))], n / np.linalg.norm(n), np.array([(1.34, 1.30, 1.18) if q_ > .14 else (.80, .80, .72) for q_ in (z, z, w, w)]))    # rubbed pale on the crown, dark in the furrow
     rows = ((.56, .02), (.50, .19), (.40, .222), (.25, .17), (.05, .166), (-.12, .168))
     G = [[o + A @ V(-.02 + .30 * u + .02 * sin(j * 2.2 + u * 5), y, z + .010 + .012 * sin(9 * u + j)) for u in np.linspace(0, 1, 7)] for j, (y, z) in enumerate(rows)]
     G.insert(0, [q + V(0, .02, -.20 - .03 * sin(i)) for i, q in enumerate(G[0])])
@@ -488,13 +489,16 @@ def herbs(m, k=0):
     cut(m, (0, 0, .11), (1.60, .54, .36), STONE1, r=.04, seg=.13, chips=9, chip=.085, rough=.008, taper=-.02, hollow=(.075, .06), top=False)
     fret(m, -.66, .66, -.289, .22, .12)
     m.poly('soil', [V(-.72, -.20, .425), V(.72, -.20, .425), V(.72, .20, .425), V(-.72, .20, .425)], [(0, 0), (.4, 0), (.4, .1), (0, .1)], (0, 0, 1), (.7, .6, .5))
-    for i in range(13):
-        c = V(-.62 + .103 * i, m.r.uniform(-.10, .10), .41)
-        t, h, b = m.r.uniform(-1.2, 1.2), m.r.uniform(.20, .46), m.r.uniform(.30, .50)
-        d = V(cos(t), sin(t), 0) * b / 2
-        up = Z * h + V(m.r.uniform(-.1, .1), m.r.uniform(-.14, .06), 0)
-        lo, hi = np.array((.7, .7, .62)), np.array((1.2, 1.2, .95)) * m.r.uniform(.85, 1.1)
-        m.poly('vine', [c - d, c + d, c + d * 1.2 + up, c - d * 1.2 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], V(0, -.7, .7), np.array([lo, lo, hi, hi]))
+    tint = ((1.0, 1.15, .72), (.72, .95, .80), (1.25, 1.12, .62), (.80, 1.05, .62), (1.05, .78, .62))
+    for i in range(6):                                  # six plants, each its own kind: tall, low, one that spills over the lip
+        c = V(-.60 + .24 * i + m.r.uniform(-.03, .03), m.r.uniform(-.06, .06), .415); a0 = m.r.uniform(0, pi)
+        h, b, out = ((.44, .20, .10), (.20, .30, .20), (.34, .26, .14), (.26, .30, .24))[(i * 3 + 1) % 4]
+        tone = np.array(tint[(i * 2 + 1) % 5])
+        for q in range(5):
+            a = a0 + q * pi / 2.5 + m.r.uniform(-.25, .25); d = V(-sin(a), cos(a), 0) * b / 2; o_ = V(cos(a), sin(a), 0); k_ = m.r.uniform(.8, 1.15)
+            top = c + o_ * out * k_ + Z * h * k_
+            u0, du = m.r.choice(((.254, .242), (.496, -.242))); v0_, dv = .832, .166
+            m.poly('vine', [c - d * .55, c + d * .55, top + d, top - d], [(u0, v0_ + dv), (u0 + du, v0_ + dv), (u0 + du, v0_), (u0, v0_)], V(o_[0] * .5, o_[1] * .5, .75), np.array([tone * .75] * 2 + [tone * 1.35] * 2))
     m.hit((0, 0, .23), (1.6, .52, .46))
 
 
@@ -545,7 +549,7 @@ def canopy(m, k=0):
     cloth(m, [[q + V(0, -.012 - .04 * t * (1 + .7 * sin(i * .9)), -f_ * t) for i, (q, f_) in enumerate(zip(hem, fall))] for t in (0, .5, 1)], dye, under=.78)
     f, t = tex(dye, None, .1)
     for P in (G[0], G[:, 0], G[:, -1], G[nv]):
-        tube(m, 'cloth', P, .017 if P is not G[nv] else .010, lambda L, q: f(L, .05 + q * .05), 5, t * .82)
+        tube(m, 'cloth', P, .017 if P is not G[nv] else .010, lambda L, q: f(L, .05 + q * .05), 4, t * .82)
     for (j, i), w, h, d in (((3, 4), 3, 2, 'plain'), ((7, 11), 2, 2, 'plain')):          # mended places
         Q = np.array([[G[j, i] * (1 - y) * (1 - x) + G[j, i + w] * (1 - y) * x + G[j + h, i] * y * (1 - x) + G[j + h, i + w] * y * x for x in np.linspace(.12, .88, 3)] for y in np.linspace(.12, .88, 3)])
         Q[..., 2] = [[_height(G, *c[:2]) + .012 for c in row] for row in Q]
@@ -554,9 +558,9 @@ def canopy(m, k=0):
         e, q = G[j, i], V(sx * (X + .0), sy * (Y + .0), top(sy) - .04)
         lace = lambda L, s: (L / 2, K.WOOD['rope'][0] / 2 + s * (K.WOOD['rope'][1] - K.WOOD['rope'][0]) / 2)
         for o in (-.025, .025):
-            tube(m, 'wood', [e + V(-sx * .06, -sy * .06, .02 + o * .4), e + Z * (.012 + o), q + Z * o], .013, lace, 5)
+            tube(m, 'wood', [e + V(-sx * .06, -sy * .06, .02 + o * .4), e + Z * (.012 + o), q + Z * o], .013, lace, 3)
         p = q + V(-sx * .02, -sy * .085, -.05)
-        tube(m, 'wood', [p, p + V(.02 * sx, -.012 * sy, -.16), p + V(0, -.004 * sy, -.30 - .05 * m.r.random())], .012, lace, 5)
+        tube(m, 'wood', [p, p + V(.02 * sx, -.012 * sy, -.16), p + V(0, -.004 * sy, -.30 - .05 * m.r.random())], .012, lace, 3)
 
 
 def _height(G, x, y):
