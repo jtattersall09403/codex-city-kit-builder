@@ -3453,6 +3453,7 @@ def worklog():
             "| Not under-furnished | no room has fewer pieces than the range measured in the game's own rooms for the same floor; the boat holds are over it, and more would close the way past the mast |",
             "| Locks by wealth | a door marked locked in the table takes its household's lock when the rooms are taken in |",
             '',
+            *(HERE / 'owners.md').read_text().strip().split('\n'), '',        # written by hand: whose room it is, and what would say so
             '## Left at 90', '',
             '- Three places that sell have no counter with a side for the buyer, because none fits with a way past it: Archive (over the desk), Home29 (12 square metres and a stair) and HomeUpperGateHerbDryer (off the drying rack). SmithyShop sells from the rail and the wall of blades.',
             '- Wall candle, table candle, peg shelf, narrow bed, small chest and tapestry are each in about half the rooms.',
