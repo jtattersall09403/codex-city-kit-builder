@@ -36,7 +36,7 @@ class Paving(unittest.TestCase):
                         continue
                     # Intersect the sediment banks with the full range of
                     # supported grades. A 60-degree bank is the upper bound.
-                    for mat in ('damp','basalt'):
+                    for mat in ('wet','basalt'):
                         tri=mesh[mat][:,:3].reshape(-1,3,3)
                         contact=tri[(tri[:,:,2].max(axis=1)>=floor)&(tri[:,:,2].min(axis=1)<=0.)]
                         self.assertGreater(len(contact),0)
