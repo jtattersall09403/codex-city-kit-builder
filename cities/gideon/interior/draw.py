@@ -14,10 +14,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
 OUT = ROOT / 'cities/gideon/progress/rooms'
-VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Warden', Lodge4='Return',
-            SmithyShop=((-.5, 1.7, 1.6), (-3.3, -.7, 1.0)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Vesting='Press', Retreat='Cell', Shopfloor='Sales', HomeWeaver='Workshop',
-            **{k: 'Desk' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeCastleGateTollHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
-            **{k: 'Loft' for k in ('Home16', 'Home23', 'Home24', 'Home29', 'Home31', 'Home36', 'Home37', 'Home38')},
+VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Inspection', Lodge4='Return',
+            SmithyShop=((-.5, 1.7, 1.6), (-3.3, -.7, 1.0)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Home15='Entry', Home30='Entry', Vesting='Press', Retreat='Cell', Shopfloor='Sales', 
+            HomeCastleGateTollHouse='Loft', **{k: 'Lights' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
+            **{k: 'Loft' for k in ('Home16', 'Home23', 'Home24', 'Home29', 'Home31', 'Home33', 'HomeWeaver', 'Home36', 'Home37', 'Home38')},
             Home41='Work', HomeDyer='Work')      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
@@ -223,8 +223,8 @@ def goods(room, things, uses=(), world=None):
         if u is None:
             continue
         r = np.random.default_rng(sum(map(ord, q['id'])))
-        g = np.array([(u['at'][0] + x, u['at'][1] + y, u['at'][2] + 1.45) for x in np.arange(-.9, .95, .12) for y in np.arange(-.9, .95, .12)])
-        ring = np.array([(0, 0), (.09, 0), (-.09, 0), (0, .09), (0, -.09)])
+        g = np.array([(u['at'][0] + x, u['at'][1] + y, u['at'][2] + (.22 if u['at'][2] > .3 else 1.45)) for x in np.arange(-.9, .95, .12) for y in np.arange(-.9, .95, .05)])
+        ring = np.array([(0, 0), (.06, 0), (-.06, 0), (0, .06), (0, -.06)])
         h = np.array([world.cast(g + (*d, 0.), [0, 0, -1.]) for d in ring])
         z = g[:, 2] - h[0]
         good = g[(np.ptp(h, 0) < .025) & (z > (u['at'][2] - .06 if u['at'][2] > .3 else .55)) & (z < u['at'][2] + 1.15)]
@@ -236,6 +236,67 @@ def goods(room, things, uses=(), world=None):
                 t, w = r.uniform(.12, .24), r.uniform(.045, .08)
                 for a, b, k in ((0, t * .6, 1), (t * .6, t * .85, .6), (t * .85, t, .75)) if r.random() < .6 else ((0, .05, 1.2), (.05, .09, 1.05)):
                     out.extend(prism(turned(w * k) + good[i, :2], top[i] + a, top[i] + b))
+    return out
+
+
+def along(things):
+    """The goods that hang on a wall or stand along it, as pale shapes: pans, tools and cloths on pegs, sacks, baskets and boxes on the floor."""
+    out = []
+    for q in things:
+        w = q.get('put') or {}
+        if q.get('role') != 'goods' or not q.get('pose') or w.get('on'):
+            continue
+        r = np.random.default_rng(sum(map(ord, q['id'])))
+        x, y, z, yaw = q['pose']
+        c, s = math.cos(yaw), math.sin(yaw)
+
+        def put(shape, a, b):
+            p = np.asarray(shape, float)
+            out.extend(prism(np.column_stack((p[:, 0] * c - p[:, 1] * s + x, p[:, 0] * s + p[:, 1] * c + y)), z + a, z + b))
+        box = lambda m, p, lo, hi: [(m - p, lo), (m + p, lo), (m + p, hi), (m - p, hi)]
+        wide = q.get('wide') or .8
+        u, some = -wide / 2, {'few': .45, 'some': .7}.get(q.get('amount'), 1.)
+        while u < wide / 2 - .08:
+            if w.get('hung'):
+                kind = {'clothes': 'cloth', 'kitchen': 'pan'}.get(q['goods']) or r.choice(['tool', 'tool', 'pan', 'bag'])
+                n = {'cloth': .26, 'pan': r.uniform(.17, .25), 'tool': .08, 'bag': .17}[kind]
+                m, top = u + n / 2, .36
+                if r.random() < some:
+                    if kind == 'cloth':
+                        L = r.uniform(.45, .8)
+                        for k, d in ((-.33, .05), (0, .075), (.33, .055)):
+                            put(box(m + k * n, n / 6, -.03, d - .03), top - L + .04 * abs(k), top)
+                    elif kind == 'pan':
+                        put(box(m, .012, -.03, -.01), top - .14, top)
+                        for k, a, b in ((.6, 0, .2), (1., .2, .8), (.6, .8, 1.)):
+                            put(box(m, n / 2 * k, -.03, .03), top - .14 - n * b, top - .14 - n * a)
+                    elif kind == 'tool':
+                        L = r.uniform(.28, .5)
+                        put(box(m, .012, -.03, -.005), top - L, top)
+                        put(box(m, .045, -.035, .005), top - L - .09, top - L)
+                    else:
+                        put(box(m, .03, -.03, .02), top - .12, top)
+                        put(box(m, n / 2, -.03, .09), top - .36, top - .12)
+                n += .05
+            else:
+                kind = r.choice(['sack', 'basket', 'box'])
+                n = r.uniform(.30, .42)
+                m, h = u + n / 2, r.uniform(.28, .5)
+                if u + n > wide / 2 + .1:
+                    break
+                if r.random() < some:
+                    at = np.array([m, r.uniform(-.04, .04)])
+                    if kind == 'sack':
+                        for k, a, b in ((.46, 0, .25), (.5, .25, .65), (.38, .65, .85), (.18, .85, 1.)):
+                            put(turned(n * k) + at, h * a, h * b)
+                    elif kind == 'basket':
+                        for k, a, b in ((.40, 0, .4), (.46, .4, .9), (.5, .9, 1.)):
+                            put(turned(n * k, 10) + at, h * .75 * a, h * .75 * b)
+                    else:
+                        put(box(m, n / 2, -.15, .15), 0, h * .7)
+                        put(box(m, n / 2 + .01, -.16, .16), h * .7, h * .8)
+                n += .04
+            u += n
     return out
 
 
@@ -338,8 +399,14 @@ def draw(name):
     made = {i: r for i, r in room.things.items() if str(r.piece.get('form', '')).startswith('made:')} if hasattr(room.things, 'items') else {}
     shapes = [(i, o, a, b) for i, _, o, a, b in fc.shapes(room)]
     eye, at = standpoint(e, np.asarray(t, float), shapes, made)
-    A = [q for i, o, a, b in shapes if i not in made for q in prism(o, a, b)]
-    A += goods(room, fit['things'], e.record.get('uses') or (), room.world) + logs(e.record.get('fires'))
+    rows = {q['id'] for q in fit['things'] if q.get('role') == 'goods'}                # drawn as what lies there, not as the room they take
+    A = [q for i, o, a, b in shapes if i not in made and i not in rows for q in prism(o, a, b)]
+    for q in e.record.get('reserves') or ():                        # the place the building keeps for the game's shrine: a foot, a shaft and a figure
+        if q['role'].endswith('Shrine'):
+            (x, y, z, _), (w, d, h) = q['position'], q['extent']
+            for k, u, v in ((1., 0, .16), (.8, .16, .42), (.42, .42, .8), (.24, .8, 1.)):
+                A += prism(turned(.5, 12) * (w * k, d * k) + (x, y), z + h * u, z + h * v)
+    A += goods(room, fit['things'], e.record.get('uses') or (), room.world) + along(fit['things']) + logs(e.record.get('fires'))
     if A:
         A = np.array(A, float)
         s.piece('held', grouped(A, np.tile(np.array(CLAY) ** 2.2, (len(A), 1)), np.full(len(A), 'clay'), {}))

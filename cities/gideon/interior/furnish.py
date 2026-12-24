@@ -1350,6 +1350,7 @@ def one(job):
 # ---- the shops, then the great rooms: each place by name, x, y, floor, width, depth and the side it backs on ----
 planned('Shopfloor', "A general store four generations deep. The counter runs out from the hearth with everything small and stealable behind it; torches, pots and cloth stand where a hand can reach. One basket by the counter is packed for his brother held at Slough Point.", 'Titus Faenius', 'row', more=[
     ('behind the counter', -2.9, 1.6, 0, 2.6, 1.6, 'n'), ('customers', -1.4, -.5, 0, 1.8, 1.2, None), ('red clay pottery', -3.9, -1.9, 0, 1.2, 2.0, 'w'), ('cloth and rope', -2.5, -2.6, 0, 2.0, .9, 's'), ('tools and torches', 2.4, -2.5, 0, 2.8, 1.0, 's'),
+    ('counter top', -1.9, .38, 1.05, 1.4, .45, 'n'), ('low pigeonholes', -1.6, 2.46, .84, 1.5, .2, 'n'), ('second pigeonholes', -1.6, 2.46, 1.17, 1.5, .2, 'n'), ('third pigeonholes', -1.6, 2.46, 1.51, 1.5, .2, 'n'), ('top pigeonholes', -1.6, 2.46, 1.84, 1.5, .2, 'n'),
     ('provisions', .1, 2.1, 0, 1.8, 1.2, 'n'), ('barrels', 4.0, -2.1, 0, 1.1, 1.6, 'e'), ('stock on the turn', 4.0, 1.9, 1.7, 1.1, 1.0, 'n'),
     ('bed side', -3.2, -1.8, 3.4, 2.4, 1.8, 's'), ('own table', -2.6, .4, 3.4, 2.0, 1.6, None), ('own chest', -2.8, 2.1, 3.4, 2.2, 1.2, 'n'), ('for his brother', -.2, -2.2, 3.4, 1.8, 1.1, 's'), ('order books', 2.6, -2.2, 3.4, 2.6, 1.1, 's'), ('old stock', .1, 2.1, 3.4, 1.5, 1.2, 'n')])
 planned('SmithyShop', "A working smithy cut in three by its floor: fire on the left, a clear stone aisle, the sales rail and the armour bench on the right. The Company's half-made banded shield is on the bench; a row of fighters' blades wait their turn with tags on.", 'Gaxeel Ironhand', 'row', more=[
@@ -1381,7 +1382,7 @@ planned('Dibellaseum', "The temple. The flower in the floor is left bare so the 
     ('offerings', 5.8, -2.4, 0, 2.4, 2.4, 'e'), ('flowers', -6.4, .6, 0, 1.4, 2.0, 'w'),
     ('choir', -.4, 3.0, 3.4, 3.0, 1.4, 'n'), ('singer', 1.9, 3.0, 3.4, 1.2, 1.4, 'n'), ('private prayer', -5.6, 2.6, 3.4, 2.6, 1.8, 'n'), ('gallery west', -5.6, -2.4, 3.4, 2.6, 2.4, 'w'), ('gallery south', 0, -3.5, 3.4, 4.0, 1.1, 's'), ('candle store', 5.6, -2.4, 3.4, 2.6, 2.4, 'e')])
 planned('Vesting', "Temple linen, folded and stacked, a little more of it than one priestess needs. Two rolled beds are behind the lowest pile and the bread is fresh, though nobody is said to eat here.", 'the temple of Dibella', 'row', more=[
-    ('vestments', -2.0, .7, 0, 1.6, .9, 'n'), ('linen press', 1.9, -.4, 0, 1.4, 1.4, 'e'), ('two rolls of bedding', -2.4, -1.1, 0, 1.3, 1.0, 'w'), ('stores with bread', -.3, -1.2, 0, 2.0, .8, 's'), ('standing room', .3, .1, 0, 1.6, 1.2, None), ('changing side', 1.5, .7, 0, 1.6, .9, 'n')])
+    ('vestments', -2.0, .7, 0, 1.6, .9, 'n'), ('linen press', 1.9, -.4, 0, 1.4, 1.4, 'e'), ('two rolls of bedding', -2.4, -1.1, 0, 1.3, 1.0, 'w'), ('stores with bread', -.3, -1.2, 0, 2.0, .8, 's'), ('standing room', .3, .1, 0, 1.6, 1.2, None), ('low shelf', 2.52, -.4, 1.15, .25, 1.1, 'e'), ('middle shelf', 2.52, -.4, 1.54, .25, 1.1, 'e'), ('high shelf', 2.52, -.4, 1.92, .25, 1.1, 'e'), ('changing side', 1.5, .7, 0, 1.6, .9, 'n')])
 planned('Retreat', "A cell with a narrow bed, a bench, eleven books and a chest. The one thing in it that is not needed is a flower in a cup, and it is today's.", 'Calvia Ennodius', 'row', more=[
     ('bed side', -1.4, .1, 0, 2.2, 1.5, 'n'), ('prayer bench', 1.0, .1, 0, 1.4, 1.2, 'n'), ('books', 2.2, .1, 0, 1.0, 1.6, 'e'), ('own chest', -2.1, -1.0, 0, 1.2, .8, 'w'), ('writing sill', .8, -1.0, 0, 1.8, .8, 's')])
 planned('Custody', "The custody house. The desk faces the door and the drunk who comes through it; everything a prisoner owned goes up the stairs and behind a gate, in one of two chests that must never be mixed up. The warders share a table they are never at together.", 'the Gideon watch', 'row', more=[
@@ -2640,6 +2641,11 @@ provisions > hanging meat : ham
 barrels > small barrel : pickled fish
 barrels > row for sale 1 : apples, and some better apples
 stock on the turn > crate : not yet priced
+!counter top * for sale some : what the last customer turned over and left
+!low pigeonholes * for sale full : nails and hinges, a kind to a hole
+!second pigeonholes * for sale full : candles, soap, small jars
+!third pigeonholes * for sale full : twine, spoons, cups
+!top pigeonholes * papers full : what is owed, by street
 !own chest > household chest #1 : four generations of good shirts
 bed side > small rug : from stock
 !bed > good bed : his grandfather's
@@ -3045,6 +3051,9 @@ two rolls of bedding > small hanging : a list of the linen, one line longer than
 !stores with bread > row stores 1.4 : flour, oil, and a cloth with today's bread in it
 stores with bread > wall shelf : = kitchen some a water jug, two cups, dried fish
 standing room > small rug : where three people have stood talking
+!low shelf * household full : linen for the altar, folded
+!middle shelf * household full : bowls and a silver cup, wiped dry
+!high shelf * papers some : hymn books, one for each feast
 changing side > cloak pegs : two travelling cloaks among the robes
 changing side > mirror : small
 walls > small hanging : an old altar front
