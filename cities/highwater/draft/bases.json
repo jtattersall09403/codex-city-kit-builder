@@ -3,24 +3,24 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf1.nif",
   "sig": "STAT",
   "obnd": [
-   -636,
-   -623,
+   -642,
+   -632,
    -39,
-   635,
-   649,
-   72
+   638,
+   652,
+   85
   ]
  },
  "ARGHigLeaf2": {
   "model": "Argonia\\Highwater\\ARGHigLeaf2.nif",
   "sig": "STAT",
   "obnd": [
-   -619,
-   -555,
+   -617,
+   -556,
    -374,
-   613,
-   562,
-   67
+   616,
+   555,
+   66
   ]
  },
  "ARGHigLeaf3": {
@@ -28,71 +28,71 @@
   "sig": "STAT",
   "obnd": [
    -614,
-   -637,
+   -638,
    -39,
-   615,
-   626,
-   72
+   618,
+   628,
+   84
   ]
  },
  "ARGHigLeaf4": {
   "model": "Argonia\\Highwater\\ARGHigLeaf4.nif",
   "sig": "STAT",
   "obnd": [
-   -632,
-   -637,
+   -630,
+   -639,
    -74,
-   623,
+   625,
    719,
-   72
+   88
   ]
  },
  "ARGHigLeaf5": {
   "model": "Argonia\\Highwater\\ARGHigLeaf5.nif",
   "sig": "STAT",
   "obnd": [
-   -591,
-   -591,
+   -588,
+   -598,
    -41,
-   604,
+   602,
    593,
-   72
+   79
   ]
  },
  "ARGHigLeaf6": {
   "model": "Argonia\\Highwater\\ARGHigLeaf6.nif",
   "sig": "STAT",
   "obnd": [
-   -583,
    -584,
+   -589,
    -39,
    575,
-   579,
-   72
+   577,
+   81
   ]
  },
  "ARGHigLeaf7": {
   "model": "Argonia\\Highwater\\ARGHigLeaf7.nif",
   "sig": "STAT",
   "obnd": [
-   -611,
-   -607,
+   -609,
+   -608,
    -39,
-   611,
-   637,
-   72
+   614,
+   639,
+   81
   ]
  },
  "ARGHigLeaf8": {
   "model": "Argonia\\Highwater\\ARGHigLeaf8.nif",
   "sig": "STAT",
   "obnd": [
-   -584,
-   -566,
+   -582,
+   -574,
    -39,
-   582,
-   559,
-   72
+   585,
+   565,
+   87
   ]
  },
  "ARGHigLeaf9": {
@@ -100,11 +100,11 @@
   "sig": "STAT",
   "obnd": [
    -553,
-   -561,
+   -564,
    -338,
-   570,
-   556,
-   54
+   581,
+   568,
+   63
   ]
  },
  "ARGHigStalk1": {
@@ -231,11 +231,11 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks12.nif",
   "sig": "STAT",
   "obnd": [
-   53,
+   46,
    -167,
    -63,
    278,
-   42,
+   46,
    82
   ]
  },
@@ -246,8 +246,8 @@
    -276,
    -187,
    -62,
-   -49,
-   21,
+   -32,
+   29,
    82
   ]
  },
@@ -258,8 +258,8 @@
    -148,
    -195,
    -18,
-   136,
-   131,
+   144,
+   145,
    73
   ]
  },
@@ -283,7 +283,7 @@
    -124,
    -19,
    146,
-   97,
+   107,
    73
   ]
  },
@@ -303,11 +303,11 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks89.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
+   -82,
    -92,
    -44,
    149,
-   97,
+   134,
    80
   ]
  },
@@ -436,22 +436,22 @@
   "sig": "DOOR",
   "obnd": [
    -301,
-   148,
+   146,
    -53,
-   -239,
+   -238,
    319,
-   114
+   110
   ]
  },
  "ARGHigCaveThroat": {
   "model": "Argonia\\Highwater\\ARGHigCaveThroat.nif",
   "sig": "STAT",
   "obnd": [
-   -3105,
-   -331,
+   -3112,
+   -336,
    -62,
    -2065,
-   713,
+   716,
    721
   ]
  },
@@ -460,7 +460,7 @@
   "sig": "DOOR",
   "obnd": [
    -2710,
-   415,
+   414,
    542,
    -2694,
    629,

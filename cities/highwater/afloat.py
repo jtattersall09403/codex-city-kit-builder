@@ -181,6 +181,16 @@ def house():
     bar((xs, -ys, DECK+.94), (xe, -ys, DECK+.94), .034)
     bar((xs, ys, DECK+.94), (xe, ys, DECK+.94), .034)
     bar((xe, -ys, DECK+.94), (xe, ys, DECK+.94), .034)
+    xi, yi = X0+.02, Y-.02                     # and on the inner side of the wall: jambs, head and sills
+    for y_ in (DOOR[0]-.03, DOOR[1]+.03):
+        bar((xi, y_, DECK-.02), (xi, y_, DECK+2.30), .044)
+    bar((xi, DOOR[0]-.10, DECK+2.27), (xi, DOOR[1]+.10, DECK+2.27), .040)
+    for z in WIN[2:]:
+        bar((xi, WIN[0]-.10, DECK+z), (xi, WIN[1]+.10, DECK+z), .036)
+        bar((WIN2[0]-.10, yi, DECK+z), (WIN2[1]+.10, yi, DECK+z), .036)
+    for a_, b_ in zip(WIN[:2], WIN2[:2]):
+        bar((xi, a_, DECK+WIN[2]), (xi, a_, DECK+WIN[3]), .032)
+        bar((b_, yi, DECK+WIN2[2]), (b_, yi, DECK+WIN2[3]), .032)
     for s in (-1, 1):
         bar((xe, s*(ys-.02), DECK+1.66), (xe, s*(ys-.62), DECK+EAVE-.02), .036)
         bar((xe-.02, s*ys, DECK+1.66), (xe-.62, s*ys, DECK+EAVE-.02), .036)

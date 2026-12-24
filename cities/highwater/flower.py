@@ -101,6 +101,24 @@ def shell():
     for i in range(24):
         p, q = ring[i], ring[(i+1) % 24]
         M.quad(PETAL, (p[0], p[1], -.08), (q[0], q[1], -.08), (q[0], q[1], z), (p[0], p[1], z), [(.1, .02), (.2, .02), (.2, .06), (.1, .06)], .5)
+    # where the petals leave the floor: a row of short scales, each over the joint of the next two
+    for i in range(26):
+        a = math.tau*i/26+.05
+        if abs((math.degrees(a)-DOOR+180) % 360-180) < math.degrees(GAP/2/2.95)+3:
+            continue
+        w, up, r = 3.0*math.pi/26*1.25, R.uniform(.62, .88), 2.93+.02*(i % 2)
+        o, s = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        rows = [[o*(r+d)+s*w*k*u+(0, 0, z-.02+up*h) for k in (-1, 0, 1)] for h, u, d in ((0, 1., .0), (.55, .92, .035), (1., .12, .16))]
+        for q in rows:
+            q[1] = q[1]-o*.045
+        c, x0 = R.uniform(.62, .86)*np.array([1., .90, .80]), R.uniform(.06, .22)
+        for j in (0, 1):
+            for k in (0, 1):
+                q = [rows[j][k], rows[j][k+1], rows[j+1][k+1], rows[j+1][k]]
+                uv = [(x0+.06*k, 1-.05-.25*j), (x0+.06*k+.06, 1-.05-.25*j), (x0+.06*k+.06, 1-.30-.25*j), (x0+.06*k, 1-.30-.25*j)]
+                if np.cross(q[1]-q[0], q[2]-q[0]) @ o > 0:
+                    q, uv = q[::-1], uv[::-1]
+                M.quad(PETAL, *q, uv, c*(.7 if j == 0 else 1.))
     # three rings of old scales, each ring's ends lying on the feet of the next
     for r0, r1, n_, lift in ((1.90, FLOOR*1.04, 17, 0.), (1.08, 2.08, 12, .022), (.40, 1.24, 8, .044)):
         for i in range(n_):

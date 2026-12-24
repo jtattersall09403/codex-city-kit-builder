@@ -218,7 +218,7 @@ def beds(Q, C, r, seed, deep=.13):
     lost = np.repeat(g.uniform(0, 1, (len(Q)//3+1, 61)), 3, 0)[:len(Q)]
     z = Q[..., 2]
     b = np.searchsorted(at, z-z.min()+.1)
-    k = deep*own[b]+.16*(np.take_along_axis(lost, b, 1) > .80)
+    k = deep*own[b]+.16*(np.take_along_axis(lost, b, 1) > .80)+g.normal(0, .055, Q.shape[:2])
     side = Q-C[:, None]
     side[..., 2] *= .35
     side = side/np.maximum(np.linalg.norm(side, axis=-1, keepdims=True), 1e-6)

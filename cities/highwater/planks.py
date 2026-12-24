@@ -7,7 +7,7 @@ import leaves
 from stock import ROPE, WOOD, beam, mesh, pole, rand, unit
 from lite import craft
 
-PAIRS = (("12", 1.25, 1), ("23", 1.25, 1), ("45", 1.15, 1), ("56", 1.15, 2), ("67", 1.2, 1), ("78", 1.15, 2), ("89", 1.3, 1))
+PAIRS = (("12", 1.25, 1), ("23", 1.25, 1), ("45", 1.15, 1), ("56", 1.15, 2), ("67", 1.2, 1), ("78", 1.15, 2), ("89", 1.3, 2))
 Z = np.array([0, 0, 1.])
 
 
@@ -61,6 +61,9 @@ def crossing(k, wide, ropes):
         for i in (0, n-1):
             o = c+s*(cut[i]+cut[i+1])/2
             craft.turns(M, o+up*.055, f, cut[i+1]-cut[i]+.02, .23, 3, .014, ROPE, up=tuple(up))
+    for e, v in ((p, -f), (q, f)):       # a log on the leaf under the boards' ends
+        c = e+v*.24+up*(.055-.035-.05)
+        pole(M, c-s*(wide/2+.10), c+s*(wide/2+.07), .052, R, 6)
     M.hull([x+s*y*wide/2+up*z for x in (p-f*.1, q+f*.1) for y in (-1, 1) for z in (-.12, .09)])
     # the hand rope, from a knot on one rim to a knot on the next
     for e in ((1,) if ropes == 1 else (1, -1)):

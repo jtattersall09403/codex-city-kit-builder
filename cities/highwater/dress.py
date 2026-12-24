@@ -61,7 +61,10 @@ def stone(M, at, size, R, col=.85, flat=False):
     k.append(k[0])
     P = np.array([[(at[0]+size[0]*.5*q*w*math.cos(a), at[1]+size[1]*.5*q*w*math.sin(a), at[2]+size[2]*h) for a, w in zip(A, k)] for q, h in ((.80, 0), (1., .35), (.98, .75 if not flat else .82), (.80 if not flat else .90, .97 if not flat else 1.), (0, 1.))])
     UV = np.array([[((at[0]+p[0])/4, (at[1]+p[1]+p[2])/4) for p in row] for row in P])
-    M.grid(ROCK, P, UV, np.array([.6, .8, 1., 1., 1.])[:, None, None]*col*np.ones((m, n+1, 3)), True)
+    C = np.array([.6, .8, 1., 1., 1.])[:, None, None]*col*np.ones((m, n+1, 3))
+    round_ = np.stack(np.broadcast_arrays(A[None]*(size[0]+size[1])/4, -np.array([0, .35, .8])[:, None]*size[2]), -1)/2+at[0]       # the sides unrolled, the top laid flat
+    M.grid(ROCK, P[:3], round_, C[:3], True)
+    M.grid(ROCK, P[2:], UV[2:]*2, C[2:], True)
     M.solid((at[0], at[1], at[2]+size[2]/2), (size[0]*.86, size[1]*.86, size[2]))
 
 

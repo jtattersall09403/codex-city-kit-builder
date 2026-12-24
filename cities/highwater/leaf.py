@@ -77,7 +77,23 @@ class Leaf:
         return h
 
     # ---- the pieces
-    def skin(self, M, mat, P, UV, C, gone, flip):
+    def pleat(self, P, f, odd):
+        """The skin swells between its ribs towards the rim, and lies smooth where rain stands on it, so that the water has a clean shore."""
+        z = np.where(odd, -.02, .035)*np.clip((np.asarray(f)-.64)*5, 0, 1)
+        return z*self.dry(P)
+
+    def dry(self, P):
+        """0 in the rain's hollow and on its shore, 1 away from it."""
+        if not self.pond:
+            return 1.
+        x, y, r = self.pond
+        return np.clip((np.hypot(P[..., 0]-x, (P[..., 1]-y)*1.15)/r-1.25)/.35, 0, 1)
+
+    def slip(self, pane):
+        """How far the sheet is slid outward on one pane, metres over its size: no two panes side by side carry the same veins."""
+        return (np.asarray(pane)*.618+self.r*.37) % 1.
+
+    def skin(self, M, mat, P, UV, C, gone, flip, slip=None):
         r, c = P.shape[:2]
         du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1)
         N = unit(np.cross(dv, du) if not flip else np.cross(du, dv))
@@ -92,7 +108,7 @@ class Leaf:
                 q = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
                 if flip:
                     q = q[::-1]
-                M.quad(mat, *[P[k] for k in q], [UV[k] for k in q], np.array([C[k] for k in q]), [N[k] for k in q])
+                M.quad(mat, *[P[k] for k in q], [UV[k]+(0, slip[j] if slip is not None else 0.) for k in q], np.array([C[k] for k in q]), [N[k] for k in q])
 
     def panes(self):
         """Which panes are eaten out: (ring, column of the 52)."""
@@ -122,6 +138,7 @@ class Leaf:
         def back(s, f, w, h):
             P = np.concatenate([self.xy(s, f), np.zeros((len(s), 1))], -1)
             P[:, 2] = self.deck(P)-.018
+            h = h*(.15+.85*self.dry(P))
             t = unit(np.gradient(P, axis=0))
             side = unit(np.cross(t, (0, 0, 1.)))
             n = np.cross(side, t)
@@ -169,12 +186,12 @@ class Leaf:
             f, s = np.meshgrid(F[lo:hi+1], j/FINE, indexing="ij")
             xy = self.xy(s, f)
             rib = np.broadcast_to((j % 2 == 1) if step == 1 else (j % 8 == 4), f.shape)
-            z = self.deck(xy)+(np.where(rib, -.02, .035)*np.clip((f-.64)*5, 0, 1) if step == 1 else 0)
+            z = self.deck(xy)+(self.pleat(xy, f, rib) if step == 1 else 0)
             P = np.concatenate([xy, z[..., None]], -1)
             if step == 1:
                 P[0, 1::2] = (P[0, 0:-1:2]+P[0, 2::2])/2
             top = {(i-lo, 2*k+1+e) for i, k in gone for e in (0, 1)} if step == 1 else set()
-            self.skin(M, LEAF, P, self.along(s, f, step), tone(P, f, rib), top, False)
+            self.skin(M, LEAF, P, self.along(s, f, step), tone(P, f, rib), top, False, self.slip(np.floor((j[:-1]+step/2)/(2*step)+.5)))
         # below: a column at each of the 52 ribs
         j = np.r_[0, np.arange(1, FINE, 2), FINE]
         f, s = np.meshgrid(F, j/FINE, indexing="ij")
@@ -189,7 +206,7 @@ class Leaf:
                 n = round(a*FINE)
                 if top and i == 5 and b == F[5] and n % 2:
                     return (at((n-1)/FINE, b, 1)+at((n+1)/FINE, b, 1))/2
-                return np.array([*p, float(self.deck(p))+((-.02 if n % 2 else .035)*min(max((b-.64)*5, 0), 1) if top else 0)])
+                return np.array([*p, float(self.deck(p))+(float(self.pleat(p, b, n % 2 == 1)) if top else 0)])
             O = []
             for top in (1, 0):
                 o = [at(a, b, top) for a, b in c]
@@ -200,7 +217,7 @@ class Leaf:
             m = O[0].mean(0)
             w = np.array([R.uniform(.40, .86)*(.80 if j % 2 == 0 else 1.) for j in range(8)])[:, None]
             q = m+(O[0]-m)*w
-            W = self.along(*np.array(c).T)
+            W = self.along(*np.array(c).T)+(0, float(self.slip(k+1)))
             m0 = W.mean(0)
             shade = tone(O[0], np.array([b for _, b in c]), np.array([1, 0, 1, 1, 1, 0, 1, 1], bool))
             for a in range(8):
@@ -293,10 +310,11 @@ class Leaf:
         out = np.stack([t[:, 1], -t[:, 0]], -1)
         g = np.random.default_rng(int(self.r*1000+self.notch))
         z0 = self.deck(P)
-        nib = np.where((h > .3) & (h < .97), g.uniform(-.10, .10, n), g.uniform(-.018, .012, n))*(h > .08)
+        nib = np.where((h > .3) & (h < .97), g.uniform(-.10, .10, n), np.convolve(np.tile(g.normal(0, .16, n), 3), [.2, .3, .3, .2], 'same')[n:2*n]+g.uniform(-.05, .03, n))*(h > .08)
         h = np.maximum(h+nib, .03)
         pleat = np.where(np.arange(n) % 2 == 1, .05, -.02)*(np.arange(n) <= FINE)
-        lean = (.03+pleat)*np.clip(h, 0, 1)+.16*np.clip((.95-h)*(h > .1), 0, .5)       # a torn end hangs outward
+        flare = np.convolve(np.tile(g.normal(0, .13, n), 3), [.25, .5, .25], 'same')[n:2*n]*(np.arange(n) <= FINE)       # it nods in and out as it goes round
+        lean = (.03+pleat+flare)*np.clip(h, 0, 1)+.16*np.clip((.95-h)*(h > .1), 0, .5)       # a torn end hangs outward
         room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
         top = FINE+5                  # the notch's end, where the sides meet
         one, two = np.arange(FINE, top), np.r_[np.arange(top+1, n), 0]
@@ -306,8 +324,8 @@ class Leaf:
         room[top] = .02
         at = lambda d, z, k=1.: np.concatenate([P+out*np.reshape(np.minimum(np.broadcast_to(d, n), room*k), (-1, 1)), np.reshape(z0+z, (-1, 1))], -1)
         lip = np.minimum(.035+.015*h, .05)
-        inner = [at(-.26*np.clip(h*2, .2, 1), 0*h-.05), at(-.03+0*h, np.minimum(.16, h*.5), .6), at(lean, h, .6)]
-        outer = [at(lean+lip*2, h-.012), at(.10+0*h, np.minimum(.22, h*.4)), at(-.08+0*h, 0*h-THIN-.012)]
+        inner = [at(-.26*np.clip(h*2, .2, 1), 0*h-.05), at(np.where(np.arange(n) > FINE, -.07, -.03), np.minimum(.16, h*.5), .6), at(lean, h, .6)]
+        outer = [at(lean+lip*2, h-.012), at(.10+0*h, np.minimum(.22, h*.4)), at(np.where(np.arange(n) > FINE, .0, -.08), 0*h-THIN-.012)]
         L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0)-P, axis=1))]
         i = np.r_[np.arange(n), 0]
 
@@ -319,7 +337,8 @@ class Leaf:
                 q = [A[a], A[b], B[b], B[a]]
                 N = [NA[a], NA[b], NB[b], NB[a]]
                 x0, x1 = (U[a], U[a+1]) if mat == LEAF else (L[a]/k, L[a+1]/k)
-                uv = [(x0, va[a]), (x1, va[b]), (x1, vb[b]), (x0, vb[a])]
+                e = float(self.slip(math.floor((U[a]+U[a+1])*2))) if mat == LEAF else 0.
+                uv = [(x0, va[a]+e), (x1, va[b]+e), (x1, vb[b]+e), (x0, vb[a]+e)]
                 C = np.array([ca[a], ca[b], cb[b], cb[a]])
                 if np.cross(q[1]-q[0], q[2]-q[0]) @ np.sum(N, 0) < 0:
                     q, N, uv, C = q[::-1], N[::-1], uv[::-1], C[::-1]
