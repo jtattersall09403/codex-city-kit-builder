@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import form  # noqa: E402
 from lay import DEEP as OLD, noise  # noqa: E402
-from stock import STONE, block, mesh, rand  # noqa: E402
+from bands import row  # noqa: E402
+from stock import BAND, STONE, block, mesh, rand  # noqa: E402
 
 def loft(M, path, up, col=1., cut=.3, ends="ab", seam=None, n=8, dull=.55):
     """A worn bar through stations (middle, wide, high): each a rectangle with its corners cut. up is the way `high` points; ends: which are closed."""
@@ -40,48 +41,86 @@ def loft(M, path, up, col=1., cut=.3, ends="ab", seam=None, n=8, dull=.55):
 TINT = np.array([1.18, 1.15, 1.04])
 
 
-def figure(kind):
-    """One small copy of the giant, z = 0 its bench, looking along +y. kind 0 hands on its knees; 1 hands together in its lap; 2 an arm and the end of the snout lost to the water."""
-    M, Z = mesh.Mesh(), (0, 0, 1.)
-    F = (0, 1., 0)
-    B = lambda *a, **k: loft(M, *a, **{**dict(n=4), **k})
-    B([((0, -.12, -.02), .82, .66), ((0, -.12, .36), .78, .62)], F, .7, ends="b")                                        # its seat
-    loft(M, [((0, -.17, .32), .54, .44, .7), ((0, -.18, .80), .66, .45), ((0, -.18, 1.00), .88, .37), ((0, -.18, 1.17), .50, .33)], F, 1., ends="b", cut=.36)
-    for s in (-1, 1):
-        B([((s*.18, -.05, .47), .29, .28), ((s*.215, .42, .535), .25, .25), ((s*.215, .53, .49), .21, .19)], Z, .95, ends="b")               # thigh and knee
-        B([((s*.215, .43, .46), .23, .23, .6), ((s*.215, .45, .07), .20, .21, .8)], F, .8, ends="")
-        B([((s*.215, .33, .06), .22, .13), ((s*.24, .78, .03), .30, .07)], Z, .8, ends="b")
-        if kind == 2 and s > 0:
-            B([((s*.355, -.17, 1.04), .13, .19), ((s*.435, -.12, .82), .17, .19)], F, 1.02, ends="b")
-            continue
-        hand = np.array([s*.24, .36, .70]) if kind != 1 else np.array([s*.085, .27, .70])
-        B([((s*.355, -.17, 1.04), .13, .19), ((s*.455, .045, .60), .18, .18)], F, 1.02, ends="")
-        B([((s*.450, -.02, .635), .16, .17), (tuple(hand), .125, .11), (tuple(hand+(-s*.01, .17, -.05)), .17, .045)], Z, 1.02, ends="b")
-    nod = -.055 if kind == 1 else 0.
-    # neck, then skull and long flat snout in one run, the jaw under it
-    loft(M, [((0, -.19, 1.08), .34, .34, .7), ((0, -.15, 1.42), .26, .29, .8)], F, .95, ends="")
-    tip = [((0, .30, 1.440+nod), .165, .115), ((0, .435, 1.424+nod), .140, .092), ((0, .475, 1.412+nod), .075, .045)] if kind != 2 else [((0, .235, 1.450+nod), .175, .12)]
-    loft(M, [((0, -.33, 1.48), .22, .19), ((0, -.22, 1.515), .32, .27), ((0, -.0, 1.525+nod*.3), .335, .245), ((0, .085, 1.480+nod*.6), .245, .16), *tip], Z, 1.04, dull=.5)
-    B([((0, -.10, 1.37+nod*.3), .26, .11), (((0, .40, 1.342+nod), .135, .055) if kind != 2 else ((0, .24, 1.365+nod), .16, .06))], Z, .82, ends="b")
-    for s in (-1, 1):       # a heavy brow over a shut eye
-        A = [np.array([s*x, y, z+nod*.4]) for x, y, z in ((.085, .115, 1.565), (.180, .07, 1.575), (.192, -.12, 1.630), (.10, -.12, 1.662))]
-        q = np.array(A if s > 0 else A[::-1])
-        q = q if np.cross(q[1]-q[0], q[2]-q[0])[2] > 0 else q[::-1]
-        M.quad(OLD, *q, None, np.clip(1.14*TINT, 0, 1))
-        e = np.array([s*.1675, -.01, 1.512+nod*.4])
-        ring = [e+np.array(v) for v in ((0, .070, -.004), (0, 0, .036), (0, -.075, .004), (0, 0, -.040))]
-        o = e+np.array([s*.024, 0, 0])
-        for i in range(4):
-            t = [ring[i], ring[(i+1) % 4], o]
-            M.tris(OLD, t if s > 0 else t[::-1], np.array([(.1, .1), (.13, .1), (.11, .13)]), np.clip((1.15 if i < 2 else .55)*TINT, 0, 1))
-    for y, z, h, w in ((-.24, 1.60, .10, .05), (-.33, 1.42, .14, .06), (-.35, 1.18, .16, .07), (-.40, .90, .16, .07)):       # spines down its back
-        v = [np.array([0, y+.05, z+.09]), np.array([0, y+.05, z-.10]), np.array([0, y-h, z+.05])]
-        for i, k in (((0, 1, 2), 1), ((1, 0, 2), -1)):       # a fin worn thin
-            M.tris(OLD, [v[j]+np.array([k*(w*.5 if j < 2 else 0), 0, 0]) for j in i], np.array([(.3, .3), (.33, .3), (.31, .34)]), np.clip(np.array([[.8], [.8], [1.15]])*TINT, 0, 1), np.repeat([[k*.9, 0, .45]], 3, 0))
-    side = -1 if kind == 1 else 1
-    B([((0, -.42, .11), .22, .20), ((side*.50, -.36, .07), .10, .10)], Z, .85, ends="b")
-    # dark in the laps and the hollow of the throat, and no two of a kind worn alike
-    M.shade(lambda P, N: np.clip((1.02+.16*noise(P*3.2, 1., 2.*kind))*np.interp(P[:, 2], [0, .4, .8], [.75, .85, 1.]), 0, 1.3)[:, None]*np.ones(3))
+def sleeper(kind):
+    """The form of one small copy of the giant, whole, with his head: z = 0 its bench, looking along +y. kind 0 hands on its knees; 1 hands together
+    in its lap, the head sunk; 2 an arm and the end of the snout lost to the water."""
+    from form import ball, box, less, limb, soft
+    nod = (0., -.20, .05)[kind]
+    c_, s_ = math.cos(nod), math.sin(nod)
+    J = np.array([0, -.16, 1.44])       # the head turns about the top of the neck
+
+    def skull(P):
+        d = P-J
+        P = J+np.stack([d[:, 0], c_*d[:, 1]+s_*d[:, 2], -s_*d[:, 1]+c_*d[:, 2]], 1)
+        Q = np.abs(P*(1, 0, 0))+P*(0, 1, 1)
+        end = .47 if kind != 2 else .27
+        top = soft(.05, limb(P, (0, -.36, 1.52), (0, -.02, 1.545), (.27, .25), (.31, .25), .07), limb(P, (0, -.06, 1.51), (0, end, 1.455), (.25, .17), (.15 if kind != 2 else .18, .095), .035))
+        if kind != 2:
+            top = soft(.03, top, ball(Q, (.036, .43, 1.485), (.075, .12, .07)))       # the nostrils stand up at the end
+            top = less(top, ball(Q, (.040, .468, 1.492), (.030, .04, .03)), .008)
+        jaw = limb(P, (0, -.20, 1.375), (0, end-.035, 1.375), (.25, .10), (.12, .06), .03)
+        d = soft(.012, top, jaw)
+        brow = limb(Q, (.105, .10, 1.605), (.135, -.17, 1.655), (.075, .055), (.085, .06), .022)
+        d = soft(.02, d, brow)
+        d = less(d, ball(Q, (.165, -.02, 1.575), (.10, .17, .105)), .015)
+        lid = less(ball(Q, (.135, -.02, 1.57), (.085, .135, .092)), box(Q, (.18, -.02, 1.553), (.05, .13, .010), .003), .004)       # shut: a ball with its slit
+        d = np.minimum(d, lid)
+        for y in np.arange(.035, end-.03, .062):       # teeth, laid over the closed lip
+            w = np.interp(y, [0, .47], [.118, .068])
+            k = .030+.012*math.sin(y*70)
+            d = np.minimum(d, limb(Q, (w, y, 1.432), (w+.004, y+.004, 1.402-k), (.026, .030), (.008, .008), .004))
+        for i, (x, y, z, l) in enumerate(((.075, -.24, 1.655, .13), (.125, -.32, 1.60, .15), (.140, -.33, 1.50, .13), (.045, -.35, 1.63, .11))):       # horns, in two rows
+            if (kind, i) != (2, 1):
+                d = np.minimum(d, limb(Q, (x, y+.03, z-.02), (x*1.15, y-l, z+.05), (.055, .055), (.016, .016), .012))
+        return d
+
+    def f(P):
+        Q = np.abs(P*(1, 0, 0))+P*(0, 1, 1)
+        seat = box(P, (0, -.14, .13), (.84, .60, .36), .04)
+        trunk = soft(.09, limb(P, (0, -.17, .20), (0, -.18, .72), (.56, .42), (.46, .33), .11, up=(0, 1, 0)), limb(P, (0, -.18, .70), (0, -.19, 1.08), (.48, .33), (.72, .37), .12, up=(0, 1, 0)))
+        plates = np.min([limb(P, (0, .005-.012*i, .46+.105*i), (0, .0-.012*i, .545+.105*i), (.30-.015*i, .07), (.30-.015*i, .085), .015, up=(0, 1, 0)) for i in range(4)], 0)
+        breast = limb(Q, (.02, -.055, .965), (.27, -.075, 1.00), (.13, .19), (.11, .15), .045)
+        neck = limb(P, (0, -.20, 1.04), (0, -.16, 1.46), (.33, .31), (.25, .27), .09, up=(0, 1, 0))
+        sho = ball(Q, (.37, -.18, 1.055), (.25, .27, .25))
+        thigh = limb(Q, (.19, -.06, .44), (.225, .43, .52), (.30, .29), (.235, .235), .09)
+        shin = limb(Q, (.225, .44, .52), (.225, .43, .08), (.225, .24), (.17, .18), .07, up=(0, 1, 0))
+        foot = np.min([limb(Q, (.225, .36, .06), (.225+k*.055, .73, .03), (.10, .12), (.06, .06), .025) for k in (-1, 0, 1)], 0)
+        d = soft(.05, soft(.07, trunk, neck, sho), soft(.03, thigh, shin), foot)
+        d = soft(.018, soft(.02, d, breast), plates)
+        hand = np.array([.235, .40, .665]) if kind != 1 else np.array([.075, .20, .685])
+        elbow = np.array([.455, .00, .66])
+        lost = P[:, 0] > 0 if kind == 2 else np.zeros(len(P), bool)
+        up = soft(.03, limb(Q, (.375, -.175, 1.04), elbow, (.165, .19), (.14, .15), .06), limb(Q, elbow, hand, (.15, .155), (.10, .10), .045))
+        t = form.unit(np.array([-.02, 1., -.12]) if kind != 1 else np.array([-.35, 1., -.25]))
+        s = form.unit(np.cross(t, (0, 0, 1.)))
+        fing = np.min([limb(Q, hand+s*k*.036, hand+s*k*.044+t*(.185-.02*abs(k-.2)), (.038, .045), (.022, .028), .012) for k in (-1.3, -.4, .5, 1.4)], 0)
+        fing = soft(.02, fing, limb(Q, hand-t*.03, hand+t*.07, (.15, .075), (.155, .06), .025))
+        full = soft(.015, up, fing)
+        broken = np.maximum(limb(Q, (.375, -.175, 1.04), (.455, .0, .66), (.165, .19), (.14, .15), .06), .84+.05*np.sin(P[:, 1]*40)-P[:, 2])
+        d = soft(.022, d, np.where(lost, broken, full))
+        for z, h in ((1.36, .11), (1.16, .15), (.94, .16), (.72, .15)):       # the ridge
+            y = -.34 if z < 1.2 else -.29
+            d = np.minimum(d, limb(P, (0, y+.06, z-.02), (0, y-h, z+.07), (.055, .19), (.02, .04), .008))
+        side = -1 if kind == 1 else 1
+        d = soft(.03, np.minimum(d, seat), limb(P, (0, -.42, .11), (side*.46, -.37, .07), (.20, .20), (.09, .09), .06))
+        return np.minimum(d, skull(P))
+    return f
+
+
+def figure(kind, faces=2300):
+    """One sleeper, thinned and papered; no two of a kind worn alike."""
+    M = mesh.Mesh()
+    f = sleeper(kind)
+    wear = lambda P: f(P)+.0035*np.sin(P[:, 0]*23+kind)*np.sin(P[:, 1]*19)*np.sin(P[:, 2]*21+2*kind)
+    T = form.skin(wear, (-.62, -.62, -.04), (.62, .84, 1.86), .0155, faces, agg=4)
+    V = T.reshape(-1, 3)
+    N = form.grad(f, V, .012)
+    n = form.unit(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]))
+    a = np.abs(n).argmax(1)[:, None, None]
+    UV = np.where(a == 0, T[..., [1, 2]], np.where(a == 1, T[..., [0, 2]], T[..., [0, 1]]))/2.2+kind*.31
+    hollow = np.clip((f(V+N*.05)-.030)/.022, 0, 1)       # what lies in a crease is dark, what stands out is rubbed
+    k = (.38+.72*hollow)*(1.02+.16*noise(V*3.2, 1., 2.*kind))*np.interp(V[:, 2], [0, .4, .8], [.75, .85, 1.])
+    M.tris(OLD, T, UV, np.clip(k[:, None]*TINT, 0, 1), N)
     M.solid((0, -.05, .28), (.95, .95, .56))
     M.solid((0, -.17, .85), (1.05, .42, .7))
     M.solid((0, .02, 1.45), (.34, .75, .36))
@@ -201,11 +240,10 @@ def eye_block():
         uv = np.stack(np.broadcast_arrays(np.linspace(0, .5, m)[None], np.linspace(0, .1, 4)[:, None]), -1)
         c = np.array([.55, 1.05, 1.12, .8])[:, None]*np.ones(m)
         M.grid(OLD, P, uv, c, flip=s > 0)
-    for i in range(9):       # and round its waist a row of worn scales
-        a = i*math.tau/9
-        r = .70
-        t, u = np.array([-math.sin(a), math.cos(a), 0]), np.array([0, 0, 1.])
-        boss(M, (r*math.cos(a), r*math.sin(a), .30), t, u, [(-.20, .38), (-.21, .20), (-.12, .04), (0, -.04), (.12, .04), (.21, .20), (.20, .38)], .05, .05, .98, mat=OLD)
+    q = np.linspace(0, math.tau, n+1)       # and round its waist the carved band of eyes and bars
+    G = np.array([np.stack([r*np.cos(q), r*np.sin(q), q*0+z], 1) for r, z in ((.70, .215), (.735, .235), (.735, .675), (.70, .70))])
+    out = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ G[1, 0] > 0
+    M.grid(BAND, G, row(3, (q/math.tau*4.)[None], np.array([0, .04, .96, 1.])[:, None]), np.array([.7, 1., 1., .8])[:, None, None]*np.ones(G.shape), flip=not out)
     M.solid((0, 0, .45), (1.4, 1.4, .90))
     return M
 

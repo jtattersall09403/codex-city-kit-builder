@@ -7,7 +7,8 @@ import form
 import giant
 import head
 from works import lamp
-from stock import SCALE, SEA, STONE, block, mesh, rand, tone as plain
+from bands import row
+from stock import BAND, SCALE, SEA, STONE, block, mesh, rand, tone as plain
 
 LEVELS = [-1.4, .02, 1.3, 2.55, 3.8, 5.02, 6.3, 7.55, 8.8, 10.1, 11.4, 12.7, 13.95, 15.2, 16.4, 17.6, 18.8, 19.95, 21.1, 22.0, 23.2, 24.9]
 HEADS = [-1.2, .12, 1.0, 2.0, 2.98, 3.95, 4.93, 5.9, 6.85, 7.8, 8.6, 10.]
@@ -196,6 +197,11 @@ def giant_pieces(faces=3500):
     out["GiantLegs"].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     for m in out.values():
         m.shade(rain)
+    E, W = giant.ELBOW, giant.WRIST       # the carved rings: one on the finished arm, one under each knee, each with a stone or two gone
+    ring(out["GiantArm"], giant.arm, E+(W-E)*.60, E+(W-E)*.53, 1, 0, (1., .97, .86), gone=(3,))
+    for s in (-1, 1):
+        at = lambda z, s=s: np.array([s*6.55, giant.KNEE[1]+.75, z])
+        ring(out["GiantLegs"], lambda P, s=s: giant.leg(P, s), at(9.0), at(10.0), 1, 4, (1., .97, .86), gone=(2, 9) if s > 0 else (6,), wide=3.4)
     R = rand("ysan giant's steps")
     giant.steps(out["GiantLegs"], R, block, plain)
     giant.rim(out["GiantTrunk"], R, plain)
@@ -250,7 +256,16 @@ def teeth(M):
         G = np.array([at(t)+w*r*(x*np.cos(q)[:, None]*1.08+y*np.sin(q)[:, None]*.90) for t, r in T])
         if left < 1:       # snapped off: a slanting, uneven end
             G[-1] += f*(np.cos(q-1.)*w*.45+np.where(i % n % 2, .05, -.04))[:, None]
-        col = np.array([.95, .91, .82])*R.uniform(.74, .95)
+        new = k in (3, 14)       # two were cut again by the masons, pale and sharp
+        col = np.array([1., .97, .90]) if new else np.array([.95, .88, .74])*R.uniform(.58, .95)
+        if not new:       # the gum: a worn collar of old stone, thick and uneven, out of which the tooth grows
+            g = np.arange(9)
+            qg = g*math.tau/8
+            lump = 1+.10*np.sin(3*qg+k)
+            rows_ = [(-.12, 1.20), (.02, 1.62), (.12, 1.56), (.19, 1.12)]
+            H = np.array([at(t)+w*r*(x*np.cos(qg)[:, None]+y*np.sin(qg)[:, None])*lump[:, None]+f*(.04*np.sin(2*qg+k))[:, None] for t, r in rows_])
+            o = np.cross(H[1, 1]-H[1, 0], H[2, 0]-H[1, 0]) @ (H[1, 0]-a) > 0
+            M.grid(SEA, H, np.stack(np.broadcast_arrays((qg*w*1.5/4)[None]+k*.2, np.array([0, .3, .45, .7])[:, None]/4), -1), np.array([.5, .95, 1., .5])[:, None, None]*np.ones(H.shape), flip=not o)
         dark = np.array([np.interp(t, [0, .22, .45, 1.], [.42, .74, .95, 1.06]) for t, _ in T])
         UV = np.stack(np.broadcast_arrays((q*w/4)[None]+k*.13, (np.array([t for t, _ in T])*L/4)[:, None]), -1)
         out = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-a) > 0
@@ -259,6 +274,36 @@ def teeth(M):
         P = np.stack([G[-1, :-1], G[-1, 1:], np.broadcast_to(end, (n, 3))], 1)
         P = P if out else P[:, ::-1]
         M.tris(STONE, P, mesh.planar(P.reshape(-1, 3), STONE, f), np.minimum(col*1.08, 1))
+
+
+def horns(M):
+    """Rows of short horns set along either brow, down the crown and behind the jaw: blunt pegs of old stone, no two alike, one here and there gone."""
+    R = np.random.default_rng(29)
+    T = np.arange(0, 5, .02)
+    rows_ = [[(s*x, y, 0) for x, y in zip(np.linspace(2.35, 2.75, 7), np.linspace(-2.6, 2.3, 7))] for s in (-1, 1)]
+    rows_ += [[(s*.95, y, 1) for y in np.linspace(-5.2, .2, 6)] for s in (-1, 1)]
+    for r_ in rows_:
+        for i, (x, y, k) in enumerate(r_):
+            if R.random() < .12:
+                continue
+            o = np.array([x, y, 9.4])
+            In = head.whole(o-T[:, None]*(0, 0, 1.)) < 0
+            if not In.any() or T[In.argmax()] > 3.6:
+                continue
+            p = o-(0, 0, T[In.argmax()])
+            s = np.sign(x)
+            f = form.unit(np.array([s*(.35 if k == 0 else .12), -.75, 1.])+R.uniform(-.12, .12, 3))
+            h, w = R.uniform(.42, .72)*(1. if k == 0 else 1.2), R.uniform(.20, .28)
+            a = form.unit(np.cross(f, [1., 0, 0]))
+            b = np.cross(f, a)
+            q = np.linspace(0, math.tau, 7)+R.uniform(0, 1)
+            snapped = R.random() < .25
+            G = np.array([p+f*h*t+np.array([0, -.16*t*t, 0])+w*m*(a*np.cos(q)[:, None]+b*np.sin(q)[:, None]) for t, m in ((-.25, 1.35), (.12, 1.25), (.5, .85), (.72 if snapped else 1., .62 if snapped else .22))])
+            c = np.array([1., .95, .82])*R.uniform(.7, 1.05)
+            out = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ (G[1, 0]-p) > 0
+            M.grid(SEA, G, np.stack(np.broadcast_arrays((q*w/4)[None]+i*.17, np.array([0, .3, .6, 1.])[:, None]*h/4), -1), np.array([.55, .9, 1., 1.1])[:, None, None]*np.broadcast_to(c, G.shape), flip=not out)
+            e = G[-1, :-1]
+            M.poly(SEA, e if np.cross(e[1]-e[0], e[2]-e[0]) @ f > 0 else e[::-1], None, np.minimum(c*1.15, 1))
 
 
 def palate(M):
@@ -291,14 +336,15 @@ def carving(M):
         k = len(T)-1-In[::-1].argmax()
         return np.asarray(o)+f*T[k] if In.any() else None
 
-    def band(P, up, prof, every, col, close=False):
+    def band(P, up, prof, every, col, k_=None):
         """prof: (up the band, out of the stone) points, laid along P; a joint after each `every` spans, now and then a stone gone."""
         ok = [i for i, p in enumerate(P) if p is not None]
         up = np.asarray(up, float)[ok] if np.ndim(up) > 1 else np.asarray(up, float)
         P = np.asarray([P[i] for i in ok])
         N = form.unit(np.array([form.grad(head.whole, p[None])[0] for p in P]))
+        run0 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         for a in range(0, len(P)-1, every):
-            if R.random() < .10:
+            if R.random() < (.10 if k_ is None else .06):
                 continue
             i = np.arange(a, min(a+every, len(P)-1)+1)
             g, sink = np.linspace(0, 1, len(i)), R.uniform(-.03, .025)
@@ -310,8 +356,12 @@ def carving(M):
             run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
             h = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
             UV = np.stack(np.broadcast_arrays(run[None]/4+R.random(), h[:, None]/4), -1)
+            if k_ is not None:       # one of the carved bands runs along it, from stone to stone
+                far_ = run0[i[0]]+run
+                w = np.array([u for u, _ in prof])
+                UV = row(k_, far_[None], ((w-w.min())/(w.max()-w.min()))[:, None])
             right = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (N[i[0]]+U[0]*np.sign(prof[1][0]-prof[0][0])*-.5) > 0
-            M.grid(SEA, G, UV, np.minimum(C, 1), flip=not right)
+            M.grid(SEA if k_ is None else BAND, G, UV, np.minimum(C*(1. if k_ is None else 1.25), 1), flip=not right)
             for k, s in ((0, 1), (-1, -1)):
                 E = G[:, k]
                 M.poly(SEA, E if (np.cross(E[1]-E[0], E[2]-E[0]) @ along < 0) == (s > 0) else E[::-1], None, np.asarray(col)*.55)
@@ -323,6 +373,9 @@ def carving(M):
         L = [p for p in L if p is not None]
         L += [p*(-1, 1, 1) for p in L[-2::-1]]
         band(L, np.array([0, 0, 1.*turn]), roll, 3, old)
+        if turn > 0:       # over the lip runs a carved band of stepped spirals, round the snout from cheek to cheek
+            up = [None if p is None else out((0, p[1]*.96, p[2]+.72), (p[0], .3*max(p[1]-6.4, 0)+1e-3, 0)) for p in L]
+            band(up, np.array([0, 0, 1.]), [(-.31, -.06), (-.29, .07), (.29, .07), (.31, -.06)], 3, old, 0)
     for s in (-1, 1):
         c = np.array([s*1.15, 7.0, 5.15])       # the nostrils
         f = form.unit(np.array([s*.35, 1., .30]))
@@ -334,6 +387,38 @@ def carving(M):
         q = np.linspace(-.9, math.pi+.9, 15)       # the eye's rim, open below
         P = [out((s*1.6, head.EYE[1]+.1+1.62*math.cos(t), head.EYE[2]+1.52*math.sin(t)), (s, 0, 0)) for t in q]
         band(P, np.stack([q*0, np.cos(q), np.sin(q)], 1), [(-.12, -.10), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.08)], 2, old)
+
+
+def ring(M, form_, a, b, half, k, col, n=26, gone=(), proud=.07, wide=4.2):
+    """A carved band laid round a limb, stone by stone, on the form itself. a, b: its foot and head on the limb's middle line."""
+    R = np.random.default_rng(k+31)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = form.unit(b-a)
+    s = form.unit(np.cross(f, [0, 1., .01]))
+    q = np.cross(f, s)
+    T = np.arange(.6, wide, .02)
+
+    def edge(o, d):
+        In = form_(o+T[:, None]*d) < 0
+        return T[In.argmin()] if not In.all() else None
+    A = np.linspace(0, math.tau, n+1)
+    D = np.cos(A)[:, None]*s+np.sin(A)[:, None]*q
+    H = np.linalg.norm(b-a)
+    rows = [np.array([(edge(a+f*H*t, d) or 0) for d in D]) for t in (0, .5, 1.)]
+    r = np.max(rows, 0)
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(D*r[:, None], axis=0), axis=1))]
+    size = H/.5
+    for i in range(0, n, 2):
+        if i//2 in gone or min(row_[i:i+3].min() for row_ in rows) <= 0:
+            continue
+        j = np.arange(i, i+3)
+        p = proud+R.uniform(-.025, .025)
+        g = np.array([.02, 0, -.02])
+        G = np.array([a+f*H*t+(D[j]+D[j[::-1]]*0)*(np.array([rows[0][j], rows[1][j], rows[2][j]])[m]+o)[:, None]+np.cross(f, D[j])*g[:, None] for t, o, m in ((0, -.10, 0), (.03, p, 0), (.5, p, 1), (.97, p, 2), (1., -.10, 2))])
+        UV = row(k, run[j][None]/size, np.array([0, .03, .5, .97, 1.])[:, None])
+        c = np.array([.5, 1., 1., 1., .6])[:, None, None]*np.asarray(col)*R.uniform(.85, 1.)
+        out = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ D[i] > 0
+        M.grid(BAND, G, UV, np.minimum(c*np.ones(G.shape), 1), flip=not out)
 
 
 def head_piece(faces=1900):
@@ -365,6 +450,7 @@ def head_piece(faces=1900):
     teeth(M)
     palate(M)
     carving(M)
+    horns(M)
     for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
         q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
         I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)

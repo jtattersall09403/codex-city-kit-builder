@@ -4,42 +4,13 @@
   "space": "exterior",
   "call": "fault",
   "ref": {
-   "id": "ysan.TENTTRADERPLACE",
-   "base": "ArgonianLakeHouse.esl:00001F",
-   "kind": "static",
-   "pos": [
-    220810.5,
-    134442.9,
-    175.0
-   ],
-   "rot": [
-    0.0,
-    0.0,
-    1.65806
-   ],
-   "scale": 1.25,
-   "layer": "place",
-   "flags": [],
-   "seat": {
-    "mode": "free",
-    "dz": 0.0
-   },
-   "why": "a woven reed tent, open at the front: the stone-seller's tent and shop in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them",
-   "tier": "AGENT_INVENTED"
-  }
- },
- {
-  "op": "ref.add",
-  "space": "exterior",
-  "call": "fault",
-  "ref": {
    "id": "ysan.LAMPTRADERPLACE",
    "base": "King of the Murkmire.esp:0CC2AD",
    "kind": "clutter",
    "pos": [
-    220803.5,
-    134443.5,
-    357.4
+    220807.4,
+    134247.3,
+    293.0
    ],
    "rot": [
     0.0,
@@ -53,7 +24,7 @@
     "mode": "free",
     "dz": 0.0
    },
-   "why": "a lantern hung from the ridge pole",
+   "why": "a lantern hung from the bar of her awning",
    "tier": "AGENT_INVENTED"
   }
  },
@@ -66,9 +37,9 @@
    "base": "Skyrim.esm:034D2D",
    "kind": "plant",
    "pos": [
-    220887.2,
-    134436.2,
-    360.9
+    220904.7,
+    134234.2,
+    273.4
    ],
    "rot": [
     0.0,

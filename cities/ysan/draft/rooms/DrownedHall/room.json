@@ -1235,16 +1235,16 @@
   }
  ],
  "cost": {
-  "triangles": 23043,
-  "draws": 24,
+  "triangles": 58426,
+  "draws": 30,
   "placed": 23,
   "models": 14,
   "solids": 257,
   "rooms": {
    "passage": 3634,
-   "hall": 6970,
+   "hall": 38204,
    "cell": 902,
-   "chamber": 11537
+   "chamber": 15686
   }
  }
 }

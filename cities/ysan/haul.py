@@ -35,6 +35,9 @@ def line(P, step=.25):
     return X, F/np.linalg.norm(F, axis=1)[:, None], S
 
 
+F3 = lambda f: np.array([f[0], f[1], 0.])
+
+
 def haulway(name, G):
     M, R = mesh.Mesh(), rand("ysan "+name)
     X, F, S = line(ROUTES[name])
@@ -46,11 +49,14 @@ def haulway(name, G):
     N = np.column_stack([side, np.zeros(len(side))])
     k = 1
     while k < len(P)-1:       # the logs under it, sunk to half
-        w = [R.uniform(.95, 1.22), R.uniform(.95, 1.22)]
-        r = R.uniform(.085, .12)
-        d = N[k]*1.+np.array([*(F[k]*R.uniform(-.06, .06)), 0])
-        craft.turned(M, P[k]-d*w[0]+(0, 0, .0), d, [(0, r), (w[0]+w[1], r*.9)], WOOD, f"b{R.randrange(5)}", sides=6, col=R.uniform(.5, .72))
-        k += R.choice((3, 3, 4))
+        w = [R.uniform(.78, 1.42), R.uniform(.78, 1.42)]
+        r = R.uniform(.075, .135)
+        d = N[k]*1.+np.array([*(F[k]*R.uniform(-.14, .14)), 0])
+        craft.turned(M, P[k]-d*w[0]+(0, 0, .0), d, [(0, r), (w[0]+w[1], r*.9)], WOOD, f"b{R.randrange(5)}", sides=6, col=R.uniform(.42, .92))
+        if R.random() < .16:       # a second log pushed in beside one that split
+            q = P[k]+F3(F[k])*R.uniform(.16, .24)
+            craft.turned(M, q-N[k]*R.uniform(.5, 1.1), N[k]+F3(F[k])*R.uniform(-.2, .2), [(0, r*.7), (R.uniform(1.1, 1.9), r*.6)], WOOD, f"b{R.randrange(7)}", sides=5, col=R.uniform(.7, 1.05))
+        k += R.choice((2, 3, 3, 3, 4, 5))
     for s in (-1, 1):       # the rails, in lengths that overlap at a peg
         a = 0
         while a < len(P)-2:

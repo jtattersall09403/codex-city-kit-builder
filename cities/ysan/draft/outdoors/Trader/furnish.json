@@ -1,4 +1,4 @@
-{"room": "Trader", "kind": "home", "about": "the stone-seller's tent and shop in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them", "narrow": [], "table": "4458346f72b7",
+{"room": "Trader", "kind": "home", "about": "the stone-seller's shop under her awning in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-w"}, "user": "the stone-seller", "must": true, "why": "she sleeps with the giant's thumb between her and the wind", "pose": [-51.416, -5.268, 0.0, 4.6251], "form": "ware:ReedPallet"},
   {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "back"}, "owner": "the stone-seller", "contents": "household", "lock": 1, "why": "her clothes and the price of the last load, locked, the key on her", "pose": [-52.222, -3.812, 0.0, 1.4835], "form": "ware:OakChestStore"},
@@ -13,6 +13,12 @@
   {"id": "roots", "piece": "murk jar", "role": "store", "put": {"at": "shelf", "side": "left", "gap": 0.06}, "user": "the stone-seller", "why": "roots in brine", "pose": [-47.799, -6.659, 0.0, 3.0543], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "sack-2", "piece": "tied sack", "role": "store", "put": {"at": "sack", "side": "right", "gap": 0.08}, "user": "the stone-seller", "why": "salt", "pose": [-49.871, -2.613, 0.0, 6.1959], "form": "ware:TiedSack"},
   {"id": "basket", "piece": "deep basket", "role": "store", "put": {"at": "chest", "side": "right", "gap": 0.1}, "user": "the stone-seller", "why": "roots and bark from the jungle", "pose": [-52.141, -2.884, 0.0, 1.4835], "form": "ware:DeepBasket"},
-  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the stone-seller", "why": "keeps the lime out of the bed", "pose": [-50.728, -3.943, 0.0, 6.1959], "form": "ware:RushRug"}
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the stone-seller", "why": "keeps the lime out of the bed", "pose": [-50.728, -3.943, 0.0, 6.1959], "form": "ware:RushRug"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "wide", "side": "front", "gap": 0.1}, "user": "the stone-seller", "why": "good rope, sold by the arm's length", "pose": [-51.498, -2.337, 0.0, 1.4835], "form": "ware:RopeCoil"},
+  {"id": "basket-3", "piece": "wide basket", "role": "store", "put": {"at": "counter", "side": "right", "gap": 0.12}, "user": "the stone-seller", "why": "shell and bone for beads, not yet bored", "pose": [-47.635, -5.874, 0.0, 4.6251], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "nets", "piece": "net basket", "role": "store", "put": {"at": "basket-2", "side": "left", "gap": 0.1}, "user": "the stone-seller", "why": "floats and sinkers the divers trade her", "pose": [-47.398, -3.163, 0.0, 4.6251], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "wide", "piece": "wide jar", "role": "store", "put": {"at": "basket", "side": "right", "gap": 0.1}, "user": "the stone-seller", "why": "water, and a cup of it for whoever climbs up", "pose": [-52.089, -2.285, 0.0, 1.4835], "form": "ware:StoreJar"},
+  {"id": "seat", "piece": "stool", "role": "seat", "put": {"at": "counter", "side": "front", "gap": 0.25}, "user": "the stone-seller", "why": "a buyer sits to turn an idol over and over", "pose": [-48.491, -4.741, 0.0, 4.6251], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "fish", "piece": "lidded basket", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.1}, "user": "the stone-seller", "why": "her supper, out of reach of the gulls", "pose": [-50.502, -3.181, 0.0, 6.1959], "form": "King of the Murkmire.esp:08EADC"}
  ],
- "left_free": [{"id": "open", "at": "zone:A", "why": "the tent's open front"}]}
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way in between thumb and fingers"}]}

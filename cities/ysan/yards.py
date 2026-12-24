@@ -133,7 +133,7 @@ ALL = "everyone at Ysan"
 ANG = dict(w=-math.pi/2, e=math.pi/2)
 # id: whose, what it is; the things
 TENTS = {
-    "Trader": dict(of=TRADER, about="the stone-seller's tent and shop in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them", berths=("w",),
+    "Trader": dict(of=TRADER, about="the stone-seller's shop under her awning in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them", berths=("w",),
                    things=[
                        pallet("bed", TRADER, "she sleeps with the giant's thumb between her and the wind", "berth-w"),
                        box("chest", "household chest", "household", 1, "her clothes and the price of the last load, locked, the key on her", TRADER, fills="back"),
@@ -149,6 +149,12 @@ TENTS = {
                        it("sack-2", "tied sack", "store", "salt", TRADER, at="sack", side="right", gap=.08),
                        it("basket", "deep basket", "store", "roots and bark from the jungle", TRADER, at="chest", side="right", gap=.1),
                        it("rug", "rush rug", "dressing", "keeps the lime out of the bed", TRADER, fills="aisle"),
+                       it("rope", "rope coil", "store", "good rope, sold by the arm's length", TRADER, at="wide", side="front", gap=.1),
+                       it("basket-3", "wide basket", "store", "shell and bone for beads, not yet bored", TRADER, at="counter", side="right", gap=.12),
+                       it("nets", "net basket", "store", "floats and sinkers the divers trade her", TRADER, at="basket-2", side="left", gap=.1),
+                       it("wide", "wide jar", "store", "water, and a cup of it for whoever climbs up", TRADER, at="basket", side="right", gap=.1),
+                       it("seat", "stool", "seat", "a buyer sits to turn an idol over and over", TRADER, at="counter", side="front", gap=.25),
+                       it("fish", "lidded basket", "store", "her supper, out of reach of the gulls", TRADER, at="crate", side="right", gap=.1),
                    ]),
     "Mason": dict(of=MASON, about="the mason's tent in the giant's lap, out of the wind, with the whole shore below it", berths=("e",),
                   things=[
@@ -220,17 +226,18 @@ def tent(n):
     t = math.atan(1.3)
     L = 3.35*k/math.sin(t)
     R = S.sol[0][2]
-    for s in (-1, 1):       # the two leaning sides, and the back that leans in
+    for s in (-1, 1) if n != "Trader" else ():       # the two leaning sides, and the back that leans in; the stone-seller's awning is a model of ours
         lean = np.array([[math.cos(t), 0, s*math.sin(t)], [0, 1, 0], [-s*math.sin(t), 0, math.cos(t)]])
         S.sol.append(((*S.p(s*1.36*k, BACK-.08), 1.75*k), (L, 3.3*k, .06), R @ lean))
     b = math.atan2(2.6, .95)
     lean = np.array([[1, 0, 0], [0, math.cos(b), math.sin(b)], [0, -math.sin(b), math.cos(b)]])
-    S.sol.append(((*S.p(0, BACK+1.98*k), 1.35*k), (3.2*k, 2.7*k, .06), R @ lean))
+    if n != "Trader":
+        S.sol.append(((*S.p(0, BACK+1.98*k), 1.35*k), (3.2*k, 2.7*k, .06), R @ lean))
     S.sol += near(x, y, 4.6, z, ("the buyer's platform", "the lime-burner's platform"))
     if n in ("Buyer", "Burner"):
         S.sol += [g for g in sand(x, y, 6, z) if max(abs(turn((g[0][0]-x, g[0][1]-y), -a))) > 3.4]
     step = dict(Trader=(1.0, -5.6), Mason=(-1.0, -4.0, z)).get(n, (0, -4.7))
-    return S.record(q["of"], q["about"], q["things"], (dict(Trader=1.95, Mason=-.6).get(n, 0.), -2.9), step, "home", (0, 1.), free="the tent's open front",
+    return S.record(q["of"], q["about"], q["things"], (dict(Trader=1.95, Mason=-.6).get(n, 0.), -2.9), step, "home", (0, 1.), free="the tent's open front" if n != "Trader" else "the way in between thumb and fingers",
                     people=dict(Trader=[dict(who=TRADER, at="counter", side="back", does="sells")], Buyer=[dict(who=BUYER, at="table", side="back", does="waits for guests")], Mason=[dict(who=MASON, at="stool", side="front", does="sits and looks out")], Burner=[dict(who=BURNER, at="wood", side="front", does="fetches wood")])[n])
 
 

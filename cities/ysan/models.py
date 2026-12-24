@@ -5,14 +5,15 @@ import sys
 
 import foot
 import haul
+import life
 import rig
 import stacks
 import stone
 import works
 from stock import HERE, mesh
 
-FILES = dict(giant=("form", "giant", "stone", "stock"), head=("form", "head", "stone", "stock", "works"), works=("works", "stock"), stacks=("stacks", "stock"), rig=("rig", "giant", "stock"), haul=("haul", "plan", "stock"), foot=("foot", "stacks", "plan", "form", "giant", "stone", "haul", "stock"))
-MAKE = dict(giant=stone.giant_pieces, head=stone.head_piece, works=works.pieces, stacks=stacks.pieces, rig=rig.pieces, haul=haul.pieces, foot=foot.pieces)
+FILES = dict(giant=("form", "giant", "stone", "stock", "bands"), head=("form", "head", "stone", "stock", "bands", "works"), works=("works", "stock"), stacks=("stacks", "stock"), rig=("rig", "giant", "stock"), haul=("haul", "plan", "stock"), life=("life", "form", "giant", "head", "stock"), foot=("foot", "stacks", "plan", "form", "giant", "stone", "haul", "stock"))
+MAKE = dict(giant=stone.giant_pieces, head=stone.head_piece, works=works.pieces, stacks=stacks.pieces, rig=rig.pieces, haul=haul.pieces, life=life.pieces, foot=foot.pieces)
 
 
 def pieces(want=None):

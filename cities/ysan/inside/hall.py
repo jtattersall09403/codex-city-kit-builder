@@ -13,7 +13,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from lay import DEEP as OLD, lay, plain, unit, wash  # noqa: E402
-from stock import STONE, block, mesh, rand  # noqa: E402
+from bands import row  # noqa: E402
+from stock import BAND, FIBRE, SEA, STONE, block, mesh, rand  # noqa: E402
 
 FLOOR, AXIS = -1.05, -2.6                      # the wading floor; the line of doorways, y
 DEEP = -3.0                                    # the passage's floor
@@ -175,6 +176,96 @@ def ramp(M, x0, z0, x1, z1, half, axis=AXIS):
 
 
 # ---------------------------------------------------------------- the hall
+def carved(M, R, a, b, z0, z1, k, long, plain_=.07):
+    """A course of the vault with its worn carved band running on from stone to stone; here and there a stone that was mended and never carved."""
+    a, b = np.array([*a, z0], float), np.array([*b, z0], float)
+    L = np.linalg.norm(b-a)
+    u = (b-a)/L
+    n = np.cross(u, T)
+    n_ = max(1, round(L/long))
+    cut = [0, *[L*(i+R.uniform(-.2, .2))/n_ for i in range(1, n_)], L]
+    start, h = R.uniform(0, 4), z1-z0
+    tint = np.array([1., .97, .88])
+    for s0, s1 in zip(cut, cut[1:]):
+        blank = R.random() < plain_
+        r0, r1 = (0. if s0 == 0 else .028), (0. if s1 == L else .028)       # at the end walls it runs right in
+        P = lambda s, t, d: a+u*s+np.array([0, 0, t])+n*d
+        F = [P(s0+r0, 0, 0), P(s1-r1, 0, 0), P(s1-r1, h, 0), P(s0+r0, h, 0)]
+        B = [P(s0-.01, 0, -.05), P(s1+.01, 0, -.05), P(s1+.01, h, -.05), P(s0-.01, h, -.05)]
+        c = tint*R.uniform(.80, 1.02)
+        cf, cb = np.clip(c*wash(np.array(F)), 0, 1), np.clip(c*wash(np.array(B))*.4, 0, 1)
+        flat_ = lambda Q: mesh.planar(np.array(Q), OLD, n)
+        uv = flat_(F) if blank else row(k, start+np.array([s0+r0, s1-r1, s1-r1, s0+r0]), np.array([0, 0, 1., 1.]))
+        M.quad(OLD if blank else BAND, *F, uv, np.minimum(cf*(1.1 if blank else 1.5), 1))
+        for j in (1, 3):       # a course on its own needs a rim only between its stones
+            if (r1 if j == 1 else r0) == 0:
+                continue
+            i = (j+1) % 4
+            M.quad(OLD, B[j], B[i], F[i], F[j], None, np.array([cb[j], cb[i], cf[i], cf[j]]))
+
+
+def lime(M, R, a, b, z, n, long):
+    """Lime that has grown down from a course's foot: bunches of thin spikes, each bunch on one curtain, thickest where the seams weep."""
+    a, b = np.array([*a, z], float), np.array([*b, z], float)
+    L = np.linalg.norm(b-a)
+    u = (b-a)/L
+    out = np.cross(u, T)
+    for _ in range(n):
+        s, w = R.uniform(min(.6, L*.3), L-min(.6, L*.3)), R.uniform(.12, .42)
+        m = R.randrange(4, 9)
+        for i in range(m):
+            t = (i+.5)/m*2-1
+            l = long*R.uniform(.35, 1.)*(1-.6*t*t)
+            r = R.uniform(.028, .055)
+            c = a+u*(s+t*w)+out*R.uniform(-.05, -.02)
+            q = [c+(u*math.cos(k)+out*math.sin(k))*r for k in (0, 2.1, 4.2)]
+            tip = c-np.array([0, 0, l])
+            col = np.array([.98, .95, .84])*R.uniform(.62, .90)
+            for k in range(3):
+                M.tris(STONE, np.array([[q[k], q[(k+1) % 3], tip]] if np.cross(q[(k+1) % 3]-q[k], tip-q[k]) @ (q[k]+q[(k+1) % 3]-2*c) > 0 else [[q[(k+1) % 3], q[k], tip]]), np.array([[k*.03, 0], [k*.03+.03, 0], [k*.03, l/4]])+s, np.array([col*.7, col*.7, col])[None])
+
+
+def mussels(M, R, a, b, n):
+    """Mussels along a wall, crowded up to the one line where the tide stops. Each is two dark shells, four triangles."""
+    a, b = np.array([*a, 0.]), np.array([*b, 0.])
+    L = np.linalg.norm(b-a)
+    u = (b-a)/L
+    out = np.cross(u, T)
+    for _ in range(n):
+        s0 = R.uniform(.3, L-.3)
+        for _ in range(R.randrange(12, 26)):
+            s, z = min(max(s0+R.gauss(0, .26), .05), L-.05), .15-abs(R.gauss(0, .13))
+            t, l = R.gauss(0, .6), R.uniform(.028, .058)
+            f = u*math.sin(t)+np.array([0, 0, 1.])*math.cos(t)
+            g = np.cross(f, out)
+            c = a+u*s+np.array([0, 0, z])
+            P = [c-f*l, c+g*l*.52+f*l*.25, c+f*l*.75, c-g*l*.52+f*l*.25]
+            top = c+out*l*.75+f*l*.15
+            col = np.array([.30, .32, .40])*R.uniform(.7, 1.4)
+            for i in range(4):
+                p, q = P[i], P[(i+1) % 4]
+                V = [p, q, top] if np.cross(q-p, top-p) @ out > 0 else [q, p, top]
+                M.tris(SEA, np.array([V]), np.array([[0, 0], [.02, 0], [.01, .02]])+s, np.array([[col*.5, col*.5, col*1.3]]))
+
+
+def root(M, R, p, d, r, long, down, fork=2):
+    """A root that has found a crack: it creeps along the stone, thins and forks. p where it comes out, d its way, down how it hangs."""
+    from lite import craft
+    from stock import ROPE
+    p, d = np.array(p, float), unit(d)
+    P = [p-d*.05]
+    n = max(4, int(long/.28))
+    for i in range(n):
+        d = unit(d+np.array([R.gauss(0, .22), R.gauss(0, .22), R.gauss(-down, .12)]))
+        P.append(P[-1]+d*long/n)
+    P = np.array(P)
+    for k in range(0, n, 2):       # thinner by steps
+        craft.rope(M, P[k:min(k+3, n+1)], r*(1-.75*k/n), ROPE, sides=4, col=np.array([.62, .50, .36]), tail=False)
+    if fork and long > .7:
+        for k in (n//3, 2*n//3)[:fork]:
+            root(M, R, P[k], P[k+1]-P[k]+np.array([R.gauss(0, .15), R.gauss(0, .15), 0]), r*.55, long*.5, down, fork-1)
+
+
 def nave():
     M, B, R = mesh.Mesh(), mesh.Mesh(), rand("ysan sleepers' hall")
     x0, x1 = HX
@@ -201,11 +292,18 @@ def nave():
         plain(M, (x0, y1-q, z), E, S, x1-x0, q2-q, .42)
         plain(M, (x0, y0+q2, z), E, S, x1-x0, q2-q, .42)
         q, g, z2 = q2, g2, z+.5
-        wall(M, R, (x0+g, y1-q), (x1-g, y1-q), z, z2, long=2.8, sides=True)
-        wall(M, R, (x1-g, y0+q), (x0+g, y0+q), z, z2, long=2.8, sides=True)
-        wall(M, R, (x0+g, y0+q), (x0+g, y1-q), z, z2, long=1.9, sides=True)
-        wall(M, R, (x1-g, y1-q), (x1-g, y0+q), z, z2, long=1.9, sides=True)
+        for a_, b_, l_ in (((x0+g, y1-q), (x1-g, y1-q), 2.4), ((x1-g, y0+q), (x0+g, y0+q), 2.4), ((x0+g, y0+q), (x0+g, y1-q), 1.6), ((x1-g, y1-q), (x1-g, y0+q), 1.6)):
+            carved(M, R, a_, b_, z, z2, (0, 2, 5, 1, 4, 6)[i], l_, .07 if l_ > 2 or i in (0, 3) else 1.)       # the end walls have two bands only
         z = z2
+    for p_, r_ in (((x0, y1), (cx-s, y1)), ((cx+s, y1), (x1, y1)), ((x1, y0), (x0, y0)), ((x0, y0), (x0, AXIS-s)), ((x0, AXIS+s), (x0, y1))):
+        mussels(M, R, p_, r_, round(2.2*math.dist(p_, r_)))
+    for i, n_ in ((1, 7), (2, 10), (3, 6), (4, 9), (5, 5)):       # lime under the courses' edges
+        q = .16+i*.52
+        for p_, r_ in (((x0+.3, y1-q), (x1-.3, y1-q)), ((x1-.3, y0+q), (x0+.3, y0+q))):
+            lime(M, R, p_, r_, top+i*.5+.01, n_, (.42, .60, .75)[i % 3])
+    for sy, x_ in ((1, x0+.12), (-1, x0+.12), (1, x0+2.6), (-1, x0+3.4)):       # roots, out of the joints at the far end and of the roof beside the shaft
+        for j in range(3):
+            root(M, R, (x_+j*.10, AXIS+sy*(2.2+j*.34), top+3.0-j*.5 if x_ < x0+1 else top+2.98), (.05, sy*.25, -1. if x_ < x0+1 else -.35), (.075-.012*j), 2.6-.4*j if x_ < x0+1 else 1.5-.2*j, .10)
     bx, by = BLOCK
     a = .8
     soffit(M, R, x0+g, bx-a, y0+q, y1-q, z, course=1.8, long=2.2, tone=.6)
@@ -332,10 +430,16 @@ def chamber():
             if np.cross(Q[1]-Q[0], Q[2]-Q[0])[2] > 0:
                 Q = Q[::-1]
             M.quad(OLD, *Q, None, .36*R.uniform(.8, 1.1))
-            wall(M, R, Cb[j+1], Cb[j], z, z+h, long=3., course=.6, tone=R.uniform(.9, 1.08))
+            if i in (0, 2, 4):       # three of the rings are carved, each with its own band
+                carved(M, R, Cb[j+1], Cb[j], z, z+h, (6, 3, 7)[i//2], 1.6, .10)
+                if i < 4 and R.random() < .45:
+                    lime(M, R, Cb[j+1], Cb[j], z+.01, R.randrange(1, 3), .34)
+            else:
+                wall(M, R, Cb[j+1], Cb[j], z, z+h, long=3., course=.6, tone=R.uniform(.9, 1.08))
         z, now = z+h, nxt
     P = ring(now)[:SIDES]
     M.poly(OLD, [(*v, z) for v in P[::-1]], None, .4)
+    offerings(M, R)
     # the steps up into the shaft, and the shaft to the lid
     g = x-m
     s2 = flight(B, R, g-.15, UP, LID[0]+.70, STAND, half)
@@ -379,6 +483,30 @@ def chamber():
     M.hull([(q, AXIS+u*spring, v+k) for q, v in ((foot-3.15, top), (foot-.2, DOOR[1])) for u in (-1, 1) for k in (0, .4)])
     M.hull([(q, AXIS+u*half, up(q)+k) for q in (e, g) for u in (-1, 1) for k in (0, .4)])
     return M, dict(steps=[s1, s2])
+
+
+def offerings(M, R):
+    """What was left for the eye, all of it stone and never moved since: a ring of small seated figures on the floor round the block, each looking at it, some fallen over; four lamp bowls, black inside."""
+    from life import idol, small
+    x, y, _ = CH
+    T0, N0 = small(480)
+    for i in range(11):
+        a = math.radians(24+i*30+R.uniform(-7, 7))
+        if i in (3, 6, 7):
+            continue
+        s, d = R.uniform(.24, .36), R.uniform(1.22, 1.42)
+        yaw = a+math.pi/2+R.uniform(-.2, .2)
+        A = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1.]])
+        z = UP
+        if i in (1, 9):       # on its side
+            A = A @ np.array([[0, 0, 1.], [0, 1., 0], [-1., 0, 0]])
+            z = UP+.36*s
+        idol(M, np.array([x+d*math.cos(a), y+d*math.sin(a), z]), A, s, T0, N0, OLD if i % 3 else STONE, R.uniform(.8, 1.1)*np.array([1.1, 1.06, .95]))
+    for a in (72, 162, 268, 338):
+        a = math.radians(a)
+        c = (x+1.75*math.cos(a), y+1.75*math.sin(a), UP)
+        M.lathe(OLD, c, [(.15, 0), (.13, .05), (.07, .10), (.07, .20), (.17, .27), (.20, .33), (.175, .34)], n=9, col=1.05, wraps=1, vscale=1.)
+        M.lathe(OLD, c, [(.175, .34), (.12, .285), (0, .27)], n=9, col=.16, wraps=1, vscale=1.)
 
 
 def piers(M, R):

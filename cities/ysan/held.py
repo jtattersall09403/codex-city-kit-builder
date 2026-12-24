@@ -13,11 +13,16 @@ def rows():
     out = []
     for n, (x, y, a, z, k) in plan.tents().items():
         p = yards.turn((0, yards.BACK*k/1.25), a)
+        if n == "Trader":       # she has our own awning over her: her lantern and her herbs hang from the bar between its poles
+            import life
+            for what, base, kind, v, tall, why in (("lamp "+n, "King of the Murkmire.esp:0CC2AD", "clutter", -.9, .755, "a lantern hung from the bar of her awning"), ("herbs", "Skyrim.esm:034D2D", "plant", .5, 1.035, "elves ear drying, for the pot and for sale")):
+                t = (v+2.75)/5.3
+                q = plan.at(plan.GIANT, plan.PALM[0]+2.9+(3.15-2.9)*t, plan.PALM[1]+v, life.BAR-tall-.01)
+                out.append((what, base, kind, *q, a, 1., why))
+            continue
         out.append(("tent "+n, TENT, "static", x+p[0], y+p[1], z, a+math.pi, k, "a woven reed tent, open at the front: "+yards.TENTS[n]["about"]))
         # hung from the ridge pole, whose underside was measured from the tent's triangles at 1.25 of its size
         hung = [("lamp "+n, "King of the Murkmire.esp:0CC2AD", "clutter", 1.1, 3.37, .755, "a lantern hung from the ridge pole")]
-        if n == "Trader":
-            hung.append(("herbs", "Skyrim.esm:034D2D", "plant", -.1, 3.7, 1.035, "elves ear drying, for the pot and for sale"))
         for name, base, kind, back, under, tall, why in hung:
             p = yards.turn((0, back*k/1.25), a)
             out.append((name, base, kind, x+p[0], y+p[1], z+under*k/1.25-tall-.01, a, 1., why))

@@ -29,7 +29,7 @@ P.update(Ground=M.merged(), Water=W.merged(), Tent=T.merged())
 skins = {k: (1, (.5, .45, .38), LOOKS.get(k, {}).get("gloss", 30), LOOKS.get(k, {}).get("spec", .3)) for k in used}
 skins.update(ground=(1, (.23, .19, .12), 10, .1), water=(1, (.03, .055, .05), 400, .6), tent=(1, (.30, .20, .10), 10, .1), glow=(1, (1., .8, .5), 10, .1))
 R = [(k, x, y, a, z, 1.) for k, x, y, a, z, *_ in plan.seated()]
-R += [("Tent", x, y, a, z, s) for x, y, a, z, s in plan.tents().values()]+[("Ground", 0, 0, 0, 0, 1.), ("Water", 0, 0, 0, 0, 1.)]
+R += [("Tent", x, y, a, z, s) for n, (x, y, a, z, s) in plan.tents().items() if n != "Trader"]+[("Ground", 0, 0, 0, 0, 1.), ("Water", 0, 0, 0, 0, 1.)]
 raw = lambda a: (np.asarray(a, "f4").tobytes(), tuple(int(v) for v in np.shape(a)))
 R = [(r[0], *map(float, r[1:])) for r in R]
 (d/"scene.pkl").write_bytes(pickle.dumps(dict(pieces={k: {q: [raw(a) for a in v] for q, v in m.items()} for k, m in P.items()}, refs=R, skins=skins, maps=str(d), head=tuple(map(float, plan.HEAD)))))

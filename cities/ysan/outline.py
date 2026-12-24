@@ -30,7 +30,7 @@ def ysan(coarse=False):
     P = {k: np.concatenate([r[0] for rows in m.parts.values() for r in rows]) for k, m in M.items()}
     T = [turned(P[k], x, y, a, z) for k, x, y, a, z, *_ in plan.seated()]
     tent = np.array([[(-2.2, -2.1, 0), (2.2, -2.1, 0), (0, -2.1, 3.4)], [(-2.2, 2.1, 0), (2.2, 2.1, 0), (0, 2.1, 3.4)], [(-2.2, -2.1, 0), (0, -2.1, 3.4), (0, 2.1, 3.4)], [(-2.2, -2.1, 0), (-2.2, 2.1, 0), (0, 2.1, 3.4)], [(2.2, -2.1, 0), (0, -2.1, 3.4), (0, 2.1, 3.4)], [(2.2, -2.1, 0), (2.2, 2.1, 0), (0, 2.1, 3.4)]])
-    T += [turned(tent, x, y, a, z, s) for x, y, a, z, s in plan.tents().values()]
+    T += [turned(tent, x, y, a, z, s) for n, (x, y, a, z, s) in plan.tents().items() if n != "Trader"]
     G = plan.heights()
     Z = np.array(G["z"], float)
     X, Y = np.meshgrid(G["x0"]+np.arange(Z.shape[1])*G["step"], G["y0"]+np.arange(Z.shape[0])*G["step"])

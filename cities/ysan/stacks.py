@@ -125,9 +125,12 @@ def knobs(M, R, lo, hi, yaw, mid, show, c):
     for s, a, k in (("e", 0, 1), ("w", 0, -1), ("n", 1, 1), ("s", 1, -1)):
         if s not in show:
             continue
-        b, z = 1-a, -h[2]*R.uniform(.25, .5)
-        for x in (-.42, .42):
-            q = x*h[b]*R.uniform(.9, 1.1)
+        b, z0 = 1-a, h[2]*R.uniform(-.55, .10)
+        how = R.random()       # many faces are dressed already; one boss in five was knocked off; some blocks had one in the middle
+        for x in () if how < .38 else (R.uniform(-.15, .15),) if how < .52 else (-R.uniform(.30, .58), R.uniform(.30, .58)):
+            if R.random() < .2:
+                continue
+            q, z = x*h[b], z0+R.uniform(-.07, .07)
             def p(u, v, o):
                 P = np.zeros(3)
                 P[a], P[b], P[2] = k*(h[a]+o), q+u, z+v
@@ -226,20 +229,34 @@ def lintel():
 
 
 def timbers():
-    """Hewn jungle timber for Thorn, in layers with sticks between."""
+    """Hewn jungle timber for Thorn, in layers with sticks between: squared trunks of unlike length and thickness, their ends painted with lime against the sun, some still round on one side; the top layer half used."""
     M, R = mesh.Mesh(), rand("ysan timbers")
     z = .02
-    for k, n in enumerate((8, 8, 7, 5)):
+    for k, n in enumerate((8, 7, 7, 3)):
         for x in (-2.4, 0, 2.4):
-            beam(M, (x, -1.9, z+.05), (x, 1.9, z+.05), .10, .10, R, arris=0)
+            x += R.uniform(-.2, .2)
+            craft.turned(M, (x, -1.95+R.uniform(-.15, .1), z+.05), (R.uniform(-.03, .03), 1, 0), [(0, .055), (3.9, .045)], WOOD, "b4", sides=5, col=.8)
         z += .10
+        y, top = -1.80+.12*(k % 2), 0.
         for i in range(n):
-            y = -1.75+i*.46+R.uniform(-.02, .02)+.2*(k == 2)
-            d = R.uniform(-.35, .35)
-            beam(M, (-3.3+d, y, z+.21), (3.3+d, y, z+.21), .40, .42, R, col=R.uniform(.72, 1.))
-        z += .42
-    for k, (h0, h1, w) in enumerate(((0, 1.06, 3.75), (1.06, 1.58, 3.2), (1.58, 2.1, 2.3))):
-        M.solid((0, -.15*k, (h0+h1)/2), (6.8, w, h1-h0))
+            w, h = R.uniform(.34, .47), R.uniform(.34, .42)
+            a, b = -3.3+R.uniform(-.55, .5), 3.3+R.uniform(-.8, .45)
+            t = R.uniform(-.05, .05)
+            c = R.uniform(.62, .98)*np.array([1., R.uniform(.92, 1.), R.uniform(.82, 1.)])
+            if (k*3+i) % 5 == 2:       # a trunk only half hewn
+                craft.turned(M, (a, y+w/2, z+h/2), (1, t*.15, 0), [(0, h*.52), ((b-a)*.5, h*.50), (b-a, h*.42)], WOOD, "b6", sides=8, col=c)
+            else:
+                craft.member(M, (a, y+w/2, z+h/2), (b, y+w/2+t, z+h/2), w-.03, h, WOOD, f"b{R.randrange(7)}", arris=R.uniform(.02, .05), col=c, seed=R.randrange(999))
+            y += w+R.uniform(.02, .07)
+            top = max(top, h)
+        z += top
+    for x, a in ((-1.55, .05), (1.75, -.04)):       # bound down with a rope over all, pegged at its feet
+        P = [(x, -2.25, .02), (x+a, -1.98, .9), (x+a, -1.80, 1.52), (x+a*.5, -1.2, 1.98), (x, -.3, 2.02), (x, .4, 1.62), (x-a, 1.75, 1.45), (x-a, 1.95, .8), (x-a, 2.2, .02)]
+        craft.rope(M, P, .026, ROPE, sides=5)
+        for y in (-2.25, 2.2):
+            craft.turned(M, (x, y, -.15), (0, .2 if y > 0 else -.2, 1.), [(0, .04), (.42, .035)], WOOD, "b1", sides=5)
+    for k, (h0, h1, w) in enumerate(((0, 1.06, 3.75), (1.06, 1.58, 3.2), (1.58, 2.0, 1.5))):
+        M.solid((0, -.15*k-(.9 if k == 2 else 0), (h0+h1)/2), (6.8, w, h1-h0))
     M.shade(lambda P, N: np.interp(P[:, 2], [0, .5, 1.6], [.55, .82, 1.]))
     return M
 

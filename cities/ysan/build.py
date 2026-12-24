@@ -1,6 +1,6 @@
 """python cities/ysan/build.py     Every model of Ysan as a game file, its bases and its own sheets; what has not changed is not made again.
 
-NIFLY names nifly's folder. Tsonac's sheets it uses are already among the game's own copies: draft/Data holds only Ysan's own four.
+NIFLY names nifly's folder. Tsonac's sheets it uses are already among the game's own copies: draft/Data holds only Ysan's own.
 """
 import json
 import math
@@ -35,7 +35,7 @@ def main():
     t = d/"Data"/"textures"/"Argonia"/"Tsonac"
     want = [k for k in paint.OWN if not (t/f"{k}.dds").exists() or (t/f"{k}.dds").stat().st_mtime < (paint.OUT/f"{k}_d.png").stat().st_mtime]
     if want:
-        print(dds.pack(paint.OUT, t, want, {k: 1024 if k == "YsaFibre" else 2048 for k in want}, 1))
+        print(dds.pack(paint.OUT, t, want, {k: 1024 if k in ("YsaFibre", "YsaCloth") else 2048 for k in want}, 1))
 
 
 if __name__ == "__main__":

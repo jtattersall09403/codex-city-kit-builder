@@ -16,10 +16,12 @@ from lite import craft, mesh  # noqa: E402
 from sheets import fibre  # noqa: E402
 
 STONE, SLAB, RUBBLE, PAVE, TIMBER, CARVE, TRIM, FIBRE = ("YsaStone", "TsoIn_slab", "TsoIn_rubble", "TsoIn_paving", "TsoIn_timber", "carve", "trim", "YsaFibre")
-SEA, SCALE = "YsaSea", "YsaScale"       # the same stone back from the sea, and the giant's hide cut in it
-mesh.TILE.update({STONE: 4., SEA: 4., SCALE: 4., SLAB: 4., RUBBLE: 4., PAVE: 4., TIMBER: 2., CARVE: 1., TRIM: 1., FIBRE: 2.})
-LOOKS = {STONE: dict(gloss=24, spec=.22), SEA: dict(gloss=34, spec=.35), SCALE: dict(gloss=30, spec=.3), SLAB: dict(gloss=34, spec=.35), RUBBLE: dict(gloss=30, spec=.3), PAVE: dict(gloss=45, spec=.5),
-         TIMBER: dict(gloss=30, spec=.3, solid="wood"), CARVE: dict(gloss=38, spec=.4), TRIM: dict(gloss=38, spec=.5), FIBRE: dict(gloss=16, spec=.2, solid="wood")}
+CLOTH = "YsaCloth"                             # the stone-seller's awning: four old cloths, one to a row, thin enough for the light
+SEA, SCALE, BAND = "YsaSea", "YsaScale", "YsaBand"       # the same stone back from the sea, the giant's hide cut in it, and its carved bands (bands.py)
+mesh.TILE.update({STONE: 4., SEA: 4., SCALE: 4., BAND: 4., SLAB: 4., RUBBLE: 4., PAVE: 4., TIMBER: 2., CARVE: 1., TRIM: 1., FIBRE: 2., CLOTH: 4.})
+LOOKS = {STONE: dict(gloss=24, spec=.22), SEA: dict(gloss=34, spec=.35), SCALE: dict(gloss=30, spec=.3), BAND: dict(gloss=34, spec=.35), SLAB: dict(gloss=34, spec=.35), RUBBLE: dict(gloss=30, spec=.3), PAVE: dict(gloss=45, spec=.5),
+         TIMBER: dict(gloss=30, spec=.3, solid="wood"), CARVE: dict(gloss=38, spec=.4), TRIM: dict(gloss=38, spec=.5), FIBRE: dict(gloss=16, spec=.2, solid="wood"),
+         CLOTH: dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True)}
 WOOD = craft.Stock(TIMBER, {**{f"b{i}": (i/8+.004, (i+1)/8-.004) for i in range(7)}, "end": (.879, .996)}, 2.)
 _f = fibre.rows()
 ROPE = craft.Stock(FIBRE, _f, 2.)
