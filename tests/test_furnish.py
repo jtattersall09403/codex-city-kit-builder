@@ -200,6 +200,29 @@ class Furnish(unittest.TestCase):
         boards = [((x, 2, -.1), (.23, 4.4, .2), I) for x in np.arange(-.1, 5.2, .25)] + [((2.5, 2, -.3), (5.4, 4.4, .2), I)] + SOLIDS[1:]
         self.assertEqual(check(ROOM, dict(things=copy.deepcopy(THINGS)), boards)[0], [])
 
+    def test_who_sits_at_a_table_looks_at_it(self):
+        from furnish import put
+        P = put.table()['pieces']
+        world = put.Boxes(SOLIDS)
+        for name in (k for k, p in P.items() if p['kind'] == 'seat' and p.get('sit')):
+            for side in ('front', 'back', 'left', 'right'):
+                rows = [dict(id='t', piece='small table', put=dict(middle='eat')), dict(id='s', piece=name, put=dict(at='t', side=side))]
+                room, why = put.lay(ROOM, rows, world, P)
+                self.assertEqual(why, {}, name)
+                t, q = room.things['t'], room.things['s']
+                look, to = q.way(P[name]['sit']['faces']), t.middle() - q.middle()
+                self.assertGreater(look @ to / np.linalg.norm(to), np.cos(np.radians(8)), (name, side))
+                gap = np.linalg.norm(to) - t.half(look) - q.half(look)
+                self.assertTrue(-.12 < gap < .12, (name, side, gap))      # its front edge a hand under the edge of the table, or just clear
+
+    def test_what_stands_already_is_not_put_again(self):
+        from furnish import put
+        P = put.table()['pieces']
+        rows = [dict(id='t', piece='small table', put=dict(against='n', **{'in': 'zone:A'})), dict(id='s', piece='stool', put=dict(at='t', side='left'))]
+        room, why = put.lay(ROOM, rows, put.Boxes(SOLIDS), P, standing={'t': [2., 2., 0., 0.]})
+        self.assertEqual((why, room.things['t'].pose), ({}, [2., 2., 0., 0.]))
+        self.assertIn('s', room.things)
+
     def test_facing(self):
         for own in ('+x', '-y'):
             from furnish.put import OWN
