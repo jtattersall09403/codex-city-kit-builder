@@ -135,9 +135,13 @@ def boat(L, B, D, rig):
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
     if rig:
         m.poly('wood', [(L/2*.95, 0, D*.42)]+[(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(-L/2*.95, 0, D*.42)]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
-        a, b = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]); m.beam('wood', a, b, .13, .13, .9); c = np.array([-4.7, 0, 3.]); k = 5; T = np.linspace(0, 1, k+1); G = np.array([[(1-v)*(a+(b-a)*u)+v*(a+(c-a)*u)+[0, .9*math.sin(math.pi*u)*math.sin(math.pi*min(1, v+.15)), 0] for u in T] for v in (0, .35, .7, 1.)]); U = np.array([[(u*2, v*2) for u in T] for v in (0, .35, .7, 1.)]); U = wares.band('sack', U[..., 0]*.9+.6, np.clip(U[..., 1]/2, 0, 1)); m.grid('wares', G, U, 1., True, False); m.grid('wares', G-[0, .02, 0], U, .8, True, True); m.beam('wood', (.6, 0, 2.9), c, .1, .1, .9)
+        import rigging; a, b, c = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]), np.array([-4.7, 0, 3.]); m.beam('wood', a-(b-a)*.04, b+(b-a)*.04, .13, .13, .9, ends=True); rigging.lateen(m, a-[0, 0, .10], b-[0, 0, .10], c)
         for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
-        m.box('wood', (-4.6, 0, D*.42), (2.2, 2.1, 1.25), 0, .9, .95, 'b'); m.box('weave', (2.6, .3, D*.42), (1.4, 1.2, .8), .3, 1., .8, 'b')
+        for z in (6.75, 6.95, 7.15): m.lathe('bark', (.6, 0, z), [(.155, 0), (.18, .05), (.155, .1)], 7, .75)
+        rigging.rope(m, c, (-5.9, .9, D+.1), .022, .15); z = D*.42          # the sheet; then a reed tilt aft, a thwart, and what she carries
+        rigging.tilt(m, -5.6, -3.4, 1.12, z, .55, 1.45, 2); m.box('wood', (-2.6, 0, z+.36), (.30, 3.3, .06), 0, .95); [m.box('wood', (-2.6, y, z), (.10, .10, .36), 0, .8, 1., 'tb') for y in (-1.3, 0, 1.3)]; m.solid((-2.6, 0, z+.2), (.3, 3.3, .42)); m.box('wood', (3.9, 0, z+.36), (.30, 2.0, .06), 0, .95); [m.box('wood', (3.9, y, z), (.10, .10, .36), 0, .8, 1., 'tb') for y in (-.8, .8)]
+        for k, (q, x, y, a_) in enumerate(((wares.crate(seed=1), 2.35, .55, .15), (wares.crate(seed=2), 2.30, -.32, -.1), (wares.sack(None, seed=3), 1.55, .95, 0.), (wares.sack('rice', seed=4), 1.62, .35, .8), (wares.laid(5), 1.55, -.55, .4), (wares.laid(6), 1.62, -1.05, .2), (wares.jar('sea', .84, .26, 1), 3.05, .30, 0.), (wares.jar('earth', .70, .23, 2), 3.10, -.35, 0.), (wares.coil(), -1.2, -.95, 0.), (wares.basket('greens', seed=2), -1.5, .95, 0.))): m.add(q, (x, y, z), a_)
+        m.box('wood', (-6.72, 0, -.5), (.40, .10, D+.7), 0, .8, .8); m.beam('wood', (-6.7, 0, D+.25), (-5.3, 0, D+.42), .07, .08, .9, ends=True)
     return m
 
 

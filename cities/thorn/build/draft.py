@@ -40,7 +40,7 @@ def save(name, rows):
 
 
 def records(p):
-    even(p); B = plan.buildings(); door = {}; home = {}
+    even(p); B = plan.city(); door = {}; home = {}
     for b in B.values():
         for l in b['lots']:
             home[l['id']] = b['id']
@@ -104,7 +104,7 @@ def spaces(p, B):
         ways = [dict(line=[w['at'], world([*c, lv(c)])], wide=3.0 if w['main'] and k in dress.CARTS else 1.2, **{'for': 'carts' if w['main'] and k in dress.CARTS else 'people'}) for w in ways_in]
         out.append(dict(id=k, name=k, use=use, **{'for': why}, holder=holder, outline=[world(q) for q in np.array(ring.simplify(.15).exterior.coords)[:-1]], ground=round(lv(c)*U, 1), ways_in=ways_in, ways=ways, pitches=[dict(role='stall', at=world(at), turn=turn(yaw), size=[3.2, 1.8], frame=PRE+n) for n, at, yaw in stalls.get(k, [])], walls=walls,
             edges=[dict(kind='water', line=[world([*q, lv(q)]) for q in np.array(ring.exterior.coords)])] if use == 'quay' else [], cover=[], seams=[], views=views, serves=uses.serves(k)))
-    return out+uses.grounds(world, scene.height)
+    return out+[r for r in uses.grounds(world, scene.height) if r['id'] not in plan.AWAY_SPACES]
 
 
 def pools(p):
@@ -175,8 +175,8 @@ def dressing(p):
 
 
 def run(models=False):
-    t = time.time(); OUT.mkdir(exist_ok=True); import pickle; scene.Place.__module__ = '__main__'; p = scene.assemble(); __import__('__main__').Place = scene.Place; p = scene.one_sided(p); scene.KEPT.write_bytes(pickle.dumps(p)); from lite import leaves; shut = leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door')); assert not shut, ('a door stands behind something', shut); B = plan.buildings(); bases, refs, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('plants.json', [{'id': wid('plant', *np.round(q['at'], 1)), **q, 'at': world(q['at'])} for q in p.plants]); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))          # the scene is kept, so a picture is always of what was last exported
-    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *[dict(role='banner', owner='Archwardens', of='Banner of the Archwardens', at=world(b['at']), turn=turn(b['yaw']), size=b['size'], why='the garrison\'s own banner at the gate of its fort') for b in scene.harbour.banners()], *signs.rows(p, world, turn), *pools(p)])
+    t = time.time(); OUT.mkdir(exist_ok=True); import pickle; scene.Place.__module__ = '__main__'; p = scene.assemble(); __import__('__main__').Place = scene.Place; p = scene.one_sided(p); scene.KEPT.write_bytes(pickle.dumps(p)); from lite import leaves; shut = leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door')); assert not shut, ('a door stands behind something', shut); B = plan.city(); bases, refs, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('plants.json', [{'id': wid('plant', *np.round(q['at'], 1)), **q, 'at': world(q['at'])} for q in p.plants]); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))          # the scene is kept, so a picture is always of what was last exported
+    hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *signs.rows(p, world, turn), *pools(p)])
     lamps = [dict(id=wid('fire', f['fixture'], *np.round(f['at'], 2)), kind=f['kind'], at=world(f['at']), **({'width': f['width']} if 'width' in f else {}), fixture=PRE+f['fixture'] if f['fixture'] in ('FireBowl', 'LampPost') else 'built in', belongs=f['belongs']) for f in scene.fires(p)]; lit, most, spot = choose_lights(p, lamps); save('fires.json', lamps); print(lit, 'of', len(lamps), 'fires cast light; most on one model', most, ', at one spot', spot)
     sp_ = uses.spots(p, scene.height, world, turn); save('spots.json', sp_); import outdoors; print('outdoors', outdoors.write(p, sp, sp_, ANCHOR)); occ = occluders(B); save('occluders.json', occ)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())

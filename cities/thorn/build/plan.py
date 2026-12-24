@@ -138,6 +138,18 @@ def make_lot(name, i, poly, style, storeys, roof, own, floor=None):
                 base=round(base, 2), eave=round(floor+storeys*h, 2), roof=roof, edges=edges, doors=[], block=own)
 
 
+# Fort Thornmoth is a place of its own (cities/fort-thornmoth): all that stands in this box, in kit metres. Thorn's outline and land still count it; Thorn's export leaves it out.
+AWAY = (-292., -92., -176., 24.); AWAY_SPACES = ('FortYard', 'FortToll', 'FortJetty')
+
+
+def away(q): return AWAY[0] < q[0] < AWAY[2] and AWAY[1] < q[1] < AWAY[3]
+
+
+def city():
+    """The buildings Thorn itself makes."""
+    return {k: b for k, b in buildings().items() if b['district'] != 'FortThornmoth'}
+
+
 @lru_cache(1)
 def buildings():
     d = district(); out = {}

@@ -14,7 +14,7 @@ from plan import district, rnd
 from lite import faces
 from lite.mesh import Mesh
 
-BOOK = json.loads((Path(__file__).resolve().parents[1]/'dress.json').read_text())
+BOOK = json.loads((Path(__file__).resolve().parents[1]/'dress.json').read_text()); [BOOK['spaces'].pop(k, None) for k in plan.AWAY_SPACES]
 CARTS = {'FortRoad', 'Coldbrine', 'WaterGate', 'GrainBend', 'Market', 'WeighYard', 'SaltCourt', 'TollArch', 'Arrival', 'ShipQuay', 'Bridge', 'WagonRest'}
 
 
@@ -220,8 +220,8 @@ def place(p, height, only=None):
     kept += [Point(v['metres'][:2]).buffer(.75 if v['kind'] != 'thing' else 1.1) for v in uses.spots(p, height, world, lambda a: a)]
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
-    import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
-    g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.buildings()) for w in s.get('ways', [])]); sh.prepare(g.swing)
+    import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.city()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
+    g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.city()) for w in s.get('ways', [])]); sh.prepare(g.swing)
     meshes = {}; hung_ = 0; pegs = []; trod = Counter()
     def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
     for k, row in BOOK['spaces'].items():

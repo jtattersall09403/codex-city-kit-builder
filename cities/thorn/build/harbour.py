@@ -11,7 +11,7 @@ from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, ringstrip, roof
 from lime import walled
 from ground import district, QUAY, QUAY_Z, SITE
-from plan import FORT_Z
+from plan import FORT_Z, AWAY
 import streets
 
 DECK = 2.4
@@ -203,9 +203,15 @@ def roads(height):
     for name, xy, w in (('TollRoad', d[1:], 4.6), ('SouthRoad', [(-74.4, -156.5), (-75, -160), *json.loads((SITE/'fields/network.json').read_text())['paths'][0]['xy'][2:]], 3.6)):
         l = LineString(xy); 
         for _ in range(2): p = np.array(l.coords); q = np.vstack([p[:1], *[np.array([p[i]*.75+p[i+1]*.25, p[i]*.25+p[i+1]*.75]) for i in range(len(p)-1)], p[-1:]]); l = LineString(q)
+        if name == 'TollRoad': l = max(sh.get_parts(l.intersection(sh.box(AWAY[2], -200, 200, 200))), key=lambda q: q.length)          # west of here the road is the fort's
         n = int(l.length/2.); S = np.linspace(0, l.length, n+1); P = np.array([l.interpolate(s).coords[0] for s in S]); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); r = np.random.default_rng(4); off = np.array([-.5, -.32, 0, .32, .5]); m = Mesh()
         E = P[:, None]+v[:, None]*(off[None, :, None]*w+0*P[:, None]); E[:, [0, -1]] += v[:, None]*r.uniform(-.25, .25, (n+1, 2, 1)); Z = height(E[..., 0], E[..., 1])+.07; Z[:, [0, -1]] -= .16
         for i in range(0, n, 14): k = slice(i, min(i+15, n+1)); m.grid('setts', np.dstack([E[k], Z[k]]), np.stack(np.broadcast_arrays((off*w/3)[None], S[k][:, None]/3), -1), np.broadcast_to([.55, .85, 1., .85, .55], Z[k].shape), True, True)
+        # Loose stones trodden out of both edges and half sunk, so the paving does not end in a cut line on the grass.
+        q = np.random.default_rng(9 if name == 'TollRoad' else 10); L = l.length
+        for s in np.arange(.3, L-.3, .42):
+            i = min(int(s/L*n), n-1); f = s/L*n-i; c0 = P[i]+(P[i+1]-P[i])*f; side = v[i]*(1 if q.random() < .5 else -1); c1 = c0+side*(w*.48+q.exponential(.26)); a = q.uniform(0, 3.1); e = np.array([math.cos(a), math.sin(a)]); o_ = np.array([-e[1], e[0]]); x, y = q.uniform(.13, .24), q.uniform(.09, .16); Q = np.array([c1+e*x*i_+o_*y*j_ for i_, j_ in ((-1, -1), (1, -.8), (.9, 1), (-1, .9))]); z = float(height(*c1)); T = [[*k, z+q.uniform(.03, .07)] for k in Q]; B = [[*(c1+(k-c1)*1.25), z-.10] for k in Q]; u = q.uniform(0, 1, 2); t = np.array([.62, .68, .50])*q.uniform(.8, 1.25)
+            m.quad('setts', *T, [(u[0]+x_*x/3, u[1]+y_*y/3) for x_, y_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], t); [m.quad('setts', B[k], B[(k+1) % 4], T[(k+1) % 4], T[k], [(u[0], u[1]), (u[0]+x/2, u[1]), (u[0]+x/2, u[1]+.03), (u[0], u[1]+.03)], t*.6) for k in range(4)]
         out[name] = m
         for s in np.arange(6, l.length-4, 13): q = np.array(l.interpolate(s).coords[0]); i = min(int(s/2), n); q = q+v[i]*(w/2+.7)*(1 if int(s/13) % 2 else -1); hang.append(dict(piece='RoadPost', at=np.array([*q, float(height(q[0], q[1]))]), yaw=s))
     return out, hang

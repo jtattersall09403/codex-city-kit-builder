@@ -142,12 +142,12 @@ def sided(T):
 def mend(pieces, refs, eyes, skip=(), rounds=3, graze=.08, **k):
     """What `backs` still finds is put right, in place: a face seen from both its sides is laid twice, one seen from its back alone is turned. `repair`
     throws lines about and misses the small ones, an open basket's inside or the ends of a stack of planks; this asks face by face. Run it after `repair`, given
-    eye points from `outside`, and before anything is left out. -> how many were found each round."""
+    eye points from `outside`, and before anything is left out. A face whose front has open air before it is never turned: whoever sees it may stand further off than `seen` looks. -> how many were found each round."""
     found = []
     for _ in range(rounds):
         T, who = world(pieces, refs, skip); B = np.array(sorted(backs(T, eyes, graze=graze, **k)), int); B = B[~sided(T)[B]] if len(B) else B; found.append(len(B))
         if not len(B): break
-        both = np.zeros(len(T), bool); both[B[list(seen(T, T[B], eyes, graze=graze, **k))]] = True; bad = np.zeros(len(T), bool); bad[B] = True; act = {}; a = 0
+        both = np.zeros(len(T), bool); both[B[list(seen(T, T[B], eyes, graze=graze, **k))]] = True; both[B[_open(_scene(T), T[B], np.cross(T[B][:, 1]-T[B][:, 0], T[B][:, 2]-T[B][:, 0]))[0] > .1]] = True; bad = np.zeros(len(T), bool); bad[B] = True; act = {}; a = 0
         for r in refs:          # every placing has its say: a face turned for one of them and right for another is laid twice
             n = sum(len(q[0]) for m, rows in pieces[r[0]].parts.items() if m not in skip for q in rows); b, w = bad[a:a+n], both[a:a+n]; a += n; v = act.setdefault(r[0], [np.zeros(n, bool), np.zeros(n, bool), 0]); v[0] |= b; v[1] |= w; v[2] += 1
         for name, (b, w, times) in act.items():

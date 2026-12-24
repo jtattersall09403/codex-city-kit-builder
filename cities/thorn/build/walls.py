@@ -51,6 +51,17 @@ def fallen(m, F, holes, tint, key, y0, head=1.2, many=1., foot=True):
             taken.append(g.buffer(.6)); flake(m, F, f'blob{j}', s, y, w, t, holes, tint, bool(r.random() < .5)); break
 
 
+def pier(m, F, s, w, base, h, y0):
+    """A battered pier: a stone foot, limed above, and a stone cap that throws the rain off."""
+    d = lambda y: base+(.18-base)*y/h; half = lambda y: w*(.5-.14*y/h); lap = y0+.75
+    for a, b, k, e, c in ((0, lap, 'ashlar', .09, (.55, .92)), (lap, h, 'plaster', 0., (.74, .98))):
+        A = [F.at(s+g*(half(y)+e), y, x) for y in (a, b) for g, x in ((-1, 0), (-1, d(y)+e), (1, d(y)+e), (1, 0))]
+        for i in range(3): m.quad(k, A[i], A[i+1], A[i+5], A[i+4], [((0, d(a), d(a)+w, 2*d(a)+w)[j]/TILE[k], y/TILE[k]) for j, y in ((i, a), (i+1, a), (i+1, b), (i, b))], np.array([c[0], c[0], c[1], c[1]])*(1. if i == 1 else .86))
+        if e: B = [F.at(s+g*(half(b)), b+.10, x) for g, x in ((-1, 0), (-1, d(b)), (1, d(b)), (1, 0))]; [m.quad(k, A[4+i], A[5+i], B[i+1], B[i], None, 1.) for i in range(3)]
+    for y, e, t in ((h, .12, .24),):          # the cap: a slab, then a slope back to the wall
+        x = d(y)+e; q = [F.at(s+g*(half(y)+e), y+v, u) for v in (0, t) for g, u in ((-1, 0), (-1, x), (1, x), (1, 0))]; [m.quad('ashlar', q[i], q[i+1], q[i+5], q[i+4], None, .9) for i in range(3)]; m.quad('ashlar', q[0], q[3], q[2], q[1], None, .45); r = [F.at(s+g*half(y), y+t+.42, 0) for g in (-1, 1)]; m.quad('ashlar', q[5], q[6], r[1], r[0], None, 1.); [m.tris('ashlar', np.array([v]), np.zeros((1, 3, 2))+[[0, 0], [.1, 0], [.05, .15]], .8) for v in ([q[4], q[5], r[0]], [q[6], q[7], r[1]])]
+
+
 def run(r, coarse=False):
     m = Mesh(); a, b, n, L = r['a'], r['b'], r['n'], r['L']; f0, top = r['foot'], r['crest']; H = top-f0; lean = .10*min(H, 14); k = TILE['trim']
     F = Face([*a, f0], [*b, f0], [*(a-n*lean*.8), top], [*(b-n*lean*.8), top]); tint = lambda P: np.interp(P[:, 2], [f0, f0+1.2, f0+3.5, top-1, top], [.5, .62, .93, 1, .9])[:, None]*np.array([1, .96, .88])
@@ -61,7 +72,7 @@ def run(r, coarse=False):
         s = L/2+(j-(bays-1)/2)*6.2
         if (r['i']+j) % 2 == 0 and H-y0 > 7:
             o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[.9, 1.1], backmat='plaster', inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
-        else: fin(m, F, s+1.6, 1.3, 1.0, 0, H-1.5, .18, col=np.array([.55, .55, .98, .98]))
+        else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0)
     walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
     if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), y0-.35, 1.3)
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
@@ -113,7 +124,7 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
                 (A, pa), (B, pb) = thru, (F, prev); oa, ob = pa[0], pb[0]; n = len(oa); X, Y = A.at(oa[:, 0], oa[:, 1], -pa[1]), B.at(B.L-ob[:, 0], ob[:, 1], -pb[1])[:]
                 X2 = B.at(2*(B.L/2)-oa[:, 0]+(A.L-B.L)/2, oa[:, 1], -pb[1]); k = TILE['plaster']; dist = np.linalg.norm(X-X2, axis=1).mean(); run_ = 0
                 for u in range(1, n):
-                    v = (u+1) % n; dd = math.dist(oa[u], oa[v]); m.quad('plaster', X[v], X[u], X2[u], X2[v], [((run_+dd)/k, 0), (run_/k, 0), (run_/k, dist/k), ((run_+dd)/k, dist/k)], .62); run_ += dd
+                    v = (u+1) % n; dd = math.dist(oa[u], oa[v]); m.quad('plaster', X[u], X[v], X2[v], X2[u], [(run_/k, 0), ((run_+dd)/k, 0), ((run_+dd)/k, dist/k), (run_/k, dist/k)], .62); run_ += dd
         elif H > 7:
             for y in (.45, .68):
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))

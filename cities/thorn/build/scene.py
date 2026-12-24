@@ -66,6 +66,8 @@ def land():
         q = np.where(out, z, 99.); n = np.full_like(z, 99.); n[1:] = np.minimum(n[1:], q[:-1]); n[:-1] = np.minimum(n[:-1], q[1:]); n[:, 1:] = np.minimum(n[:, 1:], q[:, :-1]); n[:, :-1] = np.minimum(n[:, :-1], q[:, 1:]); q = np.where(move, np.minimum(z, n+step), z)
         if (q == z).all(): break
         z = q
+    from scipy.ndimage import minimum_filter          # the hill behind the curtain never leans out through its face: a post of the grid next to one outside stands no higher than the ground out there
+    here = sh.contains_xy(main, X, Y); low = minimum_filter(np.where(here, 999., z), 3, mode='nearest'); z = np.where(here & (low < 900), np.minimum(z, low+.3), z)
     global _rice; _rice, z = paddies.cells(X, Y, z)
     for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
         q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)
@@ -103,7 +105,7 @@ FAR = False          # set by coarse.mode: far cuts squeeze a wall onto one shee
 
 
 def assemble(coarse=False, green=True, shaded=True, dressed=True):
-    p = Place(); t = time.time(); hang = []; B = plan.buildings()
+    p = Place(); t = time.time(); hang = []; B = plan.city()
     for b in B.values():
         for l in b['lots']:
             if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); coarse or FAR or l['roof'] not in ('gable', 'hip', 'barrel') or settle.tops(m, l['eave']-.5, l['eave']+.6, .10, 6., ('openings', 'gilt')); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
@@ -114,7 +116,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
     o, h = streets.build(); hang += h; rills(o); own = {k: 'streets' for k in o}
-    for f in (harbour.bridge, harbour.quayside, fort.build): q, h = f(); o |= q; hang += h
+    for f in (harbour.bridge, harbour.quayside): q, h = f(); o |= q; hang += h
     for k, f in (('StoneQuay', harbour.lowquay), ('StiltDeck', harbour.stilts), ('GrainYard', harbour.yard)): o[k], h = f(); hang += h
     q, h = harbour.roads(height); o |= q; hang += h
     if green:
