@@ -285,6 +285,17 @@ def breaks(line,width):
   n=unit(np.array([-(u+v)[1],(u+v)[0]]));r=width/2+SHOULDER+.4
   out.append([(p[i,:2]-n*r).tolist(),(p[i,:2]+n*r).tolist()])
  return out
+def _coping(f,rows,long=1.35,joint=.007):
+ """The coping laid as stones of a pace or so, each with its own piece of the sheet and a hair higher or lower than the next."""
+ import random
+ r=random.Random(repr(np.round(rows[0][0],2).tolist()))
+ for a,b in zip(rows,rows[1:]):
+  a,b=np.asarray(a,float),np.asarray(b,float);L=np.linalg.norm(b-a,axis=1).min();k=max(1,math.ceil(L/long)) if not f.lod else 1;t=np.linspace(0,1,k+1)
+  if k>1:t[1:-1]+=[r.uniform(-.12,.12)/k for _ in range(k-1)]
+  g=joint/max(L,.1) if not f.lod else 0.
+  for u,v in zip(t,t[1:]):
+   up=np.array([[0,0,0],[0,0,0],[0,0,1],[0,0,1]])*(r.uniform(-.004,.006) if not f.lod else 0.);u+=g/2;v-=g/2
+   f.loft('patina',[a+(b-a)*u+up,a+(b-a)*v+up],(r.random(),r.random()))
 def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,piece=2.4,skip=(),close=None):
  """Retaining walls where the shoulder stands above the sampled ground.
 
@@ -347,7 +358,7 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
      returns.append((*c[:2],base+h/2,atan2(n[m][1],n[m][0]),1.52,.5,h))
     name='RoadWall'+sha256(np.round(np.r_[np.ravel(rings),np.ravel(cope),np.ravel(returns),origin],4).astype('<f8').tobytes()).hexdigest()[:10]
     def build(f,rings=rings,cope=cope,hulls=hulls,returns=returns):
-     f.loft('splash',rings);f.loft('patina',cope)
+     f.loft('splash',rings);_coping(f,cope)
      for x,y,z,a_,L,t,h in returns:
       with f.at(x,y,z,a_):f.box('splash',0,0,0,L,t,h,.01,True)
      for c,R,size in hulls:
