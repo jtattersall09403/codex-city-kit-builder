@@ -184,7 +184,9 @@ def eyes(seed=1):
         if f.is_empty: continue
         a, b, c, d = f.bounds; m = max(8, int(f.area/8)); Q = r.uniform((a, b), (c, d), (m*4, 2)); E += [(x, y, float(plan.street_level(x, y))+h) for x, y in Q[sh.contains_xy(f, *Q.T)][:m] for h in (1.6, 6.5)]
     for t in np.arange(48)*math.tau/48: E += [(-60+q*math.cos(t), -85+.75*q*math.sin(t), h) for q, h in ((130, 9), (150, 45), (60, 60))]
-    x, y = np.meshgrid(np.arange(-240, -190, 6.), np.arange(-60, -15, 6.)); E += [(a, b, float(G(a, b))+2+h) for a, b in zip(x.ravel(), y.ravel()) for h in (0, 9)]; return np.array(E)
+    x, y = np.meshgrid(np.arange(-240, -190, 6.), np.arange(-60, -15, 6.)); E += [(a, b, float(G(a, b))+2+h) for a, b in zip(x.ravel(), y.ravel()) for h in (0, 9)]
+    # And a man in a boat or a field, anywhere within 60 m of the walls: what stands in the way of him is dropped by faces.clear.
+    x, y = np.meshgrid(np.arange(-300, 130, 7.)+3*r.uniform(-1, 1), np.arange(-280, 90, 7.)+3*r.uniform(-1, 1)); E += [(a, b, max(float(G(a, b)), 0.)+1.7) for a, b in zip(x.ravel(), y.ravel())]; return np.array(E)
 
 
 def one_sided(p):
