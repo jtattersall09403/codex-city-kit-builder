@@ -76,12 +76,20 @@ def standing(room, heights=(.55, 1.2, 1.7, 2.1), each=3):
     I = np.argwhere(np.isin(lab, list(home)))
     I = I[(I[:, 0] % each == 0) & (I[:, 1] % each == 0)]
     fat = ndi.binary_dilation(V, np.ones((3, 3, 3)))
-    E = np.concatenate([I + (0, 0, int(round(h / S))) for h in heights])
-    E = E[(E < V.shape).all(1)]
-    return (E[~fat[tuple(E.T)]] + .5) * S + lo
+    out = []
+    for h in heights:
+        E = I + (0, 0, int(round(h / S)))
+        E = E[(E < V.shape).all(1)]
+        E = (E[~fat[tuple(E.T)]] + .5) * S + lo
+        if h > 1.75 and len(E):                        # a camera is above the height the solids are proved for, so it may be inside a drawn stone; a head may not
+            from lite import faces
+            T, _ = triangles(room)
+            E = faces.clear(faces._scene(T), T, E)
+        out.append(E)
+    return np.concatenate(out)
 
 
-def behind(room):
+def behind(room, **k):
     """{(piece, material): dict(faces, area, at, eye, ids)} of what a walker meets from behind, by the shared check `lite.faces.backs`. In the game each is a hole."""
     from lite import faces
     T, who = triangles(room)
@@ -89,7 +97,12 @@ def behind(room):
     N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     A = np.linalg.norm(N, axis=1) / 2
     out = {}
-    for t, e in sorted(faces.backs(T, E).items(), key=lambda q: -A[q[0]]):
+    ring = lambda q: min(tuple(map(tuple, np.roll(q, -i, 0))) for i in range(3))         # its corners in turn, whichever is named first
+    Q = np.round(T * 2000).astype(int)
+    whole = {ring(q) for q in Q}
+    for t, e in sorted(faces.backs(T, E, **k).items(), key=lambda q: -A[q[0]]):
+        if ring(Q[t][::-1]) in whole:                  # its other side lies on it: seen edge on, the shared check slides past that side
+            continue
         o = out.setdefault(who[t][:2], dict(faces=0, area=0., at=T[t].mean(0).round(2).tolist(), eye=E[e].round(2).tolist(), n=N[t].round(2).tolist(), ids=set()))
         o['faces'] += 1
         o['area'] += float(A[t])

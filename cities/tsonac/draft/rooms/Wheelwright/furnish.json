@@ -6,7 +6,7 @@
   {"id": "glue", "piece": "wide jar", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "own", "to": "right"}, "why": "hide glue", "pose": [0.352, 1.608, 0.0, 1.5708], "form": "ware:StoreJar"},
   {"id": "spokes", "piece": "crate", "role": "store", "put": {"at": "ledge-1", "side": "right"}, "why": "cut spokes", "pose": [2.213, 3.347, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "spokeshaves", "piece": "wall shelf", "role": "store", "put": {"hung": "w", "in": "zone:A", "along": 0.1, "height": 1.55}, "why": "the small tools", "user": "the wheelwright", "pose": [0.179, 0.944, 1.397, 1.5708], "form": "ware:WallShelf"},
-  {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.85, "height": 1.75}, "why": "over the bed", "pose": [2.269, 3.518, 1.413, 0.0], "form": "King of the Murkmire.esp:0C1E68"},
+  {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.85, "height": 1.75}, "why": "over the bed", "pose": [2.269, 3.554, 1.413, 0.0], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "bench-tools", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the wheelwright", "amount": "full", "why": "mallet, augers and a half made hub"},
   {"id": "small-tools", "role": "goods", "put": {"on": "spokeshaves"}, "goods": "tools", "owner": "the wheelwright", "amount": "full", "why": "spokeshaves and chalk"},
   {"id": "planks", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0, "height": 1.75}, "why": "the pattern for a hub", "pose": [1.397, 3.571, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},

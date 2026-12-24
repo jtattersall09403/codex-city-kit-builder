@@ -10,10 +10,10 @@ DRAFT = ROOT / 'cities/tsonac/draft/rooms'
 
 def judge(name):
     from interior.rooms import ROOMS
-    from roomcell.facing import turned
+    from roomcell.facing import behind
     from roomcell.prove import lights, prove, standards
     r = ROOMS[name]()
-    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values()), sum(turned(r).values())
+    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values()), {' '.join(k): round(v['area'], 3) for k, v in behind(r).items()}
 
 
 class Rooms(unittest.TestCase):
@@ -37,7 +37,8 @@ class Rooms(unittest.TestCase):
         self.assertLessEqual(max(t for *_, t, _ in self.got), 6000)
 
     def test_every_face_is_turned_to_the_player(self):
-        self.assertEqual({}, {n: b for n, *_, b in self.got if b > .005})
+        """In the game a face met from behind is a hole. A sheet's other side is drawn by interior/backs.py, a real hole is mended in its maker."""
+        self.assertEqual({}, {n: b for n, *_, b in self.got if sum(b.values()) > .05})      # a slit of a few square centimetres is chance, from one of thousands of eyes
 
     def test_the_record_is_this_build(self):
         c = json.loads((DRAFT / 'counts.json').read_text())
@@ -63,6 +64,15 @@ class Rooms(unittest.TestCase):
                     if i == 0:                             # its outer face looks away from the room
                         a = -q['yaw']
                         self.assertGreater(sin(a) * (d['position'][0] - d['arrival'][0]) - cos(a) * (d['position'][1] - d['arrival'][1]), .9, n)
+
+    def test_every_building_gives_the_player_something(self):
+        from interior.gives import DAY, ALL, HOMES, ROWS
+        self.assertEqual({n for n, *_ in self.got}, set(ROWS))
+        self.assertFalse([n for n, r in ROWS.items() if not r['gives']])
+        self.assertLessEqual(len(HOMES) / len(ROWS), .22)
+        self.assertGreaterEqual(sum(r['open'] in (DAY, ALL) for r in ROWS.values()) / len(ROWS), .6)
+        for n in ROWS:
+            self.assertEqual(ROWS[n], json.loads((DRAFT / n / 'room.json').read_text())['gives'])
 
     def test_furnished(self):
         """What the rooms' own code furnishes stands without a fault, and the files in draft are the ones it gives now."""

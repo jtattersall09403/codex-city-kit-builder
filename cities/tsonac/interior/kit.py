@@ -504,7 +504,13 @@ def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
             p.solid(0, 0, -r, w, .3, 0)
     if dz > 1:                                         # the closed end under the head
         p.face('ashlar', [(w, .285, -dz), (0, .285, -dz), (0, .285, -r), (w, .285, -r)])
+        for x, f in ((.004, 1), (w - .004, -1)):       # the head stands a stride past the wall beside the flight
+            p.face('ashlar', [(x, .285, -dz), (x, 0, -dz), (x, 0, -.01), (x, .285, -.01)][::f])
         p.solid(0, 0, -dz, w, .285, -r)
+    for i in range(max(0, n - 5) if dz > 1 else 0, n):  # and its first treads are open to the side
+        for x, f, k in ((.004, 1, 1), (w - .004, -1, 2)):
+            if not cheek & k:
+                p.face(m, [(x, -tread * i + (tread if i else .285), -dz), (x, -tread * i - .012, -dz), (x, -tread * i - .012, -r * i - .012), (x, -tread * i + (tread if i else .285), -r * i - .012)][::f], tint=DARK)
     run = tread * (n - 1)
     p.face(m, [(0, -run, -dz), (w, -run, -dz), (w, -run - .02, -dz), (0, -run - .02, -dz)])
     t = .30
@@ -853,11 +859,10 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
             for i in (0, 2):                           # its lower and upper edge
                 r = [e[i], e[i + 1], q[i + 1], q[i]]
                 p.face('trim', r[::f], uv=[(0, bt), (s, bt), (s, bt + .004), (0, bt + .004)][::f], tint=(.8,) * 3)
-    ang = atan2(rise + guard - .80, run - .45)
-    k = 6
+    low, k = .80 + foot * .9, 6                        # the solid climbs with the coping, from the height the wall is drawn at its foot
     for i in range(k):
         y0, y1 = -run - .1 + (run - .45) * i / k, -run - .1 + (run - .45) * (i + 1) / k
-        p.solid(0, y0, -rise, t, y1, -rise + .80 + (rise + guard - .80) * (i + .5) / k)
+        p.solid(0, y0, -rise, t, y1, -rise + low + (rise + guard - low) * (i + .5) / k)
     p.solid(0, -.55, -rise, t, .02, guard + .1)
     return p
 
@@ -999,8 +1004,11 @@ def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
             p.solid(x, -.10 * rings, .56, x + e * rings, 0, h * .62)
         p.socket('lamp', 0, -.42, .56, 0)
     else:
-        for x in (-w / 2 - e * rings, w / 2):
-            p.solid(x, 0, 0, x + e * rings, d, h * .62)
+        A, B_ = _pointed(w, h, 0, 4), _pointed(w, h, e * rings, 4)
+        for (ax, az), (bx, bz), (cx, cz), (ex, ez) in zip(A, A[1:], B_, B_[1:]):       # the rib is solid along its curve
+            mx, mz, a = (ax + bx + cx + ex) / 4, (az + bz + cz + ez) / 4, atan2(bz - az, bx - ax)
+            with p.at(mx, 0, mz, a=pi / 2):
+                p.hull(d / 2, 0, 0, d, hypot(bx - ax, bz - az), e * rings, 0, -a)
         for x in (-w / 2 - e * rings, w / 2):            # a base and a ring stone
             p.box(m, x - .06, -.06, 0, x + e * rings + .06, d + .06, .34, .03, 'z')
             p.box(m, x - .05, -.05, h * .44, x + e * rings + .05, d + .05, h * .44 + .16, .03)
@@ -1021,6 +1029,9 @@ def pointvault(span, n, top=4.1, m='ivory'):
             p.face(m, [(x0 + W / 2, y0, z0), (x0 + W / 2, y1, z0), (x1 + W / 2, y1, z1), (x1 + W / 2, y0, z1)],
                    uv=[(y0 / T, v), (y1 / T, v), (y1 / T, v + q / T), (y0 / T, v + q / T)], tint=(t,) * 3)
         v += q / T
+        x, z, a = (x0 + x1) / 2 + W / 2, (z0 + z1) / 2, atan2(z1 - z0, x1 - x0)        # solid where it leans in, a hand thick behind its face
+        with p.at(x - .1 * sin(a), 0, z + .1 * cos(a), a=pi / 2):
+            p.hull(L / 2, 0, 0, L, q + .06, .2, 0, -a)
     p.solid(0, 0, top, W, L, top + .2)
     return p
 
@@ -1060,6 +1071,10 @@ def _crags(p, f, n, z1, holes=(), y=0., flip=0, ph=0, z0=0.):
             t = .82 + .18 * p.rng.random()
             for q in ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d)):
                 p.face('rock', list(q), uv=[((v[0] + ph * U) / T, v[2] / T) for v in q], tint=(t,) * 3)
+    for i, f in ((0, 1), (nx, -1)):                    # its two ends, which show where the rock stops short of a corner
+        for j in range(nz):
+            a, b = pt(i, j), pt(i, j + 1)
+            p.face('rock', [(X[i], y, a[2]), a, b, (X[i], y, b[2])][::f], tint=(.72,) * 3)
 
 
 def crag(n, h=4.0, ph=0):

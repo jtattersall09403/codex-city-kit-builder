@@ -31,7 +31,7 @@ Nothing has been loaded in the game.
 - Pictures are still compared with the studies. Faults seen are written in `progress/gallery/captions.jsonl`.
 - Fourteen lamps burn without lighting anything, because five lights already reach those spots. Each says so in its row (`light: false`, `why`).
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.
-- Answers needed on #4: which way `arrival` turns; whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
+- Answers needed on #4: whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
 - Proof of the furnished rooms on the game's real shapes, which skyrim-argonia runs. Its intake lays the loose items: always held ones, from the `goods` rows.
 
 ## What is ours and not the shared recipe's, and why
@@ -49,3 +49,5 @@ Nothing has been loaded in the game.
 ## Sources
 
 The stone, wood and plaster grain comes from Poly Haven textures, CC0, listed in `kits/core/sheets/sources.json`. Stone, plaster and timber are painted by the shared recipes with the settings in `paint.py`. The carving, painted bands and weaving are drawn by code.
+- After a maker or a room changes, run `python cities/tsonac/interior/backs.py --on`: it draws the second side of what a walker meets from behind (`backs.json`). A test fails otherwise.
+- `GIVES.md` says what each building gives the player; `gives.py` is its source.

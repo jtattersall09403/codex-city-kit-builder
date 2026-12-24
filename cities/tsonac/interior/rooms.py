@@ -5,7 +5,7 @@ Doors and windows come from the exterior's record (`rooms/fitted-to.json`); a ro
 import json
 from math import cos, sin
 from pathlib import Path
-from . import kit
+from . import kit, backs
 from roomcell.fit import fit
 from roomcell.mesh import U
 from roomcell.plan import RUN, START, TURN, Room
@@ -38,6 +38,7 @@ def room(fn):
             stand(r, q['fit'])
         finish(r)
         soot(r)
+        backs.close(r.pieces)
         r.about = ' '.join(fn.__doc__.split())
         return r
     ROOMS[fn.__name__] = make
@@ -253,7 +254,7 @@ CCCCAAAAAAA
     r.fit('bench', (4,), 5, 5, 'n', dx=-.5)
     r.fit('bench', (3,), 9, 0, 's', dx=0)
     r.berth(0, 1, 'w', -.85)
-    r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.76, ends=0)
+    r.fit('bench', (3,), 0, 5, 'n', d=.62, h=.76, ends=2)
     r.use('write', 1, 4.3, 2.4, 5.2, 's', h=.9, fill=0, who='the elder', id='writing-ledge')
     r.use('store', 1.3, .1, 2.6, .8, 'n', who='the household', id='chests')
     r.berth(3, 1, 'e', -.35)

@@ -19,7 +19,7 @@ WORK = ROOT.parent / 'work/tsonac'
 os.environ.setdefault('NIFLY', str(ROOT.parent / 'work/nifly'))
 (ROOT / 'work/scratch').mkdir(parents=True, exist_ok=True)            # the model writer is compiled there
 from furnish import check as C
-from interior import beds, furnish, needs
+from interior import beds, furnish, gives, needs
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
@@ -140,6 +140,7 @@ def record(name, r, placed, cost, where=None):
         shell=name, slot=doors[0]['slot'], title=b['title'], about=r.about,
         turns='counter-clockwise seen from above, radians; a turned thing looks along its own +y',
         built={'for': f"{b['title']}: {b['use']}", 'by': 'Saxhleel', 'holder': b['who'], 'sleeps': sum(u['role'] == 'berth' for u in r.uses)},
+        gives=gives.ROWS[name],
         lives=[dict(who=u['who'], use=u['role'], at=u['id']) for u in r.uses if u['who']],
         arrival=doors[0]['arrival'], doors=doors, bounds=dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist()), zones=zones,
         checks=checks, routes=r.routes, views={k: [np.round(e, 3).tolist(), np.round(t, 3).tolist(), l] for k, (e, t, l) in r.meta['views'].items()},
