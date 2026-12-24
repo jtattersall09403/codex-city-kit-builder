@@ -708,9 +708,13 @@ def _(m):
             else:
                 L = .06 + .15 * r.random()
             f, X = .016 + .006 * r.random(), q + r.uniform(-.012, .012)
-            m.lathe('cloth', (X, y, z), [(f * 1.7, 0), (f * 1.25, .008), (f, .018), (f * .97, L), (f * .55, L - .003)], 6, .96, vscale=9., wraps=.02)
+            m.lathe('cloth', (X, y, z), [(f * 1.9, 0), (f * 1.03, .016), (f * .98, L - .002), (f * .7, L), (.0004, L - .007)], 6, .96, vscale=9., wraps=.02)
             pale(m)
-            craft.pin(m, (X, y, z + L - .006), (X + .002, y, z + L + .012), .0018, IRON, 'worn', 3, (False, True))
+            for t in r.uniform(0, math.tau, 1 if L > .10 else 0):                                # where it ran over and set
+                b = L * r.uniform(.35, .75)
+                m.lathe('cloth', (X + f * math.cos(t), y + f * math.sin(t), z + b), [(.0006, 0), (.0048, .007), (.0028, L - b - .003)], 3, .96, vscale=9., wraps=.01)
+                pale(m)
+            craft.pin(m, (X, y, z + L - .008), (X + .004, y, z + L + .016), .0024, IRON, 'worn', 3, (False, True))
 
 
 # ---------------------------------------------------------------- the boats and the harbour

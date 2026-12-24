@@ -14,9 +14,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
 OUT = ROOT / 'cities/gideon/progress/rooms'
-VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Search', Lodge4='Return', SmithyShop='Hot',
-            HomeCastleGateTollHouse='Loft', HomeCastleBankFactors='Loft', HomeUpperGateEelSeller='Loft', HomeUpperGateHerbDryer='Loft',
-            **{k: 'Work' for k in ('Home24', 'Home29', 'Home33', 'Home37', 'Home38', 'Home41', 'Home23', 'Home36', 'HomeDyer')})      # where the room is known by one thing in it, or the fullest view is of a stair
+VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Warden', Lodge4='Return',
+            SmithyShop=((-.5, 1.7, 1.6), (-3.3, -.7, 1.0)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Vesting='Press', Retreat='Cell', Shopfloor='Sales', HomeWeaver='Workshop',
+            **{k: 'Desk' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeCastleGateTollHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
+            **{k: 'Loft' for k in ('Home16', 'Home23', 'Home24', 'Home29', 'Home31', 'Home36', 'Home37', 'Home38')},
+            Home41='Work', HomeDyer='Work')      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
@@ -119,6 +121,9 @@ def grained(t, metres):
     np.minimum.at(foot, w, p)
     tall = (top - foot)[:, 2] > 1.2 * (top - foot)[:, :2].max(1)                           # a post with its foot and its head
     long[joined & tall[who]] = (0, 0, 1.)
+    span = np.sort(top - foot, 1)
+    knob = (span[:, 2] < .45) & (span[:, 2] < 1.9 * span[:, 0]) & (c > 24)                 # turned on a lathe from an upright post: its grain stands
+    long[knob[who]] = (0, 0, 1.)
     u = long - (long * n).sum(1)[:, None] * n
     end = np.linalg.norm(u, axis=1) < .3                          # the end of a board
     u[end] = np.cross(n[end], np.roll(np.eye(3)[np.abs(n[end]).argmax(1)], 1, 1))
@@ -222,8 +227,8 @@ def goods(room, things, uses=(), world=None):
         ring = np.array([(0, 0), (.09, 0), (-.09, 0), (0, .09), (0, -.09)])
         h = np.array([world.cast(g + (*d, 0.), [0, 0, -1.]) for d in ring])
         z = g[:, 2] - h[0]
-        good = g[(np.ptp(h, 0) < .025) & (z > u['at'][2] + .55) & (z < u['at'][2] + 1.15)]
-        top = z[(np.ptp(h, 0) < .025) & (z > u['at'][2] + .55) & (z < u['at'][2] + 1.15)]
+        good = g[(np.ptp(h, 0) < .025) & (z > (u['at'][2] - .06 if u['at'][2] > .3 else .55)) & (z < u['at'][2] + 1.15)]
+        top = z[(np.ptp(h, 0) < .025) & (z > (u['at'][2] - .06 if u['at'][2] > .3 else .55)) & (z < u['at'][2] + 1.15)]
         kept = []
         for i in r.permutation(len(good)):
             if all(np.linalg.norm(good[i, :2] - k) > .24 for k in kept) and len(kept) < {'few': 3, 'some': 5}.get(q.get('amount'), 8):
@@ -262,8 +267,10 @@ def standpoint(e, t, shapes, made):
     who, own = np.array(who), len(t)
     scene = rtcs.EmbreeScene()
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate((t, np.array(B, float).reshape(-1, 3, 3))), 'f4'))
-    if e.folder_name in VIEW:
-        return e.record['views'][VIEW[e.folder_name]][:2]
+    import os
+    if os.environ.get('SEE') or e.folder_name in VIEW:              # SEE=Entry: try one of the room's other views
+        v = os.environ.get('SEE') or VIEW[e.folder_name]
+        return e.record['views'][v][:2] if isinstance(v, str) else v
     stands = [(q[0], q[1], .22 + .06 * (q[0][2] < 2.5)) for k, q in e.record['views'].items() if k != 'Hearth']      # a hearth close by tells nothing of the room
     for z in e.record['zones']:
         lo, hi = np.array(z['lo']), np.array(z['hi'])

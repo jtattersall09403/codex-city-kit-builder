@@ -13,18 +13,19 @@ sys.path.insert(0,str(Path(__file__).parent))
 from sheets.field import ease,noise
 from sheets.plaster import Plaster,plaster
 BRICK=dict(beneath='brick',beneathcolour=(142,83,59),joint=(98,90,72))
+# The float leaves long low sweeps: above a trowel of about .4 its ridges light up as creases, and a lit room reads as crumpled paper.
 COATS={
  # Limewash the colour of river sand, brushed on; the ochre it was painted before shows at the edges of each loss.
- 'plaster':Plaster(base=(218,190,144),under=(164,126,88),washes=(((182,132,88),.5),),brush=1.3,trowel=.8,drift=.13,flaked=.04,fallen=.008,mends=.02,cracks=.35,depth=1.3,grain='white_plaster_rough_01',seed=31,**BRICK),
+ 'plaster':Plaster(base=(218,190,144),under=(164,126,88),washes=(((182,132,88),.5),),brush=1.1,trowel=.28,drift=.13,flaked=.04,fallen=.005,mends=.02,cracks=.35,depth=1.3,grain='white_plaster_rough_01',seed=31,**BRICK),
  # Red ochre in lime, floated on and older: more of it is gone, down to the brick here and there.
- 'ochre':Plaster(base=(180,122,86),under=(136,94,66),washes=(((150,92,62),.5),),brush=.7,trowel=1.1,drift=.13,flaked=.04,fallen=.014,mends=.02,cracks=.4,depth=1.3,grain='grey_plaster_03',seed=47,**BRICK)}
+ 'ochre':Plaster(base=(180,122,86),under=(136,94,66),washes=(((150,92,62),.5),),brush=.7,trowel=.32,drift=.16,flaked=.05,fallen=.006,mends=.02,cracks=.4,depth=1.3,grain='grey_plaster_03',seed=47,**BRICK)}
 SCALE=3.6
 def srgb(a):return np.where(a<=.0031308,a*12.92,1.055*np.maximum(a,1e-9)**(1/2.4)-.055)
 def lay(key,meta,root=Path('.')):
  """Colour, normal and browser copies of one coat; its roughness follows in finish.py from these two."""
  c,h,_,metres=plaster(COATS[key]);h=h*1000*SCALE/metres;n=len(h);g=n/(2000*SCALE)
  wet=ease(noise(COATS[key].seed+900,5,260,.8,stretch=22.,shape=(n,n))+.7*noise(COATS[key].seed+901,3,40,1.2,stretch=5.,shape=(n,n)),.1,2.6)
- c=c*(1-wet[...,None]*np.array([.36,.35,.32],'f4'))
+ c=c*(1-wet[...,None]*np.array([.20,.19,.17],'f4'))
  dx=(np.roll(h,1,1)-np.roll(h,-1,1))*g;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*g;k=127.49/np.sqrt(1+dx*dx+dy*dy)
  for suffix,a in (('',srgb(c.clip(0,1))*255),('_n',np.stack([127.5+k*dx,127.5+k*dy,127.5+k],-1))):
   im=Image.fromarray(a.clip(0,255).astype('u1'));im.save(root/f'materials/{key}{suffix}.png',compress_level=2)
