@@ -127,12 +127,14 @@ def boat(L, B, D, rig):
     m = Mesh(); n = 9; S = np.linspace(-1, 1, n); w = lambda s: B/2*(1-abs(s)**2.6)**.7; sheer = lambda s: D*(.55+.45*s*s*(1.1 if s > 0 else .9)); keel = lambda s: -.45*D*(1-abs(s)**3); g = lambda s, t: np.array([s*L/2, t*w(s)*(1.0), sheer(s)])
     for q in (-1, 1):
         G = np.array([[np.array([s*L/2*(1 if k else .94), q*w(s)*[.0, .72, 1.][k], [keel(s), keel(s)*.35+sheer(s)*.2, sheer(s)][k]]) for k in (0, 1, 2)] for s in S]); U = np.array([[(s*L/4, k*.45) for k in (0, 1, 2)] for s in S]); m.grid('wood', G, U, np.array([[.4, .75, 1.]]*n), True, q < 0); I = G*[.96, .9, 1.]; I[:, 0, 2] += .12; m.grid('wood', I, U, .6, True, q > 0)
+        for i in range(n-1):          # board between the two skins under the rail, or the sea shows there from a quay
+            c = [G[i, 2], G[i+1, 2], I[i+1, 2], I[i, 2]]; m.quad('wood', *(c if q < 0 else c[::-1]), None, .8)
         for a, b in zip(S, S[1:]): m.beam('trim' if rig else 'wood', g(a, q)+[0, 0, .03], g(b, q)+[0, 0, .03], .1+.06*rig, .12+.08*rig, .9, (.38, .42) if rig else None)
     if not rig:          # bottom boards clear of the waterline, or the sea lies inside her
         for x0, x1 in zip(S[1:-1], S[2:-1]): m.quad('wood', (x0*L/2, -w(x0)*.82, .10), (x1*L/2, -w(x1)*.82, .10), (x1*L/2, w(x1)*.82, .10), (x0*L/2, w(x0)*.82, .10), None, .62)
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
     if rig:
-        m.poly('wood', [(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
+        m.poly('wood', [(L/2*.95, 0, D*.42)]+[(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(-L/2*.95, 0, D*.42)]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
         a, b = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]); m.beam('wood', a, b, .13, .13, .9); c = np.array([-4.7, 0, 3.]); k = 5; T = np.linspace(0, 1, k+1); G = np.array([[(1-v)*(a+(b-a)*u)+v*(a+(c-a)*u)+[0, .9*math.sin(math.pi*u)*math.sin(math.pi*min(1, v+.15)), 0] for u in T] for v in (0, .35, .7, 1.)]); U = np.array([[(u*2, v*2) for u in T] for v in (0, .35, .7, 1.)]); U = wares.band('sack', U[..., 0]*.9+.6, np.clip(U[..., 1]/2, 0, 1)); m.grid('wares', G, U, 1., True, False); m.grid('wares', G-[0, .02, 0], U, .8, True, True); m.beam('wood', (.6, 0, 2.9), c, .1, .1, .9)
         for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
         m.box('wood', (-4.6, 0, D*.42), (2.2, 2.1, 1.25), 0, .9, .95, 'b'); m.box('weave', (2.6, .3, D*.42), (1.4, 1.2, .8), .3, 1., .8, 'b')
