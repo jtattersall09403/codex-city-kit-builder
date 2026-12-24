@@ -102,6 +102,9 @@ class Look:
             F.append(a['F'] + n); M.append(np.full(len(a['F']), i))
             n += len(a['P'])
         P, UV, N, C, F, M = map(np.concatenate, (P, UV, N, C, F, M))
+        flat = np.sort(np.unique(np.round(P * 2000 + .3137).astype(int), axis=0, return_inverse=True)[1].ravel()[F], axis=1)
+        one = np.sort(np.unique(flat, axis=0, return_index=True)[1])          # drawn from both sides here: the other side of a face, laid on it, would fight with it
+        F, M = F[one], M[one]
         me.from_pydata(P.tolist(), [], F.tolist())
         me.polygons.foreach_set('material_index', M.astype('i4'))
         me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))

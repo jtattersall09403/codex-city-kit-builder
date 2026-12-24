@@ -1438,9 +1438,24 @@ def rail(n=2, z=1.75):
     return p
 
 
-def hangpole(L=3.0):
-    """A drying pole slung on cords from the ceiling. Origin at its middle, z at the pole."""
-    p = Piece(f'Hangpole-{int(L * 100)}')
+def hangpole(L=3.0, load=0):
+    """A drying pole slung on cords from the ceiling. Origin at its middle, z at the pole. With load, bunches of leaf and strings of roots tied along it."""
+    p = Piece(f'Hangpole-{int(L * 100)}' + (f'-{load}' if load else ''))
+    from . import soft as S
+    r = p.rng
+    for i in range(load):
+        x = (-.5 + (i + .5) / load) * (L - .5) + r.uniform(-.05, .05)
+        S.ring(p, (x, 0, 0), (0, 1, 0), (0, 0, 1), .034, .022, .010, 7, (1, .95, .84))
+        if i % 3 == 2:                                  # a string of roots
+            for k in range(5):
+                with p.at(x + r.uniform(-.012, .012), 0, -.10 - .085 * k, a=r.random() * 6, rx=r.uniform(-.4, .4)):
+                    p.lathe('bits', [(0, -.048), (.028, -.030), (.036, .004), (.020, .034), (0, .044)], n=7, uv0=(.03, .04), w=.15, tint=((.80, .52, .30), (.86, .74, .52))[k % 2])
+            continue
+        tone = ((.46, .50, .26), (.56, .46, .24))[i % 2]
+        for k in range(9):                              # a bunch, stalks up, its leaf spreading as it falls
+            a, q, n = 2 * pi * k / 9, r.uniform(.05, .10), r.uniform(.30, .46)
+            d = (cos(a) * q, sin(a) * q)
+            S.bent(p, [(x + d[0] * .12, d[1] * .12, -.03), (x + d[0] * .55, d[1] * .55, -.05 - n * .5), (x + d[0], d[1], -.05 - n)], .010, .024, 4, 'bits', tuple(c * r.uniform(.8, 1.15) for c in tone), lambda s, k: (.55 + s, .06 + .03 * k), k == 0)
     p.tube('timber', (-L / 2, 0, 0), (L / 2, 0, 0), .035, .03, n=6)
     for x in (-L / 2 + .25, L / 2 - .25):
         p.tube('bits', (x, 0, .02), (x, 0, .95), .013, n=4, caps=False, uvw=lambda a, b: (.75 + .02 * b, .1 + .3 * a))

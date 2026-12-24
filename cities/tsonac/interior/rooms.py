@@ -437,6 +437,7 @@ AAAAAAA
     start(r)
     r.fit('oven', (1.2,), 6, 3, 'e', dx=.6)
     r.fit('bench', (2,), 1, 0, 's', dx=0, d=.62, h=.82)
+    r.free('bellows', (), 2.95, 3.15, 0)                        # against the stair's wall: whose house this is, from the door
     r.use('eat', 4.6, .1, 6.9, 1.9, 'w', h=.8, who='the household', id='table')
     r.use('store', 6.0, 1.7, 6.9, 2.5, 'w', who='the household', id='food-and-fuel')
     above(u)
@@ -485,7 +486,7 @@ def CookRow():
         r.fit('oven', (1.35,), 0, 3, 'n', dx=x)
     r.free('drain', (9,), 2, 1.95)
     r.fit('basin', (1.2, .8, .7), 4, 0, 's', dx=.4, out=.45)
-    r.free('hangpole', (3.,), 6.3, 2.6, 0, z=2.25)
+    r.free('hangpole', (3., 6), 6.3, 2.6, 0, z=2.25)
     r.free('counter', (2,), 5.95, 2.97, 0, face='meander')       # hot food over it, to whoever comes in
     r.free('firepit', (.5,), 1.95, 3.25)                       # and a pot anybody may cook at
     r.use('cook', 1.2, 1.7, 2.7, 2.5, 's', fill=0, who='anybody', id='open-pot')
@@ -632,7 +633,7 @@ VVVV
     s = r.free('steps', (2.97, 1.3), 2.53, 4, 0, z=2.97, tread=.235, rise=.2286)
     r.free('stairwall', (round(s.run, 3), 2.97), 2.18, 4, 0, z=2.97, foot=.7)
     u.free('parapet', (2,), 0, 3.2, 0)
-    r.free('net', (1.4, 1.1, 2), 2.17, 3.15, -90, z=-.42)     # the first thing seen: the landing net, drying on the stair's wall
+    r.free('paddles', (3,), 2.17, 3.42, -90, z=-.18)          # the first thing seen, on the stair's wall
     u.berth(0, 3, 'w', .6, 'the raft-master')
     u.use('store', 1.3, 5.2, 2.3, 5.9, 's', who='the raft-master', id='rope-coils')
     eye(u, 'loft', 3.7, 5.7, .3, 3.6, tz=.9)
@@ -728,7 +729,7 @@ WWWWDDDD
     r.free('pier', (2.62,), 5.4, 3.5, 0, w=.6, panel='serpent')
     r.free('counter', (3,), 5.2, 5.35, 0, face='scales')
     r.fit('oven', (1.7,), 3, 6, 'n', dx=.6)
-    r.free('hangpole', (2.4,), 6.6, 4.6, z=2.3)
+    r.free('hangpole', (2.4, 5), 6.6, 4.6, z=2.3)
     r.free('lantern', (.8,), 7.6, 1.6, z=2.2)          # over the long table
     r.fit('bench', (3,), 7, 0, 's', dx=-.6)
     r.fit('bench', (3,), 9, 3, 'e', dx=0)

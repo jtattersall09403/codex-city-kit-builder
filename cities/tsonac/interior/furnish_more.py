@@ -295,7 +295,7 @@ def hunters_house():
         hung('trophy', 'feather hanging', 's', 'A', .9, 1.6, 'the wading bird that nearly got away'), hung('bows', 'cloak pegs', 's', 'A', .62, 1.5, 'bows and quivers'), hung('nets', 'woven panel', 'n', 'B', .35, 1.35, 'a net, mended and kept'),
         t('mat', RUG, 'dressing', {'at': 'third-bed', 'side': 'front', 'gap': .02}, 'shared by all three'),
         hung('book-shelf', 'wall shelf', 's', 'A', .42, 1.55, 'by the bows, over the table where they are strung', 'store', user=me), goods('archery', 'book-shelf', 'household', me, 'few', 'a book on archery, a feather in it to mark the place'),
-        goods('knives', 'flesh', 'tools', me, 'full', 'knives, pegs and a fresh skin'), goods('meal', 'table', 'kitchen', me, 'some', 'roast fowl and a jug'), goods('snares', 'ledge-1', 'tools', me, 'some', 'cord and pegs, for snares')],
+        goods('knives', 'flesh', 'tools', me, 'full', 'knives, pegs and a fresh skin'), goods('meal', 'table', 'kitchen', me, 'some', 'roast fowl and a jug'), goods('snares', 'ledge-1', 'tools', me, 'some', 'cord and pegs, half tied')],
         left_free=[free('drain-side', 'fleshing-stand', 'a carcass is laid out by the drain')])
 
 
@@ -358,7 +358,7 @@ def mason_west():
         on('deeds', CHEST, 'e', 'A', .6, 'the family\'s claim to the seam', 'container', owner=me, contents='stock', lock=3, must=True), on('templates', 'open shelf', 'e', 'A', .15, 'templates, fifty years of them', user=me, must=True),
         hung('guild-cloth', 'woven panel', 'n', 'A', .15, 1.45, 'the marks of the jobs they have finished'),
         dict(id='chisels', role='goods', put=dict(hung='n', **{'in': 'zone:A'}, along=.67, height=1.7), wide=.9, goods='tools', owner=me, amount='some', why='chisels by width, by the lamp'),
-        dict(id='saws', role='goods', put=dict(hung='w', **{'in': 'zone:A'}, along=.35, height=1.7), wide=1.2, goods='tools', owner=me, amount='some', why='saws, lines and mallets over the lime and sand'),
+        dict(id='saws', role='goods', put=dict(hung='w', **{'in': 'zone:A'}, along=.35, height=1.7), wide=1.2, goods='tools', owner=me, amount='some', why='saws, cord and mallets, over the block'),
         bed(1, me, 'the warm end'), bed(2, 'the mason\'s children', 'the room over the lane'),
         t('table', 'small table', 'table', {'against': 'n', 'in': 'zone:C', 'along': .45}, 'the family eats by the stair window', user=kin, must=True), seat('seat-1', 'table', 'front', me), seat('seat-3', 'table', 'right', kin),
         t('clothes', CHEST, 'container', {'against': 'w', 'in': 'zone:C', 'along': .62}, 'clothes and money', owner=kin, contents='household', lock=1, must=True), t('food', BARREL, 'container', {'against': 's', 'in': 'zone:C', 'along': .28}, 'meal', owner=kin, contents='food', lock=0),

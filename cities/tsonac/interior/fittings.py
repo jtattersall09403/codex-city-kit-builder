@@ -1021,6 +1021,79 @@ def sparpost(h=1.72):
     return p
 
 
+def paddles(n=4, seed=0):
+    """The raft's paddles, hung by their grips: broad leaf blades, each painted with its owner's marks and worn pale at the edge, a string of gourd floats beside them."""
+    p = Piece(f'Paddles-{n}-{seed}')
+    r = p.rng
+    paint = [(.62, .20, .13), (.16, .40, .35), (.80, .62, .30), (.90, .84, .70), (.20, .26, .36)]
+    W, z = .34 * n, 2.02
+    p.box('timber', -W / 2 - .06, -.05, z, W / 2 + .34, 0, z + .10, .012, 'Y')
+    for i in range(n):
+        x, L = -W / 2 + .17 + .34 * i, r.uniform(1.56, 1.76)
+        S.bent(p, [(x, -.03, z + .03), (x, -.12, z + .04), (x, -.14, z + .09)], .016, .011, 6)
+        with p.at(x, -.10, z + .06, ry=r.uniform(-.05, .05)):
+            S.crooked(p, (0, 0, .05), (0, 0, -L * .60), .019, .022, 7, .004)
+            S.crooked(p, (-.075, 0, .045), (.075, 0, .050), .020, .018, 7, .003)             # the grip across its head
+            zz = np.linspace(-L * .50, -L, 7)
+            half = np.array([.030, .080, .118, .128, .122, .092, .034])
+            t, a, b = np.array([.018, .017, .014, .012, .010, .009, .007]), paint[(i + seed) % 5], paint[(i + seed + 2) % 5]
+            tone = [np.array(q) for q in ((.80, .66, .50), a, a, b, a, a, (.95, .86, .70))]
+            for s in (-1, 1):                           # a blade ridged down the middle, both faces and no thickness to its edge
+                for j in (-1, 1):
+                    q = [[(j * half[k] * u, s * t[k] * (1 - u), zz[k]) for u in (0, 1)] for k in range(7)]
+                    for k in range(6):
+                        f = [q[k][0], q[k][1], q[k + 1][1], q[k + 1][0]]
+                        c = [tone[k], tone[k] * .75, tone[k + 1] * .75, tone[k + 1]]
+                        uv = [(.1 + .3 * e, .2 + .09 * v) for v, e in ((k, 0), (k, .3), (k + 1, .3), (k + 1, 0))]
+                        o = 1 if s * j > 0 else -1
+                        p.face('plaster', f[::o], uv=uv[::o], tint=np.array(c[::o]))
+            for k in range(3):
+                S.ring(p, (0, 0, -L * .46 - .022 * k), (1, 0, 0), (0, 1, 0), .023, .013, .008, 7, RED if k == 1 else (1, .95, .84))
+    for i in range(4):                                  # floats: gourds on a cord, the lowest the largest
+        x, zz, g = W / 2 + .20 + .02 * (-1) ** i, z - .16 - .235 * i, .070 + .010 * i
+        S.bent(p, [(x, -.055, zz + .17), (x, -.11, zz)], .007, .007, 4, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+        with p.at(x, -.11, zz):
+            p.lathe('bits', [(0, -g), (g * .8, -g * .72), (g, -g * .1), (g * .74, g * .62), (g * .32, g * 1.0), (g * .26, g * 1.35), (0, g * 1.4)], n=9, uv0=(.03, .04), w=.2, tint=((.86, .62, .34), (.78, .70, .46))[i % 2])
+    p.solid(-W / 2 - .06, -.16, .35, W / 2 + .34, 0, z + .1)
+    return p
+
+
+def bellows():
+    """A pair of forge bellows brought home to be mended: two leaf boards with the hide gathered between them, one seam laced afresh, the clay nose off and lying by."""
+    p = Piece('Bellows-1')
+    r = p.rng
+    n, H = 14, 1.18
+    leaf = np.array([(.17 * sin(2 * pi * i / n) * (1.0 + .45 * cos(2 * pi * i / n + pi) + .12), H * (.5 - .5 * cos(2 * pi * i / n + pi))) for i in range(n)])      # broad at the foot, narrow at the nose
+    leaf[:, 0] *= 1.5
+    with p.at(0, -.36, .03, rx=-.21):
+        for y, s in ((-.16, 1), (.10, -1)):              # the boards, a handle to the front one
+            f = [(x, y, z) for x, z in leaf]
+            b = [(x, y + s * .028, z) for x, z in leaf]
+            p.face('timber', (f if s > 0 else f[::-1]), uv=[(x, z) for x, z in (leaf if s > 0 else leaf[::-1])], tint=(.86, .68, .52))
+            for i in range(n):
+                q = [f[i], b[i], b[(i + 1) % n], f[(i + 1) % n]]
+                p.face('timber', q if s > 0 else q[::-1], uv=[(0, 0), (.03, 0), (.03, .1), (0, .1)], tint=(.60, .46, .36))
+        ys = (-.132, -.09, -.045, 0., .045, .072)
+        w = (1., .90, 1.03, .88, 1.02, 1.)               # hide in folds between them
+        rows = [[(leaf[j % n][0] * w[i], y, H / 2 + (leaf[j % n][1] - H / 2) * w[i]) for j in range(n + 1)] for i, y in enumerate(ys)]
+        c = [[np.array((.62, .36, .22)) * (1.05 if i % 2 == 0 else .55) * (.9 + .1 * sin(3 * j)) for j in range(n + 1)] for i in range(len(ys))]
+        S.grid(p, 'soft', np.array(rows), lambda i, j: S.cell('skin', .32 + .36 * (j % 7) / 6, .32 + .07 * i), np.array(c), about=(0, 0, H / 2))
+        for i in range(0, n, 1):                        # nails round the edge
+            x, z = leaf[i] * (.90, 1) + (0, (H / 2 - leaf[i][1]) * .08)
+            with p.at(x, -.160, z, rx=pi / 2):
+                p.lathe('bits', [(.013, 0), (.010, .008), (0, .010)], n=5, **BRONZE)
+        S.crooked(p, (0, -.17, .16), (0, -.24, -.02), .024, .020, 6, .004)
+        S.crooked(p, (-.012, -.19, .60), (.010, -.19, .22), .020, .018, 6, .004)
+        S.lash(p, (0, -.172, .56), (0, 0, 1), (1, 0, 0), .024, .03, tail=.14)
+        for k in range(4):
+            S.ring(p, (0, -.03, H + .012 + .02 * k), (1, 0, 0), (0, 1, 0), .050 - .003 * k, .050 - .003 * k, .011, 8, (1, .93, .80))
+        S.bent(p, [(0, -.03, H - .05), (0, -.03, H + .19)], .036, .026, 7)
+    with p.at(.42, -.34, .055, ry=pi / 2, a=.5):
+        p.lathe('bits', [(.030, -.13), (.055, -.12), (.050, .02), (.030, .14), (.018, .14), (.016, .05)], n=9, **CLAY)
+    p.solid(-.30, -.52, 0, .30, -.02, 1.2)
+    return p
+
+
 def drum(r0=.36):
     """The watch's drum: a hollowed log with skin over its mouth, laced down in zigzag and slung in a frame at the height of a person's chest, two beaters by it."""
     p = Piece(f'Drum-{int(r0 * 100)}')
@@ -1096,4 +1169,4 @@ def herbrack(w=1.5, seed=0):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, sparpost, herbrack)}
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, paddles, bellows, sparpost, herbrack)}

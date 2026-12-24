@@ -19,7 +19,7 @@
   {"id": "charcoal", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "water", "to": "left"}, "why": "forge charcoal", "pose": [0.295, 3.652, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.63}, "why": "for the oven", "pose": [0.318, 2.916, 0.0, 1.5708], "form": "ware:SplitLogs"},
   {"id": "oil-jar", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.63}, "why": "quenching oil", "pose": [2.479, 0.369, 0.0, 3.1416], "form": "ware:OilJar"},
-  {"id": "iron", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 1}, "why": "bar ends", "pose": [6.045, 4.267, 0.0, 0.0], "form": "ware:OpenCrate"},
+  {"id": "iron", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 1}, "why": "bar ends", "pose": [6.056, 4.267, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "tongs", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "tongs, too hot to bring near a bed", "pose": [4.744, 0.222, 0.965, 3.1416], "form": "ware:CloakRail"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.75, "height": 1.8}, "why": "the smith laughs at it and leaves it up", "pose": [5.269, 4.491, 1.464, 0.0], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "food", "where": [0.5, 0.85]}, "why": "dried fish", "pose": [5.92, 0.687, 2.274, 0.0], "form": "ware:HungBasket"},
