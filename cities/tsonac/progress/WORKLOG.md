@@ -10,6 +10,8 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 - **Draws:** awning cloth, window lattice and lantern panes share one sheet (`kits/core/lite/strip.py`). The houses went from 11 sheets to 9. Two houses with hides on them still have 10, because no sheet with cut-out pictures has room for the hides.
 - **Looked at and left:** the slits of light in the quay's awning are the preview's; rays found no hole in the cloth. The masons' lane's footbridge and the temple's plain back wall stay, because neither is on the main street, the quay or the temple steps.
 
+**The cold reading of the gallery, 24 December:** 23 pictures, every one read; 19 read good and none broken. Cured since the sitting: water and a clear sun disc at the fountain, woven screens and reed sheaves with real forms, a kerb with two ring stones along the quay, stones in the garden beds. Four pictures read basic for what the game brings itself: soil, grass, plants and the Hist tree. The guards are `tests/test_tsonac_*.py` (triangles by model and by square, every space dressed, doors of one sheet).
+
 **Left at 90**, not cured now:
 
 - One flagstone sheet covers every street and court, and the wall stone varies little.

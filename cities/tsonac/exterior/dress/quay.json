@@ -1,7 +1,7 @@
 {"spots": [
   {"id": "raft-seat-spot", "at": [50.1, -7.4], "looks": "w", "size": [0.7, 0.7]},
-  {"id": "wash-stone-spot", "at": [50.35, -1.2], "looks": "w", "size": [1.0, 1.0]},
-  {"id": "wash-rack-spot", "at": [50.3, -14.6], "looks": "w", "size": [2.5, 0.95]},
+  {"id": "wash-stone-spot", "at": [50.1, -1.2], "looks": "w", "size": [1.0, 1.0]},
+  {"id": "wash-rack-spot", "at": [50.12, -14.6], "looks": "w", "size": [2.5, 0.95]},
   {"id": "passengers", "at": [41.3, -5.85], "looks": "s", "size": [3.95, 3.35]},
   {"id": "fish-ledge-spot", "at": [44.3, -21.7], "looks": "e", "size": [1.85, 0.62]},
   {"id": "sort-1", "at": [46.1, 0.4], "looks": "s", "size": [0.8, 0.8]},

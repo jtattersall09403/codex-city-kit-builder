@@ -492,22 +492,28 @@ def reeds(m, k=0):
         p, t = V(.42 * cos(a), .34 * sin(a), 0), V(.09 * cos(a), .07 * sin(a), 1.62 + m.r.uniform(-.1, .1))
         d = t - p; L = np.linalg.norm(d); d /= L
         s = np.cross(d, Z); s /= np.linalg.norm(s); u = np.cross(s, d)
-        rings = [(0, .15), (.38, .10), (.45, .105), (1., .17)]
+        rings = [(0, .165), (.14, .115), (.33, .13), (.46, .100), (.60, .128), (.96, .175)]        # drawn in where the two ties are
+        N, bow, fat = 7, m.r.uniform(-.05, .05), [m.r.uniform(.88, 1.10) for _ in range(7)]
+        at = lambda h, e, q, r: p + d * L * h + s * bow * 4 * h * (1 - h) + e * r * fat[q % 7]
         c = np.array((1.0, .97, .84)) * m.r.uniform(.75, 1.05)
         U0 = m.r.random()
         for (h0, r0), (h1, r1) in zip(rings, rings[1:]):
-            for q in range(6):
-                b0, b1 = 2 * pi * q / 6, 2 * pi * (q + 1) / 6
+            for q in range(N):
+                b0, b1 = 2 * pi * q / N, 2 * pi * (q + 1) / N
                 e = [s * cos(b) + u * sin(b) for b in (b0, b1)]
-                out_(m, [p + d * L * h0 + e[0] * r0, p + d * L * h0 + e[1] * r0, p + d * L * h1 + e[1] * r1, p + d * L * h1 + e[0] * r1],
-                       [(U0 + h0 * L / 2, v0 + (v1 - v0) * q / 6), (U0 + h0 * L / 2, v0 + (v1 - v0) * (q + 1) / 6), (U0 + h1 * L / 2, v0 + (v1 - v0) * (q + 1) / 6), (U0 + h1 * L / 2, v0 + (v1 - v0) * q / 6)], [e[0], e[1], e[1], e[0]], c * (.7 + .3 * h1))
-        rag = [p + d * (L * (1 + m.r.uniform(-.03, .06))) + (s * cos(2 * pi * q / 6) + u * sin(2 * pi * q / 6)) * .17 for q in range(6)]
-        out_(m, rag, [(.1 * q, v0 + (v1 - v0) * (q % 2)) for q in range(6)], d, c * .8)
-        rope(m, p + d * L * .415, np.stack((s, -u, d), 1), .105, 0, 4, 8)
+                out_(m, [at(h0, e[0], q, r0), at(h0, e[1], q + 1, r0), at(h1, e[1], q + 1, r1), at(h1, e[0], q, r1)],
+                       [(U0 + h0 * L * .85, v0 + (v1 - v0) * q / N), (U0 + h0 * L * .85, v0 + (v1 - v0) * (q + 1) / N), (U0 + h1 * L * .85, v0 + (v1 - v0) * (q + 1) / N), (U0 + h1 * L * .85, v0 + (v1 - v0) * q / N)], [e[0], e[1], e[1], e[0]], c * (.7 + .3 * h1))
+        tip = p + d * L * .985
+        for q in range(N):                               # the cut ends: a low, uneven crown, never a lid
+            e0, e1 = (s * cos(2 * pi * w / N) + u * sin(2 * pi * w / N) for w in (q, q + 1))
+            v = v0 + (v1 - v0) * (.15 + .6 * m.r.random())
+            out_(m, [at(.96, e0, q, .175), at(.96, e1, q + 1, .175), tip], [(U0 + .16 * q, v), (U0 + .16 * q, v + .03), (U0 + .16 * q + .13, v + .015)], d, c * m.r.uniform(.42, .62))
+        rope(m, p + d * L * .455 + s * bow, np.stack((s, -u, d), 1), .112, 0, 2, 8)
+        rope(m, p + d * L * .14 + s * bow * .48, np.stack((s, -u, d), 1), .126, 0, 1, 8)
         for q in range(16):                              # loose heads and feet, no two of a length
             b, top_ = m.r.uniform(0, 2 * pi), q < 13
             e, R_ = s * cos(b) + u * sin(b), .15 if top_ else .14
-            o = p + d * L * (.93 if top_ else .10) + e * R_ * m.r.uniform(.75, 1.02)
+            o = p + d * L * (.94 if top_ else .10) + e * R_ * m.r.uniform(.25 if q % 2 and top_ else .8, 1.04)
             g = d * (m.r.uniform(.09, .27) if top_ else -m.r.uniform(.08, .12)) + e * m.r.uniform(.01, .07)
             w_ = np.cross(d, e) * m.r.uniform(.018, .032)
             t_ = [(.1 * q, v0 + .01), (.1 * q, v0 + .05), (.1 * q + .12, v0 + .03)]

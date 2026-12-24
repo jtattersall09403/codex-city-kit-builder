@@ -1,7 +1,7 @@
 {
- "from": "0da6d7544f1b28fe1a78b5777b9d285d",
+ "from": "a3862e325525c1511fee667ad6e7117c",
  "space": "quay",
- "faults": 3,
+ "faults": 0,
  "in_refs": [
   "raft-seat",
   "sap-ledge",
@@ -211,7 +211,7 @@
    ],
    "why": "cloth is beaten here and rinsed over the edge",
    "pose": [
-    9.21,
+    8.96,
     8.4,
     0.0,
     4.7124
@@ -231,7 +231,7 @@
    ],
    "why": "it dries in the wind off the water",
    "pose": [
-    9.16,
+    8.98,
     -5.0,
     0.0,
     4.7124
@@ -283,8 +283,8 @@
    "owner": "the raft crews",
    "why": "for mending the raft's roof",
    "pose": [
-    3.655,
-    -15.383,
+    3.688,
+    -15.508,
     0.0,
     3.1416
    ],

@@ -1354,10 +1354,18 @@ def bed_stones(m, g, z):
         if inner.is_empty:
             continue
         ring = max(getattr(inner, 'geoms', [inner]), key=lambda k: k.area).exterior
-        for _ in range(min(16, int(3 + q.area * .9))):
+        for _ in range(min(7, int(q.area * .06)) if q.area > 20 else 0):
             p = ring.interpolate(m.r.random(), normalized=True)
-            w = m.r.choice((.12, .16, .22, .30))
-            m.block('trim', (p.x + m.r.uniform(-.06, .06), p.y + m.r.uniform(-.06, .06), z - .06), axes(m.r.uniform(0, 3)), (w, w * .75, w * .45 + .06), STONE2, .03, .04, 'd', taper=.05, rgb=np.array((.78, .82, .66)) * m.r.uniform(.7, 1.1))
+            w = m.r.choice((.16, .22, .30, .38))
+            m.block('trim', (p.x + m.r.uniform(-.06, .06), p.y + m.r.uniform(-.06, .06), z - .06), axes(m.r.uniform(0, 3)), (w, w * .75, w * .45 + .06), STONE2, 0, .04, 'd', taper=.05, rgb=np.array((.78, .82, .66)) * m.r.uniform(.7, 1.1))
+        if q.area > 45:                     # a garden: whoever tends it steps over the soil on worn slabs, from one long side to the other
+            x0, y0, x1, y1 = q.bounds
+            a, b = (np.array((x0 + .2, y0 + .30 * (y1 - y0))), np.array((x1 - .2, y0 + .62 * (y1 - y0)))) if x1 - x0 > y1 - y0 else (np.array((x0 + .34 * (x1 - x0), y0 + .2)), np.array((x0 + .66 * (x1 - x0), y1 - .2)))
+            n = int(np.linalg.norm(b - a) / .72)
+            for i in range(n):
+                p = a + (b - a) * (i + .5) / n + m.r.uniform(-.09, .09)
+                if q.contains(Point(p).buffer(.32)):
+                    m.block('trim', (*p, z - .09), axes(m.r.uniform(-.5, .5)), (m.r.uniform(.52, .68), m.r.uniform(.44, .56), .12), CAP, 0, .02, 'd', taper=.02, rgb=np.array((.92, .94, .84)) * m.r.uniform(.85, 1.05))
     m.r = r
 
 
@@ -1369,20 +1377,20 @@ def kerb(m, X, posts):
     for a, b in gaps + [(end, end)]:
         a = min(a, end)
         while a - y > .3:
-            L = m.r.uniform(.95, 1.75)
-            L = a - y if a - y - L < .55 else L
+            L = m.r.uniform(1.9, 2.9)
+            L = a - y if a - y - L < .8 else L
             if m.r.random() > .07:
                 h = m.r.uniform(.13, .19)
                 m.block('trim', (X - .27 + m.r.uniform(-.02, .02), y + L / 2, T.Q - .05), axes(pi / 2 + m.r.uniform(-.008, .008)), (L - .03, .46, h + .05), CAP, .05, .02, 'd', taper=.04, rgb=np.array((1, .97, .92)) * m.r.uniform(.82, 1.02))
             y += L
         y = max(y, b)
     m.hit((X - .27, -4., T.Q + .05), (.46, 7.2, .2))
-    for y in (-15.6, -5.6, 3.6, 8.2):          # a ring stone behind the edge: where a line is made fast that a post will not hold
+    for y in (-16.9, 9.0):          # a ring stone behind the edge: where a line is made fast that a post will not hold
         m.block('trim', (X - 1.15, y, T.Q - .04), axes(m.r.uniform(-.1, .1)), (.62, .62, .17), STONE1, .06, .02, 'd', taper=.06)
         if not m.lod:
             g = Lite()
-            a = np.linspace(0, 2 * pi, 11)
-            craft.rope(g, [np.array((X - 1.15 + .17 * cos(t), y + .17 * sin(t), T.Q + .15 + .015 * sin(3 * t))) for t in a], .030, *ROPE, sides=5, tail=False)
+            a = np.linspace(0, 2 * pi, 7)
+            craft.rope(g, [np.array((X - 1.15 + .17 * cos(t), y + .17 * sin(t), T.Q + .15 + .015 * sin(3 * t))) for t in a], .030, *ROPE, sides=3, tail=False)
             m.take(g)
     m.r = r
 
@@ -1413,7 +1421,7 @@ def quay(city):
         for z in (T.Q - .34, .42):
             K.pole(m, (X + .30, y0 + .3, z), (X + .30, y1 - .3, z + m.r.uniform(-.04, .04)), .13, 6, cap=True)
         if not city.lod:
-            craft.rope(g, craft.sag((X + .36, y0, T.Q + .72), (X + .36, y1, T.Q + .72), .42, 8), .038, *ROPE, sides=5, tail=False)
+            craft.rope(g, craft.sag((X + .36, y0, T.Q + .72), (X + .36, y1, T.Q + .72), .42, 7), .038, *ROPE, sides=4, tail=False)
     m.take(g)
     kerb(m, X, posts)
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
