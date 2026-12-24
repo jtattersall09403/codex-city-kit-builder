@@ -35,7 +35,7 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 
 ## Left at 90
 
-- Three places that sell have no counter with a side for the buyer, because none fits with a way past it: Archive (over the desk), Home29 (12 square metres and a stair) and HomeUpperGateHerbDryer (off the drying rack). SmithyShop sells from its rail and its armour bench.
+- Three places that sell have no counter with a side for the buyer, because none fits with a way past it: Archive (over the desk), Home29 (12 square metres and a stair) and HomeUpperGateHerbDryer (off the drying rack). SmithyShop sells from the rail and the wall of blades.
 - Wall candle, table candle, peg shelf, narrow bed, small chest and tapestry are each in about half the rooms.
 - The four boat rooms have 7 to 17 kinds of thing. More would close the way through them.
 - Two cask pieces, the candle frame and the drawer cabinet are 3,016 to 3,360 triangles, over the 2,500 we aim at.
