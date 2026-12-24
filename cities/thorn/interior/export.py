@@ -94,7 +94,7 @@ def job(k):
 
 def main(want):
     t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
-    with Pool(4) as p:
+    with Pool(4, maxtasksperchild=5) as p:
         bank.update(p.map(furniture_model, furniture.MADE))
         for k, row, P, F in p.imap_unordered(job, ks):
             rows[k] = row; placed[k] = P

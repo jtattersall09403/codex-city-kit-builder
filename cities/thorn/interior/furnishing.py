@@ -26,6 +26,11 @@ import trades as T
 SAX, DUN, MIX = 'Saxhleel', 'Dunmer', 'Saxhleel and Dunmer'
 
 
+# What each building is, in the words the check counts fullness by; every other one is a home.
+KIND = dict(shop='ResinShop ResinShopReturn1 ConclaveOne Votives TwoLanterns', store='HideStore GuildGranary MothArms MothBond', hall='ThornPalace MerchantHall', office='StoneMarket Ulvarys TollClerk TollClerkReturn1 Vicecanons', guard='OldKeep OldKeepReturn1 MothBarracks', temple='SaintRoris Nine', works='WestForge', inn='DockTavern', hold='SaltriceQueen')
+def kind(rec): b = rec['shell'].split('.')[0]; return next((k for k, v in KIND.items() if b in v.split()), 'home')
+
+
 class Plan:
     """The rows of one interior, each with the places it may take, best first."""
 
@@ -43,8 +48,8 @@ class Plan:
         self.rows.append(dict(row=dict(id=i, piece=ps[0], role=role, put=None, why=why, **{a: b for a, b in f.items() if b is not None}, **(dict(must=True) if must else {})), alts=[(p, w) for p in ps for w in puts], room=self.room, spot=self.cur if any(w.get('fills') == self.cur or w.get('hung') == f'{self.cur}-wall' for w in puts) and self.cur not in self.taken else None)); self.taken.add(self.rows[-1]['spot'])
         return i
 
-    def goods(self, on, kind, owner, amount, why, k='goods'):
-        self.rows.append(dict(row=dict(id=self.id(k), role='goods', put={'on': on}, goods=kind, owner=owner, amount=amount, why=why, **({'serves': self.serves} if self.serves else {})), alts=None, room=self.room))
+    def goods(self, on, kind, owner, amount, why, k='goods'):          # arms are the tools of whoever fights: `of` says which
+        self.rows.append(dict(row=dict(id=self.id(k), role='goods', put={'on': on}, **({'goods': 'tools', 'of': 'arms'} if kind == 'arms' else {'goods': kind}), owner=owner, amount=amount, why=why, **({'serves': self.serves} if self.serves else {})), alts=None, room=self.room))
 
     def leave(self, at, why): self.free.append(dict(id=self.id('free'), at=at, why=why))
 
@@ -185,14 +190,17 @@ def counter(p, q):
     p.goods(q['id'], *p.h.counter(p, q)); p.leave(q['id'], 'whoever buys or asks stands here')
 
 
-def rack(p, q): i = p.add('rack', 'long shelf', 'store', p.spot(q), 'spears and bows laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order'); p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch')
+def rack(p, q): i = p.add('rack', 'long shelf', 'store', p.spot(q), 'spears and bows laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order'); p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch'); p.add('arms', 'weapon rack', 'store', p.cards(), 'what is issued first when the bell goes'); p.add('mail', ['armour stand', 'shield stand'], 'store', p.cards(), 'the coat of whoever is on duty')
 def bins(p, q): p.goods(q['id'], 'for sale', p.folk, 'full', 'saltrice, loose in the bin')
 def offer(p, q): p.goods(q['id'], 'offerings', p.folk, 'few', p.h.shrine(q))
 def bare(p, q): p.h.hanging(p, q)
 def clear(p, q): p.leave(q['id'], q.get('note') or {'guard post': 'a guard stands here', 'open hearth': 'the household sits round it'}.get(q['role'], 'kept clear for its use'))
 def rugged(p, q): p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'sewn'], 'soft floor for the children'); clear(p, q)
 def pew(p, q): p.add('pew', 'back bench', 'seat', [{'fills': q['id']}], 'faces the first shrine', must=True, user='worshippers', serves=p.serves)
-def game(what): return lambda p, q: (p.wants.append(f"{what}, usable, for {q['id']}"), p.leave(q['id'], f'{what} stands here: the game\'s own usable piece, not yet in the table'))
+def game(what, piece=None, by='the smith'):
+    """A usable piece the game holds; where none is held yet its spot is kept and the piece is asked for."""
+    if piece is None: return lambda p, q: (p.wants.append(f"{what}, usable, for {q['id']}"), p.leave(q['id'], f'{what} stands here: the game\'s own usable piece, not yet in the table'))
+    return lambda p, q: p.add(piece.replace(' ', '-'), piece, 'station', [{'fills': q['id']}, {'middle': q['id'], 'faces': 's'}]+p.cards(), q.get('note') or f'{what} for the day\'s work', must=True, user=by, serves=p.serves)
 
 
 def broker(p, q): long(p, q, 4, q.get('note') or 'samples are poured out and priced here', goods=('for sale', 'some', 'samples of cloth, rice and dye'))
@@ -213,7 +221,7 @@ ORDER = {'berth': 0, 'watch bunk': 0, 'chest': 1, 'table': 2, 'desk': 2, 'hearth
 ROLE = {'berth': bed, 'chest': chest, 'stores': stores, 'dresser': dresser, 'table': table, 'reading table': table, 'pegs': pegs, 'wall shelf': wallshelf, 'kitchen bench': workside, 'desk': desk, 'hearth': fire, 'open hearth': fire, 'counter': counter, 'receiving bench': counter,
         'receiving counter': counter, "factor's bench": counter, 'arms rack': rack, 'household niche': offer, 'ancestor niche': offer, 'shrine': offer, 'altar': offer, 'bare wall': bare, 'stack': stack, 'sack stack': stack, 'hide stack': stack, 'play floor': rugged, 'work floor': clear, 'drill floor': clear, 'robing floor': clear,
         'open floor for receptions': clear, 'open floor between claimants': clear, 'open hold floor': clear, 'guard post': clear, 'lookout': clear, 'hiding spot': clear, 'quiet way out': clear, 'public balance': clear, 'pew': pew, 'grain bin': bins, "brokers' table": broker, 'private table': broker, 'mess table': mess, "guards' table": mess, 'refectory table': mess,
-        'dining table': mess, 'map table': maps, 'quiet corner': quiet, 'pitch': pitch, 'strongbox': chest, 'anvil': game('an anvil'), 'grindstone': game('a grindstone'), 'armour workbench': game('an armour workbench'), 'enchanting table': game('an enchanting table'), 'loom': T.loom}
+        'dining table': mess, 'map table': maps, 'quiet corner': quiet, 'pitch': pitch, 'strongbox': chest, 'anvil': game('an anvil', 'anvil'), 'grindstone': game('a grindstone', 'grindstone'), 'armour workbench': game('an armour workbench', 'armour bench'), 'enchanting table': game('an enchanting table'), 'loom': T.loom}
 
 
 # ------------------------------------------------------------------------------------------- the places taken
@@ -261,6 +269,10 @@ class Fit:
             zs = np.arange(a+.03, max(b-.02, a+.04), .1); zs = zs[(zs < t.hi-.35) | (t.t.piece['kind'] != 'over')]; zs = zs[(zs > t.lo+.12) | (on not in self.room.parts)]
             if len(zs) and self.w.inside(np.array([[x, y, z] for x, y in xy for z in zs]), .005).any(): return 'the building is in it'
         kind = t.t.piece['kind']
+        if kind not in ('station', 'hearth') and not (on or '').startswith('light'):          # the check's own flames
+            for f in self.rec.get('fires') or []:
+                x, y, z = f['at']; c = Point(x, y); r = .22 if f['kind'] == 'candle' else f.get('width', .6)/2+.15; q = Point((f.get('light_at') or f['at'])[:2]); g = LineString([c, q]).buffer(r) if c.distance(q) > .01 else c.buffer(r)
+                if any(b > z-.02 and a < z+(.55 if f['kind'] == 'candle' else 1.1) and p.intersects(g) for a, b, p in t.layers): return f"in the flame of {f['id']}"
         if on is None and kind not in ('hung', 'over'):
             xy = C.cells(t.layers[0][2]); down = self.w.cast(np.column_stack((xy, np.full(len(xy), t.lo+.2))), [0, 0, -1])
             if (np.abs(down-.2) > .03).mean() > .1: return 'no level floor under it'
@@ -326,7 +338,7 @@ class Floors(C.Floors):
     def __init__(self, room, spots, meant=()):
         K = self.keep
         if 'bare' not in K: super().__init__(room, spots); K['bare'] = {a: getattr(self, a) for a in ('lo', 'z', 'bare')}
-        self.__dict__.update(K['bare']); self.spots, self.seen = spots, {}
+        self.__dict__.update(K['bare']); self.world, self.rises, self.spots, self.seen = room.world, K.setdefault('rises', {}), spots, {}
         self.first = [w[:1]+b[1:] for w, b in zip(self.maps(meant), self.maps(()))]; self.home = [self.start(i, self.first[i]) for i in range(len(self.z))]; Floors.last = self; self.narrow = sorted(set().union(*(g for i, m in enumerate(self.maps(())) for g in self.start(i, m)[0]))-set().union(*(g for h in self.home for g in h[0])))
 
     def at(self, lab, p, r=.45):
@@ -402,7 +414,7 @@ def settle(rec, plan, solids, tris):
     base = rec; pieces = C.table()['pieces']; world = World(tris, solids) if tris is not None else U.Boxes(solids); first = {e['row']['id']: 0 for e in plan.rows}; need = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; Floors.keep.clear(); Room.keep.clear()
     from furnish.reach import Used; reach = Used(base, solids); T = lambda room, rows: [room.things[r['id']] for r in rows if r['id'] in room.things]
 
-    seen = [0]
+    seen = {}
     def run(first, rounds=80):
         first = dict(first); out = {}; rec = base
         for turn in range(rounds):
@@ -416,7 +428,7 @@ def settle(rec, plan, solids, tris):
                     if t: first[i] = n; rows.append(r); break
                 else: first[i] = len(e['alts']); out[i] = why.get(i) or out.get(i, 'shut a way')
             have = {r['id'] for r in rows}; parts = set(F.room.parts); keep = lambda r: r['role'] != 'goods' or r['put']['on'] in have or r['put']['on'] in parts and r['put']['on'] not in first
-            rows = [r for r in rows if keep(r)]; f = dict(room=base['shell'], about=plan.h.about, table=C.table()['digest'], things=rows, left_free=[q for q in plan.free if q['at'] in parts])
+            rows = [r for r in rows if keep(r)]; f = dict(room=base['shell'], kind=kind(base), about=plan.h.about, table=C.table()['digest'], things=rows, left_free=[q for q in plan.free if q['at'] in parts])
             rec = adopt(base, plan, F.room.things)
             beds = {e['row']['id']: e['spot'] for e in plan.rows if e['row']['role'] == 'bed'}
             for r in rows:
@@ -432,7 +444,7 @@ def settle(rec, plan, solids, tris):
                 if hit: moved.add(max(hit, key=order.get))
             if not moved:          # the room as a person walks it: what shuts anybody out from a bed, a seat or a work place moves on
                 bad, by = reach.culprit(T(room, rows)); a = len(next((e['alts'] for e in plan.rows if e['row']['id'] == by), None) or ())
-                if bad and by in first and first[by] < a: moved.add(by); seen[0] += 1
+                if bad and by in first and first[by] < a: moved.add(by); seen.setdefault(by, set()).update(bad)
             if not moved: break
             for i in moved: first[i] += 1
         return rec, f, faults, room, {i: w for i, w in out.items() if i not in have}, first, F
@@ -455,7 +467,7 @@ def settle(rec, plan, solids, tris):
         C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free'], reach); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
         bad, by = reach.culprit(T(room, rows)); faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
-    out = dict(out); plan.moved = seen[0]; return rec, f, faults, room, out
+    out = dict(out); plan.moved = {i: sorted(b) for i, b in seen.items() if i in room.things}; return rec, f, faults, room, out
 
 
 def later(words): return any(w in words for w in ('wall is blank', 'it is bare', 'dark at night'))          # what the last pass sees to
@@ -477,6 +489,7 @@ def job(a):
     text = '{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'
     path.write_text(text); (WORK/k/'furnish.json').write_text(text); (WORK/k/'Review').mkdir(parents=True, exist_ok=True); C.plan(room, rec, WORK/k/"Review/plan.png", 110)
     lost = [i for i in out if next(e for e in p.rows if e['row']['id'] == i)['row'].get('must')]
+    (WORK/k/'moved.json').write_text(json.dumps(p.moved))          # what was moved because it shut somebody out, and from what
     res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res)); return k, *res, time.time()-t
 
 
@@ -498,7 +511,7 @@ def main(want):
             for i, w in faults: print(k, i, w)
         print(len(R), 'interiors asked again', sum(bool(f) for _, f in R), 'with a fault'); return sum(len(f) for _, f in R)
     t = time.time(); ks = want or sorted(p.stem for p in ROOMS.glob('*.json'))
-    with Pool(4) as p: R = list(p.imap_unordered(job, [(k, bool(want)) for k in ks]))
+    with Pool(4, maxtasksperchild=6) as p: R = list(p.imap_unordered(job, [(k, bool(want)) for k in ks]))
     for k, n, faults, out, lost, s in sorted(R):
         if want or faults or lost: print(k, n, 'things', len(faults), 'faults', f'{s:.0f} s', *[f'\n   {i}: {w}' for i, w in faults], *[f'\n   without {i}{" (must)" if i in lost else ""}: {w}' for i, w in out.items() if want or i in lost])
     print(len(R), 'interiors', sum(r[1] for r in R), 'things', sum(len(r[2]) for r in R), 'faults', sum(len(r[3]) for r in R), 'left out', sum(len(r[4]) for r in R), 'of them needed', f'{time.time()-t:.0f} s'); return sum(len(r[2])+len(r[4]) for r in R)

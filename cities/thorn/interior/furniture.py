@@ -432,6 +432,12 @@ def _(m):
     h, n = .44, 12; woven(m, (0, 0, 0), [(.178, .0), (.192, .03), (.186, .12), (.170, .23), (.176, .35), (.192, .415), (.186, .435), (.03, .445), (0, .446)], n); coil(m, (0, 0, 0), .186, .012, .013, n)
     P, U, C, N = (np.concatenate([q[i] for q in m.parts['joiner']]) for i in range(4)); mid = P.mean(1); keep = ~((np.abs(np.arctan2(mid[:, 0], -mid[:, 1])) < math.tau/n) & (mid[:, 2] > .10) & (mid[:, 2] < .27)); m.parts['joiner'] = [(P[keep], U[keep], C[keep], N[keep])]
     m.lathe('joiner', (0, 0, 0), [(.14, .02), (.14, .30)], 8, .12); m.parts['joiner'][-1] = tuple(x[:, ::-1]*(-1 if i == 3 else 1) for i, x in enumerate(m.parts['joiner'][-1])); form.path(m, 'joiner', [(-.095, -.150, .10), (-.095, -.146, .27), (.095, -.146, .27), (.095, -.150, .10), (-.095, -.150, .10)], .02, .012, JOIN['jlash'][:2], normal=(0, -1, 0))
+    prof = [(.186, .02), (.194, .035), (.189, .12), (.174, .23), (.180, .35), (.196, .415), (.190, .436)]
+    for i in range(8):          # split cane stitched over the coils, leaning as it climbs
+        A = [math.tau*(i+.5)/8+.55*z for _, z in prof]
+        form.path(m, 'joiner', [((q-.009)*math.cos(a), (q-.009)*math.sin(a), z) for (q, z), a in zip(prof, A)], .014, .006, JOIN['jlash'][:2], col=1.3, normal=[(math.cos(a), math.sin(a), 0) for a in A])
+    u0, v0, u1, v1 = PLAIT; t = np.linspace(0, math.tau, n+1); C = lambda q, z: [np.array([q*math.cos(a), q*math.sin(a), z]) for a in t]; uv = lambda q: [((u0+u1)/2+q*math.cos(a)*.7, (v0+v1)/2+q*math.sin(a)*.55) for a in t]
+    m.grid('weave', np.array([C(.150, .4475), C(.075, .4495), C(.001, .450)]), np.array([uv(.150), uv(.075), uv(.001)]), .95); [round_(m, p, q, .008, 4, 'cloth', (.55, .20, .16), ends=False) for R in (C(.153, .448),) for p, q in zip(R, R[1:])]
 
 
 @piece('reed shelf', 'open shelf', 'shelf', 'Saxhleel', MARSH, tops=[(.30, .42, .17), (.72, .42, .17), (1.12, .42, .17), (1.50, .42, .17)])
@@ -532,7 +538,16 @@ def _(m): trestle(m, 1.42, .84, .82)
 @piece('watch small table', 'small table', 'table', 'watch', WATCH, tops=[(.82, .44, .39)])
 def _(m): trestle(m, .94, .82, .82, seed=4)
 def plank_seat(m, w, d, h, ends):
-    boards(m, -w/2, w/2, -d/2, d/2, h-.042, h, 1 if d < .4 else 2, 0, .85, 'boards', ends=False)
+    N = max(3, round(w/.25)); X = np.linspace(-w/2, w/2, N+1); G = np.random.default_rng(int(w*100))          # two boards, each edge worn hollow where people sit, and battens under them
+    for k, (a, b) in enumerate(((-d/2, -.004), (.004, d/2))):
+        dip = lambda x: .007*math.exp(-((abs(x)-w*.24)/(w*.16))**2); jag = [G.uniform(-.004, .004) for _ in X]
+        for i in range(N):
+            x0, x1, e0, e1 = X[i], X[i+1], jag[i], jag[i+1]; y0, y1 = (a+e0+dip(x0), a+e1+dip(x1)) if k == 0 else (a, a); q0, q1 = (b, b) if k == 0 else (b+e0-dip(x0)*.5, b+e1-dip(x1)*.5); z0, z1 = h-dip(x0)*.8, h-dip(x1)*.8; f = [(x0+w)/1.3, (x1+w)/1.3]; g = .10+.31*k; c = .85+.05*k; W = d/2/1.3
+            m.quad('boards', (x0, y0+.007, z0), (x1, y1+.007, z1), (x1, q1-.003, z1), (x0, q0-.003, z0), [(g, f[0]), (g, f[1]), (g+W, f[1]), (g+W, f[0])], c); m.quad('boards', (x0, q0, h-.042), (x0, q0, z0-.005), (x1, q1, z1-.005), (x1, q1, h-.042), [(g, f[0]), (g+.03, f[0]), (g+.03, f[1]), (g, f[1])], c*.85)
+            m.quad('boards', (x0, y0, h-.042), (x1, y1, h-.042), (x1, y1, z1-.008), (x0, y0, z0-.008), [(g, f[0]), (g, f[1]), (g+.03, f[1]), (g+.03, f[0])], c*.92); m.quad('boards', (x0, y0, z0-.008), (x1, y1, z1-.008), (x1, y1+.007, z1), (x0, y0+.007, z0), [(g+.03, f[0]), (g+.03, f[1]), (g+.036, f[1]), (g+.036, f[0])], c*1.25)
+            m.quad('boards', (x0, q0, h-.042), (x1, q1, h-.042), (x1, y1, h-.042), (x0, y0, h-.042), [(g, f[0]), (g, f[1]), (g+W, f[1]), (g+W, f[0])], c*.6)
+        for x, s in ((-w/2, -1), (w/2, 1)): P = [(x, a, h-.042), (x, b, h-.042), (x, b, h-.003), (x, a, h-.003)]; m.quad('boards', *(P if s > 0 else P[::-1]), [(g, .02), (g+W, .02), (g+W, .05), (g, .05)], .7)
+    for x in ends: wood(m, x-.045, x+.045, -d/2+.03, d/2-.03, h-.066, h-.042, mat='boards', col=.72, skip='t', c=.004)
     for x in ends: E = [(-d/2+.02, 0), (-.05, 0), (-.035, .07), (0, .115), (.035, .07), (.05, 0), (d/2-.02, 0), (d/2-.05, h-.042), (-d/2+.05, h-.042)]; plate(m, E, (x, 0, 0), (0, 1, 0), (0, 0, 1), .042, 'boards', .8); wood(m, x-.018, x+.018, -.05, .05, h-.003, h+.0025, mat='boards', col=.6, skip='b', c=.001)
     a, b = ends[0], ends[-1]; wood(m, a-.055, b+.055, -.02, .02, h*.46, h*.46+.07, c=.006, **OAK); [wood(m, x+s*.034-.008, x+s*.034+.008, -.012, .012, h*.46-.025, h*.46+.095, c=.002, mat='boards', col=.62) for x, s in ((a, -1), (b, 1))]
 @piece('watch stool', 'stool', 'seat', 'watch', WATCH, front='+y', round=True)
@@ -704,7 +719,10 @@ def _(m):
 @piece('watch wall shelf', 'watch wall shelf', 'hung', 'watch', SH, tops=[(.30, .64, .105, .0)])
 def _(m):
     wood(m, -.66, .66, -.125, .135, .265, .30, mat='boards', col=.86)
-    for x in (-.44, .44): plate(m, [(.135, 0), (.09, 0), (.07, .12), (-.10, .23), (-.10, .265), (.135, .265)], (x, 0, 0), (0, 1, 0), (0, 0, 1), .042, 'boards', .78)
+    wood(m, -.64, .64, .112, .135, .165, .265, mat='boards', col=.74, skip='n', c=.006); wood(m, -.655, .655, -.135, -.122, .278, .318, mat='boards', col=.8, c=.004)          # a back rail pegged to the wall, a lip so nothing rolls off
+    for x in (-.44, .44):
+        wood(m, x-.03, x+.03, .10, .135, 0, .265, mat='boards', col=.78, c=.005); plate(m, [(.10, .02), (.10, .075), (-.075, .262), (-.105, .262), (-.105, .235)], (x, 0, 0), (0, 1, 0), (0, 0, 1), .036, 'boards', .78)
+        for z in (.05, .215): round_(m, (x, .11, z), (x, .092, z), .011, 6, 'bronze')
 
 
 # ---------------------------------------------------------------- stores: wood, clay and basket work, made in Thorn
@@ -808,7 +826,9 @@ def hang_over(m, x, w, z, L, c, n=11):
 # The game's raised beds are lain on at 0.47 to 0.65 m and its seats sat on at 0.42 to 0.46 (measured from its files by the furnishing side), and people are
 # drawn to those heights: a bed or seat of ours is set to them as it is built, the legs taking up the difference.
 LIE, SIT = (.50, .57, .52), (.42, .46, .45)
-def surface(m, x, y):
+def surface(m, x, y):          # the highest of a hand's breadth, so a gap between two boards is not taken for the seat
+    return max(under(m, x, y+d) for d in (-.03, 0., .03))
+def under(m, x, y):
     """How high the piece stands over one point: what a person lies or sits on."""
     T = np.concatenate([q[0] for rows in m.parts.values() for q in rows]); a, b, c = T[:, 0], T[:, 1], T[:, 2]; d = (b[:, 0]-a[:, 0])*(c[:, 1]-a[:, 1])-(b[:, 1]-a[:, 1])*(c[:, 0]-a[:, 0]); k = np.abs(d) > 1e-9; a, b, c, d = a[k], b[k], c[k], d[k]
     u = ((b[:, 0]-x)*(c[:, 1]-y)-(b[:, 1]-y)*(c[:, 0]-x))/d; v = ((c[:, 0]-x)*(a[:, 1]-y)-(c[:, 1]-y)*(a[:, 0]-x))/d; w = 1-u-v; k = (u >= -1e-6) & (v >= -1e-6) & (w >= -1e-6); return float((u*a[:, 2]+v*b[:, 2]+w*c[:, 2])[k].max()) if k.any() else 0.
@@ -872,6 +892,8 @@ def solids(name):
     return H
 
 
+BEDDING = {'dres bed': 'a mattress, a linen sheet turned back, a pillow, a small red cushion, a striped blanket', 'dres wine bed': 'a mattress, a linen sheet turned back, a pillow, a small ochre cushion, a red blanket', 'dres low bed': 'a mattress, a linen sheet turned back, a pillow, a small red cushion, an ochre blanket', 'watch bunk': 'a straw mattress, a pillow, a dark red blanket',
+           'reed bed': 'a plaited mattress, a linen sheet, a plaited bolster, an ochre blanket', 'reed striped bed': 'a plaited mattress, a linen sheet, a plaited bolster, a striped blanket', 'reed wine bed': 'a plaited mattress, a linen sheet, a plaited bolster, a red blanket'}
 BANDS = (0, .05, .3, .6, .9, 1.3, 1.7, 2.3)
 def entry(name):
     """The piece as kits/core/furnish/table.json words one, measured off the model."""
@@ -881,7 +903,7 @@ def entry(name):
     if q['kind'] in ('table', 'shelf', 'station', 'container'): out['use'] = [dict(side='-y', stand=[0., round(float(lo[1])-STAND, 3)])]
     if q['kind'] == 'bed': out['enter'] = [dict(side='+x', stand=[round(float(hi[0])+REACH, 3), -.16]), dict(side='-x', stand=[round(float(lo[0])-REACH, 3), -.16])]
     if q['kind'] == 'bed':
-        out['lie'] = dict(z=round(surface(m, 0., -.10), 3), head='+y', pillow=[0., round(float(hi[1])-.27, 2)], size=[round(float(hi[0]-lo[0])-.16, 2), round(float(hi[1]-lo[1])-.18, 2)])
+        out['lie'] = dict(bedding=BEDDING[name], z=round(surface(m, 0., -.10), 3), head='+y', pillow=[0., round(float(hi[1])-.27, 2)], size=[round(float(hi[0]-lo[0])-.16, 2), round(float(hi[1]-lo[1])-.18, 2)])
     if q['kind'] == 'seat':
         out['sit'] = dict(z=round(max(surface(m, *p) for p in spots(name)), 3), at=[list(p) for p in spots(name)], faces=q['front'])
         f = q['front']; s = -1 if f == '-y' else 1; e = float(hi[1] if s > 0 else -lo[1])+REACH
@@ -892,7 +914,7 @@ def entry(name):
     out['digest'] = hashlib.sha1(np.round(T, 3).tobytes()).hexdigest()[:12]; return name, out, dict(triangles=int(m.count), shapes=len(m.parts))
 
 
-BEARS = ['alchemy set', 'still', 'cooking pot', 'scroll chest', 'crate', 'wide jar', 'lidded basket', 'wide basket', 'firewood', 'short firewood', 'thorn coffer', 'thorn crate', 'thorn wide jar', 'thorn lidded basket', 'thorn wide basket']
+BEARS = ['table candle', 'alchemy set', 'still', 'cooking pot', 'scroll chest', 'crate', 'wide jar', 'lidded basket', 'wide basket', 'firewood', 'short firewood', 'thorn coffer', 'thorn crate', 'thorn wide jar', 'thorn lidded basket', 'thorn wide basket']
 def model(name): return 'Furniture'+''.join(w.capitalize() for w in name.split())
 
 

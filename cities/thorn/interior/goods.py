@@ -138,7 +138,7 @@ class Lot:
 
     def groups(self, g, piece, boards):
         """The groups for one row of goods, most wanted first."""
-        w = self.ware; kind, why, k = g['goods'], g['why'], self.k; e = self.eat; n = dict(few=1, some=2, full=4)[g['amount']]*max(1, boards)
+        w = self.ware; kind, why, k = g.get('of') or g['goods'], g['why'], self.k; e = self.eat; n = dict(few=1, some=2, full=4)[g['amount']]*max(1, boards)
         if kind == 'tools': return BENCH.get(why) or BENCH['the tools of the house']
         if kind == 'arms': return self.turn('arms', ARMS)[0]
         if kind == 'offerings':
@@ -239,7 +239,7 @@ def lay(k):
         full = [t.free.area for t in L]; cover = lambda l: sum(q.area for q in taken[l])/full[l]
         for g in G:
             for again in range(4):          # until enough of it is covered
-                todo = lot.groups(g, PC.get(on), boards); per = max(1, math.ceil(len(todo)/len(L))); most = FULL[g['amount']]*(1. if boards or g['goods'] in ('for sale', 'arms') else .8)
+                todo = lot.groups(g, PC.get(on), boards); per = max(1, math.ceil(len(todo)/len(L))); most = FULL[g['amount']]*(1. if boards or (g.get('of') or g['goods']) in ('for sale', 'arms') else .8)
                 if again and (g['goods'] == 'offerings' or min(cover(l) for l in range(len(L))) > most): break
                 for j, text in enumerate(todo):
                     order = sorted(range(len(L)), key=lambda l: (cover(l) > most, (l-at) % len(L))) if boards else range(len(L))

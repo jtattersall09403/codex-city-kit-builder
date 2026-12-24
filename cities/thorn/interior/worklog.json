@@ -1,19 +1,141 @@
-{"else": {"room": [70, "refurnished with Thorn's own pieces; not yet looked at tile by tile since", "44fe9192"], "made piece": [80, "made from the room studies; seen on the sheet, not yet read tile by tile", "44fe9192"]},
+{
+ "else": {
+  "room": [
+   70,
+   "refurnished with Thorn's own pieces; not yet looked at tile by tile since",
+   "44fe9192"
+  ],
+  "made piece": [
+   90,
+   "none that shows at arm's length; read tile by tile",
+   "this commit"
+  ]
+ },
  "items": {
-  "room:ResinShop": [60, "the hall is too dark; its trade must show from the door", "44fe9192"],
-  "room:MothArms": [60, "too dark", "44fe9192"],
-  "room:SaltriceQueen": [60, "the hold is too dark", "44fe9192"],
-  "room:ThornPalace": [65, "the council hall is large and plain", "44fe9192"],
-  "room:Nine": [65, "the hall is plain", "44fe9192"],
-  "room:SaintRoris": [65, "the hall is plain", "44fe9192"],
-  "room:Canal09": [62, "too bare for the check", "44fe9192"],
-  "room:Canal17": [62, "too bare for the check", "44fe9192"],
-  "room:Canal04Return1.3": [60, "nothing loose in it", "44fe9192"],
-  "room:NineReturn1.1": [62, "one room to prove lit", "44fe9192"],
-  "part:furnishing check, all 91": [70, "full run under the stricter check is going", "44fe9192"],
-  "part:furniture as game models": [50, "code written, export not yet run", "44fe9192"],
-  "part:plaster": [80, "moved to the shared recipe; marks and cracks for poor rooms still to lay", "44fe9192"],
-  "part:reed, mat, thatch, glass sheets": [65, "to move to the shared recipes", "44fe9192"],
-  "part:repository tests": [70, "full run owed after the merge and the export", "44fe9192"],
-  "part:fires and lamps": [92, "none", "f03a15cc"],
-  "part:doors and ways": [92, "none; walked in the rooms' collision", "f03a15cc"]}}
+  "room:ResinShop": [
+   60,
+   "the hall is too dark; its trade must show from the door",
+   "44fe9192"
+  ],
+  "room:MothArms": [
+   60,
+   "too dark",
+   "44fe9192"
+  ],
+  "room:SaltriceQueen": [
+   60,
+   "the hold is too dark",
+   "44fe9192"
+  ],
+  "room:ThornPalace": [
+   65,
+   "the council hall is large and plain",
+   "44fe9192"
+  ],
+  "room:Nine": [
+   65,
+   "the hall is plain",
+   "44fe9192"
+  ],
+  "room:SaintRoris": [
+   65,
+   "the hall is plain",
+   "44fe9192"
+  ],
+  "room:Canal09": [
+   70,
+   "full enough for the check; not yet looked at tile by tile",
+   "this commit"
+  ],
+  "room:Canal17": [
+   70,
+   "full enough for the check; not yet looked at tile by tile",
+   "this commit"
+  ],
+  "room:Canal04Return1.3": [
+   60,
+   "nothing loose in it",
+   "44fe9192"
+  ],
+  "room:NineReturn1.1": [
+   62,
+   "one room to prove lit",
+   "44fe9192"
+  ],
+  "part:furnishing check, all 91": [
+   75,
+   "full run is going, with room kinds, the smithy pieces the game holds, and lights before hangings",
+   "this commit"
+  ],
+  "part:furniture as game models": [
+   50,
+   "code written, export not yet run",
+   "44fe9192"
+  ],
+  "part:plaster": [
+   80,
+   "moved to the shared recipe; marks and cracks for poor rooms still to lay",
+   "44fe9192"
+  ],
+  "part:reed, mat, thatch, glass sheets": [
+   65,
+   "to move to the shared recipes",
+   "44fe9192"
+  ],
+  "part:repository tests": [
+   70,
+   "full run owed after the merge and the export",
+   "44fe9192"
+  ],
+  "part:fires and lamps": [
+   92,
+   "none",
+   "f03a15cc"
+  ],
+  "part:doors and ways": [
+   92,
+   "none; walked in the rooms' collision",
+   "f03a15cc"
+  ],
+  "piece:reed stool": [
+   85,
+   "the cane is a set of straight lines",
+   "this commit"
+  ],
+  "piece:watch bench": [
+   85,
+   "all one tone of wood",
+   "this commit"
+  ],
+  "piece:watch wall shelf": [
+   85,
+   "all one tone of wood",
+   "this commit"
+  ],
+  "piece:thorn drying rack": [
+   86,
+   "the washing hangs too evenly",
+   "this commit"
+  ],
+  "piece:reed star": [
+   86,
+   "thin tassels",
+   "this commit"
+  ],
+  "piece:watch bunk": [
+   88,
+   "the blanket lies flat",
+   "this commit"
+  ],
+  "part:beds": [
+   88,
+   "seven models with frame, mattress, pillow and blanket at the height people lie at; pillow edges a little sharp",
+   "this commit"
+  ],
+  "part:every bed, seat and work place reached on foot": [
+   75,
+   "the fitter moves what shuts one off; the count comes with the full run",
+   "this commit"
+  ]
+ }
+}

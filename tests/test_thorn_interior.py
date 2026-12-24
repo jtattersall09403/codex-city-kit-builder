@@ -54,6 +54,7 @@ class ThornInterior(unittest.TestCase):
         for n, e in T.items():
             if e['kind'] == 'bed': self.assertTrue(furniture.LIE[0] <= e['lie']['z'] <= furniture.LIE[1], n)
             if e['kind'] == 'seat': self.assertTrue(furniture.SIT[0] <= e['sit']['z'] <= furniture.SIT[1], n)
+            if n.split()[-1] in ('stool', 'bench') and e['kind'] == 'seat': self.assertLess(e['size'][2]-e['sit']['z'], .04, f'{n}: its top stands above where people sit')
 
     def test_every_room_is_furnished_without_a_fault(self):
         with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
