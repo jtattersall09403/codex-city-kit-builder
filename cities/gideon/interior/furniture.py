@@ -334,7 +334,7 @@ def _(m):
         craft.rope(m, [(a, y, .012) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
 
 
-POT = .24                                              # how high the foot of a hung pot is over its hearth
+POT = .456                                              # the foot of a hung pot over its hearth: .606 over the room's floor less the hearth's .15, where Skyrim's pots hang and their cook's feet are on the floor (134 pots: within -.11 and .04 m)
 
 
 @piece('pot frame', 'iron cooking pot', 'store', 'a hearth: the pot hangs from its two hooks, over the fire', 'none is held: the iron pot has two ears to hang by and nothing to hang from',
@@ -1111,12 +1111,26 @@ def show(out, names=None, cols=4, cell=(2.1, 2.0), px=520, lens=55):
     sheet.save(out, quality=88)
 
 
+SOLID = dict(metal='metal', cloth='cloth', fibre='cloth', slab='stone')
+
+
 def export(folder):
     """The models and their sheets as the game reads them."""
-    from lite import nif
+    from lite import dds, nif
     J.draw()
-    looks = {k: dict(gloss=v[2], spec=v[3]) for k, v in J.SKINS.items()}
-    return nif.write({model(n): build(n) for n in PIECES}, Path(folder), looks)
+    folder, held, rows, used = Path(folder), json.loads(OUT.read_text())['pieces'], [], set()
+    for n in PIECES:
+        m = build(n)
+        used |= set(m.merged())
+        # what is walked into: each outline of the measured table, stood up over its own height
+        hulls = [[(x, y, z) for x, y in o for z in L['z']] for L in held[n]['layers'] for o in L['outlines'] if len(o) > 2]
+        rows.append(dict(path=folder / 'meshes/Argonia/Gideon' / f'{model(n)}.nif', name=model(n), parts=m.merged(), hulls=hulls))
+    looks = {k: dict(sheet=f'furn_{k}', gloss=float(v[2]), spec=float(v[3]), solid=SOLID.get(k, 'wood')) for k, v in J.SKINS.items()}
+    n = nif.write(rows, 'Argonia\\Gideon', looks)
+    to = folder / 'textures/Argonia/Gideon'
+    for f in dds.pack(J.SHEETS, to, sorted(used)):          # the city's own sheets have some of these names
+        (to / f).replace(to / f'furn_{f}')
+    return n
 
 
 if __name__ == '__main__':
