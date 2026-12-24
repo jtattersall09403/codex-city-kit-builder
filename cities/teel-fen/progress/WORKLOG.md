@@ -48,7 +48,7 @@ the room as horror, and the way down as an invitation. Nothing seemed to stop a 
 | The sheets are painted by code from the shared bark recipe: strand, skin, mud, moss, amber | five sheets of the six allowed, and no bake |
 | The beast's third leg goes down into the mud like a post | five legs, no two alike; and it carries the middle of the opening |
 | The pull request has the title given in the message that began the session | it is later than the brief's |
-| The line ends at x -60, y -6.5, with 2 metres between figures by the tree and 5 at its end | asked for on [the pull request](https://github.com/jtattersall09403/codex-city-kit-builder/pull/13) on 24 December |
+| The line ends at x -60, y -6.5, with 2 metres between figures by the tree and 5 at its end | asked for on pull request 13, on 24 December |
 | The egg stands on its blunt end, 5.5 across and 4.9 high | its floor is then 4.5 metres across and takes three beds, a chest and a low table with a clear middle |
 | The rack for spears is two forked roots and a third laid across: a new small piece | tried first: the weapon racks of the game and its mods, which are sawn boards with iron |
 | `bow.sedge` is at (-148, -43), south-west of the beast's south end | the shell closes the south end; found by rays, this is the most southerly point on rising ground from which all three can be seen |
