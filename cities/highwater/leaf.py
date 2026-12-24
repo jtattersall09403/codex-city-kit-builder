@@ -34,9 +34,9 @@ def bell(a, at, half):
 
 
 class Leaf:
-    def __init__(self, name, r, notch, open=(), low=(), pond=None, eaten=2, gap=6., egg=.04, droop=None, tint=(1., 1., 1.), keep=(), swell=None):
+    def __init__(self, name, r, notch, open=(), low=(), pond=None, eaten=0, gap=6., egg=.04, droop=None, tint=(1., 1., 1.), keep=(), swell=None):
         """open: (degrees, metres wide) where there is no rim. low: (degrees, metres wide, height left) where it is torn down.
-        pond: x, y, radius. eaten: panes gone. gap: half the notch, in degrees at the rim. droop: f(x, y) -> metres added to z.
+        pond: x, y, radius. eaten: panes gone; Highwater has none, since a hole read as a fault from above and from below. gap: half the notch, in degrees at the rim. droop: f(x, y) -> metres added to z.
         swell: f(degrees) -> metres added to the radius. keep: (x, y, radius) where no pane may go."""
         self.name, self.r, self.notch, self.open, self.low, self.pond, self.gap = name, r, notch, open, low, pond, math.radians(gap)
         self.droop, self.tint, self.eaten, self.keep, self.swell = droop, np.array(tint), eaten, keep, swell
@@ -171,7 +171,8 @@ class Leaf:
     def holes(self):
         """What has been eaten out: (middle, the way outward, half across, half along, its uneven outline). Each lies in one pane, between two ribs."""
         out, R = [], self.R
-        for _ in range(300):
+        beams = [self.xy(np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, len(s)), s), np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, len(f)), f)) for _, s, f in self.tree()]
+        for _ in range(3000):
             if len(out) >= self.eaten:
                 break
             k, f = R.randrange(4, 48), R.uniform(.60, .84)
@@ -183,6 +184,8 @@ class Leaf:
                 continue
             e = unit(self.xy((k+.5)/52, f+.05)-p)
             wide = np.linalg.norm(self.xy((k+1)/52, f)-self.xy(k/52, f))*R.uniform(.30, .40)
+            if any(np.linalg.norm(q-p, axis=1).min() < wide*1.45 for q in beams):          # a beam across a hole reads as a bar left hanging there
+                continue
             out.append((p, e, wide, wide*R.uniform(1.0, 1.8), [(m, R.uniform(.05, .16), R.uniform(0, 6.28)) for m in (2, 3, 5, 7)]))
         return out
 
@@ -423,14 +426,23 @@ class Leaf:
         for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 8, 3)):       # the ties across: none straight, none at one distance from the stalk
             S = np.arange(first, FINE-first+1, step)
             at = f0+np.array([R.uniform(-.035, .035) for _ in S])
+            ties = []
             for i in range(len(S)-1):
                 g = np.linspace(0, 1, 3)
-                f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
-                P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
-                if any(self.bite(h, p) < 1.5 for h in self.holes() for p in (P[:-1, None, :2]+(P[1:]-P[:-1])[:, None, :2]*np.linspace(0, 1, 5)[None, :, None]).reshape(-1, 2)):
-                    continue        # where the skin has rotted through, its thin ties went with it: one left across a hole stands in the sun, pale
+                f = at[i]+(at[i+1]-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
+                P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)                  # each begins just where the last one ends
+                near = (P[:-1, None, :2]+(P[1:]-P[:-1])[:, None, :2]*np.linspace(0, 1, 5)[None, :, None]).reshape(-1, 2)
+                gone = any(self.bite(h, p) < 1.5 for h in self.holes() for p in near)        # where the skin has rotted through, its thin ties went with it: one left across a hole stands in the sun, pale
+                ties.append((g, f, P, R.uniform(.78, .95), gone))
+            for i, (g, f, P, c, gone) in enumerate(ties):
+                if gone:
+                    continue
                 sag = 1-.30*np.sin(g*math.pi)
-                self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, R.uniform(.78, .95)*np.ones(3), fine=3)
+                if i == 0 or ties[i-1][4]:              # an end that meets no other dies away in the skin, as a vein does
+                    sag = sag*(.10, .75, 1.)
+                if i == len(ties)-1 or ties[i+1][4]:
+                    sag = sag*(1., .75, .10)
+                self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, c*np.ones(3), fine=3)
 
     def outline(self, n=FINE, m=5):
         """The rim's line, once round against the clock from one side of the notch to the other: points, how high."""
@@ -776,7 +788,7 @@ def shells(M, P, q, R):
         for k in np.linspace(0, 1, 4):
             h = max(z-k*L, z0)
             c = np.array([np.interp(h, P[:, 2], P[:, j]) for j in range(3)])
-            r = float(np.interp(h, P[:, 2], q))*1.07+.015+.015*k
+            r = float(np.interp(h, P[:, 2], q))*1.035+.004                 # close on the skin: further out, its strands stand off the outline as loose hairs
             rows.append([c+r*out(h, a+b*wide/r/2) for b in (-1, 0, 1)])
         cell = R.randrange(8)
         u0, v0 = cell % 4/4+.004, 1-(cell//4)/2-.004

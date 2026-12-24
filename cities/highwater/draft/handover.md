@@ -35,10 +35,9 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 249,646 in 118 draws, 67 once joined | 250,000 |
-| Its heaviest view | 227,473 in 63 draws once joined | |
+| Outside | 244,938 in 118 draws, 67 once joined | 250,000 |
 | The flower | 26,758 | 40,000, `big` |
-| A leaf | 15,134 to 16,166 | 40,000, `big` |
+| A leaf | 14,366 to 14,690 | 40,000, `big` |
 | The floating house | 17,066 | 40,000, `big` |
 | The cavern with the house | 128,157 | 135,000, its own bound |
 | The cavern's walls | 38,793 | 40,000, `big` |

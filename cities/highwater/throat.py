@@ -97,7 +97,7 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
-HOLE = 7000                     # triangles
+HOLE = 12000                    # triangles
 
 
 def outside(stake=0., land=None):
@@ -135,7 +135,7 @@ def outside(stake=0., land=None):
         E[0], E[-1] = -.1, -.1
     end, e = way[-1], unit((way[-1]-way[-2])*(1, 1, 0))
     keep = lambda m: m[:, 2] > -1.35             # the rock goes on behind the dark end: from the bank above one would look in
-    V, T, deep, N = sculpt.skin(F, ax, HOLE, keep)
+    V, T, deep, N = sculpt.skin(F, ax, HOLE, keep, agg=4)
     d, i = cKDTree(way+Z*(FLAT*r)[:, None]).query(V)
     into = np.clip((d < r[i]+.45)*k[i], 0, 1)
     tone = np.interp(deep, [0, .10, .30, .55, .85], [1.05, .98, .76, .46, .22])
@@ -143,7 +143,7 @@ def outside(stake=0., land=None):
     green = np.clip(N[:, 2]*1.3-.35+.6*sculpt.noise(V[None], 48, 1.3, 3)[0], 0, 1)*np.clip(1-into*4, 0, 1)
     damp = np.interp(V[:, 2], [-.2, .5], [.72, 1.])
     col = (tone*damp)[:, None]*(1-green[:, None]*np.array([.36, .12, .60]))
-    sculpt.lay(M, V, T, col, 3.2)
+    sculpt.lay(M, V, T, col, 3.2, flat=.62)
     spots = []
     for _ in range(46):          # broken stone about its feet, none on the way in
         a, b = R.uniform(-4.4, 3.8), R.uniform(-1.7, .9)
@@ -156,7 +156,7 @@ def outside(stake=0., land=None):
                 spots.append((u, v, 0., R.uniform(.9, 1.5) if k_ < 3 else R.uniform(.22, .62)))
     spots += [(1.72, -1.30, 0., .95), (1.62, -1.78, 0., .80), (1.20, -2.06, 0., .62), (.62, -2.16, 0., .46), (1.98, -2.02, 0., .50), (-1.70, -1.60, 0., .85), (-1.24, -2.02, 0., .60), (-.55, -2.18, 0., .42)]       # bedded against the sill's edge, which would end in a thin lip over the grass
     if land:                     # every one lies on the bank as it is, sunk by a quarter of itself
-        spots = [(a, b, land(a, b)-.06*s, s) for a, b, _, s in spots]
+        spots = [(a, b, min(land(a+s*.45*i, b+s*.45*j) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))-.08*s, s) for a, b, _, s in spots]       # by the lowest ground under it: on a slope its lower side would stand clear
     sculpt.shards(M, spots, R, .9)
     D = dark(1.7)       # the way down: a piece of its own
     # what the solids are measured from

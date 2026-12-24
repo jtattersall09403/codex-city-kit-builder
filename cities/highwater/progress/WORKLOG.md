@@ -1,18 +1,18 @@
 # Highwater: work log
 
-At 90 or over: 4 of 8
+At 90 or over: 5 of 8
 
-By the builder's own mark against `docs/when-to-stop.md`. Two readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken). An item with a picture that was read as broken stands under 90 until a new reader has seen its cure.
+By the builder's own mark against `docs/when-to-stop.md`. Three readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken), the third at those nine after their cures (five basic, four broken). An item with a picture that was read as broken stands under 90 until a new reader has seen its cure.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline | 90 | | fedea227 |
 | 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | 0ec72d69 |
-| 3. The other leaves, the planks, the ramp, the step from the bank | 85 | the cures are not read yet: scraps, notches, holes from below | a4bab2f3 |
+| 3. The other leaves, the planks, the ramp, the step from the bank | 85 | the cures are not read yet: ribs, weed, no holes | a4bab2f3 |
 | 4. The flower and its room | 90 | | fedea227 |
 | 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | fedea227 |
-| 6. The hole, the cavern, the floating house | 85 | the cures are not read yet: the rock at the mouth, a lump through a leaf | d806b9bd |
-| 7. Outdoor spaces furnished | 85 | the cures are not read yet: the ramp's foot, the reeds | a4bab2f3 |
+| 6. The hole, the cavern, the floating house | 85 | the cures are not read yet: the rock at the mouth, its broken stone | d806b9bd |
+| 7. Outdoor spaces furnished | 90 | | a4bab2f3 |
 | 8. Handover | 80 | the last reading | |
 
 ## Choices, with reasons
@@ -110,14 +110,22 @@ More choices, with reasons:
 
 - **Scraps of leaf hung in the air.** Each corner of a scrap now takes its height from the leaf's own skin. `check.py` fails on any part of a leaf that is joined to nothing; 0ec72d69 had 34.
 - **The notch ran in to a spike, then to a dark bar.** Its edge sinks level with the leaf and is green there. What is left is a slit.
-- **Pale blocks in the leaves' under side.** It was shine on the upright edge of a hole. The edge now slopes under the leaf, on the matt sheet, and no thin rib runs across a hole.
 - **The rock at the cave's mouth ended in a thin lip.** Broken stone is bedded all along it.
 - **A lump through a leaf below.** The two half leaves there are flat ones now.
 - **Rope stood off round posts at four corners.** `craft.lashing` in the shared core takes `sides`.
 - **The ramp's treads lay loose.** A pole runs over their ends on both sides, tied down.
 - **The cavern's 170 hanging and standing stones were inside out.** No picture showed it plainly. `backs.py` now fails on a piece that is turned about, and `build.py` runs it.
-- **The reeds have eight stray ends each, not twenty.** It pays for the holes' edges; the place stands at 249,646 of 250,000 triangles.
 - **`fine` of the shared cliff painter is off here.** It lays a second, finer scan over sheets eight metres wide; ours are three and four.
+
+## After the third reading (24 December)
+
+A third reader saw the nine cured pictures: five were read as basic and four as broken. These are the cures.
+
+- **The leaves have no rotted holes any more.** Tried: thicker edges, darker edges, a sloped edge, no rib across. A hole still read as a fault from below, and from above it was a dark smudge. The brief asks each leaf for damage of its own, and they have it: rims broken low in different places, notches, brown wear, ponds, two leaves that hang. It saves 10,000 triangles.
+- **Thin ribs under the leaves stopped short of each other.** Each now begins where the last one ends.
+- **The rock at the hole ended in blades, with seams where its picture changed direction.** It has 12,000 triangles instead of 7,000, and a ledge carries the wall's picture on.
+- **Broken stone stood hollow on the slope.** Each stone lies by the lowest ground under it.
+- **Dry weed stood off the stalks as loose hairs.** It lies close on them.
 
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 

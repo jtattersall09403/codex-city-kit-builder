@@ -98,7 +98,8 @@ def skin(F, ax, tris, keep=None, agg=5):
     return V+o, T, np.clip(deep, 0, 1), N
 
 
-def lay(M, V, T, col, metres=4., crease=.72, mat=ROCK, shift=0.):
+def lay(M, V, T, col, metres=4., crease=.72, mat=ROCK, shift=0., flat=.95):
+    """flat: how readily a face takes the picture from above; lower, and a ledge in a wall carries the wall's own on, with no seam along it."""
     n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
     u = unit(n)
     order = np.argsort(T.ravel(), kind="stable")
@@ -109,7 +110,7 @@ def lay(M, V, T, col, metres=4., crease=.72, mat=ROCK, shift=0.):
         for b, v in enumerate(t):
             q = owner[start[v]:start[v+1]]
             N[a, b] = n[q[u[q] @ u[a] > crease]].sum(0)
-    axis = np.abs(u*(1, 1, .95)).argmax(1)
+    axis = np.abs(u*(1, 1, flat)).argmax(1)
     P = V[T]
     uv = np.empty((len(T), 3, 2))
     for a, (x, y) in enumerate(((1, 2), (0, 2), (0, 1))):
