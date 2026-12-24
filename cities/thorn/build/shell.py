@@ -409,6 +409,7 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     elif kind == 'thatch': rise = min(3.1, R*.95); sec = lambda d: rise*math.sin(min(d/R, 1)*math.pi/2)**.85; roof(m, Q, top, sec, 'thatch', over, gables, (0., R*.3, R*.65, R+1), 0., .32, 'thatch')
     else: rise = min(2.6, R*.8); sec = lambda d: rise*math.sqrt(max(0, 1-(1-min(d/R, 1))**2)); roof(m, Q, top, sec, 'glaze', over, gables, (0., R*.08, R*.3, R*.6, R+1), 0., .2, 'trim', wall='plaster')
     if coarse: return
+    for t in eaves(Q, T): m.tris('wood', np.column_stack((t[::-1], np.full(3, top-.02)))[None], (t[::-1]/2.)[None], np.full((1, 3, 3), .5))
     if kind in ('gable', 'hip'):
         for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
             if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
@@ -417,6 +418,16 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
+
+
+def eaves(Q, T):
+    """The roof stands on the plain outline Q. Where the wall T steps in from it, the underside is boarded over: triangles, counter-clockwise from above."""
+    out = []
+    for p in sh.get_parts(Polygon(Q).difference(Polygon(T).buffer(-.03))):
+        if p.geom_type != 'Polygon' or p.area < .06: continue
+        p = p.buffer(-.02, join_style=2).buffer(.02, join_style=2)          # not the hair-thin strip where wall and outline are one
+        for t in sh.get_parts(sh.constrained_delaunay_triangles(p)): q = np.array(sh.orient_polygons(t).exterior.coords)[:3, :2]; out.append(q)
+    return out
 
 
 def finial(m, Q, i, gables, over, sec, top, st):

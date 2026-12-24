@@ -292,10 +292,10 @@
    "role": "stand",
    "id": "bench-1-spot",
    "position": [
-    -9.386,
-    2.931,
+    -7.743,
+    -5.88,
     0.0,
-    4.7104
+    0.0
    ],
    "extent": [
     2.32,
@@ -306,25 +306,9 @@
   },
   {
    "role": "stand",
-   "id": "small-table-1-spot",
-   "position": [
-    -9.296,
-    -0.102,
-    0.0,
-    4.7124
-   ],
-   "extent": [
-    0.97,
-    1.07,
-    1.1
-   ],
-   "built": false
-  },
-  {
-   "role": "stand",
    "id": "tall-jar-1-spot",
    "position": [
-    -7.343,
+    -9.523,
     -5.973,
     0.0,
     0.0
@@ -375,12 +359,6 @@
    "at": "stall-3-goods",
    "side": "back",
    "does": "cooks and sells"
-  },
-  {
-   "who": "the grain porters",
-   "at": "small-table-1-stool",
-   "side": "front",
-   "does": "writes"
   }
  ]
 }

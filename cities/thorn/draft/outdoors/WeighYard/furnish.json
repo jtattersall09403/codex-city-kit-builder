@@ -110,60 +110,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the grain porters",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -9.386,
-    2.931,
-    0.0,
-    1.5688
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
-  },
-  {
-   "id": "small-table-1",
-   "piece": "small table",
-   "role": "table",
-   "put": {
-    "fills": "small-table-1-spot"
-   },
-   "user": "the grain porters",
-   "why": "where the reckoning is done",
-   "pose": [
-    -9.296,
-    -0.102,
-    0.0,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
-  },
-  {
-   "id": "small-table-1-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "small-table-1",
-    "side": "front"
-   },
-   "user": "the grain porters",
-   "why": "whoever works at the table",
-   "pose": [
-    -8.614,
-    -0.102,
-    0.0,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "small-table-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "small-table-1"
-   },
-   "goods": "papers",
-   "owner": "the grain porters",
-   "amount": "some",
-   "why": "the day's counting"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "tall-jar-1",
@@ -173,14 +120,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the grain porters",
-   "why": "water or oil, by the wall",
-   "pose": [
-    -7.343,
-    -5.973,
-    0.0,
-    3.1416
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -189,6 +129,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

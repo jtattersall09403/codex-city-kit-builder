@@ -7,7 +7,7 @@
  "bases": 334,
  "placements": 603,
  "plants": 607,
- "climbers": 65,
+ "climbers": 62,
  "doors": 133,
  "lamps": 165,
  "lights": 35,
@@ -15,8 +15,8 @@
  "spots": 65,
  "pitches": 30,
  "occluders": 64,
- "far_models": 220,
- "far_share": 0.046,
+ "far_models": 218,
+ "far_share": 0.048,
  "ground_strokes": 257,
  "land": {
   "changed": 16968,
@@ -28,7 +28,7 @@
   }
  },
  "collision": {
-  "boxes": 2247,
-  "hulls": 2904
+  "boxes": 2214,
+  "hulls": 2909
  }
 }
