@@ -59,6 +59,42 @@
    516
   ]
  },
+ "ARGWreCordStake1": {
+  "model": "Argonia\\Wreck\\ARGWreCordStake1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -25,
+   -36,
+   28,
+   15,
+   123
+  ]
+ },
+ "ARGWreCordStake2": {
+  "model": "Argonia\\Wreck\\ARGWreCordStake2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -43,
+   -36,
+   15,
+   16,
+   95
+  ]
+ },
+ "ARGWreCordStake3": {
+  "model": "Argonia\\Wreck\\ARGWreCordStake3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -14,
+   -36,
+   22,
+   16,
+   75
+  ]
+ },
  "ARGWrePort": {
   "model": "Argonia\\Wreck\\ARGWrePort.nif",
   "sig": "DOOR",

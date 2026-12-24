@@ -10,7 +10,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parents[1]/'kits/core')]
 from lite import nif, dds, craft
 from lite.mesh import Mesh
-import form, hold, ship
+import form, hold, ship, shore
 from form import lay, heel, FLOOR, DOOR
 U = 70; PRE = 'ARGWre'; SPACE = 'Wreck'; ROOM = 'PaleHarvest'; D = HERE/'draft'
 PIN = (241008.6, 134553.6); AT = (PIN[0]+22*U, PIN[1], -9.5*U); BEAR = math.radians(58)          # her keel's middle; the bow 58 degrees south of east, turns run clockwise
@@ -63,14 +63,14 @@ SPOTS = {          # name: (where in the ship's frame, which way in degrees left
 
 
 def main():
-    R = {k: heel(m) for k, m in outside().items()}; leaf = heel(ship.leaf()); N = {k: heel(m) for k, m in hold.pieces().items()}
+    R = {k: heel(m) for k, m in outside().items()}; leaf = heel(ship.leaf()); N = {k: heel(m) for k, m in hold.pieces().items()}; S = shore.pieces()
     shutil.rmtree(D/'Data', ignore_errors=True); M = D/'Data/meshes/Argonia'/SPACE; P = lambda k: M/f'{PRE}{k}.nif'
-    A = [dict(path=P(k), parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in [*R.items(), ('Port', leaf), *((f'In{k}', m) for k, m in N.items())]]
+    A = [dict(path=P(k), parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in [*R.items(), *S.items(), ('Port', leaf), *((f'In{k}', m) for k, m in N.items())]]
     A += [dict(path=P('Rig_lod_0'), parts=heel(far(None)).merged(), boxes=[], hulls=[], far=True)]
     C = nif.write(A, f'Argonia\\{SPACE}', LOOKS); T = dds.sheets(SIZES, HERE/'maps', D/'Data/textures/Argonia'/SPACE, {'growth'}, {'gleam'})
     ob = lambda m: [*(math.floor(v*U) for v in m.bounds()[0]), *(math.ceil(v*U) for v in m.bounds()[1])]
     J = lambda f, v: ((D/f).parent.mkdir(parents=True, exist_ok=True), (D/f).write_text(json.dumps(v, indent=1)+'\n'))
-    J('bases.json', {PRE+k: dict(model=f'Argonia\\{SPACE}\\{PRE}{k}.nif', sig='DOOR' if k == 'Port' else 'STAT', obnd=ob(m)) for k, m in [*R.items(), ('Port', leaf)]})
+    J('bases.json', {PRE+k: dict(model=f'Argonia\\{SPACE}\\{PRE}{k}.nif', sig='DOOR' if k == 'Port' else 'STAT', obnd=ob(m)) for k, m in [*R.items(), *S.items(), ('Port', leaf)]})
     rows = [dict(id=f'wreck/{k.lower()}', key=PRE+k, section='Wreck', pos=[round(v, 1) for v in AT], turn=round(BEAR, 6), scale=1, what=w) for k, w in (('HullAft', 'her hull, the after length'), ('HullFore', 'her hull, the fore length'), ('Decks', 'deck, hatch, windlass and the open stern house'), ('Rig', 'the leaning mast with its one yard, and what fell against it'), ('Skin', 'the frame of her loading port, barnacles and weed'))]
     rows.append(dict(id='wreck/port', key=PRE+'Port', section='Wreck', pos=world(ship.leafplane(-DOOR['wide']/2, DOOR['sill'])+[0, -.02, 0]), turn=round(BEAR, 6), scale=1, what='the lid of her loading port: the way into the hold'))
     (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
