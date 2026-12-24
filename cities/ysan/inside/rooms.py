@@ -39,7 +39,8 @@ def boxed(m, at=(0, 0, 0), a=0.):
     for h in m.hulls:
         h = np.asarray(h, float)
         size = np.ptp(h, 0)
-        k = int(size[1] > size[0])
+        climb = [abs(np.dot(h[:, i]-h[:, i].mean(), h[:, 2]-h[:, 2].mean()))/size[i] for i in (0, 1)]
+        k = int(climb[1] > climb[0] if max(climb) > .01 else size[1] > size[0])       # along the way it climbs, or its length
         n = max(4, math.ceil(size[2]/.2))
         E = np.linspace(h[:, k].min(), h[:, k].max(), n+1)
         for lo, hi in zip(E, E[1:]):
@@ -73,6 +74,11 @@ def write(name, room, furnish, solids, shell):
 
 def tris(P, refs):
     return np.concatenate([np.concatenate([v[0].reshape(-1, 3) for v in P[k].merged().values()]) @ rot(a).T+np.asarray(at) for k, at, a in refs]).reshape(-1, 3, 3)
+
+
+# the round room's pottery: its place on the ring (degrees from east), how far out, the piece and its reason
+RING = [(1, "great urn", "water was carried up to the eye in it"), (2, "woven urn", "stands where it was last set down"), (3, "painted urn", "oil for the lamps that stood round the block"), (4, "woven urn", "one of three in a row"), (5, "woven urn", "the second of the row"), (6, "murk jar", "a small offering, left at the block's foot"), (7, "murk jar", "another beside it"), (8, "wide basket", "its reeds have gone grey; whatever was in it is dust")]
+SPOT = {1: (64, 2.80), 2: (38, 2.95), 3: (138, 2.95), 4: (-62, 2.95), 5: (-42, 2.95), 6: (205, 1.32), 7: (222, 1.38), 8: (-118, 2.90)}
 
 
 def drowned():
@@ -116,6 +122,8 @@ def drowned():
               dict(use="pray 2", at=[x, y, UP], size=[4.6, 4.6], serves=["the eye"])],
         serves=[],
         reserves=[res("eye", "item", (x, y, UP+figures.BOWL), .5, (.86, .86, .6), True), res("cell-chest", "chest", (cx, y2+2.62, cz), math.pi, (1.3, .7, .8)), res("beast-water", "beast", (-18.4, A, FLOOR), math.pi/2, (3., 3., 2.)), res("beast-dry", "beast", (x+.5, y+2., UP), -1.2, (1.6, 1.6, 1.6)),
+                  res("cell-w", "store", (cx-.95, y2+1.55, cz), math.pi/2, (.8, .75, 1.)), res("cell-e", "store", (cx+.95, y2+1.75, cz), -math.pi/2, (.8, .75, 1.)),
+                  *[res(f"ring-{i}", "store", (x+q*math.cos(math.radians(d)), y+q*math.sin(math.radians(d)), UP), math.radians(d+90), (1.25, 1.25, 1.6) if i == 1 else (.8, .8, 1.2)) for i, (d, q) in SPOT.items()],
                   res("empty-block", "top", (bx, by, FLOOR+1.24), 0., (1.1, 1.1, 1.), True)],
         spots=spots, walls=[], windows=[], plants=[], fires=[],
         lights=[dict(kind="well", at=[bx, by, 4.5], radius=9., strength=2.0, colour=[.55, .92, .72], shadow=True, fixture="the shaft over the block, open to the day through a man's height of water; at night a third as strong"),
@@ -130,11 +138,10 @@ def drowned():
     print(room["cost"])
     left = lambda i, at, why, **k: dict(id=i, at=at, why=why, **k)
     things = [dict(id="chest", piece="saxhleel log chest", role="container", put=dict(fills="cell-chest"), owner="free", contents="the place's reward", lock=3, must=True, why="the one chest of the drowned hall, on the dry floor of the side cell; its lock has no key"),
-              it("cell-urn", "woven urn", "store", "a temple jar, still stopped", corner="nw", **{"in": "zone:C"}, gap=.08), it("cell-urn-2", "woven urn", "store", "another, empty", corner="ne", **{"in": "zone:C"}, gap=.08),
-              it("urn-1", "great urn", "store", "water was carried up to the eye in it", against="n", **{"in": "zone:U"}, along=.32), it("urn-2", "woven urn", "store", "stands where it was last set down", at="urn-1", side="left", gap=.12),
-              it("urn-3", "woven urn", "store", "one of a row of three; the third is gone", against="s", **{"in": "zone:U"}, along=.3), it("urn-4", "woven urn", "store", "the second of the row", at="urn-3", side="left", gap=.14)]
+              it("cell-urn", "woven urn", "store", "a temple jar, still stopped", fills="cell-w"), it("cell-urn-2", "painted urn", "store", "another, empty", fills="cell-e"),
+              *[it(f"urn-{i}", p, "store", w, fills=f"ring-{i}") for i, p, w in RING]]
     furnish = dict(room="DrownedHall", kind="temple", about="a temple nobody has used since the sea came in; pottery stands where it was left on the dry floors, and nothing loose is left in the water", things=things,
-                   left_free=[left("eye", "eye", "the giant's other eye lies here, an item of ours"), left("block", "empty-block", "nothing stands on it: that is what the twelve figures are looking at"), left("water", "zone:H", "a flooded floor; whatever could float or rot is gone"),
+                   left_free=[left("eye", "eye", "the giant's other eye lies here, an item of ours"), left("dark-way", "enter", "the first room has no light of its own; it is the dark the player walks into"), left("dark-cell", "store", "the side cell is found by carrying a light"), left("block", "empty-block", "nothing stands on it: that is what the twelve figures are looking at"), left("water", "zone:H", "a flooded floor; whatever could float or rot is gone"),
                               left("first", "zone:A", "waist deep in the sea"), left("deep", "zone:P", "under water"), *[left(f"wall-{z}{w}", "zone:"+z, "bare temple stone; the carving is on the three lintels", wall=w) for z in "AHCU" for w in "nesw"]])
     write("DrownedHall", room, furnish, S, tris(P, refs))
     return room
@@ -146,20 +153,20 @@ def DEEP():
 
 def headhall():
     """The home in the giant's head, written in the place's own metres (x east, y north) with its floor at 0, as the outdoor spaces are."""
-    P = dict(models.pieces(["head"]))
+    P = {**models.pieces(["head"]), "HeadBoards": headroom.boards()}
     if hasattr(head, "climb"):       # the steps need headroom that only the head's own shell can give (asked for on pull request 10)
         P["HeadSteps"] = headroom.steps()
     hx, hy, ha, hz = plan.HEAD
-    z0 = hz+head.FLOOR
-    refs = [(k, (hx, hy, hz-z0), ha) for k in ("Head", "HeadHall", "HeadSteps") if k in P]
+    z0 = hz+headroom.DECK
+    refs = [(k, (hx, hy, hz-z0), ha) for k in ("Head", "HeadHall", "HeadBoards", "HeadSteps") if k in P]
     S = [q for k, at, a in refs for q in boxed(P[k], at, a)]
     w = lambda u, v, z=0.: [round(q, 3) for q in (*plan.at(plan.HEAD, u, v)[:2], z)]
     put = lambda i, role, u, v, b, e, built=False: dict(id=i, role=role, position=[*w(u, v), round(ha+b, 4)], extent=list(e), built=built)
     H = math.pi/2
     C = np.array([w(u, v)[:2] for u in (-2.5, 2.5) for v in (-5.1, -.3)])
     DIVER, BOAT = "Tsatva-Ru the diver", "the boatman"
-    res = [put("berth-1", "berth", 1.98, -4.0, H, (2.1, .95, 1.3)), put("berth-2", "berth", -.95, -4.58, 0., (2.1, .95, 1.3)), put("back", "chest", .72, -4.75, 0., (1.2, .65, .8)), put("board", "table", 1.86, -1.05, H, (1.4, .95, .9)),
-           put("foot", "store", 2.08, -2.45, H, (.9, .6, 1.)), put("steps", "way", -2.08, -1.7, 0., (.9, 3.2, 3.), True), put("aisle", "floor", .35, -2.5, H, (2.0, 1.02, .1))]
+    res = [put("berth-1", "berth", 1.90, -3.30, H, (2.1, .95, 1.3)), put("berth-2", "berth", -.95, -4.58, 0., (2.1, .95, 1.3)), put("back", "chest", .60, -4.72, 0., (1.2, .65, .8)), put("board", "table", 1.90, -.98, H, (1.4, .95, .9)),
+           put("jars", "store", 1.80, -4.72, 0., (.75, .6, 1.2)), put("steps", "way", -2.08, -1.7, 0., (.9, 3.2, 3.), True), put("aisle", "floor", .15, -2.5, H, (2.0, 1.02, .1)), put("foot", "store", -1.15, -.62, math.pi, (.6, .6, .6)), put("oils", "store", 1.30, -4.85, 0., (.32, .32, .4)), put("floats", "store", -2.20, -.75, 0., (.5, .5, .6)), put("line", "store", -1.62, -.70, math.pi, (.5, .5, .3))]
     room = dict(
         shell="HeadHall", slot="HeadHall", title="The Giant's Mouth", outdoors=True, world=[plan.ANCHOR[0], plan.ANCHOR[1], round(z0*U, 1)], turn=0,
         about="The divers' home, inside the giant's head. You walk in over the tongue. Two pallets lie at the back, a table with the week's finds stands by the jaw, and steps of spare blocks go up to the empty eye and out over the brow.",
@@ -169,22 +176,22 @@ def headhall():
         lives=[dict(who=DIVER, use="berth", at="berth-1"), dict(who=BOAT, use="berth", at="berth-2")], operator=DIVER, arrival=[*w(0, 1.6), round(ha+math.pi, 4)],
         doors=[dict(slot="the mouth", kind="way in", position=[*w(0, 1.6), round(ha+math.pi, 4)], arrival=[*w(0, 1.6), round(ha+math.pi, 4)])],
         bounds=dict(lo=[*np.round(C.min(0), 3).tolist(), 0.], hi=[*np.round(C.max(0), 3).tolist(), 3.5]), zones=[dict(zone="A", lo=[*np.round(C.min(0), 3).tolist(), 0.], hi=[*np.round(C.max(0), 3).tolist(), 3.5], floor=24., headroom=3.4)],
-        checks={"middle": w(.2, -2.6), "steps-foot": w(-2.05, -3.62)}, routes=dict(eye=[w(-2.05, -3.5), w(-2.05, -.6, headroom.TOP-head.FLOOR), w(-2.8, .25, 3.04)]),
-        views={k.split("/")[1]: [w(*v[0][:2], v[0][2]-head.FLOOR), w(*v[1][:2], v[1][2]-head.FLOOR), v[2]] for k, v in insides.VIEWS.items() if k.startswith("HeadHall")},
+        checks={"middle": w(.2, -2.6), "steps-foot": w(-2.05, -3.62)}, routes=dict(eye=[w(-2.05, -3.5), w(-2.05, -.6, headroom.TOP-headroom.DECK), w(-2.8, .25, 3.04)]),
+        views={k.split("/")[1]: [w(*v[0][:2], v[0][2]-headroom.DECK), w(*v[1][:2], v[1][2]-headroom.DECK), v[2]] for k, v in insides.VIEWS.items() if k.startswith("HeadHall")},
         uses=[dict(use="sleep", at=w(.6, -4.2), size=[1.8, 4.4]), dict(use="eat", at=w(1.5, -1.2), size=[1.8, 1.8])], serves=[], reserves=res, spots=[], walls=[], windows=[], plants=[],
-        fires=[dict(id="hall-lamp", kind="lantern", at=w(0, -2.2, 3.47-.59), light=True, fixture="HeadHall", same_as="the row of ARGYsaHeadHall in draft/fires.json: one lamp, written once in the game")], lights=[], mostLightsAtOneSpot=1,
+        fires=[dict(id="hall-lamp", kind="lantern", at=w(0, -2.2, round(4.47-.59-headroom.DECK, 3)), light=True, fixture="HeadHall", same_as="the row of ARGYsaHeadHall in draft/fires.json: one lamp, written once in the game")], lights=[], mostLightsAtOneSpot=1,
         people=[dict(who=DIVER, at="board-1", side="front", does="sorts what she brought up")], faults=[])
-    room["cost"] = dict(triangles=sum(P[k].count for k in ("HeadHall", "HeadSteps") if k in P), solids=len(S))
+    room["cost"] = dict(triangles=sum(P[k].count for k in ("HeadHall", "HeadBoards", "HeadSteps") if k in P), solids=len(S))
     print(room["cost"])
     bed = lambda i, who, spot, why: dict(id=i, piece="sleeping pallet", role="bed", put=dict(fills=spot), user=who, must=True, why=why)
     things = [bed("bed-1", DIVER, "berth-1", "she sleeps along the jaw, her head to the back"), bed("bed-2", BOAT, "berth-2", "he sleeps across the back, out of the draught"),
               dict(id="chest", piece="household chest", role="container", put=dict(fills="back"), owner=DIVER, contents="household", lock=1, must=True, why="dry clothes for two and what she will not sell; the key is on her belt"),
               it("board-1", "small table", "table", "what came up this week is sorted here, by the light from the mouth", fills="board"),
               dict(id="finds", role="goods", put=dict(on="board-1"), goods="household", owner=DIVER, amount="full", why="a silver cup, a plate, a knife and a coin purse, all from the bight"),
-              it("seat-1", "stool", "seat", "hers, with her back to the light", at="board-1", side="front", gap=.04), it("seat-2", "stool", "seat", "his", at="board-1", side="left", gap=.04),
-              it("nets", "net basket", "store", "the bag she brings things up in, still wet", fills="foot"), it("rope", "rope coil", "store", "the line tied to a diver's waist", at="nets", side="left", gap=.1),
-              it("oil", "murk jar", "store", "oil for the skin, against the cold of the water", at="chest", side="left", gap=.08), it("jar", "tall jar", "store", "fresh water", at="chest", side="right", gap=.05),
-              it("rug", "rush rug", "dressing", "always damp", fills="aisle"), it("basket", "lidded basket", "store", "net floats and line", at="oil", side="left", gap=.06)]
+              it("seat-1", "stool", "seat", "hers, with her back to the light", at="board-1", side="front", gap=.04, slide=0), it("seat-2", "stool", "seat", "his", at="board-1", side="right", gap=.04),
+              it("nets", "net basket", "store", "the bag she brings things up in, still wet", fills="foot"),
+              it("jar", "tall jar", "store", "fresh water", fills="jars"), it("oil", "murk jar", "store", "oil for the skin, against the cold of the water", fills="oils"),
+              it("rug", "rush rug", "dressing", "always damp", fills="aisle"), it("basket", "lidded basket", "store", "net floats and line", fills="floats"), it("rope", "rope coil", "store", "the line tied to a diver's waist", fills="line")]
     furnish = dict(room="HeadHall", kind="home", about="a home for two who work the water, with no door to shut; the steps to the eye are the coolest seat in Ysan", things=things,
                    left_free=[dict(id="way", at="steps", why="the way up to the empty eye"), dict(id="mouth", at="door-1", why="the open mouth"), *[dict(id="wall-"+q, at="zone:A", wall=q, why="the inside of a carved head: nobody would drive a peg into it") for q in "nesw"]])
     write("HeadHall", room, furnish, S, tris(P, refs))

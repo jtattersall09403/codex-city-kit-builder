@@ -21,13 +21,14 @@ def main(argv):
     sheet_deep.main()
     P, refs, lamps, views = insides.scene(want)
     skins = {k: (1, (.5, .45, .38), v["gloss"], v["spec"]) for k, v in LOOKS.items()}
-    skins.update(water=(1, (.02, .045, .035), 400, .6), glow=(1, (1., .8, .5), 10, .1), plain=(1, (.30, .22, .14), 14, .2))
+    skins.update(water=(1, (.02, .045, .035), 400, .6), glow=(1, (1., .8, .5), 10, .1), clay=(1, (.50, .50, .50), 30, .25), plain=(1, (.30, .22, .14), 14, .2))
     S = Inside(skins, HERE.parent/"draft"/"maps", ambient=.55, tone=(.70, .95, .88), grey=grey, lit="glow", glow=3.)
     for k, m in P.items():
         S.piece(k, m.merged())
     for k, at, a in refs:
         o = S.place(k, at, a)
-        water = o if k == "Water" else None
+        if k == "Water":
+            water = o
     for q in lamps:
         S.lamp(q["at"], q["colour"], q["watts"], q["radius"])
     Path(out).mkdir(parents=True, exist_ok=True)

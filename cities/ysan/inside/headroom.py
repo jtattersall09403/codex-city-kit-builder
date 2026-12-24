@@ -10,13 +10,33 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import head  # noqa: E402
-from stock import SEA, STONE, block, mesh, rand, tone  # noqa: E402
+from stock import SEA, STONE, WOOD, block, craft, mesh, rand, tone  # noqa: E402
 
 F = head.FLOOR
 N, RISE, GO = 9, .30, .30
 X = (-2.50, -1.66)
 Y0 = -3.25                                   # the first step's front
 TOP = F+N*RISE
+DECK = F+.09                                 # the boards the divers laid, and what everything in the room stands on
+
+
+def boards():
+    """Boards of broken boats laid side by side on the cold stone, so two people can sleep dry; their ends go in under the wall's foot."""
+    M, R = mesh.Mesh(), rand("ysan head boards")
+    x = -2.44
+    k = 0
+    while x < 2.44-.05:
+        w = min(R.uniform(.24, .36), 2.44-x)
+        w = 2.44-x if 2.44-x-w < .2 else w
+        edge = .22 if x < -2.2 or x+w > 2.2 else 0
+        a, b = -5.06+edge, -.34-edge
+        cut = R.uniform(-3.6, -1.8)
+        for y0, y1 in ((a, cut-.004), (cut+.004, b)):
+            craft.member(M, (x+w/2, y0, DECK-.03), (x+w/2, y1, DECK-.03), w-.012, .06, WOOD, f"b{k % 7}", arris=.008, col=R.uniform(.55, .95), seed=k)
+            k += 1
+        x += w
+    M.solid((0, -2.7, DECK-.1), (5., 4.8, .2))
+    return M
 
 
 def steps():
@@ -39,4 +59,4 @@ def steps():
 
 
 if __name__ == "__main__":
-    print(steps().count)
+    print(steps().count, boards().count)

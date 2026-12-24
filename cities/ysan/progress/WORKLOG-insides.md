@@ -1,16 +1,16 @@
 # Ysan's insides: work log
 
-At 90 or over: 0 of 7. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 0 of 7 (every item waits on the one reader sitting). The count is against the 90 per cent bar of `docs/when-to-stop.md`.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
-| 1. Flooded stair and passage | 75 | a last look at the joints | this one |
-| 2. Sleepers' hall: figures, empty block, three lintels | 75 | 226 triangles over 7,000; shoulders of the figures close up | this one |
-| 3. Side cell | 60 | chest and jars overlap | this one |
-| 4. Dry upper chamber and the shaft's foot | 70 | bowl of the eye block, looked at again | this one |
-| 5. The two doors' inside halves | 70 | export | this one |
-| 6. The room in the giant's head | 30 | furniture placed clear; the way up to the empty eye waits on the head's shell | this one |
-| 7. Records, export, one reader sitting, handover | 20 | export, reader, handover | this one |
+| 1. Flooded stair and passage | 85 | the reader | this one |
+| 2. Sleepers' hall: figures, empty block, three lintels (6,970 triangles) | 85 | the reader | this one |
+| 3. Side cell with the reward's chest | 85 | the reader | this one |
+| 4. Dry upper chamber and the shaft's foot | 85 | the reader | this one |
+| 5. The two doors' inside halves | 85 | the reader | this one |
+| 6. The room in the giant's head | 80 | the reader; the way up to the empty eye waits on the head's shell | this one |
+| 7. Records, export, one reader sitting, handover | 60 | reader, handover | this one |
 
 ## Choices, with reasons
 
@@ -19,3 +19,5 @@ At 90 or over: 0 of 7. The count is against the 90 per cent bar of `docs/when-to
 - The figures are lofted by hand from sections. Tried first: thinning a mass to 240 triangles, which lost the face.
 - The dry side cell is where the place's reward stands, so the three lintels are over three ways worth taking.
 - The head's shell belongs to the outside's files. The steps to the empty eye (`headroom.py`) are used only when that shell has room for them.
+- The divers laid boards of broken boats over the head's stone floor (`headroom.py`). The laid stones rise and dip by 5 cm, and furniture needs a level floor.
+- The pottery and the chest in the drowned hall stand only on the two dry floors. Nothing loose is left in the water.

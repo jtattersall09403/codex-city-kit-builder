@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import figures  # noqa: E402
@@ -23,13 +25,36 @@ VIEWS = {"DrownedHall/figure": ((-22.9, -5.2, .75), (-22.35, -7.0, .55), 26), "D
 DRY = {"DrownedHall/under", "DrownedHall/stairs"}       # seen from under the water
 
 
+def head_scene():
+    """The giant's head alone, in its own frame, with its lamp and the day at its mouth."""
+    import math
+    import head
+    import plan
+    import standins
+    P = {**models.pieces(["head"]), "HeadBoards": headroom.boards()}
+    if hasattr(head, "climb"):
+        P["HeadSteps"] = headroom.steps()
+    (hx, hy, ha, _z), c, s = plan.HEAD, math.cos(plan.HEAD[2]), math.sin(plan.HEAD[2])
+    P["Standins"] = standins.furniture("HeadHall", lambda q: np.array([c*(q[0]-hx)+s*(q[1]-hy), -s*(q[0]-hx)+c*(q[1]-hy), q[2]+headroom.DECK]))
+    W = mesh.Mesh()
+    W.quad("water", (-34, -9, -40), (3, -9, -40), (3, 7, -40), (-34, 7, -40))
+    P["Water"] = W
+    lamps = [dict(at=(0, -2.2, 3.75), colour=(1., .70, .38), watts=190, radius=.08), dict(at=(0, 5.5, 3.2), colour=(.80, .90, 1.), watts=500, radius=1.2), dict(at=(-4.6, 1.2, 6.2), colour=(.80, .90, 1.), watts=260, radius=.6)]
+    return P, [(k, (0, 0, 0), 0.) for k in P], lamps, VIEWS
+
+
 def scene(want=()):
+    if want and all(w.startswith("HeadHall") for w in want):
+        return head_scene()
     P = {k: f()[0] for k, f in hall.ROOMS.items()}
     P.update(figures.pieces(), ArchDoor=works.slab())
     refs = [(k, (0, 0, 0), 0.) for k in hall.ROOMS]+hall.placed()
     W = mesh.Mesh()
     W.quad("water", (-34, -9, 0), (3, -9, 0), (3, 7, 0), (-34, 7, 0))
     P["Water"] = W
+    import standins
+    P["Standins"] = standins.furniture("DrownedHall")
+    refs.append(("Standins", (0, 0, 0), 0.))
     bx, by = hall.BLOCK
     lamps = [dict(at=(bx, by, 6.4), colour=DAY, watts=3000, radius=.6), dict(at=(bx+.6, by, 4.5), colour=DAY, watts=700, radius=.5), dict(at=(hall.LID[0]+.35, A, 5.2), colour=(.8, .95, .9), watts=90, radius=.2), dict(at=(0, -1.6, .9), colour=DAY, watts=40, radius=.3),
              dict(at=(-7.7, A, .9), colour=DAY, watts=14, radius=.2), dict(at=(-39.3, A, 2.95), colour=(.8, .95, .9), watts=170, radius=.3)]

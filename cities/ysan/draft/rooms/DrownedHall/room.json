@@ -625,6 +625,166 @@
    "built": false
   },
   {
+   "id": "cell-w",
+   "role": "store",
+   "position": [
+    -22.15,
+    4.8,
+    0.15,
+    1.5708
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "cell-e",
+   "role": "store",
+   "position": [
+    -20.25,
+    5.0,
+    0.15,
+    -1.5708
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-1",
+   "role": "store",
+   "position": [
+    -34.773,
+    -0.083,
+    1.25,
+    2.6878
+   ],
+   "extent": [
+    1.25,
+    1.25,
+    1.6
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-2",
+   "role": "store",
+   "position": [
+    -33.675,
+    -0.784,
+    1.25,
+    2.234
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-3",
+   "role": "store",
+   "position": [
+    -38.192,
+    -0.626,
+    1.25,
+    3.9794
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-4",
+   "role": "store",
+   "position": [
+    -34.615,
+    -5.205,
+    1.25,
+    0.4887
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-5",
+   "role": "store",
+   "position": [
+    -33.808,
+    -4.574,
+    1.25,
+    0.8378
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-6",
+   "role": "store",
+   "position": [
+    -37.196,
+    -3.158,
+    1.25,
+    5.1487
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-7",
+   "role": "store",
+   "position": [
+    -37.026,
+    -3.523,
+    1.25,
+    5.4454
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-8",
+   "role": "store",
+   "position": [
+    -37.361,
+    -5.161,
+    1.25,
+    -0.4887
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
    "id": "empty-block",
    "role": "top",
    "position": [
@@ -1062,14 +1222,14 @@
   }
  ],
  "cost": {
-  "triangles": 16185,
+  "triangles": 15929,
   "draws": 23,
   "placed": 23,
   "models": 14,
   "solids": 257,
   "rooms": {
    "passage": 3634,
-   "hall": 7226,
+   "hall": 6970,
    "cell": 902,
    "chamber": 4423
   }

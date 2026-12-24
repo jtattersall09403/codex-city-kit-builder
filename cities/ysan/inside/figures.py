@@ -46,16 +46,16 @@ def figure(kind):
     F = (0, 1., 0)
     B = lambda *a, **k: loft(M, *a, **{**dict(n=4), **k})
     B([((0, -.12, -.02), .82, .66), ((0, -.12, .36), .78, .62)], F, .7, ends="b")                                        # its seat
-    loft(M, [((0, -.17, .32), .54, .44, .7), ((0, -.18, .80), .66, .45), ((0, -.18, 1.01), 1.03, .37), ((0, -.18, 1.17), .50, .33)], F, 1., ends="b", cut=.36)
+    loft(M, [((0, -.17, .32), .54, .44, .7), ((0, -.18, .80), .66, .45), ((0, -.18, 1.00), .88, .37), ((0, -.18, 1.17), .50, .33)], F, 1., ends="b", cut=.36)
     for s in (-1, 1):
         B([((s*.18, -.05, .47), .29, .28), ((s*.215, .42, .535), .25, .25), ((s*.215, .53, .49), .21, .19)], Z, .95, ends="b")               # thigh and knee
         B([((s*.215, .43, .46), .23, .23, .6), ((s*.215, .45, .07), .20, .21, .8)], F, .8, ends="")
         B([((s*.215, .33, .06), .22, .13), ((s*.24, .78, .03), .30, .07)], Z, .8, ends="b")
         if kind == 2 and s > 0:
-            B([((s*.385, -.17, 1.01), .20, .27), ((s*.435, -.12, .82), .17, .19)], F, 1.02, ends="b")
+            B([((s*.355, -.17, 1.04), .13, .19), ((s*.435, -.12, .82), .17, .19)], F, 1.02, ends="b")
             continue
         hand = np.array([s*.24, .36, .70]) if kind != 1 else np.array([s*.085, .27, .70])
-        B([((s*.385, -.17, 1.01), .20, .27), ((s*.455, .045, .60), .18, .18)], F, 1.02, ends="")
+        B([((s*.355, -.17, 1.04), .13, .19), ((s*.455, .045, .60), .18, .18)], F, 1.02, ends="")
         B([((s*.450, -.02, .635), .16, .17), (tuple(hand), .125, .11), (tuple(hand+(-s*.01, .17, -.05)), .17, .045)], Z, 1.02, ends="b")
     nod = -.055 if kind == 1 else 0.
     # neck, then skull and long flat snout in one run, the jaw under it
@@ -223,9 +223,22 @@ def hall_lid():
     return M
 
 
+def unseen(m, hid):
+    """Leave out the triangles nobody can come to see: hid(middle, normal) says which."""
+    for rows in m.parts.values():
+        for i, (P, *rest) in enumerate(rows):
+            T = P.reshape(-1, 3, 3)
+            n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+            on = ~hid(T.mean(1), n/np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None])
+            rows[i] = tuple(v.reshape(len(T), 3, *v.shape[1:])[on].reshape(-1, *v.shape[1:]) if len(v) == 3*len(T) else v[on] for v in (P, *rest))
+    return m
+
+
 def pieces():
     out = {f"HallSleeper{'ABC'[k]}": figure(k) for k in range(3)}
     out.update({f"HallLintel{k+1}": lintel(k) for k in range(3)})
+    for k in "ABC":       # its under side is under the water
+        unseen(out["HallSleeper"+k], lambda c, n: (n[:, 2] < -.8) & (c[:, 2] < .8))
     out.update(HallBlock=empty_block(), HallEyeBlock=eye_block(), HallLid=hall_lid())
     return out
 
