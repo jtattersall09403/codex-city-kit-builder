@@ -106,40 +106,40 @@ Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): 61 rooms looked
 | Room | State | Gives the player | Reader's mark | Still missing | Commit |
 |---|---|---|---|---|---|
 | Archive | handed over | buy or read books and copies of old deeds; a skill book on the stacks | - | the lead's sitting | 14a129d1 |
-| BathInn | handed over | food and drink, a rented bed, a cooking pot; her locked takings | - | the lead's sitting | 14a129d1 |
-| CoastHold | handed over | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | - | the lead's sitting | 14a129d1 |
-| CouncilSeat | handed over | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | - | the lead's sitting | 14a129d1 |
+| BathInn | handed over | food and drink, a rented bed, a cooking pot; her locked takings | - | the lead's sitting | 4186cb8b |
+| CoastHold | handed over | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | - | the lead's sitting | 4186cb8b |
+| CouncilSeat | handed over | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | - | the lead's sitting | 4186cb8b |
 | Custody | handed over | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | - | the lead's sitting | 14a129d1 |
 | Dibellaseum | handed over | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | the lead's sitting | 14a129d1 |
-| HearingHall | handed over | a quest: a letter is handed to the judge at her seat; sealed orders, locked | - | the lead's sitting | 14a129d1 |
+| HearingHall | handed over | a quest: a letter is handed to the judge at her seat; sealed orders, locked | - | the lead's sitting | 4186cb8b |
 | Home14 | handed over | a way on: her road map marks the waystation where bandits hold a carter and their chest | - | the lead's sitting | 14a129d1 |
 | Home15 | handed over | candles, torches and lamp oil for the ruins, and offerings, for sale | - | the lead's sitting | 14a129d1 |
-| Home16 | handed over | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | - | the lead's sitting | 14a129d1 |
+| Home16 | handed over | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | - | the lead's sitting | 4186cb8b |
 | Home17 | handed over | alchemy ingredients by the basket, more than her stall has; a locked chest of seed, its key on the nail above | - | the lead's sitting | 14a129d1 |
 | Home18 | handed over | a dealer in costly things: spice, wine, silver, jewellery; he also teaches Speech here; bribes he turned down, locked | - | the lead's sitting | 14a129d1 |
 | Home19 | handed over | a Speech skill book beside her stool | - | the lead's sitting | 14a129d1 |
-| Home20 | handed over | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | - | the lead's sitting | 14a129d1 |
-| Home21 | handed over | a bakery: bread, flat bread and flour over the counter | - | the lead's sitting | 14a129d1 |
-| Home22 | handed over | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | - | the lead's sitting | 14a129d1 |
+| Home20 | handed over | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | - | the lead's sitting | 4186cb8b |
+| Home21 | handed over | a bakery: bread, flat bread and flour over the counter | - | the lead's sitting | 4186cb8b |
+| Home22 | handed over | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | - | the lead's sitting | 4186cb8b |
 | Home23 | handed over | a way on: a dead courier's last letter, which tells where his strongbox stands | - | the lead's sitting | 14a129d1 |
 | Home24 | handed over | smoked eel and fish for sale where they are smoked | - | the lead's sitting | 14a129d1 |
 | Home25 | handed over | the bank's locked strongbox, the hardest lock in the city | - | the lead's sitting | 14a129d1 |
 | Home26 | handed over | the spice mill sells what a cook needs: salt, flour, spice, greens and seed | - | the lead's sitting | 14a129d1 |
-| Home27 | handed over | a trainer: Earanwe, Destruction, on her practice floor; a warded chest, locked; a Conjuration skill book on the shelf that pupils may use | - | the lead's sitting | 14a129d1 |
+| Home27 | handed over | a trainer: Earanwe, Destruction, on her practice floor; a warded chest, locked; a Conjuration skill book on the shelf that pupils may use | - | the lead's sitting | 4186cb8b |
 | Home28 | handed over | hot food and drink at the shared tables; a locked chest, her share | - | the lead's sitting | 14a129d1 |
 | Home29 | handed over | patched boots, cloaks and light armour sold cheap; robes pilgrims never fetched | - | the lead's sitting | 14a129d1 |
 | Home30 | handed over | a Smithing skill book with his tools | - | the lead's sitting | 14a129d1 |
 | Home31 | handed over | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | - | the lead's sitting | 14a129d1 |
 | Home32 | handed over | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | - | the lead's sitting | 14a129d1 |
-| Home33 | handed over | the judge's private letters, in a locked chest of drawers | - | the lead's sitting | 14a129d1 |
+| Home33 | handed over | the judge's private letters, in a locked chest of drawers | - | the lead's sitting | 4186cb8b |
 | Home34 | handed over | a pilgrim's bed to let; baskets of herbs for sale | - | the lead's sitting | 14a129d1 |
 | Home35 | handed over | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | - | the lead's sitting | 14a129d1 |
 | Home36 | handed over | the Speaker's family things, in a locked cabinet | - | the lead's sitting | 14a129d1 |
 | Home37 | handed over | boots, gloves and leather for sale; she buys hides | - | the lead's sitting | 14a129d1 |
-| Home38 | handed over | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | - | the lead's sitting | 14a129d1 |
+| Home38 | handed over | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | - | the lead's sitting | 4186cb8b |
 | Home39 | handed over | raw fish, roe and scales for sale, to cook or to brew | - | the lead's sitting | 14a129d1 |
 | Home40 | handed over | the fixer's own store: two locked chests, one of them what he is owed | - | the lead's sitting | 14a129d1 |
-| Home41 | handed over | her stake for the next fight, in a locked chest | - | the lead's sitting | 14a129d1 |
+| Home41 | handed over | her stake for the next fight, in a locked chest | - | the lead's sitting | 4186cb8b |
 | HomeCastleBankFactors | handed over | customs seals and what was taken at the quay, locked | - | the lead's sitting | 14a129d1 |
 | HomeCastleBankTallyHouse | handed over | the bank's tallies of who owes what, locked | - | the lead's sitting | 14a129d1 |
 | HomeCastleGateTollHouse | handed over | the toll money, locked, one floor below where they sleep | - | the lead's sitting | 14a129d1 |
@@ -152,17 +152,17 @@ Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): 61 rooms looked
 | Lodge1 | handed over | pearls and old coins the boy has dived up, in the basket of floats | - | the lead's sitting | 5f8376ea |
 | Lodge2 | handed over | arrows for sale: bone heads on reed shafts | - | the lead's sitting | 5f8376ea |
 | Lodge3 | handed over | waxed hoods, cloaks and gloves of canoe cloth for sale | - | the lead's sitting | 14a129d1 |
-| Lodge4 | handed over | his channel chart, which shows where the bay's wrecks lie; the ferry money, locked | - | the lead's sitting | 14a129d1 |
+| Lodge4 | handed over | his channel chart, which shows where the bay's wrecks lie; the ferry money, locked | - | the lead's sitting | 4186cb8b |
 | Lodge5 | handed over | a cooking pot anyone may use, with fish and roots there for the taking | - | the lead's sitting | 14a129d1 |
-| Lodge6 | handed over | finished cord and the roper's money, in a locked chest | - | the lead's sitting | 0a14bc2c |
+| Lodge6 | handed over | finished cord and the roper's money, in a locked chest | - | the lead's sitting | 4186cb8b |
 | Lodge7 | handed over | a trainer: Ree-Sheeh, Alchemy; remedies for sale; an Alchemy skill book | - | the lead's sitting | 5f8376ea |
 | Lodge8 | handed over | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | - | the lead's sitting | 5f8376ea |
-| Lodge9 | handed over | her teacher's ledgers of every ship lost in the bay, in a locked chest | - | the lead's sitting | 14a129d1 |
+| Lodge9 | handed over | her teacher's ledgers of every ship lost in the bay, in a locked chest | - | the lead's sitting | 4186cb8b |
 | PlaitCabin | handed over | river pearls and shells for trade, in a lidded basket | - | the lead's sitting | 14a129d1 |
-| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | 14a129d1 |
-| RiverCabin | handed over | the captain's locked strongbox | - | the lead's sitting | 14a129d1 |
+| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | 4186cb8b |
+| RiverCabin | handed over | the captain's locked strongbox | - | the lead's sitting | 4186cb8b |
 | RuctionHall | handed over | a quest: the fights; Drusus Faleria buys stolen goods; his locked goods | - | the lead's sitting | 14a129d1 |
 | SaltHold | handed over | iron bars by the ladder, light enough to steal | - | the lead's sitting | 14a129d1 |
-| Shopfloor | handed over | general goods for sale; his locked takings | - | the lead's sitting | 14a129d1 |
+| Shopfloor | handed over | general goods for sale; his locked takings | - | the lead's sitting | 4186cb8b |
 | SmithyShop | handed over | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | the lead's sitting | 14a129d1 |
-| Vesting | handed over | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | - | the lead's sitting | 14a129d1 |
+| Vesting | handed over | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | - | the lead's sitting | 4186cb8b |
