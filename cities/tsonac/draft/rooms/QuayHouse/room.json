@@ -216,7 +216,7 @@
 {"id":"candle-6","kind":"candle","at":[3.797,7.771,5.71],
 "light":true,"light_at":[4.057,7.771,5.71],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":16916,"draws":268,"solids":134,"placed":108,"models":71,"sheets":9,"textureMB":43.3,"lights":13},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":16521,"draws":278,"solids":134,"placed":108,"models":71,"sheets":9,"textureMB":43.3,"lights":13},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/cd9acd5ef69331e4","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[0.0,319.998,256.2],
 "yaw":-0.0,"scale":1,"section":"Tsonac/QuayHouse"},

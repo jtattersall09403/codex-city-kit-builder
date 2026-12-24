@@ -205,8 +205,10 @@ def _field(p, s, x0, x1, holes=()):
 def _recess(p, m, x0, x1, z0, z1, d, *, taper=0., back=True, tint=WHITE, floor=None, up=None, down=True):
     """The four reveals and the back of a hole in a wall."""
     t = taper
+    own, m = m, 'ashlar' if m == 'slab' and d > .3 and z1 - z0 > .9 else m      # a deep reveal is coursed like the wall it is cut through
     p.face(m, [(x0, d, z0 + t), (x0, d, z1 - t), (x0, 0, z1), (x0, 0, z0)], tint=tint)
     p.face(m, [(x1, 0, z0), (x1, 0, z1), (x1, d, z1 - t), (x1, d, z0 + t)], tint=tint)
+    m = own
     if down:
         p.face(floor or m, [(x0, 0, z0), (x1, 0, z0), (x1, d, z0 + t), (x0, d, z0 + t)], tint=tint)
     for a, b in ((x0, x1),) if up is None else ((x0, up[0]), (up[1], x1)):      # up is a narrower recess that opens over this one
@@ -497,7 +499,8 @@ def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
         z = -r * i
         y = -tread * i
         if i:
-            p.box(m, 0, y - .015, z - r, w, y + tread + .02, z, .018, 'xXYz', jit=.0)
+            p.box(m, 0, y - .040, z - .055, w, y + tread + .02, z, .020, 'xXY', jit=.0, tint=(1 - .10 * p.rng.random(),) * 3)      # a tread slab, its edge out over the riser
+            p.face(m, [(0, y, z - r), (w, y, z - r), (w, y, z - .05), (0, y, z - .05)], tint=(.74,) * 3)
             p.solid(0, y, -dz, w, y + tread, z)
         else:
             p.box(m, 0, -.015, -r, w, .30, 0, .018, 'xXYz')
@@ -959,6 +962,15 @@ def block(w=1.5, d=1.1, h=.95):
     for x in (-w * .3, w * .3):
         p.box('timber', x - .09, -d / 2 - .1, 0, x + .09, d / 2 + .1, .13, .015, 'z')
     p.box('rock', -w / 2, -d / 2, .13, w / 2, d / 2, .13 + h, .035, jit=.02)
+    for i in range(7):                                 # the row of wedges that is to split it, and the line they were set out by
+        x, t = -w / 2 + w * (i + .7) / 7.4, .13 + h
+        p.box('timber', x - .045, -.030, t - .02, x + .045, .030, t + .006, .004, 'z', tint=(.18, .15, .12))
+        p.box('bits', x - .030, -.012, t - .01, x + .030, .012, t + .050 + p.rng.uniform(0, .03), .004, 'z', tint=(.62, .52, .40))
+    for s, y in ((1, -d / 2), (-1, d / 2)):            # chisel strokes on the faces already begun
+        for i in range(16):
+            x, z = p.rng.uniform(-w / 2 + .1, w / 2 - .2), p.rng.uniform(.25, h - .05)
+            q = [(x, y - s * .008, z), (x + .012, y - s * .008, z - .008), (x + .085, y - s * .008, z + .10), (x + .073, y - s * .008, z + .108)]
+            p.face('slab', q[::s], tint=(1., .97, .90))
     p.solid(-w / 2, -d / 2, 0, w / 2, d / 2, h + .13)
     return p
 

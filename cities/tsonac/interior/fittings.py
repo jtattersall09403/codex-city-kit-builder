@@ -491,6 +491,10 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
                 q[a, j] = (c + x * half * (1 - .05 * min(1, low * 2)), s * (y + .020 * fold * min(1, low * 2.2)), (.045 if d == 0 else .012) - low)
                 dark[a, j] *= 1 - .16 * (1 - (fold + 1.5) / 3) * min(1, low * 3)
         S.sheet(p, 'soft', q, lambda a, j: S.cell('skin', j / k, (at[a] + front) / (front + back)), dark)
+        for e in (-.62, .60):                           # tied, so that no draught takes it off the pole
+            x = c + e * half + r.uniform(-.03, .03)
+            S.ring(p, (x, 0, 0), (0, 1, 0), (0, 0, 1), .066, .014, .008, 8)
+            p.tube('bits', (x, -.070, -.02), (x + r.uniform(-.02, .02), -.078, -r.uniform(.14, .22)), .006, n=3, caps=False, uvw=lambda u, v: (.75 + .02 * v, .1 + .3 * u))
     return p
 
 
@@ -505,9 +509,9 @@ def drape(w=.9, cloth='blanket-a', seed=0):
     for i, (y, z) in enumerate(prof):
         for j in range(n + 1):
             t = j / n - .5
-            f = .5 + .5 * sin(15 * t + 1.3 * i * .4 + seed)
+            f = .5 + .3 * sin(13 * t + .5 * i + seed) + .2 * sin(29 * t - .4 * i + 2 * seed)      # it falls in folds of two sizes
             hang = i > 8
-            q[i, j] = (t * w * (1 - .05 * hang) + skew * d[i], y - (.022 * f if hang or i in (3, 4) else 0) + .02 * sin(4 * t + seed) * (i in (0, 11)), z + (.012 * f if not hang else 0))
+            q[i, j] = (t * w * (1 - .012 * max(0, i - 8)) + skew * d[i] + .012 * sin(2.1 * i + seed), y - (.018 + .016 * max(0, i - 8)) * f * (hang or i in (3, 4)) + .02 * sin(4 * t + seed) * (i in (0, 11)), z + (.020 * f if not hang else -.05 * (2 * t) ** 2 * (i == 11) + .02 * sin(7 * t + seed) * (i == 11)))
             c[i, j] *= 1 - .22 * (1 - f) * (1 if hang else .5)
     S.grid_part(p, q, 0, len(prof) - 1, lambda i, j: S.cell(cloth, j / n, 1 - d[i] / d[-1] * .97), c * np.array(tone), lambda i: i > 8)
     return p
@@ -865,9 +869,14 @@ def fruitbin(w=1.1, kind=0):
                 if abs(x) > w / 2 - size - .02:
                     continue
                 heap = .10 * (1 - (2 * x / w) ** 2) + .05 * (y + d) / d
-                k = size * r.uniform(.86, 1.10)
+                k = size * r.uniform(.70, 1.16)
                 with p.at(x + r.uniform(-.018, .018), y + r.uniform(-.018, .018), h * .74 + heap + lay * size * 1.25 + r.uniform(-.014, .014), a=r.random() * 6, rx=r.uniform(-.7, .7)):
-                    p.lathe('plaster', [(0, -k * tall), (k * .78, -k * .55 * tall), (k, 0), (k * .74, k * .62 * tall), (0, k * .86 * tall)][lay * 0 + 1:], n=6, tint=r.choice(tones))
+                    p.lathe('plaster', [(k * .72, -k * .60 * tall), (k * .98, -k * .10), (k * .90, k * .42 * tall), (k * .50, k * .78 * tall), (.004, k * .80 * tall)], n=8, tint=tuple(v * r.uniform(.72, 1.08) for v in r.choice(tones)))
+                    if r.random() < .30:                # its stalk, and a leaf left on
+                        p.tube('timber', (0, 0, k * .74 * tall), (.006, .004, k * .74 * tall + .026), .004, n=3, caps=False, tint=(.5, .42, .28))
+                        a, l = r.uniform(0, 6.28), r.uniform(.05, .08)
+                        u, v, z = np.array((cos(a), sin(a), 0)), np.array((-sin(a), cos(a), 0)) * l * .30, np.array((0, 0, k * .74 * tall + .020))
+                        p.face('plaster', [z, z + u * l * .5 - v + (0, 0, .012), z + u * l, z + u * l * .5 + v + (0, 0, .012)], tint=(.24, .34, .14), two=True)
     p.solid(-w / 2, -d, 0, w / 2, 0, h + .12)
     return p
 
@@ -1170,4 +1179,32 @@ def herbrack(w=1.5, seed=0):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, paddles, bellows, sparpost, herbrack)}
+
+def potframe(r=.80, high=1.92, low=.46):
+    """Three poles lashed over a floor fire, and an iron cradle hung from them on cords: a pot sits in it over the flames, off the ash."""
+    p = Piece(f'Potframe-{int(r * 100)}-{int(high * 100)}')
+    iron = lambda a, b: (.05 + .30 * a, .56 + .30 * b)
+    cord = lambda a, b: (.75 + .03 * b, .1 + .3 * a)
+    top = np.array((0, 0, high))
+    for i in range(3):
+        a = 2 * pi * i / 3
+        o, t = np.array((cos(a), sin(a), 0)), np.array((-sin(a), cos(a), 0))
+        up = top + t * .035
+        d = (up - o * r) / np.linalg.norm(up - o * r)
+        S.crooked(p, o * r, up + d * p.rng.uniform(.14, .26), .034, .024, 8, .018)
+        with p.at(*(o * (r + .01)), a=a):
+            p.solid(-.05, -.05, 0, .05, .05, 1.0)
+        n = o * .36 + (0, 0, low)                       # a cord down to each third of the ring
+        p.tube('bits', (0, 0, high - .26), n, .007, n=5, caps=False, uvw=cord)
+        p.box('bits', *(n - .016), *(n + .016), .005, tint=(.40, .38, .36))
+        p.tube('bits', o * .355 + (0, 0, low), (0, 0, low), .010, n=6, caps=False, uvw=iron, tint=(.40, .38, .36))
+    for i in range(18):
+        a, b = 2 * pi * i / 18, 2 * pi * (i + 1) / 18
+        p.tube('bits', (.36 * cos(a), .36 * sin(a), low), (.36 * cos(b), .36 * sin(b), low), .012, n=6, caps=False, uvw=iron, tint=(.40, .38, .36))
+    S.lash(p, top, (1, 0, .5), (-.4, .9, .5), .046, .046, .16)
+    p.tube('bits', top - (0, 0, .02), (0, 0, high - .27), .012, n=6, caps=False, uvw=cord)
+    return p
+
+
+
+MAKERS = {f.__name__: f for f in (potframe, knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, paddles, bellows, sparpost, herbrack)}

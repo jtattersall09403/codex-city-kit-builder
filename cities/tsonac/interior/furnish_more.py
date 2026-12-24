@@ -137,7 +137,7 @@ def high_watch():
         hung('cloaks', 'cloak pegs', 'n', 'A', .3, 1.55, 'by the beds, to be found in the dark'), hung('chart', 'woven panel', 'n', 'A', .1, 1.45, 'the hill and its paths, woven'),
         
         goods('supper', 'table', 'kitchen', me, 'some', 'bread, a jug and the watch tally'), goods('on-kit', 'kit', 'tools', me, 'few', 'a lamp being trimmed')],
-        left_free=[free('tank-side', 'zone:A', 'people come with pitchers and queue round the tank')])
+        left_free=[free('rack', 'spears', 'its arms are fixed on it'), free('tank-side', 'zone:A', 'people come with pitchers and queue round the tank')])
 
 
 def wheelwright():
@@ -333,7 +333,7 @@ def listening_room():
         t('water', 'wide jar', 'store', {'corner': 'se', 'in': 'zone:A', 'back': 's'}, 'people wake thirsty'), over('chimes', 'wind chimes', 'ledge-1', [.5, .5], 'rung softly to bring a dreamer back'),
         goods('files', 'records', 'papers', me, 'full', 'dreams by season, and a book on Alteration'), goods('cups', 'ledge-1', 'household', me, 'some', 'cups and a sleeping draught'),
         # the scribe sits by the shelf, so a dream is written down while it is fresh
-        t('scribe', 'small table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .62}, 'a dream is written down here while it is fresh', user='the scribe', must=True), seat('scribe-seat', 'scribe', 'right', 'the scribe'),
+        t('scribe', 'small table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .56}, 'a dream is written down here while it is fresh', user='the scribe', must=True), seat('scribe-seat', 'scribe', 'right', 'the scribe'),
         t('bench-2', 'back bench', 'seat', {'against': 'n', 'in': 'zone:A', 'along': .3}, 'for those who come only to listen', user='dreamers'),
         goods('fresh', 'scribe', 'papers', me, 'some', 'a dream half written, a quill and an inkwell')],
         left_free=[free('floor', 'listening-floor', 'people sit in a ring on the steps')])

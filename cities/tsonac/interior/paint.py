@@ -98,8 +98,8 @@ def bits():
 
 
 # The diagonal reed lattice that the streets show in every window, here with scraped horn behind it and the day behind that.
-PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((164, 150, 122), .4), ((190, 178, 150), .25), ((132, 118, 90), .2), ((108, 100, 78), .15)), lead=(84, 62, 40), bar=.016, raised=.010, clear=.2, tilt=.6, lamp=(222, 200, 160),
-                    inside=.75, even=.2, dirt=.8, seed=23)
+PANE = glass.Window(pattern='lozenge', panes=(6, 6), tints=(((168, 146, 104), .32), ((206, 188, 148), .18), ((126, 112, 74), .22), ((92, 98, 66), .16), ((150, 104, 58), .12)), lead=(84, 62, 40), bar=.016, raised=.010, clear=.2, tilt=.6, lamp=(222, 200, 160),
+                    inside=.75, even=.0, dirt=1., seed=23)
 
 
 OWN = dict(slab=(slab, .35), rock=(rock, .75))      # and how far each is brought to the depth of the game's own stone

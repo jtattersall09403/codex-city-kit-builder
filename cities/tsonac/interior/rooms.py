@@ -253,6 +253,7 @@ CCCCAAAAAAA
     r.mark(8, 5, 'n', 'niche', 'lamp')
     start(r)
     r.free('firepit', (), 7.2, 3.1)
+    r.free('potframe', (), 7.2, 3.1, 0)
     r.fit('bench', (4,), 5, 5, 'n', dx=-.5)
     r.fit('bench', (3,), 9, 0, 's', dx=0)
     r.berth(0, 1, 'w', -.85)
@@ -262,7 +263,7 @@ CCCCAAAAAAA
     r.berth(3, 1, 'e', -.35)
     r.use('cook', 5.4, 2.4, 6.3, 3.8, 'w', h=.4, fill=0, who='the household', id='hearth-side')
     r.bare(0, 3, 'w', 1, 'papers')
-    eye(r, 'door', 10.3, .9, 5, 3.8, tz=1.5)
+    eye(r, 'door', 10.4, 1.9, 5, 3.4, tz=1.4)
     eye(r, 'papers', 3.4, 3.3, .6, 5.6)
     return r
 
@@ -319,6 +320,7 @@ def HighWatch():
     r.use('store', 8.2, 5.7, 9.8, 6.7, 's', who='the watch', id='pitchers')
     eye(r, 'door', 8.6, .7, 3.6, 6)
     eye(r, 'tank', 1.5, 1.9, 5.6, 6)
+    eye(r, 'arms', 4.6, 1.2, 9.4, 5.6)
     return r
 
 
@@ -471,6 +473,7 @@ def QuarryBunks():
     r.bare(11, 3, 'e', 1, 'ropes')
     eye(r, 'door', 6.2, .6, 1, 5)
     eye(r, 'east', 1.4, 2.8, 11.4, 2)
+    eye(r, 'beds', 6.4, 1.0, 2.0, 5.7)
     return r
 
 
@@ -564,6 +567,7 @@ def SmokeHouse():
     r.use('store', 7.9, 5.6, 8.9, 7.4, 'w', who='the hunters', id='cured-stock')
     eye(r, 'door', 3.6, .6, 5, 6, tz=1.6)
     eye(r, 'up', .8, 7.3, 6, 2, tz=2.5)
+    eye(r, 'counter', 7.6, 3.3, 3.4, .5, tz=1.3)
     return r
 
 
@@ -600,6 +604,7 @@ def Wheelwright():
     r.use('craft', .1, .9, .9, 1.9, 'e', h=1., who='the wheelwright', id='shaving-horse')
     r.bare(2, 3, 'n', 1, 'spokeshaves')
     eye(r, 'door', 5.4, .5, 1, 3.2)
+    eye(r, 'wheels', .6, 3.3, 5.4, .9)
     return r
 
 
@@ -660,6 +665,7 @@ def CarversYard():
     r.use('store', .1, 3.6, 1, 4.9, 's', who='the carver family', id='sealed-chest')
     r.use('sell', 1.2, 1.6, 2.8, 3.4, 'e', h=.2, fill=0, who='the carver family', id='clear-floor')
     eye(r, 'door', 3.5, .9, .8, 3.6, lens=16)
+    eye(r, 'counter', 3.3, 4.4, .6, .6, lens=16)
     return r
 
 

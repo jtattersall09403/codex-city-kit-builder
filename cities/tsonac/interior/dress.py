@@ -254,6 +254,7 @@ BARE = {'TreeMindersHall': (('C', 'w', 'the screen with the corded tree is this 
 # One more working part of the same life for a room that stood barer than Skyrim's of its kind (full.py counts it). Found a place in the room as it is:
 # `dress.py --also Room` moves nothing that stands there. A piece written "a|b" is the first of them that fits.
 ALSO = dict(
+    HighWatch=[w('spears', 'weapon rack', 'zone:A', 'the watch takes its arms from here at the bell', 'kit', user='the watch')],
     CaravanHouse=[w('food', 'store barrel', 'zone:A', 'meal for the families', 'wood', owner='the owners', contents='food', lock=0), w('goods-5', 'tall jar', 'zone:A', 'oil for the next journey', 'ledgers', 'food'),
         w('mat-desk', 'rush rug', 'ledger-desk counter-1', 'guards come in with the road on their feet')],
     HuntersHouse=[

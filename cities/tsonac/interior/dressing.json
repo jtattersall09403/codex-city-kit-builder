@@ -150,7 +150,7 @@
   {"id": "fuel", "piece": "firewood", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food", "to": "left"}, "why": "callers bring wood instead of a gift"},
   {"id": "gift-basket", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "elder-seat", "to": "left"}, "why": "gifts not yet put away"},
   {"id": "grain", "piece": "lidded basket", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.12}, "why": "meal for the pot"},
-  {"id": "herbs", "piece": "drying elves ear", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.5]}, "why": "for the pot"},
+  {"id": "herbs", "piece": "drying elves ear", "role": "dressing", "put": {"over": "food", "where": [0.2, 0.5]}, "why": "for the pot"},
   {"id": "robe", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "w", "in": "zone:B", "along": 1, "height": 1.55}, "why": "the elder's good cloak"},
   {"id": "oil", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:C", "along": 0}, "why": "lamp oil, for writing after dark"},
   {"id": "waiting", "role": "goods", "put": {"on": "ledge-2"}, "goods": "for sale", "owner": "the weaver", "amount": "full", "why": "shirts, robes and shoes, folded for a buyer"}
@@ -203,7 +203,8 @@
   {"id": "mat-t", "piece": "rush rug", "role": "dressing", "put": {"at": "table", "side": "front", "gap": 0.02}, "why": "the floor is always wet"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.85, 0.5]}, "why": "smoked fish"},
   {"id": "wait", "piece": "bench", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.5}, "why": "people wait their turn at the water", "user": "those who come for water"},
-  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "lost cups"}
+  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "lost cups"},
+  {"id": "spears", "piece": "weapon rack", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.12}, "why": "the watch takes its arms from here at the bell", "user": "the watch"}
  ]},
 "HuntersHouse": {"fits": [
   {"fit": ["butt", [0.46], 8.161, 1.347, 0.009, 4.7124], "why": "whoever wants to learn the bow shoots across the room at it"},
