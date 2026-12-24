@@ -10,9 +10,8 @@
   {"id": "bench-tools", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the wheelwright", "amount": "full", "why": "mallet, augers and a half made hub"},
   {"id": "small-tools", "role": "goods", "put": {"on": "spokeshaves"}, "goods": "tools", "owner": "the wheelwright", "amount": "full", "why": "spokeshaves and chalk"},
   {"id": "planks", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0, "height": 1.75}, "why": "the pattern for a hub", "pose": [1.397, 3.571, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "shavings", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.88}, "why": "shavings, for lighting fires", "pose": [4.584, 3.332, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "shavings", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "shavings, for lighting fires", "pose": [4.024, 3.342, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "supper", "piece": "hanging basket", "role": "dressing", "put": {"over": "ledge-1", "where": [0.3, 0.3]}, "why": "supper, off the floor", "pose": [0.46, 3.223, 2.324, 0.0], "form": "ware:HungBasket"},
-  {"id": "axle-1", "role": "goods", "put": {"on": "slab-1"}, "goods": "tools", "owner": "the wheelwright", "amount": "few", "why": "a mallet"},
-  {"id": "axle-2", "role": "goods", "put": {"on": "slab-2"}, "goods": "tools", "owner": "the wheelwright", "amount": "few", "why": "a pot of grease"}
+  {"id": "axle-1", "role": "goods", "put": {"on": "slab-1"}, "goods": "tools", "owner": "the wheelwright", "amount": "few", "why": "a mallet"}
  ],
  "left_free": [{"id": "axle", "at": "axle-side", "why": "the wheelwright walks round the axle"}]}

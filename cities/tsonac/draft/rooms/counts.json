@@ -1,6 +1,6 @@
 {
  "rooms": 27,
- "models": 910,
+ "models": 923,
  "sheets": {
   "ashlar": 8.0,
   "basalt": 2.0,
@@ -83,7 +83,7 @@
    "faults": 0
   },
   "HighWatch": {
-   "triangles": 6989,
+   "triangles": 7041,
    "draws": 101,
    "solids": 42,
    "placed": 43,
@@ -95,11 +95,11 @@
    "faults": 0
   },
   "MasonWest": {
-   "triangles": 24585,
-   "draws": 194,
-   "solids": 112,
-   "placed": 90,
-   "models": 68,
+   "triangles": 25123,
+   "draws": 196,
+   "solids": 113,
+   "placed": 91,
+   "models": 69,
    "sheets": 12,
    "textureMB": 49.3,
    "lights": 12,
@@ -107,11 +107,11 @@
    "faults": 0
   },
   "MasonEast": {
-   "triangles": 16703,
-   "draws": 118,
-   "solids": 52,
-   "placed": 47,
-   "models": 39,
+   "triangles": 17137,
+   "draws": 120,
+   "solids": 53,
+   "placed": 48,
+   "models": 40,
    "sheets": 11,
    "textureMB": 56.0,
    "lights": 6,
@@ -119,7 +119,7 @@
    "faults": 0
   },
   "QuarryHouse": {
-   "triangles": 11442,
+   "triangles": 11546,
    "draws": 68,
    "solids": 34,
    "placed": 34,
@@ -191,23 +191,23 @@
    "faults": 0
   },
   "CartStore": {
-   "triangles": 9291,
-   "draws": 90,
-   "solids": 36,
-   "placed": 35,
-   "models": 24,
-   "sheets": 8,
-   "textureMB": 26.7,
+   "triangles": 13967,
+   "draws": 94,
+   "solids": 39,
+   "placed": 37,
+   "models": 26,
+   "sheets": 9,
+   "textureMB": 37.3,
    "lights": 5,
    "mostLightsAtOneSpot": 5,
    "faults": 0
   },
   "Wheelwright": {
-   "triangles": 6007,
-   "draws": 60,
-   "solids": 28,
-   "placed": 24,
-   "models": 23,
+   "triangles": 7163,
+   "draws": 61,
+   "solids": 29,
+   "placed": 25,
+   "models": 25,
    "sheets": 6,
    "textureMB": 22.7,
    "lights": 5,
@@ -215,7 +215,7 @@
    "faults": 0
   },
   "RaftStore": {
-   "triangles": 14787,
+   "triangles": 14693,
    "draws": 93,
    "solids": 65,
    "placed": 48,
@@ -263,11 +263,11 @@
    "faults": 0
   },
   "SapSeller": {
-   "triangles": 21472,
-   "draws": 130,
-   "solids": 58,
-   "placed": 54,
-   "models": 39,
+   "triangles": 28889,
+   "draws": 139,
+   "solids": 59,
+   "placed": 57,
+   "models": 42,
    "sheets": 10,
    "textureMB": 45.3,
    "lights": 7,
@@ -287,13 +287,13 @@
    "faults": 0
   },
   "FruitReturn": {
-   "triangles": 9926,
-   "draws": 75,
+   "triangles": 18922,
+   "draws": 82,
    "solids": 39,
-   "placed": 37,
-   "models": 23,
-   "sheets": 9,
-   "textureMB": 34.7,
+   "placed": 40,
+   "models": 26,
+   "sheets": 10,
+   "textureMB": 36.7,
    "lights": 8,
    "mostLightsAtOneSpot": 5,
    "faults": 0
@@ -335,7 +335,7 @@
    "faults": 0
   },
   "Xanmeer": {
-   "triangles": 94821,
+   "triangles": 94925,
    "draws": 511,
    "solids": 304,
    "placed": 275,
@@ -359,6 +359,18 @@
    "corners": 846,
    "shapes": 1,
    "solids": 3
+  },
+  "ARGTsoInBanker105": {
+   "triangles": 434,
+   "corners": 951,
+   "shapes": 2,
+   "solids": 1
+  },
+  "ARGTsoInBanker125": {
+   "triangles": 434,
+   "corners": 947,
+   "shapes": 2,
+   "solids": 1
   },
   "ARGTsoInBasin120x8070": {
    "triangles": 146,
@@ -582,13 +594,13 @@
    "shapes": 1,
    "solids": 1
   },
-  "ARGTsoInBench262383ad": {
+  "ARGTsoInBench2623010c": {
    "triangles": 86,
    "corners": 168,
    "shapes": 1,
    "solids": 1
   },
-  "ARGTsoInBench2623b5a0": {
+  "ARGTsoInBench26233dcb": {
    "triangles": 86,
    "corners": 168,
    "shapes": 1,
@@ -665,6 +677,12 @@
    "corners": 248,
    "shapes": 2,
    "solids": 3
+  },
+  "ARGTsoInCart2291": {
+   "triangles": 4266,
+   "corners": 4177,
+   "shapes": 3,
+   "solids": 2
   },
   "ARGTsoInCarvingMaze72135": {
    "triangles": 756,
@@ -2466,6 +2484,30 @@
    "shapes": 1,
    "solids": 1
   },
+  "ARGTsoInFruitbin1001": {
+   "triangles": 3736,
+   "corners": 3966,
+   "shapes": 2,
+   "solids": 1
+  },
+  "ARGTsoInFruitbin1100": {
+   "triangles": 2728,
+   "corners": 3059,
+   "shapes": 2,
+   "solids": 1
+  },
+  "ARGTsoInFruitbin1102": {
+   "triangles": 1678,
+   "corners": 2135,
+   "shapes": 2,
+   "solids": 1
+  },
+  "ARGTsoInFruitbin900": {
+   "triangles": 2224,
+   "corners": 2641,
+   "shapes": 2,
+   "solids": 1
+  },
   "ARGTsoInGableVaulted62420": {
    "triangles": 16,
    "corners": 32,
@@ -2483,6 +2525,18 @@
    "corners": 450,
    "shapes": 2,
    "solids": 1
+  },
+  "ARGTsoInGourds11072": {
+   "triangles": 2401,
+   "corners": 1730,
+   "shapes": 3,
+   "solids": 0
+  },
+  "ARGTsoInGourds150101": {
+   "triangles": 3340,
+   "corners": 2399,
+   "shapes": 3,
+   "solids": 0
   },
   "ARGTsoInHangboards10521": {
    "triangles": 1648,
@@ -4368,6 +4422,18 @@
    "shapes": 4,
    "solids": 2
   },
+  "ARGTsoInPlanks10021062": {
+   "triangles": 358,
+   "corners": 549,
+   "shapes": 1,
+   "solids": 1
+  },
+  "ARGTsoInPlanks8021051": {
+   "triangles": 320,
+   "corners": 514,
+   "shapes": 1,
+   "solids": 1
+  },
   "ARGTsoInPlinth6242": {
    "triangles": 68,
    "corners": 140,
@@ -4404,27 +4470,33 @@
    "shapes": 1,
    "solids": 1
   },
+  "ARGTsoInPoles424055": {
+   "triangles": 688,
+   "corners": 632,
+   "shapes": 2,
+   "solids": 1
+  },
   "ARGTsoInPoles424060": {
-   "triangles": 636,
-   "corners": 582,
+   "triangles": 688,
+   "corners": 632,
    "shapes": 2,
    "solids": 1
   },
   "ARGTsoInPoles425060": {
-   "triangles": 636,
-   "corners": 582,
+   "triangles": 688,
+   "corners": 632,
    "shapes": 2,
    "solids": 1
   },
   "ARGTsoInPoles524070": {
-   "triangles": 782,
-   "corners": 697,
+   "triangles": 886,
+   "corners": 797,
    "shapes": 2,
    "solids": 1
   },
   "ARGTsoInPoles525070": {
-   "triangles": 782,
-   "corners": 697,
+   "triangles": 886,
+   "corners": 797,
    "shapes": 2,
    "solids": 1
   },
@@ -4572,6 +4644,12 @@
    "shapes": 2,
    "solids": 1
   },
+  "ARGTsoInSpoking46": {
+   "triangles": 912,
+   "corners": 1014,
+   "shapes": 1,
+   "solids": 2
+  },
   "ARGTsoInStairwall28229770Fret": {
    "triangles": 272,
    "corners": 516,
@@ -4662,6 +4740,12 @@
    "shapes": 1,
    "solids": 5
   },
+  "ARGTsoInStill150": {
+   "triangles": 1676,
+   "corners": 1782,
+   "shapes": 3,
+   "solids": 1
+  },
   "ARGTsoInStubSlab27534": {
    "triangles": 120,
    "corners": 224,
@@ -4739,12 +4823,6 @@
    "corners": 3196,
    "shapes": 1,
    "solids": 5
-  },
-  "ARGTsoInTrays95503": {
-   "triangles": 1370,
-   "corners": 2520,
-   "shapes": 1,
-   "solids": 4
   },
   "ARGTsoInTreeScreen240": {
    "triangles": 124,
