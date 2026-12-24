@@ -94,7 +94,17 @@ def main():
         land = V.terrain(B.land)
         near, kinds, where = V.scene(c, B.land)
         cache.write_bytes(pickle.dumps(([land, *near], kinds, where)))
+    basins = []
     nature, kinds, where = pickle.loads(cache.read_bytes())
+    for q in c.reserve:          # the water asked for in a trough, as the river's is drawn
+        if q['kind'] == 'water':
+            (x, y, z), (w, h) = q['pos'], [v / 2 for v in q['size']]
+            a = nature[0].arrays()['water'][:2].copy()
+            t = q.get('yaw', 0.)
+            P = [(x + u * np.cos(t) - v * np.sin(t), y + u * np.sin(t) + v * np.cos(t), z) for u, v in ((-w, -h), (w, -h), (w, h), (-w, h))]
+            a[:, :, :3] = [[P[0], P[1], P[2]], [P[0], P[2], P[3]]]
+            a[:, :, 3:6] = (0, 0, 1)
+            basins.append(a)
     print('built', round(time.time() - t0, 1))
     shade(built, np.concatenate((nature[0].arrays()['land'][..., :3], stone.arrays()['rock'][..., :3])))
     lamp, _ = lights(c.lamps)
@@ -105,6 +115,8 @@ def main():
         for m in ms:
             for k, a in m.arrays().items():
                 acc.setdefault(k, []).append(a)
+        if group == 'nature' and basins:
+            acc.setdefault('water', []).extend(basins)
         for k, v in acc.items():
             out[group + ':' + k] = np.concatenate(v).astype('f4')
     for i, k in enumerate(kinds):

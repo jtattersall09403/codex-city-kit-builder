@@ -42,6 +42,12 @@ def material(name, group):
     if file.exists() and not (clay and name not in ('vine', 'hide', 'leaf', 'blade')):
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(file))
         L.new(t.outputs[0], mul.inputs[6])
+        if name == 'land':          # the preview's own ground: laid on from three sides, so that a steep bank is not drawn out, and broken up by a slow noise
+            t.projection, t.projection_blend = 'BOX', .35
+            tc, vm = N.new('ShaderNodeNewGeometry'), N.new('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs['Scale'].default_value = .27
+            L.new(tc.outputs['Position'], vm.inputs[0]); L.new(vm.outputs[0], t.inputs['Vector'])
+            u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .5; u.inputs['Distance'].default_value = .06
+            L.new(t.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
         if name in ('vine', 'hide', 'leaf', 'blade'):
             c = N.new('ShaderNodeMath'); c.operation = 'GREATER_THAN'; c.inputs[1].default_value = .5
             L.new(t.outputs[1], c.inputs[0]); L.new(c.outputs[0], b.inputs['Alpha'])
@@ -60,7 +66,7 @@ def material(name, group):
             u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .7; u.inputs['Distance'].default_value = .12
             L.new(n.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
     nf = M / ('soil_n.png' if name == 'land' else f'{name}_n.png')
-    if nf.exists() and not clay:
+    if nf.exists() and not clay and name != 'land':
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(nf)); t.image.colorspace_settings.name = 'Non-Color'
         t.image.alpha_mode = 'CHANNEL_PACKED'
         s = N.new('ShaderNodeSeparateColor'); L.new(t.outputs[0], s.inputs[0])

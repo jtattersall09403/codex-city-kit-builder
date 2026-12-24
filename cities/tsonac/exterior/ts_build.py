@@ -6,6 +6,7 @@ four sides. Heights of streets, retaining walls and parapets come from the plan'
 import os
 import sys
 from math import pi, hypot, cos, sin, ceil, atan2, exp
+from random import Random
 from pathlib import Path
 import numpy as np
 from shapely import box, Polygon, Point, LineString, constrained_delaunay_triangles, unary_union
@@ -837,6 +838,7 @@ def streets(city):
         g = unary_union(gs)
         done[s] |= own
         m.floor('soil', g.simplify(.002), q[4] - .02, 3., grid=0)
+        bed_stones(m, g, q[4])
         for t in constrained_delaunay_triangles(g).geoms:
             m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
         for p in getattr(g, 'geoms', [g]):
@@ -1342,6 +1344,49 @@ ROPE = (WOODS, 'rope')
 LANDINGS = (-5.8 * U, 1.8 * U)       # water stairs on the raft quay
 
 
+def bed_stones(m, g, z):
+    """Broken stones turned up in a planting bed and thrown to its edges, half sunk. The plants are the game's own and stand between them."""
+    if m.lod or g.is_empty:
+        return
+    r, m.r = m.r, Random(f'ts bed {g.centroid.x:.2f} {g.centroid.y:.2f}')
+    for q in getattr(g, 'geoms', [g]):
+        inner = q.buffer(-.22)
+        if inner.is_empty:
+            continue
+        ring = max(getattr(inner, 'geoms', [inner]), key=lambda k: k.area).exterior
+        for _ in range(min(16, int(3 + q.area * .9))):
+            p = ring.interpolate(m.r.random(), normalized=True)
+            w = m.r.choice((.12, .16, .22, .30))
+            m.block('trim', (p.x + m.r.uniform(-.06, .06), p.y + m.r.uniform(-.06, .06), z - .06), axes(m.r.uniform(0, 3)), (w, w * .75, w * .45 + .06), STONE2, .03, .04, 'd', taper=.05, rgb=np.array((.78, .82, .66)) * m.r.uniform(.7, 1.1))
+    m.r = r
+
+
+def kerb(m, X, posts):
+    """The quay's edge toward the water: a row of long stones a hand high, cut down where a rope or a sledge has run over them, open at each stair and behind each mooring post."""
+    r, m.r = m.r, Random('ts kerb')
+    gaps = sorted([(yc - w / 2 - .5, yc + w / 2 + .5) for yc, w in zip(LANDINGS, (2.4 * U, 2 * U))] + [(-9.9 - 1.6, -9.9 + 1.6)])
+    y, end = -19.6, 11.6
+    for a, b in gaps + [(end, end)]:
+        a = min(a, end)
+        while a - y > .3:
+            L = m.r.uniform(.95, 1.75)
+            L = a - y if a - y - L < .55 else L
+            if m.r.random() > .07:
+                h = m.r.uniform(.13, .19)
+                m.block('trim', (X - .27 + m.r.uniform(-.02, .02), y + L / 2, T.Q - .05), axes(pi / 2 + m.r.uniform(-.008, .008)), (L - .03, .46, h + .05), CAP, .05, .02, 'd', taper=.04, rgb=np.array((1, .97, .92)) * m.r.uniform(.82, 1.02))
+            y += L
+        y = max(y, b)
+    m.hit((X - .27, -4., T.Q + .05), (.46, 7.2, .2))
+    for y in (-15.6, -5.6, 3.6, 8.2):          # a ring stone behind the edge: where a line is made fast that a post will not hold
+        m.block('trim', (X - 1.15, y, T.Q - .04), axes(m.r.uniform(-.1, .1)), (.62, .62, .17), STONE1, .06, .02, 'd', taper=.06)
+        if not m.lod:
+            g = Lite()
+            a = np.linspace(0, 2 * pi, 11)
+            craft.rope(g, [np.array((X - 1.15 + .17 * cos(t), y + .17 * sin(t), T.Q + .15 + .015 * sin(3 * t))) for t in a], .030, *ROPE, sides=5, tail=False)
+            m.take(g)
+    m.r = r
+
+
 def quay(city):
     m = city.new('QuayWorks')
     X = T.QUAY_EDGE
@@ -1370,6 +1415,7 @@ def quay(city):
         if not city.lod:
             craft.rope(g, craft.sag((X + .36, y0, T.Q + .72), (X + .36, y1, T.Q + .72), .42, 8), .038, *ROPE, sides=5, tail=False)
     m.take(g)
+    kerb(m, X, posts)
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
     d, g = raft.r, Lite()
     n, w = 8, .50

@@ -1,6 +1,7 @@
 """What stands in Tsonac's streets for good: fires, basins, carved stones, stall frames, and the paved end of each road."""
 import math
 from math import cos, sin, pi, hypot, atan2
+from random import Random
 import numpy as np
 import worn
 import ts_plan as T
@@ -76,13 +77,13 @@ def basin(city, m, o, yaw, w, d):
     P = np.array([f(x, y, .44) for x, y in ((-w / 2 + .28, -d + .28), (w / 2 - .28, -d + .28), (w / 2 - .28, -.28), (-w / 2 + .28, -.28))])
     m.poly('flags', P, P[:, :2] / 4, (0, 0, 1), (.16, .24, .22))
     m.hit(f(0, -d / 2, .37), (w, d, .74), axes=A)
-    m.block('trim', f(0, .12), A, (1.5, .5, 2.1), STONE1, .06, .02, 'd', taper=.05)
-    m.block('trim', f(0, .10, 2.08), A, (1.8, .74, .28), CAP, .05, .015, '')
-    K.carve_quad(m, 'medal', f(0, 0, .95), A, 1.0, 1.0, y=-.135)
-    m.block('trim', f(0, -.32, .98), A, (.34, .5, .2), STONE2, .04, .01, '')
-    m.hit(f(0, .12, 1.1), (1.5, .5, 2.2), axes=A)
-    city.reserve.append(dict(kind='falling water', pos=f(0, -.58, 1.06).round(3).tolist(), note='a thread of water down to the basin'))
-    city.reserve.append(dict(kind='water', pos=f(0, -d / 2, .5).round(3).tolist(), size=[round(w - .6, 2), round(d - .6, 2)]))
+    m.block('trim', f(0, .12), A, (1.5, .5, 2.34), STONE1, .06, .02, 'd', taper=.05)
+    m.block('trim', f(0, .10, 2.32), A, (1.8, .74, .28), CAP, .05, .015, '')
+    K.carve_quad(m, 'medal', f(0, 0, 1.20), A, 1.0, 1.0, y=-.135)
+    m.block('trim', f(0, -.32, .93), A, (.34, .5, .2), STONE2, .04, .01, '')
+    m.hit(f(0, .12, 1.22), (1.5, .5, 2.44), axes=A)
+    city.reserve.append(dict(kind='falling water', pos=f(0, -.58, 1.01).round(3).tolist(), note='a thread of water down to the basin'))
+    city.reserve.append(dict(kind='water', pos=f(0, -d / 2, .5).round(3).tolist(), yaw=yaw, size=[round(w - .6, 2), round(d - .6, 2)]))
 
 
 def fixed(city):
@@ -197,6 +198,44 @@ def bench(city, m, o, yaw, w=2.4):
     city.reserve.append(dict(kind='seat', pos=f(0, 0, .48).round(3).tolist(), yaw=yaw, size=[round(w, 2), .5]))
 
 
+def wattle(m, at, L, z0, z1):
+    """A woven screen: stakes with split withies passed before one and behind the next, each course the other way about, its top left ragged. at(along, out, up)."""
+    r = Random('ts wattle')
+    n = 3 if m.lod else 6
+    X = np.linspace(.04, L - .04, n)
+    for x in X:
+        K.pole(m, at(x, 0, z0 - .06), at(x + r.uniform(-.02, .02), 0, z1 + r.uniform(.03, .14)), .024, 5)
+    if m.lod:
+        for s in (.02, -.02):
+            P = [at(0, s, z0), at(L, s, z0), at(L, s, z1), at(0, s, z1)]
+            m.poly('wood', P if s > 0 else P[::-1], [(0, .1), (.8, .1), (.8, .2), (0, .2)], None, .8)
+        return
+    v0, v1 = [q / 2 for q in K.WOOD['weave']]
+    k, z = 0, z0
+    while z < z1 - .03:
+        h = r.uniform(.062, .088)
+        x0, x1 = -r.uniform(.0, .07), L + r.uniform(.0, .07)
+        S = np.concatenate(([x0], np.sort(np.concatenate((X, (X[1:] + X[:-1]) / 2))), [x1]))
+        side = [0. if i % 2 == 0 else (1 if ((i - 1) // 2 + k) % 2 else -1) for i in range(len(S))]        # 0 half way between two stakes, out or in where it passes one
+        side[0], side[-1] = -side[1] * .6, -side[-2] * .6
+        lift = [r.uniform(-.008, .008) for _ in S]
+        v = r.uniform(v0, v1 - .03)
+        rgb = np.array((1, .95, .84)) * r.uniform(.62, 1.04)
+        for i in range(len(S) - 1):
+            p, q = ((S[j], side[j] * .034, z + lift[j]) for j in (i, i + 1))
+            uv = [(S[i] / 2, v + .03), (S[i + 1] / 2, v + .03), (S[i + 1] / 2, v), (S[i] / 2, v)]
+            c = [(rgb * (.72 + .28 * w)).clip(0, 1) for w in (side[i], side[i + 1])]
+            for t, w in ((.011, 1), (-.011, -1)):
+                A, B, C, D = at(p[0], p[1] + t, p[2]), at(q[0], q[1] + t, q[2]), at(q[0], q[1] + t * .3, q[2] + h), at(p[0], p[1] + t * .3, p[2] + h)
+                g = [rgb * (.78 + .22 * w * e) for e in (side[i], side[i + 1], side[i + 1], side[i])]
+                if w > 0:
+                    m.poly('wood', [A, B, C, D], uv, None, np.array(g).clip(0, 1))
+                else:
+                    m.poly('wood', [B, A, D, C], [uv[1], uv[0], uv[3], uv[2]], None, np.array([g[1], g[0], g[3], g[2]]).clip(0, 1))
+        z += h - .010
+        k += 1
+
+
 def labour(city, m, o):
     """Where a debt is worked off: a breaking stone, rough lumps about it, and an awning on the mason's wall over a bed's space."""
     f = lambda x, y, z=0.: o + (x, y, z)
@@ -218,12 +257,7 @@ def labour(city, m, o):
     # a woven screen on the bed's side
     for z in (.52, 1.38):
         K.timber(m, f(1.4, .62, z), f(1.4, 2.38, z), .07)
-    v0, v1 = [q / 2 for q in K.WOOD['weave']]
-    for j, z in enumerate((.50, .95)):
-        p, back = ([f(x, .70, z), f(x, 2.30, z), f(x, 2.30, z + .45), f(x, .70, z + .45)] for x in (1.425, 1.375))
-        uv = [(.1 + j * .3, v1), (.9 + j * .3, v1), (.9 + j * .3, v0), (.1 + j * .3, v0)]
-        m.poly('wood', p, uv, None, .9)
-        m.poly('wood', back[::-1], uv[::-1], None, .9)
+    wattle(m, lambda u, out, z: f(1.4 + out, .72 + u, z), 1.58, .44, 1.44)
     m.hit(f(1.4, 1.5, .8), (.1, 1.6, 1.3))
     m.block('trim', f(-2.9, 1.6), axes(.3), (.95, .8, .52), STONE1, .06, .03, 'd', taper=.06)
     m.hit(f(-2.9, 1.6, .26), (.9, .75, .52), axes=axes(.3))
