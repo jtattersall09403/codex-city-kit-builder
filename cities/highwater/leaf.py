@@ -221,6 +221,8 @@ class Leaf:
         M = mesh.Mesh()
         F, H, card = np.array(RINGS), self.holes(), self.cards()
         cut = unary_union([Polygon(self.hem(h)) for h in H]) if H else None
+        wider = lambda h: self.hem(h)+unit(self.hem(h)-h[0])*.12             # below, a hole is wider: its edge slopes under the leaf, where the sun never stands on it
+        below = unary_union([Polygon(wider(h)) for h in H]) if H else None
         for lo, hi, n in ((0, HALF, CLOSE//3), (HALF, len(F)-1, CLOSE)):
             f, s = np.meshgrid(F[lo:hi+1], np.arange(n+1)/n, indexing="ij")
             P = self.floor(s, f)
@@ -247,7 +249,7 @@ class Leaf:
                     v = Q[..., :2]/TILE[UNDER]+self.r*.7
                     uv = np.stack([v[:-1, :-1], v[1:, :-1], v[1:, 1:], v[:-1, 1:]], 2)
                     pair = np.zeros_like(on)      # below, away from what is cut, two rings go together
-                    calm = ~self.struck(Q, cut) if cut else on
+                    calm = ~self.struck(Q, below) if below else on
                     for i in range(0, len(on)-1, 2):
                         pair[i] = pair[i+1] = calm[i:i+2].all() and not f[i, 0] < APEX < f[i+2, 0]        # whole rounds only: beside a finer cell the edge would gape
                     I = np.arange(0, len(Q)-len(Q) % 2+1, 2)
@@ -255,7 +257,7 @@ class Leaf:
                     w = v[I]
                     self.faces(M, UNDER, Q[I], N[I], np.stack([w[:-1, :-1], w[1:, :-1], w[1:, 1:], w[:-1, 1:]], 2), c[I], pair[I[:-1]], True)
                     on = on & ~pair
-                    self.faces(M, UNDER, Q, N, uv, c, on, True, cut)
+                    self.faces(M, UNDER, Q, N, uv, c, on, True, below)
                     continue
                 c = self.tone(Q, f, bite)
                 m = 52
@@ -280,7 +282,7 @@ class Leaf:
             curl = np.array([np.concatenate([r_, r_[:1]]) for r_ in curl])
             t_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curl[0], axis=0), axis=1))]/3
             M.grid(HORN, curl, np.stack(np.broadcast_arrays(t_[None], HORNS.v("lip", [.05, .3, .55, .75, .95])[:, None]), -1), np.array([[.62, .66, .40], [.66, .56, .38], [.72, .54, .38], [.34, .24, .17], [.18, .11, .08]])[:, None]*np.ones((5, len(t_), 3)), True, flip=np.cross(curl[1, 1]-curl[0, 1], curl[0, 2]-curl[0, 1])[2] > 0)
-            A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
+            A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([wider(h), (self.deck(wider(h))-THIN-.02)[:, None]], 1)
             for a in range(22):
                 b = (a+1) % 22
                 q, L = [A[a], A[b], B[b], B[a]], np.linalg.norm(A[b]-A[a])/3

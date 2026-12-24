@@ -364,7 +364,7 @@ def rock(seed=5):
     """Bedded limestone that a lake has stood against: a scanned cliff by the shared painter, its own cracks kept; over it the pale rings where the water stood, exactly
     level, so that they run on from face to face, and damp in the hollows."""
     from sheets.cliff import Face, face
-    C, h, s, m = face(Face(ramp=((.068, .066, .056), (.172, .165, .140), (.275, .264, .225)), contrast=.46, beds=5, bed=.40, runs=.40, run=(.060, .064, .050), lichen=(((.085, .098, .050), .20, 5),), metres=4., seed=seed, shine=.40, deep=.045), finish=False)
+    C, h, s, m = face(Face(fine=0., ramp=((.068, .066, .056), (.172, .165, .140), (.275, .264, .225)), contrast=.46, beds=5, bed=.40, runs=.40, run=(.060, .064, .050), lichen=(((.085, .098, .050), .20, 5),), metres=4., seed=seed, shine=.40, deep=.045), finish=False)
     y = np.mgrid[0:N, 0:N][0].astype("f4")/N
     yy = (y+.0016*noise(seed+90, 2, 12, 1.4)) % 1
     # each old level is a crust: sharp along its top, eaten away downward, broken wherever the stone flakes, and a dark stain hangs under it
@@ -407,7 +407,7 @@ def flow(seed=131):
 def shingle(seed=151):
     """What a lake leaves on its floor: small round stones, silt in drifts over them."""
     from sheets.cliff import Face, face
-    C, h, s, m = face(Face(scans=(("river_small_rocks", 1.), ("ganges_river_pebbles", .45)), ramp=((.034, .033, .027), (.135, .128, .104), (.250, .238, .198)), contrast=.7, beds=0, bed=0., runs=0., metres=3., seed=seed, shine=.42, deep=.05), finish=False)
+    C, h, s, m = face(Face(fine=0., scans=(("river_small_rocks", 1.), ("ganges_river_pebbles", .45)), ramp=((.034, .033, .027), (.135, .128, .104), (.250, .238, .198)), contrast=.7, beds=0, bed=0., runs=0., metres=3., seed=seed, shine=.42, deep=.05), finish=False)
     silt = ease(noise(seed+3, 2, 14, 1.5)-.35*h/max(float(h.std()), 1e-4), .1, 1.1)
     C = mix(C, A(.092, .084, .062)*(1+.10*noise(seed+4, 10, 200, .9))[..., None], .82*silt)
     h = h*(1-.75*silt)+.012*silt

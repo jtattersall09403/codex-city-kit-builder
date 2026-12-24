@@ -151,7 +151,7 @@ def bundles():
     M, R = mesh.Mesh(), rand("highwater bundles 2")
     for (x, y, z), a, l, r, t in (((.03, -.45, .165), .05, 1.72, .215, 3), ((-.06, .03, .185), -.07, 1.98, .235, 3), ((.08, .50, .150), .10, 1.55, .19, 2), ((-.02, -.19, .50), -.10, 1.62, .205, 3), ((.12, .28, .455), .16, 1.35, .145, 2)):
         e = np.array([math.cos(a), math.sin(a), 0])*l/2
-        home.bundle(M, np.array([x, y, z])-e, np.array([x, y, z])+e, r, R, t)
+        home.bundle(M, np.array([x, y, z])-e, np.array([x, y, z])+e, r, R, t, 12, 8)
     r0, r1 = fibre.rows()["thatch"]
     for _ in range(9):                       # what fell out of them
         x, y, a, l = R.uniform(-1.1, 1.1), R.choice((-1, 1))*R.uniform(.62, .95), R.uniform(-.9, .9), R.uniform(.25, .7)

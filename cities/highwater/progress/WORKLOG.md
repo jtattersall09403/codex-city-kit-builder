@@ -1,17 +1,19 @@
 # Highwater: work log
 
-At 90 or over: 8 of 8, by the builder's own mark against `docs/when-to-stop.md`. The reader was harder: 27 of 29 pictures basic and two broken, before the cures listed below. No second sitting was held, as that page asks.
+At 90 or over: 4 of 8
+
+By the builder's own mark against `docs/when-to-stop.md`. Two readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken). An item with a picture that was read as broken stands under 90 until a new reader has seen its cure.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline | 90 | | fedea227 |
-| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | fedea227 |
-| 3. The other leaves, the planks, the ramp, the step from the bank | 90 | | fedea227 |
+| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | 0ec72d69 |
+| 3. The other leaves, the planks, the ramp, the step from the bank | 85 | the cures are not read yet: scraps, notches, holes from below | a4bab2f3 |
 | 4. The flower and its room | 90 | | fedea227 |
 | 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | fedea227 |
-| 6. The hole, the cavern, the floating house | 90 | | fedea227 |
-| 7. Outdoor spaces furnished | 90 | held things are not in the pictures | fedea227 |
-| 8. Handover | 90 | | fedea227 |
+| 6. The hole, the cavern, the floating house | 85 | the cures are not read yet: the rock at the mouth, a lump through a leaf | d806b9bd |
+| 7. Outdoor spaces furnished | 85 | the cures are not read yet: the ramp's foot, the reeds | a4bab2f3 |
+| 8. Handover | 80 | the last reading | |
 
 ## Choices, with reasons
 
@@ -103,6 +105,19 @@ More choices, with reasons:
 - The rope's round post on the boat's leaf, which is the leaf's own knot, reads as a pot until the boat is there.
 - The ramp's low lip hangs over the bank at its two ends. Its middle, where people walk, lies on the grass.
 - The raft's logs under the porch come close to the last young leaf. Two thin logs lie on that leaf as a step.
+
+## After the second reading (24 December)
+
+- **Scraps of leaf hung in the air.** Each corner of a scrap now takes its height from the leaf's own skin. `check.py` fails on any part of a leaf that is joined to nothing; 0ec72d69 had 34.
+- **The notch ran in to a spike, then to a dark bar.** Its edge sinks level with the leaf and is green there. What is left is a slit.
+- **Pale blocks in the leaves' under side.** It was shine on the upright edge of a hole. The edge now slopes under the leaf, on the matt sheet, and no thin rib runs across a hole.
+- **The rock at the cave's mouth ended in a thin lip.** Broken stone is bedded all along it.
+- **A lump through a leaf below.** The two half leaves there are flat ones now.
+- **Rope stood off round posts at four corners.** `craft.lashing` in the shared core takes `sides`.
+- **The ramp's treads lay loose.** A pole runs over their ends on both sides, tied down.
+- **The cavern's 170 hanging and standing stones were inside out.** No picture showed it plainly. `backs.py` now fails on a piece that is turned about, and `build.py` runs it.
+- **The reeds have eight stray ends each, not twenty.** It pays for the holes' edges; the place stands at 249,646 of 250,000 triangles.
+- **`fine` of the shared cliff painter is off here.** It lays a second, finer scan over sheets eight metres wide; ours are three and four.
 
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 
