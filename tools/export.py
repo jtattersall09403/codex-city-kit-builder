@@ -1,0 +1,75 @@
+"""The made models and sheets of a hand-over, sent on a branch of their own so that nobody builds them twice.
+
+    python tools/export.py push <name> [folder]             after the last build of a hand-over, before its comment
+    python tools/export.py take <name> <commit> [folder]    on the side that takes it in: the same files, checked by hash
+
+<name> is the city, or city-rooms for a batch of rooms made elsewhere; folder is cities/<name>/draft/Data unless given.
+`push` puts the folder on the branch export/<name>, on top of what stood there, with manifest.json: the commit it was
+made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records.
+It refuses a tree with uncommitted work, since the commit must say what made the files. The branch is never merged.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, shutil, subprocess, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+KINDS = {'.nif', '.dds', '.json', '.jsonl', '.npz', '.txt'}
+
+
+def git(at, *a, ok=False):
+    r = subprocess.run(['git', '-C', str(at), *a], capture_output=True, text=True)
+    if r.returncode and not ok: raise SystemExit(f"git {a[0]}: {r.stderr.strip()}")
+    return None if r.returncode else r.stdout.strip()
+
+
+def files(folder: Path) -> dict:
+    """Every file of the folder with its size and hash; one that is not ours to send stops it."""
+    got = {}
+    for f in sorted(p for p in folder.rglob('*') if p.is_file()):
+        name = f.relative_to(folder).as_posix()
+        if f.suffix.lower() not in KINDS or f.suffix.lower() in ('.nif', '.dds') and '/argonia/' not in f'/{name}'.lower():
+            raise SystemExit(f'{name} is not a made model, sheet or record of ours: it is not sent')
+        got[name] = dict(bytes=f.stat().st_size, sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+    if not any(n.endswith('.nif') for n in got): raise SystemExit(f'no model in {folder}: build first')
+    return got
+
+
+def branch(url: str, name: str, at: Path) -> bool:
+    """A small repository of its own at `at`, with the branch's last state in it if there is one."""
+    git(at, 'init', '-q', '-b', f'export/{name}'); git(at, 'remote', 'add', 'origin', url)
+    if git(at, 'fetch', '-q', '--depth', '1', 'origin', f'export/{name}', ok=True) is None: return False
+    git(at, 'reset', '-q', '--hard', 'FETCH_HEAD'); return True
+
+
+def push(name: str, folder: Path, root: Path = ROOT) -> str:
+    if git(root, 'status', '--porcelain', '--untracked-files=no'): raise SystemExit('uncommitted work: commit it, build, then push the export')
+    made, got = git(root, 'rev-parse', 'HEAD'), files(folder)
+    with tempfile.TemporaryDirectory() as t:
+        at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at)
+        for k in ('user.name', 'user.email'): git(at, 'config', k, git(root, 'config', k, ok=True) or 'kit builder')
+        shutil.rmtree(at/'Data', ignore_errors=True); shutil.copytree(folder, at/'Data')
+        (at/'manifest.json').write_text(json.dumps(dict(made_at=made, files=got), indent=1) + '\n')
+        git(at, 'add', '-A', '-f'); git(at, 'commit', '-q', '-m', f'{name}: export of {made[:8]}'); git(at, 'push', '-q', 'origin', f'HEAD:refs/heads/export/{name}')
+    n = sum(f.endswith('.nif') for f in got)
+    return f"export/{name}: {n} models, {len(got) - n} other files, {sum(f['bytes'] for f in got.values()) / 1e6:.0f} MB, made at {made[:8]}"
+
+
+def take(name: str, commit: str, folder: Path, root: Path = ROOT) -> str:
+    with tempfile.TemporaryDirectory() as t:
+        at = Path(t)
+        if not branch(git(root, 'remote', 'get-url', 'origin'), name, at): raise SystemExit(f'export/{name} is not pushed')
+        said = json.loads((at/'manifest.json').read_text())
+        if not said['made_at'].startswith(commit): raise SystemExit(f"export/{name} was made at {said['made_at'][:8]}, not at {commit}")
+        if files(at/'Data') != said['files']: raise SystemExit(f'export/{name}: the files are not those its manifest lists')
+        shutil.rmtree(folder, ignore_errors=True); shutil.copytree(at/'Data', folder)
+    return f"{folder}: {sum(f.endswith('.nif') for f in said['files'])} models and {len(said['files'])} files in all, each by its hash"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='do', required=True)
+    p = s.add_parser('push'); p.add_argument('name'); p.add_argument('folder', nargs='?', type=Path)
+    p = s.add_parser('take'); p.add_argument('name'); p.add_argument('commit'); p.add_argument('folder', nargs='?', type=Path)
+    a = ap.parse_args(); folder = a.folder or ROOT/'cities'/a.name/'draft'/'Data'
+    print(push(a.name, folder) if a.do == 'push' else take(a.name, a.commit, folder))
+
+
+if __name__ == '__main__': sys.exit(main())
