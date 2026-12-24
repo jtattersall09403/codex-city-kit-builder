@@ -6,7 +6,7 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 680,118 | 700,000 | 1,000,000 |
+| Triangles | 680,032 | 700,000 | 1,000,000 |
 | Draws | 1015 | 2,000 | 2,800 |
 | Placed things | 371 | | |
 | Models | 136 | | |
@@ -37,7 +37,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | 30,35 | 150,493 | 232 | 66 | 523 |
 | 30,36 | 61,382 | 93 | 42 | 227 |
 | 31,34 | 55,520 | 93 | 36 | 181 |
-| 31,35 | 233,522 | 329 | 100 | 745 |
+| 31,35 | 233,436 | 329 | 100 | 745 |
 | 31,36 | 100,466 | 149 | 57 | 302 |
 | 32,34 | 3,383 | 9 | 9 | 20 |
 | 32,35 | 9,963 | 18 | 18 | 38 |
@@ -88,8 +88,8 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardBankerCap | 1,881 | | 2 | 24 | | 1 |
 | ARGTsoYardScaffold | 1,828 | | 2 | 48 | | 1 |
 | ARGTsoYardCookStone | 1,732 | | 2 | 60 | | 1 |
-| ARGTsoYardHandCart | 1,731 | | 1 | 36 | | 2 |
 | ARGTsoRockFaceA | 1,700 | 11.0 | 1 | 216 | 272 | 6 |
+| ARGTsoYardHandCart | 1,690 | | 1 | 36 | | 2 |
 | ARGTsoHistRing | 1,681 | 3.6 | 3 | 348 | 336 | 1 |
 | ARGTsoYardBanker | 1,673 | | 3 | 24 | | 1 |
 | ARGTsoYardSlabRack | 1,519 | | 3 | 12 | | 3 |
@@ -117,7 +117,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardTimberStack | 783 | | 2 | 24 | | 2 |
 | ARGTsoYardSledge | 750 | | 1 | 12 | | 2 |
 | ARGTsoGateThorn | 725 | 3.3 | 2 | 36 | 40 | 1 |
-| ARGTsoYardGoodsStepsOchre | 662 | | 3 | 36 | | 1 |
+| ARGTsoYardGoodsStepsOchre | 658 | | 3 | 36 | | 1 |
 | ARGTsoYardJarLedge | 584 | | 1 | 12 | | 5 |
 | ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 27 |
 | ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 20 |

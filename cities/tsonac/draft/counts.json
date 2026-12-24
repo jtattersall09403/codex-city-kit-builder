@@ -25,7 +25,7 @@
  },
  "heaviestSquare": {
   "refs": 371,
-  "triangles": 680118,
+  "triangles": 680032,
   "draws": 1015,
   "solids": 2217
  },
@@ -77,7 +77,7 @@
   },
   "31,35": {
    "refs": 100,
-   "triangles": 233522,
+   "triangles": 233436,
    "draws": 329,
    "solids": 745
   },
@@ -1262,8 +1262,8 @@
    "lod": null
   },
   "ARGTsoYardGoodsStepsOchre": {
-   "triangles": 662,
-   "corners": 892,
+   "triangles": 658,
+   "corners": 890,
    "shapes": 3,
    "solids": 3,
    "area": 0,
@@ -1282,8 +1282,8 @@
    "lod": null
   },
   "ARGTsoYardHandCart": {
-   "triangles": 1731,
-   "corners": 2043,
+   "triangles": 1690,
+   "corners": 1990,
    "shapes": 1,
    "solids": 3,
    "area": 0,
