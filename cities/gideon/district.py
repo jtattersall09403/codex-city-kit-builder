@@ -341,5 +341,7 @@ def build(lib,put):
  roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  if roofing.SLENDER:
+  if scene is not None:
+   import coats;coats.install(lib,scene)
   import dressing;dressing.install(lib)
  print('Buildings',len(homes),flush=True)

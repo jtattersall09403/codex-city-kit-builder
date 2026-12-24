@@ -15,9 +15,11 @@ A first reader here, on 24 December, marked ten pictures: the three yard pieces 
 | Nothing in use on the lodge's deck | eel traps, cut reed or rope on two corners of each |
 | Streaks on the retaining walls | four kinds of bay already; not changed again |
 | Thatch in regular rings | **open**: left, because thatch is laid in courses |
-| Marks repeat in the plaster | **open**: more kinds of house bay would rename wall pieces and move their ids |
+| Marks repeat in the plaster | three coats for the six plastered bays, never the same on two that touch (`coats.py`, 288 walls renamed with the lead's leave). Door bays keep one coat; brick and stone bays still repeat |
 
 From the second walk: F018, F019, F024, F025 closed by the lead. F027 cured: edge stones begin where a kerb stops, so the bathhouse kerb no longer ends in a dark piece. F028 cured: the arch was the cloister's, in bare ivory; every ivory face outdoors is now the city's freestone. F029: the lead looks for the spot. F030 left as it is: a pier of corner stones stands between the tower's courses and the wall's, as where one is built against the other.
+
+Tried and dropped: leaving out the triangles of the largest roofs that nobody can see from outside. It is 7 to 14 per cent of a piece, at about 25 seconds a piece to find them.
 
 **A claim of mine that was wrong:** commit 93f486e says 963 m of edge stones were laid. It laid 9.5 m. About 961 m are laid since 24 December, 28 pieces, and 15 m more where kerbs stop short.
 
