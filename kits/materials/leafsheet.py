@@ -97,7 +97,9 @@ def sprout(k,n=1024):
         ridge=np.minimum(1,side/np.maximum(.1,width))
         flood=.68+.29*h+.06*stain[j]+.033*cell[j]+.026*fleck[j]+.083*fork+.21*rib
         base=np.array([95,114,52] if stem else
-            [[91,118,55],[61,91,47],[149,110,51],[76,103,47]][k])*rng.uniform(.83,1.14)
+            [[91,118,55],[72,91,37],[149,110,51],[86,103,39]][k])*(age:=rng.uniform(.83,1.14))
+        # The oldest leaves are turning: Skyrim's own ivy averages 70 72 22, more olive than green.
+        if not stem and not fern and age>1.03:base=base*[1.24,1.02,.86]
         s=flood[...,None]*base+np.maximum(0,stain[j]+.5*cell[j]+1.4*ridge-2.3)[...,None]*[15,6,1]
         if stem:z=np.sqrt(np.clip(1-r*r,0,1))*w*.72
         else:

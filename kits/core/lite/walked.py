@@ -26,6 +26,19 @@ def boxes(hulls):
     return p[:, [[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]]].reshape(-1, 3, 3)
 
 
+TILES = ('fired', 'smoked')            # single tiles: roof where they slope, a floor where they lie level
+ROOFS = ('rooftile', 'thatch')         # painted roof sheets: a slope nobody takes for ground (tiles laid one by one are too narrow to be a bank)
+
+
+def parts(streams, leaves=('leafcards', 'moss', 'leaf')):
+    """(material, triangles) rows as (drawn, how many of the last are roof): what stand() takes."""
+    none = np.zeros((0, 3, 3), 'f4'); floor, roof = [none], [none]
+    for m, t in streams:
+        if m in leaves: continue
+        t = plain(t); k = np.full(len(t), m in ROOFS) | (m in TILES) & (_up(t)[0] < .95); floor.append(t[~k]); roof.append(t[k])
+    return np.concatenate(floor+roof), sum(map(len, roof))
+
+
 def _scene(tris):
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
@@ -48,7 +61,7 @@ def plain(T, least=6e-4):
     T = np.asarray(T, 'f4').reshape(-1, 3, 3); return T[_up(T)[1] > least]
 
 
-def walk(T, seeds, step=STEP):
+def walk(T, seeds, step=STEP, shut=None):
     """The points of the drawn surfaces T that a person reaches from the seeds: (points, triangle under each)."""
     scene = _scene(T); up, _ = _up(T); lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
     gx, gy = [np.arange(np.floor(a/step), np.ceil(b/step)+1) for a, b in zip(lo[:2], hi[:2])]
@@ -58,6 +71,7 @@ def walk(T, seeds, step=STEP):
         if not len(live): break
         top = z[live]-d; rows.append(np.column_stack((live, top))); tris.append(t); z[live] = top-.02
     at, h, t = np.concatenate([r[:, 0] for r in rows]).astype(int), np.concatenate([r[:, 1] for r in rows]), np.concatenate(tris)
+    if shut is not None: k = ~shut[t]; at, h, t = at[k], h[k], t[k]                  # a step over a balustrade onto the tiles is no walk
     o = np.lexsort((h, at)); at, h, t = at[o], h[o], t[o]; clear = np.full(len(at), np.inf); same = at[1:] == at[:-1]; clear[:-1][same] = (h[1:]-h[:-1])[same]
     # a tile's edge or a flag on its bed is one floor: only what hangs well over it takes the headroom
     floor = np.abs(up[t]) > LEVEL
@@ -107,10 +121,10 @@ def banks(drawn, P, scene=None):
     return sorted(out, key=lambda r: -r[0])
 
 
-def stand(name, drawn, solid, row):
+def stand(name, drawn, solid, row, roof=0):
     """One layout row [key, x, y, z, turn, section, sx, sy, sz] as a row for check()."""
     c, s = np.cos(row[4]), np.sin(row[4]); R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]); at = lambda T: ((T*np.array(row[6:9] if len(row) > 8 else (1, 1, 1), float))@R+np.array(row[1:4], float)).astype('f4')
-    return dict(name=name, drawn=at(drawn), solid=at(solid))
+    return dict(name=name, drawn=at(drawn), solid=at(solid), roof=roof)
 
 
 def city(folder, skip=('Land', 'Water'), leaves=('leafcards', 'moss', 'leaf')):
@@ -122,9 +136,8 @@ def city(folder, skip=('Land', 'Water'), leaves=('leafcards', 'moss', 'leaf')):
     for k, x, y, z, turn, _, *size in a['layout']:
         if k in skip or k not in a['pieces']: continue
         if k not in made:
-            v = a['pieces'][k]; q = [plain(near[i//32:i//32+n, :3]) for m, i, n in v['0'] if n and m not in leaves]
-            made[k] = np.concatenate(q) if q else np.zeros((0, 3, 3)), boxes(v.get('hulls') or [])
-        out.append(stand(k, *made[k], (k, x, y, z, turn, _, *size)))
+            v = a['pieces'][k]; t, roof = parts([(m, near[i//32:i//32+n, :3]) for m, i, n in v['0'] if n], leaves); made[k] = t, boxes(v.get('hulls') or []), roof
+        t, s, roof = made[k]; out.append(stand(k, t, s, (k, x, y, z, turn, _, *size), roof))
     return out
 
 
@@ -135,7 +148,7 @@ def doors(district):
 
 def report(placed, seeds, step=STEP):
     """(walked points, [(name, points without a solid, one of them)], [(name, square metres, where)])."""
-    drawn = [plain(p['drawn']) for p in placed]; first = np.cumsum([0]+[len(t) for t in drawn]); T = np.concatenate(drawn); P, t = walk(T, seeds, step); scene = _scene(T); who = np.searchsorted(first, t, 'right')-1
+    drawn = [plain(p['drawn']) for p in placed]; first = np.cumsum([0]+[len(t) for t in drawn]); T = np.concatenate(drawn); shut = np.concatenate([np.arange(len(d)) >= len(d)-p.get('roof', 0) for d, p in zip(drawn, placed)]); P, t = walk(T, seeds, step, shut); scene = _scene(T); who = np.searchsorted(first, t, 'right')-1
     solid = [np.asarray(p.get('solid', ()), 'f4').reshape(-1, 3, 3) for p in placed]; S = np.concatenate(solid); d = np.full(len(P), np.inf)
     if len(S):
         S = _scene(S)                                                                # a foot is wider than the seam between two boxes: any of five points under it will do
@@ -145,7 +158,7 @@ def report(placed, seeds, step=STEP):
         q = P[who == i]; bare = ~np.isfinite(d[who == i])
         if bare.sum() >= FEW: soft.append((placed[i]['name'], int(bare.sum()), q[bare][len(q[bare])//2]))
     for p, T in zip(placed, drawn):
-        if not p.get('stair'): steep += [(p['name'], a, at) for a, at in banks(T, P, scene)]
+        if not p.get('stair'): steep += [(p['name'], a, at) for a, at in banks(T[:len(T)-p.get('roof', 0)], P, scene)]
     return P, sorted(soft, key=lambda r: -r[1]), sorted(steep, key=lambda r: -r[1])
 
 

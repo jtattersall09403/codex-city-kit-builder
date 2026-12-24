@@ -15,6 +15,9 @@ def stone(f,m,x,y,z,w,d,h,b,*,exposed=False):
         min(w,d)<.15 or h<.34 or h>4 or not .006<=b<=.016):
         return f.box(m,x,y,z,w,d,h,b,exposed=exposed)
     shift=(f.r.random(),f.r.random())
+    if getattr(f,'lean',False):
+        e=.016;a,c=w/2,d/2;ring=[(x-a,y-c+e),(x-a+e,y-c),(x+a-e,y-c),(x+a,y-c+e),(x+a,y+c),(x-a,y+c)]
+        return f.loft(m,[[(*p,t) for p in ring] for t in (z-h/2,z+h/2)],shift)
     count=ceil(h/1.88)
     previous=z-.5*h
     for i in range(count):
