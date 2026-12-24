@@ -36,7 +36,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the signs and banners in `draft/reservations.json`, the navigation mesh.
 - The rice in the flooded beds is ours, on the leaf sheet, until someone says otherwise.
 - What was left at 90, line by line: [progress/WORKLOG.md](progress/WORKLOG.md).
-- The heaviest 25 cells hold 697,508 triangles, 1,927 draws and 558 placed things: all inside their aims of 700,000, 2,000 and 1,200. The game's own plants come on top of that.
+- The heaviest 25 cells hold 697,651 triangles, 1,927 draws and 558 placed things: all inside their aims of 700,000, 2,000 and 1,200. The game's own plants come on top of that.
 
 ## Not possible here
 

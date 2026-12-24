@@ -35,7 +35,7 @@ The per cent is my own estimate against the 90 level, not a mark. A row under 90
 | Saltrice Queen | 90 | boards plain close up | r40 |
 | Window and lamp glass as their own materials | 92 | | r40 |
 | Budgets | 96 | nothing over a limit | r40 |
-| cost, by docs/cost.md | 95 | 697,508 triangles and 1,927 draws in the heaviest 25 cells, from 713,039 at the start of this pass; 24 sheets; collision 0.09 of the triangles | r40 |
+| cost, by docs/cost.md | 95 | 697,651 triangles and 1,927 draws in the heaviest 25 cells, from 713,039 at the start of this pass; 24 sheets; collision 0.09 of the triangles | r40 |
 
 ## Made pieces
 
