@@ -32,13 +32,15 @@ def dressed(m, mat, p, size, uv, A=None, r=.03, seg=.11, rough=.006, chips=5, ch
     for s in range(4):
         L = w if s % 2 == 0 else d
         q = rc[s % 2]
-        n = max(1, round(L * (1 - 2 * q) / seg))
+        n = max(1, round(L * (1 - 2 * q) / seg / (1.6 if m.thrift else 1)))
         for t in np.linspace(-.5 + q, .5 - q, n + 1):
             ring.append(((t, -.5), (.5, t), (-t, .5), (-.5, -t))[s] + (s,))
     N = len(ring)
     X = np.array([q[:2] for q in ring]); side = [q[2] for q in ring]
     k = max(1, round((h - 1.6 * r) / (seg * 1.5)))
     Zs = [(0., r * .30), (r * .6, 0.)] + [(r * .6 + (h - 1.6 * r) * i / k, 0.) for i in range(1, k + 1)] + [(h - r * .30, r * .32), (h, r * 1.05)]
+    if m.thrift:                                                       # the wave of a face is under a centimetre: the normal map's
+        Zs = [(0., 0.), (h - r, 0.)] + Zs[-2:]
     edge = len(Zs) - 3                                                 # from here up the stone can be knocked
     knock = []
     for _ in range(chips):

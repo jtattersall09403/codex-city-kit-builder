@@ -129,6 +129,7 @@ class City:
 
     def new(self, name):
         self.mesh[name] = Mesh(name, self.lod)
+        self.mesh[name].thrift = 0 if name in T.BUILD else .03 if name == 'Xanmeer' else .036          # a house is inside its limit as it is; streets, docks and the pyramid pay by the metre
         return self.mesh[name]
 
 
@@ -529,9 +530,9 @@ def hearth(city, m, name, E, x, F, w=2.5, d=1.45):
     city.reserve.append(dict(kind='fire', building=name, pos=E.at(x, yf + .56, z + .05).round(3).tolist()))
 
 
-def reed_roof(m, f, L, W, zs, rows=1):
-    """Reed laid in bundles down a slope, in courses that lap like tiles; each bundle has a thick, ragged eave. f places a point, zs gives the slope's height at y."""
-    v0, v1 = [q / 2 for q in K.WOOD['weave']]
+def board_roof(m, f, L, W, zs, rows=1):
+    """Adzed boards laid down a slope, in courses that lap like tiles, no two of a length: the owner wants no thatch in Tsonac. f places a point, zs gives the slope's height at y."""
+    v0, v1 = [q / 2 for q in K.WOOD['beam']]
     n = 1 if m.lod else max(4, round(L / .46))
     rows = 1 if m.lod else rows
     dn = 1 if zs(1.) < zs(-1.) else -1          # which way the slope falls
@@ -543,10 +544,10 @@ def reed_roof(m, f, L, W, zs, rows=1):
         m.poly('wood', p, uv, None, c)
     for r in range(rows):       # from the eave up, each course over the one below
         for i in range(n):
-            a, b = -L / 2 - .22 + (L + .44) * i / n, -L / 2 - .22 + (L + .44) * (i + 1) / n + (.05 if i < n - 1 else 0)
-            lo, hi = foot - run * r / rows + m.r.uniform(.0, .14), foot - run * (r + 1) / rows - (m.r.uniform(0, .10) if r == rows - 1 else .14)
-            lift = .075 + .012 * (i % 2)
-            thick = .10 if r else 0
+            a, b = -L / 2 - .22 + (L + .44) * i / n, -L / 2 - .22 + (L + .44) * (i + 1) / n - (.012 if i < n - 1 else 0)
+            lo, hi = foot - run * r / rows + m.r.uniform(.0, .07), foot - run * (r + 1) / rows - (m.r.uniform(0, .10) if r == rows - 1 else .14)
+            lift = .075 + .008 * (i % 2)
+            thick = .05 if r else 0
             low = [f(x, dn * lo, zs(dn * lo) + lift + thick) for x in (a, b)]
             high = [f(x, dn * hi, zs(dn * hi) + lift) for x in (b, a)]
             u, t = m.r.random(), (lo - hi) / 2
@@ -554,19 +555,19 @@ def reed_roof(m, f, L, W, zs, rows=1):
             top = c if r == rows - 1 else c * .55         # shaded where the next course lies over it
             uv = [(u, v0), (u, v1), (u + t, v1), (u + t, v0)]
             lay(low + high, uv, [c, c, top, top], np.array((0, 0, 1.)))
-            lay([q - Z * .03 for q in low + high], uv, [c * .62] * 4, np.array((0, 0, -1.)))
-            if not m.lod:               # the cut ends of the reed
-                e = m.r.uniform(.09, .15)
+            lay([q - Z * .045 for q in low + high], uv, [c * .62] * 4, np.array((0, 0, -1.)))
+            if not m.lod:               # the sawn ends of the boards
+                e = m.r.uniform(.040, .050)
                 under = [q - Z * e for q in low]
                 lay([under[0], under[1], low[1], low[0]], [(u + .06, v0), (u + .06, v1), (u, v1), (u, v0)], [c * .45, c * .45, c, c], f(0, dn, 0) - f(0, 0, 0))
                 for k, side in ((0, -1), (n - 1, 1)):       # and the thickness of the roof at its two ends
                     if i == k:
                         g, h_ = (low[0], high[1]) if side < 0 else (low[1], high[0])
-                        lay([g - Z * .11, h_ - Z * .11, h_, g], [(u, v0 + .04), (u + t, v0 + .04), (u + t, v0), (u, v0)], [c * .5, c * .5, c, c], f(side, 0, 0) - f(0, 0, 0))
+                        lay([g - Z * .045, h_ - Z * .045, h_, g], [(u, v0 + .02), (u + t, v0 + .02), (u + t, v0), (u, v0)], [c * .5, c * .5, c, c], f(side, 0, 0) - f(0, 0, 0))
 
 
-def reed_shade(m, o, A, L, W, h=2.2):
-    """Four posts, two rails and a sloping roof of woven reed laid in overlapping strips, its ends uneven."""
+def board_shade(m, o, A, L, W, h=2.2):
+    """Four posts, two rails and a sloping roof of lapped boards, their ends uneven."""
     f = lambda x, y, z: o + A @ (x, y, z)
     zs = lambda y: h + .20 - .42 * (y / W + .5)
     if not m.lod:
@@ -575,7 +576,7 @@ def reed_shade(m, o, A, L, W, h=2.2):
                 K.timber(m, f(x, y, 0), f(x, y, zs(y)), .10, chamfer=0)
                 tie(m, f(x, y, zs(y) - .10), .13, .13, A, 3, .014)
             K.timber(m, f(-L / 2 - .15, y, zs(y) + .01), f(L / 2 + .15, y, zs(y) + .01), .08, chamfer=0)
-    reed_roof(m, f, L, W, zs)
+    board_roof(m, f, L, W, zs)
 
 
 def roof_tank(city, m, o, A, L, W):
@@ -619,7 +620,7 @@ def on_roof(city, m, name, r, R, v):
         A, L, W = (axes(0), w, d) if w >= d else (axes(pi / 2), d, w)
         o = np.array(((u[0] + u[2]) / 2, (u[1] + u[3]) / 2, R + v['up'][j][4]))
         if W > 1.6 and L > 2.6 and (i + j) % 3 != 2:
-            reed_shade(m, o + A @ (L / 2 - 1.25, 0, 0), A, 2.5, min(W, 2.2), 2.0)
+            board_shade(m, o + A @ (L / 2 - 1.25, 0, 0), A, 2.5, min(W, 2.2), 2.0)
             if L > 5:
                 planter(city, m, o + A @ (-L / 2 + .8, 0, 0), A, 1.5, min(W, 1.2), .5)
         elif W > 1.2 and L > 2.4:
@@ -643,7 +644,7 @@ def on_roof(city, m, name, r, R, v):
         if kind == 'bed':
             planter(city, m, o, A, L, W, .55)
         elif kind == 'reed':
-            reed_shade(m, o, A, L, W)
+            board_shade(m, o, A, L, W)
         elif kind == 'tank':
             roof_tank(city, m, o, A, L, W)
         elif kind == 'line':
@@ -775,7 +776,7 @@ def streets(city):
             D, X_ = np.array((*d, 0.)), np.array((-d[1], d[0], 0.)); W = r[2] - r[0] if up in 'NS' else r[3] - r[1]
             c = np.array(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, b - .06)) + D * (run / 2 + .20); k = max(1, round(W / 1.2))
             for j in range(k):
-                m.block('trim', c + X_ * W * ((j + .5) / k - .5), np.stack((X_, -D if np.cross(X_, -D)[2] > 0 else D, Z), 1), (W / k - .02, .40, .06 + m.r.uniform(.012, .020)), STONE2, .012, .008, 'd', rgb=np.full(3, m.r.uniform(.84, 1.02)))
+                m.block('trim', c + X_ * W * ((j + .5) / k - .5), np.stack((X_, -D if np.cross(X_, -D)[2] > 0 else D, Z), 1), (W / k - .02, .40, .06 + m.r.uniform(.012, .020) / 3), STONE2, .012, .002, 'dlrfb', rgb=np.full(3, m.r.uniform(.84, 1.02)))
         for s in 'SENW':
             E = edge(r, s)
             if abs(E.d @ np.array(d)) < .5:
@@ -832,7 +833,7 @@ def streets(city):
         gs = [box(*T.m2((R_.cx[s[1]][j] - .125, R_.cy[s[0]][i] - .125, R_.cx[s[1]][j] + .125, R_.cy[s[0]][i] + .125))) for i, j in zip(*np.nonzero(own))]
         g = unary_union(gs)
         done[s] |= own
-        m.floor('soil', g, q[4] - .02, 3., grid=0)
+        m.floor('soil', g.simplify(.002), q[4] - .02, 3., grid=0)
         for t in constrained_delaunay_triangles(g).geoms:
             m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
         for p in getattr(g, 'geoms', [g]):
@@ -862,7 +863,7 @@ def seams(city):
         m = city.mesh['Street_' + a]; u, w = np.array(l.coords[0]), np.array(l.coords[-1]); d = (w - u) / l.length; n = max(1, round(l.length / 1.25))
         for i in range(n):
             c = u + d * l.length * (i + .5) / n
-            m.block('trim', np.array((*c, z - .06)), np.array(((d[0], -d[1], 0), (d[1], d[0], 0), (0, 0, 1.))), (l.length / n - .02, m.r.uniform(.36, .42), .06 + m.r.uniform(.012, .022)), STONE2, .012, .008, 'd', rgb=np.full(3, m.r.uniform(.82, 1.02)))
+            m.block('trim', np.array((*c, z - .06)), np.array(((d[0], -d[1], 0), (d[1], d[0], 0), (0, 0, 1.))), (l.length / n - .02, m.r.uniform(.36, .42), .06 + m.r.uniform(.012, .022) / 3), STONE2, .012, .002, 'dlrfb', rgb=np.full(3, m.r.uniform(.82, 1.02)))
 
 
 # -- the pyramid ---------------------------------------------------------------------------------------------------
@@ -1236,7 +1237,7 @@ def mud_ring(city):
     if city.lod:
         m.floor('soil', disc, T.Q - .22, 3., rgb=(.62, .5, .42), grid=1.6)
     else:                                                    # churned mud: a swell and a sink where the worm comes up, rings run out from it, water lies in the low
-        nr, nt = 15, 40
+        nr, nt = 9, 26
         cx, cy = .55, -.35                                   # it never rises quite in the middle
         ph = [m.r.uniform(0, 6.3) for _ in range(6)]
         def high(a, b):
@@ -1262,9 +1263,9 @@ def mud_ring(city):
         for _ in range(16):                                  # slow bubbles, standing where the gas comes through
             a, q, b = m.r.uniform(0, 2 * pi), m.r.uniform(0, .95), m.r.uniform(.05, .13)
             o = np.array((x + cx + q * cos(a), y + cy + q * sin(a), W_ - .02))
-            U_ = lambda i, h: np.array((cos(i * pi / 3.5) * cos(h), sin(i * pi / 3.5) * cos(h), sin(h)))
-            for h0, h1 in ((0, .55), (.55, 1.1), (1.1, pi / 2)):
-                for i in range(7):
+            U_ = lambda i, h: np.array((cos(i * pi / 3) * cos(h), sin(i * pi / 3) * cos(h), sin(h)))
+            for h0, h1 in ((0, .75), (.75, pi / 2)):
+                for i in range(6):
                     K_ = [U_(i, h0), U_(i + 1, h0), U_(i + 1, h1), U_(i, h1)] if h1 < 1.5 else [U_(i, h0), U_(i + 1, h0), U_(i, h1)]
                     m.poly('soil', [o + k * b * (1, 1, .75) for k in K_], [(.37 + k[0] * b / 60, .37 + k[1] * b / 60) for k in K_], np.array(K_), (.40, .34, .25))
     for g in constrained_delaunay_triangles(disc).geoms:
@@ -1316,11 +1317,11 @@ def quay(city):
     for y in posts:
         H = T.Q + 1.05 + m.r.uniform(-.1, .1)
         for i, (dx, dy, dz, r) in enumerate(((.30, .0, 0, .25), (.62, .20, -.30, .19), (.62, -.20, -.18, .18))[:1 if city.lod else 3]):
-            K.pole(m, (X + dx, y + dy, -2.2), (X + dx + m.r.uniform(-.04, .04), y + dy, H + dz), r, 8, cap=True)
+            K.pole(m, (X + dx, y + dy, -2.2), (X + dx + m.r.uniform(-.04, .04), y + dy, H + dz), r, 7 if i else 8, cap=True)
         if not city.lod:
-            turns(g, np.array((X + .30, y, H - .30)), (0, 0, 1), 0, 0, 4, .034, rounds=[(0, 0, .25)])
+            turns(g, np.array((X + .30, y, H - .30)), (0, 0, 1), 0, 0, 3, .042, rounds=[(0, 0, .25)])
             for z in (H - .62, T.Q - .62):
-                turns(g, np.array((X + .30, y, z)), (0, 0, 1), 0, 0, 4, .036, rounds=[(0, 0, .25), (.32, .20, .19), (.32, -.20, .18)])
+                turns(g, np.array((X + .30, y, z)), (0, 0, 1), 0, 0, 3, .044, rounds=[(0, 0, .25), (.32, .20, .19), (.32, -.20, .18)])
         m.hit((X + .42, y, T.Q - .4), (.72, .62, 3.2))
     for y0, y1 in zip(posts, posts[1:]):
         if any(y0 < yc < y1 for yc in LANDINGS):
@@ -1328,7 +1329,7 @@ def quay(city):
         for z in (T.Q - .34, .42):
             K.pole(m, (X + .30, y0 + .3, z), (X + .30, y1 - .3, z + m.r.uniform(-.04, .04)), .13, 6, cap=True)
         if not city.lod:
-            craft.rope(g, craft.sag((X + .36, y0, T.Q + .72), (X + .36, y1, T.Q + .72), .42, 14), .038, *ROPE, tail=False)
+            craft.rope(g, craft.sag((X + .36, y0, T.Q + .72), (X + .36, y1, T.Q + .72), .42, 8), .038, *ROPE, sides=5, tail=False)
     m.take(g)
     raft = city.new('Raft')     # the mooring raft is a fixed landing stage
     d, g = raft.r, Lite()
@@ -1336,7 +1337,7 @@ def quay(city):
     for i in range(n):
         y = -9.9 + (i - (n - 1) / 2) * w
         a, b_ = X + 2.4 + d.uniform(-.25, .25), X + 12.0 + d.uniform(-.45, .45)
-        K.pole(raft, (a, y, .16), (b_, y + d.uniform(-.03, .03), .16), .25 + d.uniform(-.02, .03), 8, cap=True, rgb=np.array((1, .95, .86)) * d.uniform(.60, .86))
+        K.pole(raft, (a, y, .16), (b_, y + d.uniform(-.03, .03), .16), .25 + d.uniform(-.02, .03), 7, cap=True, rgb=np.array((1, .95, .86)) * d.uniform(.60, .86))
     for x in (3.6, 7.2, 10.8):
         c = np.array((X + x, -9.9, .52))
         K.pole(raft, c - (0, n * w / 2 + .15, 0), c + (0, n * w / 2 + .15, 0), .12, 7, cap=True, rgb=(.8, .74, .66))
@@ -1344,9 +1345,9 @@ def quay(city):
             for i in range(n):          # each log lashed to the bearer
                 turns(g, np.array((X + x, -9.9 + (i - (n - 1) / 2) * w, .51)), (0, 1, 0), .27, .28, 3, .026)
     if not city.lod:                    # a coil of mooring rope and the line ashore
-        a = np.arange(0, 6 * pi + .1, pi / 9)
-        craft.rope(g, np.column_stack((X + 5.4 + .60 * np.cos(a) * (1 - .009 * a), -10.9 + .52 * np.sin(a) * (1 - .009 * a), .47 + .0135 * a)), .044, *ROPE, sides=5)
-        craft.rope(g, craft.sag((X + 3.6, -8.0, .62), (X + .55, -7.75, T.Q + .42), .35, 12), .036, *ROPE, tail=False)
+        a = np.arange(0, 6 * pi + .1, pi / 3.5)
+        craft.rope(g, np.column_stack((X + 5.4 + .60 * np.cos(a) * (1 - .009 * a), -10.9 + .52 * np.sin(a) * (1 - .009 * a), .47 + .0135 * a)), .044, *ROPE, sides=4)
+        craft.rope(g, craft.sag((X + 3.6, -8.0, .62), (X + .55, -7.75, T.Q + .42), .35, 7), .036, *ROPE, sides=5, tail=False)
         turns(g, np.array((X + 3.6, -7.98, .52)), (0, 1, 0), .27, .27, 4, .036)
     raft.take(g)
     raft.hit((X + 7.2, -9.9, .2), (9.7, n * w, .44))
@@ -1354,24 +1355,28 @@ def quay(city):
 
 
 def turns(g, at, axis, w, h, n, r, up=(0, 0, 1), rounds=None):
-    """A lashing at a third of `craft.lashing`'s cost: one sleeve that rises over each turn and dips between. 16 n + 16 triangles."""
+    """A lashing at a sixth of `craft.lashing`'s cost: one flat strip a turn, the strands in its picture, the first and last turn tucked in. 2 n triangles a side."""
     f, x, y = craft.frame(at, np.asarray(at, float) + np.asarray(axis, float), up)
     W, H = w / 2, h / 2
     ring = np.array([(-W, -H), (W, -H), (W, H), (-W, H), (-W, -H)])
     out = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)]) * .8
     if rounds:              # circles (x, y, radius) in world directions: the rope follows what it binds
-        hull = orient(unary_union([Point(a, b).buffer(c, quad_segs=2) for a, b, c in rounds]).convex_hull.simplify(.02))
-        ring = np.array([[np.array((*q, 0)) @ x, np.array((*q, 0)) @ y] for q in hull.exterior.coords])
+        hull = unary_union([Point(a, b).buffer(c * 1.03, quad_segs=2) for a, b, c in rounds]).convex_hull; e = .02
+        while len(hull.exterior.coords) > 8:
+            hull = hull.simplify(e); e += .01
+        hull = orient(hull)
+        ring = np.array([[np.array((*q, 0)) @ x, np.array((*q, 0)) @ y] for q in hull.exterior.coords[::-1]])          # the frame is seen from below: turned about, or the rope is inside out
         if np.cross(f, (0, 0, 1)) @ np.ones(3) or f[2] < 0:
             raise ValueError('rounds are for upright posts')
         out = (ring - ring[:-1].mean(0)) / np.linalg.norm(ring - ring[:-1].mean(0), axis=1)[:, None]
     run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))] / WOODS.metres
-    rows, uv = [], []
-    for i in range(2 * n + 1):
-        d = r * (1.35 if i % 2 else .35)
-        rows.append([at + x * (px + ox * d) + y * (py + oy * d) + f * (i - n) * r for (px, py), (ox, oy) in zip(ring, out)])
-        uv.append([(u + .13 * (i // 2), WOODS.v('rope', .5 if i % 2 else .02)) for u in run])
-    g.grid('wood', rows[::-1], uv[::-1], np.repeat(np.array([1. if i % 2 else .5 for i in range(2 * n + 1)])[::-1, None], len(ring), 1), True)
+    row = lambda i: [at + x * (px + ox * d) + y * (py + oy * d) + f * (2 * i - n) * r for d in [r * (1.1 if 0 < i < n else .1)] for (px, py), (ox, oy) in zip(ring, out)]
+    if rounds:              # rope as thick as a wrist: every turn stands out by itself
+        k = range(2 * n, -1, -1); D = lambda i: r * (1.3 if i % 2 else .2)
+        g.grid('wood', [[at + x * (px + ox * D(i)) + y * (py + oy * D(i)) + f * (i - n) * r for (px, py), (ox, oy) in zip(ring, out)] for i in k], [[(u + .13 * (i // 2), WOODS.v('rope', .5 if i % 2 else .02)) for u in run] for i in k], np.repeat(np.array([1. if i % 2 else .45 for i in k])[:, None], len(ring), 1), True)
+        return
+    for i in range(n):
+        g.grid('wood', [row(i + 1), row(i)], [[(u + .13 * i, WOODS.v('rope', t)) for u in run] for t in (.98, .02)], np.full((2, len(ring)), .82 + .14 * (i % 2)), True)
 
 
 def tie(m, at, w, h, A=np.eye(3), n=4, r=.014):
@@ -1394,7 +1399,7 @@ def crane(city, o):
     V = lambda *p: np.array(p, float)
     tone = lambda: V(1.0, .95, .86) * c.r.uniform(.58, .84)
 
-    def beam(a, b, w, h=None, taper=1., row='beam', arris=.018, ends=True):
+    def beam(a, b, w, h=None, taper=1., row='beam', arris=0, ends=True):
         craft.member(g, a, b, w, h or w, WOODS, row, arris=arris if fine and ends else 0, taper=taper, col=tone(), ends=(ends and fine,) * 2, seed=c.r.randrange(999))
 
     def lash(at, along, w, h, n=5, r=.02):

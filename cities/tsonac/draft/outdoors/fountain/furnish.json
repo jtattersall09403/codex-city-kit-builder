@@ -1,5 +1,5 @@
 {
- "from": "7c3a456c5462ff77b16c7df369d784c6",
+ "from": "d88fda292d3f85f372e3a3b81865229f",
  "space": "fountain",
  "faults": 0,
  "in_refs": [
@@ -27,7 +27,7 @@
    ],
    "why": "cloth is washed in what runs over",
    "pose": [
-    -2.613,
+    -2.612,
     2.657,
     -0.0,
     0.0
@@ -66,7 +66,7 @@
    "why": "jars wait their turn for the spout",
    "pose": [
     3.138,
-    2.908,
+    2.907,
     -0.0,
     0.0
    ],
@@ -87,7 +87,7 @@
    "why": "someone's jar, left in the queue",
    "pose": [
     2.723,
-    2.908,
+    2.907,
     0.31,
     0.0
    ],
@@ -109,7 +109,7 @@
    "why": "someone's jar, left in the queue",
    "pose": [
     3.197,
-    2.907,
+    2.906,
     0.31,
     0.8727
    ],
@@ -128,7 +128,7 @@
    "owner": "the elders' households",
    "why": "clean cloth",
    "pose": [
-    -2.384,
+    -2.383,
     0.851,
     -0.0,
     0.0
@@ -197,7 +197,7 @@
    "owner": "someone washing",
    "why": "the wet things",
    "pose": [
-    -1.797,
+    -1.796,
     2.902,
     -0.0,
     0.0
@@ -217,7 +217,7 @@
    "owner": "the cook row",
    "why": "left to fill",
    "pose": [
-    -1.883,
+    -1.882,
     2.341,
     -0.0,
     0.0
@@ -238,7 +238,7 @@
    "why": "dyed lengths, rinsed here",
    "pose": [
     -3.86,
-    -1.182,
+    -1.169,
     -0.0,
     3.1416
    ],
@@ -258,7 +258,7 @@
    "why": "bowls and baskets waiting to be washed",
    "wide": 1.2,
    "pose": [
-    5.567,
+    5.566,
     2.179,
     -0.0,
     4.7124

@@ -37,6 +37,12 @@ class Draft(unittest.TestCase):
         for k, b in read('bases.json').items():
             self.assertLess(max(b['obnd'][3] - b['obnd'][0], b['obnd'][4] - b['obnd'][1]), (27 if 'Xanmeer' in k else 23) * 70, k)
 
+    def test_every_model_costs_what_skyrims_own_do(self):
+        """docs/cost.md, measured on Skyrim's models: single things by the piece. Streets, docks and landmarks are priced in the built city below."""
+        for k, v in read('counts.json')['pieces'].items():
+            if k.startswith(('ARGTsoYard', 'ARGTsoRock')):
+                self.assertLessEqual(v['triangles'], 1500, k)
+
     def test_every_space_can_be_walked_and_a_market_has_its_pitches(self):
         for s in read('spaces.json')['spaces']:
             self.assertTrue(s['ways_in'], s['id'])
@@ -66,9 +72,14 @@ class Built(unittest.TestCase):
         self.assertEqual(ts_check.doors(c), [])
         self.assertEqual(ts_check.smeared(c), {})
         self.assertEqual(ts_check.rocks(c), [])
+        import ts_rocks
+        for k, m in ts_rocks.shapes().items():          # the scatter's fixed sizes still fit the shapes
+            self.assertLess(abs(m.reach - ts_rocks.REACH[k]), .15, k)
         n, worst = ts_check.through(c)          # nobody in a street looks through the back of a face, which the game does not draw
         self.assertLess(n, 10, worst[:5]); self.assertLess(worst[0][0] if worst else 0, 1., worst[:5])       # thousandths of the view all round
         self.assertEqual(ts_check.shut(c), {})
+        self.assertEqual({}, {k: (n, lim) for k, n, lim, *_ in ts_check.cost(c) if n > lim and not k.startswith('Street_')})        # docs/cost.md
+        self.assertEqual({}, {t: v for t, v in ts_check.tiles(c).items() if v[0] > max(v[1], 100)})
         self.assertLess(c.buried, 50)            # a stone that is drawn but not solid shows up as eyes inside it
         self.assertGreater(len(c.rocks), 100)
         n = sum(len(m.arrays()) for m in c.mesh.values())

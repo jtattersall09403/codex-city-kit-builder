@@ -1,5 +1,5 @@
 {
- "from": "7c3a456c5462ff77de0766c2805006ac",
+ "from": "d88fda292d3f85f3ce683a69ff1a292f",
  "space": "market",
  "faults": 0,
  "in_refs": [
@@ -108,7 +108,7 @@
    "why": "the midday meal is cooked where people can smell it",
    "pose": [
     9.417,
-    5.83,
+    5.831,
     0.0,
     4.7124
    ],
@@ -127,8 +127,8 @@
    "owner": "the cook",
    "why": "the day's wood, dry under the wall",
    "pose": [
-    10.208,
-    6.143,
+    10.206,
+    6.145,
     0.0,
     4.7124
    ],
@@ -147,8 +147,8 @@
    "owner": "the cook",
    "why": "water for the pots",
    "pose": [
-    10.231,
-    5.364,
+    10.229,
+    5.365,
     0.0,
     4.7124
    ],
@@ -529,9 +529,9 @@
    "owner": "the cloth seller",
    "why": "a pattern to show what can be ordered",
    "pose": [
-    9.406,
-    -5.352,
-    1.565,
+    9.401,
+    -5.346,
+    1.575,
     0.0
    ],
    "form": "King of the Murkmire.esp:0C1E68"
@@ -552,7 +552,7 @@
    "pose": [
     9.255,
     3.223,
-    1.477,
+    1.474,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
@@ -592,9 +592,9 @@
    "owner": "the basket weaver",
    "why": "sold with its rope",
    "pose": [
-    -6.845,
-    -8.248,
-    1.61,
+    -6.824,
+    -8.245,
+    1.612,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -613,9 +613,9 @@
    "owner": "the basket weaver",
    "why": "sold with its rope",
    "pose": [
-    -5.832,
-    -8.335,
-    1.544,
+    -5.837,
+    -8.324,
+    1.545,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -634,9 +634,9 @@
    "owner": "the potter",
    "why": "oil is sold by weight as well as by the jar",
    "pose": [
-    -1.169,
-    -8.376,
-    1.763,
+    -1.16,
+    -8.365,
+    1.764,
     0.0
    ],
    "form": "ware:HungScales"

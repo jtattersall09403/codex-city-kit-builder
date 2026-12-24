@@ -6,7 +6,7 @@ import worn
 import ts_plan as T
 from ts_plan import U
 from lite import fire
-from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie, reed_roof
+from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, ROADS, tie, board_roof
 
 at = lambda x, y: np.array((x * U, y * U, T.RASTER.at(x * U, y * U)[1]))
 
@@ -126,7 +126,7 @@ def roads(city):
                 for h in range(2):
                     if m.r.random() > .03:
                         o, A, s = a + (b - a) * (h + .5) / 2 - Z * .52, np.stack((u, v, np.cross(u, v)), 1), (L / 2 - .04, m.r.uniform(.30, .42), m.r.uniform(.63, .71))
-                        m.block('trim', o, A, s, STONE2, .04, .02, 'd')
+                        m.block('trim', o, A, s, STONE2, .03, .02, 'd')
                         x, y = s[0] / 2, s[1] / 2                    # closed below, for an eye in the field that sees up into it
                         m.poly('trim', [o + A @ np.array(q_) for q_ in ((-x, -y, .05), (-x, y, .05), (x, y, .05), (x, -y, .05))], [(q_ / 4, K.TRIM.rows['stone2'][e_]) for q_, e_ in ((0, 0), (0, 1), (2 * x, 1), (2 * x, 0))], -A[:, 2], .4)
 
@@ -214,7 +214,7 @@ def labour(city, m, o):
         K.timber(m, f(x, .30, slope(.30 - mid) - .02), f(x, 2.78, slope(2.78 - mid) - .02), .12)
     for y in (.45, 1.1, 1.8, 2.6):
         K.timber(m, f(-1.72, y, slope(y - mid) + .06), f(1.72, y, slope(y - mid) + .06), .08 if y in (1.1, 1.8) else .11)
-    reed_roof(m, lambda x, y, z: f(x, mid + y, z + .07), 3.1, 2.3, slope, rows=3)
+    board_roof(m, lambda x, y, z: f(x, mid + y, z + .07), 3.1, 2.3, slope, rows=3)
     # a woven screen on the bed's side
     for z in (.52, 1.38):
         K.timber(m, f(1.4, .62, z), f(1.4, 2.38, z), .07)

@@ -20,7 +20,7 @@
   {"id": "fish-net", "piece": "net basket", "role": "store", "put": {"at": "fish-barrel", "side": "back", "slide": 0, "gap": 0.08}, "owner": "the fish seller", "why": "the morning net, still wet"},
   {"id": "fish-hang", "piece": "hanging fish", "role": "dressing", "put": {"over": "counter-fish", "where": [0.2, 0.4]}, "owner": "the fish seller", "why": "the best of the catch where people see it"},
   {"id": "fish-scales", "piece": "hanging scales", "role": "dressing", "put": {"over": "counter-fish", "where": [0.75, 0.4]}, "owner": "the fish seller", "why": "fish is sold by weight"},
-  {"id": "fruit-deep", "piece": "deep basket", "role": "store", "put": {"at": "fruit-basket", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the fruit seller", "why": "fruit not yet set out"},
+  {"id": "fruit-deep", "piece": "deep basket", "role": "store", "put": {"at": "fruit-basket", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the fruit seller", "why": "fruit not yet set out"},
   {"id": "fruit-sack", "piece": "tied sack", "role": "store", "put": {"at": "fruit-basket", "side": "back", "slide": 0, "gap": 0.08}, "owner": "the fruit seller", "why": "nuts"}
  ],
  "people": [

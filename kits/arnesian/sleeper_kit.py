@@ -157,7 +157,7 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
     for i, (a, b) in enumerate(zip(cut, cut[1:])):
         dz = 0 if m.lod else m.r.uniform(-1, 1) * jit
         dy = 0 if m.lod else m.r.uniform(-1, 1) * jit
-        seen = jit > .02 and not m.lod          # stones this loose show their ends in the joint
+        seen = jit > .02 and not m.lod and not m.thrift          # stones this loose show their ends in the joint
         hd = hide + ('' if seen or (i == 0 and ends) else 'l') + ('' if seen or (i == n - 1 and ends) else 'r')
         t = 1. if m.lod else m.r.uniform(.78, 1.10)
         m.block('trim', E.at((a + b) / 2, y + depth / 2 - proud + dy, z), E.A, (b - a - (0 if m.lod else .008), depth, h + dz), uv, chamfer, jit * .8, hd,
@@ -644,6 +644,12 @@ def swap(m, o, *block, **k):
 def socket(m, o, A, w=.40, h=.36, post=.13):
     """The stone a post stands in: a battered foot, a worn collar, the post wedged tight and lashed over it."""
     from worn import dressed
+    if m.thrift:
+        with aside(m, o):
+            m.block('trim', o - Z * .04, A, (w + .06, w + .06, h * .60 + .04), STONE2, .035, .012, 'd', taper=.03)
+            m.block('trim', o + Z * h * .56, A, (w - .05, w - .05, h * .44), CAP, .035, .012, 'd', taper=.03)
+            wrap(m, o + Z * (h + .16), A, post + .006, post + .006, 3)
+        return
     with aside(m, o):
         dressed(m, 'trim', o - Z * .04, (w + .06, w + .06, h * .60 + .04), STONE2, A, r=.03, seg=.24, chips=0, taper=.03, top=False)
         dressed(m, 'trim', o + Z * h * .56, (w - .05, w - .05, h * .44), CAP, A, r=.03, seg=.18, chips=2, chip=.045, taper=.03, damp=False)
@@ -665,7 +671,7 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True, back=Fal
     from worn import sheet, tube
     L, r = x1 - x0, m.r
     bays = max(1, round(L / 1.25))
-    nu, nv = (bays, 2) if m.lod else (bays * 7, 6)
+    nu, nv = (bays, 2) if m.lod else (bays * 6, 4) if m.thrift else (bays * 7, 6)
     v0 = 1 / 3 if green else 0.
     seams = [r.uniform(.75, 1.2) for _ in range(bays)]
     fall = [r.uniform(-.02, .02) for _ in range(bays * 6 + 1)]; fall += [.6 * v for v in fall[:nu]]
@@ -687,7 +693,7 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True, back=Fal
     sheet(m, 'cloth', F_, lambda i, j: ((x0 + L * i / nu) / 1.5, v0 + (.44 + .05 * j / k) * .66), .96, under)
     if not m.lod:                                           # rolled edges at the wall and down both sides
         for P in ([q[0] for q in G], [q[-1] for q in G]):
-            tube(m, 'cloth', P, .016, lambda L_, q: (L_ / 1.5, v0 + .02 + q * .03), 4, .8)
+            tube(m, 'cloth', P, .016, lambda L_, q: (L_ / 1.5, v0 + .02 + q * .03), 3 if m.thrift else 4, .8)
     if back and not m.lod:                                  # and behind, where it is thrown over the high rail
         sheet(m, 'cloth', [[p + E.A @ (0, .03 + .02 * s, 0) - Z * s * (.17 + .08 * abs(sin(pi * i / nu * bays * 1.5)) ** .7) for i, p in enumerate(G[0])][::-1] for s in (0., .5, 1.)], lambda i, j: ((x0 + L * (nu - i) / nu) / 1.5, v0 + (.02 + .05 * j) * .66), .96, under)
     if not m.lod:                                           # laced to the rail between its scallops, the ends left hanging
@@ -758,7 +764,7 @@ def wrap(m, c, A, w, d, n=3, pitch=.055, out=.022, sides=0):
         P = [np.array((cos(i * 2 * pi / sides), sin(i * 2 * pi / sides), 0)) * (w + out) for i in range(sides)]
     else:
         x, y, c_ = w / 2 + out, d / 2 + out, .03
-        P = [np.array(q) for q in ((-x + c_, -y, 0), (x - c_, -y, 0), (x, -y + c_, 0), (x, y - c_, 0), (x - c_, y, 0), (-x + c_, y, 0), (-x, y - c_, 0), (-x, -y + c_, 0))]
+        P = [np.array(q) for q in ((-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0))] if m.thrift else [np.array(q) for q in ((-x + c_, -y, 0), (x - c_, -y, 0), (x, -y + c_, 0), (x, y - c_, 0), (x - c_, y, 0), (-x + c_, y, 0), (-x, y - c_, 0), (-x, -y + c_, 0))]
     for i in range(n):
         z, u = (i - (n - 1) / 2) * pitch, m.r.random()
         for p, q in zip(P, P[1:] + P[:1]):

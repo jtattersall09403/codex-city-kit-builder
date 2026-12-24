@@ -22,7 +22,7 @@ SHAPES = dict(
     LedgeA=lambda: carve(152, [((0, 0, .8), (2.6, 1.5, 1.5)), ((1.9, -.6, .3), (1.5, 1.2, .95))], 900, beds=(.8, .16, (.12, -.08)), joints=[((1, .2, 0), .6, .07, .3)], depth=1.1, grid=90, **HILL),
     CragA=lambda: carve(163, [((0, 0, 1.7), (2.2, 1.9, 3.0)), ((1.9, -.5, .7), (1.7, 1.5, 1.7)), ((-1.8, -.3, .5), (1.5, 1.3, 1.5))], 1300, beds=(1.25, .20, (-.10, .14)), joints=[((1, .3, .06), .75, .10, .45), ((.9, -.4, .1), -1.1, .09, .4)], depth=1.6, grid=100, **HILL),
     CragB=lambda: carve(174, [((-1.2, 0, 1.3), (2.4, 1.7, 2.4)), ((1.7, .2, 1.0), (2.2, 1.7, 1.9)), ((.2, -1.3, .3), (1.6, 1.0, 1.0))], 1300, beds=(1.1, .20, (.16, .05)), joints=[((1, -.15, .05), .3, .11, .5)], depth=1.6, grid=100, **HILL),
-    FaceA=lambda: carve(185, [((-2.2, .4, 1.4), (2.6, 1.7, 2.3)), ((1.5, .6, 2.0), (2.7, 1.9, 3.2)), ((3.6, -.2, .8), (1.7, 1.4, 1.8)), ((-.4, -.9, .3), (1.9, 1.0, 1.1))], 1700, beds=(1.45, .24, (.06, .10)), joints=[((1, .1, .05), -.2, .12, .5), ((1, -.25, 0), 2.6, .10, .45)], depth=1.8, grid=110, **HILL),
+    FaceA=lambda: carve(185, [((-2.2, .4, 1.4), (2.6, 1.7, 2.3)), ((1.5, .6, 2.0), (2.7, 1.9, 3.2)), ((3.6, -.2, .8), (1.7, 1.4, 1.8)), ((-.4, -.9, .3), (1.9, 1.0, 1.1))], 1500, beds=(1.45, .24, (.06, .10)), joints=[((1, .1, .05), -.2, .12, .5), ((1, -.25, 0), 2.6, .10, .45)], depth=1.8, grid=110, **HILL),
     QuarryA=lambda: carve(196, [((0, .4, 1.5), (2.9, 2.0, 2.6)), ((2.2, .2, .9), (1.8, 1.6, 1.9))], 1400, beds=(1.1, .16, (.05, .05)), depth=1.6, grid=100,
                           cuts=[((-3.2, -3, .55), (.9, -.55, 5)), ((-3.2, -3, 1.55), (-.35, .35, 5)), ((.9, -3, 1.2), (2.3, -.2, 5))], **HILL),
 )
@@ -57,6 +57,10 @@ SET = [('CragA', -31, 47, .6, 1.15), ('FaceA', -13.5, 51.5, -.5, 1.1), ('LedgeA'
 HEAP = [(50.5, 16.8, 9, 3.2), (57, 19.5, 9, 4.), (47, 21.5, 5, 2.5), (52.5, -23.5, 9, 3.4), (57.5, -28.5, 10, 4.2), (50, -31, 6, 3.), (54.5, 27, 7, 4.)]
 
 
+# How far each shape is taken to reach when rocks are scattered, in metres: fixed here, so that a shape cut to fewer triangles moves no rock.
+REACH = dict(CobbleA=1.1370, BoulderA=1.4692, BoulderB=1.6651, BoulderC=2.3837, SplitA=1.8831, LedgeA=3.3212, CragA=3.5967, CragB=3.8036, FaceA=4.9945, QuarryA=3.8629)
+
+
 def place(outline, roads, land, edge):
     """[(shape, (x, y, z), yaw, scale)]. Big rock goes where the ground is steep, river rock to the waterline, small rock to the feet of big rock.
     Nothing stands within a body's width of a street, a wall or a road."""
@@ -70,11 +74,11 @@ def place(outline, roads, land, edge):
         return H[k]
 
     def try_(k, x, y, scale, yaw=None, apart=.8, hand=False):
-        m = S[k]; r = m.reach * scale; q = Point(x, y)
+        m = S[k]; r = REACH[k] * scale; q = Point(x, y)
         if outline.distance(q) < r * .92 + .35 or any(d.distance(q) < r + 1.7 for d in roads):
             assert not hand, (k, x, y, 'stands on a street')
             return False
-        if any(np.hypot(x - o[1][0], y - o[1][1]) < apart * (r + S[o[0]].reach * o[3]) for o in out):
+        if any(np.hypot(x - o[1][0], y - o[1][1]) < apart * (r + REACH[o[0]] * o[3]) for o in out):
             return False
         ring = [ground(x + r * .7 * np.cos(a), y + r * .7 * np.sin(a)) for a in np.arange(0, 2 * pi, pi / 3)]; z = ground(x, y)
         low = min(ring); z = min(z, low + m.depth * scale * .42)        # the open underside stays buried on the downhill side
@@ -111,7 +115,7 @@ def place(outline, roads, land, edge):
     for i in range(400):                            # broken pieces at the foot of what broke
         if len(out) - len(big) >= 42:
             break
-        k, p, yaw, sc = big[g.integers(len(big))]; a = g.uniform(0, 2 * pi); r = S[k].reach * sc * g.uniform(.95, 1.3)
+        k, p, yaw, sc = big[g.integers(len(big))]; a = g.uniform(0, 2 * pi); r = REACH[k] * sc * g.uniform(.95, 1.3)
         if ground(p[0] + r * np.cos(a), p[1] + r * np.sin(a)) > -.6:
             try_('CobbleA', p[0] + r * np.cos(a), p[1] + r * np.sin(a), g.uniform(.6, 1.25), apart=.62)
     return out

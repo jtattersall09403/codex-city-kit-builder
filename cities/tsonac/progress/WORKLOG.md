@@ -80,3 +80,5 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | check | furnishing check, 21 spaces | 100 | measured | nothing | 4b0f54d |
 | check | walk test: every street, stair, door, seat and work place | 100 | measured | nothing | 4b0f54d |
 | piece | stepped stall stands and the woven cloth sheet | 90 | own mark | the yellow stand alone is placed; not seen in the game | this commit |
+| cost | every model inside docs/cost.md | 100 | measured | nothing: 680,550 triangles before, about 586,700 now; the test holds each limit | this commit |
+| piece | roof shades and the masons' shelter, lapped boards in place of reed | 88 | own mark | board edges dead straight | this commit |

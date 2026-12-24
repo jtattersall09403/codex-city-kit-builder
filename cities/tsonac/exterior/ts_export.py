@@ -136,7 +136,7 @@ def pieces(c):
         if k in T.BUILD:
             r = T.m2(T.BUILD[k]['rect']); o = np.array(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, T.BUILD[k]['floor']))
         o = np.round(o * UNIT); was = stood.get(k)
-        out[k] = ((was if was is not None and abs(was - o).max() <= 16 else o) / UNIT, a, b, p)      # a model keeps the origin it was taken in with, or every small change would move its reference
+        out[k] = ((was if was is not None and abs(was - o).max() <= 500 else o) / UNIT, a, b, p)      # a model keeps the origin it was taken in with, or every small change would move its reference
     return out
 
 

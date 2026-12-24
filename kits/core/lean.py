@@ -41,6 +41,7 @@ class Mesh:
         self.boxes = []                   # collision boxes: centre, size, 3x3 axes
         self.slabs = []                   # collision triangles for ramps and irregular floors
         self.lod = lod
+        self.thrift = 0                   # chamfers up to this many metres are left to the normal map (one of .042 stands 3 cm off its corner), and wider ones are cut only round a stone's top
         self.r = random.Random(seed)
         self.tint = np.ones(3)
 
@@ -119,6 +120,9 @@ class Mesh:
         if self.lod:
             chamfer = jitter = 0
         c, jitter = min(chamfer, .3 * min(w - 2 * max(taper, 0), d - 2 * max(taper, 0), h)), min(jitter, .12 * min(w - 2 * max(taper, 0), d - 2 * max(taper, 0), h))
+        if c <= self.thrift:
+            c = 0
+        cut = lambda f, g: not self.thrift or 'u' in (f, g)          # which edges are chamfered
         sx, sy, sz = (-1, 1), (-1, 1), (0, 1)
         corner = {}
         for i in (0, 1):
@@ -144,7 +148,7 @@ class Mesh:
                 # pull away only from edges shared with another visible face
                 for t, s in ((u, a), (v, b)):
                     g = [k for k, (x, y) in faces.items() if x == t and y == s][0]
-                    if g in shown:
+                    if g in shown and cut(f, g):
                         q[t] += c if s == 0 else -c
                 pts[tuple(idx)] = q
             inset[f] = pts
@@ -171,7 +175,7 @@ class Mesh:
         names = list(shown)
         for i, f in enumerate(names):
             for g in names[i + 1:]:
-                if faces[f][0] == faces[g][0]:
+                if faces[f][0] == faces[g][0] or not cut(f, g):
                     continue
                 share = [k for k in inset[f] if k in inset[g]]
                 if len(share) != 2:
@@ -192,7 +196,7 @@ class Mesh:
                 self.poly(m, np.asarray(q) @ A.T + o, tex, np.asarray(ns) @ A.T, rgb)
         for k in corner:
             own = [f for f in shown if k in inset[f]]
-            if len(own) == 3:
+            if len(own) == 3 and not self.thrift:
                 q = [inset[f][k] for f in own]
                 ns = []
                 for f in own:
@@ -228,7 +232,7 @@ class Mesh:
             for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
                 idx = [0, 0, 0]; idx[ax], idx[u], idx[v] = side, a, b
                 p = corner[tuple(idx)]
-                if c > 0 and name[u, a] in shown and name[v, b] in shown:          # the upright edge there is chamfered
+                if c > 0 and name[u, a] in shown and name[v, b] in shown and (not self.thrift or 'u' in (name[u, a], name[v, b])):          # the upright edge there is chamfered
                     s, t = p.copy(), p.copy(); s[u] += c if a == 0 else -c; t[v] += c if b == 0 else -c
                     q += [t, s] if a == b else [s, t]
                 else:

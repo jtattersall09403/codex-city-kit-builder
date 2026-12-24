@@ -1,8 +1,11 @@
 """Fast checks on the built city. `python ts_check.py` prints faults; nothing printed under a heading means it passed."""
 import sys
+from collections import defaultdict
 import numpy as np
 import ts_build as B
 import ts_plan as T
+
+LOTS = dict(Street_Fixed=34, Planters=29, Frames=4, Street_Signs=6)       # parts that hold several separate things: how many
 
 
 def winding(c):
@@ -109,6 +112,41 @@ def doors(c):
     return out
 
 
+def cost(c):
+    """[(name, triangles, limit, what the limit is)] for every part of the city, by the table in docs/cost.md. Climbing plants are counted apart: the table gives them no limit."""
+    out = []; steps = defaultdict(float)
+    for n, x0, y0, x1, y1, *_ in T.STAIRS:
+        r = T.m2((x0, y0, x1, y1)); steps['Street_' + n] += (r[2] - r[0]) * (r[3] - r[1])
+    for k, m in c.mesh.items():
+        a = m.arrays(); green = len(a.pop('vine', ())) + (len(a.pop('wood', ())) if k == 'Beds' else 0)          # in a bed, wood is stems
+        n = sum(map(len, a.values())); area = lambda v, top=False: (lambda w: (np.linalg.norm(w, axis=1) / 2 * ((w[:, 2] > .7 * np.linalg.norm(w, axis=1)) if top else 1)).sum())(np.cross(v[:, 1, :3] - v[:, 0, :3], v[:, 2, :3] - v[:, 0, :3]))
+        whole = sum(area(v) for v in a.values()); paved = area(a['flags'], True) if 'flags' in a else 0
+        if k in T.BUILD: lim, why = 15000, 'a building'
+        elif k == 'Xanmeer': lim, why = 40000, 'a landmark'
+        elif k == 'Crane': lim, why = 5000, 'a machine 8 m high that stands alone: the least a building is given'
+        elif k in ('QuayWorks', 'Raft'): lim, why = 9 * whole, 'docks, 9 a square metre'
+        elif k in LOTS: lim, why = 1500 * LOTS[k], f'{LOTS[k]} pieces of 1,500'
+        elif k.startswith('Street_') or k == 'Beds': lim, why = 4 * paved + 8 * steps[k] + 2.6 * max(0, whole - paved - steps[k]), 'paving 4, steps 8, walls and kerbs 2.6'
+        else: lim, why = 1500, 'a piece'
+        out.append((k, n, round(lim), why, green))
+    return out
+
+
+def tiles(c):
+    """The same for each street model as it is exported, a square of ground at a time: {tile: (triangles, limit)}. Only what is priced by the metre; single things are judged by `cost`."""
+    from ts_export import tile
+    n, lim = defaultdict(int), defaultdict(float); flight = [T.m2(s[1:5]) for s in T.STAIRS]
+    for k, m in c.mesh.items():
+        if not (k == 'QuayWorks' or k == 'Beds' or k.startswith('Street_')) or k in LOTS: continue
+        for q, v in m.arrays().items():
+            if q == 'vine' or (k == 'Beds' and q == 'wood'): continue
+            w = np.cross(v[:, 1, :3] - v[:, 0, :3], v[:, 2, :3] - v[:, 0, :3]); a = np.linalg.norm(w, axis=1) / 2; up = w[:, 2] > 1.4 * a; M = v[..., :3].mean(1)
+            for i in range(len(v)):
+                step = up[i] and any(r[0] <= M[i, 0] <= r[2] and r[1] <= M[i, 1] <= r[3] for r in flight)
+                t = tuple(tile(M[i])); n[t] += 1; lim[t] += a[i] * (9 if k == 'QuayWorks' else 8 if step else 4 if up[i] and q == 'flags' else 2.6)
+    return {t: (n[t], round(lim[t])) for t in n}
+
+
 if __name__ == '__main__':
     c = B.city()
     print('triangles', sum(m.count() for m in c.mesh.values()))
@@ -116,4 +154,6 @@ if __name__ == '__main__':
     print('smeared', smeared(c))
     print('rocks', len(c.rocks), rocks(c))
     print('doors', len(c.doors), doors(c))
+    print('over the cost limits', [q[:4] for q in cost(c) if q[1] > q[2]], 'of', sum(q[1] for q in cost(c)), 'and', sum(q[4] for q in cost(c)), 'in climbing plants')
+    print('street models over', {k: v for k, v in tiles(c).items() if v[0] > max(v[1], 100)})
     print('materials over 11', {k: len(m.arrays()) for k, m in c.mesh.items() if len(m.arrays()) > 11})

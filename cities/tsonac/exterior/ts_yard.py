@@ -72,10 +72,11 @@ def rope(m, c, A, w, d, n=3, sides=0, r=.017):
     """Rope turned n times round a member at c, each turn standing round: A's third column runs along the member; sides > 0 for a round one of radius w."""
     A, c = np.asarray(A, float), np.asarray(c, float)
     if sides:
-        P = [(w * cos(a), w * sin(a), cos(a), sin(a)) for a in np.linspace(0, 2 * pi, max(8, sides) + 1)]
+        P = [(w * cos(a), w * sin(a), cos(a), sin(a)) for a in np.linspace(0, 2 * pi, (6 if m.thrift else max(8, sides)) + 1)]
     else:
         x, y, k, q = w / 2, d / 2, .012, .38
         P = [(-x + k, -y, -q, -.92), (x - k, -y, q, -.92), (x, -y + k, .92, -q), (x, y - k, .92, q), (x - k, y, q, .92), (-x + k, y, -q, .92), (-x, y - k, -.92, q), (-x, -y + k, -.92, -q)]
+        P = [(sx * x, sy * y, sx * .7, sy * .7) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] if m.thrift else P
         P.append(P[0])
     v0, v1 = [q / 2 for q in K.WOOD['rope']]
     L = np.concatenate(([0], np.cumsum([np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])]))) / 2
@@ -122,11 +123,11 @@ def cloth(m, P, dye='plain', stripe=None, under=.62):
 
 def hung(m, x0, x1, y, z, drop, dye='plain', stripe=None, folds=3, back=.35, r=.05, fringe=True):
     """A length thrown over a rail: gathered into folds that deepen as they fall, its foot uneven, its last threads loose."""
-    nu, nv = 3 * folds + 1, 4
+    nu, nv = (3 * folds, 2) if m.thrift else (3 * folds + 1, 4)
     r_, w = m.r, x1 - x0
     ph, lean_, slope = r_.uniform(0, 6), r_.uniform(-.03, .03), r_.uniform(-.05, .05)
     deep = [r_.uniform(.6, 1.25) for _ in range(nu + 1)]
-    lines = [(-r - .004, -drop * (1 - i / nv) ** 1.15) for i in range(nv)] + [(-r, .0), (-r * .5, r * .86), (r * .5, r * .86), (r, 0.)] + [(r + .004, -drop * back)]
+    lines = [(-r - .004, -drop * (1 - i / nv) ** 1.15) for i in range(nv)] + ([(-r, .0), (0., r * 1.05), (r, 0.)] if m.thrift else [(-r, .0), (-r * .5, r * .86), (r * .5, r * .86), (r, 0.)]) + [(r + .004, -drop * back)]
     G = []
     for a, b in lines:
         t = max(0., -b) / drop
@@ -423,7 +424,7 @@ def clothrack(m, k=0):
     for y, z in ((0, 1.90), (-.27, 1.47)):
         K.pole(m, (-1.16, y, z), (1.16, y, z), .035, 7, 'beam', True)
     for x in (-.98, .98):
-        rope(m, (x, 0, 1.88), I, .12, .12, 4)
+        rope(m, (x, 0, 1.88), I, .12, .12, 3)
         rope(m, (x, -.27, 1.45), ALONG_Y, .09, .09, 2)
     a, b = ((('sky', None), ('plain', None), ('ochre', None)), (('madder', None), ('dusk', None))) if k == 0 else (((None, 1), ('plain', None), ('sky', None)), (('plain', None), (None, 0)))
     x = -.88
@@ -589,9 +590,9 @@ def canopy(m, k=0):
         for sy in (-1, 1):
             cut(m, (sx * X, sy * Y, 0), (.38, .38, .28), STONE2, r=.04, chips=4, chip=.08, taper=.035)
             wood(m, (sx * X, sy * Y, .2), (sx * (X + .03), sy * (Y + .03), top(sy) + .12), .12, None, .026)
-            rope(m, (sx * (X + .03), sy * (Y + .03), top(sy) - .04), I, .12, .12, 4)
+            rope(m, (sx * (X + .03), sy * (Y + .03), top(sy) - .04), I, .12, .12, 3 if m.thrift else 4)
             m.hit((sx * X, sy * Y, 1.3), (.2, .2, 2.6))
-    nu, nv = 18, 12
+    nu, nv = (12, 8) if m.thrift else (18, 12)
     G = np.zeros((nv + 1, nu + 1, 3))
     a, b = X - .16, Y - .16
     for j in range(nv + 1):
@@ -601,14 +602,14 @@ def canopy(m, k=0):
             G[j, i] = (u * (a - .20 * ev), v * (b - .20 * eu), 2.60 + .10 * (v + 1) - .04 - .17 * (eu + ev) - .12 * eu * ev + .012 * sin(7 * u + 3 * v) * (eu * ev) ** .5)
     
     cloth(m, G, dye, under=.78)
-    n = 36                                              # the front falls in worn scallops
+    n = 22 if m.thrift else 36                                              # the front falls in worn scallops
     hem = [np.array([np.interp(q * nu / n, range(nu + 1), G[nv][:, k]) for k in range(3)]) for q in range(n + 1)]
     fall = [.02 + (.10 + .12 * abs(sin(pi * q / n * 5)) ** .7 + m.r.uniform(-.018, .018)) * min(1, sin(pi * q / n) * 3) for q in range(n + 1)]
-    cloth(m, [[q + V(0, -.012 - .04 * t * (1 + .7 * sin(i * .9)), -f_ * t) for i, (q, f_) in enumerate(zip(hem, fall))] for t in (0, .5, 1)], dye, under=.78)
+    cloth(m, [[q + V(0, -.012 - .04 * t * (1 + .7 * sin(i * .9)), -f_ * t) for i, (q, f_) in enumerate(zip(hem, fall))] for t in ((0, 1) if m.thrift else (0, .5, 1))], dye, under=.78)
     f, t = tex(dye, None, .1)
-    for P in (G[0], G[:, 0], G[:, -1], G[nv]):
-        tube(m, 'cloth', P, .017 if P is not G[nv] else .010, lambda L, q: f(L, .05 + q * .05), 4, t * .82)
-    for (j, i), w, h, d in (((3, 4), 3, 2, 'plain'), ((7, 11), 2, 2, 'plain')):          # mended places
+    for P in (G[0], G[:, 0], G[:, -1], G[nv])[:3 if m.thrift else 4]:
+        tube(m, 'cloth', P, .017 if P is not G[nv] else .010, lambda L, q: f(L, .05 + q * .05), 3 if m.thrift else 4, t * .82)
+    for (j, i), w, h, d in (((nv // 4, nu // 4), 3, 2, 'plain'), ((nv * 7 // 12, nu * 11 // 18), 2, 2, 'plain'))[2 * bool(m.thrift):]:          # mended places
         Q = np.array([[G[j, i] * (1 - y) * (1 - x) + G[j, i + w] * (1 - y) * x + G[j + h, i] * y * (1 - x) + G[j + h, i + w] * y * x for x in np.linspace(.12, .88, 3)] for y in np.linspace(.12, .88, 3)])
         Q[..., 2] = [[_height(G, *c[:2]) + .012 for c in row] for row in Q]
         g, c = tex(d, None, .4); sheet(m, 'cloth', Q, lambda i_, j_: g(i_ * .2, j_ * .2), t * (1.5, 1.2, 1.1), .6)
@@ -686,6 +687,8 @@ PIECES = {
     'canopy, ochre': (canopy, 1, 'store', {}, 'as the canopy'),
     'scaffold': (scaffold, 0, 'store', {}, 'held scaffolds are Solitude\'s and the giant\'s camp\'s, squared and nailed'),
 }
+THRIFT = True
+HEAVY = ('banker', 'hand cart', 'cloth rack', 'drying rack', 'cook stone', 'canopy', 'scaffold', 'slab rack')          # over 1,500 triangles unless arrises under 2 cm are left to the normal map
 REST = ('low stone table', 'offering stone', 'jar ledge')          # things lie on these; nobody works at them
 key = lambda name: 'ARGTsoYard' + ''.join(w.capitalize() for w in name.replace(',', '').split())
 
@@ -693,6 +696,7 @@ key = lambda name: 'ARGTsoYard' + ''.join(w.capitalize() for w in name.replace('
 def build(name):
     make, k, *_ = PIECES[name]
     m = Mesh(key(name))
+    m.thrift = (.02 if name.split(',')[0] in HEAVY and THRIFT else 0)
     make(m, k)
     P = np.concatenate([a[..., :2].reshape(-1, 2) for a in m.arrays().values()]); lo, hi = P.min(0) - .35, P.max(0) + .35
     E = np.array([(cos(a) * d, sin(a) * d, z) for a in np.arange(24) * pi / 12 for d in (.9, 1.5, 2.4, 4.5) for z in (1.1, 1.65)]); E = E[((E[:, :2] < lo) | (E[:, :2] > hi)).any(1)]

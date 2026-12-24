@@ -1,5 +1,5 @@
 {
- "from": "7c3a456c5462ff774dad80754a5ad7ad",
+ "from": "d88fda292d3f85f3123b5d63387fa150",
  "space": "market-north",
  "faults": 0,
  "in_refs": [
@@ -190,9 +190,9 @@
    "owner": "the fruit seller",
    "why": "the soft fruit",
    "pose": [
-    -4.5,
-    2.591,
-    1.511,
+    -4.504,
+    2.55,
+    1.505,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -211,9 +211,9 @@
    "owner": "the fruit seller",
    "why": "sold by the bunch",
    "pose": [
-    -3.443,
-    2.49,
-    1.228,
+    -3.456,
+    2.485,
+    1.233,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -275,7 +275,7 @@
    "pose": [
     1.169,
     2.591,
-    1.369,
+    1.367,
     0.0
    ],
    "form": "Valenwood.esp:091DC9"
@@ -307,15 +307,15 @@
    "role": "store",
    "put": {
     "at": "fruit-basket",
-    "side": "right",
+    "side": "front",
     "slide": 0,
     "gap": 0.08
    },
    "owner": "the fruit seller",
    "why": "fruit not yet set out",
    "pose": [
-    0.46,
-    1.93,
+    -0.081,
+    1.382,
     0.0,
     0.0
    ],
