@@ -33,7 +33,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the shrine's priests",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    -5.916,
+    3.867,
+    0.12,
+    0.9163
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -42,5 +49,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

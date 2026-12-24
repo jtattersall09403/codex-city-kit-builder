@@ -21,5 +21,10 @@ class Unseen(unittest.TestCase):
     def test_a_soffit_over_a_street_stays(self):
         floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); self.assertFalse(unseen.hidden(np.concatenate([floor, box((-1, -1, 3), (1, 1, 4))]), self.ground).any())
 
+    def test_a_cut_out_hides_nothing_and_a_wall_is_asked_all_over(self):
+        floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); wall = box((-5, 0, 0), (5, 1, 6)); lime = wall[4:6]-[0, .02, 0]; T = np.concatenate([floor, wall, lime]); thin = np.arange(len(T)) >= 14
+        self.assertTrue(unseen.hidden(T, self.ground)[6:8].all()); self.assertFalse(unseen.hidden(T, self.ground, ~thin, thin)[6:8].any())          # broken lime before a wall: the wall shows through it
+        c = wall[4].mean(0); Q = wall[4]; spots = np.concatenate([box(p-[.5, .3, .5], p+[.5, -.02, .5]) for p in (unseen.SPOTS @ Q)]); self.assertFalse(unseen.hidden(np.concatenate([floor, wall, spots]), self.ground)[6])          # crates before its four points
+
 
 if __name__ == '__main__': unittest.main()

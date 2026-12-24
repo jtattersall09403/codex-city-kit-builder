@@ -197,8 +197,8 @@ def one_sided(p):
         if not k.startswith('Dress_'): continue
         P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for rows in p.pieces[k].parts.values() for q in rows]); P = P[r.integers(len(P), size=40)]; c, s = np.cos(yaw), np.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at; a = r.uniform(0, 6.283, 40); near += list(np.column_stack((P[:, 0]+1.3*np.cos(a), P[:, 1]+1.3*np.sin(a), P[:, 2]+r.uniform(.5, 1.5, 40))))
     near = np.array(near); U = sh.union_all([shape(v['footprint']) for v in district()['spaces'].values()]).buffer(-.35); near = near[sh.contains_xy(U, *near[:, :2].T)]; near = near[[z > float(plan.street_level(x, y))+.9 for x, y, z in near]]
-    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, [*eyes(), *eyes(2), *near], (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's')
-    from lite import unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=('leaf',)), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
+    t = time.time(); no = (*skins.CUTOUT, 'land'); p.eyes = backs.outside(backs.world(p.pieces, p.refs, no)[0], [*eyes(), *eyes(2), *near]); p.backs = backs.repair(p.pieces, p.refs, p.eyes, no); print('faces', p.backs, 'then', backs.mend(p.pieces, p.refs, p.eyes, no), round(time.time()-t, 1), 's')
+    from lite import unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=skins.CUTOUT), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
     [skins.panes(m) for m in p.pieces.values()]; gather(p); return p
 
 

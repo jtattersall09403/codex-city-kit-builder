@@ -20,8 +20,8 @@ def cloth(m, q, c, sag=.25, n=4, valance=.34, col=1., ties=True):
 
 
 def lantern(m, p, s=1.):
-    p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 8, 1., wraps=1); uv = m.parts['openings'][-1]
-    P, U, C, N = m.parts['openings'].pop(); V = np.stack([U[..., 0]*8-np.floor((U[..., 0]*8).min(1, keepdims=True)+1e-6), np.clip((P[..., 2]-p[2])/(.42*s), 0, 1)], -1); m.parts['openings'].append((P, np.asarray(cell(OPEN['win_grille'], V.reshape(-1, 2)*[.5, .9]+[.03, .05])).reshape(V.shape), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.19*s, 0), (.17*s, .03*s), (.07*s, .11*s), (.03*s, .2*s)], 8, np.array([.45, .8, .9, 1.])); m.lathe('gilt', p-[0, 0, .04*s], [(.02*s, -.05*s), (.06*s, 0), (.14*s, .05*s)], 8, .7)
+    p = np.asarray(p, float); m.lathe('openings', p, [(.09*s, 0), (.13*s, .1*s), (.13*s, .32*s), (.07*s, .42*s)], 6, 1., wraps=1); uv = m.parts['openings'][-1]
+    P, U, C, N = m.parts['openings'].pop(); V = np.stack([U[..., 0]*6-np.floor((U[..., 0]*6).min(1, keepdims=True)+1e-6), np.clip((P[..., 2]-p[2])/(.42*s), 0, 1)], -1); m.parts['openings'].append((P, np.asarray(cell(OPEN['win_grille'], V.reshape(-1, 2)*[.5, .9]+[.03, .05])).reshape(V.shape), C, N)); m.lathe('gilt', p+[0, 0, .4*s], [(.19*s, 0), (.17*s, .03*s), (.07*s, .11*s), (.03*s, .2*s)], 6, np.array([.45, .8, .9, 1.])); m.lathe('gilt', p-[0, 0, .04*s], [(.0, -.05*s), (.11*s, .0), (.145*s, .06*s), (.09*s, .06*s)], 6, np.array([.5, .6, .9, .6]))
 
 
 def brass(m):
@@ -50,9 +50,9 @@ def plate(m, z, w, h):
 
 
 def arm(m, P, r):
-    """A forged bracket bent through its points, round enough at five sides."""
-    from nature import tube
-    P = [np.asarray(q, float) for q in P]; [tube(m, a, b, r, r*.94, 5, 'gilt', 0., .8) for a, b in zip(P, P[1:])]
+    """A forged bracket bent through its points in the plane of x: one bar, mitred at each bend, four sided, over a man's head."""
+    P = np.array(P, float); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; x = np.array([1., 0, 0]); n = np.cross(x, d); A = np.arange(5)*math.tau/4+math.pi/4; k = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    G = P[:, None]+(np.linspace(1., .9, len(P))[:, None]*r)[..., None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*n[:, None]); m.grid('gilt', G, np.stack(np.broadcast_arrays(np.arange(5)[None]/4., k[:, None]*4), -1), .8, True, True)
 
 
 def lamps(K):
@@ -61,9 +61,9 @@ def lamps(K):
     m = Mesh(); plate(m, -.1, .14, .46); m.beam('gilt', (0, 0, .02), (0, -.46, .02), .035, .05, .7, ends=True); arm(m, [(0, 0, -.3), (0, -.13, -.26), (0, -.24, -.14), (0, -.3, .0)], .026); m.beam('gilt', (0, -.4, 0), (0, -.4, -.1), .025, .025, .6)
     m.box('openings', (0, -.4, -.48), (.24, .24, .32), 0, 1., 1., 'bt', lit('win_grille')); m.box('gilt', (0, -.4, -.53), (.29, .29, .05), 0, .4); m.lathe('gilt', (0, -.4, -.16), [(.22, -.012), (.235, .012), (.11, .07), (.03, .15)], 4, np.array([.35, .8, .95, 1.]), phase=math.pi/4, smooth=False); m.box('gilt', (0, -.4, -.565), (.2, .2, .035), 0, .7); m.lathe('gilt', (0, -.4, -.64), [(.0, 0), (.035, .035), (.02, .08)], 6, .9); [m.beam('gilt', (x, -.4+y, -.49), (x, -.4+y, -.16), .022, .022, .85) for x in (-.12, .12) for y in (-.12, .12)]; K['WallLampBox'] = m
     m = Mesh(); plate(m, .1, .13, .34); arm(m, [(0, 0, .02), (0, -.12, .14), (0, -.3, .19), (0, -.42, .16), (0, -.44, .08)], .032); m.lathe('gilt', (0, -.42, .04), [(.0, 0), (.035, .03), (.0, .07)], 6, .9); [m.beam('gilt', (0, -.42, .1), (.17*math.cos(a), -.42+.17*math.sin(a), -.38), .012, .012, .8) for a in (.5, 2.6, 4.7)]
-    m.lathe('gilt', (0, -.42, -.56), [(.0, -.05), (.05, 0), (.13, .04), (.185, .12), (.215, .19), (.18, .195)], 10, np.array([.7, .6, .65, .82, 1.12, .5])); m.poly('openings', [(.18*math.cos(a), -.42+.18*math.sin(a), -.39) for a in np.arange(10)*math.tau/10], cell(OPEN['win_amber'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(10)*math.tau/10])); m.lathe('openings', (0, -.42, -.4), [(.15, 0), (.13, .10), (.01, .2)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, cell(OPEN['win_amber'], np.stack([.3+.4*np.abs((U[..., 0]*2) % 2-1), .35+(P[..., 2]+.4)*1.5], -1)), C, N)); K['WallLampBowl'] = m
+    m.lathe('gilt', (0, -.42, -.56), [(.0, -.05), (.06, 0), (.165, .08), (.215, .19), (.18, .195)], 9, np.array([.7, .6, .72, 1.12, .5])); m.poly('openings', [(.18*math.cos(a), -.42+.18*math.sin(a), -.39) for a in np.arange(9)*math.tau/9], cell(OPEN['win_amber'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(9)*math.tau/9])); m.lathe('openings', (0, -.42, -.4), [(.15, 0), (.13, .10), (.01, .2)], 7, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, cell(OPEN['win_amber'], np.stack([.584+.03*np.cos(U[..., 0]*math.tau), .482+.03*(P[..., 2]+.4)/.2], -1)), C*1.1, N)); K['WallLampBowl'] = m
     m = Mesh(); q = [np.array([0, 0, -.2]), np.array([0, -.2, .06]), np.array([0, -.42, .08]), np.array([0, -.5, -.04])]; plate(m, -.2, .1, .2); arm(m, [*q, np.array([0, -.5, -.1])], .02)
-    m.lathe('openings', (0, -.5, -.52), [(.05, 0), (.16, .09), (.18, .2), (.12, .34), (.04, .44)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); V = np.stack([.1+.8*np.abs(((U[..., 0]*4) % 2)-1), np.clip((P[..., 2]+.52)/.44, .04, .96)], -1); m.parts['openings'].append((P, cell(OPEN['win_lattice'], V), C, N)); K['WallLampReed'] = m
+    m.lathe('openings', (0, -.5, -.52), [(.05, 0), (.17, .11), (.17, .25), (.04, .44)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); V = np.stack([.1+.8*np.abs(((U[..., 0]*4) % 2)-1), np.clip((P[..., 2]+.52)/.44, .04, .96)], -1); m.parts['openings'].append((P, cell(OPEN['win_lattice'], V), C, N)); K['WallLampReed'] = m
 
 
 def kit():

@@ -9,14 +9,16 @@ import numpy as np
 from .faces import _dirs, _scene, world
 
 SPOTS = np.array([[1/3, 1/3, 1/3], [.86, .07, .07], [.07, .86, .07], [.07, .07, .86]])
+MORE = np.array([[a, b, 8-a-b] for a in range(1, 7) for b in range(1, 8-a)])/8.          # for a face over a tenth of a square metre: a wall is not judged by four points
 
 
-def hidden(T, ground, near=None, room=.55, head=.8, graze=.2, n=90):
-    """T: every triangle that stands in the way (m, 3, 3). ground(x, y) -> height. near: which to ask about. -> mask over T."""
-    T = np.asarray(T, float); S = _scene(T); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; out = np.zeros(len(T), bool); D = _dirs(n)
+def hidden(T, ground, near=None, thin=None, room=.55, head=.8, graze=.2, n=90):
+    """T: every triangle that stands in the way (m, 3, 3). ground(x, y) -> height. near: which to ask about. thin: which are cut-outs, that hide nothing. -> mask over T."""
+    T = np.asarray(T, float); S = _scene(T if thin is None else T[~thin]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; out = np.zeros(len(T), bool); D = _dirs(n)
     left = np.arange(len(T)) if near is None else np.flatnonzero(near)
-    for w in SPOTS:          # a face seen from one point is asked no more
-        keep = []
+    big = np.linalg.norm(N, axis=1) > .2
+    for j_, w in enumerate((*SPOTS, *MORE)):          # a face seen from one point is asked no more
+        keep = [left[~big[left]]] if j_ >= len(SPOTS) else []; left = left[big[left]] if keep else left
         for i in range(0, len(left), 8000):
             k = left[i:i+8000]; c = np.einsum('k,nkj->nj', w, T[k]); v = np.repeat(u[k], n, 0); d = np.tile(D, (len(k), 1)); s = np.sign((d*v).sum(1)); s[s == 0] = 1; g = d*s[:, None]; flat = (g*v).sum(1) < graze; d = g; O = np.repeat(c, n, 0)+v*.004
             h = np.asarray(S.run(O.astype('f4'), d.astype('f4'), query='DISTANCE')).astype(float); ok = (h > room) & ~flat; fall = ok & (d[:, 2] < 0); j = np.flatnonzero(fall)
@@ -27,8 +29,8 @@ def hidden(T, ground, near=None, room=.55, head=.8, graze=.2, n=90):
 
 
 def drop(pieces, refs, ground, skip=(), **k):
-    """Takes the hidden faces out of `pieces` in place. skip: sheets left alone (leaves, cloth). -> how many faces went, by the first word of the model's name."""
-    T, who = world(pieces, refs, ()); T = np.asarray(T, float); mats = np.array([w[1] for w in who]); H = hidden(T, ground, ~np.isin(mats, list(skip)), **k); gone = {}; at = 0; seen = {}
+    """Takes the hidden faces out of `pieces` in place. skip: the cut-out sheets, which are left alone and hide nothing. -> how many faces went, by the first word of the model's name."""
+    T, who = world(pieces, refs, ()); T = np.asarray(T, float); mats = np.array([w[1] for w in who]); no = np.isin(mats, list(skip)); H = hidden(T, ground, ~no, no, **k); gone = {}; at = 0; seen = {}
     for r in refs:          # the order in which `world` lays them
         for mat, rows in pieces[r[0]].parts.items():
             for i, q in enumerate(rows): h = H[at:at+len(q[0])]; at += len(q[0]); key = (r[0], mat, i); seen[key] = seen[key] & h if key in seen else h

@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the ward",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    4.514,
+    1.2,
+    0.0,
+    0.0231
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "a stair's landing"
   }
- ]
+ ],
+ "narrow": []
 }

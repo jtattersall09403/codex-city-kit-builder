@@ -14,6 +14,14 @@ def box(out=True, s=10.):
     T = np.array([t for a, b, d, e in quad for t in ([c[a], c[b], c[d]], [c[a], c[d], c[e]])]); return T if out else T[:, ::-1]
 
 
+class Mend(unittest.TestCase):
+    def test_an_open_box_gets_its_inside_and_a_wall_laid_wrong_is_turned(self):
+        class M: pass
+        T = box(s=2.); up = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])[:, 2] > 1e-6; T = T[~up]; eyes = np.array([[x, y, z] for x in (-9., 0, 9) for y in (-9., 0, 9) for z in (3., 14.)]); eyes = eyes[abs(eyes).max(1) > 5]
+        part = lambda T: [(T, np.zeros((len(T), 3, 2)), np.ones(T.shape), np.repeat(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])[:, None], 3, 1))]
+        T[0] = T[0][::-1]; m = M(); m.parts = {'a': part(T)}; refs = [('m', np.zeros(3), 0., 1., None)]; found = faces.mend({'m': m}, refs, eyes); W, _ = faces.world({'m': m}, refs, ()); self.assertGreater(found[0], 0); self.assertFalse(faces.backs(W, eyes)); self.assertEqual(len(W), 2*len(T)-2)          # four walls from both sides, and the floor turned to face up
+
+
 class Unmet(unittest.TestCase):
     def test_a_wall_no_eye_stands_before_has_its_outside_out(self):
         """Fort Thornmoth's west wall: every eye stood inside the fort's ground, none in the field."""

@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the Saltrice Queen",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    7.22,
+    1.071,
+    -0.0,
+    5.8407
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "standing room for four and the cabin door"
   }
- ]
+ ],
+ "narrow": []
 }

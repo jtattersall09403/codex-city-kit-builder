@@ -24,7 +24,7 @@ def slab(m, c, L, d, t):
 
 def crane():
     m = Mesh(); m.box('ashlar', (0, 0, 0), (2.1, 2.1, .16), 0, .97, .8, 'b'); m.box('ashlar', (0, 0, .16), (1.8, 1.8, .8), 0, .88, .95, 'b'); m.box('trim', (0, 0, .96), (1.72, 1.72, .24), 0, 1., 1., 'b', [(0, .25), (.43, .25), (.43, .31), (0, .31)])
-    craft.turned(m, (0, 0, 1.2), Z, [(0, .56), (.05, .58), (.10, .52), (.13, .40), (.26, .34), (.30, .31)], *BRASS, 16); top = np.array([0, 0, 6.15]); craft.member(m, (0, 0, 1.25), (0, 0, 5.85), .42, .42, W, 'beam0', up=(1, 0, 0), arris=.04)
+    craft.turned(m, (0, 0, 1.2), Z, [(0, .56), (.05, .58), (.10, .52), (.13, .40), (.26, .34), (.30, .31)], *BRASS, 12); top = np.array([0, 0, 6.15]); craft.member(m, (0, 0, 1.25), (0, 0, 5.85), .42, .42, W, 'beam0', up=(1, 0, 0), arris=.04)
     for z, t in ((1.62, .16), (2.9, .10), (4.1, .10), (5.62, .20)): craft.hoop(m, (0, 0, z), Z, .42, .42, t, *HOOP, up=(1, 0, 0), gauge=.018)
     # Two bows, thick at the mast and drawn out to the point where they meet.
     q = np.linspace(0, 1, 9)[:, None]; tip = np.array([4.5, 0, 5.45]); bez = lambda a, b, c: a*(1-q)**2+2*b*q*(1-q)+c*q**2; ends = []
@@ -34,13 +34,13 @@ def crane():
         craft.pin(m, P[1]-[0, .14, 0], P[1]+[0, .14, 0], .024, *IRON)
     for i, j in ((3, 2), (5, 4), (6, 6)): craft.member(m, ends[1][j], ends[0][i], .11, .13, W, 'edge', arris=.012)
     for y in (-.13, .13): hoist.plate(m, tip+[.02, y, .0], (0, 1, 0), [(-.34, -.10), (-.18, -.30), (.05, -.27), (.19, -.10), (.19, .10), (.05, .24), (-.18, .24), (-.34, .16)], .025, *BRASS); hoist.plate(m, top+[0, y, -.06], (0, 1, 0), [(-.2, -.42), (.2, -.42), (.26, -.1), (.24, .14), (.12, .3), (-.12, .3), (-.24, .14), (-.26, -.1)], .03, *BRASS)
-    hoist.sheave(m, tip+[.04, 0, 0], (0, 1, 0), .19, .1, *IRON); craft.pin(m, tip+[.04, -.15, 0], tip+[.04, .15, 0], .035, *IRON); hoist.sheave(m, top, (0, 1, 0), .22, .1, *IRON); craft.pin(m, top-[0, .16, 0], top+[0, .16, 0], .035, *IRON)
+    hoist.sheave(m, tip+[.04, 0, 0], (0, 1, 0), .19, .1, *IRON, sides=8); craft.pin(m, tip+[.04, -.15, 0], tip+[.04, .15, 0], .035, *IRON); hoist.sheave(m, top, (0, 1, 0), .22, .1, *IRON, sides=8); craft.pin(m, top-[0, .16, 0], top+[0, .16, 0], .035, *IRON)
     for g in (-1, 1): hoist.plate(m, top+[0, g*.13, .26], (0, 1, 0), [(0, 0), (.30, .16), (.62, .46), (.40, .42), (.16, .34), (0, .2)], .03, *BRASS); hoist.plate(m, top+[0, g*.13, .26], (0, 1, 0), [(0, 0), (0, .2), (-.16, .34), (-.40, .42), (-.62, .46), (-.30, .16)], .03, *BRASS)
     # The tail: a beam through the mast, a caged stone, a chain up to the mast head.
     craft.member(m, (.5, 0, 4.55), (-2.0, 0, 4.55), .22, .26, W, 'beam1', arris=.02); c = np.array([-1.62, 0, 3.75]); m.box('ashlar', c-[0, 0, .42], (.78, .86, .84), 0, 1., .9)
     for x in (-.24, .24):
         craft.hoop(m, c+[x, 0, 0], (1, 0, 0), .88, .86, .08, *BAND, gauge=.02); [craft.member(m, c+[x, y, .4], c+[x, y*.45, .92], .05, .03, *IRON, arris=0) for y in (-.3, .3)]; craft.hoop(m, (c[0]+x, 0, 4.55), (1, 0, 0), .22, .26, .08, *BAND, gauge=.016)
-    craft.chain(m, craft.sag((-1.85, 0, 4.7), (-.16, 0, 5.75), .02, 5), *IRON, .22, .02)
+    craft.chain(m, craft.sag((-1.85, 0, 4.7), (-.16, 0, 5.75), .02, 5), *IRON, .34, .026)
     # Hand winch behind the mast, at a standing man's chest.
     d = np.array([-.60, 0, 2.35])
     for y in (-.34, .34): hoist.plate(m, (-.42, y, 2.35), (0, 1, 0), [(-.34, .12), (-.12, .26), (.22, .34), (.22, -.40), (-.12, -.26), (-.34, -.12)], .035, *BRASS)

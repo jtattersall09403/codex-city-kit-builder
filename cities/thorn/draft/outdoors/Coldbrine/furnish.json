@@ -77,7 +77,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the gate watch",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    6.236,
+    1.41,
+    -0.002,
+    4.0741
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "store-barrel-1",
@@ -90,7 +97,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the gate watch",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    1.0,
+    -4.105,
+    0.032,
+    3.9338
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -99,5 +113,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }
