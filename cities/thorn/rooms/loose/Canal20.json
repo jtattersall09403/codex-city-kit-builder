@@ -64,12 +64,12 @@
   {"id": "loose-62", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [0.1, -8.382, 0.0, 6.2309], "owner": "the hide scraper's household"},
   {"id": "loose-63", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [1.239, -7.071, 0.0, 1.5108], "owner": "the hide scraper's household"},
   {"id": "loose-64", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.286, -6.52, 0.257, 2.1108], "owner": "the hide scraper's household"},
-  {"id": "loose-65", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.276, 3.923, 0.0, 4.6458], "owner": "the hide scraper's household"},
-  {"id": "loose-66", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "floor", "pose": [-0.82, 3.618, 0.0, 0.6426], "owner": "the hide scraper's household"},
-  {"id": "loose-67", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [-1.241, 7.817, 0.0, 4.8008], "owner": "the hide scraper's household"},
-  {"id": "loose-68", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.235, 5.415, 0.0, 4.6002], "owner": "the hide scraper's household"},
-  {"id": "loose-69", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [-0.648, 8.467, 3.0, 1.5367], "owner": "an elder"},
-  {"id": "loose-70", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.28, 2.343, 3.257, 1.5048], "owner": "the hide scraper's household"},
-  {"id": "loose-71", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.324, 2.839, 3.0, 2.1048], "owner": "the hide scraper's household"},
-  {"id": "loose-72", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.271, 5.944, 3.0, 1.5371], "owner": "the hide scraper's household"}
+  {"id": "loose-65", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.187, 3.924, 0.0, 4.7483], "owner": "the hide scraper's household"},
+  {"id": "loose-66", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "floor", "pose": [-1.157, 4.465, 0.0, 5.3483], "owner": "the hide scraper's household"},
+  {"id": "loose-67", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [-1.245, 7.812, 0.0, 4.7726], "owner": "the hide scraper's household"},
+  {"id": "loose-68", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-0.679, 8.339, 3.0, 3.0529], "owner": "an elder"},
+  {"id": "loose-69", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.28, 5.958, 3.257, 1.539], "owner": "the hide scraper's household"},
+  {"id": "loose-70", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.282, 2.499, 3.0, 1.656], "owner": "the hide scraper's household"},
+  {"id": "loose-71", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.318, 2.025, 3.0, 3.576], "owner": "the hide scraper's household"},
+  {"id": "loose-72", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [1.308, 2.946, 3.0, 2.256], "owner": "the hide scraper's household"}
  ]}

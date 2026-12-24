@@ -17,9 +17,9 @@
   {"id": "loose-15", "edid": "Gold001", "record": "MISC", "on": "ledge-b", "goods": "goods-c", "pose": [5.505, 11.447, 1.53, 3.9186], "owner": "the cousins at the dock steps"},
   {"id": "loose-16", "edid": "Taproot", "record": "INGR", "on": "ledge-b", "goods": "goods-c", "pose": [5.527, 11.844, 1.716, 3.1416], "owner": "the cousins at the dock steps"},
   {"id": "loose-17", "edid": "GhostToken", "record": "MISC", "on": "ledge-b", "goods": "goods-c", "pose": [5.535, 11.237, 1.53, 3.715], "owner": "the cousins at the dock steps"},
-  {"id": "loose-18", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [3.14, 7.997, 1.53, 2.8122], "owner": "the cousins at the dock steps"},
-  {"id": "loose-19", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [2.974, 7.412, 1.559, 6.0855], "owner": "the cousins at the dock steps"},
-  {"id": "loose-20", "edid": "FishToken", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [2.873, 7.285, 1.53, 4.5771], "owner": "the cousins at the dock steps"},
+  {"id": "loose-18", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [3.157, 7.992, 1.63, 2.8122], "owner": "the cousins at the dock steps"},
+  {"id": "loose-19", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [2.991, 7.407, 1.659, 6.0855], "owner": "the cousins at the dock steps"},
+  {"id": "loose-20", "edid": "FishToken", "record": "MISC", "on": "ledge-c", "goods": "goods-e", "pose": [2.89, 7.28, 1.63, 4.5771], "owner": "the cousins at the dock steps"},
   {"id": "loose-21", "edid": "AmberSprigganDoll", "record": "MISC", "on": "ledge-e", "goods": "goods-g", "pose": [2.189, 0.43, 4.844, 4.3255], "owner": "the cousins at the dock steps"},
   {"id": "loose-22", "edid": "FishToken", "record": "MISC", "on": "ledge-e", "goods": "goods-g", "pose": [1.691, 0.626, 4.83, 0.4259], "owner": "the cousins at the dock steps"},
   {"id": "loose-23", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-e", "goods": "goods-g", "pose": [1.975, 0.583, 4.83, 1.1124], "owner": "the cousins at the dock steps"},
@@ -85,8 +85,5 @@
   {"id": "loose-83", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [7.149, 14.546, 0.0, 3.2388], "owner": "the cousins at the dock steps"},
   {"id": "loose-84", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "goods": "along-c", "pose": [2.126, 3.288, 3.3, 4.7983], "owner": "the cousins at the dock steps"},
   {"id": "loose-85", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "goods": "along-c", "pose": [2.167, 2.894, 3.3, 0.4351], "owner": "the cousins at the dock steps"},
-  {"id": "loose-86", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-5.199, -5.454, 0.0, 4.0364], "owner": "the cousins at the dock steps"},
-  {"id": "loose-87", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.049, -5.652, 0.0, 1.2695], "owner": "the cousins at the dock steps"},
-  {"id": "loose-88", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [-2.164, -6.746, 0.0, 5.9245], "owner": "the cousins at the dock steps"},
-  {"id": "loose-89", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "goods": "along-d", "pose": [-4.829, -12.146, 0.0, 5.8314], "owner": "the cousins at the dock steps"}
+  {"id": "loose-86", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "goods": "along-d", "pose": [-4.823, -12.153, 0.0, 5.8113], "owner": "the cousins at the dock steps"}
  ]}

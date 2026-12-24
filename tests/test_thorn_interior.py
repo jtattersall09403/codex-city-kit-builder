@@ -81,6 +81,11 @@ class ThornInterior(unittest.TestCase):
         for n, e, c in R: self.assertEqual(json.loads(json.dumps(e)), T[n], n); self.assertTrue(c['triangles'] <= 4900 and c['shapes'] <= 7, n)
         self.assertEqual([n for n in T if check.LOOSE & set(n.split())], [])          # what a player takes is the game's own
 
+    def test_nothing_shows_a_walker_its_back(self):
+        """The game draws a face from its front alone. The two attics whose floors once faced down, a hall of parapets, and all made furniture."""
+        import backs
+        self.assertEqual(backs.pieces(), 0); self.assertEqual(backs.rooms(['OldKeepReturn1.1', 'NineReturn1.1', 'ThornPalace']), 0)
+
     def test_every_fire_is_written(self):
         sys.path.insert(0, str(S.parents[1]/'kits/core')); from lite import fire
         self.assertEqual([(k, b) for k, b in fire.export(S/'draft') if k != 'outside' and b], [])

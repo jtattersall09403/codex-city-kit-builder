@@ -28,6 +28,6 @@
   {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-f", "pose": [4.006, 1.874, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "the porter's household", "amount": "some", "why": "what is wanted at night. Here: a bowl with a spoon standing in it, a feather and soap in a dish"},
   {"role": "goods", "goods": "household", "owner": "the porter's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:1.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [6.233, 1.94, 1.35, 0.0]},
-  {"role": "goods", "goods": "kitchen", "owner": "the porter's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "n", "in": "zone:1.0", "along": 0.3}, "id": "along-a", "pose": [-2.228, 1.683, 0.0, 0.0]}
+  {"role": "goods", "goods": "kitchen", "owner": "the porter's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "n", "in": "zone:1.0", "along": 0.7}, "id": "along-a", "pose": [3.228, 1.683, 0.0, 0.0]}
  ],
  "left_free": [{"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

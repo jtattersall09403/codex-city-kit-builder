@@ -488,6 +488,11 @@ def settle(rec, plan, solids, tris):
             if i in need.get(e['row']['id'], ()): again[e['row']['id']] = 0
         b = run(again, 40)
         if score(b) < score(best): best = b
+    # What gave way to a thing that has itself gone since is asked back, all at once.
+    back = [i for i, w in best[4].items() if w == 'shut a way' and i not in needed]
+    if len(back) > 2:
+        b = run(dict(best[5], **{i: 0 for i in back}), 40)
+        if score(b) < score(best): best = b
     # the last pass: nothing blank, bare or dark (dress.py). It works on the room exactly as it was kept, so the ways are read there again.
     import dress
     rec, f, faults, room, out, _, F = best; real = C.Boxes, C.Drawn; C.Boxes = C.Drawn = lambda *a: world
@@ -523,6 +528,10 @@ def settle(rec, plan, solids, tris):
             bad, by = reach.culprit(T(room, rows)); mine = [i for i in ([by] if by else [])+bad if i not in had]
             if not mine: break
             f = dict(f, things=without(f['things'], mine[:1])); rows = f['things']; faults, room = C.check(rec, f, solids, drawn=tris)
+        if any('dark at night' in w for _, w in faults):          # a lantern goes with the table it hung over: light what that left dark
+            stay = {r['id'] for r in f['things']}
+            for i in [i for i in F.L if i not in stay]: del F.L[i]; F.room.things.pop(i, None); F.body.pop(i, None)
+            rows, _ = dress.enrich(F, plan, rec, list(f['things']), f['left_free'], reach, light=True); f = dict(f, things=rows); faults, room = C.check(rec, f, solids, drawn=tris)
         faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
     out = dict(out); plan.moved = {i: sorted(b) for i, b in seen.items() if i in room.things}; return rec, f, faults, room, out

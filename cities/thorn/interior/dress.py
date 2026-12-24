@@ -43,7 +43,7 @@ ALONG = dict(holy=[('offerings', 'what the altar cannot hold is set down along t
 def furnishing_kind(rec): import furnishing; return furnishing.kind(rec)
 
 
-def enrich(F, plan, rec, rows, free, reach=None):
+def enrich(F, plan, rec, rows, free, reach=None, light=False):
     """Adds to F and to the rows until the check has nothing to ask for, or no place is left."""
     ids = {r['id'] for r in rows}; n = {}; zones = {}; H = plan.h; R = rec['rooms']
     for r in R:
@@ -81,10 +81,16 @@ def enrich(F, plan, rec, rows, free, reach=None):
         here = [u['reserve']] if u.get('reserve') in F.room.parts else []; lamp = lambda piece, k, why, put: add(dict(k=k, piece=piece, role='light', put=put, why=why))
         tries = [('hanging lantern', 'lamp', 'lit at dusk by whoever is last in', {'over': i, 'where': [.5, .5]}) for i in on]+[('hanging lantern', 'lamp', 'lit at dusk by whoever is last in', {'over': z, 'where': list(v)}) for v in ((.5, .5), (.3, .5), (.7, .5), (.5, .3), (.5, .7), (.2, .2), (.8, .8), (.2, .8), (.8, .2))]
         tries += [('wall candle', 'candle', 'the lamps do not reach this far', {'hung': s, 'in': z, 'along': a, 'height': 1.7}) for a in AT for s in 'nesw']+[('table candle', 'candle', 'to see the work by', {'on': i, 'where': [w, .5]}) for i in on+here for w in (.15, .85, .5)]+[('candle stand', 'stand', 'stood where the lamps do not reach', {'at': i, 'side': s, 'gap': g}) for i in here+on for g in (.12, .5) for s in ('left', 'right', 'front', 'back')]+[('candle stand', 'stand', 'stood beside the way, where the lamps do not reach', {'at': i, 'side': 'front', 'gap': g, 'slide': w}) for i in here+on for g in (.12, .5) for w in (-.95, .95)]+[('candle stand', 'stand', 'stood where the lamps do not reach', {'corner': c, 'in': z}) for c in ('ne', 'nw', 'se', 'sw')]
+        # no wall and no table near: a stand on the open floor, a step or two from the spot, named by the middle of three things about it
+        from itertools import combinations_with_replacement as three
+        P_ = {i: np.array(v['at'][:2], float) for i, v in F.room.parts.items() if v.get('at') is not None and np.linalg.norm(np.array(v['at'][:2], float)-p[:2]) < 6.5 and (len(v['at']) < 3 or abs(v['at'][2]-u['at'][2]) < 1.2 or i.startswith('light'))}
+        mid = sorted(((abs(np.linalg.norm(sum(P_[i] for i in t)/3-p[:2])-1.5), list(t)) for t in three(sorted(P_), 3)), key=lambda t: t[0])[:240:4]
+        tries += [('candle stand', 'stand', 'stood between the places, for all to share', {'middle': t, 'faces': 's'}) for _, t in mid]
         for q in tries:
             got = lamp(*q)
             if got and lit(p): break
             if got: del F.L[got['id']], F.room.things[got['id']], F.body[got['id']]; ids.discard(got['id']); rows.remove(got)
+    if light: return rows, free
     def hang(z, side):
         """The next thing of theirs that this wall takes, or None."""
         q = zones[z]
@@ -107,7 +113,7 @@ def enrich(F, plan, rec, rows, free, reach=None):
             some = [z]
             while len(some) < min(18, len(at)): some.append(max((k for k in at if k not in some), key=lambda k: min(np.hypot(*(at[k]-at[o])) for o in some)))
         spots_ = [(np.mean([at[k] for k in c], 0), list(c)) for c in pick(some, 3)]
-        most = min(4 if r['area'] < 300 else 10, 1+int(r['area']//45)); drawn = 0
+        most = min(4 if r['area'] < 300 else 7, 1+int(r['area']//45)); drawn = 0
         for turn in range(most*3 if wide_ else most):          # a gallery's well or a pier spoils some spots of a hall: look further before giving up
             if drawn >= most: break
             g = Polygon(r['outline']).buffer(0)

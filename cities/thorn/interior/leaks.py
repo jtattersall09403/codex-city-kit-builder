@@ -10,6 +10,7 @@ import numpy as np
 from embreex import rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
 import build
+from lite.show import apart
 RAYS = 5000; g = np.random.default_rng(1); D = g.normal(size=(RAYS, 3)); D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4')
 TWO = build.palette.CUTOUT
 
@@ -20,7 +21,7 @@ def job(k):
         a = q['yaw']; R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
         for mat, (P, *_) in c.pieces[q['piece']].merged().items():
             t = (np.asarray(P).reshape(-1, 3)@R.T*q['scale']+q['at']).reshape(-1, 3, 3); T.append(t); own += [q['piece'].split(k.replace('.', '_'))[-1].strip('_')+':'+mat]*len(t); two += [mat in TWO]*len(t)
-    T = np.concatenate(T).astype('f4'); own = np.array(own); two = np.array(two); s = rs.EmbreeScene(); TriangleMesh(s, T); G = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); G /= np.maximum(np.linalg.norm(G, axis=1), 1e-12)[:, None]; bad = Counter(); spot = {}; total = 0; worst = 0
+    T = apart(np.concatenate(T)).reshape(-1, 3, 3).astype('f4'); own = np.array(own); two = np.array(two); s = rs.EmbreeScene(); TriangleMesh(s, T); G = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); G /= np.maximum(np.linalg.norm(G, axis=1), 1e-12)[:, None]; bad = Counter(); spot = {}; total = 0; worst = 0
     for r in c.rooms:
         P = [np.append(p-c.origin[:2], r.z-c.origin[2]+1.6) for p in r.F.keys][:5]
         for e in P:

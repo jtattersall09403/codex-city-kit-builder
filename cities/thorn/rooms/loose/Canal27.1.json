@@ -42,5 +42,9 @@
   {"id": "loose-40", "edid": "HawkFeathers", "record": "INGR", "on": "sign-f", "goods": "goods-e", "pose": [3.722, 1.96, 1.73, 1.5708], "owner": "the porter's household"},
   {"id": "loose-41", "edid": "WallBasket03", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [6.211, 1.972, 1.532, 0.0], "owner": "the porter's household"},
   {"id": "loose-42", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [7.117, 0.077, 0.0, 3.064], "owner": "a child or a parent"},
-  {"id": "loose-43", "edid": "AmberSprigganDoll", "record": "MISC", "on": "bed-b", "pose": [-1.159, -0.123, 0.014, 1.5126], "owner": "the couple"}
+  {"id": "loose-43", "edid": "AmberSprigganDoll", "record": "MISC", "on": "bed-b", "pose": [-1.159, -0.123, 0.014, 1.5126], "owner": "the couple"},
+  {"id": "loose-44", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.858, 1.577, 0.0, 3.0998], "owner": "the porter's household"},
+  {"id": "loose-45", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [4.336, 1.58, 0.257, 3.0998], "owner": "the porter's household"},
+  {"id": "loose-46", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [3.319, 1.633, 0.0, 3.1406], "owner": "the porter's household"},
+  {"id": "loose-47", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [2.736, 1.543, 0.0, 4.4606], "owner": "the porter's household"}
  ]}

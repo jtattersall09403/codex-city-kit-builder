@@ -156,7 +156,7 @@ def make(c):
     c.pieces = {new[k]: merge_sheets(m, w if new[k] != k else 0) for k, m in c.pieces.items()}
     for L, a in ((c.refs, 'piece'), (c.reserves, 'fitting'), (c.fires, 'fixture')):
         for q in L: q[a] = new.get(q.get(a), q.get(a)) if a in q else q.get(a)
-    return c
+    import backs; return backs.dress(c)
 
 
 def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', furnished=False):

@@ -47,10 +47,6 @@
   {"id": "sign-c", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.1-4", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [5.482, 0.001, 4.614, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:1.1", "desk-2"], "faces": "n"}, "why": "warm underfoot", "pose": [3.021, 1.16, 3.3, 3.1416], "form": "thorn:FurnitureReedRug"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.1-3", "along": 0.95}, "why": "water for the night", "pose": [1.241, -2.466, 3.3, 3.1416], "form": "ware:OilJar"},
-  {"id": "jar-h", "piece": "wide jar", "role": "store", "put": {"at": "jar-g", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.809, -2.466, 3.3, 3.1416], "form": "ware:StoreJar"},
-  {"piece": "reed small table", "role": "table", "user": "the captain", "why": "wherever there is room, somebody draws up a stool", "put": {"middle": ["chest-2", "desk-2", "light-7"], "faces": "s"}, "id": "mid-a", "pose": [2.973, -0.109, 3.3, 0.0], "form": "thorn:FurnitureReedSmallTable"},
-  {"id": "goods-h", "role": "goods", "put": {"on": "mid-a"}, "goods": "kitchen", "owner": "the captain", "amount": "some", "why": "cups left from last night. Here: a pitcher of water, a gourd, halved and a kettle gone cold"},
-  {"piece": "reed stool", "role": "seat", "user": "the captain", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "back"}, "id": "seat-e", "pose": [2.973, 0.558, 3.3, 3.1416], "form": "thorn:FurnitureReedStool"},
-  {"piece": "reed stool", "role": "seat", "user": "the captain", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "right"}, "id": "seat-g", "pose": [3.68, -0.108, 3.3, 1.5708], "form": "thorn:FurnitureReedStool"}
+  {"id": "jar-h", "piece": "wide jar", "role": "store", "put": {"at": "jar-g", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.809, -2.466, 3.3, 3.1416], "form": "ware:StoreJar"}
  ],
  "left_free": []}

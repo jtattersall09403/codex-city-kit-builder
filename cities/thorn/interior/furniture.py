@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; TABLE = ROOT/'kits/core/furnish/made/thorn.json'
 sys.path[:0] = [p for p in (str(HERE), str(ROOT/'kits/core')) if p not in sys.path]
+import backs
 import shells                                    # sets the sheets' sizes
 import form
 from lite.mesh import Mesh, normal
@@ -657,8 +658,8 @@ def _(m): ziggurat(m, .96, .86, .84, (0,))
 @piece('hall chair', 'stool', 'seat', 'hall', HALL, round=True)
 def _(m):
     w, d, h = .50, .48, .46; x, y = .205, .19
-    for i in (-1, 1): leg(m, i*x, -y, h-.05, .022, (0, 0), .05, gem=((0, -1),)); loft(m, [(i*x, y+.03, 0, .026, .026), (i*x, y+.03, .05, .026, .026), (i*x, y+.024, .06, .021, .021), (i*x, y, h, .022, .022), (i*x, y+.06, 1.26, .020, .018), (i*x, y+.06, 1.26, .027, .024), (i*x, y+.062, 1.29, .027, .024), (i*x, y+.063, 1.36, .005, .005)])
-    for a, b in (((-x, -y), (x, -y)), ((x, -y), (x, y)), ((x, y), (-x, y)), ((-x, y), (-x, -y))): apron(m, a, b, h-.03, .12, .022, strip='jteal')
+    for i in (-1, 1): leg(m, i*x, -y, h-.05, .022, (0, 0), .05, gem=((0, -1),)); loft(m, [(i*x, y+.03, 0, .026, .026), (i*x, y+.024, .06, .021, .021), (i*x, y, h, .022, .022), (i*x, y+.06, 1.26, .020, .018), (i*x, y+.06, 1.26, .027, .024), (i*x, y+.062, 1.29, .027, .024), (i*x, y+.063, 1.36, .005, .005)])
+    for a, b in (((-x, -y), (x, -y)), ((x, -y), (x, y)), ((x, y), (-x, y)), ((-x, y), (-x, -y))): front = a[1] == b[1] < 0; apron(m, a, b, h-.03, .12 if front else .07, .022, strip='jteal')          # the bracketed arch on the front alone
     wood(m, -w/2, w/2, -d/2+.01, d/2-.03, h-.04, h-.012); cushion(m, (0, -.01, h-.022), w-.03, d-.06, .06, 'wine', 6, 5)
     tilt = np.array([0, .073, 1.]); tilt /= np.linalg.norm(tilt); G = [(-x+.015, 0), (x-.015, 0), (x-.015, .70), (x-.07, .76), (x-.07, .80), (0, .97), (-x+.07, .80), (-x+.07, .76), (-x+.015, .70)]; plate(m, G, (0, y+.012, h+.05), (1, 0, 0), tilt, .024); stone(m, (0, y+.064, h+.93), (0, -1, 0), .022)
     n = np.cross(tilt, (1, 0, 0))*1.; n = n if n[1] < 0 else -n; P = np.array([[np.array([0, y+.012, h+.05])+np.array([1, 0, 0])*a+tilt*b+n*(.013+.022*(1-abs(a/.15)**4)*(1-abs((b-.40)/.33)**6)) for a in np.linspace(-.15, .15, 6)] for b in np.linspace(.07, .73, 6)]); lay(m, P, 'wine', .3, .66)
@@ -885,7 +886,7 @@ def build(name):
     m = Mesh(); PIECES[name]['make'](m); level(name, m); lo, hi = m.bounds(); assert lo[2] > -.02, (name, lo)
     def dim(P, N):                              # shade where light seldom comes: undersides, and close to the floor
         z = P[:, 2]-lo[2]; return (1-.42*np.clip(-N[:, 2], 0, 1))*(1-.22*np.exp(-z/.10)*(PIECES[name]['kind'] not in ('hung', 'rug')))
-    m.shade(dim); return m
+    m.shade(dim); T, _ = backs.stock(m); E = backs.furniture_eyes(T, PIECES[name]['kind']); return backs.bare(backs.right(m, E), E)
 
 
 def outline(P, tol=.006):

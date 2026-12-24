@@ -57,8 +57,8 @@ def hearth(style, H, grand=False):
     if H > zm+.02:
         E = [p+[0, 0, H-zm] for p in C]
         for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(s, C[i], C[j], E[j], E[i], None, np.array([.75, .75, .6, .6])[:, None]*np.ones(3)*tone)
-    for x, y, r in ((-.16, .36, .3), (.12, .42, -.4), (0, .30, .05)): c, n = math.cos(r)*.3, math.sin(r)*.3; m.beam('beam', [x-c, y-n, .20+abs(r)*.1], [x+c, y+n, .20+abs(r)*.12], .09, .09, .35, ends=True)
-    m.poly('clay', [[-.45*k, .2, .13], [.45*k, .2, .13], [.45*k, d+.02, .11], [-.45*k, d+.02, .11]], None, .16)
+    for x, y, r in ((-.25, .47, 1.15), (.25, .47, -1.15), (0, .285, .05)): c, n = math.cos(r)*.3, math.sin(r)*.3; m.beam('beam', [x-c, y-n, .20+abs(r)*.1], [x+c, y+n, .20+abs(r)*.12], .09, .09, .35, ends=True)          # logs round the middle, which is the flame's
+    m.poly('clay', [[-.45*k, .2, .13], [.45*k, .2, .13], [.45*k, d+.12, .11], [-.45*k, d+.12, .11]], None, .16)
     m.boxes += [[0, d/2, H/2, w, d, H, 0.], [0, d+.2, .05, w+.2, .42, .1, 0.]]; return m
 
 
@@ -83,7 +83,7 @@ def oven(style):
 def stove(style, H):
     """A small raised cooking hearth for a small room: plinth, arched fire mouth, hot plate and a flue to the ceiling."""
     m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .62, .52, 4)
-    zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .42, 'clay', 0., .04, 'fill', 'clay', None, .16, .04, True, .03); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
+    zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .57, 'clay', 0., .04, 'fill', 'clay', None, .16, .04, True, .03); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
     B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); m.poly('clay', [[-.32, .20, .925], [.32, .20, .925], [.32, .55, .925], [-.32, .55, .925]], None, .14)
     A = [np.array([x, y, .92]) for x, y in ((.40, .18), (-.40, .18), (-.40, 0), (.40, 0))]; q = [np.array([x, y, 1.75]) for x, y in ((.17, .26), (-.17, .26), (-.17, 0), (.17, 0))]
     for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(mat, A[i], A[j], q[j], q[i], None, np.array([.6, .6, .85, .85])[:, None]*np.ones(3)*s)
@@ -309,7 +309,7 @@ def corbel(style):
 
 # Where each fixture burns, for docs/fire-kit.md: kind, metres out from the wall to the middle of its bed, the bed's height, its width, where a
 # pot stands (out, height), the light's own place (out, height) where a recess would hide it, and the light's strength in our pictures.
-BED = dict(hearth=('hearth', .44, .125, .62, (.92, .10), (.86, .62), 34), stove=('cook', .37, .15, .56, (.38, .35), (.72, .5), 18), forge=('forge', .62, 1.025, .60, None, None, 34), oven=('shut', .40, .76, None, None, None, 0),
+BED = dict(hearth=('hearth', .50, .125, .58, (.92, .10), (.86, .62), 34), stove=('cook', .335, .15, .55, (.38, .35), (.72, .5), 18), forge=('forge', .62, 1.025, .60, None, None, 34), oven=('shut', .40, .76, None, None, None, 0),
            firepit=('hearth', 0., .07, .86, (0., .07), None, 40), lamp=('lantern', .2, 0., None, None, None, 24))
 
 

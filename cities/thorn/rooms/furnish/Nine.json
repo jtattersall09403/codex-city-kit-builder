@@ -14,6 +14,7 @@
   {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "lamp oil, rationed", "pose": [-4.808, 9.801, 0.0, 0.0], "form": "ware:StoreJar"},
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.0", "light-2"], "faces": "n"}, "why": "for whoever kneels to one god alone", "pose": [-1.472, -0.486, 0.0, 3.1416], "form": "thorn:FurnitureThornRug"},
   {"id": "mat-b", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.0", "light-3"], "faces": "n"}, "why": "for whoever kneels to one god alone", "pose": [-2.001, 2.264, 0.0, 3.1416], "form": "thorn:FurnitureThornRug"},
-  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"}
+  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"piece": "candle stand", "role": "light", "put": {"middle": ["pray 3", "shrine-4", "sit 5"], "faces": "s"}, "why": "stood between the places, for all to share", "id": "stand-a", "pose": [-0.959, 1.232, 0.0, 0.0], "form": "Skyrim.esm:05F222"}
  ],
  "left_free": []}
