@@ -74,7 +74,14 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
             P = np.column_stack((flat, np.full(len(flat), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
             # A tread is one to three long stones: along the stair by its own axis, from worn front edge to back by the slope.
             d_ = flat-flat.mean(0); ax = np.linalg.eigh(d_.T @ d_)[1][:, 1]; run = d_ @ ax; w = p.area/max(np.ptp(run), .1); f_ = np.clip((z(*flat.T)-k*rise)/rise, 0, 1)
-            if w < 1.3: m.tris('trim', P[t], np.stack([run/4+k*.377 % 1, COPE+min(.118, w/4)*(.03+.94*f_)], -1)[t], (np.ones((len(P), 3))*(shade(P)*(1.12-.34*f_))[:, None])[t])
+            if w < 1.3:
+                n_ = max(1, round(np.ptp(run)/2.1)); cut = np.linspace(run.min(), run.max(), n_+1); o = flat.mean(0); y = np.array([-ax[1], ax[0]]); far_ = np.abs(d_ @ y).max()+1          # each stone by its own axis, so the grain runs true round a bend
+                for u0, u1 in zip(cut, cut[1:]):
+                    for s_ in parts(p & Polygon([o+ax*u+y*v for u, v in ((u0, -far_), (u1, -far_), (u1, far_), (u0, far_))])) if n_ > 1 else [p]:
+                        s_ = sh.orient_polygons(s_); rr = [np.array(q.coords)[:-1, :2] for q in (s_.exterior, *s_.interiors)]; F_ = np.concatenate(rr)
+                        if len(F_) < 3 or s_.area < .004: continue
+                        t = tri2(rr); P = np.column_stack((F_, np.full(len(F_), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t); D_ = F_-F_.mean(0); A = np.linalg.eigh(D_.T @ D_)[1][:, 1]; A = A*(1 if A @ ax > 0 else -1); B_ = D_ @ [-A[1], A[0]]; f_ = np.clip((z(*F_.T)-k*rise)/rise, 0, 1); B_ = B_ if np.sum(B_*(f_-f_.mean())) >= 0 else -B_; v = COPE+.004+(B_-B_.min())/max(np.ptp(B_), .47)*.110
+                        m.tris('trim', P[t], np.stack([D_ @ A/4+(k*.377+u0*.61) % 1, v], -1)[t], (np.ones((len(P), 3))*(shade(P)*(1.12-.34*f_))[:, None])[t])
             else: m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
@@ -185,7 +192,7 @@ def split_cells(g, size=29.257):
 
 def build():
     """{name: Mesh}: all public ground of the mainland city."""
-    d = district(); groups = {}; import plan; grand = unary_union([Polygon(l['poly']) for b in plan.buildings().values() if b['kind'] in ('palace', 'shrine') for l in b['lots']]).buffer(.03)
+    d = district(); groups = {}; import plan; grand = unary_union([Polygon(l['poly']) for b in plan.buildings().values() if b['kind'] in ('palace', 'shrine', 'gablehall', 'keep') for l in b['lots']]+[shape(d['wall'])]).buffer(.03)
     for k, s in d['spaces'].items():
         g = shape(s['footprint']).buffer(.02); g = g | (g.buffer(1.3, join_style=2) & grand)          # paved in under the great walls, which stand a little inside their plots
         if g.centroid.x > -13 or k in ('ClaimsStair', 'StoneQuay'): continue
@@ -194,11 +201,11 @@ def build():
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
     from ground import field
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
-    left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
+    left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
     for mat, gs in groups.items():
         u = unary_union(gs).difference(pool if mat == 'flags' else Polygon()).difference(fall)
         for (i, j), g in split_cells(u):
-            m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(.4)) if p.area > 4]) & g
+            m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & g; s = unary_union([s, *[p for p in parts(g.difference(s)) if p.area < 3 and p.buffer(.1).intersects(s)]]) & g          # no sliver of sloping paving left between a stair and a wall
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m

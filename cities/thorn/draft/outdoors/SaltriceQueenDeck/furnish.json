@@ -1,7 +1,7 @@
 {
  "room": "SaltriceQueenDeck",
  "about": "deck cargo lashed amidships",
- "table": "7a09cfffbce7",
+ "table": "ade9c940ca85",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the Saltrice Queen",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -6.619,
-    1.201,
-    -0.0,
-    1.5708
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   }
  ],
  "left_free": [
@@ -30,6 +23,5 @@
    "at": "zone:A",
    "why": "standing room for four and the cabin door"
   }
- ],
- "narrow": []
+ ]
 }

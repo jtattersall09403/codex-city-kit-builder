@@ -157,7 +157,7 @@ def worn(o):
     """Where the lime has fallen: the rubble of the wall behind it, cut out along the broken edge of the coat. Cells in skins.WORN."""
     from sheets.field import noise as fn, ease
     c, h, s, m = masonry.stone(masonry.Stone(base=(158, 138, 108), pale=(196, 176, 142), others=(((128, 112, 92), .3), ((174, 138, 98), .22)), joint=(140, 122, 94), grain='quarry_wall', high=(.12, .25), long=(.18, .5), flush=.35, gap=.02, deep=.018, corner=.03, chips=.6, vary=.55, seed=6), n=N)
-    q = N/4.; y, x = np.mgrid[0:N, 0:N].astype('f4'); X = (x+.5)/q; Y = 4-(y+.5)/q; wob = .10*fn(6101, 3, 12, 1.2)+.040*fn(6102, 12, 45, 1.2)+.006*fn(6103, 45, 160, .8); D = np.full((N, N), -1., 'f4'); r = np.random.default_rng(61)
+    q = N/4.; y, x = np.mgrid[0:N, 0:N].astype('f4'); X = (x+.5)/q; Y = 4-(y+.5)/q; wob = .10*fn(6101, 3, 12, 1.2)+.030*fn(6102, 12, 45, 1.2)-.030*np.abs(fn(6105, 14, 60, 1.))+.012*np.abs(fn(6106, 30, 120, 1.))+.005*fn(6103, 60, 300, .5); D = np.full((N, N), -1., 'f4'); r = np.random.default_rng(61)          # lime snaps: corners and short straight breaks, no soft curves
     def cell_(k): u0, v0, u1, v1 = skins.WORN[k]; return (X >= u0*4) & (X < u1*4) & (Y >= v0*4) & (Y < v1*4), X-u0*4, Y-v0*4, (u1-u0)*4, (v1-v0)*4
     for k in skins.WORN:
         M, a, b, w, t = cell_(k)
@@ -170,10 +170,12 @@ def worn(o):
         if k == 'head': side = b-.012
         if k.startswith('corner'): side = np.minimum(w-a, np.minimum(b, t-b))-.012
         D = np.where(M, np.minimum(d, side), D)
-    lip = 1-ease(D, .012, .034); inner = ease(D, .02, .16)          # the coat's broken edge, then its shadow on the stone
-    up = np.roll(D, int(.05*q), 0); under = 1-ease(up, .0, .06)      # shade under the upper edge
-    lime = np.array([.60, .49, .345], 'f4')*1.12; c = c*(.62+.38*inner)[..., None]*(1-.45*under*(1-lip))[..., None]; res = ease(fn(6104, 3, 40, 1.)-1.6*inner, .1, .7)*(1-lip); c = field.mix(c, lime*.82, .75*res); c = field.mix(c, lime, lip)
-    h = h*.8+.030*lip; near = distance_transform_edt(D < -.01, return_distances=False, return_indices=True); keep(o, 'worn', c[near[0], near[1]], h[near[0], near[1]], .1, m, (.47, .385, .275), alpha=(D > 0).astype('f4'))
+    lip = 1-ease(D, .006, .012); under_ = .030+.026*fn(6107, 6, 40, 1.)+.010*np.abs(fn(6108, 40, 160, .8)); base = (1-ease(D, under_, under_+.007))*(1-lip); inner = ease(D-np.maximum(under_, 0), .0, .10)          # the white coat's broken edge, the brown coat under it, then the stone
+    up = np.roll(D, int(.035*q), 0); under = 1-ease(up, .0, .05)      # shade under the upper edge
+    grit = fn(6109, 120, 700, .2); lime = np.array([.60, .49, .345], 'f4')*1.12; brown = np.array([.335, .235, .150], 'f4'); c = c*(.66+.34*inner)[..., None]*(1-.42*under*(1-lip))[..., None]
+    thin = ease(fn(6104, 6, 60, .8)+.45*grit-1.35-1.2*inner, .0, .35)*(1-lip)*(1-base); c = field.mix(c, brown*1.25, .6*thin)          # what is left of the brown coat in the hollows of the stone
+    c = field.mix(c, brown*(1+.16*grit+.10*fn(6110, 10, 60, 1.))[..., None]*(1-.35*under*(1-lip))[..., None], base); c = field.mix(c, lime*(1+.03*grit)[..., None], lip)
+    h = h*.8+.012*base+.0012*grit*base+.026*lip; near = distance_transform_edt(D < -.01, return_distances=False, return_indices=True); keep(o, 'worn', c[near[0], near[1]], h[near[0], near[1]], .06, m, (.47, .385, .275), alpha=(D > 0).astype('f4'))
 
 
 def wares(o):
@@ -227,8 +229,21 @@ def wares(o):
     keep(o, 'wares', np.clip(c, 0, 1), h, s, 4., tuple(np.clip(c, 0, 1).mean((0, 1))))
 
 
+def _whole(sheet, row, tall, make):
+    """A shared sheet that holds several rows, drawn as one of its rows from edge to edge."""
+    old = sheet.ROWS, getattr(sheet, 'EDGED', ()); sheet.ROWS = {row: tall}
+    if hasattr(sheet, 'EDGED'): sheet.EDGED = ()
+    try: return make()
+    finally:
+        sheet.ROWS = old[0]
+        if hasattr(sheet, 'EDGED'): sheet.EDGED = old[1]
+
+
 def gilt(o):
-    f, g = noise('gi1', 20, .9), noise('gi2', 4, 1.5); rib = np.abs(((xx*10) % 1)-.5)*2; seam = ((yy*8) % 1 < .05); c = mix(C(226, 164, 62), C(176, 112, 38), ss(.4, .7, g)); c = mix(c, C(92, 78, 46), ss(.66, .85, g)*.35); c *= (.72+.28*ss(0, .25, rib))[..., None]*(1-.25*seam)[..., None]*(1+.2*(f-.5))[..., None]; save(o, 'gilt', c, ss(0, .3, rib)*.3+.1*g+.02*f, 7., .85-.4*ss(.62, .78, g))
+    """The shared gilded bronze, in the raised ribs Thorn's domes are plated with."""
+    from sheets import metal
+    c, h, s, _ = _whole(metal, 'plate', (-1., 2.), lambda: metal.metal(metal.of(metal.GILT, drawn=.3, chased=.5, rub=.6) if hasattr(metal, 'of') else metal.GILT, n=N, metres=2.)); x = (np.arange(N)[None]+.5)/N*10 % 1; y = (np.arange(N)[:, None]+.5)/N*8 % 1; rib = np.abs(x-.5)*2; low = field.ease(rib, 0., .16); seam = 1-field.ease(np.minimum(y, 1-y), .0, .03)
+    keep(o, 'gilt', c*(.50+.50*low)[..., None]*(1-.35*seam)[..., None], h+.006*field.ease(rib, 0., .5)-.002*seam, s*(.5+.5*low), 2., (.66, .36, .080), 1.15)
 
 
 def thatch(o):
@@ -242,7 +257,9 @@ def thatch(o):
 
 
 def weave(o):
-    n = 26; u, v = xx*n, yy*n; k = (np.floor(u)+np.floor(v)) % 2; a = np.where(k == 0, np.sin((u % 1)*np.pi), np.sin((v % 1)*np.pi)); f = noise('we', 3, 1.6); c = mix(C(120, 88, 50), C(192, 150, 92), a*.8); c *= (.8+.4*f)[..., None]; save(o, 'weave', c, a*.12, 9., .08+.05*a)
+    """The shared matting, split cane in a herringbone: the walls of the stilt row and every basket's side."""
+    from sheets import fibre
+    c, h, s, m = _whole(fibre, 'mat', 2., lambda: fibre.fibre(fibre.Fibre(straw=(176, 136, 84), strand=.034, age=.35, wet=.18, weave='twill', seed=5), n=N)); keep(o, 'weave', c, h, s*.6, m, (.36, .245, .125))
 
 
 def bark(o):

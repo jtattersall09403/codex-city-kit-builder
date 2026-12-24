@@ -100,7 +100,7 @@ def lowquay():
     """The carved hall's landing south of the bridge, with steps down from the water gate."""
     m = Mesh(); P = np.array(QUAY); P = ring(Polygon(P)); g = Polygon(P); hall = box(*[a+b for a, b in zip((-12.5, -117., .5, -107.4), (.1, .1, -.1, -.1))])
     quaywall(m, P, QUAY_Z, gaps=[i for i in range(len(P)) if (P[i][0] < -12 and P[(i+1) % len(P)][0] < -12)], strip='fretstone'); hang = []
-    pave(m, g.difference(hall), QUAY_Z, 'flags')
+    pave(m, g.difference(hall.buffer(-.9, join_style=2)), QUAY_Z, 'flags')
     flight(m, (-9.6, -97.1), -math.pi/2, 5.2, QUAY_Z, DECK, .38)
     m.box('ashlar', (-9.6, -96.9, QUAY_Z-.5), (6., .5, DECK-QUAY_Z+.5), 0, .8, 1., 'b')
     flight(m, (9.3, -109.), 0., 4.4, -.6, QUAY_Z, .36); flight(m, (-3., -124.), -math.pi/2, 4., .9, QUAY_Z, .36)
@@ -141,7 +141,7 @@ def jetty(m, a, yaw, L, w, z=DECK, foot=-3.2):
 def quayside():
     """Island paving, walls, landings and its fixed gear."""
     out = {}; hang = []; g, plots = island(); P = ring(g); m = Mesh(); quaywall(m, P, DECK, strip='key'); out['IslandWall'] = m
-    for (i, j), q in streets.split_cells(g.difference(plots.buffer(-.02))): m = Mesh(); pave(m, q, DECK, 'flags'); out[f'IslandPave_{i+9}_{j+9}'] = m
+    for (i, j), q in streets.split_cells(g.difference(plots.buffer(-1.3, join_style=2))): m = Mesh(); pave(m, q, DECK, 'flags'); out[f'IslandPave_{i+9}_{j+9}'] = m
     m = Mesh(); d = district(); hang_ = hang.append; x1 = g.bounds[2]
     for k, r in d['outer_reserves'].items():
         x0, y0, xb, y1 = shape(r['footprint'] if 'footprint' in r else r).bounds; jetty(m, (x0-.4, (y0+y1)/2), 0., xb-x0+.4, min(4., y1-y0))

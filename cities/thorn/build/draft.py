@@ -121,6 +121,9 @@ def pools(p):
     return out
 
 
+APART = 19.          # metres between lights. docs/cost.md allows 8.4; at 19 the heaviest view holds about 30 lights, as a walled city of the game does (24 to 30)
+
+
 def choose_lights(p, lamps):
     """Every lamp glows; one casts a light only while no model near it would take more than four. The reach is the shared table's."""
     from lite import fire; near = lambda l: fire.lights([{**l, 'light': True}], U, outside=True)[0]['radius']*U
@@ -130,8 +133,8 @@ def choose_lights(p, lamps):
         lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); k = np.broadcast_to(r[3], 3); X = (np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])])*k[:2]) @ np.array([[c, s], [-s, c]])+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*k[2]]), *world([*X.max(0), r[1][2]+hi[2]*k[2]])))
     B = np.array(B); n = np.zeros(len(B), int); rank = {PRE+'FireBowl': 0, PRE+'LampPost': 1}
     for l in sorted(lamps, key=lambda l: (rank.get(l['fixture'], 2), l['at'])):
-        q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < near(l); l['light'] = bool((n[hit] < 4).all()); n[hit] += l['light']
-        if not l['light']: l['why'] = 'four lights already reach a wall beside it; its panes glow'
+        q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < near(l); apart = min((float(np.linalg.norm(np.array(o['at'])-q)) for o in lamps if o.get('light')), default=1e9); l['light'] = bool((n[hit] < 4).all()) and apart >= APART*U; n[hit] += l['light']
+        if not l['light']: l['why'] = f'a light stands within {APART:g} m, or four already reach a wall beside it; its panes glow'
     L = [l for l in lamps if l['light']]; A = np.array([l['at'] for l in L]); R = np.array([near(l) for l in L]); return len(L), int(n.max()), max(int((np.linalg.norm(A-q, axis=1) < R).sum()) for q in A)
 
 

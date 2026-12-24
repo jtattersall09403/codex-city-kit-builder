@@ -1,7 +1,7 @@
 {
  "room": "WeighYard",
  "about": "saltrice waits by the wall to be weighed; the cook feeds the porters",
- "table": "7a09cfffbce7",
+ "table": "ade9c940ca85",
  "things": [
   {
    "id": "stall-1-goods",
@@ -110,14 +110,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the grain porters",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    9.38,
-    4.929,
-    0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "small-table-1",
@@ -127,14 +120,7 @@
     "fills": "small-table-1-spot"
    },
    "user": "the grain porters",
-   "why": "where the reckoning is done",
-   "pose": [
-    9.139,
-    -2.461,
-    0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
+   "why": "where the reckoning is done"
   },
   {
    "id": "small-table-1-stool",
@@ -145,14 +131,7 @@
     "side": "front"
    },
    "user": "the grain porters",
-   "why": "whoever works at the table",
-   "pose": [
-    8.457,
-    -2.461,
-    0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "why": "whoever works at the table"
   },
   {
    "id": "small-table-1-goods",
@@ -173,14 +152,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the grain porters",
-   "why": "water or oil, by the wall",
-   "pose": [
-    -9.477,
-    4.181,
-    0.0,
-    1.5688
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -189,6 +161,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

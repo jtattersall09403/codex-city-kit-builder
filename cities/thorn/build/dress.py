@@ -94,7 +94,20 @@ def stock(trade, r):
 class Ground:
     """The place as drawn, asked by rays."""
     def __init__(self, p, height):
-        import scene; T, _ = faces.world(p.pieces, p.refs, ()); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
+        import scene; T, _ = faces.world(p.pieces, p.refs, ()); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
+
+    def solid(self, p):
+        """What stops a body, as outlines with a foot and a top: it can stand wider than what is drawn."""
+        A, Z = [], []
+        for n, at, yaw, sc, _ in p.refs:
+            if n.startswith('Pave') or n not in p.pieces: continue
+            m = p.pieces[n]; k = np.broadcast_to(sc, 3); c, s = math.cos(yaw), math.sin(yaw); R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+            for b in m.boxes:
+                o = R @ (np.array(b[:3])*k)+at; e = np.array(b[3:6])*k/2; a = yaw+b[6]; u, v = np.array([math.cos(a), math.sin(a)])*e[0], np.array([-math.sin(a), math.cos(a)])*e[1]; A.append(Polygon([o[:2]-u-v, o[:2]+u-v, o[:2]+u+v, o[:2]-u+v])); Z.append((o[2]-e[2], o[2]+e[2]))
+            for h in m.hulls: P = (np.asarray(h, float).reshape(-1, 3)*k) @ R.T+at; A.append(sh.MultiPoint(P[:, :2]).convex_hull); Z.append((P[:, 2].min(), P[:, 2].max()))
+        self.solids = sh.STRtree(A); self.z = np.array(Z).reshape(-1, 2)
+
+    def stopped(self, box, z, hi): i = self.solids.query(box, 'intersects'); return bool(((self.z[i, 0] < z+hi) & (self.z[i, 1] > z+.03)).any())
 
     def far(self, O, D, most=50.): O = np.asarray(O, 'f4').reshape(-1, 3).copy(); return np.minimum(self.S.run(O, np.broadcast_to(np.asarray(D, 'f4'), O.shape).copy(), query='DISTANCE'), most)
     def hit(self, O, D): O = np.asarray(O, 'f4').reshape(-1, 3).copy(); D = np.broadcast_to(np.asarray(D, 'f4'), O.shape).copy(); h = self.S.run(O, D); return h, np.where(h >= 0, self.S.run(O, D, query='DISTANCE'), 99.)
@@ -128,6 +141,7 @@ def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
         if np.ptp(fl) > tol or abs(np.median(fl)-zz) > .25: continue
         if name in HELD and abs(np.median(fl)-fl.max()) > .02: continue
         if (g.far(np.column_stack((B[:, :2], fl+.06)), (0, 0, 1), hi+.1) < hi+.04).any(): continue
+        if name in HELD and g.stopped(Polygon([c+u*a+N*b for a, b in ((-w/2, 0), (w/2, 0), (w/2, dp+.5), (-w/2, dp+.5))]), float(np.median(fl)), hi): continue
         E = np.array([[*(c+u*a+N*(dp+.02)), zz+h] for h in (.35, 1.2) for a in S]); f = LineString([c+N*dp, c+N*(dp+way)]).buffer(w/2, cap_style='flat')
         if g.far(E, (N[0], N[1], 0), way+.2).min() < way or (near.size and sh.intersects(near, f).any()): continue
         far = min([np.hypot(*(np.array(q[:2])-c))*(1 if q[2] == name else 1.7) for q in here], default=6.)
@@ -182,6 +196,9 @@ def place(p, height, only=None):
             t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, 1.5, .8), 'shelf': (.75, .16, .25, 1.4, .27), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
             if t_ and (len(T) > 1 or name in ('rugs', 'shelf')): q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
             out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
+    for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
+        near = [q for q in meshes if q != c and max(abs(q[0]-c[0]), abs(q[1]-c[1])) == 1]
+        if meshes[c].count < 1600 and near: meshes[min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), meshes[q].count))].add(meshes.pop(c))
     for c, m in meshes.items(): p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
     p.dressing = out; print('dressed', len(out), 'sets', sum(m.count for m in meshes.values()), 'triangles in', len(meshes), 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
 

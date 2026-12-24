@@ -1,7 +1,7 @@
 {
  "room": "ShipQuay",
  "about": "saltrice goes out, everything else comes in",
- "table": "7a09cfffbce7",
+ "table": "ade9c940ca85",
  "things": [
   {
    "id": "stall-1-goods",
@@ -124,14 +124,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the ship masters",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -8.376,
-    26.14,
-    0.0,
-    6.261
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "cargo-1-goods",
@@ -261,6 +254,5 @@
    "at": "zone:A",
    "why": "the Queen's gangplank"
   }
- ],
- "narrow": []
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "room": "GrainYard",
  "about": "in and out of the granary",
- "table": "7a09cfffbce7",
+ "table": "ade9c940ca85",
  "things": [
   {
    "id": "stall-1-goods",
@@ -79,9 +79,9 @@
    "user": "the grain porters",
    "why": "where the reckoning is done",
    "pose": [
-    5.71,
-    12.438,
-    0.001,
+    5.983,
+    8.156,
+    0.0,
     4.7132
    ],
    "form": "King of the Murkmire.esp:08EAC6"
@@ -97,9 +97,9 @@
    "user": "the grain porters",
    "why": "whoever works at the table",
    "pose": [
-    5.028,
-    12.437,
-    0.001,
+    5.301,
+    8.155,
+    0.0,
     4.7132
    ],
    "form": "King of the Murkmire.esp:08EAD4"
@@ -128,10 +128,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    5.803,
-    1.963,
+    -1.192,
+    -10.828,
     0.0,
-    4.7132
+    3.7851
    ],
    "form": "ware:OakBarrelStore"
   }

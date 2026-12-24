@@ -10,7 +10,8 @@
   "width": 1.02,
   "fixture": "ARGThoFireBowl",
   "belongs": "curtain",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-b1ab85b0fadc7f",
@@ -49,7 +50,8 @@
   "width": 1.02,
   "fixture": "ARGThoFireBowl",
   "belongs": "curtain",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4a9c5ffa7b7d8a",
@@ -75,7 +77,8 @@
   "width": 1.02,
   "fixture": "ARGThoFireBowl",
   "belongs": "curtain",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8e11b5812fd188",
@@ -88,7 +91,7 @@
   "fixture": "built in",
   "belongs": "OldKeepReturn1.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-bab10b69168c73",
@@ -101,7 +104,7 @@
   "fixture": "built in",
   "belongs": "OldKeepReturn1.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-3454c6867f565a",
@@ -113,8 +116,7 @@
   ],
   "fixture": "built in",
   "belongs": "OldKeepReturn1.2",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-9d528f3c553d75",
@@ -127,7 +129,7 @@
   "fixture": "built in",
   "belongs": "Nine.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5a912395f33195",
@@ -139,7 +141,8 @@
   ],
   "fixture": "built in",
   "belongs": "Nine.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-19f793d067f9ab",
@@ -151,8 +154,7 @@
   ],
   "fixture": "built in",
   "belongs": "NineReturn1.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-db16d43d0265e9",
@@ -164,7 +166,8 @@
   ],
   "fixture": "built in",
   "belongs": "NineReturn1.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d089680c0e2b3a",
@@ -177,7 +180,7 @@
   "fixture": "built in",
   "belongs": "NineReturn1.2",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4e5a7824d7bfe0",
@@ -190,7 +193,7 @@
   "fixture": "built in",
   "belongs": "Canal26.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4833157b2407d7",
@@ -203,7 +206,7 @@
   "fixture": "built in",
   "belongs": "Canal26.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d92dc0b7186595",
@@ -227,7 +230,8 @@
   ],
   "fixture": "built in",
   "belongs": "TwoLanternsReturn1.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ca9baf6df4b3df",
@@ -239,7 +243,8 @@
   ],
   "fixture": "built in",
   "belongs": "TwoLanternsReturn1.2",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-c00bad8cac518f",
@@ -252,7 +257,7 @@
   "fixture": "built in",
   "belongs": "TollClerk.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-626a90bd9160cd",
@@ -265,7 +270,7 @@
   "fixture": "built in",
   "belongs": "TollClerk.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-37d3fa54b60a95",
@@ -277,7 +282,8 @@
   ],
   "fixture": "built in",
   "belongs": "TollClerkReturn1.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-850f1daa66aba8",
@@ -290,7 +296,7 @@
   "fixture": "built in",
   "belongs": "TollClerkReturn1.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-caa9de0af44dc3",
@@ -303,7 +309,7 @@
   "fixture": "built in",
   "belongs": "Canal04.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-98f784a5f51e5b",
@@ -327,7 +333,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal04Return1.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d6743f68bc2c43",
@@ -340,7 +347,7 @@
   "fixture": "built in",
   "belongs": "Canal04Return1.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8cd5b1fa31b6a1",
@@ -352,7 +359,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal04Return1.2",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-7f9f143a99cb64",
@@ -365,7 +373,7 @@
   "fixture": "built in",
   "belongs": "Canal04Return1.3",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a166476c31f9db",
@@ -377,7 +385,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal27.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-349660b4223574",
@@ -390,7 +399,7 @@
   "fixture": "built in",
   "belongs": "Canal27.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-033944d1b6d21d",
@@ -403,7 +412,7 @@
   "fixture": "built in",
   "belongs": "Canal11.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-0b22842571283c",
@@ -416,7 +425,7 @@
   "fixture": "built in",
   "belongs": "Canal11.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-853105e3508c58",
@@ -453,7 +462,7 @@
   "fixture": "built in",
   "belongs": "Canal01Return1.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-61e296fc2413a6",
@@ -466,7 +475,7 @@
   "fixture": "built in",
   "belongs": "Canal02.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ad3190628784b0",
@@ -478,7 +487,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal02Return1.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-1953bd0c2e47e5",
@@ -502,7 +512,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal25.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-05d4b93b1c84f1",
@@ -514,8 +525,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal25Return1.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-f66437ec53ce62",
@@ -527,7 +537,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal25Return2.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ae9275bed58c91",
@@ -552,7 +563,7 @@
   "fixture": "built in",
   "belongs": "Canal03.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-dc0d3e1ee58cf6",
@@ -564,8 +575,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal03.1",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-313f74d1502de2",
@@ -577,7 +587,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal03Return1.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-64c94ee5a982be",
@@ -589,7 +600,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal03Return1.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-7a1dd210b62fdb",
@@ -602,7 +614,7 @@
   "fixture": "built in",
   "belongs": "HideStore.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-463db484381195",
@@ -615,7 +627,7 @@
   "fixture": "built in",
   "belongs": "Canal28.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-bffed2913ec7de",
@@ -628,7 +640,7 @@
   "fixture": "built in",
   "belongs": "Canal28.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8f01b5f65fad6d",
@@ -640,7 +652,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal08.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-bc983d5499f84f",
@@ -653,7 +666,7 @@
   "fixture": "built in",
   "belongs": "Canal08Return1.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-9326fa1236c917",
@@ -665,7 +678,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal05.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-f4a90e122fee52",
@@ -678,7 +692,7 @@
   "fixture": "built in",
   "belongs": "Canal05Return1.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a2f16c095281ba",
@@ -691,7 +705,7 @@
   "fixture": "built in",
   "belongs": "Canal05Return1.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-90d2ece28a9bfa",
@@ -704,7 +718,7 @@
   "fixture": "built in",
   "belongs": "Canal24.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-364eff7ddb02db",
@@ -716,8 +730,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal24Return1.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-8786048d5ca323",
@@ -729,8 +742,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal14.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-621c94dda0b623",
@@ -743,7 +755,7 @@
   "fixture": "built in",
   "belongs": "Canal14.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-bd45bd3ada3f69",
@@ -756,7 +768,7 @@
   "fixture": "built in",
   "belongs": "Canal12.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-db468a8ae720f6",
@@ -768,7 +780,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal12.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-2fec45d5fc88c1",
@@ -781,7 +794,7 @@
   "fixture": "built in",
   "belongs": "TearFactors.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ded6b21303bbb7",
@@ -794,7 +807,7 @@
   "fixture": "built in",
   "belongs": "TearFactors.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ad02868ae79126",
@@ -806,7 +819,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal13.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-37c73c58ca8ab4",
@@ -819,7 +833,7 @@
   "fixture": "built in",
   "belongs": "Canal13.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-01db01a538db41",
@@ -832,7 +846,7 @@
   "fixture": "built in",
   "belongs": "DockTavern.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-7173788d98e004",
@@ -845,7 +859,7 @@
   "fixture": "built in",
   "belongs": "DockTavern.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-deade0dcb41e1e",
@@ -857,7 +871,8 @@
   ],
   "fixture": "built in",
   "belongs": "GuildGranary.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-6ad4fe866d01cd",
@@ -870,7 +885,7 @@
   "fixture": "built in",
   "belongs": "GuildGranary.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-75e728f95e34de",
@@ -882,8 +897,7 @@
   ],
   "fixture": "built in",
   "belongs": "GuildGranary.2",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-ad9c7a27d44555",
@@ -896,7 +910,7 @@
   "fixture": "built in",
   "belongs": "Canal06.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-c28be5ee6a8338",
@@ -908,7 +922,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal06.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-abd955a6ccad0e",
@@ -921,7 +936,7 @@
   "fixture": "built in",
   "belongs": "Canal07.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-535e70f4f02a51",
@@ -933,8 +948,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal07.1",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-1d3e0d6503299e",
@@ -946,7 +960,8 @@
   ],
   "fixture": "built in",
   "belongs": "ResinShop.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-943931d373bee9",
@@ -959,7 +974,7 @@
   "fixture": "built in",
   "belongs": "ResinShop.2",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a4d3fe35fff95e",
@@ -971,7 +986,8 @@
   ],
   "fixture": "built in",
   "belongs": "ResinShopReturn1.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-f7e2351b9ff7a4",
@@ -996,7 +1012,7 @@
   "fixture": "built in",
   "belongs": "Vicecanons.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-418f204e4542d0",
@@ -1009,7 +1025,7 @@
   "fixture": "built in",
   "belongs": "Vicecanons.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a682847ce1dafb",
@@ -1022,7 +1038,7 @@
   "fixture": "built in",
   "belongs": "Canal19.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d40d46af5d82a5",
@@ -1047,7 +1063,7 @@
   "fixture": "built in",
   "belongs": "Canal09.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d763d589fd01e2",
@@ -1060,7 +1076,7 @@
   "fixture": "built in",
   "belongs": "Canal09.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-bc815472d71838",
@@ -1073,7 +1089,7 @@
   "fixture": "built in",
   "belongs": "Cardruhn.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-39503ee29cb68b",
@@ -1086,7 +1102,7 @@
   "fixture": "built in",
   "belongs": "Cardruhn.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-61597babc6964e",
@@ -1099,7 +1115,7 @@
   "fixture": "built in",
   "belongs": "WestForge.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-926c736390950e",
@@ -1111,7 +1127,8 @@
   ],
   "fixture": "built in",
   "belongs": "WestForge.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-e584ed5690eca3",
@@ -1123,7 +1140,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal15.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8b90462fac4f38",
@@ -1135,7 +1153,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal15.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a59d7828157b60",
@@ -1148,7 +1167,7 @@
   "fixture": "built in",
   "belongs": "Canal16.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-2a9b35c626c1f1",
@@ -1160,8 +1179,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal16.1",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-18cf800ac3f3bf",
@@ -1173,7 +1191,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal17.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-eaccc43ced599f",
@@ -1186,7 +1205,7 @@
   "fixture": "built in",
   "belongs": "Canal18.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-407f997382f07a",
@@ -1199,7 +1218,7 @@
   "fixture": "built in",
   "belongs": "Canal18.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-9eb70e9d8580f7",
@@ -1212,7 +1231,7 @@
   "fixture": "built in",
   "belongs": "Canal18.2",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-88e3a1b477fea0",
@@ -1225,7 +1244,7 @@
   "fixture": "built in",
   "belongs": "Canal18.3",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-7ef9bc00c763ce",
@@ -1238,7 +1257,7 @@
   "fixture": "built in",
   "belongs": "Canal23.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4cf3e86111d55e",
@@ -1251,7 +1270,7 @@
   "fixture": "built in",
   "belongs": "Canal23.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ab5d68baff8543",
@@ -1264,7 +1283,7 @@
   "fixture": "built in",
   "belongs": "Canal20.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ff433bf78badba",
@@ -1277,7 +1296,7 @@
   "fixture": "built in",
   "belongs": "Canal20.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-487ee22292c12d",
@@ -1290,7 +1309,7 @@
   "fixture": "built in",
   "belongs": "Riana.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-870e6ed998ece5",
@@ -1303,7 +1322,7 @@
   "fixture": "built in",
   "belongs": "Riana.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8511c588b9ccdd",
@@ -1316,7 +1335,7 @@
   "fixture": "built in",
   "belongs": "Canal21.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-b9612aee72b420",
@@ -1328,7 +1347,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal21.1",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-882bf0eb103cca",
@@ -1341,7 +1361,7 @@
   "fixture": "built in",
   "belongs": "Canal10.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d7bec010ae0dac",
@@ -1354,7 +1374,7 @@
   "fixture": "built in",
   "belongs": "Canal10.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-f368f0413f0df5",
@@ -1366,7 +1386,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal22.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-89d344815b0b63",
@@ -1391,7 +1412,7 @@
   "fixture": "built in",
   "belongs": "GatePier.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8a4526ae2713f3",
@@ -1404,7 +1425,7 @@
   "fixture": "built in",
   "belongs": "MothBarracks.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5cd805a5980504",
@@ -1416,8 +1437,7 @@
   ],
   "fixture": "built in",
   "belongs": "MothBarracks.1",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-86bc0b7904db44",
@@ -1430,7 +1450,7 @@
   "fixture": "built in",
   "belongs": "MothCaptain.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-068e14a3d8f352",
@@ -1443,7 +1463,7 @@
   "fixture": "built in",
   "belongs": "MothCaptain.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4a000be077fdc7",
@@ -1455,8 +1475,7 @@
   ],
   "fixture": "built in",
   "belongs": "MothArms.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-e04b5fffa45c5a",
@@ -1469,7 +1488,7 @@
   "fixture": "built in",
   "belongs": "MothArms.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-cfc81c53a63cbf",
@@ -1482,7 +1501,7 @@
   "fixture": "built in",
   "belongs": "MothBond.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-63129abfcb7258",
@@ -1495,7 +1514,7 @@
   "fixture": "built in",
   "belongs": "MothBond.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-57443451b4bae9",
@@ -1508,7 +1527,7 @@
   "fixture": "built in",
   "belongs": "Canal17Stilt.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-edcbf0af91c290",
@@ -1520,8 +1539,7 @@
   ],
   "fixture": "built in",
   "belongs": "Canal18Stilt.0",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-b1b18284d03bdc",
@@ -1533,7 +1551,8 @@
   ],
   "fixture": "built in",
   "belongs": "Canal23Stilt.0",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-26f28532735edb",
@@ -1546,7 +1565,7 @@
   "fixture": "built in",
   "belongs": "Canal16Stilt.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-78d93930c2c5bd",
@@ -1559,7 +1578,7 @@
   "fixture": "built in",
   "belongs": "OldKeep.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-fec04f880067f1",
@@ -1572,7 +1591,7 @@
   "fixture": "built in",
   "belongs": "OldKeep.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-e64a8588e446bf",
@@ -1585,7 +1604,7 @@
   "fixture": "built in",
   "belongs": "Ulvarys.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-2313376f48685e",
@@ -1598,7 +1617,7 @@
   "fixture": "built in",
   "belongs": "Ulvarys.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5d0d3b7c872cb2",
@@ -1611,7 +1630,7 @@
   "fixture": "built in",
   "belongs": "Ulvarys.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4e4140ceccd4fa",
@@ -1624,7 +1643,7 @@
   "fixture": "built in",
   "belongs": "Ulvarys.2",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a45821922b1789",
@@ -1637,7 +1656,7 @@
   "fixture": "built in",
   "belongs": "MerchantHall.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-b3dc409805057e",
@@ -1650,7 +1669,7 @@
   "fixture": "built in",
   "belongs": "MerchantHall.0",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8e5b5573f1189c",
@@ -1676,7 +1695,8 @@
   "width": 0.85,
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-ac189b6c0db3ce",
@@ -1702,7 +1722,8 @@
   "width": 0.85,
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-2a84ef31a5e369",
@@ -1715,8 +1736,7 @@
   "width": 0.85,
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-5d144b98489933",
@@ -1730,7 +1750,7 @@
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-17f011152bbfcf",
@@ -1744,7 +1764,7 @@
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d0814073226772",
@@ -1758,7 +1778,7 @@
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-55887b894dec02",
@@ -1772,7 +1792,7 @@
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-dd3e8ec95124fc",
@@ -1786,7 +1806,7 @@
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-1ba3a9b17b526b",
@@ -1798,7 +1818,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-45e8e1bfb26576",
@@ -1810,7 +1831,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5c6f915278b669",
@@ -1823,7 +1845,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-afcc68e1e62690",
@@ -1836,7 +1858,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-251be296361fef",
@@ -1848,8 +1870,7 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-25a42717bc07d0",
@@ -1862,7 +1883,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-3394eba3a5c34c",
@@ -1874,7 +1895,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-a043e34ebb7333",
@@ -1886,7 +1908,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5642a880899389",
@@ -1911,7 +1934,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-295b98255e5dde",
@@ -1923,7 +1946,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-5128d233009bf8",
@@ -1947,7 +1971,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-11505dbd7c3e57",
@@ -1959,8 +1984,7 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-5dc81946ac7105",
@@ -1986,7 +2010,8 @@
   "width": 0.85,
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d5642a21439855",
@@ -1999,7 +2024,8 @@
   "width": 0.85,
   "fixture": "ARGThoFireBowl",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-8a83d722e4212f",
@@ -2025,7 +2051,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "street",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-4fcea152893229",
@@ -2037,8 +2063,7 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "light": true
  },
  {
   "id": "thorn-3a441643207ef1",
@@ -2050,7 +2075,8 @@
   ],
   "fixture": "ARGThoLampPost",
   "belongs": "street",
-  "light": true
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-d10c1370194e41",
@@ -2063,7 +2089,7 @@
   "fixture": "ARGThoLampPost",
   "belongs": "Arrival",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-3b93afd008bf14",
@@ -2088,7 +2114,7 @@
   "fixture": "built in",
   "belongs": "TwoLanterns.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
   "id": "thorn-da7e53d9ce708a",
@@ -2101,6 +2127,6 @@
   "fixture": "built in",
   "belongs": "TwoLanterns.1",
   "light": false,
-  "why": "four lights already reach a wall beside it; its panes glow"
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  }
 ]

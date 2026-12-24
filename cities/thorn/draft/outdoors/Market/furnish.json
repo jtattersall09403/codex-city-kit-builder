@@ -1,7 +1,7 @@
 {
  "room": "Market",
  "about": "the richest market of the north-east: every front spills onto the paving, and the middle stays open for the crowd",
- "table": "7a09cfffbce7",
+ "table": "ade9c940ca85",
  "things": [
   {
    "id": "stall-1-goods",
@@ -293,6 +293,17 @@
    "role": "goods",
    "put": {
     "on": "rugs-3"
+   },
+   "goods": "for sale",
+   "owner": "the stall's own seller",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-4"
    },
    "goods": "for sale",
    "owner": "the stall's own seller",
