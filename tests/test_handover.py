@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import handover as H
 
 
-def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path):
+def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
     (tmp_path / 'bases.json').write_text(json.dumps({'Hall': {'obnd': [-300, -300, 0, 300, 300, 500]}, 'Jar': {'obnd': [-20, -20, 0, 20, 20, 40]}}))
     (tmp_path / 'refs.jsonl').write_text('\n'.join(json.dumps(r) for r in (
         dict(id='town', key='Hall', section='town', pos=[1000, 0, 0]), dict(id='jar', key='Jar', section='town', pos=[9000, 0, 0]),
@@ -20,10 +20,14 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path):
     run('read', 'a.jpg', 'good'); run('read', 'c.jpg', 'good'); run('read', 'b.jpg', 'basic', 'the fort wall is one flat colour')
     assert H.faults(tmp_path) == ['g/b.jpg: basic: the fort wall is one flat colour']
     run('cured', 'b.jpg', 'its stone has joints', '--picture', 'g/b2.jpg'); assert H.faults(tmp_path) == ['g/b2.jpg: no stranger has read it']
-    run('read', 'b2.jpg', 'basic', 'the joints are drawn on'); assert not run('check')             # two in three read as good, and it was cured once
-    run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 2
+    run('read', 'b2.jpg', 'basic', 'the joints are drawn on'); assert run('check')                 # its cost was never counted
+    monkeypatch.setattr(H, 'costs', lambda *a: []); assert not run('check')                        # it was cured once: what is left is taste
+    run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 1
     run('cured', 'c.jpg', 'set down', '--picture', 'g/c2.jpg'); run('read', 'c2.jpg', 'basic', 'bare walls')
-    assert H.faults(tmp_path)[0].startswith('1 of 3 pictures read as good, and 2 are needed')
+    assert H.faults(tmp_path) == []                                     # one in three reads as good: no gate
+    run('read', 'c2.jpg', 'broken', 'a hole'); run('meant', 'c2.jpg', 'brief, 4: a hole'); assert len(H.faults(tmp_path)) == 1     # broken is cured, never answered
+    run('read', 'c2.jpg', 'good'); (tmp_path / 'refs.jsonl').open('a').write('\n' + json.dumps(dict(id='gate', key='Hall', section='gate', pos=[-90000, 0, 0])))
+    assert run('check') and not run('check', '--rooms')                 # the outside is another branch's to hand over
 
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
