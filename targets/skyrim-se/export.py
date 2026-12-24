@@ -247,6 +247,12 @@ def estimate(variants,indexed=False):
              estimatedCleanBytes=round(clean),estimatedBytes=round(total),
              estimatedOverheadPercent=round((total/clean-1)*100,2) if clean else 0.)
 
+def walk():
+ """No city leaves with ground a person falls through or a bank where a stair or a wall belongs."""
+ if not Path('survey/district.json').is_file():return
+ from lite import walked
+ faults=walked.check(walked.city('atlas'),walked.doors(json.loads(Path('survey/district.json').read_text())))
+ if faults:raise SystemExit('\n'.join(['Not exported: people walk here',*faults]))
 def run(*,estimate_only=False,indexed=False,namespace='gideon'):
  import leaf_transfer
  with leaf_transfer.bindings(leaf_transfer.enabled(model_data())):
@@ -257,6 +263,7 @@ def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
  variants,refs=plan(soiled)
  if estimate_only or indexed or soiled:print(json.dumps(estimate(variants,indexed)),flush=True)
  if estimate_only or indexed:return
+ walk()
  reservations.write(model_data(),namespace=namespace)
  with open('Review/readback.csv','w') as stream:
   strength=soil_strength() if soiled else 1.

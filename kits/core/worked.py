@@ -147,18 +147,10 @@ def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
   extra=(stop-.081,stop,stop+.108)
   stations=sorted([l for l in stations if l<stop-.123 or l>stop+.151]+list(extra))
  if lean:
-  first,last=stations[2],stations[-3]
   # Leave the tiny slips, fibres and tool chatter on the existing maps.
-  count=3 if L>1.56 and len(cuts)>2 else 2
+  # The end shoulders and the mark where the tool lifted are millimetres too.
+  count=2 if L>.6 else 1;ends=0.
   stations=[0.]+[L*(i+.163*sin(s+2.156*i))/count for i in range(1,count)]+[L]
-  # A hand-dressed lip needs both end shoulders and the short mark
-  # where the tool lifted. Keep the bearing between them straight.
-  if len(cuts)>2 and d>=.078 and r>=.007:
-   stations[1:1]=[ends]
-   stations.insert(-1,L-ends)
-   if L>1.56 and d>=.096:
-    stations=[0.,ends,first,stop-.081,stop,stop+.108,last,L-ends,L]
-  else:ends=0.
  # Only a single plank can carry a continuous highlight across all
  # these bands. A built-up board has deliberately separate grooves.
  single=lean and len(cuts)==2 and L>1.02

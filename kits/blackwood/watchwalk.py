@@ -233,7 +233,7 @@ def lower_stair(f):
    y=.16+j*.32;z=h*(j+1)/20
    b('oak',x,y,z+.433,.084,.082,1.137,.008)
    f.hit(x,y,z+.475,.098,.322,.951)
- b('damp',0,7.2,h-.088,1.743,1.608,.176,.014,True)
+ b('wet',0,7.2,h-.088,1.743,1.608,.176,.014,True)
  b('oak',0,6.4,h-.286,1.793,.178,.231,.013)
  # Close the elevated outer lip at the southern terminal.
  b('freestone',-1.188,-1.572,h-.591,.623,.318,.845,.016)
@@ -243,7 +243,7 @@ def lower_stair(f):
 def register(lib):
  lib.update(QuayRespond=gallery_order,WatchGuard=watchguard,WatchWalk=watchseat,WatchRoof=partial(framed_hip,count=5),
             TowerStep=descent,WatchFlight=flight,WatchFoot=partial(flight,first=True),WatchTurn=partial(flight,last=True),
-            QuayFlight=lower_stair,QuayLip=lambda f:f.box('damp',0,0,-.089,3.2,.646,.178,.012,True),
+            QuayFlight=lower_stair,QuayLip=lambda f:f.box('wet',0,0,-.089,3.2,.646,.178,.012,True),
             QuayReturn=lambda f:guard(f,(0,0),(2.526,0),0))
 
 def canopy(count):

@@ -142,7 +142,8 @@ def base(f,u=1.,d=0.):
  f.box('brick',-1.167*u,-13.466-d,1.676,.361,.471,2.585,.016)
  f.box('patina',-1.168*u,-13.469-d,.233,.47,.542,.847,.015)
  f.arch('patina',0,-13.521-d,1.618,.864,.157,.216,13,.733)
- for s in (-1,1):f.box('patina',s*.909,-13.517-d,1.248,.153,.211,.813,.012)
+ # Each upright stands under the end of the arch it carries, the same width and in the same plane.
+ for s in (-1,1):f.box('patina',s*.9425,-13.521-d,1.23,.157,.216,.784,.012)
 def outward(build,d):
  # The same piece moved out with the drum wall; Gideon's ring takes it unmoved.
  if not d:return build
@@ -172,7 +173,7 @@ def partition(f,gate=False,high=False):
  f.box('patina',0,-.079,.928,.392,.378,.15,.018)
 def footway(f,cellar=False,K=K,dr=0.):
  f.socket('edge',0,-19.281-dr,.062)
- for r,R,z,m in [(13.44+dr,16.31+dr,.021,'flags'),(16.29+dr,19.221+dr,.053,'damp')]:
+ for r,R,z,m in [(13.44+dr,16.31+dr,.021,'flags'),(16.29+dr,19.221+dr,.053,'wash')]:
   if cellar and r<16+dr:r=16.135+dr
   f.loft(m,[[(s*K*t,-t,h) for s,t in [(-1,R),(1,R),(1,r),(-1,r)]] for h in [-.391,z]])
   f.hit(0,-(r+R)/2,z-.143,2*K*(r+.51),R-r,.286)
@@ -210,7 +211,7 @@ def vent(f):
  f.arch('patina',0,-13.568,1.602,.547,.119,.131,9,.426)
  for j in range(5):
   x=(j-2)*.196
-  f.beam('iron',(x,-13.632,1.117),(x,-13.632,2.086-.041*(j-2)**2),.052,.05,.003)
+  f.beam('iron',(x,-13.6,1.117),(x,-13.6,1.63+.426*sqrt(1-(x/.547)**2)),.052,.05,.003)
  f.box('patina',0,-13.62,1.149,1.452,.317,.162,.013)
  f.box('iron',0,-13.666,1.657,1.215,.061,.067,.007)
 SERVICE=((9.795,10.566,.359),(10.566,11.337,.827),(11.337,12.108,1.288),(12.108,12.879,1.747))

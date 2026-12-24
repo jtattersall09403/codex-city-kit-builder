@@ -71,7 +71,8 @@ class ImperialHips(unittest.TestCase):
                 lib[key](far)
                 self.assertFalse(hasattr(far,'distant_ceramic'))
                 self.assertEqual(far.hulls,baseline.hulls)
-                self.assertEqual(len(far.hulls),36)
+                # 36 of the house, and three under each of the four roof faces: a roof carries whoever steps on it.
+                self.assertEqual(len(far.hulls),36+4*3)
                 self.assertEqual(set(far.faces), (set(baseline.faces)-{'clay'}) | {'fired','smoked'})
                 self.assertIn('cedar',far.faces)
                 self.assertGreater(len(far.faces['smoked']),0)

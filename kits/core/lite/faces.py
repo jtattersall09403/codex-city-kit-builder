@@ -35,11 +35,27 @@ def clear(S, T, eyes, n=48):
     D = _dirs(n); O = np.repeat(eyes, n, 0).astype('f4'); d = np.tile(D, (len(eyes), 1)).astype('f4'); h = S.run(O, d); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); b = (h >= 0) & ((N[np.maximum(h, 0)]*d).sum(1) > 0); return eyes[b.reshape(-1, n).mean(1) < .35]
 
 
-def repair(pieces, refs, eyes, skip=(), rays=1400, rounds=4):
-    """Turn or double triangles in place, from what the eye points meet. Run it last, before the files are written."""
+def _open(S, T, N, n=48, far=40.):
+    """Of the rays leaving each side of each triangle, front and back, the share that rises and meets nothing for `far` metres. (Below a
+    street there is no land here, and nothing would be met.)"""
+    D = _dirs(n); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; got = np.zeros((2, len(T)))
+    for i in range(0, len(T), 4000):
+        c, v = T[i:i+4000].mean(1), u[i:i+4000]; d = np.tile(D, (len(c), 1)); m = np.repeat(v, n, 0); s = np.sign((d*m).sum(1)); s[s == 0] = 1; O = np.repeat(c, n, 0)+m*(s*.01)[:, None]
+        free = S.run(O.astype('f4'), d.astype('f4'), query='DISTANCE') >= far; free &= d[:, 2] > .03
+        for j, w in enumerate((s > 0, s < 0)): got[j, i:i+4000] = (free & w).reshape(-1, n).sum(1)/np.maximum(w.reshape(-1, n).sum(1), 1)
+    return got
+
+
+def repair(pieces, refs, eyes, skip=(), rays=1400, rounds=4, least=.05):
+    """Turn or double triangles in place, from what the eye points meet. A triangle of `least` square metres or more with open
+    air on one side alone, or that no eye point meets, faces its open side: a wall nobody's eye was set before, or one met by an
+    eye point inside its own masonry, still has its outside out. Run it last, before the files are written."""
     total = Counter(); g = np.random.default_rng(11); T, who = world(pieces, refs, skip); S = _scene(T); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); E = clear(S, T, np.asarray(eyes, float)); front, back = np.zeros(len(T), int), np.zeros(len(T), int)
     for part in np.array_split(np.tile(E, (rounds, 1)), max(1, rounds*len(E)*rays//400000)):
         O = np.repeat(part, rays, 0).astype('f4'); D = g.normal(size=O.shape); D[:, 2] *= .7; D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4'); h = S.run(O, D); q = h >= 0; b = (N[h[q]]*D[q]).sum(1) > 0; back += np.bincount(h[q][b], minlength=len(T)); front += np.bincount(h[q][~b], minlength=len(T))
+    big = np.flatnonzero(np.linalg.norm(N, axis=1) > 2*least); f, b = _open(S, T[big], N[big]); unmet = front[big]+back[big] == 0
+    # A side the open air reaches, over one shut in, is an outside and is drawn, whatever an eye point within the masonry met.
+    out, turn = (f > .1) & (b < .02) | unmet & (f > b+.25), (b > .1) & (f < .02) | unmet & (b > f+.25); front[big[out]] += front[big[out]] == 0; back[big[turn]] += back[big[turn]] == 0
     # Every placing of a model has its say: the counts of one model's triangles are added up.
     F = {}; a = 0
     for r in refs:
@@ -82,7 +98,7 @@ def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
         go = go[~np.isin(go, list(out))]; w = g.dirichlet((1.2, 1.2, 1.2), len(go)) if step else np.full((len(go), 3), 1/3)
         P = (F[go]*w[..., None]).sum(1)
         for part in np.array_split(np.arange(len(go)), max(1, len(go)*k//6000000)):
-            d, i = K.query(P[part], k=k, distance_upper_bound=reach); pick = g.random(d.shape).argsort(1)[:, :each]; near = np.arange(each)[None].repeat(len(part), 0)
+            d, i = K.query(P[part], k=k, distance_upper_bound=reach); pick = g.random(d.shape).argsort(1)[:, :each]; near = np.arange(min(each, k))[None].repeat(len(part), 0)
             for c in (near, pick):
                 dd, ii = np.take_along_axis(d, c, 1), np.take_along_axis(i, c, 1); r, q = np.nonzero(np.isfinite(dd)); p, e = P[part][r], E[ii[r, q]]; v = e-p; far = np.linalg.norm(v, axis=1); v /= far[:, None]; t = go[part][r]
                 ok = (v*N[t]).sum(1) > .03; p, v, far, t, e = p[ok], v[ok], far[ok], t[ok], ii[r, q][ok]

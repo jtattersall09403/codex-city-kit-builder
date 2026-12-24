@@ -31,6 +31,27 @@ def make(width,cut,slope=.0,yaw=.0):
     return sh.union_all(stone),solids
 
 class ClippedDeck(unittest.TestCase):
+    def test_road_edges_look_out_and_open_ends_have_an_underside(self):
+        grade=lambda x,y:(np.abs(y)-1.5,np.zeros_like(x))
+        def faces(**kw):
+            lib={};lanes.install(lib,lambda *a:None,{'A':[(-6.,0.,0.),(6.,0.,0.)]},lambda k:3.,grade,sh.Polygon(),flat=('A',),**kw)
+            out=[]
+            for key,fn in lib.items():
+                f=Fabric(key,1,profile='game');fn(f)
+                for p,_,_ in f.faces['basalt']:
+                    p=p+f.surface_origin;n=np.cross(p[1]-p[0],p[2]-p[0]);out.append((p,n/np.linalg.norm(n)))
+            return out
+        side=[(p,n) for p,n in faces() if abs(n[2])<.01 and abs(np.ptp(p[:,2])-.377)<1e-6]
+        self.assertGreater(len(side),20)
+        for p,n in side:
+            c=p.mean(axis=0)
+            if abs(abs(c[1])-2.88)<.01:self.assertGreater(n[1]*c[1],0)
+            if abs(abs(c[0])-7.38)<.01:self.assertGreater(n[0]*c[0],0)
+        below=lambda **kw:[p for p,n in faces(**kw) if n[2]<-.9 and len(p)==3 and p[:,2].max()<-.2]      # a kerb stone has a bed of its own
+        self.assertFalse(below());under=below(open_under=[(6,0,2.)])
+        self.assertTrue(under);self.assertTrue(all(p[:,0].mean()>3.9 for p in under))
+        c=side[0][0].mean(axis=0)[:2];left=[1 for p,n in faces(walled=[tuple(c)]) if np.allclose(p.mean(axis=0)[:2],c)]
+        self.assertFalse(left)
     def test_one_sided_return(self):
         for sign in (-1,1):
             for width in (2.4,4.6):
