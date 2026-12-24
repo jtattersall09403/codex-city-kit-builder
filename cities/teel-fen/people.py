@@ -349,7 +349,7 @@ def giant(v):
     def more(F):
         F.hand(a, (1, 0, .1), -1, curl=.28, size=.26)
         F.hand(b, (-.3, .1, 1) if v else (-1, 0, .1), 1, curl=.28, size=.26)
-    return F.make(1300, .028, strands=5, more=more, thick=.030, roots=9, flare=.8)
+    return F.make(1100, .028, strands=5, more=more, thick=.030, roots=9, flare=.8)
 
 
 def child(v):

@@ -32,4 +32,4 @@ for x, y, _ in D["line"]:          # the even low light a room of the game has e
     S.lamp((x, y, 1.7), (.80, .84, .80), 34, .8, False)
 for n, (eye, aim, lens) in D["views"].items():
     if not want or n in want:
-        S.shoot(Path(out)/f"r_{n}.jpg", eye, aim, lens, size=(1800, 1130) if big else (760, 477), spp=64 if big else 10)
+        S.shoot(Path(out)/f"r_{n}.jpg", eye, aim, lens, size=(1280, 803) if big else (760, 477), spp=24 if big else 10)

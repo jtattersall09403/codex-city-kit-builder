@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-from stock import AMBER, HERE, SKIN, STRAND, Body, V, mesh, tube, unit
+from stock import AMBER, HERE, SKIN, STRAND, Body, V, close, mesh, tube, unit
 from chamber import Chamber  # noqa: I001
 from grown import sheet
 from hands import hand
@@ -143,7 +143,7 @@ def placed():
     # the scarred one, open, at the height of a person's own hands, beside the wall at the end
     out.append((8, END-3.1, .56, .10, 7, math.pi, (.25, 1.5), "scar.hand"))
     P.append((*skin(END-3.1, .56, .12), .34))
-    want = [32, 27, 23, 24, 24, 6, 13, 28, 10]
+    want = [32, 27, 23, 24, 23, 6, 13, 27, 10]
     wall = np.array([*p, .7])
     way = mid(np.linspace(.8, END-2, 90))
     # they come out of the wall in groups, and each group reaches one way: thirty groups, now on one side, now on the other, a few overhead
@@ -198,7 +198,8 @@ def unseen(P):
                 n += len(q[0])
                 rows[i] = tuple(np.asarray(a)[k] for a in q)
             rows[:] = [q for q in rows if len(q[0])]
-    print(f"{(~ok).sum()} faces that nobody can see are left out")
+    n = sum(close(P, line+(0, 0, d)) for d in (0, -.13))
+    print(f"{(~ok).sum()} faces that nobody can see are left out, {n} thin ones are closed from behind")
 
 
 def pieces():

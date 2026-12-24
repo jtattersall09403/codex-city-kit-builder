@@ -32,18 +32,20 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
         P, R = [w-d*back, w+d*palm*.10, w+d*palm*.95], [wrist*1.25, W*.60, W]
     else:
         P, R = [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W]
-    tube(M, P, R, around, mat, col, up=out, flat=max(thick, .46) if back else thick, tip=n > 0 and fused is None, round_=.25)
     k = lengths or [LENGTH[min(3, round(i*3/max(n-1, 1)))] for i in range(n)]
     r = min(.054*size, .92*W/max(n, 1)) if n else 0
     pads = []
-    if fused is not None:               # a mitten or a paddle: one mass for all the fingers
+    if fused is not None:               # a mitten or a paddle: one mass for all the fingers, and one tube with the palm
         a = curl*1.9
         q = [w+d*palm*.94]
         for j in range(segs):
             t = a*(j+.6)/segs
             q.append(q[-1]+(d*math.cos(t)+p*math.sin(t))*fused*size/segs)
-        tube(M, q, [W*.98, W*1.06, W*.62], around, mat, col, up=out, flat=thick*.85, round_=.4)
+        k = segs+1
+        tube(M, P[:-1]+q, np.r_[R[:-1], np.interp(np.arange(k), [0, max(1, k-2), k-1], [W, W*1.06, W*.66])], around, mat, col, up=out, flat=max(thick, .46) if back else thick, round_=.35)
         n = 0
+    else:
+        tube(M, P, R, around, mat, col, up=out, flat=max(thick, .46) if back else thick, tip=n > 0, round_=.25)
     for i in range(n):
         x = 0 if n == 1 else 1-2*i/(n-1)
         a = x*fan

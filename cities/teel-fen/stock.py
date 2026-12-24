@@ -27,3 +27,41 @@ def spin(a):
 def arrays(m):
     """All of a model's triangles."""
     return np.concatenate([r[0] for rows in m.parts.values() for r in rows])
+
+
+def double(T):
+    """Which faces have a second face three millimetres behind them that looks the other way."""
+    from scipy.spatial import cKDTree
+    T = np.asarray(T, float)
+    N = unit(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]))
+    out = np.zeros(len(T), bool)
+    C = T.mean(1)
+    for i, j in cKDTree(C).query_pairs(.0034):
+        if (N[i]*N[j]).sum() < -.98:
+            out[i] = out[j] = True
+    return out
+
+
+def close(P, eyes, where=None):
+    """A face whose back somebody can see gets a second face there, so nothing shows through. P: {key: model}; where: {key: [(x, y, turn, z), ...]}, at the middle when left out."""
+    from lite import faces
+    T, own = [], []
+    for k, m in P.items():
+        for x, y, a, z in (where or {}).get(k, [] if where else [(0, 0, 0, 0)]):
+            for mat, rows in m.parts.items():
+                for j, q in enumerate(rows):
+                    T.append(q[0] @ spin(a).T+(x, y, z))
+                    own += [(k, mat, j, i) for i in range(len(q[0]))]
+    todo = {}
+    T = np.concatenate(T)
+    twice = double(T)
+    for i in faces.backs(T, eyes):
+        k, mat, j, f = own[i]
+        if mat != MOSS and not twice[i]:
+            todo.setdefault((k, mat, j), set()).add(f)
+    for (k, mat, j), f in todo.items():
+        q, f = P[k].parts[mat][j], sorted(f)
+        t, uv, col, n = (np.asarray(a)[f][:, ::-1] for a in q)
+        g = unit(np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0]))
+        P[k].parts[mat].append((t+g[:, None]*.003, uv, col, -n))          # three millimetres behind the first, so neither ever lies in the other
+    return sum(len(f) for f in todo.values())

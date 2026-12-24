@@ -1,0 +1,63 @@
+# Teel-Fen: handover
+
+Everything here is on the branch `build/teel-fen`, pull request 13. Build from the newest commit of that branch.
+
+## Commands, from the root of the repository
+
+| Command | Seconds | What it writes |
+|---|---|---|
+| `python kits/root-and-sap/sheets.py cities/teel-fen/draft/maps` | 45 | the five painted sheets as pictures; once |
+| `python cities/teel-fen/plan.py` | 20 | `refs.jsonl`, `heights.json`, `LAND.npz` |
+| `python cities/teel-fen/doors.py` | 1 | `interactions.json` |
+| `python cities/teel-fen/build.py` | 45 | the models, `bases.json`, `lod/`, the game's sheets and `rooms/RoomOfHands` |
+| `python cities/teel-fen/walk.py` | 1 | `walk.json`, the way along the line |
+| `python cities/teel-fen/yards.py` | 10 | `spaces.json`, `spots.json`, `held.json`, `fires.json`, `reservations.json`, `outdoors/` |
+| `python cities/teel-fen/check.py` | 15 | nothing: it looks for faces seen from behind, and for things that stand in the walk |
+
+`NIFLY` is the folder of nifly, as `docs/handover.md` says. A model that has not changed is not made again. No image is baked.
+
+## What to expect
+
+| Thing | Count |
+|---|---|
+| Placements outside | 40, the last figure twice among them (one is switched off), and the gap in the slump |
+| Placements in the room of hands | 4, and the gap |
+| Models | 45, and 3 far models (beast, egg, mouth of the slump) |
+| Sheets | 5 pairs, in `Argonia/RootAndSap`: one at 2048, three at 1024, one at 512 with a glow |
+| Doors | 1 with its partner: `teel-fen/slump` and `teel-fen/hands/gap`. Neither has a leaf |
+| Rooms | 1: `RoomOfHands` |
+| Furnished outdoor spaces | 6: the egg, its lip, the mat by the tree, the creek, the north and south ends of the beast |
+| Spots | 42, each id of the brief among them |
+
+## Cost
+
+| What | Triangles | Limit | Draws |
+|---|---|---|---|
+| All of it, outside | 81,842 | 110,000 | 67 of 220 |
+| A figure, the heaviest | under 2,200 | 2,200 | 1 or 2 |
+| The last figure, and with her face | 3,626 and 4,332 | 4,500 | 2 |
+| The beast, and its far model | 8,429 and 1,130 | 9,000 | 1 |
+| The egg with its inside, and its far model | 3,855 and 421 | 5,000 | 3 |
+| The room of hands, 194 hands | 13,955 | 14,000 | 13 |
+
+## What our side sets
+
+- The tree with its pool, eggs and nests, at `tree.hist`. Two places are left free for them in `reservations.json`. The nearest thing of ours is more
+  than 6 metres from the tree's middle.
+- The last figure stands in `refs.jsonl` with `switch: figure.last`. `ARGTeelLastFaced` goes to the same spot, `figure.last.faced`.
+- The held body at `body.wall`, 0.45 metres under the two sockets, with 1.6 metres of clear floor before it.
+- Eight small held things at `hand.a` to `hand.h`. Each spot is the middle of the empty place in a shut hand; `out` is the way that the palm looks, and
+  `size` is the most room there is.
+- The straw hat, the scarf, the bowl and the spears have a spot each with `ours: held`, because no held piece was found by number for them.
+- The light from above in the room of hands is a `daylight` row with the foot of its beam; the beam itself is the game's own piece.
+- Ground cover: the marsh's own. The tufts in the pictures are for the pictures alone.
+
+## What differs from the record
+
+- The line has 34 figures and ends at x -60, y -6.5. The slump lies behind the twentieth figure from the tree, at x -5.6.
+- The three with their fire are in the hollow body between its first leg and its middle one, 171 metres or more from the tree, the mat and the egg. None of
+  them can be seen from there or from the end of the line, by rays against the real ground.
+
+## What is left
+
+See "Left at 90" in the [work log](../progress/WORKLOG.md).

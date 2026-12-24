@@ -42,7 +42,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
-| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 1: outpost-m6-m66 | being built |
+| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 1: outpost-m6-m66 | 81,842 triangles, 67 draws outside; 13,955 in the room of hands; the five sheets of its family and none of its own |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | 63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
@@ -71,8 +71,8 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Root and Sap (the Root-Roads) | mesh | none | field | none | nothing |
-| Teel-Fen | dds, mesh, nif, shade, show | none | none | weather | joinery (1); roofs (1) |
+| Root and Sap (the Root-Roads) | mesh | none | field | none | stone (1); openings (1) |
+| Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | none | none | none | none | nothing |
 | Tsonac, inside | none | none | none | none | nothing |

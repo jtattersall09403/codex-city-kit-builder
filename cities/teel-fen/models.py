@@ -1,11 +1,12 @@
 """Every model of Teel-Fen, made once and remembered: what has not changed in its own files is not made again."""
 import hashlib
+import math
 import pickle
 import sys
 
 import numpy as np
 
-from stock import HERE, MOSS, MUD, ROOT, SKIN, STRAND, mesh  # noqa: F401
+from stock import HERE, MOSS, MUD, ROOT, SKIN, STRAND, close, mesh  # noqa: F401
 
 MAPS = HERE/"draft"/"maps"
 FILES = dict(people=("stock", "hands", "people"), last=("stock", "hands", "people", "last"), beast=("stock", "beast"), egg=("stock", "egg"))
@@ -44,12 +45,34 @@ def pieces():
     return out
 
 
+def eyes(P, high=1.65, turn=0.):
+    """Where people stand to look: round every piece, in the egg and in the beast."""
+    import plan
+    out = []
+    for k, x, y, a, z, _ in plan.seated():
+        if k in P:
+            lo, hi = P[k].bounds()
+            r = max(1.6, float(np.hypot(*np.maximum(abs(lo), abs(hi))[:2]))+1.2)
+            for t in np.linspace(0, 2*math.pi, 8, endpoint=False)+turn:
+                e = np.array([x+r*math.cos(t), y+r*math.sin(t)])
+                out.append((*e, float(plan.ground(*e))+high))
+    hx, hy, _ = plan.HOUSE
+    for q in ((hx, hy), (hx+.8, hy+.6), (hx-.6, hy+.8), (-124.4, -8), (-124.4, -14), (-124.4, -20), (-127, -14), (-126, -18)):
+        out.append((*q, float(plan.ground(*q))+high))
+    return np.array(out)
+
+
 def finished():
     """The models with their corner shade, damp foot and moss in vertex colour, each shaded where it stands."""
     import plan
     from lite import shade, weather
     P = pieces()
     seat = plan.seated()
+    where = {}
+    for k, x, y, a, z, _ in seat:
+        where.setdefault(k, []).append((x, y, a, z))
+    n = sum(close(P, eyes(P, h, t), where) for h, t in ((1.65, 0.), (1.2, .39), (1.9, .2)))
+    print(n, "thin faces are closed from behind")
     place = {k: (x, y, a, z) for k, x, y, a, z, _ in seat}
     place["LastFaced"] = place["Last"]
     order = {k: i for i, (k, *_) in enumerate(plan.line())}
