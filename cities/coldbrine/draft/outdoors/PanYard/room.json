@@ -1,0 +1,112 @@
+{
+ "shell": "PanYard",
+ "title": "Before the pan-house",
+ "outdoors": true,
+ "about": "casks and sacks that wait for the cart",
+ "world": [
+  201733.8,
+  148121.7,
+  149.4
+ ],
+ "turn": -0.10472,
+ "operator": "the overseer",
+ "arrival": [
+  -2.4,
+  -1.7,
+  -0.04,
+  0.3
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -2.4,
+    -1.7,
+    -0.04,
+    0.3
+   ],
+   "arrival": [
+    -2.4,
+    -1.7,
+    -0.04,
+    0.3
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "load",
+   "position": [
+    -0.7,
+    0.7,
+    0.012,
+    0.0
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bags",
+   "position": [
+    1.7,
+    0.7,
+    0.019,
+    0.0
+   ],
+   "extent": [
+    1.6,
+    0.8,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -1.8,
+    0.0
+   ],
+   "hi": [
+    3.0,
+    2.0,
+    3.0
+   ],
+   "floor": 22.8,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [
+  {
+   "id": "barrow",
+   "want": "a wheelbarrow, empty, tipped on its nose",
+   "at": [
+    2.4,
+    -1.4,
+    -0.027
+   ],
+   "turn": 2.2,
+   "why": "put by"
+  }
+ ],
+ "built": {
+  "by": "Dunmer"
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "shell": "Shed",
+ "slot": "coldbrine/Shed",
+ "title": "The bunk shed",
+ "turn": 0,
+ "about": "a reed shed that locks from the outside; six sleep on its floor",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.2,
+   0.195,
+   0.175
+  ],
+  "down": [
+   0.14,
+   0.135,
+   0.12
+  ],
+  "sides": [
+   0.18,
+   0.175,
+   0.155
+  ]
+ },
+ "built": {
+  "for": "the overseer",
+  "by": "Dunmer",
+  "holder": "the overseer",
+  "sleeps": 6
+ },
+ "gives": {
+  "who": "the diggers",
+  "before": "a bar and a lock on the outside",
+  "use": "home",
+  "open": "never",
+  "lock": "average",
+  "gives": [
+   {
+    "kind": "quest",
+    "what": "six people who can be let out",
+    "new": true,
+    "at": [
+     "door-1"
+    ]
+   }
+  ],
+  "why": "cities/coldbrine/BRIEF.md",
+  "made": ""
+ },
+ "lives": [
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.1"
+  },
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.2"
+  },
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.3"
+  },
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.4"
+  },
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.5"
+  },
+  {
+   "who": "the diggers",
+   "use": "sleep",
+   "at": "digger.6"
+  }
+ ],
+ "operator": "the overseer",
+ "arrival": [
+  1.2,
+  -1.5,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "coldbrine/shed/in",
+   "base": "ARGCbShedDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "coldbrine/shed",
+   "position": [
+    1.2,
+    -2.53,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    1.2,
+    -1.5,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.15,
+    2.16
+   ],
+   "says": "out to the yard"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.2,
+   -2.5,
+   -0.2
+  ],
+  "hi": [
+   4.2,
+   2.5,
+   3.5
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.2,
+    -2.5,
+    0.0
+   ],
+   "hi": [
+    4.2,
+    2.5,
+    2.2
+   ],
+   "floor": 42.0,
+   "headroom": 2.2
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "shed_in": [
+   [
+    3.7,
+    -2.05,
+    1.75
+   ],
+   [
+    -2.4,
+    1.0,
+    0.7
+   ],
+   15
+  ],
+  "shed_door": [
+   [
+    -3.6,
+    0.0,
+    1.7
+   ],
+   [
+    1.8,
+    -1.9,
+    1.1
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "digger.1",
+   "role": "berth",
+   "position": [
+    -3.45,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "digger.2",
+   "role": "berth",
+   "position": [
+    -2.05,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "digger.3",
+   "role": "berth",
+   "position": [
+    -0.65,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "digger.4",
+   "role": "berth",
+   "position": [
+    0.75,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "digger.5",
+   "role": "berth",
+   "position": [
+    2.15,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "digger.6",
+   "role": "berth",
+   "position": [
+    3.45,
+    1.36,
+    0.04,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "water",
+   "role": "store",
+   "position": [
+    -3.8,
+    -2.08,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "corner",
+   "role": "store",
+   "position": [
+    3.78,
+    -2.05,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "lamp",
+   "role": "top",
+   "position": [
+    -0.35,
+    -2.08,
+    0.47,
+    0.0
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    0.3
+   ],
+   "built": true
+  },
+  {
+   "id": "seat",
+   "role": "seat",
+   "position": [
+    -2.4,
+    -2.08,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "digger.1",
+   "kind": "bed",
+   "at": [
+    -3.45,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  },
+  {
+   "id": "digger.2",
+   "kind": "bed",
+   "at": [
+    -2.05,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  },
+  {
+   "id": "digger.3",
+   "kind": "bed",
+   "at": [
+    -0.65,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  },
+  {
+   "id": "digger.4",
+   "kind": "bed",
+   "at": [
+    0.75,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  },
+  {
+   "id": "digger.5",
+   "kind": "bed",
+   "at": [
+    2.15,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  },
+  {
+   "id": "digger.6",
+   "kind": "bed",
+   "at": [
+    3.45,
+    1.36,
+    0.04
+   ],
+   "turn": 1.5708,
+   "for": "a digger's mat"
+  }
+ ],
+ "held": [
+  {
+   "id": "bucket",
+   "want": "a wooden bucket",
+   "at": [
+    -3.05,
+    -2.18,
+    0.0
+   ],
+   "turn": 0.2,
+   "why": "the night's"
+  },
+  {
+   "id": "doll",
+   "want": "a small figure of reed or bone",
+   "at": [
+    3.45,
+    2.32,
+    0.02
+   ],
+   "turn": 3.1416,
+   "why": "at the head of the sixth mat"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "lamp",
+   "kind": "candle",
+   "at": [
+    -0.35,
+    -2.08,
+    0.62
+   ],
+   "light": true,
+   "shadow": true,
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "chinks",
+   "at": [
+    -2.6,
+    -0.6,
+    1.9
+   ],
+   "radius": 7.0,
+   "strength": 0.37,
+   "colour": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "what comes through the reed"
+  }
+ ],
+ "mostLightsAtOneSpot": 5,
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "coldbrine/87f2380401232db3",
+   "mesh": "ARGCbShedInside",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Shed"
+  },
+  {
+   "id": "coldbrine/ebb6b5260d96d7fa",
+   "mesh": "ARGCbShedDoor",
+   "type": "DOOR",
+   "slot": "coldbrine/shed/in",
+   "position": [
+    124.25,
+    -177.1,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "coldbrine/Shed"
+  }
+ ],
+ "cost": {
+  "triangles": 6688,
+  "draws": 8,
+  "placed": 2,
+  "models": 2,
+  "solids": 10
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "shell": "WardensHouse",
+ "title": "The wardens' house",
+ "outdoors": true,
+ "about": "a room of reed and rope in the branches over the road: five mats, a clay hearth and one chest",
+ "world": [
+  204674.1,
+  147586.1,
+  560.0
+ ],
+ "turn": -0.84881,
+ "operator": "the wardens",
+ "arrival": [
+  3.4,
+  6.75,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    3.4,
+    6.75,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    3.4,
+    6.75,
+    0.0,
+    3.1416
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "cook",
+   "at": [
+    -2.9,
+    4.88,
+    0.13
+   ],
+   "width": 0.5,
+   "light": true,
+   "fixture": "ARGMgHearth"
+  },
+  {
+   "id": "lamp",
+   "kind": "lantern",
+   "at": [
+    1.0,
+    3.65,
+    1.65
+   ],
+   "light": true,
+   "fixture": "held: the hanging lantern"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "bed.1",
+   "position": [
+    -3.32,
+    1.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed.2",
+   "position": [
+    -1.14,
+    1.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed.3",
+   "position": [
+    1.04,
+    1.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed.4",
+   "position": [
+    0.1,
+    5.5,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed.free",
+   "position": [
+    3.86,
+    3.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "chest",
+   "position": [
+    2.68,
+    1.62,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.78,
+    0.56,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "hearth",
+   "id": "hearth",
+   "position": [
+    -2.9,
+    4.9,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.25,
+    1.1,
+    0.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "wood",
+   "position": [
+    -1.62,
+    5.62,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "larder",
+   "position": [
+    -4.05,
+    3.55,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar",
+   "position": [
+    2.0,
+    5.62,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    0.7
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.5,
+    1.15,
+    0.0
+   ],
+   "hi": [
+    4.5,
+    6.15,
+    2.3
+   ],
+   "floor": 45.0,
+   "headroom": 2.3
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the wardens",
+   "at": "hearth",
+   "side": "front",
+   "does": "minds the pot"
+  },
+  {
+   "who": "the wardens",
+   "spot": "bed.4",
+   "does": "sleeps by day"
+  }
+ ],
+ "held": [
+  {
+   "id": "pot",
+   "want": "an iron cooking pot with a lid, standing",
+   "at": [
+    -2.9,
+    4.9,
+    0.34
+   ],
+   "turn": 0.3,
+   "why": "the stew pot, on the clay",
+   "spot": "cook.pot"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "at": [
+    1.0,
+    3.65,
+    1.35
+   ],
+   "turn": 0.4,
+   "why": "tied to the pole over the middle, on a cord: seen from the road at night"
+  },
+  {
+   "id": "spears",
+   "want": "three spears, leaning",
+   "at": [
+    4.32,
+    5.72,
+    0.0
+   ],
+   "turn": 2.4,
+   "why": "in the corner by the stair"
+  },
+  {
+   "id": "cloaks",
+   "want": "a wet cloak, hung",
+   "at": [
+    -1.5,
+    5.98,
+    1.75
+   ],
+   "turn": 3.1416,
+   "why": "on the post by the fire, drying"
+  },
+  {
+   "id": "cards",
+   "want": "bone dice in a bowl",
+   "at": [
+    -1.75,
+    3.9,
+    0.0
+   ],
+   "turn": 0.2,
+   "why": "on the floor by the fire"
+  }
+ ],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "shell": "HutFront",
+ "title": "By the hut",
+ "outdoors": true,
+ "about": "the overseer's own wood and water",
+ "world": [
+  201973.6,
+  147792.0,
+  137.3
+ ],
+ "turn": 0.13963,
+ "operator": "the overseer",
+ "arrival": [
+  -1.2,
+  0.9,
+  0.075,
+  -1.9
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -1.2,
+    0.9,
+    0.075,
+    -1.9
+   ],
+   "arrival": [
+    -1.2,
+    0.9,
+    0.075,
+    -1.9
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "wood",
+   "position": [
+    0.9,
+    -1.32,
+    -0.1,
+    0.0
+   ],
+   "extent": [
+    1.1,
+    0.6,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.6,
+    -1.75,
+    0.0
+   ],
+   "hi": [
+    2.4,
+    1.4,
+    3.0
+   ],
+   "floor": 12.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [],
+ "built": {
+  "by": "Dunmer"
+ }
+}

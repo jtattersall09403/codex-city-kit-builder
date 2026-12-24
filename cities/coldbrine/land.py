@@ -249,6 +249,9 @@ def cut(Z):
     want = np.interp(t, [0, 8/20, 1], way[:, 2])
     k = 1-smooth((f-1.7)/1.7)
     Z = np.where(k > 0, np.minimum(Z, Z*(1-k)+want*k), Z)
+    # the warden's ground beside the open bar, trodden level at the foot of the rock
+    p = hedge(GAP-3.7, 13.9)
+    Z = _pad(Z, p[0], p[1], HTURN+math.pi, 3.3, 3.4, 1.62, 1.3)
     # the ditch under the hedge, flat from water to water, its ends ramped to be waded
     s, u = hedge_su(X, Y)
     k = 1-smooth((np.abs(u)-1.7)/(BANK-1.7))

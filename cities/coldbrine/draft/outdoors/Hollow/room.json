@@ -1,0 +1,102 @@
+{
+ "shell": "Hollow",
+ "title": "The hollow",
+ "outdoors": true,
+ "about": "a mouth in the slope under the last pan, a pool of brine with a white rim, and a hole at its back",
+ "world": [
+  199238.0,
+  149416.4,
+  73.5
+ ],
+ "turn": -3.52557,
+ "operator": "Neeja",
+ "arrival": [
+  4.4,
+  0.6,
+  -0.083,
+  1.5708
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    4.4,
+    0.6,
+    -0.083,
+    1.5708
+   ],
+   "arrival": [
+    4.4,
+    0.6,
+    -0.083,
+    1.5708
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "bag",
+   "position": [
+    1.9,
+    2.1,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.7
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "hi": [
+    4.6,
+    3.0,
+    3.0
+   ],
+   "floor": 45.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Neeja",
+   "spot": "npc.neeja",
+   "does": "waits"
+  }
+ ],
+ "held": [
+  {
+   "id": "shell",
+   "want": "a broken mudcrab shell",
+   "at": [
+    4.6,
+    -1.9,
+    -0.079
+   ],
+   "turn": 0.8,
+   "why": "cast, and rolled out of the way"
+  }
+ ],
+ "built": {
+  "by": "water"
+ }
+}

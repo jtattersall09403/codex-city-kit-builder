@@ -19,7 +19,7 @@ AMBIENT = ((.13, .15, .17), (.075, .078, .080), (.105, .115, .125))
 
 def models():
     """Every piece, and the lamps' places; made again only when a source has changed."""
-    sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in ("mine", "salt", "stock", "yard"))).hexdigest()
+    sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in ("mine", "mine_solid", "salt", "stock", "yard"))).hexdigest()
     f = HERE/"draft"/"maps"/"mine.pkl"
     if f.exists():
         s, q = pickle.loads(f.read_bytes())

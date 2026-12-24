@@ -561,6 +561,21 @@ def at(x, y, z=None):
     return land.hedge(G-x, y, ground(x, y) if z is None else z)
 
 
+# where each lies, in this frame: the middle of the mat and the way it faces; the head is on its right hand
+BEDS = dict([("bed.1", (-3.32, 1.80, 0.)), ("bed.2", (-1.14, 1.80, 0.)), ("bed.3", (1.04, 1.80, 0.)), ("bed.4", (.10, 5.50, math.pi)), ("bed.free", (3.86, 3.60, math.pi/2))])
+CHEST = (2.68, 1.62, 0.)
+SUNK = (3.3, -.62)                 # the small box, among the roots at the rope's foot
+
+
+def spots():
+    q = lambda x, y, z: at(x, y, z)
+    out = [(k, "bed", q(x, y, FLOOR), q(x-math.sin(a), y+math.cos(a), FLOOR), "a mat for a traveller" if k == "bed.free" else "a warden's mat") for k, (x, y, a) in BEDS.items()]
+    out += [("report.chest", "container", q(*CHEST[:2], FLOOR), q(CHEST[0], 4., FLOOR), "against the back wall: a chest that a player opens or picks"),
+            ("cook.pot", "thing", q(*HEARTH, FLOOR+.12), q(HEARTH[0], 1., FLOOR), "the stew pot on the clay hearth, away from the mats"),
+            ("bribe.box", "container", q(*SUNK, -1.02), q(SUNK[0], 3., -1.), "a small box sunk among the roots at the rope's foot, under water")]
+    return out
+
+
 if __name__ == "__main__":
     for k, m in pieces().items():
         print(k, m.count, {q: sum(len(r[0]) for r in v) for q, v in m.parts.items()}, m.bounds())

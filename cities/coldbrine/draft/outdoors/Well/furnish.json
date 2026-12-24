@@ -1,0 +1,6 @@
+{"room": "Well", "kind": "ring", "about": "the old stone well over the first pan, and its trough", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar"}, "user": "the diggers", "why": "sweet water, for whoever works this end: the well's is not to be drunk", "pose": [2.0, 1.2, 0.328, 4.7124], "form": "ware:StoreJar"},
+  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"at": "jar", "side": "right", "gap": 0.12}, "user": "the diggers", "why": "clay and moss, to stop the walls with", "pose": [2.0, 0.606, 0.328, 4.7124], "form": "King of the Murkmire.esp:08EADD"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "round the well, and the way down along the first wall"}]}

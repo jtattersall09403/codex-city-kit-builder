@@ -594,6 +594,12 @@ def pieces():
     M = out["MineNest"] = mesh.Mesh()
     nest(M, g)
     import yard
+    import mine_solid
+    H, B = mine_solid.blocks()
+    for c, put in [*((np.mean(h, 0), ("hulls", h)) for h in H), *((b[:3], ("boxes", list(map(float, b)))) for b in B)]:
+        side = (c[0]+10.6)*math.cos(.72)-(c[1]-6.6)*math.sin(.72) > 0 if c[1] > 2. else c[0] > -12.
+        n = "MinePool" if side else "MineBurrow" if c[1] < (8.5 if c[0] > -26. else 12.6) else "MineGalleries"
+        getattr(out[n], put[0]).append(np.asarray(put[1], float) if put[0] == "hulls" else put[1])
     out["GalleryDoor"] = yard.leaf(1.18, 2.18, TARRED, seed=9)
     return out
 

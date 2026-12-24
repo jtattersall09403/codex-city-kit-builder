@@ -1,0 +1,1378 @@
+{
+ "shell": "Mine",
+ "slot": "coldbrine/Mine",
+ "title": "Coldbrine Mine",
+ "turn": 0,
+ "about": "a cut stair down to a black pool under a shaft of day, and galleries in clear grey salt",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.13,
+   0.15,
+   0.17
+  ],
+  "down": [
+   0.075,
+   0.078,
+   0.08
+  ],
+  "sides": [
+   0.105,
+   0.115,
+   0.125
+  ]
+ },
+ "built": {
+  "for": "the overseer",
+  "by": "Dunmer",
+  "holder": "the overseer",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "before": "a stair that anybody may go down",
+  "use": "works",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the sealed chest",
+    "new": true,
+    "at": [
+     "chest"
+    ]
+   },
+   {
+    "kind": "ore",
+    "what": "iron in two places",
+    "new": false,
+    "at": [
+     "ore-1",
+     "ore-2"
+    ]
+   }
+  ],
+  "why": "cities/coldbrine/BRIEF.md",
+  "made": ""
+ },
+ "lives": [],
+ "operator": "the overseer",
+ "arrival": [
+  16.5,
+  -5.75,
+  8.999,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "coldbrine/mine/shaft",
+   "base": "ARGCbDark",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "coldbrine/headframe",
+   "position": [
+    16.5,
+    -4.5,
+    9.0,
+    3.1416
+   ],
+   "arrival": [
+    16.5,
+    -5.75,
+    8.999,
+    3.1416
+   ],
+   "clear": [
+    2.0,
+    2.3
+   ],
+   "says": "up to the yard"
+  },
+  {
+   "slot": "coldbrine/mine/older",
+   "base": "ARGCbDark",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "coldbrine/older-shaft",
+   "position": [
+    -47.55,
+    33.6,
+    3.0,
+    4.7124
+   ],
+   "arrival": [
+    -46.3,
+    33.6,
+    3.01,
+    4.7124
+   ],
+   "clear": [
+    2.0,
+    2.3
+   ],
+   "says": "out to the hill"
+  },
+  {
+   "slot": "coldbrine/mine/hole",
+   "base": "ARGCbDark",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "coldbrine/hollow",
+   "position": [
+    -44.139,
+    -0.824,
+    0.68,
+    5.0124
+   ],
+   "arrival": [
+    -42.945,
+    -0.454,
+    0.645,
+    5.0124
+   ],
+   "clear": [
+    2.0,
+    2.5
+   ],
+   "says": "out to the hollow"
+  },
+  {
+   "slot": "coldbrine/mine/gallery",
+   "base": "ARGCbGalleryDoor",
+   "kind": "swing",
+   "leaves": 1,
+   "partner": "",
+   "position": [
+    -26.75,
+    1.75,
+    0.39,
+    -1.8767
+   ],
+   "arrival": [
+    -25.606,
+    1.389,
+    0.389,
+    -1.8767
+   ],
+   "clear": [
+    1.18,
+    2.18
+   ],
+   "says": "the walled gallery"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -48.5,
+   -18.6,
+   -2.7
+  ],
+  "hi": [
+   19.6,
+   37.0,
+   13.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.2,
+    -7.5,
+    0.4
+   ],
+   "hi": [
+    -6.6,
+    7.5,
+    3.0
+   ],
+   "floor": 30.0,
+   "headroom": 3.0
+  },
+  {
+   "zone": "F",
+   "lo": [
+    -19.700000000000003,
+    18.900000000000002,
+    0.55
+   ],
+   "hi": [
+    -13.500000000000002,
+    22.200000000000003,
+    3.0
+   ],
+   "floor": 20.0,
+   "headroom": 3.0
+  },
+  {
+   "zone": "N",
+   "lo": [
+    -26.2,
+    -3.6,
+    0.38
+   ],
+   "hi": [
+    -15.8,
+    4.6,
+    3.2
+   ],
+   "floor": 85.0,
+   "headroom": 2.8
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -35.4,
+    2.2,
+    0.4
+   ],
+   "hi": [
+    -28.8,
+    8.0,
+    2.9
+   ],
+   "floor": 36.0,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "pool": [
+   [
+    -7.6,
+    -3.6,
+    2.15
+   ],
+   [
+    3.2,
+    1.6,
+    2.6
+   ],
+   16
+  ],
+  "window": [
+   [
+    -5.6,
+    -11.7,
+    4.4
+   ],
+   [
+    -1.0,
+    0.0,
+    1.8
+   ],
+   18
+  ],
+  "stair": [
+   [
+    9.6,
+    -13.6,
+    7.2
+   ],
+   [
+    15.8,
+    -8.6,
+    9.6
+   ],
+   18
+  ],
+  "stair2": [
+   [
+    6.8,
+    -15.0,
+    7.3
+   ],
+   [
+    -3.0,
+    -14.0,
+    3.6
+   ],
+   18
+  ],
+  "ledge": [
+   [
+    -7.6,
+    3.0,
+    2.1
+   ],
+   [
+    2.0,
+    -3.2,
+    2.2
+   ],
+   16
+  ],
+  "gallery": [
+   [
+    -9.0,
+    5.1,
+    2.1
+   ],
+   [
+    -17.5,
+    12.0,
+    1.6
+   ],
+   18
+  ],
+  "face": [
+   [
+    -18.8,
+    19.2,
+    2.2
+   ],
+   [
+    -14.8,
+    22.8,
+    1.5
+   ],
+   16
+  ],
+  "older": [
+   [
+    -33.4,
+    23.6,
+    2.9
+   ],
+   [
+    -37.4,
+    30.4,
+    3.6
+   ],
+   15
+  ],
+  "older2": [
+   [
+    -39.2,
+    31.4,
+    4.7
+   ],
+   [
+    -34.0,
+    24.6,
+    2.2
+   ],
+   15
+  ],
+  "lair": [
+   [
+    -29.5,
+    7.8,
+    2.0
+   ],
+   [
+    -33.2,
+    3.4,
+    1.0
+   ],
+   15
+  ],
+  "burrow": [
+   [
+    -43.0,
+    -0.4,
+    2.2
+   ],
+   [
+    -34.0,
+    3.6,
+    1.6
+   ],
+   18
+  ],
+  "wall": [
+   [
+    -30.4,
+    3.2,
+    1.9
+   ],
+   [
+    -26.6,
+    1.8,
+    1.6
+   ],
+   17
+  ],
+  "nine": [
+   [
+    -25.7,
+    0.9,
+    2.0
+   ],
+   [
+    -17.0,
+    1.6,
+    1.3
+   ],
+   15
+  ],
+  "chest": [
+   [
+    -19.5,
+    -0.8,
+    2.1
+   ],
+   [
+    -25.8,
+    3.6,
+    1.2
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -16.35,
+    -0.9,
+    0.402,
+    1.5708
+   ],
+   "extent": [
+    1.15,
+    0.65,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "landing",
+   "role": "store",
+   "position": [
+    -7.4,
+    0.8,
+    0.464,
+    -1.5708
+   ],
+   "extent": [
+    1.4,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "bench",
+   "role": "store",
+   "position": [
+    -18.2,
+    18.7,
+    0.602,
+    0.0
+   ],
+   "extent": [
+    1.3,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "seat",
+   "role": "seat",
+   "position": [
+    -17.5,
+    19.4,
+    0.603,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "cart",
+   "role": "store",
+   "position": [
+    -16.3,
+    20.1,
+    0.6,
+    0.2
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.8
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "crab.lair",
+   "kind": "beast",
+   "at": [
+    -32.0,
+    5.3,
+    0.42
+   ],
+   "turn": 2.2,
+   "for": "the giant mudcrab lies here"
+  },
+  {
+   "id": "bones.father",
+   "kind": "thing",
+   "at": [
+    -34.7,
+    7.1,
+    0.55
+   ],
+   "turn": 0.0,
+   "for": "at the lair's edge: a sack of bones"
+  },
+  {
+   "id": "gallery.door",
+   "kind": "door",
+   "at": [
+    -26.75,
+    1.75,
+    0.4
+   ],
+   "turn": -1.8767,
+   "for": "the walled gallery's own door, locked"
+  },
+  {
+   "id": "gallery.floor",
+   "kind": "area",
+   "at": [
+    -21.0,
+    0.4,
+    0.38
+   ],
+   "turn": 1.5708,
+   "for": "clear, 8 by 8 metres: the dead get up here"
+  },
+  {
+   "id": "gallery.chest",
+   "kind": "container",
+   "at": [
+    -16.35,
+    -0.9,
+    0.38
+   ],
+   "turn": 1.5708,
+   "for": "the sealed chest, at the gallery's end"
+  },
+  {
+   "id": "satchel",
+   "kind": "container",
+   "at": [
+    -17.3,
+    3.2,
+    0.4
+   ],
+   "turn": 2.4,
+   "for": "a dead man's satchel, by the sixth of the nine"
+  },
+  {
+   "id": "works.5",
+   "kind": "work",
+   "at": [
+    -4.0,
+    -2.2,
+    0.52
+   ],
+   "turn": -1.1,
+   "for": "fills buckets on the landing under the shaft"
+  },
+  {
+   "id": "works.6",
+   "kind": "work",
+   "at": [
+    -16.5,
+    21.5,
+    0.56
+   ],
+   "turn": -0.3,
+   "for": "cuts salt at the working face"
+  }
+ ],
+ "held": [
+  {
+   "id": "nine-1",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -25.6,
+    5.0,
+    0.634
+   ],
+   "turn": 0.3,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-2",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -23.6,
+    5.35,
+    1.069
+   ],
+   "turn": 2.7,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-3",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -21.3,
+    5.0,
+    1.024
+   ],
+   "turn": 0.1,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-4",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -19.4,
+    5.3,
+    1.223
+   ],
+   "turn": 1.3,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-5",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -17.4,
+    4.6,
+    0.511
+   ],
+   "turn": 2.2,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-6",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -16.4,
+    2.6,
+    0.443
+   ],
+   "turn": 1.7,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-7",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -25.2,
+    -3.2,
+    0.442
+   ],
+   "turn": 3.0,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-8",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -22.0,
+    -3.35,
+    0.442
+   ],
+   "turn": 0.1,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "nine-9",
+   "want": "a skeleton, whole, lying (Skyrim's own lying bones; the dead of the quest get up from here)",
+   "at": [
+    -19.0,
+    -3.3,
+    0.442
+   ],
+   "turn": 2.9,
+   "why": "one of the nine, where the roof caught them",
+   "spot": "gallery.floor"
+  },
+  {
+   "id": "ore-1",
+   "want": "an iron ore vein, on a wall",
+   "at": [
+    -27.6,
+    16.35,
+    1.815
+   ],
+   "turn": 2.9,
+   "why": "in the north wall where the gallery bends"
+  },
+  {
+   "id": "ore-2",
+   "want": "an iron ore vein, on a wall",
+   "at": [
+    -39.6,
+    24.6,
+    3.52
+   ],
+   "turn": 1.0,
+   "why": "in the older shaft's side"
+  },
+  {
+   "id": "satchel",
+   "want": "a satchel or knapsack that opens",
+   "at": [
+    -17.3,
+    3.2,
+    0.4
+   ],
+   "turn": 2.4,
+   "why": "a dead man's",
+   "spot": "satchel"
+  },
+  {
+   "id": "father",
+   "want": "a sack of bones",
+   "at": [
+    -34.7,
+    7.1,
+    0.55
+   ],
+   "turn": 0.0,
+   "why": "at the lair's edge",
+   "spot": "bones.father"
+  },
+  {
+   "id": "shell",
+   "want": "broken mudcrab shell and claws",
+   "at": [
+    -30.0,
+    7.9,
+    0.504
+   ],
+   "turn": 0.8,
+   "why": "what it has cast"
+  },
+  {
+   "id": "shell-2",
+   "want": "broken mudcrab shell and claws",
+   "at": [
+    -34.6,
+    3.2,
+    0.439
+   ],
+   "turn": 2.8,
+   "why": "the same"
+  },
+  {
+   "id": "bucket-1",
+   "want": "an iron-bound wooden bucket",
+   "at": [
+    -4.9,
+    -1.9,
+    0.53
+   ],
+   "turn": 0.3,
+   "why": "full"
+  },
+  {
+   "id": "bucket-2",
+   "want": "an iron-bound wooden bucket",
+   "at": [
+    -4.5,
+    -1.5,
+    0.53
+   ],
+   "turn": 1.9,
+   "why": "empty"
+  },
+  {
+   "id": "pick-1",
+   "want": "a pickaxe, leaning",
+   "at": [
+    -16.2,
+    18.95,
+    0.603
+   ],
+   "turn": 3.1416,
+   "why": "by the way in"
+  },
+  {
+   "id": "barrow",
+   "want": "a wheelbarrow",
+   "at": [
+    -18.0,
+    16.4,
+    0.608
+   ],
+   "turn": 0.3,
+   "why": "half full, on its way back"
+  },
+  {
+   "id": "shackle",
+   "want": "a shackle on a short chain",
+   "at": [
+    -19.9,
+    5.6,
+    0.759
+   ],
+   "turn": 0.9,
+   "why": "on the fourth's ankle: he was never let off it"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "lamp-1",
+   "kind": "candle",
+   "at": [
+    -1.782,
+    -2.97,
+    0.7
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-2",
+   "kind": "candle",
+   "at": [
+    -7.209,
+    -3.341,
+    0.7
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-3",
+   "kind": "candle",
+   "at": [
+    -9.9,
+    7.75,
+    2.2
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-4",
+   "kind": "candle",
+   "at": [
+    -18.9,
+    11.35,
+    2.1
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-5",
+   "kind": "candle",
+   "at": [
+    -24.0,
+    12.75,
+    2.15
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-6",
+   "kind": "candle",
+   "at": [
+    15.2,
+    -7.4,
+    10.85
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-7",
+   "kind": "candle",
+   "at": [
+    8.6,
+    -16.35,
+    7.25
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-8",
+   "kind": "candle",
+   "at": [
+    2.4,
+    -15.9,
+    6.05
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-9",
+   "kind": "candle",
+   "at": [
+    -5.9,
+    -12.9,
+    4.35
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-10",
+   "kind": "candle",
+   "at": [
+    -14.7,
+    22.35,
+    0.73
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-11",
+   "kind": "candle",
+   "at": [
+    -19.2,
+    21.25,
+    1.09
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "shaft-day",
+   "at": [
+    1.5,
+    0.0,
+    13.4
+   ],
+   "radius": 16.0,
+   "strength": 140.0,
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the day that falls down the main shaft"
+  },
+  {
+   "kind": "glow",
+   "id": "pool-light",
+   "at": [
+    1.5,
+    0.0,
+    0.9
+   ],
+   "radius": 11.0,
+   "strength": 3.67,
+   "colour": [
+    0.66,
+    0.84,
+    0.95
+   ],
+   "shadow": false,
+   "fixture": "the day thrown up by the black water"
+  },
+  {
+   "kind": "daylight",
+   "id": "stair-day",
+   "at": [
+    16.5,
+    -5.3,
+    10.6
+   ],
+   "radius": 7.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day at the head of the stair"
+  },
+  {
+   "kind": "daylight",
+   "id": "older-day",
+   "at": [
+    -46.4,
+    33.6,
+    4.6
+   ],
+   "radius": 8.0,
+   "strength": 1.1,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day at the older shaft's mouth"
+  },
+  {
+   "kind": "daylight",
+   "id": "older-top",
+   "at": [
+    -36.0,
+    27.6,
+    8.4
+   ],
+   "radius": 9.0,
+   "strength": 3.0,
+   "colour": [
+    0.72,
+    0.84,
+    0.95
+   ],
+   "shadow": true,
+   "fixture": "a crack of day over the fallen shaft"
+  },
+  {
+   "kind": "daylight",
+   "id": "hole-day",
+   "at": [
+    -43.0,
+    -0.4,
+    1.9
+   ],
+   "radius": 7.0,
+   "strength": 0.37,
+   "colour": [
+    0.76,
+    0.92,
+    0.92
+   ],
+   "shadow": false,
+   "fixture": "the day at the crab's hole"
+  },
+  {
+   "kind": "glow",
+   "id": "lair-glint",
+   "at": [
+    -32.0,
+    5.4,
+    2.5
+   ],
+   "radius": 6.0,
+   "strength": 0.7,
+   "colour": [
+    0.66,
+    0.86,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "what the clear salt lets through"
+  },
+  {
+   "kind": "glow",
+   "id": "nine",
+   "at": [
+    -21.0,
+    0.8,
+    3.2
+   ],
+   "radius": 8.5,
+   "strength": 1.4,
+   "colour": [
+    0.7,
+    0.86,
+    0.95
+   ],
+   "shadow": false,
+   "fixture": "what the clear salt lets through"
+  }
+ ],
+ "mostLightsAtOneSpot": 5,
+ "people": [
+  {
+   "who": "the diggers",
+   "spot": "works.5",
+   "does": "fills buckets under the shaft"
+  },
+  {
+   "who": "the diggers",
+   "spot": "works.6",
+   "does": "cuts salt"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "coldbrine/904dab492cdc44c7",
+   "mesh": "ARGCbMinePool",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/290d68f7138c3489",
+   "mesh": "ARGCbMineGalleries",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/66ce3cf13ad2f91e",
+   "mesh": "ARGCbMineBurrow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/cdc56e6374e5420d",
+   "mesh": "ARGCbMineCrust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/94d17187bc8c64d0",
+   "mesh": "ARGCbMineStair",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/69589b3fae85a925",
+   "mesh": "ARGCbMineLanding",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/3864f1ea07f17698",
+   "mesh": "ARGCbMineShaft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/e35d28fc36f242de",
+   "mesh": "ARGCbMineTimber",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/6be2d632eaadf942",
+   "mesh": "ARGCbMineBroken",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/3a8935da594d6a20",
+   "mesh": "ARGCbMineFace",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/23437e7ddab8b4f6",
+   "mesh": "ARGCbMineWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/58ae9850428654a3",
+   "mesh": "ARGCbMineNine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/737630632c5b6106",
+   "mesh": "ARGCbMineNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/c4772fb5419557a7",
+   "mesh": "ARGCbGalleryDoor",
+   "type": "DOOR",
+   "slot": "coldbrine/mine/gallery",
+   "position": [
+    -1870.743,
+    165.256,
+    27.3
+   ],
+   "yaw": 1.87668,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/0861075a51f198e1",
+   "mesh": "ARGCbDark",
+   "type": "DOOR",
+   "slot": "coldbrine/mine/shaft",
+   "position": [
+    1155.0,
+    -315.0,
+    630.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/1f29b2a57db0839a",
+   "mesh": "ARGCbDark",
+   "type": "DOOR",
+   "slot": "coldbrine/mine/older",
+   "position": [
+    -3328.5,
+    2352.0,
+    210.0
+   ],
+   "yaw": -4.7124,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/81043a3a0b453f87",
+   "mesh": "ARGCbDark",
+   "type": "DOOR",
+   "slot": "coldbrine/mine/hole",
+   "position": [
+    -3089.73,
+    -57.68,
+    47.6
+   ],
+   "yaw": -5.0124,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  }
+ ],
+ "cost": {
+  "triangles": 119929,
+  "draws": 33,
+  "placed": 17,
+  "models": 14,
+  "solids": 2422
+ },
+ "water": 0.0,
+ "water_says": "one level water at z 0 in the round chamber, black and quite calm, 2 metres deep; its bed is ours. It stands at -9.8 to 9.8 in x and y",
+ "fog": {
+  "says": "a thin damp haze that shows the shaft of day over the pool",
+  "near": 6.0,
+  "far": 45.0,
+  "most": 0.35,
+  "colour": [
+   0.3,
+   0.36,
+   0.4
+  ]
+ }
+}
