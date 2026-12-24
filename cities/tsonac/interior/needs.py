@@ -25,7 +25,7 @@ NEEDS = dict(
     MasonEast={'rival-masons': ['work', 'eat', 'survey-slab']},
 )
 BEDS = dict(
-    TreeMindersHall=['akeeta-sul', 'pupil'], DreamLodgings=['*dream-visitor'] * 3, ElderWest=['elders', '*kin of the elder'], ElderEast=['elders', 'elders'],
+    TreeMindersHall=['akeeta-sul', 'pupil'], DreamLodgings=[*['*dream-visitor'] * 3, '*a stranger'], ElderWest=['elders', '*kin of the elder'], ElderEast=['elders', 'elders'],
     HighWatch=['watch', 'watch'], LowWatch=['watch', 'watch'], MasonWest=['masons', 'masons'], MasonEast=['masons', '*children of the masons'], QuarryHouse=['quarry-crew'] * 4,
     QuarryBunks=[*['quarry-crew'] * 4, '*lodger'], GamMeeshHouse=['gam-meesh', '*kin of Gam-Meesh'], HuntersHouse=['hunters'] * 3, Wheelwright=['wheelwright'],
     RaftStore=['raft-master', 'worm-caller'], CaravanHouse=['caravan-owners', 'caravan-owners', 'guard-widow', 'guard-widow'],

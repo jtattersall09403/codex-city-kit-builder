@@ -55,7 +55,7 @@ def sap_seller():
     return dict(things=[
         t('bed-seller', 'sleeping pallet', 'bed', {'fills': 'berth-1'}, 'nearest the still room, to hear the fire', user=me, serves=ap, must=True),
         t('bed-kin', 'sleeping pallet', 'bed', {'fills': 'berth-2'}, 'behind the reed screen', user='kin of the sap-seller', must=True),
-        t('trade-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:A', 'along': .12}, 'behind the counter, where a buyer cannot reach', owner=me, contents='stock', lock=0, serves=ap, must=True),
+        t('trade-chest', 'household chest', 'container', {'against': 'w', 'in': 'zone:A', 'along': .12}, 'behind the counter, where a buyer cannot reach', owner=me, contents='stock', lock=2, serves=ap, must=True),
         t('brew-table', 'small table', 'table', {'against': 's', 'in': 'zone:B', 'along': .30}, 'faces the opening, so a buyer sees the work', user=me, serves=ap, must=True),
         t('alchemy', 'alchemy set', 'station', {'on': 'ledge-1', 'where': [.62, .5]}, 'a visitor may use it without passing the counter', user=me, serves=ap, must=True),
         t('still', 'still', 'dressing', {'on': 'ledge-1', 'where': [.25, .5]}, 'the second still, cooling on the ledge', user=me, serves=ap),
@@ -87,15 +87,15 @@ def sap_seller():
         t('star', 'woven star', 'dressing', {'hung': 'w', 'in': 'zone:C', 'along': .30, 'height': 1.75}, 'over the beds, as in every home here'),
         t('home-shelf', 'wall shelf', 'store', {'hung': 'e', 'in': 'zone:C', 'along': .5, 'height': 1.55}, 'cups, a comb and a lamp', user=kin),
         t('home-pegs', 'cloak pegs', 'dressing', {'hung': 'n', 'in': 'zone:C', 'along': .5, 'height': 1.55}, 'dry clothes for the morning'),
-        goods('draughts', 'counter-1', 'for sale', me, 'some', 'draughts and resin for sale'),
+        goods('draughts', 'counter-1', 'for sale', me, 'some', 'bottles and jars for sale'),
         goods('essences', 'small-jars', 'for sale', me, 'full', 'essences by the thimble'),
         goods('brewing', 'brew-table', 'tools', me, 'some', 'the batch in hand'),
         goods('own-things', 'home-shelf', 'household', kin, 'some', 'what the two of them own'),
         goods('ledger', 'trade-chest', 'papers', me, 'few', 'who owes for what'),
-        goods('folded', 'home-chest', 'household', kin, 'few', 'cloth folded on the lid'),
+        goods('folded', 'home-chest', 'household', kin, 'few', 'a coat folded on the lid'),
         goods('stock', 'shelf-1', 'for sale', me, 'full', 'bottles against the light by the door'),
         goods('finished', 'ware', 'for sale', me, 'full', 'larger jars of draught'),
-        goods('makings', 'ledge-1', 'tools', me, 'some', 'knives, bowls and strainers'),
+        goods('makings', 'ledge-1', 'tools', me, 'some', 'knives, bowls and a scoop'),
         goods('meal', 'table', 'kitchen', kin, 'few', 'the last meal')],
         left_free=[dict(id='before-counter', at='counter-1', why='three buyers stand here at the morning rush')])
 
@@ -119,7 +119,7 @@ def elder_west():
         t('papers', 'open shelf', 'store', {'corner': 'sw', 'in': 'zone:B', 'back': 'w'}, 'forty years of judgements', user=me, must=True),
         t('scrolls', 'scroll chest', 'store', {'against': 'w', 'in': 'zone:B', 'beside': 'papers', 'to': 'right'}, 'the oldest papers, kept closed', user=me),
         t('writing-seat', 'stool', 'seat', {'at': 'ledge-3', 'side': 'front', 'gap': .10, 'slide': .5}, 'the ledge is the desk, with the light on it', user=me, must=True),
-        t('chest', 'household chest', 'container', {'against': 's', 'in': 'store', 'along': 'middle'}, 'clothes, money and the good cloth', owner=kin, contents='household', lock=0, must=True),
+        t('chest', 'household chest', 'container', {'against': 's', 'in': 'store', 'along': 'middle'}, 'the toll money for the wardens, under the good cloth', owner=me, contents='stock', lock=3, must=True),
         t('star', 'woven star', 'dressing', {'hung': 'w', 'in': 'zone:C', 'along': 'right', 'height': 1.75}, 'over the elder\'s head at night'),
         t('mat-kin', 'rush rug', 'dressing', {'at': 'berth-3', 'side': 'front', 'gap': .02}, 'one mat between the two beds'),
         t('caller-pegs', 'cloak pegs', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .5, 'height': 1.55}, 'wet cloaks come off by the door'),
@@ -130,10 +130,10 @@ def elder_west():
         goods('meal', 'table', 'kitchen', kin, 'some', 'bowls for the next meal'),
         goods('bowls', 'kitchen-shelf', 'kitchen', kin, 'full', 'bowls, cups and a ladle'),
         goods('bed-things', 'bed-shelf', 'household', kin, 'some', 'what is wanted at night'),
-        goods('folded', 'chest', 'household', kin, 'few', 'the good cloth, folded on the lid'),
+        goods('folded', 'chest', 'household', kin, 'few', 'the good robe, folded on the lid'),
         goods('letters', 'ledge-3', 'papers', me, 'some', 'the case in hand'),
         goods('records', 'papers', 'papers', me, 'full', 'the judgements'),
-        goods('gifts', 'ledge-1', 'offerings', me, 'some', 'what callers leave: fruit, a carved bead')],
+        goods('gifts', 'ledge-1', 'offerings', me, 'some', 'what callers leave: fruit, honey, an amber drop')],
         left_free=[dict(id='hearth-floor', at='hearth-side', why='people stand round the fire when both sides of a quarrel are heard')])
 
 
@@ -210,7 +210,7 @@ def write(folder, f, r):
 
 
 def main(names):
-    from interior import export, needs, rooms
+    from interior import export, gives, needs, rooms
     for n in names or ROOMS:
         r = rooms.ROOMS[n]()
         rec = export.record(n, r, [], {})
@@ -219,7 +219,7 @@ def main(names):
         out = ROOT.parent / f'work/tsonac/shots/{n}-plan.png'
         C.plan(room, rec, out)
         print(n, len(room.things), 'things,', len(faults), 'faults', out)
-        for i, w in [*faults, *(('shell', w) for w in rec['faults'])]:
+        for i, w in [*faults, *(('shell', w) for w in rec['faults']), *(('gives', w) for w in gives.prove(n, rec, f['things']))]:
             print('  ', i, w)
 
 

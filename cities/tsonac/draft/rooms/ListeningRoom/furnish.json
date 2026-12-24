@@ -1,6 +1,7 @@
 {"room": "ListeningRoom", "kind": "temple", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "mid-mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "listening-floor"}, "why": "whoever is telling a dream sits in the middle", "pose": [4.571, 2.971, -0.46, 0.0], "form": "ware:RushRug"},
+  {"id": "gifts", "piece": "household chest", "role": "container", "put": {"against": "s", "in": "zone:A", "along": 0.26}, "why": "gifts left for the tree, more than the plinths can carry", "owner": "the students", "contents": "stock", "lock": 2, "must": true, "pose": [5.801, 0.425, 0.0, 3.1416], "form": "ware:OakChestStore"},
   {"id": "stall-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 0.78}, "why": "for what is said alone", "user": "one dreamer", "must": true, "serves": ["dream-visitors", "tree-minders-hall"], "pose": [0.351, 4.319, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "records", "piece": "open shelf", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.2}, "why": "dreams, written down the same day", "user": "the students", "must": true, "pose": [7.821, 4.08, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC5"},
   {"id": "sealed", "piece": "scroll chest", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "records", "to": "right"}, "why": "the ones nobody else may read", "pose": [7.906, 3.179, 0.0, 4.7124], "form": "King of the Murkmire.esp:0F26C7"},
@@ -9,7 +10,7 @@
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.25, "height": 1.75}, "why": "made by a dreamer", "pose": [5.93, 0.091, 1.413, 3.1416], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "water", "piece": "wide jar", "role": "store", "put": {"corner": "se", "in": "zone:A", "back": "s"}, "why": "people wake thirsty", "pose": [7.868, 0.367, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-1", "where": [0.5, 0.5]}, "why": "rung softly to bring a dreamer back", "pose": [1.064, 5.255, 1.895, 0.0], "form": "King of the Murkmire.esp:198D13"},
-  {"id": "files", "role": "goods", "put": {"on": "records"}, "goods": "papers", "owner": "the students", "amount": "full", "why": "dreams by season"},
+  {"id": "files", "role": "goods", "put": {"on": "records"}, "goods": "papers", "owner": "the students", "amount": "full", "why": "dreams by season, and a book on Alteration"},
   {"id": "cups", "role": "goods", "put": {"on": "ledge-1"}, "goods": "household", "owner": "the students", "amount": "some", "why": "cups and a sleeping draught"},
   {"id": "pillows", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "records", "to": "left"}, "why": "mats and head-rests", "pose": [7.867, 4.862, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "leaf", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "water", "to": "right"}, "why": "the leaf that brings sleep", "pose": [7.304, 0.371, 0.0, 3.1416], "form": "ware:StoreJar"},
@@ -20,7 +21,7 @@
   {"id": "herb", "piece": "drying elves ear", "role": "dressing", "put": {"over": "records", "where": [0.15, 0.5]}, "why": "smells of rain", "pose": [7.563, 4.076, 2.401, 0.0], "form": "Skyrim.esm:034D2D"},
   {"id": "chimes-2", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-2", "where": [0.5, 0.5]}, "why": "the second note", "pose": [0.232, 1.371, 1.861, 0.0], "form": "King of the Murkmire.esp:198D13"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "sealed", "to": "right"}, "why": "oil: a light is kept all night", "pose": [7.848, 2.503, 0.0, 4.7124], "form": "ware:OilJar"},
-  {"id": "bowls", "role": "goods", "put": {"on": "ledge-2"}, "goods": "household", "owner": "the students", "amount": "some", "why": "bowls and folded cloths"},
+  {"id": "bowls", "role": "goods", "put": {"on": "ledge-2"}, "goods": "household", "owner": "the students", "amount": "some", "why": "bowls and folded robes"},
   {"id": "given-1", "role": "goods", "put": {"on": "plinth-1"}, "goods": "offerings", "owner": "the students", "amount": "few", "why": "a thank gift"},
   {"id": "given-2", "role": "goods", "put": {"on": "plinth-2"}, "goods": "offerings", "owner": "the students", "amount": "few", "why": "a thank gift"}
  ],

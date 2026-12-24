@@ -6,7 +6,7 @@
   {"id": "patterns", "piece": "open shelf", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.4}, "why": "finished figures by size", "user": "the carver family", "serves": ["general-trade"], "must": true, "pose": [3.257, 2.637, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC5"},
   {"id": "sample", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.72, "height": 1.45}, "why": "the pattern most buyers ask for", "pose": [2.362, 4.456, 0.487, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 0.5}, "why": "a price takes time", "user": "customers", "must": true, "pose": [0.347, 2.286, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "figures", "role": "goods", "put": {"on": "patterns"}, "goods": "for sale", "owner": "the carver family", "amount": "full", "why": "small carved beasts and tiles"},
+  {"id": "figures", "role": "goods", "put": {"on": "patterns"}, "goods": "for sale", "owner": "the carver family", "amount": "full", "why": "small carved figures and bowls"},
   {"id": "on-show", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the carver family", "amount": "some", "why": "the piece being argued over"},
   {"id": "chisels", "role": "goods", "put": {"on": "shelf-1"}, "goods": "tools", "owner": "the carver family", "amount": "some", "why": "chisels put up for the night"},
   {"id": "rasps", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 1, "height": 1.55}, "why": "rasps and wax", "pose": [0.894, 0.186, 1.397, 3.1416], "form": "ware:WallShelf"},

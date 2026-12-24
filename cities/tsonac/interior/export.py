@@ -232,7 +232,7 @@ def main(out=WORK / 'draft'):
         if n in furnish.ROOMS:
             f, faults, _, _ = furnish.furnish(n, r, rec)
             furnish.write(DRAFT / n, f, r)
-            rec['faults'] += [f'{i}: {w}' for i, w in faults]
+            rec['faults'] += [f'{i}: {w}' for i, w in faults] + gives.prove(n, rec, f['things'])
         for sub, body in (('room.json', text), ('survey/placements.json', json.dumps(rows))):
             f = out / 'rooms' / n / sub
             f.parent.mkdir(parents=True, exist_ok=True)

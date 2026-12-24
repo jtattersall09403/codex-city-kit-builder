@@ -2,7 +2,7 @@
 
 Kept by the session that builds the rooms (`build/tsonac-interior`). Each row is judged against the 90 per cent level: reads right to a stranger, walkable, lit, furnished to Skyrim's fullness, passes the checks.
 
-At 90 or over: 12. Under 90: 36. Furthest behind: raft store (30), carvers' yard (38), tree-minders' hall (38).
+At 90 or over: 13. Under 90: 35. Furthest behind: raft store (30), carvers' yard (38), tree-minders' hall (38).
 
 Marks for whole rooms come from three readings on 24 December, each by a different reader with no brief, one picture a room, against a finished room in a released game. The second and third used the same 27 camera places: the average was 53 before the light, windows and stone were changed and 51 after. The change did not raise the marks. The cooler daylight was not part of that test: the preview drew window light in a fixed warm colour whatever the room asked for, found and mended after the reading. No room is near 90. What none of the readings can say is what one of Skyrim's own rooms would get, drawn the same way with stand-ins; that has been asked for on #4.
 
@@ -22,7 +22,7 @@ Marks for single made pieces are my own.
 | Council seats: cloths, pads, the quarters' staffs | 90 | nothing | this one |
 | Cradle, hung boards with folded weaving | 90 | nothing | this one |
 | Faces met from behind | 95 | 87 m2 closed, under 0.05 m2 a room left as slits; tested in every room; the changed models are in `progress/changed-models.txt` | this commit |
-| What each building gives the player | 60 | decided for all 27 and written in `GIVES.md` and each room's `gives`; the made furniture of the 18 whose use changes is still to be built | this commit |
+| What each building gives the player | 92 | one table for all 27 (`GIVES.md`), the other agent's rows folded in; every give is tied to a thing in its room and the export fails if it is not there; the made furniture for the changed uses is built | this commit |
 | Trade pieces: still, cart, wheel in the making, boards, fruit bins, banker, bales, sledge, drum, herb rack, gourds, net | 80 | my own mark; no study made for these; fruit too even, net used in no room yet | c4d4af3 |
 | Counters, ovens, basins, screens | 90 | the pale front of the coals is the shared fire kit's | dcad342 |
 | Raft poles | 85 | my own mark: remade crooked, two forked | 97e786b |
@@ -60,6 +60,17 @@ Marks for single made pieces are my own.
 | Gam-Meesh's house | 46 | was 55: windows too white; bare | 8ff296e |
 
 ## Decisions made here, and why
+
+- **Two tables of gives became one.** The branch `takeover/tsonac-interior` had its own (`uses.py`). Its locked chests, beds, counters and the proof that each give is really there are kept; the rows of `GIVES.md` stay where the two differed, since the records already follow them.
+- **The way to its faces is mine, its shared check is kept.** Both had closed the same faces.
+- **No spear rack in the Low Watch.** The held rack fits nowhere there without shutting a way.
+- **Twelve kinds of small thing are no longer promised by a goods row**, since no loose piece of them exists: chalk, dice, combs, cloths and the like. The rows now name things that are held.
+
+## Left at 90
+
+The owner, 24 December: everything meets the 90 level, not perfection. Seen, and not cured now:
+
+- the last slits met from behind, under 0.05 m2 in any room; the High Watch has no drum beside its practice post.
 
 - **What each building gives the player** (24 December, the owner's order that every interior serves a purpose): `GIVES.md`. Decided from the city's people, promises and programme; nobody new, no wall moved.
 - **A slit under a few square centimetres is left.** The last 8 of 1,511 faces cost longer to find than all the rest and nobody would see one.

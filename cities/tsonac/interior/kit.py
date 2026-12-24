@@ -583,7 +583,7 @@ def beam(kind, n, band='wave', ph=0):
                     _paint(p, band, 0, L, .145, -w + .06, _ph(p) * U)
                 _row(p, 'slab', 0, L, -w - .012, -w + .10, 0, .135, each=1.1, c=.03, skip='Y<>', tint=(.92, .88, .84))
                 p.strip('trim', B['mould'], 0, L, [(-w + .06, .145 + min(o, .34)), (-w - .03, .52), (-w - .03, .66)], tint=(.8, .77, .74))
-        p.face('slab', [(0, w - .02, .014), (L, w - .02, .014), (L, .02 - w, .014), (0, .02 - w, .014)], tint=(.70, .66, .62))
+        p.face('slab', [(0, w, .014), (L, w, .014), (L, -w, .014), (0, -w, .014)], tint=(.70, .66, .62))
         p.solid(0, -w, 0, L, w, .66)
     else:
         r = .15
@@ -825,7 +825,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
         L = run + .12
         _row(p, 'slab', 0, L, -.05, 0, 0, .30, skip='zY')
         for i, z in enumerate(np.linspace(.30, rise - .02, 9)[:-1]):      # quoins, long and short by turns
-            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'YX', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
+            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'Y', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
         if cut in PANELS:
             px, py, pw, ph = PANELS[cut]
             hh = 1.36
@@ -856,8 +856,8 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
             uv = [(0, bt), (s, bt), (s, tt), (0, tt)]
             p.face('trim', q[::-f], uv=uv[::-f])
             e = [(0, y0, z0 - o - hb), (0, y1, z1 - o - hb), (0, y1, z1 - o), (0, y0, z0 - o)] if f > 0 else [(t, y, z) for _, y, z in q]
-            for i in (0, 2):                           # its lower and upper edge
-                r = [e[i], e[i + 1], q[i + 1], q[i]]
+            for i in range(4):                         # its four edges
+                r = [e[i], e[(i + 1) % 4], q[(i + 1) % 4], q[i]]
                 p.face('trim', r[::f], uv=[(0, bt), (s, bt), (s, bt + .004), (0, bt + .004)][::f], tint=(.8,) * 3)
     low, k = .80 + foot * .9, 6                        # the solid climbs with the coping, from the height the wall is drawn at its foot
     for i in range(k):
@@ -894,7 +894,7 @@ def parapet(n, h=.86, w=.34, ends=3):
     for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
         with p.at(x, y, 0, a=a):
             p.rect('ashlar', 0, q, 0, h - .14, 0)
-            _row(p, 'slab', -.03, q + .03, -.03, .01, 0, .2, skip='Yz')
+            _row(p, 'slab', -.03, q + .03, -.03, .01, 0, .2, skip='Y')     # its foot is seen from the stair below
             _stones(p, 'ashlar', 0, q, .2, h - .15)
     p.face('slab', [(0, r, 0), (L, r, 0), (L, -r, 0), (0, -r, 0)], tint=DARK)
     for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):

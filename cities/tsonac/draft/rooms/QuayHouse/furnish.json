@@ -16,7 +16,7 @@
   {"id": "buyers-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "the good room has a mat", "pose": [5.987, 9.397, 3.66, 0.0], "form": "ware:RushRug"},
   {"id": "rent-chest", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:D", "along": 0.1}, "why": "comes with the room", "owner": "the renter", "contents": "household", "lock": 0, "must": true, "serves": ["inn"], "pose": [6.946, 1.808, 3.66, 4.7124], "form": "ware:OakChestStore"},
   {"id": "landing", "piece": "back bench", "role": "seat", "put": {"against": "n", "in": "zone:W", "along": 0.42}, "why": "guests sit over the stair", "user": "guests", "must": true, "pose": [2.873, 6.005, 3.66, 0.0], "form": "King of the Murkmire.esp:08EAC9"},
-  {"id": "supper", "role": "goods", "put": {"on": "long-table"}, "goods": "kitchen", "owner": "the innkeeper", "amount": "full", "why": "jugs, bowls and a board of fish"},
+  {"id": "supper", "role": "goods", "put": {"on": "long-table"}, "goods": "kitchen", "owner": "the innkeeper", "amount": "full", "why": "jugs, bowls and a platter of fish"},
   {"id": "service", "role": "goods", "put": {"on": "counter-1"}, "goods": "kitchen", "owner": "the innkeeper", "amount": "full", "why": "jugs and cups"},
   {"id": "best", "role": "goods", "put": {"on": "shelf-1"}, "goods": "for sale", "owner": "the innkeeper", "amount": "full", "why": "the good bottles"},
   {"id": "sill", "role": "goods", "put": {"on": "ledge-2"}, "goods": "household", "owner": "the innkeeper", "amount": "few", "why": "a pot of cut reeds"},

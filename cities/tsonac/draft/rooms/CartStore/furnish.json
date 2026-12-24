@@ -11,7 +11,7 @@
   {"id": "harness-1", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.12, "height": 1.6}, "why": "harness in daily use", "pose": [1.536, 4.335, 1.015, 0.0], "form": "ware:CloakRail"},
   {"id": "harness-2", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.6}, "why": "the wet weather set", "pose": [2.568, 0.23, 1.015, 3.1416], "form": "ware:CloakRail"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"against": "n", "in": "zone:A", "along": 0.28}, "why": "straps are mended sitting under the lamp", "user": "carters", "must": true, "pose": [2.191, 4.22, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "straps", "role": "goods", "put": {"on": "spares"}, "goods": "tools", "owner": "the caravan owners", "amount": "full", "why": "straps, buckles and pulley blocks"},
+  {"id": "straps", "role": "goods", "put": {"on": "spares"}, "goods": "tools", "owner": "the caravan owners", "amount": "full", "why": "straps, rope and a hammer"},
   {"id": "on-tack", "role": "goods", "put": {"on": "tack"}, "goods": "tools", "owner": "the caravan owners", "amount": "few", "why": "the strap being mended"},
   {"id": "coil-8", "piece": "rope coil", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 1}, "why": "load rope", "pose": [0.756, 0.711, 0.0, 3.1416], "form": "ware:RopeCoil"},
   {"id": "harness-3", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "the old set, for parts", "pose": [7.079, 2.435, 0.965, 4.7124], "form": "ware:CloakRail"},

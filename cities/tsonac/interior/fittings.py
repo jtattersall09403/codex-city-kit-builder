@@ -966,6 +966,61 @@ def sledge(L=1.5):
     return p
 
 
+def butt(r0=.46, seed=0):
+    """The hunters' target: a coil of plaited reed as thick as a hand, painted with a wading bird's eye and shot to rags in the middle, propped on two legs."""
+    p = Piece(f'Butt-{int(r0 * 100)}-{seed}')
+    r = p.rng
+    top = 1.62
+    for s in (-1, 1):
+        S.crooked(p, (s * .44, -.52, 0), (s * .12, -.20, top), .030, .024, 7, .010)
+    S.crooked(p, (0, -.06, 0), (0, -.19, top - .06), .028, .022, 6, .010)
+    S.crooked(p, (-.40, -.46, .42), (.40, -.46, .44), .024, .022, 6, .008)
+    S.lash(p, (0, -.20, top - .10), (1, 0, 0), (0, .1, 1), .040, .05, tail=.18)
+    n, k = 20, 9
+    tones = [(.46, .16, .11), (.50, .19, .13), (.92, .86, .70), (.90, .83, .66), (.18, .32, .29), (.20, .35, .31), (.92, .86, .70), (.86, .78, .60), (.80, .71, .54)]
+    with p.at(0, -.40, 1.02, rx=pi / 2 + .20):          # its face to the room, leaning back on the legs
+        rows, c, at = [], [], []
+        for i in range(k):                              # each round of the coil stands up from the next
+            for x, z, dark in ((r0 * i / k + .001, .058, .55), (r0 * (i + .5) / k, .085, 1.)):
+                rows.append([(x * cos(2 * pi * j / n), x * sin(2 * pi * j / n), z + .004 * sin(5 * j + i)) for j in range(n + 1)])
+                c.append([np.array(tones[i]) * dark * (.86 + .14 * sin(3 * j + 2 * i)) for j in range(n + 1)])
+                at.append(i + (dark == 1) * .5)
+        for x, z, dark in ((r0 * 1.02, .055, .7), (r0 * 1.02, -.030, .6), (r0 * .94, -.060, .5), (.001, -.060, .4)):
+            rows.append([(x * cos(2 * pi * j / n), x * sin(2 * pi * j / n), z) for j in range(n + 1)])
+            c.append([np.array(tones[-1]) * dark for j in range(n + 1)])
+            at.append(at[-1] + .5)
+        S.grid(p, 'soft', np.array(rows[::-1]), lambda i, j: S.cell('plait', (j % 5) / 5 if j < n else 1., (.06 * at[::-1][i]) % 1), np.array(c[::-1]), about=(0, 0, 0))
+        for i in range(9):                              # ends of reed standing out where the arrows went in
+            a, x = r.uniform(0, 2 * pi), r0 * .30 * r.random() ** .5
+            q = np.array((x * cos(a), x * sin(a), .07))
+            S.bent(p, [q, q + np.array((r.uniform(-.03, .03), r.uniform(-.03, .03), .045))], .006, .002, 3, 'bits', (1, .92, .70), lambda s, k: (.55 + s, .06 + .03 * k), False)
+    p.solid(-.48, -.62, 0, .48, -.04, 1.5)
+    return p
+
+
+def sparpost(h=1.72):
+    """The watch's practice post: a trunk set in a cut stone with three arms to be struck, bound in cord and hide where the blows fall, the wood chewed between."""
+    p = Piece(f'Sparpost-{int(h * 100)}')
+    r = p.rng
+    y = -.50
+    p.box('slab', -.30, y - .30, 0, .30, y + .30, .15, .035, 'z', jit=.012)
+    p.box('slab', -.20, y - .20, .145, .20, y + .20, .24, .025, 'z', jit=.008, tint=(.88, .85, .80))
+    S.crooked(p, (0, y, .20), (.012, y, h), .092, .080, 11, .012)
+    for z, a, L in ((1.36, .35, .44), (1.10, 2.45, .40), (.78, -1.75, .36)):      # arms at the height of a head, a shield and a knee
+        d = np.array((cos(a), sin(a), .06))
+        q = np.array((0, y, z))
+        S.crooked(p, tuple(q - d * .13), tuple(q + d * L), .034, .026, 7, .008)
+        S.lash(p, tuple(q + d * .09), tuple(d), (0, 0, 1), .036, .080, tail=.10)
+        for m in range(3):
+            S.ring(p, tuple(q + d * (L - .05 - .026 * m)), (-sin(a), cos(a), 0), (0, 0, 1), .027, .016, .009, 7, HIDE)
+    for z0, m, tone in ((.92, 5, (1, .95, .84)), (1.20, 4, RED), (1.48, 5, (1, .95, .84))):
+        for i in range(m):
+            S.ring(p, (0, y, z0 + .024 * i), (1, 0, 0), (0, 1, 0), .088, .024, .013, 10, tone)
+    p.solid(-.30, y - .30, 0, .30, y + .30, .24)
+    p.solid(-.11, y - .11, 0, .11, y + .11, h)
+    return p
+
+
 def drum(r0=.36):
     """The watch's drum: a hollowed log with skin over its mouth, laced down in zigzag and slung in a frame at the height of a person's chest, two beaters by it."""
     p = Piece(f'Drum-{int(r0 * 100)}')
@@ -1041,4 +1096,4 @@ def herbrack(w=1.5, seed=0):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, herbrack)}
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, butt, sparpost, herbrack)}
