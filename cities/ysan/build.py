@@ -19,7 +19,7 @@ def main():
     P = models.pieces()
     d = HERE/"draft"
     looks = {**LOOKS, "glow": dict(gloss=30, spec=.3, glow=1.1)}
-    n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Tsonac"/f"ARGYsa{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in P.items()], r"Argonia\Tsonac", looks)
+    n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Tsonac"/f"ARGYsa{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in ("GiantTrunk", "GiantLegs", "GiantArm", "Head")) for k, m in P.items()], r"Argonia\Tsonac", looks)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
     B = {}
     for k, m in P.items():

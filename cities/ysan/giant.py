@@ -303,6 +303,41 @@ def bed(x, y):
     return float(z[on.argmax()]) if on.any() else 0.
 
 
+def rim(M, R, tone):
+    """The top course of the open neck: thick stones shoulder to shoulder round the hole, each a little higher or lower than the next, so that no plate and no daylight shows."""
+    x, y, _z, w, e = HOLE
+    q = np.linspace(0, math.tau, 181)
+    D = np.stack([np.cos(q), np.sin(q)], 1)
+    S = np.arange(1.2, 5.5, .02)
+    P = np.array([x, y])+D[:, None]*S[None, :, None]
+    on = (trunk(np.concatenate([P.reshape(-1, 2), np.full((P.size//2, 1), NECK-.22)], 1)) < 0).reshape(P.shape[:2])
+    far = S[on.shape[1]-1-on[:, ::-1].argmax(1)]+.02
+    near = np.minimum((w/2-.03)/np.maximum(abs(D[:, 0]), 1e-6), (e/2-.03)/np.maximum(abs(D[:, 1]), 1e-6))
+    run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(D*((far+near)/2)[:, None], axis=0).T))])
+    n = 14
+    cut = np.interp((np.arange(n)+.5+np.array([R.uniform(-.17, .17) for _ in range(n)]))/n*run[-1], run, q)
+    corners = [math.atan2(b*e, a*w) % math.tau for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    at = lambda a, r: np.array([x, y])+np.array([math.cos(a), math.sin(a)])*np.interp(a % math.tau, q, r)
+    for k in range(n):
+        a, b = cut[k]+.008, (cut[k+1] if k < n-1 else cut[0]+math.tau)-.008
+        inner = sorted([a, b]+[c+t for c in corners for t in (0, math.tau) if a+.06 < c+t < b-.06])
+        F = np.array([at(t, far) for t in np.linspace(a, b, 4)]+[at(t, near) for t in inner[::-1]])
+        h = NECK+R.uniform(.06, .20)
+        mat = "YsaSea" if R.random() < .4 else "YsaStone"       # old stones kept, new ones set between them
+        out = np.roll(F, -1, 0)-np.roll(F, 1, 0)
+        norm = np.stack([out[:, 1], -out[:, 0]], 1)/np.linalg.norm(out, axis=1)[:, None]
+        T = F-norm*.07
+        c, off = tone(R, .74, .98), np.array([R.random(), R.random()])
+        M.poly(mat, np.column_stack([T, np.full(len(T), h)]), T/4+off, c)
+        for i in range(len(F)):
+            j = (i+1) % len(F)
+            u = np.linalg.norm(F[j]-F[i])/4
+            A, B = (*F[i], h-.06), (*F[j], h-.06)
+            up = [np.array([*norm[i]*.7, .7]), np.array([*norm[j]*.7, .7]), np.array([0, 0, 1.]), np.array([0, 0, 1.])]
+            M.quad(mat, A, B, (*T[j], h), (*T[i], h), [off, off+(u, 0), off+(u, .02), off+(0, .02)], np.minimum(c*1.05, 1), up)
+            M.quad(mat, (*F[i], NECK-.85), (*F[j], NECK-.85), B, A, [off+(0, -.24), off+(u, -.24), off+(u, 0), off], c*(.55 if i in (3, len(F)-1) else .9))
+
+
 def toothing(M, R, block, tone):
     """Where the work stops: the stump's bare block ends, and the first stones of the neck's next course."""
     a, b = SHO, SHO+np.array([1.0, 2.9, -4.6])

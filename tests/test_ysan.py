@@ -90,3 +90,20 @@ def test_no_day_through_the_walls_of_the_divers_room():
         to = np.stack([R.choice([-2.6, 2.6], 60000), R.uniform(-5., -1.9, 60000), R.uniform(1.2, 3.3, 60000)], 1)
         hit = world.run(np.repeat([eye], len(to), 0).astype('f4'), (to-eye).astype('f4')) >= 0
         assert hit.all(), (eye, to[~hit][:3])
+
+
+def test_no_sky_through_the_giant_or_the_head():
+    """Rays at what is solid by the form must meet stone, from all round; the joints of the skins once let the sky show."""
+    from embreex import rtcore_scene
+    from embreex.mesh_construction import TriangleMesh
+    R = np.random.default_rng(3)
+    for ms, f, eyes, lo, hi in ((stone.giant_pieces(), giant.whole, ((-30, -25, 3), (30, -20, 3), (0, 45, 3), (25, 30, 3), (-30, 30, 3), (0, -40, 3), (0, -9, 30)), (-15, -13, .5), (19, 18, 22)),
+                                (stone.head_piece(), head.whole, ((14, 10, 2), (-14, 10, 2), (0, 22, 2), (-14, -10, 2), (12, -14, 2)), (-5, -8, .5), (5, 10, 9))):
+        T = np.concatenate([np.asarray(p[0], float).reshape(-1, 3, 3) for m in ms.values() for p in m.merged().values()])
+        world = rtcore_scene.EmbreeScene()
+        TriangleMesh(world, T.astype('f4'))
+        P = R.uniform(lo, hi, (150000, 3))
+        P = P[f(P) < -.25]
+        for eye in eyes:
+            hit = world.run(np.repeat([eye], len(P), 0).astype('f4'), (P-eye).astype('f4')) >= 0
+            assert hit.all(), (eye, P[~hit][:3])

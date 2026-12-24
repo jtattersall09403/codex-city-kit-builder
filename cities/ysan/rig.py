@@ -112,6 +112,23 @@ def scaffold():
     return M
 
 
+def tread(M, w, y, run, z, foot, R, col):
+    """One step worn by feet: hollowed where they fall, its nose rounded, its ends out of line with the step above."""
+    a, b = -w/2+R.uniform(-.10, .10), w/2+R.uniform(-.10, .10)
+    X = np.linspace(a, b, 9)
+    X[1], X[-2] = a+.07, b-.07
+    dip = R.uniform(.06, .10)*np.exp(-((X-R.uniform(-.25, .25))/(w*.24))**2)+np.array([.07, 0, 0, 0, 0, 0, 0, 0, .07])       # its ends are rounded off
+    nose = y+run-dip*.8
+    G = np.array([np.stack([X, d, z-dip*k-g], 1) for d, k, g in ((np.full(9, y-.02), .75, 0), (nose-.17, 1., 0), (nose-.05, 1., .025), (nose, 1., .10), (nose-.01, 0., z-foot))])
+    down = np.array([0, run-.17, run-.04, run+.06, run+.06+z-foot])/4+R.random()
+    UV = np.stack(np.broadcast_arrays(X[None]/4+R.random(), down[:, None]), -1)
+    pale = np.where(np.arange(5)[:, None] < 4, 1.+1.6*dip[None], .82)[..., None]       # paler where it is trodden
+    M.grid("YsaSea", G, UV, np.minimum(pale*np.asarray(col), 1.))
+    for i, s in ((0, -1), (8, 1)):
+        P = [(X[i], y-.02, foot), (X[i], nose[i], foot), G[3, i], G[1, i], G[0, i]]
+        M.poly("YsaSea", P if s > 0 else P[::-1], None, np.asarray(col)*.85)
+
+
 def tongue():
     """The head's own metres. The way up from the beach: a broad tongue of old stone, stepped by feet, split at its tip."""
     M, R = mesh.Mesh(), rand("ysan tongue")
@@ -119,7 +136,7 @@ def tongue():
     top, run, rise = 1.12, .62, .33
     for i in range(5):
         z, y, w = top-rise*(i+1)+.02, 7.55+i*run, 2.5-.18*i
-        block(M, (-w/2, y, min(z-.75, -1.45)), (w/2, y+run+.12, z), R, old(), show="newt", mat="YsaSea", wear=.05)
+        tread(M, w, y, run+.12, z, min(z-.75, -1.45), R, old())
     y = 7.55+5*run
     for s in (-1, 1):
         for k in range(2):

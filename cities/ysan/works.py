@@ -14,7 +14,7 @@ FIRES = dict(HeadHall=[dict(kind="lantern", at=(0, -2.2, 1.0+3.47-.59), light=Tr
                    dict(kind="smoke", at=(0, 0, 6.1), light=False, why="smoke from the kiln's head", fixture="built in")],
              JettyEnd=[dict(kind="lantern", at=(7.57, -2.05, 1.25+2.57-.59), light=True, fixture="lantern")],
              Hearth=[dict(kind="cook", at=(0, 0, .07), width=.95, light=True, light_at=(0, 0, .9), fixture="ARGYsaHearth")],
-             Shed=[dict(kind="lantern", at=(-2.45, -1.86, 1.93), light=True, fixture="lantern"), dict(kind="lantern", at=(2.45, -1.86, 1.93), light=True, fixture="lantern")])
+             Shed=[dict(kind="lantern", at=(-2.45, -1.86, 1.93), light=True, fixture="lantern"), dict(kind="lantern", at=(2.45, -1.86, 1.93), light=False, why="its glass glows; the lantern 4.9 m beside it lights them both", fixture="lantern")])
 
 
 def wet(M):

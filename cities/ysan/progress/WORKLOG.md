@@ -46,3 +46,14 @@ Looked at again and not faults: the bollard and the cord rack stand four metres 
 Left at 90: the list in `draft/handover.md`.
 
 After a reader who was told nothing looked at the sixteen pictures of the hand-over: the neck's next course is laid in long stones instead of cubes, the hand has the giant's scales, the kiln is laid in rough stone, the blocks of the piles differ in colour, the new stones inside the head are browned by smoke, and three pinholes in the walls of that room are backed (a test now looks for them). The rest is written beside each picture in `draft/seen.json`.
+
+The four things the lead sent back on 24 December are cured:
+
+- **Teeth:** each has a swollen root, a curve, and a length and lean of its own; five are broken.
+- **The mouth's roof:** seven carved folds run from side to side, and no pale slab is left in it.
+- **The open neck:** its top course is fourteen thick blocks round the hole.
+- **The steps:** they are worn hollow in the middle and rounded at the edge.
+
+Then, from the south, the belly has pale plates, so that the body stands apart from the knees. The backing behind the stones has fewer triangles; a test sends rays at the giant and the head from all round and finds no sky. One of the shed's two lanterns glows without a light, because the other hangs 4.9 m away.
+
+The two rooms were measured against `docs/rooms-for-furnishing.md`. The divers' home: 27% of its floor is covered by furniture and 62% of its wall used; with the steps built into it, 37% and 86%. The middle for a home is 28% and 73%, so nothing is added. In the drowned temple the benches with the figures take both long walls of the hall, and the block and jars stand in the dry room.

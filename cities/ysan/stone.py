@@ -97,6 +97,8 @@ def giant_paint(k, site, c, n, ch):
     col = tone(ch, new, c[2])
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.015 if new else 0., part=q)
     zone = None
+    if q == "trunk" and not new and n[1] > .35 and 4.5 < c[2] < 19.5 and abs(c[0]) < 5.6:       # the belly's plates were always the pale stone: they part the body from the knees before it
+        look.update(mat=STONE, col=np.array([.90, .83, .62])*ch.uniform(.70, .84))
     if q == "trunk" and n[1] < .15 and c[1] < -2.2 and c[2] < 18.4 and abs(n[2]) < .7:
         zone = "back"
     elif q in ("legL", "legR"):
@@ -128,6 +130,8 @@ def giant_paint(k, site, c, n, ch):
 
 
 def new_head(c, ch):
+    if .8 < c[1] < 7.6 and 2.2 < c[2] < 3.9 and abs(c[0]) < 2.2:       # the carved roof of the mouth is the old one
+        return False
     return ch.random() < .10+.35*max(0, noise(c[None], .8, 4.)[0])
 
 
@@ -160,12 +164,12 @@ def giant_pieces(faces=3000):
         q = giant_paint(k, site, c, n, ch)
         M.to = where[q["part"]]
         return q
-    hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6)
+    hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6) or (n[2] > .45 and c[2] > giant.NECK-.34 and abs(c[0]) < 4.2)       # the top of the neck is laid by itself: giant.rim
     form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
     form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1500, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
     # the dark skin behind the joints lies close under the stones, or the sky shows past their edges; the hand's own is finer, for the fingers
-    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, 2700),
-                        form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 1100)])
+    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, 2050),
+                        form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 850)])
     for name, on in (("GiantTrunk", lambda c: (c[:, 1] < 2.0) & (abs(c[:, 0]) < 10.5) & (c[:, 2] > 4)), ("GiantArm", lambda c: c[:, 0] < -9.2)):
         T = B[on(B.mean(1))]
         out[name].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
@@ -173,6 +177,7 @@ def giant_pieces(faces=3000):
     out["GiantLegs"].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     R = rand("ysan giant's steps")
     giant.steps(out["GiantLegs"], R, block, plain)
+    giant.rim(out["GiantTrunk"], R, plain)
     giant.toothing(out["GiantTrunk"], R, block, plain)
     giant.solids(out)
     giant.palm_steps(out["GiantArm"], R, block, plain)
@@ -201,6 +206,58 @@ def head_solids(M, I):
                 M.solid((s*x*1.05, y-h/2+.3, z), (1., h, 1.))
 
 
+def teeth(M):
+    """Carved teeth: each with a swollen root in the gum, a curve back towards the throat, and a length and lean of its own; five are broken, two of them to a stump."""
+    R = np.random.default_rng(11)
+    for k, (a, b, w) in enumerate(head.fangs()):
+        a, b = np.array(a), np.array(b)
+        L = np.linalg.norm(b-a)
+        left = {4: .52, 9: .78, 12: .42, 17: .66, 21: .74}.get(k, 1.)
+        L *= R.uniform(.90, 1.02) if left == 1. else 1.
+        w *= R.uniform(.86, 1.12)
+        f = form.unit(form.unit(b-a)+[R.uniform(-.07, .07), R.uniform(-.09, .09), 0])
+        x = form.unit(np.cross(np.cross(f, [0, -1., 0]), f))
+        y = np.cross(f, x)
+        bow, spin = R.uniform(.13, .25)*L, R.uniform(0, 1)
+        at = lambda t: a+f*L*t+x*(bow*(t*t-.25*t))
+        T = [(0, 1.22), (.30, 1.0), (.62, .70), (.86, .36)]
+        if left < 1:
+            T = [(t, r) for t, r in T if t < left-.08]+[(left, float(np.interp(left, [t for t, _ in T], [r for _, r in T])))]
+        n = 6
+        i = np.arange(n+1)
+        q = (i+spin)*math.tau/n
+        G = np.array([at(t)+w*r*(x*np.cos(q)[:, None]*1.08+y*np.sin(q)[:, None]*.90) for t, r in T])
+        if left < 1:       # snapped off: a slanting, uneven end
+            G[-1] += f*(np.cos(q-1.)*w*.45+np.where(i % n % 2, .05, -.04))[:, None]
+        col = np.array([.95, .91, .82])*R.uniform(.74, .95)
+        dark = np.array([np.interp(t, [0, .22, .45, 1.], [.42, .74, .95, 1.06]) for t, _ in T])
+        UV = np.stack(np.broadcast_arrays((q*w/4)[None]+k*.13, (np.array([t for t, _ in T])*L/4)[:, None]), -1)
+        out = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-a) > 0
+        M.grid(STONE, G, UV, dark[:, None, None]*np.broadcast_to(col, G.shape), flip=not out)
+        end = at(left)-(f*.05 if left < 1 else 0)
+        P = np.stack([G[-1, :-1], G[-1, 1:], np.broadcast_to(end, (n, 3))], 1)
+        P = P if out else P[:, ::-1]
+        M.tris(STONE, P, mesh.planar(P.reshape(-1, 3), STONE, f), np.minimum(col*1.08, 1))
+
+
+def palate(M):
+    """The roof of the mouth is carved: seven arched folds from side to side, bowed back towards the throat, each let into the stones above it."""
+    def roof(x, y):
+        Z = np.arange(2.2, 4.6, .02)
+        on = head.whole(np.stack([Z*0+x, Z*0+y, Z], 1)) < 0
+        return Z[on.argmax()] if on.any() else 3.6
+    R = np.random.default_rng(5)
+    for k, y in enumerate((1.75, 2.55, 3.35, 4.15, 4.95, 5.75, 6.5)):
+        wide = 1.98-.20*k
+        X = wide*np.array([-1, -.68, -.34, 0, .34, .68, 1.])
+        Y = y-.42*(1-(X/wide)**2)+R.normal(0, .02, 7)
+        deep = np.array([.02, .13, .17, .19, .17, .13, .02])*R.uniform(.9, 1.1)
+        Z = np.array([roof(a, b) for a, b in zip(X, Y)])
+        G = np.array([np.stack([X, Y+d, Z-deep*h+.05*(h == 0)], 1) for d, h in ((-.21, 0), (-.10, .85), (.06, 1.), (.20, 0))])
+        UV = np.stack(np.broadcast_arrays(X[None]/3, np.array([0, .16, .32, .5])[:, None]/3+k*.21), -1)
+        M.grid(SEA, G, UV, np.broadcast_to(np.array([.55, .95, 1., .55])[:, None, None]*np.array([.86, .80, .70])*R.uniform(.72, .86), G.shape), flip=True)
+
+
 def head_piece(faces=1900):
     M, I, F = mesh.Mesh(), mesh.Mesh(), head.FLOOR
     note = {}
@@ -227,28 +284,8 @@ def head_piece(faces=1900):
     lip = lambda P: np.maximum(head.whole(P)+.075, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
     B = form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 420)
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
-    R = np.random.default_rng(3)
-    for a, b, w in head.fangs():
-        a, b = np.array(a), np.array(b)
-        f = form.unit(b-a)
-        x = form.unit(np.cross(f, [0, 1., 0]))
-        y = np.cross(f, x)
-        ring = lambda c, r: [c+(x*math.cos(t)+y*math.sin(t))*r for t in np.arange(5)*math.tau/5+.3]
-        m = a+(b-a)*.55
-        A, B, C = ring(a, w), ring(m, w*.72), ring(b, w*.16)
-        col = np.array([.95, .92, .84])*R.uniform(.72, .95)
-        for i in range(5):
-            j = (i+1) % 5
-            for P, Q, v0, v1, k0, k1 in ((A, B, 0, .14, .55, .95), (B, C, .14, .26, .95, 1.)):
-                q = [P[j], P[i], Q[i], Q[j]]
-                nn = [form.unit(v-(a if v is P[i] or v is P[j] else m)-f*((v-a) @ f if False else 0)) for v in q]
-                if np.cross(q[1]-q[0], q[2]-q[0]) @ sum(nn) < 0:
-                    q, nn = q[::-1], nn[::-1]
-                M.quad(STONE, *q, [((i+(e in (0, 3)))*.05+.1, v0 if e < 2 else v1) for e in range(4)], np.array([col*k0, col*k0, col*k1, col*k1]))
-        top = [A[0], A[2], A[1], A[0], A[3], A[2], A[0], A[4], A[3]]       # its root is closed
-        up = np.cross(top[1]-top[0], top[2]-top[0]) @ f < 0
-        M.tris(STONE, top if up else top[::-1], np.zeros((9, 2))+.3, col*.5)
-        M.tris(STONE, [C[0], C[1], C[2], C[0], C[2], C[3], C[0], C[3], C[4]] if f[2] > 0 else [C[2], C[1], C[0], C[3], C[2], C[0], C[4], C[3], C[0]], np.zeros((9, 2))+.3, col)
+    teeth(M)
+    palate(M)
     for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
         q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
         I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)

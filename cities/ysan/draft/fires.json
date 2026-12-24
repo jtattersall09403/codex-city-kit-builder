@@ -74,7 +74,8 @@
    135819.2,
    257.5
   ],
-  "light": true,
+  "light": false,
+  "why": "its glass glows; the lantern 4.9 m beside it lights them both",
   "fixture": "lantern",
   "id": "ysan/2da7dd30fea463c7/fire1"
  },
