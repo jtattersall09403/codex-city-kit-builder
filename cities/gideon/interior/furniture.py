@@ -301,7 +301,7 @@ def floor_cloth(m, w, d, cell, seed=0):
     for s in (-1, 1):
         t = np.linspace(0, 1, 9)
         wave = lambda a, b: .008 + .0035 * math.sin(a * 7 + seed) * math.sin(b * 5 + seed * 1.7) * (b > .02)
-        wool(m, [[(-s * a + .006 * math.sin(b * 9 + seed), s * b * d / 2, wave(a, b)) for a in x] for b in t], cell, both=False)
+        wool(m, [[(-s * a + .006 * math.sin(b * 9 + seed), s * b * d / 2, wave(a, b)) for a in x] for b in t], cell)
         m.parts['cloth'][-1] = up(m.parts['cloth'][-1])
 
 
@@ -328,7 +328,7 @@ def _(m): floor_cloth(m, .88, 1.80, 'ochre', 4)
 def _(m):
     for k in range(3):
         y = -.90 + .60 * k
-        weave(m, [[(a + .006 * (k % 2), y + b, .010 + .003 * math.sin(a * 9 + b * 7 + k)) for a in np.linspace(-.44, .44, 7)] for b in np.linspace(0, .60, 5)], both=False)
+        weave(m, [[(a + .006 * (k % 2), y + b, .010 + .003 * math.sin(a * 9 + b * 7 + k)) for a in np.linspace(-.44, .44, 7)] for b in np.linspace(0, .60, 5)])
         m.parts['fibre'][-1] = up(m.parts['fibre'][-1])
     for y in (-.90, -.30, .30, .90):
         craft.rope(m, [(a, y, .012) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
@@ -1254,7 +1254,8 @@ def backs(name):
         T = np.concatenate([T, [[(-4, y, -3), (4, y, -3), (4, y, 4)], [(-4, y, -3), (4, y, 4), (-4, y, 4)]]])
     else:
         T = np.concatenate([T, [[(-4, -4, 0), (4, -4, 0), (4, 4, 0)], [(-4, -4, 0), (4, 4, 0), (-4, 4, 0)]]])
-    return [i for i in find(T, eyes) if i < n], T
+    thin = np.concatenate([np.full(len(r[0]), k in J.TWO) for k, rows in m.parts.items() for r in rows])      # their material shows both sides
+    return [i for i in find(T, eyes) if i < n and not thin[i]], T
 
 
 def write():
@@ -1270,13 +1271,12 @@ def write():
 
 def show(out, names=None, cols=4, cell=(2.1, 2.0), px=520, lens=55):
     """Pieces on one floor by one lamp and a window: each alone, larger than it will ever be seen."""
-    J.twice = lambda m, mat: None                      # this preview draws both sides of a face; two on one spot leave marks that the model has not
     from lite.inside import Inside
     from PIL import Image
     J.draw()
     names = names or list(PIECES)
     s = Inside(J.SKINS, J.SHEETS, (), ambient=.55)
-    s.hard, s.both = {'cloth'}, s.both | {'cloth'}
+    s.hard, s.both = {'cloth'}, s.both | J.TWO
     f = Mesh()
     f.quad('slab', (-60, -9, 0), (60, -9, 0), (60, 2, 0), (-60, 2, 0), None, .9)
     s.piece('floor', f.merged())
@@ -1318,7 +1318,7 @@ def export(folder):
         # what is walked into: each outline of the measured table, stood up over its own height
         hulls = [[(x, y, z) for x, y in o for z in L['z']] for L in held[n]['layers'] for o in L['outlines'] if len(o) > 2]
         rows.append(dict(path=folder / 'meshes/Argonia/Gideon' / f'{model(n)}.nif', name=model(n), parts=m.merged(), hulls=hulls))
-    looks = {k: dict(sheet=f'furn_{k}', gloss=float(v[2]), spec=float(v[3]), solid=SOLID.get(k, 'wood')) for k, v in J.SKINS.items()}
+    looks = {k: dict(sheet=f'furn_{k}', gloss=float(v[2]), spec=float(v[3]), solid=SOLID.get(k, 'wood'), two=k in J.TWO) for k, v in J.SKINS.items()}
     n = nif.write(rows, 'Argonia\\Gideon', looks)
     to = folder / 'textures/Argonia/Gideon'
     for f in dds.pack(J.SHEETS, to, sorted(used)):          # the city's own sheets have some of these names

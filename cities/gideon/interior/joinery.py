@@ -22,6 +22,7 @@ DRAW = dict(oak=lambda: wood.timber(wood.Wood(base=(116, 82, 54), grey=.12, wear
             metal=lambda: metal.pair(metal.Metal(), metal.BRONZE), fibre=lambda: fibre.fibre(fibre.Fibre(age=.25)), cloth=lambda: cloth.cloth(CLOTH), slab=stone.slab)
 METRES = dict(oak=wood.METRES, tar=wood.METRES, metal=metal.METRES, fibre=fibre.METRES, cloth=cloth.METRES, slab=4.)
 SKINS = dict(oak=(1., None, 30, .25), tar=(1., None, 30, .25), metal=(1., None, 160., 1.), fibre=(1., None, 12, .12), cloth=(1., None, 12, .1), slab=(1., None, 30, .25))
+TWO = {'cloth', 'fibre'}                            # drawn from both sides by their material: a cloth is laid once
 mesh.TILE.update(METRES)
 OAK, TAR = (craft.Stock(k, wood.rows(), wood.METRES) for k in ('oak', 'tar'))
 IRON, BRONZE = (craft.Stock('metal', metal.rows(i), metal.METRES, 'iron', whole=metal.EDGED) for i in (0, 1))
@@ -136,7 +137,7 @@ def openness(m, reach=.40, low=.42, n=20):
         TriangleMesh(scene, np.array([[(-9, -9, 0), (9, -9, 0), (9, 9, 0)], [(-9, -9, 0), (9, 9, 0), (-9, 9, 0)]], 'f4'))
     for mat, rows in m.parts.items():
         for k, (P, U, C, N) in enumerate(rows):
-            if mat in ('cloth', 'fibre'):                # thin and laid twice: it would shade itself
+            if mat in ('cloth', 'fibre'):                # thin: it would shade itself
                 continue
             flat_n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
             flat_n = np.repeat((flat_n / np.maximum(np.linalg.norm(flat_n, axis=1), 1e-12)[:, None])[:, None], 3, 1).reshape(-1, 3)
@@ -271,13 +272,7 @@ def arched(x0, x1, z0, z1, rise, n=6):
     return [(x0, z1), (x0, z0), (c - r, z0)] + [(c - r * math.cos(t), z0 + rise * math.sin(t)) for t in A[1:-1]] + [(c + r, z0), (x1, z0), (x1, z1)]
 
 
-def twice(m, mat):
-    """The other side of the sheet just laid, cut into the same triangles, so that neither side shows through the other."""
-    P, U, C, N = m.parts[mat][-1]
-    m._put(mat, P[:, ::-1], U[:, ::-1], C[:, ::-1] * .85, -N[:, ::-1])
-
-
-def weave(m, P, row='mat', col=1., both=True):
+def weave(m, P, row='mat', col=1.):
     """Rush or matting over a grid of points P[r, c]."""
     P = np.asarray(P, float)
     a, b = fibre.rows()[row]
@@ -285,19 +280,15 @@ def weave(m, P, row='mat', col=1., both=True):
     v = 1 - np.linspace(a, min(b, a + np.linalg.norm(P[-1, 0] - P[0, 0]) / fibre.METRES), P.shape[0])
     U = np.stack(np.broadcast_arrays(u[None], v[:, None]), -1)
     m.grid('fibre', P, U, col)
-    if both:
-        twice(m, 'fibre')
 
 
-def wool(m, P, cell, col=1., both=True, at=0.):
+def wool(m, P, cell, col=1., at=0.):
     """Cloth over a grid of points P[r, c], r from the rod to the free edge; `cell` is one of the sheet's cloths."""
     P = np.asarray(P, float)
     _, v0, _, v1 = cloth.cells(CLOTH)[cell]
     e = .004
     U = np.stack(np.broadcast_arrays(np.linspace(at, at + np.linalg.norm(P[0, -1] - P[0, 0]) / cloth.METRES, P.shape[1])[None], 1 - np.linspace(v0 + e, v1, P.shape[0])[:, None]), -1)
     m.grid('cloth', P, U, col, flip=True)
-    if both:
-        twice(m, 'cloth')
 
 
 if __name__ == '__main__':
