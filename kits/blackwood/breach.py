@@ -480,7 +480,8 @@ def seep(f,rng,x,y,z,depth,sign=1):
         d=depth*(i+1)/n
         q=(x+.076*sin(1.+i*.713),y+sign*(.012+.036*sin(i*.517)),z-d)
         u=rng.uniform(.03,.073)
-        strand=[p,q,(q[0]-.009,q[1],q[2]),(p[0]-.009,p[1],p[2])]
+        e,g=(.022,.018) if getattr(f,'lean',False) else (.009,0.)         # half the leaves are gone: a wider stem, set askew, shows from the side as well as the front
+        strand=[p,q,(q[0]-e,q[1]-sign*g,q[2]),(p[0]-e,p[1]-sign*g,p[2])]
         f.sheet('moss',strand)
         for s in (-1,1):
             p0,p1,p2=q

@@ -80,7 +80,9 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   if not f.lod:
    for x in (-1.246,-.632,0,.632,1.246):B('oak',x,-.141,3.24,.132,.456,.205,.014)
  else:
-  for x in (-1.49,1.49):upright(f,'freestone',x,.064,1.66,.218,.263,3.285,.009,exposed=True)
+  # It stands on the plinth's string course: carried down behind the plinth, its end shares the plinth's end plane and shows through at a house corner.
+  foot=.42 if f.lean else .0175
+  for x in (-1.49,1.49):upright(f,'freestone',x,.064,(foot+3.3025)/2,.218,.263,3.3025-foot,.009,exposed=True)
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
