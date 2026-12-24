@@ -3205,7 +3205,7 @@ more > row stores 2 : more from the quay
 """)
 
 def picture(name):
-    """The gallery's picture of a room: from the one of its views that shows the most furniture, none of it filling the picture."""
+    """The block picture of a room, for checking fit only (progress/gallery takes a room only when it is drawn with its real models): from the one of its views that shows the most furniture, none of it filling the picture."""
     import see as eyes
     e = eyes.Eye(HERE / 'rooms' / name)
     own, best = len(eyes.opened(HERE / 'rooms' / name)[0]), None
@@ -3230,7 +3230,7 @@ def picture(name):
         score = np.minimum(n / len(i), .02).sum()
         if best is None or score > best[0]:
             best = score, eye, at
-    out = ROOT / 'cities/gideon/progress/gallery' / f'{name.lower()}.jpg'
+    out = ROOT / 'cities/gideon/progress/block-pictures' / f'{name.lower()}.jpg'
     eyes.Image.fromarray((np.clip(e.view(best[1], best[2]), 0, 1) * 255).astype('u1')).save(out, quality=88)
     return name
 
@@ -3239,7 +3239,7 @@ def gallery(names):
     """A picture and its line in captions.jsonl for each of these rooms."""
     from datetime import datetime, timezone
     what = {w: q['what'] for q in json.loads((ROOT / 'cities/gideon/programme.json').read_text())['needs'] if q['id'].startswith('room-') for w in q.get('where') or []}
-    f = ROOT / 'cities/gideon/progress/gallery/captions.jsonl'
+    f = ROOT / 'cities/gideon/progress/block-pictures/captions.jsonl'
     lines = {q['file']: q for q in map(json.loads, f.read_text().splitlines())}
     with ProcessPoolExecutor(3) as pool:
         for n in pool.map(picture, names):
