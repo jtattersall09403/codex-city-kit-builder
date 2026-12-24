@@ -149,7 +149,7 @@ def main():
     (d/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
     (d/"fires.json").write_text(json.dumps(fires, indent=1)+"\n")
     (d/"interactions.json").write_text(json.dumps(DOORS(world), indent=1)+"\n")
-    for name in ("reservations", "lights", "plants", "occlusion"):
+    for name in ("reservations", "lights", "occlusion"):       # the plants are green.py's
         (d/f"{name}.json").write_text("[]\n")
     print(len(rows), "pieces,", len(fires), "fires")
 

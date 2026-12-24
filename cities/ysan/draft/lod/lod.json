@@ -70,9 +70,19 @@
   "triangles": 124
  },
  {
+  "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaPileLow_lod_0.nif",
+  "triangles": 82
+ },
+ {
   "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaPileStair_lod_0.nif",
   "triangles": 118
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaTimbers.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaTimbers_lod_0.nif",
+  "triangles": 326
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaScaffold.nif",
@@ -87,12 +97,17 @@
  {
   "model": "Argonia\\Tsonac\\ARGYsaHaulShore.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaHaulShore_lod_0.nif",
-  "triangles": 312
+  "triangles": 392
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaHaulGiant.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaHaulGiant_lod_0.nif",
-  "triangles": 328
+  "triangles": 488
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaHandShop.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaHandShop_lod_0.nif",
+  "triangles": 70
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaFallenA.nif",

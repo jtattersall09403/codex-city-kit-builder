@@ -26,7 +26,7 @@ def on(f, o, d, far=3.):
     return np.asarray(o, float)+d*T[In.argmax()]
 
 
-def cloth(M, R, A, B, C, D, drop, rows, nu=10, nv=7, torn=.10):
+def cloth(M, R, A, B, C, D, drop, rows, nu=9, nv=7, torn=.10):
     """A cloth between four ties (A-B one edge, D-C the other), slack in the middle, sewn of strips that run from A to B, each out of another old cloth (rows of the sheet, 0 to 3).
     The last strip keeps its cut edge. One sheet of triangles, seen and lit from both sides."""
     A, B, C, D = (np.asarray(p, float) for p in (A, B, C, D))
@@ -99,7 +99,7 @@ def beads(M, R, a, b, n, slack=.25):
         p = np.array([np.interp(t*L[-1], L, P[:, k]) for k in range(3)])
         q = np.array([np.interp(t*L[-1]+.02, L, P[:, k]) for k in range(3)])-p
         r = R.uniform(.026, .046)
-        craft.turned(M, p-form.unit(q)*r, q, [(0, r*.45), (r, r), (r*2, r*.45)], WOOD, "b5", sides=5, cap=False, col=np.array([(1.3, 1.25, 1.1), (.55, .85, .72), (1.1, .62, .4)][R.randrange(3)]))
+        craft.turned(M, p-form.unit(q)*r, q, [(0, r*.45), (r, r), (r*2, r*.45)], WOOD, "b5", sides=4, cap=False, col=np.array([(1.3, 1.25, 1.1), (.55, .85, .72), (1.1, .62, .4)][R.randrange(3)]))
 
 
 def handshop():
@@ -135,7 +135,7 @@ def handshop():
         o = on(f, mid(i, z), (-1, 0, 0), 4.5)-(.85, 0, 0)
         for t in (0, .07):
             ring = []
-            for a in np.linspace(0, math.tau, 13):
+            for a in np.linspace(0, math.tau, 11):
                 d = np.array([math.cos(a), math.sin(a), 0])
                 X = np.arange(0, 2.2, .02)
                 In = f(o+X[:, None]*d+(0, 0, t)) < 0
@@ -165,14 +165,14 @@ def handshop():
     for k in (-1, 1):
         beam(M, (X+k*.12, y-.75, F+.29), (X+k*.12+.02, y+2.62, F+.29), .22, .06, R, col=.95)
     M.solid((X, y+.95, F+.15), (.5, 3.3, .34))
-    T, N = small()
+    T, N = small(200)
     for i, (v, s) in enumerate(((-.55, .20), (-.22, .17), (.12, .24), (.52, .18), (.86, .20), (1.22, .27), (1.62, .18), (1.98, .23), (2.38, .30))):
         idol(M, np.array([X+R.uniform(-.06, .05), y+v, F+.32]), spin(-math.pi/2+R.uniform(-.25, .25)), s, T, N, STONE, tone(R, .8, 1.))
-    for a, b, n in ((big[1]+(.05, 0, -.05), big[0]+(.05, 0, -.05), 34), (two[0], two[3], 16)):
+    for a, b, n in ((big[1]+(.05, 0, -.05), big[0]+(.05, 0, -.05), 20), (two[0], two[3], 12)):
         beads(M, R, a+(0, 0, -.05), b+(0, 0, -.05), n, .35)
-    for i, t in enumerate(np.linspace(.12, .88, 9)):       # and single strings hung to be handled
+    for i, t in enumerate(np.linspace(.14, .88, 7)):       # and single strings hung to be handled
         p = big[1]*(1-t)+big[0]*t-(0, 0, .30*4*t*(1-t)+.12)
-        beads(M, R, p, p-(R.uniform(-.03, .03), .02, R.uniform(.35, .75)), 5+i % 3, .0)
+        beads(M, R, p, p-(R.uniform(-.03, .03), .02, R.uniform(.35, .75)), 4+i % 2, .0)
     return M
 
 
@@ -193,12 +193,17 @@ def headlife():
         H = np.linspace(z0-.06, F+.34, 6)
         G = np.array([[np.array([x*(1-.0)+(.10*(1-(h-F)/2.4))*math.sin(i*1.3), y+.04*math.sin(h*3+i), h+.05*math.sin(i*2.1)*(k == 5)]) for i, (x, y) in enumerate(zip(X, Y))] for k, h in enumerate(H)])
         uv = np.stack(np.broadcast_arrays(np.linspace(0, 1.05, 6)[:, None], (MAT[0]+(MAT[1]-MAT[0])*(np.arange(n) % 3/2.))[None]), -1)
+        off = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0))
+        off *= .022/np.linalg.norm(off, axis=2, keepdims=True)       # the back lies behind the face along the cloth's own slope, or the two would cross at the folds
         for i in range(n-1):       # the weave starts again at every fold
             v0, v1 = MAT[0]+(MAT[1]-MAT[0])*(i % 2)*.5, MAT[0]+(MAT[1]-MAT[0])*((i % 2)*.5+.5)
             t = np.stack([np.repeat(uv[:, :1, 0], 2, 1), np.broadcast_to([v0, v1], (6, 2))], -1)
             c = np.array([1.2, 1.02, .70])*(.80+.25*(i % 2))*np.linspace(1., .72, 6)[:, None, None]*np.ones((6, 2, 3))
-            M.grid(FIBRE, G[:, i:i+2], t, np.minimum(c, 1), False)
-            M.grid(FIBRE, G[:, i:i+2]-(0, .008, 0), t, np.minimum(c*.7, 1), False, True)
+            g = G[:, i:i+2]
+            q = off[:, i:i+2]
+            q = q*np.sign((np.cross(g[0, 1]-g[0, 0], g[1, 0]-g[0, 0])*q[0, 0]).sum())
+            M.grid(FIBRE, g+q, t, np.minimum(c, 1))
+            M.grid(FIBRE, g-q, t, np.minimum(c*.75, 1), flip=True)
     for x in X[::2]:
         craft.turns(M, (x, y0, z0), (1, 0, 0), .10, .12, 1, .012, ROPE)
     q = G[3].mean(0)

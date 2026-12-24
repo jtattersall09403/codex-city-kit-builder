@@ -185,6 +185,7 @@ def carved(M, R, a, b, z0, z1, k, long, plain_=.07):
     n_ = max(1, round(L/long))
     cut = [0, *[L*(i+R.uniform(-.2, .2))/n_ for i in range(1, n_)], L]
     start, h = R.uniform(0, 4), z1-z0
+    M.quad(OLD, *[a+u*s+np.array([0, 0, t])-n*.045 for s, t in ((0, -.03), (L, -.03), (L, h+.03), (0, h+.03))], None, .12)       # dark behind the joints
     tint = np.array([1., .97, .88])
     for s0, s1 in zip(cut, cut[1:]):
         blank = R.random() < plain_
