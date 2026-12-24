@@ -11,14 +11,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the Nine",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    4.77,
-    -3.88,
-    -0.008,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   }
  ],
  "left_free": [
@@ -27,6 +20,5 @@
    "at": "zone:A",
    "why": "small, quiet and little used"
   }
- ],
- "narrow": []
+ ]
 }

@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the boatmen",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -4.21,
-    -1.389,
-    0.0,
-    3.1416
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "cargo-1-goods",
@@ -41,6 +34,5 @@
    "at": "zone:A",
    "why": "the dark corner where the fence stands"
   }
- ],
- "narrow": []
+ ]
 }

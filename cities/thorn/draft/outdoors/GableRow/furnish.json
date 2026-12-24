@@ -11,14 +11,7 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the shops of the row",
-   "why": "a seat out of the way, its back to the wall",
-   "pose": [
-    -4.173,
-    4.799,
-    0.067,
-    5.9971
-   ],
-   "form": "King of the Murkmire.esp:08EAC9"
+   "why": "a seat out of the way, its back to the wall"
   },
   {
    "id": "shelf-1-goods",
@@ -49,6 +42,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

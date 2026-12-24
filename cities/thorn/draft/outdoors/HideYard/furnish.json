@@ -11,14 +11,7 @@
     "fills": "hide-frame-1-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry",
-   "pose": [
-    2.264,
-    4.571,
-    0.0,
-    3.1416
-   ],
-   "form": "Black Marsh.esm:1DE970"
+   "why": "a hide stretched to dry"
   },
   {
    "id": "hide-frame-2",
@@ -28,14 +21,7 @@
     "fills": "hide-frame-2-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry",
-   "pose": [
-    -2.199,
-    4.622,
-    0.0,
-    1.1629
-   ],
-   "form": "Black Marsh.esm:1DE970"
+   "why": "a hide stretched to dry"
   },
   {
    "id": "tall-jar-1",
@@ -45,14 +31,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the tanners",
-   "why": "water or oil, by the wall",
-   "pose": [
-    6.014,
-    4.791,
-    0.0,
-    2.3384
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -61,6 +40,5 @@
    "at": "zone:A",
    "why": "before the working rack"
   }
- ],
- "narrow": []
+ ]
 }

@@ -11,14 +11,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the ward",
-   "why": "water or oil, by the wall",
-   "pose": [
-    -17.008,
-    11.342,
-    0.402,
-    4.6241
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -27,6 +20,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

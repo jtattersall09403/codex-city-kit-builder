@@ -81,7 +81,7 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                         s_ = sh.orient_polygons(s_); rr = [np.array(q.coords)[:-1, :2] for q in (s_.exterior, *s_.interiors)]; F_ = np.concatenate(rr)
                         if len(F_) < 3 or s_.area < .004: continue
                         t = tri2(rr); P = np.column_stack((F_, np.full(len(F_), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t); D_ = F_-F_.mean(0); A = np.linalg.eigh(D_.T @ D_)[1][:, 1]; A = A*(1 if A @ ax > 0 else -1); B_ = D_ @ [-A[1], A[0]]; f_ = np.clip((z(*F_.T)-k*rise)/rise, 0, 1); B_ = B_ if np.sum(B_*(f_-f_.mean())) >= 0 else -B_; v = COPE+.004+(B_-B_.min())/max(np.ptp(B_), .47)*.110
-                        m.tris('trim', P[t], np.stack([D_ @ A/4+(k*.377+u0*.61) % 1, v], -1)[t], (np.ones((len(P), 3))*(shade(P)*(1.12-.34*f_))[:, None])[t])
+                        own = math.sin(k*12.99+u0*7.3)*43.7; own -= math.floor(own); m.tris('trim', P[t], np.stack([D_ @ A/4+(k*.377+u0*.61) % 1, v], -1)[t], (np.ones((len(P), 3))*np.array([1., .985+.03*own, .95+.09*own])*(shade(P)*(1.12-.34*f_)*(.80+.34*own))[:, None])[t])          # no two stones off one bed
             else: m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)

@@ -23,6 +23,7 @@ HELD = {k: [v['size'][0], v['size'][1]+.16, v['size'][2]] for k, v in json.loads
 HELD['small table'] = [HELD['small table'][0], HELD['small table'][1]+.55, HELD['small table'][2]]          # with its stool before it
 
 
+def hash_(k): import zlib; return zlib.crc32(k.encode())
 def pick(r, a): return a[int(r.integers(len(a)))]
 
 
@@ -94,7 +95,7 @@ def stock(trade, r):
 class Ground:
     """The place as drawn, asked by rays."""
     def __init__(self, p, height):
-        import scene; T, _ = faces.world(p.pieces, p.refs, ()); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
+        import scene; T, who = faces.world(p.pieces, p.refs, ()); self.mat = np.array([k for _, k in who]+['land']*len(scene.landmesh().merged()['land'][0])); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
 
     def solid(self, p):
         """What stops a body, as outlines with a foot and a top: it can stand wider than what is drawn."""
@@ -115,6 +116,27 @@ class Ground:
 
 OPEN = {'field-hist': 1.2, 'FieldShelter': .3, 'QuestBerth': .3, 'SaltriceQueenDeck': .5, 'ShipQuay': .6, 'StoneQuay': .6, 'Arrival': .6, 'FortJetty': .3, 'PublicBerth': .3, 'Bridge': .3, 'GrainYard': .5, 'EastWalk': .4}          # how far in from its edge
 SQUARE = {'NineCourt', 'ForgePass', 'Market', 'SaltCourt', 'WeighYard', 'GrainYard', 'ShipQuay', 'StoneQuay', 'Hearing', 'Cistern', 'FortYard'}; MATS = {'rugs', 'produce', 'sacks', 'bales', 'pots', 'spices', 'clothrack', 'crates', 'cargo', 'casks', 'sackpile', 'salt', 'handcart', 'stoneblocks', 'quaytimber', 'bench'}          # what sellers and porters set down away from a wall
+WALLED = ('plaster', 'rubble', 'ashlar', 'wood', 'weave', 'worn')          # walls a peg can be driven into
+RICH = {'Market', 'SaltCourt', 'Coldbrine', 'Cistern', 'GableRow', 'CourtEast', 'CourtWest', 'TempleWalk', 'StepsWest', 'StepsEast', 'BlueArcade', 'TollArch', 'Petitioners', 'BarrackWalk', 'Votive', 'PalaceReturn'}; ROUGH = {'HideYard', 'PuntLane', 'LowerPass', 'DockLane', 'DockSteps', 'ReedEnd', 'RushWalk', 'DryingLane', 'MillAlley', 'OldMill', 'ShipQuay', 'GrainYard', 'LowerRim', 'WeighYard', 'SaltSteps', 'GrainBend', 'Arrival'}; BARE = {'Hearing', 'ClaimsStair', 'ShrineCourt', 'NineCourt', 'FortYard', 'FortRoad', 'FortToll', 'FortJetty', 'FieldShelter', 'SaltriceQueenDeck', 'Bridge', 'field-hist'}          # carpets where cloth is sold and owned; rope, trays and ladders where people work; nothing on the great houses' and the temple's own fronts
+
+
+def walls(g, k, C, r, lay, all_):
+    """Hang something on the blank stretches of a street's walls: nothing over a door, a window, a break in the lime or another hanging."""
+    if k in BARE: return 0
+    kinds = ['carpet', 'carpet', 'drying', 'ropes', 'trays'] if k in RICH else ['ropes', 'trays', 'ladder', 'drying', 'ladder'] if k in ROUGH else ['drying', 'ladder', 'ropes', 'trays', 'carpet']; done = []; most = max(2, min(7, round(len({(round(P[0]/2), round(P[1]/2)) for P, _ in C})/6)))
+    for P, N in C:
+        if len(done) >= most: break
+        if any(np.hypot(*(P[:2]-q[:2])) < 4.2 for q in all_): continue
+        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, 7)); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
+        if (t < 0).any() or not np.isin(g.mat[t], WALLED).all() or (g.mat[t] == 'worn').mean() > .15: continue
+        f = np.polyfit(Z.ravel(), d, 1)          # a battered wall leans away: what hangs on it leans with it
+        if np.abs(np.polyval(f, Z.ravel())-d).max() > .05 or not -.02 < f[0] < .35: continue
+        m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s))[kind]()
+        for n_, rows in m.parts.items(): m.parts[n_] = [(Q+np.stack([0*Q[..., 0], f[0]*Q[..., 2], 0*Q[..., 0]], -1), U, C_, N_) for Q, U, C_, N_ in rows]
+        at = P[:2]+N*(1.3-np.polyval(f, base)); lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
+    return len(done)
+
+
 LOOSE = {'jars', 'pots', 'produce', 'sacks', 'petalstray', 'bowls', 'traywork', 'coal', 'casks', 'coil', 'nets', 'salt'}          # sets of single things, each standing on its own bit of a sloping street
 
 
@@ -163,7 +185,7 @@ def place(p, height, only=None):
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
     import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
-    meshes = {}
+    meshes = {}; hung_ = 0; pegs = []
     def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
     for k, row in BOOK['spaces'].items():
         if k not in area or (only and k not in only): continue
@@ -179,6 +201,7 @@ def place(p, height, only=None):
         ring = poly.exterior; step = np.arange(0, ring.length, .5)                                      # where no wall serves: along the edge of the open ground, facing in
         if k in OPEN:
             e0 = sh.get_coordinates(sh.line_interpolate_point(ring, step)); e1 = sh.get_coordinates(sh.line_interpolate_point(ring, (step+.2) % ring.length)); s_ = 1 if ring.is_ccw else -1; v = (e1-e0)/(np.hypot(*(e1-e0).T)[:, None]+1e-9); nn = np.stack([-v[:, 1], v[:, 0]], 1)*s_; ee = e0+nn*OPEN[k]; zz = np.array([lvl(*q) if flat is None else flat for q in ee]); z0 = zz; zz = zz+1.5-g.far(np.column_stack((ee, zz+1.5)), (0, 0, -1), 4.); edge = [(np.array([*ee[i], zz[i]]), nn[i]) for i in r.permutation(len(ee)) if abs(zz[i]-z0[i]) < .45]
+        hung_ += walls(g, k, C, np.random.default_rng(hash_(k)), lay, pegs)
         i = r.permutation(len(Q))[:400] if k in SQUARE else []; c0 = np.array(poly.centroid.coords[0]); mid = [(np.array([*Q[j], z[j]]), (c0-Q[j])/(np.hypot(*(c0-Q[j]))+1e-9)) for j in i]          # out on the square, facing its middle
         want = [w for q in row['built'] for w in [q.split('*')[0]]*int(q.split('*')[1])]; want += [w for q in row.get('pieces', []) for w in [q.split('*')[0]]*int(q.split('*')[1])]; want.sort(key=lambda w: {'handcart': 0, 'quaytimber': 0, 'stoneblocks': 0, 'jarcart': 0, 'clothrack': 1, 'fish frame': 0, 'wash': 1, 'dye': 1, 'hide frame': 0, 'shelf': 1, 'cargo': 2, 'bench': 0, 'back bench': 0, 'small table': 1, 'store barrel': 1}.get(w, 3))
         for j, name in enumerate(want):
@@ -196,6 +219,7 @@ def place(p, height, only=None):
             t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, 1.5, .8), 'shelf': (.75, .16, .25, 1.4, .27), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
             if t_ and (len(T) > 1 or name in ('rugs', 'shelf')): q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
             out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
+    print('hung on walls', hung_)
     for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
         near = [q for q in meshes if q != c and max(abs(q[0]-c[0]), abs(q[1]-c[1])) == 1]
         if meshes[c].count < 1600 and near: meshes[min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), meshes[q].count))].add(meshes.pop(c))

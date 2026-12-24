@@ -55,14 +55,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "Fort Thornmoth",
-   "why": "water or oil, by the wall",
-   "pose": [
-    -4.687,
-    10.873,
-    0.02,
-    0.0
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   },
   {
    "id": "firewood-1",
@@ -72,14 +65,7 @@
     "fills": "firewood-1-spot"
    },
    "user": "Fort Thornmoth",
-   "why": "fuel for tonight",
-   "pose": [
-    3.418,
-    -10.908,
-    0.02,
-    3.1416
-   ],
-   "form": "ware:SplitLogs"
+   "why": "fuel for tonight"
   }
  ],
  "left_free": [
@@ -88,6 +74,5 @@
    "at": "zone:A",
    "why": "the drill ground and the let-go spot"
   }
- ],
- "narrow": []
+ ]
 }

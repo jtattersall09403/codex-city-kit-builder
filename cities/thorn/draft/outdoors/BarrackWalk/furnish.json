@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the watch",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -1.68,
-    13.576,
-    0.596,
-    4.8707
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "crates-1-goods",
@@ -52,6 +45,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

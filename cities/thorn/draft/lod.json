@@ -1,36 +1,36 @@
 {
  "ARGThoBridge_0": {
-  "full": 376,
+  "full": 377,
   "far": 146,
   "shapes": 4
  },
  "ARGThoBridge_1": {
-  "full": 370,
+  "full": 369,
   "far": 136,
   "shapes": 4
  },
  "ARGThoBridge_2": {
-  "full": 365,
+  "full": 366,
   "far": 136,
   "shapes": 4
  },
  "ARGThoBridge_3": {
-  "full": 363,
+  "full": 366,
   "far": 136,
   "shapes": 4
  },
  "ARGThoBridge_4": {
-  "full": 238,
+  "full": 235,
   "far": 116,
   "shapes": 4
  },
  "ARGThoCistern": {
-  "full": 439,
+  "full": 437,
   "far": 182,
   "shapes": 4
  },
  "ARGThoClaimsStair": {
-  "full": 519,
+  "full": 521,
   "far": 506,
   "shapes": 3
  },
@@ -60,7 +60,7 @@
   "shapes": 3
  },
  "ARGThoCurtain05a": {
-  "full": 587,
+  "full": 589,
   "far": 79,
   "shapes": 3
  },
@@ -75,12 +75,12 @@
   "shapes": 3
  },
  "ARGThoCurtain08a": {
-  "full": 272,
+  "full": 275,
   "far": 55,
   "shapes": 3
  },
  "ARGThoCurtain09a": {
-  "full": 824,
+  "full": 825,
   "far": 123,
   "shapes": 3
  },
@@ -100,22 +100,22 @@
   "shapes": 3
  },
  "ARGThoCurtain13a": {
-  "full": 178,
+  "full": 180,
   "far": 55,
   "shapes": 3
  },
  "ARGThoCurtain14a": {
-  "full": 1184,
+  "full": 1201,
   "far": 187,
   "shapes": 3
  },
  "ARGThoCurtain14b": {
-  "full": 1598,
+  "full": 1599,
   "far": 212,
   "shapes": 3
  },
  "ARGThoCurtain15a": {
-  "full": 1610,
+  "full": 1613,
   "far": 116,
   "shapes": 3
  },
@@ -130,7 +130,7 @@
   "shapes": 3
  },
  "ARGThoCurtain18a": {
-  "full": 1160,
+  "full": 1158,
   "far": 123,
   "shapes": 3
  },
@@ -160,112 +160,117 @@
   "shapes": 3
  },
  "ARGThoDress_0_m4": {
-  "full": 4275,
+  "full": 4278,
   "far": 142,
   "shapes": 1
  },
  "ARGThoDress_0_m5": {
-  "full": 2322,
+  "full": 2315,
   "far": 23,
   "shapes": 1
  },
  "ARGThoDress_1_m2": {
-  "full": 17023,
+  "full": 17789,
   "far": 52,
   "shapes": 1
  },
  "ARGThoDress_1_m3": {
-  "full": 12619,
+  "full": 13158,
   "far": 96,
   "shapes": 1
  },
  "ARGThoDress_1_m4": {
-  "full": 10604,
+  "full": 10872,
   "far": 34,
   "shapes": 1
  },
  "ARGThoDress_2_m3": {
-  "full": 7304,
+  "full": 7305,
   "far": 72,
   "shapes": 1
  },
  "ARGThoDress_m1_m3": {
-  "full": 12616,
+  "full": 13600,
   "far": 84,
   "shapes": 1
  },
  "ARGThoDress_m1_m4": {
-  "full": 21633,
+  "full": 22365,
   "far": 248,
   "shapes": 1
  },
  "ARGThoDress_m1_m5": {
-  "full": 3440,
+  "full": 3681,
   "far": 72,
   "shapes": 1
  },
  "ARGThoDress_m2_m2": {
-  "full": 9402,
+  "full": 10654,
   "far": 48,
   "shapes": 1
  },
  "ARGThoDress_m2_m4": {
-  "full": 12877,
+  "full": 13221,
   "far": 100,
   "shapes": 1
  },
  "ARGThoDress_m2_m5": {
-  "full": 10005,
+  "full": 10274,
   "far": 52,
   "shapes": 1
  },
+ "ARGThoDress_m3_m2": {
+  "full": 3667,
+  "far": 12,
+  "shapes": 1
+ },
  "ARGThoDress_m3_m4": {
-  "full": 16929,
+  "full": 17981,
   "far": 66,
   "shapes": 1
  },
  "ARGThoDress_m3_m5": {
-  "full": 12835,
+  "full": 14161,
   "far": 96,
   "shapes": 1
  },
  "ARGThoDress_m4_m4": {
-  "full": 12741,
+  "full": 13271,
   "far": 44,
   "shapes": 1
  },
  "ARGThoDress_m4_m5": {
-  "full": 9418,
+  "full": 9516,
   "far": 24,
   "shapes": 1
  },
  "ARGThoDress_m5_m3": {
-  "full": 8201,
+  "full": 8683,
   "far": 20,
   "shapes": 1
  },
  "ARGThoDress_m5_m4": {
-  "full": 14662,
+  "full": 15528,
   "far": 88,
   "shapes": 1
  },
  "ARGThoDress_m5_m5": {
-  "full": 1973,
+  "full": 2256,
   "far": 20,
   "shapes": 1
  },
  "ARGThoDress_m6_m3": {
-  "full": 11622,
+  "full": 11955,
   "far": 24,
   "shapes": 1
  },
  "ARGThoFortJetty": {
-  "full": 520,
+  "full": 527,
   "far": 339,
   "shapes": 2
  },
  "ARGThoFortTowers": {
-  "full": 1075,
+  "full": 1079,
   "far": 178,
   "shapes": 4
  },
@@ -275,47 +280,47 @@
   "shapes": 3
  },
  "ARGThoFortYard": {
-  "full": 88,
+  "full": 89,
   "far": 74,
   "shapes": 1
  },
  "ARGThoGrainYard": {
-  "full": 877,
+  "full": 882,
   "far": 70,
   "shapes": 2
  },
  "ARGThoGreatGate": {
-  "full": 1055,
+  "full": 1050,
   "far": 332,
   "shapes": 3
  },
  "ARGThoHouse_Canal01Return1_0": {
-  "full": 1591,
+  "full": 1596,
   "far": 115,
   "shapes": 4
  },
  "ARGThoHouse_Canal01Return1_1": {
-  "full": 3082,
+  "full": 3064,
   "far": 106,
   "shapes": 4
  },
  "ARGThoHouse_Canal01_0": {
-  "full": 1958,
+  "full": 1956,
   "far": 130,
   "shapes": 4
  },
  "ARGThoHouse_Canal01_1": {
-  "full": 725,
+  "full": 726,
   "far": 54,
   "shapes": 4
  },
  "ARGThoHouse_Canal02Return1_0": {
-  "full": 2166,
+  "full": 2159,
   "far": 149,
   "shapes": 4
  },
  "ARGThoHouse_Canal02Return1_1": {
-  "full": 3839,
+  "full": 3835,
   "far": 122,
   "shapes": 4
  },
@@ -325,22 +330,22 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal03Return1_0": {
-  "full": 4227,
+  "full": 4226,
   "far": 144,
   "shapes": 4
  },
  "ARGThoHouse_Canal03Return1_1": {
-  "full": 2495,
+  "full": 2485,
   "far": 134,
   "shapes": 4
  },
  "ARGThoHouse_Canal03_0": {
-  "full": 2847,
+  "full": 2855,
   "far": 91,
   "shapes": 4
  },
  "ARGThoHouse_Canal03_1": {
-  "full": 1387,
+  "full": 1382,
   "far": 150,
   "shapes": 4
  },
@@ -350,32 +355,32 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal04Return1_0": {
-  "full": 1292,
+  "full": 1293,
   "far": 81,
   "shapes": 3
  },
  "ARGThoHouse_Canal04Return1_1": {
-  "full": 3433,
+  "full": 3430,
   "far": 94,
   "shapes": 4
  },
  "ARGThoHouse_Canal04Return1_2": {
-  "full": 1145,
+  "full": 1134,
   "far": 112,
   "shapes": 4
  },
  "ARGThoHouse_Canal04Return1_3": {
-  "full": 576,
+  "full": 574,
   "far": 62,
   "shapes": 3
  },
  "ARGThoHouse_Canal04_0": {
-  "full": 2635,
+  "full": 2638,
   "far": 91,
   "shapes": 4
  },
  "ARGThoHouse_Canal04_1": {
-  "full": 5664,
+  "full": 5667,
   "far": 88,
   "shapes": 4
  },
@@ -385,12 +390,12 @@
   "shapes": 3
  },
  "ARGThoHouse_Canal05Return1_1": {
-  "full": 1310,
+  "full": 1307,
   "far": 65,
   "shapes": 3
  },
  "ARGThoHouse_Canal05_0": {
-  "full": 1515,
+  "full": 1501,
   "far": 68,
   "shapes": 3
  },
@@ -405,12 +410,12 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal06_1": {
-  "full": 6738,
+  "full": 6743,
   "far": 111,
   "shapes": 4
  },
  "ARGThoHouse_Canal07_0": {
-  "full": 1633,
+  "full": 1634,
   "far": 82,
   "shapes": 3
  },
@@ -420,37 +425,37 @@
   "shapes": 3
  },
  "ARGThoHouse_Canal08Return1_0": {
-  "full": 6136,
+  "full": 6155,
   "far": 172,
   "shapes": 4
  },
  "ARGThoHouse_Canal08_0": {
-  "full": 5401,
+  "full": 5382,
   "far": 126,
   "shapes": 4
  },
  "ARGThoHouse_Canal09_0": {
-  "full": 1030,
+  "full": 1028,
   "far": 61,
   "shapes": 3
  },
  "ARGThoHouse_Canal09_1": {
-  "full": 2026,
+  "full": 2033,
   "far": 114,
   "shapes": 5
  },
  "ARGThoHouse_Canal10_0": {
-  "full": 1533,
+  "full": 1532,
   "far": 97,
   "shapes": 5
  },
  "ARGThoHouse_Canal10_1": {
-  "full": 2870,
+  "full": 2879,
   "far": 101,
   "shapes": 4
  },
  "ARGThoHouse_Canal11_0": {
-  "full": 1931,
+  "full": 1937,
   "far": 106,
   "shapes": 4
  },
@@ -460,12 +465,12 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal12_0": {
-  "full": 1966,
+  "full": 1965,
   "far": 79,
   "shapes": 3
  },
  "ARGThoHouse_Canal12_1": {
-  "full": 3403,
+  "full": 3415,
   "far": 104,
   "shapes": 4
  },
@@ -475,102 +480,102 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal13_1": {
-  "full": 1715,
+  "full": 1708,
   "far": 93,
   "shapes": 4
  },
  "ARGThoHouse_Canal14_0": {
-  "full": 4327,
+  "full": 4318,
   "far": 171,
   "shapes": 4
  },
  "ARGThoHouse_Canal14_1": {
-  "full": 4846,
+  "full": 4834,
   "far": 116,
   "shapes": 4
  },
  "ARGThoHouse_Canal15_0": {
-  "full": 412,
+  "full": 415,
   "far": 83,
   "shapes": 2
  },
  "ARGThoHouse_Canal15_1": {
-  "full": 338,
+  "full": 336,
   "far": 47,
   "shapes": 2
  },
  "ARGThoHouse_Canal16Stilt_0": {
-  "full": 314,
-  "far": 70,
-  "shapes": 2
- },
- "ARGThoHouse_Canal16_0": {
-  "full": 453,
-  "far": 87,
-  "shapes": 2
- },
- "ARGThoHouse_Canal16_1": {
-  "full": 369,
-  "far": 63,
-  "shapes": 2
- },
- "ARGThoHouse_Canal17Stilt_0": {
-  "full": 316,
-  "far": 70,
-  "shapes": 2
- },
- "ARGThoHouse_Canal17_0": {
-  "full": 4744,
-  "far": 115,
-  "shapes": 4
- },
- "ARGThoHouse_Canal18Stilt_0": {
   "full": 315,
   "far": 70,
   "shapes": 2
  },
+ "ARGThoHouse_Canal16_0": {
+  "full": 449,
+  "far": 87,
+  "shapes": 2
+ },
+ "ARGThoHouse_Canal16_1": {
+  "full": 370,
+  "far": 63,
+  "shapes": 2
+ },
+ "ARGThoHouse_Canal17Stilt_0": {
+  "full": 315,
+  "far": 70,
+  "shapes": 2
+ },
+ "ARGThoHouse_Canal17_0": {
+  "full": 4745,
+  "far": 115,
+  "shapes": 4
+ },
+ "ARGThoHouse_Canal18Stilt_0": {
+  "full": 314,
+  "far": 70,
+  "shapes": 2
+ },
  "ARGThoHouse_Canal18_0": {
-  "full": 2450,
+  "full": 2444,
   "far": 113,
   "shapes": 4
  },
  "ARGThoHouse_Canal18_1": {
-  "full": 2306,
+  "full": 2308,
   "far": 77,
   "shapes": 3
  },
  "ARGThoHouse_Canal18_2": {
-  "full": 1424,
+  "full": 1426,
   "far": 100,
   "shapes": 4
  },
  "ARGThoHouse_Canal18_3": {
-  "full": 1105,
+  "full": 1092,
   "far": 97,
   "shapes": 4
  },
  "ARGThoHouse_Canal19_0": {
-  "full": 2167,
+  "full": 2166,
   "far": 100,
   "shapes": 4
  },
  "ARGThoHouse_Canal19_1": {
-  "full": 1523,
+  "full": 1530,
   "far": 49,
   "shapes": 4
  },
  "ARGThoHouse_Canal20_0": {
-  "full": 1122,
+  "full": 1119,
   "far": 80,
   "shapes": 3
  },
  "ARGThoHouse_Canal20_1": {
-  "full": 1884,
+  "full": 1887,
   "far": 84,
   "shapes": 3
  },
  "ARGThoHouse_Canal21_0": {
-  "full": 1592,
+  "full": 1582,
   "far": 81,
   "shapes": 3
  },
@@ -590,27 +595,27 @@
   "shapes": 2
  },
  "ARGThoHouse_Canal23_0": {
-  "full": 3260,
+  "full": 3272,
   "far": 118,
   "shapes": 4
  },
  "ARGThoHouse_Canal23_1": {
-  "full": 3372,
+  "full": 3380,
   "far": 118,
   "shapes": 4
  },
  "ARGThoHouse_Canal24Return1_0": {
-  "full": 1882,
+  "full": 1877,
   "far": 115,
   "shapes": 4
  },
  "ARGThoHouse_Canal24_0": {
-  "full": 1993,
+  "full": 2001,
   "far": 120,
   "shapes": 4
  },
  "ARGThoHouse_Canal25Return1_0": {
-  "full": 3180,
+  "full": 3184,
   "far": 173,
   "shapes": 4
  },
@@ -620,7 +625,7 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal25Return2_1": {
-  "full": 1984,
+  "full": 1988,
   "far": 120,
   "shapes": 4
  },
@@ -630,92 +635,92 @@
   "shapes": 4
  },
  "ARGThoHouse_Canal26_0": {
-  "full": 5221,
+  "full": 5218,
   "far": 132,
   "shapes": 5
  },
  "ARGThoHouse_Canal26_1": {
-  "full": 1294,
+  "full": 1296,
   "far": 101,
   "shapes": 5
  },
  "ARGThoHouse_Canal27_0": {
-  "full": 2067,
+  "full": 2078,
   "far": 67,
   "shapes": 3
  },
  "ARGThoHouse_Canal27_1": {
-  "full": 1665,
+  "full": 1663,
   "far": 104,
   "shapes": 4
  },
  "ARGThoHouse_Canal28_0": {
-  "full": 1825,
+  "full": 1830,
   "far": 117,
   "shapes": 4
  },
  "ARGThoHouse_Canal28_1": {
-  "full": 1734,
+  "full": 1728,
   "far": 111,
   "shapes": 4
  },
  "ARGThoHouse_Cardruhn_0": {
-  "full": 1234,
+  "full": 1228,
   "far": 87,
   "shapes": 4
  },
  "ARGThoHouse_Cardruhn_1": {
-  "full": 2249,
+  "full": 2252,
   "far": 121,
   "shapes": 4
  },
  "ARGThoHouse_DockTavern_0": {
-  "full": 1146,
+  "full": 1153,
   "far": 114,
   "shapes": 4
  },
  "ARGThoHouse_DockTavern_1": {
-  "full": 2304,
+  "full": 2300,
   "far": 116,
   "shapes": 4
  },
  "ARGThoHouse_GuildGranary_0": {
-  "full": 3117,
+  "full": 3112,
   "far": 77,
   "shapes": 4
  },
  "ARGThoHouse_GuildGranary_1": {
-  "full": 1091,
+  "full": 1094,
   "far": 57,
   "shapes": 3
  },
  "ARGThoHouse_GuildGranary_2": {
-  "full": 2784,
+  "full": 2782,
   "far": 132,
   "shapes": 4
  },
  "ARGThoHouse_HideStore_0": {
-  "full": 2128,
+  "full": 2133,
   "far": 116,
   "shapes": 4
  },
  "ARGThoHouse_MothArms_0": {
-  "full": 818,
+  "full": 816,
   "far": 74,
   "shapes": 3
  },
  "ARGThoHouse_MothArms_1": {
-  "full": 1206,
+  "full": 1205,
   "far": 60,
   "shapes": 3
  },
  "ARGThoHouse_MothBarracks_0": {
-  "full": 1434,
+  "full": 1435,
   "far": 60,
   "shapes": 3
  },
  "ARGThoHouse_MothBarracks_1": {
-  "full": 861,
+  "full": 862,
   "far": 74,
   "shapes": 3
  },
@@ -725,57 +730,57 @@
   "shapes": 3
  },
  "ARGThoHouse_MothBond_1": {
-  "full": 861,
+  "full": 862,
   "far": 74,
   "shapes": 3
  },
  "ARGThoHouse_MothCaptain_0": {
-  "full": 815,
+  "full": 818,
   "far": 74,
   "shapes": 3
  },
  "ARGThoHouse_MothCaptain_1": {
-  "full": 1206,
+  "full": 1210,
   "far": 60,
   "shapes": 3
  },
  "ARGThoHouse_NineReturn1_0": {
-  "full": 1374,
+  "full": 1375,
   "far": 82,
   "shapes": 3
  },
  "ARGThoHouse_NineReturn1_1": {
-  "full": 1442,
+  "full": 1441,
   "far": 113,
   "shapes": 3
  },
  "ARGThoHouse_NineReturn1_2": {
-  "full": 1467,
+  "full": 1468,
   "far": 68,
   "shapes": 3
  },
  "ARGThoHouse_Nine_0": {
-  "full": 3871,
+  "full": 3866,
   "far": 95,
   "shapes": 3
  },
  "ARGThoHouse_Nine_1": {
-  "full": 1357,
+  "full": 1359,
   "far": 63,
   "shapes": 3
  },
  "ARGThoHouse_OldKeepReturn1_0": {
-  "full": 2055,
+  "full": 2057,
   "far": 66,
   "shapes": 3
  },
  "ARGThoHouse_OldKeepReturn1_1": {
-  "full": 1360,
+  "full": 1362,
   "far": 72,
   "shapes": 3
  },
  "ARGThoHouse_OldKeepReturn1_2": {
-  "full": 2542,
+  "full": 2541,
   "far": 77,
   "shapes": 3
  },
@@ -785,7 +790,7 @@
   "shapes": 3
  },
  "ARGThoHouse_ResinShopReturn1_1": {
-  "full": 2408,
+  "full": 2410,
   "far": 140,
   "shapes": 4
  },
@@ -795,102 +800,102 @@
   "shapes": 3
  },
  "ARGThoHouse_ResinShop_1": {
-  "full": 3198,
+  "full": 3177,
   "far": 119,
   "shapes": 4
  },
  "ARGThoHouse_ResinShop_2": {
-  "full": 2623,
+  "full": 2626,
   "far": 76,
   "shapes": 3
  },
  "ARGThoHouse_Riana_0": {
-  "full": 1192,
+  "full": 1194,
   "far": 108,
   "shapes": 4
  },
  "ARGThoHouse_Riana_1": {
-  "full": 1465,
+  "full": 1464,
   "far": 57,
   "shapes": 4
  },
  "ARGThoHouse_TearFactors_0": {
-  "full": 1379,
+  "full": 1385,
   "far": 120,
   "shapes": 4
  },
  "ARGThoHouse_TearFactors_1": {
-  "full": 1330,
+  "full": 1332,
   "far": 74,
   "shapes": 3
  },
  "ARGThoHouse_TollClerkReturn1_0": {
-  "full": 2555,
+  "full": 2543,
   "far": 117,
   "shapes": 4
  },
  "ARGThoHouse_TollClerkReturn1_1": {
-  "full": 2172,
+  "full": 2157,
   "far": 158,
   "shapes": 4
  },
  "ARGThoHouse_TollClerk_0": {
-  "full": 1601,
+  "full": 1605,
   "far": 64,
   "shapes": 3
  },
  "ARGThoHouse_TollClerk_1": {
-  "full": 1607,
+  "full": 1605,
   "far": 118,
   "shapes": 3
  },
  "ARGThoHouse_TwoLanternsReturn1_0": {
-  "full": 1177,
+  "full": 1181,
   "far": 91,
   "shapes": 5
  },
  "ARGThoHouse_TwoLanternsReturn1_1": {
-  "full": 2384,
+  "full": 2376,
   "far": 113,
   "shapes": 5
  },
  "ARGThoHouse_TwoLanternsReturn1_2": {
-  "full": 2105,
+  "full": 2103,
   "far": 113,
   "shapes": 5
  },
  "ARGThoHouse_TwoLanterns_0": {
-  "full": 2464,
+  "full": 2459,
   "far": 90,
   "shapes": 5
  },
  "ARGThoHouse_TwoLanterns_1": {
-  "full": 3161,
+  "full": 3155,
   "far": 121,
   "shapes": 5
  },
  "ARGThoHouse_Vicecanons_0": {
-  "full": 2218,
+  "full": 2211,
   "far": 113,
   "shapes": 3
  },
  "ARGThoHouse_Vicecanons_1": {
-  "full": 2762,
+  "full": 2756,
   "far": 96,
   "shapes": 4
  },
  "ARGThoHouse_WestForge_0": {
-  "full": 2070,
+  "full": 2067,
   "far": 79,
   "shapes": 3
  },
  "ARGThoHouse_WestForge_1": {
-  "full": 1362,
+  "full": 1367,
   "far": 96,
   "shapes": 3
  },
  "ARGThoIslandLandings": {
-  "full": 451,
+  "full": 454,
   "far": 204,
   "shapes": 2
  },
@@ -930,12 +935,12 @@
   "shapes": 2
  },
  "ARGThoMark_ConclaveOne_0": {
-  "full": 3705,
+  "full": 3734,
   "far": 462,
   "shapes": 6
  },
  "ARGThoMark_MerchantHall_0": {
-  "full": 4747,
+  "full": 4740,
   "far": 226,
   "shapes": 7
  },
@@ -945,32 +950,32 @@
   "shapes": 3
  },
  "ARGThoMark_OldKeep_1": {
-  "full": 1935,
+  "full": 1931,
   "far": 93,
   "shapes": 3
  },
  "ARGThoMark_SaintRorisReturn1_0": {
-  "full": 4499,
+  "full": 4500,
   "far": 1451,
   "shapes": 7
  },
  "ARGThoMark_SaintRoris_0": {
-  "full": 4658,
+  "full": 4652,
   "far": 590,
   "shapes": 6
  },
  "ARGThoMark_StoneMarket_0": {
-  "full": 1873,
+  "full": 1871,
   "far": 519,
   "shapes": 3
  },
  "ARGThoMark_ThornPalace_0": {
-  "full": 11206,
+  "full": 11196,
   "far": 2152,
   "shapes": 6
  },
  "ARGThoMark_Ulvarys_0": {
-  "full": 5173,
+  "full": 5159,
   "far": 230,
   "shapes": 6
  },
@@ -980,37 +985,37 @@
   "shapes": 3
  },
  "ARGThoMark_Ulvarys_2": {
-  "full": 969,
+  "full": 964,
   "far": 98,
   "shapes": 4
  },
  "ARGThoMark_Votives_0": {
-  "full": 3653,
+  "full": 3659,
   "far": 528,
   "shapes": 6
  },
  "ARGThoRitualPool": {
-  "full": 672,
+  "full": 675,
   "far": 456,
   "shapes": 5
  },
  "ARGThoSaltriceQueen": {
-  "full": 3466,
+  "full": 3463,
   "far": 536,
   "shapes": 4
  },
  "ARGThoShip": {
-  "full": 453,
+  "full": 455,
   "far": 346,
   "shapes": 3
  },
  "ARGThoStairPylon": {
-  "full": 793,
+  "full": 795,
   "far": 261,
   "shapes": 5
  },
  "ARGThoStele": {
-  "full": 206,
+  "full": 205,
   "far": 62,
   "shapes": 2
  },
@@ -1025,42 +1030,42 @@
   "shapes": 3
  },
  "ARGThoWallPylon140": {
-  "full": 490,
+  "full": 515,
   "far": 28,
   "shapes": 2
  },
  "ARGThoWallPylon150": {
-  "full": 516,
+  "full": 512,
   "far": 22,
   "shapes": 2
  },
  "ARGThoWallPylon160": {
-  "full": 495,
+  "full": 490,
   "far": 25,
   "shapes": 2
  },
  "ARGThoWallPylon170": {
-  "full": 454,
+  "full": 452,
   "far": 18,
   "shapes": 2
  },
  "ARGThoWallPylon190": {
-  "full": 519,
+  "full": 518,
   "far": 18,
   "shapes": 2
  },
  "ARGThoWallPylon230": {
-  "full": 492,
+  "full": 490,
   "far": 20,
   "shapes": 2
  },
  "ARGThoWallPylon250": {
-  "full": 486,
+  "full": 489,
   "far": 18,
   "shapes": 2
  },
  "ARGThoWallPylon270": {
-  "full": 493,
+  "full": 491,
   "far": 19,
   "shapes": 2
  },

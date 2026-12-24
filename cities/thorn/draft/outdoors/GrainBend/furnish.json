@@ -11,14 +11,7 @@
     "fills": "firewood-1-spot"
    },
    "user": "the grain porters",
-   "why": "fuel for tonight",
-   "pose": [
-    6.492,
-    2.01,
-    0.0,
-    4.1224
-   ],
-   "form": "ware:SplitLogs"
+   "why": "fuel for tonight"
   }
  ],
  "left_free": [
@@ -27,6 +20,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

@@ -223,6 +223,48 @@ def bunch(m, at, k, h=.34, r=.08, yaw=0.):
     a, b, c, d = HEAPS[k]; n = 3; A = np.linspace(0, math.tau, n+1)+yaw; p = [(.012, 0), (r*.5, -h*.3), (r, -h*.68), (.01, -h)]; sq = .3 if k == 'fish' else 1.; G = np.array([[(at[0]+q*math.cos(t), at[1]+q*math.sin(t)*sq, at[2]+z) for t in A] for q, z in p]); U = np.array([[(a+(c-a)*(.08+.84*abs((i/2*2) % 2-1)), b+(d-b)*(.95+.9*z/h)) for i in range(n+1)] for q, z in p]); m.grid('wares', G, U, np.array([.6, .85, 1., .7])[:, None]*np.ones(n+1), True, False)
 
 
+# ---------------------------------------------------------------- what hangs on a wall: the wall is y 0, the street is toward -y
+def peg(m, x, z, out=.13): pole(m, (x, .04, z-.02), (x, -out, z+.03), .02, n=4, col=.8)
+
+
+def carpet(w=1.2, h=1.9, seed=0):
+    """A woven carpet hung out on a pole over two pegs, its fringe down."""
+    m = Mesh(); [peg(m, g*w*.42, h+.03) for g in (-1, 1)]; pole(m, (-w/2-.12, -.09, h+.05), (w/2+.12, -.09, h+.05), .024, n=5); X = np.linspace(-.5, .5, 7); T = np.linspace(0, 1, 7)[::-1]; x, t = np.meshgrid(X, T); y = -.075-.018*np.sin(9*x+seed)*t-.012*np.sin(5*t+seed)+.03*t; P = np.stack([x*w*(1-.03*t), y-.03*(1-t), h+.05-t*h], -1)
+    m.grid('wares', P, band('rug', (T*h+.4*seed)[:, None], X[None]+.5), 1-.16*np.abs(np.sin(9*x+seed))*t, True, False); m.quad('wares', P[0, 0]-[0, 0, .09], P[0, -1]-[0, 0, .09], P[0, -1], P[0, 0], band('rope', [0, w, w, 0], [.1, .1, .9, .9]), 1.05); return m
+
+
+def ropes(seed=0):
+    """Two coils of rope on pegs, one below the other's shoulder."""
+    m = Mesh(); A = np.linspace(0, math.tau, 11); c = np.linspace(0, math.tau, 4)
+    for x, z, r in ((-.27, .62, .23), (.30, .50, .28)):
+        peg(m, x, z+r*1.12, .2)
+        for i in range(2): q = r*(1-.09*i); O = np.stack([np.sin(A), 0*A, np.cos(A)*1.15], -1); C = O*q+[x, -.06-.055*i, z]; m.grid('wares', C[:, None]+.032*(np.cos(c)[None, :, None]*O[:, None]+np.sin(c)[None, :, None]*np.array([0, 1., 0])), band('rope', A[:, None]*q, c[None]/math.tau), (.78-.26*np.sin(c))[None]*np.ones((11, 1)), True, False)
+    return m
+
+
+def drying(seed=0, L=1.5):
+    """Bunches drying on a rail under the eaves."""
+    m = Mesh(); r = np.random.default_rng(seed); [peg(m, g*L*.44, .62, .16) for g in (-1, 1)]; pole(m, (-L/2, -.13, .65), (L/2, -.13, .65), .02, n=4); x = -L/2+.14
+    while x < L/2-.08: bunch(m, (x, -.13, .64), ('greens', 'madder', 'greens', 'saffron', 'roots')[int(r.integers(5))], r.uniform(.30, .52), r.uniform(.07, .10), r.uniform(0, 2)); x += r.uniform(.17, .26)
+    return m
+
+
+def trays(seed=0):
+    """Winnowing trays hung flat to be out of the way: a big one and two smaller."""
+    m = Mesh()
+    for x, z, r in ((-.02, .98, .36), (-.34, .34, .25), (.33, .38, .28)):
+        A = np.linspace(0, math.tau, 13); q = [(.02, -.035), (r, -.10), (r*1.03, -.02)]; m.grid('wares', np.array([[(x+a*math.sin(t), y, z+a*math.cos(t)) for t in A] for a, y in q]), band('wicker', np.linspace(0, 1.6, 13)[None]+.3*seed, np.array([.05, .9, .97])[:, None]), np.array([.8, 1.1, .6])[:, None]*np.ones(13), True, False)
+    return m
+
+
+def ladder(h=3.3, seed=0):
+    """A roof ladder, stood close against its wall."""
+    m = Mesh(); y = lambda z: -.42+.36*z/h
+    for g in (-1, 1): pole(m, (g*.25, y(0), 0), (g*.20, y(h), h), .034, n=5, col=.9)
+    for i in range(int(h/.33)): z = .3+.33*i; pole(m, (-.27, y(z)-.02, z), (.27, y(z)-.02, z+.01*math.sin(i*2.7+seed)), .019, n=4, col=1.05)
+    m.solid((0, -.22, h/2), (.5, .44, h)); return m
+
+
 def steps(fills, w=1.5, n=3, seed=0):
     """A seller's stepped shelf, the goods rising to the back; 0.9 deep."""
     m = Mesh(); r = np.random.default_rng(seed); k = 0
