@@ -19,8 +19,8 @@ LEAF, UNDER, HORN, PETAL, MOSS, ROCK, TIMBER, FIBRE = ("HigLeaf", "HigUnder", "H
 OWN = (LEAF, UNDER, HORN, PETAL, MOSS, ROCK)
 mesh.TILE.update({LEAF: 4., UNDER: 4., HORN: 3., PETAL: 1., MOSS: 1., ROCK: 4., TIMBER: 2., FIBRE: 2.})
 _h = "Highwater\\"
-LOOKS = {LEAF: dict(sheet=_h+LEAF, gloss=55, spec=.55, solid="wood"), UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.45, solid="wood"),
-         HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), PETAL: dict(sheet=_h+PETAL, gloss=14, spec=.15, glow=.9, solid="cloth"),
+LOOKS = {LEAF: dict(sheet=_h+LEAF, gloss=55, spec=.55, solid="wood"), UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.8, solid="wood"),
+         HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), PETAL: dict(sheet=_h+PETAL, gloss=14, spec=.15, glow=.8, solid="cloth"),
          MOSS: dict(sheet=_h+MOSS, gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), ROCK: dict(sheet=_h+ROCK, gloss=50, spec=.55),
          TIMBER: dict(sheet="Tsonac\\"+TIMBER, gloss=30, spec=.3, solid="wood"), FIBRE: dict(sheet="Tsonac\\"+FIBRE, gloss=16, spec=.2, solid="wood")}
 WOOD = craft.Stock(TIMBER, {**{f"b{i}": (i/8+.004, (i+1)/8-.004) for i in range(7)}, "end": (.879, .996)}, 2.)
@@ -45,7 +45,7 @@ def pole(M, a, b, r, R, sides=6, col=None, taper=.85, caps=True):
     u = R.random()
     UV = np.array([[(u+L/2*i/2., 1-(v0+.113*abs(((j/sides*2) % 2)-1))) for j in range(sides+1)] for i in range(3)])
     c = R.uniform(.7, .95) if col is None else col
-    M.grid(TIMBER, P, UV, c, True, flip=False)
+    M.grid(TIMBER, P, UV, c, True, flip=True)
     if caps:
         for k, n in ((0, -f), (2, f)):
             ring = P[k, :-1] if k else P[k, :-1][::-1]

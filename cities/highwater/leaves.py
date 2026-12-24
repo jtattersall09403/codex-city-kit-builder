@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 import leaf
+import moss
 from stock import HERE, rand, unit
 
 DECK = 6.4
@@ -30,15 +31,15 @@ def bank(x, y):
 
 
 SHAPE = {
-    1: dict(notch=-150, open=[(38, 1.7)], low=[(-78, 1.9, .42)], eaten=1, tint=(1., 1., .96), keep=[(-3.6, -.6, 5.2)]),
+    1: dict(notch=-150, open=[(22, 1.7)], low=[(-78, 1.9, .42)], eaten=1, tint=(1., 1., .96), keep=[(-3.6, -.6, 5.2)]),
     2: dict(notch=205, open=[(90, 3.6), (-52, 1.9), (-128, 1.9)], low=[(-90, 7.4, .10), (-22, 3., .62), (20, 2.6, .5), (160, 2., .35)], eaten=3, tint=(.96, .92, .72), keep=[(0, 0, 3.2), (0, 6, 3.2), (0, -6, 3.2)]),
-    3: dict(notch=-64, open=[(151, 1.7)], low=[(20, 1.6, .55)], eaten=1, tint=(.94, 1., .92), keep=[(0, 0, 4.6)]),
-    4: dict(notch=182, open=[(LAND, 4.4), (toward(4, 5), 1.8)], low=[(LAND+22, 2.4, .5), (LAND-24, 2., .35), (-120, 1.4, .6)], eaten=2, droop=bank, swell=lambda d: 1.5*leaf.bell(d, LAND, 26)**.7, tint=(1., .98, .86), pond=(-3.6, -2.6, 2.1), keep=[(2, 4, 3)]),
-    5: dict(notch=70, open=[(toward(5, 4), 1.8), (toward(5, 6), 1.8)], low=[(-110, 2.2, .3)], eaten=3, pond=(1.2, 3.2, 2.5), tint=(.90, 1., .88)),
-    6: dict(notch=-100, open=[(toward(6, 5), 1.8), (toward(6, 7), 1.8)], low=[(48, 1.6, .5), (75, 1.2, .7)], eaten=2, pond=(-.5, -4.3, 2.0), tint=(1., .96, .80)),
+    3: dict(notch=-64, open=[(160, 1.7)], low=[(20, 1.6, .55)], eaten=1, tint=(.94, 1., .92), keep=[(0, 0, 4.6)]),
+    4: dict(notch=150, open=[(LAND, 4.4), (toward(4, 5), 1.8)], low=[(LAND+22, 2.4, .5), (LAND-24, 2., .35), (-120, 1.4, .6)], eaten=2, droop=bank, swell=lambda d: 1.5*leaf.bell(d, LAND, 26)**.7, tint=(1., .98, .86), pond=(-3.6, -2.6, 2.1), keep=[(2, 4, 3)]),
+    5: dict(notch=215, open=[(toward(5, 4), 1.8), (toward(5, 6), 1.8)], low=[(-110, 2.2, .3)], eaten=3, pond=(1.2, 3.2, 2.5), tint=(.90, 1., .88)),
+    6: dict(notch=100, open=[(toward(6, 5), 1.8), (toward(6, 7), 1.8)], low=[(48, 1.6, .5)], eaten=2, pond=(-.5, -4.3, 2.0), tint=(1., .96, .80)),
     7: dict(notch=118, open=[(toward(7, 6), 1.8), (toward(7, 8), 1.8)], low=[(-70, 3., .2)], eaten=3, pond=(3.6, -3.4, 2.7), tint=(.92, .98, .94), egg=.055),
     8: dict(notch=-135, open=[(toward(8, 7), 1.8), (toward(8, 9)-2, 2.0)], low=[(-14, 2.2, .55)], eaten=2, pond=(-1.6, 3.9, 2.1), tint=(1., 1., .90)),
-    9: dict(notch=118, open=[(LEAN[9][0]+180, 2.1), (LEAN[9][0]-4, 6.4)], low=[(-22, 2.4, .5), (80, 2.2, .4), (150, 1.6, .5)], eaten=3, tint=(.90, .90, .70), gap=9., keep=[(5, 3, 3.2), (-5, -3, 3)]),
+    9: dict(notch=118, open=[(LEAN[9][0]+180, 2.1), (LEAN[9][0]-4, 6.4)], low=[(-112, 4.6, .10), (-22, 2.4, .5), (80, 2.2, .4), (150, 1.6, .5)], eaten=3, tint=(.90, .90, .70), gap=9., keep=[(5, 3, 3.2), (-5, -3, 3)]),
 }
 
 
@@ -79,22 +80,33 @@ def stalks(ground):
         h = z1-z0
         out[n] = leaf.stalk(str(n), [(*(c+foot), z0), (*(c+a[1:]), z0+h*a[0]), (*(c+b[1:]), z0+h*b[0]), (*c, z1)], r)
     # the two that gave way: the stalk has folded, and the fold still props the leaf
-    for n, foot, side, bow in ((2, (-1.4, -3.6), (2.3, -2.2), 1.), (9, (-3.4, 1.4), (1.2, 2.7), 1.)):
-        c = on(n, 0, 0, -.36)
+    for n, foot, side, r in ((2, (-1.6, -3.4), (2.2, -1.9), .43), (9, (-3.2, 1.6), (1.3, 2.5), .41)):
+        c = on(n, 0, 0, -.38)
         z0 = ground(c[0]+foot[0], c[1]+foot[1])-.45
         up = lean(n) @ (0, 0, 1.)
-        k = np.array([c[0]+side[0], c[1]+side[1], (z0+c[2])/2+.1])
-        lo = leaf.stalk(f"{n} lower", [(c[0]+foot[0], c[1]+foot[1], z0), (c[0]+foot[0]*.75+side[0]*.25, c[1]+foot[1]*.75+side[1]*.25, z0+1.0), k], .43, 8, crown=False)
-        hi = leaf.stalk(f"{n} upper", [k+(0, 0, -.12), (k+c-up*.9)/2+(0, 0, .12), c-up*.45, c], .42, 9, foot=False)
-        out[n] = lo.add(hi)
+        k = np.array([c[0]+side[0], c[1]+side[1], (z0+c[2])/2+.05])
+        a = np.array([c[0]+foot[0], c[1]+foot[1], z0])
+        out[n] = leaf.stalk(f"{n}", [a, a+(k-a)*(.35, .35, .55)+(0, 0, .25), k+(0, 0, -.18), k+(0, 0, .22), k+(c-k)*(.6, .6, .55), c-up*.35, c], r, 19, kink=k)
     return out
 
 
 def pieces(ground):
+    import planks
     out = {}
     for n in AT:
-        M = make(n).mesh()
+        L = make(n)
+        M = L.mesh()
+        if n == 2:
+            L.steps(M, 90, 1.5, -7.2, 7.9)
+        if n == 9:
+            L.steps(M, LEAN[9][0], .9, -6.8, 6.6, .95)
         out[f"Leaf{n}"] = leaf.carry(M, lean(n), (*AT[n], MID.get(n, DECK)))
     for n, M in stalks(ground).items():
         out[f"Stalk{n}"] = M
+    out["Moss9"] = moss.curtain(make(9), lambda p: on(9, *p), lean(9), LEAN[9][0])
+    for k, M in planks.pieces().items():
+        out[k] = M
+    import plan
+    for k, M in out.items():
+        leaf.carry(M, np.eye(3), -np.array(plan.origin(k)))
     return out

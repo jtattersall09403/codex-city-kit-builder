@@ -1,0 +1,291 @@
+[
+ {
+  "id": "arrive.road",
+  "need": "outpost-m11-m63",
+  "kind": "stand",
+  "at": [
+   -114940.0,
+   167235.0,
+   104.3
+  ],
+  "turn": -2.8198,
+  "metres": [
+   -42.0,
+   15.0,
+   1.49
+  ],
+  "for": "the player comes off the road here: flower, boat and the line of leaves in one look"
+ },
+ {
+  "id": "road.clear",
+  "need": "outpost-m11-m63",
+  "kind": "area",
+  "at": [
+   -115570.0,
+   168145.0,
+   125.3
+  ],
+  "turn": -2.536,
+  "metres": [
+   -51.0,
+   28.0,
+   1.79
+  ],
+  "for": "from (-60, 40) to (-42, 15) nothing of the kit's stands: the road"
+ },
+ {
+  "id": "thing.mn02.sithis-beard",
+  "need": "outpost-m11-m63",
+  "kind": "thing",
+  "at": [
+   -105333.3,
+   166334.4,
+   117.4
+  ],
+  "turn": -1.1694,
+  "metres": [
+   95.239,
+   2.134,
+   1.677
+  ],
+  "for": "the one hank that is picked: the held grey moss, hung by its top from the low rim in the gap of the curtain"
+ },
+ {
+  "id": "npc.mn02.crocodile-1",
+  "need": "outpost-m11-m63",
+  "kind": "beast",
+  "at": [
+   -105185.7,
+   166364.0,
+   -55.4
+  ],
+  "turn": -1.1542,
+  "metres": [
+   97.347,
+   2.557,
+   -0.791
+  ],
+  "for": "main quest 2: in the shallows by the low rim, its back to the rim"
+ },
+ {
+  "id": "npc.mn02.crocodile-2",
+  "need": "outpost-m11-m63",
+  "kind": "beast",
+  "at": [
+   -105015.0,
+   166619.2,
+   -27.9
+  ],
+  "turn": -1.5708,
+  "metres": [
+   99.785,
+   6.203,
+   -0.399
+  ],
+  "for": "main quest 2: further out, looking east"
+ },
+ {
+  "id": "npc.mn02.mudcrab-1",
+  "need": "outpost-m11-m63",
+  "kind": "beast",
+  "at": [
+   -104818.0,
+   166857.0,
+   44.1
+  ],
+  "turn": 2.148,
+  "metres": [
+   102.6,
+   9.6,
+   0.63
+  ],
+  "for": "main quest 2: on the grass of the north-east bank"
+ },
+ {
+  "id": "npc.mn02.mudcrab-2",
+  "need": "outpost-m11-m63",
+  "kind": "beast",
+  "at": [
+   -104636.0,
+   166619.0,
+   56.5
+  ],
+  "turn": 1.7648,
+  "metres": [
+   105.2,
+   6.2,
+   0.808
+  ],
+  "for": "main quest 2: on the grass of the north-east bank"
+ },
+ {
+  "id": "bow.leaf8",
+  "need": "outpost-m11-m63",
+  "kind": "stand",
+  "at": [
+   -106365.5,
+   165269.7,
+   447.7
+  ],
+  "turn": -0.8229,
+  "metres": [
+   80.494,
+   -13.076,
+   6.396
+  ],
+  "for": "the archer's place: a clear line to both crocodiles and both mudcrabs"
+ },
+ {
+  "id": "watch.zee-nassa",
+  "need": "outpost-m11-m63",
+  "kind": "work",
+  "at": [
+   -115014.2,
+   165447.0,
+   448.5
+  ],
+  "turn": 0.1828,
+  "metres": [
+   -43.06,
+   -10.542,
+   6.407
+  ],
+  "for": "Zee-nassa's watch place: the road from end to end"
+ },
+ {
+  "id": "line.nur-daro",
+  "need": "outpost-m11-m63",
+  "kind": "work",
+  "at": [
+   -115144.2,
+   164426.9,
+   448.1
+  ],
+  "turn": -3.0222,
+  "metres": [
+   -44.918,
+   -25.115,
+   6.401
+  ],
+  "for": "Nur-daro sits on the torn rim with his feet over and a long line down to the pool"
+ },
+ {
+  "id": "gut.dee-kai",
+  "need": "outpost-m11-m63",
+  "kind": "work",
+  "at": [
+   -114702.0,
+   166269.0,
+   79.1
+  ],
+  "turn": -1.6065,
+  "metres": [
+   -38.6,
+   1.2,
+   1.13
+  ],
+  "for": "Dee-kai's gutting stone at the foot of the ramp"
+ },
+ {
+  "id": "leavings.dee-kai",
+  "need": "outpost-m11-m63",
+  "kind": "work",
+  "at": [
+   -105802.3,
+   166928.0,
+   21.1
+  ],
+  "turn": -2.1668,
+  "metres": [
+   88.539,
+   10.614,
+   0.301
+  ],
+  "for": "where Dee-kai brings the leavings, on the grass north of the broken leaf"
+ },
+ {
+  "id": "shrine",
+  "need": "outpost-m11-m63",
+  "kind": "thing",
+  "at": [
+   -113988.0,
+   166297.0,
+   64.3
+  ],
+  "turn": 0.8076,
+  "metres": [
+   -28.4,
+   1.6,
+   0.918
+  ],
+  "for": "the cut shoot of a Hist bound to a post: held, not made"
+ },
+ {
+  "id": "home.bed",
+  "need": "outpost-m11-m63",
+  "kind": "bed",
+  "at": [
+   -113409.6,
+   165035.3,
+   494.9
+  ],
+  "turn": 1.7802,
+  "metres": [
+   -20.137,
+   -16.424,
+   7.07
+  ],
+  "for": "the player's bunk under the tilt, head to the stern"
+ },
+ {
+  "id": "home.chest",
+  "need": "outpost-m11-m63",
+  "kind": "container",
+  "at": [
+   -113264.3,
+   165059.0,
+   493.5
+  ],
+  "turn": 1.7802,
+  "metres": [
+   -18.062,
+   -16.086,
+   7.05
+  ],
+  "for": "the player's chest, amidships, before the mast"
+ },
+ {
+  "id": "home.lantern",
+  "need": "outpost-m11-m63",
+  "kind": "light",
+  "at": [
+   -113349.4,
+   165065.3,
+   571.9
+  ],
+  "turn": 0.2094,
+  "metres": [
+   -19.277,
+   -15.996,
+   8.17
+  ],
+  "for": "a lantern hung from the tilt's front hoop"
+ },
+ {
+  "id": "basket.line",
+  "need": "outpost-m11-m63",
+  "kind": "work",
+  "at": [
+   -111153.0,
+   166934.0,
+   190.4
+  ],
+  "turn": -0.7854,
+  "metres": [
+   12.1,
+   10.7,
+   2.72
+  ],
+  "for": "the mouth of the hole: Zee-nassa lets the basket down from here at dusk"
+ }
+]

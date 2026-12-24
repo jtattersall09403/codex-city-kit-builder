@@ -8,7 +8,7 @@ import leaves
 import plan
 from stock import HERE, mesh
 
-FILES = dict(leaves=("leaf", "leaves", "stock", "plan"), flower=("leaf", "flower", "stock"))
+FILES = dict(leaves=("leaf", "leaves", "moss", "planks", "stock", "plan"), flower=("leaf", "flower", "stock"))
 MAKE = dict(leaves=lambda: leaves.pieces(plan.ground), flower=lambda: dict(Flower=flower.shell()))
 
 

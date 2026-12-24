@@ -43,10 +43,24 @@ def world(x, y, z):
     return [round(ANCHOR[0]+U*x, 1), round(ANCHOR[1]+U*y, 1), round(U*z, 1)]
 
 
-def site():
-    """piece, x, y, turn, z, what it is. The leaves and their stalks are made in the place's own metres."""
+def origin(key):
+    """A piece's own middle, so that each stands in the cell of the world where it is seen and its corners stay close to its zero."""
     import leaves
-    out = [(f"Leaf{n}", 0., 0., 0., 0., w) for n, w in WHAT.items()]+[(f"Stalk{n}", 0., 0., 0., 0., f"the stalk of the {ORDER[n]} leaf") for n in WHAT]
+    k = key[-1]
+    if key.startswith("Planks"):
+        p, q = [leaves.AT[int(c)] for c in key[-2:]]
+        return round((p[0]+q[0])/2, 2), round((p[1]+q[1])/2, 2), leaves.DECK
+    if k.isdigit():
+        return (*leaves.AT[int(k)], leaves.DECK)
+    return 0., 0., 0.
+
+
+def site():
+    """piece, x, y, turn, z, what it is. What is made in the place's own metres stands at its own middle, unturned."""
+    out = [(f"Leaf{n}", w) for n, w in WHAT.items()]+[(f"Stalk{n}", f"the stalk of the {ORDER[n]} leaf") for n in WHAT]
+    out += [("Moss9", "the curtain of moss on the broken leaf")]
+    out += [(f"Planks{k}", f"the planks from the {ORDER[int(k[0])]} leaf to the {ORDER[int(k[1])]}") for k in ("12", "23", "45", "56", "67", "78", "89")]
+    out = [(k, *origin(k)[:2], 0., origin(k)[2], w) for k, w in out]
     x, y, z = FLOWER
     out.append(("Flower", x, y, 0., z, "the dried flower, the wardens' home"))
     return out
@@ -56,3 +70,47 @@ ORDER = ("", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", 
 WHAT = {1: "the first leaf, the wardens'", 2: "the second leaf, the way up", 3: "the third leaf, with the boat", 4: "the fourth leaf, at the bank", 5: "the fifth leaf", 6: "the sixth leaf", 7: "the seventh leaf", 8: "the eighth leaf", 9: "the ninth leaf, the broken one"}
 FLOWER = (-50.2, -17.8, 6.4)
 BOAT = (-18.6, -16.2, 6.55, math.radians(12))      # its middle, its keel on the leaf, its bow
+
+
+def ponds():
+    """Rain that stands on a leaf: middle x, y, its level, its radius."""
+    import leaves
+    out = []
+    for n, s in leaves.SHAPE.items():
+        if "pond" in s:
+            x, y, r = s["pond"]
+            p = leaves.on(n, x, y, -.045)
+            out.append((*[round(float(v), 3) for v in p], round(r*.90, 2)))
+    return out
+
+
+def lamps():
+    """Lamps as (x, y, z, watts for the preview, colour)."""
+    x, y, z = FLOWER
+    return [(x, y, z+2.9, 160., (1., .62, .42))]
+
+
+HOLE = (14., 12.6, 0., 0., -1.)          # the mouth's middle, x, y; its height is the ground's; the side of it where the basket's line is
+
+
+def main():
+    import hashlib
+    import spots
+    d = HERE/"draft"
+    rows = []
+    for key, x, y, a, z, what in site():
+        rows.append(dict(id="highwater/"+hashlib.sha1(what.encode()).hexdigest()[:16], key="ARGHig"+key, section=SECTION, pos=world(x, y, z), turn=round(-a, 6), scale=1, what=what))
+    if len({r["id"] for r in rows}) != len(rows):
+        raise SystemExit("two pieces share one description")
+    (d/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
+    S = [dict(id=i, need=PLACE, kind=k, at=world(x, y, z), turn=round(math.remainder(a, math.tau), 4), metres=[round(v, 3) for v in (x, y, z)], **{"for": w}) for i, k, x, y, z, a, w in spots.rows()]
+    (d/"spots.json").write_text(json.dumps(S, indent=1)+"\n")
+    W = [dict(id=f"highwater/pond-{i+1}", what="rain on a leaf", at=world(x, y, z), radius=round(r*U, 1), squash=round(1/1.15, 3)) for i, (x, y, z, r) in enumerate(ponds())]
+    (d/"water.json").write_text(json.dumps(W, indent=1)+"\n")
+    print(len(rows), "pieces,", len(S), "spots,", len(W), "ponds")
+
+
+PLACE = "outpost-m11-m63"
+
+if __name__ == "__main__":
+    main()
