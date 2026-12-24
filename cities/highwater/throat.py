@@ -154,6 +154,7 @@ def outside(stake=0., land=None):
             u, v = a+R.gauss(0, .55), b+R.gauss(0, .5)
             if abs(u) > 1.75 or v > 2.5:
                 spots.append((u, v, 0., R.uniform(.9, 1.5) if k_ < 3 else R.uniform(.22, .62)))
+    spots += [(1.72, -1.30, 0., .95), (1.62, -1.78, 0., .80), (1.20, -2.06, 0., .62), (.62, -2.16, 0., .46), (1.98, -2.02, 0., .50), (-1.70, -1.60, 0., .85), (-1.24, -2.02, 0., .60), (-.55, -2.18, 0., .42)]       # bedded against the sill's edge, which would end in a thin lip over the grass
     if land:                     # every one lies on the bank as it is, sunk by a quarter of itself
         spots = [(a, b, land(a, b)-.06*s, s) for a, b, _, s in spots]
     sculpt.shards(M, spots, R, .9)

@@ -179,7 +179,7 @@ class Leaf:
             if any(math.hypot(p[0]-x, p[1]-y) < r+.9 for x, y, r in [*self.keep, *([(self.pond[0], self.pond[1], self.pond[2]*1.3)] if self.pond else [])]):
                 continue
             a = math.degrees(math.atan2(p[1], p[0]))
-            if any(abs((a-o[0]+180) % 360-180) < 14 for o in self.open) or any(np.linalg.norm(p-h[0]) < 2.4 for h in out):
+            if any(abs((a-o[0]+180) % 360-180) < 27 for o in self.open) or any(np.linalg.norm(p-h[0]) < 2.4 for h in out):
                 continue
             e = unit(self.xy((k+.5)/52, f+.05)-p)
             wide = np.linalg.norm(self.xy((k+1)/52, f)-self.xy(k/52, f))*R.uniform(.30, .40)
@@ -281,13 +281,12 @@ class Leaf:
             t_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curl[0], axis=0), axis=1))]/3
             M.grid(HORN, curl, np.stack(np.broadcast_arrays(t_[None], HORNS.v("lip", [.05, .3, .55, .75, .95])[:, None]), -1), np.array([[.62, .66, .40], [.66, .56, .38], [.72, .54, .38], [.34, .24, .17], [.18, .11, .08]])[:, None]*np.ones((5, len(t_), 3)), True, flip=np.cross(curl[1, 1]-curl[0, 1], curl[0, 2]-curl[0, 1])[2] > 0)
             A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
-            v = HORNS.v("lip", [.1, .8])
             for a in range(22):
                 b = (a+1) % 22
                 q, L = [A[a], A[b], B[b], B[a]], np.linalg.norm(A[b]-A[a])/3
                 if np.cross(q[1]-q[0], q[2]-q[0])[:2] @ (p-xy[a]) < 0:
                     q = q[::-1]
-                M.quad(HORN, *q, [(a*L, v[0]), (a*L+L, v[0]), (a*L+L, v[1]), (a*L, v[1])], (.24, .13, .08))          # seen from below against the red: dark, or it reads as a piece of pale wood
+                M.quad(UNDER, *q, [(a*L, 0.), (a*L+L, 0.), (a*L+L, .04), (a*L, .04)], (.16, .11, .09))          # the matt sheet: the horn's shine takes the sun here, and it reads as a block of pale wood however dark it is
         self.crowns(M)
         self.ribs(M)
         self.rim(M)
@@ -366,6 +365,9 @@ class Leaf:
         L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+self.R.random()
         V = HORNS.v(row, np.linspace(.03, .97, fine))
         C = np.clip(np.asarray(col, float)*shade[None, :, None]*np.ones((len(P), fine, 3)), 0, 1)
+        if down:                                 # black with rot about a hole, where the sun comes through on to them: clean wood there reads as a pale block
+            for h in self.holes():
+                C = C*np.interp(self.bite(h, Q[..., :2]), [1.5, 4.5], [.22, 1.])[..., None]
         flip = (np.cross(Q[1, fine//2]-Q[0, fine//2], Q[0, fine//2+1]-Q[0, fine//2]) @ up[0]) > 0
         M.grid(HORN, Q, np.stack(np.broadcast_arrays(L[:, None], V[None]), -1), C, True, flip=flip)
         for e in (0, -1) if cap else ():         # its ends, closed: from below one looks in where it parts
@@ -423,6 +425,8 @@ class Leaf:
                 g = np.linspace(0, 1, 3)
                 f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
                 P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
+                if any(self.bite(h, p) < 1.5 for h in self.holes() for p in (P[:-1, None, :2]+(P[1:]-P[:-1])[:, None, :2]*np.linspace(0, 1, 5)[None, :, None]).reshape(-1, 2)):
+                    continue        # where the skin has rotted through, its thin ties went with it: one left across a hole stands in the sun, pale
                 sag = 1-.30*np.sin(g*math.pi)
                 self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, R.uniform(.78, .95)*np.ones(3), fine=3)
 

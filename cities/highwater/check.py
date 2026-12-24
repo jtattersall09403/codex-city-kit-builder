@@ -56,6 +56,31 @@ def walk(rows, seeds, goals):
     return bad, P
 
 
+def loose(m, weed=-.041, near=.04):
+    """Parts of a leaf that hang in the air: joined to nothing, and nowhere within 4 cm of what is. The weed that floats on the rain is none."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    T = np.concatenate([np.asarray(r[0]).reshape(-1, 3, 3) for rows in m.parts.values() for r in rows])
+    V, i = np.unique(np.round(T.reshape(-1, 3), 3), axis=0, return_inverse=True)
+    i = i.reshape(-1, 3)
+    n, part = connected_components(coo_matrix((np.ones(2*len(i)), (np.r_[i[:, 0], i[:, 1]], np.r_[i[:, 1], i[:, 2]])), (len(V), len(V))), False)
+    part = part[i[:, 0]]
+    w = np.random.default_rng(1).dirichlet((1, 1, 1), 40)
+    S = np.concatenate([np.einsum("sk,tkj->tsj", w, T), T], 1)
+    of, S = np.repeat(part, S.shape[1]), S.reshape(-1, 3)
+    body = of == np.bincount(part).argmax()
+    left = [q for q in range(n) if not body[of == q].any()]
+    while left:
+        t = cKDTree(S[body])
+        got = [q for q in left if t.query(S[of == q], distance_upper_bound=near)[0].min() < near]
+        if not got:
+            break
+        body |= np.isin(of, got)
+        left = [q for q in left if q not in got]
+    return [q for q in left if np.abs(S[of == q, 2]-weed).max() > .02]
+
+
 def main():
     import spots
     import leaves
@@ -73,6 +98,7 @@ def main():
     print(f"  {tris} triangles, {draws} draws, {len(n)} pieces")
     if any(not flat and len(q) > 3 for p in m.values() for h in p.hulls for q, flat in collide.tops(h)):
         bad.append("a tilted floor with more than three corners")
+    bad += [f"{k} has a part that hangs in the air" for k in m if k.startswith("Leaf") and loose(m[k])]
     if tris > 250000 or draws > 220:
         bad.append("budget")
     print("FAULTS: "+", ".join(bad) if bad else "no faults")
