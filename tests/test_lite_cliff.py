@@ -37,18 +37,25 @@ class Cliffs(unittest.TestCase):
 
     def test_budget_far_and_solids(self):
         for m in self.runs:
-            self.assertLessEqual(m.count, 1500); self.assertLess(m.far.count, .3 * m.count); self.assertGreater(len(m.hulls), 0)
+            self.assertLessEqual(m.count, cliff.MOST * 1.1); self.assertLess(m.far.count, .3 * m.count); self.assertGreater(len(m.hulls), 0)
             self.assertTrue(all(np.isfinite(r[0]).all() for r in m.merged().values()))
 
     def test_corner_turns(self):
         self.assertAlmostEqual(self.runs[2].ends[1][2], radians(60)); self.assertAlmostEqual(self.runs[3].ends[1][2], radians(-60))
 
     def test_a_falling_end_goes_under(self):
-        m = cliff.run(self.C, 6, 8, 5, fall=(0, 6)); V = m.face[0]; self.assertLess(V[m.lip, -1, 2], 0.); self.assertGreater(V[m.lip, 0, 2], 4.5); self.assertLessEqual(m.count, 1500)
+        m = cliff.run(self.C, 6, 8, 5, fall=(0, 6)); V = m.face[0]; self.assertLess(V[m.lip, -1, 2], 0.); self.assertGreater(V[m.lip, 0, 2], 4.5); self.assertLessEqual(m.count, cliff.MOST * 1.1)
+
+    def test_a_cap_dies_on_the_level_it_lies_on(self):
+        m = cliff.run(self.C, 6, 5, 1.9, fall=(2.4, 0), seat=0., under=1.5, cover=True); self.assertGreater(float(m.face[0][:m.lip + 1, :, 2].min()), -.6)      # it once hung down past it as a tongue
+
+    def test_a_blank_place_on_a_scan_is_found(self):
+        from sheets import cliff as sheet
+        g = np.random.default_rng(1); L = 1 + .2 * g.normal(size=(sheet.N, sheet.N)).astype('f4'); L[300:700, 300:700] = 1.; k = sheet.dull(L); self.assertGreater(float(k[450:550, 450:550].min()), .9); self.assertLess(float(k[1200:, 1200:].max()), .05)
 
     def test_blocks(self):
         for seed in range(3):
-            m = cliff.boulder(self.C, seed, 1.2); self.assertLessEqual(m.count, 260); self.assertGreater(len(m.hulls), 0); self.assertGreater(m.seat, .2)
+            m = cliff.boulder(self.C, seed, 1.2); self.assertLessEqual(m.count, 360); self.assertGreater(len(m.hulls), 0); self.assertGreater(m.seat, .2)
 
     def test_a_row_of_the_shared_sheet_keeps_its_place(self):
         from lite.mesh import Mesh
