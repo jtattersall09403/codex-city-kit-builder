@@ -66,7 +66,7 @@
 {"id":"cook-2","kind":"cook","at":[7.954,3.004,0.64],
 "width":0.85,"light":true,"light_at":[7.954,2.444,0.79],
 "fixture":"ARGTsoInOven135","shadow":true}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":10101,"draws":85,"solids":38,"placed":33,"models":27,"sheets":10,"textureMB":43.3,"lights":9},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":10531,"draws":86,"solids":39,"placed":34,"models":28,"sheets":10,"textureMB":43.3,"lights":9},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/65fdb397b7e243ee","mesh":"ARGTsoInNicheWorkShelf20","type":"STAT","slot":null,"position":[831.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CookRow"},
@@ -134,6 +134,8 @@
 "yaw":-3.14159,"scale":1,"section":"Tsonac/CookRow"},
 {"id":"tsonac/593675c549d0012a","mesh":"ARGTsoInHangpole300Soot32","type":"STAT","slot":null,"position":[403.2,166.397,157.5],
 "yaw":-0.0,"scale":1,"section":"Tsonac/CookRow"},
-{"id":"tsonac/4d7c429f4eb2a2d8","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/CookRow.1","position":[384.02,-32.2,0.0],
+{"id":"tsonac/8cbc65a84e35516e","mesh":"ARGTsoInQuern62","type":"STAT","slot":null,"position":[643.02,27.44,0.0],
+"yaw":-3.1416,"scale":1,"section":"Tsonac/CookRow"},
+{"id":"tsonac/96310f33fd2e7049","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/CookRow.1","position":[384.02,-32.2,0.0],
 "yaw":3.14178,"scale":1,"section":"Tsonac/CookRow"}],
 "serves":[]}

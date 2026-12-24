@@ -237,7 +237,7 @@ def market_homes():
     return dict(things=[
         bed(1, 'the western stallkeeper', 'behind the screen'), bed(2, 'the eastern stallkeeper', 'the quiet corner'), bed('children-east', 'the eastern children', 'where the mother can see them'),
         t('table-w', 'small table', 'table', {'against': 'w', 'in': 'zone:A', 'along': .63}, 'by the way to the well', user=a, must=True), seat('w-1', 'table-w', 'front', 'the western stallkeeper'), seat('w-2', 'table-w', 'left', 'kin of the stallkeeper'),
-        t('table-e', 'small table', 'table', {'against': 'n', 'in': 'zone:B', 'along': .58}, 'under the window', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern stallkeeper'), seat('e-3', 'table-e', 'right', 'the eastern children'),
+        t('table-e', 'small table', 'table', {'against': 'n', 'in': 'zone:B', 'along': .54}, 'under the window', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern stallkeeper'), seat('e-3', 'table-e', 'right', 'the eastern children'),
         t('stock-1', 'tall jar', 'store', {'against': 'n', 'in': 'zone:A', 'along': .04}, 'tomorrow\'s stall'), by('stock-2', BARREL, 'stock-3', 'right', 'meal, for the stall and the pot', 'n', 'A', 'container', owner=a, contents='food', lock=0), by('stock-3', 'wide basket', 'stock-1', 'right', 'greens', 'n', 'A'),
         on('chest-w', CHEST, 's', 'A', .35, 'clothes and coin', 'container', owner=a, contents='household', lock=0, must=True),
         on('cloth-stock', CHEST, 'e', 'B', .56, 'cloth for the stall', 'container', owner=b, contents='stock', lock=1, must=True), by('cloth-basket', 'lidded basket', 'cloth-stock', 'right', 'thread and ends', 'e', 'B'),
@@ -351,6 +351,7 @@ def mason_west():
         t('level', 'work table', 'table', {'against': 's', 'in': 'zone:A', 'along': .5}, 'templates are cut here', user=me, serves=['rival-masons'], must=True), t('drawing-seat', STOOL, 'seat', {'at': 'slab-1', 'side': 'front', 'gap': .1}, 'measuring is done sitting down', user=me, must=True),
         on('wedges', 'crate', 'w', 'A', .04, 'wedges and line pins'), by('lime', BARREL, 'wedges', 'right', 'lime', 'w', 'A'), by('sand', 'wide basket', 'lime', 'right', 'fine sand', 'w', 'A'),
         on('deeds', CHEST, 'e', 'A', .6, 'the family\'s claim to the seam', 'container', owner=me, contents='stock', lock=3, must=True), on('templates', 'open shelf', 'e', 'A', .15, 'templates, fifty years of them', user=me, must=True),
+        hung('guild-cloth', 'woven panel', 'n', 'A', .15, 1.45, 'the marks of the jobs they have finished'),
         dict(id='chisels', role='goods', put=dict(hung='n', **{'in': 'zone:A'}, along=.67, height=1.7), wide=.9, goods='tools', owner=me, amount='some', why='chisels by width, by the lamp'),
         dict(id='saws', role='goods', put=dict(hung='w', **{'in': 'zone:A'}, along=.35, height=1.7), wide=1.2, goods='tools', owner=me, amount='some', why='saws, lines and mallets over the lime and sand'),
         bed(1, me, 'the warm end'), bed(2, 'the mason\'s children', 'the room over the lane'),

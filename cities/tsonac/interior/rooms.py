@@ -887,7 +887,7 @@ AAAAAAWWWWBBBBBB
     r.fit('oven', (1.3,), 5, 1, 'e', dx=.6, out=.17)
     r.fit('oven', (1.3,), 10, 1, 'w', dx=-.6, out=.17)
     r.berth(0, 1, 'w', -.9)
-    r.berth(15, 5, 'e', .2)
+    r.berth(15, 5, 'e', .3)
     r.free('screen', (2,), 2.4, .1, 90)
     r.fit('bench', (2,), 7, 5, 'n', dx=0)
     r.fit('bench', (2,), 8, 0, 's', dx=0)

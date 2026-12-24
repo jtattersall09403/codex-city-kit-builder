@@ -183,11 +183,14 @@ def spared(name, rec, f):
     return out
 
 
+FIXED = {'Hides': 'tied to the smoking poles, over head height and out of reach', 'HideFrame': 'a frame let into the floor with its skin laced to it', 'Trays': 'pegged into their rack', 'BedP': 'a bed', 'BedS': 'a bed'}
+
+
 def furnish(name, r, rec):
     """(furnish.json's body with every pose, faults, the laid Room, rows of solids)."""
     f = dict(room=name, kind=KIND.get(name, 'home'), about=' '.join(ROOMS[name].__doc__.split()), table=C.table()['digest'], **whole(name))
     f['left_free'] = spared(name, rec, f)
-    f['fixed'] = {'Hides': 'tied to the smoking poles, over head height and out of reach', 'Trays': 'pegged into their rack'}
+    f['fixed'] = {k: why for k in sorted({q['mesh'].split('-')[0] for q in rec.get('refs') or [] if q.get('mesh')}) for w, why in FIXED.items() if w in k}
     solid = [(c, s, R) for c, s, R in boxes(r)]
     faults, room = C.check(rec, f, solid, drawn=drawn(r))
     return f, faults, room, solid
