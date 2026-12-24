@@ -16,6 +16,29 @@ def judge(name):
     return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values()), {' '.join(k): round(v['area'], 3) for k, v in behind(r).items()}
 
 
+def cuts(name):
+    """Hung things whose measured box goes into another thing: a cloth through the table below it, a shelf before the boards behind it."""
+    import numpy as np
+    from interior import export, furnish, needs, rooms
+    r = rooms.build(name)
+    rec = export.record(name, r, [], {})
+    needs.mark(name, rec)
+    out, B = [], []
+    for t in furnish.furnish(name, r, rec)[2].things.values():
+        if t.piece.get('size') and 'rug' not in str(t.row.get('piece')):
+            (x, y, z), a = t.piece['size'], t.pose[3]
+            c, s = abs(np.cos(a)), abs(np.sin(a))
+            h = np.array([(x * c + y * s) / 2, (x * s + y * c) / 2, 0])
+            at = np.array(t.pose[:3], 'f8')
+            B.append((t, at - h, at + h + (0, 0, z)))
+    for i, (t, lo, hi) in enumerate(B):
+        for u, lo2, hi2 in B[i + 1:]:
+            o = np.minimum(hi, hi2) - np.maximum(lo, lo2)
+            if 'hung' in (t.piece['kind'], u.piece['kind']) and (o > .02).all() and o[2] > .10:
+                out.append(f'{t.id} goes into {u.id}: {np.round(o, 2).tolist()}')
+    return name, out
+
+
 class Rooms(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -39,6 +62,11 @@ class Rooms(unittest.TestCase):
     def test_every_face_is_turned_to_the_player(self):
         """In the game a face met from behind is a hole. A sheet's other side is drawn by interior/backs.py, a real hole is mended in its maker."""
         self.assertEqual({}, {n: b for n, *_, b in self.got if sum(b.values()) > .25})      # rims met edge on, from a few of thousands of eyes, are left
+
+    def test_nothing_hung_goes_into_another_thing(self):
+        from interior.rooms import ROOMS
+        with ProcessPoolExecutor(4) as ex:
+            self.assertEqual({}, {n: b for n, b in ex.map(cuts, ROOMS) if b})
 
     def test_the_record_is_this_build(self):
         c = json.loads((DRAFT / 'counts.json').read_text())

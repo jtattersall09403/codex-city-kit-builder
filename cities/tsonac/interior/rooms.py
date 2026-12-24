@@ -222,9 +222,10 @@ BBBCCCDDDAAA
     start(r)
     for i in range(3):
         r.berth(3 * i + 2, 0, 's', .35)
-        r.free('screen', (1,), 3 * i + .08, 3.0, 0, z=.15)
+        r.free('screen', (1,), 3 * i + .08, 2.72, 0, z=.15)
     r.beams('log', 2.75, [(0, 3, 12, 'x')])
     r.free('fascia', (3,), 9, 0, 90, z=0, z0=2.5, z1=3.2, m='wave')
+    r.free('fascia', (9,), 9, 2.96, 180, z=0, z0=2.66, z1=3.07, m='wave')       # over the bays' lower ceilings, behind the beam
     r.fit('oven', (1.2,), 11, 2, 'e', dx=.5)
     r.fit('bench', (2,), 10, 0, 's', dx=0)
     r.use('store', 10.2, .1, 11.8, .9, 'n', who='guests', id='baggage')

@@ -12,7 +12,7 @@
   {"id": "aprons", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "resin never washes out, so aprons stay here", "pose": [2.448, 0.145, 0.965, 3.1416], "form": "ware:CloakRail"},
   {"id": "strings-1", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "counter-1", "where": [0.08, 0.5]}, "why": "dries over the board, clear of the hands", "pose": [1.151, 1.792, 2.262, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "strings-2", "piece": "drying elves ear", "role": "dressing", "put": {"over": "counter-1", "where": [0.92, 0.5]}, "why": "dries over the board, clear of the hands", "pose": [3.452, 1.789, 2.039, 0.0], "form": "Skyrim.esm:034D2D"},
-  {"id": "draining", "role": "goods", "put": {"on": "counter-1"}, "goods": "tools", "owner": "the herbalists", "amount": "some", "why": "ladles, bowls and a scoop"},
+  {"id": "draining", "role": "goods", "put": {"on": "counter-1"}, "goods": "tools", "owner": "the herbalists", "amount": "full", "why": "ladles, bowls, knives and bark"},
   {"id": "jars", "role": "goods", "put": {"on": "racks"}, "goods": "household", "owner": "the herbalists", "amount": "full", "why": "empty jars and a book on potions"},
   {"id": "ready", "role": "goods", "put": {"on": "shelf-1"}, "goods": "for sale", "owner": "the herbalists", "amount": "full", "why": "filled jars waiting to go up to the shop"},
   {"id": "cloths", "piece": "wide basket", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "racks", "to": "left"}, "why": "straining cloths", "pose": [7.079, 3.148, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
@@ -21,6 +21,7 @@
   {"id": "sieve-3", "piece": "flat basket", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.88, "height": 1.75}, "why": "the one with the hole", "pose": [0.457, 0.066, 1.365, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "counter-1", "side": "front", "gap": 0.02}, "why": "resin sticks to bare feet", "pose": [2.377, 0.879, 0.0, 0.0], "form": "ware:RushRug"},
   {"id": "pound", "piece": "work table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0}, "why": "bark is pounded here to thicken the resin", "user": "the herbalists", "pose": [5.498, 0.56, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
-  {"id": "pound-goods", "role": "goods", "put": {"on": "pound"}, "goods": "tools", "owner": "the herbalists", "amount": "some", "why": "a mortar, bark and a scoop"}
+  {"id": "pound-goods", "role": "goods", "put": {"on": "pound"}, "goods": "tools", "owner": "the herbalists", "amount": "some", "why": "a mortar, bark and a scoop"},
+  {"id": "sacks", "piece": "crate", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.25}, "why": "dry bark by the crate, off the wet floor", "owner": "the herbalists", "contents": "ingredient", "lock": 0, "pose": [5.313, 0.244, 0.0, 3.1416], "form": "ware:OpenCrate"}
  ],
  "left_free": [{"id": "board-side", "at": "draining-board", "why": "two people carry a full jar between them here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

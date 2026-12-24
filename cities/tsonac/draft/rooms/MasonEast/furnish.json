@@ -28,6 +28,6 @@
   {"id": "tray-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "s", "in": "zone:B", "along": 0.37, "height": 1.75}, "why": "the bread tray", "pose": [2.774, 3.967, 1.365, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "herbs", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "food", "where": [0.5, 0.5]}, "why": "for the pot", "pose": [3.896, 5.974, 2.205, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "pegs-c", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:C", "along": 0.5, "height": 1.55}, "why": "working clothes", "pose": [8.007, 5.114, 0.965, 4.7124], "form": "ware:CloakRail"},
-  {"id": "cloth-c", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.37, "height": 1.5}, "why": "the old family mark, not shown to buyers", "pose": [6.715, 3.991, 0.537, 3.1416], "form": "King of the Murkmire.esp:0C1E6C"}
+  {"id": "cloth-c", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.37, "height": 1.84}, "why": "the old family mark, not shown to buyers", "pose": [6.715, 3.991, 0.878, 3.1416], "form": "King of the Murkmire.esp:0C1E6C"}
  ],
  "left_free": [{"id": "front", "at": "survey-slab", "why": "both families have stood here shouting"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

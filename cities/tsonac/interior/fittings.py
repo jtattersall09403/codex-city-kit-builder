@@ -839,9 +839,13 @@ def planks(w=1.2, h=2.2, n=7, seed=0):
             else:
                 p.box('timber', -q / 2 + .006, -.018, 0, q / 2 - .006, .018, k, .005, '', jit=.006, tint=(r.uniform(.80, 1), r.uniform(.78, .92), r.uniform(.66, .80)))
         x += w / n
-    for s in (-1, 1):
-        S.bent(p, [(s * (w / 2 + .03), 0, .92), (s * (w / 2 + .03), -.36, .95)], .020, .017, 6)
-    S.crooked(p, (-w / 2 - .09, -.36, .975), (w / 2 + .09, -.36, .98), .022, .019, 7, .010)
+    for s in (-1, 1):                                   # two brackets pegged to the wall, each with a stay, and the rail lashed on their ends
+        q = s * (w / 2 + .055)
+        p.box('timber', q - .05, -.035, .74, q + .05, 0, 1.12, .008, '', jit=.004)
+        S.bent(p, [(q, -.02, 1.03), (q, -.40, 1.05)], .030, .026, 7)
+        S.bent(p, [(q, -.03, .78), (q, -.29, 1.02)], .022, .020, 6)
+        S.lash(p, (q, -.36, 1.055), (0, 1, 0), (0, 0, 1), .030, .028, tail=.08 if s > 0 else 0)
+    S.crooked(p, (-w / 2 - .13, -.36, 1.10), (w / 2 + .13, -.36, 1.105), .026, .023, 7, .010)
     p.solid(-w / 2, -.42, 0, w / 2, 0, h * .8)
     return p
 

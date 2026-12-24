@@ -111,7 +111,7 @@
   {"id": "tub", "piece": "tall jar", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.5}, "why": "water, filled by whoever empties it"}
  ]},
 "DreamLodgings": {"fits": [
-  {"fit": ["hangboards", [1.3, 2, 5], 0.015, 2.013, 0.0, 1.5708], "why": "clean blankets for whoever comes"}
+  {"fit": ["hangboards", [1.0, 2, 5], 0.015, 1.87, 0.0, 1.5708], "why": "clean blankets for whoever comes"}
  ], "things": [
   {"id": "wood", "piece": "short firewood", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "jar", "to": "left"}, "why": "guests feed the fire themselves"},
   {"id": "pot-jar", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "bedding", "to": "right"}, "why": "washing water"},
@@ -240,7 +240,7 @@
   {"id": "wait-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 1}, "why": "whoever writes the dream down", "user": "the students"},
   {"id": "mat-door", "piece": "rush rug", "role": "dressing", "put": {"at": "bench", "side": "front", "gap": 0.02}, "why": "feet are dried before the steps"},
   {"id": "cloaks", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "wet cloaks"},
-  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.5}, "why": "a dream somebody could not say, woven"},
+  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.62}, "why": "a dream somebody could not say, woven"},
   {"id": "herb", "piece": "drying elves ear", "role": "dressing", "put": {"over": "records", "where": [0.15, 0.5]}, "why": "smells of rain"},
   {"id": "chimes-2", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-2", "where": [0.5, 0.5]}, "why": "the second note"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "sealed", "to": "right"}, "why": "oil: a light is kept all night"},
@@ -255,7 +255,7 @@
   {"id": "cloaks-2", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0, "height": 1.55}, "why": "belts and whistles"},
   {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.55}, "why": "lamps and the horn"},
   {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "tools", "owner": "the watch", "amount": "full", "why": "a lamp, a horn and a book on holding a shield"},
-  {"id": "orders", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.5}, "why": "the marks of those not to be let in"},
+  {"id": "orders", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.66}, "why": "the marks of those not to be let in"},
   {"id": "seized-2", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.88}, "why": "what nobody asked for back"},
   {"id": "mat-1", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed"},
   {"id": "mat-2", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-2", "side": "front", "gap": 0.02}, "why": "by the bed"},
@@ -312,7 +312,7 @@
   {"id": "tray-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "s", "in": "zone:B", "along": 0.37, "height": 1.75}, "why": "the bread tray"},
   {"id": "herbs", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "food", "where": [0.5, 0.5]}, "why": "for the pot"},
   {"id": "pegs-c", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:C", "along": 0.5, "height": 1.55}, "why": "working clothes"},
-  {"id": "cloth-c", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.37, "height": 1.5}, "why": "the old family mark, not shown to buyers"}
+  {"id": "cloth-c", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.37, "height": 1.84}, "why": "the old family mark, not shown to buyers"}
  ]},
 "MasonWest": {"fits": [
   {"fit": ["banker", [1.25], 0.022, 2.796, 0.0, 1.5708], "why": "the block in hand, half to the line"},
@@ -361,7 +361,7 @@
   {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0, "height": 1.55}, "why": "cups on nails"},
   {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "household", "owner": "the porters", "amount": "full", "why": "cups, a flute and a bottle"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.8}, "why": "someone was homesick"},
-  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 1, "height": 1.5}, "why": "the colours of three villages"},
+  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 1, "height": 1.66}, "why": "the colours of three villages"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.85, 0.5]}, "why": "hard fish"},
   {"id": "roots", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "food", "where": [0.3, 0.3]}, "why": "strung roots"},
   {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "spare-bed", "side": "front", "gap": 0.02}, "why": "by the bed"},
@@ -378,7 +378,7 @@
   {"id": "helms", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:A", "along": 0.75, "height": 1.55}, "why": "lamps and wedges"},
   {"id": "helms-goods", "role": "goods", "put": {"on": "helms"}, "goods": "tools", "owner": "the crew", "amount": "full", "why": "lamps, wedges and a whistle"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.37, "height": 1.8}, "why": "for the two who did not come up"},
-  {"id": "tally", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.12, "height": 1.5}, "why": "one stripe for each good week"},
+  {"id": "tally", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.12, "height": 1.81}, "why": "one stripe for each good week"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.5, 0.5]}, "why": "dried fish"},
   {"id": "roots", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "food", "where": [0.5, 0.85]}, "why": "strung roots"},
   {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "crew-chest", "side": "front", "gap": 0.02}, "why": "takes the grit off"},
@@ -396,7 +396,7 @@
   {"id": "greens", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.88}, "why": "greens off the first raft"},
   {"id": "cloaks", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "guests' cloaks"},
   {"id": "cloaks-2", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0, "height": 1.55}, "why": "more cloaks"},
-  {"id": "cloth-a", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0, "height": 1.5}, "why": "a raft race, long ago"},
+  {"id": "cloth-a", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0, "height": 1.84}, "why": "a raft race, long ago"},
   {"id": "feather", "piece": "feather hanging", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 1, "height": 1.65}, "why": "a debt paid in feathers"},
   {"id": "fish-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "hearth-pot", "where": [0.15, 0.5]}, "why": "smoked fish"},
   {"id": "fish-2", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "counter-1", "where": [0.15, 0.5]}, "why": "roots drying"},
@@ -450,7 +450,7 @@
   {"id": "sap-3", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "the thin sap, for lamps"},
   {"id": "thin", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food", "to": "right"}, "why": "strainer cloths"},
   {"id": "fuel", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:B", "along": 0.5}, "why": "a slow fire wants small wood"},
-  {"id": "kin-cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 1, "height": 1.5}, "why": "hides the wall the damp comes through"},
+  {"id": "kin-cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 1, "height": 1.84}, "why": "hides the wall the damp comes through"},
   {"id": "ware-2", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.5}, "why": "lamp resin, the cheap kind"}
  ]},
 "SmokeHouse": {"fits": [
@@ -512,8 +512,8 @@
   {"id": "water-2", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "water", "to": "right"}, "why": "cups are dipped in this"},
   {"id": "gifts-3", "piece": "crate", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0}, "why": "a gift from the quarry"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "seal", "to": "left"}, "why": "oil for the bowls"},
-  {"id": "banner-3", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.37, "height": 1.5}, "why": "the raft folk's banner"},
-  {"id": "banner-4", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.63, "height": 1.5}, "why": "the carvers' banner"},
+  {"id": "banner-3", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.37, "height": 1.93}, "why": "the raft folk's banner"},
+  {"id": "banner-4", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.63, "height": 1.93}, "why": "the carvers' banner"},
   {"id": "banner-5", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0, "height": 1.5}, "why": "the market's banner"},
   {"id": "banner-6", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.5}, "why": "the banner of those who drowned"},
   {"id": "plume-1", "piece": "feather hanging", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.65}, "why": "over the door"},
@@ -535,7 +535,7 @@
   {"id": "left-4", "role": "goods", "put": {"on": "plinth-4"}, "goods": "offerings", "owner": "the council", "amount": "few", "why": "a dish of meal"},
   {"id": "left-6", "role": "goods", "put": {"on": "plinth-6"}, "goods": "offerings", "owner": "the council", "amount": "few", "why": "what the masons turned up: they put it back at night"},
   {"id": "left-7", "role": "goods", "put": {"on": "plinth-7"}, "goods": "offerings", "owner": "the council", "amount": "few", "why": "a lamp left burning by somebody"},
-  {"id": "wall-1", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.88, "height": 1.7}, "why": "an old council mat, its colours gone"},
+  {"id": "wall-1", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.88, "height": 1.99}, "why": "an old council mat, its colours gone"},
   {"id": "wall-2", "role": "goods", "put": {"hung": "w", "in": "zone:A", "along": 0.5, "height": 1.7}, "wide": 1.3, "goods": "household", "owner": "the council", "amount": "some", "why": "gifts to the council, hung where the giver can see them"},
   {"id": "wall-3", "role": "goods", "put": {"hung": "w", "in": "zone:A", "along": 0.12, "height": 1.7}, "wide": 0.8, "goods": "household", "owner": "the council", "amount": "some", "why": "baskets from each quarter"},
   {"id": "wall-4", "role": "goods", "put": {"hung": "n", "in": "zone:F", "along": 1, "height": 1.7}, "wide": 1.3, "goods": "clothes", "owner": "petitioners", "amount": "some", "why": "coats"},

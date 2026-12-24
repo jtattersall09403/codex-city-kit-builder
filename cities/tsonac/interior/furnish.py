@@ -83,7 +83,7 @@ def sap_seller():
         t('sieves-2', 'flat basket', 'dressing', {'hung': 's', 'in': 'zone:B', 'along': .12, 'height': 1.80}, 'the second sieve, by the working table'),
         t('small-jars', 'wall shelf', 'store', {'hung': 's', 'in': 'zone:B', 'along': .34, 'height': 1.55}, 'measures and strong essences, over the table they are used at', user=me, serves=ap),
         t('roots', 'hanging basket', 'dressing', {'over': 'ledge-1', 'where': [.44, .5]}, 'roots kept out of the damp'),
-        t('sign-cloth', 'woven panel', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .65, 'height': 1.45}, 'the family\'s own weave, seen from the street door'),
+        t('sign-cloth', 'woven panel', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .65, 'height': 2.02}, 'the family\'s own weave, seen from the street door'),
         t('star', 'woven star', 'dressing', {'hung': 'w', 'in': 'zone:C', 'along': .30, 'height': 1.75}, 'over the beds, as in every home here'),
         t('home-shelf', 'wall shelf', 'store', {'hung': 'e', 'in': 'zone:C', 'along': .5, 'height': 1.55}, 'cups, a comb and a lamp', user=kin),
         t('home-pegs', 'cloak pegs', 'dressing', {'hung': 'n', 'in': 'zone:C', 'along': .5, 'height': 1.55}, 'dry clothes for the morning'),

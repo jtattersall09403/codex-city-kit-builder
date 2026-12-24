@@ -93,7 +93,9 @@ def _shaped(p, t, mat, tint):
             for sy in (-1, 1):
                 wood(-lx, sy * ly - .022, h - th - .10, lx, sy * ly + .022, h - th - .004, k=.85)
             if word != 'bench':
-                wood(-lx, -.03, .14, lx, .03, .21, k=.85)
+                for sx in (-1, 1):                      # a rail between the feet at each end, and one tenoned through both
+                    wood(sx * lx - .024, -ly + g, .13, sx * lx + .024, ly - g, .21, k=.85)
+                wood(-lx - .05, -.026, .15, lx + .05, .026, .195, k=.85)
         elif word == 'stool':
             p.lathe('timber', [(0, h - .055), (x * .92, h - .055), (x, h - .045), (x, h - .012), (x * .94, h), (0, h)], n=18, uv0=(0, 0), w=.6, tint=tint)
             for i in range(3):

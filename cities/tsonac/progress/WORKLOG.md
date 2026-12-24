@@ -4,7 +4,7 @@ Kept by the session that builds the rooms (`build/tsonac-interior`). Each row is
 
 Whole rooms have no marks any more. Each has one clean picture, read by a reader who is told nothing but the kind of place, and `cities/tsonac/draft/seen.json` holds every picture, what the reader said and what was done about it. `python tools/handover.py check tsonac` counts them: nothing broken, and two in three read as good. The marks for made pieces are my own.
 
-The third reading, 24 December: 22 of 27 good, 5 broken and in hand.
+Readings on 24 December: 3 of 27 good at the first, 11 at the second, 22 at the third, 24 at the fourth. Each reader saw only the pictures drawn again since the last. Nothing is broken; three are basic: Low Watch, Mason West's workroom and the Wheelwright. After the fourth reading the screens of the Dream Lodgings were set back from their step and a hanging shelf moved clear of one; its picture was drawn again and not read again.
 
 | Item | Per cent | What is missing to reach 90 | Commit |
 | --- | --- | --- | --- |
@@ -49,6 +49,14 @@ The third reading, 24 December: 22 of 27 good, 5 broken and in hand.
 - **Twelve kinds of small thing are no longer promised by a goods row**, since no loose piece of them exists: chalk, dice, combs, cloths and the like. The rows now name things that are held.
 
 ## Left at 90
+
+From the last reading:
+
+- Low Watch: the weapon rack stands close beside the drum; no other wall takes it without shutting a way.
+- Mason West: few chips and little dust on the workroom floor. The room is the workshop; the family lives on the floor above.
+- Wheelwright: few shavings on the floor; its street counter sells bows and arrows, as the room's text says.
+- What the reader says of cloaks on pegs, hanging baskets, woven panels, herb bundles, tool pots and doors is about the preview's drawings of pieces the game already has. None of them is exported.
+- Under the middle of their kind for floor covered, and over the barest tenth: Smokehouse 18 of 24, Hunters 24 of 28, Carvers' Homes 23 of 28, Mason West 23 of 28, council hall 14 of 16.
 
 By `docs/when-to-stop.md`. Seen, and not cured now:
 
