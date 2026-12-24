@@ -1,0 +1,1237 @@
+{
+ "shell": "DrownedHall",
+ "slot": "DrownedHall",
+ "title": "The Drowned Hall",
+ "turn": 0,
+ "about": "The old temple under the giant. A stair and a passage under water lead to a long hall where twelve small seated figures all look at one empty block. Past the block a stair goes up to a dry round room, and from there steps climb the shaft to the giant's seat.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "water": 0.0,
+ "water_says": "one level water at z 0, the sea's own height: the first room, the hall and the side cell's doorway stand in it, the passage runs under it, the round room and the shaft are above it",
+ "built": {
+  "for": "a temple older than Tsonac",
+  "by": "Saxhleel",
+  "holder": "nobody",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "before": "temple under the sea",
+  "use": "temple, hostile",
+  "open": "always",
+  "lock": "none; the lid of the shaft opens from below only",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the giant's other eye, on its block in the dry round room",
+    "new": false,
+    "at": [
+     "eye"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the place's reward, in the chest in the side cell",
+    "new": true,
+    "at": [
+     "cell-chest"
+    ]
+   },
+   {
+    "kind": "way",
+    "what": "a dry way out at the giant's seat, which stays open once it has been used",
+    "new": false,
+    "at": [
+     "shaft"
+    ]
+   }
+  ],
+  "why": "docs/briefs/ysan.md, the drowned hall",
+  "made": ""
+ },
+ "lives": [],
+ "arrival": [
+  0.0,
+  -1.25,
+  -1.05,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "ysan/hall/slab",
+   "base": "ARGYsaArchDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "ysan/last-arch",
+   "position": [
+    0.0,
+    0.06,
+    -1.05,
+    3.1416
+   ],
+   "hinge": "its west side",
+   "arrival": [
+    0.0,
+    -1.25,
+    -1.05,
+    3.1416
+   ],
+   "clear": [
+    1.2,
+    1.72
+   ],
+   "says": "out to Ysan"
+  },
+  {
+   "slot": "ysan/hall/shaft",
+   "base": "ARGYsaHallLid",
+   "kind": "trap",
+   "leaves": 1,
+   "partner": "ysan/seat-lid",
+   "position": [
+    -42.6,
+    -2.6,
+    5.45,
+    0.0
+   ],
+   "hinge": "lifted off",
+   "arrival": [
+    -42.6,
+    -2.6,
+    3.3,
+    -1.5708
+   ],
+   "clear": [
+    1.28,
+    1.28
+   ],
+   "says": "out to Ysan"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -43.4,
+   -7.5,
+   -3.0
+  ],
+  "hi": [
+   1.4,
+   6.25,
+   7.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.3,
+    -3.9,
+    -1.05
+   ],
+   "hi": [
+    1.3,
+    0.0,
+    1.35
+   ],
+   "headroom": 2.4
+  },
+  {
+   "zone": "P",
+   "lo": [
+    -11.2,
+    -3.75,
+    -3.0
+   ],
+   "hi": [
+    -4.1,
+    -1.4500000000000002,
+    -0.45
+   ],
+   "headroom": 2.55
+  },
+  {
+   "zone": "H",
+   "lo": [
+    -28.0,
+    -5.300000000000001,
+    -1.05
+   ],
+   "hi": [
+    -14.0,
+    0.10000000000000009,
+    5.0
+   ],
+   "headroom": 6.05
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -22.55,
+    4.21,
+    0.15
+   ],
+   "hi": [
+    -19.849999999999998,
+    6.25,
+    2.1999999999999997
+   ],
+   "headroom": 2.05
+  },
+  {
+   "zone": "U",
+   "lo": [
+    -38.6,
+    -6.050000000000001,
+    1.25
+   ],
+   "hi": [
+    -33.4,
+    0.8500000000000001,
+    3.65
+   ],
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "behind-the-slab": [
+   0.0,
+   -2.0,
+   -1.05
+  ],
+  "pocket": [
+   -7.7,
+   -2.6,
+   -3.0
+  ],
+  "channel": [
+   -19.0,
+   -2.6,
+   -1.05
+  ],
+  "block": [
+   -22.5,
+   -2.6,
+   -1.05
+  ],
+  "cell": [
+   -21.2,
+   4.75,
+   0.15
+  ],
+  "round-room": [
+   -34.4,
+   -3.8,
+   1.25
+  ],
+  "shaft": [
+   -42.6,
+   -2.6,
+   3.3
+  ]
+ },
+ "routes": {
+  "swim": [
+   [
+    0,
+    -2,
+    -1.05
+   ],
+   [
+    -1.3,
+    -2.6,
+    -1.05
+   ],
+   [
+    -4.1,
+    -2.6,
+    -3.0
+   ],
+   [
+    -11.2,
+    -2.6,
+    -3.0
+   ],
+   [
+    -13.44,
+    -2.6,
+    -1.05
+   ],
+   [
+    -16,
+    -2.6,
+    -1.05
+   ]
+  ],
+  "up": [
+   [
+    -28.55,
+    -2.6,
+    -1.05
+   ],
+   [
+    -31.7,
+    -2.6,
+    1.25
+   ]
+  ],
+  "out": [
+   [
+    -39.7,
+    -2.6,
+    1.25
+   ],
+   [
+    -41.9,
+    -2.6,
+    3.3
+   ]
+  ]
+ },
+ "views": {
+  "figure": [
+   [
+    -22.9,
+    -5.2,
+    0.75
+   ],
+   [
+    -22.35,
+    -7.0,
+    0.55
+   ],
+   26
+  ],
+  "three": [
+   [
+    -21.5,
+    -4.0,
+    0.8
+   ],
+   [
+    -24.8,
+    -7.3,
+    0.4
+   ],
+   20
+  ],
+  "lintel": [
+   [
+    -26.2,
+    -2.6,
+    1.0
+   ],
+   [
+    -28,
+    -2.6,
+    1.4
+   ],
+   24
+  ],
+  "door": [
+   [
+    0.4,
+    -3.4,
+    0.55
+   ],
+   [
+    -3.4,
+    -2.6,
+    -0.6
+   ],
+   17
+  ],
+  "pocket": [
+   [
+    -7.1,
+    -3.0,
+    0.5
+   ],
+   [
+    -8.6,
+    -2.3,
+    -0.1
+   ],
+   15
+  ],
+  "under": [
+   [
+    -4.6,
+    -2.6,
+    -1.6
+   ],
+   [
+    -11,
+    -2.6,
+    -1.9
+   ],
+   18
+  ],
+  "stairs": [
+   [
+    -10.2,
+    -2.6,
+    -1.4
+   ],
+   [
+    -14,
+    -2.6,
+    -0.6
+   ],
+   18
+  ],
+  "hall": [
+   [
+    -14.5,
+    -2.6,
+    0.72
+   ],
+   [
+    -28,
+    -2.6,
+    0.7
+   ],
+   18
+  ],
+  "back": [
+   [
+    -26.6,
+    -4.9,
+    0.72
+   ],
+   [
+    -14,
+    -1.2,
+    0.8
+   ],
+   17
+  ],
+  "cell": [
+   [
+    -20.4,
+    -2.9,
+    0.72
+   ],
+   [
+    -21.3,
+    5,
+    0.9
+   ],
+   20
+  ],
+  "inner": [
+   [
+    -21.4,
+    3.0,
+    1.2
+   ],
+   [
+    -21.0,
+    6,
+    0.5
+   ],
+   16
+  ],
+  "stair": [
+   [
+    -27.2,
+    -2.6,
+    0.72
+   ],
+   [
+    -32,
+    -2.6,
+    2.2
+   ],
+   20
+  ],
+  "chamber": [
+   [
+    -33.4,
+    -1.4,
+    3.0
+   ],
+   [
+    -39.2,
+    -3.2,
+    2.4
+   ],
+   17
+  ],
+  "shaft": [
+   [
+    -38.4,
+    -2.4,
+    3.0
+   ],
+   [
+    -42.6,
+    -2.6,
+    4.6
+   ],
+   18
+  ],
+  "eye": [
+   [
+    -37.1,
+    -3.5,
+    2.95
+   ],
+   [
+    -36.0,
+    -2.6,
+    2.0
+   ],
+   22
+  ],
+  "dome": [
+   [
+    -38.6,
+    -4.4,
+    3.0
+   ],
+   [
+    -33.5,
+    -1.2,
+    3.6
+   ],
+   16
+  ]
+ },
+ "uses": [
+  {
+   "use": "enter",
+   "at": [
+    0.0,
+    -2.2,
+    -1.05
+   ],
+   "size": [
+    2.4,
+    2.6
+   ],
+   "serves": [
+    "way in"
+   ]
+  },
+  {
+   "use": "pray",
+   "at": [
+    -21.799999999999997,
+    -2.6,
+    -1.05
+   ],
+   "size": [
+    3.0,
+    4.0
+   ],
+   "serves": [
+    "the empty block"
+   ]
+  },
+  {
+   "use": "store",
+   "at": [
+    -21.2,
+    5.45,
+    0.15
+   ],
+   "size": [
+    2.4,
+    1.5
+   ],
+   "serves": [
+    "reward"
+   ]
+  },
+  {
+   "use": "pray 2",
+   "at": [
+    -36.0,
+    -2.6,
+    1.25
+   ],
+   "size": [
+    4.6,
+    4.6
+   ],
+   "serves": [
+    "the eye"
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "eye",
+   "role": "item",
+   "position": [
+    -36.0,
+    -2.6,
+    2.04,
+    0.5
+   ],
+   "extent": [
+    0.86,
+    0.86,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "cell-chest",
+   "role": "chest",
+   "position": [
+    -21.2,
+    5.87,
+    0.15,
+    3.1416
+   ],
+   "extent": [
+    1.3,
+    0.7,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "beast-water",
+   "role": "beast",
+   "position": [
+    -18.4,
+    -2.6,
+    -1.05,
+    1.5708
+   ],
+   "extent": [
+    3.0,
+    3.0,
+    2.0
+   ],
+   "built": false
+  },
+  {
+   "id": "beast-dry",
+   "role": "beast",
+   "position": [
+    -35.5,
+    -0.6,
+    1.25,
+    -1.2
+   ],
+   "extent": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "built": false
+  },
+  {
+   "id": "cell-w",
+   "role": "store",
+   "position": [
+    -22.15,
+    4.8,
+    0.15,
+    1.5708
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "cell-e",
+   "role": "store",
+   "position": [
+    -20.25,
+    5.0,
+    0.15,
+    -1.5708
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-1",
+   "role": "store",
+   "position": [
+    -34.773,
+    -0.083,
+    1.25,
+    2.6878
+   ],
+   "extent": [
+    1.25,
+    1.25,
+    1.6
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-2",
+   "role": "store",
+   "position": [
+    -33.675,
+    -0.784,
+    1.25,
+    2.234
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-3",
+   "role": "store",
+   "position": [
+    -38.192,
+    -0.626,
+    1.25,
+    3.9794
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-4",
+   "role": "store",
+   "position": [
+    -34.615,
+    -5.205,
+    1.25,
+    0.4887
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-5",
+   "role": "store",
+   "position": [
+    -33.808,
+    -4.574,
+    1.25,
+    0.8378
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-6",
+   "role": "store",
+   "position": [
+    -37.196,
+    -3.158,
+    1.25,
+    5.1487
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-7",
+   "role": "store",
+   "position": [
+    -37.026,
+    -3.523,
+    1.25,
+    5.4454
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ring-8",
+   "role": "store",
+   "position": [
+    -37.361,
+    -5.161,
+    1.25,
+    -0.4887
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "empty-block",
+   "role": "top",
+   "position": [
+    -24.4,
+    -2.6,
+    0.19,
+    0.0
+   ],
+   "extent": [
+    1.1,
+    1.1,
+    1.0
+   ],
+   "built": true
+  }
+ ],
+ "spots": [
+  {
+   "id": "ysan.hall.eye",
+   "kind": "item",
+   "at": [
+    -36.0,
+    -2.6,
+    2.04
+   ],
+   "turn": 0.5,
+   "for": "the giant's other eye, an item of ours, lies in the bowl between the two carved lids. The bowl is 0.86 m across and 0.11 deep. Nothing of the kit's stands in it"
+  },
+  {
+   "id": "ysan.hall.beast-water",
+   "kind": "beast",
+   "at": [
+    -18.4,
+    -2.6,
+    -1.05
+   ],
+   "turn": 1.5708,
+   "for": "a beast of the water, in the open channel between the two rows; 5.4 m wide, the water 1.05 deep"
+  },
+  {
+   "id": "ysan.hall.beast-dry",
+   "kind": "beast",
+   "at": [
+    -35.5,
+    -0.6000000000000001,
+    1.25
+   ],
+   "turn": -1.2,
+   "for": "a beast on the dry floor, out of sight of the stair's head"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "well",
+   "at": [
+    -24.4,
+    -2.6,
+    4.5
+   ],
+   "radius": 9.0,
+   "strength": 2.0,
+   "colour": [
+    0.55,
+    0.92,
+    0.72
+   ],
+   "shadow": true,
+   "fixture": "the shaft over the block, open to the day through a man's height of water; at night a third as strong"
+  },
+  {
+   "kind": "well",
+   "at": [
+    -42.5,
+    -2.6,
+    5.0
+   ],
+   "radius": 3.5,
+   "strength": 1.2,
+   "colour": [
+    0.8,
+    0.95,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "day round the edges of the shaft's lid"
+  },
+  {
+   "kind": "well",
+   "at": [
+    -39.3,
+    -2.6,
+    2.95
+   ],
+   "radius": 6.0,
+   "strength": 1.2,
+   "colour": [
+    0.8,
+    0.95,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the same day, at the foot of the shaft"
+  }
+ ],
+ "dark": "the passage and the side cell have no light of their own, and are meant to have none",
+ "mostLightsAtOneSpot": 2,
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "ysan/e6463dd450ed0bc3",
+   "mesh": "ARGYsaHallPassage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/c14010e9fbc1c9f7",
+   "mesh": "ARGYsaHallNave",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/a20b1f5d8ae1ebd3",
+   "mesh": "ARGYsaHallCell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/cb273c19246a5228",
+   "mesh": "ARGYsaHallChamber",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/31622cd3b2fa10c0",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1064.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 4.31883,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/2cbeb93e237dcbea",
+   "mesh": "ARGYsaHallSleeperC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1204.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 4.2246,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/b20a26c5a00e5f5a",
+   "mesh": "ARGYsaHallSleeperB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1330.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 4.09671,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/7bd9938f9f61e7bf",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1638.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 3.39763,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/db7bd58799ed3ed6",
+   "mesh": "ARGYsaHallSleeperC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1771.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 2.91021,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/646145e6e09a3f8d",
+   "mesh": "ARGYsaHallSleeperB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1897.0,
+    85.4,
+    -42.0
+   ],
+   "yaw": 2.52631,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/a091bac798a68208",
+   "mesh": "ARGYsaHallSleeperB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1078.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": -1.1694,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/53d3839bced0f665",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1239.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": -1.05262,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/a68b1e6feac95004",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1400.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": -0.85584,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/eeeb9392a6ced110",
+   "mesh": "ARGYsaHallSleeperB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1561.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": -0.50264,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/9bdedfa6ed85d737",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1729.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": 0.07837,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/8e778545203799e8",
+   "mesh": "ARGYsaHallSleeperA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1897.0,
+    -449.4,
+    -42.0
+   ],
+   "yaw": 0.61528,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/4bbec51174268f95",
+   "mesh": "ARGYsaHallLintel1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -984.9,
+    -182.0,
+    83.72
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/93098a97164df8bb",
+   "mesh": "ARGYsaHallLintel2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1955.1,
+    -182.0,
+    83.72
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/08c61c7959a6a69c",
+   "mesh": "ARGYsaHallLintel3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1484.0,
+    149.1,
+    99.12
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/52e56549bfd73b88",
+   "mesh": "ARGYsaHallBlock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1708.0,
+    -182.0,
+    -73.5
+   ],
+   "yaw": -0.03,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/82def4022095fd34",
+   "mesh": "ARGYsaHallEyeBlock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2520.0,
+    -182.0,
+    87.5
+   ],
+   "yaw": -0.5,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/a2a0ff06cf86eb79",
+   "mesh": "ARGYsaHallLid",
+   "type": "DOOR",
+   "slot": "ysan/hall/shaft",
+   "position": [
+    -2982.0,
+    -182.0,
+    381.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  },
+  {
+   "id": "ysan/7d15c0d146eff356",
+   "mesh": "ARGYsaArchDoor",
+   "type": "DOOR",
+   "slot": "ysan/hall/slab",
+   "position": [
+    -42.0,
+    9.1,
+    -73.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "ysan/DrownedHall"
+  }
+ ],
+ "cost": {
+  "triangles": 15929,
+  "draws": 23,
+  "placed": 23,
+  "models": 14,
+  "solids": 257,
+  "rooms": {
+   "passage": 3634,
+   "hall": 6970,
+   "cell": 902,
+   "chamber": 4423
+  }
+ }
+}
