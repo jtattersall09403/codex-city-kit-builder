@@ -244,7 +244,7 @@ def nest(seed=0):
 def rolls(seed=0):
     """Rush mats rolled and stood on end, leaning on the wall and on each other."""
     m = Mesh(); r = np.random.default_rng(seed)
-    for i, x in enumerate((-.17, .04, .23)[:2+seed % 2]): h, q, k = r.uniform(1.0, 1.45), r.uniform(.07, .10), r.uniform(-.12, .12); a, b = np.array([x, -.34, 0.]), np.array([x+k, -.12, h]); pole(m, a, b, q, 'wicker', 7, r.uniform(.8, 1.1)); d = b-a; [pole(m, a+d*(t-.015), a+d*(t+.015), q*1.06, 'rope', 7, .8) for t in (.25, .75)]
+    for i, x in enumerate((-.17, .04, .23)[:2+seed % 2]): h, q, k = r.uniform(1.0, 1.45), r.uniform(.07, .10), r.uniform(-.12, .12); a, b = np.array([x, -.34, 0.]), np.array([x+k, -.12, h]); pole(m, a, b, q, 'wicker', 7, r.uniform(.8, 1.1)); d = b-a; [pole(m, a+d*(t-.015), a+d*(t+.015), q*1.06, 'rope', 7, .8) for t in (.25, .75)]; d = d/np.linalg.norm(d); s = np.cross(d, [1., 0, 0]); s /= np.linalg.norm(s); t = np.cross(d, s); A = np.arange(7)*math.tau/7; R = b-d*.012+q*(np.cos(A)[:, None]*s+np.sin(A)[:, None]*t); T = np.stack([np.repeat((b-d*.03)[None], 7, 0), R, np.roll(R, -1, 0)], 1); m.tris('wares', T, band('wicker', np.tile([0, .08, .16], (7, 1)), np.tile([.1, .9, .9], (7, 1))), np.repeat(np.tile([.3, .75, .75], (7, 1))[..., None], 3, 2))          # the rolled end, dark at the heart
     m.solid((0, -.22, .5), (.55, .32, 1.)); return m
 
 

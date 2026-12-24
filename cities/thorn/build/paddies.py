@@ -53,12 +53,12 @@ def build(rows):
         c = q.centroid; k = (int(c.x//BLOCK), int(c.y//BLOCK)); m = M.setdefault(k, Mesh()); q = sh.orient_polygons(q); P = np.array(q.exterior.coords)[:-1]; t = e.triangulate_float64(P, np.array([len(P)], 'uint32')).reshape(-1, 3).astype(int); Q = np.column_stack((P, np.full(len(P), z)))[t]
         n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])[:, 2] < 0; Q[n] = Q[n][:, ::-1]; m.tris('mud', Q, Q[..., :2]/5., np.ones((*Q.shape[:2], 3)))
         if crop != 'bare':
-            col, h, gap = dict(young=(np.array([.95, 1.25, .75]), .45, 1.7), full=(np.array([.9, 1.1, .7]), .8, 1.25), ripe=(np.array([1.35, 1.2, .7]), .9, 1.25))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
+            col, h, gap = dict(young=(np.array([.95, 1.25, .75]), .45, 2.05), full=(np.array([.9, 1.1, .7]), .8, 1.5), ripe=(np.array([1.35, 1.2, .7]), .9, 1.5))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
             for s in np.arange(-20, 20, gap):
                 l = inner & LineString([o+v*s-u*40, o+v*s+u*40])
                 for part in sh.get_parts(l):
                     if part.geom_type != 'LineString' or part.length < 1.2: continue
-                    w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.3))
+                    w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.8))
                     for i in range(n):
                         p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], cell(G, sq), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
         if r.random() < .55: w = q.buffer(1.5).exterior; p = w.interpolate(r.uniform(0, w.length)); trees.append((['PalmTall', 'PalmMid', 'PalmMid', 'TreeWide', 'Shrub'][int(r.integers(5))], (p.x, p.y, z+.2), float(r.uniform(0, 6)), float(r.uniform(.8, 1.15))))

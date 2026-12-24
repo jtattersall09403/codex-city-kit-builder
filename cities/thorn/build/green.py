@@ -9,8 +9,8 @@ from ground import G, district
 from lite import climber, plants
 from lite.mesh import Mesh
 
-LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.6, size=1.12, full=.86, fine=False)
-GREEN = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.12, size=1.12, full=.86, fine=False)
+LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.6, size=1.24, full=.76, fine=False)
+GREEN = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.12, size=1.24, full=.76, fine=False)
 APART = 8.5                                                     # metres between climbers: a few full ones, not a tuft on every wall
 SOIL = .6                                                       # the earth of a plant pot, over its foot
 TREES = dict(PalmTall=('tallpalm', 9.), PalmMid=('tallpalm', 6.6), TreeSmall=('tree', 5.), TreeWide=('tree', 7.), Cypress=('slim', 5.2))
