@@ -86,7 +86,8 @@ class Boxes:
             r = np.abs(R) @ h
             if ((c - r > hi) | (c + r < lo)).any():
                 continue
-            out |= (np.abs((p - c) @ R) <= h - skin).all(1)
+            i = np.flatnonzero(~out & (np.abs(p - c) <= r + 1e-9).all(1)) if len(p) > 64 else slice(None)      # of a whole floor of points, only those by this box
+            out[i] |= (np.abs((p[i] - c) @ R) <= h - skin).all(1)
         return out
 
 

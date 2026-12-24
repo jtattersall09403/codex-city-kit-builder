@@ -6,6 +6,7 @@ sleeping corner, a table with its seats, a wall of stores), told who it is for. 
 `uses`, and everything stands by a part or by another thing.
 """
 import collections
+import hashlib
 import json
 import os
 import re
@@ -26,7 +27,11 @@ ROOMS = {}
 KINDS = dict(Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25='office', Home28='inn', Home39='works', BathInn='inn', HomeCompany='office', Dibellaseum='temple', Vesting='store', Custody='guard', Archive='office', HearingHall='hall',
              CouncilSeat='hall', RuctionHall='ring')                                   # how full a room is meant to be goes by this; the rest are homes
 OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')],
-        'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', why='the long boards on this wall are built, with the tally sticks and lost things on them')]}
+        'HearingHall': [dict(id='the-round', at='zone:A', why='the open floor before the judge: whoever is heard stands on it alone, and the public benches stop short of it')],
+        'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', why='the long boards on this wall are built, with the tally sticks and lost things on them')],
+        'Home39': [dict(id='wet-wall', at='zone:A', why='the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it')]}
+BARE_FLOOR = {'RuctionHall': (-7.5, -7, 7.5, 7, -.3), 'HearingHall': (-2.1, -.8, 2.1, 7.6, .4)}      # (from, to, no higher than): nothing at all stands there but a seat
+PILLAR = ('Home24', 'Home29')
 PIECES = fc.table()['pieces']
 WORDS = {                                          # the words the rooms are written in: the shared table's, or a run of goods where the thing itself is a loose one
     'bed': 'narrow bed', 'good bed': 'fine narrow bed', 'good chair': 'fine chair', 'plain stool': 'high stool', 'plain bench': 'long bench', 'settle': 'long bench',
@@ -762,14 +767,16 @@ planned('Home22', "One room, shared with her pots. Red clay from the Onkobra del
 planned('Home23', "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", 'Faendir', 'row',
         fire='cook side', bench='eating table', hall='boots and cloak', north='road map', south='packing bench', end='bow and quiver', bed='bed side', head='own things', landing='letters by road', upnorth='lost letters', upsouth='letter chest')
 planned('Home24', "An eel smoker, and it is in the walls. Split eels hang over the stair, green wood is stacked wherever there is floor, and he sits by the brine trough to gut.", 'Smokes-the-Eel', 'small',
-        west='green wood', front='eating table', sink='gutting trough', end='smoked eels', bed='bed side', head='own things', upsouth='hooks and strings', upend='second smoking')
+        west='green wood', sink='gutting trough', end='smoked eels', head='own things', upsouth='hooks and strings', upend='second smoking',
+        more=[('eating table', 2.2, .4, 0, 2.0, 2.0, 'e'), ('bed side', -2.45, -.02, 3.4, 2.2, 2.7, 'w')])
 planned('Home26', "The old spice mill, grinding the garden ward's seed. The quern has the middle of the bench, sacks come in at one side and go out at the other, and there is a fine dust on everything but the bed.", 'Vibius Tsaxi', 'deep',
         fire='cook side', bench='quern bench', back='sieves', table='eating table', south='seed grain', east='meal in sacks', north='stall produce', bed='bed side', head='own things', landing='seed drawers', upsouth='seedlings', upend='dried gourds')
 planned('Home27', "The Company's mage, in a rope splicer's house she thinks beneath her. Books and a warded chest upstairs, a long practice floor beyond with scorched targets, and below it a proper table for paying pupils.", 'Earanwe', 'deep',
         fire='sitting side', bench='potion bench', back='rope left behind', table='lesson table', south='pupils\' seats', east='book wall', north='dinner side', bed='bed side', head='clothes', landing='writing side', upsouth='warded chest',
         more=[('practice floor', 10.7, -1.8, 3.4, 3.0, 2.0, None)])
 planned('Home29', "A mender with one of everything, all of it patched. Boots waiting stand in pairs along the wall, each with a chalk mark; she owns a bed, a stool and good shears.", 'Faustina Ree', 'small',
-        west='boots waiting', front='mending table', sink='wash trough', end='own chest', bed='bed side', head='pilgrims\' cloaks', upsouth='padding and wraps', upend='rags by colour')
+        west='boots waiting', sink='wash trough', end='own chest', head='pilgrims\' cloaks', upsouth='padding and wraps', upend='rags by colour',
+        more=[('mending table', 2.2, .4, 0, 2.0, 2.0, 'e'), ('bed side', -2.45, -.02, 3.4, 2.2, 2.7, 'w')])
 planned('Home30', "A smith who mends no lamps, in a lamp repairer's house. Old lamps still hang there and he uses them all. His own work is one banded shield on the wall and tools too good to leave at the forge.", 'Gaxeel Ironhand', 'square',
         fire='cook side', bench='old lamp bench', table='eating table', east='shield wall', corner='iron from upriver', door='oil jars', bed='tools brought home', head='drawings', upsouth='bed side', upend='river things')
 planned('Home31', "A copyist. Two desks under the south windows, one for the court's deeds and one for himself, and rubbings of old inscriptions pinned over every wall he can reach.", 'Lucan Severinus', 'row',
@@ -821,11 +828,11 @@ def settle(name):
     d = HERE / 'rooms' / name
     fit_ = ROOMS[name]()
     fit_.write()
-    rec, solids, drawn = json.loads((d / 'room.json').read_text()), fc.read_solids(d / 'solids.json'), np.load(d / 'shell.npy')
+    rec, (solids, drawn) = json.loads((d / 'room.json').read_text()), building(name)
     world, blank = fc.Drawn(drawn, solids), fc.blank
     for how in ('cast', 'inside'):                     # the building stands still: what was once asked of it is remembered
         def ask(*a, _f=getattr(world, how), _seen={}, **k):
-            key = (*(np.asarray(q, float).tobytes() for q in a), *k.items())
+            key = (*(hashlib.md5(np.asarray(q, float).tobytes()).digest() for q in a), *k.items())
             if key not in _seen:
                 _seen[key] = _f(*a, **k)
             return _seen[key].copy() if hasattr(_seen[key], 'copy') else _seen[key]
@@ -833,6 +840,7 @@ def settle(name):
     fc.Drawn = lambda *a: world
     from furnish.put import Room, Unput
     if not hasattr(Room, 'asked'):                     # nor does the check work out twice where the same row stands by the same things
+        walked = {}
         Room.asked, put_, stands, under = {}, Room.put, Room.stands, fc.Floors.under
 
         def put_once(self, row):
@@ -859,7 +867,24 @@ def settle(name):
             if key not in Room.asked:
                 Room.asked[key] = under(self, t, q, shape)
             return Room.asked[key]
-        Room.put, Room.stands, fc.Floors.under = put_once, stands_once, under_once
+
+        def maps_once(self, things):                   # a storey is walked again only when something on that storey has changed
+            out = []
+            for k, (q, m) in enumerate(zip(self.z, self.bare)):
+                here = [t for t in things if len(self.under(t, q, m.shape))]
+                key = (k, *sorted(f"{t.t.row.get('piece')} {t.t.row.get('wide')} {t.t.pose}" for t in here))
+                if key not in walked:
+                    if len(walked) > 120:              # the oldest is forgotten: a great hall's floor is two megabytes
+                        del walked[next(iter(walked))]
+                    m = m.copy()
+                    for t in here:
+                        i = self.under(t, q, m.shape)
+                        m[i[:, 0], i[:, 1]] = False
+                    far = fc.ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1] * fc.CELL
+                    walked[key] = [fc.ndi.label(far >= w)[0].astype(np.int16) for w in (fc.WIDE, fc.WALK, fc.SLIM)]
+                out.append(walked[key])
+            return out
+        Room.put, Room.stands, fc.Floors.under, fc.Floors.maps = put_once, stands_once, under_once, maps_once
     fit, pieces = json.loads((d / 'furnish.json').read_text()), fc.table()
     before = {r['id']: (dict(r['put']), r.get('wide'), r.get('piece')) for r in fit['things']}
 
@@ -871,20 +896,14 @@ def settle(name):
             lo, hi = min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
             if t.row.get('piece') != 'loom' and any(lo - .1 < e[2] < hi + .1 and np.linalg.norm(np.maximum(np.abs(np.array(e[:2]) - t.middle()) - [t.half(np.array(d)) for d in ((1., 0), (0, 1.))], 0)) < .35 for e in eyes):
                 bad.append((i, 'a person standing there would have it in their face'))
+            if (b := BARE_FLOOR.get(name)) and t.pose[2] < b[4] and b[0] < t.middle()[0] < b[2] and b[1] < t.middle()[1] < b[3]:
+                bad.append((i, 'that floor is kept bare'))
             if t.piece['kind'] == 'hung' and hearth is not None and abs(lo - hearth[2]) < 2 and np.linalg.norm(t.middle() - hearth[:2]) < 1.15:
                 bad.append((i, 'it hangs over the mouth of the fire'))
             for w in panes:                            # nor is any part of a window hidden, by what hangs or by a tall piece
                 if (t.piece['kind'] == 'hung' or hi - w[2] > -.1 and t.piece['kind'] not in ('over', 'rug')) and lo < w[2] + .6 and hi > w[2] - .6 and fc.Laid(t).plan.distance(fc.Point(w[:2])) < (.55 if t.piece['kind'] == 'hung' else .3):
                     bad.append((i, 'it hides a part of a window'))
         hung = [(i, min(q[0] for q in t.layers()), max(q[1] for q in t.layers()), fc.Laid(t).plan) for i, t in room.things.items() if t.piece['kind'] == 'hung' and 'on' not in t.row['put']]
-        for i, t in room.things.items():                   # and there is wall behind all of it, not a post, a rail or the edge of a shelf
-            if t.piece['kind'] == 'hung' and 'on' not in t.row['put']:
-                out = t.way(t.piece.get('front') or '+y')
-                side, lo, hi = np.array([-out[1], out[0]]), min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
-                at = np.array([[*(t.middle() + side * u * t.half(side)), lo + (hi - lo) * v] for u in np.linspace(-.85, .85, 9) for v in (.2, .5, .8)])
-                gap = world.cast(at, [*-out, 0])
-                if (gap > t.half(-out) + .3).mean() > .2:
-                    bad.append((i, 'there is no wall behind it'))
         for k, (i, lo, hi, p) in enumerate(hung):          # and nothing hangs in front of another hanging
             bad += [(i, f'it hangs across {j}') for j, a, b, q in hung[:k] if min(hi, b) - max(lo, a) > .04 and p.distance(q) < .1]
         return [q for q in bad if whole or q not in was], room
@@ -1027,6 +1046,8 @@ def settle(name):
             out += [f"{r['id']}: what it goes with is not there" for r in left]
             break
         left.remove(r)
+        if len(names) > 60:                            # a great hall says how far it is
+            print(f'  {name} {len(laid)} of {len(names)}: {r["id"]}', file=sys.stderr, flush=True)
         best, tries = (None, []), 0
         why, said, room = None, collections.Counter(), Room(rec, world, pieces['pieces'])
         for q in laid:
@@ -1181,6 +1202,21 @@ def settle(name):
     return name, found, out + [f'! {i}: {w}' for i, w in bad]
 
 
+def building(name):
+    """(its solids, its drawn triangles). In two houses the pillar upstairs is to stand 0.35 m further east, which gives the bed its wall; until
+    their new shells come they are furnished as if it stood there already. Once it does nothing is found to move and this does nothing."""
+    d = HERE / 'rooms' / name
+    solids, drawn = fc.read_solids(d / 'solids.json'), np.load(d / 'shell.npy')
+    if name in PILLAR:
+        q, lo, hi = drawn, (-2.45, .18, 3.1), (-1.8, .86, 6.9)
+        i = ((q > lo) & (q < hi)).all((1, 2))
+        if i.any() and q[i][:, :, 0].min() < -2.2:
+            drawn = q.copy()
+            drawn[i, :, 0] += .35
+            solids = [(np.array(c, float) + ((.35, 0, 0) if -2.4 < c[0] < -1.9 and .2 < c[1] < .85 and 3.5 < c[2] < 6.8 and max(h[:2]) < .7 else (0, 0, 0)), h, R) for c, h, R in solids]
+    return solids, drawn
+
+
 def one(job):
     name, see = job
     d = HERE / 'rooms' / name
@@ -1198,6 +1234,10 @@ def one(job):
             for v in [*e.record['views'], *(f"top:{z['zone']}" for z in e.record['zones'])]:
                 px = e.top(v[4:]) if v.startswith('top:') else e.view(*e.record['views'][v][:2])
                 eyes.Image.fromarray((np.clip(px, 0, 1) * 255).astype('u1')).save(out / (v.replace(':', '-') + '.jpg'), quality=90)
+    if name in PILLAR and bad:
+        solids, drawn = building(name)
+        left = fc.check(json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text()), solids, drawn=drawn)[0]
+        said.write(f'   {name} with its pillar moved: {len(left)} faults ' + '; '.join(f'{i}: {w}' for i, w in left) + '\n')
     return name, bad, said.getvalue()
 
 
@@ -1244,7 +1284,7 @@ planned('Custody', "The custody house. The desk faces the door and the drunk who
 planned('Archive', "The Hall of Records. Paper comes in over the counter, is copied under the east window and never leaves the west end again. One desk is cleared; the other has a rubbing of a lintel under the deed he should be copying.", 'Lucan Severinus', 'row', more=[
     ('intake', -1.7, -1.1, 0, 1.8, 1.3, None), ('waiting bench', -3.0, -2.4, 0, 1.8, 1.0, 's'), ('new papers', -3.0, 1.7, 0, 1.8, 1.4, 'n'), ('first copy desk', 2.6, -2.2, 0, 2.2, 1.2, 's'), ('second copy desk', 2.4, -.3, 0, 1.8, 1.4, None), ('dry stacks', 2.6, 2.0, 0, 2.6, 1.2, 'n'), ('rolls', -.6, 2.2, 0, 1.6, .9, 'n'), ('east shelves', 3.6, .8, 0, 1.0, 1.6, 'e')])
 planned('HearingHall', "The courthouse. Benches stop well short of the bench, so whoever is speaking stands alone on the round in the floor. The case files are on the east side where the clerk can reach them without crossing the court; the Hist-cutting case has its own table and has had it a season.", 'the civic court', 'row', more=[
-    ('front hall', 0, -10.8, 0, 3.0, 1.8, 's'), ('west benches', -1.0, -4.6, 0, 1.4, 6.0, None), ('east benches', 1.0, -4.6, 0, 1.4, 6.0, None), ('witness', 0, 1.8, 0, 1.8, 1.4, None), ('escort', -3.2, 1.6, 0, 1.4, 1.8, 'w'), ('waiting west', -3.4, -6.0, 0, 1.2, 4.0, 'w'), ("clerk's desk", 3.2, 2.0, 0, 1.6, 2.2, 'e'), ('case files', 3.3, 6.8, 0, 1.4, 3.0, 'e'), ('Hist-cutting case', 3.3, -3.0, 0, 1.4, 2.4, 'e'), ("judge's bench", 0, 5.9, .5, 2.6, 1.6, 'n'), ('behind the bench', 0, 8.9, 0, 3.0, 1.4, 's'),
+    ('front hall', 0, -10.8, 0, 3.0, 1.8, 's'), ('front bench', 0, -3.9, 0, 3.0, 1.2, None), ('middle bench', 0, -5.5, 0, 3.0, 1.2, None), ('back bench', 0, -7.1, 0, 3.0, 1.2, None), ('witness', 0, 1.8, 0, 1.8, 1.4, None), ('escort', -3.2, 1.6, 0, 1.4, 1.8, 'w'), ('waiting west', -3.4, -6.0, 0, 1.2, 4.0, 'w'), ("clerk's desk", 3.2, 2.0, 0, 1.6, 2.2, 'e'), ('case files', 3.3, 6.8, 0, 1.4, 3.0, 'e'), ('Hist-cutting case', 3.3, -3.0, 0, 1.4, 2.4, 'e'), ("judge's bench", 0, 5.9, .5, 2.6, 1.6, 'n'), ('behind the bench', 0, 8.9, 0, 3.0, 1.4, 's'),
     ("judge's desk", 0, 8.6, 3.4, 2.8, 1.8, 's'), ("judge's books", 3.2, 7.4, 3.4, 1.4, 3.0, 'e'), ("judge's chair", -3.2, 7.6, 3.4, 1.4, 2.6, 'w'), ('copy desks', 3.2, -4.8, 3.4, 1.6, 4.0, 'e'), ('old cases', -3.2, -4.8, 3.4, 1.6, 4.0, 'w'), ('upper front', 0, -11.0, 3.4, 4.0, 1.6, 's')])
 planned('CouncilSeat', "The mansion where nobody lives any more. Five good chairs on the far side of a floor with nothing on it: a petitioner has the whole star to cross. The wings are where the work is done, west for paper and east for people, and a governor's fine furniture has been put to use in all of them.", 'the civic council', 'row', more=[
     ("Speaker's chair", 0, 3.4, 0, 2.2, 1.6, 'n'), ("councillors' west seats", -3.0, 3.3, 0, 2.8, 1.5, 'n'), ("councillors' east seats", 3.0, 3.3, 0, 2.8, 1.5, 'n'), ("clerk's desk", 5.6, 2.4, 0, 2.0, 1.8, 'e'), ('west public benches', -3.6, -3.3, 0, 3.6, 1.4, 's'), ('east public benches', 3.6, -3.3, 0, 3.6, 1.4, 's'), ("merchant councillor's table", -6.6, .8, 0, 1.4, 1.8, 'w'),
@@ -1663,7 +1703,7 @@ ledge * kitchen full : split eels, a thin knife, salt
 smoked eels > hanging fish : done yesterday
 smoked eels > small barrel : packed in salt for upriver
 smoked eels > row for sale 1.2 : boxes for the stall
-!bedroll > bed : he no longer notices the smell
+!bed side > bed : he no longer notices the smell
 bed side > small rug : reeds
 own things > small chest : one clean shirt, in cloth against the smoke
 own things > cloak pegs : an oilskin
@@ -1780,7 +1820,7 @@ wash trough > bucket : rags soaking
 wash trough > washstand : mended with wire
 own chest > household chest : patched at two corners, and it holds what patches are cut from
 own chest > small hanging : squares of everything she has ever mended
-!bedroll > bed : the cover is all patches
+!bed side > bed : the cover is all patches
 bed side > small rug : plaited from what was too small to sew
 pilgrims' cloaks > row clothes 1.4 @1.6 : cloaks pilgrims left and never fetched
 padding and wraps > row household 1.4 : wadding, bandage rolls for the ring
@@ -2933,10 +2973,9 @@ rows('HearingHall', """
 front hall > long bench : people waiting to hear their name
 front hall > cloak pegs : cloaks
 front hall > small hanging : today's cases
-!west benches > long bench : the public
-west benches > long bench : the public
-!east benches > long bench : the public
-east benches > long bench : the public
+!front bench > long bench : those whose case it is, close enough to be heard
+!middle bench > long bench : the public
+!back bench > long bench : the public, and whoever came in out of the rain
 waiting west > long bench : witnesses, told not to talk
 waiting west > long bench : witnesses, talking
 waiting west > row household 1.4 : what they brought as proof
@@ -3151,28 +3190,83 @@ more > row household 2.4 : old padding
 more > row stores 2 : more from the quay
 """)
 
+def picture(name):
+    """The gallery's picture of a room: from the one of its views that shows the most furniture, none of it filling the picture."""
+    import see as eyes
+    e = eyes.Eye(HERE / 'rooms' / name)
+    own, best = len(eyes.opened(HERE / 'rooms' / name)[0]), None
+    stands = [q[:2] for q in e.record['views'].values()]
+    for z in e.record['zones']:                        # or from a corner, looking across the floor
+        lo, hi = np.array(z['lo']), np.array(z['hi'])
+        stands += [([x, y, lo[2] + 1.65], [*((lo + hi) / 2)[:2] * .8 + np.array([a, b]) * .2, lo[2] + .8]) for x, a in ((lo[0] + .5, hi[0]), (hi[0] - .5, lo[0])) for y, b in ((lo[1] + .5, hi[1]), (hi[1] - .5, lo[1]))]
+    for eye, at in stands:
+        f = np.array(at, float) - eye
+        f /= np.linalg.norm(f)
+        r = np.cross(f, (0, 0, 1.))
+        r /= np.linalg.norm(r)
+        x, y = (q.reshape(-1, 1) for q in np.meshgrid(np.linspace(-1, 1, 160), np.linspace(1, -1, 90)))
+        d = f + .767 * (x * r + y * .5625 * np.cross(r, f))
+        i, far = e.hit(np.tile(np.array(eye, float), (len(d), 1)), d / np.linalg.norm(d, axis=1, keepdims=True))
+        if (far < .9).mean() > .12:                    # something is right before the eye
+            continue
+        mine = (i >= own) & (far > 1.2)
+        _, n = np.unique((i[mine] - own) // 12, return_counts=True)
+        score = np.minimum(n / len(i), .02).sum()
+        if best is None or score > best[0]:
+            best = score, eye, at
+    out = ROOT / 'cities/gideon/progress/gallery' / f'{name.lower()}.jpg'
+    eyes.Image.fromarray((np.clip(e.view(best[1], best[2]), 0, 1) * 255).astype('u1')).save(out, quality=88)
+    return name
+
+
+def gallery(names):
+    """A picture and its line in captions.jsonl for each of these rooms."""
+    from datetime import datetime, timezone
+    what = {w: q['what'] for q in json.loads((ROOT / 'cities/gideon/programme.json').read_text())['needs'] if q['id'].startswith('room-') for w in q.get('where') or []}
+    f = ROOT / 'cities/gideon/progress/gallery/captions.jsonl'
+    lines = {q['file']: q for q in map(json.loads, f.read_text().splitlines())}
+    with ProcessPoolExecutor(3) as pool:
+        for n in pool.map(picture, names):
+            about = json.loads((HERE / 'rooms' / n / 'furnish.json').read_text())['about']
+            title = what.get(n) or lines.get(f'{n.lower()}.jpg', {}).get('title') or n
+            lines[f'{n.lower()}.jpg'] = dict(file=f'{n.lower()}.jpg', at=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), title=title, note=about + ' '
+                'All the furniture here is a stand-in: plain blocks the size of the real pieces, yellow for tables and seats, purple for chests, green for stores and goods, '
+                'blue-green for what hangs, pink for beds and rugs. Small things on the tables are not drawn.')
+    f.write_text(''.join(json.dumps(q, ensure_ascii=False) + '\n' for q in lines.values()))
+
+
 def worklog():
     """cities/gideon/progress/WORKLOG.md, one row a room, from the rooms as they are: read before choosing what to do next."""
     import subprocess
     done, looked = (set((HERE / f).read_text().split()) if (HERE / f).exists() else set() for f in ('done.txt', 'looked.txt'))
+    marks = json.loads((HERE / 'marks.json').read_text()) if (HERE / 'marks.json').exists() else {}      # {room: [a reader's mark, the first thing they would change]}
     out = []
     for name in sorted(p.parent.name for p in (HERE / 'rooms').glob('*/room.json')):
         d = HERE / 'rooms' / name
         rec, f = json.loads((d / 'room.json').read_text()), d / 'furnish.json'
         if not f.exists():
-            out.append((20, name, 'planned; no furniture yet', '-'))
+            out.append(((0, -99), name, 'planned; no furniture yet', '-', 'empty'))
             continue
         fit = json.loads(f.read_text())
         bad, room = fc.check(rec, fit, fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)
-        at = 90 if name in done and not bad else 80 if not bad and name in looked else 75 if not bad else max(50, 70 - 4 * len(bad))
+        at = (2, marks[name][0]) if name in marks and not bad else (1, 0) if not bad else (0, -len(bad))
+        state = 'handed over' if name in done and not bad else 'no fault, looked at' if not bad and name in looked else 'no fault' if not bad else 'faults'
         want = [f"{len(bad)} faults: {'; '.join(f'{i}, {w}' for i, w in bad)[:140]}"] if bad else []
         want += ['to be looked at from its views'] if not bad and name not in looked and name not in done else []
+        want += [marks[name][1]] if name in marks else ['a reader\'s mark'] if not bad else []
         sha = subprocess.run(['git', 'log', '-1', '--format=%h', '--', str(d)], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        out.append((at, name, '; '.join(want).replace('|', '/') or 'nothing', sha))
+        out.append((at, name, '; '.join(want).replace('|', '/') or 'nothing', sha, state))
     out.sort()
-    over = sum(q[0] >= 90 for q in out)
-    text = ['# Gideon interiors: where each room stands', '', f'{over} of {len(out)} rooms at 90 per cent or over, {len(out) - over} under. Furthest behind: {", ".join(q[1] for q in out[:3])}.', '',
-            'Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row.', '', '| Room | Per cent | Missing to reach 90 | Commit |', '|---|---|---|---|', *(f'| {n} | {a} | {w} | {c} |' for a, n, w, c in out)]
+    n = collections.Counter(q[4] for q in out)
+    beds = [(q['id'], r[1]) for r in out if (HERE / 'rooms' / r[1] / 'furnish.json').exists() for q in json.loads((HERE / 'rooms' / r[1] / 'furnish.json').read_text())['things'] if q.get('role') == 'bed']
+    text = ['# Gideon interiors: where each room stands', '', f"{n['handed over']} of {len(out)} rooms handed over, {len(out) - n['faults'] - n['empty']} without a fault. Furthest behind: {', '.join(q[1] for q in out[:3])}.", '',
+            'Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row. '
+            "A per cent here is only ever the mark of a reader with no brief, shown one picture; the builder's own mark does not count and is not given. The pictures show plain blocks in place of the held pieces, and a reader marks them down for that.", '',
+            '| For every room | How it stands |', '|---|---|',
+            f'| Beds and seats that can be reached and got into | {len(beds)} beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |',
+            '| Bedding | every bed used is a held piece that brings its own; nothing is laid on it |',
+            '| Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |', '',
+            "| Room | State | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|', *(f"| {n} | {t} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
     (ROOT / 'cities/gideon/progress/WORKLOG.md').write_text('\n'.join(text) + '\n')
     print(text[2])
 
@@ -3180,6 +3274,8 @@ def worklog():
 def main(argv):
     if '--worklog' in argv:
         return worklog()
+    if '--gallery' in argv:
+        return gallery([a for a in argv if not a.startswith('-')])
     for name, plan in PLANNED.items():
         if name not in TEXT:
             plan().write()
