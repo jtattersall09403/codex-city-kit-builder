@@ -289,7 +289,10 @@ def rafters(C, name, x0, x1, y0, y1, eave, ridge, every=1.15, trusses=2, seed=0)
     for x in np.linspace(x0, x1, trusses+2)[1:-1]:
         beam(m, V3(x, y0-.05, eave+.02), V3(x, y1+.05, eave+.02), .18, .22, .9, arris=.016); beam(m, V3(x, ym, eave+.12), V3(x, ym, ridge-.18), .15, .15, .9, ends=False)
         for s, ye in ((-1, y0), (1, y1)): beam(m, V3(x, ye-s*.15, eave+.14), V3(x, ym-s*.02, ridge-.26), .14, .16, .85, ends=False); beam(m, V3(x, ym, eave+.32), V3(x, (ym+ye*1.2)/2.2, eave+(ridge-eave)*.50), .10, .10, .85, ends=False)
-        bind(m, V3(x, ym, eave+.02), (0, 1, 0), .20, 5, .018, .26); m2 = V3(x, ym, eave+.02); craft.hoop(m, V3(x, ym-.5, eave+.02), (0, 1, 0), .18, .22, .05, IRON, 'strap')
+        c = V3(x, ym, eave+.02); r = .013; W, H = .09+r*.8, .11+r*.8; Q = [(-W, -H), (W, -H), (W, H), (-W, H)]
+        craft.rope(m, [c+V3(q[0], (k+j/4-2.5)*r*2.1, q[1]) for k in range(5) for j, q in enumerate(Q)]+[c+V3(-W, 2.5*r*2.1, -H), c+V3(-W-.01, 2.5*r*2.1, -H-.09)], r, ROPE, sides=5, tail=False)          # five turns of cord about the tie, corner to corner
+        for q in ((-.093, 0, .008, .236), (.093, 0, .008, .236)): m.box('metal', (x+q[0], ym-.5, eave+.02-.118), (q[2], .05, q[3]), 0, .5)
+        for z in (-.114, .114): m.box('metal', (x, ym-.5, eave+.02+z-.004), (.194, .05, .008), 0, .5)
 
 
 def gable(C, name, f, eave, ridge, mat, tint):

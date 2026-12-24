@@ -21,9 +21,9 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 
 | | Outside | Rooms |
 | --- | --- | --- |
-| Placements | 209, and 21 dressed things in `draft/outdoors` | 225 in four cells |
+| Placements | 209, and 21 dressed things in `draft/outdoors` | 228 in four cells |
 | Models | 84, and 46 far models | 119 |
-| Triangles | 148,733 | 146,601 in all; 60,000 to 67,000 a cell |
+| Triangles | 148,733 | 158,228 in all; 63,000 to 73,000 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
 | Model files in `work/Thornmoth/Data` | 203 in all, far models among them | |
@@ -76,7 +76,15 @@ Every part has one picture in [progress/pictures](progress/pictures), and what t
 
 Small faults, none of them broken:
 
-LEFT_LIST
+- **Cliffs and land**: small triangles of turf show at the foot of the rock; the cut edge of the road is too straight in places.
+- **Quay and shed**: the slip timbers stop just short of the rollers; the mud panels are plain.
+- **Thatch**: the lips of the courses are even, seen close.
+- **Beams**: the adze marks repeat at one step along the longest ties, and the beam beside each stair opening ends in a plain cut.
+- **Racks**: the swords and spears hang in one pose, as an issue rack does; the blades look dull in the preview's light.
+- **Floors**: clean, with no worn track where people walk or drill, and wide stretches stay open in the lofts.
+- **Lanterns**: the panes and the base are blank white in the preview; the game's own lamp is meant to stand there.
+- **Arches between the rooms**: the inside face is flat beside the deep-cut ring.
+- **Beds**: the drop of a blanket is straight, with no hem.
 
 ## Not checked here
 

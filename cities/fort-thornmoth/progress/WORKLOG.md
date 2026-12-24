@@ -74,3 +74,12 @@ Five pictures, 0.307 dollars of 0.50; three pictures left unused. What each aske
 
 ## Left at 90
 
+- **Cliffs and land**: small triangles of turf show at the foot of the rock; the cut edge of the road is too straight in places.
+- **Quay and shed**: the slip timbers stop just short of the rollers; the mud panels are plain.
+- **Thatch**: the lips of the courses are even, seen close.
+- **Beams**: the adze marks repeat at one step along the longest ties, and the beam beside each stair opening ends in a plain cut.
+- **Racks**: the swords and spears hang in one pose, as an issue rack does; the blades look dull in the preview's light.
+- **Floors**: clean, with no worn track where people walk or drill, and wide stretches stay open in the lofts.
+- **Lanterns**: the panes and the base are blank white in the preview; the game's own lamp is meant to stand there.
+- **Arches between the rooms**: the inside face is flat beside the deep-cut ring.
+- **Beds**: the drop of a blanket is straight, with no hem.
