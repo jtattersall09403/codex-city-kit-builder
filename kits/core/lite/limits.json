@@ -1,5 +1,5 @@
 {
- "view": {"triangles": 1000000, "draws": 1000, "lights": 35},
+ "view": {"triangles": 1000000, "draws": 1000, "sheets": 90, "lights": 35},
  "square": {"triangles": 1000000, "loose": 2000, "lights": 35},
  "model": {"triangles": 6000, "sheets": 9},
  "building": {"triangles": 40000, "sheets": 15},
