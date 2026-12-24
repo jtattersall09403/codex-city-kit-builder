@@ -218,17 +218,24 @@ def horn(seed=51):
     hh = .0030*f1+.0012*f3+.004*f2+.010*np.clip(ring, 0, 1)
     C[q], h[q], s[q] = c[:n], hh[:n], np.clip(.40+.10*f1-.2*ring, .05, 1)[:n]
     # a rib's side: pale at the skin, red towards its sole, fibres along it
-    for k, base, sole, dark in (("rib", A(.470, .310, .180), A(.390, .200, .120), .12), ("lip", A(.300, .235, .110), A(.200, .095, .055), .12), ("vein", A(.330, .310, .150), A(.250, .235, .105), .08)):
+    for k, base, sole, dark in (("rib", A(.470, .310, .180), A(.390, .200, .120), .12), ("lip", A(.300, .235, .110), A(.200, .095, .055), .12), ("vein", A(.135, .215, .050), A(.205, .285, .085), .08)):
         q, n = row(k)
         f = noise(seed+len(k)+20, 3, 420, .8, stretch=.10, shape=(n, N))
         w = noise(seed+len(k)+30, 2, 24, 1.2, shape=(n, N))
         t = np.linspace(0, 1, n, dtype="f4")[:, None]
         m = np.clip(1-np.abs(t-.5)*2, 0, 1)
         c = mix(np.broadcast_to(base, (n, N, 3)), sole, ease(m+.25*w, .1, 1.))
-        c = c*(1+dark*1.4*f+.10*w)[..., None]
+        soft = k == "vein"                        # a rib on the leaf's top is flesh and skin: soft folds along it, pores, and hardly a fibre
+        c = c*(1+dark*(0. if soft else 1.4)*f+.10*w)[..., None]
         blot = ease(noise(seed+len(k)+40, 3, 60, 1., shape=(n, N)), 1.2, 2.)
+        if soft:
+            e = noise(seed+61, 3, 22, 1.4, stretch=.45, shape=(n, N))
+            pore = ease(noise(seed+62, 60, 300, .4, shape=(n, N)), 1.1, 2.1)
+            c = mix(c, A(.215, .205, .085), .45*ease(noise(seed+63, 2, 16, 1.2, shape=(n, N)), .3, 1.6))
+            c = c*(1+.09*e-.22*pore)[..., None]
+            blot = .35*blot
         c = mix(c, A(.085, .050, .030), .6*blot)
-        C[q], h[q], s[q] = c, .0026*f+.003*w-.002*blot, np.clip(.38+.10*f-.2*blot, .05, 1)
+        C[q], h[q], s[q] = c, (.0026*f+.003*w if not soft else .0022*w+.0020*e-.0006*pore)-.002*blot, np.clip(.38+.10*f-.2*blot, .05, 1)
     C, h, s = develop(C.clip(0, 1), h.astype("f4"), s.astype("f4"), 3., "wood", .55)
     return C, h, s, 3., None, None
 

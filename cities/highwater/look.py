@@ -42,7 +42,7 @@ def stage(night=False, mats=None):
                 p.inputs["Emission Strength"].default_value = LOOKS[k]["glow"]*(1. if not self.night else .5)
             return m
     Lit.night = night
-    S = Lit(skins, cutout=("HigMoss",), maps=HERE/"draft"/"maps", sun=(3, 205) if night else (44, 215), sky=.035 if night else 1., both=("water", "ground", "rain", "mud"))
+    S = Lit(skins, cutout=("HigMoss",), maps=HERE/"draft"/"maps", sun=(3, 115) if night else (44, 215), sky=.035 if night else 1., both=("water", "ground", "rain", "mud"))
     if night:
         S.b.data.lights["sun"].energy = .25
         S.b.data.lights["sun"].color = (.5, .65, 1.)

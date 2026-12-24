@@ -346,7 +346,7 @@ class Leaf:
                 high, wide = high*np.r_[.55, .90, np.ones(4), .3], wide*np.r_[.8, .97, np.ones(4), .5]
             else:
                 high[-1] *= .8
-            self.ridge(M, P, wide, high, False, np.array([.68, .92, .44])*R.uniform(.80, .98), "vein", 5)
+            self.ridge(M, P, wide, high, False, np.array([1., .97, .92])*R.uniform(.84, 1.)*np.interp(f, [.02, .16], [.72, 1.])[:, None, None], "vein", 5)
 
     def ribs(self, M):
         """Below: beams that hold the leaf up. Deep at the stalk, swollen where they part, their feet spread into the skin; thin ones tie them across."""
