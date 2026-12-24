@@ -1,0 +1,56 @@
+# Build at Skyrim's cost: one page for builders
+
+How it looks comes first. Cost is met by where the triangles go, never by a plainer thing. The full tables are in [Skyrim asset methods](skyrim-asset-methods.md).
+
+## What costs frame time
+
+Gideon was walked in the game at the same spots before and after its streets were joined and cut. Milliseconds a frame at 1080p; 33 is 30 frames a second. Draws and triangles are the city's own in that view, counted from the files.
+
+| View | Before: draws, triangles, ms | After: draws, triangles, ms |
+|---|---|---|
+| Coach Gate, looking in | 10,252, 46.5 M, 50 | 626, 4.3 M, 27 |
+| Castle court | 10,313, 46.0 M, 40 | 665, 4.2 M, 27 |
+| River side | 10,731, 46.3 M, 65 | 664, 4.2 M, 29 |
+| Outside, south | 12,644, 56.1 M, 71 | 680, 4.7 M, 36 |
+| Blackwood Way, day | 5,354, 25.8 M, 44 | 372, 2.6 M, 31 |
+| Blackwood Way, night | 5,354, 25.8 M, 34 | 372, 2.6 M, 34 |
+| South spot, back turned to the city | 162, 0.5 M, 25 | not walked again |
+
+- Measured: draws and triangles were the limit by day. Together they cost up to 46 ms.
+- Measured: 25 ms is spent with the city behind you, so the city now adds 2 to 11 ms. The view with the fewest draws and triangles is not the fastest one, so neither explains what is left.
+- Measured: at night the cut saved nothing. A joined block is touched by 8 lamps on average, where a single piece was touched by 2, and 48 in 100 of the block shapes are touched by more than 4. Gideon has 109 lights. A walled Skyrim city has 24 to 29 in its heaviest square.
+- Reasoning, not measured: by day each piece is drawn again for the sun's shadow, which is why joining helped by day and not at night. What is left is the lamps, the plants with see-through leaves, the people and the world itself. Texture memory (576 MB) is unlikely to be the limit.
+
+## What you do while modelling
+
+| | Skyrim | Gideon now | Your rule |
+|---|---|---|---|
+| Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 0.7 M for the kit, never over 1.0 M |
+| Draws, the same | 2,778 to 3,477 | 914, kit alone | 2,000 for the kit before we join it |
+| One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | 5,000 to 15,000; a landmark 40,000 |
+| One kit piece | 284 to 1,583 | 9,740 at the middle | 300 to 1,500, never over 6,000 |
+| Shapes on a building, one a material | 9 at the middle | 4 to 14 a piece | 9, a landmark 15 |
+| Textures, whole city | 304 to 338, 437 to 540 MB with dressing | 84, 576 MB | 24 pairs outside, 10 more inside; 2048 at most |
+| Texture pixels a metre | 481 to 644 | 1,170 | 450 to 650 |
+| Street lamps with a light | 24 to 30 a city, never nearer than 8.4 m | 102, two of them 2.2 m apart | model any number; mark the glass (below) |
+
+1. **Triangles go to the outline.** Spend them where a shape shows against the sky or the next wall, and where a hand or foot meets it. Anything standing out less than 3 cm is the normal map's: grain, mortar, nails, tool marks, small chamfers.
+2. **Size on screen decides.** At 1080p a 1 cm detail is about 1 pixel at 10 m. If nobody can stand within 10 m of it, 1 cm of relief is wasted. Halve the detail for each doubling of the nearest distance.
+3. **A flat face is two triangles**, whatever its size. Rows of small alike things (tiles, reeds, wattle, bars) are one textured plane with real edges at the rim.
+4. **Leave out what nobody can see**: backs of boards, undersides, the frame inside a closed house.
+5. **Share sheets.** One material is one draw. Choose the city's sheets first, then nine for each building. Small materials share one sheet.
+6. **Normal maps are painted or made once for a tiling material** and used across the city. Never bake a high model onto one building: it needs a sheet of its own, and it takes hours.
+7. **Bake only shade and damp, into vertex colour**, at export. Never bake sunlight, lamplight or a cast shadow into anything.
+8. **See-through cards are tested, not blended**, and few deep. Ten layers of leaves are drawn ten times.
+9. **Lamps.** Give lantern glass and window panes a material of their own, so they can glow without a light. A light goes only where the street needs one, at least 8.4 m from the next outdoors. No spot is reached by more than 6 and no shape by more than 4. No lamp outdoors casts shadows. A room has one light a fixture: 9 at the middle for a home.
+10. **Closed is closed.** No missing face in a wall, roof or paving. A gap hidden behind another piece today shows when that piece is cut.
+11. **A far model** for anything outdoors over 7 m: a seventh of the triangles or fewer.
+
+Measure before each push: `python tools/register.py check <kit> --here`.
+
+## What our side does, so you do not
+
+- Joins every fixed piece in 40 m of ground into one model. Keep your pieces small and separate, with stable ids.
+- Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. This rescues a heavy model at some risk; a right-sized model passes through unchanged.
+- Halves textures over 2048, chooses which lamps carry a light, sets their strength by the hour, and places occlusion planes and the far landscape.
+- Makes the walking mesh from your collision.

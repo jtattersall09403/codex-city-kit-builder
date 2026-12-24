@@ -573,15 +573,16 @@ def blank(record, room):
 
 # Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, the fewest and the most, by kind of room: measured in
 # Skyrim's own rooms (docs/furnish-while-building.md has the counts). A big home is thinner than a small one.
-FULL = dict(home=(.5, .75), shop=(.45, .85), inn=(.3, .45), hall=(.25, .4), office=(.2, .55), guard=(.2, .4), temple=(.1, .2), store=(.2, .6), works=(.15, .55), hold=(.6, 1.), ring=(.05, .15))
-BIG = (150, .35, .45), (80, .45, .65)                       # a home or a shop of more floor than this
+FULL = dict(home=(.5, .75), shop=(.45, .85), inn=(.3, .45), hall=(.25, .45), office=(.2, .55), guard=(.2, .4), temple=(.1, .3), store=(.2, .6), works=(.15, .55), hold=(.6, 1.), ring=(.05, .15))
+HOUSE = (150, .35, .45), (80, .45, .65)
+BIG = dict(home=HOUSE, shop=HOUSE, hall=((600, .13, .26),))       # a room of more floor than this
 
 
 def fullness(room, kind='home'):
     """(the pieces standing and hanging here, the fewest and the most Skyrim has on as much floor in such a room). A run of goods counts as
     what it is made of, a piece each half metre."""
     n = sum(max(1, round(t.piece['size'][0] / .5)) if t.piece.get('run') else 1 for t in room.things.values())
-    least, most = next(((a, b) for m2, a, b in BIG if room.walked > m2), FULL['home']) if kind == 'home' or kind == 'shop' and room.walked > 80 else FULL[kind]
+    least, most = next(((a, b) for m2, a, b in BIG.get(kind, ()) if room.walked > m2), FULL[kind])
     return n, least * room.walked, most * room.walked
 
 
