@@ -71,6 +71,13 @@ def braid():
         P = P[ok]
         z = r*(.30 if big else .05)+.045*np.sin(np.arange(len(P))*.9+i)*(1 if big else .4)
         B.sinew(np.column_stack([P, z]), r*np.interp(np.linspace(0, 1, len(P)), [0, .15, .7, 1], [.55, 1, .9, .4]), .022)
+    for i in range(300):          # and behind them the small ones that fill the gaps
+        r, L, a = g.uniform(.030, .050), g.uniform(1.2, 2.8), g.uniform(-1.4, 1.4)
+        t = np.linspace(-L/2, L/2, round(L/.24))
+        P = V(g.uniform(0, END), g.uniform(-edge, edge))+V(math.cos(a), math.sin(a))*t[:, None]+V(-math.sin(a), math.cos(a))*(.12*np.sin(t*2.2+i))[:, None]
+        if np.linalg.norm(P-hole, axis=1).min() < .70 or not ((P[:, 0] > -.05) & (P[:, 0] < END+.05) & (abs(P[:, 1]) < edge)).all():
+            continue
+        B.sinew(np.column_stack([P, np.full(len(P), -r*.25)]), r*np.interp(np.linspace(0, 1, len(P)), [0, .2, .8, 1], [.4, 1, .9, .4]), .015)
     for k, (s, y) in enumerate(free):          # three or four roots run together from different sides and rise into each wrist
         a0 = g.uniform(0, 6.28)
         n = 3
@@ -108,7 +115,7 @@ def sap(M):
         P[:, 2] = [height(B, q[:2]) for q in P]
         if abs(np.diff(P[:, 2])).max() > .09:
             continue
-        B.lay(D, P, g.uniform(.020, .034), .3, AMBER, np.array([1., .66, .26]), 5, .10, .2)
+        B.lay(D, P, g.uniform(.022, .034), .08, AMBER, np.array([1., .66, .26]), 5, .10, .2)
     for mat, rows in D.parts.items():
         for t, uv, c, n in rows:
             X, W, _, _ = bend(np.asarray(t), np.asarray(n))
@@ -131,7 +138,7 @@ def walls():
     T[..., 0] = np.clip(T[..., 0], 0, END)
     X, W, T, N = bend(T, N)
     hands = np.array([(q[1], (q[2]-math.pi/2)*GIRTH) for q in placed()])
-    wet, cut_ = np.array([.72, .56, .40]), lambda t: np.stack([t[..., 0]+.10*np.sin(t[..., 1]*5), t[..., 1]+.16*np.sin(t[..., 0]*1.9)+.07*np.sin(t[..., 0]*5.3+t[..., 1]*3)], -1)/mesh.TILE[STRAND]          # old wet wood; and how the bark lies between the roots
+    wet = np.array([.72, .56, .40])          # old wet wood
     for a in np.arange(0, END, 1.):          # a metre at a time, so that each face asks only the roots near it
         k = (T.mean(1)[:, 0] >= a) & (T.mean(1)[:, 0] < a+1)
         if not k.any():
@@ -147,9 +154,7 @@ def walls():
         far = np.linalg.norm(c[:, None, :2]-hands[None], axis=2).min(1)
         o = o*np.interp(far, [.12, .30, .62], [.50, .55, 1.])[:, None]          # it lies in shadow behind a hand
         tint = (.80+.40*np.array([r.u0/3 for r in L]))[who][:, None]
-        for w in (~bare, bare):
-            if w.any():
-                M.tris(STRAND, X[k][w], cut_(t[w]) if (w & bare).any() else B.bark(t[w], STRAND, L), (o[w]*np.where(bare, .62, tint[:, 0])[w][:, None]).reshape(-1, 1)*wet, W[k][w])
+        M.tris(STRAND, X[k], B.bark(t, STRAND, L), (o*np.where(bare, .62, 1)[:, None]*tint).reshape(-1, 1)*wet, W[k])
     sap(M)
     return M
 
@@ -207,7 +212,7 @@ def shaft(M, R):
     P = np.array([R, (R-c)*.90*w(1)+c+(.04, .02, .30), (R-c)*.78*w(2)+c+(.12, .06, .75), (R-c)*.72*w(3)+c+(.25, .12, 1.3), (R-c)*.66*w(4)+c+(.45, .18, 1.9), (R-c)*.6+c+(.62, .2, 2.8)])
     axis = P[:, :m].mean(1)[:, None]
     UV = np.stack([np.broadcast_to(np.arange(6)[:, None]*.55, (6, m+1)), np.broadcast_to(np.arange(m+1)[None]*.33, (6, m+1))], -1)/2.4
-    sheet(M, STRAND, P, UV, unit(axis-P), np.array([.62, .6, .7, .85, .95, 1.])[:, None]*np.ones((1, 3)))
+    sheet(M, STRAND, P, UV, unit(axis-P), np.array([.62, .75, 1.05, 1.5, 2.1, 2.8])[:, None]*np.ones((1, 3)))
     g = np.random.default_rng(12)
     for i in range(7):          # roots that run round the edge of it and off over the ceiling
         k = np.linspace(0, m*g.uniform(.5, 1.05), 16)+g.uniform(0, m)

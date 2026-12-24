@@ -24,8 +24,11 @@ def land():
     x0, y0, s, Z = plan.grid()
     X, Y = np.meshgrid(x0+np.arange(Z.shape[1])*s, y0+np.arange(Z.shape[0])*s)
     M = mesh.Mesh()
-    k = np.clip(3-np.hypot(X+5.6, Y-4)/6, 0, 1)*np.sign(X+5.6)*1.3          # the two banks of the slump are steep: their mud is not drawn out on them
-    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([(X+k*(Z-plan.ground(-14, 0)))/3.1, Y/3.1], -1), green(X, Y, Z))
+    ax = 0 if abs(X[1, 0]-X[0, 0]) > 1e-6 else 1          # the two banks of the slump are steep: the mud is laid on them by its true length, and not drawn out
+    s = np.cumsum(np.hypot(np.diff(X, axis=ax, prepend=X[:1] if ax == 0 else X[:, :1]), np.diff(Z, axis=ax, prepend=Z[:1] if ax == 0 else Z[:, :1])), axis=ax)
+    s = s-np.take(s, [int(np.argmin(abs((X[:, 0] if ax == 0 else X[0])-plan.GATE[0])))], axis=ax)+plan.GATE[0]
+    k = np.clip(3-np.hypot(X-plan.GATE[0], Y-plan.GATE[1]+7.2)/6, 0, 1)
+    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([(X+k*(s-X))/3.1, Y/3.1], -1), green(X, Y, Z))
     W = mesh.Mesh()
     W.quad("water", (-900, -900, 0), (900, -900, 0), (900, 900, 0), (-900, 900, 0))
     far = mesh.Mesh()       # the marsh going on beyond the survey, for the pictures

@@ -24,6 +24,11 @@ def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fuse
     L = np.linalg.norm(w-at)
     arm = B.limb([at-n*.13, at+n*L*.05, at+n*L*.35+(w-at)*.18, w-d*.10*S, w+d*P*.25], [wrist*2.3, wrist*1.8, wrist*1.2, wrist*1.0, wrist*1.12], .03*S, n=9)
     B.limb([w+d*P*.10, w+d*P*.45, w+d*P*.92], [W*.62, W*.92, W*.96], .12*S, up=o, flat=thick, n=4)
+    sleeve = []          # the wall's own roots go up the arm and give out one by one before the palm
+    for i in range(6):
+        a, e = 2*math.pi*(i+g.uniform(-.25, .25))/6, arm.s[-1]
+        q = np.linspace(0, g.uniform(.50, .86), 8)
+        sleeve.append(B.limb(arm.point(q*e, a+q*g.uniform(-1.2, 1.2), -.10*wrist), wrist*np.interp(q, [0, .3, .9], [.95, .62, .16])*g.uniform(.85, 1.2), .10*wrist))
     tips = []
     if fused is not None:          # the fingers have not parted, though they have begun to
         q, a = [w+d*P*.8], curl*1.9
@@ -72,7 +77,15 @@ def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fuse
     T, N = B.solid(max(.0052, min(.030*S, r*.50 if r else 1)), faces, lo=lo, hi=hi, agg=4, keep=lambda C: (C-at) @ n > -.11)
     out = np.clip(((T-at) @ n)/max(L*.8, .05), 0, 1)[..., None]
     o_ = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3), reach=(.008, .02, .045), low=.3).reshape(-1, 3, 1)
-    M.tris(mat, T, B.bark(T, mat), tone*(shade*.75+(1-shade*.75)*out**.7)*o_*np.array([1.06, .96, .80]), N)
+    skin = [q for q in B.limbs if not any(q is x for x in sleeve)]
+    m_ = T.mean(1)
+    root = np.min([q.near(m_)[0] for q in sleeve], 0) < np.min([q.near(m_)[0] for q in skin], 0)+.10*wrist
+    root |= out.mean((1, 2)) < .10
+    C = tone*(shade*.75+(1-shade*.75)*out**.7)*o_*np.array([1.06, .96, .80])
+    if (~root).any():
+        M.tris(mat, T[~root], B.bark(T[~root], mat, skin), C[~root], N[~root])
+    if root.any():          # dark and wet as the wall where they leave it, paler as they come out
+        M.tris(STRAND, T[root], B.bark(T[root], STRAND, [arm, *sleeve]), shade*1.35*o_[root]*(np.array([.72, .56, .40])*(1-out[root])+np.array([1.0, .86, .66])*out[root]), N[root])
     for q, e, u in tips if fused is None else ():          # claws
         up = -p if abs(e @ p) < .8 else d
         tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*.75+up*u*.22, q+e*u*1.5-up*u*.12], 3), [u*.62, u*.48, u*.10], 5, STRAND, .42*tone)

@@ -2,13 +2,13 @@
 
 It lies on its right side, along y, its back to the east (+x) and its belly open to the west (-x). Two rows of plates run down the back, four legs
 with elbows and clawed feet, and a tail that is one root as thick as a leg. The head rotted off: the neck is a splintered stump, open to
-the north. It is a shell with the marsh for its floor, and it stands on ground made level at 0.
+the north. It is a shell with mud for its floor, and it stands on ground made level at 0.
 """
 import math
 
 import numpy as np
 
-from stock import SKIN, STRAND, Body, V, mesh, tube, unit
+from stock import MUD, SKIN, STRAND, Body, V, mesh, tube, unit
 from grown import sheet, spline  # noqa: E402,I001
 
 HALF = 10.6
@@ -186,6 +186,10 @@ def bound(B):
         w = np.linspace(0, 1, 44)*9+ph
         P = E+np.stack([-.24+.17*np.cos(w), .10*np.sin(w*1.3), .19*np.sin(w)+.02], -1)
         B.sinew(P, np.interp(np.linspace(0, 1, 44), [0, .08, .5, .92, 1], [r*1.4, r*1.1, r, r*1.1, r*1.4]), .04)
+    for i, (r, ph) in enumerate(((.17, 1.), (.12, 3.6))):          # and two more bind it on the inside, so that no edge of the shell is bare
+        w = np.linspace(0, 1, 44)*8+ph
+        P = E+np.stack([.20+.10*np.cos(w), .10*np.sin(w*1.3), .10*np.sin(w)+.06], -1)
+        B.sinew(P, np.interp(np.linspace(0, 1, 44), [0, .08, .5, .92, 1], [r*1.4, r*1.1, r, r*1.1, r*1.4]), .04)
     # ribs over the open belly
     for i, y in enumerate(CAGE):
         t = np.linspace(2.5, 4.30, 13)
@@ -234,21 +238,22 @@ def plates(M, S, g, coarse=False):
     rows = [(.34, 1.02, 1.0, .60), (.96, 1.02, 1.0, .66)] + ([] if coarse else [(-.14, .90, .74, .30), (1.44, .90, .74, .32), (-.54, .80, .62, .20), (1.84, .76, .58, .20)])
     for k, (t, l, w, h) in enumerate(rows):
         for i in range(20 if k < 2 else 19):
-            y = 9.4-STEP*(i+.5*(k % 2))
+            y = 9.4-STEP*(i+.5*(k % 2))+g.uniform(-.16, .16)
             if y < -9.8:
                 break
             q = min(1, .55+.45*min((9.9-y)/3, 1))*np.interp(y, [-10, -6], [.80, 1])
-            th = t+.03*math.sin(i*2.3+k)
+            th = t+.05*math.sin(i*2.3+k)+g.uniform(-.035, .035)
             p = ring(np.array(y), np.array(th))
-            if belly(p[None])[0] < .45:
+            if belly(p[None])[0] < .45 or min(q.near(p[None])[0][0] for q in S.legs) < .25:          # none over the opening, and none where a leg goes into the back
                 continue
             f = lambda e: ring(np.array(y), np.array(th+e))
             n = unit(np.cross(f(.02)-f(-.02), V(0, 1, 0)))
             n = n if n @ (p-V(CX[3], y, 2)) > 0 else -n
-            lost = k >= 2 and g.random() < .10
+            lost = g.random() < (.05 if k < 2 else .16)
             if lost:
                 continue
-            scute(M, S, p, n, unit(V(0, 1, 0)+n*.0), l*q*1.06, w*q, h*q*g.uniform(.82, 1.15), g, g.uniform(.84, 1.1), worn=float(g.random() < .12)*.6, res=res)
+            e = g.uniform(.80, 1.20)          # no two alike: one is broad and low, the next has worn to a stub, and each has settled its own way
+            scute(M, S, p, n, unit(V(0, 1, 0)+np.cross(n, V(0, 1, 0))*g.uniform(-.22, .22)), l*q*1.06*e, w*q*g.uniform(.86, 1.14)*e, h*q*g.uniform(.62, 1.25), g, g.uniform(.74, 1.12), worn=float(g.random() < .16)*g.uniform(.6, 1.2), res=res)
     T = S.tail
     for i in range(17):          # the crest of the tail
         s = T.s[-1]*(.10+.84*(i/16)**.92)
@@ -256,11 +261,12 @@ def plates(M, S, g, coarse=False):
         c, d, r = j(T.P), unit(j(T.T)), float(np.interp(s, T.s, T.R))
         up = V(.75, 0, 1) if i < 6 else V(.35, 0, 1)
         up = unit(up-d*(up @ d))
+        up = unit(up+np.cross(d, up)*g.uniform(-.16, .16))
         side = np.cross(d, up)
         for q in ((-1, 1) if i < 6 else (0,)):
             n = unit(up+side*q*.42)
             w = 1-.72*i/16
-            scute(M, None, c+n*r*1.02, n, -d, .92*w+.12, .74*w+.06, .50*w+.05, g, g.uniform(.86, 1.1), res=res)
+            scute(M, None, c+n*r*1.02, n, -d, .92*w+.12, .74*w+.06, (.50*w+.05)*g.uniform(.70, 1.2), g, g.uniform(.74, 1.1), res=res)
 
 
 def near(step=.085, faces=20500, dress=True):
@@ -268,7 +274,7 @@ def near(step=.085, faces=20500, dress=True):
     g = np.random.default_rng(3)
     B = masses()
     S = Body(5)
-    S.ops, S.tail = list(B.ops), B.tail
+    S.ops, S.tail, S.legs = list(B.ops), B.tail, B.legs
     B.claws = []
     B.rim = Body(1).limb(rim(), [.13], 0, n=44)
     if dress:
@@ -298,6 +304,7 @@ def near(step=.085, faces=20500, dress=True):
     for e, f, p in B.claws:
         tube(M, spline([e-f*.12, e+f*.12-p*.02, e+f*.34+p*.10], 5), [.095, .085, .012], 6, SKIN, .62)
     within(M, B, g)
+    floor(M, np.random.default_rng(17))
     splinters(M, B, g)
     growth(M, S, g)
     collide(M, B)
@@ -315,13 +322,34 @@ def within(M, B, g):
             continue
         B.wrap(M, P, g.uniform(.05, .10), .2, STRAND, g.uniform(.45, .8), ease=2, out=.4, foot=.3)
     for i, y in enumerate(np.linspace(-8.6, 9.0, 13)):
-        t = np.linspace(-1.35, 4.5, 30)
+        t = np.linspace(-1.55, 4.6, 32)
         P = np.array([ring(y+.22*math.sin(q*2+i)+.05*math.sin(q*5), q, -WALL-.02) for q in t])
-        ok = (belly(P) > .22) & (P[:, 2] > -.25)
+        ok = (belly(P) > .05) & (P[:, 2] > -.55)
         k = int(np.argmin(ok[4:]))+4 if not ok[4:].all() else len(ok)
         a = int(np.argmax(ok))
         if k-a > 4:
-            B.wrap(M, P[a:k], g.uniform(.12, .19), .55, STRAND, g.uniform(.75, 1.05), ease=1, foot=1., out=.55)
+            B.wrap(M, P[a:k], g.uniform(.12, .19), 1., STRAND, g.uniform(.75, 1.05), ease=1, foot=1., out=.55)
+
+
+def floor(M, g):
+    """What has come down inside: lengths of rib and slabs of the inner skin, half sunk in black leaf mud."""
+    y, x = np.linspace(-9.2, 9.9, 24), np.linspace(-1, 1, 9)
+    Y, U = np.meshgrid(y, x, indexing="ij")
+    cx, cz, a, b = section(Y)
+    w = (a-WALL)*np.sqrt(np.clip(1-((cz-.06)/(b-WALL))**2, .02, 1))+.12
+    X = cx+U*w-.35*np.clip(-U, 0, 1)*(abs(Y+.4) < 6)
+    Z = .05+.03*np.sin(Y*2.1+U*3)+.03*np.sin(Y*4.7-U*5)+.16*np.clip(abs(U)-.62, 0, 1)*(U > 0)-.22*np.clip(-U-.75, 0, 1)/.25-.30*(abs(Y-.35) > 9.4)
+    P = np.stack([X, Y, Z], -1)
+    q = np.gradient(P, axis=0), np.gradient(P, axis=1)
+    N = unit(np.cross(q[1], q[0]))
+    sheet(M, MUD, P, np.stack([Y, X], -1)/2.4, N, V(.62, .56, .46)*(1-.30*np.sin(y*1.7)**2)[:, None])
+    for i in range(34):
+        c, s = g.uniform(-8.6, 9.), g.uniform(-.85, .75)
+        cx, _, a, _ = section(np.array(c))
+        p, t = V(cx+s*a*.62, c, .06), g.uniform(-.7, .7)+math.pi/2*(i % 3 == 0)
+        d, l, r = V(math.sin(t), math.cos(t), 0), g.uniform(.25, 1.1), g.uniform(.03, .10)
+        e = V(d[1], -d[0], 0)*g.uniform(-.12, .12)*l
+        tube(M, spline([p-d*l*.5-(0, 0, .06), p-d*l*.2+e+(0, 0, r*.4), p+d*l*.2+e*.6+(0, 0, r*.5), p+d*l*.5-(0, 0, .03)], 6), [r*.7, r, r*.9, r*.4], 5, STRAND, g.uniform(.40, .85), up=(0, 0, 1), flat=(1., 1.9, 1.3)[i % 3])
 
 
 def splinters(M, B, g):
@@ -355,7 +383,9 @@ def growth(M, S, g):
             N = unit(np.stack([np.tile(V(0, 0, 1), (9, 1)), np.tile(V(0, 0, 1), (9, 1)), flat+(X[2]-p)*.5+(0, 0, .2), flat*.3-(0, 0, 1)+0*X[3], np.tile(V(0, 0, -1), (9, 1))]))
             sheet(M, SKIN, X, np.stack([np.repeat(np.linspace(0, .3, 5)[:, None], 9, 1), np.tile(a*.12, (5, 1))], -1), N, V(1.28, 1.12, .88)*np.array([.75, 1.1, 1.3, .8, .4])[:, None])
     for i in range(24):
-        y, t = g.uniform(-8.5, 9), g.uniform(1.5, 2.1) if i % 2 else g.uniform(-.7, -.2)
+        y, t = g.uniform(-8.5, 9), g.uniform(1.5, 2.1)
+        if i % 2:          # on the belly's side alone: on the other the hide goes into the mud
+            continue
         p = ring(np.array(y), np.array(t))
         if belly(p[None])[0] < .4:
             continue

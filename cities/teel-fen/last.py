@@ -38,13 +38,19 @@ def woman(face):
         del B.limbs[-2:]       # shape only: the bark there is the trunk's
     F.tail((.03, -.36, .22), (.18, -.62, .09), (.46, -.76, .055), (.74, -.62, .04), (.90, -.36, -.02), r=.068, root=(0, -.17, .30))
     neck, at, look = V(.004, -.085, .905), V(.010, -.020, 1.085), V(-.10, 1, -.30)
-    P = F.head(at, look, .92, neck=neck, blank=not face, jaw=.56, brow=.72, horns=0, crest=0, spikes=0, seed=5, faces=1900 if face else 1300)
+    P = F.head(at, look, .92, neck=neck, blank=not face, jaw=.56, brow=.72, horns=0, crest=0, spikes=0, seed=5, faces=1900 if face else 2200)
     if not face:
         # a smooth oval: her grower had not begun on it
         f = unit(look)
         u = np.cross(unit(np.cross(f, V(0, 0, 1))), f)
         r = np.cross(f, u)
         F.heads[-1][0].ball(at+f*.055-u*.016, (.145, .225, .168), .075, np.stack([r, f, u], 1))
+        o, H = at+f*.055-u*.016, F.heads[-1][0]
+        for i, (x, q, k) in enumerate(((-.030, .013, 0.), (-.050, .016, 2.), (-.012, .008, 4.))):          # the roots of the neck close round the back of it, as round a stone that they have grown about
+            t = np.linspace(0, 2*np.pi, 25)
+            y = x+.010*np.sin(t*2+k)+.006*np.sin(t*5+k)
+            w = np.sqrt(1-(y/.1125)**2)[:, None]
+            H.sinew(o+f*y[:, None]+(r*np.cos(t)[:, None]*.0725-u*np.sin(t)[:, None]*.084)*w, q*(1+.25*np.sin(t*3+k)), .006)
     f = unit(look)
     r = unit(np.cross(f, V(0, 0, 1)))
     u = np.cross(r, f)

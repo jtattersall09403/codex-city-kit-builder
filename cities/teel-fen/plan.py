@@ -28,7 +28,7 @@ HOUSE = (54.6, 21.2, math.radians(-14))        # its doorway looks to the tree
 BEAST = (-124.0, -16.4, 0.)
 BEAST_Z = 1.98
 ROAD_ONE = (37.6, 14.6, math.radians(-128))       # the one who stands apart, beside the road, its back to whoever comes
-GATE = (-5.6, 11.2, 0.)             # the foot of the slump, behind the twentieth figure from the tree: the way in goes north
+GATE = (-2.74, 9.06, 0.)             # the foot of the slump, behind the twentieth figure from the tree: the way in goes north
 REST = (66.6, 4.4, .35)            # the cook's spears, at the head of the creek
 DEEP, LONG = egg.SLUMP["deep"], egg.SLUMP["long"]
 KNEEL = (42.5, 6.2, -H-.2)              # Heem-Jasa's place, west of the tree's roots
@@ -66,9 +66,9 @@ def patched(X, Y, Z):
     Z = level(HOUSE[0]-.6, HOUSE[1]-.4, HOUSE[2], 2.8, 2.6, floor_house(), 3.2, Z)
     u, v = X-GATE[0], Y-GATE[1]
     top = float(natural(GATE[0], GATE[1]-LONG))
-    along = np.clip((v+LONG)/(LONG-.8), 0, 1)
+    along = np.clip((v+LONG)/(LONG-1.9), 0, 1)          # level for the last two metres, so that the ground lies at the sill on the game's wider grid too
     low = top-DEEP*along
-    wide = np.where(v > -2.2, 1.55+.75*np.clip(-v, 0, 2.2), 3.2-1.5*np.clip((-2.2-v)/(LONG-2.2), 0, 1))
+    wide = np.where(v > -2.2, 2.15+.48*np.clip(-v, 0, 2.2), 3.2-1.5*np.clip((-2.2-v)/(LONG-2.2), 0, 1))
     k = fade(abs(u)-wide, .0, 1.5)*fade(v, 1.9, 3.7)*np.where(v < -LONG, 0., 1.)          # it stays low behind the opening, under the crust that the mouth's model carries
     Z = Z*(1-k)+np.minimum(Z, low)*k
     return Z

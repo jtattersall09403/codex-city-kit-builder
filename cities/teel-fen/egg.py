@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 from stock import MOSS, MUD, SKIN, STRAND, Body, V, mesh, tube, unit
-from grown import spline  # noqa: E402,I001
+from grown import sheet, spline  # noqa: E402,I001
 
 RX, TOP, MID, LOW = 2.75, 4.95, 1.85, 2.45       # half its width, its height, where it is widest, and how round it is below that
 WALL = .18
@@ -131,11 +131,11 @@ def house():
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0], Q[:, 1])-HOLE, 3.5-Q[:, 2]), .08)
     B.cut(lambda Q: egg(Q, WALL), .03)          # neither lip comes through to the inside
     up = [Body(1).limb([(0, 0, -.6), (0, 0, 5.4)], [2.5, 2.5], n=2)]
-    T, N = B.solid(.042, 12500, lo=(-4.6, -3.4, -.35), hi=(3.3, 3.3, 5.35), agg=4, keep=lambda c: c[:, 2] > -.28)
+    T, N = B.solid(.042, 15000, lo=(-4.6, -3.4, -.35), hi=(3.3, 3.3, 5.35), agg=4, keep=lambda c: c[:, 2] > -.28)
     inner = egg(T.mean(1), WALL) < .10
     c = T.mean(1)
     near = np.stack([q.near(c)[0] for q in B.roots])
-    bare = inner | (near.min(0) > .03)
+    bare = inner | ((near.min(0) > .03) & (lip(c) > .12))          # on the torn fold the bark goes with the roots that run out over it
     for k, L in ((bare, up), (~bare, B.roots)):
         t, n = T[k], N[k]
         a = B.hollow(t.reshape(-1, 3), n.reshape(-1, 3), reach=(.05, .12, .28), low=.14).reshape(-1, 3)
@@ -292,11 +292,11 @@ def mouth():
     x = np.linspace(-1, 1, n)
     x = np.sign(x)*(.30*abs(x)+.70*abs(x)**1.5)*4.0
     x[np.argmin(abs(x+.86))], x[np.argmin(abs(x-.86))] = -.86, .86
-    up = np.exp(-(x/1.35)**2)
+    up = np.exp(-(x/1.9)**2)*1.5          # the crust goes right up under the two roots
     rows = []
     for k, (z, y, h) in enumerate(((-.45, .02, 0), (.75, .16, 0), (1.45, .30, .15), (2.02, .62, .55), (2.30, 1.30, .50), (2.30, 2.6, .32), (1.80, 4.7, .0))):
         w = np.sin(x*2.3+k*1.9)*.10+np.sin(x*5.1+k*2.7)*.06
-        rows.append(np.stack([x*(1+.04*k), y+(w if 0 < k < 6 else 0)+.05*abs(x), z+h*up+(.7*w if k > 1 else 0)-.10*np.clip(abs(x)-2.6, 0, 9)], -1))
+        rows.append(np.stack([x*(1+.04*k), y+(w if 0 < k < 6 else 0)+.05*abs(x), z+h*up+(.7*w if k > 1 else 0)-(.10+.42*(k > 2))*np.clip(abs(x)-2.5, 0, 9)], -1))
     P = np.array(rows)
     P = np.stack([np.stack([np.interp(np.linspace(0, 6, 25), np.arange(7), P[:, c, k]) for k in range(3)], -1) for c in range(n)], 1)          # clods and hollows, with a broken lip where the crust ends
     tt = np.linspace(0, 6, 25)[:, None]
@@ -326,15 +326,41 @@ def mouth():
         p = P[k, c]
         if abs(p[0]) < 1.15:
             continue
-        l, r = g.uniform(.12, .65), g.uniform(.010, .042)
+        l, r = g.uniform(.10, .38), g.uniform(.014, .042)
         e = unit(V(g.uniform(-.5, .5), -1, g.uniform(-.5, .25)))
-        tube(M, spline([p-e*.12, p+e*l*.45, p+e*l*.8+(g.uniform(-.08, .08), 0, -.10*l), p+e*l+(g.uniform(-.12, .12), 0, -.55*l)], 6), [r, r*.9, r*.65, r*(.2 if i % 3 else .6)], 5, STRAND, g.uniform(.6, 1.08))
+        tube(M, spline([p-e*.30, p+e*l*.45, p+e*l*.8+(g.uniform(-.08, .08), 0, -.10*l), p+e*l+(g.uniform(-.12, .12), 0, -.28*l)], 7), [r, r*.9, r*.65, r*(.2 if i % 3 else .6)], 5, STRAND, g.uniform(.6, 1.08))
+    banks(M, np.random.default_rng(29))
     for s in (-1, 1):
         M.hull(np.array([(s*x, y, z) for x in (.80, 1.5) for y in (-.5, .7) for z in (-.4, 2.3)]))
         M.hull(np.array([(s*1.45, 0, -.4), (s*1.45, .9, -.4), (s*3.3, -2.2, -.4), (s*3.6, .9, -.4), (s*1.45, 0, 2.1), (s*1.45, .9, 2.1), (s*3.3, -2.2, 2.1), (s*3.6, .9, 2.1)]))
     M.hull(np.array([(x, y, z) for x in (-1.6, 1.6) for y in (0, 1.2) for z in (2.42, 2.95)]))
     M.hull(np.array([(x, y, z) for x in (-3.6, 3.6) for y, z in ((.9, 1.9), (.9, 2.35), (2.6, 2.35), (4.7, 1.75), (4.7, 1.5))]))
     return M
+
+
+def banks(M, g):
+    """Bare roots that the slip has laid open run down both banks of the way in, and out over its floor."""
+    import plan
+    x0, y0 = plan.GATE[:2]
+    z0 = float(plan.ground(x0, y0-.6))
+    h = lambda x, y: float(plan.ground(x0+x, y0+y))-z0
+    for i in range(26):
+        s, y = (-1, 1)[i % 2], g.uniform(-6.2, -.9)
+        far, way, r = g.uniform(3.4, 4.6), g.uniform(-1.4, .6), g.uniform(.030, .085)
+        u = np.linspace(0, 1, 15)
+        x = s*(far+(g.uniform(1.15, 1.9)-far)*u)+.07*np.sin(u*8+i)
+        Y = y+way*u+.10*np.sin(u*6+i*2)
+        P = np.array([(a, b, h(a, b)+r*.25) for a, b in zip(x, Y)])
+        P = spline(P[::2], 15)
+        P[[0, -1], 2] -= .12
+        tube(M, P, [r*.6, r*1.1, r, r*.8, r*.3], 6, STRAND, g.uniform(.6, 1.0), tip=False)
+        if i % 3 == 0:          # some fork on the way down
+            k = 6
+            Q = np.array([(P[k][0]+(P[-1][0]-P[k][0])*v, P[k][1]+g.choice([-1, 1])*0+(.5+.2*(i % 2))*v*(1 if i % 4 else -1), 0) for v in np.linspace(0, .9, 7)])
+            Q[:, 2] = [h(a, b)+r*.12 for a, b, _ in Q]
+            Q = spline(Q[::2], 8)
+            Q[-1, 2] -= .10
+            tube(M, Q, [r*.8, r*.6, r*.5, r*.2], 5, STRAND, g.uniform(.6, .95), tip=False)
 
 
 def mouth_far():
@@ -350,7 +376,12 @@ def gap():
     M = mesh.Mesh()
     w, h = GATE
     a = np.linspace(0, math.pi, 9)
-    M.poly(STRAND, [(-w/2-.42, 0, -.05), (w/2+.42, 0, -.05), *[((w/2+.42)*math.cos(q), 0, h-w/2+(w/2+.42)*math.sin(q)) for q in a]], col=0.)
+    a = np.concatenate([[-.55], a, [math.pi+.55]])
+    ring = lambda k, y: np.array([((w/2+k)*np.clip(math.cos(q)*(1 if 0 <= q <= math.pi else 1.17), -1, 1), y+.05*math.sin(q*7+y*9), h-w/2+(w/2+k)*math.sin(q) if 0 <= q <= math.pi else -.12) for q in a])
+    P = np.array([ring(.36, 0), ring(.24, .22), ring(.10, .55), ring(.0, .95)])          # a throat of mud that goes back into the dark
+    N = unit(np.stack([-P[..., 0], 0*P[..., 0], h-w/2-P[..., 2]], -1))
+    sheet(M, MUD, P, np.stack([np.broadcast_to(np.arange(4)[:, None]*.13, P.shape[:2]), np.broadcast_to(np.arange(len(a))[None]*.17, P.shape[:2])], -1), N, np.array([.50, .22, .05, 0.])[:, None]*np.ones((1, 3)))
+    M.poly(MUD, [*P[3]], col=0.)
     M.solid((0, .05, h/2), (w, .06, h))
     return M
 

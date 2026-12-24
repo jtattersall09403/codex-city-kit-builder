@@ -218,6 +218,8 @@ class Body:
             V, F = fast_simplification.simplify(V.astype("f4"), F.astype("i4"), target_reduction=1-faces/len(F), agg=agg)
             V = V.astype(float)
         V = self.seat(V, most=step, turns=3)
+        if len(self.roots) > 3:
+            V = self.valleys(V, F)
         g = self.grad(V)
         T, N = V[F], g[F]
         n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
@@ -229,13 +231,85 @@ class Body:
             T, N = T[k], N[k]
         return T, N
 
+    def valleys(self, V, F, turns=2):
+        """Corners that stand close to the line where one root meets the next are moved onto it, so that the bark of each ends in the valley and not across a face."""
+        e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+        l = np.linalg.norm(V[e[:, 0]]-V[e[:, 1]], axis=1)
+        reach = .42*np.bincount(e.ravel(), np.repeat(l, 2), len(V))/np.maximum(np.bincount(e.ravel(), minlength=len(V)), 1)
+        face = lambda X: np.cross(X[F[:, 1]]-X[F[:, 0]], X[F[:, 2]]-X[F[:, 0]])
+        first, W = unit(face(V)), V.copy()
+        boxes = [(L.P.min(0)-L.R.max()-.12, L.P.max(0)+L.R.max()+.12) for L in self.limbs]
+
+        def two(Q):
+            a, b, i, j = np.full(len(Q), 1e3), np.full(len(Q), 1e3), np.zeros(len(Q), int), np.zeros(len(Q), int)
+            for k, (L, (lo, hi)) in enumerate(zip(self.limbs, boxes)):
+                on = np.flatnonzero(((Q > lo) & (Q < hi)).all(1))
+                if not len(on):
+                    continue
+                d = L.near(Q[on])[0]
+                m = d < a[on]
+                o = on[m]
+                b[o], j[o], a[o], i[o] = a[o], i[o], d[m], k
+                m = ~m & (d < b[on])
+                b[on[m]], j[on[m]] = d[m], k
+            return a, b, i, j
+        a, b, i, j = two(V)
+        go = np.flatnonzero((b < 10) & (b-a < 2*reach))
+        i, j, Q = i[go], j[go], V[go].copy()
+
+        def apart(Q):          # how much further off the second root is than the first
+            d = np.zeros((2, len(Q)))
+            for e, own in enumerate((i, j)):
+                o = np.argsort(own, kind="stable")
+                for m in np.split(o, np.flatnonzero(np.diff(own[o]))+1):
+                    if len(m):
+                        d[e, m] = self.limbs[own[m[0]]].near(Q[m])[0]
+            return d[1]-d[0]
+        n = self.grad(Q)
+        for _ in range(turns):
+            G = np.stack([(apart(Q+d)-apart(Q-d))/.004 for d in np.eye(3)*.002], 1)
+            G -= n*(G*n).sum(1, keepdims=True)
+            Q -= G*(apart(Q)/np.maximum((G*G).sum(1), .05))[:, None]
+        Q = self.seat(Q, most=.02, turns=1)
+        ok = np.linalg.norm(Q-V[go], axis=1) < reach[go]
+        W[go[ok]] = Q[ok]
+        for _ in range(6):          # a face that turned over, or was drawn to a thread, gets its corners back
+            n = face(W)
+            bad = (unit(n)*first).sum(1) < .55
+            bad |= np.linalg.norm(n, axis=1) < .12*np.linalg.norm(face(V), axis=1)
+            if not bad.any():
+                break
+            W[np.unique(F[bad])] = V[np.unique(F[bad])]
+        return W
+
+    def owner(self, T, D):
+        """Which limb each face belongs to: the nearest, but no face alone among those of another."""
+        who = D.argmin(0)
+        _, v = np.unique(np.round(T.reshape(-1, 3), 5), axis=0, return_inverse=True)
+        v = v.reshape(-1, 3)
+        e = np.sort(np.concatenate([v[:, [0, 1]], v[:, [1, 2]], v[:, [2, 0]]]), 1)
+        _, e = np.unique(e, axis=0, return_inverse=True)
+        o = np.argsort(e.ravel(), kind="stable")
+        e, f = e.ravel()[o], (np.arange(3*len(T)) % len(T))[o]
+        same = np.flatnonzero(e[1:] == e[:-1])
+        A = np.concatenate([np.stack([f[same], f[same+1]], 1), np.stack([f[same+1], f[same]], 1)])
+        for _ in range(3):
+            n = who[A[:, 1]]
+            k, c = np.unique(np.stack([A[:, 0], n], 1), axis=0, return_counts=True)
+            k = k[c >= 2]
+            k = k[(k[:, 1] != who[k[:, 0]]) & (D[k[:, 1], k[:, 0]] < D[who[k[:, 0]], k[:, 0]]+.03)]
+            if not len(k):
+                break
+            who[k[:, 0]] = k[:, 1]
+        return who
+
     def bark(self, T, mat, limbs=None):
         """The sheet laid along each limb: u runs with the grain, v round it."""
         tile = mesh.TILE[mat]/self.fine
         c = T.mean(1)
         L = limbs or self.limbs
         D = np.stack([q.near(c)[0] for q in L])
-        who = D.argmin(0)
+        who = self.owner(T, D)
         UV = np.zeros((len(T), 3, 2))
         for i, q in enumerate(L):
             m = who == i

@@ -173,7 +173,7 @@ def post(v):
     F.feet = [(V(0, 0, 0), Y)]
     F.posts = [L]
     crown(F, L, (9, 13, 11)[v], (.20, .42), .02)
-    return F.make(900, roots=7, flare=.7)
+    return F.make(1700, roots=9, flare=.7)
 
 
 def crown(F, L, n, long, r):
@@ -184,7 +184,7 @@ def crown(F, L, n, long, r):
         o = L.A[-1]*math.cos(t)+L.B[-1]*math.sin(t)
         l, q, R = g.uniform(*long), g.uniform(.1, 1.3), float(L.R[-1])
         F.B.sinew([L.point(np.array(.70*L.s[-1]), np.array(t-.3)), L.point(np.array(.92*L.s[-1]), np.array(t), .008), top+o*(R+.012)+d*.05, top+o*(R+l*.35*q)+d*(.05+l*.5), top+o*(R+l*.05*q)+d*(.05+l)],
-                  np.array((.022, .032, .030, .027, .026, .021, .027, .019, .016, .020, .008))*r/.02, .008, 14)
+                  np.array((.026, .038, .037, .034, .036, .028, .034, .025, .022, .026, .012))*r/.02, .008, 16)
 
 
 def twin(v):
@@ -203,7 +203,7 @@ def twin(v):
         F.B.sinew([(.03+x*.2, .16, .06), (.05+x*.8, .34, .045), (.05+x*1.4, .50, .030), (.05+x*1.7, .62, -.03)], (.026, .032, .024, .027, .012), .008, 9)
     crown(F, A, 6, (.16, .28), .023)
     crown(F, C, 5, (.16, .26), .021)
-    return F.make(1000, roots=8, flare=.65)
+    return F.make(1500, roots=8, flare=.65)
 
 
 def handpost(v):
