@@ -61,7 +61,7 @@
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:A", "hung": "s", "along": 0, "height": 1.2}, "pose": [5.754, -2.797, 0.881, 3.1416], "form": "made:gideon:GidFurnLetterRack"},
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Cassius Nerva"},
   {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "each bribe a peg, moved to the left when sent back", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.05}, "pose": [0.417, 2.938, 0.625, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
-  {"id": "own-short-counter", "piece": "short counter", "role": "table", "why": "fine things, shown one at a time", "user": "Cassius Nerva", "put": {"in": "zone:B", "against": "n", "along": 0.25}, "pose": [-3.069, 2.654, 3.4, 0.0], "form": "made:gideon:GidFurnShortCounter"},
+  {"id": "own-short-counter", "piece": "short counter", "role": "table", "why": "fine things, shown one at a time", "user": "Cassius Nerva", "put": {"middle": "sample wall", "faces": "n", "by": [-1.0, 0.4]}, "pose": [3.4, -1.8, 0.0, 3.1416], "form": "made:gideon:GidFurnShortCounter"},
   {"id": "own-short-counter-holds", "role": "goods", "put": {"on": "own-short-counter"}, "goods": "for sale", "amount": "few", "why": "a silver cup and bottles", "owner": "Cassius Nerva"}
  ],
  "left_free": []}

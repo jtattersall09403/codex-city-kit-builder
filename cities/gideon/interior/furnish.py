@@ -3454,7 +3454,7 @@ def worklog():
             "| Locks by wealth | a door marked locked in the table takes its household's lock when the rooms are taken in |",
             '',
             '## Left at 90', '',
-            '- Six shops have no counter, because none fits with room to stand at it: Archive, Home15, Home16, Home29, Home37, HomeUpperGateHerbDryer. They sell from a shelf, a table or a built ledge.',
+            '- Three places that sell have no counter with a side for the buyer, because none fits with a way past it: Archive (over the desk), Home29 (12 square metres and a stair) and HomeUpperGateHerbDryer (off the drying rack). SmithyShop sells from its rail and its armour bench.',
             '- Wall candle, table candle, peg shelf, narrow bed, small chest and tapestry are each in about half the rooms.',
             '- The four boat rooms have 7 to 17 kinds of thing. More would close the way through them.',
             '- Two cask pieces, the candle frame and the drawer cabinet are 3,016 to 3,360 triangles, over the 2,500 we aim at.',
