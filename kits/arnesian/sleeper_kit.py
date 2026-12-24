@@ -11,6 +11,7 @@ set of heights so any two meet:
     foot + .46         plinth, proud .09
 """
 from math import atan2, hypot, pi, sin, cos, ceil
+from contextlib import contextmanager
 import random
 import numpy as np
 from shapely import Polygon, LineString, Point
@@ -623,7 +624,39 @@ def litter(m, E, x0, x1, z, y=.12, often=.5):
         m.poly('vine', [E.at(x - w / 2, y, z + .022), E.at(x + w / 2, y, z + .022), E.at(x + w / 2, y + d, z + .012), E.at(x - w / 2, y + d, z + .012)], [(u0 + e, a), (u0 + e, b), (u1 - e, b), (u1 - e, a)], (0, 0, 1.), r.uniform(.75, 1.15))
 
 
-def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
+@contextmanager
+def aside(m, o):
+    """Dress something with dice of its own, so what is built after it stands where it stood."""
+    keep, m.r = m.r, random.Random(round(o[0] * 131 + o[1] * 977 + o[2] * 13))
+    yield
+    m.r = keep
+
+
+def swap(m, o, *block, **k):
+    """Throws the dice a plain block would have thrown, and builds nothing: a worked stone takes its place."""
+    g = Mesh(0); g.r = m.r; g.block('trim', o, *block, **k)
+
+
+def socket(m, o, A, w=.40, h=.36, post=.13):
+    """The stone a post stands in: a battered foot, a worn collar, the post wedged tight and lashed over it."""
+    from worn import dressed
+    with aside(m, o):
+        dressed(m, 'trim', o - Z * .04, (w + .06, w + .06, h * .60 + .04), STONE2, A, r=.03, seg=.24, chips=0, taper=.03, top=False)
+        dressed(m, 'trim', o + Z * h * .56, (w - .05, w - .05, h * .44), CAP, A, r=.03, seg=.18, chips=2, chip=.045, taper=.03, damp=False)
+        for s in (-1, 1):
+            c = o + A @ np.array((s * (post / 2 + .012), .01 * s, h - .02))
+            m.block('wood', c, A, (.03, .075, .075), beam_uv, .006, .004, 'd', rgb=np.full(3, .9))
+        wrap(m, o + Z * (h + .16), A, post + .006, post + .006, 3)
+
+
+def braces(m, top, A, along, post=.13, reach=.42):
+    """Two short knees from a post to the rail it carries. top: where the post meets the rail."""
+    for s in along:
+        with aside(m, top + s):
+            timber(m, top + A @ np.array((s * post * .3, 0, -reach)), top + A @ np.array((s * reach, 0, -.02)), post * .55)
+
+
+def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True, back=False):
     """A striped sheet from a wall to a front rail. It hangs slack between its ties, and its front falls over the rail in worn scallops."""
     from worn import sheet, tube
     L, r = x1 - x0, m.r
@@ -651,13 +684,23 @@ def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
     if not m.lod:                                           # rolled edges at the wall and down both sides
         for P in ([q[0] for q in G], [q[-1] for q in G]):
             tube(m, 'cloth', P, .016, lambda L_, q: (L_ / 1.5, v0 + .02 + q * .03), 4, .8)
+    if back and not m.lod:                                  # and behind, where it is thrown over the high rail
+        sheet(m, 'cloth', [[p + E.A @ (0, .03 + .02 * s, 0) - Z * s * (.17 + .08 * abs(sin(pi * i / nu * bays * 1.5)) ** .7) for i, p in enumerate(G[0])][::-1] for s in (0., .5, 1.)], lambda i, j: ((x0 + L * (nu - i) / nu) / 1.5, v0 + (.02 + .05 * j) * .66), .96, under)
+    if not m.lod:                                           # laced to the rail between its scallops, the ends left hanging
+        with aside(m, G[-1][0]):
+            for b in range(bays + 1):
+                p = E.at(min(max(x0 + L * b / bays, x0 + .05), x1 - .05), -out - .035, z - drop + .05)
+                for s in (-.02, .025):
+                    a, c = m.r.uniform(-.03, .03), m.r.uniform(.20, .36)
+                    tube(m, 'wood', [p + E.A @ (s, 0, -.02), p + E.A @ (s * 1.6, -.035, -.10), p + E.A @ (s * 2 + a, -.02, -c)], .009, lambda L_, q_: (L_ / 2, WOOD['rope'][0] / 2 + q_ * (WOOD['rope'][1] - WOOD['rope'][0]) / 2), 3, 1.)
     if posts:
         for x in (x0 + .06, x1 - .06):
             q = E.at(x, -out + .05, z - drop - 2.35)
             timber(m, q, q + Z * 2.40, .13)
             m.hit(q + Z * 1.2, (.16, .16, 2.4), axes=E.A)
             if not m.lod:
-                m.block('trim', q - Z * .3, E.A, (.38, .38, .66), STONE2, .035, .012, 'd')
+                swap(m, q - Z * .3, E.A, (.38, .38, .66), STONE2, .035, .012, 'd'); socket(m, q, E.A)
+                braces(m, q + Z * 2.33, E.A, (1,) if x == x0 + .06 else (-1,))
         timber(m, E.at(x0 - .12, -out + .05, z - drop - .02), E.at(x1 + .12, -out + .05, z - drop - .02), .09)
 
 

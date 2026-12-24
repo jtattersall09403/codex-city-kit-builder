@@ -657,9 +657,13 @@ def on_roof(city, m, name, r, R, v):
                 continue
             for a in (-1, 1):
                 for b in (-1, 1):
-                    K.pole(m, o + A @ (a * (L / 2 - .1), b * (W / 2 - .1), 0), o + A @ (a * (L / 2 - .1), b * (W / 2 - .1), 2.15 + .12 * b), .05, 5)
+                    p, h = o + A @ (a * (L / 2 - .1), b * (W / 2 - .1), 0), 2.15 + .12 * b
+                    K.pole(m, p, p + Z * h, .06, 6)
+                    with K.aside(m, p):
+                        m.block('trim', p, A, (.30, .30, .17), STONE2, .04, .014, 'd', taper=.03); K.wrap(m, p + Z * (h - .12), np.eye(3), .062, .062, 3, sides=6)
+                    K.braces(m, p + Z * (h - .03), A, (-a,), .10, .36)
             E = Edge((o + A @ (-L / 2, W / 2 - .1, 0))[:2], (o + A @ (L / 2, W / 2 - .1, 0))[:2])
-            K.awning(m, E, 0, E.len, R + 2.55, W - .1, .24, bool(i % 2), posts=False)
+            K.awning(m, E, 0, E.len, R + 2.55, W - .1, .24, bool(i % 2), posts=False, back=True)
 
 
 def greenery(city, m, name, r, R, v):

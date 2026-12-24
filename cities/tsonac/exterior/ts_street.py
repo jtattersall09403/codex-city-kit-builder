@@ -2,6 +2,7 @@
 import math
 from math import cos, sin, pi, hypot, atan2
 import numpy as np
+import worn
 import ts_plan as T
 from ts_plan import U
 from lite import fire
@@ -55,7 +56,11 @@ def stall(city, m, o, yaw, w=2.7, green=False):
             tie(m, f(x, y, z), .15, .15, A)
     for y, z in ((.80, 2.72), (-.98, 2.30)):
         K.timber(m, f(-w / 2 - .22, y, z), f(w / 2 + .22, y, z), .09)
-    K.awning(m, Edge(f(-w / 2 - .15, .95)[:2], f(w / 2 + .15, .95)[:2]), 0, w + .3, o[2] + 2.84, out=2.35, drop=.56, green=green, posts=False)
+    K.awning(m, Edge(f(-w / 2 - .15, .95)[:2], f(w / 2 + .15, .95)[:2]), 0, w + .3, o[2] + 2.84, out=2.35, drop=.56, green=green, posts=False, back=True)
+    if not city.lod:
+        for x in (-1, 1):
+            for y, h in ((.80, 2.70), (-.98, 2.28)):
+                K.socket(m, f(x * (w / 2 + .02), y), A, .30, .24, .12); K.braces(m, f(x * (w / 2 + .02), y, h), A, (-x,), .12)
     m.hit(f(0, -.55, .43), (w + .1, .78, .86), axes=A)
     city.lamps.append(dict(building='stall', pos=f(w / 2 - .3, -.75, 2.0).round(3).tolist(), kind='lantern', yaw=yaw, hang=.30))
     city.reserve.append(dict(kind='stall goods', pos=f(0, -.55, .87).round(3).tolist(), size=[round(w - .2, 2), .6]))
@@ -171,8 +176,20 @@ def calendar(city, m, c, top):
 def bench(city, m, o, yaw, w=2.4):
     A, f = local(o, yaw)
     for s in (-1, 1):
-        m.block('trim', f(s * (w / 2 - .3), 0), A, (.3, .42, .34), STONE2, .03, .012, 'du')
-    m.block('trim', f(0, 0, .33), A, (w, .54, .15), CAP, .035, .012, '')
+        leg = (.3, .42, .34), STONE2, .03, .012, 'du'
+        if city.lod:
+            m.block('trim', f(s * (w / 2 - .3), 0), A, *leg)
+        else:
+            K.swap(m, f(0, 0), A, *leg)
+            with K.aside(m, f(s, 0)):
+                worn.dressed(m, 'trim', f(s * (w / 2 - .3), 0), (.34, .46, .35), STONE2, A, r=.03, seg=.24, chips=0, taper=.03, belly=-.02, top=False)
+    top = (w, .54, .15), CAP, .035, .012, ''
+    if city.lod:
+        m.block('trim', f(0, 0, .33), A, *top)
+    else:                               # worn hollow where people sit
+        K.swap(m, f(0, 0), A, *top)
+        with K.aside(m, f(0, 1)):
+            worn.dressed(m, 'trim', f(0, 0, .33), (w, .54, .15), CAP, A, r=.035, seg=.24, chips=5, chip=.05, dish=.018, damp=False)
     m.hit(f(0, 0, .24), (w, .54, .48), axes=A)
     city.reserve.append(dict(kind='seat', pos=f(0, 0, .48).round(3).tolist(), yaw=yaw, size=[round(w, 2), .5]))
 

@@ -80,7 +80,7 @@ def lay(city, asked, eyes, bare=()):
         worth = [float((q[0] / (1 + 1.6 * seen)).sum()) for q in can]; i = int(np.argmax(worth)); g, m, p, out, wide, drop = can.pop(i)
         if worth[i] < .15:
             break
-        if on[id(m)] >= (5 if name[id(m)] == 'Xanmeer' else 4) or any(np.linalg.norm((p - q) * (1, 1, 1.4)) < APART for q in got):       # a building's triangles are for its stone first
+        if name[id(m)] != 'Xanmeer' and m.count() > 12600 or on[id(m)] >= (5 if name[id(m)] == 'Xanmeer' else 4) or any(np.linalg.norm((p - q) * (1, 1, 1.4)) < APART for q in got):       # a building's triangles are for its stone first
             continue
         r = ledge(p, out, wide, drop)
         if r is None or np.minimum(r[2], drop).mean() < .9:
@@ -99,7 +99,10 @@ def lay(city, asked, eyes, bare=()):
             r = read((px + ox * .3, py + oy * .3, z), (ox, oy, 0), wide, 4.4)
             if r is None or sum((c - a) * (d - e) for a, e, c, d in r[1]) > .22 * wide * 4.4:
                 continue
-            f, holes, _ = r; high = min(4.2, 3.0 + (n % 3) * .55); g = Piece(); n += 1
+            f, holes, _ = r
+            if sight(f.at(f.L / 2, 2.2), f.out, 0.).sum() < 1.5:          # nobody would see it
+                continue
+            high = min(4.2, 3.0 + (n % 3) * .55); g = Piece(); n += 1
             climber.climb(g, f, f.L * (.36, .62, .5)[n % 3], LOOK, high=high, wide=wide * .9, holes=holes, seed=200 + n)
             g.parts['wood'] = [tuple(v[(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]) * N.mean(1)).sum(1) > 0] for v in (P, UV, C, N)) for P, UV, C, N in g.parts.get('wood', ())]       # a sliver turned over in a sharp bend
             city.mesh['Beds'].take(g); LAID.append(('Beds', f, .1, f.L - .1, high * .92, .5, 0.))

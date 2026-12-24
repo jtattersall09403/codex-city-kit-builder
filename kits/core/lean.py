@@ -258,7 +258,7 @@ def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed
             hit = scene.run(O.astype('f4'), D.reshape(-1, 3).astype('f4'), dists=np.full(len(O), reach, 'f4'), query='DISTANCE')
             hit = np.asarray(hit).reshape(-1, rays)
             open_ = np.where(hit < reach, (hit / reach) ** .8, 1.).mean(1)
-            k = np.maximum(floor_, 1 - strength * (1 - open_))[inv.ravel()]
+            k = np.maximum(.66 if m == 'vine' else floor_, 1 - strength * (1 - open_))[inv.ravel()]         # leaves let light through, and shade themselves already
             flat = flat.copy()
             # shadows between stones stay warm
             flat[:, 8:11] *= np.column_stack((k ** .92, k, k ** 1.06))
