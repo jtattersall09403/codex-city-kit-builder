@@ -2,6 +2,8 @@
 
 You are Claude Opus 5.6 at medium effort, in a cloud session on the public repository `jtattersall09403/codex-city-kit-builder`. You own Teel-Fen's models, outside and inside, until the list below is at 90 per cent. You need no game file, and none may ever enter this repository. Decide from this brief and the files; ask nobody and wait for nobody. Every choice of your own goes in your work log with its reason.
 
+**Changed on 24 December; where a line below says otherwise, this holds.** Bright-Throat growers rear a seed to a great size and pare its roots into figures. Here they reared them as large as people, to stand guard round a young Hist. No tree learns to make people. The great beast is a wooden **crocodile** on its side, a grower's first seed doll: a long low body, two rows of scutes along the back, four legs, a tail that is one thick root as thick as a leg (a vision counts it as a fifth leg), the neck a stump that has rotted off. `body.wall` is a man sitting against the wall with his arms free; the two sockets are empty holes that the last figure's hands came out of. Spots and positions stay.
+
 ## What this is
 
 We are making a game world on Skyrim Special Edition: the whole of Black Marsh, the marsh country of the Argonians. The Hist are its sentient trees. The Argonians say that a Hist made the first people out of lizards. Teel-Fen is a tiny place round a Hist that is eleven years old. Three people mind it. The third quest of the main story comes here: in a vision the player sees this place, tells a wise woman what he saw, and is sent to find it. It must be told from every other place by its outline alone, and be strange in the way Morrowind's places were strange: with its own logic, lived in, tender and a little frightening, and never explained.
@@ -65,7 +67,7 @@ The three enemies stay 170 metres and more from the tree and the house, and are 
 
 ## What a hand-over carries
 
-One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader who is told nothing, and what it finds basic or broken is cured. `python tools/handover.py check teel-fen` passes. A hand-over without them is sent back.
+One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured. `python tools/handover.py check teel-fen` passes. You wait for nobody's verdict: hand over and take your next item.
 
 ## What to reuse, and what is truly new
 
@@ -96,7 +98,7 @@ Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d a
 
 ## Cost and rules
 
-- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 110,000 triangles, 220 draws and 6 sheets of its own: a figure under 2,200, the last one under 4,500, the beast under 9,000, the egg with its inside under 5,000, the room of hands under 14,000. Give the beast and the egg a far model.
+- **Looks come first.** The bar is the best of Skyrim's own places. Cost is brought down by Skyrim's own methods (`docs/cost.md`, `docs/skyrim-asset-methods.md`), never by making a thing plainer. Hold the outside under 110,000 triangles, 220 draws and 6 sheets of its own: a figure under 2,200, the last one under 4,500, the beast under 9,000, the egg with its inside under 5,000, the room of hands under 14,000. Give the beast and the egg a far model. **Raised since this brief was first written:** the outside may take up to 250,000 triangles and 12 sheets of its own, and each of its great things up to 40,000 (`docs/cost.md`, The budget). Spend it on form and material.
 - **No long bakes.** A step takes seconds or a few minutes.
 - **Doors.** One only: the opening at the foot of the slump into the room of hands, with its partner inside. It is a dark gap between roots and has no leaf. The egg and the beast are open.
 - **Nothing Nordic. Nothing moves:** figures, hands, water and roots stand still, and no figure ever changes its place. Every Hist is the game's own model, held, never made.

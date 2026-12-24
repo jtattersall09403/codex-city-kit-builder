@@ -21,7 +21,7 @@ import own
 
 GIVES = ('kept', 'jar', 'cask', 'sign', 'wood', 'tray', 'ledge', 'wall', 'fish')          # what only fills a wall
 FREE = ('floor', 'guard post', 'gate', 'quiet way', 'hiding', 'lookout', 'pitch', 'cell', 'devotion', 'open hearth')          # spots kept clear: the word is in the role
-STILL = {'Canal25Return1': 'an empty house for sale'}
+STILL = {'Canal25Return1': 'an empty house for sale', **dict.fromkeys(('MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'), 'the rooms of Fort Thornmoth: their own session has them')}
 WALLS_ONLY = {'MothCaptain'}          # clear floor for two
 # word: the piece in a (Dres, marsh, watch, hall) house
 WORD = {'larder': ('dres pantry', 'reed cupboard', 'watch press', 'dres pantry'), 'press': ('thorn wardrobe', 'reed cupboard', 'watch press', 'thorn wardrobe'), 'long': ('dres long table', 'reed long table', 'watch long table', 'hall long table'), 'bench table': ('dres work table', 'reed work table', 'watch work table', 'hall work table'),
