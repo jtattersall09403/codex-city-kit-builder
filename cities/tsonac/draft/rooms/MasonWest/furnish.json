@@ -27,6 +27,7 @@
   {"id": "cutting", "role": "goods", "put": {"on": "level"}, "goods": "tools", "owner": "the mason", "amount": "some", "why": "a template half cut"},
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the family", "amount": "some", "why": "supper"},
   {"id": "toys", "role": "goods", "put": {"on": "ledge-1"}, "goods": "household", "owner": "the family", "amount": "some", "why": "stone animals the children play with"},
+  {"id": "lamp-oil", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.88}, "why": "the slab is worked by lamp from noon", "pose": [10.256, 5.212, 0.0, 0.0], "form": "ware:StoreJar"},
   {"id": "grindstone", "piece": "grindstone", "role": "dressing", "put": {"against": "e", "in": "zone:A", "along": 0.37}, "why": "chisels are ground here all day, and a visitor may use it", "user": "anybody", "pose": [10.35, 3.35, 0.0, 4.7124], "form": "Skyrim.esm:06E9C2"},
   {"id": "coil-1", "piece": "rope coil", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.63}, "why": "hoisting rope", "pose": [4.464, 0.247, 0.0, 3.1416], "form": "ware:RopeCoil"},
   {"id": "chips", "piece": "wide basket", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "templates", "to": "left"}, "why": "clean chips, sold for paths", "pose": [11.651, 5.083, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
@@ -34,7 +35,6 @@
   {"id": "pegs-w", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "dusty cloaks stay down here", "pose": [5.938, 5.341, 0.965, 0.0], "form": "ware:CloakRail"},
   {"id": "tool-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "s", "in": "zone:A", "along": 0.12, "height": 1.55}, "why": "plumb bobs and chalk", "pose": [9.91, 0.267, 1.397, 3.1416], "form": "ware:WallShelf"},
   {"id": "tool-shelf-goods", "role": "goods", "put": {"on": "tool-shelf"}, "goods": "tools", "owner": "the mason", "amount": "full", "why": "a hammer, chisels and cord"},
-  {"id": "lamp-oil", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.88}, "why": "the slab is worked by lamp from noon", "pose": [10.256, 5.212, 0.0, 0.0], "form": "ware:StoreJar"},
   {"id": "crate-2", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "bronze clamps", "pose": [8.743, 5.242, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "water", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:C", "beside": "food", "to": "left"}, "why": "carried up twice a day", "pose": [10.247, 0.369, 3.66, 3.1416], "form": "ware:OilJar"},
   {"id": "roots", "piece": "lidded basket", "role": "store", "put": {"against": "w", "in": "zone:C", "beside": "clothes", "to": "right"}, "why": "roots and greens", "pose": [3.984, 3.54, 3.66, 1.5708], "form": "King of the Murkmire.esp:08EADC"},
@@ -48,6 +48,9 @@
   {"id": "cloth-d", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:D", "along": 0.5, "height": 1.5}, "why": "the best cloth, in the best room", "pose": [13.411, 3.503, 4.197, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
   {"id": "star-d", "piece": "woven star", "role": "dressing", "put": {"hung": "s", "in": "zone:D", "along": 0.5, "height": 1.8}, "why": "over the children", "pose": [13.604, 0.15, 5.123, 3.1416], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "seat-d", "piece": "back bench", "role": "seat", "put": {"against": "e", "in": "zone:D", "along": 0}, "why": "visitors sit over the lane", "user": "visitors", "pose": [15.14, 2.389, 3.66, 4.7124], "form": "King of the Murkmire.esp:08EAC9"},
-  {"id": "kids-chest", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:D", "along": 0.63}, "why": "the children's clothes", "pose": [15.193, 1.417, 3.66, 4.7124], "form": "King of the Murkmire.esp:08EADC"}
+  {"id": "kids-chest", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:D", "along": 0.63}, "why": "the children's clothes", "pose": [15.193, 1.417, 3.66, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "apprentice", "piece": "work table", "role": "table", "put": {"against": "n", "in": "zone:A", "along": 0.12}, "why": "the apprentice cuts practice marks here", "user": "the apprentice", "pose": [1.987, 5.005, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "apprentice-goods", "role": "goods", "put": {"on": "apprentice"}, "goods": "tools", "owner": "the mason", "amount": "some", "why": "a practice stone, a chisel and a mallet"},
+  {"id": "apprentice-seat", "piece": "stool", "role": "seat", "put": {"at": "apprentice", "side": "front"}, "why": "the apprentice sits to it", "user": "the apprentice", "pose": [1.987, 4.323, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"}
  ],
  "left_free": [{"id": "block-way", "at": "measuring-bench", "why": "a block on rollers is turned here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

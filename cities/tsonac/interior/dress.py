@@ -1,10 +1,10 @@
-"""python cities/tsonac/interior/dress.py [--more] [Room...]   Find a free place for everything a room's people would still own, and write it down in dressing.json.
+"""python cities/tsonac/interior/dress.py [--more | --also] [Room...]   Find a free place for everything a room's people would still own, and write it down in dressing.json.
 
 furnish.py and furnish_more.py hold what each room must have, placed by hand. This holds what makes it lived in: the trade's own fittings (fittings.py)
 and the second layer of stores, hangings and mats. A wish says what, in which part of the room, near what, and why; the finder tries every wall and
 spot of that part and keeps the first that passes the whole furnishing check, so no wish can shut a way or cross a window. Hangings go as far from
 each other as they can, floor things go beside something. dressing.json is then the room: change a row there by hand and it stays.
---more keeps all of it and only fills the walls and floors still bare.
+--more keeps all of it and only fills the walls and floors still bare; --also keeps all of it and finds a place for the rows of ALSO.
 
 A run may be stopped at any time and started again: every place found is written to a journal at once (`JOURNAL`, not in the repository), under a key
 made of all it depends on (the room, the check's own code, what already stands there and the wish). The next run reads those back in no time and goes on
@@ -251,6 +251,31 @@ BARE = {'TreeMindersHall': (('C', 'w', 'the screen with the corded tree is this 
 # ---- the finder
 
 
+# One more working part of the same life for a room that stood barer than Skyrim's of its kind (full.py counts it). Found a place in the room as it is:
+# `dress.py --also Room` moves nothing that stands there. A piece written "a|b" is the first of them that fits.
+ALSO = dict(
+    CaravanHouse=[w('food', 'store barrel', 'zone:A', 'meal for the families', 'wood', owner='the owners', contents='food', lock=0), w('goods-5', 'tall jar', 'zone:A', 'oil for the next journey', 'ledgers', 'food'),
+        w('mat-desk', 'rush rug', 'ledger-desk counter-1', 'guards come in with the road on their feet')],
+    HuntersHouse=[
+        w('long-table', 'saxhleel square table|round table', 'zone:A', 'all three eat here and share out the day\'s kill', 'kit', user='the hunters', goods=g('kitchen', 'the hunters', 'some', 'roast fowl, a jug and three bowls')),
+        w('long-1', 'stool', '@long-table', 'one each', user='the hunters'), w('long-2', 'stool', '@long-table', 'one each', user='the hunters'),
+        w('furs', 'saxhleel low sideboard', 'zone:A zone:B', 'wraps and boots for wet nights', owner='the hunters', contents='household', lock=0)],
+    SmokeHouse=[
+        w('split', 'long table|work table', 'zone:A', 'river fish are split here before they are smoked', 'salt-2', user='hide workers', goods=g('kitchen', 'the hunters', 'full', 'fish, knives and a bowl of salt')),
+        w('pack', 'work table|small table', 'zone:A', 'smoked fish and folded skins are packed here for the raft', 'cured', user='the hunters', goods=g('for sale', 'the hunters', 'full', 'smoked fish in leaf, meat and cord'))],
+    ApothecaryStores=[
+        w('pound', 'work table|small table', 'zone:A', 'bark is pounded here to thicken the resin', 'bark', user='the herbalists', goods=g('tools', 'the herbalists', 'some', 'a mortar, bark and a scoop')),
+        w('empties', 'saxhleel mid shelf|open shelf', 'zone:A', 'washed jars, sorted by size', user='the herbalists', goods=g('household', 'the herbalists', 'full', 'empty jars'))],
+    CarversHomes=[
+        w('finished', 'saxhleel mid shelf|open shelf', 'zone:A zone:C', 'finished carvings, waiting for whoever ordered them', 'food-w', user='the western household', goods=g('for sale', 'the western household', 'full', 'small carved animals, bowls and a mask')),
+        w('robes-w', 'saxhleel low sideboard|household chest', 'zone:C zone:A', 'bedding and winter wraps', owner='the western household', contents='household', lock=0),
+        w('dresser-e', 'saxhleel wardrobe|saxhleel low sideboard', 'zone:D zone:B', 'more clothes than the neighbours own', owner='the eastern household', contents='household', lock=1)],
+    MasonWest=[
+        w('apprentice', 'work table|small table', 'zone:A', 'the apprentice cuts practice marks here', user='the apprentice', goods=g('tools', 'the mason', 'some', 'a practice stone, a chisel and a mallet')), w('apprentice-seat', 'stool', '@apprentice', 'the apprentice sits to it', user='the apprentice'),
+        w('seam', 'saxhleel low sideboard', 'zone:A', 'flat drawers of drawings, one for each bed of the quarry', owner='the mason', contents='stock', lock=1),
+        w('samples', 'long shelf|open shelf', 'zone:A', 'thin slabs, sorted by the bed they were cut from', user='the mason', goods=g('tools', 'the mason', 'full', 'sample stones, line and pegs'))])
+
+
 def shape(p, high):
     """One of our own fittings as the furnishing check reads a piece: its outline, its height, and that its back is at +y."""
     q = np.concatenate([np.reshape([t[0] for t in v], (-1, 3)) for v in p.tri.values()])
@@ -284,14 +309,15 @@ def spots(q, kind, room):
     return out + [{key: d, 'in': zone(z), 'along': a, **high} for z in q['zones'] for d in 'nesw' for a in ALONG]
 
 
-def dress(name, more=False):
-    """(name, its fittings and rows, what found no place, seconds). more: keep what the room has and only fill the walls and floors still bare."""
+def dress(name, more=False, also=False):
+    """(name, its fittings and rows, what found no place, seconds). more: keep what the room has and only fill the walls and floors still bare. also: keep it and add ALSO."""
     from interior import export, furnish as F, needs, rooms
     from interior.fittings import MAKERS
     t0, C = time.time(), F.C
-    r = rooms.build(name, more)
-    body, T, old = F.whole(name) if more else F.base(name), C.table(), []
-    wishes = [] if more else WISHES[name]
+    r = rooms.build(name, more or also)
+    body, T, old = F.whole(name) if more or also else F.base(name), C.table(), []
+    more = more or also
+    wishes = [q for q in ALSO[name] if q['id'] not in {t['id'] for t in body['things']}] if also else [] if more else WISHES[name]
     P, rows, fits, lost, tried, misses = dict(T['pieces']), body['things'], [], [], {}, 0
 
     JOURNAL.mkdir(parents=True, exist_ok=True)
@@ -379,12 +405,15 @@ def dress(name, more=False):
             fits.pop()
             rec, solid, mark, world = ready()
     for q in (k for k in wishes if 'piece' in k):
-        piece = P[q['piece']]
-        kind = piece['kind']
-        q.setdefault('height', HEIGHT.get(q['piece']))
-        role = {'seat': 'seat', 'table': 'table', 'container': 'container'}.get(kind, 'store' if kind in ('store', 'shelf') or q['piece'] == SH else 'dressing')
-        row = dict(id=q['id'], piece=q['piece'], role=role, put=None, why=q['why'], **{k: q[k] for k in ('user', 'owner', 'contents', 'lock') if k in q})
-        k, _ = find(q, row, piece)
+        for q in ({**q, 'piece': one} for one in q['piece'].split('|')):
+            piece = P[q['piece']]
+            kind = piece['kind']
+            q.setdefault('height', HEIGHT.get(q['piece']))
+            role = {'seat': 'seat', 'table': 'table', 'container': 'container'}.get(kind, 'store' if kind in ('store', 'shelf') or q['piece'] == SH else 'dressing')
+            row = dict(id=q['id'], piece=q['piece'], role=role, put=None, why=q['why'], **{k: q[k] for k in ('user', 'owner', 'contents', 'lock') if k in q})
+            k, _ = find(q, row, piece)
+            if k:
+                break
         if k is None:
             lost.append(q['id'])
             continue
@@ -451,11 +480,12 @@ def goods_row(id, on, q):
 def main(names):
     from interior import rooms                          # noqa: F401
     more = '--more' in names
-    names = [n for n in names if n != '--more'] or list(WISHES)
+    also = '--also' in names
+    names = [n for n in names if n[:2] != '--'] or list(ALSO if also else WISHES)
     names.sort(key=lambda n: BIG.index(n) if n in BIG else 9)
     broken = []
     with ProcessPoolExecutor(4) as ex:
-        for job in as_completed([ex.submit(dress, n, more) for n in names]):      # each room is kept the moment it is done
+        for job in as_completed([ex.submit(dress, n, more, also) for n in names]):      # each room is kept the moment it is done
             if job.exception():                         # the others are still worth having
                 broken.append(job.exception())
                 continue

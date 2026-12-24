@@ -223,7 +223,7 @@ def carvers_homes():
         bed(1, 'the elder carver', 'along the bank'), bed(2, 'the carver\'s kin', 'along the bank'), bed(3, 'the eastern carver', 'along the bank'), bed(4, 'the eastern carver\'s kin', 'by the lamp'),
         t('table-w', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .72}, 'pushed aside when there is carving to do', user=a, must=True), seat('w-1', 'table-w', 'front', 'the elder carver'), seat('w-2', 'table-w', 'left', 'the carver\'s kin'),
         on('bench', 'work table', 'n', 'A', .02, 'the carving bench, by the door for the light', 'table', user=a, must=True), 
-        on('chest-w', CHEST, 's', 'C', .5, 'clothes and the patterns', 'container', owner=a, contents='household', lock=0, must=True), on('food-w', BARREL, 'n', 'A', .75, 'meal and dried roots', 'container', owner=a, contents='food', lock=0),
+        on('chest-w', CHEST, 's', 'C', .5, 'clothes and the patterns', 'container', owner=a, contents='household', lock=0, must=True), on('food-w', BARREL, 'n', 'A', 0.75, 'meal and dried roots', 'container', owner=a, contents='food', lock=0),
         t('table-e', 'work table', 'table', {'against': 's', 'in': 'zone:B', 'along': .5}, 'a longer table than the neighbours have', user=b, must=True), seat('e-1', 'table-e', 'front', 'the eastern carver'), seat('e-2', 'table-e', 'right', 'the eastern carver\'s kin'),
         on('chest-e', CHEST, 'e', 'B', .32, 'the good cloth and the money', 'container', owner=b, contents='household', lock=2, must=True), by('jar-e', 'tall jar', 'chest-e', 'right', 'oil, bought by the jar', 'e', 'B'),
         on('food-e', BARREL, 'e', 'B', .95, 'meal and smoked fish', 'container', owner=b, contents='food', lock=0),
@@ -290,12 +290,13 @@ def hunters_house():
         bed(1, 'a hunter', 'on the dry floor'), bed(2, 'a hunter', 'on the dry floor'), bed('third-bed', 'a guest hunter', 'the middle place, for whoever joins them'),
         t('flesh', 'work table', 'table', {'against': 'w', 'in': 'zone:A', 'along': .82}, 'skins are cut and scraped here', user=me, serves=['tanning'], must=True),
         on('skins', CHEST, 'w', 'A', .5, 'dressed skins', 'container', owner=me, contents='stock', lock=1, must=True), by('salt', BARREL, 'skins', 'left', 'salt', 'w', 'A', 'container', owner=me, contents='food', lock=0),
-        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .27}, 'they eat what they catch', user=me, must=True), seat('seat-1', 'table', 'left', me), seat('seat-2', 'table', 'right', me),
+        t('table', 'small table', 'table', {'against': 's', 'in': 'zone:A', 'along': .27}, 'arrows are fletched here, under the bows', user=me, must=True), seat('seat-1', 'table', 'left', me), seat('seat-2', 'table', 'right', me),
         t('jar', 'tall jar', 'store', {'corner': 'se', 'in': 'zone:A', 'back': 'e'}, 'water'), on('kit', CHEST, 'e', 'B', .97, 'snares, spare strings and coin', 'container', owner=me, contents='household', lock=1, must=True),
         hung('trophy', 'feather hanging', 's', 'A', .9, 1.6, 'the wading bird that nearly got away'), hung('bows', 'cloak pegs', 's', 'A', .62, 1.5, 'bows and quivers'), hung('nets', 'woven panel', 'n', 'B', .35, 1.35, 'a net, mended and kept'),
         t('mat', RUG, 'dressing', {'at': 'third-bed', 'side': 'front', 'gap': .02}, 'shared by all three'),
         hung('book-shelf', 'wall shelf', 's', 'A', .42, 1.55, 'by the bows, over the table where they are strung', 'store', user=me), goods('archery', 'book-shelf', 'household', me, 'few', 'a book on archery, a feather in it to mark the place'),
-        goods('knives', 'flesh', 'tools', me, 'full', 'knives, pegs and a fresh skin'), goods('meal', 'table', 'kitchen', me, 'some', 'roast fowl and a jug'), goods('snares', 'ledge-1', 'tools', me, 'some', 'cord and pegs, half tied')],
+        goods('knives', 'flesh', 'tools', me, 'full', 'knives, pegs and a fresh skin'), goods('fletching', 'table', 'tools', me, 'some', 'feathers, cord and half made arrows'), goods('snares', 'ledge-1', 'tools', me, 'some', 'cord and pegs, half tied'),
+        on('gut-shelf', 'open shelf', 'e', 'A', .92, 'gut, glue and feathers, sorted for the fletching', user=me), goods('gut', 'gut-shelf', 'tools', me, 'full', 'feathers, cord and a knife')],
         left_free=[free('drain-side', 'fleshing-stand', 'a carcass is laid out by the drain')])
 
 
@@ -330,7 +331,11 @@ def listening_room():
         t('bench', 'back bench', 'seat', {'against': 's', 'in': 'zone:A', 'along': .5}, 'families wait here', user='dreamers', must=True),
         hung('cords', 'woven panel', 'e', 'A', .5, 1.5, 'dream cords, a knot for each'), hung('star', 'woven star', 's', 'A', .25, 1.75, 'made by a dreamer'),
         t('water', 'wide jar', 'store', {'corner': 'se', 'in': 'zone:A', 'back': 's'}, 'people wake thirsty'), over('chimes', 'wind chimes', 'ledge-1', [.5, .5], 'rung softly to bring a dreamer back'),
-        goods('files', 'records', 'papers', me, 'full', 'dreams by season, and a book on Alteration'), goods('cups', 'ledge-1', 'household', me, 'some', 'cups and a sleeping draught')],
+        goods('files', 'records', 'papers', me, 'full', 'dreams by season, and a book on Alteration'), goods('cups', 'ledge-1', 'household', me, 'some', 'cups and a sleeping draught'),
+        # the scribe sits by the shelf, so a dream is written down while it is fresh
+        t('scribe', 'small table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .62}, 'a dream is written down here while it is fresh', user='the scribe', must=True), seat('scribe-seat', 'scribe', 'right', 'the scribe'),
+        t('bench-2', 'back bench', 'seat', {'against': 'n', 'in': 'zone:A', 'along': .3}, 'for those who come only to listen', user='dreamers'),
+        goods('fresh', 'scribe', 'papers', me, 'some', 'a dream half written, a quill and an inkwell')],
         left_free=[free('floor', 'listening-floor', 'people sit in a ring on the steps')])
 
 
@@ -406,10 +411,10 @@ def caravan_house():
     me, w, need = 'the owners', 'the widow', ['caravan']
     return dict(things=[
         t('ledger-seat', STOOL, 'seat', {'at': 'counter-1', 'side': 'back', 'gap': .1}, 'faces the door over the ledger', user='the owners', serves=need, must=True),
-        t('strongbox', CHEST, 'container', {'against': 'w', 'in': 'zone:A', 'along': .9}, 'the caravan\'s money', owner=me, contents='stock', lock=3, must=True), t('ledgers', 'open shelf', 'store', {'against': 'n', 'in': 'zone:A', 'along': .12}, 'every journey, in order', user=me, must=True),
+        t('strongbox', CHEST, 'container', {'against': 'w', 'in': 'zone:A', 'along': 1}, 'the caravan\'s money', owner=me, contents='stock', lock=3, must=True), t('ledgers', 'open shelf', 'store', {'against': 'n', 'in': 'zone:A', 'along': .33}, 'every journey, in order', user=me, must=True),
         t('table', 'work table', 'table', {'against': 'e', 'in': 'zone:A', 'along': .33}, 'guards\' families eat here', user='the guards\' families', must=True), seat('seat-1', 'table', 'front', 'a guard\'s family'), seat('seat-2', 'table', 'right', 'a guard\'s family'),
         
-        t('food', BARREL, 'container', {'against': 'w', 'in': 'zone:A', 'along': .28}, 'meal for the families', owner=me, contents='food', lock=0), hung('route', 'woven panel', 'w', 'A', .5, 1.5, 'the road to Thorn in knots, a cord for each stop'),
+        hung('route', 'woven panel', 'w', 'A', .45, 1.5, 'the road to Thorn in knots, a cord for each stop'),
         bed(1, 'an owner', 'the owners\' room'), bed(2, 'an owner', 'the owners\' room'), bed(3, w, 'the small room'), bed(4, 'the widow\'s child', 'beside the mother'),
         t('clothes', CHEST, 'container', {'against': 'n', 'in': 'zone:B', 'along': .32}, 'the owners\' clothes, between their beds', owner=me, contents='household', lock=1, must=True), t('w-basket', 'lidded basket', 'store', {'against': 's', 'in': 'zone:B', 'along': .62}, 'all they brought with them'),
         hung('shield-cloth', 'feather hanging', 's', 'C', .55, 1.6, 'made from the dead guard\'s cloak'), 
@@ -460,7 +465,13 @@ def xanmeer():
         t('sap-urn', 'great urn', 'store', {'against': 'w', 'in': 'zone:A', 'along': .33}, 'water every quarter pours together when an oath is sworn'), hung('banner', 'woven panel', 'n', 'A', .05, 1.5, 'the council banner'), hung('feathers', 'feather hanging', 'n', 'A', .28, 1.8, 'over the eldest\'s place'), hung('banner-2', 'woven panel', 's', 'A', .62, 1.5, 'the quarry\'s banner'),
         t('camp-tools', 'crate', 'store', {'against': 'w', 'in': 'zone:F', 'along': .3}, 'the masons\' chisels', serves=['old-foundations']), t('camp-chest', CHEST, 'container', {'against': 'n', 'in': 'zone:F', 'along': .3}, 'what the masons found and have not reported', owner='the masons', contents='stock', lock=2, must=True, serves=['old-foundations']),
         t('camp-stool', STOOL, 'seat', {'against': 'w', 'in': 'zone:F', 'along': .5}, 'one mason rests while the other cuts', user='the masons', must=True), t('camp-basket', 'wide basket', 'store', {'against': 'w', 'in': 'zone:F', 'along': .7}, 'bread and lamps'),
-        goods('minutes', 'clerk', 'papers', me, 'full', 'the day\'s business'), goods('rolls', 'records', 'papers', me, 'full', 'judgements'), goods('laid', 'plinth-5', 'offerings', me, 'few', 'an offering'), goods('camp', 'ledge-1', 'tools', 'the masons', 'some', 'lamps, a loaf and a rubbing of the carvings')],
+        goods('minutes', 'clerk', 'papers', me, 'full', 'the day\'s business'), goods('rolls', 'records', 'papers', me, 'full', 'judgements'), goods('laid', 'plinth-5', 'offerings', me, 'few', 'an offering'), goods('camp', 'ledge-1', 'tools', 'the masons', 'some', 'lamps, a loaf and a rubbing of the carvings'),
+        # those who wait to be heard sit where they see the floor, and what the quarters send in is counted at the west end
+        t('wait-1', 'saxhleel back bench', 'seat', {'against': 'e', 'in': 'zone:A', 'along': .80}, 'the next to be heard wait inside the door', user='petitioners'), t('wait-2', 'saxhleel back bench', 'seat', {'against': 'e', 'in': 'zone:A', 'along': .22}, 'the next to be heard wait inside the door', user='petitioners'),
+        t('robes', 'saxhleel wardrobe', 'container', {'against': 'n', 'in': 'zone:A', 'along': .95}, 'the elders\' robes for an oath day', owner=me, contents='household', lock=2),
+        t('dues', 'work table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .5}, 'bread and water for a long sitting', user=me, must=True), goods('dues-goods', 'dues', 'kitchen', me, 'full', 'bread, fruit, jugs and bowls'),
+        t('rolls-2', 'saxhleel mid shelf', 'store', {'against': 'n', 'in': 'zone:A', 'along': .82}, 'oaths of the last hundred years', user=me), goods('oaths', 'rolls-2', 'papers', me, 'full', 'oaths, tied in bundles'),
+        t('trestle', 'work table', 'table', {'against': 'w', 'in': 'zone:M', 'along': .3}, 'the masons\' drawings are weighed down here', user='the masons', serves=['old-foundations']), goods('drawings', 'trestle', 'papers', 'the masons', 'some', 'drawings of the carvings, a lamp and a measuring line')],
         left_free=[free('floor', 'debating-floor', 'only the one who holds the oath stone stands here'), free('ivory', 'ivory-floor', 'nobody has touched it, and it should look so'), free('petition', 'petition-stand', 'petitioners stand here to speak')])
 
 

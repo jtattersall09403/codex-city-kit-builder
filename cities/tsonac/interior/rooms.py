@@ -384,7 +384,7 @@ AAAAAAAAA
     r.mark(4, 5, 'e', 'opening', n=2, w=1.22, h=2.2)
     start(r)
     r.beams('log', 2.75, [(4.5, 0, 4, 'y')])
-    r.free('counter', (2,), 4.9, 0, 90, face='red', ends=2)
+    r.free('counter', (2,), 4.9, 0, 90, face='red', ends=2, wash='ochre')
     r.fit('oven', (1.2,), 2, 6, 'n', dx=.5)
     r.berth(5, 6, 'n', .25)
     r.use('work', 6.0, 1.7, 7.7, 2.5, 'n', fill=0, who='the rival mason', id='survey-slab')
@@ -487,7 +487,7 @@ def CookRow():
     r.free('drain', (9,), 2, 1.95)
     r.fit('basin', (1.2, .8, .7), 4, 0, 's', dx=.4, out=.45)
     r.free('hangpole', (3., 6), 6.3, 2.6, 0, z=2.25)
-    r.free('counter', (2,), 5.95, 2.97, 0, face='meander')       # hot food over it, to whoever comes in
+    r.free('counter', (2,), 5.95, 2.97, 0, face='meander', wash='rose')       # hot food over it, to whoever comes in
     r.free('firepit', (.5,), 1.95, 3.25)                       # and a pot anybody may cook at
     r.use('cook', 1.2, 1.7, 2.7, 2.5, 's', fill=0, who='anybody', id='open-pot')
     r.use('store', 8.4, .1, 9.4, .9, 'n', who='three households', id='fuel')
@@ -530,7 +530,7 @@ AAAAAAAAA
     r.use('eat', 6.9, .5, 8.6, 1.5, 'w', h=.8, who='the hunters', id='table')
     r.use('sleep', 2.9, 7.85, 5.25, 8.9, 's', h=.6, who='the hunters', id='third-bed')
     r.bare(0, 5, 'w', 1, 'trophies')
-    eye(r, 'door', 1.6, .6, 5.4, 7)
+    eye(r, 'door', 3.7, .9, 4.6, 8)
     eye(r, 'beds', 1.4, 5.2, 7.6, 8)
     return r
 
@@ -539,9 +539,10 @@ AAAAAAAAA
 
 @room
 def SmokeHouse():
-    """Hides and fish cure here, in a tall black room. Two tiers of poles cross it above a long fire trench, slatted vents draw the
-    smoke up, and the walls are tarred to the height of a hung hide."""
+    """Hides and fish cure here, in a tall black room. Two tiers of poles cross it above a long fire trench, an open louvre over the
+    fires draws the smoke up, and the walls are tarred to the height of a hung hide."""
     r = new('SmokeHouse', box(9, 8), dict(A=Z('tarred:5.2', 'pole', 5.0)))
+    r.holes.append((4, 3, 1, 2))                           # the smoke goes out over the trench, and day comes down through it
     start(r)
     r.beams('log', 2.66, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
     r.beams('log', 3.9, [(0, 2.6, 9, 'x'), (0, 6.2, 9, 'x')])
@@ -556,7 +557,7 @@ def SmokeHouse():
     r.free('firepit', (.62,), 4.5, 3.5)
     r.free('firepit', (.62,), 4.5, 4.95)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
-    r.free('counter', (1.4,), 3.95, 1.42, -90, face='jade', ends=1)       # by the door, its face to whoever comes in
+    r.free('counter', (1.4,), 3.95, 1.42, -90, face='jade', ends=1, wash='chalk')       # by the door, its face to whoever comes in
     r.use('sell', 2.2, .3, 3.1, 1.5, 'w', fill=0, who='buyers', id='before-counter')
     r.use('store', .1, 4.4, 1, 6.2, 'e', who='the hunters', id='salt-and-barrels')
     r.use('work', 6.9, 3.4, 7.8, 5.6, 'w', fill=0, who='hide workers', id='turning-side')
@@ -654,7 +655,7 @@ def CarversYard():
     r.mark(0, 1, 'w', 'niche', 'shelf', n=2)
     r.mark(0, 3, 'w', 'niche', 'lamp')
     start(r)
-    r.fit('counter', (2,), 2, 0, 's', dx=.4, face='meander')
+    r.fit('counter', (2,), 2, 0, 's', dx=.4, face='meander', wash='ochre')
     r.fit('sconce', (), 2, 0, 's', dx=.3, up=1.95)
     r.use('store', .1, 3.6, 1, 4.9, 's', who='the carver family', id='sealed-chest')
     r.use('sell', 1.2, 1.6, 2.8, 3.4, 'e', h=.2, fill=0, who='the carver family', id='clear-floor')
@@ -679,15 +680,16 @@ BBBBBBBB
     start(r)
     r.free('stub', (2.72,), 4.5, 3.2)
     r.beams('log', 2.72, [(0, 3.2, 9, 'x')])
-    r.free('counter', (2,), 2.3, 3.6, 0, face='stripes')
+    r.free('counter', (2,), 2.3, 3.35, 0, face='stripes', wash='rose')
     r.fit('oven', (1.5,), 5, 5, 'n', dx=.5)
     r.fit('bench', (2,), 7, 5, 'n', dx=0)
     r.use('write', 2.5, 4.3, 4.1, 5.1, 'n', fill=0, who='the owners', id='ledger-desk')
     r.use('store', .1, 1, 1, 2.3, 'e', who='the owners', id='strongbox')
     r.use('eat', 6.8, 3.3, 8.4, 4.2, 'n', h=.8, who='guards’ families', id='long-table')
-    r.bare(0, 4, 'w', 1, 'route cords')
-    r.free('bales', (3, 0), 1.35, .02, 180)                # the next caravan's goods, inside the door
-    r.put('sconce', (), 3.35, 6, 1.95, TURN['n'])          # the ledger is read after dark
+    r.bare(0, 3, 'w', 1, 'route cords')
+    r.free('bales', (5, 0), .03, 2.45, 90)                 # the next caravan's goods, under the route cords, where whoever comes in sees them
+    r.put('sconce', (), 3.35, 6, 1.95, TURN['n'])          # the ledger is read after dark, and the goods are watched
+    r.put('sconce', (), 0, 1.0, 1.95, TURN['w'])           # by the door
     u.mark(3, 3, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)
     u.berth(0, 2, 'w', .65, 'an owner')
@@ -813,7 +815,7 @@ def ApothecaryStores():
     r.mark(6, 0, 's', 'niche', 'shelf', n=2)
     start(r)
     r.fit('basin', (1.3, 1.0, .5), 7, 1, 'e', dx=.7, out=.55)
-    r.free('counter', (3,), 1.1, 2.3, 0, face='jade')
+    r.free('counter', (3,), 1.1, 2.3, 0, face='jade', wash='sea')
     r.free('drain', (5,), 1, 2.6)
     r.use('craft', 5.2, 1.2, 6.2, 2.2, 'w', h=.8, who='the potter', id='wheel')
     r.use('work', 1.2, .25, 3.8, 1.4, 'n', fill=0, who='herbalists', id='draining-board')

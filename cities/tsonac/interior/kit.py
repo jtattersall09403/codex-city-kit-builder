@@ -1271,9 +1271,10 @@ def tier(n=2, levels=2, d=.95):
     return p
 
 
-def counter(n, d=.62, h=.98, ends=3, face='fret'):
-    """The sales counter: solid stone with a painted band under a thick worn slab."""
-    p = Piece(f'Counter-{n}-{int(d * 100)}-{ends}-{face}')
+def counter(n, d=.62, h=.98, ends=3, face='fret', wash=None):
+    """The sales counter: solid stone with a painted band under a thick worn slab. wash: limewashed in that tone over the stone, so that it stands out from a wall of bare stone."""
+    p = Piece(f'Counter-{n}-{int(d * 100)}-{ends}-{face}' + (f'-{wash}' if wash else ''))
+    tone = dict(ochre=(1., .70, .36), rose=(.94, .54, .42), sea=(.70, .90, .82), chalk=(1., .97, .90)).get(wash)
     L = n * U
     p.shade = _shade(2.5)
     t, bt, bh = B[face]
@@ -1282,10 +1283,11 @@ def counter(n, d=.62, h=.98, ends=3, face='fret'):
             continue
         with p.at(x, y, 0, a=a):
             p.strip('trim', B['course'], 0, w, [(-.05, 0), (-.05, .20), (0, .24)])
-            p.rect('ashlar', 0, w, .24, h - .15 - bh - .02)
+            p.rect('plaster' if wash else 'ashlar', 0, w, .24, h - .15 - bh - .02, **(dict(tint=tone) if wash else {}))
             c = .05 if a in (0, pi) else 0             # the long sides carry the corner
             _row(p, 'slab', -c if ends & (1 if a == 0 else 2) else 0, w + (c if ends & (2 if a == 0 else 1) else 0), -.05, .01, 0, .22, skip='Yz')
-            _stones(p, 'ashlar', 0, w, .24, h - .17 - bh)
+            if not wash:
+                _stones(p, 'ashlar', 0, w, .24, h - .17 - bh)
             p.strip('trim', B[face], 0, w, [(-.012, h - .15 - bh - .02), (-.012, h - .15)])
             _paint(p, face, 0, w, h - .17 - bh, -.012, h=bh)
     _row(p, 'slab', -.05 if ends & 1 else 0, L + (.05 if ends & 2 else 0), -d - .06, .06, h - .15, h, each=1.3, c=.03, skip=('' if ends & 1 else '<') + ('' if ends & 2 else '>'), out=.012, tint=(.96, .92, .86))

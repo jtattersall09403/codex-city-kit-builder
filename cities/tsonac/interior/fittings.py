@@ -477,7 +477,7 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
         long = half * 2 * 1.5
         front = min(drop, long * r.uniform(.52, .60))
         back = min(drop * .9, long - front)
-        tone, s = r.choice(((1., .92, .80), (.80, .74, .68), (1., .98, .90), (.66, .58, .52))), r.choice((-1, 1))
+        tone, s = ((1., .92, .80), (.62, .72, .66), (1., .98, .90), (.44, .38, .36))[(i + seed + 0 * r.choice(range(4))) % 4], r.choice((-1, 1))      # raw, green, scraped and smoked black, turn about; the draw keeps every hide's shape as it was
         m, k, ph = 11, 8, r.uniform(0, 6.28)
         at = np.r_[np.linspace(-front, -.05, 5), 0, np.linspace(.05, back, 5)]
         q = np.zeros((m, k + 1, 3))
