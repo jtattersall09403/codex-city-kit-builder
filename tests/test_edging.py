@@ -41,4 +41,8 @@ class Edging(unittest.TestCase):
    f=Fabric(out[0][0],0);lib[out[0][0]](f);y=np.concatenate([q[0] for q in f.faces['patina']])[:,1]+out[0][2]
    if a==0:self.assertGreater(y.min(),2.95)
    else:self.assertLess(y.max(),1.05)
+ def test_a_sliver_gets_no_empty_piece(self):
+  def lane(f):
+   f.face('wash',[(0,0,1),(3,0,1),(3,.025,1),(0,.025,1)]);f.face('basalt',[(3,0,1),(3,0,.623),(3,.025,.623),(3,.025,1)])
+  n,out,_=self.lay(LaneE0N0=lane,YardE0N0=slab('setts',3,8,.7));self.assertEqual((n,out),(0,[]))
 if __name__=='__main__':unittest.main()

@@ -78,7 +78,8 @@ def survey(lib,rows,*,least=.045,most=.65,ends=()):
  return [e for v in edges.values() for e in v]
 def install(lib,put,rows,*,chunk=24,section='Street surfaces',**kw):
  """One piece FootEdge<cell> a ground cell, never for a cell without such an edge. Returns metres laid."""
- found=survey(lib,rows,**kw);at=defaultdict(list)
+ # A sliver under 3 cm takes no stone, and a cell with nothing else must not get an empty piece.
+ found=[e for e in survey(lib,rows,**kw) if np.linalg.norm(e[1]-e[0])>=.03];at=defaultdict(list)
  for i,(p,q,n,_) in enumerate(found):
   for v in (p,q):at[tuple(np.round(v[:2],1))].append(i)
  def back(v,i):
@@ -95,7 +96,6 @@ def install(lib,put,rows,*,chunk=24,section='Street surfaces',**kw):
   def build(f,o=o,course=course):
    for p,q,a,b,n,drop in course:
     r=random.Random(repr(np.round(p,2).tolist()));L=np.linalg.norm(q-p)
-    if L<.03:continue
     u=(q-p)/L;gap=min(.004,L*.1);p=p+u*gap-o;q=q-u*gap-o;lift=PROUD+r.uniform(-.003,.004);c=r.uniform(.014,.026)
     ring=[]
     for v,m in ((p,a),(q,b)):
