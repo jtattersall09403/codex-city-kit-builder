@@ -125,6 +125,12 @@ def tongue():
         for k in range(2):
             x0, x1 = s*(.12+.14*k), s*(.80+.10*k)
             block(M, (min(x0, x1), y+k*.62, -.95-.1*k), (max(x0, x1), y+(k+1)*.62-.02, top-rise*5-.12*(k+1)), R, old(), show="newst", mat="YsaSea", wear=.06)
+    for y in (2.6, 5.9):       # the chin is propped where the sand falls away: two square stacks of the masons' own blocks
+        for k in range(4):
+            for s in (-1, 1):
+                a, b = ((1.36, .60) if k % 2 else (.60, 1.36))
+                px, py = (0, s*.38) if k % 2 else (s*.38, 0)
+                block(M, (px+.55-a/2+.01, y+py-b/2, -.60-.5*k), (px+.55+a/2-.01, y+py+b/2, -.11-.5*k), R, tone(R, .62, .8), show="nsew")
     M.hull([(x, a, z) for x in (-1.25, 1.25) for a, z in ((7.5, top-.02), (7.5, -.8))]+[(x, y+.2, z) for x in (-.9, .9) for z in (top-rise*5-.02, -.8)])
     return M
 

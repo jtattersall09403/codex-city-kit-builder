@@ -1,98 +1,74 @@
 {
- "ARGYsaPileGreat": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileGreat.nif",
+ "ARGYsaGiantTrunk": {
+  "model": "Argonia\\Tsonac\\ARGYsaGiantTrunk.nif",
   "sig": "STAT",
   "obnd": [
-   -260,
-   -253,
-   -25,
-   260,
-   260,
-   682
+   -703,
+   -694,
+   -35,
+   746,
+   476,
+   1671
   ]
  },
- "ARGYsaPileTall": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileTall.nif",
+ "ARGYsaGiantLegs": {
+  "model": "Argonia\\Tsonac\\ARGYsaGiantLegs.nif",
   "sig": "STAT",
   "obnd": [
-   -259,
-   -260,
-   -25,
-   261,
-   261,
-   837
+   -739,
+   -895,
+   -42,
+   1221,
+   1282,
+   1540
   ]
  },
- "ARGYsaPileMiddle": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
+ "ARGYsaGiantArm": {
+  "model": "Argonia\\Tsonac\\ARGYsaGiantArm.nif",
   "sig": "STAT",
   "obnd": [
-   -259,
-   -260,
-   -25,
-   259,
-   261,
-   479
+   -1804,
+   -418,
+   -54,
+   -266,
+   1093,
+   1366
   ]
  },
- "ARGYsaPileSmall": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
+ "ARGYsaGiantTail": {
+  "model": "Argonia\\Tsonac\\ARGYsaGiantTail.nif",
   "sig": "STAT",
   "obnd": [
-   -252,
-   -256,
-   -25,
-   259,
-   259,
-   569
-  ]
- },
- "ARGYsaPileLow": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
-  "sig": "STAT",
-  "obnd": [
-   -259,
-   -261,
-   -25,
-   260,
-   260,
-   334
-  ]
- },
- "ARGYsaPileTally": {
-  "model": "Argonia\\Tsonac\\ARGYsaPileTally.nif",
-  "sig": "STAT",
-  "obnd": [
-   -256,
-   -327,
-   -25,
-   327,
-   258,
-   406
-  ]
- },
- "ARGYsaLintel": {
-  "model": "Argonia\\Tsonac\\ARGYsaLintel.nif",
-  "sig": "STAT",
-  "obnd": [
-   -119,
-   -56,
+   -236,
+   -927,
    0,
-   153,
-   56,
-   75
+   1245,
+   54,
+   354
   ]
  },
- "ARGYsaTimbers": {
-  "model": "Argonia\\Tsonac\\ARGYsaTimbers.nif",
+ "ARGYsaHead": {
+  "model": "Argonia\\Tsonac\\ARGYsaHead.nif",
   "sig": "STAT",
   "obnd": [
-   -256,
-   -138,
-   1,
-   252,
-   133,
-   147
+   -294,
+   -568,
+   -14,
+   292,
+   592,
+   635
+  ]
+ },
+ "ARGYsaHeadHall": {
+  "model": "Argonia\\Tsonac\\ARGYsaHeadHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -250,
+   -421,
+   66,
+   242,
+   97,
+   346
   ]
  },
  "ARGYsaHearth": {
@@ -176,7 +152,7 @@
    -378,
    700,
    298,
-   652
+   874
   ]
  },
  "ARGYsaJettyEnd": {
@@ -237,6 +213,138 @@
    63,
    59,
    42
+  ]
+ },
+ "ARGYsaArchDoor": {
+  "model": "Argonia\\Tsonac\\ARGYsaArchDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -2,
+   -10,
+   0,
+   84,
+   7,
+   121
+  ]
+ },
+ "ARGYsaSeatLid": {
+  "model": "Argonia\\Tsonac\\ARGYsaSeatLid.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -45,
+   -45,
+   -2,
+   45,
+   45,
+   14
+  ]
+ },
+ "ARGYsaPileGreat": {
+  "model": "Argonia\\Tsonac\\ARGYsaPileGreat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -260,
+   -253,
+   -25,
+   260,
+   260,
+   504
+  ]
+ },
+ "ARGYsaPileMiddle": {
+  "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -259,
+   -260,
+   -25,
+   259,
+   261,
+   403
+  ]
+ },
+ "ARGYsaPileSmall": {
+  "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -252,
+   -256,
+   -25,
+   259,
+   259,
+   458
+  ]
+ },
+ "ARGYsaPileLow": {
+  "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -242,
+   -256,
+   -25,
+   239,
+   259,
+   189
+  ]
+ },
+ "ARGYsaPileStair": {
+  "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -258,
+   -327,
+   -25,
+   327,
+   257,
+   354
+  ]
+ },
+ "ARGYsaLintel": {
+  "model": "Argonia\\Tsonac\\ARGYsaLintel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -56,
+   0,
+   153,
+   56,
+   75
+  ]
+ },
+ "ARGYsaTimbers": {
+  "model": "Argonia\\Tsonac\\ARGYsaTimbers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -256,
+   -138,
+   1,
+   252,
+   133,
+   147
+  ]
+ },
+ "ARGYsaScaffold": {
+  "model": "Argonia\\Tsonac\\ARGYsaScaffold.nif",
+  "sig": "STAT",
+  "obnd": [
+   579,
+   -571,
+   -29,
+   996,
+   1005,
+   1064
+  ]
+ },
+ "ARGYsaTongue": {
+  "model": "Argonia\\Tsonac\\ARGYsaTongue.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   134,
+   -147,
+   88,
+   831,
+   57
   ]
  }
 }

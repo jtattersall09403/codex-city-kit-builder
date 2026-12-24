@@ -52,14 +52,25 @@ def bony(P):
 def fangs():
     """Every tooth: (root's middle, tip, breadth). Each is a five-sided peg of its own, set into the gum."""
     out = []
+
+    def gum(y, z, x0):
+        """How far out the jaw reaches at y, z."""
+        X = np.arange(.6, 4.5, .02)
+        In = solid(np.stack([X, X*0+y, X*0+z], -1)) < 0
+        return min(x0+.12, X[In].max()-.32) if In.any() else x0-.5
     for i in range(6):
         y, k = 1.7+i*1.12, (1.5+i*1.12)/8.
         x, h, t = 2.72-1.22*k, (.75, 1.0, .7, 1.15, .8, .95)[i], 2.3+k*1.35
+        u, v = gum(y, t+.75, x), gum(min(y+.55, 7.35), .80, x)
+        Z = np.arange(t, t+2, .02)
+        Q = np.stack([Z*0+u, Z*0+y, Z], -1)
+        t = max(t, Z[np.argmax((solid(Q) < -.03) & (room(Q) > .03))])       # the roof of the mouth just there
+        w = min(y+.55, 7.35)
         for s in (-1, 1):
             if (i, s) != (2, -1):
-                out.append(((s*x, y, t+.18), (s*(x-.05), y+.05, t-h), .37))
+                out.append(((s*u, y, t+.32), (s*(u-.05), y+.05, t-h), .37))
             if i != 3 and (i, s) != (1, 1):
-                out.append(((s*(x-.05), y+.55, .95), (s*(x-.02), y+.60, 1.1+h*.75), .35))
+                out.append(((s*v, w, .70), (s*(v+.02), w+.05, 1.1+h*.75), .33))
     out += [((s*.8, 8.0, 3.75), (s*.78, 8.05, 3.05), .32) for s in (-1, 1)]
     return out
 
