@@ -86,6 +86,11 @@ def grained(t, metres):
     long = axes[:, :, 2][who]
     joined = ((size[:, 2] < 4 * size[:, 1]) & (c > 60))[who] & (np.abs(n[:, 2]) < .95)       # many boards in one: they lie level
     long[joined] = np.cross(n[joined], (0, 0, 1.))
+    top, foot = np.full((len(c), 3), -1e9), np.full((len(c), 3), 1e9)
+    np.maximum.at(top, w, p)
+    np.minimum.at(foot, w, p)
+    tall = (top - foot)[:, 2] > 1.2 * (top - foot)[:, :2].max(1)                           # a post with its foot and its head
+    long[joined & tall[who]] = (0, 0, 1.)
     u = long - (long * n).sum(1)[:, None] * n
     end = np.linalg.norm(u, axis=1) < .3                          # the end of a board
     u[end] = np.cross(n[end], np.roll(np.eye(3)[np.abs(n[end]).argmax(1)], 1, 1))
