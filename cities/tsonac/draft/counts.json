@@ -25,7 +25,7 @@
  },
  "heaviestSquare": {
   "refs": 371,
-  "triangles": 675262,
+  "triangles": 676362,
   "draws": 1015,
   "solids": 2065
  },
@@ -53,37 +53,37 @@
   },
   "30,34": {
    "refs": 25,
-   "triangles": 53132,
+   "triangles": 53280,
    "draws": 74,
    "solids": 138
   },
   "30,35": {
    "refs": 66,
-   "triangles": 150064,
+   "triangles": 150296,
    "draws": 232,
    "solids": 371
   },
   "30,36": {
    "refs": 42,
-   "triangles": 61224,
+   "triangles": 61230,
    "draws": 93,
    "solids": 227
   },
   "31,34": {
    "refs": 36,
-   "triangles": 55085,
+   "triangles": 55107,
    "draws": 93,
    "solids": 181
   },
   "31,35": {
    "refs": 100,
-   "triangles": 231726,
+   "triangles": 232382,
    "draws": 329,
    "solids": 745
   },
   "31,36": {
    "refs": 57,
-   "triangles": 99507,
+   "triangles": 99543,
    "draws": 149,
    "solids": 302
   },
@@ -1182,8 +1182,8 @@
    "lod": null
   },
   "ARGTsoYardBanker": {
-   "triangles": 1660,
-   "corners": 2750,
+   "triangles": 1673,
+   "corners": 2787,
    "shapes": 3,
    "solids": 2,
    "area": 0,
@@ -1192,8 +1192,8 @@
    "lod": null
   },
   "ARGTsoYardBankerCap": {
-   "triangles": 1868,
-   "corners": 3146,
+   "triangles": 1881,
+   "corners": 3183,
    "shapes": 2,
    "solids": 2,
    "area": 0,
@@ -1212,8 +1212,8 @@
    "lod": null
   },
   "ARGTsoYardCanopy": {
-   "triangles": 3072,
-   "corners": 3006,
+   "triangles": 3074,
+   "corners": 3012,
    "shapes": 3,
    "solids": 4,
    "area": 0,
@@ -1222,8 +1222,8 @@
    "lod": null
   },
   "ARGTsoYardCanopyOchre": {
-   "triangles": 3072,
-   "corners": 3013,
+   "triangles": 3077,
+   "corners": 3028,
    "shapes": 3,
    "solids": 4,
    "area": 0,
@@ -1232,8 +1232,8 @@
    "lod": null
   },
   "ARGTsoYardClothRack": {
-   "triangles": 2724,
-   "corners": 2734,
+   "triangles": 2738,
+   "corners": 2774,
    "shapes": 3,
    "solids": 3,
    "area": 0,
@@ -1252,8 +1252,8 @@
    "lod": null
   },
   "ARGTsoYardDryingRack": {
-   "triangles": 2724,
-   "corners": 2761,
+   "triangles": 2739,
+   "corners": 2804,
    "shapes": 3,
    "solids": 3,
    "area": 0,
@@ -1262,8 +1262,8 @@
    "lod": null
   },
   "ARGTsoYardGoodsStepsOchre": {
-   "triangles": 634,
-   "corners": 848,
+   "triangles": 662,
+   "corners": 892,
    "shapes": 3,
    "solids": 3,
    "area": 0,
@@ -1282,8 +1282,8 @@
    "lod": null
   },
   "ARGTsoYardHandCart": {
-   "triangles": 1668,
-   "corners": 1928,
+   "triangles": 1731,
+   "corners": 2043,
    "shapes": 1,
    "solids": 3,
    "area": 0,
@@ -1292,8 +1292,8 @@
    "lod": null
   },
   "ARGTsoYardHerbTrough": {
-   "triangles": 836,
-   "corners": 1584,
+   "triangles": 845,
+   "corners": 1609,
    "shapes": 3,
    "solids": 1,
    "area": 0,
@@ -1312,8 +1312,8 @@
    "lod": null
   },
   "ARGTsoYardLoadedSledge": {
-   "triangles": 1202,
-   "corners": 1496,
+   "triangles": 1237,
+   "corners": 1589,
    "shapes": 2,
    "solids": 2,
    "area": 0,
@@ -1332,8 +1332,8 @@
    "lod": null
   },
   "ARGTsoYardOffcuts": {
-   "triangles": 1026,
-   "corners": 2159,
+   "triangles": 1046,
+   "corners": 2219,
    "shapes": 1,
    "solids": 1,
    "area": 0,
@@ -1342,8 +1342,8 @@
    "lod": null
   },
   "ARGTsoYardOfferingStone": {
-   "triangles": 1022,
-   "corners": 1829,
+   "triangles": 1025,
+   "corners": 1838,
    "shapes": 2,
    "solids": 2,
    "area": 0,
@@ -1352,8 +1352,8 @@
    "lod": null
   },
   "ARGTsoYardReedSheaves": {
-   "triangles": 1200,
-   "corners": 1512,
+   "triangles": 1286,
+   "corners": 1768,
    "shapes": 1,
    "solids": 1,
    "area": 0,
@@ -1362,8 +1362,8 @@
    "lod": null
   },
   "ARGTsoYardRolledMats": {
-   "triangles": 1320,
-   "corners": 1664,
+   "triangles": 1336,
+   "corners": 1707,
    "shapes": 1,
    "solids": 1,
    "area": 0,
@@ -1372,8 +1372,8 @@
    "lod": null
   },
   "ARGTsoYardScaffold": {
-   "triangles": 1818,
-   "corners": 2003,
+   "triangles": 1828,
+   "corners": 2031,
    "shapes": 2,
    "solids": 4,
    "area": 0,
@@ -1382,8 +1382,8 @@
    "lod": null
   },
   "ARGTsoYardSlabRack": {
-   "triangles": 1492,
-   "corners": 2083,
+   "triangles": 1519,
+   "corners": 2154,
    "shapes": 3,
    "solids": 1,
    "area": 0,
@@ -1392,8 +1392,8 @@
    "lod": null
   },
   "ARGTsoYardSledge": {
-   "triangles": 736,
-   "corners": 708,
+   "triangles": 750,
+   "corners": 746,
    "shapes": 1,
    "solids": 1,
    "area": 0,
@@ -1402,27 +1402,7 @@
    "lod": null
   },
   "ARGTsoYardStoneSeat": {
-   "triangles": 1024,
-   "corners": 1495,
-   "shapes": 3,
-   "solids": 1,
-   "area": 0,
-   "boxes": 1,
-   "hulls": 0,
-   "lod": null
-  },
-  "ARGTsoYardStoneSeatOchre": {
-   "triangles": 1024,
-   "corners": 1484,
-   "shapes": 3,
-   "solids": 1,
-   "area": 0,
-   "boxes": 1,
-   "hulls": 0,
-   "lod": null
-  },
-  "ARGTsoYardStoneSeatRed": {
-   "triangles": 1024,
+   "triangles": 1030,
    "corners": 1509,
    "shapes": 3,
    "solids": 1,
@@ -1431,9 +1411,29 @@
    "hulls": 0,
    "lod": null
   },
+  "ARGTsoYardStoneSeatOchre": {
+   "triangles": 1030,
+   "corners": 1500,
+   "shapes": 3,
+   "solids": 1,
+   "area": 0,
+   "boxes": 1,
+   "hulls": 0,
+   "lod": null
+  },
+  "ARGTsoYardStoneSeatRed": {
+   "triangles": 1030,
+   "corners": 1525,
+   "shapes": 3,
+   "solids": 1,
+   "area": 0,
+   "boxes": 1,
+   "hulls": 0,
+   "lod": null
+  },
   "ARGTsoYardTimberStack": {
-   "triangles": 772,
-   "corners": 824,
+   "triangles": 783,
+   "corners": 849,
    "shapes": 2,
    "solids": 2,
    "area": 0,
@@ -1452,8 +1452,8 @@
    "lod": null
   },
   "ARGTsoYardWashStone": {
-   "triangles": 1468,
-   "corners": 2131,
+   "triangles": 1475,
+   "corners": 2150,
    "shapes": 2,
    "solids": 1,
    "area": 0,

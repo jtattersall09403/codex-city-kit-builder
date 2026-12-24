@@ -6,7 +6,7 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 675,262 | 700,000 | 1,000,000 |
+| Triangles | 676,362 | 700,000 | 1,000,000 |
 | Draws | 1015 | 2,000 | 2,800 |
 | Placed things | 371 | | |
 | Models | 136 | | |
@@ -23,7 +23,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 |---|---|---|---|
 | Triangles a model: middle / nine in ten under / most | 1,634 / 11,643 / 14,442 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 4 / 11 | 9 a building | 15 |
-| Texture pixels a metre: one in ten under / middle / nine in ten | 446 / 475 / 523 | 450 to 650 | 950 |
+| Texture pixels a metre: one in ten under / middle / nine in ten | 446 / 475 / 527 | 450 to 650 | 950 |
 | Collision triangles a model: middle / most | 96 / 712 | 400 | 1,500 |
 
 ## Each cell
@@ -33,12 +33,12 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | 29,34 | 1,700 | 1 | 1 | 4 |
 | 29,35 | 8,999 | 16 | 16 | 37 |
 | 29,36 | 479 | 1 | 1 | 2 |
-| 30,34 | 53,132 | 74 | 25 | 138 |
-| 30,35 | 150,064 | 232 | 66 | 371 |
-| 30,36 | 61,224 | 93 | 42 | 227 |
-| 31,34 | 55,085 | 93 | 36 | 181 |
-| 31,35 | 231,726 | 329 | 100 | 745 |
-| 31,36 | 99,507 | 149 | 57 | 302 |
+| 30,34 | 53,280 | 74 | 25 | 138 |
+| 30,35 | 150,296 | 232 | 66 | 371 |
+| 30,36 | 61,230 | 93 | 42 | 227 |
+| 31,34 | 55,107 | 93 | 36 | 181 |
+| 31,35 | 232,382 | 329 | 100 | 745 |
+| 31,36 | 99,543 | 149 | 57 | 302 |
 | 32,34 | 3,383 | 9 | 9 | 20 |
 | 32,35 | 9,963 | 18 | 18 | 38 |
 
@@ -80,44 +80,44 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoCrane | 5,669 | 44.8 | 3 | 12 | 104 | 1 |
 | ARGTsoLowWatch | 5,042 | 6.0 | 7 | 180 | 567 | 1 |
 | ARGTsoMudRing | 3,124 | 12.6 | 2 | 356 | 262 | 1 |
-| ARGTsoYardCanopy | 3,072 | | 3 | 48 | | 1 |
-| ARGTsoYardCanopyOchre | 3,072 | | 3 | 48 | | 1 |
-| ARGTsoYardClothRack | 2,724 | | 3 | 36 | | 2 |
-| ARGTsoYardDryingRack | 2,724 | | 3 | 36 | | 5 |
+| ARGTsoYardCanopyOchre | 3,077 | | 3 | 48 | | 1 |
+| ARGTsoYardCanopy | 3,074 | | 3 | 48 | | 1 |
+| ARGTsoYardDryingRack | 2,739 | | 3 | 36 | | 5 |
+| ARGTsoYardClothRack | 2,738 | | 3 | 36 | | 2 |
 | ARGTsoRaft | 2,361 | 16.2 | 1 | 12 | 88 | 1 |
-| ARGTsoYardBankerCap | 1,868 | | 2 | 24 | | 1 |
-| ARGTsoYardScaffold | 1,818 | | 2 | 48 | | 1 |
+| ARGTsoYardBankerCap | 1,881 | | 2 | 24 | | 1 |
+| ARGTsoYardScaffold | 1,828 | | 2 | 48 | | 1 |
 | ARGTsoYardCookStone | 1,732 | | 2 | 60 | | 1 |
+| ARGTsoYardHandCart | 1,731 | | 1 | 36 | | 2 |
 | ARGTsoRockFaceA | 1,700 | 11.0 | 1 | 216 | 272 | 6 |
 | ARGTsoHistRing | 1,681 | 3.6 | 3 | 348 | 336 | 1 |
-| ARGTsoYardHandCart | 1,668 | | 1 | 36 | | 2 |
-| ARGTsoYardBanker | 1,660 | | 3 | 24 | | 1 |
-| ARGTsoYardSlabRack | 1,492 | | 3 | 12 | | 3 |
-| ARGTsoYardWashStone | 1,468 | | 2 | 12 | | 3 |
+| ARGTsoYardBanker | 1,673 | | 3 | 24 | | 1 |
+| ARGTsoYardSlabRack | 1,519 | | 3 | 12 | | 3 |
+| ARGTsoYardWashStone | 1,475 | | 2 | 12 | | 3 |
 | ARGTsoGateTselan | 1,411 | 6.4 | 3 | 36 | 40 | 1 |
 | ARGTsoRockQuarryA | 1,400 | 15.1 | 1 | 106 |  | 1 |
 | ARGTsoYardTradeTable | 1,348 | | 2 | 12 | | 6 |
-| ARGTsoYardRolledMats | 1,320 | | 1 | 12 | | 4 |
+| ARGTsoYardRolledMats | 1,336 | | 1 | 12 | | 4 |
 | ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 4 |
 | ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 5 |
+| ARGTsoYardReedSheaves | 1,286 | | 1 | 12 | | 3 |
 | ARGTsoLinkWaterStair | 1,249 | 4.8 | 5 | 72 |  | 1 |
-| ARGTsoYardLoadedSledge | 1,202 | | 2 | 24 | | 1 |
-| ARGTsoYardReedSheaves | 1,200 | | 1 | 12 | | 3 |
+| ARGTsoYardLoadedSledge | 1,237 | | 2 | 24 | | 1 |
 | ARGTsoCarversStone | 1,053 | 8.8 | 2 | 96 | 346 | 1 |
-| ARGTsoYardOffcuts | 1,026 | | 1 | 12 | | 3 |
+| ARGTsoYardOffcuts | 1,046 | | 1 | 12 | | 3 |
+| ARGTsoYardStoneSeat | 1,030 | | 3 | 12 | | 11 |
+| ARGTsoYardStoneSeatOchre | 1,030 | | 3 | 12 | | 4 |
+| ARGTsoYardStoneSeatRed | 1,030 | | 3 | 12 | | 4 |
+| ARGTsoYardOfferingStone | 1,025 | | 2 | 24 | | 3 |
 | ARGTsoYardBlockPile | 1,024 | | 2 | 36 | | 2 |
-| ARGTsoYardStoneSeat | 1,024 | | 3 | 12 | | 11 |
-| ARGTsoYardStoneSeatOchre | 1,024 | | 3 | 12 | | 4 |
-| ARGTsoYardStoneSeatRed | 1,024 | | 3 | 12 | | 4 |
-| ARGTsoYardOfferingStone | 1,022 | | 2 | 24 | | 3 |
 | ARGTsoLinkMasonsLane | 1,009 | 5.1 | 5 | 72 |  | 1 |
 | ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 7 |
 | ARGTsoYardLowStoneTable | 848 | | 1 | 12 | | 4 |
-| ARGTsoYardHerbTrough | 836 | | 3 | 12 | | 12 |
-| ARGTsoYardTimberStack | 772 | | 2 | 24 | | 2 |
-| ARGTsoYardSledge | 736 | | 1 | 12 | | 2 |
+| ARGTsoYardHerbTrough | 845 | | 3 | 12 | | 12 |
+| ARGTsoYardTimberStack | 783 | | 2 | 24 | | 2 |
+| ARGTsoYardSledge | 750 | | 1 | 12 | | 2 |
 | ARGTsoGateThorn | 692 | 3.4 | 2 | 36 | 40 | 1 |
-| ARGTsoYardGoodsStepsOchre | 634 | | 3 | 36 | | 1 |
+| ARGTsoYardGoodsStepsOchre | 662 | | 3 | 36 | | 1 |
 | ARGTsoYardJarLedge | 584 | | 1 | 12 | | 5 |
 | ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 27 |
 | ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 20 |

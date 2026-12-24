@@ -13,6 +13,7 @@ import numpy as np
 from shapely import MultiPoint, Polygon, box, unary_union
 import ts_street
 from ts_build import K, Edge, axes, Z, STONE1, STONE2, CAP, tie
+import lean
 from lean import Mesh
 from worn import dressed, sheet, tube
 
@@ -648,6 +649,9 @@ def build(name):
     make, k, *_ = PIECES[name]
     m = Mesh(key(name))
     make(m, k)
+    P = np.concatenate([a[..., :2].reshape(-1, 2) for a in m.arrays().values()]); lo, hi = P.min(0) - .35, P.max(0) + .35
+    E = np.array([(cos(a) * d, sin(a) * d, z) for a in np.arange(24) * pi / 12 for d in (.9, 1.5, 2.4, 4.5) for z in (1.1, 1.65)]); E = E[((E[:, :2] < lo) | (E[:, :2] > hi)).any(1)]
+    lean.show_seen([m], E, least=.002); lean.back_up([m], E, ('vine', 'hide', 'cloth'))         # whoever walks round it sees no face from behind
     return m
 
 
