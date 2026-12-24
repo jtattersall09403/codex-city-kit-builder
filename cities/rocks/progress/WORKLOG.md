@@ -1,6 +1,6 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 0 of 7 countries.** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 0 of 7 countries (all seven stand; each is at 90 once its own reader has read it).** Brief: `docs/briefs/rocks.md`.
 
 ## The rules that bind this work, checked again before each hand-over
 
@@ -39,11 +39,38 @@
 | Beds | belong to the country and not to the piece | they run on from piece to piece |
 | Joins | one end outline, and a lap of 0.5 m behind it | shut at any turn to 20 degrees without a joint piece |
 | Corners | 60 degrees, out and in | with 20 degrees at each end one corner covers 20 to 100 |
+| Arches, pinnacles, sod, root arch | made, though the brief names no such part | the studies show them, and each tells its country at a glance |
+| Landmark | 3,300 to 9,100 triangles, with a ledge wide enough to walk that winds to a lookout at 10 to 13 m | `docs/cost.md` now lets the few great things carry more; the tip above the lookout stays slender, as the studies draw it |
+| Ways up are walked by a test | `cities/rocks/walk.py` finds floors, headroom and steps over the solids alone; `tests/test_rocks.py` keeps it so | the first solids filled the space over every ledge and half of the steps, which no picture shows |
+| Mesa cap | a second rock, 1.9 m thick, a metre out | the study: the dark cap is what makes the mesa |
+| The ramp | climbs along the bank's face, not into it | it is how feet wear a way, and it needs no cut in the place's own ground |
+| Two grounds on one sheet | the river's soil and its black stone share one pair | one pair a country |
+| White strips in the river's pictures | stand in for the fall's water, never exported | water is not ours |
+| Studies | seven taken from the lead, 0.357 dollars; this session has no Fal tools and asked for none | `cities/rocks/studies` |
 | Shared sheet | turf, rubble, pebbles, hanging turf, ferns and weed, bark, wattle | one more pair for all seven; its colours are neutral and tinted by vertex colour |
 
-## Progress
+## Each part, in every country that has it
 
-| Country | Stands at | Missing | Commit |
-| --- | --- | --- | --- |
-| rocks-mesa | 30 | method proved on a run, a corner, an end and boulders; cap, foot and the rest | first |
-| banks-mud, rocks-black-coast, banks-river, rocks-root-bank, rocks-red-clay, rocks-ridge | 0 | everything | |
+Stands at, before the cold reading. The commit is the one this line stands in.
+
+| Part | mesa | mud | coast | river | root | clay | ridge | Missing against 90 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cliff runs | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
+| Corners and ends | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
+| Caps | 88 | none | 86 | 86 | 86 | 86 | 86 | the reading |
+| Foot: scree, slab, talus | 86 | none | 86 | 86 | 86 | 86 | 86 | the reading |
+| Outcrops | 86 | none | 86 | 86 | 86 | 84 | 86 | the reading |
+| Boulders | 88 | none | 88 | 88 | 88 | 86 | 88 | the reading |
+| Slab and ledge | 86 | none | 86 | 86 | 86 | 84 | 86 | the reading |
+| Banks | 86 | 88 | 86 | 88 | 86 | 86 | 86 | the reading |
+| Held banks | 88 | 88 | 88 | 88 | 88 | 88 | 88 | the reading |
+| Ways up | 88 | 88 | 88 | 88 | 88 | 88 | 88 | the reading |
+| Landmark | 88 | none | 88 | 86 | 88 | 86 | 88 | the reading |
+| Hollow | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
+
+Left out, because the country has none: mud has no cliff, cap, scree, outcrop, boulder, slab, hollow, laid stone or landmark; red clay has no laid stone.
+
+## What others have
+
+* **tsonac-rocks**: ten rocks and five wall panels, 258 to 1,500 triangles, one sheet; looked at in the game's own light (gallery r22). Sound; its boulders serve the Arnesian river country and are not made again.
+* **Highwater** has one cave and carved lily stone, **Ysan** a giant and quarried blocks: both belong to one place. Neither is a country's rock, and nothing of theirs is copied.

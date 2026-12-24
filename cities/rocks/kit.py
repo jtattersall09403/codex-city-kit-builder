@@ -90,8 +90,8 @@ def row(country, only=None, wide=34., name=None, turn=0.):
         lo, hi = box[k]
         if x + hi[0] - lo[0] > W + .1: y += deep + 1.5 + .9 * high; x = deep = high = 0.
         R.append((k, (x - lo[0], y - lo[1], 0), 0, 1)); x += hi[0] - lo[0] + 1.1; deep = max(deep, hi[1] - lo[1]); high = max(high, hi[2]); tall = max(tall, hi[2])
-    P = dict(P); P['man'] = scene.person(); P['g'] = scene.ground(lambda X, Y: .04 * scene._noise(np.stack((X, Y, 0 * X), -1), 3, 6, 2), -150, W + 150, -90, y + 300, 3., col=lambda X, Y, Z: np.broadcast_to((.22, .28, .09), (*X.shape, 3))); R += [('man', (-.9, .4, 0), .4, 1), ('g', (0, 0, 0), 0, 1)]; tell({k: P[k] for k in order})
-    d = max(W * 1.12, (y + tall) * 1.05, 8.); scene.draw(name or f'row-{country}', P, R, [dict(name=name or f'row-{country}', eye=(W * .5 - .1 * W, -d, d * .36 + 1), aim=(W * .5, y * .36, tall * .16), lens=48, size=(1500, 900))], skins=skins())
+    P = dict(P); W = float(W); P['man'] = scene.person(); P['g'] = scene.ground(lambda X, Y: .04 * scene._noise(np.stack((X, Y, 0 * X), -1), 3, 6, 2), -150, W + 150, -90, y + 300, 3., col=lambda X, Y, Z: np.broadcast_to((.22, .28, .09), (*X.shape, 3))); R += [('man', (-.9, .4, 0), .4, 1), ('g', (0, 0, 0), 0, 1)]; tell({k: P[k] for k in order})
+    W = max(at[0] + box[k][1][0] for k, at, *_ in R if k in box); d = max(W * .98, (y + tall) * .95, 8.); scene.draw(name or f'row-{country}', P, R, [dict(name=name or f'row-{country}', eye=(W * .5 - .1 * W, -d, d * .36 + 1), aim=(W * .5, y * .36, tall * .16), lens=round(18 * d / max(.6 * W, .95 * (.42 * y + tall)), 1), size=(1500, 900))], skins=skins())
 
 
 if __name__ == '__main__':

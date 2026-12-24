@@ -27,9 +27,15 @@ def mesa_tint(P, N, i):
     c = lit(i, .92) + .10 * dust + .05 * foot; return rgb(c, ((.60, .56, .50), .75 * streak), ((1., .90, .72), .55 * warm + .5 * shelter), ((1., .97, .90), foot))
 
 
-MESA = Kind('rocks-mesa', 'Mesa', stack=True, grit=(1., .95, .84), tint=mesa_tint,
+
+def mesa_cap(P, N, i):
+    """The hard cap is another rock: grey-buff, and black where the rain runs off it."""
+    c = mesa_tint(P, N, i); wet = ease(.5 + .9 * _noise(P * (1, 1, .2), 34, 1.1, 3)) * (N[..., 2] < .6); return c * np.array((.56, .50, .43)) * (1 - .38 * wet)[..., None]
+
+
+MESA = Kind('rocks-mesa', 'Mesa', stack=True, crag=dict(setback=1.1, block=.34, joints=(.9, 2.4), proud=.3, crack=(.08, .4)), out=1.0, thick=1.9, cap_tint=mesa_cap, grit=(1.45, 1.36, 1.18), tint=mesa_tint,
             cliff=Country('mesa', seed=3, beds=(.45, 3.), proud=.2, joints=(1., 3.8), setback=.45, block=.13, stagger=.2, crack=(.07, .3), seam=(.06, .1), wear=.05, lean=.045, foot=(.45, .9), turf=(1.15, 1.02, .72)),
-            bank=Country('mesa', seed=4, beds=(.25, .8), proud=.10, joints=(.7, 2.2), setback=.18, block=.08, stagger=.7, crack=(.05, .12), seam=(.05, .08), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
+            bank=Country('mesa', seed=4, beds=(.3, 1.), proud=.17, joints=(.7, 2.4), setback=.42, block=.17, stagger=.5, crack=(.06, .22), seam=(.05, .10), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
             cap=Country('mesa', seed=5, beds=(.35, .8), proud=.10, joints=(1.2, 3.), setback=.22, block=.08, stagger=.3, crack=(.07, .3), seam=(.05, .08), wear=.05, lean=.0, foot=(0, 1), chip=.16, sway=.25, slant=.2, top=.08, turf=(1.15, 1.02, .72)),
             talus=dict(worn=.06, sides=6))
 MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp=((.30, .24, .17), (.66, .60, .48), (.82, .78, .67)), beds=6, bed=.5, metres=5., runs=.25, run=(.24, .19, .13), dust=.35, contrast=.52, hide=((.85, .32, .13), (.172, .90, .075)), seed=4, depth=.35)
@@ -37,7 +43,7 @@ MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp
 
 def mesa_landmark():
     """The leaning pillar: a column the cliff left behind, 19 m tall, with a piece of the hard cap still on it and a way worn round it."""
-    C = replace(MESA.cliff, setback=.22, chip=.2, foot=(.9, 1.6), wear=.13, crack=(.10, .22), rough=(.05, 1.4)); return pillar(C, 377, (5.3, 4.6), 18.6, mesa_tint, sides=7, taper=.12, out=.5, lean=(2.2, -.6), seat=1.6, crown=.03, square=.9, h=.13, tris=7500)
+    C = replace(MESA.cliff, setback=.22, chip=.2, foot=(.9, 1.6), wear=.13, crack=(.10, .22), rough=(.05, 1.4)); return pillar(C, 377, (5.3, 4.6), 18.6, mesa_tint, sides=7, taper=.12, out=.4, wide=1.4, climb=12., lean=(2.2, -.6), seat=1.6, crown=.03, square=.9, h=.13, tris=7500)
 
 
 # --- the mud banks: Kotherra, Topal Bay, Althii, the bights ---------------------------------------------------------------------
@@ -151,7 +157,7 @@ def pillars(K, seed):
 
 def coast_landmark():
     """The Grey Tooth: a spire of the black coast, 26 m, with the way the wreckers cut up it."""
-    C = replace(COAST.cliff, setback=.34, chip=.3, foot=(1.4, 1.6), notch=(), wear=.08, crack=(.10, .3), sway=.5, slant=.6); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.75, wide=1.3, climb=14., lean=(1.9, -.8), seat=2., crown=.30, square=1., h=.13, tris=7000)
+    C = replace(COAST.cliff, setback=.34, chip=.3, foot=(1.4, 1.6), notch=(), wear=.08, crack=(.10, .3), sway=.5, slant=.6); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.6, wide=1.6, climb=14., lean=(1.9, -.8), seat=2., crown=.30, square=1., h=.13, tris=7000)
     q = stand(C, 547, (3.2, 2.8), 15.5, sides=5, taper=.55, square=1., crown=.45, tris=2200, seat=2., tint=coast_tint, lean=(1.5, .4)); far = q.far; put(m, q, (7.6, 1.6, 0)); m.far.add(far, (7.6, 1.6, 0)); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
 
 
@@ -316,7 +322,7 @@ def root_arch(K, seed, span=4.6, high=3.4):
 
 def root_landmark():
     """The Held Rock: a crag of 14 m that the jungle has by the throat; its roots are the stair."""
-    C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.5, wide=1.35, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=6500, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
+    C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.4, wide=1.45, climb=10.6, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=6500, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
     for i in range(13):
         a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.55, 1.); pts, R = [], []; w = g.normal(0, .5)
         while z > -.4:
@@ -369,7 +375,7 @@ def pinnacles(K, seed):
 
 def clay_landmark():
     """The Red Chair: what is left of a rise when rain has had the rest: 15 m, a hard red seat at every band."""
-    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.30, wide=1.35, pitch=5., seat=1.8, crown=.05, square=.35, h=.14, tris=7000)
+    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.25, wide=1.45, climb=10.8, pitch=5., seat=1.8, crown=.05, square=.35, h=.14, tris=7000)
 
 
 _clay = dict(proud=.06, joints=(3., 7.), setback=.12, crack=(.06, .02), block=.0, stagger=0., slant=.35, chip=.0, seam=(.05, .05), wear=.07)

@@ -152,25 +152,23 @@ def edge(c):
     A = L.chain(['EndLHigh', 'Run10High', 12, 'Run06High', 'OutHigh', 'Run16High', 'InHigh', 'Run06High', -14, 'Run10High', 9, 'EndRHigh'])
     top = lambda B, runs: L.on(B, runs, 9.8, keep=False); cap = {'Run10High': [('Cap10', 0)], 'Run06High': [('Cap06', 0)], 'Run16High': [('Cap10', 0), ('Cap06', 10)], 'OutHigh': [('CapOut', 0)], 'InHigh': [('CapIn', 0)], 'Stack10': [('Cap10', 0)], 'Stack06': [('Cap06', 0)], 'Stack16': [('Cap06', 0), ('Cap10', 6)], 'StackOut': [('CapOut', 0)], 'StackIn': [('CapIn', 0)]}
     if K.stack:
-        B = L.on(A, [None, 'Stack10', 'Stack06', 'StackOut', 'Stack16', 'StackIn', 'Stack06', 'Stack10', None], 10.); e0, e1 = B[0], B[-1]
-        L.need('EndLHigh', 'EndRHigh'); m = L.P['EndLHigh'].ends[1]; q = ('EndLHigh', e0[1] - m[0] * cos(e0[4]), e0[2] - m[0] * sin(e0[4]), 10., e0[4]); r = L.P['Stack10'].ends[1]; w = ('EndRHigh', e1[1] + r[0] * cos(e1[4]), e1[2] + r[0] * sin(e1[4]), 10., e1[4])
-        for v in (q, w): L.put(v[0], *v[1:]); L.levels.append(L.line(*v))
+        L.need('EndLHigh', 'EndRHigh', 'Run10High'); l = L.P['Run10High'].ends[1][0] - L.P['EndLHigh'].ends[1][0]        # the upper level begins and ends over the last whole runs of the lower
+        B = L.on(A, [None, [('EndLHigh', l)], 'Stack06', 'StackOut', 'Stack16', 'StackIn', 'Stack06', [('EndRHigh', 0)], None], 10.)[1:-1]
     else: B = A
     if 'cap' in K.has:
         C = top(B, [cap.get(k[0]) for k in B]); a, z = C[0], C[-1]; L.need('CapEndL', 'CapEndR'); l = L.P['CapEndL'].ends[1][0]; r = L.P[z[0]].ends[1][0]
-        L.put('CapEndL', a[1] - l * cos(a[4]), a[2] - l * sin(a[4]), a[3], a[4]); L.put('CapEndR', z[1] + r * cos(z[4]), z[2] + r * sin(z[4]), z[3], z[4])
+        l -= 1.9; r -= 1.9; L.put('CapEndL', a[1] - l * cos(a[4]), a[2] - l * sin(a[4]), a[3] - .12, a[4]); L.put('CapEndR', z[1] + r * cos(z[4]), z[2] + r * sin(z[4]), z[3] - .12, z[4])
     n = [k[0] for k in A]
     if 'foot' in K.has: L.foot('Scree10', A[1], 0, .2, 0); L.foot('Talus', A[4], 1.5, .3, 0); L.foot('Scree06', A[4], 9, .2, 0); L.foot('Fallen', A[6], -1, .5, 0); L.foot('Scree10', A[7], .5, .2, 0); L.foot('Scree06', A[0], 5, .1, 0)
     for k, i, a, o in (('Boulder50A', 4, 5, 8), ('Boulder25A', 4, 1, 6), ('Boulder25B', 4, 11, 5.5), ('Boulder12A', 1, 4, 6), ('Boulder12B', 4, 8, 10), ('Boulder05A', 4, 4, 11), ('Boulder05B', 4, 7, 6), ('Boulder12A', 7, 5, 7), ('Boulder50B', 7, 2, 9), ('Boulder05A', 7, 6, 6), ('Boulder05B', 1, 6, 5), ('Boulder25B', 0, 4, 7), ('Boulder12B', 8, 3, 5)): L.foot(k, A[i], a, o, sink=.12)
     own(L, c, 'edge', A); mid = L.spot(A[4], 7, 0); n = np.array((sin(A[4][4]), -cos(A[4][4]))); f = np.array((cos(A[4][4]), sin(A[4][4]))); man = L.spot(A[4], 9.5, 7.5); tall = 21 if K.stack else 11
-    L.shot(f'{c}-front', mid + n * 50 - f * 4, mid + f * 2, 3., tall * .42, 30, man); L.shot(f'{c}-near', man + n * 9 + f * 3, man - n * 8 - f * 2, 1.8, 3.6, 24, man); L.shot(f'{c}-far', mid + n * 200 - f * 30, mid, 6., tall * .5, 50); return L
+    L.shot(f'{c}-front', mid + n * 50 - f * 4, mid + f * 2, 3., tall * .42, 30, man); L.shot(f'{c}-near', man + n * 9 + f * 3, man - n * 8 - f * 2, 1.8, 3.6, 24, man); L.shot(f'{c}-far', mid + n * 200 - f * 30, mid, 6., tall * .5, 82); return L
 
 
 def foot(c):
     """A low cliff: the way up it, the shelter under it, its two ends, and what stands alone before it."""
     L = Land(c, seed=7, base=rolling(.3, 13, 9)); K = L.kind; A = L.chain(['EndL', 'Run06', 8, 'StairCliff', -12, 'In', 'Run10', 'Hollow', 'Out', 'Run16', 6, 'EndR']); own(L, c, 'foot', A)
-    if 'made' in K.has: L.foot('Landing', A[2], -1.7, 3.6, 0, sink=.25)
-    L.foot('OutcropTall', A[7], 7, 11); L.foot('OutcropMid', A[0], 3, 10); L.foot('OutcropLow', A[2], 13, 7); L.foot('Ledge', A[4], -2, 7, sink=.1); L.foot('Shelf', A[7], 14, 6, sink=.1); L.foot('Talus', A[7], 1, .3, 0); L.foot('Fallen', A[4], 1, .4, 0)
+    L.foot('OutcropTall', A[7], 7, 11, sink=.5); L.foot('OutcropMid', A[0], 3, 10, sink=.45); L.foot('OutcropLow', A[2], 13, 7, sink=.3); L.foot('Ledge', A[4], -2, 7, sink=.2); L.foot('Shelf', A[7], 14, 6, sink=.3); L.foot('Talus', A[7], 1, .3, 0); L.foot('Fallen', A[4], 1, .4, 0)
     for k, i, a, o in (('Boulder25B', 2, 9, 6), ('Boulder12A', 5, 2, 6), ('Boulder05A', 5, 5, 7), ('Boulder12B', 7, 3, 7), ('Boulder25A', 0, 5, 5), ('Boulder05B', 2, 1, 7)): L.foot(k, A[i], a, o, sink=.1)
     s = A[2]; L.shot(f'{c}-stair', L.spot(s, 4, 17), L.spot(s, 5, 0), 2., 2.3, 24, L.spot(s, 5.4, 1.4)); h = A[5]; L.shot(f'{c}-hollow', L.spot(h, 6, 14), L.spot(h, 4.6, 0), 1.7, 2., 24, L.spot(h, 5, 2.5)); r = A[7]; L.shot(f'{c}-right', L.spot(r, 12, 25), L.spot(r, 9, 0), 1.9, 2.4, 25, L.spot(r, 9, 4)); l = A[0]; L.shot(f'{c}-left', L.spot(l, 9, 22), L.spot(l, 5, 0), 1.9, 2., 25); return L
 
@@ -184,7 +182,9 @@ def bank(c, tag):
         if k in N: L.foot(k, A[i], a, o, sink=.12)
     own(L, c, 'bank' + tag, A)
     if 'Landing' in N and tag == '15': afloat(L, 'Landing', A[n.index('StepsBank15')], .5, 3.9, 0)
-    h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 2.4 + 1.2 * h; near = L.spot(A[1], 6, out + 1.5); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 2.5), L.spot(e, -3, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(e, 3, -2.6)); return L
+    h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 2.4 + 1.2 * h; near = L.spot(A[1], 6, out + 1.5); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 2.5), L.spot(e, -3, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(e, 3, -2.6))
+    if 'cliff' not in K.has and tag == '15': b = L.spot(q, 0, 0); L.shot(f'{c}-far', b + (-25., -198.), b, 7., 1., 115)      # a country without cliffs is seen from afar by its banks
+    return L
 
 
 def slopes(c):
@@ -216,8 +216,41 @@ def landmark(c):
     y = m.bounds()[0][1]; L.shot(f'{c}-landmark', np.array((h * .35, -h * 1.45)), np.array((0, 0.)), 1.8, h * .46, 26, np.array((-1.5, y - .6))); return L
 
 
-STRETCH = dict(edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes)
-OF = dict(bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b',), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
+def study(c):
+    """The pieces in the arrangement of the country's study, from the same eye: put beside `studies/`, the test of the kit."""
+    water = {'banks-mud': .02, 'rocks-black-coast': -.12, 'banks-river': -.15, 'rocks-red-clay': -.12}.get(c); deep = lambda s, far, h: (lambda X, Y, d: .1 * _noise(np.stack((X, Y, 0 * X), -1), 6, 9, 3) * soft(-d / 3) - h * soft((-d - s) / far))
+    L = Land(c, seed=23, base={'banks-mud': deep(1.6, 3.2, .75), 'rocks-black-coast': shore(1.5), 'banks-river': deep(.6, 4., .9), 'rocks-red-clay': deep(8., 5., .8)}.get(c, rolling(.3, 13, 9)))
+    if water is not None: L.water = water
+    name = f'{c}-study'
+    def rocks(*rows):
+        for k, x, y in rows: L.put(k, x, y, L.at(x, y) - .12, L.g.uniform(0, 6.28))
+    if c == 'rocks-mesa':
+        A = L.chain(['Run16', 'StairCliff', 'Hollow', 'Run06', -10, 'Run16'], x=-32.); B = L.chain(['Run10High', 8, 'Run16High', 'OutHigh', 'InHigh', -4, 'Run16High', 'EndRHigh'], x=-34., y=8.5, z=4.9)
+        C = L.on(B, [[('Cap10', 0)], [('Cap10', 0), ('Cap06', 10)], [('CapOut', 0)], [('CapIn', 0)], [('Cap10', 0), ('Cap06', 10)], None], 9.8, keep=False); L.need('Cap06', 'CapEndR'); z = C[-1]; r = L.P['Cap06'].ends[1][0]; L.put('CapEndR', z[1] + r * cos(z[4]), z[2] + r * sin(z[4]), z[3], z[4]); L.put('Landmark', 15., .5, -.1, .5); L.foot('Talus', A[1], -5, .2, 0); L.foot('Scree06', A[3], -1, .2, 0); L.foot('Fallen', A[2], -1.5, .4, 0); rocks(('Boulder12A', -9, -4), ('Boulder25A', -13, -5), ('Boulder05A', -7, -5.5), ('Boulder05B', 2, -6), ('Boulder12B', 4, -4), ('Boulder25B', 15, -8), ('Boulder05A', -11, -7))
+        L.shot(name, (-2., -30.), (-1., 0.), 1.7, 6.2, 26, np.array((-1.5, -5.)))
+    elif c == 'banks-mud':
+        A = L.chain(['Bank4x15', 'BankOn15', 'Wattle15', 'StepsBank15', 'Wattle15', 'Bank8x15'], x=-12., y=7.5, yaw=radians(-24)); B = L.chain(['Bank8x15', 6, 'BankOn15', -8, 'Bank8x08'], x=-6., y=-7., yaw=radians(84)); afloat(L, 'Landing', A[3], .4, 3.9, 0); afloat(L, 'Slick', B[1], 4, 3.5, .3); afloat(L, 'SlickSmall', A[1], 2, 3.4, .2); L.foot('Stranded', B[1], 2, 3.3, 1.); L.foot('StrandedLow', A[1], 3, 2.4, 2.); L.foot('Drift', A[5], 1, 1.6, 0, .02); L.foot('Drift', B[2], 1, 2., .2, .02)
+        L.shot(name, (.5, -7.5), (3.6, 4.), 1.9, .4, 23, L.spot(A[3], 1.4, 4.5))
+    elif c == 'rocks-black-coast':
+        A = L.chain(['EndLHigh', 'Run10High', -14, 'Run16High', -18, 'Run10High', 'Run10High'], x=-2., y=22., yaw=radians(-12)); B = L.chain(['EndL', 'StairCliff', -20, 'Run06'], x=4., y=12., yaw=radians(-24)); L.put('Landmark', -17., 24., -.5); L.put('Arch', -3., 13., -.5, .15); L.foot('Pillars', B[0], 0, 4.); L.foot('Pillars', B[2], 2, 3.2); L.foot('Shingle', B[1], 1, .8, 0); L.foot('Shingle', B[2], 0, 2., 0); afloat(L, 'SeaLedge', B[0], -2, 9.5, .5); afloat(L, 'SeaLedge', B[0], -6, 17., 1.); rocks(('Boulder25A', 9, 1), ('Boulder12A', 6, 1), ('Boulder12B', 11, -4), ('Boulder50A', 15, -2), ('Boulder05A', 8, -5), ('Boulder05B', 5, -3))
+        L.shot(name, (2., -20.), (-1.5, 8.), 2., 7.5, 24, L.spot(B[1], 3., 4.5))
+    elif c == 'banks-river':
+        A = L.chain(['Bank8x30', 'BankOn30', 5, 'Bank4x30', 'BankOut30', 'EndL' if 0 else 'Bank4x30'], x=-14., y=-3., yaw=radians(22)); F = L.chain(['Run10High', 'Landmark', 8, 'Run10High'], x=-12., y=27.); L.foot('Plunge', F[1], 13.5, 1.4, 0, .1); L.loose['falling'] = (falling(10.2), F[1][1:4], F[1][4]); afloat(L, 'Ford', A[1], 2, 5., -.5); afloat(L, 'Ford', A[1], 7., 9., -.6); afloat(L, 'PointBar', A[1], 9, 14., -.5); afloat(L, 'PointBarSmall', A[2], 4, 14, .4); L.foot('Sod', A[1], 5, 1.4, .1); L.foot('Sod', A[2], 1, 1.3, .3); rocks(('Boulder12A', 3, 9), ('Boulder25A', 9, 19), ('Boulder12B', 7, 15), ('Boulder25B', -2, 20), ('Boulder05A', -4, -5), ('Boulder05B', 5, -6))
+        L.shot(name, (3., -14.), (.5, 8.), 1.8, 2.4, 26, L.spot(A[1], 4., 3.))
+    elif c == 'rocks-root-bank':
+        A = L.chain(['Run06', 'Hollow', 'Run06', 10, 'Run06'], x=-2., y=0.); B = L.chain(['Run06', 'EndR'], x=-17., y=-3., yaw=radians(28)); L.put('RootArch', -4.6, .2, -.1, .1); rocks(('Boulder25A', -11, -7), ('Boulder12A', -8, -8), ('Boulder12B', 1.5, -3), ('Boulder05A', 3, -4), ('Boulder25B', 13, -5), ('Boulder05B', -1, -6)); L.foot('Fallen', A[2], 1, .4, 0)
+        L.shot(name, (0., -15.), (.5, 0.), 1.7, 2.5, 24, np.array((-4.6, -1.8)))
+    elif c == 'rocks-red-clay':
+        A = L.chain(['EndLHigh', 'Run16High', -6, 'Run06High', 'EndRHigh'], x=-38., y=6.); B = L.chain(['EndLHigh', 'Run10High', 'Run16High'], x=4., y=5.); G = L.chain(['Run06', 'StairCliff', 'Run06'], x=-10., y=15.); L.put('ClayArch', .8, 5., -.2); L.foot('Pinnacles', A[2], 1, 4.); L.foot('Slump', A[1], 9, .6, 0); L.foot('Slump', B[1], 3, .5, 0); L.foot('Mound', A[1], 2, 6); L.foot('Scree10', A[1], 11, 2.5, 0); L.foot('Scree06', B[1], 5, .4, 0); rocks(('Boulder12A', -3, -1), ('Boulder25A', 12, -1), ('Boulder05A', 0, -2), ('Boulder05B', 5, 0))
+        L.shot(name, (-1., -22.), (-1.5, 6.), 1.9, 4., 26, np.array((1.5, 1.)))
+    else:
+        A = L.chain(['EndLHigh', 'Run10High', -10, 'Run06High', 'EndRHigh'], x=-26., y=2., yaw=radians(8)); B = L.chain(['Slope06', 6, 'Slope10', -8, 'Slope06'], x=3., y=-2., yaw=radians(-12)); L.put('Landmark', -9., 13., L.at(-9., 13.) - .6); L.foot('Tilted', A[1], 3, 5.); L.foot('Fallen', A[1], 5, .5, 0); L.foot('Talus', A[2], 0, .4, 0); L.foot('Tilted', B[1], 3, 5., .3); rocks(('Boulder25A', -2, -7), ('Boulder12A', 1, -9), ('Boulder50A', -13, -7), ('Boulder05A', -5, -10), ('Boulder12B', 6, -9))
+        L.shot(name, (-1., -26.), (-1., 4.), 2.2, 7., 24, np.array((-1.5, -6.)))
+    return L
+
+
+STRETCH = dict(edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes, study=study)
+OF = dict(bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b', 'far'), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
 
 
 def lands(c):
@@ -234,4 +267,4 @@ if __name__ == '__main__':
     a = [v for v in sys.argv[1:] if v[:2] != '--']; c = a[0]
     for k, f in lands(c).items():                   # a stretch by its name draws all its views, a view by its own only that
         L = f(c) if len(a) < 2 or k in a[1:] or any(v in OF.get(k, ()) for v in a[1:]) else None
-        if L: L.draw(() if len(a) < 2 or k in a[1:] else [f'{c}-{v}' for v in a[1:]], '--big' in sys.argv, earth=earth(c, water=getattr(L, 'water', None)))
+        if L and (k in a[1:] or len(a) < 2 or any(v['name'][len(c) + 1:] in a[1:] for v in L.view)): L.draw(() if len(a) < 2 or k in a[1:] else [f'{c}-{v}' for v in a[1:]], '--big' in sys.argv, earth=earth(c, water=getattr(L, 'water', None)))

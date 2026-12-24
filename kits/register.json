@@ -1287,6 +1287,88 @@
    ]
   },
   {
+   "id": "rocks-mesa",
+   "name": "Chixathe Mesa: chalk under a hard cap",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Pale chalk cliffs in tall square joints and flat beds, under a dark hard cap that stands out over them; white dust and square blocks at the foot, and one leaning pillar",
+   "picture": "images/kits/rocks-mesa.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "ea901746",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Chixathe Mesa"
+   ],
+   "models": [
+    "rocks:ARGRokMesa"
+   ],
+   "pieces": "67: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps, ramp and landing, a stair up a cliff, a hollow; its own: a second level that stacks on the high run; the leaning pillar, 18.6 m, walked to 11 m",
+   "cost": "cliff runs, corners and ends 314 to 1,684; caps 286 to 586; scree, talus and fallen slab 732 to 1,365; outcrops 520 to 1,449; boulders 60 to 596; slabs 420 to 760; banks 193 to 646; banks held up 730 to 1,024; ways up 906 to 1,466; hollow 1,452; landmark 7,500 triangles; 32 far models of 36 to 1,199; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMesa, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the high run, stack `Stack..` pieces on it as often as the cliff is high (10 m each), and lay `Cap..` on the last, 0.2 m down. The cap is another rock: never leave it off the top. Half a page with pictures: cities/rocks/use/rocks-mesa.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
+   "id": "banks-mud",
+   "name": "Mud banks of the mangroves and the bights",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Low wet banks of brown and red delta mud: slick at the water, bound by roots at the lip, with crab holes, a drift line and the stranded roots of dead mangroves",
+   "picture": "images/kits/banks-mud.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "ea901746",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Kotherra Mangroves",
+    "Topal Bay",
+    "the Althii isles",
+    "the bights"
+   ],
+   "models": [
+    "rocks:ARGRokMud"
+   ],
+   "pieces": "27: banks of 4 and 8 m by 0.4, 0.8 and 1.5 m with corners, banks held by wattle and logs, steps, ramp and landing; its own: slicks for the tide flat; stranded mangrove roots; a drift line",
+   "cost": "banks 530 to 1,660; banks held up 690 to 1,070; ways up 1,118 to 1,706 triangles; 7 far models of 54 to 241; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMud, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the bank with its ground line at the water. Lay `Slick` and `SlickSmall` before it so that the water covers their edges, and `Drift` along the high-water mark. There is no cliff, cap, scree, boulder, hollow, laid stone or landmark: mud has none, and its people have no stone. Half a page with pictures: cities/rocks/use/banks-mud.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
+   "id": "rocks-black-coast",
+   "name": "Black coast headlands",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Dark grey-green rock broken in upright pillars and ribs, black with weed and barnacles to the tide line and pale with lichen above it; a spire, an arch and grey shingle",
+   "picture": "images/kits/rocks-black-coast.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "ea901746",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "the headlands of Hatandros Bight",
+    "Skeith Isle"
+   ],
+   "models": [
+    "rocks:ARGRokCoast"
+   ],
+   "pieces": "66: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps, ramp and landing, a stair up a cliff, a hollow; its own: a sea arch walked under and over; a cluster of broken pillars; a wave-cut ledge; a shingle beach; the spire, 26 m with a second broken tip, walked to 13 m",
+   "cost": "cliff runs, corners and ends 356 to 1,563; caps 262 to 529; scree, talus and fallen slab 755 to 1,332; outcrops 566 to 1,278; boulders 60 to 596; slabs 416 to 760; banks 197 to 647; banks held up 734 to 1,025; ways up 906 to 1,490; hollow 1,645; landmark 9,246 triangles; 33 far models of 36 to 1,495; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokCoast, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The wet band is painted up to 1 m over the ground line: put that line at low water. `SeaLedge` stands 0.45 m into the water, `Shingle` closes the clefts. Half a page with pictures: cities/rocks/use/rocks-black-coast.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
    "id": "posed-bodies",
    "name": "Posed bodies",
    "kind": "furnishing",

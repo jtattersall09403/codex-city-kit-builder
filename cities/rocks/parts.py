@@ -39,6 +39,9 @@ class Kind:
     roots: tuple = ()                               # (a metre, longest, thickest): the mat of roots that binds the lip of its banks
     earth: tuple = None                             # its bank is earth: what trodden ground of it is tinted by
     out: float = .55                                # how far its cap stands out over the face
+    crag: dict = None                               # how its outcrops break, where that is not as its cliffs do
+    thick: float = 1.1                              # and how thick it is
+    cap_tint: object = None                         # where the hard cap is another rock than the cliff
     limit: int = 1500                               # triangles of bare rock in a run, where more grows on it
 
 
@@ -201,6 +204,18 @@ def ground(K, m, p, N, c):
     else: lay(m, K.rubble, p, p[..., 0], p[..., 1] + 5, np.clip(c[..., None] * np.array(K.grit), 0, 1), N)
 
 
+def cleft(hulls, a, b):
+    """The solids of a face with a way cut through them, from a to b along it."""
+    from scipy.spatial import ConvexHull
+    out = []
+    for h in hulls:
+        i, j = np.triu_indices(len(h), 1)
+        for at, side in ((a, -1), (b, 1)):
+            s = (h[:, 0] - at) * side; q = s[i] * s[j] < 0; t = (s[i] / np.where(s[i] == s[j], 1, s[i] - s[j]))[q]; p = np.concatenate((h[s >= 0], h[i][q] + (h[j][q] - h[i][q]) * t[:, None]))
+            if len(p) > 3 and np.ptp(p, axis=0).min() > .06: out.append(p[ConvexHull(p, qhull_options='QJ').vertices])
+    return out
+
+
 def bank_way(K, seed, high, how, wide=1.5, length=5.):
     """A way up a bank, with the bank either side of it: steps go straight in; a trodden ramp climbs along the face, as a path worn by feet does."""
     g = np.random.default_rng(seed); n = int(np.ceil(high / .26)); rise = high / n; go = .40
@@ -213,7 +228,7 @@ def bank_way(K, seed, high, how, wide=1.5, length=5.):
         return m
     mid = length / 2; reach = n * go
     def slot(s, z, d): q = ease((wide / 2 + .22 - np.abs(s - mid - .12 * np.sin(z * 2))) / .28); inn = .55 - (np.maximum(z, -.4) + .14) * go / rise; return d * (1 - q) + q * inn
-    m = bank(K, seed, length, high, joined=True, shape=slot, tris=int(230 + 100 * high), back=reach + .9, most=30, bare=(mid - 1., mid + 1.)); m.set_back = reach + .1
+    m = bank(K, seed, length, high, joined=True, shape=slot, tris=int(230 + 100 * high), back=reach + .9, most=30, bare=(mid - 1., mid + 1.)); m.set_back = reach + .1; m.hulls = cleft(m.hulls, mid - wide / 2 - .15, mid + wide / 2 + .15)
     for i in range(n):
         y = -.55 + i * go; tread(K, m, g, (mid - wide / 2 - .1, y), (mid + wide / 2 + .1, y), go + .06, (i + 1) * rise, rise + .1, 'log' if how == 'log' else 'stone', K.bank_tint or K.tint)
     return m
@@ -247,18 +262,21 @@ def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, 
     def shape(a, z, d):
         last = np.zeros_like(z); f0 = np.full_like(z, -9.); f1 = way(a, 0)
         for k in range(turns): f = way(a, k); f = np.where(f > climb - .4, 99, f); last = np.where(z > f - .06, k + 1, last); f0 = np.where(z > f - .06, f, f0); f1 = np.where(z > f - .06, way(a, k + 1), f1)
-        t = np.clip((z - f0) / np.maximum(np.minimum(f1, climb) - f0, .5), 0, 1); w = wide * (1 + .18 * np.sin(3 * a + w2) + .12 * np.sin(z * 1.7 + a)); step = np.where(last > 0, -last * (w - out) - out * (1 - ease((t - .28) / .7)), 0)
+        t = np.clip((z - f0) / np.maximum(np.minimum(f1, climb) - f0, .5), 0, 1); w = (wide + .22) * (1 + .07 * np.sin(3 * a + w2) + .05 * np.sin(z * 1.7 + a)); step = np.where(last > 0, -last * (w - out) - out * (1 - ease((t - .28) / .7)), 0)
         near = np.exp(-((z - f0) / .9) ** 2) * (last > 0); d = d * (1 - .72 * np.clip(z / high, 0, 1) ** 1.2 * min(1, more.get('taper', .2) * 1.5)); return d * (1 - .75 * near) + step - .9 * ease((z - high + 1.5) / 1.5) ** 1.5
     slim = float(min(half)) * .72; taper = more.get('taper', .35); inner = shape; shape = lambda a, z, d: np.maximum(inner(a, z, d), .8 - slim * (1 - taper * np.clip(z / high, 0, 1) ** 1.4)); m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
     from scipy.spatial import ConvexHull
     def hull(P): m.hulls.append(P[ConvexHull(P, qhull_options='QJ').vertices])
     m.hulls = []; side = 14; a = np.arange(n) * 2 * pi / n; mid = lambda z: lean * (max(z, 0) / high) ** 1.2
     for i in range(side):                           # what lies between one round of the ledge and the next, a wedge at a time
-        c = np.arange(i * n // side, (i + 1) * n // side + 1) % n; c = c[::max(1, len(c) // 3)]; P = V[:, c]
+        c = np.arange(i * n // side - 1, (i + 1) * n // side + 2); c = np.unique(np.r_[c[::max(1, len(c) // 4)], c[-1]]); t = (c * 2 * pi / n - start) / (2 * pi); t -= np.floor(t.mean()); P = V[:, c % n]
         for k in range(-1, turns):
-            low = way(a[c], k) if k >= 0 else np.full(len(c), -9.); top = way(a[c], k + 1); top = np.where(top > climb - .4, 99, top); q = (P[..., 2] <= top + .05) & (P[..., 2] >= low + .02)
-            if q.sum() < 6 or np.ptp(P[..., 2][q]) < .15: continue
-            X = P[q]; z = X[:, 2].min(), X[:, 2].max(); X = X[::max(1, len(X) // 40)]; hull(np.concatenate((X, [(*mid(v), v) for v in z])))
+            along = lambda k: (t + k) * pitch + .28 * np.sin(2 * a[c % n] + w1) * min(1, k + 1) - .28 * np.sin(2 * start + w1); low = along(k) if k >= 0 else np.full(len(c), -9.); top = along(k + 1); top = np.where(top > climb - .4, 99, top); q = (P[..., 2] <= top + .05) & (P[..., 2] >= low + .02)
+            cuts = (-9., .35, 1., 2.1, 9.) if k >= 0 else (-9., 9.)     # in slices, so that no solid fills the space over the ledge
+            for u, v in zip(cuts, cuts[1:]):
+                w = q & (P[..., 2] >= low + u - .02) & (P[..., 2] <= low + v + .14) if k >= 0 else q
+                if w.sum() < 6 or np.ptp(P[..., 2][w]) < .1: continue
+                X = P[w]; z = X[:, 2].min(), X[:, 2].max(); X = X[::max(1, len(X) // 30)]; hull(np.concatenate((X, [(*mid(e), e) for e in z])))
     return m
 
 
@@ -297,7 +315,7 @@ def family(K, only=None):
         add('StackOut', lambda: run(S, s + 34, 0, 10., turn=60, seat=.6, **kw)); add('StackIn', lambda: run(S, s + 35, 0, 10., turn=-60, radius=5., seat=.6, **kw))
     if 'cap' in K.has:
         def cap(q, L, turn=0, fall=(0, 0), **a):
-            g = np.random.default_rng(q); m = run(K.cap, q, L, 1.1, turn=turn, radius=5. if turn < 0 else 4., fall=fall, seat=0., back=2.8, under=1.5, out=K.out, cover=K.turfed, tint=t, solid=.7, h=.08, tris=int(np.clip((L or 5) * 38 * K.limit / 1500, 150, 420)), most=20, tile=K.tile, **a); m.under = 1.5
+            g = np.random.default_rng(q); m = run(K.cap, q, L, K.thick, turn=turn, radius=5. if turn < 0 else 4., fall=fall, seat=0., back=2.8, under=1.5, out=K.out, cover=K.turfed, tint=K.cap_tint or t, solid=.7, h=.08, tris=int(np.clip((L or 5) * 38 * K.limit / 1500, 150, 420)), most=20, tile=K.tile, **a); m.under = 1.5
             if K.turfed and K.fringe: fringe(K, m, g, K.fringe)
             return grown('cap', m, q)
         add('Cap06', lambda: cap(s + 40, 6)); add('Cap10', lambda: cap(s + 41, 10)); add('CapOut', lambda: cap(s + 42, 0, 60)); add('CapIn', lambda: cap(s + 43, 0, -60)); add('CapEndL', lambda: cap(s + 44, 5, fall=(2.4, 0))); add('CapEndR', lambda: cap(s + 45, 5, fall=(0, 2.4)))
@@ -309,7 +327,7 @@ def family(K, only=None):
             return m
         add('Talus', talus); add('Fallen', lambda: fallen(K, s + 53))
     if 'loose' in K.has:
-        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 520), ('OutcropMid', 3., 2.1, 3., 1000), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(C, q, (L, W), h, taper=.30, crown=.55, sides=6, square=.75, seat=1.6 if h > 2 else 1.1, tris=min(n, K.limit - 30), tint=t, tile=K.tile, limit=1500), q))
+        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 520), ('OutcropMid', 3., 2.1, 3., 1000), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(replace(C, **(K.crag or {})), q, (L, W), h, taper=.30 if not K.crag else .16, crown=.55, sides=6, square=.75 if not K.crag else .95, seat=1.6 if h > 2 else 1.1, tris=min(n, K.limit - 30), tint=t, tile=K.tile, limit=1500), q))
         for j, (tag, k) in enumerate((('05', .5), ('12', 1.2), ('25', 2.5), ('50', 5.))):
             for i, v in enumerate('AB'): add(f'Boulder{tag}{v}', lambda k=k, q=s + 70 + 2 * j + i, i=i: boulder(C, q, k, parts=1 + (i and k > 1), tint=t, tile=K.tile, **{**dict(flat=(.72, .6)[i], long=(1.2, 1.5)[i]), **(K.talus or {})}))
         add('Ledge', lambda: slab(K, s + 80, 4.4, 3., .7, 420)); add('Shelf', lambda: slab(K, s + 81, 6.4, 4.6, 1.5, 760))
