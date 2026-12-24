@@ -3,10 +3,11 @@
 {"id":"quay-corner/2","key":"ARGDreArgNetRail","pos":[-1.05,1.7,1.02],"turn":0.0,"section":"dressing"},
 {"id":"quay-corner/3","key":"ARGDreArgPierPost","pos":[-0.1,1.7,0.0],"turn":0.0,"section":"dressing"},
 {"id":"quay-corner/4","key":"ARGDreArgCrateStack","pos":[0.78,1.7,0.0],"turn":0.0,"section":"dressing"},
-{"id":"quay-corner/5","key":"ARGDreArgDryingLine","pos":[2.24,1.7,0.0],"turn":0.0,"section":"dressing"},
-{"id":"quay-corner/6","key":"ARGDreArgJarStack","pos":[-3.2,0.55,0.0],"turn":1.5708,"section":"dressing"},
-{"id":"quay-corner/7","key":"ARGDreArgReedFence","pos":[-3.12,-0.55,0.0],"turn":1.5708,"section":"dressing"},
-{"id":"quay-corner/8","key":"ARGDreArgReedFence","pos":[-3.12,-1.55,0.0],"turn":1.5708,"section":"dressing"},
-{"id":"quay-corner/9","key":"ARGDreArgReedFenceEnd","pos":[-3.12,-0.05,0.0],"turn":1.5708,"section":"dressing"},
-{"id":"quay-corner/10","key":"ARGDreArgBasketUnfinished","pos":[-1.95,0.8,0.0],"turn":0.0,"section":"dressing"},
-{"id":"quay-corner/11","key":"ARGDreArgWideBasket","pos":[-0.55,0.72,0.0],"turn":0.0,"section":"dressing"}],"reserves":[],"fires":[],"lights":[],"plants":[],"goods":[{"put":{"on":"quay-corner/4"},"kind":"stores","owner":"a fisher","amount":"some"},{"put":{"on":"quay-corner/11"},"kind":"household","owner":"a fisher","amount":"some"}],"people":[{"who":"a fisher","does":"mends nets","at":[-0.55,0.55,0.0]}],"views":{"whole":[[1.5,-3.0,1.65],[-0.42,1.2,0.92],23]}}
+{"id":"quay-corner/5","key":"ARGDreArgRopeRail","pos":[0.82,1.7,1.42],"turn":0.0,"section":"dressing"},
+{"id":"quay-corner/6","key":"ARGDreArgDryingLine","pos":[2.24,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"quay-corner/7","key":"ARGDreArgJarStack","pos":[-3.2,0.55,0.0],"turn":1.5708,"section":"dressing"},
+{"id":"quay-corner/8","key":"ARGDreArgReedFence","pos":[-3.12,-0.55,0.0],"turn":1.5708,"section":"dressing"},
+{"id":"quay-corner/9","key":"ARGDreArgReedFence","pos":[-3.12,-1.55,0.0],"turn":1.5708,"section":"dressing"},
+{"id":"quay-corner/10","key":"ARGDreArgReedFenceEnd","pos":[-3.12,-0.05,0.0],"turn":1.5708,"section":"dressing"},
+{"id":"quay-corner/11","key":"ARGDreArgBasketUnfinished","pos":[-1.95,0.8,0.0],"turn":0.0,"section":"dressing"},
+{"id":"quay-corner/12","key":"ARGDreArgWideBasket","pos":[-0.55,0.72,0.0],"turn":0.0,"section":"dressing"}],"reserves":[],"fires":[],"lights":[],"plants":[],"goods":[{"put":{"on":"quay-corner/4"},"kind":"stores","owner":"a fisher","amount":"some"},{"put":{"on":"quay-corner/12"},"kind":"household","owner":"a fisher","amount":"some"}],"people":[{"who":"a fisher","does":"mends nets","at":[-0.55,0.55,0.0]}],"views":{"whole":[[1.5,-3.0,1.65],[-0.42,1.2,0.92],23]}}

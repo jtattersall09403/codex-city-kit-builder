@@ -40,7 +40,7 @@ ROOMS = {
     ('low crockery shelf', 'n', -1.55), ('narrow wall shelf', 'n', -1.55, dict(z=1.45, fill=.9, goods='kitchen')), ('narrow low cupboard', 'n', -.58, dict(fill=.7, goods='kitchen')), ('broom, bucket and basket on a board', 'n', .22), ('@bed', 'n', 1.62), ('narrow night table', 'n', .86, dict(fill=.7)), ('narrow wall candle holder', 'n', .86, dict(z=1.4)), ('cradle', 'f', .30, .85, .25),
     ('clothes line with washing', 'f', -1.0, .85, .12, dict(z=1.62)), ('mending seat', 'f', -.55, .10, .4), ('narrow chest of drawers', 'e', -.75, dict(fill=.6)), ('short cloak pegs', 'e', -.75, dict(z=1.5)), ('small lidded basket', 'f', 1.95, -1.45, 0.), ('small firewood stack', 'w', .60), ('small wide basket', 'f', .10, -.10, 0.)]),
  'quay-corner': dict(make='arg', size=(6.4, 3.4, 3.3), street=True, what='a corner by a landing, under a house wall', people=[dict(who='a fisher', does='mends nets', at=[-.55, .55, 0.])], arrival=[-3.0, -1.5, 0., 0.], eye=(1.5, -3.0, 1.65), aim=(-.42, 1.2, .92), lens=23, door=3.95, put=[
-    ('stack of small casks', 'n', -2.35), ('short street bench', 'n', -1.05), ('net and snare rail', 'n', -1.05, dict(z=1.02)), ('rope and net on a post', 'n', -.10), ('stack of crates', 'n', .78), ('drying line between posts', 'n', 2.24), ('stack of jars', 'w', .55), ('short reed fence', 'f', -3.12, -.55, T), ('short reed fence', 'f', -3.12, -1.55, T), ('end of reed fence', 'f', -3.12, -.05, T), ('unfinished basket', 'f', -1.95, .80, 0.), ('small wide basket', 'f', -.55, .72, 0.)]),
+    ('stack of small casks', 'n', -2.35), ('short street bench', 'n', -1.05), ('net and snare rail', 'n', -1.05, dict(z=1.02)), ('rope and net on a post', 'n', -.10), ('stack of crates', 'n', .78), ('rope coils on a rail', 'n', .82, dict(z=1.42)), ('drying line between posts', 'n', 2.24), ('stack of jars', 'w', .55), ('short reed fence', 'f', -3.12, -.55, T), ('short reed fence', 'f', -3.12, -1.55, T), ('end of reed fence', 'f', -3.12, -.05, T), ('unfinished basket', 'f', -1.95, .80, 0.), ('small wide basket', 'f', -.55, .72, 0.)]),
  'market-corner': dict(make='imp', size=(6.4, 3.4, 3.3), street=True, what='a corner of a market street', people=[dict(who='a seller of pots and cloth', does='sells', at=[-1.4, .55, 0.])], arrival=[3.0, -1.5, 0., 0.], eye=(-1.5, -3.0, 1.65), aim=(.42, 1.2, .95), lens=23, door=.32, put=[
     ('back shelves of a stall', 'n', -2.45), ('back shelves of a stall', 'n', -1.32), ('stack of crates', 'n', -3.55), ('handcart on its legs', 'n', 1.75, dict(fill=.9)), ('stack of jars', 'n', -.52), ('short street bench', 'e', .45), ('stack of small casks', 'e', -.75), ('open sack stand', 'f', -1.9, .55, 0.), ('small lidded basket', 'f', -.92, .92, 0.), ('small crate', 'f', -.45, .75, .3)])}
 
@@ -59,10 +59,12 @@ def shell(r):
         p, q = np.asarray(p, float), np.asarray(q, float); L = np.linalg.norm(q-p); up = lambda v, z: (*v, z)
         if k.arg or k.poo:
             z = 0; j = 0; e = np.cross((*(q-p)/L, 0), Z)[:2]*.02; k.m.quad('boards', up(p-e, 0), up(q-e, 0), up(q-e, H), up(p-e, H), None, .12)
-            while z < H-.01: h = min(.44 if k.arg else .215, H-z); k.sheet(up(p, z), up(q, z), up(q, z+h-(0 if k.arg else .004)), up(p, z+h-(0 if k.arg else .004)), 'cane' if k.arg else ('board0', 'board1')[j % 2], .84+.16*props.chance(j, n)); z += h; j += 1
+            while z < H-.01: h = min(.44 if k.arg else .215, H-z); k.sheet(up(p, z), up(q, z), up(q, z+h-(0 if k.arg else .004)), up(p, z+h-(0 if k.arg else .004)), 'cane' if k.arg else ('board0', 'board1')[j % 2], (.84+.16*props.chance(j, n))*np.array((1., 1., 1.) if k.arg else (.74, .64, .54))); z += h; j += 1
         else: m.quad('plain', up(p, 0), up(q, 0), up(q, H+.02), up(p, H+.02), None, t)
-        d = (q-p)/L; o = np.array((d[1], -d[0]))*-1
-        for g in np.linspace(0, L, round(L/1.6)+1): v = p+d*g+o*.060; k.upright(v[0], v[1], 0, H, .13, None, .85)
+        d = (q-p)/L; o = np.array((d[1], -d[0]))*-1; n_ = 1
+        for g in np.linspace(0, L, round(L/1.6)+1):
+            if k.imp or k.dun: v = p+d*g+o*.060; k.upright(v[0], v[1], 0, H, .13, None, .85); continue
+            v = p+d*min(max(g, .05), L-.05)-o*.007; k.sheet(up(v+d*.045*n_, 0), up(v+d*.045*n_, H), up(v-d*.045*n_, H), up(v-d*.045*n_, 0), 'beam1', .8)      # a split pole laid over the seam of the wall
         for z, w, h in ((.09, .05, .18), (H-.08, .10, .14)): a, b = p+o*(w/2-.022), q+o*(w/2-.022); k.rail(up(a, z), up(b, z), w, h)
     if street:
         left = r['eye'][0] > 0; wall((-x-(0 if left else 5), y), (x+(5 if left else 0), y), 1); wall((-x, -y-1), (-x, y), 2) if left else wall((x, y), (x, -y-1), 2)

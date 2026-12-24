@@ -1,6 +1,6 @@
 """.venv-bpy/bin/python cities/dressing/lineup.py [--part 0/3] [--px 1500] [--spp 14] [word ...]     One picture a shape: its four makes in a row beside a person, in draft/pictures/pieces."""
 import argparse
-import json
+
 import math
 from pathlib import Path
 import numpy as np
@@ -13,21 +13,22 @@ out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True); i, n = map(
 if a.missing: words = [w for w in words if not (out/f"{have[w]['key']}.jpg").exists()]
 words = words[i::n]
 s = look.stage(.72); s.s.cycles.max_bounces = 2; s.s.cycles.diffuse_bounces = 1; W = Mesh(); W.quad('plain', (-60, 0, 0), (2000, 0, 0), (2000, 0, 6), (-60, 0, 6)); W.quad('boards', (-60, -14, 0), (2000, -14, 0), (2000, 0, 0), (-60, 0, 0)); s.piece('room', W.merged()); s.place('room'); s.piece('figure', look.person().merged())
-seen = {}
+
 for j, w in enumerate(words):
     X = 12.*j; t = have[w]; z = t['hang'] or 0.; B = [register.build(w, k, False).m.bounds() for k in WORDS]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0); wide = hi[0]-lo[0]; step = wide+max(.10, min(.32, wide*.45)); y = min(0., -hi[1]-.10) if hi[1] > .012 else 0.
     mate = {'end of shop shelves': 'repeating middle of shop shelves', 'end of book shelves': 'repeating middle of tall book shelves', 'end of low book shelves': 'repeating middle of low book shelves', 'end of reed fence': 'short reed fence'}.get(w); table = .76 if w in ('chart board', 'reading slope') else 0.
     if mate: far = 1. if 'fence' in w else .6; step = far+.30; lo[0] -= far; wide += far                     # an end piece is shown where it stands: at the end of its run
     tall = hi[2]-lo[2]; two = z > .5 and not mate and wide > tall*.9; up = tall+max(.16, tall*.35); at = [((q % 2)*step, (1-q//2)*up) if two else (q*step, 0.) for q in range(4)]; far_x = at[1][0] if two else at[3][0]      # what hangs is shown two by two
     if two: z = max(1.15-up/2, .75)
+    elif z > .5: z = min(z, 1.55-hi[2])                    # beside the figure's shoulder, not over its head
     for (dx, dz), k in zip(at, WORDS):
-        look.put(s, w, k, (X+dx, y, table+(dz+z-t['hang'] if two else 0.)))
+        look.put(s, w, k, (X+dx, y, table+(dz+z-t['hang'] if z > .5 else 0.)))
         if mate: look.put(s, mate, k, (X+dx-far/2, y, 0.))
     if table:                                       # a plain table under what lies on one: not part of the kit
         m = Mesh(); m.box('boards', (X+1.5*step, y+(lo[1]+hi[1])/2, table-.05), (3*step+wide+.3, .74, .05)); [m.box('boards', (X+g*step, y+(lo[1]+hi[1])/2, 0.), (.07, .6, table-.05)) for g in (0, 1, 2, 3)]; s.piece(f'table{j}', m.merged()); s.place(f'table{j}'); z = table
     [s.b.data.objects.remove(o) for o in list(s.b.data.objects) if o.type == 'LIGHT']; e = X+far_x+hi[0]+.40; s.place('figure', (e, min(-.42, (lo[1]+hi[1])/2+y), 0), -.35); z0, z1 = z+lo[2]-.08, z+hi[2]+.10+(up if two else 0.)
     if z > .5: z0 -= .04
-    L = X+lo[0]-.10, e+.34; span = L[1]-L[0]; h = max(z1-z0, span*.30)
+    L = X+lo[0]-.10-.18*(hi[1]-lo[1]), e+.34; span = L[1]-L[0]; h = max(z1-z0, span*.30)
     flat = bool(table) or hi[2] < .45
     if z < .5: z0 = -.10; h = max(h, z1-z0)
     elif table: z0 = .52; h = max(span*.30, z1-z0)
@@ -35,4 +36,4 @@ for j, w in enumerate(words):
     px = a.px, round(a.px*min(.80, h/span*1.06)); c = np.array(((L[0]+L[1])/2, -.1, z0+h/2)); d = max(span, h*px[0]/px[1])*50/36*1.03
     for g, f, v in ((-.3, (1., .88, .72), 60), (.45, (1., .92, .82), 60), (1.1, (.82, .90, 1.), 30)): s.lamp((L[0]+span*g, -2.6, 2.5), f, v*max(.8, span/4), .3)
     eye = c+np.array((-math.sin(.13)*d, -math.cos(.13)*d, .42*d if flat else .15*d if z < .5 else .06*d)); s.shoot(out/f"{t['key']}.jpg", eye, c, 50, px, a.spp, .75)
-    seen[t['key']] = dict(eye=eye.round(2).tolist(), look=c.round(2).tolist(), what=f"{w}, in four makes from the left: Argonian, marsh Imperial, Dunmer, poor and patched"+(' (top row, then bottom row)' if two else '')+f". The grey figure is 1.83 m tall. {t['rooms'] if isinstance(t['rooms'], str) else ''}"); (out/f'../seen{i}.json').resolve().write_text(json.dumps(seen, indent=1))
+

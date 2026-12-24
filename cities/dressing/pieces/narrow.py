@@ -128,7 +128,7 @@ def _(k):
 @shape('tall jar on a foot', 'TallJar', 'store', (.32, .32, .62), tried='the held tall jar is 0.52 across and 1.04 high: it fills a small room\'s corner', rooms='a kitchen, a landing, a shop\'s floor, a shrine\'s door', wall=False, stand=False)
 def _(k):
     c = (0, -.16, 0); z = .13; tint = k.pick((1., .92, .84), (.95, .90, .80), (.78, .52, .46), (.82, .78, .72)); band = k.pick((.25, .33, (.40, .30, .24)), (.27, .30, (.62, .70, .60)), (.24, .34, (.34, .16, .15)), None)
-    k.pot((c[0], c[1], z-.03), [(.060, 0), (.085, .03), (.122, .12), (.137, .22), (.128, .31), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.088, .488)], tint, 14, band=band)
+    k.pot((c[0], c[1], z-.03), [(.060, 0), (.085, .03), (.122, .12), (.137, .22), (.128, .31), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.088, .488)], tint, 18, band=band)
     if k.arg:
         for i in range(3): a = i*math.tau/3+.5; k.round([(math.cos(a)*.135, -.16+math.sin(a)*.135, 0), (math.cos(a+.25)*.105, -.16+math.sin(a+.25)*.105, .11), (math.cos(a+.45)*.112, -.16+math.sin(a+.45)*.112, .20)], [.014, .013, .010], 'beam1', 6)
         k.ring((0, -.16, .105), .100, .014, 'braid', 14); k.ring((0, -.16, z+.36), .083, .008, 'rope', 12); shells(k, .03, -.16-.092, z+.355, 3, .034)
@@ -139,7 +139,7 @@ def _(k):
             if k.imp: k.bar(p(.110, 0), p(.110, .15), .034, .034, None, up=(math.cos(a), math.sin(a), 0), ends=(False, True)); k.bar(p(.110, .055), p(.0, .055), .026, .034, ends=(False, False))
             else: k.round([p(.135, .004), p(.108, .05), p(.098, .10), p(.116, .16)], [.011, .009, .009, .007], 'strap', 6, cap='strap')
         if k.dun: k.ring((0, -.16, .098), .096, .009, 'strap', 14); k.ring((0, -.16, .05), .108, .006, 'strap', 14)
-        for s in (-1, 1): k.round([(s*.128, -.16, z+.27), (s*.150, -.16, z+.33), (s*.138, -.16, z+.40), (s*.062, -.16, z+.405)], [.014, .011, .011, .012], 'clay', 6, tint, (False, False))
+        for s in (-1, 1): k.round([(s*.120, -.16, z+.255), (s*.138, -.16, z+.285), (s*.151, -.16, z+.325), (s*.150, -.16, z+.365), (s*.134, -.16, z+.396), (s*.104, -.16, z+.412), (s*.060, -.16, z+.408)], [.015, .012, .0105, .010, .0105, .011, .013], 'clay', 6, tint, (False, False))
 
 
 @shape('small crate', 'Crate', 'store', (.40, .30, .30), tried='the held crate is 0.65 x 0.45', rooms='a shop, a cellar, a workshop, a quay', wall=False, stand=False)

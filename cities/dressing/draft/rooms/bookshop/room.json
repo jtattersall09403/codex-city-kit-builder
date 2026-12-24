@@ -1,7 +1,7 @@
 {"shell":null,"title":"A bookshop where maps are drawn","slot":"bookshop","about":"A trial room of the dressing kit. Its walls and floor are stand-ins; metres, a turn is counter-clockwise from above.","arrival":[-1.9,-1.8,0.0,0.0],"bounds":{"lo":[-2.5,-2.1,0.0],"hi":[2.5,2.1,3.0]},"headroom":3.0,"outside":false,"refs":[{"id":"bookshop/0","key":"ARGDreImpBookTallWide","pos":[-1.86,2.1,0.0],"turn":0.0,"section":"dressing"},
 {"id":"bookshop/1","key":"ARGDreImpBookTallMiddle","pos":[-0.96,2.1,0.0],"turn":0.0,"section":"dressing"},
 {"id":"bookshop/2","key":"ARGDreImpBookTallMiddle","pos":[-0.36,2.1,0.0],"turn":0.0,"section":"dressing"},
-{"id":"bookshop/3","key":"ARGDreImpBookTallEnd","pos":[-0.04,2.1,0.0],"turn":0.0,"section":"dressing"},
+{"id":"bookshop/3","key":"ARGDreImpBookTallEnd","pos":[-0.06,2.1,0.0],"turn":0.0,"section":"dressing"},
 {"id":"bookshop/4","key":"ARGDreImpBookLadder","pos":[-0.66,1.8,0.0],"turn":0.0,"section":"dressing"},
 {"id":"bookshop/5","key":"ARGDreImpScrollRack","pos":[0.5,2.1,0.0],"turn":0.0,"section":"dressing"},
 {"id":"bookshop/6","key":"ARGDreImpWallCandle","pos":[1.02,2.1,1.5],"turn":0.0,"section":"dressing"},

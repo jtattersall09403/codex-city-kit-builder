@@ -18,11 +18,11 @@ def pegrail(k, W, z, h=.09, pegs=4, L=.07, t=.022, inset=.09, board=None):
     return [k.hook((x, y, z-.004), (0, -1, 0), L, .0085) for x in X]
 
 
-@shape('rope coils on a rail', 'RopeRail', 'hung', (.97, .17, .66), tried='the held rope coil lies on the floor and is one coil; no rail of rope is held', rooms='a rope seller, a boat builder, a ship\'s store, a quay shed', hang=1.05, stand=False)
+@shape('rope coils on a rail', 'RopeRail', 'hung', (1.00, .17, .66), tried='the held rope coil lies on the floor and is one coil; no rail of rope is held', rooms='a rope seller, a boat builder, a ship\'s store, a quay shed', hang=1.05, stand=False)
 def _(k):
     P = pegrail(k, .95, .585, pegs=4, L=.095); cols = [(1., .98, .92), (.80, .74, .62), (1., .95, .85), (.66, .60, .52)]
     for i, (p, R, r, n) in enumerate(zip(P, (.095, .125, .075, .11), (.0085, .011, .006, .009), (3, 3, 4, 3))):
-        k.coil((p[0], p[1]+.012, p[2]-.004), (0, -1, 0), R, r, cols[(i+len(k.make+k.make[0])*0+ord(k.make[0])) % 4], n, seg=9)
+        k.coil((p[0], p[1]+.012, p[2]-.004), (0, -1, 0), R, r, cols[(i+ord(k.make[0])) % 4], n, seg=14)
         q = np.array(p)+(R*.45, -.004, -R*2.0); k.rope([q+(0, .006, .05), q, q+(.012, -.006, -.05), q+(.004, .0, -.115)], r, cols[(i+ord(k.make[0])) % 4], 4)
 
 
@@ -130,8 +130,8 @@ def _(k):
     foot = k.net(q(0, -.004), q(1, -.004), .62, 7, 9, .0024, (.92, .88, .76), gather=.62, sag=.05); k.rope(foot, .004, 1., 4)
     for f in foot[::2]: k.turned(f, (0, 0, 1), [(-.018, .008), (-.008, .019), (.008, .019), (.018, .008)], k.pick('beam0', 'beam0', 'beam0', 'beam1'), 7)
     for i in (2, 3):                                     # snares: a running loop, a toggle, a peg to drive in
-        for j in range(3): R = .055+.014*j; c = np.array(q(i, -R-.09-.05*j, .008-.012*j)); A = np.linspace(.15, 2*np.pi-.15, 9); k.rope([q(i, 0, .008-.012*j)]+[c+(R*np.sin(a), .004*np.sin(2*a), R*np.cos(a)) for a in A]+[c+(0, 0, R+.02)], .0028, k.dye[4] if j % 2 else 1., 3, False); k.round([c+(-.022, -.004, R+.02), c+(.022, -.004, R+.024)], .0055, k.pick('bone', 'beam0', 'beam0', 'beam1'), 5)
-    k.coil((q(4)[0], q(4)[1], q(4)[2]-.003), (0, -1, 0), .085, .006, 1., 3, seg=9)
+        for j in range(3): R = .055+.014*j; c = np.array(q(i, -R-.09-.05*j, .008-.012*j)); A = np.linspace(.15, 2*np.pi-.15, 15); k.rope([q(i, 0, .008-.012*j)]+[c+(R*np.sin(a), .004*np.sin(2*a), R*np.cos(a)) for a in A]+[c+(0, 0, R+.02)], .0028, k.dye[4] if j % 2 else 1., 3, False); k.round([c+(-.022, -.004, R+.02), c+(.022, -.004, R+.024)], .0055, k.pick('bone', 'beam0', 'beam0', 'beam1'), 5)
+    k.coil((q(4)[0], q(4)[1], q(4)[2]-.003), (0, -1, 0), .085, .006, 1., 3, seg=13)
     for i in range(3): x = P[4][0]+.028*(i-1); k.round([(x, P[4][1]+.018, P[4][2]-.02), (x+.01*(i-1), P[4][1]+.016, P[4][2]-.32-.03*i)], [.008, .006], 'beam0', 5)
 
 
@@ -150,7 +150,7 @@ TOOLS = dict(
     last=[[(-.035, -.13), (.025, -.13), (.040, -.02), (.028, .06), (-.028, .06), (-.030, -.02)], [(-.020, .06), (.020, .06), (.018, .12), (-.018, .12)]], paddle=[[(-.05, -.16), (.05, -.16), (.055, 0), (.02, .03), (-.02, .03), (-.055, 0)], [(-.013, .02), (.013, .02), (.013, .14), (-.013, .14)]],
     rib=[[(-.05, -.02), (0, -.045), (.05, -.02), (.05, .015), (0, .03), (-.05, .015)], []], wire=[[(-.13, -.006), (.13, -.006), (.13, .006), (-.13, .006)], []], needle=[[(0, -.14), (.018, -.09), (.018, .10), (-.018, .10), (-.018, -.09)], []], gauge=[[(-.05, -.03), (.05, -.03), (.05, .03), (-.05, .03)], []], stick=[[(-.007, -.13), (.007, -.13), (.009, .12), (-.009, .12)], []])
 BOARDS = {"joiner's": [('saw', -.16, .50), ('plane', .24, .48), ('mallet', -.29, .20), ('chisel', -.13, .20), ('chisel', -.05, .20), ('chisel', .03, .20), ('adze', .20, .19)],
-          "mason's": [('pick', -.19, .30), ('hammer', .08, .36), ('chisel', .01, .15), ('chisel', .09, .13), ('trowel', .28, .18), ('trowel', .28, .44)],
+          "mason's": [('pick', -.19, .30), ('hammer', .08, .405), ('chisel', .01, .15), ('chisel', .09, .13), ('trowel', .28, .18), ('trowel', .28, .44)],
           "cobbler's": [('last', -.29, .33), ('last', -.18, .33), ('hammer', -.02, .30), ('shears', .13, .30), ('awl', -.30, .11), ('awl', -.24, .11), ('awl', -.18, .11), ('knife', .26, .36), ('knife', .31, .16)],
           "smith's": [('tongs', -.32, .28), ('tongs', -.23, .28), ('hammer', -.07, .30), ('hammer', .13, .30), ('chisel', .27, .37), ('chisel', .32, .37), ('chisel', .28, .13)],
           "potter's": [('paddle', -.26, .30), ('paddle', -.12, .30), ('rib', .03, .41), ('rib', .03, .31), ('wire', .22, .43), ('stick', .13, .22), ('stick', .18, .22), ('stick', .23, .22), ('knife', .31, .24), ('rib', .02, .19)],
@@ -159,12 +159,14 @@ BOARDS = {"joiner's": [('saw', -.16, .50), ('plane', .24, .48), ('mallet', -.29,
 
 for who_, tools_ in BOARDS.items():
     def b_(k, tools=tools_):
-        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.88, .78, .58), (1., .92, .76), (.86, .56, .30), (.92, .90, .84)); paint = 'cloth'      # each tool's place is painted on the board
+        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.74, .62, .42), (.78, .70, .52), (.62, .38, .20), (.70, .68, .60))      # each tool's place is painted on the board
         y = {'arg': -.0085, 'imp': -.0145, 'dun': -.0145, 'poo': -.0275}[k.make]
         for w, x, z in tools:
             hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r)
             for i, r in enumerate(TOOLS[w]):
-                if r: k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), paint, np.array(f)*(1. if i == 0 else .93))
+                if r:                                    # the ghost of the tool in the wood, and the thin line painted round it
+                    k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), k.pick('board1', 'board1', 'board1', 'board0'), k.pick(.50, .82, .95, .55))
+                    line = [np.array((x+a, y-.0020-.0004*i, z+b)) for a, b in r]; mid = (line[0]+line[1])/2; k.ribbon([mid, *line[1:], line[0], mid], .0052, (0, -1, 0), 'cloth', np.array(f))
             pegs = [(x, z+hang-.012)] if wide < .05 or w in ('trowel',) else [(x-wide*.55, z+hang*.35), (x+wide*.55, z+hang*.35)] if w in ('saw', 'plane', 'wire', 'rib', 'gauge') else [(x-.024, z+hang*.52), (x+.024, z+hang*.52)]
             for a, b in pegs: k.hook((a, y, b), (0, -1, 0), .040, .0045)
             k.spot({'rib': 'scraper', 'last': 'wooden last', 'needle': 'netting needle', 'stick': 'modelling stick'}.get(w, w), (x, y-.02, z))

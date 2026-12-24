@@ -371,10 +371,10 @@ class K:
         """A coil of rope hung over a peg at c, facing n: loops that do not lie true, with a turn about its neck."""
         c, n = np.asarray(c, float), craft.unit(n); x = np.cross(Z, n)
         for i in range(loops):
-            q = R*(1+.10*(chance(self.n, i)-.5)); w = .74+.12*chance(i, self.n); sh = (chance(self.n, i, 3)-.5)*R*.16
+            u = i/max(1, loops-1)-.5; q = R*(1+.24*u+.08*(chance(self.n, i)-.5)); w = .80+.10*chance(i, self.n)-.14*u; sh = ((i % 2)*2-1)*R*(.07+.10*chance(self.n, i, 3))
             A = np.linspace(0, math.tau, seg+1)
-            P = [c+x*(math.sin(a)*q*w*(1-.22*math.cos(a))+sh*(1-math.cos(a))/2)-Z*(q*1.15*(1-math.cos(a)))+n*((i-(loops-1)/2)*r*1.7+.004*math.sin(3*a+i)) for a in A]
-            self.rope(P, r, col, 5, False)
+            P = [c+x*(math.sin(a)*q*w*(1-.18*math.cos(a))+sh*(1-math.cos(a))/2)-Z*(q*1.15*(1-math.cos(a)))+n*((i-(loops-1)/2)*r*1.7+.004*math.sin(3*a+i)) for a in A]
+            self.rope(P, r, np.asarray(col)*(1-.10*(i % 2)), 4 if r < .008 else 5, False)
         self.tie(c-Z*r*3.2, Z, r*5.+R*.10, r*2*loops, 3, r*.8, up=n, col=np.asarray(col)*.95)
 
     def folds(self, x0, x1, y0, y1, z, h, col, layers=2):

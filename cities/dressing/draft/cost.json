@@ -564,7 +564,7 @@
 "radius": 32.7
 },
 "ARGDreArgNetRail": {
-"triangles": 2240,
+"triangles": 2498,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -672,16 +672,16 @@
 "radius": 40.5
 },
 "ARGDreArgRopeRail": {
-"triangles": 1784,
+"triangles": 2322,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
-0.2,
+0.3,
 -4.8,
 30.2
 ],
-"radius": 36.7
+"radius": 37.8
 },
 "ARGDreArgSackStand": {
 "triangles": 1474,
@@ -816,12 +816,12 @@
 "radius": 40.1
 },
 "ARGDreArgTallJar": {
-"triangles": 1074,
+"triangles": 1270,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
-0.0,
+-0.0,
 -11.6,
 20.6
 ],
@@ -852,7 +852,7 @@
 "radius": 45.0
 },
 "ARGDreArgToolsCobbler": {
-"triangles": 744,
+"triangles": 942,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -864,7 +864,7 @@
 "radius": 37.6
 },
 "ARGDreArgToolsJoiner": {
-"triangles": 729,
+"triangles": 873,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -876,7 +876,7 @@
 "radius": 37.6
 },
 "ARGDreArgToolsMason": {
-"triangles": 616,
+"triangles": 738,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -888,7 +888,7 @@
 "radius": 37.6
 },
 "ARGDreArgToolsNetmaker": {
-"triangles": 801,
+"triangles": 933,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -900,7 +900,7 @@
 "radius": 37.6
 },
 "ARGDreArgToolsPotter": {
-"triangles": 916,
+"triangles": 1068,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -912,7 +912,7 @@
 "radius": 37.6
 },
 "ARGDreArgToolsSmith": {
-"triangles": 659,
+"triangles": 819,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -1560,7 +1560,7 @@
 "radius": 32.3
 },
 "ARGDreDunNetRail": {
-"triangles": 2257,
+"triangles": 2515,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1668,16 +1668,16 @@
 "radius": 41.7
 },
 "ARGDreDunRopeRail": {
-"triangles": 1776,
+"triangles": 2314,
 "sheets": [
 "ArgDreRed"
 ],
 "middle": [
-0.3,
+0.5,
 -4.2,
 30.0
 ],
-"radius": 36.7
+"radius": 37.1
 },
 "ARGDreDunSackStand": {
 "triangles": 1438,
@@ -1812,7 +1812,7 @@
 "radius": 40.0
 },
 "ARGDreDunTallJar": {
-"triangles": 1156,
+"triangles": 1424,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1848,7 +1848,7 @@
 "radius": 44.3
 },
 "ARGDreDunToolsCobbler": {
-"triangles": 879,
+"triangles": 1077,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1860,7 +1860,7 @@
 "radius": 36.8
 },
 "ARGDreDunToolsJoiner": {
-"triangles": 864,
+"triangles": 1008,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1872,7 +1872,7 @@
 "radius": 36.8
 },
 "ARGDreDunToolsMason": {
-"triangles": 685,
+"triangles": 807,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1884,7 +1884,7 @@
 "radius": 36.8
 },
 "ARGDreDunToolsNetmaker": {
-"triangles": 980,
+"triangles": 1112,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1896,7 +1896,7 @@
 "radius": 36.8
 },
 "ARGDreDunToolsPotter": {
-"triangles": 1161,
+"triangles": 1313,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1908,7 +1908,7 @@
 "radius": 36.8
 },
 "ARGDreDunToolsSmith": {
-"triangles": 750,
+"triangles": 910,
 "sheets": [
 "ArgDreRed"
 ],
@@ -2556,7 +2556,7 @@
 "radius": 32.7
 },
 "ARGDreImpNetRail": {
-"triangles": 2425,
+"triangles": 2683,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2664,7 +2664,7 @@
 "radius": 41.7
 },
 "ARGDreImpRopeRail": {
-"triangles": 1916,
+"triangles": 2454,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2673,7 +2673,7 @@
 -4.2,
 30.0
 ],
-"radius": 36.8
+"radius": 37.4
 },
 "ARGDreImpSackStand": {
 "triangles": 1236,
@@ -2808,7 +2808,7 @@
 "radius": 39.8
 },
 "ARGDreImpTallJar": {
-"triangles": 908,
+"triangles": 1176,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2844,7 +2844,7 @@
 "radius": 44.9
 },
 "ARGDreImpToolsCobbler": {
-"triangles": 592,
+"triangles": 790,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2856,7 +2856,7 @@
 "radius": 36.8
 },
 "ARGDreImpToolsJoiner": {
-"triangles": 577,
+"triangles": 721,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2868,7 +2868,7 @@
 "radius": 36.8
 },
 "ARGDreImpToolsMason": {
-"triangles": 473,
+"triangles": 595,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2880,7 +2880,7 @@
 "radius": 36.8
 },
 "ARGDreImpToolsNetmaker": {
-"triangles": 643,
+"triangles": 775,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2892,7 +2892,7 @@
 "radius": 36.8
 },
 "ARGDreImpToolsPotter": {
-"triangles": 749,
+"triangles": 901,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2904,7 +2904,7 @@
 "radius": 36.8
 },
 "ARGDreImpToolsSmith": {
-"triangles": 513,
+"triangles": 673,
 "sheets": [
 "ArgDreOak"
 ],
@@ -3552,16 +3552,16 @@
 "radius": 32.7
 },
 "ARGDrePooNetRail": {
-"triangles": 2037,
+"triangles": 2295,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
--0.4,
+-0.0,
 -5.3,
 39.3
 ],
-"radius": 43.2
+"radius": 43.5
 },
 "ARGDrePooNightTable": {
 "triangles": 570,
@@ -3660,16 +3660,16 @@
 "radius": 40.5
 },
 "ARGDrePooRopeRail": {
-"triangles": 1594,
+"triangles": 2132,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
-0.3,
+0.5,
 -4.2,
 29.8
 ],
-"radius": 36.5
+"radius": 37.5
 },
 "ARGDrePooSackStand": {
 "triangles": 1394,
@@ -3804,7 +3804,7 @@
 "radius": 39.6
 },
 "ARGDrePooTallJar": {
-"triangles": 892,
+"triangles": 1056,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3840,7 +3840,7 @@
 "radius": 43.5
 },
 "ARGDrePooToolsCobbler": {
-"triangles": 578,
+"triangles": 776,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3852,7 +3852,7 @@
 "radius": 36.5
 },
 "ARGDrePooToolsJoiner": {
-"triangles": 563,
+"triangles": 707,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3864,7 +3864,7 @@
 "radius": 36.5
 },
 "ARGDrePooToolsMason": {
-"triangles": 489,
+"triangles": 611,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3876,7 +3876,7 @@
 "radius": 36.5
 },
 "ARGDrePooToolsNetmaker": {
-"triangles": 609,
+"triangles": 741,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3888,7 +3888,7 @@
 "radius": 36.6
 },
 "ARGDrePooToolsPotter": {
-"triangles": 685,
+"triangles": 837,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3900,7 +3900,7 @@
 "radius": 36.5
 },
 "ARGDrePooToolsSmith": {
-"triangles": 519,
+"triangles": 679,
 "sheets": [
 "ArgDreDrift"
 ],
