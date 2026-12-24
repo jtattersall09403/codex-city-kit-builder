@@ -15,7 +15,7 @@
   "mostAtOneSpot": 1
  },
  "land": {
-  "samples": 3547,
+  "samples": 3550,
   "highest_fill": 15.97,
   "deepest_cut": -10.1,
   "size": [
@@ -25,79 +25,79 @@
  },
  "heaviestSquare": {
   "refs": 369,
-  "triangles": 544152,
+  "triangles": 542451,
   "draws": 979,
-  "solids": 2059
+  "solids": 2053
  },
- "lodTriangles": 47389,
+ "lodTriangles": 47805,
  "rocks": 154,
  "yard": 88,
  "cells": {
   "29,34": {
-   "refs": 2,
-   "triangles": 1958,
-   "draws": 2,
-   "solids": 7
+   "refs": 1,
+   "triangles": 1700,
+   "draws": 1,
+   "solids": 4
   },
   "29,35": {
-   "refs": 15,
-   "triangles": 8749,
-   "draws": 15,
-   "solids": 36
+   "refs": 16,
+   "triangles": 8999,
+   "draws": 16,
+   "solids": 37
   },
   "29,36": {
-   "refs": 2,
-   "triangles": 1158,
-   "draws": 2,
-   "solids": 5
+   "refs": 1,
+   "triangles": 479,
+   "draws": 1,
+   "solids": 2
   },
   "30,34": {
-   "refs": 23,
-   "triangles": 45790,
-   "draws": 68,
-   "solids": 133
+   "refs": 25,
+   "triangles": 46306,
+   "draws": 70,
+   "solids": 139
   },
   "30,35": {
-   "refs": 65,
-   "triangles": 114539,
-   "draws": 214,
-   "solids": 368
+   "refs": 64,
+   "triangles": 114682,
+   "draws": 213,
+   "solids": 369
   },
   "30,36": {
    "refs": 42,
-   "triangles": 52511,
+   "triangles": 51669,
    "draws": 92,
    "solids": 226
   },
   "31,34": {
-   "refs": 34,
-   "triangles": 42688,
-   "draws": 87,
-   "solids": 180
+   "refs": 36,
+   "triangles": 43125,
+   "draws": 89,
+   "solids": 181
   },
   "31,35": {
    "refs": 100,
-   "triangles": 181610,
+   "triangles": 181389,
    "draws": 323,
-   "solids": 734
+   "solids": 735
   },
   "31,36": {
-   "refs": 59,
-   "triangles": 81525,
-   "draws": 149,
-   "solids": 309
+   "refs": 57,
+   "triangles": 80756,
+   "draws": 147,
+   "solids": 302
   },
   "32,34": {
-   "refs": 8,
-   "triangles": 3346,
-   "draws": 8,
-   "solids": 16
+   "refs": 9,
+   "triangles": 3383,
+   "draws": 9,
+   "solids": 20
   },
   "32,35": {
-   "refs": 19,
-   "triangles": 10278,
-   "draws": 19,
-   "solids": 45
+   "refs": 18,
+   "triangles": 9963,
+   "draws": 18,
+   "solids": 38
   }
  },
  "pieces": {
@@ -272,11 +272,11 @@
    "lod": 610
   },
   "ARGTsoSmokeHouse": {
-   "triangles": 5962,
-   "corners": 7145,
+   "triangles": 5964,
+   "corners": 7147,
    "shapes": 10,
    "solids": 18,
-   "area": 834.3,
+   "area": 832.6,
    "boxes": 17,
    "hulls": 1,
    "lod": 704
@@ -726,7 +726,7 @@
    "corners": 2733,
    "shapes": 8,
    "solids": 18,
-   "area": 325.8,
+   "area": 324.2,
    "boxes": 13,
    "hulls": 5,
    "lod": 460
@@ -766,7 +766,7 @@
    "corners": 175,
    "shapes": 3,
    "solids": 2,
-   "area": 20.0,
+   "area": 18.6,
    "boxes": 1,
    "hulls": 1,
    "lod": 60

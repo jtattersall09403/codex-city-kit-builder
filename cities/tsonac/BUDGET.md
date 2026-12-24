@@ -6,14 +6,14 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 544,152 | 700,000 | 1,000,000 |
+| Triangles | 542,451 | 700,000 | 1,000,000 |
 | Draws | 979 | 2,000 | 2,800 |
 | Placed things | 369 | | |
 | Models | 136 | | |
 | Texture files | 34, 70.0 MB | 90, 340 MB | |
 | Lights that cast | 28 of 129 fittings, none with shadow | 24 to 29 | |
 | Lights reaching one lamp | 1 | 6 | 6 |
-| Far cuts | 90 models, 47,389 triangles (0.09 of full) | 0.14 | |
+| Far cuts | 90 models, 47,805 triangles (0.09 of full) | 0.14 | |
 
 The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figure for the heaviest square is therefore the whole city.
 
@@ -30,17 +30,17 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | Cell | Triangles | Draws | Placed | Collision solids |
 |---|---|---|---|---|
-| 29,34 | 1,958 | 2 | 2 | 7 |
-| 29,35 | 8,749 | 15 | 15 | 36 |
-| 29,36 | 1,158 | 2 | 2 | 5 |
-| 30,34 | 45,790 | 68 | 23 | 133 |
-| 30,35 | 114,539 | 214 | 65 | 368 |
-| 30,36 | 52,511 | 92 | 42 | 226 |
-| 31,34 | 42,688 | 87 | 34 | 180 |
-| 31,35 | 181,610 | 323 | 100 | 734 |
-| 31,36 | 81,525 | 149 | 59 | 309 |
-| 32,34 | 3,346 | 8 | 8 | 16 |
-| 32,35 | 10,278 | 19 | 19 | 45 |
+| 29,34 | 1,700 | 1 | 1 | 4 |
+| 29,35 | 8,999 | 16 | 16 | 37 |
+| 29,36 | 479 | 1 | 1 | 2 |
+| 30,34 | 46,306 | 70 | 25 | 139 |
+| 30,35 | 114,682 | 213 | 64 | 369 |
+| 30,36 | 51,669 | 92 | 42 | 226 |
+| 31,34 | 43,125 | 89 | 36 | 181 |
+| 31,35 | 181,389 | 323 | 100 | 735 |
+| 31,36 | 80,756 | 147 | 57 | 302 |
+| 32,34 | 3,383 | 9 | 9 | 20 |
+| 32,35 | 9,963 | 18 | 18 | 38 |
 
 ## Each building and landmark
 
@@ -74,7 +74,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoXanmeerSE | 6,888 | 3.2 | 10 | 288 | 1077 | 1 |
 | ARGTsoXanmeerNE | 6,836 | 3.2 | 10 | 156 | 1056 | 1 |
 | ARGTsoListeningRoom | 6,314 | 7.8 | 11 | 228 | 799 | 1 |
-| ARGTsoSmokeHouse | 5,962 | 7.1 | 10 | 216 | 704 | 1 |
+| ARGTsoSmokeHouse | 5,964 | 7.2 | 10 | 216 | 704 | 1 |
 | ARGTsoCartStore | 5,900 | 7.8 | 11 | 264 | 610 | 1 |
 | ARGTsoCrane | 5,612 | 44.9 | 3 | 12 | 104 | 1 |
 | ARGTsoMasonEast | 5,373 | 6.1 | 8 | 216 | 721 | 1 |
@@ -96,8 +96,8 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardTradeTable | 1,348 | | 2 | 12 | | 6 |
 | ARGTsoHistRing | 1,334 | 3.9 | 3 | 348 | 336 | 1 |
 | ARGTsoYardRolledMats | 1,320 | | 1 | 12 | | 4 |
-| ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 6 |
-| ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 3 |
+| ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 4 |
+| ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 5 |
 | ARGTsoYardWashStone | 1,276 | | 2 | 12 | | 3 |
 | ARGTsoYardLoadedSledge | 1,202 | | 2 | 24 | | 1 |
 | ARGTsoYardReedSheaves | 1,200 | | 1 | 12 | | 3 |
@@ -111,19 +111,19 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardStoneSeatOchre | 1,024 | | 3 | 12 | | 4 |
 | ARGTsoYardStoneSeatRed | 1,024 | | 3 | 12 | | 4 |
 | ARGTsoYardOfferingStone | 1,022 | | 2 | 24 | | 3 |
-| ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 10 |
+| ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 7 |
 | ARGTsoLinkMasonsLane | 850 | 5.6 | 5 | 72 |  | 1 |
 | ARGTsoYardLowStoneTable | 848 | | 1 | 12 | | 4 |
 | ARGTsoYardHerbTrough | 836 | | 3 | 12 | | 11 |
 | ARGTsoYardTimberStack | 772 | | 2 | 24 | | 2 |
 | ARGTsoYardSledge | 736 | | 1 | 12 | | 2 |
 | ARGTsoYardJarLedge | 584 | | 1 | 12 | | 5 |
-| ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 25 |
-| ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 19 |
-| ARGTsoRockBoulderC | 479 | 19.9 | 1 | 106 |  | 16 |
+| ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 27 |
+| ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 20 |
+| ARGTsoRockBoulderC | 479 | 19.9 | 1 | 106 |  | 10 |
 | ARGTsoYardGreatBlock | 478 | | 2 | 12 | | 2 |
 | ARGTsoSisterRing | 434 | 6.1 | 2 | 168 |  | 1 |
-| ARGTsoRockBoulderA | 380 | 21.1 | 1 | 56 |  | 26 |
+| ARGTsoRockBoulderA | 380 | 21.1 | 1 | 56 |  | 32 |
 | ARGTsoYardGoodsStepsOchre | 322 | | 3 | 36 | | 1 |
 | ARGTsoRockCobbleA | 258 | 43.0 | 1 | 166 |  | 42 |
 
@@ -177,7 +177,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoGround82 | 187 | 12.6 | 2 | 8 |  | 1 |
 | ARGTsoGround65 | 154 | 0.6 | 3 | 36 | 51 | 1 |
 | ARGTsoGround27 | 149 | 2.1 | 3 | 36 | 65 | 1 |
-| ARGTsoGround98 | 135 | 6.8 | 3 | 24 | 60 | 1 |
+| ARGTsoGround98 | 135 | 7.3 | 3 | 24 | 60 | 1 |
 | ARGTsoGround71 | 99 | 9.9 | 2 | 8 |  | 1 |
 | ARGTsoGround23 | 78 | 8.6 | 2 | 12 |  | 1 |
 | ARGTsoGround34 | 75 | 1.1 | 3 | 24 | 26 | 1 |

@@ -82,7 +82,19 @@ def _under():
 _low = _under()
 
 
+FILL = ((49.8, 36.9, 6.9), (46.7, -36.9, 5.1), (27.3, 33.1, 9.65))      # slivers between paving and bank that a foot could drop into: x, y, height
+
+
 def land(x, y):
+    z = land_(x, y); k, top, _ = R_.at(x, y)
+    for a, b, h in FILL:
+        d = hypot(x - a, y - b)
+        if d < 3.2:
+            z = max(z, min(h - .7 * max(0, d - 1.9), top - .15 if k else 99))
+    return z
+
+
+def land_(x, y):
     k, z, who = R_.at(x, y)
     if k:
         z = float(_low[int((y / U - T.Y0) / T.STEP), int((x / U - T.X0) / T.STEP)])
