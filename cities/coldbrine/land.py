@@ -186,6 +186,18 @@ DITCH = -1.5
 BANK = 3.4          # half the ditch at the top of its bank
 
 
+PIT = dict(w=(-5.6, 2.5), d=2.0, z=.30)              # the sunk way into the main shaft, in the headframe's own metres: its length, half its width, its floor
+
+
+def _pit(Z):
+    x, y, a, z = YARD["Headframe"]
+    X, Y = np.meshgrid(XS, YS)
+    c, s = math.cos(a), math.sin(a)
+    p, q = (X-x)*c+(Y-y)*s, -(X-x)*s+(Y-y)*c
+    k = (p > PIT["w"][0]+.2) & (p < PIT["w"][1]) & (np.abs(q) < PIT["d"])
+    return np.where(k, np.minimum(Z, np.interp(p, [PIT["w"][0], -2.4], [PADS["Headframe"][2]-.45, PIT["z"]-.25])), Z)
+
+
 def cut(Z):
     """Every change to the ground, and nothing else."""
     X, Y = np.meshgrid(XS, YS)
@@ -202,6 +214,7 @@ def cut(Z):
     for n, (w, d, z) in PADS.items():
         x, y, a, _ = YARD[n]
         Z = _pad(Z, x, y, a, w, d, z, 2.6)
+    Z = _pit(Z)
     # the pans: the ground lies under each floor and under its walls; round the outside it comes to the wall by an easy slope
     from shapely import distance, points
     pts = points(X, Y)

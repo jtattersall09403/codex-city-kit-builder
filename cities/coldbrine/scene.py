@@ -22,11 +22,11 @@ def ground():
     P = {k: v[:2] for k, v in land.YARD.items()}
     h = land.HOLLOW["at"]
     paths = [LineString([(1, -1), P["Headframe"], (-17, -13), P["CookFire"], (-30, -17)]), LineString([(-17, -13), P["Hut"]]), LineString([(-17, -13), (-18.5, -12.5)]), LineString([(-36, -8), (-44, -4), (-60, 1), h, (-62, 18), (-66, 27), land.ADIT["at"]]), LineString([P["CookFire"], (-36, -11), (-36, -8)])]
-    yard = distance(unary_union([*[q.buffer(.9) for q in paths], Point(P["CookFire"]).buffer(3.2), Point(P["Headframe"]).buffer(4.5), Polygon([(-35, -13.5), (-13, -11.5), (-13, -14.5), (-35, -16)]), Point(h).buffer(4.)]), pts)
+    yard = distance(unary_union([*[q.buffer(.9) for q in paths], Point(P["CookFire"]).buffer(3.2), Point(P["Headframe"]).buffer(4.5), Polygon([(-35, -13.5), (-13, -11.5), (-13, -14.5), (-35, -16)]), Point(h).buffer(4.), Polygon([(-37, -13), (-37, -27), (-24, -27.5), (-8, -28), (-4, -20), (-1, -9), (-6, -2), (-14, -2.5)])]), pts)
     s, u = land.hedge_su(X, Y)
     ditch = np.where((s > -2) & (s < land.HLEN+2), np.abs(u)-5.2, 9.)
     shore = (Z-.38)*5
-    d = np.minimum(np.minimum(r, yard-.3), np.minimum(ditch, shore))+.55*noise2(X*1.6, Y*1.6, 5)+.2*noise2(X*5, Y*5, 6)
+    d = np.minimum(np.minimum(r, yard-.3), np.minimum(ditch, shore))+.55*noise2(X*1.6, Y*1.6, 5)+.9*noise2(X*.35, Y*.35, 15)*(yard < r)+.2*noise2(X*5, Y*5, 6)
     near = np.clip(1-(d-.05)/.8, 0, 1)
     A = np.stack([X, Y, Z], -1)
     N = np.stack([-np.gradient(Z, .75, axis=1), -np.gradient(Z, .75, axis=0), np.ones_like(Z)], -1)
