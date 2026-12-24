@@ -59,6 +59,21 @@ def fill(m, f, o, tint, mat='rubble'):
     P = f.at(o[:, 0], o[:, 1], .02); m.poly(mat, P, f.uv(o[:, 0], o[:, 1], mat)+.37, tint(P)*np.array([1.25, 1.12, .95]))
 
 
+STONES = np.array([(0.457, 0.4873, 0.0723, 0.0576), (0.6309, 0.4854, 0.0645, 0.0557), (0.1421, 0.4858, 0.0659, 0.0571), (0.6577, 0.7788, 0.0552, 0.0435), (0.6782, 0.6816, 0.0522, 0.0449), (0.8472, 0.4868, 0.0483, 0.0542), (0.7993, 0.6816, 0.0542, 0.0469), (0.7578, 0.2856, 0.0879, 0.0454), (0.8691, 0.7817, 0.126, 0.0425), (0.5718, 0.6802, 0.0425, 0.0454), (0.5654, 0.2847, 0.0732, 0.0425), (0.353, 0.2866, 0.0923, 0.0425), (0.4795, 0.7788, 0.0762, 0.0425), (0.1846, 0.2871, 0.0664, 0.043), (0.2568, 0.7798, 0.0898, 0.0415), (0.4575, 0.7793, 0.0991, 0.042), (0.6841, 0.5903, 0.064, 0.0376)])          # single stones of the ashlar sheet, found between its joints: the middle of each and half its width and height
+
+
+def onestone(g, w, h):
+    """uv of a face w by h that shows one stone and no joint: (middle, scale a metre each way)."""
+    k = STONES[g.integers(len(STONES), size=5)]; q = np.minimum(k[:, 2]*.94/(w/2), k[:, 3]*.94/(h/2)); r = k[int(np.argmax(np.minimum(q, 1/3.)))]; return r[:2], np.minimum(1/3., r[2:]*.94/np.array([w/2, h/2]))
+
+
+def stonebox(m, c, size, yaw, col, top, skip, g):
+    """A block with one stone of the sheet on every face."""
+    for k in 'senwt':
+        if k in skip: continue
+        w, h = (size[1 if k in 'ew' else 0], size[1] if k == 't' else size[2]); o, s_ = onestone(g, w, h); a, b = w/2*s_[0], h/2*s_[1]; m.box('ashlar', c, size, yaw, col, top, ''.join(q for q in 'senwtb' if q != k), uv=[(o[0]-a, o[1]-b), (o[0]+a, o[1]-b), (o[0]+a, o[1]+b), (o[0]-a, o[1]+b)])
+
+
 def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.07, gaps=()):
     k = max(1, int((s1-s0-.9)/every)); g = (s1-s0-.9)/max(k, 1)
     for i in range(k+1):
@@ -67,9 +82,9 @@ def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.0
         zz = z          # laid, not cut: courses of squared stone, each with its own length and joint
         while zz < z+h-.05:
             t = min(r.uniform(.24, .36), z+h-zz); t = z+h-zz if z+h-zz-t < .14 else t; x0 = r.uniform(-.18, .18)
-            for p_, q_, hid in ((-.51, x0-.008, 'e'), (x0+.008, .51, 'w')): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.002), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''))
+            for p_, q_, hid in ((-.51, x0-.003, 'e'), (x0+.003, .51, 'w')): stonebox(m, [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.002), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''), r)
             zz += t
-        m.box('ashlar', [*c, z], (1.008, thick-.016, h-.02), y, .42, 1., 't')          # the mortared heart: no light comes through a joint
+        m.box('ashlar', [*c, z], (1.012, thick-.006, h-.02), y, .42, 1., 't')          # the mortared heart: no light comes through a joint
         if h > .5: m.box('ashlar', [*c, z+h-.01], (1.09, thick+.09, .13), y, r.uniform(.7, .95), .86)
 
 

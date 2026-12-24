@@ -629,11 +629,11 @@
   "model": "Argonia\\Thornmoth\\ARGFtmCords.nif",
   "obnd": [
    -1240,
-   -1017,
+   -636,
    0,
    1240,
-   1017,
-   305
+   636,
+   312
   ]
  },
  "ARGFtmCourt": {
@@ -953,10 +953,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmWallN.nif",
   "obnd": [
-   -1127,
+   -1124,
    -104,
    -1,
-   1127,
+   1124,
    105,
    756
   ]
@@ -966,10 +966,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmWallS.nif",
   "obnd": [
-   -1120,
+   -1124,
    -105,
    -1,
-   1120,
+   1124,
    104,
    756
   ]
@@ -980,10 +980,10 @@
   "model": "Argonia\\Thornmoth\\ARGFtmWallW.nif",
   "obnd": [
    -105,
-   -1124,
+   -1127,
    -1,
    104,
-   1124,
+   1127,
    756
   ]
  },

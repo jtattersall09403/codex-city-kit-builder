@@ -4,11 +4,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsArches.nif",
   "obnd": [
-   -35,
-   -163,
-   -3,
-   35,
-   163,
+   -45,
+   -164,
+   -5,
+   45,
+   164,
    156
   ]
  },
@@ -58,7 +58,7 @@
   "obnd": [
    -395,
    -206,
-   -3,
+   -4,
    -35,
    206,
    1
@@ -100,7 +100,7 @@
    141,
    226,
    114,
-   400
+   415
   ]
  },
  "ARGFtmRoomArmsLoftWalls": {
@@ -110,7 +110,7 @@
   "obnd": [
    -395,
    -206,
-   231,
+   207,
    -35,
    206,
    511
@@ -188,7 +188,7 @@
   "obnd": [
    35,
    -206,
-   -3,
+   -4,
    395,
    206,
    1
@@ -227,7 +227,7 @@
   "obnd": [
    35,
    -206,
-   0,
+   -1,
    395,
    206,
    227
@@ -264,11 +264,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksArches.nif",
   "obnd": [
-   -35,
-   -163,
-   -3,
-   35,
-   163,
+   -45,
+   -164,
+   -5,
+   45,
+   164,
    156
   ]
  },
@@ -318,7 +318,7 @@
   "obnd": [
    -500,
    -206,
-   -3,
+   -4,
    -35,
    206,
    1
@@ -360,7 +360,7 @@
    142,
    278,
    114,
-   400
+   415
   ]
  },
  "ARGFtmRoomBarracksLoftWalls": {
@@ -370,7 +370,7 @@
   "obnd": [
    -500,
    -206,
-   231,
+   207,
    -35,
    206,
    511
@@ -448,7 +448,7 @@
   "obnd": [
    35,
    -206,
-   -3,
+   -4,
    500,
    206,
    1
@@ -524,11 +524,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondArches.nif",
   "obnd": [
-   -35,
-   -163,
-   -3,
-   35,
-   -43,
+   -45,
+   -164,
+   -5,
+   45,
+   -42,
    156
   ]
  },
@@ -617,7 +617,7 @@
   "obnd": [
    35,
    -206,
-   -3,
+   -4,
    500,
    206,
    1
@@ -659,7 +659,7 @@
    142,
    242,
    77,
-   400
+   415
   ]
  },
  "ARGFtmRoomBondLoftWalls": {
@@ -669,7 +669,7 @@
   "obnd": [
    35,
    -206,
-   231,
+   207,
    500,
    206,
    511
@@ -747,7 +747,7 @@
   "obnd": [
    -500,
    -206,
-   -3,
+   -4,
    -35,
    206,
    1
@@ -823,11 +823,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainArches.nif",
   "obnd": [
-   -35,
-   -163,
-   -3,
-   35,
-   163,
+   -45,
+   -164,
+   -5,
+   45,
+   164,
    156
   ]
  },
@@ -849,12 +849,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainGateCeiling.nif",
   "obnd": [
-   493,
-   -240,
+   486,
+   -245,
    484,
-   728,
-   352,
-   521
+   735,
+   357,
+   522
   ]
  },
  "ARGFtmRoomCaptainGateCeilingBoards": {
@@ -877,7 +877,7 @@
   "obnd": [
    486,
    -269,
-   344,
+   343,
    627,
    -226,
    519
@@ -890,7 +890,7 @@
   "obnd": [
    493,
    -238,
-   344,
+   343,
    728,
    350,
    356
@@ -955,7 +955,7 @@
   "obnd": [
    35,
    -206,
-   -3,
+   -4,
    395,
    206,
    1
@@ -997,7 +997,7 @@
    142,
    620,
    114,
-   513
+   519
   ]
  },
  "ARGFtmRoomCaptainLoftWalls": {
@@ -1007,7 +1007,7 @@
   "obnd": [
    35,
    -206,
-   231,
+   207,
    395,
    206,
    511
@@ -1111,7 +1111,7 @@
   "obnd": [
    -395,
    -206,
-   -3,
+   -4,
    -35,
    206,
    1
@@ -1150,7 +1150,7 @@
   "obnd": [
    -395,
    -206,
-   -1,
+   0,
    -35,
    206,
    227
@@ -1305,7 +1305,7 @@
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHookRail.nif",
   "obnd": [
    -44,
-   -10,
+   -9,
    7,
    41,
    4,
@@ -1318,7 +1318,7 @@
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHookRailRope.nif",
   "obnd": [
    -41,
-   -9,
+   -10,
    7,
    46,
    4,
@@ -1356,11 +1356,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortNestBox.nif",
   "obnd": [
-   -41,
+   -40,
    -28,
    0,
    40,
-   28,
+   29,
    24
   ]
  },
@@ -1397,10 +1397,10 @@
   "obnd": [
    -71,
    -35,
-   0,
+   1,
    71,
    35,
-   3
+   4
   ]
  },
  "ARGFtmRoomFortShelves": {
@@ -1526,7 +1526,7 @@
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomShieldBoard.nif",
   "obnd": [
    -60,
-   -9,
+   -12,
    8,
    60,
    5,

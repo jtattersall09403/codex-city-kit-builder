@@ -27,14 +27,14 @@ def tinted(shape, k, col): return np.broadcast_to(np.asarray(k, float), shape)[.
 
 def cloth(m, X, Y, Z, col, row='sack', u=1.):
     """A sheet of cloth over a grid of points, seen from above; its hem is dark."""
-    G = np.stack([X, Y, Z], -1); w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[0], axis=0), axis=1))]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]; U = wares.band(row, w[None]*u, .30+.62*(l/l[-1])[:, None]); c = np.ones(G.shape[:2]); c[[0, -1]] *= .8; c[:, [0, -1]] *= .85; m.grid('wares', G, U, c[..., None]*col, True, False)
+    G = np.stack([X, Y, Z], -1); w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[0], axis=0), axis=1))]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]; U = wares.band(row, l[:, None]*u, .08+.84*(w/w[-1])[None]); c = np.ones(G.shape[:2]); c[[0, -1]] *= .8; c[:, [0, -1]] *= .85; m.grid('wares', G, U, c[..., None]*col, True, False)
 
 
 def bedding(m, w, L, z, col=GREEN, seed=0, turned=.35, pillow=True):
     """A straw tick, a pillow at +y, a blanket that hangs unevenly, its head turned down."""
     g = np.random.default_rng(seed); x = np.linspace(-w/2, w/2, 7); y = np.linspace(-L/2, L/2, 9); X, Y = np.meshgrid(x, y); e = np.minimum(np.minimum(X+w/2, w/2-X), np.minimum(Y+L/2, L/2-Y)); Z = z+.02+.10*np.clip(e/.07, 0, 1)**.5+.010*np.sin(7*X+seed)*np.sin(5*Y); cloth(m, X, Y, Z, BONE*.86)
-    x = np.linspace(-w/2-.045, w/2+.045, 11); y = np.linspace(-L/2-.03, L/2-.52-turned*.2, 10); X, Y = np.meshgrid(x, y); side = np.clip((np.abs(X)-(w/2-.02))/.065, 0, 1); foot = np.clip((-L/2+.03-Y)/.06, 0, 1); drop = .17+.05*np.sin(3*Y+seed)+g.uniform(0, .03); Z = z+.142+.014*np.sin(9*X+3*Y+seed)*np.sin(4*Y+1)+.010*np.sin(23*Y+9*X)-side*drop-foot*.14; cloth(m, X, Y, Z, col)
-    X2, Y2 = np.meshgrid(x*.99, [y[-1]-.17, y[-1]-.08, y[-1]+.015]); side = np.clip((np.abs(X2)-(w/2-.02))/.065, 0, 1); cloth(m, X2, Y2, z+np.array([[.160], [.182], [.150]])-side*.10, col*.72+BONE*.25)
+    x = np.r_[-w/2-.068, -w/2-.052, np.linspace(-w/2, w/2, 9), w/2+.052, w/2+.068]; y = np.linspace(-L/2-.03, L/2-.52-turned*.2, 10); X, Y = np.meshgrid(x, y); side = np.interp(np.abs(X), [w/2, w/2+.052, w/2+.068], [0, .16, 1.]); foot = np.clip((-L/2+.03-Y)/.06, 0, 1); drop = .17+.05*np.sin(3*Y+seed)+g.uniform(0, .03); Z = z+.142+.014*np.sin(9*X+3*Y+seed)*np.sin(4*Y+1)+.010*np.sin(23*Y+9*X)-side*drop-foot*.14; cloth(m, X, Y, Z, col)
+    X2, Y2 = np.meshgrid(x*.99, [y[-1]-.17, y[-1]-.08, y[-1]+.015]); side = np.interp(np.abs(X2), [w/2*.99, (w/2+.052)*.99, (w/2+.068)*.99], [0, .20, 1.]); cloth(m, X2, Y2, z+np.array([[.160], [.182], [.150]])-side*.10, col*.72+BONE*.25)
     if pillow: x = np.linspace(-w*.36, w*.36, 7); y = np.linspace(L/2-.40, L/2-.05, 5); X, Y = np.meshgrid(x, y); q = np.clip(1-(X/(w*.37))**4, 0, 1)*np.clip(1-((Y-L/2+.225)/.19)**4, 0, 1); cloth(m, X, Y, z+.10+.11*q**.6-.03*np.exp(-((X/.13)**2+((Y-L/2+.23)/.09)**2)), BONE)
 
 
@@ -155,7 +155,7 @@ def pegs_(L=1.15, things=('cloak', 'rope', 'belt', 'hood'), seed=0, col=GREEN):
     for i, k in enumerate(things):
         x = X[i % n]
         if k in ('cloak', 'hood'):
-            h = 1.02 if k == 'cloak' else .55; w = .36 if k == 'cloak' else .22; S = np.linspace(-1, 1, 9); T = np.linspace(0, 1, 7); s, t = np.meshgrid(S, T); w2 = w*(.18+.82*t**.6)/2; fold = .035*np.cos(s*7+seed+i)*t; X_ = x+s*w2+.02*t; Y_ = -.045-.05*(1-s*s)*t**.5-fold; Z_ = z+.02-h*t-.02*np.cos(3*s)*t; c = (col if k == 'cloak' else RUST)*(1+0*s)[..., None]*(1-.35*np.clip(fold/.035, -1, 1))[..., None]*.8; G = np.stack([X_, Y_, Z_], -1); m.grid('wares', G, wares.band('sack', s*w/2+i, .08+.84*(1-t)), c, True, True)
+            h = 1.02 if k == 'cloak' else .55; w = .36 if k == 'cloak' else .22; S = np.linspace(-1, 1, 17); T = np.r_[0, .05, .10, np.linspace(.2, 1, 6)]; s, t = np.meshgrid(S, T); w2 = w*(.30+.70*t**.6-.16*np.exp(-((t-.10)/.05)**2))/2; fold = .035*np.cos(s*11+seed+i+.8*t)*np.clip(t*1.6, .25, 1); X_ = x+s*w2+.02*t; Y_ = -.045-.05*(1-s*s)*t**.5-fold; Z_ = z+.02-h*t-.02*np.cos(3*s)*t; c = (col if k == 'cloak' else RUST)*(1+0*s)[..., None]*(1-.35*np.clip(fold/.035, -1, 1))[..., None]*.8; G = np.stack([X_, Y_, Z_], -1); m.grid('wares', G, wares.band('sack', s*w/2+i, .08+.84*(1-t)), c, True, True)
         elif k == 'rope':
             for r in (.12, .135, .15): A = np.linspace(.35, math.tau+.2, 14); craft.rope(m, [V3(x+r*.62*math.sin(a), -.035-.012*math.sin(3*a+r*50), z-.02-r*1.25+r*1.25*math.cos(a)) for a in A], .012, ROPE, sides=4, tail=False)
         elif k == 'belt': P = [V3(x, -.05, z+.02), V3(x-.035, -.045, z-.25), V3(x-.02, -.04, z-.52)]; [craft.member(m, a, b, .045, .008, SPAR, 'edge', arris=0, col=.55, up=(0, 1, 0)) for a, b in zip(P, P[1:])]; P = [V3(x, -.055, z+.02), V3(x+.04, -.045, z-.20), V3(x+.03, -.04, z-.44)]; [craft.member(m, a, b, .045, .008, SPAR, 'edge', arris=0, col=.5, up=(0, 1, 0)) for a, b in zip(P, P[1:])]; iron(m, (x-.02, -.048, z-.50), (x-.02, -.048, z-.56), .06, .01, 1.4)
@@ -168,7 +168,11 @@ STEEL = np.array([1.25, 1.50, 1.95])          # a kept blade beside the old iron
 def blade(m, p, L=.62, col=1.5, tilt=0.):
     """A Legion short sword, point down, from its guard p."""
     col = STEEL*col
-    x, y, z = p; t = math.tan(tilt); a, b = V3(x, y, z), V3(x+t*L, y, z-L); craft.member(m, a, a+(b-a)*.86, .052, .012, IRON, 'strap', col=col, up=(0, 1, 0)); craft.member(m, a+(b-a)*.86, b, .036, .010, IRON, 'strap', col=col, taper=.2, up=(0, 1, 0)); iron(m, (x-.075, y, z+.012), (x+.075, y, z+.012), .026, .024, 1.2, 1); trunk(m, V3(x, y, z+.02), V3(x-t*.12, y, z+.13), .015, .015, .7, 6); blockstone(m, (x-t*.13, y, z+.125), (.036, .036, .036), 0, 'metal', 1.3, 0, .010)
+    x, y, z = p; t = math.tan(tilt); d = V3(t, 0, -1); d /= np.linalg.norm(d); s = V3(d[2], 0, -d[0]); f = V3(0, -1, 0); W = [(0, .026), (.30, .023), (.55, .026), (.80, .022), (1., .002)]          # waisted, a ridge down the middle
+    for sg in (-1, 1):
+        for fc in (-1, 1):
+            for (h0, w0), (h1, w1) in zip(W, W[1:]): a, b, c, e = (V3(x, y, z)+d*L*h+s*sg*w*k+f*fc*.006*(1-k) for h, w, k in ((h0, w0, 1), (h1, w1, 1), (h1, w1, 0), (h0, w0, 0))); q = [a, b, c, e]; q = q if np.cross(q[1]-q[0], q[2]-q[1])@f*fc > 0 else q[::-1]; m.quad('metal', *q, [(.05, .30), (.05, .36), (.09, .36), (.09, .30)], np.clip(col*(2.1 if sg*fc > 0 else 1.35), 0, 3))
+    iron(m, V3(x, y, z)-s*.062, V3(x, y, z)+s*.062, .024, .022, STEEL*.62, 1); g0 = V3(x, y, z)-d*.012; tube(m, [g0-d*k for k in (0, .03, .055, .08, .105)], [.013, .016, .0125, .016, .013], 'spar', 'edge', 6, np.array([.34, .24, .18])); tube(m, [g0-d*k for k in (.103, .112, .128, .140)], [.010, .022, .021, .004], 'spar', 'edge', 7, np.array([.95, .88, .72]))          # a waisted grip and a knob of bone
 
 
 def swordrack_(L=1.75, n=9, gaps=(3,), h=1.92, seed=0):
@@ -182,7 +186,7 @@ def swordrack_(L=1.75, n=9, gaps=(3,), h=1.92, seed=0):
         bar(m, (-L/2, .01, z-.03), (L/2, .01, z-.03), .10, .05, 1., 'beam1'); bar(m, (-L/2, .03, z-.56), (L/2, .03, z-.56), .06, .045, .9)
         for i in range(n):
             if (i+4*r) % n in gaps or (r and i % 5 == 4): continue
-            blade(m, (-L/2+.13+(L-.26)*i/(n-1), -.045, z+.005+g.uniform(-.006, .012)), g.uniform(.58, .66), g.uniform(1.1, 1.7), g.uniform(-.02, .02))
+            blade(m, (-L/2+.13+(L-.26)*i/(n-1), -.045, z+.005+g.uniform(-.006, .012)), g.uniform(.58, .66), g.uniform(.75, 1.15), g.uniform(-.045, .045))
         iron(m, (-L/2-.02, -.098, z+.05), (L/2+.02, -.098, z+.05), .028, .012, 1.0, 1); [iron(m, (s*(L/2-.05), .04, z+.05), (s*(L/2-.05), -.105, z+.05), .03, .012, .9) for s in (-1, 1)]; iron(m, (L/2-.05, -.115, z+.06), (L/2-.05, -.115, z-.02), .07, .035, .7, 1)
     m.solid((0, 0, h/2), (L, .30, h)); return m
 
@@ -256,8 +260,8 @@ def grind_():
     m = Mesh(); r = .34; A = np.linspace(0, math.tau, 19)
     for x0, x1, w0 in ((-.055, .055, 1),):
         for a, b in zip(A, A[1:]):
-            P = lambda x, t, q: V3(x, .12+q*math.cos(t), .66+q*math.sin(t)); n0, n1 = V3(0, math.cos(a), math.sin(a)), V3(0, math.cos(b), math.sin(b)); _q(m, 'ashlar', [P(x0, a, r), P(x0, b, r), P(x1, b, r), P(x1, a, r)], [(a*.12, .1), (b*.12, .1), (b*.12, .14), (a*.12, .14)], np.array([1.3, 1.22, 1.1]), [n0, n1, n1, n0])
-            for x, s in ((x0, -1), (x1, 1)): _q(m, 'ashlar', [P(x, a, r), P(x, b, r), P(x, b, .03), P(x, a, .03)], [(.5+.11*math.cos(a), .5+.11*math.sin(a)), (.5+.11*math.cos(b), .5+.11*math.sin(b)), (.5, .51), (.5, .5)], np.array([1.15, 1.08, .98]), [V3(s, 0, 0)]*4)
+            P = lambda x, t, q: V3(x, .12+q*math.cos(t), .66+q*math.sin(t)); n0, n1 = V3(0, math.cos(a), math.sin(a)), V3(0, math.cos(b), math.sin(b)); o = lambda t, e: (.8691+.11*math.sin(t), .7817+.02*e); _q(m, 'ashlar', [P(x0, a, r), P(x0, b, r), P(x1, b, r), P(x1, a, r)], [o(a, -1), o(b, -1), o(b, 1), o(a, 1)], np.array([.80, .84, .86]), [n0, n1, n1, n0])
+            for x, s in ((x0, -1), (x1, 1)): _q(m, 'ashlar', [P(x, a, r), P(x, b, r), P(x, b, .03), P(x, a, .03)], [(.457+.066*math.cos(a), .4873+.052*math.sin(a)), (.457+.066*math.cos(b), .4873+.052*math.sin(b)), (.457, .4883), (.457, .4873)], np.array([1.0, 1.02, 1.02]), [V3(s, 0, 0)]*4)
     iron(m, (-.30, .12, .66), (.20, .12, .66), .035, .035, .9, 1); iron(m, (-.30, .12, .66), (-.30, .28, .60), .03, .02); trunk(m, V3(-.30, .28, .60), V3(-.42, .28, .60), .018, .018, 1., 6)
     for sx in (-1, 1):
         x = sx*.17
@@ -265,6 +269,8 @@ def grind_():
         bar(m, (x, -.62, .60), (x, .52, .60), .055, .08, .9, 'beam1')
     planks(m, -.18, .18, -.74, -.44, .66, 2, .04, 'x', 1.05); bar(m, (-.2, -.30, .22), (.2, -.30, .22), .05, .05, .8); bar(m, (-.10, .12, .26), (-.10, .12, .27), .1, .1, .1) if False else None
     for y0, z0, y1, z1 in ((-.12, .36, -.08, .27), (-.08, .27, .32, .27), (.32, .27, .36, .36)): bar(m, (0, y0, z0), (0, y1, z1), .20, .025, .7, 'board0', .004, up=(0, -(z1-z0), y1-y0))
+    for s_ in (-1, 1): bar(m, (s_*.10, -.10, .31), (s_*.10, .34, .31), .02, .10, .75, 'board0', .003)          # the trough's sides, and the water in it
+    m.quad('spar', (-.095, -.10, .325), (.095, -.10, .325), (.095, .34, .325), (-.095, .34, .325), [(.1, SPAR.v('edge', .4)), (.12, SPAR.v('edge', .4)), (.12, SPAR.v('edge', .5)), (.1, SPAR.v('edge', .5))], np.array([.10, .13, .14]))
     m.solid((0, 0, .5), (.55, 1.5, 1.)); return m
 
 
@@ -278,8 +284,8 @@ def standarmour_():
 
 
 def helmet(m, c, col=np.array([1.05, 1.2, 1.45])):
-    A = np.linspace(0, math.tau, 11); q = [(.0, .115), (.09, .12), (.16, .10), (.205, .055), (.215, .005)]; G = np.array([[c+V3(r*math.cos(a), r*1.12*math.sin(a), z) for a in A] for z, r in q]); m.grid('metal', G, np.stack(np.broadcast_arrays((A/math.tau*.5)[None], np.linspace(.32, .48, 5)[:, None]), -1), col, True, False); [craft.member(m, c+V3(.112*math.cos(a), .125*math.sin(a), .005), c+V3(.112*math.cos(b), .125*math.sin(b), .005), .02, .03, IRON, 'bar', col=1.1, arris=0) for a, b in zip(A, A[1:])]
-    for s in (-1, 1): craft.member(m, c+V3(s*.085, -.10, .02), c+V3(s*.075, -.105, -.11), .06, .008, IRON, 'strap', col=1.05, up=(0, 1, 0))
+    A = np.linspace(0, math.tau, 19); q = [(.0, .115), (.06, .121), (.11, .116), (.155, .099), (.188, .070), (.208, .036), (.215, .003)]; G = np.array([[c+V3(r*math.cos(a), r*1.12*math.sin(a), z) for a in A] for z, r in q]); m.grid('metal', G, np.stack(np.broadcast_arrays((.05+.03*np.sin(A))[None], np.linspace(.32, .36, 7)[:, None]), -1), col, True, False); [craft.member(m, c+V3(.112*math.cos(a), .125*math.sin(a), .005), c+V3(.112*math.cos(b), .125*math.sin(b), .005), .02, .03, IRON, 'bar', col=1.1, arris=0) for a, b in zip(A, A[1:])]
+    for s in (-1, 1): craft.member(m, c+V3(s*.088, -.085, .02), c+V3(s*.070, -.100, -.115), .075, .008, IRON, 'strap', col=1.05, up=(s*.5, -.9, 0), taper=.7); [craft.pin(m, c+V3(s*.12*math.sin(a), -.133*math.cos(a), .012), c+V3(s*.127*math.sin(a), -.141*math.cos(a), .012), .007, IRON, 'worn', 5, (False, True)) for a in (.25, .8, 1.4)]
     craft.member(m, c+V3(0, -.115, .20), c+V3(0, .115, .20), .02, .035, IRON, 'bar', col=1.2); return m
 
 
@@ -295,6 +301,8 @@ def ducks_():
     for s in (-1, 1): [bar(m, (-L/2, s*w/2, .06+k*.115), (L/2, s*w/2, .06+k*.115), .025, .105, .8+.15*k, BOARDS[k], .005) for k in range(3 if s > 0 else 1+1)]; [bar(m, (s*(L/2-.02), -w/2, .06+k*.115), (s*(L/2-.02), w/2, .06+k*.115), .025, .105, .8, BOARDS[k+1], .005) for k in range(3)]
     wares.heap(m, 'rice', (0, 0, .10), .38, .10, 10, .9, .8, 3) if False else None; X, Y = np.meshgrid(np.linspace(-L/2+.03, L/2-.03, 9), np.linspace(-w/2+.03, w/2-.03, 7)); Z = .17+.05*np.hypot(X/.3, Y/.2)-.03+.02*np.sin(17*X+9*Y); f = REED.v('thatch', .1), REED.v('thatch', .9); m.grid('reed', np.stack([X, Y, Z], -1), np.stack([X/2, f[0]+(Y+w/2)/w*(f[1]-f[0])], -1), 1.05, True, False)
     g = np.random.default_rng(1)
+    for i in range(40): a = g.uniform(0, math.tau); p = V3(g.uniform(-.36, .36), g.uniform(-.2, .2), g.uniform(.19, .22)); b = g.uniform(0, math.pi); d = V3(math.cos(b), math.sin(b), 0)*g.uniform(.07, .16); tube(m, [p-d, p+V3(0, 0, .022), p+d], [.004, .006, .003], row='thatch', n=3, col=g.uniform(.7, 1.3))          # trodden every way
+    for x, y in ((-.05, .02), (.03, -.03), (.05, .06), (-.03, .09)): tube(m, [V3(x-.034, y, .215), V3(x-.02, y, .215), V3(x+.004, y, .215), V3(x+.024, y, .215), V3(x+.036, y, .215)], [.003, .020, .026, .019, .003], 'wares' if False else 'spar', 'edge', 7, np.array([1.9, 2.0, 1.75]))          # four eggs
     for i in range(16): a = g.uniform(0, math.tau); p = V3(.42*math.cos(a), .27*math.sin(a), .24); q = p+V3(.16*math.cos(a+g.uniform(-.8, .8)), .13*math.sin(a), g.uniform(-.13, .06)); tube(m, [p, (p+q)/2+V3(0, 0, .03), q], [.007, .006, .003], row='thatch', n=3, col=1.15)
     m.solid((0, 0, .17), (L, w, .34)); return m
 
@@ -309,8 +317,8 @@ def straw_(seed=0, w=1.7, d=1.3):
 def mat_(L=1.9, w=.95, seed=0):
     """A rush mat, sewn in widths, one corner lifted."""
     m = Mesh(); va, vb = REED.v('mat', .03), REED.v('mat', .97); X = np.linspace(-L/2, L/2, 8); k = 2
-    for j in range(k): y = np.linspace(-w/2+w*j/k, -w/2+w*(j+1)/k, 3); x, Y = np.meshgrid(X, y); Z = .012+.006*np.sin(5*x+seed)*np.sin(6*Y)+.05*np.clip(x/L+Y/w-.86, 0, 1); m.grid('reed', np.stack([x, Y, Z], -1), np.stack([x/2+seed*.2+j*.3, va+(Y-y[0])/(w/k)*(vb-va)], -1), .92+.12*j, True, False)
-    for s in (-1, 1): craft.rope(m, [V3(x, s*w/2, .018+.05*max(0, x/L+s*.5-.86)) for x in X], .013, ROPE, sides=4, col=.8, tail=False); [tube(m, [V3(s*L/2, y, .015), V3(s*(L/2+.05), y+.01, .006)], [.008, .003], row='thatch', n=3) for y in np.linspace(-w/2+.05, w/2-.05, 12)]
+    for j in range(k): y = np.linspace(-w/2+w*j/k, -w/2+w*(j+1)/k, 3); x, Y = np.meshgrid(X, y); Z = .034+.005*np.sin(5*x+seed)*np.sin(6*Y)+.05*np.clip(x/L+Y/w-.86, 0, 1); m.grid('reed', np.stack([x, Y, Z], -1), np.stack([x/2+seed*.2+j*.3, va+(Y-y[0])/(w/k)*(vb-va)], -1), .92+.12*j, True, False)
+    for s in (-1, 1): craft.rope(m, [V3(x, s*w/2, .036+.05*max(0, x/L+s*.5-.86)) for x in X], .013, ROPE, sides=4, col=.8, tail=False); [tube(m, [V3(s*L/2, y, .034), V3(s*(L/2+.05), y+.01, .024)], [.008, .003], row='thatch', n=3) for y in np.linspace(-w/2+.05, w/2-.05, 12)]
     return m
 
 
@@ -322,7 +330,15 @@ def candlestand_():
 def rack_store_(): return shelves_()
 def basket_(seed=0): return wares.basket('greens' if seed % 2 else 'roots', .24, .30, seed=seed)
 def jar_(seed=0): return wares.jar(('sea', 'earth')[seed % 2], .92, .25, seed, lid=True)
-def barrel_(seed=0): return wares.barrel(seed=seed)
+def barrel_(seed=0, h=.86, r=.29, n=18):
+    """Thorn's cooper's barrel with more staves and a sunk head of four boards: a room sees it from a metre."""
+    m = Mesh(); H = np.array([0, .16, .34, .5, .66, .84, 1.]); R_ = r*np.array([.82, .91, .975, .99, .975, .91, .82]); t = np.random.default_rng(seed+5)
+    for i in range(n): A = np.array([i, i+1])*math.tau/n; G = np.stack([R_[:, None]*np.cos(A), R_[:, None]*np.sin(A), np.broadcast_to(H[:, None]*h, (7, 2))], -1); u = t.uniform(0, 3); v = (.345, .965) if i % 2 else (.965, .345); m.grid('wares', G, wares.band('boards', np.linspace(u, u+h*.7, 7)[:, None]*np.ones(2), np.array(v)[None]*np.ones((7, 1))), np.array([.55, .8, .95, 1., 1., .92, .82])[:, None]*np.ones(2)*t.uniform(.84, 1.12), True, False)
+    for z in (.10, .27, .73, .90): q = np.interp(z, H, R_)+.006; wares.turn(m, 'iron', (0, 0, z*h), [(q, -.022), (q+.002, .022)], n, 1)
+    wares.turn(m, 'boards', (0, 0, h-.035), [(r*.82, .035), (r*.755, .035), (r*.755, 0)], n, 1, [1.05, .95, .4]); m.poly('wares', np.array([[r*.76*math.cos(a), r*.76*math.sin(a), h-.05] for a in np.arange(n)*math.tau/n]), wares.band('boards', np.full(n, .3), np.full(n, .5)), .22)
+    X = np.linspace(-r*.75, r*.75, 5)
+    for i, (a, b) in enumerate(zip(X+.003, X[1:]-.003)): c = lambda x: math.sqrt(max(0, (r*.755)**2-x*x)); u = t.uniform(0, 3); k = t.uniform(.8, 1.05); m.quad('wares', (a, -c(a), h-.036), (b, -c(b), h-.036), (b, c(b), h-.036), (a, c(a), h-.036), wares.band('boards', np.array([u, u, u+.4, u+.4]), np.array([.35, .95, .95, .35])), k)
+    m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
 def sack_(seed=0): return wares.sack(None, .66, .23, seed)
 def pail_(): return wares.pail()
 

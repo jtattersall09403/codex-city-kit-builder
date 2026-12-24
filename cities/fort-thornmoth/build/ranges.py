@@ -65,7 +65,7 @@ def coat(m, f, holes, h0, h1, tn):
     for i in range(k):          # above them one skin of river mud, trowelled on
         for j in range(n):
             if h1-foot < .05: continue
-            a, b = (.590, .685) if (i+far_) % 2 else (.685, .590); lay(i*w, foot+j*t, (i+1)*w, foot+(j+1)*t, lambda x, y, i=i, j=j, a=a, b=b: np.column_stack((a+(b-a)*(x/w-i), [V(.04+.92*(s if j % 2 else 1-s)) for s in (y-foot)/t-j])), 1.)
+            a, b = (.605, .660) if (i+far_) % 2 else (.660, .605); lay(i*w, foot+j*t, (i+1)*w, foot+(j+1)*t, lambda x, y, i=i, j=j, a=a, b=b: np.column_stack((a+(b-a)*(x/w-i), [V(.25+.70*(s if j % 2 else 1-s)) for s in (y-foot)/t-j])), 1.)
 
 
 def window(m, f, s, y, lit, shut, bars, hs, w=.85, t=1.35):

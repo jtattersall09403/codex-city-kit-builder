@@ -52,7 +52,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
 | **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 | 71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592 |
 | **Teel-Fen** | A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water | in work, `build/teel-fen` | 1: outpost-m13-m65 |  |
-| **Fort Thornmoth** | A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it | in work, `build/fort-thornmoth` | 1: fort-thornmoth |  |
+| **Fort Thornmoth** | A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it | in work, `build/fort-thornmoth` | 1: fort-thornmoth | 148,502 triangles, 66 draws and 12 sheets in the heaviest 25 cells; four room shells (five rooms), no sheet more |
 
 ## Furnishing and dressing
 
@@ -77,6 +77,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 
 | Kit | Look | Pieces | Cost, measured | Used by | How to take it |
 | --- | --- | --- | --- | --- | --- |
+| ![Thornmoth river bluff rock](images/kits/thornmoth-rocks.jpg)<br>**Thornmoth river bluff rock** | Grey-green bedded outcrops that break out of a turf hill, with worn tops, split ledges and moss; fallen blocks, slabs, boulders and heaps to lie under them; one leaning marker stone | 7: outcrop (6.6 m long), ledge (5 m), block, slab, boulder, heap, marker stone | 61 to 249 triangles a rock, one shape each, all on the fort's `rock` sheet | fort-thornmoth | In a kit: the seven shapes are the lines of `stones()` in bluff.py, by `carve` in kits/core/lite/rock.py with the seeds and beds given there. Every carved face is kept, so a piece may be turned and sunk any way. They are drawn up to 1.3 times their size. |
 | ![Tsonac river and hill rock](images/kits/tsonac-rocks.jpg)<br>**Tsonac river and hill rock** | Grey-brown bedded stone with split joints and moss on every top: rounded boulders for a river bank, ledged crags for a hill, one face sawn in steps by quarrymen | 10 outside: cobble, three boulders, split block, ledge, two crags, a face 10 m wide and 6.7 m high, a quarried face; and 5 wall panels of cut rock for a room, 64 to 256 units wide | 258 to 1,500 triangles a rock, one shape each; 64 to 250 a wall panel; one sheet of 2,048 (rock.dds and rock_n.dds, 8.4 MB) | tsonac | In the game now: place the pieces by their ids in skyrim-argonia (`python -m tools.newworld.place_designs register tsonac-rocks` lists them). In a kit: the ten shapes are ten lines of ts_rocks.py. For another country's rock call `carve` in kits/core/lite/rock.py with its own wear, beds, joints and moss, and `rock` in kits/core/sheets/stone.py for its sheet. |
 
 ## What each kit takes, read from its code
@@ -88,12 +89,13 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
 | Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
-| Thorn, inside | dds, inside, mesh, nif, show | none | masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (2); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
 | Ysan | dds, inside, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (2); stone (1); timber (4); gear (1); joinery (2); openings (1) |
 | Highwater | collide, dds, inside, mesh, nif, show | none | fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
+| Thornmoth river bluff rock | mesh | none | none | rock | nothing |
 | Tsonac river and hill rock | none | none | none | none | nothing |
-| Fort Thornmoth | none | none | none | none | nothing |
+| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
 | The pieces rooms and streets still lack | none | none | none | none | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
@@ -116,5 +118,5 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Highwater**: the leaves in the air and the flower.
 * **Teel-Fen**: the figures, the egg and the beast.
 * **Posed bodies**: each pose, made for its one story.
-* **Fort Thornmoth**: the bluff, the tiled wall stone, the four towers and the river stair.
+* **Fort Thornmoth**: the bluff's outcrops and the river stair; the four towers, one broken and roofed as a reed hive; the covered wall walk on struts; the low vault on red ribs, mended with poles and reed; the Legion furniture cut down and laced with reed.
 * **The pieces rooms and streets still lack**: its own shapes only; the made furniture of each city stays that city's.

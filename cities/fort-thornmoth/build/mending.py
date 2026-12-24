@@ -167,7 +167,7 @@ def cords():
     """Knotted cords over the court from tower to gatehouse: who is on watch, who is away, how many came through. Nobody here reads them aloud."""
     from fittings import pennant
     m = Mesh(); g = np.random.default_rng(15)
-    for A, B, n, sag in ((V3(-262.6, -20.6, Z+7.6), V3(-227.2, -31.5, Z+8.0), 13, 2.1), (V3(-262.6, -49.6, Z+7.8), V3(-227.2, -38.4, Z+8.0), 12, 2.3)):
+    for A, B, n, sag in ((V3(-262.6, -33.6, Z+8.1), V3(-227.2, -31.5, Z+8.0), 13, 2.1), (V3(-262.6, -49.6, Z+7.8), V3(-227.2, -38.4, Z+8.0), 12, 2.3)):
         Q = np.array(craft.sag(A, B, sag, 12)); craft.rope(m, Q, .024, ROPE, sides=4, tail=False); u = (B-A)[:2]/np.hypot(*(B-A)[:2]); s = np.linspace(0, 1, len(Q))
         for i in range(n):
             t = (i+1+g.uniform(-.25, .25))/(n+1); q = np.array([np.interp(t, s, Q[:, k]) for k in range(3)])

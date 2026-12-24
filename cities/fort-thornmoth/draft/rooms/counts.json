@@ -1,7 +1,7 @@
 {
  "rooms": 4,
  "models": 118,
- "triangles": 133346,
+ "triangles": 139280,
  "doors": 12,
  "sheets": [
   "ashlar",
@@ -18,7 +18,7 @@
  "sheets_not_outside": [],
  "by_room": {
   "MothBarracks": {
-   "triangles": 57243,
+   "triangles": 60074,
    "draws": 141,
    "placed": 59,
    "models": 39,
@@ -37,7 +37,7 @@
    "lamps": 4
   },
   "MothCaptain": {
-   "triangles": 57089,
+   "triangles": 59356,
    "draws": 137,
    "placed": 60,
    "models": 46,
@@ -57,8 +57,8 @@
    "lamps": 5
   },
   "MothArms": {
-   "triangles": 49332,
-   "draws": 103,
+   "triangles": 51811,
+   "draws": 104,
    "placed": 46,
    "models": 38,
    "sheets": [
@@ -76,8 +76,8 @@
    "lamps": 4
   },
   "MothBond": {
-   "triangles": 54044,
-   "draws": 134,
+   "triangles": 58356,
+   "draws": 135,
    "placed": 59,
    "models": 44,
    "sheets": [
@@ -92,7 +92,7 @@
     "wares"
    ],
    "solids": 45,
-   "lamps": 4
+   "lamps": 5
   }
  }
 }

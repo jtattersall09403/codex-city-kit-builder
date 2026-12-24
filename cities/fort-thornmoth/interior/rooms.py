@@ -67,7 +67,7 @@ def arms():
     C.about = 'Dulvas Raviel sells what the Legion left. Racks in order, crates still tied with Legion rope, and more gone from the store than the issue book says.'
     range_(C, 6.2, -1, {'0': [(-1, True), (1, True)], '1': [(-1, True), (1, False)]}, [(-1, True), (1, False)], mats=('bond', 'rubble'), upmat='bond')
     use(C, 'enter', '0.0', 3.1, -1.9, 1.4, 1.2); use(C, 'sell', '0.0', 3.7, -.75, 2.6, 1.); use(C, 'keep', '0.0', 3.0, 1.7, 3.6, 1.2); use(C, 'store', '1.0', -2.3, .4, 2.6, 2.); use(C, 'work', '1.0', -2.6, -1.6, 1.8, 1.2); use(C, 'sleep', '1.1', -2., 1.2, 2., 1.6, UP); use(C, 'work 2', '1.1', -2.2, -1.5, 2.2, 1.4, UP)
-    hang(C, 'lantern-1', (3.07, -1.47, 2.95), 2.04, '0.0'); hang(C, 'lantern-2', (3.07, 1.47, 2.95), 2.10, '0.0', 60); hang(C, 'lantern-3', (-2.4, -.2, 2.70), 2.02, '1.0', 60); hang(C, 'lantern-4', (-2.35, 0, UP+2.2), UP+1.98, '1.1', 55)
+    hang(C, 'lantern-1', (3.07, -1.47, 2.95), 2.04, '0.0'); hang(C, 'lantern-2', (3.07, 1.47, 2.95), 2.10, '0.0', 60); hang(C, 'lantern-3', (-2.4, -.2, 2.70), 2.02, '1.0', 60); hang(C, 'lantern-4', (-2.35, 0, UP+2.62), UP+1.90, '1.1', 55)
     s = functools.partial(stand, C)
     s('counter', 'issue counter', 3.86, .02, 's', 'table', 'arms are looked over and paid for across it; nobody but the quartermaster goes round', show=[('sword', -.35, -.1, .1, 0), ('openbook', .52, .05, 0, 0), ('scales', 1.02, .08, .3, 0), ('candle', .16, .2, 0, 0), ('knife', -.95, -.12, .5, 0), ('helm', -1.12, .16, .4, 0)], must=True, user=q, serves=['fort-services'])
     goods(C, 'counter', 'for sale', q, 'a sword and a dagger laid out for a buyer, the issue ledger open beside the candle', 'some')
@@ -96,7 +96,7 @@ def arms():
     hung(C, 'rail-b', 'fort hook rail', 'e', '1.1', .30, 1.25, 'a cloak from drier country'); hung(C, 'ledge', 'fort wall shelf', 'e', '1.1', .72, 1.45, 'what he brought with him', show=[('carving', -.3, 0, 0, 0), ('seabowl', .1, 0, 0, 0), ('books', .42, 0, 0, 0)]); goods(C, 'ledge', 'household', q, 'a cup, an urn no bigger than a fist, a book of the east', 'few')
     C.free = [dict(id='free-a', at='sell', why='whoever buys or asks stands here'), dict(id='free-b', at='zone:0.0', wall='w', why='the ways through to the store')]
     C.serves = ['fort-services']; C.purpose = dict(name='Fort Armoury', use='armoury and shop', who="the fort's quartermaster", door='open by day', errand=''); C.gives = [dict(kind='trader-blacksmith', detail='arms and armour the Legion left'), dict(kind='grindstone', detail='upstairs, by the window'), dict(kind='secret', detail='the issue book on the desk: ten years of numbers that do not agree with the racks')]
-    C.views = {'counter': ([1.55, -1.25, 1.62], [4.1, 1.35, 1.10], 16), 'store': ([-.95, -1.5, 1.62], [-3.4, 2.4, 1.1], 17), 'loft': ([-4.6, 2.35, UP+1.62], [-1.6, -1.9, UP+.9], 17)}
+    C.views = {'counter': ([1.55, -1.25, 1.62], [4.1, 1.35, 1.10], 16), 'store': ([-1.7, -2.0, 1.62], [-3.4, 2.4, 1.1], 17), 'loft': ([-4.6, 2.35, UP+1.62], [-1.6, -1.9, UP+.9], 17)}
     C.built = dict(**{'for': "the quartermaster's armoury", 'by': 'Imperial', 'lives': 'Dunmer', 'holder': q, 'sleeps': 1}); return C
 
 
@@ -148,7 +148,7 @@ def barracks():
     C.about = 'Nine of the watch sleep here in Legion bunks cut down and laced with reed. What each keeps at the bed says who it is. The bed behind the screen is lent.'
     range_(C, 7.7, -1, {'0': [(-1, True), (1, True)], '1': [(-1, True), (1, True)]}, [(-1, True), (1, False)], mats=('rubble', 'bond'), upmat='rubble', names=('1', '0'))
     use(C, 'eat', '1.0', 3.6, -.15, 3., 2.2); use(C, 'enter', '1.0', 3.85, -1.95, 1.4, 1.2); use(C, 'guest', '1.0', 5.6, 1.5, 2., .8); use(C, 'sleep', '0.0', -3.7, -.30, 3., .5); use(C, 'kit', '0.0', -3.4, -1.4, 3., 1.4); use(C, 'sleep up', '0.1', -3., 0, 4., .9, UP)
-    hang(C, 'lantern-1', (3.82, -1.47, 2.95), 2.06, '1.0', 60); hang(C, 'lantern-2', (3.82, 1.47, 2.95), 2.12, '1.0', 60); hang(C, 'lantern-3', (-3.0, -.3, 2.70), 2.04, '0.0', 60); hang(C, 'lantern-4', (-3.3, 0, UP+2.2), UP+1.98, '0.1', 55)
+    hang(C, 'lantern-1', (3.82, -1.47, 2.95), 2.06, '1.0', 60); hang(C, 'lantern-2', (3.82, 1.47, 2.95), 2.12, '1.0', 60); hang(C, 'lantern-3', (-3.0, -.3, 2.70), 2.04, '0.0', 60); hang(C, 'lantern-4', (-3.3, 0, UP+2.62), UP+1.90, '0.1', 55)
     s = functools.partial(stand, C); serves = ['fort-garrison']
     s('table', 'fort mess table', 3.55, .02, 's', 'table', 'the watch eats here, one half at a time', show=[('bowl', -.85, -.16, 0, 0), ('bowl', -.3, .2, 0, 0), ('bowl', .55, -.2, 0, 0), ('cup', -.55, -.05, 0, 0), ('cup', .3, .2, 0, 0), ('jug', .02, .02, 0, 0), ('bread', -.12, -.2, .5, 0), ('fish', .86, .1, .4, 0), ('candle', .28, -.03, 0, 0), ('knife', .1, -.26, .3, 0)], user=w, must=True, serves=serves)
     goods(C, 'table', 'household', T, 'bread, smoked fish and small beer, a bowl for each who is off watch', 'full'); sit(C, 'bench-a', 'fort bench', 'table', 'for four', user=w); sit(C, 'bench-b', 'fort bench', 'table', 'for the other four', 'back', user=w)
@@ -172,7 +172,7 @@ def barracks():
     C.free = [dict(id='free-a', at='enter', why='the watch turns out through here at a run'), dict(id='free-b', at='zone:0.0', wall='w', why='the stair goes up it')]
     hung(C, 'shields', 'shield board', 'n', '0.0', .5, 1.75, 'three shields painted over'); hung(C, 'cloth-w', 'fort hanging', 'w', '0.1', .5, 1.45, 'reed cloth'); hung(C, 'rail-w', 'fort hook rail', 'w', '0.1', .20, 1.35, 'cloaks')
     C.serves = serves; C.purpose = dict(name='Fort Barracks', use='barracks', who='the watch', door='open to the garrison; to a visitor by leave', errand=''); C.gives = [dict(kind='bed', detail='the lent bed behind the screen, once the captain trusts the player'), dict(kind='food', detail='what is left on the table'), dict(kind='rumour', detail='what stands beside each bed says who sleeps there and who writes to them')]
-    C.views = {'mess': ([1.1, -2.35, 1.62], [5.0, 1.5, 1.0], 17), 'hall': ([-1.0, -2.35, 1.62], [-4.6, 2.2, .9], 17), 'loft': ([-5.55, .15, UP+1.62], [-1.0, -.15, UP+.75], 16)}
+    C.views = {'mess': ([1.1, -2.35, 1.62], [5.0, 1.5, 1.0], 17), 'hall': ([-1.7, -2.35, 1.62], [-4.6, 2.2, .9], 17), 'loft': ([-5.55, .15, UP+1.62], [-1.0, -.15, UP+.75], 16)}
     C.built = dict(**{'for': 'the Legion watch of the fort', 'by': 'Imperial', 'lives': 'mixed', 'holder': w, 'sleeps': 9}); return C
 
 
@@ -182,7 +182,7 @@ def bond():
     C.about = 'Heshka keeps two cells and a cage. One cell is dry. A duck took the other in the spring, and nobody has had the heart. The cage holds seized moon sugar, and the seal on the third crate has been cut and waxed over.'
     range_(C, 7.7, 1, {'0': [(-1, True), (1, True)], '1': [(-1, True), (1, True)]}, [(-1, True), (1, False)], arches=(-1.47,), mats=('rubble', 'rubble'), upmat='bond', names=('1', '0'), bars=True)
     use(C, 'enter', '0.0', 3.85, -1.95, 1.4, 1.2); use(C, 'guard', '0.0', 1.75, .35, .9, .8); use(C, 'evidence', '0.0', 4.4, 1.6, 2.2, 1.2); use(C, 'gaol', '1.0', -4.2, -1.0, 4., 1.4); use(C, 'cell dry', '1.0', -5.4, 1.1, 1.8, .9); use(C, 'cell ducks', '1.0', -1.8, 1.1, 1.6, .9); use(C, 'write', '0.1', 2.6, 0, 3., 1.2, UP)
-    hang(C, 'lantern-1', (-3.82, -1.47, 2.95), 2.08, '1.0', 65); hang(C, 'lantern-2', (-5.6, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-5', (-1.9, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-3', (3.2, -.3, 2.70), 2.04, '0.0', 65); hang(C, 'lantern-4', (3.3, 0, UP+2.2), UP+1.98, '0.1', 55)
+    hang(C, 'lantern-1', (-3.82, -1.47, 2.95), 2.08, '1.0', 65); hang(C, 'lantern-2', (-5.6, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-5', (-1.9, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-3', (3.2, -.3, 2.70), 2.04, '0.0', 65); hang(C, 'lantern-4', (3.3, 0, UP+2.62), UP+1.90, '0.1', 55)
     s = functools.partial(stand, C); cells, cage = ['fort-cells'], ['fort-cells']
     dwarf(C, 'CellWall', -3.82, .16, 2.94); grille(C, 'CellBars', (-7.13, .12), (-3.90, .12), 2.35); grille(C, 'CellBars', (-3.74, .12), (-.51, .12), 2.45)
     s('bed-dry', 'fort bunk', -5.55, 2.22, 's', 'bed', 'the dry cell: the blanket is aired on market days', user='a prisoner', must=True, serves=cells); s('pail-dry', 'fort stool', -4.30, 1.20, 'w', 'seat', 'the one seat')
@@ -240,7 +240,7 @@ def gateroom(C):
     ceiling(C, 'GateCeiling', x0, x1, y0, y1, z=G+h, top=G+h+.24, every=1.2, seed=5); C.rooms.append(dict(id=room, floor=G, height=h, box=(x0, x1, y0, y1)))
     B = C.p('GateFloor'); joinery.planks(B, 8.35, 9.05, -2.3, -.1, G+.020, 4, .03, 'y', .85, 3); a, b = V3(8.30, -1.55, G+.03), V3(8.30, -.75, G+.03)          # the boards beside the bed; one of them lifts
     craft.member(B, V3(8.72, -1.52, G+.045), V3(8.74, -.74, G+.115), .16, .030, SPAR, BOARDS[1], arris=.006, col=1.08); B.box('rock', (8.73, -.95, G+.008), (.18, .34, .02), 0, .05)
-    hang(C, 'lantern-g', (8.7, 1.4, G+h-.28), G+1.95, 'gate.0', 50); return G, room
+    hang(C, 'lantern-g', (8.7, 1.4, G+h), G+1.95, 'gate.0', 50); return G, room
 
 
 def captain():
@@ -249,14 +249,14 @@ def captain():
     C.about = 'Captain Tullus Xoth-Mar teaches the shield here from an old Legion handbook. The family rooms are upstairs and swept. The captain sleeps over the gate, badly, with a light in the window, and counts carts.'
     range_(C, 6.2, 1, {'0': [(-1, True), (1, True)], '1': [(-1, True), (1, True)]}, [(-1, True), (1, False)], mats=('bond', 'rubble'), upmat='rubble', north=[('loft', way(1.62))]); passage(C); G, _ = gateroom(C)
     use(C, 'enter', '0.0', -3.1, -1.95, 1.4, 1.2); use(C, 'drill', '0.0', -3.1, -.2, 3.0, 2.4); use(C, 'write', '1.0', 2.8, 1.5, 1.6, 1.0); use(C, 'house', '1.1', 2.4, 0, 2.6, 1.2, UP); use(C, 'sleep', 'gate.0', 8.9, -.8, 1., 1.6, G); use(C, 'watch', 'gate.0', 9.5, 2.2, 1., 1.4, G)
-    hang(C, 'lantern-1', (-3.07, -1.47, 2.95), 2.12, '0.0', 70); hang(C, 'lantern-2', (-3.07, 1.47, 2.95), 2.14, '0.0', 60); hang(C, 'lantern-3', (2.5, -.2, 2.70), 2.04, '1.0', 60); hang(C, 'lantern-4', (2.5, 0, UP+2.2), UP+1.98, '1.1', 50)
+    hang(C, 'lantern-1', (-3.07, -1.47, 2.95), 2.12, '0.0', 70); hang(C, 'lantern-2', (-3.07, 1.47, 2.95), 2.14, '0.0', 60); hang(C, 'lantern-3', (2.5, -.2, 2.70), 2.04, '1.0', 60); hang(C, 'lantern-4', (2.5, 0, UP+2.62), UP+1.90, '1.1', 50)
     s = functools.partial(stand, C); sv = ['fort-garrison']
     s('post', 'straw post', -3.9, .70, 's', 'dressing', 'the shield is learnt against it before it is learnt against a person', must=True, serves=sv); s('swords', 'issue sword rack', -2.05, 2.62, 's', 'store', 'blunt swords for the lesson'); s('cross', 'fort armour cross', -5.22, 1.30, 'e', 'store', "the captain's own coat, from when it fitted")
     hung(C, 'shields', 'shield board', 'w', '0.0', .42, 1.45, 'three weights of shield: a beginner is given the heavy one'); s('bench', 'fort bench', -5.38, -1.45, 'e', 'seat', 'for whoever has been knocked down', user='a pupil'); s('spears', 'issue spear rack', -4.15, 2.68, 's', 'store', 'staves, not spears: the points are off')
     s('desk', 'fort desk', 2.98, 2.50, 's', 'table', 'the roster, the pay book and an old handbook, open at the shield', show=[('openbook', 0, -.12, 0, 0), ('books', -.5, -.05, .1, 0), ('candle', .5, -.05, 0, 0), ('scrolls', .25, .02, .5, 0)], user=q, must=True, serves=sv); goods(C, 'desk', 'papers', q, 'the handbook of the shield, a letter to Thorn not yet sent', 'some'); sit(C, 'seat', 'fort stool', 'desk', 'for the captain', user=q)
     hung(C, 'map', 'fort hanging', 'n', '1.0', .47, 1.62, 'the river and its landings, worked in green thread') if False else None
     s('pay', 'fort chest', 4.32, 2.57, 's', 'container', 'the pay of nine; the captain has the one key, and counts it', owner=q, contents='valuables', lock=4, must=True, serves=sv)
-    s('shelf', 'fort shelves', 1.36, 2.69, 's', 'store', 'books of drill and of law, a helmet, a jug', show=[('books', -.45, 0, .1, 2), ('books', .05, 0, .2, 2), ('scrolls', .45, 0, 0, 2), ('helm', -.3, 0, .3, 3), ('jug', .3, 0, 0, 3), ('books', -.2, 0, 0, 1), ('scrolls', .3, 0, .2, 1), ('boots', 0, 0, 0, 0)]); goods(C, 'shelf', 'papers', q, 'drill, law, a history of the fort with the last chapter in another hand', 'full')
+    s('shelf', 'fort shelves', 1.36, 2.69, 's', 'store', 'books of drill and of law, a helmet, a jug', show=[('bookrow', -.30, .04, 0, 2), ('bookrow2', .38, .04, 0, 2), ('scrolls', .1, -.02, .1, 3), ('helm', -.4, 0, .3, 3), ('jug', .45, 0, 0, 3), ('bookrow2', -.32, .04, 0, 1), ('books', .12, 0, .2, 1), ('scrolls', .45, 0, .2, 1), ('boots', -.3, 0, .1, 0), ('coil', .3, 0, 0, 0)]); goods(C, 'shelf', 'papers', q, 'drill, law, a history of the fort with the last chapter in another hand', 'full')
     s('table', 'fort side table', .88, 0, 'e', 'table', 'supper for one', show=[('bowl', -.2, -.05, 0, 0), ('cup', .1, .05, 0, 0), ('bread', .33, -.05, .3, 0), ('candle', 0, .18, 0, 0)], user=q); goods(C, 'table', 'household', q, 'bread and a cold bowl', 'few'); sit(C, 'seat-b', 'fort stool', 'table', 'one stool, where there was a bench', user=q)
     s('barrel', 'store barrel', 1.35, -2.50, 'n', 'store', 'water'); s('mat', 'fort rush mat', 2.98, 1.35, 's', 'dressing', 'under the desk, worn by pacing')
     # the family's room, swept and not used
@@ -269,7 +269,7 @@ def captain():
     C.free = [dict(id='free-a', at='drill', why='the drill floor is kept bare: nothing is ever put down on it'), dict(id='free-b', at='sleep', why='the board that lifts')]
     hung(C, 'map', 'fort hanging', 'n', '1.0', .485, 1.72, 'the river and its landings, worked in green thread'); hung(C, 'rail-e', 'fort hook rail', 'e', '1.0', .86, 1.35, 'cloaks, one of them small')
     C.serves = sv; C.purpose = dict(name="Captain's House", use='office, drill room and lodging', who='the captain', door='open by day', errand=''); C.gives = [dict(kind='trainer-block', detail='the shield, on the drill floor'), dict(kind='book', detail='the old handbook on the desk'), dict(kind='secret', detail='a board beside the bed over the gate lifts'), dict(kind='lock', detail='the pay chest, Expert'), dict(kind='errand', detail='a word to be carried to Thorn without passing the gate')]
-    C.views = {'drill': ([-1.0, -2.35, 1.62], [-4.2, 1.6, 1.0], 17), 'desk': ([1.0, -2.3, 1.62], [3.6, 2.4, 1.0], 17), 'loft': ([4.2, 2.3, UP+1.62], [1.0, -1.4, UP+.8], 17), 'gate': ([7.75, 4.3, G+1.62], [9.7, -1.6, G+.75], 17)}
+    C.views = {'drill': ([-1.75, -2.35, 1.62], [-4.2, 1.6, 1.0], 17), 'desk': ([1.75, -2.2, 1.62], [3.6, 2.4, 1.0], 17), 'loft': ([4.2, 2.3, UP+1.62], [1.0, -1.4, UP+.8], 17), 'gate': ([8.75, 4.5, G+1.62], [9.15, -1.6, G+.75], 17)}
     C.built = dict(**{'for': 'the officer of the Legion watch', 'by': 'Imperial', 'lives': 'mixed', 'holder': 'the captain', 'sleeps': 1}); return C
 
 

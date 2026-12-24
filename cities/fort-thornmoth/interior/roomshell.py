@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/'build'))
 from kit import *
-from masons import IRON, patch, noise
+from masons import IRON, STONES, onestone, patch, noise
 from carpentry import SPAR, REED, ROPE, BOARDS, trunk, bind, boards, beam, twoface, _rng
 from mending import _q, tube, V3
 from lite import craft
@@ -36,7 +36,9 @@ def tone(z0=0., top=3.2, lift=1.):
 
 def slabbed(m, P, d, mat='ashlar', col=1., e=.022, seed=0, u=None, back=False):
     """A cut stone from its face outline P (ccw as it is seen), standing d proud: worn edges, its sides, no back."""
-    P = np.asarray(P, float); n = np.cross(P[1]-P[0], P[2]-P[1]); n /= np.linalg.norm(n); g = np.random.default_rng(seed+int(abs(P.sum())*97) % 9973); c = P.mean(0); ax = P[1]-P[0]; ax = ax/np.linalg.norm(ax); ay = np.cross(n, ax); u = g.uniform(0, 1, 2) if u is None else u; t = mesh.TILE.get(mat, 1.); col = np.asarray(col, float)*g.uniform(.84, 1.10); uv = lambda Q: np.stack([(Q-c)@ax/t+u[0], (Q-c)@ay/t+u[1]], -1); N = len(P)
+    P = np.asarray(P, float); n = np.cross(P[1]-P[0], P[2]-P[1]); n /= np.linalg.norm(n); g = np.random.default_rng(seed+int(abs(P.sum())*97) % 9973); c = P.mean(0); ax = P[1]-P[0]; ax = ax/np.linalg.norm(ax); ay = np.cross(n, ax); u = g.uniform(0, 1, 2) if u is None else u; t = mesh.TILE.get(mat, 1.); col = np.asarray(col, float)*g.uniform(.84, 1.10); sc = np.array([1/t, 1/t])
+    if mat == 'ashlar': wx, wy = np.ptp((P-c)@ax), np.ptp((P-c)@ay); u, sc = onestone(g, max(wx, .02), max(wy, .02)); u = u-np.array([((P-c)@ax).max()+((P-c)@ax).min(), ((P-c)@ay).max()+((P-c)@ay).min()])/2*sc          # one cut stone shows one stone of the sheet
+    uv = lambda Q: np.stack([(Q-c)@ax*sc[0]+u[0], (Q-c)@ay*sc[1]+u[1]], -1); N = len(P)
     I = np.array([p+(c-p)/np.linalg.norm(c-p)*e*g.uniform(.8, 1.7) for p in P])+n*(d+g.uniform(-.004, .004, (N, 1))); O = P+n*max(d-e*.7, .001); m.poly(mat, I, uv(I), col)
     for i in range(N):
         j = (i+1) % N; s = np.cross(P[j]-P[i], n); s = s/max(np.linalg.norm(s), 1e-9); k = (s+n); k /= np.linalg.norm(k); _q(m, mat, [O[i], O[j], I[j], I[i]], [*uv(np.array([O[i], O[j], I[j], I[i]]))], col*.94, [k, k, n, n]); _q(m, mat, [P[i], P[j], O[j], O[i]], [*(uv(np.array([P[i], P[j], O[j], O[i]]))+[0, .03])], col*.62, [s]*4)
@@ -86,7 +88,7 @@ def cover(C, m, f, holes, mat, tint, step=1.7, rows=(.32, 1.5), solid=True, thic
     for a, b in zip(S, S[1:]):
         for c, d in zip(H, H[1:]): panel(m, f, mat, os, c, d, a, b, tint)
     clear = lambda a, b, c, d: all(b < o[:, 0].min()-.36 or a > o[:, 0].max()+.36 or c > o[:, 1].max()+.34 or d < o[:, 1].min()-.2 for o in os)
-    for k in range(proud):
+    for k in range(0):          # no odd stones laid over the courses: they cut the wall's own joints
         w, t = g.uniform(.34, .72), g.uniform(.20, .34); s, h = g.uniform(.05, max(.06, f.L-w-.05)), g.uniform(.34, max(.4, f.H-t-.5))
         if clear(s, s+w, h, h+t): q = f.at([s, s+w, s+w, s], [h, h, h+t, h+t], 0.); slabbed(m, q, g.uniform(.014, .034), 'ashlar', tint(q.mean(0))*g.uniform(.86, 1.08), .02, k)
     if foot:          # a course of footing stones, broken at the doors
@@ -152,7 +154,11 @@ def archway(C, name, x0, x1, y, w, t, z=0., red=True, room=None):
     """A way through a wall that runs along y, from x0 to x1: its lining and its ring of tile on both faces. Gives the hole for a face that starts at `start` along y."""
     m = C.p(name); o = outline('round', 0., 0., w, t, 4); g = np.random.default_rng(int(y*10) % 97)
     for i in range(1, len(o)):
-        j = (i+1) % len(o); a, b = o[i], o[j]; P = [V3(x0, y+a[0], z+a[1]), V3(x0, y+b[0], z+b[1]), V3(x1, y+b[0], z+b[1]), V3(x1, y+a[0], z+a[1])]; n = V3(0, -(a[0]+b[0])/2, max(0, 0)-(max((a[1]+b[1])/2-(t-w/2), 0))); n /= max(np.linalg.norm(n), 1e-9); u = i*.21; _q(m, 'ashlar', P, [(u, .1), (u+math.dist(a, b)/3, .1), (u+math.dist(a, b)/3, .1+abs(x1-x0)/3), (u, .1+abs(x1-x0)/3)], GREY*.74, [n]*4)
+        j = (i+1) % len(o); a, b = o[i], o[j]; P = [V3(x0, y+a[0], z+a[1]), V3(x0, y+b[0], z+b[1]), V3(x1, y+b[0], z+b[1]), V3(x1, y+a[0], z+a[1])]; n = V3(0, -(a[0]+b[0])/2, max(0, 0)-(max((a[1]+b[1])/2-(t-w/2), 0))); n /= max(np.linalg.norm(n), 1e-9); k_ = max(1, round(math.dist(a, b)/.36)); nw = max(1, round(abs(x1-x0)/.55))
+        for r_ in range(k_):          # its lining: cut stones turned into the opening, joints broken course by course
+            L0, L1 = (P[0]+(P[1]-P[0])*r_/k_, P[3]+(P[2]-P[3])*r_/k_), (P[0]+(P[1]-P[0])*(r_+1)/k_, P[3]+(P[2]-P[3])*(r_+1)/k_); cut = [0, *([.5+.14*(-1)**(i+r_)] if nw > 1 else []), 1]
+            for f0, f1 in zip(cut, cut[1:]): Q = [L0[0]+(L0[1]-L0[0])*f0, L1[0]+(L1[1]-L1[0])*f0, L1[0]+(L1[1]-L1[0])*f1, L0[0]+(L0[1]-L0[0])*f1]; slabbed(m, Q if np.cross(Q[1]-Q[0], Q[2]-Q[1])@n > 0 else Q[::-1], .012, 'ashlar', GREY*.80, .014, i*7+r_)
+        _q(m, 'ashlar', P, [(.45, .48), (.46, .48), (.46, .49), (.45, .49)], GREY*.35, [n]*4)
     q = [V3(x0-.14, y-w/2-.02, z-.030), V3(x1+.14, y-w/2-.02, z-.030), V3(x1+.14, y+w/2+.02, z-.030), V3(x0-.14, y+w/2+.02, z-.030)]; [_q(m, 'ashlar', [V3(x0, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z-.06), V3(x1, y+s*(w/2-.004), z+.03), V3(x0, y+s*(w/2-.004), z+.03)], [(0, .1), (.33, .1), (.33, .13), (0, .13)], GREY*.5, [V3(0, -s, 0)]*4) for s in (-1, 1)]; slabbed(m, q, .034, 'ashlar', GREY*.85, .03, 4)
     return lambda f, flip=False: dict(o=outline('round', abs(y-f.bl[1]), 0., w, t, 4), through=True)
 
@@ -226,6 +232,7 @@ def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True,
         if corbel:
             for y, s in ((y0, 1), (y1, -1)):
                 if not (hole and hole[0]-.1 < x < hole[1]+.1): blockstone(m, (x, y+s*.13, z-h-.22), (.26, .28, .22), 0, col=GREY*.85, seed=i, skip='t')
+    if not hole: _q(m, 'spar', [V3(x0-.1, y0-.1, z+.045), V3(x0-.1, y1+.1, z+.045), V3(x1+.1, y1+.1, z+.045), V3(x1+.1, y0-.1, z+.045)], [(0, .1), (1, .1), (1, .12), (0, .12)], .12, [V3(0, 0, -1)]*4)          # the dark over the joints
     if not hole: [beam(m, V3(*p, z-.03), V3(*q, z-.03), .16, .15, .70) for p, q in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1)))]          # wall plates close the head of the wall
     if hole:
         a, b, c, d = hole
@@ -293,5 +300,5 @@ def lantern():
 def hang(C, id, at, foot, room, watts=70., radius=4.6):
     """A lantern hung from `at` so that its foot stands at `foot`."""
     at = V3(*at); top = foot+.42; m = C.p('Lamps'); m.add(lantern(), (at[0], at[1], top)); craft.member(m, V3(*at[:2], at[2]), V3(*at[:2], at[2]-.05), .09, .09, IRON, 'strap')
-    if at[2]-top > .12: craft.rope(m, [at-V3(0, 0, .03), (at+V3(at[0], at[1], top))/2+V3(.004, 0, 0), V3(at[0], at[1], top-.02)], .012, ROPE, sides=5, tail=False)
+    if at[2]-top > .05: craft.rope(m, [at+V3(0, 0, 0), (at+V3(at[0], at[1], top))/2+V3(.004, 0, 0), V3(at[0], at[1], top-.02)], .012, ROPE, sides=5, tail=False)
     C.fires.append(dict(id=id, kind='lantern', at=[float(at[0]), float(at[1]), foot+.10], fixture='Lamps', room=room, light=True)); C.lights.append(dict(at=[float(at[0]), float(at[1]), foot+.14], colour=[1., .72, .45], watts=watts*1.35, radius=radius, kind='lantern', room=room, size=.07))
