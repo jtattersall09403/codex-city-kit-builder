@@ -1,0 +1,12 @@
+"""Where look.py stands: eye, aim, lens, and light added. Metres."""
+from land import GAP, hedge
+
+h = hedge
+VIEWS = dict(
+    hedge_north=(h(GAP+14, 34, 3.4), h(GAP-6, 0, 6.2), 24), hedge_gap=(h(GAP+1.5, 20, 3.2), h(GAP, 0, 5.2), 24), hedge_south=(h(GAP+12, -30, 3.2), h(GAP-4, 0, 6.2), 24),
+    hedge_roots=(h(20.5, 11.5, 3.1), h(24.5, 3, 2.7), 24, .3), hedge_lake=((-30, -78, 2.2), h(70, 0, 6), 26), tunnel=(h(70, .3, .75), h(58, 0, 1.6), 18, 2.2), tunnel_gap=(h(56, -.4, .75), h(44, .3, 1.8), 20, 1.8),
+)
+MORNING = ("hedge_south", "hedge_lake", "house_back")
+VIEWS.update(house=(h(GAP-9, 15, 6.5), h(GAP, 3, 9.6), 24), house_in=(h(GAP-4.0, 1.7, 9.7), h(GAP+3.5, 5, 9.0), 18, .8), stair=(h(GAP+4.5, 14.5, 3.1), h(GAP-4, 7, 5.6), 24), bridge=(h(GAP-.8, 10.5, 3.0), h(GAP+.3, 0, 2.6), 24, .5),
+             under_bridge=(h(GAP-9, .2, .8), h(GAP, 0, 1.2), 22, 1.8), rope=(h(GAP-8, -.9, .9), h(GAP-3.7, .2, 1.3), 22, 2.), bar=(h(GAP+1.5, 19, 3.1), h(GAP-3, 10, 2.4), 24), hedge_afar=(h(GAP+8, 62, 6.5), h(GAP, 0, 6), 26))
+VIEWS.update(pans_road=((22, 34, 9.5), (-6, 36, 4.6), 22), pans_down=((26, 86, 9.5), (-8, 25, 3.), 24), pans_low=((6, -4, 3.9), (-14, 40, 5.), 22), white=((-7.5, 5.5, 4.6), (-30, 10, 3.2), 22), track=((-19, 10.2, 4.7), (-24.5, 10.6, 3.2), 24), wallend=((1.5, 45.5, 5.9), (-8, 41, 4.4), 22), mend=((9, 35.5, 5.4), (2, 42.5, 4.1), 24), pangate=((-5, 26, 5.2), (-8.3, 32.5, 4.0), 26), well=((25, 86.5, 8.2), (30, 92, 7), 26))

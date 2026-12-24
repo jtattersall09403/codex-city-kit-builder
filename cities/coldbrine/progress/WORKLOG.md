@@ -6,8 +6,8 @@ Per cent stands against 90, which is the mark for handing over.
 |---|---|---|---|
 | 1. Key studies and both outlines | 60 | the studies: this session has no picture tool, the list is on the pull request | first push |
 | 2. The one layout, the road, the spots | 60 | the spots inside houses and mine | first push |
-| 3. The hedge, gap, bridge, house | 0 | | |
-| 4. The pans | 5 | laid out on the ground | first push |
+| 3. The hedge, gap, bridge, house | 65 | the house furnished; the far model; cures from pictures | this push |
+| 4. The pans | 70 | the far model; held rakes and barrow | this push |
 | 5. The yard | 5 | laid out on the ground | first push |
 | 6. The mine | 0 | | |
 | 7. Outdoor spaces furnished | 0 | | |
