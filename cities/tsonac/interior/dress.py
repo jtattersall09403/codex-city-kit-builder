@@ -30,7 +30,7 @@ ALONG = (.5, 0, 1, .25, .75, .12, .88, .37, .63)
 
 
 def fit(kind, args, zones, why, near=(), high=None):
-    return dict(fit=kind, args=args, zones=zones.split(), why=why, near=near, high=high)
+    return dict(fit=kind, args=args, zones=[q.replace('_', ' ') for q in zones.split()], why=why, near=near, high=high)
 
 
 def w(id, piece, zones, why, *near, **k):
@@ -51,7 +51,9 @@ EAR, MIRR, HB, CHIME = 'drying elves ear', 'drying frost mirriam', 'hanging bask
 
 WISHES = dict(
     SapSeller=[
-        fit('vat', (.34, .7, 0), 'B', 'sap stands open here till the scum rises', ('sap-1', 'food')),
+        fit('still', (1.5,), 'B', 'the sap still, the reason for the house', ('sap-1', 'food')),
+        fit('gourds', (1.5, 10, 1), 'A', 'sap by the gourd: the binding says which tree', high=1), fit('gourds', (1.1, 7, 2), 'B', 'last year\'s, ageing', high=1),
+        w('ware-3', SH, 'A', 'funnels and strainers where the hand finds them', goods=g('tools', 'the sap-seller', 'full', 'funnels, strainers and a knife')), w('spouts', PEG, 'A', 'tapping gear'), w('sap-3', J, 'A', 'the thin sap, for lamps', 'trade-chest', 'sold-1'),
         w('thin', LB, 'B', 'strainer cloths', 'food', 'sap-1'), w('fuel', FW, 'B', 'a slow fire wants small wood', 'sap-1', 'food'), w('kin-cloth', CLOTH, 'C', 'hides the wall the damp comes through'),
         w('ware-2', LB, 'A', 'lamp resin, the cheap kind', 'trade-chest', 'sold-1')],
     ElderWest=[
@@ -82,6 +84,7 @@ WISHES = dict(
         w('mat-2', RUG, 'ledge-1 table', 'muddy feet'), w('seat-4', 'bench', 'A', 'the long wait', user='guests'),
         fit('hangboards', (1.3, 2, 5), 'A', 'clean blankets for whoever comes', high=1)],
     MasonWest=[
+        fit('banker', (1.25,), 'A', 'the block in hand, half to the line', ('wedges', 'sand', 'level')),
         fit('templates', (1.9, 5), 'A', 'every moulding the family has cut, one board each', high=1), fit('templates', (1.4, 4), 'A', 'the grandfather\'s set', high=1), fit('wheel', (.42, .2), 'A', 'the spare for the block cart', ('deeds', 'templates')),
         w('coil-1', 'rope coil', 'A', 'hoisting rope', 'wedges', 'sand'), fit('poles', (5, 2.5, .7), 'A', 'levers', ('templates', 'deeds')),
         w('chips', WB, 'A', 'clean chips, sold for paths', 'templates', 'level'), w('water-w', J, 'A', 'water for the saw', 'sand', 'deeds'), w('pegs-w', PEG, 'A', 'dusty cloaks stay down here'), w('tool-shelf', SH, 'A', 'plumb bobs and chalk', goods=g('tools', 'the mason', 'full', 'plumb bobs, chalk and line')),
@@ -91,6 +94,7 @@ WISHES = dict(
         w('mat-kids', RUG, 'berth-2', 'by the bed'), w('toys', WB, 'D', 'everything the children have collected'), w('cloth-d', CLOTH, 'D', 'the best cloth, in the best room'), w('star-d', STAR, 'D C', 'over the children'), w('seat-d', 'back bench', 'D', 'visitors sit over the lane', user='visitors'),
         w('kids-chest', LB, 'D', 'the children\'s clothes', 'toys')],
     MasonEast=[
+        fit('banker', (1.05,), 'A', 'a sample block, left half rough so the work shows', ('contracts', 'samples', 'wait')),
         fit('hangboards', (.9, 2, 3), 'B A', 'blankets for the children', high=1),
         fit('templates', (1.6, 5), 'A', 'hung where a buyer counts them', high=1), fit('carving', ('maze', .72, 1.35), 'A', 'half cut and never finished: it shows how sharp the work is', ('contracts', 'wait')),
         w('chips', WB, 'A', 'sample chips to take away', 'samples', 'contracts'), w('jar-a', J, 'A', 'polishing sand', 'contracts', 'samples'), w('star-a', STAR, 'A', 'for luck in contracts'), w('mat-a', RUG, 'wait counter-1', 'buyers are made comfortable'),
@@ -122,8 +126,8 @@ WISHES = dict(
         w('mat-w', RUG, 'landing', 'so that feet are quiet at night'), w('jar-w', J, 'W', 'water for the rooms', 'landing'), w('ham-w', FEATHER, 'W', 'hung out of the smoke'),
         laid('window', 'ledge-1', 'household', 'the innkeeper', 'some', 'cups nobody has cleared')],
     RaftStore=[
-        w('coil-3', 'rope coil', 'V A', 'mooring rope', 'gear', 'pitch', 'rope'), w('coil-4', 'rope coil', 'V A', 'tow line', 'gear', 'pitch'), fit('poles', (5, 2.4, .7), 'V A', 'raft poles, shod in bronze'),
-        w('nets', CLOTH, 'V A', 'a landing net'), w('coats', PEG, 'V A', 'oiled coats'), w('lamps', SH, 'A V', 'lamps for the root road', goods=g('tools', 'the raft-master', 'full', 'lamps, wicks and a horn')), w('bait', WB, 'V A', 'what the worm likes', 'own', 'pitch'),
+        fit('poles', (4, 2.4, .55), 'V A', 'raft poles, shod in bronze', ('pitch', 'rope')), w('coil-3', 'rope coil', 'V A', 'mooring rope', 'gear', 'pitch', 'rope'), w('coil-4', 'rope coil', 'V A', 'tow line', 'gear', 'pitch'),
+        fit('net', (1.9, 1.35, 2), 'V A', 'the landing net, drying', high=1), w('coats', PEG, 'V A', 'oiled coats'), w('lamps', SH, 'A V', 'lamps for the root road', goods=g('tools', 'the raft-master', 'full', 'lamps, wicks and a horn')), w('bait', WB, 'V A', 'what the worm likes', 'own', 'pitch'),
         w('floats', TRAY, 'V A', 'measures the dues in grain'), w('own-mat', RUG, 'berth-1', 'by the bed'), w('up-star', STAR, 'A_2', 'over the bed'), w('up-jar', WJ, 'A_2 V_2', 'water', 'fares'), w('up-shelf', SH, 'A_2', 'the raft-master\'s own', goods=g('household', 'the raft-master', 'some', 'a cup, a flute and dried fish')),
         w('fish', HB, 'fares gear', 'smoked fish'), w('up-basket', LB, 'A_2', 'clothes', 'fares')],
     Xanmeer=[
@@ -181,6 +185,7 @@ WISHES = dict(
         w('raw-4', J, 'A', 'the last of the old load', 'bark', 'racks'), w('cloths', WB, 'A', 'straining cloths', 'bark', 'racks'), w('strings-3', EAR, 'raw-2 bark counter-1', 'dries in the draught'), w('strings-4', HB, 'racks bark stock', 'seed kept from mice'), w('measures', SH, 'A', 'measures', goods=g('tools', 'the herbalists', 'full', 'measures, stoppers and wax')),
         w('sieve-3', TRAY, 'A', 'the one with the hole'), w('mat', RUG, 'counter-1 door-1', 'resin sticks to bare feet'), w('star', STAR, 'A', 'keeps mould off')],
     CartStore=[
+        fit('cart', (2.3, 1), 'A', 'the light cart, in from the wet', ('nails', 'feed-3', 'grease')), fit('planks', (1.0, 2.1, 6, 2), 'A', 'boards for mending beds of carts'),
         fit('wheel', (.55, .2), 'A', 'the spare: every cart on the road takes this size', ('nails', 'feed-3')), fit('wheel', (.55, .28, .52), 'A', 'waiting for a new plank'), w('coil-8', 'rope coil', 'A', 'load rope', 'rope', 'feed-3'), fit('poles', (4, 2.5, .6), 'A', 'two cart poles and two spares'),
         w('harness-3', PEG, 'A', 'the old set, for parts'), w('tools', SH, 'A', 'awls and wax', goods=g('tools', 'the caravan owners', 'full', 'awls, wax and thread')), w('sacks', LB, 'A', 'nose bags', 'feed-1', 'feed-3'), w('oil', J, 'A', 'lamp oil for the road', 'grease', 'feed-3'),
         w('hang-1', HB, 'tack feed-1', 'medicine for the beasts, out of their reach'), w('hang-2', MIRR, 'feed-1 feed-2 tack', 'fly weed')],
@@ -188,6 +193,7 @@ WISHES = dict(
         fit('carving', ('tree', .66, 1.3), 'A', 'half done: a buyer pays by watching it grow', ('blanks', 'stool')), fit('templates', (1.1, 3), 'A', 'borders by number', high=1),
         w('rasps', SH, 'A', 'rasps and wax', goods=g('tools', 'the carver family', 'full', 'rasps, wax and a brush')), w('aprons', PEG, 'A', 'aprons'), w('mat', RUG, 'counter-1', 'dropped stone should not break'), w('small', HB, 'counter-1 blanks patterns', 'packing straw'), w('water', WJ, 'A', 'water, to lay the dust', 'dust', 'patterns')],
     FruitReturn=[
+        *(fit('fruitbin', (w, k), 'store store_2 store_3 A', why, ('bin-1a', 'bin-2a', 'bin-3a', 'takings')) for w, k, why in ((1.1, 0, 'this week\'s, bruised ones already out'), (1.0, 1, 'green, to ripen in the dark'), (1.1, 2, 'the kind that travels'), (.9, 0, 'for the inn'))),
         fit('trays', (1.2, .5, 4, 1.7), 'A', 'fruit that will not last is dried'), fit('trays', (.95, .5, 3, 1.4), 'A', 'the second week\'s'),
         w('trays-3', TRAY, 'A', 'carrying trays'), w('trays-4', TRAY, 'A', 'carrying trays'), w('aprons', PEG, 'A', 'juice stains'), w('knives', SH, 'A', 'knives and tallies', goods=g('tools', 'the fruit seller', 'full', 'knives, a tally and stoppers')), w('bin-d', WB, 'A', 'for the pigs', 'takings', 'sorting'), w('crate-d', CR, 'A', 'packed for the quay', 'takings', 'sorting'),
         w('strung-4', EAR, 'sorting takings bin-3c', 'leaf against flies'), w('strung-5', HB, 'bin-1b bin-2b bin-3b', 'the dearest fruit'), w('star', STAR, 'A', 'against wasps'), w('stool', 'stool', '@sorting', 'for the long sorts', user='the fruit seller')],
@@ -200,9 +206,9 @@ WISHES = dict(
         w('wood', FW, 'A', 'for the brazier', 'kit', 'pitcher-3'), w('food', 'store barrel', 'A', 'bread and hard fish', 'kit', 'pitcher-3', owner='the watch', contents='food', lock=0), w('meal', LB, 'A', 'roots', 'food', 'kit'), w('oil', WJ, 'A', 'lamp oil', 'kit', 'table'), w('dippers', TRAY, 'A', 'covers the tank in the dry months'),
         w('shelf', SH, 'A', 'dippers and cups', goods=g('household', 'the watch', 'full', 'dippers, cups and a horn')), w('star', STAR, 'A', 'the last watch made it'), w('straps', PEG, 'A', 'carrying straps'), w('tally', CLOTH, 'A', 'the rains, a stripe for each'), w('mat-1', RUG, 'berth-1', 'by the bed'), w('mat-2', RUG, 'berth-2', 'by the bed'),
         w('mat-t', RUG, 'table kit', 'the floor is always wet'), w('fish', HB, 'table food', 'smoked fish'), w('wait', 'bench', 'A', 'people wait their turn at the water', user='those who come for water'), w('basket', WB, 'A', 'lost cups', 'pitcher-3', 'kit')],
-    Wheelwright=[w('apron', PEG, 'A', 'apron and cloak'),
+    Wheelwright=[fit('planks', (.8, 2.1, 5, 1), 'A', 'ash and swamp oak, seasoning'), w('apron', PEG, 'A', 'apron and cloak'),
         fit('wheel', (.55, .2), 'A', 'finished, and not paid for'), fit('wheel', (.42, .26, .46), 'A', 'a barrow wheel'), w('wood', FW, 'A', 'offcuts; the shop warms itself', 'spokes', 'glue'), w('planks', TRAY, 'A', 'the pattern for a hub'), w('shavings', WB, 'A', 'shavings, for lighting fires', 'glue', 'own'),
-        w('augers', SH, 'A', 'augers by size', goods=g('tools', 'the wheelwright', 'full', 'augers and pegs')), w('mat', RUG, 'berth-2', 'by the bed'), w('supper', HB, 'ledge-1 own', 'supper, off the floor'), laid('axle-1', 'slab-1', 'tools', 'the wheelwright', 'few', 'a mallet'), laid('axle-2', 'slab-2', 'tools', 'the wheelwright', 'few', 'a pot of grease')],
+        w('augers', SH, 'A', 'augers by size', goods=g('tools', 'the wheelwright', 'full', 'augers and pegs')), w('mat', RUG, 'berth-2', 'by the bed'), w('supper', HB, 'ledge-1 own', 'supper, off the floor'), laid('axle-1', 'slab-1', 'tools', 'the wheelwright', 'few', 'a mallet')],
     SmokeHouse=[
         w('frame', 'hide frame', 'A', 'scraped and drying'), fit('hideframe', (1.2, 1.75), 'A', 'scraped and drying'), w('coil-10', 'rope coil', 'A', 'hanging cord', 'cured', 'brine'), fit('vat', (.38, .85, 0), 'A', 'skins soak in bark water', ('brine', 'salt-2')), fit('vat', (.34, .75, 1), 'A', 'the second soak, stronger', ('salt-2', 'brine')),
         w('bark', LB, 'A', 'bark for the vats', 'brine', 'salt-2'), w('leaf', CR, 'A', 'leaf for wrapping', 'bundles', 'cured'), w('hooks', PEG, 'A', 'hooks and poles'), w('fish-1', MIRR, 'scraping bundles cured', 'river fish, split'), w('fish-2', HB, 'cured rest', 'done, and waiting to be fetched'), w('tray', TRAY, 'A', 'fish is laid out on it'),

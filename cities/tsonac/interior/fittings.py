@@ -343,14 +343,18 @@ def poles(n=6, L=2.7, w=.8):
         S.bent(p, [(x, -.05, 1.455), (x, -.13, 1.46), (x, -.18, 1.485)], .017, .012, 6)
     for i in range(n):
         x = -w / 2 + .02 + (w - .04) * (i + .5) / n
-        k = L * r.uniform(.88, 1)
+        k, stout = L * r.uniform(.70, 1), r.uniform(.80, 1.22)
         foot, slope = np.array([x + r.uniform(-.02, .02), -.225, .02]), (.225 - .095) / 1.46
-        pts = [foot + (r.uniform(-.014, .014) if 0 < q < 1 else 0, slope * k * q * (1 if q < .6 else .92) + (r.uniform(-.004, .004) if 0 < q < 1 else 0), k * q) for q in (0, .28, .54, .78, 1)]
+        pts = [foot + (r.uniform(-.024, .024) * (1 if 0 < q < 1 else 1.6 * (q > 0)), slope * k * q * (1 if q < .6 else .92) + (r.uniform(-.004, .004) if 0 < q < 1 else 0), k * q) for q in (0, .28, .54, .78, 1)]
         pts[-1][1] = min(pts[-1][1], -.045)
-        S.bent(p, pts, .026, .019, 7, tint=(r.uniform(.78, 1),) * 3)
+        S.bent(p, pts, .026 * stout, .019 * stout, 7, tint=np.array((1, .97, .92)) * r.uniform(.62, 1))
+        if i % 3 == 1:                                  # one grew with a fork, and is kept for lifting lines
+            top = np.array(pts[-1])
+            for s in (-1, 1):
+                S.bent(p, [top - (0, 0, .03), top + (s * .035, -.004, .05), top + (s * .050, -.006, .15)], .015 * stout, .010, 5)
         if i % 2 == 0:
             with p.at(*pts[0] - (0, 0, .02), rx=-slope):
-                p.lathe('bits', [(.012, 0), (.030, .035), (.032, .20), (.028, .215)], n=8, **BRONZE)
+                p.lathe('bits', [(.012, 0), (.030 * stout, .035), (.033 * stout, .20), (.028 * stout, .215)], n=8, **BRONZE)
         else:                                           # a grip of cord where the hands go
             q = pts[2]
             S.bent(p, [q - (0, slope * .11, .11), q, q + (0, slope * .11, .11)], .027, .026, 7, 'bits', (1, .95, .84), lambda s, k: (.55 + .3 * k, .06 + s), False)
@@ -649,4 +653,256 @@ def hangboards(w=1.05, n=2, seed=0):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards)}
+def gourds(w=1.4, n=9, seed=0):
+    """Sap as it is sold: gourds dried whole, filled, stopped with a plug of wax and hung in cord from a pole till they are wanted. The colour of the binding says which tree."""
+    p = Piece(f'Gourds-{int(w * 100)}-{n}-{seed}')
+    r, z = p.rng, 1.98
+    S.crooked(p, (-w / 2, -.15, z), (w / 2, -.15, z + r.uniform(-.012, .012)), .026, .021, 7, .008)
+    for x in (-w / 2 + .10, w / 2 - .10):
+        S.bent(p, [(x, 0, z - .06), (x, -.13, z - .045), (x, -.19, z - .02), (x, -.21, z + .025)], .019, .014, 6)
+        S.ring(p, (x, -.15, z - .010), (0, 1, 0), (0, 0, 1), .034, .022, .009, 7, squash=1.2)
+    for i in range(n):
+        x = -w / 2 + .17 + (w - .34) * i / (n - 1) + r.uniform(-.015, .015)
+        k, long = r.uniform(.80, 1.15), r.uniform(.10, .46) if i % 2 else r.uniform(.08, .20)
+        low = z - long - .34 * k
+        tone = r.choice(((.80, .58, .34), (.66, .44, .24), (.88, .70, .44), (.56, .36, .20)))
+        bind = r.choice((RED, JADE, (1, .95, .84)))
+        with p.at(x, -.15, low, a=r.random() * 6, rx=r.uniform(-.06, .06)):
+            q = [(0, 0), (.040, .006), (.078, .045), (.086, .090), (.070, .140), (.036, .178), (.030, .196), (.044, .228), (.040, .262), (.018, .290), (.016, .312)]
+            p.lathe('bits', [(a * k, b * k) for a, b in q], n=11, uv0=(.03, .04), w=.42, tint=tone)
+            p.lathe('plaster', [(.020 * k, .305 * k), (.023 * k, .318 * k), (.019 * k, .336 * k), (0, .340 * k)], n=8, tint=(.40, .13, .08))
+            S.ring(p, (0, 0, .186 * k), (1, 0, 0), (0, 1, 0), .031 * k, .026, .007, 8, bind)
+        for s in (-1, 1):
+            S.bent(p, [(x + s * .030 * k, -.15, low + .190 * k), (x + s * .020, -.15, low + .30 * k), (x + s * .003, -.15, z + .012)], .0055, .0055, 4, 'bits', bind, lambda a, k: (.55 + a, .06 + .03 * k), False)
+    return p
+
+
+def net(w=1.7, h=1.35, seed=0):
+    """A landing net spread on pegs to dry, weighted with clay rings and mended in a lighter cord."""
+    p = Piece(f'Net-{int(w * 100)}-{int(h * 100)}-{seed}')
+    r, z, m, n = p.rng, 2.02, 13, 7
+    pegs = [-w / 2 + .06, -w * .17, w * .19, w / 2 - .06]
+    for x in pegs:
+        S.bent(p, [(x, 0, z - .03), (x, -.10, z - .01), (x, -.13, z + .03)], .017, .012, 6)
+
+    def at(u, v):                                       # it sags between the pegs and gathers as it falls
+        x = -w / 2 + .06 + (w - .12) * u
+        near = min(abs(x - q) for q in pegs)
+        sag = .16 * min(1, near / (w * .17)) ** 1.5
+        g = 1 - .18 * v - .06 * sin(pi * v)
+        return np.array((x * g + .012 * sin(9 * v + 5 * u), -.045 - .030 * v - .028 * sin(11 * u + 2 * v) * (.3 + v), z - .01 - sag * (1 - .55 * v) - (h - .10 * sin(5 * u + seed)) * v))
+    cord = lambda a, k: (.55 + a, .06 + .03 * k)
+    for d in (-1, 1):                                   # the meshes: two sets of cords leaning opposite ways
+        for i in range(-n, m + 1):
+            q = [(i + (j if d > 0 else n - j), j) for j in range(n + 1)]
+            q = [at(a / m, b / n) for a, b in q if 0 <= a <= m]
+            if len(q) > 1:
+                S.bent(p, q, .0042, .0042, 3, 'bits', (1, .93, .78) if r.random() > .15 else (1.0, .99, .95), cord, False)
+    for v, th in ((0, .009), (1, .010)):
+        S.bent(p, [at(i / 12, v) for i in range(13)], th, th, 5, 'bits', (.94, .84, .66), cord, False)
+    for i in range(9):
+        a = at((i + .5) / 9, 1)
+        with p.at(*(a - (0, 0, .036)), a=r.random() * 3, rx=pi / 2 + r.uniform(-.3, .3)):
+            p.lathe('bits', [(.013, -.014), (.032, -.012), (.036, 0), (.032, .012), (.013, .014)], n=9, uv0=(.03, .04), w=.2, tint=(.74, .56, .44))
+    return p
+
+
+def merge(p, q, at=(0, 0, 0), a=0., scale=1.):
+    """Another piece's faces, turned about z and set down in this one."""
+    R = np.array([[cos(a), sin(a), 0], [-sin(a), cos(a), 0], [0, 0, 1]])
+    for m, faces in q.tri.items():
+        p.tri.setdefault(m, []).extend(((v * scale) @ R + at, uv, n @ R, k) for v, uv, n, k in faces)
+
+
+def still(w=1.75):
+    """The sap still. A round-bellied boiler sits in a stone fire stand with its mouth to the room; a domed head luted on with clay carries the steam down a long
+    beak to a jar standing in a tub, with a cloth round the joint."""
+    p = Piece(f'Still-{int(w * 100)}')
+    r, X, Y = p.rng, -w / 2 + .42, -.44
+    for i in range(9):                                  # the stand: rough stones in a ring, open at the front
+        t = -pi / 2 + .42 + (2 * pi - .84) * i / 8
+        with p.at(X + .31 * cos(t), Y + .31 * sin(t), 0, a=t + pi / 2):
+            p.box('slab', -.115, -.085, 0, .115, .085, .30 + r.uniform(-.015, .015), .022, 'z', jit=.014)
+    for s in (-1, 1):
+        with p.at(X + s * .06, Y - .29, .27, a=s * .1):
+            p.box('slab', -.17 if s < 0 else -.02, -.09, 0, .02 if s < 0 else .17, .09, .10, .016, '', jit=.010)
+    p.lathe('bits', [(0, .02), (.24, .02)], n=10, uv0=(.03, .04), w=.4, tint=(.10, .08, .07))
+    with p.at(X, Y, 0):
+        p.lathe('bits', [(.20, .26), (.325, .40), (.37, .56), (.345, .72), (.25, .86), (.205, .92), (.235, .955), (.21, .97)], n=18, **dict(CLAY, tint=(.62, .44, .34)))
+        p.lathe('bits', [(.225, .925), (.245, .955), (.225, .985)], n=16, uv0=(.03, .04), w=.4, tint=(.92, .88, .80))
+        p.lathe('bits', [(.200, .97), (.225, 1.06), (.205, 1.19), (.130, 1.29), (.045, 1.33), (.050, 1.37), (0, 1.39)], n=16, **BRONZE)
+        for s in (-1, 1):
+            S.bent(p, [(s * .345, 0, .72), (s * .42, 0, .75), (s * .43, 0, .66), (s * .36, 0, .61)], .020, .018, 6, 'bits', (.62, .44, .34), lambda s, k: (.03 + s * .4, .04 + .03 * k))
+    jar = w / 2 - .27
+    S.bent(p, [(X + .12, Y, 1.23), (X + .32, Y, 1.27), (X + .58, Y, 1.13), (jar - .14, Y, .80), (jar - .01, Y, .60), (jar, Y, .50)], .055, .024, 9, 'bits', (1, 1, 1), lambda s, k: (.03 + s * .5, .55 + .02 * k))
+    S.bent(p, [(X + .62, Y, 0), (X + .61, Y, .55), (X + .605, Y, 1.05)], .028, .022, 7)      # a forked prop takes the beak's weight
+    for s in (-1, 1):
+        S.bent(p, [(X + .605, Y, 1.02), (X + .605, Y + s * .06, 1.08), (X + .60, Y + s * .075, 1.17)], .018, .011, 5)
+    with p.at(jar, Y, 0):
+        p.lathe('timber', [(.235, 0), (.250, .24), (.232, .24), (.222, .16), (0, .16)], n=14)
+        for z in (.05, .19):
+            S.ring(p, (0, 0, z), (1, 0, 0), (0, 1, 0), .243, .024, .008, 14)
+        p.lathe('bits', [(.10, .12), (.165, .24), (.170, .33), (.115, .44), (.070, .48), (.088, .52), (.070, .53)], n=14, **CLAY)
+        p.lathe('bits', [(.092, .455), (.080, .50), (.052, .56), (.034, .60)], n=10, uv0=(.75, .1), w=.2, tint=(.92, .84, .70))
+    for i in range(6):                                  # small wood ready by its mouth
+        a = r.uniform(-.25, .25)
+        S.bent(p, [(X + .42 + .035 * i - .02, Y - .30 + .02 * (i % 2), .03 + .045 * (i % 3)), (X + .46 + .035 * i + a * .3, Y + .16, .035 + .045 * (i % 3))], .021, .017, 5)
+    p.solid(-w / 2, -.84, 0, w / 2, -.06, 1.0)
+    return p
+
+
+def cart(L=2.3, load=1):
+    """A small two-wheeled road cart run in under cover, its shafts down on the floor: plank bed, stake sides, lashed axle, a rolled cover and cord inside."""
+    p = Piece(f'Cart-{int(L * 100)}-{load}')
+    r, R, Y = p.rng, .44, -.62
+    cx, tilt = L * .20, .13
+    z = lambda x: .50 + (x - cx) * tilt                 # the bed slopes down to its shafts
+    for s in (-1, 1):
+        merge(p, wheel(R, 0., 0.), (cx, Y + s * .50, 0))
+        S.crooked(p, (-L / 2, Y + s * .27, .04), (L / 2 - .06, Y + s * .33, z(L / 2 - .06) - .03), .036, .044, 7, .008)      # one pole is shaft and side beam both
+        S.lash(p, (cx, Y + s * .315, z(cx) - .05), (1, 0, 0), (0, 1, 0), .046, .040)
+    S.bent(p, [(cx, Y - .56, R + .008), (cx, Y, R + .008), (cx, Y + .56, R + .008)], .036, .036, 8)
+    a, b, n = -L * .16, L / 2, 6
+    for i in range(n):                                  # planks across
+        x0, x1 = a + (b - a) * i / n + .006, a + (b - a) * (i + 1) / n - .006
+        with p.at((x0 + x1) / 2, Y, z((x0 + x1) / 2) + .012, ry=-tilt):
+            p.box('timber', -(x1 - x0) / 2, -.41, 0, (x1 - x0) / 2, .41, .030, .006, '', jit=.004)
+    for s in (-1, 1):
+        for i in range(4):
+            x = a + .06 + (b - a - .12) * i / 3
+            S.bent(p, [(x, Y + s * .385, z(x)), (x + .01, Y + s * .41, z(x) + .42 + r.uniform(-.03, .05))], .019, .014, 6)
+        for h in (.16, .33):
+            S.crooked(p, (a - .02, Y + s * (.375 + h * .05), z(a) + h), (b + .02, Y + s * (.375 + h * .05), z(b) + h), .017, .015, 6, .010)
+    S.crooked(p, (b - .04, Y - .42, z(b) + .33), (b - .04, Y + .42, z(b) + .33), .017, .016, 6, .008)
+    S.crooked(p, (-L / 2 + .16, Y - .36, .075), (-L / 2 + .16, Y + .36, .075), .024, .022, 7, .008)           # the yoke bar
+    for s in (-1, 1):
+        S.lash(p, (-L / 2 + .16, Y + s * .275, .065), (1, 0, 0), (0, 1, 0), .038, .028, tail=.0)
+    if load:
+        for i, (x, rad, tone) in enumerate(((a + .30, .115, (.80, .62, .42)), (a + .52, .095, (.66, .56, .42)))):
+            q = [(x + .02, Y - .36, z(x) + .05 + rad), (x, Y, z(x) + .042 + rad), (x + .03, Y + .36, z(x) + .05 + rad)]
+            S.bent(p, q, rad, rad * .96, 10, 'soft', tone, lambda s, k: S.cell('blanket-b', .1 + s, .06 * k))
+            for t in (-.2, .2):
+                S.ring(p, (x + .01, Y + t, z(x) + .045 + rad), (1, 0, 0), (0, 0, 1), rad + .004, .018, .008, 10)
+    p.solid(-L * .20, -1.2, 0, L / 2, -.04, .95)
+    p.solid(-L / 2, -1.0, 0, -L * .20, -.25, .35)
+    return p
+
+
+def spoking(r0=.50):
+    """A wheel in the making: the hub pegged down on a sawn stump, twelve spokes driven in, the first three felloes tried on; chips and split billets below."""
+    p = Piece(f'Spoking-{int(r0 * 100)}')
+    r, Y = p.rng, -r0 - .10
+    with p.at(0, Y, 0):
+        S.bent(p, [(0, 0, 0), (.006, 0, .10), (0, .004, .30), (0, 0, .485)], .262, .215, 13, tint=(.80, .72, .64))
+        p.lathe('timber', [(.070, .485), (.080, .56), (.100, .61), (.100, .66), (.080, .71), (.070, .77), (.030, .775), (.028, .72)], n=12, tint=(1, .94, .84))
+        for i in range(12):
+            t = 2 * pi * i / 12
+            c, s = cos(t), sin(t)
+            S.bent(p, [(.085 * c, .085 * s, .635), (.26 * c, .26 * s, .635), ((r0 - .05) * c, (r0 - .05) * s, .635 + r.uniform(-.004, .004))], .022, .015, 6, tint=(1, .94, .84))
+        for f in range(3):
+            t0, t1 = 2 * pi * f / 6 + .03, 2 * pi * (f + 1) / 6 - .03
+            m = 5
+            A = [t0 + (t1 - t0) * i / m for i in range(m + 1)]
+            q = lambda t, R, zz: (R * cos(t), R * sin(t), zz)
+            for i in range(m):
+                u, v, ri, ro = A[i], A[i + 1], r0 - .075, r0
+                for a, b, c, d in ((q(u, ri, .67), q(u, ro, .67), q(v, ro, .67), q(v, ri, .67)), (q(u, ro, .60), q(v, ro, .60), q(v, ro, .67), q(u, ro, .67)),
+                                   (q(v, ri, .60), q(u, ri, .60), q(u, ri, .67), q(v, ri, .67)), (q(v, ri, .60), q(v, ro, .60), q(u, ro, .60), q(u, ri, .60))):
+                    p.face('timber', [a, b, c, d], tint=(1, .93, .82))
+            for t, fl in ((t0, 1), (t1, -1)):
+                e = [q(t, r0 - .075, .60), q(t, r0, .60), q(t, r0, .67), q(t, r0 - .075, .67)]
+                p.face('timber', e[::fl], tint=(.8, .72, .6))
+    for i in range(16):                                 # chips where the adze has been
+        t, d = r.random() * 2 * pi, r.uniform(.27, .52)
+        with p.at(d * cos(t), Y + d * sin(t), .004, a=r.random() * 6, rx=r.uniform(-.2, .2)):
+            k = r.uniform(.018, .04)
+            p.face('timber', [(-k, -k * .5, .004), (k, -k * .4, .008), (k * .7, k * .5, .012), (-k * .8, k * .4, .006)], tint=(1, .92, .78), two=True)
+    p.solid(-r0, Y - r0, .55, r0, Y + r0, .72)
+    p.solid(-.25, Y - .25, 0, .25, Y + .25, .55)
+    return p
+
+
+def planks(w=1.2, h=2.2, n=7, seed=0):
+    """Sawn boards and split billets stood up to season against the wall, each its own width and length, a rail across to keep them from walking."""
+    p = Piece(f'Planks-{int(w * 100)}-{int(h * 100)}-{n}-{seed}')
+    r, x = p.rng, -w / 2
+    for i in range(n):
+        q = w / n * r.uniform(.78, 1.05)
+        k, lean = h * r.uniform(.66, 1), r.uniform(.10, .17)
+        with p.at(x + q / 2, -.045 - lean * k - .05 * (i % 2), 0, rx=-lean, a=r.uniform(-.03, .03)):
+            if i % 3 == 2:                              # split, with the bark left on one side
+                S.bent(p, [(0, 0, .0), (r.uniform(-.02, .02), .005, k * .5), (r.uniform(-.02, .02), 0, k)], q * .34, q * .27, 7, tint=(.62, .54, .46))
+            else:
+                p.box('timber', -q / 2 + .006, -.018, 0, q / 2 - .006, .018, k, .005, '', jit=.006, tint=(r.uniform(.80, 1), r.uniform(.78, .92), r.uniform(.66, .80)))
+        x += w / n
+    for s in (-1, 1):
+        S.bent(p, [(s * (w / 2 + .03), 0, .92), (s * (w / 2 + .03), -.36, .95)], .020, .017, 6)
+    S.crooked(p, (-w / 2 - .09, -.36, .975), (w / 2 + .09, -.36, .98), .022, .019, 7, .010)
+    p.solid(-w / 2, -.42, 0, w / 2, 0, h * .8)
+    return p
+
+
+def fruitbin(w=1.1, kind=0):
+    """A slatted bin heaped with one kind of fruit, too many to count and none to take: what may be taken lies on the slab."""
+    p = Piece(f'Fruitbin-{int(w * 100)}-{kind}')
+    r, d, h = p.rng, .62, .52
+    for sx in (-1, 1):
+        for y in (-d + .03, -.05):
+            S.bent(p, [(sx * (w / 2 - .035), y, 0), (sx * (w / 2 - .03), y, h + .06)], .028, .023, 7)
+    for i in range(4):
+        z = .05 + i * .125
+        p.box('timber', -w / 2, -d - .012, z, w / 2, -d + .012, z + .098, .006, '', jit=.005)
+        for sx in (-1, 1):
+            p.box('timber', sx * w / 2 - .011, -d + .02, z, sx * w / 2 + .011, -.02, z + .098, .006, '', jit=.005)
+    p.face('timber', [(-w / 2, -d, h * .72), (w / 2, -d, h * .72), (w / 2, -.02, h * .80), (-w / 2, -.02, h * .80)], tint=(.16, .11, .08))
+    size, tones, tall = ((.062, ((.86, .42, .16), (.92, .56, .20), (.74, .30, .14)), .95), (.050, ((.46, .60, .24), (.58, .66, .28), (.38, .48, .22)), 1.45), (.080, ((.62, .24, .22), (.50, .18, .22), (.72, .34, .24)), .85))[kind % 3]
+    nx, ny = int((w - .10) / (size * 1.75)), int((d - .10) / (size * 1.75))
+    for lay in range(2):
+        for i in range(nx - lay * 2):
+            for j in range(ny - lay * 2):
+                x = -w / 2 + .05 + size + (i + lay + .5 * (j % 2) * .8) * (w - .12 - 2 * size) / max(nx - 1, 1)
+                y = -d + .06 + size + (j + lay) * (d - .12 - 2 * size) / max(ny - 1, 1)
+                if abs(x) > w / 2 - size - .02:
+                    continue
+                heap = .10 * (1 - (2 * x / w) ** 2) + .05 * (y + d) / d
+                k = size * r.uniform(.86, 1.10)
+                with p.at(x + r.uniform(-.008, .008), y + r.uniform(-.008, .008), h * .74 + heap + lay * size * 1.25, a=r.random() * 6, rx=r.uniform(-.7, .7)):
+                    p.lathe('plaster', [(0, -k * tall), (k * .78, -k * .55 * tall), (k, 0), (k * .74, k * .62 * tall), (0, k * .86 * tall)], n=7, tint=r.choice(tones))
+    p.solid(-w / 2, -d, 0, w / 2, 0, h + .12)
+    return p
+
+
+def banker(w=1.25):
+    """A block on the mason's banker: one half dressed to the line, the other as it left the quarry, up on timbers with a finished stone and the waste below."""
+    p = Piece(f'Banker-{int(w * 100)}')
+    r, Y = p.rng, -.42
+    for x in (-w / 2 + .10, w / 2 - .30):
+        p.box('timber', x, Y - .33, 0, x + .20, Y + .33, .20, .014, 'z', jit=.008)
+        p.box('timber', x + .01, Y - .31, .20, x + .19, Y + .31, .38, .014, '', jit=.010)
+    p.box('slab', -w / 2, Y - .28, .38, .06, Y + .28, .86, .010, '>')                       # the half that is done
+    m, X = 5, np.linspace(.06, w / 2, 6)
+    ring = [(-.30, .38), (-.33, .55), (-.31, .74), (-.24, .90), (0, .93), (.24, .90), (.32, .72), (.32, .52), (.30, .38)]
+    g = [[np.array((x + (r.uniform(-.02, .02) if 0 < i < m else 0), Y + a * (1 + (r.uniform(-.05, .07) if i else -.06)), b + (r.uniform(-.02, .03) if .4 < b else 0))) for a, b in ring] for i, x in enumerate(X)]
+    for i in range(m):
+        for j in range(len(ring) - 1):
+            q = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+            for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):                          # broken faces, each its own plane
+                p.face('slab', list(t), tint=(r.uniform(.74, .92),) * 3)
+    for e, o in ((g[-1], 1), (g[0], -1)):
+        c = np.mean(e, 0)
+        for j in range(len(ring) - 1):
+            t = [c, e[j], e[j + 1]]
+            p.face('slab', t if o > 0 else t[::-1], tint=(.8, .8, .8))
+    for i in range(3):                                  # the waste
+        with p.at(r.uniform(-.3, .4), Y - .28 - r.uniform(.0, .10), 0, a=r.random() * 3):
+            k = r.uniform(.05, .09)
+            p.box('slab', -k, -k * .7, 0, k, k * .7, k * .8, .012, 'z', jit=.018)
+    for i in range(14):
+        with p.at(r.uniform(-w / 2, w / 2), Y - .33 + r.uniform(-.09, .05), .004, a=r.random() * 6):
+            k = r.uniform(.012, .03)
+            p.face('slab', [(-k, -k, .002), (k, -k * .7, .004), (k * .8, k, .010), (-k * .7, k * .6, .004)], two=True)
+    p.solid(-w / 2, Y - .32, 0, w / 2, Y + .32, .92)
+    return p
+
+
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker)}

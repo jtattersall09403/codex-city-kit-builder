@@ -1177,6 +1177,7 @@ def bench(n, d=.46, h=.46, ends=3):
     _row(p, 'slab', 0, L, -d, .02, h - .12, h, each=1.15, c=.026, skip='Yz' + ('' if ends & 1 else '<') + ('' if ends & 2 else '>'), out=.02)
     for k, x in ((1, 0), (2, L)):
         if ends & k:
+            x += .004 if k == 2 else -.004               # clear of the packed joint behind the front stones
             pts = [(x, -d + .05, 0), (x, 0, 0), (x, 0, h - .12), (x, -d + .05, h - .12)]
             p.face('slab', pts[::-1] if k == 1 else pts)
     p.solid(0, -d, 0, L, 0, h)

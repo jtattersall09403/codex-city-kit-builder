@@ -519,7 +519,7 @@ AAAAAAAAA
     r.use('eat', 6.9, .5, 8.6, 1.5, 'w', h=.8, who='the hunters', id='table')
     r.use('sleep', 2.9, 7.85, 5.25, 8.9, 's', h=.6, who='the hunters', id='third-bed')
     r.bare(0, 5, 'w', 1, 'trophies')
-    eye(r, 'door', 2.8, .6, 6, 7)
+    eye(r, 'door', 1.6, .6, 5.4, 7)
     eye(r, 'beds', 1.4, 5.2, 7.6, 8)
     return r
 
@@ -566,7 +566,7 @@ def CartStore():
     r.use('store', 6.4, .1, 7.8, 1.2, 'w', who='the caravan owners', id='spare-wheels')
     r.use('work', 3, 1.0, 5, 2.2, 's', h=.2, fill=0, who='carters', id='clear-floor')
     eye(r, 'door', 4, .5, 1.6, 4.2)
-    eye(r, 'back', 7.2, 3, .6, 1.6)
+    eye(r, 'back', 3.2, .7, 7.6, 3.6)
     return r
 
 
@@ -577,7 +577,7 @@ def Wheelwright():
     r = new('Wheelwright', box(6, 4), dict(A=Z('lined', 'plank', 3.05)))
     start(r)
     r.free('table', (.8, .6, .7), 2.4, 1.87, 90)
-    r.free('table', (.8, .6, .7), 4.0, 1.87, 90)
+    r.free('spoking', (.46,), 3.55, 2.15, 0)                # the wheel being made
     r.fit('bench', (2,), 0, 3, 'n', d=.62, h=.84, dx=.0)
     r.use('work', 1.4, .2, 3.6, 1.3, 'n', h=.2, fill=0, who='the wheelwright', id='axle-side')
     r.berth(3, 3, 'n', .55, 'the wheelwright')
@@ -642,7 +642,7 @@ def CarversYard():
     r.fit('sconce', (), 2, 0, 's', dx=.3, up=1.95)
     r.use('store', .1, 3.6, 1, 4.9, 's', who='the carver family', id='sealed-chest')
     r.use('sell', 1.2, 1.6, 2.8, 3.4, 'e', h=.2, fill=0, who='the carver family', id='clear-floor')
-    eye(r, 'door', 3.4, 2.4, .4, 2.4, lens=16)
+    eye(r, 'door', 3.5, .9, .8, 3.6, lens=16)
     return r
 
 
@@ -782,7 +782,7 @@ CCCCCCCC
     r.use('eat', 6.2, .5, 7.7, 1.6, 'w', h=.8, who='the household', id='table')
     r.bare(7, 5, 'e', 1, 'resin strings')
     eye(r, 'door', 6.8, 10.4, 2.4, 7)
-    eye(r, 'still', 1, 3.6, 7, 4.8)
+    eye(r, 'still', 4.9, 5.2, .5, 3.9)
     eye(r, 'home', .6, 2.5, 7.4, .8)
     return r
 

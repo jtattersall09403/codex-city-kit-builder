@@ -172,6 +172,15 @@ def furniture(room, record):
                 p.tri.setdefault(m, []).extend((q @ R + t.pose[:3], uv, n @ R, k) for q, uv, n, k in faces)
             continue
         mat, tint = OF.get(t.row['piece'], ('timber', (.92, .84, .74)))
+        if t.row['piece'] in ('hide frame', 'loom'):    # the held ones are of the same kind as ours
+            from interior import fittings
+            q = fittings.hideframe(1.30, 1.95) if t.row['piece'] == 'hide frame' else fittings.loom(1.40, 1.95)
+            back = t.piece['size'][1] / 2
+            c, s = cos(t.pose[3]), sin(t.pose[3])
+            R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+            for m, faces in q.tri.items():
+                p.tri.setdefault(m, []).extend(((v + (0, back, 0)) @ R + t.pose[:3], uv, n @ R, k) for v, uv, n, k in faces)
+            continue
         if _shaped(p, t, mat, tint):
             continue
         ls = t.layers()
