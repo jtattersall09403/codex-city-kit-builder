@@ -18,8 +18,8 @@
    "this commit"
   ],
   "part:furniture as game models": [
-   92,
-   "64 pieces exported and in budget; how they look is marked piece by piece",
+   95,
+   "none; 67 pieces, both sides of every panel drawn, measured by backs.py",
    "this commit"
   ],
   "part:plaster": [
@@ -48,8 +48,8 @@
    "f03a15cc"
   ],
   "part:beds": [
-   88,
-   "seven models with frame, mattress, pillow and blanket at the height people lie at; pillow edges a little sharp",
+   92,
+   "none; a bed or a bunk place for each of the 98 people where their day says they sleep",
    "this commit"
   ],
   "part:every bed, seat and work place reached on foot": [
@@ -68,9 +68,9 @@
    "this commit"
   ],
   "room:Canal04Return1.3": [
-   44,
-   "very small and nearly empty; the stove takes a third of the view",
-   "this commit"
+   null,
+   "cured since it was read at 44: now has a chest, a desk with label-copying on it and a lamp",
+   "23c02b77"
   ],
   "room:DockTavern": [
    54,
@@ -93,13 +93,13 @@
    "this commit"
   ],
   "room:ResinShop": [
-   35,
-   "marked before its stair wall got arches and its stove soot: blank stair wall, nothing says resin in this view",
+   null,
+   "cured since it was read at 35: its stair wall has arches and its stove soot",
    "this commit"
   ],
   "room:NineReturn1.1": [
-   40,
-   "marked before its stair got panels: nearly empty stair hall",
+   null,
+   "cured since it was read at 40: a hanging, a bench and a lantern in the stair hall",
    "this commit"
   ],
   "room:Canal19": [
@@ -113,14 +113,42 @@
    "this commit"
   ],
   "room:Ulvarys": [
-   43,
-   "crates set out at intervals; dark, marked before more light",
-   "this commit"
+   null,
+   "cured since it was read at 43: five copies of one row of crates are now bales, sack piles, a rice bin and barrels",
+   "23c02b77"
   ],
   "part:goods rows that name what lies there": [
    95,
    "none; 788 rows of 881 name their household's own things, no two the same",
    "this commit"
+  ],
+  "part:what every interior gives the player": [
+   95,
+   "none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md)",
+   "23c02b77"
   ]
- }
+ },
+ "left": [
+  "Nine: three pews in a large nave; more would shut the way to its side shrines",
+  "ThornPalace: one table and one chair many times over, and the zigzag band in most of its rooms",
+  "DockTavern: the bar is not in the first view from the door",
+  "Cardruhn: the hood and a headboard are large in the first view",
+  "SaintRoris: evenly lit, no one thing leads the eye in the first view",
+  "MerchantHall: one brown through the hall",
+  "Canal19: long plain walls between the shelves",
+  "TwoLanterns: dark away from its lamps",
+  "Bed pillows a little sharp at their edges",
+  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)",
+  "27 to 48 models a room, where Skyrim rooms run to about 80"
+ ],
+ "decided": [
+  "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",
+  "House Threeth: Galyn and Shaleen on the street floor, Cuts-Her-Own-Row and Paalu above, as the cast has them.",
+  "Canal18: a spare key in place of a hireling.",
+  "Canal25Return1 stays empty and for sale.",
+  "The five homes short of a bed got one each; bunks count as two places.",
+  "A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.",
+  "Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.",
+  "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91)."
+ ]
 }

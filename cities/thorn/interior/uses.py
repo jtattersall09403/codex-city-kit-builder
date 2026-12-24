@@ -1,5 +1,4 @@
-"""What every building of Thorn is for to the player: one row an interior, decided 24 December 2026 on the owner's order that every interior
-must serve the player ("A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring").
+"""What every building of Thorn is for to the player: one row an interior. Every interior serves the player.
 
     python uses.py      writes cities/thorn/USES.md, puts `gives` and `use_now` into every room record, prints the shares
 
@@ -107,7 +106,7 @@ USES = {
  'Canal15': U('Hixu-Tal\'s House', 'Hixu-Tal, Tuleema', 'fisher\'s home', 'fisher\'s home', 'home', SHUT, [('skill-book', 'Archery: on taking fish with a bow'), ('treasure', 'the fish money, a Novice lock')], f'{P} Hixu-Tal', 'there are lights at Ovezza at night'),
  'Canal16': U('The Cutters\' House', 'Weeds-By-Hand, Paleek, Hoxhi', 'gang hands\' home', 'gang hands\' home, never locked', 'home', OPEN, [('unique-item', 'the dead man\'s knife, for his daughter in Tsonac'), ('free-bed', 'a mat for anybody who has worked a day')], f'{P} Weeds-By-Hand: "she still has his knife to give her"; {T} tsonac.smiths-brother', 'carry the knife to Tsonac'),
  'Canal17': U('The Drying Lane House', 'Ruuma, Mere-Toh', 'gang hands\' home', 'gang hands\' home', 'home', SHUT, [('treasure', 'the pay he is about to send up the river, a Novice lock'), ('skill-book', 'Block: propping a shutter')], f'{P} Ruuma, Mere-Toh'),
- 'Canal18': U('The Dock Steps', 'Mudreen', 'cousins\' home', 'home of a watchman who would rather do other work', 'home', SHUT, [('follower', 'Mudreen, for hire: he knows the paddies and the counting-house')], f'{P} Mudreen: "it was that or the fields"'),
+ 'Canal18': U('The Dock Steps', 'Mudreen', 'cousins\' home', 'home of a watchman who still has a key he should have given back', 'home', SHUT, [('treasure', 'Mudreen\'s spare key to the Ulvarys counting-house, hanging with the coats inside the street door')], f'{P} Mudreen: "it was that or the fields"'),
  'Canal18Stilt': U('Old Tarreth\'s House', 'Old Tarreth, Sheelith', 'old couple\'s home', 'old couple\'s home', 'home', SHUT, [('skill-book', 'One-Handed: about Heita-Meen'), ('treasure', 'a Dres overseer\'s ring he has never explained, a Novice lock')], f'{P} Old Tarreth', 'he heard both grandmothers tell how the field was shared out'),
  'Canal21': U('House Omaryn', 'Llandris Omaryn', 'old woman\'s home', 'old woman\'s home', 'home', SHUT, [('treasure', 'her family\'s grave goods, an Adept lock'), ('skill-book', 'Restoration: a Temple prayer book')], f'{P} Llandris Omaryn', 'she wants her family\'s ancestor mask from the shrine under Kharraluhl'),
  'Canal23': U('The Divers\' House', 'Long-Under, Nakuma, Ozi', 'divers\' home', 'divers\' home', 'home', SHUT, [('treasure', 'brass and silver off the wreck, an Apprentice lock'), ('spell-tome', 'Waterbreathing, traded by a ship\'s mage for a brass lamp')], f'{P} Long-Under; {T} thorn.thorn-divers-strongbox', 'he has touched the wreck\'s strongbox twice'),
@@ -139,12 +138,23 @@ def page():
     return '\n'.join(L)+'\n'
 
 
+# A thing given that is a record of the project's own, not a held piece: what it hangs on or lies on, and the point in that piece's own metres.
+SPOT = {'Canal18': ('pegs-a', (.348, -.05, .9))}          # the bare peg, clear of the coats
+
+
+def spot(k):
+    if k not in SPOT: return None
+    from math import cos, sin
+    i, (a, b, c) = SPOT[k]; t = next(t for t in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if t['id'] == i); x, y, z, w = t['pose']
+    return dict(on=i, position=[round(x+a*cos(w)-b*sin(w), 3), round(y+a*sin(w)+b*cos(w), 3), round(z+c, 3)])
+
+
 def record(k): u = USES[k]; return dict(name=u['name'], use=u['now'], who=u['who'], door=u['door'], gives=u['gives'], errand=u['errand'])
 
 
 def put(d, k):
     """The two fields of a room's record: what the player gets there, and whose it is and what for."""
-    r = record(k); d['gives'] = r.pop('gives'); d['purpose'] = r; return d
+    r = record(k); d['gives'] = [dict(g) for g in r.pop('gives')]; s = spot(k); d['gives'][0].update(dict(spot=s) if s else {}); d['purpose'] = r; return d
 
 
 def main():

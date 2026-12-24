@@ -437,6 +437,9 @@ def adopt(rec, plan, things):
     return rec
 
 
+PATIENCE = 150          # seconds: after this a room is not tried over again for what found no place in it
+
+
 def settle(rec, plan, solids, tris):
     """(furnish.json, faults, Room, what was left out). Each thing takes its first good place; what then shuts a way moves on to its next."""
     # what a room cannot do without is placed first, with whatever it stands on or beside, so the rest gives way to it
@@ -446,6 +449,7 @@ def settle(rec, plan, solids, tris):
     base = rec; pieces = C.table()['pieces']; world = World(tris, solids) if tris is not None else U.Boxes(solids); first = {e['row']['id']: 0 for e in plan.rows}; need = {e['row']['id']: U.needs(dict(put=e['alts'][0][1])) for e in plan.rows if e['alts']}; Floors.keep.clear(); Room.keep.clear()
     from furnish.reach import Used; reach = Used(base, solids); T = lambda room, rows: [room.things[r['id']] for r in rows if r['id'] in room.things]
 
+    began = time.time(); late = lambda: time.time()-began > PATIENCE
     seen = {}
     def run(first, rounds=80):
         first = dict(first); out = {}; rec = base
@@ -477,7 +481,7 @@ def settle(rec, plan, solids, tris):
             if not moved:          # the room as a person walks it: what shuts anybody out from a bed, a seat or a work place moves on
                 bad, by = reach.culprit(T(room, rows)); a = len(next((e['alts'] for e in plan.rows if e['row']['id'] == by), None) or ())
                 if bad and by in first and first[by] < a: moved.add(by); seen.setdefault(by, set()).update(bad)
-            if not moved: break
+            if not moved or rounds < 80 and late(): break
             for i in moved: first[i] += 1
         return rec, f, faults, room, {i: w for i, w in out.items() if i not in have}, first, F
 
@@ -486,7 +490,7 @@ def settle(rec, plan, solids, tris):
     # shuts a way moves on as before. Kept only where the room is the better for it: no new fault, fewer needed things missing.
     needed = {e['row']['id'] for e in plan.rows if e['row'].get('must')}; ways = lambda b: sum(not later(w) for _, w in b[2]); score = lambda b: (ways(b), len(needed & set(b[4])), len(b[4]))
     for i in [e['row']['id'] for e in plan.rows if e['row']['id'] in needed & set(best[4])]:
-        if i not in best[4]: continue
+        if i not in best[4] or late(): continue
         again = dict(best[5]); again[i] = 0
         for e in plan.rows:
             if i in need.get(e['row']['id'], ()): again[e['row']['id']] = 0
@@ -494,7 +498,7 @@ def settle(rec, plan, solids, tris):
         if score(b) < score(best): best = b
     # What gave way to a thing that has itself gone since is asked back, all at once.
     back = [i for i, w in best[4].items() if w == 'shut a way' and i not in needed]
-    if len(back) > 2:
+    if len(back) > 2 and not late():
         b = run(dict(best[5], **{i: 0 for i in back}), 40)
         if score(b) < score(best): best = b
     # the last pass: nothing blank, bare or dark (dress.py). It works on the room exactly as it was kept, so the ways are read there again.
@@ -554,10 +558,26 @@ def text(f):
     head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; return '{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'
 
 
+def stands(plan, old):
+    """Whether a room fitted to an older plan still answers the new one: every use asked for is there, of the same kind and size, between the same walls."""
+    A, B = ({q['id']: (q['role'], q['room'], tuple(round(v, 2) for v in q['extent'])) for q in r['reserves']} for r in (plan, old))
+    return all(B.get(i) == q for i, q in A.items()) and [(x['id'], x['area']) for x in plan['rooms']] == [(x['id'], x['area']) for x in old['rooms']]
+
+
+def worded(old, plan):
+    """The older fit with the words of the new plan: who lives there, what it gives, whose each bed is."""
+    N = {q['id']: q for q in plan['reserves']}; new = {**old, **{k: plan[k] for k in ('built', 'gives', 'purpose', 'serves', 'lights', 'fires') if k in plan}}
+    new['reserves'] = [{**q, **{w: N[q['id']][w] for w in ('note', 'sleeper') if w in N.get(q['id'], {})}} for q in old['reserves']]; return new
+
+
 def job(a):
     k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; fit = WORK/k/'room.fit.json'; h = key(k)
     if not fresh and path.exists() and fit.exists() and done.exists() and done.read_text().split('\n')[0] == h:          # the export has just written the room as planned: give it back as furnished
         (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
+    if not fresh and path.exists() and fit.exists() and stands(rec, old := json.loads(fit.read_text())):          # only words changed: the room is asked again, not fitted again
+        was = (ROOMS/f'{k}.json').read_text(); (ROOMS/f'{k}.json').write_text(json.dumps(worded(old, rec), separators=(',', ':'))+'\n')
+        if not keep(k)[1]: (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
+        (ROOMS/f'{k}.json').write_text(was)
     p = Plan(rec).lay(); rec, f, faults, room, out = settle(rec, p, C.read_solids(ROOMS/f'solids/{k}.json'), np.load(sh) if sh.exists() else None)
     plain = json.dumps(rec, separators=(',', ':'))+'\n'; (ROOMS/f'{k}.json').write_text(plain); (WORK/k).mkdir(parents=True, exist_ok=True); fit.write_text(plain); (WORK/k/'room.json').write_text(json.dumps(rec, indent=1))
     if p.wants: f['wants'] = sorted(set(p.wants))

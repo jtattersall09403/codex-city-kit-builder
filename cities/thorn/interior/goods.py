@@ -96,6 +96,13 @@ BENCH = {
 
 # ---- what is sold. By the interior, then by the words of the row where one interior sells several kinds
 SALE = {
+ 'Canal16Stilt': ['BasicWoodenPlate01>FoodSalmonCooked', 'CritterPondFish03Ingredient+2', 'JeelSa', 'BasicWoodenBowl01*3', 'SaxhleelFishingKnife', 'BasicWoodenPlate01>FoodSlaughterfishCooked'],
+ 'Canal17Stilt': ['RuinsLinenPile01*2', 'Basket04', 'LeatherStrips+2', 'BasicKnife01', 'RuinsLinenPile01'],
+ 'Canal24Return1': ['ALPAClutterBasket01', 'Basket05 Basket04', 'BasketClosed01', 'ALPAClutterBasket02', 'Wheat+3', 'BasketClosed01+2', 'Basket01'],
+ 'Canal26': ['RuinsLinenPile01*3', 'RuinsLinenPile01', 'ClothesIron', 'RuinsLinenPile01*2', 'Basket04'],
+ 'Canal27': ['CureDisease+3', 'RestoreHealth03+2', 'RuinsLinenPile01', 'BasicWoodenBowl01>Garlic', 'ElvesEar', 'RestoreStamina03+2'],
+ 'NineReturn1': ['BasicWoodenPlate01>FoodBread01B', 'BasicTankard01+3', 'BasicWoodenBowl01*3', 'BasicWoodenPlate01>SaltriceFlatbread', 'BasicTankard01+2'],
+ 'TwoLanterns': ['LeatherStrips+3', 'GlazedCandles01', 'BeeHoneyComb', 'GlazedCandles01', 'BasicKnife01', 'LeatherStrips+2', 'Lantern01'],
  'Canal01': ['SaxhleelBowPlain', 'SaxhleelArrowBarbed+5', 'SaxhleelArrowForked+4', 'LeatherStrips+2', 'HawkFeathers+3', 'Firewood01', 'SaxhleelBowPlain', 'SaxhleelArrowBarbed+3'],
  'Canal02': ['BOOK', 'ALPAClutterScrolls01', 'BOOK', 'PaperRoll', 'BOOK', 'ALPAClutterScrolls05', 'Inkwell01 Quill01'],
  'Canal02Return1': ['Lantern01', 'Lockpick+4', 'LeatherStrips+2', 'RestoreHealth03+2', 'Lantern01+2', 'BasicKnife01+2', 'BlacksmithHammer01', 'ALPAClutterPottery02+2', 'RestoreStamina03+2'],

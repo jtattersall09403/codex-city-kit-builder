@@ -36,7 +36,7 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `people.py` | who lives in it and whose each bed is, from `../programme.json` |
 | `furnishing.py` | how a room's needs become furniture, and the search for places the furnishing check accepts |
 | `trades.py`, `households.py`, `groups.py` | what each trade needs at its bench; what is different about each household; whole groups for the larger rooms |
-| `furniture.py` | Thorn's own furniture: 64 pieces, modelled, measured into `kits/core/furnish/made/thorn.json` and exported as `Furniture...` models |
+| `furniture.py` | Thorn's own furniture: 67 pieces, modelled, measured into `kits/core/furnish/made/thorn.json` and exported as `Furniture...` models |
 | `own.py` | whose hand made a room's furniture (a Dres joiner, a marsh family, the watch, the city's halls) and which made piece answers a word of the table |
 | `dress.py` | what fills a room once its needs stand: stores, hangings, things along the walls |
 | `goods.py`, `loose.json` | where each loose thing would lie, for our pictures; the game's own are laid from the `goods` rows |

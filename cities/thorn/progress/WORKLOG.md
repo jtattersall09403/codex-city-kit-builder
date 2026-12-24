@@ -1,30 +1,29 @@
 # Thorn inside: work log
 
-At 90 or over: **7**. Under 90: **12**. Not yet marked by a reader: **146**. Furthest behind: Canal04Return1.3 (45); Nine (48); NineReturn1.1 (50).
+At 90 or over: **10**. Under 90: **8**. Not yet marked by a reader: **152**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
 
 The mark of a room or a made piece is a reader's, who has no brief and is shown one picture; the builder's own marks do not count. Parts that are checks are scored by the check. Lowest first. `interior/worklog.py` writes this from `interior/worklog.json`.
 
 | Item | Kind | Stands at | Missing | Commit |
 | --- | --- | --- | --- | --- |
-| Canal04Return1.3 | room | 45 | marked before the windows and plaster were redone: loose window slabs, drawn cracks, almost nothing in it | this commit |
-| Nine | room | 48 | marked before the altar, the plaster and the light were redone: no altar in view, pews in a loose cluster, bare hall | this commit |
-| NineReturn1.1 | room | 50 | dark, a blank block wall by the stair, nearly empty | this commit |
-| ResinShop | room | 50 | marked before the ribs and windows were redone: purpose unclear behind its parapet, flat light | this commit |
-| SaintRoris | room | 52 | marked before the altar was made solid: thin hoops, one tan block everywhere | this commit |
-| ThornPalace | room | 55 | marked before the pillar left the view: hangings crossed by shelves, one zigzag everywhere, purpose unclear | this commit |
-| MerchantHall | room | 62 | marked before its lanterns were raised: gloomy, one brown, no signs of use | this commit |
+| Cardruhn | room | 46 | empty middle of the floor; hood and headboard large in the view | this commit |
+| DockTavern | room | 54 | this view shows no bar; middle table with plain shapes for goods | this commit |
+| Nine | room | 55 | pews loose, two side niches empty, upper walls plain | this commit |
+| MerchantHall | room | 57 | dark, one brown; marked before its table lanterns | this commit |
+| Canal19 | room | 62 | long plain walls, bedding a little stiff | this commit |
+| SaintRoris | room | 63 | overlit, no focal object in this view | this commit |
 | reed, mat, thatch, glass sheets | part | 65 | to move to the shared recipes | 44fe9192 |
-| DockTavern | room | 66 | marked before the middle table: empty middle, one orange wood, tidy small things | this commit |
-| Cardruhn | room | 67 | a drawn book that reads as a red block, bare upper walls, plain beds | this commit |
-| Canal19 | room | 68 | marked before the ribs were redone: ribs out of line, scratched plaster, empty niche | this commit |
-| beds | part | 88 | seven models with frame, mattress, pillow and blanket at the height people lie at; pillow edges a little sharp | this commit |
+| ThornPalace | room | 66 | one table and chairs many times over (facing benches added since); zigzag everywhere | this commit |
+| beds | part | 92 | none; a bed or a bunk place for each of the 98 people where their day says they sleep | this commit |
 | doors and ways | part | 92 | none; walked in the rooms' collision | f03a15cc |
 | fires and lamps | part | 92 | none | f03a15cc |
-| furniture as game models | part | 92 | 64 pieces exported and in budget; how they look is marked piece by piece | this commit |
 | cost, by docs/cost.md | part | 93 | none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220 | this commit |
 | every bed, seat and work place reached on foot | part | 95 | 1,227 checked, 0 out of reach; 4 things moved to free 40 | this commit |
 | furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; three needed things found no place in the last three rooms refitted | this commit |
+| furniture as game models | part | 95 | none; 67 pieces, both sides of every panel drawn, measured by backs.py | this commit |
+| goods rows that name what lies there | part | 95 | none; 788 rows of 881 name their household's own things, no two the same | this commit |
 | repository tests | part | 95 | 381 files, 1,502 tests, none failing | this commit |
+| what every interior gives the player | part | 95 | none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md) | 23c02b77 |
 | dres bed | made piece | not marked | no reader has marked it | this commit |
 | dres bench | made piece | not marked | no reader has marked it | this commit |
 | dres carved chest | made piece | not marked | no reader has marked it | this commit |
@@ -69,11 +68,14 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | reed work table | made piece | not marked | no reader has marked it | this commit |
 | reed woven panel | made piece | not marked | no reader has marked it | this commit |
 | thorn arms rack | made piece | not marked | no reader has marked it | this commit |
+| thorn bales | made piece | not marked | no reader has marked it | this commit |
 | thorn coffer | made piece | not marked | no reader has marked it | this commit |
 | thorn drying rack | made piece | not marked | no reader has marked it | this commit |
 | thorn great rug | made piece | not marked | no reader has marked it | this commit |
 | thorn hanging | made piece | not marked | no reader has marked it | this commit |
+| thorn rice bin | made piece | not marked | no reader has marked it | this commit |
 | thorn rug | made piece | not marked | no reader has marked it | this commit |
+| thorn sack pile | made piece | not marked | no reader has marked it | this commit |
 | thorn screen | made piece | not marked | no reader has marked it | this commit |
 | thorn small hanging | made piece | not marked | no reader has marked it | this commit |
 | thorn wardrobe | made piece | not marked | no reader has marked it | this commit |
@@ -89,7 +91,7 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | watch stool | made piece | not marked | no reader has marked it | this commit |
 | watch wall shelf | made piece | not marked | no reader has marked it | this commit |
 | watch work table | made piece | not marked | no reader has marked it | this commit |
-| plaster | part | not marked | quiet limewash in place of the scratched one; no reader yet | this commit |
+| plaster | part | not marked | quiet limewash; no reader marks a sheet by itself | this commit |
 | Canal01 | room | not marked | no reader has marked it | this commit |
 | Canal01Return1 | room | not marked | no reader has marked it | this commit |
 | Canal02 | room | not marked | no reader has marked it | this commit |
@@ -101,6 +103,7 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | Canal04Return1 | room | not marked | no reader has marked it | this commit |
 | Canal04Return1.1 | room | not marked | no reader has marked it | this commit |
 | Canal04Return1.2 | room | not marked | no reader has marked it | this commit |
+| Canal04Return1.3 | room | not marked | cured since it was read at 44: now has a chest, a desk with label-copying on it and a lamp | 23c02b77 |
 | Canal05 | room | not marked | no reader has marked it | this commit |
 | Canal05Return1 | room | not marked | no reader has marked it | this commit |
 | Canal06 | room | not marked | no reader has marked it | this commit |
@@ -151,9 +154,11 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | MothCaptain | room | not marked | no reader has marked it | this commit |
 | Nine.1 | room | not marked | no reader has marked it | this commit |
 | NineReturn1 | room | not marked | no reader has marked it | this commit |
+| NineReturn1.1 | room | not marked | cured since it was read at 40: a hanging, a bench and a lantern in the stair hall | this commit |
 | OldKeep | room | not marked | no reader has marked it | this commit |
 | OldKeepReturn1 | room | not marked | no reader has marked it | this commit |
 | OldKeepReturn1.1 | room | not marked | no reader has marked it | this commit |
+| ResinShop | room | not marked | cured since it was read at 35: its stair wall has arches and its stove soot | this commit |
 | ResinShopReturn1 | room | not marked | no reader has marked it | this commit |
 | Riana | room | not marked | no reader has marked it | this commit |
 | Riana.1 | room | not marked | no reader has marked it | this commit |
@@ -166,8 +171,35 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | TollClerkReturn1 | room | not marked | no reader has marked it | this commit |
 | TwoLanterns | room | not marked | no reader has marked it | this commit |
 | TwoLanternsReturn1 | room | not marked | no reader has marked it | this commit |
-| Ulvarys | room | not marked | no reader has marked it | this commit |
+| Ulvarys | room | not marked | cured since it was read at 43: five copies of one row of crates are now bales, sack piles, a rice bin and barrels | 23c02b77 |
 | Vicecanons | room | not marked | no reader has marked it | this commit |
 | Vicecanons.1 | room | not marked | no reader has marked it | this commit |
 | Votives | room | not marked | no reader has marked it | this commit |
 | WestForge | room | not marked | no reader has marked it | this commit |
+
+## Left at 90
+
+Seen, written down, and not cured now.
+
+- Nine: three pews in a large nave; more would shut the way to its side shrines
+- ThornPalace: one table and one chair many times over, and the zigzag band in most of its rooms
+- DockTavern: the bar is not in the first view from the door
+- Cardruhn: the hood and a headboard are large in the first view
+- SaintRoris: evenly lit, no one thing leads the eye in the first view
+- MerchantHall: one brown through the hall
+- Canal19: long plain walls between the shelves
+- TwoLanterns: dark away from its lamps
+- Bed pillows a little sharp at their edges
+- The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)
+- 27 to 48 models a room, where Skyrim rooms run to about 80
+
+## Decided here
+
+- House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).
+- House Threeth: Galyn and Shaleen on the street floor, Cuts-Her-Own-Row and Paalu above, as the cast has them.
+- Canal18: a spare key in place of a hireling, since there are no companions.
+- Canal25Return1 stays empty and for sale.
+- The five homes short of a bed got one each; bunks count as two places.
+- A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.
+- Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.
+- No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).

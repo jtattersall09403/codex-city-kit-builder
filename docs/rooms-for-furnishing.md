@@ -68,6 +68,8 @@ The kit writes these fields for each room already. The code reads them as they a
 - `reserves`: `[{"role", "position": [x, y, z, turn], "extent": [wide, deep, high]}]`. A reserve is space for one
   thing or one person: `berth` for a bed, `wake` for where its sleeper stands up, a station by its trade
   (`baking station`), and the `idle` spot of whoever works there. The bed's reserve is 2.1 by 0.95 by 1.3.
+  A bunk built with the room is `watch bunk`, with `lie`: one row a level, `at` where a person lies and `head` the turn
+  towards the pillow (anticlockwise from east). It needs no bed of the furnishing.
 
 Add one field, `uses`, with a row for each part of the room. It is what lets the furnishing find its own places:
 
