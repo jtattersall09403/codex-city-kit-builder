@@ -186,7 +186,7 @@ DITCH = -1.5
 BANK = 3.4          # half the ditch at the top of its bank
 
 
-PIT = dict(w=(-5.6, 2.5), d=2.0, z=.30)              # the sunk way into the main shaft, in the headframe's own metres: its length, half its width, its floor
+PIT = dict(w=(-5.6, 2.5), d=2.0, z=.07)              # the sunk way into the main shaft, in the headframe's own metres: its length, half its width, its floor
 
 
 def _pit(Z):
@@ -250,7 +250,7 @@ def cut(Z):
     k = 1-smooth((f-1.7)/1.7)
     Z = np.where(k > 0, np.minimum(Z, Z*(1-k)+want*k), Z)
     # the warden's ground beside the open bar, trodden level at the foot of the rock
-    p = hedge(GAP-3.7, 13.9)
+    p = hedge(GAP-5.0, 13.9)
     Z = _pad(Z, p[0], p[1], HTURN+math.pi, 3.3, 3.4, 1.62, 1.3)
     # the ditch under the hedge, flat from water to water, its ends ramped to be waded
     s, u = hedge_su(X, Y)

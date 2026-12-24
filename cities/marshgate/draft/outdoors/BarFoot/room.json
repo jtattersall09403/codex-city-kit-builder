@@ -4,8 +4,8 @@
  "outdoors": true,
  "about": "the open bar, a basket of fire on a post, and a warden's seat",
  "world": [
-  204115.0,
-  148423.5,
+  204175.2,
+  148491.8,
   113.4
  ],
  "turn": -0.84881,
@@ -13,7 +13,7 @@
  "arrival": [
   -1.4,
   1.3,
-  0.01,
+  0.0,
   -2.2
  ],
  "doors": [
@@ -23,13 +23,13 @@
    "position": [
     -1.4,
     1.3,
-    0.01,
+    0.0,
     -2.2
    ],
    "arrival": [
     -1.4,
     1.3,
-    0.01,
+    0.0,
     -2.2
    ]
   }

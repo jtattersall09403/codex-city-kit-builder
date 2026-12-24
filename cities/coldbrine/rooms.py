@@ -365,7 +365,7 @@ def hut():
     craft.rope(M, [q+d*.012 for q in (*e, e[0])], .028, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", sides=6, col=(.42, .27, .19), tail=False)
     M.solid((x, y, .5), (.86, .86, 1.0))
     M.solid((x, y, .035), (1.2, 1.16, .07))
-    FIRES.setdefault("Hut", []).append(dict(id="stove", kind="shut", at=[round(float(v), 3) for v in c], light=False, why="a slit of glow only"))
+    FIRES.setdefault("Hut", []).append(dict(id="stove", kind="shut", fixture="built in", at=[round(float(v), 3) for v in c], light=False, why="a slit of glow only"))
     # built along the south wall: his board under the window's light and a shelf over it, all of one plank
     board(M, (-X+.02, -Y+.30, .76), (-.55, -Y+.30, .76), .56, .06, R, S=TARRED, col=.95)
     for x in (-X+.35, -1.7, -.75):
@@ -515,7 +515,12 @@ def meshes(room):
     for k, (a, b, c) in models(room)["parts"].items():
         m = out[k] = mesh.Mesh()
         m.parts, m.boxes, m.hulls = a, b, c
-    return out
+    import mend
+    return mend.mend(out, [(*q, 1.) for q in placed(room)], EYES[room]+[v[0] for k, v in VIEWS[room].items() if k != "plan"], "room-"+room)
+
+
+# where people stand in each, beside the views
+EYES = dict(PanHouse=[(x, y, 1.65) for x in (-8., -5., -2., 1., 4., 7.) for y in (-2.6, -1.2, 2.6)]+[(-7.8, 0., 4.), (-7.8, 2.4, 4.)], Hut=[(x, y, 1.65) for x in (-2.2, 0., 2.2) for y in (-1.6, 0., 1.5)], Shed=[(x, y, 1.65) for x in (-3.4, 0., 3.4) for y in (-1.8, 0., 1.8)])
 
 
 def placed(room):

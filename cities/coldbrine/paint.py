@@ -34,7 +34,37 @@ def mud(seed=15):
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.15+0*h).astype("f4"), 3., "plaster", .8), 3., None, None)
 
 
-ALL = dict(**sheet.OWN, grass=ground, mud=mud)
+SIDE, WEST, SOUTH = 96., -43., 1.                           # the square of ground that the far sheet shows, metres
+
+
+def pans_sheet(n=1024):
+    """The seven floors from straight above, as their own colours make them."""
+    from PIL import Image
+    from scipy.ndimage import distance_transform_edt
+    from shapely import contains_xy
+    import land
+    import pans
+    X, Y = np.meshgrid(WEST+(np.arange(n)+.5)*SIDE/n, SOUTH+SIDE-(np.arange(n)+.5)*SIDE/n)
+    lin = lambda k: field.lin(np.asarray(Image.open(OUT/f"{k}_d.png").convert("RGB").resize((256, 256), 1), "f4")/255.) if hasattr(field, "lin") else (np.asarray(Image.open(OUT/f"{k}_d.png").convert("RGB").resize((256, 256), 1), "f4")/255.)**2.2
+    F, S = lin(pans.FLOOR), lin(pans.CRUST)
+    C, hit = np.ones((n, n, 3), "f4")*.5, np.zeros((n, n), bool)
+    for i, f in enumerate(land.FLOORS):
+        k = contains_xy(f.buffer(.3), X, Y)
+        x, y = X[k], Y[k]
+        if i < 6:
+            c = pans.shade(i, x, y)*F[(-y/4*256).astype(int) % 256, (x/4*256).astype(int) % 256]
+        else:
+            wet = np.clip((land.LEVEL[6]+.03-pans.floor_z(i, x, y))/.05, 0, 1)[..., None]
+            c = ((1-wet)*np.array((1., .995, .98))+wet*np.array((.66, .60, .56)))*S[(-y/3*256).astype(int) % 256, (x/3*256).astype(int) % 256]
+        C[k] = c
+        hit |= k
+    i = distance_transform_edt(~hit, return_distances=False, return_indices=True)
+    C = C[i[0], i[1]]
+    z = np.zeros((n, n), "f4")
+    return (*field.develop(C.clip(0, 1).astype("f4"), z, z+.2, SIDE, "plaster", 0.), SIDE, None, None)
+
+
+ALL = dict(**sheet.OWN, grass=ground, mud=mud, CbPans=pans_sheet)
 
 
 def one(k):
@@ -47,9 +77,12 @@ def one(k):
 def main(want=()):
     OUT.mkdir(parents=True, exist_ok=True)
     todo = [k for k in ALL if k in want or not want and not (OUT/f"{k}_d.png").exists()]
+    last = [k for k in todo if k == "CbPans"]               # it is made from two of the others
     with ProcessPoolExecutor(4) as ex:
-        for k in ex.map(one, todo):
+        for k in ex.map(one, [k for k in todo if k not in last]):
             print("painted", k, flush=True)
+    for k in last:
+        print("painted", one(k), flush=True)
 
 
 if __name__ == "__main__":

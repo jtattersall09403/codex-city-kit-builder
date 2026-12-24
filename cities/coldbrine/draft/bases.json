@@ -1,0 +1,590 @@
+{
+ "ARGCbMinePool": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1006,
+   -1212,
+   -150,
+   1321,
+   750,
+   952
+  ]
+ },
+ "ARGCbMineGalleries": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3368,
+   568,
+   38,
+   -666,
+   2534,
+   651
+  ]
+ },
+ "ARGCbMineBurrow": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBurrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3230,
+   -391,
+   25,
+   -632,
+   899,
+   373
+  ]
+ },
+ "ARGCbMineCrust": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust.nif",
+  "sig": "STAT",
+  "obnd": [
+   -693,
+   -704,
+   -35,
+   721,
+   696,
+   428
+  ]
+ },
+ "ARGCbMineStair": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -641,
+   -1177,
+   32,
+   1231,
+   -286,
+   632
+  ]
+ },
+ "ARGCbMineLanding": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineLanding.nif",
+  "sig": "STAT",
+  "obnd": [
+   -550,
+   -399,
+   -147,
+   -84,
+   -45,
+   94
+  ]
+ },
+ "ARGCbMineShaft": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineShaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   6,
+   -99,
+   206,
+   204,
+   99,
+   968
+  ]
+ },
+ "ARGCbMineTimber": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3332,
+   -1177,
+   8,
+   1267,
+   2464,
+   844
+  ]
+ },
+ "ARGCbMineBroken": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBroken.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3303,
+   -297,
+   14,
+   -212,
+   2441,
+   317
+  ]
+ },
+ "ARGCbMineFace": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineFace.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1363,
+   1425,
+   40,
+   -1018,
+   1575,
+   123
+  ]
+ },
+ "ARGCbMineWall": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineWall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1941,
+   -44,
+   5,
+   -1801,
+   289,
+   308
+  ]
+ },
+ "ARGCbMineNine": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineNine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1865,
+   -288,
+   7,
+   -1100,
+   454,
+   255
+  ]
+ },
+ "ARGCbMineNest": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineNest.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2406,
+   217,
+   21,
+   -2046,
+   532,
+   49
+  ]
+ },
+ "ARGCbGalleryDoor": {
+  "model": "Argonia\\Coldbrine\\ARGCbGalleryDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   -5,
+   1,
+   83,
+   5,
+   152
+  ]
+ },
+ "ARGCbPanHouseInside": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside.nif",
+  "sig": "STAT",
+  "obnd": [
+   -632,
+   -259,
+   -9,
+   632,
+   252,
+   378
+  ]
+ },
+ "ARGCbPanHouseDoor": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   -5,
+   1,
+   88,
+   5,
+   157
+  ]
+ },
+ "ARGCbHutInside": {
+  "model": "Argonia\\Coldbrine\\ARGCbHutInside.nif",
+  "sig": "STAT",
+  "obnd": [
+   -209,
+   -157,
+   -9,
+   205,
+   167,
+   301
+  ]
+ },
+ "ARGCbHutDoor": {
+  "model": "Argonia\\Coldbrine\\ARGCbHutDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   -5,
+   1,
+   81,
+   5,
+   157
+  ]
+ },
+ "ARGCbShedInside": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedInside.nif",
+  "sig": "STAT",
+  "obnd": [
+   -294,
+   -189,
+   -9,
+   294,
+   179,
+   245
+  ]
+ },
+ "ARGCbShedDoor": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   -5,
+   1,
+   81,
+   3,
+   154
+  ]
+ },
+ "ARGCbPanWall1": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1335,
+   -589,
+   329,
+   1432,
+   585,
+   484
+  ]
+ },
+ "ARGCbPanFloor1": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1235,
+   -543,
+   412,
+   1389,
+   507,
+   415
+  ]
+ },
+ "ARGCbPanWall2": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1477,
+   -621,
+   289,
+   1465,
+   540,
+   458
+  ]
+ },
+ "ARGCbPanFloor2": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1429,
+   -574,
+   380,
+   1394,
+   540,
+   383
+  ]
+ },
+ "ARGCbPanWall3": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1626,
+   -532,
+   258,
+   1551,
+   390,
+   421
+  ]
+ },
+ "ARGCbPanFloor3": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1585,
+   -484,
+   349,
+   1504,
+   514,
+   352
+  ]
+ },
+ "ARGCbPanWall4": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1621,
+   -544,
+   234,
+   1775,
+   482,
+   389
+  ]
+ },
+ "ARGCbPanFloor4": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1540,
+   -501,
+   317,
+   1732,
+   496,
+   320
+  ]
+ },
+ "ARGCbPanWall5": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1485,
+   -594,
+   203,
+   1769,
+   485,
+   363
+  ]
+ },
+ "ARGCbPanFloor5": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1413,
+   -543,
+   286,
+   1727,
+   485,
+   289
+  ]
+ },
+ "ARGCbPanWall6": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1087,
+   -605,
+   168,
+   1456,
+   505,
+   326
+  ]
+ },
+ "ARGCbPanFloor6": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1021,
+   -562,
+   254,
+   1415,
+   497,
+   257
+  ]
+ },
+ "ARGCbPanWall7": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanWall7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1298,
+   -727,
+   156,
+   1365,
+   620,
+   294
+  ]
+ },
+ "ARGCbPanFloor7": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanFloor7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1204,
+   -623,
+   204,
+   1320,
+   583,
+   235
+  ]
+ },
+ "ARGCbHeapA": {
+  "model": "Argonia\\Coldbrine\\ARGCbHeapA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -72,
+   -53,
+   -5,
+   69,
+   76,
+   40
+  ]
+ },
+ "ARGCbHeapB": {
+  "model": "Argonia\\Coldbrine\\ARGCbHeapB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -76,
+   -6,
+   77,
+   67,
+   46
+  ]
+ },
+ "ARGCbHeapC": {
+  "model": "Argonia\\Coldbrine\\ARGCbHeapC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -58,
+   -5,
+   59,
+   65,
+   31
+  ]
+ },
+ "ARGCbHeapD": {
+  "model": "Argonia\\Coldbrine\\ARGCbHeapD.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -76,
+   -5,
+   62,
+   77,
+   18
+  ]
+ },
+ "ARGCbWell": {
+  "model": "Argonia\\Coldbrine\\ARGCbWell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -98,
+   -271,
+   -154,
+   101,
+   101,
+   124
+  ]
+ },
+ "ARGCbPanSteps": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1227,
+   120,
+   155,
+   3271,
+   6397,
+   421
+  ]
+ },
+ "ARGCbPanHouse": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -728,
+   -347,
+   -57,
+   728,
+   353,
+   530
+  ]
+ },
+ "ARGCbHeadframe": {
+  "model": "Argonia\\Coldbrine\\ARGCbHeadframe.nif",
+  "sig": "STAT",
+  "obnd": [
+   -483,
+   -247,
+   -161,
+   346,
+   250,
+   707
+  ]
+ },
+ "ARGCbHut": {
+  "model": "Argonia\\Coldbrine\\ARGCbHut.nif",
+  "sig": "STAT",
+  "obnd": [
+   -292,
+   -245,
+   -40,
+   292,
+   247,
+   327
+  ]
+ },
+ "ARGCbShed": {
+  "model": "Argonia\\Coldbrine\\ARGCbShed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -364,
+   -254,
+   -15,
+   363,
+   254,
+   268
+  ]
+ },
+ "ARGCbCookFire": {
+  "model": "Argonia\\Coldbrine\\ARGCbCookFire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -164,
+   -140,
+   -22,
+   155,
+   153,
+   106
+  ]
+ },
+ "ARGCbShedBar": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedBar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -7,
+   -16,
+   62,
+   5,
+   6
+  ]
+ },
+ "ARGCbDark": {
+  "model": "Argonia\\Coldbrine\\ARGCbDark.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -67,
+   0,
+   0,
+   67,
+   0,
+   154
+  ]
+ },
+ "ARGCbHollow": {
+  "model": "Argonia\\Coldbrine\\ARGCbHollow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -509,
+   -489,
+   -284,
+   442,
+   510,
+   289
+  ]
+ },
+ "ARGCbAdit": {
+  "model": "Argonia\\Coldbrine\\ARGCbAdit.nif",
+  "sig": "STAT",
+  "obnd": [
+   -591,
+   -320,
+   -39,
+   369,
+   347,
+   321
+  ]
+ }
+}

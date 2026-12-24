@@ -1,10 +1,13 @@
 """python cities/coldbrine/spaces.py [name ...]     Every space people live or work in, furnished by relation, both places: the mine and three rooms; the yard, the pans, the
 hollow, the older shaft's mouth; the wardens' house and the ground by the bar. Writes draft/rooms/<room>/, draft/outdoors/<space>/, spaces.json, held.json, fires.json,
 interactions.json, water.json, plants.json, lights.json and reservations.json of each place. Seconds."""
+import contextlib
 import hashlib
+import io
 import json
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -12,6 +15,7 @@ import inside
 import land
 import mine
 import mine_room
+import models
 import rooms
 from furnishing import H, HERE, PLACE, U, Space, box, boxed, check, goods, it, pallet, site, spin, turn, world, write
 from land import ground
@@ -313,7 +317,7 @@ def wardens():
     S.hold("spears", "three spears, leaning", 4.32, 5.72, 2.4, "in the corner by the stair", 0.)
     S.hold("cloaks", "a wet cloak, hung", -1.5, 5.98, math.pi, "on the post by the fire, drying", 1.75)
     S.hold("cards", "bone dice in a bowl", -1.75, 3.9, .2, "on the floor by the fire", .0)
-    S.fires += [dict(id="hearth", kind="cook", at=r3((u, v-.02, .13)), width=.5, light=True, fixture="ARGMgHearth"), dict(id="lamp", kind="lantern", at=[1.0, 3.65, 1.65], light=True, fixture="held: the hanging lantern")]
+    S.fires += [dict(id="hearth", kind="cook", at=r3((u, v-.02, .13)), width=.56, light=False, why="the lamp over the middle of the one room reaches it: two lights so near would double", fixture="ARGMgHearth"), dict(id="lamp", kind="lantern", at=[1.0, 3.65, 1.65], light=True, fixture="held: the hanging lantern")]
     S.people += [dict(who=WARD, at="hearth", side="front", does="minds the pot"), dict(who=WARD, spot="bed.4", does="sleeps by day")]
     return S.write("The wardens' house", WARD, "a room of reed and rope in the branches over the road: five mats, a clay hearth and one chest", things, ((3.4, 6.75, 0.), math.pi), "guard", "from the stair to the hearth, and to the rope at the back", "Saxhleel",
                    left=[dict(id="wall-"+s, at="zone:A", wall=s, why="mats that roll up: nothing is hung on them") for s in "nesw"])
@@ -321,10 +325,10 @@ def wardens():
 
 def at_bar():
     (x, y), a, _ = site("marshgate", "Bar")
-    S = Space("marshgate", "BarFoot", *(turn((3.7, 13.9), a)+(x, y)), a, None, (-1.6, -1.7, 1.5, 1.7), 3.)
+    S = Space("marshgate", "BarFoot", *(turn((5.0, 13.9), a)+(x, y)), a, None, (-1.6, -1.7, 1.5, 1.7), 3.)
     S.spot("wood", "store", .75, .45, H, (1.1, .6, .6), S.under(.75, .45))
     S.spot("seat", "seat", .1, -.75, H, (.5, .5, .5), S.under(.1, -.75))
-    things = [it("wood", "firewood", "store", "for the basket: it burns from dusk", WARD, fills="wood"), it("seat", "stool", "seat", "the bar's warden sits when nobody comes", WARD, fills="seat"), it("jar", "wide jar", "store", "water; a stranger may drink", WARD, at="wood", side="left", gap=.12), it("catch", "lidded basket", "store", "crabs out of the ditch, for the pot upstairs", WARD, at="wood", side="right", gap=.12)]
+    things = [it("wood", "firewood", "store", "for the basket: it burns from dusk", WARD, fills="wood"), it("seat", "stool", "seat", "the bar's warden sits when nobody comes", WARD, fills="seat"), it("jar", "wide jar", "store", "water; a stranger may drink", WARD, at="catch", side="right", gap=.12), it("catch", "lidded basket", "store", "crabs out of the ditch, for the pot upstairs", WARD, at="wood", side="right", gap=.12)]
     S.people.append(dict(who=WARD, spot="npc.warden-bar", does="stops whoever comes"))
     return S.write("By the bar", WARD, "the open bar, a basket of fire on a post, and a warden's seat", things, ((-1.4, 1.3), -2.2), "ring", "the way from the road to the stair", "Saxhleel")
 
@@ -333,17 +337,28 @@ OUT = dict(CookFire=by_fire, WhitePan=white_pan, PanYard=carts, ShaftHead=shaft_
 BARE = dict(Well=well, Channel=channel)
 
 
-def outdoors(want):
-    for n, make in OUT.items():
-        if not want or n in want:
-            make()
+def _one(n):
+    say = io.StringIO()
+    with contextlib.redirect_stdout(say):
+        q = {**OUT, **ROOMS}[n]()
+    if n in OUT:
+        q.solids = []
+    return n, q if n in OUT else None, say.getvalue()
 
 
 def main(want=()):
-    outdoors(want)
-    for n, make in ROOMS.items():
-        if not want or n in want:
-            make()
+    for p in ("coldbrine", "marshgate"):
+        models.pieces(p)
+    names = [n for n in (*ROOMS, *OUT) if not want or n in want]
+    names.sort(key=lambda n: n != "Mine")
+    with ProcessPoolExecutor(4) as ex:
+        got = list(ex.map(_one, names))
+    print("".join(q[2] for q in got), end="")
+    if not want:
+        import place
+        import spots
+        place.main({n: q for n, q, _ in got if q}, [f() for f in BARE.values()])
+        spots.main()
 
 
 if __name__ == "__main__":

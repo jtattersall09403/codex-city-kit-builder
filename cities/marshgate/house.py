@@ -424,7 +424,7 @@ def hearth():
     return M
 
 
-BAR = (2.75, 10.2)                 # the post the long bar turns on
+BAR = (3.75, 10.2)                 # the post the long bar turns on
 
 
 def bar():
@@ -458,7 +458,7 @@ def bar():
     return M
 
 
-BASKET = (3.4, 16.2)
+BASKET = (4.2, 16.2)
 
 
 def basket():

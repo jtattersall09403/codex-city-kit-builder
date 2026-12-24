@@ -95,6 +95,13 @@ def crown(M, seed, swell=0., cut=None, end=False, notch=False, tail=1., nx=22, n
         t = np.linspace(0, math.tau, 11)
         R = np.array([[(hole[0]+hole[2]*1.45*math.cos(a), hole[1]+hole[2]*1.45*math.sin(a), z) for a in t] for z in (4.1, 6., GAP_Z+.05)])
         M.grid(MASS, R, np.stack(np.broadcast_arrays(t[None], np.array([0, .7, 1.4])[:, None]), -1), .28, True, flip=True)
+    if end:                                                 # and its last ring is shut
+        e = P[0, :-1]
+        c = e.mean(0)
+        A = np.stack([e, np.roll(e, -1, 0), np.repeat(c[None], len(e), 0)], 1)
+        if np.cross(A[:, 1]-A[:, 0], A[:, 2]-A[:, 0]).sum(0)[0] > 0:
+            A = A[:, ::-1]
+        M.tris(MASS, A, A[..., 1:]/3., .45)
     if cut is not None:                                     # the square cut: a dark face of lopped leaf, and the ends of the branches that were sawn
         M.poly(MASS, P[-1, :-1] if np.cross(P[-1, 5]-P[-1, 0], P[-1, 25]-P[-1, 5])[0] > 0 else P[-1, :-1][::-1], None, .42)
     return P, C

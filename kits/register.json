@@ -1270,6 +1270,24 @@
    "by": "Coldbrine and Marshgate cloud session",
    "repo": "kits",
    "updated": "2026-12-24",
+   "borrows": [
+    {
+     "file": "cities/coldbrine/stock.py",
+     "why": "two places that touch, one build: they share their old timber, iron and rope"
+    },
+    {
+     "file": "cities/coldbrine/land.py",
+     "why": "one ground and one frame for both places"
+    },
+    {
+     "file": "cities/coldbrine/models.py",
+     "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/spots.py",
+     "why": "one build"
+    }
+   ],
    "held": [
     "every loose thing a player can take"
    ]

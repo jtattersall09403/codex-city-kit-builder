@@ -458,7 +458,7 @@ def headframe():
                     M.quad(WALL, p[i]-[0, 0, .3], p[j]-[0, 0, .3], p[j], p[i], None, .6)
             t += w
     # the stair: broad cut steps, worn in the middle, and boards on the last of them
-    n = 8
+    n = 9
     zs = np.linspace(0, zf, n+1)
     run = (-2.15-x0)/n
     for i in range(n):
@@ -474,9 +474,9 @@ def headframe():
     M.poly(WALL, [(-2.2, -d, zf), (x1, -d, zf), (x1, d, zf), (-2.2, d, zf)], None, .5)
     px = -.95
     for y in (-.98, .98):
-        craft.member(M, (px, y, zf-.1), (px, y, .02), .26, .26, T, "beam0", col=.8, arris=.018)
-    craft.member(M, (px, -1.42, -.02), (px, 1.42, -.02), .30, .28, T, "beam1", col=.85, arris=.018)
-    dark(M, *[np.array(p) for p in ((px+.35, -d, zf), (px+.35, d, zf), (px+.35, d, -.02), (px+.35, -d, -.02))][::-1] if False else [np.array(p) for p in ((px+.35, d, zf), (px+.35, -d, zf), (px+.35, -d, -.02), (px+.35, d, -.02))])
+        craft.member(M, (px, y, zf-.1), (px, y, .12), .26, .26, T, "beam0", col=.8, arris=.018)
+    craft.member(M, (px, -1.62, .25), (px, 1.62, .25), .30, .28, T, "beam1", col=.85, arris=.018)       # it stands over the deck as a kerb: 2.2 metres clear under it
+    dark(M, *[np.array(p) for p in ((px+.35, d, zf), (px+.35, -d, zf), (px+.35, -d, .05), (px+.35, d, .05))])
     # the deck over the shaft, with its square hole and the coaming round it
     for x in np.arange(px+.10, x1+.1, .245):
         for a, b in (((-d-.3, -.72), (.72, d+.3)) if sx-.72 < x < sx+.72 else ((-d-.3, d+.3),)):
@@ -484,7 +484,8 @@ def headframe():
     for a, b in (((sx-.78, -.8), (sx+.78, -.8)), ((sx-.78, .8), (sx+.78, .8)), ((sx-.8, -.72), (sx-.8, .72)), ((sx+.8, -.72), (sx+.8, .72))):
         craft.member(M, (*a, .22), (*b, .22), .13, .24, T, "beam0", col=.85, arris=.012)
     dark(M, *[np.array(p) for p in ((sx-.75, -.75, -.25), (sx+.75, -.75, -.25), (sx+.75, .75, -.25), (sx-.75, .75, -.25))])
-    M.solid(((px+x1)/2, 0, -.04), (x1-px, 2*d+.6, .24))
+    M.solid(((px+.40+x1)/2, 0, -.04), (x1-px-.40, 2*d+.6, .24))
+    M.solid((px, 0, .25), (.30, 3.2, .28))
     M.solid((sx, 0, .3), (1.7, 1.7, .5))
     M.solid((low[0], 0, .55), (.3, 1.4, 1.2))
     # a rail along the cut, on the side people pass
@@ -756,8 +757,30 @@ def cook_fire():
     return M
 
 
+def way_dark():
+    """The black of a passage, by itself: the door that a player goes through where there is no leaf. It stands on its foot and looks along +y."""
+    M = mesh.Mesh()
+    dark(M, *[np.array(p) for p in ((.95, 0, 0), (-.95, 0, 0), (-.95, 0, 2.2), (.95, 0, 2.2))])
+    M.solid((0, -.10, 1.1), (1.9, .16, 2.2))
+    return M
+
+
+# where a passage begins, in its own piece's metres: (piece, x, y, z, turn, scale)
+DARKS = dict([("coldbrine/headframe", ("Headframe", -.62, 0., None, math.pi/2, 1.)), ("coldbrine/hollow", ("Hollow", -4.95, .75, .06, -math.pi/2, 1.25)), ("coldbrine/older-shaft", ("Adit", -2.62, 0., -.02, -math.pi/2, 1.2))])
+
+
+def dark_site():
+    out = []
+    for slot, (n, x, y, z, a, s) in DARKS.items():
+        q = land.YARD[n] if n in land.YARD else (*(land.HOLLOW if n == "Hollow" else land.ADIT)["at"], (land.HOLLOW if n == "Hollow" else land.ADIT)["turn"], (land.HOLLOW if n == "Hollow" else land.ADIT)["floor"])
+        z = land.PIT["z"]-q[3]+.004 if z is None else z
+        c, t = math.cos(q[2]), math.sin(q[2])
+        out.append((slot, ("Dark", q[0]+x*c-y*t, q[1]+x*t+y*c, q[2]+a, q[3]+z, s)))
+    return out
+
+
 def pieces():
-    return dict(PanHouse=pan_house(), Headframe=headframe(), Hut=hut(), Shed=shed(), CookFire=cook_fire(), PanHouseDoor=leaf(DW, DH, T, seed=1), HutDoor=leaf(HW, HH, T, seed=2), ShedDoor=leaf(SW, SHH, O, "shed", seed=3), ShedBar=shed_bar())
+    return dict(PanHouse=pan_house(), Headframe=headframe(), Hut=hut(), Shed=shed(), CookFire=cook_fire(), PanHouseDoor=leaf(DW, DH, T, seed=1), HutDoor=leaf(HW, HH, T, seed=2), ShedDoor=leaf(SW, SHH, O, "shed", seed=3), ShedBar=shed_bar(), Dark=way_dark())
 
 
 def pieces_leaf(k):
@@ -781,7 +804,7 @@ def site():
     for k, n, x, y, t, z in leaves():
         p = on(n, x, y, z)
         out.append((k, p[0], p[1], land.YARD[n][2]+t, p[2], 1.))
-    return out
+    return out+[r for _, r in dark_site()]
 
 
 if __name__ == "__main__":

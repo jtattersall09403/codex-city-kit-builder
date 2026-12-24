@@ -1,0 +1,648 @@
+{
+ "spaces": [
+  {
+   "id": "CookFire",
+   "name": "The diggers' cook fire",
+   "use": "yard",
+   "for": "a fire in the open between shed and pan-house, and what six can sit on",
+   "holder": "the diggers",
+   "ground": 143.5,
+   "outline": [
+    [
+     200883.0,
+     147820.4
+    ],
+    [
+     201289.0,
+     147820.4
+    ],
+    [
+     201289.0,
+     148184.4
+    ],
+    [
+     200883.0,
+     148184.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      201268.0,
+      148163.4,
+      143.6
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       201268.0,
+       148163.4,
+       143.6
+      ],
+      [
+       201086.0,
+       148002.4,
+       143.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      201268.0,
+      148163.4,
+      259.1
+     ],
+     "target": [
+      201086.0,
+      148002.4,
+      199.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WhitePan",
+   "name": "The white pan",
+   "use": "yard",
+   "for": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it",
+   "holder": "the diggers",
+   "ground": 227.5,
+   "outline": [
+    [
+     201002.0,
+     149528.4
+    ],
+    [
+     201527.0,
+     149528.4
+    ],
+    [
+     201527.0,
+     150018.4
+    ],
+    [
+     201002.0,
+     150018.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      201422.0,
+      149486.4,
+      227.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       201422.0,
+       149486.4,
+       227.5
+      ],
+      [
+       201264.5,
+       149773.4,
+       227.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      201422.0,
+      149486.4,
+      343.0
+     ],
+     "target": [
+      201264.5,
+      149773.4,
+      283.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PanYard",
+   "name": "Before the pan-house",
+   "use": "yard",
+   "for": "casks and sacks that wait for the cart",
+   "holder": "the overseer",
+   "ground": 149.4,
+   "outline": [
+    [
+     201538.1,
+     147974.4
+    ],
+    [
+     201955.8,
+     148018.3
+    ],
+    [
+     201928.0,
+     148282.9
+    ],
+    [
+     201510.3,
+     148239.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      201579.2,
+      147985.8,
+      146.6
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       201579.2,
+       147985.8,
+       146.6
+      ],
+      [
+       201733.1,
+       148128.6,
+       149.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      201579.2,
+      147985.8,
+      262.1
+     ],
+     "target": [
+      201733.1,
+      148128.6,
+      205.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShaftHead",
+   "name": "The head of the shaft",
+   "use": "yard",
+   "for": "ropes and buckets by the headframe",
+   "holder": "the overseer",
+   "ground": 169.5,
+   "outline": [
+    [
+     201540.5,
+     148775.7
+    ],
+    [
+     201869.4,
+     148895.5
+    ],
+    [
+     201797.6,
+     149092.8
+    ],
+    [
+     201468.7,
+     148973.1
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      201559.6,
+      148805.1,
+      169.4
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       201559.6,
+       148805.1,
+       169.4
+      ],
+      [
+       201669.0,
+       148934.3,
+       169.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      201559.6,
+      148805.1,
+      284.9
+     ],
+     "target": [
+      201669.0,
+      148934.3,
+      225.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShedFront",
+   "name": "Before the bunk shed",
+   "use": "yard",
+   "for": "a door that is barred on this side",
+   "holder": "the overseer",
+   "ground": 134.0,
+   "outline": [
+    [
+     200359.8,
+     147146.4
+    ],
+    [
+     200639.1,
+     147165.9
+    ],
+    [
+     200626.4,
+     147347.5
+    ],
+    [
+     200347.1,
+     147328.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      200609.7,
+      147184.9,
+      130.0
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       200609.7,
+       147184.9,
+       130.0
+      ],
+      [
+       200493.1,
+       147247.0,
+       134.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      200609.7,
+      147184.9,
+      245.5
+     ],
+     "target": [
+      200493.1,
+      147247.0,
+      190.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HutFront",
+   "name": "By the hut",
+   "use": "yard",
+   "for": "the overseer's own wood and water",
+   "holder": "the overseer",
+   "ground": 137.3,
+   "outline": [
+    [
+     201845.6,
+     147686.2
+    ],
+    [
+     202122.9,
+     147647.3
+    ],
+    [
+     202153.6,
+     147865.6
+    ],
+    [
+     201876.3,
+     147904.6
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      201899.2,
+      147866.0,
+      142.6
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       201899.2,
+       147866.0,
+       142.6
+      ],
+      [
+       201999.6,
+       147775.9,
+       137.3
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      201899.2,
+      147866.0,
+      258.1
+     ],
+     "target": [
+      201999.6,
+      147775.9,
+      193.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Hollow",
+   "name": "The hollow",
+   "use": "yard",
+   "for": "a mouth in the slope under the last pan, a pool of brine with a white rim, and a hole at its back",
+   "holder": "Neeja",
+   "ground": 73.5,
+   "outline": [
+    [
+     199354.0,
+     149689.8
+    ],
+    [
+     198860.8,
+     149490.5
+    ],
+    [
+     199018.1,
+     149101.1
+    ],
+    [
+     199511.4,
+     149300.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      198968.2,
+      149262.1,
+      67.7
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       198968.2,
+       149262.1,
+       67.7
+      ],
+      [
+       199186.1,
+       149395.4,
+       73.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      198968.2,
+      149262.1,
+      183.2
+     ],
+     "target": [
+      199186.1,
+      149395.4,
+      129.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OlderMouth",
+   "name": "The older shaft's mouth",
+   "use": "yard",
+   "for": "a cut in the hill, with bent props and nobody's tools",
+   "holder": "the overseer",
+   "ground": 80.5,
+   "outline": [
+    [
+     198747.4,
+     151395.7
+    ],
+    [
+     198227.5,
+     151322.6
+    ],
+    [
+     198258.7,
+     151100.8
+    ],
+    [
+     198778.6,
+     151173.9
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      198285.7,
+      151210.6,
+      96.4
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       198285.7,
+       151210.6,
+       96.4
+      ],
+      [
+       198503.1,
+       151248.3,
+       80.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      198285.7,
+      151210.6,
+      211.9
+     ],
+     "target": [
+      198503.1,
+      151248.3,
+      136.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Well",
+   "name": "The brine well",
+   "use": "yard",
+   "for": "the old stone well over the first pan, and its trough",
+   "holder": "the diggers",
+   "ground": 437.6,
+   "outline": [
+    [
+     204642.0,
+     155352.4
+    ],
+    [
+     205062.0,
+     155352.4
+    ],
+    [
+     205062.0,
+     155772.4
+    ],
+    [
+     204642.0,
+     155772.4
+    ]
+   ],
+   "ways_in": [],
+   "ways": [],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  }
+ ]
+}

@@ -114,12 +114,12 @@ def main(out, want):
             S.piece(k, m)
         for k, x, y, a, z, s in D["refs"]:
             S.place(k, (x, y, z), a, s)
-        if not only:
+        if not only and not os.environ.get("FAR"):
             import fires
             fires.show(S, night)
         for w in W:
             eye, aim, lens, *more = VIEWS[w.rstrip("!")]
-            S.shoot(Path(out)/f"{w.rstrip('!')}{'-night' if night else ''}.jpg", eye, aim, lens, size=tuple(int(v) for v in os.environ.get("SIZE", "1200x750").split("x")), spp=int(os.environ.get("SPP", "20")), exposure=(1.2 if night else .1)+sum(more))
+            S.shoot(Path(out)/f"{w.rstrip('!')}{'-night' if night else ''}.jpg", eye, aim, lens, size=tuple(int(v) for v in os.environ.get("SIZE", "1200x750").split("x")), spp=int(os.environ.get("SPP", "20")), exposure=(2.2 if night else .1)+sum(more))
 
 
 if __name__ == "__main__":

@@ -36,7 +36,13 @@ def meshes():
     for k, (a, b, c) in models()["parts"].items():
         m = out[k] = mesh.Mesh()
         m.parts, m.boxes, m.hulls = a, b, c
-    return out
+    import mend
+    E = [v[0] for k, v in mine.VIEWS.items() if k != "plan"]+[(*p, z+1.65) for *p, z in EYES]
+    return mend.mend(out, [(*q, 1.) for q in mine.standing(out)], E, "mine")
+
+
+# where people stand, beside the views: x, y and the floor
+EYES = [(14.5, -7., 8.2), (13., -13., 6.), (4., -14.4, 4.), (-8.2, -3., .45), (-8.2, 4., .45), (-13., 9.5, .5), (-17., 15., .5), (-16.5, 20.5, .56), (-26., 14.5, .5), (-34., 24., .9), (-37., 29., 1.6), (-42., 32.5, 2.4), (-32., 5.3, .42), (-38., 1.5, .5), (-24., 0., .4), (-18., 1.5, .4), (-17.5, -2., .4)]
 
 
 def fires():

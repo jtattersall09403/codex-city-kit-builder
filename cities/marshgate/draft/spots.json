@@ -6,13 +6,13 @@
   "at": [
    204223.3,
    148281.6,
-   106.6
+   109.9
   ],
   "turn": 2.4196,
   "metres": [
    21.018,
    -11.611,
-   1.523
+   1.57
   ],
   "for": "beside the open bar on the north side, facing the road: he stops the player and speaks first"
  },
@@ -49,5 +49,141 @@
    1.497
   ],
   "for": "15 metres past the gap on the road's south side: an arm for Ysan, an arm for Thorn, the boards plain"
+ },
+ {
+  "id": "bed.1",
+  "need": "outpost-29-m66",
+  "kind": "bed",
+  "at": [
+   204426.0,
+   147495.0,
+   560.0
+  ],
+  "turn": 0.8488,
+  "metres": [
+   23.914,
+   -22.849,
+   8.0
+  ],
+  "for": "a warden's mat"
+ },
+ {
+  "id": "bed.2",
+  "need": "outpost-29-m66",
+  "kind": "bed",
+  "at": [
+   204526.8,
+   147609.5,
+   560.0
+  ],
+  "turn": 0.8488,
+  "metres": [
+   25.354,
+   -21.213,
+   8.0
+  ],
+  "for": "a warden's mat"
+ },
+ {
+  "id": "bed.3",
+  "need": "outpost-29-m66",
+  "kind": "bed",
+  "at": [
+   204627.6,
+   147724.0,
+   560.0
+  ],
+  "turn": 0.8488,
+  "metres": [
+   26.795,
+   -19.577,
+   8.0
+  ],
+  "for": "a warden's mat"
+ },
+ {
+  "id": "bed.4",
+  "need": "outpost-29-m66",
+  "kind": "bed",
+  "at": [
+   204389.8,
+   147845.8,
+   560.0
+  ],
+  "turn": -2.2928,
+  "metres": [
+   23.397,
+   -17.837,
+   8.0
+  ],
+  "for": "a warden's mat"
+ },
+ {
+  "id": "bed.free",
+  "need": "outpost-29-m66",
+  "kind": "bed",
+  "at": [
+   204663.6,
+   147955.4,
+   560.0
+  ],
+  "turn": 2.4196,
+  "metres": [
+   27.308,
+   -16.271,
+   8.0
+  ],
+  "for": "a mat for a traveller"
+ },
+ {
+  "id": "report.chest",
+  "need": "outpost-29-m66",
+  "kind": "container",
+  "at": [
+   204713.0,
+   147801.9,
+   560.0
+  ],
+  "turn": 0.8488,
+  "metres": [
+   28.014,
+   -18.465,
+   8.0
+  ],
+  "for": "against the back wall: a chest that a player opens or picks"
+ },
+ {
+  "id": "cook.pot",
+  "need": "outpost-29-m66",
+  "kind": "thing",
+  "at": [
+   204282.5,
+   147660.4,
+   568.4
+  ],
+  "turn": -2.2928,
+  "metres": [
+   21.865,
+   -20.485,
+   8.12
+  ],
+  "for": "the stew pot on the clay hearth, away from the mats"
+ },
+ {
+  "id": "bribe.box",
+  "need": "outpost-29-m66",
+  "kind": "container",
+  "at": [
+   204859.4,
+   147730.8,
+   -71.4
+  ],
+  "turn": 0.8488,
+  "metres": [
+   30.105,
+   -19.48,
+   -1.02
+  ],
+  "for": "a small box sunk among the roots at the rope's foot, under water"
  }
 ]
