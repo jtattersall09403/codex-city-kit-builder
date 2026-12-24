@@ -17,9 +17,9 @@ from shapely.geometry import LineString, Point, Polygon
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lite import fire
 if __package__:
-    from .put import HEADWAY, ROWS, SIDE, Boxes, Drawn, lay, table, turned
+    from .put import BARE, HEADWAY, ROWS, SIDE, Boxes, Drawn, backed, lay, table, turned
 else:
-    from furnish.put import HEADWAY, ROWS, SIDE, Boxes, Drawn, lay, table, turned
+    from furnish.put import BARE, HEADWAY, ROWS, SIDE, Boxes, Drawn, backed, lay, table, turned
 
 KINDS = fire.KINDS
 CELL = .05                                             # the floor is read this fine
@@ -485,6 +485,10 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     # what hangs, the light, and the walls
     free = {q.get('at') if not q.get('wall') else (q.get('at'), q['wall']) for q in furnish.get('left_free') or []}
     for i, t in L.items():
+        if 'hung' in t.t.row['put']:
+            off = backed(world, t.t)
+            if off > BARE:
+                say(i, f'no wall is behind {off:.0%} of it: an arch, an opening or a corner is there')
         if t.t.piece['kind'] in ('hung', 'over'):
             for l in lamps(record):
                 if l['kind'] == 'daylight' and t.lo < l['at'][2] + .3 and t.hi > l['at'][2] - .3 and t.plan.distance(Point(l['at'][:2])) < .25:

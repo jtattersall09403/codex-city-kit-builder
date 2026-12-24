@@ -54,7 +54,7 @@ A row has exactly one of the eight words in bold.
 | **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
-| **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
+| **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |
 | **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
 | **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
 
@@ -153,5 +153,7 @@ A piece of furniture is seen from an arm's length, longer than any wall. It gets
 3. **One study a room.** Generate one picture of the room as it should look, furniture and all, from the room's own words. Take from it how the pieces are made: joints, thickness, wear, how cloth falls. Copy no object from it outright. The picture stays out of the repository.
 4. **Model how it was made.** Boards have thickness, gaps and ends. Joints have pegs or lashings. Dressed stone has chamfered, chipped edges, tool marks and shaped feet, and a seat worn hollow. Cloth sags between its supports, folds over a rail, has a hem and lashings, and no two lengths are the same. A piece someone stands beside takes 600 to 2,500 triangles; one that reads as a box is not done however few it costs.
 5. **Look at it enlarged.** Draw it from standing eyes at 1 m, on four sides, cut each picture into a grid and read every tile: flat faces, sharp edges, stretched grain, floating parts, two pieces through each other. Model again what fails, then look at it in its room.
+
+**Plants.** Never model a plant in a pot: build the pot with bare earth and write a `plants` row, as `docs/plant-kit.md` says.
 
 **Fires.** Never model a flame: write a `fires` row, as `docs/fire-kit.md` says.

@@ -316,13 +316,14 @@ def save(kits, file=FILE):
     Path(file).write_text(json.dumps(head | {'kits': kits}, indent=1, ensure_ascii=False) + '\n')
 
 
-def fires(kit):
-    """The faults of fire in a kit's export, where this checkout has one (kits/core/lite/fire.py, docs/fire-kit.md)."""
+def rows(kit):
+    """The faults of fire and of plants in a kit's export, where this checkout has one (kits/core/lite/fire.py and plants.py)."""
     sys.path.insert(0, str(ROOT / 'kits/core'))
-    from lite import fire
+    from lite import fire, plants
     out = []
     for d in sorted({'/'.join(f.split('/')[:2]) for f in kit.get('folders', []) if f.startswith('cities/')}):
-        out += [('fire', f"{kit['id']}: {space}: {b}") for space, bad in fire.export(ROOT / d / 'draft') if (space == 'outside') == ('interior' not in kit['id']) for b in bad]
+        for what, by in (('fire', fire), ('plant', plants)):
+            out += [(what, f"{kit['id']}: {space}: {b}") for space, bad in by.export(ROOT / d / 'draft') if (space == 'outside') == ('interior' not in kit['id']) for b in bad]
     return out
 
 
@@ -354,7 +355,7 @@ def main():
     else:
         bad = [f for f in faults(kits, [(k, l) for k, l, _ in seen]) if not a.kit or a.kit in f[1]]
         if a.here and a.kit:
-            bad += fires(next(k for k in kits if k['id'] == a.kit))
+            bad += rows(next(k for k in kits if k['id'] == a.kit))
         for level, s in bad:
             print(f'{level}: {s}')
         owed = sum(len(k.get('owed', [])) for k in kits)
