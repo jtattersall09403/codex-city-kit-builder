@@ -212,7 +212,7 @@ class Room:
         """The wall seen along d from a line `width` wide about a spot: its distance from the spot's middle, and the way it truly looks."""
         d = np.asarray(d, float)
         t = np.array([d[1], -d[0]])                    # along the wall, left to right for someone looking at it
-        us = np.linspace(-width / 2, width / 2, max(3, int(width / .08) + 1))
+        us = np.linspace(-width / 2 + .01, width / 2 - .01, max(3, int(width / .08) + 1))       # a centimetre in: one that ends where the next bay begins is not before it
         proud = None
         for start in starts:                           # from before the wall, and nearer where something stands before it
             o = np.array([[*(spot[:2] + t * u + d * start), spot[2] + h] for u in us for h in heights])

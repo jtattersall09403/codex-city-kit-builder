@@ -273,6 +273,20 @@ def loose(record, furnish):
     return out
 
 
+def unheld(furnish, words=None):
+    """What goods rows speak of that no loose piece shows: [(id, [words])]. Not a fault: nobody will see that word in the room."""
+    words = words or json.loads((Path(__file__).parent / 'words.json').read_text())
+    none = set(words['none'].split())
+    out = []
+    for r in furnish['things']:
+        if r.get('role') == 'goods':
+            said = re.findall('[a-z]+', (r.get('why') or '').lower())
+            got = [next((k for k in (w, w[:-1] if w.endswith('s') else w, w[:-2] if w.endswith('es') else w) if k in none), None) for w in said]
+            if got := list(dict.fromkeys(k for k in got if k)):
+                out.append((r['id'], got))
+    return out
+
+
 def check(record, furnish, solids, pieces=None, drawn=None):
     """(faults [(id, words)], Room). Every fault is one line for whoever furnishes the room."""
     T = pieces or table()
@@ -655,6 +669,8 @@ def main(argv):
         plan(room, record, argv[argv.index('--plan') + 1])
     for i, w in faults:
         print(f'{i}: {w}')
+    for i, w in unheld(furnish):
+        print(f"{i}: (no fault) nobody will see {', '.join(w)}: no loose piece shows it. Make it as a fixed thing, or say a thing from words.json")
     n, least, most = fullness(room, furnish.get('kind') if furnish.get('kind') in FULL else 'home')
     print(f"{record.get('shell') or d.name}: {n:.0f} pieces stand and hang (Skyrim has {least:.0f} to {most:.0f} on this much floor), {len(faults)} faults, {time.time() - t0:.1f} s")
     return 1 if faults else 0

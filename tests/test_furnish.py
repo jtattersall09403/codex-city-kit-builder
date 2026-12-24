@@ -240,6 +240,11 @@ class Furnish(unittest.TestCase):
         with self.assertRaises(Unput):
             hangs(hole).put(dict(rug, put=dict(rug['put'], hung='w', height=1.3)))
 
+    def test_a_word_no_loose_piece_shows_is_said(self):
+        from kits.core.furnish.check import unheld
+        rows = [dict(id='a', role='goods', why='two combs and a knife'), dict(id='b', role='goods', why='a knife'), dict(id='c', role='table', why='combs')]
+        self.assertEqual(unheld(dict(things=rows)), [('a', ['comb'])])
+
     def test_facing(self):
         for own in ('+x', '-y'):
             from furnish.put import OWN
