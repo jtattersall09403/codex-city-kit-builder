@@ -1,4 +1,4 @@
-"""A hand, as the tree makes it: from a mitten to one that is right. Figures and the room of hands both use it.
+"""A hand of root: from a mitten to one that is right. Figures and the room of hands both use it.
 
 side: 1 right, -1 left. d: the way the fingers point; p: the way the palm looks. curl: 0 open to 1 shut. fan: how far the fingers spread.
 """

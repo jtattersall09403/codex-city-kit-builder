@@ -4,7 +4,7 @@
 
 The tree stands at the head of the creek with the egg beside it. The line of figures goes off westward from the tree in the order
 in which they were made, the newest nearest, close together at first and further apart as they get worse. At its far end, over a low
-rise and beside another water, lies the first thing the tree ever made.
+rise and beside another water, lies the great crocodile of root, a grower's first seed doll.
 """
 import functools
 import hashlib
@@ -61,7 +61,8 @@ def patched(X, Y, Z):
         d = np.hypot(np.maximum(abs(u)-rx, 0), np.maximum(abs(v)-ry, 0))
         k = fade(d, .3, soft)
         return Z*(1-k)+z*k
-    Z = level(BEAST[0]-1.0, BEAST[1]+.2, BEAST[2], 5.6, 11.2, BEAST_Z, 5.0, Z)
+    c, s = math.cos(BEAST[2]), math.sin(BEAST[2])
+    Z = level(BEAST[0]-2.4*c+2.2*s, BEAST[1]-2.4*s-2.2*c, BEAST[2], 4.8, 15.3, BEAST_Z, 5.0, Z)          # from its claws to its back, and from the stump to the end of the tail
     Z = level(HOUSE[0]-.6, HOUSE[1]-.4, HOUSE[2], 2.8, 2.6, floor_house(), 3.2, Z)
     u, v = X-GATE[0], Y-GATE[1]
     top = float(natural(GATE[0], GATE[1]-LONG))
@@ -104,7 +105,7 @@ def line():
     for i, k in enumerate(names):
         g = np.random.default_rng(700+i)
         wob = 1.25*math.sin(i*2.05+.4)+.5*math.sin(i*.9)+g.uniform(-.25, .25)
-turn = H+(.55, .10, .85, -.25, .40, 1.05, .0, .70)[i % 8]+g.uniform(-.14, .14)          # they are guards: they look outward, away from the tree and over the walk
+        turn = H+(.55, .10, .85, -.25, .40, 1.05, .0, .70)[i % 8]+g.uniform(-.14, .14)          # they are guards: they look outward, away from the tree and over the walk
         px, py = x, y+wob
         if k.startswith("Figure02"):       # the fork of the two shows from the walk
             turn += H+.3
@@ -120,7 +121,7 @@ def seated():
     rows = [("Last", *LAST, ground(*LAST[:2]), "the last figure, who kneels by the pool with a smooth face"),
             ("House", *HOUSE, floor_house(), "the egg of root, the wardens' house"),
             ("Hearth", *turned(HOUSE, *egg.HEARTH), HOUSE[2], None, "the cook's fire under the egg's lip"),
-            ("Beast", *BEAST, BEAST_Z, "the first attempt, a horse with five legs and no head"),
+            ("Beast", *BEAST, BEAST_Z, "the great wooden crocodile on its side, a grower's first seed doll; its head has rotted off"),
             ("Mouth", *GATE, None, "the foot of the slump, two roots with the dark between them"),
             ("Rest", *REST, None, "the forked rest at the creek's head where the cook's spears lean"),
             ("Figure07c", *ROAD_ONE, None, "the figure beside the road, whose knees go the wrong way")]

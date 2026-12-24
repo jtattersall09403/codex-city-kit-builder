@@ -46,13 +46,9 @@
     0.035
    ],
    "width": 0.9,
-   "light": true,
-   "light_at": [
-    50.829,
-    20.749,
-    0.8
-   ],
-   "fixture": "ARGTeelHearth"
+   "light": false,
+   "fixture": "ARGTeelHearth",
+   "why": "embers that glow: the lantern in the egg, 5.0 metres off, is the light here"
   }
  ],
  "reserves": [

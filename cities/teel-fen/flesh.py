@@ -8,8 +8,8 @@ import math
 
 import numpy as np
 
-from stock import SKIN, STRAND, Body, V, tube, unit
-from grown import spline  # noqa: E402
+from stock import SKIN, STRAND, Body, V, mesh, tube, unit
+from grown import sheet, spline  # noqa: E402
 
 H = math.pi/2
 
@@ -56,7 +56,7 @@ def muscles(F, k=.010, wild=0., n=1.):
         for throat, turn in F.throats:
             for a in (-150, -95, -40, 10, 60, 118, 165):          # the neck
                 front = abs(a) < 45 and F.face_up
-                put([*(on(T, [(.60 if abs(a) < 20 else .72, turn+a*(.35 if abs(a) < 20 else .8), .004)]) if front else []), *on(T, [(.93, turn+a*1.05, .010), (1.0, turn+a, .004)]), *throat(a)], (.018, .030, .025, .016))
+                put([*(on(T, [(.60 if abs(a) < 20 else .72, turn+a*(.35 if abs(a) < 20 else .8), .004)]) if front else []), *on(T, [(.93, turn+a*1.05, .010)]+([] if front else [(1.0, turn+a, .004)])), *throat(a)], (.018, .030, .025, .016))
         if not F.throats and F.face_up:
             for a in range(-160, 181, 40):          # no head: they run up and close over
                 put([*on(T, [(.80, a, .004), (.95, a, .010)]), F.neck+V(math.sin(math.radians(a)), math.cos(math.radians(a)), .1)*.05, F.neck+(0, 0, .035)], (.018, .032, .032, .020))
@@ -117,7 +117,7 @@ def spread(F, k=.012):
             d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
             L, b = F.flare*g.uniform(.6, 1.25), ease(g, .45)
             r = g.uniform(.022, .036)*w
-            h = g.uniform(.14, .34)*w
+            h = g.uniform(*F.rise)*w
             p = lambda q: c+d*L*q+s*L*b*q*q+s*.05*L*math.sin(q*7+i)
             at = c
             if j < len(F.legs):          # it comes down the leg, wherever the leg is at that height
@@ -212,3 +212,19 @@ def kilt(F, long=.40, wide=1., slit=0.):
     q = V(c[0]+.05*w, c[1]+.135*w, z1)
     for i in range(2):
         B.sinew([q, q+V(.02-.05*i, .03, -.08)*w, q+V(.03-.07*i, .035, -.20-.04*i)*w], [.013*w, .012*w, .007*w], .006, 6)
+
+
+def curls(M, g, n, at, spread=.35, size=1.):
+    """What the knife took off: thin curls of pale wood that lie where they fell. Drawn from both sides."""
+    for i in range(n):
+        a, r, w = g.uniform(0, 2*math.pi), size*g.uniform(.016, .034), size*g.uniform(.014, .030)
+        c = V(*at)+(*(g.normal(size=2)*spread*.5), r*.85)
+        t = np.linspace(0, g.uniform(3.4, 7.5), 9)
+        q = r*(1-.055*t)
+        x, y = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
+        P = c+x*(q*np.cos(t))[:, None]+V(0, 0, 1)*(q*np.sin(t))[:, None]+y*(t*r*g.uniform(-.25, .25))[:, None]
+        N = x*np.cos(t)[:, None]+V(0, 0, 1)*np.sin(t)[:, None]
+        X = np.stack([P-y*w, P+y*w], 1)
+        UV = np.stack([np.stack([t*r, t*0-w], -1), np.stack([t*r, t*0+w], -1)], 1)/mesh.TILE[STRAND]+g.uniform(0, 1, 2)
+        for s in (1, -1):
+            sheet(M, STRAND, X, UV, np.stack([N*s, N*s], 1), 1.45 if s > 0 else 1.15)

@@ -20,13 +20,9 @@
    154.0
   ],
   "width": 0.9,
-  "light": true,
-  "light_at": [
-   -77442.0,
-   142518.4,
-   207.6
-  ],
-  "fixture": "ARGTeelHearth"
+  "light": false,
+  "fixture": "ARGTeelHearth",
+  "why": "embers that glow: the lantern in the egg, 5.0 metres off, is the light here"
  },
  {
   "id": "teel-fen/BodyNorth/lamp",

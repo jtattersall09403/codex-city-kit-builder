@@ -77,7 +77,7 @@ def lip():
               it("sack", "tied sack", "store", "salt", PAA, at="stool", side="right", gap=.1)]
     b = [round(float(v), 3) for v in (hx, hy, .035)]
     return S.record(PAA, "the pot and the tanning rack under the egg's lip", things, (.6, -3.6), (1.2, -5.0), "works", (0, 0), free="round the fire",
-                    people=[dict(who=PAA, at="stool", side="front", does="cooks")], fires=[dict(id="pot", kind="cook", at=b, width=.9, light=True, light_at=[b[0], b[1], .8], fixture="ARGTeelHearth")], where="the tree")
+                    people=[dict(who=PAA, at="stool", side="front", does="cooks")], fires=[dict(id="pot", kind="cook", at=b, width=.9, light=False, fixture="ARGTeelHearth", why="embers that glow: the lantern in the egg, 5.0 metres off, is the light here")], where="the tree")
 
 
 def kneel():
@@ -108,13 +108,13 @@ def creek():
 
 
 def body_north():
-    """Inside the first attempt, behind the round hole: what was taken out of the tree."""
+    """Inside the crocodile, behind the stump of its neck: what was taken out of the tree."""
     x, y, _ = at("Beast", 0, 6.9)
     S = Space(x, y, 0., BEAST_Z+.02, (2.0, 2.9), 3.)
     S.sol += near(x, y, 4.5, S.z, (), 3., .15, .10)
     S.floor(5., 9.)
-    S.spot("crate", "store", .66, .75, H, (.7, .5, .4))
-    S.spot("jars", "store", .80, -.30, H, (.35, .35, .4))
+    S.spot("crate", "store", .40, .75, H, (.7, .5, .4))
+    S.spot("jars", "store", .50, -.30, H, (.35, .35, .4))
     things = [it("crate", "crate", "store", "turned over for a table", TAKERS, fills="crate"),
               it("jar-1", "murk jar", "store", "one of five, stopped with clay", TAKERS, fills="jars"),
               it("jar-2", "murk jar", "store", "one of five", TAKERS, at="jar-1", side="right", gap=.08), it("jar-3", "murk jar", "store", "one of five", TAKERS, at="jar-1", side="front", gap=.08),

@@ -2,7 +2,7 @@
 
 Every figure looks along +y, stands on the ground at 0 and is rooted in it. Its own left is at -x. A figure is a few plain masses first
 (grown.Body), then its head's marks, its hands, the roots it stands on and the strands that run up from the mud into its limbs.
-WHO lists them from the far end to the tree: the order in which they were made.
+WHO lists them from the far end to the tree: the order in which they were pared.
 """
 import math
 
@@ -21,7 +21,7 @@ class Figure:
         """learnt: 0 at the first ones, 1 at the last: how well its grower knew the work."""
         self.B, self.M, self.g, self.learnt = Body(seed), mesh.Mesh(), np.random.default_rng(seed), learnt
         self.B.fine = 2.6          # a sheet made for the great things, drawn closer on a body
-        self.mat, self.size = STRAND, 1.
+        self.mat, self.size, self.rise = STRAND, 1., (.14, .34)
         self.feet, self.late, self.heads = [], [], []
         self.arms, self.legs, self.tails, self.posts = [], [], [], []
         self.face_up, self.shoulders, self.two, self.cloth, self.ridge, self.throats = True, True, False, None, None, []
@@ -78,15 +78,15 @@ class Figure:
         return P
 
     # --- finish
-    def make(self, faces=1300, step=0, roots=5, flare=.55, col=1., more=None, wild=None, bundles=1., leaves=None, **_):
+    def make(self, faces=1300, step=0, roots=5, flare=.55, col=1., more=None, wild=None, bundles=1., k=.010, leaves=None, **_):
         B, M, g = self.B, self.M, self.g
         self.roots, self.flare = max(4, round(roots*1.3/max(1, len(self.feet)**.5))), flare
         self.middle = np.mean([f for f, _ in self.feet], 0)
-        flesh.muscles(self, wild=.55*(1-self.learnt) if wild is None else wild, n=bundles)
+        flesh.muscles(self, k, wild=.55*(1-self.learnt) if wild is None else wild, n=bundles)
         P = np.concatenate([np.concatenate([L.P-L.R[:, None], L.P+L.R[:, None]]) for L in B.limbs]+[np.array([a, b]) for a, b in B.balls])
         lo, hi = P.min(0)-.08, P.max(0)+.08
         lo[2] = -.13
-        T, N = B.solid(.0125, round(faces*2.35), lo=lo, hi=hi, agg=4, keep=lambda c: c[:, 2] > -.115)
+        T, N = B.solid(step if 0 < step < .012 else .0125, faces if 0 < step < .012 else round(faces*1.85), lo=lo, hi=hi, agg=4, keep=lambda c: c[:, 2] > -.115)
 
         def shade(B, T, N, **k):          # an edge may jump a valley: a face knows its own middle too
             a = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3), **k).reshape(-1, 3)
@@ -120,7 +120,7 @@ class Figure:
             p, d = L.P[j]+(L.P[j+1]-L.P[j])*(t*(len(L.P)-1)-j), L.T[j]
             u = unit(Z-d*(Z@d)) if abs(d[2]) < .95 else -Y
             r = float(np.interp(t*(len(L.P)-1), np.arange(len(L.P)), L.R))+.012
-            h = .055*(1-.6*t)*self.size
+            h = .085*(1-.6*t)*self.size
             tube(self.M, [p+u*(r-.02)-d*.01, p+u*(r+h*.5)+d*h*.3, p+u*(r+h)+d*h*1.0], [h*.55, h*.42, h*.06], 4, STRAND, .98, up=np.cross(d, u), flat=1.6)
 
     def collide(self, most=7):
@@ -141,6 +141,13 @@ class Figure:
         k.setdefault("mat", STRAND)
         k.setdefault("sides", 5)
         return hand(self.M, w, d, p, side, seed=int(self.g.integers(1e6)), **k)
+
+
+def staff(F, at, long):
+    """A spear pared from one straight root that stands in the mud and goes up through the fist: shaft and point are one piece."""
+    x, y = at[0], at[1]
+    tube(F.M, [(x+.03, y+.03, -.15), (x+.01, y+.01, at[2]*.5), at, (x-.02, y-.01, long-.34)], [.021, .019, .020, .016], 6, STRAND, 1.1, tip=False)
+    tube(F.M, [(x-.02, y-.01, long-.36), (x-.021, y-.01, long-.30), (x-.023, y-.01, long-.20), (x-.026, y-.01, long)], [.014, .034, .040, .004], 6, STRAND, 1.25, up=X, flat=.30)
 
 
 def upright(F, H=1., lean=0., sway=0., wide=1., stance=.12, bend=.03, flat=.70, legs=True):
@@ -240,6 +247,8 @@ def headless(v):
     def more(F):
         F.hand(a, Y, -1, n=5, thumbs=0, size=.23, segs=2, curl=.15, fan=.5, uneven=.2)
         F.hand(b, Y, 1, n=4, thumbs=2, size=.23, segs=2, curl=.2, fan=.45, uneven=.2)
+    if v == 2:
+        flesh.kilt(F, .46, 1.05)
     return F.make(1100, .026, strands=6, more=more, thick=.03)
 
 
@@ -275,6 +284,8 @@ def fivehands(v):
     def more(F):
         for i, a in enumerate(A):
             F.hand(a, (0, .8, .5) if i % 2 else (.3, .9, .1), -1, n=4, thumbs=1, size=.215, segs=2, curl=.12+.06*i, fan=.38, uneven=.08)
+    if v != 1:
+        flesh.kilt(F, (.40, 0, .62)[v], 1.)
     return F.make(1060, .024, strands=4, more=more, roots=8)
 
 
@@ -294,6 +305,8 @@ def backwards(v):
     def more(F):
         F.hand(a, (.6, 0, .6), -1, curl=.2, size=.20, segs=2)
         F.hand(b, (-.6, 0, .6), 1, curl=.2, size=.20, segs=2)
+    if v == 1:
+        flesh.kilt(F, .44, 1.1)
     return F.make(1300, .023, strands=5, more=more, thick=.024, roots=8)
 
 
@@ -336,7 +349,11 @@ def chestface(v):
 
     def more(F):
         F.hand(a, (.5, .1, .8), -1, curl=.22, size=.195)
-        F.hand(b, (-.5, .1, .8), 1, curl=.22, size=.195)
+        F.hand(b, (-1, .3, 0) if v == 1 else (-.5, .1, .8), 1, curl=.95 if v == 1 else .22, size=.195, d=(.3, 1, 0) if v == 1 else None)
+        if v == 1:
+            staff(F, b.P[-1]+(-.042, .075, 0), 2.35)
+    if v != 1:
+        flesh.kilt(F, (.58, 0, .42)[v], 1.05)
     return F.make(1300, .022, strands=4, more=more, thick=.022, roots=8)
 
 
@@ -353,7 +370,10 @@ def giant(v):
 
     def more(F):
         F.hand(a, (0, -1, .1) if v else (0, .5, 1), -1, curl=.28, size=.26)
-        F.hand(b, (-.3, .1, 1) if v else (0, .5, 1), 1, curl=.28, size=.26)
+        F.hand(b, (-1, .3, 0) if v else (0, .5, 1), 1, curl=.95 if v else .28, size=.26, d=(.3, 1, 0) if v else None)
+        if v:
+            staff(F, b.P[-1]+(-.055, .10, 0), 3.05)
+    flesh.kilt(F, (.52, .70)[v], 1.25)
     return F.make(1100, .028, strands=5, more=more, thick=.030, roots=9, flare=.8)
 
 
@@ -372,6 +392,8 @@ def child(v):
     def more(F):
         F.hand(a, (.2, .2, 1), -1, curl=.18, size=.150)
         F.hand(b, (0, 1, .1), 1, curl=.12, size=.150)
+    if v == 1:
+        flesh.kilt(F, .34, 1.)
     return F.make(1250, .018, strands=4, more=more, thick=.018, roots=8, flare=.42, seat=.32)
 
 
@@ -389,6 +411,8 @@ def nearly(v):
     def more(F):       # it holds them out, and they are mittens
         F.hand(a, (.25, .1, 1), -1, n=4, fused=.50, curl=.10, size=.205)
         F.hand(b, (-.25, .1, 1), 1, n=4, fused=.50, curl=.10, size=.205)
+    if v != 2:
+        flesh.kilt(F, (.66, .42)[v], 1.05)
     return F.make(1450, .020, strands=4, more=more, thick=.020, roots=8, flare=.45)
 
 

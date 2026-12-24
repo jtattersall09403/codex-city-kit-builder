@@ -1,4 +1,4 @@
-"""A hand of the room, grown in one piece: arm, palm, knuckles, webs and thumb are one mass, its claws and the roots it stands on are strands.
+"""A hand of the room, grown in one piece: arm, palm, knuckles, webs and thumb are one mass, only its claws are laid on.
 
 It takes the same words as hands.hand, which is the plain one that the room is packed with; both put wrist, palm and fingertips in the same places.
 """
@@ -11,17 +11,17 @@ from stock import SKIN, STRAND, Body, V, mesh, tube, unit
 from grown import spline  # noqa: E402,I001
 
 
-def palm(at, n, w, d, p, side, wall, size, wrist, curl, fan=.3, thumbs=1, seed=0, fused=None, uneven=0., thick=.40, wide=1., fat=.054, lengths=None, faces=560, tone=1., shade=.6, count=4, scar=False):
-    """at, n: where it leaves the wall and the way the wall looks. w: the wrist. wall(D): the wall's own points D beside `at`."""
+def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fused=None, uneven=0., thick=.40, wide=1., fat=.054, lengths=None, faces=560, tone=1., shade=.6, count=4, scar=False):
+    """at, n: where it leaves the wall and the way the wall looks. w: the wrist. The roots it stands on are the wall's own."""
     g, M, B = np.random.default_rng(seed), mesh.Mesh(), Body(seed)
-    B.fine = 2.3
+    B.fine = 4. if count >= 4 and fused is None else 2.6          # pared: the finer the hand, the closer the grain
     at, w, d, p, S = V(*at), V(*w), unit(V(*d)), V(*p), size
     p = unit(p-d*(p@d))
     o = side*np.cross(d, p)
     P, W = .50*S, .225*S*wide*(1+.10*max(0, count-4))
     r = min(fat*S*1.08, .92*W/max(count, 1)) if count else 0
     L = np.linalg.norm(w-at)
-    arm = B.limb([at-n*.13, at+n*L*.05, at+n*L*.35+(w-at)*.18, w-d*.10*S, w+d*P*.25], [wrist*3.0, wrist*2.0, wrist*1.2, wrist*1.0, wrist*1.12], .03*S, n=9)
+    arm = B.limb([at-n*.13, at+n*L*.05, at+n*L*.35+(w-at)*.18, w-d*.10*S, w+d*P*.25], [wrist*2.3, wrist*1.8, wrist*1.2, wrist*1.0, wrist*1.12], .03*S, n=9)
     B.limb([w+d*P*.10, w+d*P*.45, w+d*P*.92], [W*.62, W*.92, W*.96], .12*S, up=o, flat=thick, n=4)
     tips = []
     if fused is not None:          # the fingers have not parted, though they have begun to
@@ -63,30 +63,18 @@ def palm(at, n, w, d, p, side, wall, size, wrist, curl, fan=.3, thumbs=1, seed=0
         tips.append((q[3], unit(q[3]-q[2]), u))
     c = w+d*P*.62+p*(W*thick+.13*S)          # the hollow of the palm
     B.cut(lambda Q: np.linalg.norm((Q-c), axis=1)-.155*S, .09*S)
-    lo, hi = np.min([q.P.min(0) for q in B.limbs], 0)-.09*S, np.max([q.P.max(0) for q in B.limbs], 0)+.09*S
+    for q in B.limbs:          # one grain from the arm to the fingertips
+        q.u0 = B.limbs[0].u0
+    m_ = .09*S+(W if fused is not None else 0)
+    lo, hi = np.min([q.P.min(0) for q in B.limbs], 0)-m_, np.max([q.P.max(0) for q in B.limbs], 0)+m_
     lo, hi = np.minimum(lo, at-wrist*3.2-.02), np.maximum(hi, at+wrist*3.2+.02)
     T, N = B.solid(max(.0052, min(.030*S, r*.50 if r else 1)), faces, lo=lo, hi=hi, agg=4, keep=lambda C: (C-at) @ n > -.11)
     out = np.clip(((T-at) @ n)/max(L*.8, .05), 0, 1)[..., None]
-    M.tris(SKIN, T, B.bark(T, SKIN), tone*(shade*.75+(1-shade*.75)*out**.7)*np.ones(3), N)
-    for q, e, u in tips:          # claws
+    o_ = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3), reach=(.008, .02, .045), low=.3).reshape(-1, 3, 1)
+    M.tris(STRAND, T, B.bark(T, STRAND), tone*(shade*.75+(1-shade*.75)*out**.7)*o_*np.array([1.06, .96, .80]), N)
+    for q, e, u in tips if fused is None else ():          # claws
         up = -p if abs(e @ p) < .8 else d
-        tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*.9+up*u*.22, q+e*u*1.9-up*u*.25], 3), [u*.52, u*.44, u*.10], 4, STRAND, .42*tone)
-    for i in range(4):          # roots that come together out of the wall into the wrist and go up it
-        a = 2*math.pi*(i+g.uniform(-.25, .25))/4
-        x = unit(np.cross(n, V(.31, .2, .93)))
-        y = np.cross(n, x)
-        D = x*math.cos(a)+y*math.sin(a)
-        f = g.uniform(4., 8.5)*wrist
-        a0, _ = wall((D*f)[None])
-        a1, _ = wall((D*f*.55+np.cross(n, D)*f*.10)[None])
-        on = lambda t: .13+(arm.s[-1]-.13)*t          # the arm begins inside the wall: 0 is where it comes out
-        s1 = on(g.uniform(.55, .9))
-        th = 2*math.pi*g.random()
-        th = min(np.linspace(0, 2*math.pi, 13), key=lambda t: np.linalg.norm(arm.point(on(.12), t)-(at+D*wrist*2)))
-        a2, _ = wall((D*f*.80+np.cross(n, D)*f*.08)[None])
-        Q = [a0[0]-n*(.012+wrist*.3), a2[0]+n*wrist*.10, a1[0]+n*wrist*.30, arm.point(on(.12), th, wrist*.12), arm.point(on(.35), th+.25, wrist*.08), arm.point(s1, th+.6)-0]
-        u = wrist*g.uniform(.34, .60)
-        tube(M, spline(Q, 11), [u*.25, u*.85, u*1.05, u, u*.75, u*.2], 4, STRAND, np.interp(np.linspace(0, 1, 11), [0, .4, 1], [shade*.8, (shade+tone)/2, tone])[:, None]*np.ones(3))
+        tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*.75+up*u*.22, q+e*u*1.5-up*u*.12], 3), [u*.62, u*.48, u*.10], 5, STRAND, .42*tone)
     if scar:
         u = unit(np.cross(d, p))
         c = B.seat(np.array([w+d*P*(.62-.55*q*2)+u*S*q*.95+p*W*thick for q in np.linspace(-.20, .20, 9)]))

@@ -220,8 +220,10 @@ class Body:
         V = self.seat(V, most=step, turns=3)
         g = self.grad(V)
         T, N = V[F], g[F]
-        flip = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*N.sum(1)).sum(1) < 0
-        T[flip], N[flip] = T[flip][:, ::-1], N[flip][:, ::-1]
+        n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+        if ((n*N.sum(1)).sum(1) < 0).mean() > .5:          # all faces turn together: one alone turned in a crease would be a hole
+            T, N, n = T[:, ::-1], N[:, ::-1], -n
+        N = np.where((n[:, None]*N).sum(-1, keepdims=True) < 0, unit(n)[:, None], N)
         if keep is not None:
             k = keep(T.mean(1))
             T, N = T[k], N[k]
@@ -239,13 +241,15 @@ class Body:
             m = who == i
             if not m.any():
                 continue
-            _, s, th, r = q.near(T[m].reshape(-1, 3))
+            off, s, th, r = q.near(T[m].reshape(-1, 3))
             X = T[m].reshape(-1, 3)          # a mass goes on past the end of its line, and the grain with it
             s = s+np.where(s <= 1e-9, np.minimum((X-q.P[0]) @ q.T[0], 0), 0)+np.where(s >= q.s[-1]-1e-9, np.maximum((X-q.P[-1]) @ q.T[-1], 0), 0)
             th, r = th.reshape(-1, 3), r.reshape(-1, 3)
             _, _, tc, rc = q.near(c[m])
+            w = float(q.R.mean())          # one width for the whole of a root, or its bark breaks where the root swells; a root that swells much takes it in steps
+            rc = np.full(len(rc), w) if q.R.max() < 3.6*max(q.R.min(), 1e-3) or w < .05 else w*2.**np.round(np.log2(np.maximum(rc, 1e-3)/w))
             th = tc[:, None]+(th-tc[:, None]+math.pi) % (2*math.pi)-math.pi
-            UV[m] = np.stack([(s.reshape(-1, 3)+q.u0)/tile, (th*np.maximum(rc, .03)[:, None])/tile+q.u0*.37], -1)
+            UV[m] = np.stack([(s.reshape(-1, 3)+q.u0)/tile, (th*np.maximum(rc, .03)[:, None]+np.maximum(off.reshape(-1, 3), 0))/tile+q.u0*.37], -1)          # and on over whatever lies beside the root
         # a face that looks along its limb (a sole, a crown) would be drawn into stripes: it is papered by its own plane
         e1, e2 = T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]
         n = np.cross(e1, e2)
