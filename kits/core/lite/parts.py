@@ -195,13 +195,19 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
         j = (i+1) % n; a, b = o[i], o[j]
         if i in gables:
             # Verge boards and the gable wall under them.
-            t = np.linspace(0, 1, 9); q = a+(b-a)*t[:, None]; use = [x for x in range(n) if x not in gables]
+            use = [x for x in range(n) if x not in gables]
             ed = lambda r: np.min([(r-o[x]) @ np.array([-(o[(x+1) % n]-o[x])[1], (o[(x+1) % n]-o[x])[0]])/np.hypot(*(o[(x+1) % n]-o[x])) for x in use], 0)
-            zt = up(q, np.maximum(ed(q), 0))
-            for u in range(8):
+
+            def turns(a_, b_):
+                """Along a gable, where the slope over it bends: a straight board from one even mark to the next leaves a slit under every bend."""
+                t_ = np.linspace(0, 1, 2001); d_ = np.maximum(ed(a_+(b_-a_)*t_[:, None]), 0); c_ = [0., 1., t_[d_.argmax()]]+([] if not lift else list(np.linspace(0, 1, 9)))
+                for h_ in bands: s_ = d_-h_; k_ = np.flatnonzero(s_[:-1]*s_[1:] < 0); c_ += list(t_[k_]+(t_[1]-t_[0])*s_[k_]/(s_[k_]-s_[k_+1]))
+                c_ = np.sort(c_); return c_[np.r_[True, np.diff(c_) > .002]] if c_[-1]-c_[-2] > .002 else np.r_[c_[:-1][np.r_[True, np.diff(c_[:-1]) > .002]][:-1], 1.]
+            t = turns(a, b); q = a+(b-a)*t[:, None]; zt = up(q, np.maximum(ed(q), 0))
+            for u in range(len(t)-1):
                 A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(verge[0] if verge else soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, [(w_/4, v) for w_, v in zip(np.linalg.norm(b-a)*np.array([t[u], t[u+1], t[u+1], t[u]]), (verge[1], verge[1], verge[2], verge[2]))] if verge else None, .9*col)
             if wall:
-                a0, b0 = p[i], p[j]; q0 = a0+(b0-a0)*t[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
+                a0, b0 = p[i], p[j]; t0 = turns(a0, b0); q0 = a0+(b0-a0)*t0[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
                 P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]
                 m.poly(wall, P[np.r_[0, 1, 2:len(P)]])
         else:

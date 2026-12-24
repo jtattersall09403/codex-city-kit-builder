@@ -205,8 +205,8 @@ def buildings():
         doors(name, lots, rnd(name))
         out[name] = dict(id=name, role=name, district='FortThornmoth', style='imperial', kind='house', use=use, occupants=who_,
                          operator='The Archwardens', enter=True, block=0, lots=lots)
-    for name, w in d['waterfront']['dwellings'].items():
-        lot = make_lot(name+'Stilt', 0, shape(w['footprint']).buffer(-.25, join_style=2), 'reed', 1, 'thatch', name, 2.55)
+    for i_, (name, w) in enumerate(sorted(d['waterfront']['dwellings'].items(), key=lambda v: shape(v[1]['footprint']).centroid.y)):
+        lot = make_lot(name+'Stilt', 0, shape(w['footprint']).buffer(-.25, join_style=2), 'reed', 1, 'thatch', name, 2.55); lot['eave'] = round(lot['eave']+.5*(i_ % 2), 2)          # every other roof half a metre higher, or the four thatches run into one another
         for e in lot['edges']:
             mid = (np.add(e['a'], e['b']))/2
             e['faces'] = 'StiltWalk' if mid[0] < -10 or mid[0] > -5.3 else 'party:StiltRow'

@@ -112,7 +112,7 @@ def halved(m):
 def cliffs(u, over=1.5):
     """Where the hill falls too fast for any stair: masonry stands there, never paving."""
     a, b, c, d = u.bounds; xs = np.arange(a-1, c+1.5, .25); ys = np.arange(b-1, d+1.5, .25); X, Y = np.meshgrid(xs, ys); Z = G(X, Y); gy, gx = np.gradient(Z, .25); s = np.hypot(gx, gy)
-    P = parts(polys(contourpy.contour_generator(xs, ys, s, fill_type='OuterOffset').filled(over, 99.)).buffer(.2)); inside = lambda p: Z[sh.contains_xy(p, X, Y)]
+    P = parts(polys(contourpy.contour_generator(xs, ys, s, fill_type='OuterOffset').filled(over, 99.)).buffer(.35)); inside = lambda p: Z[sh.contains_xy(p, X, Y)]
     return unary_union([p for p in P if p.area > .3 and len(inside(p)) and np.ptp(inside(p)) > 1.1]) & u
 
 
@@ -173,6 +173,16 @@ def ramp(m, g, z=G):
     collide.slab(m, g, lambda x, y: z(x, y)+.07, .6, 1.8, .95)
 
 
+def crossed(side):
+    """(from, to, sill) of each door that stands behind the claims stair's cheek on this side."""
+    import plan
+    for b in plan.buildings().values():
+        for l in b['lots']:
+            for d in l['doors']:
+                e = l['edges'][d['edge']]
+                if d['faces'] == 'ClaimsStair' and (e['a'][0] > -61) == (side > 0) and -98 < e['a'][1] < -61: c = e['a'][1]+(e['b'][1]-e['a'][1])*d['t']; yield c-d['width']/2-.3, c+d['width']/2+.3, d['sill']
+
+
 def ascent():
     """The claims stair: four flights of twenty-four, eight metres wide, cheeks and bowl plinths."""
     m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']; rr = np.random.default_rng(24)
@@ -188,20 +198,55 @@ def ascent():
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):
         y = -98.5; z = STAIR['low']
         for f in range(4):
-            ya, yb = y, y+7.8; za, zb = z, z+4.2
-            top = lambda q: za+(q-ya)/(yb-ya)*(zb-za)+.75
-            a, b = (xa, xb)
-            m.quad('ashlar', [b, ya, za-.3], [b, yb, zb-.3], [b, yb, top(yb)], [b, ya, top(ya)], None, .8) if side < 0 else m.quad('ashlar', [a, yb, zb-.3], [a, ya, za-.3], [a, ya, top(ya)], [a, yb, top(yb)], None, .8)
-            m.quad('ashlar', [a, yb, zb-3.], [a, ya, za-3.], [a, ya, top(ya)], [a, yb, top(yb)], None, .8) if side < 0 else m.quad('ashlar', [b, ya, za-3.], [b, yb, zb-3.], [b, yb, top(yb)], [b, ya, top(ya)], None, .8)
-            m.quad('trim', [a, ya, top(ya)], [b, ya, top(ya)], [b, yb, top(yb)], [a, yb, top(yb)], [(0, .5625), (0, .6875), (2.2, .6875), (2.2, .5625)])
-            m.quad('ashlar', [a, ya, za-3.], [b, ya, za-3.], [b, ya, top(ya)], [a, ya, top(ya)]); m.quad('ashlar', [b, yb, zb-.5], [a, yb, zb-.5], [a, yb, top(yb)], [b, yb, top(yb)])
-            m.solid(((a+b)/2, (ya+yb)/2, (za+zb)/2+.3), (.8, 7.8, 5.4))
+            y0, y1, z0 = y, y+7.8, z; a, b = xa, xb; full = lambda q: z0+(q-y0)/7.8*4.2; cut = [q for q in crossed(side) if y0+.5 < q[0] and q[1] < y1-.5]; ends = [y0, *[v for q in cut for v in q[:2]], y1]
+            for ya, yb in zip(ends[::2], ends[1::2]):
+                za, zb = full(ya), full(yb); top = lambda q: full(q)+.75
+                m.quad('ashlar', [b, ya, za-.3], [b, yb, zb-.3], [b, yb, top(yb)], [b, ya, top(ya)], None, .8) if side < 0 else m.quad('ashlar', [a, yb, zb-.3], [a, ya, za-.3], [a, ya, top(ya)], [a, yb, top(yb)], None, .8)
+                m.quad('ashlar', [a, yb, zb-3.], [a, ya, za-3.], [a, ya, top(ya)], [a, yb, top(yb)], None, .8) if side < 0 else m.quad('ashlar', [b, ya, za-3.], [b, yb, zb-3.], [b, yb, top(yb)], [b, ya, top(ya)], None, .8)
+                m.quad('trim', [a, ya, top(ya)], [b, ya, top(ya)], [b, yb, top(yb)], [a, yb, top(yb)], [(0, .5625), (0, .6875), (2.2, .6875), (2.2, .5625)])
+                m.quad('ashlar', [a, ya, za-3.], [b, ya, za-3.], [b, ya, top(ya)], [a, ya, top(ya)]); m.quad('ashlar', [b, yb, zb-.5], [a, yb, zb-.5], [a, yb, top(yb)], [b, yb, top(yb)])
+                m.solid(((a+b)/2, (ya+yb)/2, (za+zb)/2+.3), (.8, yb-ya, max(zb-za, 1.2)+1.2))
+            for ya, yb, sill in cut:          # a door behind the cheek: the wall opens, and a level stone runs out to the stair
+                m.quad('flags', [a, ya, sill], [b, ya, sill], [b, yb, sill], [a, yb, sill]); e_ = b if side < 0 else a; p_ = [[e_, ya, sill-1.4], [e_, yb, sill-1.4], [e_, yb, sill], [e_, ya, sill]]; m.quad('ashlar', *(p_ if side < 0 else p_[::-1]), None, .85); m.solid(((a+b)/2, (ya+yb)/2, sill-.3), (.8, yb-ya, .6))
+            ya, za = y0, z0; yb, zb = y1, z0+4.2
             hang.append(dict(piece='FireBowl', at=np.array([(a+b)/2, ya+.05, za-.02]), yaw=0.))
             y = yb+1.6; z = zb
         hang.append(dict(piece='FireBowl', at=np.array([(xa+xb)/2, -59.6, 19.2]), yaw=0.))
     for f in range(4):
         pass
     return m, hang
+
+
+def tread(q, z=G):
+    """The top of the step under each point: what `steps` lays there."""
+    q = np.atleast_2d(q); return (np.floor(z(*q.T)/RISE)+1)*RISE
+
+
+def sills(deep=1.15, side=.42):
+    """(plot of a landing, sill, wall point, along, out, half its width) before each door that a stair's treads would climb across."""
+    import plan
+    for b in plan.buildings().values():
+        for l in b['lots']:
+            for d in l['doors']:
+                e = l['edges'][d['edge']]; a, c = np.array(e['a'])[:2], np.array(e['b'])[:2]; f = (c-a)/np.hypot(*(c-a)); n = np.array([f[1], -f[0]]); q = a+(c-a)*d['t']; w = d['width']/2
+                if d['faces'] == 'ClaimsStair' or ':' in d['faces'] or tread(np.array([q+n*o+f*s*w for o in (.18, .5) for s in (-1, 0, 1)])).max() < d['sill']+.3: continue
+                w += side; yield sh.orient_polygons(Polygon([q-f*w-n*.03, q+f*w-n*.03, q+f*w+n*deep, q-f*w+n*deep])), d['sill'], q, f, n, w
+
+
+def landing(m, z, q, f, n, w, deep=1.15):
+    """A level stone before a door on a stair: the treads end against it, uphill as a low wall of their own stone, downhill as its face."""
+    at = lambda s, h: [*(q+f*s[0]+n*s[1]), h]; v0, v1 = COPE+.004, COPE+.118; k0 = (float(q[0])*.37) % 1
+
+    def face(mat, P, uv, col, way):
+        P = np.array(P); turn = np.cross(P[1]-P[0], P[2]-P[0]) @ way < 0; o = [3, 2, 1, 0] if turn else [0, 1, 2, 3]; m.quad(mat, *P[o], [uv[i] for i in o], col)
+    for s0, s1 in ((-w, 0), (0, w)): face('trim', [at((s0, -.03), z), at((s1, -.03), z), at((s1, deep), z), at((s0, deep), z)], [(k0+s0/4, v1), (k0+s1/4, v1), (k0+s1/4, v0), (k0+s0/4, v0)], .95 if s0 else 1.04, [0, 0, 1])
+    for A, B, out in (((-w, -.03), (-w, deep), -f), ((-w, deep), (w, deep), n), ((w, deep), (w, -.03), f)):
+        A, B = np.array(A), np.array(B); k = max(1, round(np.hypot(*(B-A))/.12)); S = A+(B-A)*np.linspace(0, 1, k+1)[:, None]; u = np.hypot(*(B-A))/k/4
+        for i in range(k):
+            a, b = S[i], S[i+1]; c = (a+b)/2; h = float(tread(q+f*c[0]+n*c[1]+out*.05)[0]); uv = [(k0+i*u, COPE+.03), (k0+i*u+u, COPE+.03), (k0+i*u+u, COPE+.074), (k0+i*u, COPE+.074)]
+            if h > z+.005: face('trim', [at(a, z-.02), at(b, z-.02), at(b, h), at(a, h)], uv, .72, [*-out, 0])
+            else: face('trim', [at(a, h-.4), at(b, h-.4), at(b, z), at(a, z)], uv, .85, [*out, 0])
+    m.solid((*(q+n*deep/2), z-.3), (2*w, deep, .6), math.atan2(f[1], f[0]))
 
 
 def closed(u, others, narrow=.32):
@@ -231,22 +276,27 @@ def build():
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
     left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
     # A sliver of fall no wider than a step, between a stair and a wall, is stair: masonry there would leave a hole in the treads.
-    thin = unary_union([q for q in parts(fall.difference(fall.buffer(-.45).buffer(.55)).buffer(.01)) if q.area > .01]); flights = []
+    thin = unary_union([q for q in parts(fall.difference(fall.buffer(-.45).buffer(.55)).buffer(.01)) if q.area > .01]); flights = []; doors = list(sills()); pads = unary_union([q[0] for q in doors])
     for mat, gs in groups.items():
         u = unary_union(gs).difference(pool if mat == 'flags' else unary_union(groups.get('flags', [])).buffer(.001)).difference(fall.difference(thin))          # one paving at a time: two at one height would fight for the eye
         u = closed(u, unary_union([pool, *[q for k_, v_ in groups.items() if k_ != mat for q in v_]]))
         S_ = steep(u); S_ = unary_union([p for p in parts(S_.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & u; S_ = unary_union([S_, *[p for p in parts(u.difference(S_)) if p.area < 3 and p.buffer(.1).intersects(S_)]]) & u          # no sliver of sloping paving left between a stair and a wall; found for the city whole, so a stair does not break off where two squares meet
         rest = u.difference(S_); S_ = unary_union([S_, *[p for p in parts(rest.difference(rest.buffer(-.26).buffer(.30, join_style=2))) if p.area > .05 and p.buffer(.05).intersection(S_).area > .2*p.area]]) & u          # nor a gutter a foot wide beside the wall, open at its ends
+        S_ = unary_union([p for p in parts(S_) if np.ptp(G(*np.array(p.exterior.coords)[:, :2].T)) > (.36 if p.area > 2 else .55)])          # one lone step in the middle of a yard is a splinter, not a stair
+        u, S_ = u.difference(pads), S_.difference(pads)
         for (i, j), g in split_cells(u):
             m = Mesh(); s = S_ & g
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
             if s.area > 1: steps(m, s, mat); ramp(m, s); flights.append(s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
     flights = unary_union(flights); sh.prepare(flights)          # beside a stair the masonry keeps under the treads, or crumbs of it stand between them
-    held = held.difference(flights.buffer(.001))
+    held = held.difference(flights.buffer(.001)).difference(pads)
     for (i, j), g in split_cells(held, 29.5):          # on the masonry's own half-metre grid, or a strip a finger wide falls out between two squares
         k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if k: bank(out[k], g, stairs=flights); collide.slab(out[k], g, G, .5, 1.5, .95)
+    for g, *at in doors:
+        i, j = int(math.floor(g.centroid.x/29.257)), int(math.floor(g.centroid.y/29.257)); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
+        if k: landing(out[k], *at)
     ends = {}
     for a, b, n, za, zb, low in brinks():
         c = (a+b)/2; i, j = (int(math.floor(v/29.257)) for v in c); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)

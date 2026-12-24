@@ -312,7 +312,7 @@ def free(p):
 
 def shrubbery(p, k, q, a):
     p.put(['PalmMid', 'BloomBush', 'Shrub'][k], (*q, 9.), a, .9, 'shrine')
-    if k == 0: p.put('TreeRing', (*q, float(G(*q))+.05), a, .8, 'shrine')          # a palm grows from a ring of earth, never from the flags
+    if k == 0 and np.ptp([float(G(q[0]+math.cos(t), q[1]+math.sin(t))) for t in np.arange(8)*math.pi/4]) < .5: p.put('TreeRing', (*q, float(G(*q))+.05), a, .8, 'shrine')          # a palm grows from a ring of earth, never from the flags
 
 
 def bloom(p, B):

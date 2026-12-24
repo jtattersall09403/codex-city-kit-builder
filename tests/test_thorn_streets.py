@@ -92,6 +92,16 @@ class Edges(unittest.TestCase):
         p = P(); at = (-49., -52.); z = float(plan.street_level(*at)); wall = Mesh(); wall.box('plaster', (0, 0, 0), (6, .3, 3), 0); stall = Mesh(); stall.box('wood', (0, 0, 0), (3.6, 2.9, 2.2), 0)
         p.pieces = dict(Stall=stall, Wall=wall); p.refs = [('Stall', (*at, z), 0., 1.), ('Wall', (at[0], at[1]+1.45, z), 0., 1.)]; m.RILL.clear(); m.free(p); self.assertLess(p.refs[0][1][1], at[1]-.1); self.assertLess(abs(p.refs[0][1][1]-at[1]), 1.3)
 
+    def test_no_tread_climbs_across_a_door(self):
+        """Four doors on the stair lanes stood up to 90 cm behind the treads, and a cheek of the claims stair crossed a fifth."""
+        import numpy as np, streets
+        from lite import faces
+        out = streets.build(); out = out[0] if isinstance(out, tuple) else out; S = faces._scene(np.concatenate([r[0] for m in out.values() for rows in m.parts.values() for r in rows])); at = list(streets.sills()); self.assertGreaterEqual(len(at), 4)
+        for _, z, q, f, n, w in at:
+            P = np.array([[*(q+n*o+f*s), z+2.] for o in (.15, .5, .9) for s in (-.6, 0, .6)], 'f4'); np.testing.assert_allclose(2.-np.asarray(S.run(P, np.tile([[0, 0, -1.]], (9, 1)).astype('f4'), query='DISTANCE')), 0, atol=.01)
+        for a, b, z in streets.crossed(1):
+            m = streets.ascent()[0]; T = np.concatenate([r[0] for rows in m.parts.values() for r in rows]); h = faces._scene(T).run(np.array([[-56.6, (a+b)/2, z+2.]], 'f4'), np.array([[0, 0, -1.]], 'f4'), query='DISTANCE'); self.assertAlmostEqual(float(h[0]), 2., 2)
+
     def test_thorn_leaves_the_fort_to_its_own_session(self):
         import plan
         self.assertFalse([k for k, b in plan.city().items() if b['district'] == 'FortThornmoth']); self.assertTrue(plan.away((-245, -35))); self.assertFalse(plan.away((-170, -55)))

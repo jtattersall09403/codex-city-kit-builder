@@ -18,6 +18,12 @@ class Roof(unittest.TestCase):
         self.assertAlmostEqual(tiles[np.abs(tiles[:, 1]+.65) < 1e-3][:, 2].min(), 5.35, 2)
         edge = boards[(np.abs(boards[:, 1]+.65) < 1e-3)]; self.assertTrue(((edge[:, 0] < 0) | (edge[:, 0] > 12)).all(), 'a board that dips between the corners')
 
+    def test_the_gable_wall_reaches_the_tiles_where_the_slope_bends(self):
+        """Thorn's dyers' lane: a wedge of sky between gable wall and tiles, under each bend of a swept roof."""
+        o = inset(BOX, -.65); R = reach(o, (1, 3)); sec = lambda d: 3*(.45*(d/R)+.55*(d/R)**2.1); bands = (0., R*.4, R*.75, R+1); m = Mesh(); roof(m, BOX, 5., sec, 'tile', .65, (1, 3), bands, wall='plaster')
+        W = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in m.parts['plaster']]); W = W[W[:, 2] > 5.02]; y = np.unique(np.round(np.minimum(W[:, 1], 7-W[:, 1]), 2))
+        for d in bands[1:3]: self.assertLess(np.abs(y+.65-d).min(), .02, 'no corner of the wall under the bend')
+
     def test_caps_follow_a_curved_slope(self):
         o = inset(BOX, -.65); R = reach(o, ()); sec = lambda d: 3*(.55*(d/R)+.45*(d/R)**2.1); bands = (0., R*.4, R*.75, R+1)
         straight, bent = ridges(BOX, (), .65, sec, 5.), ridges(BOX, (), .65, sec, 5., bands)
