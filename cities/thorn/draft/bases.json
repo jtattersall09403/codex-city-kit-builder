@@ -1156,15 +1156,15 @@
    800
   ]
  },
- "ARGThoLaneFlags_150_100": {
-  "edid": "ARGThoLaneFlags_150_100",
+ "ARGThoLaneFlags_125_100": {
+  "edid": "ARGThoLaneFlags_125_100",
   "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoLaneFlags_150_100.nif",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_125_100.nif",
   "obnd": [
-   -384,
+   -320,
    -3,
    -74,
-   384,
+   320,
    3,
    6
   ]
@@ -1494,15 +1494,28 @@
    852
   ]
  },
- "ARGThoLaneFlags_125_100": {
-  "edid": "ARGThoLaneFlags_125_100",
+ "ARGThoLaneFlags_135_100": {
+  "edid": "ARGThoLaneFlags_135_100",
   "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoLaneFlags_125_100.nif",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_135_100.nif",
   "obnd": [
-   -320,
+   -346,
    -3,
    -74,
-   320,
+   346,
+   3,
+   6
+  ]
+ },
+ "ARGThoLaneFlags_60_100": {
+  "edid": "ARGThoLaneFlags_60_100",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_60_100.nif",
+  "obnd": [
+   -154,
+   -3,
+   -74,
+   154,
    3,
    6
   ]
@@ -1520,15 +1533,28 @@
    6
   ]
  },
- "ARGThoLaneFlags_90_100": {
-  "edid": "ARGThoLaneFlags_90_100",
+ "ARGThoLaneFlags_70_100": {
+  "edid": "ARGThoLaneFlags_70_100",
   "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoLaneFlags_90_100.nif",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_70_100.nif",
   "obnd": [
-   -231,
+   -180,
    -3,
    -74,
-   231,
+   180,
+   3,
+   6
+  ]
+ },
+ "ARGThoLaneFlags_95_100": {
+  "edid": "ARGThoLaneFlags_95_100",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_95_100.nif",
+  "obnd": [
+   -243,
+   -3,
+   -74,
+   243,
    3,
    6
   ]
@@ -2014,15 +2040,15 @@
    503
   ]
  },
- "ARGThoLaneFlags_45_100": {
-  "edid": "ARGThoLaneFlags_45_100",
+ "ARGThoLaneFlags_120_100": {
+  "edid": "ARGThoLaneFlags_120_100",
   "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoLaneFlags_45_100.nif",
+  "model": "Argonia\\Thorn\\ARGThoLaneFlags_120_100.nif",
   "obnd": [
-   -116,
+   -307,
    -3,
    -74,
-   116,
+   307,
    3,
    6
   ]
@@ -3613,6 +3639,19 @@
    833
   ]
  },
+ "ARGThoBunting13": {
+  "edid": "ARGThoBunting13",
+  "sig": "STAT",
+  "model": "Argonia\\Thorn\\ARGThoBunting13.nif",
+  "obnd": [
+   -17,
+   -913,
+   -504,
+   297,
+   45,
+   6
+  ]
+ },
  "ARGThoBunting16": {
   "edid": "ARGThoBunting16",
   "sig": "STAT",
@@ -3623,19 +3662,6 @@
    -473,
    731,
    934,
-   6
-  ]
- },
- "ARGThoBunting29": {
-  "edid": "ARGThoBunting29",
-  "sig": "STAT",
-  "model": "Argonia\\Thorn\\ARGThoBunting29.nif",
-  "obnd": [
-   -17,
-   -2005,
-   -844,
-   661,
-   45,
    6
   ]
  },

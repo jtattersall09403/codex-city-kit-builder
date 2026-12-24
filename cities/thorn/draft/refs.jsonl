@@ -157,7 +157,7 @@
 {"id":"thorn-c480b3aa3b888d","key":"ARGThoDoorPlank_120_220","pos":[216620.3,164483.2,176.4],"turn":0.0,"scale":1.0,"cell":[52,40],"section":"DockTavern.0"}
 {"id":"thorn-8b12077b93fdc5","key":"ARGThoHouse_DockTavern_1","pos":[216620.3,165316.9,126.0],"turn":0.0,"scale":1.0,"cell":[52,40],"section":"DockTavern.1"}
 {"id":"thorn-f2dee9ccb779ef","key":"ARGThoDoorPlank_120_220","pos":[216620.3,165547.2,176.4],"turn":3.14159,"scale":1.0,"cell":[52,40],"section":"DockTavern.1"}
-{"id":"thorn-d4476f3446845e","key":"ARGThoLaneFlags_150_100","pos":[211802.19,166628.62,736.55],"turn":5.89049,"scale":1.0,"cell":[51,40],"section":"EastWalk"}
+{"id":"thorn-d84ac1927ee158","key":"ARGThoLaneFlags_125_100","pos":[211749.31,166606.72,736.55],"turn":5.89049,"scale":1.0,"cell":[51,40],"section":"EastWalk"}
 {"id":"thorn-69e580117debe4","key":"ARGThoFortJetty","pos":[199120.3,169222.2,-224.0],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"FortThornmoth"}
 {"id":"thorn-75a087ba189302","key":"ARGThoLampPost","pos":[199624.3,169068.2,39.32],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"FortThornmoth"}
 {"id":"thorn-3092491a245f04","key":"ARGThoSkiff","pos":[200471.3,169390.2,-1.4],"turn":6.22319,"scale":1.15,"cell":[48,41],"section":"FortThornmoth"}
@@ -202,11 +202,11 @@
 {"id":"thorn-fdabdae626c19a","key":"ARGThoDoorPlank_120_220","pos":[206516.85,166625.2,609.0],"turn":3.14159,"scale":1.0,"cell":[50,40],"section":"NineReturn1.1"}
 {"id":"thorn-291744f14e48be","key":"ARGThoHouse_NineReturn1_2","pos":[207058.3,166230.4,576.8],"turn":0.0,"scale":1.0,"cell":[50,40],"section":"NineReturn1.2"}
 {"id":"thorn-5fd1ec9ed65c82","key":"ARGThoDoorPlank_120_220","pos":[207060.46,166400.12,828.8],"turn":3.69325,"scale":1.0,"cell":[50,40],"section":"NineReturn1.2"}
-{"id":"thorn-d7d448b3f4098b","key":"ARGThoLaneFlags_125_100","pos":[207290.23,165741.67,1168.13],"turn":3.92699,"scale":1.0,"cell":[50,40],"section":"NineWay"}
-{"id":"thorn-2982c6c128b253","key":"ARGThoLaneFlags_65_100","pos":[205734.7,165023.06,611.1],"turn":4.71239,"scale":1.0,"cell":[50,40],"section":"NineWay"}
-{"id":"thorn-647f58e75460c6","key":"ARGThoLaneFlags_65_100","pos":[206139.52,165179.56,749.63],"turn":4.31969,"scale":1.0,"cell":[50,40],"section":"NineWay"}
-{"id":"thorn-d29a184f0bd855","key":"ARGThoLaneFlags_65_100","pos":[206768.22,165493.58,882.7],"turn":4.31969,"scale":1.0,"cell":[50,40],"section":"NineWay"}
-{"id":"thorn-d1978ca22fd734","key":"ARGThoLaneFlags_90_100","pos":[205167.67,165022.23,611.1],"turn":3.92699,"scale":1.0,"cell":[50,40],"section":"NineWay"}
+{"id":"thorn-24e1f6248e5e13","key":"ARGThoLaneFlags_135_100","pos":[207297.81,165734.09,1168.13],"turn":3.92699,"scale":1.0,"cell":[50,40],"section":"NineWay"}
+{"id":"thorn-37958434e43e83","key":"ARGThoLaneFlags_60_100","pos":[205734.7,165026.62,611.1],"turn":4.71239,"scale":1.0,"cell":[50,40],"section":"NineWay"}
+{"id":"thorn-2982c6c128b253","key":"ARGThoLaneFlags_65_100","pos":[206769.75,165489.88,882.7],"turn":4.31969,"scale":1.0,"cell":[50,40],"section":"NineWay"}
+{"id":"thorn-9f53be7c3cc35e","key":"ARGThoLaneFlags_70_100","pos":[206145.32,165165.55,749.63],"turn":4.31969,"scale":1.0,"cell":[50,40],"section":"NineWay"}
+{"id":"thorn-e215fd95a2ea07","key":"ARGThoLaneFlags_95_100","pos":[205153.45,165036.46,611.1],"turn":3.92699,"scale":1.0,"cell":[50,40],"section":"NineWay"}
 {"id":"thorn-534eea6cd9a1bf","key":"ARGThoMark_OldKeep_0","pos":[204055.3,165788.7,214.9],"turn":0.0,"scale":1.0,"cell":[49,40],"section":"OldKeep.0"}
 {"id":"thorn-5e447ae926b513","key":"ARGThoDoorPlank_120_220","pos":[204065.86,165635.35,278.6],"turn":0.52663,"scale":1.0,"cell":[49,40],"section":"OldKeep.0"}
 {"id":"thorn-822e3b93e1962c","key":"ARGThoMark_OldKeep_1","pos":[203898.5,166143.6,241.5],"turn":0.0,"scale":1.0,"cell":[49,40],"section":"OldKeep.1"}
@@ -275,7 +275,7 @@
 {"id":"thorn-28fc2e360e80bf","key":"ARGThoDoorPlank_120_220","pos":[216235.3,168207.2,176.4],"turn":4.71239,"scale":1.0,"cell":[52,41],"section":"Ulvarys.1"}
 {"id":"thorn-8ab8c3785e7881","key":"ARGThoMark_Ulvarys_2","pos":[216677.7,168515.9,126.0],"turn":0.0,"scale":1.0,"cell":[52,41],"section":"Ulvarys.2"}
 {"id":"thorn-cc69771e4b0e68","key":"ARGThoDoorPlank_120_220","pos":[216571.77,168452.19,176.4],"turn":0.02222,"scale":1.0,"cell":[52,41],"section":"Ulvarys.2"}
-{"id":"thorn-4da3f9096a7e5a","key":"ARGThoLaneFlags_45_100","pos":[206918.5,166919.47,1105.3],"turn":5.10509,"scale":1.0,"cell":[50,40],"section":"UpperPass"}
+{"id":"thorn-907f3fded29336","key":"ARGThoLaneFlags_120_100","pos":[206877.02,166819.33,1105.3],"turn":5.10509,"scale":1.0,"cell":[50,40],"section":"UpperPass"}
 {"id":"thorn-efd3c1895e8264","key":"ARGThoHouse_Vicecanons_0","pos":[208071.2,166128.2,963.2],"turn":0.0,"scale":1.0,"cell":[50,40],"section":"Vicecanons.0"}
 {"id":"thorn-353fb3283b9f38","key":"ARGThoDoorTemple_130_250","pos":[208171.91,166001.86,1064.0],"turn":6.28233,"scale":1.0,"cell":[50,40],"section":"Vicecanons.0"}
 {"id":"thorn-c1d8b366dadc00","key":"ARGThoHouse_Vicecanons_1","pos":[208152.4,166358.5,1110.2],"turn":0.0,"scale":1.0,"cell":[50,40],"section":"Vicecanons.1"}
@@ -424,8 +424,8 @@
 {"id":"thorn-e017f2d782b86d","key":"ARGThoCistern","pos":[206036.3,162852.2,168.0],"turn":0.0,"scale":1.0,"cell":[50,39],"section":"monument"}
 {"id":"thorn-897952002d9974","key":"ARGThoRitualPool","pos":[210719.3,166954.2,630.0],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"monument"}
 {"id":"thorn-91761799fb0d83","key":"ARGThoStele","pos":[209151.3,162537.2,168.0],"turn":0.0,"scale":1.0,"cell":[51,39],"section":"monument"}
+{"id":"thorn-d1375b51d8aa3b","key":"ARGThoBunting13","pos":[211454.3,168662.2,2240.0],"turn":0.0,"scale":1.0,"cell":[51,41],"section":"shrine"}
 {"id":"thorn-4cc0a46628967b","key":"ARGThoBunting16","pos":[210138.3,167724.2,2240.0],"turn":0.0,"scale":1.0,"cell":[51,40],"section":"shrine"}
-{"id":"thorn-e8a38e03895c53","key":"ARGThoBunting29","pos":[211454.3,168662.2,2240.0],"turn":0.0,"scale":1.0,"cell":[51,41],"section":"shrine"}
 {"id":"thorn-5820962e3067a6","key":"ARGThoBunting8","pos":[211454.3,168662.2,2240.0],"turn":0.0,"scale":1.0,"cell":[51,41],"section":"shrine"}
 {"id":"thorn-7d2365c9b3ed76","key":"ARGThoTreeRing","pos":[210245.69,166781.82,814.64],"turn":2.79253,"scale":0.8,"cell":[51,40],"section":"shrine"}
 {"id":"thorn-11222c58a67909","key":"ARGThoTreeRing","pos":[211223.3,166954.2,633.5],"turn":0.0,"scale":0.8,"cell":[51,40],"section":"shrine"}
