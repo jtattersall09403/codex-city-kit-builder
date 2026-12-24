@@ -77,6 +77,8 @@ def walls(room, top=None, look=None):
         if near < .02: continue
         ch = .34 if q['cornice'] == 'wine' else .2 if q['cornice'] in TRIM else 0.; c_ = (n1+n2)/np.hypot(*(n1+n2)); wood = q['rib'] in ('beam', 'reeds')          # a corner that turns out into the room wears a rounded bead of stone or a post, not a bare plaster edge
         if H-ch-k-hb > .6: path(m, 'beam' if wood else 'trim', [[*(b-c_*.004), z+k+hb-.01], [*(b-c_*.004), z+H-ch+.01]], .15, .040, None if wood else T('plain'), .92, normal=np.array([*c_, 0.])); path(m, 'beam' if wood else 'trim', [[*(b+c_*.026), z+k+hb-.01], [*(b+c_*.026), z+H-ch+.01]], .07, .030, None if wood else T('plain'), 1., normal=np.array([*c_, 0.]))
+        if H-ch-k-hb > .6:          # the bead ends in a stop above the wall's foot and one under its cornice
+            for y0, y1 in ((z+k+hb-.01, z+k+hb+.10), (z+H-ch-.09, z+H-ch+.01)): path(m, 'beam' if wood else 'trim', [[*(b+c_*.012), y0], [*(b+c_*.012), y1]], .20, .075, None if wood else T('plain'), 1., normal=np.array([*c_, 0.]))
         S = [(0., k, q['foot'][0], q['out'], None, np.asarray(q['foot'][1])*.9)]
         if hb: S.append((k, k+hb, 'trim', q['out']+.025, T(q['band'][0]), .95))
         for h0, h1, mat, o, st, c in S:
@@ -539,8 +541,11 @@ def stair(room, st, look=None):
 
 
 def newel(m, style, at, h, yaw):
-    """A stone post at the end of a parapet: shaft, collar and a wider cap."""
-    mat = dict(velothi='block', tsonac='basalt').get(style, 'dressed'); at = np.asarray(at, float); q = dict(at=at, yaw=yaw); form.cbox(m, mat, -.12, .12, -.12, .12, 0, h-.22, .92, 'bt', **q); form.cbox(m, mat, -.14, .14, -.14, .14, h-.24, h-.19, .8, '', **q); form.cbox(m, mat, -.12, .12, -.12, .12, h-.19, h-.10, .85, 'bt', **q); form.cbox(m, mat, -.16, .16, -.16, .16, h-.10, h, 1., '', **q)
+    """A stone post at the end of a parapet: foot, shaft with a sunk panel, collar and a wider cap with a low point. Smooth stone: a coursed sheet would lay its joints across so small a post."""
+    mat = 'basalt' if style == 'tsonac' else 'lime'; at = np.asarray(at, float); q = dict(at=at, yaw=yaw); form.cbox(m, 'trim', -.15, .15, -.15, .15, 0, .12, .88, 'b', **q); form.cbox(m, mat, -.125, .125, -.125, .125, .12, h-.20, .92, 'bt', **q)
+    form.cbox(m, 'trim', -.145, .145, -.145, .145, h-.23, h-.18, .85, '', **q); form.cbox(m, mat, -.115, .115, -.115, .115, h-.18, h-.10, .80, 'bt', **q); form.cbox(m, 'trim', -.165, .165, -.165, .165, h-.10, h-.02, 1., '', **q)
+    c, s = math.cos(yaw), math.sin(yaw); P = [at+[x*c-y*s, x*s+y*c, h-.021] for x, y in ((-.14, -.14), (.14, -.14), (.14, .14), (-.14, .14))]; v = T('plain'); top = at+[0, 0, h+.035]
+    for a, b in zip(P, P[1:]+P[:1]): m.poly('trim', [a, b, top], [(0, v[0]), (.07, v[0]), (.035, v[1])])
 
 
 def rail(m, a, b, q, h=.9, step=.9):
@@ -587,7 +592,11 @@ def guard(room, q):
             for p in (x, y):
                 if any(math.dist(p, k_) < .3 for k_ in ends): continue
                 ends.append(p)
-                if any(math.dist(p+o*t/2, k_[:2]) < .38 and abs(k_[2]-z) < .5 for k_ in room.info.get('newels', [])): continue          # the stair's own post stands there
-                newel(m, room.style, [*(p+o*t/2), z], H+.16, math.atan2(u[1], u[0]))
+                O = []          # where two parapets meet, the post stands where their middles cross
+                for x_, y_ in runs:
+                    if min(math.dist(p, x_), math.dist(p, y_)) < .06: u_ = (y_-x_)/math.dist(x_, y_); O += [k_ for k_ in [np.array([u_[1], -u_[0]])] if all(k_ @ e_ < .5 for e_ in O)]
+                w_ = sum(O)*t/2
+                if any(math.dist(p+w_, k_[:2]) < .38 and abs(k_[2]-z) < .5 for k_ in room.info.get('newels', [])): continue          # the stair's own post stands there
+                newel(m, room.style, [*(p+w_), z], H+.16, math.atan2(u[1], u[0]))
         else: rail(m, [*(x+o*.07), z], [*(y+o*.07), z], q)
     room.info['guards'] = runs; return m

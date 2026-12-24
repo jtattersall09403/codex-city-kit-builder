@@ -49,6 +49,9 @@ def fabric(c):
         fl = shells.floor(r, look)
         for st in r.stairs:
             m, sol = shells.stair(r, st, look); emit(c, f'{name}_Stair{r.stairs.index(st)}', m, o)
+            for a, b, p, e, z0, z1 in sol:          # its parapet, as a sloped wall
+                if q['rib'] in ('beam', 'reeds') or math.dist(a, b) < .3: continue
+                w_ = (np.asarray(a)-p)/math.dist(a, p); K = [[*(np.asarray(k_)+w_*y_), zz+h_] for h_ in (0., .86) for k_, zz in ((a, z0), (b, z1)) for y_ in (.05, -.12)]; c.solids.append(np.array(K)-o)
             for a, b, p, e, z0, z1 in sol: c.solids.append(np.array([[*a, z0], [*p, z0], [*b, z1], [*e, z1], [*a, z0-.3], [*p, z0-.3], [*b, z1-.35], [*e, z1-.35]])-o)
             for x, (t, z, _) in enumerate(st.treads):          # landings, and the open steps at the foot
                 if x < st.open: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), st.z0-o[2], z-o[2])
@@ -64,6 +67,7 @@ def fabric(c):
                 c.slab(sh.affinity.translate(g, -o[0], -o[1]), r.z-o[2], z-o[2])
         g = shells.guard(r, look)
         for x, y in r.info.get('guards', []): c.slab(LineString([x-o[:2], y-o[:2]]).buffer(.07, cap_style='flat'), r.z-o[2], r.z+.95-o[2])
+        for x, y, z in r.info.get('newels', []): c.slab(Point(x-o[0], y-o[1]).buffer(.18, 1), z-o[2], z+.98-o[2])
         for n, m in (('Walls', w), ('Floor', fl), ('Over', ce), ('Guard', g)):
             if m.count: emit(c, f'{name}_{n}', m, o)
         solid_room(c, r, top, o); c.pieces[name+'_Floor'].hulls = c.solids[n0:]      # the room's collision rides on its floor
@@ -84,6 +88,15 @@ def solid_room(c, r, top, o):
             if h.kind in ('link', 'door'): face = face.difference(box(h.s-h.w/2, h.h0, h.s+h.w/2, h.h0+h.t))
             if h.kind in ('link', 'door'):          # the threshold: the floor plates stop at the wall faces
                 e = 2*h.depth+.05 if h.kind == 'link' else .45; k = Polygon([r.spot(i, h.s+x*h.w/2, y) for x, y in ((-1, .05), (1, .05), (1, -e), (-1, -e))]).buffer(0); c.slab(mv(k), z+h.h0-.25, z+h.h0)
+        q = dict(shells.STYLE[r.style], **getattr(r, 'look', {})); hb = q['band'][1] if q['band'] else 0.; at = lambda a, b, d, h0, h1: c.slab(mv(Polygon([r.spot(i, a), r.spot(i, b), r.spot(i, b, d), r.spot(i, a, d)]).buffer(0)), z+h0, z+h1)
+        S = [0., *[x for h in sorted((h for h in r.holes[i] if h.h0 < q['knee']+hb), key=lambda h: h.s) for x in (h.s-h.w/2, h.s+h.w/2)], L]          # the foot of the wall and the stones round a way through stand proud: nothing goes into them
+        for a, b in zip(S[::2], S[1::2]):
+            if b-a > .08 and not r.info.get('round'): at(a, b, q['out'], 0., q['knee']); at(a, b, q['out']+.025, q['knee'], q['knee']+hb) if hb else None
+        for h in r.holes[i]:
+            if h.kind in ('link', 'door'):
+                fw = q['frame'][1]; d = q['frame'][2]+.01
+                for a, b, h0, h1 in ((h.s-h.w/2-fw, h.s-h.w/2, 0., h.t*.62), (h.s+h.w/2, h.s+h.w/2+fw, 0., h.t*.62), (h.s-h.w/2-fw*.4, h.s-h.w*.38, h.t*.62, h.t*.8), (h.s+h.w*.38, h.s+h.w/2+fw*.4, h.t*.62, h.t*.8), (h.s-h.w*.38, h.s-h.w*.2, h.t*.85, h.t), (h.s+h.w*.2, h.s+h.w*.38, h.t*.85, h.t), (h.s-h.w*.3, h.s+h.w*.3, h.t, h.t+fw)):
+                    if max(a, 0) < min(b, L)-.03: at(max(a, 0), min(b, L), d, h.h0+h0, h.h0+h1)
         xs = sorted({0., L, *[x for h in r.holes[i] if h.kind in ('link', 'door') for x in (h.s-h.w/2, h.s+h.w/2)]})
         for a, b in zip(xs, xs[1:]):
             for g in pieces_of(face & box(a, 0, b, r.h)):

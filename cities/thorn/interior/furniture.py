@@ -710,7 +710,7 @@ def _(m):
     q = Mesh(); woven(q, (0, 0, 0), [(.36, .05), (.33, .03), (.20, .012), (.03, .004), (0, .004)], 14); coil(q, (0, 0, 0), .355, .05, .014, 14); P, U, C, N = (np.concatenate([x[i] for x in q.parts['joiner']]) for i in range(4)); R = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0.]]); f = lambda v: np.stack([v[..., 0], -v[..., 2], v[..., 1]], -1); d = np.linalg.norm(P[..., :2], axis=-1); band = (np.abs(d.mean(1)-.24) < .035)[:, None, None]; C = np.where(band, C*np.array([.55, .25, .2]), C); m.parts['joiner'] = [(f(P)+[0, .055, .37], U, C, f(N))]
 @piece('reed woven panel', 'woven panel', 'hung', 'Saxhleel', 'the King of the Murkmire panel was the pattern; this one hangs from the poles of the house')
 def _(m):
-    X = np.linspace(-.5, .5, 5); P = np.array([[(x, .045-.012*math.sin(i*1.7+j), z) for i, x in enumerate(X)] for j, z in enumerate((.10, .55, 1.0, 1.46))]); m.grid('weave', P, P[..., [0, 2]]/1.1, 1.); round_(m, (-.60, .04, 1.48), (.60, .04, 1.48), .022, 7); round_(m, (-.54, .035, .09), (.54, .035, .09), .016, 6); [lash(m, (x, .04, 1.48), (1, 0, 0), .023, .04) for x in (-.42, 0, .42)]; fringe(m, (-.5, .035, .08), (.5, .035, .08), .09, 16, 'linen')
+    X = np.linspace(-.5, .5, 5); P = np.array([[(x, .045-.012*math.sin(i*1.7+j), z) for i, x in enumerate(X)] for j, z in enumerate((.10, .55, 1.0, 1.46))]); m.grid('weave', P, P[..., [0, 2]]/1.1, 1.); round_(m, (-.60, .04, 1.48), (.60, .04, 1.48), .022, 7); round_(m, (-.54, .035, .09), (.54, .035, .09), .016, 6); [lash(m, (x, .04, 1.48), (1, 0, 0), .023, .04) for x in (-.42, 0, .42)]; fringe(m, (-.5, .024, .095), (.5, .024, .095), .10, 40, 'ochre')
     for k, x in enumerate((-.3, -.1, .1, .3)): round_(m, (x, .015, .30), (x, .012, .30-.12-.03*(k % 2)), .003, 3, 'cloth', ends=False); turn(m, 'lime', (x, .012, .13-.03*(k % 2)), [(0, 0), (.026, .02), (.02, .05), (0, .065)], 6, (.9, .8, .62), .45)
 @piece('reed star', 'woven star', 'hung', 'Saxhleel', 'the King of the Murkmire star was the pattern')
 def _(m):
@@ -1151,9 +1151,9 @@ def _(m):
     boards(m, -w/2, w/2, -d/2, d/2, h-.004, h+.02, 3, .003, .84, 'boards', ends=False); [wood(m, x-.03, x+.03, -d/2+.01, d/2-.01, h+.02, h+.036, mat='boards', col=.68, c=.004, skip='b') for x in (-.22, .22)]
 @piece('thorn barrel', 'store barrel', 'container', 'any', STORE, tops=[(.90, .24, .24)])
 def _(m):
-    n = 14; prof = [(.245, 0), (.275, .16), (.298, .34), (.302, .46), (.298, .58), (.275, .76), (.245, .92)]; r, z = np.array(prof).T; A = np.linspace(0, math.tau, n+1); G = np.random.default_rng(2)
+    n = 16; prof = [(.245, 0), (.275, .16), (.298, .34), (.302, .46), (.298, .58), (.275, .76), (.245, .92)]; r, z = np.array(prof).T; A = np.linspace(0, math.tau, n+1); G = np.random.default_rng(2)
     for i in range(n):
-        c = G.uniform(.68, .92); o = G.integers(0, 8)/8; P = np.array([[[q*math.cos(a), q*math.sin(a), h] for a in (A[i]+.012, A[i+1]-.012)] for q, h in zip(r, z)]); N = np.array([math.cos((A[i]+A[i+1])/2), math.sin((A[i]+A[i+1])/2), 0]); UV = np.stack(np.broadcast_arrays(np.array([o+.01, o+.075])[None], (z/2)[:, None]), -1)
+        c = (.66, .88, .76, .94)[i%4]*G.uniform(.95, 1.03); o = G.integers(0, 8)/8; P = np.array([[[q*math.cos(a), q*math.sin(a), h] for a in (A[i], A[i+1])] for q, h in zip(r, z)]); N = np.array([math.cos((A[i]+A[i+1])/2), math.sin((A[i]+A[i+1])/2), 0]); UV = np.stack(np.broadcast_arrays(np.array([o+.01, o+.075])[None], (z/2)[:, None]), -1)
         for j in range(6): m.quad('boards', P[j, 0], P[j, 1], P[j+1, 1], P[j+1, 0], [UV[j, 0], UV[j, 1], UV[j+1, 1], UV[j+1, 0]], c, [N*.7+P[j, 0]*[.9, .9, 0], N*.7+P[j, 1]*[.9, .9, 0], N*.7+P[j+1, 1]*[.9, .9, 0], N*.7+P[j+1, 0]*[.9, .9, 0]])
     v0, v1, _ = JOIN['jstrap']
     for a in (.05, .24, .64, .83): b = a+.04; q = np.interp([a, b], z, r)+.004; P = np.stack([np.column_stack((k*np.cos(A), k*np.sin(A), np.full(n+1, h))) for k, h in ((q[0]-.004, a), (q[0], a), (q[1], b), (q[1]-.004, b))]); m.grid('joiner', P, np.stack(np.broadcast_arrays(np.linspace(0, 1, n+1)[None], np.array([v0, v0+.002, v1-.002, v1])[:, None]), -1))

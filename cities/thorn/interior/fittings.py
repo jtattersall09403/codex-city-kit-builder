@@ -70,12 +70,18 @@ def hearth(style, H, grand=False):
 
 
 def firepit(style):
-    """Clay hearth in the middle of the floor, open all round."""
-    m = Mesh(); w, d, h, t = .82, .62, .24, .17; A = np.array([(-w, -d), (w, -d), (w, d), (-w, d)]); I = A*[(w-t)/w, (d-t)/d]
-    for i in range(4):
-        j = (i+1) % 4; a, b, c, e = A[i], A[j], I[i], I[j]; m.quad('clay', [*a*1.05, 0], [*b*1.05, 0], [*b, h], [*a, h], None, [.6, .6, 1, 1]); m.quad('clay', [*a, h], [*b, h], [*e, h], [*c, h], None, .95); m.quad('clay', [*e, .05], [*c, .05], [*c, h], [*e, h], None, [.2, .2, .5, .5])
-    m.poly('clay', [[*p, .07] for p in I], None, .15)
-    for r in (.2, 1.3, 2.5, 3.9): c, s = math.cos(r), math.sin(r); m.beam('beam', [c*.42, s*.3, .10], [c*.03, s*.03, .30], .08, .08, .4, ends=True)
+    """A hearth in the middle of the floor, open all round: a kerb of laid stones, no two alike, blackened to the fire, round a bed of ash."""
+    m = Mesh(); w, d, h, t = .82, .62, .22, .19; I = np.array([(-w+t, -d+t), (w-t, -d+t), (w-t, d-t), (-w+t, d-t)]); G = np.random.default_rng(5)
+    for a, b, n in (((-w, -d), (w-t, -d), 4), ((w, -d), (w, d-t), 3), ((w, d), (-w+t, d), 4), ((-w, d), (-w, -d+t), 3)):          # each side runs into the next, as a mason breaks a corner
+        a, b = np.array(a), np.array(b); L = math.dist(a, b); u = (b-a)/L; yaw = math.atan2(u[1], u[0]); cut = np.r_[0, np.sort(np.linspace(0, 1, n+1)[1:-1]+G.uniform(-.05, .05, n-1)), 1]*L
+        for s0, s1 in zip(cut, cut[1:]):
+            c = a+u*s0; hh = h*G.uniform(.88, 1.08); form.cbox(m, 'dressed', .006, s1-s0-.006, G.uniform(-.012, .008), t+G.uniform(-.015, .015), 0, hh, G.uniform(.62, .88), 'b', at=(*c, 0), yaw=yaw+G.uniform(-.02, .02), c=.024)
+    for a, b in zip(I, np.roll(I, -1, 0)): m.quad('clay', [*b, .0], [*a, .0], [*a, h*.86], [*b, h*.86], None, .18)          # soot between the stones on the side of the fire
+    R = [np.array([math.cos(x)*(w-t)*k*1.05, math.sin(x)*(d-t)*k*1.05]) for k in (.55,) for x in np.linspace(0, math.tau, 9)[:-1]]; z_ = .115
+    m.poly('clay', [[*p, z_] for p in R], None, .34); E = [np.clip(p*2.4, I.min(0), I.max(0)) for p in R]
+    for a, b, c, e in zip(R, R[1:]+R[:1], E, E[1:]+E[:1]): m.quad('clay', [*c, .06], [*e, .06], [*b, z_], [*a, z_], None, [.12, .12, .34, .34])          # ash heaped to the middle
+    m.poly('clay', [[*p, .059] for p in I], None, .12)
+    for r in (.2, 1.3, 2.5, 3.9): c, s = math.cos(r), math.sin(r); m.beam('beam', [c*.42, s*.3, .12], [c*.03, s*.03, .30], .08, .08, .4, ends=True)
     m.boxes.append([0, 0, h/2, 2*w, 2*d, h, 0.]); return m
 
 
@@ -318,7 +324,7 @@ def corbel(style, low=False):
     for k, (e, d) in enumerate(((.10, .09), (.15, .15), (.20, .21), (.25, .28))):
         if low and k < 3: continue          # over the point of an arch there is room for one stone
         z = -.56+k*.14; B(m, mat, -e, e, -.05, d, z, z+.14, (.66+.1*k)*s, 's'+('t' if k < 3 else ''))
-    return m
+    m.boxes += [[0, .07, -.07 if low else -.42, .36, .16, .14 if low else .28, 0.], [0, .13, -.07, .50, .30, .14, 0.]]; return m
 
 
 # Where each fixture burns, for docs/fire-kit.md: kind, metres out from the wall to the middle of its bed, the bed's height, its width, where a
@@ -365,7 +371,7 @@ def piece(c, r, kind, w=None):
     elif kind == 'niche9': name = 'Shrine_nine'; make = lambda: niche('imperial', 1.5, 3.0, True)
     elif kind == 'tiers': name = 'Bunk2'; make = lambda: bunk('timber', 2.06, 2)
     elif kind == 'dais': name = f'Dais_{st}_{round(w*100)}'; make = lambda: dais(st, w, 2.2)
-    elif kind in signs.SIGNS: w = w or signs.SIGNS[kind][1]; name = f'Own_{kind}_{st if kind in ("ledge", "backrest") else "any"}_{round(w*100)}'; make = lambda: signs.SIGNS[kind][0](st, w)
+    elif kind in signs.SIGNS: w = w or signs.SIGNS[kind][1]; name = f'Own_{kind}_{st if kind in ("ledge", "backrest") else "any"}_{round(w*100)}'; make = lambda: signs.solid(kind, st, w)
     elif KIT[kind][1] is None: name = f'{kind.title()}_{st}_{round(w*100)}'; make = lambda: KIT[kind][0](st, w)
     elif kind == 'altar': name = 'Altar_velothi'; make = altar
     elif kind == 'altar9': name = 'Altar_nine'; make = lambda: altar('imperial')
@@ -581,7 +587,7 @@ def springs(c, r):
         if any(math.dist(p, q) < .5 for q in done) or r.info.get('round'): continue
         i = min(range(r.n), key=lambda k: LineString(r.ends(k)).distance(Point(p))); s = r.s_of(i, p)
         if LineString(r.ends(i)).distance(Point(p)) > .35: continue
-        if any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t > r.info['spring']-.4 for h in r.holes[i]): continue
+        if any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t > r.info['spring']-.2 for h in r.holes[i]): continue
         done.append(p)
         if r.building in PUBLIC and clear(i, s, 9): stand(i, s, round(r.info['spring'], 2), w); continue
         r.info.setdefault('corbels', []).append(np.asarray(p, float)); low = any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t+.27 > r.info['spring']-.56 for h in r.holes[i]); n = f'Corbel{"Low" if low else ""}_{r.style}'; c.pieces.setdefault(n, corbel(r.style, low)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)

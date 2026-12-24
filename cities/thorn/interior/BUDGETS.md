@@ -2,7 +2,7 @@
 
 Written by `export.py` from the files it made. Skyrim's middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn's own furniture; of pieces the game or a mod holds, only the number of things.
 
-91 interiors. 256 rooms. 1257 models. 15801 placements. 130 door pairs. 38 textures, 74.3 MB.
+91 interiors. 256 rooms. 1257 models. 15780 placements. 130 door pairs. 38 textures, 74.3 MB.
 
 Over budget: nothing.
 
@@ -21,14 +21,14 @@ Over budget: nothing.
 | Canal04Return1.2 | 1 | 50 | 22,633 | 76 | 104 | 9 | 12 | 6 | 4 | 14 | 1,421 |
 | Canal04Return1.3 | 1 | 10 | 6,992 | 29 | 18 | 6 | 12 | 4 | 4 | 13 | 1,345 |
 | Canal05 | 2 | 50 | 23,254 | 91 | 97 | 11 | 13 | 6 | 4 | 28 | 2,141 |
-| Canal05Return1 | 3 | 89 | 49,397 | 164 | 178 | 18 | 13 | 8 | 4 | 43 | 2,414 |
+| Canal05Return1 | 3 | 89 | 50,430 | 161 | 169 | 18 | 13 | 8 | 4 | 144 | 2,415 |
 | Canal06 | 6 | 192 | 94,311 | 318 | 306 | 33 | 12 | 20 | 4 | 101 | 2,439 |
-| Canal07 | 3 | 104 | 49,752 | 166 | 169 | 18 | 14 | 15 | 5 | 60 | 2,245 |
+| Canal07 | 3 | 104 | 49,819 | 166 | 156 | 18 | 14 | 15 | 5 | 135 | 2,283 |
 | Canal08 | 3 | 108 | 42,692 | 134 | 210 | 19 | 12 | 8 | 4 | 41 | 2,432 |
 | Canal08Return1 | 4 | 134 | 52,422 | 180 | 215 | 23 | 13 | 9 | 4 | 70 | 2,497 |
 | Canal09 | 2 | 66 | 38,084 | 118 | 108 | 14 | 12 | 7 | 4 | 33 | 3,066 |
 | Canal10 | 4 | 66 | 25,463 | 111 | 108 | 22 | 12 | 13 | 4 | 69 | 1,635 |
-| Canal11 | 1 | 54 | 21,641 | 68 | 102 | 10 | 10 | 4 | 3 | 14 | 1,638 |
+| Canal11 | 1 | 54 | 25,038 | 73 | 109 | 10 | 10 | 4 | 3 | 59 | 1,638 |
 | Canal11.1 | 1 | 45 | 25,100 | 66 | 80 | 9 | 12 | 6 | 4 | 14 | 3,943 |
 | Canal12 | 1 | 43 | 20,291 | 73 | 84 | 7 | 12 | 6 | 4 | 14 | 1,959 |
 | Canal12.1 | 1 | 64 | 28,655 | 83 | 92 | 8 | 12 | 7 | 4 | 14 | 3,930 |
@@ -37,7 +37,7 @@ Over budget: nothing.
 | Canal14 | 4 | 147 | 74,228 | 225 | 258 | 26 | 13 | 14 | 4 | 74 | 3,044 |
 | Canal15 | 2 | 72 | 26,003 | 107 | 96 | 11 | 12 | 8 | 4 | 31 | 1,083 |
 | Canal16 | 2 | 69 | 24,861 | 89 | 93 | 11 | 13 | 8 | 4 | 33 | 1,125 |
-| Canal16Stilt | 1 | 24 | 7,845 | 42 | 46 | 8 | 11 | 4 | 4 | 12 | 614 |
+| Canal16Stilt | 1 | 24 | 7,682 | 39 | 40 | 8 | 12 | 4 | 4 | 30 | 617 |
 | Canal17 | 1 | 57 | 29,454 | 95 | 83 | 8 | 13 | 6 | 4 | 27 | 4,085 |
 | Canal17Stilt | 1 | 24 | 10,074 | 52 | 41 | 8 | 11 | 3 | 3 | 12 | 616 |
 | Canal18 | 5 | 124 | 62,674 | 210 | 212 | 28 | 13 | 16 | 4 | 97 | 2,305 |

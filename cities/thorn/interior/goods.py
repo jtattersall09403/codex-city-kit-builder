@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.affinity import affine_transform
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -28,6 +28,13 @@ from furnish import check as C
 from furnish.put import Thing, table, turned
 ROOMS, WORK, ROOT = furnishing.ROOMS, furnishing.WORK, furnishing.ROOT
 SIZE = json.loads((HERE/'loose.json').read_text())['pieces'] if (HERE/'loose.json').exists() else {}
+# Some pieces rest on end in their own files: a hammer on its head, a carrot on its tip. Those are laid down, a quarter turn before the yaw, and the row says so.
+LAID = {}
+for _n in ('BlacksmithHammer01', 'Saw01', 'FoodCarrot', 'FoodPotato', 'FoodLeek', 'HawkFeathers', 'BeeHoneyComb', 'Taproot', 'CanisRoot01', 'CreepClusterRoot', 'GiantLichen', 'ElvesEar', 'DragonsTongue', 'Nightshade', 'Charcoal', 'Quill01', 'ClothesIron', 'JuniperBerries', 'Mushroom02', 'Wheat'):
+    if _n not in SIZE: continue
+    (_x, _y, _z), (_a, _b, _c) = SIZE[_n]['size'], SIZE[_n]['from']
+    if _x < _y: LAID[_n] = 'y'; SIZE[_n] = dict(SIZE[_n], size=[_z, _y, _x], **{'from': [_c, _b, -_a-_x]})          # about its own y axis: its top goes to +x, its +x face down
+    else: LAID[_n] = 'x'; SIZE[_n] = dict(SIZE[_n], size=[_x, _z, _y], **{'from': [_a, -_c-_z, _b]})          # about its own x axis: its top goes to -y
 NEST = dict(plate=.055, bowl=.075)          # how much each one adds to a stack
 
 # ---- a house never owns ten of one thing: where a list names a piece, one of its kin may stand there instead, the next one each time
@@ -243,7 +250,7 @@ def tops(k, rec, F, world, on):
     if on in T:
         t = T[on]; L = sorted(t.piece['tops'], key=lambda q: q['z']); along = turned([1, 0], t.pose[3])
         if t.piece['kind'] in ('container',): L = L[-1:]
-        for i, q in enumerate(L): out.append((Polygon(t.world(q['outline'])).buffer(-.012), along, t.pose[2]+q['z'], (L[i+1]['z']-q['z']-.05) if i+1 < len(L) else .55))
+        for i, q in enumerate(L): out.append((Polygon(t.world(q['outline'])).buffer(-.012).difference(LineString([t.world([[0, y_]])[0] for y_ in (-.5, .5)]).buffer(.03) if t.row['piece'] == 'dres drawer shelf' and i < len(L)-1 else Polygon()), along, t.pose[2]+q['z'], (L[i+1]['z']-q['z']-.05) if i+1 < len(L) else .55))
     else:
         q = next(q for q in rec['reserves'] if q['id'] == on); x, y, z, a = q['position']; w, d = q['extent'][:2]; s = .03; X = np.arange(-w/2+s, w/2, s); Y = np.arange(-d/2+s, d/2, s) if on.startswith('altar') else np.arange(s, d+.16, s); G = np.array([[u, v] for v in Y for u in X]); W = turned(G, a)+[x, y]
         up = 1.32 if 'niche' in on or 'shrine' in on else 2.0; h = z+up-world.cast(np.c_[W, np.full(len(W), z+up)], [0, 0, -1]); ok = (h > z+(.7 if on.startswith('altar') else .3)) & (h < z+up-.12)
@@ -280,7 +287,7 @@ def lay(k):
     def put(got, on, goods, owner):
         for e, at, z, a, hx, hy in got:
             p = at-turned(small(e)[0], a); r = SIZE[e]
-            rows.append(dict(id=f'loose-{len(rows)+1}', edid=e, record=r['record'], on=on, **({'goods': goods} if goods else {}), pose=[round(float(p[0]), 3), round(float(p[1]), 3), round(float(z-r['from'][2]), 3), round(a % (2*math.pi), 4)], owner=owner))
+            rows.append(dict(id=f'loose-{len(rows)+1}', edid=e, record=r['record'], on=on, **({'goods': goods} if goods else {}), **({'laid': LAID[e]} if e in LAID else {}), pose=[round(float(p[0]), 3), round(float(p[1]), 3), round(float(z-r['from'][2]), 3), round(a % (2*math.pi), 4)], owner=owner))
     def things(text):
         said_ = text
         if 'BOOK' in text.split() or 'BOOK' in text:
@@ -313,7 +320,7 @@ def lay(k):
                         if got: put(got, on, g['id'], g['owner']); at = l+1; break
                     else:
                         if not again: out.append((on, f'{text}: no room'))
-    walls(lot, put, rows); floors(k, lot, world, things, put, out); return rows, out
+    walls(lot, put, rows, world); floors(k, lot, world, things, put, out); return rows, out
 
 
 # ---- what hangs along a stretch of wall. Each piece is one the game or a mod already hangs; HANG says which way it looks and how far its top is under the peg
@@ -322,8 +329,9 @@ WOVEN = ['WallBasket01', 'WallBasketHex04', 'WallBasket03', 'WallBasket04']
 KEYS = ['KeyPegHolder01']
 
 
-def walls(lot, put, rows):
+def walls(lot, put, rows, world):
     """The goods rows that hang: things in a line along the wall, their tops near one height, never quite evenly spaced."""
+    P = table()['pieces']; wallside = [Thing(r, P[r['piece']], r['pose']) for r in lot.f['things'] if 'pose' in r and 'piece' in r and P[r['piece']]['kind'] not in ('rug',)]; w_ = WORK/lot.k/'windows.json'; panes = json.loads(w_.read_text()) if w_.exists() else []
     for g in lot.f['things']:
         if g['role'] != 'goods' or 'hung' not in g['put'] or 'pose' not in g: continue
         x, y, z, a = g['pose']; w = g['wide']; top = z+.7; S = STRUNG[lot.eat] if g['goods'] == 'kitchen' else WOVEN+KEYS if g['goods'] == 'tools' else WOVEN; along = turned([1, 0], a); out_ = turned([0, -1], a); u = -w/2; got = []
@@ -335,6 +343,9 @@ def walls(lot, put, rows):
             spare = (w/2-u)/2+.04; got = [(e, m+along*max(spare, 0), zz, aa, hx, hy) for e, m, zz, aa, hx, hy in got]
         def free(e, m, z, hx, hy):          # not into what stands on a shelf or a table under it
             low, h = small(e)[3:]; lo, hi = z, z+h
+            c_, mx, my = small(e)[:3]; g_ = rect(m, g['pose'][3], mx, my)          # nor across a window and its stones, a corbel, or what hangs there already
+            if any(min(hi, z1)-max(lo, z0) > .03 and g_.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.24, cap_style='square')) for x0, y0, x1, y1, z0, z1 in panes) or any(min(hi, t_.pose[2]+b_)-max(lo, t_.pose[2]+a_) > .02 and any(Polygon(o_).buffer(.03).intersects(g_) for o_ in O_) for t_ in wallside for a_, b_, O_ in [(l0-t_.pose[2], l1-t_.pose[2], oo) for l0, l1, oo in t_.layers()]): return False
+            if world.inside(np.array([[*(m+turned([x_, y_], g['pose'][3])), z_] for x_ in np.linspace(-hx, hx, 5) for y_ in (0., -hy) for z_ in np.linspace(lo+.04, hi-.04, 4)]), .02).any(): return False
             for q in rows:
                 c, qx, qy, _, qh = small(q['edid']); p = np.array(q['pose'][:2])+turned(c, q['pose'][3]); b = q['pose'][2]+SIZE[q['edid']]['from'][2]
                 if q['on'] != 'wall' and b < hi+.02 and b+qh > lo-.02 and np.hypot(*(p-m)) < max(hx, hy)+max(qx, qy)+.02: return False
@@ -460,7 +471,7 @@ def job(a):
     k, fresh = a; p = ROOMS/f'loose/{k}.json'; done = WORK/k/'loose.key'; h = key(k)
     if not fresh and p.exists() and done.exists() and done.read_text().split('\n')[0] == h: return k, *json.loads(done.read_text().split('\n')[1])
     rows, out = lay(k); p.parent.mkdir(exist_ok=True); sold = sorted({r['edid'] for r in rows})
-    p.write_text('{'+json.dumps(dict(room=k, about='each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner'))[1:-1]+',\n "loose": [\n'+',\n'.join('  '+json.dumps(r) for r in rows)+'\n ]}\n')
+    p.write_text('{'+json.dumps(dict(room=k, about='each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner'))[1:-1]+',\n "loose": [\n'+',\n'.join('  '+json.dumps(r) for r in rows)+'\n ]}\n')
     res = [len(rows), sold, out]; done.write_text(h+'\n'+json.dumps(res)); return k, *res
 
 

@@ -178,6 +178,9 @@ def cradle(st, w=1.5, z=1.4):
     for x in (-w/2, w/2):
         m.beam('beam', [x, .03, z-.45], [x, .03, z+.35], .07, .07, .9, ends=True); m.beam('beam', [x, .03, z-.3], [x, .42, z], .05, .05, .9); m.beam('beam', [x, .42, z-.02], [x, .46, z+.2], .045, .045, .9, ends=True)
     for y, q in ((.1, z-.22), (.2, z-.14), (.3, z-.06), (.4, z+.02)): m.beam('reeds', [-w/2-.1, y, q], [w/2+.1, y, q], .04, .04, 1.)
+    import furniture as W
+    for k, (x0, x1, y, r) in enumerate(((-w/2+.06, w/2-.18, .15, .062), (-w/2+.14, w/2-.05, .29, .070))):          # two rolled mats lie in it, tied near their ends
+        q = z-.22+(y-.1)*.8+.02+r; W.round_(m, (x0, y, q), (x1, y, q), r, 12, 'weave', .9-.12*k); [W.round_(m, (x, y, q), (x+.03, y, q), r+.006, 12, 'cloth', ends=False) for x in (x0+.2, x1-.23)]
     return m
 
 
@@ -199,3 +202,10 @@ def board(st, w=1.5, z=.95, h=.9):
 SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevron=(chevron, .6, .06, .4, 1), slips=(slips, 1.4, .18, .7, 1), slats=(slats, 2.2, .08, .4, 0), battens=(battens, 2.4, .1, .5, 1), vents=(vents, 1.6, .12, .3, 1), lining=(lining, 2.5, .07, .4, 1), ledge=(ledge, 1.9, .36, .4, 1),
              pegs=(pegs, 1.5, .16, .5, 1), cups=(cups, 1.7, .26, .6, 0), frame=(frame, 1.7, .14, .5, 1), radial=(radial, 2.7, .34, 1., 1), channels=(channels, 5., .1, 1., 1), pins=(pins, 1.3, .17, .6, 1), screenvent=(screenvent, 1.6, .12, .4, 1), backrest=(backrest, 1.7, .47, .6, 0), cradle=(cradle, 1.6, .47, .5, 1),
              oilpans=(oilpans, 1.6, .5, .8, 1), board=(board, 1.5, .13, .9, 1))
+
+
+def solid(kind, st, w):
+    """The sign with the room it takes on the wall, so nothing is hung or stood through it. What holds things on its top is left open."""
+    m = SIGNS[kind][0](st, w)
+    if kind not in ('ledge', 'backrest', 'oilpans', 'board', 'frame'): (x0, y0, z0), (x1, y1, z1) = m.bounds(); m.boxes.append([(x0+x1)/2, max(y1, .02)/2, (z0+z1)/2, x1-x0, max(y1, .02), z1-z0, 0.])
+    return m

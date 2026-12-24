@@ -5,9 +5,9 @@
 "models": 1257,
 "textures": 38,
 "texture_mb": 74.3,
-"placements": 15801,
+"placements": 15780,
 "doors": 130,
-"solids": 4221,
+"solids": 4400,
 "over": []
 },
 "cells": {
@@ -353,26 +353,26 @@
 "cell": "Canal05Return1",
 "rooms": 3,
 "area": 89,
-"triangles": 49397,
-"draws": 164,
-"things": 178,
+"triangles": 50430,
+"draws": 161,
+"things": 169,
 "models": 18,
 "sheets": 13,
 "lights": 8,
 "reach": 4,
-"solids": 43,
+"solids": 144,
 "doors": 2,
 "heaviest": [
-2414,
+2415,
 "Canal05Return1_0_1_Walls_w4"
 ],
 "left_out": 1,
 "furniture": {
 "made": 35,
-"held": 14,
-"loose": 89,
-"triangles": 33711,
-"draws": 86
+"held": 8,
+"loose": 86,
+"triangles": 34619,
+"draws": 84
 }
 },
 "Canal06": {
@@ -405,24 +405,24 @@
 "cell": "Canal07",
 "rooms": 3,
 "area": 104,
-"triangles": 49752,
+"triangles": 49819,
 "draws": 166,
-"things": 169,
+"things": 156,
 "models": 18,
 "sheets": 14,
 "lights": 15,
 "reach": 5,
-"solids": 60,
+"solids": 135,
 "doors": 2,
 "heaviest": [
-2245,
+2283,
 "Canal07_1_1_Walls_w2"
 ],
 "left_out": 0,
 "furniture": {
 "made": 37,
-"held": 19,
-"loose": 87,
+"held": 18,
+"loose": 75,
 "triangles": 35462,
 "draws": 95
 }
@@ -535,14 +535,14 @@
 "cell": "Canal11",
 "rooms": 1,
 "area": 54,
-"triangles": 21641,
-"draws": 68,
-"things": 102,
+"triangles": 25038,
+"draws": 73,
+"things": 109,
 "models": 10,
 "sheets": 10,
 "lights": 4,
 "reach": 3,
-"solids": 14,
+"solids": 59,
 "doors": 1,
 "heaviest": [
 1638,
@@ -550,11 +550,11 @@
 ],
 "left_out": 0,
 "furniture": {
-"made": 19,
-"held": 2,
-"loose": 56,
-"triangles": 14951,
-"draws": 26
+"made": 21,
+"held": 1,
+"loose": 62,
+"triangles": 18348,
+"draws": 31
 }
 },
 "Canal11.1": {
@@ -769,26 +769,26 @@
 "cell": "Canal16Stilt",
 "rooms": 1,
 "area": 24,
-"triangles": 7845,
-"draws": 42,
-"things": 46,
+"triangles": 7682,
+"draws": 39,
+"things": 40,
 "models": 8,
-"sheets": 11,
+"sheets": 12,
 "lights": 4,
 "reach": 4,
-"solids": 12,
+"solids": 30,
 "doors": 1,
 "heaviest": [
-614,
+617,
 "Canal16Stilt_0_0_Over_w2"
 ],
 "left_out": 1,
 "furniture": {
-"made": 7,
-"held": 5,
-"loose": 26,
-"triangles": 6218,
-"draws": 21
+"made": 6,
+"held": 4,
+"loose": 22,
+"triangles": 5618,
+"draws": 17
 }
 },
 "Canal17": {
@@ -4148,14 +4148,14 @@
 "ARGThoInCanal05Return1_0_0_Floor": {
 "triangles": 18,
 "shapes": 2,
-"solids": 12,
+"solids": 40,
 "sheets": [
 "flag",
 "trim"
 ]
 },
 "ARGThoInCanal05Return1_0_0_Over": {
-"triangles": 725,
+"triangles": 724,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -4164,7 +4164,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_0_Stair0": {
-"triangles": 1882,
+"triangles": 1909,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -4174,7 +4174,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_0_Walls_w4": {
-"triangles": 1256,
+"triangles": 1254,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -4188,17 +4188,16 @@
 "ARGThoInCanal05Return1_0_1_Floor_w4": {
 "triangles": 48,
 "shapes": 1,
-"solids": 11,
+"solids": 19,
 "sheets": [
 "boards"
 ]
 },
 "ARGThoInCanal05Return1_0_1_Guard": {
-"triangles": 397,
-"shapes": 3,
+"triangles": 498,
+"shapes": 2,
 "solids": 0,
 "sheets": [
-"dressed",
 "lime",
 "trim"
 ]
@@ -4213,7 +4212,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_1_Walls_w4": {
-"triangles": 2414,
+"triangles": 2415,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -4227,7 +4226,7 @@
 "ARGThoInCanal05Return1_1_0_Floor": {
 "triangles": 19,
 "shapes": 2,
-"solids": 14,
+"solids": 42,
 "sheets": [
 "flag",
 "trim"
@@ -4243,7 +4242,7 @@
 ]
 },
 "ARGThoInCanal05Return1_1_0_Walls_w4": {
-"triangles": 1814,
+"triangles": 1813,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -4554,13 +4553,13 @@
 "ARGThoInCanal07_0_0_Floor": {
 "triangles": 11,
 "shapes": 1,
-"solids": 13,
+"solids": 41,
 "sheets": [
 "redtile"
 ]
 },
 "ARGThoInCanal07_0_0_Over_w2": {
-"triangles": 916,
+"triangles": 917,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -4569,7 +4568,7 @@
 ]
 },
 "ARGThoInCanal07_0_0_Walls": {
-"triangles": 2239,
+"triangles": 2238,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -4584,13 +4583,13 @@
 "ARGThoInCanal07_1_0_Floor": {
 "triangles": 15,
 "shapes": 1,
-"solids": 22,
+"solids": 54,
 "sheets": [
 "redtile"
 ]
 },
 "ARGThoInCanal07_1_0_Over_w2": {
-"triangles": 720,
+"triangles": 721,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -4599,7 +4598,7 @@
 ]
 },
 "ARGThoInCanal07_1_0_Stair0_w2": {
-"triangles": 1699,
+"triangles": 1689,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -4609,7 +4608,7 @@
 ]
 },
 "ARGThoInCanal07_1_0_Walls_w2": {
-"triangles": 2081,
+"triangles": 2119,
 "shapes": 8,
 "solids": 0,
 "sheets": [
@@ -4626,7 +4625,7 @@
 "ARGThoInCanal07_1_1_Floor_w2": {
 "triangles": 55,
 "shapes": 1,
-"solids": 16,
+"solids": 30,
 "sheets": [
 "boards"
 ]
@@ -4650,7 +4649,7 @@
 ]
 },
 "ARGThoInCanal07_1_1_Walls_w2": {
-"triangles": 2245,
+"triangles": 2283,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -5126,7 +5125,7 @@
 "ARGThoInCanal11_0_0_Floor": {
 "triangles": 10,
 "shapes": 1,
-"solids": 9,
+"solids": 26,
 "sheets": [
 "redtile"
 ]
@@ -5505,13 +5504,13 @@
 "ARGThoInCanal16Stilt_0_0_Floor_w2": {
 "triangles": 10,
 "shapes": 1,
-"solids": 9,
+"solids": 26,
 "sheets": [
 "boards"
 ]
 },
 "ARGThoInCanal16Stilt_0_0_Over_w2": {
-"triangles": 614,
+"triangles": 617,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -7516,7 +7515,7 @@
 "ARGThoInCorbel_civic": {
 "triangles": 168,
 "shapes": 1,
-"solids": 0,
+"solids": 2,
 "sheets": [
 "dressed"
 ]
@@ -7524,7 +7523,7 @@
 "ARGThoInCorbel_dres": {
 "triangles": 168,
 "shapes": 1,
-"solids": 0,
+"solids": 2,
 "sheets": [
 "dressed"
 ]
@@ -8169,11 +8168,12 @@
 ]
 },
 "ARGThoInFirepit_reed_w2": {
-"triangles": 74,
-"shapes": 2,
+"triangles": 508,
+"shapes": 3,
 "solids": 1,
 "sheets": [
 "beam",
+"dressed",
 "lime"
 ]
 },
@@ -10758,7 +10758,7 @@
 "ARGThoInOwn_cradle_any_140_w2": {
 "triangles": 123,
 "shapes": 2,
-"solids": 0,
+"solids": 1,
 "sheets": [
 "beam",
 "reeds"
@@ -10978,7 +10978,7 @@
 "ARGThoInOwn_lining_any_200": {
 "triangles": 183,
 "shapes": 2,
-"solids": 0,
+"solids": 1,
 "sheets": [
 "reeds",
 "trim"
@@ -11115,7 +11115,7 @@
 "ARGThoInOwn_pins_any_110_w2": {
 "triangles": 367,
 "shapes": 3,
-"solids": 0,
+"solids": 1,
 "sheets": [
 "beam",
 "bronze",
@@ -14159,7 +14159,7 @@
 ]
 },
 "FurnitureReedWovenPanel": {
-"triangles": 349,
+"triangles": 450,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -14198,7 +14198,7 @@
 ]
 },
 "FurnitureThornCaskCradle": {
-"triangles": 2753,
+"triangles": 2532,
 "shapes": 3,
 "solids": 8,
 "sheets": [

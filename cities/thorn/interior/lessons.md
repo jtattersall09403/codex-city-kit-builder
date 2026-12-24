@@ -60,3 +60,10 @@ seen in fifty. Cure first, draw all rooms again once, then read.
 | Two posts jammed together at a stairhead | The stair and the parapet each set their own | The parapet leaves out the post that stands there | `shells.py` `guard` |
 | A lamp inside a corbel | Lamps looked for free wall and corbels are not on it | Lamps keep half a metre from every corbel | `fittings.py` `lights` |
 | Rooms that read as empty in a picture and are not | The goods are the game's own, and were left out | Our own readers get them as stand-ins | `pictures.py` |
+| Furniture that went into the foot of its wall, a parapet or the stones of an arch (465 of 4,217 pieces, by 3 cm or more) | The solids held the flat wall only; what stands proud of it was drawn and not known | The wall's foot, arch stones, parapets, their posts, corbels and carved wall signs are solids too, so every rule that places a thing keeps out of them | `build.py` `solid_room`, `signs.py` `solid`, `fittings.py` `corbel` |
+| Hammers on their heads, carrots on their tips, saws on edge | A few of the game's pieces rest upright in their own files | They are laid: a quarter turn first, and the row says about which axis | `goods.py` `LAID` |
+| A pile of cloth through the upright of a cabinet | The shelf was one top from side to side | It is two, one each side of the upright | `goods.py` `tops` |
+| Plates hung across a window | Goods that hang did not ask what is on the wall | They keep off windows and their stones, corbels and whatever hangs there | `goods.py` `walls` |
+| Posts of stairs that looked like loose rubble | A coursed sheet laid across a post 25 cm wide, and two posts a hand apart where parapets meet | Smooth stone with a foot, a collar and a pointed cap; one post where the middles cross | `shells.py` `newel`, `guard` |
+| Slits between the staves of a barrel | Each stave was drawn a hair narrow | Staves meet; their tone tells them apart | `furniture.py` |
+| The open hearth was a smooth box | One quad a side | Fourteen laid stones, no two alike, and heaped ash | `fittings.py` `firepit` |
