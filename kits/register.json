@@ -784,7 +784,7 @@
     "gideon"
    ],
    "picture": "images/kits/gideon.jpg",
-   "cost": "63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way",
+   "cost": "in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks",
    "own": [
     "its cranes and boats",
     "the carved lotus arch and water spouts of the castle gate",
@@ -880,7 +880,7 @@
    ],
    "picture": "images/kits/tsonac.jpg",
    "session": "cloud session, pull request 3",
-   "cost": "279,948 triangles, 581 draws, 25 texture files of 58.8 MB, all in one square of 25 cells",
+   "cost": "in the game, with its rooms' dressing outdoors: 585,860 triangles, 137 shapes in the heaviest 25 cells, limit 700,000",
    "own": [
     "the wave and glyph carving",
     "the twelve carved months",
@@ -1214,7 +1214,8 @@
    "held": [
     "every Hist tree: a stand-in here, the held tree in the mod",
     "every loose thing a player can take"
-   ]
+   ],
+   "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
   },
   {
    "id": "teel-fen",
