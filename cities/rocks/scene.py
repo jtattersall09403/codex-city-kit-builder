@@ -31,7 +31,7 @@ def ground(height, x0, x1, y0, y1, step=1., mat='ground', col=None):
 
 def draw(name, pieces, refs, views, out=None, **more):
     WORK.mkdir(parents=True, exist_ok=True); f = WORK / f'{name}.pkl'; out = Path(out or WORK / 'shots'); out.mkdir(parents=True, exist_ok=True); used = {r[0] for r in refs}
-    f.write_bytes(pickle.dumps(dict(pieces={k: {q: [(a.shape, a.astype('f4').tobytes()) for a in r] for q, r in (v.merged() if isinstance(v, Mesh) else v).items()} for k, v in pieces.items() if k in used}, refs=[(k, tuple(map(float, a)), float(t), float(z)) for k, a, t, z in refs], views=views, maps=str(MAPS), skins={**SKINS, **more.pop('skins', {})}, cutout=more.pop('cutout', ('cover',)), **more)))
+    f.write_bytes(pickle.dumps(dict(pieces={k: {q: [(a.shape, a.astype('f4').tobytes()) for a in r] for q, r in (v.merged() if isinstance(v, Mesh) else v).items()} for k, v in pieces.items() if k in used}, refs=[(k, tuple(map(float, a)), float(t), float(z)) for k, a, t, z in refs], views=[{k: tuple(map(float, v)) if k in ('eye', 'aim') else float(v) if k in ('lens', 'exposure') else v for k, v in w.items()} for w in views], maps=str(MAPS), skins={**SKINS, **more.pop('skins', {})}, cutout=more.pop('cutout', ('cover',)), **more)))
     r = subprocess.run([BLENDER, '-b', '-P', str(Path(__file__).with_name('look.py')), '--', str(f), str(out)], capture_output=True, text=True)
     if r.returncode or 'Traceback' in r.stdout + r.stderr: raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
     print('\n'.join(x for x in r.stdout.splitlines() if x.startswith('shot'))); return out
