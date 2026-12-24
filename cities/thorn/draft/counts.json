@@ -15,8 +15,8 @@
  "spots": 65,
  "pitches": 30,
  "occluders": 64,
- "far_models": 212,
- "far_share": 0.049,
+ "far_models": 220,
+ "far_share": 0.046,
  "ground_strokes": 257,
  "land": {
   "changed": 16968,
@@ -28,7 +28,7 @@
   }
  },
  "collision": {
-  "boxes": 2245,
+  "boxes": 2247,
   "hulls": 2904
  }
 }
