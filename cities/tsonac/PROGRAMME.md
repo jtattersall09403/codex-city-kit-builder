@@ -274,6 +274,99 @@ Where: MasonWest, MasonEast.
 - two houses that face or adjoin each other
 - one of them has an old man who asks about his grandfather's chisel
 
+## What each room gives the player
+
+Every door earns its opening. The room is furnished for the use in this table, with the thing it gives in its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed. A room with an owner is furnished to look as if that owner furnished it, by the looks below the table.
+
+| Room | What it is | Whose | What it gives the player |
+|---|---|---|---|
+| `Xanmeer` | hall | The Tsonac elders | the city's locked treasury chest, the hardest lock in Tsonac; the council says what it would pay to have the caravan road open again |
+| `TreeMindersHall` | temple | The Sisei-Xul | spell books of Alteration from Tsixa-Neel; Akeeta-Sul teaches Alteration up to Expert; the pupil's locked chest |
+| `ListeningRoom` | temple | The Tsonac elders | a locked chest of gifts left for the Hist; the listeners tell what the Hist has dreamed: water running over stone in the dark, since the cut was made under the mound; the students' enchanting table, free for a visitor to use; a book on Alteration on the teaching shelf |
+| `DreamLodgings` | lodging |  | a mat for a stranger who has come to hear the Hist's dreams |
+| `ElderEast` | home |  | Oxu-Meela's locked chest; the locked chest of stolen goods the council has taken back |
+| `ElderWest` | shop |  | the locked chest of toll money Xaleeth-Kur pays the Archwardens; Nindu-Sei says what the wardens' toll is now and how a trader gets past it; clothes, robes and door mats Nindu-Sei weaves, sold in the front rooms |
+| `HighWatch` | watch | The Tsonac elders | the watch's locked arms chest; Captain Zeem-Kolai teaches Block to a visitor who pays |
+| `LowWatch` | watch | The Tsonac elders | a locked chest of goods taken off the rafts |
+| `MasonWest` | workshop |  | Tzalak-Ru's locked chest; his drawings show where his cutters went in under the mound; the grindstone the chisels are sharpened on, free to use |
+| `MasonEast` | workshop |  | a locked chest from the sale of dressed stone; Ruxan-Tel says where the north seam lies, which he found and lost |
+| `QuarryHouse` | lodging |  | the quarrymen's locked chest of shared pay |
+| `QuarryBunks` | lodging |  | a bunk left empty since a cutter went home; Rexu buys stolen goods in the evening, by his bunk |
+| `HuntersHouse` | workshop |  | the hunters' locked chest of pelts and money; a book on archery among the bows; Ajum-Wei, who leads the hunters, teaches Archery |
+| `SmokeHouse` | workshop |  | a rack to work hides at, by the terrace; hides, pelts and smoked meat from Tee-Zahkul, who buys them too; a small locked chest |
+| `Wheelwright` | workshop |  | bows, arrows and wooden shields from Bol-Teeth, who has made more wheels than anyone needs |
+| `CartStore` | store |  | a locked chest with the arms of the caravan's three dead guards |
+| `GamMeeshHouse` | home |  | Gam-Meesh teaches Smithing up to Journeyman, at home in the evening; his locked chest |
+| `QuayHouse` | inn |  | smoked fish, saltrice and jungle fruit from Haj-Tulei; a bed for the night; a pot to cook at |
+| `CaravanHouse` | office |  | the caravan's locked strongbox, the best chest on the quay; Drexal-Tei says where the road is cut and what became of the last cart |
+| `RaftStore` | store |  | the raft crew's locked chest of fares |
+| `CarversYard` | shop |  | stone amulets, rings, hides and tools from Tuxa-Leel; a locked chest of finished rings; amulets Iskeel-Va has polished, sold at the counter |
+| `CarversHomes` | home |  | the carvers' locked chest, with their best amulets |
+| `MarketHomes` | home |  | Peexu-Rai's locked chest of takings from the cloth stall |
+| `FruitReturn` | shop |  | gourds, yams, sugar cane and leaves from Veelah-Mai |
+| `CookRow` | shop |  | hot food from Seetha-Lu at the row's hearths; a pot anyone may cook at; an oven anyone may bake in |
+| `ApothecaryStores` | store |  | a locked chest of clear resin, the dearest in the store; a book on Alchemy among the finished potions |
+| `SapSeller` | shop |  | jungle herbs, sap and potions from Meekta-Xol; a bench to make potions at; her locked chest |
+
+### The Sisei-Xul
+
+`sisei-xul`
+
+**Shows.** A working hall of healers: herbs hung to dry, pots over low heat, a mat for the sick, a carver's bench where stakes are written.
+
+**Hides.** The urns. An urn here is a sentence: a soul bound and refused its Hist.
+
+**Colours and materials.** Teal, cream, reed, red clay, living green.
+
+**Light.** Soft daylight, clay lamps at the benches, Hist sap glowing in its jars. **Sound.** A grave-singer practising under her breath, water, frogs.
+
+**Mark.** A leaf and drop over an urn, cream on teal, on either side of the hall's own door.
+
+**The private or secret room.** The urn room is locked and very clean, with one urn to a niche and its reason carved below.
+
+**For the player.** Healing, potions, an alchemy table, Alteration and Restoration teachers, an enchanter, herbs to pick.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| drying herbs in bunches | any room | `HangingGarlicBraid`, `HangingFrostMirriam`, `HangingElvesEar01` |
+| an alchemy table with clay jars round it | any room | `CraftingAlchemyWorkbench`, `CraftingAlchemyWorkbenchTabletop`, `DOWJarLavender`, `DOWJarTaproot`, `ALPAClutterPottery01`, `ALPAClutterPottery02`, `ALPAClutterPottery03`, `ALPAClutterPottery04`, `ALPAClutterPottery05`, `ALPAClutterPottery06` |
+| painted Argonian urns | any room | `00GV_PaintedUrn01`, `CIPHTBMTreasXanUrn1`, `CIPHTBMTreasXanUrnLg` |
+| half-carved grave-stakes on the bench | any room | `CIPHTBMRuinsXanGraveStake1`, `CIPHTBMRuinsXanGraveStake2`, `CIPHTBMRuinsXanGraveStake3`, `CIPHTBMRuinsXanGraveStake4`, `CIPHTBMRuinsXanGraveStake5` |
+| Hist sap in jars | any room | `HistSap`, `CIPHTBMJungleHistSap` |
+| bone bowls and carving tools | any room | `ALPAShamanBoneBowl01`, `ALPAShamanBoneBowl02`, `ALPAShamanBoneBowl03` |
+| incense | any room | `ALPAClutterIncense01Green`, `ALPAClutterIncense01Yellow`, `ALPAClutterIncense01Red` |
+| their banner | any room | `ArgoniaBannerSiseiXul` |
+
+Sources: story/design/quests/lines/sisei-xul.md section 1; story/lore/topics/sithis-nisswo-shadowscales.md, Other Argonian religion; story/lore/topics/material-culture.md, Craft and materials.
+
+### The Tsonac elders
+
+`tsonac-elders`
+
+**Shows.** Elders on stone steps before a sleeping Hist, with offerings laid where water runs.
+
+**Hides.** That the dreams have changed.
+
+**Colours and materials.** Honey stone, green, sky-blue, clay.
+
+**Light.** Shafts of daylight, clay lamps on the steps. **Sound.** Water under stone.
+
+**Mark.** None: the Stone-Sleepers are a people, not a party.
+
+**The private or secret room.** The treasury lies behind the sitting place, under the hardest lock in the city.
+
+**For the player.** What the council will pay for, the dreams told, the treasury.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| Argonian lanterns and candle stands | any room | `00GV_ArgonianLantern01`, `00GV_ArgonianLantern02`, `00GV_ArgonianLantern03`, `00GV_ArgonianLantern04`, `00GV_ArgonianCandle01`, `ALPAClutterLantern01` |
+| Xanmeer rugs and banners | any room | `CIPHTBMXanRug1`, `CIPHTBMXanRug2`, `CIPHTBMXanBannerA1`, `CIPHTBMXanLongBannerA1` |
+| a dream-reader's bone bowl | any room | `ALPAShamanBoneBowl01`, `ALPAShamanBoneBowl02`, `ALPAShamanBoneBowl03` |
+| offerings: painted urns and incense | any room | `00GV_PaintedUrn01`, `CIPHTBMTreasXanUrn1`, `ALPAClutterIncense01Green`, `ALPAClutterIncense01Red`, `ALPAClutterIncense01Yellow` |
+| a totem | any room | `00GV_ArgonianTotem01` |
+
+Sources: newworld/places/tsonac/runner.json; newworld/sources/research/cultures.json (sky-blue).
+
 ## The people who need a bed and a place to work
 
 | Who | What they do | People | Sleeps in | Works at | Their day | Firm | State |

@@ -18,11 +18,11 @@ from collections import defaultdict
 # Displacement amplitudes in millimetres. A material without a family fails at source.
 families={
  'wood':(*WOOD,'endgrain','shadow','signpaint','greyoak','greycross'),
- 'stone':(*(m for m in STAINS if substrate(m)=='freestone'),'patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
- 'hearth':('clay','umber','ochre','plaster','fired','smoked'),
+ 'stone':(*(m for m in STAINS if substrate(m)=='freestone'),'patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt','courtstone'),
+ 'hearth':('clay','umber','ochre','plaster','fired','smoked','rooftile'),
  'forged':('bronze','iron'),
  'glass':('glaze','quarry','amber'),
- 'fibre':('rush','leaf','moss','straw','madder','brocade','cord','lozenge','wicker')}
+ 'fibre':('rush','thatch','leaf','moss','straw','madder','brocade','cord','lozenge','wicker')}
 lookup={m:k for k,items in families.items() for m in items}
 params={}
 def warp(points,seed,kind):

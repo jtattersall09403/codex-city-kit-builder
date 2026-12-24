@@ -34,14 +34,14 @@ def mount(f):
     # Swage two continuous scrolls. No overlapping cuboids or internal caps.
     for y,z,r in [(-.317,-.161,.166),(-.668,-.137,.124)]:
         rows=[]
-        for a in np.linspace(0,2.49*pi,18):
+        for a in np.linspace(0,2.49*pi,15 if f.lean else 18):
             rows.append([(x,y+(r-.012*a+t)*sin(a),z+(r-.012*a+t)*cos(a)) for x,t in
                         ((-.012,-.012),(-.012,.012),(.012,.012),(.012,-.012))])
         f.loft('iron',rows)
 
 def _eye(f,top):
     r=(top-.316+.011)*.5
-    n,segs=(8,3) if f.lod else (16,5)
+    n,segs=(8,3) if f.lod else (10,4) if f.lean else (16,5)
     rows=[]
     for j in range(n):
         a=tau*j/n
@@ -87,6 +87,16 @@ def lantern(f,wall,eye):
         fold(f,'iron',[(-.217,.13),(-.192,.164),(-.147,.155)])
         fold(f,'iron',[(.143,.177),(.207,.218),(.291,.068),(.344,.051)])
         fold(f,'bronze',[(-.302,.022),(-.29,.031),(-.27,.026),(-.26,.049),(-.25,.042),(-.24,.071),(-.211,.059)],6)
+    elif f.lean:
+        # The hood, the cup, the drip and the pan below: every shape that shows against the light, none of the pins and seams.
+        fold(f,'iron',[(-.219,.138),(-.202,.158),(-.182,.165),(-.147,.149)])
+        fold(f,'iron',[(.143,.176),(.206,.218),(.248,.123),(.3,.06),(.343,.045)])
+        fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.263,.03),(-.256,.049),(-.24,.073),(-.215,.072)],8)
+        fold(f,'bronze',[(.329,.05),(.336,.076),(.345,.043)],8)
+        f.loft('bronze',[[(x*r,y*r,z) for x,y in ((cos(tau*j/6),sin(tau*j/6)) for j in range(6))] for z,r in ((.139,.163),(.184,.216))],cap=False)
+        for i in range(6):
+            with f.at(a=(i+.5)*tau/6):
+                for side in (-1,1):bar(f,'iron',(.118,0,-.154),(.121,side*.067,-.096),.01,n=4)
     else:
         fold(f,'iron',[(-.219,.138),(-.214,.154),(-.202,.154),(-.19,.165),(-.179,.165),(-.173,.153),(-.147,.149)])
         fold(f,'bronze',[(-.176,.156),(-.165,.156)])
@@ -108,9 +118,9 @@ def lantern(f,wall,eye):
     screens(f,-.161,.131,.157,.156,6)
     for i in range(6):
         with f.at(a=i*pi/3):
-            if f.lod:bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
+            if f.lod or f.lean:bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
             else:_stile(f)
-            if f.lod:continue
+            if f.lod or f.lean:continue
             for z,x in ((-.13,.135),(.126,.155)):
                 _button(f,x+.018,z,.0073)
             # A narrow continuous fold along the cap seam.
@@ -118,7 +128,7 @@ def lantern(f,wall,eye):
             f.loft('bronze',[[(x+d,side,z+height) for d,side,height in
                    ((.004,-.004,.004),(.004,.004,.004),(-.004,.004,-.004),(-.004,-.004,-.004))]
                    for x,z in pts])
-        if not f.lod:
+        if not f.lod and not f.lean:
             with f.at(a=(i+.5)*pi/3):
                 for side in (-1,1):bar(f,'iron',(.118,0,-.154),(.121,side*.067,-.096),.01)
     f.socket('light',0,0,0)

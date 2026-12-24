@@ -18,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
+try: from . import cost
+except ImportError: import cost
 
 U = 70.                          # game units a metre
 HK = 70/69.99125                 # Havok units a metre: one Havok unit is 69.99125 game units
@@ -31,7 +33,7 @@ def writer():
     root = HERE.parents[2]; src = HERE/'nif.cpp'; ny = Path(os.environ.get('NIFLY', root/'work/scratch/nifly')); out = root/'work/scratch'/f'nifmany-{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}'
     if not out.exists():
         if not (ny/'build/libnifly.a').exists(): raise SystemExit(f'nifly is not built in {ny}: run targets/skyrim-se/compile.sh once')
-        t = out.with_suffix('.tmp'); subprocess.run(['g++', '-std=c++17', '-O1', f'-I{ny}/include', f'-I{ny}/external', str(src), str(ny/'build/libnifly.a'), '-o', str(t)], check=True); t.rename(out)
+        out.parent.mkdir(parents=True, exist_ok=True); t = out.with_suffix('.tmp'); subprocess.run(['g++', '-std=c++17', '-O1', f'-I{ny}/include', f'-I{ny}/external', str(src), str(ny/'build/libnifly.a'), '-o', str(t)], check=True); t.rename(out)
     return out
 
 
@@ -80,4 +82,4 @@ def write(models, folder, looks, jobs=4):
         return {Path(q['path']).stem: r[1] for q, r in zip(part, R)}
     with ThreadPoolExecutor(jobs) as ex:
         for r in ex.map(run, [models[i::jobs] for i in range(min(jobs, len(models)))]): out.update(r)
-    return out
+    cost.note(models, out, looks); return out

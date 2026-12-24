@@ -7,6 +7,7 @@ The street plan is composed again with the changed `src` (a few minutes), each g
 compared byte for byte with the built atlas, collision included, and only what differs is written: models in `Data`, and `changed.json` =
 {whole: every piece was compared, made: [models], gone: [placements], new: [placements, `of` the joined model it stood in], loose: [...]}. Drains, covers and lamps bedded on the paving are
 placed later in a whole build; `loose` lists every thing that stands where the ground moved, to be looked at.
+KIT_LEAFCARDS=1 makes the leaves see-through cards on one sheet; paint it once first, in <the built city>: python src/leaf_transfer.py
 Name the pieces whose own code you changed (Hip*,WindowA): the streets, the yards and whatever is new are always compared."""
 import fnmatch,json,os,sys,time
 from collections import Counter
@@ -22,7 +23,10 @@ def main():
  from kit import Fabric
  lib,scene=build.lib,build.scene;compose(lib,build.put)
  print('composed',round(time.time()-t),'s',flush=True)
- old=json.loads((built/'atlas/city.json').read_bytes());meta=json.loads(Path('materials/index.json').read_bytes())
+ import leaf_transfer
+ with leaf_transfer.construction(json.loads(Path('materials/index.json').read_bytes())) as meta:write(t,build,finish,finish_choice,Fabric,lib,scene,dict(meta))
+def write(t,build,finish,finish_choice,Fabric,lib,scene,meta):
+ old=json.loads((built/'atlas/city.json').read_bytes())
  finishes=finish_choice.validate(json.loads(Path('plans/finishes.json').read_bytes()),lib,meta)
  row=lambda r:(r[0],*[round(float(v),3) for v in (*r[1:5],*r[6:9])],r[5])
  index={};[index.setdefault(row(r),[]).append(i) for i,r in enumerate(old['layout'])]

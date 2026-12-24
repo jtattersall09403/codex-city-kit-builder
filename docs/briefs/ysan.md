@@ -71,7 +71,13 @@ Seven people, each with a place to sleep and a place to work. Leave the room for
 
 A cook fire with a bar for one hanging pot and room for four to sit stands in the open ground between hand, kiln and head: the middle of the place, seen from the road.
 
+## What a hand-over carries
+
+One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured. `python tools/handover.py check ysan` passes. You wait for nobody's verdict: hand over and take your next item.
+
 ## What to reuse, and what is truly new
+
+Rocks and cliffs: look in "Rocks and cliffs" of [every kit](../kits.md) first. Where a kit there looks right for this country, use it. Where none does, you may make one: sculpt it with `kits/core/lite/rock.py`, by Skyrim's methods, and give it its own row (kind `rocks`, with a picture, the pieces, the measured cost and how to take it) in the same push.
 
 Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d and e are not. Ysan is of the xanmeer stone family (its people are the Stone-Sleepers of Tsonac), so its stone, cut and carving are cousins of Tsonac's, older and sea-worn. It must not look like Tsonac: no terraces, no stepped pyramid above ground, no painted bands.
 

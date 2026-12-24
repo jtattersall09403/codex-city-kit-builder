@@ -1,0 +1,146 @@
+"""The pictures a hand-over carries, and what a stranger said of each. A hand-over without them is not taken in.
+
+    python tools/handover.py add <city> --picture PATH --eye X,Y,Z --look X,Y,Z [--origin X,Y] --what "Fort, from its jetty"
+    python tools/handover.py add <city> --picture PATH --room <slot>
+    python tools/handover.py reader <city>                    # the whole message for your own reader subagent
+    python tools/handover.py rows <city> FILE                  # its rows, one JSON object a line, as it wrote them
+    python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
+    python tools/handover.py cured <city> <picture's file name> "what was done" [--picture NEW]
+    python tools/handover.py check <city or draft folder>
+
+The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stand in the picture: every one at least 4 m
+long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
+which picture nobody has read, and which one was found basic or broken and is not cured. Eye and look are in the placings'
+own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
+The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
+not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
+
+
+def folder(city):
+    p = Path(city)
+    return p if (p / 'bases.json').is_file() else ROOT / 'cities' / city / 'draft'
+
+
+def load(draft):
+    f = draft / 'seen.json'
+    return json.loads(f.read_text(encoding='utf-8')) if f.is_file() else []
+
+
+def save(draft, rows):
+    (draft / 'seen.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]\n', encoding='utf-8')
+
+
+def big(draft):
+    """{id: (name, section, x, y, z, half its length)} of the pieces long enough to be a building, a wall or a landmark."""
+    bases = json.loads((draft / 'bases.json').read_text(encoding='utf-8')); out = {}
+    for f in [draft / 'refs.jsonl', *sorted((draft / 'refs').glob('*.jsonl'))]:
+        for line in f.read_text(encoding='utf-8').splitlines() if f.is_file() else ():
+            r = json.loads(line); key = r.get('key') or r['base'].split(':')[-1]; b = bases.get(key)
+            if not b: continue
+            s = r.get('scale', 1); lo, hi = b['obnd'][:3], b['obnd'][3:]; size = max(h - l for l, h in zip(lo, hi)) * s
+            if size < BIG or r.get('section') == 'occlusion': continue
+            a = r.get('turn', r.get('rz', 0)); c = [(l + h) / 2 * s for l, h in zip(lo, hi)]; x, y, z = r['pos']
+            out[r['id']] = (key, r.get('section', ''), x + c[0] * math.cos(a) + c[1] * math.sin(a), y - c[0] * math.sin(a) + c[1] * math.cos(a), z + c[2], size / 2)
+    return out
+
+
+def saw(pieces, eye, look):
+    d = [b - a for a, b in zip(eye, look)]; n = math.hypot(*d); out = []
+    for i, (_, _, x, y, z, half) in pieces.items():
+        v = (x - eye[0], y - eye[1], z - eye[2]); r = math.hypot(*v)
+        if r < half or (r - half < FAR and sum(p * q for p, q in zip(v, d)) > WIDE * r * n): out.append(i)
+    return sorted(out)
+
+
+def faults(draft):
+    rows, out = load(draft), []
+    seen = {i for r in rows for i in r.get('saw', ())}; missing = {}
+    for i, p in big(draft).items():
+        if i not in seen: missing.setdefault(p[1] or p[0], []).append(p[0])
+    out += [f"in no picture: {s}: {', '.join(sorted(set(k))[:4])}{' and more' if len(set(k)) > 4 else ''}" for s, k in sorted(missing.items())]
+    rooms = {p.parent.name for p in draft.glob('rooms/*/room.json')} - {r.get('room') for r in rows}
+    out += [f'room in no picture: {r}' for r in sorted(rooms)]
+    for r in rows:
+        if not r.get('read'): out.append(f"{r['picture']}: no stranger has read it")
+        elif r['read'] != 'good' and not r.get('cured'): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
+    return out if rows else ['no pictures: seen.json is not there'] + out
+
+
+KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] for l in (ROOT / 'docs/rooms-for-furnishing.md').read_text(encoding='utf-8')
+        .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
+
+
+def message(draft):
+    """The reader's whole message: each unread picture with its kind of place, the yardsticks, the form of a row."""
+    rows = [r for r in load(draft) if not r.get('read')]; kinds = sorted({r['kind'] for r in rows if r.get('kind') in KIND})
+    if not rows: return ''
+    table = ''.join(f"\n- {k}: furniture and containers to 10 m2 of floor {KIND[k][0]}, floor covered {KIND[k][1]}, walls used {KIND[k][2]}, things hung to 10 m of wall {KIND[k][3]}, small things to 10 m2 {KIND[k][4]}" for k in kinds)
+    return f"""You are shown pictures of places in a fantasy role playing game, as a player on foot sees them. You know nothing else about them, and you need nothing else. The bar is the finished towns and rooms of Skyrim.
+
+Open every picture at full size. Cut it in tiles (three by three, or closer where there is much in it) and look at each tile by itself. First write down what the tile shows; only then judge it. Look for:
+1. Broken: a thing that floats, sinks or goes through another; a hole, or daylight where a wall should be; a missing face; a picture stretched, smeared or repeated; a thing lying down that is made to hang.
+2. Basic form: a plain box, a bare plane, a straight edge with no trim, joint, thickness or wear; the same thing again and again in the same pose; a roof, stair or rail without its parts.
+3. Basic materials: one flat colour, noise in place of stone, wood or cloth; grain that runs the wrong way; no wet, worn or dirty places.
+4. Empty: bare floor and bare walls where someone lives or works. {'Skyrim measures, the middle room of each kind (barest tenth in brackets):' + table if kinds else ''}
+5. Not itself: after one look, say what the place is and what is done there. If you cannot tell, that is a finding.
+What is one thing seen twice is one finding. Do not judge taste, and do not praise.
+
+The pictures:
+""" + '\n'.join(f"- {r['picture']}: {r.get('kind') or ('a room' if r.get('room') else 'outdoors')}" for r in rows) + """
+
+Answer with one JSON object on a line for each picture, and nothing else:
+{"picture": "<file name>", "read": "good" | "basic" | "broken", "says": "<what the place is, in a few words>. <each finding: which thing, where in the picture, what is missing or wrong>"}"""
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest='do', required=True)
+    three = lambda s: [float(v) for v in s.split(',')]
+    p = sub.add_parser('add'); p.add_argument('city'); p.add_argument('--picture', required=True); p.add_argument('--eye', type=three); p.add_argument('--look', type=three)
+    p.add_argument('--origin', type=three); p.add_argument('--room'); p.add_argument('--what', default='')
+    p.add_argument('--kind', default='', help='the kind of place in a word or two; for a room, a row of docs/rooms-for-furnishing.md: ' + ', '.join(KIND))
+    p = sub.add_parser('read'); p.add_argument('city'); p.add_argument('name'); p.add_argument('verdict', choices=('good', 'basic', 'broken')); p.add_argument('says', nargs='?', default='')
+    p = sub.add_parser('cured'); p.add_argument('city'); p.add_argument('name'); p.add_argument('how'); p.add_argument('--picture')
+    p = sub.add_parser('reader'); p.add_argument('city')
+    p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
+    p = sub.add_parser('check'); p.add_argument('city')
+    a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
+    if a.do == 'check':
+        got = faults(draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+    if a.do == 'reader':
+        print(message(draft) or 'every picture has been read'); return 0
+    if a.do == 'rows':
+        by, got = {Path(r['picture']).name: r for r in rows}, [json.loads(l) for l in a.file.read_text(encoding='utf-8').splitlines() if l.strip().startswith('{')]
+        for g in got:
+            r = by.get(Path(g['picture']).name)
+            if r is None or g['read'] not in ('good', 'basic', 'broken') or (g['read'] != 'good' and not g.get('says')): ap.error(f'not a row: {g}')
+            r.update(read=g['read'], says=g.get('says', '')); r.pop('cured', None)
+        save(draft, rows); print(f"{len(got)} rows; to cure: {sum(g['read'] != 'good' for g in got)}"); return 0
+    if a.do == 'add':
+        row = dict(picture=a.picture, what=a.what, **(dict(kind=a.kind) if a.kind else {}))
+        if a.room: row['room'] = a.room
+        elif a.eye and a.look:
+            at = (lambda q: [q[0] * UNITS + a.origin[0], q[1] * UNITS + a.origin[1], q[2] * UNITS]) if a.origin else (lambda q: q)
+            row['saw'] = saw(big(draft), at(a.eye), at(a.look))
+        else: ap.error('a picture needs --eye and --look, or --room')
+        rows = [r for r in rows if r['picture'] != a.picture] + [row]; print(f"{len(row.get('saw', ()))} big pieces stand in it" if 'saw' in row else row['room'])
+    else:
+        hit = [r for r in rows if Path(r['picture']).name == Path(a.name).name]
+        if not hit: ap.error(f'no picture {a.name}')
+        if a.do == 'read':
+            if a.verdict != 'good' and not a.says: ap.error('say which thing, where, and what is missing')
+            hit[0].update(read=a.verdict, says=a.says); hit[0].pop('cured', None)
+        else: hit[0].update(cured=a.how, **(dict(picture=a.picture) if a.picture else {}))
+    save(draft, rows); return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
