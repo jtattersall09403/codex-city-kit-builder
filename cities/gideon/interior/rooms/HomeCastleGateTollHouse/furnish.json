@@ -55,4 +55,4 @@
   {"id": "seal-books-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "seal books", "hung": "s", "along": 0.05}, "pose": [-0.635, 0.488, 4.84, 3.1416], "form": "Skyrim.esm:05D6E4"},
   {"id": "west-boards-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "west boards", "hung": "n", "along": 0.5}, "pose": [-5.999, 3.166, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"}
  ],
- "left_free": [{"id": "gate-gear-weapon-rack-full", "at": "gate-gear-weapon-rack", "why": "its weapons are fixed to it"}, {"id": "board-wall", "at": "zone:A", "why": "the long boards on this wall are built, with the tally sticks and lost things on them"}]}
+ "left_free": [{"id": "gate-gear-weapon-rack-full", "at": "gate-gear-weapon-rack", "why": "its weapons are fixed to it"}, {"id": "board-wall", "at": "zone:A", "wall": "n", "why": "the long boards on this wall are built, with the tally sticks and lost things on them"}]}

@@ -18,4 +18,4 @@
   {"id": "knives-small-hanging", "piece": "small hanging", "role": "dressing", "put": {"in": "zone:A", "height": 1.6, "hung": "e", "along": 0.79}, "why": "who owes the room a day", "pose": [2.988, -0.612, 1.069, 4.7124], "form": "ware:WallCloth"},
   {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "tools", "owner": "the city", "amount": "full", "why": "a stone, scales everywhere, a wet cloth"}
  ],
- "left_free": [{"id": "wet-wall", "at": "zone:A", "why": "the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it"}]}
+ "left_free": [{"id": "wet-wall", "at": "zone:A", "wall": "s", "why": "the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it"}]}

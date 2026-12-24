@@ -28,9 +28,12 @@ KINDS = dict(Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25=
              CouncilSeat='hall', RuctionHall='ring')                                   # how full a room is meant to be goes by this; the rest are homes
 OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')],
         'HearingHall': [dict(id='the-round', at='zone:A', why='the open floor before the judge: whoever is heard stands on it alone, and the public benches stop short of it')],
-        'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', why='the long boards on this wall are built, with the tally sticks and lost things on them')],
-        'Home39': [dict(id='wet-wall', at='zone:A', why='the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it')]}
+        'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', wall='n', why='the long boards on this wall are built, with the tally sticks and lost things on them')],
+        'Home39': [dict(id='wet-wall', at='zone:A', wall='s', why='the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it')],
+        'CouncilSeat': [dict(id='stair-wall', at='zone:B', wall='s', why='the stairs come up before the bare lengths of this wall, so nobody can stand there to hang anything'),
+                        dict(id='star', at='zone:A', wall='middle', why='the public floor: petitioners and their witnesses stand on the star, before the chairs')]}
 BARE_FLOOR = {'RuctionHall': (-7.5, -7, 7.5, 7, -.3), 'HearingHall': (-2.1, -.8, 2.1, 7.6, .4)}      # (from, to, no higher than): nothing at all stands there but a seat
+FACE = {'CouncilSeat': 'Petitions'}                # the view that shows what the room is, where the fullest one does not
 PILLAR = ('Home24', 'Home29')
 PIECES = fc.table()['pieces']
 WORDS = {                                          # the words the rooms are written in: the shared table's, or a run of goods where the thing itself is a loose one
@@ -1303,7 +1306,7 @@ planned('CouncilSeat', "The mansion where nobody lives any more. Five good chair
     ("Speaker's chair", 0, 3.4, 0, 2.2, 1.6, 'n'), ("councillors' west seats", -3.0, 3.3, 0, 2.8, 1.5, 'n'), ("councillors' east seats", 3.0, 3.3, 0, 2.8, 1.5, 'n'), ("clerk's desk", 5.6, 2.4, 0, 2.0, 1.8, 'e'), ('west public benches', -3.6, -3.3, 0, 3.6, 1.4, 's'), ('east public benches', 3.6, -3.3, 0, 3.6, 1.4, 's'), ("merchant councillor's table", -6.6, .8, 0, 1.4, 1.8, 'w'),
     ('west cloaks', -11.4, 3.2, 0, 3.0, 1.6, 'n'), ('west shelves', -15.6, 1.8, 0, 2.0, 3.0, 'w'), ('dispatch desk', -13.0, -8.4, 0, 2.6, 1.8, None), ('copy room', -13.0, -12.2, 0, 3.0, 2.0, 's'), ('paper store', -16.4, -10.0, 0, 1.2, 3.4, 'w'),
     ('ushers', 13.0, -8.4, 0, 2.4, 1.8, None), ('visitors waiting', 13.0, -12.4, 0, 3.4, 1.8, 's'), ('east cabinet', 15.6, 1.8, 0, 2.0, 3.0, 'e'), ('gifts to the city', 11.4, 3.2, 0, 3.0, 1.6, 'n'), ('tea things', 16.4, -10.0, 0, 1.2, 3.0, 'e'),
-    ('council table', 0, 1.8, 4.1, 5.0, 2.6, None), ("council clerk", -5.9, 1.8, 4.1, 1.8, 1.8, 'w'), ('gallery south', 0, -3.6, 4.1, 5.0, 1.3, 's'), ('minute room', -13.4, 2.6, 4.1, 3.4, 2.2, 'n'), ('minute books', -16.4, -.2, 4.1, 1.2, 2.6, 'w'), ('private letters', -13.2, -10.4, 4.1, 2.6, 2.2, None), ('west loft shelves', -16.4, -9.6, 4.1, 1.2, 3.4, 'w'),
+    ('council table', 0, 1.8, 4.1, 5.0, 2.6, None), ("council clerk", -5.9, 1.8, 4.1, 1.8, 1.8, 'w'), ('gallery south', -4.4, -2.9, 4.1, 3.0, 2.4, 's'), ('minute room', -13.4, 2.6, 4.1, 3.4, 2.2, 'n'), ('minute books', -16.4, -.2, 4.1, 1.2, 2.6, 'w'), ('private letters', -13.2, -10.4, 4.1, 2.6, 2.2, None), ('west loft shelves', -16.4, -9.6, 4.1, 1.2, 3.4, 'w'),
     ('receiving room', 13.0, -10.4, 4.1, 3.2, 2.6, None), ('wine table', 16.4, -9.6, 4.1, 1.2, 3.0, 'e'), ("governor's old study", 13.6, 2.4, 4.1, 3.4, 2.4, 'n'), ('portrait wall', 16.4, -.2, 4.1, 1.2, 2.6, 'e')])
 planned('RuctionHall', "The Ruction Ring. The floor is bare sand and stays so. Round it are benches worn by the same backs, a table where the odds are chalked, and at each fighter's side a stool, a bucket and a heap of torn linen. The fixer's screen is at the far end, where a man can be seen to walk to it.", 'Drusus Faleria', 'row', more=[
     ('west corner stool', -10.0, 2.6, 0, 1.4, 1.2, 'w'), ('west bandages', -10.0, -2.6, 0, 1.4, 1.2, 'w'), ('east corner stool', 10.0, 2.6, 0, 1.4, 1.2, 'e'), ('east slops', 10.0, -2.6, 0, 1.4, 1.2, 'e'), ('watchers southwest', -5.4, -8.2, 0, 2.6, 1.4, None), ('watchers southeast', 5.4, -8.2, 0, 2.6, 1.4, None), ('watchers northwest', -5.4, 8.2, 0, 2.6, 1.4, None),
@@ -3047,7 +3050,6 @@ more > row household 2.4 : ledgers of fines
 """)
 rows('CouncilSeat', """
 !Speaker's chair > armchair : Aurelia Hul-Keeth, in the middle
-Speaker's chair > tapestry : the city arms
 !councillors' west seats > good chair : a councillor
 councillors' west seats > good chair : a councillor
 !councillors' east seats > good chair : a councillor
@@ -3097,7 +3099,6 @@ council table < left good chair : Aurelia Hul-Keeth, at the head
 council clerk > side table : = papers some a pen, notes in a quick hand
 council clerk > chair : the clerk, apart
 gallery south > settle : people who may listen but not speak
-gallery south > row household 1.6 : cushions
 !minute room > desk : = papers full minutes, fair and foul
 minute room > chair : a clerk
 minute room > woven rug : a governor's bedroom carpet
@@ -3209,7 +3210,9 @@ def picture(name):
     e = eyes.Eye(HERE / 'rooms' / name)
     own, best = len(eyes.opened(HERE / 'rooms' / name)[0]), None
     stands = [q[:2] for q in e.record['views'].values()]
-    for z in e.record['zones']:                        # or from a corner, looking across the floor
+    if name in FACE:
+        stands = [e.record['views'][FACE[name]][:2]]
+    for z in e.record['zones'] if name not in FACE else ():      # or from a corner, looking across the floor
         lo, hi = np.array(z['lo']), np.array(z['hi'])
         stands += [([x, y, lo[2] + 1.65], [*((lo + hi) / 2)[:2] * .8 + np.array([a, b]) * .2, lo[2] + .8]) for x, a in ((lo[0] + .5, hi[0]), (hi[0] - .5, lo[0])) for y, b in ((lo[1] + .5, hi[1]), (hi[1] - .5, lo[1]))]
     for eye, at in stands:
