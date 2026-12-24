@@ -59,7 +59,7 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 
 **Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth went from 922 triangles to 634. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
 
-**Read cold.** A reader given only the furniture lists, with no owners, placed twelve of the fourteen rooms rightly, took `HomeCastleBankFactors` for a harbour master's home, and took `Retreat` for a poor herb seller's. The chalk board, the herbs and the letter rack that said so are out of `Retreat`, and the candles are in.
+**Read cold.** A reader given only the furniture lists, with no owners, placed eleven of the fourteen rooms rightly, took `WatchCellar` for a trader's store and could not say whose (the contraband is meant to pass for that), took `HomeCastleBankFactors` for a harbour master's home, and took `Retreat` for a poor herb seller's. The chalk board, the herbs and the letter rack that said so are out of `Retreat`, and the candles are in.
 
 **Left at 90**
 
@@ -210,7 +210,7 @@ Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): 61 rooms looked
 | Lodge8 | handed over | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | - | the lead's sitting | 5f8376ea |
 | Lodge9 | handed over | her teacher's ledgers of every ship lost in the bay, in a locked chest | - | the lead's sitting | 4186cb8b |
 | PlaitCabin | handed over | river pearls and shells for trade, in a lidded basket | - | the lead's sitting | a6d13b06 |
-| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | a6d13b06 |
+| Retreat | handed over | a Restoration skill book among her eleven; her letters, locked | - | the lead's sitting | 9a84fd94 |
 | RiverCabin | handed over | the captain's locked strongbox | - | the lead's sitting | 4186cb8b |
 | RuctionHall | handed over | a quest: the fights; Drusus Faleria buys stolen goods; his locked goods | - | the lead's sitting | a6d13b06 |
 | SaltHold | handed over | iron bars by the ladder, light enough to steal | - | the lead's sitting | 14a129d1 |
