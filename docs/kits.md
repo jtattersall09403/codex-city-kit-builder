@@ -49,6 +49,9 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Tsonac, inside** | Stone rooms with carved bands, light wells and smoked ceilings, floors worn by feet and water | in work, `build/tsonac-interior` | 1: tsonac | 734 to 6,711 triangles and 31 to 251 draws a room, 17 sheets of 49 MB |
 | ![Thorn, outside](images/kits/thorn.jpg)<br>**Thorn, outside** | A pale walled harbour city climbing to gilded towers, with flared red and blue roofs, banners, covered streets and a reed stilt row, under a hill fort | exported, `build/thorn-exterior` | 2: thorn, fort-thornmoth | 222,632 triangles, 1,583 draws and 21 sheets in the heaviest 25 cells; 275,760 triangles in all |
 | **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
+| **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
+| **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 |  |
+| **Teel-Fen** | A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water | in work, `build/teel-fen` | 1: outpost-m13-m65 |  |
 
 ## Furnishing and dressing
 
@@ -57,6 +60,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Room furnishing** | Held furniture and goods set out as level designers set them out, with made pieces for what nobody has | in work | 0 |  |
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
+| **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
 
 ## Roads and bridges
 
@@ -65,16 +69,28 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Imperial roads and bridges](images/kits/roads.jpg)<br>**Imperial roads and bridges** | Set stones, kerbs, low walls and causeway spans, more broken the further they are from a living Imperial town | taken in | 0 | 8,147 models, one for each stretch of road; their triangles are still to be counted |
 | **Tracks, boardwalks and root roads** | Trodden mud, planks on posts and living root, by whoever made the road | planned | 0 |  |
 
+## Rocks and cliffs
+
+Any place may use these. Look here first. Make a new one only where none looks right for the country, by Skyrim's methods (`kits/core/lite/rock.py` sculpts one in a second), and add its row the same day.
+
+| Kit | Look | Pieces | Cost, measured | Used by | How to take it |
+| --- | --- | --- | --- | --- | --- |
+| ![Tsonac river and hill rock](images/kits/tsonac-rocks.jpg)<br>**Tsonac river and hill rock** | Grey-brown bedded stone with split joints and moss on every top: rounded boulders for a river bank, ledged crags for a hill, one face sawn in steps by quarrymen | 10 outside: cobble, three boulders, split block, ledge, two crags, a face 10 m wide and 6.7 m high, a quarried face; and 5 wall panels of cut rock for a room, 64 to 256 units wide | 258 to 1,500 triangles a rock, one shape each; 64 to 250 a wall panel; one sheet of 2,048 (rock.dds and rock_n.dds, 8.4 MB) | tsonac | In the game now: place the pieces by their ids in skyrim-argonia (`python -m tools.newworld.place_designs register tsonac-rocks` lists them). In a kit: the ten shapes are ten lines of ts_rocks.py. For another country's rock call `carve` in kits/core/lite/rock.py with its own wear, beds, joints and moss, and `rock` in kits/core/sheets/stone.py for its sheet. |
+
 ## What each kit takes, read from its code
 
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
-| Imperial frontier (the Gideon kit) | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, masonry, metal, trim, wood | craft, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
-| Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | fire, weather | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, field, masonry, metal, roof, stone, wood | craft, faces, fire, hoist, parts | cloth (1); fibre (1); leaves (1); metal (2); noise (1); relief (1); stone (1); timber (2); gear (1); joinery (2) |
-| Thorn, inside | dds, inside, mesh, nif | none | masonry, metal, stone, wood | parts | fibre (1); glass (1); noise (1); openings (1) |
+| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
+| Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, unseen | cloth (1); metal (1); noise (1); relief (1); timber (2); gear (1); joinery (2) |
+| Thorn, inside | dds, inside, mesh, nif, show | none | masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Ysan | dds, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (1); timber (3); gear (1); joinery (2); openings (1) |
+| Highwater | collide, dds, inside, mesh, nif, show | none | fibre, field | craft, faces, walked | stone (1); timber (1); weather (1) |
+| Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
+| Tsonac river and hill rock | none | none | none | none | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
@@ -92,3 +108,7 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Outdoor and half-open dressing**: the use of each yard, quay and stall.
 * **Imperial roads and bridges**: the wear along each road.
 * **Tracks, boardwalks and root roads**: the maker of each road shows in how it is made.
+* **Ysan**: the giant, his head and his hand.
+* **Highwater**: the leaves in the air and the flower.
+* **Teel-Fen**: the figures, the egg and the beast.
+* **Posed bodies**: each pose, made for its one story.

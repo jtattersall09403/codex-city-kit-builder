@@ -12,6 +12,15 @@ import numpy as np
 CUBES = dict(Bronze_e=((41, 35, 31), (82, 63, 37), (100, 86, 65)), ShinyDull_e=((16, 20, 20), (32, 42, 40), (21, 26, 24)), Ore_Steel_e=((39, 42, 43), (78, 86, 85), (50, 54, 53)), Copper_e=((46, 18, 5), (87, 36, 7), (102, 52, 20)))
 
 
+def stand_apart(P, near=.002):
+    """A sheet doubled back to back lies in one place twice, and a ray that passes the one misses the other: the sheet shows as a
+    hole, which the game's own drawing does not do. Each of the two stands a millimetre proud of the place; nothing else moves."""
+    P = np.asarray(P, float).reshape(-1, 3, 3); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-12
+    up = np.take_along_axis(n, np.abs(n).argmax(1)[:, None], 1)[:, 0] > 0; _, k = np.unique(np.rint(P.mean(1)/near).astype(int), axis=0, return_inverse=True); k = k.ravel()
+    two = (np.bincount(k, up) > 0) & (np.bincount(k, ~up) > 0)
+    return (P+.001*(n*two[k][:, None])[:, None]).astype('f4')
+
+
 class Stage:
     def __init__(self, skins, cutout=(), maps=None, hard=(), sun=(38, 205), sky=1.0, grey=False, haze=0.0, both=('water',)):
         import bpy
@@ -83,7 +92,7 @@ class Stage:
         l.new(last.outputs[0], n['Material Output'].inputs[0])
 
     def piece(self, name, merged):
-        b = self.b; me = b.data.meshes.new(name); P = np.concatenate([v[0].reshape(-1, 3) for v in merged.values()]).astype('f4'); n = len(P); T = n//3
+        b = self.b; me = b.data.meshes.new(name); P = np.concatenate([(v[0] if k in self.both else stand_apart(v[0])).reshape(-1, 3) for k, v in merged.items()]).astype('f4'); n = len(P); T = n//3
         me.vertices.add(n); me.vertices.foreach_set('co', P.ravel()); me.loops.add(n); me.loops.foreach_set('vertex_index', np.arange(n, dtype='i4')); me.polygons.add(T); me.polygons.foreach_set('loop_start', np.arange(0, n, 3, dtype='i4'))
         me.polygons.foreach_set('material_index', np.concatenate([np.full(len(v[0]), i, 'i4') for i, v in enumerate(merged.values())])); me.polygons.foreach_set('use_smooth', np.ones(T, bool))
         u = me.uv_layers.new(name='U'); u.data.foreach_set('uv', np.concatenate([v[1].reshape(-1, 2) for v in merged.values()]).astype('f4').ravel())
