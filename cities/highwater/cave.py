@@ -501,15 +501,15 @@ def beard():
     M, R = mesh.Mesh(), rand("highwater living moss")
     for s, (_, _, r) in STALKS.items():
         mine = s == MOSSY
-        for top, n in ((2.75, 13), (3.05, 13), (3.4, 10), (3.8, 6)) if mine else ((3.0, 6), (3.6, 5)):
+        for top, n in ((2.70, 26), (2.95, 26), (3.25, 24), (3.6, 18), (4.0, 10)) if mine else ((3.0, 12), (3.35, 10), (3.8, 7)):
             for i in range(n):
                 d = 360*(i+R.uniform(0, 1))/n
-                z = top+R.uniform(-.14, .22)
+                z = top+R.uniform(-.20, .26)
                 out = np.array([math.cos(math.radians(d)), math.sin(math.radians(d)), 0.])
                 side = unit(np.array([-out[1], out[0], 0.])+out*R.uniform(-.3, .3))
                 a, b = np.array(by_stalk(d, -.02, z, s)), np.array(by_stalk(d, R.uniform(.05, .13), z-.04, s))
-                L = min(R.uniform(.24, .52), b[2]-2.12)
-                moss.card(M, [a, b, b+out*.03-Z3*L*.5, b+out*R.uniform(-.04, .03)+side*R.uniform(-.05, .05)-Z3*L], side, R.uniform(.22, .40), R.randrange(8), out, R.uniform(.56, .80), (.98, 1., .80))
+                L = min(R.choice((.22, .34, .48, .62))*R.uniform(.8, 1.2), b[2]-2.12)
+                moss.card(M, [a, b, b+out*.03-Z3*L*.5, b+out*R.uniform(-.04, .03)+side*R.uniform(-.09, .09)-Z3*L], side, R.uniform(.10, .19), R.randrange(8), out, R.uniform(.56, .80), (.98, 1., .80))
         if not mine:
             continue
         for i in range(26):                     # what the knife left: a stub a finger long, its end cut square, and here and there a long pale nick beside it
