@@ -7,11 +7,11 @@ At 90 or over: **8 of 8**
 | 1. The outline, black on white, beside the other places | 90 | nothing: [outline.jpg](outline.jpg) | 8109bda |
 | 2. The beast, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | 8109bda |
 | 3. Grown root as a family | 90 | nothing: [the page](../../../kits/root-and-sap/README.md) | a925c9b |
-| 4. The last figure, the twelve kinds, the line | 90 | see below | this one |
+| 4. The last figure, the twelve kinds, the line | 90 | see below | eb8d340 |
 | 5. The egg house, furnished | 90 | see below | a925c9b |
-| 6. The slump and the room of hands | 90 | see below | this one |
+| 6. The slump and the room of hands | 90 | see below | 789037a |
 | 7. Outdoor spaces, furnished | 90 | see below | a925c9b |
-| 8. Handover | 90 | nothing: [handover.md](../draft/handover.md) | this one |
+| 8. Handover | 90 | nothing: [handover.md](../draft/handover.md) | 789037a |
 
 ## One look by a reader who had no brief
 
