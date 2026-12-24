@@ -238,6 +238,9 @@ def cut(Z):
     want = np.interp(t, [0, .5, 1], way[:, 2])
     k = 1-smooth((f-half)/2.6)
     Z = np.where(k > 0, np.minimum(Z, Z*(1-k)+want*k), Z)
+    c, s_ = math.cos(a), math.sin(a)                       # and the brine's own basin in its floor
+    u, v = (X-x)*c+(Y-y)*s_, -(X-x)*s_+(Y-y)*c
+    Z = np.where(np.hypot((u-.9)/2.3, (v+1.95)/1.9) < 1.1, np.minimum(Z, z-.85), Z)
     # the cut that goes in to the older shaft
     x, y = ADIT["at"]
     a, z = ADIT["turn"], ADIT["floor"]

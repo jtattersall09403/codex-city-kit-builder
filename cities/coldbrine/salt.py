@@ -1,0 +1,206 @@
+"""Rock salt cut from a solid. It lies in level beds and breaks in cubes, so a hollow in it has square steps, square pockets and square corners, whatever its shape.
+
+    U = Hollow(lo, hi, h)                       a block of rock, in points h apart
+    U.cut(wall, floor, box, rough)              takes a hollow out of it. wall(x, y, z): metres past the hollow's side; floor(x, y): its floor. rough: 0 gnawed smooth .. 1 all cubes
+    V, T, col = U.skin(tris, tone)              corners, faces, colour; then lay() of this file puts them in a mesh
+Each hollow is asked at the middle of the block a point lies in, not at the point: so a block stands or has gone as a whole.
+"""
+import numpy as np
+
+from stock import SALT, unit
+
+
+def noise(P, seed, wave, octaves=2):
+    from lite.rock import _noise
+    return _noise(P, seed, wave, octaves, .5).astype("f4")
+
+
+def hashed(key, m):
+    return ((np.sin((key % 1000003).astype("f8")*12.9898+m*78.233)*43758.5453) % 1).astype("f4")
+
+
+def blocks(x, y, z, seed, thick, block, turn=.35):
+    """For each point the middle of its block, the block's own number, and how near the point is to the block's side."""
+    g = np.random.default_rng(seed)
+    n = 160
+    at = np.cumsum(g.uniform(*thick, n))
+    at = (at-at[n//2]).astype("f4")
+    c, s = np.cos(turn), np.sin(turn)
+    lean = .018*x-.012*y+.10*np.sin(x*.23+y*.17+seed)
+    w = z+lean
+    b = np.clip(np.searchsorted(at, w), 1, n-1)
+    lo, hi = at[b-1], at[b]
+    near = np.minimum(w-lo, hi-w)
+    key = b.astype(np.int64)
+    out = []
+    for q in (x*c+y*s, -x*s+y*c):
+        d, o = g.uniform(*block, n)[b].astype("f4"), g.uniform(0, 9, n)[b].astype("f4")
+        i = np.floor(q/d+o)
+        f = q/d+o-i
+        near = np.minimum(near, np.minimum(f, 1-f)*d)
+        out.append((i+.5-o)*d)
+        key = key*1009+i.astype(np.int64)+500
+    u, v = out
+    return u*c-v*s, u*s+v*c, (lo+hi)/2-lean, key, near, b
+
+
+class Hollow:
+    def __init__(self, lo, hi, h):
+        self.ax = [np.arange(a, b+h, h, dtype="f4") for a, b in zip(lo, hi)]
+        self.h, self.lo = h, np.array([a[0] for a in self.ax], float)
+        self.F = np.full([len(a) for a in self.ax], .9, "f4")
+
+    def cut(self, wall, floor, box, rough=1., seed=3, own=.55, wear=.05):
+        i = [slice(max(0, int((a-o)/self.h)), max(1, int((b-o)/self.h)+2)) for a, b, o in zip(box[0], box[1], self.lo)]
+        X, Y, Z = np.meshgrid(*[a[s] for a, s in zip(self.ax, i)], indexing="ij")
+        w = wall(X, Y, Z).astype("f4")
+        near = np.abs(w) < 1.7
+        x, y, z = X[near], Y[near], Z[near]
+        P = np.stack([x, y, z], -1)
+        n = noise(P, seed, 2.6)
+        if rough > 0:
+            a = blocks(x, y, z, seed+10, (.42, 1.05), (.7, 1.9))
+            b = blocks(x, y, z, seed+20, (.20, .44), (.28, .75), .35)
+            A = wall(*a[:3])-own*(hashed(a[3], 1)**1.6)-np.where(hashed(a[3], 2) < .10, .55, 0)
+            B = wall(*b[:3])-own*.55*hashed(b[3], 3)
+            v = np.where(hashed(a[3], 4) < .42, A, .45*A+.55*B)             # some blocks are whole, some have crumbled into small ones
+            v = v+.14*np.clip(1-a[4]/.10, 0, 1)*-1
+            q = np.clip(v/(self.h*.9), -1, 1)*self.h*.9                     # square: in or out, with one step between
+            v = rough*q+(1-rough)*(w[near]+wear*n*2)
+        else:
+            v = w[near]+wear*n*2
+        w[near] = v
+        w = np.maximum(w, floor(X, Y)-Z+.0)
+        f = self.F[tuple(i)]
+        self.F[tuple(i)] = np.minimum(f, np.clip(w, -2, 2))
+
+    def stand(self, solid, box, seed=3, own=.5):
+        """Rock that stands in the open air, in the same beds and blocks: solid(x, y, z) metres outside it."""
+        i = [slice(max(0, int((a-o)/self.h)), max(1, int((b-o)/self.h)+2)) for a, b, o in zip(box[0], box[1], self.lo)]
+        X, Y, Z = np.meshgrid(*[a[s] for a, s in zip(self.ax, i)], indexing="ij")
+        w = solid(X, Y, Z).astype("f4")
+        near = np.abs(w) < 1.6
+        x, y, z = X[near], Y[near], Z[near]
+        a = blocks(x, y, z, seed+10, (.45, 1.0), (.9, 2.3))
+        b = blocks(x, y, z, seed+20, (.22, .48), (.35, .9), .35)
+        A, B = solid(*a[:3])+own*hashed(a[3], 1)**1.5, solid(*b[:3])+own*.6*hashed(b[3], 3)
+        v = np.where(hashed(a[3], 4) < .5, A, .5*A+.5*B)+.16*np.clip(1-a[4]/.10, 0, 1)
+        w[near] = .7*np.clip(v, -.3, .3)+.3*np.clip(w[near], -1, 1)
+        self.F[tuple(i)] = np.maximum(self.F[tuple(i)], np.clip(-w, -2, 2))
+
+    def fill(self, solid, box):
+        """Rock put back: solid(x, y, z) metres outside it."""
+        i = [slice(max(0, int((a-o)/self.h)), max(1, int((b-o)/self.h)+2)) for a, b, o in zip(box[0], box[1], self.lo)]
+        X, Y, Z = np.meshgrid(*[a[s] for a, s in zip(self.ax, i)], indexing="ij")
+        self.F[tuple(i)] = np.maximum(self.F[tuple(i)], -solid(X, Y, Z))
+
+    def at(self, P, mode="nearest"):
+        from scipy.ndimage import map_coordinates
+        return map_coordinates(self.F, ((np.asarray(P)-self.lo)/self.h).T, order=1, mode=mode)
+
+    def reach(self, o, d, far=30., step=.06):
+        """How far from o along d until rock."""
+        t = np.arange(0, far, step)
+        q = self.at(np.asarray(o)+np.asarray(d)*t[:, None])
+        k = np.argmax(q > 0)
+        return float(t[k]) if q.max() > 0 else far
+
+    def skin(self, tris, keep=None, agg=4, rim=True):
+        import fast_simplification as fs
+        from scipy.ndimage import gaussian_filter, label
+        from skimage.measure import marching_cubes
+        F = gaussian_filter(self.F, .42)
+        if rim:
+            for i in range(3):
+                E = np.moveaxis(F, i, 0)
+                E[0], E[-1] = .2, .2
+        part, n = label(F < 0)
+        big = np.bincount(part.ravel())[1:].argmax()+1
+        F = np.where((part > 0) & (part != big), .05, F)
+        V, T, *_ = marching_cubes(F, 0, spacing=(self.h,)*3)
+        G = np.stack(np.gradient(F, self.h), -1)
+        from scipy.ndimage import map_coordinates
+        m = V[T].mean(1)
+        n_ = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+        g = np.stack([map_coordinates(G[..., i], (m/self.h).T, order=1, mode="nearest") for i in range(3)], -1)
+        if (n_*g).sum() > 0:
+            T = T[:, ::-1]
+        V, T = V+self.lo, T
+        if keep is not None:
+            T = T[keep(V[T].mean(1))]
+        V, T = fs.simplify(V.astype("f4"), T.astype("i4"), target_count=int(tris), agg=agg)
+        V = V.astype(float)
+        n_ = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+        ok = np.linalg.norm(n_, axis=1) > 1e-6
+        T, n_ = T[ok], n_[ok]
+        N = np.zeros_like(V)
+        np.add.at(N, T.ravel(), np.repeat(n_, 3, 0))
+        N = unit(N)
+        deep = sum(np.clip(1+map_coordinates(F, ((V+N*d-self.lo)/self.h).T, order=1, mode="nearest")/d, 0, 1)/3 for d in (.2, .5, 1.))
+        return V, T, np.clip(deep, 0, 1), N
+
+
+TINTS = np.array([(.80, .82, .86), (.70, .72, .76), (.92, .74, .52), (.88, .66, .60), (.95, .93, .90), (.62, .63, .66)])        # smoke, slate, honey, rose, clear, dark
+SHARE = np.array([.30, .20, .17, .13, .12, .08])
+
+
+def colour(V, N, deep, seed=5):
+    """Bed by bed its own tint; the corners that stand out catch the light, the pockets lie dark."""
+    x, y, z = V.T.astype("f4")
+    a = blocks(x, y, z, seed+10-2, (.30, .85), (2.5, 5.))
+    k = np.searchsorted(np.cumsum(SHARE), hashed(a[5].astype(np.int64)*7+1, 9))
+    k2 = np.searchsorted(np.cumsum(SHARE), hashed(a[3], 5))
+    t = TINTS[np.where(hashed(a[3], 6) < .3, k2, k).clip(0, 5)]
+    tone = np.interp(deep, [0, .08, .28, .5, .8], [1.22, 1.06, .80, .52, .26])*np.interp(N[:, 2], [-1, -.3, .4, .95], [.78, .9, 1., 1.05])
+    return t*(tone*(1+.10*noise(V.astype("f4"), 31, 2.2)))[:, None]
+
+
+def lay(M, V, T, col, metres=4., mat=SALT, crease=.80):
+    """Triangles with their picture laid flat from the side each looks to; sharp where they meet at a corner."""
+    n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+    u = unit(n)
+    order = np.argsort(T.ravel(), kind="stable")
+    owner = np.repeat(np.arange(len(T)), 3)[order]
+    start = np.searchsorted(T.ravel()[order], np.arange(len(V)+1))
+    N = np.zeros((len(T), 3, 3))
+    for a, t in enumerate(T):
+        for b, v in enumerate(t):
+            q = owner[start[v]:start[v+1]]
+            N[a, b] = n[q[u[q] @ u[a] > crease]].sum(0)
+    axis = np.abs(u*(1, 1, .95)).argmax(1)
+    P = V[T]
+    uv = np.empty((len(T), 3, 2))
+    for a, (x, y) in enumerate(((1, 2), (0, 2), (0, 1))):
+        k = axis == a
+        uv[k] = np.stack([P[k][..., x], P[k][..., y]], -1)/metres+a*.37
+    M.tris(mat, P, uv, np.clip(col, 0, 1)[T], unit(N))
+
+
+def cubes(M, spots, g, mat=SALT, tint=None):
+    """Broken salt: each lump a box with its corners knocked, lying as it fell. spots: (x, y, ground's z, size)."""
+    for x, y, z, s in spots:
+        d = s*np.array([1, g.uniform(.6, 1.), g.uniform(.45, .85)])*.5
+        a, b, c = g.uniform(0, 6.28), g.uniform(-.35, .35), g.uniform(-.35, .35)
+        ca, sa, cb, sb, cc, sc = np.cos(a), np.sin(a), np.cos(b), np.sin(b), np.cos(c), np.sin(c)
+        R = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, cb, -sb], [0, sb, cb]]) @ np.array([[cc, 0, sc], [0, 1, 0], [-sc, 0, cc]])
+        t = (TINTS[g.choice(6, p=SHARE)] if tint is None else np.asarray(tint))*g.uniform(.8, 1.1)
+        q = np.array([x, y, z+d[2]*.62])
+        o = g.random(2)
+        for i in range(3):
+            for f in (-1, 1):
+                n = np.zeros(3)
+                n[i] = f
+                if (R @ n)[2] < -.75:
+                    continue
+                j, k = (i+1) % 3, (i+2) % 3
+                c4 = []
+                for p, r in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    v = np.zeros(3)
+                    v[i], v[j], v[k] = f*d[i]*(1-.10*((p*7+r*3+i) % 3)*.5), p*d[j], r*d[k]
+                    c4.append(q+R @ v)
+                if f < 0:
+                    c4 = c4[::-1]
+                c4 = np.array(c4)
+                sh = np.clip(.45+.75*(c4[:, 2]-z)/max(d[2]*2, .05), .4, 1.1)
+                uv = np.array([(0, 0), (d[j]*2, 0), (d[j]*2, d[k]*2), (0, d[k]*2)])/2.6+o
+                M.quad(mat, *c4, uv, np.clip(t[None]*sh[:, None], 0, 1))

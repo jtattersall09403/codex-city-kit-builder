@@ -10,7 +10,7 @@ from stock import HERE, mesh
 SRC = dict(coldbrine=HERE, marshgate=HERE.parent/"marshgate")
 sys.path.insert(1, str(SRC["marshgate"]))
 # place: {module: files its models hang on}
-FILES = dict(marshgate=dict(hedge=("hedge",), house=("house", "hedge")), coldbrine=dict(pans=("pans",), yard=("yard",), rocks=("rocks",), mine=("mine",)))
+FILES = dict(marshgate=dict(hedge=("hedge",), house=("house", "hedge")), coldbrine=dict(pans=("pans",), yard=("yard",), rocks=("rocks", "salt")))
 ROOT = ("land", "stock")
 
 
@@ -44,7 +44,7 @@ def refs(place, want=None):
     """(piece, x, y, turn, z, scale) of everything that stands outdoors."""
     out = []
     for k in FILES[place]:
-        if _file(k) is None or want and k not in want or k == "mine":
+        if _file(k) is None or want and k not in want:
             continue
         out += importlib.import_module(k).site()
     return out
