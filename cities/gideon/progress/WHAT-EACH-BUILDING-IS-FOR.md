@@ -13,7 +13,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 
 | Room | Who has it | Use before | Use now | Open | What a player gets | On which things | Why |
 |---|---|---|---|---|---|---|---|
-| `Archive` | Lucan Severinus | office | **shop** | 8-18 | buy or read books and copies of old deeds; a Speech skill book among them | intake-goods; east-shelves-bookcase-holds | he copies what the court files and knows old inscriptions; nobody else in the city sells books |
+| `Archive` | Lucan Severinus | office | **shop** | 8-18 | buy or read books and copies of old deeds; a skill book on the stacks | intake-goods; east-shelves-bookcase-holds | he copies what the court files and knows old inscriptions; nobody else in the city sells books |
 | `BathInn` | Junia Seeleesh | inn | inn | always | food and drink, a rented bed, a cooking pot; her locked takings | her-room-small-chest | place record: the inn's food, its bed and its pot |
 | `CoastHold` | the Soulrest coaster | boat | boat | locked, or a boat | a locked crate somebody paid extra to hide; Soulrest cargo a thief can take | load-12 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard |
 | `CouncilSeat` | the council: Aurelia Hul-Keeth, Cassius Nerva | hall | hall | 8-18 | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | private-letters-fine-chest | place record: the Expert Speech trainer |
@@ -25,7 +25,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Home16` | Ovinius Calo | home | **shop** | 15-20 | relics, old silver and carved stone bought and sold; a locked case; a locked chest of maps and money | viewing-table-square-table-holds; locked-case-fine-chest; digging-gear-household-chest | he buys what the diggers carry back; the room already has his viewing table |
 | `Home17` | Oleen-Ta | home | **shop** | 14-18 | alchemy ingredients by the basket, more than her stall has; a locked chest of seed, its key on the nail above | stall-baskets-goods; seed-chest-small-chest | she sorts all that Hixinoag sends |
 | `Home18` | Cassius Nerva | home | **shop** | 14-19 | a dealer in costly things: spice, wine, silver, jewellery; he also teaches Speech here; bribes he turned down, locked | bargaining-table-square-table-holds; council-papers-small-chest | a spice broker, and the room is laid out for a buyer |
-| `Home19` | Ysolde Marrec | home | home | locked, or a boat | a way on: the song sheets on her stand mark the walk to the singing hall at Kyrenos | costumes-household-chest | she walks to Kyrenos to hear its columns sing |
+| `Home19` | Ysolde Marrec | home | home | locked, or a boat | a Speech skill book beside her stool | - | she sings and speaks for a living, and a skill book belongs where its owner has the skill |
 | `Home20` | Heem-Tolu | home | **guest house** | always | a free bed for anyone waiting for the rootworm; the deed to the Hist garden, locked | spare-beds-narrow-bed; cupboard-side-cupboard | she keeps the rootworm stop; the room below is already the riders' |
 | `Home21` | Pullus Deeh | home | **shop** | 6-12 | a bakery: bread, flat bread and flour over the counter | bread-to-go-out-small-low-shelf | he bakes for the arcade and already sells at the arena |
 | `Home22` | Ri'shana | home | **store** | 8-12 | Khajiit goods with her pots: sugar, spice, red clay flasks; a locked chest, her takings | pots-in-straw-goods; bed-side-small-chest | she trades up from the Onkobra on the coaster |
@@ -41,7 +41,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Home32` | Captain Severus Arrius | home | **office** | 8-20 | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | bay-map-wall-map; report-table-square-table-holds | he rows down to South Watch himself when they grow bold |
 | `Home33` | Hortensia Vel | home | home | locked, or a boat | the judge's private letters, in a locked drawer | private-letters-desk | the city's judge |
 | `Home34` | Neeta Kur | home | **guest house** | 13-20 | a pilgrim's bed to let; baskets of herbs for sale | dyed-reed-narrow-bed; herbs-to-sell-goods | she already sells to pilgrims at the Pilgrim court |
-| `Home35` | Hamid al-Tarik | home | **trainer** | 20-22 | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay, locked | net-loft-straw-post; bed-side-small-chest | a Redguard sellsword with practice blades and an empty loft |
+| `Home35` | Hamid al-Tarik | home | **trainer** | 20-22 | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | net-loft-straw-post; bed-side-small-chest | a Redguard sellsword with practice blades and an empty loft |
 | `Home36` | Aurelia Hul-Keeth | home | home | locked, or a boat | the Speaker's family things, in a locked cabinet | family-cabinet-fine-chest | the richest household in the city |
 | `Home37` | Uta-Meeh | home | **shop** | 8-18 | boots, gloves and leather for sale; she buys hides | finished-pairs-mid-shelf-holds | she makes the watch's boots, and buys hides from Nul-Sakeesh |
 | `Home38` | Tavius Sharp-Tooth | home | **store** | 6-11 | salt fish and eel by the barrel, for the road; the toll receipts and the money with them, locked | salt-fish-goods; larder-chest-small-chest | he buys all the Olvani catch and hates the toll |
@@ -60,9 +60,9 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Lodge1` | Jeela-Ruus, Paxa | home | home | locked, or a boat | pearls and old coins the boy has dived up, in the basket of floats | floats | he fishes from the landing all day |
 | `Lodge2` | Hixal | home | **workshop** | 8-18 | arrows for sale: bone heads on reed shafts | needles | he cuts bone and reed to fine points already; no shop here has arrows as its trade |
 | `Lodge3` | Weesha-Tel | home | **workshop** | 8-18 | waxed hoods, cloaks and gloves of canoe cloth for sale | cloth; hoods | she stitches canoe cloth and wax thread |
-| `Lodge4` | Seeks-Kesh | home | home | locked, or a boat | a way on: his chart of the channels to Teth-Kasa Station, with the safe landing marked | chest | he buys fish and rope there |
+| `Lodge4` | Seeks-Kesh | home | home | locked, or a boat | his channel chart, which shows where the bay's wrecks lie; the ferry money, locked | chart-rolls; chest | he pilots every coaster through the channels |
 | `Lodge5` | all the lodges | cookhouse | **public** | always | a cooking pot anyone may use, with fish and roots there for the taking | - | the one fire of the water district |
-| `Lodge6` | Tsux-Nei | home | **workshop** | 8-18 | shields and light armour of plaited reed for sale | hanks | he dresses reed fibre; our items plan has reed armour |
+| `Lodge6` | Tsux-Nei | home | **workshop** | 8-18 | finished cord and the roper's money, in a locked chest | chest | he dresses the fibre for the roper's cord |
 | `Lodge7` | Ree-Sheeh | home | **trainer** | 12-18 | a trainer: Ree-Sheeh, Alchemy; remedies for sale; an Alchemy skill book | remedies-things; racked | she tends the Hist cutting and works the lodges' only burner |
 | `Lodge8` | Moon-Shell | home | **workshop** | 8-18 | bows and staves for sale; a way on: his drawings of the slip at Pelaxis | racked; rolls | he shapes long blades on a shaving horse and paddles out to Pelaxis |
 | `Lodge9` | Uxith-Tal | home | **workshop** | 5-21 | her teacher's ledgers of every ship lost in the bay, in a locked chest | sealed | she writes the tide's ledger |
@@ -87,7 +87,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Home16` | his stall hours 6-14 stay as the main quest needs; gains a trader's stock |
 | `Home17` | stall 8-13, here 14-18; one trader with one stock, in two places |
 | `Home18` | mansion 8-13, here 14-19; gains a trader's stock |
-| `Home19` | a note among her songs |
+| `Home19` | one book |
 | `Home20` | new bed, free to all; her own floor things stay hers |
 | `Home21` | bakes and sells here 6-12, the arena stand after 13 as now |
 | `Home22` | here 8-12, market 13-18, so that the Spice market has a seller all day; gains a small stock a traveller can use |
@@ -114,9 +114,9 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Lodge1` | a few small finds, in plain sight |
 | `Lodge2` | already works here 8-18; gains a fletcher's stock |
 | `Lodge3` | already works here 8-18; gains a small stock |
-| `Lodge4` | the chart is in the chest |
+| `Lodge4` | the chart lies with the chart rolls; the chest is locked |
 | `Lodge5` | the door is never locked; the food is nobody's |
-| `Lodge6` | already works here 8-18; gains a small stock |
+| `Lodge6` | the chest is locked |
 | `Lodge7` | herb boat 6-11, here 12-18; gains Journeyman training and a small stock |
 | `Lodge8` | already works here 8-18; gains a bowyer's stock |
 | `Lodge9` | the station is open while she watches |
