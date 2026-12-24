@@ -77,7 +77,7 @@ A chest or box that opens is the game's own container and is not made here: make
 
 The pieces written to `cities/dressing/draft` in the files `docs/light-kit.md` lists, their names beginning `ARGDre`; `pieces.json`, a row for each: its word, make, size, which side is its front, where a person stands to use it, its flat tops and bays with the room over each, what may go in them by `goods` kind, and which rooms want it; and the kit's row in `kits/register.json` (kind `furnishing`, id `dressing`), pushed with the first good piece. Our side measures them into the table that every builder uses, so hand over in batches of ten and do not wait for the whole.
 
-One clean picture of every piece beside a person, and of six rooms and two street corners filled with them, each read by a reader who is told nothing, and what it finds basic or broken is cured: `python tools/handover.py check dressing` passes. A hand-over without them is sent back.
+One clean picture of every piece beside a person, and of six rooms and two street corners filled with them, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured: `python tools/handover.py check dressing` passes. You wait for nobody's verdict: hand over and take your next item.
 
 Rocks and cliffs are another session's work (`docs/briefs/rocks.md`): make none here.
 

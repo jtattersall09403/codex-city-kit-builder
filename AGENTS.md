@@ -12,6 +12,10 @@ Build the kit first. Put each fix at the lowest level that owns the defect. Make
 
 Before modelling anything, read [Build at Skyrim's cost](docs/cost.md): one page of measured limits, what to do about each, and what the game intake already does for you.
 
+## You hand over by yourself
+
+Read [handing over](docs/handover.md). The cold read is your own: start a reader subagent with the message `python tools/handover.py reader <city>` prints, cure what it finds, record its rows, push, and begin your next item at once. Send nothing to the lead for a verdict. Never wait for an answer: decide from the brief and the files, and write the reason in your work log.
+
 ## Delivery order
 
 Use [the work plan](cities/gideon/work.json) and the [review procedure](skills/derive-architecture-kit/references/delivery.md). Reach a measured and visually reviewed 90% on every subject of Level 1, then every subject of Level 2, then every subject of Level 3. Only then work across all three to complete the final checks. Keep earned milestones, current comparisons and verified closure distinct. A change to an unrelated output must leave prior evidence valid. A confirmed regression requires a specific corrective task.
