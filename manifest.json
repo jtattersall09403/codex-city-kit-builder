@@ -1,0 +1,257 @@
+{
+ "made_at": "b5a31c2447b2417ba647bfa5a92467ae708ef466",
+ "files": {
+  "LOD/meshes/Argonia/TeelFen/ARGTeelBeast_lod_0.nif": {
+   "bytes": 96099,
+   "sha256": "5ed0c1d27211025f445513eb8ac2a336365d125f931ea06328aad811fe658fc5"
+  },
+  "LOD/meshes/Argonia/TeelFen/ARGTeelHouse_lod_0.nif": {
+   "bytes": 12763,
+   "sha256": "0fc7cb381ca589b3fd8f06bc54a23d6e098a916b81ea429b9b6f89fc11da0790"
+  },
+  "LOD/meshes/Argonia/TeelFen/ARGTeelMouth_lod_0.nif": {
+   "bytes": 3485,
+   "sha256": "ee9142f0d6c0cae071ca770ebc295dc9ec1a12d7dc3a2948fad9e3162be12af1"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelBeast.nif": {
+   "bytes": 1973499,
+   "sha256": "666d31439e5a83535033cd830955f1a547a5436947e3d72ca3d333243a3d3f38"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure01a.nif": {
+   "bytes": 188982,
+   "sha256": "f57d861849ef47e84d1c0107715ecc11fcd86f2f4b5cc326ac2a742e4dd86713"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure01b.nif": {
+   "bytes": 180182,
+   "sha256": "02d8377aeb325fa114b597b625e4bed850c08f2f51fc9639117d3def1a6c6eb9"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure01c.nif": {
+   "bytes": 197490,
+   "sha256": "a526ffde8a7d1aa93006c0c6848e81f0aaf4345b6eac52f1b5c358c1332a91f3"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure02a.nif": {
+   "bytes": 176802,
+   "sha256": "04998c73440eeba59366e2b6c965c921af51883fc2d12e5460e62d8e5b94286e"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure02b.nif": {
+   "bytes": 177210,
+   "sha256": "d099fefe069d271e47ef92fb8cf2f759f245927772e20ed482157f17943e91ab"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure03a.nif": {
+   "bytes": 194860,
+   "sha256": "29c44d6fe5af318b022f752090c1eba82b9f2205a85f9b721594da39727cfa5c"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure03b.nif": {
+   "bytes": 192302,
+   "sha256": "9fd4c511d8e025ec8d2d6e01a4eba3aaaaef45b05fb9321428a6614d5dec6062"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure03c.nif": {
+   "bytes": 201800,
+   "sha256": "21faaa999fe855b7e9e7e4d4c9b5532fd2041fa81c6e1844b2ce174020b95aad"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure04a.nif": {
+   "bytes": 166712,
+   "sha256": "b1ef6e771440bd6f5409a8f2893f8dcdc68299a0dd36504918eb90c3b5740b31"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure04b.nif": {
+   "bytes": 166488,
+   "sha256": "96805c6add57993ccb37d14911f6381a261d65b973f96eca2c191cda393e607d"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure04c.nif": {
+   "bytes": 169679,
+   "sha256": "98bf09b6db16a75f0a679271a0ea7dd8f91565e7016c2c29d163b505e8378592"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure05a.nif": {
+   "bytes": 338707,
+   "sha256": "7afcf9ee5645663a5bad6a3c3511f24157a6d9f0572b821eee00db77b8cff021"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure05b.nif": {
+   "bytes": 373291,
+   "sha256": "821490661012bb0478cf9d1c11607f8292c94403137dbad10ecbbcb6ff2b3f2e"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure05c.nif": {
+   "bytes": 323557,
+   "sha256": "321d14e49817b02a8687119c374ecd5f3d292c62fc9e6dd06751df3551deca17"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure06a.nif": {
+   "bytes": 295627,
+   "sha256": "268f366be19fecabd345db52446b7f6ab236944c012adec62603839bc0cf87e2"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure06b.nif": {
+   "bytes": 292851,
+   "sha256": "73c5b2500695c8129a0b3d1e825c2c300ca566e97c4f90973d41c890994c6d8f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure06c.nif": {
+   "bytes": 292881,
+   "sha256": "9754d621e4e29c41a8cab9d4d039d8b69ebbbba8489e8ae621429633c5a2f439"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure07a.nif": {
+   "bytes": 292763,
+   "sha256": "834de2f23e6106f38c1a3a307bb4d91fbf690169bf86de4f42cfca3dcec5851f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure07b.nif": {
+   "bytes": 299263,
+   "sha256": "788959497f862700b0c04d997e55253675c6d1f4c7fa070826edc1d6926aa22d"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure07c.nif": {
+   "bytes": 295731,
+   "sha256": "8b4f600c5ee55cf71c717847094497d5416d038957b8828178d55cbfcb22784c"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure08a.nif": {
+   "bytes": 373409,
+   "sha256": "bd1c54c1683a161988c811887ece412c26b40722be71b3e2676f32f76135c6f3"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure08b.nif": {
+   "bytes": 375951,
+   "sha256": "da1a80ad091c79af31f2d5f76d67940f2489a1d372cddd7009dc675d0df13c77"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure09a.nif": {
+   "bytes": 287047,
+   "sha256": "42a566ee9bd8de8a1a4bbb174dd8c9e05982e2276c258b4f148534db9f69ce2f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure09b.nif": {
+   "bytes": 283793,
+   "sha256": "c952df0d4791b61dde148279d22fc81aa377992875e9d2c3dd54d37f68e69b99"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure09c.nif": {
+   "bytes": 285485,
+   "sha256": "6561afdfbbb41b39d26970591a60ebec7b840a44884e98db97565260eb991edf"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure10a.nif": {
+   "bytes": 288431,
+   "sha256": "cf361df3ea73e363f8f059dee4cccf2c70d426683011a3cc8982a87c88926f4c"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure10b.nif": {
+   "bytes": 291833,
+   "sha256": "2b4e2808c023418c317380925c5d9ddeddec9c4b0a11f2e57c1fedd3a3456888"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure11a.nif": {
+   "bytes": 295479,
+   "sha256": "9a566246b5f4cd6f0da2d492aa872b09f9c49d3eea9093f7f4536cedfd1ee76f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure11b.nif": {
+   "bytes": 300115,
+   "sha256": "d7dfe2af034bd50701d1a4e4ee63ecba273e080a75b9d9961db683b81cd46efb"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure11c.nif": {
+   "bytes": 296699,
+   "sha256": "12fc36b005b0972d4ff5a441e58be61628e078d9809fe69ac278da91ec9530b3"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure12a.nif": {
+   "bytes": 315145,
+   "sha256": "ac92c2c1a8562ae325c912a0638639979acf162759471d717096bf5d1996a5e0"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure12b.nif": {
+   "bytes": 317675,
+   "sha256": "6d9ae5f613107e47dd31132f9d4bb8a94961ff97e33a741bc2f8324bb1d3021f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelFigure12c.nif": {
+   "bytes": 314355,
+   "sha256": "a0e65005b7d680cc43c88a0394ea50275142b45aeb60497832b46efd6ecb4161"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelGap.nif": {
+   "bytes": 3901,
+   "sha256": "1cf8a4de43b1c39c46eb349d463ba2e9843d69a65675b1402436b7b8954604e8"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands1.nif": {
+   "bytes": 1164171,
+   "sha256": "e2c993911da28e378a88c66168b2dda516f20fcf328777cf29f8c8af1dae53c2"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands2.nif": {
+   "bytes": 1545917,
+   "sha256": "ecac40d725b1e66de90aae1bd4f2f2bbd746dffdc0414d244f6e27197ee165a4"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands3.nif": {
+   "bytes": 1413005,
+   "sha256": "243637aa12b3891bfda9e1488b01cbaccd275595ec744bd1b060c18025049d64"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands4.nif": {
+   "bytes": 1453705,
+   "sha256": "adf4df90fb233871710a7a0c7f4c116a8048f2b9b5c85fa140c735fdae31814e"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands5.nif": {
+   "bytes": 1584358,
+   "sha256": "4ba730e57dea1edfeda9c92676bf9e8a2e00575248684a3336325b8eb4c10155"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands6.nif": {
+   "bytes": 1377796,
+   "sha256": "2c085123a8b07a76d0b9467bbf43429d613a609479115fd3ea310705daeb7593"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands7.nif": {
+   "bytes": 2144944,
+   "sha256": "167718192fc0e4106efea71293b5a2b95ce61790b6633385f7ca73452a55001a"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHands8.nif": {
+   "bytes": 1995258,
+   "sha256": "85a9d44283e2450927d8966e9baca6d6a45e2138494ce44dfb5bab9b4a06ea8c"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHearth.nif": {
+   "bytes": 28097,
+   "sha256": "34acbec5b92b1b500dee37904f165bf1a94d103352003a62ab3043e086b969b0"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelHouse.nif": {
+   "bytes": 1773978,
+   "sha256": "62cbae69bb9964d19174102f3b8d264157065d221f05c7ad6e24964db69bb9c6"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelLast.nif": {
+   "bytes": 1010601,
+   "sha256": "17a6bed6c56dad97a5298e4bb580ab84a2db51d853ce34417b113cd76f069aee"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelLastFaced.nif": {
+   "bytes": 1012755,
+   "sha256": "094500aefd4990c5fceb833bb2b3f44ba91f700ae58f21995086746eb3a34d1f"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelMouth.nif": {
+   "bytes": 536582,
+   "sha256": "635d370263147ca2ec00bb152ef440c8915bffd83866d956db183f73ac407b66"
+  },
+  "meshes/Argonia/TeelFen/ARGTeelRest.nif": {
+   "bytes": 8513,
+   "sha256": "202cbde1b65814b9721f067b7898f8034f6fe49c67885d4578ec5cc8bf5d248c"
+  },
+  "textures/Argonia/RootAndSap/RooAmber.dds": {
+   "bytes": 174904,
+   "sha256": "8654f083ac4bd503710a0c21eb976bdd24355aac3536da6b3e8017db73af3c38"
+  },
+  "textures/Argonia/RootAndSap/RooAmber_g.dds": {
+   "bytes": 174904,
+   "sha256": "7a4b76003a9a5c047a658c4de7355fcbe71908d5650f4e1f69158f1655886b7f"
+  },
+  "textures/Argonia/RootAndSap/RooAmber_n.dds": {
+   "bytes": 349680,
+   "sha256": "53eb79ca5818acf2cfe319b3b5457f5fedb0e5fa33446b376e35e44524e645b3"
+  },
+  "textures/Argonia/RootAndSap/RooMoss.dds": {
+   "bytes": 1398256,
+   "sha256": "1e483808b7e97d2efa0e3d54d10310f4de426bf8716f3634e5469b2249713c16"
+  },
+  "textures/Argonia/RootAndSap/RooMoss_n.dds": {
+   "bytes": 1398256,
+   "sha256": "bdcaf4d34469d8247439b371f3c1b87724889cadf4b20906eb07ad91042aba87"
+  },
+  "textures/Argonia/RootAndSap/RooMud.dds": {
+   "bytes": 699192,
+   "sha256": "d8077389236f26ea62dd25467191fc5cbfb86206ce9f387e657cdccfdb57c524"
+  },
+  "textures/Argonia/RootAndSap/RooMud_n.dds": {
+   "bytes": 1398256,
+   "sha256": "5c27b31052277b9335bf522b91868f9319f7b5a4ddc5c6558fa15e2c76f05422"
+  },
+  "textures/Argonia/RootAndSap/RooSkin.dds": {
+   "bytes": 699192,
+   "sha256": "53fc513842202349f9b2935e09b24e0c5b4b7fad7d6581f5f1d34646ea677dd3"
+  },
+  "textures/Argonia/RootAndSap/RooSkin_n.dds": {
+   "bytes": 1398256,
+   "sha256": "2c95ceb56816275e096c2b7add6f1a419b33d2c8d775e36e550220fb35f13e83"
+  },
+  "textures/Argonia/RootAndSap/RooStrand.dds": {
+   "bytes": 2796344,
+   "sha256": "c8edb531bc649f3ed16d3673c384ed3285a6b68c83848d48b2d747cc184bceac"
+  },
+  "textures/Argonia/RootAndSap/RooStrand_n.dds": {
+   "bytes": 5592560,
+   "sha256": "cf496628f7be556ff1de50e599c526c1868bfdcd8a916672a588b5c6daab45a4"
+  }
+ }
+}
