@@ -72,6 +72,7 @@ def repair(pieces, refs, eyes, skip=(), rays=1400, rounds=4, least=.05):
     big = np.flatnonzero(np.linalg.norm(N, axis=1) > 2*least); f, b = _open(S, T[big], N[big]); unmet = front[big]+back[big] == 0
     # A side the open air reaches, over one shut in, is an outside and is drawn, whatever an eye point within the masonry met.
     out, turn = (f > .1) & (b < .02) | unmet & (f > b+.25), (b > .1) & (f < .02) | unmet & (b > f+.25); front[big[out]] += 9*(front[big[out]] == 0); back[big[turn]] += 9*(back[big[turn]] < 3)
+    front[big[f > .1]] += front[big[f > .1]] == 0          # air before its front: somebody may stand further off than any line was thrown, so it is doubled, never turned
     # Every placing of a model has its say: the counts of one model's triangles are added up.
     F = {}; a = 0
     for r in refs:

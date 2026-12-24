@@ -209,7 +209,7 @@ def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
 def parted(items, most=5600):
     """Goods that stand together, cut into halves by where they stand until no part is over the limit for one model."""
     if sum(q[0].count for q in items) <= most or len(items) < 2: return [items]
-    at = np.array([q[1][:2] for q in items], float); items = [items[i] for i in np.argsort(at[:, int(np.ptp(at, 0).argmax())], kind='stable')]; run = np.cumsum([q[0].count for q in items]); k = int(np.clip(np.searchsorted(run, run[-1]/2)+1, 1, len(items)-1)); return parted(items[:k], most)+parted(items[k:], most)
+    at = np.array([q[1][:2] for q in items], float); items = [items[i] for i in np.argsort(at[:, int(np.ptp(at, 0).argmax())], kind='stable')]; run = np.cumsum([q[0].count for q in items]); n = math.ceil(run[-1]/most); k = int(np.clip(np.searchsorted(run, run[-1]*(n//2)/n), 1, len(items)-1)); return parted(items[:k], most)+parted(items[k:], most)
 
 
 def place(p, height, only=None):

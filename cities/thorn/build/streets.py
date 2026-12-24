@@ -63,6 +63,9 @@ def shade(P):
     q = sh.distance(sh.points(P[:, :2]), _edge['solid']); return np.interp(q, [0, .5, 1.6, 3.], [.52, .7, .93, 1.])
 
 
+NOSE = .034          # metres a tread's lip stands out over its riser
+
+
 def steps(m, g, mat='setts', rise=RISE, z=G):
     """Risers follow the contours of the ground, so a lane can bend while it climbs. The ground is read on one grid for the whole city, so two squares of paving agree on their steps."""
     a, b, c, d = g.bounds; h = .4; xs = np.arange(math.floor((a-1)/h), (c+1)/h+1)*h; ys = np.arange(math.floor((b-1)/h), (d+1)/h+1)*h; X, Y = np.meshgrid(xs, ys); Z = z(X, Y)
@@ -85,10 +88,13 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
             else: m.tris(mat, P[t], (P[:, :2]/TILE[mat])[t], (np.ones((len(P), 3))*shade(P)[:, None])[t])
             for q in r:
                 e = np.roll(q, -1, 0); mid = (q+e)/2; low = np.hypot(*(e-q).T) > .02; off = (e-q)/np.maximum(np.hypot(*(e-q).T), 1e-6)[:, None]; out = np.stack([off[:, 1], -off[:, 0]], 1)
+                nose = out+np.roll(out, 1, 0); nose /= np.maximum((nose*out).sum(1), .7)[:, None]; nose *= NOSE          # at a corner the lip runs on to where both edges' lips meet
                 Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
                 for u in np.flatnonzero(low & ((Zo < top+.2*rise) | shut)):          # every edge but the one under the next tread; leaning walls stand clear of a step, so it closes there too
                     foot = min(top-rise, Zo[u])-.12; deep = foot if k % 6 == 3 and not shut[u] else foot-rise; dim = max(.80-.38*(top-deep)/(top-foot), .08)          # one step deeper than the tread before it, which may have been too thin to lay
-                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_+.044-.044*(top-deep)/(top-foot), b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], deep], [*e[u], deep], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], [.42, .42, .92, .92] if tile else [dim, dim, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
+                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_+.044-.044*(top-deep)/(top-foot), b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], deep], [*e[u], deep], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], ([.42, .42, .78, .78] if tile else [dim, dim, .58, .58]) if not shut[u] else [dim, dim, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
+                    if not shut[u]:          # the tread's worn lip stands a little proud of its riser
+                        v = (u+1) % len(q); w_ = COPE+.004; A_, B_, C_, D_ = [*q[u], top], [*e[u], top], [*(e[u]+nose[v]), top-.018], [*(q[u]+nose[u]), top-.018]; m.quad('trim', D_, C_, B_, A_, [(a_, w_), (a_+L, w_), (a_+L, w_+.010), (a_, w_+.010)], 1.); m.quad('trim', [*q[u], top-.085], [*e[u], top-.085], C_, D_, [(a_, w_+.012), (a_+L, w_+.012), (a_+L, w_+.034), (a_, w_+.034)], [.40, .40, .82, .82])
 
 
 def cliffs(u, over=1.5):

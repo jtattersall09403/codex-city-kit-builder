@@ -36,6 +36,12 @@ class Unmet(unittest.TestCase):
         x = np.array([[0, -5, 0], [0, 5, 0], [0, 5, 9], [0, -5, 9]], float); T = np.array([x[[0, 1, 2]], x[[0, 2, 3]]]); p = {'Wall': Piece(T)}; faces.mend(p, [('Wall', np.zeros(3), 0., 1., None)], np.array([[-8., 0, 2], [-8., 1, 2], [-6., -1, 2]])); W = np.concatenate([q[0] for q in p['Wall'].parts['ashlar']]); N = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0])[:, 0]
         self.assertEqual(((N > 0).sum(), (N < 0).sum()), (2, 2))
 
+    def test_a_high_wall_no_line_met_is_not_turned(self):
+        """The front of Thorn's Great Gate had a hole under its crown: no line had met one large piece of it, and three had met its back from within the hollow top."""
+        T = box(s=2.); T = T[T[:, :, 2].min(1) < 1.9]; N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); p = {'Gate': Piece(T)}          # no lid: air on both sides
+        faces.repair(p, [('Gate', np.zeros(3), 0., 1.)], np.array([[0., 0, 3.5], [.5, .3, 3.5]]), rays=400, rounds=1); W = np.concatenate([q[0] for q in p['Gate'].parts['ashlar']]); M = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]); side = abs(M[:, 2]) < 1e-6
+        self.assertEqual((((W.mean(1)-[0, 0, 1])*M).sum(1) > 0)[side].sum(), 8)          # each of the four walls still has its outside
+
     def test_an_eye_set_inside_the_masonry_takes_no_outside_away(self):
         p = {'Fort': Piece(box())}; faces.repair(p, [('Fort', np.zeros(3), 0., 1.)], np.array([[500., 0, 2]]*3+[[0., 0, 5]]), rays=200, rounds=1)
         T = np.concatenate([q[0] for q in p['Fort'].parts['ashlar']]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
