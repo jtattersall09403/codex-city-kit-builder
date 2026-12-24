@@ -6,14 +6,15 @@
     python tools/handover.py rows <city> FILE                  # its rows, one JSON object a line, as it wrote them
     python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
     python tools/handover.py cured <city> <picture's file name> "what was done" --picture NEW
-    python tools/handover.py meant <city> <picture's file name> "the cord holds the basket, the game's own"
-    python tools/handover.py check <city or draft folder>
+    python tools/handover.py meant <city> <picture's file name> "brief, 4: the last figure has no face"
+    python tools/handover.py check <city or draft folder>      # --rooms where the outside is another branch's to hand over
 
 The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stand in the picture: every one at least 4 m
 long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
-which picture nobody has read, which one was found basic or broken and is not cured, and whether most now read as good:
-basic is a fault to cure, never a state to leave. `cured --picture NEW` has the new picture read again; `meant` answers a
-finding about a stand-in or a thing meant so, and leaves the reading as it is. Eye and look are in the placings'
+which picture nobody has read, which one is broken, and which was found basic and neither cured nor answered. How many read
+as good is no gate: readers find faults, they do not rule on look. Basic is a fault to cure first; a mark that is left after a
+cure is taste. `cured --picture NEW` has the new picture read again; `meant` answers a finding about a stand-in or a thing
+the brief means so, with the brief's line, and leaves the reading as it is. Broken always fails: cure it. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
 The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
 not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
@@ -25,14 +26,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GOOD = 2 / 3
 KNOWN = ('docs/images/kits/thorn.jpg', 'docs/images/kits/tsonac.jpg')          # finished work, set unnamed among the rest: they prove the reader's eye
 UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
 
 def folder(city):
     p = Path(city)
-    return p if (p / 'bases.json').is_file() else ROOT / 'cities' / city / 'draft'
+    return p if (p / 'bases.json').is_file() or (p / 'rooms').is_dir() else ROOT / 'cities' / city / 'draft'
 
 
 def load(draft):
@@ -46,6 +46,7 @@ def save(draft, rows):
 
 def big(draft):
     """{id: (name, section, x, y, z, half its length)} of the pieces long enough to be a building, a wall or a landmark."""
+    if not (draft / 'bases.json').is_file() and not any((draft / r).exists() for r in ('refs.jsonl', 'refs')): return {}        # rooms alone: a branch that builds the insides only
     bases = json.loads((draft / 'bases.json').read_text(encoding='utf-8')); out = {}
     for f in [draft / 'refs.jsonl', *sorted((draft / 'refs').glob('*.jsonl'))]:
         for line in f.read_text(encoding='utf-8').splitlines() if f.is_file() else ():
@@ -66,20 +67,18 @@ def saw(pieces, eye, look):
     return sorted(out)
 
 
-def faults(draft):
+def faults(draft, inside=False):
     rows, out = load(draft), []
+    if inside: rows = [r for r in rows if r.get('room')]
     seen = {i for r in rows for i in r.get('saw', ())}; missing = {}
-    for i, p in big(draft).items():
+    for i, p in ({} if inside else big(draft)).items():
         if i not in seen: missing.setdefault(p[1] or p[0], []).append(p[0])
     out += [f"in no picture: {s}: {', '.join(sorted(set(k))[:4])}{' and more' if len(set(k)) > 4 else ''}" for s, k in sorted(missing.items())]
     rooms = {p.parent.name for p in draft.glob('rooms/*/room.json')} - {r.get('room') for r in rows}
     out += [f'room in no picture: {r}' for r in sorted(rooms)]
     for r in rows:
         if not r.get('read'): out.append(f"{r['picture']}: no stranger has read it")
-        elif r['read'] != 'good' and not r.get('meant') and not (r['read'] == 'basic' and r.get('was')): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
-    n = sum(r.get('read') == 'good' or bool(r.get('meant')) for r in rows)
-    if rows and all(r.get('read') for r in rows) and n < GOOD * len(rows):
-        out.append(f'{n} of {len(rows)} pictures read as good, and {math.ceil(GOOD * len(rows))} are needed. Basic is a fault to cure: worst first, its form and its material (docs/handover.md, step 5)')
+        elif r['read'] == 'broken' or r['read'] == 'basic' and not r.get('meant') and not r.get('was'): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
     return out if rows else ['no pictures: seen.json is not there'] + out
 
 
@@ -131,9 +130,10 @@ def main(argv):
     p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
     p = sub.add_parser('meant'); p.add_argument('city'); p.add_argument('name'); p.add_argument('why')
     p = sub.add_parser('check'); p.add_argument('city')
+    p.add_argument('--rooms', action='store_true', help='the rooms alone: the outside is another branch\'s to hand over')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft)+costs(a.city, draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft, a.rooms)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':
