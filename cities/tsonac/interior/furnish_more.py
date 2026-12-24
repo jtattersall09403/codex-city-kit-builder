@@ -402,7 +402,7 @@ def caravan_house():
         t('ledger-seat', STOOL, 'seat', {'at': 'counter-1', 'side': 'back', 'gap': .1}, 'faces the door over the ledger', user='the owners', serves=need, must=True),
         t('strongbox', CHEST, 'container', {'against': 'w', 'in': 'zone:A', 'along': .9}, 'the caravan\'s money', owner=me, contents='stock', lock=3, must=True), t('ledgers', 'open shelf', 'store', {'against': 'n', 'in': 'zone:A', 'along': .12}, 'every journey, in order', user=me, must=True),
         t('table', 'work table', 'table', {'against': 'e', 'in': 'zone:A', 'along': .33}, 'guards\' families eat here', user='the guards\' families', must=True), seat('seat-1', 'table', 'front', 'a guard\'s family'), seat('seat-2', 'table', 'right', 'a guard\'s family'),
-        t('goods-1', 'crate', 'store', {'against': 's', 'in': 'zone:A', 'along': .82}, 'samples from the last journey'), by('goods-2', 'lidded basket', 'goods-1', 'right', 'spice', 's', 'A'), by('goods-3', 'tall jar', 'goods-2', 'right', 'wine from Thorn', 's', 'A'),
+        
         t('food', BARREL, 'container', {'against': 'w', 'in': 'zone:A', 'along': .28}, 'meal for the families', owner=me, contents='food', lock=0), hung('route', 'woven panel', 'w', 'A', .5, 1.5, 'the road to Thorn in knots, a cord for each stop'),
         bed(1, 'an owner', 'the owners\' room'), bed(2, 'an owner', 'the owners\' room'), bed(3, w, 'the small room'), bed(4, 'the widow\'s child', 'beside the mother'),
         t('clothes', CHEST, 'container', {'against': 'n', 'in': 'zone:B', 'along': .32}, 'the owners\' clothes, between their beds', owner=me, contents='household', lock=1, must=True), t('w-basket', 'lidded basket', 'store', {'against': 's', 'in': 'zone:B', 'along': .62}, 'all they brought with them'),

@@ -905,4 +905,140 @@ def banker(w=1.25):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker)}
+def bales(n=5, seed=0):
+    """Trade goods as they come off a cart: bales sewn in blanket or skin, corded both ways and sagging into each other, stacked two high on two bearers."""
+    p = Piece(f'Bales-{n}-{seed}')
+    r = p.rng
+    low = (n + 1) // 2
+    W = low * .56
+    for y in (-.50, -.16):
+        S.crooked(p, (-W / 2, y, .035), (W / 2, y, .035), .034, .030, 7, .006)
+    for i in range(n):
+        up = i >= low
+        k = i - low if up else i
+        x = -W / 2 + .28 + .56 * k + (.27 if up else 0) + r.uniform(-.02, .02)
+        z, w, d, h = (.07 + (.40 if up else 0)), r.uniform(.50, .56), r.uniform(.56, .66), r.uniform(.36, .42)
+        c = r.choice(('blanket-a', 'blanket-b', 'blanket-b', 'plait'))
+        tone = r.choice(((.92, .86, .76), (.78, .66, .52), (.70, .74, .66), (.86, .68, .56)))
+        with p.at(x, -.34, z, a=r.uniform(-.08, .08)):
+            U, V = 12, 6
+
+            def q(u, v):                                # a cushion shape: full in the middle, pinched where the cords run
+                t = 2 * pi * u
+                b = max(sin(pi * v), 0)
+                sq = lambda a: np.sign(a) * abs(a) ** .45
+                fat = 1 - .07 * (abs(cos(t)) < .2) - .05 * (abs(sin(t)) < .2)
+                return np.array((w / 2 * sq(cos(t)) * b ** .30 * fat, d / 2 * sq(sin(t)) * b ** .30 * fat, h * (.5 - .5 * np.sign(cos(pi * v)) * abs(cos(pi * v)) ** .55)))
+            S.grid(p, 'soft', [[q(a / U, b / V) for a in range(U + 1)] for b in range(V + 1)], lambda a, b: S.cell(c, a / U * .98, b / V), tint=tone)
+            e = .008
+            for ax in (0, 1):                           # cords both ways round
+                L, M = (w / 2, d / 2) if ax else (d / 2, w / 2)
+                pts = [(-L * .93 - e, .02), (-L - e, h * .30), (-L * .97 - e, h * .78), (-L * .60, h + e), (L * .60, h + e), (L * .97 + e, h * .78), (L + e, h * .30), (L * .93 + e, .02)]
+                off = r.uniform(-.03, .03)
+                S.bent(p, [((a, off, b) if ax else (off, a, b)) for a, b in pts], .010, .010, 4, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+            with p.at(off, 0, h + .012):
+                p.lathe('bits', [(0, -.012), (.026, .004), (0, .024)], n=6, uv0=(.75, .1), w=.06)
+    p.solid(-W / 2, -.68, 0, W / 2, -.02, .88 if n > low else .5)
+    return p
+
+
+def sledge(L=1.5):
+    """The quarry's sledge: two runners turned up in front, cross bars lashed down, a dressed block roped on and the hauling line coiled on top."""
+    p = Piece(f'Sledge-{int(L * 100)}')
+    r, Y = p.rng, -.46
+    for s in (-1, 1):
+        S.bent(p, [(-L / 2, Y + s * .34, .05), (-L * .1, Y + s * .34, .045), (L * .30, Y + s * .34, .05), (L * .43, Y + s * .33, .12), (L / 2, Y + s * .32, .25)], .050, .038, 8)
+        for x in (-L * .38, -L * .02, L * .27):
+            S.lash(p, (x, Y + s * .34, .075), (1, 0, 0), (0, 1, 0), .050, .034)
+    for x in (-L * .38, -L * .02, L * .27):
+        S.crooked(p, (x, Y - .43, .125), (x, Y + .43, .125), .035, .032, 7, .006)
+    S.crooked(p, (L * .47, Y - .40, .235), (L * .47, Y + .40, .235), .024, .022, 7, .006)
+    a, b, h, d = -L * .44, L * .24, .46, .28
+    with p.at(0, Y, .155, a=.03):
+        p.box('slab', a, -d, 0, b, d, h, .018, 'z', jit=.012)
+        for x in (a + .20, b - .20):
+            S.bent(p, [(x, -d - .06, -.03), (x, -d - .012, .06), (x, -d - .010, h - .03), (x, -d + .03, h + .010), (x + .01, d - .03, h + .010), (x, d + .010, h - .03), (x, d + .012, .06), (x, d + .06, -.03)], .015, .015, 5, 'bits', (1, .93, .80), lambda s, k: (.55 + s * 1.3, .06 + .03 * k), False)
+        for i, rad in enumerate((.17, .155, .165)):
+            q = [((a + b) / 2 + rad * cos(t), rad * .9 * sin(t), h + .016 + .026 * i) for t in np.linspace(0, 2 * pi, 13)]
+            S.bent(p, q, .014, .014, 5, 'bits', (1, .93, .80), lambda s, k: (.55 + s * 1.4, .06 + .03 * k), False)
+    p.solid(-L / 2, Y - .43, 0, L / 2, Y + .43, .16)
+    p.solid(a, Y - d - .02, .155, b, Y + d + .02, .155 + h)
+    return p
+
+
+def drum(r0=.36):
+    """The watch's drum: a hollowed log with skin over its mouth, laced down in zigzag and slung in a frame at the height of a person's chest, two beaters by it."""
+    p = Piece(f'Drum-{int(r0 * 100)}')
+    r, Y, Z = p.rng, -.44, .92
+    X = r0 + .16
+    for s in (-1, 1):
+        S.bent(p, [(s * (X + .05), Y - .30, 0), (s * X, Y - .02, 1.30)], .040, .032, 8)
+        S.bent(p, [(s * (X + .05), Y + .32, 0), (s * (X + .012), Y + .04, 1.36)], .036, .030, 8)
+        S.lash(p, (s * X, Y + .01, 1.22), (0, .25, 1), (0, -.25, 1), .040, .034)
+        S.crooked(p, (s * (X + .03), Y - .24, .26), (s * (X + .03), Y + .25, .26), .026, .024, 6, .006)
+    S.crooked(p, (-X - .16, Y + .01, 1.33), (X + .16, Y + .01, 1.33), .040, .035, 8, .010)
+    S.crooked(p, (-X - .10, Y - .22, .26), (X + .10, Y - .22, .26), .024, .022, 6, .008)
+    L = .56
+    with p.at(0, Y - .04, Z, rx=pi / 2 + .16):           # its axis lies toward the room, the mouth tipped up a little
+        side = [(r0 * .80, -L / 2), (r0 * .95, -L * .30), (r0, 0), (r0 * .97, L * .30), (r0 * .92, L / 2)]
+        n = 16
+        S.grid(p, 'timber', [[np.array((a * cos(2 * pi * i / n), a * sin(2 * pi * i / n), z)) for i in range(n + 1)] for a, z in side], lambda i, j: (j / 4 * .7, i / n * 2), tint=(.66, .46, .34))
+        for sg in (-1, 1):
+            a, z = (r0 * .80, -L / 2) if sg < 0 else (r0 * .92, L / 2)
+            S.ring(p, (0, 0, z - sg * .035), (1, 0, 0), (0, 1, 0), a + .012, .026, .013, n, RED if sg > 0 else (1, .93, .80))
+            for i in range(n):
+                q = [(0, 0, z + sg * .006)] + [(a * 1.01 * cos(2 * pi * (i + k) / n), a * 1.01 * sin(2 * pi * (i + k) / n), z + sg * .003) for k in (0, 1)]
+                uv = [S.cell('skin', .5 + .20 * u, .5 + .20 * v) for u, v in ((0, 0), (cos(2 * pi * i / n), sin(2 * pi * i / n)), (cos(2 * pi * (i + 1) / n), sin(2 * pi * (i + 1) / n)))]
+                p.face('soft', q[::sg], uv=uv[::sg], tint=(1, .92, .78))
+        m = 12
+        for i in range(m):
+            t0, t1, t2 = (2 * pi * (i + k) / m for k in (0, .5, 1))
+            A = lambda t, a, z: (a * cos(t), a * sin(t), z)
+            S.bent(p, [A(t0, r0 * .94, L / 2 - .05), A((t0 + t1) / 2, r0 * 1.02, 0), A(t1, r0 * .84, -L / 2 + .05)], .006, .006, 3, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+            S.bent(p, [A(t1, r0 * .84, -L / 2 + .05), A((t1 + t2) / 2, r0 * 1.02, 0), A(t2, r0 * .94, L / 2 - .05)], .006, .006, 3, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+    for s in (-1, 1):                                   # slung by two loops from the beam
+        for y in (-.15, .13):
+            S.bent(p, [(s * .10, Y + .01, 1.36), (s * r0 * .62, Y + y * .7, Z + r0 * .84), (s * r0 * 1.0, Y + y, Z + .04)], .013, .013, 5, 'bits', (1, .93, .80), lambda s, k: (.55 + s, .06 + .03 * k), False)
+    for s, lean in ((1, .10), (-1, .05)):
+        with p.at(X + .02 + .05 * s, Y - .30 - lean, .0, rx=-.18, a=.1 * s):
+            S.bent(p, [(0, 0, 0), (0, 0, .30), (.006, 0, .54)], .012, .015, 5)
+            p.lathe('soft', [(0, .52), (.036, .55), (.040, .59), (0, .63)], n=7, tint=(.9, .6, .4))
+    p.solid(-X - .06, Y - .34, 0, X + .06, Y + .36, 1.36)
+    return p
+
+
+def herbrack(w=1.5, seed=0):
+    """A drying frame of three poles across two leaning posts, leaf, root and bark tied to it in bunches, no two the same length, and a cloth below for what falls."""
+    p = Piece(f'Herbrack-{int(w * 100)}-{seed}')
+    r = p.rng
+    for s in (-1, 1):
+        S.bent(p, [(s * w / 2, -.52, 0), (s * (w / 2 - .02), -.30, 1.0), (s * (w / 2 - .03), -.09, 1.98)], .034, .026, 7)
+        S.crooked(p, (s * (w / 2 + .01), -.05, 0), (s * (w / 2 - .02), -.09, 1.84), .028, .024, 6, .010)
+        S.lash(p, (s * (w / 2 - .025), -.10, 1.80), (0, .1, 1), (0, .04, 1), .032, .030)
+    kinds = (((.44, .56, .28), .030, 1.0), ((.60, .62, .34), .038, .8), ((.62, .42, .26), .022, 1.2), ((.52, .34, .40), .034, .7), ((.76, .66, .40), .026, .9))
+    for z, y in ((1.88, -.115), (1.36, -.215), (.86, -.325)):
+        S.crooked(p, (-w / 2 - .09, y, z), (w / 2 + .09, y, z + r.uniform(-.015, .015)), .021, .018, 6, .010)
+        x = -w / 2 + .13
+        while x < w / 2 - .11:
+            tone, fat, long = r.choice(kinds)
+            fat, k = fat * 1.75, .40 * long * r.uniform(.8, 1.1)
+            S.ring(p, (x, y, z), (0, 1, 0), (0, 0, 1), .022, .026, .008, 6, r.choice((RED, JADE, (1, .95, .84))))
+            for j in range(7):                          # stalks above, leaf spreading below
+                a = 2 * pi * j / 7 + r.random()
+                q = r.uniform(.6, 1.15)
+                c = np.array(tone) * r.uniform(.72, 1.1)
+                tip = np.array((x + fat * 1.9 * cos(a) * q, y - .012 + fat * 1.5 * sin(a) * q, z - k * r.uniform(.85, 1.1)))
+                mid = np.array((x + fat * 1.5 * cos(a), y - .012 + fat * 1.2 * sin(a), z - k * .55))
+                side = np.array((-sin(a), cos(a), 0)) * fat * .75
+                top = np.array((x + .006 * cos(a), y - .006, z - .015))
+                fl = np.dot(np.cross(mid - side - top, mid + side - top), (cos(a), sin(a), 0)) < 0
+                t = [top, mid - side, mid + side]
+                p.face('soft', t[::-1] if fl else t, uv=[S.cell('plait', .5, 0), S.cell('plait', .4, .5), S.cell('plait', .6, .5)], tint=tuple(c), two=True)
+                t = [mid - side, tip, mid + side]
+                p.face('soft', t[::-1] if fl else t, uv=[S.cell('plait', .4, .5), S.cell('plait', .5, 1), S.cell('plait', .6, .5)], tint=tuple(c * .85), two=True)
+            x += r.uniform(.13, .19)
+    p.solid(-w / 2 - .04, -.55, 0, w / 2 + .04, -.02, 1.95)
+    return p
+
+
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards, gourds, net, still, cart, spoking, planks, fruitbin, banker, bales, sledge, drum, herbrack)}

@@ -729,7 +729,16 @@ def stub(h, w=.34, m='timber'):
     p.shade = _shade(h + .5)
     r = w / 2
     p.box('slab', -r - .08, -r - .08, 0, r + .08, r + .08, .26, .025, 'z')
-    p.box(m, -r, -r, .26, r, r, h, .045, 'zZ', turn=1)
+    if m == 'timber':
+        p.box(m, -r, -r, .26, r, r, h, .045, 'zZ', turn=1)
+    else:                                              # stone comes in drums, each cut to sit on the last, and ropes have worn a waist in the second
+        z, k = .26, 0
+        for t in (.62, .50, .72, 9):
+            z1 = min(z + t, h - .34)
+            q = r - (.012 if k % 2 else 0)
+            p.box(m, -q, -q, z, q, q, z1 - .006, .030, 'z', jit=.006)
+            z, k = z1, k + 1
+        _lash(p, r + .004, 1.16, 6)                    # where the watch hang their lines
     p.box(m, -r - .10, -r * .92, h - .34, r + .10, r * .92, h - .17, .02, '')      # a stepped bolster, the town's mark in wood
     p.box(m, -r - .30, -r * .8, h - .17, r + .30, r * .8, h, .02, 'Z')
     if m == 'timber':                                  # rope binds the head, and again low down where goods knock it

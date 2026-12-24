@@ -1,4 +1,4 @@
-{"room": "QuarryBunks", "kind": "guard", "about": "The porters' wing. Each stall is a stone bed with its mat and whatever its sleeper carried in; the one table is by the door, and the chest by the ropes holds what the quarry lends out.", "table": "ade9c940ca85", "fixed": {"ARGTsoInHideFrame120170Soot46": "a frame let into the floor with its skin laced to it"}, "narrow": [],
+{"room": "QuarryBunks", "kind": "guard", "about": "The porters' wing. Each stall is a stone bed with its mat and whatever its sleeper carried in; the one table is by the door, and the chest by the ropes holds what the quarry lends out.", "table": "ade9c940ca85", "fixed": {"ARGTsoInHideFrame120170Soot47": "a frame let into the floor with its skin laced to it"}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "pole bed left open", "role": "bed", "put": {"fills": "berth-1"}, "why": "the first stall", "user": "the porters", "must": true, "pose": [1.135, 4.948, 0.0, 4.7124], "form": "made:tsonac:Bed-Pole-Left-Open"},
   {"id": "bed-2", "piece": "stone bed for a guest", "role": "bed", "put": {"fills": "berth-2"}, "why": "the second", "user": "the porters", "must": true, "pose": [3.425, 4.956, 0.0, 4.7124], "form": "made:tsonac:Bed-Stone-For-A-Guest"},
@@ -16,7 +16,7 @@
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the porters", "amount": "some", "why": "bread, a jug and dice"},
   {"id": "lent", "role": "goods", "put": {"on": "loan"}, "goods": "tools", "owner": "the quarry", "amount": "few", "why": "a lamp left to be filled"},
   {"id": "coil-7", "piece": "rope coil", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "ropes", "to": "right"}, "why": "lowering rope", "pose": [0.336, 2.404, 0.0, 1.5708], "form": "ware:RopeCoil"},
-  {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "food", "to": "left"}, "why": "for the pit", "pose": [3.859, 0.345, 0.0, 3.1416], "form": "ware:SplitLogs"},
+  {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "food", "to": "left"}, "why": "for the pit", "pose": [3.859, 1.001, 0.0, 3.1416], "form": "ware:SplitLogs"},
   {"id": "packs-1", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.5}, "why": "somebody's everything", "pose": [5.46, 5.129, 0.0, 6.2445], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "packs-2", "piece": "crate", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.88}, "why": "somebody's everything", "pose": [1.648, 0.331, 0.0, 3.1416], "form": "ware:OpenCrate"},
   {"id": "packs-3", "piece": "wide basket", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "packs-2", "to": "right"}, "why": "somebody's everything", "pose": [1.047, 0.321, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},

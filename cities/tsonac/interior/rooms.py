@@ -195,6 +195,10 @@ AAAAAAAAA
     r.free('plinth', (.62, .42), 7.6, 5.55)
     r.use('sit', 4, 2.2, 6, 4.3, 's', h=.4, fill=0, who='students and dreamers', id='listening-floor')
     r.use('sit', .2, 4.2, 1.6, 5.2, 'e', h=1.2, fill=0, who='one dreamer and one student', id='stall-north')
+    for k, (x, y) in enumerate(((3.55, 2.55), (3.42, 3.5), (3.6, 4.42), (6.45, 2.55), (6.58, 3.45), (6.4, 4.45), (4.5, 4.62), (5.5, 4.6))):
+        r.free('pad', (.24 + .01 * (k % 3), k), x, y, 47 * k, z=-.4595)     # each listener's own, round the square of sky
+    for k, (x, y, d) in enumerate(((4.4, 5, 0), (6.1, 5, 0), (3, 3.4, 90), (7, 3.6, -90))):
+        r.free('drape', (.9 + .1 * (k % 2), 'blanket-' + 'ab'[k % 2], k + 20), x, y, d, z=0)
     r.bare(8, 5, 'e', 1, 'dream cords')
     eye(r, 'door', 4.7, .5, 4.6, 5.4)
     eye(r, 'corner', 8.4, 5.4, 1, 1.2)
@@ -311,7 +315,7 @@ def HighWatch():
     r.use('eat', 5.6, 1.5, 7.2, 2.5, 'n', h=.8, who='the watch', id='watch-table')
     r.use('store', 8.2, 5.7, 9.8, 6.7, 's', who='the watch', id='pitchers')
     eye(r, 'door', 8.6, .7, 3.6, 6)
-    eye(r, 'tank', 1.6, 2.6, 6, 6)
+    eye(r, 'tank', 1.5, 1.9, 5.6, 6)
     return r
 
 
@@ -566,7 +570,7 @@ def CartStore():
     r.use('store', 6.4, .1, 7.8, 1.2, 'w', who='the caravan owners', id='spare-wheels')
     r.use('work', 3, 1.0, 5, 2.2, 's', h=.2, fill=0, who='carters', id='clear-floor')
     eye(r, 'door', 4, .5, 1.6, 4.2)
-    eye(r, 'back', 3.2, .7, 7.6, 3.6)
+    eye(r, 'back', 4.9, .6, 7.7, 4.4)
     return r
 
 
@@ -670,6 +674,8 @@ BBBBBBBB
     r.use('store', .1, 1, 1, 2.3, 'e', who='the owners', id='strongbox')
     r.use('eat', 6.8, 3.3, 8.4, 4.2, 'n', h=.8, who='guards’ families', id='long-table')
     r.bare(0, 4, 'w', 1, 'route cords')
+    r.free('bales', (3, 0), 1.35, .02, 180)                # the next caravan's goods, inside the door
+    r.put('sconce', (), 3.35, 6, 1.95, TURN['n'])          # the ledger is read after dark
     u.mark(3, 3, 'e', 'opening', n=2, w=1.22, h=2.2)
     above(u)
     u.berth(0, 2, 'w', .65, 'an owner')
@@ -916,7 +922,7 @@ def LowWatch():
     r.use('eat', 2.2, 1.3, 3.4, 2.3, 'w', h=.8, who='the watch', id='dice-table')
     r.use('guard', .1, .1, 1, .9, 'n', h=1.4, who='the watch', id='spears')
     r.bare(0, 1, 'w', 1, 'orders')
-    eye(r, 'door', .6, 2.8, 5, 3.4)
+    eye(r, 'door', 4.6, 3.4, .8, .3)
     return r
 
 
