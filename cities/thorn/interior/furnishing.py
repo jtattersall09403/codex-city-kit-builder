@@ -269,7 +269,13 @@ class Fit:
     def bars(self, t):
         """Whether a tall standing thing stands before more than a fifth of a window."""
         if t.t.piece['kind'] in ('hung', 'rug', 'over') or t.t.on is not None or t.hi-t.lo < 1.4 or t.t.piece['kind'] in ('bed', 'seat') or 'drying' in t.t.row['piece']: return False
-        return any(t.hi > z0+.3 and t.lo < z1 and LineString([(x0, y0), (x1, y1)]).buffer(.75, cap_style='flat').intersection(t.plan).area > .2*math.dist((x0, y0), (x1, y1))*.25 for x0, y0, x1, y1, z0, z1 in self.panes())
+        return any(t.hi > z0+.3 and t.lo < z1 and LineString([(x0, y0), (x1, y1)]).buffer(1.1, cap_style='flat').intersection(t.plan).area > .2*math.dist((x0, y0), (x1, y1))*.25 for x0, y0, x1, y1, z0, z1 in self.panes())
+
+    def across(self, t):
+        """Whether a thing taller than a table stands into the frame of a way through, or along the parapet of a stairwell."""
+        if t.t.piece['kind'] in ('hung', 'rug', 'over', 'bed', 'seat') or t.t.on is not None or t.hi-t.lo < 1.2: return False
+        if not hasattr(self, 'ways_'): f = WORK/self.rec['shell']/'ways.json'; self.ways_ = json.loads(f.read_text()) if f.exists() else []
+        return any(abs(z-t.lo) < .5 and LineString([(x0, y0), (x1, y1)]).buffer(.8 if k == 'way' else .3, cap_style='flat').intersection(t.plan).area > .012 for k, x0, y0, x1, y1, z in self.ways_)
 
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat
@@ -327,6 +333,7 @@ class Fit:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
         if kind == 'hung' and self.glass(t): return 'hangs across a window'
         if self.bars(t): return 'stands before a window'
+        if self.across(t): return 'stands across a way through'
         for j, o in self.L.items():
             if j != t.t.id and (self.hides(t, o) or self.hides(o, t)): return f'one of it and {j} hides the other'
         if kind == 'hung' and backed(self.w, t.t) > .12: return 'hangs over an opening'
@@ -614,7 +621,18 @@ def job(a):
     import hand
     if k in hand.HAND: hand.put(k)          # what one person put in by hand goes in again
     import fuller; fuller.put(k)          # and so does what brought the room to the middle of its kind
+    cases(k)
     return k, *res, time.time()-t
+
+
+def cases(k):
+    """The bookcases of a house hold other books, each its own: the same size, so nothing else moves."""
+    import furniture
+    path = ROOMS/f'furnish/{k}.json'; f = json.loads(path.read_text()); base = {n: b for b, N in furniture.CASES.items() for n in N}; seen = {}; was = json.dumps(f['things'])
+    for r in f['things']:
+        b = base.get(r.get('piece'))
+        if b: N = furniture.CASES[b]; r['piece'] = N[(seen.setdefault(b, sum(map(ord, k)))) % len(N)]; seen[b] += 1
+    if json.dumps(f['things']) != was: path.write_text(text(f))
 
 
 def sat(rows):
@@ -666,7 +684,7 @@ def rehang(k):
 def keep(k):
     """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
     from furnish.reach import Used
-    path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']; f = {**dict(list(f.items())[:2]), **H.whose(k), **f}
+    cases(k); path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']; f = {**dict(list(f.items())[:2]), **H.whose(k), **f}
     Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
     if not faults:
         path.write_text(text(f)); (WORK/k/'furnish.json').write_text(path.read_text())

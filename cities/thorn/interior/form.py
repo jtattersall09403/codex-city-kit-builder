@@ -99,7 +99,7 @@ def stones(m, f, o, w, out, skipbase=True, col=1., size=.29, seed=1, alternate=.
     N = np.zeros((m_, 2)); sharp = np.zeros(m_, bool)
     for i in range(m_):
         a, b = (nrm[i-1] if i else (nrm[-1] if not skipbase else nrm[0])), (nrm[i] if i < m_-1 else (nrm[0] if not skipbase else nrm[-1])); N[i] = (a+b)/max(1+a@b, 1.15); sharp[i] = a@b < .92 or i in (0, m_-1)
-    at = lambda s: np.array([np.interp(s, run, pts[:, 0]), np.interp(s, run, pts[:, 1])]); nat = lambda s: np.array([np.interp(s, run, N[:, 0]), np.interp(s, run, N[:, 1])]); G = np.random.default_rng(seed); cut = np.flatnonzero(sharp); peak = [run[i] for i in cut[1:-1] if skipbase and pts[i, 1] > pts[:, 1].max()-1e-3 and 0 < nrm[i-1]@nrm[i] < .92]          # a pointed head is closed by one stone, never by two that meet in a slit
+    at = lambda s: np.array([np.interp(s, run, pts[:, 0]), np.interp(s, run, pts[:, 1])]); nat = lambda s: np.array([np.interp(s, run, N[:, 0]), np.interp(s, run, N[:, 1])]); G = np.random.default_rng(seed); cut = np.flatnonzero(sharp); peak = [run[i] for i in cut[1:-1] if skipbase and pts[i, 1] > pts[:, 1].max()-1e-3 and -.95 < nrm[i-1]@nrm[i] < .92]          # a pointed head is closed by one stone, never by two that meet in a slit
     cut = [c for c in cut if run[c] not in peak]; v0, v1 = T('voussoir'); v0, v1 = v0+(v1-v0)*.06, v1-(v1-v0)*.06; x = 0
     for a, b in zip(run[cut], run[cut][1:]):
         n = max(1, round((b-a)/size)); n += (n % 2 == 0) and any(a < p < b for p in peak); e = np.linspace(a, b, n+1); e[1:-1] += G.uniform(-.1, .1, n-1)*(b-a)/n

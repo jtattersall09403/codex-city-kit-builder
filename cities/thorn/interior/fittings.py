@@ -11,7 +11,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 import shells, form
 from shells import T, outline, cell, TILE, path, bar, GLOW
 from lite import fire
-from lite.mesh import Mesh, Face
+from lite.mesh import Mesh, Face, normal
 from lite.parts import band
 from lite.rooms import zone, reveal, ring_of, pieces_of, biggest
 
@@ -34,7 +34,7 @@ def door(kind, arch, w, t):
         if arch == 'round': u = max(0., y+.08-(t-w/2)); hw = math.sqrt(max(.01, (w/2)**2-u*u))-.03
         x0, x1 = w/2-hw, w/2+hw; v = T('carved' if kind in ('Dres', 'Great') and y > .5 else 'strap'); m.quad('trim', f.at(x0, y-.08, .062), f.at(x1, y-.08, .062), f.at(x1, y+.08, .062), f.at(x0, y+.08, .062), [(0, v[0]), ((x1-x0)/4*1.6, v[0]), ((x1-x0)/4*1.6, v[1]), (0, v[1])])
     if w > 1.6: m.beam('beam', [0, .06, .02], [0, .06, t-(.1 if arch == 'rect' else .3)], .09, .06, .8)
-    m.lathe('bronze', [-w/2+.17 if w < 1.6 else .14, .06, t*.40], [(.0, 0), (.05, .01), (.055, .05), (.03, .09), (0, .09)], 8); m.boxes.append([0, 0, t/2, w, .09, t, 0.]); return m
+    m.lathe('bronze', [(q := -w/2+.25 if w < 1.6 else .16), .06, t*.40+.05], [(.0, 0), (.05, .01), (.055, .05), (.03, .09), (0, .09)], 8); B(m, 'bronze', q-.05, q+.05, .045, .070, t*.40-.12, t*.40+.17); [m.beam('bronze', [q+.052*math.sin(a), .085, t*.40-.045+.052*math.cos(a)], [q+.052*math.sin(b), .085, t*.40-.045+.052*math.cos(b)], .014, .014) for a, b in zip(np.linspace(0, math.tau, 9), np.linspace(0, math.tau, 9)[1:])]; [B(m, 'bronze', w/2-.045, w/2-.005, .05, .078, y-.05, y+.05) for y in (.30, t*.44)]; m.boxes.append([0, 0, t/2, w, .09, t, 0.]); return m
 
 
 # ---------------------------------------------------------------------------------------------- hearths
@@ -46,7 +46,7 @@ def hearth(style, H, grand=False):
     soot = lambda s, h: np.interp(np.hypot(s-w/2, (h-.6)*.8), [ow*.45, ow*.8], [.45, 1.])[:, None]*np.ones(3)*tone
     zone(m, f, 0, z1, skin, [o], 0., None, soot, corner=0); B(m, skin, -w/2, w/2, 0, d, 0, z1, .85*tone, 'nstb')
     reveal(m, f, o, .52, 'clay', 0., .06, 'fill', 'clay', None, .13, .035, True, .03)          # soot: the flame shows against it
-    fw = .17*k; v = T('voussoir'); band(m, f, o, fw, .05, 'trim', v, True, np.mean(tone) if np.ndim(tone) else 1.)
+    fw = .17*k; v = T('voussoir'); band(m, f, o, fw, .05, 'trim', v, True, .70*(np.mean(tone) if np.ndim(tone) else 1.))          # smoke has darkened the arch
     B(m, slab, -w/2-.12, w/2+.12, d-.02, d+.42, 0, .10, .95*tone, 'sb')
     if strip: B(m, 'trim', -w/2-.07, w/2+.07, 0, d+.09, z1, z1+.27, 1., 'sb', strip); m.quad('trim', [w/2+.07, d+.09, z1], [w/2+.07, 0, z1], [-w/2-.07, 0, z1], [-w/2-.07, d+.09, z1], [(0, T('plain')[0]), (.2, T('plain')[0]), (.2, T('plain')[1]), (0, T('plain')[1])], .5)
     elif style == 'imperial': B(m, slab, -w/2-.1, w/2+.1, 0, d+.1, z1, z1+.3, tone, 's')

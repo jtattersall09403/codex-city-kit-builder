@@ -21,7 +21,7 @@
   {"id": "store-d", "piece": "tall jar", "role": "store", "put": {"against": "stores-2-wall", "along": 0}, "why": "lamp oil", "pose": [1.498, 1.979, 0.0, 5.0414], "form": "ware:OilJar"},
   {"id": "store-e", "piece": "tall jar", "role": "store", "put": {"against": "stores-2-wall", "beside": "store-d", "to": "right", "gap": 0.06}, "why": "lamp oil", "pose": [1.692, 1.409, 0.0, 5.0414], "form": "ware:OilJar"},
   {"id": "store-f", "piece": "wide jar", "role": "store", "put": {"against": "stores-2-wall", "beside": "store-e", "to": "right", "gap": 0.06}, "why": "the small measure", "pose": [1.893, 0.856, 0.0, 5.0414], "form": "ware:StoreJar"},
-  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "night cloaks", "pose": [-0.48, -4.146, 1.071, 3.1427], "form": "thorn:FurnitureReedPegs"},
+  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "night cloaks", "pose": [-0.48, -4.149, 1.069, 3.1427], "form": "thorn:FurnitureReedPegs"},
   {"id": "lantern-a", "piece": "hanging lantern", "role": "light", "put": {"over": "counter-1", "where": [0.5, 0.5]}, "why": "the pattern lamp: all the others are like it", "pose": [-2.87, 0.028, 2.017, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"id": "own-a", "piece": "wall map", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.7, "height": 1.75}, "why": "the upper lanes, with the dark corners inked in", "pose": [2.894, -1.194, 1.033, 5.0414], "form": "Journey to Baan Malur.esp:06BBA2"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.1}, "why": "their good clothes", "pose": [-3.873, -3.128, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
@@ -31,9 +31,10 @@
   {"id": "goods-f", "role": "goods", "put": {"on": "sign-c"}, "goods": "kitchen", "owner": "Nuleesh", "amount": "some", "why": "bowls and jars the cook reaches for. Here: wax in a dish, a flask for the cold hour and flour in a bowl"},
   {"id": "part-aa", "piece": "reed long shelf", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.836}, "why": "goods a buyer may pick up", "pose": [2.977, -2.213, 0.0, 5.0414], "form": "thorn:FurnitureReedLongShelf"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "Nuleesh", "amount": "some", "why": "goods a buyer may pick up"},
-  {"id": "part-ab", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.983}, "why": "dearer things, higher up", "pose": [3.454, -3.581, 0.0, 5.0414], "form": "thorn:FurnitureReedShelf"},
-  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "for sale", "owner": "Nuleesh", "amount": "some", "why": "dearer things, higher up"},
-  {"id": "part-ac", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.681}, "why": "water is brought up at night for the morning", "pose": [-1.478, -4.009, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-ad", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.613}, "why": "water is brought up at night for the morning", "pose": [-1.021, -4.008, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"}
+  {"id": "part-ab", "piece": "thorn bales", "role": "store", "put": {"middle": ["zone:0.0", "pegs-1", "wake-1"], "faces": "s"}, "why": "cloth and reed, pressed for the boat", "pose": [0.26, -1.604, 0.0, 0.0], "form": "thorn:FurnitureThornBales"},
+  {"id": "part-ac", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.983}, "why": "dearer things, higher up", "pose": [3.454, -3.581, 0.0, 5.0414], "form": "thorn:FurnitureReedShelf"},
+  {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "for sale", "owner": "Nuleesh", "amount": "some", "why": "dearer things, higher up"},
+  {"id": "part-ad", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.681}, "why": "water is brought up at night for the morning", "pose": [-1.478, -4.009, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "part-ae", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.613}, "why": "water is brought up at night for the morning", "pose": [-1.021, -4.008, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

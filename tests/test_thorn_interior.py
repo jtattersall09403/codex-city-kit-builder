@@ -107,5 +107,26 @@ class ThornInterior(unittest.TestCase):
         self.assertEqual([(k, b) for k, b in fire.export(S/'draft') if k != 'outside' and b], [])
         for k, r in ROOMS.items(): self.assertTrue(r['lights'] or any(f.get('light') for f in r['fires']), k)
 
+    def test_a_sawn_board_shows_one_board_of_its_sheet(self):
+        """Readers saw the sheet's own seams and butt joints across chair legs and shelf edges."""
+        sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furniture, numpy as np
+        for i, d in enumerate(([1.2, .2, .03], [.05, .05, .9], [.33, 1.9, .04], [.02, .3, .3])):
+            for a in range(3):
+                for o in (.03, .41, .77):
+                    P = np.array([[x*d[0], y*d[1], z*d[2]] for x in (0, 1) for y in (0, 1) for z in (0, 1)]); uv = furniture.plank(P, a, np.zeros(3), np.array(d), o); c = {int(q) for q in uv[:, 0]//.125}; self.assertEqual(len(c), 1, (i, a, o)); b = c.pop()
+                    x = uv[:, 0]-b*.125; self.assertTrue(x.min() > .01 and x.max() < .115, (i, a, o)); _, v0, span = furniture.PLANK[b]; self.assertTrue(uv[:, 1].min() > v0-1e-6 and uv[:, 1].max() < v0+span+1e-6, (i, a, o))
+
+    def test_no_two_bookcases_of_a_house_hold_the_same_books(self):
+        sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furniture
+        for k in ROOMS:
+            f = S/f'rooms/furnish/{k}.json'; N = Counter(r.get('piece') for r in json.loads(f.read_text())['things']) if f.exists() else {}
+            for b, names in furniture.CASES.items(): n = [N[x] for x in names]; self.assertLessEqual(max(n)-min(n), 1, (k, b))
+
+    def test_nothing_tall_stands_across_a_way(self):
+        """A press once stood half into the frame of a doorway, where nothing walks but every eye goes."""
+        sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furnishing; from types import SimpleNamespace as O; from shapely.geometry import box
+        F = furnishing.Fit.__new__(furnishing.Fit); F.ways_ = [['way', 0, 0, 1.2, 0, 0.]]; T = lambda x, h, kind='store': O(t=O(piece={'kind': kind}, on=None), lo=0., hi=h, plan=box(x, .1, x+.5, .6))
+        self.assertTrue(F.across(T(.9, 1.9))); self.assertFalse(F.across(T(1.3, 1.9))); self.assertFalse(F.across(T(.9, .8))); self.assertFalse(F.across(T(.9, 1.9, 'hung')))
+
 
 if __name__ == '__main__': unittest.main()

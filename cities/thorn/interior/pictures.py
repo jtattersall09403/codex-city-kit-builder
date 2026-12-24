@@ -54,7 +54,7 @@ def one(k):
 
 def record(ks):
     import full
-    for k in ks: subprocess.run([sys.executable, str(HERE.parents[2]/'tools/handover.py'), 'add', 'thorn', '--picture', f'progress/rooms/{k}.jpg', '--room', k, '--kind', full.kind(k)], check=True, stdout=subprocess.DEVNULL)
+    for k in ks: subprocess.run([sys.executable, str(HERE.parents[2]/'tools/handover.py'), 'add', 'thorn', '--picture', f'cities/thorn/progress/rooms/{k}.jpg', '--room', k, '--kind', full.kind(k)], check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == '__main__':

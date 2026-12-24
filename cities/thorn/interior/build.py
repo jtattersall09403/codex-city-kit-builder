@@ -55,7 +55,10 @@ def fabric(c):
                 elif len(st.flights) > 1 and x == st.flights[0][4]: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), z-.25-o[2], z-o[2])
         for T, k, s, wd, up, n in r.info.get('steps', []):
             for ring, z in T:
-                m = w; g = Polygon(ring); rg = ring_of(g); m.poly('dressed' if q['rib'] not in ('beam', 'reeds') else 'deck', np.column_stack((rg, np.full(len(rg), z))), None, .95); z0 = z-up/n
+                m = w; g = Polygon(ring); rg = ring_of(g); lip = ring_of(g.buffer(.024, join_style='mitre')); v0, v1 = shells.T('nosing')          # each step's tread stands out over its riser, with a shadow under its nose
+                for a, b in zip(lip, np.roll(lip, -1, 0)): L = math.dist(a, b); m.quad('trim', [*a, z-.05], [*b, z-.05], [*b, z], [*a, z], [(0, v0), (L/4, v0), (L/4, v0+(v1-v0)*.35), (0, v0+(v1-v0)*.35)], 1.)
+                m.poly('trim', np.column_stack((lip[::-1], np.full(len(lip), z-.05))), lip[::-1]/4*[1, .1]+[0, v0], .4)
+                rg = lip; m.poly('dressed' if q['rib'] not in ('beam', 'reeds') else 'deck', np.column_stack((rg, np.full(len(rg), z))), None, .95); z0 = z-up/n; rg = ring_of(g)
                 for a, b in zip(rg, np.roll(rg, -1, 0)):
                     if r.poly.exterior.distance(Point((a+b)/2)) > .03: L = math.dist(a, b); v0, v1 = shells.T('nosing'); m.quad('trim', [*a, z0], [*b, z0], [*b, z], [*a, z], [(0, v0), (L/4, v0), (L/4, v1), (0, v1)], .95)
                 c.slab(sh.affinity.translate(g, -o[0], -o[1]), r.z-o[2], z-o[2])

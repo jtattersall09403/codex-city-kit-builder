@@ -250,8 +250,8 @@ class Fill:
         if word == 'thorn screen' and self.hand in ('reed', 'watch'): return False
         if word in ('dres drawer shelf', 'dres bookcase', 'dres narrow bookcase', 'dres roll rack') and self.hand == 'reed' and full.kind(self.k) != 'books and learning': return False
         h = {'dres': 0, 'reed': 1, 'watch': 2, 'hall': 3}.get(self.hand, (self.seed+list(self.zones).index(z)) % 2); piece = WORD[word][h] if word in WORD else word; there = sum(q.get('piece') == piece and q['id'] in used.get(z, ()) for q in self.f['things']); bulk = piece in ('thorn bales', 'thorn sack pile', 'thorn store rack', 'thorn cask cradle') and full.kind(self.k) in ('store or works', 'general store')
-        if self.had(z, part) >= (4 if bulk else 2 if len(self.zones) < 4 else 3) and self.zones[z]['area'] < 150: return False
-        return there < 1+int(r['area']//(28 if bulk else 45))
+        if self.had(z, part) >= (4 if bulk else 2 if len(self.zones) < 4 else 3)+2*(self.wide > 1) and self.zones[z]['area'] < 150: return False
+        return there < 1+(self.wide > 1)+int(r['area']//(28 if bulk else 45))
 
     def run(self, patience=400):
         a, _, b, _ = full.MIDDLE[full.kind(self.k)]; t0 = time.time(); R = self.now(); first = full.share(R); held = 0
@@ -273,8 +273,9 @@ class Fill:
                     self.failed.add((z, p[0], p[1]))
                 if got: break
             if not got:
-                if self.wide or f >= a*.96 and w >= b*.96: break
-                self.wide = 1
+                low = full.MIDDLE[full.kind(self.k)]
+                if self.wide > 1 or self.wide and (f > low[1]+.01 and w > low[3]+.01) or f >= a*.96 and w >= b*.96: break
+                self.wide += 1; self.failed = {q for q in self.failed if self.wide < 2}          # under the barest tenth: a second of a thing may stand in a part of the house
         self.mend()
         if any('dark at night' in str(x) for x in self.faults(self.f['things'])):          # what gave way held a lamp
             import dress
@@ -296,10 +297,10 @@ class Fill:
 
 
 def clear(k):
-    """What stands before a window goes to another place along the same room's walls, or out; then what hangs behind a tall thing is hung elsewhere."""
+    """What stands before a window, or into a way through, goes to another place along the same room's walls, or out; then what hangs behind a tall thing is hung elsewhere."""
     if k in STILL: return k, [], [], [], [], []
     G = Fill(k, False); moved = []; out = []
-    for i in [i for i, t in G.fit.L.items() if G.fit.bars(t) and not t.t.row.get('must') and t.t.piece['size'][0] > .6 and not i.startswith('flank')]:
+    for i in [i for i, t in G.fit.L.items() if (G.fit.bars(t) or G.fit.across(t)) and not t.t.row.get('must') and t.t.piece['size'][0] > .6 and not i.startswith('flank')]:
         row = next(q for q in G.f['things'] if q['id'] == i); r = next(r for r in G.rec['rooms'] if abs(r['floor']-G.fit.L[i].lo) < .7 and Polygon(r['outline']).buffer(.2).contains(G.fit.L[i].plan.centroid)); on = [q for q in G.f['things'] if (q.get('put') or {}).get('on') == i]
         if any('piece' in q for q in on): continue
         G.drop([i]); keep = {a: b for a, b in row.items() if a != 'pose'}

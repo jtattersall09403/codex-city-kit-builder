@@ -40,3 +40,18 @@ next working part of it. Where the list ran out, homes stopped at four fifths of
 **A camera that knows only the shell stands behind the furniture.** The eye is now chosen by rays in the furnished room (`pictures.py`, `views`).
 
 **A script named like a shared package hides it.** `sheets.py` in this folder and `kits/core/sheets` cannot both be imported; it is `pictures.py` now.
+
+**A reader sees what repeats, not what is wrong with one room.** The first fourteen pictures gave forty findings and twelve causes: a beam that ended in the
+air, a pointed arch closed by two stones that met in a slit, a board that showed the seams of four, a corner without a trim. Each was drawn in one place and
+seen in fifty. Cure first, draw all rooms again once, then read.
+
+| Fault | Cause | Cure | Where |
+| --- | --- | --- | --- |
+| Main beams stopped in the open | A beam was clipped to the ceiling and nothing carried it | A stepped corbel or a braced bracket under each end, cut short over a window's head | `shells.py` `held` |
+| A slit of light round arches between rooms | Two half linings, drawn from two walls a little askew and two floors a little apart | A lip behind each half | `shells.py` `hole` |
+| Dark slit at the point of steep arches | The rule for one closing stone asked for an angle under a right angle | It asks only that the arch has a point | `form.py` `stones` |
+| Patches that flickered inside door arches | The lining and the inner side of the arch stones lay in one plane | The lining starts behind the stones | `shells.py` `hole` |
+| A stair that turns showed the hollow under its corner, and a hole at the floor's edge | Only straight flights had an underside | Steps of a turn have one too; the wall is carried up to the flight where no parapet fits | `shells.py` `stair`, `guard` |
+| One board looked like four | A wide sheet of boards laid across a narrow piece | Each piece of wood takes one board of the sheet, clear of its joints | `furniture.py` `plank` |
+| Every bookcase held the same books | One model | Four fillings of one size, dealt out so that no two in a house are alike | `furniture.py` `CASES`, `furnishing.py` `cases` |
+| Racks across doorways and stairheads | Only walking room was checked | A tall thing keeps out of the frame of a way through, and off the parapet of a stairwell | `furnishing.py` `across` |

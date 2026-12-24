@@ -11,7 +11,7 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the keeper of the books", "amount": "some", "why": "small things in daily use. Here: a reader's candle, a volume in Jel and a jar with a stopper"},
   {"id": "kept-a", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.08}, "why": "clothes for the other season", "pose": [-3.18, -1.478, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "kept-b", "piece": "wide basket", "role": "store", "put": {"at": "kept-a", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-3.18, -1.97, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
-  {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-a", "pose": [1.452, 2.384, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-a", "pose": [1.532, 2.384, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the keeper of the books", "amount": "some", "why": "small tools and spare parts. Here: a list of who may borrow, a quill left behind and a spade's worn blade"}
  ],
  "left_free": []}

@@ -48,9 +48,12 @@
   {"id": "loose-46", "edid": "Flagon", "record": "MISC", "on": "part-ae", "goods": "goods-part-ae", "pose": [-1.592, 3.444, 0.88, 3.8035], "owner": "the priest of the Nine"},
   {"id": "loose-47", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "part-ae", "goods": "goods-part-ae", "pose": [-1.901, 3.548, 0.88, 2.5181], "owner": "the priest of the Nine"},
   {"id": "loose-48", "edid": "SaltriceNoodles", "record": "ALCH", "on": "part-ae", "goods": "goods-part-ae", "pose": [-1.893, 3.534, 0.968, 2.8844], "owner": "the priest of the Nine"},
-  {"id": "loose-49", "edid": "Flagon", "record": "MISC", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.28, 4.145, 0.82, 3.0507], "owner": "the priest of the Nine"},
-  {"id": "loose-50", "edid": "FoodWineAlto", "record": "ALCH", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.281, 3.702, 0.82, 4.7124], "owner": "the priest of the Nine"},
-  {"id": "loose-51", "edid": "FoodWineBottle02A", "record": "ALCH", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.28, 4.332, 0.82, 3.1092], "owner": "the priest of the Nine"},
-  {"id": "loose-52", "edid": "Flagon", "record": "MISC", "on": "bed-a", "pose": [3.57, -0.192, 0.0, 3.1883], "owner": "the priest"},
-  {"id": "loose-53", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-3.045, 7.007, 0.0, 3.0414], "owner": "the priest of the Nine"}
+  {"id": "loose-49", "edid": "Flagon", "record": "MISC", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.28, 3.275, 0.82, 3.0507], "owner": "the priest of the Nine"},
+  {"id": "loose-50", "edid": "FoodWineAlto", "record": "ALCH", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.281, 2.832, 0.82, 4.7124], "owner": "the priest of the Nine"},
+  {"id": "loose-51", "edid": "FoodWineBottle02A", "record": "ALCH", "on": "part-ag", "goods": "goods-part-ag", "pose": [4.28, 3.462, 0.82, 3.1092], "owner": "the priest of the Nine"},
+  {"id": "loose-52", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "part-ak", "goods": "goods-part-ak", "pose": [4.117, 4.556, 0.84, 0.9626], "owner": "the priest of the Nine"},
+  {"id": "loose-53", "edid": "RuinsLinenPile01", "record": "MISC", "on": "part-ak", "goods": "goods-part-ak", "pose": [3.847, 4.32, 0.94, 3.1324], "owner": "the priest of the Nine"},
+  {"id": "loose-54", "edid": "RuinsLinenPile01", "record": "MISC", "on": "part-ak", "goods": "goods-part-ak", "pose": [3.844, 4.313, 1.111, 2.9588], "owner": "the priest of the Nine"},
+  {"id": "loose-55", "edid": "BasicTankard01", "record": "MISC", "on": "bed-a", "pose": [3.56, -0.174, 0.0, 3.0494], "owner": "the priest"},
+  {"id": "loose-56", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-3.048, 7.009, 0.0, 3.1829], "owner": "the priest of the Nine"}
  ]}

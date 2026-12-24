@@ -50,7 +50,7 @@
   {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [-4.974, -2.092, 1.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-i", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "whoever buys the house", "amount": "some", "why": "put up here and forgotten. Here: a coin or two, a cup with no handle and a leather strap"},
   {"role": "goods", "goods": "kitchen", "owner": "whoever buys the house", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "e", "in": "zone:0.0b", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [5.04, -1.455, 1.35, 4.7124]},
-  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-c", "pose": [-5.058, 1.959, 1.071, 1.5708], "form": "thorn:FurnitureReedPegs"},
+  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-c", "pose": [-5.058, 1.959, 1.069, 1.5708], "form": "thorn:FurnitureReedPegs"},
   {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "e", "in": "zone:0.0b", "along": 0.25, "height": 1.5}, "id": "sign-d", "pose": [4.974, 2.27, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-j", "role": "goods", "put": {"on": "sign-d"}, "goods": "household", "owner": "whoever buys the house", "amount": "some", "why": "the good things, out of reach. Here: a mug, a carved horn and a candle end"}
  ],

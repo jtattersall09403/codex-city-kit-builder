@@ -70,6 +70,17 @@ def furniture_model(n):
     f = nif.pack(q, f'Argonia\\{SPACE}', LOOKS); return furniture.model(n), ('own', f[0], f[1], sorted(m.parts))
 
 
+def sights(c, folder):
+    """What no tall thing may stand before: the windows, the ways through and the edges of the stairwells, for furnishing.py."""
+    (folder/'windows.json').write_text(json.dumps([[*[round(float(v), 3) for p in (r.spot(i, h.s-h.w/2-.06, 0.), r.spot(i, h.s+h.w/2+.06, 0.)) for v in p-c.origin[:2]], round(float(r.z+h.h0-.1-c.origin[2]), 3), round(float(r.z+h.h0+h.t+.05-c.origin[2]), 3)] for r in c.rooms for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')]))          # so nothing is hung across one
+    at = lambda p: [round(float(v), 3) for v in np.asarray(p)[:2]-c.origin[:2]]; S = []
+    for r in c.rooms:
+        z = round(float(r.z-c.origin[2]), 3)
+        S += [['way', *at(r.spot(i, h.s-h.w/2-.22, 0.)), *at(r.spot(i, h.s+h.w/2+.22, 0.)), round(z+float(h.h0), 3)] for i in range(r.n) for h in r.holes[i] if h.kind in ('link', 'door')]
+        S += [['well', *at(a), *at(b), z] for a, b in r.info.get('guards', [])]
+    (folder/'ways.json').write_text(json.dumps(S))
+
+
 def job(k):
     c = build.make(build.layout.cells()[k]); models = []; prints = {}; used = {q['piece'] for q in c.refs}
     for p in sorted(used):
@@ -84,7 +95,7 @@ def job(k):
     n = {p: F[name(p)][1] for p in used}; S = {s for p in used for s in c.pieces[p].parts}; R = [q['piece'] for q in c.refs]
     link = folder/'Data'
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
-    (folder/'windows.json').write_text(json.dumps([[*[round(float(v), 3) for p in (r.spot(i, h.s-h.w/2-.06, 0.), r.spot(i, h.s+h.w/2+.06, 0.)) for v in p-c.origin[:2]], round(float(r.z+h.h0-.1-c.origin[2]), 3), round(float(r.z+h.h0+h.t+.05-c.origin[2]), 3)] for r in c.rooms for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')]))          # so nothing is hung across one
+    sights(c, folder)
     furnishing.job((k, False)); goods.job((k, False))
     C = furnishings(); held = [r['piece'] for r in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if 'piece' in r]; mine = [C[p] for p in held if p in C]; loose = len(json.loads((ROOMS/f'loose/{k}.json').read_text())['loose'])
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms), furniture=dict(made=len(mine), held=len(held)-len(mine), loose=loose, triangles=sum(c['triangles'] for c in mine), draws=sum(c['shapes'] for c in mine)))

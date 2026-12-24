@@ -9,7 +9,7 @@
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Weighs-Twice", "amount": "some", "why": "Weighs-Twice. Here: a bowl of grain and one of salt, a certificate of measure and a small knife for quills", "serves": ["homes"]},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-5.705, 4.914, 1.33, 2.0989], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "Weighs-Twice", "amount": "few", "why": "small things in daily use. Here: a glove dropped in a hurry and a ledger of short measure", "serves": ["homes"]},
-  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "a lodger's things", "pose": [-3.318, 5.042, 1.071, 5.8992], "form": "thorn:FurnitureReedPegs"},
+  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "a lodger's things", "pose": [-3.318, 5.041, 1.069, 5.8992], "form": "thorn:FurnitureReedPegs"},
   {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.1, "height": 1.75}, "why": "for sorting beans when sleep will not come", "pose": [-0.748, 3.428, 1.365, 4.3284], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.95}, "why": "oil and pickles", "pose": [-5.768, 5.455, 0.0, 2.0989], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-6.054, 5.946, 0.0, 2.0989], "form": "ware:StoreJar"},
@@ -23,10 +23,10 @@
   {"id": "goods-e", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "Weighs-Twice", "amount": "some", "why": "what is being cut up. Here: milk under a saucer, stew for two in one bowl and a leek, washed", "serves": ["homes"]},
   {"id": "store-a", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "saltrice", "pose": [2.819, -4.644, 0.01, 2.3086], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "store-b", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "salt", "pose": [2.454, -4.238, 0.01, 2.3086], "form": "ware:StoreJar"},
-  {"id": "pegs-b", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [0.321, -2.15, 1.081, 2.3086], "form": "thorn:FurnitureReedPegs"},
+  {"id": "pegs-b", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [0.319, -2.153, 1.079, 2.3086], "form": "thorn:FurnitureReedPegs"},
   {"id": "kept-a", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.9}, "why": "chips for the fire", "pose": [4.108, -5.905, 0.01, 2.9442], "form": "King of the Murkmire.esp:08EADC"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-3.351, 3.406, 2.062, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.1, "height": 1.6}, "id": "sign-b", "pose": [6.387, 1.061, 1.203, 4.7124], "form": "thorn:FurnitureReedStar"},
+  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:1.0", "along": 0.1, "height": 1.6}, "id": "sign-b", "pose": [6.385, 1.061, 1.183, 4.7124], "form": "thorn:FurnitureReedStar"},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:1.0", "where": [0.2, 0.8]}, "id": "dry-a", "pose": [0.041, 2.147, 4.064, 0.0], "form": "ware:HungBasket"},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:1.0", "where": [0.8, 0.2]}, "id": "dry-b", "pose": [5.039, -4.476, 4.021, 0.0], "form": "ware:HungBasket"},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:1.0", "where": [0.5, 0.2]}, "id": "dry-c", "pose": [2.425, -4.498, 2.27, 0.0], "form": "ware:HungBasket"},
@@ -49,6 +49,6 @@
   {"id": "part-am", "piece": "thorn long crate", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.566}, "why": "nets and lines, dry until they are wanted", "pose": [3.498, 2.194, 0.01, 5.8992], "form": "thorn:FurnitureThornLongCrate"},
   {"id": "goods-part-am", "role": "goods", "put": {"on": "part-am"}, "goods": "tools", "owner": "Weighs-Twice", "amount": "few", "why": "nets and lines, dry until they are wanted. Here: pegs, freshly cut and a spade's worn blade"},
   {"id": "part-an", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.949}, "why": "baskets are set down here on the way in", "user": "Weighs-Twice", "pose": [4.832, -5.255, 0.01, 4.4822], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-ao", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.775}, "why": "hands are washed before the meal", "pose": [-0.791, 1.149, 0.01, 1.2768], "form": "thorn:FurnitureThornWashstand"}
+  {"id": "part-ao", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.47}, "why": "hands are washed before the meal", "pose": [-0.811, 1.085, 0.01, 1.1868], "form": "thorn:FurnitureThornWashstand"}
  ],
  "left_free": []}

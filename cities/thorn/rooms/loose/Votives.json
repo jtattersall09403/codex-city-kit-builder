@@ -46,11 +46,11 @@
   {"id": "loose-44", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-b", "goods": "goods-d", "pose": [3.234, -2.517, 1.55, 4.6569], "owner": "the seller of offerings"},
   {"id": "loose-45", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-b", "goods": "goods-d", "pose": [3.251, -2.218, 1.55, 4.6523], "owner": "the seller of offerings"},
   {"id": "loose-46", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-b", "goods": "goods-d", "pose": [3.274, -1.798, 1.55, 4.941], "owner": "the seller of offerings"},
-  {"id": "loose-47", "edid": "Flagon", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.313, 0.436, 1.85, 0.0], "owner": "the seller of offerings"},
-  {"id": "loose-48", "edid": "GlazedGoblet01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.313, 0.039, 1.85, 1.4358], "owner": "the seller of offerings"},
-  {"id": "loose-49", "edid": "GlazedCup01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.313, -0.141, 1.85, 5.8501], "owner": "the seller of offerings"},
-  {"id": "loose-50", "edid": "BasicKnife01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.322, 0.66, 1.85, 6.2194], "owner": "the seller of offerings"},
-  {"id": "loose-51", "edid": "BasicTankard01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.313, 0.227, 1.85, 0.0], "owner": "the seller of offerings"},
+  {"id": "loose-47", "edid": "Flagon", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.307, 0.441, 1.85, 0.0], "owner": "the seller of offerings"},
+  {"id": "loose-48", "edid": "GlazedGoblet01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.307, 0.044, 1.85, 1.4358], "owner": "the seller of offerings"},
+  {"id": "loose-49", "edid": "GlazedCup01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.307, -0.136, 1.85, 5.8501], "owner": "the seller of offerings"},
+  {"id": "loose-50", "edid": "BasicKnife01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.316, 0.665, 1.85, 6.2194], "owner": "the seller of offerings"},
+  {"id": "loose-51", "edid": "BasicTankard01", "record": "MISC", "on": "sign-c", "goods": "goods-e", "pose": [3.307, 0.232, 1.85, 0.0], "owner": "the seller of offerings"},
   {"id": "loose-52", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "part-aa", "goods": "goods-part-aa", "pose": [1.999, 1.851, 0.93, 5.7638], "owner": "the seller of offerings"},
   {"id": "loose-53", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "part-aa", "goods": "goods-part-aa", "pose": [2.205, 1.676, 0.93, 5.5746], "owner": "the seller of offerings"},
   {"id": "loose-54", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "part-aa", "goods": "goods-part-aa", "pose": [2.408, 1.499, 0.93, 3.3431], "owner": "the seller of offerings"},
@@ -73,5 +73,6 @@
   {"id": "loose-71", "edid": "FoodTomato", "record": "ALCH", "on": "part-aa", "goods": "goods-part-aa", "pose": [2.385, 1.626, 0.243, 5.5746], "owner": "the seller of offerings"},
   {"id": "loose-72", "edid": "Shell01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [2.268, 1.589, 0.56, 5.6055], "owner": "the seller of offerings"},
   {"id": "loose-73", "edid": "Book1CheapBiographyofBarenziahvII", "record": "BOOK", "on": "bed-a", "pose": [-0.515, 2.856, 0.043, 4.032], "owner": "the seller, behind a hanging"},
-  {"id": "loose-74", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [2.856, -4.458, 0.0, 5.1545], "owner": "the seller of offerings"}
+  {"id": "loose-74", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [2.856, -4.458, 0.0, 5.1545], "owner": "the seller of offerings"},
+  {"id": "loose-75", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-3.322, 2.836, 0.0, 4.8015], "owner": "the seller of offerings"}
  ]}

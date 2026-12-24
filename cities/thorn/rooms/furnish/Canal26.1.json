@@ -26,10 +26,10 @@
   {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "tools", "owner": "Falura Nethan", "amount": "some", "why": "repairs, and anything that needs the vice. Here: a jar of nails, an axe head and a mallet"},
   {"id": "part-ad", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.727}, "why": "bedding by day", "pose": [-0.378, 1.598, 0.0, 1.0824], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "part-ae", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.023}, "why": "brine, tar and lamp oil", "pose": [-2.999, -3.74, 0.0, 1.0824], "form": "thorn:FurnitureThornCaskCradle"},
-  {"id": "part-af", "piece": "thorn screen", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.201}, "why": "put round the bed when there are guests", "pose": [-2.632, -2.219, 0.0, 1.0824], "form": "thorn:FurnitureThornScreen"},
+  {"id": "part-af", "piece": "thorn screen", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.603}, "why": "put round the bed when there are guests", "pose": [3.803, 0.04, 0.0, 4.7124], "form": "thorn:FurnitureThornScreen"},
   {"id": "part-ag", "piece": "dres drawer shelf", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.071}, "why": "small parts, sorted by the drawer", "pose": [2.861, -3.214, 0.0, 3.3291], "form": "thorn:FurnitureDresDrawerShelf"},
   {"id": "goods-part-ag", "role": "goods", "put": {"on": "part-ag"}, "goods": "tools", "owner": "Falura Nethan", "amount": "some", "why": "small parts, sorted by the drawer. Here: a candle to work by, a bucket with a rope handle and a chisel"},
-  {"id": "part-ah", "piece": "thorn screen", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.603}, "why": "folded back by day", "pose": [3.803, 0.04, 0.0, 4.7124], "form": "thorn:FurnitureThornScreen"},
+  {"id": "part-ah", "piece": "thorn screen", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.201}, "why": "folded back by day", "pose": [-2.632, -2.219, 0.0, 1.0824], "form": "thorn:FurnitureThornScreen"},
   {"id": "part-ai", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.724}, "why": "water is brought up at night for the morning", "pose": [3.735, -0.979, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.583}, "why": "the day's receipts", "pose": [2.515, 4.286, 0.0, 0.0831], "form": "thorn:FurnitureThornCoffer"}
  ],

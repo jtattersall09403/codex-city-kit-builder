@@ -13,9 +13,9 @@
   {"id": "loose-11", "edid": "Book2CommonChancesFolly", "record": "BOOK", "on": "shelf-a", "goods": "goods-b", "pose": [-2.489, 1.031, 0.314, 0.1146], "owner": "Tirasu Nerethi"},
   {"id": "loose-12", "edid": "Book2CommonCakeandTheDiamond", "record": "BOOK", "on": "shelf-a", "goods": "goods-b", "pose": [-2.52, 1.115, 0.749, 3.4706], "owner": "Tirasu Nerethi"},
   {"id": "loose-13", "edid": "Book2CommonAMinorMaze", "record": "BOOK", "on": "shelf-a", "goods": "goods-b", "pose": [-2.394, 0.745, 1.134, 3.4706], "owner": "Tirasu Nerethi"},
-  {"id": "loose-14", "edid": "BasicTankard01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.189, 1.02, 1.53, 6.2], "owner": "Tirasu Nerethi"},
-  {"id": "loose-15", "edid": "HawkFeathers", "record": "INGR", "on": "ledge-a", "goods": "goods-c", "pose": [3.185, 0.609, 1.63, 0.0163], "owner": "Tirasu Nerethi"},
-  {"id": "loose-16", "edid": "AmberSprigganDoll", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.138, 0.328, 1.544, 3.0656], "owner": "Tirasu Nerethi"},
+  {"id": "loose-14", "edid": "BasicTankard01", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.073, 1.03, 1.53, 6.2], "owner": "Tirasu Nerethi"},
+  {"id": "loose-15", "edid": "HawkFeathers", "record": "INGR", "on": "ledge-a", "goods": "goods-c", "pose": [3.069, 0.619, 1.63, 0.0163], "owner": "Tirasu Nerethi"},
+  {"id": "loose-16", "edid": "AmberSprigganDoll", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [3.022, 0.338, 1.544, 3.0656], "owner": "Tirasu Nerethi"},
   {"id": "loose-17", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "part-ab", "goods": "goods-part-ab", "pose": [0.378, 0.04, 0.8, 6.2755], "owner": "Tirasu Nerethi"},
   {"id": "loose-18", "edid": "BeeHoneyComb", "record": "INGR", "on": "part-ab", "goods": "goods-part-ab", "pose": [0.317, 0.28, 0.957, 4.8225], "owner": "Tirasu Nerethi"},
   {"id": "loose-19", "edid": "JeelSa", "record": "ALCH", "on": "part-ab", "goods": "goods-part-ab", "pose": [0.767, 0.041, 0.8, 0.3172], "owner": "Tirasu Nerethi"},
@@ -30,8 +30,6 @@
   {"id": "loose-28", "edid": "WoodenLadle01", "record": "MISC", "on": "part-ah", "goods": "goods-part-ah", "pose": [0.573, -2.061, 0.843, 2.9938], "owner": "Tirasu Nerethi"},
   {"id": "loose-29", "edid": "JeelSa", "record": "ALCH", "on": "part-ah", "goods": "goods-part-ah", "pose": [1.021, -2.268, 0.8, 4.6086], "owner": "Tirasu Nerethi"},
   {"id": "loose-30", "edid": "TeeLel", "record": "ALCH", "on": "part-ah", "goods": "goods-part-ah", "pose": [0.66, -2.38, 0.8, 5.0389], "owner": "Tirasu Nerethi"},
-  {"id": "loose-31", "edid": "HangingElvesEar01", "record": "FLOR", "on": "wall", "goods": "wall-a", "pose": [1.318, 4.327, 1.801, 0.0999], "owner": "Tirasu Nerethi"},
-  {"id": "loose-32", "edid": "HangingGarlicBraid", "record": "FLOR", "on": "wall", "goods": "wall-a", "pose": [1.657, 4.476, 2.018, 0.0999], "owner": "Tirasu Nerethi"},
-  {"id": "loose-33", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-a", "pose": [-1.302, 3.389, 0.0, 4.9749], "owner": "made up and never slept in"},
-  {"id": "loose-34", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [2.707, -2.148, 0.0, 1.6207], "owner": "Tirasu Nerethi"}
+  {"id": "loose-31", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "bed-a", "pose": [-1.312, 3.387, 0.0, 4.7671], "owner": "made up and never slept in"},
+  {"id": "loose-32", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [2.579, -2.153, 0.257, 1.6191], "owner": "Tirasu Nerethi"}
  ]}

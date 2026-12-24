@@ -28,6 +28,13 @@ def piece(name, like, kind, suits, why, front='-y', tops=(), **more):
 
 
 # ---------------------------------------------------------------- the joiner's few cuts
+PLANK = ((0, .73, .54), (1, .19, .61), (2, .125, .75), (3, .035, .93), (4, .60, .80), (5, .155, .69), (6, .655, .69), (7, .625, .75))          # one board of the boards sheet: which of its eight, where its longest whole piece starts and how long it is
+def plank(p, a, lo, d, o):
+    """One sawn board shows one board of the sheet: never a seam between boards, nor a butt joint, across its face, its edge or its end."""
+    g = int(np.argmax(d)); s, t = [i for i in range(3) if i != a]; s, t = (s, t) if s == g or (t != g and d[s] >= d[t]) else (t, s); fit = [q for q in PLANK if q[2] >= min(d[s]/2, .93)]; c, v0, span = fit[int(o*97) % len(fit)]
+    r = min(1., .196/max(d[t], 1e-6)); w = d[t]*r/2; u0 = c*.125+.0135+(o*53 % 1)*max(0., .098-w); L = d[s]/2; k = min(1., span/max(L, 1e-6)); v = v0+(o*31 % 1)*max(0., span-L); return np.column_stack((u0+(p[:, t]-lo[t])*r/2, v+(p[:, s]-lo[s])*k/2))
+
+
 def wood(m, x0, x1, y0, y1, z0, z1, strip=None, col=1., skip='', c=None, mat='joiner', at=(0, 0, 0), yaw=0., faces=(0, 1)):
     """A board or post with eased edges, grain along its length. strip: a carved band on its upright faces."""
     o = (x0*.37+y0*.53+z0*.71+x1*.19) % 1
@@ -35,7 +42,7 @@ def wood(m, x0, x1, y0, y1, z0, z1, strip=None, col=1., skip='', c=None, mat='jo
         s, t = [i for i in range(3) if i != a]; s, t = (s, t) if d[s] >= d[t] else (t, s); q = p[:, t]-lo[t]
         if strip and a in faces: v0, v1, _ = JOIN[strip]; return np.column_stack((p[:, s]/2+o, v0+.002+(v1-v0-.004)*q/d[t]))
         r = min(1., .48/d[t]); f = (o*7 % 1)*(.49-d[t]*r); return np.column_stack((p[:, s]/2+o, (f+q*r)/2+.002))
-    form.cbox(m, mat, x0, x1, y0, y1, z0, z1, col, skip, c=c, at=at, yaw=yaw, uvf=uv if mat == 'joiner' else None)
+    one = mat == 'boards' and sorted((x1-x0, y1-y0, z1-z0))[1] <= .33; form.cbox(m, mat, x0, x1, y0, y1, z0, z1, col, skip, c=c, at=at, yaw=yaw, uvf=uv if mat == 'joiner' else (lambda p, a, lo, d: plank(p, a, lo, d, o)) if one else None)
 
 
 def loft(m, rings, mat='joiner', col=1., cap=True):
@@ -160,6 +167,9 @@ def drape(m, x0, x1, y0, y1, z, drop, region='stripe', n=8, seed=1, col=1., fold
     for i, v in enumerate(y):
         e = np.sin(q*v+ph)+.4*np.sin(2.3*q*v+2*ph); P[i, :, 0] = X+np.sign(X-(x0+x1)/2)*np.abs(s)*e*.017*out; P[i, :, 1] = v; P[i, :, 2] = Z+np.where(top | (s == 0), slack(X, v), 0)+s*(.016*np.sin(.5*q*v+ph)+.009*e)
     wide = w+2*drop; lay(m, P, region, wide*.9, y1-y0, col); f = P[-1].copy(); g = f+np.array([0, .010, -.022]); lay(m, np.stack([f, g]), region, wide*.9, .04, np.asarray(col)*.9)
+    if drop > .1 and region in ('wine', 'ochre', 'linen'):          # a plain cover is woven with stripes across its foot and its head, and hemmed: narrow lengths laid on it that follow its folds
+        up = np.stack([np.sign(X-(x0+x1)/2)*(s > 0), np.zeros(len(X)), 1.*(s < .5)], -1)*.0035; at = lambda q: np.stack([np.interp(q, np.arange(n+1), P[:, j, k]) for j in range(len(X)) for k in range(3)]).reshape(len(X), 3)+up; other = {'wine': 'ochre', 'ochre': 'wine', 'linen': 'wine'}[region]
+        for q, h, reg, c_ in ((.10, .10, region, .55), (.55, .34, other, .92), (1.02, .10, 'linen', .9), (n-1.55, .10, 'linen', .9), (n-1.30, .34, other, .92)): lay(m, np.stack([at(q), at(min(n-.02, q+h))]), reg, wide*.9, .05, np.asarray(col)*c_)
     f = P[0].copy(); mid = np.r_[np.zeros(4, bool), np.ones(K, bool), np.zeros(4, bool)]; u = (f[:, 0]-x0)/w; b1, b2 = f.copy(), f.copy(); e = np.sin(u*17+ph)
     b1[:, 1] -= .014+.010*e; b2[:, 1] -= .018+.020*e; b1[mid, 2] -= drop*.42; b2[mid, 2] -= drop*(.86+.05*e[mid]); b1[~mid, 2] = np.minimum(f[~mid, 2], z-drop*.42); b2[~mid, 2] = np.minimum(f[~mid, 2], z-drop*.84); lay(m, np.stack([b2, b1, f]), region, wide*.9, drop*.86, np.asarray(col)*.94)
 
@@ -471,7 +481,7 @@ def _(m):
             a = math.tau*k/n+(.17 if s_ < 0 else 0); b = a+s_*math.tau*.36; r = .40+(.012 if s_ > 0 else -.012); round_(m, (r*math.cos(a), r*math.sin(a), 0), (r*math.cos(b), r*math.sin(b), h-.05), .016, 6, col=.88+.12*(k % 3)/2)
     coil(m, (0, 0, 0), .405, .055, .017, 16); coil(m, (0, 0, 0), .20, .375, .022, 14); coil(m, (0, 0, 0), .42, h-.065, .018, 16)
     N = 20; u0, v0, u1, v1 = PLAIT; t = np.linspace(0, math.tau, N+1); C = lambda q, z: [np.array([q*math.cos(a), q*math.sin(a), z]) for a in t]; uv = lambda q: [((u0+u1)/2+(u1-u0)*.5*q/.56*math.cos(a), (v0+v1)/2+(v1-v0)*.5*q/.56*math.sin(a)) for a in t]
-    woven(m, (0, 0, 0), [(.42, h-.05), (.555, h-.035), (.575, h-.01)], N); m.grid('weave', np.array([C(.560, h-.002), C(.30, h), C(.001, h)]), np.array([uv(.56), uv(.30), uv(.001)]), .95); coil(m, (0, 0, 0), .565, h-.012, .017, N)
+    woven(m, (0, 0, 0), [(.42, h-.05), (.555, h-.035), (.575, h-.01)], N); woven(m, (0, 0, h), [(.556, -.004), (.030, 0)], N, step=.044); m.poly('joiner', [[.034*math.cos(a), .034*math.sin(a), h+.0005] for a in t[:-1]], np.column_stack((np.cos(t[:-1])*.01+.3, np.sin(t[:-1])*.01+sum(JOIN['jlash'][:2])/2)), .8); coil(m, (0, 0, 0), .565, h-.012, .017, N)          # coiled out from its middle as a basket is
 
 
 @piece('reed shelf', 'open shelf', 'shelf', 'Saxhleel', MARSH, tops=[(.30, .42, .17), (.72, .42, .17), (1.12, .42, .17), (1.50, .42, .17)])
@@ -531,9 +541,10 @@ def rug(m, w, d, mat='cloth', region='rug', seed=1):
     G = np.random.default_rng(seed); nx, ny = (7, 5); X = np.linspace(-w/2, w/2, 7); Y = np.linspace(-d/2, d/2, 5); wob = lambda: G.uniform(-.006, .006); P = np.array([[(a+wob(), b+wob(), .012+G.uniform(-.001, .001)) for a in X] for b in Y])
     if mat == 'cloth': u0, v0, u1, v1 = CLOTH[region]; UV = np.array([[(u0+.003+(u1-u0-.006)*i/6, v0+.003+(v1-v0-.006)*j/4) for i in range(7)] for j in range(5)])
     if mat == 'cloth': m.grid(mat, P, UV)
-    else: P = matting(m, -w/2, w/2, -d/2, d/2, .012, None, .004, seed)
+    else: P = matting(m, -w/2, w/2, -d/2, d/2, .0105, None, .004, seed)          # bound round with cord; kept as thin as this so that two may overlap
     edge = np.concatenate([P[0], P[1:, -1], P[-1, -2::-1], P[-2:0:-1, 0]]); 
     for a, b in zip(edge, np.roll(edge, -1, 0)): o = np.array([b[1]-a[1], a[0]-b[0], 0]); o = o/np.linalg.norm(o)*.008; m.quad(mat, [a[0]+o[0], a[1]+o[1], 0], [b[0]+o[0], b[1]+o[1], 0], b, a, [(.01, .51), (.05, .51), (.05, .515), (.01, .515)] if mat == 'cloth' else None, .7)
+    if mat != 'cloth': [round_(m, a, b, .0056, 6, 'joiner', rows='jlash', ends=False) for a, b in zip(edge+[0, 0, -.0047], np.roll(edge, -1, 0)+[0, 0, -.0047])]; [lay(m, np.array([[(x, s*(d/2-y), .0117) for x in np.linspace(-w/2+.01, w/2-.01, 9)] for y in (.012, .062)]), 'wine', w, .05, .9, flip=s > 0) for s in (-1, 1)]
     for s in (-1, 1): fringe(m, (s*w/2, -d/2, .010), (s*w/2, d/2, .010), .06, 22, 'linen' if mat != 'cloth' else 'ochre', (s, 0, -.12), 1.)
 RUG = 'no held rug but Nordic hides and one rush mat'
 @piece('thorn rug', 'rush rug', 'rug', 'Dunmer', RUG)
@@ -703,7 +714,7 @@ def _(m):
     for k, x in enumerate((-.3, -.1, .1, .3)): round_(m, (x, .015, .30), (x, .012, .30-.12-.03*(k % 2)), .003, 3, 'cloth', ends=False); turn(m, 'lime', (x, .012, .13-.03*(k % 2)), [(0, 0), (.026, .02), (.02, .05), (0, .065)], 6, (.9, .8, .62), .45)
 @piece('reed star', 'woven star', 'hung', 'Saxhleel', 'the King of the Murkmire star was the pattern')
 def _(m):
-    c = np.array([0, .05, .46]); f = lambda a, q, y=0.: c+np.array([math.cos(a)*q, y, math.sin(a)*q]); A = [i*math.tau/16+math.pi/2 for i in range(17)]          # yarn wound over crossed sticks: long points and short, one colour inside the next
+    c = np.array([0, .05, .485]); f = lambda a, q, y=0.: c+np.array([math.cos(a)*q, y, math.sin(a)*q]); A = [i*math.tau/16+math.pi/2 for i in range(17)]          # yarn wound over crossed sticks: long points and short, one colour inside the next
     for i in range(16): round_(m, c, f(A[i], .375 if i % 2 == 0 else .235), .009 if i % 2 == 0 else .007, 5, r1=.006)
     W = ((0., .075, 'linen'), (.075, .115, 'wine'), (.115, .175, 'ochre'), (.175, .205, 'linen'), (.205, .265, 'wine'), (.265, .285, 'ochre'), (.285, .345, 'linen'))
     for k, (a, b, reg) in enumerate(W):
@@ -711,21 +722,25 @@ def _(m):
         for i in range(16):
             g = lambda j, q: q if j % 2 == 0 else q*.60; P = [f(A[i], g(i, a), y-.004), f(A[i+1], g(i+1, a), y-.004), f(A[i+1], g(i+1, b), y+.004), f(A[i], g(i, b), y+.004)]
             m.quad('cloth', *(P[::-1] if a else P[::-1]), [(u0+.02, v0+.10+(b-a)), (u0+.08, v0+.10+(b-a)), (u0+.08, v0+.10), (u0+.02, v0+.10)], np.asarray(tint)*(1. if i % 2 else .86))
-    for x in (-.10, 0, .10): z = .46-.345*(1 if x == 0 else .70); fringe(m, (x-.012, .05, z), (x+.012, .05, z), .09, 3, 'wine')
+    for a in (-3, -2, -1): p = f(a*math.pi/4, .352); round_(m, p, p-[0, 0, .035], .0035, 4, 'cloth', (.6, .4, .3), ends=False); round_(m, p-[0, 0, .030], p-[0, 0, .052], .010, 6, 'cloth', (.8, .55, .3)); fringe(m, p-[.014, 0, .046], p+[.014, 0, -.046], .075, 4, 'wine')          # a tassel tied to each of the three lowest points
 
 
 def cloaks(m, x0, x1, z, L, cols, seed=1, y=.0):
-    """Cloaks hung by the neck: gathered at the peg, a hood slumped over the front, shoulders that slope, then folds that open to a round hem. Each is one
-    skin wrapped round, so it has a front, two sides and a dark inside, and is no flat strip."""
+    """Cloaks hung by a loop at the neck: gathered at the peg, shoulders that slope, then six deep folds that open to an uneven hem; the two front edges lap,
+    bound with braid, and the hood hangs open down the front, dark inside. Each is one skin wrapped round, no flat strip."""
     G = np.random.default_rng(seed)
     for k, (reg, tint) in enumerate(cols):
-        c = x0+(x1-x0)*(k+.5)/len(cols); l = L*G.uniform(.86, 1.); n, F = 16, 5; ph = G.uniform(0, 6); lean = G.uniform(-.02, .02); w0, d0 = G.uniform(.135, .155), .062; tint = np.asarray(tint, float)
-        T = np.array([0, .05, .13, .26, .48, .74, 1.]); W = np.array([.20, .52, .86, .92, .90, .97, 1.05])*w0; D = np.array([.35, .72, .95, .88, .84, .92, 1.])*d0; A = np.array([0, .10, .22, .34, .42, .50, .54]); a = np.linspace(0, math.tau, n+1); P = np.empty((len(T), n+1, 3))
+        c = x0+(x1-x0)*(k+.5)/len(cols); l = L*G.uniform(.86, 1.); n, F = 36, 7; ph = G.uniform(0, 6); lean = G.uniform(-.02, .02); w0, d0 = G.uniform(.140, .160), .053; tint = np.asarray(tint, float)*np.ones(3)
+        T = np.array([0, .04, .10, .20, .36, .56, .78, 1.]); W = np.array([.16, .42, .78, .90, .88, .90, .97, 1.04])*w0; D = np.array([.30, .60, .86, .90, .84, .88, .95, 1.])*d0; A = np.array([0, .04, .10, .17, .23, .27, .30, .32]); a = np.linspace(0, math.tau, n+1); P = np.empty((len(T), n+1, 3)); C = np.empty((len(T), n+1))
         for i, t in enumerate(T):
-            q = 1+A[i]*np.sin(F*a+ph+.5*math.sin(3*t+k)); P[len(T)-1-i] = np.column_stack((c+lean*t+W[i]*q*np.cos(a), np.minimum(.022-D[i]*(1.0-q*np.sin(a)), .024), np.full(n+1, z+.012-l*t)+t*(.010*np.sin(2*a+ph)+.012*np.sin(F*a+ph))-.04*(t > .1)*np.abs(np.cos(a))**3*(1-t)))
-        shade = np.asarray(tint)*np.ones(3); lay(m, P, reg, .62, l, shade, flip=False); hem = P[0]; mid = hem.mean(0)+[0, .0, .05]; I = np.stack([hem, hem*.35+mid*.65+[0, 0, .03]]); lay(m, I, reg, .62, .1, shade*.28, flip=True)
-        s, t = np.linspace(-1, 1, 7), np.linspace(0, 1, 5); H = np.array([[(c+lean*.1+u*w0*(.42+.42*math.sin(math.pi*min(v*1.15, 1))), -.020-.062*math.sin(math.pi*min(v*.9+.12, 1))*(1-.55*u*u)-.036, z-.02-.215*v*(1-.22*abs(u)**2)) for u in s] for v in t[::-1]]); lay(m, H, reg, .30, .22, shade*1.06)
-        round_(m, (c+lean*.1-.03, -.074, z-.055), (c+lean*.1+.03, -.074, z-.052), .008, 6, 'bronze')
+            e = F*a+ph+.7*math.sin(2.2*t+k)+.35*np.sin(2*a+k); q = 1+A[i]*(np.sin(e)+.35*np.sin(1.7*e+k)); j = len(T)-1-i; dy = .022-D[i]*(1.0-q*np.sin(a))
+            P[j] = np.column_stack((c+lean*t+W[i]*(.82+.18*q)*np.cos(a), np.minimum(dy, .024), np.full(n+1, z+.006-l*t)+t*(.012*np.sin(2*a+ph)+.010*np.sin(e))-.04*(t > .1)*np.abs(np.cos(a))**3*(1-t))); C[j] = np.clip(.80+.24*np.sin(e)*min(1, t*4), .5, 1.04)          # the hollows of the folds hold shade
+        lay(m, P, reg, .62, l, (C.reshape(-1, 1)*tint).clip(0, 1), flip=False); Q = P.copy(); Q[..., 0] = c+(P[..., 0]-c)*.965; Q[..., 1] = .014+(P[..., 1]-.022)*.93; lay(m, Q[:, ::2], reg, .62, l, tint*.7, flip=True); hem = P[0]; mid = hem.mean(0)+[0, 0, .10]; I = np.stack([hem, hem*.45+mid*.55]); lay(m, I, reg, .62, .1, tint*.50, flip=True)
+        f0 = P[:, int(n*.75)+1]+[0, -.004, 0]; braid = 'ochre' if reg != 'ochre' else 'wine'; lay(m, np.stack([f0[:5]-[.017, .004, 0], f0[:5]+[0, -.009, 0], f0[:5]+[.015, .000, 0]], 1), braid, .04, l, tint*.9+.08)          # where the fronts lap
+        h = c+lean*.1; s, t = np.linspace(-1, 1, 11), np.linspace(0, 1, 8)          # the hood: a pouch that falls from the neck, its mouth open upward and its lip rolled
+        H = np.array([[(h+u*w0*.78*math.sin(math.pi*min(.18+v*.72, .5+.32*v)), -.026-(.024+.052*math.sin(math.pi*min(v*.8+.15, 1)))*(1-.62*u*u)*(1+.16*math.sin(5*u+k)*v), z-.030-.225*v*(1-.42*abs(u)**2.2)-.003*math.sin(4*u+k)) for u in s] for v in t[::-1]]); shade = np.array([[.74+.30*(1-abs(u))*(.5+.5*v)-.13*(math.sin(6*u+k) > .4) for u in s] for v in t[::-1]]); lay(m, H, reg, .30, .22, (shade.reshape(-1, 1)*tint*1.05).clip(0, 1))
+        top = H[-1]; deep = top.copy(); deep[:, 1] = -.020; deep[:, 2] -= .035; lay(m, np.stack([top, deep]), reg, .30, .05, tint*.22); [round_(m, p, q, .008, 5, 'cloth', tint*dict(wine=(.42, .07, .09), ochre=(.78, .50, .12)).get(reg, (.8, .8, .8)), ends=False) for p, q in zip(top, top[1:])]
+        O = [(h+.013*math.sin(b), -.034, z+.012+.024*math.cos(b)) for b in np.linspace(0, math.tau, 9)]; [round_(m, p, q, .0035, 4, 'cloth', (.5, .42, .3), ends=False) for p, q in zip(O, O[1:])]          # the loop it hangs by
 
 
 @piece('dres pegs', 'cloak pegs', 'hung', 'Dunmer', 'the held peg rail is driftwood')
@@ -849,7 +864,7 @@ def _(m):
     for z in (.62, 1.18): wood(m, .48, .88, -.045, -.034, z-.02, z+.02, mat='boards', col=.75); [wood(m, x-.012, x+.012, -.04, .02, z-.015, z+.015, mat='boards', col=.7) for x in (.49, .87)]
 
 
-BIND = [('wine', (.85, .75, .7)), ('ochre', (.55, .42, .30)), ('linen', (.22, .30, .28)), ('wine', (.45, .40, .42)), ('ochre', (.85, .70, .5)), ('linen', (.40, .26, .18)), ('linen', (.62, .54, .42))]
+BIND = [('wine', (.85, .75, .7)), ('ochre', (.55, .42, .30)), ('linen', (.22, .30, .28)), ('wine', (.45, .40, .42)), ('ochre', (.85, .70, .5)), ('linen', (.40, .26, .18)), ('linen', (.62, .54, .42)), ('linen', (.16, .20, .34)), ('ochre', (.34, .30, .18)), ('wine', (1., .62, .5)), ('linen', (.30, .16, .22)), ('linen', (.82, .74, .60)), ('ochre', (.62, .28, .16))]
 def book(m, x, y, z, t, d, h, k, lean=0., flat=False):
     """A bound book: boards and a rounded spine towards the room, two raised bands, its leaves showing above."""
     reg, tint = BIND[k % len(BIND)]; tint = np.array(tint); u0, v0, u1, v1 = CLOTH[reg]; q = Mesh(); uv = [(u0+.02, v0+.05), (u0+.05, v0+.05), (u0+.05, v0+.05+h/3), (u0+.02, v0+.05+h/3)]
@@ -866,18 +881,30 @@ def bookcase(m, w, seed):
     for a, b, e, st in ((h-.13, h-.03, .015, 'jfret'), (h-.03, h+.005, .045, None), (h+.005, h+.035, .075, None)): wood(m, -w/2-e, w/2+e, -d/2-e, d/2, a, b, st)
     Z = (.135, .52, .90, 1.27, 1.63)
     for z in Z[1:]: wood(m, -w/2+.03, w/2-.03, -d/2+.02, d/2-.02, z-.028, z, skip='we')
+    other = G.permutation(5)[:2]          # no two cases alike: one shelf of each holds rolls, one a box and a gap where something is lent out
     for n, z in enumerate(Z):
         x = -w/2+.10; top = (.32 if n < 3 else .30)
-        while x < w/2-.12:
-            r = G.random(); k = int(G.integers(0, 7))
-            if r < .10 and x < w/2-.38:          # a few laid flat, one on another
+        if n == other[0]:          # rolls, stacked as they lie
+            r = .030; k = int(w*.52/(2*r)); s0 = -w/2+.12 if seed % 2 else w/2-.12-2*r*k
+            for row in range(3):
+                for i in range(k-row):
+                    if G.random() < .12*row: continue
+                    q = np.array([s0+r*(2*i+1+row), 0, z+r+row*r*1.72]); e = G.uniform(0, .03); tint = np.array([(.86, .74, .55), (.78, .64, .44), (.92, .82, .64)][int(G.integers(3))]); round_(m, q+[0, -d/2+.06+e, 0], q+[0, d/2-.05, 0], r*.96, 7, 'cloth', tint); round_(m, q+[0, -d/2+.052+e, 0], q+[0, -d/2+.06+e, 0], r*.40, 6, 'joiner', .8)
+            if seed % 2: x = s0+2*r*k+.05
+            else: end = s0-.05
+        if n == other[1]: b = .24; wood(m, x+.01, x+.01+b, -d/2+.06, d/2-.08, z, z+.17, 'jstep', .9); wood(m, x, x+b+.02, -d/2+.05, d/2-.07, z+.17, z+.195, col=.8); x += b+.05
+        full_ = w/2-.12 if n != other[0] or seed % 2 else end
+        while x < full_:
+            r = G.random(); k = int(G.integers(0, len(BIND)))
+            if r < .10 and x < full_-.26:          # a few laid flat, one on another
                 y = z
                 for j in range(int(G.integers(2, 4))): t = G.uniform(.035, .055); book(m, x+.0, -d/2+.07, y+t/2, t, .20, G.uniform(.22, .26), k+j, flat=True); y += t+.001
                 x += .29
-            elif r < .17: x += G.uniform(.05, .11)
+            elif r < .19: x += G.uniform(.05, .14)
             else:
-                t = G.uniform(.032, .062); lean = -.20 if r > .93 and x < w/2-.24 else 0.; h_ = G.uniform(.19, .27); x += .055 if lean else 0; book(m, x+t/2, -d/2+.05+G.uniform(0, .02), z, t, .21, min(h_, top), k, lean); x += t+.002
-for name, w, seed in (('dres bookcase', 1.22, 11), ('dres narrow bookcase', .92, 23)): piece(name, 'bookcase', 'shelf', 'any', 'held bookcases are Nordic')(lambda m, w=w, seed=seed: bookcase(m, w, seed))
+                t = G.uniform(.032, .062); lean = -.20 if r > .90 and x < full_-.12 else 0.; h_ = G.uniform(.17, .29); x += .055 if lean else 0; book(m, x+t/2, -d/2+.05+G.uniform(0, .02), z, t, .21, min(h_, top), k, lean); x += t+.002
+CASES = {'dres bookcase': ('dres bookcase', 'dres bookcase b', 'dres bookcase c', 'dres bookcase d'), 'dres narrow bookcase': ('dres narrow bookcase', 'dres narrow bookcase b', 'dres narrow bookcase c')}          # the same case with other books: no two of a house are alike (furnishing.cases)
+for name, w, seed in ((n, w, s+7*i) for (_, N), w, s in zip(CASES.items(), (1.22, .92), (11, 23)) for i, n in enumerate(N)): piece(name, 'bookcase', 'shelf', 'any', 'held bookcases are Nordic')(lambda m, w=w, seed=seed: bookcase(m, w, seed))
 
 
 @piece('thorn map table', 'map table', 'table', 'any', USE)
@@ -1201,9 +1228,11 @@ def _(m):
     X = np.linspace(-w/2+.045, w/2-.045, 7)
     for k, (a, b) in enumerate(zip(X, X[1:])): wood(m, a+.002+.003*(k == 3), b-.002-.003*(k == 2), -d/2+.004, -d/2+.028, .115, h-.012, mat='boards', col=(.80, .90, .84, .92, .82, .88)[k], c=.003)
     for s in (-1, 1):
-        a, b = sorted((s*.02, s*(w/2-.05))); [(wood(m, a, b, -d/2-.014, -d/2+.004, z, z+.075, mat='boards', col=.70, c=.004), strap(m, *sorted((s*(w/2-.02), s*(w/2-.26))), -d/2-.019, -d/2-.013, z+.02, z+.055)) for z in (.30, 1.50)]
+        a, b = sorted((s*.02, s*(w/2-.05))); [(wood(m, a, b, -d/2-.014, -d/2+.004, z, z+.075, mat='boards', col=.70, c=.004), plate(m, [(0, -.028), (.26, -.020), (.31, -.034), (.355, 0), (.31, .034), (.26, .020), (0, .028)] if s < 0 else [(0, -.028), (0, .028), (-.26, .020), (-.31, .034), (-.355, 0), (-.31, -.034), (-.26, -.020)], (s*(w/2-.028), -d/2-.020, z+.0375), (1, 0, 0), (0, 0, 1), .010, 'bronze', .9, back=False), round_(m, (s*(w/2-.030), -d/2-.026, z-.02), (s*(w/2-.030), -d/2-.026, z+.095), .015, 8, 'bronze')) for z in (.30, 1.50)]
         n = math.atan2(1.12, s*(w/2-.11)); q = np.array([math.cos(n), math.sin(n)]); p = np.array([-q[1], q[0]])*.032; A, B = np.array([s*.045, .385]), np.array([s*(w/2-.08), 1.49]); plate(m, [tuple(A-p), tuple(B-p), tuple(B+p), tuple(A+p)] if s > 0 else [tuple(A+p), tuple(B+p), tuple(B-p), tuple(A-p)], (0, -d/2-.005, 0), (1, 0, 0), (0, 0, 1), .016, 'boards', .72)
-    wood(m, -.11, .11, -d/2-.030, -d/2-.014, .93, .975, mat='bronze', c=.003); plate(m, [(-.035, .03), (.035, .03), (.035, -.03), (0, -.055), (-.035, -.03)], (.0, -d/2-.036, .92), (1, 0, 0), (0, 0, 1), .014, 'bronze')
+    for s in (-1, 1): wood(m, *sorted((s*(w/2+.004), s*(w/2-.050))), -d/2-.012, -d/2+.03, .02, h-.004, mat='boards', col=.52)          # the frame stands proud of the doors, and is darker
+    wood(m, -w/2+.05, w/2-.05, -d/2-.012, -d/2+.03, .02, .112, mat='boards', col=.55); wood(m, -w/2+.05, w/2-.05, -d/2-.012, -d/2+.03, h-.07, h-.004, mat='boards', col=.55); round_(m, (.075, -d/2-.016, 1.02), (.075, -d/2-.050, 1.02), .010, 6, 'bronze'); round_(m, (-.075, -d/2-.016, 1.02), (-.075, -d/2-.050, 1.02), .010, 6, 'bronze'); [round_(m, (s*.075, -d/2-.046, 1.02), (s*.075, -d/2-.046, .90), .008, 6, 'bronze') for s in (-1, 1)]
+    wood(m, -.13, .13, -d/2-.030, -d/2-.014, .93, .975, mat='bronze', c=.003); plate(m, [(-.035, .03), (.035, .03), (.035, -.03), (0, -.055), (-.035, -.03)], (.0, -d/2-.036, .92), (1, 0, 0), (0, 0, 1), .014, 'bronze')
 @piece('thorn store rack', 'rough open shelf', 'shelf', 'any', FULL, tops=[(.20, .92, .28), (.82, .92, .28), (1.44, .92, .28)])
 def _(m):
     """Deep staging for a store: squared posts, a brace at each end, boards a sack can be dropped on."""

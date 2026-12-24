@@ -3,7 +3,7 @@
     python full.py                every interior: floor covered and walls used, with the middle and the barest tenth of its kind (kept in full.json)
     python full.py Canal05 ...    those, room by room
 
-Floor covered: the share of the floor under what stands on it (furniture, stores, built hearths, counters and altars; no rug, no hung thing, no loose goods).
+Floor covered: the share of the floor, stairwells left out, under what stands on it (furniture, stores, built hearths, counters and altars; no rug, no hung thing, no loose goods).
 Walls used: the share of the wall, doorways left out, with one of those things within a forearm of it. Skyrim's figures were counted on the other side with
 their own code, so the two are near and not the same to the point.
 """
@@ -21,8 +21,8 @@ from furnish import put as U
 # kind: (floor covered, barest tenth, walls used, barest tenth)
 MIDDLE = {'general store': (.20, .16, .62, .46), 'apothecary': (.23, .18, .60, .45), 'books and learning': (.12, .03, .43, .16), 'smith': (.21, .18, .64, .44), 'inn': (.25, .14, .61, .38), 'home': (.28, .19, .73, .55), 'rich house': (.21, .12, .54, .44), 'temple': (.16, .09, .55, .35), 'guard room': (.23, .17, .65, .53), 'hall': (.19, .09, .57, .29), 'store or works': (.24, .17, .59, .33), 'bunkhouse': (.24, .21, .66, .49)}
 # what each interior is now (USES.md); every other one is a home
-IS = {'general store': 'Canal08 Canal08Return1 Canal13 Canal17Stilt Canal19 Canal25 Canal26 Canal27 ConclaveOne HideStore MerchantHall NineReturn1 StoneMarket Votives MothArms Canal24Return1', 'apothecary': 'Canal10 ResinShop', 'books and learning': 'Canal02 Canal22 Canal22.1 Riana Riana.1 TollClerkReturn1 Canal04Return1.2', 'smith': 'WestForge',
-      'inn': 'DockTavern TearFactors Canal14', 'rich house': 'Canal04.1 Canal12 Canal12.1 Canal11 Cardruhn Cardruhn.1 Canal06 Vicecanons.1', 'temple': 'SaintRoris Nine', 'guard room': 'OldKeep MothBond MothCaptain Canal02Return1 Vicecanons Canal27.1', 'hall': 'ThornPalace TollClerk', 'store or works': 'Canal01 Canal03 Canal03Return1 Canal04 Canal04Return1 Canal04Return1.1 Canal13.1 Canal19.1 Canal20 Canal26.1 Canal28 GuildGranary Ulvarys SaltriceQueen Canal04Return1.3', 'bunkhouse': 'OldKeepReturn1 OldKeepReturn1.1 MothBarracks Canal01Return1 NineReturn1.1'}
+IS = {'general store': 'Canal08 Canal08Return1 Canal13 Canal17Stilt Canal19 Canal25 Canal26 ConclaveOne HideStore MerchantHall StoneMarket Votives MothArms Canal24Return1 Canal02Return1 Canal04Return1.1', 'apothecary': 'Canal10 ResinShop', 'books and learning': 'Canal02 Canal22 Canal22.1 Riana Riana.1 TollClerkReturn1', 'smith': 'WestForge',
+      'inn': 'DockTavern TearFactors Canal14 NineReturn1', 'rich house': 'Canal04.1 Canal12 Canal12.1 Canal11 Cardruhn Cardruhn.1 Canal06 Vicecanons.1', 'temple': 'SaintRoris Nine', 'guard room': 'OldKeep MothBond MothCaptain Vicecanons', 'hall': 'ThornPalace TollClerk', 'store or works': 'Canal01 Canal03 Canal03Return1 Canal04 Canal04Return1 Canal13.1 Canal19.1 Canal20 Canal26.1 Canal28 GuildGranary Ulvarys SaltriceQueen ResinShopReturn1 Canal25Return2', 'bunkhouse': 'OldKeepReturn1 OldKeepReturn1.1 MothBarracks Canal01Return1 NineReturn1.1 Canal27 Canal27.1'}
 KIND = {k: n for n, v in IS.items() for k in v.split()}
 def kind(k): return KIND.get(k, 'home')
 
@@ -37,16 +37,23 @@ def built(rec):
     return out
 
 
+def ground(r, world):
+    """The floor of a room that is there to stand on: neither the hole of a stairwell nor what lies under a flight."""
+    g = Polygon(r['outline']).buffer(0); x0, y0, x1, y1 = g.bounds; X, Y = np.meshgrid(np.arange(x0+.05, x1, .1), np.arange(y0+.05, y1, .1)); q = np.column_stack((X.ravel(), Y.ravel())); q = q[[g.buffer(-.1).contains(Point(p)) for p in q]]; z = r['floor']
+    at = lambda h: world.inside(np.column_stack((q, np.full(len(q), z+h)))); hole = ~(at(-.04) | at(-.1)); gone = union_all([box(x-.0505, y-.0505, x+.0505, y+.0505) for x, y in q[hole]]).buffer(-.12).buffer(.12) if hole.any() else Polygon()          # a joint between two boards is no hole
+    return g.difference(gone)
+
+
 def walls(rec, world):
-    """{room: [(point, a hand's breadth in front of it, how much wall it stands for)]}, doorways and ways through left out."""
+    """{room: [(point, a hand's breadth in front of it, how much wall it stands for)]}, doorways, ways through and what stands over a stairwell left out."""
     out = {}
     for r in rec['rooms']:
-        O = np.array(r['outline'], float); z = r['floor']; L_ = []; s = 1 if Polygon(O).exterior.is_ccw else -1
+        O = np.array(r['outline'], float); z = r['floor']; L_ = []; G = ground(r, world).buffer(.02); prep(G); s = 1 if Polygon(O).exterior.is_ccw else -1
         for a, b in zip(O, np.roll(O, -1, 0)):
             L = np.hypot(*(b-a)); n = max(1, round(L/.1)); d = (b-a)/max(L, 1e-9); o = np.array([d[1], -d[0]])*s
             for i in range(n):
                 p = a+(b-a)*(i+.5)/n; q = p+o*.06
-                if world.inside(np.array([[*(p+o*e), z+h] for h in (.5, 1.1) for e in (.03, .08, .15)])).any(): L_.append((Point(p-o*.12), L/n))
+                if world.inside(np.array([[*(p+o*e), z+h] for h in (.5, 1.1) for e in (.03, .08, .15)])).any() and G.contains(Point(p-o*.3)): L_.append((Point(p-o*.12), L/n))
         out[r['id']] = L_
     return out
 
@@ -55,7 +62,7 @@ def rooms(rec, world, stands, W=None):
     """{room: (floor, covered, wall, used)} in metres, from the plans that stand: [(plan, foot)]."""
     out = {}; B = built(rec); W = W or walls(rec, world)
     for r in rec['rooms']:
-        g = Polygon(r['outline']).buffer(0); z = r['floor']; here = [p for p, f in stands if abs(f-z) < .7 and p.intersects(g)]+[p for n, p, f in B if n == r['id']]; u = union_all(here) if here else Polygon(); near = u.buffer(.22); prep(near)
+        g = ground(r, world); z = r['floor']; here = [p for p, f in stands if abs(f-z) < .7 and p.intersects(g)]+[p for n, p, f in B if n == r['id']]; u = union_all(here) if here else Polygon(); near = u.buffer(.22); prep(near)
         out[r['id'].split('.', 1)[1]] = (g.area, u.intersection(g).area, sum(l for _, l in W[r['id']]), sum(l for p, l in W[r['id']] if near.intersects(p)))
     return out
 

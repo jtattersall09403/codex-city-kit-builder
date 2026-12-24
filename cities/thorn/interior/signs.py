@@ -3,27 +3,35 @@ The ideas are from research/Physical/wall-use-20261221; what is built is only wh
 import math
 import numpy as np
 from shells import T, outline, path, TILE
-from lite.mesh import Mesh, Face
+from lite.mesh import Mesh, Face, normal
 from lite.parts import band
 from fittings import B, front, body, tone, STONE
 
 W_ = lambda q: 'beam' if q not in STONE else 'dressed'
 
 
-def discs(st, w, z=1.25, r=.17, two=False):
+BOSS = ((1., 0., .62), (1., .040, .80), (.93, .050, 1.), (.80, .050, 1.), (.74, .024, .66), (.60, .022, .80), (.52, .036, .95), (.30, .058, 1.), (0., .066, 1.04))          # how far out, how proud, how light: a rim, a sunk ring, a boss
+def carved(m, x, z, r, col=1., n=16):
+    """One round stone cut in the wall: a flat rim with a rounded arris, a sunk ring and a boss that swells to its middle. Its stone is the plain strip bent round."""
+    a = np.linspace(0, math.tau, n+1); v0, v1 = T('plain'); s = np.r_[0, np.cumsum([math.hypot((p[0]-q[0])*r, p[1]-q[1]) for p, q in zip(BOSS, BOSS[1:])])]; s = v0+(v1-v0)*(.08+.84*s/s[-1]); P = np.array([[(x-r*k*math.cos(t), d, z+r*k*math.sin(t)) for t in a] for k, d, _ in BOSS]); U = np.array([[(x*.37+z*.21+t*r/4*.8, v) for t in a] for v in s])
+    m.grid('trim', P, U, np.repeat([col*c for *_, c in BOSS], n+1)[:, None]*np.ones(3), True, normal([P[2, 0], P[2, 1], P[3, 1]])[1] < 0)
+
+
+def discs(st, w, z=1.9, r=.17, two=False):
     """A row of flush stone discs."""
     m = Mesh(); n = max(3, round(w/.46))
     for row in range(2 if two else 1):
         for x in (np.arange(n-row)-(n-1-row)/2)*w/n:
-            a = np.linspace(0, math.tau, 13)[:-1]; P = np.column_stack((x-r*np.cos(a), np.full(12, .035), z+row*.42+r*np.sin(a))); m.poly('dressed', P, np.column_stack((x+r*np.cos(a), z+r*np.sin(a)))/4, .9 if row else 1.); L = r*math.tau/12
-            for i in range(12): j = (i+1) % 12; p, q = P[i], P[j]; m.quad('trim', [p[0], 0, p[2]], [q[0], 0, q[2]], q, p, [(i*L/4, T('gilt')[0]), ((i+1)*L/4, T('gilt')[0]), ((i+1)*L/4, T('gilt')[1]), (i*L/4, T('gilt')[1])], .8)
+            carved(m, x, z+row*.42, r, .93 if row else 1.)
     return m
 
 
 def wave(st, w, z=1.45, rows=2):
     """A shallow carved wave."""
-    m = Mesh(); s = np.linspace(-w/2, w/2, max(9, round(w/.16)))
-    for k in range(rows): path(m, 'dressed', np.column_stack((s, np.full(len(s), .012), z+k*.2+.075*np.sin(s*math.tau/.95+k*1.3))), .055, .035, col=1.-.12*k, normal=(0, 1, 0))
+    m = Mesh(); s = np.linspace(-w/2, w/2, max(13, round(w/.10)))
+    for k in range(rows):          # each wave is cut in two steps, a broad low one with a narrow ridge on it, between two plain fillets
+        P = np.column_stack((s, np.full(len(s), .004), z+k*.2+.065*np.sin(s*math.tau/.95+k*1.3))); path(m, 'trim', P, .085, .022, T('plain'), .86-.05*k, normal=(0, 1, 0)); path(m, 'trim', P+[0, .018, 0], .036, .022, T('plain'), 1., normal=(0, 1, 0))
+    for y in (z-.15, z+(rows-1)*.2+.15): path(m, 'trim', [[-w/2, .004, y], [w/2, .004, y]], .05, .030, T('plain'), .96, normal=(0, 1, 0))
     return m
 
 
