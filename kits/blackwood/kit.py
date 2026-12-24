@@ -139,6 +139,11 @@ def tower(f,roof=True,*,design=None):
     cut('freestone',x,-2.65,9.921,.505,.52,.252,**({} if f.lean else dict(b=.02)))
     if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,4,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
    for k in range(12):
+    if f.lean:
+     # A corner stone shows two faces, the sides that stand proud of the wall and, on the long ones, its bed.
+     h=.31+.08*(k%2);a,b,p,q,l,t=2.274-h,2.274+h,-2.606,-1.996,1.53+k*.63,2.15+k*.63;s=(f.r.random(),f.r.random())
+     for r in ([(a,p,l),(b,p,l),(b,p,t),(a,p,t)],[(b,p,l),(b,q,l),(b,q,t),(b,p,t)],[(a,-2.5,l),(a,p,l),(a,p,t),(a,-2.5,t)],[(b,q,l),(2.5,q,l),(2.5,q,t),(b,q,t)])+(([(a,-2.5,l),(b,-2.5,l),(b,p,l),(a,p,l)],) if k%2 else ()):f.face('freestone',r,s)
+     continue
     B('freestone',2.274,-2.301,1.84+k*.63,.62+.16*(k%2),.61,.619,.024)
    for x in ((-1.2,1.2) if j%2==0 else ()):
     for z in (4.44,7.28):

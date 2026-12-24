@@ -121,12 +121,19 @@ One reader with no brief looked at fifteen street pictures of the city. It reads
 
 ## 24 December, afternoon: the heaviest view, from the south field
 
-The view from (37.5, -117) looking north, counted in my own export before the lead's cut: 2.89 million triangles, now 2.57 million.
+The lead measured 1.78 million triangles there after the cut, on `916f0bd`; the limit is 1.6. In my export the whole city went from 4.01 to 3.61 million. Only the lead's own count can say what that is after the cut.
 
+- **Wall turrets:** 7,959 to 6,581 each. Tiles, ridges and corner stones fourteen metres up are cut simpler.
+- **Reed huts:** 10,144 to about 8,400. The cords on the roof have three sides.
+- **Reed cabin:** 24,016 to about 9,700. Each bunch of reeds is one five-sided sheaf with a pointed end.
+- **Overgrown footway:** 20,485 to about 12,500. The moss between the stones has fewer strips.
 - **Doorways:** the wall around a door is cut as the wall beside it is. The door, its frame, its place and its turn are as they were (`Fabric.AROUND`).
-- **Backs inside the stone:** a triangle that lies wholly inside one of a piece's own solid blocks is dropped (`Fabric.unseen`). Nobody can see it.
+- **Backs inside the stone:** a triangle that lies wholly inside one of a piece's own solid blocks is dropped (`Fabric.unseen`).
 - **Sills, steps and corbels:** the long edges are cut, because they catch the light. The ends are square.
-- **Drains and covers:** a third to a half of what they were. The castings have fewer sides and the pins are four faces to a point.
-- **Eaves and ridges of houses:** cut like the roofs ten metres up. They are never under five metres.
-- **Also cut:** the lamps' small stays, the pins on the shutters, the balusters' hidden ends, the gallery's pierced boards, ivy stems, the moss between the paving stones.
-- **Undone, because it looked worse:** the iron scroll of the wall lamp showed corners with fewer sides.
+- **Drains, covers, spout pipes, lamps, eaves of houses, balusters, shutter pins, ivy stems:** each cut by its own maker.
+
+**Cured on the way**
+- The raised portcullis lost its cross bars: the gate's wall is raised after it is made, and its solid blocks were not. They are raised with it now, and a test holds it (`tests/test_lean.py`). 2,123 blocks in 354 kinds were then checked against the faces they stand for.
+- The iron scroll of the wall lamp showed corners with fewer sides. It has its sides back.
+
+**Checks:** the walked checks find nothing over 4,346 things. The full tests: 1,465 pass, and the four that fail are the four that fail on `main`. No door leaf, casement, hatch or gate model changed.

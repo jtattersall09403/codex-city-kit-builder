@@ -41,7 +41,7 @@ def mount(f):
 
 def _eye(f,top):
     r=(top-.316+.011)*.5
-    n,segs=(8,3) if f.lod else (10,4) if f.lean else (16,5)
+    n,segs=(8,3) if f.lod else (8,3) if f.lean else (16,5)
     rows=[]
     for j in range(n):
         a=tau*j/n
@@ -91,8 +91,8 @@ def lantern(f,wall,eye):
         # The hood, the cup, the drip and the pan below: every shape that shows against the light, none of the pins, seams and small stays.
         fold(f,'iron',[(-.219,.138),(-.202,.158),(-.182,.165),(-.147,.149)])
         fold(f,'iron',[(.143,.176),(.206,.218),(.248,.123),(.3,.06),(.343,.045)])
-        fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.263,.03),(-.256,.049),(-.24,.073),(-.215,.072)],8)
-        fold(f,'bronze',[(.329,.05),(.336,.076),(.345,.043)],8)
+        fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.263,.03),(-.256,.049),(-.24,.073),(-.215,.072)],6)
+        fold(f,'bronze',[(.329,.05),(.336,.076),(.345,.043)],6)
         f.loft('bronze',[[(x*r,y*r,z) for x,y in ((cos(tau*j/6),sin(tau*j/6)) for j in range(6))] for z,r in ((.139,.163),(.184,.216))],cap=False)
     else:
         fold(f,'iron',[(-.219,.138),(-.214,.154),(-.202,.154),(-.19,.165),(-.179,.165),(-.173,.153),(-.147,.149)])

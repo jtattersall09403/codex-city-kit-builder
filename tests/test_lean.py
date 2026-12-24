@@ -46,4 +46,19 @@ class Lean(unittest.TestCase):
         self.assertTrue(f('Belvedere'))
 
 
+class Unseen(unittest.TestCase):
+    """What is dropped lies wholly inside one solid block, also after a wall has been raised."""
+    @staticmethod
+    def packed(f): return {m: np.concatenate([np.pad(np.asarray(p, float)[[0, i, i+1]], ((0, 0), (0, 5))) for p, *_ in rows for i in range(1, len(p)-1)]) for m, rows in f.faces.items()}
+
+    def test_only_the_buried_pin_goes(self):
+        f = cut(); f.box('oldstone', 0, 0, 1, 2, 2, 2, .01); f.box('iron', 0, 0, 1, .2, .2, .2); f.box('bronze', 0, -1, 1, .2, .4, .2)
+        out = f.unseen(self.packed(f)); self.assertNotIn('iron', out); self.assertIn('oldstone', out); self.assertGreaterEqual(len(out['bronze'])//3, 10)
+
+    def test_a_gate_keeps_its_bars_when_its_wall_is_raised(self):
+        from base_stock import fit_defences
+        f = cut('Throat'); f.box('oldstone', 0, 0, 8.3, 5.2, 2, 2, .01); f.box('iron', 0, -.5, 4.9, 4.4, .1, .08)
+        fit_defences('Throat', f); self.assertEqual(len(f.unseen(self.packed(f)).get('iron', ()))//3, 12)
+
+
 if __name__ == '__main__': unittest.main()

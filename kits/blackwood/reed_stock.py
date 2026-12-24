@@ -9,6 +9,15 @@ def sheaf(f, a, b, width):
     p, span, axes = f._beam_frame(a, b)
     phase = 14.21*p[0] - 8.671*p[1] + 19.18*p[2]
     r = width*.5
+    if f.lean:
+        # One of a row of bunches: five sides, a cut end drawn to a point, the head under the mat.
+        with f.at(*p, axes=axes):
+            ring = lambda q, h: [(q*cos(k*tau/5+phase), .8*q*sin(k*tau/5+phase), h+.3*r*sin(2*k+phase)*(h == 0)) for k in range(5)]
+            low, high = ring(1.08*r, 0.), ring(r, span)
+            rolled_normals(f, 'rush', [low, high])
+            f.loft('rush', [low, high], (phase*.747 % 1, phase*.113 % 1), cap=False)
+            f.face('rush', low[::-1])
+        return
     rows = []
     count = 9
     # Fan out across the weather face, then draw the stalks back into
@@ -60,6 +69,11 @@ def splint(f, material, a, b, width):
     p, span, axes = f._beam_frame(a, b)
     r = width*.5
     phase = 6.32*p[0] - 9.2*p[1] + 15.3*p[2]
+    if f.lean:
+        with f.at(*p, axes=axes):
+            tri = [(r*cos(k*tau/3+phase), r*sin(k*tau/3+phase)) for k in range(3)]
+            f.loft(material, [[(x, y, r*(x+y)/r) for x, y in tri], [(x, y, span) for x, y in tri]], (phase % 1, .331*phase % 1), cap=False)
+        return
     # The culm breaks diagonally. Preserve its broad flats at the
     # tucked end and the full centreline reach of the exposed fibre.
     with f.at(*p, axes=axes):

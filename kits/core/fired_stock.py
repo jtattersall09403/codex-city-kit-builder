@@ -20,9 +20,8 @@ def vessel(f,x,y,profile,bore,*,m='fired'):
     hi,ri=profile[-1]
     if getattr(f,'lean',False):
         # The outside, the rim, and a dark throat a hand deep. Nobody sees further down a pipe.
-        from fabric import lean_profile
-        u,v,w=f.org+f.R@[x,y,lo];p=11.2*u+3.45*v+6.32*w;ring=lambda r,z:[(x+r*cos(pi/2+j*tau/8),y+r*sin(pi/2+j*tau/8),z) for j in range(8)]
-        out=[ring(r,z) for z,r in lean_profile(profile,.012)];down=max(lo+.01,hi-.12)
+        u,v,w=f.org+f.R@[x,y,lo];p=11.2*u+3.45*v+6.32*w;ring=lambda r,z:[(x+r*cos(pi/2+j*tau/7),y+r*sin(pi/2+j*tau/7),z) for j in range(7)]
+        out=[ring(r,z) for z,r in profile];down=max(lo+.01,hi-.12)
         f.loft(m,out+[ring(bore,hi)],(.53+.41*cos(p),.51+.36*sin(p)),cap=False)
         f.loft('smoked',[ring(bore,hi),ring(bore,down)],cap=False,wrap=False);f.face('smoked',ring(bore,down));return
     shape=list(profile)
@@ -66,7 +65,8 @@ def stack(f,x,y,z,sections=5):
         stations=[(0,.1),(.563,.104),(.569,.13),(.642,.13),(.65,.121)]      # a straight barrel in a plain collar
         if i+1<sections:stations.extend([(.666,.12),(.672,.114),(.675,.1)])
         else:stations.append((.68,.12))
-        if f.lod:stations=[stations[0],(.565,.13),(.645,.13)]+([(.68,.12)] if i+1==sections else [])
+        if getattr(f,'lean',False):stations=[(0,.1),(.565,.103),(.6,.131)]+([(.655,.128)] if i+1<sections else [(.68,.12)])
+        elif f.lod:stations=[stations[0],(.565,.13),(.645,.13)]+([(.68,.12)] if i+1==sections else [])
         path.extend((z+i*.68+h,r) for h,r in stations)
     vessel(f,x,y,path,.076)
 

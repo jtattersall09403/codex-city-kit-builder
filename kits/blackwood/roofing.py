@@ -280,7 +280,7 @@ def tile_sheet(f,corners,at,foot=None):
     foot is the height of the board the lowest edge stands over: the mouths of the covers there are closed down to the pans."""
     # Two roofs of one house never show the same tiles side by side.
     n=sum(map(ord,f.key))+7*len(f.faces['rooftile']);a,b=n*5%LANES,n*7%COURSES;corners=[tuple(map(float,c)) for c in corners]
-    us=[at(c)[0] for c in corners];low=min(at(c)[1] for c in corners);line=[(k+u,h) for k in range(int(min(us))-1,int(max(us))+2) for u,h in RIPPLE]
+    us=[at(c)[0] for c in corners];low=min(at(c)[1] for c in corners);line=[(k+u,h) for k in range(int(min(us))-1,int(max(us))+2) for u,h in (RIPPLE if f.org[2]<14 else ((0.,0.),(.5,.066)))]          # fourteen metres up, a cover is one fold
     for (u,h),(w,g) in zip(line,line[1:]):
         p=_cut(corners,at,u,1);p=_cut(p,at,w,-1) if len(p)>2 else p
         if len(p)<3:continue
@@ -296,7 +296,7 @@ def eave_cover(f,x,a,b,base,r,mat):
     """A cover of the first course: a thick mouth, the bore dark. Its head sinks under the sheet."""
     high=f.org[2]>9 or f.plain_above is not None
     # The roofs of houses are never under five metres up.
-    n=4 if high or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
+    n=3 if f.org[2]>14 else 4 if high or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
     arc=lambda r,y,z:[(x+r*cos(q),y+lean*cos(q),z+r*sin(q)) for q in t]
     out,bore,head=arc(r,a,base),arc(r-thick,a+.002,base),arc(r*.86,b,base-.034);u=[r*q for q in t]
     for j in range(n):
@@ -401,7 +401,7 @@ def _crest(f,length,distant='clay'):
             rolled_normals(f,m,[p,q])
             for j in range(k+2):
                 f.face(m,[p[j],p[j+1],q[j+1],q[j]],s,[(u[j],0),(u[j+1],0),(u[j+1],b-a),(u[j],b-a)])
-                if k==5 or 0<j<k+1:f.face(m,[p[j+1],p[j],e[j],e[j+1]],s)
+                if k==5 or 0<j<k+1 and f.org[2]<14:f.face(m,[p[j+1],p[j],e[j],e[j+1]],s)
             if i==0:f.face('smoked',e[::-1])
             if i==n-1:f.face(m,q)
             continue

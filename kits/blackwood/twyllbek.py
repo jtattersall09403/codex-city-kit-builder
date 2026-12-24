@@ -159,8 +159,9 @@ def seam(f,x,y,z,along,spread,rng,*,seat=0):
   # Bury both terminal roots in the flag shoulders, beneath the open joint.
   heel=max(r,seat) if i in (0,n) else r
   line=[(u,v-heel,-.034+z),(u,v-r*.61,z+.002),(u,v,z+h),(u,v+r*.48,z+.004),(u,v+heel*.897,z-.034)]
+  if f.lean:line=line[1:4]
   if prev:
-   for k in range(4):f.face('moss' if k==1 and i%3 else 'leaf',[prev[k],line[k],line[k+1],prev[k+1]])
+   for k in range(len(line)-1):f.face('moss' if k==1 and i%3 else 'leaf',[prev[k],line[k],line[k+1],prev[k+1]])
   if i in (0,n):
    # Fan the narrow ends from a shoulder so the root edge stays unbroken.
    cap=line[1:]+line[:1]
