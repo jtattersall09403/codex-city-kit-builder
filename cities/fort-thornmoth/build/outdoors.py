@@ -34,7 +34,7 @@ def solids(p, box):
 def write(p, spots):
     from furnish.check import write_solids
     from furnish.put import table
-    from export import ANCHOR, world
+    from records import ANCHOR, world
     digest = table()['digest']; shutil.rmtree(OUT, ignore_errors=True); n = Counter(); T = np.concatenate([faces.world(p.pieces, p.refs, ('water',))[0], hill.landmesh().merged()['land'][0]])
     for k, (g, lv, use, why, holder, ways, free, about) in yard.SPACES.items():
         h = (lambda x, y: lv) if lv is not None else (lambda x, y: float(hill.height(x, y))+.02); m = np.array(g.centroid.coords[0]); c = np.array([*m, h(*m)]).round(2); rel = lambda q: [round(float(v), 3) for v in np.asarray(q, float)-c]; face = lambda a: round((a+math.pi) % math.tau, 4); res, things, people, use_ = [], [], [], Counter()

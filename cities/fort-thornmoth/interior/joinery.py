@@ -38,6 +38,12 @@ def bedding(m, w, L, z, col=GREEN, seed=0, turned=.35, pillow=True):
     if pillow: x = np.linspace(-w*.36, w*.36, 7); y = np.linspace(L/2-.40, L/2-.05, 5); X, Y = np.meshgrid(x, y); q = np.clip(1-(X/(w*.37))**4, 0, 1)*np.clip(1-((Y-L/2+.225)/.19)**4, 0, 1); cloth(m, X, Y, z+.10+.11*q**.6-.03*np.exp(-((X/.13)**2+((Y-L/2+.23)/.09)**2)), BONE)
 
 
+def cordpost(m, x, y, z, h, q=.0095, k=4):
+    """Cord wound tight round a squared post, turn on turn, its end tucked down."""
+    e = h+q*.75; c = h*.62; ring = [(e, -c), (e, c), (c, e), (-c, e), (-e, c), (-e, -c), (-c, -e), (c, -e)]; n = 8*k
+    craft.rope(m, [V3(x+ring[i % 8][0], y+ring[i % 8][1], z+(i/8-k/2)*q*2) for i in range(n+1)]+[V3(x+e+.006, y, z-.02), V3(x+e+.004, y+.01, z-.075)], q, ROPE, sides=5, tail=True)
+
+
 def bunk(col=GREEN, seed=0, w=.92, L=2.10, head=.98):
     """A Legion bunk cut down to one tier: squared posts, wedged rails, slats, and reed laced where the headboard went."""
     m = Mesh(); x, y = w/2-.045, L/2-.045
@@ -47,7 +53,7 @@ def bunk(col=GREEN, seed=0, w=.92, L=2.10, head=.98):
     for s, h, t in ((1, .33, .15), (-1, .33, .15), (1, head-.12, .09)): bar(m, (-x, s*y, h), (x, s*y, h), .05, t, .9)
     for i in range(7): bar(m, (-x, -y+.2+i*(2*y-.4)/6, .40), (x, -y+.2+i*(2*y-.4)/6, .40), .09, .022, .75, 'board1', 0)
     q0, q1 = REED.v('mat', .97), REED.v('mat', .03); twoface(m, [V3(-x+.03, y-.01, .46), V3(x-.03, y-.01, .46), V3(x-.03, y-.01, head-.14), V3(-x+.03, y-.01, head-.14)], [(seed*.3, q0), (seed*.3+w/2, q0), (seed*.3+w/2, q1), (seed*.3, q1)], .95)
-    for sx in (-1, 1): bind(m, V3(sx*x, y, head-.12), (0, 0, 1), .10, 4, .010); bind(m, V3(sx*x*.4, y, head-.12), (1, 0, 0), .10, 3, .010)
+    for sx in (-1, 1): cordpost(m, sx*x, y, head-.12, .0425); bind(m, V3(sx*x*.4, y, head-.12), (1, 0, 0), .10, 3, .010)
     bedding(m, w-.10, L-.14, .40, col, seed); m.solid((0, 0, .28), (w, L, .56)); m.solid((0, y, .5), (w, .1, 1.)); return m
 
 
@@ -168,11 +174,11 @@ STEEL = np.array([1.25, 1.50, 1.95])          # a kept blade beside the old iron
 def blade(m, p, L=.62, col=1.5, tilt=0.):
     """A Legion short sword, point down, from its guard p."""
     col = STEEL*col
-    x, y, z = p; t = math.tan(tilt); d = V3(t, 0, -1); d /= np.linalg.norm(d); s = V3(d[2], 0, -d[0]); f = V3(0, -1, 0); W = [(0, .026), (.30, .023), (.55, .026), (.80, .022), (1., .002)]          # waisted, a ridge down the middle
+    x, y, z = p; t = math.tan(tilt); d = V3(t, 0, -1); d /= np.linalg.norm(d); s = V3(d[2], 0, -d[0]); f = V3(0, -1, 0); W = [(0, .030), (.30, .026), (.55, .030), (.80, .025), (1., .002)]          # waisted, a ridge down the middle
     for sg in (-1, 1):
         for fc in (-1, 1):
-            for (h0, w0), (h1, w1) in zip(W, W[1:]): a, b, c, e = (V3(x, y, z)+d*L*h+s*sg*w*k+f*fc*.006*(1-k) for h, w, k in ((h0, w0, 1), (h1, w1, 1), (h1, w1, 0), (h0, w0, 0))); q = [a, b, c, e]; q = q if np.cross(q[1]-q[0], q[2]-q[1])@f*fc > 0 else q[::-1]; m.quad('metal', *q, [(.05, .30), (.05, .36), (.09, .36), (.09, .30)], np.clip(col*(2.1 if sg*fc > 0 else 1.35), 0, 3))
-    iron(m, V3(x, y, z)-s*.062, V3(x, y, z)+s*.062, .024, .022, STEEL*.62, 1); g0 = V3(x, y, z)-d*.012; tube(m, [g0-d*k for k in (0, .03, .055, .08, .105)], [.013, .016, .0125, .016, .013], 'spar', 'edge', 6, np.array([.34, .24, .18])); tube(m, [g0-d*k for k in (.103, .112, .128, .140)], [.010, .022, .021, .004], 'spar', 'edge', 7, np.array([.95, .88, .72]))          # a waisted grip and a knob of bone
+            for (h0, w0), (h1, w1), (k1, k0, br) in ((p_, q_, k_) for p_, q_ in zip(W, W[1:]) for k_ in ((1, .62, 2.), (.62, 0, .62))): a, b, c, e = (V3(x, y, z)+d*L*h+s*sg*w*k+f*fc*.006*(1-k) for h, w, k in ((h0, w0, k1), (h1, w1, k1), (h1, w1, k0), (h0, w0, k0))); q = [a, b, c, e]; q = q if np.cross(q[1]-q[0], q[2]-q[1])@f*fc > 0 else q[::-1]; m.quad('metal', *q, [(.05, .30), (.05, .36), (.09, .36), (.09, .30)], np.clip(col*br*(1.7 if sg*fc > 0 else 1.25), 0, 3))
+    iron(m, V3(x, y, z)-s*.062, V3(x, y, z)+s*.062, .024, .022, STEEL*.62, 1); g0 = V3(x, y, z)-d*.012; tube(m, [g0-d*k for k in (0, .03, .055, .08, .105)], [.013, .016, .0125, .016, .013], 'spar', 'edge', 6, np.array([.95, .52, .30])); tube(m, [g0-d*k for k in (.103, .112, .128, .140)], [.010, .022, .021, .004], 'spar', 'edge', 7, np.array([.95, .88, .72]))          # a waisted grip and a knob of bone
 
 
 def swordrack_(L=1.75, n=9, gaps=(3,), h=1.92, seed=0):
@@ -181,7 +187,7 @@ def swordrack_(L=1.75, n=9, gaps=(3,), h=1.92, seed=0):
     for sx in (-1, 0, 1): bar(m, (sx*(L/2-.05), .08, 0), (sx*(L/2-.05), .08, h), .09, .08, .85, seed=sx+2)
     for sx in (-1, 1): bar(m, (sx*(L/2-.05), -.12, .03), (sx*(L/2-.05), .14, .03), .10, .06, .8)
     k = 14
-    for i in range(k): x = -L/2+.06+(L-.12)*(i+.5)/k; bar(m, (x, .115, .12), (x, .115, h-.08), (L-.12)/k-.008, .02, .52+.2*((i*5) % 4)/4, BOARDS[i % 4], .003, up=(0, 1, 0))
+    for i in range(k): x = -L/2+.06+(L-.12)*(i+.5)/k; bar(m, (x, .115, .12), (x, .115, h-.08), (L-.12)/k-.008, .02, .40+.16*((i*5) % 4)/4, BOARDS[i % 4], .003, up=(0, 1, 0))
     for r, z in enumerate((h-.24, h-1.06)):
         bar(m, (-L/2, .01, z-.03), (L/2, .01, z-.03), .10, .05, 1., 'beam1'); bar(m, (-L/2, .03, z-.56), (L/2, .03, z-.56), .06, .045, .9)
         for i in range(n):
@@ -250,8 +256,12 @@ def hanging_(w=1.3, h=1.7, col=GREEN, seed=0, n=2):
 def post_():
     """A straw man on a post: a sack of reed lashed round a pole, a crossbar, an old shield tied on, cut to pieces."""
     m = Mesh(); trunk(m, V3(0, 0, 0), V3(0, 0, 1.95), .055, .05, .9, 7); [bar(m, (s*.42, 0, .04), (0, 0, .42), .07, .06, .8) for s in (-1, 1)]; [bar(m, (0, s*.30, .04), (0, 0, .40), .06, .05, .8) for s in (-1, 1)]; bar(m, (-.38, 0, 1.40), (.38, 0, 1.40), .06, .06, .9)
-    H = [(.70, .10), (.78, .17), (1.0, .20), (1.25, .215), (1.42, .19), (1.52, .10)]; tube(m, [V3(0, 0, z) for z, _ in H], [r for _, r in H], row='thatch', n=9, col=1.05, vary=.10, gen=np.random.default_rng(4)); [bind(m, V3(0, 0, z), (0, 0, 1), 2*r*.96, 5, .014) for z, r in ((.80, .19), (1.12, .22), (1.46, .16))]; tube(m, [V3(0, 0, z) for z in (1.56, 1.64, 1.76, 1.88, 1.94)], [.07, .12, .13, .10, .03], row='thatch', n=8, col=1., vary=.08, gen=np.random.default_rng(6)); bind(m, V3(0, 0, 1.58), (0, 0, 1), .15, 4, .012)
-    for s in (-1, 1): tube(m, [V3(s*.14, 0, 1.40), V3(s*.30, 0, 1.40), V3(s*.42, 0, 1.38)], [.075, .07, .085], row='thatch', n=7, col=.95); bind(m, V3(s*.33, 0, 1.40), (1, 0, 0), .15, 4, .012)
+    def lash(o, ax, r, k=3, q=.011):          # real turns of cord round the straw
+        ax = V3(*ax); x = V3(1, 0, 0) if abs(ax[0]) < .9 else V3(0, 0, 1); y = np.cross(ax, x); T = np.linspace(0, math.tau*k, 12*k+1); craft.rope(m, [V3(*o)+ax*(i/len(T)-.5)*k*q*2.1+x*r*math.cos(t)+y*r*math.sin(t) for i, t in enumerate(T)], q, ROPE, sides=4, tail=False)
+    H = [(.66, .05), (.70, .15), (.76, .195), (.84, .165), (.94, .215), (1.04, .228), (1.12, .195), (1.22, .232), (1.34, .225), (1.44, .165), (1.52, .10)]; tube(m, [V3(.012*math.sin(9*z), .010*math.cos(7*z), z) for z, _ in H], [r for _, r in H], row='thatch', n=15, col=1.0, vary=.07, gen=np.random.default_rng(4)); [lash((0, 0, z), (0, 0, 1), r) for z, r in ((.84, .172), (1.12, .202), (1.455, .155))]
+    tube(m, [V3(0, 0, z) for z in (1.54, 1.58, 1.65, 1.74, 1.83, 1.90, 1.95)], [.075, .085, .125, .138, .125, .085, .02], row='thatch', n=13, col=.95, vary=.06, gen=np.random.default_rng(6)); lash((0, 0, 1.565), (0, 0, 1), .086); g = np.random.default_rng(12)
+    for s in (-1, 1): tube(m, [V3(s*.12, 0, 1.40), V3(s*.22, 0, 1.40), V3(s*.31, 0, 1.40), V3(s*.35, 0, 1.40), V3(s*.45, 0, 1.38)], [.085, .080, .070, .060, .085], row='thatch', n=11, col=.95, vary=.08, gen=g); lash((s*.345, 0, 1.40), (1, 0, 0), .064, 2)
+    for i in range(34): a = g.uniform(0, math.tau); z, r = ((.70, .16), (1.13, .20), (1.46, .15), (1.0, .215))[i % 4]; p = V3(r*math.cos(a), r*math.sin(a), z); tube(m, [p*V3(.9, .9, 1), p+V3(.04*math.cos(a), .04*math.sin(a), -.03), p+V3(.06*math.cos(a+.4), .06*math.sin(a+.4), -g.uniform(.07, .15))], [.006, .005, .002], row='thatch', n=3, col=1.1)          # what the blades have pulled out
     shield(m, (-.26, -.14, 1.18), .28, RUST*.7); m.solid((0, 0, 1.), (.7, .4, 2.)); return m
 
 
@@ -289,21 +299,36 @@ def helmet(m, c, col=np.array([1.05, 1.2, 1.45])):
     craft.member(m, c+V3(0, -.115, .20), c+V3(0, .115, .20), .02, .035, IRON, 'bar', col=1.2); return m
 
 
-def crate_(seed=0, lid=True): return wares.crate(.78, .52, .46, None, seed)
+def crate_(seed=0, lid=True):
+    """A Legion crate: battens nailed over the lid and down the front, rope handles at the ends."""
+    m = wares.crate(.78, .52, .46, None, seed)
+    for x in (-.25, .25): bar(m, (x, -.285, .485), (x, .285, .485), .075, .022, .8, 'board1', .004); [bar(m, (x, s*.282, .03), (x, s*.282, .474), .075, .022, .75, 'board1', .004, up=(0, s, 0)) for s in (-1, 1)]; [nail(m, (x+dx, y, .496), (0, 0, 1), .008) for y in (-.22, 0, .22) for dx in (-.02, .02)]; [nail(m, (x+dx, -.293, z), (0, -1, 0), .008) for z in (.09, .24, .40) for dx in (-.02, .02)]
+    for s in (-1, 1): craft.rope(m, [V3(s*.395, y, .33+z) for y, z in ((-.10, 0), (-.085, -.05), (0, -.075), (.085, -.05), (.10, 0))], .012, ROPE, sides=5, tail=False)
+    return m
+
+
+def coil_(r=.17, n=4, seed=0):
+    """A coil of rope laid turn on turn, its end dropped over the side and lying on what it stands on."""
+    m = Mesh(); q = .0155; g = np.random.default_rng(seed); P = []; k = 13; o = V3(0, 0, 0)
+    for i in range(n*k*2+1): t = i/k; ring = min(int(t), 2*n-1); lay = ring//2; e = r-(2*q if ring % 2 else 0)-.004*lay; w = .004*math.sin(3*t*6.28+ring); P.append(V3((e+w)*math.cos(t*math.tau), (e+w)*math.sin(t*math.tau), q+lay*1.85*q+.002*math.sin(5*t)))
+    craft.rope(m, P, q, ROPE, sides=5, tail=True); z = q+(n-1)*1.85*q
+    craft.rope(m, [V3(-r*.6, -r*.72, z+1.4*q), V3(-r*.2, -r-.004, z+1.7*q), V3(r*.25, -r-q*1.6, z-.6*q), V3(r*.55, -r-q*2., q*1.4), V3(r*1.0, -r-q*1.2, q), V3(r*1.45, -r*.7, q)], q, ROPE, sides=5, tail=True); return m
+
+
 def ropecrate_():
     """An open Legion crate packed with coils."""
-    m = wares.crate(.86, .60, .42, 'roots', 4) if False else wares.crate(.86, .60, .42, None, 4); [m.add(wares.coil(.17, 3), (x, y, .44+z), a, 1., 1.) for x, y, z, a in ((-.2, -.08, 0, .3), (.2, .06, 0, 1.9), (0, 0, .15, 3.))]; m.boxes, m.hulls = [], []; m.solid((0, 0, .3), (.86, .62, .62)); return m
+    m = crate_(4); [m.add(coil_(.165, 4, k), (x, y, .475+z), a, 1., 1.) for k, (x, y, z, a) in enumerate(((-.2, -.08, 0, .3), (.2, .04, 0, 1.9), (.02, -.02, .125, 3.6)))]; m.boxes, m.hulls = [], []; m.solid((0, 0, .3), (.86, .62, .62)); return m
 
 
 def ducks_():
     """A nest box knocked together from a bunk's end boards, straw in it and over the edge."""
     m = Mesh(); L, w, h = .95, .62, .34
     for s in (-1, 1): [bar(m, (-L/2, s*w/2, .06+k*.115), (L/2, s*w/2, .06+k*.115), .025, .105, .8+.15*k, BOARDS[k], .005) for k in range(3 if s > 0 else 1+1)]; [bar(m, (s*(L/2-.02), -w/2, .06+k*.115), (s*(L/2-.02), w/2, .06+k*.115), .025, .105, .8, BOARDS[k+1], .005) for k in range(3)]
-    wares.heap(m, 'rice', (0, 0, .10), .38, .10, 10, .9, .8, 3) if False else None; X, Y = np.meshgrid(np.linspace(-L/2+.03, L/2-.03, 9), np.linspace(-w/2+.03, w/2-.03, 7)); Z = .17+.05*np.hypot(X/.3, Y/.2)-.03+.02*np.sin(17*X+9*Y); f = REED.v('thatch', .1), REED.v('thatch', .9); m.grid('reed', np.stack([X, Y, Z], -1), np.stack([X/2, f[0]+(Y+w/2)/w*(f[1]-f[0])], -1), 1.05, True, False)
+    wares.heap(m, 'rice', (0, 0, .10), .38, .10, 10, .9, .8, 3) if False else None; X, Y = np.meshgrid(np.linspace(-L/2+.03, L/2-.03, 9), np.linspace(-w/2+.03, w/2-.03, 7)); Z = .19+.075*np.clip(np.hypot(X/.34, Y/.22), 0, 1.15)-.03+.028*np.sin(17*X+9*Y)*np.cos(13*Y-5*X); f = REED.v('thatch', .1), REED.v('thatch', .9); m.grid('reed', np.stack([X, Y, Z], -1), np.stack([X/2, f[0]+(Y+w/2)/w*(f[1]-f[0])], -1), 1.05, True, False)
     g = np.random.default_rng(1)
     for i in range(40): a = g.uniform(0, math.tau); p = V3(g.uniform(-.36, .36), g.uniform(-.2, .2), g.uniform(.19, .22)); b = g.uniform(0, math.pi); d = V3(math.cos(b), math.sin(b), 0)*g.uniform(.07, .16); tube(m, [p-d, p+V3(0, 0, .022), p+d], [.004, .006, .003], row='thatch', n=3, col=g.uniform(.7, 1.3))          # trodden every way
     for x, y in ((-.05, .02), (.03, -.03), (.05, .06), (-.03, .09)): tube(m, [V3(x-.034, y, .215), V3(x-.02, y, .215), V3(x+.004, y, .215), V3(x+.024, y, .215), V3(x+.036, y, .215)], [.003, .020, .026, .019, .003], 'wares' if False else 'spar', 'edge', 7, np.array([1.9, 2.0, 1.75]))          # four eggs
-    for i in range(16): a = g.uniform(0, math.tau); p = V3(.42*math.cos(a), .27*math.sin(a), .24); q = p+V3(.16*math.cos(a+g.uniform(-.8, .8)), .13*math.sin(a), g.uniform(-.13, .06)); tube(m, [p, (p+q)/2+V3(0, 0, .03), q], [.007, .006, .003], row='thatch', n=3, col=1.15)
+    for i in range(46): a = g.uniform(0, math.tau); p = V3(.41*math.cos(a), .27*math.sin(a), g.uniform(.24, .29)); q = p+V3(.17*math.cos(a+g.uniform(-.8, .8)), .14*math.sin(a), g.uniform(-.17, .08)); tube(m, [p, (p+q)/2+V3(0, 0, .03), q], [.007, .006, .003], row='thatch', n=3, col=1.15)
     m.solid((0, 0, .17), (L, w, .34)); return m
 
 

@@ -1266,7 +1266,7 @@
    "repo": "kits",
    "branch": "build/fort-thornmoth",
    "folders": [
-    "cities/fort-thornmoth/build/bluff.py"
+    "cities/fort-thornmoth/build/rocks.py"
    ],
    "first_place": "fort-thornmoth",
    "places": [
@@ -1277,7 +1277,7 @@
    ],
    "pieces": "7: outcrop (6.6 m long), ledge (5 m), block, slab, boulder, heap, marker stone",
    "cost": "61 to 249 triangles a rock, one shape each, all on the fort's `rock` sheet",
-   "take": "In a kit: the seven shapes are the lines of `stones()` in bluff.py, by `carve` in kits/core/lite/rock.py with the seeds and beds given there. Every carved face is kept, so a piece may be turned and sunk any way. They are drawn up to 1.3 times their size.",
+   "take": "In a kit: the seven shapes are the lines of `stones()` in rocks.py, by `carve` in kits/core/lite/rock.py with the seeds and beds given there. Every carved face is kept, so a piece may be turned and sunk any way. They are drawn up to 1.3 times their size.",
    "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
    "updated": "2026-12-24"
   },
@@ -1402,7 +1402,7 @@
      "why": "barrels, jars and sacks of the same makers"
     }
    ],
-   "cost": "148,502 triangles, 66 draws and 12 sheets in the heaviest 25 cells; four room shells (five rooms), no sheet more"
+   "cost": "148,733 triangles, 66 draws and 12 sheets in the heaviest 25 cells; four room shells (five rooms), no sheet more"
   },
   {
    "id": "dressing",

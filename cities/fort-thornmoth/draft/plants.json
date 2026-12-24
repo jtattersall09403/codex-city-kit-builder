@@ -8938,123 +8938,145 @@
  {
   "kind": "fern",
   "at": [
-   193722.11,
-   167794.96,
-   708.85
+   193963.26,
+   168721.79,
+   751.01
   ],
-  "tall": 0.62,
-  "turn": 3.68,
+  "tall": 0.76,
+  "turn": 0.34,
   "id": "ftm-plant-812"
  },
  {
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
-   193328.78,
-   167691.39,
-   594.33
+   193987.38,
+   167824.51,
+   712.83
   ],
-  "tall": 0.65,
-  "turn": 2.29,
+  "tall": 0.79,
+  "turn": 3.05,
   "id": "ftm-plant-813"
  },
  {
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
-   193130.56,
-   167635.14,
-   538.21
+   193884.24,
+   167785.63,
+   711.95
   ],
-  "tall": 0.65,
-  "turn": 2.15,
+  "tall": 0.52,
+  "turn": 2.56,
   "id": "ftm-plant-814"
  },
  {
   "kind": "shrub",
   "at": [
-   193068.32,
-   167603.76,
-   517.62
+   193667.81,
+   167789.59,
+   704.31
   ],
-  "tall": 0.65,
-  "turn": 0.67,
+  "tall": 0.66,
+  "turn": 1.02,
   "id": "ftm-plant-815"
  },
  {
   "kind": "shrub",
   "at": [
-   192969.03,
-   167581.42,
-   497.06
+   193601.06,
+   167755.57,
+   687.33
   ],
   "tall": 0.65,
-  "turn": 2.44,
+  "turn": 4.42,
   "id": "ftm-plant-816"
  },
  {
   "kind": "fern",
   "at": [
-   192916.66,
-   167570.91,
-   488.51
+   193377.1,
+   167711.17,
+   608.01
   ],
-  "tall": 0.57,
-  "turn": 4.94,
+  "tall": 0.65,
+  "turn": 3.57,
   "id": "ftm-plant-817"
  },
  {
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
-   199503.33,
-   171572.22,
-   34.07
+   193319.49,
+   167690.38,
+   591.66
   ],
-  "tall": 1.33,
-  "turn": 0.54,
+  "tall": 0.63,
+  "turn": 3.19,
   "id": "ftm-plant-818"
  },
  {
-  "kind": "leafy",
+  "kind": "shrub",
   "at": [
-   199276.95,
-   171877.24,
-   56.76
+   193235.49,
+   167695.36,
+   568.1
   ],
-  "tall": 0.98,
-  "turn": 1.5,
+  "tall": 0.65,
+  "turn": 0.67,
   "id": "ftm-plant-819"
  },
  {
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
-   199250.39,
-   172059.76,
-   53.9
+   193203.91,
+   167651.89,
+   559.18
   ],
-  "tall": 0.7,
-  "turn": 4.79,
+  "tall": 0.58,
+  "turn": 2.23,
   "id": "ftm-plant-820"
  },
  {
   "kind": "fern",
   "at": [
-   199139.45,
-   171921.67,
-   61.29
+   193094.07,
+   167634.98,
+   529.72
   ],
-  "tall": 0.91,
-  "turn": 2.79,
+  "tall": 0.57,
+  "turn": 4.94,
   "id": "ftm-plant-821"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   192939.82,
+   167571.35,
+   491.98
+  ],
+  "tall": 0.53,
+  "turn": 0.5,
+  "id": "ftm-plant-822"
+ },
+ {
+  "kind": "shrub",
+  "at": [
+   192881.93,
+   167555.62,
+   483.18
+  ],
+  "tall": 0.74,
+  "turn": 0.54,
+  "id": "ftm-plant-823"
  },
  {
   "kind": "leafy",
   "at": [
-   199236.33,
-   171575.56,
-   75.74
+   198972.52,
+   171698.7,
+   83.78
   ],
-  "tall": 0.75,
-  "turn": 1.33,
-  "id": "ftm-plant-822"
+  "tall": 1.0,
+  "turn": 5.86,
+  "id": "ftm-plant-824"
  },
  {
   "kind": "leafy",
@@ -9065,7 +9087,7 @@
   ],
   "tall": 1.41,
   "turn": 3.24,
-  "id": "ftm-plant-823"
+  "id": "ftm-plant-825"
  },
  {
   "kind": "fern",
@@ -9076,7 +9098,7 @@
   ],
   "tall": 0.89,
   "turn": 2.25,
-  "id": "ftm-plant-824"
+  "id": "ftm-plant-826"
  },
  {
   "kind": "leafy",
@@ -9087,7 +9109,7 @@
   ],
   "tall": 0.82,
   "turn": 4.62,
-  "id": "ftm-plant-825"
+  "id": "ftm-plant-827"
  },
  {
   "kind": "leafy",
@@ -9098,7 +9120,7 @@
   ],
   "tall": 0.89,
   "turn": 5.27,
-  "id": "ftm-plant-826"
+  "id": "ftm-plant-828"
  },
  {
   "kind": "leafy",
@@ -9109,7 +9131,7 @@
   ],
   "tall": 1.49,
   "turn": 3.8,
-  "id": "ftm-plant-827"
+  "id": "ftm-plant-829"
  },
  {
   "kind": "fern",
@@ -9120,7 +9142,7 @@
   ],
   "tall": 0.98,
   "turn": 0.95,
-  "id": "ftm-plant-828"
+  "id": "ftm-plant-830"
  },
  {
   "kind": "fern",
@@ -9131,7 +9153,7 @@
   ],
   "tall": 0.83,
   "turn": 6.07,
-  "id": "ftm-plant-829"
+  "id": "ftm-plant-831"
  },
  {
   "kind": "leafy",
@@ -9142,7 +9164,7 @@
   ],
   "tall": 1.26,
   "turn": 0.16,
-  "id": "ftm-plant-830"
+  "id": "ftm-plant-832"
  },
  {
   "kind": "fern",
@@ -9153,7 +9175,7 @@
   ],
   "tall": 1.28,
   "turn": 4.27,
-  "id": "ftm-plant-831"
+  "id": "ftm-plant-833"
  },
  {
   "kind": "leafy",
@@ -9164,7 +9186,7 @@
   ],
   "tall": 1.08,
   "turn": 2.5,
-  "id": "ftm-plant-832"
+  "id": "ftm-plant-834"
  },
  {
   "kind": "leafy",
@@ -9175,7 +9197,7 @@
   ],
   "tall": 0.96,
   "turn": 0.81,
-  "id": "ftm-plant-833"
+  "id": "ftm-plant-835"
  },
  {
   "kind": "leafy",
@@ -9186,7 +9208,7 @@
   ],
   "tall": 1.13,
   "turn": 5.43,
-  "id": "ftm-plant-834"
+  "id": "ftm-plant-836"
  },
  {
   "kind": "fern",
@@ -9197,7 +9219,7 @@
   ],
   "tall": 1.3,
   "turn": 6.1,
-  "id": "ftm-plant-835"
+  "id": "ftm-plant-837"
  },
  {
   "kind": "leafy",
@@ -9208,7 +9230,7 @@
   ],
   "tall": 1.2,
   "turn": 1.63,
-  "id": "ftm-plant-836"
+  "id": "ftm-plant-838"
  },
  {
   "kind": "leafy",
@@ -9219,7 +9241,7 @@
   ],
   "tall": 1.31,
   "turn": 4.35,
-  "id": "ftm-plant-837"
+  "id": "ftm-plant-839"
  },
  {
   "kind": "fern",
@@ -9230,7 +9252,7 @@
   ],
   "tall": 0.75,
   "turn": 4.53,
-  "id": "ftm-plant-838"
+  "id": "ftm-plant-840"
  },
  {
   "kind": "leafy",
@@ -9241,7 +9263,7 @@
   ],
   "tall": 1.16,
   "turn": 5.4,
-  "id": "ftm-plant-839"
+  "id": "ftm-plant-841"
  },
  {
   "kind": "fern",
@@ -9252,29 +9274,29 @@
   ],
   "tall": 1.07,
   "turn": 4.69,
-  "id": "ftm-plant-840"
+  "id": "ftm-plant-842"
  },
  {
   "kind": "leafy",
   "at": [
-   199256.75,
-   171513.92,
-   74.81
+   199468.57,
+   171568.52,
+   42.76
   ],
-  "tall": 1.43,
-  "turn": 5.96,
-  "id": "ftm-plant-841"
+  "tall": 1.23,
+  "turn": 5.19,
+  "id": "ftm-plant-843"
  },
  {
-  "kind": "fern",
+  "kind": "leafy",
   "at": [
-   199434.62,
-   170780.97,
-   33.92
+   199383.69,
+   172097.09,
+   59.38
   ],
-  "tall": 0.77,
-  "turn": 3.76,
-  "id": "ftm-plant-842"
+  "tall": 1.04,
+  "turn": 0.32,
+  "id": "ftm-plant-844"
  },
  {
   "kind": "fern",
@@ -9285,7 +9307,7 @@
   ],
   "tall": 1.23,
   "turn": 6.1,
-  "id": "ftm-plant-843"
+  "id": "ftm-plant-845"
  },
  {
   "kind": "leafy",
@@ -9296,7 +9318,7 @@
   ],
   "tall": 1.37,
   "turn": 0.96,
-  "id": "ftm-plant-844"
+  "id": "ftm-plant-846"
  },
  {
   "kind": "fern",
@@ -9307,7 +9329,7 @@
   ],
   "tall": 1.12,
   "turn": 5.95,
-  "id": "ftm-plant-845"
+  "id": "ftm-plant-847"
  },
  {
   "kind": "fern",
@@ -9318,7 +9340,7 @@
   ],
   "tall": 0.71,
   "turn": 0.57,
-  "id": "ftm-plant-846"
+  "id": "ftm-plant-848"
  },
  {
   "kind": "fern",
@@ -9329,7 +9351,7 @@
   ],
   "tall": 1.26,
   "turn": 2.87,
-  "id": "ftm-plant-847"
+  "id": "ftm-plant-849"
  },
  {
   "kind": "fern",
@@ -9340,7 +9362,7 @@
   ],
   "tall": 0.78,
   "turn": 1.78,
-  "id": "ftm-plant-848"
+  "id": "ftm-plant-850"
  },
  {
   "kind": "leafy",
@@ -9351,7 +9373,40 @@
   ],
   "tall": 1.31,
   "turn": 0.86,
-  "id": "ftm-plant-849"
+  "id": "ftm-plant-851"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   199233.85,
+   172039.87,
+   53.9
+  ],
+  "tall": 1.35,
+  "turn": 3.42,
+  "id": "ftm-plant-852"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   199153.37,
+   171882.78,
+   63.23
+  ],
+  "tall": 0.96,
+  "turn": 1.11,
+  "id": "ftm-plant-853"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   199639.69,
+   168248.23,
+   16.36
+  ],
+  "tall": 0.7,
+  "turn": 0.42,
+  "id": "ftm-plant-854"
  },
  {
   "kind": "leafy",
@@ -9362,7 +9417,7 @@
   ],
   "tall": 0.81,
   "turn": 5.24,
-  "id": "ftm-plant-850"
+  "id": "ftm-plant-855"
  },
  {
   "kind": "leafy",
@@ -9373,7 +9428,7 @@
   ],
   "tall": 1.09,
   "turn": 5.78,
-  "id": "ftm-plant-851"
+  "id": "ftm-plant-856"
  },
  {
   "kind": "leafy",
@@ -9384,117 +9439,117 @@
   ],
   "tall": 0.76,
   "turn": 1.55,
-  "id": "ftm-plant-852"
- },
- {
-  "kind": "fern",
-  "at": [
-   197564.43,
-   167191.58,
-   716.21
-  ],
-  "tall": 0.55,
-  "turn": 3.93,
-  "id": "ftm-plant-853"
- },
- {
-  "kind": "shrub",
-  "at": [
-   197577.03,
-   167338.9,
-   714.7
-  ],
-  "tall": 0.71,
-  "turn": 3.95,
-  "id": "ftm-plant-854"
- },
- {
-  "kind": "fern",
-  "at": [
-   197586.0,
-   169247.45,
-   714.7
-  ],
-  "tall": 0.65,
-  "turn": 5.52,
-  "id": "ftm-plant-855"
- },
- {
-  "kind": "fern",
-  "at": [
-   197575.4,
-   169328.75,
-   714.7
-  ],
-  "tall": 0.56,
-  "turn": 5.4,
-  "id": "ftm-plant-856"
- },
- {
-  "kind": "fern",
-  "at": [
-   197108.73,
-   169862.02,
-   777.48
-  ],
-  "tall": 0.64,
-  "turn": 4.48,
   "id": "ftm-plant-857"
  },
  {
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
-   196881.34,
-   169872.08,
-   708.74
+   198901.62,
+   172187.55,
+   85.81
   ],
-  "tall": 0.65,
-  "turn": 2.34,
+  "tall": 1.3,
+  "turn": 3.47,
   "id": "ftm-plant-858"
  },
  {
   "kind": "fern",
   "at": [
-   195060.8,
-   169849.59,
-   795.42
+   194879.77,
+   166771.28,
+   803.65
   ],
-  "tall": 0.73,
-  "turn": 5.49,
+  "tall": 0.72,
+  "turn": 0.13,
   "id": "ftm-plant-859"
  },
  {
   "kind": "fern",
   "at": [
-   194981.57,
-   169836.35,
-   794.16
+   197579.46,
+   167477.88,
+   714.7
   ],
-  "tall": 0.77,
-  "turn": 3.98,
+  "tall": 0.69,
+  "turn": 2.86,
   "id": "ftm-plant-860"
  },
  {
   "kind": "fern",
   "at": [
-   194481.15,
-   169277.28,
-   758.26
+   197577.98,
+   169448.43,
+   714.7
   ],
-  "tall": 0.51,
-  "turn": 1.52,
+  "tall": 0.57,
+  "turn": 3.92,
   "id": "ftm-plant-861"
+ },
+ {
+  "kind": "shrub",
+  "at": [
+   197002.88,
+   169846.62,
+   754.91
+  ],
+  "tall": 0.65,
+  "turn": 4.82,
+  "id": "ftm-plant-862"
+ },
+ {
+  "kind": "shrub",
+  "at": [
+   196832.53,
+   169861.72,
+   731.23
+  ],
+  "tall": 0.65,
+  "turn": 0.05,
+  "id": "ftm-plant-863"
  },
  {
   "kind": "fern",
   "at": [
-   194466.08,
-   167170.93,
-   824.77
+   195167.88,
+   169863.91,
+   807.1
   ],
-  "tall": 0.72,
-  "turn": 6.16,
-  "id": "ftm-plant-862"
+  "tall": 0.78,
+  "turn": 4.25,
+  "id": "ftm-plant-864"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   195101.38,
+   169857.35,
+   802.14
+  ],
+  "tall": 0.51,
+  "turn": 1.52,
+  "id": "ftm-plant-865"
+ },
+ {
+  "kind": "shrub",
+  "at": [
+   194501.17,
+   169246.56,
+   745.08
+  ],
+  "tall": 0.77,
+  "turn": 6.25,
+  "id": "ftm-plant-866"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   194498.12,
+   167143.71,
+   788.58
+  ],
+  "tall": 0.51,
+  "turn": 5.49,
+  "id": "ftm-plant-867"
  },
  {
   "kind": "fern",
@@ -9507,7 +9562,7 @@
   "wide": 0.88,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-863"
+  "id": "ftm-plant-868"
  },
  {
   "kind": "fern",
@@ -9520,7 +9575,7 @@
   "wide": 0.81,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-864"
+  "id": "ftm-plant-869"
  },
  {
   "kind": "fern",
@@ -9533,7 +9588,7 @@
   "wide": 0.73,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-865"
+  "id": "ftm-plant-870"
  },
  {
   "kind": "fern",
@@ -9546,7 +9601,7 @@
   "wide": 0.88,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-866"
+  "id": "ftm-plant-871"
  },
  {
   "kind": "leafy",
@@ -9559,7 +9614,7 @@
   "wide": 0.64,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-867"
+  "id": "ftm-plant-872"
  },
  {
   "kind": "fern",
@@ -9572,7 +9627,7 @@
   "wide": 0.73,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-868"
+  "id": "ftm-plant-873"
  },
  {
   "kind": "fern",
@@ -9585,7 +9640,7 @@
   "wide": 0.73,
   "fixture": "joint",
   "why": "the setts have parted here against the wall and nobody pulls it",
-  "id": "ftm-plant-869"
+  "id": "ftm-plant-874"
  },
  {
   "kind": "fern",
@@ -9597,7 +9652,7 @@
   "tall": 0.7,
   "wide": 1.0,
   "fixture": "ARGFtmPlantPot",
-  "id": "ftm-plant-870"
+  "id": "ftm-plant-875"
  },
  {
   "kind": "leafy",
@@ -9609,7 +9664,7 @@
   "tall": 0.75,
   "wide": 1.0,
   "fixture": "ARGFtmPlantPot",
-  "id": "ftm-plant-871"
+  "id": "ftm-plant-876"
  },
  {
   "kind": "palm",
@@ -9621,7 +9676,7 @@
   "tall": 1.1,
   "wide": 1.0,
   "fixture": "ARGFtmPlantPot",
-  "id": "ftm-plant-872"
+  "id": "ftm-plant-877"
  },
  {
   "kind": "flowering",
@@ -9633,7 +9688,7 @@
   "tall": 0.8,
   "wide": 1.0,
   "fixture": "ARGFtmPlantPot",
-  "id": "ftm-plant-873"
+  "id": "ftm-plant-878"
  },
  {
   "kind": "fern",
@@ -9645,6 +9700,6 @@
   "tall": 0.7,
   "wide": 1.0,
   "fixture": "ARGFtmPlantPot",
-  "id": "ftm-plant-874"
+  "id": "ftm-plant-879"
  }
 ]

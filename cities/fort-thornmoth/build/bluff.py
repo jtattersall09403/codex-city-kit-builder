@@ -6,6 +6,7 @@ import shapely as sh
 from shapely.geometry import LineString, Polygon, box
 from kit import *
 import rockface
+from rocks import stones
 from lite.mesh import Mesh
 
 HEAD, TURN, STEP = (-217.6, -22.), (-208.4, -22.4), 6.2                   # the river stair: its head, its landing's middle, the landing's height
@@ -47,17 +48,6 @@ def ground(X, Y, z):
         q = np.interp(Y, [-21.1, -14.3], [STEP, QUAY]) if lv is None else np.interp(X, [HEAD[0]-.9, -211.7], [Z, STEP]) if lv == 'down' else lv; z = np.where(sh.distance(g, P) < .95, np.minimum(z, q-.45), z)
     f = box(-219.5, -24.9, -207.6, -19.2); q = np.interp(X, [HEAD[0]-.9, -211.7], [Z, STEP]); d = sh.distance(f, P); z = np.where(X > -217.8, np.minimum(z, q-.25+np.maximum(d-.2, 0)*1.15), z)          # the flank of the stair falls with it
     d = sh.distance(box(-190.6, -32., -186., -9.6), P); return np.where((X > -193.) & (d < 9), np.minimum(z, -1.5+(np.maximum(d-2.6, 0)/6.4)**1.4*3.6), z)          # deep water along the quay's front
-
-
-@lru_cache(1)
-def stones():
-    """Fallen stone of the bluff, by the shared sculptor: a split block, a slab, a boulder, a heap."""
-    from lite.rock import carve
-    B = dict(worn=.10, rough=.07, moss=.5, sides=10); K = {}
-    K['Block'] = carve(411, [((0, 0, .5), (1.35, 1.0, .95))], 150, beds=(.62, .16, (.12, -.1)), depth=.5, grid=52, **B); K['Slab'] = carve(422, [((0, 0, .25), (1.7, 1.15, .55)), ((1.1, .5, .1), (.9, .8, .5))], 112, beds=(.40, .16, (-.18, .1)), depth=.45, grid=52, **B)
-    K['Outcrop'] = carve(455, [((0, 0, .45), (3.3, 1.9, 1.7)), ((1.5, .5, .15), (1.9, 1.5, 1.2)), ((-1.5, -.35, .05), (1.7, 1.4, 1.0)), ((.4, -.9, -.1), (1.5, 1.0, .8))], 250, beds=(.46, .16, (.12, -.08)), depth=.5, grid=72, **B); K['Ledge'] = carve(466, [((0, 0, .3), (2.5, 1.5, 1.2)), ((-1.1, .4, .05), (1.4, 1.2, .8))], 156, beds=(.38, .16, (-.1, .1)), depth=.45, grid=64, **B)
-    K['Marker'] = carve(477, [((0, 0, .55), (.52, .44, 1.5)), ((.06, 0, 1.15), (.34, .36, .55))], 130, depth=.22, grid=54, worn=.14, rough=.05, moss=.5, sides=9); K['Boulder'] = carve(433, [((0, 0, .35), (.95, .8, .75))], 84, depth=.4, grid=44, worn=.24, rough=.06, moss=.55, sides=11); K['Heap'] = carve(444, [((0, 0, .15), (.62, .5, .42)), ((.8, .3, .05), (.42, .38, .3)), ((.2, -.7, 0), (.36, .4, .28)), ((-.7, -.35, 0), (.3, .3, .24))], 62, depth=.25, grid=60, worn=.2, rough=.05, moss=.4, sides=10)
-    return {'Fallen'+k: m for k, m in K.items()}
 
 
 def outcrops(p, height, line, seed):

@@ -11,6 +11,14 @@ IN, H = .62, 6.3                                                         # the b
 LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='spar', flower=.05, size=1.24, full=.60, fine=False)
 
 
+def _stem(m, look, P, r0, r1):
+    """A creeper's stem in the bark of our own reed sheet: the shared one shows whatever lies at the sheet's foot, here a rope."""
+    from mending import tube; P = np.asarray(P, float); tube(m, list(P), list(np.linspace(r0*1.15, r1, len(P))), 'reed', 'bark', 4, np.array([.80, .68, .54]))
+
+
+climber._stem = _stem
+
+
 def P_(side): a, u, n, y = SIDES[side]; return lambda s, d, z: np.array([*(a+u*s-n*d), z])          # d: metres in from the outer foot
 
 
@@ -102,7 +110,15 @@ def kept(m, side, s, kind, seed=0):
 
 def spills(m, side, rows):
     a, u, n, y = SIDES[side]
-    for s0, s1, d, seed in rows: h = Z+H-FOOT; climber.spill(m, Face(P_(side)(s0, 0, FOOT), P_(side)(s1, 0, FOOT), P_(side)(s0, LEAN*h, Z+H), P_(side)(s1, LEAN*h, Z+H)), .1, s1-s0-.1, LOOK, drop=d, holes=[], over=.05, seed=seed)
+    for s0, s1, d, seed in rows: h = Z+H-FOOT; g = Mesh(); climber.spill(g, Face(P_(side)(s0, 0, FOOT), P_(side)(s1, 0, FOOT), P_(side)(s0, LEAN*h-.26, Z+H), P_(side)(s1, LEAN*h-.26, Z+H)), .1, s1-s0-.1, LOOK, drop=d, back=0., holes=[], over=.05, seed=seed); m.add(outside(g, a, n))
+
+
+def outside(g, a, n):
+    """What of a creeper hangs outside the battlement: none of it comes through to the walk."""
+    k = Mesh()
+    for mat, (Q, UV, C, N) in g.merged().items():
+        keep = (-(Q.reshape(-1, 3, 3)[..., :2]-np.asarray(a)[:2])@np.asarray(n)[:2]).max(1) < IN-.06; k.parts.setdefault(mat, []).append([v.reshape(len(keep), *v.shape[1:])[keep] if len(v) == len(keep) else v.reshape(len(keep), 3, -1)[keep] for v in (Q, UV, C, N)])
+    return k
 
 
 def build():

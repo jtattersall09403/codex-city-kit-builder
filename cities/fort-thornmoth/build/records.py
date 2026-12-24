@@ -1,6 +1,6 @@
 """The hand-over to skyrim-argonia: the fort's own draft beside Thorn's. Records are committed; models are not.
 
-    python export.py [--models]      records to cities/fort-thornmoth/draft; with --models NIF and DDS to work/Thornmoth/Data
+    python records.py [--models]      records to cities/fort-thornmoth/draft; with --models NIF and DDS to work/Thornmoth/Data
 """
 import argparse, hashlib, json, math, pickle, shutil, time
 from collections import Counter

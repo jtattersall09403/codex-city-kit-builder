@@ -343,9 +343,9 @@
     1.5708
    ],
    "extent": [
-    1.139,
-    0.812,
-    0.335
+    1.159,
+    0.843,
+    0.357
    ],
    "note": "a duck and five young, in a crate that was evidence"
   },
@@ -631,9 +631,9 @@
     3.14159
    ],
    "extent": [
-    0.88,
-    0.842,
-    0.798
+    0.832,
+    0.644,
+    0.743
    ],
    "note": "Legion rope for the bells"
   },
@@ -759,8 +759,8 @@
    ],
    [
     3.0,
-    -1.55,
-    0.5
+    -1.45,
+    0.44
    ],
    16
   ],
@@ -1381,8 +1381,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.265,
-    -0.982,
+    3.27,
+    -0.991,
     0.0
    ],
    "yaw": -1.57079,
@@ -1471,8 +1471,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.4,
-    2.36,
+    -5.401,
+    2.345,
     3.298
    ],
    "yaw": 1e-05,
@@ -1541,6 +1541,20 @@
   {
    "id": "thornmoth-room-a8a932e6a0a8ca",
    "mesh": "ARGFtmRoomBondCellBars",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "MothBond"
+  },
+  {
+   "id": "thornmoth-room-b89784b99f331a",
+   "mesh": "ARGFtmRoomBondCellIrons",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2322,10 +2336,10 @@
   ]
  },
  "cost": {
-  "triangles": 58356,
-  "draws": 135,
-  "placed": 59,
-  "models": 44,
+  "triangles": 65576,
+  "draws": 139,
+  "placed": 60,
+  "models": 45,
   "sheets": [
    "ashlar",
    "bond",

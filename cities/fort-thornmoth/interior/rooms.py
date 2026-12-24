@@ -1,7 +1,7 @@
 """The fort's five rooms: what each is, who lives in it, what stands where. South is always the court side here; `turn` lays the two southern
 ranges the other way about. Copied and reworked from cities/thorn/interior (programme, uses, households) on build/thorn-interior."""
 from roomshell import *
-import joinery, functools
+import joinery, loose, functools
 from mending import _q, V3, tube
 from lite import craft
 TABLE = json_ = None
@@ -102,16 +102,20 @@ def arms():
 
 # ---- what the bond house and the gate room need beside the common range ---------------------------------------------------------------------
 GATE = (.98, 1.98)
+DARK = np.array([.50, .56, .66])          # old iron, blued and greased
+def barred(m, a, b, w, h, col=1., row=0): craft.member(m, V3(*a), V3(*b), w, h, SPAR, 'edge', arris=0, col=DARK*.55*np.asarray(col/DARK if np.ndim(col) else col))
+
+
 def grille(C, name, a, b, gate=None, h=2.12, z=0.):
     """Iron bars in an oak head and sill, from a to b on plan; `gate` metres along it is the middle of a way left for the gate."""
-    m = C.p(name); a, b = V3(*a, z), V3(*b, z); L = float(np.linalg.norm(b-a)); u = (b-a)/L; yaw = math.atan2(u[1], u[0]); g = np.random.default_rng(int(L*50)); w = GATE[0]/2; I = joinery.iron
+    m = C.p(name); a, b = V3(*a, z), V3(*b, z); L = float(np.linalg.norm(b-a)); u = (b-a)/L; yaw = math.atan2(u[1], u[0]); g = np.random.default_rng(int(L*50)); w = GATE[0]/2; I = barred
     B = [(0, L)] if gate is None else [(0, gate-w-.05), (gate+w+.05, L)]
     beam(m, a+V3(0, 0, h), b+V3(0, 0, h), .15, .14, .82)
     for p, q in B:
         if q-p < .08: continue
         beam(m, a+u*p+V3(0, 0, .05), a+u*q+V3(0, 0, .05), .16, .10, .66); n = max(2, round((q-p)/.135))
-        for i in range(n+1): c = a+u*(p+.03+(q-p-.06)*i/n+g.uniform(-.006, .006)); I(m, c+V3(0, 0, .09), c+u*g.uniform(-.012, .012)*(i % 5 == 2)+V3(0, 0, h-.06), .024, .024, g.uniform(.75, 1.05), 1)
-        for t in (.75, 1.45): I(m, a+u*p+V3(0, 0, t), a+u*q+V3(0, 0, t), .05, .014, .85)
+        for i in range(n+1): c = a+u*(p+.03+(q-p-.06)*i/n+g.uniform(-.006, .006)); I(m, c+V3(0, 0, .09), c+u*g.uniform(-.012, .012)*(i % 5 == 2)+V3(0, 0, h-.06), .024, .024, DARK*g.uniform(.8, 1.15), 1); [I(m, c+V3(0, 0, t-.034), c+V3(0, 0, t+.034), .046, .040, DARK*.85, 1) for t in (.75, 1.45)]          # a collar where a bar goes through a rail
+        for t in (.75, 1.45): I(m, a+u*p+V3(0, 0, t), a+u*q+V3(0, 0, t), .05, .014, DARK)
         C.solid((a+b)/2 if gate is None else a+u*(p+q)/2+V3(0, 0, h/2) if False else a+u*((p+q)/2)+V3(0, 0, h/2), (q-p, .14, h), yaw)
     for p in (0, L, *([] if gate is None else [gate-w-.03, gate+w+.03])): beam(m, a+u*p, a+u*p+V3(0, 0, h-.05), .11, .11, .78)
     if gate is not None: C.gates.append((a+u*(gate-w), yaw))
@@ -119,12 +123,29 @@ def grille(C, name, a, b, gate=None, h=2.12, z=0.):
 
 def gateleaf():
     """The iron gate of a cell or a store, from its hinge along +x: flat bars, a lock box, a bone tally wired to it."""
-    m = Mesh(); w, t = GATE; I = joinery.iron; x0, x1 = .02, w-.02
-    for x in (x0, x1): I(m, (x, 0, .04), (x, 0, t), .045, .020, .9)
-    for z in (.06, .72, 1.42, t-.02): I(m, (x0, 0, z), (x1, 0, z), .05, .018, .85)
-    for x in np.linspace(x0, x1, 8)[1:-1]: I(m, (x, .004, .05), (x, .004, t-.03), .022, .022, .85+.2*(x > .5), 1)
-    m.box('metal', (w-.12, -.005, .92), (.16, .07, .20), 0, .75, .96); m.box('spar', (w-.30, -.03, 1.02), (.05, .012, .09), 0, 1.3); [I(m, (-.03, 0, z), (.05, 0, z), .06, .05, .7) for z in (.3, 1.65)]
+    m = Mesh(); w, t = GATE; I = barred; x0, x1 = .02, w-.02
+    for x in (x0, x1): I(m, (x, 0, .04), (x, 0, t), .045, .020, DARK*1.05)
+    for z in (.06, .72, 1.42, t-.02): I(m, (x0, 0, z), (x1, 0, z), .05, .018, DARK)
+    for x in np.linspace(x0, x1, 8)[1:-1]: I(m, (x, .004, .05), (x, .004, t-.03), .022, .022, DARK*(.9+.2*(x > .5)), 1)
+    m.box('metal', (w-.12, -.005, .92), (.16, .07, .20), 0, .75, .96); barred(m, (w-.12, -.043, 1.0), (w-.12, -.043, 1.05), .035, .012, .35); [craft.pin(m, V3(w-.12+dx, -.035, .95+dz), V3(w-.12+dx, -.047, .95+dz), .009, joinery.IRON, 'worn', 5, (False, True)) for dx in (-.06, .06) for dz in (0, .15)]; barred(m, (w-.05, -.02, 1.02), (w+.03, -.02, 1.02), .03, .022)          # keyhole, rivets, bolt
+    m.box('spar', (w-.30, -.03, 1.02), (.05, .012, .09), 0, 1.3); [I(m, (-.03, 0, z), (.05, 0, z), .06, .05, .7) for z in (.3, 1.65)]
     return m
+
+
+def irons(C, name, x, y, z, s, drop=.52):
+    """A ring in the wall and what hangs from it: a chain of links and an open cuff. s: the side of the wall it is on."""
+    m = C.p(name); ring = lambda c, r, a, q: tube(m, [V3(*c)+r*(math.cos(t)*V3(0, 0, 1)+math.sin(t)*V3(math.cos(a), math.sin(a), 0)) for t in np.linspace(0, math.tau, 8)], q, 'spar', 'edge', 4, np.array([.17, .16, .17]))
+    joinery.iron(m, (x, y, z), (x+s*.05, y, z), .07, .07, DARK, 1); ring((x+s*.06, y, z-.035), .042, math.pi/2, .008); n = round(drop/.05)
+    for i in range(n): ring((x+s*(.055-.01*math.sin(i)), y+.012*math.sin(i*.8), z-.085-i*.05), .030, (0, math.pi/2)[i % 2], .0065)
+    ring((x+s*.05, y+.01, z-.10-n*.05-.045), .062, math.pi/2, .013)
+
+
+def tally(C, name, x, y, z, s, rows=(5, 5, 3), seed=1):
+    """Days scratched in the stone, five to a bundle."""
+    m = C.p(name); g = np.random.default_rng(seed)
+    for k, n in enumerate(rows):
+        for i in range(n):
+            a, b = (V3(x, y+k*.21+i*.032+g.uniform(-.005, .005), z), V3(x, y+k*.21+i*.032+g.uniform(-.008, .008), z+g.uniform(.085, .115))) if i < 4 else (V3(x, y+k*.21-.02, z+.02), V3(x, y+k*.21+.125, z+.09)); craft.member(m, a, b, .007, .004, SPAR, 'edge', arris=0, col=np.array([2.0, 1.85, 1.6]), up=(s, 0, 0))
 
 
 def dwarf(C, name, x, y0, y1, h=1.95, w=.28, seed=3):
@@ -134,7 +155,10 @@ def dwarf(C, name, x, y0, y1, h=1.95, w=.28, seed=3):
         t = min(g.uniform(.24, .36), h-z); y = y0; k = 0
         while y < y1-.03: d = min(g.uniform(.42, .74), y1-y); d = y1-y if y1-y-d < .22 else d; blockstone(m, (x+g.uniform(-.01, .01), y+d/2, z), (w, d-.008, t-.008), 0, col=GREY*(.66+.26*min(1, z/1.2)), seed=int(z*90)+k, skip='b' if y1-y-d > .01 else ''); y += d; k += 1
         z += t
-    C.solid((x, (y0+y1)/2, h/2), (w+.03, y1-y0, h))
+    m.box('ashlar', (x, (y0+y1)/2, 0), (w-.045, y1-y0-.01, h), 0, .30)          # the mortared heart: no light through a joint
+    y = y0          # a coping of longer stones, a finger wider than the wall
+    while y < y1-.03: d = min(g.uniform(.62, .84), y1-y); d = y1-y if y1-y-d < .3 else d; blockstone(m, (x+g.uniform(-.008, .008), y+d/2, h-.004), (w+.09, d-.008, .13), 0, col=GREY*.9, seed=int(y*50)+9, skip='b' if y1-y-d > .01 else ''); y += d
+    C.solid((x, (y0+y1)/2, h/2+.06), (w+.06, y1-y0, h+.12))
 
 
 SOLDIERS = [('gaius', 'Gaius-Tee', 'fort bunk'), ('ozrik', 'Ozrik-Jei', 'fort bunk rust'), ('marcella', 'Marcella Neeth', 'fort bunk rust'), ('ulu', 'Ulu-Meesh', 'fort bunk'), ('kaz', 'Kaz-Deeh', 'fort bunk'), ('pip', 'Pip-Tzar', 'fort bunk'), ('senka', 'Senka-Vor', 'fort bunk rust'), ('wanan', 'the night watch', 'fort bunk'), ('heshka', 'Heshka', 'fort bunk rust')]
@@ -185,6 +209,8 @@ def bond():
     hang(C, 'lantern-1', (-3.82, -1.47, 2.95), 2.08, '1.0', 65); hang(C, 'lantern-2', (-5.6, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-5', (-1.9, .95, 2.75), 2.22, '1.0', 34); hang(C, 'lantern-3', (3.2, -.3, 2.70), 2.04, '0.0', 65); hang(C, 'lantern-4', (3.3, 0, UP+2.62), UP+1.90, '0.1', 55)
     s = functools.partial(stand, C); cells, cage = ['fort-cells'], ['fort-cells']
     dwarf(C, 'CellWall', -3.82, .16, 2.94); grille(C, 'CellBars', (-7.13, .12), (-3.90, .12), 2.35); grille(C, 'CellBars', (-3.74, .12), (-.51, .12), 2.45)
+    irons(C, 'CellIrons', -3.67, 1.62, 1.18, 1); irons(C, 'CellIrons', -3.97, .80, 1.18, -1); tally(C, 'CellIrons', -3.662, 1.92, 1.36, 1); tally(C, 'CellIrons', -3.978, 1.25, 1.42, -1, (5, 5, 5, 2), 4)
+    for thing, x, y, d_ in ((joinery.straw_(3, 1.3, 1.0), -2.75, 1.05, .3), (joinery.straw_(4, 1.2, .7), -5.2, 1.35, 1.1), (joinery.pail_(), -3.44, 1.86, .4), (joinery.pail_(), -6.85, .62, 1.4), (loose.bowl(), -2.42, 1.46, 0), (loose.cup(), -2.24, 1.52, 0)): C.p("CellIrons").add(joinery.oursheet_(thing), (x, y, 0), d_)
     s('bed-dry', 'fort bunk', -5.55, 2.22, 's', 'bed', 'the dry cell: the blanket is aired on market days', user='a prisoner', must=True, serves=cells); s('pail-dry', 'fort stool', -4.30, 1.20, 'w', 'seat', 'the one seat')
     s('bed-duck', 'fort bunk rust', -2.02, 2.22, 's', 'bed', 'the ducks have the straw out of this one', user='a prisoner', must=True, serves=cells); s('nest', 'fort nest box', -3.27, .98, 'e', 'store', 'a duck and five young, in a crate that was evidence', serves=cells)
     s('desk', 'fort desk', -6.72, -1.12, 'e', 'table', 'who came in, who went out, and one line rubbed thin', show=[('openbook', 0, -.12, 0, 0), ('candle', .5, -.05, 0, 0), ('bread', -.42, -.1, .4, 0), ('cup', .28, -.2, 0, 0)], user=q, must=True, serves=cells); goods(C, 'desk', 'papers', q, 'the cell book, a ring of keys drawn in outline on the board, crusts', 'some'); sit(C, 'seat', 'fort stool', 'desk', 'for the gaoler', user=q)
@@ -206,7 +232,7 @@ def bond():
     C.free = [dict(id='free-a', at='guard', why='the guard of the cage stands here'), dict(id='free-b', at='enter', why='two bring a third in through this'), dict(id='free-c', at='zone:1.0', wall='n', why='the backs of the cells: nothing is left there that could be pulled down')]
     hung(C, 'shields-h', 'shield board', 'e', '0.0', .5, 1.45, 'shields taken off a boat that had no soldiers in it'); hung(C, 'rail-o', 'fort hook rail rope', 's', '0.1', .5, 1.35, 'halters off seized carts'); hung(C, 'cloth-e', 'fort hanging', 'e', '0.1', .30, 1.5, 'a sail panel nobody came back for'); hung(C, 'rail-l', 'fort hook rail', 'e', '0.1', .72, 1.35, 'oilskins for the night boats'); hung(C, 'cloth-h', 'fort hanging', 'w', '0.0', .62, 1.5, 'the tariff of the crossing, worked in thread: a boat, a cart, a head'); hung(C, 'rail-u', 'fort hook rail', 'n', '0.1', .80, 1.35, 'cloaks that were left behind'); hung(C, 'ledge-u', 'fort wall shelf', 'w', '0.1', .18, 1.45, 'seals and stubs of wax', show=[('cup', -.3, 0, 0, 0), ('scrolls', .1, 0, 0, 0)]); hung(C, 'shields-u', 'shield board', 'w', '0.1', .86, 1.45, 'three shields nobody has claimed')
     C.serves = cells; C.purpose = dict(name='Fort Bond House', use='cells and seized goods', who='the gaoler', door='open by day', errand=''); C.gives = [dict(kind='treasure', detail='seized moon sugar and a few purses behind the cage; two keys are known, and somebody has a third'), dict(kind='secret', detail="the fair copy upstairs: one house's cart goes through unopened every few days"), dict(kind='lock', detail='evidence chest Expert, prisoners\' chest Adept')]
-    C.views = {'cells': ([-6.6, -2.35, 1.62], [-2.6, 1.7, 1.05], 17), 'ducks': ([-.72, .55, 1.62], [-3.0, 1.55, .50], 16), 'cage': ([5.3, -1.5, 1.62], [1.6, 2.3, 1.05], 18), 'loft': ([5.6, 2.35, UP+1.62], [1.2, -1.2, UP+.8], 17)}
+    C.views = {'cells': ([-6.6, -2.35, 1.62], [-2.6, 1.7, 1.05], 17), 'ducks': ([-.72, .55, 1.62], [-3.0, 1.45, .44], 16), 'cage': ([5.3, -1.5, 1.62], [1.6, 2.3, 1.05], 18), 'loft': ([5.6, 2.35, UP+1.62], [1.2, -1.2, UP+.8], 17)}
     C.built = dict(**{'for': "the Legion's customs house", 'by': 'Imperial', 'lives': 'mixed', 'holder': 'the gaoler', 'sleeps': 0}); return C
 
 

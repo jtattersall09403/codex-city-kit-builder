@@ -41,7 +41,8 @@ def slabbed(m, P, d, mat='ashlar', col=1., e=.022, seed=0, u=None, back=False):
     uv = lambda Q: np.stack([(Q-c)@ax*sc[0]+u[0], (Q-c)@ay*sc[1]+u[1]], -1); N = len(P)
     I = np.array([p+(c-p)/np.linalg.norm(c-p)*e*g.uniform(.8, 1.7) for p in P])+n*(d+g.uniform(-.004, .004, (N, 1))); O = P+n*max(d-e*.7, .001); m.poly(mat, I, uv(I), col)
     for i in range(N):
-        j = (i+1) % N; s = np.cross(P[j]-P[i], n); s = s/max(np.linalg.norm(s), 1e-9); k = (s+n); k /= np.linalg.norm(k); _q(m, mat, [O[i], O[j], I[j], I[i]], [*uv(np.array([O[i], O[j], I[j], I[i]]))], col*.94, [k, k, n, n]); _q(m, mat, [P[i], P[j], O[j], O[i]], [*(uv(np.array([P[i], P[j], O[j], O[i]]))+[0, .03])], col*.62, [s]*4)
+        j = (i+1) % N; s = np.cross(P[j]-P[i], n); s = s/max(np.linalg.norm(s), 1e-9); k = (s+n); k /= np.linalg.norm(k); w = uv(np.array([I[i], I[j]])); mid = uv(c[None])[0]; far = lambda q, m_: q+(mid-q)*min(.8, m_/max(np.linalg.norm(c-P[i]), .02))          # an edge and a side show the same stone going on, at its own size: never the joint beside it, never a smear
+        _q(m, mat, [O[i], O[j], I[j], I[i]], [far(w[0], e), far(w[1], e), w[1], w[0]], col*.94, [k, k, n, n]); _q(m, mat, [P[i], P[j], O[j], O[i]], [far(w[0], e+d), far(w[1], e+d), far(w[1], e), far(w[0], e)], col*.62, [s]*4)
 
 
 def blockstone(m, c, size, yaw=0., mat='ashlar', col=1., seed=0, e=.03, skip=''):
@@ -201,12 +202,13 @@ def mend(C, name, P, T, cx, cy, sg, ax, hx, hy, spring, rise):
     """The fallen web: its broken lip, poles pushed up under it, a mat laid over them, and the dark above."""
     m = C.p('Mending'); g = np.random.default_rng(7); q = lambda u, v, z: V3(cx+u*hx, cy+sg*v*hy, z) if ax == 'y' else V3(cx+sg*v*hx, cy+u*hy, z); top = spring+rise
     w = [q(-.72, .20, top+.10), q(.72, .20, top+.10), q(.72, 1., top-.02), q(-.72, 1., top-.02)]; _q(m, 'spar', [p+V3(0, 0, .22) for p in w], [(0, .05), (1.4, .05), (1.4, .45), (0, .45)], .16, [V3(0, 0, -1)]*4)
-    H = 5; va, vb = REED.v('mat', .03), REED.v('mat', .97)
-    for i in range(H):          # mats in widths, lapped, sagging between the poles
-        for j in range(4): u0, u1 = -.74+1.48*i/H-.01, -.74+1.48*(i+1)/H+.02; v0, v1 = .16+.82*j/4, .16+.82*(j+1)/4; z = lambda u, v: top-.05-.10*v-.05*math.sin(math.pi*((v-.16)/.82*2 % 1))+.012*(i % 2); f = g.uniform(0, 1) if j == 0 else f; p = [q(u0, v0, z(u0, v0)), q(u1, v0, z(u1, v0)), q(u1, v1, z(u1, v1)), q(u0, v1, z(u0, v1))]; l = .82*(hy if ax == 'y' else hx)/8; c = (.80+.2*((i*7) % 3)/2)*(.8 if j % 2 else 1.); _q(m, 'reed', p, [(f+j*l, va), (f+j*l, vb), (f+(j+1)*l, vb), (f+(j+1)*l, va)], c, [V3(0, 0, -1)]*4)
-    for v in (.24, .60, .93): a, b = q(-.92, v, top-.16-.10*v), q(.92, v+g.uniform(-.04, .04), top-.20-.10*v); trunk(m, a, b, .055, .045, .95, 6, steps=2, bend=.03); [bind(m, a+(b-a)*t, b-a, .13, 4, .016) for t in (.28, .72)]
-    for u in (-.44, .44): a, b = q(u, .05, top-.24), q(u*1.15, 1.02, top-.38); trunk(m, a, b, .06, .05, .9, 6)
-    for i in range(9): u, v = g.uniform(-.8, .8), g.choice([.12, .97]); p = q(u, v, top-.02-.12*abs(u)); blockstone(m, p-V3(0, 0, .10), (g.uniform(.16, .3), g.uniform(.12, .2), .14), g.uniform(0, 3), 'ashlar', .72, i, .02)
+    A = lambda u: spring+rise*math.sqrt(max(0, 1-u*u)); h = hx if ax == 'y' else hy; K = 5; va, vb = REED.v('mat', .03), REED.v('mat', .97); X = np.sin(np.linspace(-math.pi/3.4, math.pi/3.4, 13)); S = np.r_[0, np.cumsum(np.hypot(np.diff(X)*h, np.diff([A(x) for x in X])))]          # mats bent to the line the web had, sewn in widths, from rib to wall
+    for j in range(K):
+        at = lambda i, k, l: q(X[i], abs(X[i])+(1-abs(X[i]))*k/K, A(X[i])+.030+.012*l); f = g.uniform(0, 1); c = (.80, 1., .88, 1.06, .84)[j]
+        for i in range(12): _q(m, 'reed', [at(i, j, 0), at(i+1, j, 0), at(i+1, j+1.06, 1), at(i, j+1.06, 1)], [(f+S[i]/2, va), (f+S[i+1]/2, va), (f+S[i+1]/2, vb), (f+S[i]/2, vb)], c, [V3(-X[i_]*.8, 0, -1)/math.hypot(X[i_]*.8, 1) if ax == 'y' else V3(0, -X[i_]*.8, -1)/math.hypot(X[i_]*.8, 1) for i_ in (i, i+1, i+1, i)])
+    for u in (-.52, -.18, .20, .54): a, b = q(u, abs(u)+.02, A(u)-.02), q(u, .97, A(u)-.02); trunk(m, a, b, .036, .030, .9, 6)          # laths from the cross rib to the wall rib
+    for v in (.42, .66, .88):          # green poles bent under them, each end let into the side of a rib
+        U = np.linspace(-v, v, 9); P = [q(u, v+.03*math.sin(3*u+v*9), A(u)-.085) for u in U]; tube(m, P, [.040, .043, .045, .046, .046, .045, .043, .041, .037], 'spar', 'beam1', 7, .95); [bind(m, q(u, v+.03*math.sin(3*u+v*9), A(u)-.055), (P[5]-P[4]), .115, 4, .013) for u in (-.18, .20, *((-.52, .54) if v > .6 else ()))]
 
 
 # ---- timber ---------------------------------------------------------------------------------------------------------------------------------

@@ -64,14 +64,14 @@ STONES = np.array([(0.457, 0.4873, 0.0723, 0.0576), (0.6309, 0.4854, 0.0645, 0.0
 
 def onestone(g, w, h):
     """uv of a face w by h that shows one stone and no joint: (middle, scale a metre each way)."""
-    k = STONES[g.integers(len(STONES), size=5)]; q = np.minimum(k[:, 2]*.94/(w/2), k[:, 3]*.94/(h/2)); r = k[int(np.argmax(np.minimum(q, 1/3.)))]; return r[:2], np.minimum(1/3., r[2:]*.94/np.array([w/2, h/2]))
+    k = STONES[g.integers(len(STONES), size=5)]; q = np.minimum(k[:, 2]*.86/(w/2), k[:, 3]*.86/(h/2)); r = k[int(np.argmax(np.minimum(q, 1/3.)))]; return r[:2], np.minimum(1/3., r[2:]*.86/np.array([w/2, h/2]))
 
 
 def stonebox(m, c, size, yaw, col, top, skip, g):
     """A block with one stone of the sheet on every face."""
-    for k in 'senwt':
+    for k in 'senwtb':
         if k in skip: continue
-        w, h = (size[1 if k in 'ew' else 0], size[1] if k == 't' else size[2]); o, s_ = onestone(g, w, h); a, b = w/2*s_[0], h/2*s_[1]; m.box('ashlar', c, size, yaw, col, top, ''.join(q for q in 'senwtb' if q != k), uv=[(o[0]-a, o[1]-b), (o[0]+a, o[1]-b), (o[0]+a, o[1]+b), (o[0]-a, o[1]+b)])
+        w, h = (size[1 if k in 'ew' else 0], size[1] if k in 'tb' else size[2]); o, s_ = onestone(g, w, h); a, b = w/2*s_[0], h/2*s_[1]; m.box('ashlar', c, size, yaw, col, top, ''.join(q for q in 'senwtb' if q != k), uv=[(o[0]-a, o[1]-b), (o[0]+a, o[1]-b), (o[0]+a, o[1]+b), (o[0]-a, o[1]+b)])
 
 
 def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.07, gaps=()):
@@ -85,7 +85,8 @@ def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.0
             for p_, q_, hid in ((-.51, x0-.003, 'e'), (x0+.003, .51, 'w')): stonebox(m, [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.002), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''), r)
             zz += t
         m.box('ashlar', [*c, z], (1.012, thick-.006, h-.02), y, .42, 1., 't')          # the mortared heart: no light comes through a joint
-        if h > .5: m.box('ashlar', [*c, z+h-.01], (1.09, thick+.09, .13), y, r.uniform(.7, .95), .86)
+        x0 = r.uniform(-.12, .12)          # two coping stones, their own joint, laid over the heart
+        if h > .5: [stonebox(m, [*(c+u*(p_+q_)/2), z+h-.01+dz], (q_-p_-.006, thick+.10, .12), y, np.array([1., .98, .93])*r.uniform(.68, .95), .93, '', r) for p_, q_, dz in ((-.55, x0, 0.), (x0, .55, r.uniform(-.006, .012)))]
 
 
 def buttress(m, a, u, n, s, H, y, r):

@@ -134,11 +134,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomArmsMending.nif",
   "obnd": [
-   223,
-   8,
-   193,
-   401,
-   198,
+   214,
+   10,
+   151,
+   398,
+   196,
    246
   ]
  },
@@ -394,11 +394,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBarracksMending.nif",
   "obnd": [
-   278,
-   8,
-   193,
-   505,
-   198,
+   267,
+   10,
+   151,
+   503,
+   196,
    246
   ]
  },
@@ -558,17 +558,30 @@
    154
   ]
  },
+ "ARGFtmRoomBondCellIrons": {
+  "edid": "ARGFtmRoomBondCellIrons",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCellIrons.nif",
+  "obnd": [
+   -491,
+   30,
+   0,
+   -140,
+   169,
+   108
+  ]
+ },
  "ARGFtmRoomBondCellWall": {
   "edid": "ARGFtmRoomBondCellWall",
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondCellWall.nif",
   "obnd": [
-   -279,
+   -281,
    11,
    0,
-   -256,
+   -253,
    206,
-   137
+   146
   ]
  },
  "ARGFtmRoomBondDoors": {
@@ -693,11 +706,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomBondMending.nif",
   "obnd": [
-   -257,
-   8,
-   193,
-   -30,
-   198,
+   -268,
+   10,
+   151,
+   -32,
+   196,
    246
   ]
  },
@@ -1044,11 +1057,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCaptainMending.nif",
   "obnd": [
-   -207,
-   8,
-   193,
-   -28,
-   198,
+   -215,
+   10,
+   151,
+   -32,
+   196,
    246
   ]
  },
@@ -1188,9 +1201,9 @@
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomCellGate.nif",
   "obnd": [
    -3,
-   -3,
+   -5,
    2,
-   68,
+   71,
    3,
    139
   ]
@@ -1356,12 +1369,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortNestBox.nif",
   "obnd": [
-   -40,
-   -28,
+   -41,
+   -29,
    0,
    40,
    29,
-   24
+   26
   ]
  },
  "ARGFtmRoomFortReedScreen": {
@@ -1382,12 +1395,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortRopeCrate.nif",
   "obnd": [
-   -31,
-   -30,
+   -29,
+   -22,
    0,
-   31,
    29,
-   56
+   23,
+   53
   ]
  },
  "ARGFtmRoomFortRushMat": {
