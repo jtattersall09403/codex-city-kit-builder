@@ -1,0 +1,29 @@
+"""A hand-over lacks nothing a stranger should have seen: each big piece and room in a picture, each picture read, each fault cured."""
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import handover as H
+
+
+def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path):
+    (tmp_path / 'bases.json').write_text(json.dumps({'Hall': {'obnd': [-300, -300, 0, 300, 300, 500]}, 'Jar': {'obnd': [-20, -20, 0, 20, 20, 40]}}))
+    (tmp_path / 'refs.jsonl').write_text('\n'.join(json.dumps(r) for r in (
+        dict(id='town', key='Hall', section='town', pos=[1000, 0, 0]), dict(id='jar', key='Jar', section='town', pos=[9000, 0, 0]),
+        dict(id='fort', key='Hall', section='fort', pos=[90000, 0, 0]))))
+    (tmp_path / 'rooms/Cellar').mkdir(parents=True); (tmp_path / 'rooms/Cellar/room.json').write_text('{}')
+    run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
+    assert run('check') and H.faults(tmp_path)[0].startswith('no pictures')
+    run('add', '--picture', 'g/a.jpg', '--eye=-500,0,100', '--look', '1000,0,100')
+    assert [f.split(':')[0] for f in H.faults(tmp_path)] == ['in no picture', 'room in no picture', 'g/a.jpg']
+    run('add', '--picture', 'g/b.jpg', '--eye', '1270,0,2', '--look', '1285,0,2', '--origin', '0,0'); run('add', '--picture', 'g/c.jpg', '--room', 'Cellar')
+    run('read', 'a.jpg', 'good'); run('read', 'c.jpg', 'good'); run('read', 'b.jpg', 'basic', 'the fort wall is one flat colour')
+    assert H.faults(tmp_path) == ['g/b.jpg: basic: the fort wall is one flat colour']
+    run('cured', 'b.jpg', 'its stone has joints'); assert not run('check')
+
+
+def test_rooms_beside_the_draft_folder_are_asked_for_too(tmp_path):
+    d = tmp_path / 'draft'; d.mkdir(); (d / 'bases.json').write_text('{}'); (tmp_path / 'rooms').mkdir(); (tmp_path / 'rooms/Cellar.json').write_text('{}')
+    assert 'room in no picture: Cellar' in H.faults(d)
+    H.main(['add', str(d), '--picture', 'g/c.jpg', '--room', 'Cellar']); H.main(['read', str(d), 'c.jpg', 'good'])
+    assert H.faults(d) == []
