@@ -28,6 +28,6 @@
   {"id": "net-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "root side", "where": [0.8, 0.5], "foot": 1.96}, "why": "onions", "pose": [2.153, 0.694, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "net-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "fish side", "where": [0.8, 0.4], "foot": 1.96}, "why": "smoked fish", "pose": [2.034, -1.09, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "net-3", "piece": "hanging basket", "role": "dressing", "put": {"over": "wash side", "where": [0.2, 0.6], "foot": 1.96}, "why": "dried pods", "pose": [-2.025, 1.098, 1.96, 0.0], "form": "ware:HungBasket"},
-  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 0.95}, "pose": [-0.034, 2.975, 0.384, 0.0], "form": "made:gideon:GidFurnRushWallMat"}
+  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "n", "along": 0.52, "height": 0.95}, "pose": [0.038, 2.976, 0.384, 0.0], "form": "made:gideon:GidFurnRushWallMat"}
  ],
  "left_free": []}

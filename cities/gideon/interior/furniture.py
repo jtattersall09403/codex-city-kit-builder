@@ -589,7 +589,16 @@ def _(m):
 
 @piece('sea chart', 'wall map', 'hung', 'a house that lives by ships: its own water, drawn large', 'wall map (all of Tamriel and no harbour in it), painting (a ship and no course)')
 def _(m):
-    X, Z = .98, 1.36
+    sea(m, .98, 1.36)
+
+
+@piece('narrow sea chart', 'tapestry', 'hung', 'the same house, where the wall seen from the door is a narrow one', 'tapestry, small hanging (cloth, and nothing on them says ships)')
+def _(m):
+    sea(m, .60, 1.46)
+
+
+def sea(m, X, Z):
+    """A framed chart of the bay, 2X wide and Z high."""
     paint(m, [(-X + .05, .05), (X - .05, .05), (X - .05, Z - .05), (-X + .05, Z - .05)], .018, 'linen', 1.12)
     flat(m, [(-X + .03, .03), (X - .03, .03), (X - .03, Z - .03), (-X + .03, Z - .03)], .022, .036, OAK, .7)
     for z in (0, Z - .06):
@@ -614,19 +623,19 @@ def _(m):
                     continue
                 p, q = np.array(E(*a)), np.array(E(*b))
                 n = np.array([-(q - p)[1], (q - p)[0]]) / np.linalg.norm(q - p) * .0045
-                paint(m, [p - n, q - n, q + n, p + n], .0158, 'blue', .55)
+                paint(m, [p - n, q - n, q + n, p + n], .0158, 'red', .28)
     o = np.array(E(-.02, .20))
     for k in range(16):                                                                      # courses run from the rose over the open water
         t = k * math.tau / 16 + .1
         d = np.array([math.cos(t), math.sin(t)])
-        L = min((X - .07 - abs(o[0])) / max(abs(d[0]), .01), ((Z - .07 - o[1]) if d[1] > 0 else (o[1] - .07)) / max(abs(d[1]), .01), .62)
+        L = min((X - .07 - abs(o[0])) / max(abs(d[0]), .01), ((Z - .07 - o[1]) if d[1] > 0 else (o[1] - .07)) / max(abs(d[1]), .01), .62 * X / .98)
         n = np.array([-d[1], d[0]]) * .0016
         paint(m, [o - n, o + d * L - n, o + d * L + n, o + n], .0172, 'red', .8)
     for k in range(8):
         t = k * math.tau / 8
-        d, L = np.array([math.cos(t), math.sin(t)]), .125 if k % 2 == 0 else .075
+        d, L = np.array([math.cos(t), math.sin(t)]), (.125 if k % 2 == 0 else .075) * X / .98
         n = np.array([-d[1], d[0]])
-        paint(m, [o, o + d * L * .28 - n * L * .2, o + d * L], .0150, 'blue', .8)
+        paint(m, [o, o + d * L * .28 - n * L * .2, o + d * L], .0150, 'red', .28)
         paint(m, [o, o + d * L, o + d * L * .28 + n * L * .2], .0150, 'red', 1.05)
 
 
@@ -691,33 +700,6 @@ def _(m):
             m.lathe('cloth', (X, y, z), [(f * 1.7, 0), (f * 1.25, .008), (f, .018), (f * .97, L), (f * .55, L - .003)], 6, .96, vscale=9., wraps=.02)
             pale(m)
             craft.pin(m, (X, y, z + L - .006), (X + .002, y, z + L + .012), .0018, IRON, 'worn', 3, (False, True))
-
-
-@piece('grille counter', 'counter', 'table', 'whoever pays out money to people he does not trust', 'counter, panelled screen (one hides nothing, one sells nothing)',
-       tops=((.95, .78, .15, -.17, None),), bands=(0, .05, .3, .9, 1.0, 1.35, 1.9), across=True)
-def _(m):
-    x, y = carcass(m, 1.72, .70, .95, TAR)
-    panelled(m, -x + .03, x - .03, .07, .89, y + .026, 3, TAR, n=1)
-    boards(m, -x + .03, x - .03, y - .008, y + .003, .05, .90, 6, TAR, along='z')
-    ends(m, x, y, .045, .89, TAR)
-    boards(m, -x + .03, x - .03, -y + .02, y - .002, .42, .445, 2, TAR)
-    Yg = .10
-    for q in (-.83, .83):
-        wd(m, q - .028, q + .028, Yg - .028, Yg + .028, .95, 1.98, TAR)
-    for q in (-.24, .24):
-        wd(m, q - .020, q + .020, Yg - .022, Yg + .022, .95, 1.94, TAR)
-    wd(m, -.88, .88, Yg - .045, Yg + .045, 1.94, 2.0, TAR, arris=.012)
-    wd(m, -.80, .80, Yg - .020, Yg + .020, 1.30, 1.345, TAR)
-    for a, b in ((-.81, -.26), (.26, .81)):
-        wd(m, a, b, Yg - .018, Yg + .018, .955, .985, TAR)
-        for q in np.linspace(a, b, 6)[1:-1]:
-            bar(m, (q, Yg, .98), (q, Yg, 1.305), .014, .014, IRON)
-    for q in np.linspace(-.81, .81, 15)[1:-1]:                                                # flat iron, riveted where it crosses; the middle stands open below
-        if min(abs(q - .24), abs(q + .24)) > .03:
-            bar(m, (q, Yg - .004, 1.34), (q, Yg - .004, 1.945), .020, .005, IRON, up=(0, 1, 0))
-    for z in (1.50, 1.65, 1.80):
-        bar(m, (-.81, Yg + .003, z), (.81, Yg + .003, z), .020, .005, IRON, up=(0, 1, 0))
-    strap(m, (-.20, .30, .9505), (.20, .30, .9505), .10, .004, BRONZE)                        # worn bright where the coin slides
 
 
 # ---------------------------------------------------------------- the boats and the harbour
@@ -1222,8 +1204,6 @@ def entry(name):
     out['tops'] = [dict(z=z, outline=[[-x, c - y], [x, c - y], [x, c + y], [-x, c + y]], head=head) for z, x, y, c, head in q['tops']]
     if q['kind'] in ('table', 'shelf', 'station'):
         out['use'] = [dict(side='-y', stand=[0., round(float(lo[1]) - STAND, 3)])]
-        if q['more'].get('across'):                        # he who is served stands on the other side
-            out['use'].append(dict(side='+y', stand=[0., round(float(hi[1]) + STAND, 3)]))
     if q['kind'] == 'table' and 'bears' in held[q['like']]:
         out['bears'] = held[q['like']]['bears']
     if q['kind'] == 'seat':

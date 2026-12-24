@@ -1,6 +1,6 @@
 # Gideon interiors: where each room stands
 
-61 of 61 rooms handed over, 61 without a fault. Furthest behind: Archive, BathInn, CoastHold.
+61 of 62 rooms handed over, 62 without a fault. Furthest behind: Archive, BathInn, CoastHold.
 
 Written by `furnish.py --worklog` from the rooms themselves. Every loose thing is a held one, asked for by a goods row; the furniture is held, or one of the made pieces listed below. A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.
 
@@ -9,11 +9,11 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | Beds and seats that can be reached and got into | 61 beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |
 | Bedding | every bed used is a held piece that brings its own; nothing is laid on it |
 | What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |
-| Cost, by docs/cost.md | 42 made models, 192 to 3360 triangles, on six shared sheets, no bake but corner shade in the vertex colours; 4 are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |
+| Cost, by docs/cost.md | 47 made models, 192 to 3360 triangles, on six shared sheets, no bake but corner shade in the vertex colours; 4 are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |
 
 | Ruling we work to | How the rooms meet it |
 |---|---|
-| Every interior serves the player | all 61 rooms give something to do or take; the uses were changed for it |
+| Every interior serves the player | all rooms give something to do or take; the uses were changed for it |
 | A view is not a give | no row of the table counts a view or a trade only watched |
 | Nobody new, no shell rebuilt | each new use belongs to a person who already lives or works there; made furniture now stands in 56 rooms |
 | Wares on show are what the trader sells | the table points to the goods row in each shop; the stock lists must match those rows |
@@ -25,7 +25,7 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | Every chest opens | **was short:** seven tables with a drawer had nothing in it. Each has contents now, and the writer adds them |
 | Made furniture with the same care | **was short:** no piece was made. The made ones are listed below, each cut with real joints and looked at close up; four generated studies were used, and none is in the repository |
 | Loose things are never remodelled | met: nothing a player could take was made; a book, weights and candles on a made piece are fixed to it |
-| Not one room like another | **was short:** small hanging stood in 46 rooms of 61, small rug in 41, chair in 39. The commonest now are the lamps (36 and 34), the peg shelf and the narrow bed (33 each), the small chest (32) and the tapestry (31); every other kind is in fewer than half |
+| Not one room like another | **was short:** small hanging stood in 46 rooms of the first 61, small rug in 41, chair in 39. The commonest now are the lamps (36 and 34), the peg shelf and the narrow bed (33 each), the small chest (32) and the tapestry (31); every other kind is in fewer than half |
 | Every room dressed for its use | **was short:** the shops of one room had no counter, the offices no pigeonholes or high desk, the boats four kinds of thing. See the list below |
 | A chair faces its table | met: a seat is placed by its table and turned to it; the new chairs took the same places |
 | No fur on beds | the bed forms are held ones; the change of cover is made where the rooms are taken in |
@@ -35,67 +35,37 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 
 ## Whose room it is
 
-Read from `programme.json`, `motifs.json` and every furniture row. The question for each room is what a stranger sees from the door that says whose it is. A reason written beside a plain cloth does not count: the player sees the cloth and not the reason.
+The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each room file now says `whose` it is, read from there. No sign and no banner is ours: those are hung in the game. So the furniture has to say it, from the door.
 
-**What is allowed.** The programme lets three kinds of mark into the city: its own heron and reed, the Company's cog, and what a trade or a temple shows of its work. No other power's mark may hang.
-
-**Marks that already exist** (`motifs.json`), so none has to be invented:
-
-| Owner | Its mark | Where it is now |
+| Owner | The room | What a stranger sees that says so |
 |---|---|---|
-| The city, its council and its court | forked madder cloth, gold stem, paired fronds; the heron in reeds | outdoors, the court's seal, the mansion's stone relief |
-| The Temple of Dibella | a lily of folded bronze petals on madder | outdoors and in the temple's own rooms |
-| The Topal Bay Company | a blue cog on three waves, on a pale round | made as a board, placed nowhere |
-| The arena | pennons banded in madder | on the rim outdoors, and in the building of the Ring |
+| The civic council | `CouncilSeat` | the Speaker's chair under the heron, two seats on each side with a candelabrum before them, the register open on its lectern; the city's acts in rolls on both wings' walls |
+| | `HearingHall` | the judge's bench, the clerk's desks, sentences and appeals in rolls downstairs and up |
+| | `Archive` | long survey rolls on the wall opposite the shelves, the chained register, a candelabrum kept away from the paper |
+| | `HomeCastleGateTollHouse` | the toll rolls over the counting desk, with a candelabrum |
+| The council's watch | `Custody` | the register open on the high desk, the cells, the arms rack upstairs, a map of the rounds |
+| | `Home32` | the arms rack, the map of the bay, a month's reports to a roll |
+| The Topal Bay Company | `HomeCompany` | the contract desk, and past it through the arch the chart of the bay; the case of samples under the window; the iron door |
+| | `HomeCastleBankFactors` | the same bay, wide, on the wall across from the door; the cargo ledger on the high desk |
+| The Ruction Ring | `RuctionHall` | the ring of sand and its benches, a rack for the fighters, the betting ledger, the fixer behind the barred counter that is built there |
+| | `Home40` | the betting ledger shut on the table, a skull with a silver tooth among other people's things |
+| The temple of Dibella | `Dibellaseum` | the altar, with a stand of candles on each side of it under the lilies, flowers, a lute where the singer stands |
+| | `Vesting`, `Retreat` | candles and a garland for the altar on the pegs' ledge; a flower in a cup beside her hymnbook |
+| The smugglers | `WatchCellar` | hides and salt by the ladder, casks and crates in the bays, and at the far end a neat table and a locked chest on its step |
 
-### The rooms
+**Corrected.** Two hangings were described as the Empire's dragon, one as the Company's flag and one as an old banner of the gate. A cloth of ours carries no mark, so each is now a rack of rolls, or a plain hanging that says nothing of an owner.
 
-| Room | Owner | What says so today | Verdict |
-|---|---|---|---|
-| `CouncilSeat` | the council | the heron relief, the star floor, the Speaker's chair with two seats on each side | says it by its building; its cloths are plain |
-| `HearingHall` | the court | the benches, the round for the witness, the rail | says court; nothing says whose court. One hanging is described as the Empire's dragon, which the programme does not allow |
-| `Custody` | the watch | the cells, the desk, the weapon rack | says jail; nothing says the city's watch |
-| `Home32` | the watch | armour stand, weapon rack, a wall map | says soldier; nothing says the city's watch. One hanging is described as the Empire's dragon |
-| `HomeCastleGateTollHouse` | the city's toll | clerks' tables and chests | **nothing** |
-| `HomeCastleBankFactors` | the harbour officer and the Company's factor | a high desk, a letter rack, a map | **nothing** of either |
-| `HomeCompany` | the Topal Bay Company | a contract desk, maps, an iron door | says office; **nothing** of the Company |
-| `Home27` | the Company's mage | scorched posts, books, a long table | says mage; nothing of the Company |
-| `Home35` | the Company's guard | swords, a practice post | says fighter; nothing of the Company |
-| `Home25` | the Castle Bank | a counter, a strongbox, ledgers | says office; little says bank |
-| `HomeCastleBankTallyHouse` | the bank's clerks | a weigh beam, a tally board | says clerks; enough for a home |
-| `Dibellaseum` | the temple | the altar, the flower in the floor, the lilies | says it |
-| `Vesting` | the temple | robes, linen, the built lily | says it when the robes are up; the offering chest is plain |
-| `Retreat` | the temple's priestess | the built lily, a kneeling chair, a plain bed | says it, quietly, which is right for a cell |
-| `Home19` | the temple's singer | a stool and a stand | a home; nothing owed |
-| `Home15` | the temple's chandler | the dipping frame, candles by the bundle | says his trade, which is what it should say |
-| `RuctionHall` | the Ruction Ring | the pit, stools, buckets, the betting table | says it |
-| `Home40` | the Ring's fixer | other people's things | rightly hides it |
-| `Home41` | a fighter of the Ring | a practice post, wraps, a cup | says fighter; nothing of the Ring |
-| `CoastHold`, `RiverCabin` | the Soulrest coaster | cargo, a pallet, a chart | say boat; nothing says one crew |
-| `SaltHold` | the Salt lighter | salt and iron | says it by its load |
+**Made for this:** the roll rack, the sea chart in two shapes, the sample case and the votive stand. A barred counter was made and taken out again, because the Ring has one built in.
 
-Castle Giovesse and Gideon South Watch have no room in this furniture file, so they wait for the list.
+**Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth went from 922 triangles to 634. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
 
-### What I propose, held pieces first
+**Left at 90**
 
-| Owner | Piece | Held pieces looked at | Rooms |
-|---|---|---|---|
-| Council and court | **Council cloth**: the madder cloth with the gold stem and fronds, cut for a wall behind a chair | tapestry, small hanging: both plain | `CouncilSeat`, `HearingHall` (in place of the dragon) |
-| | **Seal board**: a framed board with the city's bronze seal over a row of hung writs | wall map, painting: neither carries a mark | `HearingHall`, `CouncilSeat`, `HomeCastleGateTollHouse` |
-| Watch | **Key board**: numbered hooks with the iron keys fixed to it, the heron painted above | cloak pegs: the right shape, but pegs | `Custody` |
-| | **Watch shields**: three of a pattern on a rail, heron and reed painted | shield stand: 2.2 m tall, and it stands on the floor | `Custody`, `Home32` (in place of the dragon) |
-| Toll and harbour | **Toll chest-table**: a counting table with a coin slot, three hasps and the city's seal burnt in | desk, strongbox: private furniture | `HomeCastleGateTollHouse`, `HomeCastleBankFactors` |
-| The Company | the Company's **held banner**, from the game side, first of all | - | `HomeCompany`, one place |
-| | **Cog roundel**: the board that is already made, for a chimney breast | none carries the cog | `HomeCompany`, `HomeCastleBankFactors` on her side only |
-| | **Half ship**: a hull cut down its length on a board, as builders and owners hang them | painting, wall map: say sea, not ship owner | `HomeCompany` |
-| | **Sample case**: a shallow case of small boxes, one to a hold | crate, low shelf: say store | `HomeCompany` |
-| Castle Bank | **Iron-bound press**: a tall cupboard strapped with iron, three locks in a row | cupboard, fine chest: any house has them | `Home25` |
-| | **Coin table**: a table top with cut channels for counting | square table: says dinner | `Home25`, `HomeCastleBankTallyHouse` |
-| Temple | **Lily panel**: a kneeling rail with the bronze lily over it | offering table, already made: no mark on it | `Vesting`, `Retreat` |
-| The Ring | **Bout board**: names in two columns with a peg to each, banded in the arena's madder | tally board, already made: says a clerk | `RuctionHall`, `Home41` |
-| Soulrest coaster | **Name board**: the painted band the hull has, on a plank | none | `CoastHold`, `RiverCabin` |
-
-The mage's and the guard's homes, the singer's and the clerks' need no made piece: a small thing of the Company's or the bank's, already held, is enough. Nothing here is built until the list for Gideon arrives.
+- In `RuctionHall` the fighters' rack stands by the foot of the stairs, partly behind the rail from some seats.
+- The sample case is in `HomeCompany` alone. In the factor's house it would close the way to the store boards, which already show a basket from each hold.
+- `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
+- The Company's banner belongs in `HomeCompany` and is hung by the game side.
+- `WatchCellar` was placed against the solid shapes of its shell, because its drawn walls are not on the data branch.
 
 ## Left at 90
 
@@ -115,13 +85,13 @@ The mage's and the guard's homes, the singer's and the clerks' need no made piec
 | cooling rack | `GidFurnCoolingRack` | 1228 | Home28, Home34 | a bakehouse or a smokehouse: air goes through every shelf | tried: mid shelf, open shelf (solid boards hold the damp) |
 | crockery rack | `GidFurnCrockeryRack` | 460 | 11 rooms | a kitchen that has plates enough to show | tried: wall shelf (one board) |
 | letter rack | `GidFurnLetterRack` | 730 | 15 rooms | a clerk, a courier, a copyist: a hole for each name | tried: wall shelf (papers slide off it) |
-| peg shelf | `GidFurnPegShelf` | 388 | 33 rooms | by a door or a bed: a ledge over a row of turned pegs | tried: wall shelf, cloak pegs (one or the other) |
+| peg shelf | `GidFurnPegShelf` | 388 | 32 rooms | by a door or a bed: a ledge over a row of turned pegs | tried: wall shelf, cloak pegs (one or the other) |
 | price board | `GidFurnPriceBoard` | 326 | 12 rooms | whoever sells over a counter | tried: painting, small hanging (neither can be written on) |
-| tally board | `GidFurnTallyBoard` | 1698 | 20 rooms | a store, a hold, a watch: a peg moved for each load | tried: small hanging, wall map (nothing on them counts) |
-| red wall cloth | `GidFurnRedWallCloth` | 922 | 20 rooms | a household with some money | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
-| striped wall cloth | `GidFurnStripedWallCloth` | 922 | 19 rooms | anyone by the water: it was an awning once | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
-| ochre wall cloth | `GidFurnOchreWallCloth` | 922 | 25 rooms | marsh dye on town wool | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
-| rush wall mat | `GidFurnRushWallMat` | 480 | 23 rooms | poor or plain rooms: it keeps the damp off the bed | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| tally board | `GidFurnTallyBoard` | 1698 | 21 rooms | a store, a hold, a watch: a peg moved for each load | tried: small hanging, wall map (nothing on them counts) |
+| red wall cloth | `GidFurnRedWallCloth` | 634 | 20 rooms | a household with some money | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| striped wall cloth | `GidFurnStripedWallCloth` | 634 | 18 rooms | anyone by the water: it was an awning once | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| ochre wall cloth | `GidFurnOchreWallCloth` | 634 | 25 rooms | marsh dye on town wool | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
+| rush wall mat | `GidFurnRushWallMat` | 420 | 23 rooms | poor or plain rooms: it keeps the damp off the bed | tried: small hanging (forty-six rooms had it), tapestry (too wide for a pier between two windows) |
 | red floor rug | `GidFurnRedFloorRug` | 192 | 9 rooms | beside a bed or before a hearth, in a house with some money | tried: small rug, woven rug (the same two in every house of the town) |
 | ochre floor rug | `GidFurnOchreFloorRug` | 192 | 13 rooms | marsh dye on town wool, before a bed | tried: small rug, woven rug (the same two in every house of the town) |
 | rush floor mat | `GidFurnRushFloorMat` | 320 | 11 rooms | poor or working rooms: three strips of plaited rush sewn side by side | tried: small rug, woven rug (the same two in every house of the town) |
@@ -129,22 +99,27 @@ The mage's and the guard's homes, the singer's and the clerks' need no made piec
 | pigeonhole case | `GidFurnPigeonholeCase` | 2110 | Archive, CouncilSeat, Home25 | rolls, bonds, bills of lading: a hole to a ship or a family | tried: bookcase, mid shelf (rolls roll out of them) |
 | clerk's high desk | `GidFurnClerksHighDesk` | 672 | 8 rooms | a counting house: he stands to it all day | tried: desk (a sitter's) |
 | lectern | `GidFurnLectern` | 1012 | 7 rooms | one book kept open: a temple, a court, a singer, a copyist | tried: desk, end table (flat, and a sitter's) |
-| panelled settle | `GidFurnPanelledSettle` | 692 | 8 rooms | an inn, a waiting room, a guild: its back keeps the draught off | tried: long bench, back bench (no back, or a low one) |
-| panelled screen | `GidFurnPanelledScreen` | 1280 | BathInn, Home19, Home20, Home27, Home33, RuctionHall | a bed in a room others walk through, a bath, a vestry | tried: cloth rack, tapestry (one can be seen through, one needs a wall) |
+| panelled settle | `GidFurnPanelledSettle` | 692 | 7 rooms | an inn, a waiting room, a guild: its back keeps the draught off | tried: long bench, back bench (no back, or a low one) |
+| panelled screen | `GidFurnPanelledScreen` | 1136 | BathInn, Home19, Home20, Home27, Home33, RuctionHall | a bed in a room others walk through, a bath, a vestry | tried: cloth rack, tapestry (one can be seen through, one needs a wall) |
 | offering table | `GidFurnOfferingTable` | 1590 | Dibellaseum | a shrine room or a vestry | tried: end table, narrow table (kitchen tables) |
 | court rail | `GidFurnCourtRail` | 2000 | HearingHall, Home25 | where the public must stop: a court, a bank | tried: long bench, counter (it must be seen through) |
+| roll rack | `GidFurnRollRack` | 1192 | Archive, CouncilSeat, HearingHall, Home32, HomeCastleGateTollHouse | the council and its court: what was decided, rolled, tied and kept in sight | tried: letter rack, pigeonhole case (letters, not records; the case stands on the floor) |
+| sea chart | `GidFurnSeaChart` | 520 | HomeCastleBankFactors | a house that lives by ships: its own water, drawn large | tried: wall map (all of Tamriel and no harbour in it), painting (a ship and no course) |
+| narrow sea chart | `GidFurnNarrowSeaChart` | 520 | HomeCompany | the same house, where the wall seen from the door is a narrow one | tried: tapestry, small hanging (cloth, and nothing on them says ships) |
+| sample case | `GidFurnSampleCase` | 1024 | HomeCompany | a merchant house: a box from each hold, open for a buyer's hand | tried: low shelf, crate (nothing on them shows what the house sells) |
+| votive stand | `GidFurnVotiveStand` | 2132 | Dibellaseum | a temple: a light for everyone who asked for something | tried: candle stand, table candle (one person's light) |
 | chart table | `GidFurnChartTable` | 1132 | HomeCompany | a master or a pilot; the rim holds things in a swell | tried: desk (things slide off it at sea) |
 | bench locker | `GidFurnBenchLocker` | 706 | Home32 | a cabin or a hold: he sits on what he owns | tried: long bench, household chest (one shuts nothing away, one is not a seat) |
 | lashed casks | `GidFurnLashedCasks` | 3360 | RuctionHall | a hold, a wharf store: two casks chocked and roped for sea | tried: store barrel (stands on end; nobody ships one so) |
 | net frame | `GidFurnNetFrame` | 1866 | Home35 | whoever knots or mends nets | tried: drying net, hide frame (a net hung up, not one being made) |
-| dye vat | `GidFurnDyeVat` | 1098 | HomeDyer | a dyer: cloth steeps in it and is wrung on the post | tried: store barrel, great urn (too narrow to work cloth in) |
+| dye vat | `GidFurnDyeVat` | 978 | HomeDyer | a dyer: cloth steeps in it and is wrung on the post | tried: store barrel, great urn (too narrow to work cloth in) |
 | weigh beam | `GidFurnWeighBeam` | 1158 | HomeCastleBankTallyHouse, HomeCastleGateTollHouse | a toll house, a tally house, a fish store: nothing passes unweighed | tried: hanging scales (for a pinch, not for a sack) |
 | rush chair | `GidFurnRushChair` | 1054 | 20 rooms | a kitchen, a poor room, a workshop | tried: chair (thirty-nine rooms had the same one) |
-| panel chair | `GidFurnPanelChair` | 897 | 12 rooms | the head of a house, an office, whoever is being waited for | tried: chair (thirty-nine rooms had the same one), fine chair |
-| turned stool | `GidFurnTurnedStool` | 534 | 14 rooms | a workbench or a counter | tried: high stool (twenty-seven rooms had it), stool (a marsh stump) |
-| low bookrest table | `GidFurnLowBookrestTable` | 926 | 11 rooms | a sitter who reads or mends by one lamp | tried: end table (twenty-six rooms had it) |
-| short cargo rack | `GidFurnShortCargoRack` | 1536 | Shopfloor | a narrow hold | tried: mid shelf, open shelf (nothing holds the load) |
-| small casks | `GidFurnSmallCasks` | 3360 | CoastHold | a narrow hold: two half casks | tried: store barrel (stands on end; nobody ships one so) |
+| panel chair | `GidFurnPanelChair` | 897 | 13 rooms | the head of a house, an office, whoever is being waited for | tried: chair (thirty-nine rooms had the same one), fine chair |
+| turned stool | `GidFurnTurnedStool` | 534 | 15 rooms | a workbench or a counter | tried: high stool (twenty-seven rooms had it), stool (a marsh stump) |
+| low bookrest table | `GidFurnLowBookrestTable` | 926 | 12 rooms | a sitter who reads or mends by one lamp | tried: end table (twenty-six rooms had it) |
+| short cargo rack | `GidFurnShortCargoRack` | 1536 | Shopfloor, WatchCellar | a narrow hold | tried: mid shelf, open shelf (nothing holds the load) |
+| small casks | `GidFurnSmallCasks` | 3360 | CoastHold, WatchCellar | a narrow hold: two half casks | tried: store barrel (stands on end; nobody ships one so) |
 | small cutting slab | `GidFurnSmallCuttingSlab` | 404 | Home39, HomeUpperGateEelSeller | a shed or a stair foot, where fish is cut | tried: work table, small table (wood stays wet) |
 | small candle frame | `GidFurnSmallCandleFrame` | 3086 | Home15 | a chandler with one room | tried: cloth rack, resin strings (nothing shows how a candle is made) |
 | small cooling rack | `GidFurnSmallCoolingRack` | 1228 | Home21, Home39, HomeUpperGateHerbDryer | a kitchen or a smokehouse with little wall | tried: mid shelf, open shelf (solid boards hold the damp) |
@@ -240,3 +215,4 @@ Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): 61 rooms looked
 | Shopfloor | handed over | general goods for sale; his locked takings | - | the lead's sitting | 4186cb8b |
 | SmithyShop | handed over | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | the lead's sitting | 14a129d1 |
 | Vesting | handed over | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | - | the lead's sitting | 4186cb8b |
+| WatchCellar | no fault | the smugglers' strongroom chest, locked; the tally that says which night | - | to be looked at from its views; the lead's sitting | 6eea5ee0 |

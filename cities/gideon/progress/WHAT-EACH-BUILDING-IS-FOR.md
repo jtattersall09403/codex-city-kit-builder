@@ -4,12 +4,12 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 
 | Measure | Gideon now | The mark we aim at |
 |---|---|---|
-| Buildings that are only homes | 13 of 61, 21% | about a fifth |
-| Doors open for some part of the day | 41 of 61, 67% | about 60% |
-| Buildings that give the player something | 61 of 61 | four homes in five |
+| Buildings that are only homes | 13 of 62, 21% | about a fifth |
+| Doors open for some part of the day | 41 of 62, 66% | about 60% |
+| Buildings that give the player something | 62 of 62 | four homes in five |
 | Buildings with a new use | 30 | - |
 
-## The 61 rooms
+## The rooms
 
 | Room | Who has it | Use before | Use now | Open | What a player gets | On which things | Why |
 |---|---|---|---|---|---|---|---|
@@ -74,6 +74,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Shopfloor` | Titus Faenius | shop | shop | 8-20 | general goods for sale; his locked takings | behind-the-counter-small-chest | place record: the general trader |
 | `SmithyShop` | Gaxeel Ironhand | shop | shop | 8-20 | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | place record: the smith and his four stations |
 | `Vesting` | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | vestments-small-chest | the priestess hides people here until a boat takes them |
+| `WatchCellar` | the smugglers | hideout | hideout | locked, or a boat | the smugglers' strongroom chest, locked; the tally that says which night | strongroom-chest-household-chest; counting-table-desk-holds | the programme gives it to the ring that Gideon South Watch serves |
 
 ## What the people and stock records follow
 
@@ -123,6 +124,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `PlaitCabin` | a few small finds in one basket |
 | `Retreat` | one book; the chest is locked |
 | `SaltHold` | the bars can be picked up; taking them is theft |
+| `WatchCellar` | it is under the old watch, not in the city |
 
 ## The other 29 spaces
 
