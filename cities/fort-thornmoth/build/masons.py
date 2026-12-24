@@ -67,10 +67,10 @@ def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.0
         zz = z          # laid, not cut: courses of squared stone, each with its own length and joint
         while zz < z+h-.05:
             t = min(r.uniform(.24, .36), z+h-zz); t = z+h-zz if z+h-zz-t < .14 else t; x0 = r.uniform(-.18, .18)
-            for p_, q_ in ((-.51, x0-.008), (x0+.008, .51)): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.012, .012)), zz], (q_-p_, thick*r.uniform(.97, 1.03), t-.012), y+r.uniform(-.012, .012), np.array([1., .97, .90])*r.uniform(.74, 1.02), .97, 'b')
+            for p_, q_, hid in ((-.51, x0-.008, 'e'), (x0+.008, .51, 'w')): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.004, .004)), zz], (q_-p_, thick*r.uniform(.985, 1.015), t-.010), y, np.array([1., .97, .90])*r.uniform(.74, 1.02), 1. if zz+t < z+h-.01 else .97, 'b'+hid+('t' if zz+t < z+h-.01 else ''))
             zz += t
-        m.box('ashlar', [*c, z], (.94, thick-.06, h-.03), y, .30, 1., '')          # the mortared heart: no light comes through a joint
-        if h > .5: m.box('ashlar', [*c, z+h-.01], (1.14, thick+.14, .14), y, r.uniform(.7, .95), .86)
+        m.box('ashlar', [*c, z], (1.0, thick-.03, h-.03), y, .30, 1., 't')          # the mortared heart: no light comes through a joint
+        if h > .5: m.box('ashlar', [*c, z+h-.01], (1.09, thick+.09, .13), y, r.uniform(.7, .95), .86)
 
 
 def buttress(m, a, u, n, s, H, y, r):
@@ -135,13 +135,24 @@ def rolls(m, q, z, sec, over, gables=(), col=1., mat='tile'):
             if d0 < 0: m.tris(mat, np.array([[P(d0, -r_, -.01), P(d0, r_, -.01), P(d0, 0, h)]]), np.array([[(u-.02, .1), (u+.02, .1), (u, .13)]]), .22)
 
 
+def ridgetiles(m, a, b, r=.15, col=1., seed=0):
+    """Half-round tiles lapped up a hip or along a ridge, each a little wider at its lower end, bedded in mortar; the lowest closed."""
+    a, b = np.asarray(a, float), np.asarray(b, float); a, b = (a, b) if a[2] <= b[2] else (b, a); d = b-a; L = np.linalg.norm(d); t = d/L; x = craft.unit(np.cross(t, (0, 0, 1.))); y = np.cross(x, t); y = y if y[2] > 0 else -y; n = max(1, round(L/.48)); g = np.random.default_rng(int(abs(a.sum()+b.sum())*13) % 9999+seed); A = np.linspace(0, math.pi, 4)
+    for i in range(n):
+        p, q = a+d*i/n-t*.05, a+d*(i+1)/n; w = g.uniform(-.008, .008); c = col*np.array([1., .96, .94])*g.uniform(.80, 1.14); R0, R1 = r*1.12, r*.92; u = (int(g.integers(12))+.5)/12; v = g.uniform(0, 1)
+        E = [[o+x*(math.cos(k)*R+w)+y*(math.sin(k)*R*.92-.05) for k in A] for o, R in ((p, R0), (q, R1))]; N = [x*math.cos(k)+y*math.sin(k) for k in A]
+        for j in range(3):
+            Q = [E[0][j], E[0][j+1], E[1][j+1], E[1][j]]; f = np.cross(Q[1]-Q[0], Q[3]-Q[0])@(N[j]+N[j+1]) > 0; U = [(u-.03+.06*j/3, v), (u-.03+.06*(j+1)/3, v), (u-.03+.06*(j+1)/3, v+.21), (u-.03+.06*j/3, v+.21)]; M = [N[j], N[j+1], N[j+1], N[j]]; K = [c*.86, c*.86, c*1.04, c*1.04]; o_ = slice(None) if f else slice(None, None, -1); m.quad('tile', *Q[o_], U[o_], K[o_], M[o_])
+        e = E[0]; T_ = [[e[0], e[k+1], e[k]] for k in (1, 2)]; T_ = [w_ if np.cross(w_[1]-w_[0], w_[2]-w_[0])@t < 0 else w_[::-1] for w_ in T_]; m.tris('ashlar' if i == 0 else 'tile', np.array(T_), np.tile([[u-.02, v], [u+.02, v], [u, v+.03]], (2, 1, 1)), .8 if i == 0 else .32)
+
+
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
     if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
     sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='spar' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
         rolls(m, q, z, sec, over, col=col)
         for a, b in ridges(q, (), over, sec, z):
-            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .24, .9, ends=True)
+            if math.dist(a, b) > .3: ridgetiles(m, np.add(a, (0, 0, .06)), np.add(b, (0, 0, .06)))
         c = q.mean(0); m.lathe('ashlar', (*c, top-.12), [(.30, 0), (.22, .22), (.12, .30), (.24, .46), (.24, .62), (.02, .84)], 6, .85)
     return top
 

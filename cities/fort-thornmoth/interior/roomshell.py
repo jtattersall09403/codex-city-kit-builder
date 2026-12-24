@@ -21,7 +21,7 @@ RED = np.array([1.55, .74, .52]); GREY = np.array([.98, .97, .95]); PARTY = .5; 
 
 class Cell:
     def __init__(self, id, turn=0.):
-        self.id = id; self.turn = turn; self.pieces = {}; self.solids = []; self.lights = []; self.fires = []; self.reserves = []; self.uses = []; self.walls = []; self.doors = []; self.rooms = []; self.checks = {}; self.routes = {}; self.views = {}; self.things = []; self.free = []; self.leaves = []
+        self.id = id; self.turn = turn; self.pieces = {}; self.solids = []; self.lights = []; self.fires = []; self.reserves = []; self.uses = []; self.walls = []; self.doors = []; self.rooms = []; self.checks = {}; self.routes = {}; self.views = {}; self.things = []; self.free = []; self.leaves = []; self.gates = []
     def p(self, name): return self.pieces.setdefault(name, Mesh())
     def solid(self, c, size, yaw=0., tilt=0.):          # middle, size, turn; tilt: a ramp that climbs along its own x
         a, b, s, t = math.cos(yaw), math.sin(yaw), math.sin(tilt), math.cos(tilt); self.solids.append((np.array(c, float), np.array(size, float), np.array([[a*t, -b, -a*s], [b*t, a, -b*s], [s, 0, t]])))

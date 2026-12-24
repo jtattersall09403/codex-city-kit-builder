@@ -42,12 +42,15 @@ def milestone(m, x, y, yaw):
     z = G(x, y); m.lathe('rock', (x, y, z-.3), [(.25, 0), (.235, .55), (.25, .60), (.225, 1.2), (.20, 1.32), (.10, 1.40), (.0, 1.41)], 10, [.7, 1.15, 1.35, 1.35, 1.45, 1.4, 1.4]); m.box('ashlar', (x, y, z-.2), (.62, .62, .32), yaw, .8, .9, 'b'); m.solid((x, y, z+.5), (.5, .5, 1.1))
 
 
+def mark(p, x, y, yaw): p.put('FallenMarker', (x, y, G(x, y)-.10), yaw, .5, 'bluff')
+
+
 def verge(p, line, seed, gap=1.5):
     """Stones thrown to the side of a way for two hundred years."""
     r = np.random.default_rng(seed); l = LineString(line); k = 0
     for s in np.arange(1., l.length-1, gap):
         for g in (-1, 1):
-            if r.random() < .5: continue
+            if r.random() < .64: continue
             q = np.array(l.interpolate(s+r.uniform(-.5, .5)).coords[0]); t = np.array(l.interpolate(min(s+.6, l.length)).coords[0])-np.array(l.interpolate(max(s-.6, 0)).coords[0]); t /= np.hypot(*t); q = q+np.array([-t[1], t[0]])*g*r.uniform(1.8, 2.5)
             if sh.box(X0-3, Y0-1, X1+4.5, Y1+1).contains(Point(q)) or Point(q).distance(sh.box(-224, -41, -214, -29)) < .5: continue
             z = float(r.uniform(.22, .46)); p.put('Fallen'+('Boulder', 'Heap', 'Slab')[int(r.integers(3))], (*q, G(*q)-.30*z), float(r.uniform(0, 6.3)), round(z, 2), 'bluff'); k += 1
@@ -55,5 +58,5 @@ def verge(p, line, seed, gap=1.5):
 
 
 def build(p):
-    m = Mesh(); r = np.random.default_rng(31); [stakes(m, a, b, o, r) for a, b, o in STAKES[:3]]; [stub(m, a, b, H, r) for a, b, H in STUBS[:2]]; milestone(m, -206.0, -44.6, .5); w = Mesh(); [stakes(w, a, b, o, r) for a, b, o in STAKES[3:5]]; [stub(w, a, b, H, r) for a, b, H in STUBS[2:]]; milestone(w, -281.4, -33.6, .2); n = Mesh(); stakes(n, *STAKES[5][:2], STAKES[5][2], r)
+    m = Mesh(); r = np.random.default_rng(31); [stakes(m, a, b, o, r) for a, b, o in STAKES[:3]]; [stub(m, a, b, H, r) for a, b, H in STUBS[:2]]; mark(p, -206.0, -44.6, .5); w = Mesh(); [stakes(w, a, b, o, r) for a, b, o in STAKES[3:5]]; [stub(w, a, b, H, r) for a, b, H in STUBS[2:]]; mark(p, -281.4, -33.6, .2); n = Mesh(); stakes(n, *STAKES[5][:2], STAKES[5][2], r)
     p.world('OutworksEast', m, 'fort'); p.world('OutworksWest', w, 'fort'); p.world('OutworksNorth', n, 'fort'); verge(p, bluff.TOLL, 5); verge(p, bluff.ROAD, 6)

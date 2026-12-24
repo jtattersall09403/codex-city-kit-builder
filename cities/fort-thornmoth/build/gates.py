@@ -135,14 +135,24 @@ def apron(side, m, reach=5.5):
     a, u, n, y = SIDES[side]; c = a+u*20; r = np.random.default_rng(side); S = np.linspace(0, reach, 5); t = np.linspace(-1, 1, 6); E = np.array([[c+u*(1.95+.32*s)*x*(1+(.0 if s < 1 else r.uniform(-.14, .12)))+n*(OUT+.35+s+(r.uniform(-.3, .5) if s > 1 else 0)) for x in t] for s in S]); H_ = hill.height(E[..., 0], E[..., 1])+.055; H_[0] = Z+.03; H_[-1] -= .14; H_[1:, [0, -1]] -= .12; k = np.ones((5, 6, 1))*np.linspace(1., .8, 5)[:, None, None]*np.array([1.05, .94, .72]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True)
 
 
+def setstone(m, c, l, b, yaw, r):
+    """The head of one stone sunk in the ground: a six-cornered crown over a skirt that goes into the earth. c is the top's middle."""
+    A = np.arange(6)*math.tau/6+r.uniform(-.28, .28, 6); k = r.uniform(.84, 1.12, 6); a, s = math.cos(yaw), math.sin(yaw); c = np.asarray(c, float); P = lambda q, d: np.array([[c[0]+(l*q*w*math.cos(t)*a-b*q*w*math.sin(t)*s)*.58, c[1]+(l*q*w*math.cos(t)*s+b*q*w*math.sin(t)*a)*.58, c[2]-d] for t, w in zip(A, k)]); T, S = P(.74, 0), P(1.18, .13); T[:, 2] += r.uniform(-.018, .012, 6); u = r.uniform(0, 1, 2); col = np.array([1.75, 1.6, 1.32])*r.uniform(.62, 1.05)
+    m.poly('rock', T, (T[:, :2]-c[:2])*.7+u, col*1.05)
+    for i in range(6): j = (i+1) % 6; m.quad('rock', S[i], S[j], T[j], T[i], [(S[i][:2]-c[:2])*.7+u, (S[j][:2]-c[:2])*.7+u, (T[j][:2]-c[:2])*.7+u, (T[i][:2]-c[:2])*.7+u], [col*.42, col*.42, col*.95, col*.95])
+
+
 def road(line, seed, w=1.55):
     """The cart way as it lies in the earth: old setts sunk in mud, two ruts, broken edges. It never makes a step."""
-    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/1.3)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.62, -.30, .30, .62, 1]); W = w*r.uniform(.84, 1.14, (N+1, 2)); E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))]); H_ = hill.height(E[..., 0], E[..., 1])+np.array([-.10, .035, .05, .05, .035, -.10]); k = np.ones((N+1, 6, 1))*np.array([.62, .72, 1.05, 1.05, .72, .62])[None, :, None]*np.array([1.1, .93, .68]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True)
-    for g in (0, 5):          # the stones that held its edge: sunk, tipped, some gone into the grass
-        for i in range(N):
-            for _ in range(2):
-                if r.random() < .24: continue
-                f = (_+r.uniform(.25, .75))/2; q = E[i, g]*(1-f)+E[i+1, g]*f; e = E[i+1, g]-E[i, g]; q = q+np.array([-e[1], e[0]])/np.hypot(*e)*(r.uniform(-.16, .10))*(1 if g else -1); l, b, h = r.uniform(.30, .62), r.uniform(.20, .36), r.uniform(.16, .24); m.box('ashlar', (*q, float(hill.height(*q))-h+r.uniform(.03, .09)), (l, b, h), math.atan2(e[1], e[0])+r.normal(0, .16), np.array([1.0, .95, .74])*r.uniform(.62, .98), r.uniform(.80, .93), 'b')
+    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/.62)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); C_[1:-1] = C_[1:-1]*.5+(C_[:-2]+C_[2:])*.25; t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.70, -.30, .30, .70, 1]); W = w*(1+r.uniform(-.13, .13, (N+1, 2))); E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))])
+    sink = np.zeros((N+1, 6)); sink[:, [1, 2, 3, 4]] = [.03, .05, .05, .03]; sink[:, [0, 5]] = -r.uniform(.03, .13, (N+1, 2)); sink[:, [1, 4]] -= np.maximum(0, r.normal(-.03, .05, (N+1, 2))); H_ = hill.height(E[..., 0], E[..., 1])+sink          # mud comes over it unevenly
+    k = np.ones((N+1, 6, 1))*np.array([.55, .74, 1.05, 1.05, .74, .55])[None, :, None]*np.array([1.1, .93, .68]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True)
+    for g in (0, 5):          # the stones that held its edge: river stone, no two of a size, trodden in, some gone
+        s = .3
+        while s < L.length-.3:
+            l = r.uniform(.26, .62); s += l+r.uniform(.02, .10)
+            if r.random() < .20: s += r.uniform(.2, .9); continue
+            f = s/L.length*N; i = min(int(f), N-1); q = E[i, g]*(1-f+i)+E[i+1, g]*(f-i); c = C_[i]*(1-f+i)+C_[i+1]*(f-i); q = q+(c-q)/np.hypot(*(c-q))*r.uniform(.02, .20); e = t[i]; setstone(m, (*q, float(hill.height(*q))+r.uniform(.015, .055)), l, r.uniform(.22, .36), math.atan2(e[1], e[0])+r.normal(0, .14), r)
     return m
 
 

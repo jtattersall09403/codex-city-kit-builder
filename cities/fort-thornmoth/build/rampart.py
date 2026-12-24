@@ -91,7 +91,7 @@ def kept(m, side, s, kind, seed=0):
             c = P(s+k*.82, IN+.07, WALK+.78+dz); R = .33; A = np.arange(14)*math.tau/14; ring = lambda r_, e: [c-np.append(n, 0)*e+np.append(u, 0)*r_*math.cos(t)*-1+np.array([0, 0, r_*math.sin(t)]) for t in A]; row = 'mat' if k else 'reed'
             O, I = ring(R, .02), ring(R*.86, .055); ok = np.cross(O[1]-O[0], O[2]-O[0])@np.append(-n, 0) > 0; f = 1 if ok else -1; uv = [(.4*math.cos(t), REED.v(row, .5+.45*math.sin(t))) for t in A]; m.poly('reed', I[::f], uv[::f], (.95, .85)[k])
             for i in range(14): j = (i+1) % 14; q = [O[i], O[j], I[j], I[i]]; m.quad('spar', *(q if ok else q[::-1]), [(i*.07, .02), (i*.07+.07, .02), (i*.07+.07, .04), (i*.07, .04)], .9)
-            m.beam('metal', c-np.append(n, 0)*.05, c-np.append(n, 0)*.13, .13, .13, 1.0, ends=True); peg(s+k*.82, WALK+1.05)
+            craft.pin(m, c-np.append(n, 0)*.05, c-np.append(n, 0)*.12, .075, IRON, 'worn', 9, (False, True)); peg(s+k*.82, WALK+1.05)
     if kind == 'spears':
         for k in range(4): b, t = P(s+k*.13, IN+.34, WALK), P(s+k*.15+.04, IN+.05, WALK+2.0+.06*(k % 2)); trunk(m, b, t, .017, .015, 1.05, 5, cap=False); e = (t-b)/np.linalg.norm(t-b); m.beam('metal', t-e*.03, t+e*.24, .055, .014, 1.5, taper=.2) if False else m.beam('metal', t-e*.03, t+e*.22, .042, .014, 1.5)
     if kind == 'coil':

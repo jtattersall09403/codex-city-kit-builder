@@ -189,7 +189,7 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
     """Roots of one tree poured over a wall and down the rock. a, u, n: the wall's outer foot at FOOT, along, out. s0..s1: where they come over its head at `top`."""
     g = np.random.default_rng(seed); a, u, n = np.asarray(a, float), np.asarray(u, float), np.asarray(n, float); on = lambda s, z, d: V3(*(a+u*s+n*(d-lean*(z-FOOT))), z); mid = (s0+s1)/2
     def run(s, z, r, first, ds):
-        P, R = list(first), [r]*len(first); foot = lie(*(on(s, Z, .5)[:2])); w = g.uniform(-.25, .25)+ds
+        r0 = r; P, R = list(first), [r]*len(first); foot = lie(*(on(s, Z, .5)[:2])); w = g.uniform(-.25, .25)+ds
         while z > foot+.15:
             z -= g.uniform(.34, .58); w = .62*w+g.uniform(-.62, .62)+ds*.22; s += w*.55; r *= .985; foot = lie(*(on(s, z, .35)[:2])); P.append(on(s, max(z, foot), r*.55+g.uniform(0, .05))); R.append(r)
         d = .25; o = n+u*g.uniform(-.25, .25)+u*ds*.5; q = P[-1][:2]; gone = 0; end = reach*g.uniform(.55, 1.1); zl = P[-1][2]
@@ -202,7 +202,7 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
                 for i in range(1, k+1): zz = zl-(zl-t)*i/(k+1); P.append(V3(*(qf+u*g.uniform(-.09, .09)+o*.05*i), zz)); R.append(r)
                 q2 = qf+o*.25; t = max(lie(*q2), t)
             P.append(V3(*q2, t+r*.35)); R.append(r); gone += np.hypot(*(q2-q)); q = q2; zl = t
-        P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', 'beam0' if g.random() < .5 else 'beam1', 5, C_, vary=.16, gen=g); return P, R
+        P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', 'beam0' if g.random() < .5 else 'beam1', 5 if r0 > .15 else 4, C_, vary=.16, gen=g); return P, R
     for i in range(count):
         s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -.75); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -.28), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
         if r > thick*.8:
@@ -215,11 +215,15 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
 
 def bole(m, c, z, h, r, seed, shy=None):
     """The old stem itself, sat on the wall's head: fluted, split in two, broken off short where the storm took it."""
-    g = np.random.default_rng(seed); P = [V3(c[0]+g.normal(0, .08), c[1]+g.normal(0, .08), z+h*t) for t in (-.1, .12, .35, .6, .8)]; tube(m, P, [r*1.5, r*1.05, r*.85, r*.8, r*.7], 'spar', 'beam0', 9, [.8, 1., 1.05, 1.05, 1.0], vary=.2, gen=g)
+    g = np.random.default_rng(seed); P = [V3(c[0]+g.normal(0, .08), c[1]+g.normal(0, .08), z+h*t) for t in (-.1, .12, .35, .6, .8)]; T_ = np.linspace(-.12, .86, 8)
+    for j in range(6):          # not one stem but the stems of a strangler, grown together round what they killed
+        a0 = j*math.tau/6+g.uniform(-.3, .3); tw = g.uniform(.5, 1.1)*(1 if j % 3 else -1); tube(m, [V3(c[0]+math.cos(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), c[1]+math.sin(a0+tw*t)*r*(1.15-.62*t+.25*(t < 0)), z+h*t) for t in T_], [r*q*g.uniform(.85, 1.15) for q in (.46, .44, .40, .37, .35, .33, .30, .16)], 'spar', ('beam0', 'beam1')[j % 2], 5, np.array([[.62], [.8], [.95], [1.], [1.05], [1.05], [1.], [.9]])*np.array([1.02, 1., .9]), vary=.12, gen=g)
     for i in range(6):
         a = i*1.05+g.uniform(-.35, .35)
         if shy is not None and math.cos(a+.15)*shy[0]+math.sin(a+.15)*shy[1] > .25: continue          # no bough grows into a roof
         l = g.uniform(1.1, 2.1); up = g.uniform(.35, .9); b = P[-1]-[0, 0, g.uniform(0, .5)]; Q = [b]+[b+V3(math.cos(a+.25*t)*l*t, math.sin(a+.25*t)*l*t, up*math.sin(t*2.6)*l*.55)+g.normal(0, .05, 3) for t in (.25, .5, .75, 1.)]; tube(m, Q, [r*k for k in (.42, .32, .22, .13, .03)], 'spar', 'beam1', 5, 1.0, vary=.15, gen=g)
+        for t_ in (2, 3):          # and its twigs
+            for y in (-1, 1): d = V3(math.cos(a+y*.9), math.sin(a+y*.9), g.uniform(.2, .7))*l*g.uniform(.18, .34); tube(m, [Q[t_], Q[t_]+d*.55+V3(0, 0, .04), Q[t_]+d], [r*.11, r*.07, .008], 'spar', 'beam1', 3, .95)
 
 
 HOSTS = [('RootsEast', 1, 25.2, 28.4, 7, 1.5), ('RootsWest', 3, 31.0, 35.0, 8, 2.0), ('RootsNorth', 2, 24.2, 28.6, 9, 1.7), ('RootsSouth', 0, 4.6, 8.2, 10, 1.7)]
@@ -229,9 +233,9 @@ def roots(lie):
     """{piece: mesh}: where the wall would have fallen without it."""
     out = {}
     for k, side, s0, s1, seed, sp in HOSTS:
-        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 10 if k != 'RootsWest' else 9, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
+        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 9 if k != 'RootsWest' else 8, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
         if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy=(0, 1.) if k == 'RootsEast' else None)
         from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.35, seed=seed+3)
         out[k] = m
     from crown import AT, HALF
-    c = AT[2]; m = Mesh(); n = np.array([0., 1.]); u = np.array([-1., 0]); strangler(m, c+[3.3, 3.3], u, n, .045, .4, 4.2, Z+7.2, lie, 77, 7, .17, 1.4, 6.5); n = np.array([1., 0]); u = np.array([0., 1.]); strangler(m, c+[3.3, -3.3], u, n, .045, 3.6, 6.2, Z+7.4, lie, 78, 5, .17, 1.2, 5.); out['RootsTower'] = m; return out
+    c = AT[2]; m = Mesh(); n = np.array([0., 1.]); u = np.array([-1., 0]); strangler(m, c+[3.3, 3.3], u, n, .045, .4, 4.2, Z+7.2, lie, 77, 6, .17, 1.4, 5.); n = np.array([1., 0]); u = np.array([0., 1.]); strangler(m, c+[3.3, -3.3], u, n, .045, 3.6, 6.2, Z+7.4, lie, 78, 5, .17, 1.2, 1.6); out['RootsTower'] = m; return out

@@ -45,10 +45,10 @@ def one(l, r):
             if hi != 'mud' and not party: v = [f.at(x, h0+j, .07) for x, j in ((-.06, -.08), (f.L+.06, -.08), (f.L+.06, .1), (-.06, .1))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, h0+.1), f.at(0, h0+.1), None, .9)
         if mat == 'bond' and not party and not back: quoins(m, f, (0, 1), max(0, h(b)), min(low, f.H), r)
         elif not back and not party: quoins(m, f, (0,) if (k+1) % 4 else (1,), max(0, h(b)), min(low, f.H), r)
-    over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over+.04); sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
+    over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over-.12); sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
     rolls(m, Q, e, sec, over, col=.95)
     for a, c in ridges(Q, (), over, sec, e):
-        if math.dist(a, c) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(c, (0, 0, .05)), .3, .24, .9, ends=True)
+        if math.dist(a, c) > .3: ridgetiles(m, np.add(a, (0, 0, .06)), np.add(c, (0, 0, .06)))
     c = q.mean(0); m.solid((*c, (b+e)/2), (abs(np.ptp(q[:, 0])), abs(np.ptp(q[:, 1])), e-b)); return m, door
 
 
