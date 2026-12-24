@@ -2,6 +2,10 @@
 
 Branch `build/shared-pieces`, from `main`. One session, one evening. Read `AGENTS.md` and `docs/light-kit.md` first.
 
+The coverings are there already: `lite/cover.py` has mats, reed walls, thatch, shingles, wattle, boards and moss
+([solved materials](../solved-materials.md)). Build on those calls, add to them what an argument below asks for, and give each
+function you make a row in `kits/core/solved.json`, so that the check keeps the next place from making it again.
+
 Seven small jobs of modelling have been written again by place after place. Take the best one of each, move it into
 `kits/core/lite/wares.py` (small things) and `kits/core/lite/works.py` (built things) as one function with its measures and its
 sheet as arguments, and prove that each place could call it. **Finished places are not changed**: Tsonac, Thorn, the fort,
