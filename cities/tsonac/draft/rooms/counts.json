@@ -23,13 +23,13 @@
  },
  "perRoom": {
   "TreeMindersHall": {
-   "triangles": 27655,
-   "draws": 155,
+   "triangles": 26928,
+   "draws": 154,
    "solids": 70,
    "placed": 65,
    "models": 47,
-   "sheets": 9,
-   "textureMB": 43.3,
+   "sheets": 8,
+   "textureMB": 41.3,
    "lights": 10,
    "mostLightsAtOneSpot": 5,
    "faults": 0
@@ -2580,12 +2580,6 @@
    "shapes": 3,
    "solids": 0
   },
-  "ARGTsoInGourds11074": {
-   "triangles": 2401,
-   "corners": 1730,
-   "shapes": 3,
-   "solids": 0
-  },
   "ARGTsoInGourds150101": {
    "triangles": 3340,
    "corners": 2399,
@@ -2785,6 +2779,12 @@
    "solids": 0
   },
   "ARGTsoInKnots17015110": {
+   "triangles": 1674,
+   "corners": 1977,
+   "shapes": 2,
+   "solids": 0
+  },
+  "ARGTsoInKnots17015120": {
    "triangles": 1674,
    "corners": 1977,
    "shapes": 2,

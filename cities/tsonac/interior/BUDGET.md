@@ -32,7 +32,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | RaftStore | 14,693 | 93 | 48 | 35 | 10 | 45.3 | 5 |
 | SapSeller | 28,889 | 139 | 57 | 42 | 10 | 45.3 | 7 |
 | SmokeHouse | 32,847 | 134 | 66 | 35 | 11 | 48.0 | 8 |
-| TreeMindersHall | 27,655 | 155 | 65 | 47 | 9 | 43.3 | 10 |
+| TreeMindersHall | 26,928 | 154 | 65 | 47 | 8 | 41.3 | 10 |
 | Wheelwright | 7,163 | 61 | 25 | 25 | 6 | 22.7 | 5 |
 | Xanmeer | 94,925 | 511 | 275 | 145 | 15 | 62.0 | 29 |
 
