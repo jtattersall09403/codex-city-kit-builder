@@ -10,6 +10,7 @@ import numpy as np
 
 from hands import hand
 from stock import SKIN, STRAND, Body, V, mesh, tube, unit
+from grown import spline  # noqa: E402,I001
 
 X, Y, Z = np.eye(3)
 
@@ -72,11 +73,12 @@ class Figure:
             z, y, L = (.058, -.045, 1.) if i < 2 else (.02, -.075, .7)
             a = P(q*.050, y, z)
             L = L*horn_len*s
-            self.late.append(lambda M, a=a, q=q, L=L: tube(M, [a, a+(u*.45+r*q*.35-f*.55)*L*.45, a+(u*.62+r*q*.5-f*1.15)*L*.85, a+(u*1.0+r*q*.42-f*1.45)*L*1.12], [.021*s, .016*s, .006*s], 4, STRAND, .92))
-        for i in range(crest):
-            t = i/max(crest-1, 1)
-            a = P(0, .02-.11*t, .078-.02*t)
-            self.late.append(lambda M, a=a, t=t: tube(M, [a-u*.01, a+(u*.75-f*.7)*(.075-.03*abs(t-.4))*s], [.014*s, .005*s], 3, SKIN, .95))
+            self.late.append(lambda M, a=a, q=q, L=L: tube(M, spline([a-u*.02*s, a+(u*.45+r*q*.35-f*.55)*L*.45, a+(u*.62+r*q*.5-f*1.15)*L*.85, a+(u*1.0+r*q*.42-f*1.45)*L*1.12], 9), [.027*s, .022*s, .017*s, .012*s, .005*s], 6, STRAND, .92))
+        for i in range(crest*3):          # plumes: three to a row, the middle one longest
+            t, q = (i//3)/max(crest-1, 1), i % 3-1
+            a = P(q*.030, .03-.13*t, .076-.03*t-.012*abs(q))
+            l = (.13-.05*abs(t-.4)-.035*abs(q))*s
+            self.late.append(lambda M, a=a, l=l, q=q, t=t: tube(M, spline([a-u*.02, a+(u*.7-f*.35)*l*.5+r*q*.012, a+(u*.75-f*1.0)*l+r*q*.03], 5), [.011*s, .012*s, .008*s, .003*s], 4, STRAND, .95-.1*abs(q)))
         return P
 
     # --- finish
@@ -90,14 +92,12 @@ class Figure:
         lo = np.min([(L.P-L.R[:, None]).min(0) for L in B.limbs]+[a for a, _ in B.balls], 0)-.10          # a head can reach further back than any limb
         hi = np.max([(L.P+L.R[:, None]).max(0) for L in B.limbs]+[b for _, b in B.balls], 0)+.10
         lo[2] = -.17
-        B.skin(M, step, faces, self.mat, col, lo=lo, hi=hi, keep=lambda c: c[:, 2] > -.155)
+        B.skin(M, step, round(faces*1.12), self.mat, col, lo=lo, hi=hi, keep=lambda c: c[:, 2] > -.155)
         for f in self.late:
             f(M)
         self.rootlets(roots, flare)
-        runs = [r for r in self.runs if r]
-        for i in range(strands):
-            run = runs[i % len(runs)]
-            B.strand(M, run, turn=g.uniform(0, 6.28), twist=g.uniform(-3, 3)*(1.2-.6*self.learnt), r=thick*g.uniform(.75, 1.2), n=max(6, round(sum(q.s[-1] for q in run)/.17)), col=col*g.uniform(.86, 1.06), tip=.3)
+        runs = [r for r in self.runs if r]+([[self.trunk]] if hasattr(self, "trunk") else [])
+        self.B.weave(M, runs, gap=thick*(3.4+1.1*self.learnt), r=thick*(.62-.12*self.learnt), twist=2.4-1.2*self.learnt, col=col, over=.40-.12*self.learnt, stray=.55*(1-self.learnt), seed=int(g.integers(1e6)))
         if more:
             more(self)
         self.collide()
@@ -125,8 +125,14 @@ class Figure:
             s = V(-d[1], d[0], 0)*g.uniform(-.25, .25)
             r = g.uniform(.022, .040)*thick
             h = g.uniform(.10, .26)*thick
-            P = [c+(0, 0, h), c+d*.075+(0, 0, h*.45), c+d*L*.45+s*L*.5+(0, 0, .018), c+d*L*.8+s*L+(0, 0, -.012), c+d*L*1.1+s*L*1.3+(0, 0, -.16)]
-            tube(self.M, P, [r*.8, r*1.15, r, r*.75, r*.5], 4, STRAND, g.uniform(.8, 1.), tip=False, turn=math.pi/4)
+            Q = lambda q: c+d*L*q+s*L*q*q*1.25+V(-d[1], d[0], 0)*.05*math.sin(q*7+i*2)*L
+            P = [c+(0, 0, h), c+d*.075+(0, 0, h*.45), Q(.35)+(0, 0, .035), Q(.62)+(0, 0, .012), Q(.88)-(0, 0, .02), Q(1.12)-(0, 0, .16)]
+            k = g.uniform(.8, 1.)
+            tube(self.M, P, [r*.9, r*1.25, r*1.05, r*.85, r*.65, r*.45], 5, STRAND, k, tip=False, turn=math.pi/4)
+            for q, w in ((.30, 1), (.52, -1)):          # it forks as it goes
+                e = d*math.cos(.7*w)+V(-d[1], d[0], 0)*math.sin(.7*w)
+                a, l = Q(q)+(0, 0, .02), L*g.uniform(.25, .5)
+                tube(self.M, [a, a+e*l*.5+(0, 0, .004), a+e*l-(0, 0, .09)], [r*.7, r*.5, r*.3], 4, STRAND, k*.95, tip=False)
 
     def hand(self, L, p, side, d=None, **k):
         """A hand at the end of a limb."""
@@ -392,4 +398,10 @@ WHO = [(f"Figure{k+1:02}{'abc'[v]}", f, v) for k, (f, n) in enumerate(KINDS) for
 
 
 def pieces():
-    return {n: f(v) for n, f, v in WHO}
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(4) as E:
+        return dict(zip((n for n, _, _ in WHO), E.map(_one, range(len(WHO)))))
+
+
+def _one(i):
+    return WHO[i][1](WHO[i][2])

@@ -1,11 +1,11 @@
 {"room": "Lip", "kind": "works", "about": "the pot and the tanning rack under the egg's lip", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "fire"}, "user": "Paa-shei", "why": "the one pot, always on", "pose": [50.829, 20.749, 0.0, 4.8388], "form": "Skyrim.esm:1010B3"},
-  {"id": "wood", "piece": "short firewood", "role": "store", "put": {"at": "fire", "side": "left", "gap": 0.45}, "user": "Paa-shei", "why": "dead sedge root and drift, cut short", "pose": [50.639, 22.247, 0.0, 4.8388], "form": "ware:SplitLogsShort"},
+  {"id": "wood", "piece": "short firewood", "role": "store", "put": {"at": "fire", "side": "left", "gap": 0.15}, "user": "Paa-shei", "why": "dead sedge root and drift, cut short", "pose": [50.676, 21.949, 0.0, 4.8388], "form": "ware:SplitLogsShort"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "right", "gap": 0.5, "faces": "it"}, "user": "Paa-shei", "why": "the cook's own", "pose": [51.014, 19.292, 0.0, 0.1264], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "wood", "side": "front", "gap": 0.15}, "user": "Paa-shei", "why": "creek water, left to clear", "pose": [50.021, 22.168, 0.0, 4.8388], "form": "ware:StoreJar"},
-  {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"at": "wood", "side": "back", "gap": 0.12}, "user": "Paa-shei", "why": "dried fish", "pose": [51.228, 22.322, 0.0, 4.8388], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "wood", "side": "front", "gap": 0.15}, "user": "Paa-shei", "why": "creek water, left to clear", "pose": [50.058, 21.87, 0.0, 4.8388], "form": "ware:StoreJar"},
+  {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"at": "wood", "side": "back", "gap": 0.12}, "user": "Paa-shei", "why": "dried fish", "pose": [51.265, 22.024, 0.0, 4.8388], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "hides", "piece": "hide frame", "role": "store", "put": {"at": "stool", "side": "back", "gap": 1.0}, "user": "Paa-shei", "why": "a hide on the stretch, out of the rain and in the smoke", "pose": [51.267, 17.305, 0.0, 3.268], "form": "Black Marsh.esm:1DE970"},
-  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "basket", "side": "left", "gap": 0.1}, "user": "Paa-shei", "why": "salt", "pose": [51.154, 22.904, 0.0, 4.8388], "form": "ware:TiedSack"}
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "stool", "side": "right", "gap": 0.1}, "user": "Paa-shei", "why": "salt", "pose": [50.434, 19.218, 0.0, 3.268], "form": "ware:TiedSack"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "round the fire"}]}

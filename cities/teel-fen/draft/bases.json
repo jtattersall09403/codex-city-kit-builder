@@ -3,71 +3,71 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure01a.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
-   -50,
+   -57,
+   -53,
    -14,
-   53,
-   56,
-   135
+   54,
+   48,
+   136
   ]
  },
  "ARGTeelFigure01b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure01b.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
-   -65,
-   -14,
+   -61,
+   -54,
+   -15,
    42,
-   44,
-   157
+   45,
+   158
   ]
  },
  "ARGTeelFigure01c": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure01c.nif",
   "sig": "STAT",
   "obnd": [
-   -53,
-   -62,
-   -14,
-   54,
-   52,
-   143
+   -44,
+   -56,
+   -15,
+   55,
+   44,
+   144
   ]
  },
  "ARGTeelFigure02a": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure02a.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
-   -37,
+   -46,
+   -30,
    -15,
    43,
-   59,
-   140
+   45,
+   141
   ]
  },
  "ARGTeelFigure02b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure02b.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
-   -37,
-   -15,
-   57,
+   -43,
+   -44,
+   -14,
+   39,
    45,
-   129
+   128
   ]
  },
  "ARGTeelFigure03a": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure03a.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
-   -56,
-   -14,
-   57,
-   73,
+   -63,
+   -75,
+   -13,
+   49,
+   59,
    147
   ]
  },
@@ -75,11 +75,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure03b.nif",
   "sig": "STAT",
   "obnd": [
-   -41,
-   -61,
-   -14,
-   40,
-   59,
+   -63,
+   -43,
+   -13,
+   51,
+   52,
    130
   ]
  },
@@ -87,11 +87,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure03c.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   -70,
+   -58,
+   -64,
    -14,
-   68,
-   64,
+   69,
+   53,
    161
   ]
  },
@@ -99,23 +99,23 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure04a.nif",
   "sig": "STAT",
   "obnd": [
+   -56,
    -55,
-   -55,
-   -13,
+   -15,
    62,
-   36,
-   155
+   27,
+   156
   ]
  },
  "ARGTeelFigure04b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure04b.nif",
   "sig": "STAT",
   "obnd": [
-   -58,
+   -36,
    -54,
    -13,
-   38,
-   40,
+   39,
+   42,
    107
   ]
  },
@@ -123,11 +123,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure04c.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -55,
-   -13,
-   33,
+   -56,
+   -53,
+   -16,
    46,
+   34,
    154
   ]
  },
@@ -135,10 +135,10 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure05a.nif",
   "sig": "STAT",
   "obnd": [
-   -64,
-   -63,
-   -13,
-   48,
+   -38,
+   -62,
+   -16,
+   34,
    48,
    135
   ]
@@ -147,10 +147,10 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure05b.nif",
   "sig": "STAT",
   "obnd": [
-   -34,
+   -51,
    -60,
-   -13,
-   43,
+   -16,
+   53,
    52,
    142
   ]
@@ -159,11 +159,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure05c.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
+   -50,
    -59,
-   -13,
-   39,
-   48,
+   -17,
+   68,
+   43,
    134
   ]
  },
@@ -171,34 +171,34 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure06a.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
+   -55,
    -60,
-   -17,
+   -15,
    56,
-   49,
-   145
+   45,
+   146
   ]
  },
  "ARGTeelFigure06b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure06b.nif",
   "sig": "STAT",
   "obnd": [
-   -61,
+   -60,
    -57,
-   -13,
+   -16,
+   41,
    43,
-   34,
-   163
+   165
   ]
  },
  "ARGTeelFigure06c": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure06c.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
+   -43,
    -56,
    -13,
-   49,
+   56,
    42,
    135
   ]
@@ -207,11 +207,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure07a.nif",
   "sig": "STAT",
   "obnd": [
-   -54,
+   -51,
    -62,
-   -13,
-   38,
-   52,
+   -17,
+   44,
+   43,
    139
   ]
  },
@@ -219,11 +219,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure07b.nif",
   "sig": "STAT",
   "obnd": [
-   -46,
-   -61,
+   -52,
+   -65,
    -13,
-   51,
-   36,
+   50,
+   31,
    141
   ]
  },
@@ -231,11 +231,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure07c.nif",
   "sig": "STAT",
   "obnd": [
-   -57,
+   -64,
    -64,
    -13,
-   45,
-   36,
+   50,
+   37,
    131
   ]
  },
@@ -243,9 +243,9 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure08a.nif",
   "sig": "STAT",
   "obnd": [
-   -44,
-   -44,
-   -15,
+   -54,
+   -61,
+   -17,
    45,
    46,
    137
@@ -255,9 +255,9 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure08b.nif",
   "sig": "STAT",
   "obnd": [
-   -50,
-   -54,
-   -13,
+   -39,
+   -46,
+   -17,
    45,
    38,
    133
@@ -267,23 +267,23 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure09a.nif",
   "sig": "STAT",
   "obnd": [
-   -64,
+   -52,
    -67,
    -13,
-   52,
-   37,
-   113
+   44,
+   48,
+   114
   ]
  },
  "ARGTeelFigure09b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure09b.nif",
   "sig": "STAT",
   "obnd": [
-   -58,
+   -40,
    -67,
    -13,
-   38,
-   50,
+   42,
+   41,
    119
   ]
  },
@@ -291,11 +291,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure09c.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
+   -62,
    -64,
-   -13,
-   43,
-   43,
+   -14,
+   33,
+   33,
    163
   ]
  },
@@ -303,11 +303,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure10a.nif",
   "sig": "STAT",
   "obnd": [
-   -78,
+   -53,
    -88,
    -13,
-   49,
-   49,
+   47,
+   68,
    168
   ]
  },
@@ -315,11 +315,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure10b.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
+   -58,
    -85,
    -13,
    72,
-   76,
+   60,
    183
   ]
  },
@@ -327,11 +327,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure11a.nif",
   "sig": "STAT",
   "obnd": [
-   -34,
+   -28,
    -73,
    -13,
    51,
-   38,
+   24,
    102
   ]
  },
@@ -341,8 +341,8 @@
   "obnd": [
    -55,
    -63,
-   -12,
-   31,
+   -15,
+   43,
    38,
    87
   ]
@@ -351,11 +351,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelFigure11c.nif",
   "sig": "STAT",
   "obnd": [
-   -40,
+   -41,
    -81,
    -13,
-   27,
-   31,
+   41,
+   34,
    121
   ]
  },
@@ -365,20 +365,20 @@
   "obnd": [
    -39,
    -69,
-   -13,
-   37,
+   -14,
+   48,
    29,
-   142
+   141
   ]
  },
  "ARGTeelFigure12b": {
   "model": "Argonia\\TeelFen\\ARGTeelFigure12b.nif",
   "sig": "STAT",
   "obnd": [
-   -40,
+   -38,
    -69,
    -13,
-   41,
+   46,
    51,
    124
   ]
@@ -389,8 +389,8 @@
   "obnd": [
    -30,
    -69,
-   -18,
-   41,
+   -13,
+   33,
    36,
    142
   ]
@@ -399,11 +399,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelLast.nif",
   "sig": "STAT",
   "obnd": [
-   -33,
+   -43,
    -55,
    -12,
-   63,
-   50,
+   64,
+   43,
    87
   ]
  },
@@ -412,10 +412,10 @@
   "sig": "STAT",
   "obnd": [
    -539,
-   -927,
-   -36,
-   212,
-   776,
+   -1096,
+   -45,
+   221,
+   784,
    432
   ]
  },
@@ -423,11 +423,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -294,
-   -217,
-   -26,
-   233,
-   245,
+   -316,
+   -234,
+   -27,
+   264,
+   286,
    341
   ]
  },
@@ -449,10 +449,10 @@
   "obnd": [
    -348,
    -125,
-   -52,
+   -56,
    348,
    343,
-   241
+   255
   ]
  },
  "ARGTeelGap": {
@@ -483,11 +483,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelLastFaced.nif",
   "sig": "STAT",
   "obnd": [
-   -33,
+   -43,
    -55,
    -12,
-   63,
-   50,
+   64,
+   43,
    87
   ]
  },
@@ -495,47 +495,47 @@
   "model": "Argonia\\TeelFen\\ARGTeelHands1.nif",
   "sig": "STAT",
   "obnd": [
-   -160,
-   -10,
+   -164,
+   -11,
    -19,
-   228,
+   234,
    511,
-   202
+   205
   ]
  },
  "ARGTeelHands2": {
   "model": "Argonia\\TeelFen\\ARGTeelHands2.nif",
   "sig": "STAT",
   "obnd": [
-   -85,
-   467,
+   -87,
+   461,
    -17,
-   277,
-   1012,
-   202
+   286,
+   1013,
+   204
   ]
  },
  "ARGTeelHands3": {
   "model": "Argonia\\TeelFen\\ARGTeelHands3.nif",
   "sig": "STAT",
   "obnd": [
-   -324,
+   -325,
    819,
    -17,
    107,
-   1325,
-   378
+   1351,
+   383
   ]
  },
  "ARGTeelHands4": {
   "model": "Argonia\\TeelFen\\ARGTeelHands4.nif",
   "sig": "STAT",
   "obnd": [
-   -324,
-   1309,
+   -326,
+   1269,
    -17,
-   253,
-   1844,
+   259,
+   1899,
    227
   ]
  }

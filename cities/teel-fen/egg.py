@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 from stock import MOSS, MUD, SKIN, STRAND, Body, V, mesh, tube, unit
+from grown import spline  # noqa: E402,I001
 
 RX, TOP, MID, LOW = 2.75, 4.95, 1.85, 2.45       # half its width, its height, where it is widest, and how round it is below that
 WALL = .18
@@ -50,6 +51,8 @@ def edge(t):
 
 
 FOLDS = 5
+PROPS = [([(-2.24, -3.02, -.35), (-2.26, -2.98, .05), (-2.40, -2.86, .9), (-2.46, -2.62, 1.75), (-2.42, -2.36, 2.55)], [.20, .17, .105, .10, .16]),          # two roots have grown up under the fold and hold it
+         ([(-3.95, .66, -.35), (-3.90, .62, .05), (-3.66, .46, .95), (-3.50, .40, 1.7), (-3.20, .36, 2.5)], [.19, .16, .10, .09, .15])]
 
 
 def doorway(Q):
@@ -59,16 +62,16 @@ def doorway(Q):
     return np.maximum(k*w/2, Q[:, 1]+.6)
 
 
-def lip(Q):
+def lip(Q, short=0., drop=0.):
     """A fold of the shell that has slid down and stands out over the cook's place, to the west of the doorway."""
     a = np.arctan2(Q[:, 1], Q[:, 0])
     t = (a+2.72+math.pi) % (2*math.pi)-math.pi          # its middle looks west and a little south
     w = np.clip(1-(t/.72)**2, 0, 1)
     r = np.hypot(Q[:, 0], Q[:, 1])
-    out = RX-.05+1.62*w**.6
+    out = RX-.05+(1.62-short)*w**.6+.05*np.sin(t*23)+.04*np.sin(t*41+1)
     o = np.clip((r-RX)/1.6, -.3, 1)
-    z = 3.22-1.6*(.22*o+.26*o*o)-1.15*np.clip(t/.72, -1, 1)**2-.05*np.cos(t*9)          # it droops at its edge and runs down into the wall at both ends
-    d = np.stack([r-out, abs(Q[:, 2]-z)-(.17-.06*np.clip(o, 0, 1)), 2.2-r], 1)
+    z = 3.22-1.6*(.22*o+.26*o*o)-1.15*np.clip(t/.72, -1, 1)**2-.05*np.cos(t*9)-drop*w          # it droops at its edge and runs down into the wall at both ends
+    d = np.stack([r-out, abs(Q[:, 2]-z)-(.17-.06*np.clip(o, 0, 1))*(1 if not drop else .62), 2.2-r], 1)
     return np.where(w > 0, d.max(1), .5+abs(t)*.3)
 
 
@@ -77,18 +80,21 @@ def house():
     B.add(husk, 0)
     B.cut(lambda Q: egg(Q, WALL), .03)
     B.add(lip, .42)
+    B.add(lambda Q: lip(Q, .55, .24), .10)          # the folds under it have slid less far, so its edge is three deep
+    B.add(lambda Q: lip(Q, .98, .46), .10)
     B.cut(doorway, .10)
     q = np.linspace(-.68, .68, 13)
-    B.limb(edge(q), .085+.05*np.abs(np.sin(q*7+.4)), .05, n=26)          # the torn edge has healed into a roll
+    roll = B.limb(edge(q), .085+.05*np.abs(np.sin(q*7+.4)), .05, n=26)          # the torn edge has healed into a roll
     a = np.linspace(-.42, math.pi+.42, 15)
-    B.limb(np.stack([(DOOR[0]/2+.09)*np.where(abs(np.cos(a)) > .92, np.sign(np.cos(a))*.96, np.cos(a)), -2.52-.12*np.sin(np.clip(a, 0, math.pi)), np.where((a < 0) | (a > math.pi), -.2, 1.55+.86*np.sin(a))], -1),
+    jamb = B.limb(np.stack([(DOOR[0]/2+.09)*np.where(abs(np.cos(a)) > .92, np.sign(np.cos(a))*.96, np.cos(a)), -2.52-.12*np.sin(np.clip(a, 0, math.pi)), np.where((a < 0) | (a > math.pi), -.2, 1.55+.86*np.sin(a))], -1),
                   .15+.035*np.sin(a*5), .07, n=30)          # and the doorway has a lip as thick as a leg
+    props = [B.limb(P, R, .12, n=9) for P, R in PROPS]
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0], Q[:, 1])-HOLE, 3.5-Q[:, 2]), .08)
     B.cut(lambda Q: egg(Q, WALL), .03)          # neither lip comes through to the inside
     up = [Body(1).limb([(0, 0, -.6), (0, 0, 5.4)], [2.5, 2.5], n=2)]
-    T, N = B.solid(.055, 2500, lo=(-4.6, -3.4, -.35), hi=(3.1, 3.1, 5.2), keep=lambda c: c[:, 2] > -.28)
-    inside = np.linalg.norm(T.mean(1)-(0, 0, MID), axis=1) < 0
-    M.tris(SKIN, T, B.bark(T, SKIN, up), np.where(inside[:, None, None], .8, 1.)*np.ones(T.shape), N)
+    T, N = B.solid(.05, 5000, lo=(-4.6, -3.4, -.35), hi=(3.1, 3.1, 5.2), keep=lambda c: c[:, 2] > -.28)
+    inner = egg(T.mean(1), WALL) < .10
+    M.tris(STRAND, T, B.bark(T, STRAND, up), np.where(inner[:, None, None], .62, .78)*np.ones(T.shape), N)
     g = np.random.default_rng(8)
 
     def on(a, z, off=.02):
@@ -109,20 +115,55 @@ def house():
                 if side[i] and d*side[i] < w and abs(d) < 1.4:
                     a[k:] += side[i]*w-d
         return a
-    for i in range(14):
-        a0, way = i*2*math.pi/14+g.uniform(-.12, .12), 1 if i % 2 else -1
-        z = np.linspace(-.12, g.uniform(3.9, 4.8), 15)
-        A = past(a0+way*(.10+.36*z)+.10*np.sin(z*3+i), z)
-        B.wrap(M, np.array([on(a, q, .06) for a, q in zip(A, z)]), g.uniform(.055, .125), .3, STRAND, g.uniform(.78, 1.08))
+    for thin, (n, r0, r1, tone, up_) in enumerate(((54, .036, .060, .72, .025), (34, .050, .085, .92, .05), (13, .085, .135, 1.10, .07))):
+        for i in range(n):          # close and thin below, thick and few on top
+            a0, way = i*2*math.pi/n+g.uniform(-.06, .06), 1 if (i*7 % 5) % 2 else -1
+            z = np.linspace(-.12 if g.random() < .7 else g.uniform(.3, 2.4), g.uniform(3.6, 4.90), 16)
+            A = past(a0+way*(.10+g.uniform(.16, .42)*z)+g.uniform(.05, .13)*np.sin(z*g.uniform(1.6, 3.4)+i), z)
+            Q = np.array([on(a, q, up_) for a, q in zip(A, z)])
+            r, c = g.uniform(r0, r1), tone*g.uniform(.84, 1.12)
+            B.wrap(M, Q, r, .3, STRAND, c, ease=1)
+            if thin and g.random() < .6:          # and it splits
+                k = int(g.integers(5, 10))
+                b = A[k:]+way*-1*np.linspace(0, g.uniform(.25, .6), len(A)-k)
+                B.wrap(M, np.array([on(a, q, up_) for a, q in zip(past(b, z[k:]), z[k:])]), r*.7, .25, STRAND, c*.95, ease=1, foot=.9)
+    # the doorway is bound round with it, and so are the torn edge and what holds it up
+    B.weave(M, [[jamb]], gap=.085, r=.030, twist=1.6, over=.45, stray=0., seed=3, sides=5, step=.14)
+    B.weave(M, [[roll]], gap=.080, r=.026, twist=2.2, over=.5, stray=1.2, seed=5, sides=5, step=.13)
+    B.weave(M, [[q] for q in props], gap=.075, r=.024, twist=2., over=.45, stray=.12, seed=7, sides=5, step=.14)
+    for i in range(46):          # where the fold tore, its strands stand out broken
+        t = -.60+1.20*(i+g.uniform(-.4, .4))/45
+        p = edge(np.array([t]))[0]
+        d = unit(V(p[0], p[1], 0))
+        l, w = g.uniform(.12, .46)*(1-.5*abs(t)), g.uniform(-.10, .10)
+        e = V(-d[1], d[0], 0)*w
+        o = g.uniform(-.09, .07)
+        tube(M, [p-d*.22+(0, 0, o+.05), p+d*.03+(0, 0, o), p+d*(.05+l*.55)+e*.5+(0, 0, o-.05*l), p+d*(.05+l)+e+(0, 0, o-.42*l)], [.036, .034, .026, g.uniform(.006, .016)], 5, STRAND, g.uniform(.65, 1.12))
+    for i in range(38):          # under it the strands run back into the wall, side by side
+        t = -.55+1.10*i/37+g.uniform(-.012, .012)
+        a = t-2.72
+        w = max(0, 1-(t/.72)**2)
+        R = np.linspace(RX+1.45*w**.6, RX-.06, 9)
+        o = np.clip((R-RX)/1.6, -.3, 1)
+        z = 3.22-1.6*(.22*o+.26*o*o)-1.15*(t/.72)**2-.05*math.cos(t*9)-.75
+        B.wrap(M, np.stack([R*np.cos(a+.03*np.sin(R*4+i)), R*np.sin(a+.03*np.sin(R*4+i)), z], -1), g.uniform(.028, .055), .6, STRAND, g.uniform(.55, .85), ease=1)
     # its own roots run out over the mud
-    for i in range(9):
-        a = -math.pi/2+.50+i*(2*math.pi-1.0)/8
-        if abs(mid(a)) < .75:
-            continue
+    for i in range(26):
+        a = -math.pi/2+.44+(i+g.uniform(-.25, .25))*(2*math.pi-.88)/25
         d, p = V(math.cos(a), math.sin(a), 0), on(a, .12)
-        L = g.uniform(.6, 1.15)
-        s = V(-d[1], d[0], 0)*g.uniform(-.3, .3)
-        tube(M, [p-d*.03+(0, 0, .42), p+d*.10+(0, 0, .10), p+d*L*.6+s*.5+(0, 0, .0), p+d*L+s-(0, 0, .16)], [.10, .13, .09, .05], 4, STRAND, .9, tip=False, turn=math.pi/4)
+        if abs(mid(a)) < .78:          # the cook works there
+            continue
+        L = g.uniform(.5, 1.5)
+        q = V(-d[1], d[0], 0)
+        w, r, c = g.uniform(-.4, .4), g.uniform(.055, .125), g.uniform(.8, 1.05)
+        F = lambda t: p+d*(.10+L*t)+q*(w*t*t*L+.07*math.sin(t*6+i)*L)
+        h = g.uniform(.35, .95)
+        tube(M, spline([on(a-w*.12, h, .0), on(a, h*.45, .06), F(0)+(0, 0, .02), F(.35)-(0, 0, .02), F(.7)-(0, 0, .05), F(1.)-(0, 0, .22)], 10), [r*.45, r*.9, r*1.1, r*.8, r*.5], 6, STRAND, c, tip=False)
+        for t, u in ((.30, 1), (.5, -1)):
+            if L < .7:
+                continue
+            e, l, f = d*math.cos(.65*u)+q*math.sin(.65*u), L*g.uniform(.25, .5), F(t)
+            tube(M, [f-(0, 0, .02), f+e*l*.5-(0, 0, .03), f+e*l-(0, 0, .14)], [r*.6, r*.45, r*.28], 5, STRAND, c*.95, tip=False)
     # where one fold of the shell laps over the next a seam runs up it, and the seam has healed into a ridge
     for i in range(FOLDS):
         z = np.linspace(-.05, 4.3, 13)
@@ -131,14 +172,14 @@ def house():
             a = -math.pi/2-.55+(i+.62*(z-MID)+.10*np.sin(z*2.1+a*2))*2*math.pi/FOLDS
         B.wrap(M, np.array([on(q, h, .05) for q, h in zip(past(a, z), z)]), .062, .4, STRAND, .74, ease=1)
     # what one sees through the doorway: roots that cross on the wall behind
-    for i in range(5):
-        a = np.linspace(.85+.32*i, .85+.32*i+(.75 if i % 2 else -.55), 10)
-        z = np.linspace(-.05, 3.4, 10)
-        B.wrap(M, np.array([on(q+.07*math.sin(h*3+i), h, -WALL-.04) for q, h in zip(a, z)]), .085, .4, STRAND, 1.15, ease=1, out=.6)
-    for i in range(6):       # inside: roots between the beds, up to the smoke hole
-        a = (.70, 2.44, -.92, 4.06, 1.40, 1.74)[i]
-        P = np.array([on(a+.12*math.sin(q*2+i), q, -WALL-.03) for q in np.linspace(.0, (4.3, 4.2, 3.2, 3.5, 4.4, 3.8)[i], 8)])
-        B.wrap(M, P, .075, .35, STRAND, 1.1, out=.6)
+    for i in range(44):          # within, the same weave seen from behind, and thicker roots between the beds that run up to the smoke hole
+        a0 = i*2*math.pi/44+g.uniform(-.05, .05)
+        way, big = 1 if i % 3 else -1, i % 4 == 0
+        z = np.linspace(-.05 if big else g.uniform(-.05, 1.2), g.uniform(3.0, 4.3), 12)
+        a = a0+way*g.uniform(.05, .24)*z+.06*np.sin(z*3+i)
+        if np.any((abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < .42) & (z < 2.75)):
+            continue
+        B.wrap(M, np.array([on(q, h, -WALL-.03) for q, h in zip(a, z)]), g.uniform(.065, .085) if big else g.uniform(.030, .055), .35, STRAND, g.uniform(.95, 1.2) if big else g.uniform(.65, .95), ease=1, out=.5)
     tube(M, [(-2.0, .5, 3.72), (-.7, .10, 3.95), (.6, -.05, 3.93), (2.0, -.4, 3.70)], [.07, .055, .052, .065], 5, STRAND, .75, tip=False)       # the lamp hangs from this
     # the floor
     n = 14
@@ -208,18 +249,23 @@ def mouth():
     M, B = mesh.Mesh(), Body(61)
     a = B.limb([(-1.75, -1.5, -.5), (-1.35, -.45, .25), (-1.08, .0, 1.2), (-.72, .10, 2.25), (.15, .15, 2.95), (1.4, .35, 3.0), (2.8, .5, 2.45), (4.1, .3, 1.75)], [.30, .36, .34, .33, .36, .34, .27, .15], .12, n=15)
     b = B.limb([(1.95, -1.1, -.5), (1.42, -.25, .3), (1.12, .05, 1.3), (.86, .22, 2.2), (.10, .45, 2.75), (-1.1, .8, 2.75), (-2.6, .8, 2.35), (-3.6, .4, 1.8)], [.26, .34, .32, .30, .32, .30, .24, .13], .12, n=15)
-    B.skin(M, .06, 1500, STRAND, lo=(-4.2, -2.1, -.5), hi=(4.6, 1.5, 3.6), keep=lambda c: c[:, 2] > -.4)
-    for L in (a, b):
-        for i in range(3):
-            B.strand(M, L, turn=2.1*i, twist=.9-.6*i, r=.085, n=22, tip=.4, lift=.05)
+    B.skin(M, .06, 2400, STRAND, lo=(-4.2, -2.1, -.5), hi=(4.6, 1.5, 3.6), keep=lambda c: c[:, 2] > -.4)
+    B.weave(M, [[a], [b]], gap=.15, r=.050, twist=1.0, over=.45, stray=.10, seed=2, sides=5, step=.30)
     g = np.random.default_rng(5)
-    for i in range(9):       # small roots that hang over the opening, none below a head
-        x = -.62+i*.155
+    for L, ks in ((a, (2, 9, 12)), (b, (2, 10, 12))):          # they fork, and the small ones go into the bank
+        for k in ks:
+            p, t = L.P[k], L.T[k]
+            e = unit(V(t[0]*.6, .9, -.35 if k > 3 else .1))
+            l, r = g.uniform(.9, 1.5), L.R[k]*.42
+            tube(M, spline([p, p+e*l*.35+t*.12, p+e*l*.7+(0, 0, -.12), p+e*l+(0, .1, -.4)], 8), [r*1.3, r, r*.75, r*.4], 6, STRAND, g.uniform(.75, 1.), tip=False)
+    for i in range(27):       # small roots that hang over the opening, none below a head
+        x = -.66+i*.0508
         z = 2.62+.18*math.cos(x*2)
-        L = g.uniform(.12, .32)
-        tube(M, [(x, .12, z+.1), (x+.03*math.sin(i), .02, z-L*.5), (x+.06*math.sin(i*2), .03, z-L)], [.028, .020, .008], 3, STRAND, .8)
+        L, y = g.uniform(.10, .36), g.uniform(.0, .22)
+        r = g.uniform(.008, .026)
+        tube(M, spline([(x, y+.05, z+.12), (x+.04*math.sin(i), y-.05, z-L*.5), (x+.07*math.sin(i*2), y-.04, z-L)], 6), [r, r*.8, r*.25], 5, STRAND, g.uniform(.6, 1.05))
     # the bank it broke out of: torn mud from the foot of the slope up to the marsh, and the crust that is left over the way in
-    n = 21
+    n = 39
     x = np.linspace(-1, 1, n)
     x = np.sign(x)*(.30*abs(x)+.70*abs(x)**1.5)*4.0
     x[np.argmin(abs(x+.86))], x[np.argmin(abs(x-.86))] = -.86, .86
@@ -229,21 +275,37 @@ def mouth():
         w = np.sin(x*2.3+k*1.9)*.10+np.sin(x*5.1+k*2.7)*.06
         rows.append(np.stack([x*(1+.04*k), y+(w if 0 < k < 6 else 0)+.05*abs(x), z+h*up+(.7*w if k > 1 else 0)-.10*np.clip(abs(x)-2.6, 0, 9)], -1))
     P = np.array(rows)
+    P = np.stack([np.stack([np.interp(np.linspace(0, 6, 25), np.arange(7), P[:, c, k]) for k in range(3)], -1) for c in range(n)], 1)          # clods and hollows, with a broken lip where the crust ends
+    tt = np.linspace(0, 6, 25)[:, None]
+    lump = lambda f, q: np.sin(P[..., 0]*f+q)*np.sin(P[..., 2]*f*1.3+P[..., 1]*f+q*2)
+    d = .10*lump(2.6, .4)+.065*lump(5.8, 1.9)+.04*lump(11., 3.1)
+    side, top = np.clip(1-abs(tt-1.6)/1.7, 0, 1), np.clip((tt-3.2)/.8, 0, 1)*np.clip((6-tt)/.8, 0, 1)
+    keep = np.clip((abs(P[..., 0])-.95)/.4, 0, 1)
+    P[..., 1] -= d*1.5*side*keep-.16*np.exp(-((tt-2.6)/.35)**2)*keep
+    P[..., 2] += d*.9*top
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, n//2], axis=0), axis=1))]
-    UV = np.stack([P[..., 0], np.broadcast_to(s[:, None], (7, n))], -1)/2.4
-    C = np.array([.45, .62, .75, .9, 1., 1., 1.])[:, None]*np.ones((7, n))
+    UV = np.stack([P[..., 0], np.broadcast_to(s[:, None], (25, n))], -1)/2.4
+    C = np.interp(np.linspace(0, 6, 25), np.arange(7), [.45, .62, .75, .9, 1., 1., 1.])[:, None]*(1+2.2*np.clip(d, -.12, .12))
     lo, hi = np.argmin(abs(x+.86)), np.argmin(abs(x-.86))
     for q in (slice(0, lo+1), slice(hi, n)):
-        M.grid(MUD, P[:4, q], UV[:4, q], C[:4, q])
-    M.grid(MUD, P[3:], UV[3:], C[3:])
-    for i, q in enumerate(np.linspace(-3.0, 3.0, 9)):       # the fringe of fine roots that hangs from the torn edge
+        M.grid(MUD, P[:13, q], UV[:13, q], C[:13, q])
+    M.grid(MUD, P[12:], UV[12:], C[12:])
+    for i in range(100):       # fine roots hang from the torn edge
+        q = g.uniform(-3.3, 3.3)
         if abs(q) < 1.0:
             continue
         j = np.interp(q, x, np.arange(n))
-        e = np.array([np.interp(j, np.arange(n), P[3, :, k]) for k in range(3)])
-        w, h = g.uniform(.38, .55), g.uniform(.45, .75)
-        d = V(math.cos(.3*math.sin(i*2)), math.sin(.3*math.sin(i*2)), 0)
-        M.quad(MOSS, e-d*w-(0, .16, h), e+d*w-(0, .16, h), e+d*w+(0, -.03, .10), e-d*w+(0, -.03, .10), [(.02+.2*(i % 3), .52), (.42+.2*(i % 3), .52), (.42+.2*(i % 3), .98), (.02+.2*(i % 3), .98)], .8)
+        e = np.array([np.interp(j, np.arange(n), P[12, :, k]) for k in range(3)])
+        l, r, w = g.uniform(.15, .75), g.uniform(.005, .014), g.uniform(-.10, .10)
+        tube(M, spline([e+(0, .10, .05), e+(0, -.05, 0), e+(w*.4, -.07, -l*.5), e+(w, -.04, -l)], 5), [r, r, r*.8, r*.3], 3, STRAND, g.uniform(.55, 1.05))
+    for i in range(64):          # torn root ends all over the broken face, thick and thin
+        c, k = int(g.integers(0, n)), int(g.integers(2, 12))
+        p = P[k, c]
+        if abs(p[0]) < 1.15:
+            continue
+        l, r = g.uniform(.12, .65), g.uniform(.010, .042)
+        e = unit(V(g.uniform(-.5, .5), -1, g.uniform(-.5, .25)))
+        tube(M, spline([p-e*.12, p+e*l*.45, p+e*l*.8+(g.uniform(-.08, .08), 0, -.10*l), p+e*l+(g.uniform(-.12, .12), 0, -.55*l)], 6), [r, r*.9, r*.65, r*(.2 if i % 3 else .6)], 5, STRAND, g.uniform(.6, 1.08))
     for s in (-1, 1):
         M.hull(np.array([(s*x, y, z) for x in (.80, 1.5) for y in (-.5, .7) for z in (-.4, 2.3)]))
         M.hull(np.array([(s*1.45, 0, -.4), (s*1.45, .9, -.4), (s*3.3, -2.2, -.4), (s*3.6, .9, -.4), (s*1.45, 0, 2.1), (s*1.45, .9, 2.1), (s*3.3, -2.2, 2.1), (s*3.6, .9, 2.1)]))

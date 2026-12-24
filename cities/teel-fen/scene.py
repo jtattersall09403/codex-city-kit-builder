@@ -24,7 +24,8 @@ def land():
     x0, y0, s, Z = plan.grid()
     X, Y = np.meshgrid(x0+np.arange(Z.shape[1])*s, y0+np.arange(Z.shape[0])*s)
     M = mesh.Mesh()
-    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([X/3.1, Y/3.1], -1), green(X, Y, Z))
+    k = np.clip(3-np.hypot(X+5.6, Y-4)/6, 0, 1)*np.sign(X+5.6)*1.3          # the two banks of the slump are steep: their mud is not drawn out on them
+    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([(X+k*(Z-plan.ground(-14, 0)))/3.1, Y/3.1], -1), green(X, Y, Z))
     W = mesh.Mesh()
     W.quad("water", (-900, -900, 0), (900, -900, 0), (900, 900, 0), (-900, 900, 0))
     far = mesh.Mesh()       # the marsh going on beyond the survey, for the pictures

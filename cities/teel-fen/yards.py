@@ -69,12 +69,12 @@ def lip():
     S.floor(9., 9.)
     S.spot("fire", "light", 0, 0, math.pi, (1.45, 1.45, .14), built=True)
     things = [it("pot", "iron cooking pot", "station", "the one pot, always on", PAA, on="fire"),
-              it("wood", "short firewood", "store", "dead sedge root and drift, cut short", PAA, at="fire", side="left", gap=.45),
+              it("wood", "short firewood", "store", "dead sedge root and drift, cut short", PAA, at="fire", side="left", gap=.15),
               it("stool", "stool", "seat", "the cook's own", PAA, at="fire", side="right", gap=.5, faces="it"),
               it("water", "wide jar", "store", "creek water, left to clear", PAA, at="wood", side="front", gap=.15),
               it("basket", "lidded basket", "store", "dried fish", PAA, at="wood", side="back", gap=.12),
               it("hides", "hide frame", "store", "a hide on the stretch, out of the rain and in the smoke", PAA, at="stool", side="back", gap=1.0),
-              it("sack", "tied sack", "store", "salt", PAA, at="basket", side="left", gap=.1)]
+              it("sack", "tied sack", "store", "salt", PAA, at="stool", side="right", gap=.1)]
     b = [round(float(v), 3) for v in (hx, hy, .035)]
     return S.record(PAA, "the pot and the tanning rack under the egg's lip", things, (.6, -3.6), (1.2, -5.0), "works", (0, 0), free="round the fire",
                     people=[dict(who=PAA, at="stool", side="front", does="cooks")], fires=[dict(id="pot", kind="cook", at=b, width=.9, light=True, light_at=[b[0], b[1], .8], fixture="ARGTeelHearth")], where="the tree")

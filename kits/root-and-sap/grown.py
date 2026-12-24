@@ -226,7 +226,15 @@ class Body:
         if bad.any():
             t = T[bad]
             nn = unit(n[bad])
-            x = unit(np.cross(nn, np.where(abs(nn[:, 2:]) < .8, [[0, 0, 1.]], [[1., 0, 0]])))
+            x = np.cross(nn, np.where(abs(nn[:, 2:]) < .8, [[0, 0, 1.]], [[1., 0, 0]]))
+            for i, q in enumerate(L):          # across the limb's own round, so that neighbours agree
+                m = who[bad] == i
+                if m.any():
+                    a, b, r = q.near(c[bad][m])[1:]
+                    j = np.clip(np.searchsorted(q.s, a)-1, 0, len(q.P)-2)
+                    w = c[bad][m]-(q.P[j]+(a-q.s[j])[:, None]*q.T[j])
+                    x[m] = np.cross(nn[m], unit(w))
+            x = unit(x)
             y = np.cross(nn, x)
             UV[bad] = np.stack([(t*y[:, None]).sum(-1), (t*x[:, None]).sum(-1)], -1)/tile
         return UV
@@ -260,6 +268,35 @@ class Body:
         n = n or max(3, round(L/.13))
         return self.lay(M, spline(P[::3] if len(P) > 8 else P, n+1), r, tip, mat, col, sides, lift)
 
+    def weave(self, M, runs, gap=.075, r=.020, twist=1.2, lean=.5, mat=STRAND, col=1., over=.35, stray=0., seed=0, sides=4, step=.10, only=None):
+        """The body as it grew: roots laid side by side all round each run of limbs, close and dark below, then fewer and thicker ones that cross them.
+        gap: from one root to the next round the limb. over: how many thick ones to a thin one. stray: loose ends a metre. only(points): where roots may run."""
+        g = np.random.default_rng(seed)
+        out = []
+        for run in runs:
+            run = run if isinstance(run, (list, tuple)) else [run]
+            L = sum(q.s[-1] for q in run)
+            n = max(3, round(2*math.pi*float(np.mean([q.R.mean()*(1+q.flat)/2 for q in run]))/gap))
+            for k, (m, w, c) in enumerate(((n, 1., (.62, .92)), (max(2, round(n*over)), 1.65, (.88, 1.16)))):
+                for i in range(m):
+                    a = 2*math.pi*(i+g.uniform(-.38, .38))/m
+                    t = twist*(g.uniform(-lean, lean)+(0 if not k else (1 if i % 2 else -1)*.8))
+                    s0 = 0. if g.random() < .55 else g.uniform(0, .45)
+                    s1 = 1. if g.random() < .55 else g.uniform(max(.55, s0+.3), 1)
+                    rr = r*w*g.uniform(.65, 1.3)
+                    P = self.strand(M, run, a, t, rr, g.uniform(.15, .45), max(4, round(L*(s1-s0)/step)), mat, col*g.uniform(*c), (s0, s1), sides, .30+.25*k, .22)
+                    if len(P) > 3:
+                        out.append((P, rr))
+        for P, rr in out:
+            Ln = np.linalg.norm(np.diff(P, axis=0), axis=1).sum()
+            for _ in range(g.poisson(stray*Ln)):          # an end that has let go of the body and points along it
+                i = int(g.integers(1, len(P)-1))
+                t, m = unit(P[i+1]-P[i]), self.grad(P[i:i+1])[0]
+                e = unit(np.cross(m, t))*g.uniform(-.7, .7)
+                l = rr*g.uniform(4, 9)
+                tube(M, [P[i]-m*rr*.3, P[i]+t*l*.4+m*l*.16+e*l*.1, P[i]+t*l*.75+m*l*.42+e*l*.4, P[i]+t*l+m*l*.60+e*l*.9], [rr*.75, rr*.6, rr*.42, rr*.16], 4, mat, col*g.uniform(.8, 1.1))
+        return out
+
     def lay(self, M, P, r, tip=.35, mat=STRAND, col=1., sides=4, lift=.35, r0=None):
         """A half-round root laid on the face along P, sunk so that its edges are in the wood."""
         P = self.seat(P)
@@ -275,8 +312,9 @@ class Body:
         S = unit(np.cross(N, T))
         t = np.linspace(0, 1, n)
         R = r*np.interp(t, [0, .12, .6, 1], [r0 if r0 is not None else .75, 1, .85, tip])*(1+.12*np.sin(t*9+r*400))
-        A = np.linspace(-1.15, 1.15, sides)
-        X = P[:, None]+(S[:, None]*np.sin(A)[None, :, None]*1.15+N[:, None]*(np.cos(A)-.62+lift)[None, :, None])*R[:, None, None]
+        A = np.linspace(-1.45, 1.45, sides)
+        X = P[:, None]+(S[:, None]*np.sin(A)[None, :, None]*1.1+N[:, None]*(np.cos(A)-.62+lift)[None, :, None])*R[:, None, None]
+        X[:, [0, -1]] -= N[:, None]*(.25*R+min(.012, .6*r))[:, None, None]          # the drawn face is flatter than the true one: the edges go well under it
         NN = unit(S[:, None]*np.sin(A)[None, :, None]+N[:, None]*np.cos(A)[None, :, None]*1.1)
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         o = self.rng.random(2)*3
@@ -292,6 +330,9 @@ class Body:
             P[1:-1], N[1:-1] = (P[:-2]+2*P[1:-1]+P[2:])/4, (N[:-2]+2*N[1:-1]+N[2:])/4
         N = unit(N)
         P = P+N*np.maximum(-self(P), 0)[:, None]          # and never dives under it
+        for e, w in ((0, foot), (-1, tip)):          # an end that is not cut short goes back into the face
+            if w < 1:
+                P[e] -= N[e]*r*(.35+.75*w)
         T = unit(np.gradient(P, axis=0))
         S = unit(np.cross(N, T))
         t = np.linspace(0, 1, len(P))

@@ -9,6 +9,7 @@ import numpy as np
 from scipy.spatial import ConvexHull  # noqa: F401
 
 from stock import STRAND, Body, V, mesh, tube, unit
+from grown import spline  # noqa: E402,I001
 
 HALF = 10.6
 WALL = .34
@@ -73,8 +74,24 @@ def body():
         B.add(lambda Q, L=L: np.maximum(L.near(Q)[0], -barrel(Q, WALL-.02)), .55)
         B.limbs.append(L)
         legs.append(L)
+    B.rim = B.limb(rim(), .13+.035*np.sin(np.arange(12)*2.3), .10, n=44)          # the edge has healed over, as thick as a thigh
+    B.tail = B.limb([(.30, -9.9, 1.45), (.34, -10.9, 1.42), (.15, -12.0, 1.0), (-.35, -13.2, .42), (-1.2, -14.2, .14), (-2.1, -14.7, .02)], [.62, .44, .34, .27, .20, .12], .35, n=12)
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0]-CX[-1], Q[:, 2]-NECK[1])-NECK[2], 8.8-Q[:, 1]), .15)
     return B, legs
+
+
+def rim():
+    """The torn edge of the belly, as a line half way through the shell, from the mud at the south end over the top to the mud at the north."""
+    from skimage.measure import find_contours
+    y, t = np.linspace(-8.6, 7.8, 165), np.linspace(1.2, 4.3, 160)
+    Y, T = np.meshgrid(y, t, indexing="ij")
+    C = max(find_contours(belly(ring(None, Y.ravel(), T.ravel(), -WALL/2)).reshape(Y.shape), 0.), key=len)
+    P = ring(None, np.interp(C[:, 0], np.arange(165), y), np.interp(C[:, 1], np.arange(160), t), -WALL/2)
+    P = P[P[:, 2] > -.35]
+    k = np.flatnonzero(np.linalg.norm(np.diff(P, axis=0), axis=1) > 1.)          # the line may begin anywhere: join it at the mud
+    if len(k):
+        P = np.concatenate([P[k[0]+1:], P[:k[0]+1]])
+    return spline(P if P[0, 1] < P[-1, 1] else P[::-1], 44)
 
 
 def ring(B, y, th, off):
@@ -82,48 +99,124 @@ def ring(B, y, th, off):
     return np.stack([cx+(a+off)*np.cos(th), np.broadcast_to(y, np.shape(th)), cz+(b+off)*np.sin(th)], -1)
 
 
-def near(step=.105, faces=5180, dress=True):
+def near(step=.105, faces=6800, dress=True):
     M = mesh.Mesh()
     B, legs = body()
     axis = Body(2).limb([(0, -11, 2), (0, 11, 2)], [2.4, 2.4], n=2)
     axis.k = 0
-    lo, hi = (-7.6, -11.2, -.5), (3.2, 11.4, 6.9)
-    B.skin(M, step, faces, STRAND, 1., limbs=legs+[axis], lo=lo, hi=hi, agg=5, keep=lambda c: c[:, 2] > -.42)
+    lo, hi = (-7.6, -15.2, -.5), (3.2, 11.4, 6.9)
+    T, N = B.solid(step, faces, lo=lo, hi=hi, agg=5, keep=lambda c: c[:, 2] > -.42)
+    c = T.mean(1)
+    edge, shell = B.rim.near(c)[0] < .05, barrel(c) < .06          # the shell's grain runs its whole length, whichever leg is near
+    for on, L in ((edge, [B.rim]), (~edge & shell, [axis]), (~edge & ~shell, legs+[B.tail])):
+        M.tris(STRAND, T[on], B.bark(T[on], STRAND, L), 1., N[on])
     if not dress:
         return M, B
     g = np.random.default_rng(3)
-    # the long roots of its back
-    for i in range(5):
-        a = -.5+i*.62+g.uniform(-.08, .08)
-        y = np.linspace(-10.2+g.uniform(0, 2.4), 10.-g.uniform(0, 2.6), 15)
-        B.wrap(M, np.array([ring(B, q, t, .03) for q, t in zip(y, a+.24*np.sin(y*.42+i*1.7))]), g.uniform(.12, .19), .4, STRAND, g.uniform(.82, 1.05), ease=3)
-    for i in range(11):          # its ribs, seen from outside: a root over the crest of each
-        y = (i-5)*1.62
-        t = np.linspace(-.72+.2*math.sin(i*1.9), 1.62+.18*math.sin(i*2.7), 9)
-        B.wrap(M, np.array([ring(B, y-.30*math.sin(q*2.2), q, .05) for q in t]), g.uniform(.15, .23), .3, STRAND, g.uniform(.9, 1.12), ease=1, foot=.4)
+    # its back: long roots close together, dark and thin below, and thick ones that cross them, split and end
+    back = lambda i, y, a, r, c, up=.04, **k: B.wrap(M, np.array([ring(B, q, t, up) for q, t in zip(y, a)]), r, k.pop("tip", .35), STRAND, c, **k)
+    for i in range(46):
+        a0, L = -1.0+3.3*(i+g.uniform(-.4, .4))/45, g.uniform(4.5, 10)
+        m = g.uniform(-10.2+L/2, 10.2-L/2)
+        y = np.linspace(m-L/2, m+L/2, round(L/.75))
+        a = a0+g.uniform(.05, .16)*np.sin(y*g.uniform(.5, .9)+i)
+        keep = np.array([belly(ring(B, q, np.array([t]), 0))[0] > .35 for q, t in zip(y, a)])
+        if keep.sum() < 5 or not keep.all():
+            continue
+        back(i, y, a, g.uniform(.055, .10), g.uniform(.58, .82), ease=2)
+    for i in range(15):
+        a0, L = -.75+2.6*(i+g.uniform(-.3, .3))/14, g.uniform(8, 15)
+        m = g.uniform(-9.8+L/2, 10.3-L/2)
+        y = np.linspace(m-L/2, m+L/2, 17)
+        a = a0+.22*np.sin(y*.42+i*1.7)+.02*(y-m)*(1 if i % 2 else -1)
+        if not all(belly(ring(B, q, np.array([t]), 0))[0] > .4 for q, t in zip(y, a)):
+            continue
+        r = g.uniform(.11, .19)
+        back(i, y, a, r, g.uniform(.86, 1.08), .06, ease=3)
+        k = int(g.integers(6, 11))
+        back(i, y[k:], a[k:]+np.linspace(0, g.uniform(-.5, .5), 17-k), r*.7, g.uniform(.8, 1.05), .06, ease=2, foot=.9)
+    for i in range(11):          # its ribs, seen from outside: roots over the crest of each, two or three together, that part and end by themselves
+        y = (i-5)*1.62+.22*math.sin(i*2.7)
+        for k in range(2+i % 2):
+            t = np.linspace(-.95+.35*g.random(), 1.35+.55*g.random(), 12)
+            back(i, y-.30*np.sin(t*2.2)+(k-.5)*.17*np.cos(t*2.6+i+k*2), t, g.uniform(.10, .19), g.uniform(.86, 1.14), .06, ease=1, foot=.4, tip=.25)
+    for i in range(30):          # from the hole at the other end they run back over the shoulders
+        t = 2*math.pi*(i+g.uniform(-.3, .3))/30
+        c, d = V(CX[-1], 10.62, NECK[1]), V(math.cos(t), 0, math.sin(t))
+        y = np.linspace(10.3, g.uniform(6.4, 8.8), 7)
+        P = np.concatenate([[c+d*1.40, c+d*1.52], np.array([ring(B, q, t+.10*math.sin(q*1.7+i), .03) for q in y])])
+        if P[:, 2].min() < -.1 or belly(P).min() < .4:
+            continue
+        B.wrap(M, P, g.uniform(.06, .13), .2, STRAND, g.uniform(.66, 1.08), ease=1, foot=1.)
+    for i in range(24):          # and over its rump they run out from the tail
+        t, y = 2*math.pi*(i+g.uniform(-.3, .3))/24, np.linspace(-10.5, g.uniform(-8.2, -5.6), 9)
+        P = np.array([ring(B, q, t+.10*math.sin(q*1.7+i), .03) for q in y])
+        if P[:, 2].min() < -.1 or belly(P).min() < .4:
+            continue
+        B.wrap(M, P, g.uniform(.07, .15), .3, STRAND, g.uniform(.68, 1.08), ease=2, foot=1.)
+    # roots that have let go of it and hang
+    for i in range(26):
+        y, t = g.uniform(-9, 9), g.uniform(-.35, 1.9)
+        p = ring(B, y, np.array([t]), .05)[0]
+        if belly(p[None])[0] < .5:
+            continue
+        o = V(math.cos(t), 0, math.sin(t))
+        dn = V(math.sin(t), g.uniform(-.25, .25), -math.cos(t))*(1 if t < 1.35 else -1)          # down the side it is on
+        l = g.uniform(.6, 1.5)
+        out_ = g.uniform(.10, .30)
+        tube(M, spline([p-dn*.18-o*.16, p+dn*l*.25+o*.05, p+dn*l*.65+o*out_, p+dn*l+o*(out_+.24)-(0, 0, .12)], 6), [.05, .055, .04, .012], 5, STRAND, g.uniform(.62, .98))
+    # the edge of the opening is bound round; above it the shell's own strands hang broken
+    B.weave(M, [[B.rim]], gap=.15, r=.05, twist=1.5, over=.45, stray=.25, seed=4, sides=4, step=.4)
+    E = B.rim.P
+    for i in range(70):
+        j = int(np.clip((i+g.uniform(-.4, .4))/70*43, 0, 43))
+        p = E[j]
+        if p[2] < 1.2:
+            continue
+        w, l = V(g.uniform(-.25, .05), g.uniform(-.5, .5), -1), g.uniform(.12, .55)*min(1, max(.25, (p[2]-2.1)/.6))
+        a = p+V(g.uniform(-.14, .10), g.uniform(-.16, .16), .05)
+        r = g.uniform(.018, .05)
+        tube(M, spline([a, a+w*l*.5+(-.04, 0, 0), a+w*l+V(g.uniform(-.1, .1), g.uniform(-.1, .1), 0)], 5), [r, r*.8, r*.25], 5, STRAND, g.uniform(.6, 1.05))
     spine(M, B)
-    # ribs, inside
-    for i, y in enumerate(np.linspace(-8.2, 8.2, 11)):
-        t = np.linspace(-1.08, (2.25 if abs(y+.4) > 7.4 else 1.62)+.12*math.sin(i*2.1), 9)
-        P = np.array([ring(B, y+.25*math.sin(q*2+i), q, -WALL-.02) for q in t])
-        B.lay(M, P, g.uniform(.09, .15), .6, STRAND, g.uniform(.75, .95), 4, .35)
-    for L in legs:
-        for k in range(2):
-            B.strand(M, L, turn=g.uniform(0, 6.3), twist=g.uniform(-.5, .5), r=g.uniform(.09, .13), n=9, tip=.6, wander=.3, span=(.34, 1))
+    # within: the skin's roots run lengthwise, and ribs as thick as an arm cross them down to the mud on both sides
+    for i in range(32):
+        a0, L = -1.15+4.3*(i+g.uniform(-.4, .4))/31, g.uniform(3.5, 8)
+        m = g.uniform(-9.8+L/2, 9.8-L/2)
+        y = np.linspace(m-L/2, m+L/2, round(L/.8))
+        P = np.array([ring(B, q, a0+.07*math.sin(q*.9+i), -WALL-.02) for q in y])
+        if P[:, 2].min() < -.1 or belly(P).min() < .3:
+            continue
+        B.wrap(M, P, g.uniform(.045, .085), .2, STRAND, g.uniform(.55, .85), ease=2, out=.4, foot=.3)
+    for i, y in enumerate(np.linspace(-9.0, 9.0, 13)):
+        t = np.linspace(-1.35, 4.5, 30)
+        P = np.array([ring(B, y+.22*math.sin(q*2+i)+.05*math.sin(q*5), q, -WALL-.02) for q in t])
+        on = (belly(P) > .22) & (P[:, 2] > -.25)
+        k = int(np.argmin(on[4:]))+4 if not on[4:].all() else len(on)          # up from the mud on its back's side, and over as far as the opening
+        a = int(np.argmax(on))
+        if k-a > 4:
+            B.wrap(M, P[a:k], g.uniform(.10, .165), .55, STRAND, g.uniform(.8, 1.05), ease=1, foot=1., out=.55)
+            if i % 2:
+                B.wrap(M, P[a:k-3]+(0, .17, 0), g.uniform(.05, .08), .4, STRAND, g.uniform(.65, .9), ease=1, foot=1., out=.5)
+    B.weave(M, [[L] for L in legs]+[[B.tail]], gap=.31, r=.078, twist=.9, over=.40, stray=.10, seed=9, sides=4, step=.5)
     ends(M, legs)
     # the lip of the neck, and what it has for a tail
-    for i in range(12):
-        t = 2*math.pi*i/12+g.uniform(-.12, .12)
-        c = V(CX[-1], 10.45, NECK[1])
-        d = V(math.cos(t), 0, math.sin(t))
+    for i in range(44):
+        t, k = 2*math.pi*i/44+g.uniform(-.06, .06), i % 3 == 0
+        c, d = V(CX[-1], 10.45, NECK[1]), V(math.cos(t), 0, math.sin(t))
         if c[2]+d[2]*1.5 < .1:
             continue
-        L = g.uniform(.25, .62)
-        tube(M, [c+d*1.42-(0, .35, 0), c+d*1.52+(0, .10, 0), c+d*(1.66+.2*L)+(0, L*.6, 0), c+d*(1.62+.55*L)+(0, L, 0)], [.17, .15, .11, .06], 5, STRAND, .95)
-    for i in range(6):
-        x = .3+(i-2.5)*.22
-        P = [(x*.6, -10.1, 1.5), (x, -10.75, 1.45), (x*1.6, -11.6, 1.05+.1*(i % 3)), (x*2.1, -12.5, .35), (x*2.4+.2*(i % 2), -13.2, -.25)]
-        tube(M, P, [.20, .17, .13, .09, .05], 5, STRAND, g.uniform(.82, 1.))
+        L, e, r = g.uniform(.12, .75 if k else .4), V(-d[2], 0, d[0])*g.uniform(-.12, .12), g.uniform(.10, .15) if k else g.uniform(.045, .085)
+        tube(M, spline([c+d*1.44-(0, .45, 0), c+d*1.50+(0, .10, 0), c+d*(1.60+.25*L)+(0, L*.6, 0)+e*.5, c+d*(1.56+.65*L)+(0, L, 0)+e], 7), [r, r, r*.75, r*.5, r*(.45 if i % 5 == 0 else .15)], 6, STRAND, g.uniform(.7, 1.1))
+    for r0, off, c in ((.10, .10, .95), (.07, -.02, .75), (.085, .22, 1.05)):          # roots that run round the hole itself
+        t = np.linspace(-.55, math.pi+.55, 26)
+        q = NECK[2]+.13+off*.5
+        tube(M, np.stack([CX[-1]+(q+.03*np.sin(t*5+off*30))*np.cos(t), 10.50+off*.7+.05*np.sin(t*4+off*20), NECK[1]+(q+.03*np.sin(t*5+off*30))*np.sin(t)], -1), [r0, r0*1.2, r0*.9, r0*1.1, r0], 6, STRAND, c)
+    p, d = B.tail.P[-1], unit(B.tail.P[-1]-B.tail.P[-3])
+    for i in range(15):          # its tail ends as a root does
+        e = V(g.normal(), g.normal(), g.normal()*.35)*.24
+        l = g.uniform(.5, 1.3)
+        r = g.uniform(.03, .06)
+        tube(M, spline([p-d*.4+e*.15, p+d*.05+e*.35, p+d*l*.5+e*.8+(0, 0, .06), p+d*l+e*1.5-(0, 0, .12)], 7), [r, r, r*.7, r*.2], 5, STRAND, g.uniform(.75, 1.05))
     collide(M, legs)
     return M, B
 
@@ -140,7 +233,17 @@ def spine(M, B, sides=5):
         lean = V(-.25*math.sin(i*2.1), .55*math.sin(i*1.3+.5), 0)
         c = p+o*(.24+L*.55)+lean*L*.35
         e = p+o*(.24+L)+lean*L*(1.0+.4*(i % 3))-(0, 0, .25*L*(i % 3 == 1))
-        tube(M, [p, p+o*.34, c, e], [.40, .24, .17, (.05, .11, .08)[i % 3]], sides, STRAND, .95, round_=(1.2, .2, .5)[i % 3])
+        tube(M, spline([p, p+o*.34, c, e], 4 if sides < 5 else 8), [.36, .22, .16, (.05, .11, .08)[i % 3]], sides, STRAND, .95, round_=(1.2, .2, .5)[i % 3])
+        if sides < 5:
+            continue
+        g = np.random.default_rng(i)
+        x, w = unit(np.cross(o, V(.3, 1, .1))), V(0, 1, 0)
+        for k in range(4):          # it is a bundle, and it broke one strand at a time
+            a = 2*math.pi*(k+g.uniform(-.2, .2))/4
+            q = x*math.cos(a)+w*math.sin(a)
+            u, r = g.uniform(.45, 1.12), g.uniform(.06, .10)
+            f = lambda t: (p+o*.34)*(1-t)**2+c*2*t*(1-t)+e*t*t
+            tube(M, spline([p+q*.55-o*.02, p+q*.36+o*.22, f(.35*u)+q*.17, f(.7*u)+q*.13, f(u)+q*g.uniform(.10, .28)], 8), [r*.8, r*1.2, r, r*.8, r*(.15 if k % 2 else .6)], 5, STRAND, g.uniform(.72, 1.1))
 
 
 def ends(M, legs):

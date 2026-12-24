@@ -12,7 +12,9 @@ import numpy as np
 from stock import AMBER, HERE, SKIN, STRAND, Body, V, close, mesh, tube, unit
 from chamber import Chamber  # noqa: I001
 from grown import sheet
+from grown import spline  # noqa: E402
 from hands import hand
+from palm import palm
 
 LINE = [(0, 0), (.1, 3.2), (1.9, 7.2), (1.3, 11.6), (-1.7, 15.2), (-2.5, 19.4), (-.4, 23.2), (2.9, 25.6)]
 SHAFT = 14.6                 # where the light comes in from above
@@ -37,30 +39,62 @@ def length(i):
     if i == 2:
         shaft(M, rim)
     C.floor(M, s0, s1)
-    C.ribs(M, s0, min(s1, END-1.2), seed=60+i, clear=(END-3.1,))
+    C.roots(M, s0, min(s1, END-.2), seed=80+i, free=lambda S, F: ((abs(S-SHAFT) < .7) & (abs(F-math.pi/2) < .55)) | ((abs(S-(END-3.1)) < .35) & (abs(F-.56) < .35)))
+    C.ribs(M, s0, min(s1, END-1.2), seed=60+i, clear=(END-3.1,), every=1.35)
+    g = np.random.default_rng(20+i)
+    for k in range(round((s1-s0)*2.6)):          # roots that leave the foot of the wall and creep out over the mud
+        s, q = g.uniform(s0+.2, min(s1, END-1.8)-.2), g.choice([-1, 1])
+        t = along(s)
+        o, e = V(-q*t[1], q*t[0], 0), V(t[0], t[1], 0)*g.choice([-1, 1])
+        a = V(*skin(s, .04 if q > 0 else math.pi-.04)[:2], 0)
+        l, r, w = g.uniform(.3, .9), g.uniform(.016, .042), g.uniform(-.10, .10)
+        tube(M, spline([a-o*.10-e*.25+(0, 0, .10), a+(0, 0, .035), a+o*l*.28+e*l*.35+(0, 0, .012), a+o*(l*.42+w)+e*l*.8+(0, 0, .004), a+o*l*.5+e*l*1.25-(0, 0, .06)], 9), [r*.7, r*1.1, r, r*.75, r*.4], 5, STRAND, float(shade(s))*g.uniform(.8, 1.15), tip=False)
     if i == 3:
         for k in range(5):          # amber in the wood at the far end
             S = np.linspace(END-4.0-.4*(k*3 % 7), END-.9, 5)
-            C.vein(M, S, .40+k*.58+.18*np.sin(S*1.9+k), .015+.0015*(k*5 % 7), n=17, mat=AMBER, col=1., tip=.3)
+            f = .40+k*.58+.18*np.sin(S*1.9+k)
+            C.vein(M, S, f, .016+.002*(k*5 % 7), n=17, mat=AMBER, col=1., tip=.3)
+            for u in g.uniform(0, 1, 8):          # and where the wood has split it stands out in drops
+                s, h = float(np.interp(u, np.linspace(0, 1, 5), S)), float(np.interp(u, np.linspace(0, 1, 5), f))
+                drop(M, C.face(s, h), inward(s, h), g.uniform(.014, .040), g)
     C.solids(M, s0, min(s1, END-.3))
     if i == 0:
         C.opening(M)
     return M
 
 
+def drop(M, p, n, r, g):
+    """A drop of hard sap: round where it swells out of the wood, drawn out downwards."""
+    a, z = np.linspace(0, 2*math.pi, 8), np.linspace(0, math.pi, 6)
+    down = unit(V(0, 0, -1)-n*(-n[2]))
+    x = np.cross(n, down)
+    long = g.uniform(1.2, 2.4)
+    c = -np.cos(z)
+    X = p+n*r*.35+(np.sin(z)[:, None]*np.cos(a)[None])[..., None]*x*r+(np.sin(z)[:, None]*np.sin(a)[None])[..., None]*n*r*.9+(c*np.where(c > 0, 1, long))[:, None, None]*-down*r
+    N = unit(X-(p+n*r*.35))
+    sheet(M, AMBER, X, np.stack(np.broadcast_arrays(z[:, None]*r*2+p[0], a[None]*r+p[1]), -1)/mesh.TILE[AMBER], N, np.clip(1.25-.5*np.sin(z), 0, 1.3)[:, None]*np.ones(3))
+
+
 def shaft(M, R):
     """The way the light comes: a crooked pipe between roots, up to where it is lost to sight."""
+    c, m = R.mean(0), len(R)
     R = np.vstack([R, R[:1]])
-    c = R[:4].mean(0)
-    P = np.array([R, (R-c)*.92+c+(.04, .02, .55), (R-c)*.80+c+(.18, .10, 1.2), (R-c)*.72+c+(.45, .18, 1.9), (R-c)*.6+c+(.62, .2, 2.8)])
-    axis = P[:, :4].mean(1)[:, None]
-    UV = np.stack([np.broadcast_to(np.arange(5)[:, None]*.7, (5, 5)), np.broadcast_to(np.arange(5)[None]*.6, (5, 5))], -1)/2.4
-    sheet(M, STRAND, P, UV, unit(axis-P), np.array([.8, .85, .9, .95, 1.])[:, None]*np.ones((1, 3)))
-    for i in range(5):          # fine roots that hang into the light
-        a = i*1.3
-        p = c+np.array([.34*math.cos(a), .34*math.sin(a), .25])
-        d = .45+.25*math.sin(i*2.2)
-        tube(M, [p, p+(.02, .03, -d*.5), p+(.05*math.cos(i), .02, -d)], [.022, .017, .006], 3, STRAND, .9)
+    w = lambda k: 1+.10*np.sin(np.arange(m+1)*2*math.pi/m*3+k)[:, None]
+    P = np.array([R, (R-c)*.90*w(1)+c+(.04, .02, .30), (R-c)*.78*w(2)+c+(.12, .06, .75), (R-c)*.72*w(3)+c+(.25, .12, 1.3), (R-c)*.66*w(4)+c+(.45, .18, 1.9), (R-c)*.6+c+(.62, .2, 2.8)])
+    axis = P[:, :m].mean(1)[:, None]
+    UV = np.stack([np.broadcast_to(np.arange(6)[:, None]*.55, (6, m+1)), np.broadcast_to(np.arange(m+1)[None]*.33, (6, m+1))], -1)/2.4
+    sheet(M, STRAND, P, UV, unit(axis-P), np.array([.62, .6, .7, .85, .95, 1.])[:, None]*np.ones((1, 3)))
+    g = np.random.default_rng(12)
+    for i in range(7):          # roots that run round the edge of it and off over the ceiling
+        k = np.linspace(0, m*g.uniform(.5, 1.05), 16)+g.uniform(0, m)
+        q = np.stack([np.interp(k % m, np.arange(m+1), R[:, j]) for j in range(3)], -1)
+        o = unit((q-c)*(1, 1, 0))
+        tube(M, spline(q+o*g.uniform(-.02, .10)+(0, 0, g.uniform(-.07, .02))+.03*np.sin(k*2+i)[:, None]*o, 20), [.02, .055, .065, .05, .012], 6, STRAND, g.uniform(.6, .95))
+    for i in range(26):          # fine roots that hang into the light
+        k = g.integers(m)
+        p = R[k]*.72+R[k+1]*.10+c*.18+(0, 0, .22)
+        d, r, u = g.uniform(.25, .85), g.uniform(.006, .020), g.uniform(-.10, .10, 2)
+        tube(M, spline([p, p+(u[0]*.3, u[1]*.3, -d*.4), p+(u[0], u[1]*.6, -d*.75), p+(u[0]*.8, u[1], -d)], 6), [r, r, r*.7, r*.2], 4, STRAND, g.uniform(.6, 1.))
 
 
 # --- the wall at the end
@@ -90,12 +124,31 @@ def sockets(M):
     for q in (-1, 1):
         B.cut(lambda Q, q=q: np.maximum(np.hypot(Q[:, 0]-q*.20, Q[:, 2]-.45)-.08, -.35-Q[:, 1]), .012)
     up = Body(1).limb([(0, -.4, -.3), (0, -.4, 3.2)], [.5, .5], n=2)
-    T, N = B.solid(.04, 660, lo=(-2.6, -.6, -.12), hi=(2.6, .9, 3.2), agg=4, keep=lambda c: (c[:, 1] > -.5) & (c[:, 2] > -.08) & (abs(c[:, 0]) < 2.5) & (c[:, 2] < 3.1))
+    T, N = B.solid(.04, 2600, lo=(-2.6, -.6, -.12), hi=(2.6, .9, 3.2), agg=4, keep=lambda c: (c[:, 1] > -.5) & (c[:, 2] > -.08) & (abs(c[:, 0]) < 2.5) & (c[:, 2] < 3.1))
     UV = B.bark(T, STRAND, [up]+B.limbs)
     dark = np.clip(1+(T[..., 1:2]+.10).clip(-1, 0)*3.4, .12, 1)*np.array([.85, .85, .85])
     c, s = math.cos(a-math.pi/2), math.sin(a-math.pi/2)
     R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
-    M.tris(STRAND, T @ R.T+(*p, 0), UV, dark, N @ R.T)
+    M.tris(STRAND, T @ R.T+(*p, 0), UV, dark*.72, N @ R.T)
+    g, D = np.random.default_rng(31), mesh.Mesh()
+    for i in range(64):          # roots come down over it and part round the two holes, and thick ones lie over thin ones
+        x0, big = g.uniform(-2.2, 2.2), i % 5 == 0
+        z = np.linspace(g.uniform(1.6, 2.95), g.uniform(-.1, .5) if g.random() < .8 else g.uniform(.6, 1.1), 14)
+        x = x0*(1+.10*(z-1))+.07*np.sin(z*g.uniform(2, 4)+i)+g.uniform(-.25, .25)*(z-1.5)
+        for q in (-1, 1):
+            u = x-q*.20
+            x = np.where(abs(z-.45) < .55, q*.20+np.where(u > 0, 1, -1)*np.maximum(abs(u), .20*np.sqrt(np.clip(1-((z-.45)/.55)**2, 0, 1))), x)
+        B.wrap(D, np.stack([x, 0*x+.02, z], -1), g.uniform(.055, .095) if big else g.uniform(.020, .05), .4, STRAND, g.uniform(.95, 1.2) if big else g.uniform(.55, .95), ease=1)
+    for q in (-1, 1):          # what closed round the arms: rings of it, one over the other
+        for k in range(6):
+            t = np.linspace(g.uniform(0, 6), 6.6+g.uniform(0, 6), 18)
+            h = .094+.019*k
+            tube(D, np.stack([q*.20+h*np.cos(t)*(1+.05*np.sin(t*2+k)), .026+.014*np.sin(t*2+k)-.008*k+.012*(k == 1), .45+h*np.sin(t)*(1+.05*np.cos(t*3+k))], -1)[:15], [.004, .018, .024-.002*k, .020, .004], 5, STRAND, g.uniform(.7, 1.1))
+    for mat, rows in D.parts.items():
+        M.parts.setdefault(mat, []).extend([(np.asarray(a_) @ R.T+(*p, 0), b_, c_, np.asarray(n_) @ R.T) for a_, b_, c_, n_ in rows])
+    for k in range(4):          # the wall of the chamber closes on it with a few turns of root
+        S = END-1.25+.16*k+.10*np.sin(np.arange(5)*1.7+k)
+        C.vein(M, S, np.linspace(-.02, 3.16, 5) if k % 2 else np.linspace(3.16, -.02, 5), .07+.02*(k % 3), tip=.7, n=22, col=float(shade(END))*(.9+.12*k))
     X = np.array([(q*2.4, -.46, z) for z in (-.1, 3.0) for q in (1, -1)]) @ R.T+(*p, 0)          # behind it, so that no light comes through a split
     M.grid(STRAND, X.reshape(2, 2, 3), np.array([[(0, 0), (3, 0)], [(0, 2), (3, 2)]], float), .16)
     M.hull(np.array([(x, y, z) for x in (-2.0, 2.0) for y in (-.45, 0) for z in (0, 2.2)]) @ R.T+(*p, 0))
@@ -110,7 +163,7 @@ WHERE = [(0, 9.5), (0, 12), (7, 14.5), (1, 18), (1, 20), (10.5, 21), (13, 24), (
 FINDS = [("a", 3.4, 1), ("b", 6.6, 2.55), ("c", 9.6, .62), ("d", 12.4, 2.6), ("e", 16.4, .60), ("f", 18.7, 2.62), ("g", 21.6, .55), ("h", 23.6, 2.55)]          # id, where along, where round
 
 
-def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
+def one(M, k, s, f, curl, seed, roll, lean, reach=None, grown=False, scar=False, **over):
     """A hand of kind k out of the wall at (s, f)."""
     g = np.random.default_rng(seed)
     p, n = C.face(s, f), inward(s, f)
@@ -120,7 +173,7 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     d = unit(n+lean[0]*t+lean[1]*up)
     q = {**KINDS[k], **over}
     size = q.pop("size")*(1 if k == 8 else g.uniform(.86, 1.18))
-    palm = unit(np.cos(roll)*up+np.sin(roll)*t)
+    hold = unit(np.cos(roll)*up+np.sin(roll)*t)
     w = reach if reach is not None else g.uniform(.14, .32)
     if 1.0 < f < math.pi-1.0:            # overhead it stays short, out of the way of a person's head
         w = .11
@@ -128,7 +181,11 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     side = 1 if g.random() < .5 else -1
     c = g.uniform(.92, 1.)
     root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s)))
-    a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
+    if grown:
+        q = {a: b for a, b in q.items() if a not in ("sides", "segs", "point")}
+        m = palm(p, n, p+d*w, d, hold, q.pop("side", side), lambda D: C.beside(s, f, D), size, r, curl, count=q.pop("n"), seed=seed, tone=c*1.08, shade=float(shade(s)), scar=scar, **q)
+        return m
+    a, b = hand(M, p+d*w, d, hold, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
 
 
@@ -183,47 +240,33 @@ def placed():
     return tuple(out)
 
 
-def unseen(P):
-    """Takes off what nobody can see from anywhere they can stand: the sides of wrists and palms that face the wall."""
-    from lite import faces
-    line = np.concatenate([np.stack([*(mid(s)+x*half(s)[0][:, None]*np.stack([along(s)[:, 1], -along(s)[:, 0]], -1)).T, np.full(len(s), z)], -1) for s in [np.linspace(.6, END-1.5, 34)] for x in (-.55, 0, .55) for z in (.9, 1.35, 1.7)])
-    p, a = corner()
-    line = np.concatenate([line, [(p[0]+r*math.cos(a+b), p[1]+r*math.sin(a+b), z) for r in (.7, 1.3) for b in (-.7, -.25, 0, .25, .7) for z in (.3, .55, 1.6)]])
-    T = np.concatenate([q[0] for m in P.values() for rows in m.parts.values() for q in rows])
-    ok = np.zeros(len(T), bool)
-    ok[list(faces.seen(T, T, line, reach=14., least=0., each=70))] = True
-    ok |= (np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) < .0016) & np.concatenate([np.full(len(q[0]), k == STRAND) for m in P.values() for k, rows in m.parts.items() for q in rows])          # slivers of root are too thin to be judged by three points
-    ok |= np.linalg.norm(T.mean(1)-(*p, .45), axis=1) < .62          # the two sockets, to their ends
-    ok |= np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .03*(1+9e9*(((T.mean(1)[:, :2]-corner()[0]) @ V(math.cos(corner()[1]), math.sin(corner()[1]))) < -.9))          # walls and floor stay whole, but for what lies behind the last wall
-    n = 0
-    for m in P.values():
-        for rows in m.parts.values():
-            for i, q in enumerate(rows):
-                k = ok[n:n+len(q[0])]
-                n += len(q[0])
-                rows[i] = tuple(np.asarray(a)[k] for a in q)
-            rows[:] = [q for q in rows if len(q[0])]
-    n = sum(close(P, line+(0, 0, d)) for d in (0, -.13))
-    print(f"{(~ok).sum()} faces that nobody can see are left out, {n} thin ones are closed from behind")
+def shut(P):
+    """Whatever shows its back to a person in the room gets a second face there."""
+    line = np.concatenate([np.stack([*(mid(s)+x*half(s)[0][:, None]*np.stack([along(s)[:, 1], -along(s)[:, 0]], -1)).T, np.full(len(s), z)], -1) for s in [np.linspace(.6, END-1.5, 24)] for x in (-.5, 0, .5) for z in (1.35, 1.7)])
+    print(close(P, line), "thin faces are closed from behind")
+
+
+def grow(row):
+    k, s, f, curl, seed, roll, lean, name = row
+    more = dict(faces=3200, scar=True, lengths=(1.0, 1.16, 1.08, .88)) if name == "scar.hand" else dict(faces=(500, 380, 340, 450, 500, 900, 680, 600, 720)[k])
+    return one(None, k, s, f, curl, seed, roll, lean, .12 if name else None, grown=True, **more)
 
 
 def pieces():
+    from concurrent.futures import ProcessPoolExecutor
     out = {f"Hands{i+1}": length(i) for i in range(4)}
     spots = []
-    for k, s, f, curl, seed, roll, lean, name in placed():
-        i = min(3, int(np.searchsorted(CUTS[1:], s)))
-        M = out[f"Hands{i+1}"]
-        more = dict(sides=5, segs=4, point=False) if name == "scar.hand" else {}
-        a, b, d, size = one(M, k, s, f, curl, seed, roll, lean, .12 if name else None, **more)
-        if name == "scar.hand":          # a ridge across the palm, from the root of the first finger to the heel
-            u = unit(np.cross(d, b))
-            c = a-b*size*.10
-            Q = [c+u*size*q-d*size*.32*q+b*size*(.092-.10*q*q) for q in (-.21, -.08, .06, .20)]
-            tube(M, Q, [.0022, .0042, .0042, .0020], 3, SKIN, .42)
+    with ProcessPoolExecutor(4) as E:
+        made = list(E.map(grow, placed(), chunksize=4))
+    for (k, s, f, curl, seed, roll, lean, name), h in zip(placed(), made):
+        M = out[f"Hands{min(3, int(np.searchsorted(CUTS[1:], s)))+1}"]
+        for mat, rows in h.parts.items():
+            M.parts.setdefault(mat, []).extend(rows)
         if name:
+            a, b, d, size = one(mesh.Mesh(), k, s, f, curl, seed, roll, lean, .12)
             spots.append((name, a, d, b, size))
     sockets(out["Hands4"])
-    unseen(out)
+    shut(out)
     out["Hands4"].spots = spots
     return out
 

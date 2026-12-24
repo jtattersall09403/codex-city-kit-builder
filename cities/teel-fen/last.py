@@ -7,6 +7,7 @@ import numpy as np
 from hands import hand
 from people import Figure, X
 from stock import SKIN, STRAND, V, mesh, tube, unit
+from grown import spline  # noqa: E402,I001
 
 
 def woman(face):
@@ -47,26 +48,30 @@ def woman(face):
     # two low horns that sweep back, and between them a mane of fine roots, as a woman's plumes
     for q in (-1, 1):
         c = P(q*.055, -.035, .052)
-        tube(M, [c, c+(u*.34+r*q*.40-f*.6)*.050, c+(u*.26+r*q*.52-f*1.25)*.080, c+(u*.40+r*q*.42-f*1.70)*.105], [.016, .013, .009, .004], 5, STRAND, .95)
+        tube(M, spline([c, c+(u*.34+r*q*.40-f*.6)*.050, c+(u*.26+r*q*.52-f*1.25)*.080, c+(u*.40+r*q*.42-f*1.70)*.105], 11), [.017, .014, .011, .008, .003], 8, STRAND, .95)
     g = np.random.default_rng(12)
-    for i in range(15):
-        q = (i-7)/7
-        c = P(q*.055, -.040-.025*abs(q), .072-.05*q*q)
-        L = .31-.07*abs(q)+g.uniform(-.045, .04)
-        w = r*g.uniform(-.014, .014)          # none hangs quite as its neighbour does
-        tube(M, [c-u*.010, c-f*.050+u*.006+r*q*.012, c-f*.092-V(0, 0, L*.30)+r*q*.022+w, c-f*(.080+.012*(i % 2))-V(0, 0, L*.66)+r*q*.030-w, c-f*(.050+.02*(i % 3))-V(0, 0, L)+r*q*.040+w], [.012, .015, .014, .011, .003], 3, STRAND, g.uniform(.80, 1.1), turn=i*1.3)
+    # three layers, the under one long and dark; every strand has its own bend, and a few have come loose
+    for layer, (n, long, thick, tone) in enumerate(((17, .34, .0125, .62), (19, .29, .0105, .88), (13, .20, .0085, 1.08))):
+        for i in range(n):
+            q = 2*i/(n-1)-1+g.uniform(-.04, .04)
+            c = P(q*.060, -.034-.028*abs(q)+.012*layer, .070+.003*layer-.052*q*q)
+            L = long*(1-.20*abs(q))*g.uniform(.80, 1.12)
+            o = .008*layer+g.uniform(-.002, .003)
+            w, k = g.uniform(-.016, .016), g.uniform(-.010, .010)
+            loose = .05*(g.random() < .14)
+            Q = [c-u*.012, c-f*(.046+o)+u*(.010+.004*layer)+r*q*.012, c-f*(.090+o)-V(0, 0, L*.28)+r*(q*.024+w*.5), c-f*(.088+o+loose*.3)-V(0, 0, L*.62)+r*(q*.032+k), c-f*(.062+o+loose)-V(0, 0, L)+r*(q*.040+w)]
+            tube(M, spline(Q, 10), [thick*.8, thick, thick*1.05, thick*.8, .002], 5, STRAND, g.uniform(.86, 1.12)*tone, turn=i*1.3)
 
     lo, hi = (-.42, -.95, -.12), (1.04, .62, 1.24)
     B.ball((.0, -.03, -.085), (.54, .74, .20), .07)          # hardly more than she covers, so no plate shows round her
     # the body and the head are meshed apart, the head finer
     cut = .955
-    B.skin(M, .0135, 1750, SKIN, 1., lo=lo, hi=hi, agg=5, keep=lambda c: (c[:, 2] > -.105) & (c[:, 2] <= cut))
-    B.skin(M, .0062, 1250 if face else 620, SKIN, 1., lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
-    hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=5, segs=3, seed=3)
-    hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=5, segs=3, seed=4)
+    B.skin(M, .012, 3400, SKIN, 1., lo=lo, hi=hi, agg=5, keep=lambda c: (c[:, 2] > -.105) & (c[:, 2] <= cut))
+    B.skin(M, .0055, 2900 if face else 1500, SKIN, 1., lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
+    hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=7, segs=4, seed=3)
+    hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=7, segs=4, seed=4)
     F.rootlets(7, .40, .62)          # thin, so that her legs are told from them
-    for i, run in enumerate(F.runs[:4]+[[F.trunk], [a], [b], [F.trunk]]):
-        B.strand(M, run, turn=.8+1.7*i, twist=(1.1, -1.2, -.8, .9, 1.6, 2., -2., -1.4)[i], r=(.015, .017, .015, .017, .015, .011, .011, .014)[i], n=8, col=.94, tip=.25)
+    B.weave(M, F.runs[:4]+[[F.trunk], [a], [b]], gap=.050, r=.0085, twist=1.5, col=.97, over=.30, seed=6, sides=5, step=.06)          # muscle, as roots would have it: fine and close
     if face:
         eyes(M, P, u, f, r)
     M.hull(np.array([(x, y, z) for x in (-.2, .2) for y in (-.36, .34) for z in (0, .42)]))
