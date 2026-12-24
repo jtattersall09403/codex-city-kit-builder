@@ -9,12 +9,13 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 | `python kits/root-and-sap/sheets.py cities/teel-fen/draft/maps` | 45 | the five painted sheets as pictures; once |
 | `python cities/teel-fen/plan.py` | 20 | `refs.jsonl`, `heights.json`, `LAND.npz` |
 | `python cities/teel-fen/doors.py` | 1 | `interactions.json` |
-| `python cities/teel-fen/build.py` | 45 | the models, `bases.json`, `lod/`, the game's sheets and `rooms/RoomOfHands` |
+| `python cities/teel-fen/build.py` | 400 | the models, `bases.json`, `lod/`, the game's sheets and `rooms/RoomOfHands` |
 | `python cities/teel-fen/walk.py` | 1 | `walk.json`, the way along the line |
 | `python cities/teel-fen/yards.py` | 10 | `spaces.json`, `spots.json`, `held.json`, `fires.json`, `reservations.json`, `outdoors/` |
 | `python cities/teel-fen/check.py` | 15 | nothing: it looks for faces seen from behind, and for things that stand in the walk |
 
 `NIFLY` is the folder of nifly, as `docs/handover.md` says. A model that has not changed is not made again. No image is baked.
+The made models stand on the branch `export/teel-fen`, with the commit they were made at: with those, none of this has to be run.
 
 ## What to expect
 
@@ -33,12 +34,13 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 
 | What | Triangles | Limit | Draws |
 |---|---|---|---|
-| All of it, outside | 83,267 | 110,000 | 67 of 220 |
-| A figure, the heaviest | 2,200 | 2,200 | 1 or 2 |
-| The last figure, and with her face | 3,653 and 4,347 | 4,500 | 2 |
-| The beast, and its far model | 8,939 and 1,569 | 9,000 | 1 |
-| The egg with its inside, and its far model | 4,832 and 481 | 5,000 | 3 |
-| The room of hands, 138 hands | 13,907 | 14,000 | 13 |
+| All of it, outside | 244,955 | 250,000 | 67 of 220 |
+| A figure, the heaviest | 5,928 | 6,000 | 1 or 2 |
+| The last figure, and with her face | 18,679 and 18,310 | a landmark | 2 and 3 |
+| The beast, and its far model | 35,894 and 3,537 | 40,000 | 3 |
+| The egg with its inside, and its far model | 37,059 and 481 | 40,000 | 2 |
+| The slump's mouth, and its far model | 16,582 and 90 | 20,000 | 2 |
+| The room of hands, 121 hands, in 8 models | 218,587 | 40,000 a model | 22 |
 
 ## What is still to be put in from the game's own pieces
 

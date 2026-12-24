@@ -42,7 +42,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
-| **Teel-Fen** | An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 83,267 triangles, 67 draws outside; 13,907 in the room of hands; the five sheets of its family and none of its own |
+| **Teel-Fen** | An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 244,955 triangles, 67 draws outside; 218,587 in the room of hands; the five sheets of its family and none of its own |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
@@ -87,15 +87,15 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Root and Sap (the Root-Roads) | mesh | none | field | none | fibre (1); stone (1); openings (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | none | none | none | none | nothing |
-| Tsonac, inside | none | none | none | none | nothing |
-| Thorn, outside | none | none | none | none | nothing |
-| Thorn, inside | none | none | none | none | nothing |
-| Ysan | dds, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (1); timber (3); gear (1); joinery (2); openings (1) |
-| Highwater | none | none | none | none | nothing |
+| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
+| Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
+| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Ysan | dds, inside, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (2); stone (1); timber (4); gear (1); joinery (2); openings (1) |
+| Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |
-| Fort Thornmoth | none | none | none | none | nothing |
-| The pieces rooms and streets still lack | none | none | none | none | nothing |
+| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
+| The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
