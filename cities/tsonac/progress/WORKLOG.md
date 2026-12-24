@@ -4,7 +4,7 @@ Kept by the session that builds the rooms (`build/tsonac-interior`). Each row is
 
 At 90 or over: 11. Under 90: 35. Furthest behind: raft store (30), carvers' yard (38), tree-minders' hall (38).
 
-Marks for whole rooms come from three readings on 24 December, each by a different reader with no brief, one picture a room, against a finished room in a released game. The second and third used the same 27 camera places: the average was 53 before the light, windows and stone were changed and 51 after. The change did not raise the marks. No room is near 90. What none of the readings can say is what one of Skyrim's own rooms would get, drawn the same way with stand-ins; that has been asked for on #4.
+Marks for whole rooms come from three readings on 24 December, each by a different reader with no brief, one picture a room, against a finished room in a released game. The second and third used the same 27 camera places: the average was 53 before the light, windows and stone were changed and 51 after. The change did not raise the marks. The cooler daylight was not part of that test: the preview drew window light in a fixed warm colour whatever the room asked for, found and mended after the reading. No room is near 90. What none of the readings can say is what one of Skyrim's own rooms would get, drawn the same way with stand-ins; that has been asked for on #4.
 
 Marks for single made pieces are my own.
 
