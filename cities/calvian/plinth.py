@@ -94,12 +94,12 @@ def plinth():
     stone(M, "freestone", (-o, .1, CAP), (-.2, o, TOP), .05, col=tone()*.74)
     stone(M, "freestone", (-.2, .1, CAP), (o, o, TOP), .05, col=tone()*.74)
     stone(M, "freestone", (.35, -o+.42, CAP), (o-.3, .1, TOP), .09, col=tone()*.7)
-    # the panel that closed it, prised off and left against the west side of the front
-    t = math.radians(63)
+    # the panel that closed it, prised off and dropped flat in the mud beside the front, one end a little sunk
+    t = math.radians(7)
     lean = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
-    a = math.radians(-14)
+    a = math.radians(-24)
     spin = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-    at = np.array([-1.95, -1.72, .40])
+    at = np.array([-2.35, -1.75, .06])
     stone(M, "freestone", (-.68, -.5, -.07), (.68, .5, .07), .03, (spin @ lean, at), .7)
 
     def shade(P, N):
