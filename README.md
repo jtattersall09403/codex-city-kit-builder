@@ -16,6 +16,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | I want to… | Start here |
 | --- | --- |
 | Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
+| Model at the right cost, on one page | [Build at Skyrim's cost](docs/cost.md) |
 | Keep a piece, a building and a city at Skyrim's own cost | [Skyrim asset methods and budget](docs/skyrim-asset-methods.md) |
 | Paint wood, stone, plaster or a frieze, shade a piece or render it | [Materials and methods every kit shares](docs/materials-and-methods.md) |
 | Start a kit, or see what it may take from another | [Every kit](docs/kits.md), then "Starting a kit" in [the light kit](docs/light-kit.md) |
