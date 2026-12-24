@@ -9,7 +9,7 @@ def test_an_export_comes_back_by_its_hash_and_only_ours_is_sent(tmp_path):
     g = lambda at, *a: subprocess.run(['git', '-C', str(at), *a], check=True, capture_output=True)
     far, here = tmp_path/'far.git', tmp_path/'here'; far.mkdir(); here.mkdir(); g(far, 'init', '-q', '--bare'); g(here, 'init', '-q')
     for a in (('remote', 'add', 'origin', str(far)), ('config', 'user.name', 'a'), ('config', 'user.email', 'a@b'), ('commit', '-q', '--allow-empty', '-m', 'x')): g(here, *a)
-    d = tmp_path/'Data'; m = d/'meshes/Argonia/X'; m.mkdir(parents=True); (m/'a.nif').write_bytes(b'one')
+    d = tmp_path/'Data'; m = d/'meshes/Argonia/X'; m.mkdir(parents=True); (m/'a.nif').write_bytes(b'one'); (d/'shell.npy').write_bytes(b'work')
     E.push('x', d, here); (m/'a.nif').write_bytes(b'two'); (m/'b.nif').write_bytes(b'b'); assert '2 models' in E.push('x', d, here)
     at = E.git(here, 'rev-parse', 'HEAD'); out = tmp_path/'out'; assert '2 models' in E.take('x', at[:8], out, here)
     assert (out/'meshes/Argonia/X/a.nif').read_bytes() == b'two'

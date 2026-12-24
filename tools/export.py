@@ -5,8 +5,8 @@
 
 <name> is the city, or city-rooms for a batch of rooms made elsewhere; folder is cities/<name>/draft/Data unless given.
 `push` puts the folder on the branch export/<name>, on top of what stood there, with manifest.json: the commit it was
-made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records.
-It refuses a tree with uncommitted work, since the commit must say what made the files. The branch is never merged.
+made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records;
+the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files. The branch is never merged.
 """
 from __future__ import annotations
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
@@ -26,8 +26,8 @@ def files(folder: Path) -> dict:
     got = {}
     for f in sorted(p for p in folder.rglob('*') if p.is_file()):
         name = f.relative_to(folder).as_posix()
-        if f.suffix.lower() not in KINDS or f.suffix.lower() in ('.nif', '.dds') and '/argonia/' not in f'/{name}'.lower():
-            raise SystemExit(f'{name} is not a made model, sheet or record of ours: it is not sent')
+        if f.suffix.lower() not in KINDS: continue                              # working files of the build stay where they are
+        if f.suffix.lower() in ('.nif', '.dds') and '/argonia/' not in f'/{name}'.lower(): raise SystemExit(f'{name} is not a model or sheet of ours: nothing is sent')
         got[name] = dict(bytes=f.stat().st_size, sha256=hashlib.sha256(f.read_bytes()).hexdigest())
     if not any(n.endswith('.nif') for n in got): raise SystemExit(f'no model in {folder}: build first')
     return got
@@ -46,7 +46,7 @@ def push(name: str, folder: Path, root: Path = ROOT) -> str:
     with tempfile.TemporaryDirectory() as t:
         at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at)
         for k in ('user.name', 'user.email'): git(at, 'config', k, git(root, 'config', k, ok=True) or 'kit builder')
-        shutil.rmtree(at/'Data', ignore_errors=True); shutil.copytree(folder, at/'Data')
+        shutil.rmtree(at/'Data', ignore_errors=True); [((at/'Data'/f).parent.mkdir(parents=True, exist_ok=True), shutil.copyfile(folder/f, at/'Data'/f)) for f in got]
         (at/'manifest.json').write_text(json.dumps(dict(made_at=made, files=got), indent=1) + '\n')
         git(at, 'add', '-A', '-f'); git(at, 'commit', '-q', '-m', f'{name}: export of {made[:8]}'); git(at, 'push', '-q', 'origin', f'HEAD:refs/heads/export/{name}')
     n = sum(f.endswith('.nif') for f in got)
