@@ -24,6 +24,8 @@ class Fabric:
  def __init__(self,key,lod=0,*,profile=None):
   self.profile=os.getenv('KIT_PROFILE','source') if profile is None else profile
   if self.profile not in ('game','source'):raise ValueError('Unknown fabrication profile')
+  # Height over the piece's own zero above which a stone's knocked edge is left to the normal map. None: never.
+  self.plain_above=None
   self.raw={};self.key=key; self.lod=lod;self.faces=defaultdict(list);self.r=random.Random(key)
   self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[]
  @contextmanager
@@ -69,7 +71,9 @@ class Fabric:
    raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
-  if self.lod:b=0
+  high=not self.lod and self.plain_above is not None and self.profile=='game' and m not in WOOD and self.org[2]+(self.R@[x,y,z])[2]>self.plain_above
+  if high:as_course=False
+  if self.lod or high:b=0
   else:
    from polish import edge
    b=edge(m,b,min(w,d,h))
@@ -146,6 +150,10 @@ class Fabric:
    if self.profile=='game' and m in ('patina','freestone','ivory','basalt','ashlar','oldstone','worn','wet','splash','damp'):
     from game_stock import stone_turn
     return stone_turn(self,m,x,y,profile,a)
+   if self.profile=='game' and m in ('iron','bronze') and max(r for _,r in profile)<=.022 and profile[-1][0]-profile[0][0]<.07:
+    # A nail head. Five sides and a flat top are all that shows.
+    from polish import nail
+    return nail(self,m,x,y,profile[0][0],profile[-1][0],max(r for _,r in profile),profile[-1][1],a)
    if self.profile=='game' and m=='iron':
     from polish import spike_profile
     stock=spike_profile(profile)
@@ -215,7 +223,7 @@ class Fabric:
    v=t*(1.28 if i==n//2 and key else 1)
    pts=[(x+(r+q)*cos(j),z+(rise+q)*sin(j)) for j,q in [(a,0),(a,v),(b,v),(b,0)]]
    depth=d+(self.r.uniform(-.022,.022) if d>.1 else 0)
-   if self.lod:self.slab(m,pts,y,depth)
+   if self.lod or self.plain_above is not None and self.profile=='game' and self.org[2]+z>self.plain_above:self.slab(m,pts,y,depth)
    else:
     from polish import voussoir
     voussoir(self,m,x,y,z,r,v,depth,a,b,rise)

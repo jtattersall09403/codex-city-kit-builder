@@ -132,6 +132,11 @@ def material(b,m,root='materials',*,soiled=False):
   nt.links.new(result,mix.inputs[1]);nt.links.new(attr.outputs['Color'],mix.inputs[2])
   result=mix.outputs[0]
  nt.links.new(result,bs.inputs['Base Color'])
+ if m!='leafcards':
+  # The game draws a face from its front alone. So does the picture: a face turned about shows as the hole it will be.
+  out=n['Material Output'].inputs[0];side=n.new('ShaderNodeMixShader')
+  nt.links.new(n.new('ShaderNodeNewGeometry').outputs['Backfacing'],side.inputs[0]);nt.links.new(bs.outputs[0],side.inputs[1])
+  nt.links.new(n.new('ShaderNodeBsdfTransparent').outputs[0],side.inputs[2]);nt.links.new(side.outputs[0],out)
  return mat
 
 def game(key):

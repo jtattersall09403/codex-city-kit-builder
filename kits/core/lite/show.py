@@ -13,9 +13,10 @@ CUBES = dict(Bronze_e=((41, 35, 31), (82, 63, 37), (100, 86, 65)), ShinyDull_e=(
 
 
 class Stage:
-    def __init__(self, skins, cutout=(), maps=None, hard=(), sun=(38, 205), sky=1.0, grey=False, haze=0.0):
+    def __init__(self, skins, cutout=(), maps=None, hard=(), sun=(38, 205), sky=1.0, grey=False, haze=0.0, both=('water',)):
         import bpy
         self.b = bpy; bpy.ops.wm.read_factory_settings(use_empty=True); self.skins = skins; self.cutout = set(cutout); self.hard = set(hard)          # hard: cut-outs of something solid (broken plaster, a crack), lit as the wall is
+        self.both = {*self.cutout, *both}          # drawn from both sides. All else is drawn from its front alone, as the game draws it: a face turned about shows as a hole
         self.maps = Path(maps) if maps else None; self.grey = grey
         s = bpy.context.scene; self.s = s; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 48; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
         s.view_settings.view_transform = 'AgX'
@@ -55,7 +56,11 @@ class Stage:
         if k == 'openings' and f and f.exists() and not self.grey:
             g = self.maps/'openings_g.png'
             if g.exists(): t = n.new('ShaderNodeTexImage'); t.image = b.data.images.load(str(g)); l.new(t.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.3
+        if k not in self.both: self.front(m)
         self.mats[k] = m; return m
+
+    def front(self, m):
+        n = m.node_tree.nodes; l = m.node_tree.links; o = n['Material Output'].inputs[0]; mx = n.new('ShaderNodeMixShader'); l.new(n.new('ShaderNodeNewGeometry').outputs['Backfacing'], mx.inputs[0]); l.new(o.links[0].from_socket, mx.inputs[1]); l.new(n.new('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[2]); l.new(mx.outputs[0], o)
 
     def metal(self, m, gloss, spec, mirror):
         """Skyrim's own sum for a metal: dark colour, plus a tight highlight of strength shine x specular, plus a mirror of a small

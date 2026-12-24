@@ -33,7 +33,8 @@ class WindowBudget(unittest.TestCase):
             if m!='cord':
                 np.testing.assert_array_equal(v,after[m])
         result=bed(original['cord'],after['cord'],after['wicker'])
-        self.assertEqual([r['triangles'] for r in result['removed']],[264,264])
+        # A game binding is one ridged sleeve; its turned rings took 264.
+        self.assertEqual([r['triangles'] for r in result['removed']],[48,48])
         self.assertLessEqual(sum(map(len,after.values())),3666)
         # A missing panel must fail even if none of its triangles can cut the bed.
         with self.assertRaisesRegex(ValueError,'surrounding wall'):

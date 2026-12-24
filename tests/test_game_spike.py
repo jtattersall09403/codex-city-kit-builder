@@ -39,7 +39,7 @@ class GameSpikes(unittest.TestCase):
         self.assertGreater(max(r for _,r in cut),.0168)
 
     def test_sealed(self):
-        for p,ntri in ((TWO,64),(THREE,96)):
+        for p,ntri in ((TWO,20),(THREE,20)):
             for phase in (0,.156):
                 f=Fabric('Iron',profile='game')
                 f.turn('iron',0,0,p,6,phase)
@@ -59,21 +59,15 @@ class GameSpikes(unittest.TestCase):
                 above=v[v[:,2]>p[0][0]+.003]
                 self.assertEqual(len(np.unique(above[:,:3],axis=0)),
                                  len(np.unique(above[:,[0,1,2,6,7]],axis=0)))
-                pts,indices=np.unique(above[:,:3],axis=0,return_inverse=True)
-                normals=above[:,3:6]
-                common=np.zeros_like(pts)
-                common[indices.ravel()]=normals
-                np.testing.assert_allclose(common[indices.ravel()],normals,atol=1e-5)
-                # The high point sits above a genuinely relieved rim.
+                # Five sides and a flat head: a nail stands out under 3 cm, and its dome is the normal map's.
                 cap=v.reshape(-1,3,8)
                 cap=cap[cap[:,:,2].min(1)>p[0][0]+.003]
                 cap=cap[(np.linalg.norm(cap[:,:,:2],axis=2)<.003).any(1)]
                 corners=np.unique(cap[:,:,:3].reshape(-1,3),axis=0)
                 rim=corners[np.linalg.norm(corners[:,:2],axis=1)>.003]
-                self.assertEqual(len(rim),8)
-                self.assertGreater(np.ptp(rim[:,2]),.00016)
-            for profile,level,n,m,count in [('game',0,17,'iron',17),('source',0,6,'iron',24),
-                                           ('game',1,6,'iron',5),('game',0,6,'bronze',24)]:
+                self.assertEqual(len(rim),5)
+            for profile,level,n,m,count in [('game',0,17,'iron',5),('source',0,6,'iron',24),
+                                           ('game',1,6,'iron',5),('game',0,6,'bronze',5)]:
                 # Face counts before relief isolate the authored side count
                 # even where the full source retessellates small surfaces.
                 f=Fabric('Iron',level,profile=profile)
@@ -84,7 +78,7 @@ class GameSpikes(unittest.TestCase):
                 self.assertEqual(len(np.unique(rim,axis=0)),count)
 
     def test_assembled(self):
-        for k,make,p,count,cost in [('Walk',tidal.walk,THREE,64,88),('Ropewalk',estuary.pier,TWO,32,56)]:
+        for k,make,p,count,cost in [('Walk',tidal.walk,THREE,64,15),('Ropewalk',estuary.pier,TWO,32,15)]:
             f=Fabric(k,profile='game')
             original=f.turn
             heads=[]
@@ -108,7 +102,9 @@ class GameSpikes(unittest.TestCase):
             pack_uv(heads_uv[:,:,6:],k)
             corners=heads_uv.reshape(-1,8)
             _,first,ids=np.unique(corners[:,:3],axis=0,return_index=True,return_inverse=True)
-            np.testing.assert_array_equal(corners[:,6:],corners[first][ids.ravel(),6:])
+            # A whole tile apart is the same texel.
+            apart=corners[:,6:]-corners[first][ids.ravel(),6:]
+            np.testing.assert_allclose(apart,np.round(apart),atol=1e-5)
             # The shoulder is above actual wood, the seat below actual wood.
             origins=heads+[0,0,.025]
             wood=rays(np.concatenate((v['oak'],v['drift'])),origins)

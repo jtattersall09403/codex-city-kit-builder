@@ -33,9 +33,10 @@ class TerraceRow(unittest.TestCase):
         codes=Counter(r[0]for r in original)
         self.assertEqual((codes['Leaf'],codes['Party'],codes['Chimney'],codes['Plinth']),(3,4,2,10))
         self.assertFalse(any(k.startswith(('Pan','Firebreak','LeanTo'))for k in codes))
-        self.assertEqual(codes['Terrace'],codes['Rail'])
+        from terrace_parts import BAYS
+        self.assertEqual(sum(codes[k] for k in BAYS),codes['Rail'])
         self.assertGreater(codes['Terrace'],0)
-        self.assertFalse(any(r[0]=='Terrace'for r in self.plan(retaining=False)))
+        self.assertFalse(any(r[0] in BAYS for r in self.plan(retaining=False)))
         custom={k for k in codes if k.startswith('BackCourt')}
         self.assertEqual(len(custom),3)
         extras=compose.variants(original,set(codes)-custom)

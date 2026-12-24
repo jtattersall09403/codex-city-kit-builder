@@ -2,6 +2,7 @@
 from fabric import *
 import shapely as sh
 import kerbs as coping
+from lite.collide import bare,bed
 class Apron:
  """Drop a level walk into a lower yard, in the frame of a surveyed coping.
  Facing along the top edge a positive side falls to the left. All units m.
@@ -80,14 +81,38 @@ def _side_decks(p,q,cut,width):
                   [(lo+.013,rim),(hi-.013,rim),(hi-.013,0),(lo+.013,0)]])
     yield from _corner_decks(cut,line.buffer(half,cap_style='flat'),pts,p[2])
 
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73,bends=()):
+def gather(core,shoulder,cut,grade,gap=1.25):
+ """The slivers of lower ground a turning pavement leaves inside its outline, to be paved with it.
+
+ Where a kerb turns and the apron of a house runs straight on, the two outlines part and meet again.
+ The ground between them stays a step down, as a long thin triangle. Everything narrower than twice
+ the gap is filled, never over a stair or a cut, and never where the levels either side differ.
+ """
+ paved=sh.union_all([core,shoulder])
+ filled=paved.buffer(gap,quad_segs=2).buffer(-gap,quad_segs=2).difference(paved.buffer(.004)).difference(cut)
+ out=[]
+ for pg in sh.get_parts(filled.buffer(-.02,quad_segs=1).buffer(.04,join_style='mitre')):
+  if pg.area<.05:continue
+  ring=np.asarray(sh.segmentize(pg.exterior,.4).coords);h=np.asarray(grade(*ring.T)[1],float)
+  if abs(np.diff(h)).max()<.15:out.append(pg)
+ return out
+
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73,bends=(),open_under=(),walled=()):
+ # open_under: (x, y, reach) where the road has air below it and gets an underside. walled: (x, y) on an
+ # edge that stands inside a wall and is not drawn.
  extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
  road=core.difference(cut)
  # One continuous crown, a rough strip of smaller setts and a separate raised pavement beyond.
  shoulder=sh.union_all([core.buffer(1.38,quad_segs=2),*extensions]).difference(core).difference(cut)
- pieces=defaultdict(list);kerbs=defaultdict(list);decks=defaultdict(list)
+ closed=gather(core,shoulder,cut,grade)
+ if closed:
+  # Beside an apron the filling takes the apron's own level.
+  beside=[pg for pg in closed if any(pg.distance(e)<.05 for e in extensions)]
+  extensions=[*extensions,*beside]
+  shoulder=sh.union_all([shoulder,*closed]).difference(core).difference(cut)
+ pieces=defaultdict(list);kerbs=defaultdict(list);decks=defaultdict(list);wide=defaultdict(list)
  def key(p):return tuple(np.floor((p[:2]-origin)/chunk).astype(int))
  def record(m,p):pieces[key(p.mean(axis=0))].append((m,p))
  def add_deck(a,b,w):
@@ -153,12 +178,15 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
    h+=band*(.092+.016*np.clip(md,0,1.7))
    if band:
     for apron in aprons:h=apron.height(xy[:,:,0],xy[:,:,1],h)
-   for t,z in zip(xy,h):
+   for t,z,far in zip(xy,h,md.max(axis=1)):
     p=np.column_stack([t,z])
     # A skew cut can leave three collinear points. Such a face has no area and no texture frame.
     if abs(np.cross(p[1]-p[0],p[2]-p[0])[2])<2e-5:continue
     if np.cross(p[1]-p[0],p[2]-p[0])[2]<0:p=p[::-1]
     record('wash' if band else 'setts',p)
+    if any(math.dist(p[:,:2].mean(axis=0),v[:2])<v[2] for v in open_under):record('basalt',p[::-1]-[0,0,.377])
+    # The kerb's own box carries the ordinary footway. An apron or a filled corner reaches past it.
+    if band and far>1.2:wide[key(p.mean(axis=0))].append(p)
    for boundary in [pg.exterior,*pg.interiors]:
     pts=np.array(boundary.coords);md,dz=grade(*pts.T);dz+=band*(.092+.016*np.clip(md,0,1.7))
     if band and extensions and apron_z is not None:
@@ -178,7 +206,9 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
        p=p-.006*u-[0,0,.021];q=q+.006*u-[0,0,.021]
        record('basalt',np.array([p-v,q-v,q+v,p+v]))
       continue
-     record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
+     if walled and min(math.dist(v,a+(b-a)*np.clip((v-a)@(b-a)/((b-a)@(b-a)+1e-12),0,1)) for v in np.asarray(walled,float))<.02:continue
+     # The outline runs with the road on its left, so the side that is seen looks to the right of p to q.
+     record('basalt',np.array([q,p,p-[0,0,.377],q-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
       last=pts[(j-1)%(len(pts)-1)];nxt=pts[(j+2)%(len(pts)-1)]
       if breaks:
@@ -192,16 +222,36 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
   for empty in sorted(bins.keys()-pieces.keys()):
    dst=min(pieces,key=lambda k:math.dist(k,empty))
    bins[dst].extend(bins.pop(empty))
+ # Where two roads part on a slope the straight strip of the upper one hangs over the lower one's paving.
+ # Such a box is dropped and the paving under it carries itself.
+ middle={k:np.array([p.mean(axis=0) for m,p in v]) for k,v in pieces.items()}
+ for bin,rows in decks.items():
+  kept=[]
+  for a,b,w in rows:
+   run=np.linalg.norm((b-a)[:2]);u=(b-a)[:2]/run;n=np.array([-u[1],u[0]])
+   s,t=[v.ravel() for v in np.meshgrid(np.linspace(0,1,5),np.linspace(-w/2,w/2,5))]
+   x,y=a[:2,None]+u[:,None]*s*run+n[:,None]*t
+   d,h=grade(x,y)
+   if (abs(a[2]+(b[2]-a[2])*s-h)[np.asarray(d)<-.05]>.1).any():
+    for k,c in middle.items():
+     v=c[:,:2]-a[:2];near=(v@u>-.8)&(v@u<run+.8)&(abs(v@n)<w/2+.8)
+     wide[k].extend(pieces[k][q][1] for q in np.flatnonzero(near) if pieces[k][q][0]=='setts')
+   else:kept.append((a,b,w))
+  decks[bin]=kept
  for (i,j),faces in pieces.items():
   o=np.r_[np.array(origin)+np.array([i+.5,j+.5])*chunk,0]
   name='Lane'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
-  def build(f,o=o,faces=faces,stones=kerbs[i,j],supports=decks[i,j]):
+  def build(f,o=o,faces=faces,stones=kerbs[i,j],supports=decks[i,j],floor=wide[i,j]):
    f.surface_origin=o
    for a,b,w in supports:
     axis=unit(b-a);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((a+b)/2-o),axes=np.stack([axis,left,normal],axis=1)):
      f.hit(0,0,-.156,np.linalg.norm(b-a)+.026,w+.07,.31)
-
+   if not f.lod:
+    if floor:bed(f,np.array(floor)-o)
+    # Whatever paving neither the crown's boxes nor those carry: forks, ends and roads cut short.
+    left=bare(np.array([p for m,p in faces if len(p)==3 and m in ('setts','wash')]).reshape(-1,3,3)-o,f.hulls)
+    if len(left):bed(f,left)
    for m,p in faces:
     q=p-o
     if m=='basalt':f.face(m,q)

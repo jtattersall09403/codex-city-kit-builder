@@ -152,18 +152,24 @@ class SanctuaryPlans(unittest.TestCase):
             self.assertEqual(marker[0], 'planting')
             centre = np.add(ring[1:4], marker[1:4])
             np.testing.assert_allclose(centre, [19.28, -99, 1.759], atol=1e-8)
-            # No collision over the planting bed. Check the original Garden
+            # Over the planting bed only the soil itself is solid, level with it and under the socket. Check the original Garden
             # waypoint on the surrounding tread with the actual rotated boxes.
             foot = np.subtract([22, -99, 1.74], ring[1:4])
-            supports = []
+            supports, soil = [], []
             for hull in part.hulls:
                 frame = np.reshape(hull[6:], (3, 3))
                 half = np.asarray(hull[3:6])/2
                 gap = np.maximum(np.abs(frame.T @ hull[:3])[:2]-half[:2], 0)
+                if lod == 0 and np.allclose(hull[:2], 0):
+                    soil.append(hull[2]+half[2])
+                    continue
                 self.assertGreater(np.linalg.norm(gap), 1.99)
                 if np.all(np.abs(frame.T @ (foot-hull[:3]))[:2] <= half[:2]):
                     supports.append(hull[2]+half[2])
             self.assertTrue(supports)
+            self.assertEqual(len(soil), 1-lod)
+            for top in soil:
+                self.assertTrue(marker[3]-.03 < top <= marker[3])
             self.assertLess(abs(max(supports)), .12)
 
     def test_causeway_risers_meet_at_the_measured_grade(self):
@@ -301,7 +307,12 @@ class SanctuaryPlans(unittest.TestCase):
             lib={}
             key,=[k for k,*_ in assemble(lib,spec) if k.startswith('PavementWalk')]
             near,far=[piece(lib,key,d).hulls for d in [0,1]]
-            self.assertEqual(near,far)
+            # The near model adds only thin boxes under paving that was drawn and not solid: none stands over the paving.
+            self.assertEqual(near[:len(far)],far)
+            for a,b,z,w,d,h,*axes in near[len(far):]:
+                self.assertAlmostEqual(h,.4)
+                self.assertLess(z+h*.5,.032+.12)
+            near=far
             self.assertLess(len(near),max(12,run.area*.5))
             boxes=[]
             for a,b,z,w,d,h,*axes in near:
