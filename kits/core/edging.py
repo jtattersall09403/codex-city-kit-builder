@@ -21,16 +21,31 @@ def _faces(lib,key,o):
   for t in np.asarray(v,float)[:,:3].reshape(-1,3,3):yield m,t+o
 def survey(lib,rows,*,least=.045,most=.65,ends=()):
  """[(p, q, outward normal, depth)] for each edge that drops to open ground. ends: road ends that have no kerb."""
- ground=[];skirt=[]
+ ground=[];skirt=[];kerb=[]
  for r in rows:
   got=defaultdict(list)
   for m,t in _faces(lib,r[0],np.array(r[1:4],float)):got[m].append(t)
   for m,t in got.items():
-   if m=='patina':continue
    t=np.array(t);n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);s=np.linalg.norm(n,axis=1);n/=s[:,None]+1e-12;ok=s>1e-7
+   # Kerb stones are pale, one in nine of them basalt.
+   if m in ('patina','basalt') and r[0].startswith('Lane'):kerb+=list(t[ok&(n[:,2]>.7)])
+   if m=='patina':continue
    if m=='basalt':k=ok&(abs(n[:,2])<.02);skirt+=zip(t[k],n[k])
    else:ground+=[(v,m=='setts' and r[0].startswith('Lane')) for v in t[ok&(n[:,2]>.7)]]
  T=np.array([t for t,_ in ground]);tree=sh.STRtree(sh.polygons(T[:,:,:2]))
+ K=np.array(kerb).reshape(-1,3,3);stones=sh.STRtree(sh.polygons(K[:,:,:2]));high=K[:,:,2].max(1)
+ def bare(p,q,out,least=.05):
+  # A kerb can stop part way along an edge: the lengths of it, as fractions, with no kerb stone on them.
+  n=max(2,math.ceil(math.dist(p[:2],q[:2])/.015));free=[]
+  for i in range(n):
+   v=p+(q-p)*(i+.5)/n;across=sh.LineString([v[:2]-out*.1,v[:2]+out*.1]);free.append(not any(-.045<high[j]-v[2]<.25 for j in stones.query(across,'intersects')))
+  runs=[];i=0
+  while i<n:
+   j=i
+   while j<n and free[j]:j+=1
+   if j>i and (j-i)/n*math.dist(p[:2],q[:2])>=least:runs.append((i/n,j/n))
+   i=j+1
+  return runs
  def level(x,y,z):
   best=None
   for i in tree.query(sh.Point(x,y)):
@@ -54,11 +69,13 @@ def survey(lib,rows,*,least=.045,most=.65,ends=()):
   low=0 if sides[0][0]<sides[1][0] else 1;drop=m[2]-sides[low][0]
   # A carriageway beside it has its own kerb, but for the ends that go without.
   if not least<drop<most or abs(sides[1-low][0]-m[2])>.04 or sides[1-low][1]:continue
-  if sides[low][1] and not any(math.dist(m[:2],e)<1.75 for e in ends):continue
   out=n[:2]*(1 if low==0 else -1);out/=np.linalg.norm(out)
   if (q-p)[0]*out[1]-(q-p)[1]*out[0]>0:p,q=q,p
-  edges[key]=(p,q,out,drop)
- return list(edges.values())
+  # Only now that p and q are in order: the lengths are measured from p.
+  runs=[(0.,1.)]
+  if sides[low][1] and not any(math.dist(m[:2],e)<1.75 for e in ends):runs=bare(p,q,out)
+  edges[key]=[(p+(q-p)*a,p+(q-p)*b,out,drop) for a,b in runs]
+ return [e for v in edges.values() for e in v]
 def install(lib,put,rows,*,chunk=24,section='Street surfaces',**kw):
  """One piece FootEdge<cell> a ground cell, never for a cell without such an edge. Returns metres laid."""
  found=survey(lib,rows,**kw);at=defaultdict(list)

@@ -29,5 +29,16 @@ class Edging(unittest.TestCase):
   self.assertAlmostEqual(self.lay(LaneE0N0=lane,YardE0N0=slab('setts',3,8,.7))[0],1.014,2)
  def test_level_ground_and_a_carriageway_are_left_alone(self):
   self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),YardE0N0=slab('setts',3,8,.98))[1],[])
-  self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),LaneE1N0=slab('setts',3,8,.8))[1],[])
+  def road(f):
+   slab('setts',3,8,.8)(f);f.face('patina',[(2.8,0,1.01),(3.05,0,1.01),(3.05,4,1.01),(2.8,4,1.01)])
+  self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),LaneE1N0=road)[1],[])
+ def test_an_edge_is_dressed_from_where_its_kerb_stops(self):
+  for a,b in ((0,3),(1,4)):
+   def road(f):
+    slab('setts',3,8,.8)(f);f.face('patina',[(2.8,a,1.01),(3.05,a,1.01),(3.05,b,1.01),(2.8,b,1.01)])
+    f.face('basalt',[(3.05,0,.83),(3.4,0,.83),(3.4,4,.83),(3.05,4,.83)])      # the gutter's own stones are no kerb
+   n,out,lib=self.lay(LaneE0N0=slab('wash',0,3,1.,True),LaneE1N0=road);self.assertAlmostEqual(n,1.,1)
+   f=Fabric(out[0][0],0);lib[out[0][0]](f);y=np.concatenate([q[0] for q in f.faces['patina']])[:,1]+out[0][2]
+   if a==0:self.assertGreater(y.min(),2.95)
+   else:self.assertLess(y.max(),1.05)
 if __name__=='__main__':unittest.main()

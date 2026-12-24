@@ -23,7 +23,7 @@ def bifora(f):
   B('ivory',x,-.131,2.178,.302,.312,.089,.009)
  for z,w,d,h in [(.224,3.199,.277,.427),(.482,2.859,.413,.141),(3.25,3.199,.406,.178),(3.37,3.2,.461,.06)]:B('patina',0,-.063,z,w,d,h,.017)
 def civilarch(f):
- with f.at(-1.6,0,0):order(f,2.214,'freestone')
+ with f.at(-1.6,0,0):order(f,2.214,'freestone',3 if f.profile=='game' else 0)
  for r,t,y,d,m in [(1.29,.244,0,.635,'patina'),(1.294,.061,-.293,.161,'ivory'),(1.508,.066,-.326,.154,'freestone')]:
   f.arch(m,0,y,2.121,r,t,d,15,rise=r*.674)
  # spandrel

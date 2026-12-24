@@ -2,9 +2,10 @@
 from fabric import *
 def binding(f,x,y,z,r,n=3,*,seat=None):
  if f.lod:return
- if seat is not None and getattr(f,'profile','source')=='game':
+ if getattr(f,'profile','source')=='game':
+  # One ridged sleeve: the lay of the rope is in its sheet. Turned rings took 2,000 triangles a post for the same outline.
   from fibre_stock import seizing
-  return seizing(f,x,y,z,seat,r,n)
+  return seizing(f,x,y,z,r*.93 if seat is None else seat,r,n)
  for i in range(n):
   v=z+.043*i
   f.turn('cord',x,y,[(v,r),(v+.012,r+.011),(v+.035,r+.009),(v+.046,r)],9)

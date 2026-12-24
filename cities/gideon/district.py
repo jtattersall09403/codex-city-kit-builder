@@ -331,12 +331,15 @@ def build(lib,put):
   lib['RiseLedge']=lambda f,line=rising():rise_ledge(f,line);put('RiseLedge',0,0,0,0,'Road walls')
   edging.install(lib,put,[r for r in scene if r[0][:5] in ('LaneE','LaneW','YardE','YardW')],ends=[roads[k][0][:2] for k in ('Bath approach','Forge approach','Common entry')])
  if scene is not None:
-  import ivygrowth,potware
-  potware.install(lib,put)
+  import drumwear,ivygrowth,lodgewares,potware
+  lodgewares.install(lib,put,[r[1:5] for r in scene if r[0]=='Saxhleel'])
+  potware.install(lib,put);drumwear.install(lib,put)
   ivygrowth.install(lib,put,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
  # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms never pass here with it.
  roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
+ if roofing.SLENDER:
+  import dressing;dressing.install(lib)
  print('Buildings',len(homes),flush=True)
