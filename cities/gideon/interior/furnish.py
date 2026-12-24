@@ -235,6 +235,10 @@ class Fit:
 
     def write(self):
         self.spread()
+        shelf = {r['id'] for r in self.things if PIECES.get(r.get('piece'), {}).get('kind') == 'shelf'}
+        for r in self.things:                          # a top has a few things laid loose, as Skyrim's have six to eight; only a shelf is packed
+            if r['role'] == 'goods' and r['put'].get('on') in {q['id'] for q in self.things} - shelf and r['amount'] == 'full':
+                r['amount'] = 'some'
         d = HERE / 'rooms' / self.name
         rec = json.loads((d / 'room.json').read_text())
         rec['uses'] = self.uses
@@ -608,16 +612,19 @@ def CoastHold():
     f.use('mast starboard', (-.5, -.5, 0), (2.0, 1.4), 's')
     f.use('fore port', (3.6, .5, 0), (2.4, 1.4), 'n')
     f.use("ship's stores", (3.8, -.5, 0), (2.8, 1.4), 's')
-    f.row('jars', 'aft port', 'stores', 1.1, 'oil and resin in jars, packed in straw', along=0.)
-    f.row('bales', 'aft starboard', 'stores', 1.1, 'reed cloth in bales', along=0.)
-    f.row('herbs', 'aft starboard', 'stores', 1.0, 'dried herb in baskets', along=.94)
-    f.row('sacks', 'mast port', 'stores', 1.0, 'rice in sacks, the heaviest thing aboard, by the mast', along=.2)
-    f.row('sacks-2', 'mast port', 'stores', 1.0, 'rice', along=1.)
+    for i, (piece, part, why, along) in enumerate([
+            ('tall jar', 'aft port', 'lamp oil, its neck tied down', 0.), ('wide jar', 'aft port', 'resin', .5), ('murk jar', 'aft port', 'a small one, wrapped, somebody paid extra', 1.),
+            ('deep basket', 'aft starboard', 'dried herb', 0.), ('wicker basket', 'aft starboard', 'reed cloth, folded', .4), ('deep basket', 'aft starboard', 'more herb', .7), ('net basket', 'aft starboard', 'floats', 1.),
+            ('sack', 'mast port', 'rice, the heaviest thing aboard, by the mast', .1), ('tied sack', 'mast port', 'rice', .4), ('tied sack', 'mast port', 'beans, slipped off the pile', .7), ('sack', 'mast port', 'rice', 1.),
+            ('crate', 'fore port', 'lamps from the Company, packed in straw', .1), ('crate', 'fore port', 'bowls; the lid is not nailed down yet', .8), ('fish basket', 'fore port', 'empty, going home', .5),
+            ('crate', 'mast starboard', 'candles', .9), ('rope coil', "ship's stores", 'the spare line', .3)]):
+        f.store(f'load-{i + 1}', piece, part, why, along)
+    f.row('straw', 'mast port', 'stores', .5, 'odd small jars pushed in where they fit', 'some', along=.55)
+    f.row('late', 'fore port', 'for sale', .6, 'what came aboard last', 'some')
     f.store('cask-1', 'store barrel', 'mast starboard', 'smoked eel for Soulrest', .35, must=True, serves=[f.need])
-    f.row('late', 'fore port', 'for sale', 1.0, 'what came aboard last: lamps, bowls, a crate not nailed down yet', 'some')
     f.store('water', 'tall jar', "ship's stores", 'drinking water', 1., must=True, serves=[f.need])
     f.beside('water-2', 'wide jar', "ship's stores", 'water', 'left', 'and more of it')
-    f.row('rope', "ship's stores", 'tools', .9, 'coiled rope, a spare block and folded sailcloth', along=.25)
+    f.row('rope', "ship's stores", 'tools', .6, 'a spare block, a mallet and folded sailcloth', 'some', along=.25)
     f.free.append(dict(id='hull', at='zone:A', why='the hull leans over the cargo, and a load is never stacked above the rings that hold it'))
     return f
 
@@ -639,6 +646,9 @@ def SaltHold():
     f.row('iron', 'north side', 'tools', .95, 'iron in bars laid along the boat, low and next to the ladder where it is lifted out first', along=1.)
     f.things[0].update(must=True, serves=[f.need])
     f.row('bow', 'fore end', 'stores', .6, 'kegs at the bow, to trim her')
+    for i, (piece, part, why, along) in enumerate([('tied sack', 'aft south', 'a sack that split and was tied again', 1.), ('tied sack', 'south side', 'salt', 0.), ('sack', 'north side', 'salt, not yet stowed', .2),
+                                                   ('rope coil', 'fore end', 'the mooring line, wet', .2), ('deep basket', 'aft end', 'the shovel and the scoop live in it', .5), ('wide jar', 'fore end', 'drinking water', .9), ('crate', 'aft north', 'nails, for the smith', .9)]):
+        f.store(f'load-{i + 1}', piece, part, why, along)
     f.free.append(dict(id='hull', at='zone:A', why='salt is stowed low, so that the lighter does not roll'))
     return f
 
@@ -775,8 +785,7 @@ planned('Home27', "The Company's mage, in a rope splicer's house she thinks bene
         fire='sitting side', bench='potion bench', back='rope left behind', table='lesson table', south='pupils\' seats', east='book wall', north='dinner side', bed='bed side', head='clothes', landing='writing side', upsouth='warded chest',
         more=[('practice floor', 10.7, -1.8, 3.4, 3.0, 2.0, None)])
 planned('Home29', "A mender with one of everything, all of it patched. Boots waiting stand in pairs along the wall, each with a chalk mark; she owns a bed, a stool and good shears.", 'Faustina Ree', 'small',
-        west='boots waiting', sink='wash trough', end='own chest', head='pilgrims\' cloaks', upsouth='padding and wraps', upend='rags by colour',
-        more=[('mending table', 2.2, .4, 0, 2.0, 2.0, 'e'), ('bed side', -2.45, -.02, 3.4, 2.2, 2.7, 'w')])
+        sink='wash trough', head='pilgrims\' cloaks', more=[('rags by colour', .6, -.9, 3.4, 1.8, .9, 's'), ('mending table', 2.2, -.4, 3.4, 1.6, 2.0, 'e'), ('own chest', -2.4, -.8, 0, 1.3, 1.3, 'w'), ('padding and wraps', 2.4, -.6, 0, 1.2, 1.3, 'e'), ('boots waiting', 2.4, .5, 0, 1.2, 1.7, 'e'), ('bed side', -2.45, -.02, 3.4, 2.2, 2.7, 'w')])
 planned('Home30', "A smith who mends no lamps, in a lamp repairer's house. Old lamps still hang there and he uses them all. His own work is one banded shield on the wall and tools too good to leave at the forge.", 'Gaxeel Ironhand', 'square',
         fire='cook side', bench='old lamp bench', table='eating table', east='shield wall', corner='iron from upriver', door='oil jars', bed='tools brought home', head='drawings', upsouth='bed side', upend='river things')
 planned('Home31', "A copyist. Two desks under the south windows, one for the court's deeds and one for himself, and rubbings of old inscriptions pinned over every wall he can reach.", 'Lucan Severinus', 'row',
@@ -992,6 +1001,10 @@ def settle(name):
                 for back in (0, .15, .3):
                     yield {**w, 'back': back, 'slide': slide}
             near = min(parts, key=lambda u: np.linalg.norm(np.array(parts[u]['at']) - next(q['position'][:3] for q in rec['reserves'] if q['id'] == w['fills'])))
+            if name in PILLAR:                         # the west wall, behind the pillar
+                for v in (0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1):
+                    for head in ({}, {'head': 'left'}):
+                        yield {'against': 'w', 'in': 'bed side', 'along': v, 'berth': w['fills'], **head}
             for z in [q['zone'] for q in rec['zones'] if abs(q['lo'][2] - parts[near]['at'][2]) < 1]:
                 for side in 'wesn':
                     for v in np.linspace(0, 1, 9):
@@ -1703,7 +1716,7 @@ ledge * kitchen full : split eels, a thin knife, salt
 smoked eels > hanging fish : done yesterday
 smoked eels > small barrel : packed in salt for upriver
 smoked eels > row for sale 1.2 : boxes for the stall
-!bed side > bed : he no longer notices the smell
+!bedroll > bed : he no longer notices the smell
 bed side > small rug : reeds
 own things > small chest : one clean shirt, in cloth against the smoke
 own things > cloak pegs : an oilskin
@@ -1813,14 +1826,14 @@ more > row stores 1.4 : charcoal
 rows('Home29', """
 !boots waiting > row household 2 : boots in pairs, a chalk mark on each toe
 boots waiting > row clothes 1 @1.5 : coats waiting for elbows
-!mending table > side table : she works and eats at the same end = tools full good shears, patches, a bowl from the cookhouse
+!mending table > side table : upstairs, where it is quiet; she eats at it too = tools full good shears, patches, a bowl from the cookhouse
 mending table < front plain stool : Faustina Ree, hers; the leg is mended
 mending table ^ candle : she counts them
 wash trough > bucket : rags soaking
 wash trough > washstand : mended with wire
 own chest > household chest : patched at two corners, and it holds what patches are cut from
 own chest > small hanging : squares of everything she has ever mended
-!bed side > bed : the cover is all patches
+!bedroll > bed : the cover is all patches
 bed side > small rug : plaited from what was too small to sew
 pilgrims' cloaks > row clothes 1.4 @1.6 : cloaks pilgrims left and never fetched
 padding and wraps > row household 1.4 : wadding, bandage rolls for the ring
@@ -3253,7 +3266,7 @@ def worklog():
         state = 'handed over' if name in done and not bad else 'no fault, looked at' if not bad and name in looked else 'no fault' if not bad else 'faults'
         want = [f"{len(bad)} faults: {'; '.join(f'{i}, {w}' for i, w in bad)[:140]}"] if bad else []
         want += ['to be looked at from its views'] if not bad and name not in looked and name not in done else []
-        want += [marks[name][1]] if name in marks else ['a reader\'s mark'] if not bad else []
+        want += [marks[name][1]] if name in marks else ['the lead\'s sitting'] if not bad else []
         sha = subprocess.run(['git', 'log', '-1', '--format=%h', '--', str(d)], capture_output=True, text=True, cwd=ROOT).stdout.strip()
         out.append((at, name, '; '.join(want).replace('|', '/') or 'nothing', sha, state))
     out.sort()
@@ -3261,7 +3274,7 @@ def worklog():
     beds = [(q['id'], r[1]) for r in out if (HERE / 'rooms' / r[1] / 'furnish.json').exists() for q in json.loads((HERE / 'rooms' / r[1] / 'furnish.json').read_text())['things'] if q.get('role') == 'bed']
     text = ['# Gideon interiors: where each room stands', '', f"{n['handed over']} of {len(out)} rooms handed over, {len(out) - n['faults'] - n['empty']} without a fault. Furthest behind: {', '.join(q[1] for q in out[:3])}.", '',
             'Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row. '
-            "A per cent here is only ever the mark of a reader with no brief, shown one picture; the builder's own mark does not count and is not given. The pictures show plain blocks in place of the held pieces, and a reader marks them down for that.", '',
+            "A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.", '',
             '| For every room | How it stands |', '|---|---|',
             f'| Beds and seats that can be reached and got into | {len(beds)} beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |',
             '| Bedding | every bed used is a held piece that brings its own; nothing is laid on it |',
