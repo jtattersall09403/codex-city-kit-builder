@@ -31,6 +31,18 @@ def build(name, dressed=True):
     return ROOMS[name](dressed)
 
 
+CLOSED = Path(__file__).with_name('closed.json')
+
+
+def close(r):
+    """The faces `backs.py --write` found somebody can see from behind get their other side: a hem, a lip under a beam, a rib where it meets its vault."""
+    todo = json.loads(CLOSED.read_text()) if CLOSED.exists() else {}
+    for k, p in r.pieces.items():
+        for m, which in todo.get(k, {}).items():
+            q = p.tri.get(m, [])
+            q += [(P[::-1], UV[::-1], -N[::-1], C[::-1]) for P, UV, N, C in (q[i] for i in which if i < len(q))]
+
+
 def room(fn):
     def make(dressed=True):
         r = fn()
@@ -38,6 +50,7 @@ def room(fn):
             stand(r, q['fit'])
         finish(r)
         soot(r)
+        close(r)
         r.about = ' '.join(fn.__doc__.split())
         return r
     ROOMS[fn.__name__] = make
@@ -227,7 +240,8 @@ BBBCCCDDDAAA
     r.fit('bench', (2,), 10, 0, 's', dx=0)
     r.use('store', 10.2, .1, 11.8, .9, 'n', who='guests', id='baggage')
     r.use('eat', 8.4, 1.3, 10, 2.6, 'n', h=.8, who='guests', id='shared-table')
-    r.bare(1, 5, 'n', 1, 'mats airing')
+    r.use('sleep', .05, 4.72, 2.48, 5.93, 's', h=.6, who='a stranger', id='stranger-bed')
+    r.bare(2, 5, 'n', 1, 'mats airing')
     eye(r, 'door', 8.4, 5.4, .5, 2.2)
     eye(r, 'hearth', 7.2, 4.8, 11.4, 1)
     return r
@@ -483,8 +497,11 @@ def CookRow():
     r.free('drain', (9,), 2, 1.95)
     r.fit('basin', (1.2, .8, .7), 4, 0, 's', dx=.4, out=.45)
     r.free('hangpole', (3.,), 6.3, 2.6, 0, z=2.25)
+    r.free('counter', (2,), 5.95, 2.97, 0, face='meander')       # hot food over it, to whoever comes in
+    r.free('firepit', (.5,), 1.95, 3.25)                       # and a pot anybody may cook at
+    r.use('cook', 1.2, 1.7, 2.7, 2.5, 's', fill=0, who='anybody', id='open-pot')
     r.use('store', 8.4, .1, 9.4, .9, 'n', who='three households', id='fuel')
-    r.use('cook', 5.4, 2.9, 7.2, 3.9, 's', h=1., who='three households', id='bread-stand')
+    r.use('cook', 5.5, 3.02, 7.3, 3.95, 's', h=1., who='three households', id='bread-stand')
     r.bare(0, 0, 'w', 1, 'ladles')
     eye(r, 'door', 6.4, .5, 9.8, 3.4)
     eye(r, 'row', .9, .9, 12, 3)
@@ -546,9 +563,11 @@ def SmokeHouse():
         r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
         r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
         r.free('hides', (3.2, 3, .95, int(x) + 9), x, 4.4, 90, z=4.26)
-    r.free('firepit', (.62,), 4.5, 2.9)
-    r.free('firepit', (.62,), 4.5, 4.8)
+    r.free('firepit', (.62,), 4.5, 3.5)
+    r.free('firepit', (.62,), 4.5, 4.95)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
+    r.free('counter', (1.4,), 3.95, 1.42, -90, face='jade', ends=1)       # by the door, its face to whoever comes in
+    r.use('sell', 2.2, .3, 3.1, 1.5, 'w', fill=0, who='buyers', id='before-counter')
     r.use('store', .1, 4.4, 1, 6.2, 'e', who='the hunters', id='salt-and-barrels')
     r.use('work', 6.9, 3.4, 7.8, 5.6, 'w', fill=0, who='hide workers', id='turning-side')
     r.use('store', 7.9, 5.6, 8.9, 7.4, 'w', who='the hunters', id='cured-stock')
@@ -576,15 +595,17 @@ def CartStore():
 
 @room
 def Wheelwright():
-    """One small bright shop, a window to every bench. The axle rests on two stone saddles down the middle and the wheelwright walks
-    round it."""
+    """One small bright shop, a window to every bench. A stone counter meets whoever comes in, with bows and shields for sale; behind it a
+    wheel stands half spoked and the wheelwright walks round it."""
     r = new('Wheelwright', box(6, 4), dict(A=Z('lined', 'plank', 3.05)))
     start(r)
-    r.free('table', (.8, .6, .7), 2.4, 1.87, 90)
-    r.free('spoking', (.46,), 3.55, 2.15, 0)                # the wheel being made
+    r.free('spoking', (.46,), 2.45, 2.25, 0)                # the wheel being made
     r.fit('bench', (2,), 0, 3, 'n', d=.62, h=.84, dx=.0)
-    r.use('work', 1.4, .2, 3.6, 1.3, 'n', h=.2, fill=0, who='the wheelwright', id='axle-side')
+    r.fit('bench', (1.5,), 3, 0, 's', d=.42, h=.56, dx=.64)            # under the window: bows and shields for sale
+    r.use('work', 1.1, .3, 3.2, 1.3, 'n', h=.2, fill=0, who='the wheelwright', id='axle-side')
     r.berth(3, 3, 'n', .55, 'the wheelwright')
+    r.free('counter', (1.5,), 3.45, .02, 90, face='stripes', ends=2)      # a buyer comes in on its east side; the shop is behind it
+    r.use('sell', 4.2, .5, 4.9, 1.9, 'e', fill=0, who='buyers', id='before-counter')
     r.use('craft', .1, .9, .9, 1.9, 'e', h=1., who='the wheelwright', id='shaving-horse')
     r.bare(2, 3, 'n', 1, 'spokeshaves')
     eye(r, 'door', 5.4, .5, 1, 3.2)

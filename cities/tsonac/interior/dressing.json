@@ -111,9 +111,8 @@
 "DreamLodgings": {"fits": [
   {"fit": ["hangboards", [1.3, 2, 5], 0.015, 2.013, 0.0, 1.5708], "why": "clean blankets for whoever comes"}
  ], "things": [
-  {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "jar", "to": "right"}, "why": "guests feed the fire themselves"},
+  {"id": "wood", "piece": "short firewood", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "jar", "to": "left"}, "why": "guests feed the fire themselves"},
   {"id": "pot-jar", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "bedding", "to": "right"}, "why": "washing water"},
-  {"id": "packs", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "bedding", "to": "left"}, "why": "boxes left by those still asleep"},
   {"id": "bag-3", "piece": "lidded basket", "role": "store", "put": {"against": "e", "in": "zone:C", "along": 0.12}, "why": "a family's baggage"},
   {"id": "bag-4", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:D", "along": 0.75}, "why": "shoes and wet things"},
   {"id": "star-c", "piece": "woven star", "role": "dressing", "put": {"hung": "w", "in": "zone:C", "along": 1, "height": 1.8}, "why": "against bad dreams"},
@@ -474,13 +473,11 @@
  ]},
 "Wheelwright": {"fits": [
   {"fit": ["planks", [0.8, 2.1, 5, 1], 0.101, 2.51, 0.008, 1.5708], "why": "ash and swamp oak, seasoning"},
-  {"fit": ["wheel", [0.55, 0.2], 5.467, 2.156, 0.005, 4.7124], "why": "finished, and not paid for"},
-  {"fit": ["wheel", [0.42, 0.26, 0.46], 2.743, 0.817, 0.006, 3.1416], "why": "a barrow wheel"}
+  {"fit": ["wheel", [0.55, 0.2], 5.467, 2.156, 0.005, 4.7124], "why": "finished, and not paid for"}
  ], "things": [
   {"id": "planks", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0, "height": 1.75}, "why": "the pattern for a hub"},
   {"id": "shavings", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.75}, "why": "shavings, for lighting fires"},
-  {"id": "supper", "piece": "hanging basket", "role": "dressing", "put": {"over": "ledge-1", "where": [0.3, 0.3]}, "why": "supper, off the floor"},
-  {"id": "axle-1", "role": "goods", "put": {"on": "slab-1"}, "goods": "tools", "owner": "the wheelwright", "amount": "few", "why": "a mallet"}
+  {"id": "supper", "piece": "hanging basket", "role": "dressing", "put": {"over": "ledge-1", "where": [0.3, 0.3]}, "why": "supper, off the floor"}
  ]},
 "Xanmeer": {"fits": [
   {"fit": ["knots", [2.3, 21, 2.2, 1.4], 20.75, 14.59, -0.0, 0.0], "why": "the oldest judgements are in cord; two people alive can read them"},

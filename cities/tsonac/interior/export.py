@@ -19,7 +19,7 @@ WORK = ROOT.parent / 'work/tsonac'
 os.environ.setdefault('NIFLY', str(ROOT.parent / 'work/nifly'))
 (ROOT / 'work/scratch').mkdir(parents=True, exist_ok=True)            # the model writer is compiled there
 from furnish import check as C
-from interior import beds, furnish, needs
+from interior import beds, furnish, needs, uses
 from interior.rooms import B, ROOMS
 from lite import dds, nif
 from roomcell.mesh import U
@@ -223,6 +223,7 @@ def main(out=WORK / 'draft'):
             rec['states'] = [dict(id=o['id'], now=o['now'], takes=[f['id'] for f, (key, *_) in zip(rec['refs'], r.items) if key.split('-')[0] in o['gone']],
                                   puts=[dict(mesh=where[n, key], position=[round(v * G, 3) for v in (x, y, z)], yaw=round(-a, 5), scale=1) for key, x, y, z, a in o['put']])]
         needs.mark(n, rec)
+        uses.mark(n, rec)
         cost['lights'] = len(rec['lights']) + sum(f['light'] for f in rec['fires'])
         counts['perRoom'][n] = dict(cost, mostLightsAtOneSpot=rec['mostLightsAtOneSpot'], faults=len(rec['faults']))
         (DRAFT / n).mkdir(parents=True, exist_ok=True)
@@ -231,7 +232,7 @@ def main(out=WORK / 'draft'):
         if n in furnish.ROOMS:
             f, faults, _, _ = furnish.furnish(n, r, rec)
             furnish.write(DRAFT / n, f, r)
-            rec['faults'] += [f'{i}: {w}' for i, w in faults]
+            rec['faults'] += [f'{i}: {w}' for i, w in faults] + uses.prove(n, rec, f['things'])
         for sub, body in (('room.json', text), ('survey/placements.json', json.dumps(rows))):
             f = out / 'rooms' / n / sub
             f.parent.mkdir(parents=True, exist_ok=True)

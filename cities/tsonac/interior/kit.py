@@ -504,8 +504,18 @@ def steps(dz, w, m='slab', cheek=0, tread=.31, rise=.19):
             p.solid(0, 0, -r, w, .3, 0)
     if dz > 1:                                         # the closed end under the head
         p.face('ashlar', [(w, .285, -dz), (0, .285, -dz), (0, .285, -r), (w, .285, -r)])
+        for x in (0, w):                               # and its two sides past the head, where neither the wall nor the stair wall reaches
+            q = [(x, 0, -dz), (x, .285, -dz), (x, .285, -.02), (x, 0, -.02)]
+            p.face('ashlar', q if x else q[::-1])
         p.solid(0, 0, -dz, w, .285, -r)
     run = tread * (n - 1)
+    for i in range(n):                                 # the sides of the treads that stand open: a short flight's, and a long one's first below its stair wall
+        y, z = -tread * i - .015, -r * i
+        if dz > 1 and y > -run + .80:
+            continue
+        for x in (0, w):
+            q = [(x, y, -dz), (x, y + tread, -dz), (x, y + tread, z), (x, y + .018, z), (x, y, z - .018)]
+            p.face(m, q if x else q[::-1], tint=(.86,) * 3)
     p.face(m, [(0, -run, -dz), (w, -run, -dz), (w, -run - .02, -dz), (0, -run - .02, -dz)])
     t = .30
     for k, x in ((1, -t), (2, w)):
@@ -577,7 +587,7 @@ def beam(kind, n, band='wave', ph=0):
                     _paint(p, band, 0, L, .145, -w + .06, _ph(p) * U)
                 _row(p, 'slab', 0, L, -w - .012, -w + .10, 0, .135, each=1.1, c=.03, skip='Y<>', tint=(.92, .88, .84))
                 p.strip('trim', B['mould'], 0, L, [(-w + .06, .145 + min(o, .34)), (-w - .03, .52), (-w - .03, .66)], tint=(.8, .77, .74))
-        p.face('slab', [(0, w - .02, .014), (L, w - .02, .014), (L, .02 - w, .014), (0, .02 - w, .014)], tint=(.70, .66, .62))
+        p.face('slab', [(0, w, .014), (L, w, .014), (L, -w, .014), (0, -w, .014)], tint=(.70, .66, .62))
         p.solid(0, -w, 0, L, w, .66)
     else:
         r = .15
@@ -819,7 +829,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
         L = run + .12
         _row(p, 'slab', 0, L, -.05, 0, 0, .30, skip='zY')
         for i, z in enumerate(np.linspace(.30, rise - .02, 9)[:-1]):      # quoins, long and short by turns
-            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'YX', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
+            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'Y', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
         if cut in PANELS:
             px, py, pw, ph = PANELS[cut]
             hh = 1.36
@@ -850,8 +860,8 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
             uv = [(0, bt), (s, bt), (s, tt), (0, tt)]
             p.face('trim', q[::-f], uv=uv[::-f])
             e = [(0, y0, z0 - o - hb), (0, y1, z1 - o - hb), (0, y1, z1 - o), (0, y0, z0 - o)] if f > 0 else [(t, y, z) for _, y, z in q]
-            for i in (0, 2):                           # its lower and upper edge
-                r = [e[i], e[i + 1], q[i + 1], q[i]]
+            for i in range(4):                         # its four edges
+                r = [e[i], e[(i + 1) % 4], q[(i + 1) % 4], q[i]]
                 p.face('trim', r[::f], uv=[(0, bt), (s, bt), (s, bt + .004), (0, bt + .004)][::f], tint=(.8,) * 3)
     ang = atan2(rise + guard - .80, run - .45)
     k = 6
@@ -889,7 +899,7 @@ def parapet(n, h=.86, w=.34, ends=3):
     for a, x, y, q in ((0, 0, -r, L), (pi, L, r, L)):
         with p.at(x, y, 0, a=a):
             p.rect('ashlar', 0, q, 0, h - .14, 0)
-            _row(p, 'slab', -.03, q + .03, -.03, .01, 0, .2, skip='Yz')
+            _row(p, 'slab', -.03, q + .03, -.03, .01, 0, .2, skip='Y')     # its foot is seen from the stair below
             _stones(p, 'ashlar', 0, q, .2, h - .15)
     p.face('slab', [(0, r, 0), (L, r, 0), (L, -r, 0), (0, -r, 0)], tint=DARK)
     for k, a, x in ((1, -pi / 2, 0), (2, pi / 2, L)):
@@ -969,6 +979,13 @@ def _pointed(w, h, r, n=7):
     return [(left[0][0], 0), *left, *((-x, z) for x, z in left[-2::-1]), (-left[0][0], 0)]
 
 
+def _haunch(w, h, levels=(.7, 1.1, 1.5, 1.9, 2.4)):
+    """(foot, head, half the clear width) of upright steps that follow a pointed arch as high as a body reaches."""
+    line = [q for q in _pointed(w, h, 0, 24) if q[0] >= 0]
+    line.sort(key=lambda q: q[1])
+    return [(a, b, float(np.interp(a, [q[1] for q in line], [q[0] for q in line]))) for a, b in zip(levels, levels[1:]) if a < h * .8]
+
+
 def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
     """A pointed niche of nested rings with a seat and a leaf shaped stone, the Velothi mark; with back 0 a rib to walk under."""
     p = Piece(f'Arch-{m}-{int(w * 100)}-{int(h * 100)}-{int(d * 100)}-{rings}-{back}')
@@ -1001,6 +1018,9 @@ def arch(w=1.5, h=2.3, d=.7, m='velothi', rings=3, back=1):
     else:
         for x in (-w / 2 - e * rings, w / 2):
             p.solid(x, 0, 0, x + e * rings, d, h * .62)
+        for z0, z1, x in _haunch(w, h):
+            p.solid(-w / 2, 0, z0, -x, d, z1)
+            p.solid(x, 0, z0, w / 2, d, z1)
         for x in (-w / 2 - e * rings, w / 2):            # a base and a ring stone
             p.box(m, x - .06, -.06, 0, x + e * rings + .06, d + .06, .34, .03, 'z')
             p.box(m, x - .05, -.05, h * .44, x + e * rings + .05, d + .05, h * .44 + .16, .03)
@@ -1021,6 +1041,9 @@ def pointvault(span, n, top=4.1, m='ivory'):
             p.face(m, [(x0 + W / 2, y0, z0), (x0 + W / 2, y1, z0), (x1 + W / 2, y1, z1), (x1 + W / 2, y0, z1)],
                    uv=[(y0 / T, v), (y1 / T, v), (y1 / T, v + q / T), (y0 / T, v + q / T)], tint=(t,) * 3)
         v += q / T
+    for z0, z1, x in _haunch(W, top):                  # the vault leans in over the floor: a body stops where a head would go through it
+        p.solid(-.1, 0, z0, W / 2 - x, L, z1)
+        p.solid(W / 2 + x, 0, z0, W + .1, L, z1)
     p.solid(0, 0, top, W, L, top + .2)
     return p
 
