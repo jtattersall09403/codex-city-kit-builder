@@ -2,6 +2,8 @@
  "things": [
   {"id": "bed-1", "piece": "stone bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "under the west window", "user": "a watcher", "must": true, "pose": [0.536, 4.341, 0.0, 0.0], "form": "made:tsonac:Bed-Stone"},
   {"id": "bed-2", "piece": "stone bed for a guest", "role": "bed", "put": {"fills": "berth-2"}, "why": "in the corner, out of the draught", "user": "a watcher", "must": true, "serves": ["watch-beds"], "pose": [1.146, 0.53, 0.0, 1.5708], "form": "made:tsonac:Bed-Stone-For-A-Guest"},
+  {"id": "bed-3", "piece": "stone bed", "role": "bed", "put": {"fills": "berth-3"}, "why": "between the two", "user": "a watcher", "must": true, "pose": [0.536, 2.165, 0.0, 0.0], "form": "made:tsonac:Bed-Stone"},
+  {"id": "bed-4", "piece": "stone bed for a guest", "role": "bed", "put": {"fills": "berth-4"}, "why": "by the table, for whoever comes off last", "user": "a watcher", "must": true, "pose": [3.478, 0.53, 0.0, 1.5708], "form": "made:tsonac:Bed-Stone-For-A-Guest"},
   {"id": "table", "piece": "small table", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "why": "stands where the door and the hill are both seen", "user": "the watch", "serves": ["west-gate"], "must": true, "pose": [6.201, 0.558, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
   {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "left"}, "why": "one each", "user": "the watch", "must": true, "pose": [6.983, 0.558, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "front"}, "why": "one each", "user": "the watch", "must": true, "pose": [6.201, 1.24, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
@@ -28,7 +30,7 @@
   {"id": "mat-2", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-2", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [1.144, 1.574, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "mat-t", "piece": "rush rug", "role": "dressing", "put": {"at": "table", "side": "front", "gap": 0.02}, "why": "the floor is always wet", "pose": [6.201, 1.58, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.85, 0.5]}, "why": "smoked fish", "pose": [6.678, 0.558, 2.259, 0.0], "form": "ware:HungBasket"},
-  {"id": "wait", "piece": "bench", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.5}, "why": "people wait their turn at the water", "user": "those who come for water", "pose": [3.855, 0.499, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EACA"},
+  {"id": "wait", "piece": "bench", "role": "seat", "put": {"against": "n", "in": "zone:A", "along": 0}, "why": "people wait their turn at the water", "user": "those who come for water", "pose": [1.178, 5.91, 0.0, 0.0], "form": "King of the Murkmire.esp:08EACA"},
   {"id": "basket", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "lost cups", "pose": [5.676, 6.084, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"}
  ],
  "left_free": [{"id": "tank-side", "at": "zone:A", "why": "people come with pitchers and queue round the tank"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

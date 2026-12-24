@@ -128,7 +128,7 @@ def high_watch():
     whoever comes for water, and the beds as far from the drip as they go."""
     me = 'the watch'
     return dict(things=[
-        bed(1, 'a watcher', 'under the west window'), bed(2, 'a watcher', 'in the corner, out of the draught', serves=['watch-beds']),
+        bed(1, 'a watcher', 'under the west window'), bed(2, 'a watcher', 'in the corner, out of the draught', serves=['watch-beds']), bed(3, 'a watcher', 'between the two'), bed(4, 'a watcher', 'by the table, for whoever comes off last'),
         on('table', 'small table', 's', 'A', .30, 'stands where the door and the hill are both seen', 'table', user=me, serves=['west-gate'], must=True),
         seat('seat-1', 'table', 'left', me), seat('seat-2', 'table', 'front', me),
         t('pitcher-1', 'tall jar', 'store', {'corner': 'ne', 'in': 'zone:A', 'back': 'n'}, 'filled each morning for the terraces'),
