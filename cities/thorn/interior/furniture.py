@@ -764,6 +764,172 @@ def _(m):
         for z in (.05, .215): round_(m, (x, .11, z), (x, .092, z), .011, 6, 'bronze')
 
 
+# ---------------------------------------------------------------- what says a room's use at a glance (studies/furnished-timber, -practice, -bookshop, -planning)
+USE = 'nothing held says this use; what is held is one loose thing at a time'
+def rope(m, c, R, H, seed=1):
+    """A rope hung in a coil over a peg: long loops, bound at the neck."""
+    G = np.random.default_rng(seed); x, y, z = c
+    for k in range(4):
+        r, h, o = R*G.uniform(.82, 1.05), H*G.uniform(.92, 1.), y-.012*k; A = np.linspace(math.pi/2, math.pi/2+math.tau, 11); P = np.column_stack((x+r*np.cos(A)*(1-.35*np.sin(A)), np.full(11, o), z-h/2+h/2*np.sin(A)))
+        for a, b in zip(P, P[1:]): round_(m, a, b, .013, 4, 'joiner', ends=False, rows='jlash')
+    lash(m, (x, y-.018, z-H*.20), (0, 0, 1), R*.62, .06)
+
+
+@piece('thorn timber rack', 'timber rack', 'store', 'any', USE)
+def _(m):
+    w, h = 2.1, 1.95; G = np.random.default_rng(3); Z = (.16, .62, 1.10, 1.52)
+    for x in (-.78, .78):
+        wood(m, x-.05, x+.05, .24, .34, 0, h, mat='boards', col=.82); wood(m, x-.05, x+.05, -.34, .34, 0, .07, mat='boards', col=.78)
+        for z in Z: wood(m, x-.035, x+.035, -.32, .30, z-.06, z, mat='boards', col=.74); round_(m, (x, -.29, z-.01), (x, -.31, z+.10), .016, 5); z > .3 and round_(m, (x, .22, z-.26), (x, -.12, z-.05), .018, 5)
+    wood(m, -.92, .92, .26, .32, h-.20, h-.08, mat='boards', col=.80)
+    def log(y, z, r, L, o): round_(m, (o-L/2, y, z+r), (o+L/2, y, z+r), r, 9, 'beam', (1.15, 1.0, .82), r1=r*.96, ends=False); [round_(m, (o+s*(L/2-.004), y, z+r), (o+s*(L/2+.004), y, z+r), r*.97, 9, 'lime', (.78, .58, .36)) for s in (-1, 1)]
+    for y, r in ((-.17, .105), (.06, .10)): log(y, Z[0], r, w*G.uniform(.9, 1.), G.uniform(-.05, .05))
+    log(-.06, Z[0]+.175, .085, w*.88, .04)
+    for k, z in enumerate(Z[1:]):          # sawn stock, laid with a little of every length
+        y = -.27; row = 0
+        while row < 2:
+            b = G.uniform(.10, .17); t = (.045, .06, .032)[k]
+            if y+b > .23: y = -.27+.03*(row+1); row += 1; continue
+            if row == 1 and G.random() < .35: y += b+.01; continue
+            L = w*G.uniform(.78, 1.); o = G.uniform(-.08, .08); wood(m, o-L/2, o+L/2, y, y+b, z+row*(t+.003), z+row*(t+.003)+t, mat='boards', col=G.uniform(1.0, 1.45), c=.004); y += b+.008
+
+
+@piece('thorn measuring bench', 'measuring bench', 'table', 'any', USE, tops=[(.84, .30, .22)])
+def _(m):
+    w, d, h = 2.0, .68, .84; boards(m, -w/2, w/2, -d/2, d/2, h-.06, h, 3, seed=5, mat='boards', col=.92, ends=False)
+    for x in (-.80, .80):
+        for y in (-.25, .25): wood(m, x-.05, x+.05, y-.05, y+.05, 0, h-.06, mat='boards', col=.78)
+        wood(m, x-.04, x+.04, -.20, .20, .16, .26, mat='boards', col=.72); wood(m, x-.045, x+.045, -.30, .30, h-.15, h-.06, mat='boards', col=.74)
+    wood(m, -.95, .95, -.03, .03, .18, .25, mat='boards', col=.74)
+    wood(m, -w/2, w/2, -d/2-.012, -d/2, h-.045, h-.005, mat='bronze', c=.002)          # the rule let into the edge, a deep notch to every fifth
+    for i, x in enumerate(np.linspace(-w/2+.05, w/2-.05, 25)): wood(m, x-.003, x+.003, -d/2-.0145, -d/2-.0115, h-(.040 if i % 5 == 0 else .026), h-.006, mat='beam', col=.25, c=.0005)
+    wood(m, -.86, .52, .02, .19, h, h+.05, mat='boards', col=1.4); [(wood(m, x-.03, x+.03, -.02, .23, h+.05, h+.085, mat='boards', col=.7), round_(m, (x, .245, h-.10), (x, .245, h+.20), .016, 6), round_(m, (x-.07, .245, h+.17), (x+.07, .245, h+.17), .011, 5)) for x in (-.60, .28)]
+    plate(m, [(0, 0), (.30, 0), (.30, .035), (.035, .035), (.035, .20), (0, .20)], (.62, -.20, h+.006), (1, 0, 0), (0, 1, 0), .012, 'boards', .8)          # a square
+
+
+@piece('thorn saw board', 'saw board', 'hung', 'any', USE)
+def _(m):
+    wood(m, -.85, .85, .03, .06, .98, 1.08, mat='boards', col=.8); [round_(m, (x, .04, 1.03), (x, -.05, 1.05), .012, 5) for x in (-.62, -.10, .30, .74)]
+    z0, z1 = .50, .94          # the frame saw
+    for x in (-.70, .0): wood(m, x-.022, x+.022, -.012, .022, z0-.03, z1+.05, mat='boards', col=1.05)
+    wood(m, -.68, -.02, -.006, .016, (z0+z1)/2-.018, (z0+z1)/2+.018, mat='boards', col=.95); round_(m, (-.70, .005, z1+.02), (0, .005, z1+.02), .008, 5, 'joiner', rows='jlash', ends=False); wood(m, -.41, -.29, -.004, .012, (z0+z1)/2+.01, z1+.04, mat='boards', col=.8)
+    T = [(x, 0 if i % 2 else .014) for i, x in enumerate(np.linspace(0, .70, 29))]; plate(m, T+[(.70, .055), (0, .055)], (-.70, .004, z0-.025), (1, 0, 0), (0, 0, 1), .004, 'bronze', 1.)
+    for k, (z, L) in enumerate(((.86, .92), (.66, .84), (.46, .96))):          # staves half made into bows
+        X = np.linspace(-1, 1, 9); P = np.column_stack((.50+X*L*.36, np.full(9, -.01), z+.055*(1-X**2)-.03*np.abs(X)**5)); [round_(m, a, b, .013-.005*abs(u), 5, 'boards', 1.2, r1=.013-.005*abs(v), ends=False) for a, b, u, v in zip(P, P[1:], X, X[1:])]; lash(m, P[4], (1, 0, 0), .014, .09)
+        round_(m, (.50, .04, z+.06), (.50, -.03, z+.035), .010, 5)
+
+
+@piece('thorn practice post', 'straw post', 'store', 'any', 'the held straw post is a figure on a pole; a post that is struck all day is timber, rope and leather')
+def _(m):
+    for a in (0, 1):
+        q = Mesh(); wood(q, -.46, .46, -.055, .055, 0, .10, mat='boards', col=.75); [plate(q, [(.09, .10), (.36, .10), (.09, .46)], (0, 0, 0), (s, 0, 0), (0, 0, 1), .06, 'boards', .78) for s in (-1, 1)]; m.add(q, (0, 0, .003*a), a*math.pi/2)
+    turn(m, 'beam', (0, 0, 0), [(.125, .06), (.120, 1.0), (.118, 1.84), (.095, 1.88), (0, 1.885)], 10, (1.1, .95, .8))
+    turn(m, 'cloth', (0, 0, 0), [(.135, 1.02), (.172, 1.05), (.180, 1.22), (.174, 1.40), (.166, 1.50), (.13, 1.53)], 12, (.95, .50, .30)); P, U, C, N = m.parts['cloth'][-1]; inside(m, 'ochre')
+    for z0, z1 in ((.60, .84), (1.53, 1.70)): [round_(m, (0, 0, z), (0, 0, z+.034), .137+.004*(i % 2), 10, 'joiner', rows='jlash', ends=False) for i, z in enumerate(np.arange(z0, z1, .034))]
+    for z in (1.10, 1.44): round_(m, (0, 0, z-.012), (0, 0, z+.012), .186, 12, 'joiner', rows='jstrap', ends=False)
+    for z, a in ((1.30, .5), (1.62, 2.4), (.95, 3.9)): d = np.array([math.cos(a), math.sin(a), 0]); round_(m, d*.05+[0, 0, z], d*.46+[0, 0, z-.01], .032, 7, 'boards', 1.05); round_(m, d*.44+[0, 0, z-.01], d*.475+[0, 0, z-.01], .036, 7, 'joiner', rows='jlash')
+
+
+@piece('thorn practice wall', 'practice wall', 'hung', 'any', USE)
+def _(m):
+    w, h = 2.0, 1.55
+    for z in (.12, .52, .98, 1.42): wood(m, -w/2, w/2, .035, .058, z-.05, z+.05, mat='boards', col=.72)
+    for x in (-w/2+.05, -.22, .44, w/2-.05): wood(m, x-.045, x+.045, .008, .036, 0, h, mat='boards', col=.80); wood(m, x-.05, x+.05, .0, .04, h, h+.035, 'jstep')
+    def sword(x, z, L, cur=0.):          # wood, blunt, its grip bound
+        plate(m, [(-.022, 0), (-.026, L*.55), (-.020+cur, L*.93), (cur, L), (.020+cur, L*.93), (.026, L*.55), (.022, 0)], (x, -.012, z), (1, 0, 0), (0, 0, -1), .020, 'boards', 1.35); wood(m, x-.075, x+.075, -.030, .006, z, z+.026, mat='boards', col=.9); round_(m, (x, -.012, z+.026), (x, -.012, z+.16), .015, 6, 'joiner', rows='jlash'); round_(m, (x, -.012, z+.16), (x, -.012, z+.19), .024, 6, 'boards')
+    for i, x in enumerate((-.83, -.68, -.53, -.38)): sword(x, 1.27, (.58, .52, .60, .48)[i], .02*(i % 2))
+    wood(m, -.92, -.28, -.035, .035, 1.205, 1.24, mat='boards', col=.7)
+    for x in (-.755, -.435):          # two round shields of coiled reed
+        q = Mesh(); woven(q, (0, 0, 0), [(.155, .0), (.11, .035), (.05, .055), (0, .06)], 12); coil(q, (0, 0, 0), .155, .0, .013, 12); f = lambda v: np.stack([v[..., 0], -v[..., 2], v[..., 1]], -1)
+        for k, R in q.parts.items(): m.parts.setdefault(k, []).extend((f(P)+[x, .0, .33], U, C, f(N)) for P, U, C, N in R)
+        round_(m, (x, -.05, .33), (x, -.085, .33), .042, 8, 'bronze', r1=.026)
+    for i in range(6): z = .30+i*.20; round_(m, (-.17, -.028, z), (.39, -.028, z), .015, 6, 'boards', 1.25-.06*(i % 3)); [round_(m, (x, .02, z-.022), (x, -.055, z-.018), .009, 4) for x in (-.10, .32)]          # staves
+    for i, x in enumerate((.54, .63, .72, .81)): round_(m, (x, -.022, .05), (x, -.022, 1.44+.03*(i % 2)), .013, 6, 'boards', 1.2); turn(m, 'cloth', (x, -.022, 1.40+.03*(i % 2)), [(.015, 0), (.030, .02), (.028, .07), (0, .09)], 6, (.8, .7, .55)); inside(m, 'linen')          # blunted spears
+    for z in (.62, 1.18): wood(m, .48, .88, -.045, -.034, z-.02, z+.02, mat='boards', col=.75); [wood(m, x-.012, x+.012, -.04, .02, z-.015, z+.015, mat='boards', col=.7) for x in (.49, .87)]
+
+
+BIND = [('wine', (.85, .75, .7)), ('ochre', (.55, .42, .30)), ('linen', (.22, .30, .28)), ('wine', (.45, .40, .42)), ('ochre', (.85, .70, .5)), ('linen', (.40, .26, .18)), ('linen', (.62, .54, .42))]
+def book(m, x, y, z, t, d, h, k, lean=0., flat=False):
+    """A bound book: boards and a rounded spine towards the room, two raised bands, its leaves showing above."""
+    reg, tint = BIND[k % len(BIND)]; tint = np.array(tint); u0, v0, u1, v1 = CLOTH[reg]; q = Mesh(); uv = [(u0+.02, v0+.05), (u0+.05, v0+.05), (u0+.05, v0+.05+h/3), (u0+.02, v0+.05+h/3)]
+    F = [(-t/2, d), (-t/2, .012), (-t*.28, 0), (t*.28, 0), (t/2, .012), (t/2, d)]
+    for i, (a, b) in enumerate(zip(F, F[1:])): q.quad('cloth', (*a, 0), (*b, 0), (*b, h), (*a, h), uv, tint*(1. if i == 2 else .85))
+    q.quad('lime', (-t/2, .012, h-.006), (t/2, .012, h-.006), (t/2, d, h-.006), (-t/2, d, h-.006), None, (.86, .74, .55))
+    for f in (.2, .8): q.quad('joiner', (-t*.29, -.003, h*f-.008), (t*.29, -.003, h*f-.008), (t*.29, -.003, h*f+.008), (-t*.29, -.003, h*f+.008), [(.1, .72), (.13, .72), (.13, .73), (.1, .73)], 1.3)
+    c, s = (0., 1.) if flat else (math.cos(lean), math.sin(lean)); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    for mat, V in q.parts.items(): m.parts.setdefault(mat, []).extend((P@R.T+[x, y, z], U, C, N@R.T) for P, U, C, N in V)
+@piece('dres bookcase', 'bookcase', 'shelf', 'any', 'held bookcases are Nordic', tops=[(1.045, .20, .13, .0)])
+def _(m):
+    w, d, h = 1.30, .40, 2.12; G = np.random.default_rng(11); Z = (.16, .54, .91, 1.045+.21, 1.62)
+    for s in (-1, 1): wood(m, s*(w/2-.02)-.02, s*(w/2-.02)+.02, -d/2+.02, d/2, .04, h-.10); wood(m, s*(w/2-.045)-.045, s*(w/2-.045)+.045, -d/2, -d/2+.022, .14, h-.12, 'jplain')
+    wood(m, -w/2-.03, w/2+.03, -d/2-.03, d/2, 0, .13, 'jstep'); wood(m, -w/2+.03, w/2-.03, d/2-.02, d/2, .13, h-.10, col=.62, skip='we')
+    for a, b, e, st in ((h-.13, h-.03, .015, 'jfret'), (h-.03, h+.005, .045, None), (h+.005, h+.035, .075, None)): wood(m, -w/2-e, w/2+e, -d/2-e, d/2, a, b, st)
+    Z = (.135, .52, .90, 1.27, 1.63)
+    for z in Z[1:]: wood(m, -w/2+.03, w/2-.03, -d/2+.02, d/2-.02, z-.028, z, skip='we')
+    for n, z in enumerate(Z):
+        x = -w/2+.10; top = (.32 if n < 3 else .30)
+        while x < w/2-.12:
+            r = G.random(); k = int(G.integers(0, 7))
+            if r < .10 and x < w/2-.38:          # a few laid flat, one on another
+                y = z
+                for j in range(int(G.integers(2, 4))): t = G.uniform(.035, .055); book(m, x+.0, -d/2+.07, y+t/2, t, .20, G.uniform(.22, .26), k+j, flat=True); y += t+.001
+                x += .29
+            elif r < .17: x += G.uniform(.05, .11)
+            else:
+                t = G.uniform(.032, .062); lean = -.20 if r > .93 and x < w/2-.24 else 0.; h_ = G.uniform(.19, .27); x += .055 if lean else 0; book(m, x+t/2, -d/2+.05+G.uniform(0, .02), z, t, .21, min(h_, top), k, lean); x += t+.002
+
+
+@piece('thorn map table', 'map table', 'table', 'any', USE)
+def _(m):
+    w, d, h = 2.0, 1.16, .84; boards(m, -w/2, w/2, -d/2, d/2, h-.07, h, 5, seed=9, mat='boards', col=.9, along='y', ends=False)
+    for x in (-.80, .80):
+        for y in (-.40, .40): wood(m, x-.06, x+.06, y-.06, y+.06, 0, h-.07, mat='boards', col=.78)
+        wood(m, x-.045, x+.045, -.36, .36, .15, .25, mat='boards', col=.72)
+    wood(m, -.92, .92, -.04, .04, .16, .24, mat='boards', col=.72); [wood(m, -.80, .80, y-.02, y+.02, h-.17, h-.07, 'jfret', skip='we') for y in (-.42, .42)]
+    G = np.random.default_rng(2); X, Y = np.linspace(-.78, .78, 9), np.linspace(-.44, .44, 5); S = np.array([[(x, y, h+.004+.012*(abs(i-4) == 4)*G.random()+.006*(j in (0, 4))*G.random()) for i, x in enumerate(X)] for j, y in enumerate(Y)]); lay(m, S, 'linen', 1.5, .9, (1.05, .92, .70))
+    ink = (.10, .07, .05); z = h+.0068; u0, v0, u1, v1 = CLOTH['linen']; U4 = [(u0+.03, v0+.1), (u0+.04, v0+.1), (u0+.04, v0+.11), (u0+.03, v0+.11)]
+    def line(a, b, t=.004): a, b = np.array([*a, z]), np.array([*b, z]); n = np.array([-(b-a)[1], (b-a)[0], 0]); n = n/np.linalg.norm(n)*t; m.quad('cloth', a-n, b-n, b+n, a+n, U4, ink)
+    for r in (.36, .28, .20, .12): Q = [(-.25-r, -r), (-.25+r, -r), (-.25+r, r), (-.25-r, r)]; [line(a, b) for a, b in zip(Q, Q[1:]+Q[:1])]          # the stepped house seen from above, its stair, the ways under it
+    [line((-.25-.05+x, -.36), (-.25-.05+x, -.12), .003) for x in (0, .10)]; [line((-.30, y), (-.20, y), .002) for y in np.linspace(-.34, -.14, 6)]; [line(a, b, .005) for a, b in (((.11, .0), (.35, .0)), ((.35, 0), (.35, .22)), ((.35, .22), (.62, .22)), ((.35, 0), (.35, -.25)), ((.35, -.25), (.55, -.25)), ((.62, .16), (.62, .30)), ((.62, .30), (.72, .30)))]
+    for x, y in ((-.70, -.38), (.70, -.37), (.71, .38), (-.69, .37)): q = Mesh(); wood(q, -.05, .05, -.035, .035, 0, .045, mat='dressed', c=.010); m.add(q, (x, y, h+.004), G.uniform(0, 3))
+
+
+@piece('thorn rubbings', 'rubbings', 'hung', 'any', USE)
+def _(m):
+    h = 1.28; w = 2.1; wood(m, -w/2, w/2, .025, .055, h-.05, h+.03, mat='boards', col=.75); G = np.random.default_rng(6); u0, v0, u1, v1 = CLOTH['linen']; U4 = [(u0+.03, v0+.1), (u0+.04, v0+.1), (u0+.04, v0+.11), (u0+.03, v0+.11)]
+    for i, (x, W, L) in enumerate(((-.80, .34, .98), (-.40, .36, 1.18), (0., .32, .80), (.40, .36, 1.06), (.81, .34, .94))):
+        c = h-.07; T = np.linspace(0, 1, 6); y0 = lambda t, u: .030-.028*t**2-.012*math.sin(3*t+i)*abs(u)
+        P = np.array([[(x+u*W/2+G.uniform(-.004, .004), y0(t, u), c-t*L) for u in (-1, 0, 1)] for t in T[::-1]]); lay(m, P, 'linen', W, L, np.array((1.05, .95, .76))*G.uniform(.9, 1.04)); lay(m, P+[0, .004, 0], 'linen', W, L, (.6, .54, .44), flip=True)
+        for s in (-1, 1): round_(m, (x+s*W*.36, .028, h-.075), (x+s*W*.36, .002, h-.06), .008, 5, 'bronze')
+        def ink(a, b, c_, d, k=1.):          # one stroke of the charcoal: a block of the carving that took it
+            t = (b+d)/2; y = lambda q: y0(q, 0)-.006; m.quad('cloth', (x+a*W, y(d), c-d*L), (x+c_*W, y(d), c-d*L), (x+c_*W, y(b), c-b*L), (x+a*W, y(b), c-b*L), U4, np.array((.17, .15, .14))*k)
+        t = .07
+        while t < .88:
+            e = .13; kind = G.integers(0, 4); k = G.uniform(.8, 1.7)
+            if kind == 0:
+                for j in range(4): ink(-.36+.09*j, t+e*(.75-.25*j), -.27+.09*j, t+e*.95, k); ink(.27-.09*j, t+e*(.75-.25*j), .36-.09*j, t+e*.95, k)          # steps up to a door
+            elif kind == 1:
+                for a, b, c_, d in ((-.36, 0, .36, .16), (-.36, .16, -.26, .95), (-.26, .80, .22, .95), (.12, .36, .22, .80), (-.10, .36, .12, .52), (.28, .16, .36, .95)): ink(a, t+e*b, c_, t+e*d, k)          # a square spiral
+            elif kind == 2:
+                for a in (-.36, -.10, .16): ink(a, t+.1*e, a+.20, t+.32*e, k); ink(a, t+.42*e, a+.07, t+.9*e, k); ink(a+.13, t+.42*e, a+.20, t+.9*e, k); ink(a+.07, t+.7*e, a+.13, t+.9*e, k)
+            else:
+                ink(-.30, t+.10*e, .30, t+.22*e, k); ink(-.30, t+.82*e, .30, t+.94*e, k); ink(-.36, t+.22*e, -.28, t+.82*e, k); ink(.28, t+.22*e, .36, t+.82*e, k); ink(-.16, t+.38*e, -.04, t+.60*e, k); ink(.04, t+.38*e, .16, t+.60*e, k)          # a face with two eyes
+            t += e+.035
+
+
+@piece('thorn climbing gear', 'climbing gear', 'hung', 'any', USE)
+def _(m):
+    h = 1.42; wood(m, -.95, .95, .025, .06, h-.10, h, mat='boards', col=.78); X = (-.78, -.44, -.10, .30, .72)
+    for x in X: round_(m, (x, .03, h-.05), (x, -.07, h-.03), .013, 6, 'bronze')
+    rope(m, (-.78, -.02, h-.035), .105, .60, 1); rope(m, (.72, -.02, h-.035), .12, .72, 4)
+    for x, z, a in ((-.44, h-.05, 1.),):          # a grapnel: ring, shank, four hooks
+        round_(m, (x, -.035, z), (x, -.035, z-.36), .012, 6, 'bronze'); A = np.linspace(0, 2.5, 6)
+        for q in np.arange(4)*math.pi/2+.5: d = np.array([math.cos(q), math.sin(q)*.55, 0]); P = [np.array([x, -.035, z-.36])+d*.075*(1-math.cos(t))-np.array([0, 0, .055*math.sin(t)]) for t in A]; [round_(m, p, r, .010-.0012*i, 5, 'bronze', r1=.0088-.0012*i, ends=False) for i, (p, r) in enumerate(zip(P, P[1:]))]
+    x = -.10; round_(m, (x, -.03, h-.02), (x+.02, -.03, h-.62), .016, 6, 'boards', 1.1); plate(m, [(-.20, -.055), (-.10, -.012), (0, .0), (.12, -.014), (.13, .010), (0, .040), (-.10, .022)], (x, -.03, h-.09), (1, 0, 0), (0, 0, 1), .024, 'bronze', 1.)          # a short pick
+    for s in (-.12, .12): round_(m, (.30+s*.4, -.03, h-.035), (.30+s, -.025, h-.16), .009, 5, 'joiner', rows='jlash', ends=False); round_(m, (.30+s, -.025, h-.16), (.30+s, -.02, h-1.36), .009, 5, 'joiner', rows='jlash', ends=False)          # a ladder of rope
+    for i in range(6): z = h-.22-.215*i; round_(m, (.30-.155, -.03, z), (.30+.155, -.03, z), .014, 6, 'boards', 1.15)
+
+
 # ---------------------------------------------------------------- stores: wood, clay and basket work, made in Thorn
 # ---------------------------------------------------------------- a warehouse's goods, by the ton (studies/furnished-countinghouse.jpg)
 TON = 'nothing held is goods in bulk: held sacks and crates come one at a time, and forty of them are forty draws'
