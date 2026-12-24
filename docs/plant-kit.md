@@ -42,7 +42,10 @@ All of them cut the leaf's edge with an alpha test, never a blend. Nearly all ar
 | `tall` | Metres from that soil to its top |
 | `wide` | The most it may fill, in metres across. Write it beside a wall, a door or a walk |
 | `turn` | Only where it matters |
-| `fixture` | The pot's key, or `built in`. Leave it out for a plant in open ground |
+| `fixture` | The pot's key, or `built in` for a bed that is part of a larger model. Leave it out for a plant in open ground. `joint` is a joint of the paving planted on purpose |
+| `why` | For a `joint` only: the reason it is planted. It must leave the walk clear |
+
+**A plant's foot is never on paving or a floor.** It stands on bare earth, in a pot, in a bed with a rim round it, or in a joint marked as above. The game's intake reads what is under each foot from the real triangles and refuses a plant that breaks this.
 
 3. **Draw it** in your pictures with `plants.draw(bpy, plants)`; `unit=70` for `plants.json`. It is a plain stand-in that shows where and how big.
 4. **Check it.** `python kits/core/lite/plants.py check cities/<city>/draft`, and `python tools/register.py check <kit> --here` runs it too. It fails on a pot with no plant, a plant of your own still in the export, and a height or a width no plant of ours fits. A pot that is meant to be bare has `Empty` in its name.
