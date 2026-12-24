@@ -2,15 +2,17 @@
 
 Kept by the session that builds the rooms (`build/tsonac-interior`). Each row is judged against the 90 per cent level: reads right to a stranger, walkable, lit, furnished to Skyrim's fullness, passes the checks.
 
-At 90 or over: 11. Under 90: 35. Furthest behind: raft store (35), caravan house (40), studies: 5 rooms or sets (40).
+At 90 or over: 11. Under 90: 35. Furthest behind: raft store (30), carvers' yard (38), tree-minders' hall (38).
 
-Marks for whole rooms come from two readings on 24 December, each by a different reader with no brief, one picture a room, against a finished room in a released game. Over the 21 rooms marked in both, the average went from 54 to 52; all 27 now average 53. So the trade pieces raised the rooms where they can be seen, and did not raise the whole. Six pictures were taken from another place the second time, and two readers differ by several points anyway. Marks for single made pieces, shells and lights are my own; the readers were harder on the light and the stone than those rows say.
+Marks for whole rooms come from three readings on 24 December, each by a different reader with no brief, one picture a room, against a finished room in a released game. The second and third used the same 27 camera places: the average was 53 before the light, windows and stone were changed and 51 after. The change did not raise the marks. No room is near 90. What none of the readings can say is what one of Skyrim's own rooms would get, drawn the same way with stand-ins; that has been asked for on #4.
+
+Marks for single made pieces are my own.
 
 | Item | Per cent | What is missing to reach 90 | Commit |
 | --- | --- | --- | --- |
-| Room shells, all 27 | 65 | stone made calmer and corners darker since; to be read again. Both readers said: one noisy stone on walls, piers and counters; blank piers; identical windows | d7bae9b |
+| Room shells, all 27 | 65 | stone made calmer and corners darker, and the third reader still says: one grey stone on walls, piers and counters; blank piers; identical windows | d7bae9b |
 | Paired doors, collision, bounds | 95 | nothing; until 24 December each leaf hung half off its opening, found by the lead's intake, now tested | d7bae9b |
-| Lights and fires | 60 | mark is from before the change: day is now cooler than the fires, windows grimed at the foot and each different; to be read again | d7bae9b |
+| Lights and fires | 55 | read again after the change: windows now called flat and white, some rooms murky, some washed out, the smoke house still all orange | d7bae9b |
 | Shared check level with main | 95 | nothing | dcad342 |
 | Beds and bedding: 8 whole beds, 51 places | 90 | nothing | dcad342 |
 | Reach: every bed, seat and work place on the walked floor | 95 | nothing; 10 beds brought down | 8a148d8 |
@@ -27,30 +29,30 @@ Marks for whole rooms come from two readings on 24 December, each by a different
 | Cost, by docs/cost.md | 88 | furthest over 1,500: cart 4,270, pole bed 2,810, staff 2,481; gourds and fruit bins cut by a third and a fifth | this one |
 | Speed of the dressing tool | 95 | nothing: all rooms in 2 minutes, goes on where it stopped | 8a148d8 |
 | Studies: 5 rooms or sets | 40 | one a room at most; done for the fittings, sap-seller, inn, council hall, market home | in hand |
-| Cook row | 62 | was 63: a pole ends in the air; little food | c4d4af3 |
-| Western elder | 55 | was 62: cups and scrolls evenly spaced | c4d4af3 |
-| Council hall | 65 | was 62: empty floor; seats read as orange blocks | c4d4af3 |
-| Mason west, home and workroom | 45 | was 55: workroom only; no mallets or chisels; block reads as a fault behind the table | c4d4af3 |
-| Quarry bunks | 45 | was 58: no beds in view | c4d4af3 |
-| Smoke house | 60 | was 57: one orange light; no soot; hides alike | c4d4af3 |
-| Tree-minders' hall | 50 | was 56: blank piers; things hung before the tree, moved since this reading | c4d4af3 |
-| Low watch | 52 | was 55: dark flat door; few signs of a watch (another view) | c4d4af3 |
-| Mason east | 46 | was 55: large flat hanging; its block cannot be seen from the door | c4d4af3 |
-| Eastern elder | 52 | was 55: pillar in front of the way in | c4d4af3 |
-| Apothecary | 58 | was 55: too little stock (another view) | c4d4af3 |
-| Listening room | 58 | was 55: too symmetrical; cloths look like decals | c4d4af3 |
-| Wheelwright | 62 | was 55: no tools or shavings | c4d4af3 |
-| High watch | 60 | was 52: even light; reads as a bath house | c4d4af3 |
-| Quay house | 55 | was 50: pillar hides the room; a pole ends in the air | c4d4af3 |
-| Quarry house | 45 | was 50: bare dirt floor; rack on the wall looks see-through | c4d4af3 |
-| Raft store | 35 | was 50: stair wall fills the view (another view than before); nothing says rafts | c4d4af3 |
-| Fruit return | 45 | was 48: flat light; blank pier; fruit in even rows | c4d4af3 |
-| Cart store | 55 | was 45: post in front of the cart; hung cloths alike | c4d4af3 |
-| Caravan house | 40 | was 44: solid counter; oven's side reads as a grey lump; nothing says caravan from the door | c4d4af3 |
-| Sap-seller | 55 | was 42: counter things read as placeholders (stand-ins) | c4d4af3 |
-| Carvers' yard | 48 | first fair reading: dim; no tools or chips; a broken timber edge at the left | c4d4af3 |
-| Hunters' house | 55 | first fair reading: post in the middle; hides flat | c4d4af3 |
-| Market homes | 62 | (first reading) screen stands alone in the middle | in hand |
-| Carvers' homes | 55 | (first reading) post blocks the room; bare floor | in hand |
-| Dream lodgings | 52 | (first reading) screens stop short of posts; no beds in view | in hand |
-| Gam-Meesh's house | 55 | (first reading) windows glow flat; little of their own | in hand |
+| Cook row | 62 | was 62: little food; a pole ends in the air | 8ff296e |
+| Western elder | 64 | was 55: plain counter; scrolls alike | 8ff296e |
+| Council hall | 68 | was 65: large empty floor; seats read as orange blocks | 8ff296e |
+| Mason west, home and workroom | 48 | was 45: workroom only; the block looks like a fault behind the table | 8ff296e |
+| Quarry bunks | 40 | was 45: posts in the way; no beds seen | 8ff296e |
+| Smoke house | 55 | was 60: all orange; flat floor; no racks of food | 8ff296e |
+| Tree-minders' hall | 38 | was 50: blank pier and wall cover half the view | 8ff296e |
+| Low watch | 50 | was 52: one table and one drum | 8ff296e |
+| Mason east | 52 | was 46: hanging too large | 8ff296e |
+| Eastern elder | 62 | was 52: pillar blocks the way in | 8ff296e |
+| Apothecary | 55 | was 58: shelves nearly empty | 8ff296e |
+| Listening room | 58 | was 58: cloths look stiff | 8ff296e |
+| Wheelwright | 60 | was 62: no tools or working clutter | 8ff296e |
+| High watch | 63 | was 60: sparse and evenly lit | 8ff296e |
+| Quay house | 50 | was 55: pillar in the middle of the view | 8ff296e |
+| Quarry house | 48 | was 45: wide empty dirt floor | 8ff296e |
+| Raft store | 30 | was 35: stair wall fills half the view; net looks flat | 8ff296e |
+| Fruit return | 55 | was 45: one grey stone on everything; long bare aisle | 8ff296e |
+| Cart store | 50 | was 55: post hides the cart | 8ff296e |
+| Caravan house | 45 | was 40: bare plaster; empty middle | 8ff296e |
+| Sap-seller | 57 | was 55: dark and crowded at the right | 8ff296e |
+| Carvers' yard | 38 | was 48: dark; no work in progress seen; broken edge at the niche | 8ff296e |
+| Hunters' house | 45 | was 55: post right before the camera | 8ff296e |
+| Market homes | 58 | was 62: screen stands alone; bare floor | 8ff296e |
+| Carvers' homes | 47 | was 55: post hides the table | 8ff296e |
+| Dream lodgings | 46 | was 52: no beds or belongings seen | 8ff296e |
+| Gam-Meesh's house | 46 | was 55: windows too white; bare | 8ff296e |
