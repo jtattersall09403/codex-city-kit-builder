@@ -60,6 +60,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Room furnishing** | Held furniture and goods set out as level designers set them out, with made pieces for what nobody has | in work | 0 |  |
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
+| **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
 
 ## Roads and bridges
 
@@ -110,3 +111,4 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Ysan**: the giant, his head and his hand.
 * **Highwater**: the leaves in the air and the flower.
 * **Teel-Fen**: the figures, the egg and the beast.
+* **Posed bodies**: each pose, made for its one story.

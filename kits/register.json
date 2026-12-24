@@ -793,8 +793,7 @@
     "its 21 sign emblems and banners"
    ],
    "models": [
-    "gideon:ARGGid",
-    "gideon:ArgCal"
+    "gideon:"
    ],
    "owed": [
     {
@@ -996,7 +995,7 @@
    ],
    "owed": [],
    "models": [
-    "thorn:ARGTho"
+    "thorn:"
    ],
    "borrows": [
     {
@@ -1204,7 +1203,7 @@
     "outpost-m11-m63"
    ],
    "models": [
-    "highwater:ARGHig"
+    "highwater:"
    ],
    "own": [
     "the leaves in the air and the flower"
@@ -1234,8 +1233,7 @@
     "outpost-m13-m65"
    ],
    "models": [
-    "teelfen:ARGTeel",
-    "teel-fen:ARGTeel"
+    "teelfen:"
    ],
    "own": [
     "the figures, the egg and the beast"
@@ -1285,6 +1283,31 @@
      "file": "kits/core/lean.py",
      "why": "the ten shapes are built in the city's own export; the shared sculptor is kits/core/lite/rock.py"
     }
+   ]
+  },
+  {
+   "id": "posed-bodies",
+   "name": "Posed bodies",
+   "kind": "furnishing",
+   "state": "in work",
+   "look": "The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one",
+   "family": [],
+   "repo": "mod",
+   "branch": "",
+   "folders": [],
+   "places": [
+    "outpost-m13-m65"
+   ],
+   "models": [
+    "bodies:"
+   ],
+   "own": [
+    "each pose, made for its one story"
+   ],
+   "by": "Teel-Fen place agent",
+   "updated": "2026-12-24",
+   "held": [
+    "the body and the clothes"
    ]
   }
  ]
