@@ -1,0 +1,57 @@
+"""A hand, as the tree makes it: from a mitten to one that is right. Figures and the room of hands both use it.
+
+side: 1 right, -1 left. d: the way the fingers point; p: the way the palm looks. curl: 0 open to 1 shut. fan: how far the fingers spread.
+"""
+import math
+
+import numpy as np
+
+from stock import SKIN, V, tube, unit
+
+LENGTH = (.86, 1., .95, .78)          # of four fingers from the thumb's side
+
+
+def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1.):
+    """Adds a hand whose wrist is at w. Returns the middle of the palm, or of the fist, and the way it opens."""
+    g = np.random.default_rng(seed)
+    w, d, p = V(*w), unit(V(*d)), V(*p)
+    p = unit(p-d*(p@d))
+    out = side*np.cross(d, p)           # to the thumb
+    palm = .50*size
+    W = .225*size*wide*(1+.10*max(0, n-4))
+    tube(M, [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W], 6 if sides > 3 else 5, mat, col, up=out, flat=thick, tip=n > 0 and fused is None, round_=.25)
+    k = lengths or [LENGTH[min(3, round(i*3/max(n-1, 1)))] for i in range(n)]
+    r = min(.054*size, .92*W/max(n, 1)) if n else 0
+    pads = []
+    if fused is not None:               # a mitten or a paddle: one mass for all the fingers
+        a = curl*1.9
+        q = [w+d*palm*.94]
+        for j in range(segs):
+            t = a*(j+.6)/segs
+            q.append(q[-1]+(d*math.cos(t)+p*math.sin(t))*fused*size/segs)
+        tube(M, q, [W*.98, W*1.06, W*.62], 6 if sides > 3 else 5, mat, col, up=out, flat=thick*.85, round_=.4)
+        n = 0
+    for i in range(n):
+        x = 0 if n == 1 else 1-2*i/(n-1)
+        a = x*fan
+        f = unit(d*math.cos(a)+out*math.sin(a))
+        b = w+d*palm*(.93+.05*(1-x*x))+out*x*(W-r*.9)
+        L = size*.50*k[i]*(1+uneven*g.normal())
+        c = curl*(1+.25*uneven*g.normal())
+        q, h = [b-f*.012], 0.
+        for j in range(segs):
+            h += c*(1.75 if j else 1.15)*3/segs*.82
+            q.append(q[-1]+(f*math.cos(h)+p*math.sin(h))*L/segs*(1.1 if not j else .95))
+        tube(M, q, [r*1.08, r*.95, r*.72], sides, mat, col, up=out, round_=claw)
+        pads.append(q[-1])
+    for i in range(thumbs):
+        a = 1.0-.25*i
+        f = unit(d*math.cos(a)+out*math.sin(a)*(1 if i % 2 == 0 else -1))
+        b = w+d*palm*.30+out*W*.62*(1 if i % 2 == 0 else -1)
+        q, h = [b], .15+curl*.5
+        for j in range(max(2, segs-1)):
+            h += curl*.7
+            g2 = unit(f*math.cos(h)+p*math.sin(h)+d*.35*curl)
+            q.append(q[-1]+g2*size*.40/max(2, segs-1))
+        tube(M, q, [r*1.25 if r else W*.4, r*1.05 if r else W*.34, r*.75 if r else W*.22], sides, mat, col, up=p, round_=claw)
+    return w+d*palm*.75+p*size*(.10+.10*curl), p

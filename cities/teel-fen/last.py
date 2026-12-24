@@ -1,0 +1,81 @@
+"""The last figure: a woman of root who kneels by the pool. The heart of the place, twice: with a smooth oval for a face, and with hers.
+
+She looks along +y, sits back on her heels, her hands open in her lap and before her. The body is one, so that only the head changes.
+"""
+import numpy as np
+
+from hands import hand
+from people import Figure, X
+from stock import SKIN, STRAND, V, mesh, tube, unit
+
+
+def woman(face):
+    F = Figure(400, 1.)
+    F.mat = SKIN
+    B, M = F.B, F.M
+    # she sits on her heels: shins along the ground behind the knees
+    hip = V(0, -.16, .36)
+    F.torso(hip, V(.0, -.135, .535), V(.006, -.105, .735), V(.004, -.085, .905), .94, .74)
+    for q in (-1, 1):
+        B.ball((q*.075, -.075, .725), (.115, .10, .115), .05)          # breast, kept plain
+        B.ball((q*.085, -.20, .33), (.20, .24, .22), .06)
+        L = B.limb([(q*.085, -.13, .33), (q*.115, .06, .315), (q*.135, .26, .235), (q*.135, .345, .135)], [.105, .098, .076, .060], .05, n=8)
+        S = B.limb([(q*.135, .335, .10), (q*.125, .16, .085), (q*.105, -.08, .075), (q*.085, -.29, .055)], [.062, .066, .052, .036], .035, n=8)
+        B.limb([(q*.085, -.29, .055), (q*.075, -.42, .035), (q*.07, -.50, .005)], [.036, .034, .022], .03)
+        F.runs += [[S], [L, F.trunk]]
+    F.feet = [(V(-.13, .25, 0), X), (V(.13, .25, 0), X), (V(0, -.20, 0), X)]
+    # one hand is held out, as if somebody were to put something in it; the other lies in her lap
+    a = F.arm(-1, (-.235, -.02, .60), (-.155, .235, .575), (-.152, -.095, .845), .84, .04)
+    b = F.arm(1, (.225, -.045, .575), (.085, .165, .415), (.152, -.095, .845), .84, .04)
+    F.tail((.03, -.36, .22), (.18, -.62, .09), (.46, -.76, .055), (.74, -.62, .04), (.90, -.36, -.02), r=.080, root=(0, -.25, .30))
+    neck, at, look = V(.004, -.085, .905), V(.010, -.020, 1.085), V(-.10, 1, -.30)
+    P = F.head(at, look, .97, eyes=False, neck=neck, horns=0, jaw=.90) if not face else F.head(at, look, .97, neck=neck, horns=0, jaw=.90)
+    if not face:
+        # a smooth oval: the masses are there and nothing has been drawn on them yet
+        f = unit(look)
+        u = np.cross(unit(np.cross(f, V(0, 0, 1))), f)
+        r = np.cross(f, u)
+        B.ball(at+f*.060-u*.018, (.150, .235, .172), .075, np.stack([r, f, u], 1))
+    f = unit(look)
+    r = unit(np.cross(f, V(0, 0, 1)))
+    u = np.cross(r, f)
+    # two low horns that sweep back, and between them a mane of fine roots, as a woman's plumes
+    for q in (-1, 1):
+        c = P(q*.055, -.035, .052)
+        tube(M, [c, c+(u*.30+r*q*.45-f*.6)*.075, c+(u*.30+r*q*.62-f*1.25)*.135, c+(u*.62+r*q*.45-f*1.55)*.180], [.017, .013, .009, .004], 5, STRAND, .95)
+    g = np.random.default_rng(12)
+    for i in range(15):
+        q = (i-7)/7
+        c = P(q*.055, -.040-.025*abs(q), .072-.05*q*q)
+        L = .20-.05*abs(q)+g.uniform(-.02, .03)
+        tube(M, [c-u*.008, c-f*.055+u*.018+r*q*.02, c-f*(.075+L*.25)-V(0, 0, L*.40)+r*q*.035, c-f*(.07+L*.20)-V(0, 0, L*.95)+r*q*.045], [.011, .012, .009, .003], 3, STRAND, g.uniform(.86, 1.08))
+
+    lo, hi = (-.42, -.95, -.12), (1.04, .62, 1.24)
+    B.ball((.0, -.03, -.075), (.86, .98, .22), .07)
+    # the body and the head are meshed apart, the head finer
+    cut = .955
+    B.skin(M, .0135, 1750, SKIN, 1., lo=lo, hi=hi, agg=5, keep=lambda c: (c[:, 2] > -.105) & (c[:, 2] <= cut))
+    B.skin(M, .0062, 1250 if face else 620, SKIN, 1., lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
+    hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=5, segs=3, seed=3)
+    hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=5, segs=3, seed=4)
+    F.rootlets(9, .42)
+    for i, run in enumerate(F.runs[:4]+[[F.trunk], [a], [b], [F.trunk]]):
+        B.strand(M, run, turn=.8+1.7*i, twist=(1.1, -1.2, -.8, .9, 1.6, 2., -2., -1.4)[i], r=(.015, .017, .015, .017, .015, .011, .011, .014)[i], n=8, col=.94, tip=.25)
+    if face:
+        eyes(M, P, u, f, r)
+    M.hull(np.array([(x, y, z) for x in (-.2, .2) for y in (-.36, .34) for z in (0, .42)]))
+    M.hull(np.array([(x, y, z) for x in (-.15, .15) for y in (-.2, .0) for z in (.4, 1.18)]))
+    return M
+
+
+def eyes(M, P, u, f, r):
+    """Lids half down, and the lines under them: tired, and kind."""
+    for q in (-1, 1):
+        c = P(q*.066, .070, .024)
+        for h, k, s in ((.010, 1., .0052), (-.012, .92, .0040), (-.021, .75, .0032)):
+            T = [c-f*.026*k+u*(h-.004)-r*q*.004, c-f*.008+u*(h+.0045)+r*q*.006, c+f*.012+u*(h+.002)+r*q*.003, c+f*.027*k+u*(h-.007)-r*q*.007]
+            tube(M, T, [s*.6, s, s, s*.5], 3, SKIN, .92)
+
+
+def pieces():
+    return dict(Last=woman(False), LastFaced=woman(True))

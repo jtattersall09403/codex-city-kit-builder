@@ -1,0 +1,62 @@
+"""python cities/teel-fen/look.py OUT [--big] [view ...]     The place from a walker's eye. Needs Blender's own Python (the bpy package)."""
+import json
+import math
+import pickle
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1]/"kits"/"core")]
+from lite.show import Stage  # noqa: E402
+
+
+def views(at):
+    """name: eye, aim, lens. at(k): where a piece stands."""
+    V = dict(road=((26, 22, 4.4), (47, 6, 3.2), 24), line=((46, -6.5, 4.2), (10, -2.5, 3.6), 26), last=((47.6, .2, 3.5), (50.05, -2.1, 2.75), 40), face=((49.3, -.95, 3.15), (50.03, -2.1, 3.12), 60), back=((52.2, -4.6, 3.6), (50.1, -2.0, 2.8), 38),
+             house=((50.5, 11.5, 3.9), (54.4, 21, 4.0), 24), lip=((45.6, 17.5, 3.8), (52, 21.0, 3.6), 24), slump=((-21.4, .2, 5.4), (-21.4, 11, 2.6), 24), mouth=((-21.0, 6.0, 3.8), (-21.4, 11, 2.9), 24),
+             beast=((-146, -34, 3.4), (-125, -16, 3.6), 24), belly=((-136, -20, 3.7), (-124, -15, 3.6), 22), neck=((-122.5, 6, 3.6), (-124, -10, 3.4), 26), inside=((-124.2, -7.6, 3.6), (-124.5, -24, 3.0), 18), hill=((-88, -4, 5.1), (-124, -16, 4.0), 26),
+             far=((52, 9.5, 4.2), (-60, -6, 3.6), 20), rump=((-112, -36, 4.6), (-124, -18, 3.6), 24), wait=((29.5, 20.8, 4.4), (37.6, 14.6, 3.7), 40), air=((30, -46, 34), (22, 2, 2), 26), end=((-84, -14, 5.2), (-70, -8, 4.6), 24))
+    for i in range(1, 34):       # one figure close, from in front and to the side
+        k = next((r for r in at if r[5] == f"figure {i+1} of the line, counted from the tree"), None)
+        if k:
+            _, x, y, a, z, _ = k
+            d = np.array([math.sin(-a+.75), math.cos(-a+.75)])
+            V[f"f{i+1}"] = ((x+3.3*d[0], y+3.3*d[1], z+1.6), (x, y, z+1.05), 32)
+    return V
+
+
+def main():
+    a = sys.argv[1:]
+    a = a[a.index("--")+1:] if "--" in a else a
+    big = "--big" in a
+    out, *want = [q for q in a if q != "--big"]
+    D = pickle.loads((HERE/"draft"/"maps"/"scene.pkl").read_bytes())
+    sys.path.insert(0, str(HERE))
+    at = json.loads((HERE/"draft"/"maps"/"seated.json").read_text())
+    S = Stage(D["skins"], cutout=D["cut"], maps=D["maps"], sun=(27, 238), sky=.9, both=("water", "ground", "sedge"))
+    m = S.material("ground")
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    for k, v in (("RooMud.png", "Base Color"), ("RooMud_n.png", "Normal")):
+        t = n.new("ShaderNodeTexImage")
+        t.image = S.b.data.images.load(str(Path(D["maps"])/k))
+        if v == "Normal":
+            t.image.colorspace_settings.name = "Non-Color"
+            q = n.new("ShaderNodeNormalMap")
+            l.new(t.outputs[0], q.inputs[1])
+            l.new(q.outputs[0], p.inputs[v])
+        else:
+            l.new(t.outputs[0], p.inputs[v])
+    for k, m in D["pieces"].items():
+        S.piece(k, {q: [np.frombuffer(a[0], "f4").reshape(a[1]) for a in v] for q, v in m.items()})
+    for k, x, y, a, z, s in D["refs"]:
+        S.place(k, (x, y, z), a, s)
+    W = views(at)
+    for v in want or [k for k in W if not k[1:].isdigit()]:
+        eye, aim, lens = W[v]
+        S.shoot(Path(out)/f"{v}.jpg", eye, aim, lens, size=(1800, 1130) if big else (900, 565), spp=48 if big else 14)
+
+
+main()
