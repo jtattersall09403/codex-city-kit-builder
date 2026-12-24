@@ -1,0 +1,89 @@
+{
+ "shell": "RampFoot",
+ "title": "The foot of the ramp",
+ "outdoors": true,
+ "about": "where the catch is gutted, on the ground, at the foot of the leaning leaf",
+ "world": [
+  -112000.0,
+  166185.0,
+  83.3
+ ],
+ "turn": 0,
+ "operator": "Dee-kai",
+ "arrival": [
+  -39.835,
+  -1.429,
+  0.0,
+  0.2094
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -39.835,
+    -1.429,
+    0.0,
+    0.2094
+   ],
+   "arrival": [
+    -39.835,
+    -1.429,
+    0.0,
+    0.2094
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stone",
+   "position": [
+    -38.6,
+    1.9,
+    0.0,
+    0.2094
+   ],
+   "extent": [
+    1.4,
+    0.8,
+    0.53
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -41.642,
+    -0.988,
+    0.0
+   ],
+   "hi": [
+    -35.558,
+    4.788,
+    3.0
+   ],
+   "floor": 25.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Dee-kai",
+   "spot": "gut.dee-kai",
+   "does": "guts the catch"
+  }
+ ],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

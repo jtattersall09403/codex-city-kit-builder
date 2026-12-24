@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 import models
 import plan
@@ -67,17 +67,14 @@ VIEWS = {"From the barge's side, south-west": ((-78, -50, 5.6), (10, -2, 6), 74)
 if __name__ == "__main__":
     T = place("--far" in sys.argv)
     P = {k: shot(T, *v) for k, v in VIEWS.items()}
-    F = ImageFont.load_default(24)
     if "--beside" in sys.argv:
         import os
         B = Image.open(os.environ["YSAN"]).convert("L")
         B = B.resize((W, round(B.height*W/B.width)), Image.LANCZOS)
     else:
         B = Image.new("L", (W, 0), 255)
-    S = Image.new("L", (W+20, len(P)*(H+40)+B.height+20), 255)
-    D = ImageDraw.Draw(S)
+    S = Image.new("L", (W+20, len(P)*(H+20)+B.height+20), 255)
     for i, (k, I) in enumerate(P.items()):
-        D.text((10, 6+i*(H+40)), k, 0, F)
-        S.paste(I, (10, 36+i*(H+40)))
-    S.paste(B, (10, 10+len(P)*(H+40)))
+        S.paste(I, (10, 10+i*(H+20)))
+    S.paste(B, (10, 10+len(P)*(H+20)))
     S.save(Path(sys.argv[1]), quality=90)

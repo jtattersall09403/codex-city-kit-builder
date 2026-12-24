@@ -3,23 +3,30 @@ import json
 import math
 import sys
 
+import below_check
 import check
+import far
 import models
 import paint
 from stock import HERE, LOOKS, OWN
 from lite import dds, nif
 
-DOOR = set()
+DOOR = {"HoleDark", "CaveDark"}
 FOLDER = "Argonia\\Highwater"
 
 
 def main():
-    if check.main() and "--anyway" not in sys.argv:
+    if check.main()+below_check.main() and "--anyway" not in sys.argv:
         raise SystemExit("not written")
     P = models.pieces()
     d = HERE/"draft"
     n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in P.items()], "Argonia", LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
+    L = far.pieces()
+    f = nif.write([dict(path=d/"Data"/"LOD"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}_lod_0.nif", name=f"ARGHig{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], "Argonia", LOOKS)
+    (d/"lod").mkdir(exist_ok=True)
+    (d/"lod"/"lod.json").write_text(json.dumps([dict(model=rf"{FOLDER}\ARGHig{k}.nif", lod=rf"{FOLDER}\ARGHig{k}_lod_0.nif", triangles=m.count) for k, m in L.items()], indent=1)+"\n")
+    print(len(f), "far models,", sum(m.count for m in L.values()), "triangles")
     B = {}
     for k, m in P.items():
         lo, hi = m.bounds()

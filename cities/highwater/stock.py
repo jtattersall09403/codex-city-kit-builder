@@ -19,7 +19,7 @@ LEAF, UNDER, HORN, PETAL, MOSS, ROCK, TIMBER, FIBRE = ("HigLeaf", "HigUnder", "H
 OWN = (LEAF, UNDER, HORN, PETAL, MOSS, ROCK)
 mesh.TILE.update({LEAF: 4., UNDER: 4., HORN: 3., PETAL: 1., MOSS: 1., ROCK: 4., TIMBER: 2., FIBRE: 2.})
 _h = "Highwater\\"
-LOOKS = {LEAF: dict(sheet=_h+LEAF, gloss=55, spec=.55, solid="wood"), UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.8, solid="wood"),
+LOOKS = {LEAF: dict(sheet=_h+LEAF, gloss=28, spec=.25, solid="wood"), UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.8, solid="wood"),
          HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), PETAL: dict(sheet=_h+PETAL, gloss=14, spec=.15, glow=.8, solid="cloth"),
          MOSS: dict(sheet=_h+MOSS, gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), ROCK: dict(sheet=_h+ROCK, gloss=50, spec=.55),
          TIMBER: dict(sheet="Tsonac\\"+TIMBER, gloss=30, spec=.3, solid="wood"), FIBRE: dict(sheet="Tsonac\\"+FIBRE, gloss=16, spec=.2, solid="wood")}

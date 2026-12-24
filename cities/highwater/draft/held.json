@@ -1,0 +1,380 @@
+[
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.lamp",
+  "base": "King of the Murkmire.esp:0CC2AD",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "the lamp of the flower, hung on a cord between two stamens",
+  "pos": [
+   -115527.4,
+   164927.7,
+   626.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.88319
+  ],
+  "metres": [
+   -50.392,
+   -17.961,
+   8.95
+  ]
+ },
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.clothes-1",
+  "want": "hung clothing of the Saxhleel, or a wet cloak: any held piece with a loop",
+  "hangs": "from here down",
+  "why": "clothes on the stamens",
+  "pos": [
+   -115466.3,
+   165102.6,
+   579.9
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.42519
+  ],
+  "metres": [
+   -49.519,
+   -15.463,
+   8.284
+  ]
+ },
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.clothes-2",
+  "want": "hung clothing of the Saxhleel, or a wet cloak: any held piece with a loop",
+  "hangs": "from here down",
+  "why": "clothes on the stamens",
+  "pos": [
+   -115537.2,
+   165110.3,
+   621.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.00719
+  ],
+  "metres": [
+   -50.532,
+   -15.353,
+   8.878
+  ]
+ },
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.clothes-3",
+  "want": "hung clothing of the Saxhleel, or a wet cloak: any held piece with a loop",
+  "hangs": "from here down",
+  "why": "clothes on the stamens",
+  "pos": [
+   -115646.0,
+   165056.1,
+   572.8
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   2.29619
+  ],
+  "metres": [
+   -52.086,
+   -16.127,
+   8.183
+  ]
+ },
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.clothes-4",
+  "want": "hung clothing of the Saxhleel, or a wet cloak: any held piece with a loop",
+  "hangs": "from here down",
+  "why": "clothes on the stamens",
+  "pos": [
+   -115673.9,
+   164868.5,
+   577.6
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.155
+  ],
+  "metres": [
+   -52.484,
+   -18.807,
+   8.252
+  ]
+ },
+ {
+  "space": "Flower",
+  "id": "highwater.Flower.clothes-5",
+  "want": "hung clothing of the Saxhleel, or a wet cloak: any held piece with a loop",
+  "hangs": "from here down",
+  "why": "clothes on the stamens",
+  "pos": [
+   -115584.7,
+   164781.8,
+   616.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.423
+  ],
+  "metres": [
+   -51.21,
+   -20.046,
+   8.8
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.pot",
+  "base": "Skyrim.esm:1010B3",
+  "kind": "furniture",
+  "scale": 1.0,
+  "why": "the wardens' one pot, hung by its ears over its own fire",
+  "pos": [
+   -114912.0,
+   164827.0,
+   473.2
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.93419
+  ],
+  "metres": [
+   -41.6,
+   -19.4,
+   6.76
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-1",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114914.9,
+   164544.4,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.37419
+  ],
+  "metres": [
+   -41.642,
+   -23.437,
+   7.261
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-2",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114905.7,
+   164576.3,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.02419
+  ],
+  "metres": [
+   -41.51,
+   -22.982,
+   7.261
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-3",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114937.6,
+   164587.0,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.37419
+  ],
+  "metres": [
+   -41.966,
+   -22.828,
+   7.261
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-4",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114928.7,
+   164619.5,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.02419
+  ],
+  "metres": [
+   -41.839,
+   -22.364,
+   7.261
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-5",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114960.3,
+   164629.7,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.37419
+  ],
+  "metres": [
+   -42.29,
+   -22.218,
+   7.261
+  ]
+ },
+ {
+  "space": "FirstLeaf",
+  "id": "highwater.FirstLeaf.eel-6",
+  "base": "Valenwood.esp:091DC9",
+  "kind": "clutter",
+  "scale": 1.0,
+  "why": "fish smoking on the rack; an eel in its place if one is held",
+  "pos": [
+   -114951.1,
+   164661.6,
+   508.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.02419
+  ],
+  "metres": [
+   -42.158,
+   -21.763,
+   7.261
+  ]
+ },
+ {
+  "space": "BoatLeaf",
+  "id": "highwater.BoatLeaf.boat",
+  "base": "ArgoniaOwn.esp:00C014",
+  "kind": "static",
+  "scale": 0.85,
+  "why": "the held boat, dry on its bed of reeds, bow to the knot; its own +y is taken as its bow: turn it about if it is the stern",
+  "pos": [
+   -113379.0,
+   165079.0,
+   487.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.3614
+  ],
+  "metres": [
+   -19.7,
+   -15.8,
+   6.964
+  ]
+ },
+ {
+  "space": "BoatLeaf",
+  "id": "highwater.BoatLeaf.bunk",
+  "piece": "sleeping pallet",
+  "spot": "home.bed",
+  "why": "on the boat's boards under the tilt: seat it on the hull's real triangles"
+ },
+ {
+  "space": "BoatLeaf",
+  "id": "highwater.BoatLeaf.chest",
+  "piece": "small chest",
+  "spot": "home.chest",
+  "why": "the player's chest, empty; seated on the hull's real triangles"
+ },
+ {
+  "space": "BoatLeaf",
+  "id": "highwater.BoatLeaf.lantern",
+  "base": "King of the Murkmire.esp:0CC2AD",
+  "kind": "clutter",
+  "scale": 1.0,
+  "spot": "home.lantern",
+  "why": "hung from the front end of the tilt's ridge",
+  "pos": [
+   -113450.9,
+   165063.7,
+   624.4
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   6.07419
+  ],
+  "metres": [
+   -20.727,
+   -16.018,
+   8.92
+  ]
+ },
+ {
+  "space": "NetLeaf",
+  "id": "highwater.NetLeaf.net",
+  "base": "ccBGSSSE001-Fish.esm:000D6A",
+  "kind": "static",
+  "scale": 1.0,
+  "why": "the net, slung on the bar to dry",
+  "pos": [
+   -109158.0,
+   165793.0,
+   463.8
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.4887
+  ],
+  "metres": [
+   40.6,
+   -5.6,
+   6.625
+  ]
+ }
+]

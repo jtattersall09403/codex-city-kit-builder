@@ -104,7 +104,7 @@ def shell():
         M.quad(PETAL, (p[0]*r0, p[1]*r0, z+.05), (p[0], p[1], z), (q[0], q[1], z), (q[0]*r0, q[1]*r0, z+.05), [(x0+(x1-x0)*.35, .02), (x0, .55), (x1, .55), (x1-(x1-x0)*.35, .02)], .74, [(0, 0, 1)]*4)
         M.quad(PETAL, (p[0], p[1], -.08), (q[0], q[1], -.08), (q[0], q[1], z), (p[0], p[1], z), [(.1, .02), (.2, .02), (.2, .06), (.1, .06)], .5)
     # its heart: a low knob, flat on top
-    prof = [(.66, z), (.60, .30), (.68, .47), (.62, .54), (0., .50)]
+    prof = [(.48, z), (.40, .30), (.47, .47), (.43, .54), (0., .50)]
     A = np.linspace(0, math.tau, 13)
     Q = np.array([[(r*math.cos(a), r*math.sin(a), h) for a in A] for r, h in prof])
     UV = np.stack(np.broadcast_arrays(np.linspace(0, .5, 13)[None], np.array([HORNS.v("rib", v) for v in (0, .3, .6, .75, 1.)])[:, None]), -1)
@@ -115,9 +115,9 @@ def shell():
         a = math.radians(DOOR+34+(360-68)*i/14)+R.uniform(-.05, .05)
         h = R.uniform(2.3, 3.6) if i % 3 else R.uniform(1.85, 2.05)
         r0, r1 = 2.72, R.uniform(1.9, 2.3)
-        path = leaf.curve([(r0*math.cos(a), r0*math.sin(a), .06), ((r0+.12)*math.cos(a+.03), (r0+.12)*math.sin(a+.03), h*.55), (r1*math.cos(a+.05), r1*math.sin(a+.05), h), ((r1-.35)*math.cos(a+.07), (r1-.35)*math.sin(a+.07), h-.16)], 6)
-        thread(M, path, [.055, .045, .04, .035, .06, .075], R)
-        pegs.append(path[-2])
+        path = leaf.curve([(r0*math.cos(a), r0*math.sin(a), .06), ((r0+.12)*math.cos(a+.03), (r0+.12)*math.sin(a+.03), h*.55), (r1*math.cos(a+.05), r1*math.sin(a+.05), h), ((r1-.35)*math.cos(a+.07), (r1-.35)*math.sin(a+.07), h-.16)], 8)
+        thread(M, path, [.055, .044, .038, .034, .034, .058, .066, .030], R, 5)
+        pegs.append(path[-3])
     solids(M, g, step, n)
     M.pegs = pegs
     return M
@@ -134,7 +134,7 @@ def thread(M, P, rad, R, sides=4):
         y = np.cross(t, x)
         Q.append([p+(x*math.cos(a)+y*math.sin(a))*r for a in A])
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+R.random()
-    v = HORNS.v("vein", np.array([0, .5, 1., .5, 0]))
+    v = HORNS.v("vein", 1-np.abs(np.linspace(-1, 1, sides+1)))
     M.grid(HORN, np.array(Q), np.stack(np.broadcast_arrays(L[:, None], v[None]), -1), .95, True)
     M.poly(HORN, np.array(Q[-1][:-1]), [(.1, v[1])]*sides, .9)
 

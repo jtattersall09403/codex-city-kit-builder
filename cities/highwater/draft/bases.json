@@ -4,10 +4,10 @@
   "sig": "STAT",
   "obnd": [
    -636,
-   -624,
+   -623,
    -39,
    635,
-   648,
+   649,
    72
   ]
  },
@@ -135,12 +135,12 @@
   "model": "Argonia\\Highwater\\ARGHigStalk4.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
-   -131,
-   -242,
+   -53,
+   -133,
+   -388,
    98,
-   49,
-   -7
+   51,
+   -14
   ]
  },
  "ARGHigStalk5": {
@@ -321,6 +321,234 @@
    422,
    435,
    508
+  ]
+ },
+ "ARGHigBoatBed": {
+  "model": "Argonia\\Highwater\\ARGHigBoatBed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -329,
+   -172,
+   -4,
+   399,
+   142,
+   266
+  ]
+ },
+ "ARGHigFireside": {
+  "model": "Argonia\\Highwater\\ARGHigFireside.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -44,
+   -1,
+   63,
+   66,
+   144
+  ]
+ },
+ "ARGHigSmokeRack": {
+  "model": "Argonia\\Highwater\\ARGHigSmokeRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -87,
+   -46,
+   -1,
+   87,
+   46,
+   162
+  ]
+ },
+ "ARGHigCane": {
+  "model": "Argonia\\Highwater\\ARGHigCane.nif",
+  "sig": "STAT",
+  "obnd": [
+   20,
+   -109,
+   -453,
+   29,
+   141,
+   91
+  ]
+ },
+ "ARGHigNetStand": {
+  "model": "Argonia\\Highwater\\ARGHigNetStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -154,
+   -42,
+   -1,
+   154,
+   42,
+   159
+  ]
+ },
+ "ARGHigBundles": {
+  "model": "Argonia\\Highwater\\ARGHigBundles.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -48,
+   -1,
+   68,
+   50,
+   50
+  ]
+ },
+ "ARGHigGutting": {
+  "model": "Argonia\\Highwater\\ARGHigGutting.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -26,
+   -16,
+   47,
+   27,
+   37
+  ]
+ },
+ "ARGHigShrinePost": {
+  "model": "Argonia\\Highwater\\ARGHigShrinePost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -5,
+   -29,
+   38,
+   41,
+   114
+  ]
+ },
+ "ARGHigHole": {
+  "model": "Argonia\\Highwater\\ARGHigHole.nif",
+  "sig": "STAT",
+  "obnd": [
+   -451,
+   -140,
+   -105,
+   136,
+   374,
+   221
+  ]
+ },
+ "ARGHigHoleDark": {
+  "model": "Argonia\\Highwater\\ARGHigHoleDark.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -302,
+   143,
+   -53,
+   -237,
+   324,
+   114
+  ]
+ },
+ "ARGHigCaveThroat": {
+  "model": "Argonia\\Highwater\\ARGHigCaveThroat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3117,
+   -351,
+   -47,
+   -2142,
+   709,
+   712
+  ]
+ },
+ "ARGHigCaveDark": {
+  "model": "Argonia\\Highwater\\ARGHigCaveDark.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -2709,
+   432,
+   542,
+   -2695,
+   612,
+   712
+  ]
+ },
+ "ARGHigCavern": {
+  "model": "Argonia\\Highwater\\ARGHigCavern.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2435,
+   -1811,
+   -304,
+   2751,
+   1764,
+   927
+  ]
+ },
+ "ARGHigCaveStalks": {
+  "model": "Argonia\\Highwater\\ARGHigCaveStalks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1724,
+   -1065,
+   -368,
+   2021,
+   1145,
+   999
+  ]
+ },
+ "ARGHigCavePads": {
+  "model": "Argonia\\Highwater\\ARGHigCavePads.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1841,
+   -616,
+   -4,
+   1636,
+   818,
+   36
+  ]
+ },
+ "ARGHigCaveLine": {
+  "model": "Argonia\\Highwater\\ARGHigCaveLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1991,
+   -254,
+   164,
+   -1985,
+   -250,
+   837
+  ]
+ },
+ "ARGHigCradle": {
+  "model": "Argonia\\Highwater\\ARGHigCradle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -23,
+   -2,
+   35,
+   23,
+   26
+  ]
+ },
+ "ARGHigFloats": {
+  "model": "Argonia\\Highwater\\ARGHigFloats.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -81,
+   0,
+   148,
+   108,
+   12
+  ]
+ },
+ "ARGHigFloatHouse": {
+  "model": "Argonia\\Highwater\\ARGHigFloatHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -378,
+   -215,
+   -14,
+   309,
+   596,
+   270
   ]
  }
 }

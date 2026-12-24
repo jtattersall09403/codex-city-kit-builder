@@ -19,6 +19,11 @@ KNOT = (LONG+1.15, -1.7)
 POST, RIDGE, EAVE = 1.98, 3.55, 2.05
 
 
+def fibre_rows():
+    from sheets import fibre
+    return fibre.rows()
+
+
 def on(p):
     import plan
     x, y, z, a = plan.BOAT

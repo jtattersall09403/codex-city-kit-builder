@@ -180,3 +180,19 @@ def inside():
     f = unit((way[1]-way[0])*(1, 1, 0))
     D.solid(c-f*.15, (.25, 2.6, 2.6), math.atan2(f[1], f[0]))
     return M, D, way
+
+
+def far():
+    """The mouth and the shell for the far model: the same winding, eight sides."""
+    M = mesh.Mesh()
+    way, k = spiral(3)
+    r = MOUTH*np.interp(k, [0, .12, 1.], [1., .90, .80])
+    Q, _ = rings(way+Z*(FLAT*r)[:, None], r, 8, .045, seed=3)
+    lay(M, Q, 1., True)
+    way2, k2 = spiral(10, 0., 2.9)
+    r2 = MOUTH*np.interp(k2, [0, .12, 1., 2.9], [1.06, .98, .92, .22])
+    up = np.interp(k2, [0, 1., 2.9], [0., .35, 1.75])
+    O, _ = rings(way2+Z*(FLAT*r2+up)[:, None], r2, 8, .055, flat=0, off=.20, seed=4, squash=1.)
+    O[..., 2] = np.maximum(O[..., 2], (way2[:, 2]+up-1.3)[:, None])
+    lay(M, O, 1., False)
+    return M

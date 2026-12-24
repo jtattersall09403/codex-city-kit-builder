@@ -1,0 +1,83 @@
+{
+ "shell": "ReedLeaf",
+ "title": "The reed leaf",
+ "outdoors": true,
+ "about": "cut reed, tied and put by for mending the mats",
+ "world": [
+  -112000.0,
+  166185.0,
+  448.0
+ ],
+ "turn": 0,
+ "operator": "Dee-kai",
+ "arrival": [
+  54.002,
+  -16.738,
+  0.0,
+  2.1817
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    54.002,
+    -16.738,
+    0.0,
+    2.1817
+   ],
+   "arrival": [
+    54.002,
+    -16.738,
+    0.0,
+    2.1817
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "seat",
+   "id": "heap",
+   "position": [
+    52.2,
+    -18.0,
+    0.0,
+    2.1817
+   ],
+   "extent": [
+    2.0,
+    1.5,
+    0.7
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    49.267,
+    -21.056,
+    0.0
+   ],
+   "hi": [
+    55.133,
+    -14.944,
+    3.0
+   ],
+   "floor": 18.2,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

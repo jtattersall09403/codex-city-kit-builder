@@ -1,0 +1,10 @@
+{"room": "RampFoot", "kind": "works", "about": "where the catch is gutted, on the ground, at the foot of the leaning leaf", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "stone-top", "role": "goods", "put": {"on": "stone"}, "goods": "kitchen", "owner": "Dee-kai", "amount": "few", "why": "a knife and two fish, one of them open"},
+  {"id": "catch", "piece": "fish basket", "role": "store", "put": {"at": "stone", "side": "left", "gap": 0.18}, "user": "Dee-kai", "why": "what the night lines brought", "pose": [-37.314, 2.173, 0.0, 3.351], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "leavings", "piece": "deep basket", "role": "store", "put": {"at": "stone", "side": "right", "gap": 0.15}, "user": "Dee-kai", "why": "heads and guts: he carries them to the pool's far end, away from the house", "pose": [-39.67, 1.673, 0.0, 3.351], "form": "ware:DeepBasket"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "catch", "side": "back", "gap": 0.12}, "user": "Dee-kai", "why": "to wash the stone", "pose": [-37.154, 1.419, 0.0, 3.351], "form": "ware:StoreJar"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "water", "side": "back", "gap": 0.1}, "user": "Dee-kai", "why": "salt", "pose": [-37.032, 0.845, 0.0, 3.351], "form": "ware:TiedSack"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "stone", "side": "back", "gap": 0.35}, "user": "Dee-kai", "why": "he does not hold his breath, and sits", "pose": [-38.393, 0.928, 0.0, 0.2094], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

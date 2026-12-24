@@ -1,0 +1,536 @@
+{
+ "spaces": [
+  {
+   "id": "Flower",
+   "name": "The flower",
+   "use": "yard",
+   "for": "the wardens' home in the dried flower: three mats round its heart, clothes on the stamens, one lamp that shows through the petals",
+   "holder": "Zee-nassa",
+   "ground": 455.0,
+   "outline": [
+    [
+     -115770.4,
+     164682.6
+    ],
+    [
+     -115257.6,
+     164682.6
+    ],
+    [
+     -115257.6,
+     165195.4
+    ],
+    [
+     -115770.4,
+     165195.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -115326.3,
+      165096.5,
+      455.0
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -115326.3,
+       165096.5,
+       455.0
+      ],
+      [
+       -115514.0,
+       164939.0,
+       455.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -115245.9,
+      165164.0,
+      570.0
+     ],
+     "target": [
+      -115514.0,
+      164939.0,
+      515.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FirstLeaf",
+   "name": "The first leaf",
+   "use": "yard",
+   "for": "the wardens' fire, their smoke rack and the rim where Nur-daro fishes",
+   "holder": "the wardens",
+   "ground": 448.0,
+   "outline": [
+    [
+     -115171.0,
+     164484.0
+    ],
+    [
+     -114695.0,
+     164484.0
+    ],
+    [
+     -114695.0,
+     164988.0
+    ],
+    [
+     -115171.0,
+     164988.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -115038.0,
+      165058.0,
+      448.0
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -115038.0,
+       165058.0,
+       448.0
+      ],
+      [
+       -114933.0,
+       164736.0,
+       448.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -115038.0,
+      165128.0,
+      563.0
+     ],
+     "target": [
+      -114933.0,
+      164736.0,
+      508.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RampFoot",
+   "name": "The foot of the ramp",
+   "use": "yard",
+   "for": "where the catch is gutted, on the ground, at the foot of the leaning leaf",
+   "holder": "Dee-kai",
+   "ground": 83.3,
+   "outline": [
+    [
+     -114914.9,
+     166115.8
+    ],
+    [
+     -114489.1,
+     166115.8
+    ],
+    [
+     -114489.1,
+     166520.2
+    ],
+    [
+     -114914.9,
+     166520.2
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -114788.4,
+      166085.0,
+      83.3
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -114788.4,
+       166085.0,
+       83.3
+      ],
+      [
+       -114702.0,
+       166318.0,
+       83.3
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -114777.8,
+      166001.3,
+      198.3
+     ],
+     "target": [
+      -114702.0,
+      166318.0,
+      143.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BoatLeaf",
+   "name": "The boat",
+   "use": "yard",
+   "for": "a boat moored on a leaf, dry, with a tilt over its stern: nobody has asked for it back",
+   "holder": "the player",
+   "ground": 448.0,
+   "outline": [
+    [
+     -113801.1,
+     164753.9
+    ],
+    [
+     -112956.9,
+     164753.9
+    ],
+    [
+     -112956.9,
+     165404.1
+    ],
+    [
+     -113801.1,
+     165404.1
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -113784.5,
+      165236.1,
+      448.0
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -113784.5,
+       165236.1,
+       448.0
+      ],
+      [
+       -113379.0,
+       165079.0,
+       448.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -113889.1,
+      165256.8,
+      563.0
+     ],
+     "target": [
+      -113379.0,
+      165079.0,
+      508.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NetLeaf",
+   "name": "The net's leaf",
+   "use": "yard",
+   "for": "a net drying over a leaf, beside the frogs' pond",
+   "holder": "Nur-daro",
+   "ground": 448.0,
+   "outline": [
+    [
+     -109402.9,
+     165574.1
+    ],
+    [
+     -108913.1,
+     165574.1
+    ],
+    [
+     -108913.1,
+     166011.9
+    ],
+    [
+     -109402.9,
+     166011.9
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -109256.6,
+      165607.6,
+      448.0
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -109256.6,
+       165607.6,
+       448.0
+      ],
+      [
+       -109158.0,
+       165793.0,
+       448.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -109289.5,
+      165545.8,
+      563.0
+     ],
+     "target": [
+      -109158.0,
+      165793.0,
+      508.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ReedLeaf",
+   "name": "The reed leaf",
+   "use": "yard",
+   "for": "cut reed, tied and put by for mending the mats",
+   "holder": "Dee-kai",
+   "ground": 448.0,
+   "outline": [
+    [
+     -108551.3,
+     164711.1
+    ],
+    [
+     -108140.7,
+     164711.1
+    ],
+    [
+     -108140.7,
+     165138.9
+    ],
+    [
+     -108551.3,
+     165138.9
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -108219.9,
+      165013.3,
+      448.0
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -108219.9,
+       165013.3,
+       448.0
+      ],
+      [
+       -108346.0,
+       164925.0,
+       448.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -108151.0,
+      165061.5,
+      563.0
+     ],
+     "target": [
+      -108346.0,
+      164925.0,
+      508.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HoleMouth",
+   "name": "The mouth of the hole",
+   "use": "yard",
+   "for": "the snail-wound mouth in the bank, and the stake that a basket's line is tied to",
+   "holder": "Zee-nassa",
+   "ground": 172.7,
+   "outline": [
+    [
+     -111335.0,
+     166748.5
+    ],
+    [
+     -110999.0,
+     166748.5
+    ],
+    [
+     -110999.0,
+     166972.5
+    ],
+    [
+     -111335.0,
+     166972.5
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -111083.0,
+      166748.5,
+      172.7
+     ],
+     "from": "the leaf",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -111083.0,
+       166748.5,
+       172.7
+      ],
+      [
+       -111167.0,
+       166860.5,
+       172.7
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -111069.0,
+      166636.5,
+      287.7
+     ],
+     "target": [
+      -111167.0,
+      166860.5,
+      232.7
+     ]
+    }
+   ]
+  }
+ ]
+}

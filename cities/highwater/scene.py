@@ -1,5 +1,6 @@
 """What look.py draws: every piece where it stands, the ground, the pool and the rain ponds. Held pieces are not drawn: no stand-in is ever in a picture."""
 import math
+import os
 
 import numpy as np
 
@@ -11,6 +12,9 @@ from stock import mesh
 
 def make():
     P = {k: m.merged() for k, m in models.pieces().items()}
+    if os.environ.get("FAR"):       # as the game shows it from other cells
+        import far
+        P.update({k: m.merged() for k, m in far.pieces().items()})
     R = [(k, x, y, a, z, 1.) for k, x, y, a, z, _ in plan.site()]
     P = {k: v for k, v in P.items() if k in {r[0] for r in R}}
     T = plan.land()

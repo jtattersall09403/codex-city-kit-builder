@@ -1,0 +1,63 @@
+[
+ {
+  "id": "highwater/Flower/lamp",
+  "kind": "lantern",
+  "at": [
+   -115527.4,
+   164927.7,
+   647.5
+  ],
+  "light": true,
+  "shadow": true,
+  "fixture": "held: the hanging lantern"
+ },
+ {
+  "kind": "cook",
+  "at": [
+   -114912.0,
+   164827.0,
+   459.9
+  ],
+  "width": 0.7,
+  "light": true,
+  "fixture": "ARGHigFireside",
+  "id": "highwater/FirstLeaf/fireside-0"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   -114933.0,
+   164603.0,
+   457.1
+  ],
+  "width": 0.5,
+  "light": false,
+  "why": "a smoulder under wet leaves, and the cook fire is three metres away",
+  "fixture": "ARGHigSmokeRack",
+  "id": "highwater/FirstLeaf/smokerack-0"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   -114933.0,
+   164603.0,
+   490.0
+  ],
+  "width": 0.4,
+  "light": false,
+  "why": "smoke",
+  "fixture": "ARGHigSmokeRack",
+  "id": "highwater/FirstLeaf/smokerack-1"
+ },
+ {
+  "id": "highwater/BoatLeaf/lantern",
+  "kind": "lantern",
+  "at": [
+   -113450.9,
+   165063.7,
+   645.4
+  ],
+  "light": true,
+  "fixture": "held: the hanging lantern"
+ }
+]
