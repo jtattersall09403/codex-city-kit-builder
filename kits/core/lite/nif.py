@@ -18,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
+try: from . import cost
+except ImportError: import cost
 
 U = 70.                          # game units a metre
 HK = 70/69.99125                 # Havok units a metre: one Havok unit is 69.99125 game units
@@ -74,7 +76,8 @@ def write(models, folder, looks, jobs=4):
     """Writes every model; returns {file stem: counts}. Several writers run side by side."""
     models = list(models)
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
-    R = [pack(q, folder, looks) for q in models]; send([r[0] for r in R], jobs); return {Path(q['path']).stem: r[1] for q, r in zip(models, R)}
+    R = [pack(q, folder, looks) for q in models]; send([r[0] for r in R], jobs)
+    out = {Path(q['path']).stem: r[1] for q, r in zip(models, R)}; cost.note(models, out, looks); return out
 
 
 def send(blobs, jobs=4):

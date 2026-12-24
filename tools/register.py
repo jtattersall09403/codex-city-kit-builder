@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / 'kits/register.json'
-KINDS = dict(family='Families of buildings', city='Cities', furnishing='Furnishing and dressing', roads='Roads and bridges')
+KINDS = dict(family='Families of buildings', city='Cities', furnishing='Furnishing and dressing', roads='Roads and bridges', rocks='Rocks and cliffs')
 STATES = ('planned', 'in work', 'exported', 'taken in', 'in game', 'retired')
 NEED = ('id', 'name', 'kind', 'state', 'look', 'by', 'updated')
 
@@ -220,7 +220,11 @@ def faults(kits, seen):
         if k.get('kind') not in KINDS or k.get('state') not in STATES:
             out.append(('row', f"{k['id']}: kind is one of {', '.join(KINDS)}; state is one of {', '.join(STATES)}"))
         out += [('row', f"{k['id']}: family {f} has no row") for f in k.get('family', []) if f not in by]
-        if k.get('state') not in ('planned', 'retired') and not k.get('own'):
+        if k.get('kind') == 'rocks':                            # everyone's to take, so it says what there is and how
+            out += [('row', f"{k['id']}: `{n}` is empty") for n in ('pieces', 'picture', 'take', 'models', 'places') if not k.get(n)]
+            if k.get('picture') and not (ROOT / 'docs' / k['picture']).is_file():
+                out.append(('row', f"{k['id']}: no picture at docs/{k['picture']}"))
+        elif k.get('state') not in ('planned', 'retired') and not k.get('own'):
             out.append(('e', f"{k['id']} is {k['state']} and does not say what is its own"))
         if k.get('state') in ('exported', 'taken in', 'in game') and not k.get('cost'):
             out.append(('row', f"{k['id']} is {k['state']} and has no measured cost"))
@@ -284,6 +288,11 @@ def page(kits, seen):
         rows = [k for k in kits if k['kind'] == kind]
         if not rows:
             continue
+        if kind == 'rocks':
+            o += [f'## {title}', '', 'Any place may use these. Look here first. Make a new one only where none looks right for the country, by Skyrim\'s methods (`kits/core/lite/rock.py` sculpts one in a second), and add its row the same day.', '',
+                  '| Kit | Look | Pieces | Cost, measured | Used by | How to take it |', '| --- | --- | --- | --- | --- | --- |']
+            o += [f"| ![{k['name']}]({k['picture']})<br>**{k['name']}** | {k['look']} | {k['pieces']} | {k['cost']} | {', '.join(k['places'])} | {k['take']} |" for k in rows] + ['']
+            continue
         o += [f'## {title}', '', '| Kit | Look | State | Places | Cost, measured |' if kind != 'family' else '| Kit | Look | State | Places | Its own |', '| --- | --- | --- | --- | --- |']
         for k in rows:
             pic = f"![{k['name']}]({k['picture']})<br>" if k.get('picture') else ''
@@ -317,13 +326,15 @@ def save(kits, file=FILE):
 
 
 def rows(kit):
-    """The faults of fire and of plants in a kit's export, where this checkout has one (kits/core/lite/fire.py and plants.py)."""
+    """The faults of fire, plants and cost in a kit's export, where this checkout has one (kits/core/lite/fire.py, plants.py, cost.py)."""
     sys.path.insert(0, str(ROOT / 'kits/core'))
-    from lite import fire, plants
+    from lite import cost, fire, plants
     out = []
     for d in sorted({'/'.join(f.split('/')[:2]) for f in kit.get('folders', []) if f.startswith('cities/')}):
         for what, by in (('fire', fire), ('plant', plants)):
             out += [(what, f"{kit['id']}: {space}: {b}") for space, bad in by.export(ROOT / d / 'draft') if (space == 'outside') == ('interior' not in kit['id']) for b in bad]
+        if 'interior' not in kit['id'] and (ROOT / d / 'draft/cost.json').exists():
+            out += [('cost', f"{kit['id']}: {b}") for b in cost.faults(d.split('/')[1], ROOT / d / 'draft')]
     return out
 
 

@@ -1,5 +1,5 @@
 {
- "about": "Every kit, one row each. Read and written by tools/register.py; docs/kits.md is made from it. `owed` lists old copies of shared code that a kit has still to convert: a copy that is not listed fails the check.",
+ "about": "Every kit, one row each. Read and written by tools/register.py; docs/kits.md is made from it. `owed` lists old copies of shared code that a kit has still to convert: a copy that is not listed fails the check. `models` says which game models are the kit's: the namespace, a colon and the start of the name; the longest match owns a model.",
  "kits": [
   {
    "id": "imperial-frontier",
@@ -784,13 +784,22 @@
     "gideon"
    ],
    "picture": "images/kits/gideon.jpg",
-   "cost": "63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way",
+   "cost": "in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks",
    "own": [
     "its cranes and boats",
     "the carved lotus arch and water spouts of the castle gate",
     "the arena",
     "the East Bridge",
     "its 21 sign emblems and banners"
+   ],
+   "models": [
+    "gideon:"
+   ],
+   "owed": [
+    {
+     "what": "shade",
+     "file": "cities/gideon/interior/see.py"
+    }
    ]
   },
   {
@@ -871,7 +880,7 @@
    ],
    "picture": "images/kits/tsonac.jpg",
    "session": "cloud session, pull request 3",
-   "cost": "279,948 triangles, 581 draws, 25 texture files of 58.8 MB, all in one square of 25 cells",
+   "cost": "in the game, with its rooms' dressing outdoors: 585,860 triangles, 137 shapes in the heaviest 25 cells, limit 700,000",
    "own": [
     "the wave and glyph carving",
     "the twelve carved months",
@@ -898,6 +907,15 @@
      "what": "viewer",
      "file": "cities/tsonac/exterior/ts_render.py",
      "why": "written before the shared one; to convert when next touched"
+    }
+   ],
+   "models": [
+    "tsonac:ARGTso"
+   ],
+   "borrows": [
+    {
+     "file": "cities/gideon/interior/furnish.py",
+     "why": "the one furnishing check; it still sits in the city folder it began in"
     }
    ]
   },
@@ -938,6 +956,9 @@
      "file": "kits/core/roomcell/look.py",
      "why": "written before the shared one; to convert when next touched"
     }
+   ],
+   "models": [
+    "tsonac:ARGTsoIn"
    ]
   },
   {
@@ -975,7 +996,16 @@
     "the Saltrice Queen",
     "the hall of dark carved stone on the quay"
    ],
-   "owed": []
+   "owed": [],
+   "models": [
+    "thorn:"
+   ],
+   "borrows": [
+    {
+     "file": "cities/gideon/interior/furnish.py",
+     "why": "the one furnishing check; it still sits in the city folder it began in"
+    }
+   ]
   },
   {
    "kind": "city",
@@ -1005,6 +1035,15 @@
     "the fretwork screens",
     "the bronze lamps",
     "the house signs"
+   ],
+   "models": [
+    "thorn:ARGThoIn"
+   ],
+   "borrows": [
+    {
+     "file": "cities/gideon/interior/furnish.py",
+     "why": "the one furnishing check; it still sits in the city folder it began in"
+    }
    ]
   },
   {
@@ -1050,7 +1089,10 @@
    "own": [
     "its turned legs and hooped barrels, in the houses’ own oak"
    ],
-   "picture": "images/kits/ware.jpg"
+   "picture": "images/kits/ware.jpg",
+   "models": [
+    "townware:"
+   ]
   },
   {
    "id": "outdoor-dressing",
@@ -1111,6 +1153,221 @@
    "own": [
     "the maker of each road shows in how it is made"
    ]
+  },
+  {
+   "id": "ysan",
+   "name": "Ysan",
+   "kind": "city",
+   "state": "in work",
+   "look": "A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him",
+   "family": [
+    "xanmeer-stone"
+   ],
+   "branch": "build/ysan",
+   "folders": [
+    "cities/ysan"
+   ],
+   "places": [
+    "ysan"
+   ],
+   "models": [
+    "tsonac:ARGYsa",
+    "ysan:ARGYsa"
+   ],
+   "own": [
+    "the giant, his head and his hand"
+   ],
+   "by": "Ysan cloud sessions, pull requests 10 and 11",
+   "repo": "kits",
+   "updated": "2026-12-24",
+   "held": [
+    "every Hist tree: a stand-in here, the held tree in the mod",
+    "every loose thing a player can take"
+   ],
+   "borrows": [
+    {
+     "file": "cities/gideon/interior/furnish.py",
+     "why": "the one furnishing check; it still sits in the city folder it began in"
+    }
+   ]
+  },
+  {
+   "id": "highwater",
+   "name": "Highwater",
+   "kind": "city",
+   "state": "in work",
+   "look": "A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower",
+   "family": [],
+   "branch": "build/highwater",
+   "folders": [
+    "cities/highwater"
+   ],
+   "places": [
+    "outpost-m11-m63"
+   ],
+   "models": [
+    "highwater:"
+   ],
+   "own": [
+    "the leaves in the air and the flower"
+   ],
+   "by": "Highwater cloud session, pull request 12",
+   "repo": "kits",
+   "updated": "2026-12-24",
+   "held": [
+    "every Hist tree: a stand-in here, the held tree in the mod",
+    "every loose thing a player can take"
+   ],
+   "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
+  },
+  {
+   "id": "teel-fen",
+   "name": "Teel-Fen",
+   "kind": "city",
+   "state": "in work",
+   "look": "A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water",
+   "family": [
+    "root-and-sap"
+   ],
+   "branch": "build/teel-fen",
+   "folders": [
+    "cities/teel-fen"
+   ],
+   "places": [
+    "outpost-m13-m65"
+   ],
+   "models": [
+    "teelfen:"
+   ],
+   "own": [
+    "the figures, the egg and the beast"
+   ],
+   "by": "Teel-Fen cloud session, pull request 13",
+   "repo": "kits",
+   "updated": "2026-12-24",
+   "held": [
+    "every Hist tree: a stand-in here, the held tree in the mod",
+    "every loose thing a player can take"
+   ],
+   "borrows": [
+    {
+     "file": "cities/gideon/interior/furnish.py",
+     "why": "the one furnishing check; it still sits in the city folder it began in"
+    }
+   ]
+  },
+  {
+   "id": "tsonac-rocks",
+   "name": "Tsonac river and hill rock",
+   "kind": "rocks",
+   "state": "taken in",
+   "look": "Grey-brown bedded stone with split joints and moss on every top: rounded boulders for a river bank, ledged crags for a hill, one face sawn in steps by quarrymen",
+   "picture": "images/kits/tsonac-rocks.jpg",
+   "repo": "kits",
+   "branch": "build/tsonac-exterior",
+   "commit": "92c1af75",
+   "folders": [
+    "cities/tsonac/exterior/ts_rocks.py"
+   ],
+   "first_place": "tsonac",
+   "places": [
+    "tsonac"
+   ],
+   "models": [
+    "tsonac:ARGTsoRock",
+    "tsonac:ARGTsoInCrag"
+   ],
+   "pieces": "10 outside: cobble, three boulders, split block, ledge, two crags, a face 10 m wide and 6.7 m high, a quarried face; and 5 wall panels of cut rock for a room, 64 to 256 units wide",
+   "cost": "258 to 1,500 triangles a rock, one shape each; 64 to 250 a wall panel; one sheet of 2,048 (rock.dds and rock_n.dds, 8.4 MB)",
+   "take": "In the game now: place the pieces by their ids in skyrim-argonia (`python -m tools.newworld.place_designs register tsonac-rocks` lists them). In a kit: the ten shapes are ten lines of ts_rocks.py. For another country's rock call `carve` in kits/core/lite/rock.py with its own wear, beds, joints and moss, and `rock` in kits/core/sheets/stone.py for its sheet.",
+   "by": "Tsonac exterior cloud session",
+   "updated": "2026-12-24",
+   "borrows": [
+    {
+     "file": "kits/core/lean.py",
+     "why": "the ten shapes are built in the city's own export; the shared sculptor is kits/core/lite/rock.py"
+    }
+   ]
+  },
+  {
+   "id": "posed-bodies",
+   "name": "Posed bodies",
+   "kind": "furnishing",
+   "state": "in work",
+   "look": "The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one",
+   "family": [],
+   "repo": "mod",
+   "branch": "",
+   "folders": [],
+   "places": [
+    "outpost-m13-m65"
+   ],
+   "models": [
+    "bodies:"
+   ],
+   "own": [
+    "each pose, made for its one story"
+   ],
+   "by": "Teel-Fen place agent",
+   "updated": "2026-12-24",
+   "held": [
+    "the body and the clothes"
+   ]
+  },
+  {
+   "id": "fort-thornmoth",
+   "name": "Fort Thornmoth",
+   "kind": "city",
+   "state": "planned",
+   "look": "A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it",
+   "family": [
+    "imperial-frontier"
+   ],
+   "branch": "build/fort-thornmoth",
+   "folders": [
+    "cities/fort-thornmoth"
+   ],
+   "places": [
+    "fort-thornmoth"
+   ],
+   "models": [
+    "thornmoth:ARGFtm"
+   ],
+   "own": [
+    "the bluff, the tiled wall stone, the four towers and the river stair"
+   ],
+   "held": [
+    "every Hist tree",
+    "every loose thing a player can take"
+   ],
+   "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
+   "repo": "kits",
+   "updated": "2026-12-24"
+  },
+  {
+   "id": "dressing",
+   "name": "The pieces rooms and streets still lack",
+   "kind": "furnishing",
+   "state": "planned",
+   "look": "Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched",
+   "branch": "build/dressing",
+   "folders": [
+    "cities/dressing"
+   ],
+   "places": [],
+   "models": [
+    "dressing:ARGDre"
+   ],
+   "own": [
+    "its own shapes only; the made furniture of each city stays that city's"
+   ],
+   "held": [
+    "every Hist tree",
+    "every loose thing a player can take"
+   ],
+   "by": "Dressing cloud session (docs/briefs/dressing.md)",
+   "repo": "kits",
+   "updated": "2026-12-24"
   }
  ]
 }
