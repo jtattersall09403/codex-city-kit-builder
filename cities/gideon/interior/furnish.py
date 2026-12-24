@@ -241,6 +241,13 @@ class Fit:
 
     def write(self):
         self.spread()
+        for r in self.things:                          # a table with a drawer that opens has something in the drawer
+            if PIECES.get(r.get('piece'), {}).get('kind') == 'container' and not r.get('contents'):
+                r.update(role='container', owner=r.get('owner') or self.owner, lock=0, contents='household')
+        u = USES.get(self.name) or dict(gives='', on='')
+        for r in self.things if 'locked' in u['gives'] else ():         # what the table calls locked is locked
+            if r['id'] in u['on'].split('; ') and r.get('contents') and not r.get('lock'):
+                r['lock'] = 2
         shelf = {r['id'] for r in self.things if PIECES.get(r.get('piece'), {}).get('kind') == 'shelf'}
         for r in self.things:                          # a top has a few things laid loose, as Skyrim's have six to eight; only a shelf is packed
             if r['role'] == 'goods' and r['put'].get('on') in {q['id'] for q in self.things} - shelf and r['amount'] == 'full':
@@ -278,7 +285,7 @@ class Fit:
 USES = """
 Archive | Lucan Severinus | office | shop | 8-18 | buy or read books and copies of old deeds; a skill book on the stacks | intake-goods; east-shelves-bookcase-holds | he copies what the court files and knows old inscriptions; nobody else in the city sells books | he works here 8-18, not 9-17; gains a bookseller's stock
 BathInn | Junia Seeleesh | inn | inn | always | food and drink, a rented bed, a cooking pot; her locked takings | her-room-small-chest | place record: the inn's food, its bed and its pot |
-CoastHold | the Soulrest coaster | boat | boat | - | a locked crate somebody paid extra to hide; Soulrest cargo a thief can take | load-12 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard | the crate load-12 is a locked container
+CoastHold | the Soulrest coaster | boat | boat | - | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | load-13 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard | the chest load-13 is a locked container
 CouncilSeat | the council: Aurelia Hul-Keeth, Cassius Nerva | hall | hall | 8-18 | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | private-letters-fine-chest | place record: the Expert Speech trainer | Cassius is here 8-13 only
 Custody | Captain Arrius, Gaius Torquis, Seeka-Neth | jail | jail | always | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | evidence-stol-household-chest; evidence-plcn-household-chest | the city keeps written law and a watch |
 Dibellaseum | Calvia Ennodius, Ysolde Marrec | temple | temple | always | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | place record: the blessing, the spells and the trainer |
@@ -302,7 +309,7 @@ Home29 | Faustina Ree | home | shop | 14-18 | patched boots, cloaks and light ar
 Home30 | Gaxeel Ironhand | home | home | - | a Smithing skill book with his tools | river-things-household-chest | the city's smith, and a skill book belongs where its owner has the skill | one book
 Home31 | Lucan Severinus | home | home | - | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | his-own-desk-desk-holds | he walks out to copy that lintel; Dorianth has the strongroom chest | a note on his own desk
 Home32 | Captain Severus Arrius | home | office | 8-20 | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | bay-map-wall-map; report-table-square-table-holds | he rows down to South Watch himself when they grow bold | open 8-20; he hears reports 18-20; the floor above is his own
-Home33 | Hortensia Vel | home | home | - | the judge's private letters, in a locked drawer | private-letters-desk | the city's judge |
+Home33 | Hortensia Vel | home | home | - | the judge's private letters, in a locked chest of drawers | dressing-side-chest-of-drawers | the city's judge |
 Home34 | Neeta Kur | home | guest house | 13-20 | a pilgrim's bed to let; baskets of herbs for sale | dyed-reed-narrow-bed; herbs-to-sell-goods | she already sells to pilgrims at the Pilgrim court | Pilgrim court 7-12, here 13-20; lets one bed, cheaper than the baths
 Home35 | Hamid al-Tarik | home | trainer | 20-22 | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | net-loft-straw-post; bed-side-small-chest | a Redguard sellsword with practice blades and an empty loft | gains Journeyman training; Company house 8-19, here 20-22
 Home36 | Aurelia Hul-Keeth | home | home | - | the Speaker's family things, in a locked cabinet | family-cabinet-fine-chest | the richest household in the city |
@@ -336,7 +343,7 @@ RuctionHall | Drusus Faleria | fighting hall | fighting hall | 14-4 | a quest: t
 SaltHold | the Salt lighter | boat | boat | - | iron bars by the ladder, light enough to steal | iron | she carries salt and iron up the river | the bars can be picked up; taking them is theft
 Shopfloor | Titus Faenius | shop | shop | 8-20 | general goods for sale; his locked takings | behind-the-counter-small-chest | place record: the general trader |
 SmithyShop | Gaxeel Ironhand | shop | shop | 8-20 | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | place record: the smith and his four stations |
-Vesting | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player | - | the priestess hides people here until a boat takes them |
+Vesting | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | vestments-small-chest | the priestess hides people here until a boat takes them |
 """
 USES = {r[0]: dict(zip(('who', 'before', 'use', 'open', 'gives', 'on', 'because', 'follow'), r[1:])) for r in ([c.strip() for c in line.split('|')] for line in USES.strip().split('\n'))}
 
@@ -843,7 +850,7 @@ planned('Home18', "A spice broker's house, meant to be sat in. A buyer comes to 
         fire='sitting side', bench='bargaining table', back='pantry', table='dinner table', south='sample wall', east='scales and ledgers', north='spice jars', bed='bed side', head='clothes', landing='council papers', upsouth='writing side', upend='wine and gifts', upnorth='guest corner')
 planned('Home19', "The temple's singer in the old laundry. The stone wash trough is where she stands her flowers and her washing-up; upstairs a stool in the middle of a bare floor, because she practises there, with her costumes on the wall.", 'Ysolde Marrec', 'deep',
         fire='tea side', back='laundry leavings', table='eating table', south='wash trough', east='guest seats', north='borrowed books', bed='bed side', head='dressing side', landing='practice floor', upsouth='mending', upend='costumes', upnorth='instruments')
-planned('Home20', "She keeps the rootworm's pool and the deed to the Hist garden. The square room below is for riders waiting to leave, with red clay trodden in; the deed is in the cupboard, and the case papers have a table to themselves upstairs.", 'Heem-Tolu', 'yard',
+planned('Home20', "The rootworm's pool is in her care, and so is the deed to the Hist garden. The square room below is for riders waiting to leave, with red clay trodden in; the deed is in the cupboard, and the case papers have a table to themselves upstairs.", 'Heem-Tolu', 'yard',
         fire='cook side', bench='kitchen bench', back='clay-stained gear', table='riders\' table', south='cupboard side', east='waiting bench', north='riders\' baggage', bed='bed side', head='family things', landing='case papers', upsouth='garden seed', upend='spare beds')
 planned('Home21', "A baker. Flour, trough, oven peel and cooling racks take the ground floor in the order he uses them, so he can work it half asleep; he sleeps directly over the oven.", 'Pullus Deeh', 'deep',
         fire='oven side', bench='kneading bench', back='flour store', table='cooling racks', south='bread to go out', east='eating table', north='skewers and baskets', bed='bed side', head='own things', landing='clean aprons', upsouth='sacks up from the damp', upend='empty trays')
@@ -3404,27 +3411,46 @@ def worklog():
         out.append((at, name, '; '.join(want).replace('|', '/') or 'nothing', sha, state))
     out.sort()
     n = collections.Counter(q[4] for q in out)
+    mine = json.loads((ROOT / 'kits/core/furnish/made/gideon.json').read_text())
+    mine, where = mine.get('pieces', mine), collections.defaultdict(set)
+    for name in names:
+        for q in json.loads((HERE / 'rooms' / name / 'furnish.json').read_text())['things']:
+            where[q.get('piece')].add(name)
+    made = [(k, v['triangles'], v['form'].split(':')[-1], ', '.join(sorted(where[k])) if len(where[k]) < 7 else f'{len(where[k])} rooms', v['suits'], v['made'].get('tried', '-') if isinstance(v['made'], dict) else v['made']) for k, v in mine.items()]
+    backs = json.loads((HERE / 'backs.json').read_text()) if (HERE / 'backs.json').exists() else {}
     beds = [(q['id'], r[1]) for r in out if (HERE / 'rooms' / r[1] / 'furnish.json').exists() for q in json.loads((HERE / 'rooms' / r[1] / 'furnish.json').read_text())['things'] if q.get('role') == 'bed']
     text = ['# Gideon interiors: where each room stands', '', f"{n['handed over']} of {len(out)} rooms handed over, {len(out) - n['faults'] - n['empty']} without a fault. Furthest behind: {', '.join(q[1] for q in out[:3])}.", '',
-            'Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row. '
+            'Written by `furnish.py --worklog` from the rooms themselves. Every loose thing is a held one, asked for by a goods row; the furniture is held, or one of the made pieces listed below. '
             "A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.", '',
             '| For every room | How it stands |', '|---|---|',
             f'| Beds and seats that can be reached and got into | {len(beds)} beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |',
             '| Bedding | every bed used is a held piece that brings its own; nothing is laid on it |',
             f"| What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |",
-            '| Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |',
+            f'| Cost, by docs/cost.md | {len(made)} made models, {min(q[1] for q in made)} to {max(q[1] for q in made)} triangles, on six shared sheets, no bake but corner shade in the vertex colours; {sum(q[1] > 2500 for q in made)} are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |',
             '', '| Ruling we work to | How the rooms meet it |', '|---|---|',
             '| Every interior serves the player | all 61 rooms give something to do or take; the uses were changed for it |',
             '| A view is not a give | no row of the table counts a view or a trade only watched |',
-            '| Nobody new, no shell rebuilt | each new use belongs to a person who already lives or works there; furniture was added to five rooms, and goods were given a new purpose in ten more |',
+            '| Nobody new, no shell rebuilt | each new use belongs to a person who already lives or works there; made furniture now stands in 56 rooms |',
             '| Wares on show are what the trader sells | the table points to the goods row in each shop; the stock lists must match those rows |',
             '| Loose things are held ones | every loose thing a row asks for is on the held list; none is made |',
             '| Placed by the real shapes, in one run | each thing stands by a wall, a corner or another thing, and is tested against the triangles of the room and of every other thing |',
             '| Ways stay clear | 1.0 m is left to every part of every room |',
-            '| A pot hangs over its own fire, and nothing burns aboard a boat | no fire or pot in the four boat rooms |',
+            '| A pot hangs over its own fire, and nothing burns aboard a boat | short of it for an hour: two lanterns were hung in the boats and are out again; no fire, pot or lantern in the four boat rooms |',
+            '| Every interior serves the player, and a give is used | **was short:** nine rooms promised something locked whose chest had no lock, or no chest that opens. Each has a locked container now, and the writer sets the lock from the table |',
+            '| Every chest opens | **was short:** seven tables with a drawer had nothing in it. Each has contents now, and the writer adds them |',
+            '| Made furniture with the same care | **was short:** no piece was made. The made ones are listed below, each cut with real joints and looked at close up; four generated studies were used, and none is in the repository |',
+            '| Loose things are never remodelled | met: nothing a player could take was made; a book, weights and candles on a made piece are fixed to it |',
+            '| Not one room like another | **was short:** small hanging stood in 46 rooms of 61, small rug in 41, chair in 39. The commonest now are the lamps (36 and 34), the peg shelf and the narrow bed (33 each), the small chest (32) and the tapestry (31); every other kind is in fewer than half |',
+            '| Every room dressed for its use | **was short:** the shops of one room had no counter, the offices no pigeonholes or high desk, the boats four kinds of thing. See the list below |',
+            '| A chair faces its table | met: a seat is placed by its table and turned to it; the new chairs took the same places |',
+            '| No fur on beds | the bed forms are held ones; the change of cover is made where the rooms are taken in |',
+            '| The simplest thing gives way | thirteen rows left for a made piece, among them no quest thing, no locked chest and nothing the table names |',
             "| Not under-furnished | no room has fewer pieces than the range measured in the game's own rooms for the same floor; the boat holds are over it, and more would close the way past the mast |",
             "| Locks by wealth | a door marked locked in the table takes its household's lock when the rooms are taken in |",
             '',
+            '| Made piece | Model | Triangles | Rooms | Made for | Held pieces tried first |', '|---|---|---|---|---|---|', *(f'| {q[0]} | `{q[2]}` | {q[1]} | {q[3]} | {q[4]} | {q[5]} |' for q in made), '',
+            f'Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): {len(backs)} rooms looked at, {sum(v[2] == 0 for v in backs.values())} have none. It looks at the built shells only, and these are the rest. The made furniture has its own check, `furniture.py --backs`, which finds only slivers at joints:', '',
+            '| Room | Faces | Square metres | Built of |', '|---|---|---|---|', *(f"| {k} | {v[2]} | {v[3]} | {', '.join(v[4])} |" for k, v in sorted(backs.items(), key=lambda q: -q[1][3]) if v[2]), '',
             "| Room | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|', *(f"| {n} | {t} | {USES[n]['gives']} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
     (ROOT / 'cities/gideon/progress/WORKLOG.md').write_text('\n'.join(text) + '\n')
     print(text[2])

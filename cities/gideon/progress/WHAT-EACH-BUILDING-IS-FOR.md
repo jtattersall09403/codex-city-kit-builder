@@ -15,7 +15,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 |---|---|---|---|---|---|---|---|
 | `Archive` | Lucan Severinus | office | **shop** | 8-18 | buy or read books and copies of old deeds; a skill book on the stacks | intake-goods; east-shelves-bookcase-holds | he copies what the court files and knows old inscriptions; nobody else in the city sells books |
 | `BathInn` | Junia Seeleesh | inn | inn | always | food and drink, a rented bed, a cooking pot; her locked takings | her-room-small-chest | place record: the inn's food, its bed and its pot |
-| `CoastHold` | the Soulrest coaster | boat | boat | locked, or a boat | a locked crate somebody paid extra to hide; Soulrest cargo a thief can take | load-12 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard |
+| `CoastHold` | the Soulrest coaster | boat | boat | locked, or a boat | a locked chest somebody paid extra to hide; Soulrest cargo a thief can take | load-13 | the pilot takes passengers to Soulrest on this boat, so a player is already aboard |
 | `CouncilSeat` | the council: Aurelia Hul-Keeth, Cassius Nerva | hall | hall | 8-18 | a trainer: Cassius Nerva, Speech; the Speaker's locked letters | private-letters-fine-chest | place record: the Expert Speech trainer |
 | `Custody` | Captain Arrius, Gaius Torquis, Seeka-Neth | jail | jail | always | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked | evidence-stol-household-chest; evidence-plcn-household-chest | the city keeps written law and a watch |
 | `Dibellaseum` | Calvia Ennodius, Ysolde Marrec | temple | temple | always | a blessing at the altar; Restoration and Illusion spells for sale; a trainer: Calvia Ennodius, Restoration | - | place record: the blessing, the spells and the trainer |
@@ -39,7 +39,7 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `Home30` | Gaxeel Ironhand | home | home | locked, or a boat | a Smithing skill book with his tools | river-things-household-chest | the city's smith, and a skill book belongs where its owner has the skill |
 | `Home31` | Lucan Severinus | home | home | locked, or a boat | a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan | his-own-desk-desk-holds | he walks out to copy that lintel; Dorianth has the strongroom chest |
 | `Home32` | Captain Severus Arrius | home | **office** | 8-20 | the watch's report room: a way on to the smugglers at Gideon South Watch, pinned on his map and written in the day's report | bay-map-wall-map; report-table-square-table-holds | he rows down to South Watch himself when they grow bold |
-| `Home33` | Hortensia Vel | home | home | locked, or a boat | the judge's private letters, in a locked drawer | private-letters-desk | the city's judge |
+| `Home33` | Hortensia Vel | home | home | locked, or a boat | the judge's private letters, in a locked chest of drawers | dressing-side-chest-of-drawers | the city's judge |
 | `Home34` | Neeta Kur | home | **guest house** | 13-20 | a pilgrim's bed to let; baskets of herbs for sale | dyed-reed-narrow-bed; herbs-to-sell-goods | she already sells to pilgrims at the Pilgrim court |
 | `Home35` | Hamid al-Tarik | home | **trainer** | 20-22 | a trainer: Hamid al-Tarik, One-handed, at the straw post in the net loft; his pay and a spare key to the Company's strongroom, locked | net-loft-straw-post; bed-side-small-chest | a Redguard sellsword with practice blades and an empty loft |
 | `Home36` | Aurelia Hul-Keeth | home | home | locked, or a boat | the Speaker's family things, in a locked cabinet | family-cabinet-fine-chest | the richest household in the city |
@@ -73,14 +73,14 @@ Written by `furnish.py --worklog` from the one table in `furnish.py`. The people
 | `SaltHold` | the Salt lighter | boat | boat | locked, or a boat | iron bars by the ladder, light enough to steal | iron | she carries salt and iron up the river |
 | `Shopfloor` | Titus Faenius | shop | shop | 8-20 | general goods for sale; his locked takings | behind-the-counter-small-chest | place record: the general trader |
 | `SmithyShop` | Gaxeel Ironhand | shop | shop | 8-20 | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | place record: the smith and his four stations |
-| `Vesting` | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player | - | the priestess hides people here until a boat takes them |
+| `Vesting` | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | vestments-small-chest | the priestess hides people here until a boat takes them |
 
 ## What the people and stock records follow
 
 | Room | Change |
 |---|---|
 | `Archive` | he works here 8-18, not 9-17; gains a bookseller's stock |
-| `CoastHold` | the crate load-12 is a locked container |
+| `CoastHold` | the chest load-13 is a locked container |
 | `CouncilSeat` | Cassius is here 8-13 only |
 | `Home14` | the carters' store, open while she is at the gate; a note on the map |
 | `Home15` | temple door 8-13, here 14-18; gains a small stock |
