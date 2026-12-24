@@ -19,7 +19,11 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path):
     run('add', '--picture', 'g/b.jpg', '--eye', '1270,0,2', '--look', '1285,0,2', '--origin', '0,0'); run('add', '--picture', 'g/c.jpg', '--room', 'Cellar')
     run('read', 'a.jpg', 'good'); run('read', 'c.jpg', 'good'); run('read', 'b.jpg', 'basic', 'the fort wall is one flat colour')
     assert H.faults(tmp_path) == ['g/b.jpg: basic: the fort wall is one flat colour']
-    run('cured', 'b.jpg', 'its stone has joints'); assert not run('check')
+    run('cured', 'b.jpg', 'its stone has joints', '--picture', 'g/b2.jpg'); assert H.faults(tmp_path) == ['g/b2.jpg: no stranger has read it']
+    run('read', 'b2.jpg', 'basic', 'the joints are drawn on'); assert not run('check')             # two in three read as good, and it was cured once
+    run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 2
+    run('cured', 'c.jpg', 'set down', '--picture', 'g/c2.jpg'); run('read', 'c2.jpg', 'basic', 'bare walls')
+    assert H.faults(tmp_path)[0].startswith('1 of 3 pictures read as good, and 2 are needed')
 
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
@@ -30,5 +34,5 @@ def test_the_session_reads_its_own_pictures(tmp_path, capsys):
     assert 'inn.jpg: inn' in said and '25% (14%)' in said and 'hard to light' not in said
     (tmp_path / 'r.txt').write_text('Here:\n{"picture": "inn.jpg", "read": "basic", "says": "An inn. The bar is a plain box."}\n')
     run('rows', str(tmp_path / 'r.txt'))
-    assert H.faults(tmp_path) == ['g/inn.jpg: basic: An inn. The bar is a plain box.']
-    run('cured', 'inn.jpg', 'made again'); assert not run('check')
+    assert H.faults(tmp_path)[0] == 'g/inn.jpg: basic: An inn. The bar is a plain box.'
+    run('meant', 'inn.jpg', 'the bar is a stand-in for the held one'); assert not run('check')
