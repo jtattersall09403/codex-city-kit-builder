@@ -39,10 +39,10 @@
 {"use":"left cell","at":[-1.5,1.8,0.0],"size":[1.6,1.5]},
 {"use":"right cell","at":[2.9,1.9,0.0],"size":[1.6,1.4]},
 {"use":"search","at":[0.0,-1.7,0.0],"size":[1.4,1.2]},
-{"use":"inspection","at":[1.4,0.1,0.0],"size":[2.6,0.8]},
-{"use":"Gaius's bunk","at":[0.2,-1.9,3.4],"size":[2.4,1.5]},
-{"use":"Seeka-Neth's bunk","at":[0.2,1.9,3.4],"size":[2.4,1.5]},
-{"use":"shared table","at":[-0.5,0.0,3.4],"size":[1.8,1.6]},
-{"use":"weapon rack","at":[-1.8,-2.2,3.4],"size":[1.4,1.0]},
-{"use":"stolen goods","at":[3.2,-1.6,3.4],"size":[1.6,1.6]},
-{"use":"prisoners' things","at":[3.2,1.6,3.4],"size":[1.6,1.6]}],"serves":["room-custody"],"walls":[]}
+{"use":"inspection","at":[0.8,0.1,0.0],"size":[2.6,0.8]},
+{"use":"Gaius's bunk","at":[0.2,-2.1,3.4],"size":[2.4,1.5]},
+{"use":"Seeka-Neth's bunk","at":[-0.2,2.2,3.4],"size":[2.4,1.5]},
+{"use":"shared table","at":[-0.6,-1.5,3.4],"size":[1.8,1.6]},
+{"use":"weapon rack","at":[-2.2,-2.5,3.4],"size":[1.4,1.0]},
+{"use":"stolen goods","at":[3.7,-2.1,3.4],"size":[1.6,1.6]},
+{"use":"prisoners' things","at":[3.9,2.4,3.4],"size":[1.6,1.6]}],"serves":["room-custody"],"walls":[]}

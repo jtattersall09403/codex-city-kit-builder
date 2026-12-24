@@ -603,7 +603,10 @@ class Room:
             raise Unput('`faces` is n, e, s or w')
         a = facing(piece['front'], SIDE[s])
         m = turned(piece['middle'], a)
-        return [*(c[:2] - m), q[0][2], a], None
+        by = np.array(w.get('by', (0, 0)), float)              # a step to the east and north of it, for a table a way must pass
+        if np.abs(by).max() > 1:
+            raise Unput('`by` is a step of 1 m at most')
+        return [*(c[:2] + by - m), q[0][2], a], None
 
 
 def needs(row):
