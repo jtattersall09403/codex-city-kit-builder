@@ -16,17 +16,31 @@ Gideon was walked in the game at the same spots before and after its streets wer
 | Blackwood Way, night | 5,354, 25.8 M, 34 | 372, 2.6 M, 34 |
 | South spot, back turned to the city | 162, 0.5 M, 25 | not walked again |
 
-- Measured: draws and triangles were the limit by day. Together they cost up to 46 ms.
-- Measured: 25 ms is spent with the city behind you, so the city now adds 2 to 11 ms. The view with the fewest draws and triangles is not the fastest one, so neither explains what is left.
-- Measured: at night the cut saved nothing. A joined block is touched by 8 lamps on average, where a single piece was touched by 2, and 48 in 100 of the block shapes are touched by more than 4. Gideon has 109 lights. A walled Skyrim city has 24 to 29 in its heaviest square.
-- Reasoning, not measured: by day each piece is drawn again for the sun's shadow, which is why joining helped by day and not at night. What is left is the lamps, the plants with see-through leaves, the people and the world itself. Texture memory (576 MB) is unlikely to be the limit.
+- Measured: after the cut the graphics card was 41 to 56 in 100 busy in every street, so it is not the limit there. A draw costs up to 3.6 ms a thousand, a triangle up to 0.85 ms a million. **Draws, materials and lamps are what to save. Triangles that show are cheap.**
+- Measured: 25 ms is spent with the city behind you, so the city now adds 2 to 11 ms.
+- Measured: at night the cut saved nothing. A joined block is touched by 8 lamps on average, where a single piece was touched by 2, and 48 in 100 of the block shapes are touched by more than 4.
+- Measured: Skyrim's five walled cities have 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures and 20 to 34 lights in their heaviest view, with everything in it, and no lamp outdoors that casts a shadow.
+
+## The budget
+
+For any view a walker can stand in. It is set from the figures above for 30 frames a second at the worst slope measured, and will be set again when the game has been walked: merge `main` often.
+
+| In the heaviest view | Everything placed | Of that, your kit |
+|---|---|---|
+| Draws, once we have joined what stands close together | 2,000 | 1,000 |
+| Triangles | 1.5 M | 1.0 M |
+| Lit lamps | 35 | 35 |
+| Lamps outdoors that cast shadows | none | none |
+| Textures | 330, 2048 at most | 90 |
+
+**A small place has room to spare, and spends it on its looks.** A hamlet, a landing or a camp stands alone in its view: up to 250,000 triangles outside and 12 sheets of its own cost it less than a quarter of a millisecond. Its few great things (a giant, a flower, a house, a cave's walls) carry `big` and may take up to 40,000 each, as Skyrim's own largest buildings do. A smaller figure in an older brief gives way to this. A thing that reads as basic is never left so to save triangles.
 
 ## What you do while modelling
 
 | | Skyrim | Gideon now | Your rule |
 |---|---|---|---|
-| Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 0.7 M for the kit, never over 1.0 M |
-| Draws, the same | 2,778 to 3,477 | 914, kit alone | 2,000 for the kit before we join it |
+| Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 1.0 M for the kit |
+| Draws, the same | 2,778 to 3,477 | 914, kit alone | 2,000 for the kit before we join it, 1,000 after |
 | One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | 5,000 to 15,000; a landmark 40,000 |
 | One kit piece | 284 to 1,583 | 9,740 at the middle | 300 to 1,500, never over 6,000 |
 | Paving, for each m2 seen from above | 1.0 in Solitude, 3.3 in Whiterun; its steps 7.8 | 18.1 | 4; steps 8 |
@@ -60,7 +74,7 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 `nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. A few landmarks and whole buildings carry `big=True` in their row to `nif.write`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
 
-**Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 0.7 M.
+**Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 1.0 M.
 
 ## What our side does, so you do not
 

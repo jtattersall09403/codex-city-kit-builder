@@ -70,7 +70,7 @@ Players climb with their hands on anything big. A face over 3 metres therefore h
 
 For each country: its row in `kits/register.json` (kind `rocks`: look in one line, picture, `models`, the pieces, the measured cost, and `take`, which says how a place uses it), pushed in the same commit as its first good piece, so that others can start with it; the pieces written to `cities/rocks/draft` in the files `docs/light-kit.md` lists, their names beginning `ARGRok` and the country (`ARGRokMesaRun10`); one sheet pair; and `use.md`, half a page with three pictures: the pieces in a row with a person beside them, a stretch of country made from them, and the same stretch from 200 metres.
 
-One clean picture of every piece in use, read by a reader who is told nothing, and what it finds basic or broken is cured: `python tools/handover.py check rocks` passes. A hand-over without them is sent back.
+One clean picture of every piece in use, read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured: `python tools/handover.py check rocks` passes. You wait for nobody's verdict: hand over and take your next item.
 
 ## Start
 

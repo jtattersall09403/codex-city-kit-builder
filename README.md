@@ -38,7 +38,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Run several agents on one city | [Parallel lanes](tools/lanes/README.md) and the delivery guide |
 | Measure the ground patch for the mod | [Terrain delta](docs/terrain-delta.md) |
 | Adapt to another game or mod | [Porting](docs/porting.md) |
-| Stage for skyrim-argonia | [Integration guide](docs/argonia.md) and [hand-over record](docs/handover.md) |
+| Stage for skyrim-argonia | [Integration guide](docs/argonia.md) and [handing over](docs/handover.md) |
 
 ## Look around before building
 
