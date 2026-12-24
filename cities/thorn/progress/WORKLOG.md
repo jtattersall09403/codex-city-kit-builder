@@ -30,7 +30,7 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | hearths, all of them | part | 92 | logs now rest on each other and on the bed; before, two of three stood in the air | this commit |
 | cost, by docs/cost.md | part | 93 | none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220 | this commit |
 | every bed, seat and work place reached on foot | part | 95 | 1,239 checked, 0 out of reach | this commit |
-| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; no hung thing over another (205 pairs were) or over a window (27 were) | this commit |
+| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; no hung thing over another (205 pairs were) or over a window (31 were) | this commit |
 | furniture as game models | part | 95 | none; 84 pieces, both sides of every panel drawn, measured by backs.py | this commit |
 | goods rows that name what lies there | part | 95 | none; 788 rows of 881 name their household's own things, no two the same | this commit |
 | repository tests | part | 95 | 391 files, 1,547 tests, none failing | this commit |
@@ -213,7 +213,7 @@ Seen, written down, and not cured now.
 - 27 to 48 models a room, where Skyrim rooms run to about 80
 - Canal01Return1: one plain wall of 8 m beside the practice floor
 - TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it
-- 78 hangings came down where two shared one place; every wall still has something at eye height
+- About 90 hangings came down where two shared one place or one covered a window; six walls now have a window and no cloth
 - Ulvarys and the Saltrice Queen: dark between their lamps
 - Canal14: bright and sparse for its size
 - Canal01: the blades by the peg rail have pegs too small to see from the door
