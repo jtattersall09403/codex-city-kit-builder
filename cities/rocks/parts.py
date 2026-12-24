@@ -123,9 +123,21 @@ def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
 def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
     B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * 13 + 60, 130, 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, solid=.5, most=20)
     B = replace(B, lean=B.lean, foot=(B.foot[0] * min(1, high / 1.5), B.foot[1] * min(1., high / 1.5)), top=min(B.top * 1.3, .16 * high)); m = run(B, seed, length, high, turn=turn, radius=3., **{**a, **more})
+    m.bare = bare
     if K.roots and high > .6: rooted(K, m, g, bare=bare)
     if K.fringe and K.turfed: fringe(K, m, g, K.fringe, deep=min(1., .45 + .4 * high))
     if K.grow: K.grow(K, 'bank', m, g)
+    return m
+
+
+def tufts(K, m, g, many=5.):
+    """Blades that stand in the turf, thickest at the lip and where the piece goes into the field, so that neither ends in a line. Two cards each."""
+    T = m.turf; top = T[5:] if len(T) > 8 else T; L = float(np.linalg.norm(np.diff(top[0], axis=0), axis=1).sum()); n = len(top); far = np.linalg.norm(top - top[:1], axis=2).mean(1); far = far / max(far[-1], 1e-6); col = np.array(K.bank.turf) * (1.62, 1.55, 1.30); bare = getattr(m, 'bare', None); high = np.percentile(top[..., 2], 80)
+    for _ in range(int(L * many)):
+        j = int(g.integers(top.shape[1])); q = g.random(); f = g.uniform(0, .12) if q < .5 else g.uniform(.50, .80) if q < .85 else g.uniform(.1, .5); p = top[int(np.abs(far - f).argmin()), j]
+        if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .5, high * .5): continue
+        w, h, a = g.uniform(.22, .55), g.uniform(.10, .30), g.uniform(0, 3.14); c = np.clip(col * g.uniform(.70, 1.15) * (1, 1, g.uniform(.7, 1.)), 0, 1)
+        for b in (a, a + g.uniform(1., 2.)): e = np.array((cos(b) * w / 2, sin(b) * w / 2, 0)); lean = np.array((*g.normal(0, .05, 2), 0)); cliff.card(m, p - e + lean + (0, 0, h), p + e + lean + (0, 0, h), np.array((0, 0, -h - .05)) - lean, 'tuft', col=c, N=(0, 0, 1.))
     return m
 
 
@@ -169,7 +181,7 @@ def behind(K, m, g, length, high, back=1.7):
     """The made ground a revetment holds: level, turfed, and into the hill at its back."""
     nx, ny = max(5, round(length / .5)), 5; x = np.linspace(-.0, length, nx); d = np.linspace(0, back, ny); X, D = np.meshgrid(x, d); Z = high - .07 + .05 * _noise(np.stack((X, D, 0 * X), -1), int(g.integers(99)), 1.1, 2) - .30 * ease((D - back * .7) / (back * .3)); P = np.stack((X, D - .05, Z), -1); F = cliff.grid(ny, nx); p = P.reshape(-1, 3)[F]
     if np.cross(p[0, 1] - p[0, 0], p[0, 2] - p[0, 0])[2] < 0: p = p[:, ::-1]
-    N, _ = cliff.normals(p.reshape(-1, 3), np.arange(p.size // 3).reshape(-1, 3)); lay(m, 'turf' if K.turfed else K.rubble, p, p[..., 0], p[..., 1], np.array(K.bank.turf if K.turfed else K.grit) * .92, np.broadcast_to((0, 0, 1.), p.shape)); m.solid((length / 2, back / 2 - .1, high / 2 - .32), (length, back, high + .5))
+    m.turf = P; N, _ = cliff.normals(p.reshape(-1, 3), np.arange(p.size // 3).reshape(-1, 3)); lay(m, 'turf' if K.turfed else K.rubble, p, p[..., 0], p[..., 1], np.array(K.bank.turf if K.turfed else K.grit) * .92, np.broadcast_to((0, 0, 1.), p.shape)); m.solid((length / 2, back / 2 - .1, high / 2 - .32), (length, back, high + .5))
 
 
 def cheeks(K, m, seed, length, high):
@@ -204,7 +216,7 @@ def held(K, seed, what, length, high):
         stakes(m, g, length, high * .85, y=-r - .15, over=.3, r=.085, lean=.03, sunk=1., at=at)
         for x in at: lashing(m, g, (x, -r - .10, high * .80), (0, 0, 1.), (.105, .15))
         m.solid((length / 2, 0, high / 2), (length + .3, 2 * r + .1, high))
-    behind(K, m, g, length, high); cheeks(K, m, seed, length, high)
+    behind(K, m, g, length, high); K.turfed and tufts(K, m, g); m.turf = None; cheeks(K, m, seed, length, high)
     return _held(m, g, high, length)
 
 
@@ -243,7 +255,7 @@ def cliff_stair(K, seed, high=5., how='stone', wide=1.5):
         d = own(s, z, d) if own else d; t = np.clip((s - x0) / go * rise, 0, high) - .16; q = ease((z - t) / .10 + .5) * ease((s - x0 + 1.3) / .5) * ease((length - x0 + 1.4 - s) / .5); return d * (1 - q) + q * (np.minimum(d, .1) * .35 - wide) + (1 - q) * .18
     m = run(K.cliff, seed, length, high, shape=slot, tris=min(940, K.limit), tint=K.tint, cover=K.turfed, back=2.8, limit=1500, tile=K.tile)
     for i in range(n): tread(K, m, g, (x0 + i * go, .02 - g.uniform(0, .05)), (x0 + i * go, wide + .12), 0, 0, 0, 'none', K.tint) if False else _riser(K, m, g, x0 + i * go, go, (i + 1) * rise, rise, wide, how)
-    _riser(K, m, g, x0 + n * go, 1.25, high - .10, rise, wide, how); m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
+    _riser(K, m, g, x0 + n * go, 1.25, high - .10, rise, wide, how); m.bare = (0., length); m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
 
 
 def _riser(K, m, g, x, go, z, rise, wide, how):
@@ -365,7 +377,9 @@ def arch(K, seed, span=7., high=6., thick=1.5, foot=1.9, tris=1450, cell=1.5, C=
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
     C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
-    def add(name, f): out[name] = (lambda f=f, z=.18 * (name == 'Landing'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
+    def grass(f, q):
+        m = f(); return tufts(K, m, np.random.default_rng(q)) if getattr(m, 'turf', None) is not None else m
+    def add(name, f): f = lambda f=f, q=s + 900 + len(out): grass(f, q); out[name] = (lambda f=f, z=.18 * (name == 'Landing') + .14 * name.endswith('04'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):
             for j, L in enumerate((6, 10, 16)): add(f'Run{L:02}{tag}', lambda L=L, h=h, q=s + 10 * i + j: grown('run', run(C, q, L, h, shape=K.shape and K.shape(q, L, h), **kw), q))

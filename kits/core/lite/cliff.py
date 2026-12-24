@@ -346,7 +346,7 @@ def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high
         m = whole(n * (.80 if green else 1))
         if green: P, e, y, l = green; turfed(m, C, P, e, y, int(n * .22), lambda v: bend(v, length, turn, radius), light=np.concatenate((np.ones((len(P) - len(l), l.shape[1])), l)))
         return m
-    m = made(tris); m.far = made(max(36, tris * .06)); m.seat = seat; m.high = high; m.sod = None if green is None else bend(green[0][3], length, turn, radius)
+    m = made(tris); m.far = made(max(36, tris * .06)); m.seat = seat; m.high = high; m.sod = None if green is None else bend(green[0][3], length, turn, radius); m.turf = None if green is None else bend(green[0], length, turn, radius)      # the line it hangs from, and all of it, for what grows there
     P = bend(V, length, turn, radius); mid = radians(turn) / 2; m.hulls = [q for q in solids(P, solid * np.array((-sin(mid), cos(mid), -.35)), limit=most)]
     e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; m.length = float(length); return m
 
@@ -390,7 +390,7 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
         uv[side] = np.stack((turn_ * reps + seed * .37 % 1, p[..., 2] / T0[1] + seed * .23 % 1), -1)[side]; m = paint(C, vv, tt, N, u, info, tint or _plain, uv, np.zeros(len(tt), bool))
         if cover: turfed(m, C, green[0], green[1], green[2], int(count * .25), lambda v: v, True)
         return m
-    m = made(T); m.far = made(max(30, T * .06)); m.sod = None if green is None else green[0][3]; m.seat = seat; m.high = high; m.hulls = []; m.ends = []
+    m = made(T); m.far = made(max(30, T * .06)); m.sod = None if green is None else green[0][3]; m.turf = None if green is None else green[0]; m.seat = seat; m.high = high; m.hulls = []; m.ends = []
     P = np.concatenate((V, V[:, :1]), 1); step = max(1, P.shape[1] // 4); mid = np.array((*(np.asarray(lean, float) * .3), 0.))
     from scipy.spatial import ConvexHull
     cut = [z for z in np.linspace(0, nz - 1, max(2, int(np.ceil((high + seat) / 2.2)) + 1)).astype(int)]      # slices of the whole rock: each a solid through its middle, so nothing falls in
