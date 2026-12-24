@@ -114,7 +114,10 @@ STORE = {
     'kegs': [(B, 'beer'), (B, 'beer'), (CR, 'cups sent up from the quay')], 'oil': [(TJ, 'lamp oil'), (TJ, 'lamp oil'), (WJ, 'the small measure')], 'charcoal': [(B, 'charcoal'), (CR, 'bar iron'), (CR, 'nails and offcuts')],
     'wool': [(LB, 'spun wool'), (WB, 'fleece'), (LB, 'thread by colour')], 'yarn': [(LB, 'dyed yarn'), (WB, 'yarn to be wound'), (LB, 'plain yarn')], 'eel': [(WB, 'eel pots'), (B, 'eels in brine'), (WB, 'bait')], 'nets': [(WB, 'nets'), (B, 'smoked fish'), (LB, 'floats and line')],
     'madder': [(WJ, 'madder'), (WJ, 'indigo'), (B, 'salt')], 'winter': [(B, 'rice'), (TJ, 'cooking oil'), (LB, 'dried fish')], 'landed': [(CR, 'just landed'), (B, 'just landed'), (CR, 'not yet entered in the book')], 'saltrice': [(LB, 'saltrice'), (B, 'saltrice'), (LB, 'saltrice')],
-    'barrels': [(B, 'water and salt fish'), (B, 'saltrice'), (CR, 'ship\'s stores')], 'rope': [(WB, 'coiled rope'), (CR, 'canvas'), (WB, 'blocks and twine')], 'signal': [(TJ, 'signal oil'), (CR, 'flares and rag')]}
+    'barrels': [(B, 'water and salt fish'), (B, 'saltrice'), (CR, 'ship\'s stores')], 'rope': [(WB, 'coiled rope'), (CR, 'canvas'), (WB, 'blocks and twine')], 'signal': [(TJ, 'signal oil'), (CR, 'flares and rag')],
+    'staves': [('tied sack', 'feathers and glue'), (CR, 'staves, a year dry'), (CR, 'arrow shafts by the hundred')], 'padded': [(LB, 'padded coats'), (WB, 'wooden swords'), (CR, 'shields with cracks')], 'picks': [(CR, 'picks and short spades'), ('rope coil', 'forty paces of rope'), (CR, 'helmets and candles')],
+    'flour': [('sack', 'flour'), (B, 'flour, the lid kept on'), ('tied sack', 'bran')], 'salt': [(WJ, 'salt, sealed with wax'), (B, 'coarse salt'), (WJ, 'salt for the ships')], 'seed': [(LB, 'seed, dry'), (WJ, 'seed under wax')], 'linen': [(LB, 'sheets'), (WB, 'towels'), (LB, 'shirts, folded')],
+    'papers': [('scroll chest', 'deeds of families that have gone'), (LB, 'letters to be sorted')], 'pitch': [(B, 'pitch'), (CR, 'copper nails'), (B, 'tar')]}
 
 
 def stores(p, q):
@@ -207,10 +210,10 @@ def bare(p, q): p.h.hanging(p, q)
 def clear(p, q): p.leave(q['id'], q.get('note') or {'guard post': 'a guard stands here', 'open hearth': 'the household sits round it'}.get(q['role'], 'kept clear for its use'))
 def rugged(p, q): p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'sewn'], 'soft floor for the children'); clear(p, q)
 def pew(p, q): p.add('pew', 'back bench', 'seat', [{'fills': q['id']}], q.get('note') or 'faces the first shrine', must=True, user='worshippers', serves=p.serves)
-def game(what, piece=None, by='the smith'):
+def game(what, piece=None, by='the smith', role='station'):
     """A usable piece the game holds; where none is held yet its spot is kept and the piece is asked for."""
     if piece is None: return lambda p, q: (p.wants.append(f"{what}, usable, for {q['id']}"), p.leave(q['id'], f'{what} stands here: the game\'s own usable piece, not yet in the table'))
-    return lambda p, q: p.add(piece.replace(' ', '-'), piece, 'station', [{'fills': q['id']}, {'middle': q['id'], 'faces': 's'}]+p.cards(), q.get('note') or f'{what} for the day\'s work', must=True, user=by, serves=p.serves)
+    return lambda p, q: p.add(piece.replace(' ', '-'), piece, role, [{'fills': q['id']}, {'middle': q['id'], 'faces': 's'}]+p.cards(), q.get('note') or f'{what} for the day\'s work', must=True, serves=p.serves, **(dict(user=by) if role == 'station' else {}))
 
 
 def broker(p, q): long(p, q, 4, q.get('note') or 'samples are poured out and priced here', goods=('for sale', 'some', 'samples of cloth, rice and dye'))
@@ -231,7 +234,8 @@ ORDER = {'berth': 0, 'watch bunk': 0, 'chest': 1, 'table': 2, 'desk': 2, 'hearth
 ROLE = {'berth': bed, 'chest': chest, 'stores': stores, 'dresser': dresser, 'table': table, 'reading table': table, 'pegs': pegs, 'wall shelf': wallshelf, 'kitchen bench': workside, 'desk': desk, 'hearth': fire, 'open hearth': fire, 'counter': counter, 'receiving bench': counter,
         'receiving counter': counter, "factor's bench": counter, 'arms rack': rack, 'household niche': offer, 'ancestor niche': offer, 'shrine': offer, 'altar': offer, 'bare wall': bare, 'stack': stack, 'sack stack': stack, 'hide stack': stack, 'play floor': rugged, 'work floor': clear, 'drill floor': clear, 'robing floor': clear,
         'open floor for receptions': clear, 'open floor between claimants': clear, 'open hold floor': clear, 'guard post': clear, 'lookout': clear, 'hiding spot': clear, 'quiet way out': clear, 'public balance': clear, 'pew': pew, 'grain bin': bins, "brokers' table": broker, 'private table': broker, 'mess table': mess, "guards' table": mess, 'refectory table': mess,
-        'dining table': mess, 'map table': maps, 'quiet corner': quiet, 'pitch': pitch, 'strongbox': chest, 'anvil': game('an anvil', 'anvil'), 'grindstone': game('a grindstone', 'grindstone'), 'armour workbench': game('an armour workbench', 'armour bench'), 'enchanting table': game('an enchanting table'), 'loom': T.loom}
+        'dining table': mess, 'map table': maps, 'quiet corner': quiet, 'pitch': pitch, 'strongbox': chest, 'anvil': game('an anvil', 'anvil'), 'grindstone': game('a grindstone', 'grindstone'), 'armour workbench': game('an armour workbench', 'armour bench'), 'enchanting table': game('an enchanting table'), 'loom': T.loom,
+        'tanning rack': game('a tanning rack'), **{k: game(k, k, role='store') for k in ('straw post', 'cloth rack', 'rope coil')}}
 
 
 # ------------------------------------------------------------------------------------------- the places taken

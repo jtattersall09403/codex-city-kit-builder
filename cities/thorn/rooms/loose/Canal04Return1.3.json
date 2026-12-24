@@ -1,9 +1,11 @@
 {"room": "Canal04Return1.3", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "SaxhleelBoneDagger", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [0.773, -1.561, 1.544, 6.0941], "owner": "an old laundry hand"},
-  {"id": "loose-2", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [0.732, -1.518, 1.544, 3.0372], "owner": "an old laundry hand"},
-  {"id": "loose-3", "edid": "FishToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.855, -1.217, 1.53, 2.6453], "owner": "an old laundry hand"},
-  {"id": "loose-4", "edid": "MothWingMonarch", "record": "INGR", "on": "ledge-a", "goods": "goods-a", "pose": [0.869, -1.065, 1.53, 2.8896], "owner": "an old laundry hand"},
-  {"id": "loose-5", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [0.098, -0.948, 0.029, 0.7109], "owner": "an old laundry hand"},
-  {"id": "loose-6", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.803, -0.625, 0.257, 1.3335], "owner": "an old laundry hand"}
+  {"id": "loose-1", "edid": "RuinedBook", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.034, -0.507, 0.829, 4.2546], "owner": "Meekus-Ra"},
+  {"id": "loose-2", "edid": "ALPAClutterScrolls05", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [-1.323, -0.199, 0.8, 2.3355], "owner": "Meekus-Ra"},
+  {"id": "loose-3", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.994, -0.292, 0.8, 2.3656], "owner": "Meekus-Ra"},
+  {"id": "loose-4", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.464, -0.451, 0.8, 1.7562], "owner": "Meekus-Ra"},
+  {"id": "loose-5", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.488, -0.39, 1.014, 0.6385], "owner": "Meekus-Ra"},
+  {"id": "loose-6", "edid": "GlazedCandles01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.298, -0.625, 0.8, 2.3355], "owner": "Meekus-Ra"},
+  {"id": "loose-7", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.361, -2.183, 0.257, 5.5947], "owner": "Meekus-Ra"},
+  {"id": "loose-8", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "pose": [0.525, -1.77, 0.0, 6.0747], "owner": "Meekus-Ra"}
  ]}

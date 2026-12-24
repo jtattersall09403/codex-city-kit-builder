@@ -660,9 +660,9 @@ def _(m):
     w, d, h = .50, .48, .46; x, y = .205, .19
     for i in (-1, 1): leg(m, i*x, -y, h-.05, .022, (0, 0), .05, gem=((0, -1),)); loft(m, [(i*x, y+.03, 0, .026, .026), (i*x, y+.024, .06, .021, .021), (i*x, y, h, .022, .022), (i*x, y+.06, 1.26, .020, .018), (i*x, y+.06, 1.26, .027, .024), (i*x, y+.062, 1.29, .027, .024), (i*x, y+.063, 1.36, .005, .005)])
     for a, b in (((-x, -y), (x, -y)), ((x, -y), (x, y)), ((x, y), (-x, y)), ((-x, y), (-x, -y))): front = a[1] == b[1] < 0; apron(m, a, b, h-.03, .12 if front else .07, .022, strip='jteal')          # the bracketed arch on the front alone
-    wood(m, -w/2, w/2, -d/2+.01, d/2-.03, h-.04, h-.012); cushion(m, (0, -.01, h-.022), w-.03, d-.06, .06, 'wine', 6, 5)
+    wood(m, -w/2, w/2, -d/2+.01, d/2-.03, h-.04, h-.012); cushion(m, (0, -.01, h-.022), w-.03, d-.06, .06, 'wine', 5, 4)
     tilt = np.array([0, .073, 1.]); tilt /= np.linalg.norm(tilt); G = [(-x+.015, 0), (x-.015, 0), (x-.015, .70), (x-.07, .76), (x-.07, .80), (0, .97), (-x+.07, .80), (-x+.07, .76), (-x+.015, .70)]; plate(m, G, (0, y+.012, h+.05), (1, 0, 0), tilt, .024); stone(m, (0, y+.064, h+.93), (0, -1, 0), .022)
-    n = np.cross(tilt, (1, 0, 0))*1.; n = n if n[1] < 0 else -n; P = np.array([[np.array([0, y+.012, h+.05])+np.array([1, 0, 0])*a+tilt*b+n*(.013+.022*(1-abs(a/.15)**4)*(1-abs((b-.40)/.33)**6)) for a in np.linspace(-.15, .15, 6)] for b in np.linspace(.07, .73, 6)]); lay(m, P, 'wine', .3, .66)
+    n = np.cross(tilt, (1, 0, 0))*1.; n = n if n[1] < 0 else -n; P = np.array([[np.array([0, y+.012, h+.05])+np.array([1, 0, 0])*a+tilt*b+n*(.013+.022*(1-abs(a/.15)**4)*(1-abs((b-.40)/.33)**6)) for a in np.linspace(-.15, .15, 5)] for b in np.linspace(.07, .73, 5)]); lay(m, P, 'wine', .3, .66)
     for a, b in ((-.156, .07), (.156, .07)): q = [np.array([0, y+.012, h+.05])+np.array([a, 0, 0])+tilt*t+n*.012 for t in (.05, .75)]; round_(m, *q, .007, 4, 'bronze', ends=False)
 @piece('hall settle', 'back bench', 'seat', 'hall', HALL, spots=2)
 def _(m): PIECES['dres settle']['make'](m)
@@ -765,6 +765,49 @@ def _(m):
 
 
 # ---------------------------------------------------------------- stores: wood, clay and basket work, made in Thorn
+# ---------------------------------------------------------------- a warehouse's goods, by the ton (studies/furnished-countinghouse.jpg)
+TON = 'nothing held is goods in bulk: held sacks and crates come one at a time, and forty of them are forty draws'
+def bale(m, c, w, d, h, yaw=0., col=1.):
+    """Goods pressed into matting and roped twice: it swells between the ropes."""
+    R = np.array([[math.cos(yaw), math.sin(yaw), 0], [-math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]]); c = np.asarray(c, float); X = np.array([-1, -.74, -.46, 0, .46, .74, 1]); S = np.array([0, .8, .2, 1, .2, .8, 0])*.045; T = np.array([-1, -.45, .45, 1]); B = 1-T**2; u0, v0, u1, v1 = PLAIT
+    def put(P, UV, k=1.): m.grid('weave', P@R+c, UV, np.asarray(col)*k)
+    ease = lambda s, t: 1-.05*s**4*t**4
+    for ax, side in ((1, -1), (1, 1), (2, 1), (2, -1)):          # the four long faces
+        a, b = (d/2, h/2) if ax == 1 else (h/2, d/2); P = np.zeros((4, 7, 3))
+        for j, t in enumerate(T):
+            for i, x in enumerate(X): P[j, i, 0] = x*w/2*(1-.03*t*t); P[j, i, ax] = side*(a+S[i]*B[j]*(ax == 1 or side > 0)-.02*t**4); P[j, i, 3-ax] = t*b*ease(x, t)
+        put(P+[0, 0, h/2], np.array([[(u0+(u1-u0)*(x+1)/2, v0+(v1-v0)*(t+1)/2) for x in X] for t in T]), .93+.07*(ax == 2))
+    for s in (-1, 1):          # and its two sewn ends
+        P = np.array([[(s*(w/2*(1-.03*t*t)+.03*(1-t*t)*(1-u*u)), u*d/2*ease(1, t)-0*.02*u, h/2+t*h/2*ease(1, u)) for u in T] for t in T]); put(P, np.array([[(u0+(u1-u0)*(u+1)/2, v0+(v1-v0)*(t+1)/2) for u in T] for t in T]), .86)
+    v0_, v1_, _ = JOIN['jlash']
+    for x in (-.46, .46):
+        L = [(-d/2, .02), (-d/2-.012, h*.5), (-d/2, h-.02), (-d*.2, h+.012), (d*.2, h+.012), (d/2, h-.02), (d/2+.012, h*.5), (d/2, .02)]; Y = np.array(L)
+        P = np.array([[(x*w/2+q, y*(1+k), h/2+(z-h/2)*(1+k)) for y, z in Y] for q, k in ((-.018, .0), (-.012, .035), (.012, .035), (.018, .0))]); m.grid('joiner', P@R+c, np.stack(np.broadcast_arrays(np.linspace(0, 1.6, len(Y))[None], np.linspace(v0_+.003, v1_-.003, 4)[:, None]), -1))
+@piece('thorn bales', 'bales', 'store', 'any', TON)
+def _(m):
+    for k, (x, y, z, yaw) in enumerate(((-.47, .02, 0, 1.55), (.47, -.02, 0, 1.60), (-.03, -.22, .53, .03), (.02, .24, .53, -.02), (-.30, .02, 1.06, 1.50))): bale(m, (x, y, z), .94, .88 if k < 2 or k == 4 else .46, .52, yaw, (1.0, .97, .9) if k % 2 else (.92, .84, .72))
+@piece('thorn sack pile', 'sack pile', 'store', 'any', TON)
+def _(m):
+    G = np.random.default_rng(4); n = 0
+    for k in range(5):
+        for s in (-1, 1):
+            if k == 4 and s > 0: continue
+            q = s*.225; turned = k % 2; x, y = (q, 0) if turned else (0, q); cushion(m, (x+G.uniform(-.02, .02), y+G.uniform(-.02, .02), k*.185), .86, .47, .25, 'linen', 6, 5, (math.pi/2 if turned else 0)+G.uniform(-.06, .06), n, np.array((.80, .66, .46))*G.uniform(.88, 1.06)); n += 1
+@piece('thorn rice bin', 'rice bin', 'store', 'any', TON)
+def _(m):
+    w, d, h = 1.5, .78, .74
+    for k in range(3):
+        z0, z1 = .05+k*.23, .05+k*.23+.224
+        for s in (-1, 1): wood(m, -w/2, w/2, *sorted((s*(d/2-.035), s*d/2)), z0, z1, mat='boards', col=.74+.07*((k+s) % 3), c=.005)
+        for x in (-w/2+.017, 0, w/2-.017): wood(m, x-.017, x+.017, -d/2+.03, d/2-.03, z0, z1, mat='boards', col=.72+.05*k, c=.004)
+    for x in (-w/2, 0, w/2):
+        for s in (-1, 1): wood(m, x-.045, x+.045, *sorted((s*(d/2-.005), s*(d/2+.035))), 0, h+.03, mat='boards', col=.62, c=.006)
+    for x, lift, seed in ((-w/4, .13, 1), (w/4, .02, 2)):
+        G = np.random.default_rng(seed); A, B = np.linspace(-1, 1, 7), np.linspace(-1, 1, 5); a, b = w/4-.02, d/2-.036
+        P = np.array([[(x+u*a, v*b, h-.16+lift*(1-u*u)*(1-v*v*.8)+G.uniform(-.008, .008)) for u in A] for v in B]); lay(m, P, 'linen', .7, .6, (.95, .80, .50))
+    bowl = [(.05, 0), (.10, .03), (.13, .075), (.12, .078), (.09, .035), (0, .02)]; m.lathe('beam', (.36, -.05, h-.13), bowl, 10, 1.)
+
+
 STORE = 'held stores of this kind are mixed Nordic and Saxhleel; the city\'s own carry its bands'
 CLAY_ = dict(red=(.40, .21, .13), brown=(.26, .17, .10), green=(.17, .19, .09), blue=(.11, .19, .18), pale=(.60, .50, .36))
 def jar(m, prof, col, n=14, glaze=None, c=(0, 0, 0)):

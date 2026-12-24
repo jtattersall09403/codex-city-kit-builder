@@ -7,9 +7,9 @@
   {"id": "loose-5", "edid": "GhostToken", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [1.58, -2.639, 1.63, 1.8678], "owner": "the stilt-house weaver"},
   {"id": "loose-6", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-b", "pose": [0.643, -2.573, 1.644, 4.726], "owner": "the stilt-house weaver"},
   {"id": "loose-7", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-2.133, -1.687, 1.656, 1.5708], "owner": "the stilt-house weaver"},
-  {"id": "loose-8", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-0.003, -2.312, 0.0, 6.1868], "owner": "the stilt-house weaver"},
-  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.452, -2.307, 0.257, 6.1868], "owner": "the stilt-house weaver"},
-  {"id": "loose-10", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-0.456, -2.38, 0.0, 1.2236], "owner": "the stilt-house weaver"},
-  {"id": "loose-11", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.749, -0.52, 0.0, 4.8073], "owner": "the stilt-house weaver"},
-  {"id": "loose-12", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "floor", "pose": [-1.698, -1.054, 0.0, 0.4441], "owner": "the stilt-house weaver"}
+  {"id": "loose-8", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-0.003, -2.312, 0.0, 6.1868], "owner": "Slow-Rain"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.452, -2.307, 0.257, 6.1868], "owner": "Slow-Rain"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-0.456, -2.38, 0.0, 1.2236], "owner": "Slow-Rain"},
+  {"id": "loose-11", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.749, -0.52, 0.0, 4.8073], "owner": "Slow-Rain"},
+  {"id": "loose-12", "edid": "XanmeerClutterPot02", "record": "STAT", "on": "floor", "pose": [-1.698, -1.054, 0.0, 0.4441], "owner": "Slow-Rain"}
  ]}

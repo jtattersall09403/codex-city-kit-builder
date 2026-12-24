@@ -74,6 +74,9 @@ SCROLLS = ['ALPAClutterScrolls01', 'ALPAClutterScrolls02', 'ALPAClutterScrolls04
 
 # ---- a trade's bench, by the words furnish.json has for it: the groups on it
 BENCH = {
+ 'draw-knives and a bow half shaved': ['SaxhleelBowPlain', 'BasicKnife01+2', 'SaxhleelArrowBarbed+4', 'LeatherStrips'], 'brushes, a lamp and lockpicks': ['Lantern01', 'XanmeerClutterPotBroken01', 'Lockpick+3', 'XanmeerNisswoCoin+3', 'LeatherStrips'], 'a ring, a purse and one glove': ['BasicTankard01', 'GemGarnet', 'Gold001+3', 'RuinsLinenPile01'],
+ 'bowls of grain and a tally': ['BasicWoodenBowl01*2', 'Wheat', 'BasicWoodenBowl01', 'PaperRoll'], 'leather, wax and a dented helm': ['Leather01', 'BeeHoneyComb', 'LeatherStrips BasicKnife01', 'SaxhleelIronDagger'], 'weights in order and a small file': ['IngotIron*2', 'IngotIron', 'IngotCorundum', 'BasicKnife01', 'PaperRoll'],
+ 'a field map and a knotted cord': ['ALPAClutterScrolls02', 'LeatherStrips+2', 'Inkwell01 Quill01', 'PaperRoll'], 'seed in heaps, good and bad': ['BasicWoodenBowl01>Wheat', 'BasicWoodenBowl01*2', 'Wheat', 'WoodenLadle01'], 'scales, a tally and small coin': ['Gold001+6', 'BasicWoodenBowl01>SaltPile', 'PaperRoll', 'Gold001+4', 'LeatherStrips'], 'tally sticks and chalk': ['Firewood01', 'Charcoal+2', 'BasicTankard01', 'BasicKnife01'],
  'draw-knives, hubs half cut': ['Saw01', 'BlacksmithHammer01 BasicKnife01', 'Firewood01'], 'needles, thread, a coat in pieces': ['RuinsLinenPile01', 'LeatherStrips BasicKnife01', 'GlazedCup01'],
  'ink, pens and a letter begun': ['PaperRoll', 'Inkwell01 Quill01', 'BOOK', 'GlazedCup01'], 'wicks, shears, a lamp in pieces': ['Lantern01', 'LeatherStrips BasicKnife01', 'ALPAClutterPottery02'],
  'sieves and a scoop': ['BasicWoodenBowl01*3', 'BasicWoodenBowl01>BoneMeal', 'WoodenLadle01', 'BoneMeal'], 'scoops and a small scale': ['BasicWoodenBowl01>SaltPile', 'SaltPile+2', 'WoodenLadle01', 'ALPAClutterPottery02+2'],
@@ -93,7 +96,20 @@ BENCH = {
 
 # ---- what is sold. By the interior, then by the words of the row where one interior sells several kinds
 SALE = {
- 'Canal08': ['BasicWoodenBowl01>Garlic', 'GlazedCup01+3', 'GiantLichen+2', 'ElvesEar', 'FrostMirriam', 'JazBay+4', 'BasicWoodenBowl01>SaltPile', 'GlazedPot02', 'Glazed02Urn01', 'JuniperBerries'],
+ 'Canal01': ['SaxhleelBowPlain', 'SaxhleelArrowBarbed+5', 'SaxhleelArrowForked+4', 'LeatherStrips+2', 'HawkFeathers+3', 'Firewood01', 'SaxhleelBowPlain', 'SaxhleelArrowBarbed+3'],
+ 'Canal02': ['BOOK', 'ALPAClutterScrolls01', 'BOOK', 'PaperRoll', 'BOOK', 'ALPAClutterScrolls05', 'Inkwell01 Quill01'],
+ 'Canal02Return1': ['Lantern01', 'Lockpick+4', 'LeatherStrips+2', 'RestoreHealth03+2', 'Lantern01+2', 'BasicKnife01+2', 'BlacksmithHammer01', 'ALPAClutterPottery02+2', 'RestoreStamina03+2'],
+ 'Canal03': ['BasicWoodenPlate01>FoodBread01B', 'SaltriceFlatbread', 'BasicWoodenPlate01>SaltriceFlatbread', 'FoodBread01B', 'BasicWoodenBowl01>BoneMeal', 'BasicWoodenBowl01*2', 'FoodBread01B', 'BeeHoneyComb'],
+ 'Canal03Return1': ['Leather01*3', 'BasicWoodenBowl01>SaltPile', 'CrocodilePelt', 'SaltPile+2', 'LeatherStrips+2', 'FoodSalmonCooked+2', 'Leather01*2', 'BasicWoodenPlate01>FoodSalmonCooked'],
+ 'Canal04Return1': ['RuinsLinenPile01*3', 'RuinsLinenPile01', 'ClothesIron', 'RuinsLinenPile01*2', 'BasicWoodenBowl01'],
+ 'Canal10': ['ElvesEar', 'BasicWoodenBowl01>Garlic', 'FrostMirriam', 'CanisRoot01+2', 'GiantLichen+2', 'Thistle01', 'HangingMoss', 'JazBay+4', 'BasicWoodenBowl01', 'SwampFungalPod01'],
+ 'Canal13': ['PearlSmall+6', 'Shell01', 'Pearl+3', 'BasicPlate01>Pearl', 'Shell01', 'PearlSmall+5', 'GemGarnet', 'AmberBee', 'LeatherStrips'],
+ 'Canal14': ['BasicWoodenBowl01*2', 'Gold001+4', 'Wheat', 'BasicWoodenBowl01', 'PaperRoll'],
+ 'Canal19': ['GlazedPlate01*4', 'GlazedPot01', 'GlazedCup01+3', 'Glazed02Urn01', 'GlazedJugSmall01', 'GlazedGoblet01+2', 'GlazedPot02', 'Glazed02Jug01', 'GlazedPlate01*3', 'GlazedJugLarge01'],
+ 'Canal20': ['Leather01*3', 'LeatherStrips+3', 'CrocodilePelt', 'Leather01*2'],
+ 'Canal25Return2': ['Lantern01', 'ALPAClutterPottery02+2', 'Lantern01+2', 'GlazedCandles01', 'LeatherStrips', 'Lantern01'],
+ 'Canal28': ['BlacksmithHammer01', 'IngotIron*2', 'Saw01', 'BasicWoodenBowl01', 'LeatherStrips+2', 'BasicKnife01+2', 'Spigot01', 'BlacksmithTongs01'],
+ 'Canal08': ['IngotIron*3', 'BlacksmithHammer01', 'RuinsLinenPile01*3', 'Lantern01', 'IngotSteel*2', 'BasicKnife01+2', 'CastIronPotSmall01', 'RuinsLinenPile01*2', 'Saw01', 'SaxhleelArrowBarbed+3', 'BlacksmithTongs01', 'BasicPlate01*3'],
  'Canal08Return1': ['RuinsLinenPile01*3', 'RuinsLinenPile01*2', 'RuinsLinenPile01'],
  'Canal25': ['XanmeerClutterPot01', 'TreasXanmeerUrn03', 'GlazedGoblet01+2', 'Glazed02Urn01', 'XanmeerClutterPot02*2', 'GlazedJugSmall01', 'Lantern01', 'XanmeerNisswoCoin+4', 'XanmeerClutterPotBroken01', 'BasicPlate02*2'],
  'Cardruhn.1': ['GlazedJugSmall01', 'RuinsLinenPile01*2', 'GlazedPlate01*3', 'FoodWineBottle02+2', 'Glazed02Urn01', 'GlazedCup01+3'],

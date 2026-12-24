@@ -7,6 +7,16 @@ EAR, MIR, BAS, STAR, FLAT = 'drying elves ear', 'drying frost mirriam', 'hanging
 #      trade              bench    sits  beside it                                                     on it                                   over it or on the wall
 TRADE = {
  'wheelwright':          ('work', False, [(CR, 'spokes, cut and drying'), (B, 'tar and grease')], 'draw-knives, hubs half cut', None),
+ 'bowyer':               ('work', False, [(CR, 'staves of swamp oak, drying'), (LB, 'feathers for fletching')], 'draw-knives and a bow half shaved', None),
+ 'digger':               ('work', True, [(CR, 'finds not yet cleaned'), (TJ, 'lamp oil')], 'brushes, a lamp and lockpicks', None),
+ 'lost property':        ('small', True, [(LB, 'gloves and hats'), (WB, 'shoes, none of them a pair')], 'a ring, a purse and one glove', None),
+ 'grain sampler':        ('work', True, [(LB, 'samples, a basket to a landing'), (WB, 'sweepings')], 'bowls of grain and a tally', None),
+ 'kit mender':           ('small', True, [(CR, 'straps and buckles'), (WB, 'rags')], 'leather, wax and a dented helm', None),
+ 'weight checker':       ('small', True, [('scroll chest', 'the book of the balance')], 'weights in order and a small file', None),
+ 'field papers':         ('small', True, [('scroll chest', 'field claims')], 'a field map and a knotted cord', None),
+ 'seed sorter':          ('small', True, [(LB, 'seed, picked over'), (WB, 'chaff')], 'seed in heaps, good and bad', None),
+ 'scales':               ('small', True, [(CR, 'moon sugar in plain crates'), (LB, 'empty purses')], 'scales, a tally and small coin', None),
+ 'day board':            ('work', False, [(LB, 'sickles, lent by the day'), (WB, 'wading sandals')], 'tally sticks and chalk', None),
  'cloth mender':         ('small', True, [(LB, 'clothes waiting to be mended'), (WB, 'scraps sorted by colour')], 'needles, thread, a coat in pieces', None),
  'scribe for hire':      ('small', True, [('scroll chest', 'copies of what was written for whom'), (LB, 'spoiled paper, kept for its backs')], 'ink, pens and a letter begun', None),
  'lamp trimmer':         ('small', True, [(TJ, 'lamp oil'), (CR, 'lamps brought in from the lane')], 'wicks, shears, a lamp in pieces', None),
@@ -71,12 +81,13 @@ def bench(p, q):
         return
     if k == 'shelf': i = p.add('ledge', 'wall shelf', 'store', [{'hung': q['id']+'-wall', 'along': 'middle', 'height': h} for h in (1.4, 1.2)]+p.cards('hung', (.5, .2, .8), height=1.4), q.get('note', ''), serves=p.serves); return
     kind, sits, beside, on, over = TRADE[k]; note = q.get('note') or k; i = None
-    if kind is None: p.add('rack', 'drying rack', 'store', [{'middle': q['id'], 'faces': f} for f in 'nesw']+p.spot(q), 'hides and cloth hang here until they are dry', must=True, serves=p.serves)
+    if kind is None: p.add('rack', 'drying rack', 'store', [{'middle': q['id'], 'faces': f} for f in 'nesw']+p.spot(q), q['note'] if q.get('note') and 'air' not in q['note'] else 'hides and cloth hang here until they are dry', must=True, serves=p.serves)
     elif kind == 'floor':
         i = p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'nsew'], f'the {k} works sitting on the ground')
     else: i = p.add('bench', ['work table', 'small table'] if kind == 'work' else ['small table'], 'table', p.spot(q), f'the {k}\'s bench, in the best light' if q['role'].endswith('station') else note, must=True, user=me, serves=p.serves)
     if i and sits and kind != 'floor': p.add('seat', 'stool', 'seat', [{'at': i, 'side': 'front'}, {'at': i, 'side': 'left'}, {'at': i, 'side': 'right'}], 'the work is done sitting', must=True, user=me)
     if i and on: p.goods(i, 'tools', me, 'some', on)
+    if k == 'drying rack' and 'herb' in (q.get('note') or ''): beside = [(LB, 'dry already')]
     for n, (piece, what) in enumerate(beside):
         sides = ('left', 'right') if n % 2 == 0 else ('right', 'left'); at = i if i and kind != 'floor' else q['id']
         puts = [{'at': at, 'side': s, 'gap': .06, 'faces': 'same'} for s in sides]+p.cards(at=(.1, .9, .5))
@@ -86,6 +97,8 @@ def bench(p, q):
 
 def still(p, q):
     """The resin seller's still room: a set a visitor may use, the seller's own still beside it."""
+    if p.rec['building'] != 'ResinShop':          # a house's own: the set on its table, and room to work
+        a = p.add('brew', 'work table', 'table', p.spot(q), q.get('note') or 'potions are made here', must=True, user=p.folk, serves=p.serves); p.add('alchemy', 'alchemy set', 'station', [{'on': a}], 'whoever makes potions', must=True, user=p.folk, serves=p.serves); return
     a = p.add('brew', 'work table', 'table', p.spot(q), 'a visitor may use it without passing the counter', must=True, user=p.folk, serves=p.serves); p.add('alchemy', 'alchemy set', 'station', [{'on': a}], 'whoever makes potions', must=True, user=p.folk, serves=p.serves)
     b = p.add('bench', 'small table', 'table', [{'at': a, 'side': s, 'gap': g} for g in (.02, .3) for s in ('left', 'right')], 'the seller\'s own work', user=p.folk); p.add('still', 'still', 'dressing', [{'on': b, 'where': [.3, .5]}], 'resin is run off slowly here', user=p.folk)
     for n, v in ((EAR, [.1, .6]), (MIR, [.9, .6])): p.add('dry', n, 'dressing', [{'over': a, 'where': v}, {'over': q['id'], 'where': v}], 'dries in the warmth of the still')

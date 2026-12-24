@@ -1,12 +1,10 @@
 {"room": "Canal04Return1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "FoodSweetroll", "record": "ALCH", "on": "bench-a", "goods": "goods-a", "pose": [-1.482, -1.059, 0.8, 2.944], "owner": "the laundry worker"},
-  {"id": "loose-2", "edid": "Bucket01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.482, -0.669, 0.8, 3.1227], "owner": "the laundry worker"},
-  {"id": "loose-3", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.691, -1.058, 1.014, 0.1209], "owner": "the laundry worker"},
-  {"id": "loose-4", "edid": "BasicTankard01", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [-1.711, -0.322, 1.63, 3.1416], "owner": "the laundry worker"},
-  {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-b", "pose": [-1.704, -0.172, 1.644, 0.1106], "owner": "the laundry worker"},
-  {"id": "loose-6", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [-1.681, 0.255, 1.659, 3.2022], "owner": "the laundry worker"},
-  {"id": "loose-7", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.259, -1.639, 0.0, 0.9849], "owner": "the laundry worker"},
-  {"id": "loose-8", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [0.009, -2.089, 0.0, 2.6649], "owner": "the laundry worker"},
-  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.48, 3.652, 0.0, 4.7105], "owner": "the laundry worker"}
+  {"id": "loose-1", "edid": "ALPAClutterScrolls04", "record": "STAT", "on": "bench-a", "goods": "goods-a", "pose": [-0.219, 2.43, 0.8, 5.3846], "owner": "Shalku"},
+  {"id": "loose-2", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.048, 2.14, 1.014, 0.8095], "owner": "Shalku"},
+  {"id": "loose-3", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.435, -0.731, 0.98, 1.1071], "owner": "Shalku"},
+  {"id": "loose-4", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.164, -0.19, 1.08, 2.6097], "owner": "Shalku"},
+  {"id": "loose-5", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.171, -0.19, 1.251, 2.5707], "owner": "Shalku"},
+  {"id": "loose-6", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.172, -0.182, 1.422, 2.7067], "owner": "Shalku"},
+  {"id": "loose-7", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.487, 3.663, 0.0, 4.6482], "owner": "Shalku"}
  ]}

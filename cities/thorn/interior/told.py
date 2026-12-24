@@ -92,6 +92,39 @@ WORK = '''a hammer|a saw|a jar of nails|twine|a chisel|a rag stiff with wax|a ma
 GIVE = '''a candle|ash in a silver bowl|a flower|a feather|a cup of wine|an egg|a coin|a garland|bread|a shell|a small skull|honey|fruit|a lock of flax in a dish|a hymn on paper|amber|a sprig, a leaf from the Hist|a wreath|a clay cup|salt in a dish|a knife that was theirs|a glove that was hers'''.split('|')
 SEP = '. Here: '
 DECK = dict(household=KEEP, kitchen=EAT, papers=WRITE, tools=WORK, offerings=GIVE)
+# Houses that took a new use, and floors with a holder of their own.
+OWN.update({
+ 'Canal01': 'a list of boats and what each may load|a half shaped stave and a knife|a peg to string a bow on|a quill with its feather gone|a map of the timber camps|a receipt for forty planks|wax for bow cord|a saw with one new tooth|a mug with wood dust in it',
+ 'Canal01Return1': 'a wooden sword and its strap|a bandage, washed and rolled|a glove with the palm worn through|a list of who owes for lodging|a shield strap to be sewn|a flask passed round|a boot with a coin under the insole, says its owner|a tooth, knocked out in practice|a whistle to stop a bout',
+ 'Canal02': 'a book with a family\'s name cut out|a folio of house drawings|a novel with its end torn off|a letter from a house that burnt|a price list, crossed out twice|a feather for a bookmark, in a hymnbook|a primer with five owners\' names in it|a lamp set well away from the paper|a journal bought for its cover',
+ 'Canal02Return1': 'a map drawn from memory|a coil of rope with one bad yard marked|a lamp with a shutter|wall marks copied out on paper|a potsherd in a dish|a list of who went down and who came up|a hammer and three pegs|a boot full of grit|a flask, the third one this month',
+ 'Canal03Return1': 'a cake of grey salt|a salt scoop|a jug with a chipped lip|a knife for trimming hides|a contract for six jars of brine|a pair of thick gloves|a tally of hides by the boat|a cord with nine knots in it|soap that has not helped',
+ 'Canal04Return1': 'soap cut in squares|a coin found in a shirt|a button tin and a lace end|a letter gone soft in the wash|a list of bundles|a key ring and a peg|a tooth in a twist of paper|a glove whose partner never came',
+ 'Canal04Return1.1': 'soap in a crock|a shirt with a watchman\'s number on it|three pegs and a peg with a face|a jug for rinsing|a flat iron and a hot coal|a linen list from the palace|a sleeve pinned to its coat|a dish of ash for the lye',
+ 'Canal04Return1.2': 'a map of Kharraluhl, with a door inked in|a lamp, full and trimmed|a letter that begins "when you are back"|his other glove|half a pot, cleaned|a mug washed and put back|a coin for luck, left behind|a journal with nine blank pages',
+ 'Canal04Return1.3': 'two lists of the same crates|ink in two colours|a pot of paste and a knife|a quill cut very fine|a manifest with one line too many|a candle burnt right down',
+ 'Canal05': 'a sling for an arm, made from a shirt|a lump of river stone and a hammer|a potsherd in a dish|a spade worn to half its length|a mug of cold tea|a map of the lower stairs|a peg off a tent|a bottle for the pain, half gone',
+ 'Canal05Return1': 'eleven hats and a list of whose|a flute left for a tab|a glove that nobody asks for|a cane, its silver top loose|a coin that is not real|a letter found under a table|a mug from the tavern|a pipe with a chewed end',
+ 'Canal06': 'samples of saltrice, dish by dish|a grain scoop|a tally of six harvests|a ledger of who paid late|a feather and a coin that weigh the same|a loaf from the new flour|a mouse skull, for a warning|a jar of last year\'s grain|a letter from a village headman',
+ 'Canal07': 'a boot being waxed|a strap and a mallet|a whistle on a thong|a pot of nails|a glove with a burnt thumb|wine better than a watchman buys|a list of the night watch|a coin put on its edge',
+ 'Canal08': 'bar iron and a sample nail|a price list for linen by the yard|yesterday\'s receipts|a hinge from up the coast|a chisel still in its grease|a hymn and a garland for the saints|a small coin that is not real|a lace end pinned to paper|a letter from Tear',
+ 'Canal08Return1': 'a flower steeped for red|a spoon stained blue|a dish of madder root|a shirt dyed twice|a crock with writing nobody can read|linen squares, one of each colour|a glove, green to the wrist|a pattern worked in straw|a price for black, on paper',
+ 'Canal09': 'lead lumps in a dish of wax|a coin cut in half to look inside|a ledger of short measure|a letter with nobody\'s name on it|a hammer for stamping lead|a certificate of measure|a bowl of grain and one of salt|a glove dropped in a hurry',
+ 'Canal10': 'a dish of moss|seed in a twist of paper|a pestle and mortar, green inside|a jar of water with a flower in it|a leaf pressed in a book|a list of what grows on the upper pass|a spoon used for planting|a pot of honey for the cough|bark cut in strips',
+ 'Canal11': 'a family tree on paper, mostly crossings out|a silver spoon with an initial|a list of guests and their grandmothers|a neighbour\'s jug, not yet returned|a letter begun twice|a plate of figs, or something like fruit|a deed to a house in Tear|a jar of marsh honey',
+ 'Canal12.1': 'a petition on good paper|a judgement copied out fair|a map of the disputed field|a gift of eggs, to be sent back|a sprig from the Hist in a cup|a book of field law|a plain mug|a deposition with a thumb mark',
+ 'Canal13': 'a dish of shell discs|a drill bow and its cord|a brass plate polished on one side|a coin green from the water|a feather and a claw, strung|a pot of glue|a pattern in knotted cord|a gem of glass',
+ 'Canal13.1': 'a list with no names on it|a coin pile and a candle|a sugar twist, not for tea|a knife under a glove|a lockpick|a mug for whoever is on the door|a receipt, burnt at one end',
+ 'Canal22': 'a judgement to argue with|two mugs, one for each side|a primer of speeches|a quill with a bitten end|a deposition, folded small|a bowl of fruit for a pupil who does well',
+ 'Canal22.1': 'a judgement not yet read out|a deed closed with wax of two colours|a letter not yet opened|a field map drawn by one side|the same field, on the other side\'s map|a candle stub|a glove, for evidence',
+ 'Canal25Return1': 'a cracked bottle|a lamp nobody has filled|a poor drawing of a dog|a child\'s shoe|a dead leaf that blew in|a letter for somebody who has gone|a jar of spare pegs|a cup with dust in it',
+ 'Canal25Return2': 'a jug and a small ladle for filling lamps|a wick knife and a rag|a list of lamps and lanes|a lantern glass, cracked|a flask for the cold hour|a glove black with soot|a crust and some cheese|a whistle on a horn peg|wax in a dish',
+ 'Canal25Return2.1': 'a drawing of a carved stone|a rubbing of an old door|a letter from Tsonac|a journal of the road|a quill packed in straw|a map with one ruin ringed|a clean cup, upside down',
+ 'Canal26.1': 'a shirt sleeve woven too narrow|yellow ends in a bowl and a knife|a basket of straw|a pattern on paper, much rubbed|a peg for the loom',
+ 'Canal27': 'a bandage, boiled and rolled|a bowl with a spoon standing in it|a flask of something bitter|a dish of poppy heads and a pestle|a stained apron|a list of who has the fever|a jug of boiled water|a candle for the night visit|garlic on a cord',
+ 'Canal27.1': 'a mug with a bent spoon|a doll, lent|a book read four times|a flute played badly|a bandage tin|a bowl of broth going cold|a letter home, in somebody else\'s writing|a cane by the bed',
+})
+
 SAME = {'fish, rice and a jug': 'fish, saltrice and a jug', 'spindle and carding combs': 'spindle and carding cards'}          # words no loose piece shows, said another way
 BLAND = {'small things in daily use', 'in daily use', "whatever was in somebody's hands", 'put up here and forgotten', 'what is wanted at night', 'the good things, out of reach', 'the tools of the house', 'small tools and spare parts'}
 
