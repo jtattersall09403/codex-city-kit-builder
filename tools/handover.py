@@ -87,6 +87,15 @@ KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] fo
         .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
 
 
+def costs(city, draft):
+    """What the last export breaks of docs/cost.md's budget: a place over it is not handed over."""
+    if not any((Path(draft)/r).exists() for r in ('refs.jsonl', 'refs')): return []        # rooms alone: they have checks of their own
+    if not (Path(draft)/'cost.json').exists(): return [f'no {city} cost.json: export with the shared nif.write of main, which writes it']
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'kits/core'))
+    from lite import cost
+    return ['cost: '+b for b in cost.faults(city, draft)]
+
+
 def message(draft):
     """The reader's whole message: each unread picture with its kind of place, the yardsticks, the form of a row."""
     rows = [r for r in load(draft) if not r.get('read')]; kinds = sorted({r['kind'] for r in rows if r.get('kind') in KIND})
@@ -124,7 +133,7 @@ def main(argv):
     p = sub.add_parser('check'); p.add_argument('city')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft)+costs(a.city, draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':

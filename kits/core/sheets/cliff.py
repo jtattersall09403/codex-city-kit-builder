@@ -114,7 +114,7 @@ def _weed(n, seed):
     c = r(col); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4), r(cut), r(up)
 
 
-def cover(seed=1, grass=((.012, .018, .004), (.058, .080, .016), (.145, .165, .045))):
+def cover(seed=1, grass=((.018, .026, .006), (.090, .120, .028), (.20, .23, .07))):
     """(colour, height, shine, metres, alpha) of the shared sheet."""
     from . import leaf
     c, h, a, sh = np.zeros((N, N, 3), 'f4'), np.zeros((N, N), 'f4'), np.ones((N, N), 'f4'), np.full((N, N), .08, 'f4'); row = {k: (round(p * N), round(q * N)) for k, (p, q) in ROWS.items()}
@@ -126,7 +126,7 @@ def cover(seed=1, grass=((.012, .018, .004), (.058, .080, .016), (.145, .165, .0
     ground('turf', 'leafy_grass', grass, .05, 1., .05, 2)
     ground('rubble', 'rocks_ground_09', ((.32, .305, .28), (.74, .725, .69), (.88, .87, .84)), .10, .9, at=300)
     ground('pebble', 'ganges_river_pebbles', ((.14, .135, .125), (.52, .51, .49), (.78, .77, .75)), .10, .9, .25, at=200)
-    ground('bark', 'bark_brown_01', ((.035, .024, .015), (.150, .105, .068), (.30, .235, .165)), .05, 1.1, .12, 1, True, at=500)
+    ground('bark', 'bark_brown_01', ((.033, .026, .019), (.135, .112, .085), (.30, .262, .21)), .05, .78, .12, 1, True, at=500)
     p, q = row['fringe']; k, al, up = _hang(N, q - p, seed + 5, 1500, 420, (122, 140, 58)); c[p:q], a[p:q], h[p:q] = k, al, .02 * up
     p, q = row['cells']; n = N // 8; fern, fh, _, _, fa = leaf.leaf(leaf.Leaf(low=(28, 40, 14), high=(104, 124, 48), plants=('fern', 'grass', 'beard', 'broad', 'mat', 'mat2', 'ivy', 'bush'), seed=seed + 2)); C8 = leaf.cells(leaf.Leaf(plants=('fern', 'grass', 'beard', 'broad', 'mat', 'mat2', 'ivy', 'bush')))
     M = fern.shape[0]
@@ -140,7 +140,7 @@ def cover(seed=1, grass=((.012, .018, .004), (.058, .080, .016), (.145, .165, .0
         k, al, up = _weed(n, seed + 20 + i); put(i, k[:q - p], al[:q - p], .02 * up[:q - p])
     Y, X = np.mgrid[0:q - p, 0:n].astype('f4'); r = np.hypot(X - n / 2, Y - (q - p) / 2) / (n / 2); r2 = r * (1 + .10 * noise(seed + 9, 6, 20)[:q - p, :n]); ring = .5 + .5 * np.sin(r2 ** .8 * 52 + .8 * noise(seed + 10, 20, 90)[:q - p, :n]); put(7, np.array((.23, .165, .10), 'f4') * (.55 + .5 * ring)[..., None] * (1 - .5 * ease(r, .8, 1.))[..., None], np.ones_like(r), .003 * ring)
     p, q = row['wattle']; Y, X = np.mgrid[0:q - p, 0:N].astype('f4'); rods = 9; i = (Y * rods / (q - p)).astype(int); f = Y * rods / (q - p) - i; step = N / 20; ph = X / step * np.pi + (i % 2) * np.pi; out = np.sqrt(np.maximum(1 - (2 * f - 1) ** 2, 0)); wave = np.cos(ph); g = np.random.default_rng(seed + 3)
-    Lb = scan('bark_brown_01', turned=True)[0][100:100 + q - p]; k = np.array((.17, .115, .065), 'f4') * (g.uniform(.6, 1.25, rods)[np.minimum(i, rods - 1)] * (.25 + .75 * out) * (.72 + .28 * wave) * Lb ** .6)[..., None]; c[p:q], h[p:q] = k, .020 * out + .018 * wave
+    Lb = scan('bark_brown_01', turned=True)[0][100:100 + q - p]; k = np.array((.150, .120, .082), 'f4') * (g.uniform(.6, 1.25, rods)[np.minimum(i, rods - 1)] * (.25 + .75 * out) * (.72 + .28 * wave) * Lb ** .6)[..., None]; c[p:q], h[p:q] = k, .020 * out + .018 * wave
     ks = sorted(row.values())                       # no dark line between rows: each runs on to the next
     for (p0, q0), (p1, _) in zip(ks[:-1], ks[1:]):
         m = (q0 + p1) // 2; c[q0:m], h[q0:m], a[q0:m] = c[q0 - 1], h[q0 - 1], a[q0 - 1]; c[m:p1], h[m:p1], a[m:p1] = c[p1], h[p1], a[p1]
