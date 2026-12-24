@@ -1,0 +1,346 @@
+{
+ "calvian": {
+  "rows": {},
+  "sheets": [],
+  "spaces": [
+   "Camp",
+   "Lookout",
+   "Tower"
+  ]
+ },
+ "dressing": {
+  "rows": {
+   "cities/dressing/pieces/houses.py": 1,
+   "cities/dressing/pieces/narrow.py": 1,
+   "cities/dressing/pieces/trades.py": 1,
+   "cities/dressing/props.py": 1
+  },
+  "sheets": [
+   "ArgDreDrift",
+   "ArgDreMarsh",
+   "ArgDreOak",
+   "ArgDreRed"
+  ],
+  "spaces": [
+   "boatshop",
+   "bookshop",
+   "herbalist",
+   "home",
+   "market-corner",
+   "quay-corner",
+   "shop",
+   "shrine",
+   "tavern"
+  ]
+ },
+ "fort-thornmoth": {
+  "rows": {
+   "cities/fort-thornmoth/build/carpentry.py": 7,
+   "cities/fort-thornmoth/build/court.py": 2,
+   "cities/fort-thornmoth/build/fittings.py": 1,
+   "cities/fort-thornmoth/build/masons.py": 1,
+   "cities/fort-thornmoth/build/mending.py": 5,
+   "cities/fort-thornmoth/build/ownsheets.py": 1,
+   "cities/fort-thornmoth/build/rampart.py": 1,
+   "cities/fort-thornmoth/build/ranges.py": 2,
+   "cities/fort-thornmoth/build/river.py": 2,
+   "cities/fort-thornmoth/build/yard.py": 2,
+   "cities/fort-thornmoth/interior/joinery.py": 5,
+   "cities/fort-thornmoth/interior/roomshell.py": 3
+  },
+  "sheets": [
+   "ashlar",
+   "bond",
+   "court",
+   "leaf",
+   "metal",
+   "openings",
+   "reed",
+   "rock",
+   "rubble",
+   "spar",
+   "tile",
+   "wares"
+  ],
+  "spaces": [
+   "FortJetty",
+   "FortToll",
+   "FortWalk",
+   "FortWest",
+   "FortYard",
+   "MothArms",
+   "MothBarracks",
+   "MothBond",
+   "MothCaptain"
+  ]
+ },
+ "gideon": {
+  "rows": {
+   "cities/gideon/interior/furniture.py": 3
+  },
+  "sheets": [],
+  "spaces": [
+   "giovesse-common",
+   "giovesse-stair",
+   "giovesse-ward",
+   "giovesse-yams",
+   "watch-hatch",
+   "watch-lantern",
+   "watch-pier",
+   "watch-terrace"
+  ]
+ },
+ "highwater": {
+  "rows": {
+   "cities/highwater/afloat.py": 1,
+   "cities/highwater/cave.py": 1,
+   "cities/highwater/dress.py": 1,
+   "cities/highwater/home.py": 1,
+   "cities/highwater/stock.py": 2
+  },
+  "sheets": [
+   "HigFlow",
+   "HigHorn",
+   "HigLeaf",
+   "HigLeafB",
+   "HigMoss",
+   "HigPetal",
+   "HigPetalB",
+   "HigRim",
+   "HigRock",
+   "HigShingle",
+   "HigSkirt",
+   "HigUnder",
+   "TsoIn_timber",
+   "YsaFibre"
+  ],
+  "spaces": [
+   "BoatLeaf",
+   "Cavern",
+   "FirstLeaf",
+   "Flower",
+   "HoleMouth",
+   "NetLeaf",
+   "RampFoot",
+   "ReedLeaf"
+  ]
+ },
+ "rocks": {
+  "rows": {
+   "cities/rocks/parts.py": 1
+  },
+  "sheets": [
+   "clay",
+   "coast",
+   "cover",
+   "mesa",
+   "mud",
+   "ridge",
+   "river",
+   "root"
+  ],
+  "spaces": []
+ },
+ "teel-fen": {
+  "rows": {},
+  "sheets": [
+   "RooAmber",
+   "RooMud",
+   "RooSkin",
+   "RooStrand"
+  ],
+  "spaces": [
+   "BodyNorth",
+   "BodySouth",
+   "Creek",
+   "Egg",
+   "Kneel",
+   "Lip",
+   "RoomOfHands"
+  ]
+ },
+ "thorn": {
+  "rows": {
+   "cities/thorn/workshop/construction/roof_review.py": 3
+  },
+  "sheets": [
+   "ashlar",
+   "bark",
+   "cloth",
+   "flags",
+   "gilt",
+   "glaze",
+   "glyph",
+   "leaf",
+   "metal",
+   "mud",
+   "openings",
+   "plaster",
+   "relief",
+   "rubble",
+   "setts",
+   "thatch",
+   "tile",
+   "timber",
+   "trim",
+   "wares",
+   "weave",
+   "wood",
+   "worn"
+  ],
+  "spaces": [
+   "Arrival",
+   "BarrackWalk",
+   "Cistern",
+   "Coldbrine",
+   "CourtWest",
+   "DryingLane",
+   "FieldShelter",
+   "ForgePass",
+   "FortJetty",
+   "FortRoad",
+   "FortToll",
+   "FortYard",
+   "GableRow",
+   "GrainBend",
+   "GrainYard",
+   "Hearing",
+   "HideYard",
+   "LowerPass",
+   "LowerRim",
+   "Market",
+   "MillAlley",
+   "NineCourt",
+   "PublicBerth",
+   "PuntLane",
+   "RecordLane",
+   "ReedEnd",
+   "RushWalk",
+   "SaltCourt",
+   "SaltriceQueenDeck",
+   "ShipQuay",
+   "ShrineCourt",
+   "SmithYard",
+   "StepsEast",
+   "StepsWest",
+   "StoneQuay",
+   "TempleWalk",
+   "TollArch",
+   "WagonRest",
+   "WeighYard",
+   "YardCut"
+  ]
+ },
+ "tsonac": {
+  "rows": {
+   "cities/tsonac/exterior/ts_build.py": 2,
+   "cities/tsonac/workshop/bindings/coexist.py": 1
+  },
+  "sheets": [
+   "carve",
+   "flags",
+   "hide",
+   "metal",
+   "months",
+   "rock",
+   "roof",
+   "small",
+   "soil",
+   "trim",
+   "vine",
+   "wall",
+   "wallwet",
+   "wood"
+  ],
+  "spaces": [
+   "ApothecaryStores",
+   "CaravanHouse",
+   "CartStore",
+   "CarversHomes",
+   "CarversYard",
+   "CookRow",
+   "DreamLodgings",
+   "ElderEast",
+   "ElderWest",
+   "FruitReturn",
+   "GamMeeshHouse",
+   "HighWatch",
+   "HuntersHouse",
+   "ListeningRoom",
+   "LowWatch",
+   "MarketHomes",
+   "MasonEast",
+   "MasonWest",
+   "QuarryBunks",
+   "QuarryHouse",
+   "QuayHouse",
+   "RaftStore",
+   "SapSeller",
+   "SmokeHouse",
+   "TreeMindersHall",
+   "Wheelwright",
+   "Xanmeer",
+   "bank-walk",
+   "breakers-court",
+   "cargo",
+   "cart-pass",
+   "council-walk",
+   "fountain",
+   "hearth-court",
+   "hist-square",
+   "market",
+   "market-north",
+   "masons-lane",
+   "petition-court",
+   "quay",
+   "quay-stair-north",
+   "quay-terrace",
+   "temple-back",
+   "thorn-causeway",
+   "water-stair",
+   "west-way"
+  ]
+ },
+ "wreck": {
+  "rows": {
+   "cities/wreck/cargo.py": 1,
+   "cities/wreck/ship.py": 3
+  },
+  "sheets": [],
+  "spaces": [
+   "PaleHarvest"
+  ]
+ },
+ "ysan": {
+  "rows": {
+   "cities/ysan/haul.py": 1,
+   "cities/ysan/life.py": 1,
+   "cities/ysan/works.py": 3
+  },
+  "sheets": [
+   "TsoIn_paving",
+   "TsoIn_rubble",
+   "TsoIn_slab",
+   "TsoIn_timber",
+   "YsaDeep",
+   "YsaFibre",
+   "YsaScale",
+   "YsaSea",
+   "YsaStone",
+   "glow"
+  ],
+  "spaces": [
+   "Bench",
+   "Burner",
+   "Buyer",
+   "DrownedHall",
+   "Fire",
+   "HeadHall",
+   "Jetty",
+   "Lane",
+   "Mason",
+   "Shed",
+   "Trader"
+  ]
+ }
+}
