@@ -33,6 +33,15 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | Not under-furnished | no room has fewer pieces than the range measured in the game's own rooms for the same floor; the boat holds are over it, and more would close the way past the mast |
 | Locks by wealth | a door marked locked in the table takes its household's lock when the rooms are taken in |
 
+## Left at 90
+
+- Six shops have no counter, because none fits with room to stand at it: Archive, Home15, Home16, Home29, Home37, HomeUpperGateHerbDryer. They sell from a shelf, a table or a built ledge.
+- Wall candle, table candle, peg shelf, narrow bed, small chest and tapestry are each in about half the rooms.
+- The four boat rooms have 7 to 17 kinds of thing. More would close the way through them.
+- Two cask pieces, the candle frame and the drawer cabinet are 3,016 to 3,360 triangles, over the 2,500 we aim at.
+- The folding screen shows a narrow gap beside its cloth, and the made pieces have slivers at some joints.
+- In fourteen rooms some built cloth, cord or glass has one side only. The list is below; the cure is in the building, not in its furniture.
+
 | Made piece | Model | Triangles | Rooms | Made for | Held pieces tried first |
 |---|---|---|---|---|---|
 | bakery counter | `GidFurnBakeryCounter` | 1003 | Home21 | a baker who sells from the front room | tried: small low shelf (open front, nothing to show the wares on), counter (too long) |
