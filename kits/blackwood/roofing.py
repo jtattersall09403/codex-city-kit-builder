@@ -255,29 +255,61 @@ def sheeted(f):
     return getattr(f,'profile','source')=='game' and not f.lod and baked.has('rooftile')
 
 
-def tile_sheet(f,corners,at):
-    """A flat run of roof with the tiled picture. at(point) gives covers across and courses up, both counted from the eave's corner."""
+# Under the picture the face follows the rows of covers and pans up the whole slope: eight triangles a row, however long it is.
+RIPPLE=((.25,0.),(.38,.066),(.62,.066),(.75,0.))          # part of a lane across, metres over the pan
+
+
+def ripple(u):
+    """For the painter: the way the rippled face looks at u metres across, (x, z) of its normal."""
+    s=[(RIPPLE[-1][0]-1,0.),*RIPPLE,(RIPPLE[0][0]+1,0.)];x=np.asarray(u)/GAUGE[0]%1;k=np.clip(np.searchsorted([p[0] for p in s],x,'right')-1,0,len(s)-2)
+    dx=np.array([(q[0]-p[0])*GAUGE[0] for p,q in zip(s,s[1:])]);dz=np.array([q[1]-p[1] for p,q in zip(s,s[1:])]);n=np.hypot(dx,dz);return (-dz/n)[k],(dx/n)[k]
+
+
+def _cut(p,at,edge,keep):
+    """The part of a flat outline on one side of a line up the slope."""
+    out=[]
+    for a,b in zip(p,p[1:]+p[:1]):
+        s,t=(at(a)[0]-edge)*keep,(at(b)[0]-edge)*keep
+        if s>=0:out.append(a)
+        if s*t<0:w=s/(s-t);out.append(tuple(i+(j-i)*w for i,j in zip(a,b)))
+    return out
+
+
+def tile_sheet(f,corners,at,foot=None):
+    """A run of roof with the tiled picture. at(point) gives covers across and courses up, both counted from the eave's corner.
+    foot is the height of the board the lowest edge stands over: the mouths of the covers there are closed down to the pans."""
     # Two roofs of one house never show the same tiles side by side.
-    n=sum(map(ord,f.key))+7*len(f.faces['rooftile']);a,b=n*5%LANES,n*7%COURSES
-    f.face('rooftile',corners,uv=[((u+a)/LANES*SHEET,(v+b)/COURSES*SHEET) for u,v in map(at,corners)])
+    n=sum(map(ord,f.key))+7*len(f.faces['rooftile']);a,b=n*5%LANES,n*7%COURSES;corners=[tuple(map(float,c)) for c in corners]
+    us=[at(c)[0] for c in corners];low=min(at(c)[1] for c in corners);line=[(k+u,h) for k in range(int(min(us))-1,int(max(us))+2) for u,h in RIPPLE]
+    for (u,h),(w,g) in zip(line,line[1:]):
+        p=_cut(corners,at,u,1);p=_cut(p,at,w,-1) if len(p)>2 else p
+        if len(p)<3:continue
+        rise=lambda c:h+(g-h)*min(1,max(0,(at(c)[0]-u)/(w-u)));q=[(x,y,z+rise((x,y,z))) for x,y,z in p]
+        f.face('rooftile',q,uv=[((s+a)/LANES*SHEET,(t+b)/COURSES*SHEET) for s,t in map(at,p)])
+        if h==g and h:
+            e=sorted((c for c in p if at(c)[1]<low+1e-6),key=lambda c:at(c)[0])
+            if len(e)>1:
+                m=abs(e[-1][0]-e[0][0])*.54;l,r=e[0],e[-1];f.face('smoked',[(l[0]-m,l[1]+.003,l[2]),(r[0]+m,r[1]+.003,r[2]),(r[0],r[1]+.003,r[2]+h),(l[0],l[1]+.003,l[2]+h)])
 
 
 def eave_cover(f,x,a,b,base,r,mat):
     """A cover of the first course: a thick mouth, the bore dark. Its head sinks under the sheet."""
-    n=6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
+    high=f.org[2]>9 or f.plain_above is not None
+    n=4 if high else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
     arc=lambda r,y,z:[(x+r*cos(q),y+lean*cos(q),z+r*sin(q)) for q in t]
     out,bore,head=arc(r,a,base),arc(r-thick,a+.002,base),arc(r*.86,b,base-.034);u=[r*q for q in t]
     for j in range(n):
-        k=j+1;f.face(mat,[out[k],out[j],head[j],head[k]],phase,[(u[k],0),(u[j],0),(u[j],b-a),(u[k],b-a)]);f.face(mat,[out[j],out[k],bore[k],bore[j]],phase)
-    f.face('smoked',bore,phase)
+        k=j+1;f.face(mat,[out[k],out[j],head[j],head[k]],phase,[(u[k],0),(u[j],0),(u[j],b-a),(u[k],b-a)])
+        if not high:f.face(mat,[out[j],out[k],bore[k],bore[j]],phase)
+    f.face('smoked',out if high else bore,phase)           # ten metres overhead the thickness of a tile's lip is not a pixel
 
 
 def sheet_field(f,W,end,H,pitch,n):
     """A lean-to against a wall that runs askew: its first course real, the tiled picture above it up to the wall."""
     slope=hypot(1,pitch);step=(W-.16)/n;roof=lambda y,h:H+pitch*(y-.5)+h;rng=f.r;first=.482+.40/slope
-    tile_sheet(f,[(x,y,roof(y,.085)) for x,y in ((0,first),(W,first),(W,end(W)-.1),(0,end(0)-.1))],lambda p:((p[0]-.08)/step,(p[1]-.482)*slope/GAUGE[1]))
-    for x,s in ((0,1),(W,-1)):f.face('fired',[(x,first,roof(first,0)),(x,end(x)-.1,roof(end(x)-.1,0)),(x,end(x)-.1,roof(end(x)-.1,.085)),(x,first,roof(first,.085))][::-s])
-    f.face('smoked',[(0,first,roof(first,.0)),(W,first,roof(first,.0)),(W,first,roof(first,.085)),(0,first,roof(first,.085))])
+    tile_sheet(f,[(x,y,roof(y,.055)) for x,y in ((0,first),(W,first),(W,end(W)-.1),(0,end(0)-.1))],lambda p:((p[0]-.08)/step,(p[1]-.482)*slope/GAUGE[1]))
+    for x,s in ((0,1),(W,-1)):f.face('fired',[(x,first,roof(first,0)),(x,end(x)-.1,roof(end(x)-.1,0)),(x,end(x)-.1,roof(end(x)-.1,.055)),(x,first,roof(first,.055))][::-s])
+    f.face('smoked',[(0,first,roof(first,.0)),(W,first,roof(first,.0)),(W,first,roof(first,.055)),(0,first,roof(first,.055))])
     f.face('fired',[(0,.482,roof(.482,.034)),(W,.482,roof(.482,.034)),(W,first+.02,roof(first,.012)),(0,first+.02,roof(first,.012))]);f.face('smoked',[(0,.482,roof(.482,.002)),(W,.482,roof(.482,.002)),(W,.482,roof(.482,.034)),(0,.482,roof(.482,.034))])
     axis=np.array([[1,0,0],[0,1/slope,-pitch/slope],[0,pitch/slope,1/slope]])
     with f.at(0,.5,H,axes=axis):
@@ -288,7 +320,7 @@ def _sheeted(f,width,slope,*,bed,top,spacing,course,overhang):
     """One slope: the first course real, and the tiled picture on a flat face from under its heads to the ridge."""
     count=max(1,round(width/spacing));pitch=width/count;rows=max(1,round(slope/course));gauge=slope/rows;rng=f.r
     half=lambda y:width/2 if top==width else width/2-(width-top)/2*y/slope
-    lift=lambda y:bed+.078-.014*y/slope;start=gauge-.075
+    lift=lambda y:bed+.046-.010*y/slope;start=gauge-.075
     line=[(-half(start),start),(half(start),start),(top/2,slope),(-top/2,slope)][:4 if top else 3]
     tile_sheet(f,[(x,y,lift(y)) for x,y in line],lambda p:((p[0]+width/2)/pitch,(p[1]+overhang)/gauge))
     h=half(start);f.face('smoked',[(-h,start+.004,bed+.01),(h,start+.004,bed+.01),(h,start,lift(start)),(-h,start,lift(start))])
@@ -361,14 +393,14 @@ def _crest(f,length,distant='clay'):
         if lean:
             # A run of ridge tiles, each stepping over the next: five faces round, a real lip, no bore but at the two ends.
             a=length*i/n-.033+f.r.uniform(-.006,.006);b=(i+1)*length/n+.02;r=f.r.uniform(.181,.188);m='smoked' if f.r.random()<.21 else 'fired';s=(f.r.random(),f.r.random());run=pi*r/5
-            row=lambda r,y,z=0:[(-r,y,-.173+z)]+[(r*cos(pi-j*pi/5),y,-.049+z+r*sin(j*pi/5)) for j in range(6)]+[(r,y,-.173+z)]
-            p,q,e=row(r,a),row(r-.029,b),row(r-.03,a);u=[-run/2-.1]+[(j-2.5)*run for j in range(6)]+[run/2+.1]
-            u=[-2.5*run-.124]+[(j-2.5)*run for j in range(6)]+[2.5*run+.124]
+            k=3 if f.org[2]>9 else 5;run=pi*r/k
+            row=lambda r,y,z=0:[(-r,y,-.173+z)]+[(r*cos(pi-j*pi/k),y,-.049+z+r*sin(j*pi/k)) for j in range(k+1)]+[(r,y,-.173+z)]
+            p,q,e=row(r,a),row(r-.029,b),row(r-.03,a);u=[-k/2*run-.124]+[(j-k/2)*run for j in range(k+1)]+[k/2*run+.124]
             from polish import rolled_normals
             rolled_normals(f,m,[p,q])
-            for j in range(7):
+            for j in range(k+2):
                 f.face(m,[p[j],p[j+1],q[j+1],q[j]],s,[(u[j],0),(u[j+1],0),(u[j+1],b-a),(u[j],b-a)])
-                f.face(m,[p[j+1],p[j],e[j],e[j+1]],s)
+                if k==5 or 0<j<k+1:f.face(m,[p[j+1],p[j],e[j],e[j+1]],s)
             if i==0:f.face('smoked',e[::-1])
             if i==n-1:f.face(m,q)
             continue
@@ -390,6 +422,10 @@ def _rivet(f,anchor,normal,r=.016):
     x=np.cross([0,0,1],z)
     x/=np.linalg.norm(x)
     with f.at(*anchor,axes=np.stack([x,np.cross(z,x),z],axis=1)):
+        if getattr(f,'lean',False):
+            q=[(r*cos(j*pi/2),r*sin(j*pi/2),0) for j in range(4)]
+            for j in range(4):f.face('bronze',[q[j-1],q[j],(0,0,.013)])
+            return
         ring=[(r*cos(j*pi/3),r*sin(j*pi/3)) for j in range(6)]
         foot=[(x,y,-.025) for x,y in ring]
         crown=[(.9*x,.9*y,.006) for x,y in ring]

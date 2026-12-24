@@ -41,7 +41,7 @@ Per cent below is my own mark, not a reader's.
 | 8 Watch: ground floor and terrace | 85 | not yet looked at with the real models of the held pieces | this one |
 | 8 Castle: common, yam beds, stair foot | 85 | held pieces only; the same look is owed | this one |
 | 8 Castle: the ward | 85 | the same look is owed | this one |
-| Cost, by docs/cost.md | 70 | all placements together 11.41 to 4.09 million triangles before the lead's own cut; 42 models still over 6,000; the paving, wall and port limits are not measured here; a blind reading is owed | this one |
+| Cost, by docs/cost.md | 70 | all placements together 11.41 to 4.00 million triangles before the lead's own cut; 43 models still over 6,000; the paving, wall and port limits are not measured here; a blind reading is owed | this one |
 | 7 Second look at everything | 80 | the open rows above, and a reading beside Skyrim's own places | this one |
 | 5 Glass and candles of the great halls' lamps | 90 | the glass is a material of its own; the rooms' session writes the `kind` in its rows (pull request 8, 00:38) | 17c7f97 |
 | Furniture: beds, seats and work places outdoors | 90 | no beds outdoors; every seat and work place is reached and used in the check | this one |
@@ -77,3 +77,15 @@ The rulings read on 24 December that bear on this work, one line each:
 - Spice market stalls and the three serpents: the serpents are creatures the lead places; the stalls are looked at after the cost list.
 
 **A reader who was not told which was which looked at 15 pairs.** Seen by them: the tile roofs from close (flat above the eaves), the thatch and the paving of the reed houses, the low walls beside the castle's stair, the arch piers of the ruins. Not seen: streets, kerbs, the bank, the piers, the South Watch stair. The new stone trim on Tenement28 read better than the old. What was seen is being cured and is marked "wait" in `CHANGED-cost-1.md`.
+
+## 24 December, noon: cost, what the reader saw is cured
+
+- **Tile roofs:** the flat face now follows the rows of tiles up the slope, about eight triangles a row. The picture lies on it.
+- **Thatch:** loose reeds hang over the lip of every course.
+- **Castle stair:** the stones of its low walls have their worn edges again.
+- **Reed court:** the shade between the stones is lighter.
+- **Gutters on sloping streets:** the dark slits were end faces standing up in the hollow. They are gone.
+- **Long steps:** the stone's picture runs along each step. Across, a whole stair showed upright stripes.
+- **Gate arches:** the joints are drawn on both sides, not only the outer one.
+- **Crane quay:** the slabs had lost their joints. They have them again, over a dark bed.
+- **Cut further:** arches, tiles and ridge tiles more than nine metres up, balusters, the boats' bronze waves, ivy stems, nails in the walkways, the harbour crane.

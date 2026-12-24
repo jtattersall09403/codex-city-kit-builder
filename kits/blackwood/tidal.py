@@ -113,7 +113,7 @@ def bank(f,freeboard=2.61):
  # complete 4.8 m bearing in the bays immediately above the stairs.
  B=f.box;r=random.Random('wet apron/'+f.key)
  B('splash',0,0,-2.86,4.8,6.8,5.371,hit=True)
- B('basalt',0,0,-.118,4.8,6.8,.181)
+ B('shadow' if f.lean else 'basalt',0,0,-.118,4.8,6.8,.181)
  f.hit(0,0,-.09,4.801,6.8,.18)
  # A slight depression under cart wheels, then a fall to the drain.
  cuts=[-2.981,-2.497,-1.913,-1.391,-.852,-.281,.266,.768,1.223]
@@ -231,7 +231,7 @@ def walk(f,freeboard=1.02):
     u=s*1.222+r.uniform(-.026,.024)
     for d in (-1,1):
      t=v+d*(b-a)*.223
-     f.turn('iron',u,t,[(z-.016,.016),(z+.005,.017),(z+.01,.012)],6)
+     f.turn('iron',u,t,[(z-.004,.018),(z+.009,.012)],4) if f.lean else f.turn('iron',u,t,[(z-.016,.016),(z+.005,.017),(z+.01,.012)],6)
     if j%5==1:
      # End checks taper to zero before reaching the bearing spike.
      u=x+s*(w*.5-.017)

@@ -490,6 +490,7 @@ def seep(f,rng,x,y,z,depth,sign=1):
             blade=[q,(p0+s*u,p1+sign*.57*u,p2+.28*u),
                    (p0+s*1.389*u,p1+sign*1.149*u,p2-1.658*u),
                    (p0+.21*s*u,p1+sign*.98*u,p2-1.272*u)]
+            if getattr(f,'lean',False) and (i+s//2)%2:continue         # leaves by turns, not in pairs
             f.sheet('moss',blade)
         p=q
 

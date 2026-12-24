@@ -211,6 +211,9 @@ def vine(f,points,diameter):
             out=_unit(travel)
             if out@_unit(points[1]-points[0])<-.55:
                 points=np.insert(points,2,points[1]+out*1.35*diameter,axis=0)
+    if getattr(f,'lean',False):
+        from fabric import lean_path
+        points=lean_path(points,.011)         # the painted leaves cover a stem's small bends
     strand(f,points,.5*diameter,mat='moss',ends=.366,sides=5 if master(f) else 3)
 
 

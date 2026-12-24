@@ -129,6 +129,11 @@ def painted(f):
     return f.lean and baked.has('thatch')
 
 
+def _loose():
+    from leafsheet import enabled
+    return enabled()
+
+
 def _course(f,pt,rows,cells,*,skin=None,under=False,flip=False):
     """One course of the roof: the picture from the ragged lower lip up to under the next course, and the lip's own cut face.
     rows is [(u, lip v, head v)] along the course; cells counts sheaves along u from the first station."""
@@ -139,6 +144,10 @@ def _course(f,pt,rows,cells,*,skin=None,under=False,flip=False):
         o=slice(None,None,-1) if flip else slice(None)
         skin('thatch',k[o],shift,uv[o]);low=-.05 if under else .0
         skin('rush',[k[1],k[0],pt(a,p-.07,low),pt(b,q-.07,low)][o])
+        if _loose():
+            # Reeds that worked loose hang over the lip and break its line.
+            w=(.25,.5) if int(ca*7)%2 else (.5,.25);v,h=(.17,-.13) if under else (.20,.075)
+            f.face('leafcards',[pt(a,p+v,h),pt(b,q+v,h),pt(b,q-.05,zb+.007),pt(a,p-.05,za+.007)][o],uv=[(w[0],0),(w[1],0),(w[1],.499),(w[0],.499)][o])
         if under:skin('rush',[pt(b,q-.07,low),pt(a,p-.07,low),pt(a,p-.3,-.159),pt(b,q-.3,-.159)][o])         # and its underside, back to the bed
 
 

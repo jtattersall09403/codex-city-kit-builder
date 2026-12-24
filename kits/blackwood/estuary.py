@@ -34,7 +34,7 @@ def pier(f,rails=True):
    z=f.r.uniform(-.009,.006)
    plank(f,(y+v)/2,f.r.uniform(3.114,3.236),v-y,z,'oak' if i==3 else 'drift')
    for x in (-1.222,1.222):
-    f.turn('iron',x,(y+v)/2,[(z-.014,.019),(z+.007,.016)],5)
+    f.turn('iron',x,(y+v)/2,[(z-.014,.021),(z+.007,.016)],4 if f.lean else 5)
  for s in (-1,1):
   x=s*1.465
   f.box('drift',s*1.226,0,-.238,.247,4,.294,.011)
