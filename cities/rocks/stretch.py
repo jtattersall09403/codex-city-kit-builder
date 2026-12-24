@@ -130,7 +130,7 @@ class Land:
                 if k in self.P and getattr(self.P[k], 'turf', None) is not None and not k.startswith('Stack'):
                     if k + ' grass' not in made: made[k + ' grass'] = parts.tufts(K, self.P[k], np.random.default_rng(len(made)))
                     if made[k + ' grass'].count: refs.append((k + ' grass', at, yaw, s))
-            L = E[g.integers(0, len(E), 9000)]; o = 1.6 + 16 * g.random(len(L)) ** 1.7; o[2600:] = -3 - 30 * g.random(len(L) - 2600); X = L[:, 0] - np.sin(L[:, 2]) * o + g.normal(0, .5, len(L)); Y = L[:, 1] + np.cos(L[:, 2]) * o + g.normal(0, .5, len(L)); Z, d = self.height(X[None], Y[None]); _, bare = earth(X[None], Y[None], Z, d); ok = ((d[0] > 1.2) | (d[0] < -2.5)) & (bare[0] < .2) & (Z[0] > getattr(self, 'water', -99) + .3); f = scene.Mesh(); parts.blades(K, f, np.stack((X, Y, Z[0]), 1)[ok], g)
+            L = E[g.integers(0, len(E), 5600)]; o = 1.6 + 16 * g.random(len(L)) ** 1.7; o[2600:] = -3 - 30 * g.random(len(L) - 2600); X = L[:, 0] - np.sin(L[:, 2]) * o + g.normal(0, .5, len(L)); Y = L[:, 1] + np.cos(L[:, 2]) * o + g.normal(0, .5, len(L)); Z, d = self.height(X[None], Y[None]); _, bare = earth(X[None], Y[None], Z, d); ok = (((d[0] > 1.2) & (Z[0] > L[:, 3] - .3)) | (d[0] < -2.5)) & (bare[0] < .2) & (Z[0] > getattr(self, 'water', -99) + .3); f = scene.Mesh(); parts.blades(K, f, np.stack((X, Y, Z[0]), 1)[ok], g)
             if f.count: made['grass'] = f; refs.append(('grass', (0, 0, 0), 0, 1))
         views = [dict(v) for v in self.view if not pick or v['name'] in pick]; made['man'] = scene.person()
         for v in views:
@@ -181,7 +181,7 @@ def earth(country, bare=None, water=None):
         P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < 1.4) * soft((1.7 - Z + .5 * n) / 1.)
         if water is not None: b = np.maximum(b, soft((water + e.get('wet', .5) + .15 * n - Z) / .2))
         b = torn(P, b); c = blend(b, np.array(e['soil']) * (1 + .18 * n)[..., None], np.array(e['turf']) * (1 + .22 * n + .22 * m)[..., None])
-        if water is not None: c = c * ((1 - .25 * soft((water + .30 - Z) / .3)) * (1 - .45 * soft((water + .085 + .04 * _noise(P, 28, .9, 2) - Z) / .05)))[..., None]
+        if water is not None: c = c * ((1 - .25 * soft((water + .30 - Z) / .3)) * (1 - .55 * soft((water + .040 + .022 * _noise(P, 28, .9, 2) - Z) / .022)))[..., None]
         return np.clip(c, .02, 2.2), b
     return f
 

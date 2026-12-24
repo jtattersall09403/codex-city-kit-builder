@@ -138,11 +138,11 @@ def blades(K, m, spots, g):
     return m
 
 
-def tufts(K, q, g, many=5.):
+def tufts(K, q, g, many=12.):
     """For a picture only: the grass the game grows on a turfed top, as a mesh of its own. No piece has it (docs/plant-kit.md: grass is the game's). Two cards each."""
     m = Mesh(); T = q.turf; top = T[5:] if len(T) > 8 else T; L = float(np.linalg.norm(np.diff(top[0], axis=0), axis=1).sum()); n = len(top); far = np.linalg.norm(top - top[:1], axis=2).mean(1); far = far / max(far[-1], 1e-6); bare = getattr(q, 'bare', None); high = np.percentile(top[..., 2], 80)
     for _ in range(int(L * many)):
-        j = int(g.integers(top.shape[1])); r = g.random(); f = g.uniform(0, .12) if r < .5 else g.uniform(.50, .80) if r < .85 else g.uniform(.1, .5); p = top[int(np.abs(far - f).argmin()), j]
+        j = int(g.integers(top.shape[1])); r = g.random(); f = g.uniform(0, .14) if r < .45 else g.uniform(.1, .8); p = top[int(np.abs(far - f).argmin()), j]
         if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .5, high * .5): continue
         blades(K, m, [p], g)
     return m
