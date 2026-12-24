@@ -7,9 +7,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
 from furnish.check import check, loose
-from furnish.put import facing, turned
+from furnish.put import BARE, Boxes, Room, Unput, backed, facing, table, turned
 
 I = np.eye(3)
+P = table()['pieces']
 SOLIDS = [((2.5, 2, -.1), (5.4, 4.4, .2), I), ((2.5, 2, 2.9), (5.4, 4.4, .2), I), ((2.5, 4.1, 1.4), (5.4, .2, 2.8), I),
           ((-.1, 2, 1.4), (.2, 4.4, 2.8), I), ((5.1, 2, 1.4), (.2, 4.4, 2.8), I), ((1.5, -.1, 1.4), (3.4, .2, 2.8), I), ((4.8, -.1, 1.4), (.8, .2, 2.8), I)]
 ROOM = dict(shell='Test', arrival=[3.8, .7, 0, 0], doors=[dict(position=[3.8, -.1, 0, 0], arrival=[3.8, .7, 0, 0])],
@@ -210,6 +211,21 @@ class Furnish(unittest.TestCase):
         room, why = put.lay(ROOM, rows, put.Boxes(SOLIDS), P, standing={'t': [2., 2., 0., 0.]})
         self.assertEqual((why, room.things['t'].pose), ({}, [2., 2., 0., 0.]))
         self.assertIn('s', room.things)
+
+    def test_a_wall_thing_has_wall_behind_all_of_it(self):
+        """An arch, a doorway or the end of a wall behind part of a hanging or a wall shelf: it is moved to whole wall, and said where there is none."""
+        rug = dict(id='rug', piece='woven panel', role='dressing', why='x', put=dict(hung='s', along=.62, height=1.8, **{'in': 'zone:A'}))
+        arch = [*SOLIDS, ((3.8, -.1, 2.35), (1.2, .2, .9), I)]          # the wall goes on over the way in, 2.4 m up
+        hangs = lambda solids: Room(ROOM, Boxes(solids), P)
+        room = hangs(arch)
+        t = room.put(rug)
+        self.assertLessEqual(backed(room.world, t), BARE)
+        t.pose[0] = 3.3
+        self.assertGreater(backed(room.world, t), .25)
+        self.assertEqual(backed(room.world, room.put(dict(rug, put=dict(rug['put'], hung='w', along=.5)))), 0)
+        hole = [((-.1, 2, .5), (.2, 4.4, 1.), I) if b[0][0] == -.1 else b for b in arch]        # a west wall that ends a metre up
+        with self.assertRaises(Unput):
+            hangs(hole).put(dict(rug, put=dict(rug['put'], hung='w', height=1.3)))
 
     def test_facing(self):
         for own in ('+x', '-y'):
