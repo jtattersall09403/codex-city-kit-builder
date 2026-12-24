@@ -1,0 +1,32 @@
+{
+ "room": "NineCourt",
+ "about": "two jars, one tray of petals someone still brings",
+ "table": "7a09cfffbce7",
+ "things": [
+  {
+   "id": "bench-1",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-1-spot"
+   },
+   "user": "the Nine",
+   "why": "somewhere to sit and wait",
+   "pose": [
+    4.77,
+    -3.88,
+    -0.008,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "small, quiet and little used"
+  }
+ ],
+ "narrow": []
+}

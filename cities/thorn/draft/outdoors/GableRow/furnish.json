@@ -1,7 +1,7 @@
 {
  "room": "GableRow",
  "about": "a covered bend of small rich shops, their best outside",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "back-bench-1",
@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the shops of the row",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -4.173,
+    4.799,
+    0.067,
+    5.9971
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "shelf-1-goods",
@@ -42,5 +49,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

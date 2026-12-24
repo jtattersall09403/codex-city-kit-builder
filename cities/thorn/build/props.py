@@ -126,6 +126,8 @@ def boat(L, B, D, rig):
     for q in (-1, 1):
         G = np.array([[np.array([s*L/2*(1 if k else .94), q*w(s)*[.0, .72, 1.][k], [keel(s), keel(s)*.35+sheer(s)*.2, sheer(s)][k]]) for k in (0, 1, 2)] for s in S]); U = np.array([[(s*L/4, k*.45) for k in (0, 1, 2)] for s in S]); m.grid('wood', G, U, np.array([[.4, .75, 1.]]*n), True, q < 0); I = G*[.96, .9, 1.]; I[:, 0, 2] += .12; m.grid('wood', I, U, .6, True, q > 0)
         for a, b in zip(S, S[1:]): m.beam('trim' if rig else 'wood', g(a, q)+[0, 0, .03], g(b, q)+[0, 0, .03], .1+.06*rig, .12+.08*rig, .9, (.38, .42) if rig else None)
+    if not rig:          # bottom boards clear of the waterline, or the sea lies inside her
+        for x0, x1 in zip(S[1:-1], S[2:-1]): m.quad('wood', (x0*L/2, -w(x0)*.82, .10), (x1*L/2, -w(x1)*.82, .10), (x1*L/2, w(x1)*.82, .10), (x0*L/2, w(x0)*.82, .10), None, .62)
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
     if rig:
         m.poly('wood', [(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)

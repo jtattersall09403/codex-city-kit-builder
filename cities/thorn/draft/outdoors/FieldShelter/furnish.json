@@ -1,7 +1,7 @@
 {
  "room": "FieldShelter",
  "about": "what the gang carries",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the Vicecanons",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    -3.53,
+    -0.576,
+    0.22,
+    1.7671
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "the bedroll and the work spots"
   }
- ]
+ ],
+ "narrow": []
 }

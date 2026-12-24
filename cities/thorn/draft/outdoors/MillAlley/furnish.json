@@ -1,7 +1,7 @@
 {
  "room": "MillAlley",
  "about": "the broken stone still leans where it was dropped",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -47,7 +47,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the millers",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    -0.456,
+    3.123,
+    0.014,
+    1.3406
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -56,5 +63,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

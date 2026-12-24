@@ -1,7 +1,7 @@
 {
  "room": "CourtWest",
  "about": "a court before the hall, kept seemly",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "back-bench-1",
@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -3.083,
+    1.09,
+    -0.0,
+    0.3197
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "visitors stand here"
   }
- ]
+ ],
+ "narrow": []
 }

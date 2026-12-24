@@ -1,7 +1,7 @@
 {
  "room": "StoneQuay",
  "about": "stone, timber, pots and clay from the country round",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -143,7 +143,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the stone market",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    4.517,
+    6.887,
+    0.0,
+    2.1066
+   ],
+   "form": "ware:OilJar"
   },
   {
    "id": "firewood-1",
@@ -153,7 +160,14 @@
     "fills": "firewood-1-spot"
    },
    "user": "the stone market",
-   "why": "fuel for tonight"
+   "why": "fuel for tonight",
+   "pose": [
+    -7.276,
+    -9.763,
+    0.0,
+    2.1248
+   ],
+   "form": "ware:SplitLogs"
   }
  ],
  "left_free": [
@@ -162,5 +176,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

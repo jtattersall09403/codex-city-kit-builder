@@ -1,7 +1,7 @@
 {
  "room": "Coldbrine",
  "about": "field baskets come in here every evening",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -77,7 +77,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the gate watch",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    5.19,
+    0.175,
+    0.003,
+    3.9338
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "store-barrel-1",
@@ -90,7 +97,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the gate watch",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    0.454,
+    -4.659,
+    0.037,
+    3.9338
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -99,5 +113,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

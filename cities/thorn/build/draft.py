@@ -127,7 +127,7 @@ def choose_lights(p, lamps):
     B = []
     for r in p.refs:
         if planting(r) or r[0] in STAND_IN: continue
-        lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); X = np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])]) @ np.array([[c, s], [-s, c]])*r[3]+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*r[3]]), *world([*X.max(0), r[1][2]+hi[2]*r[3]])))
+        lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); k = np.broadcast_to(r[3], 3); X = (np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])])*k[:2]) @ np.array([[c, s], [-s, c]])+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*k[2]]), *world([*X.max(0), r[1][2]+hi[2]*k[2]])))
     B = np.array(B); n = np.zeros(len(B), int); rank = {PRE+'FireBowl': 0, PRE+'LampPost': 1}
     for l in sorted(lamps, key=lambda l: (rank.get(l['fixture'], 2), l['at'])):
         q = np.array(l['at']); hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < near(l); l['light'] = bool((n[hit] < 4).all()); n[hit] += l['light']
@@ -175,7 +175,7 @@ def dressing(p):
 
 
 def run(models=False):
-    t = time.time(); OUT.mkdir(exist_ok=True); p = scene.one_sided(scene.assemble()); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))
+    t = time.time(); OUT.mkdir(exist_ok=True); import pickle; scene.Place.__module__ = '__main__'; p = scene.assemble(); __import__('__main__').Place = scene.Place; scene.KEPT.write_bytes(pickle.dumps(p)); p = scene.one_sided(p); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))          # the scene is kept, so a picture is always of what was last exported
     hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
     lamps = [dict(id=wid('fire', f['fixture'], *np.round(f['at'], 2)), kind=f['kind'], at=world(f['at']), **({'width': f['width']} if 'width' in f else {}), fixture=PRE+f['fixture'] if f['fixture'] in ('FireBowl', 'LampPost') else 'built in', belongs=f['belongs']) for f in scene.fires(p)]; lit, most, spot = choose_lights(p, lamps); save('fires.json', lamps); print(lit, 'of', len(lamps), 'fires cast light; most on one model', most, ', at one spot', spot)
     sp_ = uses.spots(p, scene.height, world, turn); save('spots.json', sp_); import outdoors; print('outdoors', outdoors.write(p, sp, sp_, ANCHOR)); occ = occluders(B); save('occluders.json', occ)

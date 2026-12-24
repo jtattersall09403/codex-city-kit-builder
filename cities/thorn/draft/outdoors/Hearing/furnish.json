@@ -1,7 +1,7 @@
 {
  "room": "Hearing",
  "about": "people wait here to be heard; nothing stands where a person is let go",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -110,7 +110,14 @@
     "fills": "bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait"
+   "why": "somewhere to sit and wait",
+   "pose": [
+    14.713,
+    3.22,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
   },
   {
    "id": "bench-2",
@@ -120,7 +127,14 @@
     "fills": "bench-2-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait"
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -0.477,
+    3.613,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
   },
   {
    "id": "small-table-1",
@@ -130,7 +144,14 @@
     "fills": "small-table-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "where the reckoning is done"
+   "why": "where the reckoning is done",
+   "pose": [
+    11.011,
+    1.558,
+    -0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
   },
   {
    "id": "small-table-1-stool",
@@ -141,7 +162,14 @@
     "side": "front"
    },
    "user": "the Vicecanons",
-   "why": "whoever works at the table"
+   "why": "whoever works at the table",
+   "pose": [
+    11.693,
+    1.558,
+    -0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "small-table-1-goods",
@@ -183,5 +211,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

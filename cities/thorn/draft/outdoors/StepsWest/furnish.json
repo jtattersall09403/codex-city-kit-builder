@@ -1,7 +1,7 @@
 {
  "room": "StepsWest",
  "about": "a rest for those who climb",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "back-bench-1",
@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the ward",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    7.048,
+    -1.179,
+    -0.0,
+    3.1707
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "a stair's landing"
   }
- ]
+ ],
+ "narrow": []
 }

@@ -101,7 +101,7 @@ class Ground:
 
 
 OPEN = {'field-hist': 1.2, 'FieldShelter': .3, 'QuestBerth': .3, 'SaltriceQueenDeck': .5, 'ShipQuay': .6, 'StoneQuay': .6, 'Arrival': .6, 'FortJetty': .3, 'PublicBerth': .3, 'Bridge': .3, 'GrainYard': .5, 'EastWalk': .4}          # how far in from its edge
-SQUARE = {'Market', 'SaltCourt', 'WeighYard', 'GrainYard', 'ShipQuay', 'StoneQuay', 'Hearing', 'Cistern', 'FortYard'}; MATS = {'rugs', 'produce', 'sacks', 'bales', 'pots', 'spices', 'clothrack', 'crates', 'cargo', 'casks', 'sackpile', 'salt', 'handcart', 'stoneblocks', 'quaytimber', 'bench'}          # what sellers and porters set down away from a wall
+SQUARE = {'NineCourt', 'ForgePass', 'Market', 'SaltCourt', 'WeighYard', 'GrainYard', 'ShipQuay', 'StoneQuay', 'Hearing', 'Cistern', 'FortYard'}; MATS = {'rugs', 'produce', 'sacks', 'bales', 'pots', 'spices', 'clothrack', 'crates', 'cargo', 'casks', 'sackpile', 'salt', 'handcart', 'stoneblocks', 'quaytimber', 'bench'}          # what sellers and porters set down away from a wall
 LOOSE = {'jars', 'pots', 'produce', 'sacks', 'petalstray', 'bowls', 'traywork', 'coal', 'casks', 'coil', 'nets', 'salt'}          # sets of single things, each standing on its own bit of a sloping street
 
 

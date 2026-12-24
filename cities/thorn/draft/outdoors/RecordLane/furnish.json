@@ -1,7 +1,7 @@
 {
  "room": "RecordLane",
  "about": "boxes of claims wait for the hoist",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -54,5 +54,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

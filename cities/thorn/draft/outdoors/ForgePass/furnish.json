@@ -1,13 +1,24 @@
 {
  "room": "ForgePass",
  "about": "fuel put down where the forge takes it in",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "crates-1-goods",
    "role": "goods",
    "put": {
     "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "the smith",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-2"
    },
    "goods": "stores",
    "owner": "the smith",
@@ -21,5 +32,6 @@
    "at": "zone:A",
    "why": "narrow: deliveries pass here"
   }
- ]
+ ],
+ "narrow": []
 }

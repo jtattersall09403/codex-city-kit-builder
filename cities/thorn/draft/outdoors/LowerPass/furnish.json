@@ -1,7 +1,7 @@
 {
  "room": "LowerPass",
  "about": "water for the gate",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "crates-1-goods",
@@ -32,5 +32,6 @@
    "at": "zone:A",
    "why": "a stair"
   }
- ]
+ ],
+ "narrow": []
 }

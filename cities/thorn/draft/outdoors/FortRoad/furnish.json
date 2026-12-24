@@ -1,7 +1,7 @@
 {
  "room": "FortRoad",
  "about": "the road in: sellers catch the carts while they wait",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "tall-jar-1",
@@ -11,7 +11,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the ward",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    -20.219,
+    8.443,
+    0.364,
+    1.7561
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

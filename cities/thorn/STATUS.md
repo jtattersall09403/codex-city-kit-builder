@@ -9,11 +9,14 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - The stone market and its low quay, the stilt row, the grain yard, the island with its quays, cranes and houses, and the bridge with stairs down to the stilt deck.
 - Fort Thornmoth on its western rise, the toll road, the south road and the flooded rice beds cut into the land.
 - Walkable collision on every street, stair, deck and bridge. `build/walk.py` reaches 133 of 133 doors from the south gate and every named standing point (`walk.json`). This is a check on the collision geometry, not a walk in the game.
-- Far models for the 196 pieces over 512 units, 64 occlusion planes, 165 lamps of which 77 cast light.
+- Far models for the 196 pieces over 512 units, 64 occlusion planes, 165 lamps of which 61 cast light.
 - What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen to board, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, Llaros Seloth's two lanterns and name board, the field shelter, the toll bar, the fort's jetty, and 65 named points in `draft/spots.json`. `serves` is on every building and open space.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
 - Doors told apart by who lives there (temple, merchant, workshop, old Barsaebic, poor, plank), four wall lamps, painted wall feet, rain runs and bare patches, climbers with a woody foot, treads of long stones, and Thorn's own harbour crane.
 - Gables of the quay and merchant houses end in a turned gilt spire over painted barge boards. Nothing crossed, nothing Nordic.
+
+- The 61 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods (stalls, carts, sacks, casks, crates, bales, large jars, timber, stone) in one draw for each half cell, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us. Steps, landings and the ways people and carts take are kept clear, so the stair lanes carry flags overhead instead.
+- Window glass and lamp glass are materials of their own, `paneglass` and `lampglass`.
 
 ## Checks
 
@@ -28,8 +31,10 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - The ship's hold and stern cabin, made by the interior session.
 - The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
 - The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the navigation mesh.
-- Dressing of the 61 spaces, planned in `draft/spaces.json`.
-- With every suggested plant kept, the heaviest 25 cells stand over the aim for draws and under the limit. Fewer plants, or held ones in one shape each, close that.
+- The plants, trees and climbers, which wait for the shared plant method.
+- Thorn's own gilt, woven wall, bark and rubble sheets, still to be replaced by the shared recipes.
+- What is under 90, item by item: [progress/WORKLOG.md](progress/WORKLOG.md).
+- With every suggested plant kept, the heaviest 25 cells stand over the aim for triangles and draws and under the limits. Fewer plants, or held ones in one shape each, close that.
 
 ## Not possible here
 

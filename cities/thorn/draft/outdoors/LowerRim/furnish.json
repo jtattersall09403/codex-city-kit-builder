@@ -1,7 +1,7 @@
 {
  "room": "LowerRim",
  "about": "gear for looking over hulls",
- "table": "00162121f402",
+ "table": "7a09cfffbce7",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the dock hands",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    2.689,
+    0.523,
+    0.0,
+    3.1542
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }
