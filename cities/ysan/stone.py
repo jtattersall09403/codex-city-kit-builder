@@ -9,7 +9,7 @@ import head
 from works import lamp
 from stock import SCALE, SEA, STONE, block, mesh, rand, tone as plain
 
-LEVELS = [-1.4, .02, 1.3, 2.55, 3.8, 5.02, 6.3, 7.55, 8.8, 10.1, 11.4, 12.7, 13.95, 15.2, 16.4, 17.6, 18.8, 19.95, 21.1, 22.2]
+LEVELS = [-1.4, .02, 1.3, 2.55, 3.8, 5.02, 6.3, 7.55, 8.8, 10.1, 11.4, 12.7, 13.95, 15.2, 16.4, 17.6, 18.8, 19.95, 21.1, 22.0, 23.2, 24.9]
 HEADS = [-1.2, .12, 1.0, 2.0, 2.98, 3.95, 4.93, 5.9, 6.85, 7.8, 8.6, 10.]
 OLD = np.array([.92, .90, .84])
 
@@ -22,10 +22,10 @@ def noise(P, k=1., s=0.):
 # the hide's rows run along a limb and lap towards its end: zone -> (from, to, which way is up, reach round it)
 ZONES = dict(back=((0, -3, 22), (0, -3, 0), (0, -1, 0)), thighL=((-5.3, -.6, 4.3), (-6.6, 9.8, 11.7), (0, 0, 1)), thighR=((5.3, -.6, 4.3), (6.6, 9.8, 11.7), (0, 0, 1)),
              shinL=((-6.6, 10.6, 13), (-6.5, 11.4, 0), (0, 1, 0)), shinR=((6.6, 10.6, 13), (6.5, 11.4, 0), (0, 1, 0)),
-             upper=(giant.SHO*(-1, 1, 1), giant.ELBOW, (0, 0, 1)), fore=(giant.ELBOW, giant.WRIST, (0, 1, 0)), stump=(giant.SHO, giant.SHO+(1., 2.9, -4.6), (0, 1, 0)))
+             upper=(giant.SHO*(-1, 1, 1), giant.ELBOW, (0, 0, 1)), fore=(giant.ELBOW, giant.WRIST, (0, 1, 0)), stump=(giant.SHO, giant.SHO+(1., 2.9, -4.6), (0, 1, 0)), rest=(*giant.REST, (0, 0, 1)))
 
 
-SIZE = dict(back=1.45, thighL=1.2, thighR=1.2, shinL=.95, shinR=.95, upper=1.1, fore=.80, stump=1.1)       # the hide's scales are great on the back and small towards the hand and foot
+SIZE = dict(back=1.2, thighL=1.1, thighR=1.1, shinL=1.1, shinR=1.1, upper=1.1, fore=1.0, stump=1.1, rest=1.0)       # one size of scale on every limb, so that they read as one body and the stair and its plinth as masonry
 
 
 def hide(zone, R=2.55):
@@ -68,7 +68,7 @@ def tail_uv(P, N):
 
 def part(c):
     c = c[None]
-    d = dict(trunk=giant.trunk(c), legL=giant.leg(c, -1), legR=giant.leg(c, 1), arm=giant.arm(c), hand=giant.hand(c), stump=giant.stump(c), tail=giant.tail(c), spine=giant.spines(c), lap=np.minimum(giant.lap(c), giant.stairs(c)))
+    d = dict(trunk=np.minimum(giant.trunk(c), giant.nape(c)), rest=giant.rest(c), legL=giant.leg(c, -1), legR=giant.leg(c, 1), arm=giant.arm(c), hand=giant.hand(c), stump=giant.stump(c), tail=giant.tail(c), spine=giant.spines(c), lap=np.minimum(giant.lap(c), giant.stairs(c)))
     if c[0, 2] > 17.6 and d["lap"][0] < .3:
         return "trunk"
     return min(d, key=lambda k: d[k][0])
@@ -111,6 +111,8 @@ def giant_paint(k, site, c, n, ch):
     new = new_giant(c, ch)
     col = tone(ch, new, c[2])
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=ch.uniform(.035, .10) if new and q not in ("lap", "hand") and n[2] < .5 else .01*new, part=q)       # a mended stone is left standing proud, to be dressed when all are in
+    if q == "lap":       # the stair and its plinth: smooth squared stone, paler and warmer than the hide
+        look["col"] = np.array([1., .93, .78])*ch.uniform(.78, .92)*(1. if new else 1.1)
     zone = None
     if q == "trunk" and not new and n[1] > .35 and 4.5 < c[2] < 19.5 and abs(c[0]) < 5.6:       # the belly's plates were always the pale stone: they part the body from the knees before it
         look.update(mat=STONE, col=np.array([.90, .83, .62])*ch.uniform(.70, .84))
@@ -120,13 +122,15 @@ def giant_paint(k, site, c, n, ch):
         s = -1 if q == "legL" else 1
         if c[2] > 4.6 and c[1] < 8.6 and (n[0]*s > .35 or n[2] > .55) and abs(c[0]) > 4.6:
             zone = "thigh"+q[-1]
-        elif c[1] >= 8.6 and c[2] > 4.6 and (n[1] > .3 or n[0]*s > .5):
+        elif c[1] >= 8.6 and c[2] > 3.2 and (n[1] > .3 or n[0]*s > .5):
             zone = "shin"+q[-1]
     elif q == "arm":
         if c[1] < 7.0 and c[2] > 13 and (n[2] > .2 or n[0] < -.4):
             zone = "upper"
-        elif c[2] < 13.4 and c[2] > 6.6:
+        elif c[2] < 13.4:
             zone = "fore"
+    elif q == "rest" and n[2] > -.6:
+        zone = "rest"
     elif q == "stump" and (n[0] > .3 or n[2] > .5 or n[1] < -.4):
         zone = "stump"
     if q == "hand" and c[2] > 1.0 and (n[:2] @ (np.array(giant.PALM[:2])-c[:2]) < 0 or n[2] > .6):       # hide on the backs of the fingers, bare stone on the palm's side
@@ -165,9 +169,9 @@ def head_paint(k, site, c, n, ch):
     return look
 
 
-def giant_pieces(faces=3000):
+def giant_pieces(faces=3500):
     out = {k: mesh.Mesh() for k in ("GiantTrunk", "GiantLegs", "GiantArm", "GiantTail")}
-    where = dict(trunk="GiantTrunk", spine="GiantTrunk", stump="GiantTrunk", lap="GiantLegs", legL="GiantLegs", legR="GiantLegs", arm="GiantArm", hand="GiantArm", tail="GiantTail")
+    where = dict(trunk="GiantTrunk", spine="GiantTrunk", stump="GiantTrunk", lap="GiantLegs", rest="GiantLegs", legL="GiantLegs", legR="GiantLegs", arm="GiantArm", hand="GiantArm", tail="GiantTail")
     note = {}
 
     class Split:
@@ -179,11 +183,11 @@ def giant_pieces(faces=3000):
         q = giant_paint(k, site, c, n, ch)
         M.to = where[q["part"]]
         return q
-    hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6) or (n[2] > .45 and c[2] > giant.NECK-.34 and abs(c[0]) < 4.2)       # the top of the neck is laid by itself: giant.rim
-    form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
-    form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1500, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
+    hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6) or (n[2] > .45 and giant.NECK-.34 < c[2] < giant.NECK+.25 and abs(c[0]) < 4.2 and giant.nape(c[None])[0] > .06)       # the top of the neck is laid by itself: giant.rim
+    form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 25.2), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
+    form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1900, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
     # the dark skin behind the joints lies close under the stones, or the sky shows past their edges; the hand's own is finer, for the fingers
-    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, 2050),
+    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 25.2), .27, 2050),
                         form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 850)])
     for name, on in (("GiantTrunk", lambda c: (c[:, 1] < 2.0) & (abs(c[:, 0]) < 10.5) & (c[:, 2] > 4)), ("GiantArm", lambda c: c[:, 0] < -9.2)):
         T = B[on(B.mean(1))]

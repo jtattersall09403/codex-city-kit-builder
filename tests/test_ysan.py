@@ -107,3 +107,13 @@ def test_no_sky_through_the_giant_or_the_head():
         for eye in eyes:
             hit = world.run(np.repeat([eye], len(P), 0).astype('f4'), (P-eye).astype('f4')) >= 0
             assert hit.all(), (eye, P[~hit][:3])
+
+
+def test_he_reads_as_a_seated_man():
+    """Shoulders wide and well above the knees, a waist drawn in, sky under the finished arm and between the shins. Built once as two towers and a lump."""
+    at = lambda x, y, z: giant.mass(np.array([[x, y, z]], float))[0]
+    wide = lambda y, z: np.ptp([x for x in np.arange(-12, 12, .1) if giant.body(np.array([[x, y, z]]))[0] < 0])
+    assert giant.SHO[2]-giant.KNEE[2] > 4 and wide(-3.1, 16.5) > 1.5*wide(-3.1, 10.5)
+    assert at(-6.6, 4.5, 13.2) > .2 or at(-6.6, 2.5, 13.2) > .2       # under the arm
+    assert at(0, 12.2, 8.) > 1 and at(5.5, 5.5, 4.) > .2             # between the shins, and under a thigh
+    assert giant.nape(np.array([[1.1, -5., giant.NECK+2]]))[0] < 0     # the neck broke ragged

@@ -24,7 +24,7 @@ H = math.pi/2
 JY = 4.3                       # the jetty's middle line
 JX = -4.5                      # its shore end
 GIANT = (-60., -21., math.radians(-95), 1.80)       # it faces east over the water: from the road its whole back, both shoulders and the arm it leans on; from the jetty its belly, knees and hand; from both, sky between it and its head
-HEAD = (-10.5, 11.3, math.radians(-98), .35)         # its chin on the shore beside the jetty's root, its eye on the sea
+HEAD = (-9.5, 14.8, math.radians(-50), .35)         # its chin on the shore beside the jetty's root; turned half away from road and jetty alike, so that both see its snout and its open jaw from the side
 
 
 def at(frame, x, y, z=0.):
@@ -51,7 +51,7 @@ SITE = [
     ("Timbers", -82.0, 3.0, 1.2, None, "hewn timber for the scaffold"),
     ("Lintel", -37.5, 6.4, .4, None, "a finished lintel on its sledge"),
     ("Hearth", -28.0, 3.2, 0, None, "the landing's cook fire"),
-    ("Banker", _bench[0], _bench[1], GIANT[2]+1.80, None, "the mason's bench"),
+    ("Banker", _bench[0], _bench[1], GIANT[2]-.1, None, "the mason's bench"),
     ("OddA", _next[0], _next[1], GIANT[2]+4.20, None, "the next stones for the arm"),
     ("OddA", -37.8, -16.0, 1.9, None, "blocks set down by the water"),
     ("OddB", -53.4, 15.6, .5, None, "blocks set down before the piles"),
@@ -86,6 +86,9 @@ def heights():
         k = .5-.5*np.cos(math.pi*np.clip((r-np.hypot(X-x, Y-y))/(.45*r), 0, 1))
         k = k*(z > .8)
         z = z*(1-k)+(GIANT[3]+up)*k
+    x, y, _ = at(HEAD, 0, 3.)       # the sand the tide has heaped under the chin, so that it lies on it and the tongue comes down to wet sand
+    k = .5-.5*np.cos(math.pi*np.clip((10.5-np.hypot(X-x, Y-y))/4.5, 0, 1))
+    z = np.where(z < .22, z*(1-k)+.22*k, z)
     G["z"] = z.tolist()
     return G
 

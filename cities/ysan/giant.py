@@ -20,40 +20,59 @@ TAIL = [(0, -6.0, 2.6, 5.2), (4.6, -10.6, 2.1, 4.4), (10.4, -11.4, 1.7, 3.5), (1
 
 
 def leg(P, s):
+    """A bent leg: thigh, knee cap, a shin with its calf behind, heel and three long toes."""
     m = np.array([s, 1, 1])
     hip, knee, foot = HIP*m, KNEE*m, FOOT*m
-    thigh = limb(P, hip, knee+(0, .6, .3), (5.0, 5.2), (4.3, 4.4), 1.1)
-    shin = limb(P, knee+(0, .5, .7), foot, (4.3, 4.6), (3.5, 3.9), 1.0, up=(0, 1, 0))
-    ankle = limb(P, foot+(0, .2, 3.1), foot+(0, .2, 1.9), (4.3, 4.7), (4.3, 4.7), .35, up=(0, 1, 0))       # a carved ring
-    sole = limb(P, foot+(0, -1.9, .1), foot+(0, 4.0, -.35), (3.9, 2.6), (4.7, 1.7), .5)
-    out = soft(.35, soft(.7, thigh, shin), ankle, sole)
+    thigh = limb(P, hip, knee+(0, .2, .1), (5.6, 6.2), (4.4, 4.4), 1.9)
+    cap = ball(P, knee+(0, 1.0, .35), (4.7, 4.3, 5.2))
+    shin = limb(P, knee+(0, .7, .2), foot+(0, -.1, 1.2), (4.1, 4.3), (2.9, 3.2), 1.35, up=(0, 1, 0))
+    calf = ball(P, knee+(.15*s, -.35, -4.2), (4.5, 4.7, 7.2))
+    heel = ball(P, foot+(0, -1.5, .5), (3.5, 4.2, 3.6))
+    sole = limb(P, foot+(0, -1.6, .35), foot+(0, 3.9, -.35), (3.3, 2.7), (4.8, 1.6), .75)
+    out = soft(.8, soft(1.0, thigh, soft(.8, shin, calf)), cap)
+    out = soft(.7, out, heel, sole)
     for i in (-1, 0, 1):       # three toes, each with its claw
-        a = foot+(i*1.55, 3.6, -.25)
-        out = soft(.18, out, limb(P, a, a+(i*.25, 2.0, -.15), (1.38, 1.7), (1.1, 1.25), .4))
-        out = soft(.05, out, limb(P, a+(i*.25, 1.8, .0), a+(i*.42, 3.3, -.75), (.72, .9), (.18, .24), .1))
+        a = foot+(i*1.6, 3.4, -.25)
+        out = soft(.16, out, limb(P, a, a+(i*.35, 2.4, -.1), (1.45, 1.9), (1.2, 1.4), .55))
+        out = soft(.05, out, limb(P, a+(i*.35, 2.1, .1), a+(i*.6, 4.0, -.75), (.8, 1.05), (.18, .24), .12))
     return out
 
 
 def trunk(P):
-    seat = box(P, (0, -2.6, 2.9), (14.2, 8.6, 6.4), 1.3)
-    belly = limb(P, (0, -2.7, 3.5), (0, -3.0, 11.0), (11.2, 7.6), (11.6, 7.2), 1.8, up=(0, 1, 0))
-    chest = limb(P, (0, -3.0, 9.8), (0, -3.2, 18.6), (11.8, 7.2), (13.6, 7.0), 1.5, up=(0, 1, 0))
-    yoke = limb(P, (-8.6, -3.2, 17.3), (8.6, -3.2, 17.3), (5.8, 4.6), (5.8, 4.6), 1.5)
-    neck = limb(P, (0, -3.0, 17.0), (0, -2.4, 23.4), (7.6, 7.0), (6.4, 5.9), 1.5, up=(0, 1, 0))
-    out = soft(.8, soft(1.1, seat, belly, chest), yoke)
-    # breast plates of a crocodile's underside: broad flat bands stepped down the front
-    for i in range(6):
-        z = 7.0+i*1.75
-        out = soft(.12, out, limb(P, (0, .55-.05*i, z), (0, .55-.05*i, z+1.45), (6.0-.25*i, 1.2), (6.0-.25*i, 1.5), .22, up=(0, 1, 0)))
-    collar = limb(P, (0, -3.1, 18.7), (0, -3.0, 19.9), (9.6, 8.6), (9.0, 8.1), .4, up=(0, 1, 0))
-    return soft(.25, soft(.6, out, neck), collar)
+    """Hips, a drawn-in waist, a broad chest of two plates, and shoulders that slope up to a short neck."""
+    Q = P*(0, 1, 1)+abs(P)*(1, 0, 0)       # both sides alike
+    seat = limb(P, (0, -2.6, -.6), (0, -2.6, 6.2), (13.4, 8.8), (11.6, 7.8), 2.2, up=(0, 1, 0))
+    belly = limb(P, (0, -2.7, 3.5), (0, -3.0, 11.6), (10.8, 7.4), (9.0, 6.2), 2.4, up=(0, 1, 0))
+    chest = limb(P, (0, -3.0, 9.6), (0, -3.3, 18.4), (9.0, 6.4), (15.4, 7.6), 2.5, up=(0, 1, 0))
+    breast = limb(Q, (.25, -.75, 15.1), (6.4, -1.25, 16.1), (3.3, 5.0), (2.7, 3.8), 1.15)
+    trap = limb(Q, (.6, -3.1, 19.7), (7.6, -3.2, 17.4), (5.4, 4.4), (4.8, 4.0), 1.5)
+    neck = limb(P, (0, -3.1, 17.0), (0, -2.8, 23.4), (7.6, 7.2), (6.7, 6.7), 1.6, up=(0, 1, 0))
+    out = soft(1.0, soft(1.2, seat, belly, chest), trap)
+    out = soft(.45, out, breast)
+    for i in range(4):       # a crocodile's belly: broad bands stepped down the front, below the breast
+        z = 6.2+i*1.72
+        out = soft(.12, out, limb(P, (0, .15-.16*i, z), (0, .1-.16*i, z+1.45), (6.6-.35*i, 1.5), (6.6-.35*i, 1.8), .35, up=(0, 1, 0)))
+    return soft(1.0, out, neck)
+
+
+JAG = {-3: .7, -2: 1.25, -1: 2.3, 0: 1.7, 1: 2.75, 2: 1.5, 3: .9}       # how high each stone of the broken nape still stands, across the neck
+
+
+def nape(P):
+    """What the break left standing of the neck: its back and one side, ragged, highest behind."""
+    x, y, z = P.T
+    k = np.clip(np.floor(x/1.12+.5), -3, 3)       # it broke along the joints
+    top = NECK+np.where(y < -4.0, sum(np.where(k == i, h, 0) for i, h in JAG.items()), np.where(y < -2.7, 1.25, .62))
+    wall = np.maximum(np.minimum(y+4.3, np.maximum(2.1-x, y+1.3)), z-top)
+    return both(limb(P, (0, -3.1, 19.0), (0, -2.85, 26.5), (7.5, 7.2), (6.5, 6.7), 1.4, up=(0, 1, 0)), wall, NECK-.6-z)
 
 
 def spines(P):
+    """The ridge down the back, tall enough to stand out against the sky from the road."""
     out = np.full(len(P), 99.)
-    for i, z in enumerate((4.6, 7.2, 9.9, 12.6, 15.2, 17.6)):
-        y, h = -6.4-.05*i, (1.5, 1.9, 2.2, 2.2, 1.9, 1.5)[i]
-        out = np.minimum(out, limb(P, (0, y+.8, z), (0, y-h, z+.75), (1.25, 2.5), (.5, .7), .16))
+    for i, z in enumerate((3.6, 6.4, 9.3, 12.3, 15.3, 18.2)):
+        y, h = (-6.6, -6.3, -6.1, -6.2, -6.6, -6.3)[i], (1.9, 2.5, 3.0, 3.1, 2.8, 2.1)[i]
+        out = np.minimum(out, limb(P, (0, y+1.0, z-.1), (0, y-h, z+1.35), (1.7, 3.0), (.5, .7), .18))
     return out
 
 
@@ -73,12 +92,14 @@ def tail(P):
 
 
 def arm(P):
-    """The finished arm: along to the elbow on the knee, then down to the hand on the ground."""
+    """The finished arm: along to the elbow on the knee, then straight down to the hand on the ground."""
     sh = SHO*(-1, 1, 1)
-    up = limb(P, sh, ELBOW, (4.6, 4.5), (4.0, 3.9), 1.05)
-    fore = limb(P, ELBOW+(-.2, .1, .2), WRIST, (4.2, 4.2), (3.3, 3.4), 1.0, up=(0, 1, 0))
-    cuff = limb(P, WRIST+(1.35, -.2, 3.6), WRIST+(.62, -.1, 1.7), (4.5, 4.5), (4.4, 4.4), .35, up=(0, 1, 0))
-    return soft(.3, soft(.6, ball(P, sh, (6.2, 6.2, 5.6)), up, fore), cuff)
+    up = limb(P, sh, ELBOW+(0, -.3, 0), (4.5, 4.5), (3.7, 3.8), 1.5)
+    elbow = ball(P, ELBOW+(-.1, .3, -.3), (4.5, 4.6, 4.6))
+    fore = limb(P, ELBOW+(-.2, .1, .2), WRIST, (3.9, 4.0), (2.7, 2.9), 1.3, up=(0, 1, 0))
+    swell = ball(P, ELBOW+(WRIST-ELBOW)*.33, (4.9, 4.8, 7.6))
+    cuff = limb(P, ELBOW+(WRIST-ELBOW)*.70, ELBOW+(WRIST-ELBOW)*.82, (3.55, 3.7), (3.3, 3.45), .7, up=(0, 1, 0))
+    return soft(.15, soft(.8, ball(P, sh+(-.3, 0, -.2), (6.6, 6.4, 6.4)), up, elbow, soft(.9, fore, swell)), cuff)
 
 
 def hand(P):
@@ -101,7 +122,24 @@ def hand(P):
 
 def stump(P):
     sh = SHO
-    return soft(.6, ball(P, sh, (6.2, 6.2, 5.6)), limb(P, sh, sh+(1.0, 2.9, -4.6), (4.6, 4.5), (4.3, 4.2), 1.0, up=(0, 1, 0)))
+    return soft(.8, ball(P, sh+(.3, 0, -.2), (6.6, 6.4, 6.4)), limb(P, sh, sh+(1.0, 2.9, -4.6), (4.6, 4.5), (4.1, 4.1), 1.4, up=(0, 1, 0)))
+
+
+REST = np.array([(7.7, 4.6, 12.0), (7.0, 9.3, 14.9)])       # the forearm that never fell: from its break to its wrist
+
+
+def rest(P):
+    """The other arm's end, still where it was carved: the forearm lies along the thigh and the hand hangs over the knee. Between it and the stump the masons work."""
+    a, w = REST
+    out = soft(.8, limb(P, a, w, (3.7, 3.5), (2.7, 2.3), 1.15), limb(P, w+(0, -.5, .1), w+(-.2, 2.9, .1), (3.1, 2.1), (5.0, 1.8), .7))
+    for i in range(4):       # four long fingers, spread, each with its knuckle and its claw
+        u, L = i-1.5, (3.5, 4.4, 4.2, 3.3)[i]
+        r = w+(-.2+u*1.26, 2.6, .05)
+        k, t = r+(u*.16, 1.75, -.45), r+(u*.42, 2.0, -L)
+        f = soft(.4, limb(P, r, k, (1.18, 1.5), (1.15, 1.5), .45), limb(P, k+(0, -.1, .3), t, (1.12, 1.4), (.92, 1.05), .4, up=(0, 1, 0)))
+        out = soft(.07, out, f, limb(P, t+(0, 0, .3), t+(u*.08, .25, -1.45), (.72, .8), (.14, .16), .1, up=(0, 1, 0)))
+    thumb = w+(-2.3, 1.2, -.2)
+    return soft(.15, out, limb(P, thumb+(.6, -.6, .2), thumb+(-.55, 1.3, -1.9), (1.3, 1.3), (.95, 1.0), .4), limb(P, thumb+(-.5, 1.2, -1.7), thumb+(-.6, 1.6, -3.0), (.7, .7), (.14, .14), .1))
 
 
 def lap(P):
@@ -135,12 +173,12 @@ def slope(P, a, b, w, more=0., down=99.):
 def stairs(P):
     d = np.full(len(P), 99.)
     for k, (a, b, w) in enumerate(FLIGHTS[1:3]):
-        q, *_ = slope(P, a, b, w+.1, 0.)
-        low = P[:, 2]*0+(0 if k == 0 else 10.)
+        q, top, *_ = slope(P, a, b, w+.1, 0.)
+        low = np.maximum(top-3.6, 0) if k == 0 else 10.       # it is carried by the thigh, with the sky under it by the knee
         d = np.minimum(d, np.maximum(q, low-P[:, 2]))
     q, *_ = slope(P, *FLIGHTS[3][:2], 1.5)
     d = np.minimum(d, np.maximum(q, 17.5-P[:, 2]))
-    return np.minimum(d, box(P, (-3.95, 11.0, 6.7), (3.0, 1.75, 14.4), .12))       # the pier under the landing at the knee
+    return np.minimum(d, limb(P, (-3.95, 11.0, 13.9), (-5.7, 10.9, 8.0), (3.0, 1.75), (1.2, 1.3), .12, up=(0, 1, 0)))       # the landing's bracket, grown out of the knee
 
 
 def free(P):
@@ -172,22 +210,22 @@ HOLE = (0, -2.45, 20.8, 3.9, 3.4)       # the open neck: middle, its floor, its 
 
 def fist(P):
     """The hand and the wrist it hangs from: small forms, so it is meshed finer and by itself."""
-    return np.maximum(np.minimum(hand(P), arm(P)), np.maximum(np.where(P[:, 0] > PALM[0]+3.6, P[:, 2]-3.8, -9.), -P[:, 2]-1.2))
+    return np.maximum(soft(.9, hand(P), arm(P)), np.maximum(np.where(P[:, 0] > PALM[0]+3.6, P[:, 2]-3.8, -9.), -P[:, 2]-1.2))
 
 
 def mass(P):
     """All of it at once, uncut: for the dark skin behind the joints."""
-    d = np.maximum(np.min([body(P), spines(P), tail(P), arm(P), hand(P), stump(P), stairs(P)], 0), -free(P))
+    d = np.maximum(np.min([body(P), spines(P), tail(P), arm(P), hand(P), stump(P), rest(P), stairs(P)], 0), -free(P))
     x, y, z, w, e = HOLE
-    return both(less(d, box(P, (x, y, z+3), (w, e, 6), .15), .05), P[:, 2]-NECK, -P[:, 2]-1.2)
+    return np.minimum(both(less(d, box(P, (x, y, z+3), (w, e, 6), .15), .05), P[:, 2]-NECK, -P[:, 2]-1.2), nape(P))
 
 
 def whole(P):
-    d = np.min([body(P), spines(P), tail(P), np.maximum(arm(P), 3.8-P[:, 2]), stump(P), stairs(P)], 0)
+    d = np.min([body(P), spines(P), tail(P), np.maximum(arm(P), 3.8-P[:, 2]), stump(P), rest(P), stairs(P)], 0)
     d = np.maximum(d, -free(P))
     x, y, z, w, e = HOLE
     d = less(d, box(P, (x, y, z+3), (w, e, 6), .15), .05)
-    return both(d, P[:, 2]-NECK, -P[:, 2]-1.2)
+    return np.minimum(both(d, P[:, 2]-NECK, -P[:, 2]-1.2), nape(P))
 
 
 def steps(M, R, block, tone):
@@ -237,7 +275,9 @@ def solids(M):
     t += [bar((0, -2.8, 6), (0, -3.1, 11), (11.0, 7.2), (11.3, 7.0), (0, 1, 0)), bar((0, -3.1, 11), (0, -3.2, 18.4), (11.6, 7.0), (13.4, 6.8), (0, 1, 0)),
           bar((3.0, -3.2, 17.3), (8.6, -3.2, 17.3), (5.6, 4.4), (5.6, 4.4)), bar((-3.0, -3.2, 16.9), (-8.6, -3.2, 16.9), (5.6, 4.4), (5.6, 4.4)),
           bar(SHO, SHO+(1., 2.9, -4.6), (5.4, 5.2), (4.3, 4.2), (0, 1, 0))]
+    t.append(bar((1.0, -3.1, 19.6), (7.4, -3.2, 17.4), (5.0, 4.0), (4.4, 3.7)))
     x, y, z, w, e = HOLE
+    M_["GiantTrunk"].solid((0, -5.25, NECK+.6), (5.6, 1.5, 1.6))       # the nape
     M_["GiantTrunk"].solid((x, y, (18.4+z)/2), (7.0, 6.6, z-18.4))
     for cx, cy, sx, sy in ((x-w/2-.55, -2.6, 1.1, 6.4), (x+w/2+.55, -2.6, 1.1, 6.4), (x, y-e/2-.75, w, 1.5), (x, y+e/2+.55, w, 1.1)):
         M_["GiantTrunk"].solid((cx, cy, (z+NECK)/2), (sx, sy, NECK-z))
@@ -245,9 +285,10 @@ def solids(M):
         m = np.array([s, 1, 1])
         l += [bar(HIP*m, KNEE*m+(0, -.8 if s < 0 else .6, -.3 if s < 0 else .2), (4.9, 5.0), (4.2, 4.2)), bar((KNEE+(0, .5, 2.2 if s > 0 else 2.2))*m, FOOT*m, (4.2, 4.4), (4.2, 4.6), (0, 1, 0)), bar((FOOT+(0, -1.9, .1))*m, (FOOT+(0, 6.0, -.5))*m, (3.8, 2.5), (4.6, 1.0))]
     M_["GiantLegs"].solid((0, 5.2, LAP/2-.6), (8.2, 9.4, LAP+1.2))
-    M_["GiantLegs"].solid((-3.95, 11.0, 6.4), (3.0, 1.75, 15.1))
+    l += [bar((-3.95, 11.0, 13.85), (-5.7, 10.9, 8.0), (3.0, 1.75), (1.2, 1.3), (0, 1, 0)), bar(REST[0], REST[1], (3.2, 3.0), (2.6, 2.0)), bar(REST[1]+(0, -.4, 0), REST[1]+(-.2, 3.4, -.1), (3.0, 1.8), (4.0, 1.4)),
+          bar(REST[1]+(-.2, 4.2, .2), REST[1]+(-.2, 4.6, -3.9), (4.8, 1.3), (4.6, .9), (0, 1, 0))]
     M_["GiantLegs"].solid((-6.6, 11.1, 13.4), (4.2, 2.3, 1.1))
-    for (p, q, w), low in ((FLIGHTS[1], (4., 4.)), (FLIGHTS[2], (10.5, 11.))):
+    for (p, q, w), low in ((FLIGHTS[1], (4., 9.9)), (FLIGHTS[2], (10.5, 11.))):
         p, q = np.array(p), np.array(q)
         l.append([np.array([v[0]+s*w/2, v[1], z]) for v, z0 in ((p, low[0]), (q, low[1])) for s in (-1, 1) for z in (z0, v[2]-.05)])
     a += [[np.array([x, y, z]) for y, top in ((5.9, 17.52), (-1.6, 19.12)) for x in (-9.0, -5.5) for z in (top-3.3, top)],
@@ -350,8 +391,8 @@ def toothing(M, R, block, tone):
             c = b+s*(i-1)*1.34+q*(j-1)*1.30+f*(L/2-.55)
             block(M, (-.655, -.635, -(L+.9)/2), (.655, .635, (L+.9)/2), R, tone(R, .8, 1.), turn=(np.stack([s, q, f], 1), c), show="nsewt" if f @ np.array([0, 0, 1]) > 9 else "nsewtb")
     x, y, _z, w, e = HOLE
-    H = .74       # the next course is begun at the back corner: long stones laid end to end, and one on them that ties the joint below
-    for cx, cy, up, sx, sy in ((-.95, -4.92, 0, 1.78, 1.15), (.87, -4.92, 0, 1.82, 1.15), (2.36, -4.72, 0, 1.14, 1.20), (2.60, -3.20, 0, 1.15, 1.80), (1.75, -4.92, 1, 1.80, 1.12), (2.64, .20, 0, 1.12, 1.20)):
+    H = .74       # the next course is begun on the sound side, up against what still stands
+    for cx, cy, up, sx, sy in ((2.64, .20, 0, 1.12, 1.20),):
         F = [bed(cx+i*sx*.4, cy+j*sy*.4) for i in (-1, 0, 1) for j in (-1, 0, 1)]
         if max(F)-min(F) > .3 and not up:       # nothing level to stand on: no stone there
             continue

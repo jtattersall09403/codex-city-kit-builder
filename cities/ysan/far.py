@@ -35,7 +35,7 @@ def skins():
         for mat, on in ((STONE, pale), (SEA, ~pale)):
             if on.any():
                 M.tris(mat, T[on], flat(T[on], mat), 1.)
-    T = form.skin(giant.mass, (-26, -14, -1.4), (19.5, 19, 22.6), .3, 4200)
+    T = form.skin(giant.mass, (-26, -14, -1.4), (19.5, 19, 25.2), .3, 4200)
     c = T.mean(1)
     tail = (c[:, 0] > 7.5) & (c[:, 2] < 6) & (c[:, 1] < 3)
     arm = c[:, 0] < -9.2

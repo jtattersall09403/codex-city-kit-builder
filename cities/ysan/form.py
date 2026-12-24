@@ -86,8 +86,14 @@ def skin(f, lo, hi, step, faces, agg=7):
     lo, hi = np.asarray(lo, float), np.asarray(hi, float)
     n = np.ceil((hi-lo)/step).astype(int)+1
     ax = [lo[i]+step*np.arange(n[i]) for i in range(3)]
-    G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
-    D = np.concatenate([f(G[i:i+200000]) for i in range(0, len(G), 200000)]).reshape(n)
+    ask = lambda Q: np.concatenate([f(Q[i:i+60000]) for i in range(0, len(Q), 60000)])
+    # asked first at the middle of blocks of 4 cells; only a block the face may pass through is asked point by point
+    m = [np.arange(0, k, 4) for k in n]
+    C = np.stack(np.meshgrid(*[lo[i]+step*(m[i]+1.5) for i in range(3)], indexing="ij"), -1)
+    far = ask(C.reshape(-1, 3)).reshape(C.shape[:3])
+    D = np.repeat(np.repeat(np.repeat(far, 4, 0), 4, 1), 4, 2)[:n[0], :n[1], :n[2]]
+    near = np.argwhere(np.abs(D) < step*7.5)
+    D[tuple(near.T)] = ask(lo+step*near)
     V, F, _, _ = marching_cubes(D, 0., spacing=(step,)*3)
     V = V+lo
     if len(F) > faces:
