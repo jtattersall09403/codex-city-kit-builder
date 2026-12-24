@@ -143,10 +143,10 @@ def head(at, look, size=1., up=(0, 0, 1), jaw=.60, gape=0., eyes=True, horns=2, 
     j = lambda y: y if y < .05 else .05+(y-.05)*jaw
     turn = np.stack([r, f, u], 1)
     B.ball(P(0, -.030, .006), V(.128, .200, .130)*s, .03, turn)
-    main = B.limb([P(0, -.13, 0), P(0, .03, .000), P(0, j(.12), -.014), P(0, j(.205), -.032), P(0, j(.268), -.046)], V(.045, .060, .052, .046, .038)*s, .03*s, up=r, flat=.86)
+    main = B.limb([P(0, -.095, 0), P(0, .03, .000), P(0, j(.12), -.014), P(0, j(.205), -.032), P(0, j(.268), -.046)], V(.045, .060, .052, .046, .038)*s, .03*s, up=r, flat=.86)
     late = []
-    if blank:
-        return B, late, P, main
+    if blank:          # one straight grain, from the crown down over the face
+        return B, late, P, Body(1).limb([P(0, .02, .30), P(0, .02, -.30)], [.085*s, .085*s], n=2)
     B.limb([P(0, .070, .046), P(0, j(.13), .030), P(0, j(.19), .012), P(0, j(.262), -.010)], V(.018, .015, .016, .021)*s, .012*s, up=r)          # the bridge of the nose, and the nose
     B.limb([P(0, -.03, -.045), P(0, j(.12), -.062-gape*.3), P(0, j(.245), -.072-gape*.4)], V(.055, .036, .016)*s, .006*s, up=r, flat=.7)          # what is seen between the jaws
     for q in (-1, 1):

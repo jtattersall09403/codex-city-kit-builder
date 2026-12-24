@@ -14,7 +14,7 @@ def woman(face):
     F = Figure(400, 1.)
     F.size, F.rise, F.reach = .86, (.02, .10), .90
     B, M = F.B, F.M
-    B.fine = 3.2           # her bark is the closest of all
+    B.fine = 2.3           # her bark is the closest of all
     # she sits on her heels: shins along the ground behind the knees
     hip = V(0, -.16, .36)
     F.torso(hip, V(.0, -.135, .535), V(.006, -.105, .735), V(.004, -.085, .905), .94, .74)
@@ -62,10 +62,10 @@ def woman(face):
             o = .008*layer+g.uniform(-.002, .003)
             w, k = g.uniform(-.016, .016), g.uniform(-.010, .010)
             loose = .05*(g.random() < .14)
-            Q = [c-u*.012, c-f*(.046+o)+u*(.010+.004*layer)+r*q*.012, c-f*(.090+o)-V(0, 0, L*.28)+r*(q*.024+w*.5), c-f*(.088+o+loose*.3)-V(0, 0, L*.62)+r*(q*.032+k), c-f*(.062+o+loose)-V(0, 0, L)+r*(q*.040+w)]
+            Q = [c-u*.012, c-f*(.066+o)+u*(.018+.004*layer)+r*q*.012, c-f*(.118+o)-V(0, 0, L*.26)+r*(q*.024+w*.5), c-f*(.114+o+loose*.3)-V(0, 0, L*.62)+r*(q*.032+k), c-f*(.084+o+loose)-V(0, 0, L)+r*(q*.040+w)]
             tube(M, spline(Q, 10), [thick*.8, thick, thick*1.05, thick*.8, .002], 5, STRAND, g.uniform(.86, 1.12)*tone, turn=i*1.3)
 
-    F.make(4600, .0085, roots=9, flare=.42, k=.006, wild=0.)
+    F.make(8000, .0075, roots=9, flare=.42, k=.006, wild=0.)
     hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=6, segs=4, seed=3, mat=STRAND)
     hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=6, segs=4, seed=4, mat=STRAND)
     if face:

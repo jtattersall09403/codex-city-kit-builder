@@ -108,7 +108,7 @@ def sap(M):
         P[:, 2] = [height(B, q[:2]) for q in P]
         if abs(np.diff(P[:, 2])).max() > .09:
             continue
-        B.lay(D, P, g.uniform(.020, .034), .3, AMBER, 1., 4, .10, .2)
+        B.lay(D, P, g.uniform(.020, .034), .3, AMBER, np.array([1., .66, .26]), 5, .10, .2)
     for mat, rows in D.parts.items():
         for t, uv, c, n in rows:
             X, W, _, _ = bend(np.asarray(t), np.asarray(n))
@@ -170,11 +170,6 @@ def length(i):
         a = V(*skin(s, .04 if q > 0 else math.pi-.04)[:2], 0)-o*0
         l, r, w = g.uniform(.5, 1.1), g.uniform(.030, .062), g.uniform(-.10, .10)
         tube(M, spline([a-o*.10-e*.25+(0, 0, .12), a+(0, 0, .05), a+o*l*.28+e*l*.35+(0, 0, .015), a+o*(l*.42+w)+e*l*.8+(0, 0, .004), a+o*l*.5+e*l*1.25-(0, 0, .07)], 10), [r*.9, r*1.2, r, r*.75, r*.4], 6, STRAND, float(shade(s))*g.uniform(.8, 1.15)*np.array([.85, .68, .50]), tip=False)
-    if i == 3:
-        for k in range(26):          # and it stands out in drops
-            s, h = g.uniform(END-4.2, END-1.), g.uniform(.3, 2.8)
-            z = height(braid(), V(s, (h-math.pi/2)*GIRTH))
-            drop(M, bent(np.array([[s, (h-math.pi/2)*GIRTH, z-.005]]))[0], inward(s, h), g.uniform(.012, .034), g)
     C.solids(M, s0, min(s1, END-.3))
     if i == 0:
         C.opening(M)
@@ -202,18 +197,6 @@ def shelf(M):
     g = np.random.default_rng(3)
     curls(M, g, 16, at(.05, .17, z), .40)
     curls(M, g, 26, at(0, .45, .01), .75, 1.15)
-
-
-def drop(M, p, n, r, g):
-    """A drop of hard sap: round where it swells out of the wood, drawn out downwards."""
-    a, z = np.linspace(0, 2*math.pi, 8), np.linspace(0, math.pi, 6)
-    down = unit(V(0, 0, -1)-n*(-n[2]))
-    x = np.cross(n, down)
-    long = g.uniform(1.2, 2.4)
-    c = -np.cos(z)
-    X = p+n*r*.35+(np.sin(z)[:, None]*np.cos(a)[None])[..., None]*x*r+(np.sin(z)[:, None]*np.sin(a)[None])[..., None]*n*r*.9+(c*np.where(c > 0, 1, long))[:, None, None]*-down*r
-    N = unit(X-(p+n*r*.35))
-    sheet(M, AMBER, X, np.stack(np.broadcast_arrays(z[:, None]*r*2+p[0], a[None]*r+p[1]), -1)/mesh.TILE[AMBER], N, np.clip(1.25-.5*np.sin(z), 0, 1.3)[:, None]*np.ones(3))
 
 
 def shaft(M, R):
