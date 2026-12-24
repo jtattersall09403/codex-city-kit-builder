@@ -68,7 +68,7 @@ def land():
 def paint():
     """Ground texture strokes by symbolic name; the intake names the held land texture."""
     rows = []; add = lambda g, kind, why, edge=1.5: rows.extend(dict(polygon=[world(q) for q in np.array(sh.orient_polygons(v).exterior.coords)[:-1]], ground=kind, edge=edge, grass=False, why=why) for v in sh.get_parts(g) if v.geom_type == 'Polygon' and v.area > 2)
-    add(scene.field()[3].simplify(.5), 'packed earth', 'under the city paving'); add(paddies.roads().simplify(.5), 'cart road', 'the toll road and the south road')
+    add(scene.field()[3].simplify(.5), 'packed earth', 'under the city paving'); add(paddies.roads().simplify(.5), 'cart road', 'the toll road and the south road'); r_ = np.random.default_rng(3); [add(Polygon([(x+(r+r_.uniform(-.7, .7))*math.cos(a), y+(r+r_.uniform(-.7, .7))*math.sin(a)) for a in np.linspace(0, math.tau, 15)[:-1]]), 'trodden earth', w, .9) for x, y, r, w in ((*uses.SHELTER[:2], 3.7, 'worn bare under the shelter and before it'), (-84.8, -164.6, 2.6, 'the way from the road to the shelter'))]
     [add(q, 'flooded mud', f'rice bed, {c}', .5) for q, _, c in scene.rice()]; [add(q.buffer(2.2).difference(q), 'wet bank', 'rice bank', .8) for q, _, _ in scene.rice()]; return rows
 
 

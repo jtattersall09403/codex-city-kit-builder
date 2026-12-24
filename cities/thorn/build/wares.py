@@ -295,10 +295,25 @@ def ropes(seed=0):
 
 
 def strands(seed=0, L=3.2):
-    """Rope in the making: three new lengths stretched along a wall from peg to peg."""
-    m = Mesh(); X = np.linspace(-L/2, L/2, 5)
-    for i, z in enumerate((.10, .34, .58)):
-        [peg(m, x, z, .15) for x in X[::2]]; Z = z+.02-.035*(np.arange(5) % 2)-.008*math.sin(seed+i*2.); [pole(m, (a, -.11, p), (b, -.11, q), .019, 'rope', 3, 1.05-.1*i, a) for a, b, p, q in zip(X, X[1:], Z, Z[1:])]
+    """Rope in the making: new lengths slung along a wall from hook to hook, each sagging by its own weight, their spare ends coiled on the last hook."""
+    m = Mesh(); hooks = np.linspace(-L/2, L/2, 4)
+    for i, z in enumerate((.12, .44)):
+        X = np.linspace(-L/2, L/2, 13); [peg(m, x, z, .16) for x in hooks]; t = (np.arange(13) % 4)/4; dip = 4*t*(1-t)*np.array([.17, .11, .20, 0])[(np.arange(13)//4)]*(1+.25*math.sin(seed+i*2.)); P = np.column_stack((X, -.12-.02*np.sin(3*X), z+.03-dip)); A = np.linspace(0, math.tau, 6); r = .027
+        G = P[:, None]+np.stack([0*A, r*np.cos(A), r*np.sin(A)], -1)[None]; m.grid('wares', G, band('rope', (X*1.02)[:, None], np.abs(np.linspace(-1, 1, 6))[None]), (.85+.25*np.sin(A))[None]*np.full((13, 1), 1.05-.12*i), True, False)
+    m.add(ropes(seed), (L/2-.5, 0, -.75)); return m
+
+
+def hides(seed=0, L=2.3):
+    """Two or three skins laced to a rail by the neck, legs and flank hanging as the beast wore them; the raw side of one is turned out."""
+    m = Mesh(); r = np.random.default_rng(seed); [peg(m, g*L*.44, 1.5, .17) for g in (-1, 0, 1)]; pole(m, (-L/2, -.14, 1.53), (L/2, -.14, 1.53), .026, n=5); x = -L/2+.42
+    edge = np.array([(.10, 0), (.13, -.07), (.36, -.16), (.34, -.30), (.25, -.38), (.27, -.62), (.25, -.84), (.40, -1.02), (.35, -1.15), (.17, -1.04), (.05, -1.10)])
+    for i in range(3):
+        k = r.uniform(.84, 1.08); e = np.r_[edge, (edge*[-1, 1])[::-1]]*k*[1., 1.+r.uniform(-.06, .1)]+r.uniform(-.014, .014, (22, 2)); c = np.array([0, -.55*k]); col = np.array([(1.0, .72, .46), (.72, .50, .34), (1.25, 1.02, .78)][(i+seed) % 3]); y = lambda q: -.15-.045*np.cos(4.5*q[..., 0]+i)-.03*np.sin(-3*q[..., 1])
+        for a, b in zip(e, np.roll(e, -1, 0)):
+            T = np.array([c, c+(a-c)*.6, a, b, c+(b-c)*.6]); P = np.column_stack((x+T[:, 0], y(T), 1.50+T[:, 1])); s = np.array([1.08, 1., .62, .62, 1.])[:, None]*col; U = band('sack', T[:, 0]+i*.7+1, .5+T[:, 1]*.38+.2)
+            for q in ((0, 1, 4), (1, 2, 3), (1, 3, 4)): q = list(q); n = np.cross(P[q[1]]-P[q[0]], P[q[2]]-P[q[0]]); q = q if n[1] < 0 else q[::-1]; m.tris('wares', P[q][None], U[q][None], s[q][None])
+        for g in (-1, 1): pole(m, (x+g*.09, -.15, 1.49), (x+g*.10, -.14, 1.57), .010, 'rope', 3)
+        x += r.uniform(.70, .78)
     return m
 
 

@@ -35,13 +35,14 @@ def cells(X, Y, z):
     out = []; z = z.copy(); bank = np.full(z.shape, -99.); bed = np.full(z.shape, np.nan)
     for c in sh.get_parts(sh.voronoi_polygons(MultiPoint(p))):
         for q in sh.get_parts(c & zone):
-            q = q.buffer(-2.4).buffer(1.6); q = max(sh.get_parts(q), key=lambda k: k.area) if not q.is_empty else q
+            q = q.buffer(-3.1).buffer(1.4)          # 3.4 m from field to field: the land's grid, 1.83 m a step and 2.59 across, always has a post for the bank between them
+            q = max(sh.get_parts(q), key=lambda k: k.area) if not q.is_empty else q
             if q.is_empty or q.area < 45: continue
             x0, y0, x1, y1 = q.bounds; i0, i1 = np.searchsorted(X[0], [x0-6, x1+6]); s = Y[:, 0]; j = np.flatnonzero((s > y0-6) & (s < y1+6)); w = np.ix_(j, np.arange(i0, min(i1, z.shape[1]))); d = sh.distance(q, sh.points(X[w], Y[w])); at = d <= 0
             if at.sum() < 12 or np.percentile(g[w][at], 8) < .28 or g[w][at].max() > 6.5 or slope[w][at].mean() > .16: continue
             lv = round(float(np.percentile(g[w][at], 42))*4)/4+.02
             if np.ptp(g[w][at]) > 3.4: continue
-            bed[w] = np.where(d < .35, lv-.32, bed[w]); bank[w] = np.where((d >= .35) & (d < 2.2), np.maximum(bank[w], lv+.34), bank[w]); out.append((q.buffer(.75).simplify(.25), lv, ['young', 'full', 'full', 'ripe', 'bare'][int(r.integers(5))]))
+            bed[w] = np.where(d < .35, lv-.32, bed[w]); bank[w] = np.where((d >= .35) & (d < 3.05), np.maximum(bank[w], lv+.34), bank[w]); out.append((q.buffer(1.1).simplify(.25), lv, ['young', 'full', 'full', 'ripe', 'bare'][int(r.integers(5))]))
     z = np.where(bank > -50, bank, z); z = np.where(np.isfinite(bed), bed, z); return out, z
 
 
@@ -69,3 +70,19 @@ def beside(z, inside, step=.3):
     """Ground posts just inside a wall stand no more than `step` over the lowest post next to them outside: one triangle spans the wall, and a high post behind it draws a spike up its face."""
     from scipy.ndimage import minimum_filter
     low = minimum_filter(np.where(inside, 999., z), 3, mode='nearest'); return np.where(inside & (low < 900), np.minimum(z, low+step), z)
+
+
+def shored(rows, height, most=2.6):
+    """Each field's water runs to where its own bank rises through it, found on the land as it is, and ends a hand under the earth: it never stops short of the bank or hangs over the lower field."""
+    out = []
+    for q, lv, crop in rows:
+        q = max(sh.get_parts(q.buffer(-1.1)), key=lambda k: k.area); q = sh.orient_polygons(Polygon(q.exterior)); P = np.array(sh.segmentize(q, .7).exterior.coords)[:-1]; e = np.roll(P, -1, 0)-np.roll(P, 1, 0); n = np.stack([e[:, 1], -e[:, 0]], 1)/np.maximum(np.hypot(*e.T), 1e-9)[:, None]; t = np.arange(-1.6, most+.01, .1); W = P[:, None]+n[:, None]*t[None, :, None]; up = height(W[..., 0], W[..., 1]) >= lv+.06; i = np.where(up.any(1), up.argmax(1), np.abs(t).argmin()); s = Polygon(W[np.arange(len(P)), i]).buffer(0); s = max(sh.get_parts(s), key=lambda k: k.area)
+        out.append((s.buffer(.12).simplify(.08), lv, crop))
+    return out
+
+
+def hanging(rows, height):
+    """Metres of water's edge that stand over lower land: 0, or a gap shows under it."""
+    n = 0.
+    for q, lv, _ in rows: e = q.exterior; P = sh.get_coordinates(sh.line_interpolate_point(e, np.arange(0, e.length, .25))); n += .25*(lv-height(*P.T) > .04).sum()
+    return n

@@ -10,7 +10,7 @@ import fort, harbour, plan, props, rigging, skins, wares
 from ground import SITE, G, district
 import nature
 from lite import craft
-from lite.mesh import Mesh
+from lite.mesh import TILE, Mesh
 from lite.parts import Face, opening, outline, panel, band
 from skins import OPEN, cell
 
@@ -181,6 +181,10 @@ def shelter():
     m.beam('timber', (-1.97, -1.25, 1.2), (-1.97, 1.25, 1.2), .06, .06, .8)
     for i in range(7): y = .28+.135*i; m.beam('timber', (-1.85+.03*math.sin(i*2), y, .44), (1.55+.05*math.sin(i*5), y, .44), .12, .06, (.86, 1., .92)[i % 3], ends=True)          # the shelf, split poles on three bearers
     for x in (-1.6, -.1, 1.35): m.beam('timber', (x, .22, .38), (x, 1.15, .38), .10, .10, .7, ends=True); [m.box('ashlar', (x, y, -.15), (.24, .22, .48), .3*x, .85, .85, 'b') for y in (.34, 1.02)]
+    q = np.array([(-2.1, 1.35), (-2.25, -.9), (-2.0, -1.9), (-1.0, -2.25), (-.72, -3.1), (-.8, -4.0), (.62, -4.1), (.74, -3.0), (1.15, -2.3), (2.1, -1.95), (2.3, -.5), (2.1, 1.35)]); T = np.column_stack((q*1., np.interp(q[:, 1], [-4.1, -1.9, 1.35], [-.10, .05, .09])-.05*(q[:, 0] > 1.)))          # a floor of field stones, and a few more out to the road
+    for a, b in ((-.05, -.9),): c = np.array([a, b, .07]); [m.tris('flags', np.array([[c, u, v]]), np.array([[c[:2], u[:2], v[:2]]])/TILE['flags'], .92) for u, v in zip(T, np.roll(T, -1, 0))]
+    for u, v in zip(T, np.roll(T, -1, 0)): l = float(np.hypot(*(v-u)[:2])); m.quad('ashlar', u-[0, 0, .75], v-[0, 0, .75], v, u, [(0, 0), (l/2, 0), (l/2, .35), (0, .35)], [.45, .45, .85, .85])
+    m.solid((0, -.3, -.16), (4.2, 3.2, .4)); m.solid((-.05, -3, -.25), (1.5, 2.2, .4))
     m.solid((-.15, .68, .2), (3.45, .95, .54)); m.solid((0, 1.2, 1.4), (4., .1, 2.8)); m.solid((-1.93, .4, 1.3), (.1, 1.5, 2.))
     m.add(wares.rolls(3), (-1.35, .80, .47), 1.5); m.add(wares.ropes(2), (1.28, 1.10, .15), 0.); wares.pole(m, (1.62, -.35, -.05), (1.80, .98, 1.95), .022); m.quad('wares', (1.52, -.42, -.02), (1.76, -.40, -.02), (1.75, -.33, .30), (1.55, -.35, .30), wares.band('iron', [0, .2, .2, 0], [.1, .1, .9, .9]), 1.1); m.quad('wares', (1.76, -.385, -.02), (1.52, -.405, -.02), (1.55, -.335, .30), (1.75, -.315, .30), wares.band('iron', [0, .2, .2, 0], [.1, .1, .9, .9]), .8)
     for x, y, r in ((-.4, -.75, .30), (.12, -.92, .24), (.45, -.62, .27)): m.lathe('ashlar', (x, y, -.12), [(r, 0), (r*.95, .26), (r*.6, .33), (0, .34)], 7, .8, squash=.85)          # stones to sit on
@@ -220,6 +224,7 @@ def place(p, height):
     F = front(r[2]); p.put('HouseStandard', np.array(r[1])+F*1.5+side(r[2])*2.25, r[2], 1., 'cardruhn-stall'); CARD[:] = [np.array(r[1]), r[2], round(room(p, best), 2)]
     w = [i for i, r in enumerate(p.refs) if r[0].startswith('Stall') and inside('WeighYard', r[1])]; r = p.refs[max(w, key=lambda i: room(p, i))]; FOOD[:] = [np.array(r[1]), r[2]]
     for g in (-1, 1): q = np.array(r[1])+front(r[2])*3.1+side(r[2])*g*1.35; p.put('Bench', (*q[:2], float(plan.street_level(*q[:2]))), r[2], .9, 'midday-food')
+    for x in (-68.2, -54.1): p.put('Bench', (x, -59.25, float(plan.street_level(x, -59.25))), math.pi, 1., 'Hearing')          # where people wait to be heard, either side of the Claims Stair
 
 
 def pitch(p, i):

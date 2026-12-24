@@ -352,13 +352,16 @@ def board(m, f, s, y, w, t, swing=1):
 
 
 def balcony(m, f, s, y, w=2.1, d=.85):
+    """A stone balcony: a floor slab with a lip, carved panels set back between corner piers, a coping that overhangs both ways."""
     a, b = s-w/2, s+w/2; F = lambda x, h, o: f.at(x, h, o)
-    m.quad('ashlar', F(a, y, d), F(b, y, d), F(b, y+.18, d), F(a, y+.18, d)); m.quad('ashlar', F(a, y, 0), F(b, y, 0), F(b, y, d), F(a, y, d), None, .45); m.quad('ashlar', F(a, y+.18, d), F(b, y+.18, d), F(b, y+.18, 0), F(a, y+.18, 0))
-    uv = lambda k: cell(RELIEF['panel'], [(0, 0), (k, 0), (k, 1), (0, 1)])
-    m.quad('relief', F(a, y+.18, d), F(b, y+.18, d), F(b, y+.95, d), F(a, y+.95, d), uv(1)); m.quad('relief', F(b, y+.18, d-.12), F(a, y+.18, d-.12), F(a, y+.95, d-.12), F(b, y+.95, d-.12), uv(1), .7)
-    for x, g in ((a, 1), (b, -1)):
-        q = [F(x, y, 0), F(x, y, d), F(x, y+.95, d), F(x, y+.95, 0)]; m.quad('relief', *(q if g > 0 else q[::-1]), uv(.4)); q = [F(x+g*.12, y+.18, d-.12), F(x+g*.12, y+.18, 0), F(x+g*.12, y+.95, 0), F(x+g*.12, y+.95, d-.12)]; m.quad('relief', *(q if g > 0 else q[::-1]), uv(.4), .7)
-    m.quad('ashlar', F(a, y+.95, d), F(b, y+.95, d), F(b, y+.95, d-.12), F(a, y+.95, d-.12))
+    def bar(x0, x1, y0, y1, o0, o1, mat='ashlar', col=.95, faces='flrtbk', uv=None):          # a block standing on the wall's own frame: front, left, right, top, under, back
+        P = dict(f=[(x0, y0, o1), (x1, y0, o1), (x1, y1, o1), (x0, y1, o1)], l=[(x0, y0, o0), (x0, y0, o1), (x0, y1, o1), (x0, y1, o0)], r=[(x1, y0, o1), (x1, y0, o0), (x1, y1, o0), (x1, y1, o1)], t=[(x0, y1, o1), (x1, y1, o1), (x1, y1, o0), (x0, y1, o0)], b=[(x0, y0, o0), (x1, y0, o0), (x1, y0, o1), (x0, y0, o1)], k=[(x1, y0, o0), (x0, y0, o0), (x0, y1, o0), (x1, y1, o0)])
+        for k in faces: m.quad(mat, *(F(*q) for q in P[k]), uv, col*dict(f=1., l=.9, r=.9, t=1.05, b=.5, k=.8)[k])
+    uv = lambda k: cell(RELIEF['panel'], [(0, .1), (k, .1), (k, .95), (0, .95)]); bar(a-.07, b+.07, y, y+.18, 0, d+.07, faces='flrtb'); bar(a, b, y+.18, y+.82, d-.11, d-.03, 'relief', .95, 'fk', uv(1))
+    for x0, x1 in ((a+.03, a+.11), (b-.11, b-.03)): bar(x0, x1, y+.18, y+.82, 0, d-.1, 'relief', .95, 'lr', uv(.4))
+    for x0 in (a-.01, b-.21): bar(x0, x0+.22, y+.18, y+.84, d-.21, d+.01, faces='flrk')          # piers at the corners
+    bar(a-.06, b+.06, y+.82, y+.95, d-.19, d+.06)
+    for x0 in (a-.06, b-.19): bar(x0, x0+.25, y+.82, y+.95, 0, d-.19, faces='lrtb')
     for x in (s-w*.32, s+w*.32):       # stepped corbels
         fin_ = [F(x-.1, y-.55, 0), F(x+.1, y-.55, 0), F(x+.1, y, d*.8), F(x-.1, y, d*.8)]; m.quad('ashlar', *fin_, None, .6)
         for g in (-1, 1): q = [F(x+g*.1, y-.55, 0), F(x+g*.1, y, 0), F(x+g*.1, y, d*.8)]; m.poly('ashlar', q if g < 0 else q[::-1], None, .7)

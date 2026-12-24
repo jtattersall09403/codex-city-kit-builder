@@ -97,6 +97,18 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                         v = (u+1) % len(q); w_ = COPE+.004; A_, B_, C_, D_ = [*q[u], top], [*e[u], top], [*(e[u]+nose[v]), top-.018], [*(q[u]+nose[u]), top-.018]; m.quad('trim', D_, C_, B_, A_, [(a_, w_), (a_+L, w_), (a_+L, w_+.010), (a_, w_+.010)], 1.); m.quad('trim', [*q[u], top-.085], [*e[u], top-.085], C_, D_, [(a_, w_+.012), (a_+L, w_+.012), (a_+L, w_+.034), (a_, w_+.034)], [.40, .40, .82, .82])
 
 
+def halved(m):
+    """One mass of paving over the limit for a model, as two, parted along its longer side."""
+    C = np.concatenate([np.asarray(r[0]).mean(1) for rows in m.parts.values() for r in rows]); k = int(np.ptp(C[:, 1]) > np.ptp(C[:, 0])); at = np.median(C[:, k]); two = Mesh(), Mesh()
+    for mat, rows in m.parts.items():
+        for r in rows:
+            q = np.asarray(r[0]).mean(1)[:, k] <= at; full = [np.broadcast_to(x, (*np.shape(r[0])[:2], np.shape(x)[-1])) for x in r]
+            for g, half in zip((q, ~q), two): g.any() and half.parts.setdefault(mat, []).append(tuple(x[g] for x in full))
+    for b in m.boxes: two[int(b[k] > at)].boxes.append(b)
+    for h in m.hulls: two[int(np.mean(h, 0)[k] > at)].hulls.append(h)
+    return two
+
+
 def cliffs(u, over=1.5):
     """Where the hill falls too fast for any stair: masonry stands there, never paving."""
     a, b, c, d = u.bounds; xs = np.arange(a-1, c+1.5, .25); ys = np.arange(b-1, d+1.5, .25); X, Y = np.meshgrid(xs, ys); Z = G(X, Y); gy, gx = np.gradient(Z, .25); s = np.hypot(gx, gy)
@@ -234,6 +246,7 @@ def build():
         if not k: continue
         m = out[k]; o = n*.02; m.quad('ashlar', [*(b+o), low], [*(a+o), low], [*(a+o), za+.02], [*(b+o), zb+.02], None, [.6, .6, .95, .95]); rail(m, a, b, n, za, zb)
     m, h = ascent(); out['ClaimsStair'] = m
+    for k in [k for k, m in out.items() if k.startswith('Pave') and m.count > 5600]: out[k], out[k+'b'] = halved(out[k])
     return out, h
 
 

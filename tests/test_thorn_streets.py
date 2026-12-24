@@ -65,6 +65,13 @@ class Edges(unittest.TestCase):
         import numpy as np, paddies
         z = np.array([[1., 1, 1, 1], [1, 1.2, 1, 1], [12, 14, 11, 9], [20, 20, 20, 20]]); out = paddies.beside(z, z > 5); self.assertTrue((out[2] <= 1.5+1e-9).all()); self.assertTrue((out[[0, 1, 3]] == z[[0, 1, 3]]).all())
 
+    def test_no_field_water_hangs_over_the_field_below(self):
+        """Two rice terraces a step apart: the upper one's water once ran past its bank, with a black gap under it."""
+        import numpy as np, paddies
+        bank = lambda d: np.interp(d, [-1.2, .8, 2.4, 4.4], [-.32, .34, .34, -1.5])          # metres out from the edge of the bed: bed, bank, the fall to the next field
+        q = sh.box(0, 0, 14, 10); land = lambda x, y: 5+bank(np.where(sh.contains_xy(q, x, y), -1, 1)*sh.distance(q.exterior, sh.points(x, y))); rows = [(q.buffer(1.1), 5., 'full')]
+        self.assertLess(paddies.hanging(paddies.shored(rows, land), land), 2.); self.assertGreater(paddies.hanging([(q.buffer(4.), 5., 'full')], land), 40)          # of 48 m of edge: the corners
+
     def test_the_lining_of_a_gate_faces_its_passage(self):
         import numpy as np, walls
         from lite import faces

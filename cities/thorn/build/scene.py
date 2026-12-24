@@ -83,7 +83,8 @@ def solid(m, l, kind='house'):
     collide.prism(m, l['poly'], l['base']-.6, l['eave'], lean, rows)
 
 
-def rice(): land(); return _rice
+@lru_cache(1)
+def rice(): land(); return paddies.shored(_rice, height)
 
 
 def height(x, y):

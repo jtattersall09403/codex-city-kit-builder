@@ -42,13 +42,28 @@ def fallen(m, F, holes, tint, key, y0, head=1.2, many=1., foot=True):
     if F.L > 5 and r.random() < .6: t = r.uniform(.5, .9); w = F.L*r.uniform(.35, .7); flake(m, F, 'head', r.uniform(w/2, F.L-w/2), top-t, w, t, holes, tint, u0=r.random())
     for s in (0, 1):
         if r.random() < .75: t = min(r.uniform(3., 5.5), top-y0-1.5); w = t*.42; t > 1.5 and flake(m, F, ('corner1', 'corner2')[int(r.integers(2))], F.L-w/2 if s else w/2, y0+r.uniform(0, max(.1, (top-y0-t)*.6)), w, t, holes, tint, bool(s))
-    for _ in range(max(1, round(F.L*(top-y0)/38*many))):
+    high = top-y0 > 11          # a great height of lime falls in few and great sheets, not in many small spots of one size
+    for i_ in range(max(1, round(F.L*(top-y0)/(74 if high else 38)*many))):
         for _ in range(12):
-            j = int(r.integers(1, 5)); w, t = ((1.76, 1.08), (.96, 1.4), (.76, .68), (.76, .68))[j-1]; z = r.uniform(1.3, 2.5); w, t = w*z, t*z
+            j = int(r.integers(1, 5)); w, t = ((1.76, 1.08), (.96, 1.4), (.76, .68), (.76, .68))[j-1]; z = r.uniform(3., 4.6) if high and i_ % 3 == 0 else r.uniform(1.0, 2.6); w, t = w*z, t*z
             if F.L < w+.6 or top-y0 < t+1: continue
             s, y = r.uniform(w/2+.2, F.L-w/2-.2), y0+(top-y0-t)*r.uniform(.05, .95)**1.4; g = sh.box(s-w/2, y, s+w/2, y+t)
             if any(g.intersects(q) for q in taken): continue
             taken.append(g.buffer(.6)); flake(m, F, f'blob{j}', s, y, w, t, holes, tint, bool(r.random() < .5)); break
+
+
+def skirt(m, F, s0, s1, top, e=.20, foot=0., ends=True):
+    """The stone foot of a limed wall: dressed courses that lean out to the ground, and a sloped head that throws the rain off."""
+    k = TILE['ashlar']; warm = np.array([1, .97, .9]); low = foot+.45*(top-foot)
+    for y0, y1, a, b, c, d in ((foot, low, e+.16, e+.07, .46, .74), (low, top, e+.07, e, .74, .95)): m.quad('ashlar', F.at(s0-a, y0, a), F.at(s1+a, y0, a), F.at(s1+b, y1, b), F.at(s0-b, y1, b), [((s0-a)/k, y0/k), ((s1+a)/k, y0/k), ((s1+b)/k, y1/k), ((s0-b)/k, y1/k)], np.array([c, c, d, d])[:, None]*warm)
+    m.quad('ashlar', F.at(s0-e, top, e), F.at(s1+e, top, e), F.at(s1, top+.17, -.01), F.at(s0, top+.17, -.01), [(s0/k, .02), (s1/k, .02), (s1/k, .13), (s0/k, .13)], 1.02)
+    for s, g in ((s0, -1), (s1, 1)) if ends else (): q = [F.at(s+g*(e+.16), foot, 0), F.at(s+g*(e+.16), foot, e+.16), F.at(s+g*e, top, e), F.at(s+g*e, top, 0)]; m.quad('ashlar', *(q if g > 0 else q[::-1]), None, .7)
+
+
+def course(m, F, y, e=.17, h=.26):
+    """A stone ledge along a high wall: it breaks the height, throws a line of shadow and carries the masons' scaffold."""
+    k = TILE['ashlar']; a, b = 0, F.L; U = lambda v0, v1: [(a/k, v0), (b/k, v0), (b/k, v1), (a/k, v1)]
+    m.quad('ashlar', F.at(a, y-.10, 0), F.at(b, y-.10, 0), F.at(b, y, e), F.at(a, y, e), U(0, .07), [.40, .40, .62, .62]); m.quad('ashlar', F.at(a, y, e), F.at(b, y, e), F.at(b, y+h, e), F.at(a, y+h, e), U(.10, .10+h/k), 1.); m.quad('ashlar', F.at(a, y+h, e), F.at(b, y+h, e), F.at(b, y+h+.14, 0), F.at(a, y+h+.14, 0), U(.3, .37), 1.06)
 
 
 def pier(m, F, s, w, base, h, y0):
@@ -74,7 +89,10 @@ def run(r, coarse=False):
             o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[.9, 1.1], backmat='plaster', inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
         else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0)
     walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
-    if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), y0-.35, 1.3)
+    base = y0+.95; cuts = sorted((float(o[:, 0].min())-.36, float(o[:, 0].max())+.36) for o in holes); at = 0.
+    for a_, b_ in [*cuts, (L, L)]: a_-at > .5 and skirt(m, F, at, a_, base); at = b_
+    high = H-y0 > 13; high and course(m, F, y0+.56*(H-y0))
+    if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), base+.10, 1.3)
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
     def bar(p, q, z0, z1, d, st):
         o = n*d; v0, v1 = TRIM[st][:2]; u = L/k; m.quad('trim', [*(p+o), z0], [*(q+o), z0], [*(q+o), z1], [*(p+o), z1], [(0, v0), (u, v0), (u, v1), (0, v1)]); m.quad('trim', [*(p+o), z1], [*(q+o), z1], [*q, z1], [*p, z1], [(0, v1-.02), (u, v1-.02), (u, v1), (0, v1)]); m.quad('trim', [*p, z0], [*q, z0], [*(q+o), z0], [*(p+o), z0], [(0, v0), (u, v0), (u, v0+.02), (0, v0+.02)], .5)
@@ -129,7 +147,10 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
             for y in (.45, .68):
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
         walled(m, F, 'plaster', holes, tint=tint, foot=foot+.2)
-        if H > 7: fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), foot+.3, 1.1*cap, .9, foot=not (arch and holes))
+        if H > 7:
+            sole = foot+(1.25 if arch else 2.6); cut = [q for o in holes[:1] if arch for q in (float(o[:, 0].min())-.72, float(o[:, 0].max())+.72)]; e = [0., *cut, F.L]
+            for a_, b_ in zip(e[::2], e[1::2]): skirt(m, F, a_, b_, sole, ends=bool(cut))
+            fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), sole+.12, 1.1*cap, .9, foot=not (arch and holes))
         if glyph:
             y = foot+body*.86
             for dx in (-1, 0, 1):
