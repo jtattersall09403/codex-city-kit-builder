@@ -64,7 +64,7 @@ def faults(draft):
     for i, p in big(draft).items():
         if i not in seen: missing.setdefault(p[1] or p[0], []).append(p[0])
     out += [f"in no picture: {s}: {', '.join(sorted(set(k))[:4])}{' and more' if len(set(k)) > 4 else ''}" for s, k in sorted(missing.items())]
-    rooms = {p.parent.name for p in draft.glob('rooms/*/room.json')} - {r.get('room') for r in rows}
+    rooms = ({p.parent.name for p in draft.glob('rooms/*/room.json')} | {p.stem for p in draft.parent.glob('rooms/*.json') if draft.name == 'draft'}) - {r.get('room') for r in rows}          # a city writes its rooms in either place
     out += [f'room in no picture: {r}' for r in sorted(rooms)]
     for r in rows:
         if not r.get('read'): out.append(f"{r['picture']}: no stranger has read it")

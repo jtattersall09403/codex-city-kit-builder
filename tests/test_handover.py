@@ -20,3 +20,10 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path):
     run('read', 'a.jpg', 'good'); run('read', 'c.jpg', 'good'); run('read', 'b.jpg', 'basic', 'the fort wall is one flat colour')
     assert H.faults(tmp_path) == ['g/b.jpg: basic: the fort wall is one flat colour']
     run('cured', 'b.jpg', 'its stone has joints'); assert not run('check')
+
+
+def test_rooms_beside_the_draft_folder_are_asked_for_too(tmp_path):
+    d = tmp_path / 'draft'; d.mkdir(); (d / 'bases.json').write_text('{}'); (tmp_path / 'rooms').mkdir(); (tmp_path / 'rooms/Cellar.json').write_text('{}')
+    assert 'room in no picture: Cellar' in H.faults(d)
+    H.main(['add', str(d), '--picture', 'g/c.jpg', '--room', 'Cellar']); H.main(['read', str(d), 'c.jpg', 'good'])
+    assert H.faults(d) == []

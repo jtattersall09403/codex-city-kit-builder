@@ -76,8 +76,8 @@ def write(models, folder, looks, jobs=4):
     """Writes every model; returns {file stem: counts}. Several writers run side by side."""
     models = list(models)
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
-    R = [pack(q, folder, looks) for q in models]; send([r[0] for r in R], jobs)
-    out = {Path(q['path']).stem: r[1] for q, r in zip(models, R)}; cost.note(models, out, looks); return out
+    R = [pack(q, folder, looks) for q in models]; send([r[0] for r in R], jobs); out = {Path(q['path']).stem: r[1] for q, r in zip(models, R)}
+    cost.note(models, out, looks); return out
 
 
 def send(blobs, jobs=4):
