@@ -51,6 +51,7 @@
   {"id": "own-clerk-s-high-desk", "piece": "clerk's high desk", "role": "table", "why": "he brings the court home with him", "user": "Hortensia Vel", "put": {"in": "zone:B", "against": "n", "along": 0.88}, "pose": [3.07, 2.597, 3.4, 0.0], "form": "made:gideon:GidFurnClerksHighDesk"},
   {"id": "own-clerk-s-high-desk-holds", "role": "goods", "put": {"on": "own-clerk-s-high-desk"}, "goods": "papers", "amount": "few", "why": "papers and a quill", "owner": "Hortensia Vel"},
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0.25, "height": 1.05}, "pose": [-1.686, 2.862, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
-  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Hortensia Vel"}
+  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Hortensia Vel"},
+  {"id": "more-household-chest", "piece": "household chest", "role": "container", "why": "his; nobody has come", "owner": "Hortensia Vel", "lock": 0, "contents": "household", "put": {"in": "zone:B", "against": "e", "along": 0.88}, "pose": [4.297, -1.864, 3.4, 4.7124], "form": "ware:OakChestStore"}
  ],
  "left_free": []}

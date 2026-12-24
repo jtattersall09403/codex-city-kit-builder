@@ -41,6 +41,15 @@
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:A", "hung": "e", "along": 0.62, "height": 1.05}, "pose": [4.462, -0.592, 0.63, 4.7124], "form": "made:gideon:GidFurnCrockeryRack"},
   {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Pullus Deeh"},
   {"id": "own-small-cooling-rack", "piece": "small cooling rack", "role": "store", "why": "hot loaves go here first", "put": {"in": "zone:A", "against": "s", "along": 0}, "pose": [4.158, -2.702, 0.0, 3.1416], "form": "made:gideon:GidFurnSmallCoolingRack"},
-  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "for sale", "amount": "some", "why": "bread", "owner": "Pullus Deeh"}
+  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "for sale", "amount": "some", "why": "bread", "owner": "Pullus Deeh"},
+  {"id": "more-store-barrel", "piece": "store barrel", "role": "container", "why": "flour", "owner": "Pullus Deeh", "lock": 0, "contents": "food", "put": {"in": "zone:A", "against": "n", "along": 0.5}, "pose": [1.171, 2.625, 0.0, 0.0], "form": "ware:OakBarrelStore"},
+  {"id": "more-mid-shelf", "piece": "mid shelf", "role": "store", "why": "loaves by street", "put": {"in": "bread to go out", "against": "s", "along": 1}, "pose": [2.491, -2.499, 0.0, 3.1416], "form": "Skyrim.esm:0CE784"},
+  {"id": "more-mid-shelf-holds", "role": "goods", "put": {"on": "more-mid-shelf"}, "goods": "for sale", "amount": "some", "why": "bread, buns, loaves", "owner": "Pullus Deeh"},
+  {"id": "more-low-shelf", "piece": "low shelf", "role": "store", "why": "sacks off the floor", "put": {"in": "sacks up from the damp", "against": "n", "along": 0.75}, "pose": [3.304, 2.504, 3.4, 0.0], "form": "Skyrim.esm:0CE786"},
+  {"id": "more-low-shelf-holds", "role": "goods", "put": {"on": "more-low-shelf"}, "goods": "stores", "amount": "some", "why": "baskets, a crate, jars", "owner": "Pullus Deeh"},
+  {"id": "more-tied-sack", "piece": "tied sack", "role": "store", "why": "flour", "put": {"in": "zone:B", "against": "s", "along": 0.5}, "pose": [1.595, -2.749, 3.4, 3.1416], "form": "ware:TiedSack"},
+  {"id": "more-chest-of-drawers", "piece": "chest of drawers", "role": "container", "why": "clean aprons, all alike", "owner": "Pullus Deeh", "lock": 0, "contents": "household", "put": {"in": "zone:B", "against": "w", "along": 0.25}, "pose": [-4.242, -1.175, 3.4, 1.5708], "form": "Skyrim.esm:0C4D4E"},
+  {"id": "more-armchair", "piece": "armchair", "role": "seat", "why": "he falls asleep in it before he gets to the bed", "put": {"in": "zone:B", "corner": "sw"}, "pose": [-0.965, -2.44, 3.4, 0.0], "form": "Skyrim.esm:06B691"},
+  {"id": "more-cloth-rack", "piece": "cloth rack", "role": "store", "why": "aprons drying", "put": {"in": "clean aprons", "against": "n", "along": 0.5}, "pose": [0.099, 0.556, 3.4, 0.0], "form": "Valenwood.esp:03287C"}
  ],
  "left_free": []}

@@ -47,6 +47,10 @@
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 1, "height": 1.35}, "pose": [4.064, 2.882, 1.22, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "a small box and a candle", "owner": "Captain Severus Arrius"},
   {"id": "own-bench-locker", "piece": "bench locker", "role": "seat", "why": "boots go in before anyone comes in", "user": "whoever waits", "put": {"in": "zone:A", "against": "w", "along": 0.5}, "pose": [-4.327, 1.371, 0.0, 1.5708], "form": "made:gideon:GidFurnBenchLocker"},
-  {"id": "own-roll-rack", "piece": "roll rack", "role": "dressing", "why": "the watch's reports, a roll to a month", "put": {"in": "zone:A", "hung": "n", "along": 0.38, "height": 1.45}, "pose": [-1.734, 2.86, 0.99, 0.0], "form": "made:gideon:GidFurnRollRack"}
+  {"id": "own-roll-rack", "piece": "roll rack", "role": "dressing", "why": "the watch's reports, a roll to a month", "put": {"in": "zone:A", "hung": "n", "along": 0.38, "height": 1.45}, "pose": [-1.734, 2.86, 0.99, 0.0], "form": "made:gideon:GidFurnRollRack"},
+  {"id": "more-narrow-bed", "piece": "narrow bed", "role": "bed", "why": "made up, and nobody in it", "put": {"in": "zone:B", "corner": "ne"}, "pose": [3.583, 2.477, 3.4, 1.5708], "form": "ware:NarrowBed"},
+  {"id": "more-bench-locker", "piece": "bench locker", "role": "seat", "why": "five hooks, one coat", "put": {"in": "zone:B", "against": "e", "along": 0.83}, "pose": [4.327, -1.542, 3.4, 4.7124], "form": "made:gideon:GidFurnBenchLocker"},
+  {"id": "more-chart-table", "piece": "chart table", "role": "table", "why": "the bay in sand, with a stick", "put": {"middle": ["bay map", "dinner side"], "faces": "e", "by": [-0.9, -0.9]}, "pose": [1.8, -0.9, 0.0, 1.5708], "form": "made:gideon:GidFurnChartTable"},
+  {"id": "more-chart-table-holds", "role": "goods", "put": {"on": "more-chart-table"}, "goods": "papers", "amount": "some", "why": "a map, a chart", "owner": "Captain Severus Arrius"}
  ],
  "left_free": [{"id": "weapon-wall-weapon-rack-full", "at": "weapon-wall-weapon-rack", "why": "its weapons are fixed to it"}]}

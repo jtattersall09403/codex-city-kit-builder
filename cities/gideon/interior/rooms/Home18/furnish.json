@@ -62,6 +62,11 @@
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Cassius Nerva"},
   {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "each bribe a peg, moved to the left when sent back", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.05}, "pose": [0.417, 2.938, 0.625, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
   {"id": "own-short-counter", "piece": "short counter", "role": "table", "why": "fine things, shown one at a time", "user": "Cassius Nerva", "put": {"middle": "sample wall", "faces": "n", "by": [-1.0, 0.4]}, "pose": [3.4, -1.8, 0.0, 3.1416], "form": "made:gideon:GidFurnShortCounter"},
-  {"id": "own-short-counter-holds", "role": "goods", "put": {"on": "own-short-counter"}, "goods": "for sale", "amount": "few", "why": "a silver cup and bottles", "owner": "Cassius Nerva"}
+  {"id": "own-short-counter-holds", "role": "goods", "put": {"on": "own-short-counter"}, "goods": "for sale", "amount": "few", "why": "a silver cup and bottles", "owner": "Cassius Nerva"},
+  {"id": "more-round-table", "piece": "round table", "role": "table", "why": "for someone who came to stay a night and talk", "put": {"middle": ["guest corner", "council papers"], "faces": "s", "by": [0.9, 0.9]}, "pose": [3.45, 0.85, 3.4, 0.0], "form": "Skyrim.esm:02EC1F"},
+  {"id": "more-round-table-holds", "role": "goods", "put": {"on": "more-round-table"}, "goods": "household", "amount": "some", "why": "wine, cups, a plate", "owner": "Cassius Nerva"},
+  {"id": "more-round-table-seat", "piece": "panel chair", "role": "seat", "put": {"at": "more-round-table", "side": "front"}, "user": "whoever sits there", "why": "drawn up to it", "pose": [3.45, 0.038, 3.4, 0.0], "form": "made:gideon:GidFurnPanelChair"},
+  {"id": "more-round-table-seat-2", "piece": "panel chair", "role": "seat", "put": {"at": "more-round-table", "side": "left"}, "user": "whoever sits there", "why": "drawn up to it", "pose": [2.568, 0.85, 3.4, 4.7124], "form": "made:gideon:GidFurnPanelChair"},
+  {"id": "more-panelled-settle", "piece": "panelled settle", "role": "seat", "why": "for whoever came with the buyer", "put": {"middle": ["sitting side", "fire"], "faces": "s", "by": [0.9, 0.9]}, "pose": [-4.53, 0.738, 0.0, 0.0], "form": "made:gideon:GidFurnPanelledSettle"}
  ],
  "left_free": []}

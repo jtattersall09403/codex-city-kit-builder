@@ -44,6 +44,11 @@
   {"id": "more-collars", "role": "goods", "goods": "tools", "amount": "full", "why": "straps and rope", "wide": 1.0, "owner": "Ma'zahra", "put": {"height": 1.5, "in": "cook side", "hung": "n", "along": 0.5}, "pose": [-3.6, 2.898, 1.15, 0.0]},
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:A", "hung": "s", "along": 0, "height": 1.2}, "pose": [5.754, -2.791, 0.881, 3.1416], "form": "made:gideon:GidFurnLetterRack"},
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Ma'zahra"},
-  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "parcels in, parcels gone", "put": {"in": "zone:A", "hung": "s", "along": 0.25, "height": 1.05}, "pose": [2.952, -2.938, 0.625, 3.1416], "form": "made:gideon:GidFurnTallyBoard"}
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "parcels in, parcels gone", "put": {"in": "zone:A", "hung": "s", "along": 0.25, "height": 1.05}, "pose": [2.952, -2.938, 0.625, 3.1416], "form": "made:gideon:GidFurnTallyBoard"},
+  {"id": "more-work-table", "piece": "work table", "role": "table", "why": "where a wheel is taken apart", "put": {"middle": "hay and wheels", "faces": "n", "by": [0, 0.9]}, "pose": [10.6, 1.5, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "more-work-table-holds", "role": "goods", "put": {"on": "more-work-table"}, "goods": "tools", "amount": "some", "why": "a hammer, a chisel, rivets", "owner": "Ma'zahra"},
+  {"id": "more-bench-locker", "piece": "bench locker", "role": "seat", "why": "dry boots in it, wet ones on it", "put": {"middle": "boots and cloaks", "faces": "n", "by": [0, 0.9]}, "pose": [2.8, -1.305, 0.0, 3.1416], "form": "made:gideon:GidFurnBenchLocker"},
+  {"id": "more-dresser", "piece": "dresser", "role": "container", "why": "five plates from five towns", "owner": "Ma'zahra", "lock": 0, "contents": "household", "put": {"in": "eating table", "against": "n", "along": 0.5}, "pose": [-0.8, 2.571, 0.0, 0.0], "form": "Skyrim.esm:024CA5"},
+  {"id": "more-back-bench", "piece": "back bench", "role": "seat", "why": "she mends straps here in the light", "put": {"middle": "tack wall", "faces": "n", "by": [0.9, 0.9]}, "pose": [9.7, 3.8, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC9"}
  ],
  "left_free": [{"id": "road-gear-weapon-rack-full", "at": "road-gear-weapon-rack", "why": "its weapons are fixed to it"}]}
