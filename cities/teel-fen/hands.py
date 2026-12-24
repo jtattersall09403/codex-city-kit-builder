@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from stock import SKIN, V, mesh, tube, unit
+from stock import SKIN, STRAND, V, tube, unit
 from grown import sheet  # noqa: E402  (stock says where it is)
 
 LENGTH = (.86, 1., .95, .78)          # of four fingers from the thumb's side
@@ -25,14 +25,14 @@ def foot(M, ring, r, mat, col, g, at, n, knee, wall, shade):
     k = len(ring)-1
     u = ring[:-1]-ring[:-1].mean(0)
     u = unit(u-(u @ n)[:, None]*n)
-    far = np.array([g.uniform(4.2, 7.5) if i % 2 == 0 else 1.7 for i in range(k)])*r
-    low = wall(u*far[:, None])-n*.007
-    near = wall(u*np.where(np.arange(k) % 2 == 0, 2.1, 1.35)[:, None]*r)+n*np.where(np.arange(k) % 2 == 0, .75, .35)[:, None]*r
-    X = np.stack([np.vstack([q, q[:1]]) for q in (low, near, ring[:-1])])
-    N = unit(np.stack([np.vstack([u, u[:1]])*h+n*(1-h) for h in (.25, .5, .9)]))
-    s = np.arange(k+1)*2.2*r
-    UV = np.stack([np.stack([0*s+v*.16+at[0], s+at[2]], -1) for v in range(3)])/mesh.TILE[mat]
-    sheet(M, mat, X, UV, N, np.array([shade, shade*.95, (shade+col)/2])[:, None]*np.ones((1, 3)))
+    far = np.array([g.uniform(3.4, 5.6) if i % 2 == 0 else 2.0 for i in range(k)])*r
+    low, a = wall(u*far[:, None])
+    near, b = wall(u*np.where(np.arange(k) % 2 == 0, 2.0, 1.45)[:, None]*r)
+    near = near+n*np.where(np.arange(k) % 2 == 0, 1.15, .75)[:, None]*r
+    c = wall(u*r*.5)[1]          # the wall's own bark goes on up to the wrist
+    X, UV = (np.stack([np.vstack([q, q[:1]]) for q in Q]) for Q in ((low-n*.007, near, ring[:-1]), (a, b, c)))
+    N = unit(np.stack([np.vstack([u, u[:1]])*h+n*(1-h) for h in (.10, .5, .9)]))
+    sheet(M, STRAND, X, UV, N, np.array([shade*.42, shade*.95, col*.9])[:, None]*np.ones((1, 3)))
 
 
 def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1., back=None, point=False, fat=.054):
@@ -44,7 +44,7 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
     palm = .50*size
     W = .225*size*wide*(1+.10*max(0, n-4))
     around = 6 if sides > 3 else 5 if fused is None else 4
-    ramp = lambda n: np.r_[(back["shade"]+col)/2, [col]*(n-1)][:, None]*np.ones((1, 3)) if back else col          # the arm comes out of the wall's own colour
+    ramp = lambda n: np.r_[col*.9, [col]*(n-1)][:, None]*np.ones((1, 3)) if back else col          # the arm comes out of the wall's own colour
     if back:            # it comes out of a wall, and a root spreads over the wall round its foot: `back` says where and how
         P, R = [V(*back["knee"]), w+d*palm*.95], [wrist*.98, W]
     else:
@@ -81,7 +81,7 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
     for i in range(thumbs):
         a = 1.0-.25*i
         f = unit(d*math.cos(a)+out*math.sin(a)*(1 if i % 2 == 0 else -1))
-        b = w+d*palm*.30+out*W*.62*(1 if i % 2 == 0 else -1)
+        b = w+d*palm*.30+out*W*(.25 if back else .62)*(1 if i % 2 == 0 else -1)
         q, h = [b], .15+curl*.5
         for j in range(max(2, segs-1)):
             h += curl*.7

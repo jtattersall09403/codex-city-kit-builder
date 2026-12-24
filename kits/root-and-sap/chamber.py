@@ -68,10 +68,15 @@ class Chamber:
         return np.where(v >= u, a+v*(b-a)+u*(c-b), a+u*(d-a)+v*(c-d))
 
     def beside(self, s, f, D):
-        """The points of the drawn wall that lie D (vectors along the wall, in metres) from the point (s, f)."""
+        """The points of the drawn wall that lie D (vectors along the wall, in metres) from the point (s, f), and where they lie on its bark."""
         D, e = np.atleast_2d(D), .02
         a, b = (self.skin(s+e, f)-self.skin(s-e, f))/(2*e), (self.skin(s, f+e)-self.skin(s, f-e))/(2*e)
-        return self.face(np.clip(s+D @ a/(a @ a), .03, self.end-.03), np.clip(f+D @ b/(b @ b), 0, math.pi))
+        s, f = np.clip(s+D @ a/(a @ a), .03, self.end-.03), np.clip(f+D @ b/(b @ b), 0, math.pi)
+        return self.face(s, f), self.grain(s, f)
+
+    def grain(self, s, f):
+        """Where the point (s, f) of the wall lies on its bark."""
+        return np.stack([s*1.9, (f-math.pi/2)*2.1*2.6+.35*np.sin(s*.8)], -1)/mesh.TILE[STRAND]          # strands as thick as an arm, not as thick as a person
 
     def rows(self, s0, s1, step=.55):
         return np.linspace(s0, s1, round((s1-s0)/step)+1)
@@ -81,7 +86,7 @@ class Chamber:
         S, F = self.rows(s0, s1), np.linspace(-.03, math.pi+.03, around)
         s, f = np.meshgrid(S, F, indexing="ij")
         P, N = self.skin(s, f), self.inward(np.clip(s, .05, self.end-.06), f)
-        UV = np.stack([s*1.9, (f-math.pi/2)*2.1*2.6+.35*np.sin(s*.8)], -1)/mesh.TILE[STRAND]          # strands as thick as an arm, not as thick as a person
+        UV = self.grain(s, f)
         a = np.searchsorted(S, hole[0])-1 if hole else -1
         b = np.searchsorted(F, hole[1])-1 if hole else 0
         for i in range(len(S)-1):
@@ -106,25 +111,29 @@ class Chamber:
         B = unit(np.cross(N, T))
         t = np.linspace(0, 1, n)
         R = r*np.interp(t, [0, .15, .7, 1], [.35, 1, .85, tip])*(1+.15*np.sin(t*11+r*90))
-        P = P-N*(r*np.interp(t, [0, .1, .9, 1], [.9, 0, 0, .9]))[:, None]          # both its ends go back into the wall
+        sink = [0 if min(f, math.pi-f) < .06 else .9 for f in (q[0, 1], q[-1, 1])]
+        P = P-N*(r*np.interp(t, [0, .1, .9, 1], [sink[0], 0, 0, sink[1]]))[:, None]          # an end that is not in the mud goes back into the wall
         A = np.linspace(-1.15, 1.15, 3)
         X = P[:, None]+(B[:, None]*np.sin(A)[None, :, None]*1.2+N[:, None]*(np.cos(A)*1.5-.64)[None, :, None])*R[:, None, None]
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         UV = np.stack(np.broadcast_arrays((s+r*70)[:, None], A[None]*R[:, None]*1.2+r*31), -1)/mesh.TILE[mat]
         sheet(M, mat, X, UV, unit(B[:, None]*np.sin(A)[None, :, None]+N[:, None]*np.cos(A)[None, :, None]), col)
 
-    def ribs(self, M, s0, s1, every=1.65, long=2, seed=60):
-        """Roots over the wall: some that go up one side and across, and `long` that run with it."""
+    def ribs(self, M, s0, s1, every=1.65, long=2, seed=60, clear=()):
+        """Roots over the wall: some that go up one side and across, and `long` that run with it. clear: places along the way that none of the first go over."""
         g = np.random.default_rng(seed)
         for c in np.arange(s0+.5, s1-.2, every):
             c += g.uniform(-.3, .3)
-            a, b = [(.02, 2.7), (3.12, .5), (.02, 3.1), (3.1, 1.1)][g.integers(4)]
+            c = next((q-1.1 for q in clear if abs(c-q) < 1.1), c)
+            a, b = [(-.02, 3.16), (3.16, -.02)][g.integers(2)]          # from the mud on one side to the mud on the other
             k = np.linspace(0, 1, 5)
-            self.vein(M, c+g.uniform(-.5, .5)*k+.24*np.sin(np.arange(5)*2.1+c), a+(b-a)*k, g.uniform(.06, .11), tip=.12, n=15, col=float(self.shade(c))*1.2)
+            self.vein(M, c+g.uniform(-.5, .5)*k+.24*np.sin(np.arange(5)*2.1+c), a+(b-a)*k, g.uniform(.06, .11), tip=.55, n=15, col=float(self.shade(c))*1.2)
         for k in range(long):
             a = g.uniform(.3, 2.8)
             S = np.linspace(s0+.1, s1-.1, 6)
-            self.vein(M, S, np.clip(a+.38*np.sin(S*1.5+k*2), .12, 3.02), g.uniform(.04, .08), tip=.1, n=18, col=float(self.shade(S.mean()))*1.1)
+            f = np.clip(a+.38*np.sin(S*1.5+k*2), .12, 3.02)
+            f[[0, -1]] = [0 if q < math.pi/2 else math.pi for q in f[[0, -1]]]          # both its ends go down into the mud
+            self.vein(M, S, f, g.uniform(.04, .08), tip=.1, n=18, col=float(self.shade(S.mean()))*1.1)
 
     def solids(self, M, s0, s1, step=1.5):
         """What one walks into: the wall as upright solids, the floor as flat ones."""

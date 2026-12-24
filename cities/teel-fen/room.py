@@ -37,11 +37,11 @@ def length(i):
     if i == 2:
         shaft(M, rim)
     C.floor(M, s0, s1)
-    C.ribs(M, s0, min(s1, END-1.2), seed=60+i)
+    C.ribs(M, s0, min(s1, END-1.2), seed=60+i, clear=(END-3.1,))
     if i == 3:
         for k in range(5):          # amber in the wood at the far end
             S = np.linspace(END-4.0-.4*(k*3 % 7), END-.9, 5)
-            C.vein(M, S, .40+k*.58+.18*np.sin(S*1.9+k), .024+.002*(k*5 % 7), n=17, mat=AMBER, col=1., tip=.3)
+            C.vein(M, S, .40+k*.58+.18*np.sin(S*1.9+k), .015+.0015*(k*5 % 7), n=17, mat=AMBER, col=1., tip=.3)
     C.solids(M, s0, min(s1, END-.3))
     if i == 0:
         C.opening(M)
@@ -127,7 +127,7 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     r = .150*size if k == 8 else .115*size
     side = 1 if g.random() < .5 else -1
     c = g.uniform(.86, 1.)
-    root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s))*1.02)
+    root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s)))
     a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
 
@@ -168,7 +168,7 @@ def placed():
             if np.linalg.norm((q-wall)[:2]) < 1.05 and q[2] < 1.7:          # nothing crowds the wall at the end
                 continue
             curl = g.uniform(.9, 1.) if g.random() < .16 else g.uniform(.02, .42)
-            row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-2.2, 2.2), (.75*c[3]+g.uniform(-.24, .24), .75*c[4]+g.uniform(-.2, .2)))
+            row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-2.2, 2.2), (.5*c[3]+g.uniform(-.2, .2), .5*c[4]+g.uniform(-.16, .16)))
             M = mesh.Mesh()
             one(M, *row)
             t = np.concatenate([v[0].reshape(-1, 3) for v in M.parts[SKIN]])

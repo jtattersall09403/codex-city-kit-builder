@@ -82,7 +82,7 @@ def ring(B, y, th, off):
     return np.stack([cx+(a+off)*np.cos(th), np.broadcast_to(y, np.shape(th)), cz+(b+off)*np.sin(th)], -1)
 
 
-def near(step=.105, faces=5450, dress=True):
+def near(step=.105, faces=5180, dress=True):
     M = mesh.Mesh()
     B, legs = body()
     axis = Body(2).limb([(0, -11, 2), (0, 11, 2)], [2.4, 2.4], n=2)
@@ -104,12 +104,12 @@ def near(step=.105, faces=5450, dress=True):
     spine(M, B)
     # ribs, inside
     for i, y in enumerate(np.linspace(-8.2, 8.2, 11)):
-        t = np.linspace(-.85, (2.25 if abs(y+.4) > 7.4 else 1.62)+.12*math.sin(i*2.1), 9)
+        t = np.linspace(-1.08, (2.25 if abs(y+.4) > 7.4 else 1.62)+.12*math.sin(i*2.1), 9)
         P = np.array([ring(B, y+.25*math.sin(q*2+i), q, -WALL-.02) for q in t])
         B.lay(M, P, g.uniform(.09, .15), .6, STRAND, g.uniform(.75, .95), 4, .35)
     for L in legs:
         for k in range(2):
-            B.strand(M, L, turn=g.uniform(0, 6.3), twist=g.uniform(-.5, .5), r=g.uniform(.09, .13), n=7, tip=.6, wander=.3, span=(.12, 1))
+            B.strand(M, L, turn=g.uniform(0, 6.3), twist=g.uniform(-.5, .5), r=g.uniform(.09, .13), n=9, tip=.6, wander=.3, span=(.34, 1))
     ends(M, legs)
     # the lip of the neck, and what it has for a tail
     for i in range(12):

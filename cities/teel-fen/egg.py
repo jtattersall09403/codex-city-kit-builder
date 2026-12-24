@@ -84,6 +84,7 @@ def house():
     B.limb(np.stack([(DOOR[0]/2+.09)*np.where(abs(np.cos(a)) > .92, np.sign(np.cos(a))*.96, np.cos(a)), -2.52-.12*np.sin(np.clip(a, 0, math.pi)), np.where((a < 0) | (a > math.pi), -.2, 1.55+.86*np.sin(a))], -1),
                   .15+.035*np.sin(a*5), .07, n=30)          # and the doorway has a lip as thick as a leg
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0], Q[:, 1])-HOLE, 3.5-Q[:, 2]), .08)
+    B.cut(lambda Q: egg(Q, WALL), .03)          # neither lip comes through to the inside
     up = [Body(1).limb([(0, 0, -.6), (0, 0, 5.4)], [2.5, 2.5], n=2)]
     T, N = B.solid(.055, 2500, lo=(-4.6, -3.4, -.35), hi=(3.1, 3.1, 5.2), keep=lambda c: c[:, 2] > -.28)
     inside = np.linalg.norm(T.mean(1)-(0, 0, MID), axis=1) < 0
@@ -121,7 +122,7 @@ def house():
         d, p = V(math.cos(a), math.sin(a), 0), on(a, .12)
         L = g.uniform(.6, 1.15)
         s = V(-d[1], d[0], 0)*g.uniform(-.3, .3)
-        tube(M, [p-d*.14+(0, 0, .42), p+d*.10+(0, 0, .10), p+d*L*.6+s*.5+(0, 0, .0), p+d*L+s-(0, 0, .16)], [.10, .13, .09, .05], 4, STRAND, .9, tip=False, turn=math.pi/4)
+        tube(M, [p-d*.03+(0, 0, .42), p+d*.10+(0, 0, .10), p+d*L*.6+s*.5+(0, 0, .0), p+d*L+s-(0, 0, .16)], [.10, .13, .09, .05], 4, STRAND, .9, tip=False, turn=math.pi/4)
     # where one fold of the shell laps over the next a seam runs up it, and the seam has healed into a ridge
     for i in range(FOLDS):
         z = np.linspace(-.05, 4.3, 13)
@@ -129,20 +130,15 @@ def house():
         for _ in range(6):
             a = -math.pi/2-.55+(i+.62*(z-MID)+.10*np.sin(z*2.1+a*2))*2*math.pi/FOLDS
         B.wrap(M, np.array([on(q, h, .05) for q, h in zip(past(a, z), z)]), .062, .4, STRAND, .74, ease=1)
-    # what one sees through the doorway: roots that cross on the wall behind, and fine ones that hang from the top
+    # what one sees through the doorway: roots that cross on the wall behind
     for i in range(5):
-        a = np.linspace(.75+.20*i, .75+.20*i+(1.05 if i % 2 else -.10)*(1 if i < 4 else .6), 8)
-        z = np.linspace(-.05, 3.2, 8) if i % 2 == 0 else np.linspace(.9+.35*i, 1.9+.30*i, 8)
-        B.wrap(M, np.array([on(q+.07*math.sin(h*3+i), h, -WALL-.04) for q, h in zip(a, z)]), .085, .4, STRAND, 1.05)
-    for i in range(7):
-        x = (i-3)*.17+.03*math.sin(i*2.3)
-        z = 1.62+(DOOR[1]-1.55)*math.sqrt(max(0, 1-(x/.70)**2))
-        L = .16+.13*abs(math.sin(i*1.9+.6))
-        tube(M, [(x, -2.46, z+.10), (x+.02, -2.44, z-L*.5), (x-.02, -2.47, z-L)], [.022, .016, .005], 3, STRAND, .9)
+        a = np.linspace(.85+.32*i, .85+.32*i+(.75 if i % 2 else -.55), 10)
+        z = np.linspace(-.05, 3.4, 10)
+        B.wrap(M, np.array([on(q+.07*math.sin(h*3+i), h, -WALL-.04) for q, h in zip(a, z)]), .085, .4, STRAND, 1.15, ease=1, out=.6)
     for i in range(6):       # inside: roots between the beds, up to the smoke hole
         a = (.70, 2.44, -.92, 4.06, 1.40, 1.74)[i]
         P = np.array([on(a+.12*math.sin(q*2+i), q, -WALL-.03) for q in np.linspace(.0, (4.3, 4.2, 3.2, 3.5, 4.4, 3.8)[i], 8)])
-        B.wrap(M, P, .075, .35, STRAND, .95)
+        B.wrap(M, P, .075, .35, STRAND, 1.1, out=.6)
     tube(M, [(-2.0, .5, 3.72), (-.7, .10, 3.95), (.6, -.05, 3.93), (2.0, -.4, 3.70)], [.07, .055, .052, .065], 5, STRAND, .75, tip=False)       # the lamp hangs from this
     # the floor
     n = 14
@@ -212,10 +208,10 @@ def mouth():
     M, B = mesh.Mesh(), Body(61)
     a = B.limb([(-1.75, -1.5, -.5), (-1.35, -.45, .25), (-1.08, .0, 1.2), (-.72, .10, 2.25), (.15, .15, 2.95), (1.4, .35, 3.0), (2.8, .5, 2.45), (4.1, .3, 1.75)], [.30, .36, .34, .33, .36, .34, .27, .15], .12, n=15)
     b = B.limb([(1.95, -1.1, -.5), (1.42, -.25, .3), (1.12, .05, 1.3), (.86, .22, 2.2), (.10, .45, 2.75), (-1.1, .8, 2.75), (-2.6, .8, 2.35), (-3.6, .4, 1.8)], [.26, .34, .32, .30, .32, .30, .24, .13], .12, n=15)
-    B.skin(M, .06, 1150, STRAND, lo=(-4.2, -2.1, -.5), hi=(4.6, 1.5, 3.6), keep=lambda c: c[:, 2] > -.4)
+    B.skin(M, .06, 1500, STRAND, lo=(-4.2, -2.1, -.5), hi=(4.6, 1.5, 3.6), keep=lambda c: c[:, 2] > -.4)
     for L in (a, b):
         for i in range(3):
-            B.strand(M, L, turn=2.1*i, twist=.9-.6*i, r=.085, n=11, tip=.4)
+            B.strand(M, L, turn=2.1*i, twist=.9-.6*i, r=.085, n=22, tip=.4, lift=.05)
     g = np.random.default_rng(5)
     for i in range(9):       # small roots that hang over the opening, none below a head
         x = -.62+i*.155
