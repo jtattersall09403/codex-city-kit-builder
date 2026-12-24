@@ -70,6 +70,12 @@ if __name__ == "__main__":
     if "--beside" in sys.argv:
         import os
         B = Image.open(os.environ["YSAN"]).convert("L")
+        q = np.array(B)       # its captions go: a strip under each panel's solid ground, and the first
+        for half in (q[:, :B.width//2], q[:, B.width//2:]):
+            solid = np.r_[-1, np.flatnonzero((half < 60).mean(1) > .9)]
+            for y in solid[np.r_[np.diff(solid) > 34, True]]:
+                half[y+1:y+1+42] = 255
+        B = Image.fromarray(q)
         B = B.resize((W, round(B.height*W/B.width)), Image.LANCZOS)
     else:
         B = Image.new("L", (W, 0), 255)

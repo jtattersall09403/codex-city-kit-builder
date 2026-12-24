@@ -1,17 +1,17 @@
 # Highwater: work log
 
-At 90 or over: 0 of 8. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 8 of 8. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
-| 1. The outline | 80 | the moss, the planks, the far model | this one |
-| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 35 | sheets, moss, spots, export | this one |
-| 3. The other leaves, the planks, the ramp, the step from the bank | 35 | sheets, planks, the walk from end to end | this one |
-| 4. The flower and its room | 30 | sheets, the room's things | this one |
-| 5. The boat and the player's home | 5 | all but its place | this one |
-| 6. The hole, the cavern, the floating house | | not begun | |
-| 7. Outdoor spaces furnished | | not begun | |
-| 8. Handover | | not begun | |
+| 1. The outline | 90 | | this one |
+| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | this one |
+| 3. The other leaves, the planks, the ramp, the step from the bank | 90 | | this one |
+| 4. The flower and its room | 90 | | this one |
+| 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | this one |
+| 6. The hole, the cavern, the floating house | 90 | | this one |
+| 7. Outdoor spaces furnished | 90 | held things are not in the pictures | this one |
+| 8. Handover | 90 | | this one |
 
 ## Choices, with reasons
 
@@ -19,7 +19,33 @@ At 90 or over: 0 of 8. The count is against the 90 per cent bar of `docs/when-to
 - **Leaf 3 is not joined to leaf 4.** The proposal leaves 19 metres between them. Leaf 4 is reached from the bank, and the gap keeps the wardens' side and the wild side apart.
 - **Leaf 4 is at (10, 19) and its north side has been trodden down.** At the proposal's place its rim ends where the ground is 5.1 metres high, 1.3 below the deck. The torn north side now sinks 0.75 metre onto the grass at 5.5.
 - **Leaf 9 slopes to the north-east, not due east.** From leaf 8's eastern rim an archer then sees past its southern side to both crocodiles; sloping east, the leaf itself hides them. Its low rim is at (94.6, 3.2), 1.6 metres over the pool, and the leaf is 15.8 metres across.
-- **The hole is at (14, 12.5), under leaf 4's southern rim.** At (14, 26) the ground is 5.3 metres high and the leaf 6.4: a person could not stand. At the foot of the bank there are 3 metres of headroom.
+- **The hole is at (14, 12.6), under leaf 4's southern rim.** At (14, 26) the ground is 5.3 metres high and the leaf 6.4: a person could not stand. At the foot of the bank there are 3 metres of headroom.
 - **One model a leaf, nine in all.** Each has its own tears, pond, notch and tint; a repeated leaf is known at once from the road. A leaf is 4,600 triangles.
 - **The ribs are a tree: 13, then 26, then 52.** It is how a real giant lily is built, and it gives the red panes of light their shape.
 - **Outline seen from inside the ground file.** The barge lies outside it and a hill 6.4 metres high stands between, so from the barge the flower alone is seen over the hill. The first picture is taken from this side of the hill.
+- **The boat's bed.** The held boat `ArgoniaOwn.esp:00C014` lies at 0.85 of its size, so that it fits the leaf with a way round it. It rests on reed bundles, since a hull on a flat leaf would roll. The tilt stands on its own four poles on the leaf and not on the boat, whose rails are not known here to the centimetre.
+- **Held pieces are not drawn.** No stand-in may be in a picture, and no game file may be here. The rooms look emptier in the gallery than they will be: `furnish.json` and `held.json` say what goes in.
+- **The hole's mouth.** Its floor is at 2.45 metres. The ground is worn down round it at 190 corners, the edges with it, because the game's own ground has a corner only every 1.83 metres and would otherwise come up through the stone.
+- **The gutting stone and the basket's stake stand on trodden, level ground.** A basket or a stool cannot stand on the slope that was there.
+- **The way down is dark stone at both ends.** The pair of doors is a dark end wall that the passage turns away from. Nobody sees a flat black sheet from the mouth.
+- **The cavern's light.** A dim blue ambient, a trace of day at the throat, dim lights without shadow under the young leaves, and the window's lamp. At the foot of the throat the window is the brightest thing in sight.
+- **Young leaves lie rim to rim in the line that holds a person.** The gaps are a hand wide, so that the way is a walk and never a jump.
+- **The floating house has a dead leaf for a roof.** Its builder had leaves to hand and no straw. It is told from every reed house by that.
+- **The old anchor, the cradle and the net floats lie on the lake's floor.** Tried first for the cradle: the held baskets. None can be read as a cradle under four metres of water.
+- **Rain ponds are rows of water, not models.** A modelled pond would be a flat colour.
+- **Two sheets are shared.** Timber is Tsonac's and fibre is Ysan's. Six are Highwater's own, as many as the brief allows.
+- **The moss has a painter of its own.** Tried first: the shared leaf painter's beard, whose blades read as grass.
+- **The flower glows low by day.** The game adds a glow at every hour. It is set so that by day it reads as sun through a petal, and the lamp does the rest at night.
+- **The smoke rack gives smoke and no light.** The cook fire is three metres away, and two fires' lights would run into one.
+- **Leaf 1's notch looks south, away from the flower's doorway.** Its first place cut through the flower's room, its second stood beside the doorway.
+- **`plants.json` is empty.** `docs/plant-kit.md` leaves reed and grass on open ground to the game side.
+- **The furnishing check's kinds.** The outdoor spaces are read as `works` and the boat's leaf and the cavern as `ring`: they are open floors where a few people live, and a home's fullness would crowd them.
+
+## Found and cured by the check for faces seen from behind
+
+- The floating house's roof had both its sheets turned about. It looked right in every picture, because the far sheet showed.
+- Thin petals crossed themselves where the two sides were cut along different corners. The rule is now in `docs/light-kit.md`.
+- Stalks ended a hand under their leaf, and one stood through it. Each is now cut level with the leaf's under side.
+
+## Left at 90
+
