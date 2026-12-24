@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd25576356112a39cae",
+ "from": "00cc101b37fd8644eacb09f2d534e478",
  "space": "masons-lane",
  "faults": 0,
  "in_refs": [
@@ -129,6 +129,26 @@
     4.7124
    ],
    "form": "ware:TiedSack"
+  },
+  {
+   "id": "lane-floor",
+   "role": "goods",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "goods": "tools",
+   "owner": "mason family A",
+   "amount": "few",
+   "why": "mallets and points put down at noon",
+   "wide": 1.0,
+   "pose": [
+    -4.33,
+    0.95,
+    -0.0,
+    1.5708
+   ]
   }
  ],
  "left_free": [

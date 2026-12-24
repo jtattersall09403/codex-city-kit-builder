@@ -33,6 +33,37 @@ def smeared(c):
     return out
 
 
+def through(c, rays=3000, least=1.5e-4):
+    """Where a walker looks through the back of a face, which the game does not draw: [(share of the whole view all round, building, sheet, where, eye)], the worst first."""
+    from lite import faces
+    P, who = [], []
+    for k, m in c.mesh.items():
+        for mat, a in m.arrays().items():
+            if k != 'Leaf':
+                P.append(a[..., :3]); who += [(k, mat)] * len(a)
+    P = np.concatenate(P); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P); D = faces._dirs(rays).astype('f4'); worst = {}; sees = 0
+    twin = {}                          # a sheet drawn twice, back to back, has no back
+    for i, q in enumerate(np.round(P.mean(1) * 500).astype(int).tolist()):
+        twin.setdefault(tuple(q), []).append(i)
+    both = np.zeros(len(P), bool)
+    for v in twin.values():
+        if len(v) > 1:
+            both[v] = True
+    soft = both | np.array([w[1] in ('vine', 'hide', 'cloth') for w in who]); E = c.eyes
+    for part in np.array_split(np.arange(len(E)), max(1, len(E) * rays // 1500000)):
+        d = np.tile(D, (len(part), 1)); h = S.run(np.repeat(E[part], rays, 0).astype('f4'), d); b = ((h >= 0) & ((N[np.maximum(h, 0)] * d).sum(1) > 0) & ~soft[np.maximum(h, 0)]).reshape(-1, rays)
+        h = h.reshape(-1, rays); part = np.array(part)
+        for i in np.flatnonzero(b.mean(1) > least):
+            if b[i].mean() > .2:       # the eye itself is inside a leaning wall
+                continue
+            sees += 1
+            for t in set(h[i][b[i]].tolist()):
+                v = (h[i] == t).mean(); k = (*who[t], *np.round(P[t].mean(0)).tolist())
+                if v > worst.get(k, (0,))[0]:
+                    worst[k] = (v, E[part[i]].round(1).tolist())
+    return sees, sorted(((round(v[0] * 1e3, 2), *k, v[1]) for k, v in worst.items() if v[0] > least), reverse=True)
+
+
 def rocks(c):
     """Rock on a street or in a wall, or with its open underside showing."""
     from shapely import MultiPoint

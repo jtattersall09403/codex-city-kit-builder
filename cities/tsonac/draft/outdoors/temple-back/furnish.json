@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd281952da7b5067ead",
+ "from": "00cc101b37fd864412a50d2c425f238d",
  "space": "temple-back",
  "faults": 0,
  "in_refs": [
@@ -26,7 +26,7 @@
    "must": true,
    "why": "carving taken down from the Xanmeer to be recut",
    "pose": [
-    -11.57,
+    -4.57,
     -14.82,
     -0.0,
     0.0
@@ -251,6 +251,26 @@
     3.1416
    ],
    "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "back-floor",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "goods": "tools",
+   "owner": "the masons",
+   "amount": "some",
+   "why": "the scaffold crew\u2019s things",
+   "wide": 1.2,
+   "pose": [
+    -13.759,
+    -14.548,
+    -0.0,
+    0.0
+   ]
   }
  ],
  "left_free": [

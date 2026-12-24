@@ -72,7 +72,7 @@
 112.0
 ],
 "turn": -1.3405,
-"room": 2.55
+"room": 2.51
 },
 {
 "id": "root-caller",
@@ -102,7 +102,7 @@
 112.0
 ],
 "turn": 4.6516,
-"room": 1.82
+"room": 1.77
 },
 {
 "id": "forge-forge",
@@ -117,7 +117,7 @@
 496.0
 ],
 "turn": 0.0736,
-"room": 2.25
+"room": 0.5
 },
 {
 "id": "forge-anvil",
@@ -132,7 +132,7 @@
 496.0
 ],
 "turn": 0.0695,
-"room": 2.5
+"room": 2.0
 },
 {
 "id": "forge-grindstone",
@@ -162,7 +162,7 @@
 496.0
 ],
 "turn": -0.7706,
-"room": 1.75
+"room": 1.25
 },
 {
 "id": "forge-customer",
@@ -192,7 +192,7 @@
 880.0
 ],
 "turn": 1.6265,
-"room": 2.0
+"room": 1.75
 },
 {
 "id": "labour-work",
@@ -247,12 +247,12 @@
 "what": "the guard on the Thorn gate, day and night",
 "who": "the watch",
 "at": [
-128907.0,
+128889.5,
 142765.5,
 368.0
 ],
-"turn": 3.4355,
-"room": 1.5
+"turn": 3.3978,
+"room": 0.5
 },
 {
 "id": "guard-west",
@@ -263,11 +263,11 @@
 "who": "the watch",
 "at": [
 125284.5,
-148558.0,
+148540.5,
 1072.0
 ],
-"turn": 0.2276,
-"room": 1.25
+"turn": 0.219,
+"room": 0.5
 },
 {
 "id": "stone-raft",
@@ -293,10 +293,10 @@
 "who": "anyone",
 "at": [
 124812.0,
-147193.0,
+147175.5,
 688.0
 ],
-"turn": 0.0252,
+"turn": 0.0223,
 "room": 0.5
 },
 {
@@ -312,7 +312,7 @@
 112.0
 ],
 "turn": 1.5627,
-"room": 1.25
+"room": 1.0
 },
 {
 "id": "stall-cloth",

@@ -16,7 +16,8 @@
   {"id": "fount-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "fount-herbs-spot"}, "owner": "the elders' households", "why": "watered from the spill"},
   {"id": "fount-deep", "piece": "deep basket", "role": "store", "put": {"at": "fount-wash", "side": "right", "slide": -0.8, "gap": 0.1}, "owner": "someone washing", "why": "the wet things"},
   {"id": "fount-murk", "piece": "murk jar", "role": "store", "put": {"at": "fount-wash", "side": "right", "slide": 0.8, "gap": 0.1}, "owner": "the cook row", "why": "left to fill"},
-  {"id": "fount-cloth", "piece": "cloth rack", "role": "store", "put": {"at": "fount-dry", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the cook row", "why": "dyed lengths, rinsed here"}
+  {"id": "fount-cloth", "piece": "cloth rack", "role": "store", "put": {"at": "fount-dry", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the cook row", "why": "dyed lengths, rinsed here"},
+  {"id": "fount-floor", "role": "goods", "put": {"against": "e", "in": "zone:A", "along": 0.08}, "goods": "household", "owner": "the cook row", "amount": "some", "why": "bowls and baskets waiting to be washed", "wide": 1.2}
  ],
  "people": [
   {"who": "someone washing", "at": "fount-wash", "side": "front", "does": "scrubbing cloth", "when": "day"}

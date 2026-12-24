@@ -63,3 +63,29 @@ def check(pieces, refs, eyes, skip=(), rays=700, show=14):
     T, who = world(pieces, refs, skip); S = _scene(T); eyes = clear(S, T, np.asarray(eyes, float)); g = np.random.default_rng(3); O = np.repeat(eyes, rays, 0).astype('f4'); D = g.normal(size=O.shape); D[:, 2] *= .6; D = (D/np.linalg.norm(D, axis=1)[:, None]).astype('f4'); h = S.run(O, D); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); ok = h >= 0; back = ok & ((N[np.maximum(h, 0)]*D).sum(1) > 0)
     key = np.sort((np.round(T, 3)*[1, 7, 49]).sum(2), 1); _, inv, n = np.unique(np.round(key, 2), axis=0, return_inverse=True, return_counts=True); back &= n[inv.ravel()[np.maximum(h, 0)]] < 2; C = Counter((refs[who[t][0]][0], who[t][1]) for t in h[back])
     print(len(eyes), 'eyes,', int(ok.sum()), 'hits,', round(100*back.sum()/ok.sum(), 3), 'percent on backs'); [print(' ', v, *k) for k, v in C.most_common(show)]; return float(back.sum()/ok.sum())
+
+
+def backs(T, eyes, **k):
+    """Every one-sided triangle whose back somebody can see: {index of triangle: index of eye}. In the game such a face is not there, and what is behind it, the sky most of all, shows through.
+    T: all triangles that stand in the way (n, 3, 3)."""
+    return seen(T, np.asarray(T)[:, ::-1], eyes, **k)
+
+
+def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
+    """{index in F: index of an eye that sees its front, past all of T}. Goes face by face, not ray by ray, so a slit a hand wide is found as surely as a missing wall.
+    Each face is looked at from the `each` nearest eyes and as many further off, at its middle and two other points."""
+    from scipy.spatial import cKDTree
+    T = np.asarray(T, float); F = np.asarray(F, float); E = np.asarray(eyes, float); S = _scene(T); g = np.random.default_rng(seed)
+    N = np.cross(F[:, 1]-F[:, 0], F[:, 2]-F[:, 0]); L = np.linalg.norm(N, axis=1); go = np.flatnonzero(L/2 > least); N = N/np.maximum(L, 1e-9)[:, None]
+    K = cKDTree(E); out = {}; k = min(len(E), each*8)
+    for step in range(3):
+        go = go[~np.isin(go, list(out))]; w = g.dirichlet((1.2, 1.2, 1.2), len(go)) if step else np.full((len(go), 3), 1/3)
+        P = (F[go]*w[..., None]).sum(1)
+        for part in np.array_split(np.arange(len(go)), max(1, len(go)*k//6000000)):
+            d, i = K.query(P[part], k=k, distance_upper_bound=reach); pick = g.random(d.shape).argsort(1)[:, :each]; near = np.arange(each)[None].repeat(len(part), 0)
+            for c in (near, pick):
+                dd, ii = np.take_along_axis(d, c, 1), np.take_along_axis(i, c, 1); r, q = np.nonzero(np.isfinite(dd)); p, e = P[part][r], E[ii[r, q]]; v = e-p; far = np.linalg.norm(v, axis=1); v /= far[:, None]; t = go[part][r]
+                ok = (v*N[t]).sum(1) > .03; p, v, far, t, e = p[ok], v[ok], far[ok], t[ok], ii[r, q][ok]
+                h = np.asarray(S.run((p+v*.004+N[t]*.002).astype('f4'), v.astype('f4'), dists=(far-.01).astype('f4'), query='DISTANCE')); q = h >= far-.02
+                for a, b in zip(t[q], e[q]): out.setdefault(int(a), int(b))
+    return out

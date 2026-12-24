@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd25fe0cb097bad3059",
+ "from": "00cc101b37fd8644d284da23b89ca042",
  "space": "market",
  "faults": 0,
  "in_refs": [
@@ -59,15 +59,15 @@
    "role": "store",
    "put": {
     "at": "counter-cloth",
-    "side": "back",
+    "side": "left",
     "slide": 0.9,
     "gap": 0.1
    },
    "owner": "the cloth seller",
    "why": "thread and offcuts",
    "pose": [
-    10.075,
-    -5.853,
+    9.457,
+    -3.355,
     0.0,
     4.7124
    ],

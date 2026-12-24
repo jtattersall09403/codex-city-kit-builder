@@ -1,5 +1,5 @@
 {"spots": [
-  {"id": "back-slabs-spot", "at": [-45.4, -26.25], "looks": "s", "size": [2.4, 1.2]},
+  {"id": "back-slabs-spot", "at": [-38.4, -26.25], "looks": "s", "size": [2.4, 1.2]},
   {"id": "back-blocks-spot", "at": [-42.7, -26.25], "looks": "s", "size": [1.4, 1.2]},
   {"id": "back-scaffold-spot", "at": [-28.5, -26.5], "looks": "s", "size": [3.1, 1.85]},
   {"id": "back-herbs-spot", "at": [-46.9, -29.75], "looks": "n", "size": [1.7, 0.65]},
@@ -20,7 +20,8 @@
   {"id": "back-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "along": 0.5, "in": "zone:A"}, "owner": "the carvers' kin", "why": "their washing"},
   {"id": "back-coil", "piece": "rope coil", "role": "store", "put": {"at": "back-scaffold", "side": "right", "slide": 0.8, "gap": 0.1}, "owner": "the masons", "why": "the hoist rope"},
   {"id": "back-deep", "piece": "deep basket", "role": "store", "put": {"at": "back-offcuts", "side": "right", "slide": 0, "gap": 0.1}, "owner": "the masons", "why": "chips for the paths"},
-  {"id": "back-urn", "piece": "painted urn", "role": "store", "put": {"at": "back-wash", "side": "left", "slide": 0, "gap": 0.12}, "owner": "the carvers' kin", "why": "rinse water"}
+  {"id": "back-urn", "piece": "painted urn", "role": "store", "put": {"at": "back-wash", "side": "left", "slide": 0, "gap": 0.12}, "owner": "the carvers' kin", "why": "rinse water"},
+  {"id": "back-floor", "role": "goods", "put": {"against": "n", "in": "zone:A", "along": 0.08}, "goods": "tools", "owner": "the masons", "amount": "some", "why": "the scaffold crew’s things", "wide": 1.2}
  ],
  "people": [
   {"who": "a mason", "at": "back-slabs", "side": "front", "does": "looking over the carving", "when": "day"},

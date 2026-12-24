@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd29441d7a503c96b7a",
+ "from": "00cc101b37fd8644e22a231e4dd22d6d",
  "space": "fountain",
  "faults": 0,
  "in_refs": [
@@ -243,6 +243,26 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardClothRack"
+  },
+  {
+   "id": "fount-floor",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "goods": "household",
+   "owner": "the cook row",
+   "amount": "some",
+   "why": "bowls and baskets waiting to be washed",
+   "wide": 1.2,
+   "pose": [
+    5.567,
+    2.179,
+    -0.0,
+    4.7124
+   ]
   }
  ],
  "left_free": [

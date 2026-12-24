@@ -8,6 +8,7 @@ A Mesh holds, per material, triangles of (position, normal, uv, rgb). `rgb` is t
 in ray-cast occlusion for a whole scene at once.
 """
 from collections import defaultdict
+from contextlib import contextmanager
 from math import cos, sin, atan2, hypot, floor, ceil, pi
 import random
 import numpy as np
@@ -36,6 +37,7 @@ class Trim:
 class Mesh:
     def __init__(self, seed=0, lod=0):
         self.tri = defaultdict(list)      # material -> [array n x 3 x 11]
+        self.spare = defaultdict(list)    # the same, of faces left out by `hide`: show_seen puts back those somebody can see after all
         self.boxes = []                   # collision boxes: centre, size, 3x3 axes
         self.slabs = []                   # collision triangles for ramps and irregular floors
         self.lod = lod
@@ -73,6 +75,13 @@ class Mesh:
                 if tint is not None:
                     a[..., 8:11] *= tint
                 self.tri[m].append(a)
+        for m, parts in other.spare.items():
+            for a in parts:
+                a = a.copy(); a[..., :3] = (a[..., :3] * sc) @ R.T + at; k = a[..., 3:6] / sc
+                a[..., 3:6] = (k / np.linalg.norm(k, axis=-1, keepdims=True)) @ R.T
+                if tint is not None:
+                    a[..., 8:11] *= tint
+                self.spare[m].append(a)
         for c0, size, A in other.boxes:
             self.boxes.append((R @ (np.asarray(c0) * sc) + at, np.asarray(size) * sc, R @ A))
         for t in other.slabs:
@@ -155,6 +164,8 @@ class Mesh:
                 b = p[v] + (H / 2 if v < 2 else 0)
                 tex.append(uv(f, a, b, W, H, key))
             self.poly(m, np.asarray(q) @ A.T + o, tex, A @ n, rgb)
+        if hide and not self.lod:
+            self._spare(m, o, A, size, uv, corner, faces, shown, c, key, rgb)
         if c <= 0:
             return
         names = list(shown)
@@ -197,6 +208,38 @@ class Mesh:
                 self.poly(m, np.asarray(q) @ A.T + o, tex, np.asarray(ns) @ A.T, rgb)
 
     # -- flat areas --------------------------------------------------------------------------------------------
+    @contextmanager
+    def aside(self):
+        """What is drawn in here is only a spare: show_seen puts it in where somebody can see it."""
+        keep, self.tri = self.tri, defaultdict(list) if self.lod else self.spare
+        try:
+            yield
+        finally:
+            self.tri = keep
+
+    def _spare(self, m, o, A, size, uv, corner, faces, shown, c, key, rgb):
+        """The faces a stone was told to leave out, cut to its chamfered outline, kept aside."""
+        name = {v: k for k, v in faces.items()}
+        for f, (ax, side) in faces.items():
+            if f in shown:
+                continue
+            u, v = [(1, 2), (0, 2), (0, 1)][ax]
+            q = []
+            for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                idx = [0, 0, 0]; idx[ax], idx[u], idx[v] = side, a, b
+                p = corner[tuple(idx)]
+                if c > 0 and name[u, a] in shown and name[v, b] in shown:          # the upright edge there is chamfered
+                    s, t = p.copy(), p.copy(); s[u] += c if a == 0 else -c; t[v] += c if b == 0 else -c
+                    q += [t, s] if a == b else [s, t]
+                else:
+                    q.append(p)
+            q = np.array(q); n = np.zeros(3); n[ax] = 1 if side else -1
+            if np.cross(q[1:-1] - q[0], q[2:] - q[0])[:, ax].sum() * n[ax] < 0:
+                q = q[::-1]
+            tex = [uv(f, p[u] + (size[u] / 2 if u < 2 else 0), p[v] + (size[v] / 2 if v < 2 else 0), size[u], size[v], key) for p in q]
+            with self.aside():
+                self.poly(m, q @ A.T + o, tex, A @ n, rgb)
+
     def floor(self, m, area, z, span, grid=0., rgb=None, down=False, wave=0., rot=0.):
         """Triangulate a polygon at height z (a number or a function of x, y), with UVs in world metres."""
         parts = [area] if area.geom_type == 'Polygon' else [g for g in getattr(area, 'geoms', []) if g.geom_type == 'Polygon']
@@ -263,6 +306,62 @@ def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed
             # shadows between stones stay warm
             flat[:, 8:11] *= np.column_stack((k ** .92, k, k ** 1.06))
             me.tri[m] = [flat.reshape(-1, 3, 11)]
+
+
+def show_seen(meshes, eyes, least=.009, **k):
+    """Put back each face a stone was told to hide that somebody can in fact see. Returns how many triangles that took.
+
+    Whoever builds says hide='bd' because a wall is behind and under the stone; where the stone stands proud of that wall, the game would show the sky through it. Run once, when all of the place stands. `eyes` as for lite.faces.backs."""
+    from lite.faces import seen
+    T = np.concatenate([a[..., :3] for me in meshes for v in me.tri.values() for a in v]); n = 0
+    own = [(me, m, a) for me in meshes for m, v in me.spare.items() for a in v]
+    if not own:
+        return 0
+    at = np.repeat(np.arange(len(own)), [len(a) for *_, a in own]); F = np.concatenate([a[..., :3] for *_, a in own])
+    for i in sorted({int(at[t]) for t in seen(T, F, eyes, least=least, **k)}):
+        me, m, a = own[i]; me.tri[m].append(a); n += len(a)
+    for me in meshes:
+        me.spare.clear()
+    return n
+
+
+def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.62, least=.0004):
+    """Give a face of its own to every sheet a walker still meets from behind: the inside of a gallery's end wall, the back of a lintel over an open bay, the slit beside a corner stone. Returns the triangles added.
+
+    soft: sheets already drawn on both sides. wall: (sheet, metres it covers) laid on the new face where the mesh has it; flat ground and timber keep their own. Run after show_seen."""
+    from lite import faces
+    D = faces._dirs(rays); added = 0
+    for turn in range(rounds):
+        own = [(me, m, i, len(a)) for me in meshes for m, v in me.tri.items() for i, a in enumerate(v)]
+        P = np.concatenate([me.tri[m][i][..., :3] for me, m, i, _ in own]); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P)
+        c = cos(turn * 1.3), sin(turn * 1.3); d0 = (D @ np.array(((c[0], -c[1], 0), (c[1], c[0], 0), (0, 0, 1.)))).astype('f4')
+        both = {}
+        for i, q in enumerate(np.round(P.mean(1) * 500).astype(int).tolist()):
+            both.setdefault(tuple(q), []).append(i)
+        skip = np.repeat([m in soft for _, m, _, _ in own], [n for *_, n in own])
+        for v in both.values():
+            if len(v) > 1:
+                skip[v] = True
+        skip |= np.linalg.norm(N, axis=1) / 2 < least
+        met = np.zeros(len(P), bool)
+        for part in np.array_split(np.asarray(eyes, 'f4'), max(1, len(eyes) * rays // 1500000)):
+            d = np.tile(d0, (len(part), 1)); h = S.run(np.repeat(part, rays, 0), d); q = np.maximum(h, 0)
+            b = (h >= 0) & ((N[q] * d).sum(1) > 0) & ~skip[q]; b &= np.repeat(b.reshape(-1, rays).mean(1) < .5, rays)
+            met[h[b]] = True
+        k = 0
+        for me, m, i, n in own:
+            w = met[k:k + n]; k += n
+            if not w.any():
+                continue
+            a = me.tri[m][i][w][:, ::-1].copy(); a[..., 3:6] *= -1; to = m; added += len(a)
+            f = np.cross(a[:, 1, :3] - a[:, 0, :3], a[:, 2, :3] - a[:, 0, :3]); f /= np.linalg.norm(f, axis=1, keepdims=True) + 1e-12; a[..., 3:6] = f[:, None]
+            if wall[0] in me.tri and m not in ('wood', 'metal', 'flags', 'roof', 'soil', 'wallwet', wall[0]):
+                to = wall[0]; x = np.where(np.abs(f[:, :1]) > np.abs(f[:, 1:2]), a[..., 1], a[..., 0]); y = np.where(np.abs(f[:, 2:]) > .7, np.where(np.abs(f[:, :1]) > np.abs(f[:, 1:2]), a[..., 0], a[..., 1]), a[..., 2]); a[..., 6], a[..., 7] = x / wall[1], -y / wall[1]
+                a[..., 8:11] = 1.
+            a[..., 8:11] *= dim; me.tri[to].append(a)
+        if not met.any():
+            break
+    return added
 
 
 def warm(meshes, lamps, reach=6., strength=1.7, colour=(1., .62, .27)):

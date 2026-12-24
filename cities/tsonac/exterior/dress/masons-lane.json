@@ -7,7 +7,8 @@
   {"id": "lane-basket", "piece": "deep basket", "role": "store", "put": {"at": "lane-slabs", "side": "right", "slide": 0, "gap": 0.1}, "owner": "mason family A", "why": "tools, carried home each night"},
   {"id": "lane-urn", "piece": "painted urn", "role": "store", "put": {"at": "lane-bench", "side": "left", "slide": 0, "gap": 0.3}, "owner": "mason family B", "why": "water to keep the dust down"},
   {"id": "lane-stone", "piece": "grindstone", "role": "station", "put": {"at": "lane-slabs", "side": "left", "slide": 0, "gap": 0.08}, "owner": "mason family A", "why": "both families use it and argue over it"},
-  {"id": "lane-sack", "piece": "tied sack", "role": "store", "put": {"at": "lane-bench", "side": "right", "slide": 0, "gap": 0.08}, "owner": "mason family B", "why": "sand for polishing"}
+  {"id": "lane-sack", "piece": "tied sack", "role": "store", "put": {"at": "lane-bench", "side": "right", "slide": 0, "gap": 0.08}, "owner": "mason family B", "why": "sand for polishing"},
+  {"id": "lane-floor", "role": "goods", "put": {"against": "w", "in": "zone:A", "along": 0.6}, "goods": "tools", "owner": "mason family A", "amount": "few", "why": "mallets and points put down at noon", "wide": 1.0}
  ],
  "people": [
   {"who": "a mason of family B", "at": "lane-bench", "side": "front", "does": "cutting a cap stone", "when": "day"}

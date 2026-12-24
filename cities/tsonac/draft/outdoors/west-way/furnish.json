@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd2aa696a13593fca2e",
+ "from": "00cc101b37fd8644036c22fd357560ec",
  "space": "west-way",
  "faults": 0,
  "in_refs": [
@@ -146,6 +146,26 @@
     4.7124
    ],
    "form": "ware:RopeCoil"
+  },
+  {
+   "id": "gate-floor",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.08
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "few",
+   "why": "what the last cart owed the gate",
+   "wide": 1.0,
+   "pose": [
+    -1.669,
+    -0.758,
+    0.0,
+    3.1416
+   ]
   }
  ],
  "left_free": [

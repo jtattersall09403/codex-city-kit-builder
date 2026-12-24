@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd2f66b1b2e6f0d2290",
+ "from": "00cc101b37fd8644d46817b7b7494abb",
  "space": "council-walk",
  "faults": 0,
  "in_refs": [
@@ -181,6 +181,17 @@
     3.1416
    ],
    "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "walk-bench",
+   "role": "goods",
+   "put": {
+    "on": "built bench 1"
+   },
+   "goods": "household",
+   "owner": "a petitioner",
+   "amount": "few",
+   "why": "something left on the seat"
   }
  ],
  "left_free": [

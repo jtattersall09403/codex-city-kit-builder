@@ -9,7 +9,8 @@
   {"id": "climb-blocks", "piece": "block pile", "role": "store", "put": {"fills": "climb-blocks-spot"}, "owner": "the watch", "why": "stone for mending the wall"},
   {"id": "gate-rack", "piece": "shield stand", "role": "store", "put": {"at": "gate-basket", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "shields the watch takes up at the gate"},
   {"id": "gate-sack", "piece": "tied sack", "role": "store", "put": {"at": "gate-basket", "side": "left", "slide": 0, "gap": 0.06}, "owner": "the watch", "why": "meal"},
-  {"id": "climb-coil", "piece": "rope coil", "role": "store", "put": {"at": "climb-blocks", "side": "right", "slide": 0, "gap": 0.1}, "owner": "the watch", "why": "to help a cart up the last of the climb"}
+  {"id": "climb-coil", "piece": "rope coil", "role": "store", "put": {"at": "climb-blocks", "side": "right", "slide": 0, "gap": 0.1}, "owner": "the watch", "why": "to help a cart up the last of the climb"},
+  {"id": "gate-floor", "role": "goods", "put": {"against": "s", "in": "zone:B", "along": 0.08}, "goods": "stores", "owner": "the watch", "amount": "few", "why": "what the last cart owed the gate", "wide": 1.0}
  ],
  "people": [
   {"who": "a guard", "at": "gate-seat", "side": "front", "does": "resting", "when": "night"}

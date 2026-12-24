@@ -10,6 +10,7 @@ set of heights so any two meet:
     R - 1.11           red fillet
     foot + .46         plinth, proud .09
 """
+from contextlib import nullcontext
 from math import atan2, hypot, pi, sin, cos, ceil
 from contextlib import contextmanager
 import random
@@ -172,6 +173,9 @@ def course(m, E, x0, x1, z, h, proud, depth, uv=CAP, lens=(.75, 1.35), hide='bd'
                 m.poly('trim', [E.at(a, f + q, z), E.at(b, f + q, z), E.at(b, f + q, z + h - q), E.at(a, f + q, z + h - q)], uv, E.A @ (0, -1, 0), .34)
             if 'u' not in hide:
                 m.poly('trim', [E.at(a, f + q, z + h - q), E.at(b, f + q, z + h - q), E.at(b, back, z + h - q), E.at(a, back, z + h - q)], uv, (0, 0, 1), .34)
+            with m.aside():             # its underside and back, for where the course stands proud of the wall or free of it
+                m.poly('trim', [E.at(a, back, z + q), E.at(b, back, z + q), E.at(b, f + q, z + q), E.at(a, f + q, z + q)], uv, (0, 0, -1), .34)
+                m.poly('trim', [E.at(b, back, z + q), E.at(a, back, z + q), E.at(a, back, z + h - q), E.at(b, back, z + h - q)], uv, E.A @ (0, 1, 0), .34)
 
 
 def fitted(row, x0, x1, h):
@@ -204,7 +208,7 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
     g = g or 4 * h / ((b - a) * 4) if row in ('panels', 'fret', 'frieze') else 4        # figures keep their shape whatever height a band is drawn at
     m.poly('trim', p, [(u0 + x0 / g, b), (u0 + x1 / g, b), (u0 + x1 / g, a), (u0 + x0 / g, a)], E.A @ (0, -1, 0), rgb)
-    if bottom and proud > .03:
+    with nullcontext() if bottom and proud > .03 else m.aside():
         s, t = TRIM.rows['stone']
         p = [E.at(x0, y, z), E.at(x1, y, z), E.at(x1, f, z), E.at(x0, f, z)]
         m.poly('trim', p, [(x0 / 4, s), (x1 / 4, s), (x1 / 4, s + proud / 4), (x0 / 4, s + proud / 4)], (0, 0, -1), .75)
@@ -233,7 +237,7 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
     if frieze == 'frieze':
         band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False)
     # butt joint: this side runs past the first corner and stops against the next side at the second
-    course(m, E, x0 - ext0 * .34, x1 - ext1 * .38, low, CORNICE, .34, .72, CAP, y=y, lens=(1.0, 2.0), hide='bd' + ('r' if ext1 else ''))
+    course(m, E, x0 - ext0 * .34, x1 - ext1 * .38, low, CORNICE, .34, .72, CAP, y=y, lens=(1.0, 2.0), hide=('b' if m.lod else 'bd') + ('r' if ext1 else ''))
 
 
 def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.46, y=.02, hit=True):

@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd2055b54cfdc423b2a",
+ "from": "00cc101b37fd8644aa87bb9546d690de",
  "space": "bank-walk",
  "faults": 0,
  "in_refs": [
@@ -176,6 +176,26 @@
     3.1416
    ],
    "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "bank-floor",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "goods": "stores",
+   "owner": "the fishers",
+   "amount": "some",
+   "why": "what came up from the boats",
+   "wide": 1.2,
+   "pose": [
+    4.27,
+    -3.861,
+    0.0,
+    3.1416
+   ]
   }
  ],
  "left_free": [

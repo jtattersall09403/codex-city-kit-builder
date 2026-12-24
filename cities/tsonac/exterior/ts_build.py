@@ -3,6 +3,7 @@
 `city(lod)` returns a City: meshes by name, doors, windows, lamps, reserves. Every building is finished on all
 four sides. Heights of streets, retaining walls and parapets come from the plan's height map.
 """
+import os
 import sys
 from math import pi, hypot, cos, sin, ceil, atan2, exp
 from pathlib import Path
@@ -739,6 +740,10 @@ def borders(city, m, r, z, bed=False):
         E = edge(r, s)
         for x0, x1, k, h, who in feet(E, z):
             if x1 - x0 < .1 or (k == R_.HOUSE and (h > z - .2)):
+                v = T.BUILD.get(who)
+                if v and x1 - x0 > .1 and z - v['floor'] > .3 and v['sides'][dict(S='N', N='S', E='W', W='E')[s]]['k'] in OPEN and not bed:
+                    with K.aside(m, E.at(x0)):          # an open gallery stands lower: the flat it looks at is held up by a wall, not by nothing
+                        drop_wall(m, E, x0, x1, v['floor'], z)
                 if x1 - x0 > 1.9 and not bed:
                     K.litter(m, E, x0, x1, z)
                 continue
@@ -778,6 +783,16 @@ def streets(city):
             fs = feet(E, a)
             solid = [f for f in fs if f[2] == R_.HOUSE or f[3] > b - .2]
             if len(solid) == len(fs):
+                v = T.BUILD.get(fs[0][4]) if fs else None
+                if v and v['sides'][dict(S='N', N='S', E='W', W='E')[s]]['k'] in OPEN and v['floor'] < b - .3:       # seen from inside an open gallery: the flight has a side after all
+                    lo, u = v['floor'] - .4, E.d @ np.array(d) > 0; za, zb = (a, b) if u else (b, a)
+                    zz = [(0, lo), (E.len, lo), (E.len, max(zb, lo)), (0, max(za, lo))]
+                    with K.aside(m, E.at(0)):
+                        face(m, E, Polygon(zz).buffer(0), -.004, foot=v['floor'])
+                    for i in range(4):          # solid as far up as the steps behind it
+                        top = za + (zb - za) * (i + (0 if u else 1)) / 4
+                        if top > lo + .1:
+                            m.hit(E.at(E.len * (i + .5) / 4, .1, (lo + top) / 2), (E.len / 4, .2, top - lo), axes=E.A)
                 continue
             up_ = E.d @ np.array(d) > 0
             p, q = (E.a, E.b) if up_ else (E.b, E.a)
@@ -1448,7 +1463,7 @@ def crane(city, o):
             for i in range(8):                      # the hand spokes, worn pale
                 a = .12 + .2 * s + i * pi / 4
                 d = V(cos(a), 0, sin(a))
-                craft.pin(g, at + d * .79, at + d * .79 + Y * s * .052, .016, *IRON, sides=5, heads=(False, True))
+                craft.pin(g, at + d * .79, at + d * .79 + Y * s * .052, .016, *IRON, sides=4, heads=(False, True))
                 craft.member(g, at + d * .84, at + d * 1.22, .044, .044, WOODS, 'beam', arris=0, taper=.75, col=.98, seed=i)
     else:
         craft.turned(g, w - Y * .56, Y, [(0, .22), (1.12, .22)], WOODS, 'beam', 6)
@@ -1621,6 +1636,28 @@ import ts_rocks
 BARE = ((35.6, -26., 2.6), (40.5, -26.1, 2.6))       # x, y, metres: where a drying rack and a bench stand on the terrace edge, nothing grows
 
 
+def closed(c):
+    """Give a face to all that a walker would otherwise see through. What it adds is kept in work/ under the geometry's own hash, so an unchanged city does not work it out twice."""
+    import ts_walk, lean, hashlib, pickle
+    ms = {k: m for k, m in c.mesh.items() if k != 'Leaf'}; c.eyes = ts_walk.eyes(c); h = hashlib.md5(Path(lean.__file__).read_bytes() + c.eyes.tobytes())
+    for m in ms.values():
+        for v in (m.tri, m.spare):
+            for q in v:
+                h.update(q.encode()); [h.update(a.tobytes()) for a in v[q]]
+    keep = HERE.parents[2] / f'work/ts/closed_{h.hexdigest()[:16]}.pkl'
+    if keep.exists():
+        c.put_back, new = pickle.loads(keep.read_bytes())
+        for k, v in new.items():
+            for q, a in v.items():
+                ms[k].tri[q] += a
+            ms[k].spare.clear()
+        return
+    n = {k: {q: len(v) for q, v in m.tri.items()} for k, m in ms.items()}
+    c.put_back = lean.show_seen(list(ms.values()), c.eyes), lean.back_up(list(ms.values()), c.eyes, ('vine', 'hide', 'cloth'))
+    keep.parent.mkdir(parents=True, exist_ok=True); [p.unlink(missing_ok=True) for p in sorted(keep.parent.glob('closed_*.pkl'), key=lambda p: p.stat().st_mtime)[:-3]]
+    part = keep.with_suffix(f'.{os.getpid()}'); part.write_bytes(pickle.dumps((c.put_back, {k: {q: v[n[k].get(q, 0):] for q, v in m.tri.items() if len(v) > n[k].get(q, 0)} for k, m in ms.items()}))); part.rename(keep)
+
+
 def city(lod=0):
     c = City(lod); K.POSTS.clear(); K.GREEN.clear()
     for k in T.BUILD:
@@ -1645,6 +1682,8 @@ def city(lod=0):
     c.rocks = ts_rocks.place(_o, ROADS, land, T.QUAY_EDGE)
     eyes = [(x, y, q[4] + 1.65) for r in T.FLATS.values() for q in r for a in [T.m2(q)] for x in np.arange(a[0] + 1.2, a[2], 3.6) for y in np.arange(a[1] + 1.2, a[3], 3.6)]
     sleeper_green.lay(c, K.GREEN, eyes, BARE)
+    if not lod:
+        closed(c)
     return c
 
 

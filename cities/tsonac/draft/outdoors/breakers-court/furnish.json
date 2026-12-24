@@ -1,5 +1,5 @@
 {
- "from": "de65b321007d2fd2b730704793ce355a",
+ "from": "00cc101b37fd864426269d81ae8e1d00",
  "space": "breakers-court",
  "faults": 0,
  "in_refs": [
@@ -182,6 +182,26 @@
     1.5708
    ],
    "form": "ware:RopeCoil"
+  },
+  {
+   "id": "crew-floor",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "goods": "tools",
+   "owner": "the crew",
+   "amount": "few",
+   "why": "wedges left where they were dropped",
+   "wide": 1.0,
+   "pose": [
+    -3.989,
+    1.949,
+    -0.0,
+    0.0
+   ]
   }
  ],
  "left_free": [

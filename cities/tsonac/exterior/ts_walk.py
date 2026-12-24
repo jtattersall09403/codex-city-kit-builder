@@ -24,9 +24,43 @@ def soup(c):
             v = np.array([(x, y, z) for z in (-.5, .5) for y in (-.5, .5) for x in (-.5, .5)]) * s
             out.append((v @ np.asarray(A).T + o)[F])
         out += [np.asarray(t) for t in m.slabs]
+    for o, s, A in leaves(c):
+        v = np.array([(x, y, z) for z in (-.5, .5) for y in (-.5, .5) for x in (-.5, .5)]) * s
+        out.append((v @ A.T + o)[F])
     for p in ts_rocks.solids(c.rocks):
         out.append(p[ConvexHull(p).simplices])
     return np.concatenate(out)
+
+
+def leaves(c):
+    """Each shut door as a box: nobody walks into a house."""
+    for d in c.doors:
+        w, h = d['size'] if d.get('double') else B.K.LEAF[:2]
+        A = B.axes(d['yaw'])
+        yield np.array(d['pos']) + A @ (w / 2, 0, h / 2), np.array((w + .1, .12, h + .1)), A
+
+
+BODY = .2           # a solid this near a cell's middle leaves no room for a body
+
+
+def filled(c, L):
+    """Cells of each layer where a body would stand inside something solid: a wall, a pier, a shut door, a rock."""
+    out = np.zeros(L.shape, bool)
+    def mark(lo, hi, inside):
+        i0, i1 = int((lo[0] - BODY + 56) / STEP), int((hi[0] + BODY + 56) / STEP) + 2; j0, j1 = int((lo[1] - BODY + 48) / STEP), int((hi[1] + BODY + 48) / STEP) + 2
+        i0, j0 = max(i0, 0), max(j0, 0); z = L[:, j0:j1, i0:i1]
+        if not z.size:
+            return
+        Y, X = np.meshgrid(np.arange(j0, j0 + z.shape[1]) * STEP - 48, np.arange(i0, i0 + z.shape[2]) * STEP - 56, indexing='ij')
+        for up in (CLIMB + .06, .9, 1.35, 1.8):
+            q = np.stack((np.broadcast_to(X, z.shape), np.broadcast_to(Y, z.shape), np.nan_to_num(z, nan=-99) + up), -1)
+            out[:, j0:j1, i0:i1] |= inside(q)
+    for o, s, A in [b for k, m in c.mesh.items() if k != 'Leaf' for b in m.boxes] + list(leaves(c)):
+        o, s, A = np.asarray(o, float), np.asarray(s, float) / 2, np.asarray(A, float); r = np.abs(A) @ s
+        mark(o - r, o + r, lambda q: (np.abs((q - o) @ A) < s + (BODY, BODY, 0)).all(-1))
+    for p in ts_rocks.solids(c.rocks):
+        e = ConvexHull(p).equations; mark(p.min(0), p.max(0), lambda q: ((q @ e[:, :3].T + e[:, 3]) < BODY / 2).all(-1))
+    return out
 
 
 def dressed():
@@ -79,7 +113,7 @@ def walk(c):
         O = np.column_stack((X.ravel(), Y.ravel(), np.where(ok, z + .02, 90))).astype('f4')
         d = np.asarray(s.run(O, up, dists=np.full(n, 100, 'f4'), query='DISTANCE'))
         room[i] = np.where(ok, d, 0).reshape(X.shape)
-    stand = (~np.isnan(L)) & (room >= HEAD)
+    stand = (~np.isnan(L)) & (room >= HEAD) & ~filled(c, L)
     # a body needs clear cells either side at knee height
     wide = np.zeros_like(stand)
     for k in range(len(L)):
@@ -107,19 +141,28 @@ def walk(c):
     return tri, L, seen
 
 
+def eyes(c, step=4):
+    """Where people's eyes are: over every metre of ground that can be walked to."""
+    tri, L, seen = walk(c); k, j, i = np.nonzero(seen); q = (j % step == 1) & (i % step == 1)
+    return np.stack((i[q] * STEP - 56, j[q] * STEP - 48, L[k[q], j[q], i[q]] + 1.65), 1)
+
+
 def main(show=None):
     c = B.city()
     if '--bare' not in sys.argv:
         c.mesh['things'] = dressed()
     tri, L, seen = walk(c)
     near = lambda x, y, z, r=.6: any(seen[k, j, i] and abs(L[k, j, i] - z) < .5 for j in range(int((y - r + 48) / STEP), int((y + r + 48) / STEP) + 1) for i in range(int((x - r + 56) / STEP), int((x + r + 56) / STEP) + 1) for k in range(len(L)))
+    full = filled(c, L); taken = lambda x, y, z: any(full[k, int((y + 48) / STEP + .5), int((x + 56) / STEP + .5)] and abs(L[k, int((y + 48) / STEP + .5), int((x + 56) / STEP + .5)] - z) < .3 for k in range(len(L)))
     bad = []
     for name, rs_ in T.FLATS.items():
         for q in rs_:
             a = T.m2(q)
             xx, yy = np.meshgrid(np.arange(a[0] + .4, a[2] - .3, .5), np.arange(a[1] + .4, a[3] - .3, .5))
-            free = [abs(x + 17) > 3.6 and hypot(x, y) > 8.9 and hypot(x - T.RING[0], y - T.RING[1]) > T.RING[2] for x, y in zip(xx.ravel(), yy.ravel())]
+            free = [abs(x + 17) > 3.6 and hypot(x, y) > 8.9 and hypot(x - T.RING[0], y - T.RING[1]) > T.RING[2] and not taken(x, y, q[4]) for x, y in zip(xx.ravel(), yy.ravel())]
             xx, yy = xx.ravel()[free], yy.ravel()[free]
+            if (a[2] - a[0]) * (a[3] - a[1]) < 1:       # a patch of paving that fills a corner
+                continue
             hits = np.mean([near(x, y, q[4], .3) for x, y in zip(xx.ravel(), yy.ravel())]) if xx.size else 1
             if hits < .8:
                 bad.append(('street', name, q, round(float(hits), 2)))
