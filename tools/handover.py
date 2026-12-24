@@ -16,6 +16,9 @@ as good is no gate: readers find faults, they do not rule on look. Basic is a fa
 cure is taste. `cured --picture NEW` has the new picture read again; `meant` answers a finding about a stand-in or a thing
 the brief means so, with the brief's line, and leaves the reading as it is. Broken always fails: cure it. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
+`add` takes no picture of a room or a place whose spaces stand bare, and `check` fails while a solved material is laid another
+way (tools/solved.py) or a built space is not furnished (tools/furnished.py). These are working pictures for the reader. The
+ones people are shown are drawn on the game's side, with the game's own pieces in place.
 The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
 not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
 """
@@ -26,6 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / 'tools') not in sys.path: sys.path.append(str(ROOT / 'tools'))
 KNOWN = ('docs/images/kits/thorn.jpg', 'docs/images/kits/tsonac.jpg')          # finished work, set unnamed among the rest: they prove the reader's eye
 UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
@@ -86,6 +90,28 @@ KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] fo
         .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
 
 
+def city_of(draft):
+    """The city a draft folder belongs to, or None for one that stands elsewhere."""
+    p = Path(draft).resolve()
+    return p.parent.name if p.name == 'draft' and p.parent.parent.name == 'cities' else None
+
+
+def rules(draft):
+    """The two rules of docs/solved-materials.md and docs/furnish-while-building.md: every surface from the library, every built space furnished."""
+    import furnished, solved
+    city = city_of(draft)
+    return [] if city is None or not (ROOT / 'cities' / city).is_dir() else ['material: ' + b for b in solved.check(city)] + ['bare: ' + b for b in furnished.check(city)]
+
+
+def not_shown(draft, room=None):
+    """Why a picture is not taken yet: the room, or a space outside, stands bare."""
+    import furnished
+    owed = (furnished.owed_of(city_of(draft)) or {}).get('spaces', ())
+    F = [draft / 'rooms' / room] if room else sorted(p.parent for p in draft.glob('outdoors/*/room.json'))
+    read = lambda d: json.loads((d / 'furnish.json').read_text(encoding='utf-8')) if (d / 'furnish.json').is_file() else None
+    return [f'{d.name}: {w}' for d in F if d.name not in owed for w in furnished.bare(read(d))]
+
+
 def costs(city, draft):
     """What the last export breaks of docs/cost.md's budget: a place over it is not handed over."""
     if not any((Path(draft)/r).exists() for r in ('refs.jsonl', 'refs')): return []        # rooms alone: they have checks of their own
@@ -133,7 +159,7 @@ def main(argv):
     p.add_argument('--rooms', action='store_true', help='the rooms alone: the outside is another branch\'s to hand over')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft, a.rooms)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft, a.rooms)+rules(draft)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':
@@ -147,6 +173,7 @@ def main(argv):
         if strict == len(names): print('This reader calls two finished cities basic too. Take its findings; start one other reader for the marks.')
         save(draft, rows); print(f"{len(got)} rows; to cure: {sum(g['read'] != 'good' for g in got)}"); return 0
     if a.do == 'add':
+        if bad := not_shown(draft, a.room): print('No picture is taken of a bare space. Furnish it first:\n  ' + '\n  '.join(bad)); return 1
         row = dict(picture=a.picture, what=a.what, **(dict(kind=a.kind) if a.kind else {}))
         if a.room: row['room'] = a.room
         elif a.eye and a.look:
