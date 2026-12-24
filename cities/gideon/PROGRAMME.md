@@ -22,7 +22,7 @@ The state of each need was read from your branches at claude/peaceful-feynman-lb
 
 - A civic council rules, with a Speaker. It sits in public in the Governor's Mansion. There is no governor any more.
 - A judge hears cases in open court at the courthouse, and clerks keep every deed in the Hall of Records.
-- The watch is a captain and two warders. They keep the custody house, which is the city's jail. A person who breaks the law goes to a cell there.
+- The watch is a captain and twenty-one guards, two of them the warders of the custody house, which is the city's jail. A person who breaks the law goes to a cell there.
 - The Topal Bay Company, a merchant house, has its hall on the harbour. It is rich and does not rule.
 - The Ruction Ring is a fighting den under the arena. The council knows about it and looks away.
 
@@ -121,6 +121,20 @@ Where: Vesting.
 
 To do, the interior session: The shell is built. The room is empty.
 
+**The relic dealer's stall with the glass Eye** · `relic-stall` · firm · met by what you have built
+
+Where: exterior.
+
+- a counter the Eye lies on
+- a standing spot for the dealer and one for the player
+
+**The guard captain and guards at the gate, the Company's guards on Blackwood Way, and the quay stall and guard posts the Brethren take over** · `gate-and-quay-people` · firm · met by what you have built
+
+Where: exterior.
+
+- a post for each guard with a walk round it
+- a stall on the quay a new seller can take
+
 ### Services a visitor uses
 
 **The town smith: forge, grindstone and armour bench** · `room-smithyshop` · firm · partly met
@@ -210,6 +224,13 @@ Where: SaltHold.
 
 To do, the interior session: The shell is built. The room is empty.
 
+**The rootworm stop, the boatman at the quay and the carters at the Coach Gate** · `travel-stops` · firm · met by what you have built
+
+Where: exterior.
+
+- a caller at each stop, found at any hour
+- a safe spot where a passenger arrives
+
 ### Trade and work
 
 **The arcade eating house, with its keeper's bed above** · `room-home28` · firm · partly met
@@ -254,6 +275,18 @@ Where: Lodge5.
 - nobody sleeps here
 
 To do, the interior session: The shell is built. The room is empty.
+
+**The eel seller's stall in the Castle Gate court** · `castle-gate-eels` · firm · met by what you have built
+
+Where: exterior.
+
+- a standing spot for the seller and one for a customer
+
+**The herb dryer's stall in the Castle Gate court** · `castle-gate-herbs` · firm · met by what you have built
+
+Where: exterior.
+
+- a standing spot for the seller and one for a customer
 
 ### Faith
 
@@ -769,6 +802,216 @@ Where: Lodge9.
 - the trade's work in view: a visitor sees what is made here and how
 
 To do, the interior session: The shell is built. The room is empty.
+
+## What each room gives the player
+
+Every door earns its opening. The room is furnished for the use in this table, with the thing it gives in its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed. A room with an owner is furnished to look as if that owner furnished it, by the looks below the table.
+
+| Room | What it is | Whose | What it gives the player |
+|---|---|---|---|
+| `Archive` | shop | The Gideon civic council | books and copied potion recipes, bought or sold, from Lucan Severinus; a skill book, Illusion: one book on the stacks; the old registers say where Dorianth stands |
+| `BathInn` | inn |  | food, wine and ale from Junia Seeleesh; a bed for the night; a pot to cook at; her locked takings, in the chest in her room |
+| `CoastHold` | ship |  | a locked crate somebody paid extra to hide, among Soulrest cargo a thief can take |
+| `CouncilSeat` | hall | The Gideon civic council | Cassius Nerva teaches Speech up to Expert; the Speaker tells of the dead knights at Eurydike, the hall where the main story later leads; the Speaker's locked letters |
+| `Custody` | watch | The Gideon civic council | the jail: a sentence served, or broken out of; stolen goods and a prisoner's own things, both locked |
+| `Dibellaseum` | temple | The temples of the Nine | a blessing at Dibella's altar, which also cures disease; spell books of Restoration and Illusion from Calvia Ennodius; Calvia Ennodius teaches Restoration up to Journeyman |
+| `HearingHall` | hall | The Gideon civic council | sealed orders in the judge's locked strongbox; the judge tells anyone who asks that the court wants the smuggler who sits in Fort Silvermoth brought before it |
+| `Home14` | store |  | Ma'zahra's road map marks Nine Reeds Waystation, where bandits have a chest in the upper room |
+| `Home15` | shop |  | torches, lanterns, honeycomb and offerings from Dips-the-Wick |
+| `Home16` | shop |  | old arms, jewellery and burial masks, bought and sold by Ovinius Calo; a locked case, and a locked chest of maps and money; his maps mark the slip at Pelaxis and the shrine at Calyphe, where the diggers find carved stone |
+| `Home17` | shop |  | alchemy ingredients by the basket from Oleen-Ta; a locked chest of seed, its key on the nail above |
+| `Home18` | shop |  | spice, wine, silver and jewellery from Cassius Nerva; Cassius Nerva teaches Speech here too, up to Expert; the bribes he turned down, in a locked chest |
+| `Home19` | home |  | a skill book, Speech: beside her stool |
+| `Home20` | lodging |  | a bed for anyone waiting for the rootworm; the deed to the Hist garden, in a locked cupboard |
+| `Home21` | shop |  | bread, flat bread and flour over the counter from Pullus Deeh |
+| `Home22` | store |  | moon sugar, hackle-lo leaf, theilul and Khajiiti goods from Ri'shana; her takings, in a locked chest |
+| `Home23` | home |  | a dead courier's last letter tells where his strongbox stands, at the Half-Tower |
+| `Home24` | workshop |  | smoked eel and river fish from Smokes-the-Eel, where he smokes them |
+| `Home25` | office |  | the bank's locked strongbox, the hardest lock in the city; the open ledger shows who in Gideon owes most and where the coin is stored |
+| `Home26` | workshop |  | salt, flour, spice, greens and seed from Vibius Tsaxi |
+| `Home27` | hall |  | Earanwe teaches Destruction up to Journeyman, on her practice floor in the evening; her warded chest, locked; a skill book, Conjuration: on the shelf her pupils use |
+| `Home28` | shop |  | hot food and drink at the shared tables, from Sabina Hissel; her share of the takings, in a locked chest |
+| `Home29` | shop |  | patched boots, robes, hats and light armour, cheap, from Faustina Ree |
+| `Home30` | home |  | a skill book, Smithing: with his tools |
+| `Home31` | home |  | his plan of Dorianth marks the family's strongroom, where the chest is |
+| `Home32` | office | The Gideon civic council | his map and the day's report lead to the smugglers at Gideon South Watch |
+| `Home33` | home |  | the judge's private letters, in a locked drawer |
+| `Home34` | lodging |  | a pilgrim's bed to let, cheaper than the baths, from Neeta Kur; swamp herbs by the basket from Neeta Kur |
+| `Home35` | hall |  | Hamid al-Tarik teaches One-Handed up to Journeyman, at the straw post in the net loft in the evening; his pay and a spare key to the Company's strongroom, locked |
+| `Home36` | home |  | the Speaker's family things, in a locked cabinet |
+| `Home37` | shop |  | boots, gloves and leather from Uta-Meeh, who also buys hides |
+| `Home38` | store |  | salt fish and eel by the barrel from Tavius Sharp-Tooth; the toll receipts and the money with them, locked |
+| `Home39` | workshop |  | raw fish, roe and scales from Okeel-Wan, to cook or to brew |
+| `Home40` | hideout | The Ruction Ring | the fixer's two locked chests, one of them what he is owed |
+| `Home41` | home |  | her stake for the next fight, in a locked chest |
+| `HomeCastleBankFactors` | home | The Topal Bay Company | customs seals and what was taken at the quay, locked |
+| `HomeCastleBankTallyHouse` | home |  | the bank's tallies of who owes what, in a locked chest with coin |
+| `HomeCastleGateTollHouse` | office | The Gideon civic council | the toll money, locked |
+| `HomeCompany` | office | The Topal Bay Company | spell books of Destruction and Conjuration from Earanwe; the Company's locked strongroom |
+| `HomeDyer` | shop |  | dyed tunics, robes and fine clothes from Dyes-Her-Hands |
+| `HomeHerbalist` | shop |  | herbs and potions from Meeh-Sei; a bench to make potions at |
+| `HomeUpperGateEelSeller` | home |  | a letter from her family at Giovesse tells of the gaoler's chest under the old castle |
+| `HomeUpperGateHerbDryer` | shop |  | dried herbs for potions, sold off the drying beams |
+| `HomeWeaver` | workshop |  | plain linen clothes from Gemma Ruso, who buys linen and cloth from anyone; her fine linen, in a locked chest |
+| `Lodge1` | home |  | pearls and old coins the boy has dived up, in the basket of floats |
+| `Lodge2` | workshop |  | bone-headed arrows from Hixal |
+| `Lodge3` | workshop |  | hats, wraps, shoes and clothes of canoe cloth from Weesha-Tel |
+| `Lodge4` | home |  | his channel chart shows where the bay's wrecks lie; the ferry money, in a locked chest |
+| `Lodge5` | hall |  | the shared pot, which anyone may cook at; roots, fish and herbs free to whoever eats there |
+| `Lodge6` | workshop |  | finished cord and the roper's money, in a locked chest |
+| `Lodge7` | hall |  | Ree-Sheeh teaches Alchemy up to Journeyman; remedies and river herbs from Ree-Sheeh; a skill book, Alchemy: on her rack |
+| `Lodge8` | workshop |  | bows and staves from Moon-Shell; his drawings show the slip at Pelaxis |
+| `Lodge9` | workshop |  | her teacher's ledgers of every ship lost in the bay, in a locked chest; the tide ledger says which boats lie loaded in the harbour tonight |
+| `PlaitCabin` | ship |  | river pearls and shells for trade, in a lidded basket |
+| `Retreat` | home | The temples of the Nine | a skill book, Restoration: among her eleven; her letters, in a locked chest |
+| `RiverCabin` | ship |  | the captain's locked strongbox; the captain's charts mark wrecks in the bay |
+| `RuctionHall` | hall | The Ruction Ring | Drusus Faleria buys stolen goods and sells what others will not; his locked goods behind the screened counter |
+| `SaltHold` | ship |  | iron bars by the ladder, light enough to steal |
+| `Shopfloor` | shop |  | lockpicks, torches, tools and potions from Titus Faenius; his locked takings |
+| `SmithyShop` | shop |  | weapons, armour and ingots from Gaxeel Ironhand; a forge and anvil to work at; a grindstone to sharpen a weapon on; a bench to improve armour at |
+| `Vesting` | store | The temples of the Nine | the temple's locked offering chest |
+| `Gaol` | ruin |  | the gaoler's chest in Tavia's old cell |
+| `Outshut1` | lodging |  | a squatter's bedroll nobody minds a stranger using |
+| `Outshut2` | home |  | Neetra-Lai says how to open the hatch at Gideon South Watch |
+| `Outshut3` | home |  | yams from her hut beds |
+| `WatchCellar` | hideout | The smuggling rings of Thorn and Gideon South Watch (inner) | the smugglers' strongroom chest |
+
+### The Gideon civic council
+
+`gideon-council`
+
+**Shows.** The Imperial order kept up without an Empire: a speaker's chair, records on every wall, a court that writes things down.
+
+**Hides.** Its debts, and the council letters about the Company.
+
+**Colours and materials.** Red brick, cream plaster, oak, council red.
+
+**Light.** Tall windows, chandeliers, a candelabrum at each seat. **Sound.** A gavel, pages, echo.
+
+**Mark.** The kit's own signs and flags, left as the owner placed them; no banner of ours is made for the council.
+
+**The private or secret room.** The locked letters and sealed orders are in the seat, not in a hidden room.
+
+**For the player.** Speech teaching, the archive's books, the law, the strongbox.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| record shelves and rolls | any room | `PIANOScrollPile`, `01scrolls`, `PaperRoll`, `Book0ArgonianAccountBook1`, `Book0ArgonianAccountBook3` |
+| Imperial chandeliers and candelabra | any room | `ImpChandellierCandle01`, `ImpChandellierCandle02`, `ImpCandelabraCandle01`, `ImpCandelabraCandle02` |
+| the speaker's lectern | any room | `NobleLectern01` |
+| noble desks and chairs | any room | `NobleDesk01`, `NobleDesk02`, `NobleChair01`, `NobleChair02Front`, `NobleChair02L` |
+| the city register, open | any room | `TGDummyLedger`, `TGTQ03Ledger` |
+| the watch's racked arms | any room | `WeaponRackMid`, `01weaponrack2`, `WeaponRackPlaque` |
+
+Sources: story/lore/gideon.md:10, 68-70, 106; newworld/sources/programmes/gideon.json; story/lore/extrapolation/argonia-4e201-state.md (Gideon).
+
+### The temples of the Nine
+
+`nine-divines`
+
+**Shows.** Cyrodilic temple rooms: altar, benches, flowers for Dibella in Gideon, five small shrines in Thorn.
+
+**Hides.** Nothing but an empty collection box.
+
+**Colours and materials.** Cream, rose, gilt.
+
+**Light.** Many candles and one tall window. **Sound.** Bells are not used; a lute in Dibella's house.
+
+**Mark.** The divine's own statue or shrine.
+
+**The private or secret room.** None.
+
+**For the player.** Blessings, Restoration and Illusion spells, music, teaching.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| the divine's shrine or statue | any room | `StatueDibella`, `StatueDibellaFlower`, `StatueDibellaGold`, `BYOHHouseInteriorPart206ShrineDibella`, `ShrineOfZenithar`, `BYOHHouseInteriorPart191ShrineArkay`, `BYOHHouseInteriorPart193ShrineMara`, `BYOHHouseInteriorPart195ShrineZenithar` |
+| banks of candles | any room | `GlazedCandles01`, `GlazedCandlesStatic`, `ImpCandelabraCandle01`, `ImpCandelabraCandle02`, `SilverCandleStick01` |
+| a lute in Dibella's house | any room | `Lute` |
+
+Sources: newworld/sources/programmes/gideon.json (Dibellaseum); newworld/sources/programmes/thorn.json (Nine); story/lore/topics/foreign-powers.md, The Empire.
+
+### The Ruction Ring
+
+`ruction-ring`
+
+**Shows.** Nothing above ground but a door the council looks away from.
+
+**Hides.** The fights, the bets and whose stolen cargo pays for them.
+
+**Colours and materials.** Sand, sweat-dark timber, brass coin.
+
+**Light.** A ring of light on the floor and dark benches round it. **Sound.** A crowd, then nothing.
+
+**Mark.** None; it is told by word of mouth.
+
+**The private or secret room.** The whole hall is the secret room, and the fixer's screened counter is the secret inside it.
+
+**For the player.** Bets and bouts, a fence, the fixer's two chests.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| weapon racks for the fighters | any room | `WeaponRackMid`, `01weaponrack2` |
+| coin purses and the betting book | any room | `CoinPurseSmall`, `CoinPurseMedium`, `CoinPurseLarge`, `TGDummyLedger`, `TGRFOBusinessLedger` |
+| a champion's skull or trophy | any room | `00GV_TrollSkullStatic`, `BoneTrollSkull01` |
+| the fixer's strongbox | any room | `SG1ArenaStrongBox`, `patStrongBox`, `SafewithLock` |
+
+Sources: newworld/sources/programmes/gideon.json:21, 326; story/design/quests/lines/merchants.md.
+
+### The smuggling rings of Thorn and Gideon South Watch
+
+`smugglers`
+
+**Shows.** A hide store: skins, salt, a smell that ends most searches.
+
+**Hides.** Moon sugar in the hides, a counting room over the shop, the nights the fort gate is left open.
+
+**Colours and materials.** Raw hide, salt white, sugar crystal.
+
+**Light.** Shuttered. One lamp on the scales. **Sound.** Scraping, a barge knocking.
+
+**Mark.** None.
+
+**The private or secret room.** The counting room is as neat as the shop is foul.
+
+**For the player.** A fence, moon sugar and skooma, the tally that says which night.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| hides over everything | front | `CrocodilePelt`, `SwampStalkerHide`, `mihailcrocodileleatherSALT`, `SwampLeviathanHide` |
+| moon sugar and skooma | inner rooms only | `01skooma`, `patMoonSugarBarrel01`, `patMoonSugarBarrel02`, `DwaSpMoonSugar`, `patSkoomaChest` |
+| the ring's tally and money | inner rooms only | `TGDummyLedger`, `CoinPurseLarge`, `patStrongBox`, `SafewithLock` |
+
+Sources: newworld/sources/research/places/northeast.json:274; newworld/sources/programmes/thorn.json (HideStore, Canal13_1).
+
+### The Topal Bay Company
+
+`topal-bay-company`
+
+**Shows.** A rich Cyrodilic merchant house that wants to be taken for older than it is: a sign-on hall, polished desks, a sea chart on the wall, samples of cargo.
+
+**Hides.** The letter that proves its founder sold the Brethren to the Archwardens.
+
+**Colours and materials.** Blue-grey, pale oak, brass, good silver.
+
+**Light.** Daylight from the harbour, candelabra at dusk. **Sound.** Gulls, a clerk calling weights.
+
+**Mark.** The cog on three waves at its own house, ships and warehouses; never in a town it does not own.
+
+**The private or secret room.** The strongroom is the private side: the gold, the letters, the founder's things.
+
+**For the player.** Joining and pay, a mage's counter, the Company's recipes at its forge, the strongroom for a thief.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| shipping charts | any room | `TGLT04EastEmpireShippingRoutes`, `MapofCyrodiil`, `MapofTamriel` |
+| Imperial desks and chairs of the good kind | any room | `NobleDesk01`, `NobleDesk02`, `NobleChair01`, `NobleChair02Front`, `NobleChair02L` |
+| the strongbox and safe | any room | `SafewithLock`, `DLC2RRF05Strongbox`, `DLC2TreasStrongBox` |
+| candelabra and silver | any room | `ImpCandelabraCandle01`, `ImpCandelabraCandle02`, `SilverCandleStick01` |
+| the cargo ledger | any room | `TGDummyLedger`, `TGRFOBusinessLedger` |
+| banner | any room | `ArgoniaBannerTopalBayCompany` |
+
+Sources: story/design/quests/lines/merchants.md sections 1 and 2; newworld/sources/programmes/gideon.json (HomeCompany).
 
 ## The people who need a bed and a place to work
 

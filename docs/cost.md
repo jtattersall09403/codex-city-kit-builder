@@ -61,3 +61,9 @@ Measure before each push: `python tools/register.py check <kit> --here`.
 - Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. This rescues a heavy model at some risk; a right-sized model passes through unchanged.
 - Halves textures over 2048, chooses which lamps carry a light, sets their strength by the hour, and places occlusion planes and the far landscape.
 - Makes the walking mesh from your collision.
+
+## Shared cuts that cost nothing to the eye
+
+- `Fabric.LEAN` (`kits/core/fabric.py`): a city sets it on its game export, as a function of the piece's key. Worn edges under 3 cm, nail heads, thin turned pieces and small arches are then left to the normal map, and a turned outline loses the stations that move it less than the slack. It is off until a city sets it. Never set it for a door leaf, a gate or a window (`tests/test_lean.py`).
+- `Fabric.EASED`: the pieces whose worn edges are what draws their courses. They are cut lean and keep that edge.
+- `tools/paint_sheets.py` with `kits/materials/baked.py`: a roof's or a thatch's small relief is painted into its sheet once, in seconds, and the model carries the large shape only.

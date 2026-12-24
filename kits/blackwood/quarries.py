@@ -70,7 +70,7 @@ def _leads(f,x,y,z,w,h,period,shift,side,bed):
         size=hypot(U-u,V-v)
         dx,dz=(U-u)/size,(V-v)/size
         value=.0058 if sign>0 else .0045
-        ring=((-.0065,-.0007),(-.0017,value-.0006),(.0002,value),
+        ring=((-.0052,value),(.0052,value)) if getattr(f,'lean',False) else ((-.0065,-.0007),(-.0017,value-.0006),(.0002,value),
               (.0019,value-.0005),(.0065,-.0007))
         rings=[[(u+dx*t+dz*j,y+side*q,v+dz*t-dx*j) for j,q in ring]
                 for t in (0.,size)]
@@ -95,6 +95,11 @@ def pane(f,x,y,z,w,d,h,*,hit=False,visible=-1,shift=(0.,0.),period=1.62,bed=0.):
     if hit:f.hit(x,y,z,w,d,h)
     if getattr(f,'profile','source')=='game' and not f.lod:
         # Four corners and a small crown, tracked to the normal map.
+        if getattr(f,'lean',False):
+            for side in (-1,1):
+                seq=[(x+w*u,z+h*v) for u,v in ((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))][::-side]
+                f.face('quarry',[(X,y+side*d*.5,Z) for X,Z in seq],(-side*shift[0],shift[1]),[(-side*X,Z) for X,Z in seq])
+            return _leads(f,x,y+visible*d*.5,z,w,h,period,shift,visible,bed)
         base=[(x+w*u,z+h*v) for u,v in ((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))]
         for (a,b),(A,B) in zip(base[-1:]+base[:-1],base):
             f.face('quarry',[(a,y+d*.5,b),(A,y+d*.5,B),(A,y-d*.5,B),(a,y-d*.5,b)])

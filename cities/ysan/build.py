@@ -5,6 +5,7 @@ NIFLY names nifly's folder. Tsonac's sheets it uses are already among the game's
 import json
 import math
 
+import far
 import models
 import paint
 from stock import HERE, LOOKS
@@ -24,6 +25,11 @@ def main():
     for k, m in P.items():
         lo, hi = m.bounds()
         B["ARGYsa"+k] = dict(model=rf"Argonia\Tsonac\ARGYsa{k}.nif", sig="DOOR" if k in DOOR else "STAT", obnd=[*(math.floor(v*70) for v in lo), *(math.ceil(v*70) for v in hi)])
+    L = far.pieces()       # the far models, one for each piece over 512 units
+    f = nif.write([dict(path=d/"Data"/"LOD"/"meshes"/"Argonia"/"Tsonac"/f"ARGYsa{k}_lod_0.nif", name=f"ARGYsa{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], r"Argonia\Tsonac", looks)
+    (d/"lod").mkdir(exist_ok=True)
+    (d/"lod"/"lod.json").write_text(json.dumps([dict(model=B["ARGYsa"+k]["model"], lod=rf"Argonia\Tsonac\ARGYsa{k}_lod_0.nif", triangles=m.count) for k, m in L.items()], indent=1)+"\n")
+    print(len(f), "far models,", sum(m.count for m in L.values()), "triangles")
     (d/"bases.json").write_text(json.dumps(B, indent=1)+"\n")
     paint.main([])
     t = d/"Data"/"textures"/"Argonia"/"Tsonac"

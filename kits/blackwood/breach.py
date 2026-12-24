@@ -53,7 +53,9 @@ def stone(f, rng, x, y, z, w, d, h, mat='patina', bite=.18):
         loss = tilt*2*u/w+rng.uniform(-bite*.68,bite*.34)
         top.append((x+u*k+dx,y+v*k+dy,z+h*(1+loss)))
     shift=(rng.random(),rng.random())
+    if f.lean:foot,top=foot[::2],top[::2]
     f.loft(mat,[foot,top],shift,False)
+    if f.lean:f.face(mat,foot[::-1],shift);return f.face(mat,top,shift)
     f.face(mat,foot[::-1],shift)
     crest = (x+dx,y+dy,z+h*1.044)
     for i,p in enumerate(top):
@@ -478,7 +480,8 @@ def seep(f,rng,x,y,z,depth,sign=1):
         d=depth*(i+1)/n
         q=(x+.076*sin(1.+i*.713),y+sign*(.012+.036*sin(i*.517)),z-d)
         u=rng.uniform(.03,.073)
-        strand=[p,q,(q[0]-.009,q[1],q[2]),(p[0]-.009,p[1],p[2])]
+        e,g=(.022,.018) if getattr(f,'lean',False) else (.009,0.)         # half the leaves are gone: a wider stem, set askew, shows from the side as well as the front
+        strand=[p,q,(q[0]-e,q[1]-sign*g,q[2]),(p[0]-e,p[1]-sign*g,p[2])]
         f.sheet('moss',strand)
         for s in (-1,1):
             p0,p1,p2=q
@@ -488,6 +491,7 @@ def seep(f,rng,x,y,z,depth,sign=1):
             blade=[q,(p0+s*u,p1+sign*.57*u,p2+.28*u),
                    (p0+s*1.389*u,p1+sign*1.149*u,p2-1.658*u),
                    (p0+.21*s*u,p1+sign*.98*u,p2-1.272*u)]
+            if getattr(f,'lean',False) and (i+s//2)%2:continue         # leaves by turns, not in pairs
             f.sheet('moss',blade)
         p=q
 

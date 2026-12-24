@@ -53,15 +53,15 @@ def side(M, R, x0, x1, s, holes=()):
 
 
 def coping(M, R, x0, x1, s, gaps=()):
-    x = x0
-    while x < x1-.02:
-        L = min(R.uniform(1.0, 1.8), x1-x)
-        if x1-x-L < .5:
-            L = x1-x
-        if not any(g0-.02 < x+L/2 < g1+.02 for g0, g1 in gaps):
-            lo, hi = sorted((s*(HALF-.62), s*(HALF+.07)))
+    ends = [x0, *(v for g in gaps for v in g), x1]
+    lo, hi = sorted((s*(HALF-.62), s*(HALF+.07)))
+    for x, xe in zip(ends[::2], ends[1::2]):
+        while x < xe-.02:
+            L = min(R.uniform(1.0, 1.8), xe-x)
+            if xe-x-L < .5:
+                L = xe-x
             block(M, (x+.012, lo, DECK-.42), (x+L-.012, hi, DECK+R.uniform(0, .018)), R, tone(R, .80), show="nsewt")
-        x += L
+            x += L
 
 
 def deck(M, x0, x1):
@@ -223,7 +223,7 @@ def arch(M, R):
         a, b = T[i], T[i+1]       # the top outside of the ring, back to the wall, and the vault behind it
         A, B = P(a, .36), P(b, .36)
         M.quad(SEA, B+(0, yo-.05, 0), A+(0, yo-.05, 0), A+(0, HALF-.3, 0), B+(0, HALF-.3, 0), None, c*.9)
-        A, B = P(a, 0), P(b, 0)
+        A, B = P(a, .03), P(b, .03)
         M.quad(SEA, A+(0, yo-.04, 0), B+(0, yo-.04, 0), B+(0, y1, 0), A+(0, y1, 0), None, [.5, .5, .24, .24])
     for s in (-1, 1):
         xx = x+s*w/2
@@ -233,13 +233,16 @@ def arch(M, R):
             lo, hi = sorted((xx, xx+s*.40))
             block(M, (lo, y0-.62, z), (hi, y0+R.uniform(-.03, .02), z+h), R, old(), show="new", mat=SEA)
             z += h
-        q = [(xx, y0-.4, f), (xx, y1, f), (xx, y1, sp), (xx, y0-.4, sp)]
+        q = [(xx, y0-.4, f), (xx, y1, f), (xx, y1, sp+.10), (xx, y0-.4, sp+.10)]
         M.quad(SEA, *(q[::-1] if s > 0 else q)[::-1], None, .42)
-    # the wall over the ring, up to the deck, in the same old stone
+    # the wall round the ring, up to the deck, in the same old stone
     zt = DECK-.42
     for s in (-1, 1):
-        L = [(x+s*(w/2+.36), HALF, sp)]+[tuple(P(t, .30)+(0, HALF, 0)) for t in (T[:5] if s < 0 else T[::-1][:5])]+[(x, HALF, zt), (x+s*(w/2+.36), HALF, zt)]
-        M.poly(SEA, L if s < 0 else L[::-1], None, .55)
+        e, yw = x+s*(w/2+.62), HALF+.05
+        L = [(e, yw, sp-.6), (x+s*(w/2+.02), yw, sp-.6)]+[tuple(P(t, .05)+(0, yw, 0)) for t in (T[:6] if s < 0 else T[::-1][:6])]+[(x, yw, zt+.02), (e, yw, zt+.02)]
+        L = [np.array(v) for v in L]
+        n = sum(np.cross(p-L[0], q-L[0]) for p, q in zip(L[1:], L[2:]))
+        M.poly(SEA, L if n[1] > 0 else L[::-1], None, .5)
     z = x-w/2-.36
     while z < x+w/2+.35:
         L = min(R.uniform(.8, 1.2), x+w/2+.36-z)
@@ -252,7 +255,7 @@ def arch(M, R):
     for s in (-1, 1):
         lo, hi = sorted((x+s*d/2, x+s*w/2))
         block(M, (lo, y1-.05, f), (hi, y1+.20, f+h), R, old()*.72, show="new", mat=SEA)
-    block(M, (x-w/2, y1-.05, f+h), (x+w/2, y1+.24, cr+.05), R, old()*.72, show="nb", mat=SEA)
+    block(M, (x-w/2-.02, y1-.05, f+h-.012), (x+w/2+.02, y1+.24, cr+.05), R, old()*.72, show="nsewtb", mat=SEA, wear=.012)
 
 
 def slab():

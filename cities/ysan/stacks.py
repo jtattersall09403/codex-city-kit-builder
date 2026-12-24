@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from stock import CARVE, RUBBLE, SLAB, TRIM, WOOD, beam, block, craft, mesh, rand, tone
+from stock import RUBBLE, SLAB, STONE, WOOD, beam, block, craft, mesh, rand, tone
 
 # name: blocks a side, one block's length, its height, courses, how much of the last course is gone, a stair or not
 PILES = dict(
@@ -18,7 +18,6 @@ PILES = dict(
     Low=dict(n=5, a=1.38, h=.98, courses=3, gone=.6),
     Stair=dict(n=6, a=1.14, h=.74, courses=7, gone=0, stair=True))
 GAP, BEARER, DEEP = .035, .11, .35
-MARKS = [(.525, .80, .19, .17), (.735, .80, .19, .17), (.565, .32, .16, .20)]       # rings, a fret and a sun: cells of the carving sheet, from its top
 
 
 def pile(name, n, a, h, courses, gone, stair=False):
@@ -57,10 +56,6 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 c = tone(R)*(.80 if k == 0 else 1.)
                 block(M, lo, hi, R, c, show=show)
                 top[i, j] = z+h
-                if not last and R.random() < (.07 if k in (1, 2) else .02):       # a mark in paint on a block's face, for where it goes
-                    side = R.choice([s for s in show if s in "nsew"] or ["-"])
-                    if side != "-":
-                        mark(M, lo, hi, side, R)
         z += h
     # the dark heart of the pile, seen only between the stones
     core, zt = w-.24, z-(h if gone else 0)-.05
@@ -81,19 +76,6 @@ def pile(name, n, a, h, courses, gone, stair=False):
         flight(M, w, full, R)
     shade(M, w, z)
     return M
-
-
-def mark(M, lo, hi, side, R):
-    s = min(hi[2]-lo[2], .9)*.62
-    x, y, z = [(p+q)/2 for p, q in zip(lo, hi)]
-    n, t = dict(s=((0, -1), (1, 0)), n=((0, 1), (-1, 0)), e=((1, 0), (0, 1)), w=((-1, 0), (0, -1)))[side]
-    o = (hi[0]-lo[0])/2+.004 if n[0] else (hi[1]-lo[1])/2+.004
-    c = np.array([x+n[0]*o, y+n[1]*o, z])
-    t = np.array([*t, 0])*s/2
-    u = np.array([0, 0, s/2])
-    q = R.choice(MARKS)
-    U0, V0, U1, V1 = q[0], 1-q[1]-q[3], q[0]+q[2], 1-q[1]
-    M.quad(CARVE, c-t-u, c+t-u, c+t+u, c-t+u, [(U0, V0), (U1, V0), (U1, V1), (U0, V1)], .92)
 
 
 def flight(M, w, top, R):
@@ -142,7 +124,7 @@ def shade(M, w, top):
 
 
 def lintel():
-    """A finished lintel for a Thorn door, on its sledge and rollers. The carving is Tsonac's own band."""
+    """A finished lintel for a Thorn door, on its sledge and rollers. Its carving is squares within squares."""
     M, R = mesh.Mesh(), rand("ysan lintel")
     for y in (-.45, .45):
         beam(M, (-1.7, y, .30), (1.7, y, .30), .16, .20, R)
@@ -153,11 +135,20 @@ def lintel():
         craft.turned(M, (x, -.8, .10), (0, 1, 0), [(0, .10), (1.6, .10)], WOOD, "b2", sides=8)
     z0, z1 = .50, 1.06
     block(M, (-1.45, -.30, z0), (1.45, .30, z1), R, np.array([1., .97, .92]), show="nsewt")
-    v1, v0 = 1-.005, 1-.135       # the top band of the trim sheet: the wave
+    def boss(s, x, hw, hh, out, col):       # squares within squares, cut and never painted
+        p = lambda i, j, k, d: (x+i*s*-1*(hw-k), s*(.30+d), (z0+z1)/2+j*(hh-k))
+        q = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+        f, b = [p(*c, .02, out) for c in q], [p(*c, 0, -.01) for c in q]
+        M.quad(STONE, *f, None, col)
+        for i in range(4):
+            j = (i+1) % 4
+            M.quad(STONE, b[i], b[j], f[j], f[i], None, col*.8)
     for s in (-1, 1):
-        y = s*.306
-        P = [(-1.38*s*-1, y, z0+.07), (1.38*s*-1, y, z0+.07), (1.38*s*-1, y, z1-.07), (-1.38*s*-1, y, z1-.07)]
-        M.quad(TRIM, *P, [(0, v0), (.76, v0), (.76, v1), (0, v1)], .97)
+        for i in range(6):
+            x = (i-2.5)*.46
+            boss(s, x, .195, .20, .028, 1.)
+            boss(s, x, .125, .125, .055, .96)
+            boss(s, x, .05, .05, .075, .5)
     M.solid((0, 0, .53), (3.4, 1.3, 1.06))
     M.shade(lambda P, N: np.interp(P[:, 2], [0, .5, 1.], [.62, .85, 1.]))
     return M

@@ -1,0 +1,70 @@
+"""Ysan's outside, from its records: what the quests need, the gap between giant and head, the budget, and the guards of faults once cured."""
+import json
+import math
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parents[1]/"cities"/"ysan"
+sys.path[:0] = [str(HERE), str(HERE.parents[1]/"kits"/"core")]
+import form  # noqa: E402
+import giant  # noqa: E402
+import plan  # noqa: E402
+
+D = HERE/"draft"
+read = lambda f: json.loads((D/f).read_text())
+NEEDED = "arrive.road arrive.jetty jetty.end diver.cords cords buyer.jetty keeper.shed keeper.mat keeper.chest berth.a berth.b".split()
+
+
+class Ysan(unittest.TestCase):
+    def test_every_quest_spot_stands(self):
+        ids = [s["id"] for s in read("spots.json")]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual([i for i in NEEDED if i not in ids], [])
+
+    def test_sky_between_giant_and_head(self):
+        """From the road, the jetty's end, the sea and the island. Once the head stood right in front of the giant."""
+        spots = {s["id"]: s["metres"] for s in read("spots.json")}
+        body = [plan.at(plan.GIANT, x, y)[:2] for x in (-21, 11) for y in (-10, 14)]
+        skull = [plan.at(plan.HEAD, x, y)[:2] for x in (-4, 4) for y in (-9, 9)]
+        for eye in (spots["arrive.road"], spots["jetty.end"], (95, -30), (150, 4)):
+            mid = math.atan2((plan.GIANT[1]+plan.HEAD[1])/2-eye[1], (plan.GIANT[0]+plan.HEAD[0])/2-eye[0])
+            a, b = [[math.remainder(math.atan2(y-eye[1], x-eye[0])-mid, math.tau) for x, y in P] for P in (body, skull)]
+            gap = max(min(a)-max(b), min(b)-max(a))
+            self.assertGreater(math.degrees(gap), 1.5, f"seen from {eye}")
+
+    def test_nothing_stands_east_of_the_jetty(self):
+        end = plan.world(plan.JX+40.5, 0, 0)[0]
+        self.assertEqual([r["what"] for r in map(json.loads, (D/"refs.jsonl").read_text().splitlines()) if r["pos"][0] > end], [])
+
+    def test_budget(self):
+        self.assertLessEqual(len(list(read("lod/lod.json"))), len(read("bases.json")))
+        self.assertLess(max(m["triangles"] for m in read("lod/lod.json")), 1500)
+
+    def test_no_step_over_a_knee(self):
+        self.assertLessEqual(giant.RISE, .40)
+
+    def test_lid_stands_clear_of_the_ground(self):
+        G = plan.heights()
+        x, y, z = plan.at(plan.GIANT, *giant.LID)
+        self.assertLess(max(plan.ground(G, x+i, y+j) for i in (-.6, 0, .6) for j in (-.6, 0, .6)), z-.1)
+
+    def test_neck_stones_have_a_bed(self):
+        """Two of them once stood on air, where the front of the neck is lower."""
+        self.assertLess(min(giant.bed(x, y) for x in (.5, 1.6, 2.9) for y in (.5, .8)), giant.NECK-.3)
+        self.assertGreater(giant.bed(2.5, -4.9), giant.NECK-.3)
+
+    def test_stretched_sheet_is_refused(self):
+        T = np.array([[(0, 0, 0), (1, 0, 0), (0, 1, 0)]], float)
+        self.assertTrue(form.even(T, T[..., :2]))
+        self.assertFalse(form.even(T, T[..., :2]*(1, .05)))
+
+    def test_two_doors_with_partners(self):
+        doors = read("interactions.json")
+        self.assertEqual({d["id"]: d["partner"] for d in doors}, {"ysan/last-arch": "ysan/hall/slab", "ysan/seat-lid": "ysan/hall/shaft"})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,7 +12,7 @@ def cord(f,start,end,d=.054,sag=.08,n=5,mat='cord'):
  x=unit(np.cross(w,[0,1,0] if abs(w[1])<.93 else [1,0,0]))
  y=np.cross(w,x)
  from polish import circle
- count=5 if f.lod else circle(.5*d,12,mat)
+ count=5 if f.lod or f.lean and d<.05 else 6 if f.lean else circle(.5*d,12,mat)
  section=[(x*cos(a)+y*sin(a))*d*.5 for a in np.arange(count)*tau/count]
  rows=[]
  for t in np.linspace(0,1,(2 if f.lod and n>1 else n)+1):

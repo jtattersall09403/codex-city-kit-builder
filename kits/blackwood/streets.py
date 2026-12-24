@@ -71,7 +71,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   if not door and not timber:
    B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009,drip=True,exposed=True)
    f.arch('freestone',0,-.039,top+.238,w*.57,.147,.143,9,.29)
-   f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre') if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
+   f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre',lean=f.lean) if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
  if timber:
   for x in (-1.476,1.476):
    B('oak',x,.008,1.65,.19,.248,3.26,.012)
@@ -80,7 +80,9 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   if not f.lod:
    for x in (-1.246,-.632,0,.632,1.246):B('oak',x,-.141,3.24,.132,.456,.205,.014)
  else:
-  for x in (-1.49,1.49):upright(f,'freestone',x,.064,1.66,.218,.263,3.285,.009,exposed=True)
+  # It stands on the plinth's string course: carried down behind the plinth, its end shares the plinth's end plane and shows through at a house corner.
+  foot=.42 if f.lean else .0175
+  for x in (-1.49,1.49):upright(f,'freestone',x,.064,(foot+3.3025)/2,.218,.263,3.3025-foot,.009,exposed=True)
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
@@ -212,7 +214,7 @@ def rail(f):
  # Keep the coping weather joint closed across local end wear.
  B('ivory',0,0,.966,3.203,.382,.162,.016)
  for i in range(8):
-  f.turn('freestone',(i-3.5)*.399,0,[(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
+  f.turn('freestone',(i-3.5)*.399,0,[(.181,.115),(.30,.102),(.487,.068),(.715,.121),(.892,.098)] if f.lean else [(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],7 if f.lean else 8)
  f.hit(0,0,.51,3.2,.34,1.02)
 def flue(f):
  for z,h,w,m in [(1.56,3.12,.737,'brick'),(2.815,.116,.877,'freestone'),(3.06,.18,.974,'freestone'),(3.206,.127,.73,'basalt')]:

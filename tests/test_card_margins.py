@@ -76,7 +76,7 @@ class Margins(unittest.TestCase):
     def test_card_crop(self):
         for tile in range(4):
             mask=leafsheet.sprout(tile)[:,:,7]>127
-            for aged in ([True,False] if tile==2 else [False]):
+            for aged in (False,):         # the worn blade's strip now holds the thatch fringe
                 field=(np.hsplit(mask,2)[int(aged)] if tile==2 else mask)
                 h,w=field.shape
                 for lod in ((0,1) if tile else (0,)):

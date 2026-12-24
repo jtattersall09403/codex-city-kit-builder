@@ -1,66 +1,51 @@
 {
  "shell": "Trader",
- "title": "The stone-seller's deck",
+ "title": "The stone-seller's tent",
  "outdoors": true,
  "world": [
   224378.9,
   134717.4,
-  205.0
+  175.0
  ],
  "turn": 0,
  "operator": "the stone-seller",
  "arrival": [
-  -51.8,
-  8.3,
+  -40.856,
+  -23.54,
   0.0,
-  0
+  0.1396
  ],
  "doors": [
   {
-   "slot": "the street",
+   "slot": "the shore",
    "kind": "way in",
    "position": [
-    -51.8,
-    8.3,
+    -40.856,
+    -23.54,
     0.0,
-    0
+    0.1396
    ],
    "arrival": [
-    -51.8,
-    8.3,
+    -40.856,
+    -23.54,
     0.0,
-    0
+    0.1396
    ]
   }
  ],
  "checks": {},
  "views": {},
  "lights": [],
+ "fires": [],
  "reserves": [
   {
    "role": "berth",
    "id": "berth-w",
    "position": [
-    -53.18,
-    12.52,
+    -44.741,
+    -19.825,
     0.0,
-    -1.5708
-   ],
-   "extent": [
-    2.1,
-    0.95,
-    1.0
-   ],
-   "built": false
-  },
-  {
-   "role": "berth",
-   "id": "berth-e",
-   "position": [
-    -50.42,
-    12.52,
-    0.0,
-    1.5708
+    -1.4312
    ],
    "extent": [
     2.1,
@@ -73,10 +58,10 @@
    "role": "chest",
    "id": "back",
    "position": [
-    -51.8,
-    13.45,
+    -43.503,
+    -18.712,
     0.0,
-    3.1416
+    3.2812
    ],
    "extent": [
     1.2,
@@ -89,13 +74,13 @@
    "role": "table",
    "id": "wares",
    "position": [
-    -49.85,
-    8.65,
+    -43.436,
+    -23.499,
     0.0,
-    0.0
+    0.1396
    ],
    "extent": [
-    2.3,
+    1.7,
     0.9,
     0.9
    ],
@@ -105,14 +90,14 @@
    "role": "store",
    "id": "store",
    "position": [
-    -54.15,
-    8.7,
+    -45.408,
+    -22.766,
     0.0,
-    0.0
+    -1.4312
    ],
    "extent": [
-    1.0,
-    0.6,
+    1.4,
+    0.85,
     1.7
    ],
    "built": false
@@ -121,15 +106,47 @@
    "role": "floor",
    "id": "aisle",
    "position": [
-    -51.8,
-    11.95,
+    -43.295,
+    -20.197,
     0.0,
-    1.5708
+    1.7104
    ],
    "extent": [
     2.0,
     1.02,
     0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "foot",
+   "position": [
+    -44.573,
+    -21.518,
+    0.0,
+    -1.4312
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk",
+   "position": [
+    -41.978,
+    -19.507,
+    0.0,
+    1.7104
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
    ],
    "built": false
   }
@@ -138,13 +155,13 @@
   {
    "zone": "A",
    "lo": [
-    -55.099999999999994,
-    7.8999999999999995,
+    -46.91741287825489,
+    -24.66715324722958,
     0.0
    ],
    "hi": [
-    -48.5,
-    14.5,
+    -39.46310115822409,
+    -17.212841527198787,
     3.6
    ],
    "floor": 43.6,
@@ -154,7 +171,14 @@
  "uses": [],
  "serves": [],
  "walls": [],
- "people": [],
+ "people": [
+  {
+   "who": "the stone-seller",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
  "built": {
   "by": "Argonian"
  }

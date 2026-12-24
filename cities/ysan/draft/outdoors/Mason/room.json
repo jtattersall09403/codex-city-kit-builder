@@ -1,66 +1,51 @@
 {
- "shell": "Burners",
- "title": "The lime-burner's tent",
+ "shell": "Mason",
+ "title": "The mason's tent",
  "outdoors": true,
  "world": [
   224378.9,
   134717.4,
-  178.4
+  477.4
  ],
  "turn": 0,
- "operator": "the lime-burner",
+ "operator": "the mason",
  "arrival": [
-  -53.7,
-  -26.1,
+  -62.024,
+  -22.375,
   0.0,
-  3.1416
+  0.1396
  ],
  "doors": [
   {
-   "slot": "the street",
+   "slot": "the shore",
    "kind": "way in",
    "position": [
-    -53.7,
-    -26.1,
+    -62.024,
+    -22.375,
     0.0,
-    3.1416
+    0.1396
    ],
    "arrival": [
-    -53.7,
-    -26.1,
+    -62.024,
+    -22.375,
     0.0,
-    3.1416
+    0.1396
    ]
   }
  ],
  "checks": {},
  "views": {},
  "lights": [],
+ "fires": [],
  "reserves": [
-  {
-   "role": "berth",
-   "id": "berth-w",
-   "position": [
-    -52.32,
-    -30.32,
-    0.0,
-    1.5708
-   ],
-   "extent": [
-    2.1,
-    0.95,
-    1.0
-   ],
-   "built": false
-  },
   {
    "role": "berth",
    "id": "berth-e",
    "position": [
-    -55.08,
-    -30.32,
+    -60.814,
+    -17.944,
     0.0,
-    4.7124
+    1.7104
    ],
    "extent": [
     2.1,
@@ -73,10 +58,10 @@
    "role": "chest",
    "id": "back",
    "position": [
-    -53.7,
-    -31.25,
+    -62.126,
+    -17.34,
     0.0,
-    6.2832
+    3.2812
    ],
    "extent": [
     1.2,
@@ -89,13 +74,13 @@
    "role": "table",
    "id": "wares",
    "position": [
-    -55.65,
-    -26.45,
+    -59.547,
+    -21.674,
     0.0,
-    3.1416
+    0.1396
    ],
    "extent": [
-    2.3,
+    1.7,
     0.9,
     0.9
    ],
@@ -105,10 +90,10 @@
    "role": "store",
    "id": "store",
    "position": [
-    -51.35,
-    -26.5,
+    -63.506,
+    -21.17,
     0.0,
-    3.1416
+    0.1396
    ],
    "extent": [
     1.0,
@@ -121,10 +106,10 @@
    "role": "floor",
    "id": "aisle",
    "position": [
-    -53.7,
-    -29.75,
+    -61.938,
+    -18.677,
     0.0,
-    4.7124
+    1.7104
    ],
    "extent": [
     2.0,
@@ -137,15 +122,47 @@
    "role": "table",
    "id": "foot",
    "position": [
-    -52.25,
-    -28.62,
+    -60.517,
+    -19.619,
     0.0,
-    1.5708
+    1.7104
    ],
    "extent": [
     0.6,
     0.6,
     0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk",
+   "position": [
+    -63.227,
+    -18.353,
+    0.0,
+    -1.4312
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "watch",
+   "position": [
+    -59.59,
+    -21.73,
+    0.0,
+    0.1396
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
    ],
    "built": false
   }
@@ -154,13 +171,13 @@
   {
    "zone": "A",
    "lo": [
-    -57.0,
-    -32.3,
+    -65.56041484672481,
+    -23.146963257910336,
     0.0
    ],
    "hi": [
-    -50.400000000000006,
-    -25.7,
+    -58.10610312669402,
+    -15.692651537879541,
     3.6
    ],
    "floor": 43.6,
@@ -170,7 +187,14 @@
  "uses": [],
  "serves": [],
  "walls": [],
- "people": [],
+ "people": [
+  {
+   "who": "the mason",
+   "at": "stool",
+   "side": "front",
+   "does": "sits and looks out"
+  }
+ ],
  "built": {
   "by": "Argonian"
  }

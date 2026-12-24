@@ -1,0 +1,11 @@
+{"room": "Jetty", "kind": "ring", "about": "the jetty: what the last boat left, and the diver's things by the rail of cords", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "crate-1", "piece": "crate", "role": "store", "put": {"fills": "load"}, "user": "the boatman", "why": "tools for the mason, just landed", "pose": [9.3, 6.15, 0.0, 0.0], "form": "ware:OpenCrate"},
+  {"id": "crate-2", "piece": "crate", "role": "store", "put": {"at": "crate-1", "side": "right", "gap": 0.1}, "user": "the boatman", "why": "from the same boat", "pose": [10.069, 6.15, 0.0, 0.0], "form": "ware:OpenCrate"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "crate-1", "side": "left", "gap": 0.1}, "user": "the boatman", "why": "meal", "pose": [8.603, 6.15, 0.0, 0.0], "form": "ware:TiedSack"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "cargo"}, "user": "the boatman", "why": "for the hoist", "pose": [15.2, 2.5, 0.0, 3.1416], "form": "ware:RopeCoil"},
+  {"id": "basket", "piece": "fish basket", "role": "store", "put": {"at": "rope", "side": "right", "gap": 0.25}, "user": "the boatman", "why": "caught off the end this morning", "pose": [14.268, 2.5, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "nets", "piece": "net basket", "role": "store", "put": {"fills": "nets"}, "user": "the diver", "why": "the diver's bag, still wet", "pose": [23.2, 6.25, 0.0, 0.0], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "line", "piece": "rope coil", "role": "store", "put": {"at": "nets", "side": "right", "gap": 0.15}, "user": "the diver", "why": "her line", "pose": [23.885, 6.25, 0.0, 0.0], "form": "ware:RopeCoil"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the walk to the end of the jetty"}]}

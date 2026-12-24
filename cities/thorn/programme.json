@@ -1044,5 +1044,1417 @@
  "sites": [
   "thorn",
   "fort-thornmoth"
+ ],
+ "rooms": [
+  {
+   "room": "Canal01",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-fletcher",
+     "what": "bows, arrows and staves from the river camps' timber",
+     "seq": 24
+    },
+    {
+     "kind": "treasure",
+     "what": "the yard's strongbox"
+    }
+   ],
+   "errand": "a cart of his was found smashed at the foot of the quarry track, and its driver was not",
+   "beds": 1
+  },
+  {
+   "room": "Canal01Return1",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "a teacher, Block, Journeyman: Dezhal, who trained at Fort Thornmoth",
+     "seq": 25
+    },
+    {
+     "kind": "free-bed",
+     "what": "a free bed: a bunk for whoever trains here"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal02",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-bookseller",
+     "what": "buys and sells books, scrolls and old papers",
+     "seq": 26
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Speech: in the back room, not for sale",
+     "item": "Skyrim.esm:01B00E"
+    }
+   ],
+   "errand": "he is looking for the family of a runaway the Dravels never caught",
+   "beds": 2
+  },
+  {
+   "room": "Canal02Return1",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "picks, rope, torches, lockpicks and salves for going underground",
+     "seq": 27
+    },
+    {
+     "kind": "trainer",
+     "what": "a teacher, Lockpicking, Journeyman: Mehz-Ra, while her arm mends",
+     "seq": 28
+    }
+   ],
+   "errand": "her brother went to Kharraluhl in her place and has not come up",
+   "beds": 2
+  },
+  {
+   "room": "Canal03",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "oven",
+     "what": "an oven that bakes for anybody who brings flour"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "what": "saltrice flour, flatbread and cakes",
+     "seq": 29
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal03Return1",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-hunter",
+     "what": "buys hides, meat and animal parts from hunters; sells salt, leather and smoked fish",
+     "seq": 30
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal04",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "harvest-common",
+     "what": "to pick or buy: seed rice in jars"
+    },
+    {
+     "kind": "treasure",
+     "what": "a box of old field deeds, an Apprentice lock"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "Canal04_1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Two-Handed: about the day the Dres fell",
+     "item": "Skyrim.esm:01AFD8"
+    },
+    {
+     "kind": "treasure",
+     "what": "the family chest, an Expert lock"
+    }
+   ],
+   "errand": "the other side of the field case",
+   "beds": 4
+  },
+  {
+   "room": "Canal04Return1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the box of things found in pockets: coins, a ring, a key nobody has asked for"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal04Return1_1",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "clothes, boots and hoods that nobody came back for, cheap",
+     "seq": 31
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "Canal04Return1_2",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "his savings and three old bronze pieces, a Novice lock"
+    },
+    {
+     "kind": "unique-item",
+     "what": "his own map of the way down at Kharraluhl"
+    }
+   ],
+   "errand": "the map helps with the search at Kharraluhl",
+   "beds": 2
+  },
+  {
+   "room": "Canal04Return1_3",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a purse he does not dare to spend, an Apprentice lock"
+    }
+   ],
+   "errand": "his list says which of House Cardruhn's crates weigh too little",
+   "beds": 1
+  },
+  {
+   "room": "Canal05",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Lockpicking: with her notes in the margins",
+     "item": "Skyrim.esm:01B019"
+    },
+    {
+     "kind": "treasure",
+     "what": "finds she has not sold, an Apprentice lock"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal05Return1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "sixteen years of lost property from the tavern, a Novice lock"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal06",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the grain money, an Adept lock"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Alteration: taken from the old guild hall",
+     "item": "Skyrim.esm:01AFC9"
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "Canal07",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the fort road's bribes, in a box with an Adept lock"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal08",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "iron and steel bars, tools, arrows, lamps and linen",
+     "seq": 22
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal08Return1",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "fine straw cloth, robes and dyed clothes",
+     "seq": 32
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "Canal09",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "unique-item",
+     "what": "a true set of the city weights: laid beside the ones at the balance they show which was filed"
+    },
+    {
+     "kind": "treasure",
+     "what": "two bribes he never spent, an Adept lock"
+    }
+   ],
+   "errand": "the filed weight",
+   "beds": 1
+  },
+  {
+   "room": "Canal10",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "fresh herbs, seed and garden plants only: no potions",
+     "seq": 33
+    },
+    {
+     "kind": "harvest-common",
+     "what": "to pick or buy: the drying room's bunches"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal11",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a rented room: she takes the money for the room upstairs",
+     "person": "Hloris Dravel"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Conjuration: among the ancestor things",
+     "item": "Skyrim.esm:01AFE8"
+    }
+   ],
+   "errand": "she is looking for the family of a runaway",
+   "beds": 2
+  },
+  {
+   "room": "Canal11_1",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a rented room: two beds, a hearth and a chest of the player's own for as long as it is paid",
+     "person": "Hloris Dravel"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal12",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the best private chest in the city, an Expert lock"
+    }
+   ],
+   "errand": "carved lintels he paid for at Ysan never came",
+   "beds": 2
+  },
+  {
+   "room": "Canal12_1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Speech: a book of field law",
+     "item": "Skyrim.esm:01B025"
+    },
+    {
+     "kind": "treasure",
+     "what": "her chest, an Expert lock"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal13",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-jeweller",
+     "what": "pearls, shell, brass and mended jewellery from the wrecks",
+     "seq": 34
+    }
+   ],
+   "errand": "the wreck where a hand took her ankle still has its strongbox",
+   "beds": 1
+  },
+  {
+   "room": "Canal13_1",
+   "use": "hideout",
+   "whose": "smugglers",
+   "side": "inner",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "moon sugar, skooma and the ring's money, an Expert lock"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Sneak: beside the scales",
+     "item": "Skyrim.esm:01B01F"
+    }
+   ],
+   "errand": "the tally names the night the gate of Fort Thornmoth is left open",
+   "beds": 1
+  },
+  {
+   "room": "Canal14",
+   "use": "office",
+   "whose": "saltrice-gangs",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "saltrice and river crab for what a person can pay",
+     "seq": 21
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at: the common pot"
+    },
+    {
+     "kind": "harvest-common",
+     "what": "to pick or buy: Stands-To-Noon buys saltrice the player has cut"
+    }
+   ],
+   "errand": "the gangs have a fever; the foreman wants the sale of Owings forbidden",
+   "beds": 2
+  },
+  {
+   "room": "Canal15",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Archery: on taking fish with a bow",
+     "item": "Skyrim.esm:01B005"
+    },
+    {
+     "kind": "treasure",
+     "what": "the fish money, a Novice lock"
+    }
+   ],
+   "errand": "there are lights at Ovezza at night",
+   "beds": 3
+  },
+  {
+   "room": "Canal16",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "unique-item",
+     "what": "the dead man's knife, for his daughter in Tsonac"
+    },
+    {
+     "kind": "free-bed",
+     "what": "a free bed: a mat for anybody who has worked a day"
+    }
+   ],
+   "errand": "carry the knife to Tsonac",
+   "beds": 3
+  },
+  {
+   "room": "Canal16Stilt",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "smoked eel, fresh eel and broth",
+     "seq": 35
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at: the smoking fire"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal17",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the pay he is about to send up the river, a Novice lock"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Block: propping a shutter",
+     "item": "Skyrim.esm:01AFDD"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal17Stilt",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "mats and bedrolls",
+     "seq": 36
+    },
+    {
+     "kind": "free-bed",
+     "what": "a free bed: she lets a tired stranger try a mat"
+    }
+   ],
+   "errand": "she will not sell to the locked shed at Coldbrine, and says why",
+   "beds": 1
+  },
+  {
+   "room": "Canal18",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "Mudreen's spare key to the Ulvarys counting-house"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal18Stilt",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, One-Handed: about Heita-Meen",
+     "item": "Skyrim.esm:01AFE3"
+    },
+    {
+     "kind": "treasure",
+     "what": "a Dres overseer's ring he has never explained, a Novice lock"
+    }
+   ],
+   "errand": "he heard both grandmothers tell how the field was shared out",
+   "beds": 2
+  },
+  {
+   "room": "Canal19",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "pots, glazed ware, dyes and clay; buys pottery at three times the river price",
+     "seq": 37
+    }
+   ],
+   "errand": "she paid for a barge of pots at Inoja and it never came",
+   "beds": 2
+  },
+  {
+   "room": "Canal19_1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the red dye recipe and her purse, in a chest with an Adept lock"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal20",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "tanning-rack",
+     "what": "a tanning rack to use, by the door, for anybody with a hide",
+     "seq": 8
+    },
+    {
+     "kind": "trader-hunter",
+     "what": "leather, strips and hide armour",
+     "seq": 30
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal21",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "her family's grave goods, an Adept lock"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Restoration: a Temple prayer book",
+     "item": "Skyrim.esm:01B015"
+    }
+   ],
+   "errand": "she wants her family's ancestor mask from the shrine under Kharraluhl",
+   "beds": 1
+  },
+  {
+   "room": "Canal22",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "a teacher, Speech, Expert: Quen-Sulei, between hearings",
+     "seq": 17
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal22_1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Threeth and Vaxeel papers, and what each family left with them, behind an Adept lock"
+    }
+   ],
+   "errand": "the field case can be read here before it is judged",
+   "beds": 1
+  },
+  {
+   "room": "Canal23",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "brass and silver off the wreck, an Apprentice lock"
+    },
+    {
+     "kind": "spell-tome",
+     "what": "a spell book, Waterbreathing, traded by a ship's mage for a brass lamp"
+    }
+   ],
+   "errand": "he has touched the wreck's strongbox twice",
+   "beds": 3
+  },
+  {
+   "room": "Canal23Stilt",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "other people's purses, an Adept lock"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Pickpocket: under the bed",
+     "item": "Skyrim.esm:01B022"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal24",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "unique-item",
+     "what": "the mate of the Pale Harvest's last letter home, among the Othril papers"
+    },
+    {
+     "kind": "treasure",
+     "what": "his fare box, an Apprentice lock"
+    }
+   ],
+   "errand": "he wants his father's boat found at Ovezza",
+   "beds": 3
+  },
+  {
+   "room": "Canal24Return1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "baskets, sacks and straw goods; buys reed and straw",
+     "seq": 38
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "Canal25",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "buys and sells old bronze, amulets and masks",
+     "seq": 23
+    },
+    {
+     "kind": "treasure",
+     "what": "the good pieces upstairs, behind an Adept lock"
+    }
+   ],
+   "errand": "his crew went down at Kharraluhl and has not come up",
+   "beds": 1
+  },
+  {
+   "room": "Canal25Return1",
+   "use": "player home",
+   "gives": [
+    {
+     "kind": "player-home",
+     "what": "a house to buy: bed, hearth, chests nobody else opens, a work room with space for a bench"
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "an alchemy bench to use, in the work room"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal25Return2",
+   "use": "watch",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "a teacher, Sneak, Journeyman: Nuleesh, by day",
+     "seq": 40
+    },
+    {
+     "kind": "trader-general",
+     "what": "torches and lanterns from the lamp store",
+     "seq": 39
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal25Return2_1",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "soul gems and a purse set aside for a welkynd stone"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Enchanting: with the buyer's notes in it",
+     "item": "Skyrim.esm:02F837"
+    }
+   ],
+   "errand": "the notes ask for a welkynd stone cut from the foundations at Tsonac",
+   "beds": 2
+  },
+  {
+   "room": "Canal26",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "cloth off the loom, hoods and wraps",
+     "seq": 41
+    }
+   ],
+   "beds": 7
+  },
+  {
+   "room": "Canal26_1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Light Armor: patterns for a quilted coat",
+     "item": "Skyrim.esm:01B000"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Canal27",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "a teacher, Restoration, Expert: Mirise Oren, once a battle healer",
+     "seq": 43
+    },
+    {
+     "kind": "trader-apothecary",
+     "what": "healing potions and bandages at cost",
+     "seq": 42
+    }
+   ],
+   "errand": "the gangs have a fever and need what cures it",
+   "beds": 2
+  },
+  {
+   "room": "Canal27_1",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a free bed: for a player who is ill or hurt"
+    },
+    {
+     "kind": "treasure",
+     "what": "the medicine chest, a Novice lock"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Canal28",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "tools, nails, pitch and planks",
+     "seq": 44
+    },
+    {
+     "kind": "trainer",
+     "what": "a teacher, Smithing, Journeyman: Weema-Sul, on seams, rivets and leather",
+     "seq": 45
+    }
+   ],
+   "beds": 5
+  },
+  {
+   "room": "Cardruhn",
+   "use": "home",
+   "whose": "house-cardruhn",
+   "side": "front",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Conjuration: under the ancestor shelf",
+     "item": "Skyrim.esm:01AFE9"
+    },
+    {
+     "kind": "treasure",
+     "what": "the family chest, an Expert lock"
+    }
+   ],
+   "errand": "House Cardruhn's line",
+   "beds": 2
+  },
+  {
+   "room": "Cardruhn_1",
+   "use": "shop",
+   "whose": "house-cardruhn",
+   "side": "front",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "Morrowind goods and saltrice, when the market stall is shut",
+     "seq": 1
+    }
+   ],
+   "errand": "the bills of the Saltrice Queen go over this desk",
+   "beds": 0
+  },
+  {
+   "room": "ConclaveOne",
+   "use": "shop",
+   "whose": "conclave-of-the-one",
+   "gives": [
+    {
+     "kind": "trader-spells",
+     "what": "Illusion and Alteration tomes to Adept, soul gems, scrolls",
+     "seq": 11
+    },
+    {
+     "kind": "arcane-enchanter",
+     "what": "an enchanting table to use, on the open side of the counter",
+     "seq": 12
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "DockTavern",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "drink and food",
+     "seq": 13
+    },
+    {
+     "kind": "inn-room",
+     "what": "a rented room: a room for the night",
+     "seq": 14
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at: the back hearth",
+     "seq": 15
+    },
+    {
+     "kind": "trainer",
+     "what": "a teacher, Pickpocket, Journeyman: Never-Short, at the corner table by night",
+     "seq": 18
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "GuildGranary",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "saltrice by the sack, bought and sold",
+     "seq": 46
+    },
+    {
+     "kind": "spell-tome",
+     "what": "a spell book, Alteration, Apprentice: in the guild's last locked chest, behind the bins"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "HideStore",
+   "use": "shop",
+   "whose": "smugglers",
+   "side": "front",
+   "gives": [
+    {
+     "kind": "fence",
+     "what": "the fence buys stolen goods, once the player has done the ring a favour",
+     "seq": 16
+    },
+    {
+     "kind": "treasure",
+     "what": "moon sugar in a crate of hides"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "MerchantHall",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "the brokers buy what the country sends in, whole loads at a time",
+     "seq": 47
+    },
+    {
+     "kind": "treasure",
+     "what": "the money room upstairs, behind an Adept lock"
+    }
+   ],
+   "errand": "Bralsa Hlerith's barge of pots never came; Jeer-Moza's cart of stone was found smashed",
+   "beds": 0
+  },
+  {
+   "room": "MothArms",
+   "site": "fort-thornmoth",
+   "use": "shop",
+   "whose": "archwardens",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "arms and armour the fort does not need",
+     "seq": 0
+    },
+    {
+     "kind": "grindstone",
+     "what": "a grindstone to use, upstairs",
+     "seq": 1
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "MothBarracks",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "whose": "archwardens",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a free bed: one guest's bed, for a traveller who has paid the toll",
+     "seq": 4
+    }
+   ],
+   "beds": 9
+  },
+  {
+   "room": "MothBond",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "whose": "archwardens",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the confiscation store: moon sugar, skooma and what was taken with them",
+     "seq": 5
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Lockpicking: taken from a prisoner",
+     "item": "Skyrim.esm:01B01A"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "MothCaptain",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "whose": "archwardens",
+   "gives": [
+    {
+     "kind": "gold-hoard",
+     "what": "the pay chest, an Expert lock"
+    },
+    {
+     "kind": "trainer",
+     "what": "a teacher, Block, Journeyman: Captain Tullus Xoth-Mar",
+     "seq": 3
+    }
+   ],
+   "errand": "moon sugar goes through the gate, and the captain's papers show who signs for it",
+   "beds": 1
+  },
+  {
+   "room": "Nine",
+   "use": "temple",
+   "whose": "nine-divines",
+   "gives": [
+    {
+     "kind": "shrine-blessing",
+     "what": "a blessing: five small shrines, each with its own blessing"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "Nine_1",
+   "use": "temple",
+   "whose": "nine-divines",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the chapel's collection box and an old amulet in the locked chest"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "NineReturn1",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "the lodging table: bread, broth and small beer",
+     "seq": 48
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at: the lodgers' hearth"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "NineReturn1_1",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a rented room: the cheapest rented bed in the city",
+     "person": "Quintus Marel"
+    },
+    {
+     "kind": "treasure",
+     "what": "lodgers' chests, Novice and Apprentice locks"
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "OldKeep",
+   "use": "watch",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "a teacher, One-Handed, Expert: Captain Hresh-Vaan, once her watch trusts the player",
+     "seq": 49
+    },
+    {
+     "kind": "treasure",
+     "what": "the chest of seized weapons"
+    }
+   ],
+   "errand": "a bounty is paid here; two hands have run from the fields and the captain will not chase them",
+   "beds": 1
+  },
+  {
+   "room": "OldKeepReturn1",
+   "use": "watch",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "grindstone",
+     "what": "a grindstone to use, in the arms room"
+    },
+    {
+     "kind": "armour-workbench",
+     "what": "an armour bench to use, in the arms room"
+    }
+   ],
+   "beds": 16
+  },
+  {
+   "room": "OldKeepReturn1_1",
+   "use": "watch",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Block: beside the duty list",
+     "item": "Skyrim.esm:01AFDE"
+    },
+    {
+     "kind": "treasure",
+     "what": "the card table's stake and the corporals' chests"
+    }
+   ],
+   "beds": 6
+  },
+  {
+   "room": "ResinShop",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "saltrice, sap resin and marsh ingredients",
+     "seq": 9
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "an alchemy bench to use, in the shop, on the visitor's side",
+     "seq": 10
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "ResinShopReturn1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Alchemy: left open on the sorting table",
+     "item": "Skyrim.esm:01AFC5"
+    },
+    {
+     "kind": "harvest-rare",
+     "what": "to take: resin and dried roots on the racks, for whoever gets in"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "Riana",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Alteration: on the shelf the keeper lends from",
+     "item": "Skyrim.esm:01B236"
+    }
+   ],
+   "errand": "the survey of the old Dres fields is gone from the shelf",
+   "beds": 0
+  },
+  {
+   "room": "Riana_1",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the keeper's locked chest: the books too valuable to lend, a spell tome among them"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "SaintRoris",
+   "use": "temple",
+   "whose": "saint-roris",
+   "gives": [
+    {
+     "kind": "shrine-blessing",
+     "what": "a blessing: cures disease and gives Resist Disease for eight hours",
+     "seq": 19
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "SaintRorisReturn1",
+   "use": "temple",
+   "whose": "saint-roris",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a free bed: a pilgrim's bed, for anybody who has knelt at the shrine"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Restoration: on the vestry shelf",
+     "item": "Skyrim.esm:01B016"
+    }
+   ],
+   "beds": 8
+  },
+  {
+   "room": "SaltriceQueen",
+   "use": "ship",
+   "whose": "house-cardruhn",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the strongbox in the hold, a Master lock"
+    },
+    {
+     "kind": "combat-foes",
+     "what": "the fight in the hold"
+    }
+   ],
+   "errand": "two story lines end here",
+   "beds": 4
+  },
+  {
+   "room": "StoneMarket",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trader-jeweller",
+     "what": "Weighs-Twice buys ore, ingots and gems at the city's weight",
+     "seq": 50
+    }
+   ],
+   "errand": "one of the city weights has been filed, and he wants to know by whom",
+   "beds": 0
+  },
+  {
+   "room": "TearFactors",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "Tear wine and a good dinner",
+     "seq": 47
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "TearFactors_1",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a rented room: the best rented bed in the city",
+     "person": "Selvura Hlaren"
+    },
+    {
+     "kind": "treasure",
+     "what": "two traders' chests, Adept locks"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "ThornPalace",
+   "use": "hall",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "the steward Arvyn Telothri sells the key to the house on the west gallery (Canal25Return1)"
+    },
+    {
+     "kind": "treasure",
+     "what": "the good silver in the dining room, for a thief"
+    }
+   ],
+   "errand": "Nevena Xal-Tuun pays for the captives log from the wreck down the coast",
+   "beds": 5
+  },
+  {
+   "room": "TollClerk",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trader-bookseller",
+     "what": "paper, ink, blank contracts and copied books",
+     "seq": 51
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "TollClerkReturn1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Pickpocket: impounded from a cutpurse and filed under P",
+     "item": "Skyrim.esm:01AFBF"
+    },
+    {
+     "kind": "treasure",
+     "what": "forty years of tolls, and the interest Publius Voren took, in a locked chest"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "TwoLanterns",
+   "use": "hideout",
+   "whose": "chainbreakers",
+   "side": "front",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a free bed: for a friend of the Chainbreakers"
+    },
+    {
+     "kind": "trader-general",
+     "what": "rope, cord and wax",
+     "seq": 52
+    }
+   ],
+   "errand": "the way into the Chainbreakers' work in Thorn",
+   "beds": 7
+  },
+  {
+   "room": "TwoLanternsReturn1",
+   "use": "home",
+   "whose": "chainbreakers",
+   "side": "inner",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a free bed: behind the wall, once the player is trusted"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Sneak: read to the people who wait here",
+     "item": "Skyrim.esm:01B020"
+    }
+   ],
+   "beds": 6
+  },
+  {
+   "room": "Ulvarys",
+   "use": "store",
+   "whose": "house-ulvarys",
+   "gives": [
+    {
+     "kind": "gold-hoard",
+     "what": "the strongbox of 400 gold behind an Expert lock, two watchmen by night"
+    }
+   ],
+   "errand": "the roll of Owings is stolen from here by night",
+   "beds": 2
+  },
+  {
+   "room": "Vicecanons",
+   "use": "hall",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked chest of stolen goods: what the watch took from the player is here"
+    }
+   ],
+   "errand": "the captives log is handed in here",
+   "beds": 0
+  },
+  {
+   "room": "Vicecanons_1",
+   "use": "hall",
+   "whose": "vicecanons",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a skill book, Speech: a book of pleadings on the clerk's desk",
+     "item": "Skyrim.esm:01B00A"
+    }
+   ],
+   "errand": "the Threeth and Vaxeel field case is heard here",
+   "beds": 0
+  },
+  {
+   "room": "Votives",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "lamp oil, torches, candles, incense and offerings",
+     "seq": 53
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "WestForge",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "iron, steel and Dunmer chitin",
+     "seq": 2
+    },
+    {
+     "kind": "forge",
+     "what": "a forge to use, with its anvil",
+     "seq": 3
+    },
+    {
+     "kind": "grindstone",
+     "what": "a grindstone to use, by the light",
+     "seq": 5
+    },
+    {
+     "kind": "armour-workbench",
+     "what": "an armour bench to use, by the wall",
+     "seq": 6
+    }
+   ],
+   "errand": "he pays well for the Velothi bronze in the fallen tower at Balormaak",
+   "beds": 2
+  }
  ]
 }

@@ -1,31 +1,30 @@
-{"id": "ysan/032da78bbdf86ed7", "key": "ARGYsaGiantTrunk", "section": "Ysan", "pos": [220388.9, 135592.4, 120.4], "turn": 3.001966, "scale": 1, "what": "the giant, its trunk, neck and stump"}
-{"id": "ysan/7dea3f582bde6ab7", "key": "ARGYsaGiantLegs", "section": "Ysan", "pos": [220388.9, 135592.4, 120.4], "turn": 3.001966, "scale": 1, "what": "the giant, its legs, its lap and the stairs"}
-{"id": "ysan/a4d1f0c20fc8b52f", "key": "ARGYsaGiantArm", "section": "Ysan", "pos": [220388.9, 135592.4, 120.4], "turn": 3.001966, "scale": 1, "what": "the giant, its arm and hand"}
-{"id": "ysan/7abf65464dd8f865", "key": "ARGYsaGiantTail", "section": "Ysan", "pos": [220388.9, 135592.4, 120.4], "turn": 3.001966, "scale": 1, "what": "the giant, its tail"}
-{"id": "ysan/5d6f81b7d91b0583", "key": "ARGYsaSeatLid", "section": "Ysan", "pos": [220610.1, 136231.4, 144.2], "turn": 3.001966, "scale": 1, "what": "the lid of the shaft at the giant's seat"}
+{"id": "ysan/032da78bbdf86ed7", "key": "ARGYsaGiantTrunk", "section": "Ysan", "pos": [220038.9, 133667.4, 126.0], "turn": 3.001966, "scale": 1, "what": "the giant, its trunk, neck and stump"}
+{"id": "ysan/7dea3f582bde6ab7", "key": "ARGYsaGiantLegs", "section": "Ysan", "pos": [220038.9, 133667.4, 126.0], "turn": 3.001966, "scale": 1, "what": "the giant, its legs, its lap and the stairs"}
+{"id": "ysan/a4d1f0c20fc8b52f", "key": "ARGYsaGiantArm", "section": "Ysan", "pos": [220038.9, 133667.4, 126.0], "turn": 3.001966, "scale": 1, "what": "the giant, its arm and hand"}
+{"id": "ysan/7abf65464dd8f865", "key": "ARGYsaGiantTail", "section": "Ysan", "pos": [220038.9, 133667.4, 126.0], "turn": 3.001966, "scale": 1, "what": "the giant, its tail"}
+{"id": "ysan/5d6f81b7d91b0583", "key": "ARGYsaSeatLid", "section": "Ysan", "pos": [220260.1, 134306.4, 149.8], "turn": 3.001966, "scale": 1, "what": "the lid of the shaft at the giant's seat"}
 {"id": "ysan/9a2333fc1bcdd53a", "key": "ARGYsaHead", "section": "Ysan", "pos": [223643.9, 135508.4, 24.5], "turn": 1.710423, "scale": 1, "what": "the giant's head"}
 {"id": "ysan/11efd34cb54e93b4", "key": "ARGYsaHeadHall", "section": "Ysan", "pos": [223643.9, 135508.4, 24.5], "turn": 1.710423, "scale": 1, "what": "the hall in the giant's head"}
 {"id": "ysan/37cf23ae4f743514", "key": "ARGYsaTongue", "section": "Ysan", "pos": [223643.9, 135508.4, 24.5], "turn": 1.710423, "scale": 1, "what": "the giant's tongue, the way up into its mouth"}
-{"id": "ysan/3b9324924fccffa1", "key": "ARGYsaScaffold", "section": "Ysan", "pos": [220388.9, 135592.4, 120.4], "turn": 3.001966, "scale": 1, "what": "the scaffold and the ramp at the unfinished arm"}
+{"id": "ysan/3b9324924fccffa1", "key": "ARGYsaScaffold", "section": "Ysan", "pos": [220038.9, 133667.4, 126.0], "turn": 3.001966, "scale": 1, "what": "the scaffold and the ramp at the unfinished arm"}
 {"id": "ysan/34cb7d3324b75cdf", "key": "ARGYsaPileGreat", "section": "Ysan", "pos": [220283.9, 136887.4, 119.1], "turn": -1.570796, "scale": 1, "what": "north shore, west pile"}
 {"id": "ysan/1ece4060955f3e29", "key": "ARGYsaPileLow", "section": "Ysan", "pos": [221550.9, 136229.4, -11.5], "turn": 0, "scale": 1, "what": "north shore, east pile"}
-{"id": "ysan/912e962184d524c7", "key": "ARGYsaPileStair", "section": "Ysan", "pos": [221193.9, 133107.4, 165.6], "turn": -1.570796, "scale": 1, "what": "south shore, the pile with the stair"}
-{"id": "ysan/af3b8cc386d6e8bb", "key": "ARGYsaPileMiddle", "section": "Ysan", "pos": [220388.9, 132932.4, 120.5], "turn": -3.141593, "scale": 1, "what": "south shore, middle pile"}
-{"id": "ysan/7b07fd714a140016", "key": "ARGYsaPileSmall", "section": "Ysan", "pos": [221116.9, 132183.4, 130.1], "turn": 0, "scale": 1, "what": "south shore, the pile at the point"}
-{"id": "ysan/f97122d062af7d93", "key": "ARGYsaPileLow", "section": "Ysan", "pos": [219723.9, 132267.4, 33.6], "turn": 0, "scale": 1, "what": "south shore, west pile"}
-{"id": "ysan/04d515435f728783", "key": "ARGYsaTimbers", "section": "Ysan", "pos": [219023.9, 134927.4, 116.2], "turn": -1.2, "scale": 1, "what": "hewn timber for the scaffold"}
-{"id": "ysan/9e5587407054f424", "key": "ARGYsaLintel", "section": "Ysan", "pos": [222033.9, 134633.4, 39.2], "turn": -0.4, "scale": 1, "what": "a finished lintel on its sledge"}
+{"id": "ysan/2f147830d7ccd873", "key": "ARGYsaPileStair", "section": "Ysan", "pos": [219163.9, 136243.4, 108.2], "turn": -1.570796, "scale": 1, "what": "north shore, the pile with the stair"}
+{"id": "ysan/61cc3139fa7e4a7f", "key": "ARGYsaPileMiddle", "section": "Ysan", "pos": [220178.9, 136173.4, 140.5], "turn": -3.141593, "scale": 1, "what": "north shore, middle pile"}
+{"id": "ysan/641e3d5c321fb318", "key": "ARGYsaPileSmall", "section": "Ysan", "pos": [219198.9, 137083.4, 108.2], "turn": 0, "scale": 1, "what": "north shore, the last pile"}
+{"id": "ysan/04d515435f728783", "key": "ARGYsaTimbers", "section": "Ysan", "pos": [218638.9, 134927.4, 116.2], "turn": -1.2, "scale": 1, "what": "hewn timber for the scaffold"}
+{"id": "ysan/9e5587407054f424", "key": "ARGYsaLintel", "section": "Ysan", "pos": [221753.9, 135165.4, 163.7], "turn": -0.4, "scale": 1, "what": "a finished lintel on its sledge"}
 {"id": "ysan/ed6a3f9e7a83f101", "key": "ARGYsaHearth", "section": "Ysan", "pos": [222418.9, 134941.4, 135.6], "turn": 0, "scale": 1, "what": "the landing's cook fire"}
-{"id": "ysan/9f42725a2aab868b", "key": "ARGYsaBanker", "section": "Ysan", "pos": [219568.1, 135095.3, 131.5], "turn": -0.25, "scale": 1, "what": "the mason's bench"}
-{"id": "ysan/801c748d35e10319", "key": "ARGYsaOddA", "section": "Ysan", "pos": [219384.9, 135493.7, 118.7], "turn": -1.2, "scale": 1, "what": "the next stones for the arm"}
-{"id": "ysan/fb796b567ce2d09e", "key": "ARGYsaOddA", "section": "Ysan", "pos": [221613.9, 133765.4, 163.2], "turn": -1.9, "scale": 1, "what": "blocks set down by the water"}
-{"id": "ysan/8b5084e90da62e9f", "key": "ARGYsaOddB", "section": "Ysan", "pos": [221158.9, 135935.4, 177.5], "turn": -0.5, "scale": 1, "what": "blocks set down behind the hand"}
-{"id": "ysan/d69d881bf61b1de2", "key": "ARGYsaOddB", "section": "Ysan", "pos": [219863.9, 133625.4, 135.2], "turn": -0.2, "scale": 1, "what": "blocks set down where the road comes in"}
+{"id": "ysan/9f42725a2aab868b", "key": "ARGYsaBanker", "section": "Ysan", "pos": [219016.0, 133099.5, 106.5], "turn": 1.2, "scale": 1, "what": "the mason's bench"}
+{"id": "ysan/801c748d35e10319", "key": "ARGYsaOddA", "section": "Ysan", "pos": [219034.9, 133568.7, 108.2], "turn": -1.2, "scale": 1, "what": "the next stones for the arm"}
+{"id": "ysan/fb796b567ce2d09e", "key": "ARGYsaOddA", "section": "Ysan", "pos": [221613.9, 133765.4, 156.2], "turn": -1.9, "scale": 1, "what": "blocks set down by the water"}
+{"id": "ysan/26edc32bb3996484", "key": "ARGYsaOddB", "section": "Ysan", "pos": [220640.9, 135809.4, 178.6], "turn": -0.5, "scale": 1, "what": "blocks set down before the piles"}
+{"id": "ysan/d69d881bf61b1de2", "key": "ARGYsaOddB", "section": "Ysan", "pos": [218323.9, 135795.4, 116.2], "turn": -0.2, "scale": 1, "what": "blocks set down where the road comes in"}
 {"id": "ysan/018bf54c38d3db16", "key": "ARGYsaOddB", "section": "Ysan", "pos": [222838.9, 134731.4, 103.3], "turn": -0.1, "scale": 1, "what": "blocks set down on the way to the jetty"}
 {"id": "ysan/7450636dcb785b6d", "key": "ARGYsaKiln", "section": "Ysan", "pos": [222670.9, 135767.4, 106.8], "turn": 0, "scale": 1, "what": "the lime kiln"}
 {"id": "ysan/96af697b8a5466ca", "key": "ARGYsaLime", "section": "Ysan", "pos": [222936.9, 135550.4, 124.2], "turn": -0.4, "scale": 1, "what": "baskets of lime by the draw mouth"}
 {"id": "ysan/2da7dd30fea463c7", "key": "ARGYsaShed", "section": "Ysan", "pos": [222096.9, 135949.4, 122.4], "turn": 0, "scale": 1, "what": "the loading shed"}
-{"id": "ysan/c20cd85945ea67cc", "key": "ARGYsaPlatform", "section": "Ysan", "pos": [219716.9, 132967.4, 109.8], "turn": -3.141593, "scale": 1, "what": "the buyer's platform"}
+{"id": "ysan/c20cd85945ea67cc", "key": "ARGYsaPlatform", "section": "Ysan", "pos": [218393.9, 136649.4, 118.3], "turn": -1.570796, "scale": 1, "what": "the buyer's platform"}
 {"id": "ysan/af287e2aaf16c530", "key": "ARGYsaPlatform", "section": "Ysan", "pos": [220962.9, 136635.4, 124.7], "turn": 0, "scale": 1, "what": "the lime-burner's platform"}
 {"id": "ysan/af16df8d15817309", "key": "ARGYsaJettyRoot", "section": "Ysan", "pos": [224063.9, 135018.4, 0.0], "turn": 0, "scale": 1, "what": "jetty, its shore end"}
 {"id": "ysan/99e9abb9d6be4d94", "key": "ARGYsaJettySteps", "section": "Ysan", "pos": [224763.9, 135018.4, 0.0], "turn": 0, "scale": 1, "what": "jetty, the water steps"}

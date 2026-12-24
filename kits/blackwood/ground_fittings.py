@@ -38,14 +38,14 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
     compact=getattr(f,"profile","source")=="game"
     outline=[]
     if round_plan:
-        n=16 if f.lod else 100
+        n=16 if f.lod or f.lean else 100
         for j in range(n):
             u,v=cos(tau*j/n),sin(tau*j/n)
             outline.append((u,v))
     else:
         corners=[(-1,-1),(1,-1),(1,1),(-1,1)]
         for (u,v),(x,y) in zip(corners,corners[1:]+corners[:1]):
-            n=3 if f.lod else ceil(hypot(a*(x-u),b*(y-v))/.018)
+            n=3 if f.lod or f.lean else ceil(hypot(a*(x-u),b*(y-v))/.018)
             outline.extend((u+(x-u)*i/n,v+(y-v)*i/n) for i in range(n))
     r=f.r
     phase=r.random()*tau
@@ -107,6 +107,7 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
             point(bank(.56),.007+.001*sin(9*t+phase)),
             point(toe,-.0065),point(toe,-.069)],
             ('basalt','worn',face,face,'basalt','wet','basalt','basalt','earth')))
+        if f.lean:bands[-1]=([bands[-1][0][j] for j in (0,4,7,8)],('worn' if seam else 'basalt',face,'basalt'));continue
         if compact:
             # Select stations after creating the full outline. Retain the
             # same crossfall, silt fans and broken joints as the master.
@@ -185,7 +186,7 @@ def _casting(f,m,section,n):
     # less than 1 mm chord recession, even at maximum diameter.
     if getattr(f,"profile","source")=="game" and not f.lod:
         from polish import turned
-        return turned(f,m,0,0,section,16 if n<=12 else 40,0)
+        return turned(f,m,0,0,section,(9 if n<=12 else 16) if f.lean else 16 if n<=12 else 40,0)
     f.turn(m,0,0,section,n)
 
 def _pan(f,rad,stone):

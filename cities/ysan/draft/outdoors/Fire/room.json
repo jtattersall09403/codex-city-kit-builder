@@ -5,29 +5,29 @@
  "world": [
   224378.9,
   134717.4,
-  183.0
+  138.4
  ],
  "turn": 0,
  "operator": "everyone at Ysan",
  "arrival": [
-  -46.0,
-  2.6,
+  -27.8,
+  -0.4,
   0.0,
   0.0
  ],
  "doors": [
   {
-   "slot": "the street",
+   "slot": "the shore",
    "kind": "way in",
    "position": [
-    -46.0,
-    2.6,
+    -27.8,
+    -0.4,
     0.0,
     0.0
    ],
    "arrival": [
-    -46.0,
-    2.6,
+    -27.8,
+    -0.4,
     0.0,
     0.0
    ]
@@ -36,13 +36,14 @@
  "checks": {},
  "views": {},
  "lights": [],
+ "fires": [],
  "reserves": [
   {
    "role": "hearth",
    "id": "fire",
    "position": [
-    -46.2,
-    6.2,
+    -28.0,
+    3.2,
     0.0,
     0.0
    ],
@@ -58,23 +59,30 @@
   {
    "zone": "A",
    "lo": [
-    -49.6,
-    2.2,
+    -31.6,
+    -1.0,
     0.0
    ],
    "hi": [
-    -43.0,
-    10.4,
+    -24.4,
+    7.4,
     4.0
    ],
-   "floor": 52.0,
-   "headroom": 4.0
+   "floor": 60.5,
+   "headroom": 3.0
   }
  ],
  "uses": [],
  "serves": [],
  "walls": [],
- "people": [],
+ "people": [
+  {
+   "who": "everyone at Ysan",
+   "at": "seat-1",
+   "side": "front",
+   "does": "eat, four at a time"
+  }
+ ],
  "built": {
   "by": "Argonian"
  }

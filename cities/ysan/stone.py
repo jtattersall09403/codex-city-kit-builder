@@ -39,20 +39,28 @@ def hide(zone, R=2.55):
     return uv
 
 
+def tail_line(n=6):
+    """The tail's middle line, rounded, so that the hide runs on round a bend and is never drawn out into stripes."""
+    Q = np.array(giant.TAIL)[:, :3]
+    Q = np.vstack([2*Q[0]-Q[1], Q, 2*Q[-1]-Q[-2]])
+    t = np.arange(n)[:, None]/n
+    P = [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3) for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:])]
+    return np.vstack([*P, Q[-2]])
+
+
 def tail_uv(P, N):
-    pts = np.array(giant.TAIL)[:, :3]
-    best, run, out = np.full(len(P), 1e9), 0., np.zeros((len(P), 2))
-    for a, b in zip(pts, pts[1:]):
-        L = np.linalg.norm(b-a)
-        f = (b-a)/L
-        t = np.clip((P-a) @ f, 0, L)
-        d = np.linalg.norm(P-a-t[:, None]*f, axis=1)
-        s = form.unit(np.cross(f, [0, 0, 1.]))
-        w = d < best
-        best[w] = d[w]
-        out[w] = np.stack([np.arctan2((P-a) @ s, P[:, 2]-a[2]*.6)*1.4/4, -(run+t)/4], 1)[w]
-        run += L
-    return out
+    pts = tail_line()
+    f = form.unit(np.gradient(pts, axis=0))
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    d = np.linalg.norm(P[:, None]-pts[None], axis=2)
+    w = 1/(d+.02)**6       # shared among the nearest points of the line
+    w /= w.sum(1, keepdims=True)
+    along = ((run+((P[:, None]-pts[None])*f).sum(2).clip(-1., 1.))*w).sum(1)
+    c, g = w @ pts, form.unit(w @ f)
+    s = form.unit(np.cross(g, [0, 0, 1.]))
+    a = np.arctan2(((P-c)*s).sum(1), P[:, 2]-c[:, 2]*.6)
+    a = a[0]+(a-a[0]+math.pi) % math.tau-math.pi       # one stone never straddles the seam
+    return np.stack([a*1.4/4*1.6, -along/4], 1)
 
 
 def part(c):
@@ -150,7 +158,9 @@ def giant_pieces(faces=3000):
     hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6)
     form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
     form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1500, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
-    B = form.skin(lambda P: giant.mass(P)+.34, (-26, -14, -1.4), (19.5, 19, 22.6), .4, 1500)
+    # the dark skin behind the joints lies close under the stones, or the sky shows past their edges; the hand's own is finer, for the fingers
+    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, 2700),
+                        form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 1100)])
     for name, on in (("GiantTrunk", lambda c: (c[:, 1] < 2.0) & (abs(c[:, 0]) < 10.5) & (c[:, 2] > 4)), ("GiantArm", lambda c: c[:, 0] < -9.2)):
         T = B[on(B.mean(1))]
         out[name].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
@@ -197,7 +207,7 @@ def head_piece(faces=1900):
     S.to = M
 
     def paint(k, site, c, n, ch):
-        S.to = I if head.hall(c[None])[0] < .25 else M
+        S.to = I if min(head.hall(c[None])[0], head.climb(c[None])[0]) < .25 else M
         q = head_paint(k, site, c, n, ch)
         if S.to is I:       # dry, handled stone, a shade paler
             q["mat"], q["col"], q["uv"] = SEA if q["mat"] == SCALE else q["mat"], np.minimum(q["col"]*(1.25 if q["mat"] != SCALE else 1.7), 1), None
@@ -205,6 +215,12 @@ def head_piece(faces=1900):
     form.built(S, head.whole, (-6, -9.2, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
                drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6))
     B = form.skin(lambda P: head.whole(P)+.24, (-6, -9.2, -1), (6, 10.2, 9.6), .2, 700)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
+    B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    lip = lambda P: np.maximum(head.whole(P)+.075, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
+    B = form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 420)
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     R = np.random.default_rng(3)
     for a, b, w in head.fangs():
@@ -224,6 +240,9 @@ def head_piece(faces=1900):
                 if np.cross(q[1]-q[0], q[2]-q[0]) @ sum(nn) < 0:
                     q, nn = q[::-1], nn[::-1]
                 M.quad(STONE, *q, [((i+(e in (0, 3)))*.05+.1, v0 if e < 2 else v1) for e in range(4)], np.array([col*k0, col*k0, col*k1, col*k1]))
+        top = [A[0], A[2], A[1], A[0], A[3], A[2], A[0], A[4], A[3]]       # its root is closed
+        up = np.cross(top[1]-top[0], top[2]-top[0]) @ f < 0
+        M.tris(STONE, top if up else top[::-1], np.zeros((9, 2))+.3, col*.5)
         M.tris(STONE, [C[0], C[1], C[2], C[0], C[2], C[3], C[0], C[3], C[4]] if f[2] > 0 else [C[2], C[1], C[0], C[3], C[2], C[0], C[4], C[3], C[0]], np.zeros((9, 2))+.3, col)
     lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47))
     head_solids(M, I)

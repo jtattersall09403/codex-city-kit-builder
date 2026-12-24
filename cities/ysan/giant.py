@@ -9,6 +9,7 @@ import numpy as np
 
 import form
 from form import ball, both, box, less, limb, soft
+from stock import SEA
 
 SHO = np.array([7.3, -3.0, 16.9])       # a shoulder's middle (x mirrored)
 HIP, KNEE, FOOT = np.array([5.3, -.6, 4.3]), np.array([6.6, 9.8, 11.7]), np.array([6.5, 11.4, 1.2])
@@ -291,6 +292,15 @@ def lid(M, R, block, tone):
 
 
 LID = (-4.4, -8.6, .34)
+SHELF = (1.25, -1.05, HOLE[2]+.42)       # where the small find lies
+VIEW = (.1, -2.7, HOLE[2])
+
+
+def bed(x, y):
+    """How high the giant's stone stands here."""
+    z = np.arange(NECK+.1, 12, -.02)
+    on = whole(np.stack([np.full(len(z), float(x)), np.full(len(z), float(y)), z], 1)) < 0
+    return float(z[on.argmax()]) if on.any() else 0.
 
 
 def toothing(M, R, block, tone):
@@ -306,11 +316,20 @@ def toothing(M, R, block, tone):
             block(M, (-.655, -.635, -(L+.9)/2), (.655, .635, (L+.9)/2), R, tone(R, .8, 1.), turn=(np.stack([s, q, f], 1), c), show="nsewt" if f @ np.array([0, 0, 1]) > 9 else "nsewtb")
     x, y, _z, w, e = HOLE
     for cx, cy, h, sx, sy in ((2.5, -4.9, .95, 1.1, 1.2), (1.2, -4.95, .95, 1.35, 1.1), (2.55, -3.6, .95, 1.05, 1.3), (-1.5, -4.9, .95, 1.3, 1.1), (2.5, -4.6, 1.8, 1.1, 1.3), (1.0, .2, .95, 1.4, .9), (2.5, .1, .95, 1.1, 1.1)):
-        z = NECK if h < 1 else NECK+.95
+        F = [bed(cx+i*sx*.4, cy+j*sy*.4) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+        if max(F)-min(F) > .3 and h < 1:       # nothing level to stand on: no stone there
+            continue
+        z = min(F) if h < 1 else NECK+.95
         block(M, (cx-sx/2, cy-sy/2, z-.03), (cx+sx/2, cy+sy/2, z+.92), R, tone(R, .82, 1.))
         M.solid((cx, cy, z+.45), (sx, sy, .92))
     for i in range(3):       # down into the neck, and its hidden shelf under the rim
-        block(M, (-1.95, -3.1+0*i, _z-.1), (-1.95+.42*(3-i), -1.8, _z+.40*(i+1) if False else _z+.31*(i+1)), R, tone(R, .7, .9), show="nset")
+        block(M, (-1.95, -3.1, _z-.1), (-1.95+.42*(3-i), -1.8, _z+.31*(i+1)), R, tone(R, .7, .9), show="nset")
         M.solid((-1.95+.21*(3-i), -2.45, _z+.155*(i+1)), (.42*(3-i), 1.3, .31*(i+1)))
+    for (ax, ay), (bx, by) in (((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1), (-1, -1))):       # behind the joints of the rim, so that no crack shows the sky
+        p, q = [np.array([x+i*(w/2+.16), y+j*(e/2+.16), 0]) for i, j in ((ax, ay), (bx, by))]
+        for m, n in ((p, q), (q, p)):
+            tops = [min(bed(*(k[:2]+(x-k[0], y-k[1])/np.hypot(x-k[0], y-k[1])*-.1)), NECK)-.25 for k in (m, n)]
+            M.quad(SEA, m+(0, 0, _z-.3), n+(0, 0, _z-.3), n+(0, 0, max(tops[1], _z)), m+(0, 0, max(tops[0], _z)), None, .3)
+    M.quad(SEA, (x-w/2-.3, y-e/2-.3, _z-.09), (x+w/2+.3, y-e/2-.3, _z-.09), (x+w/2+.3, y+e/2+.3, _z-.09), (x-w/2-.3, y+e/2+.3, _z-.09), None, .3)
     M.quad("TsoIn_rubble", (x-w/2, y-e/2, _z+.004), (x+w/2, y-e/2, _z+.004), (x+w/2, y+e/2, _z+.004), (x-w/2, y+e/2, _z+.004), None, .5)
     block(M, (.6, y+e/2-.62, _z), (x+w/2+.02, y+e/2+.02, _z+.42), R, tone(R, .7, .85), show="wst")
