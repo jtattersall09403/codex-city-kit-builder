@@ -14,7 +14,7 @@ import cave  # noqa: E402
 R = afloat.RAFT
 VIEWS = dict(foot=((-31.5, 0., 2.2), (-3., 3., 1.4), 24), far=((25.5, -4.6, 1.), (-3, 3.5, 3.), 22), house=((-9.6, .2, 1.5), (-1.6, 3.6, 1.7), 24), porch=((-4.7, 5.6, 2.05), (-1.2, 2.6, 1.5), 20),
              room=((-1.9, 4.3, 2.0), (2.3, 2.6, 1.3), 15), room2=((2.1, 2.2, 2.05), (-2.6, 4.4, 1.3), 15), leaves=((-26.5, 1.8, 1.9), (-12., 5.4, .1), 24), beach=((-19., -1., 1.4), (-31, 0., 1.8), 20),
-             throat=((-31., -.1, 2.2), (-38, .4, 2.0), 16), roof=((-20, -8., .8), (2., 4., 9.5), 16), plan=((-2, 0, 70), (-2, 0.01, 0), 26))
+             throat=((-31., -.1, 2.2), (-38, .4, 2.0), 16), moss=((5.2, 15.6, 1.75), (1.6, 10.2, 1.45), 22), behind=((9.5, 14.5, 1.0), (0., 7., 1.6), 24), roof=((-20, -8., .8), (2., 4., 9.5), 16), plan=((-2, 0, 70), (-2, 0.01, 0), 26))
 # x, y, z, power, colour, radius of the lamp: written to the room as its lights
 LIGHTS = [dict(id="window", at=(R[0]+afloat.LAMP[0], R[1]+afloat.LAMP[1], afloat.LAMP[2]), watts=95., colour=(1., .60, .28), radius=11., strength=1.5, shadow=True, fixture="the lantern in the window"),
           dict(id="stove", at=(R[0]+2.7, R[1]-1.05, 1.05), watts=22., colour=(1., .45, .20), radius=4., strength=1.0, shadow=False, fixture="the stove's fire"),

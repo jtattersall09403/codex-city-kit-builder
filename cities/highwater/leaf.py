@@ -78,7 +78,8 @@ class Leaf:
         h = np.full(np.shape(d), RIM)
         for at, w, *left in [(*o, 0.) for o in self.open]+list(self.low):
             half = math.degrees(w/2/self.r)
-            k = np.clip((half+4.5-np.abs((d-at+180) % 360-180))/3.4, 0, 1)
+            k = np.clip((half+10.5-np.abs((d-at+180) % 360-180))/9.4, 0, 1)            # it comes down to a way in a long slope, worn by hands
+            k = k**.8*(1.2-.2*k)
             h = np.minimum(h, RIM+(left[0]-RIM)*k)
         return h
 
@@ -203,8 +204,8 @@ class Leaf:
         c = c*(1+np.array([.18, .05, -.12])*np.clip((f-.72)/.28, 0, 1)[..., None])
         if self.pond:
             X, Y, r = self.pond
-            k = np.clip((r*1.15-np.hypot(x-X, y-Y))/(.5*r), 0, 1)[..., None]
-            c = c*(1-k*np.array([.50, .38, .52]))
+            k = np.clip((r*1.36-np.hypot(x-X, (y-Y)*1.15))/(.34*r), 0, 1)[..., None]          # wet a pace out from the water, and dark where it stands
+            c = c*(1-k*np.array([.60, .50, .60]))
         q = .5+.5*np.sin(x*.83+self.notch)*np.cos(y*.71-self.r)+.22*np.sin(x*2.3+y*1.9+self.notch)+.10*np.sin(x*5.1-y*4.3)
         c = c*(1+np.array([.42, .12, -.18])*np.clip((q-.62)/.4, 0, 1)[..., None])
         k = np.clip((q+1.25*np.clip(f-.66, 0, 1)-1.02)/.13, 0, 1)[..., None]
@@ -269,9 +270,16 @@ class Leaf:
                 uv = np.stack([g(ua, out[:-1, :-1]), g(ua, out[1:, :-1]), g(ub, out[1:, 1:]), g(ub, out[:-1, 1:])], 2)
                 for i, mat in enumerate((LEAF, LEAF2)):
                     self.faces(M, mat, Q, N, uv, c, on & (C[:, 0] == i), cut=cut)
-        for h in H:                              # the cut edge of what is gone, thin and brown
+        for h in H:                              # the cut edge of what is gone, thin and brown; round it the skin has dried and curled up in a torn lip
             p, xy = h[0], self.hem(h)
             z = self.deck(xy)
+            g_ = rand(f"hem {self.name} {p[0]:.2f}")
+            away = unit(xy-p)
+            w = np.array([g_.uniform(.45, 1.5) for _ in xy])[:, None]
+            curl = [np.concatenate([xy+away*o_*(w if o_ > 0 else 1), (self.deck(xy+away*o_)+q_*np.minimum(w[:, 0], 1.2))[:, None]], 1) for o_, q_ in ((.15, .004), (.075, .050), (.0, .075), (-.035, .035), (-.02, -.02))]
+            curl = np.array([np.concatenate([r_, r_[:1]]) for r_ in curl])
+            t_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curl[0], axis=0), axis=1))]/3
+            M.grid(HORN, curl, np.stack(np.broadcast_arrays(t_[None], HORNS.v("lip", [.05, .3, .55, .75, .95])[:, None]), -1), np.array([[.62, .66, .40], [.66, .56, .38], [.72, .54, .38], [.42, .32, .25], [.25, .18, .14]])[:, None]*np.ones((5, len(t_), 3)), True, flip=np.cross(curl[1, 1]-curl[0, 1], curl[0, 2]-curl[0, 1])[2] > 0)
             A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
             v = HORNS.v("lip", [.1, .8])
             for a in range(22):
@@ -283,8 +291,43 @@ class Leaf:
         self.crowns(M)
         self.ribs(M)
         self.rim(M)
+        self.litter(M)
         self.solids(M)
         return M
+
+    def litter(self, M):
+        """What lies on a leaf that nobody sweeps: dead scraps of leaf, dry and curled, blown up against the rim; and on the rain a skin of small round weed at its shore."""
+        R = rand(f"highwater litter {self.name}")
+        at = []
+        for _ in range(60):
+            if len(at) == 6:
+                break
+            a, f = R.uniform(0, math.tau), 1-abs(R.gauss(0, .16))-.07
+            p = self.radius(np.array(a))*f*np.array([math.cos(a), math.sin(a)])
+            d = math.degrees(a)
+            if any(abs((d-o[0]+180) % 360-180) < 17 for o in self.open) or (self.pond and math.hypot(p[0]-self.pond[0], p[1]-self.pond[1]) < self.pond[2]*1.4) or any(self.bite(h, p) < 2 for h in self.holes()):
+                continue
+            at.append(p)
+        for p in at:
+            l, w, t, roll = R.uniform(.28, .62), R.uniform(.12, .26), R.uniform(0, 6.28), R.uniform(.5, 1.5)
+            e, s = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
+            c = np.array([*p, float(self.deck(p))+.03])
+            q = [[c+e*l*u+s*w*k*v*math.cos(roll*abs(v)*.6)+np.array([0, 0, .02+w*k*abs(v)*math.sin(roll*abs(v))+.05*u*u*roll]) for v in (-1, 0, 1)] for u, k in ((-1, .3), (-.4, 1.), (.45, .85), (1., .08))]
+            q, o = np.array(q), R.random()
+            uv = np.array([[(o+.18*v, o*.7+.20*u) for v in range(3)] for u in range(4)])
+            tone = np.array([1.0, .60, .34])*R.uniform(.42, .85)
+            for down in (False, True):
+                M.grid(LEAF, q-(0, 0, .012 if down else 0), uv, np.clip(tone*(.6 if down else 1.)*np.ones((4, 3, 3)), 0, 1), True, flip=(np.cross(q[1, 1]-q[0, 1], q[0, 2]-q[0, 1])[2] > 0) != down)
+        if self.pond:
+            x, y, r = self.pond
+            z = float(self.deck(np.array([x, y])))*0-.041
+            for _ in range(5):                       # rafts of it, each pushed by the wind against the shore
+                a = R.uniform(0, 6.28)
+                for _ in range(9):
+                    b, d = a+R.gauss(0, .16), r*(1.10-abs(R.gauss(0, .13)))
+                    u, v, k, t = x+d*math.cos(b), y+d*math.sin(b)/1.15, R.uniform(.035, .10), R.uniform(0, 6)
+                    ring = [(u+k*math.cos(t+i*math.tau/6), v+k*math.sin(t+i*math.tau/6), z+.004*R.random()) for i in range(6)]
+                    M.poly(LEAF, ring, None, np.array([.80, 1., .55])*R.uniform(.6, 1.))
 
     def tree(self):
         """The ribs, one tree for both sides of the leaf: (rank, share across, share outward) for each branch, from where it leaves its parent."""
@@ -369,7 +412,7 @@ class Leaf:
                     P = np.concatenate([P[:-1], [e-o*.10, e+o*.035+(0, 0, .10), e+o*.075+(0, 0, up*.55), e+o*.10+(0, 0, up)]])
                     w, d, swell = np.r_[w[:-1], w[-1], .040, .030, .010], np.r_[d[:-1], .105, .085, .055, .012], None
             self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5 if rank < 2 else 3, cap=True)
-        for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 4, 1)):       # the ties across: none straight, none at one distance from the stalk
+        for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 8, 3)):       # the ties across: none straight, none at one distance from the stalk
             S = np.arange(first, FINE-first+1, step)
             at = f0+np.array([R.uniform(-.035, .035) for _ in S])
             for i in range(len(S)-1):
@@ -385,7 +428,7 @@ class Leaf:
         rim = self.xy(s, np.ones(n+1))
         F = np.linspace(1, APEX, m+1)[1:]
         end, start = self.xy(np.ones(m), F), self.xy(np.zeros(m-1), F[:-1][::-1])
-        low = np.interp(F, [APEX, 1.], [.38, .97])
+        low = np.interp(F, [APEX, APEX+.35*(1-APEX), 1.], [.05, .30, .97])       # it dies away where the notch stops
         return np.concatenate([rim, end, start]), np.concatenate([self.height(self.angle(s, 1.)), RIM*low, RIM*low[:-1][::-1]])
 
     def rim(self, M):
@@ -437,10 +480,10 @@ class Leaf:
                 room[a] = .40*np.linalg.norm(P[b_]-P[a], axis=1).min()
         room[top] = .02
         # the section, a line walked up from the floor by its slope: outward at first, then up, then over
-        K = 9
+        K = 8
         t = np.linspace(0, 1, K)
         foot = np.minimum(.30, .30*np.clip(h*2.2, .15, 1))
-        u = np.array([0, .08, .20, .36, .54, .68, .81, .91, 1.])
+        u = np.array([0, .10, .24, .42, .60, .76, .89, 1.])
         turn = np.interp(u, [0, .06, .21, .32, 1], [1.42, 1.15, .42, .0, .0])[:, None]+lean[None]*np.interp(u, [.2, .5, 1], [0, 1, 1.4])[:, None]
         turn = turn+curl[None]*math.pi*np.clip((u[:, None]-.46)/.54, 0, 1)**1.5
         step = np.diff(u)[:, None]*(h*1.16+foot*.45)[None]
@@ -450,12 +493,12 @@ class Leaf:
         X = np.clip(X, -room*.9-foot*on, room)
         X = np.where(on, X, np.clip(X, -.10, room))
         nx, ny = np.cos(turn), -np.sin(turn)                                 # to its outer side
-        th = np.interp(u, [0, .2, .5, .85, 1.], [.10, .085, .060, .034, .040])[:, None]*thick[None]*np.where(on, 1, .6)
+        th = np.interp(u, [0, .2, .5, .85, 1.], [.10, .092, .080, .068, .074])[:, None]*thick[None]*np.where(on, 1, .6)
         th = np.minimum(th, room*.55)
         z0 = self.deck(P)
         at = lambda x, y: np.concatenate([P+out*np.asarray(x)[:, None], (z0+y)[:, None]], -1)
         I = np.array([at(X[k], Y[k]) for k in range(K)])
-        O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (8, 7, 5, 3)]
+        O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (7, 5, 3)]
         O = np.array([*O, at(np.where(on, .025, .004), -THIN-.010+0*h), at(np.where(on, -.14, -.03), 0*h-THIN-.014)])
         lip = np.array([I[-1], at((X[-1]+nx[-1]*th[-1]*.5)+np.sin(turn[-1])*th[-1]*.55, (Y[-1]+ny[-1]*th[-1]*.5)+np.cos(turn[-1])*th[-1]*.55), O[0]])
         close = lambda Q: np.concatenate([Q, Q[:, :1]], 1)
@@ -661,11 +704,11 @@ def shells(M, P, q, R):
         t = unit(np.array([np.interp(z, P[:, 2], D[:, k]) for k in range(3)]))
         o = np.array([math.cos(a), math.sin(a), 0])
         return unit(o-t*(t @ o))
-    for i in range(8):
+    for i in range(6):
         spots.append((i*2.7+R.uniform(-.5, .5), STOOD-abs(R.gauss(0, .55))-.10))
     for a0, z1 in spots:
-        for _ in range(R.randrange(5, 11)):
-            z, a = min(z1+R.gauss(0, .15), STOOD-.05), a0+R.gauss(0, .30)
+        for _ in range(R.randrange(9, 17)):
+            z, a = min(z1+R.gauss(0, .105), STOOD-.05), a0+R.gauss(0, .17)
             if z < z0:
                 continue
             c = np.array([np.interp(z, P[:, 2], P[:, k]) for k in range(3)])
@@ -674,7 +717,7 @@ def shells(M, P, q, R):
             if c[2]+o[2]*r > STOOD:
                 continue
             s = unit(np.cross((0, 0, 1.), o))
-            L, t = R.uniform(.065, .125), R.uniform(-1.1, 1.1)
+            L, t = R.uniform(.05, .12), R.uniform(-1.1, 1.1)
             u, w = np.array([0, 0, 1.])*math.cos(t)+s*math.sin(t), s*math.cos(t)-np.array([0, 0, 1.])*math.sin(t)
             u = unit(u-o*(u @ o))
             b = c+o*(r*1.055)
@@ -699,7 +742,7 @@ def shells(M, P, q, R):
         M.grid(MOSS, np.array(rows), np.stack(np.broadcast_arrays(u0+.242*np.array([0, .5, 1.])[None], v0-.488*np.linspace(0, 1, 4)[:, None]), -1), np.array([.66, .56, .36])*R.uniform(.7, 1.), True)
 
 
-def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
+def stalk(name, points, r=.40, n=30, wet=0., kink=None, lid=None, ground=None):
     """points: from the mud to the under side of the leaf. The last is where the ribs begin. wet: the height the pool has stained. Its roots spread from its foot and go down into the mud."""
     M, R = mesh.Mesh(), rand("highwater stalk "+name)
     P = curve(points, n)
@@ -721,7 +764,7 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
     c = np.clip(c*(1-k*np.array([.45, .38, .48])), 0, 1)
     ring = np.exp(-((P[:, 2]-STOOD)/.10)**2)[:, None]+.6*np.exp(-((P[:, 2]-STOOD+.55)/.08)**2)[:, None]
     c = np.clip(c*np.where(P[:, 2:] < STOOD, .70, 1.)*(1+.55*ring), 0, 1)          # where the lake stood for a year on its way down: paler lines, darker under them
-    stem(M, P, q, R, 18, c, None if lid is None else (P[-1], np.asarray(lid, float)), foot=.34, crown=.30)
+    stem(M, P, q, R, 16, c, None if lid is None else (P[-1], np.asarray(lid, float)), foot=.34, crown=.30)
     g = P[0, 2]+.45 if ground is None else ground                   # the mud's own height at its foot
     a0, m = R.uniform(0, 6.28), R.randrange(8, 11)
     for i in range(m):
@@ -732,9 +775,9 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
         b = P[0]*(1, 1, 0)
         high = R.uniform(1.7, 3.0)*r+max(-g, 0)                                 # it leaves the stalk's own side, wherever that leans
         o = np.array([np.interp(g+high, P[:n//3, 2], P[:n//3, k]) for k in range(3)])
-        way = curve([o+e*r*.55, (o*.7+b*.3+e*r*1.35+s_*.10)*(1, 1, 0)+(0, 0, g+high*.60), b+e*r*2.5+s_*.30+(0, 0, g+high*.24), b+e*long*.60+s_*.9+(0, 0, g+r*.14), b+e*long+s_*2.1+(0, 0, g-.30)], 9)
-        w = r*R.uniform(.36, .56)*np.linspace(1., .20, 9)*np.array([.9+.2*R.random() for _ in range(9)])
-        stem(M, way, w, R, 7, np.clip(np.array([.72, .66, .58])*np.linspace(1., .62, 9)[:, None], 0, 1), flutes=3)
+        way = curve([o+e*r*.55, (o*.7+b*.3+e*r*1.35+s_*.10)*(1, 1, 0)+(0, 0, g+high*.60), b+e*r*2.5+s_*.30+(0, 0, g+high*.24), b+e*long*.60+s_*.9+(0, 0, g+r*.14), b+e*long+s_*2.1+(0, 0, g-.30)], 8)
+        w = r*R.uniform(.36, .56)*np.linspace(1., .20, 8)*np.array([.9+.2*R.random() for _ in range(8)])
+        stem(M, way, w, R, 7, np.clip(np.array([.72, .66, .58])*np.linspace(1., .62, 8)[:, None], 0, 1), flutes=3)
     shells(M, P, q, R)
     A = np.arange(8)*math.pi/4
     k = [0, *range(4, n-2, 4), n-1]

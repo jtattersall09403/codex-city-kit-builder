@@ -27,7 +27,7 @@ def bank(x, y):
     a = np.degrees(np.arctan2(y, x))
     k = np.clip(1-np.abs((a-LAND+180) % 360-180)/30, 0, 1)
     k = k*k*(3-2*k)
-    return -.95*k*np.clip((np.hypot(x, y)-5.6)/5., 0, 1.1)
+    return -.84*k*np.clip((np.hypot(x, y)-5.6)/5., 0, 1.1)
 
 
 SHAPE = {
@@ -86,8 +86,31 @@ def stalks(ground):
         up = lean(n) @ (0, 0, 1.)
         k = np.array([c[0]+side[0], c[1]+side[1], (z0+c[2])/2+.05])
         a = np.array([c[0]+foot[0], c[1]+foot[1], z0])
-        out[n] = leaf.stalk(f"{n}", [a, a+(k-a)*(.35, .35, .55)+(0, 0, .25), k+(0, 0, -.18), k+(0, 0, .22), k+(c-k)*(.6, .6, .55), c-up*.35, c], r, 36, kink=k, lid=up, ground=z0+.45)
+        out[n] = leaf.stalk(f"{n}", [a, a+(k-a)*(.35, .35, .55)+(0, 0, .25), k+(0, 0, -.18), k+(0, 0, .22), k+(c-k)*(.6, .6, .55), c-up*.35, c], r, 32, kink=k, lid=up, ground=z0+.45)
     return out
+
+
+def rail(M, L, side, y0, y1):
+    """Posts through the leaf on both sides of the ramp, and a rope from each to the next. The leaf's own frame; the way runs along y."""
+    from lite import craft
+    from stock import ROPE, pole
+    R = rand("highwater rail")
+    up = L.level
+    for s in (-1, 1):
+        tops = []
+        for y in np.linspace(y0, y1, 5):
+            x = s*(side+R.uniform(-.05, .08))
+            p = np.array([x, y+R.uniform(-.2, .2), 0.])
+            p[2] = float(L.deck(p[:2]))
+            lean_ = np.array([R.uniform(-.06, .06), R.uniform(-.06, .06), 0])
+            h = R.uniform(.92, 1.06)
+            pole(M, p-up*.32, p+up*h+lean_, .052, R, 6)
+            tops.append(p+(up*h+lean_)*.90)
+            craft.lashing(M, tops[-1], unit(up*h+lean_), .088, .088, 3, .016, ROPE)
+            M.hull([p+np.array([a, b, 0])+up*c for a in (-.06, .06) for b in (-.06, .06) for c in (0, .9)])
+        for a, b in zip(tops, tops[1:]):
+            q = craft.sag(a, b, .10, 7)
+            craft.rope(M, [w+(a+(b-a)*k-w) @ np.array([0, 0, 1.])*np.array([0, 0, 1.])+(-up)*4*k*(1-k)*R.uniform(.14, .24) for k, w in zip(np.linspace(0, 1, len(q)), q)], .022, ROPE, sides=5)
 
 
 def pieces(ground):
@@ -100,6 +123,7 @@ def pieces(ground):
         L.level = lean(n).T @ np.array([0, 0, 1.])
         if n == 2:
             L.steps(T, 90, 1.5, -7.2, 7.9)
+            rail(T, L, 1.86, -3.6, 7.3)
         if n == 9:
             L.steps(T, LEAN[9][0], .9, -6.8, 6.6, .95)
         out[f"Leaf{n}"] = leaf.carry(M, lean(n), (*AT[n], MID.get(n, DECK)))

@@ -152,11 +152,11 @@ def bundles():
     for (x, y, z), a, l, r, t in (((.03, -.45, .165), .05, 1.72, .215, 3), ((-.06, .03, .185), -.07, 1.98, .235, 3), ((.08, .50, .150), .10, 1.55, .19, 2), ((-.02, -.19, .50), -.10, 1.62, .205, 3), ((.12, .28, .455), .16, 1.35, .145, 2)):
         e = np.array([math.cos(a), math.sin(a), 0])*l/2
         home.bundle(M, np.array([x, y, z])-e, np.array([x, y, z])+e, r, R, t)
-    r0, r1 = fibre.rows()["reed"]
-    for _ in range(26):                      # what fell out of them
+    r0, r1 = fibre.rows()["thatch"]
+    for _ in range(16):                      # what fell out of them
         x, y, a, l = R.uniform(-1.1, 1.1), R.choice((-1, 1))*R.uniform(.62, .95), R.uniform(-.9, .9), R.uniform(.25, .7)
         g, h = R.uniform(r0+.01, r1-.03), R.random()
-        spike(M, (x, y, .012), (x+l*math.cos(a), y+l*math.sin(a), .010), .009, [(h, 1-g), (h, 1-g-.012), (h+l/2, 1-g)], R.uniform(.6, .95))
+        spike(M, (x, y, .014), (x+l*math.cos(a), y+l*math.sin(a), .012), .013, [(h, 1-g), (h, 1-g-.012), (h+l/2, 1-g)], R.uniform(.6, .95))
     M.solid((0, 0, .19), (1.7, 1.35, .38))
     M.solid((0, -.15, .55), (1.5, .5, .30))
     return M
@@ -209,7 +209,7 @@ def post():
     bud = np.clip((Zs-1.19)/.06, 0, 1)[:, None, None]
     M.grid(TIMBER, P, UV, np.clip(worn[..., None]*(1-bud*np.array([0, .24, .26])), 0, 1.1), True, flip=np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]*(1, 1, 0)+(0, .06, 0)) < 0)
     # bound with a flat band of plaited reed under the flower, and tied with cords that hold the shoot; from the band, small things on strings
-    craft.lashing(M, (.02, -.045, 1.135), (0, 0, 1.), .235, .235, 3, .015, ROPE)
+    craft.rope(M, [(.02+.118*math.cos(t), -.052+.118*math.sin(t), 1.108+.027*t/math.tau) for t in np.linspace(0, math.tau*2.9, 40)], .015, ROPE, sides=5)
     def hug(z, r):          # a cord's way round the post and the shoot before it: the shoot is a hand thick
         T = np.linspace(0, math.tau, 40)[:-1]
         c = np.array([(q[0]+p*math.cos(t), q[1]+p*math.sin(t)) for q, p in (((.02, -.05), .128), ((.02, .105), .050)) for t in T])
@@ -233,8 +233,23 @@ def post():
         if i % 2:
             cobble(M, o+(0, 0, -l*.55-.02), (.026, .026, .030), R, 1.1)
     home.bundle(M, (.16, -.20, .02), (.10, -.115, .74), .040, R, 2, 6, 8)       # a sheaf of the year's reed, tied against its back
-    for i, (x, y) in enumerate(((-.42, .10), (-.36, .33), (-.16, .47), (.08, .50), (.31, .37), (.43, .10), (.36, -.20), (-.33, -.22))):
-        stone(M, (x, y, -.08), (R.uniform(.19, .29), R.uniform(.17, .25), R.uniform(.15, .22)), R, R.uniform(.7, .95))
+    shards_ = []
+    for i, (x, y) in enumerate(((-.42, .06), (-.40, .36), (-.24, .60), (.20, .64), (.42, .40), (.43, .10), (.36, -.20), (-.33, -.22))):
+        w = R.choice((.15, .19, .26, .33))*R.uniform(.9, 1.1)            # no two of a size: what each of them could carry up from the lake
+        shards_ += [(x, y, -.03, w*1.5)] if i in (1, 4, 6) else []
+        if i not in (1, 4, 6):
+            stone(M, (x, y, -.08), (w*R.uniform(.9, 1.3), w*R.uniform(.7, 1.), w*R.uniform(.5, .85)+.06), R, R.uniform(.62, .98), i == 2)
+    import sculpt
+    sculpt.shards(M, shards_, R, .85)
+    # the stone that is knelt to: a flat one, hollowed by use, stubs of burnt rush stuck round the hollow in clay
+    stone(M, (.03, .40, -.06), (.50, .34, .15), R, .82, True)
+    M.lathe(ROCK, (.03, .40, .085), [(.115, 0), (.105, .022), (.085, .020), (.05, .006), (0., .004)], 10, np.array([.8, 1., .55, .32, .26]))
+    for a in (.3, 1.2, 1.9, 3.0, 4.4, 5.2):
+        o = np.array([.03+.165*math.cos(a), .40+.115*math.sin(a), .085])
+        cobble(M, o-(0, 0, .012), (.045, .04, .03), R, .55)
+        h = R.uniform(.05, .13)
+        pole(M, o, o+(R.uniform(-.015, .015), R.uniform(-.015, .015), h), .008, R, 4, .9, .8)
+        pole(M, o+(0, 0, h*.98), o+(.004, 0, h+.022), .0075, R, 4, .6, .08)
     M.solid((0, .0, .6), (.35, .45, 1.3))
     return M
 

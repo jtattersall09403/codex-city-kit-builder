@@ -46,7 +46,8 @@ def bundle(M, a, b, r, R, ties=3, fine=12, frays=20):
     f, x, y = craft.frame(a, b)
     if y[2] < 0:
         x, y = -x, -y
-    v0, v1 = fibre.rows()["reed"]
+    fine += fine % 2                       # the picture is folded at its top and its foot: an odd number would leave a side with none
+    v0, v1 = fibre.rows()["thatch"]
     L = np.linalg.norm(b-a)
     at = sorted(np.clip((i+.5)/ties+R.uniform(-.09, .09), .12, .88) for i in range(ties))
     s = [0., .05]
@@ -64,25 +65,25 @@ def bundle(M, a, b, r, R, ties=3, fine=12, frays=20):
     bow, lift = R.uniform(-.10, .10)*r*3, R.uniform(-.02, .08)
     mid = np.array([a+(b-a)*t+x*bow*math.sin(math.pi*t)+y*lift*(2*t-1)**2 for t in s])
     P = np.array([[m+(x*math.cos(k)*1.05+y*max(math.sin(k), -.62)*.90)*r*w*lump(t, k) for k in A] for m, t, w in zip(mid, s, q)])
-    turn = R.uniform(-.5, .5)          # the reeds do not lie quite straight
-    UV = np.stack([np.broadcast_to((s*L/2+R.random())[:, None], P.shape[:2]), np.array([[1-(v0+(v1-v0)*(.04+.92*abs((j/fine*2+turn*t) % 2-1))) for j in range(fine+1)] for t in s])], -1)
+    UV = np.stack([np.broadcast_to((s*L/2+R.random())[:, None], P.shape[:2]), np.array([[1-(v0+(v1-v0)*(.03+.94*abs((j/fine*2) % 2-1))) for j in range(fine+1)] for t in s])], -1)
     c = R.uniform(.70, .98)*np.array([1., R.uniform(.93, 1.), R.uniform(.82, 1.)])
     C = np.array([[c*(.72+.28*min(1, max(0, .75+math.sin(k)*.5)))*(.62+.38*min(1, min(abs(t-z) for z in at)/.05)) for k in A] for t in s])
     M.grid(FIBRE, P, UV, C, True, flip=np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-mid[0]) < 0)
     for k, e in ((0, -f), (-1, f)):       # its end: a hollow face of cut reeds, and those that stand out of it
         ring = P[k, :-1]
-        o = mid[k]-e*.03
+        o = mid[k]-e*.05
+        h0 = R.random()
         for i in range(fine):
             z = [o, ring[i], ring[(i+1) % fine]]
             if np.cross(z[1]-z[0], z[2]-z[0]) @ e < 0:
                 z = [z[0], z[2], z[1]]
-            M.tris(FIBRE, z, [(.02*j, 1-(v0+.01+.02*(j % 2))) for j in range(3)], .42)
+            M.tris(FIBRE, z, [(h0+.045*j, 1-(v0+.05+.030*(j % 2))) for j in range(3)], [.34*c, .80*c, .80*c])
         for _ in range(frays//2):
             t, w = R.uniform(0, math.tau), math.sqrt(R.uniform(.05, 1.))
             p = mid[k]+(x*math.cos(t)+y*max(math.sin(t), -.6)*.9)*r*q[k]*w*.94
             g, h = R.uniform(v0+.01, v1-.03), R.random()
-            tip = p+e*R.uniform(.05, .20)+(x*math.cos(t)+y*math.sin(t))*R.uniform(0, .07)*w-np.array([0, 0, R.uniform(0, .04)])
-            spike(M, p-e*.04, tip, R.uniform(.010, .017), [(h, 1-g), (h, 1-g-.015), (h+.10, 1-g)], c*R.uniform(.7, 1.1))
+            tip = p+e*R.uniform(.03, .10)+(x*math.cos(t)+y*math.sin(t))*R.uniform(0, .03)*w-np.array([0, 0, R.uniform(0, .02)])
+            spike(M, p-e*.04, tip, R.uniform(.013, .021), [(h, 1-g), (h, 1-g-.015), (h+.10, 1-g)], c*R.uniform(.7, 1.1))
     for t, w in zip(at, bite):
         m = a+(b-a)*t+x*bow*math.sin(math.pi*t)+y*(lift*(2*t-1)**2+.13*r*w)
         n = R.choice((2, 3))
@@ -100,8 +101,8 @@ def pieces():
     for x in (-2.9, -1.0, .9, 2.8):
         w = 1.32 if abs(x) < 2 else 1.0
         for s in (-1, 1):
-            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 7, 4)
-            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 2, 7, 4)
+            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 8, 6)
+            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 1, 8, 4)
     # the tilt: four poles on the leaf, a ridge, two eaves, mats over them
     x0, x1 = -LONG-.15, -.95
     for x in (x0, x1):

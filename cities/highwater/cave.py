@@ -20,7 +20,8 @@ STALKS = {4: (-23., 10.5, .46), 3: (-11., 14.5, .44), 2: (2.2, 11.6, .45), 1: (1
 # young leaves: x, y, across, how: "bears" (a rim turned up, holds a person), "flat", "rolled", "half"
 PADS = [(-25.2, 2.3, 2.0, "bears"), (-22.7, 3.25, 3.2, "bears"), (-19.55, 4.45, 3.4, "bears"), (-16.5, 5.6, 3.0, "bears"), (-13.2, 5.45, 3.5, "bears"), (-9.8, 4.7, 3.4, "bears"), (-6.7, 3.9, 2.9, "bears"),
         (-18.6, 1.0, 2.2, "flat"), (-22.6, -3.6, 1.7, "half"), (-15.0, -3.4, 2.6, "flat"), (-10.6, -5.8, 1.5, "rolled"), (-15.6, 10.6, 1.9, "flat"), (-7.4, 9.6, 1.3, "rolled"), (-3.6, -7.6, 2.4, "flat"), (3.4, -6.4, 1.2, "rolled"),
-        (6.6, 6.4, 2.7, "flat"), (11.6, 1.6, 1.8, "half"), (10.8, -4.0, 3.6, "flat"), (13.2, 8.4, 1.4, "rolled"), (19.0, 3.4, 3.0, "flat"), (22.8, -3.0, 1.3, "rolled"), (-1.6, 9.2, 1.6, "flat")]
+        (6.6, 6.4, 2.7, "flat"), (11.6, 1.6, 1.8, "half"), (10.8, -4.0, 3.6, "flat"), (13.2, 8.4, 1.4, "rolled"), (19.0, 3.4, 3.0, "flat"), (22.8, -3.0, 1.3, "rolled"), (-1.6, 9.2, 1.6, "flat"),
+        (3.2, 7.9, 3.0, "bears"), (4.6, 10.5, 3.0, "bears"), (3.2, 13.3, 3.2, "bears")]                 # round behind the house, to the stalk where the moss is alive
 
 
 def edge(a):
@@ -150,7 +151,7 @@ def carved():
     G = F[box]
     F[box] = np.minimum(G, hollow_)
     from scipy.ndimage import gaussian_filter
-    F = gaussian_filter(F, .55)
+    F = gaussian_filter(sculpt.firm(F, .2, .55), .55)
     for i in range(3):
         E = np.moveaxis(F, i, 0)
         E[0], E[-1] = .2, .2
@@ -334,11 +335,35 @@ def stalks():
         q = r*(1+np.array([.055*R.uniform(-1, 1)*(1 if i % 2 else -1) for i in range(23)]))*(1+.55*np.exp(-d/.7)+1.0*np.exp(-(d[-1]-d)/.6))
         col = np.interp(c[:, 2], [-4, -.2, .02, .35, .6, 2., 9., 12.], [.75, .70, .44, .60, 1., .95, .95, 1.05])[:, None]*np.array([1., .97, .90])
         leaf.stem(M, c, q, R, 14, col, foot=.3, crown=.2)
+        roots(M, n, c, q, R)
         if abs(x) < 34:
             A = np.arange(6)*math.pi/3
             for i, j in ((9, 14), (14, 22)):
                 M.hull([c[k]+np.array([math.cos(t), math.sin(t), 0])*q[k] for k in (i, j) for t in A])
     return M
+
+
+def roots(M, n, c, q, R):
+    """What a stalk has put out below: props that leave it over the water and go down into it, and under the roof cords that have felt along the stone and hang."""
+    at = lambda z: (np.array([np.interp(-z, -c[::1, 2], c[:, k]) for k in range(2)]+[z]), float(np.interp(-z, -c[:, 2], q)))
+    a0 = R.uniform(0, 6.28)
+    for i in range(R.randrange(3, 6)):
+        if n == MOSSY and i == 0:
+            a0 = math.radians(150)                    # none through the leaf that is stood on
+        a, z, far = a0+i*(.9 if n == MOSSY else 2.4)+R.uniform(-.4, .4), R.uniform(.7, 2.3), R.uniform(.9, 2.0)
+        o = np.array([math.cos(a), math.sin(a), 0])
+        p, r = at(z)
+        r_ = R.uniform(.07, .13)
+        P = leaf.curve([p+o*r*.55+Z3*.25, p+o*(r+.18)+Z3*.10, p+o*(r+far*.62)-Z3*z*.45, p+o*(r+far)-Z3*(z+.1), p+o*(r+far*1.12)-Z3*(z+1.3)], 9)
+        k = np.linspace(0, 1, 9)
+        leaf.stem(M, P, r_*np.interp(k, [0, .15, .6, 1.], [1.7, 1.05, .85, .6]), R, 6, np.interp(P[:, 2], [-1., -.05, .05, .45, 1.2], [.6, .5, .42, .7, .95])[:, None]*np.array([1., .95, .84]), flutes=3)
+    for i in range(R.randrange(4, 7)):
+        a = R.uniform(0, 6.28)
+        o = np.array([math.cos(a), math.sin(a), 0])
+        p, r = at(10.6)
+        L, d = R.uniform(1.6, 4.6), R.uniform(.25, .9)
+        P = leaf.curve([p+o*r*.6+Z3*.6, p+o*(r+d)+Z3*.1, p+o*(r+d*1.2)-Z3*L*.5, p+o*(r+d*R.uniform(.9, 1.5))-Z3*L], 8)
+        leaf.stem(M, P, .055*np.linspace(1.5, .25, 8), R, 4, np.linspace(.75, 1., 8)[:, None]*np.array([.86, .80, .62]), flutes=2)
 
 
 Z3 = np.array([0, 0, 1.])
@@ -410,6 +435,9 @@ def pad(M, x, y, d, how, R):
     move = fold or (lambda Q: Q)
     youth = R.uniform(0, 1) if how != "half" else 1.2                 # the youngest are still red
     tint = np.array([.92, 1., .84])*(1-youth*np.array([-.10, .30, .16]))*R.uniform(.80, 1.)
+    if how == "flat" and R.random() < .4:                            # an old one, gone brown, the water already over part of it
+        tint = np.array([1., .62, .36])*R.uniform(.5, .8)
+        P[..., 2] -= .05*(1+np.cos(A-a0-2.))*f
     K = 12 if walk else 10
     sheet, slip = R.randrange(4)/4, R.random()
     UV = np.stack([sheet+t*K/4, slip+f*r/4*1.5], -1)
@@ -438,6 +466,47 @@ def pads():
     M, R = mesh.Mesh(), rand("highwater young leaves")
     for q in PADS:
         pad(M, *q, R)
+    for i, (x, y) in enumerate(((-24.6, .7), (-21.2, 6.0), (-17.4, 3.0), (-14.6, 8.3), (-11.7, 2.7), (-8.0, 1.5), (4.8, 8.6), (12.6, -.4), (-19.6, -2.2), (-12.9, -1.4))):       # buds on their stems, one or two at a place, the largest about to open
+        for _ in range(R.randrange(1, 4)):
+            u, v, h, a = x+R.gauss(0, .45), y+R.gauss(0, .45), R.uniform(.25, .95), R.uniform(0, 6.28)
+            o = np.array([math.cos(a), math.sin(a), 0])
+            P = leaf.curve([(u, v, -1.4), np.array([u, v, -.1])+o*.05, np.array([u, v, h*.7])+o*.14, np.array([u, v, h])+o*.30], 7)
+            leaf.stem(M, P, np.linspace(.030, .020, 7), R, 4, np.array([.62, .78, .50])*np.ones((7, 1)), flutes=2)
+            e, big = unit(P[-1]-P[-2]), R.uniform(.12, .24)
+            t = np.array([0, .12, .35, .62, .85, 1.])
+            leaf.stem(M, P[-1]+e*big*2.3*t[:, None], big*np.array([.16, .34, .46, .36, .17, .02]), R, 10, np.array([[.5, .7, .42], [.6, .66, .42], [.95, .56, .46], [1., .52, .48], [1., .58, .52], [.8, .5, .4]]), flutes=5)
+    return M
+
+
+MOSSY = 2                             # the stalk the living moss hangs from: the house is moored to it
+HANK = (62., 1.72)                    # where the picked hank hangs on it: degrees round the stalk, how high its root is
+
+
+def by_stalk(deg, off, z):
+    """A point beside the mossy stalk: off metres from its skin."""
+    c, _ = axis(MOSSY)
+    o = np.argsort(c[:, 2])
+    p = [float(np.interp(z, c[o, 2], c[o, k])) for k in range(2)]
+    a, r = math.radians(deg), STALKS[MOSSY][2]+off
+    return p[0]+r*math.cos(a), p[1]+r*math.sin(a), z
+
+
+def beard():
+    """Grey moss, alive, in a thick collar round the stalk over the water: short tufts where it is rooted, long locks from under them, bare at one place where the hank hangs."""
+    import moss
+    M, R = mesh.Mesh(), rand("highwater living moss")
+    for top, n, lo, hi, puff in ((2.75, 15, 1.3, 2.3, .02), (2.35, 17, 1.2, 2.0, .09), (2.0, 16, .9, 1.6, .16), (2.80, 17, .3, .6, .10), (2.45, 17, .3, .6, .17)):
+        for i in range(n):
+            d = 360*(i+R.uniform(.15, .85))/n
+            if abs((d-HANK[0]+180) % 360-180) < 17:
+                continue
+            z = top+R.uniform(-.34, .30)
+            out = np.array([math.cos(math.radians(d)), math.sin(math.radians(d)), 0.])
+            side = unit(np.array([-out[1], out[0], 0.])+out*R.uniform(-.2, .2))
+            a, b = np.array(by_stalk(d, -.02, z)), np.array(by_stalk(d, .05+puff, z-.05))
+            L = min(R.uniform(lo, hi), b[2]-.06)
+            sway = side*R.uniform(-.08, .08)
+            moss.card(M, [a, b, b+out*R.uniform(0, .05)+sway*.5-Z3*L*.5, b+out*R.uniform(-.05, .03)+sway-Z3*L], side, R.uniform(.34, .56), R.randrange(8), out, R.uniform(.50, .74), (.98, 1., .80))
     return M
 
 
@@ -493,12 +562,12 @@ def pieces():
     import afloat
     T, D, _ = throat.inside(carved(), SPLIT)
     import plan
-    H, HD = throat.outside(plan.ground(plan.HOLE[0]+throat.STAKE[0]+.4, plan.HOLE[1]+throat.STAKE[1]+.35)-plan.HOLE[2])
-    return dict(Hole=H, HoleDark=HD, CaveThroat=T, CaveDark=D, Cavern=hollow(), CaveStones=stones(), CaveDrops=icicles(), CaveWeed=weed(), CaveStalks=stalks(), CavePads=pads(), CaveLine=line(), Cradle=cradle(), Floats=floats(), **afloat.pieces())
+    H, HD = throat.outside(plan.ground(plan.HOLE[0]+throat.STAKE[0]+.4, plan.HOLE[1]+throat.STAKE[1]+.35)-plan.HOLE[2], lambda a, b: float(plan.ground(plan.HOLE[0]+a, plan.HOLE[1]+b))-plan.HOLE[2])
+    return dict(Hole=H, HoleDark=HD, CaveThroat=T, CaveDark=D, Cavern=hollow(), CaveStones=stones(), CaveDrops=icicles(), CaveWeed=weed(), CaveStalks=stalks(), CavePads=pads(), CaveLine=line(), CaveMoss=beard(), Cradle=cradle(), Floats=floats(), **afloat.pieces())
 
 
 def placed():
     """The cavern's own pieces where they stand: name, place, turn."""
     import afloat
-    return [("CaveThroat", (0., 0., 0.), 0.), ("CaveDark", *throat.way_up()[:2]), ("Cavern", (0., 0., 0.), 0.), ("CaveStones", (0., 0., 0.), 0.), ("CaveDrops", (0., 0., 0.), 0.), ("CaveWeed", (0., 0., 0.), 0.), ("CaveStalks", (0., 0., 0.), 0.), ("CavePads", (0., 0., 0.), 0.), ("CaveLine", (0., 0., 0.), 0.),
+    return [("CaveThroat", (0., 0., 0.), 0.), ("CaveDark", *throat.way_up()[:2]), ("Cavern", (0., 0., 0.), 0.), ("CaveStones", (0., 0., 0.), 0.), ("CaveDrops", (0., 0., 0.), 0.), ("CaveWeed", (0., 0., 0.), 0.), ("CaveStalks", (0., 0., 0.), 0.), ("CavePads", (0., 0., 0.), 0.), ("CaveLine", (0., 0., 0.), 0.), ("CaveMoss", (0., 0., 0.), 0.),
             ("FloatHouse", afloat.RAFT, 0.), ("Cradle", (4.6, -4.4, float(bed(4.6, -4.4))-.10), 2.1), ("Floats", (-2.2, -3.2, float(bed(-2.2, -3.2))), .4)]

@@ -367,10 +367,18 @@ def rock(seed=5):
     C, h, s, m = face(Face(ramp=((.068, .066, .056), (.172, .165, .140), (.275, .264, .225)), contrast=.46, beds=5, bed=.40, runs=.40, run=(.060, .064, .050), lichen=(((.085, .098, .050), .20, 5),), metres=4., seed=seed, shine=.40, deep=.045), finish=False)
     y = np.mgrid[0:N, 0:N][0].astype("f4")/N
     yy = (y+.0016*noise(seed+90, 2, 12, 1.4)) % 1
-    ring = sum(k*np.exp(-((yy-a)/w)**2) for a, w, k in ((.310, .0040, .8), (.326, .0022, .6), (.337, .0016, .5), (.352, .0060, .9), (.640, .0030, .55), (.655, .0050, .7), (.905, .0036, .5)))
-    ring = ring*ease(noise(seed+91, 2, 20, 1.1), -1.2, .5)
-    C = mix(C, A(.36, .345, .285), np.clip(.60*ring, 0, 1))
-    h = h+.004*ring
+    # each old level is a crust: sharp along its top, eaten away downward, broken wherever the stone flakes, and a dark stain hangs under it
+    crumb = noise(seed+94, 30, 260, .5)
+    gap = ease(noise(seed+91, 3, 26, 1.0)+.35*crumb, -.35, .35)
+    ring, stain = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
+    for a, w, k in ((.312, .012, .85), (.350, .020, 1.), (.655, .014, .8), (.905, .010, .6)):
+        d = (yy-a+.0012*crumb) % 1
+        ring = np.maximum(ring, k*(d < .5)*np.exp(-d/w)*ease(d, 0, .0008))
+        stain = np.maximum(stain, k*(d < .5)*ease(d, .004, .02)*np.exp(-d/(w*3.2)))
+    ring = ring*gap*ease(crumb+1.6*ring, -.1, .8)
+    C = C*(1-.34*stain*(1-ring))[..., None]
+    C = mix(C, C*1.5+A(.035, .033, .026), np.clip(.85*ring, 0, 1))
+    h = h+.005*ring
     C = mix(C, A(.150, .098, .058), .30*ease(noise(seed+92, 3, 24, 1.2), 1.0, 2.2))
     s = np.clip(s+.14*ease(noise(seed+93, 2, 8, 1.5), -.5, 1.4), .04, 1)
     C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), m, "stone", .8)

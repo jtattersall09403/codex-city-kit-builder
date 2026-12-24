@@ -227,6 +227,21 @@
     0.05
    ],
    [
+    3.2,
+    7.9,
+    0.05
+   ],
+   [
+    4.6,
+    10.5,
+    0.05
+   ],
+   [
+    3.2,
+    13.3,
+    0.05
+   ],
+   [
     -4.4,
     5.0,
     0.44
@@ -372,6 +387,32 @@
     2.0
    ],
    16
+  ],
+  "moss": [
+   [
+    5.2,
+    15.6,
+    1.75
+   ],
+   [
+    1.6,
+    10.2,
+    1.45
+   ],
+   22
+  ],
+  "behind": [
+   [
+    9.5,
+    14.5,
+    1.0
+   ],
+   [
+    0.0,
+    7.0,
+    1.6
+   ],
+   24
   ],
   "roof": [
    [
@@ -718,6 +759,39 @@
    ],
    "turn": 0.0,
    "for": "her bed"
+  },
+  {
+   "id": "moss.below",
+   "kind": "thing",
+   "at": [
+    1.725,
+    12.197,
+    1.72
+   ],
+   "turn": -0.4887,
+   "for": "the hank of living moss: the held grey moss, hung by its top from the stalk behind the house, in the bare place of the collar. Offered to main quest 2 in place of the one on leaf 9"
+  },
+  {
+   "id": "moss.below.stand",
+   "kind": "stand",
+   "at": [
+    3.1,
+    12.75,
+    0.05
+   ],
+   "turn": -4.3296,
+   "for": "where one stands to pick it: on a leaf that bears, the stalk between him and the house"
+  },
+  {
+   "id": "moss.below.water",
+   "kind": "stand",
+   "at": [
+    7.4,
+    14.6,
+    0.0
+   ],
+   "turn": 1.0292,
+   "for": "the hidden way round: out in the black water north-east, the house's back wall and its stalk before him"
   },
   {
    "id": "day.4",
@@ -1520,6 +1594,20 @@
    "section": "highwater/Cavern"
   },
   {
+   "id": "highwater/04666d2be348f780",
+   "mesh": "ARGHigCaveMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
    "id": "highwater/c56a454a37adb135",
    "mesh": "ARGHigFloatHouse",
    "type": "STAT",
@@ -1563,10 +1651,10 @@
   }
  ],
  "cost": {
-  "triangles": 112279,
-  "draws": 23,
-  "placed": 12,
-  "models": 12,
-  "solids": 3847
+  "triangles": 128799,
+  "draws": 24,
+  "placed": 13,
+  "models": 13,
+  "solids": 3859
  }
 }

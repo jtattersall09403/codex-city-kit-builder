@@ -103,3 +103,10 @@ More choices, with reasons:
 - The rope's round post on the boat's leaf, which is the leaf's own knot, reads as a pot until the boat is there.
 - The ramp's low lip hangs over the bank at its two ends. Its middle, where people walk, lies on the grass.
 - The raft's logs under the porch come close to the last young leaf. Two thin logs lie on that leaf as a step.
+
+### The moss of main quest 2 moves below (24 December, asked by the owner)
+
+- **Asked:** the moss should take a real exploration to find, with a fighting, a speech and a sneaking way; to be settled with the lead (asked on the pull request, comment 8046127304).
+- **Chosen here, until the lead answers:** the living moss hangs on the stalk behind the floating house (`moss.below`), three more leaves that bear lead round to it (`moss.below.stand`), and the water north-east is the hidden way (`moss.below.water`). Reason: it is the deepest point of the place, the moss is said to keep the lake's warmth, and the lake is there. The curtain on leaf 9 stays for the outline and has gone dry.
+- **Kept:** every `thing.mn02.*` and `npc.mn02.*` spot, unchanged, until the lead names the new ones. No beast is put in the cavern: the brief keeps what attacks 100 m from where people live.
+- **The cavern's own bound** goes from 125,000 to 135,000 triangles: draws bind, not triangles (lead, 8044332437).

@@ -12,7 +12,7 @@ from lite.mesh import TILE
 from sheets import fibre
 
 RAFT = (-1.0, 3.6, 0.)
-TO = (2.2, 11.6)                       # the stalk that it is moored to
+TO = (1.86, 11.67)                       # the stalk that it is moored to
 HX, HY, DECK = 4.05, 2.95, .44         # half the raft; the deck over the water
 X0, X1, Y = -1.15, 3.35, 1.95          # the room, inside
 EAVE, RIDGE = 2.34, 3.30               # over the deck
@@ -96,6 +96,10 @@ def roof(M, R):
         C = tint*np.linspace(1.05, .80, len(F))[:, None, None]*(.78+.30*rib)[None, :, None]*np.array([1+.10*math.sin(j*.7+i) for i in range(len(F)) for j in range(many+1)]).reshape(len(F), many+1, 1)
         M.grid(LEAF, P, np.stack(np.broadcast_arrays(share[None], F[:, None]*3.4/TILE[LEAF]), -1), np.clip(C, 0, 1), True, flip=bool(up))
     e, u = skins[0][-1], skins[1][-1]
+    hem = skins[0][-2]*.55+skins[0][-1]*.45+np.array([0, 0, .035])                    # a rope sewn round it a hand in from its edge, and its stitches over the edge
+    craft.rope(M, hem[::2], .020, ROPE, sides=4)
+    for j in range(1, many, 3):
+        craft.rope(M, [hem[j]+(0, 0, .02), e[j]*.5+hem[j]*.5+(0, 0, .035), e[j]+(e[j]-hem[j])*.12, u[j]-(0, 0, .02)], .011, ROPE, sides=3)
     M.grid(HORN, np.array([e, u]), np.stack(np.broadcast_arrays(np.linspace(0, 6, many+1)[None], np.array([.21, .23])[:, None]), -1), .6, True, flip=True)
     for ox, oy, w, l, turn, k in ((-1.9, 1.25, .95, 1.15, .5, 0), (1.6, -1.35, 1.05, .9, 2.1, 1)):      # the two that patch it
         n = 26
@@ -299,6 +303,12 @@ def house():
     # two fishing canes laid over the rail, their lines down into the water
     for y, q in ((-1.55, .10), (-2.25, -.16)):
         a, b = np.array([xw+1.15, y, DECK+.62]), np.array([xw-1.45, y+q, DECK+1.36])
+        m = a+(b-a)*((xw-a[0])/(b[0]-a[0]))
+        for k in (-1, 1):                         # each in a fork cut from a branch and tied to the rail, its butt under a loop on the lower one
+            pole(M, m+(0, 0, -.30), m+(0, k*.075, .10), .017, R, 5, .8, .8)
+        craft.lashing(M, m-(0, 0, .20), (0, 0, 1.), .075, .075, 3, .010, ROPE)
+        craft.lashing(M, a+(b-a)*.06, unit(b-a), .055, .055, 3, .009, ROPE)
+        pole(M, (a[0]+.05, y, DECK), a+(.05, 0, -.01), .022, R, 5, .8)
         pole(M, a, b, .020, R, 5, .95, .4)
         craft.rope(M, [b, b+(-.03, .02, -.9), b+(-.02, .0, -1.86)], .005, ROPE, sides=3)
     # the mooring: a bollard at the corner, the rope to the stalk
@@ -308,7 +318,7 @@ def house():
     s = np.array([TO[0]-RAFT[0], TO[1]-RAFT[1], .75])
     e = s-unit((s-p)*(1, 1, 0))*.46
     craft.rope(M, craft.sag(p+(0, .09, .30), e, .42, 10), .018, ROPE, sides=5)
-    craft.lashing(M, s, (0, 0, 1.), .95, .95, 3, .022, ROPE)
+    craft.lashing(M, s, (0, 0, 1.), 1.03, 1.03, 3, .022, ROPE)
     # two thin logs tied along the way in: the step up from the last leaf
     for q, r in ((.10, .10), (.29, .095)):
         pole(M, (-HX-q, .35, .15), (-HX-q-.02, 2.35, .15), r, R, 7, .62, .95)

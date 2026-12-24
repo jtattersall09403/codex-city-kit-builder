@@ -59,7 +59,7 @@ def petal(M, a, spine, half, R, cell="outside", thick=.13, wave=.07, rows=15, co
     c0 = np.array([math.cos(a0), math.sin(a0), 0])
     if np.sum(N[rows//2] @ c0) < 0:
         N = -N
-    e = np.maximum(thick*(1-.86*np.abs(V)**2.2)*(1-.72*T**.8)*(1+.35*np.exp(-(V/.2)**2)), .016)
+    e = np.maximum(thick*(1-.86*np.abs(V)**2.2)*(1-.72*T**.8)*(1+.35*np.exp(-(V/.2)**2)), .040)
     A, B = P+N*(e/2)[..., None], P-N*(e/2)[..., None]
     fl = R.random() < .5
     old = R.uniform(0, 1)
@@ -105,7 +105,7 @@ def shell():
         s = [(r+R.uniform(0, .5)*z/5, z*k) for r, z in OUTER]
         if i == 3:           # one has folded over outward
             s = [(3.1, -.04), (3.8, 1.1), (4.4, 2.3), (5.1, 3.0), (5.75, 2.6), (5.95, 1.6)]
-        petal(M, a, s, WIDE, R, col=R.uniform(.80, .94), wave=.13, tip=.25, limp=.2, roll=R.uniform(.1, .5), splits=3)
+        petal(M, a, s, WIDE, R, col=R.uniform(.80, .94), wave=.13, rows=13, tip=.25, limp=.2, roll=R.uniform(.1, .5), splits=3)
     petal(M, DOOR+3, [(2.7, .10), (3.6, .09), (4.6, .07), (5.5, .10), (6.3, .13), (6.9, .24)], (WIDE[0], [w*.8 for w in WIDE[1]]), R, cell="inside", back="outside", col=.85, wave=.0, rows=8, cols=8, keel=0., thick=.07)
     for i in range(5):       # the green ones that once wrapped the bud lie back on the leaf
         a = DOOR+62+59*i+R.uniform(-8, 8)
@@ -154,7 +154,9 @@ def shell():
     for i in range(25):
         inner = i % 2
         a = math.radians(DOOR+31+(360-62)*i/24)+R.uniform(-.06, .06)
-        h = R.uniform(1.75, 2.2) if inner else R.uniform(2.5, 3.7)
+        h = R.uniform(1.6, 2.4) if inner else R.uniform(2.4, 3.9)
+        gone = i in (5, 12, 19)                     # snapped off, its head lost
+        h *= .55 if gone else 1.
         r0, r1 = (2.36, R.uniform(1.75, 2.0)) if inner else (2.70, R.uniform(1.95, 2.35))
         q, b = R.uniform(-.10, .10), R.uniform(.02, .22)
         path = leaf.curve([(r0*math.cos(a), r0*math.sin(a), .06), ((r0+b)*math.cos(a+q*.3), (r0+b)*math.sin(a+q*.3), h*.5), ((r1+.16)*math.cos(a+q*.8), (r1+.16)*math.sin(a+q*.8), h*.90), (r1*math.cos(a+q), r1*math.sin(a+q), h)], 11)
@@ -162,6 +164,8 @@ def shell():
         thread(M, path, np.interp(np.linspace(0, 1, 11), [0, .06, .2, .6, 1.], [.105, .085, .055, .040, .034]), R, 8, .72, [c*k for k in np.linspace(.70, 1., 11)])
         if not inner:
             pegs.append(path[7])
+        if gone:
+            continue
         e = unit(path[-1]-path[-2])
         o = -np.array([math.cos(a), math.sin(a), 0])                   # it nods in
         nod = R.uniform(.5, 1.5)
@@ -184,7 +188,14 @@ def mend(M, P, R):
         sew(M, P[i], t0, t1, v0, v1, n_, R)
     # and two are tied to each other over the way in
     a, b = (max((P[i][9, j] for j in (0, -1)), key=lambda p: p[:2] @ np.array([math.cos(math.radians(DOOR)), math.sin(math.radians(DOOR))])) for i in (0, -1))
-    craft.rope(M, craft.sag(a, b, .10, 6), .016, ROPE, sides=4)
+    line = craft.sag(a, b, .16, 12)
+    craft.rope(M, line, .018, ROPE, sides=4)
+    from dress import cobble
+    for i, p in enumerate(line[1:-1]):               # shells and stones on strings: they click when the wind comes, and nobody walks in unheard
+        l = R.uniform(.35, 1.15)
+        craft.rope(M, [p, p+(R.uniform(-.02, .02), 0, -l*.5), p-(0, 0, l)], .006, ROPE, sides=3)
+        for k in np.arange(.3, 1.01, .7/(2+i % 2)):
+            cobble(M, p-(0, 0, l*k+.05), (R.uniform(.06, .11), R.uniform(.03, .05), R.uniform(.07, .13)), R, R.uniform(.8, 1.2))
     for p in (a, b):
         craft.lashing(M, p, unit(b-a), .06, .10, 3, .014, ROPE)
 
@@ -210,7 +221,7 @@ def sew(M, G, t0, t1, v0, v1, n, R):
     for face in (1, -1):
         off = .075
         craft.rope(M, C+N*face*off, .010, ROPE, sides=3)
-        for c, d, nn, s in zip(C, D, N, S):
+        for c, d, nn, s in list(zip(C, D, N, S))[::1 if face > 0 else 2]:
             w, sl = R.uniform(.075, .125), R.uniform(-.05, .05)
             craft.rope(M, [c-s*w-d*sl+nn*face*(off-.045), c+nn*face*(off+.016), c+s*w+d*sl+nn*face*(off-.045)], .011, ROPE, sides=3)
 
@@ -226,7 +237,7 @@ def thread(M, P, rad, R, sides=4, flat=1., col=.95):
         y = np.cross(t, x)
         Q.append([p+(x*math.cos(a)*flat+y*math.sin(a))*r for a in A])
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+R.random()
-    v = HORNS.v("vein", 1-np.abs(np.linspace(-1, 1, sides+1)))
+    v = HORNS.v("rib", 1-np.abs(np.linspace(-1, 1, sides+1)))
     M.grid(HORN, np.array(Q), np.stack(np.broadcast_arrays(L[:, None], v[None]), -1), np.repeat(np.asarray(col, float)[:, None], sides+1, 1) if np.ndim(col) else col, True)
     M.poly(HORN, np.array(Q[-1][:-1]), [(.1, HORNS.v("rib", .5))]*sides, .9)
 

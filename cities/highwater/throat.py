@@ -97,10 +97,10 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
-HOLE = 7600                     # triangles
+HOLE = 7000                     # triangles
 
 
-def outside(stake=0.):
+def outside(stake=0., land=None):
     """One rock: the whorl that stands out of the bank, great blocks left round its mouth, and the way in cut through them, all of the same beds."""
     import sculpt
     from scipy.ndimage import gaussian_filter
@@ -129,7 +129,7 @@ def outside(stake=0.):
     near, i = cKDTree(path+Z*(FLAT*wide)[:, None]).query(P, workers=-1)
     hollow = near-wide[i]-(.16*own+.07*join)+.06
     hollow = np.maximum(hollow, path[i, 2]-z-.03*own-.02*sculpt.noise(P, 47, .6, 2))
-    F = gaussian_filter(np.minimum(rock, hollow).astype("f4"), .6)
+    F = gaussian_filter(sculpt.firm(np.minimum(rock, hollow).astype("f4"), .085, .34, .34), .6)
     for a in range(3):
         E = np.moveaxis(F, a, 0)
         E[0], E[-1] = -.1, -.1
@@ -149,6 +149,13 @@ def outside(stake=0.):
         a, b = R.uniform(-4.4, 3.8), R.uniform(-1.7, .9)
         if abs(a) > 1.5:
             spots.append((a, b, stake*np.clip(-a/3, 0, 1)-.03, .10+abs(R.gauss(0, .14))))
+    for (a, b), n_ in (((-4.7, .3), 16), ((-3.6, -.9), 10), ((4.2, .6), 14), ((2.5, -1.1), 9), ((-3.6, 3.6), 8), ((3.6, 3.2), 8)):      # and a heap where the most has come down: large below, small above and further out
+        for k_ in range(n_):
+            u, v = a+R.gauss(0, .55), b+R.gauss(0, .5)
+            if abs(u) > 1.75 or v > 2.5:
+                spots.append((u, v, 0., R.uniform(.9, 1.5) if k_ < 3 else R.uniform(.22, .62)))
+    if land:                     # every one lies on the bank as it is, sunk by a quarter of itself
+        spots = [(a, b, land(a, b)-.06*s, s) for a, b, _, s in spots]
     sculpt.shards(M, spots, R, .9)
     D = dark(1.7)       # the way down: a piece of its own
     # what the solids are measured from

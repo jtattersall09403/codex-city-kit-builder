@@ -7,12 +7,12 @@
  {
   "model": "Argonia\\Highwater\\ARGHigLeaf2.nif",
   "lod": "Argonia\\Highwater\\ARGHigLeaf2_lod_0.nif",
-  "triangles": 364
+  "triangles": 360
  },
  {
   "model": "Argonia\\Highwater\\ARGHigLeaf3.nif",
   "lod": "Argonia\\Highwater\\ARGHigLeaf3_lod_0.nif",
-  "triangles": 384
+  "triangles": 380
  },
  {
   "model": "Argonia\\Highwater\\ARGHigLeaf4.nif",
@@ -27,7 +27,7 @@
  {
   "model": "Argonia\\Highwater\\ARGHigLeaf6.nif",
   "lod": "Argonia\\Highwater\\ARGHigLeaf6_lod_0.nif",
-  "triangles": 384
+  "triangles": 376
  },
  {
   "model": "Argonia\\Highwater\\ARGHigLeaf7.nif",
@@ -55,11 +55,6 @@
   "triangles": 48
  },
  {
-  "model": "Argonia\\Highwater\\ARGHigStalk4.nif",
-  "lod": "Argonia\\Highwater\\ARGHigStalk4_lod_0.nif",
-  "triangles": 48
- },
- {
   "model": "Argonia\\Highwater\\ARGHigStalk8.nif",
   "lod": "Argonia\\Highwater\\ARGHigStalk8_lod_0.nif",
   "triangles": 48
@@ -70,14 +65,9 @@
   "triangles": 48
  },
  {
-  "model": "Argonia\\Highwater\\ARGHigStalk9.nif",
-  "lod": "Argonia\\Highwater\\ARGHigStalk9_lod_0.nif",
-  "triangles": 48
- },
- {
   "model": "Argonia\\Highwater\\ARGHigMoss9.nif",
   "lod": "Argonia\\Highwater\\ARGHigMoss9_lod_0.nif",
-  "triangles": 92
+  "triangles": 172
  },
  {
   "model": "Argonia\\Highwater\\ARGHigFlower.nif",

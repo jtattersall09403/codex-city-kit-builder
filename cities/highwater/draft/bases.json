@@ -3,58 +3,58 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf1.nif",
   "sig": "STAT",
   "obnd": [
-   -649,
-   -630,
+   -652,
+   -625,
    -49,
-   650,
-   660,
-   88
+   653,
+   663,
+   90
   ]
  },
  "ARGHigLeaf2": {
   "model": "Argonia\\Highwater\\ARGHigLeaf2.nif",
   "sig": "STAT",
   "obnd": [
-   -634,
+   -630,
    -553,
    -378,
-   615,
-   571,
-   78
+   614,
+   547,
+   44
   ]
  },
  "ARGHigTreads2": {
   "model": "Argonia\\Highwater\\ARGHigTreads2.nif",
   "sig": "STAT",
   "obnd": [
-   -116,
+   -141,
    -484,
-   -365,
-   110,
-   517,
-   16
+   -367,
+   141,
+   519,
+   17
   ]
  },
  "ARGHigLeaf3": {
   "model": "Argonia\\Highwater\\ARGHigLeaf3.nif",
   "sig": "STAT",
   "obnd": [
-   -622,
-   -650,
+   -627,
+   -654,
    -50,
    627,
-   637,
-   85
+   640,
+   86
   ]
  },
  "ARGHigLeaf4": {
   "model": "Argonia\\Highwater\\ARGHigLeaf4.nif",
   "sig": "STAT",
   "obnd": [
-   -638,
-   -645,
-   -77,
-   635,
+   -647,
+   -650,
+   -70,
+   639,
    716,
    87
   ]
@@ -63,35 +63,35 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf5.nif",
   "sig": "STAT",
   "obnd": [
-   -604,
-   -598,
+   -603,
+   -605,
    -54,
    614,
-   599,
-   87
+   604,
+   88
   ]
  },
  "ARGHigLeaf6": {
   "model": "Argonia\\Highwater\\ARGHigLeaf6.nif",
   "sig": "STAT",
   "obnd": [
-   -598,
    -601,
+   -600,
    -50,
-   590,
-   585,
-   85
+   592,
+   587,
+   86
   ]
  },
  "ARGHigLeaf7": {
   "model": "Argonia\\Highwater\\ARGHigLeaf7.nif",
   "sig": "STAT",
   "obnd": [
-   -626,
-   -614,
+   -627,
+   -615,
    -53,
-   615,
-   648,
+   616,
+   650,
    85
   ]
  },
@@ -99,47 +99,47 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf8.nif",
   "sig": "STAT",
   "obnd": [
-   -601,
-   -577,
+   -589,
+   -580,
    -51,
-   586,
-   570,
-   86
+   587,
+   577,
+   87
   ]
  },
  "ARGHigLeaf9": {
   "model": "Argonia\\Highwater\\ARGHigLeaf9.nif",
   "sig": "STAT",
   "obnd": [
-   -560,
-   -561,
+   -552,
+   -562,
    -342,
-   571,
-   566,
-   62
+   568,
+   567,
+   57
   ]
  },
  "ARGHigTreads9": {
   "model": "Argonia\\Highwater\\ARGHigTreads9.nif",
   "sig": "STAT",
   "obnd": [
-   -431,
-   -297,
-   -313,
-   412,
-   286,
-   -25
+   -424,
+   -307,
+   -312,
+   407,
+   289,
+   -24
   ]
  },
  "ARGHigStalk1": {
   "model": "Argonia\\Highwater\\ARGHigStalk1.nif",
   "sig": "STAT",
   "obnd": [
-   -349,
-   -91,
-   -569,
-   168,
-   360,
+   -269,
+   -166,
+   -563,
+   113,
+   336,
    -9
   ]
  },
@@ -147,11 +147,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk3.nif",
   "sig": "STAT",
   "obnd": [
-   -143,
-   -325,
-   -603,
-   344,
-   162,
+   -73,
+   -288,
+   -604,
+   338,
+   178,
    -9
   ]
  },
@@ -159,11 +159,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk4.nif",
   "sig": "STAT",
   "obnd": [
-   -207,
-   -319,
-   -394,
-   311,
-   100,
+   -182,
+   -299,
+   -390,
+   258,
+   200,
    -9
   ]
  },
@@ -171,11 +171,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk5.nif",
   "sig": "STAT",
   "obnd": [
-   -340,
-   -265,
-   -401,
-   61,
-   85,
+   -349,
+   -302,
+   -404,
+   75,
+   122,
    -9
   ]
  },
@@ -183,11 +183,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk6.nif",
   "sig": "STAT",
   "obnd": [
-   -86,
+   -146,
    -77,
-   -442,
-   263,
-   375,
+   -441,
+   287,
+   354,
    -9
   ]
  },
@@ -195,11 +195,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk7.nif",
   "sig": "STAT",
   "obnd": [
-   -371,
-   -205,
-   -502,
-   70,
-   222,
+   -372,
+   -249,
+   -511,
+   129,
+   252,
    -9
   ]
  },
@@ -207,11 +207,11 @@
   "model": "Argonia\\Highwater\\ARGHigStalk8.nif",
   "sig": "STAT",
   "obnd": [
-   -64,
-   -89,
-   -596,
-   288,
-   367,
+   -130,
+   -114,
+   -598,
+   268,
+   331,
    -9
   ]
  },
@@ -219,47 +219,47 @@
   "model": "Argonia\\Highwater\\ARGHigStalk2.nif",
   "sig": "STAT",
   "obnd": [
-   -305,
-   -456,
+   -340,
+   -417,
    -574,
-   182,
+   180,
    61,
-   -153
+   -152
   ]
  },
  "ARGHigStalk9": {
   "model": "Argonia\\Highwater\\ARGHigStalk9.nif",
   "sig": "STAT",
   "obnd": [
-   -451,
-   -135,
-   -593,
+   -390,
+   -108,
+   -594,
    114,
-   271,
-   -161
+   336,
+   -159
   ]
  },
  "ARGHigMoss9": {
   "model": "Argonia\\Highwater\\ARGHigMoss9.nif",
   "sig": "STAT",
   "obnd": [
-   -53,
-   -311,
+   -60,
+   -318,
    -463,
-   572,
-   564,
-   -184
+   576,
+   566,
+   -218
   ]
  },
  "ARGHigPlanks12": {
   "model": "Argonia\\Highwater\\ARGHigPlanks12.nif",
   "sig": "STAT",
   "obnd": [
-   39,
+   27,
    -167,
    -72,
    279,
-   48,
+   72,
    82
   ]
  },
@@ -270,8 +270,8 @@
    -276,
    -187,
    -72,
-   -26,
-   30,
+   -14,
+   55,
    82
   ]
  },
@@ -282,8 +282,8 @@
    -148,
    -195,
    -21,
-   145,
-   147,
+   169,
+   166,
    73
   ]
  },
@@ -306,8 +306,8 @@
    -183,
    -125,
    -22,
-   155,
-   108,
+   160,
+   134,
    73
   ]
  },
@@ -339,11 +339,11 @@
   "model": "Argonia\\Highwater\\ARGHigFlower.nif",
   "sig": "STAT",
   "obnd": [
-   -483,
-   -489,
+   -484,
+   -505,
    -7,
-   476,
-   471,
+   472,
+   472,
    512
   ]
  },
@@ -411,11 +411,11 @@
   "model": "Argonia\\Highwater\\ARGHigBundles.nif",
   "sig": "STAT",
   "obnd": [
-   -86,
+   -80,
    -78,
    0,
-   103,
-   91,
+   94,
+   72,
    50
   ]
  },
@@ -435,11 +435,11 @@
   "model": "Argonia\\Highwater\\ARGHigShrinePost.nif",
   "sig": "STAT",
   "obnd": [
-   -41,
-   -22,
+   -38,
+   -29,
    -28,
-   38,
    43,
+   51,
    123
   ]
  },
@@ -448,11 +448,11 @@
   "sig": "STAT",
   "obnd": [
    -460,
-   -145,
+   -161,
    -97,
-   265,
+   379,
    377,
-   257
+   258
   ]
  },
  "ARGHigHoleDark": {
@@ -544,9 +544,9 @@
   "sig": "STAT",
   "obnd": [
    -1738,
-   -1077,
+   -1161,
    -374,
-   2038,
+   2117,
    1162,
    1196
   ]
@@ -556,11 +556,11 @@
   "sig": "STAT",
   "obnd": [
    -1843,
-   -623,
-   -7,
-   1618,
-   817,
-   35
+   -624,
+   -99,
+   1659,
+   1043,
+   97
   ]
  },
  "ARGHigCaveLine": {
@@ -573,6 +573,18 @@
    -1985,
    -250,
    837
+  ]
+ },
+ "ARGHigCaveMoss": {
+  "model": "Argonia\\Highwater\\ARGHigCaveMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   37,
+   772,
+   14,
+   155,
+   878,
+   216
   ]
  },
  "ARGHigCradle": {
@@ -607,7 +619,7 @@
    -215,
    -17,
    308,
-   596,
+   603,
    272
   ]
  }

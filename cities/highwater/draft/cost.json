@@ -1,6 +1,6 @@
 {
 "ARGHigBoatBed": {
-"triangles": 9738,
+"triangles": 9154,
 "sheets": [
 "Highwater\\HigHorn",
 "Tsonac\\TsoIn_timber",
@@ -15,16 +15,16 @@
 "big": true
 },
 "ARGHigBundles": {
-"triangles": 2830,
+"triangles": 2848,
 "sheets": [
 "Tsonac\\YsaFibre"
 ],
 "middle": [
-8.6,
-6.5,
-25.0
+7.1,
+-2.9,
+24.9
 ],
-"radius": 128.2
+"radius": 116.5
 },
 "ARGHigCane": {
 "triangles": 310,
@@ -75,32 +75,44 @@
 ],
 "radius": 336.0
 },
+"ARGHigCaveMoss": {
+"triangles": 438,
+"sheets": [
+"Highwater\\HigMoss"
+],
+"middle": [
+96.1,
+824.6,
+115.0
+],
+"radius": 127.6
+},
 "ARGHigCavePads": {
-"triangles": 27980,
+"triangles": 36460,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
 "Highwater\\HigUnder"
 ],
 "middle": [
--112.4,
-96.9,
-13.9
+-92.0,
+209.5,
+-0.6
 ],
-"radius": 1874.1,
+"radius": 1941.1,
 "big": true
 },
 "ARGHigCaveStalks": {
-"triangles": 5544,
+"triangles": 11576,
 "sheets": [
 "Highwater\\HigHorn"
 ],
 "middle": [
-149.7,
-42.7,
+189.2,
+0.8,
 411.0
 ],
-"radius": 2330.3
+"radius": 2382.5
 },
 "ARGHigCaveStones": {
 "triangles": 7964,
@@ -116,7 +128,7 @@
 "big": true
 },
 "ARGHigCaveThroat": {
-"triangles": 3491,
+"triangles": 3490,
 "sheets": [
 "Highwater\\HigRock",
 "Highwater\\HigShingle"
@@ -142,7 +154,7 @@
 "radius": 1675.2
 },
 "ARGHigCavern": {
-"triangles": 38790,
+"triangles": 38793,
 "sheets": [
 "Highwater\\HigFlow",
 "Highwater\\HigRock",
@@ -153,7 +165,7 @@
 -28.6,
 398.7
 ],
-"radius": 3097.3,
+"radius": 3097.2,
 "big": true
 },
 "ARGHigCradle": {
@@ -184,7 +196,7 @@
 "radius": 107.0
 },
 "ARGHigFloatHouse": {
-"triangles": 15618,
+"triangles": 17186,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -194,10 +206,10 @@
 ],
 "middle": [
 -34.8,
-190.1,
+194.0,
 127.7
 ],
-"radius": 549.8,
+"radius": 552.6,
 "big": true
 },
 "ARGHigFloats": {
@@ -214,19 +226,20 @@
 "radius": 128.0
 },
 "ARGHigFlower": {
-"triangles": 26850,
+"triangles": 26758,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigPetal",
 "Highwater\\HigPetalB",
+"Highwater\\HigRock",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--3.5,
--8.9,
-252.4
+-6.0,
+-16.6,
+252.5
 ],
-"radius": 725.7,
+"radius": 730.3,
 "big": true
 },
 "ARGHigGutting": {
@@ -242,18 +255,18 @@
 "radius": 59.5
 },
 "ARGHigHole": {
-"triangles": 8297,
+"triangles": 8386,
 "sheets": [
 "Highwater\\HigRock",
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--97.5,
-116.3,
-80.0
+-40.8,
+108.5,
+80.3
 ],
-"radius": 480.0,
+"radius": 528.0,
 "big": true
 },
 "ARGHigHoleDark": {
@@ -269,7 +282,7 @@
 "radius": 160.3
 },
 "ARGHigLeaf1": {
-"triangles": 15666,
+"triangles": 15138,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -279,15 +292,15 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
-0.5,
-14.9,
-19.6
+0.4,
+18.9,
+20.2
 ],
-"radius": 917.4,
+"radius": 918.3,
 "big": true
 },
 "ARGHigLeaf2": {
-"triangles": 15694,
+"triangles": 15530,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -297,15 +310,15 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
--9.6,
-8.9,
--150.2
+-8.0,
+-3.0,
+-167.1
 ],
-"radius": 869.7,
+"radius": 855.7,
 "big": true
 },
 "ARGHigLeaf3": {
-"triangles": 15666,
+"triangles": 15150,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -315,68 +328,14 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
-2.4,
--6.5,
-17.4
+0.3,
+-6.9,
+18.1
 ],
-"radius": 898.5,
+"radius": 902.9,
 "big": true
 },
 "ARGHigLeaf4": {
-"triangles": 16010,
-"sheets": [
-"Highwater\\HigHorn",
-"Highwater\\HigLeaf",
-"Highwater\\HigLeafB",
-"Highwater\\HigRim",
-"Highwater\\HigSkirt",
-"Highwater\\HigUnder"
-],
-"middle": [
--1.7,
-35.6,
-5.2
-],
-"radius": 934.4,
-"big": true
-},
-"ARGHigLeaf5": {
-"triangles": 16170,
-"sheets": [
-"Highwater\\HigHorn",
-"Highwater\\HigLeaf",
-"Highwater\\HigLeafB",
-"Highwater\\HigRim",
-"Highwater\\HigSkirt",
-"Highwater\\HigUnder"
-],
-"middle": [
-4.8,
-0.4,
-16.5
-],
-"radius": 856.3,
-"big": true
-},
-"ARGHigLeaf6": {
-"triangles": 16054,
-"sheets": [
-"Highwater\\HigHorn",
-"Highwater\\HigLeaf",
-"Highwater\\HigLeafB",
-"Highwater\\HigRim",
-"Highwater\\HigSkirt",
-"Highwater\\HigUnder"
-],
-"middle": [
--4.3,
--8.0,
-17.7
-],
-"radius": 841.4,
-"big": true
-},
-"ARGHigLeaf7": {
 "triangles": 15862,
 "sheets": [
 "Highwater\\HigHorn",
@@ -387,15 +346,69 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
--5.2,
-16.9,
-16.2
+-4.2,
+32.9,
+8.5
 ],
-"radius": 886.9,
+"radius": 940.7,
+"big": true
+},
+"ARGHigLeaf5": {
+"triangles": 16186,
+"sheets": [
+"Highwater\\HigHorn",
+"Highwater\\HigLeaf",
+"Highwater\\HigLeafB",
+"Highwater\\HigRim",
+"Highwater\\HigSkirt",
+"Highwater\\HigUnder"
+],
+"middle": [
+5.4,
+-0.6,
+17.1
+],
+"radius": 859.9,
+"big": true
+},
+"ARGHigLeaf6": {
+"triangles": 15894,
+"sheets": [
+"Highwater\\HigHorn",
+"Highwater\\HigLeaf",
+"Highwater\\HigLeafB",
+"Highwater\\HigRim",
+"Highwater\\HigSkirt",
+"Highwater\\HigUnder"
+],
+"middle": [
+-4.1,
+-6.4,
+18.1
+],
+"radius": 843.6,
+"big": true
+},
+"ARGHigLeaf7": {
+"triangles": 15878,
+"sheets": [
+"Highwater\\HigHorn",
+"Highwater\\HigLeaf",
+"Highwater\\HigLeafB",
+"Highwater\\HigRim",
+"Highwater\\HigSkirt",
+"Highwater\\HigUnder"
+],
+"middle": [
+-5.5,
+17.5,
+15.9
+],
+"radius": 889.0,
 "big": true
 },
 "ARGHigLeaf8": {
-"triangles": 16046,
+"triangles": 15898,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -405,15 +418,15 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
--7.4,
--3.7,
-17.4
+-1.0,
+-1.6,
+18.2
 ],
-"radius": 827.4,
+"radius": 827.2,
 "big": true
 },
 "ARGHigLeaf9": {
-"triangles": 16062,
+"triangles": 15886,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -423,24 +436,24 @@
 "Highwater\\HigUnder"
 ],
 "middle": [
-5.2,
-2.4,
--140.0
+7.8,
+2.2,
+-142.6
 ],
-"radius": 822.7,
+"radius": 819.1,
 "big": true
 },
 "ARGHigMoss9": {
-"triangles": 678,
+"triangles": 1290,
 "sheets": [
 "Highwater\\HigMoss"
 ],
 "middle": [
-259.5,
-126.5,
--323.4
+258.0,
+124.3,
+-340.5
 ],
-"radius": 554.5
+"radius": 557.5
 },
 "ARGHigNetStand": {
 "triangles": 1316,
@@ -456,43 +469,43 @@
 "radius": 178.3
 },
 "ARGHigPlanks12": {
-"triangles": 1846,
+"triangles": 2328,
 "sheets": [
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
-158.9,
--59.8,
+152.8,
+-47.9,
 5.2
 ],
-"radius": 177.5
+"radius": 188.9
 },
 "ARGHigPlanks23": {
-"triangles": 1846,
+"triangles": 2328,
 "sheets": [
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--151.3,
--78.6,
+-145.0,
+-66.0,
 5.0
 ],
-"radius": 181.6
+"radius": 193.5
 },
 "ARGHigPlanks45": {
-"triangles": 2046,
+"triangles": 2528,
 "sheets": [
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--1.6,
--24.3,
+10.7,
+-14.8,
 26.0
 ],
-"radius": 229.0
+"radius": 243.9
 },
 "ARGHigPlanks56": {
 "triangles": 2528,
@@ -508,17 +521,17 @@
 "radius": 256.9
 },
 "ARGHigPlanks67": {
-"triangles": 1946,
+"triangles": 2428,
 "sheets": [
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--14.3,
--8.3,
+-11.3,
+4.8,
 25.2
 ],
-"radius": 209.7
+"radius": 219.4
 },
 "ARGHigPlanks78": {
 "triangles": 2428,
@@ -544,21 +557,21 @@
 21.0,
 12.1
 ],
-"radius": 174.6
+"radius": 174.5
 },
 "ARGHigShrinePost": {
-"triangles": 5860,
+"triangles": 6482,
 "sheets": [
 "Highwater\\HigRock",
 "Tsonac\\TsoIn_timber",
 "Tsonac\\YsaFibre"
 ],
 "middle": [
--1.2,
-10.4,
+2.9,
+10.9,
 47.2
 ],
-"radius": 90.4
+"radius": 93.9
 },
 "ARGHigSmokeRack": {
 "triangles": 3334,
@@ -575,133 +588,134 @@
 "radius": 130.1
 },
 "ARGHigStalk1": {
-"triangles": 3228,
+"triangles": 2876,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
--90.7,
-134.3,
--288.8
+-77.7,
+85.1,
+-285.7
 ],
-"radius": 442.1
+"radius": 418.7
 },
 "ARGHigStalk2": {
-"triangles": 2980,
+"triangles": 2944,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
--61.4,
--197.6,
--363.6
+-80.4,
+-178.0,
+-363.1
 ],
-"radius": 412.1
+"radius": 410.5
 },
 "ARGHigStalk3": {
-"triangles": 3200,
+"triangles": 2724,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
-100.5,
--81.5,
--305.7
+132.3,
+-55.2,
+-306.4
 ],
-"radius": 453.9
+"radius": 429.4
 },
 "ARGHigStalk4": {
-"triangles": 2820,
+"triangles": 2532,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
-52.0,
--109.6,
--201.2
+38.3,
+-49.8,
+-199.1
 ],
-"radius": 383.6
+"radius": 382.5
 },
 "ARGHigStalk5": {
+"triangles": 2304,
+"sheets": [
+"Highwater\\HigHorn",
+"Highwater\\HigMoss"
+],
+"middle": [
+-137.0,
+-90.1,
+-206.5
+],
+"radius": 358.2
+},
+"ARGHigStalk6": {
+"triangles": 2828,
+"sheets": [
+"Highwater\\HigHorn",
+"Highwater\\HigMoss"
+],
+"middle": [
+70.6,
+138.5,
+-224.8
+],
+"radius": 373.3
+},
+"ARGHigStalk7": {
 "triangles": 2628,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
--139.5,
--89.9,
--204.6
+-121.2,
+1.9,
+-259.6
 ],
-"radius": 329.8
-},
-"ARGHigStalk6": {
-"triangles": 2992,
-"sheets": [
-"Highwater\\HigHorn",
-"Highwater\\HigMoss"
-],
-"middle": [
-88.8,
-148.9,
--225.3
-],
-"radius": 357.7
-},
-"ARGHigStalk7": {
-"triangles": 3028,
-"sheets": [
-"Highwater\\HigHorn",
-"Highwater\\HigMoss"
-],
-"middle": [
--150.5,
-8.6,
--255.3
-],
-"radius": 392.9
+"radius": 433.2
 },
 "ARGHigStalk8": {
-"triangles": 2908,
+"triangles": 2852,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
-112.4,
-139.4,
--302.1
+69.1,
+108.5,
+-303.4
 ],
-"radius": 410.3
+"radius": 418.4
 },
 "ARGHigStalk9": {
-"triangles": 2932,
+"triangles": 2812,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
--168.5,
-68.2,
--376.9
+-137.8,
+114.0,
+-376.5
 ],
-"radius": 408.2
+"radius": 399.1
 },
 "ARGHigTreads2": {
-"triangles": 2000,
+"triangles": 4488,
 "sheets": [
-"Tsonac\\TsoIn_timber"
+"Tsonac\\TsoIn_timber",
+"Tsonac\\YsaFibre"
 ],
 "middle": [
--2.7,
-16.8,
--174.3
+0.4,
+17.2,
+-175.1
 ],
-"radius": 546.8
+"radius": 554.4
 },
 "ARGHigTreads9": {
 "triangles": 1200,
@@ -709,10 +723,10 @@
 "Tsonac\\TsoIn_timber"
 ],
 "middle": [
--9.3,
--5.4,
--168.6
+-8.5,
+-8.7,
+-168.2
 ],
-"radius": 531.4
+"radius": 530.4
 }
 }

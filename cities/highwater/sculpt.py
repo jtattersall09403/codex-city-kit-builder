@@ -51,6 +51,17 @@ def beds(P, seed, thick=(.35, 1.1), block=(1.2, 3.4), turn=.5, dip=(.03, -.02), 
     return own, join*np.clip(.35+1.2*noise(P, seed+3, 3.1, 2), .1, 1), under
 
 
+def firm(F, h, thin=.20, shut=.0):
+    """Rock without splinters: what is thinner than `thin` metres goes, and, with shut, a hole narrower than that is filled."""
+    from scipy.ndimage import distance_transform_edt as edt
+    if shut:
+        core = edt(F < 0)*h > shut/2                           # where a ball of that size has its middle in air; air that no such ball reaches is filled
+        F = np.where((F < 0) & (edt(~core)*h > shut/2+h), .02, F)
+    core = edt(F >= 0)*h > thin/2
+    stays = edt(~core)*h <= thin/2+h
+    return np.where((F >= 0) & ~stays, -.02, F).astype("f4")
+
+
 def skin(F, ax, tris, keep=None, agg=5):
     """The surface between rock and air. keep(middles) says which faces stay."""
     import fast_simplification as fs

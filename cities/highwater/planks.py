@@ -7,7 +7,7 @@ import leaves
 from stock import ROPE, WOOD, beam, mesh, pole, rand, unit
 from lite import craft
 
-PAIRS = (("12", 1.25, 1), ("23", 1.25, 1), ("45", 1.15, 1), ("56", 1.15, 2), ("67", 1.2, 1), ("78", 1.15, 2), ("89", 1.3, 2))
+PAIRS = (("12", 1.25, 2), ("23", 1.25, 2), ("45", 1.15, 2), ("56", 1.15, 2), ("67", 1.2, 2), ("78", 1.15, 2), ("89", 1.3, 2))
 Z = np.array([0, 0, 1.])
 
 
@@ -62,13 +62,13 @@ def crossing(k, wide, ropes):
         x = R.uniform(-.03, .03)
         pole(M, c-s*(wide/2+.05)+f*x, c+s*(wide/2+.05)-f*x, .030, R, 5)
         for k in (-1, 1):
-            craft.turns(M, c+s*k*(wide/2-.09)-up*.035, s, .085, .17, 2, .014, ROPE, up=tuple(up))
+            craft.turns(M, c+s*(cut[1 if k < 0 else n-1])-up*.030, s, .080, .125, 2, .012, ROPE, up=tuple(up))       # down through the gap between two boards, round both, and up again
     for t in (.10, .90) if np.linalg.norm(d) < 4.5 else (.07, .5, .93):       # a pole under them, tied to each
         c = p+d*t-up*.035
         pole(M, c-s*(wide/2+.16), c+s*(wide/2+.14), .055, R)
         for i in (0, n-1):
             o = c+s*(cut[i]+cut[i+1])/2
-            craft.turns(M, o+up*.055, f, cut[i+1]-cut[i]+.02, .23, 2, .015, ROPE, up=tuple(up))
+            craft.turns(M, o+up*.017, f, cut[i+1]-cut[i]+.004, .215, 2, .013, ROPE, up=tuple(up))
     for e, v, n_ in ((p, -f, int(k0[0])), (q, f, int(k0[1]))):       # a log on the leaf carries the boards' ends: they are tied down to it, and pegs through the leaf hold it
         top = e+v*.22+up*(.055-.036)
         ends_ = [top+s*x for x in (-(wide/2+.12), wide/2+.10)]
@@ -80,7 +80,7 @@ def crossing(k, wide, ropes):
             pole(M, ends_[0]-h+v*.012*i, ends_[1]-h-v*.02*i, r_*1.02, R, 7)
         for i in (0, 2, 4):
             o = top+s*(cut[i]+cut[i+1])/2-up*r_
-            craft.turns(M, o+up*(.036+r_), f, cut[i+1]-cut[i]+.02, .115+2*r_, 2, .015, ROPE, up=tuple(up))
+            craft.turns(M, o+up*.038, f, cut[i+1]-cut[i]+.004, .082+2*r_, 2, .013, ROPE, up=tuple(up))
         for x in ends_:
             c = x+v*(r_+.045)+(top-x)*.12
             pole(M, c-up*(gap+.30), c+up*.10, .030, R, 6)
@@ -92,8 +92,8 @@ def crossing(k, wide, ropes):
         for x in (a, b):
             pole(M, x-Z*.25, x+Z*1.02, .05, R, 6)
             craft.lashing(M, x+Z*.93, Z, .080, .080, 3, .019, ROPE)
-        L = craft.sag(a+Z*.93, b+Z*.93, .06*np.linalg.norm(b-a)/2, 10)
-        craft.rope(M, L, .020, ROPE, sides=5)
+        L = craft.sag(a+Z*.93, b+Z*.93, .115*np.linalg.norm(b-a)/2*R.uniform(.8, 1.2), 10)
+        craft.rope(M, L, .024, ROPE, sides=5)
     return M
 
 
