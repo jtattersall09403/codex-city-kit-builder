@@ -6,7 +6,7 @@ You are Claude Opus 5.6 at medium effort, in a cloud session on the public repos
 
 We are making a game world on Skyrim Special Edition: the whole of Black Marsh, the marsh country of the Argonians. Its cities are built from kits and their rooms are filled by code, which puts each piece where its row says, by relation to a wall, a window or another piece. In 88 finished rooms the same gaps came back: a piece was missing, or the one we had was too wide for the wall it was meant for. Too many of those rooms read as sparse. You make the pieces that close those gaps, for every place at once.
 
-The player's eye is the judge. A shop has to look as if it has more to sell than it can show. A workshop has to look as if somebody put a tool down a minute ago. A home has to say who lives there.
+The player's eye is the judge. A shop has to look as if it has more to sell than it can show. A workshop has to look as if somebody put a tool down a minute ago. A home has to say who lives there. How full Skyrim's rooms are, by kind, is in `docs/rooms-for-furnishing.md`.
 
 ## The one line that must not be crossed
 

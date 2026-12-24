@@ -61,7 +61,7 @@ Kit metres become world units by x * 70 + 213176.3 (east) and y * 70 + 170762.2 
 | Bond house | two cells with a bed each, one dry, the other given over to a family of ducks; the gaoler's desk; the evidence chest and the prisoners' chest; and the locked store of seized moon sugar, with a guard's spot outside it | the gaoler Heshka |
 | Room over the gate | a bed, a window on the city, a floor board that lifts, and the sound of carts below | the captain |
 
-The rooms are Imperial shells that Argonian soldiers live in: mats beside old bunks, reed screens in round arches, bone pins in Imperial hooks. Colours: grey stone, marsh green, bone white, iron. Take the shells to the level of the city's best rooms, and furnish them as you build (`docs/furnish-while-building.md`). Skyrim's rooms of these kinds are full: nothing here may read as bare.
+The rooms are Imperial shells that Argonian soldiers live in: mats beside old bunks, reed screens in round arches, bone pins in Imperial hooks. Colours: grey stone, marsh green, bone white, iron. Take the shells to the level of the city's best rooms, and furnish them as you build (`docs/furnish-while-building.md`). How full Skyrim's rooms of these kinds are is in `docs/rooms-for-furnishing.md`, "How full a room is": aim at the middle.
 
 ## How to make it good
 
