@@ -137,7 +137,7 @@ def walls(g, k, C, r, lay, all_):
     for P, N in C:
         if len(done) >= most: break
         if any(np.hypot(*(P[:2]-q[:2])) < 4.2 for q in all_): continue
-        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.), strands=(3.2, .72, 1.2), hides=(2.4, 1.25, .75))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, max(7, round(h/.11)))); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
+        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.), strands=(3.2, .72, 1.2), hides=(1.5, 1.2, 1.15))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, max(7, round(h/.11)))); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
         if (t < 0).any() or not np.isin(g.mat[t], WALLED).all() or (g.mat[t] == 'worn').mean() > .15: continue
         f = np.polyfit(Z.ravel(), d, 1)          # a battered wall leans away: what hangs on it leans with it
         if np.abs(np.polyval(f, Z.ravel())-d).max() > .05 or not -.02 < f[0] < .35: continue
