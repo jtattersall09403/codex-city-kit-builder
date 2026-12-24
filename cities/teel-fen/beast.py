@@ -246,8 +246,6 @@ def plates(M, S, g, coarse=False):
             p = ring(np.array(y), np.array(th))
             if belly(p[None])[0] < .45 or min(q.near(p[None])[0][0] for q in S.legs) < .6:          # none over the opening, and none where a leg goes into the back
                 continue
-            if -6.6 < y < -3.4 and p[2] > 4.2:          # nor in the raised leg's own shadow on the ridge, where one reads as a black patch
-                continue
             f = lambda e: ring(np.array(y), np.array(th+e))
             n = unit(np.cross(f(.02)-f(-.02), V(0, 1, 0)))
             n = n if n @ (p-V(CX[3], y, 2)) > 0 else -n

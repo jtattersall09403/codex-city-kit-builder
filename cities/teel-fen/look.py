@@ -30,7 +30,7 @@ def views(at):
 def main():
     a = sys.argv[1:]
     a = a[a.index("--")+1:] if "--" in a else a
-    big, sun = "--big" in a, (27, 62) if "--morning" in a else (27, 238)          # what looks east is drawn in the morning
+    big, sun = "--big" in a, (27, 62) if "--morning" in a else (27, 262) if "--west" in a else (27, 238)          # what looks east is drawn in the morning; --west: later, when the raised leg's shadow falls clear of the ridge
     out, *want = [q for q in a if not q.startswith("--")]
     D = pickle.loads((HERE/"draft"/"maps"/"scene.pkl").read_bytes())
     sys.path.insert(0, str(HERE))

@@ -5,11 +5,11 @@ At 90 or over: **8 of 8**
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline, black on white, beside the other places | 90 | nothing: [outline.jpg](outline.jpg) | 8109bda |
-| 2. The crocodile, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | 8109bda |
-| 3. Grown root as a family | 90 | nothing: [the page](../../../kits/root-and-sap/README.md) | a925c9b |
-| 4. The last figure, the twelve kinds, the line | 90 | see below | eb8d340 |
-| 5. The egg house, furnished | 90 | see below | a925c9b |
-| 6. The slump and the room of hands | 90 | see below | 789037a |
+| 2. The crocodile, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | bd62be90 |
+| 3. Grown root as a family | 90 | nothing: [the page](../../../kits/root-and-sap/README.md) | bd62be90 |
+| 4. The last figure, the twelve kinds, the line | 90 | see below | bd62be90 |
+| 5. The egg house, furnished | 90 | see below | bd62be90 |
+| 6. The slump and the room of hands | 90 | see below | bd62be90 |
 | 7. Outdoor spaces, furnished | 90 | see below | a925c9b |
 | 8. Handover | 90 | nothing: [handover.md](../draft/handover.md) | 789037a |
 
@@ -68,6 +68,25 @@ None of the pictures left for studies was used: the four answered every question
 | The egg | thick roots climb it both ways, cross and split, and close in a collar round the smoke hole; the lip carries roots down from the crown |
 | The last figure | the same method, finer: she kneels with one hand held out, once with a smooth oval and once with her face |
 
+## The readings for the second hand-over
+
+Two readers who were told nothing looked at the 24 pictures, one after each round of cures. The words of the second one are in [seen.json](../draft/seen.json) as written.
+
+| What they found | What was done |
+|---|---|
+| Grain that breaks across a face, smeared patches | corners near the line between two roots are moved onto it, and no face takes its bark from another root than its neighbours (`valleys` and `owner` in `kits/root-and-sap/grown.py`) |
+| Roots that end in the air | `kits/root-and-sap/ends.py` finds every open end that lies in nothing, and a test runs it on four models |
+| Back plates of the crocodile all alike and laid on | they differ in size, turn and wear, some are lost, and they are of the hide's own wood |
+| No floor in the crocodile | black mud with half-sunk lengths of rib |
+| Finger posts alike | one stands, one leans high over the walk, one is a forked stump |
+| A face of patches | rubbed wood with one straight grain and one line drawn round it |
+| Flat boards behind the roots of the room | earth |
+| Loose chips in the room: beside the shelf, and of sap | the shavings lie in small heaps on the shelf; each vein of sap is round and both its ends go down into the wood |
+| One hand without an arm | a whole forearm comes up out of the wall below it |
+| A dark flat sheet with thin sticks under the right-hand root of the slump | a third great root lies there on the edge of the bank; the sticks are gone |
+| A flat black patch at the foot of the crocodile's raised leg | it was the shadow of the raised foot, proved with a ray from the patch to the sun: no face of the model is wrong. The picture is taken with the sun further west |
+| A plain drum round the smoke hole, a hearth like a lid | the ends of the roots stand up torn round the hole; baked clods and burnt ends lie round the ash |
+
 ## Left at 90
 
 - The hat, the scarf, the bowls and the shells of the studies are ready-made pieces and have spots; the pictures do not show them.
@@ -97,7 +116,9 @@ None of the pictures left for studies was used: the four answered every question
 | The last figure, the way down and the lengths of the room count as landmarks in the cost check, as the egg and the beast do | each is one thing of its kind, seen from a step away |
 | All 34 figures are models of their own, 12 kinds with two or three shapes of each | a changed arm on one model shows as a copy at ten metres; a shape costs one small file and no more triangles on the screen |
 | One of the figures with backward knees stands apart by the road | the [brief](../../../docs/briefs/teel-fen.md) calls for a middling one there, whose knees go wrong |
-| The slump lies behind the twentieth figure from the tree, now at x -5.6 and no longer at -20 | the line became shorter, and in the brief the slump lies behind that figure |
+| The slump lies behind the twentieth figure from the tree, now at x -2.7 | the line became shorter, and at x -5.6 it lay on the world's road; the ground is level with the sill of its gap |
+| Mud heaped round the foot of each figure was tried and taken out | it read as a slab of stone and covered the roots that hold them |
+| The rooms are pictured without the beds, chest and lamp | the task allows no stand-in in a picture, though the lead offered plain ones |
 | The slump goes down northward from the line | the walk along the line is on its south side, so the way down is seen from it |
 | The ground is changed only under the beast and the egg and in the slump | the survey is the real ground; all else stands on it as it is |
 | The sheets are painted by code from the shared bark recipe: strand, skin, mud, moss, amber | five sheets of the six allowed, and no bake |
