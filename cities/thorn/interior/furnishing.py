@@ -258,8 +258,8 @@ class Fit:
 
     def glass(self, t):
         """Whether a hung thing covers part of a window. The pane stands back in the wall; a shelf may run on under its sill."""
-        r, up = (.12, .04) if t.t.piece.get('tops') else (.25, .04)
-        return any(min(t.hi, z1)-max(t.lo, z0) > up and t.plan.intersection(LineString([(x0, y0), (x1, y1)]).buffer(r, cap_style='flat')).area > .0015 for x0, y0, x1, y1, z0, z1 in self.panes())
+        r, up = (.12, .04) if t.t.piece.get('tops') else (.25, .04)          # nor its surround of stone
+        return any(min(t.hi, z1)-max(t.lo, z0) > up and t.plan.intersection(LineString([(x0, y0), (x1, y1)]).buffer(r, cap_style='square')).area > .0015 for x0, y0, x1, y1, z0, z1 in self.panes())
 
     def hides(self, t, h):
         """Whether a standing thing hides a hung one from the room: a quarter of its height behind it, and a third of its width."""
@@ -273,9 +273,10 @@ class Fit:
 
     def across(self, t):
         """Whether a thing taller than a table stands into the frame of a way through, or along the parapet of a stairwell."""
-        if t.t.piece['kind'] in ('hung', 'rug', 'over', 'bed', 'seat') or t.t.on is not None or t.hi-t.lo < 1.2: return False
+        if t.t.piece['kind'] in ('hung', 'rug', 'over') or t.t.on is not None: return False
+        low = t.t.piece['kind'] in ('bed', 'seat') or t.hi-t.lo < 1.2          # a bench or a table may stand near a way, never across half of it
         if not hasattr(self, 'ways_'): f = WORK/self.rec['shell']/'ways.json'; self.ways_ = json.loads(f.read_text()) if f.exists() else []
-        return any(abs(z-t.lo) < .5 and LineString([(x0, y0), (x1, y1)]).buffer(.8 if k == 'way' else .3, cap_style='flat').intersection(t.plan).area > .012 for k, x0, y0, x1, y1, z in self.ways_)
+        return any(abs(z-t.lo) < .5 and not (low and k != 'way') and LineString([(x0, y0), (x1, y1)]).buffer(.45 if low else .8 if k == 'way' else .3, cap_style='flat').intersection(t.plan).area > (.07 if low else .012) for k, x0, y0, x1, y1, z in self.ways_)
 
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat

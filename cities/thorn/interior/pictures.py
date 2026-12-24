@@ -1,8 +1,8 @@
 """One clean picture of every interior for its reader: each room once, from where most of it is in view, on one sheet (progress/rooms/<cell>.jpg).
-Held pieces are left out, for a stand-in is not what the game will show.   python pictures.py [cells]      python pictures.py --record: the rows for tools/handover.py"""
+The loose things of rooms/loose are drawn as stand-ins at their measured size (the game shows its own); a held piece that would be a block is left out.   python pictures.py [cells]      python pictures.py --record: the rows for tools/handover.py"""
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
-os.environ['ONLY_MADE'] = '1'
+os.environ['ONLY_MADE'] = 'goods'
 HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/rooms'; CELL = (800, 450); GAP = 6
 
 

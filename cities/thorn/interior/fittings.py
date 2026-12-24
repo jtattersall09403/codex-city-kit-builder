@@ -53,7 +53,13 @@ def hearth(style, H, grand=False):
     else: B(m, 'beam', -w/2-.1, w/2+.1, 0, d+.08, z1, z1+.24, .9, 's')
     z2 = z1+.27; tw, td = (.40, .34) if style in ('dres', 'velothi', 'reed', 'civic') else (.62, .5); q = lambda x, y, z: np.array([x, y, z], float); s = skin                          # the breast, drawn in towards the ceiling
     A = [q(w/2*.94, d*.92, z2), q(-w/2*.94, d*.92, z2), q(-w/2*.94, 0, z2), q(w/2*.94, 0, z2)]; zm = min(H, z2+1.7); C = [q(w/2*tw*1.25, td*.8, zm), q(-w/2*tw*1.25, td*.8, zm), q(-w/2*tw*1.25, 0, zm), q(w/2*tw*1.25, 0, zm)]
-    for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(s, A[i], A[j], C[j], C[i], None, np.array([.9, .9, .75, .75])[:, None]*np.ones(3)*tone)
+    for i, j in ((1, 2), (3, 0)): m.quad(s, A[i], A[j], C[j], C[i], None, np.array([.9, .9, .75, .75])[:, None]*np.ones(3)*tone)
+    V_ = np.linspace(0, 1, 6); U_ = np.linspace(0, 1, 7); G_ = np.array([[(A[0]*(1-a)+A[1]*a)*(1-b)+(C[0]*(1-a)+C[1]*a)*b for a in U_] for b in V_]); k_ = TILE.get(s, 1.); L_ = np.array([[.90-.15*b-.50*math.exp(-((a-.5)/(.13+.13*b))**2)*(1-b)**.8 for a in U_] for b in V_]); m.grid(s, G_, G_[..., [0, 2]]/k_, L_[..., None]*np.ones(3)*tone, True, normal([G_[0, 0], G_[0, 1], G_[1, 1]])[1] < 0)          # the smoke that gets out has blackened the breast over the fire
+    for y_ in (H-.74, H-.13):          # a moulding is carried round the breast where the room's own runs, and one where it meets a flat ceiling
+        t_ = (y_-z2)/(zm-z2)
+        if t_ < .12: continue
+        t_ = min(t_, 1.); a_, b_ = A[0]+(C[0]-A[0])*t_, A[1]+(C[1]-A[1])*t_; wd = strip is None and style in ('timber',); path(m, 'beam' if wd else 'trim', [[a_[0]+.03, 0, y_], [a_[0]+.03, a_[1]+.02, y_], [b_[0]-.03, a_[1]+.02, y_], [b_[0]-.03, 0, y_]], .14, .05, None if wd else T('mould'), .9*float(np.mean(tone)), normal=(0, 0, 1.)) if False else B(m, 'beam' if wd else 'trim', b_[0]-.045, a_[0]+.045, 0, a_[1]+.05, y_-.07, y_+.07, .9*tone, 's', '' if wd else 'mould')
+    zc = .10+oh*.80; B(m, 'bronze', w/2-w/2-ow/2-.02, ow/2+.02, .34, .365, zc, zc+.025, .34); [m.beam('bronze', [.16+.012*(i % 2), .352, zc-.05*i], [.16-.012*(i % 2), .352, zc-.05*(i+1)], .016, .016, .34) for i in range(5)]; m.beam('bronze', [.16, .352, zc-.25], [.19, .352, zc-.29], .014, .014, .34); m.beam('bronze', [.19, .352, zc-.29], [.215, .352, zc-.25], .014, .014, .34)          # an iron bar across the chimney's throat and a pot chain
     if H > zm+.02:
         E = [p+[0, 0, H-zm] for p in C]
         for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(s, C[i], C[j], E[j], E[i], None, np.array([.75, .75, .6, .6])[:, None]*np.ones(3)*tone)
@@ -306,10 +312,12 @@ def pilaster(style, h):
     m.boxes.append([0, d/2, h/2, 2*w, d, h, 0.]); return m
 
 
-def corbel(style):
+def corbel(style, low=False):
     """Stepped stone under a rib's springing. Its top is at z = 0."""
     m = Mesh(); s = tone(style); mat = 'dressed' if style != 'velothi' else 'block'
-    for k, (e, d) in enumerate(((.10, .09), (.15, .15), (.20, .21), (.25, .28))): z = -.56+k*.14; B(m, mat, -e, e, -.05, d, z, z+.14, (.66+.1*k)*s, 's'+('t' if k < 3 else ''))
+    for k, (e, d) in enumerate(((.10, .09), (.15, .15), (.20, .21), (.25, .28))):
+        if low and k < 3: continue          # over the point of an arch there is room for one stone
+        z = -.56+k*.14; B(m, mat, -e, e, -.05, d, z, z+.14, (.66+.1*k)*s, 's'+('t' if k < 3 else ''))
     return m
 
 
@@ -576,7 +584,7 @@ def springs(c, r):
         if any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t > r.info['spring']-.4 for h in r.holes[i]): continue
         done.append(p)
         if r.building in PUBLIC and clear(i, s, 9): stand(i, s, round(r.info['spring'], 2), w); continue
-        n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
+        r.info.setdefault('corbels', []).append(np.asarray(p, float)); low = any(h.s-h.w/2-.25 < s < h.s+h.w/2+.25 and h.h0+h.t+.27 > r.info['spring']-.56 for h in r.holes[i]); n = f'Corbel{"Low" if low else ""}_{r.style}'; c.pieces.setdefault(n, corbel(r.style, low)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
 DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.9, Canal03=1.4, MerchantHall=2.6, Ulvarys=1.8, NineReturn1=1.7)          # houses of dark board or stone drink the light: their lanterns burn stronger
@@ -589,6 +597,7 @@ def lights(c, r, F, n):
         L = r.length(i)
         for s in np.arange(.5, L-.4, .4):
             if any(h.s-h.w/2-.3 < s < h.s+h.w/2+.3 for h in r.holes[i]): continue
+            if any(math.dist(r.spot(i, s), q) < .5 for q in r.info.get('corbels', [])): continue
             if any(a-.1 < s < b+.1 and k in ('stair', 'well') for a, b, k in r.claims[i]): continue
             if any(q['wall'] == i and q['room'] == r.id and (q['extent'][2] > 1.5 or q['role'] == 'own wall') and math.dist(r.spot(i, s)-c.origin[:2], q['position'][:2]) < q['extent'][0]/2+.15 for q in c.reserves): continue
             cand.append((i, s, r.spot(i, s, .2)-c.origin[:2]))

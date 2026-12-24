@@ -52,8 +52,8 @@
   {"id": "loose-50", "edid": "BasicTankard01", "record": "MISC", "on": "sign-b", "goods": "goods-i", "pose": [-3.845, -1.896, 1.65, 4.7124], "owner": "the Dravels"},
   {"id": "loose-51", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [1.174, 0.375, 0.0, 3.1285], "owner": "Hloris Dravel"},
   {"id": "loose-52", "edid": "Glazed02Jug01", "record": "MISC", "on": "bed-b", "pose": [-4.412, 1.022, 0.0, 4.7134], "owner": "Tedryn Dravel"},
-  {"id": "loose-53", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [2.184, -1.656, 0.0, 6.2749], "owner": "the Dravels"},
-  {"id": "loose-54", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [2.588, -1.665, 0.0, 6.2749], "owner": "the Dravels"},
-  {"id": "loose-55", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.017, -1.602, 0.0, 6.2569], "owner": "the Dravels"},
-  {"id": "loose-56", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.457, -1.609, 0.0, 6.2569], "owner": "the Dravels"}
+  {"id": "loose-53", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [2.2, -1.656, 0.0, 6.2749], "owner": "the Dravels"},
+  {"id": "loose-54", "edid": "GlazedJugSmall01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [2.604, -1.665, 0.0, 6.2749], "owner": "the Dravels"},
+  {"id": "loose-55", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.033, -1.602, 0.0, 6.2569], "owner": "the Dravels"},
+  {"id": "loose-56", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "goods": "along-a", "pose": [3.473, -1.609, 0.0, 6.2569], "owner": "the Dravels"}
  ]}

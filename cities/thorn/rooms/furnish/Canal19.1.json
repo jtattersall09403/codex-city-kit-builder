@@ -12,6 +12,6 @@
   {"piece": "thorn small hanging", "role": "dressing", "why": "brought from the old house", "put": {"hung": "w", "in": "zone:1.0", "along": 0.9, "height": 1.6}, "id": "sign-a", "pose": [-2.371, 2.108, 1.177, 1.5708], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "part-aa", "piece": "thorn long crate", "role": "store", "put": {"middle": ["wall-shelf-1", "dresser-1", "hearth-1"], "faces": "s"}, "why": "long goods: poles, rolled mats and oars", "pose": [-1.341, 1.308, 0.0, 0.0], "form": "thorn:FurnitureThornLongCrate"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "tools", "owner": "Bralsa Hlerith", "amount": "few", "why": "long goods: poles, rolled mats and oars. Here: a small lamp shaped like a boat and a wreath of blue flowers"},
-  {"id": "part-ab", "piece": "dres settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.674}, "why": "a place to read lying back", "user": "Bralsa Hlerith", "pose": [0.324, -0.758, 0.0, 4.2352], "form": "thorn:FurnitureDresSettle"}
+  {"id": "part-ab", "piece": "dres settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.674}, "why": "a place to read lying back", "user": "Bralsa Hlerith", "pose": [0.303, -0.798, 0.0, 4.2352], "form": "thorn:FurnitureDresSettle"}
  ],
  "left_free": []}

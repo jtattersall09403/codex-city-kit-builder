@@ -7,13 +7,6 @@
   {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [2.065, -1.36, 1.644, 3.0767], "owner": "Slow-Rain"},
   {"id": "loose-6", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.914, -1.658, 1.63, 3.1374], "owner": "Slow-Rain"},
   {"id": "loose-7", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.962, -1.871, 1.63, 3.2653], "owner": "Slow-Rain"},
-  {"id": "loose-8", "edid": "Flagon", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.678, 2.678, 1.63, 1.7551], "owner": "Slow-Rain"},
-  {"id": "loose-9", "edid": "FoodCarrot", "record": "ALCH", "on": "sign-a", "goods": "goods-c", "pose": [-1.492, 2.672, 1.773, 3.123], "owner": "Slow-Rain"},
-  {"id": "loose-10", "edid": "FoodCarrot", "record": "ALCH", "on": "sign-a", "goods": "goods-c", "pose": [-1.366, 2.684, 1.773, 5.4865], "owner": "Slow-Rain"},
-  {"id": "loose-11", "edid": "BasicTankard01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-0.809, 2.679, 1.63, 1.5708], "owner": "Slow-Rain"},
-  {"id": "loose-12", "edid": "GlazedCup01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.011, 2.679, 1.63, 5.8878], "owner": "Slow-Rain"},
-  {"id": "loose-13", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-d", "pose": [1.48, -2.59, 1.644, 4.8589], "owner": "Slow-Rain"},
-  {"id": "loose-14", "edid": "RuinsLinenPile01", "record": "MISC", "on": "sign-b", "goods": "goods-d", "pose": [1.003, -2.58, 1.73, 4.7124], "owner": "Slow-Rain"},
-  {"id": "loose-15", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [-1.821, 1.587, 0.0, 3.2157], "owner": "Slow-Rain"},
-  {"id": "loose-16", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [0.599, 2.44, 0.0, 3.0896], "owner": "Slow-Rain"}
+  {"id": "loose-8", "edid": "GlazedCandles01", "record": "MISC", "on": "bed-a", "pose": [-1.811, 1.555, 0.0, 3.0439], "owner": "Slow-Rain"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.592, 2.457, 0.257, 3.1093], "owner": "Slow-Rain"}
  ]}

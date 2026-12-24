@@ -1082,6 +1082,14 @@ def bale(m, c, w, d, h, yaw=0., col=1.):
     for x in (-.46, .46):
         L = [(-d/2, .02), (-d/2-.012, h*.5), (-d/2, h-.02), (-d*.2, h+.012), (d*.2, h+.012), (d/2, h-.02), (d/2+.012, h*.5), (d/2, .02)]; Y = np.array(L)
         P = np.array([[(x*w/2+q, y*(1+k), h/2+(z-h/2)*(1+k)) for y, z in Y] for q, k in ((-.018, .0), (-.012, .035), (.012, .035), (.018, .0))]); m.grid('joiner', P@R+c, np.stack(np.broadcast_arrays(np.linspace(0, 1.6, len(Y))[None], np.linspace(v0_+.003, v1_-.003, 4)[:, None]), -1))
+def sack(m, c, w, d, h, yaw=0., seed=1, col=1.):
+    """A full grain sack on its side: round where the grain is, flat where it lies, each end sewn to a lip with two ears."""
+    G = np.random.default_rng(seed); S = np.array([-1, -.955, -.90, -.72, -.30, .22, .70, .90, .955, 1]); N = 11; A = np.linspace(-.5*math.pi, 1.5*math.pi, N); R = np.array([[math.cos(yaw), math.sin(yaw)], [-math.sin(yaw), math.cos(yaw)]]); P = np.zeros((N, len(S), 3)); lump = 1+G.uniform(-.05, .05, (N, len(S))); lump[-1] = lump[0]
+    for i, s in enumerate(S):
+        e = abs(s); full = max(.075, (1-min(1, e/.97)**4.5)**.55); wide = 1+.06*(e > .99) if e > .93 else .90+.10*(1-e**4); wide = .90 if .93 < e < .99 else wide; y = np.sign(np.cos(A))*np.abs(np.cos(A))**.72; z = np.sign(np.sin(A))*np.abs(np.sin(A))**.80
+        L = lump[:, i] if e < .85 else 1; P[:, i, 0] = s*w/2-np.sign(s)*.018*(1-y*y)*(e > .93); P[:, i, 1] = y*wide*d/2*L; P[:, i, 2] = h*.46+np.where(z < 0, z*.46, z*.54)*h*full*L-.05*h*(e > .93)
+    P[..., :2] = P[..., :2]@R; P += np.asarray(c, float); lay(m, P, 'linen', w, 2*(d+h)*.86, col)
+    for i in (0, -1): v = P[:, i]; k = (N-1)//2; lay(m, np.stack([v[:k+1], v[:k-1:-1]]), 'linen', d, .02, np.asarray(col)*.62, i == 0)          # the sewn lip has a thickness
 @piece('thorn bales', 'bales', 'store', 'any', TON)
 def _(m):
     for k, (x, y, z, yaw) in enumerate(((-.47, .02, 0, 1.55), (.47, -.02, 0, 1.60), (-.03, -.22, .53, .03), (.02, .24, .53, -.02), (-.30, .02, 1.06, 1.50))): bale(m, (x, y, z), .94, .88 if k < 2 or k == 4 else .46, .52, yaw, (1.0, .97, .9) if k % 2 else (.92, .84, .72))
@@ -1091,7 +1099,7 @@ def _(m):
     for k in range(5):
         for s in (-1, 1):
             if k == 4 and s > 0: continue
-            q = s*.225; turned = k % 2; x, y = (q, 0) if turned else (0, q); cushion(m, (x+G.uniform(-.02, .02), y+G.uniform(-.02, .02), k*.185), .86, .47, .25, 'linen', 6, 5, (math.pi/2 if turned else 0)+G.uniform(-.06, .06), n, np.array((.80, .66, .46))*G.uniform(.88, 1.06)); n += 1
+            q = s*.225; turned = k % 2; x, y = (q, 0) if turned else (0, q); sack(m, (x+G.uniform(-.02, .02), y+G.uniform(-.02, .02), k*.183), .88, .46, .215, (math.pi/2 if turned else 0)+G.uniform(-.06, .06), n, np.array(((.80, .66, .46), (.72, .62, .47), (.86, .70, .44))[n % 3])*G.uniform(.86, 1.06)); n += 1
 @piece('thorn rice bin', 'rice bin', 'store', 'any', TON)
 def _(m):
     w, d, h = 1.5, .78, .74

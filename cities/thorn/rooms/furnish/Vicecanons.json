@@ -18,7 +18,7 @@
   {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "tools", "owner": "the Vicecanons' clerk", "amount": "some", "why": "lamps, oil and rope for the night round. Here: a list of witnesses, a dagger with a ticket on it and a jar of nails"},
   {"id": "part-ac", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.002}, "why": "counted at each change of the watch", "pose": [5.146, -1.692, 0.0, 3.1425], "form": "thorn:FurnitureThornArmsRack"},
   {"id": "part-ad", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.138}, "why": "water for a week, in case the gate is shut", "pose": [3.821, -1.453, 0.0, 3.1425], "form": "thorn:FurnitureThornCaskCradle"},
-  {"id": "part-ae", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.654}, "why": "not yet entered in the book", "pose": [-0.731, -1.446, 0.0, 3.1425], "form": "thorn:FurnitureThornSackPile"},
+  {"id": "part-ae", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.654}, "why": "not yet entered in the book", "pose": [-0.725, -1.431, 0.0, 3.1425], "form": "thorn:FurnitureThornSackPile"},
   {"id": "part-af", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.381}, "why": "hands first, then the goods", "pose": [1.83, -1.646, 0.0, 3.1425], "form": "thorn:FurnitureThornWashstand"}
  ],
  "left_free": []}

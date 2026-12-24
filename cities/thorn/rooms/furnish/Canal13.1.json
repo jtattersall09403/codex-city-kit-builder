@@ -17,7 +17,7 @@
   {"id": "goods-b", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "Rovo Drinith", "amount": "few", "why": "small things in daily use. Here: a list with no names on it and a knife under a glove", "serves": ["homes"]},
   {"id": "own-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.0-1", "along": 0.7, "height": 1.75}, "why": "it covers a hole in the plaster", "pose": [1.021, 2.564, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "kept-a", "piece": "tied sack", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "sold as rock salt", "pose": [2.614, 2.306, 0.0, 6.2832], "form": "ware:TiedSack"},
-  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:1.0", "along": 0.18, "height": 1.5}, "id": "sign-a", "pose": [-1.855, 2.466, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:1.0", "along": 0.18, "height": 1.5}, "id": "sign-a", "pose": [-1.857, 2.466, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-a"}, "goods": "household", "owner": "Rovo Drinith", "amount": "some", "why": "the good things, out of reach. Here: a receipt, burnt at one end, a lockpick and a cup with no handle"}
  ],
  "left_free": []}

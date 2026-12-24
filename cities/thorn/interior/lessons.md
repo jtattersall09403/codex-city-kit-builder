@@ -55,3 +55,8 @@ seen in fifty. Cure first, draw all rooms again once, then read.
 | One board looked like four | A wide sheet of boards laid across a narrow piece | Each piece of wood takes one board of the sheet, clear of its joints | `furniture.py` `plank` |
 | Every bookcase held the same books | One model | Four fillings of one size, dealt out so that no two in a house are alike | `furniture.py` `CASES`, `furnishing.py` `cases` |
 | Racks across doorways and stairheads | Only walking room was checked | A tall thing keeps out of the frame of a way through, and off the parapet of a stairwell | `furnishing.py` `across` |
+| Arches cut off flat by the ceiling | A way through on raised ground reached above the springing of the vault | The vault springs from above it, or the room has a flat ceiling | `shells.py` `vault` |
+| Ribs and corbels that came down on a window's point | Ribs were spaced from the middle of the room alone | No rib over an opening; a corner's corbel there is one low stone | `shells.py` `vault`, `fittings.py` `corbel` |
+| Two posts jammed together at a stairhead | The stair and the parapet each set their own | The parapet leaves out the post that stands there | `shells.py` `guard` |
+| A lamp inside a corbel | Lamps looked for free wall and corbels are not on it | Lamps keep half a metre from every corbel | `fittings.py` `lights` |
+| Rooms that read as empty in a picture and are not | The goods are the game's own, and were left out | Our own readers get them as stand-ins | `pictures.py` |

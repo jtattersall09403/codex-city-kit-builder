@@ -11,6 +11,7 @@ from shapely.geometry import Polygon
 from furnish.put import Thing, table
 from lite.mesh import Mesh
 MADE = bool(os.environ.get('ONLY_MADE'))
+READER = os.environ.get('ONLY_MADE') == 'goods'          # for our own cold reader: the loose things and turned forms are drawn too, or every shelf reads as empty; still never a block
 MAT = dict(bed='weave', rug='reeds', container='boards', store='weave', small='bronze', station='bronze', hung='weave', over='reeds')
 OWN = {'crate': 'boards', 'firewood': 'beam', 'tall jar': 'lime', 'wide jar': 'lime', 'wall shelf': 'beam', 'cloak pegs': 'beam', 'washstand': 'beam', 'scroll chest': 'boards', 'hanging lantern': 'bronze', 'wind chimes': 'bronze', 'store barrel': 'beam'}
 TINT = {'drying elves ear': (.5, .62, .32), 'drying frost mirriam': (.55, .66, .4), 'sleeping pallet': (1.05, .95, .8), 'tall jar': (.95, .5, .32), 'wide jar': (1., .7, .5)}
@@ -60,12 +61,13 @@ def mesh(k):
     for r in f['things']:
         if 'pose' not in r or 'piece' not in r: continue
         n = r['piece']
-        if MADE and W.STAND_INS.get(n, n) not in W.PIECES: continue
+        if MADE and not READER and W.STAND_INS.get(n, n) not in W.PIECES: continue
         if n not in bank: bank[n] = W.build(W.STAND_INS.get(n, n)) if W.STAND_INS.get(n, n) in W.PIECES else stand_in(n, P[n])
         if bank[n] is not None:
             x, y, z, a = r['pose']; q = Mesh()
             for mat, rows in bank[n].parts.items(): q.parts[mat] = list(rows)
             m.add(q, (x, y, z), a); continue
+        if MADE: continue
         p = P[n]; mat = OWN.get(n) or MAT.get(p['kind'], 'beam'); col = np.array(TINT.get(n, (1., 1., 1.)))
         for lo, hi, outs in Thing(r, p, r['pose']).layers():
             for o in outs:
@@ -75,7 +77,7 @@ def mesh(k):
                     g = np.array(g.exterior.coords)[:-1]; g = g if Polygon(g).exterior.is_ccw else g[::-1]; hi = max(hi, lo+.012)
                     top = np.c_[g, np.full(len(g), hi)]; m.poly(mat, top, col=col); m.poly(mat, np.c_[g, np.full(len(g), lo)][::-1], col=col*.7)
                     for a, b in zip(g, np.roll(g, -1, 0)): m.quad(mat, [*a, lo], [*b, lo], [*b, hi], [*a, hi], col=col)
-    return build.merge_sheets(m if MADE else loose(m, k))
+    return build.merge_sheets(m if MADE and not READER else loose(m, k))
 
 
 # How the loose things are drawn: (word in its name, form, sheet, colour). Forms of turned things are (share of width, share of height).

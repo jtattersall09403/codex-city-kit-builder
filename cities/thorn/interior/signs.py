@@ -11,10 +11,11 @@ W_ = lambda q: 'beam' if q not in STONE else 'dressed'
 
 
 BOSS = ((1., 0., .62), (1., .040, .80), (.93, .050, 1.), (.80, .050, 1.), (.74, .024, .66), (.60, .022, .80), (.52, .036, .95), (.30, .058, 1.), (0., .066, 1.04))          # how far out, how proud, how light: a rim, a sunk ring, a boss
-def carved(m, x, z, r, col=1., n=16):
+PAINT = (((1, 1, 1), (.42, .80, .72), (1., .74, .42)), ((1, 1, 1), (1., .55, .36), (.95, .92, .84)))          # rim, sunk ring and boss, washed with colour that has worn thin
+def carved(m, x, z, r, col=1., n=16, paint=None):
     """One round stone cut in the wall: a flat rim with a rounded arris, a sunk ring and a boss that swells to its middle. Its stone is the plain strip bent round."""
     a = np.linspace(0, math.tau, n+1); v0, v1 = T('plain'); s = np.r_[0, np.cumsum([math.hypot((p[0]-q[0])*r, p[1]-q[1]) for p, q in zip(BOSS, BOSS[1:])])]; s = v0+(v1-v0)*(.08+.84*s/s[-1]); P = np.array([[(x-r*k*math.cos(t), d, z+r*k*math.sin(t)) for t in a] for k, d, _ in BOSS]); U = np.array([[(x*.37+z*.21+t*r/4*.8, v) for t in a] for v in s])
-    m.grid('trim', P, U, np.repeat([col*c for *_, c in BOSS], n+1)[:, None]*np.ones(3), True, normal([P[2, 0], P[2, 1], P[3, 1]])[1] < 0)
+    m.grid('trim', P, U, np.repeat([col*c*np.array(PAINT[paint % 2][0 if j < 4 else 1 if j < 6 else 2] if paint is not None else (1, 1, 1.)) for j, (*_, c) in enumerate(BOSS)], n+1, 0), True, normal([P[2, 0], P[2, 1], P[3, 1]])[1] < 0)
 
 
 def discs(st, w, z=1.9, r=.17, two=False):
@@ -22,7 +23,7 @@ def discs(st, w, z=1.9, r=.17, two=False):
     m = Mesh(); n = max(3, round(w/.46))
     for row in range(2 if two else 1):
         for x in (np.arange(n-row)-(n-1-row)/2)*w/n:
-            carved(m, x, z+row*.42, r, .93 if row else 1.)
+            carved(m, x, z+row*.42, r, .93 if row else 1., paint=round(x*9)+row)
     return m
 
 

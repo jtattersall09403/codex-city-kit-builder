@@ -30,6 +30,6 @@
   {"id": "goods-h", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the Dravels", "amount": "some", "why": "small tools and spare parts. Here: a rivet or two, pegs, freshly cut and tongs"},
   {"piece": "dres wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.75, "height": 1.5}, "id": "sign-b", "pose": [-3.511, -1.899, 1.35, 3.1416], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-i", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the Dravels", "amount": "some", "why": "last year's papers. Here: a book held open by a cup, a candle for late work and a mug gone cold"},
-  {"role": "goods", "goods": "stores", "owner": "the Dravels", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.3}, "id": "along-a", "pose": [2.809, -1.683, 0.0, 3.1416]}
+  {"role": "goods", "goods": "stores", "owner": "the Dravels", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.3}, "id": "along-a", "pose": [2.825, -1.683, 0.0, 3.1416]}
  ],
  "left_free": []}

@@ -88,7 +88,7 @@ def hole(m, room, i, f, h, o, q):
     """What stands in an opening: its thickness, its surround, and light or a leaf behind it."""
     rv = q['reveal']; fm, fw, fo = q['frame']; strip = T(fm) if fm in TRIM else (0., fw/TILE[fm]); mat = 'trim' if fm in TRIM else fm; proud = (q['out'] if h.h0 < q['knee'] else 0)+.0
     if h.kind in ('window', 'shop'):
-        reveal(m, f, o, h.depth, rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glass', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .55)
+        reveal(m, f, o, min(h.depth, .26), rv, 0., .10 if q['arch'] != 'rect' else .04, 'fill', 'glass', lambda uv: cell(GLOW[q['glow'] if h.kind == 'window' else 'grille'], uv), .9, .55)
         form.stones(m, f, o, fw*.8, fo, True, seed=i*7+int(h.s*10)) if fm == 'voussoir' else band(m, f, o, fw*.8, fo, mat, strip, False)
         g_ = max(.12, fw*.8+.05) if fm == 'voussoir' else .12; a, b, y, d = h.s-h.w/2-g_, h.s+h.w/2+g_, h.h0, fo+.07; V = lambda s, y, d: f.at(s, y, d)          # a sill to put things on
         for A, B, C, D, c in ((V(a, y-.09, d), V(b, y-.09, d), V(b, y+.01, d), V(a, y+.01, d), .95), (V(a, y+.01, d), V(b, y+.01, d), V(b, y+.01, -.05), V(a, y+.01, -.05), 1.05), (V(a, y-.09, 0), V(b, y-.09, 0), V(b, y-.09, d), V(a, y-.09, d), .5), (V(a, y-.09, 0), V(a, y-.09, d), V(a, y+.01, d), V(a, y+.01, 0), .7), (V(b, y-.09, d), V(b, y-.09, 0), V(b, y+.01, 0), V(b, y+.01, d), .7)): m.quad('trim' if mat == 'trim' else mat, A, B, C, D, _uvq(A, B, C, 'plain') if mat == 'trim' else None, min(c, 1.))
@@ -231,7 +231,7 @@ def held(m, room, p, r, z, q):
     if room.poly.exterior.distance(Point(p)) > .12: return
     i = min(range(room.n), key=lambda k: LineString(room.ends(k)).distance(Point(p))); s = room.s_of(i, p); f = room.face(i, room.h); out = np.asarray(f.out, float); top = z-room.z; H_ = [Polygon(opening_line(q['arch'], h)).buffer(.17) for h in room.holes[i]]; d = next((x for x in (.56, .45, .30, .15) if not any(o.intersects(box(s-.21, top-x, s+.21, top)) for o in H_)), 0)
     if d < .06: return
-    yaw = math.atan2(out[1], out[0])-math.pi/2; at = f.at(min(max(s, .20), max(room.length(i)-.20, .20)), top)
+    room.info.setdefault('corbels', []).append(np.asarray(p, float)); yaw = math.atan2(out[1], out[0])-math.pi/2; at = f.at(min(max(s, .20), max(room.length(i)-.20, .20)), top)
     if q['rib'] in ('beam', 'reeds') and d > .5: form.cbox(m, 'beam', -.12, .12, -.04, .42, -.17, 0, .9, '', at=at, yaw=yaw); form.cbox(m, 'beam', -.10, .10, -.02, .09, -.62, -.16, .82, 't', at=at, yaw=yaw); m.beam('beam', at+out*.05+[0, 0, -.52], at+out*.34+[0, 0, -.15], .10, .10, .86)
     else:
         n = 3 if d > .4 else 2 if d > .2 else 1; mat = q['foot'][0] if q['foot'][0] in ('dressed', 'block', 'rubble', 'basalt') else 'dressed'
@@ -258,7 +258,11 @@ def rib(m, P, w, d, strip, col=1.):
 
 def vault(m, room, q, mat=None, spring=None, ribs=True):
     """Shallow ribbed vault. A stair along one wall keeps a flat strip of its own, parted off by an arch."""
-    g = room.poly; z = room.z; H = room.h; sp = spring or H-.62; rise = H-sp-.03; mat = mat or q['field']; gab = (); hole = None; free = None
+    g = room.poly; z = room.z; H = room.h; sp = spring or H-.62; need = max([h.h0+h.t for w_ in room.holes for h in w_ if h.kind != 'window'] or [0.])
+    if need > sp-.02:          # a door or a way on raised ground: the vault springs from above its point, or the room is ceiled flat, and no arch is cut off by it
+        if H-need < .40: return None
+        sp = need+.06
+    rise = H-sp-.03; mat = mat or q['field']; gab = (); hole = None; free = None
     up = room.info.get('well')          # the well of the flight that leaves this room
     if up is not None and not up.is_empty:
         st = room.stairs[-1]
@@ -284,7 +288,8 @@ def vault(m, room, q, mat=None, spring=None, ribs=True):
             if i in gables: continue
             mid = (R_.max(0)+R_.min(0))/2; at_ = (mid-a) @ u          # every rib keeps one spacing out from the room's middle, so two from facing walls meet at the crown
             for s in [at_+3.*k for k in range(-9, 10) if L > 4.2 and .7 < at_+3.*k < L-.7]:
-                c = a+u*s; far = R
+                c = a+u*s; far = R; k_ = min(range(room.n), key=lambda k: LineString(room.ends(k)).distance(Point(c))); s_ = room.s_of(k_, c)
+                if any(abs(h.s-s_) < h.w/2+.34 and h.h0+h.t+.2 > sp-.56 for h in room.holes[k_]): continue          # no rib comes down on the point of an arch
                 for j in range(n):
                     if j == i or j in gables: continue
                     e = R_[(j+1) % n]-R_[j]; e /= np.hypot(*e); o = np.array([-e[1], e[0]]); den = 1-w @ o
@@ -509,9 +514,13 @@ def stair(room, st, look=None):
         if not stilt and zs-base < .02: flank(m, a+w*.004, u, w, ln, base, zs, rise/g, q, side)
         if not stilt:          # the tall back end, seen where the stair does not end at a wall
             b_ = b+w*.006; q4 = [[*b_, base], [*r, base], [*r, zs+n*rise], [*b_, zs+n*rise]]; m.quad(side, *(q4 if cw < 0 else q4[::-1]), None, .7); c_ = (u+w)*.7071; path(m, 'trim' if stone else 'beam', [[*(b+c_*.004), base], [*(b+c_*.004), zs+n*rise]], .11, .035, T('plain') if stone else None, .95, normal=np.array([*c_, 0.]))          # its bare corner is trimmed
+            e_ = np.append(u*.004, 0)
+            for y_, h_, d_, s_ in ((base+.17, .34, .045, 'plain'), (base+.40, .12, .060, 'mould'), (zs+n*rise-.10, .14, .060, 'mould')):          # and it stands on a plinth, under a cap
+                if zs+n*rise-base > 1.0: path(m, 'trim' if stone else 'beam', [np.array([*b, y_])+e_, np.array([*r, y_])+e_], h_, d_, T(s_) if stone else None, .95, normal=np.array([*u, 0.]))
         if stilt:
             A, B = (a, zs-.34), (b, zs+n*rise-.34); s0 = 0 if zs-.34 >= base else (base-zs+.34)/rise*g
             if s0 < ln: c, d = p+u*s0, a+u*s0; zz = zs-.34+s0/g*rise; k = TILE['boards']; q4 = [[*c, zz], [*d, zz], [*b, B[1]], [*r, B[1]]]; m.quad(side if stone else 'boards', *(q4 if cw > 0 else q4[::-1]), None, .6)
+            if s0 < ln-.3: path(m, 'trim' if stone else 'beam', [[*(d+w*.004), zz+.07], [*(b+w*.004), B[1]+.07]], .16, .035, T('mould') if stone else None, .92, normal=np.array([*w, 0.]))          # the string that carries the flight
         # parapet or rail on the open side
         t = .12
         if x == 0 and st.open: a, p, zs, ln, n = a+u*g*st.open, p+u*g*st.open, zs+rise*st.open, ln-g*st.open, n-st.open
@@ -523,7 +532,7 @@ def stair(room, st, look=None):
             path(m, 'trim', [[*(a-w*t/2), zs+H-.02], [*(b-w*t/2), zs+n*rise+H-.02]], t+.08, .10, T('plain'), 1., normal=(0, 0, 1.))
             for y, zz in ((a, zs), (b, zs+n*rise))[:1 if x == len(st.flights)-1 else 2]:          # end posts; the one at the head belongs to the guard round the well
                 if any(math.dist(y, k_[0]) < .35 and abs(zz-k_[1]) < .5 for k_ in posts_) or ((x or y is b) and zz+H+.165 > head-.05): continue          # one post to a turn, and none that would come up through the floor above beside its guard
-                posts_.append((y, zz)); newel(m, room.style, [*(y-w*t/2), zz-.02], H+.165, math.atan2(u[1], u[0]))
+                posts_.append((y, zz)); room.info.setdefault('newels', []).append((*(y-w*t/2), zz)); newel(m, room.style, [*(y-w*t/2), zz-.02], H+.165, math.atan2(u[1], u[0]))
         else: rail(m, [*(a-w*.05), zs], [*(b-w*.05), zs+n*rise], q)
         solids.append((a, b, p, r, zs, zs+n*rise))
     return m, solids
@@ -577,6 +586,8 @@ def guard(room, q):
             path(m, 'trim', [[*(x+o*t/2), z+H-.02], [*(y+o*t/2), z+H-.02]], t+.08, .10, T('plain'), 1., normal=(0, 0, 1.))
             for p in (x, y):
                 if any(math.dist(p, k_) < .3 for k_ in ends): continue
-                ends.append(p); newel(m, room.style, [*(p+o*t/2), z], H+.16, math.atan2(u[1], u[0]))
+                ends.append(p)
+                if any(math.dist(p+o*t/2, k_[:2]) < .38 and abs(k_[2]-z) < .5 for k_ in room.info.get('newels', [])): continue          # the stair's own post stands there
+                newel(m, room.style, [*(p+o*t/2), z], H+.16, math.atan2(u[1], u[0]))
         else: rail(m, [*(x+o*.07), z], [*(y+o*.07), z], q)
     room.info['guards'] = runs; return m

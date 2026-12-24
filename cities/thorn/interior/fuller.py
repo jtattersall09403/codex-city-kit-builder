@@ -300,14 +300,16 @@ def clear(k):
     """What stands before a window, or into a way through, goes to another place along the same room's walls, or out; then what hangs behind a tall thing is hung elsewhere."""
     if k in STILL: return k, [], [], [], [], []
     G = Fill(k, False); moved = []; out = []
-    for i in [i for i, t in G.fit.L.items() if (G.fit.bars(t) or G.fit.across(t)) and not t.t.row.get('must') and t.t.piece['size'][0] > .6 and not i.startswith('flank')]:
+    for i in [i for i, t in G.fit.L.items() if (G.fit.bars(t) or G.fit.across(t)) and t.t.piece['size'][0] > .45 and not i.startswith('flank')]:
         row = next(q for q in G.f['things'] if q['id'] == i); r = next(r for r in G.rec['rooms'] if abs(r['floor']-G.fit.L[i].lo) < .7 and Polygon(r['outline']).buffer(.2).contains(G.fit.L[i].plan.centroid)); on = [q for q in G.f['things'] if (q.get('put') or {}).get('on') == i]
-        if any('piece' in q for q in on): continue
-        G.drop([i]); keep = {a: b for a, b in row.items() if a != 'pose'}
-        for put in G.walls_of(r, G.P[row['piece']]):
+        if any('piece' in q for q in on) or any((q.get('put') or {}).get('at') == i for q in G.f['things']): continue
+        was = G.drop([i]); keep = {a: b for a, b in row.items() if a != 'pose'}
+        for put in [] if 'at' in (row.get('put') or {}) else G.walls_of(r, G.P[row['piece']]):
             keep['put'] = put
             if G.one(keep, r) == []: row.clear(); row.update(keep, pose=[round(float(v), 4) for v in G.fit.room.things[i].pose]); moved.append(i); break
-        else: G.f['things'] = [q for q in G.f['things'] if q['id'] != i and q not in on]; out.append(i)
+        else:
+            if row.get('must') or 'at' in (row.get('put') or {}): G.back(was); continue          # what the house must have stays where it stands
+            G.f['things'] = [q for q in G.f['things'] if q['id'] != i and q not in on]; out.append(i)
     if moved or out: G.path.write_text(F.text(G.f))
     return k, moved, out, *F.rehang(k)[1:]
 
