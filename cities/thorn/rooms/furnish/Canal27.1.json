@@ -1,4 +1,4 @@
-{"room": "Canal27.1", "kind": "home", "about": "A porter's family above. They are saving for a boat and the money is in the oil jar.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal27.1", "kind": "home", "about": "A porter's family above. They are saving for a boat and the money is in the oil jar.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [7.766, 0.946, 0.0, 3.1416], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-2.097, -0.677, 0.0, 1.4914], "form": "thorn:FurnitureReedStripedBed"},
@@ -27,6 +27,7 @@
   {"piece": "reed pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:1.0", "along": 0.1, "height": 1.55}, "id": "sign-z\u01c8", "pose": [-5.013, 1.958, 1.071, 0.0], "form": "thorn:FurnitureReedPegs"},
   {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-z\u01cb", "pose": [4.006, 1.874, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "sign-z\u01cb"}, "goods": "household", "owner": "the porter's household", "amount": "some", "why": "what is wanted at night"},
-  {"role": "goods", "goods": "household", "owner": "the porter's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:1.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-z\u015b", "pose": [6.233, 1.94, 1.35, 0.0]}
+  {"role": "goods", "goods": "household", "owner": "the porter's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:1.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-z\u015b", "pose": [6.233, 1.94, 1.35, 0.0]},
+  {"role": "goods", "goods": "kitchen", "owner": "the porter's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "n", "in": "zone:1.0", "along": 0.3}, "id": "along-k", "pose": [-2.228, 1.683, 0.0, 0.0]}
  ],
  "left_free": [{"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

@@ -1,4 +1,4 @@
-{"room": "Canal10", "kind": "home", "about": "A cobbler's house one room wide. The stair is the hall, and everything hangs.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal10", "kind": "home", "about": "A cobbler's house one room wide. The stair is the hall, and everything hangs.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [0.408, -1.624, 3.1, 1.0637], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres low bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "an elder", "serves": ["homes"], "must": true, "pose": [2.84, -2.974, 6.2, 4.2053], "form": "thorn:FurnitureDresLowBed"},
@@ -26,6 +26,8 @@
   {"id": "kept-g", "piece": "wide jar", "role": "store", "put": {"at": "berth-2", "side": "left", "gap": 0.05, "faces": "same"}, "why": "the elder will not come down for water", "pose": [1.654, -2.315, 6.2, 5.7761], "form": "ware:StoreJar"},
   {"id": "press-b", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.2-4", "along": 0.1}, "why": "their good clothes", "pose": [4.292, -2.692, 6.2, 4.7398], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "wash-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.2-1", "along": 0.05}, "why": "filled from the canal each morning", "pose": [-0.375, -1.306, 6.2, 1.0593], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "ledge-f", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-1.2-1", "along": 0.05, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-0.246, -0.926, 7.45, 1.0593], "form": "thorn:FurnitureDresWallShelf"},
+  {"id": "goods-h", "role": "goods", "put": {"on": "ledge-f"}, "goods": "household", "owner": "the cobbler's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "kept-h", "piece": "crate", "role": "store", "put": {"against": "wall-1.2-1", "along": 0.3}, "why": "clothes for the other season", "pose": [-0.01, -0.675, 6.2, 1.0593], "form": "ware:OpenCrate"},
   {"id": "sign-b", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.2-4", "along": 0.1, "height": 1.7}, "why": "brought from the last house", "pose": [4.557, -1.654, 7.466, 4.7398], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "mat-b", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:1.2", "light-5"], "faces": "n"}, "why": "warm underfoot", "pose": [0.792, -1.3, 6.2, 3.1416], "form": "thorn:FurnitureThornRug"},

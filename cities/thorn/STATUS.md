@@ -44,9 +44,9 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 - A room for every building a player can enter: 91 interiors, 256 rooms, and all 130 doors paired, the door of the trading ship Saltrice Queen among them. Her rooms fit the hull that stands outside.
 - Shells, stairs, vaults and beams, hearths, ovens, counters, cages, altars, basins, lanterns and doors; collision; room bounds; light places.
 - `rooms/<name>.json` for each: who lives there and who built it, every use with the wall or floor kept for it, whose each bed is, what the room serves in `programme.json`, the lights, the routes, the door pairs.
-- Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`). 61 pieces are Thorn's own, modelled in `interior/furniture.py` from studies of whole furnished rooms: tables, seats, beds, chests, dressers, a loom, racks, screens, rugs and hangings. The rest are pieces the game or a mod holds, the smithy's anvil, grindstone and armour bench and the watch's weapon racks among them.
+- Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`). 64 pieces are Thorn's own, modelled in `interior/furniture.py` from studies of whole furnished rooms: tables, seats, beds, chests, dressers, a loom, racks, screens, rugs and hangings. The rest are pieces the game or a mod holds, the smithy's anvil, grindstone and armour bench and the watch's weapon racks among them.
 - Seven beds, each with a joined or lashed frame, a mattress, a pillow or bolster and a blanket, at the height a person lies at (0.50 to 0.57 m). `made/thorn.json` says where the head and the pillow are.
-- Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us.
+- Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us. There are 5,553 of 236 kinds, 48 kinds of furniture and goods in a middling building; where a list names one thing, a house takes the next of its kin, so no house owns ten of one cup.
 - Every hearth, stove, forge and lantern is a row of `fires`, with its light. Lamp glass and window panes are separate materials.
 - Every piece, room and cell inside the budgets. 16 texture sheets.
 
@@ -62,6 +62,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 
 ## Remaining
 
+- The look. [WORKLOG.md](progress/WORKLOG.md) carries a reader's marks for ten rooms, all under 90, and says which rooms nobody has marked. The project marks rooms beside Skyrim's own on its side.
 - No stair fits in GuildGranary, Canal18, Canal22 and at the top of Canal06, so those upper storeys are closed.
 - `checks.py` lists the small rooms with no free wall of 2.4 m, and those whose ways are between 0.9 and 1.2 m wide.
 - Pieces the furniture table does not have yet, named under `wants` in the furnish files: an enchanting table and a large carved stone.

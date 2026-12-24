@@ -1,8 +1,7 @@
 {"room": "Canal22", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-a", "pose": [-1.051, 1.44, 1.564, 5.9573], "owner": "the hearing clerk"},
-  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.758, 1.348, 1.55, 4.4514], "owner": "the hearing clerk"},
-  {"id": "loose-3", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-a", "pose": [-1.239, 1.49, 1.55, 6.0245], "owner": "the hearing clerk"},
-  {"id": "loose-4", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.413, 1.536, 1.55, 6.0245], "owner": "the hearing clerk"},
-  {"id": "loose-5", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-1.177, -0.215, 0.0, 4.7425], "owner": "the hearing clerk"}
+  {"id": "loose-1", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.787, 1.358, 1.55, 4.4241], "owner": "the hearing clerk"},
+  {"id": "loose-2", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-a", "pose": [-1.065, 1.444, 1.55, 6.0245], "owner": "the hearing clerk"},
+  {"id": "loose-3", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.239, 1.49, 1.55, 6.0245], "owner": "the hearing clerk"},
+  {"id": "loose-4", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.413, 1.536, 1.55, 3.9974], "owner": "the hearing clerk"}
  ]}

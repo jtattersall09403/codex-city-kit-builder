@@ -1,4 +1,4 @@
-{"room": "OldKeepReturn1", "kind": "guard", "about": "The watch's barracks. Two peoples share the bunks and only the cooking is argued about.", "table": "ade9c940ca85", "narrow": [],
+{"room": "OldKeepReturn1", "kind": "guard", "about": "The watch's barracks. Two peoples share the bunks and only the cooking is argued about.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [0.34, -6.113, 0.0, 1.7197], "form": "thorn:FurnitureWatchBunk"},
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-4.009, -0.96, 0.0, 4.8613], "form": "thorn:FurnitureWatchBunk"},

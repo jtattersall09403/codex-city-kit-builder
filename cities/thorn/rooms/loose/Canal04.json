@@ -1,12 +1,13 @@
 {"room": "Canal04", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.247, 1.242, 1.63, 5.7649], "owner": "a field-owning family"},
-  {"id": "loose-2", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.282, 1.3, 1.63, 0.6986], "owner": "a field-owning family"},
-  {"id": "loose-3", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [-1.985, 1.071, 1.73, 2.5349], "owner": "a field-owning family"},
-  {"id": "loose-4", "edid": "LeatherStrips", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.84, -0.956, 4.129, 5.0155], "owner": "a field-owning family"},
-  {"id": "loose-5", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.738, 2.279, 4.961, 0.0], "owner": "a field-owning family"},
-  {"id": "loose-6", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.785, 1.977, 0.257, 1.8664], "owner": "a field-owning family"},
-  {"id": "loose-7", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.384, 1.595, 0.257, 3.4264], "owner": "a field-owning family"},
-  {"id": "loose-8", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.296, 2.04, 0.0, 3.0664], "owner": "a field-owning family"},
-  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-2.791, 1.914, 3.3, 3.2061], "owner": "a field-owning family"}
+  {"id": "loose-1", "edid": "PearlSmall", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-2.071, 1.128, 1.644, 4.6418], "owner": "a field-owning family"},
+  {"id": "loose-2", "edid": "FishToken", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.037, 1.071, 1.63, 0.1158], "owner": "a field-owning family"},
+  {"id": "loose-3", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [-2.312, 1.284, 1.73, 2.5672], "owner": "a field-owning family"},
+  {"id": "loose-4", "edid": "LeatherStrips", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [2.819, -0.9, 4.129, 4.8065], "owner": "a field-owning family"},
+  {"id": "loose-5", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.724, 2.279, 4.975, 0.0], "owner": "a field-owning family"},
+  {"id": "loose-6", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [1.876, 1.54, 0.0, 1.8556], "owner": "a field-owning family"},
+  {"id": "loose-7", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [1.35, 1.782, 0.0, 2.9356], "owner": "a field-owning family"},
+  {"id": "loose-8", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [1.764, 2.034, 0.0, 2.5756], "owner": "a field-owning family"},
+  {"id": "loose-9", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-0.09, 0.252, 3.3, 5.803], "owner": "a field-owning family"},
+  {"id": "loose-10", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [0.421, -0.083, 3.3, 1.7999], "owner": "a field-owning family"}
  ]}

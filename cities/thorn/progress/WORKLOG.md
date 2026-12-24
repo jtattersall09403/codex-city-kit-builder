@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: **4**. Under 90: **15**. Not yet marked by a reader: **146**. Furthest behind: Canal04Return1.3 (45); Nine (48); NineReturn1.1 (50).
+At 90 or over: **7**. Under 90: **12**. Not yet marked by a reader: **146**. Furthest behind: Canal04Return1.3 (45); Nine (48); NineReturn1.1 (50).
 
 The mark of a room or a made piece is a reader's, who has no brief and is shown one picture; the builder's own marks do not count. Parts that are checks are scored by the check. Lowest first. `interior/worklog.py` writes this from `interior/worklog.json`.
 
@@ -17,14 +17,14 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | DockTavern | room | 66 | marked before the middle table: empty middle, one orange wood, tidy small things | this commit |
 | Cardruhn | room | 67 | a drawn book that reads as a red block, bare upper walls, plain beds | this commit |
 | Canal19 | room | 68 | marked before the ribs were redone: ribs out of line, scratched plaster, empty niche | this commit |
-| repository tests | part | 70 | full run owed after the merge and the export | 44fe9192 |
-| every bed, seat and work place reached on foot | part | 75 | the fitter moves what shuts one off; the count comes with the full run | this commit |
-| furnishing check, all 91 | part | 75 | full run is going, with room kinds, the smithy pieces the game holds, and lights before hangings | this commit |
 | beds | part | 88 | seven models with frame, mattress, pillow and blanket at the height people lie at; pillow edges a little sharp | this commit |
 | doors and ways | part | 92 | none; walked in the rooms' collision | f03a15cc |
 | fires and lamps | part | 92 | none | f03a15cc |
 | furniture as game models | part | 92 | 64 pieces exported and in budget; how they look is marked piece by piece | this commit |
 | cost, by docs/cost.md | part | 93 | none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220 | this commit |
+| every bed, seat and work place reached on foot | part | 95 | 1,227 checked, 0 out of reach; 4 things moved to free 40 | this commit |
+| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; three needed things found no place in the last three rooms refitted | this commit |
+| repository tests | part | 95 | 381 files, 1,502 tests, none failing | this commit |
 | dres bed | made piece | not marked | no reader has marked it | this commit |
 | dres bench | made piece | not marked | no reader has marked it | this commit |
 | dres carved chest | made piece | not marked | no reader has marked it | this commit |

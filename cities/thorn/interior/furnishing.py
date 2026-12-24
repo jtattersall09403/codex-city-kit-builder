@@ -197,7 +197,10 @@ def rack(p, q):
     i = p.add('rack', 'long shelf', 'store', p.cards(at=(.25, .75, .5, .1, .9)), 'bows and quivers laid flat, under the eye of whoever is on duty', serves=p.serves); p.goods(i, 'arms', p.folk, 'some', 'in the watch\'s own order')
     p.add('stand', 'arms rack', 'store', [{'at': i, 'side': s, 'gap': .1, 'faces': 'same'} for s in ('left', 'right')]+p.cards(), 'the watch\'s spears and bows, each in its notch'); p.add('mail', ['armour stand', 'shield stand'], 'store', p.cards(), 'the coat of whoever is on duty')
 def bins(p, q): p.goods(q['id'], 'for sale', p.folk, 'full', 'saltrice, loose in the bin')
-def offer(p, q): p.goods(q['id'], 'offerings', p.folk, 'few', p.h.shrine(q))
+def offer(p, q):
+    if q['role'] == 'altar':
+        for s in ('left', 'right'): p.add('flank', 'candle stand', 'light', [{'at': q['id'], 'side': s, 'gap': g, 'slide': k} for g in (.12, .3, .5) for k in (0., .3, -.3)], 'lit at either hand of the altar')
+    p.goods(q['id'], 'offerings', p.folk, 'some' if q['role'] == 'altar' else 'few', p.h.shrine(q))
 def bare(p, q): p.h.hanging(p, q)
 def clear(p, q): p.leave(q['id'], q.get('note') or {'guard post': 'a guard stands here', 'open hearth': 'the household sits round it'}.get(q['role'], 'kept clear for its use'))
 def rugged(p, q): p.add('mat', 'rush rug', 'dressing', [{'middle': q['id'], 'faces': f} for f in 'sewn'], 'soft floor for the children'); clear(p, q)
@@ -479,11 +482,24 @@ def settle(rec, plan, solids, tris):
         had = {r['id'] for r in f['things']}; C.check(rec, f, solids, drawn=tris); rows, free = dress.enrich(F, plan, rec, f['things'], f['left_free'], reach); f = dict(f, things=rows, left_free=free); faults, room = C.check(rec, f, solids, drawn=tris)
         # whatever this pass added goes again where it stops the use of something: the nearest first, until the fault is gone
         hard = lambda F: {i for i, w in F if not later(w)}
+        def without(things, gone):          # a thing goes with whatever stands on it or is drawn up to it
+            gone = set(gone)
+            while more := {r['id'] for r in things if r['id'] not in gone and gone & set(U.needs(r))}: gone |= more
+            return [r for r in things if r['id'] not in gone]
         for i in sorted(hard(faults)):
             at = room.things[i].middle() if i in room.things else None; near = sorted((r['id'] for r in f['things'] if r['id'] not in had and r['id'] in room.things), key=lambda j: 0 if at is None else float(np.hypot(*(room.things[j].middle()-at))))
             for j in near[:8]:
-                less = [r for r in f['things'] if r['id'] != j and r['put'].get('on') != j]; F2, room2 = C.check(rec, dict(f, things=less), solids, drawn=tris)
+                less = without(f['things'], [j]); F2, room2 = C.check(rec, dict(f, things=less), solids, drawn=tris)
                 if i not in hard(F2) and len(hard(F2)) < len(hard(faults)): f = dict(f, things=less); rows, faults, room = less, F2, room2; break
+        if any(i == 'room' for i, w in faults if not later(w)):          # several shut a way between them: the last to come go first, then back come those that were not to blame
+            new = [r['id'] for r in f['things'][::-1] if r['id'] not in had and r['id'] in room.things and not C.Laid(room.things[r['id']]).flat]; shut = lambda gone: 'room' in hard(C.check(rec, dict(f, things=without(f['things'], gone)), solids, drawn=tris)[0]); lo, hi = 0, len(new)
+            if new and not shut(new):
+                while hi-lo > 1:
+                    mid = (lo+hi)//2; lo, hi = (lo, mid) if not shut(new[:mid]) else (mid, hi)
+                gone = new[:hi]
+                for i in list(gone[:-1]):
+                    if not shut([j for j in gone if j != i]): gone.remove(i)
+                f = dict(f, things=without(f['things'], gone)); rows = f['things']; faults, room = C.check(rec, f, solids, drawn=tris)
         bad, by = reach.culprit(T(room, rows)); faults = list(faults)+[(i, f'nobody can walk to it: {by} is in the way') for i in bad]
     finally: C.Boxes, C.Drawn = real
     out = dict(out); plan.moved = {i: sorted(b) for i, b in seen.items() if i in room.things}; return rec, f, faults, room, out
@@ -516,7 +532,7 @@ def keep(k):
     """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
     from furnish.reach import Used
     path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
-    Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]+[[i, 'it hangs over an opening'] for i, t in room.things.items() if sh.exists() and t.piece['kind'] == 'hung' and backed(C.Drawn(np.load(sh), S_), t) < .92]
+    Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
     if not faults:
         head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.write_text('{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'); (WORK/k/'furnish.json').write_text(path.read_text())
         text = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(text); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))

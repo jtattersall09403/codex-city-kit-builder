@@ -679,6 +679,11 @@ def hanging(m, w, h, region='hanging', seed=1, rod=True):
     for x in np.linspace(-w/2+.05, w/2-.05, 6): wood(m, x-.022, x+.022, .014, .056, h-.055, h-.006, mat='bronze', c=.004)
     fringe(m, P[0, 0], P[0, -1], .07, 18)
     for s in (-1, 1): wood(m, s*(w/2+.045)-.012, s*(w/2+.045)+.012, .03, .06, h-.05, h+.0, mat='bronze', c=.002, col=1.)
+def pier_cloth():
+    """A narrow woven cloth for the face of a pier: part of the room, as the pier is."""
+    m = Mesh(); q = Mesh(); hanging(q, .40, 1.32, 'stripe', 5)
+    for k, V in q.parts.items(): m.parts[k] = [(P-np.array([0, .06, 0]), U, C, N) for P, U, C, N in V]          # its back on the stone
+    return m
 HUNG = 'held hangings are Saxhleel weaving or Nordic banners'
 @piece('thorn hanging', 'woven panel', 'hung', 'Dunmer', HUNG)
 def _(m): hanging(m, .92, 1.50)

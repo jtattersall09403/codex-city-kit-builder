@@ -1,4 +1,4 @@
-{"room": "Canal04Return1.2", "kind": "home", "about": "A family of three in one room behind the screen. The tub is also the child's bath.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal04Return1.2", "kind": "home", "about": "A family of three in one room behind the screen. The tub is also the child's bath.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.987, -2.165, 0.0, 2.881], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [2.816, 3.327, 0.0, 3.9063], "form": "thorn:FurnitureReedWineBed"},
@@ -22,9 +22,11 @@
   {"id": "store-a", "piece": "store barrel", "role": "container", "put": {"against": "stores-1-wall", "along": 0}, "why": "water", "owner": "the family behind the screen", "contents": "food", "lock": 0, "pose": [0.814, 4.231, 0.0, 0.465], "form": "ware:OakBarrelStore"},
   {"id": "store-b", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "dried shrimp", "pose": [1.345, 4.607, 0.0, 0.465], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "own-a", "piece": "hanging basket", "role": "dressing", "put": {"over": "table-1", "where": [0.5, 0.5]}, "why": "the food is kept from the damp", "pose": [0.917, 0.362, 4.282, 0.0], "form": "ware:HungBasket"},
-  {"id": "own-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-2.0-4", "along": 0.3, "height": 1.75}, "why": "a tray that is never used", "pose": [4.083, 0.336, 1.365, 4.4518], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "own-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-2.0-3", "along": 0.5, "height": 1.75}, "why": "a tray that is never used", "pose": [2.702, -3.869, 1.365, 4.2404], "form": "King of the Murkmire.esp:0157E5"},
   {"role": "goods", "goods": "kitchen", "owner": "the family behind the screen", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.4, "put": {"against": "e", "in": "zone:2.0", "along": 0.0}, "id": "along-z\u00e9", "pose": [3.756, 2.423, 0.0, 4.7124]},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.8, 0.8]}, "id": "dry-b", "pose": [2.951, 3.289, 3.258, 0.0], "form": "ware:HungBasket"},
-  {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.2, 0.8]}, "id": "dry-e", "pose": [-2.537, 2.844, 2.074, 0.0], "form": "ware:HungBasket"}
+  {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.2, 0.8]}, "id": "dry-e", "pose": [-2.537, 2.844, 2.074, 0.0], "form": "ware:HungBasket"},
+  {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.8, 0.2]}, "id": "dry-i", "pose": [2.849, -3.301, 2.975, 0.0], "form": "ware:HungBasket"},
+  {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.5, 0.2]}, "id": "dry-n", "pose": [0.331, -2.985, 2.074, 0.0], "form": "ware:HungBasket"}
  ],
  "left_free": []}

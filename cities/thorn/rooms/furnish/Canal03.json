@@ -1,4 +1,4 @@
-{"room": "Canal03", "kind": "home", "about": "A meal sifter in a tall narrow house. Flour gets up every stair, so food is kept in jars with lids.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal03", "kind": "home", "about": "A meal sifter in a tall narrow house. Flour gets up every stair, so food is kept in jars with lids.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [6.275, -6.026, 6.6, 3.6697], "form": "thorn:FurnitureReedBed"},
   {"id": "table-a", "piece": "reed work table", "role": "table", "put": {"fills": "table-1"}, "why": "near the fire, where it is warm to eat", "user": "the sifter's household", "serves": ["homes"], "must": true, "pose": [3.45, 4.309, 0.05, 5.2405], "form": "thorn:FurnitureReedWorkTable"},
@@ -57,11 +57,11 @@
   {"id": "jar-l", "piece": "tall jar", "role": "store", "put": {"at": "jar-j", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-5.873, 7.714, 0.24, 0.0], "form": "ware:OilJar"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.2", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [4.645, -3.544, 9.331, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"role": "goods", "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-c", "pose": [7.458, -5.412, 1.35, 4.7124]},
-  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:0.1", "along": 0.31, "height": 1.5}, "id": "sign-q", "pose": [7.374, -1.714, 4.63, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-a", "role": "goods", "put": {"on": "sign-q"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "put up here and forgotten"},
-  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:2.0", "along": 0.75, "height": 1.5}, "id": "sign-t", "pose": [-1.345, 7.932, 1.57, 0.0], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-b", "role": "goods", "put": {"on": "sign-t"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "the good things, out of reach"},
-  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:0.1", "along": 0.62, "height": 1.55}, "id": "sign-za", "pose": [7.423, -4.338, 4.37, 4.7124], "form": "thorn:FurnitureReedPegs"},
+  {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:0.1", "along": 0.38, "height": 1.5}, "id": "sign-k", "pose": [7.337, -2.297, 4.63, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "sign-k"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "put up here and forgotten"},
+  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "n", "in": "zone:2.0", "along": 0.75, "height": 1.5}, "id": "sign-n", "pose": [-1.345, 7.932, 1.57, 0.0], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "sign-n"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "the good things, out of reach"},
+  {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:0.1", "along": 0.9, "height": 1.55}, "id": "sign-s", "pose": [7.421, -6.363, 4.37, 4.7124], "form": "thorn:FurnitureReedPegs"},
   {"role": "goods", "goods": "tools", "owner": "the sifter's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:2.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [-5.085, 7.998, 1.59, 0.0]}
  ],
  "left_free": []}

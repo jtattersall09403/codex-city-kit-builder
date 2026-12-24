@@ -88,7 +88,7 @@ LUMP = [(0, 0), (.6, .06), (.96, .35), (.90, .68), (.5, .95), (0, 1.)]
 CREEL = [(.66, 0), (.92, .3), (1., .55), (.86, .92), (.80, 1.)]
 CLAY, WOOD, IRON, PALE, LEAF = (.40, .20, .12), (.8, .62, .42), (.50, .50, .52), (.85, .78, .62), (.42, .5, .25)
 FORMS = (('Tankard|Flagon', CUP, 'boards', (.8, .7, .6)), ('SilverGoblet', GOB, 'bronze', (.8, .9, 1.)), ('Goblet', GOB, 'lime', (.10, .20, .19)), ('GlazedCup|Inkwell', CUP, 'lime', (.30, .30, .20)), ('BowlWood|WoodenBowl', BOWL, 'boards', (.95, .8, .65)), ('WoodenPlate', DISH, 'boards', (.95, .8, .65)), ('SilverPlate|BasicPlate', DISH, 'bronze', (.75, .8, .85)), ('GlazedPlate', DISH, 'lime', (.34, .17, .10)),
-         ('Soup|Noodles', BOWL, 'lime', (.42, .22, .12)), ('Bottle|Alto|Restore|Cure|JeelSa|TeeLel', FLASK, 'lime', (.10, .14, .07)), ('Bucket|MeadBarrel', PAIL, 'boards', (.8, .75, .7)), ('Basket0|BasketClosed|ClutterBasket', CREEL, 'basket', (1., 1., 1.)), ('IronPot', BOWL, 'bronze', (.32, .32, .35)), ('Urn0|Pottery04|Pottery03|Jug02', JAR, 'lime', (.30, .16, .09)), ('Glazed02', JAR, 'lime', (.10, .19, .18)), ('Jug', JUG, 'lime', (.20, .20, .10)), ('Pot0|Pottery|ClutterPot', JAR, 'lime', CLAY),
+         ('Soup|Noodles', BOWL, 'lime', (.42, .22, .12)), ('Bottle|Alto|Restore|Cure|JeelSa|TeeLel', FLASK, 'lime', (.10, .14, .07)), ('Basket0|BasketClosed|ClutterBasket', CREEL, 'basket', (1., 1., 1.)), ('IronPot', BOWL, 'bronze', (.32, .32, .35)), ('Urn0|Pottery04|Pottery03|Jug02', JAR, 'lime', (.30, .16, .09)), ('Glazed02', JAR, 'lime', (.10, .19, .18)), ('Jug', JUG, 'lime', (.20, .20, .10)), ('Pot0|Pottery|ClutterPot', JAR, 'lime', CLAY),
          ('Garlic$|Egg|Pearl', LUMP, 'lime', (.95, .88, .74)), ('Apple', LUMP, 'lime', (.35, .06, .03)), ('Potato|Bread|Flatbread', LUMP, 'lime', (.55, .33, .15)), ('Cabbage|Pod', LUMP, 'lime', (.22, .32, .12)), ('JazBay|Juniper', LUMP, 'lime', (.10, .05, .14)), ('Cheese', PAIL, 'lime', (.75, .5, .18)), ('SaltPile|BoneMeal', LUMP, 'lime', (.95, .92, .85)), ('Ore|Turtle|Bee|Chitin|Shell', LUMP, 'lime', (.35, .30, .24)), ('Sap', LUMP, 'lime', (.75, .32, .05)))
 
 
@@ -104,6 +104,12 @@ def small_form(n, hx, hy, h):
     """A loose thing about its own middle, from its foot."""
     import re, furniture as W
     m = Mesh(); L, w = max(hx, hy), min(hx, hy); yaw = 0 if hx >= hy else np.pi/2
+    if re.search('MeadBarrel|Bucket', n):          # staves and hoops, as the store barrel has
+        p = W.build('thorn barrel'); lo, hi = p.bounds(); k = np.array([2*hx/(hi[0]-lo[0]), 2*hy/(hi[1]-lo[1]), h/(hi[2]-lo[2])]); low = 0. if 'Barrel' in n else .45          # a bucket is the lower half of one
+        for mat, L_ in p.parts.items():
+            for V, U, C, N in L_:
+                V = V.copy(); V[..., 2] = V[..., 2] if not low else np.minimum(V[..., 2], low*hi[2]); q = V-np.array([0, 0, lo[2]]); m._put(mat, q*k*[1, 1, 1/(low or 1)], U, C, N)
+        return m
     for word, prof, mat, c in FORMS:
         if re.search(word, n): return round_form(prof, mat, c, hx, hy, h)
     q = Mesh()

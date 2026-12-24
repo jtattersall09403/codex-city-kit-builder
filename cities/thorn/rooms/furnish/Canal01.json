@@ -1,4 +1,4 @@
-{"room": "Canal01", "kind": "home", "about": "A wheelwright whose shop is the front room. Wheels go out by the wagon yard; the family eats behind the smell of tar.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal01", "kind": "home", "about": "A wheelwright whose shop is the front room. Wheels go out by the wagon yard; the family eats behind the smell of tar.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-1.605, 0.669, 3.34, 2.2794], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the wheelwright's household", "contents": "household", "lock": 0, "must": true, "pose": [-3.225, 1.263, 3.34, 2.2794], "form": "thorn:FurnitureReedPaintedChest"},

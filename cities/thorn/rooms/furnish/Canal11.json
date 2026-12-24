@@ -1,4 +1,4 @@
-{"room": "Canal11", "kind": "home", "about": "A Dunmer couple who roll incense for the shrine court. They keep the ancestor shelf better than the roof.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal11", "kind": "home", "about": "A Dunmer couple who roll incense for the shrine court. They keep the ancestor shelf better than the roof.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [0.483, 1.039, 0.0, 4.6511], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-2.961, 1.251, 0.0, 4.6511], "form": "thorn:FurnitureDresWineBed"},

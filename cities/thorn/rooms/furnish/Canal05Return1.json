@@ -1,4 +1,4 @@
-{"room": "Canal05Return1", "kind": "home", "about": "A mat weaver whose own floor is bare: every mat is sold.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal05Return1", "kind": "home", "about": "A mat weaver whose own floor is bare: every mat is sold.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [1.163, -3.273, 3.37, 2.9617], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-0.1-1", "along": 0.5}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the mat weaver's household", "contents": "household", "lock": 0, "must": true, "pose": [-0.357, -0.159, 3.37, 0.0], "form": "thorn:FurnitureReedPaintedChest"},

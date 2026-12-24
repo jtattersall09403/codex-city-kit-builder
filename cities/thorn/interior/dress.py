@@ -34,7 +34,7 @@ def rows_for(p, z, n):
     n %= len(out); return out[n:]+out[:n]
 
 
-ALONG = dict(fire=[('stores', 'oil, meal and pickles by the fire'), ('fuel', 'dry wood for a week'), ('kitchen', 'big pots, and what needs washing')], sale=[('for sale', 'stock, within reach of the counter'), ('stores', 'not yet unpacked'), ('for sale', 'more of the same')],
+ALONG = dict(holy=[('offerings', 'what the altar cannot hold is set down along the wall'), ('offerings', 'left by families whose turn it was')], fire=[('stores', 'oil, meal and pickles by the fire'), ('fuel', 'dry wood for a week'), ('kitchen', 'big pots, and what needs washing')], sale=[('for sale', 'stock, within reach of the counter'), ('stores', 'not yet unpacked'), ('for sale', 'more of the same')],
              work=[('tools', 'the larger tools'), ('stores', 'what the work is made of'), ('stores', 'finished, to be collected')], sleep=[('household', 'their own baskets and bundles'), ('household', 'bedding for the cold months')],
              any=[('stores', 'kept here because it is dry'), ('household', 'things nobody has found a place for'), ('stores', 'jars and baskets, some of them empty')])
 
@@ -133,9 +133,9 @@ def enrich(F, plan, rec, rows, free, reach=None):
     floors_done = set(); F.room.walked = float(sum((l[-1] > 0).sum() for l in floors.first)*C.CELL**2)
     while len(floors_done) < len(zones):
         have, least, most = C.fullness(F.room, furnishing_kind(rec))
-        if have >= least+max(1, .3*(most-least)): break
+        if have >= least+max(1, (.8 if sum(q['area'] for q in zones.values()) < 20 else .5)*(most-least)): break
         z = min((k for k in zones if k not in floors_done), key=lambda k: zones[k]['stands']/max(zones[k]['area'], 1)); q = zones[z]; got = None
-        S = ALONG['fire' if q['roles'] & FIRE else 'sale' if q['roles'] & {'counter', 'pitch', "brokers' table"} else 'work' if q['bench'] else 'sleep' if q['sleep'] else 'any']; kind, why = S[q['turn'] % len(S)]; q['turn'] += 1
+        S = ALONG['holy' if q['roles'] & HOLY else 'fire' if q['roles'] & FIRE else 'sale' if q['roles'] & {'counter', 'pitch', "brokers' table"} else 'work' if q['bench'] else 'sleep' if q['sleep'] else 'any']; kind, why = S[q['turn'] % len(S)]; q['turn'] += 1
         if not q['roles'] & {'cell'}:
             for w in (1.5, 1., .6, .4):
                 for a in (.1, .9, .3, .7, .5, .2, .8, 0., 1., .4, .6):

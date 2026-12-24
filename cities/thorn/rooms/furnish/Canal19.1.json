@@ -1,4 +1,4 @@
-{"room": "Canal19.1", "kind": "home", "about": "The tile painter's sister, who draws the patterns and never touches the kiln.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal19.1", "kind": "home", "about": "The tile painter's sister, who draws the patterns and never touches the kiln.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.885, 3.052, 0.0, 4.7124], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "tile-painter-station-1-wall", "along": 0.9}, "why": "the tile painter's bench, in the best light", "user": "the pattern drawer", "serves": ["homes"], "must": true, "pose": [0.97, 0.849, 0.0, 4.2352], "form": "thorn:FurnitureDresSmallTable"},

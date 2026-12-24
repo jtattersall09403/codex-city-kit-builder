@@ -405,6 +405,10 @@ def put(c, r, F, q, within=None):
     mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
     if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))
     if q['role'] == 'counter' and off: m = r.spot(i, s, off*.5); c.reserves.append(dict(role='idle', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.91, .91, 1.93], fitting=None, note='who serves here', wall=i, area=None))
+    if kind in ('altar', 'altar9'):          # a lantern on either pier of the altar: the brightest place in the room
+        n = f'Lamp_{"imperial" if r.style == "imperial" else "thorn"}'; c.pieces.setdefault(n, lamp(r.style))
+        for e in (-1, 1):
+            g = s+e*(.87 if kind == 'altar9' else 1.04); z = r.z+2.0; c.put(n, np.append(r.spot(i, g, .49), z)-c.origin, yaw); burn(c, r, 'lamp', lambda y, h, g=g: np.append(r.spot(i, g, .69), z-.08)-c.origin, yaw, n, watts=30.)
     if kind in BED: burn(c, r, kind, lambda y, z: np.append(r.spot(i, s, off+y), r.z+z)-c.origin, yaw, name, 1.25 if name.endswith('_grand') else 1.)
     return True
 
@@ -434,7 +438,7 @@ def _seek(r, F, q, W, D, G, T_, off, within):
 
 def middle(c, r, F, q):
     """Free floor away from the walls: a table, a clay hearth, a stack to walk round."""
-    w, d = q['mid']; gap = q['gap']; ax = shells.long_way(r.poly); best = []; cen = np.array(r.poly.centroid.coords[0]); g = r.floor.buffer(-(gap*.75+min(w, d)/2))
+    w, d = q['mid']; gap = q['gap']; ax = shells.long_way(r.poly); best = []; cen = np.array((r.info['well'] if q['role'].startswith('open floor') and r.info.get('well') is not None and len(r.info.get('piers', [])) > 3 else r.poly).centroid.coords[0]); g = r.floor.buffer(-(gap*.75+min(w, d)/2))
     if g.is_empty: return False
     x0, y0, x1, y1 = g.bounds; solid = sh.union_all([*F.block, *F.keep]) if F.block or F.keep else Polygon(); n = 9 if r.poly.area < 90 else 16
     for x in np.linspace(x0, x1, n):
@@ -460,7 +464,17 @@ def rows(c, r, F, q):
     """Benches in pairs with an aisle between, one behind another, all looking at the first shrine of the room, or at whatever `to` names."""
     w, d = q['rows']; S = next((z for z in c.reserves if z['role'] == q['to'] and z['room'] == r.id), None)
     if S is None: return False
-    t = S['position'][3]; o = np.array([-math.sin(t), math.cos(t)]); a = np.array([o[1], -o[0]]); p0 = np.array(S['position'][:2])+c.origin[:2]; solid = sh.union_all([*F.block, *[k.buffer(-.5) for k in F.keep]]); n = 0          # a kneeler's elbow room may be shared
+    t = S['position'][3]; o = np.array([-math.sin(t), math.cos(t)]); a = np.array([o[1], -o[0]]); p0 = np.array(S['position'][:2])+c.origin[:2]; solid = sh.union_all([*F.block, *[k.buffer(-.5) for k in F.keep]]); n = 0
+    if q.get('along'):          # the wall behind the altar stands askew: the benches follow the length of the room, either side of its middle line
+        ax = np.asarray(shells.long_way(r.poly)); o = ax if ax @ o > 0 else -ax; a = np.array([o[1], -o[0]]); t = math.atan2(-o[0], o[1]); mid = np.array(r.poly.centroid.coords[0]); p0 = mid+o*((p0-mid) @ o)
+    # a kneeler's elbow room may be shared
+    if q.get('ring'):          # a council: benches on all four sides of the open floor, everyone facing everyone
+        W, D = S['extent'][0]/2+q['first'], S['extent'][1]/2+q['first']; u = np.array([math.cos(t), math.sin(t)]); v = np.array([-u[1], u[0]])
+        for x, y, turn in [(k*(w/2+.12), -D, math.pi) for k in (-1, 1)]+[(k*(w/2+.12), D, 0.) for k in (-1, 1)]+[(-W, 0, math.pi/2), (W, 0, -math.pi/2)]:
+            p = p0+u*x+v*y; e = u if abs(y) > 0 else v; n_ = v if abs(y) > 0 else u; foot = Polygon([p+e*i*w/2+n_*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            if not r.floor.buffer(-.15).contains(foot) or foot.intersects(sh.union_all(F.block).buffer(-.02)) and any(foot.intersection(b).area > .02 for b in F.block) or not F.joined([foot]): continue
+            F.block.append(foot); mark(c, r, q, p, t+turn, (w, d), None, None, foot, foot.buffer(.3, join_style='mitre')); n += 1
+        return n > 0
     for k in range(q['most']):
         for s in (-1, 1):
             p = p0+o*(q['first']+k*q['step'])+a*(q['shift']+s*(w/2+q['aisle']/2)); foot = Polygon([p+a*i*w/2+o*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
@@ -509,6 +523,11 @@ def piers(c, r):
     for p in P:
         if r.info.get('dome'): v = np.asarray(p)-r.info['dome']['at']; yaw = math.atan2(v[1], v[0])
         c.put(n, np.append(p, r.z)-c.origin, yaw)
+    if arc and r.info.get('well') is not None and len(P) > 3 and r.h > 2.9:          # woven cloths on the piers, on the side that looks into the court
+        import furniture
+        m0 = np.array(r.info['well'].centroid.coords[0]); top = H-ARCH-.70; c.pieces.setdefault('PierCloth', furniture.pier_cloth()); u = np.array([math.cos(yaw), math.sin(yaw)]); v = np.array([-u[1], u[0]])
+        for p in P:
+            k = np.asarray(p)-m0; out = -v*np.sign(k @ v); at = np.asarray(p)+out*.275; c.put('PierCloth', np.append(at, r.z+top-1.32)-c.origin, math.atan2(out[1], out[0])+math.pi/2)
     if arc:
         for p, q in zip(P, [*P[1:], P[0]]):
             d = np.asarray(q)-p; L = np.hypot(*d); w = round(L-.38, 2)

@@ -1,4 +1,4 @@
-{"room": "OldKeep", "kind": "guard", "about": "The watch house. Bounties are paid at the counter, and the money goes in one chest and most of it comes out again.", "table": "ade9c940ca85", "narrow": [],
+{"room": "OldKeep", "kind": "guard", "about": "The watch house. Bounties are paid at the counter, and the money goes in one chest and most of it comes out again.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-2.681, -1.999, 6.6, 1.0442], "form": "thorn:FurnitureWatchBunk"},
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"fills": "chest-1"}, "why": "seized weapons; the watch has the key", "owner": "the watch", "contents": "evidence", "lock": 3, "serves": ["watch-house"], "must": true, "pose": [-3.613, -0.039, 0.0, 1.5708], "form": "thorn:FurnitureDresStrappedChest"},
@@ -103,7 +103,7 @@
   {"role": "goods", "goods": "tools", "owner": "the watch", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:0.3", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-x", "pose": [-1.578, 1.79, 11.25, 6.2367]},
   {"piece": "watch wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "e", "in": "zone:0.3", "along": 0.75, "height": 1.5}, "id": "sign-v", "pose": [3.999, -3.989, 11.241, 4.7124], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-u", "role": "goods", "put": {"on": "sign-v"}, "goods": "tools", "owner": "the watch", "amount": "some", "why": "small tools and spare parts"},
-  {"role": "goods", "goods": "tools", "owner": "the watch", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:1.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-z", "pose": [1.79, 2.219, 1.96, 3.0946]},
+  {"role": "goods", "goods": "tools", "owner": "the watch", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:1.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-y", "pose": [1.29, 2.387, 1.96, 3.1416]},
   {"piece": "watch wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "n", "in": "zone:0.1", "along": 0.1, "height": 1.5}, "id": "sign-z", "pose": [0.629, 1.629, 4.641, 6.2367], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-v", "role": "goods", "put": {"on": "sign-z"}, "goods": "papers", "owner": "the watch", "amount": "some", "why": "last year's papers"},
   {"piece": "thorn small hanging", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "n", "in": "zone:0.1", "along": 0.25, "height": 1.6}, "id": "sign-zb", "pose": [0.57, 1.706, 4.477, 6.2367], "form": "thorn:FurnitureThornSmallHanging"},

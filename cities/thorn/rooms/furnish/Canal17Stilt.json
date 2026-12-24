@@ -1,4 +1,4 @@
-{"room": "Canal17Stilt", "kind": "home", "about": "A weaver alone with a loom that fills the house. The bed is where the loom is not.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal17Stilt", "kind": "home", "about": "A weaver alone with a loom that fills the house. The bed is where the loom is not.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the stilt-house weaver", "serves": ["homes"], "must": true, "pose": [1.589, 1.816, 0.0, 3.1416], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the stilt-house weaver", "contents": "household", "lock": 0, "must": true, "pose": [-0.0, 2.55, 0.0, 0.0], "form": "thorn:FurnitureReedPaintedChest"},

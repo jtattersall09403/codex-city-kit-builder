@@ -1,4 +1,4 @@
-{"room": "Canal25Return1", "kind": "home", "about": "A pot mender with small children, so mended pots stand high and unmended ones low.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal25Return1", "kind": "home", "about": "A pot mender with small children, so mended pots stand high and unmended ones low.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.06, -3.405, 0.0, 1.5506], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "a small child", "serves": ["homes"], "must": true, "pose": [0.461, 0.887, 0.0, 0.1481], "form": "thorn:FurnitureReedWineBed"},
@@ -51,7 +51,7 @@
   {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "n", "in": "zone:0.0b", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [2.942, 4.599, 1.35, 0.0]},
   {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "e", "in": "zone:0.0b", "along": 0.25, "height": 1.5}, "id": "sign-f", "pose": [4.974, 2.264, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-h", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "the pot mender's household", "amount": "some", "why": "the good things, out of reach"},
-  {"role": "goods", "goods": "tools", "owner": "the pot mender's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:0.0b", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-d", "pose": [2.028, -3.665, 1.35, 3.1416]},
-  {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-g", "pose": [-5.04, 1.911, 1.35, 1.5708]}
+  {"role": "goods", "goods": "tools", "owner": "the pot mender's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:0.0b", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-c", "pose": [3.703, -3.689, 1.35, 3.1416]},
+  {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-f", "pose": [-5.04, 1.911, 1.35, 1.5708]}
  ],
  "left_free": []}

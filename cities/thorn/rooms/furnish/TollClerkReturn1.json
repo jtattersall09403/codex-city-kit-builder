@@ -1,4 +1,4 @@
-{"room": "TollClerkReturn1", "kind": "office", "about": "The copyists' room. Quiet, warm, and nobody has looked at the oldest shelf in years.", "table": "ade9c940ca85", "narrow": [],
+{"room": "TollClerkReturn1", "kind": "office", "about": "The copyists' room. Quiet, warm, and nobody has looked at the oldest shelf in years.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"fills": "desk-1"}, "why": "papers and accounts, with the light on them", "user": "the toll clerk", "serves": [], "must": true, "pose": [5.444, -3.647, 0.0, 5.2668], "form": "thorn:FurnitureDresDesk"},
   {"id": "seat-a", "piece": "dres chair", "role": "seat", "put": {"at": "desk-a", "side": "left", "slide": -0.8}, "why": "whoever works here sits to it", "user": "the toll clerk", "must": true, "pose": [4.902, -2.916, 0.0, 0.5544], "form": "thorn:FurnitureDresChair"},

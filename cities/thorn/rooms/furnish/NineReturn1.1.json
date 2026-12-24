@@ -1,4 +1,4 @@
-{"room": "NineReturn1.1", "kind": "home", "about": "Chapel lodgings, the upper rooms: five people with one shelf each.", "table": "ade9c940ca85", "narrow": [],
+{"room": "NineReturn1.1", "kind": "home", "about": "Chapel lodgings, the upper rooms: five people with one shelf each.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "a child", "serves": [], "must": true, "pose": [-5.745, 6.361, 3.3, 4.7124], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "an elder", "serves": [], "must": true, "pose": [0.032, 2.837, 3.3, 3.4596], "form": "thorn:FurnitureReedStripedBed"},
@@ -53,7 +53,7 @@
   {"id": "ledge-d", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-1.1-2", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-3.301, 2.555, 4.55, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "the lodgers", "amount": "some", "why": "small things in daily use"},
   {"id": "kept-d", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.1-3", "along": 0.08}, "why": "clothes for the other season", "pose": [-6.281, 6.637, 3.3, 0.0], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "sign-b", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-1.1-2", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [-3.227, 2.555, 4.047, 4.7124], "form": "thorn:FurnitureThornHanging"},
+  {"id": "sign-b", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-1.1-3", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [-5.225, 6.745, 4.047, 0.0], "form": "thorn:FurnitureThornHanging"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-2-wall", "along": 0.05}, "why": "water for the night", "pose": [-3.997, -1.215, 3.3, 1.8886], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-3.82, -1.755, 3.3, 1.8886], "form": "ware:StoreJar"},
   {"id": "jar-f", "piece": "tall jar", "role": "store", "put": {"at": "jar-d", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-4.179, -0.662, 3.3, 1.8886], "form": "ware:OilJar"},

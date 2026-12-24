@@ -1,4 +1,4 @@
-{"room": "Canal24Return1", "kind": "home", "about": "Basket makers on the quay. They sell from the doorstep, and what is on the wall is the price list.", "table": "ade9c940ca85", "narrow": ["0.1 4", "wake-1"],
+{"room": "Canal24Return1", "kind": "home", "about": "Basket makers on the quay. They sell from the doorstep, and what is on the wall is the price list.", "table": "4458346f72b7", "narrow": ["0.1 4", "wake-1"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "a servant or apprentice", "serves": ["homes"], "must": true, "pose": [-4.446, 3.305, 3.0, 1.5708], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.171, 3.305, 3.0, 4.7124], "form": "thorn:FurnitureReedStripedBed"},
@@ -44,7 +44,7 @@
   {"id": "kit-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-0.1-1", "along": 0.2}, "why": "spare bedding", "owner": "the basket makers", "contents": "clothes", "lock": 1, "pose": [-2.524, -3.383, 3.0, 3.1416], "form": "thorn:FurnitureReedPaintedChest"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.1}, "why": "their good clothes", "pose": [-5.329, -2.637, 3.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.05}, "why": "filled from the canal each morning", "pose": [-1.799, -3.425, 3.0, 3.1416], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "ledge-c", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.1-4", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-5.4, 0.035, 4.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "ledge-c", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.1-2", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-1.587, 1.346, 4.23, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-f", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "the basket makers", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "kept-a", "piece": "crate", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.3}, "why": "clothes for the other season", "pose": [-1.623, 1.382, 3.0, 4.7124], "form": "ware:OpenCrate"},
   {"id": "kept-b", "piece": "wide basket", "role": "store", "put": {"at": "kept-a", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-1.623, 0.781, 3.0, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
@@ -66,4 +66,4 @@
   {"piece": "reed stool", "role": "seat", "user": "the basket makers", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "front"}, "id": "seat-e", "pose": [-3.248, -1.136, 3.0, 0.0], "form": "thorn:FurnitureReedStool"},
   {"piece": "reed stool", "role": "seat", "user": "the basket makers", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "back"}, "id": "seat-f", "pose": [-3.248, 0.472, 3.0, 3.1416], "form": "thorn:FurnitureReedStool"}
  ],
- "left_free": [{"id": "free-a", "at": "zone:0.1", "wall": "e", "why": "a stair, a beam or a door leaves nothing on it to hang by"}, {"id": "free-b", "at": "zone:0.1", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}
+ "left_free": [{"id": "free-a", "at": "zone:0.1", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

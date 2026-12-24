@@ -1,4 +1,4 @@
-{"room": "Canal25Return2.1", "kind": "home", "about": "A second tutor, for the field-owners' children, who pay and are never on time.", "table": "ade9c940ca85", "narrow": ["store 2"],
+{"room": "Canal25Return2.1", "kind": "home", "about": "A second tutor, for the field-owners' children, who pay and are never on time.", "table": "4458346f72b7", "narrow": ["store 2"],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-2.536, 3.547, 0.0, 4.8627], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [2.778, 1.139, 0.0, 3.0584], "form": "thorn:FurnitureReedWineBed"},
@@ -24,6 +24,8 @@
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.9}, "why": "books lent by the reading room", "pose": [2.685, -3.641, 0.0, 4.6292], "form": "thorn:FurnitureThornCoffer"},
   {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.3, "height": 1.75}, "why": "a gift from a grateful house", "pose": [3.319, 1.607, 1.316, 4.6292], "form": "King of the Murkmire.esp:0C1E5C"},
   {"role": "goods", "goods": "tools", "owner": "the upper tutor's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:1.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-c", "pose": [0.288, -4.73, 1.35, 3.1416]},
-  {"role": "goods", "goods": "fuel", "owner": "the upper tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "e", "in": "zone:1.0", "along": 0.9}, "id": "along-z\u00d3", "pose": [2.719, -1.972, 0.0, 4.7124]}
+  {"role": "goods", "goods": "fuel", "owner": "the upper tutor's household", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "e", "in": "zone:1.0", "along": 0.9}, "id": "along-z\u00d3", "pose": [2.719, -1.972, 0.0, 4.7124]},
+  {"role": "goods", "goods": "kitchen", "owner": "the upper tutor's household", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.6, "put": {"against": "s", "in": "zone:1.0", "along": 0.7}, "id": "along-z\u0139", "pose": [0.302, -4.585, 0.0, 3.1416]},
+  {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "n", "in": "zone:1.0", "along": 0.94, "height": 1.8}, "id": "sign-zh", "pose": [1.914, 4.518, 1.366, 0.0], "form": "King of the Murkmire.esp:0C1E5C"}
  ],
  "left_free": []}

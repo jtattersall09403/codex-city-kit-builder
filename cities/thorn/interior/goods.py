@@ -29,6 +29,19 @@ ROOMS, WORK, ROOT = furnishing.ROOMS, furnishing.WORK, furnishing.ROOT
 SIZE = json.loads((HERE/'loose.json').read_text())['pieces'] if (HERE/'loose.json').exists() else {}
 NEST = dict(plate=.055, bowl=.075)          # how much each one adds to a stack
 
+# ---- a house never owns ten of one thing: where a list names a piece, one of its kin may stand there instead, the next one each time
+KIN = dict(GlazedCup01=['GlazedCup01', 'GlazedGoblet01', 'BasicTankard01', 'GlazedCup01', 'GlazedCandles01'], GlazedGoblet01=['GlazedGoblet01', 'GlazedCup01'], BasicTankard01=['BasicTankard01', 'GlazedCup01', 'BasicTankard01', 'Flagon'], SilverGoblet01=['SilverGoblet01', 'SilverGoblet02'],
+    BasicWoodenPlate01=['BasicWoodenPlate01', 'BasicPlate01', 'GlazedPlate01', 'BasicPlate02'], BasicPlate01=['BasicPlate01', 'BasicWoodenPlate01', 'BasicPlate02'], MudcrabToken=['MudcrabToken', 'XanmeerNisswoCoin', 'DragonflyBlue', 'PearlSmall', 'FishToken', 'MothWingMonarch', 'Shell01'], GhostToken=['GhostToken', 'FishToken', 'MothWingBlue', 'Shell01', 'HawkFeathers'],
+    Pearl=['Pearl', 'AmberBee', 'Shell01', 'DragonflyOrange', 'PearlSmall'], Garlic=['Garlic', 'FoodTomato', 'Mushroom04', 'BirdEgg03', 'FoodApple02', 'JuniperBerries', 'Mushroom02'], JazBay=['JazBay', 'JuniperBerries', 'FoodTomato', 'FoodApple02'], BirdEgg01=['BirdEgg01', 'BirdEgg03', 'BirdEgg02'],
+    PaperRoll=['PaperRoll', 'PaperRoll', 'RuinedBook', 'ALPAClutterScrolls04', 'ALPAClutterScrolls06'], SaxhleelBoneFlute=['SaxhleelBoneFlute', 'AmberSprigganDoll', 'DollTurtle', 'SaxhleelBoneDagger'], ALPAClutterPottery05=['ALPAClutterPottery05', 'ALPAClutterPottery02', 'XanmeerClutterPot03', 'GlazedJugSmall01', 'ALPAClutterPottery06'],
+    ALPAClutterPottery02=['ALPAClutterPottery02', 'ALPAClutterPottery05', 'ALPAClutterPottery06'], ALPAClutterVossaSatlPart02=['ALPAClutterVossaSatlPart02', 'BeeHiveHusk', 'GiantLichen', 'Taproot'], ElvesEar=['ElvesEar', 'DragonsTongue', 'Lavender', 'deathBell', 'FrostMirriam', 'Nightshade'], GiantLichen=['GiantLichen', 'CreepClusterRoot', 'GlowingMushroom'],
+    Mushroom01=['Mushroom01', 'Mushroom02', 'Mushroom03', 'Mushroom04', 'Mushroom05', 'Mushroom06'], FoodApple=['FoodApple', 'FoodApple02', 'FoodTomato'], FoodBread01B=['FoodBread01B', 'FoodBread01A', 'FoodSweetroll'], SaltriceFlatbread=['SaltriceFlatbread', 'SaltriceFlatbread', 'FoodSlaughterfishCooked', 'FoodHoneyNutTreat'], FoodCheeseWedge01=['FoodCheeseWedge01', 'FoodCheeseWedge02'],
+    FoodCheeseWheel02A=['FoodCheeseWheel02A', 'FoodCheeseWheel01B', 'FoodCheeseWheel01A', 'FoodCheeseWheel02B'], FoodWineBottle02=['FoodWineBottle02', 'FoodWineBottle02A', 'FoodWineAlto'], BoneMeal=['BoneMeal', 'MoonSugar', 'glowDust', 'FireSalts'], SprigganSap=['SprigganSap', 'SprigganSap', 'DwarvenOil', 'VoidSalts'], RuinsLinenPile01=['RuinsLinenPile01', 'RuinsLinenPile01', 'BloodyRags01', 'RuinsLinenPile01'][:2],
+    RestoreHealth03=['RestoreHealth03', 'RestoreHealth02', 'RestoreHealth01', 'FortifyHealth01'], RestoreMagicka03=['RestoreMagicka03', 'RestoreMagicka01', 'FortifyMagicka01', 'RestoreMagicka02'], RestoreStamina03=['RestoreStamina03', 'RestoreStamina02', 'RestoreStamina01', 'FortifyStamina01'], CureDisease=['CureDisease', 'ResistFire25', 'ResistMagic25', 'FortifyCarry01'],
+    CritterPondFish01Ingredient=['CritterPondFish01Ingredient', 'CritterPondFish04Ingredient', 'CritterPondFish02Ingredient'], CritterPondFish03Ingredient=['CritterPondFish03Ingredient', 'CritterPondFish05Ingredient'], MudcrabChitin=['MudcrabChitin', 'SlaughterfishScales'], Basket04=['Basket04', 'Basket01', 'Basket05'], ALPAClutterBasket01=['ALPAClutterBasket01', 'Basket03', 'BasketClosed01'], ALPAClutterBasket02=['ALPAClutterBasket02', 'Basket05', 'Basket04'],
+    GlazedJugSmall01=['GlazedJugSmall01', 'Glazed02Jug01'], GlazedPlate01=['GlazedPlate01', 'BasicPlate02'], BasicKnife01=['BasicKnife01', 'BasicKnife01', 'SaxhleelFishingKnife'], TreasXanmeerUrn02=['TreasXanmeerUrn02', 'TreasXanmeerUrn01', 'TreasXanmeerUrn03'], XanmeerClutterPot01=['XanmeerClutterPot01', 'XanmeerClutterPot03', 'XanmeerClutterPot02'])
+ALONE = {'GlazedCandles01', 'Flagon', 'RuinedBook', 'AmberSprigganDoll', 'BeeHiveHusk', 'GlowingMushroom'}          # one of these is enough in a house
+
 # ---- whose table it is
 POOR = {'laundry', 'reed splitter', 'mat weaver', 'eel trap maker', 'net mender', 'fish smoker', 'hide scraper', 'basket weaver', 'basket maker', 'cloth dryer', 'candle maker', 'cloth mender'}
 GOOD = {'ThornPalace', 'MerchantHall', 'Cardruhn', 'Vicecanons', 'Vicecanons.1', 'TearFactors.1', 'MothCaptain', 'ConclaveOne'}
@@ -124,12 +137,19 @@ class Lot:
         self.f = json.loads((ROOMS/f'furnish/{k}.json').read_text()); trade = {t for t in POOR if any(t in (x.get('why') or '') for x in self.f['things'])}
         self.eat = 'dun' if L == 'Dunmer' else 'sax' if 'Saxhleel' in L else 'imp'
         if k in WATCH and self.r.random() < .5: self.eat = 'imp'
-        self.ware = WARE['good' if k in GOOD else 'watch' if k in WATCH else 'plain' if trade or 'Stilt' in k else 'glazed' if self.eat != 'sax' or sum(map(ord, k)) % 3 == 0 else 'marsh']; self.turns = {}; self.read = []
+        self.ware = WARE['good' if k in GOOD else 'watch' if k in WATCH else 'plain' if trade or 'Stilt' in k else 'glazed' if self.eat != 'sax' or sum(map(ord, k)) % 3 == 0 else 'marsh']; self.turns = {}; self.met = set(); self.read = []
         self.books = list(OWN_BOOKS.get(k, BOOKS['sax' if self.eat == 'sax' else 'dun' if self.eat == 'dun' else 'imp'])); start = 0 if k in OWN_BOOKS else self.r.randrange(len(self.books)); self.books = self.books[start:]+self.books[:start]
 
     def turn(self, name, xs, n=1):
         """The next n of a list, going round, starting somewhere of this house's own."""
         i = self.turns.setdefault(name, self.r.randrange(len(xs))); self.turns[name] = i+n; return [xs[(i+j) % len(xs)] for j in range(n)]
+
+    def kin(self, e):
+        """This piece or the next of its kin."""
+        for x in self.turn('kin '+e, KIN[e], len(KIN[e])) if e in KIN else [e]:
+            self.turn('kin '+e, KIN.get(e, [e]))
+            if x in SIZE and not (x in ALONE and x in self.met): self.met.add(x); return x
+        return e
 
     def book(self):
         b = next((b for b in self.books if b not in self.read), None); self.read += [b] if b else []; return b
@@ -143,6 +163,7 @@ class Lot:
         if kind == 'arms': return self.turn('arms', ARMS)[0]
         if kind == 'offerings':
             at = g['put']['on']; who = 'nine' if k == 'Nine' else 'saint' if k == 'SaintRoris' else 'dun' if 'ancestor-niche' in at else 'mix' if 'ancestor things' in why else 'sax'
+            if at.startswith('altar'): return ['SilverGoblet01', 'SilverPlate01>FoodBread01B', 'Glazed02Urn01', 'SilverPlate01>FoodApple', *self.turn('gift', GIFT[who], 4)]          # the great altar: the best vessels first
             return self.turn('gift', GIFT[who], 8 if who == 'saint' else 3)
         if kind == 'for sale':
             S = SALE.get(why) or SALE.get(k) or SALE.get(self.base) or KEEP[e]; return self.turn('sale'+(why if why in SALE else ''), S, min(len(S), max(4, n+2)))
@@ -187,8 +208,8 @@ def tops(k, rec, F, world, on):
         if t.piece['kind'] in ('container',): L = L[-1:]
         for i, q in enumerate(L): out.append((Polygon(t.world(q['outline'])).buffer(-.012), along, t.pose[2]+q['z'], (L[i+1]['z']-q['z']-.05) if i+1 < len(L) else .55))
     else:
-        q = next(q for q in rec['reserves'] if q['id'] == on); x, y, z, a = q['position']; w, d = q['extent'][:2]; s = .03; X = np.arange(-w/2+s, w/2, s); Y = np.arange(s, d+.16, s); G = np.array([[u, v] for v in Y for u in X]); W = turned(G, a)+[x, y]
-        up = 1.32 if 'niche' in on or 'shrine' in on else 2.0; h = z+up-world.cast(np.c_[W, np.full(len(W), z+up)], [0, 0, -1]); ok = (h > z+.3) & (h < z+up-.12)
+        q = next(q for q in rec['reserves'] if q['id'] == on); x, y, z, a = q['position']; w, d = q['extent'][:2]; s = .03; X = np.arange(-w/2+s, w/2, s); Y = np.arange(-d/2+s, d/2, s) if on.startswith('altar') else np.arange(s, d+.16, s); G = np.array([[u, v] for v in Y for u in X]); W = turned(G, a)+[x, y]
+        up = 1.32 if 'niche' in on or 'shrine' in on else 2.0; h = z+up-world.cast(np.c_[W, np.full(len(W), z+up)], [0, 0, -1]); ok = (h > z+(.7 if on.startswith('altar') else .3)) & (h < z+up-.12)
         if not ok.any(): return []
         v, n = np.unique((h[ok]/.02).round().astype(int), return_counts=True); lvl = [v[np.argmax(n)]]
         for l in lvl:
@@ -228,7 +249,7 @@ def lay(k):
             b = lot.book()
             if not b: return []
             text = text.replace('BOOK', b)
-        return [q for q in read(text) if q[0] in SIZE]
+        return [(q[0] if q[1] > 1 else lot.kin(q[0]), q[1], lot.kin(q[2]) if q[2] else None) for q in read(text) if q[0] in SIZE]
     for g in F['things']:
         if g['role'] == 'goods' and 'on' in g['put']: lots.setdefault(g['put']['on'], []).append(g)
     for r in F['things']:          # a table or a shelf nobody wrote goods for has its owner's things on it all the same
@@ -247,11 +268,11 @@ def lay(k):
                     items = things(text)
                     if not items: continue
                     for l in order:
-                        s = lot.r.uniform(.08, .92) if again else (.5+(j//len(L)) % per)/per+lot.r.uniform(-.06, .06); got = group(L[l], room[l], taken[l], items, s, lot.r, boards)
+                        s = lot.r.uniform(.08, .92) if again else (.5+(j//len(L)) % per)/per+lot.r.uniform(-.12, .12); got = group(L[l], room[l], taken[l], items, s, lot.r, boards)
                         if got: put(got, on, g['id'], g['owner']); at = l+1; break
                     else:
                         if not again: out.append((on, f'{text}: no room'))
-    walls(lot, put); floors(k, lot, world, things, put, out); return rows, out
+    walls(lot, put, rows); floors(k, lot, world, things, put, out); return rows, out
 
 
 # ---- what hangs along a stretch of wall. Each piece is one the game or a mod already hangs; HANG says which way it looks and how far its top is under the peg
@@ -260,7 +281,7 @@ WOVEN = ['WallBasket01', 'WallBasketHex04', 'WallBasket03', 'WallBasket04']
 KEYS = ['KeyPegHolder01']
 
 
-def walls(lot, put):
+def walls(lot, put, rows):
     """The goods rows that hang: things in a line along the wall, their tops near one height, never quite evenly spaced."""
     for g in lot.f['things']:
         if g['role'] != 'goods' or 'hung' not in g['put'] or 'pose' not in g: continue
@@ -271,7 +292,13 @@ def walls(lot, put):
             c, hx, hy, low, h = small(e); m = np.array([x, y])+along*(u+hx)-out_*(.08-hy-.005); got.append((e, m, top-h-lot.r.uniform(0, .05), a, hx, hy)); u += 2*hx+lot.r.uniform(.05, .14)
         if got:          # the line sits in the middle of its stretch
             spare = (w/2-u)/2+.04; got = [(e, m+along*max(spare, 0), zz, aa, hx, hy) for e, m, zz, aa, hx, hy in got]
-        put(got, 'wall', g['id'], g['owner'])
+        def free(e, m, z, hx, hy):          # not into what stands on a shelf or a table under it
+            low, h = small(e)[3:]; lo, hi = z, z+h
+            for q in rows:
+                c, qx, qy, _, qh = small(q['edid']); p = np.array(q['pose'][:2])+turned(c, q['pose'][3]); b = q['pose'][2]+SIZE[q['edid']]['from'][2]
+                if q['on'] != 'wall' and b < hi+.02 and b+qh > lo-.02 and np.hypot(*(p-m)) < max(hx, hy)+max(qx, qy)+.02: return False
+            return True
+        put([q for q in got if free(q[0], q[1], q[2], q[4], q[5])], 'wall', g['id'], g['owner'])
 
 
 # what a stretch of floor holds, by the kind of its row; else by whose house it is (FLOOR)

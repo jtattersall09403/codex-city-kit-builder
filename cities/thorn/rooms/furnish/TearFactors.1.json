@@ -1,4 +1,4 @@
-{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "ade9c940ca85", "narrow": [],
+{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the factors of Tear", "serves": [], "must": true, "pose": [-0.011, 1.575, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "travelling case", "owner": "the factors of Tear", "contents": "clothes", "lock": 0, "serves": [], "must": true, "pose": [-0.107, -0.418, 0.0, 3.4687], "form": "thorn:FurnitureDresCarvedChest"},
@@ -9,13 +9,11 @@
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:1.0", "light-1"], "faces": "s"}, "why": "warm underfoot", "pose": [-0.876, 0.907, 0.0, 0.0], "form": "thorn:FurnitureThornRug"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.65}, "why": "water for the night", "pose": [-3.841, 0.592, 0.0, 1.5708], "form": "ware:OilJar"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "desk-a", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [3.786, 1.043, 1.865, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [-1.744, -0.219, 2.035, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [-1.551, -0.209, 2.122, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "dres wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.5}, "id": "sign-a", "pose": [-0.01, 1.881, 1.35, 0.0], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the factors of Tear", "amount": "some", "why": "small tools and spare parts"},
   {"piece": "dres wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-c", "pose": [-1.789, 1.869, 1.35, 0.0], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-c"}, "goods": "papers", "owner": "the factors of Tear", "amount": "some", "why": "last year's papers"},
-  {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.6}, "id": "sign-d", "pose": [-0.01, 1.869, 0.847, 0.0], "form": "thorn:FurnitureThornHanging"},
-  {"piece": "thorn small hanging", "role": "dressing", "why": "brought from the old house", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.6}, "id": "sign-e", "pose": [-0.01, 1.955, 1.177, 0.0], "form": "thorn:FurnitureThornSmallHanging"},
-  {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.55}, "id": "sign-h", "pose": [2.153, 1.958, 1.046, 0.0], "form": "thorn:FurnitureDresPegs"}
+  {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.6}, "id": "sign-f", "pose": [1.814, 1.869, 0.847, 0.0], "form": "thorn:FurnitureThornHanging"}
  ],
  "left_free": []}

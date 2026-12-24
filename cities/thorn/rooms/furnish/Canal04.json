@@ -1,4 +1,4 @@
-{"room": "Canal04", "kind": "home", "about": "Two old store rooms of a field-owning family. The seed rice is here, and the one person trusted to count it.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal04", "kind": "home", "about": "Two old store rooms of a field-owning family. The seed rice is here, and the one person trusted to count it.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"fills": "spinning-1"}, "why": "spinning", "user": "a field-owning family", "serves": ["homes"], "must": true, "pose": [2.874, -1.026, 3.3, 5.0655], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "bench-a", "side": "left"}, "why": "the work is done sitting", "user": "a field-owning family", "must": true, "pose": [2.63, -0.362, 3.3, 3.4947], "form": "thorn:FurnitureReedStool"},

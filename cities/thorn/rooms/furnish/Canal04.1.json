@@ -1,4 +1,4 @@
-{"room": "Canal04.1", "kind": "home", "about": "Field-owners who dip their own candles, because the grandmother did. Good things are few and all of them old.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal04.1", "kind": "home", "about": "Field-owners who dip their own candles, because the grandmother did. Good things are few and all of them old.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.375, -3.773, 3.3, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "a small child", "serves": ["homes"], "must": true, "pose": [-0.422, 0.828, 3.3, 0.3531], "form": "thorn:FurnitureReedBed"},
@@ -48,7 +48,7 @@
   {"id": "goods-j", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "a field-owning family", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "kept-h", "piece": "lidded basket", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.08}, "why": "clothes for the other season", "pose": [0.351, 5.53, 6.6, 0.439], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "kept-i", "piece": "wide basket", "role": "store", "put": {"at": "kept-h", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [0.8, 5.741, 6.6, 0.439], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "sign-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.2-4", "along": 0.4, "height": 1.7}, "why": "brought from the last house", "pose": [2.79, 1.723, 7.914, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "sign-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.2-4", "along": 0.75, "height": 1.7}, "why": "brought from the last house", "pose": [2.737, -3.324, 7.914, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.2-2", "along": 0.05}, "why": "water for the night", "pose": [2.198, -5.578, 6.6, 2.1124], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [2.491, -6.065, 6.6, 2.1124], "form": "ware:StoreJar"},
   {"id": "jar-f", "piece": "tall jar", "role": "store", "put": {"at": "jar-d", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.898, -5.079, 6.6, 2.1124], "form": "ware:OilJar"},

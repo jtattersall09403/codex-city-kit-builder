@@ -1,4 +1,4 @@
-{"room": "Canal20", "kind": "home", "about": "A hide scraper and an old mother. The work is kept by the door because of the smell, and she sleeps upstairs with the window open.", "table": "ade9c940ca85", "narrow": [],
+{"room": "Canal20", "kind": "home", "about": "A hide scraper and an old mother. The work is kept by the door because of the smell, and she sleeps upstairs with the window open.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "an elder", "serves": ["homes"], "must": true, "pose": [0.522, 8.182, 3.0, 4.6598], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "chest-1-wall", "along": 0.9}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the hide scraper's household", "contents": "household", "lock": 0, "must": true, "pose": [1.363, 2.65, 0.0, 4.7124], "form": "thorn:FurnitureReedPaintedChest"},
