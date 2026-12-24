@@ -43,15 +43,16 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
 | **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 83,235 triangles, 67 draws outside; 13,768 in the room of hands; the five sheets of its family and none of its own |
-| ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | 63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way |
+| ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
-| ![Tsonac, outside](images/kits/tsonac.jpg)<br>**Tsonac, outside** | Terraces of pale mossy stone climbing to a stepped pyramid, red and green carved bands, creepers and a carvers’ quay | exported, `build/tsonac-exterior` | 1: tsonac | 279,948 triangles, 581 draws, 25 texture files of 58.8 MB, all in one square of 25 cells |
+| ![Tsonac, outside](images/kits/tsonac.jpg)<br>**Tsonac, outside** | Terraces of pale mossy stone climbing to a stepped pyramid, red and green carved bands, creepers and a carvers’ quay | exported, `build/tsonac-exterior` | 1: tsonac | in the game, with its rooms' dressing outdoors: 585,860 triangles, 137 shapes in the heaviest 25 cells, limit 700,000 |
 | **Tsonac, inside** | Stone rooms with carved bands, light wells and smoked ceilings, floors worn by feet and water | in work, `build/tsonac-interior` | 1: tsonac | 734 to 6,711 triangles and 31 to 251 draws a room, 17 sheets of 49 MB |
 | ![Thorn, outside](images/kits/thorn.jpg)<br>**Thorn, outside** | A pale walled harbour city climbing to gilded towers, with flared red and blue roofs, banners, covered streets and a reed stilt row, under a hill fort | exported, `build/thorn-exterior` | 2: thorn, fort-thornmoth | 222,632 triangles, 1,583 draws and 21 sheets in the heaviest 25 cells; 275,760 triangles in all |
 | **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
 | **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
-| **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 |  |
+| **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 | 71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592 |
+| **Fort Thornmoth** | A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it | planned, `build/fort-thornmoth` | 1: fort-thornmoth |  |
 
 ## Furnishing and dressing
 
@@ -61,6 +62,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
+| **The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | planned, `build/dressing` | 0 |  |
 
 ## Roads and bridges
 
@@ -92,6 +94,8 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Ysan | dds, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (1); timber (3); gear (1); joinery (2); openings (1) |
 | Highwater | none | none | none | none | nothing |
 | Tsonac river and hill rock | none | none | none | none | nothing |
+| Fort Thornmoth | none | none | none | none | nothing |
+| The pieces rooms and streets still lack | none | none | none | none | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
@@ -113,3 +117,5 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Ysan**: the giant, his head and his hand.
 * **Highwater**: the leaves in the air and the flower.
 * **Posed bodies**: each pose, made for its one story.
+* **Fort Thornmoth**: the bluff, the tiled wall stone, the four towers and the river stair.
+* **The pieces rooms and streets still lack**: its own shapes only; the made furniture of each city stays that city's.
