@@ -29,6 +29,11 @@ Gideon was walked in the game at the same spots before and after its streets wer
 | Draws, the same | 2,778 to 3,477 | 914, kit alone | 2,000 for the kit before we join it |
 | One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | 5,000 to 15,000; a landmark 40,000 |
 | One kit piece | 284 to 1,583 | 9,740 at the middle | 300 to 1,500, never over 6,000 |
+| Paving, for each m2 seen from above | 1.0 in Solitude, 3.3 in Whiterun; its steps 7.8 | 18.1 | 4; steps 8 |
+| City wall, for each metre of its run | 52 to 60, towers and caps in it | 432 | 60 |
+| A tower on the wall | 1,564 | 14,287 | 1,600 |
+| Timber docks, for each m2 of all surface | 7 to 10 | 19.1, the whole port | 9 |
+| Stone quay, terrace, platform, bridge, for each m2 of all surface | 0.9 to 2.6 | | 2.6 |
 | Shapes on a building, one a material | 9 at the middle | 4 to 14 a piece | 9, a landmark 15 |
 | Textures, whole city | 304 to 338, 437 to 540 MB with dressing | 84, 576 MB | 24 pairs outside, 10 more inside; 2048 at most |
 | Texture pixels a metre | 481 to 644 | 1,170 | 450 to 650 |
@@ -47,6 +52,8 @@ Gideon was walked in the game at the same spots before and after its streets wer
 11. **A far model** for anything outdoors over 7 m: a seventh of the triangles or fewer.
 
 Measure before each push: `python tools/register.py check <kit> --here`.
+
+**Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 0.7 M.
 
 ## What our side does, so you do not
 

@@ -49,3 +49,49 @@ def turned(room, rays=220, seed=5, where=None):
                 if where is not None:
                     where.append((*who[i], i, tuple(round(c, 2) for c in at), tuple(round(c, 2) for c in normal), tuple(round(float(c), 2) for c in e)))
     return {k: c / max(total, 1) for k, c in bad.most_common()}
+
+
+def triangles(room):
+    """Every drawn triangle where it stands, and (piece, material, its number there) of each."""
+    T, who = [], []
+    for key, x, y, z, a in room.items:
+        R = np.array([[cos(a), -sin(a), 0], [sin(a), cos(a), 0], [0, 0, 1]])
+        for m, q in room.pieces[key].tri.items():
+            T.append(np.array([t[0] for t in q]) @ R.T + (x, y, z))
+            who += [(key, m, i) for i in range(len(q))]
+    return np.concatenate(T), who
+
+
+def standing(room, heights=(.55, 1.2, 1.7, 2.1), each=3):
+    """Eyes over every spot a body can walk to from a door: sitting low, standing, and the camera over a shoulder where nothing solid is within a hand of it."""
+    from .prove import near, walk
+    from scipy import ndimage as ndi
+    V, lo = volume(room)
+    lab = walk(V)
+    home = set()
+    for k in room.sockets():
+        if k['role'] == 'door':
+            x, y, z = k['at']
+            home |= near(lab, lo, (x + 1.2 * sin(k['yaw']), y - 1.2 * cos(k['yaw']), z), .4)
+    I = np.argwhere(np.isin(lab, list(home)))
+    I = I[(I[:, 0] % each == 0) & (I[:, 1] % each == 0)]
+    fat = ndi.binary_dilation(V, np.ones((3, 3, 3)))
+    E = np.concatenate([I + (0, 0, int(round(h / S))) for h in heights])
+    E = E[(E < V.shape).all(1)]
+    return (E[~fat[tuple(E.T)]] + .5) * S + lo
+
+
+def behind(room):
+    """{(piece, material): dict(faces, area, at, eye, ids)} of what a walker meets from behind, by the shared check `lite.faces.backs`. In the game each is a hole."""
+    from lite import faces
+    T, who = triangles(room)
+    E = standing(room)
+    N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    A = np.linalg.norm(N, axis=1) / 2
+    out = {}
+    for t, e in sorted(faces.backs(T, E).items(), key=lambda q: -A[q[0]]):
+        o = out.setdefault(who[t][:2], dict(faces=0, area=0., at=T[t].mean(0).round(2).tolist(), eye=E[e].round(2).tolist(), n=N[t].round(2).tolist(), ids=set()))
+        o['faces'] += 1
+        o['area'] += float(A[t])
+        o['ids'].add(who[t][2])
+    return out

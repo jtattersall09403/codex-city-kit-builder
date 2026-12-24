@@ -179,7 +179,6 @@ def chute(f):
   if i in (0,2,4):
    f.box('iron',0,-.05,z+.132,.284,.116,.093,.011)
    cast(f,'iron',0,-.195,[(z+.086,.123),(z+.171,.123)],10,wall=.032)
-   if not f.lod:plume(f,0,-.308,z+.231,.173,.231,'patina')
 def grate(f):
  B=f.box
  B('patina',0,0,-.045,.491,1.586,.147,.015,True)

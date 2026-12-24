@@ -27,7 +27,8 @@ class TestFascia(unittest.TestCase):
             roofing.hip(f,26.64,10.64,0.,4.38,17.22)
         self.assertEqual(set(f._planed_sides),{'oak'})
         self.assertEqual(len(f._planed_sides['oak']),8*2*(30+12))
-        self.assertFalse(f.hulls)
+        # Each of the four faces carries a person who steps onto it, in three boxes.
+        self.assertEqual(len(f.hulls),12)
 
     def test_same_contract(self):
         for profile,lod,length in [('game',0,26.64),('source',0,26.64),

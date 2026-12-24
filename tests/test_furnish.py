@@ -47,6 +47,15 @@ class Furnish(unittest.TestCase):
             short = check(ROOM, dict(things=rows(along)), SOLIDS, drawn=world, full=False)[0]
             self.assertTrue({i for i, _ in short} <= {i for i, _ in fresh} | {i for i, _ in check(ROOM, dict(things=rows(along)), SOLIDS, drawn=world)[0]})
 
+    def test_many_rays_and_points_read_as_each_alone(self):
+        a = .4
+        turned_box = ((1.2, 1., .5), (1., .4, 1.), np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.]]))
+        world, o = Boxes([*SOLIDS, turned_box]), np.random.default_rng(3).uniform([-.3, -.3, -.3], [5.3, 4.3, 3.], (300, 3))
+        for d in ([0, 0, -1], [1, 0, 0], [.6, .8, 0], [.5, .5, .7071]):
+            np.testing.assert_allclose(world.cast(o, d), [world.cast(q, d)[0] for q in o])
+        self.assertEqual(world.inside(o).tolist(), [bool(world.inside(q)[0]) for q in o])
+        self.assertTrue(world.inside([1.2, 1., .5])[0])
+
     def test_good_room(self):
         faults, room = tried()
         self.assertEqual(faults, [])
@@ -238,6 +247,11 @@ class Furnish(unittest.TestCase):
         hole = [((-.1, 2, .5), (.2, 4.4, 1.), I) if b[0][0] == -.1 else b for b in arch]        # a west wall that ends a metre up
         with self.assertRaises(Unput):
             hangs(hole).put(dict(rug, put=dict(rug['put'], hung='w', height=1.3)))
+
+    def test_a_word_no_loose_piece_shows_is_said(self):
+        from kits.core.furnish.check import unheld
+        rows = [dict(id='a', role='goods', why='two combs and a knife'), dict(id='b', role='goods', why='a knife'), dict(id='c', role='table', why='combs')]
+        self.assertEqual(unheld(dict(things=rows)), [('a', ['comb'])])
 
     def test_facing(self):
         for own in ('+x', '-y'):

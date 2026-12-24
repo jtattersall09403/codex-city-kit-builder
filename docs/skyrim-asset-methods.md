@@ -158,8 +158,11 @@ floors and steps. Stairs: Skyrim's treads are real steps of 14 to 24 units, some
 
 Past the 25 loaded cells the game draws only merged far-off blocks, made from each model's `_lod_0` (and `_1`, `_2`).
 Skyrim's share of the full model is 0.137 at the middle; nine in ten of its blocks hold under 9,327 triangles at the
-first level and 14,263 at the second; a thing under 512 units gets none (`docs/design/lod.md`). Skyrim has no levels
-of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge. This is why the full
+first level and 14,263 at the second; a thing under 512 units gets none (`docs/design/lod.md`). Skyrim's
+buildings have no levels of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge.
+The format has a shape that can lose detail there (BSLODTriShape), and Skyrim uses it on 34 of 20,773 models, plants and
+trees all; its two distances are settings (`fMeshLODLevel1FadeDist`, `fMeshLODLevel2FadeDist`), 4,000 and 1,600 units in
+the game's Low preset, 6,000 and 3,000 in Medium, 999,999 in High and Ultra (Skyrim's own archives and presets, 2026-12-24). This is why the full
 model must be cheap, and why the kit's "distant" cut saves nothing near the player.
 
 A walled town has a second way. Whiterun, Solitude and Windhelm are each a world of their own behind the gate, and the
@@ -263,7 +266,23 @@ normal map. The kit's own far cut of the same models comes to 1.43 million, insi
 Its texture memory goes to 20 of its 86 textures at 4096 square, where Skyrim's towns stop at 2048. At 2048 throughout
 all 86 would take 344 MB, and the dressing has room.
 
-Owed: frame time, measured only in the running game, at Gideon's walk.
+Frame time, walked in the game at the same spots before and after the streets were joined and cut (23 December 2026, 1080p,
+milliseconds a frame; draws and triangles are the city's own in that view, from the files):
+
+| view | before: draws, triangles, ms | after: draws, triangles, ms |
+|---|---|---|
+| Coach Gate, looking in | 10,252, 46.5 M, 49.8 | 626, 4.3 M, 27.5 |
+| Castle court | 10,313, 46.0 M, 39.7 | 665, 4.2 M, 27 |
+| River side | 10,731, 46.3 M, 64.9 | 664, 4.2 M, 29.2 |
+| Outside, south | 12,644, 56 M, 71.4 | 680, 4.7 M, 36 |
+| Blackwood Way, day | 5,354, 25.8 M, 43.9 | 372, 2.6 M, 31.2 |
+| Pilgrim Lane, night | 5,593, 27.1 M, 41.5 | 394, 2.8 M, 29.1 |
+| Blackwood Way, night | 5,354, 25.8 M, 33.7 | 372, 2.6 M, 34.4 |
+
+With the city behind the eye the frame is 25 ms, so the city adds 2 to 11 ms after the cut. Joining has a price at
+night: a joined block is reached by 8.4 lamps on average where a single piece was reached by 1.9, and 48 in 100 block
+shapes by more than four, against 14. The cure is fewer lights, no two nearer than Solitude's 588 units, and every
+other lantern glowing without one (`tools/places/kit_lights.py`).
 
 ## 5. The recipe for a kit author
 

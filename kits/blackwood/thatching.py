@@ -13,6 +13,7 @@ def _unit(v):
 def _reed(f,m,path,r,n=5,*,loop=False,guide=(0,0,1)):
     """Stroke a bent stalk or a continuous waling, with grain along its axis."""
     path=np.asarray(path)
+    if f.profile=='game' and np.max(r)<.03:n=min(n,4)
     radii=[r]*len(path) if np.isscalar(r) else r
     rings=[]
     for j,p in enumerate(path):
@@ -124,6 +125,7 @@ def _pt(a,r,h=0):
 
 
 def _loop(f,a0,r,z,thick,m='cord',*,wave=0,n=48):
+    if f.profile=='game' and n>60:n=n*2//3      # 144 to 96, 84 to 56: whole waves of four points still
     _reed(f,m,[_pt(a0+tau*j/n,r+wave*sin(j*pi*.5),
                     z+wave*cos(j*pi*.5)) for j in range(n)],thick,5,loop=True)
 
@@ -328,7 +330,7 @@ def hem(f):
                         if np.linalg.norm(pt-a0-(b0-a0)*t0)<.0063:continue
                     keep.append(pt)
                 path=keep
-            strand(f,path,.006+w*3,mat='moss',sides=4,ends=.26)
+            strand(f,path,.006+w*3,mat='moss',sides=4 if full else 3,ends=.26)
             for frond in branches:
                 strand(f,frond,.0057,mat='moss',sides=3,ends=.23)
 
@@ -469,9 +471,10 @@ def lean(f,width,front,lift):
 def post_binding(f,x,y,z,r,n,*,buried=None):
     """Continuous wound joint, omitting the buried caps of adjacent turns."""
     if f.lod:return
-    count=30
+    count=30 if f.profile!='game' else 10
     last=None
-    for k in range(n*3+1):
+    # For the game a turn is a crest and a hollow; its shoulder is the normal map's.
+    for k in (range(n*3+1) if f.profile!='game' else [v for v in range(n*3+1) if v%3!=1]):
         radius=r+(-.013 if k%3==0 else .011)
         ring=[]
         for j in range(count):
@@ -487,9 +490,9 @@ def post_binding(f,x,y,z,r,n,*,buried=None):
                     if all(buried(*p) for p in band):
                         continue
                 u,v=tau*r*(i-1)/count,tau*r*i/count
-                lo,hi=.043*(k-1)/3,.043*k/3
+                lo,hi=.043*was/3,.043*k/3
                 f.face('cord',[last[i-1],last[i],ring[i],ring[i-1]],uv=[(u,lo),(v,lo),(v,hi),(u,hi)])
-        last=ring
+        last=ring;was=k
     path=[(x+.053*t,y-r-.007,z+.043*n*(1-t)/2) for t in (-1,-.5,0,.5,1)]
     _reed(f,'cord',path,.017,5)
 

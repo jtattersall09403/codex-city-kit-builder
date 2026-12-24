@@ -172,7 +172,7 @@ def runoff(f):
     for i in range(10):
         x=(i-4.5)*.676
         for sign in (-1,1):
-            B('worn' if i%4 else 'damp',x,-1.35+sign*.187,-.024,.672,.127,.116,.009)
+            B('worn' if i%4 else 'wet',x,-1.35+sign*.187,-.024,.672,.127,.116,.009)
         B('wet',x,-1.349,.007,.678,.259,.016)
         B('iron',x-.322,-1.349,.023,.038,.284,.022,.003)
         for j in range(6):
@@ -180,7 +180,7 @@ def runoff(f):
     for sign in (-1,1):
         # A stone return covers the exposed corner of the stair apron.
         B('patina',3.006*sign,-.546,-.086,.254,1.152,.215,.012,True)
-        B('damp',3.348*sign,-.513,-.075,.448,1.115,.17,.013)
+        B('wet',3.348*sign,-.513,-.075,.448,1.115,.17,.013)
         B('iron',3.141*sign,-.536,.019,.036,1.237,.033,.004)
         B('worn',3.724*sign,-.562,-.061,.304,1.116,.187,.014)
         B('basalt',3.417*sign,-1.351,-.061,.391,.482,.167,.016)
@@ -196,10 +196,10 @@ def runoff(f):
             x=sign*gutter_x(y)
             shear=sign*(gutter_x(end)-gutter_x(start))/d
             with f.at(x,y,z,axes=np.array(((1,shear,0),(0,1,0),(0,-.019,1)))):
-                B('damp' if j in (1,2,5) else 'worn',0,0,-.114,.733,d+.006,.204,.014)
+                B('wet' if j in (1,2,5) else 'worn',0,0,-.114,.733,d+.006,.204,.014)
                 B('wet',0,0,-.009,.336,d+.004,.027,.004)
                 for side in (-1,1):
-                    B('damp',.259*side,0,0,.204,d+.012,.029,.003)
+                    B('wet',.259*side,0,0,.204,d+.012,.029,.003)
                     B('patina' if j%3 else 'worn',.259*side,0,-.064,.189,d-.003,.195,.013)
             n=4 if shear else 1
             for part in range(n):
@@ -215,7 +215,7 @@ def runoff(f):
             near=j*.397;far=near+.394
             outer=gutter_x(far)-.345
             inner=2.882-j*.112
-            B('damp' if j==1 else 'worn',sign*(outer+inner)/2,(near+far)/2,
+            B('wet' if j==1 else 'worn',sign*(outer+inner)/2,(near+far)/2,
               -.102-.017*j,outer-inner,.394,.221,.009)
 
 

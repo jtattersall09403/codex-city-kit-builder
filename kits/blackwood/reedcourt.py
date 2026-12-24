@@ -187,7 +187,7 @@ def court(f,lift=.14):
    pg=[(l+.016,a+ch),(l+ch,a+.017),(r-ch,a+.022),(r-.018,a+ch),(r-.023,b-ch),(r-ch,b-.031),(l+ch,b-.018),(l+.019,b-ch)]
    mid=np.mean(pg,axis=0)
    v=f.r.random()
-   m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'damp')
+   m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'wet')
    f.loft(m,[[(x,y,lift-.035) for x,y in pg],[(x,y,lift+z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),lift+z+f.r.uniform(-.009,.009)) for x,y in pg]])
 def packing(f,W=1.2,D=5.35):
  # Rammed grit and reclaimed stone between a lean-to back wall and the masonry
