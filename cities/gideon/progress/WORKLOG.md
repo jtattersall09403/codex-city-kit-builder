@@ -18,7 +18,7 @@ Written by `furnish.py --worklog` from the rooms themselves. No piece is made: e
 | Archive | handed over | - | the lead's sitting | 178dfcc |
 | BathInn | handed over | - | the lead's sitting | 178dfcc |
 | CoastHold | handed over | - | the lead's sitting | 178dfcc |
-| CouncilSeat | handed over | - | the lead's sitting | b683207 |
+| CouncilSeat | handed over | - | the lead's sitting | 66ebeee |
 | Dibellaseum | handed over | - | the lead's sitting | 178dfcc |
 | HearingHall | handed over | - | the lead's sitting | 178dfcc |
 | Home14 | handed over | - | the lead's sitting | abe357d |
@@ -44,12 +44,12 @@ Written by `furnish.py --worklog` from the rooms themselves. No piece is made: e
 | Home36 | handed over | - | the lead's sitting | 178dfcc |
 | Home37 | handed over | - | the lead's sitting | 178dfcc |
 | Home38 | handed over | - | the lead's sitting | 178dfcc |
-| Home39 | handed over | - | the lead's sitting | 178dfcc |
+| Home39 | handed over | - | the lead's sitting | 66ebeee |
 | Home40 | handed over | - | the lead's sitting | 178dfcc |
 | Home41 | handed over | - | the lead's sitting | 178dfcc |
 | HomeCastleBankFactors | handed over | - | the lead's sitting | 178dfcc |
 | HomeCastleBankTallyHouse | handed over | - | the lead's sitting | 178dfcc |
-| HomeCastleGateTollHouse | handed over | - | the lead's sitting | 178dfcc |
+| HomeCastleGateTollHouse | handed over | - | the lead's sitting | 66ebeee |
 | HomeCompany | handed over | - | the lead's sitting | 178dfcc |
 | HomeDyer | handed over | - | the lead's sitting | 178dfcc |
 | HomeHerbalist | handed over | - | the lead's sitting | 178dfcc |

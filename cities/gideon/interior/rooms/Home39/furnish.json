@@ -1,4 +1,4 @@
-{"room": "Home39", "kind": "works", "about": "The fish cutting room. A scrubbed table, a tub each side of it for what is kept and what is not, and the day's catch hung by the tail along the back wall. The fire is only for hot water.", "narrow": [], "table": "ade9c940ca85",
+{"room": "Home39", "kind": "works", "about": "The fish cutting room. A scrubbed table, a tub each side of it for what is kept and what is not, and the day's catch hung by the tail along the back wall. The fire is only for hot water.", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "the city", "serves": ["room-home39"], "must": true, "why": "hot water, only that", "pose": [-2.46, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "hot-water-goods", "role": "goods", "put": {"in": "hot water", "against": "n", "along": 0.5}, "goods": "household", "wide": 0.5, "owner": "the city", "amount": "full", "why": "to carry it in", "pose": [-1.9, 1.158, 0.0, 0.0]},
@@ -16,6 +16,6 @@
   {"id": "scraps-cloak-pegs", "piece": "small hanging", "role": "dressing", "put": {"in": "cutting table", "height": 1.5, "hung": "e", "along": 0.05}, "why": "wet aprons, the morning's", "pose": [2.988, 0.401, 0.95, 4.7124], "form": "ware:WallCloth"},
   {"id": "scraps-small-hanging", "piece": "small hanging", "role": "dressing", "put": {"in": "zone:A", "height": 1.6, "hung": "n", "along": 0.0}, "why": "tide times, chalked over", "pose": [-2.055, 1.39, 1.069, 0.0], "form": "ware:WallCloth"},
   {"id": "knives-small-hanging", "piece": "small hanging", "role": "dressing", "put": {"in": "zone:A", "height": 1.6, "hung": "e", "along": 0.79}, "why": "who owes the room a day", "pose": [2.988, -0.612, 1.069, 4.7124], "form": "ware:WallCloth"},
-  {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "tools", "owner": "the city", "amount": "full", "why": "a stone, scales everywhere, a wet cloth"}
+  {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "tools", "owner": "the city", "amount": "full", "why": "fish, a thin knife, a pail of heads"}
  ],
  "left_free": [{"id": "wet-wall", "at": "zone:A", "wall": "s", "why": "the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it"}]}

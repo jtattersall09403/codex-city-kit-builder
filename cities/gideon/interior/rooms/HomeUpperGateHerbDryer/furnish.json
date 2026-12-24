@@ -1,4 +1,4 @@
-{"room": "HomeUpperGateHerbDryer", "kind": "home", "about": "Two herb dryers. The deep sill is covered with leaves to be turned, bunches hang from every beam on both floors, and the bed is the one place with nothing over it.", "narrow": [], "table": "ade9c940ca85",
+{"room": "HomeUpperGateHerbDryer", "kind": "home", "about": "Two herb dryers. The deep sill is covered with leaves to be turned, bunches hang from every beam on both floors, and the bed is the one place with nothing over it.", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fresh-cut-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"in": "zone:A", "against": "n", "along": 0.21}, "user": "Hul-Xeeth", "serves": ["room-homeuppergateherbdryer"], "must": true, "why": "down here under what was cut today; nothing over it", "pose": [-1.374, 2.787, 0.012, 1.5708], "form": "ware:NarrowBed"},
   {"id": "fresh-cut-drying-elves-ear", "piece": "drying elves ear", "role": "dressing", "put": {"over": "fresh cut", "where": [0.5, 0.5]}, "why": "the first of it, up already", "pose": [4.371, 1.496, 2.101, 0.0], "form": "Skyrim.esm:034D2D"},
@@ -28,8 +28,8 @@
   {"id": "wall-goods-3", "role": "goods", "goods": "tools", "amount": "full", "wide": 1.0, "owner": "Tsalla-Mei", "why": "small sickles", "put": {"hung": "w", "in": "zone:B", "along": 0.5, "height": 1.5}, "pose": [-3.298, 1.805, 4.55, 1.5708]},
   {"id": "wall-tapestry-5", "piece": "tapestry", "role": "dressing", "why": "a field in flower", "put": {"hung": "e", "in": "zone:B", "along": 0.3, "height": 1.55}, "pose": [4.909, 2.075, 3.919, 4.7124], "form": "Journey to Baan Malur.esp:230F4C"},
   {"id": "wall-small-hanging-7", "piece": "small hanging", "role": "dressing", "why": "another leaf chart, by someone better", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.6}, "pose": [2.258, 3.178, 1.062, 0.0], "form": "ware:WallCloth"},
-  {"id": "wall-goods-9", "role": "goods", "goods": "household", "amount": "full", "wide": 1.0, "owner": "Tsalla-Mei", "why": "hats and a sieve", "put": {"hung": "w", "in": "zone:A", "along": 0.1, "height": 1.6}, "pose": [-3.298, 1.073, 1.262, 1.5708]},
+  {"id": "wall-goods-9", "role": "goods", "goods": "household", "amount": "full", "wide": 1.0, "owner": "Tsalla-Mei", "why": "hats and a basket", "put": {"hung": "w", "in": "zone:A", "along": 0.1, "height": 1.6}, "pose": [-3.298, 1.073, 1.262, 1.5708]},
   {"id": "fresh-cut-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "fresh cut", "hung": "n", "along": 0.5}, "pose": [4.201, 3.166, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"},
-  {"id": "string-and-sacking-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "string and sacking", "hung": "s", "along": 0.95}, "pose": [0.135, 0.517, 4.84, 3.0143], "form": "Skyrim.esm:05D6E4"}
+  {"id": "string-and-sacking-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "string and sacking", "hung": "s", "along": 0.95}, "pose": [0.126, 0.517, 4.84, 3.0037], "form": "Skyrim.esm:05D6E4"}
  ],
  "left_free": []}
