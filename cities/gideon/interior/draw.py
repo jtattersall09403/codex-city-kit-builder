@@ -105,7 +105,7 @@ def standpoint(e, t, shapes, made):
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate((t, np.array(B, float).reshape(-1, 3, 3))), 'f4'))
     if e.folder_name in VIEW:
         return e.record['views'][VIEW[e.folder_name]][:2]
-    stands = [(q[0], q[1], .22 + .06 * (q[0][2] < 2.5)) for q in e.record['views'].values()]
+    stands = [(q[0], q[1], .22 + .06 * (q[0][2] < 2.5)) for k, q in e.record['views'].items() if k != 'Hearth']      # a hearth close by tells nothing of the room
     for z in e.record['zones']:
         lo, hi = np.array(z['lo']), np.array(z['hi'])
         for x, a in ((lo[0] + .5, hi[0]), (hi[0] - .5, lo[0]), ((lo[0] + hi[0]) / 2, (lo[0] + hi[0]) / 2)):
@@ -126,7 +126,7 @@ def standpoint(e, t, shapes, made):
         w, n = np.unique(who[i[seen] - own], return_counts=True) if seen.any() else ((), ())
         ours = sum(min(k / len(i), .04) for q, k in zip(w, n) if q in made)
         theirs = [k / len(i) for q, k in zip(w, n) if q not in made]
-        score = more + 3 * ours + sum(min(k, .008) for k in theirs) - .8 * max(0, sum(theirs) - .10) - 2 * max(0, (far < 1.5).mean() - .03) - (i < 0).mean() + .02 * min(np.median(far), 5)
+        score = more + 3 * ours + sum(min(k, .008) for k in theirs) - .8 * max(0, sum(theirs) - .10) - 2 * max(0, (far < 1.5).mean() - .03) - 1.2 * max(0, (far < 2.2).mean() - .25) - (i < 0).mean() + .02 * min(np.median(far), 5)
         if best is None or score > best[0]:
             best = score, eye, at
     return best[1:]
@@ -185,6 +185,7 @@ def draw(name):
     for f in e.record.get('fires') or ():
         if f.get('light_at'):
             s.lamp(f['light_at'], (1., .55, .24), 45, .15)
+    s.lamp([eye[0], eye[1], eye[2] + .35], (1., .93, .84), 14, .5)      # an eye used to the dark
     OUT.mkdir(parents=True, exist_ok=True)
     s.shoot(OUT / f'{name.lower()}.jpg', eye, at, 36 / 2 / math.tan(math.radians(37.5)), (960, 540), 16, .7)
     f = OUT / f'{name.lower()}.jpg'
