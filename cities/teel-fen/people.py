@@ -87,8 +87,8 @@ class Figure:
             w = max([np.linalg.norm((f-c)[:2]) for f, _ in self.feet])
             B.ball((c[0], c[1]+.02, -.07), (2*w+seat, 2*w+seat, .24), .09)
             self.middle = c
-        lo = np.min([(L.P-L.R[:, None]).min(0) for L in B.limbs], 0)-.10
-        hi = np.max([(L.P+L.R[:, None]).max(0) for L in B.limbs], 0)+.10
+        lo = np.min([(L.P-L.R[:, None]).min(0) for L in B.limbs]+[a for a, _ in B.balls], 0)-.10          # a head can reach further back than any limb
+        hi = np.max([(L.P+L.R[:, None]).max(0) for L in B.limbs]+[b for _, b in B.balls], 0)+.10
         lo[2] = -.17
         B.skin(M, step, faces, self.mat, col, lo=lo, hi=hi, keep=lambda c: c[:, 2] > -.155)
         for f in self.late:

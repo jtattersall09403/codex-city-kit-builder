@@ -56,7 +56,7 @@ def woman(face):
         tube(M, [c-u*.008, c-f*.055+u*.018+r*q*.02, c-f*(.075+L*.25)-V(0, 0, L*.40)+r*q*.035, c-f*(.07+L*.20)-V(0, 0, L*.95)+r*q*.045], [.011, .012, .009, .003], 3, STRAND, g.uniform(.86, 1.08))
 
     lo, hi = (-.42, -.95, -.12), (1.04, .62, 1.24)
-    B.ball((.0, -.03, -.075), (.86, .98, .22), .07)
+    B.ball((.0, -.03, -.085), (.54, .74, .20), .07)          # hardly more than she covers, so no plate shows round her
     # the body and the head are meshed apart, the head finer
     cut = .955
     B.skin(M, .0135, 1750, SKIN, 1., lo=lo, hi=hi, agg=5, keep=lambda c: (c[:, 2] > -.105) & (c[:, 2] <= cut))

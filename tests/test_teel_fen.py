@@ -46,6 +46,20 @@ class TeelFen(unittest.TestCase):
         self.assertAlmostEqual(math.dist(a, b), .4, 2)
         self.assertAlmostEqual(a[2], .45, 2)
 
+    def test_no_body_is_cut_open(self):
+        """The skin of a head on legs is whole above the mud: no rim, so no hole that the sky shows through."""
+        import collections
+        import sys
+        import numpy as np
+        sys.path.insert(0, str(D.parent))
+        import people
+        for v in range(3):
+            T = max((np.asarray(q[0]) for rows in people.legshead(v).parts.values() for q in rows), key=len)
+            p, i = np.unique(T.reshape(-1, 3).round(4), axis=0, return_inverse=True)
+            n = collections.Counter(tuple(sorted((f[a], f[b]))) for f in i.reshape(-1, 3) for a, b in ((0, 1), (1, 2), (2, 0)))
+            rim = [e for e, c in n.items() if c == 1 and p[list(e)][:, 2].mean() > .2 and np.linalg.norm(p[e[0]]-p[e[1]]) > .02]
+            self.assertEqual(rim, [], v)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -181,7 +181,7 @@ def placed():
 def unseen(P):
     """Takes off what nobody can see from anywhere they can stand: the sides of wrists and palms that face the wall."""
     from lite import faces
-    line = np.concatenate([np.stack([*(mid(s)+x*half(s)[0][:, None]*np.stack([along(s)[:, 1], -along(s)[:, 0]], -1)).T, np.full(len(s), z)], -1) for s in [np.linspace(.6, END-1.5, 34)] for x in (-.55, 0, .55) for z in (.9, 1.7)])
+    line = np.concatenate([np.stack([*(mid(s)+x*half(s)[0][:, None]*np.stack([along(s)[:, 1], -along(s)[:, 0]], -1)).T, np.full(len(s), z)], -1) for s in [np.linspace(.6, END-1.5, 34)] for x in (-.55, 0, .55) for z in (.9, 1.35, 1.7)])
     p, a = corner()
     line = np.concatenate([line, [(p[0]+r*math.cos(a+b), p[1]+r*math.sin(a+b), z) for r in (.7, 1.3) for b in (-.7, -.25, 0, .25, .7) for z in (.3, .55, 1.6)]])
     T = np.concatenate([q[0] for m in P.values() for rows in m.parts.values() for q in rows])

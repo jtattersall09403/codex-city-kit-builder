@@ -166,6 +166,7 @@ def amber(N=512, seed=91):
     gap = ease(-H, -.35, .55)
     v = ease(noise(seed+1, 2, 20, 1.2, shape=(N, N)), -1, 1.5)
     C = mix(lin(92, 74, 52)*np.ones((N, N, 3), "f4"), mix(lin(150, 74, 14), lin(232, 150, 44), v), gap)
+    C = C*np.clip(.62+.42*H, .22, 1.35)[..., None]          # the dark between the strands
     G = mix(lin(110, 46, 6), lin(238, 142, 34), v)*(gap**1.3)[..., None]
     return C, (H*.012).astype("f4"), np.clip(.25+.5*gap, 0, 1), 1.2, None, G
 

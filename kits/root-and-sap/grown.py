@@ -113,7 +113,7 @@ class Limb:
 
 class Body:
     def __init__(self, seed=1):
-        self.ops, self.limbs, self.rng = [], [], np.random.default_rng(seed)
+        self.ops, self.limbs, self.balls, self.rng = [], [], [], np.random.default_rng(seed)
         self.fine = 1.       # over 1: the bark drawn closer than the sheet's own size
 
     # --- masses
@@ -132,6 +132,8 @@ class Body:
             r = np.linalg.norm(d, axis=1)
             return r*(r-1)/np.maximum(np.linalg.norm(d/h, axis=1), 1e-6)
         self.ops.append((1, f, k))
+        w = np.sqrt(((R*h)**2).sum(1))          # how far it reaches along x, y and z
+        self.balls.append((c-w, c+w))
         return f
 
     def add(self, f, k=.05):

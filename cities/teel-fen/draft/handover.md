@@ -33,29 +33,29 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 
 | What | Triangles | Limit | Draws |
 |---|---|---|---|
-| All of it, outside | 81,842 | 110,000 | 67 of 220 |
+| All of it, outside | 81,381 | 110,000 | 67 of 220 |
 | A figure, the heaviest | under 2,200 | 2,200 | 1 or 2 |
-| The last figure, and with her face | 3,626 and 4,332 | 4,500 | 2 |
-| The beast, and its far model | 8,429 and 1,130 | 9,000 | 1 |
-| The egg with its inside, and its far model | 3,855 and 421 | 5,000 | 3 |
-| The room of hands, 194 hands | 13,955 | 14,000 | 13 |
+| The last figure, and with her face | 3,627 and 4,332 | 4,500 | 2 |
+| The beast, and its far model | 8,433 and 1,130 | 9,000 | 1 |
+| The egg with its inside, and its far model | 3,854 and 421 | 5,000 | 3 |
+| The room of hands, 194 hands | 13,979 | 14,000 | 13 |
 
-## What our side sets
+## What is still to be put in from the game's own pieces
 
 - The tree with its pool, eggs and nests, at `tree.hist`. Two places are left free for them in `reservations.json`. The nearest thing of ours is more
   than 6 metres from the tree's middle.
 - The last figure stands in `refs.jsonl` with `switch: figure.last`. `ARGTeelLastFaced` goes to the same spot, `figure.last.faced`.
-- The held body at `body.wall`, 0.45 metres under the two sockets, with 1.6 metres of clear floor before it.
-- Eight small held things at `hand.a` to `hand.h`. Each spot is the middle of the empty place in a shut hand; `out` is the way that the palm looks, and
+- The body of a dead man, a ready-made piece, at `body.wall`, 0.45 metres under the two sockets, with 1.6 metres of clear floor before it.
+- Eight small ready-made things at `hand.a` to `hand.h`. Each spot is the middle of the empty place in a shut hand; `out` is the way that the palm faces, and
   `size` is the most room there is.
-- The straw hat, the scarf, the bowl and the spears have a spot each with `ours: held`, because no held piece was found by number for them.
+- The straw hat, the scarf, the bowl and the spears have a spot each marked `ours: held`, which means a ready-made piece from the game or its mods; no number was found for these.
 - The light from above in the room of hands is a `daylight` row with the foot of its beam; the beam itself is the game's own piece.
 - Ground cover: the marsh's own. The tufts in the pictures are for the pictures alone.
 
-## What differs from the record
+## What differs from the [brief](../../../docs/briefs/teel-fen.md)
 
 - The line has 34 figures and ends at x -60, y -6.5. The slump lies behind the twentieth figure from the tree, at x -5.6.
-- The three with their fire are in the hollow body between its first leg and its middle one, 171 metres or more from the tree, the mat and the egg. None of
+- The three sap-takers, who are the enemies here, and their fire are in the hollow body between its first leg and its middle one, 171 metres or more from the tree, the mat and the egg. None of
   them can be seen from there or from the end of the line, by rays against the real ground.
 
 ## What is left

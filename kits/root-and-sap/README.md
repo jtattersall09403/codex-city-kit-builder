@@ -14,7 +14,7 @@ for every place that needs something alive and wooden. All sizes are metres.
 
 ## A body
 
-Give it plain masses, then ask for a mesh with the number of faces you can pay for. No bake is needed: the largest body at Teel-Fen takes
+Give it plain masses, then ask for a mesh with the number of faces your limit allows. No bake is needed: the largest body at Teel-Fen takes
 about five seconds.
 
 ```python
@@ -33,7 +33,7 @@ M.tris(STRAND, T, B.bark(T, STRAND), .9, N)
 from chamber import Chamber
 C = Chamber([(0, 0), (1, 4), (-1, 9)], lambda s: (1.8+0*s, 2.6+0*s))       # a line on the floor; half its width and its height along it
 C.wall(M, 0, C.end); C.floor(M, 0, C.end); C.ribs(M, 0, C.end); C.solids(M, 0, C.end); C.opening(M)
-p, n = C.skin(3.2, .6), C.inward(3.2, .6)                                   # a point of the wall and the way it looks, to set something on it
+p, n = C.skin(3.2, .6), C.inward(3.2, .6)                                   # a point of the wall and the way it faces, to set something on it
 ```
 
 Twenty-nine metres of it cost 2,800 triangles.
@@ -42,7 +42,7 @@ Twenty-nine metres of it cost 2,800 triangles.
 
 - Bark runs along the root. A sheet turned across it is the first thing an eye finds wrong.
 - Two or three thick strands and many thin ones. Strands of one thickness look like rope.
-- Moss belongs on the upper side and on what is oldest: `lite.weather` puts it there by height and by the way a face looks.
+- Moss belongs on the upper side and on what is oldest: `lite.weather` puts it there by height and by the way a face points.
 - Vertex colour carries the shade in corners (`lite.shade`). It goes from 0 to 1 and no higher in the game.
 - The amber sheet glows. A little of it, thin and deep in the wood, is enough for a room.
 

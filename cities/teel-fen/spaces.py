@@ -8,7 +8,7 @@ import numpy as np
 import models
 import plan
 from plan import ANCHOR, HERE, U
-from furnish import check
+import furnish.check as check
 
 D = HERE/"draft"
 I3 = np.eye(3)
