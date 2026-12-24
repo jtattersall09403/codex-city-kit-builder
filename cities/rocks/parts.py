@@ -131,9 +131,9 @@ def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
 
 
 def blades(K, m, spots, g):
-    col = np.array(K.bank.turf) * (1.62, 1.55, 1.30)
+    col = np.array(K.bank.turf) * (3.7, 2.75, 5.5)
     for p in spots:
-        w, h, a = g.uniform(.22, .55), g.uniform(.10, .30), g.uniform(0, 3.14); c = np.clip(col * g.uniform(.70, 1.15) * (1, 1, g.uniform(.7, 1.)), 0, 1)
+        w, h, a = g.uniform(.24, .62), .09 + .22 * g.random() ** 1.6, g.uniform(0, 3.14); c = np.clip(col * g.uniform(.70, 1.15) * (1, 1, g.uniform(.7, 1.)), 0, 1)
         for b in (a, a + g.uniform(1., 2.)): e = np.array((cos(b) * w / 2, sin(b) * w / 2, 0)); lean = np.array((*g.normal(0, .05, 2), 0)); cliff.card(m, p - e + lean + (0, 0, h), p + e + lean + (0, 0, h), np.array((0, 0, -h - .05)) - lean, 'tuft', col=c, N=(0, 0, 1.))
     return m
 
