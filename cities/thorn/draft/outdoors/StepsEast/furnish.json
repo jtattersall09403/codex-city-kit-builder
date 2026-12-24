@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the tea seller",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -0.991,
+    -2.109,
+    -0.0,
+    3.6423
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "rugs-1-goods",
@@ -31,5 +38,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

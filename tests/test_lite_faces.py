@@ -57,5 +57,11 @@ class Unmet(unittest.TestCase):
     def test_the_previews_draw_one_side(self):
         for f in ('kits/core/lite/show.py', 'kits/materials/finish.py'): self.assertIn("'Backfacing'", (Path(__file__).resolve().parents[1]/f).read_text())
 
+    def test_a_line_is_strung_between_the_walls_that_are_there(self):
+        """Flags once hung between the outlines on the plan: a leaning or lower wall left an end in the air."""
+        T = np.concatenate([box(s=2.)+[-5, 0, 0], box(s=6.)+[10, 0, 0]]); rays = faces._scene(T)
+        np.testing.assert_allclose(faces.strung(rays, T, np.array([0., 0, 1]), np.array([1., 0])), [3, 4], atol=1e-4)
+        self.assertEqual(faces.strung(rays, T, np.array([0., 0, 3]), np.array([1., 0]))[0], np.inf)
+
 
 if __name__ == '__main__': unittest.main()

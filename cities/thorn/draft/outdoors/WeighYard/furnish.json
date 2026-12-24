@@ -110,7 +110,14 @@
     "fills": "bench-1-spot"
    },
    "user": "the grain porters",
-   "why": "somewhere to sit and wait"
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -7.743,
+    -5.88,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
   },
   {
    "id": "tall-jar-1",
@@ -120,7 +127,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the grain porters",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    -9.523,
+    -5.973,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -129,5 +143,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

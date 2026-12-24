@@ -77,7 +77,14 @@
     "fills": "small-table-1-spot"
    },
    "user": "the grain porters",
-   "why": "where the reckoning is done"
+   "why": "where the reckoning is done",
+   "pose": [
+    5.711,
+    2.362,
+    0.0,
+    4.7132
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
   },
   {
    "id": "small-table-1-stool",
@@ -88,7 +95,14 @@
     "side": "front"
    },
    "user": "the grain porters",
-   "why": "whoever works at the table"
+   "why": "whoever works at the table",
+   "pose": [
+    5.029,
+    2.361,
+    0.0,
+    4.7132
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "small-table-1-goods",
@@ -112,7 +126,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the grain porters",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    6.075,
+    9.344,
+    0.0,
+    4.7132
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -121,5 +142,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

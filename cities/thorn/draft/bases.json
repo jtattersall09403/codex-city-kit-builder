@@ -1161,12 +1161,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoLaneFlags_150_100.nif",
   "obnd": [
-   -315,
-   0,
+   -384,
+   -3,
    -74,
-   315,
-   0,
-   0
+   384,
+   3,
+   6
   ]
  },
  "ARGThoFortJetty": {
@@ -1499,12 +1499,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoLaneFlags_125_100.nif",
   "obnd": [
-   -263,
-   0,
+   -320,
+   -3,
    -74,
-   263,
-   0,
-   0
+   320,
+   3,
+   6
   ]
  },
  "ARGThoLaneFlags_65_100": {
@@ -1512,12 +1512,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoLaneFlags_65_100.nif",
   "obnd": [
-   -137,
-   0,
+   -167,
+   -3,
    -74,
-   137,
-   0,
-   0
+   167,
+   3,
+   6
   ]
  },
  "ARGThoLaneFlags_90_100": {
@@ -1525,12 +1525,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoLaneFlags_90_100.nif",
   "obnd": [
-   -189,
-   0,
+   -231,
+   -3,
    -74,
-   189,
-   0,
-   0
+   231,
+   3,
+   6
   ]
  },
  "ARGThoMark_OldKeep_0": {
@@ -2019,12 +2019,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoLaneFlags_45_100.nif",
   "obnd": [
-   -95,
-   0,
+   -116,
+   -3,
    -74,
-   95,
-   0,
-   0
+   116,
+   3,
+   6
   ]
  },
  "ARGThoHouse_Vicecanons_0": {
@@ -3618,12 +3618,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoBunting16.nif",
   "obnd": [
-   0,
-   0,
+   -31,
+   -38,
    -473,
-   700,
-   896,
-   0
+   731,
+   934,
+   6
   ]
  },
  "ARGThoBunting29": {
@@ -3631,12 +3631,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoBunting29.nif",
   "obnd": [
-   0,
-   -1960,
+   -17,
+   -2005,
    -844,
-   645,
-   0,
-   0
+   661,
+   45,
+   6
   ]
  },
  "ARGThoBunting8": {
@@ -3644,12 +3644,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoBunting8.nif",
   "obnd": [
-   -616,
-   -43,
+   -662,
+   -48,
    -475,
-   0,
-   0,
-   0
+   46,
+   6,
+   6
   ]
  },
  "ARGThoTreeRing": {

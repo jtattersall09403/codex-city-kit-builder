@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the smith",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    -6.389,
+    -0.174,
+    0.002,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "the smith's and Huzei's places"
   }
- ]
+ ],
+ "narrow": []
 }

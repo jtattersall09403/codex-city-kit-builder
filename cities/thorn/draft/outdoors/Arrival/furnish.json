@@ -44,7 +44,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the boatman",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -9.28,
+    3.44,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "store-barrel-1",
@@ -57,7 +64,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the boatman",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    8.571,
+    -3.389,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
   },
   {
    "id": "cargo-1-goods",
@@ -99,5 +113,6 @@
    "at": "zone:A",
    "why": "round the ferry bench: most visitors first set foot here"
   }
- ]
+ ],
+ "narrow": []
 }

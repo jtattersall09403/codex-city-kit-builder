@@ -16,8 +16,9 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - Gables of the quay and merchant houses end in a turned gilt spire over painted barge boards. Nothing crossed, nothing Nordic.
 
 - The 61 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods (stalls, carts, sacks, casks, crates, bales, large jars, timber, stone) in one draw for each half cell, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us. Steps, landings and the ways people and carts take are kept clear, so the stair lanes carry flags overhead instead.
-- Climbers and spills of bougainvillea on 63 walls, each built to its wall by `kits/core/lite/climber.py`, and 608 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them (`build/green.py`). `planting.jsonl` is gone; wild trees and reeds are left out.
+- Climbers and spills of bougainvillea on 62 walls, each built to its wall by `kits/core/lite/climber.py`, and 608 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them (`build/green.py`). `planting.jsonl` is gone; wild trees and reeds are left out.
 - Things hung on bare walls, and pails, brooms, baskets, mats, brushwood and tiles by the doors.
+- Six trade signs and six faction banners, all the game's own pieces, as rows with the spot by each door (`build/signs.py`). Thorn itself has no mark.
 - Window glass and lamp glass are materials of their own, `paneglass` and `lampglass`.
 
 ## Checks
@@ -29,14 +30,13 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Remaining
 
-- The street score. Readers with no brief gave twelve pictures a mean of 72 (55 to 82) before the last two rounds. The reading that counts is the lead's, against the game's own streets in one sitting.
+- The lead's reading of the streets beside the game's own, in one sitting.
 - The ship's hold and stern cabin, made by the interior session.
 - The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
-- The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the navigation mesh.
-- Thorn's own rubble sheet, still to be replaced by the shared recipe.
+- The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the signs and banners in `draft/reservations.json`, the navigation mesh.
 - The rice in the flooded beds is ours, on the leaf sheet, until someone says otherwise.
-- What is under 90, item by item: [progress/WORKLOG.md](progress/WORKLOG.md).
-- The heaviest 25 cells hold about 796,000 triangles against an aim of 700,000 and a limit of 1,000,000; draws (about 1,920) and placed things (about 560) are inside their aims. The game's own plants come on top of that.
+- What was left at 90, line by line: [progress/WORKLOG.md](progress/WORKLOG.md).
+- The heaviest 25 cells hold 697,528 triangles, 1,927 draws and 558 placed things: all inside their aims of 700,000, 2,000 and 1,200. The game's own plants come on top of that.
 
 ## Not possible here
 

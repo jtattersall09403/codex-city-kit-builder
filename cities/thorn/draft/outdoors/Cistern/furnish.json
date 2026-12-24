@@ -77,7 +77,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the water carriers",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    -5.123,
+    -2.469,
+    0.0,
+    0.1571
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -86,5 +93,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

@@ -11,7 +11,14 @@
     "fills": "deep-basket-1-spot"
    },
    "user": "the resin people",
-   "why": "the day's picking, set down by the wall"
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    0.992,
+    2.111,
+    0.0,
+    5.1282
+   ],
+   "form": "ware:DeepBasket"
   },
   {
    "id": "deep-basket-2",
@@ -21,7 +28,14 @@
     "fills": "deep-basket-2-spot"
    },
    "user": "the resin people",
-   "why": "the day's picking, set down by the wall"
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    -1.166,
+    -1.967,
+    0.0,
+    1.9873
+   ],
+   "form": "ware:DeepBasket"
   },
   {
    "id": "deep-basket-3",
@@ -31,7 +45,14 @@
     "fills": "deep-basket-3-spot"
    },
    "user": "the resin people",
-   "why": "the day's picking, set down by the wall"
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    2.274,
+    -0.793,
+    0.0,
+    5.1282
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
@@ -40,5 +61,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

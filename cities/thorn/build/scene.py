@@ -25,7 +25,7 @@ class Place:
 
 def lane_flags(p, B, lanes=('CrownLane', 'UpperPass', 'EastWalk', 'NineWay', 'SaltSteps', 'LowerPass'), every=6.5):
     """Lines of small flags from wall to wall over the stair lanes, where nothing may stand on the ground."""
-    lots = [(Polygon(l['poly']), l) for b in B.values() for l in b['lots']]; m = Mesh(); props.bunting(m, (-3, 0, 0), (3, 0, 0), .5); p.piece('LaneFlags', m); n = 0
+    lots = [(Polygon(l['poly']), l) for b in B.values() for l in b['lots']]; m = Mesh(); props.bunting(m, (-3, 0, 0), (3, 0, 0), .5); p.piece('LaneFlags', m); n = 0; put = [r for r in p.refs if r[0].startswith(('House', 'Mark', 'WallPylon', 'Curtain', 'GreatGate', 'StairPylon'))]; T = backs.world(p.pieces, put, ())[0]; rays = backs._scene(T)
     for k in lanes:
         g = shape(district()['spaces'][k]['footprint']); got = []; X, Y = np.meshgrid(np.arange(*g.bounds[0::2], .7), np.arange(*g.bounds[1::2], .7))
         for x, y in np.c_[X.ravel(), Y.ravel()]:
@@ -39,7 +39,9 @@ def lane_flags(p, B, lanes=('CrownLane', 'UpperPass', 'EastWalk', 'NineWay', 'Sa
             if best is None: continue
             L, e, ends = best; low = max(float(G(x+e[0]*o, y+e[1]*o)) for o in (-1.2, 0, 1.2)); z = [min(low+4.5+.3*(n % 3), l['eave']-.4) for _, l in ends]
             if min(z) < low+3.2: continue
-            c = np.array([x, y])+e*(ends[1][0]-ends[0][0])/2; got.append((x, y)); n += 1; p.put('LaneFlags', (*c, min(z)), math.atan2(e[1], e[0]), (L/6+.03, 1., 1.), k)
+            for top in np.arange(min(z), low+3.2, -.4):          # from the wall that is there at that height, not from the plan's outline: walls lean, and some houses are lower
+                o = np.array([x, y, top])+np.array([*e, 0])*(ends[1][0]-ends[0][0])/2; a, b = backs.strung(rays, T, o, e)
+                if min(a, b) > .5 and a+b < 10.5: got.append((x, y)); n += 1; p.put('LaneFlags', o+np.array([*e, 0])*(b-a)/2, math.atan2(e[1], e[0]), ((a+b)/6, 1., 1.), k); break
     print('lines of flags', n)
 
 
@@ -141,7 +143,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
     bloom(p, B); street_green(p, B); stalls(p, B); uses.place(p, height)
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
-    for a, b in (((-24.6, -30., 32.), (-15.4, -58., 20.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
+    for a, b in (((-24.6, -30., 32.), (-15.4, -58., 17.4)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair

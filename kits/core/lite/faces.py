@@ -26,6 +26,15 @@ def world(pieces, refs, skip):
     return np.concatenate(T), who
 
 
+def strung(rays, T, o, e):
+    """How far it is from `o` to the first face either way along `e`; endless where there is none."""
+    d = np.array([-np.r_[e, 0], np.r_[e, 0]]); hit = rays.run(np.array([o, o], 'f4'), d.astype('f4')); out = []
+    for h, v in zip(hit, d):
+        if h < 0: out.append(math.inf); continue
+        t = T[h]; q = np.cross(t[1]-t[0], t[2]-t[0]); out.append(float((t[0]-o)@q/(v@q)))
+    return out
+
+
 def _dirs(n):
     i = np.arange(n)+.5; z = 1-2*i/n; a = i*math.pi*(3-math.sqrt(5)); return np.stack([np.cos(a)*np.sqrt(1-z*z), np.sin(a)*np.sqrt(1-z*z), z], 1)
 
