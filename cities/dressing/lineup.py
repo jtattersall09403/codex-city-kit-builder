@@ -26,10 +26,10 @@ for j, w in enumerate(words):
         if mate: look.put(s, mate, k, (X+dx-far/2, y, 0.))
         zt = table+(dz+z if z > .5 else 0.); hung = {'ceiling rail': 'beam', 'hanging rail over': 'beam', 'clothes line': 'posts', 'bunch': 'peg'}; how = next((v for q, v in hung.items() if q in w), None)      # what it hangs from, plain and not part of the kit
         if how:
-            m = Mesh(); a, b, top = X+dx+lo[0], X+dx+hi[0], zt+hi[2]
-            if how == 'beam': m.box('boards', ((a+b)/2, y, top), (b-a+.16, .13, .12))
+            m = Mesh(); h0, h1, top = X+dx+lo[0], X+dx+hi[0], zt+hi[2]
+            if how == 'beam': m.box('boards', ((h0+h1)/2, y, top), (h1-h0+.16, .13, .12))
             if how == 'posts': [m.box('boards', (X+dx+s_*.83, y-.08, zt+.40), (.06, .06, .52)) for s_ in (-1, 1)]
-            if how == 'peg': m.box('boards', ((a+b)/2, y/2+.0, top-.016), (.016, abs(y)+.05, .012))
+            if how == 'peg': m.box('boards', (X+dx, y, top-.024), (step+.02, .024, .024))
             s.piece(f'hold{j}{k}', m.merged()); s.place(f'hold{j}{k}')
     if table:                                       # a plain table under what lies on one: not part of the kit
         m = Mesh(); m.box('boards', (X+1.5*step, y+(lo[1]+hi[1])/2, table-.05), (3*step+wide+.3, .74, .05)); [m.box('boards', (X+g*step, y+(lo[1]+hi[1])/2, 0.), (.07, .6, table-.05)) for g in (0, 1, 2, 3)]; s.piece(f'table{j}', m.merged()); s.place(f'table{j}'); z = table

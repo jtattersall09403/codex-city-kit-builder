@@ -55,10 +55,11 @@ for n_, W_ in (('narrow', .60), ('wide', 1.20)):
             for z in (.18, H-.16): k.rail((s*x, -D+.03, z), (s*x, -.03, z), .030, ends=(False, False)); k.joint((s*x, -D+.03, z), (0, -1, 0), Z, .042)
             if k.arg or k.poo: k.round([(s*x, -D+.03, .30), (s*x, -.03, 1.0)], .010, 'beam1', 5, caps=(False, False))
         k.rail((-x, -.030, H-.045), (x, -.030, H-.045), .032, ends=(False, False)); k.rail((-x, -D+.03, H-.13), (x, -D+.03, H-.13), .032, ends=(False, False))
+        k.rail((-x, -.125, H-.126), (x, -.125, H-.126), .030, ends=(True, True))      # laid across the two side rails, clear of the wall
         for i, z in enumerate((.20, .52, .84)):           # trays of open reed for roots and flowers
             k.deck(-x+.02, x-.02, -D+.02, -.02, z, .018, ('kitchen', 'for sale', 'stores'), 'roots, flowers and bark laid loose', bear=False) if not k.arg else (k.slab(-x+.01, x-.01, -D+.03, -.02, z-.008, z, 'cane', 'bark'), k.round([(-x, -D+.03, z+.008), (x, -D+.03, z+.008)], .010, 'beam0', 6, caps=(False, False)), k.round([(-x, -.024, z+.008), (x, -.024, z+.008)], .010, 'beam1', 6, caps=(False, False)), k.top(-x+.02, x-.02, -D+.05, -.04, z, ('kitchen', 'for sale', 'stores'), 'roots, flowers and bark laid loose', True))
         n = round(W/.22); X = np.linspace(-x+.10, x-.10, n)
-        for j, (y, z) in enumerate(((-.034, H-.066), (-D+.030, H-.152))):
+        for j, (y, z) in enumerate(((-.125, H-.148), (-D+.030, H-.152))):
             for i, a in enumerate(X):
                 if (i+j) % 4 != 3 and (W < .7 or (i, j) != (n-1, 1)): bunch(k, (a+.02*(chance(i, j)-.5), y, z+.0), (.46, .38, .50)[(i+j*2) % 3], ('stem', 'leaf', 'seed')[(i+j) % 3], i+3*j+ord(k.make[0]) % 7, 1.0, True)
     shape(f'{n_} herb drying frame', f'HerbFrame{n_.title()}', 'shelf', (W_+.11, .53, 1.95), tried='held drying racks are 2 m wide and hold hides or fish', rooms='a herbalist, a healer, a kitchen, a dyer')(d_)

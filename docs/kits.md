@@ -62,7 +62,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
-| ![The pieces rooms and streets still lack](cities/dressing/progress/pictures/first.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | in work, `build/dressing` | 0 | 100 to 2,200 triangles a piece, one sheet each, four sheets of 1024 in all |
+| ![The pieces rooms and streets still lack](images/kits/dressing.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | exported, `build/dressing` | 0 | 318,551 triangles in 332 models, 120 to 2,850 a piece; one sheet each, four sheets of 1024 in all |
 
 ## Roads and bridges
 
@@ -94,7 +94,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |
 | Fort Thornmoth | none | none | none | none | nothing |
-| The pieces rooms and streets still lack | none | none | none | none | nothing |
+| The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 

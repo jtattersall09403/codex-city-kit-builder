@@ -292,7 +292,7 @@
   "sig": "STAT",
   "obnd": [
    -36,
-   -12,
+   -13,
    14,
    36,
    0,
@@ -304,7 +304,7 @@
   "sig": "STAT",
   "obnd": [
    -35,
-   -11,
+   -12,
    14,
    35,
    0,
@@ -316,7 +316,7 @@
   "sig": "STAT",
   "obnd": [
    -35,
-   -11,
+   -12,
    14,
    35,
    0,
@@ -328,7 +328,7 @@
   "sig": "STAT",
   "obnd": [
    -35,
-   -11,
+   -12,
    14,
    35,
    0,
@@ -676,7 +676,7 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -27,
+   -28,
    0,
    22,
    0,
@@ -724,7 +724,7 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -27,
+   -28,
    0,
    43,
    0,
@@ -772,7 +772,7 @@
   "sig": "STAT",
   "obnd": [
    -23,
-   -27,
+   -28,
    0,
    22,
    0,
@@ -1156,7 +1156,7 @@
   "sig": "STAT",
   "obnd": [
    -2,
-   -20,
+   -21,
    0,
    4,
    0,
@@ -1204,7 +1204,7 @@
   "sig": "STAT",
   "obnd": [
    -2,
-   -20,
+   -21,
    0,
    4,
    0,
@@ -1251,11 +1251,11 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -4,
-   -5,
-   2,
-   5,
-   5,
+   -7,
+   -6,
+   1,
+   7,
+   6,
    34
   ]
  },
@@ -1263,11 +1263,11 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -5,
+   -7,
    -6,
-   1,
-   5,
-   5,
+   0,
+   6,
+   6,
    34
   ]
  },
@@ -1275,11 +1275,11 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -5,
+   -7,
    -6,
-   1,
-   5,
-   5,
+   0,
+   6,
+   6,
    34
   ]
  },
@@ -1287,11 +1287,11 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -4,
-   -5,
-   2,
-   5,
-   5,
+   -7,
+   -6,
+   1,
+   7,
+   6,
    34
   ]
  },
@@ -1299,11 +1299,11 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
-   1,
-   7,
-   6,
+   -9,
+   -9,
+   0,
+   11,
+   11,
    28
   ]
  },
@@ -1311,11 +1311,11 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
-   2,
-   7,
-   4,
+   -8,
+   -10,
+   3,
+   12,
+   9,
    28
   ]
  },
@@ -1323,11 +1323,11 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
-   2,
-   7,
-   4,
+   -8,
+   -10,
+   3,
+   12,
+   9,
    28
   ]
  },
@@ -1335,11 +1335,11 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
-   1,
-   7,
-   6,
+   -9,
+   -9,
+   0,
+   11,
+   11,
    28
   ]
  },
@@ -1347,56 +1347,56 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -5,
-   -6,
-   -1,
+   -7,
+   -7,
+   0,
+   6,
    5,
-   5,
-   31
+   34
   ]
  },
  "ARGDreImpHerbSeed": {
   "model": "Argonia\\Dressing\\ARGDreImpHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
+   -7,
+   -8,
    0,
-   5,
-   7,
-   31
+   4,
+   8,
+   34
   ]
  },
  "ARGDreDunHerbSeed": {
   "model": "Argonia\\Dressing\\ARGDreDunHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -6,
+   -7,
+   -8,
    0,
-   5,
-   7,
-   31
+   4,
+   8,
+   34
   ]
  },
  "ARGDrePooHerbSeed": {
   "model": "Argonia\\Dressing\\ARGDrePooHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -5,
-   -6,
-   -1,
+   -7,
+   -7,
+   0,
+   6,
    5,
-   5,
-   31
+   34
   ]
  },
  "ARGDreArgHerbFrameNarrow": {
   "model": "Argonia\\Dressing\\ARGDreArgHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -22,
-   -28,
+   -24,
+   -36,
    0,
    22,
    0,
@@ -1407,8 +1407,8 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -21,
    -26,
+   -37,
    0,
    21,
    0,
@@ -1419,8 +1419,8 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -21,
-   -27,
+   -25,
+   -35,
    0,
    21,
    0,
@@ -1431,8 +1431,8 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -21,
    -26,
+   -37,
    0,
    21,
    0,
@@ -1444,10 +1444,10 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -2,
+   -3,
    0,
    22,
-   2,
+   3,
    18
   ]
  },
@@ -1456,10 +1456,10 @@
   "sig": "STAT",
   "obnd": [
    -21,
-   -2,
-   1,
+   -3,
+   0,
    21,
-   1,
+   3,
    18
   ]
  },
@@ -1468,10 +1468,10 @@
   "sig": "STAT",
   "obnd": [
    -21,
-   -2,
-   1,
+   -3,
+   0,
    21,
-   2,
+   3,
    18
   ]
  },
@@ -1480,10 +1480,10 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -2,
-   1,
+   -3,
+   0,
    22,
-   2,
+   3,
    18
   ]
  },
@@ -1491,8 +1491,8 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
-   -28,
+   -45,
+   -36,
    0,
    43,
    0,
@@ -1503,10 +1503,10 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
-   -27,
+   -47,
+   -37,
    0,
-   42,
+   46,
    0,
    135
   ]
@@ -1515,10 +1515,10 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
-   -27,
+   -46,
+   -35,
    0,
-   42,
+   45,
    0,
    135
   ]
@@ -1527,10 +1527,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
-   -27,
+   -47,
+   -37,
    0,
-   42,
+   46,
    0,
    135
   ]
@@ -1540,10 +1540,10 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -2,
+   -3,
    0,
    43,
-   2,
+   3,
    18
   ]
  },
@@ -1552,10 +1552,10 @@
   "sig": "STAT",
   "obnd": [
    -42,
-   -2,
-   1,
+   -3,
+   0,
    42,
-   1,
+   3,
    18
   ]
  },
@@ -1564,10 +1564,10 @@
   "sig": "STAT",
   "obnd": [
    -42,
-   -2,
-   1,
+   -3,
+   0,
    42,
-   2,
+   3,
    18
   ]
  },
@@ -1576,10 +1576,10 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -2,
-   1,
+   -3,
+   0,
    43,
-   2,
+   3,
    18
   ]
  },
@@ -1588,11 +1588,11 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -48,
+   -50,
    0,
    22,
    -1,
-   66
+   67
   ]
  },
  "ARGDreImpBarrelStandNarrow": {
@@ -1600,11 +1600,11 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -48,
+   -50,
    0,
    22,
    -1,
-   66
+   67
   ]
  },
  "ARGDreDunBarrelStandNarrow": {
@@ -1612,11 +1612,11 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -48,
+   -50,
    0,
    22,
    -1,
-   66
+   67
   ]
  },
  "ARGDrePooBarrelStandNarrow": {
@@ -1624,11 +1624,11 @@
   "sig": "STAT",
   "obnd": [
    -23,
-   -48,
+   -50,
    0,
    22,
    -1,
-   66
+   67
   ]
  },
  "ARGDreArgBarrelStandWide": {
@@ -1636,11 +1636,11 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -48,
+   -50,
    0,
    43,
    -1,
-   66
+   67
   ]
  },
  "ARGDreImpBarrelStandWide": {
@@ -1648,11 +1648,11 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -48,
+   -50,
    0,
    43,
    -1,
-   66
+   67
   ]
  },
  "ARGDreDunBarrelStandWide": {
@@ -1660,11 +1660,11 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -48,
+   -50,
    0,
    43,
    -1,
-   66
+   67
   ]
  },
  "ARGDrePooBarrelStandWide": {
@@ -1672,11 +1672,11 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -48,
+   -50,
    0,
    43,
    -1,
-   66
+   67
   ]
  },
  "ARGDreArgCupRack": {
@@ -1828,7 +1828,7 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -25,
+   -26,
    1,
    43,
    0,
@@ -1864,7 +1864,7 @@
   "sig": "STAT",
   "obnd": [
    -43,
-   -26,
+   -27,
    0,
    42,
    0,
@@ -1876,7 +1876,7 @@
   "sig": "STAT",
   "obnd": [
    -28,
-   -30,
+   -31,
    0,
    28,
    0,
@@ -2069,7 +2069,7 @@
   "obnd": [
    -25,
    -20,
-   -1,
+   0,
    25,
    0,
    99
@@ -2081,7 +2081,7 @@
   "obnd": [
    -25,
    -19,
-   -1,
+   0,
    25,
    0,
    97
@@ -2093,7 +2093,7 @@
   "obnd": [
    -25,
    -19,
-   -1,
+   0,
    25,
    0,
    97
@@ -2105,7 +2105,7 @@
   "obnd": [
    -25,
    -19,
-   -1,
+   0,
    24,
    0,
    97
@@ -2119,8 +2119,8 @@
    -9,
    10,
    57,
-   -4,
-   56
+   -3,
+   57
   ]
  },
  "ARGDreImpClothesLine": {
@@ -2131,8 +2131,8 @@
    -9,
    10,
    57,
-   -4,
-   56
+   -3,
+   57
   ]
  },
  "ARGDreDunClothesLine": {
@@ -2140,11 +2140,11 @@
   "sig": "STAT",
   "obnd": [
    -57,
-   -9,
-   10,
+   -10,
+   9,
    57,
-   -4,
-   56
+   -3,
+   57
   ]
  },
  "ARGDrePooClothesLine": {
@@ -2152,11 +2152,11 @@
   "sig": "STAT",
   "obnd": [
    -57,
-   -9,
-   10,
+   -10,
+   9,
    57,
-   -4,
-   56
+   -3,
+   57
   ]
  },
  "ARGDreArgCrockeryShelf": {
@@ -2164,7 +2164,7 @@
   "sig": "STAT",
   "obnd": [
    -32,
-   -22,
+   -24,
    0,
    32,
    0,
@@ -2176,7 +2176,7 @@
   "sig": "STAT",
   "obnd": [
    -31,
-   -23,
+   -25,
    0,
    31,
    0,
@@ -2188,7 +2188,7 @@
   "sig": "STAT",
   "obnd": [
    -32,
-   -23,
+   -25,
    0,
    32,
    0,
@@ -2200,11 +2200,11 @@
   "sig": "STAT",
   "obnd": [
    -31,
-   -22,
+   -24,
    0,
    31,
    0,
-   70
+   71
   ]
  },
  "ARGDreArgCradle": {
@@ -2262,7 +2262,7 @@
    -20,
    -31,
    0,
-   21,
+   23,
    -2,
    44
   ]
@@ -2274,7 +2274,7 @@
    -20,
    -31,
    0,
-   21,
+   23,
    -2,
    44
   ]
@@ -2286,7 +2286,7 @@
    -19,
    -31,
    0,
-   21,
+   23,
    -3,
    44
   ]
@@ -2298,7 +2298,7 @@
    -20,
    -31,
    0,
-   21,
+   23,
    -2,
    44
   ]
@@ -2488,11 +2488,11 @@
   "sig": "STAT",
   "obnd": [
    -31,
-   -2,
+   -3,
    1,
    31,
    0,
-   46
+   49
   ]
  },
  "ARGDreArgCloakPegs": {
@@ -2838,7 +2838,7 @@
    -40,
    -27,
    0,
-   39,
+   40,
    -1,
    50
   ]
@@ -2874,7 +2874,7 @@
    -40,
    -27,
    0,
-   39,
+   40,
    -1,
    50
   ]
@@ -2932,11 +2932,11 @@
   "sig": "STAT",
   "obnd": [
    -34,
-   -28,
+   -29,
    0,
    34,
    0,
-   50
+   51
   ]
  },
  "ARGDreImpCrateStack": {
@@ -2944,11 +2944,11 @@
   "sig": "STAT",
   "obnd": [
    -34,
-   -28,
+   -29,
    0,
    33,
    0,
-   50
+   51
   ]
  },
  "ARGDreDunCrateStack": {
@@ -2956,11 +2956,11 @@
   "sig": "STAT",
   "obnd": [
    -34,
-   -28,
+   -29,
    0,
    33,
    0,
-   50
+   51
   ]
  },
  "ARGDrePooCrateStack": {
@@ -2968,11 +2968,11 @@
   "sig": "STAT",
   "obnd": [
    -34,
-   -28,
+   -29,
    0,
    33,
    0,
-   50
+   51
   ]
  },
  "ARGDreArgStreetBench": {
@@ -3076,7 +3076,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -24,
+   -25,
    0,
    20,
    -3,
@@ -3088,7 +3088,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -24,
+   -25,
    0,
    20,
    -3,
@@ -3100,7 +3100,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -24,
+   -25,
    0,
    20,
    -3,
@@ -3112,7 +3112,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -24,
+   -25,
    0,
    20,
    -3,
@@ -3124,7 +3124,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -9,
+   -11,
    0,
    36,
    0,
@@ -3136,10 +3136,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -9,
+   -11,
    0,
    35,
-   -1,
+   0,
    83
   ]
  },
@@ -3148,10 +3148,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -9,
+   -11,
    0,
    35,
-   -1,
+   0,
    83
   ]
  },
@@ -3160,7 +3160,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -9,
+   -11,
    0,
    36,
    0,
@@ -3268,7 +3268,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -28,
+   -29,
    0,
    39,
    0,
@@ -3604,11 +3604,11 @@
   "sig": "STAT",
   "obnd": [
    -27,
-   -32,
+   -35,
    0,
    23,
-   3,
-   4
+   1,
+   5
   ]
  },
  "ARGDreImpSawdust": {
@@ -3616,11 +3616,11 @@
   "sig": "STAT",
   "obnd": [
    -27,
-   -32,
+   -36,
    0,
-   23,
-   3,
-   4
+   24,
+   -2,
+   5
   ]
  },
  "ARGDreDunSawdust": {
@@ -3628,11 +3628,11 @@
   "sig": "STAT",
   "obnd": [
    -27,
-   -32,
+   -36,
    0,
-   23,
-   3,
-   4
+   24,
+   -2,
+   5
   ]
  },
  "ARGDrePooSawdust": {
@@ -3640,69 +3640,69 @@
   "sig": "STAT",
   "obnd": [
    -27,
-   -32,
+   -35,
    0,
    23,
-   3,
-   4
+   1,
+   5
   ]
  },
  "ARGDreArgShavings": {
   "model": "Argonia\\Dressing\\ARGDreArgShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -20,
-   -33,
+   -24,
+   -32,
    0,
    22,
-   1,
-   10
+   2,
+   11
   ]
  },
  "ARGDreImpShavings": {
   "model": "Argonia\\Dressing\\ARGDreImpShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -20,
+   -19,
    -33,
    0,
    22,
-   1,
-   10
+   2,
+   11
   ]
  },
  "ARGDreDunShavings": {
   "model": "Argonia\\Dressing\\ARGDreDunShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -20,
+   -19,
    -33,
    0,
    22,
-   1,
-   10
+   2,
+   11
   ]
  },
  "ARGDrePooShavings": {
   "model": "Argonia\\Dressing\\ARGDrePooShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -20,
-   -33,
+   -24,
+   -32,
    0,
    22,
-   1,
-   10
+   2,
+   11
   ]
  },
  "ARGDreArgOffcuts": {
   "model": "Argonia\\Dressing\\ARGDreArgOffcuts.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -26,
+   -19,
+   -25,
    0,
-   19,
+   18,
    -3,
    14
   ]
@@ -3711,10 +3711,10 @@
   "model": "Argonia\\Dressing\\ARGDreImpOffcuts.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -26,
+   -19,
+   -25,
    0,
-   19,
+   18,
    -3,
    14
   ]
@@ -3723,10 +3723,10 @@
   "model": "Argonia\\Dressing\\ARGDreDunOffcuts.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -26,
+   -19,
+   -25,
    0,
-   19,
+   18,
    -3,
    14
   ]
@@ -3735,10 +3735,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooOffcuts.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -26,
+   -19,
+   -25,
    0,
-   19,
+   18,
    -3,
    14
   ]
@@ -3796,7 +3796,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -43,
+   -42,
    0,
    54,
    -2,
@@ -3808,7 +3808,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -43,
+   -42,
    0,
    54,
    -2,
@@ -3820,7 +3820,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -43,
+   -42,
    0,
    54,
    -2,
@@ -3832,7 +3832,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -43,
+   -42,
    0,
    54,
    -2,
@@ -3940,11 +3940,11 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -35,
+   -34,
    0,
-   18,
-   1,
-   54
+   19,
+   0,
+   60
   ]
  },
  "ARGDreImpCarvedBlock": {
@@ -3952,11 +3952,11 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -35,
+   -34,
    0,
-   18,
-   1,
-   54
+   19,
+   0,
+   60
   ]
  },
  "ARGDreDunCarvedBlock": {
@@ -3964,11 +3964,11 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -35,
+   -34,
    0,
-   18,
-   1,
-   54
+   19,
+   0,
+   60
   ]
  },
  "ARGDrePooCarvedBlock": {
@@ -3976,11 +3976,11 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -35,
+   -34,
    0,
-   18,
-   1,
-   54
+   19,
+   0,
+   60
   ]
  }
 }

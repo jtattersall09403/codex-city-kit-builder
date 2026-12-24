@@ -109,8 +109,10 @@ class K:
         for i in range(n):
             s, t = i/n, (i+1)/n; p, q = (v0, v0+lay) if i % 2 == 0 else (v0+lay, v0); u, k = u0, col
             if planks: u = chance(self.n, i, 11); k = col*(.86+.14*chance(self.n, i, 12)); p, q = (v0, v0+lay) if chance(self.n, i, 13) > .5 else (v0+lay, v0); s, t = s+e*(i > 0), t-e*(i < n-1)      # each board its own, with a dark joint between
-            for f, g in zip(cut, cut[1:]):                                               # a long face in lengths, so its shade does not run across it in one wedge
-                self.m.quad(S.mat, at(f, s), at(g, s), at(g, t), at(f, t), [(u+L*f, S.v(row, p)), (u+L*g, S.v(row, p)), (u+L*g, S.v(row, q)), (u+L*f, S.v(row, q))], k)
+            rim = .045/max(tall, 1e-6); band = [s, *([s+rim] if planks and row == 'paint' and long > .6 and tall > .3 and i == 0 else []), *([t-rim] if planks and row == 'paint' and long > .6 and tall > .3 and i == n-1 else []), t]; r_ = lambda y: p+(q-p)*(y-s)/(t-s)
+            for y0, y1 in zip(band, band[1:]):
+                for f, g in zip(cut, cut[1:]):                                           # a long face in lengths, a painted one with a band at its rim, so its shade does not run across it in one wedge
+                    self.m.quad(S.mat, at(f, y0), at(g, y0), at(g, y1), at(f, y1), [(u+L*f, S.v(row, r_(y0))), (u+L*g, S.v(row, r_(y0))), (u+L*g, S.v(row, r_(y1))), (u+L*f, S.v(row, r_(y1)))], k)
             if planks and i < n-1: self.m.quad(S.mat, at(0, t), at(1, t), at(1, t+2*e), at(0, t+2*e), [(u0, S.v(row, .1)), (u0+L, S.v(row, .1)), (u0+L, S.v(row, .12)), (u0, S.v(row, .12))], col*.22)
 
     def slab(self, x0, x1, y0, y1, z0, z1, row='mat', edge='bark', col=1., skip='', along='x', edgecol=.8):
