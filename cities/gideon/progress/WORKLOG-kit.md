@@ -98,3 +98,23 @@ The rulings read on 24 December that bear on this work, one line each:
 - **The lead's rule from now on:** one reading per piece of work, and only what is plainly broken is cured.
 - **Left at 90:** the thatch is a little coarser up close; the balls on the garden posts show their facets up close; the paving of the reed court is more even than before; ivy, moss and cord have small bare backs that show only from under them.
 - **Checks:** both walked checks find nothing over 4,346 things. The full tests: 1,462 pass, and the four that fail are the four that fail on `main`.
+
+## 24 December: the second look at the whole city (item 7)
+
+One reader with no brief looked at fifteen street pictures of the city. It reads as one real port town.
+
+**Cured, because it was plainly broken**
+- **The marsh west of the reed houses** ended in a straight cut face five metres high, where the dug harbour stopped. It is now a bank (`cities/gideon/land.py`). 2,470 square metres of ground moved, all of it west of -113.
+- **Pale fins at house corners:** the end of a pilaster shared a plane with the end of the plinth. The pilaster now stands on the plinth's string course. This came with the cost work.
+- **Leaves hanging in the air at the South Watch tower:** the stem was too thin to see and stood edge-on. It is wider and set askew. This came with the cost work too.
+
+**Left at 90**
+- The courthouse's portico is plain pale stone where the houses have tile.
+- The brick laid bare in the Governor's wall has a stepped edge.
+- The corner stones of the gates stand out unevenly, with a dark line under the lowest.
+- The turtle spout at Castle Giovesse shows no pipe behind it.
+- The wooden trough at Castle Giovesse lies on the paving before the hut's steps.
+- The east road's parapet has a stepped return beside the post.
+- Thatch seen from less than two metres shows long straight straws.
+
+**Checks:** both walked checks find nothing over 4,346 things; all 62 street doors can be seen from the step (looked at before these last three cures). The full tests: 1,463 pass, and the four that fail are the four that fail on `main`.

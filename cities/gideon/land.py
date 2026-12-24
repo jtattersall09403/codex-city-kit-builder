@@ -132,6 +132,9 @@ def field(pads,retaining=(),*,support=None,foot=None):
  shoreline=np.minimum(shoreline,np.where((x<-77)&(y>-41)&(y<33),x+79.,999))
  # wet edges and two sinuous mud ridges just above the tidal datum
  shoreline=np.minimum(shoreline,np.where((x<-80)&(x>-176)&(y>-52)&(y<77),-7.,999))
+ # West of the town the dug harbour ends on open marsh. Its floor rises there over about twelve metres, as a bank does, not as a cut face.
+ out=np.minimum(np.hypot(np.maximum(-176-x,0),np.maximum(np.maximum(y-77,-52-y),0)),np.maximum(np.maximum(y-33,-41-y),0))
+ shoreline=np.minimum(shoreline,np.where(x<-110,-7+out*(1+.12*np.sin(x*.21+y*.17))+.6*detail+np.maximum(x+116,0)*2,999))
  for cx,cy,rx,ry in [(-155,47,6,23),(-139,10,4,16),(-126,50,2,6),(-162,1,3,8)]:
   d=np.hypot((x-cx+2*np.sin(y*.19))/rx,(y-cy)/ry)
   shoreline=np.maximum(shoreline,1.37-d**2*1.8+detail*.54)
