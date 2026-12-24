@@ -13,7 +13,22 @@ from stock import HERE
 from sheets import fibre, field
 
 OUT = HERE/"draft"/"maps"
-SHARED = dict(YsaFibre=lambda: (*fibre.fibre(fibre.Fibre(straw=(168, 146, 104), cane=(140, 116, 78), rope=(156, 134, 98), age=.5, wet=.15, seed=16))[:3], 2., None, None))
+
+
+def ground(seed=5):
+    """For the pictures only: trodden grass and mud where the game has its own ground."""
+    import numpy as np
+    n = field.noise
+    big, mid = n(seed, 2, 9, 1.4), n(seed+1, 8, 60, 1.)
+    blade = n(seed+2, 20, 500, .55, stretch=2.6)+.8*n(seed+3, 30, 600, .5, stretch=.45)
+    grass = field.ease(big+.5*mid+.35*blade, -.5, .7)
+    C = field.mix(np.array((.105, .085, .052), "f4"), np.array((.085, .092, .036), "f4"), grass)
+    C = C*(1+.24*blade*grass+.10*mid)[..., None]
+    h = .012*blade*grass+.008*mid+.010*big
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.12+0*h).astype("f4"), 3., "plaster", .7), 3., None, None)
+
+
+SHARED = dict(ground=ground, YsaFibre=lambda: (*fibre.fibre(fibre.Fibre(straw=(168, 146, 104), cane=(140, 116, 78), rope=(156, 134, 98), age=.5, wet=.15, seed=16))[:3], 2., None, None))
 
 
 def one(k):
@@ -26,7 +41,7 @@ def one(k):
 def main(want=()):
     OUT.mkdir(parents=True, exist_ok=True)
     todo = [k for k in {**sheet.OWN, **SHARED} if k in want or not want and not (OUT/f"{k}_d.png").exists()]
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(4) as ex:
         for k in ex.map(one, todo):
             print("painted", k)
     t = os.environ.get("TSONAC")

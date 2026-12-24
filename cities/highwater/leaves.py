@@ -78,7 +78,7 @@ def stalks(ground):
         c = np.array(AT[n], float)
         z0, z1 = ground(*(c+foot))-.45, DECK-.13
         h = z1-z0
-        out[n] = leaf.stalk(str(n), [(*(c+foot), z0), (*(c+a[1:]), z0+h*a[0]), (*(c+b[1:]), z0+h*b[0]), (*c, z1)], r, lid=(0, 0, 1.))
+        out[n] = leaf.stalk(str(n), [(*(c+foot), z0), (*(c+a[1:]), z0+h*a[0]), (*(c+b[1:]), z0+h*b[0]), (*c, z1)], r, lid=(0, 0, 1.), ground=z0+.45)
     # the two that gave way: the stalk has folded, and the fold still props the leaf
     for n, foot, side, r in ((2, (-1.6, -3.4), (2.2, -1.9), .43), (9, (-3.2, 1.6), (1.3, 2.5), .41)):
         c = on(n, 0, 0, -.14)
@@ -86,7 +86,7 @@ def stalks(ground):
         up = lean(n) @ (0, 0, 1.)
         k = np.array([c[0]+side[0], c[1]+side[1], (z0+c[2])/2+.05])
         a = np.array([c[0]+foot[0], c[1]+foot[1], z0])
-        out[n] = leaf.stalk(f"{n}", [a, a+(k-a)*(.35, .35, .55)+(0, 0, .25), k+(0, 0, -.18), k+(0, 0, .22), k+(c-k)*(.6, .6, .55), c-up*.35, c], r, 19, kink=k, lid=up)
+        out[n] = leaf.stalk(f"{n}", [a, a+(k-a)*(.35, .35, .55)+(0, 0, .25), k+(0, 0, -.18), k+(0, 0, .22), k+(c-k)*(.6, .6, .55), c-up*.35, c], r, 36, kink=k, lid=up, ground=z0+.45)
     return out
 
 

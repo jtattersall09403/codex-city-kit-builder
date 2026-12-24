@@ -21,6 +21,8 @@ LIGHTS = [dict(id="window", at=(R[0]+afloat.LAMP[0], R[1]+afloat.LAMP[1], afloat
           dict(id="leaves-w", at=(-17.5, 3.4, -.55), watts=60., colour=(.95, .22, .12), radius=9., strength=.8, shadow=False, fixture="the young leaves, faintly lit from beneath"),
           dict(id="leaves-e", at=(11.5, 1.5, -.55), watts=60., colour=(.95, .22, .12), radius=10., strength=.8, shadow=False, fixture="the young leaves, faintly lit from beneath"),
           dict(id="leaves-s", at=(-8.5, -5.5, -.55), watts=40., colour=(.95, .22, .12), radius=8., strength=.7, shadow=False, fixture="the young leaves, faintly lit from beneath"),
+          dict(id="stalk-n", at=(-22.6, 8.4, 9.0), watts=260., colour=(.66, .84, .86), radius=13., strength=.8, shadow=True, fixture="a thread of day beside the stalk of the fourth leaf"),
+          dict(id="stalk-e", at=(16.2, 11.0, 8.8), watts=300., colour=(.66, .84, .86), radius=14., strength=.8, shadow=True, fixture="a thread of day beside the stalk of the first leaf"),
           dict(id="day", at=(-38., 4.6, 6.6), watts=130., colour=(.72, .86, .80), radius=9., strength=1.0, shadow=False, fixture="what is left of the day, down the throat")]
 
 
@@ -71,7 +73,7 @@ def main(out, want):
     size = tuple(int(v) for v in os.environ.get("SIZE", "1200x750").split("x"))
     for w in want:
         eye, aim, lens = VIEWS[w]
-        S.shoot(Path(out)/f"{w}.jpg", eye, aim, lens, size=size, spp=int(os.environ.get("SPP", "24")), exposure=1.0)
+        S.shoot(Path(out)/f"{w}.jpg", eye, aim, lens, size=size, spp=int(os.environ.get("SPP", "24")), exposure=float(os.environ.get("EXPOSURE", "1.9")))
 
 
 if __name__ == "__main__":

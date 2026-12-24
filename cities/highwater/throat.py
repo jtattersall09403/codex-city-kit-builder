@@ -42,75 +42,6 @@ def lay(M, Q, col, inward, mat=ROCK, close=False):
     M.grid(mat, Q, UV, col, True, flip=not inward)
 
 
-def stoneface(M, Q, col, inward, metres=4., crease=.80, keep=None, shift=0., path=None):
-    """A grid of points as broken rock: the picture laid flat on every face from the side it looks to, its beds level; a corner shades only with
-    faces near its own plane, so a ledge has an edge. `keep(middles)` says which faces stay. With a `path`, a middle for every row, the picture
-    runs along the passage instead, so that nothing winds round it."""
-    r, c = Q.shape[:2]
-    i, j = np.meshgrid(np.arange(r-1), np.arange(c-1), indexing="ij")
-    k = (i*c+j).ravel()
-    F = np.concatenate([np.stack([k, k+c, k+c+1], -1), np.stack([k, k+c+1, k+1], -1)])
-    V = Q.reshape(-1, 3)
-    C = np.broadcast_to(np.asarray(col, float) if np.ndim(col) != 2 else np.asarray(col, float)[..., None], (r, c, 3)).reshape(-1, 3)
-    if not inward:
-        F = F[:, ::-1]
-    n = np.cross(V[F[:, 1]]-V[F[:, 0]], V[F[:, 2]]-V[F[:, 0]])
-    ok = np.linalg.norm(n, axis=1) > 1e-7
-    F, n = F[ok], n[ok]
-    u = unit(n)
-    _, same = np.unique(np.round(V, 4), axis=0, return_inverse=True)
-    same = same.reshape(-1)
-    by = {}
-    for a, t in enumerate(F):
-        for v in t:
-            by.setdefault(same[v], []).append(a)
-    N = np.zeros((len(F), 3, 3))
-    for a, t in enumerate(F):
-        for b, v in enumerate(t):
-            q = np.array(by[same[v]])
-            N[a, b] = n[q[u[q] @ u[a] > crease]].sum(0)
-    axis = np.abs(u*(1, 1, .92)).argmax(1)
-    T = V[F]
-    uv = np.empty((len(F), 3, 2))
-    for a, (x, y) in enumerate(((1, 2), (0, 2), (0, 1))):
-        on = axis == a
-        uv[on] = np.stack([T[on][..., x], -T[on][..., y]], -1)/metres+a*.37+shift
-    if path is not None:
-        t = np.gradient(path, axis=0)
-        t[:, 2] = 0
-        t = unit(t)
-        way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path[:, :2], axis=0), axis=1))]
-        side = np.stack([-t[:, 1], t[:, 0], 0*t[:, 0]], -1)
-        S = np.repeat(way[:, None], c, 1).ravel()
-        off = np.einsum("rcx,rx->rc", Q-path[:, None], side).ravel()
-        flat = np.abs(u[:, 2]) > .80
-        left = off[F].mean(1) > 0
-        wall = np.stack([S[F]/metres+np.where(left, .43, 0)[:, None], -V[F][..., 2]/metres+np.where(left, .31, 0)[:, None]], -1)
-        uv = np.where(flat[:, None, None], np.stack([S[F]/metres+.2, off[F]/metres+np.where(u[:, 2] > 0, .5, 0)[:, None]], -1), wall)+shift
-    if keep is not None:
-        on = keep(T.mean(1))
-        T, uv, F, N = T[on], uv[on], F[on], N[on]
-    M.tris(ROCK, T, uv, np.clip(C[F], 0, 1), unit(N))
-
-
-def arch(seed, r, floor, tris, thick=1., worn=.22, crown=1.):
-    """Blocks of the living rock round a way in, grown together: its way through is `r` in radius about (0, 0, floor+FLAT r), looking along x."""
-    from lite import rock
-    z = floor+FLAT*r
-    L = []
-    g = np.random.default_rng(seed)
-    for a, w, t in ((-22, 1.1, 1.10), (6, 1.0, .95), (36, .95, .90), (64, 1., .80), (94, 1., 1.05), (124, 1.05, .82), (152, .95, .95), (178, 1., .92), (203, 1.15, 1.12)):
-        a = math.radians(a)
-        k = .62*t*thick*(1+(crown-1)*max(0, math.sin(a))**.7)
-        d = r*1.02+k*.86
-        L.append(((g.uniform(-.14, .14), d*math.cos(a), z+d*math.sin(a)), (k*1.25, max(k, .60*w*thick*(abs(math.sin(a))+.6)), max(k, .60*w*thick*(abs(math.cos(a))+.6)))))
-    for k in (0, -1):                       # the two feet stand deep in the ground
-        (x, y, h), (p, q, t) = L[k]
-        L[k] = ((x, y, h-.45), (p, q, t+.55))
-    low = min(c[2]-q[2] for c, q in L)
-    return rock.carve(seed, L, tris=tris, worn=worn, sides=13, beds=(.42, .10, (.05, .04)), joints=[((.2, 1., .3), .5, .05, .12)], rough=.05, moss=0., depth=max(.2, -low+1.), grid=84, name="arch", mat=ROCK)
-
-
 def floors(M, path, half, thick=.35):
     """A way's solid: blocks whose tops follow it, a wall each side, and a roof."""
     P = np.asarray(path, float)
@@ -142,45 +73,77 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
+HOLE = 15000                     # triangles
+
+
 def outside(stake=0.):
+    """One rock: the whorl that stands out of the bank, great blocks left round its mouth, and the way in cut through them, all of the same beds."""
+    import sculpt
+    from scipy.ndimage import gaussian_filter
+    from scipy.spatial import cKDTree
     M, R = mesh.Mesh(), rand("highwater hole")
+    way, k = spiral(40)
+    r = MOUTH*np.interp(k, [0, .14, 1.], [1.06, .92, .82])
+    way2, k2 = spiral(90, 0., 2.9)
+    r2 = MOUTH*np.interp(k2, [0, .12, 1., 2.9], [1.16, 1.10, .98, .26])
+    up = np.interp(k2, [0, 1., 2.9], [0., .35, 1.75])
+    P, ax = sculpt.grid((-8.2, -2.4, -2.4), (4.4, 7.4, 4.9), .085)
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    C2 = way2+Z*(FLAT*r2+up)[:, None]
+    far = np.full(x.shape, 99., "f4")
+    for c, q in zip(C2[::2], r2[::2]):             # round above, and standing down into the bank below
+        d = np.sqrt((x-c[0])**2+(y-c[1])**2+np.maximum(z-c[2], 0)**2)-q-.22
+        far = np.minimum(far, d.astype("f4"))
+    for (a, b, c), (p, q, t) in (((-2.35, .15, .5), (1.05, 1.05, 1.35)), ((-3.55, .75, .2), (.95, .85, .85)), ((2.25, .35, .4), (.95, 1.25, 1.55)), ((3.0, 1.35, .2), (.75, .9, .85)), ((-.75, .35, 3.05), (1.75, .95, .62)), ((1.15, .50, 2.75), (1.05, .8, .72)), ((-2.0, 1.9, 1.9), (1.0, 1.5, 1.0))):
+        e = np.sqrt(((x-a)/p)**2+((y-b)/q)**2+((z-c)/t)**2)
+        d = ((e-1)*min(p, q, t)).astype("f4")
+        far = np.minimum(far, d)-.10*np.exp(-np.abs(far-d)/.18)
+    own, join, _ = sculpt.beds(P, 44, thick=(.24, .62), block=(.7, 2.1), turn=.35, dip=(.10, .05), sag=.10, lost=.07, rounded=.10)
+    rock = -far-.30*own-.15*join-.07*sculpt.noise(P, 46, .8, 3)+.05
+    lead = np.array([(0., -q, -.05) for q in np.arange(3., .1, -.2)])       # it opens to the front, wider as it comes out
+    path, wide = np.concatenate([lead, way]), np.r_[r[0]*np.linspace(1.35, 1.02, len(lead)), r]
+    near, i = cKDTree(path+Z*(FLAT*wide)[:, None]).query(P, workers=-1)
+    hollow = near-wide[i]-(.16*own+.07*join)+.06
+    hollow = np.maximum(hollow, path[i, 2]-z-.03*own-.02*sculpt.noise(P, 47, .6, 2))
+    F = gaussian_filter(np.minimum(rock, hollow).astype("f4"), .6)
+    for a in range(3):
+        E = np.moveaxis(F, a, 0)
+        E[0], E[-1] = -.1, -.1
+    end, e = way[-1], unit((way[-1]-way[-2])*(1, 1, 0))
+    keep = lambda m: (m[:, 2] > -1.35) & ~(((m-end) @ e > 0) & (np.linalg.norm(m-end-(0, 0, 1.1), axis=1) < 1.9))
+    V, T, deep, N = sculpt.skin(F, ax, HOLE, keep)
+    d, i = cKDTree(way+Z*(FLAT*r)[:, None]).query(V)
+    into = np.clip((d < r[i]+.45)*k[i], 0, 1)
+    tone = np.interp(deep, [0, .10, .30, .55, .85], [1.05, .98, .76, .46, .22])
+    tone = tone*np.interp(into, [0, .25, .6, .85, 1.], [1., .96, .72, .40, .10])
+    green = np.clip(N[:, 2]*1.3-.35+.6*sculpt.noise(V[None], 48, 1.3, 3)[0], 0, 1)*np.clip(1-into*4, 0, 1)
+    damp = np.interp(V[:, 2], [-.2, .5], [.72, 1.])
+    col = (tone*damp)[:, None]*(1-green[:, None]*np.array([.36, .12, .60]))
+    sculpt.lay(M, V, T, col, 3.2)
+    spots = []
+    for _ in range(46):          # broken stone about its feet, none on the way in
+        a, b = R.uniform(-4.4, 3.8), R.uniform(-1.7, .9)
+        if abs(a) > 1.5:
+            spots.append((a, b, stake*np.clip(-a/3, 0, 1)-.03, .10+abs(R.gauss(0, .14))))
+    sculpt.shards(M, spots, R, .9)
+    # the dark at the end is a piece of its own: the way down
+    D = mesh.Mesh()
+    s_ = np.array([-e[1], e[0], 0])
+    c = end+Z*1.1-e*.02
+    q = [c+s_*1.7*a+Z*1.7*b for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    if np.cross(q[1]-q[0], q[2]-q[0]) @ e > 0:
+        q = q[::-1]
+    D.quad(ROCK, *q, [(0, 0), (.1, 0), (.1, .1), (0, .1)], .004)
+    D.solid(end+Z*1.1+e*.15, (.25, 2.6, 2.6), math.atan2(e[1], e[0]))
+    # what the solids are measured from
     way, k = spiral(10)
     r = MOUTH*np.interp(k, [0, .12, 1.], [1., .90, .80])
-    C = way+Z*(FLAT*r)[:, None]
-    dark = np.clip(1.05-k*1.1, .02, 1)[:, None]**1.3
-    Q, S = rings(C, r, 16, .045, seed=3)
-    Q = beds(Q, C, r, 8, .09)
-    stoneface(M, Q, (np.repeat(dark, 17, 1)*.95)[..., None]*np.ones(3), False, 3.2, path=C)
-    # the shell from outside goes on past the dark, up and round to its tip
+    Q, _ = rings(way+Z*(FLAT*r)[:, None], r, 16, .045, seed=3)
     way2, k2 = spiral(26, 0., 2.9)
     r2 = MOUTH*np.interp(k2, [0, .12, 1., 2.9], [1.06, .98, .92, .22])
     up = np.interp(k2, [0, 1., 2.9], [0., .35, 1.75])
-    C2 = way2+Z*(FLAT*r2+up)[:, None]
-    O, S2 = rings(C2, r2, 16, .055, flat=0, off=.20, seed=4, squash=1.)
-    low = way2[:, 2]+up-1.9
-    O[..., 2] = np.maximum(O[..., 2], low[:, None])
-    A = np.linspace(0, math.tau, 17)-math.pi/2
-    under = np.sin(A) < -.55                # its foot goes on down into the ground
-    O[:, under, 2] = np.minimum(O[:, under, 2], (way2[:, 2]-1.5)[:, None])
-    moss = lambda P: 1-np.clip((P[..., 2]-P[..., 2].max(1, keepdims=True)+.9)/.9, 0, 1)[..., None]*np.array([.30, .10, .48])
-    stoneface(M, O, np.clip(moss(O)*.98, 0, 1), True, 3.6, .74)
-    # the stone between the way in and the shell, behind the rim's blocks
-    stoneface(M, np.array([O[0], (O[0]+Q[0])/2+unit(way[0]-way[1])*(1, 1, 0)*.10, Q[0]]), np.array([.9, .8, .6])[:, None, None]*np.ones((3, 17, 3)), False, 3.2)
-    # its rim: blocks of the bank's own rock that the water left standing round the hole
-    B = arch(31, r[0], 0., 1500, .86, crown=.55)
-    M.add(B, (0., -.10, 0.), -math.pi/2, tint=np.array([1., 1., .96]))
-    # the dark at the end is a piece of its own: the way down
-    D = mesh.Mesh()
-    end = Q[-1][:-1]
-    c = end.mean(0)
-    back = unit(np.gradient(way, axis=0)[-1])*.05
-    for i in range(len(end)):
-        q = [end[i]-back, end[(i+1) % len(end)]-back, c-back]
-        if np.cross(q[1]-q[0], q[2]-q[0]) @ back > 0:
-            q = q[::-1]
-        D.tris(ROCK, q, [(0, 0), (.1, 0), (.05, .1)], .004)
-    y = math.atan2(back[1], back[0])
-    D.solid((c+back*3), (.25, 2.6, 2.6), y)
+    O, _ = rings(way2+Z*(FLAT*r2+up)[:, None], r2, 16, .055, flat=0, off=.20, seed=4)
+    O[..., 2] = np.maximum(O[..., 2], (way2[:, 2]+up-1.9)[:, None])
     # the solids: the floor, the sides, a roof, and the shell behind
     floors(M, way, r*.86)
     for i in range(0, 25, 3):
@@ -207,27 +170,6 @@ WIND, HIGH, REACH = 1.5, 7.2, 4.6       # turns, metres down, the winding's radi
 FOOT = (-31.0, 0., .55)                 # the throat's foot on the beach
 
 
-ARCH = 820
-
-
-def beds(Q, C, r, seed, deep=.13):
-    """Level beds cut into a passage's sides by the water: each stands out or back by its own amount, and blocks have gone from some."""
-    g = np.random.default_rng(seed)
-    at = np.cumsum(g.uniform(.34, .72, 60))
-    own = g.uniform(-1, 1, 61)
-    lost = np.repeat(g.uniform(0, 1, (len(Q)//3+1, 61)), 3, 0)[:len(Q)]
-    z = Q[..., 2]
-    b = np.searchsorted(at, z-z.min()+.1)
-    k = deep*own[b]+.16*(np.take_along_axis(lost, b, 1) > .80)+g.normal(0, .055, Q.shape[:2])
-    side = Q-C[:, None]
-    side[..., 2] *= .35
-    side = side/np.maximum(np.linalg.norm(side, axis=-1, keepdims=True), 1e-6)
-    high = np.clip((z-(C[:, 2]-FLAT*r)[:, None]-.10)/.25, 0, 1)
-    out = Q+side*(np.maximum(k, -.10)*high)[..., None]
-    out[:, -1] = out[:, 0]
-    return out
-
-
 def winding(n):
     """The way down, on its floor, from the top to the foot: it comes out eastward."""
     a = np.linspace(0, math.tau*WIND, n)
@@ -240,39 +182,34 @@ def winding(n):
     return np.concatenate([P, tail])
 
 
-def inside():
+AT, WIDE = (0, .82, .95, 1.), (1.40, 1.60, 1.75, 1.95)       # along the way down, its half width
+
+
+def inside(rock, split):
+    """The part of the cavern's one hollow that is the throat, its solids and the dark at its top."""
+    import sculpt
     M = mesh.Mesh()
     way = winding(36)
-    n = len(way)
-    t = np.linspace(0, 1, n)
-    r = np.interp(t, [0, .82, .95, 1.], [1.34, 1.56, 1.72, 2.05])
-    C = way+Z*(FLAT*r)[:, None]
-    Q, S = rings(C, r, 16, 0., seed=5)
-    Q = beds(Q, C, r, 5)
-    wet = np.clip((Q[..., 2]-way[:, None, 2])/.5, 0, 1)
-    stoneface(M, Q, (np.clip(.62+.35*t, 0, 1)[:, None]*(.62+.38*wet))[..., None]*np.array([.97, 1., 1.]), False, 3.2, path=C)
-    # where it comes out it has broken through the wall's own beds: a rim of blocks
-    end = Q[-1]
-    back = [end]
-    g = np.random.default_rng(8)
-    for k, x in ((1.35, .02), (1.9, -.05), (2.6, -.25)):       # the wall's own face behind the blocks
-        q = C[-1]+(end-C[-1])*k*(1+.05*g.normal(0, 1, (17, 1)))
-        q[:, 0] = end[:, 0]+x
-        q[:, 2] = np.maximum(q[:, 2], FOOT[2]-.6)
-        q[-1] = q[0]
-        back.append(q)
-    stoneface(M, np.array(back), np.array([.8, .5, .7, .8])[:, None, None]*np.ones((4, 17, 3)), False, 3.2)
-    A = arch(23, r[-1], FOOT[2], ARCH)
-    M.add(A, (FOOT[0]+.30, FOOT[1], 0.))
+    r = np.interp(np.linspace(0, 1, len(way)), AT, WIDE)
+    V, T, col = rock
+    sculpt.lay(M, V, T[V[T].mean(1)[:, 0] < split], col, 3.4)
+    g, R = np.random.default_rng(12), rand("highwater throat")
+    S = np.cross(unit(np.gradient(way, axis=0)*(1, 1, 0)), Z)
+    spots = []
+    for _ in range(120):          # what has come off the sides lies along them, the middle is trodden clear
+        i = g.integers(1, len(way)-3)
+        p = way[i]+S[i]*g.choice((-1, 1))*r[i]*g.uniform(.62, .98)+(way[i+1]-way[i])*g.random()
+        spots.append((*p, .07+abs(g.normal(0, .11))))
+    sculpt.shards(M, spots, R, .72)
     floors(M, way, r*.86)
     D = mesh.Mesh()       # the way back up: dark
-    end, c = Q[0][:-1], C[0]
-    for i in range(len(end)):
-        q = [end[i], end[(i+1) % len(end)], c]
-        if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])) @ (way[1]-way[0]) < 0:
-            q = q[::-1]
-        D.tris(ROCK, q, [(0, 0), (.1, 0), (.05, .1)], .004)
     f = unit((way[1]-way[0])*(1, 1, 0))
+    s = np.array([-f[1], f[0], 0])
+    c = way[0]+f*.02+Z*1.1
+    q = [c+s*2.9*a+Z*2.6*b for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    if np.cross(q[1]-q[0], q[2]-q[0]) @ f < 0:
+        q = q[::-1]
+    D.quad(ROCK, *q, [(0, 0), (.1, 0), (.1, .1), (0, .1)], .004)
     D.solid(c-f*.15, (.25, 2.6, 2.6), math.atan2(f[1], f[0]))
     return M, D, way
 

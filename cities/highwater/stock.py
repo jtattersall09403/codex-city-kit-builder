@@ -1,6 +1,6 @@
 """Highwater's materials. Metres everywhere.
 
-Sheets of its own: HigLeaf (the leaf from above), HigUnder (the leaf from below, with a low red glow: the sun through it), HigHorn (stalk, ribs,
+Sheets of its own: HigLeaf and HigLeafB (the leaf from above, eight panes that differ), HigRim (its edge turned up, three rows), HigUnder (the leaf from below, with a low red glow: the sun through it), HigHorn (stalk, ribs,
 lips: rows), HigPetal (the dried flower), HigMoss (cut out), HigRock (water-worn stone). Shared with Ysan and Tsonac: YsaFibre, TsoIn_timber.
 """
 import math
@@ -15,11 +15,11 @@ sys.path.insert(0, str(HERE.parents[1]/"kits"/"core"))
 from lite import craft, mesh  # noqa: E402
 from sheets import fibre  # noqa: E402
 
-LEAF, UNDER, HORN, PETAL, MOSS, ROCK, TIMBER, FIBRE = ("HigLeaf", "HigUnder", "HigHorn", "HigPetal", "HigMoss", "HigRock", "TsoIn_timber", "YsaFibre")
-OWN = (LEAF, UNDER, HORN, PETAL, MOSS, ROCK)
-mesh.TILE.update({LEAF: 4., UNDER: 4., HORN: 3., PETAL: 1., MOSS: 1., ROCK: 4., TIMBER: 2., FIBRE: 2.})
+LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, MOSS, ROCK, TIMBER, FIBRE = ("HigLeaf", "HigLeafB", "HigRim", "HigUnder", "HigHorn", "HigPetal", "HigMoss", "HigRock", "TsoIn_timber", "YsaFibre")
+OWN = (LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, MOSS, ROCK)
+mesh.TILE.update({LEAF: 4., LEAF2: 4., RIMS: 4., UNDER: 4., HORN: 3., PETAL: 1., MOSS: 1., ROCK: 4., TIMBER: 2., FIBRE: 2.})
 _h = "Highwater\\"
-LOOKS = {LEAF: dict(sheet=_h+LEAF, gloss=28, spec=.25, solid="wood"), UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.8, solid="wood"),
+LOOKS = {**{k: dict(sheet=_h+k, gloss=28, spec=.25, solid="wood") for k in (LEAF, LEAF2, RIMS)}, UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=.8, solid="wood"),
          HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), PETAL: dict(sheet=_h+PETAL, gloss=14, spec=.15, glow=.8, solid="cloth"),
          MOSS: dict(sheet=_h+MOSS, gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), ROCK: dict(sheet=_h+ROCK, gloss=50, spec=.55),
          TIMBER: dict(sheet="Tsonac\\"+TIMBER, gloss=30, spec=.3, solid="wood"), FIBRE: dict(sheet="Tsonac\\"+FIBRE, gloss=16, spec=.2, solid="wood")}

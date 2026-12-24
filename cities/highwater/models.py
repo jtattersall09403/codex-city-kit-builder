@@ -11,7 +11,7 @@ import leaves
 import plan
 from stock import HERE, mesh
 
-FILES = dict(leaves=("leaf", "leaves", "moss", "planks", "stock", "plan", "throat"), flower=("leaf", "flower", "stock"), home=("home", "stock"), dress=("dress", "home", "plan", "leaves", "stock"), cave=("cave", "throat", "afloat", "plan", "leaf", "stock"))
+FILES = dict(leaves=("leaf", "leaves", "moss", "planks", "stock", "plan"), flower=("leaf", "flower", "stock"), home=("home", "stock"), dress=("dress", "home", "plan", "leaves", "stock"), cave=("cave", "sculpt", "throat", "afloat", "plan", "leaf", "stock"))
 MAKE = dict(leaves=lambda: leaves.pieces(plan.ground), flower=lambda: dict(Flower=flower.shell()), home=home.pieces, dress=dress.pieces, cave=cave.pieces)
 
 

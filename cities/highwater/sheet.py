@@ -1,6 +1,7 @@
 """Highwater's own six sheets. Every painter gives colour (linear), height in metres, shine, metres a repeat, alpha or None, glow or None.
 
 HigLeaf   the leaf from above: four panes across, a rib on each quarter, side veins that climb outward (v). 4 m up; tiles both ways.
+HigLeafB  four panes more. HigRim: the edge turned up, three rows of 4 m.
 HigUnder  the leaf from below: dark red skin, raised veins; its glow is the sun through the skin. 4 m, tiles both ways.
 HigHorn   rows 3 m long (stock.ROWS): the stalk's banded skin, a rib's side, the lip of a rim, a pale vein.
 HigPetal  three long cells (flower.CELL): a petal from inside, from outside, and a green one. The glow is the lamp through it.
@@ -45,47 +46,108 @@ PANES, LONG = 4, 4.                # HigLeaf across: four panes of the leaf, eac
 
 
 def top(seed=11):
-    """The leaf from above, laid along its own growth: u counts panes, a rib on every whole quarter, v runs outward. Veins leave each rib and
-    bend to the rim; between them the skin is quilted. Its broad changes, dead ends and dry edge are in the model's own colour."""
+    """The leaf from above, laid along its own growth: u counts panes, a rib on every whole quarter, v runs outward. Every pane is a different one: veins leave
+    each rib at their own distances, some strong and some faint, some fork, some give out before the middle; between them the skin is quilted.
+    Its broad changes, dead ends and dry edge are in the model's own colour."""
     y, x = np.mgrid[0:N, 0:N].astype("f4")/N
     out = (1-y)*LONG
     g = np.random.default_rng(seed)
     wx, wy = noise(seed+1, 3, 24, 1.2), noise(seed+2, 3, 24, 1.2)
-    p = ((x+.004*wx)*PANES) % 1.                                   # 0 and 1 on a rib, .5 mid pane
-    pane = np.floor((x+.004*wx)*PANES).astype(int) % PANES
-    side = (p > .5).astype(int)
+    X = (x+.004*wx)*PANES
+    p = X % 1.                                                     # 0 and 1 on a rib, .5 mid pane
+    pane = np.floor(X).astype(int) % PANES
     d = np.minimum(p, 1-p)                                          # 0 rib .. .5 middle
     rib = np.exp(-(d/.026)**2)
-    va, seg = np.zeros((N, N), "f4"), np.full((N, N), 9., "f4")
+    dip, va = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
     for a in range(PANES):
         for b in (0, 1):
-            on = (pane == a) & (side == b)
-            m = 9                                                   # side veins to 4 m
-            at = (np.arange(m)+g.uniform(-.24, .24, m))*LONG/m
-            t = (out-.52*(d*2)**.80-.030*wy)[on]                      # a vein climbs outward as it leaves the rib
-            q = np.abs((t[:, None]-at+LONG/2) % LONG-LONG/2)
-            seg[on] = q.min(-1)
-    wide = .017*(1-1.2*d)+.003
-    va = np.exp(-(seg/wide)**2)*(1-ease(d, .42, .50)*.6)
-    fine, _, _ = net(seed+5, 26, .006)
+            on = (pane == a) & ((p > .5) == bool(b))
+            m = int(g.integers(7, 11))
+            at = np.sort((np.arange(m)+g.uniform(-.40, .40, m))*LONG/m)
+            power, climb = g.uniform(.35, 1., m), g.uniform(.30, .72, m)
+            bow, end = g.uniform(.6, 1.15, m), g.uniform(.78, 1.25, m)*.5
+            dd, oo, ww = d[on], out[on], wy[on]
+            S, V = np.zeros(dd.shape, "f4"), np.zeros(dd.shape, "f4")
+            for k in range(m):
+                line = at[k]+climb[k]*(dd*2)**bow[k]+.040*ww
+                for off, w in ((0., 1.), (.22*g.uniform(.6, 1.4), .6)):            # the vein, and a branch that parts from it half way
+                    q = np.abs((oo-line-(off*np.clip((dd-.17)/.33, 0, 1) if off else 0)+LONG/2) % LONG-LONG/2)
+                    here = 1-ease(dd, end[k]-.22, end[k])
+                    if off:
+                        here = here*ease(dd, .16, .22)
+                    S = np.maximum(S, np.exp(-(q/(.085*w))**2)*here*(.4+.6*power[k])*w)
+                    V = np.maximum(V, np.exp(-(q/((.018*(1-1.2*dd)+.003)*w*(.6+.6*power[k])))**2)*here*power[k]*w)
+            dip[on], va[on] = S, V
+    fine, _, _ = net(seed+5, 22, .010)
     tiny, _, _ = net(seed+9, 74, .003)
     vb, vc = 1-ease(fine, 0., .15), 1-ease(tiny, 0., .3)
     big, mid = noise(seed+20, 2, 9, 1.4), noise(seed+21, 6, 60, 1.1)
-    quilt = ease(np.minimum(seg/.13, d/.16), 0, 1.)                  # each field swells between its veins
-    h = .016*quilt+.0022*ease(fine, 0, .8)+.0006*ease(tiny, 0, .8)+.002*va-.012*rib+.003*big
+    quilt = (1-dip)*ease(d, 0, .16)                  # each field swells between its veins
+    h = .026*quilt+.0030*ease(fine, 0, .8)+.0003*ease(tiny, 0, .8)+.0045*va-.012*rib+.004*big
     C = mix(A(.074, .125, .034), A(.128, .182, .048), ease(big+.5*mid, -1.6, 1.6))
     C = mix(C, C*A(.70, .74, .66), .55*(1-quilt))
-    C = mix(C, A(.225, .245, .105), .85*va)
-    C = mix(C, A(.275, .270, .125), .80*rib)
-    C = mix(C, C*1.22, .30*vb+.20*vc)
-    dead = ease(noise(seed+30, 3, 50, 1.2)+.35*noise(seed+31, 40, 300, .6), 1.75, 2.15)*(1-.8*va)
+    C = mix(C, A(.235, .255, .110), .88*va)
+    C = mix(C, A(.265, .262, .120), .78*rib)
+    C = mix(C, C*1.18, .30*vb+.10*vc)
+    dead = ease(noise(seed+30, 3, 50, 1.2)+.35*noise(seed+31, 40, 300, .6), 1.55, 2.0)*(1-.8*va)
     edge = ease(dead, .02, .5)*(1-ease(dead, .5, 1.))
     C = mix(C, A(.180, .120, .056), .85*dead)
     C = mix(C, A(.060, .038, .020), .7*edge)
-    spot = ease(noise(seed+40, 60, 260, .5), 2.5, 3.0)
+    spot = ease(noise(seed+40, 60, 260, .5), 2.4, 2.9)
     C = mix(C, A(.075, .048, .022), .7*spot)
     s = np.clip(.40+.10*ease(mid, -1, 1.5)-.26*dead-.10*va, .02, 1)
     C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "wood", .40)
+    return C, h, s, 4., None, None
+
+
+def edge_up(seed=131):
+    """The leaf's edge turned up, from inside: three rows, each 4 m of it from the floor to the lip, all alike in their first and last hand so that any may follow any.
+    Veins come up out of the floor at uneven distances, lean, part and run together under a dried, brown, broken margin."""
+    n = N//3
+    C, h, s = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
+    x = np.broadcast_to((np.arange(N)/N)[None], (n, N)).astype("f4")
+    t = np.broadcast_to(1-(np.arange(n)/n)[:, None], (n, N)).astype("f4")            # 0 at the floor, 1 at the lip
+    same = 1-ease(np.minimum(x, 1-x), .010, .075)
+    pic = lambda q, *k: noise(seed+q, *k)[:n]
+    for r in range(3):
+        g = np.random.default_rng(seed+r*17)
+        z = lambda q, *k: pic(q+100*(r+1), *k)*(1-same)+pic(q, *k)*same
+        wob, mid, big, tiny = z(1, 3, 20, 1.2), z(2, 8, 60, 1.), z(3, 2, 7, 1.3), z(4, 60, 400, .7)
+        V, near = np.zeros((n, N), "f4"), np.full((n, N), 9., "f4")
+        at = np.sort(np.r_[0., np.cumsum(g.uniform(.05, .13, 14))])
+        at = at[at < .95]                                                   # metres/4 along; the first one stands on the seam and every row has it
+        for k, a in enumerate(at):
+            lean, w, end = (0., 1., 1.) if k == 0 else (g.uniform(-.045, .045), g.uniform(.45, 1.), g.uniform(.6, 1.1))
+            line = a+lean*t**1.4+.0045*wob*t*(k > 0)
+            branches = [(line, 0., w, end)]
+            for _ in range(0 if k == 0 else g.integers(1, 4)):
+                t0 = g.uniform(.08, .62)
+                branches.append((line+g.choice((-1, 1))*g.uniform(.03, .10)*np.clip(t-t0, 0, 1)**g.uniform(.75, 1.2), t0, w*.62, g.uniform(.7, 1.)))
+            for l, t0, p, e in branches:
+                d = np.abs((x-l+.5) % 1-.5)*4
+                here = ease(t, t0, t0+.04) if t0 else 1.
+                here = here*(1-ease(t, e-.12, e))
+                V = np.maximum(V, np.exp(-(d/(.026*p*(1.25-.75*t)))**2)*here*p)
+                near = np.minimum(near, d+(1-here)*.3)
+        F, _, _ = net(seed+40+r, 13, .012)
+        fine = 1-ease(F[:n], 0, .14)
+        fine = fine*(1-same)
+        puff = ease(near/.13, 0, 1)
+        c = mix(A(.085, .138, .038), A(.150, .190, .052), ease(big+.6*mid+1.2*(t-.5), -1.5, 1.8))
+        c = mix(c, c*A(.66, .72, .62), .5*(1-puff))
+        c = mix(c, A(.225, .222, .095), .82*V)
+        c = mix(c, c*1.22, .35*fine)
+        red = ease(t+.10*mid+.07*big, .56, .95)
+        c = mix(c, A(.225, .125, .052), .72*red)                         # it reddens and dries towards the lip
+        brown = ease(t+.055*mid+.05*wob+.02*tiny, .87, .97)
+        c = mix(c, A(.110, .062, .032), .9*brown)
+        rot = ease(z(6, 4, 40, 1.2)+.9*t, 2.0, 2.4)*(1-.6*V)
+        c = mix(c, A(.090, .055, .030), .8*rot)
+        c = mix(c, c*A(.72, .74, .70), 1-ease(t, 0, .13))                    # shade where it leaves the floor
+        q = slice(r*n, r*n+n)
+        C[q], h[q], s[q] = c*(1+.02*tiny)[..., None], .020*puff+.006*V+.003*ease(F[:n], 0, .8)*(1-same)+.003*mid-.004*brown-.003*rot+.0002*tiny, np.clip(.38-.2*brown-.2*rot, .02, 1)
+    C[3*n:], h[3*n:], s[3*n:] = C[3*n-1], h[3*n-1], s[3*n-1]
+    C, h, s = develop(C.clip(0, 1), h, s, 4., "wood", .40)
     return C, h, s, 4., None, None
 
 
@@ -249,44 +311,39 @@ def moss(seed=9):
 
 
 def rock(seed=91):
-    """Bedded stone that water has been at: uneven beds one over another, worn back at their joins, split across here and there."""
+    """The face of one bed of stone that water has been at. Beds, ledges and breaks are the model's; the sheet has what is smaller than a hand: grain, flat broken faces
+    with worn edges, pits, iron stain."""
     det, hd = grain("quarry_wall")
     d2, h2 = grain("dark_rock")
     k = ease(noise(seed, 2, 10), -.4, .8)
     det, hd = det*(1-k)+d2*k, hd*(1-k)+h2*k
     g = np.random.default_rng(seed)
     y, x = np.mgrid[0:N, 0:N].astype("f4")/N
-    lie = y+.016*noise(seed+1, 2, 6, 1.5)+.0045*noise(seed+2, 6, 40, 1.)
-    cut = np.sort(g.uniform(0, 1, 11))                      # the joins between beds, 15 to 70 cm apart
-    cut = np.r_[cut[0], cut[1:][np.diff(cut) > .035]]
-    t = (lie % 1.)[..., None]-cut
-    t = np.where(t < 0, t+1, t)
-    bed = t.argmin(-1)
-    up = t.min(-1)                                          # from the join above, downward
-    size = np.diff(np.r_[cut, cut[0]+1])[bed]
-    down = size-up
-    own = g.uniform(-1, 1, len(cut))[bed]
-    soft = ease(noise(seed+5, 3, 14, 1.2), -1.1, .9)        # a join dies away and comes again
-    lip = (1-ease(up, 0, .018))*soft                        # the dark undercut below a join
-    crown = np.exp(-((down-.007)/.007)**2)*soft             # and the worn pale edge above the next
-    run = np.zeros((N, N), "f4")
-    jag = noise(seed+60, 3, 22, 1.5)[:, 0]
-    for n in range(17):                                     # breaks across single beds
-        b = g.integers(len(cut))
-        at = g.random()+.011*np.roll(jag, g.integers(N))[:, None]+(up-.05)*g.uniform(-.35, .35)
-        d = np.abs((x-at+.5) % 1-.5)
-        run = np.maximum(run, np.exp(-(d/g.uniform(.0018, .0045))**1.5)*(bed == b))
-    big = noise(seed+7, 2, 9, 1.5)
-    h = .030*own*ease(up, 0, .03)*ease(down, 0, .03)-.030*lip+.007*crown-.022*run+.0085*hd+.014*big
-    C = mix(A(.112, .108, .094), A(.232, .218, .180), ease(big+.9*own+.4*noise(seed+6, 3, 40), -1.6, 1.7))
-    C = C*np.clip(1+.85*(det-1), .5, 1.6)[..., None]
-    C = mix(C, A(.315, .298, .245), .42*crown)
-    C = mix(C, A(.030, .030, .027), .80*np.maximum(lip**1.3, run))
-    C = mix(C, A(.085, .098, .056), .50*ease(noise(seed+8, 2, 22, 1.2)-.5*own, .3, 1.9))
-    C = mix(C, A(.215, .130, .070), .45*ease(noise(seed+9, 3, 24, 1.2)+.8*lip, 1.0, 2.2))      # rust that weeps out of the joins
-    s = np.clip(.44+.18*ease(big, -1, 1.2)-.3*lip-.2*run, .04, 1)
+    big, mid, small = noise(seed+7, 2, 9, 1.5), noise(seed+6, 5, 40, 1.2), noise(seed+4, 24, 160, .9)
+
+    def chips(q, n, lean, wide):
+        """A face broken into flat pieces, each leaning its own way; and how near its edge a point lies."""
+        a, own, m = net(q, n, .0035)
+        r = np.random.default_rng(q)
+        P = np.random.default_rng(q).random((m, 2))
+        dx, dy = (x-P[own, 0]+.5) % 1-.5, (y-P[own, 1]+.5) % 1-.5
+        t = r.normal(0, lean, (m, 2))
+        return blur(((dx*t[own, 0]+dy*t[own, 1])*4+r.normal(0, lean*.10, m)[own]).astype("f4"), wide), a
+    f1, a1 = chips(seed+12, 6, .13, 9.)
+    f2, a2 = chips(seed+13, 17, .12, 4.)
+    pit = ease(noise(seed+17, 50, 300, .6), 1.9, 2.8)
+    h = f1+.55*f2+.010*big+.004*mid-.003*pit+.0060*hd
+    worn = cavity(h.astype("f4"), 10)
+    C = mix(A(.150, .143, .124), A(.212, .200, .168), ease(big+.7*mid, -1.6, 1.7))
+    C = C*np.clip(1+.60*(det-1), .6, 1.5)[..., None]
+    C = mix(C, A(.285, .270, .224), .30*ease(worn, .50, 1.))
+    C = mix(C, A(.075, .072, .062), .40*ease(-worn, .35, .95))
+    C = mix(C, A(.070, .067, .058), .45*pit)
+    C = mix(C, A(.088, .098, .060), .38*ease(noise(seed+8, 2, 22, 1.2), .5, 2.))
+    C = mix(C, A(.205, .130, .074), .34*ease(noise(seed+9, 3, 24, 1.2), 1.0, 2.2))
+    s = np.clip(.42+.18*ease(big, -1, 1.2)-.2*pit, .04, 1)
     C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .55)
     return C, h, s, 4., None, None
 
 
-OWN = dict(HigLeaf=top, HigUnder=under, HigHorn=horn, HigPetal=petal, HigMoss=moss, HigRock=rock)
+OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigMoss=moss, HigRock=rock)

@@ -12,12 +12,14 @@ import math
 import numpy as np
 from shapely.geometry import Polygon
 
-from stock import HORN, HORNS, LEAF, UNDER, mesh, rand, unit
+from stock import HORN, HORNS, LEAF, LEAF2, RIMS, UNDER, mesh, rand, unit
 from lite import collide
 from lite.mesh import TILE
 
-MAIN, FINE = 13, 104                                   # ribs at the stalk; columns at the rim
-RINGS = (0., .10, .22, .36, .50, .64, .78, .90, 1.)
+MAIN, FINE = 13, 104                                   # ribs at the stalk; columns at the rim for solids and far models
+CLOSE = 208                                            # columns at the rim of the model itself
+RINGS = (0., .08, .16, .26, .37, .48, .58, .67, .76, .84, .92, 1.)
+HALF = 5                                               # up to this ring half the columns do
 APEX = .30                                             # how near the stalk the notch comes
 THIN = .11                                             # the skin, from its top to its under side
 RIM = 1.0
@@ -39,12 +41,14 @@ class Leaf:
         R = self.R = rand("highwater leaf "+name)
         self.wob = [(k, R.uniform(-1, 1)*egg/k**.5, R.uniform(0, math.tau)) for k in (2, 3, 5, 7)]
         self.warp = [(k, R.uniform(-1, 1)*.016/k, R.uniform(0, math.tau)) for k in (1, 2, 3, 5)]
+        self.sway = [(k, R.uniform(.5, 1.)*.0075, R.uniform(0, math.tau), R.uniform(3.2, 6.5), R.uniform(0, math.tau)) for k in (2, 3, 5)]
         self.split = [(R.uniform(.34, .46), R.uniform(.66, .76)) for _ in range(MAIN)]
 
     # ---- where things are
     def angle(self, s, f):
         s, f = np.broadcast_arrays(np.asarray(s, float), np.asarray(f, float))
         w = s+sum(a*(np.sin(k*math.tau*s+p)-math.sin(p)) for k, a, p in self.warp)
+        w = w+np.sqrt(np.clip(np.sin(math.pi*s), 0, 1))*sum(a*np.sin(k*math.tau*s+p)*np.sin(m*f+q) for k, a, p, m, q in self.sway)       # ribs and panes swing together as they run out
         d = self.gap*np.clip((f-APEX)/(1-APEX), 0, 1)**.8
         return math.radians(self.notch)+d+(math.tau-2*d)*w
 
@@ -77,286 +81,375 @@ class Leaf:
         return h
 
     # ---- the pieces
-    def pleat(self, P, f, odd):
-        """The skin swells between its ribs towards the rim, and lies smooth where rain stands on it, so that the water has a clean shore."""
-        z = np.where(odd, -.02, .035)*np.clip((np.asarray(f)-.64)*5, 0, 1)
-        return z*self.dry(P)
-
     def dry(self, P):
         """0 in the rain's hollow and on its shore, 1 away from it."""
         if not self.pond:
-            return 1.
+            return np.ones(np.shape(P)[:-1])
         x, y, r = self.pond
         return np.clip((np.hypot(P[..., 0]-x, (P[..., 1]-y)*1.15)/r-1.25)/.35, 0, 1)
 
-    def slip(self, pane):
-        """How far the sheet is slid outward on one pane, metres over its size: no two panes side by side carry the same veins."""
-        return (np.asarray(pane)*.618+self.r*.37) % 1.
+    def floor(self, s, f):
+        """The walked side as it is modelled: it sinks at every rib and swells between, and lies smooth where rain stands on it, so that the water has a clean shore."""
+        xy = self.xy(s, f)
+        q = np.abs(((np.asarray(s)*52-.0) % 1)-.5)*2         # 0 on a rib of the rim, 1 between two
+        own = .5+.5*np.sin(np.floor(np.asarray(s)*52)*2.4+self.r*9)
+        z = (.030+.050*own)*(np.sin(q*math.pi/2)-.45)*np.clip((np.asarray(f)-.50)*3, 0, 1)
+        z = z+.030*np.sin(np.asarray(f)*21+own*9)*q*np.clip((np.asarray(f)-.45)*3, 0, 1)
+        return np.concatenate([xy, (self.deck(xy)+z*self.dry(xy))[..., None]], -1)
 
-    def skin(self, M, mat, P, UV, C, gone, flip, slip=None):
-        r, c = P.shape[:2]
-        du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1)
-        N = unit(np.cross(dv, du) if not flip else np.cross(du, dv))
-        if N[r//2, c//2, 2]*(1 if not flip else -1) < 0:
-            N = -N
-        if np.allclose(P[0, 0], P[0, -1]):
-            N[0] = (0, 0, 1 if not flip else -1)
-        for i in range(r-1):
-            for j in range(c-1):
-                if (i, j) in gone:
-                    continue
-                q = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
-                if flip:
-                    q = q[::-1]
-                M.quad(mat, *[P[k] for k in q], [UV[k]+(0, slip[j] if slip is not None else 0.) for k in q], np.array([C[k] for k in q]), [N[k] for k in q])
-
-    def panes(self):
-        """Which panes are eaten out: (ring, column of the 52)."""
-        out, R = set(), self.R
-        for _ in range(200):
-            if len(out) >= self.eaten:
-                break
-            i, k = R.choice((5, 6, 6)), R.randrange(3, FINE//2-4)
-            p = self.xy((2*k+2)/FINE, (RINGS[i]+RINGS[i+1])/2)
-            ways = [(o[0], 14) for o in self.open]
-            if any(math.hypot(p[0]-x, p[1]-y) < r+.8 for x, y, r in [*self.keep, *([self.pond] if self.pond else [])]):
-                continue
-            a = math.degrees(math.atan2(p[1], p[0]))
-            if any(abs((a-w+180) % 360-180) < g for w, g in ways) or any(abs(k-q[1]) < 6 for q in out):
-                continue
-            out.add((i, k))
+    def cards(self):
+        """Which picture each of the 52 panes wears: the sheet, the quarter of it, whether turned about, how far slid outward."""
+        R = rand(f"highwater panes {self.name}")
+        out = []
+        for _ in range(52+1):
+            while True:
+                c = (R.randrange(2), R.randrange(4), R.randrange(2))
+                if c[:2] not in [q[:2] for q in out[-3:]]:
+                    break
+            out.append((*c, R.random()))
         return out
 
-    def along(self, s, f, step=1):
-        """Where a point lies on the sheet of the leaf: across in panes, a rib on each quarter, and outward in metres. Past the forks there are twice as many."""
-        return np.stack([(s*(26 if step == 2 else 52)+.5)/4, self.radius(self.angle(s, f))*f/TILE[LEAF]+self.r], -1)
+    @staticmethod
+    def faces(M, mat, P, N, UV, C, on, down=False):
+        """Cells of a grid as triangles. UV: a corner of each cell its own, [rows, columns, 4, 2]."""
+        i, j = np.nonzero(on)
+        if not len(i):
+            return
+        k = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
+        q = np.stack([P[a] for a in k], 1)
+        n, c, u = np.stack([N[a] for a in k], 1), np.stack([C[a] for a in k], 1), UV[i, j]
+        turn = [0, 3, 2, 1] if down else [0, 1, 2, 3]
+        q, n, c, u = q[:, turn], n[:, turn], c[:, turn], u[:, turn]
+        t = [0, 1, 2, 0, 2, 3]
+        M.tris(mat, q[:, t].reshape(-1, 3, 3), u[:, t].reshape(-1, 3, 2), np.clip(c[:, t].reshape(-1, 3, 3), 0, 1), n[:, t].reshape(-1, 3, 3))
 
-    def crowns(self, M):
-        """The great ribs from above: low rounded backs that leave the stalk's seat, fork as the ones below do, and run to the rim."""
-        R = self.R
+    def holes(self):
+        """What has been eaten out: (middle, the way outward, half across, half along, its uneven outline). Each lies in one pane, between two ribs."""
+        out, R = [], self.R
+        for _ in range(300):
+            if len(out) >= self.eaten:
+                break
+            k, f = R.randrange(4, 48), R.uniform(.60, .84)
+            p = self.xy((k+.5)/52, f)
+            if any(math.hypot(p[0]-x, p[1]-y) < r+.9 for x, y, r in [*self.keep, *([(self.pond[0], self.pond[1], self.pond[2]*1.3)] if self.pond else [])]):
+                continue
+            a = math.degrees(math.atan2(p[1], p[0]))
+            if any(abs((a-o[0]+180) % 360-180) < 14 for o in self.open) or any(np.linalg.norm(p-h[0]) < 2.4 for h in out):
+                continue
+            e = unit(self.xy((k+.5)/52, f+.05)-p)
+            wide = np.linalg.norm(self.xy((k+1)/52, f)-self.xy(k/52, f))*R.uniform(.30, .40)
+            out.append((p, e, wide, wide*R.uniform(1.0, 1.8), [(m, R.uniform(.05, .16), R.uniform(0, 6.28)) for m in (2, 3, 5, 7)]))
+        return out
 
-        def back(s, f, w, h):
-            P = np.concatenate([self.xy(s, f), np.zeros((len(s), 1))], -1)
-            P[:, 2] = self.deck(P)-.018
-            h = h*(.15+.85*self.dry(P))
-            t = unit(np.gradient(P, axis=0))
-            side = unit(np.cross(t, (0, 0, 1.)))
-            n = np.cross(side, t)
-            L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+R.random()
-            a, b, top = P-side*w[:, None], P+side*w[:, None], P+n*(h+.018)[:, None]
-            v0, vm, v1 = HORNS.v("vein", [.04, .5, .96])
-            c = R.uniform(.74, .92)*np.array([.66, .90, .42])
-            for A, B, va, vb, na, nb in ((a, top, v0, vm, unit(n-side*.9), n), (top, b, vm, v1, n, unit(n+side*.9))):
-                for i in range(len(P)-1):
-                    M.quad(HORN, A[i], B[i], B[i+1], A[i+1], [(L[i], va), (L[i], vb), (L[i+1], vb), (L[i+1], va)], c, [na[i], nb[i], nb[i+1], na[i+1]])
-        for p in range(MAIN):
-            c, (f1, f2) = 8*p+4, self.split[p]
-            f = np.array([.03, .12, .26, .42, .64, .82, .965])
-            back(np.full(7, c)/FINE, f, np.interp(f, [0, .3, 1.], [.13, .10, .035])*R.uniform(.9, 1.15), np.interp(f, [0, .3, 1.], [.085, .070, .022]))
-            for a in (-2, 2):
-                f = np.array([f1, f1+.10, .74, .955])
-                back(np.array([c, c+a*.75, c+a, c+a])/FINE, f, np.interp(f, [.3, 1.], [.075, .028]), np.interp(f, [.3, 1.], [.055, .018])*np.array([.6, 1, 1, 1]))
+    def bite(self, H, xy):
+        """How far a point lies from a hole's middle: 1 on its outline; and the outline's point that way."""
+        p, e, w, l, wob = H
+        d = xy-p
+        u, v = d @ e, d @ np.array([-e[1], e[0]])
+        t = np.arctan2(v/w, u/l)
+        k = 1+sum(a*np.cos(m*t+q) for m, a, q in wob)
+        g = np.hypot(u/l, v/w)/k
+        return g
+
+    def tone(self, P, f, g=None):
+        """What the sheet leaves to the model: the broad change from green to straw, dead ends brown from the rim in, the pale seat over the stalk, the wet round the rain, the dry edge of a hole."""
+        x, y = P[..., 0], P[..., 1]
+        old = (.5+.5*np.sin(x*.55+self.notch)*np.sin(y*.47+self.r))[..., None]
+        c = self.tint*(.80+.18*old)
+        c = c*(1+np.array([.18, .05, -.12])*np.clip((f-.72)/.28, 0, 1)[..., None])
+        if self.pond:
+            X, Y, r = self.pond
+            k = np.clip((r*1.15-np.hypot(x-X, y-Y))/(.5*r), 0, 1)[..., None]
+            c = c*(1-k*np.array([.50, .38, .52]))
+        q = .5+.5*np.sin(x*.83+self.notch)*np.cos(y*.71-self.r)+.22*np.sin(x*2.3+y*1.9+self.notch)+.10*np.sin(x*5.1-y*4.3)
+        c = c*(1+np.array([.42, .12, -.18])*np.clip((q-.62)/.4, 0, 1)[..., None])
+        k = np.clip((q+1.25*np.clip(f-.66, 0, 1)-1.02)/.13, 0, 1)[..., None]
+        c = c*(1-k)+c*np.array([1.05, .52, .40])*k
+        k = np.clip((.15-f)/.12, 0, 1)[..., None]
+        c = c*(1-k)+np.array([1., .92, .72])*.92*k
+        if g is not None:
+            k = np.clip((1.75-g)/.6, 0, 1)[..., None]
+            c = c*(1-k)+c*np.array([.62, .36, .26])*k
+        return np.clip(c, 0, 1)
 
     def mesh(self):
-        M, R = mesh.Mesh(), self.R
-        F = np.array(RINGS)
-        gone = self.panes()
-        g = np.random.default_rng(abs(hash(self.r*1000+self.notch)) % 2**32)
-        old = lambda P: np.stack([.5+.5*np.sin(P[..., 0]*.55+self.notch)*np.sin(P[..., 1]*.47+self.r)]*3, -1)        # the broad change of green to straw
-
-        def tone(P, f, rib):
-            c = self.tint*(.80+.16*old(P))
-            c = c*(1+np.array([.16, .05, -.10])*np.clip((f-.72)/.28, 0, 1)[..., None])       # the edge has dried
-            c = c*np.where(rib[..., None], 1.12, .86)
-            if self.pond:
-                x, y, r = self.pond
-                k = np.clip((r*1.15-np.hypot(P[..., 0]-x, P[..., 1]-y))/(.5*r), 0, 1)[..., None]
-                c = c*(1-k*np.array([.50, .38, .52]))
-            # what the sheet leaves to the model: whole stretches going to straw, dead ends brown from the rim in, the pale seat over the stalk
-            q = .5+.5*np.sin(P[..., 0]*.83+self.notch)*np.cos(P[..., 1]*.71-self.r)+.22*np.sin(P[..., 0]*2.3+P[..., 1]*1.9+self.notch)
-            c = c*(1+np.array([.42, .12, -.18])*np.clip((q-.62)/.4, 0, 1)[..., None])
-            k = np.clip((q+1.25*np.clip(f-.66, 0, 1)-1.02)/.13, 0, 1)[..., None]
-            c = c*(1-k)+c*np.array([1.05, .52, .40])*k
-            k = np.clip((.17-f)/.12, 0, 1)[..., None]
-            c = c*(1-k)+np.array([1., .92, .72])*.92*k
-            return np.clip(c, 0, 1)
-        # above: 52 columns near the stalk, 104 towards the rim
-        for lo, hi, step in ((0, 5, 2), (5, 8, 1)):
-            j = np.arange(0, FINE+1, step)
-            f, s = np.meshgrid(F[lo:hi+1], j/FINE, indexing="ij")
-            xy = self.xy(s, f)
-            rib = np.broadcast_to((j % 2 == 1) if step == 1 else (j % 8 == 4), f.shape)
-            z = self.deck(xy)+(self.pleat(xy, f, rib) if step == 1 else 0)
-            P = np.concatenate([xy, z[..., None]], -1)
-            if step == 1:
+        M = mesh.Mesh()
+        F, H, card = np.array(RINGS), self.holes(), self.cards()
+        for lo, hi, n in ((0, HALF, CLOSE//2), (HALF, len(F)-1, CLOSE)):
+            f, s = np.meshgrid(F[lo:hi+1], np.arange(n+1)/n, indexing="ij")
+            P = self.floor(s, f)
+            if n == CLOSE:                       # its inner edge is the coarser part's own edge, or a crack shows
                 P[0, 1::2] = (P[0, 0:-1:2]+P[0, 2::2])/2
-            top = {(i-lo, 2*k+1+e) for i, k in gone for e in (0, 1)} if step == 1 else set()
-            self.skin(M, LEAF, P, self.along(s, f, step), tone(P, f, rib), top, False, self.slip(np.floor((j[:-1]+step/2)/(2*step)+.5)))
-        # below: a column at each of the 52 ribs
-        j = np.r_[0, np.arange(1, FINE, 2), FINE]
-        f, s = np.meshgrid(F, j/FINE, indexing="ij")
-        xy = self.xy(s, f)
-        U = np.concatenate([xy, (self.deck(xy)-THIN)[..., None]], -1)
-        c = np.clip((.70+.30*np.clip(f*1.5, 0, 1))[..., None]*(1-.22*old(U)), 0, 1)
-        self.skin(M, UNDER, U, xy/TILE[UNDER]+self.r*.7, c, {(i, k+1) for i, k in gone}, True)
-        for i, k in sorted(gone):       # what is left of an eaten pane round its uneven hole, above and below, and the cut edge
-            c = [((2*k+1)/FINE, F[i]), ((2*k+2)/FINE, F[i]), ((2*k+3)/FINE, F[i]), ((2*k+3)/FINE, (F[i]+F[i+1])/2), ((2*k+3)/FINE, F[i+1]), ((2*k+2)/FINE, F[i+1]), ((2*k+1)/FINE, F[i+1]), ((2*k+1)/FINE, (F[i]+F[i+1])/2)]
-            def at(a, b, top):       # the very corners the skins round it have, or a crack shows
-                p = self.xy(a, b)
-                n = round(a*FINE)
-                if top and i == 5 and b == F[5] and n % 2:
-                    return (at((n-1)/FINE, b, 1)+at((n+1)/FINE, b, 1))/2
-                return np.array([*p, float(self.deck(p))+(float(self.pleat(p, b, n % 2 == 1)) if top else 0)])
-            O = []
-            for top in (1, 0):
-                o = [at(a, b, top) for a, b in c]
-                o[3], o[7] = (o[2]+o[4])/2, (o[6]+o[0])/2
-                if not top:
-                    o[1], o[5] = (o[0]+o[2])/2, (o[4]+o[6])/2
-                O.append(np.array(o))
-            m = O[0].mean(0)
-            w = np.array([R.uniform(.40, .86)*(.80 if j % 2 == 0 else 1.) for j in range(8)])[:, None]
-            q = m+(O[0]-m)*w
-            W = self.along(*np.array(c).T)+(0, float(self.slip(k+1)))
-            m0 = W.mean(0)
-            shade = tone(O[0], np.array([b for _, b in c]), np.array([1, 0, 1, 1, 1, 0, 1, 1], bool))
-            for a in range(8):
-                b = (a+1) % 8
-                for mat, o, z in ((LEAF, O[0], 0.), (UNDER, O[1], -THIN)):
-                    g_ = [p+(0, 0, z) for p in (o[a], o[b], q[b], q[a])]
-                    u_ = [p[:2]/TILE[mat]+self.r*.7 for p in g_] if mat == UNDER else [W[a], W[b], m0+(W[b]-m0)*w[b], m0+(W[a]-m0)*w[a]]
-                    t = [shade[a], shade[b], shade[b]*.8, shade[a]*.8] if mat == LEAF else [np.ones(3)*.9]*4
-                    if (np.cross(g_[1]-g_[0], g_[2]-g_[0])[2] > 0) != (mat == LEAF):
-                        g_, u_, t = [[k[0], k[3], k[2], k[1]] for k in (g_, u_, t)]
-                    M.quad(mat, *g_, u_, np.clip(np.array(t), 0, 1), [(0, 0, 1. if mat == LEAF else -1.)]*4)
-            q = list(q)
-            if np.cross(q[2]-q[0], q[4]-q[0])[2] < 0:      # the cut edge looks into the hole
-                q = q[::-1]
-            for a, b in zip(q, q[1:]+q[:1]):
-                d = np.array([0, 0, THIN+.02])
-                v = HORNS.v("lip", [.1, .8])
-                M.quad(HORN, a, b, b-d, a-d, [(0, v[0]), (.3, v[0]), (.3, v[1]), (0, v[1])], .8)
+            U = np.concatenate([P[..., :2], (self.deck(P[..., :2])-THIN)[..., None]], -1)
+            if n == CLOSE:
+                U[0, 1::2] = (U[0, 0:-1:2]+U[0, 2::2])/2
+            bite = np.full(f.shape, 9.)
+            for h in H:
+                g = self.bite(h, P[..., :2])
+                bite = np.minimum(bite, g)
+                into = g < 1
+                for Q, z in ((P, None), (U, -THIN)):      # corners inside go to the outline
+                    d = (Q[..., :2]-h[0])/np.maximum(g, .05)[..., None]
+                    Q[into, :2] = (h[0]+d)[into]
+                    Q[into, 2] = (self.deck(Q[..., :2])+(z or 0.))[into]
+            on = ~((bite[:-1, :-1] < 1) & (bite[1:, :-1] < 1) & (bite[1:, 1:] < 1) & (bite[:-1, 1:] < 1))
+            for Q, up in ((P, True), (U, False)):
+                du, dv = np.gradient(Q, axis=0), np.gradient(Q, axis=1)
+                N = unit(np.cross(du, dv))
+                N = N*np.where(N[..., 2:] < 0, -1, 1)*(1 if up else -1)
+                if lo == 0:
+                    N[0] = (0, 0, 1 if up else -1)
+                if not up:
+                    c = np.clip((.70+.30*np.clip(f*1.5, 0, 1))[..., None]*np.where(bite < 1.4, .5, 1.)[..., None]*np.ones(3), 0, 1)
+                    v = Q[..., :2]/TILE[UNDER]+self.r*.7
+                    uv = np.stack([v[:-1, :-1], v[1:, :-1], v[1:, 1:], v[:-1, 1:]], 2)
+                    self.faces(M, UNDER, Q, N, uv, c, on, True)
+                    continue
+                c = self.tone(Q, f, bite)
+                m = 52
+                k = np.minimum(((np.arange(n)+.5)/n*m).astype(int), m-1)              # the pane that each column lies in
+                a, b = np.arange(n)/n*m-k, np.arange(1, n+1)/n*m-k
+                C = np.array([card[q] for q in k])
+                turned = C[:, 2] > .5
+                a, b = np.where(turned, 1-a, a), np.where(turned, 1-b, b)
+                out = self.radius(self.angle(s, f))*f/TILE[LEAF]
+                ua, ub = (C[:, 1]+a)/4, (C[:, 1]+b)/4
+                g = lambda u, o: np.stack([np.broadcast_to(u, (len(o), n)), o+C[:, 3]], -1)
+                uv = np.stack([g(ua, out[:-1, :-1]), g(ua, out[1:, :-1]), g(ub, out[1:, 1:]), g(ub, out[:-1, 1:])], 2)
+                for i, mat in enumerate((LEAF, LEAF2)):
+                    self.faces(M, mat, Q, N, uv, c, on & (C[:, 0] == i))
+        for h in H:                              # the cut edge of what is gone, thin and brown
+            t = np.linspace(0, math.tau, 23)[:-1]
+            p, e, w, l, wob = h
+            k = 1+sum(a*np.cos(m*t+q) for m, a, q in wob)
+            xy = p+np.outer(np.cos(t)*l*k, e)+np.outer(np.sin(t)*w*k, (-e[1], e[0]))
+            z = self.deck(xy)
+            A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
+            v = HORNS.v("lip", [.1, .8])
+            for a in range(22):
+                b = (a+1) % 22
+                q, L = [A[a], A[b], B[b], B[a]], np.linalg.norm(A[b]-A[a])/3
+                if np.cross(q[1]-q[0], q[2]-q[0])[:2] @ (p-xy[a]) < 0:
+                    q = q[::-1]
+                M.quad(HORN, *q, [(a*L, v[0]), (a*L+L, v[0]), (a*L+L, v[1]), (a*L, v[1])], (.62, .50, .42))
         self.crowns(M)
         self.ribs(M)
         self.rim(M)
         self.solids(M)
         return M
 
-    def bar(self, M, s, f, wide, deep, sides=3, col=.95, up=None):
-        """A rib along points (s, f) under the skin: two sides and a sole, or two sides that meet."""
-        P = np.concatenate([self.xy(s, f), np.zeros((len(s), 1))], -1)
-        P[:, 2] = self.deck(P)-THIN+.03
-        if up is not None:       # its end climbs the outside of the rim
-            out = unit(P[-1]*(1, 1, 0))
-            e = P[-1].copy()
-            P[-1] = e-out*.12
-            P = np.concatenate([P, [e+out*(.02+.06*min(up*5, 1))+(0, 0, min(.16, up*.4))], [e+out*(.08+.10*up)+(0, 0, up)]])
-            wide, deep = np.r_[wide, .036, .012], np.r_[deep[:-1], .075, .055, .02]
-        t = unit(np.gradient(P, axis=0))
-        side = unit(np.cross(t, (0, 0, 1.)))
-        n = np.cross(side, t)       # up off the rib
-        w, d = np.asarray(wide)[:, None], np.asarray(deep)[:, None]
-        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3.+self.R.random()
-        a, b = P-side*w, P+side*w
-        k = .55 if sides == 3 else 0.
-        c, e = P-side*w*k-n*d, P+side*w*k-n*d
-        rows = [(a, c, -side, -side*.8-n*.6, 0., .42), (c, e, -n, -n, .42, .58), (e, b, side*.8-n*.6, side, .58, 1.)]
-        for A, B, NA, NB, va, vb in (rows if sides == 3 else (rows[0], rows[2])):
-            va, vb = HORNS.v("rib", [va, vb])
-            for i in range(len(P)-1):
-                q = [A[i], A[i+1], B[i+1], B[i]]
-                uv = [(L[i], va), (L[i+1], va), (L[i+1], vb), (L[i], vb)]
-                N = [unit(NA[i]), unit(NA[i+1]), unit(NB[i+1]), unit(NB[i])]
-                if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])) @ np.sum(N, 0) < 0:
-                    q, uv, N = q[::-1], uv[::-1], N[::-1]
-                M.quad(HORN, *q, uv, col, N)
-
-    def ribs(self, M):
-        deep = lambda f: np.interp(f, [.05, .3, .6, 1.], [.46, .34, .21, .10])
-        wide = lambda f: np.interp(f, [.05, .3, .6, 1.], [.13, .115, .08, .045])
-        R = self.R
+    def tree(self):
+        """The ribs, one tree for both sides of the leaf: (rank, share across, share outward) for each branch, from where it leaves its parent."""
+        R = rand(f"highwater ribs {self.name}")
+        out = []
         for p in range(MAIN):
             c, (f1, f2) = 8*p+4, self.split[p]
-            f = np.array([.05, .2, f1])
-            self.bar(M, np.full(3, c)/FINE, f, wide(f), deep(f), col=R.uniform(.85, 1.))
+            out.append((0, np.full(6, c)/FINE, np.linspace(.03, f1, 6)))
             for a in (-2, 2):
-                f = np.array([f1-.02, f1+.12, f2])
-                self.bar(M, np.array([c, c+a*.8, c+a])/FINE, f, wide(f)*.9, deep(f)*.96, col=R.uniform(.85, 1.))
+                k = f1+R.uniform(-.05, .05)
+                f = np.linspace(k-.015, f2, 6)
+                g = np.clip((f-k)/(f2-k), 0, 1)
+                out.append((1, (c+a*(1-(1-g)**2.2))/FINE, f))
                 for b in (-1, 1):
-                    f = np.array([f2-.01, f2+.13, 1.])
-                    self.bar(M, np.array([c+a, c+a+b*.85, c+a+b])/FINE, f, wide(f)*.8, deep(f)*.92, sides=2, up=min(R.uniform(.35, .6), .6*float(self.height(self.angle((c+a+b)/FINE, 1.)))))
-        for f0, step, first in ((.30, 8, 4), (.54, 4, 2), (.83, 2, 1)):       # the ribs across
-            s = np.arange(first, FINE-first+1, step)
-            f = f0+np.array([R.uniform(-.02, .02) for _ in s])
-            for i in range(len(s)-1):
-                q = np.array([s[i], (s[i]+s[i+1])/2, s[i+1]])/FINE if step > 2 else np.array([s[i], s[i+1]])/FINE
-                g = np.array([f[i], (f[i]+f[i+1])/2+.012, f[i+1]]) if step > 2 else f[i:i+2]
-                self.bar(M, q, g, wide(g)*.55, deep(g)*.62, sides=2, col=.9)
+                    k = f2+R.uniform(-.06, .04)
+                    f = np.linspace(k-.01, 1., 6)
+                    g = np.clip((f-k)/(1-k), 0, 1)
+                    s = c+a*(1-(1-np.clip((f-f1)/(f2-f1), 0, 1))**2.2)
+                    out.append((2, (s+b*(1-(1-g)**2.4))/FINE, f))
+        return out
 
-    def outline(self):
-        """The rim's line, once round against the clock from one side of the notch to the other: points, angles, how high."""
-        s = np.arange(FINE+1)/FINE
-        rim = self.xy(s, np.ones(FINE+1))
-        F = np.linspace(1, APEX, 6)[1:]
-        end, start = self.xy(np.ones(5), F), self.xy(np.zeros(4), F[:-1][::-1])
-        P = np.concatenate([rim, end, start])
-        h = np.concatenate([self.height(self.angle(s, 1.)), RIM*np.array([.93, .82, .66, .5, .38]), RIM*np.array([.5, .66, .82, .93])])
-        return P, h
+    def ridge(self, M, P, half, high, down, col, row="rib", fine=7):
+        """A rib on points of the skin: a rounded back that grows out of it on both sides. half: half its width; high: how far it stands off; down: below the leaf."""
+        t = unit(np.gradient(P, axis=0))
+        side = unit(np.cross(t, (0, 0, 1.)))
+        up = np.cross(side, t)*(-1 if down else 1)
+        X, Y, shade = {7: ([-1.45, -.92, -.58, 0., .58, .92, 1.45], [-.03, .26, .80, 1., .80, .26, -.03], [.62, .80, 1., 1.06, 1., .80, .62]), 5: ([-1.3, -.66, 0., .66, 1.3], [-.03, .58, 1., .58, -.03], [.66, .90, 1.06, .90, .66]),
+                       3: ([-1.1, 0., 1.1], [-.03, 1., -.03], [.7, 1.05, .7])}[fine]
+        X, Y, shade = np.array(X), np.array(Y), np.array(shade)
+        half, high = np.asarray(half), np.asarray(high)
+        Q = P[:, None]+side[:, None]*(half[:, None]*X)[..., None]+up[:, None]*(high[:, None]*Y)[..., None]
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+self.R.random()
+        V = HORNS.v(row, np.linspace(.03, .97, fine))
+        C = np.clip(np.asarray(col, float)*shade[None, :, None]*np.ones((len(P), fine, 3)), 0, 1)
+        flip = (np.cross(Q[1, fine//2]-Q[0, fine//2], Q[0, fine//2+1]-Q[0, fine//2]) @ up[0]) > 0
+        M.grid(HORN, Q, np.stack(np.broadcast_arrays(L[:, None], V[None]), -1), C, True, flip=flip)
+
+    def crowns(self, M):
+        """The great ribs from above: rounded backs that leave the stalk's seat, fork as the ones below do, and run to the rim."""
+        R = rand(f"highwater crowns {self.name}")
+        for rank, s, f in self.tree():
+            if rank == 2:
+                continue
+            f = np.linspace(f[0], f[-1] if rank == 0 else min(.965, f[-1]+.10), 9)
+            s = np.interp(f, np.linspace(f[0], f[-1], len(s)), s)
+            P = self.floor(s, f)
+            P[:, 2] = self.deck(P[:, :2])-.012
+            k = .10+.90*self.dry(P)
+            wide = np.interp(f, [0, .35, .8, 1.], [.150, .115, .060, .035])*R.uniform(.88, 1.15)
+            high = np.interp(f, [0, .10, .35, .8, 1.], [.03, .125, .105, .050, .018])*R.uniform(.85, 1.1)*k*(1+.12*np.sin(f*31+R.random()*6))
+            if rank == 1:
+                high, wide = high*np.r_[.55, .85, np.ones(6), .3], wide*np.r_[.8, .95, np.ones(6), .5]
+            else:
+                high[-1] *= .8
+            self.ridge(M, P, wide, high, False, np.array([.68, .92, .44])*R.uniform(.80, .98), "vein", 5)
+
+    def ribs(self, M):
+        """Below: beams that hold the leaf up. Deep at the stalk, swollen where they part, their feet spread into the skin; thin ones tie them across."""
+        R = rand(f"highwater beams {self.name}")
+        deep = lambda f: np.interp(f, [.03, .3, .6, .9, 1.], [.56, .42, .27, .14, .11])
+        wide = lambda f: np.interp(f, [.03, .3, .6, 1.], [.145, .120, .085, .046])
+        def path(s, f):
+            xy = self.xy(s, f)
+            return np.concatenate([xy, (self.deck(xy)-THIN+.02)[..., None]], -1)
+        for rank, s, f in self.tree():
+            k = R.uniform(.86, 1.12)
+            P, w, d = path(s, f), wide(f)*k, deep(f)*k
+            swell = 1+.26*np.exp(-((f-f[-1])/.035)**2)*(rank < 2)+.16*np.exp(-((f-f[0])/.04)**2)*(rank > 0)
+            d = d*(1-.10*np.sin(np.linspace(0, math.pi, len(f))))*swell
+            if rank == 2:       # its end climbs the outside of the rim and dies away there
+                up = min(R.uniform(.38, .78), .66*float(self.height(self.angle(s[-1], 1.))))
+                o = unit(P[-1]*(1, 1, 0))
+                e = P[-1].copy()
+                if up > .12:
+                    P = np.concatenate([P[:-1], [e-o*.10, e+o*.035+(0, 0, .10), e+o*.075+(0, 0, up*.55), e+o*.10+(0, 0, up)]])
+                    w, d, swell = np.r_[w[:-1], w[-1], .040, .030, .010], np.r_[d[:-1], .105, .085, .055, .012], None
+            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5 if rank == 2 else 7)
+        for f0, step, first in ((.27, 8, 4), (.50, 4, 2), (.68, 4, 2), (.85, 2, 1)):       # the ties across: none straight, none at one distance from the stalk
+            S = np.arange(first, FINE-first+1, step)
+            at = f0+np.array([R.uniform(-.035, .035) for _ in S])
+            for i in range(len(S)-1):
+                g = np.linspace(0, 1, 5 if step > 2 else 3)
+                f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
+                P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
+                sag = 1-.30*np.sin(g*math.pi)
+                self.ridge(M, P, wide(f)*.52*sag, deep(f)*.56*sag, True, R.uniform(.78, .95)*np.ones(3), fine=5 if step > 4 else 3)
+
+    def outline(self, n=FINE, m=5):
+        """The rim's line, once round against the clock from one side of the notch to the other: points, how high."""
+        s = np.arange(n+1)/n
+        rim = self.xy(s, np.ones(n+1))
+        F = np.linspace(1, APEX, m+1)[1:]
+        end, start = self.xy(np.ones(m), F), self.xy(np.zeros(m-1), F[:-1][::-1])
+        low = np.interp(F, [APEX, 1.], [.38, .97])
+        return np.concatenate([rim, end, start]), np.concatenate([self.height(self.angle(s, 1.)), RIM*low, RIM*low[:-1][::-1]])
 
     def rim(self, M):
-        P, h = self.outline()
+        """The edge turned up: it grows out of the floor in a curve, stands, and at its lip rolls outward. It is thick at its foot and thin at the lip, higher and lower as it goes
+        round, bitten in places, and in a few it has gone soft and folded over to the outside."""
+        many, m = CLOSE, 12
+        P, h = self.outline(many, m)
         n = len(P)
-        t = unit(np.roll(P, -1, 0)-np.roll(P, 1, 0))
-        out = np.stack([t[:, 1], -t[:, 0]], -1)
-        g = np.random.default_rng(int(self.r*1000+self.notch))
-        z0 = self.deck(P)
-        nib = np.where((h > .3) & (h < .97), g.uniform(-.10, .10, n), np.convolve(np.tile(g.normal(0, .16, n), 3), [.2, .3, .3, .2], 'same')[n:2*n]+g.uniform(-.05, .03, n))*(h > .08)
-        h = np.maximum(h+nib, .03)
-        pleat = np.where(np.arange(n) % 2 == 1, .05, -.02)*(np.arange(n) <= FINE)
-        flare = np.convolve(np.tile(g.normal(0, .13, n), 3), [.25, .5, .25], 'same')[n:2*n]*(np.arange(n) <= FINE)       # it nods in and out as it goes round
-        lean = (.03+pleat+flare)*np.clip(h, 0, 1)+.16*np.clip((.95-h)*(h > .1), 0, .5)       # a torn end hangs outward
-        room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
-        top = FINE+5                  # the notch's end, where the sides meet
-        one, two = np.arange(FINE, top), np.r_[np.arange(top+1, n), 0]
-        for A, B in ((one, two), (two, one)):
-            for a in A:
-                room[a] = .40*np.linalg.norm(P[B]-P[a], axis=1).min()
-        room[top] = .02
-        at = lambda d, z, k=1.: np.concatenate([P+out*np.reshape(np.minimum(np.broadcast_to(d, n), room*k), (-1, 1)), np.reshape(z0+z, (-1, 1))], -1)
-        lip = np.minimum(.035+.015*h, .05)
-        inner = [at(-.26*np.clip(h*2, .2, 1), 0*h-.05), at(np.where(np.arange(n) > FINE, -.07, -.03), np.minimum(.16, h*.5), .6), at(lean, h, .6)]
-        outer = [at(lean+lip*2, h-.012), at(.10+0*h, np.minimum(.22, h*.4)), at(np.where(np.arange(n) > FINE, .0, -.08), 0*h-THIN-.012)]
+        g = np.random.default_rng(int(self.r*1000+self.notch) % 2**31)
+        out = np.roll(P, -1, 0)-np.roll(P, 1, 0)
+        out = unit(np.stack([out[:, 1], -out[:, 0]], -1))
+        on = np.arange(n) <= many                                             # on the round, not in the notch
         L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0)-P, axis=1))]
-        i = np.r_[np.arange(n), 0]
+        l = L[:-1]
+        wave = lambda size, p=2: sum(np.sin(l/size*math.tau/k+g.uniform(0, 6.28))*k**.5/p for k in (1., .61, .37))
+        full = h > .85
+        h = h*(1+.055*wave(5.2)+.030*wave(1.3))+g.uniform(-.022, .022, n)
+        ways = [o[0] for o in self.open]
+        A = np.degrees(np.arctan2(P[:, 1], P[:, 0]))
+        curl = .22+.20*wave(3.4)                                              # how far the lip rolls out, 1 is a half turn
+        def places(k, wide, clear):
+            got = []
+            for _ in range(200):
+                i = int(g.integers(12, many-12))
+                if len(got) >= k:
+                    break
+                if full[max(0, i-8):i+9].all() and all(abs((A[i]-w+180) % 360-180) > clear for w in ways) and all(abs(l[i]-l[q]) > 3.4 for q in taken+got):
+                    got.append(i)
+            taken.extend(got)
+            return [(l[i], g.uniform(*wide)) for i in got]
+        taken = []
+        for c, w in places(3, (.65, 1.25), 16):                               # folded over
+            curl = np.maximum(curl, 1.12*np.clip(1.25*(1-((l-c)/w)**2), 0, 1)*on)
+        for c, w in places(4, (.10, .24), 11):                                # torn: a narrow gap with one side standing prouder
+            k = np.clip(1-np.abs(l-c)/w, 0, 1)
+            h = h*(1-(.30+.35*g.random())*k**.7)
+            curl = curl+.35*np.clip(1-np.abs(l-c-w)/(w*1.4), 0, 1)
+        low = (h < .85) & on
+        h = np.where(low & (h > .15), h*(1+.22*np.where(np.arange(n) % 2, 1, -1)*g.random(n)), h)      # where it has broken down its edge is ragged
+        curl = np.where(on, np.clip(curl, .02, 1.15), .03)
+        h = np.maximum(h, .03)
+        lean = np.where(on, .07+.10*wave(4.1)+.05*wave(.9), .0)
+        thick = np.where(on, 1+.30*wave(2.3), .7)
+        room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
+        top = many+m
+        one, two = np.arange(many, top), np.r_[np.arange(top+1, n), 0]
+        for a_, b_ in ((one, two), (two, one)):
+            for a in a_:
+                room[a] = .40*np.linalg.norm(P[b_]-P[a], axis=1).min()
+        room[top] = .02
+        # the section, a line walked up from the floor by its slope: outward at first, then up, then over
+        K = 11
+        t = np.linspace(0, 1, K)
+        foot = np.minimum(.30, .30*np.clip(h*2.2, .15, 1))
+        u = np.array([0, .06, .13, .21, .32, .46, .60, .72, .82, .91, 1.])
+        turn = np.interp(u, [0, .06, .21, .32, 1], [1.42, 1.15, .42, .0, .0])[:, None]+lean[None]*np.interp(u, [.2, .5, 1], [0, 1, 1.4])[:, None]
+        turn = turn+curl[None]*math.pi*np.clip((u[:, None]-.46)/.54, 0, 1)**1.5
+        step = np.diff(u)[:, None]*(h*1.16+foot*.45)[None]
+        mid = (turn[1:]+turn[:-1])/2
+        X = np.concatenate([np.zeros((1, n)), np.cumsum(np.sin(mid)*step, 0)])-foot
+        Y = np.concatenate([np.zeros((1, n)), np.cumsum(np.cos(mid)*step, 0)])-.035
+        X = np.clip(X, -room*.9-foot*on, room)
+        X = np.where(on, X, np.clip(X, -.10, room))
+        nx, ny = np.cos(turn), -np.sin(turn)                                 # to its outer side
+        th = np.interp(u, [0, .2, .5, .85, 1.], [.10, .085, .060, .034, .040])[:, None]*thick[None]*np.where(on, 1, .6)
+        th = np.minimum(th, room*.55)
+        z0 = self.deck(P)
+        at = lambda x, y: np.concatenate([P+out*np.asarray(x)[:, None], (z0+y)[:, None]], -1)
+        I = np.array([at(X[k], Y[k]) for k in range(K)])
+        O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (10, 9, 8, 6, 4)]
+        O = np.array([*O, at(np.where(on, .02, .0), -THIN*.55+0*h), at(np.where(on, -.14, -.03), 0*h-THIN-.014)])
+        lip = np.array([I[-1], at((X[-1]+nx[-1]*th[-1]*.5)+np.sin(turn[-1])*th[-1]*.55, (Y[-1]+ny[-1]*th[-1]*.5)+np.cos(turn[-1])*th[-1]*.55), O[0]])
+        close = lambda Q: np.concatenate([Q, Q[:, :1]], 1)
+        I, O, lip = close(I), close(O), close(lip)
+        # inside: a sheet of its own, twelve metres before it comes again, and then from another of its rows
+        band = L/4.
+        row = np.zeros(n, int)
+        flip = np.zeros(n, bool)
+        G = rand(f"highwater rim {self.name}")
+        cell, last = np.floor(band[:-1]).astype(int), -1
+        for c in range(cell.max()+1):
+            q = G.choice([k for k in range(3) if k != last])
+            last = q
+            row[cell == c], flip[cell == c] = q, G.random() < .5
+        up = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I[:, :-1], axis=0), axis=2).mean(1))]
+        up = up/max(up[-1], 1e-6)
+        dry = np.array([1.05, .98, .90])
+        shade = np.interp(up, [0, .15, .5, 1.], [.70, .84, 1., 1.08])[:, None, None]
+        flick = (.92+.10*wave(1.1))[None, :, None]
+        c = close(np.clip(self.tint*(1+(dry-1)*up[:, None, None])*shade*flick, 0, 1)*np.ones((K, n, 3)))
+        NI = self.sides(I)
+        for r in range(3):
+            for fl in (False, True):
+                k = (row == r) & (flip == fl)
+                if not k.any():
+                    continue
+                a, b = band[:-1]-cell, band[1:]-cell
+                a, b = (1-a, 1-b) if fl else (a, b)
+                run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=2), 0)])
+                v = (2-r)/3+.004+np.maximum(run+np.maximum(1.27-run[-1:], 0)*np.linspace(.0, 1, K)[:, None]**2, 0)/np.maximum(run[-1:], 1.27)*.325          # its brown edge is painted at the top of the row, however low the rim
+                uv = np.stack([np.stack([np.broadcast_to(a, (K-1, n)), v[:-1, :-1]], -1), np.stack([np.broadcast_to(a, (K-1, n)), v[1:, :-1]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[1:, 1:]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[:-1, 1:]], -1)], 2)
+                self.faces(M, RIMS, I, NI, uv, c, np.broadcast_to(k, (K-1, n)), False)
+        a, b, e = HORNS.v("lip", [.1, .45, .8])
+        uv = np.stack(np.broadcast_arrays((L/3)[None], np.array([a, b, e])[:, None]), -1)
+        q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
+        self.faces(M, HORN, lip, self.sides(lip), q, np.full((3, n+1, 3), .92)*close(flick[0][None])[0][None], np.ones((2, n), bool), False)
+        run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=2), 0)])/TILE[UNDER]
+        uv = np.stack([np.broadcast_to(L/TILE[UNDER]*1.07, run.shape), -run+self.r*.3], -1)
+        q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
+        c = close(np.interp(np.linspace(0, 1, len(O)), [0, .2, .7, 1.], [.86, .74, .58, .46])[:, None, None]*flick*np.ones((len(O), n, 3)))
+        self.faces(M, UNDER, O, self.sides(O), q, np.clip(c, 0, 1), np.ones((len(O)-1, n), bool), False)
 
-        U = np.r_[(np.arange(FINE+1)/2+.5)/4, (FINE/2+.5)/4+(L[FINE+1:]-L[FINE])/4.1]       # the panes go on up the rim
-
-        def strip(mat, A, B, va, vb, k, ca, cb, NA, NB):
-            for a in range(n):
-                b = i[a+1]
-                q = [A[a], A[b], B[b], B[a]]
-                N = [NA[a], NA[b], NB[b], NB[a]]
-                x0, x1 = (U[a], U[a+1]) if mat == LEAF else (L[a]/k, L[a+1]/k)
-                e = float(self.slip(math.floor((U[a]+U[a+1])*2))) if mat == LEAF else 0.
-                uv = [(x0, va[a]+e), (x1, va[b]+e), (x1, vb[b]+e), (x0, vb[a]+e)]
-                C = np.array([ca[a], ca[b], cb[b], cb[a]])
-                if np.cross(q[1]-q[0], q[2]-q[0]) @ np.sum(N, 0) < 0:
-                    q, N, uv, C = q[::-1], N[::-1], uv[::-1], C[::-1]
-                M.quad(mat, *q, uv, C, N)
-        O = np.concatenate([out, np.zeros((n, 1))], -1)
-        Z = np.array([0, 0, 1.])
-        rib = np.where(np.arange(n) % 2 == 1, 1.05, .86)[:, None]
-        dry = np.array([1.0, .92, .74])
-        ci = [np.clip(self.tint*.88*rib, 0, 1), np.clip(self.tint*.92*rib, 0, 1), np.clip(self.tint*dry*1.05*rib, 0, 1)]
-        v = lambda z: z/TILE[LEAF]
-        o = np.linalg.norm(P, axis=1)/TILE[LEAF]+self.r       # outward from the stalk, as on the floor
-        strip(LEAF, inner[0], inner[1], o+v(0*h), o+v(inner[1][:, 2]-z0+.2), TILE[LEAF], ci[0], ci[1], unit(Z-O*.3), unit(Z*.5-O))
-        strip(LEAF, inner[1], inner[2], o+v(inner[1][:, 2]-z0+.2), o+v(h+.2), TILE[LEAF], ci[1], ci[2], unit(Z*.5-O), -O)
-        a, b = HORNS.v("lip", [.1, .6])
-        one = np.ones((n, 3))
-        strip(HORN, inner[2], outer[0], 0*h+a, 0*h+b, 3., one*.95, one*.9, unit(Z-O*.4), unit(Z+O*.4))
-        strip(UNDER, outer[0], outer[1], v(h), v(outer[1][:, 2]-z0), TILE[UNDER], one*rib*.62, one*rib*.52, O, unit(O-Z*.2))
-        strip(UNDER, outer[1], outer[2], v(outer[1][:, 2]-z0), v(0*h-.15), TILE[UNDER], one*rib*.52, one*.5, unit(O-Z*.2), unit(O*.6-Z))
+    @staticmethod
+    def sides(Q):
+        """Smooth normals of a closed band whose rows go on and whose columns go round against the clock: they look to the left of the way its rows go."""
+        dv = np.gradient(Q, axis=0)
+        w = np.concatenate([Q[:, -2:-1], Q, Q[:, 1:2]], 1)
+        du = w[:, 2:]-w[:, :-2]
+        return unit(np.cross(dv, du))
 
     def steps(self, M, down, half, lo, hi, gap=.62):
         """Treads across a way that climbs the leaf: split logs, the flat side level and up, each let into the skin and held by two pegs. down is where the way goes down, degrees."""
@@ -461,28 +554,70 @@ def curve(points, n):
     return CubicSpline(t, P, bc_type="natural")(q)
 
 
-def stalk(name, points, r=.40, n=15, crown=True, foot=True, wet=0., solids=True, kink=None, lid=None):
-    """points: from the mud to the under side of the leaf. The last is where the ribs begin. wet: the height the pool has stained."""
+def stem(M, P, rad, R, sides=16, col=None, lid=None, flutes=7, foot=0., crown=0.):
+    """A stalk's skin: seven soft flutes that wind round it as it grew, bands swollen by uneven amounts, a foot and a head that part into lobes. foot, crown: how far those lobes stand out."""
+    P = np.asarray(P, float)
+    T = unit(np.gradient(P, axis=0))
+    x = unit(np.cross(T[0], (0, 1., 0)))
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    A = np.linspace(0, math.tau, sides+1)
+    wind, p0, low = R.uniform(-.35, .35), R.uniform(0, 6.28), rand(str(R.random()))
+    Q = []
+    for i, (p, t, r) in enumerate(zip(P, T, rad)):
+        x = unit(x-t*(x @ t))
+        y = np.cross(t, x)
+        a = np.exp(-L[i]/.45)*foot
+        b = np.exp(-(L[-1]-L[i])/.30)*crown
+        k = 1+(.075+.5*a+.45*b)*np.cos(flutes*A+p0+wind*L[i])+(.03+.3*a)*np.cos(3*A+p0*2)+.012*np.cos(12*A+i)
+        Q.append(p+(np.outer(np.cos(A), x)+np.outer(np.sin(A), y))*(r*k)[:, None])
+    Q = np.array(Q)
+    if lid is not None:
+        over = np.clip((Q-lid[0]) @ lid[1], 0, None)
+        Q = Q-over[..., None]*lid[1]
+    col = np.ones((len(P), 3)) if col is None else np.asarray(col)
+    groove = 1-.34*np.clip(-np.cos(flutes*A+p0), 0, 1)
+    V = HORNS.v("skin", np.abs(((A/math.tau*2) % 2)-1))
+    u = L/3+low.random()
+    M.grid(HORN, Q, np.stack(np.broadcast_arrays(u[:, None], V[None]), -1), np.clip(col[:, None]*groove[None, :, None], 0, 1), True)
+    return Q
+
+
+def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
+    """points: from the mud to the under side of the leaf. The last is where the ribs begin. wet: the height the pool has stained. Its roots spread from its foot and go down into the mud."""
     M, R = mesh.Mesh(), rand("highwater stalk "+name)
     P = curve(points, n)
-    s = np.linspace(0, 1, n)
-    q = r*(1+.05*np.sin(s*23+R.random()*6)+.03*np.cos(np.arange(n)*math.pi))
-    L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum()
-    d = s*L
-    if foot:
-        q = q*(1+.75*np.exp(-d/.42))
-    if crown:
-        q = q*(1+.70*np.exp(-(L-d)/.26))
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    L = d[-1]
+    # rings close together where it spreads, further apart between
+    want = np.interp(np.linspace(0, 1, n), [0, .20, .84, 1.], [0, .13, .90, 1.])*L
+    P = np.array([np.interp(want, d, P[:, k]) for k in range(3)]).T
+    d = want
+    band = np.array([R.uniform(-1, 1) for _ in range(n)])
+    q = r*(1+.045*band*np.where(np.arange(n) % 2, 1, -1)+.05*np.sin(d*1.9+R.random()*6))
+    q = q*(1+1.15*np.exp(-d/.42)+.10*np.exp(-d/1.6))
+    q = q*(1+.95*np.exp(-(L-d)/.30)+.08*np.exp(-(L-d)/1.1))
     if kink is not None:       # where it folded it is pinched and has split pale
         k = np.linalg.norm(P-kink, axis=1)
-        q = q*(1-.28*np.exp(-(k/.45)**2))
-    c = np.array([1., .97, .92])*np.linspace(.92, 1., n)[:, None]*(1+.07*np.cos(np.arange(n)*math.pi))[:, None]
+        q = q*(1-.30*np.exp(-(k/.45)**2))
+    c = np.array([1., .97, .92])*np.linspace(.92, 1., n)[:, None]*(1+.08*band)[:, None]
     k = np.clip((wet+.5-P[:, 2])/.8, 0, 1)[:, None]
     c = np.clip(c*(1-k*np.array([.45, .38, .48])), 0, 1)
-    tube(M, P, q, col=c, seed=R.random()*9, lid=None if lid is None else (P[-1], np.asarray(lid, float)))
-    if solids:
-        A = np.arange(8)*math.pi/4
-        k = [0, *range(3, n-1, 3), n-1]
-        for a, b in zip(k, k[1:]):
-            M.hull([P[i]+np.array([math.cos(t), math.sin(t), 0])*q[i]*.95 for i in (a, b) for t in A])
+    stem(M, P, q, R, 18, c, None if lid is None else (P[-1], np.asarray(lid, float)), foot=.34, crown=.30)
+    g = P[0, 2]+.45 if ground is None else ground                   # the mud's own height at its foot
+    a0, m = R.uniform(0, 6.28), R.randrange(5, 8)
+    for i in range(m):
+        a = a0+math.tau*(i+R.uniform(-.28, .28))/m
+        e = np.array([math.cos(a), math.sin(a), 0])
+        s_ = np.array([-e[1], e[0], 0])*R.uniform(-.5, .5)
+        long = r*R.uniform(3.2, 5.6)
+        b = P[0]*(1, 1, 0)
+        high = R.uniform(.9, 1.5)*r                                 # it leaves the stalk's own side, wherever that leans
+        o = np.array([np.interp(g+high, P[:n//3, 2], P[:n//3, k]) for k in range(3)])
+        way = curve([o+e*r*.55, (o+e*r*1.25+s_*.10)*(1, 1, 0)+(0, 0, g+high*.62), b+e*r*2.3+s_*.30+(0, 0, g+r*.34), b+e*long*.62+s_*.7+(0, 0, g+r*.10), b+e*long+s_*1.5+(0, 0, g-.30)], 9)
+        w = r*R.uniform(.30, .44)*np.linspace(1., .22, 9)*np.array([.9+.2*R.random() for _ in range(9)])
+        stem(M, way, w, R, 7, np.clip(np.array([.72, .66, .58])*np.linspace(1., .62, 9)[:, None], 0, 1), flutes=3)
+    A = np.arange(8)*math.pi/4
+    k = [0, *range(4, n-2, 4), n-1]
+    for a, b in zip(k, k[1:]):
+        M.hull([P[i]+np.array([math.cos(t), math.sin(t), 0])*q[i]*.95 for i in (a, b) for t in A])
     return M
