@@ -1,0 +1,25 @@
+import sys,unittest
+from pathlib import Path
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'kits/core'))
+from fabric import Fabric
+import edging
+def slab(m,x0,x1,z,skirt=False):
+ def build(f):
+  f.face(m,[(x0,0,z),(x1,0,z),(x1,4,z),(x0,4,z)])
+  if skirt:
+   for a,b in ((0,2),(2,4)):f.face('basalt',[(x1,a,z),(x1,a,z-.377),(x1,b,z-.377),(x1,b,z)])
+ return build
+class Edging(unittest.TestCase):
+ def lay(self,**pieces):
+  lib={k:b for k,b in pieces.items()};out=[];n=edging.install(lib,lambda *a:out.append(a),[(k,0,0,0) for k in pieces]);return n,out,lib
+ def test_an_edge_over_a_lower_yard_is_dressed(self):
+  n,out,lib=self.lay(LaneE0N0=slab('wash',0,3,1.,True),YardE0N0=slab('setts',3,8,.8))
+  self.assertAlmostEqual(n,4,2);self.assertEqual(len(out),1)
+  f=Fabric(out[0][0],0);lib[out[0][0]](f);p=np.concatenate([q[0] for q in f.faces['patina']])+out[0][1:4]
+  self.assertLess(p[:,2].max(),1.03);self.assertLess(p[:,2].min(),.8);self.assertGreater(p[:,0].min(),2.7)
+  up=[np.cross(q[1]-q[0],q[2]-q[0])[2] for q,*_ in f.faces['patina'][::5]];self.assertGreater(min(up),0)
+ def test_level_ground_and_a_carriageway_are_left_alone(self):
+  self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),YardE0N0=slab('setts',3,8,.98))[1],[])
+  self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),LaneE1N0=slab('setts',3,8,.8))[1],[])
+if __name__=='__main__':unittest.main()

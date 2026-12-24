@@ -31,6 +31,8 @@ Finish every edge of a street before looking at it:
 3. Where a street passes along the head of a wall, carry its footway level to the back of the wall. Two footways that meet side by side at different heights need a wall between them, not a slope.
 4. Begin a climb after the fork. Both streets are level where they part.
 5. Where a paving outline turns, draw the footway from the outline itself. A triangle left inside the turn shows as a hollow.
+6. Where a footway ends over open ground 4.5 to 40 cm lower, with no wall between, lay edge stones: call `edging.install(lib,put,rows)` last, once every street and yard is placed. It finds those edges itself and leaves kerbs on a carriageway alone. Never leave the side of the paving bare: from the street it is a dark line.
+7. Build the outside with `KIT_PROFILE=game SURFACE_DETAIL=assembly` from the first day, and look at it in that setting. The full setting draws relief of a few millimetres that the normal map already shows, at five times the triangles ([cost](cost.md)). Rooms keep the setting they were built with.
 
 ## Verify and view
 

@@ -196,11 +196,14 @@ def fitted(name):
   except ValueError:_fail('road wing key')
   if name!='_'.join(map(str,('RoadWing',w,h,*flush))) or flush not in ([],[0]) or not (6<=w<=40 and 6<=h<=140):_fail('road wing key')
   def wing(f):
+   # The shoulder is a floor to whoever steps off the road onto it.
+   f.hit(0,0,-h*.05,w*.1,WING,h*.1)
    f.box('splash',0,0,-h*.05,w*.1,WING,h*.1,.02,True)
    f.box('patina',0,0,-.47,w*.1+.1,WING+.1,.16,.012)
    if flush:return
    f.box('splash',w*.05-.285,0,.072,.57,WING,.144,.01,True)
    f.box('patina',w*.05-.27,0,.219,.6,WING+.04,.15,.012)
+   f.hit(w*.05-.27,0,.147,.6,WING+.04,.294)
   return wing
  try:w,d,h=map(int,name.split('_')[1:])
  except ValueError:_fail('road pier key')

@@ -37,6 +37,12 @@ class TestWalked(unittest.TestCase):
         self.assertEqual(walked.report([yard(),dict(name='kerb',drawn=slope(10,10.5,0,.6))],SEED)[2],[])
         steps=np.concatenate([box(10+.3*i,0,-.3,10.3+.3*i,8,.17*(i+1)) for i in range(10)])
         self.assertEqual(walked.check([yard(),dict(name='stair',drawn=steps,solid=steps)],SEED),[])
+    def test_a_fine_bank_fails_and_the_knocked_edges_of_boards_do_not(self):
+        fine=np.concatenate([slope(10+.2*i,10.2+.2*i,.24*i,.24*i+.24,.2*j,.2*j+.2) for i in range(10) for j in range(40)])
+        self.assertEqual([r[0] for r in walked.report([yard(),dict(name='bank',drawn=fine)],SEED)[2]],['bank'])
+        ribs=np.concatenate([slope(10,12,0,2.4,.16*j,.16*j+.05) for j in range(50)]+[slope(10,10.05,0,.06)])
+        self.assertGreater(walked._up(ribs)[1].sum(),walked.BANK)
+        self.assertEqual(walked.report([yard(),dict(name='boards',drawn=ribs)],SEED)[2],[])
     def test_earth_behind_a_wall_is_no_bank(self):
         bank=dict(name='bank',drawn=slope(10,12,0,2.4)); wall=dict(name='wall',drawn=box(9.7,-1,-1,10,9,2.5)); lid=dict(name='street',drawn=level(9.7,-1,14,9,2.5))
         self.assertEqual(walked.report([yard(),bank,wall,lid],SEED)[2],[])

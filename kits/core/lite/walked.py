@@ -8,7 +8,7 @@
 1. What a person walks on is solid. The walk floods from the seeds over the drawn surfaces, up and down steps of .45,
    where 1.85 is clear overhead. Under each walked point some collision has its top within a skin (10 cm) of what is drawn.
 2. No bank where people walk. Drawn ground between a stair's pitch and a wall's (40 to 70 degrees), over 2.5 square metres
-   and a metre high, that rises from a walked point in plain sight is a wall or a stair that was never made.
+   a metre high and broader than a knocked edge, that rises from a walked point in plain sight is a wall or a stair that was never made.
 """
 import numpy as np
 from scipy.sparse import coo_matrix
@@ -16,7 +16,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 STEP, UP, HEAD, SKIN, OVER = .5, .45, 1.85, .1, .25      # metres; OVER: how far a solid may stand above what is drawn
-FEW, BANK, HIGH, NEAR, LEVEL = 8, 2.5, 1., 1.2, .64                 # points that make a piece walked; m2; m; m from the walk; up-turn of a floor
+FEW, BANK, HIGH, NEAR, LEVEL, BROAD = 8, 2.5, 1., 1.2, .64, .15                 # points that make a piece walked; m2; m; m from the walk; up-turn of a floor; m: narrower is a stone's or a board's knocked edge
 
 
 def boxes(hulls):
@@ -87,17 +87,23 @@ def seen(scene, T, P, tree):
     return out
 
 
+def _breadth(v, t):
+    """Twice the area over the rim: how broad the faces t (rows of three corner numbers) are, however many strips they lie in."""
+    e = np.sort(t[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1); e, n = np.unique(e, axis=0, return_counts=True); e = e[n == 1]
+    rim = np.linalg.norm(v[e[:, 0]]-v[e[:, 1]], axis=1).sum(); return 2*_up(v[t])[1].sum()/max(rim, 1e-9)
+
+
 def banks(drawn, P, scene=None):
     """Slopes that are neither stair nor wall, rise from the walk and are seen from it: [(square metres, middle)]."""
     up, a = _up(drawn); k = np.flatnonzero((up > np.cos(np.radians(70))) & (up < np.cos(np.radians(40))) & (a > 1e-4))
     if a[k].sum() < BANK or not len(P): return []
     if scene is not None: k = k[seen(scene, drawn[k], P, cKDTree(P))]
     if a[k].sum() < BANK: return []
-    g = np.unique(np.round(drawn[k].reshape(-1, 3), 2), axis=0, return_inverse=True)[1].ravel(); m = len(k); tree = cKDTree(P); out = []
+    at, g = np.unique(np.round(drawn[k].reshape(-1, 3), 2), axis=0, return_inverse=True); g = g.ravel(); m = len(k); tree = cKDTree(P); out = []
     c = connected_components(coo_matrix((np.ones(3*m), (np.repeat(np.arange(m), 3), m+g)), (m+g.max()+1,)*2), directed=False)[1][:m]; size = np.bincount(c, a[k])
     for i in np.flatnonzero(size > BANK):
         v = drawn[k][c == i].reshape(-1, 3); foot = v[v[:, 2] < v[:, 2].min()+.3]
-        if np.ptp(v[:, 2]) > HIGH and tree.query(foot)[0].min() < NEAR: out.append((float(size[i]), v.mean(0)))
+        if np.ptp(v[:, 2]) > HIGH and tree.query(foot)[0].min() < NEAR and _breadth(at, g.reshape(-1, 3)[c == i]) > BROAD: out.append((float(size[i]), v.mean(0)))
     return sorted(out, key=lambda r: -r[0])
 
 
