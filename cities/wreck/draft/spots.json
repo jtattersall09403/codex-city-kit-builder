@@ -1,0 +1,74 @@
+[
+ {
+  "id": "npc.mn07.drowned-captain",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   -10.55,
+   -0.412,
+   0.217
+  ],
+  "turn": 1.5708,
+  "for": "the captain, his back to the strongbox, looking down the hold"
+ },
+ {
+  "id": "thing.mn07.strongbox",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   -12.0,
+   -0.313,
+   0.203
+  ],
+  "turn": 1.5708,
+  "for": "the strongbox against her stern, its lid to the bow"
+ },
+ {
+  "id": "npc.mn07.crew-1",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   8.7,
+   -0.412,
+   0.217
+  ],
+  "turn": -1.5708,
+  "for": "walks between the foot of the stair and the bow; the cargo hides whoever comes down"
+ },
+ {
+  "id": "npc.mn07.crew-2",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   0.45,
+   1.717,
+   -0.082
+  ],
+  "turn": 1.5708,
+  "for": "stands in the wet on the low side"
+ },
+ {
+  "id": "npc.mn07.crew-3",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   -0.85,
+   -1.106,
+   0.315
+  ],
+  "turn": 1.5708,
+  "for": "the mate, in the high aisle"
+ },
+ {
+  "id": "npc.mn07.crew-4",
+  "need": "mn07",
+  "kind": "stand",
+  "metres": [
+   -7.35,
+   1.766,
+   -0.089
+  ],
+  "turn": 0.0,
+  "for": "just inside the after hold, turned to her side"
+ }
+]

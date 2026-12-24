@@ -1,0 +1,74 @@
+{
+ "ARGWreHullAft": {
+  "model": "Argonia\\Wreck\\ARGWreHullAft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1063,
+   -315,
+   -54,
+   161,
+   391,
+   532
+  ]
+ },
+ "ARGWreHullFore": {
+  "model": "Argonia\\Wreck\\ARGWreHullFore.nif",
+  "sig": "STAT",
+  "obnd": [
+   -91,
+   -323,
+   -54,
+   1111,
+   362,
+   541
+  ]
+ },
+ "ARGWreDecks": {
+  "model": "Argonia\\Wreck\\ARGWreDecks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -966,
+   -237,
+   347,
+   924,
+   346,
+   588
+  ]
+ },
+ "ARGWreRig": {
+  "model": "Argonia\\Wreck\\ARGWreRig.nif",
+  "sig": "STAT",
+  "obnd": [
+   -262,
+   -232,
+   208,
+   1332,
+   483,
+   1110
+  ]
+ },
+ "ARGWreSkin": {
+  "model": "Argonia\\Wreck\\ARGWreSkin.nif",
+  "sig": "STAT",
+  "obnd": [
+   -952,
+   -298,
+   20,
+   937,
+   368,
+   516
+  ]
+ },
+ "ARGWrePort": {
+  "model": "Argonia\\Wreck\\ARGWrePort.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -5,
+   -4,
+   0,
+   105,
+   22,
+   132
+  ]
+ }
+}
