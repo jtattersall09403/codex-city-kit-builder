@@ -34,7 +34,7 @@ def main():
     state = json.loads((HERE/'progress/state.json').read_text()); every = '--all' in sys.argv
     todo = [(w, k) for w in register.load() for k in WORDS if every or state.get(w, {}).get(k, [0])[0] >= 90]
     with Pool(4) as p: R = p.map(one, todo, 6)
-    cost = nif.write([r[1] for r in R], 'Argonia', LOOKS); d = HERE/'draft'; B = {}
+    cost = nif.write([r[1] for r in R], FOLDER, LOOKS); d = HERE/'draft'; B = {}
     for n, r, row in R:
         lo, hi = np.asarray(row_bounds(r['parts'])); B[n] = dict(model=rf'{FOLDER}\{n}.nif', sig='STAT', obnd=[*(math.floor(v*70) for v in lo), *(math.ceil(v*70) for v in hi)])
     (d/'bases.json').write_text(json.dumps(B, indent=1)+'\n')
