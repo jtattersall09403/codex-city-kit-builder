@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the washers",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -3.207,
-    -1.827,
-    0.0,
-    3.089
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   }
  ],
  "left_free": [
@@ -30,6 +23,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }
