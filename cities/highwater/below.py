@@ -18,8 +18,8 @@ VIEWS = dict(foot=((-31.5, 0., 2.2), (-3., 3., 1.4), 24), far=((25.5, -4.6, 1.),
 # x, y, z, power, colour, radius of the lamp: written to the room as its lights
 LIGHTS = [dict(id="window", at=(R[0]+afloat.LAMP[0], R[1]+afloat.LAMP[1], afloat.LAMP[2]), watts=95., colour=(1., .60, .28), radius=11., strength=1.5, shadow=True, fixture="the lantern in the window"),
           dict(id="stove", at=(R[0]+2.7, R[1]-1.05, 1.05), watts=22., colour=(1., .45, .20), radius=4., strength=1.0, shadow=False, fixture="the stove's fire"),
-          *[dict(id=f"weed-{i+1}", at=(x, y, round(float(cave.bed(x, y))+1.1, 2)), watts=15.*(n/8), colour=(.16, .85, .80), radius=5.5, strength=.9, shadow=False, fixture="weed that lights itself, on the bottom") for i, (x, y, n) in enumerate(cave.WEED)],
-          *[dict(id=f"stalk-{n}", at=tuple(round(float(v), 2) for v in (*cave.day(n, 9.6), 9.6)), watts=420., colour=(.78, .92, .90), radius=13., strength=1.3, shadow=True, fixture=f"the day that comes in round the stalk of leaf {n}") for n in cave.STALKS],
+          *[dict(id=f"weed-{i+1}", at=(x, y, round(float(cave.bed(x, y))+1.1, 2)), watts=15.*(n/8), colour=(.16, .85, .80), radius=4.5, strength=.9, shadow=False, fixture="weed that lights itself, on the bottom") for i, (x, y, n) in enumerate(cave.WEED)],
+          *[dict(id=f"stalk-{n}", at=tuple(round(float(v), 2) for v in (*cave.day(n, 9.6), 9.6)), watts=420., colour=(.78, .92, .90), radius=11., strength=1.3, shadow=True, fixture=f"the day that comes in round the stalk of leaf {n}") for n in cave.STALKS],
           dict(id="day", at=(-38., 4.6, 6.6), watts=130., colour=(.72, .86, .80), radius=9., strength=1.0, shadow=False, fixture="what is left of the day, down the throat")]
 
 

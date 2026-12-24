@@ -6,7 +6,7 @@
  "about": "Where the lake went. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "water": 0.0,
- "water_says": "one level water at z 0, black and quite calm, 4 m deep; the beach stands .5 over it",
+ "water_says": "one level water at z 0, dark and quite calm, clear enough to see the bottom near the beach and round the weed, 4 m deep; the beach stands .5 over it",
  "ambient": {
   "up": [
    0.07,
@@ -22,6 +22,17 @@
    0.048,
    0.067,
    0.075
+  ]
+ },
+ "fog": {
+  "says": "a thin pale steam, more of it far off: the back wall is a shade paler than the near rock",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.45,
+  "colour": [
+   0.35,
+   0.45,
+   0.47
   ]
  },
  "built": {
@@ -66,10 +77,10 @@
  ],
  "operator": "Sinks-Slowly",
  "arrival": [
-  -41.287,
-  6.046,
-  6.927,
-  -3.5605
+  -40.101,
+  7.141,
+  7.342,
+  -4.6879
  ],
  "doors": [
   {
@@ -79,16 +90,16 @@
    "leaves": 0,
    "partner": "highwater/hole",
    "position": [
-    -38.6,
+    -38.62,
     7.452,
     7.75,
-    -1.5001
+    -4.6879
    ],
    "arrival": [
-    -41.287,
-    6.046,
-    6.927,
-    -3.5605
+    -40.101,
+    7.141,
+    7.342,
+    -4.6879
    ],
    "clear": [
     2.2,
@@ -260,8 +271,8 @@
   ],
   "far": [
    [
-    30,
-    -9.0,
+    25.5,
+    -4.6,
     1.0
    ],
    [
@@ -707,6 +718,240 @@
    ],
    "turn": 0.0,
    "for": "her bed"
+  },
+  {
+   "id": "day.4",
+   "kind": "effect",
+   "at": [
+    -21.692,
+    10.239,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 4, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.3",
+   "kind": "effect",
+   "at": [
+    -10.431,
+    14.308,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 3, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.2",
+   "kind": "effect",
+   "at": [
+    1.847,
+    11.719,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 2, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.1",
+   "kind": "effect",
+   "at": [
+    16.396,
+    13.346,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 1, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.5",
+   "kind": "effect",
+   "at": [
+    -19.42,
+    -11.515,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 5, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.6",
+   "kind": "effect",
+   "at": [
+    -8.143,
+    -13.916,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 6, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.7",
+   "kind": "effect",
+   "at": [
+    6.496,
+    -10.193,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 7, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.8",
+   "kind": "effect",
+   "at": [
+    18.07,
+    -8.425,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 8, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.9",
+   "kind": "effect",
+   "at": [
+    27.174,
+    2.293,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 9, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "weed-1",
+   "kind": "effect",
+   "at": [
+    -23.2,
+    -3.4,
+    -1.14
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-2",
+   "kind": "effect",
+   "at": [
+    -13.6,
+    1.4,
+    -3.98
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-3",
+   "kind": "effect",
+   "at": [
+    -3.4,
+    -4.6,
+    -3.96
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-4",
+   "kind": "effect",
+   "at": [
+    5.4,
+    -3.6,
+    -4.16
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-5",
+   "kind": "effect",
+   "at": [
+    8.8,
+    0.6,
+    -4.05
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-6",
+   "kind": "effect",
+   "at": [
+    14.6,
+    5.2,
+    -4.24
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-7",
+   "kind": "effect",
+   "at": [
+    -12.2,
+    -8.4,
+    -3.98
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-8",
+   "kind": "effect",
+   "at": [
+    -18.6,
+    7.6,
+    -3.5
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-9",
+   "kind": "effect",
+   "at": [
+    20.4,
+    -1.2,
+    -4.11
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
   }
  ],
  "held": [
@@ -797,57 +1042,327 @@
  "lights": [
   {
    "kind": "glow",
-   "id": "leaves-w",
+   "id": "weed-1",
    "at": [
-    -17.5,
-    3.4,
-    -0.55
+    -23.2,
+    -3.4,
+    -0.04
    ],
-   "radius": 9.0,
-   "strength": 0.8,
+   "radius": 4.5,
+   "strength": 0.9,
    "colour": [
-    0.95,
-    0.22,
-    0.12
+    0.16,
+    0.85,
+    0.8
    ],
    "shadow": false,
-   "fixture": "the young leaves, faintly lit from beneath"
+   "fixture": "weed that lights itself, on the bottom"
   },
   {
    "kind": "glow",
-   "id": "leaves-e",
+   "id": "weed-2",
    "at": [
-    11.5,
-    1.5,
-    -0.55
+    -13.6,
+    1.4,
+    -2.88
    ],
-   "radius": 10.0,
-   "strength": 0.8,
+   "radius": 4.5,
+   "strength": 0.9,
    "colour": [
-    0.95,
-    0.22,
-    0.12
+    0.16,
+    0.85,
+    0.8
    ],
    "shadow": false,
-   "fixture": "the young leaves, faintly lit from beneath"
+   "fixture": "weed that lights itself, on the bottom"
   },
   {
    "kind": "glow",
-   "id": "leaves-s",
+   "id": "weed-3",
    "at": [
-    -8.5,
-    -5.5,
-    -0.55
+    -3.4,
+    -4.6,
+    -2.86
    ],
-   "radius": 8.0,
-   "strength": 0.7,
+   "radius": 4.5,
+   "strength": 0.9,
    "colour": [
-    0.95,
-    0.22,
-    0.12
+    0.16,
+    0.85,
+    0.8
    ],
    "shadow": false,
-   "fixture": "the young leaves, faintly lit from beneath"
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-4",
+   "at": [
+    5.4,
+    -3.6,
+    -3.06
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-5",
+   "at": [
+    8.8,
+    0.6,
+    -2.95
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-6",
+   "at": [
+    14.6,
+    5.2,
+    -3.14
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-7",
+   "at": [
+    -12.2,
+    -8.4,
+    -2.88
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-8",
+   "at": [
+    -18.6,
+    7.6,
+    -2.4
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-9",
+   "at": [
+    20.4,
+    -1.2,
+    -3.01
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-4",
+   "at": [
+    -21.84,
+    9.28,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 4"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-3",
+   "at": [
+    -11.2,
+    13.43,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 3"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-2",
+   "at": [
+    1.3,
+    11.17,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 2"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-1",
+   "at": [
+    16.21,
+    13.44,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 1"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-5",
+   "at": [
+    -19.1,
+    -11.19,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 5"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-6",
+   "at": [
+    -7.81,
+    -14.06,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 6"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-7",
+   "at": [
+    6.84,
+    -11.37,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 7"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-8",
+   "at": [
+    18.05,
+    -8.2,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 8"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-9",
+   "at": [
+    27.53,
+    3.18,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 9"
   },
   {
    "kind": "glow",
@@ -893,16 +1408,16 @@
    "section": "highwater/Cavern"
   },
   {
-   "id": "highwater/e3ed0d3e2b2015d7",
+   "id": "highwater/23e7d0d52e980671",
    "mesh": "ARGHigCaveDark",
    "type": "DOOR",
    "slot": "highwater/cavern/throat",
    "position": [
-    0.0,
-    0.0,
-    0.0
+    -2703.4,
+    521.606,
+    542.5
    ],
-   "yaw": -0.0,
+   "yaw": 4.68787,
    "scale": 1.0,
    "section": "highwater/Cavern"
   },
@@ -923,6 +1438,34 @@
   {
    "id": "highwater/10ee271a288698ae",
    "mesh": "ARGHigCaveStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/b43e1891e6a8bebb",
+   "mesh": "ARGHigCaveDrops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/49f3dd01588f0e1f",
+   "mesh": "ARGHigCaveWeed",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1020,10 +1563,10 @@
   }
  ],
  "cost": {
-  "triangles": 94404,
-  "draws": 18,
-  "placed": 10,
-  "models": 10,
-  "solids": 3853
+  "triangles": 112279,
+  "draws": 23,
+  "placed": 12,
+  "models": 12,
+  "solids": 3847
  }
 }

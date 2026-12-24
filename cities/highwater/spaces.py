@@ -321,12 +321,16 @@ def cavern():
     ok = lambda q: [round(float(v), 3) for v in q]
     fires_ = [dict(id="window", kind="lantern", at=ok(h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.30)), light=True, shadow=True, fixture="held: the hanging lantern"),
               dict(id="stove", kind="shut", at=ok(h(2.93, .55, .35)), width=.4, light=True, light_at=ok(h(2.30, .55, .7)), fixture="held: the wood burner")]
-    glow = [dict(kind="glow", id=q["id"], at=list(q["at"]), radius=q["radius"], strength=q["strength"], colour=list(q["colour"]), shadow=False, fixture=q["fixture"]) for q in below.LIGHTS if q["id"].startswith("leaves") or q["id"] == "day"]
+    glow = [dict(kind="glow", id=q["id"], at=ok(q["at"]), radius=q["radius"], strength=q["strength"], colour=list(q["colour"]), shadow=False, fixture=q["fixture"]) for q in below.LIGHTS if q["id"].startswith(("stalk", "weed")) or q["id"] == "day"]
+    for n in cave.STALKS:           # the shaft of day and the drip are the game's own effects: where each hangs, how wide and how long
+        x, y = cave.day(n)
+        spots.append(dict(id=f"day.{n}", kind="effect", at=ok((x, y, 11.6)), turn=0., wide=2.6, down=11.6, **{"for": f"a pale shaft of daylight beside the stalk of leaf {n}, from the opening in the roof to the water, and slow drips in it"}))
+    spots += [dict(id=q["id"], kind="effect", at=ok((*q["at"][:2], q["at"][2]-1.1)), turn=0., wide=1.6, down=0., **{"for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"}) for q in below.LIGHTS if q["id"].startswith("weed")]
     dq = [*ok(top), round(face, 4)]
     room = dict(
         shell="Cavern", slot="highwater/cavern", title="Under Highwater", turn=0, about="Where the lake went. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
-        turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", water=0., water_says="one level water at z 0, black and quite calm, 4 m deep; the beach stands .5 over it",
-        ambient={k: list(v) for k, v in below.AMBIENT.items()}, built={"for": "nobody", "by": "water", "holder": SINKS, "sleeps": 1},
+        turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", water=0., water_says="one level water at z 0, dark and quite calm, clear enough to see the bottom near the beach and round the weed, 4 m deep; the beach stands .5 over it",
+        ambient={k: list(v) for k, v in below.AMBIENT.items()}, fog=dict(says="a thin pale steam, more of it far off: the back wall is a shade paler than the near rock", near=8., far=70., most=.45, colour=[.35, .45, .47]), built={"for": "nobody", "by": "water", "holder": SINKS, "sleeps": 1},
         gives=dict(who=SINKS, before="the hole in the bank", use="home on the water", open="always", lock="none", gives=[dict(kind="knowledge", what="Sinks-Slowly at her rail", new=False, at=["rail"]), dict(kind="treasure", what="the strongbox on the bottom", new=False, at=["strongbox"])], why="docs/briefs/highwater.md, where the lake went", made=""),
         lives=[dict(who=SINKS, use="berth", at="berth")], operator=SINKS, arrival=[*ok(arr), round(face, 4)],
         doors=[dict(slot=door, base="ARGHigCaveDark", kind="entry", leaves=0, partner="highwater/hole", position=dq, arrival=[*ok(arr), round(face, 4)], clear=[2.2, 2.3], says="out to Highwater")],

@@ -714,12 +714,12 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
     c = np.clip(c*np.where(P[:, 2:] < STOOD, .70, 1.)*(1+.55*ring), 0, 1)          # where the lake stood for a year on its way down: paler lines, darker under them
     stem(M, P, q, R, 18, c, None if lid is None else (P[-1], np.asarray(lid, float)), foot=.34, crown=.30)
     g = P[0, 2]+.45 if ground is None else ground                   # the mud's own height at its foot
-    a0, m = R.uniform(0, 6.28), R.randrange(5, 8)
+    a0, m = R.uniform(0, 6.28), R.randrange(8, 11)
     for i in range(m):
         a = a0+math.tau*(i+R.uniform(-.28, .28))/m
         e = np.array([math.cos(a), math.sin(a), 0])
         s_ = np.array([-e[1], e[0], 0])*R.uniform(-.5, .5)
-        long = r*R.uniform(3.2, 5.6)
+        long = r*R.uniform(3.0, 6.6)
         b = P[0]*(1, 1, 0)
         high = R.uniform(.9, 1.5)*r                                 # it leaves the stalk's own side, wherever that leans
         o = np.array([np.interp(g+high, P[:n//3, 2], P[:n//3, k]) for k in range(3)])

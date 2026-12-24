@@ -116,7 +116,7 @@ def boat(near):
 
 def whole_flower():
     """The same petals, thin and coarse."""
-    M, own, thread, solids = mesh.Mesh(), flower.petal, flower.thread, flower.solids
+    M, own, thread, solids, mend = mesh.Mesh(), flower.petal, flower.thread, flower.solids, flower.mend
 
     def petal(_, a, spine, half, R, **k):
         P = own(mesh.Mesh(), a, spine, half, R, **k)
@@ -128,10 +128,10 @@ def whole_flower():
         UV = np.array([[(x0+.02+(x1-x0-.04)*q/c, .01+.98*p/r) for q in j] for p in i])
         two(M, mat, P[np.ix_(i, j)], UV, lambda p: np.array([p[0], p[1], .5]))
     try:
-        flower.petal, flower.thread, flower.solids = petal, lambda *a, **k: None, lambda *a: None
+        flower.petal, flower.thread, flower.solids, flower.mend = petal, lambda *a, **k: None, lambda *a: None, lambda *a: None
         flower.shell()
     finally:
-        flower.petal, flower.thread, flower.solids = own, thread, solids
+        flower.petal, flower.thread, flower.solids, flower.mend = own, thread, solids, mend
     return M
 
 

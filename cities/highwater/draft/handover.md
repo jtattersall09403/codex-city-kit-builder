@@ -23,23 +23,26 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 | Thing | Count |
 |---|---|
 | Placements outside | 39, each model once |
-| Models | 48, and 17 far models |
-| Own sheets | 6, at 2048: leaf, under side, horn, petal, moss, rock |
+| Models | 51, and 17 far models |
+| Own sheets | 11, at 2048: two of the leaf's top, its rim, its under side, horn, the petal's inside and outside, moss, rock, flowstone, shingle |
 | Shared sheets | `TsoIn_timber` (Tsonac's), `YsaFibre` (Ysan's) |
 | Doors | one pair, `highwater/hole` and `highwater/cavern/throat`: a dark passage, no leaf |
 | Rooms | 1: `rooms/Cavern`, with the house in it |
 | Outdoor spaces | 7: Flower, FirstLeaf, RampFoot, BoatLeaf, NetLeaf, ReedLeaf, HoleMouth |
-| Spots | 23 |
+| Spots | 41, of them 18 for the game's own effects in the cavern (shafts of day with drips, glow round the weed) |
 
 ## Cost
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 87,073 in 77 draws | 90,000 in 200 |
-| The flower | 5,548 | 6,000 |
-| The floating house | 5,974 | 6,000 |
-| The cavern without the house | 11,794 | 12,000 |
-| The far models, all of them | 4,316 | a seventh of the near ones |
+| Outside | 243,385 in 115 draws, 67 once joined | 250,000 |
+| Its heaviest view | 221,774 in 60 draws once joined | |
+| The flower | 26,850 | 40,000, `big` |
+| A leaf | 17,100 to 17,800 | 40,000, `big` |
+| The floating house | 15,618 | 40,000, `big` |
+| The cavern with the house | 112,279 in 23 draws | 125,000, its own bound |
+| The cavern's walls | 38,790 | 40,000, `big` |
+| The far models, all of them | 4,376 | a seventh of the near ones |
 | Lights reaching one spot | 3 at most | 6 |
 
 ## What the intake has to do
@@ -50,7 +53,8 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 - **`LAND.npz`** wears the ground down at 190 corners round the hole, the gutting stone and the basket's stake, and nowhere else.
 - **The five rain ponds** are rows of `water.json`: flat water 5 centimetres over the leaf's hollow.
 - **`plants.json` is empty on purpose.** Reed and grass on open ground are the game side's.
-- **Light in the cavern** is in `room.json`: `ambient`, `lights` and `fires`. The leaves' glow is dim lights without shadow.
+- **Light in the cavern** is in `room.json`: `ambient`, `lights` and `fires`. None casts a shadow but the window's lamp. `fog` says the steam. `spots` of kind `effect` say where a shaft of day, its drip or a glow hangs. The weed itself is ours, `ARGHigCaveWeed`.
+- **The two darks** stand about the foot of their opening and look out along +y; `interactions.json` has their place, turn and arrival.
 
 ## What differs from the brief's proposal
 

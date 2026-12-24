@@ -173,6 +173,12 @@ def shell():
             sac = leaf.curve([p0+side*s*.012, p0+e*.05+side*s*.036+f*long*.25, p0+e*.04+side*s*.046+f*long*.65-Z*.02, p0+side*s*.020+f*long-Z*.07], 8)
             thread(M, sac, [.016, .036, .044, .046, .044, .038, .026, .008], R, 6, 1., [np.array([1.0, .74, .36])*k for k in np.linspace(.62, 1.02, 8)])
     solids(M, g, step, n)
+    mend(M, P, R)
+    M.pegs = pegs
+    return M
+
+
+def mend(M, P, R):
     # where a petal has torn somebody has sewn it: a slack seam from the lip inward, stitches across it, a longer end left hanging
     for i, t0, t1, v0, v1, n_ in ((0, .58, .36, .78, .12, 9), (0, .30, .22, -.72, -.20, 6), (6, .42, .60, -.80, -.10, 9), (6, .24, .30, .70, .25, 6), (1, .50, .42, .8, .3, 7), (3, .46, .56, -.75, -.1, 8), (4, .34, .44, .72, .2, 7), (5, .62, .48, .7, .1, 7)):
         sew(M, P[i], t0, t1, v0, v1, n_, R)
@@ -181,8 +187,6 @@ def shell():
     craft.rope(M, craft.sag(a, b, .10, 6), .016, ROPE, sides=4)
     for p in (a, b):
         craft.lashing(M, p, unit(b-a), .06, .10, 3, .014, ROPE)
-    M.pegs = pegs
-    return M
 
 
 def sew(M, G, t0, t1, v0, v1, n, R):
