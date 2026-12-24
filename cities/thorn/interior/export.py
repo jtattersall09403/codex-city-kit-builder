@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2]/'kits/core')]
 import numpy as np
-import build, furnishing, furniture, goods, own, palette, people, programme, room_solids
+import build, furnishing, furniture, goods, own, palette, people, programme, room_solids, uses as uses_
 from lite import nif, dds
 
 ROOT = HERE.parents[2]; OUT = ROOT/'work/Thorn/Interiors'; ROOMS = HERE.parent/'rooms'; SPACE = 'Thorn'; PRE = 'ARGThoIn'
@@ -74,7 +74,7 @@ def job(k):
     c = build.make(build.layout.cells()[k]); models = []; prints = {}; used = {q['piece'] for q in c.refs}
     for p in sorted(used):
         m = c.pieces[p]; g = m.merged(); sig = hashlib.sha1(b''.join(np.round(g[a][0], 3).tobytes()+np.round(g[a][2], 2).tobytes() for a in sorted(g))).hexdigest()[:12]; prints[p] = sig; models.append(dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{name(p)}.nif'), name=name(p), parts=g, boxes=m.boxes, hulls=getattr(m, 'hulls', [])))
-    rec = record(c); folder = OUT/k; (folder/'survey').mkdir(parents=True, exist_ok=True); (folder/'Review').mkdir(exist_ok=True)
+    rec = uses_.put(record(c), k); folder = OUT/k; (folder/'survey').mkdir(parents=True, exist_ok=True); (folder/'Review').mkdir(exist_ok=True)
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     F = {q['name']: nif.pack(q, f'Argonia\\{SPACE}', LOOKS) for q in models}
     P = [dict(mesh=name(q['piece']), type=q['kind'], slot=q.get('slot'), position=[round(v*70, 3) for v in q['at']], yaw=turn(q['yaw']), scale=q['scale'], section=k) for q in c.refs]

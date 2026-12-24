@@ -16,6 +16,8 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `python furnishing.py` | furnishes the rooms again from their records, only those whose code or room changed | about 4 min |
 | `python furniture.py` | measures our own furniture again; `--show out.jpg "dres bed" loom` draws the pieces named | 5 s |
 | `python leaks.py` | fires rays from inside each room and finds where the game would draw nothing | 30 s |
+| `python uses.py` | what every building gives the player, whose it is and whether its door is open by day: the one table (`USES`), written to `../USES.md` and into each room's record as `gives` and `purpose` | 2 s |
+| `python beds.py` | measures by rays that every fire lies on its bed and inside the rim | 1 min |
 | `python backs.py` | finds every face that shows somebody standing in a room, or round a piece of furniture, its back, which the game does not draw | 2 min |
 | `python checks.py` | holds each room to `docs/rooms-for-furnishing.md` | 30 s |
 | `python walk.py` | walks every room in its own collision, from each door to every point | 15 s |

@@ -86,6 +86,13 @@ class ThornInterior(unittest.TestCase):
         import backs
         self.assertEqual(backs.pieces(), 0); self.assertEqual(backs.rooms(['OldKeepReturn1.1', 'NineReturn1.1', 'ThornPalace']), 0)
 
+    def test_every_interior_gives_the_player_something(self):
+        """The owner's order of 24 December: a home is about a fifth of a city, most doors open by day, and nothing is there to be looked at only."""
+        sys.path.insert(0, str(S/'interior')); import uses
+        s = uses.shares(); self.assertEqual(s['nothing'], []); self.assertEqual(set(uses.USES), set(ROOMS)); self.assertLess(s['homes'], s['buildings']/4); self.assertGreater(s['open'], .55*s['buildings'])
+        for k, r in ROOMS.items(): self.assertEqual(r['gives'], uses.record(k)['gives'], k); self.assertTrue(r['purpose']['use'] and all(g['kind'] and g['detail'] for g in r['gives']), k)
+        self.assertEqual((S/'USES.md').read_text(), uses.page())
+
     def test_every_fire_is_written(self):
         sys.path.insert(0, str(S.parents[1]/'kits/core')); from lite import fire
         self.assertEqual([(k, b) for k, b in fire.export(S/'draft') if k != 'outside' and b], [])

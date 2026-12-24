@@ -886,7 +886,7 @@ def build(name):
     m = Mesh(); PIECES[name]['make'](m); level(name, m); lo, hi = m.bounds(); assert lo[2] > -.02, (name, lo)
     def dim(P, N):                              # shade where light seldom comes: undersides, and close to the floor
         z = P[:, 2]-lo[2]; return (1-.42*np.clip(-N[:, 2], 0, 1))*(1-.22*np.exp(-z/.10)*(PIECES[name]['kind'] not in ('hung', 'rug')))
-    m.shade(dim); T, _ = backs.stock(m); E = backs.furniture_eyes(T, PIECES[name]['kind']); return backs.bare(backs.right(m, E), E)
+    m.shade(dim); T, _ = backs.stock(m); E = backs.furniture_eyes(T, PIECES[name]['kind']); return backs.close(backs.bare(backs.right(m, E), E), lambda T: backs.furniture_eyes(T, PIECES[name]['kind']))
 
 
 def outline(P, tol=.006):
