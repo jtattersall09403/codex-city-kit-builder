@@ -2,7 +2,7 @@
 import sys
 from multiprocessing import Pool
 import numpy as np
-import register
+import shapes as register
 from make import WORDS
 
 

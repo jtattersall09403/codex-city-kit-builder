@@ -3,7 +3,7 @@ import math
 import numpy as np
 from lite import craft
 from make import chance, Z
-from register import shape
+from shapes import shape
 from pieces.houses import cask, washing
 from pieces.narrow import crate
 from pieces.shelves import run, shells

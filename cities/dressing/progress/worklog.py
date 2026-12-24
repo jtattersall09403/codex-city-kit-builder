@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import register                                                   # noqa: E402
+import shapes as register                                                   # noqa: E402
 from make import WORDS                                            # noqa: E402
 
 S = HERE/'state.json'; state = json.loads(S.read_text()) if S.exists() else {}; a = sys.argv[1:]; head = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()

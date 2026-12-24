@@ -2,7 +2,7 @@
 import math
 import numpy as np
 from make import chance
-from register import shape
+from shapes import shape
 
 
 def pegrail(k, W, z, h=.09, pegs=4, L=.07, t=.022, inset=.09, board=None):

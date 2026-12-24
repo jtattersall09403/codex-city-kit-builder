@@ -11,7 +11,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import props                                                      # noqa: E402
-import register                                                   # noqa: E402
+import shapes as register                                                   # noqa: E402
 from make import K, Z                                             # noqa: E402
 
 T = math.pi/2; UP = dict(n=0., w=T, e=-T, s=math.pi)

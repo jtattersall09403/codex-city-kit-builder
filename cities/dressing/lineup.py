@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import numpy as np
 import look
-import register
+import shapes as register
 from make import WORDS, Mesh
 
 ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('word', nargs='*'); ap.add_argument('--part', default='0/1'); ap.add_argument('--px', type=int, default=1200); ap.add_argument('--spp', type=int, default=14); ap.add_argument('--missing', action='store_true'); ap.add_argument('--out', default=str(look.HERE/'draft/pictures/pieces')); a = ap.parse_args()

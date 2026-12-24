@@ -2,7 +2,7 @@
 import math
 import numpy as np
 from make import chance
-from register import shape
+from shapes import shape
 from pieces.common import case, door, drawer, legs
 from pieces.sets import pegrail
 from pieces.shelves import shells

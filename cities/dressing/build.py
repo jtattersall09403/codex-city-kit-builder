@@ -8,7 +8,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 import paint
-import register
+import shapes as register
 from make import WORDS
 from lite import dds, nif
 

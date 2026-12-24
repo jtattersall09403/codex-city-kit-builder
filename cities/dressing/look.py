@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import paint                                                      # noqa: E402
 from make import WORDS, Mesh                                      # noqa: E402
-import register                                                   # noqa: E402
+import shapes as register                                                   # noqa: E402
 from lite.inside import Inside                                    # noqa: E402
 
 PLAIN = dict(base=(196, 182, 158), flaked=0., fallen=0., cracks=.15, mends=.01, depth=.6)

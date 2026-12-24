@@ -1,7 +1,7 @@
 """Shelves that stand in runs, and the narrow one on a wall."""
 import numpy as np
 from lite import craft
-from register import shape
+from shapes import shape
 
 ANY = 'any home, shop or workshop'
 

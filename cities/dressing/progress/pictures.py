@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]; P = ROOT/'cities/dressing/draft/pictures'; sys.path.insert(0, str(ROOT/'cities/dressing'))
-import register
+import shapes as register
 KINDS = {'shop': 'general store', 'bookshop': 'books and learning', 'boatshop': 'store or works', 'herbalist': 'apothecary', 'tavern': 'inn', 'shrine': 'temple', 'home': 'home'}
 have = {r['picture'] for r in json.loads((P.parent/'seen.json').read_text())} if (P.parent/'seen.json').is_file() else set(); T = register.load(); n = 0
 for w, t in T.items():
