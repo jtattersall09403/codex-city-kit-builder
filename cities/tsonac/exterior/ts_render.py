@@ -76,6 +76,9 @@ def material(name, group):
     if g.exists() and not clay:
         t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(g))
         L.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6 if dusk else 1.1
+    if name not in ('vine', 'hide', 'leaf', 'blade', 'bark', 'plain', 'land'):          # a face is drawn from its front alone, as the game draws it
+        o = N['Material Output'].inputs[0]; mx = N.new('ShaderNodeMixShader'); ge = N.new('ShaderNodeNewGeometry'); L.new(ge.outputs['Backfacing'], mx.inputs[0])
+        L.new(o.links[0].from_socket, mx.inputs[1]); L.new(N.new('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o)
     return mat
 
 
@@ -89,6 +92,8 @@ for key in data.files:
     if clay and group == 'nature' and name in ('leaf', 'blade'):
         continue
     n = len(a)
+    if name not in ('leaf', 'blade', 'land', 'bark'):          # a sheet doubled back to back: a ray that passes the one would miss the other, lying in the same place, so each stands a millimetre proud
+        a = a.copy(); nn = np.cross(a[:, 1, :3] - a[:, 0, :3], a[:, 2, :3] - a[:, 0, :3]); a[..., :3] += .001 * (nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12))[:, None]
     f = a.reshape(-1, 11)
     me = bpy.data.meshes.new(key)
     me.vertices.add(3 * n); me.loops.add(3 * n); me.polygons.add(n)

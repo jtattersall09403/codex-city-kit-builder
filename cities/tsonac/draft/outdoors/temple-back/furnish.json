@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd864426ae8b49eed453a4",
+ "from": "b1f6de0a1ec6c0206db35d161de08630",
  "space": "temple-back",
  "faults": 0,
  "in_refs": [
@@ -26,8 +26,8 @@
    "must": true,
    "why": "carving taken down from the Xanmeer to be recut",
    "pose": [
-    -4.57,
-    -14.82,
+    -4.01,
+    -15.38,
     -0.0,
     0.0
    ],
@@ -43,7 +43,7 @@
    "owner": "the masons",
    "why": "new stone for the terrace above",
    "pose": [
-    -8.87,
+    -8.57,
     -14.82,
     -0.0,
     0.0
@@ -80,7 +80,7 @@
    "owner": "the masons",
    "why": "what came off",
    "pose": [
-    -7.151,
+    -6.851,
     -14.82,
     -0.0,
     0.0
@@ -225,7 +225,7 @@
    "owner": "the masons",
    "why": "chips for the paths",
    "pose": [
-    -5.915,
+    -5.615,
     -14.82,
     -0.0,
     0.0

@@ -303,7 +303,7 @@ def plain(city, m, name, E, F, R, sp, ends=(1, 1), foot=None, y=0., crown=True, 
         for i in range(2):
             K.carve_quad(m, 'fretpanel' if i else 'medal', E.at(x, 0, F + .55 + i * 1.12), E.A, 1.1, 1.1, y=-.05)
     if hits:
-        lo = min(base(f) for f in fs)
+        lo = min([base(f) for f in fs] + [F - .1])          # solid down to its own floor, where the street behind it lies higher
         m.hit(E.at(L / 2, y + .25, (lo + R) / 2), (L, .5, R - lo), axes=E.A)
 
 
@@ -928,6 +928,7 @@ def xanmeer(city):
             m.block('trim', np.array((*p, S)), E.A, (1.5, 1.5, 1.35), STONE2, .05, .02, 'd')
             m.block('trim', np.array((*p, S + 1.35)), E.A, (1.66, 1.66, .26), CAP, .05, .02, '')
             m.block('trim', np.array((*q, SUMMIT - .2)), E.A, (1.3, 1.3, 1.5), STONE2, .05, .02, 'd')
+            m.hit((*p, S + .8), (1.5, 1.5, 1.6), axes=E.A); m.hit((*q, SUMMIT + .55), (1.3, 1.3, 1.5), axes=E.A)
             for f in range(4) if not city.lod else ():
                 if f != 1:                      # the sides that meet no stair
                     K.carve_quad(m, 'fretpanel', np.array((*p, S + .20)), E.A @ axes(f * pi / 2), .98, .98, y=-.765)
@@ -1009,6 +1010,9 @@ def fin(m, E, x, z0, z1, w, out):
             q, uv = [E.at(xx, 0, za), E.at(xx, ya, za), E.at(xx, yb, zb), E.at(xx, 0, zb)], [(0, -za / 4), (-ya / 4, -za / 4), (-yb / 4, -zb / 4), (0, -zb / 4)]
             m.poly('wall', q if s < 0 else q[::-1], uv if s < 0 else uv[::-1], E.A @ (s, 0, 0), rgb=c if s < 0 else c[::-1])
     K.course(m, E, a - .1, b + .1, z1 - .02, .24, .44, .6, CAP, (1.2, 2), 'bd')
+    for i in range(3):              # it leans back, so it is solid in three steps
+        d = -(f0 + (f1 - f0) * (i + .35) / 3); h = (z1 + .2 - z0) / 3
+        m.hit(E.at(x, -d / 2, z0 + h * (i + .5)), (w, d, h), axes=E.A)
 
 
 def portal(city, m, yc):
@@ -1636,10 +1640,22 @@ import ts_rocks
 BARE = ((35.6, -26., 2.6), (40.5, -26.1, 2.6))       # x, y, metres: where a drying rack and a bench stand on the terrace edge, nothing grows
 
 
+def outside(reach=42., step=2.):
+    """Eyes in the fields and on the water round the city, a walker's, a boatman's and a swimmer's, and the land's own triangles, which hide what is behind them."""
+    x0, y0, x1, y1 = _o.bounds; xs, ys = np.arange(x0 - reach, x1 + reach, step), np.arange(y0 - reach, y1 + reach, step)
+    H = np.array([[land(x, y) for x in xs] for y in ys]); X, Y = np.meshgrid(xs, ys); V = np.stack((X, Y, H), -1); a, b, c_, d = V[:-1, :-1], V[:-1, 1:], V[1:, 1:], V[1:, :-1]
+    E = []
+    for x, y, z in V[::2, ::2].reshape(-1, 3):
+        if not _o.buffer(.6).contains(Point(x, y)):
+            E += [(x, y, max(z, 0) + 1.65)] + ([(x, y, .25)] if z < -1.2 else [])
+    return np.array(E), np.concatenate((np.stack((a, b, c_), 2).reshape(-1, 3, 3), np.stack((a, c_, d), 2).reshape(-1, 3, 3)))
+
+
 def closed(c):
     """Give a face to all that a walker would otherwise see through. What it adds is kept in work/ under the geometry's own hash, so an unchanged city does not work it out twice."""
     import ts_walk, lean, hashlib, pickle
-    ms = {k: m for k, m in c.mesh.items() if k != 'Leaf'}; c.eyes = ts_walk.eyes(c); h = hashlib.md5(Path(lean.__file__).read_bytes() + c.eyes.tobytes())
+    from lite import faces
+    ms = {k: m for k, m in c.mesh.items() if k != 'Leaf'}; out, c.ground = outside(); c.eyes = np.concatenate((ts_walk.eyes(c), out)); T_ = np.concatenate([a[..., :3] for m in ms.values() for a in m.arrays().values()] + [c.ground]); n_ = len(c.eyes); c.eyes = faces.clear(faces._scene(T_), T_, c.eyes); c.buried = n_ - len(c.eyes); h = hashlib.md5(Path(lean.__file__).read_bytes() + c.eyes.tobytes() + c.ground.tobytes())
     for m in ms.values():
         for v in (m.tri, m.spare):
             for q in v:
@@ -1653,7 +1669,7 @@ def closed(c):
             ms[k].spare.clear()
         return
     n = {k: {q: len(v) for q, v in m.tri.items()} for k, m in ms.items()}
-    c.put_back = lean.show_seen(list(ms.values()), c.eyes), lean.back_up(list(ms.values()), c.eyes, ('vine', 'hide', 'cloth'))
+    c.put_back = lean.show_seen(list(ms.values()), c.eyes, ground=c.ground), lean.back_up(list(ms.values()), c.eyes, ('vine', 'hide'), ground=c.ground)
     keep.parent.mkdir(parents=True, exist_ok=True); [p.unlink(missing_ok=True) for p in sorted(keep.parent.glob('closed_*.pkl'), key=lambda p: p.stat().st_mtime)[:-3]]
     part = keep.with_suffix(f'.{os.getpid()}'); part.write_bytes(pickle.dumps((c.put_back, {k: {q: v[n[k].get(q, 0):] for q, v in m.tri.items() if len(v) > n[k].get(q, 0)} for k, m in ms.items()}))); part.rename(keep)
 

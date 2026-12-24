@@ -308,12 +308,12 @@ def shade(meshes, extra=None, rays=48, reach=2.6, strength=.72, floor_=.32, seed
             me.tri[m] = [flat.reshape(-1, 3, 11)]
 
 
-def show_seen(meshes, eyes, least=.009, **k):
+def show_seen(meshes, eyes, least=.009, ground=None, **k):
     """Put back each face a stone was told to hide that somebody can in fact see. Returns how many triangles that took.
 
-    Whoever builds says hide='bd' because a wall is behind and under the stone; where the stone stands proud of that wall, the game would show the sky through it. Run once, when all of the place stands. `eyes` as for lite.faces.backs."""
+    Whoever builds says hide='bd' because a wall is behind and under the stone; where the stone stands proud of that wall, the game would show the sky through it. Run once, when all of the place stands. `eyes` as for lite.faces.backs; ground: triangles of the land, which hide what is behind them."""
     from lite.faces import seen
-    T = np.concatenate([a[..., :3] for me in meshes for v in me.tri.values() for a in v]); n = 0
+    T = np.concatenate([a[..., :3] for me in meshes for v in me.tri.values() for a in v] + ([] if ground is None else [ground])); n = 0
     own = [(me, m, a) for me in meshes for m, v in me.spare.items() for a in v]
     if not own:
         return 0
@@ -325,7 +325,7 @@ def show_seen(meshes, eyes, least=.009, **k):
     return n
 
 
-def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.62, least=.0004):
+def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.62, least=.0004, ground=None):
     """Give a face of its own to every sheet a walker still meets from behind: the inside of a gallery's end wall, the back of a lintel over an open bay, the slit beside a corner stone. Returns the triangles added.
 
     soft: sheets already drawn on both sides. wall: (sheet, metres it covers) laid on the new face where the mesh has it; flat ground and timber keep their own. Run after show_seen."""
@@ -333,7 +333,7 @@ def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.
     D = faces._dirs(rays); added = 0
     for turn in range(rounds):
         own = [(me, m, i, len(a)) for me in meshes for m, v in me.tri.items() for i, a in enumerate(v)]
-        P = np.concatenate([me.tri[m][i][..., :3] for me, m, i, _ in own]); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P)
+        P = np.concatenate([me.tri[m][i][..., :3] for me, m, i, _ in own]); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P if ground is None else np.concatenate((P, ground))); last = len(P) - 1
         c = cos(turn * 1.3), sin(turn * 1.3); d0 = (D @ np.array(((c[0], -c[1], 0), (c[1], c[0], 0), (0, 0, 1.)))).astype('f4')
         both = {}
         for i, q in enumerate(np.round(P.mean(1) * 500).astype(int).tolist()):
@@ -345,8 +345,8 @@ def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.
         skip |= np.linalg.norm(N, axis=1) / 2 < least
         met = np.zeros(len(P), bool)
         for part in np.array_split(np.asarray(eyes, 'f4'), max(1, len(eyes) * rays // 1500000)):
-            d = np.tile(d0, (len(part), 1)); h = S.run(np.repeat(part, rays, 0), d); q = np.maximum(h, 0)
-            b = (h >= 0) & ((N[q] * d).sum(1) > 0) & ~skip[q]; b &= np.repeat(b.reshape(-1, rays).mean(1) < .5, rays)
+            d = np.tile(d0, (len(part), 1)); h = S.run(np.repeat(part, rays, 0), d); q = np.clip(h, 0, last)
+            b = (h >= 0) & (h <= last) & ((N[q] * d).sum(1) > 0) & ~skip[q]; b &= np.repeat(b.reshape(-1, rays).mean(1) < .5, rays)
             met[h[b]] = True
         k = 0
         for me, m, i, n in own:

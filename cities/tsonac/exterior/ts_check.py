@@ -41,7 +41,7 @@ def through(c, rays=3000, least=1.5e-4):
         for mat, a in m.arrays().items():
             if k != 'Leaf':
                 P.append(a[..., :3]); who += [(k, mat)] * len(a)
-    P = np.concatenate(P); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P); D = faces._dirs(rays).astype('f4'); worst = {}; sees = 0
+    P = np.concatenate(P); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(np.concatenate((P, c.ground))); D = faces._dirs(rays).astype('f4'); last = len(P) - 1; worst = {}; sees = 0
     twin = {}                          # a sheet drawn twice, back to back, has no back
     for i, q in enumerate(np.round(P.mean(1) * 500).astype(int).tolist()):
         twin.setdefault(tuple(q), []).append(i)
@@ -49,13 +49,11 @@ def through(c, rays=3000, least=1.5e-4):
     for v in twin.values():
         if len(v) > 1:
             both[v] = True
-    soft = both | np.array([w[1] in ('vine', 'hide', 'cloth') for w in who]); E = c.eyes
+    soft = both | np.array([w[1] in ('vine', 'hide') for w in who]); E = c.eyes
     for part in np.array_split(np.arange(len(E)), max(1, len(E) * rays // 1500000)):
-        d = np.tile(D, (len(part), 1)); h = S.run(np.repeat(E[part], rays, 0).astype('f4'), d); b = ((h >= 0) & ((N[np.maximum(h, 0)] * d).sum(1) > 0) & ~soft[np.maximum(h, 0)]).reshape(-1, rays)
+        d = np.tile(D, (len(part), 1)); h = S.run(np.repeat(E[part], rays, 0).astype('f4'), d); q = np.clip(h, 0, last); b = ((h >= 0) & (h <= last) & ((N[q] * d).sum(1) > 0) & ~soft[q]).reshape(-1, rays)
         h = h.reshape(-1, rays); part = np.array(part)
         for i in np.flatnonzero(b.mean(1) > least):
-            if b[i].mean() > .2:       # the eye itself is inside a leaning wall
-                continue
             sees += 1
             for t in set(h[i][b[i]].tolist()):
                 v = (h[i] == t).mean(); k = (*who[t], *np.round(P[t].mean(0)).tolist())

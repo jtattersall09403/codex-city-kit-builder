@@ -68,6 +68,7 @@ class Built(unittest.TestCase):
         self.assertEqual(ts_check.rocks(c), [])
         n, worst = ts_check.through(c)          # nobody in a street looks through the back of a face, which the game does not draw
         self.assertLess(n, len(c.eyes) / 200, worst[:5]); self.assertLess(worst[0][0] if worst else 0, 1., worst[:5])       # thousandths of the view all round
+        self.assertLess(c.buried, 50)            # a stone that is drawn but not solid shows up as eyes inside it
         self.assertGreater(len(c.rocks), 100)
         n = sum(len(m.arrays()) for m in c.mesh.values())
         self.assertLess(n, 600)

@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd86448fe8ed65ca319743",
+ "from": "b1f6de0a1ec6c020817c721e3777b152",
  "space": "council-walk",
  "faults": 0,
  "in_refs": [
@@ -147,7 +147,7 @@
    "piece": "woven urn",
    "role": "store",
    "put": {
-    "at": "walk-offering",
+    "at": "built bench 1",
     "side": "right",
     "slide": 0,
     "gap": 0.08
@@ -155,10 +155,10 @@
    "owner": "the council",
    "why": "what is given is kept in it till night",
    "pose": [
-    -0.556,
-    -2.096,
-    -0.0,
-    3.1416
+    7.218,
+    2.1,
+    0.0,
+    0.0
    ],
    "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
   },
