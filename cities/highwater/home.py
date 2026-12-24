@@ -99,7 +99,7 @@ def pieces():
         UV = np.array([[((x-x0)/2, 1-(v0+(v1-v0)*min(1, max(0, (k/m*L*1.0) % 1.0001 if k < m else 1.)))) for x in X] for k in range(m+1)])
         UV = np.array([[((x-x0)/2.*1.0, 1-(v0+(v1-v0)*(.02+.96*abs((k/m*2) % 2-1)))) for x in X] for k in range(m+1)])
         for up in (0, 1):
-            Q = P-np.array([0, 0, .022*up])
+            Q = P-up*.040*unit(np.array([0, s*(RIDGE-EAVE+.30), e+.34]))       # inward from the slope, not straight down: on a steep mat the two would cross
             M.grid(FIBRE, Q, UV, .66 if up else .92, True, flip=(s > 0) == bool(up))
     for x in (x0, x1):
         for s in (-1, 1):
