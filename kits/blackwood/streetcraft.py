@@ -19,14 +19,16 @@ def tread(f,m,x0,x1,back,front,z,radius,ends=(1,1)):
   return
  shift=(f.r.random(),f.r.random());seed=f.r.uniform(0,tau)
  sections=[]
- for x in np.linspace(x0,x1,ceil(d/.031)+1):
+ cuts=np.linspace(x0,x1,ceil(d/.031)+1)
+ if f.lean:cuts=sorted({x0,x1,*(x0+radius*t for t in (.1,.45,1) if ends[0]),*(x1-radius*t for t in (.1,.45,1) if ends[1]),*np.linspace(x0+radius,x1-radius,3)})
+ for x in cuts:
   t=max(0,(radius+x0-x)*ends[0],(radius+x-x1)*ends[1])/radius
   abrasion=math.exp(-((x-.047)/.419)**2)
   lip=.018+.012*abrasion+.005*sin(18*x+seed)+.0021*cos(71*x)
   loss=.013*abrasion+.004*t+.002*cos(8*x+seed)+.0014*sin(41*x-seed)
   y=front+radius*(1-sqrt(max(0,1-t*t)))+.003*sin(33*x+seed)
   # Sample the step across the face as well as along its edge.
-  crown=[(x,y+lip+(back-y-lip)*t,z-loss*(1-t)+.002*t) for t in np.linspace(0,1,10)]
+  crown=[(x,y+lip+(back-y-lip)*t,z-loss*(1-t)+.002*t) for t in np.linspace(0,1,2 if f.lean else 10)]
   sections.append([(x,y,-.407),(x,y,z-loss-1.43*lip),
       (x,y+.27*lip,z-loss-.48*lip),*crown,(x,back,-.407)])
  for a,b in zip(sections,sections[1:]):
@@ -134,7 +136,7 @@ def grille(f,length,pattern):
    w=.011+.003*(x/.147)**6
    return [(x,q-w,.006),(x,q+w,.006),(x,q+w,rise-.003),(x,q+w-.003,rise),
           (x,q-w+.003,rise),(x,q-w,rise-.003)]
-  f.loft('iron',[bar(x) for x in np.linspace(-.147,.147,9)])
+  f.loft('iron',[bar(x) for x in np.linspace(-.147,.147,2 if f.lean else 9)],cap=not f.lean)
  if pattern:f.box('iron',0,-length/2,.017,.022,length-.123,.015,.003)
  f.hit(0,-length/2,-.034,.409,length,.112)
 
@@ -145,7 +147,7 @@ def waterwork(f,oval):
  f.socket('wall',0,0,0)
  D=.362;W=.734;ctr=-.507
  base='patina' if oval else 'basalt'
- n=16 if f.lod else 64
+ n=16 if f.lod else 24 if f.lean else 64
  def ring(z,inset,wear=0):
   def sp(v):return math.copysign(abs(v)**(.64 if oval else .32),v)
   def p(t):
@@ -153,6 +155,9 @@ def waterwork(f,oval):
    return ((W-inset)*sp(cos(t)),ctr+(D-inset)*sp(sin(t)),z+cut)
   return [p(t) for t in np.arange(n)*tau/n]
  def course(m,profile,lid=False):
+  if f.lean:
+   from fabric import lean_profile
+   keep=lean_profile([(v[0],v[1]) for v in profile],.012);profile=[v for v in profile if (v[0],v[1]) in keep]
   rings=[ring(*v) for v in profile]
   f.loft(m,rings,cap=False)
   if lid:f.face(m,rings[-1])
@@ -163,7 +168,7 @@ def waterwork(f,oval):
  course('splash',[(.489,.105),(.418,.114),(.212,.153),(.19,.171),(.18,.218)],True)
  # Overflow ferrule set through the outer shell over its own short grate.
  def pipe(m,x,z,segments):
-  circles=[[(x+r*cos(a),y,z+r*sin(a)) for a in np.arange(8 if f.lod else 18)*tau/(8 if f.lod else 18)] for y,r in segments]
+  circles=[[(x+r*cos(a),y,z+r*sin(a)) for a in np.arange(8 if f.lod or f.lean else 18)*tau/(8 if f.lod or f.lean else 18)] for y,r in segments]
   if segments[-1][0]>segments[0][0]:circles=[r[::-1] for r in circles]
   f.loft(m,circles,cap=False);f.face('shadow',circles[-1])
  pipe('bronze',0,.344,[(-.777,.058),(-.863,.066),(-.874,.062),(-.88,.038),(-.927,.038),(-.932,.046),(-.96,.046),(-.966,.031)])
@@ -181,7 +186,7 @@ def waterwork(f,oval):
  # The throat turns down with its final pair of mouldings.
  def cast(y,z,w,h,pitch=0,x=0):
   return [(x+w*cos(a),y-h*sin(a)*sin(pitch),z+h*sin(a)*cos(pitch))
-          for a in np.arange(10 if f.lod else 20)*tau/(10 if f.lod else 20)]
+          for a in np.arange(10 if f.lod or f.lean else 20)*tau/(10 if f.lod or f.lean else 20)]
  shape=[(-.185,.748,.103,.103),(-.227,.748,.096,.096),(-.24,.748,.078,.078),
         (-.269,.748,.071,.067),(-.282,.749,.084,.083),(-.308,.754,.099,.088),
         (-.321,.754,.097,.086),(-.325,.755,.088,.078),(-.357,.752,.086,.078),
@@ -204,6 +209,7 @@ def waterwork(f,oval):
   t=i*pi/4
   def petal(r,d,y):return (r*cos(t)-d*sin(t),y,.748+r*sin(t)+d*cos(t))
   rings=[[petal(r,w*cos(a),-.222-w*sin(a)) for a in np.arange(7)*tau/7] for r,w in [(.052,.013),(.096,.026),(.133,.018),(.149,.004)]]
+  if f.lean:rings=[r[::2] for r in rings[1:]]
   f.loft('bronze',rings)
  # Low relief ribs carved from the block. Return both ends into its
  # face before the bead and plinth. Stop either side of the overflow.

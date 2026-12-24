@@ -816,5 +816,450 @@
  ],
  "sites": [
   "tsonac"
+ ],
+ "rooms": [
+  {
+   "room": "Xanmeer",
+   "use": "hall",
+   "whose": "tsonac-elders",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the city's locked treasury chest, the hardest lock in Tsonac"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the council says what it would pay to have the caravan road open again"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "TreeMindersHall",
+   "use": "temple",
+   "whose": "sisei-xul",
+   "gives": [
+    {
+     "kind": "trader-spells",
+     "what": "spell books of Alteration from Tsixa-Neel",
+     "seq": 10
+    },
+    {
+     "kind": "trainer",
+     "what": "Akeeta-Sul teaches Alteration up to Expert",
+     "seq": 11
+    },
+    {
+     "kind": "treasure",
+     "what": "the pupil's locked chest"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "ListeningRoom",
+   "use": "temple",
+   "whose": "tsonac-elders",
+   "whose_owed": "a dream-reader's bone bowl and incense beside the mats, with the next furnishing of the room",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of gifts left for the Hist"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the listeners tell what the Hist has dreamed: water running over stone in the dark, since the cut was made under the mound"
+    },
+    {
+     "kind": "arcane-enchanter",
+     "what": "the students' enchanting table, free for a visitor to use"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on Alteration on the teaching shelf",
+     "item": "Skyrim.esm:01AFCB"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "DreamLodgings",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a mat for a stranger who has come to hear the Hist's dreams"
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "ElderEast",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Oxu-Meela's locked chest"
+    },
+    {
+     "kind": "law",
+     "what": "the locked chest of stolen goods the council has taken back"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "ElderWest",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked chest of toll money Xaleeth-Kur pays the Archwardens"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Nindu-Sei says what the wardens' toll is now and how a trader gets past it"
+    },
+    {
+     "kind": "trader-clothier",
+     "what": "clothes, robes and door mats Nindu-Sei weaves, sold in the front rooms",
+     "person": "Nindu-Sei"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "HighWatch",
+   "use": "watch",
+   "whose": "tsonac-elders",
+   "whose_owed": "Argonian lanterns on the wall by the watch table, with the next furnishing of the room",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the watch's locked arms chest"
+    },
+    {
+     "kind": "trainer",
+     "what": "Captain Zeem-Kolai teaches Block to a visitor who pays",
+     "person": "Zeem-Kolai"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "LowWatch",
+   "use": "watch",
+   "whose": "tsonac-elders",
+   "whose_owed": "Argonian lanterns on the wall by the watch table, with the next furnishing of the room",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of goods taken off the rafts"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "MasonWest",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Tzalak-Ru's locked chest"
+    },
+    {
+     "kind": "knowledge",
+     "what": "his drawings show where his cutters went in under the mound"
+    },
+    {
+     "kind": "grindstone",
+     "what": "the grindstone the chisels are sharpened on, free to use"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "MasonEast",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest from the sale of dressed stone"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Ruxan-Tel says where the north seam lies, which he found and lost"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "QuarryHouse",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the quarrymen's locked chest of shared pay"
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "QuarryBunks",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bunk left empty since a cutter went home"
+    },
+    {
+     "kind": "fence",
+     "what": "Rexu buys stolen goods in the evening, by his bunk",
+     "person": "Rexu"
+    }
+   ],
+   "beds": 5
+  },
+  {
+   "room": "HuntersHouse",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the hunters' locked chest of pelts and money"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on archery among the bows",
+     "item": "Skyrim.esm:01B26D"
+    },
+    {
+     "kind": "trainer",
+     "what": "Ajum-Wei, who leads the hunters, teaches Archery",
+     "person": "Ajum-Wei"
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "SmokeHouse",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "tanning-rack",
+     "what": "a rack to work hides at, by the terrace",
+     "seq": 7
+    },
+    {
+     "kind": "trader-hunter",
+     "what": "hides, pelts and smoked meat from Tee-Zahkul, who buys them too",
+     "seq": 21
+    },
+    {
+     "kind": "treasure",
+     "what": "a small locked chest"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "Wheelwright",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-fletcher",
+     "what": "bows, arrows and wooden shields from Bol-Teeth, who has made more wheels than anyone needs",
+     "seq": 22
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "CartStore",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest with the arms of the caravan's three dead guards"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "GamMeeshHouse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Gam-Meesh teaches Smithing up to Journeyman, at home in the evening",
+     "seq": 12
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked chest"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "QuayHouse",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "smoked fish, saltrice and jungle fruit from Haj-Tulei",
+     "seq": 13
+    },
+    {
+     "kind": "inn-room",
+     "what": "a bed for the night",
+     "seq": 14
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at",
+     "seq": 15
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "CaravanHouse",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "gold-hoard",
+     "what": "the caravan's locked strongbox, the best chest on the quay"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Drexal-Tei says where the road is cut and what became of the last cart"
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "RaftStore",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the raft crew's locked chest of fares"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "CarversYard",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "stone amulets, rings, hides and tools from Tuxa-Leel",
+     "seq": 1
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest of finished rings"
+    },
+    {
+     "kind": "trader-jeweller",
+     "what": "amulets Iskeel-Va has polished, sold at the counter",
+     "person": "Iskeel-Va"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "CarversHomes",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the carvers' locked chest, with their best amulets"
+    }
+   ],
+   "beds": 4
+  },
+  {
+   "room": "MarketHomes",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Peexu-Rai's locked chest of takings from the cloth stall"
+    }
+   ],
+   "beds": 3
+  },
+  {
+   "room": "FruitReturn",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "gourds, yams, sugar cane and leaves from Veelah-Mai",
+     "seq": 19
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "CookRow",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "hot food from Seetha-Lu at the row's hearths",
+     "seq": 23
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot anyone may cook at"
+    },
+    {
+     "kind": "oven",
+     "what": "an oven anyone may bake in"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "ApothecaryStores",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of clear resin, the dearest in the store"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on Alchemy among the finished potions",
+     "item": "Skyrim.esm:01AFC6"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "SapSeller",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "jungle herbs, sap and potions from Meekta-Xol",
+     "seq": 8
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "a bench to make potions at",
+     "seq": 9
+    },
+    {
+     "kind": "treasure",
+     "what": "her locked chest"
+    }
+   ],
+   "beds": 2
+  }
  ]
 }

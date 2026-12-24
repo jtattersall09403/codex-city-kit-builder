@@ -19,8 +19,8 @@ def circle(radius,minimum,material):
  angular=32 if radius>=.037 else 24 if radius>=.016 else 16
  return max(minimum,angular,ceil(pi/acos(max(-1.,1-err/max(radius,.0001)))),ceil(radius*tau/.035))
 
-def archline(x,z,r,rise,material,minimum=12):
- count=max(minimum,ceil(circle(max(r,rise),2*minimum,material)/2))
+def archline(x,z,r,rise,material,minimum=12,lean=False):
+ count=9 if lean else max(minimum,ceil(circle(max(r,rise),2*minimum,material)/2))
  return [(x+r*cos(pi*i/count),z+rise*sin(pi*i/count)) for i in range(count+1)]
 
 def voussoir(f,m,x,y,z,r,t,depth,a,b,rise):
@@ -31,21 +31,24 @@ def voussoir(f,m,x,y,z,r,t,depth,a,b,rise):
  if getattr(f,'profile','source')=='game' and lookup[m]=='stone':
   # The bevel remains real. Cap the chord error at four millimetres.
   n=max(1,ceil(abs(b-a)*((max(r,rise)+t)/.032)**.5))
+ lean=getattr(f,'lean',False)
+ if lean:n=max(1,ceil(abs(b-a)/.42));bev=0.
  rows=[];travel=[0.]
  for i in range(n+1):
   u=a+(b-a)*i/n
   e=bev*(.942+.127*sin(u*21+z)+.094*sin(u*44+x)+.071*cos(94*u-y))
   def p(j,k):return (x+(r+j)*cos(u),y+k,z+(rise+j)*sin(u))
   h=depth/2
-  rows.append([p(0,-h+e),p(e,-h),p(t-e,-h),p(t,-h+e),p(t,h-e),p(t-e,h),p(e,h),p(0,h-e)])
+  rows.append([p(0,-h),p(t,-h),p(t,h),p(0,h)] if lean else [p(0,-h+e),p(e,-h),p(t-e,-h),p(t,-h+e),p(t,h-e),p(t-e,h),p(e,h),p(0,h-e)])
   if i:travel.append(travel[-1]+hypot(rows[i][0][0]-rows[i-1][0][0],rows[i][0][2]-rows[i-1][0][2]))
  # The front and rear of the same voussoir share the original cutting plane.
  # Unroll the soffit and back so the stone grain does not restart on each facet.
  shift=((.731*a+.331*y)%1,(.379*b+.519*z)%1)
  for end in (rows[0][::-1],rows[-1]):f.face(m,end,shift)
  for i,(left,right) in enumerate(zip(rows,rows[1:])):
-  for j in range(8):
+  for j in range(len(left)):
    poly=[left[j-1],left[j],right[j],right[j-1]]
+   if lean:f.face(m,poly,shift,[(p[0],p[2]) if j%2 else (p[1],travel[i+k//2]) for k,p in enumerate(poly)]);continue
    if j in (0,4):uv=[(p[1],travel[i+k//2]) for k,p in enumerate(poly)]
    elif j in (2,6):uv=[(p[0],p[2]) for p in poly]
    else:
@@ -318,6 +321,7 @@ def loop(f,m,x,y,z,r,wire,phase=0,*,distant=False):
    # Trade transverse sides for a smoother silhouette in the bend plane.
    section=6
    roll=True
+ if getattr(f,'lean',False):steps,section,roll=(10 if r<.045 else 12 if r<.12 else 16),4 if wire<.02 else 6,True
  if distant and f.lod:
   # Preserve the full inside and outside diameters of small forged pulls.
   # Sixteen stations keep the 69 mm outer radius within 1.4 mm.
@@ -341,7 +345,7 @@ def scroll(f,m,points,width,rounds=0):
  """Draw planar strip or round stock along a smoothed open path.
  Preserves end centres, has no internal caps and unwraps along actual length.
  """
- P=np.asarray(points,float)
+ P=np.asarray(points,float);lean=getattr(f,'lean',False)
  if P.ndim!=2 or P.shape[1]!=3 or len(P)<2 or not np.isfinite(P).all() or width<=0:
   raise ValueError('invalid bar dimensions')
  if len(P)==2:return f.beam(m,*P,width,rounds=rounds)
@@ -350,9 +354,9 @@ def scroll(f,m,points,width,rounds=0):
  N=V[2]
  # Clamp end knots. Extend the first and last tangents to their seats.
  forged=getattr(f,'profile','source')=='game' and lookup[m]=='forged'
- narrow=forged and not rounds and width<=.017
+ narrow=forged and not rounds and (width<=.017 or lean)
  curl=False
- if narrow and len(P)>7:
+ if narrow and len(P)>7 and not lean:
   # Long, curled grille ends have a rolled edge on both faces. Keep the
   # hard square section of shallow bows and bent structural straps.
   dirs=np.diff(P,axis=0)
@@ -369,11 +373,14 @@ def scroll(f,m,points,width,rounds=0):
   for i in range(1,steps+1):
    t=i/steps
    path.append((1-t)**2*lo+2*t*(1-t)*b+t*t*hi)
- if curl:path=curl_stations(path)
+ if lean:
+  from fabric import lean_path
+  path=list(lean_path(path,max(.003,.22*width)))
+ elif curl:path=curl_stations(path)
  elif forged:path=bent_stations(path,.00148 if narrow else .00068)
  R=width/2
  if rounds:
-  n=circle(R,rounds,m)
+  n=circle(R,rounds,m) if not lean else 5 if R<.02 else 6
   xy=[(R*cos(i*tau/n),R*sin(i*tau/n)) for i in range(n)]
  elif narrow:
   # A light grille is drawn from a solid square bar. Keep both opposing
@@ -397,6 +404,7 @@ def scroll(f,m,points,width,rounds=0):
   across=np.cross(t,N)
   w=1+.026*sin(69*v)+.017*cos(118*v)+.008*sin(277*v)
   ring=[p+N*x*w+across*y*(2-w) for x,y in xy]
+  if lean and rounds:skin.append(ring)
   if curl:
    if i==len(path)-1:ring=[p+.746*(q-p) for q in ring]
    skin.append(ring)
@@ -502,6 +510,12 @@ def stud(f,m,a,b,w,rounds=8,*,compact=False):
  if m not in ('iron','bronze') or min(w,length)<=0 or not np.isfinite([w,length]).all():
   raise ValueError('invalid seated pin')
  if f.lod:return f.beam(m,a,b,w,rounds=rounds)
+ if getattr(f,'lean',False):
+  p,h,axes=f._beam_frame(a,b);n=5 if w<.045 else 7 if w<.09 else 9
+  with f.at(*p,axes=axes):
+   ring=lambda r,t:[(r*cos(i*tau/n),r*sin(i*tau/n),t) for i in range(n)];rows=[ring(w/2,0),ring(w/2,h*.6),ring(w*.36,h)][:3] if n>5 else [ring(w/2,0),ring(w*.4,h)]
+   f.loft(m,rows,cap=False,wrap=False);f.face(m,rows[-1])
+  return
  z=axis/length
  x=np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z)
  x/=np.linalg.norm(x)
