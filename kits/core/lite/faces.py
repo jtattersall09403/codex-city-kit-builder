@@ -92,13 +92,13 @@ def backs(T, eyes, **k):
 
 def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
     """{index in F: index of an eye that sees its front, past all of T}. Goes face by face, not ray by ray, so a slit a hand wide is found as surely as a missing wall.
-    Each face is looked at from the `each` nearest eyes and as many further off, at its middle and two other points."""
+    Each face is looked at from the `each` nearest eyes and as many further off, at its middle and two other points, none on its edge."""
     from scipy.spatial import cKDTree
     T = np.asarray(T, float); F = np.asarray(F, float); E = np.asarray(eyes, float); S = _scene(T); g = np.random.default_rng(seed)
     N = np.cross(F[:, 1]-F[:, 0], F[:, 2]-F[:, 0]); L = np.linalg.norm(N, axis=1); go = np.flatnonzero(L/2 > least); N = N/np.maximum(L, 1e-9)[:, None]
     K = cKDTree(E); out = {}; k = min(len(E), each*8)
     for step in range(3):
-        go = go[~np.isin(go, list(out))]; w = g.dirichlet((1.2, 1.2, 1.2), len(go)) if step else np.full((len(go), 3), 1/3)
+        go = go[~np.isin(go, list(out))]; w = .85*g.dirichlet((1.2, 1.2, 1.2), len(go))+.05 if step else np.full((len(go), 3), 1/3)
         P = (F[go]*w[..., None]).sum(1)
         for part in np.array_split(np.arange(len(go)), max(1, len(go)*k//6000000)):
             d, i = K.query(P[part], k=k, distance_upper_bound=reach); pick = g.random(d.shape).argsort(1)[:, :each]; near = np.arange(min(each, k))[None].repeat(len(part), 0)
@@ -106,5 +106,10 @@ def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
                 dd, ii = np.take_along_axis(d, c, 1), np.take_along_axis(i, c, 1); r, q = np.nonzero(np.isfinite(dd)); p, e = P[part][r], E[ii[r, q]]; v = e-p; far = np.linalg.norm(v, axis=1); v /= far[:, None]; t = go[part][r]
                 ok = (v*N[t]).sum(1) > .03; p, v, far, t, e = p[ok], v[ok], far[ok], t[ok], ii[r, q][ok]
                 h = np.asarray(S.run((p+v*far[:, None]).astype('f4'), (-v).astype('f4'), query='DISTANCE')); q = h >= far-.0015          # from the eye: nothing is met before the face itself
-                for a, b in zip(t[q], e[q]): out.setdefault(int(a), int(b))
+                # A ray along the joint of two triangles can slip between them. Look again from three spots a few millimetres off: a real opening is open from all.
+                p, t, e = p[q], t[q], e[q]
+                for _ in range(3):
+                    if not len(e): break
+                    o = E[e]+g.uniform(-.006, .006, (len(e), 3)); v = p-o; far = np.linalg.norm(v, axis=1); h = np.asarray(S.run(o.astype('f4'), (v/far[:, None]).astype('f4'), query='DISTANCE')); q = h >= far-.0015; p, t, e = p[q], t[q], e[q]
+                for a, b in zip(t, e): out.setdefault(int(a), int(b))
     return out
