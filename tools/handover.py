@@ -7,7 +7,7 @@
     python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
     python tools/handover.py cured <city> <picture's file name> "what was done" --picture NEW
     python tools/handover.py meant <city> <picture's file name> "the cord holds the basket, the game's own"
-    python tools/handover.py check <city or draft folder>
+    python tools/handover.py check <city or draft folder>      # --rooms where the outside is another branch's to hand over
 
 The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stand in the picture: every one at least 4 m
 long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
@@ -32,7 +32,7 @@ UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
 def folder(city):
     p = Path(city)
-    return p if (p / 'bases.json').is_file() else ROOT / 'cities' / city / 'draft'
+    return p if (p / 'bases.json').is_file() or (p / 'rooms').is_dir() else ROOT / 'cities' / city / 'draft'
 
 
 def load(draft):
@@ -46,7 +46,7 @@ def save(draft, rows):
 
 def big(draft):
     """{id: (name, section, x, y, z, half its length)} of the pieces long enough to be a building, a wall or a landmark."""
-    if not (draft / 'bases.json').is_file(): return {}                              # a branch of rooms alone holds none of the outside
+    if not (draft / 'bases.json').is_file() and not any((draft / r).exists() for r in ('refs.jsonl', 'refs')): return {}        # rooms alone: a branch that builds the insides only
     bases = json.loads((draft / 'bases.json').read_text(encoding='utf-8')); out = {}
     for f in [draft / 'refs.jsonl', *sorted((draft / 'refs').glob('*.jsonl'))]:
         for line in f.read_text(encoding='utf-8').splitlines() if f.is_file() else ():
@@ -67,10 +67,11 @@ def saw(pieces, eye, look):
     return sorted(out)
 
 
-def faults(draft):
+def faults(draft, inside=False):
     rows, out = load(draft), []
+    if inside: rows = [r for r in rows if r.get('room')]
     seen = {i for r in rows for i in r.get('saw', ())}; missing = {}
-    for i, p in big(draft).items():
+    for i, p in ({} if inside else big(draft)).items():
         if i not in seen: missing.setdefault(p[1] or p[0], []).append(p[0])
     out += [f"in no picture: {s}: {', '.join(sorted(set(k))[:4])}{' and more' if len(set(k)) > 4 else ''}" for s, k in sorted(missing.items())]
     rooms = {p.parent.name for p in draft.glob('rooms/*/room.json')} - {r.get('room') for r in rows}
@@ -132,9 +133,10 @@ def main(argv):
     p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
     p = sub.add_parser('meant'); p.add_argument('city'); p.add_argument('name'); p.add_argument('why')
     p = sub.add_parser('check'); p.add_argument('city')
+    p.add_argument('--rooms', action='store_true', help='the rooms alone: the outside is another branch\'s to hand over')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft)+costs(a.city, draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft, a.rooms)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':

@@ -25,6 +25,8 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
     run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 2
     run('cured', 'c.jpg', 'set down', '--picture', 'g/c2.jpg'); run('read', 'c2.jpg', 'basic', 'bare walls')
     assert H.faults(tmp_path)[0].startswith('1 of 3 pictures read as good, and 2 are needed')
+    run('read', 'c2.jpg', 'good'); (tmp_path / 'refs.jsonl').open('a').write('\n' + json.dumps(dict(id='gate', key='Hall', section='gate', pos=[-90000, 0, 0])))
+    assert run('check') and not run('check', '--rooms')                 # the outside is another branch's to hand over
 
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
