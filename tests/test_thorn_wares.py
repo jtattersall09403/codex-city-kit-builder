@@ -1,0 +1,33 @@
+"""Thorn's goods are made with their faces outward: hung cloths, drying herbs, bale ropes and wheel rims were once made inside out, and the repair step patched them face by face."""
+import sys
+import unittest
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Outward(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        old, names = list(sys.path), ('wares', 'skins'); had = {k: sys.modules.pop(k, None) for k in names}
+        sys.path[:0] = [str(ROOT/'cities/thorn/build'), str(ROOT/'kits/core')]
+        try: import wares; cls.W = wares; from lite import faces; cls.faces = faces
+        finally:
+            sys.path[:] = old
+            for k, v in had.items():
+                sys.modules.pop(k, None)
+                if v is not None: sys.modules[k] = v
+
+    def backs(self, m, front):
+        """The share of what an eye round it meets that has its back turned; `front`: the thing hangs on a wall. The largest over its parts."""
+        rows = m.parts['wares']; T = np.concatenate([r[0] for r in rows]); part = np.repeat(np.arange(len(rows)), [len(r[0]) for r in rows]); S = self.faces._scene(T); lo, hi = m.bounds(); c, R = (lo+hi)/2, np.linalg.norm(hi-lo); g = np.random.default_rng(1); n = 30000
+        a = -g.uniform(.15, 3., n) if front else g.uniform(0, 6.28, n); o = c+np.stack([np.cos(a)*(R+.5), np.sin(a)*(R+.5), g.uniform(-.1, .9, n)*R], 1); d = g.uniform(lo, hi, (n, 3))-o; h = S.run(o.astype('f4'), d.astype('f4')); d, h = d[h >= 0], h[h >= 0]
+        N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); back = (N[h]*d).sum(1) > 0; seen = np.bincount(part[h], minlength=len(rows)); return max((np.bincount(part[h][back], minlength=len(rows))/np.maximum(seen, 1))[seen > 150])
+
+    def test_nothing_is_inside_out(self):
+        W = self.W
+        for m in (W.hung(1), W.rack('cloth'), W.bale(), W.cart(), W.crate(), W.barrel(), W.coil(), W.sack(), W.steps([]), W.timber(), W.jar()): self.assertLess(self.backs(m, False), .7)
+        for m in (W.ropes(), W.strands(), W.drying(), W.trays(), W.carpet()): self.assertLess(self.backs(m, True), .7)
+
+
+if __name__ == '__main__': unittest.main()

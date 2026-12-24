@@ -133,15 +133,15 @@ RICH = {'Market', 'SaltCourt', 'Coldbrine', 'Cistern', 'GableRow', 'CourtEast', 
 def walls(g, k, C, r, lay, all_):
     """Hang something on the blank stretches of a street's walls: nothing over a door, a window, a break in the lime or another hanging."""
     if k in BARE: return 0
-    kinds = ['carpet', 'carpet', 'drying', 'ropes', 'trays'] if k in RICH else ['ropes', 'trays', 'ladder', 'drying', 'ladder'] if k in ROUGH else ['drying', 'ladder', 'ropes', 'trays', 'carpet']; done = []; most = max(2, min(7, round(len({(round(P[0]/2), round(P[1]/2)) for P, _ in C})/6)))
+    kinds = ['carpet', 'carpet', 'drying', 'ropes', 'trays'] if k in RICH else ['ropes', 'trays', 'ladder', 'drying', 'ladder'] if k in ROUGH else ['drying', 'ladder', 'ropes', 'trays', 'carpet']; kinds = ['strands', 'ropes', 'strands', 'ladder', 'ropes'] if k == 'RopeLane' else kinds; done = []; most = max(2, min(7, round(len({(round(P[0]/2), round(P[1]/2)) for P, _ in C})/6)))
     for P, N in C:
         if len(done) >= most: break
         if any(np.hypot(*(P[:2]-q[:2])) < 4.2 for q in all_): continue
-        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, 7)); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
+        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.), strands=(3.2, .72, 1.2))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, 7)); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
         if (t < 0).any() or not np.isin(g.mat[t], WALLED).all() or (g.mat[t] == 'worn').mean() > .15: continue
         f = np.polyfit(Z.ravel(), d, 1)          # a battered wall leans away: what hangs on it leans with it
         if np.abs(np.polyval(f, Z.ravel())-d).max() > .05 or not -.02 < f[0] < .35: continue
-        m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s))[kind]()
+        m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s), strands=lambda: W.strands(s))[kind]()
         for n_, rows in m.parts.items(): m.parts[n_] = [(Q+np.stack([0*Q[..., 0], f[0]*Q[..., 2], 0*Q[..., 0]], -1), U, C_, N_) for Q, U, C_, N_ in rows]
         at = P[:2]+N*(1.3-np.polyval(f, base)); lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
     return len(done)
