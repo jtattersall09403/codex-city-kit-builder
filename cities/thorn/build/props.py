@@ -116,9 +116,11 @@ def kit():
 
 
 def bunting(m, a, b, sag=2.2):
-    """A line of small pennants between two points."""
+    """A line of small pennants between two points, each end tied to a stake that runs on into the wall, which leans away from it higher up."""
     a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); n = max(6, int(L/1.9)); T = np.linspace(0, 1, n+1); P = [a+(b-a)*t-[0, 0, sag*4*t*(1-t)] for t in T]
     for i, (p, q) in enumerate(zip(P, P[1:])): m.quad('cloth', p-[0, 0, .55], q-[0, 0, .55], q, p, cell(CLOTH[['wine', 'ochre', 'rust'][i % 3]], [(0, 0), (.28, 0), (.28, .20), (0, .20)]))
+    f = np.array([*(b-a)[:2], 0.]); f /= np.linalg.norm(f)
+    for q, s in ((a, -1), (b, 1)): m.beam('timber', q-f*s*.10-[0, 0, .02], q+f*s*.65+[0, 0, .05], .07, .07, .8, ends=True)
 
 
 def boat(L, B, D, rig):
