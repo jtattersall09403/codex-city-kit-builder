@@ -81,17 +81,13 @@ def check(pieces, refs, eyes, skip=(), rays=700, show=14):
     print(len(eyes), 'eyes,', int(ok.sum()), 'hits,', round(100*back.sum()/ok.sum(), 3), 'percent on backs'); [print(' ', v, *k) for k, v in C.most_common(show)]; return float(back.sum()/ok.sum())
 
 
-def twins(T, tol=.001):
-    """Which triangles lie on another with the same corners and the other way about: a sheet laid twice, once for each side."""
-    T = np.asarray(T, float); q = np.round(T/tol).astype(np.int64); k = np.unique(q.reshape(-1, 3), axis=0, return_inverse=True)[1].reshape(-1, 3); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
-    _, at, n = np.unique(np.sort(k, 1), axis=0, return_inverse=True, return_counts=True); at = at.ravel(); side = (N*N[np.unique(at, return_index=True)[1]][at]).sum(1) > 0; up = np.bincount(at, side, len(n)); return (n[at] > 1) & (up[at] > 0) & (up[at] < n[at])
-
-
 def backs(T, eyes, **k):
     """THE check. Every one-sided triangle whose back somebody can see: {index of triangle: index of eye}. In the game such a face is not there, and what is behind it, the sky most of all, shows through.
     T: all triangles that stand in the way (n, 3, 3). It looks from the eye at a point of the face and asks what is met first, so a face under an overlay of 2 mm or more
-    is hidden, as it is for the player. A sheet laid twice, once for each side, is right."""
-    two = twins(T); return {t: e for t, e in seen(T, np.asarray(T)[:, ::-1], eyes, **k).items() if not two[t]}
+    is hidden, as it is for the player. A sheet laid twice, once for each side, is right however each side is cut into triangles: every face stands 1 mm out
+    on its own front here, so of the two the one that faces the eye is met first."""
+    T = np.asarray(T, float); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T+(N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]*.001)[:, None]
+    return seen(T, T[:, ::-1], eyes, **k)
 
 
 def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):

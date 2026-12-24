@@ -36,6 +36,7 @@ class Unmet(unittest.TestCase):
         x = np.array([[0, -1, 0], [0, 1, 0], [0, 1, 3], [0, -1, 3]], float); towards = np.array([x[[0, 1, 2]], x[[0, 2, 3]]]); eyes = np.array([[4., 0, 1.7], [3., .5, 1.7]]); away = towards[:, ::-1]
         self.assertEqual(sorted(faces.backs(away, eyes)), [0, 1]); self.assertFalse(faces.backs(np.concatenate([away-[.003, 0, 0], towards]), eyes)); self.assertFalse(faces.backs(np.concatenate([away, towards]), eyes))
         self.assertTrue(faces.backs(np.concatenate([away, away]), eyes))
+        other = np.array([x[[1, 2, 3]], x[[1, 3, 0]]]); self.assertFalse(faces.backs(np.concatenate([away, other]), eyes))          # its two sides cut along other diagonals (Tsonac)
 
     def test_the_previews_draw_one_side(self):
         for f in ('kits/core/lite/show.py', 'kits/materials/finish.py'): self.assertIn("'Backfacing'", (Path(__file__).resolve().parents[1]/f).read_text())
