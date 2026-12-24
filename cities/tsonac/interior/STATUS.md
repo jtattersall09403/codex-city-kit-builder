@@ -10,7 +10,9 @@ This file covers the insides only. `cities/tsonac/STATUS.md` belongs to the outs
 - The council hall, the old foundations below it, and the masons' cut in two states, open and closed.
 - Soot at each hearth, carved piers, painted bands and bound posts.
 - All rooms furnished from their own code: `furnish.py` holds the Sap-Seller and the elder's house. The other 25 are in `furnish_more.py`. All 27 are exported furnished, by the owner's word of 23 December.
-- The trades' own fittings, in `fittings.py`: looms, record cords, hide frames, cart wheels, masons' templates, half carved stones, drying trays, rope coils, raft poles, vats, a grinding stone and smoked hides. The furnishing table of held pieces has none of these, and they tell one trade from another. Each uses sheets the rooms already carry.
+- The trades' own fittings, in `fittings.py`: looms, record cords, hide frames, cart wheels, masons' templates, half carved stones, drying trays, raft poles, vats, a grinding stone and smoked hides. The furnishing table of held pieces has none of these, and they tell one trade from another. Each uses sheets the rooms already carry.
+- Eight beds of our own, whole with their bedding (`beds.py`): pegged, lashed, stepped and stone frames. 51 stand in the rooms, all on the floor a person walks on, and no room has two alike side by side. The words for them are in `kits/core/furnish/made/tsonac.json`.
+- What the room studies showed was missing: cloths and seat pads on the council's stone seats, the four quarters' staffs, a cradle, and boards hung on cords with folded weaving.
 - A second layer of stores, hangings, mats and goods in every room. `dress.py` holds what each household would own and why. It finds each thing a place that passes the whole furnishing check, and writes the result to `dressing.json`, which can then be edited by hand.
 - Loose items: a `goods` row on every top people would use, with what lies there. The items are always the game's own.
 - Every hearth, fire bowl and lamp is a row of `fires` (`docs/fire-kit.md`). The kit models the fixture and leaves its bed bare.
@@ -25,6 +27,7 @@ Nothing has been loaded in the game.
 
 ## Remains
 
+- The Dream Lodgings sleeps three, not four: its fourth sleeper had an upper bunk nobody could climb to.
 - Pictures are still compared with the studies. Faults seen are written in `progress/gallery/captions.jsonl`.
 - Fourteen lamps burn without lighting anything, because five lights already reach those spots. Each says so in its row (`light: false`, `why`).
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.

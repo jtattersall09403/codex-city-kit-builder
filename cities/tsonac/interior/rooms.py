@@ -965,6 +965,13 @@ AAAAAAAAAAAAAAAAAAAAAAAA
         r.free('plinth', (), i, j)
     r.free('plinth', (.95, .8), 2.4, 8)
     r.free('firepit', (.62,), 11.5, 10.4, z=-.92)
+    # The seats of the four quarters: each side of the floor keeps its own cloths and pads, and its staff stands at the corner it speaks from.
+    for k, (x, y, d) in enumerate(((7.6, 12, 0), (9.0, 12, 0), (14.2, 12, 0), (8.4, 4, 180), (14.6, 4, 180), (6, 6.0, 90), (6, 10.4, 90), (17, 5.6, -90), (17, 10.6, -90))):
+        r.free('drape', (.9 + .1 * (k % 3), 'blanket-' + 'ab'[(k // 2) % 2], k), x, y, d, z=0)
+    for k, (x, y) in enumerate(((10.3, 11.74), (11.1, 11.76), (12.6, 11.73), (15.5, 11.75), (7.0, 4.26), (10.4, 4.25), (12.2, 4.27), (6.26, 7.4), (6.25, 11.2), (16.74, 11.4), (16.75, 6.7))):
+        r.free('pad', (.22 + .01 * (k % 3), k), x, y, 37 * k, z=-.4595)
+    for k, (x, y, d) in enumerate(((17.9, 5.2, 90), (17.9, 10.9, 90), (5.1, 5.2, -90), (5.1, 10.9, -90))):
+        r.free('standard', (k,), x, y, d, z=0)
     r.use('speak', 10, 6.4, 13, 9.6, 's', h=.2, fill=0, who='whoever holds the oath stone', id='debating-floor')
     r.use('sit', 1.0, 6.6, 1.9, 9.4, 'e', h=1., who='the elders', id='elders-dais')
     r.use('petition', 18.6, 7, 20.6, 9, 'e', h=.2, fill=0, who='petitioners', id='petition-stand')
@@ -979,7 +986,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     eye(r, 'pier', 18.6, 7.2, 17.4, 3.9, tz=1.5)
     eye(r, 'well', 9.6, 12.9, 2, 14.6, tz=.3)
     eye(r, 'floor', 7.2, 5, 17, 13, tz=1.9)
-    eye(r, 'study', 3.4, 4.6, 16, 11.5, z=1.5, tz=1.5)
+    eye(r, 'study', 3.6, 6.4, 16, 10.8, z=1.5, tz=1.5)
     return r
 
 

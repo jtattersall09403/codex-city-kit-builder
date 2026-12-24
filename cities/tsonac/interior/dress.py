@@ -79,7 +79,8 @@ WISHES = dict(
         w('bag-3', LB, 'C', 'a family\'s baggage'), w('bag-4', WB, 'C D', 'shoes and wet things'), w('cloth-b', CLOTH, 'B C D', 'each bay has its own colour, so a child finds the right one'), w('star-c', STAR, 'C B D', 'against bad dreams'), w('feather-d', FEATHER, 'D C B', 'against bad dreams'),
         w('pegs-2', PEG, 'A', 'more cloaks than pegs, always'), w('tray', TRAY, 'A', 'bread is handed round'), w('shelf', SH, 'A', 'cups for twenty', goods=g('household', 'the tree-minders', 'full', 'cups, bowls and a lamp')),
         w('dream-cords', STAR, 'A', 'left by a guest'), w('onions', MIRR, 'table stores', 'for the pot'), w('fish', HB, 'stores table', 'kept from the rats'), w('chimes', CHIME, 'ledge-1 table', 'made by children here'),
-        w('mat-2', RUG, 'ledge-1 table', 'muddy feet'), w('seat-4', 'bench', 'A', 'the long wait', user='guests')],
+        w('mat-2', RUG, 'ledge-1 table', 'muddy feet'), w('seat-4', 'bench', 'A', 'the long wait', user='guests'),
+        fit('hangboards', (1.3, 2, 5), 'A', 'clean blankets for whoever comes', high=1)],
     MasonWest=[
         fit('templates', (1.9, 5), 'A', 'every moulding the family has cut, one board each', high=1), fit('templates', (1.4, 4), 'A', 'the grandfather\'s set', high=1), fit('wheel', (.42, .2), 'A', 'the spare for the block cart', ('deeds', 'templates')),
         w('coil-1', 'rope coil', 'A', 'hoisting rope', 'wedges', 'sand'), fit('poles', (5, 2.5, .7), 'A', 'levers', ('templates', 'deeds')),
@@ -90,6 +91,7 @@ WISHES = dict(
         w('mat-kids', RUG, 'berth-2', 'by the bed'), w('toys', WB, 'D', 'everything the children have collected'), w('cloth-d', CLOTH, 'D', 'the best cloth, in the best room'), w('star-d', STAR, 'D C', 'over the children'), w('seat-d', 'back bench', 'D', 'visitors sit over the lane', user='visitors'),
         w('kids-chest', LB, 'D', 'the children\'s clothes', 'toys')],
     MasonEast=[
+        fit('hangboards', (.9, 2, 3), 'B A', 'blankets for the children', high=1),
         fit('templates', (1.6, 5), 'A', 'hung where a buyer counts them', high=1), fit('carving', ('maze', .72, 1.35), 'A', 'half cut and never finished: it shows how sharp the work is', ('contracts', 'wait')),
         w('chips', WB, 'A', 'sample chips to take away', 'samples', 'contracts'), w('jar-a', J, 'A', 'polishing sand', 'contracts', 'samples'), w('star-a', STAR, 'A', 'for luck in contracts'), w('mat-a', RUG, 'wait counter-1', 'buyers are made comfortable'),
         w('chimes', CHIME, 'counter-1', 'the counter is not always manned'), w('water', J, 'B C', 'drinking water', 'food', 'clothes'), w('wood', FW, 'B', 'for the hearth', 'food', 'table'), w('shelf-b', SH, 'B', 'crocks', goods=g('kitchen', 'the rival family', 'full', 'crocks and spoons')),
@@ -140,10 +142,12 @@ WISHES = dict(
         w('mat-a', RUG, 'table ledge-1', 'sparks have been at it'), w('kin-mat', RUG, 'second-bed', 'by the bed'), w('loft-cloth', CLOTH, 'B', 'keeps the draught off'), w('loft-star', STAR, 'B', 'over the bed'), w('loft-pegs', PEG, 'B', 'clothes that never go near the forge'),
         w('loft-shelf', SH, 'B', 'the first things the smith made', goods=g('household', 'Gam-Meesh', 'some', 'a bent knife, a cup and a brooch')), w('loft-jar', WJ, 'B', 'water', 'clothes', 'loft-basket')],
     ElderEast=[
+        fit('hangboards', (1.2, 2, 4), 'B A C', 'gifts of cloth, kept and never worn', high=1),
         fit('knots', (1.4, 12, 2.0, 1.0), 'A C B', 'each cord is a thing that was stolen; a red one was never found', high=1), w('wood', FW, 'A', 'for the hearth', 'jar', 'claims'), w('meal', LB, 'A', 'meal', 'jar', 'clothes'), w('claims-crate', CR, 'A C', 'what nobody has claimed', 'claims-basket', 'claims', 'scrolls'),
         w('cloth-c', CLOTH, 'C', 'behind the desk, for the look of it'), w('tray', TRAY, 'A', 'the bread tray'), w('mat-2', RUG, 'berth-2', 'by the bed'), w('robe', PEG, 'B C', 'the elder\'s robe'), w('herbs', EAR, 'table jar', 'for the pot'), w('oil', WJ, 'C B', 'lamp oil', 'papers', 'scrolls'),
         w('bed-shelf', SH, 'B', 'a cup and a comb', goods=g('household', 'the elder', 'some', 'a cup, a comb and a borrowed book')), w('fish', HB, 'jar table clothes', 'dried fish'), laid('callers', 'ledge-1', 'household', 'the household', 'few', 'cups for callers')],
     CarversHomes=[
+        fit('hangboards', (.9, 2, 2), 'C B', 'their bedding and their good cloth', high=1), fit('cradle', (0,), 'A B C', 'empty since spring; nobody will move it', ('bed-1', 'bed-2')),
         fit('carving', ('serpent', .78, 1.5), 'A', 'ordered by the eastern house, and late', ('bench',)), fit('carving', ('tree', .7, 1.3), 'B A', 'the eastern household shows this one to buyers', ('chest-e', 'jar-e')), fit('templates', (1.4, 4), 'A', 'border patterns', high=1),
         w('blanks', CR, 'A', 'blanks', 'food-w', 'bench'), w('dust', WB, 'A', 'chips, swept up twice a day', 'bench', 'blanks'), w('water-w', J, 'A', 'water, for the stone and the pot', 'food-w'), w('shelf-w', SH, 'A', 'crocks and rasps together', goods=g('household', 'the western household', 'full', 'crocks, and rasps among them')),
         w('roots-w', MIRR, 'table-w food-w', 'strung roots'), w('star-w', STAR, 'C', 'over the beds'), w('basket-w', LB, 'C A', 'clothes that need mending', 'chest-w'), w('cloth-w', CLOTH, 'C', 'the one good thing from the mother\'s house'), w('mat-w', RUG, 'berth-1', 'a mat after all, a worn one'),
@@ -156,7 +160,8 @@ WISHES = dict(
         w('star-w', STAR, 'A', 'over the bed'), w('mat-w', RUG, 'berth-1', 'by the bed'), w('eels', HB, 'table-w stock-1', 'smoked eel'), w('roots', MIRR, 'table-w stock-1 stock-2', 'strung roots'), w('herbs', EAR, 'stock-2 table-w', 'sold by the bunch'),
         w('dye-1', J, 'B', 'red dye', 'cloth-stock'), w('dye-2', WJ, 'B', 'blue dye', 'dye-1', 'cloth-stock'), w('cloth-2', CLOTH, 'B', 'last season\'s, marked down'), w('cloth-3', CLOTH, 'B', 'not for sale'), w('food-e', 'store barrel', 'B', 'meal', owner='the eastern family', contents='food', lock=0),
         w('pegs-e', PEG, 'B', 'small cloaks on low pegs'), w('mat-e2', RUG, 'berth-2', 'by the bed'), w('shelf-e', SH, 'B', 'bobbins and shears', goods=g('tools', 'the eastern family', 'full', 'bobbins, shears and pins')), w('yarn', WB, 'B', 'wound yarn', 'food-e', 'cloth-stock'),
-        w('pitcher-2', WJ, 'W', 'the small pitcher', 'pitcher'), w('tray-well', TRAY, 'W', 'dries in the draught'), w('pegs-well', PEG, 'W', 'the wash'), w('seat-w3', 'stool', 'W', 'children are washed here', user='both houses')],
+        w('pitcher-2', WJ, 'W', 'the small pitcher', 'pitcher'), w('tray-well', TRAY, 'W', 'dries in the draught'), w('pegs-well', PEG, 'W', 'the wash'), w('seat-w3', 'stool', 'W', 'children are washed here', user='both houses'),
+        fit('hangboards', (1.05, 2, 1), 'B', 'cloth for the stall, folded', high=1), fit('cradle', (1,), 'B', 'the youngest of the eastern house', ('children-east', 'bed-2'))],
     QuarryHouse=[
         fit('poles', (5, 2.4, .7), 'A', 'pry bars', ('boots', 'food')), w('coil-6', 'rope coil', 'A', 'hauling rope', 'rope', 'food', 'crew-chest'), w('wood', FW, 'A', 'the crew comes in wet', 'food', 'crew-chest'), w('dust', PEG, 'A', 'dust cloths'), w('meal', LB, 'A', 'roots', 'food', 'water'),
         w('helms', SH, 'A', 'lamps and wedges', goods=g('tools', 'the crew', 'full', 'lamps, wedges and a whistle')), w('star', STAR, 'A', 'for the two who did not come up'), w('tally', CLOTH, 'A', 'one stripe for each good week'), w('fish', HB, 'table food', 'dried fish'), w('roots', MIRR, 'table food', 'strung roots'), w('mat', RUG, 'crew-chest table', 'takes the grit off'),

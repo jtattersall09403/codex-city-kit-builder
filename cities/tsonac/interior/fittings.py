@@ -490,4 +490,163 @@ def hides(L=3.0, n=3, drop=.8, seed=1):
     return p
 
 
-MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern)}
+def drape(w=.9, cloth='blanket-a', seed=0):
+    """A woven cloth that keeps a place on the council's stone seats: from the floor's edge down the back, over the seat and a hand below it. y 0 is the edge."""
+    p = Piece(f'Drape-{int(w * 100)}-{seed}')
+    r, tone = np.random.default_rng(seed), ((.86, .50, .40), (1., .94, .84), (.56, .74, .68), (.90, .68, .42))[seed % 4]
+    prof = [(.30, .014), (.10, .020), (-.045, .018), (-.066, -.03), (-.066, -.24), (-.075, -.42), (-.12, -.446), (-.28, -.440), (-.500, -.442), (-.528, -.48), (-.535, -.60), (-.530, -.74 - .05 * r.random())]
+    d = np.r_[0, np.cumsum([hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(prof, prof[1:])])]
+    n, skew = 9, r.uniform(-.05, .05)
+    q, c = np.zeros((len(prof), n + 1, 3)), np.ones((len(prof), n + 1, 3))
+    for i, (y, z) in enumerate(prof):
+        for j in range(n + 1):
+            t = j / n - .5
+            f = .5 + .5 * sin(15 * t + 1.3 * i * .4 + seed)
+            hang = i > 8
+            q[i, j] = (t * w * (1 - .05 * hang) + skew * d[i], y - (.022 * f if hang or i in (3, 4) else 0) + .02 * sin(4 * t + seed) * (i in (0, 11)), z + (.012 * f if not hang else 0))
+            c[i, j] *= 1 - .22 * (1 - f) * (1 if hang else .5)
+    S.grid_part(p, q, 0, len(prof) - 1, lambda i, j: S.cell(cloth, j / n, 1 - d[i] / d[-1] * .97), c * np.array(tone), lambda i: i > 8)
+    return p
+
+
+def pad(r=.23, seed=0):
+    """A round seat of plaited straw, coiled from the middle out and pressed by use."""
+    p = Piece(f'Pad-{int(r * 100)}-{seed}')
+    g = .055 + .012 * (seed % 2)
+    n = 18
+    rings = [(r * .97, 0), (r, g * .5), (r * .93, g), (r * .78, g * .90), (r * .62, g * .98), (r * .45, g * .84), (r * .26, g * .88), (.01, g * .74)]
+    q = np.array([[(x * cos(2 * pi * j / n), x * sin(2 * pi * j / n), z + .003 * sin(3 * j + i)) for j in range(n + 1)] for i, (x, z) in enumerate(rings)])
+    tone = np.array(((1, .97, .90), (.86, .80, .70), (1, .84, .66))[seed % 3])
+    c = np.array([[tone * (.62 if i in (0, 3, 5) else 1) for j in range(n + 1)] for i in range(len(rings))])
+    S.grid(p, 'soft', q, lambda i, j: S.cell('plait', (j % 6) / 6 if j < n else 1., .5 + .0625 * i), c, about=(0, 0, -.3))
+    return p
+
+
+def standard(kind=0):
+    """The staff of one of the city's quarters, set in a cut stone: three carved blocks, one over another, that say who its people are, and a crest of plumes."""
+    p = Piece(f'Standard-{kind}')
+    r = p.rng
+    red, jade, gold, blue, bone = (.44, .15, .11), (.15, .32, .27), (.58, .41, .19), (.18, .24, .32), (.84, .78, .66)
+    tones = ((red, jade, gold), (jade, gold, red), (gold, red, blue), (blue, jade, red))[kind % 4]
+    p.box('slab', -.21, -.21, 0, .21, .21, .16, .030, 'z', jit=.008)
+    p.box('slab', -.14, -.14, .155, .14, .14, .30, .028, 'z', jit=.006, tint=(.90, .87, .82))
+    S.crooked(p, (0, 0, .28), (0, 0, 2.62), .036, .030, 9, .008)
+    for z in (.52, 1.46, 1.60):
+        for k in range(3):
+            S.ring(p, (0, 0, z + .022 * k), (1, 0, 0), (0, 1, 0), .036, .021, .009, 8, RED if k == 1 else (1, .95, .84))
+    z = 1.68
+    for b, (w, h) in enumerate(((.30, .22), (.36, .28), (.26, .20))):       # each block: a stepped frame round one sign, on both faces
+        t = tones[b]
+        p.box('timber', -w / 2, -.075, z, w / 2, .075, z + h, .016)
+        for s in (-1, 1):
+            y = s * .0765
+            for k, (m, hh, tone) in enumerate(((.88, .84, bone), (.76, .70, t))):
+                yy = y + s * .010 * k
+                with p.at(0, yy, z + h / 2):
+                    p.box('plaster', -w * m / 2, -.012, -h * hh / 2, w * m / 2, .012, h * hh / 2, .005, tint=tone)
+            with p.at(0, y + s * .020, z + h / 2, rx=-s * pi / 2):
+                sign = (kind + b) % 4
+                dark, t = gold if t != gold else red, bone
+                if sign == 0:                           # the sun: a boss and its rays
+                    p.lathe('plaster', [(h * .16, 0), (h * .13, .014), (0, .022)], n=9, tint=t)
+                    for a in range(8):
+                        u = 2 * pi * a / 8
+                        p.box('plaster', h * .21 * cos(u) - .010, h * .21 * sin(u) - .010, 0, h * .21 * cos(u) + .010, h * .21 * sin(u) + .010, .010, .002, 'z', tint=dark)
+                elif sign == 1:                         # water: three steps going down
+                    for a in range(3):
+                        p.box('plaster', -w * .26 + a * w * .17, -h * .20, 0, -w * .26 + (a + 1) * w * .17, h * (.18 - .12 * a), .012, .003, 'z', tint=t if a != 1 else dark)
+                elif sign == 2:                         # the eye
+                    for x in (-1, 1):
+                        with p.at(x * w * .15, 0, 0):
+                            p.lathe('plaster', [(h * .15, 0), (h * .15, .008), (h * .09, .009), (h * .08, .018), (0, .022)], n=9, tint=t if x < 0 else dark)
+                else:                                   # the tree: a stem and two arms
+                    p.box('plaster', -.012, -h * .24, 0, .012, h * .24, .012, .003, 'z', tint=dark)
+                    for x in (-1, 1):
+                        for e, l in ((-.06, .28), (.06, .22), (.18, .14)):
+                            p.box('plaster', min(x * .012, x * w * l), h * e, 0, max(x * .012, x * w * l), h * e + .020, .012, .003, 'z', tint=t)
+        z += h + .012
+    p.lathe('bits', [(.05, z - .01), (.075, z + .02), (.06, z + .06), (.03, z + .08), (0, z + .08)], n=9, uv0=(.55, .55), w=.3, tint=(.9, .8, .6))
+    m = 11
+    for i in range(m):                                  # plumes, spread in the plane of the blocks, the outer ones bowing over
+        a = pi * (.10 + .80 * i / (m - 1))
+        L = .52 * (.72 + .28 * sin(a)) * r.uniform(.94, 1.05)
+        dx, dz = cos(a), sin(a)
+        mid = np.array((dx * L * .5, r.uniform(-.02, .02), z + .05 + dz * L * .52))
+        tip = np.array((dx * L * 1.05, r.uniform(-.04, .04), z + .05 + dz * L - .10 * dx * dx))
+        base = np.array((dx * .035, 0, z + .04))
+        out = np.array((-dz, 0, dx))
+        tone = tones[i % 3]
+        for y in (1, -1):
+            v = [base - out * .006, mid - out * .026, tip - out * .012, tip + (tip - mid) * .10, tip + out * .012, mid + out * .026, base + out * .006]
+            shade = [np.array(tone) * k for k in (.5, .85, 1.1, 1.2, 1.1, .85, .5)]
+            p.face('plaster', v if y > 0 else v[::-1], tint=np.array(shade if y > 0 else shade[::-1]), normals=[(0, -.8 * y, .6)] * 7)
+    for s in (-1, 1):                                   # and two streamers of the quarter's cloth
+        q = np.array([[(s * (.15 + .03 * k) + (e - .5) * .085, .03 * sin(2.2 * k + s) - .02, 1.70 - .16 * k) for e in (0, .5, 1)] for k in range(6)])
+        S.sheet(p, 'soft', q, lambda i, j: S.cell('blanket-a' if kind % 2 else 'blanket-b', .1 + .2 * j / 2, .55 + .089 * i), np.array(tones[0]) * .8 + .2)
+    p.solid(-.21, -.21, 0, .21, .21, 2.6)
+    return p
+
+
+def cradle(seed=0):
+    """A child's bed on rockers: a deep basket plaited on a frame of bent rods, a hood over its head, a small blanket."""
+    p = Piece(f'Cradle-{seed}')
+    L, W, z0, h = .84, .46, .20, .30
+    for s in (-1, 1):                                   # the rockers, across it, with a post up each side
+        y = s * L * .30
+        S.bent(p, [(-.33, y, .085), (-.17, y, .032), (0, y, .020), (.17, y, .032), (.33, y, .085)], .020, .020, 6)
+        for x in (-1, 1):
+            S.bent(p, [(x * .15, y, .035), (x * .19, y, z0 + .06), (x * (W / 2 + .018), y, z0 + h + .05)], .016, .013, 6)
+            S.ring(p, (x * (W / 2 + .010), y, z0 + h - .012), (1, 0, 0), (0, 0, 1), .024, .020, .008, 6)
+    S.crooked(p, (0, -L * .30, .10), (0, L * .30, .10), .014, .014, 5, .003)
+    n, oval = 18, lambda k, a, z: np.array((k * W / 2 * np.sign(cos(a)) * abs(cos(a)) ** .75, k * L / 2 * np.sign(sin(a)) * abs(sin(a)) ** .75, z))
+    ang = [2 * pi * j / n for j in range(n + 1)]
+    for inside in (0, 1):
+        g = .014 * inside
+        rows = [(.80 - g, z0 + g), (.92 - g, z0 + h * .45), (1 - g * 1.5, z0 + h)]
+        q = np.array([[oval(k, a, z) for a in ang] for k, z in rows])
+        f = lambda i, j: (j * (W + L) * 1.5 / n / 3.657 * 2.2, .1 + i * .10)
+        dark = np.array([[(.62 if inside else (.80, .92, 1.)[i],) * 3 for j in range(n + 1)] for i in range(3)])
+        if inside:
+            q = q[::-1]
+            S.grid(p, 'mat', q, f, dark[::-1], shut=True, about=(0, 0, 9.))
+        else:
+            S.grid(p, 'mat', q, f, dark, shut=True)
+    e = [tuple(oval(1.0, a, z0 + h + .004)) for a in ang]
+    S.bent(p, e[:n // 2 + 1], .016, .016, 5)
+    S.bent(p, e[n // 2:], .016, .016, 5)
+    hood = np.array([[(W / 2 * 1.0 * cos(pi * j / 8), L / 2 * k, z0 + h + .30 * s * sin(pi * j / 8)) for j in range(9)] for k, s in ((.30, 1.), (.62, .96), (.88, .70), (1.0, .06))])
+    S.grid_part(p, hood, 0, 3, lambda i, j: (.1 + .055 * j, .55 + .08 * i), np.full(3, .95), None, 'mat')
+    S.bent(p, [tuple(v) for v in hood[0]], .014, .014, 5)
+    q = np.array([[(x * W * .43, L * (-.42 + .62 * i / 5), z0 + h * .62 + .055 * (1 - (abs(x)) ** 2.5) + .012 * sin(5 * i + 4 * x + seed) - .05 * (i == 0)) for x in np.linspace(-1, 1, 7)] for i in range(6)])
+    S.grid(p, 'soft', q, lambda i, j: S.cell('blanket-a' if seed % 2 else 'blanket-b', j / 6, 1 - .55 * i / 5), (1, .97, .92), about=(0, 0, -5))
+    S.cushion(p, .30, .17, .07, (0, L * .31, z0 + h * .60), .05, 'blanket-b', (1, .98, .95))
+    p.solid(-.30, -L / 2, 0, .30, L / 2, z0 + h)
+    return p
+
+
+def hangboards(w=1.05, n=2, seed=0):
+    """Two boards hung on cords from pegs in the wall, with the household's folded weaving on them, which is what it sells or sleeps in."""
+    p = Piece(f'Hangboards-{int(w * 100)}-{n}-{seed}')
+    r = p.rng
+    d, zs = .30, [1.18 + .44 * i for i in range(n)]
+    top = zs[-1] + .56
+    for s in (-1, 1):
+        x = s * (w / 2 - .07)
+        S.bent(p, [(x, .0, top - .02), (x, -.09, top), (x, -.13, top + .03)], .018, .013, 6)
+        for y in (-.02, -d + .02):
+            S.bent(p, [(x, -.075, top + .012), (x, y * .8 - .01, zs[-1] + .03), (x, y, zs[0] - .05)], .008, .008, 4, 'bits', (1, .95, .84), lambda a, k: (.55 + a * .3, .06 + .03 * k), False)
+            for z in zs:
+                with p.at(x, y, z - .040):              # the knot that holds the board up
+                    p.lathe('bits', [(0, -.022), (.020, 0), (0, .022)], n=5, uv0=(.75, .1), w=.06)
+    for i, z in enumerate(zs):
+        p.box('timber', -w / 2, -d, z - .024, w / 2, 0, z, .006, jit=.003)
+        x = -w / 2 + .12
+        while x + .30 < w / 2 - .06:
+            ww = r.uniform(.28, .36)
+            k = r.randint(2, 4)
+            S.folded(p, ww, .23, .034, k, (x + ww / 2, -d / 2, z), r.uniform(-.06, .06), r.choice(('blanket-a', 'blanket-b')), r.choice(((1, 1, 1), (.80, .56, .46), (.50, .72, .68), (.94, .70, .40), (.52, .56, .68))))
+            x += ww + r.uniform(.03, .10)
+    return p
+
+
+MAKERS = {f.__name__: f for f in (knots, loom, hideframe, wheel, templates, carving, hides, trays, poles, vat, quern, drape, pad, standard, cradle, hangboards)}

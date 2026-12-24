@@ -208,8 +208,9 @@ def throw(p, bed, top, z0, long, wide, y=0., slew=.12, down=(.34, .22), cloth='b
         grid_part(p, q, lo, hi, lambda i, j: cell(cloth, j / n, min(.999, ends(i))), dark * np.asarray(tint), lambda i: i < 4 or i > 7)
 
 
-def grid_part(p, q, lo, hi, uv, c, back=None):
+def grid_part(p, q, lo, hi, uv, c, back=None, mat='soft'):
     """Rows lo to hi of a cloth, its normals those of the whole, seen from both sides; `back(i)` says in which rows its under side can be seen at all."""
+    c = np.broadcast_to(np.asarray(c, 'f8'), q.shape)
     n = np.cross(np.gradient(q, axis=1), np.gradient(q, axis=0))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
     mid = n[q.shape[0] // 2, q.shape[1] // 2][2]
@@ -218,10 +219,10 @@ def grid_part(p, q, lo, hi, uv, c, back=None):
             at = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
             at = at if mid > 0 else at[::-1]
             w, N, C = [uv(*a) for a in at], [n[a] * (1 if mid > 0 else -1) for a in at], np.array([c[a] for a in at])
-            p.face('soft', [q[a] for a in at], uv=w, normals=N, tint=C)
+            p.face(mat, [q[a] for a in at], uv=w, normals=N, tint=C)
             if back and not back(i):
                 continue
-            p.face('soft', [q[a] - v * .003 for a, v in zip(at, N)][::-1], uv=w[::-1], normals=[-v for v in N][::-1], tint=C[::-1] * .86)      # cloth has two sides and a thickness
+            p.face(mat, [q[a] - v * .003 for a, v in zip(at, N)][::-1], uv=w[::-1], normals=[-v for v in N][::-1], tint=C[::-1] * .86)      # cloth has two sides and a thickness
 
 
 def folded(p, w, d, h=.036, layers=3, at=(0, 0, 0), a=0., cloth='blanket-b', tint=WHITE):
