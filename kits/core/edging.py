@@ -16,7 +16,10 @@ def _faces(lib,key,o):
   for p,*_ in rows:
    p=np.asarray(p,float)[:,:3]+o
    for i in range(1,len(p)-1):yield m,p[[0,i,i+1]]
-def survey(lib,rows,*,least=.045,most=.4,ends=()):
+ # Yards keep their paving as finished vertices, not as faces: without these a footway beside a yard seems to have nothing beside it.
+ for m,v in f.raw.items():
+  for t in np.asarray(v,float)[:,:3].reshape(-1,3,3):yield m,t+o
+def survey(lib,rows,*,least=.045,most=.65,ends=()):
  """[(p, q, outward normal, depth)] for each edge that drops to open ground. ends: road ends that have no kerb."""
  ground=[];skirt=[]
  for r in rows:
@@ -25,7 +28,7 @@ def survey(lib,rows,*,least=.045,most=.4,ends=()):
   for m,t in got.items():
    if m=='patina':continue
    t=np.array(t);n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);s=np.linalg.norm(n,axis=1);n/=s[:,None]+1e-12;ok=s>1e-7
-   if m=='basalt':k=ok&(abs(n[:,2])<.02)&(abs(np.ptp(t[:,:,2],axis=1)-.377)<.12);skirt+=zip(t[k],n[k])
+   if m=='basalt':k=ok&(abs(n[:,2])<.02);skirt+=zip(t[k],n[k])
    else:ground+=[(v,m=='setts' and r[0].startswith('Lane')) for v in t[ok&(n[:,2]>.7)]]
  T=np.array([t for t,_ in ground]);tree=sh.STRtree(sh.polygons(T[:,:,:2]))
  def level(x,y,z):
@@ -39,9 +42,12 @@ def survey(lib,rows,*,least=.045,most=.4,ends=()):
   return best
  edges={}
  for t,n in skirt:
-  i=[k for k in range(3) if np.hypot(*(t[k]-t[(k+1)%3])[:2])>.02 and min(t[k,2],t[(k+1)%3,2])>t[:,2].max()-.12]
-  if not i:continue
-  p,q=t[i[0]],t[(i[0]+1)%3];key=tuple(sorted((tuple(np.round(p,2)),tuple(np.round(q,2)))))
+  # Half of a skirt panel: one upright side of its full height, and the panel's top or its foot. Falling streets have leaning tops.
+  up=[k for k in range(3) if np.hypot(*(t[k]-t[(k+1)%3])[:2])<.004 and abs(abs(t[k,2]-t[(k+1)%3,2])-.377)<.03]
+  if not up:continue
+  a,b,v=t[up[0]],t[(up[0]+1)%3],t[(up[0]+2)%3];head,foot=(a,b) if a[2]>b[2] else (b,a)
+  if abs(v[2]-head[2])>=abs(v[2]-foot[2]) or np.hypot(*(v-head)[:2])<.02:continue
+  p,q=head,v;key=tuple(sorted((tuple(np.round(p,2)),tuple(np.round(q,2)))))
   if key in edges:continue
   m=(p+q)/2;sides=[level(*(m[:2]+n[:2]*o),m[2]) for o in (.07,-.07)]
   if None in sides:continue

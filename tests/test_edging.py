@@ -19,6 +19,14 @@ class Edging(unittest.TestCase):
   f=Fabric(out[0][0],0);lib[out[0][0]](f);p=np.concatenate([q[0] for q in f.faces['patina']])+out[0][1:4]
   self.assertLess(p[:,2].max(),1.03);self.assertLess(p[:,2].min(),.8);self.assertGreater(p[:,0].min(),2.7)
   up=[np.cross(q[1]-q[0],q[2]-q[0])[2] for q,*_ in f.faces['patina'][::5]];self.assertGreater(min(up),0)
+ def test_a_yard_kept_as_raw_vertices_counts(self):
+  def yard(f):
+   t=np.zeros((6,8),'f');t[:,:3]=[(3,0,.5),(8,0,.5),(8,4,.5),(3,0,.5),(8,4,.5),(3,4,.5)];t[:,5]=1;f.raw['wash']=t
+  self.assertAlmostEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),YardE0N0=yard)[0],4,2)
+ def test_a_falling_edge_is_dressed(self):
+  def lane(f):
+   f.face('wash',[(0,0,1),(3,0,1),(3,1,1.17),(0,1,1.17)]);f.face('basalt',[(3,0,1),(3,0,.623),(3,1,.793),(3,1,1.17)])
+  self.assertAlmostEqual(self.lay(LaneE0N0=lane,YardE0N0=slab('setts',3,8,.7))[0],1.014,2)
  def test_level_ground_and_a_carriageway_are_left_alone(self):
   self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),YardE0N0=slab('setts',3,8,.98))[1],[])
   self.assertEqual(self.lay(LaneE0N0=slab('wash',0,3,1.,True),LaneE1N0=slab('setts',3,8,.8))[1],[])
