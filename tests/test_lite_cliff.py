@@ -52,6 +52,17 @@ class Cliffs(unittest.TestCase):
     def test_a_blank_place_on_a_scan_is_found(self):
         from sheets import cliff as sheet
         g = np.random.default_rng(1); L = 1 + .2 * g.normal(size=(sheet.N, sheet.N)).astype('f4'); L[300:700, 300:700] = 1.; k = sheet.dull(L); self.assertGreater(float(k[450:550, 450:550].min()), .9); self.assertLess(float(k[1200:, 1200:].max()), .05)
+<<<<<<< HEAD
+
+    def test_a_blank_place_is_mended_with_sharp_stone(self):
+        from sheets import cliff as sheet
+        g = np.random.default_rng(1); L = 1 + .2 * g.normal(size=(sheet.N, sheet.N)).astype('f4'); L[300:700, 300:700] = 1.; M, _ = sheet.mended(L, L); self.assertGreater(float(M[350:650, 350:650].std()), .15); self.assertLess(float(sheet.dull(M).max()), .5)
+
+    def test_a_long_piece_moves_its_picture_between_its_ends(self):
+        m = cliff.run(self.C, 3, 16., 5.); P, U, *_ = m.merged()[self.C.mat]; x, u = P.reshape(-1, 3)[:, 0], np.mod(U.reshape(-1, 2)[:, 0], 1); front = lambda a, b: np.unique(np.round(np.mod(u - x / cliff.TILE[0], 1)[(x > a) & (x < b)], 1))
+        self.assertLess(len(front(0, .3)), len(front(3, 13)))
+=======
+>>>>>>> origin/main
 
     def test_blocks(self):
         for seed in range(3):

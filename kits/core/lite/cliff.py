@@ -341,7 +341,12 @@ def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high
         v, t = simplify(X, F, n); i = used[near.query(v)[1]]; info = {k: a.reshape(-1)[i] for k, a in I.items()}; W = bend(v, length, turn, radius); N, _ = normals(W, t, SHARP); _, u = normals(v, t)
         uv = boxed(v, t, u, tile, level=.45 if C.row else 1.05); uv[..., 1] -= C.dip * v[t][..., 0] / tile[1] * (np.abs(u[:, 1:2]) > .5)
         uv += np.stack((wave(v, 50, .34, 7.) / tile[0], wave(v, 51, .26, 8.) / tile[1]), -1)[t] * info['w'][t][..., None]      # the picture wanders between its ends, so no two places show the same part of it
+<<<<<<< HEAD
+        if length:                                  # by its two ends a piece shows what its neighbours do; between them, other parts of the picture, moved along its beds, so that no mark comes again at every joint or every width of the sheet
+            q = v[t].mean(1); x = q[:, 0] + .45 * _noise(q, seed + 53, .8, 2); k = np.floor((x - .6) / min(4.6, max(.5, length - 1.2))).astype(int); a = x < .6; b = x > length - .6; move = np.random.default_rng(seed + 54).uniform(.22, .78, 12)[np.clip(k, 0, 11)]; uv[..., 0] += np.where(a, 0., np.where(b, 1 - length / tile[0] if short else 0., move))[:, None] * (np.abs(u[:, :1]) <= .7)
+=======
         if short: q = v[t].mean(1); uv[..., 0] += ((q[:, 0] + .5 * _noise(q, seed + 52, .8, 2) > length / 2) * (1 - length / tile[0]))[:, None] * (np.abs(u[:, :1]) <= .7)     # too short for the whole picture: it keeps its size, each half goes on from its own neighbour, and they meet along a torn line in the middle
+>>>>>>> origin/main
         return paint(C, v, t, N, u, info, tint, uv, np.zeros(len(t), bool), W)
     whole, tris = made, int(max(tris, min(MOST, tris * FINE)))
     def made(n):
