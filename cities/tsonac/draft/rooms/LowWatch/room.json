@@ -61,7 +61,7 @@
 {"id":"candle-2","kind":"candle","at":[0.14,4.114,2.05],
 "light":true,"light_at":[0.4,4.114,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":4420,"draws":71,"solids":29,"placed":28,"models":23,"sheets":10,"textureMB":52.0,"lights":5},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":4434,"draws":71,"solids":29,"placed":28,"models":23,"sheets":10,"textureMB":52.0,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/b05a66f1889e03a6","mesh":"ARGTsoInWallWatch20","type":"STAT","slot":null,"position":[383.999,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/LowWatch"},

@@ -154,7 +154,7 @@
 {"id":"candle-4","kind":"candle","at":[1.371,7.174,2.05],
 "light":true,"light_at":[1.371,6.914,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":43081,"draws":248,"solids":101,"placed":90,"models":73,"sheets":10,"textureMB":54.0,"lights":12},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":43086,"draws":248,"solids":101,"placed":90,"models":73,"sheets":10,"textureMB":54.0,"lights":12},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/52269926da736f4d","mesh":"ARGTsoInOpenHomeElderx3p212Post1222200","type":"STAT","slot":null,"position":[436.8,512.001,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CarversHomes"},

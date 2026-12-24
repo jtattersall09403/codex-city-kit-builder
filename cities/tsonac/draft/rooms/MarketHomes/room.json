@@ -129,7 +129,7 @@
 {"id":"candle-2","kind":"candle","at":[0.14,4.114,2.05],
 "light":true,"light_at":[0.4,4.114,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":30023,"draws":212,"solids":88,"placed":74,"models":65,"sheets":12,"textureMB":54.0,"lights":9},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":30073,"draws":212,"solids":88,"placed":74,"models":65,"sheets":12,"textureMB":54.0,"lights":9},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/7436c5661b158d6a","mesh":"ARGTsoInPartyHomeWatch10","type":"STAT","slot":null,"position":[372.799,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/MarketHomes"},
