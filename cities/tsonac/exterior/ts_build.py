@@ -1703,6 +1703,7 @@ def city(lod=0):
     c.rocks = ts_rocks.place(_o, ROADS, land, T.QUAY_EDGE)
     eyes = [(x, y, q[4] + 1.65) for r in T.FLATS.values() for q in r for a in [T.m2(q)] for x in np.arange(a[0] + 1.2, a[2], 3.6) for y in np.arange(a[1] + 1.2, a[3], 3.6)]
     sleeper_green.lay(c, K.GREEN, eyes, BARE)
+    ts_street.banners(c, edge)          # last, so that no spot before them changes its id
     if not lod:
         closed(c)
     return c

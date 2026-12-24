@@ -6340,5 +6340,41 @@
 "yaw": null,
 "bounds": null,
 "note": "00GV_ArgonianTotem01"
+},
+{
+"id": "tsonac/41bdc6a898a82d72",
+"role": "banner",
+"building": "TreeMindersHall",
+"pos": [
+126880.8,
+144100.0,
+711.4
+],
+"extent": [
+0.95,
+0.1
+],
+"height": 2.33,
+"yaw": -3.14159,
+"bounds": null,
+"note": "ArgoniaBannerSiseiXul; pos is the middle of its rod, under the lintel; height is the longest cloth that clears the paving by 0.75 m"
+},
+{
+"id": "tsonac/e4567b56e3d1c92e",
+"role": "banner",
+"building": "TreeMindersHall",
+"pos": [
+126465.0,
+144100.0,
+711.4
+],
+"extent": [
+0.95,
+0.1
+],
+"height": 2.33,
+"yaw": -3.14159,
+"bounds": null,
+"note": "ArgoniaBannerSiseiXul; pos is the middle of its rod, under the lintel; height is the longest cloth that clears the paving by 0.75 m"
 }
 ]

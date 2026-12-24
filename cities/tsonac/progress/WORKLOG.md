@@ -82,3 +82,4 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | piece | stepped stall stands and the woven cloth sheet | 90 | own mark | the yellow stand alone is placed; not seen in the game | this commit |
 | cost | every model inside docs/cost.md | 100 | measured | nothing: 680,550 triangles before, about 586,700 now; the test holds each limit | this commit |
 | piece | roof shades and the masons' shelter, lapped boards in place of reed | 88 | own mark | board edges dead straight | this commit |
+| dress | two places for the owners’ banner on the Tree-Minders’ Hall, in the porch bays beside the door on Hist Square | 90 | own mark | the cloth itself is the project’s | this commit |

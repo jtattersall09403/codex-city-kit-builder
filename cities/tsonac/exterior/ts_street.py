@@ -258,6 +258,16 @@ def signs(city, edge, open_):
         city.reserve.append(dict(kind='sign', building=what, pos=(at(x, y) + Z * 2.7).round(3).tolist(), note='00GV_ArgonianTotem01'))
 
 
+def banners(city, edge):
+    """Where the owners of a hall hang their own banner: under the lintel of the porch bay on each side of the door that faces Hist Square. The cloths are the project's."""
+    k = 'TreeMindersHall'; v = T.BUILD[k]; E = edge(T.m2(v['rect']), 'N')
+    over = next(l['pos'][2] + l['hang'] for l in city.lamps if l['building'] == k and 'hang' in l)
+    n = 4          # its bays, as the porch sets its piers
+    for i in (0, 2):
+        city.reserve.append(dict(kind='banner', building=k, pos=E.at(.46 + (E.len - .92) * (i + .5) / n, .40, over).round(3).tolist(), yaw=E.yaw, size=[.95, .10], height=round(over - v['floor'] - .75, 2),
+                                 note='ArgoniaBannerSiseiXul; pos is the middle of its rod, under the lintel; height is the longest cloth that clears the paving by 0.75 m'))
+
+
 def lights(lamps):
     """Which lamps cast light: fires first, then lanterns kept apart, so no spot has more than six and the heaviest square stays inside Skyrim's own count."""
     rows = [dict(l, radius=fire.OUTDOORS.get(l['kind'], fire.KINDS[l['kind']]['reach'])) for l in lamps]
