@@ -13,7 +13,7 @@ far     True for a far cut (<model>_lod_0.nif): Skyrim's own far flags, no verte
 A shape over 65,535 corners is split. Corners shared by position, UV, normal and colour are written once.
 Every file is read back by the writer; one that differs from what was asked stops the run.
 """
-import math, os, struct, subprocess, hashlib
+import math, os, struct, subprocess, sys, hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
