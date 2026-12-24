@@ -18,7 +18,7 @@ except ImportError:
 @unittest.skipIf(kit is None, 'the sculptor needs scipy, scikit-image and fast-simplification')
 class Ways(unittest.TestCase):
     def test_a_body_walks_up_every_way(self):
-        lookout = {'rocks-mesa': 11.2, 'rocks-black-coast': 12.8, 'rocks-root-bank': 9.5, 'rocks-red-clay': 10., 'rocks-ridge': 10.}
+        lookout = {'rocks-mesa': 10.6, 'rocks-black-coast': 12.8, 'rocks-root-bank': 9.8, 'rocks-red-clay': 9.8, 'rocks-ridge': 9.8}
         for c in kit.countries.KINDS:
             for k, m in kit.pieces(c, [k for k in walk.UP if k in kit.names(c)]).items():
                 want = lookout.get(c) if k == 'Landmark' else m.high - .35      # the river's fall is gone up from the land behind it

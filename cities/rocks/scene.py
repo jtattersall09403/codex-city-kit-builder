@@ -29,9 +29,17 @@ def ground(height, x0, x1, y0, y1, step=1., mat='ground', col=None):
     m.grid(mat, P, np.stack((X, Y), -1) / 4., np.clip(c, .3, 1.2) if col is None else col(X, Y, Z)); return m.merged()
 
 
+def solid(parts):
+    """Turf, stone and wood on the shared sheet are solid, and are lit so, as the game does; only its leaves and blades are cut out."""
+    if 'cover' not in parts: return parts
+    v = 1 - np.asarray(parts['cover'][1])[..., 1].mean(1); k = (v < .605) | (v > .852); return {**{m: r for m, r in parts.items() if m != 'cover'}, **{m: [a[q] for a in parts['cover']] for m, q in (('cover', ~k), ('covered', k)) if q.any()}}
+
+
 def draw(name, pieces, refs, views, out=None, **more):
+    for n in ('.png', '_n.png'):
+        if not (MAPS / f'covered{n}').exists(): (MAPS / f'covered{n}').symlink_to(f'cover{n}')
     WORK.mkdir(parents=True, exist_ok=True); f = WORK / f'{name}.pkl'; out = Path(out or WORK / 'shots'); out.mkdir(parents=True, exist_ok=True); used = {r[0] for r in refs}
-    f.write_bytes(pickle.dumps(dict(pieces={k: {q: [(a.shape, a.astype('f4').tobytes()) for a in r] for q, r in (v.merged() if isinstance(v, Mesh) else v).items()} for k, v in pieces.items() if k in used}, refs=[(k, tuple(map(float, a)), float(t), float(z)) for k, a, t, z in refs], views=[{k: tuple(map(float, v)) if k in ('eye', 'aim') else float(v) if k in ('lens', 'exposure') else v for k, v in w.items()} for w in views], maps=str(MAPS), skins={**SKINS, **more.pop('skins', {})}, cutout=more.pop('cutout', ('cover',)), **more)))
+    f.write_bytes(pickle.dumps(dict(pieces={k: {q: [(a.shape, a.astype('f4').tobytes()) for a in r] for q, r in solid(v.merged() if isinstance(v, Mesh) else v).items()} for k, v in pieces.items() if k in used}, refs=[(k, tuple(map(float, a)), float(t), float(z)) for k, a, t, z in refs], views=[{k: tuple(map(float, v)) if k in ('eye', 'aim') else float(v) if k in ('lens', 'exposure') else v for k, v in w.items()} for w in views], maps=str(MAPS), skins={**SKINS, **more.pop('skins', {})}, cutout=more.pop('cutout', ('cover',)), **more)))
     r = subprocess.run([BLENDER, '-b', '-P', str(Path(__file__).with_name('look.py')), '--', str(f), str(out)], capture_output=True, text=True)
     if r.returncode or 'Traceback' in r.stdout + r.stderr: raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
     print('\n'.join(x for x in r.stdout.splitlines() if x.startswith('shot'))); return out

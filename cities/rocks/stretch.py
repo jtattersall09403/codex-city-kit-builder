@@ -49,6 +49,7 @@ class Land:
         for (k, x, y, z, yaw), v in zip(chain, swap):
             m = self.P[k]; h = m.ends[1][2] / 2; d = m.up / cos(h); a = yaw + h
             for n, at in ([(v, 0)] if isinstance(v, str) else v or []):
+                if getattr(self.P[n], 'wrap', False): r = (n, x - m.up * sin(yaw), y + m.up * cos(yaw), z + high, yaw); out.append(r); continue
                 r = (n, x - d * sin(a) + at * cos(yaw), y + d * cos(a) + at * sin(yaw), z + high, yaw); out.append(r)
                 if keep: S.append(self.line(*r))
         if S: self.levels.append(np.concatenate(S))
@@ -59,11 +60,16 @@ class Land:
         return self.levels[0][n]
 
     def height(self, X, Y):
+        """The lie of the land. Where a face dies away the land behind it does not: it comes down past the end in a slope of its own, long where the face was high."""
         from scipy.spatial import cKDTree
-        X, Y = np.asarray(X, float), np.asarray(Y, float); q = np.stack((X, Y), -1); D = np.full(X.shape, -1e9); H = np.full(X.shape, -1e9); deep = np.ones(X.shape); best = np.full(X.shape, 1e9)
+        from scipy.ndimage import maximum_filter1d
+        X, Y = np.asarray(X, float), np.asarray(Y, float); q = np.stack((X, Y), -1); D = np.full(X.shape, -1e9); best = np.full(X.shape, 1e9); n = _noise(np.stack((X, Y, 0 * X), -1), 31, 9., 3); up = []
         for i, L in enumerate(self.levels):
-            r, j = cKDTree(L[:, :2]).query(q); d = -(X - L[j, 0]) * np.sin(L[j, 2]) + (Y - L[j, 1]) * np.cos(L[j, 2]); past = np.abs((X - L[j, 0]) * np.cos(L[j, 2]) + (Y - L[j, 1]) * np.sin(L[j, 2])); end = (j == 0) | (j == len(L) - 1); h = L[j, 3] - 1.2 * np.maximum(past - .3, 0) * end; near = r < best; D = np.where(near, d, D); deep = np.where(near, L[j, 4], deep); best = np.minimum(best, r); H = np.maximum(H, np.where(d > -.2, h, -1e9))
-        f = self.base(X, Y, D); return f + (np.maximum(H - .06, f) - f) * soft((D - deep) / 1.) + 0 * X, D
+            r, j = cKDTree(L[:, :2]).query(q); d = -(X - L[j, 0]) * np.sin(L[j, 2]) + (Y - L[j, 1]) * np.cos(L[j, 2]); past = np.abs((X - L[j, 0]) * np.cos(L[j, 2]) + (Y - L[j, 1]) * np.sin(L[j, 2])) * ((j == 0) | (j == len(L) - 1)); d = d + n * 2.2 * soft((past - 1) / 8.)
+            full = maximum_filter1d(L[:, 3], 41, mode='nearest'); wide = 1. + 3. * np.clip(full - L[:, 3], 0, 9)[j] + 3. * np.clip(full[j], 0, 9) * soft(past / 5.) * (full[j] > -90); D = np.where(r < best, d, D); best = np.minimum(best, r); up.append((full[j], (d - L[j, 4]) / wide * (1 + .25 * n * (wide > 2))))
+        f = self.base(X, Y, D)
+        for h, k in up: f = np.maximum(f, f + (h - .06 - f) * soft(k)) if h.max() > -90 else f
+        return f + 0 * X, D
 
     def at(self, x, y): return float(self.height(np.array([[x]]), np.array([[y]]))[0][0, 0])
 
@@ -77,15 +83,41 @@ class Land:
         """A picture from `eye` to `aim` (x, y), `up` metres over the ground or water there."""
         self.view.append(dict(name=name, eye=(*eye, max(self.at(*eye), getattr(self, 'water', -99)) + up), aim=(*aim, look), lens=lens, size=(1200, 720), spp=8, man=person)); return self
 
-    def draw(self, pick=(), big=False, step=.45, earth=None):
+    def strew(self, refs, out, gap=3.4, share=.8):
+        """Small stones along the foot of a chain, thicker in some places than in others."""
+        if 'Strew' not in self.names: return self
+        for r in refs:
+            self.need(r[0]); L = self.P[r[0]].length
+            for a in np.arange(gap * .4, L, gap):
+                if self.g.random() < share:
+                    u, o = a + self.g.uniform(-.8, .8), self.g.uniform(*out); q = [self.at(*self.spot(r, u + i, o + j)) for i, j in ((0, 0), (1.2, 0), (-1.2, 0), (0, .8), (0, -.8))]; self.foot('Strew', r, u, o, r[4] * 0 + self.g.normal(0, .3), sink=.02 + q[0] - min(min(q), q[0]))
+        return self
+
+    def strewn(self, r, n=14):
+        """The same round a rock that stands alone."""
+        if 'Strew' in self.names:
+            for i in range(n): a = i * 6.28 / n + self.g.uniform(-.2, .2); q = r * self.g.uniform(.55, 1.05); x, y = q * cos(a), q * sin(a) * .9; self.put('Strew', x, y, self.at(x, y) - .02, self.g.uniform(0, 6))
+        return self
+
+    def ring(self, earth):
+        """Round whatever stands alone the turf stops and the ground is trodden, wet or stony: so it stands in the ground and not on it."""
+        spots = [(r[1][0], r[1][1], .5 * float(np.max(np.subtract(*self.P[r[0]].bounds()[::-1])[:2])) * r[3]) for r in self.refs if r[0] in self.P and not getattr(self.P[r[0]], 'length', 0) and self.P[r[0]].high > .25]
+        def f(X, Y, Z, d):
+            c, b = earth(X, Y, Z, d); s = np.array(EARTH[self.country]['soil']); n = _noise(np.stack((X, Y, 0 * X), -1), 27, 1.6, 3)
+            b0 = b
+            for x, y, r in spots: b = np.maximum(b, 1 - soft((np.hypot(X - x, Y - y) - r * .85 + .5 * n) / .8))
+            wet = c.sum(-1, keepdims=True) * 0 + 1 if not hasattr(self, 'water') else (1 - .55 * soft((self.water + .22 + .10 * n - Z) / .16))[..., None]; b = np.maximum(b, 0); k = torn(np.stack((X, Y, 0 * X), -1), b); k = np.where(b > b0, k, 0); return blend(k, s * (1 + .22 * n)[..., None] * wet, c), np.maximum(k, b0)
+        self.near = f
+
+    def draw(self, pick=(), big=False, step=.33, earth=None):
         """earth(X, Y, Z, d) -> (colour, share of bare soil)."""
         E = np.concatenate(self.levels); R = np.array([r[1][:2] for r in self.refs]); lo, hi = np.minimum(E[:, :2].min(0), R.min(0)) - 26, np.maximum(E[:, :2].max(0), R.max(0)) + 26; made = {}
         def field(a, b, s, sink=0., hole=None):
-            X, Y = np.meshgrid(np.arange(a[0], b[0] + s, s), np.arange(a[1], b[1] + s, s)); Z, d = self.height(X, Y); Z = Z - sink; col, bare = earth(X, Y, Z, d); m = scene.Mesh(); P = np.stack((X, Y, Z), -1); uv = np.stack((X, Y), -1) / 3.; i = np.arange(X.size).reshape(X.shape); T = np.concatenate((np.stack((i[:-1, :-1], i[:-1, 1:], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[1:, :-1]), -1).reshape(-1, 3))); p = P.reshape(-1, 3); n = np.zeros_like(p); f = np.cross(p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]); np.add.at(n, T.ravel(), np.repeat(f, 3, 0)); n /= np.linalg.norm(n, axis=1, keepdims=True); k = bare.reshape(-1)[T].mean(1) > .5; T, f, k = (T, f, k) if hole is None else (lambda o: (T[o], f[o], k[o]))(~((p[T].mean(1)[:, :2] > hole[0] + 4) & (p[T].mean(1)[:, :2] < hole[1] - 4)).all(1)); steep = f[:, 2] / np.linalg.norm(f, axis=1) < .62; k |= steep
+            X, Y = np.meshgrid(np.arange(a[0], b[0] + s, s), np.arange(a[1], b[1] + s, s)); Z, d = self.height(X, Y); Z = Z - sink; col, bare = earth(X, Y, Z, d); m = scene.Mesh(); P = np.stack((X, Y, Z), -1); uv = np.stack((X, Y), -1) / 3.; i = np.arange(X.size).reshape(X.shape); T = np.concatenate((np.stack((i[:-1, :-1], i[:-1, 1:], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[1:, :-1]), -1).reshape(-1, 3))); p = P.reshape(-1, 3); n = np.zeros_like(p); f = np.cross(p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]); np.add.at(n, T.ravel(), np.repeat(f, 3, 0)); n /= np.linalg.norm(n, axis=1, keepdims=True); k = (bare.reshape(-1)[T].mean(1) > .5) & (s < 5); T, f, k = (T, f, k) if hole is None else (lambda o: (T[o], f[o], k[o]))(~((p[T].mean(1)[:, :2] > hole[0] + 4) & (p[T].mean(1)[:, :2] < hole[1] - 4)).all(1)); steep = f[:, 2] / np.linalg.norm(f, axis=1) < .62; k |= steep
             for mat, q in (('ground', ~k), ('soil', k)):
                 if q.any(): m._put(mat, p[T[q]], uv.reshape(-1, 2)[T[q]], col.reshape(-1, 3)[T[q]], n[T[q]])
             return m.merged()
-        made['g'] = field(lo, hi, step); made['far'] = field(lo - 380, hi + 380, 8., .25, (lo, hi)); refs = [*self.refs, ('g', (0, 0, 0), 0, 1), ('far', (0, 0, 0), 0, 1)]
+        self.ring(earth); earth = self.near; made['g'] = field(lo, hi, step); made['far'] = field(lo - 380, hi + 380, 8., .25, (lo, hi)); refs = [*self.refs, ('g', (0, 0, 0), 0, 1), ('far', (0, 0, 0), 0, 1)]
         if hasattr(self, 'water'): q = scene.Mesh(); a, b = lo - 380, hi + 380; q.quad('water', (a[0], a[1], self.water), (b[0], a[1], self.water), (b[0], b[1], self.water), (a[0], b[1], self.water)); made['w'] = q.merged(); refs.append(('w', (0, 0, 0), 0, 1))
         for k, (q, at, yaw) in self.loose.items(): made[k] = q; refs.append((k, at, yaw, 1))
         views = [dict(v) for v in self.view if not pick or v['name'] in pick]; made['man'] = scene.person()
@@ -118,12 +150,25 @@ OWN = {
 SEA = {'rocks-black-coast': ('edge',)}               # stretches that stand in water
 
 
+def match():
+    """What turns the picture's own ground into the colour of the kits' turf, so that no edge shows where a piece ends and the land goes on."""
+    from PIL import Image
+    from sheets.cliff import ROWS
+    g, c = (np.asarray(Image.open(kit.MAPS / f'{k}.png').convert('RGB'), float) / 255 for k in ('ground', 'cover')); p, q = ROWS['turf']; return ((c[int(p * len(c)) + 8:int(q * len(c)) - 8] ** 2.2).mean((0, 1)) / (g ** 2.2).mean((0, 1)))
+
+
+def torn(P, b): return np.clip(b + .9 * b * (1 - b) * 2 * _noise(P, 24, 1.1, 3), 0, 1)
+
+
+def blend(b, soil, turf): k = soft((b - .3) / .4)[..., None]; return soil * k + turf * (1 - k)
+
+
 def earth(country, bare=None, water=None):
-    e = EARTH[country]
+    e = dict(EARTH[country]); e['turf'] = np.array(kit.countries.KINDS[country].bank.turf) * match()
     def f(X, Y, Z, d):
-        P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < 1.4)
+        P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < 1.4) * soft((1.7 - Z + .5 * n) / 1.)
         if water is not None: b = np.maximum(b, soft((water + e.get('wet', .5) + .15 * n - Z) / .2))
-        c = np.where((b > .5)[..., None], np.array(e['soil']) * (1 + .18 * n)[..., None], np.array(e['turf']) * (1 + .22 * n + .22 * m)[..., None])
+        b = torn(P, b); c = blend(b, np.array(e['soil']) * (1 + .18 * n)[..., None], np.array(e['turf']) * (1 + .22 * n + .22 * m)[..., None])
         if water is not None: c = c * (1 - .45 * soft((water + .25 - Z) / .3))[..., None]
         return np.clip(c, .02, 2.2), b
     return f
@@ -161,7 +206,7 @@ def edge(c):
     n = [k[0] for k in A]
     if 'foot' in K.has: L.foot('Scree10', A[1], 0, .2, 0); L.foot('Talus', A[4], 1.5, .3, 0); L.foot('Scree06', A[4], 9, .2, 0); L.foot('Fallen', A[6], -1, .5, 0); L.foot('Scree10', A[7], .5, .2, 0); L.foot('Scree06', A[0], 5, .1, 0)
     for k, i, a, o in (('Boulder50A', 4, 5, 8), ('Boulder25A', 4, 1, 6), ('Boulder25B', 4, 11, 5.5), ('Boulder12A', 1, 4, 6), ('Boulder12B', 4, 8, 10), ('Boulder05A', 4, 4, 11), ('Boulder05B', 4, 7, 6), ('Boulder12A', 7, 5, 7), ('Boulder50B', 7, 2, 9), ('Boulder05A', 7, 6, 6), ('Boulder05B', 1, 6, 5), ('Boulder25B', 0, 4, 7), ('Boulder12B', 8, 3, 5)): L.foot(k, A[i], a, o, sink=.12)
-    own(L, c, 'edge', A); mid = L.spot(A[4], 7, 0); n = np.array((sin(A[4][4]), -cos(A[4][4]))); f = np.array((cos(A[4][4]), sin(A[4][4]))); man = L.spot(A[4], 9.5, 7.5); tall = 21 if K.stack else 11
+    L.strew(A[1:-1], (1.2, 4.)); L.strew(A[1:-1], (3.5, 8.), 6., .6); own(L, c, 'edge', A); mid = L.spot(A[4], 7, 0); n = np.array((sin(A[4][4]), -cos(A[4][4]))); f = np.array((cos(A[4][4]), sin(A[4][4]))); man = L.spot(A[4], 9.5, 7.5); tall = 21 if K.stack else 11
     L.shot(f'{c}-front', mid + n * 50 - f * 4, mid + f * 2, 3., tall * .42, 30, man); L.shot(f'{c}-near', man + n * 9 + f * 3, man - n * 8 - f * 2, 1.8, 3.6, 24, man); L.shot(f'{c}-far', mid + n * 200 - f * 30, mid, 6., tall * .5, 82); return L
 
 
@@ -170,7 +215,8 @@ def foot(c):
     L = Land(c, seed=7, base=rolling(.3, 13, 9)); K = L.kind; A = L.chain(['EndL', 'Run06', 8, 'StairCliff', -12, 'In', 'Run10', 'Hollow', 'Out', 'Run16', 6, 'EndR']); own(L, c, 'foot', A)
     L.foot('OutcropTall', A[7], 7, 11, sink=.5); L.foot('OutcropMid', A[0], 3, 10, sink=.45); L.foot('OutcropLow', A[2], 13, 7, sink=.3); L.foot('Ledge', A[4], -2, 7, sink=.2); L.foot('Shelf', A[7], 14, 6, sink=.3); L.foot('Talus', A[7], 1, .3, 0); L.foot('Fallen', A[4], 1, .4, 0)
     for k, i, a, o in (('Boulder25B', 2, 9, 6), ('Boulder12A', 5, 2, 6), ('Boulder05A', 5, 5, 7), ('Boulder12B', 7, 3, 7), ('Boulder25A', 0, 5, 5), ('Boulder05B', 2, 1, 7)): L.foot(k, A[i], a, o, sink=.1)
-    s = A[2]; L.shot(f'{c}-stair', L.spot(s, 4, 17), L.spot(s, 5, 0), 2., 2.3, 24, L.spot(s, 5.4, 1.4)); h = A[5]; L.shot(f'{c}-hollow', L.spot(h, 6, 14), L.spot(h, 4.6, 0), 1.7, 2., 24, L.spot(h, 5, 2.5)); r = A[7]; L.shot(f'{c}-right', L.spot(r, 12, 25), L.spot(r, 9, 0), 1.9, 2.4, 25, L.spot(r, 9, 4)); l = A[0]; L.shot(f'{c}-left', L.spot(l, 9, 22), L.spot(l, 5, 0), 1.9, 2., 25); return L
+    L.strew(A, (.9, 3.)); L.strew(A, (3., 9.), 5., .5)
+    s = A[2]; L.shot(f'{c}-stair', L.spot(s, -2.5, 11), L.spot(s, 4.6, 0), 2.2, 2.4, 24, L.spot(s, 1.4, 2.2)); h = A[5]; L.shot(f'{c}-hollow', L.spot(h, 6, 14), L.spot(h, 4.6, 0), 1.7, 2., 24, L.spot(h, 5, 2.5)); r = A[7]; L.shot(f'{c}-right', L.spot(r, 12, 25), L.spot(r, 9, 0), 1.9, 2.4, 25, L.spot(r, 9, 4)); l = A[0]; L.shot(f'{c}-left', L.spot(l, 9, 22), L.spot(l, 5, 0), 1.9, 2., 25); return L
 
 
 def bank(c, tag):
@@ -180,7 +226,7 @@ def bank(c, tag):
     A = L.chain([*first, f'BankOn{tag}', *has('StepsBank'), *has('Wattle'), f'BankIn{tag}', *has('Logs'), -8, f'BankOn{tag}', f'BankOut{tag}', *has('RampBank'), *has('Laid'), f'BankOn{tag}', *last]); n = [k[0] for k in A]
     for k, i, a, o in (('Boulder12A', 1, 3, 2.5), ('Boulder05A', 1, 5, 1.8), ('Boulder05B', len(A) - 2, 3, 1.6), ('Boulder25A', len(A) - 1, 1, 2.6)):
         if k in N: L.foot(k, A[i], a, o, sink=.12)
-    own(L, c, 'bank' + tag, A)
+    L.strew(A, (1.1, 2.1), 3., .75); own(L, c, 'bank' + tag, A)
     if 'Landing' in N and tag == '15': afloat(L, 'Landing', A[n.index('StepsBank15')], .5, 3.9, 0)
     h = float(tag) / 10; i = n.index(f'BankIn{tag}'); q = A[i]; out = 2.4 + 1.2 * h; near = L.spot(A[1], 6, out + 1.5); L.shot(f'{c}-bank{tag}', near, L.spot(q, 1, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(A[1], 4, -2.6)); r = A[n.index(f'BankOut{tag}')]; e = A[-2]; L.shot(f'{c}-bank{tag}b', L.spot(e, 2, out + 2.5), L.spot(e, -3, 0), 1.5 + .2 * h, .25 + .25 * h, 26, L.spot(e, 3, -2.6))
     if 'cliff' not in K.has and tag == '15': b = L.spot(q, 0, 0); L.shot(f'{c}-far', b + (-25., -198.), b, 7., 1., 115)      # a country without cliffs is seen from afar by its banks
@@ -190,16 +236,20 @@ def bank(c, tag):
 def slopes(c):
     """The long side of the ridge, that a walker goes up."""
     L = Land(c, seed=15, base=rolling(.3, 13, 9)); A = L.chain(['Slope06', 7, 'Slope10', -5, 'Slope06', 6, 'Slope10']); L.foot('Tilted', A[1], 2, 4.5, .1); L.foot('Boulder25A', A[3], 5, 4); L.foot('Boulder12B', A[0], 2, 3); L.foot('Tilted', A[3], 1, 6, .25)
-    L.shot(f'{c}-slopes', L.spot(A[1], 12, 21), L.spot(A[1], 7, 0), 1.8, 1.3, 24, L.spot(A[1], 7, -3.6)); return L
+    L.shot(f'{c}-slopes', L.spot(A[1], -5, 11), L.spot(A[1], 5, -2), 1.9, 2., 24, L.spot(A[1], 3, -3.6)); return L
 
 
 def falling(high, wide=3.1, at=13.5):
     """White water, for the picture only: the place gives its own."""
-    m = scene.Mesh(); g = np.random.default_rng(4)
-    for i in range(90):
-        x = at + g.uniform(-.5, .5) * wide; w = g.uniform(.05, .20); c = .30 + .42 * g.random(); z = np.linspace(high, g.uniform(-.2, 6.) if i % 3 == 0 else -.2, 12); u = np.linspace(0, 1, 12); y = np.where(u < .05, 1.6, .75 - 1.5 * np.sqrt(np.clip(1 - z / high, 0, 1)) - .1 * g.random()); f = 1 + .9 * u
-        for k in range(11): m.quad('white', *[(x + (x - at) * .5 * u[j] + s * w / 2 * f[j], y[j], z[j]) for s, j in ((-1, k + 1), (1, k + 1), (1, k), (-1, k))], col=(c, c, c))
-    for i in range(26): a, r_ = g.uniform(0, 6.28), g.uniform(.3, 2.6); s = g.uniform(.25, .7); o = np.array((at + cos(a) * r_, -1.6 - abs(sin(a)) * r_ * .8, -.135 + .004 * i)); m.quad('white', o + (-s, -s * .6, 0), o + (s, -s * .4, 0), o + (s * .7, s * .6, 0), o + (-s * .8, s * .4, 0), col=(.6, .62, .6))
+    m = scene.Mesh(); g = np.random.default_rng(4); nx, nz = 90, 40; u = np.linspace(0, 1, nz)[:, None]; s = np.linspace(-1, 1, nx)[None]
+    for sheet, (w, y0, a, b) in enumerate(((1., 0., .34, .62), (.72, -.16, .5, .85))):       # one sheet behind, one of white threads before it, each spreading and breaking up as it falls
+        P0 = np.stack(np.broadcast_arrays(s * 4, u * high * .16, 0 * s + sheet), -1); thread = _noise(np.stack(np.broadcast_arrays(s * 9, u * 1.2, 0 * s + sheet * 7), -1), 5 + sheet, 1.1, 3); x = at + s * wide / 2 * w * (1 + .45 * u ** 1.3) + .06 * thread; z = high * (1 - u) - .22 * u; y = np.where(u < .04, 1.6, .75 - 1.5 * np.sqrt(np.clip(1 - z / high, 0, 1))) + y0 + .09 * thread + .10 * _noise(P0, 9, .8, 2)
+        c = np.clip(a + (b - a) * (.5 + .8 * thread) + .12 * u, .22, .95); gone = np.abs(s) ** 6 * .6 + .55 * u * (sheet == 1) + .15 * sheet
+        for k in range(nz - 1):
+            for i in range(nx - 1):
+                if .55 + thread[k, i] < gone[k, i]: continue
+                m.quad('white', *[(x[q, r], np.broadcast_to(y, x.shape)[q, r], np.broadcast_to(z, x.shape)[q, r]) for q, r in ((k + 1, i), (k + 1, i + 1), (k, i + 1), (k, i))], col=(c[k, i],) * 3)
+    for i in range(170): a, r_ = g.uniform(0, 6.28), 3.2 * g.random() ** .7; s_ = g.uniform(.06, .26); o = np.array((at + cos(a) * r_, -1.5 - abs(sin(a)) * r_ * .8, -.140 + .0004 * i)); q = np.arange(6) * 1.047 + g.uniform(0, 1); e = o + np.stack((np.cos(q) * s_ * g.uniform(.7, 1.6), np.sin(q) * s_ * .6, 0 * q), 1); m.quad('white', *e[[0, 1, 2, 3]], col=(.55, .58, .56)); m.quad('white', *e[[0, 3, 4, 5]], col=(.55, .58, .56))
     return m.merged()
 
 
@@ -213,7 +263,7 @@ def landmark(c):
     if c == 'banks-river': return fall(c)
     L = Land(c, seed=11, base=rolling(.5, 18, 12)); L.levels = [np.array([[x, 400., 0, 0, 1.] for x in (-1., 0, 1.)])]; L.put('Landmark', 0, 0, -.1); m = L.P['Landmark']; h = m.bounds()[1][2]
     for k, x, y in (('Boulder25A', 7.5, -3), ('Boulder12A', 6, -6), ('Boulder50B', -9.5, -1.5), ('Boulder12B', -6.5, -6), ('Boulder05A', 4.5, -7.5), ('Boulder05B', -2, -8.), ('OutcropLow', 12, 4)): L.put(k, x, y, L.at(x, y) - .1, L.g.uniform(0, 6))
-    y = m.bounds()[0][1]; L.shot(f'{c}-landmark', np.array((h * .35, -h * 1.45)), np.array((0, 0.)), 1.8, h * .46, 26, np.array((-1.5, y - .6))); return L
+    y = m.bounds()[0][1]; L.strewn(h * .55); L.shot(f'{c}-landmark', np.array((h * .35, -h * 1.45)), np.array((0, 0.)), 1.8, h * .46, 26, np.array((-1.5, y - .6))); return L
 
 
 def study(c):
@@ -238,7 +288,7 @@ def study(c):
         A = L.chain(['Bank8x30', 'BankOn30', 5, 'Bank4x30', 'BankOut30', 'EndL' if 0 else 'Bank4x30'], x=-14., y=-3., yaw=radians(22)); F = L.chain(['Run10High', 'Landmark', 8, 'Run10High'], x=-12., y=27.); L.foot('Plunge', F[1], 13.5, 1.4, 0, .1); L.loose['falling'] = (falling(10.2), F[1][1:4], F[1][4]); afloat(L, 'Ford', A[1], 2, 5., -.5); afloat(L, 'Ford', A[1], 7., 9., -.6); afloat(L, 'PointBar', A[1], 9, 14., -.5); afloat(L, 'PointBarSmall', A[2], 4, 14, .4); L.foot('Sod', A[1], 5, 1.4, .1); L.foot('Sod', A[2], 1, 1.3, .3); rocks(('Boulder12A', 3, 9), ('Boulder25A', 9, 19), ('Boulder12B', 7, 15), ('Boulder25B', -2, 20), ('Boulder05A', -4, -5), ('Boulder05B', 5, -6))
         L.shot(name, (3., -14.), (.5, 8.), 1.8, 2.4, 26, L.spot(A[1], 4., 3.))
     elif c == 'rocks-root-bank':
-        A = L.chain(['Run06', 'Hollow', 'Run06', 10, 'Run06'], x=-2., y=0.); B = L.chain(['Run06', 'EndR'], x=-17., y=-3., yaw=radians(28)); L.put('RootArch', -4.6, .2, -.1, .1); rocks(('Boulder25A', -11, -7), ('Boulder12A', -8, -8), ('Boulder12B', 1.5, -3), ('Boulder05A', 3, -4), ('Boulder25B', 13, -5), ('Boulder05B', -1, -6)); L.foot('Fallen', A[2], 1, .4, 0)
+        A = L.chain(['Run06', 'Hollow', 'Run06', 10, 'Run06'], x=-2., y=0.); B = L.chain(['Run10'], x=-17.5, y=-2.5, yaw=radians(20)); L.chain(['Run06'], x=-8., y=2.6, yaw=radians(-4)); L.put('RootArch', -4.6, .2, -.1, .1); rocks(('Boulder25A', -11, -7), ('Boulder12A', -8, -8), ('Boulder12B', 1.5, -3), ('Boulder05A', 3, -4), ('Boulder25B', 13, -5), ('Boulder05B', -1, -6)); L.foot('Fallen', A[2], 1, .4, 0)
         L.shot(name, (0., -15.), (.5, 0.), 1.7, 2.5, 24, np.array((-4.6, -1.8)))
     elif c == 'rocks-red-clay':
         A = L.chain(['EndLHigh', 'Run16High', -6, 'Run06High', 'EndRHigh'], x=-38., y=6.); B = L.chain(['EndLHigh', 'Run10High', 'Run16High'], x=4., y=5.); G = L.chain(['Run06', 'StairCliff', 'Run06'], x=-10., y=15.); L.put('ClayArch', .8, 5., -.2); L.foot('Pinnacles', A[2], 1, 4.); L.foot('Slump', A[1], 9, .6, 0); L.foot('Slump', B[1], 3, .5, 0); L.foot('Mound', A[1], 2, 6); L.foot('Scree10', A[1], 11, 2.5, 0); L.foot('Scree06', B[1], 5, .4, 0); rocks(('Boulder12A', -3, -1), ('Boulder25A', 12, -1), ('Boulder05A', 0, -2), ('Boulder05B', 5, 0))

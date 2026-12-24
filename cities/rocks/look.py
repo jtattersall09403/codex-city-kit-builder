@@ -11,7 +11,7 @@ from lite import show
 
 
 def main(f, out):
-    s = pickle.loads(Path(f).read_bytes()); S = show.Stage(s['skins'], cutout=s.get('cutout', ()), maps=s.get('maps'), sun=s.get('sun', (42, 215)), grey=s.get('grey', False))
+    s = pickle.loads(Path(f).read_bytes()); S = show.Stage(s['skins'], cutout=s.get('cutout', ()), maps=s.get('maps'), sun=s.get('sun', (44, 202)), grey=s.get('grey', False))
     for k, m in s['pieces'].items(): S.piece(k, {q: [np.frombuffer(b, 'f4').reshape(n) for n, b in r] for q, r in m.items()})
     for r in s['refs']: S.place(*r)
     for v in s['views']:

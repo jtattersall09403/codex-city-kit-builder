@@ -42,6 +42,7 @@ class Face:
     seed: int = 1
     depth: float = 1.
     turned: bool = False
+    fine: float = .45                               # how much of the scan is laid over it again at half its size, turned round: near by, what breaks it is small
     hide: tuple = ()                                # (x, y, radius) as shares of the sheet: marks to lose
 
 
@@ -49,6 +50,8 @@ def face(F, finish=True):
     s = F.seed; L, H = scan(F.scans[0][0], turned=F.turned)
     for i, (n, share) in enumerate(F.scans[1:]):
         a, b = scan(n); k = ease(noise(s + 30 + i, 2, 9, 1.4) + .8 * (H - b) * .3, 1.2 - 2.4 * share, 1.7 - 2.4 * share); L, H = mix(L, a, k), mix(H, b, k)
+    if F.fine:                                      # a sheet 8 m wide is a scan drawn large; this gives back what is seen from a step away
+        a, b = (np.tile(np.asarray(Image.fromarray(v[::-1, ::-1].copy()).resize((N // 2,) * 2, Image.BOX)), (2, 2)) for v in (L, H)); L, H = L * np.clip(a, .2, 3) ** F.fine, H + .5 * F.fine * b; L = L / L.mean()
     for x, yy, r in F.hide:                         # a mark that would show at every repeat goes under another scan
         a, b = scan((F.scans + F.scans)[1][0]); Y, X = np.mgrid[0:N, 0:N].astype('f4') / N; k = 1 - ease(np.hypot(X - x, Y - yy) + .02 * noise(s + 40, 3, 30), r * .8, r * 1.1); L, H = mix(L, a, k), mix(H, b, k)
     h = F.deep * .32 * H; y = np.mgrid[0:N, 0:N][0].astype('f4') / N; tone = np.zeros((N, N), 'f4')
@@ -99,6 +102,15 @@ def _hang(w, h, seed, blades, roots, green):
     a = r(cut); c = r(col); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4), a, r(up)
 
 
+def _grain(w, h, seed):
+    """0..1: lines that run along U, each a crack that opens and closes, over a fainter grain; it meets itself at both ends."""
+    g = np.random.default_rng(seed); Y, X = np.mgrid[0:h, 0:w].astype('f4'); u = X / w * 2 * np.pi; out = np.full((h, w), .72, 'f4'); drift = 3.5 * np.sin(u * 2 + 1) + 2. * np.sin(u * 5 + Y * .02)
+    for i in range(190):
+        y, a, l, d, s = g.uniform(0, h), g.uniform(0, 2 * np.pi), g.uniform(.02, .16), g.uniform(.12, .6), g.uniform(.7, 2.); k = np.exp(-((1 - np.cos(u - a)) / l ** 2) * .5); yy = Y + drift - y; r = np.abs(yy); j = slice(max(0, int(y - 16)), int(y + 17)); out[j] -= (d * k * np.exp(-(r / s) ** 2))[j]
+    fine = noise(seed + 1, 60, 200, 1.1, .02)[:h, :w] if w == N else 0
+    return np.clip(out + .10 * fine, 0, 1)
+
+
 def _weed(n, seed):
     from PIL import ImageDraw
     k = 4; g = np.random.default_rng(seed); W = n * k; col, cut, up = Image.new('RGB', (W, W), (40, 36, 14)), Image.new('L', (W, W), 0), Image.new('L', (W, W), 0); dc, da, du = map(ImageDraw.Draw, (col, cut, up))
@@ -114,7 +126,7 @@ def _weed(n, seed):
     c = r(col); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4), r(cut), r(up)
 
 
-def cover(seed=1, grass=((.018, .026, .006), (.090, .120, .028), (.20, .23, .07))):
+def cover(seed=1, grass=((.018, .023, .008), (.082, .100, .032), (.185, .200, .082))):
     """(colour, height, shine, metres, alpha) of the shared sheet."""
     from . import leaf
     c, h, a, sh = np.zeros((N, N, 3), 'f4'), np.zeros((N, N), 'f4'), np.ones((N, N), 'f4'), np.full((N, N), .08, 'f4'); row = {k: (round(p * N), round(q * N)) for k, (p, q) in ROWS.items()}
@@ -123,11 +135,12 @@ def cover(seed=1, grass=((.018, .026, .006), (.090, .120, .028), (.20, .23, .07)
         if zoom > 1: L, H = (np.tile(np.asarray(Image.fromarray(v).resize((N // zoom,) * 2, Image.BOX)), (zoom, zoom)) for v in (L, H))
         F = Face(scans=((scan_, 1.),)); lum = L ** contrast * (1 + .12 * noise(seed + at, 3, 14, 1.4)); z = lum / np.median(lum); lo, mid, hi = (np.array(v, 'f4') for v in ramp); k = np.where((z < 1)[..., None], mix(lo, mid, ease(z, .1, 1.05)), mix(mid, hi, ease(z, .95, 2.1)))
         c[p:q], h[p:q], sh[p:q] = k[at:at + q - p], (deep * .32 * H)[at:at + q - p], shine
-    ground('turf', 'leafy_grass', grass, .05, 1., .05, 2)
+    ground('turf', 'leafy_grass', grass, .014, 1., .05, 2)
     ground('rubble', 'rocks_ground_09', ((.32, .305, .28), (.74, .725, .69), (.88, .87, .84)), .10, .9, at=300)
     ground('pebble', 'ganges_river_pebbles', ((.14, .135, .125), (.52, .51, .49), (.78, .77, .75)), .10, .9, .25, at=200)
-    ground('bark', 'bark_brown_01', ((.033, .026, .019), (.135, .112, .085), (.30, .262, .21)), .05, .78, .12, 1, True, at=500)
-    p, q = row['fringe']; k, al, up = _hang(N, q - p, seed + 5, 1500, 420, (122, 140, 58)); c[p:q], a[p:q], h[p:q] = k, al, .02 * up
+    ground('bark', 'bark_brown_01', ((.050, .040, .030), (.150, .124, .094), (.27, .235, .19)), .012, .42, .12, 1, True, at=500)
+    p, q = row['bark']; grain = _grain(N, q - p, seed + 60); c[p:q] *= (.62 + .76 * grain)[..., None]; h[p:q] = .35 * h[p:q] + .004 * grain          # weathered wood: long cracks that run with the pole
+    p, q = row['fringe']; k, al, up = _hang(N, q - p, seed + 5, 1500, 420, (118, 130, 66)); c[p:q], a[p:q], h[p:q] = k, al, .02 * up
     p, q = row['cells']; n = N // 8; fern, fh, _, _, fa = leaf.leaf(leaf.Leaf(low=(28, 40, 14), high=(104, 124, 48), plants=('fern', 'grass', 'beard', 'broad', 'mat', 'mat2', 'ivy', 'bush'), seed=seed + 2)); C8 = leaf.cells(leaf.Leaf(plants=('fern', 'grass', 'beard', 'broad', 'mat', 'mat2', 'ivy', 'bush')))
     M = fern.shape[0]
     def put(i, k, al, up):
@@ -138,7 +151,9 @@ def cover(seed=1, grass=((.018, .026, .006), (.090, .120, .028), (.20, .23, .07)
             u0, v0, u1, v1 = C8[name]; b = np.s_[round(v0 * M):round(v1 * M), round(u0 * M):round(u1 * M)]; put(i, np.stack([size(fern[b][..., j]) for j in range(3)], -1), size(fa[b]), size(fh[b]))
     for i in (3, 4):
         k, al, up = _weed(n, seed + 20 + i); put(i, k[:q - p], al[:q - p], .02 * up[:q - p])
-    Y, X = np.mgrid[0:q - p, 0:n].astype('f4'); r = np.hypot(X - n / 2, Y - (q - p) / 2) / (n / 2); r2 = r * (1 + .10 * noise(seed + 9, 6, 20)[:q - p, :n]); ring = .5 + .5 * np.sin(r2 ** .8 * 52 + .8 * noise(seed + 10, 20, 90)[:q - p, :n]); put(7, np.array((.23, .165, .10), 'f4') * (.55 + .5 * ring)[..., None] * (1 - .5 * ease(r, .8, 1.))[..., None], np.ones_like(r), .003 * ring)
+    Y, X = np.mgrid[0:q - p, 0:n].astype('f4'); dx, dy = X - n * .47, Y - (q - p) * .54; r = np.hypot(X - n / 2, Y - (q - p) / 2) / (n / 2); wob = noise(seed + 9, 3, 12)[:q - p, :n]; r2 = np.hypot(dx, dy) / (n / 2) * (1 + .09 * wob); ring = .5 + .5 * np.sin(r2 ** .7 * 46 + 1.6 * noise(seed + 10, 6, 40)[:q - p, :n]); ang = np.arctan2(dy, dx); split = np.zeros_like(r); g = np.random.default_rng(seed + 11)
+    for a_, l, w in zip(g.uniform(-np.pi, np.pi, 9), g.uniform(.35, .95, 9), g.uniform(.015, .05, 9)): split = np.maximum(split, np.exp(-(np.angle(np.exp(1j * (ang - a_ - .10 * wob))) * np.maximum(r2, .05) / (w * np.clip(1.1 - np.abs(r2 - .55) / l, .02, 1))) ** 2) * (np.abs(r2 - .55) < l) * (.4 + .6 * (l > .6)))
+    put(7, np.array((.165, .125, .085), 'f4') * ((.74 + .20 * ring * (.5 + .5 * ease(wob, -1, 1))) * (1 - .8 * split) * (1 - .62 * ease(r, .74, .84)) * (.85 + .15 * wob))[..., None], np.ones_like(r), .002 * ring - .006 * split)
     p, q = row['wattle']; Y, X = np.mgrid[0:q - p, 0:N].astype('f4'); rods = 9; i = (Y * rods / (q - p)).astype(int); f = Y * rods / (q - p) - i; step = N / 20; ph = X / step * np.pi + (i % 2) * np.pi; out = np.sqrt(np.maximum(1 - (2 * f - 1) ** 2, 0)); wave = np.cos(ph); g = np.random.default_rng(seed + 3)
     Lb = scan('bark_brown_01', turned=True)[0][100:100 + q - p]; k = np.array((.150, .120, .082), 'f4') * (g.uniform(.6, 1.25, rods)[np.minimum(i, rods - 1)] * (.25 + .75 * out) * (.72 + .28 * wave) * Lb ** .6)[..., None]; c[p:q], h[p:q] = k, .020 * out + .018 * wave
     ks = sorted(row.values())                       # no dark line between rows: each runs on to the next
