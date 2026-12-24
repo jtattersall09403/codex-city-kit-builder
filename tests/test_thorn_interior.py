@@ -90,7 +90,7 @@ class ThornInterior(unittest.TestCase):
         """The owner's order of 24 December: a home is about a fifth of a city, most doors open by day, and nothing is there to be looked at only."""
         sys.path.insert(0, str(S/'interior')); import uses
         s = uses.shares(); self.assertEqual(s['nothing'], []); self.assertEqual(set(uses.USES), set(ROOMS)); self.assertLess(s['homes'], s['buildings']/4); self.assertGreater(s['open'], .55*s['buildings'])
-        for k, r in ROOMS.items(): self.assertEqual(r['gives'], uses.record(k)['gives'], k); self.assertTrue(r['purpose']['use'] and all(g['kind'] and g['detail'] for g in r['gives']), k)
+        for k, r in ROOMS.items(): self.assertEqual(r['gives'], uses.put({}, k)['gives'], k); self.assertTrue(r['purpose']['use'] and all(g['kind'] and g['detail'] for g in r['gives']), k)
         self.assertEqual((S/'USES.md').read_text(), uses.page())
 
     def test_every_fire_is_written(self):

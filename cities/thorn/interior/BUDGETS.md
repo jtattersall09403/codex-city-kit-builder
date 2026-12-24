@@ -2,14 +2,14 @@
 
 Written by `export.py` from the files it made. Skyrim's middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn's own furniture; of pieces the game or a mod holds, only the number of things.
 
-91 interiors. 256 rooms. 1217 models. 13064 placements. 130 door pairs. 38 textures, 74.3 MB.
+91 interiors. 256 rooms. 1217 models. 13036 placements. 130 door pairs. 38 textures, 74.3 MB.
 
 Over budget: nothing.
 
 | Interior | Rooms | Floor m² | Triangles | Draws | Things | Models | Sheets | Lights | Most lights on one spot | Collision solids | Heaviest piece |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Canal01 | 3 | 105 | 27,891 | 124 | 125 | 19 | 12 | 9 | 4 | 45 | 1,848 |
-| Canal01Return1 | 5 | 174 | 43,462 | 207 | 216 | 27 | 12 | 15 | 4 | 88 | 1,997 |
+| Canal01Return1 | 5 | 174 | 45,484 | 208 | 215 | 27 | 12 | 15 | 4 | 88 | 1,997 |
 | Canal02 | 3 | 121 | 36,473 | 144 | 178 | 20 | 11 | 12 | 4 | 39 | 2,543 |
 | Canal02Return1 | 5 | 199 | 54,179 | 234 | 293 | 25 | 12 | 18 | 4 | 74 | 2,527 |
 | Canal03 | 5 | 131 | 27,439 | 129 | 150 | 27 | 11 | 14 | 4 | 100 | 2,342 |
@@ -69,7 +69,7 @@ Over budget: nothing.
 | HideStore | 5 | 170 | 24,729 | 130 | 187 | 23 | 10 | 16 | 4 | 58 | 1,654 |
 | MerchantHall | 2 | 318 | 68,331 | 253 | 397 | 16 | 12 | 20 | 4 | 42 | 2,364 |
 | MothArms | 3 | 89 | 19,188 | 93 | 87 | 16 | 13 | 9 | 4 | 41 | 1,833 |
-| MothBarracks | 3 | 115 | 32,515 | 153 | 150 | 16 | 13 | 9 | 4 | 49 | 2,160 |
+| MothBarracks | 3 | 115 | 36,101 | 149 | 126 | 16 | 13 | 9 | 4 | 49 | 2,160 |
 | MothBond | 3 | 115 | 24,081 | 106 | 118 | 21 | 13 | 9 | 4 | 47 | 2,280 |
 | MothCaptain | 3 | 89 | 25,717 | 115 | 102 | 16 | 13 | 9 | 4 | 42 | 1,907 |
 | Nine | 1 | 89 | 21,051 | 89 | 78 | 11 | 14 | 11 | 4 | 33 | 3,073 |
@@ -77,19 +77,19 @@ Over budget: nothing.
 | NineReturn1 | 2 | 86 | 22,327 | 102 | 146 | 17 | 13 | 7 | 4 | 31 | 2,148 |
 | NineReturn1.1 | 7 | 200 | 45,995 | 194 | 235 | 32 | 13 | 16 | 4 | 101 | 1,928 |
 | OldKeep | 6 | 244 | 49,862 | 223 | 295 | 34 | 13 | 25 | 4 | 94 | 1,846 |
-| OldKeepReturn1 | 8 | 316 | 59,863 | 306 | 331 | 37 | 13 | 24 | 4 | 122 | 1,926 |
-| OldKeepReturn1.1 | 5 | 169 | 39,854 | 193 | 187 | 26 | 13 | 15 | 4 | 66 | 1,915 |
+| OldKeepReturn1 | 8 | 316 | 68,311 | 310 | 332 | 37 | 13 | 24 | 4 | 122 | 1,928 |
+| OldKeepReturn1.1 | 5 | 169 | 41,919 | 196 | 186 | 26 | 13 | 15 | 4 | 66 | 1,914 |
 | ResinShop | 7 | 157 | 50,087 | 179 | 289 | 36 | 13 | 14 | 4 | 103 | 1,922 |
 | ResinShopReturn1 | 2 | 97 | 23,627 | 114 | 110 | 11 | 11 | 9 | 4 | 31 | 2,481 |
 | Riana | 1 | 22 | 10,667 | 45 | 56 | 8 | 12 | 2 | 2 | 13 | 1,193 |
 | Riana.1 | 1 | 20 | 9,108 | 42 | 38 | 8 | 12 | 3 | 3 | 13 | 2,024 |
 | SaintRoris | 1 | 73 | 16,366 | 80 | 74 | 13 | 11 | 8 | 3 | 41 | 2,564 |
 | SaintRorisReturn1 | 4 | 240 | 65,945 | 252 | 290 | 23 | 12 | 15 | 4 | 67 | 1,581 |
-| SaltriceQueen | 4 | 117 | 19,545 | 103 | 138 | 18 | 9 | 8 | 4 | 59 | 1,693 |
+| SaltriceQueen | 4 | 117 | 20,760 | 104 | 138 | 18 | 9 | 8 | 4 | 59 | 1,688 |
 | StoneMarket | 1 | 96 | 13,460 | 74 | 159 | 10 | 10 | 8 | 2 | 20 | 1,404 |
 | TearFactors | 1 | 26 | 9,023 | 42 | 39 | 9 | 11 | 5 | 4 | 14 | 1,847 |
 | TearFactors.1 | 1 | 23 | 13,913 | 43 | 45 | 8 | 11 | 3 | 3 | 11 | 1,763 |
-| ThornPalace | 6 | 1087 | 192,418 | 644 | 831 | 39 | 11 | 39 | 4 | 156 | 3,723 |
+| ThornPalace | 6 | 1087 | 190,051 | 635 | 828 | 39 | 11 | 39 | 4 | 156 | 3,723 |
 | TollClerk | 4 | 180 | 45,975 | 174 | 240 | 23 | 13 | 17 | 4 | 68 | 2,354 |
 | TollClerkReturn1 | 2 | 109 | 28,073 | 92 | 145 | 11 | 12 | 11 | 4 | 34 | 2,611 |
 | TwoLanterns | 9 | 354 | 88,801 | 347 | 474 | 41 | 10 | 19 | 4 | 131 | 1,729 |

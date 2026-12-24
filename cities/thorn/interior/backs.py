@@ -179,13 +179,16 @@ def room(k):
     return k, len(T), dict(W), [r.id.replace('.', '_')+'_' for r in c.rooms]
 
 
+def AREA(k): import build; return sum(r.poly.area for r in build.layout.cells()[k].rooms)
+
+
 def rooms(names=()):
     import build
     from multiprocessing import Pool
     kinds = collections.Counter(); area = collections.Counter(); bad = 0; N = names or list(build.layout.cells())
     with Pool(4) as p:
         for k, n, W, ids in p.imap_unordered(room, N):
-            bad += sum(a for m, a, w in W.values()) > .15          # less than that is slivers
+            bad += sum(a for m, a, w in W.values()) > max(.15, .0002*AREA(k))          # less than that is slivers: a hall ten times a house has ten times the edges
             for o, (m, a, w) in W.items():
                 q = next((o[len(i):] for i in ids if o.startswith(i)), o); kinds[q] += m; area[q] += a
                 if names: print(f'{k:18s} {o:34s} {m:4d} {a:8.3f} m2  at {w[0]} seen from {w[1]}')

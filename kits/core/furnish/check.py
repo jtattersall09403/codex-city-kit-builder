@@ -37,6 +37,8 @@ BLANK = 2.4                                            # a wall longer than this
 ROLES = ('bed', 'seat', 'table', 'station', 'container', 'store', 'light', 'dressing', 'goods')
 
 
+BRUSH = .002          # square metres: a sleeve against a desk's edge stops nobody, and an outline measured again moves by a millimetre
+
 def write_solids(path, boxes):
     Path(path).write_text(json.dumps([[*np.round(c, 4).tolist(), *np.round(s, 4).tolist(), *np.round(np.asarray(R), 5).ravel().tolist()] for c, s, R in boxes], separators=(',', ':')))
 
@@ -471,7 +473,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             for off in (0, .12, -.12, .24, -.24) if k['kind'] in ('container', 'shelf') else (0,):       # a chest is opened from before it, not from its very middle
                 body = Polygon(turned([(-rx, -r), (rx, -r), (rx, r), (-rx, r)], a) + xy + off * np.array([-v[1], v[0]]))
                 by = next((j for j, q in L.items() if j not in (i, o.on) and not q.flat and q.t.piece['kind'] != ('seat' if works else 0)
-                           and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) for l, h, p in q.layers)), None)
+                           and any(min(h, z + 1.8) - max(l, z + .1) > .02 and p.intersects(body) and p.intersection(body).area > BRUSH for l, h, p in q.layers)), None)
                 if by is None and any(abs(z - foot) < 1.5 and leaf.intersects(body) for leaf, foot in leaves):      # a loft over a door is not in its swing
                     by = "the door's leaf"
                 if by is None:

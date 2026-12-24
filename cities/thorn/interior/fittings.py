@@ -147,7 +147,7 @@ def bench(style, w):
 
 def bunk(style, w=2.06, tiers=1):
     """A built sleeping place, long side to the wall."""
-    m = Mesh(); d = 1.0; h = .44
+    m = Mesh(); d = 1.0; h = .44 if tiers == 1 else .36
     if style in ('dres', 'civic', 'velothi') and tiers == 1:
         B(m, body(style), -w/2, w/2, 0, d-.04, 0, h-.08, .85, 'sbt'); B(m, 'trim', -w/2-.02, w/2+.02, 0, d, h-.08, h, 1., 's', 'nosing'); B(m, body(style), -w/2-.14, -w/2+.02, 0, d*.8, 0, 1.12, .92, 'sb'); B(m, 'trim', -w/2-.17, -w/2+.05, 0, d*.8+.03, 1.12, 1.2, 1., 's', 'nosing'); B(m, 'trim', -w/2, w/2, 0, .03, .62, .92, 1., 'sb', dict(dres='fret', civic='wine', velothi='bluetile')[style]); B(m, 'deck', -w/2+.05, w/2-.05, .06, d-.07, h-.01, h+.02, .8, 'sb')
     elif style == 'reed':
@@ -161,6 +161,11 @@ def bunk(style, w=2.06, tiers=1):
         for t in range(tiers):
             z = h+t*1.05; B(m, 'boards', -w/2+.03, w/2-.03, .03, d-.03, z-.06, z, .9, ''); B(m, 'trim' if style == 'tile' else 'beam', -w/2, w/2, d-.07, d-.01, z-.14, z+.06, 1., '', 'carved' if style == 'tile' else None)
         B(m, 'boards', -w/2+.02, -w/2+.06, .05, d-.05, h, H-.05, .85, 'b')
+        if tiers > 1:          # each level is made up: a straw mattress, a pillow, a blanket; the head at the boarded end
+            from furniture import cushion, drape
+            for t in range(tiers):
+                b = Mesh(); y = w/2-.10; cushion(b, (0, 0, 0), d-.20, 2*y, .15, 'linen', 5, 5, seed=5+t); drape(b, -d/2+.12, d/2-.12, -y, y-.50, .158, .09, ('wine', 'ochre')[t % 2], 6, 7+t, .9, 1., -.2); cushion(b, (0, y-.22, .135), .52, .32, .12, 'linen', 5, 4, .05, 9+t)
+                m.add(b, (0, d/2, h+t*1.05), math.pi/2)
     m.boxes += [[0, d/2, h/2, w, d, h, 0.]]+([[0, d/2, h+1.05-.05, w, d, .12, 0.]] if tiers > 1 else []); return m
 
 
