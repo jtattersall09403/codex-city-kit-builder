@@ -1,19 +1,20 @@
 """Leave out what nobody can ever see: the back of a jar against its wall, the underside of a sack on the street, a beam's end in the masonry.
 
-    from lite import unseen; unseen.drop(p.pieces, p.refs, height)      # last, after the shading, before the files
+    from lite import unseen; unseen.drop(p.pieces, p.refs, height, clear=skins.CUTOUT)      # last, after the shading, before the files
 
 A face goes only if, from four points of it and in every direction before it, something stands within `room` metres. No head fits there, so the
 picture cannot change from any place at all. A ray that falls counts only if it starts `head` metres over the ground it falls to: below that there
-is nobody to look up along it. A line within 12 degrees of the face itself does not count: such a face is a sliver to whoever sees it. A model used more than once keeps a face that any one of its places shows. Collision is not touched."""
+is nobody to look up along it. A line within 12 degrees of the face itself does not count: such a face is a sliver to whoever sees it. A model used more than once keeps a face that any one of its places shows. Collision is not touched.
+Only an opaque sheet covers: what stands behind a cut-out (leaves, fallen plaster, a grille) shows through it."""
 import numpy as np
 from .faces import _dirs, _scene, world
 
 SPOTS = np.array([[1/3, 1/3, 1/3], [.86, .07, .07], [.07, .86, .07], [.07, .07, .86]])
 
 
-def hidden(T, ground, near=None, room=.55, head=.8, graze=.2, n=90):
-    """T: every triangle that stands in the way (m, 3, 3). ground(x, y) -> height. near: which to ask about. -> mask over T."""
-    T = np.asarray(T, float); S = _scene(T); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; out = np.zeros(len(T), bool); D = _dirs(n)
+def hidden(T, ground, near=None, cover=None, room=.55, head=.8, graze=.2, n=90):
+    """T: every triangle that stands in the way (m, 3, 3). ground(x, y) -> height. near: which to ask about. cover: which are opaque, all when not given. -> mask over T."""
+    T = np.asarray(T, float); S = _scene(T if cover is None else T[cover]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; out = np.zeros(len(T), bool); D = _dirs(n)
     left = np.arange(len(T)) if near is None else np.flatnonzero(near)
     for w in SPOTS:          # a face seen from one point is asked no more
         keep = []
@@ -26,9 +27,9 @@ def hidden(T, ground, near=None, room=.55, head=.8, graze=.2, n=90):
     out[left] = True; return out
 
 
-def drop(pieces, refs, ground, skip=(), **k):
-    """Takes the hidden faces out of `pieces` in place. skip: sheets left alone (leaves, cloth). -> how many faces went, by the first word of the model's name."""
-    T, who = world(pieces, refs, ()); T = np.asarray(T, float); mats = np.array([w[1] for w in who]); H = hidden(T, ground, ~np.isin(mats, list(skip)), **k); gone = {}; at = 0; seen = {}
+def drop(pieces, refs, ground, skip=(), clear=(), **k):
+    """Takes the hidden faces out of `pieces` in place. skip: sheets left alone (leaves, cloth). clear: the kit's cut-out sheets, which cover nothing; those of `skip` cover nothing either. -> how many faces went, by the first word of the model's name."""
+    T, who = world(pieces, refs, ()); T = np.asarray(T, float); mats = np.array([w[1] for w in who]); H = hidden(T, ground, ~np.isin(mats, list(skip)), ~np.isin(mats, [*skip, *clear]), **k); gone = {}; at = 0; seen = {}
     for r in refs:          # the order in which `world` lays them
         for mat, rows in pieces[r[0]].parts.items():
             for i, q in enumerate(rows): h = H[at:at+len(q[0])]; at += len(q[0]); key = (r[0], mat, i); seen[key] = seen[key] & h if key in seen else h
