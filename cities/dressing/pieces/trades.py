@@ -31,8 +31,8 @@ def _(k):
         A = np.linspace(0, math.tau, 15); R = [(0., .118, .7), (.03, .146, .8), (.14, .152, .95), (.27, .140, 1.), (h, .136, 1.), (h+.030, .150, 1.05)]; S = k.S; t = k.tone(1., .05)
         G = np.array([[q+(math.cos(a)*r*sag(a, j)*1.0, math.sin(a)*r*1.12*sag(a, j), z*(1+.04*math.sin(2*a+i))) for a in A] for j, (z, r, _) in enumerate(R)]); run = np.r_[0, np.cumsum([math.dist(a[:2], b[:2]) for a, b in zip(R, R[1:])])]/S.tall('cloth')
         U = np.stack(np.broadcast_arrays((np.abs(A/math.pi-1)*.24+.3*i)[None], S.v('cloth', np.abs((run+1) % 2-1))[:, None]), -1); fold = np.array([[u*(.93+.07*math.sin(6*a+j)) for a in A] for j, (_, _, u) in enumerate(R)]); k.m.grid(S.mat, G, U, fold[..., None]*col*t, True)
-        k.m.grid(S.mat, np.array([[q+(math.cos(a)*r*sag(a, 4), math.sin(a)*r*1.12*sag(a, 4), z*(1+.04*math.sin(2*a+i))) for a in A] for z, r in ((h-.07, .134), (h, .135), (h+.030, .150), (h+.014, .171), (h-.026, .169))]), U[[2, 3, 4, 3, 2]], (fold[[1, 3, 4, 5, 4]]*np.array([.5, .7, 1.02, 1., .8])[:, None])[..., None]*col, True, flip=True)
-        k.loose(q+(0, 0, h-.062), .262, .294, .060, 'clay', np.array(grain[i])*1.0, 14, i+3, .03)
+        k.m.grid(S.mat, np.array([[q+(math.cos(a)*r*sag(a, j), math.sin(a)*r*1.12*sag(a, j), z*(1+.04*math.sin(2*a+i))) for a in A] for j, z, r in ((4, h-.07, .118), (4, h, .124), (5, h+.030, .150), (5, h+.014, .171), (5, h-.026, .169))]), U[[2, 3, 4, 3, 2]], (fold[[1, 3, 4, 5, 4]]*np.array([.5, .7, 1.02, 1., .8])[:, None])[..., None]*col, True, flip=True)
+        k.loose(q+(0, 0, h-.062), .246, .278, .060, 'clay', np.array(grain[i])*1.0, 14, i+3, .03)
 
 
 @shape('scroll rack', 'ScrollRack', 'shelf', (.80, .32, 1.24), tried='the pigeonhole case of Gideon is 1.90 wide and stands for a trading house; the Dunmer roll rack is 2.62 high', rooms='a bookshop, a scholar, a temple\'s store')
@@ -108,7 +108,7 @@ def curl(k, c, r, w, yaw, turns_=1.3, col=1., lift=0.):
     """One shaving: a ribbon rolled up on itself, both its faces drawn."""
     A = np.linspace(0, turns_*math.tau, max(4, round(turns_*5))); x, y = np.array((math.cos(yaw), math.sin(yaw), 0)), np.array((-math.sin(yaw), math.cos(yaw), 0)); S = k.S; c = np.asarray(c, float); u0 = chance(k.n, 4); k.n += 1
     P = [c+y*(math.sin(a)*r*(1+.10*a))+Z*(r+lift-math.cos(a)*r*(1+.03*a))+x*.006*a for a in A]; run = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip(P, P[1:])])]/S.metres; v = [S.v('cloth', q) for q in (.2, .2+min(.5, w/S.tall('cloth')))]; col = np.asarray(col)*(.92, .74, .50)
-    G = np.array([[p-x*w/2, p+x*w/2] for p in P]); U = np.array([[(u0+q, v[0]), (u0+q, v[1])] for q in run]); k.m.grid(S.mat, G, U, k.tone(col), True); k.m.grid(S.mat, G, U, k.tone(np.asarray(col)*.72), True, flip=True)
+    G = np.array([[p-x*w/2, p+x*w/2] for p in P]); U = np.array([[(u0+q, v[0]), (u0+q, v[1])] for q in run]); k.m.grid(S.mat, G, U, k.tone(col), True); k.back(.72, .0008)
 
 
 PALE = dict(arg=(1., .92, .76), imp=(1., .90, .76), dun=(1., .84, .78), poo=(1., .94, .82))

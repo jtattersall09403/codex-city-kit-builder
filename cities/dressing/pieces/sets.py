@@ -152,14 +152,14 @@ TOOLS = dict(
 BOARDS = {"joiner's": [('saw', -.16, .50), ('plane', .24, .48), ('mallet', -.29, .20), ('chisel', -.13, .20), ('chisel', -.05, .20), ('chisel', .03, .20), ('adze', .20, .19)],
           "mason's": [('pick', -.19, .30), ('hammer', .08, .36), ('chisel', .01, .15), ('chisel', .09, .13), ('trowel', .28, .18), ('trowel', .28, .44)],
           "cobbler's": [('last', -.29, .33), ('last', -.18, .33), ('hammer', -.02, .30), ('shears', .13, .30), ('awl', -.30, .11), ('awl', -.24, .11), ('awl', -.18, .11), ('knife', .26, .36), ('knife', .31, .16)],
-          "smith's": [('tongs', -.28, .28), ('tongs', -.17, .28), ('hammer', -.02, .30), ('hammer', .14, .30), ('chisel', .27, .37), ('chisel', .32, .37), ('chisel', .28, .13)],
+          "smith's": [('tongs', -.32, .28), ('tongs', -.23, .28), ('hammer', -.07, .30), ('hammer', .13, .30), ('chisel', .27, .37), ('chisel', .32, .37), ('chisel', .28, .13)],
           "potter's": [('paddle', -.26, .30), ('paddle', -.12, .30), ('rib', .03, .41), ('rib', .03, .31), ('wire', .22, .43), ('stick', .13, .22), ('stick', .18, .22), ('stick', .23, .22), ('knife', .31, .24), ('rib', .02, .19)],
           "netmaker's": [('needle', -.30, .31), ('needle', -.23, .31), ('needle', -.16, .31), ('gauge', -.02, .42), ('gauge', -.02, .32), ('knife', .11, .33), ('awl', .19, .37), ('shears', .29, .32), ('gauge', -.03, .21)]}
 
 
 for who_, tools_ in BOARDS.items():
     def b_(k, tools=tools_):
-        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.88, .78, .58), (.92, .82, .72), (.86, .56, .30), (.92, .90, .84)); paint = 'board1' if k.imp else 'cloth'      # each tool's place is painted on the board
+        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.88, .78, .58), (.92, .82, .72), (.86, .56, .30), (.92, .90, .84)); paint = 'board1' if k.imp else 'cloth'      # each tool's place is painted on the board
         y = {'arg': -.0085, 'imp': -.0145, 'dun': -.0145, 'poo': -.0275}[k.make]
         for w, x, z in tools:
             hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r)

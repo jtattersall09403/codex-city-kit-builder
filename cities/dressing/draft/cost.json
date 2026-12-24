@@ -1,4 +1,76 @@
 {
+"ARGDreArgBarrelStandNarrow": {
+"triangles": 1356,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 45.7
+},
+"ARGDreArgBarrelStandWide": {
+"triangles": 2382,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 58.7
+},
+"ARGDreArgBasketUnfinished": {
+"triangles": 696,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.3,
+-17.1,
+17.6
+],
+"radius": 27.0
+},
+"ARGDreArgBoatRib": {
+"triangles": 1298,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-22.2,
+37.3
+],
+"radius": 68.2
+},
+"ARGDreArgBoltRack": {
+"triangles": 990,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-16.1,
+51.8
+],
+"radius": 62.6
+},
+"ARGDreArgBookLadder": {
+"triangles": 892,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-20.1,
+66.0
+],
+"radius": 70.4
+},
 "ARGDreArgBookLowEnd": {
 "triangles": 296,
 "sheets": [
@@ -95,6 +167,510 @@
 ],
 "radius": 82.1
 },
+"ARGDreArgCarvedBlock": {
+"triangles": 766,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.2,
+-17.0,
+27.0
+],
+"radius": 36.7
+},
+"ARGDreArgCaskStack": {
+"triangles": 2195,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.4,
+-13.6,
+24.8
+],
+"radius": 48.2
+},
+"ARGDreArgChairUnfinished": {
+"triangles": 556,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.1,
+-17.2,
+33.0
+],
+"radius": 40.1
+},
+"ARGDreArgChartBoard": {
+"triangles": 912,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-19.6,
+2.7
+],
+"radius": 34.6
+},
+"ARGDreArgCloakPegs": {
+"triangles": 324,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-4.4,
+4.4
+],
+"radius": 18.6
+},
+"ARGDreArgClothShelf": {
+"triangles": 1516,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.1,
+-10.3,
+21.7
+],
+"radius": 36.8
+},
+"ARGDreArgClothesLine": {
+"triangles": 1142,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-6.3,
+33.2
+],
+"radius": 60.3
+},
+"ARGDreArgCornerSet": {
+"triangles": 1178,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-9.6,
+49.0
+],
+"radius": 55.8
+},
+"ARGDreArgCornerSettle": {
+"triangles": 991,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.1,
+-39.8,
+37.1
+],
+"radius": 66.9
+},
+"ARGDreArgCounterRail": {
+"triangles": 578,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-4.8,
+22.8
+],
+"radius": 48.0
+},
+"ARGDreArgCradle": {
+"triangles": 1218,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-18.2,
+24.3
+],
+"radius": 41.6
+},
+"ARGDreArgCrate": {
+"triangles": 716,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.5,
+10.5
+],
+"radius": 20.6
+},
+"ARGDreArgCrateStack": {
+"triangles": 2520,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.2,
+-14.0,
+24.6
+],
+"radius": 43.9
+},
+"ARGDreArgCrockeryShelf": {
+"triangles": 1334,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-11.0,
+35.0
+],
+"radius": 48.1
+},
+"ARGDreArgCupRack": {
+"triangles": 864,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-6.1,
+15.5
+],
+"radius": 32.0
+},
+"ARGDreArgDrawers": {
+"triangles": 1414,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-14.4,
+28.8
+],
+"radius": 42.6
+},
+"ARGDreArgDryingLine": {
+"triangles": 1482,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-14.0,
+66.0
+],
+"radius": 91.5
+},
+"ARGDreArgFirewood": {
+"triangles": 542,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-12.0,
+15.1
+],
+"radius": 26.0
+},
+"ARGDreArgHandcart": {
+"triangles": 1292,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-5.3,
+-14.8,
+24.5
+],
+"radius": 56.2
+},
+"ARGDreArgHatchShelf": {
+"triangles": 704,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-12.3,
+12.0
+],
+"radius": 45.7
+},
+"ARGDreArgHerbFrameNarrow": {
+"triangles": 2292,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-13.8,
+67.2
+],
+"radius": 71.8
+},
+"ARGDreArgHerbFrameWide": {
+"triangles": 2802,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-13.8,
+67.2
+],
+"radius": 80.5
+},
+"ARGDreArgHerbLeaf": {
+"triangles": 264,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.7,
+0.3,
+14.6
+],
+"radius": 15.3
+},
+"ARGDreArgHerbSeed": {
+"triangles": 624,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-0.4,
+15.2
+],
+"radius": 16.8
+},
+"ARGDreArgHerbStem": {
+"triangles": 360,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.3,
+0.2,
+17.7
+],
+"radius": 16.7
+},
+"ARGDreArgHookRailNarrow": {
+"triangles": 263,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+0.0,
+9.1
+],
+"radius": 22.6
+},
+"ARGDreArgHookRailWide": {
+"triangles": 329,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+0.0,
+9.1
+],
+"radius": 42.8
+},
+"ARGDreArgJarStack": {
+"triangles": 2344,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.3,
+-14.9,
+26.5
+],
+"radius": 43.9
+},
+"ARGDreArgLampStand": {
+"triangles": 986,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.1,
+-16.2,
+48.7
+],
+"radius": 51.4
+},
+"ARGDreArgLidBasket": {
+"triangles": 722,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.1,
+-10.5,
+10.0
+],
+"radius": 17.6
+},
+"ARGDreArgLowCupboard": {
+"triangles": 1386,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-15.6,
+28.8
+],
+"radius": 43.0
+},
+"ARGDreArgMapCase": {
+"triangles": 1180,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-20.2,
+30.2
+],
+"radius": 49.0
+},
+"ARGDreArgMendingSeat": {
+"triangles": 686,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.6,
+-16.8,
+21.6
+],
+"radius": 32.7
+},
+"ARGDreArgNetRail": {
+"triangles": 2240,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-5.8,
+39.7
+],
+"radius": 43.8
+},
+"ARGDreArgNightTable": {
+"triangles": 880,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-14.1,
+21.1
+],
+"radius": 29.9
+},
+"ARGDreArgOffcuts": {
+"triangles": 556,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.7,
+-14.7,
+6.8
+],
+"radius": 22.0
+},
+"ARGDreArgOfferingStand": {
+"triangles": 1450,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-15.1,
+35.9
+],
+"radius": 47.4
+},
+"ARGDreArgPierPost": {
+"triangles": 1906,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.9,
+-13.5,
+40.0
+],
+"radius": 44.9
+},
+"ARGDreArgPlateRail": {
+"triangles": 762,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-4.4,
+17.9
+],
+"radius": 39.2
+},
+"ARGDreArgReadingSlope": {
+"triangles": 400,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-13.3,
+8.0
+],
+"radius": 24.2
+},
+"ARGDreArgReedFence": {
+"triangles": 1131,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-1.6,
+-4.8,
+40.3
+],
+"radius": 54.6
+},
+"ARGDreArgReedFenceEnd": {
+"triangles": 97,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-4.2,
+40.3
+],
+"radius": 40.5
+},
 "ARGDreArgRopeRail": {
 "triangles": 1784,
 "sheets": [
@@ -107,6 +683,282 @@
 ],
 "radius": 36.7
 },
+"ARGDreArgSackStand": {
+"triangles": 1474,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-16.4,
+21.0
+],
+"radius": 43.9
+},
+"ARGDreArgSawdust": {
+"triangles": 488,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-1.9,
+-14.4,
+1.9
+],
+"radius": 29.9
+},
+"ARGDreArgScrollRack": {
+"triangles": 2510,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-11.0,
+42.8
+],
+"radius": 52.3
+},
+"ARGDreArgShavings": {
+"triangles": 702,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.9,
+-15.8,
+4.9
+],
+"radius": 26.6
+},
+"ARGDreArgShopEnd": {
+"triangles": 424,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.7,
+-13.2,
+64.6
+],
+"radius": 66.0
+},
+"ARGDreArgShopNarrow": {
+"triangles": 1482,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-13.3,
+64.7
+],
+"radius": 69.4
+},
+"ARGDreArgShopRepeating": {
+"triangles": 1157,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-1.0,
+-13.3,
+64.7
+],
+"radius": 69.6
+},
+"ARGDreArgShopWide": {
+"triangles": 2088,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-13.3,
+64.7
+],
+"radius": 78.5
+},
+"ARGDreArgSpiceStand": {
+"triangles": 1296,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-16.8,
+34.7
+],
+"radius": 47.4
+},
+"ARGDreArgStallBack": {
+"triangles": 1894,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-14.0,
+58.1
+],
+"radius": 71.2
+},
+"ARGDreArgStreetBench": {
+"triangles": 428,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-14.2,
+16.1
+],
+"radius": 40.1
+},
+"ARGDreArgTallJar": {
+"triangles": 1074,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-11.6,
+20.6
+],
+"radius": 24.8
+},
+"ARGDreArgTokenRailNarrow": {
+"triangles": 607,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-3.3,
+19.5
+],
+"radius": 25.6
+},
+"ARGDreArgTokenRailWide": {
+"triangles": 1048,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-3.3,
+17.9
+],
+"radius": 45.0
+},
+"ARGDreArgToolsCobbler": {
+"triangles": 744,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgToolsJoiner": {
+"triangles": 729,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgToolsMason": {
+"triangles": 616,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgToolsNetmaker": {
+"triangles": 801,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgToolsPotter": {
+"triangles": 916,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgToolsSmith": {
+"triangles": 659,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-1.7,
+23.4
+],
+"radius": 37.6
+},
+"ARGDreArgTwineSpools": {
+"triangles": 1636,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-3.7,
+12.2
+],
+"radius": 27.1
+},
+"ARGDreArgWallCandle": {
+"triangles": 470,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-5.3,
+11.9
+],
+"radius": 12.4
+},
+"ARGDreArgWallMap": {
+"triangles": 956,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-0.0,
+-1.7,
+23.1
+],
+"radius": 38.6
+},
 "ARGDreArgWallShelf": {
 "triangles": 560,
 "sheets": [
@@ -118,6 +970,102 @@
 10.1
 ],
 "radius": 27.0
+},
+"ARGDreArgWideBasket": {
+"triangles": 524,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.5,
+5.6
+],
+"radius": 15.7
+},
+"ARGDreArgWorkbench": {
+"triangles": 1022,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-19.0,
+31.7
+],
+"radius": 53.3
+},
+"ARGDreDunBarrelStandNarrow": {
+"triangles": 1314,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 45.6
+},
+"ARGDreDunBarrelStandWide": {
+"triangles": 2294,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 58.5
+},
+"ARGDreDunBasketUnfinished": {
+"triangles": 696,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.3,
+-17.1,
+17.6
+],
+"radius": 27.0
+},
+"ARGDreDunBoatRib": {
+"triangles": 1166,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-22.2,
+37.3
+],
+"radius": 68.2
+},
+"ARGDreDunBoltRack": {
+"triangles": 1064,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-16.1,
+51.8
+],
+"radius": 62.5
+},
+"ARGDreDunBookLadder": {
+"triangles": 426,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-20.0,
+66.8
+],
+"radius": 71.1
 },
 "ARGDreDunBookLowEnd": {
 "triangles": 232,
@@ -215,6 +1163,510 @@
 ],
 "radius": 82.5
 },
+"ARGDreDunCarvedBlock": {
+"triangles": 766,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.2,
+-17.0,
+27.0
+],
+"radius": 36.7
+},
+"ARGDreDunCaskStack": {
+"triangles": 2143,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-13.6,
+24.8
+],
+"radius": 47.8
+},
+"ARGDreDunChairUnfinished": {
+"triangles": 556,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.1,
+-17.2,
+33.0
+],
+"radius": 40.1
+},
+"ARGDreDunChartBoard": {
+"triangles": 1044,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-19.6,
+2.7
+],
+"radius": 34.2
+},
+"ARGDreDunCloakPegs": {
+"triangles": 265,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-3.8,
+6.8
+],
+"radius": 18.4
+},
+"ARGDreDunClothShelf": {
+"triangles": 1144,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.3,
+22.8
+],
+"radius": 37.2
+},
+"ARGDreDunClothesLine": {
+"triangles": 1238,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-6.3,
+33.2
+],
+"radius": 60.3
+},
+"ARGDreDunCornerSet": {
+"triangles": 1159,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-9.0,
+48.4
+],
+"radius": 55.1
+},
+"ARGDreDunCornerSettle": {
+"triangles": 1510,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.1,
+-39.8,
+38.2
+],
+"radius": 67.4
+},
+"ARGDreDunCounterRail": {
+"triangles": 1318,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-4.9,
+22.6
+],
+"radius": 48.0
+},
+"ARGDreDunCradle": {
+"triangles": 618,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-18.2,
+24.5
+],
+"radius": 42.4
+},
+"ARGDreDunCrate": {
+"triangles": 504,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.6,
+10.5
+],
+"radius": 20.1
+},
+"ARGDreDunCrateStack": {
+"triangles": 1884,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.2,
+-14.2,
+24.6
+],
+"radius": 43.5
+},
+"ARGDreDunCrockeryShelf": {
+"triangles": 780,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.0,
+-11.5,
+35.1
+],
+"radius": 48.2
+},
+"ARGDreDunCupRack": {
+"triangles": 781,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-6.2,
+15.6
+],
+"radius": 32.1
+},
+"ARGDreDunDrawers": {
+"triangles": 1228,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.7,
+28.9
+],
+"radius": 42.8
+},
+"ARGDreDunDryingLine": {
+"triangles": 1462,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.0,
+66.4
+],
+"radius": 91.7
+},
+"ARGDreDunFirewood": {
+"triangles": 490,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-12.0,
+15.1
+],
+"radius": 25.7
+},
+"ARGDreDunHandcart": {
+"triangles": 1224,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-5.3,
+-14.8,
+24.5
+],
+"radius": 56.2
+},
+"ARGDreDunHatchShelf": {
+"triangles": 621,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-12.1,
+11.7
+],
+"radius": 45.8
+},
+"ARGDreDunHerbFrameNarrow": {
+"triangles": 2268,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.0,
+-13.1,
+67.2
+],
+"radius": 71.6
+},
+"ARGDreDunHerbFrameWide": {
+"triangles": 2778,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.0,
+-13.1,
+67.2
+],
+"radius": 80.3
+},
+"ARGDreDunHerbLeaf": {
+"triangles": 264,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.4,
+-1.0,
+14.9
+],
+"radius": 14.8
+},
+"ARGDreDunHerbSeed": {
+"triangles": 624,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.2,
+0.2,
+15.4
+],
+"radius": 17.0
+},
+"ARGDreDunHerbStem": {
+"triangles": 360,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.3,
+-0.3,
+17.6
+],
+"radius": 17.2
+},
+"ARGDreDunHookRailNarrow": {
+"triangles": 271,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+0.0,
+9.1
+],
+"radius": 22.5
+},
+"ARGDreDunHookRailWide": {
+"triangles": 337,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+0.0,
+9.1
+],
+"radius": 42.8
+},
+"ARGDreDunJarStack": {
+"triangles": 2364,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.3,
+-14.9,
+26.5
+],
+"radius": 43.9
+},
+"ARGDreDunLampStand": {
+"triangles": 1156,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-16.2,
+48.7
+],
+"radius": 51.4
+},
+"ARGDreDunLidBasket": {
+"triangles": 670,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.5,
+10.7
+],
+"radius": 18.3
+},
+"ARGDreDunLowCupboard": {
+"triangles": 1240,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-15.6,
+28.9
+],
+"radius": 43.1
+},
+"ARGDreDunMapCase": {
+"triangles": 1568,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-20.4,
+30.3
+],
+"radius": 49.1
+},
+"ARGDreDunMendingSeat": {
+"triangles": 942,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+1.0,
+-17.0,
+21.6
+],
+"radius": 32.3
+},
+"ARGDreDunNetRail": {
+"triangles": 2257,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-5.3,
+39.6
+],
+"radius": 43.7
+},
+"ARGDreDunNightTable": {
+"triangles": 744,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.5,
+21.2
+],
+"radius": 30.1
+},
+"ARGDreDunOffcuts": {
+"triangles": 556,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.7,
+-14.7,
+6.8
+],
+"radius": 22.0
+},
+"ARGDreDunOfferingStand": {
+"triangles": 792,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.8,
+35.9
+],
+"radius": 47.3
+},
+"ARGDreDunPierPost": {
+"triangles": 2056,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.9,
+-13.5,
+40.0
+],
+"radius": 45.0
+},
+"ARGDreDunPlateRail": {
+"triangles": 336,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-4.4,
+17.9
+],
+"radius": 38.6
+},
+"ARGDreDunReadingSlope": {
+"triangles": 204,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-13.3,
+7.6
+],
+"radius": 23.4
+},
+"ARGDreDunReedFence": {
+"triangles": 1088,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-1.6,
+-4.9,
+41.4
+],
+"radius": 55.4
+},
+"ARGDreDunReedFenceEnd": {
+"triangles": 70,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-4.2,
+41.4
+],
+"radius": 41.7
+},
 "ARGDreDunRopeRail": {
 "triangles": 1776,
 "sheets": [
@@ -227,6 +1679,282 @@
 ],
 "radius": 36.7
 },
+"ARGDreDunSackStand": {
+"triangles": 1438,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-16.5,
+21.0
+],
+"radius": 43.9
+},
+"ARGDreDunSawdust": {
+"triangles": 488,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-1.9,
+-14.4,
+1.9
+],
+"radius": 29.9
+},
+"ARGDreDunScrollRack": {
+"triangles": 650,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-11.4,
+42.9
+],
+"radius": 52.5
+},
+"ARGDreDunShavings": {
+"triangles": 702,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.9,
+-15.8,
+4.9
+],
+"radius": 26.6
+},
+"ARGDreDunShopEnd": {
+"triangles": 268,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.3,
+-13.9,
+65.1
+],
+"radius": 66.5
+},
+"ARGDreDunShopNarrow": {
+"triangles": 866,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-13.9,
+65.1
+],
+"radius": 69.8
+},
+"ARGDreDunShopRepeating": {
+"triangles": 611,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.9,
+-13.9,
+65.1
+],
+"radius": 70.0
+},
+"ARGDreDunShopWide": {
+"triangles": 938,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-13.9,
+65.1
+],
+"radius": 78.8
+},
+"ARGDreDunSpiceStand": {
+"triangles": 910,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-16.8,
+34.6
+],
+"radius": 47.4
+},
+"ARGDreDunStallBack": {
+"triangles": 1136,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.2,
+58.1
+],
+"radius": 71.1
+},
+"ARGDreDunStreetBench": {
+"triangles": 412,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-14.4,
+16.0
+],
+"radius": 40.0
+},
+"ARGDreDunTallJar": {
+"triangles": 1156,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-11.2,
+20.6
+],
+"radius": 25.4
+},
+"ARGDreDunTokenRailNarrow": {
+"triangles": 571,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-2.8,
+20.7
+],
+"radius": 25.3
+},
+"ARGDreDunTokenRailWide": {
+"triangles": 1084,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-2.8,
+20.7
+],
+"radius": 44.3
+},
+"ARGDreDunToolsCobbler": {
+"triangles": 879,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunToolsJoiner": {
+"triangles": 864,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunToolsMason": {
+"triangles": 685,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunToolsNetmaker": {
+"triangles": 980,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunToolsPotter": {
+"triangles": 1161,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunToolsSmith": {
+"triangles": 750,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.9,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreDunTwineSpools": {
+"triangles": 1488,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-3.7,
+12.1
+],
+"radius": 26.8
+},
+"ARGDreDunWallCandle": {
+"triangles": 448,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-5.2,
+11.6
+],
+"radius": 13.2
+},
+"ARGDreDunWallMap": {
+"triangles": 497,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-1.5,
+24.2
+],
+"radius": 39.2
+},
 "ARGDreDunWallShelf": {
 "triangles": 348,
 "sheets": [
@@ -238,6 +1966,102 @@
 9.9
 ],
 "radius": 27.2
+},
+"ARGDreDunWideBasket": {
+"triangles": 408,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.5,
+5.6
+],
+"radius": 15.6
+},
+"ARGDreDunWorkbench": {
+"triangles": 946,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-21.3,
+31.4
+],
+"radius": 53.9
+},
+"ARGDreImpBarrelStandNarrow": {
+"triangles": 1112,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 45.6
+},
+"ARGDreImpBarrelStandWide": {
+"triangles": 2005,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-24.3,
+33.0
+],
+"radius": 58.5
+},
+"ARGDreImpBasketUnfinished": {
+"triangles": 696,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.3,
+-17.1,
+17.6
+],
+"radius": 27.0
+},
+"ARGDreImpBoatRib": {
+"triangles": 1166,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-22.2,
+37.3
+],
+"radius": 68.2
+},
+"ARGDreImpBoltRack": {
+"triangles": 794,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-16.1,
+51.8
+],
+"radius": 62.5
+},
+"ARGDreImpBookLadder": {
+"triangles": 426,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-20.0,
+66.8
+],
+"radius": 71.1
 },
 "ARGDreImpBookLowEnd": {
 "triangles": 138,
@@ -335,6 +2159,510 @@
 ],
 "radius": 82.2
 },
+"ARGDreImpCarvedBlock": {
+"triangles": 766,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.2,
+-17.0,
+27.0
+],
+"radius": 36.7
+},
+"ARGDreImpCaskStack": {
+"triangles": 2143,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.6,
+24.8
+],
+"radius": 47.8
+},
+"ARGDreImpChairUnfinished": {
+"triangles": 556,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.1,
+-17.2,
+33.0
+],
+"radius": 40.1
+},
+"ARGDreImpChartBoard": {
+"triangles": 1044,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-19.6,
+2.7
+],
+"radius": 34.2
+},
+"ARGDreImpCloakPegs": {
+"triangles": 353,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-3.7,
+5.6
+],
+"radius": 18.2
+},
+"ARGDreImpClothShelf": {
+"triangles": 1112,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.1,
+22.8
+],
+"radius": 37.2
+},
+"ARGDreImpClothesLine": {
+"triangles": 1238,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-6.3,
+33.2
+],
+"radius": 60.3
+},
+"ARGDreImpCornerSet": {
+"triangles": 1271,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-9.0,
+48.4
+],
+"radius": 55.1
+},
+"ARGDreImpCornerSettle": {
+"triangles": 1232,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.1,
+-39.8,
+38.2
+],
+"radius": 67.4
+},
+"ARGDreImpCounterRail": {
+"triangles": 1318,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-4.9,
+22.6
+],
+"radius": 48.0
+},
+"ARGDreImpCradle": {
+"triangles": 582,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-18.2,
+24.5
+],
+"radius": 42.0
+},
+"ARGDreImpCrate": {
+"triangles": 472,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.6,
+10.5
+],
+"radius": 20.1
+},
+"ARGDreImpCrateStack": {
+"triangles": 1788,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.2,
+-14.2,
+24.6
+],
+"radius": 43.5
+},
+"ARGDreImpCrockeryShelf": {
+"triangles": 498,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-11.5,
+35.1
+],
+"radius": 48.0
+},
+"ARGDreImpCupRack": {
+"triangles": 989,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-6.0,
+15.4
+],
+"radius": 31.9
+},
+"ARGDreImpDrawers": {
+"triangles": 954,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-14.8,
+28.7
+],
+"radius": 42.7
+},
+"ARGDreImpDryingLine": {
+"triangles": 1398,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-14.0,
+65.9
+],
+"radius": 91.4
+},
+"ARGDreImpFirewood": {
+"triangles": 454,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-12.0,
+15.1
+],
+"radius": 25.7
+},
+"ARGDreImpHandcart": {
+"triangles": 1196,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-5.3,
+-14.8,
+24.5
+],
+"radius": 56.2
+},
+"ARGDreImpHatchShelf": {
+"triangles": 362,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-11.9,
+11.5
+],
+"radius": 45.7
+},
+"ARGDreImpHerbFrameNarrow": {
+"triangles": 2004,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-12.9,
+67.2
+],
+"radius": 71.5
+},
+"ARGDreImpHerbFrameWide": {
+"triangles": 2514,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.1,
+67.2
+],
+"radius": 80.1
+},
+"ARGDreImpHerbLeaf": {
+"triangles": 264,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.4,
+-1.0,
+14.9
+],
+"radius": 14.8
+},
+"ARGDreImpHerbSeed": {
+"triangles": 624,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.2,
+0.2,
+15.4
+],
+"radius": 17.0
+},
+"ARGDreImpHerbStem": {
+"triangles": 360,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.3,
+-0.3,
+17.6
+],
+"radius": 17.2
+},
+"ARGDreImpHookRailNarrow": {
+"triangles": 213,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-0.1,
+9.1
+],
+"radius": 22.5
+},
+"ARGDreImpHookRailWide": {
+"triangles": 279,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-0.1,
+9.1
+],
+"radius": 42.8
+},
+"ARGDreImpJarStack": {
+"triangles": 2364,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.3,
+-14.9,
+26.5
+],
+"radius": 43.9
+},
+"ARGDreImpLampStand": {
+"triangles": 1044,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-16.2,
+48.7
+],
+"radius": 51.4
+},
+"ARGDreImpLidBasket": {
+"triangles": 670,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.5,
+10.7
+],
+"radius": 18.3
+},
+"ARGDreImpLowCupboard": {
+"triangles": 982,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-15.5,
+28.7
+],
+"radius": 43.0
+},
+"ARGDreImpMapCase": {
+"triangles": 1246,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-20.5,
+30.1
+],
+"radius": 49.0
+},
+"ARGDreImpMendingSeat": {
+"triangles": 778,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.6,
+-16.8,
+21.6
+],
+"radius": 32.7
+},
+"ARGDreImpNetRail": {
+"triangles": 2425,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-5.3,
+39.6
+],
+"radius": 43.7
+},
+"ARGDreImpNightTable": {
+"triangles": 497,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-14.6,
+21.0
+],
+"radius": 30.0
+},
+"ARGDreImpOffcuts": {
+"triangles": 556,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.7,
+-14.7,
+6.8
+],
+"radius": 22.0
+},
+"ARGDreImpOfferingStand": {
+"triangles": 552,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-14.3,
+35.9
+],
+"radius": 47.1
+},
+"ARGDreImpPierPost": {
+"triangles": 1938,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.9,
+-13.5,
+40.0
+],
+"radius": 45.0
+},
+"ARGDreImpPlateRail": {
+"triangles": 304,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-4.4,
+17.9
+],
+"radius": 38.6
+},
+"ARGDreImpReadingSlope": {
+"triangles": 204,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.3,
+7.6
+],
+"radius": 23.4
+},
+"ARGDreImpReedFence": {
+"triangles": 1088,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-1.6,
+-4.9,
+41.4
+],
+"radius": 55.4
+},
+"ARGDreImpReedFenceEnd": {
+"triangles": 70,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-4.2,
+41.4
+],
+"radius": 41.7
+},
 "ARGDreImpRopeRail": {
 "triangles": 1916,
 "sheets": [
@@ -346,6 +2674,282 @@
 30.0
 ],
 "radius": 36.8
+},
+"ARGDreImpSackStand": {
+"triangles": 1236,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.0,
+-16.4,
+21.0
+],
+"radius": 43.7
+},
+"ARGDreImpSawdust": {
+"triangles": 488,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-1.9,
+-14.4,
+1.9
+],
+"radius": 29.9
+},
+"ARGDreImpScrollRack": {
+"triangles": 438,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.9,
+42.7
+],
+"radius": 52.2
+},
+"ARGDreImpShavings": {
+"triangles": 702,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.9,
+-15.8,
+4.9
+],
+"radius": 26.6
+},
+"ARGDreImpShopEnd": {
+"triangles": 172,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.4,
+-13.4,
+65.0
+],
+"radius": 66.4
+},
+"ARGDreImpShopNarrow": {
+"triangles": 570,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.4,
+65.0
+],
+"radius": 69.6
+},
+"ARGDreImpShopRepeating": {
+"triangles": 426,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.8,
+-13.4,
+65.0
+],
+"radius": 69.8
+},
+"ARGDreImpShopWide": {
+"triangles": 616,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.4,
+65.0
+],
+"radius": 78.5
+},
+"ARGDreImpSpiceStand": {
+"triangles": 660,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-16.8,
+34.6
+],
+"radius": 47.2
+},
+"ARGDreImpStallBack": {
+"triangles": 878,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-13.5,
+58.1
+],
+"radius": 70.9
+},
+"ARGDreImpStreetBench": {
+"triangles": 198,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-14.2,
+15.8
+],
+"radius": 39.8
+},
+"ARGDreImpTallJar": {
+"triangles": 908,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-11.2,
+20.6
+],
+"radius": 25.4
+},
+"ARGDreImpTokenRailNarrow": {
+"triangles": 487,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-2.6,
+18.7
+],
+"radius": 26.4
+},
+"ARGDreImpTokenRailWide": {
+"triangles": 888,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-2.6,
+18.7
+],
+"radius": 44.9
+},
+"ARGDreImpToolsCobbler": {
+"triangles": 592,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpToolsJoiner": {
+"triangles": 577,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpToolsMason": {
+"triangles": 473,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpToolsNetmaker": {
+"triangles": 643,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpToolsPotter": {
+"triangles": 749,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpToolsSmith": {
+"triangles": 513,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.8,
+21.6
+],
+"radius": 36.8
+},
+"ARGDreImpTwineSpools": {
+"triangles": 1488,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-3.7,
+12.1
+],
+"radius": 26.8
+},
+"ARGDreImpWallCandle": {
+"triangles": 433,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-5.2,
+10.5
+],
+"radius": 12.3
+},
+"ARGDreImpWallMap": {
+"triangles": 617,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-1.3,
+24.2
+],
+"radius": 39.2
 },
 "ARGDreImpWallShelf": {
 "triangles": 180,
@@ -359,17 +2963,113 @@
 ],
 "radius": 27.2
 },
+"ARGDreImpWideBasket": {
+"triangles": 352,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.5,
+5.6
+],
+"radius": 15.6
+},
+"ARGDreImpWorkbench": {
+"triangles": 738,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-21.3,
+31.4
+],
+"radius": 53.9
+},
+"ARGDrePooBarrelStandNarrow": {
+"triangles": 1238,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.1,
+-24.3,
+33.0
+],
+"radius": 45.7
+},
+"ARGDrePooBarrelStandWide": {
+"triangles": 2142,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+-24.4,
+33.0
+],
+"radius": 58.6
+},
+"ARGDrePooBasketUnfinished": {
+"triangles": 696,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.3,
+-17.1,
+17.6
+],
+"radius": 27.0
+},
+"ARGDrePooBoatRib": {
+"triangles": 1334,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-22.2,
+37.3
+],
+"radius": 68.2
+},
+"ARGDrePooBoltRack": {
+"triangles": 896,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-16.1,
+51.8
+],
+"radius": 62.6
+},
+"ARGDrePooBookLadder": {
+"triangles": 620,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-20.1,
+66.0
+],
+"radius": 70.5
+},
 "ARGDrePooBookLowEnd": {
 "triangles": 203,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
-0.0,
+0.2,
 -10.1,
 30.1
 ],
-"radius": 31.8
+"radius": 31.7
 },
 "ARGDrePooBookLowMiddle": {
 "triangles": 422,
@@ -377,11 +3077,11 @@
 "ArgDreDrift"
 ],
 "middle": [
--1.1,
+-1.0,
 -10.1,
 30.7
 ],
-"radius": 39.1
+"radius": 39.0
 },
 "ARGDrePooBookLowNarrow": {
 "triangles": 597,
@@ -389,11 +3089,11 @@
 "ArgDreDrift"
 ],
 "middle": [
--0.0,
+0.0,
 -10.1,
 30.7
 ],
-"radius": 38.7
+"radius": 38.4
 },
 "ARGDrePooBookLowWide": {
 "triangles": 580,
@@ -401,11 +3101,11 @@
 "ArgDreDrift"
 ],
 "middle": [
--0.2,
+0.1,
 -10.0,
 30.7
 ],
-"radius": 53.4
+"radius": 52.9
 },
 "ARGDrePooBookTallEnd": {
 "triangles": 314,
@@ -414,7 +3114,7 @@
 ],
 "middle": [
 0.2,
--10.0,
+-10.1,
 69.3
 ],
 "radius": 70.0
@@ -425,7 +3125,7 @@
 "ArgDreDrift"
 ],
 "middle": [
--1.1,
+-1.0,
 -10.1,
 69.3
 ],
@@ -437,11 +3137,11 @@
 "ArgDreDrift"
 ],
 "middle": [
-0.1,
--9.9,
+0.0,
+-10.0,
 69.3
 ],
-"radius": 73.3
+"radius": 73.1
 },
 "ARGDrePooBookTallWide": {
 "triangles": 928,
@@ -449,11 +3149,515 @@
 "ArgDreDrift"
 ],
 "middle": [
--0.2,
--9.9,
+0.0,
+-10.1,
 69.3
 ],
-"radius": 82.0
+"radius": 81.6
+},
+"ARGDrePooCarvedBlock": {
+"triangles": 766,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.2,
+-17.0,
+27.0
+],
+"radius": 36.7
+},
+"ARGDrePooCaskStack": {
+"triangles": 2195,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.4,
+-13.6,
+24.8
+],
+"radius": 48.2
+},
+"ARGDrePooChairUnfinished": {
+"triangles": 556,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-17.2,
+33.0
+],
+"radius": 40.1
+},
+"ARGDrePooChartBoard": {
+"triangles": 798,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-19.5,
+2.7
+],
+"radius": 34.6
+},
+"ARGDrePooCloakPegs": {
+"triangles": 97,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.5,
+-3.7,
+5.4
+],
+"radius": 17.6
+},
+"ARGDrePooClothShelf": {
+"triangles": 1388,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-10.4,
+21.7
+],
+"radius": 36.7
+},
+"ARGDrePooClothesLine": {
+"triangles": 1238,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-6.3,
+33.2
+],
+"radius": 60.3
+},
+"ARGDrePooCornerSet": {
+"triangles": 1001,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.5,
+-9.0,
+48.3
+],
+"radius": 54.9
+},
+"ARGDrePooCornerSettle": {
+"triangles": 785,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.3,
+-39.7,
+37.1
+],
+"radius": 66.8
+},
+"ARGDrePooCounterRail": {
+"triangles": 574,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-4.8,
+22.8
+],
+"radius": 48.0
+},
+"ARGDrePooCradle": {
+"triangles": 598,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-18.2,
+24.5
+],
+"radius": 42.0
+},
+"ARGDrePooCrate": {
+"triangles": 518,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-10.5,
+10.8
+],
+"radius": 20.5
+},
+"ARGDrePooCrateStack": {
+"triangles": 1926,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.2,
+-14.0,
+24.9
+],
+"radius": 43.7
+},
+"ARGDrePooCrockeryShelf": {
+"triangles": 798,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-11.0,
+34.9
+],
+"radius": 47.7
+},
+"ARGDrePooCupRack": {
+"triangles": 431,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.1,
+-6.0,
+15.4
+],
+"radius": 31.7
+},
+"ARGDrePooDrawers": {
+"triangles": 1009,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.2,
+-14.3,
+28.7
+],
+"radius": 42.3
+},
+"ARGDrePooDryingLine": {
+"triangles": 1434,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-14.0,
+63.7
+],
+"radius": 89.8
+},
+"ARGDrePooFirewood": {
+"triangles": 574,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-12.0,
+15.1
+],
+"radius": 26.0
+},
+"ARGDrePooHandcart": {
+"triangles": 1248,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-5.3,
+-14.8,
+24.5
+],
+"radius": 56.2
+},
+"ARGDrePooHatchShelf": {
+"triangles": 506,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.3,
+-12.6,
+11.5
+],
+"radius": 45.1
+},
+"ARGDrePooHerbFrameNarrow": {
+"triangles": 2204,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-12.9,
+67.2
+],
+"radius": 71.5
+},
+"ARGDrePooHerbFrameWide": {
+"triangles": 2756,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.1,
+-13.1,
+67.2
+],
+"radius": 80.3
+},
+"ARGDrePooHerbLeaf": {
+"triangles": 264,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.7,
+0.3,
+14.6
+],
+"radius": 15.3
+},
+"ARGDrePooHerbSeed": {
+"triangles": 624,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-0.4,
+15.2
+],
+"radius": 16.8
+},
+"ARGDrePooHerbStem": {
+"triangles": 360,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.3,
+0.2,
+17.7
+],
+"radius": 16.7
+},
+"ARGDrePooHookRailNarrow": {
+"triangles": 263,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+0.0,
+9.1
+],
+"radius": 22.6
+},
+"ARGDrePooHookRailWide": {
+"triangles": 329,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+0.0,
+9.1
+],
+"radius": 42.8
+},
+"ARGDrePooJarStack": {
+"triangles": 2368,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.3,
+-14.9,
+26.5
+],
+"radius": 43.9
+},
+"ARGDrePooLampStand": {
+"triangles": 692,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-16.5,
+48.7
+],
+"radius": 51.6
+},
+"ARGDrePooLidBasket": {
+"triangles": 672,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-10.9,
+10.3
+],
+"radius": 17.9
+},
+"ARGDrePooLowCupboard": {
+"triangles": 1096,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-15.2,
+28.7
+],
+"radius": 42.7
+},
+"ARGDrePooMapCase": {
+"triangles": 1132,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-20.0,
+30.1
+],
+"radius": 48.5
+},
+"ARGDrePooMendingSeat": {
+"triangles": 814,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.6,
+-16.8,
+21.6
+],
+"radius": 32.7
+},
+"ARGDrePooNetRail": {
+"triangles": 2037,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.4,
+-5.3,
+39.3
+],
+"radius": 43.2
+},
+"ARGDrePooNightTable": {
+"triangles": 570,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-14.1,
+21.0
+],
+"radius": 29.6
+},
+"ARGDrePooOffcuts": {
+"triangles": 556,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.7,
+-14.7,
+6.8
+],
+"radius": 22.0
+},
+"ARGDrePooOfferingStand": {
+"triangles": 806,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-14.3,
+35.9
+],
+"radius": 47.1
+},
+"ARGDrePooPierPost": {
+"triangles": 1906,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.9,
+-13.5,
+40.0
+],
+"radius": 44.9
+},
+"ARGDrePooPlateRail": {
+"triangles": 588,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-4.4,
+17.9
+],
+"radius": 39.3
+},
+"ARGDrePooReadingSlope": {
+"triangles": 396,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-13.3,
+7.6
+],
+"radius": 23.7
+},
+"ARGDrePooReedFence": {
+"triangles": 1026,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-1.6,
+-4.8,
+40.3
+],
+"radius": 54.6
+},
+"ARGDrePooReedFenceEnd": {
+"triangles": 104,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-4.2,
+40.3
+],
+"radius": 40.5
 },
 "ARGDrePooRopeRail": {
 "triangles": 1594,
@@ -467,6 +3671,282 @@
 ],
 "radius": 36.5
 },
+"ARGDrePooSackStand": {
+"triangles": 1394,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-16.4,
+21.0
+],
+"radius": 43.9
+},
+"ARGDrePooSawdust": {
+"triangles": 488,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-1.9,
+-14.4,
+1.9
+],
+"radius": 29.9
+},
+"ARGDrePooScrollRack": {
+"triangles": 780,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-11.0,
+42.7
+],
+"radius": 52.1
+},
+"ARGDrePooShavings": {
+"triangles": 702,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.9,
+-15.8,
+4.9
+],
+"radius": 26.6
+},
+"ARGDrePooShopEnd": {
+"triangles": 282,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.2,
+-13.3,
+64.4
+],
+"radius": 65.7
+},
+"ARGDrePooShopNarrow": {
+"triangles": 1025,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+-13.2,
+64.4
+],
+"radius": 69.0
+},
+"ARGDrePooShopRepeating": {
+"triangles": 754,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-1.0,
+-13.2,
+64.4
+],
+"radius": 69.3
+},
+"ARGDrePooShopWide": {
+"triangles": 1008,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-13.2,
+64.4
+],
+"radius": 77.9
+},
+"ARGDrePooSpiceStand": {
+"triangles": 986,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-16.8,
+34.7
+],
+"radius": 47.4
+},
+"ARGDrePooStallBack": {
+"triangles": 1178,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-13.4,
+58.1
+],
+"radius": 71.0
+},
+"ARGDrePooStreetBench": {
+"triangles": 1120,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+-14.3,
+15.8
+],
+"radius": 39.6
+},
+"ARGDrePooTallJar": {
+"triangles": 892,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-11.2,
+20.7
+],
+"radius": 24.7
+},
+"ARGDrePooTokenRailNarrow": {
+"triangles": 389,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.5,
+-2.7,
+21.2
+],
+"radius": 24.3
+},
+"ARGDrePooTokenRailWide": {
+"triangles": 750,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.5,
+-2.7,
+21.2
+],
+"radius": 43.5
+},
+"ARGDrePooToolsCobbler": {
+"triangles": 578,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.7
+],
+"radius": 36.5
+},
+"ARGDrePooToolsJoiner": {
+"triangles": 563,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.7
+],
+"radius": 36.5
+},
+"ARGDrePooToolsMason": {
+"triangles": 489,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.8
+],
+"radius": 36.5
+},
+"ARGDrePooToolsNetmaker": {
+"triangles": 609,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.7
+],
+"radius": 36.6
+},
+"ARGDrePooToolsPotter": {
+"triangles": 685,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.7
+],
+"radius": 36.5
+},
+"ARGDrePooToolsSmith": {
+"triangles": 519,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-2.3,
+21.6
+],
+"radius": 36.6
+},
+"ARGDrePooTwineSpools": {
+"triangles": 1488,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-3.7,
+12.1
+],
+"radius": 26.8
+},
+"ARGDrePooWallCandle": {
+"triangles": 278,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-5.2,
+10.8
+],
+"radius": 12.5
+},
+"ARGDrePooWallMap": {
+"triangles": 414,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.4,
+-1.0,
+23.2
+],
+"radius": 37.5
+},
 "ARGDrePooWallShelf": {
 "triangles": 320,
 "sheets": [
@@ -478,5 +3958,29 @@
 10.0
 ],
 "radius": 26.8
+},
+"ARGDrePooWideBasket": {
+"triangles": 352,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-10.5,
+5.6
+],
+"radius": 15.6
+},
+"ARGDrePooWorkbench": {
+"triangles": 872,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-19.0,
+31.7
+],
+"radius": 53.3
 }
 }

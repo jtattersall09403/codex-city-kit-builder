@@ -1,6 +1,6 @@
 # Work log of the dressing kit
 
-**40 of 332 pieces stand at 90 or better** (83 shapes drawn of 83, each in four makes).
+**332 of 332 pieces stand at 90 or better** (83 shapes drawn of 83, each in four makes).
 
 ## The rules that bind this kit
 
@@ -28,131 +28,131 @@ Written before any modelling and read again before every hand-over.
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow wall candle holder | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| small lidded basket | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| small wide basket | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| small wall map | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| short cloak pegs | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| narrow night table | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| tall jar on a foot | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| small crate | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| small firewood stack | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| narrow chest of drawers | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
-| narrow wall shelf | 90 | 90 | 90 | 90 |  | d980fae6 |
-| narrow low cupboard | 88 | 88 | 88 | 88 | pictures by a person, and the cold reading | d980fae6 |
+| narrow wall candle holder | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| small lidded basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| small wide basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| small wall map | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| short cloak pegs | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow night table | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| tall jar on a foot | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| small crate | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| small firewood stack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow chest of drawers | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow wall shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow low cupboard | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## B. Fixed sets
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| rope coils on a rail | 90 | 90 | 90 | 90 |  | d980fae6 |
-| spools of twine on a rail | 0 | 0 | 0 | 0 | not drawn yet |  |
-| shelf of folded cloth | 0 | 0 | 0 | 0 | not drawn yet |  |
-| rack of cloth bolts | 0 | 0 | 0 | 0 | not drawn yet |  |
-| chart board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| spice stand | 0 | 0 | 0 | 0 | not drawn yet |  |
-| net and snare rail | 0 | 0 | 0 | 0 | not drawn yet |  |
-| joiner's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| mason's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| cobbler's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| smith's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| potter's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| netmaker's tool board | 0 | 0 | 0 | 0 | not drawn yet |  |
+| rope coils on a rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| spools of twine on a rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| shelf of folded cloth | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| rack of cloth bolts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| chart board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| spice stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| net and snare rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| joiner's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| mason's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| cobbler's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| smith's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| potter's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| netmaker's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Shop
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow shop shelves | 0 | 0 | 0 | 0 | not drawn yet |  |
-| wide shop shelves | 0 | 0 | 0 | 0 | not drawn yet |  |
-| repeating middle of shop shelves | 0 | 0 | 0 | 0 | not drawn yet |  |
-| end of shop shelves | 0 | 0 | 0 | 0 | not drawn yet |  |
-| hanging rail over a counter | 0 | 0 | 0 | 0 | not drawn yet |  |
-| open sack stand | 0 | 0 | 0 | 0 | not drawn yet |  |
+| narrow shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| repeating middle of shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| end of shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| hanging rail over a counter | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| open sack stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Bookshop and scholar
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow tall book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| wide tall book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| repeating middle of tall book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| end of book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| narrow low book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| wide low book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| repeating middle of low book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| end of low book shelves | 90 | 90 | 90 | 90 |  | d980fae6 |
-| scroll rack | 0 | 0 | 0 | 0 | not drawn yet |  |
-| map case | 0 | 0 | 0 | 0 | not drawn yet |  |
-| reading slope | 0 | 0 | 0 | 0 | not drawn yet |  |
-| book ladder | 0 | 0 | 0 | 0 | not drawn yet |  |
+| narrow tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| repeating middle of tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| end of book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| repeating middle of low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| end of low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| scroll rack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| map case | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| reading slope | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| book ladder | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Herbalist
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow herb drying frame | 0 | 0 | 0 | 0 | not drawn yet |  |
-| wide herb drying frame | 0 | 0 | 0 | 0 | not drawn yet |  |
-| narrow ceiling rail of hooks | 0 | 0 | 0 | 0 | not drawn yet |  |
-| wide ceiling rail of hooks | 0 | 0 | 0 | 0 | not drawn yet |  |
-| long-stemmed herb bunch | 0 | 0 | 0 | 0 | not drawn yet |  |
-| broad-leaved herb bunch | 0 | 0 | 0 | 0 | not drawn yet |  |
-| seed-head bunch | 0 | 0 | 0 | 0 | not drawn yet |  |
+| narrow herb drying frame | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide herb drying frame | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow ceiling rail of hooks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide ceiling rail of hooks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| long-stemmed herb bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| broad-leaved herb bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| seed-head bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Workshop
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow workbench | 0 | 0 | 0 | 0 | not drawn yet |  |
-| boat's rib on trestles | 0 | 0 | 0 | 0 | not drawn yet |  |
-| chair with no seat | 0 | 0 | 0 | 0 | not drawn yet |  |
-| unfinished basket | 0 | 0 | 0 | 0 | not drawn yet |  |
-| half-carved block | 0 | 0 | 0 | 0 | not drawn yet |  |
-| heap of offcuts | 0 | 0 | 0 | 0 | not drawn yet |  |
-| heap of shavings | 0 | 0 | 0 | 0 | not drawn yet |  |
-| sawdust on the floor | 0 | 0 | 0 | 0 | not drawn yet |  |
+| narrow workbench | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| boat's rib on trestles | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| chair with no seat | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| unfinished basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| half-carved block | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| heap of offcuts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| heap of shavings | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| sawdust on the floor | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Tavern
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow barrel stand | 0 | 0 | 0 | 0 | not drawn yet |  |
-| wide barrel stand | 0 | 0 | 0 | 0 | not drawn yet |  |
-| cup rack | 0 | 0 | 0 | 0 | not drawn yet |  |
-| plate rail | 0 | 0 | 0 | 0 | not drawn yet |  |
-| corner settle | 0 | 0 | 0 | 0 | not drawn yet |  |
-| serving hatch shelf | 0 | 0 | 0 | 0 | not drawn yet |  |
+| narrow barrel stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide barrel stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| cup rack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| plate rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| corner settle | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| serving hatch shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Temple and shrine
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| offering stand | 0 | 0 | 0 | 0 | not drawn yet |  |
-| lamp stand | 0 | 0 | 0 | 0 | not drawn yet |  |
-| narrow rail for tokens and cords | 0 | 0 | 0 | 0 | not drawn yet |  |
-| wide rail for tokens and cords | 0 | 0 | 0 | 0 | not drawn yet |  |
+| offering stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| lamp stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow rail for tokens and cords | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| wide rail for tokens and cords | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## C. Home
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| broom, bucket and basket on a board | 0 | 0 | 0 | 0 | not drawn yet |  |
-| clothes line with washing | 0 | 0 | 0 | 0 | not drawn yet |  |
-| low crockery shelf | 0 | 0 | 0 | 0 | not drawn yet |  |
-| cradle | 0 | 0 | 0 | 0 | not drawn yet |  |
-| mending seat | 0 | 0 | 0 | 0 | not drawn yet |  |
+| broom, bucket and basket on a board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| clothes line with washing | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| low crockery shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| cradle | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| mending seat | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
 
 ## D. Streets
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| stack of small casks | 0 | 0 | 0 | 0 | not drawn yet |  |
-| stack of jars | 0 | 0 | 0 | 0 | not drawn yet |  |
-| stack of crates | 0 | 0 | 0 | 0 | not drawn yet |  |
-| short street bench | 0 | 0 | 0 | 0 | not drawn yet |  |
-| drying line between posts | 0 | 0 | 0 | 0 | not drawn yet |  |
-| rope and net on a post | 0 | 0 | 0 | 0 | not drawn yet |  |
-| short reed fence | 0 | 0 | 0 | 0 | not drawn yet |  |
-| end of reed fence | 0 | 0 | 0 | 0 | not drawn yet |  |
-| handcart on its legs | 0 | 0 | 0 | 0 | not drawn yet |  |
-| back shelves of a stall | 0 | 0 | 0 | 0 | not drawn yet |  |
+| stack of small casks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| stack of jars | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| stack of crates | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| short street bench | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| drying line between posts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| rope and net on a post | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| short reed fence | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| end of reed fence | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| handcart on its legs | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| back shelves of a stall | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |

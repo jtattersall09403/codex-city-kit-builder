@@ -47,6 +47,582 @@
    44
   ]
  },
+ "ARGDreArgTwineSpools": {
+  "model": "Argonia\\Dressing\\ARGDreArgTwineSpools.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -8,
+   0,
+   24,
+   0,
+   25
+  ]
+ },
+ "ARGDreImpTwineSpools": {
+  "model": "Argonia\\Dressing\\ARGDreImpTwineSpools.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -8,
+   0,
+   24,
+   0,
+   25
+  ]
+ },
+ "ARGDreDunTwineSpools": {
+  "model": "Argonia\\Dressing\\ARGDreDunTwineSpools.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -8,
+   0,
+   24,
+   0,
+   25
+  ]
+ },
+ "ARGDrePooTwineSpools": {
+  "model": "Argonia\\Dressing\\ARGDrePooTwineSpools.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -8,
+   0,
+   24,
+   0,
+   25
+  ]
+ },
+ "ARGDreArgClothShelf": {
+  "model": "Argonia\\Dressing\\ARGDreArgClothShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -21,
+   -1,
+   28,
+   0,
+   44
+  ]
+ },
+ "ARGDreImpClothShelf": {
+  "model": "Argonia\\Dressing\\ARGDreImpClothShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -21,
+   0,
+   28,
+   0,
+   46
+  ]
+ },
+ "ARGDreDunClothShelf": {
+  "model": "Argonia\\Dressing\\ARGDreDunClothShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -21,
+   0,
+   28,
+   0,
+   46
+  ]
+ },
+ "ARGDrePooClothShelf": {
+  "model": "Argonia\\Dressing\\ARGDrePooClothShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -21,
+   -1,
+   28,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgBoltRack": {
+  "model": "Argonia\\Dressing\\ARGDreArgBoltRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -32,
+   0,
+   32,
+   0,
+   104
+  ]
+ },
+ "ARGDreImpBoltRack": {
+  "model": "Argonia\\Dressing\\ARGDreImpBoltRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -32,
+   0,
+   32,
+   0,
+   104
+  ]
+ },
+ "ARGDreDunBoltRack": {
+  "model": "Argonia\\Dressing\\ARGDreDunBoltRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -32,
+   0,
+   32,
+   0,
+   104
+  ]
+ },
+ "ARGDrePooBoltRack": {
+  "model": "Argonia\\Dressing\\ARGDrePooBoltRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -32,
+   0,
+   32,
+   0,
+   104
+  ]
+ },
+ "ARGDreArgChartBoard": {
+  "model": "Argonia\\Dressing\\ARGDreArgChartBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -40,
+   0,
+   29,
+   0,
+   6
+  ]
+ },
+ "ARGDreImpChartBoard": {
+  "model": "Argonia\\Dressing\\ARGDreImpChartBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -40,
+   0,
+   28,
+   0,
+   6
+  ]
+ },
+ "ARGDreDunChartBoard": {
+  "model": "Argonia\\Dressing\\ARGDreDunChartBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -40,
+   0,
+   28,
+   0,
+   6
+  ]
+ },
+ "ARGDrePooChartBoard": {
+  "model": "Argonia\\Dressing\\ARGDrePooChartBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -40,
+   0,
+   29,
+   0,
+   6
+  ]
+ },
+ "ARGDreArgSpiceStand": {
+  "model": "Argonia\\Dressing\\ARGDreArgSpiceStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -33,
+   0,
+   29,
+   0,
+   70
+  ]
+ },
+ "ARGDreImpSpiceStand": {
+  "model": "Argonia\\Dressing\\ARGDreImpSpiceStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -33,
+   0,
+   28,
+   0,
+   70
+  ]
+ },
+ "ARGDreDunSpiceStand": {
+  "model": "Argonia\\Dressing\\ARGDreDunSpiceStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -33,
+   0,
+   29,
+   0,
+   70
+  ]
+ },
+ "ARGDrePooSpiceStand": {
+  "model": "Argonia\\Dressing\\ARGDrePooSpiceStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -33,
+   0,
+   29,
+   0,
+   70
+  ]
+ },
+ "ARGDreArgNetRail": {
+  "model": "Argonia\\Dressing\\ARGDreArgNetRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -12,
+   14,
+   36,
+   0,
+   66
+  ]
+ },
+ "ARGDreImpNetRail": {
+  "model": "Argonia\\Dressing\\ARGDreImpNetRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -11,
+   14,
+   35,
+   0,
+   66
+  ]
+ },
+ "ARGDreDunNetRail": {
+  "model": "Argonia\\Dressing\\ARGDreDunNetRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -11,
+   14,
+   35,
+   0,
+   66
+  ]
+ },
+ "ARGDrePooNetRail": {
+  "model": "Argonia\\Dressing\\ARGDrePooNetRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -11,
+   14,
+   35,
+   0,
+   65
+  ]
+ },
+ "ARGDreArgToolsJoiner": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsJoiner.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsJoiner": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsJoiner.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsJoiner": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsJoiner.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsJoiner": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsJoiner.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgToolsMason": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsMason.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsMason": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsMason.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsMason": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsMason.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsMason": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsMason.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgToolsCobbler": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsCobbler.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsCobbler": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsCobbler.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsCobbler": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsCobbler.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsCobbler": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsCobbler.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgToolsSmith": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsSmith.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsSmith": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsSmith.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsSmith": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsSmith.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsSmith": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsSmith.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgToolsPotter": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsPotter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsPotter": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsPotter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsPotter": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsPotter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsPotter": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsPotter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreArgToolsNetmaker": {
+  "model": "Argonia\\Dressing\\ARGDreArgToolsNetmaker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   47
+  ]
+ },
+ "ARGDreImpToolsNetmaker": {
+  "model": "Argonia\\Dressing\\ARGDreImpToolsNetmaker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDreDunToolsNetmaker": {
+  "model": "Argonia\\Dressing\\ARGDreDunToolsNetmaker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -4,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
+ "ARGDrePooToolsNetmaker": {
+  "model": "Argonia\\Dressing\\ARGDrePooToolsNetmaker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -5,
+   0,
+   30,
+   0,
+   44
+  ]
+ },
  "ARGDreArgWallShelf": {
   "model": "Argonia\\Dressing\\ARGDreArgWallShelf.nif",
   "sig": "STAT",
@@ -95,6 +671,198 @@
    19
   ]
  },
+ "ARGDreArgShopNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreArgShopNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -27,
+   0,
+   22,
+   0,
+   130
+  ]
+ },
+ "ARGDreImpShopNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreImpShopNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -27,
+   0,
+   21,
+   0,
+   131
+  ]
+ },
+ "ARGDreDunShopNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreDunShopNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -28,
+   0,
+   22,
+   0,
+   131
+  ]
+ },
+ "ARGDrePooShopNarrow": {
+  "model": "Argonia\\Dressing\\ARGDrePooShopNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -27,
+   0,
+   21,
+   0,
+   129
+  ]
+ },
+ "ARGDreArgShopWide": {
+  "model": "Argonia\\Dressing\\ARGDreArgShopWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -27,
+   0,
+   43,
+   0,
+   130
+  ]
+ },
+ "ARGDreImpShopWide": {
+  "model": "Argonia\\Dressing\\ARGDreImpShopWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -27,
+   0,
+   42,
+   0,
+   131
+  ]
+ },
+ "ARGDreDunShopWide": {
+  "model": "Argonia\\Dressing\\ARGDreDunShopWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -28,
+   0,
+   43,
+   0,
+   131
+  ]
+ },
+ "ARGDrePooShopWide": {
+  "model": "Argonia\\Dressing\\ARGDrePooShopWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -27,
+   0,
+   42,
+   0,
+   129
+  ]
+ },
+ "ARGDreArgShopRepeating": {
+  "model": "Argonia\\Dressing\\ARGDreArgShopRepeating.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -27,
+   0,
+   22,
+   0,
+   130
+  ]
+ },
+ "ARGDreImpShopRepeating": {
+  "model": "Argonia\\Dressing\\ARGDreImpShopRepeating.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -27,
+   0,
+   21,
+   0,
+   131
+  ]
+ },
+ "ARGDreDunShopRepeating": {
+  "model": "Argonia\\Dressing\\ARGDreDunShopRepeating.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -28,
+   0,
+   21,
+   0,
+   131
+  ]
+ },
+ "ARGDrePooShopRepeating": {
+  "model": "Argonia\\Dressing\\ARGDrePooShopRepeating.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -27,
+   0,
+   21,
+   0,
+   129
+  ]
+ },
+ "ARGDreArgShopEnd": {
+  "model": "Argonia\\Dressing\\ARGDreArgShopEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -27,
+   0,
+   4,
+   0,
+   130
+  ]
+ },
+ "ARGDreImpShopEnd": {
+  "model": "Argonia\\Dressing\\ARGDreImpShopEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -27,
+   0,
+   3,
+   0,
+   131
+  ]
+ },
+ "ARGDreDunShopEnd": {
+  "model": "Argonia\\Dressing\\ARGDreDunShopEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -28,
+   0,
+   3,
+   0,
+   131
+  ]
+ },
+ "ARGDrePooShopEnd": {
+  "model": "Argonia\\Dressing\\ARGDrePooShopEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -27,
+   0,
+   3,
+   0,
+   129
+  ]
+ },
  "ARGDreArgBookTallNarrow": {
   "model": "Argonia\\Dressing\\ARGDreArgBookTallNarrow.nif",
   "sig": "STAT",
@@ -135,10 +903,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookTallNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -22,
+   -21,
    -20,
    0,
-   22,
+   21,
    0,
    139
   ]
@@ -183,10 +951,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookLowNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -22,
+   -21,
    -20,
    0,
-   22,
+   21,
    0,
    62
   ]
@@ -231,10 +999,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookTallWide.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -42,
    -20,
    0,
-   43,
+   42,
    0,
    139
   ]
@@ -279,7 +1047,7 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookLowWide.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -42,
    -20,
    0,
    43,
@@ -327,7 +1095,7 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookTallMiddle.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
+   -23,
    -20,
    0,
    21,
@@ -375,7 +1143,7 @@
   "model": "Argonia\\Dressing\\ARGDrePooBookLowMiddle.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
+   -23,
    -20,
    0,
    21,
@@ -477,6 +1245,2742 @@
    3,
    0,
    61
+  ]
+ },
+ "ARGDreArgHerbStem": {
+  "model": "Argonia\\Dressing\\ARGDreArgHerbStem.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -5,
+   2,
+   5,
+   5,
+   34
+  ]
+ },
+ "ARGDreImpHerbStem": {
+  "model": "Argonia\\Dressing\\ARGDreImpHerbStem.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -6,
+   1,
+   5,
+   5,
+   34
+  ]
+ },
+ "ARGDreDunHerbStem": {
+  "model": "Argonia\\Dressing\\ARGDreDunHerbStem.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -6,
+   1,
+   5,
+   5,
+   34
+  ]
+ },
+ "ARGDrePooHerbStem": {
+  "model": "Argonia\\Dressing\\ARGDrePooHerbStem.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -5,
+   2,
+   5,
+   5,
+   34
+  ]
+ },
+ "ARGDreArgHerbLeaf": {
+  "model": "Argonia\\Dressing\\ARGDreArgHerbLeaf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   1,
+   7,
+   6,
+   28
+  ]
+ },
+ "ARGDreImpHerbLeaf": {
+  "model": "Argonia\\Dressing\\ARGDreImpHerbLeaf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   2,
+   7,
+   4,
+   28
+  ]
+ },
+ "ARGDreDunHerbLeaf": {
+  "model": "Argonia\\Dressing\\ARGDreDunHerbLeaf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   2,
+   7,
+   4,
+   28
+  ]
+ },
+ "ARGDrePooHerbLeaf": {
+  "model": "Argonia\\Dressing\\ARGDrePooHerbLeaf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   1,
+   7,
+   6,
+   28
+  ]
+ },
+ "ARGDreArgHerbSeed": {
+  "model": "Argonia\\Dressing\\ARGDreArgHerbSeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -6,
+   -1,
+   5,
+   5,
+   31
+  ]
+ },
+ "ARGDreImpHerbSeed": {
+  "model": "Argonia\\Dressing\\ARGDreImpHerbSeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   0,
+   5,
+   7,
+   31
+  ]
+ },
+ "ARGDreDunHerbSeed": {
+  "model": "Argonia\\Dressing\\ARGDreDunHerbSeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -6,
+   0,
+   5,
+   7,
+   31
+  ]
+ },
+ "ARGDrePooHerbSeed": {
+  "model": "Argonia\\Dressing\\ARGDrePooHerbSeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -6,
+   -1,
+   5,
+   5,
+   31
+  ]
+ },
+ "ARGDreArgHerbFrameNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreArgHerbFrameNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -28,
+   0,
+   22,
+   0,
+   135
+  ]
+ },
+ "ARGDreImpHerbFrameNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreImpHerbFrameNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -26,
+   0,
+   21,
+   0,
+   135
+  ]
+ },
+ "ARGDreDunHerbFrameNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreDunHerbFrameNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -27,
+   0,
+   21,
+   0,
+   135
+  ]
+ },
+ "ARGDrePooHerbFrameNarrow": {
+  "model": "Argonia\\Dressing\\ARGDrePooHerbFrameNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -26,
+   0,
+   21,
+   0,
+   135
+  ]
+ },
+ "ARGDreArgHookRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreArgHookRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -2,
+   1,
+   22,
+   2,
+   18
+  ]
+ },
+ "ARGDreImpHookRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreImpHookRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -2,
+   1,
+   21,
+   1,
+   18
+  ]
+ },
+ "ARGDreDunHookRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreDunHookRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -2,
+   1,
+   21,
+   2,
+   18
+  ]
+ },
+ "ARGDrePooHookRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDrePooHookRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -2,
+   1,
+   22,
+   2,
+   18
+  ]
+ },
+ "ARGDreArgHerbFrameWide": {
+  "model": "Argonia\\Dressing\\ARGDreArgHerbFrameWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -28,
+   0,
+   43,
+   0,
+   135
+  ]
+ },
+ "ARGDreImpHerbFrameWide": {
+  "model": "Argonia\\Dressing\\ARGDreImpHerbFrameWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -27,
+   0,
+   42,
+   0,
+   135
+  ]
+ },
+ "ARGDreDunHerbFrameWide": {
+  "model": "Argonia\\Dressing\\ARGDreDunHerbFrameWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -27,
+   0,
+   42,
+   0,
+   135
+  ]
+ },
+ "ARGDrePooHerbFrameWide": {
+  "model": "Argonia\\Dressing\\ARGDrePooHerbFrameWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -27,
+   0,
+   42,
+   0,
+   135
+  ]
+ },
+ "ARGDreArgHookRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreArgHookRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -2,
+   1,
+   43,
+   2,
+   18
+  ]
+ },
+ "ARGDreImpHookRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreImpHookRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -2,
+   1,
+   42,
+   1,
+   18
+  ]
+ },
+ "ARGDreDunHookRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreDunHookRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -2,
+   1,
+   42,
+   2,
+   18
+  ]
+ },
+ "ARGDrePooHookRailWide": {
+  "model": "Argonia\\Dressing\\ARGDrePooHookRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -2,
+   1,
+   43,
+   2,
+   18
+  ]
+ },
+ "ARGDreArgBarrelStandNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreArgBarrelStandNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -48,
+   0,
+   22,
+   -1,
+   66
+  ]
+ },
+ "ARGDreImpBarrelStandNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreImpBarrelStandNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -48,
+   0,
+   22,
+   -1,
+   66
+  ]
+ },
+ "ARGDreDunBarrelStandNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreDunBarrelStandNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -48,
+   0,
+   22,
+   -1,
+   66
+  ]
+ },
+ "ARGDrePooBarrelStandNarrow": {
+  "model": "Argonia\\Dressing\\ARGDrePooBarrelStandNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -48,
+   0,
+   22,
+   -1,
+   66
+  ]
+ },
+ "ARGDreArgBarrelStandWide": {
+  "model": "Argonia\\Dressing\\ARGDreArgBarrelStandWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -48,
+   0,
+   43,
+   -1,
+   66
+  ]
+ },
+ "ARGDreImpBarrelStandWide": {
+  "model": "Argonia\\Dressing\\ARGDreImpBarrelStandWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -48,
+   0,
+   43,
+   -1,
+   66
+  ]
+ },
+ "ARGDreDunBarrelStandWide": {
+  "model": "Argonia\\Dressing\\ARGDreDunBarrelStandWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -48,
+   0,
+   43,
+   -1,
+   66
+  ]
+ },
+ "ARGDrePooBarrelStandWide": {
+  "model": "Argonia\\Dressing\\ARGDrePooBarrelStandWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -48,
+   0,
+   43,
+   -1,
+   66
+  ]
+ },
+ "ARGDreArgCupRack": {
+  "model": "Argonia\\Dressing\\ARGDreArgCupRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -13,
+   -1,
+   28,
+   0,
+   32
+  ]
+ },
+ "ARGDreImpCupRack": {
+  "model": "Argonia\\Dressing\\ARGDreImpCupRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -12,
+   0,
+   28,
+   0,
+   31
+  ]
+ },
+ "ARGDreDunCupRack": {
+  "model": "Argonia\\Dressing\\ARGDreDunCupRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -13,
+   0,
+   28,
+   0,
+   32
+  ]
+ },
+ "ARGDrePooCupRack": {
+  "model": "Argonia\\Dressing\\ARGDrePooCupRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -12,
+   -1,
+   27,
+   0,
+   31
+  ]
+ },
+ "ARGDreArgPlateRail": {
+  "model": "Argonia\\Dressing\\ARGDreArgPlateRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -9,
+   0,
+   35,
+   0,
+   36
+  ]
+ },
+ "ARGDreImpPlateRail": {
+  "model": "Argonia\\Dressing\\ARGDreImpPlateRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -9,
+   0,
+   34,
+   0,
+   36
+  ]
+ },
+ "ARGDreDunPlateRail": {
+  "model": "Argonia\\Dressing\\ARGDreDunPlateRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -9,
+   0,
+   34,
+   0,
+   36
+  ]
+ },
+ "ARGDrePooPlateRail": {
+  "model": "Argonia\\Dressing\\ARGDrePooPlateRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -9,
+   0,
+   35,
+   0,
+   36
+  ]
+ },
+ "ARGDreArgCornerSettle": {
+  "model": "Argonia\\Dressing\\ARGDreArgCornerSettle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -80,
+   0,
+   40,
+   0,
+   75
+  ]
+ },
+ "ARGDreImpCornerSettle": {
+  "model": "Argonia\\Dressing\\ARGDreImpCornerSettle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -80,
+   0,
+   40,
+   0,
+   77
+  ]
+ },
+ "ARGDreDunCornerSettle": {
+  "model": "Argonia\\Dressing\\ARGDreDunCornerSettle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -80,
+   0,
+   40,
+   0,
+   77
+  ]
+ },
+ "ARGDrePooCornerSettle": {
+  "model": "Argonia\\Dressing\\ARGDrePooCornerSettle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -79,
+   0,
+   40,
+   0,
+   75
+  ]
+ },
+ "ARGDreArgHatchShelf": {
+  "model": "Argonia\\Dressing\\ARGDreArgHatchShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -25,
+   1,
+   43,
+   0,
+   23
+  ]
+ },
+ "ARGDreImpHatchShelf": {
+  "model": "Argonia\\Dressing\\ARGDreImpHatchShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -24,
+   0,
+   43,
+   0,
+   23
+  ]
+ },
+ "ARGDreDunHatchShelf": {
+  "model": "Argonia\\Dressing\\ARGDreDunHatchShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -25,
+   0,
+   43,
+   0,
+   23
+  ]
+ },
+ "ARGDrePooHatchShelf": {
+  "model": "Argonia\\Dressing\\ARGDrePooHatchShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -26,
+   0,
+   42,
+   0,
+   23
+  ]
+ },
+ "ARGDreArgOfferingStand": {
+  "model": "Argonia\\Dressing\\ARGDreArgOfferingStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -30,
+   0,
+   28,
+   0,
+   72
+  ]
+ },
+ "ARGDreImpOfferingStand": {
+  "model": "Argonia\\Dressing\\ARGDreImpOfferingStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -28,
+   0,
+   28,
+   0,
+   72
+  ]
+ },
+ "ARGDreDunOfferingStand": {
+  "model": "Argonia\\Dressing\\ARGDreDunOfferingStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -30,
+   0,
+   28,
+   0,
+   72
+  ]
+ },
+ "ARGDrePooOfferingStand": {
+  "model": "Argonia\\Dressing\\ARGDrePooOfferingStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -28,
+   0,
+   28,
+   0,
+   72
+  ]
+ },
+ "ARGDreArgLampStand": {
+  "model": "Argonia\\Dressing\\ARGDreArgLampStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -28,
+   0,
+   12,
+   -4,
+   98
+  ]
+ },
+ "ARGDreImpLampStand": {
+  "model": "Argonia\\Dressing\\ARGDreImpLampStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -28,
+   0,
+   13,
+   -4,
+   98
+  ]
+ },
+ "ARGDreDunLampStand": {
+  "model": "Argonia\\Dressing\\ARGDreDunLampStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -28,
+   0,
+   13,
+   -4,
+   98
+  ]
+ },
+ "ARGDrePooLampStand": {
+  "model": "Argonia\\Dressing\\ARGDrePooLampStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -29,
+   0,
+   13,
+   -4,
+   98
+  ]
+ },
+ "ARGDreArgTokenRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreArgTokenRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -7,
+   5,
+   22,
+   0,
+   34
+  ]
+ },
+ "ARGDreImpTokenRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreImpTokenRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -6,
+   2,
+   21,
+   0,
+   35
+  ]
+ },
+ "ARGDreDunTokenRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDreDunTokenRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -6,
+   6,
+   21,
+   0,
+   35
+  ]
+ },
+ "ARGDrePooTokenRailNarrow": {
+  "model": "Argonia\\Dressing\\ARGDrePooTokenRailNarrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -6,
+   8,
+   20,
+   0,
+   35
+  ]
+ },
+ "ARGDreArgTokenRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreArgTokenRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -7,
+   1,
+   43,
+   0,
+   34
+  ]
+ },
+ "ARGDreImpTokenRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreImpTokenRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -6,
+   2,
+   42,
+   0,
+   35
+  ]
+ },
+ "ARGDreDunTokenRailWide": {
+  "model": "Argonia\\Dressing\\ARGDreDunTokenRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -6,
+   6,
+   42,
+   0,
+   35
+  ]
+ },
+ "ARGDrePooTokenRailWide": {
+  "model": "Argonia\\Dressing\\ARGDrePooTokenRailWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -6,
+   8,
+   41,
+   0,
+   35
+  ]
+ },
+ "ARGDreArgCornerSet": {
+  "model": "Argonia\\Dressing\\ARGDreArgCornerSet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -20,
+   -1,
+   25,
+   0,
+   99
+  ]
+ },
+ "ARGDreImpCornerSet": {
+  "model": "Argonia\\Dressing\\ARGDreImpCornerSet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -19,
+   -1,
+   25,
+   0,
+   97
+  ]
+ },
+ "ARGDreDunCornerSet": {
+  "model": "Argonia\\Dressing\\ARGDreDunCornerSet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -19,
+   -1,
+   25,
+   0,
+   97
+  ]
+ },
+ "ARGDrePooCornerSet": {
+  "model": "Argonia\\Dressing\\ARGDrePooCornerSet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -19,
+   -1,
+   24,
+   0,
+   97
+  ]
+ },
+ "ARGDreArgClothesLine": {
+  "model": "Argonia\\Dressing\\ARGDreArgClothesLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -9,
+   10,
+   57,
+   -4,
+   56
+  ]
+ },
+ "ARGDreImpClothesLine": {
+  "model": "Argonia\\Dressing\\ARGDreImpClothesLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -9,
+   10,
+   57,
+   -4,
+   56
+  ]
+ },
+ "ARGDreDunClothesLine": {
+  "model": "Argonia\\Dressing\\ARGDreDunClothesLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -9,
+   10,
+   57,
+   -4,
+   56
+  ]
+ },
+ "ARGDrePooClothesLine": {
+  "model": "Argonia\\Dressing\\ARGDrePooClothesLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -9,
+   10,
+   57,
+   -4,
+   56
+  ]
+ },
+ "ARGDreArgCrockeryShelf": {
+  "model": "Argonia\\Dressing\\ARGDreArgCrockeryShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -22,
+   0,
+   32,
+   0,
+   71
+  ]
+ },
+ "ARGDreImpCrockeryShelf": {
+  "model": "Argonia\\Dressing\\ARGDreImpCrockeryShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -23,
+   0,
+   31,
+   0,
+   71
+  ]
+ },
+ "ARGDreDunCrockeryShelf": {
+  "model": "Argonia\\Dressing\\ARGDreDunCrockeryShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -23,
+   0,
+   32,
+   0,
+   71
+  ]
+ },
+ "ARGDrePooCrockeryShelf": {
+  "model": "Argonia\\Dressing\\ARGDrePooCrockeryShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -22,
+   0,
+   31,
+   0,
+   70
+  ]
+ },
+ "ARGDreArgCradle": {
+  "model": "Argonia\\Dressing\\ARGDreArgCradle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -36,
+   0,
+   29,
+   0,
+   49
+  ]
+ },
+ "ARGDreImpCradle": {
+  "model": "Argonia\\Dressing\\ARGDreImpCradle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -36,
+   0,
+   30,
+   0,
+   49
+  ]
+ },
+ "ARGDreDunCradle": {
+  "model": "Argonia\\Dressing\\ARGDreDunCradle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -36,
+   0,
+   30,
+   0,
+   49
+  ]
+ },
+ "ARGDrePooCradle": {
+  "model": "Argonia\\Dressing\\ARGDrePooCradle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -36,
+   0,
+   30,
+   0,
+   49
+  ]
+ },
+ "ARGDreArgMendingSeat": {
+  "model": "Argonia\\Dressing\\ARGDreArgMendingSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   0,
+   21,
+   -2,
+   44
+  ]
+ },
+ "ARGDreImpMendingSeat": {
+  "model": "Argonia\\Dressing\\ARGDreImpMendingSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   0,
+   21,
+   -2,
+   44
+  ]
+ },
+ "ARGDreDunMendingSeat": {
+  "model": "Argonia\\Dressing\\ARGDreDunMendingSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -31,
+   0,
+   21,
+   -3,
+   44
+  ]
+ },
+ "ARGDrePooMendingSeat": {
+  "model": "Argonia\\Dressing\\ARGDrePooMendingSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   0,
+   21,
+   -2,
+   44
+  ]
+ },
+ "ARGDreArgWallCandle": {
+  "model": "Argonia\\Dressing\\ARGDreArgWallCandle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -11,
+   1,
+   4,
+   0,
+   23
+  ]
+ },
+ "ARGDreImpWallCandle": {
+  "model": "Argonia\\Dressing\\ARGDreImpWallCandle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -11,
+   0,
+   4,
+   0,
+   21
+  ]
+ },
+ "ARGDreDunWallCandle": {
+  "model": "Argonia\\Dressing\\ARGDreDunWallCandle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -11,
+   0,
+   4,
+   0,
+   24
+  ]
+ },
+ "ARGDrePooWallCandle": {
+  "model": "Argonia\\Dressing\\ARGDrePooWallCandle.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -11,
+   0,
+   4,
+   0,
+   22
+  ]
+ },
+ "ARGDreArgLidBasket": {
+  "model": "Argonia\\Dressing\\ARGDreArgLidBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   21
+  ]
+ },
+ "ARGDreImpLidBasket": {
+  "model": "Argonia\\Dressing\\ARGDreImpLidBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   22
+  ]
+ },
+ "ARGDreDunLidBasket": {
+  "model": "Argonia\\Dressing\\ARGDreDunLidBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   22
+  ]
+ },
+ "ARGDrePooLidBasket": {
+  "model": "Argonia\\Dressing\\ARGDrePooLidBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   21
+  ]
+ },
+ "ARGDreArgWideBasket": {
+  "model": "Argonia\\Dressing\\ARGDreArgWideBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   12
+  ]
+ },
+ "ARGDreImpWideBasket": {
+  "model": "Argonia\\Dressing\\ARGDreImpWideBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   12
+  ]
+ },
+ "ARGDreDunWideBasket": {
+  "model": "Argonia\\Dressing\\ARGDreDunWideBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   12
+  ]
+ },
+ "ARGDrePooWideBasket": {
+  "model": "Argonia\\Dressing\\ARGDrePooWideBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -21,
+   0,
+   11,
+   0,
+   12
+  ]
+ },
+ "ARGDreArgWallMap": {
+  "model": "Argonia\\Dressing\\ARGDreArgWallMap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -4,
+   0,
+   32,
+   0,
+   46
+  ]
+ },
+ "ARGDreImpWallMap": {
+  "model": "Argonia\\Dressing\\ARGDreImpWallMap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -3,
+   0,
+   32,
+   0,
+   48
+  ]
+ },
+ "ARGDreDunWallMap": {
+  "model": "Argonia\\Dressing\\ARGDreDunWallMap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -3,
+   0,
+   32,
+   0,
+   48
+  ]
+ },
+ "ARGDrePooWallMap": {
+  "model": "Argonia\\Dressing\\ARGDrePooWallMap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -2,
+   1,
+   31,
+   0,
+   46
+  ]
+ },
+ "ARGDreArgCloakPegs": {
+  "model": "Argonia\\Dressing\\ARGDreArgCloakPegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -9,
+   0,
+   18,
+   0,
+   9
+  ]
+ },
+ "ARGDreImpCloakPegs": {
+  "model": "Argonia\\Dressing\\ARGDreImpCloakPegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -8,
+   2,
+   18,
+   0,
+   10
+  ]
+ },
+ "ARGDreDunCloakPegs": {
+  "model": "Argonia\\Dressing\\ARGDreDunCloakPegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -8,
+   2,
+   18,
+   0,
+   12
+  ]
+ },
+ "ARGDrePooCloakPegs": {
+  "model": "Argonia\\Dressing\\ARGDrePooCloakPegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -8,
+   2,
+   17,
+   0,
+   9
+  ]
+ },
+ "ARGDreArgNightTable": {
+  "model": "Argonia\\Dressing\\ARGDreArgNightTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -29,
+   0,
+   16,
+   0,
+   43
+  ]
+ },
+ "ARGDreImpNightTable": {
+  "model": "Argonia\\Dressing\\ARGDreImpNightTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -30,
+   0,
+   16,
+   0,
+   42
+  ]
+ },
+ "ARGDreDunNightTable": {
+  "model": "Argonia\\Dressing\\ARGDreDunNightTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -29,
+   0,
+   16,
+   0,
+   43
+  ]
+ },
+ "ARGDrePooNightTable": {
+  "model": "Argonia\\Dressing\\ARGDrePooNightTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -28,
+   0,
+   16,
+   0,
+   43
+  ]
+ },
+ "ARGDreArgTallJar": {
+  "model": "Argonia\\Dressing\\ARGDreArgTallJar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -22,
+   0,
+   10,
+   -1,
+   42
+  ]
+ },
+ "ARGDreImpTallJar": {
+  "model": "Argonia\\Dressing\\ARGDreImpTallJar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -21,
+   0,
+   12,
+   -1,
+   42
+  ]
+ },
+ "ARGDreDunTallJar": {
+  "model": "Argonia\\Dressing\\ARGDreDunTallJar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -21,
+   0,
+   12,
+   -1,
+   42
+  ]
+ },
+ "ARGDrePooTallJar": {
+  "model": "Argonia\\Dressing\\ARGDrePooTallJar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -21,
+   0,
+   10,
+   -1,
+   42
+  ]
+ },
+ "ARGDreArgCrate": {
+  "model": "Argonia\\Dressing\\ARGDreArgCrate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -22,
+   0,
+   15,
+   1,
+   21
+  ]
+ },
+ "ARGDreImpCrate": {
+  "model": "Argonia\\Dressing\\ARGDreImpCrate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -21,
+   0,
+   14,
+   0,
+   21
+  ]
+ },
+ "ARGDreDunCrate": {
+  "model": "Argonia\\Dressing\\ARGDreDunCrate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -21,
+   0,
+   14,
+   0,
+   21
+  ]
+ },
+ "ARGDrePooCrate": {
+  "model": "Argonia\\Dressing\\ARGDrePooCrate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -22,
+   0,
+   14,
+   1,
+   22
+  ]
+ },
+ "ARGDreArgFirewood": {
+  "model": "Argonia\\Dressing\\ARGDreArgFirewood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   18,
+   0,
+   31
+  ]
+ },
+ "ARGDreImpFirewood": {
+  "model": "Argonia\\Dressing\\ARGDreImpFirewood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   18,
+   0,
+   31
+  ]
+ },
+ "ARGDreDunFirewood": {
+  "model": "Argonia\\Dressing\\ARGDreDunFirewood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   18,
+   0,
+   31
+  ]
+ },
+ "ARGDrePooFirewood": {
+  "model": "Argonia\\Dressing\\ARGDrePooFirewood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   18,
+   0,
+   31
+  ]
+ },
+ "ARGDreArgDrawers": {
+  "model": "Argonia\\Dressing\\ARGDreArgDrawers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -29,
+   0,
+   29,
+   0,
+   58
+  ]
+ },
+ "ARGDreImpDrawers": {
+  "model": "Argonia\\Dressing\\ARGDreImpDrawers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -30,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDreDunDrawers": {
+  "model": "Argonia\\Dressing\\ARGDreDunDrawers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -30,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDrePooDrawers": {
+  "model": "Argonia\\Dressing\\ARGDrePooDrawers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -29,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDreArgLowCupboard": {
+  "model": "Argonia\\Dressing\\ARGDreArgLowCupboard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -32,
+   0,
+   29,
+   0,
+   58
+  ]
+ },
+ "ARGDreImpLowCupboard": {
+  "model": "Argonia\\Dressing\\ARGDreImpLowCupboard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -31,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDreDunLowCupboard": {
+  "model": "Argonia\\Dressing\\ARGDreDunLowCupboard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -32,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDrePooLowCupboard": {
+  "model": "Argonia\\Dressing\\ARGDrePooLowCupboard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -31,
+   0,
+   28,
+   0,
+   58
+  ]
+ },
+ "ARGDreArgCaskStack": {
+  "model": "Argonia\\Dressing\\ARGDreArgCaskStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -27,
+   0,
+   39,
+   -1,
+   50
+  ]
+ },
+ "ARGDreImpCaskStack": {
+  "model": "Argonia\\Dressing\\ARGDreImpCaskStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -27,
+   0,
+   39,
+   -1,
+   50
+  ]
+ },
+ "ARGDreDunCaskStack": {
+  "model": "Argonia\\Dressing\\ARGDreDunCaskStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -27,
+   0,
+   39,
+   -1,
+   50
+  ]
+ },
+ "ARGDrePooCaskStack": {
+  "model": "Argonia\\Dressing\\ARGDrePooCaskStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -27,
+   0,
+   39,
+   -1,
+   50
+  ]
+ },
+ "ARGDreArgJarStack": {
+  "model": "Argonia\\Dressing\\ARGDreArgJarStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   34,
+   -3,
+   53
+  ]
+ },
+ "ARGDreImpJarStack": {
+  "model": "Argonia\\Dressing\\ARGDreImpJarStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   34,
+   -3,
+   53
+  ]
+ },
+ "ARGDreDunJarStack": {
+  "model": "Argonia\\Dressing\\ARGDreDunJarStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   34,
+   -3,
+   53
+  ]
+ },
+ "ARGDrePooJarStack": {
+  "model": "Argonia\\Dressing\\ARGDrePooJarStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   34,
+   -3,
+   53
+  ]
+ },
+ "ARGDreArgCrateStack": {
+  "model": "Argonia\\Dressing\\ARGDreArgCrateStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -28,
+   0,
+   34,
+   0,
+   50
+  ]
+ },
+ "ARGDreImpCrateStack": {
+  "model": "Argonia\\Dressing\\ARGDreImpCrateStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -28,
+   0,
+   33,
+   0,
+   50
+  ]
+ },
+ "ARGDreDunCrateStack": {
+  "model": "Argonia\\Dressing\\ARGDreDunCrateStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -28,
+   0,
+   33,
+   0,
+   50
+  ]
+ },
+ "ARGDrePooCrateStack": {
+  "model": "Argonia\\Dressing\\ARGDrePooCrateStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -28,
+   0,
+   33,
+   0,
+   50
+  ]
+ },
+ "ARGDreArgStreetBench": {
+  "model": "Argonia\\Dressing\\ARGDreArgStreetBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -28,
+   0,
+   35,
+   -1,
+   33
+  ]
+ },
+ "ARGDreImpStreetBench": {
+  "model": "Argonia\\Dressing\\ARGDreImpStreetBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -27,
+   0,
+   35,
+   -1,
+   32
+  ]
+ },
+ "ARGDreDunStreetBench": {
+  "model": "Argonia\\Dressing\\ARGDreDunStreetBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -28,
+   0,
+   35,
+   -1,
+   32
+  ]
+ },
+ "ARGDrePooStreetBench": {
+  "model": "Argonia\\Dressing\\ARGDrePooStreetBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -27,
+   0,
+   35,
+   -1,
+   32
+  ]
+ },
+ "ARGDreArgDryingLine": {
+  "model": "Argonia\\Dressing\\ARGDreArgDryingLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -28,
+   0,
+   63,
+   0,
+   132
+  ]
+ },
+ "ARGDreImpDryingLine": {
+  "model": "Argonia\\Dressing\\ARGDreImpDryingLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -27,
+   0,
+   62,
+   -1,
+   132
+  ]
+ },
+ "ARGDreDunDryingLine": {
+  "model": "Argonia\\Dressing\\ARGDreDunDryingLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -27,
+   0,
+   62,
+   -1,
+   133
+  ]
+ },
+ "ARGDrePooDryingLine": {
+  "model": "Argonia\\Dressing\\ARGDrePooDryingLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -28,
+   0,
+   62,
+   0,
+   128
+  ]
+ },
+ "ARGDreArgPierPost": {
+  "model": "Argonia\\Dressing\\ARGDreArgPierPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   20,
+   -3,
+   80
+  ]
+ },
+ "ARGDreImpPierPost": {
+  "model": "Argonia\\Dressing\\ARGDreImpPierPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   20,
+   -3,
+   81
+  ]
+ },
+ "ARGDreDunPierPost": {
+  "model": "Argonia\\Dressing\\ARGDreDunPierPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   20,
+   -3,
+   81
+  ]
+ },
+ "ARGDrePooPierPost": {
+  "model": "Argonia\\Dressing\\ARGDrePooPierPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -24,
+   0,
+   20,
+   -3,
+   80
+  ]
+ },
+ "ARGDreArgReedFence": {
+  "model": "Argonia\\Dressing\\ARGDreArgReedFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -9,
+   0,
+   36,
+   0,
+   81
+  ]
+ },
+ "ARGDreImpReedFence": {
+  "model": "Argonia\\Dressing\\ARGDreImpReedFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -9,
+   0,
+   35,
+   -1,
+   83
+  ]
+ },
+ "ARGDreDunReedFence": {
+  "model": "Argonia\\Dressing\\ARGDreDunReedFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -9,
+   0,
+   35,
+   -1,
+   83
+  ]
+ },
+ "ARGDrePooReedFence": {
+  "model": "Argonia\\Dressing\\ARGDrePooReedFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -9,
+   0,
+   36,
+   0,
+   81
+  ]
+ },
+ "ARGDreArgReedFenceEnd": {
+  "model": "Argonia\\Dressing\\ARGDreArgReedFenceEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -8,
+   0,
+   4,
+   0,
+   81
+  ]
+ },
+ "ARGDreImpReedFenceEnd": {
+  "model": "Argonia\\Dressing\\ARGDreImpReedFenceEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -8,
+   0,
+   4,
+   -1,
+   83
+  ]
+ },
+ "ARGDreDunReedFenceEnd": {
+  "model": "Argonia\\Dressing\\ARGDreDunReedFenceEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -8,
+   0,
+   4,
+   -1,
+   83
+  ]
+ },
+ "ARGDrePooReedFenceEnd": {
+  "model": "Argonia\\Dressing\\ARGDrePooReedFenceEnd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -8,
+   0,
+   4,
+   0,
+   81
+  ]
+ },
+ "ARGDreArgHandcart": {
+  "model": "Argonia\\Dressing\\ARGDreArgHandcart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -29,
+   0,
+   44,
+   -1,
+   50
+  ]
+ },
+ "ARGDreImpHandcart": {
+  "model": "Argonia\\Dressing\\ARGDreImpHandcart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -29,
+   0,
+   44,
+   -1,
+   49
+  ]
+ },
+ "ARGDreDunHandcart": {
+  "model": "Argonia\\Dressing\\ARGDreDunHandcart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -29,
+   0,
+   44,
+   -1,
+   49
+  ]
+ },
+ "ARGDrePooHandcart": {
+  "model": "Argonia\\Dressing\\ARGDrePooHandcart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -29,
+   0,
+   44,
+   -1,
+   50
+  ]
+ },
+ "ARGDreArgStallBack": {
+  "model": "Argonia\\Dressing\\ARGDreArgStallBack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -28,
+   0,
+   39,
+   0,
+   117
+  ]
+ },
+ "ARGDreImpStallBack": {
+  "model": "Argonia\\Dressing\\ARGDreImpStallBack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -27,
+   0,
+   39,
+   0,
+   117
+  ]
+ },
+ "ARGDreDunStallBack": {
+  "model": "Argonia\\Dressing\\ARGDreDunStallBack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -29,
+   0,
+   39,
+   0,
+   117
+  ]
+ },
+ "ARGDrePooStallBack": {
+  "model": "Argonia\\Dressing\\ARGDrePooStallBack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -27,
+   0,
+   39,
+   0,
+   117
+  ]
+ },
+ "ARGDreArgCounterRail": {
+  "model": "Argonia\\Dressing\\ARGDreArgCounterRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   2,
+   44,
+   -2,
+   44
+  ]
+ },
+ "ARGDreImpCounterRail": {
+  "model": "Argonia\\Dressing\\ARGDreImpCounterRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   2,
+   44,
+   -2,
+   43
+  ]
+ },
+ "ARGDreDunCounterRail": {
+  "model": "Argonia\\Dressing\\ARGDreDunCounterRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   2,
+   44,
+   -2,
+   43
+  ]
+ },
+ "ARGDrePooCounterRail": {
+  "model": "Argonia\\Dressing\\ARGDrePooCounterRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   2,
+   44,
+   -2,
+   44
+  ]
+ },
+ "ARGDreArgSackStand": {
+  "model": "Argonia\\Dressing\\ARGDreArgSackStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -33,
+   0,
+   36,
+   0,
+   43
+  ]
+ },
+ "ARGDreImpSackStand": {
+  "model": "Argonia\\Dressing\\ARGDreImpSackStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -33,
+   0,
+   35,
+   0,
+   42
+  ]
+ },
+ "ARGDreDunSackStand": {
+  "model": "Argonia\\Dressing\\ARGDreDunSackStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -33,
+   0,
+   36,
+   0,
+   42
+  ]
+ },
+ "ARGDrePooSackStand": {
+  "model": "Argonia\\Dressing\\ARGDrePooSackStand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -33,
+   0,
+   36,
+   0,
+   43
+  ]
+ },
+ "ARGDreArgScrollRack": {
+  "model": "Argonia\\Dressing\\ARGDreArgScrollRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -22,
+   0,
+   29,
+   0,
+   86
+  ]
+ },
+ "ARGDreImpScrollRack": {
+  "model": "Argonia\\Dressing\\ARGDreImpScrollRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -22,
+   0,
+   28,
+   0,
+   86
+  ]
+ },
+ "ARGDreDunScrollRack": {
+  "model": "Argonia\\Dressing\\ARGDreDunScrollRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -23,
+   0,
+   28,
+   0,
+   86
+  ]
+ },
+ "ARGDrePooScrollRack": {
+  "model": "Argonia\\Dressing\\ARGDrePooScrollRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -22,
+   0,
+   28,
+   0,
+   86
+  ]
+ },
+ "ARGDreArgMapCase": {
+  "model": "Argonia\\Dressing\\ARGDreArgMapCase.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -41,
+   0,
+   33,
+   0,
+   61
+  ]
+ },
+ "ARGDreImpMapCase": {
+  "model": "Argonia\\Dressing\\ARGDreImpMapCase.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -41,
+   0,
+   33,
+   0,
+   61
+  ]
+ },
+ "ARGDreDunMapCase": {
+  "model": "Argonia\\Dressing\\ARGDreDunMapCase.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -41,
+   0,
+   33,
+   0,
+   61
+  ]
+ },
+ "ARGDrePooMapCase": {
+  "model": "Argonia\\Dressing\\ARGDrePooMapCase.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -40,
+   0,
+   33,
+   0,
+   61
+  ]
+ },
+ "ARGDreArgReadingSlope": {
+  "model": "Argonia\\Dressing\\ARGDreArgReadingSlope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -28,
+   0,
+   19,
+   1,
+   17
+  ]
+ },
+ "ARGDreImpReadingSlope": {
+  "model": "Argonia\\Dressing\\ARGDreImpReadingSlope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -27,
+   0,
+   18,
+   1,
+   16
+  ]
+ },
+ "ARGDreDunReadingSlope": {
+  "model": "Argonia\\Dressing\\ARGDreDunReadingSlope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -27,
+   0,
+   18,
+   1,
+   16
+  ]
+ },
+ "ARGDrePooReadingSlope": {
+  "model": "Argonia\\Dressing\\ARGDrePooReadingSlope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -27,
+   0,
+   18,
+   1,
+   16
+  ]
+ },
+ "ARGDreArgBookLadder": {
+  "model": "Argonia\\Dressing\\ARGDreArgBookLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -40,
+   0,
+   16,
+   0,
+   132
+  ]
+ },
+ "ARGDreImpBookLadder": {
+  "model": "Argonia\\Dressing\\ARGDreImpBookLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -40,
+   0,
+   15,
+   0,
+   134
+  ]
+ },
+ "ARGDreDunBookLadder": {
+  "model": "Argonia\\Dressing\\ARGDreDunBookLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -40,
+   0,
+   15,
+   0,
+   134
+  ]
+ },
+ "ARGDrePooBookLadder": {
+  "model": "Argonia\\Dressing\\ARGDrePooBookLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -40,
+   0,
+   16,
+   0,
+   132
+  ]
+ },
+ "ARGDreArgSawdust": {
+  "model": "Argonia\\Dressing\\ARGDreArgSawdust.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -32,
+   0,
+   23,
+   3,
+   4
+  ]
+ },
+ "ARGDreImpSawdust": {
+  "model": "Argonia\\Dressing\\ARGDreImpSawdust.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -32,
+   0,
+   23,
+   3,
+   4
+  ]
+ },
+ "ARGDreDunSawdust": {
+  "model": "Argonia\\Dressing\\ARGDreDunSawdust.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -32,
+   0,
+   23,
+   3,
+   4
+  ]
+ },
+ "ARGDrePooSawdust": {
+  "model": "Argonia\\Dressing\\ARGDrePooSawdust.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -32,
+   0,
+   23,
+   3,
+   4
+  ]
+ },
+ "ARGDreArgShavings": {
+  "model": "Argonia\\Dressing\\ARGDreArgShavings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -33,
+   0,
+   22,
+   1,
+   10
+  ]
+ },
+ "ARGDreImpShavings": {
+  "model": "Argonia\\Dressing\\ARGDreImpShavings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -33,
+   0,
+   22,
+   1,
+   10
+  ]
+ },
+ "ARGDreDunShavings": {
+  "model": "Argonia\\Dressing\\ARGDreDunShavings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -33,
+   0,
+   22,
+   1,
+   10
+  ]
+ },
+ "ARGDrePooShavings": {
+  "model": "Argonia\\Dressing\\ARGDrePooShavings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -33,
+   0,
+   22,
+   1,
+   10
+  ]
+ },
+ "ARGDreArgOffcuts": {
+  "model": "Argonia\\Dressing\\ARGDreArgOffcuts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -26,
+   0,
+   19,
+   -3,
+   14
+  ]
+ },
+ "ARGDreImpOffcuts": {
+  "model": "Argonia\\Dressing\\ARGDreImpOffcuts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -26,
+   0,
+   19,
+   -3,
+   14
+  ]
+ },
+ "ARGDreDunOffcuts": {
+  "model": "Argonia\\Dressing\\ARGDreDunOffcuts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -26,
+   0,
+   19,
+   -3,
+   14
+  ]
+ },
+ "ARGDrePooOffcuts": {
+  "model": "Argonia\\Dressing\\ARGDrePooOffcuts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -26,
+   0,
+   19,
+   -3,
+   14
+  ]
+ },
+ "ARGDreArgWorkbench": {
+  "model": "Argonia\\Dressing\\ARGDreArgWorkbench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -38,
+   0,
+   39,
+   0,
+   64
+  ]
+ },
+ "ARGDreImpWorkbench": {
+  "model": "Argonia\\Dressing\\ARGDreImpWorkbench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -43,
+   0,
+   39,
+   0,
+   63
+  ]
+ },
+ "ARGDreDunWorkbench": {
+  "model": "Argonia\\Dressing\\ARGDreDunWorkbench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -43,
+   0,
+   39,
+   0,
+   63
+  ]
+ },
+ "ARGDrePooWorkbench": {
+  "model": "Argonia\\Dressing\\ARGDrePooWorkbench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -38,
+   0,
+   39,
+   0,
+   64
+  ]
+ },
+ "ARGDreArgBoatRib": {
+  "model": "Argonia\\Dressing\\ARGDreArgBoatRib.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -43,
+   0,
+   54,
+   -2,
+   75
+  ]
+ },
+ "ARGDreImpBoatRib": {
+  "model": "Argonia\\Dressing\\ARGDreImpBoatRib.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -43,
+   0,
+   54,
+   -2,
+   75
+  ]
+ },
+ "ARGDreDunBoatRib": {
+  "model": "Argonia\\Dressing\\ARGDreDunBoatRib.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -43,
+   0,
+   54,
+   -2,
+   75
+  ]
+ },
+ "ARGDrePooBoatRib": {
+  "model": "Argonia\\Dressing\\ARGDrePooBoatRib.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -43,
+   0,
+   54,
+   -2,
+   75
+  ]
+ },
+ "ARGDreArgChairUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreArgChairUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -34,
+   0,
+   16,
+   0,
+   66
+  ]
+ },
+ "ARGDreImpChairUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreImpChairUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -34,
+   0,
+   16,
+   0,
+   66
+  ]
+ },
+ "ARGDreDunChairUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreDunChairUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -34,
+   0,
+   16,
+   0,
+   66
+  ]
+ },
+ "ARGDrePooChairUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDrePooChairUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -34,
+   0,
+   16,
+   0,
+   66
+  ]
+ },
+ "ARGDreArgBasketUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreArgBasketUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -33,
+   0,
+   14,
+   -2,
+   36
+  ]
+ },
+ "ARGDreImpBasketUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreImpBasketUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -33,
+   0,
+   14,
+   -2,
+   36
+  ]
+ },
+ "ARGDreDunBasketUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDreDunBasketUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -33,
+   0,
+   14,
+   -2,
+   36
+  ]
+ },
+ "ARGDrePooBasketUnfinished": {
+  "model": "Argonia\\Dressing\\ARGDrePooBasketUnfinished.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -33,
+   0,
+   14,
+   -2,
+   36
+  ]
+ },
+ "ARGDreArgCarvedBlock": {
+  "model": "Argonia\\Dressing\\ARGDreArgCarvedBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -35,
+   0,
+   18,
+   1,
+   54
+  ]
+ },
+ "ARGDreImpCarvedBlock": {
+  "model": "Argonia\\Dressing\\ARGDreImpCarvedBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -35,
+   0,
+   18,
+   1,
+   54
+  ]
+ },
+ "ARGDreDunCarvedBlock": {
+  "model": "Argonia\\Dressing\\ARGDreDunCarvedBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -35,
+   0,
+   18,
+   1,
+   54
+  ]
+ },
+ "ARGDrePooCarvedBlock": {
+  "model": "Argonia\\Dressing\\ARGDrePooCarvedBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -35,
+   0,
+   18,
+   1,
+   54
   ]
  }
 }

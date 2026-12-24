@@ -25,7 +25,7 @@ def bunch(k, p, L, kind, seed, full=1., few=False):
             k.turned(C+Z*.012, -Z+o, [(0, .003), (.010, .013), (.024, .015), (.036, .004)], 'clay' if seed % 2 else 'bone', 5 if few else 6, (.74, .62, .46) if seed % 2 else (.92, .84, .62), (False, True), grain=False)
         else:
             w = (.012 if kind == 'stem' else .030)*(.8+.4*chance(i, 7))*(1.45 if few else 1); P = [neck-Z*(.02+(l-.02)*q)+o*(.10+1.05*q**.75) for q in (0, .22, .48, .75, 1.)]; W = [w*.3, w*.8, w, w*.8, w*.12] if kind == 'leaf' else [w*.5, w, w*.9, w*.8, w*.3]
-            G = np.array([[q-t*z/2, q+t*z/2] for q, z in zip(P, W)]); U = np.array([[(.3*i+j*L/4/S.metres, S.v('bark', .1)), (.3*i+j*L/4/S.metres, S.v('bark', .9))] for j in range(5)]); c = k.tone(col.clip(0, 1), .3); k.m.grid(S.mat, G, U, c, True); k.m.grid(S.mat, G-np.cross(t, -Z)*.0012, U, c*.9, True, flip=True)
+            G = np.array([[q-t*z/2, q+t*z/2] for q, z in zip(P, W)]); U = np.array([[(.3*i+j*L/4/S.metres, S.v('bark', .1)), (.3*i+j*L/4/S.metres, S.v('bark', .9))] for j in range(5)]); c = k.tone(col.clip(0, 1), .3); k.m.grid(S.mat, G, U, c, True); k.back(.9, .0012)
             if kind == 'stem' and i % 2:
                 for q in (.55, .75): b = A+(C-A)*q; e = b+o*.35-Z*.03+t*.02*(1 if i % 4 == 1 else -1); k.ribbon([b, (b+e)/2+Z*.004, e], [.004, .012, .002], o+(0, 0, .3), 'bark', col.clip(0, 1)); k.ribbon([e, (b+e)/2+Z*.004, b], [.002, .012, .004], -(o+(0, 0, .3)), 'bark', col.clip(0, 1)*.8)
 
@@ -257,9 +257,9 @@ def _(k):
             A = np.linspace(0, math.tau, 721); sq = lambda a, w, l: (abs(math.cos(a))**.5*np.sign(math.cos(a))*l, abs(math.sin(a))**.6*np.sign(math.sin(a))*w); R = [(z0-.02, W0/2, x-.05, .7), (.30, (W0+W1)/4+.02, x-.015, 1.), (z1, W1/2, x, 1.)]; S = k.S
             q_ = np.array([sq(a, W1/2, x) for a in A]); q_ = np.r_[0, np.cumsum(np.hypot(*np.diff(q_, axis=0).T))]; A = np.interp(np.linspace(0, q_[-1], 25), q_, A); A = np.array([a for a in A])
             G = np.array([[(sq(a, w, l)[0], cy+sq(a, w, l)[1], z) for a in A] for z, w, l, _ in R]); run_ = np.linspace(0, 1.05, 25); U = np.stack(np.broadcast_arrays(run_[None], S.v('mat', np.array([0, .55, 1]))[:, None]), -1); C = np.repeat(np.array([q[3] for q in R])[:, None, None], 25, 1)*np.ones(3)
-            k.m.grid(S.mat, G, U, C, True); k.m.grid(S.mat, (G-(0, cy, 0))*(.965, .95, 1)+(0, cy, 0), U, C*.6, True, flip=True); rim = [G[-1][i] for i in range(25)]; k.round(rim, .013, 'braid', 6, 1., (False, False)); k.cap(G[0][:-1], -Z, 'cane', .5)
+            k.m.grid(S.mat, G, U, C, True); k.back(.6, .012); rim = [G[-1][i] for i in range(25)]; k.round(rim, .013, 'braid', 6, 1., (False, False)); k.cap(G[0][:-1], -Z, 'cane', .5)
         for q in (.02, .16, .30): k.round([(-x+q, cy+math.cos(a)*(W1/2-.004), z1+math.sin(a)*(.235-.12*q)) for a in np.linspace(0, math.pi, 8)], .008, 'bark', 5, caps=(False, False))
-        G = np.array([[(-x+q, cy+math.cos(a)*(W1/2-.004), z1+math.sin(a)*(.238-.12*q)) for a in np.linspace(0, math.pi, 8)] for q in (.02, .16, .30)]); U = np.array([[(j*.08, S.v('cane', i/2)) for j in range(8)] for i in range(3)]); k.m.grid(S.mat, G, U, 1., True); k.m.grid(S.mat, G*(1, .985, .995), U, .6, True, flip=True); shells(k, -x+.31, cy, z1+.200, 2)
+        G = np.array([[(-x+q, cy+math.cos(a)*(W1/2-.004), z1+math.sin(a)*(.238-.12*q)) for a in np.linspace(0, math.pi, 8)] for q in (.02, .16, .30)]); U = np.array([[(j*.08, S.v('cane', i/2)) for j in range(8)] for i in range(3)]); k.m.grid(S.mat, G, U, 1., True); k.back(.6, .004); shells(k, -x+.31, cy, z1+.200, 2)
     else:
         for s in (-1, 1): k.sheet(*(lambda q: q if s < 0 else [q[1], q[0], q[3], q[2]])([(-x, cy+s*W0/2, z0), (x, cy+s*W0/2, z0), (x, cy+s*W1/2, z1), (-x, cy+s*W1/2, z1)]), k.pick(0, 'paint', 'board0', 'board1')); k.sheet(*(lambda q: q if s > 0 else [q[1], q[0], q[3], q[2]])([(-x, cy+s*(W0/2-.012), z0), (x, cy+s*(W0/2-.012), z0), (x, cy+s*(W1/2-.012), z1), (-x, cy+s*(W1/2-.012), z1)]), 'board1', .75); k.bar((-x-.01, cy+s*(W1/2-.004), z1+.008), (x+.01, cy+s*(W1/2-.004), z1+.008), .026, .022)
         for s in (-1, 1):

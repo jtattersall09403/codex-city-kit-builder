@@ -200,7 +200,7 @@ class K:
             for i in range(n): self.board(x0, x1, q[i], q[i+1]-.002*(i < n-1), z-t, z-.0008*(i % 2), f'board{(self.n+i)%2}', ends=ends)
             if self.dun and front: self.board(x0-.0, x1, y0-.006, y0+.006, z-t-.004, z+.007, 'paint', arris=.003, ends=ends)
 
-    def panel(self, x0, x1, z0, z1, y, t=.012, n=-1, frame=True, w=.035, row=None, col=1.):
+    def panel(self, x0, x1, z0, z1, y, t=.012, n=-1, frame=True, w=.035, row=None, col=1., bat=.2):
         """A closed face looking along y (n = -1 to the front): a cupboard's side of its people. y: its outer face."""
         a, b = sorted((y, y-n*t*1.8)); out = lambda d: y-n*d; self.solid(x0, x1, a, b, z0, z1)
         if frame and not self.poo:
@@ -215,7 +215,7 @@ class K:
         if self.poo:
             k = max(2, round((x1-x0)/.12)); q = np.linspace(x0, x1, k+1)
             for i in range(k): self.board(q[i]+.002, q[i+1]-.002, *sorted((out(.003*(i % 2)), out(t))), z0+.012*chance(i, self.n), z1-.012*chance(self.n, i), 'paint' if chance(self.n, i) > .6 else None, col)
-            for z in (z0+(z1-z0)*.2, z0+(z1-z0)*.8): self.board(x0+.01, x1-.01, *sorted((out(-.012), out(.001))), z-.02, z+.02)
+            for z in (z0+(z1-z0)*bat, z0+(z1-z0)*(1-bat)): self.board(x0+.01, x1-.01, *sorted((out(-.012), out(.001))), z-.02, z+.02)
             return
         d = out(t*.75); c = [(x0, d, z0), (x1, d, z0), (x1, d, z1), (x0, d, z1)]
         if n > 0: c = [c[1], c[0], c[3], c[2]]
@@ -293,21 +293,25 @@ class K:
         if np.cross(P-P.mean(0), np.roll(P, -1, 0)-P.mean(0)).sum(0) @ n < 0: P = P[::-1]
         self.m.poly(S.mat, P, np.column_stack((u0+P[:, i]/S.metres/(1 if k < 1.6 else k**.5), S.v(row, (P[:, j]-lo)/t/k))), self.tone(col))
 
+    def back(self, dim=.8, off=.0015):
+        """The other face of the thin sheet just drawn: the same triangles turned about, so that neither shows through the other."""
+        P, U, C, N = self.m.parts[self.S.mat][-1]; self.m._put(self.S.mat, (P-N*off)[:, ::-1], U[:, ::-1], np.broadcast_to(C, P.shape)[:, ::-1]*dim, -N[:, ::-1])
+
     def hang(self, a, b, drop, row='cloth', col=1., n=7, fold=.018, out=(0, -1, 0), seed=1, rows=4, over=None, hem=.92, narrow=.94):
         """A cloth hung from the line a to b: folds that start at the top and widen, a hem, both faces drawn. over: it goes over a rail of this radius, with a short back fall."""
         a, b = np.asarray(a, float), np.asarray(b, float); out = craft.unit(out); S = self.S; col = self.tone(col, .08); W = np.linalg.norm(b-a); u0 = chance(self.n, 5); T = np.linspace(0, 1, n*2+1); tall = S.tall(row)
         def grid(drop, y, sgn, depth):
             V = np.linspace(0, 1, rows+1); G = []
             for v in V:
-                s = (T-.5)*(1-(1-narrow)*v)+.5; f = np.array([math.sin(math.pi*n*t+seed+1.3*math.sin(3*t*seed)) for t in T])*fold*(.25+.75*v)*depth
+                s = (T-.5)*(1-(1-narrow)*v)+.5; f = (1+np.array([math.sin(math.pi*n*t+seed+1.3*math.sin(3*t*seed)) for t in T]))*fold*(.25+.75*v)*depth*min(1, v*4)      # it only ever falls outward, so its two falls never cross
                 G.append(a+(b-a)*s[:, None]+out*(y+f)[:, None]*1.-Z*(drop*v*(1+.03*np.sin(2.1*T+seed)*v))[:, None])
             G = np.array(G); w = drop*V/tall; U = np.stack(np.broadcast_arrays((u0+T*W/S.metres)[None], S.v(row, np.abs((w+1) % 2-1))[:, None]), -1)
             f = np.array([[.90+.16*math.sin(math.pi*n*t+seed+1.3*math.sin(3*t*seed)) for t in T]]*(rows+1)); f[-1] *= hem; tint = f[..., None]*np.broadcast_to(col, 3)
-            self.m.grid(S.mat, G, U, tint, True, flip=True); self.m.grid(S.mat, G-out*.0025, U, tint*.8, True)
+            self.m.grid(S.mat, G, U, tint, True, flip=True); self.back(.8, .0025)
         r = over or 0.
         if over:
-            A = np.linspace(0, math.pi, 5); C = np.array([[p+out*(math.cos(q)*r)+Z*(math.sin(q)*r) for p in (a+(b-a)*T[:, None])] for q in A]); self.m.grid(S.mat, C, np.stack(np.broadcast_arrays((u0+T*W/S.metres)[None], S.v(row, np.linspace(.0, .3, 5))[:, None]), -1), col*1.05, True, flip=True)
-            grid(drop*(.55+.2*chance(self.n)), -r, -1, -.6)
+            A = np.linspace(0, math.pi, 5); C = np.array([[p+out*(math.cos(q)*r)+Z*(math.sin(q)*r) for p in (a+(b-a)*T[:, None])] for q in A]); self.m.grid(S.mat, C, np.stack(np.broadcast_arrays((u0+T*W/S.metres)[None], S.v(row, np.linspace(.0, .3, 5))[:, None]), -1), col*1.05, True)
+            grid(drop*(.55+.2*chance(self.n)), -r, -1, -.3)
         grid(drop, r, 1, 1.)
 
     def spot(self, word, at, lies='hangs'):

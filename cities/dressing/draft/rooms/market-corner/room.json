@@ -1,0 +1,10 @@
+{"shell":null,"title":"A corner of a market street","slot":"market-corner","about":"A trial room of the dressing kit. Its walls and floor are stand-ins; metres, a turn is counter-clockwise from above.","arrival":[3.0,-1.5,0.0,0.0],"bounds":{"lo":[-3.2,-1.7,0.0],"hi":[3.2,1.7,3.3]},"headroom":3.3,"outside":true,"refs":[{"id":"market-corner/0","key":"ARGDreImpStallBack","pos":[-2.45,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/1","key":"ARGDreImpStallBack","pos":[-1.32,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/2","key":"ARGDreImpCrateStack","pos":[-3.55,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/3","key":"ARGDreImpHandcart","pos":[1.75,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/4","key":"ARGDreImpJarStack","pos":[-0.52,1.7,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/5","key":"ARGDreImpStreetBench","pos":[3.2,0.45,0.0],"turn":-1.5708,"section":"dressing"},
+{"id":"market-corner/6","key":"ARGDreImpCaskStack","pos":[3.2,-0.75,0.0],"turn":-1.5708,"section":"dressing"},
+{"id":"market-corner/7","key":"ARGDreImpSackStand","pos":[-1.9,0.55,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/8","key":"ARGDreImpLidBasket","pos":[-0.92,0.92,0.0],"turn":0.0,"section":"dressing"},
+{"id":"market-corner/9","key":"ARGDreImpCrate","pos":[-0.45,0.75,0.0],"turn":0.3,"section":"dressing"}],"reserves":[],"fires":[],"lights":[],"plants":[],"goods":[{"put":{"on":"market-corner/0"},"kind":"stores","owner":"a seller of pots and cloth","amount":"some"},{"put":{"on":"market-corner/1"},"kind":"stores","owner":"a seller of pots and cloth","amount":"some"},{"put":{"on":"market-corner/2"},"kind":"stores","owner":"a seller of pots and cloth","amount":"some"},{"put":{"on":"market-corner/3"},"kind":"for sale","owner":"a seller of pots and cloth","amount":"some"},{"put":{"on":"market-corner/9"},"kind":"stores","owner":"a seller of pots and cloth","amount":"some"}],"people":[{"who":"a seller of pots and cloth","does":"sells","at":[-1.4,0.55,0.0]}],"views":{"whole":[[-1.5,-3.0,1.65],[0.42,1.2,0.95],23]}}
