@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd86442c2f409f18e5db26",
+ "from": "00cc101b37fd8644476c35707392567f",
  "space": "petition-court",
  "faults": 0,
  "in_refs": [
@@ -134,67 +134,6 @@
    "form": "ware:TiedSack"
   },
   {
-   "id": "clerk-chair",
-   "piece": "woven chair",
-   "role": "seat",
-   "put": {
-    "at": "wait-table",
-    "side": "front",
-    "slide": -0.8,
-    "gap": 0.1
-   },
-   "owner": "the council",
-   "why": "the clerk sits facing the way in",
-   "must": true,
-   "pose": [
-    -0.416,
-    1.893,
-    -0.0,
-    0.0
-   ],
-   "form": "ArgonianLakeHouse.esl:000045"
-  },
-  {
-   "id": "clerk-chest",
-   "piece": "scroll chest",
-   "role": "store",
-   "put": {
-    "at": "wait-seat-1",
-    "side": "right",
-    "slide": 0,
-    "gap": 0.08
-   },
-   "owner": "the council",
-   "why": "petitions already heard",
-   "pose": [
-    -1.345,
-    3.528,
-    -0.0,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:0F26C7"
-  },
-  {
-   "id": "ask-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "wait-jar",
-    "side": "right",
-    "slide": 0,
-    "gap": 0.08
-   },
-   "owner": "the council",
-   "why": "whoever is speaking sits here",
-   "pose": [
-    2.246,
-    -4.206,
-    -0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
    "id": "bench-gift",
    "role": "goods",
    "put": {
@@ -255,6 +194,95 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "clerk-table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "clerk-spot"
+   },
+   "owner": "the council",
+   "why": "the clerk writes down who has come and what they ask",
+   "must": true,
+   "pose": [
+    0.5,
+    -3.0,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "clerk-chair",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "clerk-table",
+    "side": "front",
+    "gap": 0.03
+   },
+   "owner": "the council",
+   "why": "the clerk\u2019s seat",
+   "must": true,
+   "pose": [
+    0.5,
+    -2.268,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "clerk-papers",
+   "role": "goods",
+   "put": {
+    "on": "clerk-table"
+   },
+   "goods": "papers",
+   "owner": "the council",
+   "amount": "some",
+   "why": "the day\u2019s petitions, ink, and a stone to hold them down"
+  },
+  {
+   "id": "clerk-chest",
+   "piece": "scroll chest",
+   "role": "store",
+   "put": {
+    "at": "clerk-table",
+    "side": "back",
+    "gap": 0.05,
+    "slide": 0
+   },
+   "owner": "the council",
+   "why": "petitions already heard",
+   "pose": [
+    0.5,
+    -3.726,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0F26C7"
+  },
+  {
+   "id": "ask-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "clerk-table",
+    "side": "left",
+    "gap": 0.05,
+    "slide": -0.6
+   },
+   "owner": "the council",
+   "why": "whoever is speaking sits here",
+   "pose": [
+    1.282,
+    -2.859,
+    -0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   }
  ],
  "left_free": [

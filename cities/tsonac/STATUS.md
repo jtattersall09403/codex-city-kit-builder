@@ -12,7 +12,8 @@
 - 113 lanterns of Tsonac's own design, built into the buildings and stalls at no extra draw.
 - Roofs in use: reed shades, rain cisterns, drying lines, beds and painted edges, a different set on each.
 - 30 doorways with 31 leaves. Each leaf was designed with its building.
-- Collision of boxes and convex solids. The walk test reaches every street, stair and door, and the summit.
+- Collision of boxes and convex solids. The walk test reaches every street, stair and door, and the summit. It treats walls, rocks and shut doors as solid: 5,191 m² can be walked.
+- Nothing in the streets is seen through: `ts_check.through` looks from every walked eye point for a face met from behind, which the game does not draw. Hidden faces that show go back on (`lean.show_seen`) and open sheets get a back (`lean.back_up`).
 - Growth on 82 walls and seven climbers rooted in beds: Tsonac's own lance leaf and sky-blue flower, laid with `kits/core/lite/climber.py` where people in the streets can see them. Each is part of its wall's own model.
 - `draft/plants.json`: 466 rows, one for every plant that grows from earth in the city's pots, troughs and beds. `plants.py check` finds no fault.
 - Models, textures, far cuts, ground patch and draft records, made in about half a minute.
