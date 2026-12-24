@@ -1,3 +1,4 @@
+from functools import partial
 from polish import stud
 from polish import archline, loop
 from kit import *
@@ -83,7 +84,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
-def order(f,h=3.4,m='ivory'):
+def order(f,h=3.4,m='ivory',drums=0):
  B=f.box
  B('freestone',0,0,.132,.74,.74,.264,.018,True)
  z=h-.42
@@ -91,8 +92,14 @@ def order(f,h=3.4,m='ivory'):
  B(m,0,0,h-.109,.719,.719,.218,.018)
  f.hit(0,0,h/2,.53,.53,h)
  if not f.lod:
-  for i in range(12):
-   with f.at(a=i*tau/12):f.beam(m,(0,-.245,.57),(0,-.196,z-.148),.032,rounds=5)
+  # With drums, the reeds stop either side of each bed joint and a dark line of mortar shows between.
+  cut=np.linspace(.57,z-.148,(drums or 1)+1);wide=lambda q:-.245+.049*(q-.57)/(z-.718)
+  for lo,hi in zip(cut,cut[1:]):
+   lo+=.007*(lo>.58);hi-=.007*(hi<z-.15)
+   for i in range(12):
+    with f.at(a=i*tau/12):f.beam(m,(0,wide(lo),lo),(0,wide(hi),hi),.032,rounds=5)
+  for q in cut[1:-1]:
+   r=-wide(q)+.004;f.loft('shadow',[[(r*cos(t),r*sin(t),q+e) for t in np.arange(16)*tau/16] for e in(-.004,.004)])
 def fluted_order(f,h,m='ivory',flutes=12):
  """Carve the channels into a shaft with solid bearing ends and a shallow entasis."""
  if not 2.18<h<9 or not 8<=flutes<=18:raise ValueError('Adjust shaft section')
@@ -219,7 +226,7 @@ def library(lib):
    lib[style+opening]=lambda f,m=style,k=opening:bay(f,m,k)
  for m in ['plaster','ochre','brick']:
   lib[m+'lightB']=lambda f,m=m:joinery.alternate(f,m)
- lib.update(Casement=joinery.casement,Grille=lambda f:bay(f,'ashlar','light',True),Leaf=leaf,Loggia=loggia,Order=order,Rail=rail,Chimney=flue)
+ lib.update(Casement=joinery.casement,Grille=lambda f:bay(f,'ashlar','light',True),Leaf=leaf,Loggia=loggia,Order=partial(order,m='freestone',drums=4),Rail=rail,Chimney=flue)
  for w,d in [(3,1),(2,1),(2,2),(3,2),(3,3),(4,2),(4,3),(5,3),(7,3),(8,3),(11,3),(2,3),(2,4)]:
   def roof(f,w=w,d=d):
    with f.at(a=pi/2 if w<d else 0):hip(f,max(w,d)*3.2+1.04,min(w,d)*3.2+1.04,0,1.46*min(w,d),max(.17,3.2*abs(w-d)+1.22))

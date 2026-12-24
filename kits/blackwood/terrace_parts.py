@@ -26,7 +26,11 @@ def retain(f,kind=0):
  for s in [-1,1]:
   B('patina',1.411*s,-.344,-1.551,.386,.723,3.201,.018)
   B('oldstone',1.411*s,-.369,-4.524,.372,.781,3.017)
+  # The pier goes on down to the wall's own foot, a little wider under its last course.
+  B('oldstone',1.411*s,-.369,-6.79,.372,.781,2.52);B('splash',1.411*s,-.385,-8.741,.4,.829,1.382,.021)
   for z in [-.304,-1.872,-2.027,-3.415,-5.442]:B('patina',1.393*s,-.428,z,.414,.766,.18,.014)
+ # Where the run turns, two bays' piers part by a finger's breadth: a course set just behind their faces closes it.
+ B('oldstone',1.6,-.32,-4.83,.16,.74,9.2)
  B('basalt',0,-.354,-.274,3.2,.626,.397,.013)
  B('patina',0,-.119,-.063,3.2,1.344,.234,.013)
  f.arch('patina',0,-.438,-1.942,1.024,.247,.368,13,1.217)
