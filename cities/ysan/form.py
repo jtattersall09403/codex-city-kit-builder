@@ -219,7 +219,7 @@ def flat_stone(Q, ctr, nm, tol, over=.03):
     return rows
 
 
-def even(T, W, least=.22):
+def even(T, W, least=.4):
     """Is a sheet laid on these triangles without being drawn out into stripes? Its narrowest scale against its widest, by area."""
     a, b = T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]
     n = np.cross(a, b)
@@ -299,7 +299,10 @@ def built(M, f, lo, hi, step, levels, faces=8000, length=1.35, seed=1, paint=Non
             NN = unit(N*(1-.25*w)[:, None]+away*(.75*w)[:, None])
             ix = [(0, u, u+1) for u in range(1, len(g)-1)]
             own = unit(N.sum(0))
-            tries = [mesh.planar(g, look["mat"], q)+off for q in ((nm, own) if own @ nm > .62 else (own,))]       # a stone that turns a corner is papered face by face
+            tries = [mesh.planar(g, look["mat"], q)+off for q in ((nm, own) if own @ nm > .62 else (own,))]
+            face = unit(sum(np.cross(g[b]-g[0], g[c]-g[0]) for _, b, c in ix)+1e-12)
+            tries.append(mesh.planar(g, look["mat"], face if face @ own > 0 else -face)+off)       # square to the face itself it cannot be drawn out
+            # a stone that turns a corner is papered face by face
             if look.get("uv"):
                 tries.insert(0, look["uv"](g, N))
             uv = next((q for q in tries if even(g[ix], q[ix])), tries[-1])

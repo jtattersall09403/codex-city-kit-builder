@@ -32,6 +32,6 @@ R = [(k, x, y, a, z, 1.) for k, x, y, a, z, *_ in plan.seated()]
 R += [("Tent", x, y, a, z, s) for x, y, a, z, s in plan.tents().values()]+[("Ground", 0, 0, 0, 0, 1.), ("Water", 0, 0, 0, 0, 1.)]
 raw = lambda a: (np.asarray(a, "f4").tobytes(), tuple(int(v) for v in np.shape(a)))
 R = [(r[0], *map(float, r[1:])) for r in R]
-(d/"scene.pkl").write_bytes(pickle.dumps(dict(pieces={k: {q: [raw(a) for a in v] for q, v in m.items()} for k, m in P.items()}, refs=R, skins=skins, maps=str(d))))
+(d/"scene.pkl").write_bytes(pickle.dumps(dict(pieces={k: {q: [raw(a) for a in v] for q, v in m.items()} for k, m in P.items()}, refs=R, skins=skins, maps=str(d), head=tuple(map(float, plan.HEAD)))))
 n = [(k, sum(len(v[0]) for v in P[k].values())) for k, *_ in R if k not in ("Ground", "Water", "Tent")]
 print(len(n), "placed,", sum(v for _, v in n), "triangles,", sum(len(P[k]) for k, _ in n), "draws")

@@ -68,12 +68,15 @@ def fangs():
         x, h, t = 2.72-1.22*k, (.75, 1.0, .7, 1.15, .8, .95)[i], 2.3+k*1.35
         u, v = gum(y, t+.75, x), gum(min(y+.55, 7.35), .80, x)
         Z = np.arange(t, t+2, .02)
-        Q = np.stack([Z*0+u, Z*0+y, Z], -1)
-        t = max(t, Z[np.argmax((solid(Q) < -.03) & (room(Q) > .03))])       # the roof of the mouth just there
+        for q in np.arange(6)*np.pi/3:       # the roof of the mouth, all round the root: at the lip it curves up
+            Q = np.stack([Z*0+u+.30*np.cos(q), Z*0+y+.30*np.sin(q), Z], -1)
+            on = (solid(Q) < -.03) & (room(Q) > .03)
+            t = max(t, min(Z[np.argmax(on)], t+.55)) if on.any() else t
         w = min(y+.55, 7.35)
+        tip = 2.3+k*1.35-h
         for s in (-1, 1):
             if (i, s) != (2, -1):
-                out.append(((s*u, y, t+.32), (s*(u-.05), y+.05, t-h), .37))
+                out.append(((s*u, y, t+.32), (s*(u-.05), y+.05, tip), .37))
             if i != 3 and (i, s) != (1, 1):
                 out.append(((s*v, w, .70), (s*(v+.02), w+.05, 1.1+h*.75), .33))
     out += [((s*.8, 8.0, 3.75), (s*.78, 8.05, 3.05), .32) for s in (-1, 1)]

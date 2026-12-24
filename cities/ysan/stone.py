@@ -214,6 +214,12 @@ def head_piece(faces=1900):
                drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6))
     B = form.skin(lambda P: head.whole(P)+.24, (-6, -9.2, -1), (6, 10.2, 9.6), .2, 700)
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
+    B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    lip = lambda P: np.maximum(head.whole(P)+.075, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
+    B = form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 420)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     R = np.random.default_rng(3)
     for a, b, w in head.fangs():
         a, b = np.array(a), np.array(b)
@@ -232,6 +238,9 @@ def head_piece(faces=1900):
                 if np.cross(q[1]-q[0], q[2]-q[0]) @ sum(nn) < 0:
                     q, nn = q[::-1], nn[::-1]
                 M.quad(STONE, *q, [((i+(e in (0, 3)))*.05+.1, v0 if e < 2 else v1) for e in range(4)], np.array([col*k0, col*k0, col*k1, col*k1]))
+        top = [A[0], A[2], A[1], A[0], A[3], A[2], A[0], A[4], A[3]]       # its root is closed
+        up = np.cross(top[1]-top[0], top[2]-top[0]) @ f < 0
+        M.tris(STONE, top if up else top[::-1], np.zeros((9, 2))+.3, col*.5)
         M.tris(STONE, [C[0], C[1], C[2], C[0], C[2], C[3], C[0], C[3], C[4]] if f[2] > 0 else [C[2], C[1], C[0], C[3], C[2], C[0], C[4], C[3], C[0]], np.zeros((9, 2))+.3, col)
     lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47))
     head_solids(M, I)
