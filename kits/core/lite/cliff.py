@@ -182,6 +182,8 @@ def turfed(m, C, V, earth, across, tris, stand_, closed=False, light=None):
     X = V.reshape(-1, 3); v, t = simplify(X, grid(*V.shape[:2], closed), tris); i = cKDTree(X).query(v)[1]; W = stand_(v); N, u = normals(W, t, .3); f = np.cross(W[t[:, 1]] - W[t[:, 0]], W[t[:, 2]] - W[t[:, 0]])
     if f[:, 2].sum() < 0: t = t[:, ::-1]; N, u = normals(W, t, .3)
     e = earth.reshape(-1)[i][t][..., None]; k = (1 if light is None else light.reshape(-1)[i][t])[..., None] if light is not None else 1.; y = np.repeat(across, V.shape[1])[i][t]; s = v[t][..., 0] if not closed else v[t][..., 0] * .8 + v[t][..., 1] * .6
+    if not closed:                                  # its rim is measured along the rim, wherever that turns; what lies flat, from above
+        arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(V[3, :, :2], axis=0), axis=1))]; rim = (i[t] // V.shape[1]).min(1) < 5; s = np.where(rim[:, None], arc[i % V.shape[1]][t], s); y = np.where(rim[:, None], y, y[..., :1] * 0 - v[t][..., 1])
     if closed: y = v[t][..., 1] * .8 - v[t][..., 0] * .6 - v[t][..., 2]
     tone = .90 + .16 * _noise(W[t], 78, 1.7, 3)[..., None]; col = np.array(C.turf) * k * tone * (1 - e) + np.array(C.turf) * np.array(SOIL) * 1.15 * tone * e; N = N + (0, 0, .35); N /= np.linalg.norm(N, axis=-1, keepdims=True); lay(m, 'turf', W[t], s, y, np.clip(col, .03, 1), N)
 

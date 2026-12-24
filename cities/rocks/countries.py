@@ -49,7 +49,7 @@ def mesa_landmark():
 # --- the mud banks: Kotherra, Topal Bay, Althii, the bights ---------------------------------------------------------------------
 def mud_tint(P, N, i):
     z = P[..., 2]; wet = ease((.62 - z + .16 * _noise(P, 41, 2.2, 3)) / .4); drift = np.exp(-((z - .62 - .07 * _noise(P * (1, 1, 0), 42, 2., 2)) / .06) ** 2) * (N[..., 2] < .9); weed = ease(.2 + _noise(P, 43, 1.6, 3)) * ease((.35 - z) / .3)
-    c = lit(i, .74, .14, .30, .05); return rgb(c, ((.56, .52, .52), wet), ((.62, .56, .46), .7 * drift), ((.60, .72, .42), .45 * weed))
+    c = lit(i, .74, .14, .30, .05); return rgb(c, ((.60, .50, .45), wet), ((.62, .56, .46), .7 * drift), ((.60, .72, .42), .45 * weed))
 
 
 def mud_grow(K, name, m, g):

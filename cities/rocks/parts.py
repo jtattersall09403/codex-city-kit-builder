@@ -114,7 +114,7 @@ def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
     """What stands at water is dark and wet to a hand above it, with a green line where the level falls and comes back; its edge is uneven."""
     for k, rows in m.parts.items():
         for i, (P, UV, K, N) in enumerate(rows):
-            n = _noise(P, 61, .7, 2); q = 1 - ease((P[..., 2] - level - .14 - .09 * n) / .16); w = np.array(wood) if k == 'cover' else np.array((bare, bare, bare * .96))
+            n = _noise(P, 61, .7, 2); q = 1 - ease((P[..., 2] - level - .14 - .09 * n) / .16) if k == 'cover' else 1 - ease((P[..., 2] - max(level - .14, 0) - .05 - .04 * n) / .05); w = np.array(wood) if k == 'cover' else np.array((bare, bare, bare * .96))
             if k == 'cover' and P[..., 2].min() > level + .5: continue
             rows[i] = (P, UV, K * (1 + (w - 1) * q[..., None]), N)
     return m
@@ -130,14 +130,21 @@ def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
     return m
 
 
-def tufts(K, m, g, many=5.):
-    """Blades that stand in the turf, thickest at the lip and where the piece goes into the field, so that neither ends in a line. Two cards each."""
-    T = m.turf; top = T[5:] if len(T) > 8 else T; L = float(np.linalg.norm(np.diff(top[0], axis=0), axis=1).sum()); n = len(top); far = np.linalg.norm(top - top[:1], axis=2).mean(1); far = far / max(far[-1], 1e-6); col = np.array(K.bank.turf) * (1.62, 1.55, 1.30); bare = getattr(m, 'bare', None); high = np.percentile(top[..., 2], 80)
-    for _ in range(int(L * many)):
-        j = int(g.integers(top.shape[1])); q = g.random(); f = g.uniform(0, .12) if q < .5 else g.uniform(.50, .80) if q < .85 else g.uniform(.1, .5); p = top[int(np.abs(far - f).argmin()), j]
-        if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .5, high * .5): continue
+def blades(K, m, spots, g):
+    col = np.array(K.bank.turf) * (1.62, 1.55, 1.30)
+    for p in spots:
         w, h, a = g.uniform(.22, .55), g.uniform(.10, .30), g.uniform(0, 3.14); c = np.clip(col * g.uniform(.70, 1.15) * (1, 1, g.uniform(.7, 1.)), 0, 1)
         for b in (a, a + g.uniform(1., 2.)): e = np.array((cos(b) * w / 2, sin(b) * w / 2, 0)); lean = np.array((*g.normal(0, .05, 2), 0)); cliff.card(m, p - e + lean + (0, 0, h), p + e + lean + (0, 0, h), np.array((0, 0, -h - .05)) - lean, 'tuft', col=c, N=(0, 0, 1.))
+    return m
+
+
+def tufts(K, q, g, many=5.):
+    """For a picture only: the grass the game grows on a turfed top, as a mesh of its own. No piece has it (docs/plant-kit.md: grass is the game's). Two cards each."""
+    m = Mesh(); T = q.turf; top = T[5:] if len(T) > 8 else T; L = float(np.linalg.norm(np.diff(top[0], axis=0), axis=1).sum()); n = len(top); far = np.linalg.norm(top - top[:1], axis=2).mean(1); far = far / max(far[-1], 1e-6); bare = getattr(q, 'bare', None); high = np.percentile(top[..., 2], 80)
+    for _ in range(int(L * many)):
+        j = int(g.integers(top.shape[1])); r = g.random(); f = g.uniform(0, .12) if r < .5 else g.uniform(.50, .80) if r < .85 else g.uniform(.1, .5); p = top[int(np.abs(far - f).argmin()), j]
+        if bare and bare[0] < p[0] < bare[1] or p[2] < min(high - .5, high * .5): continue
+        blades(K, m, [p], g)
     return m
 
 
@@ -148,8 +155,8 @@ def rooted(K, m, g, thick=1., bare=None):
     def lie(x, z, off):                             # a point on the face, `off` metres out of it
         j = int(np.clip(x / step, 1, cols - 2)); k = int(np.abs(low[:, j] - z).argmin()); k = min(max(k, 1), m.lip - 1); n = np.cross(P[k, j + 1] - P[k, j - 1], P[k + 1, j] - P[k - 1, j]); n = n / max(np.linalg.norm(n), 1e-9); e = P[k, j + 1] - P[k, j - 1]; n = n if n @ np.array((e[1], -e[0], 0)) > 0 else -n; return P[k, j] + n * off
     def one(x, z, l, R, drift, sides, n):
-        t = np.linspace(0, 1, n); xs = x + np.cumsum(np.r_[0, g.normal(drift, .24, n - 1)]) * l / 2; zs = z - l * t ** 1.1; off = np.array([-.05 - R, *(R * g.uniform(.1, .6, n - 2)), -.07 - R]); pts = np.array([lie(min(max(a, .05), L - .05), b, c) for a, b, c in zip(xs, zs, off)])
-        q = np.linspace(0, 1, 2 * n - 1); pts = CubicSpline(t, pts)(q); tube(m, pts, R * (1 - .80 * q ** 1.1), sides, np.linspace(.62, .40, len(q)) * g.uniform(.8, 1.15), slide=g.uniform(0, 4)); return xs, zs
+        t = np.linspace(0, 1, n); xs = x + np.cumsum(np.r_[0, g.normal(drift, .17, n - 1)]) * l / 2; zs = z - l * t ** 1.1; off = np.array([-.05 - R, *(R * g.uniform(.1, .6, n - 2)), -.07 - R]); pts = np.array([lie(min(max(a, .05), L - .05), b, c) for a, b, c in zip(xs, zs, off)])
+        q = np.linspace(0, 1, 2 * n + 1); pts = CubicSpline(t, pts)(q); tube(m, pts, R * (1 - .80 * q ** 1.1), sides, np.linspace(.62, .40, len(q)) * g.uniform(.8, 1.15), slide=g.uniform(0, 4)); return xs, zs
     for i in range(int(L * many * thick * 1.15)):
         x = g.uniform(.2, L - .2)
         if bare and bare[0] - .1 < x < bare[1] + .1: continue
@@ -201,9 +208,9 @@ def held(K, seed, what, length, high):
         m = run(C, seed, length, high, seat=.5, back=1.7, tris=int(170 * length * high ** .7 / 1.6), h=.045, cover=K.turfed, tint=K.tint, most=16, ends=(True, True), tile=K.tile); cheeks(K, m, seed, length, high)
         return _held(m, g, high, length)
     if what == 'wattle':                            # rods drawn in and out of the stakes, every other one the other way
-        at = np.cumsum(np.r_[.16, .50 * g.uniform(.85, 1.2, int(length / .4))]); at = at[at < length - .08]; row = .088; n = int((high + .12) / row); mids = np.r_[0., np.sort(np.r_[at, (at[1:] + at[:-1]) / 2]), length]
+        at = np.cumsum(np.r_[.16, .50 * g.uniform(.85, 1.2, int(length / .4))]); at = at[at < length - .08]; row = .060; n = int((high + .12) / row); mids = np.r_[0., np.sort(np.r_[at, (at[1:] + at[:-1]) / 2]), length]
         for i in range(n):
-            z = -.10 + i * row; sign = (-1) ** i; k = np.searchsorted(at, mids); on = np.array([np.abs(at - v).min() < 1e-6 for v in mids]); idx = np.array([int(np.abs(at - v).argmin()) for v in mids]); y = np.where(on, sign * (-1.) ** idx * .070, 0.); x0, x1 = -g.uniform(.0, .10), length + g.uniform(.0, .10); x = mids.copy(); x[0], x[-1] = x0, x1; r = row * .60 * g.uniform(.82, 1.12); damp = .42 + .50 * np.clip((z - .15) / .5, 0, 1); tide = np.array((.80, 1.0, .62)) if .1 < z < .42 else np.ones(3)
+            z = -.10 + i * row; sign = (-1) ** i; k = np.searchsorted(at, mids); on = np.array([np.abs(at - v).min() < 1e-6 for v in mids]); idx = np.array([int(np.abs(at - v).argmin()) for v in mids]); y = np.where(on, sign * (-1.) ** idx * .056, 0.); x0, x1 = -g.uniform(.0, .10), length + g.uniform(.0, .10); x = mids.copy(); x[0], x[-1] = x0, x1; r = row * .56 * g.uniform(.78, 1.15); damp = .42 + .50 * np.clip((z - .15) / .5, 0, 1); tide = np.array((.80, 1.0, .62)) if .1 < z < .42 else np.ones(3)
             path = np.stack((x, -.12 + y, z + .02 * _noise(np.stack((x, 0 * x + i, 0 * x), -1), seed, 1.4, 2) + g.normal(0, .004, len(x))), 1); tube(m, path, r * np.linspace(1.08, .85, len(x))[::sign], 4, damp * g.uniform(.70, 1.12), slide=g.uniform(0, 4), cap=False)
         stakes(m, g, length, high, y=-.12, at=at, r=.05, lean=.05)
         P = np.array([(x, .02, z) for z in (-.35, high - .03) for x in (0, length)]); q = P[[0, 1, 3, 0, 3, 2]].reshape(2, 3, 3); lay(m, K.rubble, q, q[..., 0], q[..., 2], np.array(K.grit) * .30, np.broadcast_to((0, -1., 0), q.shape))
@@ -216,7 +223,7 @@ def held(K, seed, what, length, high):
         stakes(m, g, length, high * .85, y=-r - .15, over=.3, r=.085, lean=.03, sunk=1., at=at)
         for x in at: lashing(m, g, (x, -r - .10, high * .80), (0, 0, 1.), (.105, .15))
         m.solid((length / 2, 0, high / 2), (length + .3, 2 * r + .1, high))
-    behind(K, m, g, length, high); K.turfed and tufts(K, m, g); m.turf = None; cheeks(K, m, seed, length, high)
+    behind(K, m, g, length, high); cheeks(K, m, seed, length, high)
     return _held(m, g, high, length)
 
 
@@ -233,9 +240,9 @@ def tread(K, m, g, a, b, deep, z, thick, how, tint):
         nx, ny = 6, 4; X, Y = np.meshgrid(np.linspace(-.02, 1.02, nx), np.linspace(0, 1, ny)); P = np.array(a)[None, None] + f * (L * X)[..., None] + n * (r * 1.2 + (deep + .10 - r * 1.2) * Y)[..., None]; Z = z - .045 + .025 * _noise(np.concatenate((P, 0 * X[..., None]), -1), 5, .6, 2) - .02 * np.exp(-((X - .5) / .28) ** 2) - .10 * (Y == 0); P = np.concatenate((P, Z[..., None]), -1).reshape(-1, 3); F = cliff.grid(ny, nx); N, u = cliff.normals(P, F, .2)
         if u[:, 2].sum() < 0: F = F[:, ::-1]; N, u = cliff.normals(P, F, .2)
         p = P[F]; ground(K, m, p, N, .80 + .12 * np.exp(-(((p[..., :2] - a) @ f / L - .5) / .3) ** 2))
-        X, Y = np.meshgrid(np.linspace(-.02, 1.02, 7), np.linspace(0, 1, 3)); P = np.array(a)[None, None] + f * (L * X)[..., None] + n * (r * np.array((-.42, .05, .62))[np.round(Y * 2).astype(int)] + .035 * _noise(np.stack((X * L, Y, 0 * X + z), -1), 9, .5, 2))[..., None]; Z = z - thick - .03 + (thick - r * .9) * Y ** 1.3; P = np.concatenate((P, Z[..., None]), -1).reshape(-1, 3); F = cliff.grid(3, 7); N, u = cliff.normals(P, F, .2)      # earth packed in under the log, so that no step is open below
+        X, Y = np.meshgrid(np.linspace(-.02, 1.02, 7), np.linspace(0, 1, 3)); P = np.array(a)[None, None] + f * (L * X)[..., None] + n * (r * np.array((-.80, -.38, .55))[np.round(Y * 2).astype(int)] + .035 * _noise(np.stack((X * L, Y, 0 * X + z), -1), 9, .5, 2))[..., None]; Z = z - thick - .03 + (thick - r * .85) * Y ** 1.2; P = np.concatenate((P, Z[..., None]), -1).reshape(-1, 3); F = cliff.grid(3, 7); N, u = cliff.normals(P, F, .2)      # earth packed in under the log, so that no step is open below
         if (u[:, :2] @ n).sum() > 0: F = F[:, ::-1]; N, u = cliff.normals(P, F, .2)
-        ground(K, m, P[F], N, np.full((len(F), 3), .62))
+        ground(K, m, P[F], N, np.full((len(F), 3), .86))
     else:
         nx = 3; x = np.linspace(-.02, 1.02, nx); w = g.uniform(-.045, .045, nx); h = g.uniform(-.02, .02, nx); F = [a + f * L * t - n * k for t, k in zip(x, w)]; bv = .035; top = [np.array((*(q + n * bv), z + e)) for q, e in zip(F, h)]; nose = [np.array((*q, z + e - bv)) for q, e in zip(F, h)]; low = [np.array((*(q + n * .03), z - thick)) for q in F]; back = [np.array((*(q + n * deep), z + .01)) for q in F]; mat = K.cliff.mat; c = g.uniform(.80, 1.02); at = g.random(2)
         def q4(p0, p1, p2, p3, col):
@@ -265,8 +272,9 @@ def _riser(K, m, g, x, go, z, rise, wide, how):
 
 def ground(K, m, p, N, c):
     """Trodden ground on a piece: the bank's own earth where it is earth, else its rubble."""
-    if K.earth: m._put(K.bank.mat, p, p[..., :2] / 5. + (0, .1), np.clip(c[..., None] * np.array(K.earth), 0, 1), N)
-    else: lay(m, K.rubble, p, p[..., 0], p[..., 1] + 5, np.clip(c[..., None] * np.array(K.grit), 0, 1), N)
+    up = np.abs(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])); up = (up[:, 2] < .7 * np.linalg.norm(up, axis=1))[:, None]; flat = np.stack((np.where(up, p[..., 0] + p[..., 1], p[..., 0]), np.where(up, p[..., 2], p[..., 1])), -1)      # an upright face takes the sheet from its front
+    if K.earth: m._put(K.bank.mat, p, flat / 5. + (0, .1), np.clip(c[..., None] * np.array(K.earth), 0, 1), N)
+    else: lay(m, K.rubble, p, flat[..., 0], flat[..., 1] + 5, np.clip(c[..., None] * np.array(K.grit), 0, 1), N)
 
 
 def cleft(hulls, a, b):
@@ -306,7 +314,7 @@ def landing(K, seed, w=4., d=3., high=.55):
     g = np.random.default_rng(seed); m = Mesh(); x = 0.; r = .105; posts = [(x, y) for x in (-.13, w * .5, w + .13) for y in (.30, d - .30)]; damp = lambda z: np.clip(.45 + .5 * (np.asarray(z) + .05) / .5, .4, 1.)
     for y in (.30, d - .30): tube(m, [(-.32, y, high - .315), (w / 2, y + .02, high - .32), (w + .32, y, high - .31)], .10, 9, wood(g, .7), slide=y, cap=True)
     while x < w:                                    # each pole is worn pale where feet go, dark at its ends over the water
-        k = r * g.uniform(.80, 1.12); a, b = -g.uniform(0, .16), d + g.uniform(0, .16); z = high - k - .012 + g.uniform(-.010, .010); s = g.normal(0, .015); y = np.array((a, a + .25, d * .5, b - .25, b)); tube(m, np.stack((x + k + s * np.array((0, .3, 1, .6, .4)), y, z + g.normal(0, .004, 5)), 1), k * np.array((1.03, 1.02, 1., .97, .93)), 9, wood(g, .92) * np.array((.72, .95, 1.22, .95, .72)), slide=g.uniform(0, 4), cap=True); x += 2 * k * .985
+        k = r * g.uniform(.80, 1.12); a, b = -g.uniform(0, .16), d + g.uniform(0, .16); z = high - k - .012 + g.uniform(-.010, .010); s = g.normal(0, .015); y = np.array((a, d * .30, d * .68, b)); tube(m, np.stack((x + k + s * np.array((0, .6, 1, .4)), y, z + g.normal(0, .004, 4)), 1), k * np.array((1.03, 1.01, .98, .93)), 12, wood(g, .92) * np.array((.66, 1.20, 1.16, .66)), slide=g.uniform(0, 4), cap=True); x += 2 * k * .985
     for q in (.30, d - .30):                        # a split pole over them, bound down to the bearer between every few
         tube(m, [(-.20, q, high + .012), (w * .33, q + .01, high + .020), (w * .7, q - .01, high + .018), (w + .20, q, high + .012)], (.034, .036, .035, .030), 7, wood(g, .95), slide=1. + q, cap=True)
         for u in (.42, w * .5 - .25, w - .55): lashing(m, g, (u, q, high - .145), (1., 0, 0), (.085, .205), 4, .04)
@@ -377,9 +385,7 @@ def arch(K, seed, span=7., high=6., thick=1.5, foot=1.9, tris=1450, cell=1.5, C=
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
     C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
-    def grass(f, q):
-        m = f(); return tufts(K, m, np.random.default_rng(q)) if getattr(m, 'turf', None) is not None else m
-    def add(name, f): f = lambda f=f, q=s + 900 + len(out): grass(f, q); out[name] = (lambda f=f, z=.18 * (name == 'Landing') + .14 * name.endswith('04'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
+    def add(name, f): out[name] = (lambda f=f, z=.18 * (name == 'Landing') + .14 * name.endswith('04'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):
             for j, L in enumerate((6, 10, 16)): add(f'Run{L:02}{tag}', lambda L=L, h=h, q=s + 10 * i + j: grown('run', run(C, q, L, h, shape=K.shape and K.shape(q, L, h), **kw), q))

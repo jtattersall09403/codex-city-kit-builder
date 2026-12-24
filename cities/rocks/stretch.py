@@ -9,7 +9,7 @@ the hollow and what stands alone before it) and `bank` (water, its banks, what p
 import sys
 from math import cos, pi, radians, sin
 import numpy as np
-import kit, scene
+import kit, parts, scene
 from scene import _noise
 
 
@@ -124,6 +124,14 @@ class Land:
         self.ring(earth); earth = self.near; made['g'] = field(lo, hi, step); made['far'] = field(lo - 380, hi + 380, 8., .25, (lo, hi)); refs = [*self.refs, ('g', (0, 0, 0), 0, 1), ('far', (0, 0, 0), 0, 1)]
         if hasattr(self, 'water'): q = scene.Mesh(); a, b = lo - 380, hi + 380; q.quad('water', (a[0], a[1], self.water), (b[0], a[1], self.water), (b[0], b[1], self.water), (a[0], b[1], self.water)); made['w'] = q.merged(); refs.append(('w', (0, 0, 0), 0, 1))
         for k, (q, at, yaw) in self.loose.items(): made[k] = q; refs.append((k, at, yaw, 1))
+        K = self.kind; g = np.random.default_rng(5)
+        if K.turfed:                                    # the game's grass, for the picture only: on the turf of the pieces, and thinning out over the field behind them
+            for k, at, yaw, s in list(refs):
+                if k in self.P and getattr(self.P[k], 'turf', None) is not None and not k.startswith('Stack'):
+                    if k + ' grass' not in made: made[k + ' grass'] = parts.tufts(K, self.P[k], np.random.default_rng(len(made)))
+                    if made[k + ' grass'].count: refs.append((k + ' grass', at, yaw, s))
+            L = E[g.integers(0, len(E), 9000)]; o = 1.6 + 16 * g.random(len(L)) ** 1.7; o[2600:] = -3 - 30 * g.random(len(L) - 2600); X = L[:, 0] - np.sin(L[:, 2]) * o + g.normal(0, .5, len(L)); Y = L[:, 1] + np.cos(L[:, 2]) * o + g.normal(0, .5, len(L)); Z, d = self.height(X[None], Y[None]); _, bare = earth(X[None], Y[None], Z, d); ok = ((d[0] > 1.2) | (d[0] < -2.5)) & (bare[0] < .2) & (Z[0] > getattr(self, 'water', -99) + .3); f = scene.Mesh(); parts.blades(K, f, np.stack((X, Y, Z[0]), 1)[ok], g)
+            if f.count: made['grass'] = f; refs.append(('grass', (0, 0, 0), 0, 1))
         views = [dict(v) for v in self.view if not pick or v['name'] in pick]; made['man'] = scene.person()
         for v in views:
             man = v.pop('man')
