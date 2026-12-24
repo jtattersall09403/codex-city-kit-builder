@@ -330,7 +330,7 @@ def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.
 
     soft: sheets already drawn on both sides. wall: (sheet, metres it covers) laid on the new face where the mesh has it; flat ground and timber keep their own. Run after show_seen."""
     from lite import faces
-    D = faces._dirs(rays); added = 0
+    D = faces._dirs(rays); added = 0; done = set(); key = lambda T: map(tuple, np.round(T[..., :3].mean(1) * 1000).astype(int).tolist())
     for turn in range(rounds):
         own = [(me, m, i, len(a)) for me in meshes for m, v in me.tri.items() for i, a in enumerate(v)]
         P = np.concatenate([me.tri[m][i][..., :3] for me, m, i, _ in own]); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); S = faces._scene(P if ground is None else np.concatenate((P, ground))); last = len(P) - 1
@@ -343,6 +343,8 @@ def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.
             if len(v) > 1:
                 skip[v] = True
         skip |= np.linalg.norm(N, axis=1) / 2 < least
+        if done:
+            skip |= np.array([q in done for q in key(P)])
         met = np.zeros(len(P), bool)
         for part in np.array_split(np.asarray(eyes, 'f4'), max(1, len(eyes) * rays // 1500000)):
             d = np.tile(d0, (len(part), 1)); h = S.run(np.repeat(part, rays, 0), d); q = np.clip(h, 0, last)
@@ -355,6 +357,7 @@ def back_up(meshes, eyes, soft=(), wall=('wall', 4.), rays=3000, rounds=3, dim=.
                 continue
             a = me.tri[m][i][w][:, ::-1].copy(); a[..., 3:6] *= -1; to = m; added += len(a)
             f = np.cross(a[:, 1, :3] - a[:, 0, :3], a[:, 2, :3] - a[:, 0, :3]); f /= np.linalg.norm(f, axis=1, keepdims=True) + 1e-12; a[..., 3:6] = f[:, None]
+            done.update(key(a)); a[..., :3] += .0003 * f[:, None]; done.update(key(a))          # a third of a millimetre off its fellow: two sides on the same corners are one closed thing to a simplifier, which shrinks it for nothing and leaves a hole
             if wall[0] in me.tri and m not in ('wood', 'metal', 'flags', 'roof', 'soil', 'wallwet', wall[0]):
                 to = wall[0]; x = np.where(np.abs(f[:, :1]) > np.abs(f[:, 1:2]), a[..., 1], a[..., 0]); y = np.where(np.abs(f[:, 2:]) > .7, np.where(np.abs(f[:, :1]) > np.abs(f[:, 1:2]), a[..., 0], a[..., 1]), a[..., 2]); a[..., 6], a[..., 7] = x / wall[1], -y / wall[1]
                 a[..., 8:11] = 1.

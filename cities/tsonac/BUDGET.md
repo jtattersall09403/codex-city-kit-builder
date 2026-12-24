@@ -6,7 +6,7 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 680,166 | 700,000 | 1,000,000 |
+| Triangles | 680,118 | 700,000 | 1,000,000 |
 | Draws | 1015 | 2,000 | 2,800 |
 | Placed things | 371 | | |
 | Models | 136 | | |
@@ -21,7 +21,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,630 / 11,879 / 14,467 | 5,000 to 15,000 a building | 40,000 |
+| Triangles a model: middle / nine in ten under / most | 1,629 / 11,879 / 14,466 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 4 / 11 | 9 a building | 15 |
 | Texture pixels a metre: one in ten under / middle / nine in ten | 447 / 475 / 527 | 450 to 650 | 950 |
 | Collision triangles a model: middle / most | 96 / 1092 | 400 | 1,500 |
@@ -33,12 +33,12 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | 29,34 | 1,700 | 1 | 1 | 4 |
 | 29,35 | 8,999 | 16 | 16 | 37 |
 | 29,36 | 479 | 1 | 1 | 2 |
-| 30,34 | 54,213 | 74 | 25 | 138 |
-| 30,35 | 150,503 | 232 | 66 | 523 |
-| 30,36 | 61,384 | 93 | 42 | 227 |
-| 31,34 | 55,523 | 93 | 36 | 181 |
-| 31,35 | 233,549 | 329 | 100 | 745 |
-| 31,36 | 100,470 | 149 | 57 | 302 |
+| 30,34 | 54,211 | 74 | 25 | 138 |
+| 30,35 | 150,493 | 232 | 66 | 523 |
+| 30,36 | 61,382 | 93 | 42 | 227 |
+| 31,34 | 55,520 | 93 | 36 | 181 |
+| 31,35 | 233,522 | 329 | 100 | 745 |
+| 31,36 | 100,466 | 149 | 57 | 302 |
 | 32,34 | 3,383 | 9 | 9 | 20 |
 | 32,35 | 9,963 | 18 | 18 | 38 |
 
@@ -46,12 +46,12 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoTreeMindersHall | 14,467 | 8.0 | 11 | 432 | 1382 | 1 |
+| ARGTsoTreeMindersHall | 14,466 | 8.0 | 11 | 432 | 1382 | 1 |
 | ARGTsoMarketHomes | 13,998 | 8.4 | 11 | 324 | 1302 | 1 |
-| ARGTsoQuarryHouse | 13,744 | 11.2 | 11 | 360 | 987 | 1 |
+| ARGTsoQuarryHouse | 13,742 | 11.2 | 11 | 360 | 987 | 1 |
 | ARGTsoQuayHouse | 13,684 | 7.5 | 11 | 396 | 1288 | 1 |
 | ARGTsoLowerMarket | 13,553 | 7.1 | 11 | 492 | 1051 | 1 |
-| ARGTsoSapSeller | 13,449 | 10.8 | 11 | 336 | 976 | 1 |
+| ARGTsoSapSeller | 13,446 | 10.8 | 11 | 336 | 976 | 1 |
 | ARGTsoElderEast | 13,374 | 10.1 | 11 | 348 | 892 | 1 |
 | ARGTsoMasonWest | 12,520 | 8.1 | 11 | 372 | 1305 | 1 |
 | ARGTsoForge | 12,326 | 7.8 | 10 | 420 | 1059 | 1 |
@@ -66,16 +66,16 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoCarversYard | 10,998 | 8.7 | 10 | 336 | 845 | 1 |
 | ARGTsoXanmeerSW | 10,722 | 4.6 | 10 | 1092 | 1209 | 1 |
 | ARGTsoElderWest | 10,575 | 9.7 | 11 | 264 | 954 | 1 |
-| ARGTsoGamMeeshHouse | 10,294 | 8.7 | 10 | 360 | 842 | 1 |
-| ARGTsoXanmeerNE | 10,004 | 3.8 | 10 | 420 | 1665 | 1 |
-| ARGTsoXanmeerSE | 10,001 | 3.8 | 10 | 552 | 1686 | 1 |
+| ARGTsoGamMeeshHouse | 10,293 | 8.7 | 10 | 360 | 842 | 1 |
+| ARGTsoXanmeerNE | 10,001 | 3.8 | 10 | 420 | 1665 | 1 |
+| ARGTsoXanmeerSE | 9,997 | 3.8 | 10 | 552 | 1686 | 1 |
 | ARGTsoHighWatch | 9,956 | 6.5 | 10 | 300 | 1200 | 1 |
-| ARGTsoCookRow | 9,594 | 8.1 | 10 | 300 | 993 | 1 |
+| ARGTsoCookRow | 9,593 | 8.1 | 10 | 300 | 993 | 1 |
 | ARGTsoMasonEast | 9,344 | 9.1 | 8 | 228 | 737 | 1 |
 | ARGTsoListeningRoom | 9,339 | 10.5 | 11 | 228 | 807 | 1 |
 | ARGTsoRaftStore | 9,019 | 8.0 | 10 | 324 | 1024 | 1 |
-| ARGTsoSmokeHouse | 8,809 | 10.2 | 10 | 216 | 746 | 1 |
-| ARGTsoWheelwright | 8,700 | 9.1 | 11 | 312 | 710 | 1 |
+| ARGTsoSmokeHouse | 8,808 | 10.2 | 10 | 216 | 746 | 1 |
+| ARGTsoWheelwright | 8,699 | 9.1 | 11 | 312 | 710 | 1 |
 | ARGTsoCartStore | 8,208 | 9.8 | 11 | 264 | 610 | 1 |
 | ARGTsoCrane | 5,674 | 44.8 | 3 | 12 | 104 | 1 |
 | ARGTsoLowWatch | 5,171 | 6.2 | 7 | 180 | 567 | 1 |
@@ -90,17 +90,17 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardCookStone | 1,732 | | 2 | 60 | | 1 |
 | ARGTsoYardHandCart | 1,731 | | 1 | 36 | | 2 |
 | ARGTsoRockFaceA | 1,700 | 11.0 | 1 | 216 | 272 | 6 |
-| ARGTsoHistRing | 1,682 | 3.6 | 3 | 348 | 336 | 1 |
+| ARGTsoHistRing | 1,681 | 3.6 | 3 | 348 | 336 | 1 |
 | ARGTsoYardBanker | 1,673 | | 3 | 24 | | 1 |
 | ARGTsoYardSlabRack | 1,519 | | 3 | 12 | | 3 |
 | ARGTsoYardWashStone | 1,475 | | 2 | 12 | | 3 |
 | ARGTsoGateTselan | 1,426 | 6.4 | 3 | 36 | 40 | 1 |
 | ARGTsoRockQuarryA | 1,400 | 15.1 | 1 | 106 |  | 1 |
 | ARGTsoYardTradeTable | 1,348 | | 2 | 12 | | 6 |
-| ARGTsoYardRolledMats | 1,336 | | 1 | 12 | | 4 |
+| ARGTsoYardRolledMats | 1,335 | | 1 | 12 | | 4 |
 | ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 4 |
 | ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 5 |
-| ARGTsoYardReedSheaves | 1,286 | | 1 | 12 | | 3 |
+| ARGTsoYardReedSheaves | 1,285 | | 1 | 12 | | 3 |
 | ARGTsoLinkWaterStair | 1,237 | 4.7 | 5 | 72 |  | 1 |
 | ARGTsoYardLoadedSledge | 1,237 | | 2 | 24 | | 1 |
 | ARGTsoYardOffcuts | 1,046 | | 1 | 12 | | 3 |
@@ -108,8 +108,8 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardStoneSeat | 1,030 | | 3 | 12 | | 11 |
 | ARGTsoYardStoneSeatOchre | 1,030 | | 3 | 12 | | 4 |
 | ARGTsoYardStoneSeatRed | 1,030 | | 3 | 12 | | 4 |
-| ARGTsoYardOfferingStone | 1,025 | | 2 | 24 | | 3 |
 | ARGTsoYardBlockPile | 1,024 | | 2 | 36 | | 2 |
+| ARGTsoYardOfferingStone | 1,024 | | 2 | 24 | | 3 |
 | ARGTsoLinkMasonsLane | 991 | 5.1 | 5 | 72 |  | 1 |
 | ARGTsoRockLedgeA | 900 | 17.4 | 1 | 112 |  | 7 |
 | ARGTsoYardLowStoneTable | 848 | | 1 | 12 | | 4 |
@@ -131,29 +131,29 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | Model | Triangles | A square metre | Shapes | Collision triangles | Far cut | Placed |
 |---|---|---|---|---|---|---|
-| ARGTsoGround84 | 9,581 | 22.5 | 9 | 204 | 461 | 1 |
-| ARGTsoGround75 | 7,114 | 20.7 | 8 | 324 | 259 | 1 |
-| ARGTsoGround73 | 5,592 | 17.8 | 8 | 204 | 391 | 1 |
-| ARGTsoGround57 | 5,314 | 21.5 | 7 | 156 | 237 | 1 |
-| ARGTsoGround97 | 4,541 | 10.2 | 9 | 240 | 393 | 1 |
-| ARGTsoGround86 | 4,342 | 8.9 | 6 | 712 | 778 | 1 |
+| ARGTsoGround84 | 9,575 | 22.5 | 9 | 204 | 461 | 1 |
+| ARGTsoGround75 | 7,113 | 20.7 | 8 | 324 | 259 | 1 |
+| ARGTsoGround73 | 5,591 | 17.8 | 8 | 204 | 391 | 1 |
+| ARGTsoGround57 | 5,313 | 21.5 | 7 | 156 | 237 | 1 |
+| ARGTsoGround97 | 4,539 | 10.2 | 9 | 240 | 393 | 1 |
+| ARGTsoGround86 | 4,343 | 8.9 | 6 | 712 | 778 | 1 |
 | ARGTsoGround67 | 4,302 | 21.1 | 8 | 108 | 148 | 1 |
 | ARGTsoGround37 | 3,845 | 8.7 | 6 | 204 | 663 | 1 |
-| ARGTsoGround96 | 3,828 | 9.4 | 5 | 228 | 167 | 1 |
-| ARGTsoGround95 | 3,730 | 8.7 | 5 | 180 | 217 | 1 |
+| ARGTsoGround96 | 3,827 | 9.4 | 5 | 228 | 167 | 1 |
+| ARGTsoGround95 | 3,727 | 8.7 | 5 | 180 | 217 | 1 |
 | ARGTsoGround47 | 3,620 | 6.6 | 7 | 276 | 668 | 1 |
 | ARGTsoGround78 | 3,296 | 9.4 | 8 | 216 | 406 | 1 |
-| ARGTsoGround87 | 3,254 | 7.9 | 7 | 504 | 640 | 1 |
+| ARGTsoGround87 | 3,251 | 7.9 | 7 | 504 | 640 | 1 |
 | ARGTsoGround85 | 3,087 | 6.6 | 7 | 368 | 531 | 1 |
-| ARGTsoGround94 | 3,059 | 7.3 | 6 | 300 | 473 | 1 |
+| ARGTsoGround94 | 3,058 | 7.3 | 6 | 300 | 473 | 1 |
 | ARGTsoGround83 | 3,026 | 22.9 | 7 | 36 | 80 | 1 |
 | ARGTsoGround77 | 2,766 | 7.2 | 5 | 216 | 466 | 1 |
 | ARGTsoGround74 | 2,533 | 20.5 | 5 | 60 | 3 | 1 |
-| ARGTsoGround63 | 2,528 | 11.4 | 8 | 144 | 259 | 1 |
+| ARGTsoGround63 | 2,527 | 11.4 | 8 | 144 | 259 | 1 |
 | ARGTsoGround48 | 2,135 | 5.3 | 6 | 280 | 475 | 1 |
 | ARGTsoGround58 | 2,041 | 10.3 | 5 | 84 | 200 | 1 |
 | ARGTsoGround68 | 1,637 | 8.2 | 6 | 156 | 269 | 1 |
-| ARGTsoGround64 | 1,623 | 10.2 | 6 | 216 | 278 | 1 |
+| ARGTsoGround64 | 1,622 | 10.2 | 6 | 216 | 278 | 1 |
 | ARGTsoGround27 | 1,428 | 12.0 | 5 | 36 | 65 | 1 |
 | ARGTsoGround49 | 1,365 | 6.5 | 5 | 188 | 162 | 1 |
 | ARGTsoGround24 | 1,203 | 3.7 | 5 | 48 | 344 | 1 |

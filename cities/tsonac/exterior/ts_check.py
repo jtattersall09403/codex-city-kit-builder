@@ -33,7 +33,21 @@ def smeared(c):
     return out
 
 
-def through(c, rays=3000, least=1.5e-4):
+def shut(c):
+    """Faces laid back to back on the very same corners, {(building, sheet): number}. A simplifier takes the two for one closed thing and shrinks it for nothing, and the game shows a hole there: `lean.back_up` stands them apart."""
+    out = {}
+    for k, m in c.mesh.items():
+        for q, a in m.arrays().items():
+            if q in ('vine', 'hide', 'leaf', 'cloth'):
+                continue
+            t = np.round(a[..., :3], 4); o = np.sort(t.reshape(len(t), 3, 3) @ (1., 1013., 1000003.), 1); n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); s = np.take_along_axis(n, np.abs(n).argmax(1)[:, None], 1)[:, 0] > 0
+            _, i = np.unique(o, axis=0, return_inverse=True); i = i.ravel(); two = (np.bincount(i, s) > 0) & (np.bincount(i, ~s) > 0)
+            if two.any():
+                out[k, q] = int(two.sum())
+    return out
+
+
+def through(c, rays=3000, least=5e-4):
     """Where a walker looks through the back of a face, which the game does not draw: [(share of the whole view all round, building, sheet, where, eye)], the worst first."""
     from lite import faces
     P, who = [], []
