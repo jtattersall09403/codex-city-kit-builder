@@ -3,10 +3,12 @@
 A piece of work is a place's outside, a batch of rooms, or a kit's cost pass. Each is taken to 90 per cent and handed
 over, never polished towards perfect.
 
-1. **One sitting.** A reader who has had no brief looks at the work once, when it stands whole. Not once a round.
+1. **One sitting.** A reader who has had no brief looks at the work once, when it stands whole. Not once a round. The
+   sitting covers one clean picture of every district, outwork, outlying building and room (`python tools/handover.py`).
 2. **Cure from that sitting only:**
    - what is plainly broken: a thing floating, sunk or through a wall, a thing made to hang that lies on the floor, a
      hole, a door walled over;
+   - what looks basic: a plain box, a bare plane, a wall or roof of one flat colour with no joints, edge, trim or wear;
    - what stops a player;
    - what breaks a ruling your session is held to ([rulings ledger](rulings-ledger.md));
    - what makes a room or a place not read as what it is.

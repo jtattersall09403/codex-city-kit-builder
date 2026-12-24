@@ -63,7 +63,13 @@ The three enemies stay 170 metres and more from the tree and the house, and are 
 | Paa-shei, the cook | the egg | the pot under the egg's lip; a spear rest at the creek's head, about (70, 5) |
 | Hulzeeth, who walks the line by night | the egg, by day | the line of figures from end to end with a lantern: a walk clear of every arm, 1.5 metres wide, along its south side as far as the last post |
 
+## What a hand-over carries
+
+One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader who is told nothing, and what it finds basic or broken is cured. `python tools/handover.py check teel-fen` passes. A hand-over without them is sent back.
+
 ## What to reuse, and what is truly new
+
+Rocks and cliffs: look in "Rocks and cliffs" of [every kit](../kits.md) first. Where a kit there looks right for this country, use it. Where none does, you may make one: sculpt it with `kits/core/lite/rock.py`, by Skyrim's methods, and give it its own row (kind `rocks`, with a picture, the pieces, the measured cost and how to take it) in the same push.
 
 Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d and e are not. Teel-Fen is the first place built of the family **Root and Sap**, so what you make for grown root (the strand, how strands join, the wall, floor and opening of a root chamber, the sheet) is level d and will serve a dozen places after it. Put it where the family can take it, `kits/root-and-sap`, with a page. The figures, the hands, the beast and the egg are level e: Teel-Fen's alone.
 
