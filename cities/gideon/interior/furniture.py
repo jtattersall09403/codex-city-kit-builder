@@ -1151,6 +1151,15 @@ def build(name):
     m = Mesh()
     PIECES[name]['make'](m)
     J.openness(m)
+    b, T = backs(name, m)                       # a face whose back can be seen gets its second face; what is smaller is a joint met edge on
+    seen = {i for i in b if np.linalg.norm(np.cross(T[i][1] - T[i][0], T[i][2] - T[i][0])) / 2 > .02}
+    n = 0
+    for k, rows in m.parts.items():
+        for j, (P, UV, C, N) in enumerate(rows):
+            i = [v - n for v in range(n, n + len(P)) if v in seen]
+            n += len(P)
+            if i:
+                rows[j] = tuple(np.concatenate([a, a[i][:, ::-1] * f]) for a, f in ((P, 1), (UV, 1), (C, 1), (N, -1)))
     return m
 
 
@@ -1219,10 +1228,10 @@ def entry(name):
     return name, out, len(m.parts)
 
 
-def backs(name):
+def backs(name, m=None):
     """Triangles whose back somebody could see, from eyes all round the piece, a wall behind what hangs or stands against one: lite.faces.backs."""
     from lite.faces import backs as find
-    m, q = build(name), PIECES[name]
+    m, q = m or build(name), PIECES[name]
     T = triangles(m)
     lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
     base = 1.55 if q['kind'] == 'hung' else 0.

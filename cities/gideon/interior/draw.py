@@ -159,5 +159,5 @@ def draw(name):
 
 if __name__ == '__main__':
     drawn = lambda n: (OUT / f'{n.lower()}.jpg').exists()
-    for n in sys.argv[1:] or [p.name for p in sorted((HERE / 'rooms').iterdir()) if not drawn(p.name) and p.name != 'WatchCellar']:      # its drawn walls are not here yet
+    for n in sys.argv[1:] or [p.name for p in sorted((HERE / 'rooms').iterdir()) if not drawn(p.name)]:
         print(*draw(n), flush=True)
