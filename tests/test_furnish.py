@@ -7,9 +7,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
 from furnish.check import check, loose
-from furnish.put import facing, turned
+from furnish.put import BARE, Boxes, Room, Unput, backed, facing, table, turned
 
 I = np.eye(3)
+P = table()['pieces']
 SOLIDS = [((2.5, 2, -.1), (5.4, 4.4, .2), I), ((2.5, 2, 2.9), (5.4, 4.4, .2), I), ((2.5, 4.1, 1.4), (5.4, .2, 2.8), I),
           ((-.1, 2, 1.4), (.2, 4.4, 2.8), I), ((5.1, 2, 1.4), (.2, 4.4, 2.8), I), ((1.5, -.1, 1.4), (3.4, .2, 2.8), I), ((4.8, -.1, 1.4), (.8, .2, 2.8), I)]
 ROOM = dict(shell='Test', arrival=[3.8, .7, 0, 0], doors=[dict(position=[3.8, -.1, 0, 0], arrival=[3.8, .7, 0, 0])],
@@ -187,6 +188,44 @@ class Furnish(unittest.TestCase):
         """A floor of boards with narrow gaps is level."""
         boards = [((x, 2, -.1), (.23, 4.4, .2), I) for x in np.arange(-.1, 5.2, .25)] + [((2.5, 2, -.3), (5.4, 4.4, .2), I)] + SOLIDS[1:]
         self.assertEqual(check(ROOM, dict(things=copy.deepcopy(THINGS)), boards)[0], [])
+
+    def test_who_sits_at_a_table_looks_at_it(self):
+        from furnish import put
+        P = put.table()['pieces']
+        world = put.Boxes(SOLIDS)
+        for name in (k for k, p in P.items() if p['kind'] == 'seat' and p.get('sit')):
+            for side in ('front', 'back', 'left', 'right'):
+                rows = [dict(id='t', piece='small table', put=dict(middle='eat')), dict(id='s', piece=name, put=dict(at='t', side=side))]
+                room, why = put.lay(ROOM, rows, world, P)
+                self.assertEqual(why, {}, name)
+                t, q = room.things['t'], room.things['s']
+                look, to = q.way(P[name]['sit']['faces']), t.middle() - q.middle()
+                self.assertGreater(look @ to / np.linalg.norm(to), np.cos(np.radians(8)), (name, side))
+                gap = np.linalg.norm(to) - t.half(look) - q.half(look)
+                self.assertTrue(-.12 < gap < .12, (name, side, gap))      # its front edge a hand under the edge of the table, or just clear
+
+    def test_what_stands_already_is_not_put_again(self):
+        from furnish import put
+        P = put.table()['pieces']
+        rows = [dict(id='t', piece='small table', put=dict(against='n', **{'in': 'zone:A'})), dict(id='s', piece='stool', put=dict(at='t', side='left'))]
+        room, why = put.lay(ROOM, rows, put.Boxes(SOLIDS), P, standing={'t': [2., 2., 0., 0.]})
+        self.assertEqual((why, room.things['t'].pose), ({}, [2., 2., 0., 0.]))
+        self.assertIn('s', room.things)
+
+    def test_a_wall_thing_has_wall_behind_all_of_it(self):
+        """An arch, a doorway or the end of a wall behind part of a hanging or a wall shelf: it is moved to whole wall, and said where there is none."""
+        rug = dict(id='rug', piece='woven panel', role='dressing', why='x', put=dict(hung='s', along=.62, height=1.8, **{'in': 'zone:A'}))
+        arch = [*SOLIDS, ((3.8, -.1, 2.35), (1.2, .2, .9), I)]          # the wall goes on over the way in, 2.4 m up
+        hangs = lambda solids: Room(ROOM, Boxes(solids), P)
+        room = hangs(arch)
+        t = room.put(rug)
+        self.assertLessEqual(backed(room.world, t), BARE)
+        t.pose[0] = 3.3
+        self.assertGreater(backed(room.world, t), .25)
+        self.assertEqual(backed(room.world, room.put(dict(rug, put=dict(rug['put'], hung='w', along=.5)))), 0)
+        hole = [((-.1, 2, .5), (.2, 4.4, 1.), I) if b[0][0] == -.1 else b for b in arch]        # a west wall that ends a metre up
+        with self.assertRaises(Unput):
+            hangs(hole).put(dict(rug, put=dict(rug['put'], hung='w', height=1.3)))
 
     def test_facing(self):
         for own in ('+x', '-y'):
