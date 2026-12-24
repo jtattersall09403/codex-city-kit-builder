@@ -7,6 +7,9 @@ import streets
 streets.library(lib)
 def fit_defences(k,f):
  if k.startswith('CurtainTrim'):k='Curtain'
+ if 'Walk' in k:
+  from towerwalk import split
+  k=(split(k) or (k,))[0]
  if k in ('Belvedere','Throat','Bastion','Curtain'):
   # Add courses through the shaft, leaving door, bases, arch and roof detail undistorted
   stretch={'Throat':3.11,'Curtain':2.18}.get(k,2.25)

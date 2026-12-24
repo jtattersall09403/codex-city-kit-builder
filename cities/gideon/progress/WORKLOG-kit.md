@@ -185,7 +185,7 @@ A reader who was told only "a walled marsh-river town" read 21 clean pictures, o
 **Read as faults, looked at close, and sound:** the landing stairs (the first picture hid the steps, so it is taken again); the road's joint with the south bridge; the ivy at the castle's corner, which hangs on the wall's far face; the brace under the jetty, whose foot is under water.
 
 **Left at 90:**
-- Wall walk by the south gate: it ends at a tower with no doorway. No stair leads onto the wall walk: the quay's stair climbs past it, to the gallery over the west wall five metres higher.
+- (Cured since: see "The wall, walked all the way round".) The wall walk ended at a tower with no doorway.
 - Lean-to roofs below the terrace: they end against its wall, across the arches, under a strip of lead. They are whole.
 - A flat dark shard on the water west of the reed houses: it is the tip of a mud bank in the marsh, which breaks the water by a few centimetres.
 - Bathhouse: nothing on its front says bath. It has its inn's cup sign. Steam, which is the game's own, would say it best.
@@ -199,3 +199,26 @@ A reader who was told only "a walled marsh-river town" read 21 clean pictures, o
 - Furled sails in the harbour: their folds look alike.
 
 **Checks:** the walked checks find nothing over 4,345 things. The full tests: 1,473 pass, and the four that fail are the four that fail on `main`.
+
+## The wall, walked all the way round
+
+The owner saw a wall walk that ended at the side of a tower, and asked for a wall that can be walked all round, through every tower.
+
+- **Towers:** 18 of the 20 are now hollow at the height of the walk, with a room, a doorway on each side the wall comes in, arrow loops, and a stair to the tower top. They are open rooms and load nothing. The two towers beside the harbour watch have no room, because the watch's own steps come down on their tops.
+- **Gates:** the way over each gate is from tower top to tower top, across the arch. The parapet or arcade is open toward it, with one step down.
+- **Sharp turns:** where the wall turns hard at a tower, the doorway is in the tower's town face or low in its side, so that it opens on the walk and not on a corner. The code reads this from the plan (`kits/blackwood/towerwalk.py`).
+- **The way up from the street** is the harbour stair, up to the watch gallery and from there both ways.
+- **The walk's own floor** was solid only over the middle 1.7 m, ten centimetres below what is drawn. It is now solid out to its edge, at the drawn height.
+- **Rain spouts** that would have hung over a doorway are left out.
+
+**How it was proved:** a body 0.6 m wide and 1.75 m tall was swept over everything drawn and everything solid, from the harbour gallery. It reaches every length of wall, every tower room, every tower top and every gate top. `tests/test_wall_walk.py` keeps the doors, both flights and the gate openings clear.
+
+**No lamps in the tower rooms.** They have daylight from two doors, the loops and the stair's well. The city already has more lit lamps than its limit.
+
+## One sheet to a door
+
+- **Doors:** a leaf was four shapes and is now one. A casement that opens was six and is now two: its glass keeps a material of its own so that it can glow. The woods, iron and bronze stand side by side on one painted sheet (`kits/materials/doorsheet.py`). No outline, hinge, place or turn changed. Only faces that ran past the end of the sheet are cut in two, in the same plane.
+- **Bridge spans** (`Viaduct`): six shapes to four. The coursed parapet stays. The pale posts and the arch are one stone now, and the lighter bands across the deck are gone. Three stones were tried and put back, because the parapet lost its courses.
+- **Procession seats:** three shapes to one.
+
+**Checks:** the walked checks find nothing over 4,345 things. The full tests: 1,477 pass, and the four that fail are the four that fail on `main`.

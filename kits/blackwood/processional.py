@@ -103,11 +103,12 @@ def beacon(f):
 
 def threshold(f):
     f.hit(0,0,-.316,5.459,1.17,.632)
-    f.box('oldstone',0,0,-.346,5.459,1.17,.572)
+    bed,rib=('patina','patina') if f.lean else ('oldstone','freestone')          # a lean one is all of one stone: one draw
+    f.box(bed,0,0,-.346,5.459,1.17,.572)
     for j in range(8):
         x=(j-3.5)*.682
         f.box('patina',x,0,-.038,.679,1.159,.074,.009)
-        for s in (-1,1):f.box('freestone',x,.459*s,.001,.677,.077,.025,.004)
+        for s in (-1,1):f.box(rib,x,.459*s,.001,.677,.077,.025,.004)
 
 def landing_face(f,width,height):
     """Battered shoulders directly under the lantern piers. Local -Y faces out."""

@@ -337,6 +337,8 @@ def build(lib,put):
   lodgewares.install(lib,put,[r[1:5] for r in scene if r[0]=='Saxhleel'])
   potware.install(lib,put);drumwear.install(lib,put)
   ivygrowth.install(lib,put,scene)
+  # The wall is walked all the way round, through every tower and over every gate.
+  import towerwalk;towerwalk.install(lib,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
  # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms never pass here with it.

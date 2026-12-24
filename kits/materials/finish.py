@@ -46,6 +46,8 @@ assign('wicker lozenge',.91,.63,1.13,.33,8,.32,9,79)
 assign('rush straw cord thatch',.96,.72,1.12,.28,6,.29,7,59)
 assign('glaze quarry',.46,.18,.54,.51,66,.81,77,211)
 assign('amber',.53,.29,.57,.45,40,.72,42,179)
+# A door's woods and metals on one sheet (doorsheet.py): its mask already is each material's own.
+assign('doorsheet',1.,0.,1.05,.35,24,.8,0,255)
 assign('shadow',.99,.89,.86,.12,4,.13,4,26)
 
 # Logical finishes borrow texture storage. A linear vertex multiplier
