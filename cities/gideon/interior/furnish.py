@@ -244,6 +244,9 @@ class Fit:
                 x, y, z = u['at']
                 near = sorted((round(float(np.hypot(a, b)), 2), round(x + float(a), 2), round(y + float(b), 2)) for a in np.arange(-1.6, 1.7, .1) for b in np.arange(-1.6, 1.7, .1))
                 u['at'] = next(([a, b, z] for d, a, b in near if d <= 1.6 and many((a, b, z)) <= 5), u['at'])
+        for q in rec['lights'] if self.name in ('CouncilSeat', 'HearingHall') else ():      # the great halls' lamps say what they are
+            if q.get('size') == dict(CouncilSeat=.34, HearingHall=.621)[self.name]:
+                q['kind'] = 'hanging lamp'
         # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
         if self.things:

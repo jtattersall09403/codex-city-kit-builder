@@ -41,6 +41,8 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | `why` | One line. It is what whoever reviews the room reads |
 | `made` | In place of `piece`, for something the table does not have: one line on what it is, its size, and what was tried first. It is not checked or placed until it is made and in the table, so do not hang a room on it without asking |
 
+A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
@@ -49,7 +51,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left`. `back`: up to 0.3, nearer the wall behind it, for the way past. `slide`: metres along that wall, .6 at most either way | On the reserved spot, facing as it does. A bed's way: `berth`. Where a bed on the drawn spot shuts a way, stand it against another wall of the same bay (`against`, `in`, `along`) and add `berth`: the reserve's `id` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past. `slide`: metres along that wall, .6 at most either way | On the reserved spot, facing as it does. A bed's way: `berth`. Where a bed on the drawn spot shuts a way, stand it against another wall of the same bay (`against`, `in`, `along`) and add `berth`: the reserve's `id` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
@@ -104,19 +106,22 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **How full.** Pieces of furniture, stores, rugs and hangings to a square metre of the floor people walk, counted in Skyrim's own rooms. A metre of goods along a wall counts as two pieces.
 
-| `kind` | The check asks for | Counted in |
-| --- | --- | --- |
-| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
-| the same, 80 to 150 m² | 0.45 to 0.65 | every lived-in room of that size, 0.47 to 0.67 |
-| the same, larger | 0.35 to 0.45 | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
-| `inn` | 0.3 to 0.45 | Bannered Mare 0.48, Sleeping Giant 0.41, Four Shields 0.40 |
-| `hall` | 0.25 to 0.4 | Dawnstar's White Hall 0.37, Jorrvaskr 0.30, the jarl's rooms in Dragonsreach 0.26. Dragonsreach's great hall alone has 0.14 |
-| `office` | 0.2 to 0.55 | three company houses, 0.18 to 0.56 |
-| `guard` | 0.2 to 0.4 | Dawnstar's barracks 0.36, its jail 0.19 |
-| `temple` | 0.1 to 0.2 | Temple of Kynareth 0.11, Hall of the Dead 0.17 |
-| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | four warehouses, seven mills and breweries |
-| `hold` | 0.6 to 1.0 | the Katariah 0.66, the Red Wave 1.05 |
-| `ring` | 0.05 to 0.15 | no arena was among the rooms counted: this is the open middle of Dragonsreach's hall, a floor left free on purpose |
+| `kind` | The check asks for | Loose goods beside them | Counted in |
+| --- | --- | --- | --- |
+| `home`, `shop` up to 80 m² | 0.5 to 0.75 | 0.6 to 1.15 | 31 homes, middle half 0.52 to 0.74; shops and apothecaries 0.45 to 0.86 |
+| the same, 80 to 150 m² | 0.45 to 0.65 |  | every lived-in room of that size, 0.47 to 0.67 |
+| the same, larger | 0.35 to 0.45 |  | Battle-Born 0.44, Gray-Mane 0.39, Black-Briar Lodge 0.34 |
+| `inn` | 0.3 to 0.45 | 0.5 to 0.6 | 15 inns without their cellars, middle half 0.31 to 0.41: Bannered Mare 0.47, Candlehearth Hall 0.31 |
+| `hall` up to 600 m² | 0.25 to 0.45 | 0.25 to 0.5 | 11 halls: White Hall 0.36, Mistveil Keep 0.38, Castle Dour 0.30, Highmoon Hall 0.28, Falkreath 0.25 |
+| the same, larger | 0.13 to 0.26 | 0.15 to 0.3 | Dragonsreach 0.13, Palace of the Kings 0.14, Blue Palace 0.22, the jarl's rooms in Dragonsreach 0.26 |
+| `office` | 0.2 to 0.55 | 0.1 to 0.2 | three company houses, 0.18 to 0.56 |
+| `guard` | 0.2 to 0.4 | 0.1 to 0.4 | 11 barracks and jails: Mistveil 0.33, Falkreath 0.32, Dawnstar 0.36; jails 0.18 to 0.19 |
+| `temple` | 0.1 to 0.3 | 0.15 to 0.4 | the Divines in Solitude 0.39, Mara 0.26, Dibella 0.21, Kynareth 0.11, Talos 0.09 |
+| `store`, `works` | 0.2 to 0.6, 0.15 to 0.55 | 0.1 to 0.8 | four warehouses, seven mills and breweries |
+| `hold` | 0.6 to 1.0 |  | the Katariah 0.66, the Red Wave 1.05 |
+| `ring` | 0.05 to 0.15 | 0.1 | Cragslane Cavern 0.10: pit wolves in cages, a crowd that watches, a bar |
+
+Loose goods are cups, food, books, tools and the like, to a square metre: our code lays them from your `goods` rows, so write enough of those.
 
 A great room is full where people are and bare between. Put the pieces at its walls, its tables and its high seat, and say in `left_free` what the open floor is for.
 
@@ -128,11 +133,13 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 **Left free.** A large bare floor reads as unfinished unless there is a reason. Give the reason in `left_free`.
 
-**Beds.** The sleeping pallet is 2.0 by 0.84, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
+**Beds.** The sleeping pallet is 2.0 by 0.82 with its blanket, so a berth is 2.1 by 0.95. A shorter reserve takes no bed. It brings its own bedding: a built bunk that takes a pallet has no mat of its own, and one that takes none has its mat.
 
 ## The table
 
 `table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
+
+`loose.json` gives the size of every held food, ingredient, hide, gem, ingot and piece of clutter a player can take, by kind: how many there are, the middle size, the largest, and each one. Use it to give a stall top, a shelf or a rack its depth and the room over it. A `goods` row still says only the kind and how full.
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
 
