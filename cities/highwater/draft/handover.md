@@ -22,8 +22,8 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Thing | Count |
 |---|---|
-| Placements outside | 37, each model once |
-| Models | 46, and 17 far models |
+| Placements outside | 39, each model once |
+| Models | 48, and 17 far models |
 | Own sheets | 6, at 2048: leaf, under side, horn, petal, moss, rock |
 | Shared sheets | `TsoIn_timber` (Tsonac's), `YsaFibre` (Ysan's) |
 | Doors | one pair, `highwater/hole` and `highwater/cavern/throat`: a dark passage, no leaf |
@@ -35,7 +35,7 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 87,009 in 77 draws | 90,000 in 200 |
+| Outside | 87,073 in 77 draws | 90,000 in 200 |
 | The flower | 5,548 | 6,000 |
 | The floating house | 5,974 | 6,000 |
 | The cavern without the house | 11,794 | 12,000 |

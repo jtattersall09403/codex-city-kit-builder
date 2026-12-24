@@ -98,9 +98,21 @@ def pieces():
         L = 2.1
         UV = np.array([[((x-x0)/2, 1-(v0+(v1-v0)*min(1, max(0, (k/m*L*1.0) % 1.0001 if k < m else 1.)))) for x in X] for k in range(m+1)])
         UV = np.array([[((x-x0)/2.*1.0, 1-(v0+(v1-v0)*(.02+.96*abs((k/m*2) % 2-1)))) for x in X] for k in range(m+1)])
+        skin = []
         for up in (0, 1):
             Q = P-up*.040*unit(np.array([0, s*(RIDGE-EAVE+.30), e+.34]))       # inward from the slope, not straight down: on a steep mat the two would cross
+            Q[0, :, 1] = 0.             # at the ridge the two sides meet
+            skin.append(Q)
             M.grid(FIBRE, Q, UV, .66 if up else .92, True, flip=(s > 0) == bool(up))
+        A, B = skin                  # the hem: the mat's edge, a hand's turn of reed that closes it at both ends and along the eave
+        edge = [(k, 0) for k in range(m+1)]+[(m, i) for i in range(1, n+1)]+[(k, n) for k in range(m-1, -1, -1)]
+        mid = A.reshape(-1, 3).mean(0)
+        for a, b in zip(edge, edge[1:]):
+            q = [A[a], A[b], B[b], B[a]]
+            uv = [(0, 1-v0-.01), (.2, 1-v0-.01), (.2, 1-v0-.03), (0, 1-v0-.03)]
+            if np.cross(q[1]-q[0], q[2]-q[0]) @ (q[0]+q[1]-2*mid) < 0:
+                q, uv = q[::-1], uv[::-1]
+            M.quad(FIBRE, *q, uv, .75)
     for x in (x0, x1):
         for s in (-1, 1):
             craft.turns(M, (x, s*(e+.06), EAVE+.02), (1., 0, 0), .085, .09, 3, .012, ROPE)

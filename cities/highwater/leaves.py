@@ -6,7 +6,7 @@ import numpy as np
 
 import leaf
 import moss
-from stock import HERE, rand, unit
+from stock import HERE, mesh, rand, unit
 
 DECK = 6.4
 # name: middle, radius, notch (degrees against the clock from east), and what leaf.Leaf takes
@@ -96,12 +96,15 @@ def pieces(ground):
     for n in AT:
         L = make(n)
         M = L.mesh()
+        T = mesh.Mesh()       # the treads are a piece of their own: a leaf with them in it is over the game's 6,000 a model
         L.level = lean(n).T @ np.array([0, 0, 1.])
         if n == 2:
-            L.steps(M, 90, 1.5, -7.2, 7.9)
+            L.steps(T, 90, 1.5, -7.2, 7.9)
         if n == 9:
-            L.steps(M, LEAN[9][0], .9, -6.8, 6.6, .95)
+            L.steps(T, LEAN[9][0], .9, -6.8, 6.6, .95)
         out[f"Leaf{n}"] = leaf.carry(M, lean(n), (*AT[n], MID.get(n, DECK)))
+        if T.count:
+            out[f"Treads{n}"] = leaf.carry(T, lean(n), (*AT[n], MID.get(n, DECK)))
     for n, M in stalks(ground).items():
         out[f"Stalk{n}"] = M
     out["Moss9"] = moss.curtain(make(9), lambda p: on(9, *p), lean(9), LEAN[9][0])

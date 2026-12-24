@@ -44,6 +44,7 @@ At 90 or over: 8 of 8, by the builder's own mark against `docs/when-to-stop.md`.
 - **The great ribs stand up from the leaf's top.** Thirteen leave the pale seat over the stalk, fork, and run to the rim. The sheet is laid along the leaf's own growth, so its side veins start at a rib wherever one looks.
 - **The cavern's rock is beds, not noise.** Each bed stands out by its own amount and that changes from block to block; between two beds is a ledge. The picture is laid flat on each face with its beds level. In the throat it runs along the passage, so that nothing winds.
 - **Both mouths of the throat have a rim of carved blocks.** They come from the shared sculptor (`kits/core/lite/rock.py`). Tried first: a rolled lip, which read as a trumpet.
+- **The treads are two pieces of their own.** With them in it, a leaf was over the 6,000 triangles that `docs/cost.md` allows one piece. By `kits/core/lite/cost.py` the place is inside every limit: the heaviest view is 35 draws once joined.
 - **The cavern pays for its rock with its small things.** The leaves nobody walks on have fewer sides, and the stalks fewer rings. It stands at 11,794 triangles of 12,000.
 - **The black strip beside the planks to the broken leaf is open air.** A line drawn through it from the eye meets no model: it is the shaded water under the gap between two leaves. Nothing there is hollow, and it stays.
 
@@ -64,7 +65,7 @@ Cured from it:
 - **The boards to the broken leaf ended in the air.** A log now lies under both ends of every crossing. This one has posts and a rope on both sides.
 - **The rims read as printed fences.** They now rise, dip and nod in and out, and no two panes side by side carry the same veins.
 - **Square patches low on the flower's wall.** They were corners of one petal through the next. A row of scales covers every petal's foot.
-- **A dark square in the boat's awning.** The mat's lower skin came through the upper one on the steep slope. It is now set inward from the slope and not straight down.
+- **A dark square in the boat's awning.** The mat's lower skin came through the upper one on the steep slope. The shared `Mesh.grid` turned a sheet about on its other diagonal, so the two crossed; cured there for every kit, and the mat's edge now has a hem.
 - **The house's openings had no frames.** Each has jambs, a head and sills on both sides of the wall.
 - **The gutting stone's picture was stretched** down its sides, and so was every small stone's.
 - **The throat was a regular tube.** Its walls go in and out at every corner.

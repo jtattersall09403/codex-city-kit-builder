@@ -90,6 +90,7 @@ def site():
     """piece, x, y, turn, z, what it is. What is made in the place's own metres stands at its own middle, unturned."""
     out = [(f"Leaf{n}", w) for n, w in WHAT.items()]+[(f"Stalk{n}", f"the stalk of the {ORDER[n]} leaf") for n in WHAT]
     out += [("Moss9", "the curtain of moss on the broken leaf")]
+    out += [(f"Treads{n}", f"the treads up the {ORDER[n]} leaf") for n in (2, 9)]
     out += [(f"Planks{k}", f"the planks from the {ORDER[int(k[0])]} leaf to the {ORDER[int(k[1])]}") for k in ("12", "23", "45", "56", "67", "78", "89")]
     out = [(k, *origin(k)[:2], 0., origin(k)[2], w) for k, w in out]
     x, y, z = FLOWER

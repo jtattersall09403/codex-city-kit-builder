@@ -47,7 +47,7 @@ class Mesh:
         P = np.asarray(P, float); UV = np.asarray(UV, float); r, c = P.shape[:2]
         i = np.arange(r*c).reshape(r, c)
         q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
-        if flip: q = q[:, ::-1]
+        if flip: q = q[:, [0, 3, 2, 1]]          # turned about on the same diagonal, so that a sheet laid twice, once for each side, never crosses itself
         t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3); X = P.reshape(-1, 3); T = X[t]
         n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); N = None
         if smooth:

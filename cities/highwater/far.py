@@ -177,6 +177,8 @@ def pieces():
             out[k] = stalk(m)
         elif k == "Flower":
             out[k] = whole_flower()
+        elif k.startswith("Treads"):
+            continue                 # too thin to be seen from where far models are drawn
         elif k == "Moss9":
             out[k] = moss(m)
         elif k == "BoatBed":
