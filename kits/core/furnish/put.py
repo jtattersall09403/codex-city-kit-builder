@@ -610,9 +610,13 @@ def needs(row):
     return [n for n in [*out, *(m if isinstance(m, list) else [m])] if n]
 
 
-def lay(record, rows, world, pieces):
-    """Every thing put in the order its relations want: (Room, {id: why not})."""
+def lay(record, rows, world, pieces, standing=None):
+    """Every thing put in the order its relations want: (Room, {id: why not}). `standing`: {id: pose} of what is built where it stands
+    already: its own relation is not asked again, since its triangles are in the room and it would be put clear of itself."""
     room, left, why = Room(record, world, pieces), [r for r in rows if r.get('role') != 'goods' or set(ROWS) & set(r.get('put') or {})], {}
+    for r in [r for r in left if r['id'] in (standing or {}) and r.get('piece') in pieces]:
+        room.things[r['id']] = Thing(r, pieces[r['piece']], standing[r['id']])
+        left.remove(r)
     ids = {r['id'] for r in left}
     while left:
         ready = [r for r in left if not (set(needs(r)) & ids) - set(room.things)]
