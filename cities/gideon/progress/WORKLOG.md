@@ -1,22 +1,22 @@
 # Gideon interiors: where each room stands
 
-60 of 61 rooms handed over, 60 without a fault. Furthest behind: Custody, Archive, BathInn.
+61 of 61 rooms handed over, 61 without a fault. Furthest behind: Archive, BathInn, CoastHold.
 
 Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row. A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.
 
 | For every room | How it stands |
 |---|---|
-| Beds and seats that can be reached and got into | 58 beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |
+| Beds and seats that can be reached and got into | 59 beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |
 | Bedding | every bed used is a held piece that brings its own; nothing is laid on it |
 | Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |
 
 | Room | State | Reader's mark | Still missing | Commit |
 |---|---|---|---|---|
-| Custody | faults | - | 1 faults: right-prison-bed, no bed fills it | 0c06383 |
 | Archive | handed over | - | the lead's sitting | 0c06383 |
 | BathInn | handed over | - | the lead's sitting | 0c06383 |
 | CoastHold | handed over | - | the lead's sitting | 0c06383 |
 | CouncilSeat | handed over | - | the lead's sitting | 0c06383 |
+| Custody | handed over | - | the lead's sitting | 0c06383 |
 | Dibellaseum | handed over | - | the lead's sitting | 0c06383 |
 | HearingHall | handed over | - | the lead's sitting | 0c06383 |
 | Home14 | handed over | - | the lead's sitting | 0c06383 |
@@ -29,12 +29,12 @@ Written by `furnish.py --worklog` from the rooms themselves. No piece is made: e
 | Home21 | handed over | - | the lead's sitting | 0c06383 |
 | Home22 | handed over | - | the lead's sitting | 0c06383 |
 | Home23 | handed over | - | the lead's sitting | 0c06383 |
-| Home24 | handed over | - | the lead's sitting | 0c06383 |
+| Home24 | handed over | - | the lead's sitting | 73c470e |
 | Home25 | handed over | - | the lead's sitting | 0c06383 |
 | Home26 | handed over | - | the lead's sitting | 0c06383 |
 | Home27 | handed over | - | the lead's sitting | 0c06383 |
 | Home28 | handed over | - | the lead's sitting | 0c06383 |
-| Home29 | handed over | - | the lead's sitting | 0c06383 |
+| Home29 | handed over | - | the lead's sitting | 73c470e |
 | Home30 | handed over | - | the lead's sitting | 0c06383 |
 | Home31 | handed over | - | the lead's sitting | 0c06383 |
 | Home32 | handed over | - | the lead's sitting | 0c06383 |
