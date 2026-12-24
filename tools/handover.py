@@ -32,7 +32,7 @@ UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
 def folder(city):
     p = Path(city)
-    return p if (p / 'bases.json').is_file() else ROOT / 'cities' / city / 'draft'
+    return p if (p / 'bases.json').is_file() or (p / 'rooms').is_dir() else ROOT / 'cities' / city / 'draft'
 
 
 def load(draft):
