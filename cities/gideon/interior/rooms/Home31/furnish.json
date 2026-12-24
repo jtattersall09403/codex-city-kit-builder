@@ -1,7 +1,7 @@
 {"room": "Home31", "kind": "home", "about": "A copyist. Two desks under the south windows, one for the court's deeds and one for himself, and rubbings of old inscriptions pinned over every wall he can reach.", "use": "home", "open": "-", "gives": "a way on: his rubbing of the lintel at Dorianth, with the family's strongroom marked on his plan", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "pot-frame", "piece": "pot frame", "role": "store", "put": {"middle": "fire", "faces": "e"}, "why": "the pot hangs from its hooks", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "made:gideon:GidFurnPotFrame"},
-  {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "why": "tea, black", "pose": [-4.06, -0.0, 0.39, 1.5708], "form": "Skyrim.esm:1010B3"},
+  {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "why": "tea, black", "pose": [-4.06, -0.0, 0.606, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "tea-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "tea side", "against": "n", "along": 0.5}, "why": "and spoiled sheets to start it", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},
   {"id": "deeds-to-return-low-shelf", "piece": "peg shelf", "role": "store", "put": {"in": "zone:A", "height": 1.35, "hung": "s", "along": 0.71}, "why": "due back at the hall, and one is late", "pose": [-1.67, -1.262, 1.22, 3.1416], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "deeds-to-return-low-shelf-holds", "role": "goods", "put": {"on": "deeds-to-return-low-shelf"}, "goods": "papers", "owner": "Lucan Severinus", "amount": "some", "why": "deeds, rolled"},

@@ -1,7 +1,7 @@
 {"room": "Home23", "kind": "home", "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", "use": "home", "open": "-", "gives": "a way on: a dead courier's last letter, which tells where his strongbox stands", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "pot-frame", "piece": "pot frame", "role": "store", "put": {"middle": "fire", "faces": "e"}, "why": "the pot hangs from its hooks", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "made:gideon:GidFurnPotFrame"},
-  {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "why": "cold; he eats on the road", "pose": [-4.06, -0.0, 0.39, 1.5708], "form": "Skyrim.esm:1010B3"},
+  {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "why": "cold; he eats on the road", "pose": [-4.06, -0.0, 0.606, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "a week's dust on it", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},
   {"id": "eating-table-square-table", "piece": "square table", "role": "table", "put": {"in": "zone:A", "against": "n", "along": 0.71}, "user": "Faendir", "serves": ["room-home23"], "must": true, "why": "nothing on it is older than yesterday", "pose": [2.324, 0.65, 0.0, 0.0], "form": "Skyrim.esm:02F239"},
   {"id": "eating-table-square-table-holds", "role": "goods", "put": {"on": "eating-table-square-table"}, "goods": "kitchen", "owner": "Faendir", "amount": "few", "why": "travel bread, an apple"},
