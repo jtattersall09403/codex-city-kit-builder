@@ -6,6 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import handover as H
 
+FURNISHED = json.dumps(dict(things=[dict(id='bed', role='bed', piece='dunmer bed')], no_loose='nothing would stay in it'))
+
 
 def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
     (tmp_path / 'bases.json').write_text(json.dumps({'Hall': {'obnd': [-300, -300, 0, 300, 300, 500]}, 'Jar': {'obnd': [-20, -20, 0, 20, 20, 40]}}))
@@ -13,6 +15,7 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
         dict(id='town', key='Hall', section='town', pos=[1000, 0, 0]), dict(id='jar', key='Jar', section='town', pos=[9000, 0, 0]),
         dict(id='fort', key='Hall', section='fort', pos=[90000, 0, 0]))))
     (tmp_path / 'rooms/Cellar').mkdir(parents=True); (tmp_path / 'rooms/Cellar/room.json').write_text('{}')
+    (tmp_path / 'rooms/Cellar/furnish.json').write_text(FURNISHED)
     run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
     assert run('check') and H.faults(tmp_path)[0].startswith('no pictures')
     run('add', '--picture', 'g/a.jpg', '--eye=-500,0,100', '--look', '1000,0,100')
@@ -36,6 +39,7 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
     (tmp_path / 'bases.json').write_text('{}'); (tmp_path / 'rooms/Inn').mkdir(parents=True); (tmp_path / 'rooms/Inn/room.json').write_text('{}')
+    (tmp_path / 'rooms/Inn/furnish.json').write_text(FURNISHED)
     run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
     run('add', '--picture', 'g/inn.jpg', '--room', 'Inn', '--kind', 'inn', '--what', 'hard to light'); capsys.readouterr()
     run('reader'); said = capsys.readouterr().out

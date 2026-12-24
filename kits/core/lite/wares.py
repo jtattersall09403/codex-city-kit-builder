@@ -25,7 +25,8 @@ From Thorn (cloth, lamps, goods), Highwater (mat), Tsonac (rolled hem, bowl), Ys
 from dataclasses import dataclass, field
 import math
 import numpy as np
-from . import craft, ironwork
+from . import cover, craft, ironwork
+from .cover import _net, _skins
 from .mesh import Mesh
 
 Z = np.array([0, 0, 1.])
@@ -51,17 +52,6 @@ def shelf(look, mat='goods'):
 
 
 # ------------------------------------------------------------------------------------------- cloth and matting
-def _net(q, S, T):
-    s, t = np.meshgrid(S, T); s, t = s[..., None], t[..., None]; q = _arr(q); return (1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])
-
-
-def _skins(m, stock, P, UV, col, thick, under, out=Z, shut=None):
-    """The two faces of one sheet of cloth, `thick` apart. out: the way its upper face looks. shut: the row where they meet, against another sheet."""
-    N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9); up = (N @ _arr(out)).mean() >= 0; N = N if up else -N; col = np.broadcast_to(_arr(col), (*P.shape[:2], 3))
-    H = np.full((len(P), 1, 1), thick/2); H[[] if shut is None else [shut]] = 0
-    for s, k in ((1, 1.), (-1, under)): Q = P+N*s*H; flip = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ N[0, 0]*s < 0; m.grid(stock.mat, Q, UV, col*k, True, flip=bool(flip))
-
-
 def cloth(outline, stock, row, sag=.25, hem='swag', drop=.34, swag=.13, tie=None, held=False, torn=0., thick=.015, col=1., seed=0):
     """A heavy cloth between four corners: back left, back right, front right, front left, seen from above.
 
@@ -100,34 +90,10 @@ def cloth(outline, stock, row, sag=.25, hem='swag', drop=.34, swag=.13, tie=None
     return m
 
 
-def _spike(m, a, b, r, stock, g, col):
-    """One loose reed: three sides to a point."""
-    f, x, y = craft.frame(a, b); p = [a+(x*math.cos(t)+y*math.sin(t))*r for t in (0, math.tau/3, 2*math.tau/3)]; h, t = g.random(), g.uniform(.05, .9); uv = [(h, float(stock.v('reed', t))), (h, float(stock.v('reed', t+.04))), (h+.12, float(stock.v('reed', t)))]
-    for i in range(3):
-        q = [p[i], p[(i+1) % 3], b]
-        if np.cross(q[1]-q[0], q[2]-q[0]) @ (q[0]+q[1]-2*a) < 0: q = [q[1], q[0], q[2]]
-        m.tris(stock.mat, q, uv, col)
-
-
-def mat(outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9, out=None, seed=0):
-    """A woven mat: two skins, a rolled hem of twisted reed round it, and along its last edge the loose reed ends nobody trimmed.
-
-    outline: four corners (top left, top right, bottom right, bottom left), or a grid of points, rows down it. out: which way
-    its better face looks; a hanging takes -y, a floor or an awning up. fringe: how long the loose ends are, 0 for a trimmed mat."""
-    P, g, m = _arr(outline), np.random.default_rng(seed), Mesh()
-    if P.ndim == 2:
-        w, d = np.linalg.norm(P[1]-P[0]), np.linalg.norm(P[3]-P[0]); S, T = np.linspace(0, 1, max(2, round(w/.42))+1), np.linspace(0, 1, max(2, round(d/.42))+1); P = _net(P, S, T); s, t = S[None], T[:, None]; soft = np.sin(np.pi*t)*np.sin(np.pi*s); P[..., 2] -= sag*(4*s*(1-s)*.55*(.3+.7*np.sin(np.pi*t))+.45*np.sin(np.pi*t))
-        way = np.cross(P[-1, 0]-P[0, 0], P[0, -1]-P[0, 0]); way /= np.linalg.norm(way); P += way*(.02*np.sin(5*s+3*t+seed)*soft)[..., None]*(1 if abs(way[2]) < .9 or sag else .3)
-    out = _arr(out if out is not None else ((0, 0, 1.) if abs(np.cross(P[-1, 0]-P[0, 0], P[0, -1]-P[0, 0])[2]) > 1e-3 else (0, -1., 0)))
-    wide = stock.tall('mat'); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2).mean(1))]; folds = [k*wide for k in range(1, int(d[-1]/wide)+1) if d[-1]-k*wide > .02]          # where the picture turns back there is a row of points, or it smears
-    at = np.array(sorted([*[q for q in d if all(abs(q-f) > .03 for f in folds) or q in (0, d[-1])], *folds])); P = np.stack([np.stack([np.interp(at, d, P[:, j, k]) for k in range(3)], -1) for j in range(P.shape[1])], 1); n, c = P.shape[0]-1, P.shape[1]-1
-    w = np.concatenate([np.zeros((n+1, 1)), np.cumsum(np.linalg.norm(np.diff(P, axis=1), axis=2), 1)], 1); UV = np.stack([w/stock.metres+g.random(), stock.v('mat', .02+.96*np.abs((np.broadcast_to(at[:, None], w.shape)/wide+1) % 2-1))], -1)
-    i, j = np.mgrid[:n+1, :c+1]; cloud = 1+.10*np.sin(i*1.7+j*2.3+seed)+.06*np.sin(j*4.1-i); _skins(m, stock, P, UV, col*cloud[..., None]*np.ones(3), thick, .70, out)
-    if hem: craft.rope(m, [*P[:, 0], *P[-1, 1:], *P[-2::-1, -1], *P[0, -2::-1]], thick*.80, stock, 'rope', sides=4, col=.8, tail=False)
-    if fringe:
-        down = P[-1]-P[-2]; down /= np.linalg.norm(down, axis=1)[:, None]
-        for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
-    return m
+def mat(outline, stock, sag=0., fringe=.14, **more):
+    """A woven mat over four corners (top left, top right, bottom right, bottom left) or a grid of points: `cover.mat_over` as a piece of its own.
+    fringe: how long the loose reed ends are, 0 for a trimmed mat."""
+    m = Mesh(); cover.mat_over(m, outline, stock, sag, fringe, **more); return m
 
 
 # ------------------------------------------------------------------------------------------- goods, and what they are kept in

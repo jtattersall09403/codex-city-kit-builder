@@ -19,7 +19,7 @@ import math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, box
-from . import craft, wares
+from . import cover, craft, wares
 from .mesh import Mesh
 
 Z = np.array([0, 0, 1.])
@@ -54,31 +54,6 @@ def pole(m, a, b, r, stock, kind='pole', col=.88, sides=7, taper=.86, tide=None,
         for j in range(1, sides-1): m.tris(stock.mat, [ring[0], ring[j], ring[j+1]], [uv[0], uv[j], uv[j+1]], .92*col*(1 if kind == 'pole' else .5))
 
 
-def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
-    """n turns of rope round something round: a sleeve that rises over each turn, its two ends down on the wood."""
-    at = _arr(at); f, x, y = craft.frame(at, at+_arr(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = _arr([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope
-    P = at+f*s[:, None, None]+R[:, None, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y); u = A*r/fibre.metres; u = np.broadcast_to(u, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(_arr([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape)
-    m.grid(fibre.mat, P, np.stack([u, v], -1), np.broadcast_to(_arr([1. if i % 2 else .5 for i in range(k)])[:, None]*col, u.shape), True, flip=True)
-
-
-def planks(m, g, u, z, wood, w=.24, thick=.05, col=.92, over=(.0, .07), gap=.013, seed=0, under=True, new=.08):
-    """Split boards laid along u over any outline g (metres, flat), top at z: no two of one width, tone or length, the odd one new, cut to the outline where it is not square to them."""
-    r = np.random.default_rng(seed); u = craft.unit(np.r_[u, 0.][:2]); v = np.array([-u[1], u[0]]); R = np.stack([u, v]); q = sh.transform(g, lambda P: P @ R.T); x0, y0, x1, y1 = q.bounds; n = max(1, round((y1-y0)/w)); c = r.uniform(.78, 1.24, n); c = y0+np.r_[0, np.cumsum(c)]/c.sum()*(y1-y0)
-    for i in range(n):
-        for p in sh.get_parts(q & box(x0-1, c[i]+gap/2, x1+1, c[i+1]-gap/2)):
-            if p.geom_type != 'Polygon' or p.area < .004: continue
-            a, _, b, _ = p.bounds; square = p.area > .995*(b-a)*(p.bounds[3]-p.bounds[1]); lo, hi = p.bounds[1], p.bounds[3]
-            P = _arr([(a-r.uniform(*over), lo), (b+r.uniform(*over), lo), (b, hi), (a, hi)]) if square else np.array(sh.orient_polygons(p).exterior.coords)[:-1]
-            if square: P[2, 0], P[3, 0] = P[1, 0]+r.uniform(-.004, .004), P[0, 0]+r.uniform(-.004, .004)
-            h = z+r.uniform(-.006, .006); tilt = r.uniform(-.004, .004, 2); H = h+tilt[0]*(P[:, 0]-a)/max(b-a, 1e-6)+tilt[1]*(P[:, 1]-lo)/(hi-lo); T = np.column_stack((P @ R, H)); B = T-Z*thick; k = col*(r.uniform(.72, 1.03) if r.random() > new else 1.26); row = BOARDS[int(r.integers(4))]; u0 = r.random(); k0 = r.uniform(0, max(.001, .94-min(.94, (hi-lo)/wood.tall(row)))); s = min(.94, (hi-lo)/wood.tall(row)); uv = np.column_stack((u0+P[:, 0]/wood.metres, wood.v(row, .03+k0+s*(P[:, 1]-lo)/(hi-lo))))
-            m.poly(wood.mat, T, uv, k)
-            if under: m.poly(wood.mat, B[::-1], uv[::-1], .45*k)
-            for j in range(len(P)):
-                o = (j+1) % len(P); d = P[o]-P[j]; L = math.hypot(*d)
-                if L < 1e-4: continue
-                cut = abs(d[0]) < .5*L; e = [float(wood.v('end' if cut else 'edge', y)) for y in ((.35, .62) if cut else (.1, .5))]; m.quad(wood.mat, B[j], B[o], T[o], T[j], [(u0+P[j, 0]/2, e[0]), (u0+P[j, 0]/2+L/wood.metres, e[0]), (u0+P[j, 0]/2+L/wood.metres, e[1]), (u0+P[j, 0]/2, e[1])], (.95 if cut else .62)*k)
-
-
 # ------------------------------------------------------------------------------------------- shade and shelter
 def canopy(w, l, stock, row, wood, fibre, posts='pole', high=2.75, fall=.35, r=.055, hem='swag', sag=.24, drop=.32, bury=.3, seed=0):
     """Cloth, or a woven mat where stock is a fibre one, on four posts: w across, l deep, its front to -y and lower by `fall`.
@@ -91,7 +66,7 @@ def canopy(w, l, stock, row, wood, fibre, posts='pole', high=2.75, fall=.35, r=.
             h = top[sy]; pole(m, (sx*(x+.03), sy*(y+.03), -bury), (sx*x, sy*y, h+(.02 if posts == 'sawn' else .10)), r, stuff, posts, seed=seed+sx+3*sy, caps=(False, True)); m.solid((sx*x, sy*y, high/2), (.18, .18, high))
             if posts == 'sawn':
                 for d in ((-sx, 0), (0, -sy)): d = _arr((*d, 0)); p = _arr((sx*x, sy*y, h-.60)); q = _arr((sx*x, sy*y, h-.13))+d*.46; q[2] += (top[1]-top[-1])/l*.46*-sy if d[1] else 0; craft.member(m, p+d*r*.5, q, .055, .070, wood, 'beam1', arris=.006, seed=seed, ends=(False, False), col=.86); craft.pin(m, p+d*.12+Z*.09-np.cross(d, Z)*.034, p+d*.12+Z*.09+np.cross(d, Z)*.034, .010, wood, 'end')
-            else: bind(m, (sx*x, sy*y, h-.01), Z, r, 3, fibre, .014)
+            else: craft.bind(m, (sx*x, sy*y, h-.01), Z, r, 3, fibre, .014)
     off = 0 if posts == 'sawn' else 1          # a round rail lies against the inside of its post, a squared one across its head
     rail = {}
     for sy in (-1, 1): c = _arr((0, sy*(y-off*(r+k)), top[sy]-(.0 if off else .06))); rail[sy] = c+Z*k*(1 if off else 1.05); pole(m, c-[x+out, 0, 0], c+[x+out, 0, 0], k, stuff, posts, seed=seed+7+sy, taper=.92 if off else 1.)
@@ -124,18 +99,9 @@ def screen(w, h, fibre, wood=None, kind='cane', post='pole', loose=.06, broken=0
             for y in (-.034, .010): craft.rope(m, [(s, y+g.uniform(-.003, .003), h*t+g.uniform(-.012, .012)) for s in np.linspace(-w/2-.05, w/2+.05, 2*n+1)], .011, fibre, 'bark', sides=4, col=.85)
             for x in X: craft.turns(m, (x, .022, h*t), Z, .10, .125, 2, .010, fibre, col=.9)
     elif kind == 'weave':
-        k = max(2, round(w/.34)); S = np.linspace(-w/2+.02, w/2-.02, k+1); H = h*g.uniform(.99, 1.05, k+1); z, j = .05, 0
-        for s, t in zip(S, H): _cane(m, fibre, _arr((s, 0, -.12)), _arr((s, 0, t+.06)), .013, .85, (g.random(), g.uniform(.03, .9)))
-        while z < h-.03:
-            d = g.uniform(.054, .076); P = np.array([(s, .020*(-1 if (i+j) % 2 else 1), z+g.uniform(-.006, .006)) for i, s in enumerate(S)]); P[0, 0] -= g.uniform(.03, .10); P[-1, 0] += g.uniform(.03, .10)
-            i0, i1 = 0, k
-            if g.random() < broken*2.5: i0, i1 = (0, int(g.integers(1, k))) if g.random() < .5 else (int(g.integers(1, k)), k)
-            P = P[i0:i1+1]
-            if len(P) > 1 and (i0 or i1 < k): e = -1 if i1 < k else 0; P[e] += [0, -.06*g.random()-.03, -.05*g.random()]          # a snapped end sags out of the work
-            if len(P) > 1: _withy(m, fibre, P, d*.5, g.uniform(.70, 1.08), g)
-            z += d*(1+.25*gap*g.uniform(.4, 1.6)); j += 1
-        for s in (-w/2, w/2):
-            for t in (.16, .55, .93): craft.turns(m, (s, 0, h*t), Z, .115, .10, 2, .010, fibre, col=.9)
+        cover.wattle(m, (-w/2, 0), (w/2, 0), .04, h, fibre, wood, gap=.42, seed=seed, broken=broken)
+        for x in X:
+            for t in (.16, .55, .93): craft.bind(m, (x, 0, h*t), Z, r+.024, 2, fibre, .010, col=.9)
     else: raise ValueError(f'no screen {kind!r}')
     m.solid((0, 0, h/2), (w, .12, h)); return m
 
@@ -144,11 +110,6 @@ def _cane(m, stock, a, b, r, col, k, sharp=False):
     """One cane of three sides, darker at its foot; sharp: snapped to a splinter, else cut across."""
     f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); A = np.arange(4)*math.tau/3-math.pi/6; o = np.cos(A)[:, None]*x+np.sin(A)[:, None]*y; low, high = a+o*r, b+o*r*.86; high = high+f*(_arr([0, 1, 0, 0])*r*3.5)[:, None] if sharp else high; u, v = k; V = stock.v('reed', v+.05*np.abs(np.arange(4)/3*2-1)); c = np.array([.66, 1.])[:, None]*np.ones(4)*col
     m.grid(stock.mat, np.stack([low, high]), np.stack(np.broadcast_arrays(_arr([u, u+L/stock.metres])[:, None], V[None]), -1), c, True, flip=True); m.tris(stock.mat, [high[0], high[1], high[2]], [(u, V[0]), (u+.01, V[1]), (u, V[2])], .8*col)
-
-
-def _withy(m, stock, P, h, col, g):
-    """A split withy woven along P: flat behind, round before, three faces a step."""
-    u = g.random(); q = [(0, -.5), (-.011, 0), (0, .5), (.004, 0)]; S = u+np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/stock.metres; G = np.stack([P+[0, a, b*h*2] for a, b in (*q, q[0])], 1); v = stock.v('bark', _arr([.08, .5, .92, .5, .08])); m.grid(stock.mat, G, np.stack(np.broadcast_arrays(S[:, None], v[None]), -1), _arr([.62, 1.05, .95, .7, .62])[None]*np.ones((len(P), 1))*col, True, flip=True)
 
 
 # ------------------------------------------------------------------------------------------- water
@@ -175,11 +136,11 @@ def boat(l, b, d, wood, skin='smooth', fibre=None, seats=3, oars=True, seed=0):
     for q in (-1, 1): foot, head = at(q, 0, 1)*[1, 0, 1], at(q, 1., 1)*[1, 0, 1]; path = [foot*[.80, 0, 1]+Z*(low(.80)-low(1)-.045), foot-[q*.03, 0, .035], (foot+head)/2+[q*.015, 0, 0], head+[q*.035, 0, .10+.16*d*(q > 0)]]; craft.bent(m, craft.smooth_path(path, .4), .070, .095, wood, 'beam0', up=(0, 1, 0), arris=.010, seed=seed+q, col=.88)
     craft.member(m, (-l*.41, 0, low(.82)-.030), (0, 0, low(0)-.035), .062, .08, wood, 'beam1', arris=.006, col=.7, ends=(False, False)); craft.member(m, (0, 0, low(0)-.035), (l*.41, 0, low(.82)-.030), .062, .08, wood, 'beam1', arris=.006, col=.7, ends=(False, False))
     z = max(.085, low(.5)+.05); sweep = 1/(1.35 if lap else 1.6); up = lambda s, h: ((h-low(s))/(top(s)-low(s)))**sweep; Q = [s for s in np.linspace(-.9, .9, 13) if low(s) < z-.03]; side = [(s*l/2, abs(at(s, up(s, z), 1, -.026)[1])) for s in Q]
-    planks(m, Polygon([*side, *((x, -y) for x, y in side[::-1])]), (1, 0), z, wood, .19, .025, .80, (0, .0), seed=seed+6, under=False)          # out to her sides and clear of the waterline, or the sea lies inside her
+    cover.boards_over(m, Polygon([*side, *((x, -y) for x, y in side[::-1])]), (1, 0), z, wood, .19, .025, .80, (0, .0), seed=seed+6, under=False)          # out to her sides and clear of the waterline, or the sea lies inside her
     seat = low(0)+(top(0)-low(0))*.72; t = up(0, seat)
-    for i, s in enumerate(np.linspace(-.46, .56, seats)): y = abs(at(s, t, 1, -.03)[1]); e = seat+(top(s)-top(0))*.6; planks(m, box(s*l/2-.12, -y, s*l/2+.12, y), (0, 1), e, wood, .24, .035, .98, (0, 0), seed=seed+20+i); [craft.member(m, (s*l/2, q*y*.55, z-.02), (s*l/2, q*y*.55, e-.03), .05, .05, wood, 'beam0', arris=0, col=.8, ends=(False, False)) for q in (-1, 1)]
+    for i, s in enumerate(np.linspace(-.46, .56, seats)): y = abs(at(s, t, 1, -.03)[1]); e = seat+(top(s)-top(0))*.6; cover.boards_over(m, box(s*l/2-.12, -y, s*l/2+.12, y), (0, 1), e, wood, .24, .035, .98, (0, 0), seed=seed+20+i); [craft.member(m, (s*l/2, q*y*.55, z-.02), (s*l/2, q*y*.55, e-.03), .05, .05, wood, 'beam0', arris=0, col=.8, ends=(False, False)) for q in (-1, 1)]
     if oars:
-        for q in (-1, 1): a, e = _arr((-l*.33, q*b*.20, seat+.045)), _arr((l*.24, q*b*.15, seat+.075)); pole(m, a, e, .021, wood, col=1.05, sides=5, taper=1.); planks(m, box(l*.20, q*b*.15-.055, l*.20+.50, q*b*.15+.055), (1, 0), seat+.088, wood, .2, .018, 1.05, (0, 0), seed=seed+30+q, new=0)
+        for q in (-1, 1): a, e = _arr((-l*.33, q*b*.20, seat+.045)), _arr((l*.24, q*b*.15, seat+.075)); pole(m, a, e, .021, wood, col=1.05, sides=5, taper=1.); cover.boards_over(m, box(l*.20, q*b*.15-.055, l*.20+.50, q*b*.15+.055), (1, 0), seat+.088, wood, .2, .018, 1.05, (0, 0), seed=seed+30+q, new=0)
     if fibre is not None: s = .86; craft.rope(m, craft.smooth_path([at(1, 1., 1)*[1, 0, 1]+Z*.03, (l*.40, .03, top(.8)-.06), (l*.34, .05, z+.06), (l*.30, -.10, z+.035), (l*.25, .02, z+.035), (l*.30, .10, z+.035)], .2), .012, fibre, sides=4)
     m.solid((0, 0, (top(0)+low(0))/2-.05), (l*.72, b*.86, d*.7)); return m
 
@@ -200,12 +161,12 @@ def jetty(line, w, wood, fibre, z=1.1, water=0., foot=-3., every=3.1, tall=1.0, 
         c = craft.unit(V[i-1]+V[i]); q = c*w/2/max(c @ V[i], .35); side.append((p-q, p+q))
     pile = lambda p, h, big=1., lean=(0, 0): (pole(m, (*(p+lean), foot), (*p, h), .150*big, wood, tide=water, seed=int(r.integers(9999)), col=.95, sides=8, caps=(False, True)), m.solid((*p, (foot+h)/2), (.28, .28, h-foot)))
     def tie(p, u=None):          # turns round the pile, and two that cross over the beam laid against it
-        bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
+        craft.bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
         if u is None: return
         v, c = _arr((-u[1], u[0], 0)), _arr((*p, z-.30)); f = _arr((*u, 0))
         for e in (-1, 1): craft.rope(m, [c+v*k*e+f*o+Z*h for k, o, h in ((-.16, .03, -.13), (-.07, .262, -.045), (.07, .262, .045), (.16, .03, .13))], .017, fibre, sides=4, tail=False)
     for i in range(n):
-        a, b, u, v = P[i], P[i+1], U[i], V[i]; g = Polygon([side[i][0], side[i+1][0], side[i+1][1], side[i][1]]); planks(m, g, v, z, wood, .29, .065, .96, (.0, .09), seed=seed+11*i); mid = lambda s, t, h: _arr((*(a+u*s+v*t), h)); yaw = math.atan2(u[1], u[0]); m.solid(((*(sum(side[i])+sum(side[i+1]))/4, z-.15)), (L[i], w, .3), yaw)
+        a, b, u, v = P[i], P[i+1], U[i], V[i]; g = Polygon([side[i][0], side[i+1][0], side[i+1][1], side[i][1]]); cover.boards_over(m, g, v, z, wood, .29, .065, .96, (.0, .09), seed=seed+11*i); mid = lambda s, t, h: _arr((*(a+u*s+v*t), h)); yaw = math.atan2(u[1], u[0]); m.solid(((*(sum(side[i])+sum(side[i+1]))/4, z-.15)), (L[i], w, .3), yaw)
         for t in (-w*.36, 0, w*.36): s0, s1 = ((np.interp(t, [-w/2, w/2], [(side[j][0]-a) @ u, (side[j][1]-a) @ u])) for j in (i, i+1)); pole(m, mid(s0+.02, t, z-.150), mid(s1-.02, t, z-.150), .080, wood, col=.72, sides=6, taper=.95, seed=seed+i)
         k = max(1, round(L[i]/every)); S = [L[i]*(j/k)-(.25 if j == k and i == n-1 else 0) for j in range(1, k+1) if not (j == k and i < n-1)]; S = S or [L[i]/2]; S = [.30, *S] if start and i == 0 else S
         for j, s in enumerate(S):
@@ -231,7 +192,7 @@ def ladder(h, wood, fibre=None, w=.46, lean=.13, past=.35, kind='pole', seed=0):
     for i in range(1, n+1):
         z = h*i/n-.02; p, q = at(-w/2-.065, z), at(w/2+.065, z+g.uniform(-.012, .012)); pole(m, p, q, .019, wood, col=1.02, sides=5, taper=1., seed=seed+i)
         if fibre is not None:
-            for s in (-1, 1): bind(m, at(s*w/2, z), at(0, h)-at(0, 0), .037, 2, fibre, .010, 5)
+            for s in (-1, 1): craft.bind(m, at(s*w/2, z), at(0, h)-at(0, 0), .037, 2, fibre, .010, 5)
     m.hull([at(x, z)+[0, y, 0] for x in (-w/2, w/2) for z in (0, h) for y in (-.05, .05)]); return m
 
 
@@ -257,7 +218,7 @@ def stairs(st, wood, risers=True, rail=.92, seed=0, thick=.045):
         for t in np.linspace(0, 1, k+1)[1:-1]: q = A+(B-A)*t; z = za+(zb-za)*t; bar(three(q, z+.21), three(q, z+rail-.05), .030, .030, 'beam0', arris=0, ends=(False, False), col=.86)
     turn = [t for t in st.treads if not any(abs(t[1]-(zs+(k+1)*rise)) < 1e-6 and Polygon(t[0]).within(Polygon([a, b, r, p]).buffer(.03)) for a, b, zs, go, n, _, p, r, u in st.flights for k in range(n))]
     for ring, z, _ in turn:          # the landing, on joists and a leg at each corner
-        G = Polygon(ring); u = st.flights[0][8]; planks(m, G.buffer(-.004), (-u[1], u[0]), z, wood, .21, thick, .95, (0, 0), seed=seed+5); R = np.array(sh.orient_polygons(G).exterior.coords)[:-1]; I = np.array(sh.orient_polygons(G.buffer(-.045, join_style='mitre')).exterior.coords)[:-1]
+        G = Polygon(ring); u = st.flights[0][8]; cover.boards_over(m, G.buffer(-.004), (-u[1], u[0]), z, wood, .21, thick, .95, (0, 0), seed=seed+5); R = np.array(sh.orient_polygons(G).exterior.coords)[:-1]; I = np.array(sh.orient_polygons(G.buffer(-.045, join_style='mitre')).exterior.coords)[:-1]
         for a, b in zip(R, np.roll(R, -1, 0)):
             if math.dist(a, b) > .2: e = craft.unit(b-a); o = np.array([-e[1], e[0]])*.026; bar(three(a+o, z-thick-.085), three(b+o, z-thick-.085), .048, .17, 'board2', col=.86)
         for q in I: bar(three(q, st.z0), three(q, z-thick), .085, .085, 'beam0', col=.8, arris=.008, ends=(False, False))

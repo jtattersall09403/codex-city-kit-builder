@@ -15,7 +15,7 @@ from shapely import Polygon
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'tools')]
 import ironwork_proof  # noqa: E402
-from lite import craft, mesh, rooms, wares, works  # noqa: E402
+from lite import cover, craft, mesh, rooms, wares, works  # noqa: E402
 from sheets import cloth, fibre, field, glass, goods, metal, wood  # noqa: E402
 
 A, B = 'thorn', 'tsonac'          # a trading city in the sun, a deep marsh
@@ -36,7 +36,7 @@ PAINT = dict(wood=wood.timber, fibre=fibre.fibre, metal=lambda p: metal.pair(*p)
 class Folk:
     """One people's stocks: the name of each sheet, its rows and what it covers."""
     def __init__(self, id):
-        n = lambda k: f'{id}_{k}'; L = LOOKS[id]; self.id = id; self.WOOD = craft.Stock(n('wood'), wood.rows(), 2.); self.FIBRE = craft.Stock(n('fibre'), fibre.rows(), 2., 'fibre'); self.METAL = craft.Stock(n('metal'), metal.rows(0), metal.METRES, 'iron', whole=metal.EDGED)
+        n = lambda k: f'{id}_{k}'; L = LOOKS[id]; self.id = id; self.WOOD = craft.Stock(n('wood'), wood.rows(), 2.); self.FIBRE = fibre.stock(n('fibre')); self.METAL = craft.Stock(n('metal'), metal.rows(0), metal.METRES, 'iron', whole=metal.EDGED)
         self.GLASS = craft.Stock(n('glass'), dict(pane=(0, 1)), 1., 'glass'); self.DYES = wares.dyes(L['cloth'], n('cloth')); self.GOODS = wares.shelf(L['goods'], n('goods'))
 
 
@@ -54,7 +54,7 @@ def stair(folk, *a, risers=True, floor=False, **k):
     """The stair about its own middle. floor: with the edge of the floor it comes up to, for its picture."""
     st = plan(*a, **k); m = works.stairs(st, folk.WOOD, risers=risers); lo, hi = m.bounds(); m = mesh.Mesh().add(m)
     if floor:
-        A, B, zs, go, n, _, p, r, u = st.flights[-1]; w = craft.unit(A-p); W = np.hypot(*(A-p)); e, z = p+u*n*go, zs+n*st.flights[0][5]; c = [e+u*x+w*y for x, y in ((0, -.2), (1.3, -.2), (1.3, W+.2), (0, W+.2))]; works.planks(m, Polygon(c), w, z-.004, folk.WOOD, .22, .05, .9, (0, .02))
+        A, B, zs, go, n, _, p, r, u = st.flights[-1]; w = craft.unit(A-p); W = np.hypot(*(A-p)); e, z = p+u*n*go, zs+n*st.flights[0][5]; c = [e+u*x+w*y for x, y in ((0, -.2), (1.3, -.2), (1.3, W+.2), (0, W+.2))]; cover.boards_over(m, Polygon(c), w, z-.004, folk.WOOD, .22, .05, .9, (0, .02))
         for x in (.12, 1.18): a, b = (e+u*x+w*y for y in (-.24, W+.24)); works.pole(m, (*a, z-.125), (*b, z-.125), .075, folk.WOOD, 'sawn'); [works.pole(m, (*(e+u*x+w*y), -.05), (*(e+u*x+w*y), z-.19), .075, folk.WOOD, 'sawn') for y in (-.05, W+.05)]
     return mesh.Mesh().add(m, (-(lo[0]+hi[0])/2, -(lo[1]+hi[1])/2, 0))
 
