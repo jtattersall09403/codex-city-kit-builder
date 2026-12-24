@@ -264,7 +264,7 @@ class Fabric:
   rise=rise or r
   if self.lean:
    # One ring of stones, each its own colour: front, back, soffit and top. The joints between them are drawn by that change.
-   n=(5 if r<.3 else 7) if self.plain_above is not None and self.org[2]+z>self.plain_above else max(7,min(n,11));h=d/2
+   n=(5 if r<.3 else 7) if self.plain_above is not None and self.org[2]+z>self.plain_above else max(9 if m in WOOD else 7,min(n,11 if r<.9 else min(16,ceil(pi*r/.42))));h=d/2;key=key and m not in WOOD          # a bent timber has no keystone
    for i in range(n):
     a,b=i*pi/n,(i+1)*pi/n;v=t*(1.28 if i==n//2 and key else 1);k=0*self.r.random() if d>.1 else 0;s=(self.r.random(),self.r.random())
     p=lambda q,u,y_:(x+(r+q)*cos(u),y_,z+(rise+q)*sin(u));f_,g=y-h-k,y+h+k;run=r*(b-a)

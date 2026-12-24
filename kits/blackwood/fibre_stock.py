@@ -253,8 +253,8 @@ def striped(f,count,width,wall,bar):
     over the outboard spar and fall free. The facing doubles at the hem.
     """
     rows=[]
-    full=master(f)
-    steps=8 if full else 4
+    full=master(f);lean=getattr(f,'lean',False)
+    steps=8 if full else 2 if lean else 4         # the sag of each stripe needs its middle and its seams
     for i in range(count*steps+1):
         u=i/steps
         x=width*(u-count/2)
@@ -262,7 +262,7 @@ def striped(f,count,width,wall,bar):
         pull=.42+.27*cos(1.67*u)+.23*sin(4.83*u)
         p=[]
         # Head attachment and line of contact over the timber stay fixed.
-        spans=12 if full else 6
+        spans=12 if full else 4 if lean else 6
         for j in range(spans+1):
             t=j/spans
             y=(1-t)*wall[0]+t*bar[0]
@@ -270,7 +270,7 @@ def striped(f,count,width,wall,bar):
             z-=sin(pi*t)*(.146+.028*pull+.022*crease+.006*sin(7*t+8.96*u))
             z+=.0023*cos(tau*u)
             p.append(((x,y,z),(x,y+.0015,z-.0042),(x,AWNING_RUN*t)))
-        turns=5 if full else 3
+        turns=5 if full else 2 if lean else 3
         for j in range(1,turns+1):
             a=j*pi/(2*turns)
             y=bar[0]-.046*sin(a)

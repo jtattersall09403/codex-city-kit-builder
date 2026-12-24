@@ -25,7 +25,8 @@ def courtstone(root):
     import baked, json, reedcourt as R
     from fabric import Fabric
     f = Fabric('CourtPatch'); f.profile = 'source'; R.court_patch(f); meta = json.loads((root/'index.json').read_bytes())
-    baked.save(root, 'courtstone', baked.look(plain(f, meta), R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12, shade=(.62, 1.03)), R.SHEET)
+    a = baked.look(plain(f, meta), R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12, shade=(.62, 1.03)); a[..., 6] = a[..., 6].clip(120)          # a wet stone's steep edge would flash white
+    baked.save(root, 'courtstone', a, R.SHEET)
 
 
 def plain(f, meta):

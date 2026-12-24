@@ -127,10 +127,10 @@ def runnel(f,cuts,rng,detail):
     bevel=min(.16,rng.uniform(.021,.046)/length)
     if getattr(f,'lean',False):
         # The gutter is a hollow of three faces, one length a stone. Its joints are the change of colour and tilt.
-        cuts=[(*c[:2],-.001) for c in cuts]          # no gap, or the dark of the bed shows as a comb
+        cuts=[(*c[:2],.006) for c in cuts];d=rng.uniform(-.003,.003)          # a joint a finger wide, and no stone at quite its neighbour's height
         for t in (0.,1.):
             # Every stone meets the next at one height, or a slit of dark shows at each joint of a sloping street.
-            rings.append([(at(cuts,y,t),y,h) for y,h in ((lo,.026),(.214,.010),(.342,.0215),(.385,-.012))])
+            rings.append([(at(cuts,y,t),y,h) for y,h in ((lo,.026+d),(.214,.010+d),(.342,.0215+d),(.385,-.012))])
         return _sweep(f,'basalt',rings,(rng.random(),rng.random()),[0,.207,.33,.376],ends=False)         # an end across the hollow would stand up in it as a dark slit
     stations=(0.,bevel,1-bevel*rng.uniform(.73,1.43),1.) if detail else (0.,.5,1.)
     for t in stations:
