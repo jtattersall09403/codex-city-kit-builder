@@ -222,15 +222,15 @@ def rock(seed=91):
     scoop = 1-(1-ease(a, 0, 1.))**2
     small = 1-(1-ease(b, 0, 1.))**2
     from scipy.ndimage import gaussian_filter
-    scoop, small = (gaussian_filter(q, n, mode="wrap") for q, n in ((scoop, 14), (small, 7)))
+    scoop, small = (gaussian_filter(q, n, mode="wrap") for q, n in ((scoop, 46), (small, 30)))
     big = noise(seed+5, 2, 9, 1.5)
-    h = -.020*scoop-.004*small+.0030*hd+.022*big
-    C = mix(A(.150, .140, .118), A(.235, .222, .185), ease(big+.7*noise(seed+6, 3, 40), -1.4, 1.5))*np.clip(det, .55, 1.5)[..., None]
-    C = mix(C, A(.285, .268, .220), .16*(1-ease(scoop, .35, .75)))
+    h = -.012*scoop-.002*small+.0022*hd+.022*big
+    C = mix(A(.172, .161, .135), A(.216, .204, .170), ease(big+.7*noise(seed+6, 3, 40), -1.4, 1.5))*np.clip(1+.60*(gaussian_filter(det, 1., mode="wrap")-1), .65, 1.35)[..., None]
+    C = mix(C, A(.285, .268, .220), .10*(1-ease(scoop, .35, .75)))
     C = mix(C, A(.085, .095, .056), .55*ease(noise(seed+8, 2, 22, 1.2), .3, 1.9))
     C = mix(C, A(.200, .130, .078), .35*ease(noise(seed+9, 2, 14, 1.3), .8, 2.))
     s = np.clip(.40+.18*ease(big, -1, 1.2), 0, 1)
-    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .7)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .35)
     return C, h, s, 4., None, None
 
 

@@ -20,13 +20,14 @@ def ends(k):
         p = leaves.on(2, s*4.35, -5.75)
         c = np.array(leaves.AT[o])
         v = unit(p[:2]-c)
-        q = np.array([*(c+v*(leaves.RAD[o]-1.0)), leaves.DECK])
-        p = leaves.on(2, s*3.75, -5.05)
+        edge = float(leaves.make(o).radius(np.array(math.atan2(v[1], v[0]))))
+        q = np.array([*(c+v*(edge-.14)), leaves.DECK+.05])       # it lies on the upper leaf's lip, not in the middle of its deck: a board that slopes from further in goes through the lip
+        p = leaves.on(2, s*3.75, -5.05, .10)
         return (q, p) if a == o else (p, q)
     deg = leaves.toward(a, b)
-    p = leaves.rim(a, deg, .93)
+    p = leaves.rim(a, deg, .985 if b == 9 else .93, .05 if b == 9 else 0.)
     if b == 9:
-        q = leaves.rim(9, leaves.LEAN[9][0]+180, .90)
+        q = leaves.rim(9, leaves.LEAN[9][0]+180, .90, .10)
     else:
         q = leaves.rim(b, deg+180, .93)
     return p, q
