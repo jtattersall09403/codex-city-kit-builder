@@ -150,6 +150,30 @@ def walls(g, k, C, r, lay, all_):
 LOOSE = {'jars', 'pots', 'produce', 'sacks', 'petalstray', 'bowls', 'traywork', 'coal', 'casks', 'coil', 'nets', 'salt'}          # sets of single things, each standing on its own bit of a sloping street
 
 
+def small(r):
+    """One thing small enough for a tread: a pot, a pail, a basket."""
+    k = int(r.integers(6)); s = int(r.integers(999)); h = float(r.uniform(.34, .52))
+    return W.jar(('sea', 'earth')[k % 2], h, min(h*.36, .17), s, r.random() < .4) if k < 3 else W.pail(s) if k == 3 else W.basket(None, .16, .22, False, s) if k == 4 else W.jar('earth', .30, .14, s)
+
+
+def treads(g, C, r, lay, k, most, clear, taken, way=.95):
+    """On a stair a household sets its pots down one to a tread, along the wall, two or three together. Free places first: a whole foot of level stone, a wall at its back, room to pass."""
+    got = []; seen = []
+    for P, N in C:
+        if len(got) >= most: break
+        if any(math.dist(P[:2], q) < 2.6 for q in seen): continue
+        u = np.array([-N[1], N[0]]); run = 0; seen.append(P[:2])
+        for a in (0., .42, .84, 1.26):          # along the wall, tread by tread
+            if run >= 3 or len(got) >= most: break
+            m = small(r); lo, hi = m.bounds(); R = max(hi[0]-lo[0], hi[1]-lo[1])/2; e = np.array([*(P[:2]+u*a+N*1.2), P[2]]); back = g.far(np.array([[*e[:2], P[2]+h] for h in (.45, .8)]), (-N[0], -N[1], 0), 3.)
+            if back.max()-back.min() > .12 or not .9 < back.min() < 1.6: continue
+            c = e[:2]-N*(back.min()-R-.03); A = np.arange(8)*math.pi/4; B = np.r_[[c], c+R*np.stack([np.cos(A), np.sin(A)], 1), c+.6*R*np.stack([np.cos(A), np.sin(A)], 1)]; fl = P[2]+.9-g.far(np.column_stack((B, np.full(len(B), P[2]+.9))), (0, 0, -1), 3.); foot = Point(c).buffer(R+.03)
+            if np.ptp(fl) > .015 or abs(fl[0]-P[2]) > .9 or clear.intersects(foot) or any(foot.intersects(q) for q in taken): continue
+            if g.far(np.array([[*(c+N*(R+.02)), fl[0]+h] for h in (.35, 1.2)]), (N[0], N[1], 0), way+.3).min() < way: continue
+            lay(k, m, (*c, float(fl[0])-.003), float(r.uniform(0, 6.28))); got.append(c); taken.append(foot); run += 1
+    return len(got)
+
+
 def slim(T):
     """The same set for a narrow lane: only what stands in its first row, and no more than two of them."""
     q = [t for t in T if _box(t)[0][1] < .3][:2]
@@ -198,7 +222,7 @@ def place(p, height, only=None):
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
     import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
     g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.buildings()) for w in s.get('ways', [])]); sh.prepare(g.swing)
-    meshes = {}; hung_ = 0; pegs = []
+    meshes = {}; hung_ = 0; pegs = []; trod = Counter()
     def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
     for k, row in BOOK['spaces'].items():
         if k not in area or (only and k not in only): continue
@@ -232,6 +256,9 @@ def place(p, height, only=None):
             t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, 1.5, .8), 'shelf': (.75, .16, .25, 1.4, .27), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
             if t_ and (len(T) > 1 or name in ('rugs', 'shelf')): q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
             out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
+        lost = sum(v for q, v in short.items() if q.startswith(k+':'))
+        if lost > 1 and k not in BARE: trod[k] = treads(g, C, np.random.default_rng(hash_(k)+7), lay, k, min(9, lost+2), clear, taken)
+    print('on treads', dict(trod))
     for x in [x for x in p.refs if x[0] == 'PlantPot']: p.refs.remove(x); lay('', Mesh().add(p.pieces['PlantPot'], (0, 0, 0), 0., x[3]), x[1], x[2])          # the pots lie in the patch of goods round them
     print('hung on walls', hung_)
     for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer

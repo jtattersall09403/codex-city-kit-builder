@@ -33,6 +33,7 @@ class Look:
     full: float = 1.                                # how thick with leaf
     size: float = 1.                                # a patch's size, with the leaf's (Leaf.size)
     shade: float = .66                              # vertex colour of the leaf nearest the wall
+    fine: bool = True                               # a patch in eight triangles; False: four about its middle, for a city with many
 
 
 def _cell(look, name, part=None):
@@ -49,7 +50,7 @@ def _patch(m, look, cell, c, a, u, n, w, h, dish, col, flip=False, hang=0., wall
     if wall is not None: o, z = wall; P = P+np.maximum(0, .018-(P-o)@z)[..., None]*z
     u0, v0, u1, v1 = cell; s = x+.5 if not flip else .5-x; UV = np.stack([u0+(u1-u0)*s, v0+(v1-v0)*(.5-y)], -1)
     N = n+.55*UP+(x[..., None]*a+y[..., None]*u)*.8; N /= np.linalg.norm(N, axis=-1)[..., None]; C = np.clip(col*(1+.22*y), 0, 1)[..., None]*np.ones(3)
-    i = np.arange(9).reshape(3, 3); t = np.array([(q[1, 0], q[1, 1], q[0, 1], q[1, 0], q[0, 1], q[0, 0]) if (j+k) % 2 else (q[1, 0], q[1, 1], q[0, 0], q[1, 1], q[0, 1], q[0, 0]) for j in (0, 1) for k in (0, 1) for q in (i[j:j+2, k:k+2],)]).reshape(-1, 3)
+    i = np.arange(9).reshape(3, 3); t = np.array([(6, 8, 4), (8, 2, 4), (2, 0, 4), (0, 6, 4)]) if not look.fine else np.array([(q[1, 0], q[1, 1], q[0, 1], q[1, 0], q[0, 1], q[0, 0]) if (j+k) % 2 else (q[1, 0], q[1, 1], q[0, 0], q[1, 1], q[0, 1], q[0, 0]) for j in (0, 1) for k in (0, 1) for q in (i[j:j+2, k:k+2],)]).reshape(-1, 3)
     m.tris(look.leaf, P.reshape(-1, 3)[t], UV.reshape(-1, 2)[t], C.reshape(-1, 3)[t], N.reshape(-1, 3)[t])
 
 

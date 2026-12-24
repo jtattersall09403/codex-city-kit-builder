@@ -4,23 +4,6 @@
  "table": "4458346f72b7",
  "things": [
   {
-   "id": "back-bench-1",
-   "piece": "back bench",
-   "role": "seat",
-   "put": {
-    "fills": "back-bench-1-spot"
-   },
-   "user": "the tea seller",
-   "why": "a seat out of the way, its back to the wall",
-   "pose": [
-    1.803,
-    0.08,
-    -0.007,
-    3.8484
-   ],
-   "form": "King of the Murkmire.esp:08EAC9"
-  },
-  {
    "id": "rugs-1-goods",
    "role": "goods",
    "put": {
@@ -38,6 +21,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

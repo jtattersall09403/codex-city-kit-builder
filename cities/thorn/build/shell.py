@@ -237,7 +237,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if st == 'reed': o = outline('rect', s, y+y0, .9, .75)
             elif st == 'timber': o = outline('rect', s, y+y0, w, t)
             elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 4)
-            else: o = outline('pointed', s, y+y0, w, t, 4)
+            else: o = outline('pointed', s, y+y0, w, t, 3 if fl else 4)
             holes.append(o); name = dict(dres='win_amber', civic='win_amber', velothi='win_lattice', tile='win_grille', timber='win_grille', reed='louvre', imperial='win_grille')[st]
             if pointed and fl == 0: name = 'fret'
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
@@ -287,7 +287,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             strip(m, f, s, y0, f.H, .2)
         for y in ([h] if l['storeys'] > 1 else [])+([2*h] if l['storeys'] > 2 else [])+[f.H-.12]: rail(m, f, 0, L, y, .2)
     if st == 'reed':
-        for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, 0, f.H, .17)
+        for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, d['height']+.15 if d and abs(s-d['t']*L) < d['width']/2+.25 else 0, f.H, .17)          # a post over a door stops at its head
         rail(m, f, 0, L, f.H-.1, .16)
 
 
@@ -395,7 +395,7 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
             if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)
             for i in range(n):          # corner posts
                 if street[i] or street[i-1]:
-                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, 'b', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
+                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, '', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
             Pg = Polygon(I); c = Pg.representative_point(); hang.append(dict(piece='RoofTerrace', at=np.array([c.x, c.y, deck]), yaw=0, poly=I, area=Pg.area, seed=l['id']))
         return
     Q = hull(T); e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); gables = ()
@@ -404,8 +404,8 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         i = min((k for k in range(len(Q))), key=lambda k: Ls[k]); j = max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gables = (i, j)
     over = dict(gable=.65, hip=.55, thatch=.7, barrel=.25)[kind]; R = reach(inset(Q, -over), gables)
     if kind == 'gable':
-        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else .6, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))
-    elif kind == 'hip': rise = min(3.0, R*.62); sec = lambda d: rise*d/R; roof(m, Q, top, sec, 'tile', over, gables, (0., R+1), 0., tails=0 if coarse else .7)
+        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else .8, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))
+    elif kind == 'hip': rise = min(3.0, R*.62); sec = lambda d: rise*d/R; roof(m, Q, top, sec, 'tile', over, gables, (0., R+1), 0., tails=0 if coarse else .85)
     elif kind == 'thatch': rise = min(3.1, R*.95); sec = lambda d: rise*math.sin(min(d/R, 1)*math.pi/2)**.85; roof(m, Q, top, sec, 'thatch', over, gables, (0., R*.3, R*.65, R+1), 0., .32, 'thatch')
     else: rise = min(2.6, R*.8); sec = lambda d: rise*math.sqrt(max(0, 1-(1-min(d/R, 1))**2)); roof(m, Q, top, sec, 'glaze', over, gables, (0., R*.08, R*.3, R*.6, R+1), 0., .2, 'trim', wall='plaster')
     if coarse: return

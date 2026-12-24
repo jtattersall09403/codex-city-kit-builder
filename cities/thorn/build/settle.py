@@ -16,7 +16,7 @@ def _split(t, limit, z):
     return tuple(np.concatenate(o) for o in out), bool(k.any())
 
 
-def tops(m, z0, z1, amount=.045, limit=3.3, skip=('openings', 'leaf', 'cloth', 'gilt', 'wood', 'timber', 'metal')):
+def tops(m, z0, z1, amount=.045, limit=5., skip=('openings', 'leaf', 'cloth', 'gilt', 'wood', 'timber', 'metal')):
     """Between z0, where nothing moves, and z1, the top, in the metres of the mesh."""
     def move(P):
         x, y, z = P[..., 0], P[..., 1], P[..., 2]; w = np.clip((z-z0)/(z1-z0), 0, 1); a = np.sin(1.31*x+.7*y)+.7*np.sin(2.3*y-1.1*x+1.9)+.5*np.sin(3.7*x+2.9*y+.4); return P+np.stack([0*w, 0*w, w*(a-.6)*amount*.6], -1)          # up and down only, so a break in the lime stays flat on its wall

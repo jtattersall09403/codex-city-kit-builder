@@ -9,8 +9,8 @@ from ground import G, district
 from lite import climber, plants
 from lite.mesh import Mesh
 
-LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.6, size=1.12, full=.86)
-GREEN = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.12, size=1.12, full=.86)
+LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.6, size=1.12, full=.86, fine=False)
+GREEN = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='wood', flower=.12, size=1.12, full=.86, fine=False)
 APART = 8.5                                                     # metres between climbers: a few full ones, not a tuft on every wall
 SOIL = .6                                                       # the earth of a plant pot, over its foot
 TREES = dict(PalmTall=('tallpalm', 9.), PalmMid=('tallpalm', 6.6), TreeSmall=('tree', 5.), TreeWide=('tree', 7.), Cypress=('slim', 5.2))
@@ -56,7 +56,7 @@ def climbers(p, B):
         seeds += 1; m = Mesh(); a = np.array([-n[1], n[0], 0.])
         if kind == 'climb': climber.climb(m, face, face.L/2, look, high=min(h-.2, face.H), wide=w-.4, holes=holes, seed=seeds)
         else: climber.spill(m, face, .15, face.L-.15, look, drop=h-.3, holes=holes, over=over, seed=seeds)
-        if m.count < 350: return False
+        if m.count < 190: return False
         if kind == 'climb':          # its bed: a kerb of dressed stone with earth in it
             c = np.array(q)+np.array([*n, 0])*.24; y_ = math.atan2(a[1], a[0]); m.box('ashlar', (*c[:2], c[2]-.12), (1.3, .46, .34), y_, .75, 1.05, 'b'); m.solid((*c[:2], c[2]+.05), (1.3, .46, .4), y_)
         add(target, m); got.append(np.array(q, float)); tris += m.count; count[kind] += 1; return True

@@ -110,14 +110,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -3.381,
-    2.722,
-    -0.0,
-    6.2586
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "bench-2",
@@ -127,14 +120,7 @@
     "fills": "bench-2-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -7.134,
-    -3.38,
-    -0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "rugs-1-goods",
@@ -165,6 +151,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

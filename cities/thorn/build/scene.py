@@ -104,7 +104,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
         for l in b['lots']:
-            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
+            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); coarse or FAR or l['roof'] not in ('gable', 'hip', 'barrel') or settle.tops(m, l['eave']-.5, l['eave']+.6, .10, 6., ('openings', 'gilt')); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
     marks, mon = landmarks.build()
     lots = {l['id']: (l, b['kind']) for b in B.values() for l in b['lots']}
     for k, (m, h) in marks.items():
@@ -125,6 +125,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     for k, m in o.items():
         if k.startswith('Curtain') and not (coarse or FAR): z = m.bounds()[1][2]; settle.tops(m, z-1.1, z)
         p.world(k, m, 'curtain') if k.startswith('Curtain') else p.piece(k, m)
+        if k.startswith(('WallPylon', 'GreatGate')) and not (coarse or FAR): z = m.bounds()[1][2]; settle.tops(m, z-4.2, z-1.4, .05)
     for a in r: p.put(*a, owner='curtain')
     for lib in (props.kit(), nature.kit()):
         for k, m in lib.items(): p.piece(k, m)
@@ -190,13 +191,15 @@ def eyes(seed=1):
 
 
 def one_sided(p):
-    """Every surface faces whoever can see it. For the files only: the preview draws both sides."""
+    """Every surface faces whoever can see it, and what nobody can see is left out."""
     r = np.random.default_rng(9); near = []          # and close over the goods, where a basket or an open crate shows its inside
     for k, at, yaw, *_ in p.refs:
         if not k.startswith('Dress_'): continue
         P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for rows in p.pieces[k].parts.values() for q in rows]); P = P[r.integers(len(P), size=40)]; c, s = np.cos(yaw), np.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at; a = r.uniform(0, 6.283, 40); near += list(np.column_stack((P[:, 0]+1.3*np.cos(a), P[:, 1]+1.3*np.sin(a), P[:, 2]+r.uniform(.5, 1.5, 40))))
     near = np.array(near); U = sh.union_all([shape(v['footprint']) for v in district()['spaces'].values()]).buffer(-.35); near = near[sh.contains_xy(U, *near[:, :2].T)]; near = near[[z > float(plan.street_level(x, y))+.9 for x, y, z in near]]
-    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, [*eyes(), *eyes(2), *near], (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's'); [skins.panes(m) for m in p.pieces.values()]; gather(p); return p
+    t = time.time(); p.backs = backs.repair(p.pieces, p.refs, [*eyes(), *eyes(2), *near], (*skins.CUTOUT, 'land')); print('faces', p.backs, round(time.time()-t, 1), 's')
+    from lite import unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=('leaf',)), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
+    [skins.panes(m) for m in p.pieces.values()]; gather(p); return p
 
 
 def gather(p, most=45.):
@@ -281,12 +284,18 @@ def stalls(p, B):
             used.append(q); got += 1; p.put('Stall'+['Wine', 'Ochre', 'Rust', 'Indigo', 'Wine'][int(r.integers(5))], (*q, min(h)), math.atan2(f[1], f[0])+math.pi/2, 1., 'stall:'+k)
 
 
+def shrubbery(p, k, q, a):
+    p.put(['PalmMid', 'BloomBush', 'Shrub'][k], (*q, 9.), a, .9, 'shrine')
+    if k == 0: p.put('TreeRing', (*q, float(G(*q))+.05), a, .8, 'shrine')          # a palm grows from a ring of earth, never from the flags
+
+
 def bloom(p, B):
     """The squares' trees, stalls and wells."""
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square'); p.put('TreeRing', (x, y, 2.4), x, 1., 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
     for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
-    for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); any(Polygon(l['poly']).distance(Point(q)) < 1.3 for b in plan.buildings().values() for l in b['lots']) or p.put(['PalmMid', 'BloomBush', 'Shrub'][int(a*2) % 3], (*q, 9.), a, .9, 'shrine')
+    steps = [plan.world(l['edges'][d['edge']], d['t'])[0]+1.2*plan.world(l['edges'][d['edge']], d['t'])[1] for b in plan.buildings().values() for l in b['lots'] for d in l['doors']]          # nothing grows before a door
+    for a in np.arange(9)*math.tau/9: q = np.array([-35.1+7.2*math.cos(a), -54.4+7.2*math.sin(a)]); any(Polygon(l['poly']).distance(Point(q)) < 1.3 for b in plan.buildings().values() for l in b['lots']) or any(np.hypot(*(np.array(s)-q)) < 3.2 for s in steps) or shrubbery(p, int(a*2) % 3, q, a)
 
 
 VIEWS = dict(
@@ -317,7 +326,7 @@ def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag='')
     from lite.show import Stage
     s = Stage(skins.SKINS, skins.CUTOUT, maps, grey=grey, sky=2.6, sun=(36, 146)); s.s.view_settings.look = 'None'; s.s.view_settings.exposure = .45; s.piece('Land', landmesh().merged()); s.place('Land'); used = {r[0] for r in p.refs}
     for k in used:
-        g = p.pieces[k].merged()
+        q = p.pieces[k]; m = Mesh(); [m.parts.setdefault(skins.GLASS.get(n, n), []).extend(rows) for n, rows in q.parts.items()]; g = m.merged()
         if g: s.piece(k, g)
     for k, at, yaw, sc, _ in p.refs:
         if k in s.data: s.place(k, at, yaw, sc)

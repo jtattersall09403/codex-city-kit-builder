@@ -55,10 +55,12 @@ def band(m, f, o, w, out, mat, strip, skipbase=True, col=1., edge=True):
 def panel(m, f, mat, holes=(), h0=None, h1=None, s0=None, s1=None, tint=None):
     """The wall plane between openings. tint(points) -> vertex colour."""
     a, b, c, d = (0 if s0 is None else s0), (f.L if s1 is None else s1), (0 if h0 is None else h0), (f.H if h1 is None else h1)
-    rings = [np.array([(a, c), (b, c), (b, d), (a, d)])]+[o[::-1] for o in holes]
-    flat = np.concatenate(rings); P = f.at(flat[:, 0], flat[:, 1]); i = 0; hs = []
-    for r in rings[1:]: hs.append((len(rings[0])+i, len(r))); i += len(r)
-    m.poly(mat, P[:4], f.uv(flat[:, 0], flat[:, 1], mat), 1. if tint is None else tint(P), [P[x:x+y] for x, y in hs])
+    # A door reaches the foot of its wall: that is a notch in the outline, never a hole, or the triangles run straight over it.
+    left = sh.box(a, c, b, d); left = left.difference(sh.union_all([Polygon(o) for o in holes])) if len(holes) else left
+    for g in sh.get_parts(left):
+        if g.geom_type != 'Polygon' or g.area < 1e-5: continue
+        g = sh.orient_polygons(g); R = [np.array(r.coords)[:-1] for r in (g.exterior, *g.interiors)]; q = np.concatenate(R); P = f.at(q[:, 0], q[:, 1]); i = np.cumsum([0]+[len(r) for r in R])
+        m.poly(mat, P[:i[1]], f.uv(q[:, 0], q[:, 1], mat), 1. if tint is None else tint(P), [P[x:y] for x, y in zip(i[1:], i[2:])])
 
 
 class Lay:

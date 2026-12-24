@@ -108,7 +108,8 @@ def ashlar(o):
 
 
 def rubble(o):
-    c, h, rub, *_ = _blocks(1301, (.345, .335, .32), (110, 210), (150, 380), 'quarry_wall', joint=11, lift=.018, proud=.013, tilt=.008, rough=.0045, warp=7, corner=30); keep(o, 'rubble', c, h, .08+.05*rub, 3., (.185, .163, .137), .8, 'stone')
+    """Split stone of two beds in low, wandering courses: the fort, retaining walls and the hill's own masonry."""
+    c, h, sh_, m = masonry.stone(masonry.Stone(base=(134, 128, 118), pale=(170, 162, 148), joint=(84, 73, 58), others=(((132, 120, 102), .30), ((112, 111, 108), .16)), grain='quarry_wall', high=(.20, .40), long=(.28, .78), gap=.011, deep=.015, proud=.012, tilt=.008, rough=.0045, corner=.034, crooked=.011, split=.05, chips=.6, vary=.75, moss=.10, stain=.5, belly=.008, seed=13)); keep(o, 'rubble', c, h, sh_, m, (.185, .163, .137), .8, 'stone')
 
 
 def flags(o):

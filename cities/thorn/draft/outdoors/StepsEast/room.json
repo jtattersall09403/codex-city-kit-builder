@@ -71,28 +71,12 @@
  "lights": [],
  "reserves": [
   {
-   "role": "stand",
-   "id": "back-bench-1-spot",
-   "position": [
-    1.803,
-    0.08,
-    -0.007,
-    0.7068
-   ],
-   "extent": [
-    1.55,
-    0.78,
-    1.1
-   ],
-   "built": false
-  },
-  {
    "role": "top",
    "id": "rugs-1",
    "position": [
-    -2.691,
-    -3.056,
-    0.018,
+    -1.832,
+    -2.586,
+    0.019,
     0.5007
    ],
    "extent": [

@@ -24,6 +24,16 @@
    "owner": "the salt traders",
    "amount": "some",
    "why": "shown on the steps outside the door"
+  },
+  {
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tall-jar-1-spot"
+   },
+   "user": "the salt traders",
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -32,6 +42,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

@@ -143,14 +143,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the stone market",
-   "why": "water or oil, by the wall",
-   "pose": [
-    9.823,
-    9.255,
-    0.0,
-    3.5416
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   },
   {
    "id": "firewood-1",
@@ -160,14 +153,7 @@
     "fills": "firewood-1-spot"
    },
    "user": "the stone market",
-   "why": "fuel for tonight",
-   "pose": [
-    2.85,
-    -12.209,
-    0.0,
-    3.1416
-   ],
-   "form": "ware:SplitLogs"
+   "why": "fuel for tonight"
   }
  ],
  "left_free": [
@@ -176,6 +162,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }
