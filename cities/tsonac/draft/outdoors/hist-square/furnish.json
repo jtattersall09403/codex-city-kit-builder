@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b0b9dc8ea0673c31d",
+ "from": "de65b321007d2fd2b7daa9ad87aba52f",
  "space": "hist-square",
  "faults": 0,
  "in_refs": [
@@ -358,7 +358,7 @@
   },
   {
    "id": "hall-jar-2",
-   "piece": "tall jar",
+   "piece": "woven urn",
    "role": "store",
    "put": {
     "against": "TreeMindersHall 1",
@@ -369,12 +369,52 @@
    "owner": "the tree-minders",
    "why": "sap for the hall",
    "pose": [
-    -1.828,
-    -12.877,
+    -2.011,
+    -12.765,
     -0.0,
     3.1416
    ],
-   "form": "ware:OilJar"
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "smith-stone",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "at": "smith-blocks",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.5
+   },
+   "owner": "the smith",
+   "why": "kindling is split here",
+   "pose": [
+    5.502,
+    21.253,
+    -0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "charm-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "charm-basket",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the charm seller",
+   "why": "feathers and cord",
+   "pose": [
+    5.144,
+    -11.856,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [

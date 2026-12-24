@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5bc6aa2c39f517eba5",
+ "from": "de65b321007d2fd2c3e80418087aaa86",
  "space": "hearth-court",
  "faults": 0,
  "in_refs": [
@@ -152,7 +152,7 @@
   },
   {
    "id": "meesh-jar",
-   "piece": "tall jar",
+   "piece": "woven urn",
    "role": "store",
    "put": {
     "against": "GamMeeshHouse 1"
@@ -161,11 +161,11 @@
    "why": "the smith's household water",
    "pose": [
     7.311,
-    3.838,
+    3.728,
     -0.0,
     0.0
    ],
-   "form": "ware:OilJar"
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
   },
   {
    "id": "meesh-herbs",
@@ -185,6 +185,86 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "hearth-block",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "at": "hearth-wood",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the smith",
+   "why": "wood is split for every house here",
+   "pose": [
+    9.119,
+    -0.395,
+    -0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "blade-shields",
+   "piece": "shield stand",
+   "role": "store",
+   "put": {
+    "at": "blade-chest",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the blade seller",
+   "why": "to show what the edges are for",
+   "pose": [
+    -8.776,
+    -1.81,
+    -0.0,
+    3.1416
+   ],
+   "form": "Valenwood.esp:22751F"
+  },
+  {
+   "id": "east-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "east-basket",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the household",
+   "why": "roots",
+   "pose": [
+    -8.684,
+    1.964,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "hearth-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "hearth-cart",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the smith",
+   "why": "to lash the load",
+   "pose": [
+    3.869,
+    -0.91,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:RopeCoil"
   }
  ],
  "left_free": [

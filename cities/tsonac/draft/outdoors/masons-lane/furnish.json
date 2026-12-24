@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b49e9d7f824cd836b",
+ "from": "de65b321007d2fd25576356112a39cae",
  "space": "masons-lane",
  "faults": 0,
  "in_refs": [
@@ -49,6 +49,86 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardBankerCap"
+  },
+  {
+   "id": "lane-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "lane-slabs",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "mason family A",
+   "why": "tools, carried home each night",
+   "pose": [
+    -1.303,
+    5.443,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "lane-urn",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "at": "lane-bench",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.3
+   },
+   "owner": "mason family B",
+   "why": "water to keep the dust down",
+   "pose": [
+    1.373,
+    5.509,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "lane-stone",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "at": "lane-slabs",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "mason family A",
+   "why": "both families use it and argue over it",
+   "pose": [
+    -1.303,
+    2.632,
+    -0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "lane-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "lane-bench",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "mason family B",
+   "why": "sand for polishing",
+   "pose": [
+    1.373,
+    2.706,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [

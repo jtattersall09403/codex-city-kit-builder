@@ -13,7 +13,10 @@
   {"id": "fount-basket", "piece": "lidded basket", "role": "store", "put": {"at": "fount-wash", "side": "front", "slide": -0.9, "gap": 1.0}, "owner": "the elders' households", "why": "clean cloth"},
   {"id": "fount-seat-1", "piece": "stone seat", "role": "seat", "put": {"fills": "fount-seat-1-spot"}, "why": "people stay to talk"},
   {"id": "fount-seat-2", "piece": "stone seat, ochre", "role": "seat", "put": {"fills": "fount-seat-2-spot"}, "why": "people stay to talk"},
-  {"id": "fount-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "fount-herbs-spot"}, "owner": "the elders' households", "why": "watered from the spill"}
+  {"id": "fount-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "fount-herbs-spot"}, "owner": "the elders' households", "why": "watered from the spill"},
+  {"id": "fount-deep", "piece": "deep basket", "role": "store", "put": {"at": "fount-wash", "side": "right", "slide": -0.8, "gap": 0.1}, "owner": "someone washing", "why": "the wet things"},
+  {"id": "fount-murk", "piece": "murk jar", "role": "store", "put": {"at": "fount-wash", "side": "right", "slide": 0.8, "gap": 0.1}, "owner": "the cook row", "why": "left to fill"},
+  {"id": "fount-cloth", "piece": "cloth rack", "role": "store", "put": {"at": "fount-dry", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the cook row", "why": "dyed lengths, rinsed here"}
  ],
  "people": [
   {"who": "someone washing", "at": "fount-wash", "side": "front", "does": "scrubbing cloth", "when": "day"}

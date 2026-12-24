@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b26cb6056adf38d4e",
+ "from": "de65b321007d2fd2b5a38f5ec30114ad",
  "space": "quay",
  "faults": 0,
  "in_refs": [
@@ -139,7 +139,7 @@
   },
   {
    "id": "root-jar",
-   "piece": "tall jar",
+   "piece": "painted urn",
    "role": "store",
    "put": {
     "against": "w",
@@ -153,12 +153,12 @@
    ],
    "why": "the caller wets the mud from it",
    "pose": [
-    -9.773,
-    12.289,
+    -9.663,
+    12.242,
     0.0,
     1.5708
    ],
-   "form": "ware:OilJar"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "root-basket",
@@ -178,7 +178,7 @@
    "why": "what the worm is fed",
    "pose": [
     -9.819,
-    11.701,
+    11.546,
     0.0,
     1.5708
    ],
@@ -292,7 +292,7 @@
   },
   {
    "id": "fish-basket",
-   "piece": "wide basket",
+   "piece": "fish basket",
    "role": "store",
    "put": {
     "at": "fish-ledge",
@@ -303,11 +303,11 @@
    "why": "the catch",
    "pose": [
     3.16,
-    -13.296,
+    -13.514,
     0.0,
     1.5708
    ],
-   "form": "King of the Murkmire.esp:08EADD"
+   "form": "King of the Murkmire.esp:08EADB"
   },
   {
    "id": "pass-shade",
@@ -403,7 +403,7 @@
   },
   {
    "id": "sort-crate-2",
-   "piece": "crate",
+   "piece": "net basket",
    "role": "store",
    "put": {
     "at": "sort-crate-1",
@@ -413,16 +413,16 @@
    "owner": "the raft-master",
    "why": "off the last raft and not yet claimed",
    "pose": [
-    5.689,
+    5.641,
     10.0,
     0.0,
     0.0
    ],
-   "form": "ware:OpenCrate"
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
   },
   {
    "id": "sort-basket",
-   "piece": "lidded basket",
+   "piece": "tied sack",
    "role": "store",
    "put": {
     "at": "sort-crate-2",
@@ -432,12 +432,12 @@
    "owner": "a passenger",
    "why": "someone's charms, tied shut",
    "pose": [
-    5.689,
-    9.43,
+    5.641,
+    9.403,
     0.0,
     0.0
    ],
-   "form": "King of the Murkmire.esp:08EADC"
+   "form": "ware:TiedSack"
   },
   {
    "id": "sort-jar",
@@ -457,6 +457,126 @@
     0.0
    ],
    "form": "ware:OilJar"
+  },
+  {
+   "id": "raft-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "raft-crate-1",
+    "side": "front",
+    "slide": 0.5,
+    "gap": 0.06
+   },
+   "owner": "the raft-master",
+   "why": "a spare mooring line",
+   "pose": [
+    0.011,
+    -4.136,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "raft-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "raft-barrel",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the raft-master",
+   "why": "meal going up to the market",
+   "pose": [
+    1.441,
+    -4.553,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "fish-net-1",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "fish-basket",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fishers",
+   "why": "cast nets, folded wet",
+   "pose": [
+    3.16,
+    -14.316,
+    0.0,
+    1.5708
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "fish-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "fish-basket",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the fishers",
+   "why": "a net line",
+   "pose": [
+    3.848,
+    -13.514,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "sap-coil",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "sap-ledge",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "the sap seller",
+   "why": "stoppers and wax",
+   "pose": [
+    -2.002,
+    -4.65,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "sort-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "sort-crate-1",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the raft-master",
+   "why": "salt for the cook row",
+   "pose": [
+    4.96,
+    10.541,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [

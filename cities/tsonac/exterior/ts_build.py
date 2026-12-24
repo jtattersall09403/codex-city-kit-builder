@@ -1522,6 +1522,9 @@ def hide(m, o, d, n, w, h, skin=True):
     k, flip = r.choice((0, .5)), r.random() < .5
     t = np.array((1.30, 1.22, 1.10)) * r.uniform(.86, 1.12)
     side, lean, swing, ph = r.choice((-1, 1)), r.uniform(-.05, .05), r.uniform(-.06, .06), r.uniform(0, 6.28)
+    if skin:                                             # fresh, smoked, half cured or dark: no two on a line alike, nor of one size
+        q = int(ph * 1e3); t = t * ((1., 1., 1.), (.66, .56, .48), (.92, .80, .62), (.48, .40, .35), (.80, .72, .68))[q % 5]
+        w, h = w * (.80, .94, 1.08)[q // 5 % 3], h * (.86, 1., 1.08)[q // 15 % 3]
     def at(u, v):            # u across from -1 to 1, v down from 0 to 1
         hung = 1 - .10 * v * u * u                                   # the flanks draw in below the pegs
         z = .05 - h * v - .07 * (1 - u * u) * (1 - v) ** 2           # the back sags between its two pegs
@@ -1538,7 +1541,7 @@ def hide(m, o, d, n, w, h, skin=True):
             uv = [(k + .5 * ((1 - b / nu) if flip else b / nu), a / nv) for a, b in I]
             q = q if (q @ f).sum() > 0 else -q
             if skin:
-                m.poly('hide', p, uv, q, np.array([t] * 4))
+                m.poly('hide', p, uv, q, np.array([t * (1.06 - .20 * abs(2 * b / nu - 1) ** 2 - .10 * (a / nv) ** 2) for a, b in I]))
             else:
                 uv = [(b / nu * w / 1.5, k * .667 + .01 + .31 * a / nv) for a, b in I]
                 m.poly('cloth', p, uv, q, np.array([t] * 4))
@@ -1557,6 +1560,9 @@ def hide_frame(city, name, a, b, z, seed=0):
             K.timber(m, p + n * s * .85, p - n * s * .10 + Z * (H + .25), .13)
         K.timber(m, p + n * .5 + Z * 1.1, p - n * .5 + Z * 1.1, .09)
         tie(m, p + Z * (H + .02), .30, .17, np.stack((n, -d, Z), 1), 5, .018)
+        if not city.lod:
+            for s in (-1, 1):               # each leg stands in a worked stone, so it does not walk
+                K.socket(m, p + n * s * .81, np.stack((d, n, Z), 1), .34, .20, .15)
         m.hit(p + Z * 1.3, (.3, 1.5, 2.6), axes=np.stack((d, n, Z), 1))
     L = np.linalg.norm(b - a)
     k = max(4, round(L / 1.0))

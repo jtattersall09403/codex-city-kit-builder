@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b7988f68acd163700",
+ "from": "de65b321007d2fd2c46121b44ec71770",
  "space": "market-north",
  "faults": 0,
  "in_refs": [
@@ -125,7 +125,7 @@
   },
   {
    "id": "fish-basket",
-   "piece": "wide basket",
+   "piece": "fish basket",
    "role": "store",
    "put": {
     "at": "counter-fish",
@@ -136,12 +136,12 @@
    "owner": "the fish seller",
    "why": "eels, still wet",
    "pose": [
-    2.849,
-    3.274,
+    2.653,
+    3.444,
     0.0,
     6.2832
    ],
-   "form": "King of the Murkmire.esp:08EADD"
+   "form": "King of the Murkmire.esp:08EADB"
   },
   {
    "id": "noon-seat-1",
@@ -238,6 +238,108 @@
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "fish-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "fish-barrel",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fish seller",
+   "why": "the morning net, still wet",
+   "pose": [
+    3.647,
+    3.372,
+    0.0,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "fish-hang",
+   "piece": "hanging fish",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fish",
+    "where": [
+     0.2,
+     0.4
+    ]
+   },
+   "owner": "the fish seller",
+   "why": "the best of the catch where people see it",
+   "pose": [
+    1.169,
+    2.591,
+    1.369,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "fish-scales",
+   "piece": "hanging scales",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fish",
+    "where": [
+     0.75,
+     0.4
+    ]
+   },
+   "owner": "the fish seller",
+   "why": "fish is sold by weight",
+   "pose": [
+    2.84,
+    2.565,
+    1.498,
+    0.0
+   ],
+   "form": "ware:HungScales"
+  },
+  {
+   "id": "fruit-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "fruit-basket",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fruit seller",
+   "why": "fruit not yet set out",
+   "pose": [
+    0.46,
+    1.93,
+    0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "fruit-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "fruit-basket",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fruit seller",
+   "why": "nuts",
+   "pose": [
+    -0.081,
+    2.462,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [

@@ -17,7 +17,10 @@
   {"id": "back-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "back-seat-spot"}, "why": "the mat weaver's place, in the morning sun"},
   {"id": "back-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "back-herbs-spot"}, "owner": "the dream lodgings", "why": "the lodgers' pot herbs"},
   {"id": "back-wash", "piece": "wash stone", "role": "station", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "owner": "the carvers' kin", "why": "the carvers' kin wash here"},
-  {"id": "back-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "along": 0.5, "in": "zone:A"}, "owner": "the carvers' kin", "why": "their washing"}
+  {"id": "back-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "along": 0.5, "in": "zone:A"}, "owner": "the carvers' kin", "why": "their washing"},
+  {"id": "back-coil", "piece": "rope coil", "role": "store", "put": {"at": "back-scaffold", "side": "right", "slide": 0.8, "gap": 0.1}, "owner": "the masons", "why": "the hoist rope"},
+  {"id": "back-deep", "piece": "deep basket", "role": "store", "put": {"at": "back-offcuts", "side": "right", "slide": 0, "gap": 0.1}, "owner": "the masons", "why": "chips for the paths"},
+  {"id": "back-urn", "piece": "painted urn", "role": "store", "put": {"at": "back-wash", "side": "left", "slide": 0, "gap": 0.12}, "owner": "the carvers' kin", "why": "rinse water"}
  ],
  "people": [
   {"who": "a mason", "at": "back-slabs", "side": "front", "does": "looking over the carving", "when": "day"},

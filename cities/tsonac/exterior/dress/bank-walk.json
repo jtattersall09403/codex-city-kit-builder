@@ -5,11 +5,14 @@
  ],
  "things": [
   {"id": "bank-crate", "piece": "crate", "role": "store", "put": {"against": "ApothecaryStores 1", "along": "left"}, "owner": "the sap-seller", "why": "jars packed for the raft"},
-  {"id": "bank-jar", "piece": "wide jar", "role": "store", "put": {"beside": "bank-crate", "to": "right", "gap": 0.1, "against": "ApothecaryStores 1"}, "owner": "the sap-seller", "why": "sap, settling"},
+  {"id": "bank-jar", "piece": "painted urn", "role": "store", "put": {"beside": "bank-crate", "to": "right", "gap": 0.1, "against": "ApothecaryStores 1"}, "owner": "the sap-seller", "why": "sap, settling"},
   {"id": "bank-reeds", "piece": "reed sheaves", "role": "store", "put": {"fills": "bank-reeds-spot"}, "owner": "the fishers", "why": "cut below the bank and left to dry"},
   {"id": "bank-mats", "piece": "rolled mats", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.8}, "owner": "the fishers", "why": "for the rafts"},
   {"id": "bank-herbs", "piece": "herb trough", "role": "store", "put": {"fills": "bank-herbs-spot"}, "owner": "the sap-seller", "why": "the sap-seller's own plants"},
-  {"id": "bank-dry", "piece": "drying rack", "role": "store", "put": {"fills": "bank-dry-spot"}, "owner": "the fishers", "why": "fishers' clothes"}
+  {"id": "bank-dry", "piece": "drying rack", "role": "store", "put": {"fills": "bank-dry-spot"}, "owner": "the fishers", "why": "fishers' clothes"},
+  {"id": "bank-net", "piece": "net basket", "role": "store", "put": {"at": "bank-crate", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the fishers", "why": "nets to be mended"},
+  {"id": "bank-coil", "piece": "rope coil", "role": "store", "put": {"at": "bank-crate", "side": "front", "slide": 0, "gap": 0.06}, "owner": "the fishers", "why": "a mended line"},
+  {"id": "bank-fish", "piece": "fish basket", "role": "store", "put": {"at": "bank-jar", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the fishers", "why": "the evening catch"}
  ],
  "people": [
   {"who": "a fisher", "at": "bank-reeds", "side": "front", "does": "binding reed", "when": "day"}

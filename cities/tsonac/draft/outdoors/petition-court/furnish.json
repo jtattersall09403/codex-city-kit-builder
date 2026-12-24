@@ -1,11 +1,12 @@
 {
- "from": "49752f03f7d60c5b8d2d2b3ebcd35d36",
+ "from": "de65b321007d2fd23568902971793dfd",
  "space": "petition-court",
  "faults": 0,
  "in_refs": [
   "wait-seat-1",
   "wait-seat-2",
-  "wait-table"
+  "wait-table",
+  "wait-herbs"
  ],
  "things": [
   {
@@ -76,7 +77,7 @@
   },
   {
    "id": "wait-jar",
-   "piece": "tall jar",
+   "piece": "woven urn",
    "role": "store",
    "put": {
     "against": "ElderEast 2",
@@ -85,12 +86,71 @@
    "owner": "the council",
    "why": "drinking water",
    "pose": [
-    2.357,
-    -3.537,
+    2.246,
+    -3.427,
     -0.0,
     4.7124
    ],
-   "form": "ware:OilJar"
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "wait-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "wait-seat-1",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "a petitioner",
+   "why": "brought from home for a long wait",
+   "pose": [
+    -1.966,
+    2.79,
+    -0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "wait-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "owner": "the elders",
+   "why": "something to look at",
+   "pose": [
+    -0.007,
+    3.809,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "wait-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "wait-seat-2",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "a petitioner",
+   "why": "a gift of meal for the elders",
+   "pose": [
+    0.856,
+    2.79,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [

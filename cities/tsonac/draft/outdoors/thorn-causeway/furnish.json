@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b4863c7d2f2a0adef",
+ "from": "de65b321007d2fd25cef9af2afb31aa8",
  "space": "thorn-causeway",
  "faults": 0,
  "in_refs": [
@@ -68,6 +68,66 @@
     1.5708
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardBlockPile"
+  },
+  {
+   "id": "thorn-rack",
+   "piece": "shield stand",
+   "role": "store",
+   "put": {
+    "at": "thorn-blocks",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "shields the watch takes up at the gate",
+   "pose": [
+    -1.517,
+    0.752,
+    0.0,
+    1.5708
+   ],
+   "form": "Valenwood.esp:22751F"
+  },
+  {
+   "id": "thorn-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "thorn-jar",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "what was taken off a smuggler",
+   "pose": [
+    2.215,
+    -0.874,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "thorn-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "thorn-blocks",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "to haul out a cart",
+   "pose": [
+    -2.623,
+    -0.373,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
   }
  ],
  "left_free": [

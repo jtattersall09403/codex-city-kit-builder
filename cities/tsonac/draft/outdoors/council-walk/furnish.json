@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5bb47cecadb4a7b2b8",
+ "from": "de65b321007d2fd2f66b1b2e6f0d2290",
  "space": "council-walk",
  "faults": 0,
  "in_refs": [
@@ -120,6 +120,67 @@
     0.0
    ],
    "form": "ware:StoreJar"
+  },
+  {
+   "id": "walk-chime",
+   "piece": "wind chimes",
+   "role": "dressing",
+   "put": {
+    "over": "walk-ledge",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "owner": "the council",
+   "why": "it is rung for each petitioner",
+   "pose": [
+    3.078,
+    2.249,
+    1.803,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:198D13"
+  },
+  {
+   "id": "walk-urn",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "at": "walk-offering",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the council",
+   "why": "what is given is kept in it till night",
+   "pose": [
+    -0.556,
+    -2.096,
+    -0.0,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "walk-basket",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "at": "walk-herbs-2",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the elders",
+   "why": "cuttings",
+   "pose": [
+    3.454,
+    -2.321,
+    -0.0,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
   }
  ],
  "left_free": [

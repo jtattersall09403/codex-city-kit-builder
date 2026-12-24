@@ -1,31 +1,32 @@
 # Tsonac exterior: work log
 
-Per cent is against the 90 level: reads right to a stranger, walkable, lit, furnished, inside the budgets. Marks for looks are judged from pictures, not in the game. A mark counts only when a reader with no brief gave it from one picture against a finished street in a released game, or a check measured it; marks by the builder are named as such. Lowest rows are worked first; a row at 90 is left alone.
+Per cent is against the 90 level: reads right to a stranger, walkable, lit, furnished, inside the budgets. Marks for looks are judged from pictures, not in the game. A mark counts only when a reader with no brief gave it from one picture against a finished street in a released game, or a check measured it; marks by the builder are named as such. From 24 December the bar for a space is the lead’s own sitting: level with Skyrim’s rooms marked by the same reader at the same time. The reader marks here come from other sittings, so they show which row to work on first and nothing more. Lowest rows are worked first; a row at 90 is left alone.
 
-**6 at 90 or over, 24 under, 43 at 90 by the builder’s own mark only.** Furthest behind: breakers’ court (74); west way (77); Thorn causeway (78).
+**6 at 90 or over, 25 under, 42 at 90 by the builder’s own mark only.** Furthest behind: temple back (66); bank walk (68); fountain court (70).
 
 | Kind | Item | % | Whose mark | Missing | Commit |
 |---|---|---|---|---|---|
-| space | breakers’ court | 74 | reader | vines, parapet piers run together, frieze cut off at the wall end, blank stair cheeks | 4b0f54d |
-| space | west way | 77 | reader | the hill street: low vine wall, torn-looking joints on the right wall, a slab over nothing | 4b0f54d |
-| space | Thorn causeway | 78 | reader | hide rack stands in the main view, vine stands clear of the wall, an empty bed | 4b0f54d |
-| space | roof walk | 78 | reader | a vine hangs in open air, no kerb at the parapet opening, piers crammed together | 4b0f54d |
-| space | bank walk | 82 | own | open and quiet at the water end; not yet judged by a stranger | 4b0f54d |
+| space | temple back | 66 | reader | my view looked at the river wood, not the court; new view taken | b1d5f6f |
+| space | bank walk | 68 | reader | my view was filled by a near wall; new view taken | b1d5f6f |
+| space | fountain court | 70 | reader | my view looked at the forest, not the court; new view taken | b1d5f6f |
+| space | Thorn causeway | 72 | reader | empty in the middle: carts and people come from the game | b1d5f6f |
+| space | quay | 72 | reader | the worm’s mud ring reads as water without water | b1d5f6f |
+| space | dream court | 74 | reader | my view stood behind a tree; shade deep | b1d5f6f |
+| space | roof walk | 74 | reader | cloth stiff, one parapet stone plain | b1d5f6f |
+| space | market | 77 | reader | stalls too alike | b1d5f6f |
+| space | breakers’ court | 78 | reader | third mark not taken; stairs regular | b1d5f6f |
+| space | hearth court | 78 | reader | cloth stiff | b1d5f6f |
+| space | Hist Square | 79 | reader | paving repeats | b1d5f6f |
+| space | masons’ lane | 80 | reader | stair flight very even; window glow casts no light on the stone beside it | b1d5f6f |
 | space | cargo court | 82 | own | not yet judged by a stranger | 4b0f54d |
 | space | cart pass | 82 | own | upper parapet run is plain; not yet judged by a stranger | 4b0f54d |
 | space | council walk | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | dream court | 82 | own | deep in shade for most of the day; not yet judged by a stranger | 4b0f54d |
-| space | fountain court | 82 | own | its block wall is plain; not yet judged by a stranger | 4b0f54d |
 | space | market north | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | masons’ lane | 82 | own | not yet judged by a stranger | 4b0f54d |
 | space | petition court | 82 | own | the temple’s long wall behind it is dark and plain; not yet judged by a stranger | 4b0f54d |
-| space | quay | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | temple back | 82 | own | planting is a stand-in and hides the wall; not yet judged by a stranger | 4b0f54d |
-| space | market | 84 | reader | hides all one shape, an empty bracket on the corner column | 4b0f54d |
+| space | west way | 82 | reader | low walls clutter the front; a bare block near the eye | b1d5f6f |
+| kit part | hanging vines | 84 | reader | flower heads repeat; no longer strips, now laid by lite/climber.py | b1d5f6f |
 | made piece | wash stone | 86 | own | the ribs of the bed read as boards from some sides | 0d72a3c |
-| space | Hist Square | 86 | own | new door front and guardians not yet judged again; plain stair cheeks | 4b0f54d |
 | made piece | goods steps | 87 | own | plain boards under the cloth, no pegs or wear | 0d72a3c |
-| space | hearth court | 87 | reader | paint plates on planters leave a slot at the corner; square-edged vine by the stair | 4b0f54d |
 | fixed thing | rootworm ring | 88 | own | mud a little mossy | 4b0f54d |
 | kit part | guardian statues | 88 | own | back of the neck is plain; my mark, before the next stranger looks | this push |
 | made piece | cook stone | 88 | own | a black gap shows behind the pot holes | 4b0f54d |
@@ -37,7 +38,6 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | fixed thing | raft and moorings | 90 | own | nothing | 4b0f54d |
 | fixed thing | stall frames | 90 | own | nothing | 4b0f54d |
 | kit part | friezes and carving | 90 | own | nothing | 4b0f54d |
-| kit part | hanging vines | 90 | own | my mark, before the next stranger looks | this push |
 | kit part | house walls and corners | 90 | own | nothing | 4b0f54d |
 | kit part | parapet ends and corners | 90 | own | my mark, before the next stranger looks | this push |
 | kit part | paving | 90 | own | nothing | 4b0f54d |

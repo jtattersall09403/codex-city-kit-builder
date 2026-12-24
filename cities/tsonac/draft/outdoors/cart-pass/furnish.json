@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b9eddaa5d280df64a",
+ "from": "de65b321007d2fd276a4f66220bf614b",
  "space": "cart-pass",
  "faults": 0,
  "in_refs": [
@@ -189,6 +189,86 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardRolledMats"
+  },
+  {
+   "id": "pass-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "pass-crate-1",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the wheelwright",
+   "why": "pitch, in lumps",
+   "pose": [
+    -11.872,
+    0.231,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "pass-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "pass-barrel",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the wheelwright",
+   "why": "lashing for rims",
+   "pose": [
+    -11.751,
+    2.386,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "pass-block",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "at": "pass-timber",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.45
+   },
+   "owner": "the wheelwright",
+   "why": "spokes are roughed out here",
+   "pose": [
+    -6.804,
+    -2.84,
+    -0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "pass-frame",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "at": "pass-cart-2",
+    "side": "right",
+    "slide": -0.8,
+    "gap": 0.1
+   },
+   "owner": "the hunters",
+   "why": "a hide pegged out to dry",
+   "pose": [
+    11.46,
+    3.097,
+    -0.0,
+    0.0
+   ],
+   "form": "Black Marsh.esm:1DE970"
   }
  ],
  "left_free": [

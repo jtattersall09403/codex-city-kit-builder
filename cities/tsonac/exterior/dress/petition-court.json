@@ -6,7 +6,10 @@
   {"id": "wait-seat-2", "piece": "stone seat, ochre", "role": "seat", "put": {"at": "wait-table", "side": "right", "gap": 0.05}, "why": "people wait here for hours"},
   {"id": "wait-table", "piece": "low stone table", "role": "table", "put": {"fills": "waiting"}, "why": "to set a paper or a child's toy on"},
   {"id": "wait-goods", "role": "goods", "put": {"on": "wait-table"}, "goods": "papers", "owner": "free", "amount": "few", "items": ["King of the Murkmire.esp:19DFC9"], "why": "a petition and a doll"},
-  {"id": "wait-jar", "piece": "tall jar", "role": "store", "put": {"against": "ElderEast 2", "along": 0.8}, "owner": "the council", "why": "drinking water"}
+  {"id": "wait-jar", "piece": "woven urn", "role": "store", "put": {"against": "ElderEast 2", "along": 0.8}, "owner": "the council", "why": "drinking water"},
+  {"id": "wait-basket", "piece": "lidded basket", "role": "store", "put": {"at": "wait-seat-1", "side": "back", "slide": 0, "gap": 0.1}, "owner": "a petitioner", "why": "brought from home for a long wait"},
+  {"id": "wait-herbs", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.5}, "owner": "the elders", "why": "something to look at"},
+  {"id": "wait-sack", "piece": "tied sack", "role": "store", "put": {"at": "wait-seat-2", "side": "back", "slide": 0, "gap": 0.1}, "owner": "a petitioner", "why": "a gift of meal for the elders"}
  ],
  "people": [
   {"who": "a petitioner", "at": "wait-seat-1", "side": "front", "does": "waiting", "when": "day"}

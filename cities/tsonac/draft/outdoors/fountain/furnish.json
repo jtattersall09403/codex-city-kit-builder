@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5bd0705733566db057",
+ "from": "de65b321007d2fd29441d7a503c96b7a",
  "space": "fountain",
  "faults": 0,
  "in_refs": [
@@ -8,7 +8,8 @@
   "fount-ledge",
   "fount-seat-1",
   "fount-seat-2",
-  "fount-herbs"
+  "fount-herbs",
+  "fount-cloth"
  ],
  "things": [
   {
@@ -182,6 +183,66 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "fount-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "fount-wash",
+    "side": "right",
+    "slide": -0.8,
+    "gap": 0.1
+   },
+   "owner": "someone washing",
+   "why": "the wet things",
+   "pose": [
+    -1.797,
+    2.901,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "fount-murk",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "fount-wash",
+    "side": "right",
+    "slide": 0.8,
+    "gap": 0.1
+   },
+   "owner": "the cook row",
+   "why": "left to fill",
+   "pose": [
+    -1.883,
+    2.34,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "fount-cloth",
+   "piece": "cloth rack",
+   "role": "store",
+   "put": {
+    "at": "fount-dry",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the cook row",
+   "why": "dyed lengths, rinsed here",
+   "pose": [
+    -3.86,
+    -1.182,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardClothRack"
   }
  ],
  "left_free": [

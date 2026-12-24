@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5bf2cbef6b8379b648",
+ "from": "de65b321007d2fd281952da7b5067ead",
  "space": "temple-back",
  "faults": 0,
  "in_refs": [
@@ -191,6 +191,66 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "back-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "back-scaffold",
+    "side": "right",
+    "slide": 0.8,
+    "gap": 0.1
+   },
+   "owner": "the masons",
+   "why": "the hoist rope",
+   "pose": [
+    7.179,
+    -15.637,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "back-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "back-offcuts",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "the masons",
+   "why": "chips for the paths",
+   "pose": [
+    -5.915,
+    -14.82,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "back-urn",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "at": "back-wash",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.12
+   },
+   "owner": "the carvers' kin",
+   "why": "rinse water",
+   "pose": [
+    8.44,
+    -18.103,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
   }
  ],
  "left_free": [

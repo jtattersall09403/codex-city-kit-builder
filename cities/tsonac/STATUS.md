@@ -13,6 +13,8 @@
 - Roofs in use: reed shades, rain cisterns, drying lines, beds and painted edges, a different set on each.
 - 30 doorways with 31 leaves. Each leaf was designed with its building.
 - Collision of boxes and convex solids. The walk test reaches every street, stair and door, and the summit.
+- Growth on 82 walls and seven climbers rooted in beds: Tsonac's own lance leaf and sky-blue flower, laid with `kits/core/lite/climber.py` where people in the streets can see them. Each is part of its wall's own model.
+- `draft/plants.json`: 466 rows, one for every plant that grows from earth in the city's pots, troughs and beds. `plants.py check` finds no fault.
 - Models, textures, far cuts, ground patch and draft records, made in about half a minute.
 
 ## Measured
@@ -23,13 +25,13 @@ Nothing has been loaded in the game.
 
 ## Remains
 
-- Pictures are still compared with the studies view by view. Faults seen are written under each picture in `progress/gallery/captions.jsonl`.
-- Stand-ins in the pictures, for the intake to place: the Hist, the trees, planting and water.
+- Looks: readers with no brief have marked the spaces between the mid 60s and the mid 80s of 100, against 90 asked for. Each space's mark and faults are in `progress/WORKLOG.md`.
+- Stand-ins in the pictures, for the intake to place: the Hist, the trees, the plants in pots and beds, and the water.
 
 ## Not possible here, without the game's files
 
 - Choosing the ground textures. `draft/ground-intent.json` says in words what each stroke should be.
-- Placing the held Hist, trees, plants, signs, fires, smoke and water. Each has its place in `draft/reservations.json`.
+- Placing the held Hist, trees, plants, signs, fires, smoke and water. Plants are rows in `draft/plants.json`; the rest have their places in `draft/reservations.json`.
 - Placing the held furniture and loose goods of `draft/outdoors/`.
 - Seeing frame time, light and the far cuts in the game.
 - Fitting to the pinned province ground. The city stands on the trial ground in `terrain/`, which was rebuilt outside the province build.

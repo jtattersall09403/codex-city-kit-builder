@@ -11,8 +11,12 @@
   {"id": "hearth-wood", "piece": "firewood", "role": "store", "put": {"at": "hearth-timber", "side": "left", "gap": 0.2, "faces": "same"}, "owner": "the smith", "why": "split for the forge"},
   {"id": "hearth-timber", "piece": "timber stack", "role": "store", "put": {"fills": "hearth-timber-spot"}, "owner": "the smith", "why": "hafts and beams, seasoning"},
   {"id": "east-basket", "piece": "wide basket", "role": "store", "put": {"against": "MasonEast 1"}, "owner": "mason family B", "why": "a household's roots"},
-  {"id": "meesh-jar", "piece": "tall jar", "role": "store", "put": {"against": "GamMeeshHouse 1"}, "owner": "the smith", "why": "the smith's household water"},
-  {"id": "meesh-herbs", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.97}, "owner": "the smith", "why": "grown by the smith's household"}
+  {"id": "meesh-jar", "piece": "woven urn", "role": "store", "put": {"against": "GamMeeshHouse 1"}, "owner": "the smith", "why": "the smith's household water"},
+  {"id": "meesh-herbs", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.97}, "owner": "the smith", "why": "grown by the smith's household"},
+  {"id": "hearth-block", "piece": "chopping block", "role": "station", "put": {"at": "hearth-wood", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the smith", "why": "wood is split for every house here"},
+  {"id": "blade-shields", "piece": "shield stand", "role": "store", "put": {"at": "blade-chest", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the blade seller", "why": "to show what the edges are for"},
+  {"id": "east-sack", "piece": "tied sack", "role": "store", "put": {"at": "east-basket", "side": "right", "slide": 0, "gap": 0.06}, "owner": "the household", "why": "roots"},
+  {"id": "hearth-coil", "piece": "rope coil", "role": "store", "put": {"at": "hearth-cart", "side": "back", "slide": 0, "gap": 0.08}, "owner": "the smith", "why": "to lash the load"}
  ],
  "people": [
   {"who": "the smith's helper", "at": "counter-blades", "side": "back", "does": "selling", "when": "day"}

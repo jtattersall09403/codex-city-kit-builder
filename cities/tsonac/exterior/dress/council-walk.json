@@ -7,7 +7,10 @@
   {"id": "walk-offering", "piece": "offering stone", "role": "table", "put": {"against": "s", "in": "zone:A", "along": 0.82}, "why": "petitioners leave something before they climb"},
   {"id": "walk-gifts", "role": "goods", "put": {"on": "walk-offering"}, "goods": "offerings", "owner": "the council", "amount": "few", "items": ["King of the Murkmire.esp:0B7A9B", "Skyrim.esm:0B9BCC"], "why": "a cup and a shell"},
   {"id": "walk-ledge", "piece": "jar ledge", "role": "store", "put": {"at": "built bench 1", "side": "left", "gap": 0.25, "faces": "same"}, "owner": "the council", "why": "water for people who wait"},
-  {"id": "walk-jar", "piece": "wide jar", "role": "store", "put": {"on": "walk-ledge", "where": [0.3, 0.5]}, "owner": "the council", "why": "drinking water"}
+  {"id": "walk-jar", "piece": "wide jar", "role": "store", "put": {"on": "walk-ledge", "where": [0.3, 0.5]}, "owner": "the council", "why": "drinking water"},
+  {"id": "walk-chime", "piece": "wind chimes", "role": "dressing", "put": {"over": "walk-ledge", "where": [0.5, 0.5]}, "owner": "the council", "why": "it is rung for each petitioner"},
+  {"id": "walk-urn", "piece": "woven urn", "role": "store", "put": {"at": "walk-offering", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the council", "why": "what is given is kept in it till night"},
+  {"id": "walk-basket", "piece": "wicker basket", "role": "store", "put": {"at": "walk-herbs-2", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the elders", "why": "cuttings"}
  ],
  "people": [
   {"who": "a petitioner", "at": "built bench 1", "side": "front", "does": "waiting", "when": "day"}

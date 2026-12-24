@@ -5,12 +5,14 @@
  ],
  "things": [
   {"id": "labour-pallet", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bedroll"}, "user": "the debtor", "must": true, "serves": ["owing-work"], "why": "for whoever is working a debt off"},
-  {"id": "labour-jar", "piece": "wide jar", "role": "store", "put": {"against": "s", "along": 0.36, "in": "zone:A"}, "owner": "the debtor", "serves": ["owing-work"], "why": "the debtor's water"},
+  {"id": "labour-jar", "piece": "murk jar", "role": "store", "put": {"against": "s", "along": 0.36, "in": "zone:A"}, "owner": "the debtor", "serves": ["owing-work"], "why": "the debtor's water"},
   {"id": "break-offcuts", "piece": "offcuts", "role": "store", "put": {"fills": "break-offcuts-spot"}, "owner": "the quarry crews", "serves": ["owing-work"], "why": "what has been broken today"},
   {"id": "break-blocks", "piece": "great block", "role": "store", "put": {"fills": "break-blocks-spot"}, "owner": "the quarry crews", "why": "what has not been broken yet"},
   {"id": "break-sledge", "piece": "sledge", "role": "store", "put": {"fills": "break-sledge-spot"}, "owner": "the quarry crews", "why": "empty, for the next load"},
-  {"id": "crew-jar", "piece": "tall jar", "role": "store", "put": {"against": "QuarryHouse 1", "along": "left"}, "owner": "the quarry crews", "why": "water for the crews"},
-  {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"}
+  {"id": "crew-jar", "piece": "deep basket", "role": "store", "put": {"against": "QuarryHouse 1", "along": "left"}, "owner": "the quarry crews", "why": "water for the crews"},
+  {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"},
+  {"id": "crew-sack", "piece": "tied sack", "role": "store", "put": {"at": "crew-basket", "side": "right", "slide": 0, "gap": 0.06}, "owner": "the crew", "why": "sand"},
+  {"id": "crew-coil", "piece": "rope coil", "role": "store", "put": {"at": "break-sledge", "side": "right", "slide": 0.3, "gap": 0.1}, "owner": "the crew", "why": "the drag rope"}
  ],
  "people": [
   {"who": "the debtor", "at": "labour-pallet", "side": "right", "does": "breaking stone at the block beside it", "when": "day"},

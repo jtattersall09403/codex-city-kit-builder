@@ -7,7 +7,7 @@
  "things": [
   {"id": "bunk-jar", "piece": "tall jar", "role": "store", "put": {"against": "QuarryBunks 1", "along": "left"}, "owner": "the quarry porters", "why": "the porters' water"},
   {"id": "cook-jar", "piece": "tall jar", "role": "store", "put": {"against": "CookRow 1", "along": "left"}, "owner": "the cook row", "why": "three households share it"},
-  {"id": "cook-basket", "piece": "wide basket", "role": "store", "put": {"beside": "cook-jar", "to": "right", "gap": 0.08, "against": "CookRow 1"}, "owner": "the cook row", "why": "roots for the evening"},
+  {"id": "cook-basket", "piece": "deep basket", "role": "store", "put": {"beside": "cook-jar", "to": "right", "gap": 0.08, "against": "CookRow 1"}, "owner": "the cook row", "why": "roots for the evening"},
   {"id": "cook-table", "piece": "trade table", "role": "table", "put": {"fills": "cook-table-spot"}, "owner": "the cook row", "why": "the shared cooking spills out here"},
   {"id": "cook-things", "role": "goods", "put": {"on": "cook-table"}, "goods": "kitchen", "owner": "the cook row", "amount": "some", "items": ["King of the Murkmire.esp:005C43", "Skyrim.esm:0B9BCC", "Skyrim.esm:034D22", "Skyrim.esm:064B40"], "why": "flat bread, a bowl, garlic"},
   {"id": "row-table", "piece": "low stone table", "role": "table", "put": {"fills": "supper"}, "why": "the upper street's supper table"},
@@ -20,7 +20,10 @@
   {"id": "tan-barrel", "piece": "store barrel", "role": "container", "put": {"fills": "tan-barrel-spot"}, "owner": "the hunters", "contents": "stock", "lock": 0, "serves": ["tanning"], "why": "oak bark in water"},
   {"id": "tan-table", "piece": "trade table", "role": "table", "put": {"fills": "tan-table-spot"}, "owner": "the hunters", "must": true, "serves": ["tanning"], "why": "skins are trimmed on it"},
   {"id": "tan-goods", "role": "goods", "put": {"on": "tan-table"}, "goods": "for sale", "owner": "the hunters", "amount": "some", "items": ["Skyrim.esm:0DB5D2", "Skyrim.esm:0800E4", "Here", "There", "Be", "Monsters", "-", "Curse", "of", "Cipactli.esp:44001F", "King of the Murkmire.esp:000A09", "King of the Murkmire.esp:000964"], "why": "leather, strips, a jaguar skin"},
-  {"id": "tan-jar", "piece": "wide jar", "role": "store", "put": {"against": "n", "along": 0.93, "in": "zone:A"}, "owner": "the hunters", "why": "tallow"}
+  {"id": "tan-jar", "piece": "murk jar", "role": "store", "put": {"against": "n", "along": 0.93, "in": "zone:A"}, "owner": "the hunters", "why": "tallow"},
+  {"id": "row-loom", "piece": "loom", "role": "store", "put": {"at": "row-herbs", "side": "right", "slide": 0, "gap": 0.4}, "owner": "the cook row", "why": "whoever has an hour sits to it"},
+  {"id": "row-deep", "piece": "deep basket", "role": "store", "put": {"at": "row-dry", "side": "right", "slide": 0, "gap": 0.15}, "owner": "the cook row", "why": "the dry things"},
+  {"id": "tan-sack", "piece": "tied sack", "role": "store", "put": {"at": "tan-barrel", "side": "right", "slide": 0, "gap": 0.06}, "owner": "the hunters", "why": "salt and bark"}
  ],
  "people": [
   {"who": "a hunter", "at": "tan-table", "side": "front", "does": "trimming hides", "when": "day"},

@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b7300d58d04e4b60c",
+ "from": "de65b321007d2fd2055b54cfdc423b2a",
  "space": "bank-walk",
  "faults": 0,
  "in_refs": [
@@ -29,7 +29,7 @@
   },
   {
    "id": "bank-jar",
-   "piece": "wide jar",
+   "piece": "painted urn",
    "role": "store",
    "put": {
     "beside": "bank-crate",
@@ -40,12 +40,12 @@
    "owner": "the sap-seller",
    "why": "sap, settling",
    "pose": [
-    -2.562,
-    -5.594,
+    -2.684,
+    -5.456,
     0.0,
     3.1416
    ],
-   "form": "ware:StoreJar"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "bank-reeds",
@@ -116,6 +116,66 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "bank-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "bank-crate",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fishers",
+   "why": "nets to be mended",
+   "pose": [
+    -1.169,
+    -5.702,
+    0.0,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "bank-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "bank-crate",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the fishers",
+   "why": "a mended line",
+   "pose": [
+    -1.871,
+    -5.172,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bank-fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "bank-jar",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fishers",
+   "why": "the evening catch",
+   "pose": [
+    -3.578,
+    -5.456,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
   }
  ],
  "left_free": [

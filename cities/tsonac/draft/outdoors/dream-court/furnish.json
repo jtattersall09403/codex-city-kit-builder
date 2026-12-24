@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5bf69e8c75b6c71eea",
+ "from": "de65b321007d2fd20df533c06a1f7f89",
  "space": "dream-court",
  "faults": 0,
  "in_refs": [
@@ -123,7 +123,7 @@
   },
   {
    "id": "home-jar",
-   "piece": "tall jar",
+   "piece": "painted urn",
    "role": "store",
    "put": {
     "against": "MarketHomes 1",
@@ -132,12 +132,12 @@
    "owner": "the stall keepers' households",
    "why": "a household's water",
    "pose": [
-    0.843,
-    -3.832,
+    0.945,
+    -3.722,
     -0.0,
     3.1416
    ],
-   "form": "ware:OilJar"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "home-wood",
@@ -152,12 +152,52 @@
    "owner": "the stall keepers' households",
    "why": "a household's wood",
    "pose": [
-    1.738,
+    1.948,
     -3.753,
     -0.0,
     3.1416
    ],
    "form": "ware:SplitLogs"
+  },
+  {
+   "id": "dream-urn",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "at": "dream-offering",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.2
+   },
+   "owner": "the dream-wallow",
+   "why": "water with something in it",
+   "pose": [
+    6.495,
+    1.43,
+    -0.0,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "home-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "home-basket",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the household",
+   "why": "peelings for the garden",
+   "pose": [
+    -3.06,
+    -3.283,
+    -0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [

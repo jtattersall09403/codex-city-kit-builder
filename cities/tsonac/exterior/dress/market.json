@@ -20,11 +20,11 @@
   {"id": "basket-mats", "piece": "rolled mats", "role": "store", "put": {"at": "counter-baskets", "side": "right", "gap": 0.15, "faces": "same"}, "owner": "the basket weaver", "serves": ["market"], "why": "woven mats by the roll"},
   {"id": "basket-goods", "role": "goods", "put": {"on": "counter-baskets"}, "goods": "for sale", "owner": "the basket weaver", "amount": "full", "why": "baskets one in another, coils of rope"},
   {"id": "basket-wide", "piece": "wide basket", "role": "store", "put": {"at": "counter-baskets", "side": "left", "gap": 0.12}, "owner": "the basket weaver", "why": "the big ones stand on the ground"},
-  {"id": "pot-jar-1", "piece": "tall jar", "role": "store", "put": {"at": "counter-pots", "side": "left", "gap": 0.14}, "owner": "the potter", "serves": ["market"], "why": "too tall for the counter"},
+  {"id": "pot-jar-1", "piece": "painted urn", "role": "store", "put": {"at": "counter-pots", "side": "left", "gap": 0.14}, "owner": "the potter", "serves": ["market"], "why": "too tall for the counter"},
   {"id": "pot-jar-2", "piece": "wide jar", "role": "store", "put": {"at": "pot-jar-1", "side": "left", "gap": 0.05}, "owner": "the potter", "why": "too tall for the counter"},
   {"id": "pot-ledge", "piece": "jar ledge", "role": "store", "put": {"fills": "pot-ledge-spot"}, "owner": "the potter", "why": "the best jars, off the wet paving"},
   {"id": "pot-ledge-jar", "piece": "wide jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.1, 0.5]}, "owner": "the potter", "why": "one of the best jars"},
-  {"id": "pot-ledge-jar-2", "piece": "wide jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.52, 0.5], "turn": 40}, "owner": "the potter", "why": "one of the best jars"},
+  {"id": "pot-ledge-jar-2", "piece": "murk jar", "role": "store", "put": {"on": "pot-ledge", "where": [0.52, 0.5], "turn": 40}, "owner": "the potter", "why": "one of the best jars"},
   {"id": "pot-ledge-jar-3", "piece": "lidded basket", "role": "store", "put": {"on": "pot-ledge", "where": [0.9, 0.5]}, "owner": "the potter", "why": "straw for packing them"},
   {"id": "pot-goods", "role": "goods", "put": {"on": "counter-pots"}, "goods": "for sale", "owner": "the potter", "amount": "full", "items": ["Skyrim.esm:0B9BCC", "Skyrim.esm:0B9BD2"], "why": "glazed bowls and pots"},
   {"id": "general-table", "piece": "trade table", "role": "table", "put": {"fills": "general-table-spot"}, "owner": "the general trader", "serves": ["market"], "why": "goods brought out from the Lower Market each morning"},
@@ -35,7 +35,13 @@
   {"id": "cooked-hang-2", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "counter-cooked", "where": [0.6, 0.5]}, "owner": "the cook", "why": "the cook's herbs"},
   {"id": "baskets-hang-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.15, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"},
   {"id": "baskets-hang-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.5, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"},
-  {"id": "baskets-hang-3", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.85, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"}
+  {"id": "baskets-hang-3", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-baskets", "where": [0.85, 0.4]}, "owner": "the basket weaver", "why": "sold with its rope"},
+  {"id": "scales", "piece": "hanging scales", "role": "dressing", "put": {"over": "counter-pots", "where": [0.8, 0.4]}, "owner": "the potter", "why": "oil is sold by weight as well as by the jar"},
+  {"id": "tool-stone", "piece": "grindstone", "role": "station", "put": {"at": "cloth-rack", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the tool seller", "why": "an edge put back on while you wait"},
+  {"id": "tool-basket", "piece": "deep basket", "role": "store", "put": {"at": "counter-tools", "side": "left", "slide": 0.8, "gap": 0.1}, "owner": "the tool seller", "why": "hafts waiting for heads"},
+  {"id": "basket-deep", "piece": "deep basket", "role": "store", "put": {"at": "basket-wide", "side": "back", "slide": 0, "gap": 0.08}, "owner": "the basket weaver", "why": "a different weave from the wide one"},
+  {"id": "general-sack", "piece": "tied sack", "role": "store", "put": {"at": "general-table", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the general trader", "why": "salt"},
+  {"id": "cook-side", "role": "goods", "put": {"on": "pot-ledge"}, "goods": "for sale", "owner": "the potter", "amount": "few", "why": "cups set down between the big jars"}
  ],
  "people": [
   {"who": "the cloth seller", "at": "counter-cloth", "side": "back", "does": "selling", "when": "day"},

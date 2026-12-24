@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b0ae20e5b168caab4",
+ "from": "de65b321007d2fd2b730704793ce355a",
  "space": "breakers-court",
  "faults": 0,
  "in_refs": [
@@ -31,7 +31,7 @@
   },
   {
    "id": "labour-jar",
-   "piece": "wide jar",
+   "piece": "murk jar",
    "role": "store",
    "put": {
     "against": "s",
@@ -44,12 +44,12 @@
    ],
    "why": "the debtor's water",
    "pose": [
-    3.167,
-    -1.901,
+    3.387,
+    -2.003,
     -0.0,
     3.1416
    ],
-   "form": "ware:StoreJar"
+   "form": "King of the Murkmire.esp:0A3261"
   },
   {
    "id": "break-offcuts",
@@ -107,7 +107,7 @@
   },
   {
    "id": "crew-jar",
-   "piece": "tall jar",
+   "piece": "deep basket",
    "role": "store",
    "put": {
     "against": "QuarryHouse 1",
@@ -116,12 +116,12 @@
    "owner": "the quarry crews",
    "why": "water for the crews",
    "pose": [
-    0.723,
-    4.189,
+    0.696,
+    4.213,
     -0.0,
     0.0
    ],
-   "form": "ware:OilJar"
+   "form": "ware:DeepBasket"
   },
   {
    "id": "crew-basket",
@@ -136,12 +136,52 @@
    "owner": "the quarry crews",
    "why": "their midday food",
    "pose": [
-    1.319,
+    1.265,
     4.309,
     -0.0,
     0.0
    ],
    "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "crew-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "crew-basket",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the crew",
+   "why": "sand",
+   "pose": [
+    1.816,
+    4.309,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "crew-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "break-sledge",
+    "side": "right",
+    "slide": 0.3,
+    "gap": 0.1
+   },
+   "owner": "the crew",
+   "why": "the drag rope",
+   "pose": [
+    -4.534,
+    -0.191,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
   }
  ],
  "left_free": [

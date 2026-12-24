@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b86e1991317814a1a",
+ "from": "de65b321007d2fd21fe728ffb248423d",
  "space": "roof-walk",
  "faults": 0,
  "in_refs": [
@@ -50,7 +50,7 @@
   },
   {
    "id": "cook-basket",
-   "piece": "wide basket",
+   "piece": "deep basket",
    "role": "store",
    "put": {
     "beside": "cook-jar",
@@ -61,12 +61,12 @@
    "owner": "the cook row",
    "why": "roots for the evening",
    "pose": [
-    -4.027,
-    1.596,
+    -4.0,
+    1.574,
     0.0,
     0.0
    ],
-   "form": "King of the Murkmire.esp:08EADD"
+   "form": "ware:DeepBasket"
   },
   {
    "id": "cook-table",
@@ -299,7 +299,7 @@
   },
   {
    "id": "tan-jar",
-   "piece": "wide jar",
+   "piece": "murk jar",
    "role": "store",
    "put": {
     "against": "n",
@@ -309,12 +309,72 @@
    "owner": "the hunters",
    "why": "tallow",
    "pose": [
-    18.514,
-    -0.717,
+    18.6,
+    -0.615,
     0.0,
     0.0
    ],
-   "form": "ware:StoreJar"
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "row-loom",
+   "piece": "loom",
+   "role": "store",
+   "put": {
+    "at": "row-herbs",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.4
+   },
+   "owner": "the cook row",
+   "why": "whoever has an hour sits to it",
+   "pose": [
+    15.014,
+    -4.603,
+    0.0,
+    3.1416
+   ],
+   "form": "Valenwood.esp:03287A"
+  },
+  {
+   "id": "row-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "row-dry",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.15
+   },
+   "owner": "the cook row",
+   "why": "the dry things",
+   "pose": [
+    -0.408,
+    -4.047,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "tan-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "tan-barrel",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the hunters",
+   "why": "salt and bark",
+   "pose": [
+    19.21,
+    1.94,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [

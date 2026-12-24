@@ -15,7 +15,11 @@
   {"id": "pass-hide-table", "piece": "trade table", "role": "table", "put": {"fills": "pass-hide-table-spot"}, "owner": "the hunters", "must": true, "serves": ["tanning"], "why": "hides are counted before they go down"},
   {"id": "pass-hides", "role": "goods", "put": {"on": "pass-hide-table"}, "goods": "for sale", "owner": "the hunters", "amount": "full", "items": ["Skyrim.esm:0DB5D2", "King of the Murkmire.esp:000A09", "King of the Murkmire.esp:000964", "King of the Murkmire.esp:000864"], "why": "leather and scaled skins"},
   {"id": "pass-jar", "piece": "tall jar", "role": "store", "put": {"against": "RaftStore 2"}, "owner": "the raft-master", "why": "the raft store's oil"},
-  {"id": "pass-mats", "piece": "rolled mats", "role": "store", "put": {"fills": "pass-mats-spot"}, "owner": "the raft-master", "why": "matting to pack hides in"}
+  {"id": "pass-mats", "piece": "rolled mats", "role": "store", "put": {"fills": "pass-mats-spot"}, "owner": "the raft-master", "why": "matting to pack hides in"},
+  {"id": "pass-sack", "piece": "tied sack", "role": "store", "put": {"at": "pass-crate-1", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the wheelwright", "why": "pitch, in lumps"},
+  {"id": "pass-coil", "piece": "rope coil", "role": "store", "put": {"at": "pass-barrel", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the wheelwright", "why": "lashing for rims"},
+  {"id": "pass-block", "piece": "chopping block", "role": "station", "put": {"at": "pass-timber", "side": "right", "slide": 0, "gap": 0.45}, "owner": "the wheelwright", "why": "spokes are roughed out here"},
+  {"id": "pass-frame", "piece": "hide frame", "role": "store", "put": {"at": "pass-cart-2", "side": "right", "slide": -0.8, "gap": 0.1}, "owner": "the hunters", "why": "a hide pegged out to dry"}
  ],
  "people": [
   {"who": "the wheelwright", "at": "pass-bench", "side": "front", "does": "shaping a spoke", "when": "day"},

@@ -21,7 +21,9 @@
   {"id": "square-herbs-2", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:H", "along": 0.5}, "owner": "the tree-minders", "why": "kept by the pupils"},
   {"id": "eve-shade", "piece": "canopy", "role": "dressing", "put": {"fills": "evening"}, "must": true, "why": "the only shade on the south side; the old people had it put up"},
   {"id": "hall-jar-1", "piece": "wide jar", "role": "store", "put": {"against": "TreeMindersHall 1", "along": "middle"}, "owner": "the tree-minders", "why": "sap for the hall"},
-  {"id": "hall-jar-2", "piece": "tall jar", "role": "store", "put": {"against": "TreeMindersHall 1", "beside": "hall-jar-1", "to": "right", "gap": 0.06}, "owner": "the tree-minders", "why": "sap for the hall"}
+  {"id": "hall-jar-2", "piece": "woven urn", "role": "store", "put": {"against": "TreeMindersHall 1", "beside": "hall-jar-1", "to": "right", "gap": 0.06}, "owner": "the tree-minders", "why": "sap for the hall"},
+  {"id": "smith-stone", "piece": "chopping block", "role": "station", "put": {"at": "smith-blocks", "side": "front", "slide": 0, "gap": 0.5}, "owner": "the smith", "why": "kindling is split here"},
+  {"id": "charm-deep", "piece": "deep basket", "role": "store", "put": {"at": "charm-basket", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the charm seller", "why": "feathers and cord"}
  ],
  "people": [
   {"who": "the tree-minder", "at": "hist-offering", "side": "left", "does": "watching the Hist", "when": "day"},

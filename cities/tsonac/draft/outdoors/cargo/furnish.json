@@ -1,5 +1,5 @@
 {
- "from": "49752f03f7d60c5b7af8f4dcd56b2b7f",
+ "from": "de65b321007d2fd2bcbcec95a6ef8d98",
  "space": "cargo",
  "faults": 0,
  "in_refs": [
@@ -111,7 +111,7 @@
   },
   {
    "id": "yard-jar",
-   "piece": "tall jar",
+   "piece": "painted urn",
    "role": "store",
    "put": {
     "at": "yard-slabs",
@@ -121,12 +121,12 @@
    "owner": "the carvers",
    "why": "water for the grinding",
    "pose": [
-    -0.753,
+    -0.645,
     -0.042,
     0.686,
     0.0
    ],
-   "form": "ware:OilJar"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "yard-tools",
@@ -138,6 +138,46 @@
    "why": "the carver's mallets and points, by the work",
    "owner": "the carvers",
    "amount": "few"
+  },
+  {
+   "id": "land-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "land-sledge-2",
+    "side": "left",
+    "slide": -0.8,
+    "gap": 0.1
+   },
+   "owner": "the raft hands",
+   "why": "the drag rope",
+   "pose": [
+    8.402,
+    5.762,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "yard-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "yard-jar",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the carvers",
+   "why": "wedges and mallets",
+   "pose": [
+    0.058,
+    -0.042,
+    0.686,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
