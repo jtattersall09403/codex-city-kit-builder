@@ -1,4 +1,4 @@
-{"room": "CarversYard", "kind": "works", "about": "The carvers' lockable bay. Finished work is on the stone counter where the light falls, the blanks are on the floor, and there is just room for a buyer to stand back and look.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "CarversYard", "kind": "works", "about": "The carvers' lockable bay. Finished work is on the stone counter where the light falls, the blanks are on the floor, and there is just room for a buyer to stand back and look.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "strongbox", "piece": "household chest", "role": "container", "put": {"against": "e", "in": "zone:A", "along": 0.05}, "why": "the takings and the best pieces", "owner": "the carver family", "contents": "stock", "lock": 2, "serves": ["stone-landing"], "must": true, "pose": [3.25, 3.802, 0.0, 4.7124], "form": "ware:OakChestStore"},
   {"id": "blanks", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.3}, "why": "roughed out blanks", "pose": [1.275, 4.237, 0.0, 0.0], "form": "ware:OpenCrate"},

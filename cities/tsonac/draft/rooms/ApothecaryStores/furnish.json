@@ -1,4 +1,4 @@
-{"room": "ApothecaryStores", "kind": "store", "about": "The herbalists' wet work. Raw resin comes in on the west side, drains on the long board and leaves in jars on the east. Nobody lives here, so there is one stool, no bed, and everything that hangs is drying.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "ApothecaryStores", "kind": "store", "about": "The herbalists' wet work. Raw resin comes in on the west side, drains on the long board and leaves in jars on the east. Nobody lives here, so there is one stool, no bed, and everything that hangs is drying.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "raw-1", "piece": "tall jar", "role": "store", "put": {"corner": "nw", "in": "zone:A", "back": "n"}, "why": "raw resin, straight off the raft", "pose": [0.294, 4.202, 0.0, 0.0], "form": "ware:OilJar"},
   {"id": "raw-2", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "raw-1", "to": "right"}, "why": "the second jar of the load", "pose": [0.886, 4.202, 0.0, 0.0], "form": "ware:OilJar"},

@@ -1,4 +1,4 @@
-{"room": "ElderWest", "kind": "home", "about": "An elder who hears people at home. The elder's seat faces the door across the hearth, under the feather hanging, with a mat before it for whoever asks. Others wait on the stone ledges. The papers and the beds are behind the arch, out of sight.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "ElderWest", "kind": "home", "about": "An elder who hears people at home. The elder's seat faces the door across the hearth, under the feather hanging, with a mat before it for whoever asks. Others wait on the stone ledges. The papers and the beds are behind the arch, out of sight.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-elder", "piece": "stepped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the outer wall, away from the door", "user": "the elder", "must": true, "pose": [0.536, 1.187, 0.0, 0.0], "form": "made:tsonac:Bed-Stepped"},
   {"id": "bed-kin", "piece": "pegged bed left open", "role": "bed", "put": {"fills": "berth-3"}, "why": "across the room from the elder, the chest between them", "user": "kin of the elder", "must": true, "pose": [2.959, 1.099, 0.0, 3.1416], "form": "made:tsonac:Bed-Pegged-Left-Open"},
@@ -33,7 +33,7 @@
   {"id": "gift-basket", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "elder-seat", "to": "left"}, "why": "gifts not yet put away", "pose": [4.129, 1.213, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "grain", "piece": "lidded basket", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "table", "to": "left"}, "why": "meal for the pot", "pose": [6.666, 0.728, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "herbs", "piece": "drying elves ear", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.5]}, "why": "for the pot", "pose": [6.857, 2.743, 3.681, 0.0], "form": "Skyrim.esm:034D2D"},
-  {"id": "robe", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:B", "along": 0.5, "height": 1.55}, "why": "the elder's good cloak"},
+  {"id": "robe", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "w", "in": "zone:B", "along": 1, "height": 1.55}, "why": "the elder's good cloak", "pose": [0.132, 4.499, 0.965, 1.5708], "form": "ware:CloakRail"},
   {"id": "oil", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:C", "along": 0}, "why": "lamp oil, for writing after dark", "pose": [3.15, 2.316, 0.0, 4.7124], "form": "ware:StoreJar"},
   {"id": "waiting", "role": "goods", "put": {"on": "ledge-2"}, "goods": "household", "owner": "the household", "amount": "some", "why": "cups and a game for whoever waits"}
  ],

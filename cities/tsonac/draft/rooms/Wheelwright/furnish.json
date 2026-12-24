@@ -1,4 +1,4 @@
-{"room": "Wheelwright", "kind": "works", "about": "The wheelwright's shop and bed. Everything is within a step of the axle; the bed is only there because the work runs late.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "Wheelwright", "kind": "works", "about": "The wheelwright's shop and bed. Everything is within a step of the axle; the bed is only there because the work runs late.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-2", "piece": "pegged bed left open", "role": "bed", "put": {"fills": "berth-2"}, "why": "behind the axle, out of the shavings", "user": "the wheelwright", "must": true, "pose": [4.296, 3.119, 0.0, 4.7124], "form": "made:tsonac:Bed-Pegged-Left-Open"},
   {"id": "turning-stool", "piece": "stool", "role": "seat", "put": {"at": "ledge-1", "side": "front", "gap": 0.1, "slide": 0.3}, "why": "spokes are shaved sitting", "user": "the wheelwright", "must": true, "pose": [0.707, 2.693, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},

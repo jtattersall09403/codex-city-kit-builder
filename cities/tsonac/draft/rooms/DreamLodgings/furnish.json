@@ -1,4 +1,4 @@
-{"room": "DreamLodgings", "kind": "inn", "about": "A place for families for a night or two. Each bay has its stone bed, so all that is added is a mat and a place for baggage in each; food, seats and warmth are shared by the door.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "DreamLodgings", "kind": "inn", "about": "A place for families for a night or two. Each bay has its stone bed, so all that is added is a mat and a place for baggage in each; food, seats and warmth are shared by the door.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "bed-1", "piece": "stone bed for a guest", "role": "bed", "put": {"fills": "berth-1"}, "why": "the west bay", "user": "whoever comes to dream", "must": true, "pose": [1.375, 0.53, 0.15, 1.5708], "form": "made:tsonac:Bed-Stone-For-A-Guest"},
   {"id": "bed-2", "piece": "stone bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the middle bay", "user": "whoever comes to dream", "must": true, "pose": [4.116, 0.536, 0.15, 1.5708], "form": "made:tsonac:Bed-Stone"},

@@ -1,4 +1,4 @@
-{"room": "CartStore", "kind": "store", "about": "The carters' tack room. Heavy things stand where a cart can back to the door and harness hangs at arm's reach; the middle stays bare because a wheel is rolled through it.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "CartStore", "kind": "store", "about": "The carters' tack room. Heavy things stand where a cart can back to the door and harness hangs at arm's reach; the middle stays bare because a wheel is rolled through it.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "tack", "piece": "household chest", "role": "container", "put": {"against": "n", "in": "zone:A", "along": 0.55}, "why": "the good harness, locked", "owner": "the caravan owners", "contents": "stock", "lock": 1, "serves": ["caravan"], "must": true, "pose": [3.955, 4.146, 0.0, 0.0], "form": "ware:OakChestStore"},
   {"id": "grease", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "tack", "to": "left"}, "why": "axle grease", "pose": [3.058, 4.211, 0.0, 0.0], "form": "ware:StoreJar"},

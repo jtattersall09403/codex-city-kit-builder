@@ -1,4 +1,4 @@
-{"room": "ListeningRoom", "kind": "temple", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "ade9c940ca85", "fixed": {}, "narrow": [],
+{"room": "ListeningRoom", "kind": "temple", "about": "A room for being heard. Seats go round the sunken floor, the two stalls have a stool and a mat each, and the cords that record the dreams hang where everyone can see how many there are.", "table": "4458346f72b7", "fixed": {}, "narrow": [],
  "things": [
   {"id": "mid-mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "listening-floor"}, "why": "whoever is telling a dream sits in the middle", "pose": [4.571, 2.971, -0.46, 0.0], "form": "ware:RushRug"},
   {"id": "stall-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 0.78}, "why": "for what is said alone", "user": "one dreamer", "must": true, "serves": ["dream-visitors", "tree-minders-hall"], "pose": [0.351, 4.319, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
@@ -16,9 +16,9 @@
   {"id": "wait-stool", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:A", "along": 1}, "why": "whoever writes the dream down", "user": "the students", "pose": [0.355, 4.768, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "mat-door", "piece": "rush rug", "role": "dressing", "put": {"at": "bench", "side": "front", "gap": 0.02}, "why": "feet are dried before the steps", "pose": [4.111, 1.299, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "cloaks", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "wet cloaks", "pose": [3.063, 0.224, 0.965, 3.1416], "form": "ware:CloakRail"},
-  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.5, "height": 1.5}, "why": "a dream somebody could not say, woven", "pose": [0.31, 2.865, 0.537, 1.5708], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "cloth", "piece": "woven panel", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 1, "height": 1.5}, "why": "a dream somebody could not say, woven", "pose": [8.045, 0.731, 0.537, 4.7124], "form": "King of the Murkmire.esp:0C1E6C"},
   {"id": "herb", "piece": "drying elves ear", "role": "dressing", "put": {"over": "records", "where": [0.15, 0.5]}, "why": "smells of rain", "pose": [7.563, 4.076, 2.401, 0.0], "form": "Skyrim.esm:034D2D"},
-  {"id": "chimes-2", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-2", "where": [0.5, 0.15]}, "why": "the second note", "pose": [0.232, 1.051, 1.861, 0.0], "form": "King of the Murkmire.esp:198D13"},
+  {"id": "chimes-2", "piece": "wind chimes", "role": "dressing", "put": {"over": "ledge-2", "where": [0.5, 0.5]}, "why": "the second note", "pose": [0.232, 1.371, 1.861, 0.0], "form": "King of the Murkmire.esp:198D13"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "sealed", "to": "right"}, "why": "oil: a light is kept all night", "pose": [7.848, 2.503, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "bowls", "role": "goods", "put": {"on": "ledge-2"}, "goods": "household", "owner": "the students", "amount": "some", "why": "bowls and folded cloths"},
   {"id": "given-1", "role": "goods", "put": {"on": "plinth-1"}, "goods": "offerings", "owner": "the students", "amount": "few", "why": "a thank gift"},
