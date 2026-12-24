@@ -1127,7 +1127,7 @@
    "id": "ysan",
    "name": "Ysan",
    "city": "ysan",
-   "state": "in work",
+   "state": "exported",
    "look": "A headless stone giant, seated and half built again on a beach, its head beside a dead straight pale jetty, a lime kiln and square piles of cut blocks",
    "family": [
     "xanmeer-stone"
@@ -1140,7 +1140,7 @@
     "ysan"
    ],
    "session": "cloud session, pull request 10",
-   "cost": "114,734 triangles, 93 draws outside, 4 sheets of its own",
+   "cost": "117,976 triangles, 93 draws outside, 4 sheets of its own",
    "own": [
     "the seated giant in block courses",
     "the giant's head with its hall",

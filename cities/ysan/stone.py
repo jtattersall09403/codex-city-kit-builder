@@ -158,7 +158,9 @@ def giant_pieces(faces=3000):
     hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6)
     form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
     form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1500, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
-    B = form.skin(lambda P: giant.mass(P)+.34, (-26, -14, -1.4), (19.5, 19, 22.6), .4, 1500)
+    # the dark skin behind the joints lies close under the stones, or the sky shows past their edges; the hand's own is finer, for the fingers
+    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 22.6), .27, 2700),
+                        form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 1100)])
     for name, on in (("GiantTrunk", lambda c: (c[:, 1] < 2.0) & (abs(c[:, 0]) < 10.5) & (c[:, 2] > 4)), ("GiantArm", lambda c: c[:, 0] < -9.2)):
         T = B[on(B.mean(1))]
         out[name].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)

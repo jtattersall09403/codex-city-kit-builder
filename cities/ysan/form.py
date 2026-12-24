@@ -284,6 +284,7 @@ def built(M, f, lo, hi, step, levels, faces=8000, length=1.35, seed=1, paint=Non
         work.append((k, i, ctr, nm, area, ch, polys))
     flat = np.concatenate([g for w in work for g, _, _ in w[6]])
     NN_, at, laid = grad(f, flat), 0, 0
+    proud = np.clip(f(flat), -.02, .25)       # how far a flattened slab's rim stands off the bent form: it is brought back to it, or its edge shows sky behind it
     for k, i, ctr, nm, area, ch, polys in work:
         look = paint(k, sites[k][i], ctr, nm, ch)
         tilt = ch.normal(0, .012, 2) if area > .15 else np.zeros(2)
@@ -292,10 +293,10 @@ def built(M, f, lo, hi, step, levels, faces=8000, length=1.35, seed=1, paint=Non
         t1 = unit(np.cross(nm, [0, 0, 1.]) if abs(nm[2]) < .95 else np.array([1., 0, 0]))
         t2 = np.cross(nm, t1)
         for g, m, away in polys:
-            N = NN_[at:at+len(g)]
+            N, up = NN_[at:at+len(g)], proud[at:at+len(g)]
             at += len(g)
             w = np.clip(1-m/edge, 0, 1)
-            X = g+N*((1-w)*(push+((g-ctr) @ t1)*tilt[0]+((g-ctr) @ t2)*tilt[1])-sink*w)[:, None]       # a rim is where its neighbour's is, however either face stands
+            X = g+N*((1-w)*(push+((g-ctr) @ t1)*tilt[0]+((g-ctr) @ t2)*tilt[1])-(sink+up)*w)[:, None]       # a rim is where its neighbour's is, however either face stands
             NN = unit(N*(1-.25*w)[:, None]+away*(.75*w)[:, None])
             ix = [(0, u, u+1) for u in range(1, len(g)-1)]
             own = unit(N.sum(0))

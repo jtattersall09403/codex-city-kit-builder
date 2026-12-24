@@ -1,6 +1,6 @@
 # Ysan's outside, for the intake
 
-The models and textures are not in the repository. Make them again at the commit you take, then compare the counts. The insides (the drowned hall and the room in the giant's head) come from `build/ysan-interior`, with a handover of their own.
+The models and textures are not in the repository. Make them again at the commit you take, then compare the counts. The insides (the drowned hall and the room in the giant's head) come from `build/ysan-interior` (pull request 11), with a handover of their own.
 
 ## Make it again
 
@@ -29,7 +29,7 @@ Python 3.12 with numpy, scipy, scikit-image, fast-simplification, embreex, mapbo
 | Outdoor spaces | 9, with 89 things of the held kind |
 | Spots (`spots.json`) | every id of the brief, and the working places |
 
-Cost outside: 114,758 triangles and 93 draws, against 120,000 and 250.
+Cost outside: 117,976 triangles and 93 draws, against 120,000 and 250.
 
 ## Know this
 
@@ -41,6 +41,7 @@ Cost outside: 114,758 triangles and 93 draws, against 120,000 and 250.
 6. **The head** has no door. Its hall (`ARGYsaHeadHall`) is a model of its own, placed in the same frame as the head. Its lantern is built in and has its row in `fires.json`.
 7. **Plants.** None of the kit's own, and no rows: shore grass and reeds are the world's.
 8. **Tents** are held woven reed tents: rows in `held.json`.
+9. **The smugglers' chest** is for you to place: the held "small chest", locked, at the spot `smugglers.chest` in the hollow of the jetty's south side. It must open and hold the hollow's reward. Every other container is a row in its space's `furnish.json`.
 
 ## Differs from the brief
 
@@ -49,3 +50,11 @@ Cost outside: 114,758 triangles and 93 draws, against 120,000 and 250.
 
 ## Left at 90
 
+One reader without a brief looked at 22 pictures. What was plainly broken is cured. This is left:
+
+- From far off the head reads as a lump of rock until a walker comes nearer.
+- The torso is lumpy from straight behind and straight in front. Its feet, hand and spines say what it is.
+- The kiln's draw mouth faces south, so from the west it is a white bottle with a stone porch. Its smoke is not in the pictures.
+- The loose blocks on the open neck are plain cubes.
+- Seen at full zoom, a hair of light shows along the edge of one leg, between two slabs.
+- The jaw, seen from the water, lies on props over a hollow in the sand.

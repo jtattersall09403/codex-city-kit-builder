@@ -1,17 +1,17 @@
 # Ysan: work log
 
-At 90 or over: 4 of 8. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 7 of 7 that are this session's. Finished. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline | 92 | from the south, face on, the giant is the least plain | this one |
 | 2. The jetty, its spots and the shore | 92 | nothing known | this one |
-| 3. The figure | 85 | the reader's look | this one |
-| 4. The head and its room | 85 | the shell is done; the room is furnished on `build/ysan-interior` | this one |
+| 3. The figure | 90 | see left at 90 | this one |
+| 4. The head | 90 | the shell is done; the room is furnished on `build/ysan-interior` | this one |
 | 5. Piles, kiln, shed, hoist, scaffold, cook fire | 92 | nothing known | this one |
 | 6. The drowned hall | | made on `build/ysan-interior` | |
 | 7. Outdoor spaces furnished | 90 | nothing known: nine spaces, no faults | this one |
-| 8. Handover | 40 | `handover.md`, tests, the reader's sitting | |
+| 8. Handover | 95 | nothing known | this one |
 
 ## Choices, with reasons
 
@@ -29,3 +29,17 @@ At 90 or over: 4 of 8. The count is against the 90 per cent bar of `docs/when-to
 ## One round, and what it costs
 
 Change a form or a place, then `plan.py`, `scene.py` (the giant 45 seconds, the head 10, only when their files changed), `yards.py` (4 seconds) and six pictures (about 2 minutes). `build.py` writes the models once at the end, under a minute.
+
+## The reader's sitting
+
+Cured, each with what stops a repeat:
+
+- Daylight beside the jaw's pillars and along the lip: a dark skin of its own close behind each thin part (`stone.py`).
+- Teeth hanging clear of the lip: a tooth's root is set by the roof of the mouth all round it, and its top is closed (`head.fangs`).
+- Mouth steps hanging over the sand: they run down below the sea bed (`rig.tongue`).
+- Stones with a sheet drawn out into stripes: the last sheet tried lies square to the face, which cannot be drawn out (`form.built`, `form.even`, tested).
+- Sky behind the edges of slabs on arm, leg and hand: each flattened slab's rim is brought back to the form, and the dark skin lies closer (`form.built`).
+
+Looked at again and not faults: the bollard and the cord rack stand four metres apart, one on each side of the jetty; the neck has no hole (rays cast through it all meet stone); the empty eye is meant.
+
+Left at 90: the list in `draft/handover.md`.

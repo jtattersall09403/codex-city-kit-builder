@@ -1,6 +1,7 @@
 """blender -b --python-exit-code 1 -P cities/ysan/look.py -- OUT [view ...]     The whole place from a walker's eye, with ground and water."""
 import json
 import math
+import os
 import pickle
 import sys
 from pathlib import Path
@@ -26,13 +27,61 @@ def at(f, x, y, z):
     return f[0]+c*x-s*y, f[1]+s*x+c*y, f[3]+z
 
 
+def sand():
+    """The preview's ground alone: grains, wind ripples, and wet where the sea reaches."""
+    import bpy
+    m = next(m for m in bpy.data.materials if "ground" in m.name.lower())
+    t = m.node_tree
+    N, L = t.nodes, t.links
+    b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
+    g = N.new("ShaderNodeNewGeometry")
+
+    def noise(k, stretch=(1, 1, 1), detail=4.):
+        v, n = N.new("ShaderNodeVectorMath"), N.new("ShaderNodeTexNoise")
+        v.operation, v.inputs[1].default_value = "MULTIPLY", [k*q for q in stretch]
+        L.new(g.outputs["Position"], v.inputs[0])
+        L.new(v.outputs[0], n.inputs["Vector"])
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 1., detail
+        return n.outputs["Fac"]
+
+    def ramp(fac, *stops):
+        r = N.new("ShaderNodeValToRGB")
+        L.new(fac, r.inputs[0])
+        for e, (at_, c) in zip(r.color_ramp.elements, stops):
+            e.position, e.color = at_, (*c, 1)
+        return r.outputs[0]
+
+    def times(a, c):
+        x = N.new("ShaderNodeMix")
+        x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+        x.inputs[0].default_value = 1
+        L.new(a, x.inputs[6])
+        L.new(c, x.inputs[7])
+        return x.outputs[2]
+    z = N.new("ShaderNodeSeparateXYZ")
+    L.new(g.outputs["Position"], z.inputs[0])
+    c = times(ramp(noise(.35), (.35, (.23, .185, .115)), (.68, (.33, .27, .18))), ramp(noise(45., detail=2.), (.35, (.72, .70, .68)), (.62, (1, 1, 1))))
+    c = times(c, ramp(z.outputs[2], (.12, (.42, .40, .40)), (.42, (1, 1, 1))))
+    L.new(c, b.inputs["Base Color"])
+    u, w = N.new("ShaderNodeBump"), N.new("ShaderNodeBump")
+    u.inputs["Strength"].default_value, u.inputs["Distance"].default_value = .5, .05
+    w.inputs["Strength"].default_value, w.inputs["Distance"].default_value = .5, .012
+    L.new(noise(1.6, (1., 5., 1.), 3.), u.inputs["Height"])
+    L.new(noise(40.), w.inputs["Height"])
+    L.new(u.outputs[0], w.inputs["Normal"])
+    L.new(w.outputs[0], b.inputs["Normal"])
+
+
 def main():
     out, *want = sys.argv[sys.argv.index("--")+1:]
     D = pickle.loads((HERE/"draft"/"maps"/"scene.pkl").read_bytes())
     S = Stage(D["skins"], cutout=(), maps=D["maps"], haze=0., both=("water", "ground", "tent"))
     for k, m in D["pieces"].items():
         S.piece(k, {q: [np.frombuffer(a[0], 'f4').reshape(a[1]) for a in v] for q, v in m.items()})
+    sand()
     for k, x, y, a, z, s in D["refs"]:
+        if k == "Tent" and os.environ.get("NOTENTS"):       # pictures to show have no stand-in piece in them
+            continue
         S.place(k, (x, y, z), a, s)
     if set(want) & set(INSIDE):
         import bpy
