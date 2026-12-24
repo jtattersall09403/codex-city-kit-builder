@@ -5,7 +5,8 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
-import json, re, sys, time
+import json
+import math, re, sys, time
 from math import cos, sin
 from pathlib import Path
 import numpy as np
@@ -391,7 +392,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         x, y = (f.get('light_at') or f['at'])[:2]      # a flame in a niche wants the air before it too
         way = LineString([c, (x, y)]).buffer(r) if c.distance(Point(x, y)) > .01 else c.buffer(r)
         for i, t in L.items():
-            if t.t.piece['kind'] in ('station', 'hearth') or (t.t.on or '').startswith('light'):
+            if t.t.piece['kind'] in ('station', 'hearth') or t.t.piece.get('in_fire') or (t.t.on or '').startswith('light'):
                 continue
             if any(b > z - .02 and a < z + (.55 if f['kind'] == 'candle' else 1.1) and p.intersects(way) for a, b, p in t.layers):
                 say(i, f"it is in the flame of {f['id']}")
@@ -423,7 +424,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     spots = {'the room': (arrive[0], .45), **{f'door {n + 2}': (a, .45) for n, a in enumerate(arrive[1:])},
              **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
-             **{u['use']: (u['at'], max(min(u['size']) / 2, .6)) for u in record.get('uses') or []}}
+             **{u['use']: (u['at'], max(min(u['size']) / 2, .9 if any(math.dist(u['at'][:2], f['at'][:2]) < .3 for f in record.get('fires') or []) else .6))      # a fire is stood before, not in
+                for u in record.get('uses') or []}}
     sat = [t for t in L.values() if t.t.piece['kind'] == 'seat']                 # where a seat stands is come to as a seat, below
     held = [np.array(q['position'][:2]) for q in record.get('reserves') or []]       # a check that is itself a reserve's spot, with the seat now on it
     stations = {q.get('id') for q in record.get('reserves') or [] if q['role'].endswith('station')}

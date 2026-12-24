@@ -9,7 +9,7 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | Beds and seats that can be reached and got into | 61 beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |
 | Bedding | every bed used is a held piece that brings its own; nothing is laid on it |
 | What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |
-| Cost, by docs/cost.md | 41 made models, 192 to 3360 triangles, on six shared sheets, no bake but corner shade in the vertex colours; 4 are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |
+| Cost, by docs/cost.md | 42 made models, 192 to 3360 triangles, on six shared sheets, no bake but corner shade in the vertex colours; 4 are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |
 
 | Ruling we work to | How the rooms meet it |
 |---|---|
@@ -61,6 +61,7 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | red floor rug | `GidFurnRedFloorRug` | 192 | 9 rooms | beside a bed or before a hearth, in a house with some money | tried: small rug, woven rug (the same two in every house of the town) |
 | ochre floor rug | `GidFurnOchreFloorRug` | 192 | 13 rooms | marsh dye on town wool, before a bed | tried: small rug, woven rug (the same two in every house of the town) |
 | rush floor mat | `GidFurnRushFloorMat` | 320 | 11 rooms | poor or working rooms: three strips of plaited rush sewn side by side | tried: small rug, woven rug (the same two in every house of the town) |
+| pot frame | `GidFurnPotFrame` | 708 | 27 rooms | a hearth: the pot hangs from its two hooks, over the fire | tried: none is held: the iron pot has two ears to hang by and nothing to hang from |
 | pigeonhole case | `GidFurnPigeonholeCase` | 2110 | Archive, CouncilSeat, Home25 | rolls, bonds, bills of lading: a hole to a ship or a family | tried: bookcase, mid shelf (rolls roll out of them) |
 | clerk's high desk | `GidFurnClerksHighDesk` | 672 | 8 rooms | a counting house: he stands to it all day | tried: desk (a sitter's) |
 | lectern | `GidFurnLectern` | 1012 | 7 rooms | one book kept open: a temple, a court, a singer, a copyist | tried: desk, end table (flat, and a sitter's) |

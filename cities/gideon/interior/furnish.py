@@ -241,6 +241,11 @@ class Fit:
 
     def write(self):
         self.spread()
+        for r in [q for q in self.things if q.get('piece') == 'iron cooking pot']:      # it has ears to hang by: it hangs in a frame over the fire, never on a floor
+            if 'fire' not in {u['use'] for u in self.uses}:
+                self.use('fire', FIRES[self.name][1], (.8, .8), None)
+            self.things.insert(self.things.index(r), dict(id='pot-frame', piece='pot frame', role='store', put=dict(middle='fire', faces='s' if self.name == 'BathInn' else 'e'), why='the pot hangs from its hooks'))
+            r['put'] = dict(on='pot-frame')
         for r in self.things:                          # a table with a drawer that opens has something in the drawer
             if PIECES.get(r.get('piece'), {}).get('kind') == 'container' and not r.get('contents'):
                 r.update(role='container', owner=r.get('owner') or self.owner, lock=0, contents='household')

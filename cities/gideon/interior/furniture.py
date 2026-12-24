@@ -334,6 +334,27 @@ def _(m):
         craft.rope(m, [(a, y, .012) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
 
 
+POT = .24                                              # how high the foot of a hung pot is over its hearth
+
+
+@piece('pot frame', 'iron cooking pot', 'store', 'a hearth: the pot hangs from its two hooks, over the fire', 'none is held: the iron pot has two ears to hang by and nothing to hang from',
+       tops=((POT, .30, .28, 0, None),), bands=(0, .05, .3, .6, POT + .71, 1.3), in_fire=True)
+def _(m):
+    z = POT + .84
+    for i in (-1, 1):
+        x = i * .385
+        for j in (-1, 1):                              # each side is one bar split and splayed at its foot
+            craft.bent(m, [(x, j * .13, 0), (x, j * .118, .03), (x, j * .03, .34), (x, 0, .46)], .022, .016, IRON, 'bar', arris=.002)
+            bar(m, (x, j * .13 - .03, .005), (x, j * .13 + .03, .005), .04, .010, IRON)
+        bar(m, (x, 0, .42), (x, 0, z - .01), .024, .024, IRON, up=(0, 1, 0))
+        for j in (-1, 1):                              # the fork the cross bar lies in
+            craft.bent(m, [(x, 0, z - .03), (x, j * .026, z - .008), (x, j * .028, z + .045)], .018, .010, IRON, 'bar', arris=.002)
+    bar(m, (-.42, 0, z + .012), (.42, 0, z + .012), .024, .024, IRON)
+    for i in (-1, 1):                                  # over the pot's two ears
+        x = i * .225
+        craft.bent(m, [(x, .020, z + .004), (x, .020, z + .030), (x, 0, z + .036), (x, -.020, z + .030), (x, -.020, z - .02), (x, 0, z - .045), (x, 0, POT + .715)], .012, .008, IRON, 'bar', arris=.001)
+
+
 # ---------------------------------------------------------------- offices, books, worship
 @piece('pigeonhole case', 'mid shelf', 'shelf', 'rolls, bonds, bills of lading: a hole to a ship or a family', 'bookcase, mid shelf (rolls roll out of them)', tops=((1.62, .88, .15, .03, None),))
 def _(m):
@@ -998,7 +1019,9 @@ def entry(name):
     h = float(hi[2])
     out = dict(form=f'made:gideon:{model(name)}', model=model(name), kind=q['kind'], suits=q['suits'], like=q['like'], made=f"tried: {q['tried']}", size=np.round(hi - lo, 3).tolist(),
                middle=np.round((lo + hi)[:2] / 2, 3).tolist(), front=q['front'], culture='imperial', wealth=[1, 3])
-    B = [b for b in BANDS if b == 0 or b < h - .02] + [round(h, 3)]
+    B = [b for b in q['more'].get('bands', BANDS) if b == 0 or b < h - .02] + [round(h, 3)]
+    if q['more'].get('in_fire'):
+        out['in_fire'] = True                          # iron made to stand in a fire: kits/core/furnish/check.py lets it
     out['layers'] = []
     for a, b in zip(B, B[1:]):
         g = unary_union([MultiPoint(p).convex_hull.buffer(.006, quad_segs=1) for p in cut(T, a, b)], grid_size=1e-5).buffer(.02, quad_segs=1).buffer(-.02, quad_segs=1).simplify(.012)
