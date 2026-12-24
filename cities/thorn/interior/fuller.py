@@ -54,7 +54,12 @@ LIFE = dict(
           ('dres bookcase', W_, 'store', 0, None, ('the law as it was, and as it is',)), ('round', M_, 'table', 4, ('papers', 'few'), ('a quarrel is talked down here before it is heard',)), ('day bed', W_, 'seat', 0, None, ('for whoever has come a long way',)), ('chest', W_, 'container', 0, None, ('deeds nobody has come back for',)), ('thorn map table', M_, 'table', 0, None, ('the paddies, drawn to the last dyke',)), ('dres narrow bookcase', W_, 'store', 0, None, ('names of all who have sat here',))])
 LIFE['tavern'] = [('round', M_, 'table', 3, ('kitchen', 'some'), ('the table everybody wants', 'dice, and nobody asks whose')), ('settle', W_, 'seat', 0, None, ('for those who drink and say nothing', 'the pilots\' corner')), ('thorn cask cradle', W_, 'store', 0, None, ('the house brew, tapped this week', 'jeel-sa, rice wine and small beer')), ('long', M_, 'table', 4, ('kitchen', 'some'), ('boat crews sit down together',)), ('low shelf', W_, 'store', 0, ('kitchen', 'full'), ('cups, and the bottles that are not for everybody',)), ('small', B_, 'table', 2, ('kitchen', 'some'), ('two can talk here and not be heard',)),
                   ('larder', W_, 'store', 0, ('kitchen', 'some'), ('what the kitchen sends out',)), ('day bed', W_, 'seat', 0, None, ('slept on more often than sat on',)), ('tall shelf', W_, 'store', 0, ('kitchen', 'some'), ('plates and the regulars\' own cups',)), ('thorn sack pile', W_, 'store', 0, None, ('rice for the pot',))]
-TRADE = {'thorn vat': ('tann', 'hide', 'dye', 'laundry', 'reed', 'wash', 'basket', 'cloth', 'glue'), 'thorn drying rack': ('laundry', 'cloth', 'dye', 'wash', 'fish', 'weav', 'net', 'home')}          # only where such work is done
+# a room still short when its own list is through: slighter things for the places left between doors and windows
+_dom = [('bench', W_, 'seat', 0, None, ('boots come off here', 'baskets are set down here on the way in')), ('thorn coffer', W_, 'store', 0, None, ('the papers of the house and what was saved', 'lamp wicks, wax and thread')), ('loom', W_, 'station', 0, None, ('cloth for the house is woven here in the wet months',)), ('dres strapped chest', W_, 'container', 0, None, ('sea chest of whoever last came home', 'winter things and spare sails')), ('dres drawer shelf', W_, 'store', 0, ('household', 'some'), ('thread, nails and medicine, each in its drawer',)),
+        ('thorn sack pile', W_, 'store', 0, None, ('rice bought together with the neighbours',)), ('thorn long crate', W_, 'store', 0, ('tools', 'few'), ('nets and lines, dry until they are wanted',)), ('desk', W_, 'table', 1, ('papers', 'some'), ('the rent book is kept here',)), ('thorn washstand', W_, 'store', 0, None, ('hands are washed before the meal',)), ('dres narrow bookcase', W_, 'store', 0, None, ('the few books of the house, read many times',)), ('thorn rice bin', W_, 'store', 0, None, ('rice enough to see the wet months out',)), ('day bed', W_, 'seat', 0, None, ('a guest sleeps here',))]
+_trade = [('bench', W_, 'seat', 0, None, ('for whoever is waiting', 'the noon meal is eaten here')), ('thorn coffer', W_, 'store', 0, None, ('the takings, until they are counted',)), ('watch locker', W_, 'store', 0, None, ('coats and dry shoes',)), ('desk', W_, 'table', 1, ('papers', 'some'), ('what comes in and goes out is written down here',)), ('thorn washstand', W_, 'store', 0, None, ('hands first, then the goods',)), ('press', W_, 'store', 0, None, ('aprons, and what must stay dry',)), ('thorn timber rack', W_, 'store', 0, None, ('poles and boards for mending',)), ('tall shelf', W_, 'store', 0, ('tools', 'some'), ('jars, twine and spare handles',)), ('thorn sack pile', W_, 'store', 0, None, ('not yet entered in the book',)), ('small', B_, 'table', 1, ('papers', 'few'), ('labels are written here',))]
+MORE = {k: _dom for k in ('home', 'rich house', 'bunkhouse', 'inn')}
+TRADE = {'loom': ('home', 'weav', 'cloth'), 'thorn timber rack': ('store', 'works', 'timber', 'repair', 'boat'), 'thorn vat': ('tann', 'hide', 'dye', 'laundry', 'reed', 'wash', 'basket', 'cloth', 'glue'), 'thorn drying rack': ('laundry', 'cloth', 'dye', 'wash', 'fish', 'weav', 'net', 'home')}          # only where such work is done
 
 
 def lives(k, roles, area):
@@ -83,7 +88,7 @@ class Fill:
     def __init__(self, k):
         self.k = k; self.path = F.ROOMS/f'furnish/{k}.json'; self.rec, self.f = json.loads((F.ROOMS/f'{k}.json').read_text()), json.loads(self.path.read_text()); self.S = F.C.read_solids(F.ROOMS/f'solids/{k}.json'); self.P = F.C.table()['pieces']
         F.Floors.keep.clear(); F.Room.keep.clear(); self.world = F.World(np.load(F.WORK/k/'shell.npy'), self.S); self.f['things'] = [r for r in self.f['things'] if not r['id'].startswith('part-') and not str((r.get('put') or {}).get('on', '')).startswith('part-') and not str((r.get('put') or {}).get('at', '')).startswith('part-')]
-        self.astray(); self.base = self.faults(self.f['things']); self.floors = F.C.Floors.last; self.lay(self.f['things']); self.W = full.walls(self.rec, self.world); self.plan = F.Plan(self.rec); self.hand = own.hand(self.rec); self.seed = sum(ord(c)*(i+1) for i, c in enumerate(k)); self.n = 0
+        self.wide = 0; self.astray(); self.base = self.faults(self.f['things']); self.floors = F.C.Floors.last; self.lay(self.f['things']); self.W = full.walls(self.rec, self.world); self.plan = F.Plan(self.rec); self.hand = own.hand(self.rec); self.seed = sum(ord(c)*(i+1) for i, c in enumerate(k)); self.n = 0
         self.keepfree = [(rect(q, .12), q['position'][2]) for q in self.rec['reserves'] if not q.get('built') and any(w in q['role'] for w in FREE)]; self.fronts = [(rect(q, .85 if 'counter' in q['role'] or 'altar' in q['role'] else .6), q['position'][2]) for q in self.rec['reserves'] if q.get('built') and ('counter' in q['role'] or 'hearth' in q['role'] or 'altar' in q['role'] or 'shrine' in q['role'] or 'oven' in q['role'])]
         self.zones = {r['id'].split('.', 1)[1]: r for r in self.rec['rooms']}; self.roles = {z: {q['role'] for q in self.rec['reserves'] if q['room'] == r['id']} for z, r in self.zones.items()}; self.mine = []; self.went = []; self.failed = set(); self.said = {r.get('why', '').split(' Here:')[0].rstrip('.') for r in self.f['things']}
 
@@ -256,7 +261,7 @@ class Fill:
             where = {z: {i for i, t in self.fit.L.items() if abs(t.lo-r['floor']) < .7 and Polygon(r['outline']).buffer(.05).contains(t.plan.centroid)} for z, r in self.zones.items()}
             need = lambda z: max(0, a-R[z][1]/R[z][0])*R[z][0]*(f < a)*2/max(a, .1)+max(0, b-R[z][3]/max(R[z][2], .1))*R[z][2]*(w < b); order = sorted((z for z in R if R[z][0] > 3 and R[z][1]/R[z][0] < a*1.8), key=lambda z: -need(z)); got = None
             for z in order:
-                parts = [p for q in zip(*[(LIFE[l]+[None]*14)[:14] for l in lives(self.k, self.roles[z], R[z][0])]) for p in q if p]; seen = set(); L = []
+                parts = [p for q in zip(*[(LIFE[l]+[None]*14)[:14] for l in lives(self.k, self.roles[z], R[z][0])]) for p in q if p]+(MORE.get(full.kind(self.k), _trade) if self.wide else []); seen = set(); L = []
                 for j, p in enumerate(parts):
                     if (z, p[0], p[1]) in self.failed or p[0] in seen or not self.fits(z, p, where): continue
                     seen.add(p[0]); s = self.P[WORD[p[0]][0] if p[0] in WORD else p[0]]['size']; area, wide = s[0]*s[1]+.2*p[3], (s[0]+.4)*(p[1] != M_)
@@ -267,7 +272,9 @@ class Fill:
                     if got: break
                     self.failed.add((z, p[0], p[1]))
                 if got: break
-            if not got: break
+            if not got:
+                if self.wide or f >= a*.96 and w >= b*.96: break
+                self.wide = 1
         self.mend()
         if any('dark at night' in str(x) for x in self.faults(self.f['things'])):          # what gave way held a lamp
             import dress

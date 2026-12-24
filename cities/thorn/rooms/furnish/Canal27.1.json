@@ -24,6 +24,7 @@
   {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:1.0", "along": 0.38, "height": 1.55}, "id": "sign-e", "pose": [-1.476, 1.958, 1.046, 0.0], "form": "thorn:FurnitureDresPegs"},
   {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-f", "pose": [3.985, 1.874, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "what is wanted at night. Here: a flute played badly, a doll, lent and a feather"},
-  {"role": "goods", "goods": "fuel", "owner": "Mirise Oren", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "s", "in": "zone:1.0", "along": 0.9}, "id": "along-a", "pose": [-1.818, -0.822, 0.0, 3.1416]}
+  {"role": "goods", "goods": "fuel", "owner": "Mirise Oren", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "s", "in": "zone:1.0", "along": 0.9}, "id": "along-a", "pose": [-1.818, -0.822, 0.0, 3.1416]},
+  {"id": "part-ab", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.151}, "why": "where the last one up sits", "user": "Mirise Oren", "pose": [-4.655, 1.637, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"}
  ],
  "left_free": [{"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

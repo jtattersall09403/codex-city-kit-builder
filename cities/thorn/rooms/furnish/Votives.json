@@ -10,7 +10,6 @@
   {"id": "ledge-a", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [0.895, 3.01, 1.35, 5.5746], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "full", "why": "small things in daily use"},
   {"id": "kept-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "temple oil", "pose": [0.905, -1.085, 0.0, 2.2907], "form": "ware:OilJar"},
-  {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"at": "berth-1", "side": "right", "gap": 0.05, "faces": "same"}, "why": "oil gets everywhere", "pose": [0.284, 3.118, 0.0, 5.5746], "form": "thorn:FurnitureThornWashstand"},
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.5}, "why": "their good clothes", "pose": [-3.231, 2.745, 0.0, 1.5708], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-10", "along": 0.05}, "why": "filled from the canal each morning", "pose": [3.23, 0.406, 0.0, 4.6569], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0-10", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [3.256, -2.176, 1.25, 4.6569], "form": "thorn:FurnitureDresWallShelf"},
@@ -24,6 +23,10 @@
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.068, -0.109, 2.163, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-b", "pose": [3.245, -3.435, 1.046, 4.6569], "form": "thorn:FurnitureDresPegs"},
   {"piece": "dres wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "e", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "id": "sign-c", "pose": [3.316, 0.351, 1.55, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
-  {"id": "goods-e", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "what is wanted at night. Here: a wreath to order, a clay hand and a jug of water"}
+  {"id": "goods-e", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "what is wanted at night. Here: a wreath to order, a clay hand and a jug of water"},
+  {"id": "part-aa", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0-11", "along": 0.967}, "why": "goods a buyer may pick up", "pose": [2.521, 1.388, 0.0, 5.5746], "form": "thorn:FurnitureDresSideboard"},
+  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "some", "why": "goods a buyer may pick up"},
+  {"id": "part-ab", "piece": "dres day bed", "role": "seat", "put": {"against": "wall-0.0-11", "along": 0.532}, "why": "where the last one up sits", "user": "the seller of offerings", "pose": [0.833, 2.668, 0.0, 5.5746], "form": "thorn:FurnitureDresDayBed"},
+  {"id": "part-ac", "piece": "dres settle", "role": "seat", "put": {"against": "wall-0.0-10", "along": 0.162}, "why": "for a buyer who is thinking about it", "user": "the seller of offerings", "pose": [3.133, -0.589, 0.0, 4.6569], "form": "thorn:FurnitureDresSettle"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

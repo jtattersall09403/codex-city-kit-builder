@@ -24,6 +24,8 @@
   {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.5}, "id": "sign-b", "pose": [-0.693, 2.556, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-f", "role": "goods", "put": {"on": "sign-b"}, "goods": "tools", "owner": "the Vicecanons", "amount": "some", "why": "small tools and spare parts. Here: a map of drowned fields, a jug and three cups for the hearing and a mug by the work"},
   {"piece": "reed wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-c", "pose": [2.555, 2.556, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-g", "role": "goods", "put": {"on": "sign-c"}, "goods": "papers", "owner": "the Vicecanons", "amount": "some", "why": "last year's papers. Here: a register, a mug gone cold and a rolled chart"}
+  {"id": "goods-g", "role": "goods", "put": {"on": "sign-c"}, "goods": "papers", "owner": "the Vicecanons", "amount": "some", "why": "last year's papers. Here: a register, a mug gone cold and a rolled chart"},
+  {"id": "part-aa", "piece": "reed long shelf", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.724}, "why": "cups, plates and the good jug", "pose": [-2.024, -0.345, 0.0, 2.8838], "form": "thorn:FurnitureReedLongShelf"},
+  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "kitchen", "owner": "the Vicecanons", "amount": "some", "why": "cups, plates and the good jug. Here: last night's soup, a bun in a rag and an apple cut in four"}
  ],
  "left_free": [{"id": "free-a", "at": "factor's-bench-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "open-floor-between-claimants-1", "why": "kept clear for its use"}]}

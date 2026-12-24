@@ -10,6 +10,6 @@
   {"id": "loose-8", "edid": "GlazedCup01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.602, -2.679, 1.63, 3.5966], "owner": "Old Tarreth and Sheelith"},
   {"id": "loose-9", "edid": "BlacksmithHammer01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.272, -2.679, 2.016, 0.0699], "owner": "Old Tarreth and Sheelith"},
   {"id": "loose-10", "edid": "BasicTankard01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.444, -2.679, 1.63, 4.7124], "owner": "Old Tarreth and Sheelith"},
-  {"id": "loose-11", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.229, 2.723, 1.692, 0.0], "owner": "Old Tarreth and Sheelith"},
-  {"id": "loose-12", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [1.748, -1.449, 0.0, 1.4547], "owner": "Old Tarreth and Sheelith"}
+  {"id": "loose-11", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-0.862, 1.642, 0.0, 3.1029], "owner": "Old Tarreth"},
+  {"id": "loose-12", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "pose": [-1.933, 1.199, 0.0, 4.68], "owner": "Old Tarreth and Sheelith"}
  ]}

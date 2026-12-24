@@ -25,8 +25,8 @@ At 90 or over: **21**. Under 90: **8**. Not yet marked by a reader: **173**. Fur
 
 | Item | Per cent | Missing |
 | --- | --- | --- |
-| Every room at the middle of its kind: floor covered | 76 | 21 of 91 rooms there; measured by interior/full.py |
-| Every room at the middle of its kind: walls used | 81 | 19 of 91 rooms there; measured by interior/full.py |
+| Every room at the middle of its kind: floor covered | 93 | 50 of 91 rooms there; measured by interior/full.py |
+| Every room at the middle of its kind: walls used | 96 | 64 of 91 rooms there; measured by interior/full.py |
 | One clean picture of every room, recorded with tools/handover.py | 0 | none recorded yet |
 | Every picture read cold, its findings cured and recorded | 0 | 16 rooms read before this rule, none by it |
 | Reed, mat, thatch and glass sheets on the shared recipes | 65 | to move to the shared recipes |
@@ -250,97 +250,97 @@ Floor covered and walls used, each beside the middle of its kind (docs/rooms-for
 
 | Room | Kind | Floor | Walls | Per cent |
 | --- | --- | --- | --- | --- |
-| ResinShopReturn1 | home | 10% of 28% | 50% of 73% | 36% |
-| Canal04 | store or works | 11% of 24% | 31% of 59% | 45% |
-| Canal04Return1.1 | store or works | 11% of 24% | 46% of 59% | 46% |
-| Canal23 | home | 14% of 28% | 34% of 73% | 47% |
-| Ulvarys | store or works | 11% of 24% | 46% of 59% | 47% |
-| Canal18 | home | 14% of 28% | 36% of 73% | 49% |
-| OldKeep | guard room | 12% of 23% | 38% of 65% | 50% |
-| TwoLanternsReturn1 | home | 14% of 28% | 50% of 73% | 50% |
-| Canal09 | home | 14% of 28% | 47% of 73% | 51% |
-| Canal26.1 | store or works | 12% of 24% | 45% of 59% | 51% |
 | MothBond | guard room | 12% of 23% | 44% of 65% | 51% |
-| Nine.1 | home | 14% of 28% | 51% of 73% | 51% |
-| GuildGranary | store or works | 19% of 24% | 31% of 59% | 52% |
-| Canal03Return1 | store or works | 13% of 24% | 47% of 59% | 55% |
-| NineReturn1.1 | bunkhouse | 13% of 24% | 41% of 66% | 56% |
-| Vicecanons | guard room | 13% of 23% | 38% of 65% | 56% |
-| Canal03 | store or works | 14% of 24% | 40% of 59% | 57% |
-| DockTavern | inn | 15% of 25% | 43% of 61% | 59% |
-| Canal05Return1 | home | 16% of 28% | 51% of 73% | 59% |
-| ThornPalace | hall | 11% of 19% | 42% of 57% | 59% |
-| Canal24 | home | 17% of 28% | 57% of 73% | 59% |
-| Canal25Return2.1 | home | 17% of 28% | 73% of 73% | 59% |
-| Canal16 | home | 17% of 28% | 50% of 73% | 60% |
-| Canal10 | apothecary | 14% of 23% | 45% of 60% | 60% |
-| Canal07 | home | 17% of 28% | 47% of 73% | 61% |
-| TwoLanterns | home | 17% of 28% | 56% of 73% | 61% |
-| Canal01 | store or works | 15% of 24% | 37% of 59% | 62% |
-| Canal15 | home | 17% of 28% | 55% of 73% | 62% |
-| NineReturn1 | general store | 17% of 20% | 39% of 62% | 62% |
-| Canal23Stilt | home | 25% of 28% | 46% of 73% | 63% |
-| ResinShop | apothecary | 14% of 23% | 41% of 60% | 63% |
-| Canal06 | rich house | 13% of 21% | 47% of 54% | 63% |
-| Canal14 | inn | 16% of 25% | 43% of 61% | 64% |
-| Canal25Return2 | home | 18% of 28% | 57% of 73% | 65% |
-| Canal02Return1 | guard room | 15% of 23% | 55% of 65% | 65% |
-| Canal17 | home | 18% of 28% | 65% of 73% | 65% |
-| SaintRorisReturn1 | home | 18% of 28% | 70% of 73% | 65% |
-| Canal01Return1 | bunkhouse | 16% of 24% | 50% of 66% | 65% |
-| Canal20 | store or works | 16% of 24% | 50% of 59% | 65% |
-| Canal05 | home | 19% of 28% | 48% of 73% | 65% |
+| Canal23 | home | 17% of 28% | 43% of 73% | 59% |
 | MothArms | general store | 13% of 20% | 51% of 62% | 66% |
-| Canal28 | store or works | 16% of 24% | 56% of 59% | 66% |
-| StoneMarket | general store | 23% of 20% | 41% of 62% | 66% |
-| MerchantHall | general store | 14% of 20% | 50% of 62% | 68% |
 | MothCaptain | guard room | 16% of 23% | 64% of 65% | 68% |
-| Canal21 | home | 21% of 28% | 50% of 73% | 69% |
-| OldKeepReturn1.1 | bunkhouse | 17% of 24% | 49% of 66% | 69% |
-| Canal04.1 | rich house | 15% of 21% | 44% of 54% | 70% |
 | Canal25Return1 | home | 20% of 28% | 76% of 73% | 70% |
-| Canal04Return1.3 | store or works | 21% of 24% | 42% of 59% | 72% |
-| Nine | temple | 13% of 16% | 39% of 55% | 72% |
-| Canal13 | general store | 18% of 20% | 45% of 62% | 72% |
-| HideStore | general store | 15% of 20% | 58% of 62% | 73% |
-| Votives | general store | 18% of 20% | 46% of 62% | 74% |
-| Canal12 | rich house | 20% of 21% | 41% of 54% | 76% |
-| Canal26 | general store | 17% of 20% | 47% of 62% | 76% |
-| OldKeepReturn1 | bunkhouse | 18% of 24% | 62% of 66% | 76% |
-| Canal04Return1 | store or works | 26% of 24% | 46% of 59% | 78% |
-| ConclaveOne | general store | 20% of 20% | 48% of 62% | 78% |
-| TollClerk | hall | 15% of 19% | 55% of 57% | 78% |
-| Canal11.1 | home | 22% of 28% | 58% of 73% | 79% |
-| Canal27.1 | guard room | 23% of 23% | 51% of 65% | 79% |
-| Canal24Return1 | general store | 17% of 20% | 49% of 62% | 80% |
+| Canal18 | home | 20% of 28% | 58% of 73% | 73% |
+| Canal24 | home | 21% of 28% | 62% of 73% | 74% |
+| Canal25Return2 | home | 21% of 28% | 72% of 73% | 74% |
+| Ulvarys | store or works | 18% of 24% | 73% of 59% | 75% |
+| TwoLanternsReturn1 | home | 22% of 28% | 73% of 73% | 80% |
 | TearFactors | inn | 22% of 25% | 49% of 61% | 80% |
-| Canal16Stilt | home | 32% of 28% | 59% of 73% | 81% |
-| TearFactors.1 | home | 29% of 28% | 61% of 73% | 84% |
-| SaltriceQueen | store or works | 20% of 24% | 66% of 59% | 84% |
-| Cardruhn.1 | rich house | 18% of 21% | 70% of 54% | 84% |
-| Canal25 | general store | 17% of 20% | 61% of 62% | 84% |
-| WestForge | smith | 18% of 21% | 56% of 64% | 86% |
-| Canal12.1 | rich house | 18% of 21% | 54% of 54% | 86% |
-| Canal08 | general store | 17% of 20% | 55% of 62% | 86% |
-| Canal18Stilt | home | 30% of 28% | 64% of 73% | 87% |
-| Canal08Return1 | general store | 19% of 20% | 55% of 62% | 88% |
-| SaintRoris | temple | 20% of 16% | 49% of 55% | 89% |
+| Canal17 | home | 23% of 28% | 74% of 73% | 81% |
+| TwoLanterns | home | 23% of 28% | 68% of 73% | 81% |
+| Canal15 | home | 23% of 28% | 70% of 73% | 81% |
+| Canal04Return1.1 | store or works | 20% of 24% | 60% of 59% | 82% |
+| Canal25Return2.1 | home | 23% of 28% | 75% of 73% | 83% |
+| Canal27.1 | guard room | 25% of 23% | 55% of 65% | 84% |
+| Canal05Return1 | home | 24% of 28% | 67% of 73% | 85% |
+| Canal16 | home | 24% of 28% | 63% of 73% | 85% |
+| GuildGranary | store or works | 27% of 24% | 50% of 59% | 85% |
+| ResinShopReturn1 | home | 24% of 28% | 88% of 73% | 85% |
+| Canal04 | store or works | 20% of 24% | 54% of 59% | 85% |
+| Canal05 | home | 24% of 28% | 63% of 73% | 86% |
+| Canal23Stilt | home | 28% of 28% | 63% of 73% | 86% |
+| Canal12 | rich house | 21% of 21% | 47% of 54% | 88% |
+| Canal16Stilt | home | 33% of 28% | 64% of 73% | 88% |
 | MothBarracks | bunkhouse | 21% of 24% | 64% of 66% | 89% |
-| Riana | books and learning | 14% of 12% | 38% of 43% | 89% |
-| Vicecanons.1 | rich house | 19% of 21% | 72% of 54% | 91% |
+| NineReturn1.1 | bunkhouse | 21% of 24% | 65% of 66% | 89% |
+| Canal10 | apothecary | 21% of 23% | 64% of 60% | 90% |
+| Canal07 | home | 27% of 28% | 65% of 73% | 90% |
+| ThornPalace | hall | 17% of 19% | 68% of 57% | 91% |
 | Canal27 | general store | 24% of 20% | 56% of 62% | 91% |
-| Canal19 | general store | 18% of 20% | 59% of 62% | 92% |
-| Canal19.1 | store or works | 23% of 24% | 57% of 59% | 97% |
+| Canal03 | store or works | 22% of 24% | 55% of 59% | 92% |
+| OldKeep | guard room | 21% of 23% | 63% of 65% | 92% |
+| DockTavern | inn | 23% of 25% | 66% of 61% | 93% |
+| Canal21 | home | 26% of 28% | 72% of 73% | 93% |
+| Canal28 | store or works | 22% of 24% | 69% of 59% | 93% |
+| Canal09 | home | 26% of 28% | 78% of 73% | 94% |
+| Cardruhn.1 | rich house | 20% of 21% | 74% of 54% | 94% |
+| Canal20 | store or works | 23% of 24% | 65% of 59% | 95% |
+| WestForge | smith | 22% of 21% | 61% of 64% | 95% |
+| Canal12.1 | rich house | 20% of 21% | 54% of 54% | 95% |
+| Canal13 | general store | 21% of 20% | 59% of 62% | 95% |
+| NineReturn1 | general store | 25% of 20% | 59% of 62% | 95% |
+| SaintRoris | temple | 22% of 16% | 52% of 55% | 95% |
+| Canal03Return1 | store or works | 23% of 24% | 67% of 59% | 95% |
+| Canal26.1 | store or works | 23% of 24% | 78% of 59% | 95% |
+| Canal06 | rich house | 20% of 21% | 62% of 54% | 96% |
+| Canal04Return1 | store or works | 29% of 24% | 56% of 59% | 96% |
+| OldKeepReturn1.1 | bunkhouse | 23% of 24% | 65% of 66% | 96% |
+| Nine.1 | home | 27% of 28% | 88% of 73% | 96% |
+| Canal02Return1 | guard room | 22% of 23% | 69% of 65% | 96% |
+| Canal14 | inn | 24% of 25% | 62% of 61% | 96% |
+| Vicecanons | guard room | 24% of 23% | 63% of 65% | 97% |
+| Canal01Return1 | bunkhouse | 23% of 24% | 65% of 66% | 97% |
+| SaintRorisReturn1 | home | 27% of 28% | 86% of 73% | 98% |
+| ResinShop | apothecary | 23% of 23% | 59% of 60% | 98% |
+| Canal04.1 | rich house | 21% of 21% | 57% of 54% | 98% |
 | Canal02 | books and learning | 13% of 12% | 42% of 43% | 98% |
 | Riana.1 | books and learning | 17% of 12% | 42% of 43% | 98% |
+| MerchantHall | general store | 20% of 20% | 83% of 62% | 98% |
 | Canal17Stilt | general store | 24% of 20% | 61% of 62% | 99% |
+| TearFactors.1 | home | 34% of 28% | 72% of 73% | 99% |
+| Canal01 | store or works | 24% of 24% | 62% of 59% | 99% |
+| OldKeepReturn1 | bunkhouse | 24% of 24% | 70% of 66% | 99% |
+| SaltriceQueen | store or works | 24% of 24% | 76% of 59% | 99% |
+| TollClerk | hall | 19% of 19% | 62% of 57% | 99% |
+| Vicecanons.1 | rich house | 21% of 21% | 78% of 54% | 100% |
 | Canal04Return1.2 | books and learning | 17% of 12% | 61% of 43% | 100% |
+| Canal04Return1.3 | store or works | 32% of 24% | 72% of 59% | 100% |
+| Canal08 | general store | 23% of 20% | 63% of 62% | 100% |
+| Canal08Return1 | general store | 21% of 20% | 63% of 62% | 100% |
 | Canal11 | rich house | 22% of 21% | 61% of 54% | 100% |
+| Canal11.1 | home | 28% of 28% | 75% of 73% | 100% |
 | Canal13.1 | store or works | 27% of 24% | 60% of 59% | 100% |
+| Canal18Stilt | home | 32% of 28% | 74% of 73% | 100% |
+| Canal19 | general store | 20% of 20% | 67% of 62% | 100% |
+| Canal19.1 | store or works | 29% of 24% | 63% of 59% | 100% |
 | Canal22 | books and learning | 31% of 12% | 56% of 43% | 100% |
 | Canal22.1 | books and learning | 26% of 12% | 76% of 43% | 100% |
+| Canal24Return1 | general store | 21% of 20% | 62% of 62% | 100% |
+| Canal25 | general store | 20% of 20% | 64% of 62% | 100% |
+| Canal26 | general store | 23% of 20% | 63% of 62% | 100% |
 | Cardruhn | rich house | 24% of 21% | 63% of 54% | 100% |
+| ConclaveOne | general store | 25% of 20% | 63% of 62% | 100% |
+| HideStore | general store | 20% of 20% | 67% of 62% | 100% |
+| Nine | temple | 17% of 16% | 56% of 55% | 100% |
+| Riana | books and learning | 17% of 12% | 47% of 43% | 100% |
+| StoneMarket | general store | 27% of 20% | 64% of 62% | 100% |
 | TollClerkReturn1 | books and learning | 12% of 12% | 45% of 43% | 100% |
+| Votives | general store | 26% of 20% | 65% of 62% | 100% |
 
 ## Left at 90
 

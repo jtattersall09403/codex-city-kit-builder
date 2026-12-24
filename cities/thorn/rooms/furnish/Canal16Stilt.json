@@ -15,6 +15,8 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-b"}, "goods": "for sale", "owner": "Setzu and Marassa", "amount": "some", "why": "the better wares, where a buyer cannot finger them"},
   {"role": "goods", "goods": "for sale", "owner": "Setzu and Marassa", "amount": "some", "why": "hung up so it is seen from the door", "put": {"hung": "n", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [1.232, 2.648, 1.35, 0.0]},
   {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "id": "sign-f", "pose": [-1.992, 1.964, 1.53, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "Setzu and Marassa", "amount": "some", "why": "what is wanted at night. Here: a cord with forty knots, a skinning knife and a whistle"}
+  {"id": "goods-d", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "Setzu and Marassa", "amount": "some", "why": "what is wanted at night. Here: a cord with forty knots, a skinning knife and a whistle"},
+  {"id": "part-aa", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.877}, "why": "water is brought up at night for the morning", "pose": [-1.84, 1.876, 0.0, 1.5708], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "part-ab", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.681}, "why": "lamp wicks, wax and thread", "pose": [1.843, -0.91, 0.0, 4.7124], "form": "thorn:FurnitureThornCoffer"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -10,6 +10,11 @@
   {"id": "loose-8", "edid": "ALPAClutterScrolls01", "record": "STAT", "on": "shelf-a", "goods": "goods-b", "pose": [-1.316, -2.062, 1.945, 1.8816], "owner": "Bralsa Hlerith"},
   {"id": "loose-9", "edid": "PaperRoll", "record": "MISC", "on": "shelf-a", "goods": "goods-b", "pose": [-1.167, -2.157, 0.869, 1.8699], "owner": "Bralsa Hlerith"},
   {"id": "loose-10", "edid": "PaperRoll", "record": "MISC", "on": "ledge-a", "goods": "goods-c", "pose": [-2.591, 2.939, 1.679, 4.8806], "owner": "Bralsa Hlerith"},
-  {"id": "loose-11", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [0.221, -0.616, 0.0, 1.1778], "owner": "Bralsa Hlerith"},
-  {"id": "loose-12", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-2.0, 1.498, 0.0, 4.9768], "owner": "Bralsa Hlerith"}
+  {"id": "loose-11", "edid": "RuinedBook02", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [-1.91, 1.301, 0.589, 1.6817], "owner": "Bralsa Hlerith"},
+  {"id": "loose-12", "edid": "GlazedCup01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [-1.669, 1.3, 0.56, 0.1498], "owner": "Bralsa Hlerith"},
+  {"id": "loose-13", "edid": "Saw01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [-1.344, 1.39, 0.674, 6.237], "owner": "Bralsa Hlerith"},
+  {"id": "loose-14", "edid": "LeatherStrips", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [-0.678, 1.301, 0.589, 0.0047], "owner": "Bralsa Hlerith"},
+  {"id": "loose-15", "edid": "BasicTankard01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [-1.059, 1.263, 0.56, 5.0216], "owner": "Bralsa Hlerith"},
+  {"id": "loose-16", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [0.286, -0.482, 0.0, 1.0839], "owner": "Bralsa Hlerith"},
+  {"id": "loose-17", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-1.337, -1.12, 0.0, 5.0322], "owner": "Bralsa Hlerith"}
  ]}

@@ -11,6 +11,8 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "papers", "owner": "Bralsa Hlerith", "amount": "some", "why": "rolled maps. Here: a small lamp shaped like a boat, a wreath of blue flowers and a contract", "serves": ["homes"]},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "every pattern in the arcade", "pose": [-2.504, 3.024, 0.0, 1.8146], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.1}, "why": "the water in it is pink", "pose": [-2.304, 2.441, 0.0, 1.8146], "form": "thorn:FurnitureThornWashstand"},
-  {"piece": "thorn small hanging", "role": "dressing", "why": "brought from the old house", "put": {"hung": "w", "in": "zone:1.0", "along": 0.9, "height": 1.6}, "id": "sign-a", "pose": [-2.371, 2.108, 1.177, 1.5708], "form": "thorn:FurnitureThornSmallHanging"}
+  {"piece": "thorn small hanging", "role": "dressing", "why": "brought from the old house", "put": {"hung": "w", "in": "zone:1.0", "along": 0.9, "height": 1.6}, "id": "sign-a", "pose": [-2.371, 2.108, 1.177, 1.5708], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "part-aa", "piece": "thorn long crate", "role": "store", "put": {"middle": ["wall-shelf-1", "dresser-1", "hearth-1"], "faces": "s"}, "why": "long goods: poles, rolled mats and oars", "pose": [-1.341, 1.308, 0.0, 0.0], "form": "thorn:FurnitureThornLongCrate"},
+  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "tools", "owner": "Bralsa Hlerith", "amount": "few", "why": "long goods: poles, rolled mats and oars. Here: a folio of house drawings and a mug by the work"}
  ],
  "left_free": []}

@@ -20,7 +20,6 @@
   {"id": "shelf-a", "piece": "dres drawer shelf", "role": "store", "put": {"fills": "dresser-1"}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-1.083, 2.458, 0.0, 6.1589], "form": "thorn:FurnitureDresDrawerShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Ixmal", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "stock-d", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.1}, "why": "cloth to be hung", "serves": ["homes"], "pose": [-4.435, 2.809, 0.0, 6.1588], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "kept-a", "piece": "cloth rack", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.9}, "why": "dry since yesterday", "pose": [-5.041, -0.954, 0.0, 1.5708], "form": "Valenwood.esp:03287C"},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.92}, "why": "kept here because it is dry", "pose": [-5.136, 2.653, 0.0, 1.5708], "form": "ware:OpenCrate"},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-1", "along": 0.2, "height": 1.4}, "why": "put down here and never moved", "pose": [-1.977, -3.784, 1.23, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "small things in daily use. Here: a pattern worked in straw, linen squares, one of each colour and a wooden toy", "serves": ["homes"]},
@@ -69,6 +68,14 @@
   {"id": "jar-h", "piece": "wide jar", "role": "store", "put": {"at": "jar-g", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [4.439, -2.262, 3.3, 4.5888], "form": "ware:StoreJar"},
   {"role": "goods", "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-5.358, 1.013, 1.35, 1.5708]},
   {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "w", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "id": "sign-e", "pose": [-5.292, -1.153, 1.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-i", "role": "goods", "put": {"on": "sign-e"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "the good things, out of reach. Here: an amber drop, a letter and a bowl of nothing much"}
+  {"id": "goods-i", "role": "goods", "put": {"on": "sign-e"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "the good things, out of reach. Here: an amber drop, a letter and a bowl of nothing much"},
+  {"id": "part-aa", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.623}, "why": "brine, tar and lamp oil", "pose": [-4.879, -0.537, 0.0, 1.5708], "form": "thorn:FurnitureThornCaskCradle"},
+  {"id": "part-ab", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.554}, "why": "the day's receipts", "pose": [-5.173, 0.562, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-ac", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.1-6", "along": 0.623}, "why": "letters are written here when the house is quiet", "user": "Ixmal", "pose": [-2.492, 2.082, 3.3, 6.1588], "form": "thorn:FurnitureReedSmallTable"},
+  {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "letters are written here when the house is quiet. Here: a pillow, a cup with no handle and a peg"},
+  {"id": "part-ad", "piece": "reed long shelf", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.99}, "why": "cups, plates and the good jug", "pose": [-4.475, -3.322, 3.3, 3.1416], "form": "thorn:FurnitureReedLongShelf"},
+  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "cups, plates and the good jug. Here: a beaker of sour beer, a fish on a leaf and last night's soup"},
+  {"id": "part-ae", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0b-6", "along": 0.28}, "why": "finished work, waiting to be fetched", "pose": [3.859, 2.343, 0.0, 5.176], "form": "thorn:FurnitureDresSideboard"},
+  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "finished work, waiting to be fetched. Here: tongs, gloves and a broken hinge"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

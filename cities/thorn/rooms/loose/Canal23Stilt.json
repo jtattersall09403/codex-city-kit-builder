@@ -6,13 +6,6 @@
   {"id": "loose-4", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "bench-a", "goods": "goods-a", "pose": [0.308, 2.457, 0.814, 1.4353], "owner": "Never-Short"},
   {"id": "loose-5", "edid": "Spigot01", "record": "ACTI", "on": "bench-a", "goods": "goods-a", "pose": [0.392, 2.332, 0.8, 4.8402], "owner": "Never-Short"},
   {"id": "loose-6", "edid": "BlacksmithHammer01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [0.572, 2.332, 1.186, 0.076], "owner": "Never-Short"},
-  {"id": "loose-7", "edid": "Lockpick", "record": "MISC", "on": "sign-f", "goods": "goods-b", "pose": [-1.459, 2.684, 1.63, 3.0771], "owner": "Never-Short"},
-  {"id": "loose-8", "edid": "MothWingBlue", "record": "INGR", "on": "sign-f", "goods": "goods-b", "pose": [-1.165, 2.619, 1.63, 4.6142], "owner": "Never-Short"},
-  {"id": "loose-9", "edid": "BasicKnife01", "record": "MISC", "on": "sign-f", "goods": "goods-b", "pose": [-0.895, 2.655, 1.63, 4.8064], "owner": "Never-Short"},
-  {"id": "loose-10", "edid": "SaxhleelBoneDagger", "record": "STAT", "on": "sign-f", "goods": "goods-b", "pose": [-1.722, 2.7, 1.644, 4.7913], "owner": "Never-Short"},
-  {"id": "loose-11", "edid": "XanmeerNisswoCoin", "record": "MISC", "on": "sign-f", "goods": "goods-b", "pose": [-1.608, 2.648, 1.63, 3.728], "owner": "Never-Short"},
-  {"id": "loose-12", "edid": "WallBasket03", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.217, 2.78, 1.533, 0.0], "owner": "Never-Short"},
-  {"id": "loose-13", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [1.752, 2.413, 0.0, 1.5487], "owner": "Never-Short"},
-  {"id": "loose-14", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [1.793, 1.893, 0.0, 3.4687], "owner": "Never-Short"},
-  {"id": "loose-15", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.445, -2.304, 0.0, 6.2657], "owner": "Never-Short"}
+  {"id": "loose-7", "edid": "WallBasket04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.242, 2.781, 1.585, 0.0], "owner": "Never-Short"},
+  {"id": "loose-8", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [1.8, 2.541, 0.0, 3.1204], "owner": "Never-Short"}
  ]}

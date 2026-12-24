@@ -13,9 +13,10 @@
   {"id": "ledge-b", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-1.992, -1.328, 1.23, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "Old Tarreth and Sheelith", "amount": "some", "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish", "serves": ["homes"]},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.08}, "why": "clothes for the other season", "pose": [-1.474, 2.446, 0.0, 0.0], "form": "ware:OpenCrate"},
-  {"role": "goods", "goods": "tools", "owner": "Old Tarreth and Sheelith", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-1.232, 2.648, 1.35, 0.0]},
   {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.5}, "id": "sign-a", "pose": [-1.18, -2.682, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "Old Tarreth and Sheelith", "amount": "some", "why": "small tools and spare parts. Here: a cake cut in two, two cups that never leave the table and a bucket with a rope handle"},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.6}, "id": "sign-b", "pose": [-2.09, 1.141, 1.215, 1.5708], "form": "King of the Murkmire.esp:0157E5"}
+  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.6}, "id": "sign-b", "pose": [-2.09, 1.141, 1.215, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "part-ab", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-4", "along": 0.891}, "why": "boots come off here", "user": "Old Tarreth and Sheelith", "pose": [1.924, -1.595, 0.0, 4.7124], "form": "thorn:FurnitureWatchBench"},
+  {"id": "sign-by-n", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-1", "along": 0.15, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-1.222, 2.663, 1.177, 0.0], "form": "thorn:FurnitureThornSmallHanging"}
  ],
  "left_free": []}

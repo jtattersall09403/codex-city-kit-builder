@@ -4,6 +4,8 @@
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "two lists of the same crates", "serves": ["homes"], "must": true, "pose": [-1.204, -0.344, 0.0, 2.3355], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "desk-a", "side": "left", "slide": 0.8}, "why": "whoever works here sits to it", "user": "two lists of the same crates", "must": true, "pose": [-0.836, -0.971, 0.0, 0.7647], "form": "thorn:FurnitureReedStool"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Meekus-Ra", "amount": "some", "why": "two lists of the same crates. Here: two lists of the same crates, a manifest with one line too many and a mug gone cold", "serves": ["homes"]},
-  {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.75}, "why": "it was here when he came", "pose": [0.908, -1.434, 1.343, 4.4518], "form": "thorn:FurnitureReedStar"}
+  {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.75}, "why": "it was here when he came", "pose": [0.908, -1.434, 1.343, 4.4518], "form": "thorn:FurnitureReedStar"},
+  {"id": "part-aa", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-3.0-3", "along": 0.909}, "why": "meal and beans", "pose": [0.29, -1.775, 0.0, 4.4518], "form": "thorn:FurnitureThornSackPile"},
+  {"id": "part-ab", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-3.0-3", "along": 0.001}, "why": "seals, wax and what is signed", "pose": [1.705, 2.349, 0.0, 4.4518], "form": "thorn:FurnitureThornCoffer"}
  ],
  "left_free": []}

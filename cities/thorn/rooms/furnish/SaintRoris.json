@@ -19,6 +19,7 @@
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the Temple", "amount": "some", "why": "small things in daily use. Here: a crutch of a cane, no longer needed, bread for the poor and a feather", "serves": ["roris-shrine"]},
   {"id": "sign-a", "piece": "hall hanging", "role": "dressing", "put": {"hung": "wall-0.0-8", "along": 0.5, "height": 1.5}, "why": "to cover a bare wall", "pose": [4.344, 0.149, 0.522, 4.765], "form": "thorn:FurnitureHallHanging"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-9", "along": 0.05}, "why": "kept cool against the stone", "pose": [-3.94, 9.484, 0.0, 0.0], "form": "ware:OilJar"},
-  {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-4.508, 9.484, 0.0, 0.0], "form": "ware:StoreJar"}
+  {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-4.508, 9.484, 0.0, 0.0], "form": "ware:StoreJar"},
+  {"id": "part-aa", "piece": "hall settle", "role": "seat", "put": {"against": "wall-0.0-8", "along": 0.577}, "why": "people sit here when nothing is being said", "user": "the Temple", "pose": [4.212, -1.118, 0.0, 4.765], "form": "thorn:FurnitureHallSettle"}
  ],
  "left_free": []}

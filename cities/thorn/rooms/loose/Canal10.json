@@ -26,10 +26,8 @@
   {"id": "loose-24", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-g", "pose": [0.038, -1.379, 7.214, 1.0717], "owner": "Paalu"},
   {"id": "loose-25", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-g", "pose": [0.102, -1.203, 7.0, 5.6603], "owner": "Paalu"},
   {"id": "loose-26", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-3.277, 0.343, 0.16, 5.8185], "owner": "Paalu"},
-  {"id": "loose-27", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [2.697, -0.28, 0.0, 2.6666], "owner": "Paalu"},
-  {"id": "loose-28", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [2.17, -0.025, 0.257, 3.7466], "owner": "Paalu"},
-  {"id": "loose-29", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [1.941, -2.513, 3.1, 5.8701], "owner": "Paalu"},
-  {"id": "loose-30", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.483, -2.306, 3.1, 0.6669], "owner": "Paalu"},
-  {"id": "loose-31", "edid": "GlazedCandles01", "record": "MISC", "on": "bed-a", "pose": [2.54, -2.06, 6.2, 5.7594], "owner": "Paalu, when the rain comes in at night"},
-  {"id": "loose-32", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [1.515, -2.066, 6.2, 5.6798], "owner": "Paalu"}
+  {"id": "loose-27", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [1.292, -2.155, 3.1, 5.7897], "owner": "Paalu"},
+  {"id": "loose-28", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [1.703, -2.435, 3.1, 1.7866], "owner": "Paalu"},
+  {"id": "loose-29", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "bed-a", "pose": [1.945, -2.1, 6.2, 0.9479], "owner": "Paalu, when the rain comes in at night"},
+  {"id": "loose-30", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "pose": [1.23, -2.27, 6.2, 5.7118], "owner": "Paalu"}
  ]}

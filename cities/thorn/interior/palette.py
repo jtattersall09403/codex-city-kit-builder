@@ -372,17 +372,12 @@ def cloth():
 
 
 def glass(name='glass', tone=(1., 1., 1.)):
-    """Windows as seen from inside by day: warm glass and light behind bars."""
-    y, x = np.mgrid[0:N, 0:N].astype('f4'); u, v = x/N*2 % 1, y/N*2 % 1; cx, cy = x < N/2, y >= N/2; out = np.zeros((N, N, 3), 'f4'); H = np.zeros((N, N), 'f4'); sky = np.clip(.75+.35*(1-v)+.35*noise(111, 5, 4), .3, 1.4)
-    def lat(k, w, aspect=1.6): a, b = (u*k+v*k*aspect) % 1, (u*k-v*k*aspect) % 1; return np.clip((w-np.minimum(np.minimum(a, 1-a), np.minimum(b, 1-b)))/.03, 0, 1), np.floor(u*k+v*k*aspect)*7+np.floor(u*k-v*k*aspect)*13
-    b1, i1 = lat(5, .06); R = np.random.default_rng(2); t = R.uniform(.55, 1.25, 97)[(i1.astype(int)) % 97]; amber = np.array([1., .50, .12])*(sky*t)[..., None]
-    b2, _ = lat(7, .16); day = np.array([1., .86, .62])*sky[..., None]
-    g = np.minimum(np.abs((u*4) % 1-.5), np.abs((v*6) % 1-.5)); b3 = np.clip((.07-g)/.02, 0, 1); gl = np.array([.95, .74, .42])*(sky*(1+.25*noise(112, 40, 3)))[..., None]
-    s = (v*11) % 1; b4 = np.clip((.70-s)/.05, 0, 1); lv = np.array([1., .83, .55])*sky[..., None]
-    for q, bar, col, tone in (((cx & cy), b1, amber, (.05, .035, .02)), ((~cx & cy), b2, day, (.10, .065, .03)), ((cx & ~cy), b3, gl, (.05, .032, .02)), ((~cx & ~cy), b4, lv, (.15, .095, .045))):
-        out[q] = (col*(1-bar[..., None])+np.array(tone)*bar[..., None])[q]; H[q] = bar[q]
-    out *= np.array(tone, 'f4'); Image.fromarray((srgb(np.clip(out*(H < .5)[..., None], 0, 1))*255).astype('u1')).save(MAPS/f'{name}_g.png', compress_level=1)
-    return np.clip(out*.6, 0, 1), slopes(gaussian_filter(H, 1.5), .012, 2.), .5
+    """Windows as seen from inside by day, from the shared recipe: amber panes, a lattice, a barred window and a louvre. The light goes into a sheet beside it."""
+    timber(); from sheets import glass as G
+    t = lambda *c: tuple(int(v*k) for v, k in zip(c, tone)); W = G.Window; lamp = t(255, 226, 180)
+    (c, h, s, m, g), _ = G.four(dict(barred=W('square', (4, 6), (((222, 200, 160), .7), ((208, 180, 134), .3)), (62, 42, 26), .030, .012, .45, lamp=lamp, even=.8, seed=3), louvre=W('slat', (1, 11), (((226, 204, 160), 1.),), (98, 68, 40), .02, .012, .2, lamp=lamp, even=.8, seed=4),
+                                     amber=W('lozenge', (5, 8), (((226, 150, 54), .6), ((196, 112, 36), .25), ((236, 180, 90), .15)), (44, 36, 28), .012, .004, .85, lamp=lamp, even=.7, seed=5), lattice=W('lozenge', (7, 11), (((222, 200, 156), 1.),), (78, 54, 32), .022, .010, .3, lamp=lamp, even=.8, seed=6)), N)
+    Image.fromarray((srgb(np.clip(g*.62, 0, 1))*255).astype('u1')).save(MAPS/f'{name}_g.png', compress_level=1); return c*.55, slopes(h, 1., m), s
 
 
 def lampglass():
@@ -396,7 +391,7 @@ def build(names=None, force=False):
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
     shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+inspect.getsource(pale)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+inspect.getsource(pale)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(glass)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', 'glass')) if k in ('glass', 'lampglass') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

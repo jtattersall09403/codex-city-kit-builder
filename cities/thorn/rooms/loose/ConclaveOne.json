@@ -56,12 +56,13 @@
   {"id": "loose-54", "edid": "ALPAClutterScrolls01", "record": "STAT", "on": "mid-a", "goods": "goods-d", "pose": [1.307, 0.164, 0.84, 3.2072], "owner": "the enchanter"},
   {"id": "loose-55", "edid": "FoodCabbage", "record": "ALCH", "on": "mid-a", "goods": "goods-d", "pose": [1.486, 0.502, 0.983, 2.6932], "owner": "the enchanter"},
   {"id": "loose-56", "edid": "TeeLel", "record": "ALCH", "on": "mid-a", "goods": "goods-d", "pose": [1.696, 0.18, 0.84, 1.5708], "owner": "the enchanter"},
-  {"id": "loose-57", "edid": "GlazedJugSmall01", "record": "MISC", "on": "bed-a", "pose": [-0.618, -0.659, 0.0, 4.4187], "owner": "enchanter and spell seller"},
-  {"id": "loose-58", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [0.628, 2.396, 0.0, 2.9957], "owner": "the enchanter"},
-  {"id": "loose-59", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [1.178, 2.251, 0.0, 5.3957], "owner": "the enchanter"},
-  {"id": "loose-60", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [5.415, 0.713, 0.0, 1.8329], "owner": "the enchanter"},
-  {"id": "loose-61", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [4.89, 0.96, 0.0, 2.9129], "owner": "the enchanter"},
-  {"id": "loose-62", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [2.141, -1.668, 0.0, 5.9385], "owner": "the enchanter"},
-  {"id": "loose-63", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [3.823, 1.533, 0.0, 2.6185], "owner": "the enchanter"},
-  {"id": "loose-64", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-3.867, -0.311, 0.0, 6.0781], "owner": "the enchanter"}
+  {"id": "loose-57", "edid": "Book2CommonRealBarenziahV1", "record": "BOOK", "on": "part-ad", "goods": "goods-part-ad", "pose": [-1.577, 1.29, 0.603, 1.5664], "owner": "the enchanter"},
+  {"id": "loose-58", "edid": "Saw01", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "pose": [-0.952, 1.289, 0.674, 0.044], "owner": "the enchanter"},
+  {"id": "loose-59", "edid": "BasicTankard01", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "pose": [-0.455, 1.331, 0.56, 0.6032], "owner": "the enchanter"},
+  {"id": "loose-60", "edid": "BasicTankard01", "record": "MISC", "on": "bed-a", "pose": [-1.078, -0.252, 0.0, 1.3666], "owner": "enchanter and spell seller"},
+  {"id": "loose-61", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [5.424, 0.684, 0.0, 2.7348], "owner": "the enchanter"},
+  {"id": "loose-62", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [0.64, 2.4, 0.0, 3.0732], "owner": "the enchanter"},
+  {"id": "loose-63", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [1.075, 2.406, 0.0, 3.0732], "owner": "the enchanter"},
+  {"id": "loose-64", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [0.384, -1.299, 0.0, 5.9724], "owner": "the enchanter"},
+  {"id": "loose-65", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [0.914, -1.134, 0.0, 6.0924], "owner": "the enchanter"}
  ]}

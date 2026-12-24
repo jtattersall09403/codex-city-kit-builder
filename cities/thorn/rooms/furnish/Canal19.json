@@ -22,6 +22,8 @@
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-3.567, -5.014, 0.0, 1.5733], "form": "ware:StoreJar"},
   {"role": "goods", "goods": "stores", "owner": "Bralsa Hlerith", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.6, "put": {"against": "w", "in": "zone:0.0", "along": 0.1}, "id": "along-a", "pose": [-3.358, -2.378, 0.0, 1.5708]},
   {"role": "goods", "goods": "fuel", "owner": "Bralsa Hlerith", "amount": "some", "why": "dry wood for a week", "wide": 0.6, "put": {"against": "e", "in": "zone:0.0", "along": 0.9}, "id": "along-b", "pose": [3.455, 0.382, 0.0, 4.7124]},
-  {"role": "goods", "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "some", "why": "hung up so it is seen from the door", "put": {"hung": "e", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [3.674, 0.712, 1.35, 4.7124]}
+  {"role": "goods", "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "some", "why": "hung up so it is seen from the door", "put": {"hung": "e", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [3.674, 0.712, 1.35, 4.7124]},
+  {"id": "part-aa", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0-5", "along": 1.0}, "why": "goods a buyer may pick up", "pose": [-0.441, -3.073, 0.0, 3.8502], "form": "thorn:FurnitureDresSideboard"},
+  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "some", "why": "goods a buyer may pick up"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -16,6 +16,8 @@
   {"piece": "dres wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.5}, "id": "sign-a", "pose": [-0.01, 1.881, 1.35, 0.0], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the factors of Tear", "amount": "some", "why": "small tools and spare parts. Here: a silver plate brought from home, a letter from Tear and a rag stiff with wax"},
   {"piece": "dres wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [-1.789, 1.869, 1.35, 0.0], "form": "thorn:FurnitureDresWallShelf"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the factors of Tear", "amount": "some", "why": "last year's papers. Here: a contract, unsigned, a travelling inkwell and a petition"}
+  {"id": "goods-c", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the factors of Tear", "amount": "some", "why": "last year's papers. Here: a contract, unsigned, a travelling inkwell and a petition"},
+  {"id": "part-aa", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.657}, "why": "bedding by day", "pose": [-1.212, -0.671, 0.0, 3.4687], "form": "thorn:FurnitureThornWardrobe"},
+  {"id": "part-ab", "piece": "dres bench", "role": "seat", "put": {"against": "wall-1.0-3", "along": 0.853}, "why": "baskets are set down here on the way in", "user": "the factors of Tear", "pose": [-2.447, -1.244, 0.0, 3.4687], "form": "thorn:FurnitureDresBench"}
  ],
  "left_free": []}

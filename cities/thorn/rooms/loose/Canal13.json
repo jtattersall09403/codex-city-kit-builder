@@ -98,9 +98,9 @@
   {"id": "loose-96", "edid": "PearlSmall", "record": "INGR", "on": "shelf-a", "goods": "goods-c", "pose": [1.622, -2.151, 1.134, 2.982], "owner": "Nakuma"},
   {"id": "loose-97", "edid": "PearlSmall", "record": "INGR", "on": "shelf-a", "goods": "goods-c", "pose": [1.682, -2.061, 1.134, 2.3711], "owner": "Nakuma"},
   {"id": "loose-98", "edid": "PearlSmall", "record": "INGR", "on": "shelf-a", "goods": "goods-c", "pose": [1.562, -2.121, 1.134, 1.5852], "owner": "Nakuma"},
-  {"id": "loose-99", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-2.198, -2.433, 1.66, 3.1416], "owner": "Nakuma"},
-  {"id": "loose-100", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "pose": [-3.841, -1.134, 0.0, 4.6595], "owner": "Nakuma"},
-  {"id": "loose-101", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [-3.436, -1.004, 0.0, 4.7795], "owner": "Nakuma"},
-  {"id": "loose-102", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.408, 0.834, 0.257, 3.6442], "owner": "Nakuma"},
-  {"id": "loose-103", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [0.858, 0.985, 0.0, 3.7642], "owner": "Nakuma"}
+  {"id": "loose-99", "edid": "Lavender", "record": "INGR", "on": "part-aa", "goods": "goods-part-aa", "pose": [-2.647, -0.584, 0.926, 3.4919], "owner": "Nakuma"},
+  {"id": "loose-100", "edid": "TeeLel", "record": "ALCH", "on": "part-aa", "goods": "goods-part-aa", "pose": [-2.303, -0.419, 1.64, 2.0224], "owner": "Nakuma"},
+  {"id": "loose-101", "edid": "WallBasket04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-2.192, -2.391, 1.623, 3.1416], "owner": "Nakuma"},
+  {"id": "loose-102", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [-1.492, -0.057, 0.0, 3.7028], "owner": "Nakuma"},
+  {"id": "loose-103", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.104, -2.025, 0.0, 6.1697], "owner": "Nakuma"}
  ]}

@@ -600,6 +600,7 @@ def job(a):
     res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res))
     import hand
     if k in hand.HAND: hand.put(k)          # what one person put in by hand goes in again
+    import fuller; fuller.put(k)          # and so does what brought the room to the middle of its kind
     return k, *res, time.time()-t
 
 
