@@ -310,13 +310,13 @@ def trim(out, n=2048):
     joints, tones = [.42, 1.32, 2.02, 3.07, 3.87], np.random.default_rng(16).uniform(.84, 1.12, 5)
     x_ = np.arange(n) / k
     c = c * tones[np.searchsorted(joints, x_) % 5][None, :, None]
-    nose = np.exp(-((y - .28) / .028) ** 2)
-    c = mix(c, PALE * 1.05, (nose * sat(.65 + .3 * mid)) * .55)
+    nose = np.maximum(np.exp(-((y - .28) / .028) ** 2), np.exp(-((y - .306) / .015) ** 4))   # over the arris and down it: from below only the riser shows
+    c = mix(c, PALE * 1.05, (nose * sat(.75 + .3 * mid)) * .62)
     back = np.exp(-(y / .05) ** 2) + np.exp(-((y - .47) / .035) ** 2)
     c = mix(c, DARK * .8, sat(back * .62))
     c = mix(c, MOSS * .95, sat(back * .8 + .3 * big - .35) * .7)
-    under = step(.286, .315, y)                      # the riser stands in its own nosing's shade, or a flight reads as a ramp from afar
-    c = c * (1 - .42 * under * (1 - .45 * step(.33, .46, y)))[..., None]
+    under = step(.320, .334, y)                      # the riser stands in its own nosing's shade, or a flight reads as a ramp from afar
+    c = c * (1 - .52 * under * (1 - .72 * step(.335, .43, y)))[..., None]
     for x in joints:                                 # each step its own run of stones
         i = int((x % 4) * k)
         c[:, i - 2:i + 2] *= .5
