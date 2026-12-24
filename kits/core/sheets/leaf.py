@@ -1,5 +1,5 @@
 """Leaves for every city, cut out of one sheet: a bush, a fern, tall grass, a palm frond, a flowering climber, ivy and two
-hanging curtains. Eight cells, one draw however many plants stand together.
+hanging curtains, and the three pictures a climber is built of. Eight cells, one draw however many plants stand together.
 
     from sheets import leaf
     colour, height, shine, metres, alpha = leaf.leaf(leaf.Leaf(low=(52, 74, 34), high=(120, 140, 66)))
@@ -8,7 +8,8 @@ hanging curtains. Eight cells, one draw however many plants stand together.
 From Thorn's streets (the plants, the flowers) and Tsonac's (the curtains, the colour that runs on under the cut).
 * Every leaf has its own depth: deep ones dark, near ones pale. A flat green cut-out never looks full.
 * Light must pass through: use a two sided material, and point the card's normals up and outward from the plant.
-* A Hist is never made here, and not a wild tree either: the game's own are used.
+* What grows from earth (a pot's plant, a fern, a shrub, a tree, a Hist) is the game's own, asked for by a row: docs/plant-kit.md.
+* Climbers and what hangs over a wall are made, by lite/climber.py, from `mat`, `trails` and `posy`.
 """
 from dataclasses import dataclass, replace
 import numpy as np
@@ -18,7 +19,8 @@ from .field import noise
 from .masonry import lin
 
 METRES = 2.
-PLANTS = ('bush', 'fern', 'grass', 'palm', 'flower', 'ivy', 'curtain', 'beard')        # and 'broad' and 'bloom': see Leaf.plants
+PLANTS = ('bush', 'fern', 'grass', 'palm', 'flower', 'ivy', 'curtain', 'beard')        # and 'broad', 'bloom', 'mat', 'trails', 'posy': see Leaf.plants
+CLIMBER = ('mat', 'trails', 'posy', 'mat2')             # what lite/climber.py lays: Leaf(plants=CLIMBER + four more)
 
 
 def cells(look=None):
@@ -27,6 +29,8 @@ def cells(look=None):
 
 CELLS = cells()
 HANG = ('bloom', 'flower', 'ivy', 'curtain', 'beard')
+FORMS = dict(heart=((0, .06, .22, .48, .76, 1.), (.10, .62, 1., .80, .36, 0), .46), lance=((0, .12, .36, .66, .86, 1.), (.10, .62, 1., .74, .34, 0), .24),
+             lobed=((0, .08, .24, .40, .52, 1.), (.12, .70, 1., .50, .58, 0), .54), bract=((0, .14, .36, .62, .84, 1.), (.16, .74, 1., .94, .60, .10), .86))          # places along a leaf, half widths there, width to length
 
 
 @dataclass(frozen=True)
@@ -40,7 +44,10 @@ class Leaf:
     full: float = 1.                    # how many
     dry: float = .15                    # share of dry leaves
     flowers: float = .5
-    plants: tuple = PLANTS              # any eight. 'broad' is a clump of wide leaves from the ground, 'bloom' a wall of flowers
+    plants: tuple = PLANTS              # any eight. 'broad' is a clump of wide leaves from the ground, 'bloom' a wall of flowers, 'mat' a
+    #                                     ragged mass of leaf, 'mat2' another, 'trails' two hanging shoots side by side, 'posy' two sprays of flower
+    size: float = 1.                    # a climber's leaf: 1 is 7 cm, 1.8 a big jungle leaf
+    form: str = 'heart'                 # a climber's leaf: heart, lance or lobed
     seed: int = 1
 
 
@@ -89,7 +96,34 @@ def leaf(look=Leaf(), n=1024):
         for d, v in zip(D, (tuple(int(q) for q in c), 255, int(40 + 160 * z))):
             d.line(pts, fill=v, width=max(1, int(w)), joint='curve')
 
+    def lamina(x, y, a, L, z, c=None, form=None, fold=0., box=None):
+        """One leaf of a climber: its shadow on what lies beneath, a lit and a shaded half, ribs. fold: -1 to 1, how far it is turned."""
+        t, m, wide = [np.array(q) for q in FORMS[form or look.form]]
+        m = m * L * wide * .5 * (look.broad if c is None else 1.)
+        ang = a + r.normal(0, .28) * t
+        px, py = x + L * t * np.cos(ang), y + L * t * np.sin(ang)
+        nx, ny = -np.sin(ang), np.cos(ang)
+        up, dn = [np.stack([px + g * nx * m, py + g * ny * m], 1) for g in (1 - max(fold, 0), -(1 + min(fold, 0)))]
+        ring, mid = np.concatenate([up, dn[::-1]]), np.stack([px, py], 1)
+        if box and (ring.min(0) < box[:2]).any() | (ring.max(0) > box[2:]).any():
+            return
+        P = lambda q: [tuple(v) for v in q.tolist()]
+        C = lambda q: tuple(int(v) for v in np.clip(q, 0, 255))
+        c = tone(z) if c is None else np.asarray(c, float)
+        D[0].polygon(P(ring + [L * .05, L * .10]), fill=C(np.array(look.low) * .42 if form is None else c * .5))        # colour only: it shows where a leaf is under it
+        lit, dim = (up, dn) if ny[2] * .7 + nx[2] * .7 < 0 else (dn, up)
+        D[0].polygon(P(ring), fill=C(c * .80))
+        D[0].polygon(P(np.concatenate([lit, mid[::-1]])), fill=C(c * 1.12))
+        for i in (1, 2, 3):
+            for q in (up, dn):
+                D[0].line(P(np.stack([mid[i], q[i + 1] * .8 + mid[i + 1] * .2])), fill=C(c * (1.24 if q is lit else .94)), width=max(1, int(L / 34)))
+        D[0].line(P(mid), fill=C(c * 1.32 + 8), width=max(1, int(L / 22)))
+        D[1].polygon(P(ring), fill=255)
+        D[2].polygon(P(ring), fill=int(30 + 150 * z))
+        D[2].polygon(P(np.concatenate([lit, mid[::-1]])), fill=int(70 + 180 * z))
+
     W, T = k / 4, k / 2                                     # one cell, in pixels: W is half a metre
+    leaf7 = .07 / METRES * k * look.size                    # a climber's leaf in pixels
     for name, (u0, v0, _, _) in cells(look).items():
         x0, y0 = u0 * k, v0 * k
         box = (x0 + 8, y0 + 8, x0 + W - 8, y0 + T - 8)
@@ -135,6 +169,52 @@ def leaf(look=Leaf(), n=1024):
                 c = np.clip(np.array(look.bloom) * (.55 + .6 * z) * r.uniform(.9, 1.15), 0, 255)
                 for j in range(3):
                     blade(x, y, t + j * 2.09, W * .050, W * .017 / look.broad, z, c, box=box)
+        elif name in ('mat', 'mat2'):                       # a mass of leaf half a metre by one, shoots down it, ragged all round and holed
+            lobes = [(.5 + r.uniform(-.14, .14), v, r.uniform(.30, .44), r.uniform(.12, .18)) for v in np.linspace(.12, .88, 7)]
+            for i in range(7):
+                q = np.linspace(.04, r.uniform(.6, .95), 12)
+                stalk(zip(x0 + W * (.5 + r.uniform(-.22, .22) + .07 * np.sin(q * 7 + i)), y0 + T * q), 5, .25)
+            gaps = [(*r.uniform((.2, .1), (.8, .9)), r.uniform(.02, .05)) for _ in range(8)]
+            for z in np.sort(r.random(N(900 / look.size ** 1.7))):
+                u, v = r.random(2)
+                d = max(1 - ((u - a) / b) ** 2 - ((v - c) / e) ** 2 for a, c, b, e in lobes)
+                if d < .55 * r.random() or min(np.hypot((u - a) * W, (v - b) * T) - c * W * 1.6 for a, b, c in gaps) < 0:
+                    continue
+                lamina(x0 + W * u, y0 + T * v, np.pi / 2 + r.normal(0, .8), leaf7 * r.uniform(.65, 1.25), z * (.55 + .45 * min(d * 2, 1)), fold=r.normal(0, .35), box=box)
+        elif name == 'trails':                              # two shoots, one in each half of the cell, thick above and one leaf wide at the tip
+            for side in (.25, .75):
+                q = np.linspace(0, 1, 40) * .97 * T
+                px = x0 + W * (side + .05 * np.sin(q / T * 9 + side * 9) * q / T)
+                half = (x0 + W * (side - .24), box[1], x0 + W * (side + .24), box[3])
+                stalk(zip(px, top + q), 5, .35)
+                Q = []
+                for v in np.arange(0, .955, .026 * look.size ** .5):
+                    for s in (-1, 1):
+                        g = 1.1 - .55 * v
+                        Q.append((r.random(), v + r.uniform(-.008, .008), s, g))
+                        if v < .62 and r.random() < .75 - v:
+                            Q.append((r.random() * .6, v, s * r.uniform(.2, 1), g))
+                for z, v, s, g in sorted(Q):
+                    lamina(np.interp(v * T, q, px) + s * W * .02, top + v * T, np.pi / 2 - s * r.uniform(.35, 1.15), min(leaf7 * g * r.uniform(.8, 1.1), W * .2), z * .8 + .2, fold=r.normal(0, .35), box=half)
+        elif name == 'posy':                                # two sprays of papery flower, one above the other, a few leaves behind each
+            for mid in (.25, .75):
+                part = (box[0], y0 + T * (mid - .245), box[2], y0 + T * (mid + .245))
+                knots = [(.5 + r.normal(0, .13), mid + r.normal(0, .07), r.uniform(.11, .20)) for _ in range(9)]
+                for i in range(N(34)):
+                    a, b, e = knots[i % 9]
+                    lamina(x0 + W * (a + r.normal(0, .12)), y0 + T * (b + r.normal(0, .06)), r.uniform(0, 6.28), leaf7 * r.uniform(.7, 1.1), .25 * r.random(), box=part)
+                for z in np.sort(r.random(N(170))):
+                    a, b, e = knots[int(r.integers(9))]
+                    t, d = r.uniform(0, 6.28), e * np.sqrt(r.random())
+                    x, y, t = x0 + W * (a + d * np.cos(t)), y0 + T * (b + d * .55 * np.sin(t)), r.uniform(0, 6.28)
+                    c = np.array(look.bloom) * (.42 + .62 * z) * r.uniform(.88, 1.12)
+                    c = c + (255 - c) * .16 * max(0, z - .7) / .3               # old bracts pale where the sun takes them
+                    flat = r.uniform(.55, 1.)
+                    for j in range(3):
+                        g = t + j * 2.09 + r.normal(0, .12)
+                        lamina(x, y, np.arctan2(np.sin(g) * flat, np.cos(g)), .046 / METRES * k * np.hypot(np.cos(g), np.sin(g) * flat), z, c, 'bract', r.uniform(-.2, .2), part)
+                    if z > .5:
+                        D[0].ellipse([x - 5, y - 5, x + 5, y + 5], fill=(236, 222, 176))
         elif name == 'palm':                                # one frond, seen from above, foot at the bottom
             t = np.linspace(0, 1, 46)
             px, py = cx + W * .05 * np.sin(2 * t), foot - T * .96 * t
