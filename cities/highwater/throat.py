@@ -73,7 +73,7 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
-HOLE = 11500                     # triangles
+HOLE = 7900                     # triangles
 
 
 def outside(stake=0.):
@@ -110,7 +110,7 @@ def outside(stake=0.):
         E = np.moveaxis(F, a, 0)
         E[0], E[-1] = -.1, -.1
     end, e = way[-1], unit((way[-1]-way[-2])*(1, 1, 0))
-    keep = lambda m: (m[:, 2] > -1.35) & ~(((m-end) @ e > 0) & (np.linalg.norm(m-end-(0, 0, 1.1), axis=1) < 1.9))
+    keep = lambda m: m[:, 2] > -1.35             # the rock goes on behind the dark end: from the bank above one would look in
     V, T, deep, N = sculpt.skin(F, ax, HOLE, keep)
     d, i = cKDTree(way+Z*(FLAT*r)[:, None]).query(V)
     into = np.clip((d < r[i]+.45)*k[i], 0, 1)

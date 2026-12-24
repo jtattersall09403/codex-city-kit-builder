@@ -13,7 +13,7 @@ from outline import turned
 from lite import faces
 
 
-def look(refs, eyes, name, skip=("HigMoss",)):
+def look(refs, eyes, name, skip=("HigMoss",), ground=None):
     P = models.pieces()
     T, of = [], []
     for k, x, y, a, z in refs:
@@ -22,6 +22,9 @@ def look(refs, eyes, name, skip=("HigMoss",)):
                 q = turned(np.concatenate([r[0] for r in rows]), x, y, a, z)
                 T.append(q)
                 of += [(k, mat)]*len(q)
+    if ground is not None:          # what is under the ground is hidden by it
+        T.append(ground)
+        of += [("ground", "")]*len(ground)
     T = np.concatenate(T)
     bad = faces.backs(T, np.array(eyes, float))
     area = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1)/2
@@ -45,7 +48,7 @@ def main():
             p = x+6*math.cos(math.radians(a+20*n)), y+6*math.sin(math.radians(a+20*n))
             if math.hypot(p[0]-9, p[1]-13.5) > 4:       # not inside the hole's own shell
                 E.append((*p, max(plan.ground(*p), -.8)+1.65))
-    n = look([(k, x, y, a, z) for k, x, y, a, z, _ in plan.site()], E, "outside:")
+    n = look([(k, x, y, a, z) for k, x, y, a, z, _ in plan.site()], E, "outside:", ground=plan.land())
     E = [v[0] for k, v in below.VIEWS.items() if k not in ("plan", "roof")]
     return n+look([(k, at[0], at[1], a, at[2]) for k, at, a in cave.placed()], E, "below:")
 

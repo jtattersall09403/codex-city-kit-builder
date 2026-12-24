@@ -9,8 +9,10 @@ two ribs is one long pane, and a pane can be eaten out.
 """
 import math
 
+import mapbox_earcut as earcut
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import MultiPoint, Polygon
+from shapely.ops import unary_union
 
 from stock import HORN, HORNS, LEAF, LEAF2, RIMS, UNDER, mesh, rand, unit
 from lite import collide
@@ -18,7 +20,7 @@ from lite.mesh import TILE
 
 MAIN, FINE = 13, 104                                   # ribs at the stalk; columns at the rim for solids and far models
 CLOSE = 156                                            # columns at the rim of the model itself
-RINGS = (0., .08, .16, .26, .37, .48, .58, .67, .76, .84, .92, 1.)
+RINGS = (0., .08, .16, .30, .40, .48, .58, .67, .76, .84, .92, 1.)
 HALF = 4                                               # up to this ring a third of the columns do
 APEX = .30                                             # how near the stalk the notch comes
 THIN = .11                                             # the skin, from its top to its under side
@@ -95,6 +97,7 @@ class Leaf:
         own = .5+.5*np.sin(np.floor(np.asarray(s)*52)*2.4+self.r*9)
         z = (.030+.050*own)*(np.sin(q*math.pi/2)-.45)*np.clip((np.asarray(f)-.50)*3, 0, 1)
         z = z+.030*np.sin(np.asarray(f)*21+own*9)*q*np.clip((np.asarray(f)-.45)*3, 0, 1)
+        z = z*np.clip((1-np.asarray(f))/.10, 0, 1)            # level with the rim's foot where it meets it
         return np.concatenate([xy, (self.deck(xy)+z*self.dry(xy))[..., None]], -1)
 
     def cards(self):
@@ -110,8 +113,30 @@ class Leaf:
         return out
 
     @staticmethod
-    def faces(M, mat, P, N, UV, C, on, down=False):
+    def faces(M, mat, P, N, UV, C, on, down=False, cut=None):
         """Cells of a grid as triangles. UV: a corner of each cell its own, [rows, columns, 4, 2]."""
+        if cut:                                  # a cell that a hole goes through is cut along the hole's own outline, its picture and its tone where they were
+            hit = Leaf.struck(P, cut) & on
+            on = on & ~hit
+            for i, j in zip(*np.nonzero(hit)):
+                k = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
+                for t in ((0, 1, 2), (0, 2, 3)):
+                    A = [np.array([X[k[a]] for a in t]) for X in (P, N, C)]+[UV[i, j][list(t)]]
+                    f = Polygon(A[0][:, :2])
+                    f = f.difference(cut) if f.area > 1e-6 else Polygon()
+                    for g in getattr(f, "geoms", [f]):
+                        if g.geom_type != "Polygon" or g.area < 1e-5:
+                            continue
+                        rings = [np.array(q.coords)[:-1] for q in (g.exterior, *g.interiors)]
+                        q = np.concatenate(rings)
+                        T = earcut.triangulate_float64(np.ascontiguousarray(q), np.cumsum([len(x) for x in rings]).astype("uint32")).reshape(-1, 3)
+                        a, b, c = A[0][:, :2]
+                        w = np.linalg.solve(np.array([b-a, c-a]).T, (q-a).T).T
+                        w = np.c_[1-w.sum(1), w]
+                        p, n, col, u = [w @ X for X in A]
+                        e = np.cross(p[T[:, 1]]-p[T[:, 0]], p[T[:, 2]]-p[T[:, 0]])[:, 2]
+                        T[(e < 0) != down] = T[(e < 0) != down][:, ::-1]
+                        M.tris(mat, p[T], u[T], np.clip(col[T], 0, 1), n[T])
         i, j = np.nonzero(on)
         if not len(i):
             return
@@ -122,6 +147,25 @@ class Leaf:
         q, n, c, u = q[:, turn], n[:, turn], c[:, turn], u[:, turn]
         t = [0, 1, 2, 0, 2, 3]
         M.tris(mat, q[:, t].reshape(-1, 3, 3), u[:, t].reshape(-1, 3, 2), np.clip(c[:, t].reshape(-1, 3, 3), 0, 1), n[:, t].reshape(-1, 3, 3))
+
+    @staticmethod
+    def struck(P, cut):
+        """Which cells of a grid a hole goes through."""
+        x0, y0, x1, y1 = cut.bounds
+        out = np.zeros((P.shape[0]-1, P.shape[1]-1), bool)
+        X = np.stack([P[:-1, :-1, :2], P[1:, :-1, :2], P[1:, 1:, :2], P[:-1, 1:, :2]], 2)
+        lo, hi = X.min(2), X.max(2)
+        for i, j in zip(*np.nonzero((lo[..., 0] < x1) & (hi[..., 0] > x0) & (lo[..., 1] < y1) & (hi[..., 1] > y0))):
+            out[i, j] = MultiPoint(X[i, j]).convex_hull.intersects(cut)
+        return out
+
+    @staticmethod
+    def hem(h):
+        """A hole's outline, 22 points."""
+        t = np.linspace(0, math.tau, 23)[:-1]
+        p, e, w, l, wob = h
+        k = 1+sum(a*np.cos(m*t+q) for m, a, q in wob)
+        return p+np.outer(np.cos(t)*l*k, e)+np.outer(np.sin(t)*w*k, (-e[1], e[0]))
 
     def holes(self):
         """What has been eaten out: (middle, the way outward, half across, half along, its uneven outline). Each lies in one pane, between two ribs."""
@@ -175,6 +219,7 @@ class Leaf:
     def mesh(self):
         M = mesh.Mesh()
         F, H, card = np.array(RINGS), self.holes(), self.cards()
+        cut = unary_union([Polygon(self.hem(h)) for h in H]) if H else None
         for lo, hi, n in ((0, HALF, CLOSE//3), (HALF, len(F)-1, CLOSE)):
             f, s = np.meshgrid(F[lo:hi+1], np.arange(n+1)/n, indexing="ij")
             P = self.floor(s, f)
@@ -189,12 +234,7 @@ class Leaf:
             for h in H:
                 g = self.bite(h, P[..., :2])
                 bite = np.minimum(bite, g)
-                into = g < 1
-                for Q, z in ((P, None), (U, -THIN)):      # corners inside go to the outline
-                    d = (Q[..., :2]-h[0])/np.maximum(g, .05)[..., None]
-                    Q[into, :2] = (h[0]+d)[into]
-                    Q[into, 2] = (self.deck(Q[..., :2])+(z or 0.))[into]
-            on = ~((bite[:-1, :-1] < 1) & (bite[1:, :-1] < 1) & (bite[1:, 1:] < 1) & (bite[:-1, 1:] < 1))
+            on = np.ones((len(f)-1, n), bool)
             for Q, up in ((P, True), (U, False)):
                 du, dv = np.gradient(Q, axis=0), np.gradient(Q, axis=1)
                 N = unit(np.cross(du, dv))
@@ -206,15 +246,15 @@ class Leaf:
                     v = Q[..., :2]/TILE[UNDER]+self.r*.7
                     uv = np.stack([v[:-1, :-1], v[1:, :-1], v[1:, 1:], v[:-1, 1:]], 2)
                     pair = np.zeros_like(on)      # below, away from what is cut, two rings go together
-                    calm = (bite[:-1, :-1] > 1.3) & (bite[1:, :-1] > 1.3) & (bite[1:, 1:] > 1.3) & (bite[:-1, 1:] > 1.3)
+                    calm = ~self.struck(Q, cut) if cut else on
                     for i in range(0, len(on)-1, 2):
-                        pair[i] = pair[i+1] = calm[i] & calm[i+1]
+                        pair[i] = pair[i+1] = calm[i:i+2].all() and not f[i, 0] < APEX < f[i+2, 0]        # whole rounds only: beside a finer cell the edge would gape
                     I = np.arange(0, len(Q)-len(Q) % 2+1, 2)
                     I = I[I < len(Q)]
                     w = v[I]
                     self.faces(M, UNDER, Q[I], N[I], np.stack([w[:-1, :-1], w[1:, :-1], w[1:, 1:], w[:-1, 1:]], 2), c[I], pair[I[:-1]], True)
                     on = on & ~pair
-                    self.faces(M, UNDER, Q, N, uv, c, on, True)
+                    self.faces(M, UNDER, Q, N, uv, c, on, True, cut)
                     continue
                 c = self.tone(Q, f, bite)
                 m = 52
@@ -228,12 +268,9 @@ class Leaf:
                 g = lambda u, o: np.stack([np.broadcast_to(u, (len(o), n)), o+C[:, 3]], -1)
                 uv = np.stack([g(ua, out[:-1, :-1]), g(ua, out[1:, :-1]), g(ub, out[1:, 1:]), g(ub, out[:-1, 1:])], 2)
                 for i, mat in enumerate((LEAF, LEAF2)):
-                    self.faces(M, mat, Q, N, uv, c, on & (C[:, 0] == i))
+                    self.faces(M, mat, Q, N, uv, c, on & (C[:, 0] == i), cut=cut)
         for h in H:                              # the cut edge of what is gone, thin and brown
-            t = np.linspace(0, math.tau, 23)[:-1]
-            p, e, w, l, wob = h
-            k = 1+sum(a*np.cos(m*t+q) for m, a, q in wob)
-            xy = p+np.outer(np.cos(t)*l*k, e)+np.outer(np.sin(t)*w*k, (-e[1], e[0]))
+            p, xy = h[0], self.hem(h)
             z = self.deck(xy)
             A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
             v = HORNS.v("lip", [.1, .8])
@@ -269,7 +306,7 @@ class Leaf:
                     out.append((2, (s+b*(1-(1-g)**2.4))/FINE, f))
         return out
 
-    def ridge(self, M, P, half, high, down, col, row="rib", fine=7):
+    def ridge(self, M, P, half, high, down, col, row="rib", fine=7, cap=False):
         """A rib on points of the skin: a rounded back that grows out of it on both sides. half: half its width; high: how far it stands off; down: below the leaf."""
         t = unit(np.gradient(P, axis=0))
         side = unit(np.cross(t, (0, 0, 1.)))
@@ -284,6 +321,13 @@ class Leaf:
         C = np.clip(np.asarray(col, float)*shade[None, :, None]*np.ones((len(P), fine, 3)), 0, 1)
         flip = (np.cross(Q[1, fine//2]-Q[0, fine//2], Q[0, fine//2+1]-Q[0, fine//2]) @ up[0]) > 0
         M.grid(HORN, Q, np.stack(np.broadcast_arrays(L[:, None], V[None]), -1), C, True, flip=flip)
+        for e in (0, -1) if cap else ():         # its ends, closed: from below one looks in where it parts
+            q, w = Q[e], t[-1] if e else -t[0]
+            for i in range(1, fine-1):
+                k = [q[0], q[i], q[i+1]]
+                if np.cross(k[1]-k[0], k[2]-k[0]) @ w < 0:
+                    k = [k[0], k[2], k[1]]
+                M.tris(HORN, k, [(L[e], V[0]), (L[e]+.02, V[i]), (L[e]+.02, V[i+1])], C[e, 2]*.8)
 
     def crowns(self, M):
         """The great ribs from above: rounded backs that leave the stalk's seat, fork as the ones below do, and run to the rim."""
@@ -324,12 +368,12 @@ class Leaf:
                 if up > .12:
                     P = np.concatenate([P[:-1], [e-o*.10, e+o*.035+(0, 0, .10), e+o*.075+(0, 0, up*.55), e+o*.10+(0, 0, up)]])
                     w, d, swell = np.r_[w[:-1], w[-1], .040, .030, .010], np.r_[d[:-1], .105, .085, .055, .012], None
-            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5)
+            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5, cap=True)
         for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 4, 1)):       # the ties across: none straight, none at one distance from the stalk
             S = np.arange(first, FINE-first+1, step)
             at = f0+np.array([R.uniform(-.035, .035) for _ in S])
             for i in range(len(S)-1):
-                g = np.linspace(0, 1, 5 if step > 2 else 3)
+                g = np.linspace(0, 1, 4)
                 f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
                 P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
                 sag = 1-.30*np.sin(g*math.pi)
@@ -382,7 +426,7 @@ class Leaf:
         low = (h < .85) & on
         h = np.where(low & (h > .15), h*(1+.22*np.where(np.arange(n) % 2, 1, -1)*g.random(n)), h)      # where it has broken down its edge is ragged
         curl = np.where(on, np.clip(curl, .02, 1.15), .03)
-        h = np.maximum(h, .03)
+        h = np.maximum(h, np.where(on, .085, .05))                            # over the swell of the floor, or a slit stands open along the edge
         lean = np.where(on, .07+.10*wave(4.1)+.05*wave(.9), .0)
         thick = np.where(on, 1+.30*wave(2.3), .7)
         room = np.full(n, 9.)         # in the notch the two sides stand close: neither may bulge through the other
@@ -412,7 +456,7 @@ class Leaf:
         at = lambda x, y: np.concatenate([P+out*np.asarray(x)[:, None], (z0+y)[:, None]], -1)
         I = np.array([at(X[k], Y[k]) for k in range(K)])
         O = [at(X[k]+nx[k]*th[k], Y[k]+ny[k]*th[k]) for k in (8, 7, 5, 3)]
-        O = np.array([*O, at(np.where(on, .02, .0), -THIN*.55+0*h), at(np.where(on, -.14, -.03), 0*h-THIN-.014)])
+        O = np.array([*O, at(np.where(on, .025, .004), -THIN-.010+0*h), at(np.where(on, -.14, -.03), 0*h-THIN-.014)])
         lip = np.array([I[-1], at((X[-1]+nx[-1]*th[-1]*.5)+np.sin(turn[-1])*th[-1]*.55, (Y[-1]+ny[-1]*th[-1]*.5)+np.cos(turn[-1])*th[-1]*.55), O[0]])
         close = lambda Q: np.concatenate([Q, Q[:, :1]], 1)
         I, O, lip = close(I), close(O), close(lip)

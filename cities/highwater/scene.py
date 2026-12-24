@@ -20,7 +20,7 @@ def make():
     T = plan.land()
     M = mesh.Mesh()
     wet = np.clip((T[..., 2]-.05)/.35, 0, 1)[..., None]
-    M.tris("ground", T, T[..., :2]/4, (1-wet)*np.array([.75, .62, .62])+wet*np.array([1., 1., 1.])*(.85+.15*np.sin(T[..., :1]*.7)*np.sin(T[..., 1:2]*.6)))
+    M.tris("ground", T, T[..., :2]/6, (1-wet)*np.array([.75, .62, .62])+wet*np.array([1., 1., 1.])*(.86+.09*np.sin(T[..., :1]*.31+np.sin(T[..., 1:2]*.23)*2)*np.sin(T[..., 1:2]*.27+1)+.05*np.sin(T[..., :1]*.9+T[..., 1:2]*1.3)))
     W = mesh.Mesh()
     W.quad("water", (-400, -400, 0), (500, -400, 0), (500, 400, 0), (-400, 400, 0))
     for x, y, z, r in plan.ponds():

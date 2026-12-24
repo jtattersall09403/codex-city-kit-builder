@@ -156,11 +156,11 @@ def shell():
         h = R.uniform(1.75, 2.2) if inner else R.uniform(2.5, 3.7)
         r0, r1 = (2.36, R.uniform(1.75, 2.0)) if inner else (2.70, R.uniform(1.95, 2.35))
         q, b = R.uniform(-.10, .10), R.uniform(.02, .22)
-        path = leaf.curve([(r0*math.cos(a), r0*math.sin(a), .06), ((r0+b)*math.cos(a+q*.3), (r0+b)*math.sin(a+q*.3), h*.5), ((r1+.16)*math.cos(a+q*.8), (r1+.16)*math.sin(a+q*.8), h*.90), (r1*math.cos(a+q), r1*math.sin(a+q), h)], 13)
+        path = leaf.curve([(r0*math.cos(a), r0*math.sin(a), .06), ((r0+b)*math.cos(a+q*.3), (r0+b)*math.sin(a+q*.3), h*.5), ((r1+.16)*math.cos(a+q*.8), (r1+.16)*math.sin(a+q*.8), h*.90), (r1*math.cos(a+q), r1*math.sin(a+q), h)], 11)
         c = np.array([.92, .84, .66])*R.uniform(.82, 1.)
-        thread(M, path, np.interp(np.linspace(0, 1, 13), [0, .06, .2, .6, 1.], [.105, .085, .055, .040, .034]), R, 9, .72, [c*k for k in np.linspace(.70, 1., 13)])
+        thread(M, path, np.interp(np.linspace(0, 1, 11), [0, .06, .2, .6, 1.], [.105, .085, .055, .040, .034]), R, 8, .72, [c*k for k in np.linspace(.70, 1., 11)])
         if not inner:
-            pegs.append(path[9])
+            pegs.append(path[7])
         e = unit(path[-1]-path[-2])
         o = -np.array([math.cos(a), math.sin(a), 0])                   # it nods in
         nod = R.uniform(.5, 1.5)

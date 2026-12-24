@@ -21,7 +21,7 @@ def ground(seed=5):
     n = field.noise
     big, mid = n(seed, 2, 9, 1.4), n(seed+1, 8, 60, 1.)
     blade = n(seed+2, 20, 500, .55, stretch=2.6)+.8*n(seed+3, 30, 600, .5, stretch=.45)
-    grass = field.ease(big+.5*mid+.35*blade, -.5, .7)
+    grass = .55+.45*field.ease(.5*big+mid+.5*blade, -1.2, .9)
     C = field.mix(np.array((.105, .085, .052), "f4"), np.array((.085, .092, .036), "f4"), grass)
     C = C*(1+.24*blade*grass+.10*mid)[..., None]
     h = .012*blade*grass+.008*mid+.010*big

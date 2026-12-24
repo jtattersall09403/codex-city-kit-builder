@@ -100,8 +100,8 @@ def pieces():
     for x in (-2.9, -1.0, .9, 2.8):
         w = 1.32 if abs(x) < 2 else 1.0
         for s in (-1, 1):
-            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 8, 8)
-            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 2, 8, 8)
+            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 7, 4)
+            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 2, 7, 4)
     # the tilt: four poles on the leaf, a ridge, two eaves, mats over them
     x0, x1 = -LONG-.15, -.95
     for x in (x0, x1):
