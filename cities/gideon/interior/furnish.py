@@ -238,7 +238,8 @@ class Fit:
             kind, at, width, light = FIRES[self.name]
             rec['fires'] = [dict(id=kind, kind=kind, at=list(at), width=width, light=True, light_at=list(light), shadow=True, fixture='built in')]
         lit = np.array([q['at'] for q in fc.lamps(rec)] or [(0, 0, -99)])
-        many = lambda at: int((np.linalg.norm(lit - (np.array(at) + (0, 0, 1)), axis=1) < fc.REACH).sum())
+        reach = np.array([q.get('radius', fc.REACH) for q in fc.lamps(rec)] or [0])
+        many = lambda at: int((np.linalg.norm(lit - (np.array(at) + (0, 0, 1)), axis=1) < reach).sum())
         for u in rec['uses']:                          # five lights at most reach a place before its own lamp: it is moved a step where more do
             if many(u['at']) > 5 and u['use'] not in ('fire', 'ledge') and 'boards' not in u['use']:
                 x, y, z = u['at']
@@ -865,13 +866,16 @@ def settle(name):
         bad = [(i, w) for i, w in bad if whole or not any(q in w for q in SOFT) or 'lights reach' in w]
         for i, t in room.things.items():
             lo, hi = min(q[0] for q in t.layers()), max(q[1] for q in t.layers())
-            if not t.row.get('must') and any(lo - .1 < e[2] < hi + .1 and np.linalg.norm(np.maximum(np.abs(np.array(e[:2]) - t.middle()) - [t.half(np.array(d)) for d in ((1., 0), (0, 1.))], 0)) < .35 for e in eyes):
+            if t.row.get('piece') != 'loom' and any(lo - .1 < e[2] < hi + .1 and np.linalg.norm(np.maximum(np.abs(np.array(e[:2]) - t.middle()) - [t.half(np.array(d)) for d in ((1., 0), (0, 1.))], 0)) < .35 for e in eyes):
                 bad.append((i, 'a person standing there would have it in their face'))
             if t.piece['kind'] == 'hung' and hearth is not None and abs(lo - hearth[2]) < 2 and np.linalg.norm(t.middle() - hearth[:2]) < 1.15:
                 bad.append((i, 'it hangs over the mouth of the fire'))
             for w in panes:                            # nor is any part of a window hidden, by what hangs or by a tall piece
                 if (t.piece['kind'] == 'hung' or hi - w[2] > -.1 and t.piece['kind'] not in ('over', 'rug')) and lo < w[2] + .6 and hi > w[2] - .6 and fc.Laid(t).plan.distance(fc.Point(w[:2])) < (.55 if t.piece['kind'] == 'hung' else .3):
                     bad.append((i, 'it hides a part of a window'))
+        hung = [(i, min(q[0] for q in t.layers()), max(q[1] for q in t.layers()), fc.Laid(t).plan) for i, t in room.things.items() if t.piece['kind'] == 'hung' and 'on' not in t.row['put']]
+        for k, (i, lo, hi, p) in enumerate(hung):          # and nothing hangs in front of another hanging
+            bad += [(i, f'it hangs across {j}') for j, a, b, q in hung[:k] if min(hi, b) - max(lo, a) > .04 and p.distance(q) < .1]
         return [q for q in bad if whole or q not in was], room
 
     eyes = [v[0] for v in rec['views'].values()]
@@ -924,10 +928,10 @@ def settle(name):
                 yield put, dict(r, put=put, wide=min(r['wide'], 1.))
 
     def lights(rows):
-        at = [np.array(l['at']) for l in fc.lamps(rec) if l['kind'] != 'daylight']
+        at = [(np.array(l['at']), l.get('radius', fc.REACH)) for l in fc.lamps(rec)]
         _, room = look(rows)
-        at += [np.array([*t.middle(), min(q[0] for q in t.layers()) + .3]) for t in room.things.values() if t.piece.get('light')]
-        return max(sum(np.linalg.norm(np.array(u['at']) + (0, 0, 1) - q) < fc.REACH for q in at) for u in rec['uses'])
+        at += [(np.array([*t.middle(), min(q[0] for q in t.layers()) + .3]), fc.REACH) for t in room.things.values() if t.piece.get('light')]
+        return max(sum(np.linalg.norm(np.array(u['at']) + (0, 0, 1) - q) < far for q, far in at) for u in rec['uses'])
 
     def walls(r):
         w = r['put']
@@ -1057,7 +1061,7 @@ def settle(name):
                     tries += 1
                     if best[0] is None or len(got) > len(best[1]):
                         best = q, got
-                    if len(got) < len(seats) and tries < 12:
+                    if len(got) < len(seats) and tries < 7:
                         continue
                 laid.append(q) if not seats else None
                 break
@@ -1224,7 +1228,7 @@ planned('Vesting', "Temple linen, folded and stacked, a little more of it than o
 planned('Retreat', "A cell with a narrow bed, a bench, eleven books and a chest. The one thing in it that is not needed is a flower in a cup, and it is today's.", 'Calvia Ennodius', 'row', more=[
     ('bed side', -1.4, .1, 0, 2.2, 1.5, 'n'), ('prayer bench', 1.0, .1, 0, 1.4, 1.2, 'n'), ('books', 2.2, .1, 0, 1.0, 1.6, 'e'), ('own chest', -2.1, -1.0, 0, 1.2, .8, 'w'), ('writing sill', .8, -1.0, 0, 1.8, .8, 's')])
 planned('Custody', "The custody house. The desk faces the door and the drunk who comes through it; everything a prisoner owned goes up the stairs and behind a gate, in one of two chests that must never be mixed up. The warders share a table they are never at together.", 'the Gideon watch', 'row', more=[
-    ("warders' desk", 2.7, -2.0, 0, 1.7, 1.5, 'e'), ('left cell', -1.5, 1.8, 0, 1.6, 1.5, 'n'), ('right cell', 2.9, 1.9, 0, 1.6, 1.4, 'n'), ('search', 0, -1.7, 0, 1.4, 1.2, None), ('inspection', 1.4, .1, 0, 2.6, .8, None),
+    ("warders' desk", 2.7, -2.0, 0, 1.7, 1.5, 'e'), ('left cell', -1.5, 1.8, 0, 1.6, 1.5, 'n'), ('right cell', 1.2, 1.4, 0, 2.2, 1.2, 'n'), ('search', 0, -1.7, 0, 1.4, 1.2, None), ('inspection', 1.4, .1, 0, 2.6, .8, None),
     ("Gaius's bunk", 0, -1.3, 3.4, 1.8, 1.2, 's'), ("Seeka-Neth's bunk", 0, 1.3, 3.4, 1.8, 1.2, 'n'), ('shared table', -.5, 0, 3.4, 1.8, 1.6, None), ('weapon rack', -1.8, -2.2, 3.4, 1.4, 1.0, 's'), ('stolen goods', 3.2, -1.6, 3.4, 1.6, 1.6, 'e'), ("prisoners' things", 3.2, 1.6, 3.4, 1.6, 1.6, 'e')])
 planned('Archive', "The Hall of Records. Paper comes in over the counter, is copied under the east window and never leaves the west end again. One desk is cleared; the other has a rubbing of a lintel under the deed he should be copying.", 'Lucan Severinus', 'row', more=[
     ('intake', -1.7, -1.1, 0, 1.8, 1.3, None), ('waiting bench', -3.0, -2.4, 0, 1.8, 1.0, 's'), ('new papers', -3.0, 1.7, 0, 1.8, 1.4, 'n'), ('first copy desk', 2.6, -2.2, 0, 2.2, 1.2, 's'), ('second copy desk', 2.4, -.3, 0, 1.8, 1.4, None), ('dry stacks', 2.6, 2.0, 0, 2.6, 1.2, 'n'), ('rolls', -.6, 2.2, 0, 1.6, .9, 'n'), ('east shelves', 3.6, .8, 0, 1.0, 1.6, 'e')])
@@ -1416,6 +1420,7 @@ dinner table ^ candle : beeswax
 sample wall > standing shelf : a jar of everything, the dear ones at eye height = for sale full small jars, labels turned out
 sample wall > standing shelf : what came by the last ship = for sale full jars and paper twists
 scales and ledgers > low cupboard : the scale stands on top where all can see it = papers some scale, weights, an order book
+scales and ledgers > wall lamp : he weighs after dark
 scales and ledgers > wall map : the ports he buys from
 spice jars > row for sale 2 : pepper and clove in tall jars
 spice jars > tapestry : a ship under sail
@@ -2018,8 +2023,7 @@ reading chair > armchair : Aurelia Hul-Keeth, with the river under the window
 reading chair > standing lamp : tall, by her shoulder
 council papers > standing shelf : this year's = papers full council papers, tied by month
 bookcase > bookcase : histories = papers full histories, two of them by her
-writing side > side table : speeches = papers some a speech with half of it struck out
-writing side < front chair : Aurelia Hul-Keeth, early
+writing side > side table : speeches, and she writes them standing = papers some a speech with half of it struck out
 writing side ^ table lamp : green glass
 clothes > wardrobe : grey, and one red for sittings
 clothes > mirror : old glass
@@ -2345,6 +2349,12 @@ rows('HomeCastleGateTollHouse', """
 broken seals > row household 1.2 : boxes of more
 broken seals > side table : = papers some seals, a lens, a pot of glue
 store side > short firewood : taken in toll
+gate gear > tapestry : an old banner of the gate, brown at the folds
+gate gear > cloak pegs : ropes and a chain
+eel basket tallies > wall map : the ponds, with who owes from which
+eel basket tallies > small hanging : tally strings, knotted by the week
+his end > small hanging : reeds from home
+his end > cloak pegs : his coat and his other coat
 west boards * household full : tally sticks, lost gloves, a broken lute
 east boards * stores full : sealed jars and small bales, each with a ticket
 !eating table > side table : they eat in turns = kitchen some soup under a plate, a note
@@ -2709,13 +2719,15 @@ strongroom > row stores 1.4 : sealed boxes
 strongroom > strongbox : ship's money
 cargo samples > row for sale 1.8 : a bag from each hold, slit open
 cargo samples > row for sale 1.2 : copal and ivory
-!company table > long table : where the real talk is = papers full charts, cups, a list with names crossed through
+!company table > square table : where the real talk is = papers full charts, cups, a list with names crossed through
 company table < front good chair : a captain of the Company
 company table < back good chair : another captain
 company table < left good chair : Opilia Cassena, at the head
 company table < right good chair : Nuxal-Tei
-company table < front< good chair : Earanwe, bored
-company table < back< good chair : a chair kept for a partner who has not been seen
+company table > tapestry : the bay, woven, with one port picked out
+company table > wall map : every river that can take a keel
+company table > painting : the first ship
+company table > row stores 1.2 : cargo samples, sealed
 bay charts > low shelf : = papers full charts in rolls
 bay charts > wall map : the bay, with wrecks marked
 !berth > good bed : rich, and somebody else could want it

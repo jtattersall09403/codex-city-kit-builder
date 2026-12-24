@@ -13,7 +13,7 @@
 {"zone":"B","lo":[-4.66,-3.05,3.4],"hi":[4.64,3.05,6.67],"floor":45.1,"headroom":3.27}],"uses":[{"use":"sitting side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
 {"use":"kitchen bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
 {"use":"firewood","at":[-3.6,2.2,0.0],"size":[1.8,1.5]},
-{"use":"report table","at":[-0.8,-0.4,0.0],"size":[2.4,2.0]},
+{"use":"report table","at":[-0.8,-0.4,0.0],"size":[2.6,2.6]},
 {"use":"bay map","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
 {"use":"weapon wall","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
 {"use":"dinner side","at":[2.6,2.2,0.0],"size":[3.0,1.5]},

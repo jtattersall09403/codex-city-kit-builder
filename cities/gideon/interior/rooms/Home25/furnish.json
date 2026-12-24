@@ -1,4 +1,4 @@
-{"room": "Home25", "kind": "office", "about": "The Castle Bank. A caller stands at a counter with nothing on it but a scale and a bell; the strongbox is behind. Three desks upstairs, one for each hand: hers squared off, Yusra's in columns, Wets-the-Ink's spattered. The top floor is hers and has the only soft chair in the building.", "narrow": [], "table": "00162121f402",
+{"room": "Home25", "kind": "office", "about": "The Castle Bank. A caller stands at a counter with nothing on it but a scale and a bell; the strongbox is behind. Three desks upstairs, one for each hand: hers squared off, Yusra's in columns, Wets-the-Ink's spattered. The top floor is hers and has the only soft chair in the building.", "narrow": [], "table": "5933a06595dd",
  "things": [
   {"id": "fire-side-firewood", "piece": "firewood", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.29}, "why": "good logs", "pose": [-4.362, -1.546, 0.0, 1.5708], "form": "ware:SplitLogs"},
   {"id": "fire-side-armchair", "piece": "armchair", "role": "seat", "put": {"in": "zone:A", "against": "w", "along": 0.64}, "user": "a client", "why": "one of some standing", "pose": [-4.136, 1.164, 0.0, 4.7124], "form": "Skyrim.esm:06B691"},
@@ -12,7 +12,7 @@
   {"id": "strongbox-crate", "piece": "crate", "role": "store", "put": {"in": "strongbox", "against": "n", "along": 0.05}, "why": "iron strapped, for coin going out", "pose": [3.481, 2.776, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "folios-bookcase", "piece": "small low shelf", "role": "store", "put": {"in": "zone:A", "against": "n", "along": 0.57}, "why": "every account since the bank opened", "pose": [1.549, 2.572, 0.0, 0.0], "form": "Skyrim.esm:0E2626"},
   {"id": "folios-bookcase-holds", "role": "goods", "put": {"on": "folios-bookcase"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "full", "why": "tall ledgers"},
-  {"id": "folios-low-shelf", "piece": "wall shelf", "role": "store", "put": {"in": "folios", "height": 1.5, "hung": "n", "along": 0}, "why": "this year", "pose": [2.023, 2.833, 1.347, 0.0], "form": "ware:WallShelf"},
+  {"id": "folios-low-shelf", "piece": "wall shelf", "role": "store", "put": {"in": "zone:A", "height": 1.5, "hung": "n", "along": 0.71}, "why": "this year", "pose": [1.639, 2.833, 1.347, 0.0], "form": "ware:WallShelf"},
   {"id": "folios-low-shelf-holds", "role": "goods", "put": {"on": "folios-low-shelf"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "full", "why": "ledgers with ribbons"},
   {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "full", "why": "forms, sand, a tray of worn pens"},
   {"id": "coin-table-square-table", "piece": "round table", "role": "table", "put": {"in": "coin table", "against": "e", "along": 0.5}, "why": "coins to be weighed", "pose": [4.025, -2.2, 0.0, 4.7124], "form": "Skyrim.esm:02EC1F"},
@@ -28,7 +28,6 @@
   {"id": "her-desk-desk", "piece": "desk", "role": "table", "put": {"in": "her desk", "against": "s", "along": 1}, "user": "Flavia Castellan", "serves": ["room-home25"], "must": true, "why": "hers, squared off", "pose": [2.256, -2.519, 3.4, 3.1416], "form": "Skyrim.esm:0D70EC"},
   {"id": "her-desk-desk-holds", "role": "goods", "put": {"on": "her-desk-desk"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "some", "why": "one file, one pen"},
   {"id": "her-desk-seat", "piece": "fine chair", "role": "seat", "put": {"at": "her-desk-desk", "side": "front"}, "user": "Flavia Castellan", "must": true, "why": "she looks at them over it", "pose": [2.256, -1.767, 3.4, 3.1416], "form": "Skyrim.esm:021375"},
-  {"id": "her-desk-table-candle", "piece": "table candle", "role": "light", "put": {"on": "her-desk-desk", "where": [0.88, 0.8]}, "why": "brass", "pose": [1.831, -2.746, 4.307, 3.1416], "form": "Skyrim.esm:0C56C4"},
   {"id": "ledgers-bookcase", "piece": "small low shelf", "role": "store", "put": {"in": "ledgers", "against": "n", "along": 0.5}, "why": "closed accounts", "pose": [-3.8, 2.505, 3.4, 0.0], "form": "Skyrim.esm:0E2626"},
   {"id": "ledgers-bookcase-holds", "role": "goods", "put": {"on": "ledgers-bookcase"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "full", "why": "ledgers"},
   {"id": "meeting-table-long-table", "piece": "long table", "role": "table", "put": {"against": "n", "in": "meeting table", "along": 0.5}, "why": "where loans are refused", "pose": [8.255, 1.316, 3.4, 5.5172], "form": "Skyrim.esm:024CB9"},
@@ -40,7 +39,7 @@
   {"id": "old-deeds-bookcase", "piece": "wall shelf", "role": "store", "put": {"in": "zone:B", "height": 1.5, "hung": "s", "along": 0.43}, "why": "for deeds in boxes", "pose": [1.924, -2.833, 4.747, 3.1416], "form": "ware:WallShelf"},
   {"id": "old-deeds-bookcase-holds", "role": "goods", "put": {"on": "old-deeds-bookcase"}, "goods": "papers", "owner": "Flavia Castellan", "amount": "full", "why": "deeds in boxes"},
   {"id": "old-deeds-goods", "role": "goods", "put": {"in": "old deeds", "against": "n", "along": 0}, "goods": "household", "wide": 1.0, "owner": "Flavia Castellan", "amount": "full", "why": "deed boxes, by street", "pose": [5.91, 2.775, 3.4, 0.0]},
-  {"id": "berth-fine-narrow-bed", "piece": "fine narrow bed", "role": "bed", "put": {"fills": "berth"}, "user": "Flavia Castellan", "serves": ["room-home25"], "must": true, "why": "plain, dear", "pose": [-3.092, -2.416, 6.8, 1.5708], "form": "ware:FineNarrowBed"},
+  {"id": "berth-fine-narrow-bed", "piece": "fine narrow bed", "role": "bed", "put": {"fills": "berth"}, "user": "Flavia Castellan", "serves": ["room-home25"], "must": true, "why": "plain, dear", "pose": [-3.092, -2.416, 6.8, 4.7124], "form": "ware:FineNarrowBed"},
   {"id": "bed-side-woven-rug", "piece": "woven rug", "role": "dressing", "put": {"middle": "bed side"}, "why": "thick", "pose": [-3.0, -1.9, 6.8, 0.0], "form": "Journey to Baan Malur.esp:230F44"},
   {"id": "clothes-wardrobe", "piece": "night table", "role": "container", "put": {"in": "zone:C", "against": "w", "along": 0.29}, "owner": "Flavia Castellan", "lock": 0, "contents": "clothes", "why": "grey, all of it good", "pose": [-4.334, -1.146, 6.8, 1.5708], "form": "Skyrim.esm:0C2A06"},
   {"id": "dressing-side-chest-of-drawers", "piece": "chest of drawers", "role": "container", "put": {"against": "s", "in": "dressing side", "along": 0.5}, "owner": "Flavia Castellan", "lock": 0, "contents": "clothes", "why": "for a brush, gloves, a phial", "pose": [0.198, -2.642, 6.8, 3.1416], "form": "Skyrim.esm:0C4D4E"},
@@ -69,6 +68,7 @@
   {"id": "more-ledgers", "role": "goods", "goods": "household", "amount": "full", "why": "ledgers waiting for a shelf", "wide": 1.0, "owner": "Flavia Castellan", "put": {"in": "callers", "against": "n", "along": 0.5}, "pose": [0.0, 2.678, 0.0, 0.0]},
   {"id": "more-paper", "role": "goods", "goods": "stores", "amount": "full", "why": "paper, ink", "wide": 0.8, "owner": "Flavia Castellan", "put": {"in": "counter", "against": "n", "along": 0.5}, "pose": [2.6, 2.658, 0.0, 0.0]},
   {"id": "more-trunks", "role": "goods", "goods": "household", "amount": "full", "why": "trunks", "wide": 1.0, "owner": "Flavia Castellan", "put": {"in": "callers", "height": 1.55, "hung": "n", "along": 0.5}, "pose": [-0.066, 0.76, 1.2, 0.0396]},
-  {"id": "more-lamp", "role": "goods", "goods": "stores", "amount": "full", "why": "lamp oil", "wide": 0.8, "owner": "Flavia Castellan", "put": {"in": "ledgers", "against": "e", "along": 0.05}, "pose": [-2.633, 2.351, 3.4, 4.7124]}
+  {"id": "more-lamp", "role": "goods", "goods": "stores", "amount": "full", "why": "lamp oil", "wide": 0.8, "owner": "Flavia Castellan", "put": {"in": "ledgers", "against": "e", "along": 0.05}, "pose": [-2.633, 2.351, 3.4, 4.7124]},
+  {"id": "dressing-side-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "zone:C", "hung": "s", "along": 0.29}, "pose": [1.889, -2.956, 8.239, 3.1416], "form": "Skyrim.esm:05D6E4"}
  ],
  "left_free": []}

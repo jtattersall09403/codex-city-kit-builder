@@ -16,7 +16,7 @@
 {"zone":"B","lo":[-4.69,-3.05,3.4],"hi":[4.61,3.05,6.67],"floor":44.4,"headroom":3.27}],"uses":[{"use":"cook side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
 {"use":"quern bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
 {"use":"sieves","at":[-3.6,2.2,0.0],"size":[1.8,1.5]},
-{"use":"eating table","at":[-0.8,-0.4,0.0],"size":[2.4,2.0]},
+{"use":"eating table","at":[-0.8,-0.4,0.0],"size":[2.6,2.6]},
 {"use":"seed grain","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
 {"use":"meal in sacks","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
 {"use":"stall produce","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
