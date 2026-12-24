@@ -233,7 +233,7 @@ def arch(M, R):
             lo, hi = sorted((xx, xx+s*.40))
             block(M, (lo, y0-.62, z), (hi, y0+R.uniform(-.03, .02), z+h), R, old(), show="new", mat=SEA)
             z += h
-        q = [(xx, y0-.4, f), (xx, y1, f), (xx, y1, sp), (xx, y0-.4, sp)]
+        q = [(xx, y0-.4, f), (xx, y1, f), (xx, y1, sp+.10), (xx, y0-.4, sp+.10)]
         M.quad(SEA, *(q[::-1] if s > 0 else q)[::-1], None, .42)
     # the wall round the ring, up to the deck, in the same old stone
     zt = DECK-.42
@@ -255,7 +255,7 @@ def arch(M, R):
     for s in (-1, 1):
         lo, hi = sorted((x+s*d/2, x+s*w/2))
         block(M, (lo, y1-.05, f), (hi, y1+.20, f+h), R, old()*.72, show="new", mat=SEA)
-    block(M, (x-w/2, y1-.05, f+h), (x+w/2, y1+.24, cr+.05), R, old()*.72, show="nb", mat=SEA)
+    block(M, (x-w/2-.02, y1-.05, f+h-.012), (x+w/2+.02, y1+.24, cr+.05), R, old()*.72, show="nsewtb", mat=SEA, wear=.012)
 
 
 def slab():

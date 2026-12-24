@@ -11,6 +11,8 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
 import giant
 from giant import PALM
 from works import ARCH, HALF
@@ -21,7 +23,7 @@ U = 70.
 H = math.pi/2
 JY = 4.3                       # the jetty's middle line
 JX = -4.5                      # its shore end
-GIANT = (-57., 12.5, math.radians(-172), 1.72)       # it looks south over the water: its side is what the road and the jetty see
+GIANT = (-62., -15., math.radians(-172), 1.80)       # it looks south over the water, south of the head, so that from the road, the jetty and the island there is sky between the two
 HEAD = (-10.5, 11.3, math.radians(-98), .35)         # its chin on the shore beside the jetty's root, its eye on the sea
 
 
@@ -31,7 +33,7 @@ def at(frame, x, y, z=0.):
     return frame[0]+c*x-s*y, frame[1]+s*x+c*y, frame[3]+z
 
 
-_lid, _bench, _next = at(GIANT, *giant.LID), at(GIANT, 12.6, 5.4), at(GIANT, 14.4, -.6)
+_lid, _bench, _next = at(GIANT, *giant.LID), at(GIANT, 15.6, 6.0), at(GIANT, 14.4, -.6)
 # piece, x, y, turn (from above, against the clock), z (None: the lowest ground under it), what it is
 SITE = [
     *[(k, *GIANT[:2], GIANT[2], GIANT[3], w) for k, w in (("GiantTrunk", "the giant, its trunk, neck and stump"), ("GiantLegs", "the giant, its legs, its lap and the stairs"), ("GiantArm", "the giant, its arm and hand"), ("GiantTail", "the giant, its tail"))],
@@ -40,23 +42,22 @@ SITE = [
     ("Scaffold", *at(GIANT, 0, 0)[:2], GIANT[2], GIANT[3], "the scaffold and the ramp at the unfinished arm"),
     ("PileGreat", -58.5, 31.0, H, None, "north shore, west pile"),
     ("PileLow", -40.4, 21.6, 0, None, "north shore, east pile"),
-    ("PileStair", -45.5, -23.0, H, None, "south shore, the pile with the stair"),
-    ("PileMiddle", -57.0, -25.5, 2*H, None, "south shore, middle pile"),
-    ("PileSmall", -46.6, -36.2, 0, None, "south shore, the pile at the point"),
-    ("PileLow", -66.5, -35.0, 0, None, "south shore, west pile"),
-    ("Timbers", -76.5, 3.0, 1.2, None, "hewn timber for the scaffold"),
-    ("Lintel", -33.5, -1.2, .4, None, "a finished lintel on its sledge"),
+    ("PileStair", -74.5, 21.8, H, None, "north shore, the pile with the stair"),
+    ("PileMiddle", -60.0, 20.8, 2*H, None, "north shore, middle pile"),
+    ("PileSmall", -74.0, 33.8, 0, None, "north shore, the last pile"),
+    ("Timbers", -82.0, 3.0, 1.2, None, "hewn timber for the scaffold"),
+    ("Lintel", -37.5, 6.4, .4, None, "a finished lintel on its sledge"),
     ("Hearth", -28.0, 3.2, 0, None, "the landing's cook fire"),
-    ("Banker", _bench[0], _bench[1], .25, None, "the mason's bench"),
+    ("Banker", _bench[0], _bench[1], -1.2, None, "the mason's bench"),
     ("OddA", _next[0], _next[1], 1.2, None, "the next stones for the arm"),
     ("OddA", -39.5, -13.6, 1.9, None, "blocks set down by the water"),
-    ("OddB", -46.0, 17.4, .5, None, "blocks set down behind the hand"),
-    ("OddB", -64.5, -15.6, .2, None, "blocks set down where the road comes in"),
+    ("OddB", -53.4, 15.6, .5, None, "blocks set down before the piles"),
+    ("OddB", -86.5, 15.4, .2, None, "blocks set down where the road comes in"),
     ("OddB", -22.0, .2, .1, None, "blocks set down on the way to the jetty"),
     ("Kiln", -24.4, 15.0, 0, None, "the lime kiln"),
     ("Lime", -20.6, 11.9, .4, None, "baskets of lime by the draw mouth"),
     ("Shed", -32.6, 17.6, 0, None, "the loading shed"),
-    ("Platform", -66.6, -25.0, 2*H, None, "the buyer's platform"),
+    ("Platform", -85.5, 27.6, 1*H, None, "the buyer's platform"),
     ("Platform", -48.8, 27.4, 0, None, "the lime-burner's platform"),
     ("JettyRoot", JX, JY, 0, 0., "jetty, its shore end"),
     ("JettySteps", JX+10, JY, 0, 0., "jetty, the water steps"),
@@ -66,13 +67,24 @@ SITE = [
 ]
 # where each held tent stands: x, y, the turn of its open front (which looks along -y at 0), the floor under it, its scale
 TENTS = dict(Trader=(*at(GIANT, PALM[0]+.2, PALM[1]-.1)[:2], GIANT[2]+math.pi, GIANT[3]+.70, 1.25), Mason=(*at(GIANT, .45, 4.4)[:2], GIANT[2]+math.pi, GIANT[3]+giant.LAP, 1.1),
-             Buyer=(-66.6, -25.0, math.pi, None, 1.25), Burner=(-48.8, 27.4, 0., None, 1.25))
+             Buyer=(-85.5, 27.6, H, None, 1.25), Burner=(-48.8, 27.4, 0., None, 1.25))
 FOOT = dict(Pile=3.45, Timbers=(3.3, 1.8), Lintel=(1.7, .7), Kiln=2.4, Lime=.6, Hearth=(1.1, .6), Banker=.7, OddA=.9, OddB=.7, Shed=(2.7, 1.9), Platform=(3.2, 3.2))
+LANE = (-67.3, 27.2)          # the open middle of the lane of piles
 SECTION = "Ysan"
 
 
 def heights():
-    return json.loads((HERE/"draft"/"heights.json").read_text())      # {"x0","y0","step","z":[[...]]}, metres
+    """The real ground, {"x0","y0","step","z":[[...]]} in metres, made level where the giant's hand, its feet and the lid behind its seat lie on it."""
+    G = json.loads((HERE/"draft"/"heights.json").read_text())
+    z = np.array(G["z"], float)
+    X, Y = np.meshgrid(G["x0"]+np.arange(z.shape[1])*G["step"], G["y0"]+np.arange(z.shape[0])*G["step"])
+    for u, v, r, up in ((PALM[0], PALM[1]+.5, 9.5, .16), (0, 16., 15., .12), (giant.LID[0], giant.LID[1]-1.5, 6.5, 0.)):
+        x, y, _ = at(GIANT, u, v)
+        k = .5-.5*np.cos(math.pi*np.clip((r-np.hypot(X-x, Y-y))/(.45*r), 0, 1))
+        k = k*(z > .8)
+        z = z*(1-k)+(GIANT[3]+up)*k
+    G["z"] = z.tolist()
+    return G
 
 
 def ground(G, x, y):

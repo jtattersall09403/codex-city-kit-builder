@@ -39,20 +39,28 @@ def hide(zone, R=2.55):
     return uv
 
 
+def tail_line(n=6):
+    """The tail's middle line, rounded, so that the hide runs on round a bend and is never drawn out into stripes."""
+    Q = np.array(giant.TAIL)[:, :3]
+    Q = np.vstack([2*Q[0]-Q[1], Q, 2*Q[-1]-Q[-2]])
+    t = np.arange(n)[:, None]/n
+    P = [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3) for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:])]
+    return np.vstack([*P, Q[-2]])
+
+
 def tail_uv(P, N):
-    pts = np.array(giant.TAIL)[:, :3]
-    best, run, out = np.full(len(P), 1e9), 0., np.zeros((len(P), 2))
-    for a, b in zip(pts, pts[1:]):
-        L = np.linalg.norm(b-a)
-        f = (b-a)/L
-        t = np.clip((P-a) @ f, 0, L)
-        d = np.linalg.norm(P-a-t[:, None]*f, axis=1)
-        s = form.unit(np.cross(f, [0, 0, 1.]))
-        w = d < best
-        best[w] = d[w]
-        out[w] = np.stack([np.arctan2((P-a) @ s, P[:, 2]-a[2]*.6)*1.4/4, -(run+t)/4], 1)[w]
-        run += L
-    return out
+    pts = tail_line()
+    f = form.unit(np.gradient(pts, axis=0))
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    d = np.linalg.norm(P[:, None]-pts[None], axis=2)
+    w = 1/(d+.02)**6       # shared among the nearest points of the line
+    w /= w.sum(1, keepdims=True)
+    along = ((run+((P[:, None]-pts[None])*f).sum(2).clip(-1., 1.))*w).sum(1)
+    c, g = w @ pts, form.unit(w @ f)
+    s = form.unit(np.cross(g, [0, 0, 1.]))
+    a = np.arctan2(((P-c)*s).sum(1), P[:, 2]-c[:, 2]*.6)
+    a = a[0]+(a-a[0]+math.pi) % math.tau-math.pi       # one stone never straddles the seam
+    return np.stack([a*1.4/4*1.6, -along/4], 1)
 
 
 def part(c):
@@ -197,7 +205,7 @@ def head_piece(faces=1900):
     S.to = M
 
     def paint(k, site, c, n, ch):
-        S.to = I if head.hall(c[None])[0] < .25 else M
+        S.to = I if min(head.hall(c[None])[0], head.climb(c[None])[0]) < .25 else M
         q = head_paint(k, site, c, n, ch)
         if S.to is I:       # dry, handled stone, a shade paler
             q["mat"], q["col"], q["uv"] = SEA if q["mat"] == SCALE else q["mat"], np.minimum(q["col"]*(1.25 if q["mat"] != SCALE else 1.7), 1), None

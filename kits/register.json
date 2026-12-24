@@ -1114,6 +1114,41 @@
    "own": [
     "the maker of each road shows in how it is made"
    ]
+  },
+  {
+   "kind": "city",
+   "repo": "kits",
+   "by": "Ysan outside session",
+   "updated": "2026-12-24",
+   "held": [
+    "the woven reed tents",
+    "every loose thing a player can take"
+   ],
+   "id": "ysan",
+   "name": "Ysan",
+   "city": "ysan",
+   "state": "in work",
+   "look": "A headless stone giant, seated and half built again on a beach, its head beside a dead straight pale jetty, a lime kiln and square piles of cut blocks",
+   "family": [
+    "xanmeer-stone"
+   ],
+   "branch": "build/ysan",
+   "folders": [
+    "cities/ysan"
+   ],
+   "places": [
+    "ysan"
+   ],
+   "session": "cloud session, pull request 10",
+   "cost": "114,734 triangles, 93 draws outside, 4 sheets of its own",
+   "own": [
+    "the seated giant in block courses",
+    "the giant's head with its hall",
+    "the scaffold and ramps",
+    "the last arch and its slab",
+    "the lid of the seat"
+   ],
+   "owed": []
   }
  ]
 }

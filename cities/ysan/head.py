@@ -40,7 +40,12 @@ def room(P):
     low = FLOOR+.12
     top = 2.3+np.clip((y-.2)/8., 0, 1)*1.35
     wedge = both(low-z, z-top, .9-y)
-    return np.minimum(np.minimum(a, way), wedge)
+    return np.min([a, way, wedge, climb(P)], 0)
+
+
+def climb(P):
+    """Headroom over the steps that go up beside the left wall to the empty eye."""
+    return limb(P, (-2.06, -2.9, 3.9), (-2.06, -.35, 5.15), (.92, 2.5), (1.05, 2.5), .2)
 
 
 def bony(P):
@@ -76,7 +81,7 @@ def fangs():
 
 
 def socket(P):       # the one eye that is gone: a hole into the hall
-    return limb(P, (-1.0, -.4, 4.4), (-4.6, 1.0, 6.0), (1.5, 1.5), (2.1, 2.1), .4)
+    return limb(P, (-1.3, -.5, 4.55), (-4.6, 1.0, 6.0), (1.6, 2.05), (2.1, 2.25), .4)
 
 
 def eye(P):

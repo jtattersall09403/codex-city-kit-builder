@@ -345,8 +345,8 @@ def jetty():
 
 
 def lane():
-    """The lane between the south piles, where stone is sorted by size."""
-    x, y = -51.8, -30.6
+    """The lane between the north piles, where stone is sorted by size."""
+    x, y = plan.LANE
     S = Space(x, y, 0., h(x, y), (2.6, 2.6), 3.)
     S.sol += near(x, y, 5, S.z)+sand(x, y, 6, S.z, 3.6)
     S.spot("sledge", "store", -1.3, 1.5, math.pi, (1.4, .7, 1.))
@@ -355,9 +355,9 @@ def lane():
     return S.record(MASON, "the lane between the piles, where each new block from the sea is set with others of its size", things, (0, -2.2), (0, -3.6), "ring", people=[dict(who=MASON, at="crate", side="front", does="chooses the next block")])
 
 
-NAMES = dict(Trader="The stone-seller's tent", Mason="The mason's tent", Buyer="The Thorn buyer's lodging", Burner="The lime-burner's tent", Head="The hall in the giant's head", Fire="The cook fire",
+NAMES = dict(Trader="The stone-seller's tent", Mason="The mason's tent", Buyer="The Thorn buyer's lodging", Burner="The lime-burner's tent", Fire="The cook fire",
              Shed="The loading shed", Bench="The mason's bench", Jetty="The jetty", Lane="The lane of piles")
-MAKE = dict(**{n: functools.partial(tent, n) for n in TENTS}, Head=hall, Fire=fire, Shed=shed, Bench=bench, Jetty=jetty, Lane=lane)
+MAKE = dict(**{n: functools.partial(tent, n) for n in TENTS}, Fire=fire, Shed=shed, Bench=bench, Jetty=jetty, Lane=lane)
 
 
 def spots(made):
@@ -373,7 +373,7 @@ def spots(made):
     mat, chest = f("Shed", "mat"), f("Shed", "chest")
     fig = lambda u, v, z: at(GIANT, u, v, z)
     return [
-        ("arrive.road", "stand", *g(-99., 27.), 1.95, "the road from the north-west, where the giant is first seen whole"),
+        ("arrive.road", "stand", *g(-103., 14.), 1.80, "the road from the north-west, where the giant is first seen whole"),
         ("arrive.jetty", "stand", X+2.6, Y, DECK, E, "the jetty's shore end, clear for 2 metres round: main quest 7, the arrival on the jetty"),
         ("jetty.end", "marker", X+34.0, Y+.35, DECK, E, "the outer end of the jetty, clear for 2 metres round: main quest 7's marker"),
         ("diver.cords", "stand", X+31.5, Y-1.35, DECK, W, "Tsatva-Ru stands here by the cords, facing the shore, day and night while main quest 7 runs"),
@@ -434,7 +434,7 @@ def main(want):
     z = np.array(G["z"], float)
     gx, gy = G["x0"]+G["step"]*np.arange(z.shape[1]), G["y0"]+G["step"]*np.arange(z.shape[0])
     for n, wide in (("Fire", 5.6), ("Shed", 5.9), ("Bench", 5.0), ("Lane", 4.4)):       # the ground made level under them
-        px, py = (SEAT["the landing's cook fire"] if n == "Fire" else SEAT["the loading shed"] if n == "Shed" else SEAT["the mason's bench"] if n == "Bench" else (-51.8, -30.6))[:2]
+        px, py = (SEAT["the landing's cook fire"] if n == "Fire" else SEAT["the loading shed"] if n == "Shed" else SEAT["the mason's bench"] if n == "Bench" else plan.LANE)[:2]
         k = np.clip((wide-np.hypot(gx[None]-px, gy[:, None]-py))/(.4*wide), 0, 1)
         k = .5-.5*np.cos(math.pi*k)
         z = z*(1-k)+(made[n]["z0"]-.02)*k

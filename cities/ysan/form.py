@@ -219,6 +219,23 @@ def flat_stone(Q, ctr, nm, tol, over=.03):
     return rows
 
 
+def even(T, W, least=.22):
+    """Is a sheet laid on these triangles without being drawn out into stripes? Its narrowest scale against its widest, by area."""
+    a, b = T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]
+    n = np.cross(a, b)
+    A = np.linalg.norm(n, axis=1)
+    k = A > 1e-6
+    if not k.any():
+        return True
+    a, b, n, A, W = a[k], b[k], n[k]/A[k][:, None], A[k], W[k]
+    x = unit(a)
+    y = np.cross(n, x)
+    E = np.stack([np.stack([(a*x).sum(1), (a*y).sum(1)], 1), np.stack([(b*x).sum(1), (b*y).sum(1)], 1)], 1)
+    J = np.linalg.solve(E, np.stack([W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]], 1))
+    q = np.linalg.svd(J, compute_uv=False)
+    return A[q[:, 1] < least*q[:, 0]].sum() < .15*A.sum()
+
+
 def built(M, f, lo, hi, step, levels, faces=8000, length=1.35, seed=1, paint=None, drop=None, edge=EDGE, sink=SINK, rough=.018, note=None, flat_within=.05, back=None):
     """Adds the mass to M. paint(course, stone point, middle, normal, chance) -> dict(mat, col, uv=None or f(P, N) -> uv, out). drop(...) -> True leaves a stone out."""
     from stock import mesh
@@ -280,10 +297,13 @@ def built(M, f, lo, hi, step, levels, faces=8000, length=1.35, seed=1, paint=Non
             w = np.clip(1-m/edge, 0, 1)
             X = g+N*((1-w)*(push+((g-ctr) @ t1)*tilt[0]+((g-ctr) @ t2)*tilt[1])-sink*w)[:, None]       # a rim is where its neighbour's is, however either face stands
             NN = unit(N*(1-.25*w)[:, None]+away*(.75*w)[:, None])
-            own = unit(N.sum(0))
-            uv = look["uv"](g, N) if look.get("uv") else mesh.planar(g, look["mat"], nm if own @ nm > .62 else own)+off       # a stone that turns a corner is papered face by face
-            col = np.asarray(look["col"], float)*(1-.42*w)[:, None]
             ix = [(0, u, u+1) for u in range(1, len(g)-1)]
+            own = unit(N.sum(0))
+            tries = [mesh.planar(g, look["mat"], q)+off for q in ((nm, own) if own @ nm > .62 else (own,))]       # a stone that turns a corner is papered face by face
+            if look.get("uv"):
+                tries.insert(0, look["uv"](g, N))
+            uv = next((q for q in tries if even(g[ix], q[ix])), tries[-1])
+            col = np.asarray(look["col"], float)*(1-.42*w)[:, None]
             M.tris(look["mat"], X[ix], uv[ix], np.clip(col[ix], 0, 1), NN[ix])
             laid += len(ix)
     if back:       # a coarse dark skin behind the joints, so no crack lets the sky through

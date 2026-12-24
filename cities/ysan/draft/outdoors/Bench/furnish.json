@@ -1,11 +1,11 @@
 {"room": "Bench", "kind": "works", "about": "the mason's bench at the foot of the arm that is not there yet", "narrow": [], "table": "4458346f72b7",
  "things": [
-  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "stone", "side": "front", "gap": 0.35}, "user": "the mason", "why": "he works sitting when the face is small", "pose": [-69.059, 6.701, 0.0, 3.3916], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "tools", "piece": "crate", "role": "store", "put": {"at": "stone", "side": "left", "gap": 0.25}, "user": "the mason", "why": "chisels, sorted by width", "pose": [-67.094, 5.816, 0.0, 3.3916], "form": "ware:OpenCrate"},
-  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "stone", "side": "right", "gap": 0.25}, "user": "the mason", "why": "water for the wet stone, and for him", "pose": [-70.283, 5.001, 0.0, 3.3916], "form": "ware:StoreJar"},
-  {"id": "wedges", "piece": "deep basket", "role": "store", "put": {"at": "water", "side": "right", "gap": 0.12}, "user": "the mason", "why": "wooden wedges, soaked to split a block", "pose": [-70.885, 4.847, 0.0, 3.3916], "form": "ware:DeepBasket"},
-  {"id": "wheel", "piece": "grindstone", "role": "station", "put": {"at": "stone", "side": "front", "gap": 0.4, "slide": 0.8}, "user": "the mason", "why": "every edge goes back to it", "pose": [-68.601, 7.508, 0.0, 3.3916], "form": "Skyrim.esm:06E9C2"},
-  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "tools", "side": "left", "gap": 0.2}, "user": "the mason", "why": "slings for the ramp", "pose": [-66.336, 6.009, 0.0, 3.3916], "form": "ware:RopeCoil"},
-  {"id": "sand", "piece": "tied sack", "role": "store", "put": {"at": "tools", "side": "back", "gap": 0.12}, "user": "the mason", "why": "sharp sand for the saw", "pose": [-66.95, 5.253, 0.0, 3.3916], "form": "ware:TiedSack"}
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "stone", "side": "front", "gap": 0.35}, "user": "the mason", "why": "he works sitting when the face is small", "pose": [-75.36, -22.626, 0.0, 1.9416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "tools", "piece": "crate", "role": "store", "put": {"at": "stone", "side": "left", "gap": 0.25}, "user": "the mason", "why": "chisels, sorted by width", "pose": [-76.003, -24.683, 0.0, 1.9416], "form": "ware:OpenCrate"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "stone", "side": "right", "gap": 0.25}, "user": "the mason", "why": "water for the wet stone, and for him", "pose": [-77.195, -21.615, 0.0, 1.9416], "form": "ware:StoreJar"},
+  {"id": "wedges", "piece": "deep basket", "role": "store", "put": {"at": "water", "side": "right", "gap": 0.12}, "user": "the mason", "why": "wooden wedges, soaked to split a block", "pose": [-77.42, -21.036, 0.0, 1.9416], "form": "ware:DeepBasket"},
+  {"id": "wheel", "piece": "grindstone", "role": "station", "put": {"at": "stone", "side": "front", "gap": 0.4, "slide": 0.8}, "user": "the mason", "why": "every edge goes back to it", "pose": [-74.505, -22.983, 0.0, 1.9416], "form": "Skyrim.esm:06E9C2"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "tools", "side": "left", "gap": 0.2}, "user": "the mason", "why": "slings for the ramp", "pose": [-75.72, -25.412, 0.0, 1.9416], "form": "ware:RopeCoil"},
+  {"id": "sand", "piece": "tied sack", "role": "store", "put": {"at": "tools", "side": "back", "gap": 0.12}, "user": "the mason", "why": "sharp sand for the saw", "pose": [-76.545, -24.894, 0.0, 1.9416], "form": "ware:TiedSack"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}
