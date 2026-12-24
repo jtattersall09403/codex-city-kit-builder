@@ -48,14 +48,17 @@ def main(names):
     now = names
     for turn in range(8):                               # a new side can only hide, but a face behind a hole is seen once the hole is told from it
         left, again = 0, []
+        drawn = {(k, m): n + len(ids) for k, q in rows.items() for m, (n, ids) in q.items()}      # as the workers see each model all through this pass
+        fresh = set()
         with ProcessPoolExecutor(4) as e:
             jobs = [(n, dict(each=10, seed=3 + turn)) for n in now]      # other spots each pass
             for name, got in e.map(look, jobs):
                 again += [name] * bool(got)
                 for (k, m), v in got.items():
                     n, ids = rows.setdefault(k, {}).get(m, (None, []))
-                    if n is None or v['n'] != n + len(ids):       # its maker has changed since: what was named is no longer the same triangle
+                    if v['n'] != drawn.get((k, m)) and (k, m) not in fresh:      # new, or its maker has changed since: what was named is no longer the same triangle
                         n, ids = v['n'], []
+                        fresh.add((k, m))
                     if v['area'] > MOST and not turn:
                         print(f"look first: {name} {k} {m} {v['area']:.2f} m2 at {v['at']} from {v['eye']}")
                     rows[k][m] = [n, sorted(set(ids) | {i for i in v['ids'] if i < n})]

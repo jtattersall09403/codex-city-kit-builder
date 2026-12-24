@@ -76,7 +76,7 @@
 "fires":[{"id":"candle-1","kind":"candle","at":[3.2,0.14,2.05],
 "light":true,"light_at":[3.2,0.4,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":6070,"draws":70,"solids":28,"placed":25,"models":25,"sheets":7,"textureMB":30.7,"lights":5},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":6126,"draws":70,"solids":28,"placed":25,"models":25,"sheets":7,"textureMB":30.7,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/e9c2cab20e945175","mesh":"ARGTsoInLightLinedx3p21Slot2151951450","type":"STAT","slot":null,"position":[383.999,255.997,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/Wheelwright"},

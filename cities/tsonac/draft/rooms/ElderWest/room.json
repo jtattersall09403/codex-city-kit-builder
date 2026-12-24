@@ -112,7 +112,7 @@
 {"id":"candle-2","kind":"candle","at":[0.14,1.371,2.05],
 "light":true,"light_at":[0.4,1.371,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":23962,"draws":145,"solids":58,"placed":52,"models":47,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":23976,"draws":145,"solids":58,"placed":52,"models":47,"sheets":10,"textureMB":54.0,"lights":8},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/413852714edb3e40","mesh":"ARGTsoInPartyElderVaulted10","type":"STAT","slot":null,"position":[244.797,383.999,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/ElderWest"},

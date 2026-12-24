@@ -80,7 +80,7 @@ def _shaped(p, t, mat, tint):
                 wood(sx * x * .62 - .04, -y - .014, top + .026, sx * x * .62 + .04, y + .014, h, k=.85)
             if word != 'crate':
                 p.box('bits', -.05, -y - .012, top - .13, .05, -y + .012, top + .012, .006, 'z', tint=(.8, .7, .5))
-        elif word in ('small table', 'work table', 'bench'):
+        elif word in ('small table', 'work table', 'bench', 'long table', 'saxhleel square table'):
             th = .055
             m = max(2, round(d / .24))
             for i in range(m):                         # a top of boards, on rails and four legs

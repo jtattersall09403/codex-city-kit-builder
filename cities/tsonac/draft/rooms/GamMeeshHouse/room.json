@@ -97,7 +97,7 @@
 {"id":"candle-3","kind":"candle","at":[5.943,0.14,5.71],
 "light":true,"light_at":[5.943,0.4,5.71],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":10246,"draws":157,"solids":78,"placed":55,"models":44,"sheets":12,"textureMB":58.0,"lights":6},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":10306,"draws":157,"solids":78,"placed":55,"models":44,"sheets":12,"textureMB":58.0,"lights":6},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/c7d8613da61f2da2","mesh":"ARGTsoInSteps366136Slab016","type":"STAT","slot":null,"position":[319.998,319.998,256.2],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/GamMeeshHouse"},

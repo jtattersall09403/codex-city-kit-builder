@@ -259,7 +259,7 @@
 "fixture":"ARGTsoInBowl1726"},
 {"id":"candle-18","kind":"candle","at":[6.857,6.54,-3.436],
 "light":false,"fixture":"ARGTsoInBowl1726","why":"its neighbours light this place, up to the most lights one spot may have"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":98254,"draws":514,"solids":342,"placed":276,"models":146,"sheets":15,"textureMB":62.0,"lights":29},"gates":[{"id":"masons-gate","model":"GateLeaf-154-250","note":"A slab that swings on a pin at its south edge, hung in its own frame. The door row has it shut, and it locks. The pictures show it open.","serves":["old-foundations"]}],
+"mostLightsAtOneSpot":5,"cost":{"triangles":98654,"draws":514,"solids":342,"placed":276,"models":146,"sheets":15,"textureMB":62.0,"lights":29},"gates":[{"id":"masons-gate","model":"GateLeaf-154-250","note":"A slab that swings on a pin at its south edge, hung in its own frame. The door row has it shut, and it locks. The pictures show it open.","serves":["old-foundations"]}],
 "states":[{"id":"masons-cut","now":"open","takes":["tsonac/54b0ccea1748ae3e","tsonac/d8a53d2723682374","tsonac/c4d0ed17bd37964c"],
 "puts":[{"mesh":"ARGTsoInCutFill4","position":[576.002,448.0,-384.02],
 "yaw":-0.0,"scale":1}],
