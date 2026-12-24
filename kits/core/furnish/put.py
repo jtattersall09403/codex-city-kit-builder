@@ -167,6 +167,25 @@ class Thing:
         return self.world(self.piece['middle'])
 
 
+BARE = .15                                             # the most of a wall thing's back that may have no wall behind it
+
+
+def backed(world, t, deep=.2):
+    """The share of a wall thing's back with no wall behind it: an arch, a doorway, a window's bay or the end of the wall. Asked over the
+    thing's own outline at each height, so what is narrow at its top may hang between two arches; a wall within `deep` is behind it."""
+    d = -t.way(t.piece['front'])
+    s, layers = np.array([d[1], -d[0]]), t.layers()
+    back = max(float((o @ d).max()) for _, _, outs in layers for o in outs)
+    q = []
+    for a, b, outs in layers:
+        for z in np.linspace(a + min(.03, (b - a) / 2), b - min(.03, (b - a) / 2), max(1, int((b - a) / .08))):
+            for o in outs:
+                lo, hi = float((o @ s).min()), float((o @ s).max())
+                in_ = min(.03, (hi - lo) / 2)
+                q += [[*(s * u + d * (back - .02)), z] for u in np.linspace(lo + in_, hi - in_, max(1, int((hi - lo) / .06)))]
+    return float((world.cast(q, [*d, 0.]) > deep + .02).mean())
+
+
 class Room:
     """room.json's named parts, the solids to cast at, and what stands so far."""
 
@@ -379,7 +398,7 @@ class Room:
                 p += d * (-over[0] if over[0] > 0 else over[1])
         return p
 
-    def _along(self, w, d, spot, half, lo, hi, hs):
+    def _along(self, w, d, spot, half, lo, hi, hs, piece):
         """Where along the wall the piece's origin comes. lo, hi: how far it reaches to its left and right."""
         t = np.array([d[1], -d[0]])
         if 'beside' in w:
@@ -412,12 +431,15 @@ class Room:
             if abs((c - spot)[:2] @ d - level) < .5 and abs(c[2] - spot[2] - (hs[0] + hs[-1]) / 2) < (q['size'][1] + hs[-1] - hs[0]) / 2:
                 u = float((c - spot)[:2] @ t)
                 shut.append((u - q['size'][0] / 2 - .03, u + q['size'][0] / 2 + .03))
-        hull = None
+        hull, bare = None, False
         for left in sorted([want, *us[us + width < x1]], key=lambda q: abs(q - want)):      # the nearest free length of it
             if any(left < b and left + width > a for a, b in shut):
                 continue
             q = near[(us > left - .02) & (us < left + width + .02)]
             if len(q) and abs(q.min() - level) < .14 and (q < q.min() + .12).mean() >= .3 and (q > level + .5).mean() < .1:
+                if 'hung' in w and self._open(piece, d, spot, left + lo, q.min(), hs[0] - .02) > BARE:      # an arch, a window's bay or a corner behind part of it
+                    bare = True
+                    continue
                 return left + lo
             if len(q) and q.min() > -1 and np.ptp(q) < .25:       # or a hull, whose foot is nearer than what the eye takes for the wall
                 hull = self.leans(d, spot, half, us) if hull is None else hull
@@ -429,6 +451,8 @@ class Room:
                 k = np.polyfit(us[i], near[i], 1)
                 if .1 < abs(k[0]) < .8 and np.abs(near[i] - np.polyval(k, us[i])).max() < .03:
                     return left + lo
+        if bare:
+            raise Unput(f'no {width:.2f} m of that wall is whole behind it: an arch, an opening or a corner is behind part of every place')
         raise Unput(f'no {width:.2f} m of that wall is free: something is built before every part of it')
 
     @once
@@ -448,7 +472,7 @@ class Room:
             lo, hi = self._extent(piece, a, t)
             back = self._extent(piece, a, d)[1]
             hs = heights if heights is not None else rungs(.06, max(piece['size'][2] - .02, .1))
-            u = self._along(w, d, spot, half, lo, hi, hs)
+            u = self._along(w, d, spot, half, lo, hi, hs, piece)
             q = spot.copy()
             q[:2] += t * (u + (hi - lo) / 2)
             edge = float(np.abs(d) @ half)
@@ -585,12 +609,17 @@ class Room:
 
     def _hung(self, piece, w):
         tall = piece['size'][2]
-        d, spot, half = self._side(w, 'hung')
         low = float(w.get('height', 1.5)) - tall / 2
         if low < .3:
             raise Unput(f'its foot would be {low:.2f} m over the floor')
         (x, y, z, a), _ = self._against(piece, w, 'hung', rungs(low + .02, low + tall - .02))
         return [x, y, z + low, a], None
+
+    def _open(self, piece, d, spot, u, near, low):
+        """How much of the piece's back, its origin u along the wall and `near` off it, has no wall behind it."""
+        a = facing(piece['front'], -d)
+        back = self._extent(piece, a, d)[1]
+        return backed(self.world, Thing(dict(id=''), piece, [*(spot[:2] + np.array([d[1], -d[0]]) * u + d * (near - back - AIR)), spot[2] + low, a]))
 
     def _over(self, piece, w):
         c, h = self.spot(w['over'])
