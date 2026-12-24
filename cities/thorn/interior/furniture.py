@@ -1001,7 +1001,7 @@ def _(m):
     for z in (.10, h-.10): round_(m, (-w/2-.08, .02, z), (w/2+.08, .02, z), .026, 7); [lash(m, (s*w/2, .033, z), (0, 0, 1), .036, .07) for s in (-1, 1)]
     c = h/2; skin(m, 3, 1.28, 1.02, lambda x, y, t: (x, -.004-.030*(1-t*t), c+y), (.66, .54, .38), flip=True); O = hide(1.28, 1.02, 3)
     for o in O[::4]:          # laced to the poles all round
-        x, z = o[0], c+o[1]; e = (math.copysign(w/2, x), z) if abs(x)/w > abs(o[1])/h*.72 else (x*1.1, .10 if o[1] < 0 else h-.10); round_(m, (x*.97, -.002, c+o[1]*.97), (e[0], .0, e[1]), .0045, 3, 'joiner', rows='jlash', ends=False)
+        x, z = o[0], c+o[1]; e = (math.copysign(w/2, x), z) if abs(x)/w > abs(o[1])/h*.72 else (x*1.1, .10 if o[1] < 0 else h-.10); round_(m, (x*.97, -.002, c+o[1]*.97), (e[0], .0, e[1]), .009, 4, 'joiner', .55, rows='jlash', ends=False)
 
 
 @piece('thorn great pot', 'great pot', 'store', 'any', 'held pots are for one household')

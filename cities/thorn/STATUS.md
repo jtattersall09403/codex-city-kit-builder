@@ -56,7 +56,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 
 - `tests/test_thorn_interior.py` holds the doors, the records and the budgets together.
 - skyrim-argonia's own budget reader (`tools.kits.budgets kit`) opens all of the models: 396 triangles at the middle, 3,924 at most, 516 pixels a metre at the middle, no texture over 2048.
-- `interior/leaks.py` fires 5,000 rays from up to five standing places in each room: 61 of 91 interiors are fully closed, and in the rest a few rays in 100,000 find a crack. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
+- `interior/leaks.py` fires 5,000 rays from up to five standing places in each room: 71 of 91 interiors are fully closed, and in the rest a few rays in 100,000 find a crack. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
 - `interior/walk.py`: from every door to every use in 91 interiors, in the rooms' own collision, with the walker in `kits/core/furnish`. None is lost.
 - The furnishing check (`kits/core/furnish/check.py`, in the rooms as drawn): no fault in any of the 91.
 - `interior/goods.py`: every loose thing lies on something, none are in one place, and no book is twice in a house.

@@ -57,7 +57,8 @@ def hearth(style, H, grand=False):
     if H > zm+.02:
         E = [p+[0, 0, H-zm] for p in C]
         for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(s, C[i], C[j], E[j], E[i], None, np.array([.75, .75, .6, .6])[:, None]*np.ones(3)*tone)
-    for x, y, r in ((-.25, .47, 1.15), (.25, .47, -1.15), (0, .285, .05)): c, n = math.cos(r)*.3, math.sin(r)*.3; m.beam('beam', [x-c, y-n, .20+abs(r)*.1], [x+c, y+n, .20+abs(r)*.12], .09, .09, .35, ends=True)          # logs round the middle, which is the flame's
+    for a, b in (((-.31, .29, .163), (.31, .275, .163)), ((-.13, .20, .272), (-.37, .75, .160)), ((.13, .20, .272), (.37, .74, .160))):          # one log lies at the back of the bed, two rest on it and on the bed in front; the middle is the flame's
+        f = np.subtract(b, a); side = np.cross(f/np.linalg.norm(f), (0, 0, 1.)); [m.beam('beam', list(a), list(b), .076, .076, c, ends=True, up=tuple(u)) for u, c in (((0, 0, 1.), .40), (side+(0, 0, 1.), .33))]
     m.poly('clay', [[-.45*k, .2, .13], [.45*k, .2, .13], [.45*k, d+.12, .11], [-.45*k, d+.12, .11]], None, .16)
     m.boxes += [[0, d/2, H/2, w, d, H, 0.], [0, d+.2, .05, w+.2, .42, .1, 0.]]; return m
 

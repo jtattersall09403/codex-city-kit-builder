@@ -82,6 +82,6 @@
   {"piece": "dres stool", "role": "seat", "user": "the toll clerk's household", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "left"}, "id": "seat-i", "pose": [-3.32, 0.593, 0.06, 4.7124], "form": "thorn:FurnitureDresStool"},
   {"piece": "reed stool", "role": "seat", "user": "the toll clerk's household", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "right"}, "id": "seat-j", "pose": [-1.625, 0.593, 0.06, 1.5708], "form": "thorn:FurnitureReedStool"},
   {"piece": "thorn great rug", "role": "dressing", "why": "worn where the chairs are drawn back", "put": {"middle": ["idle-1", "dresser-4", "light-8"], "faces": "s"}, "id": "rug-a", "pose": [-2.482, 0.594, 0.06, 0.0], "form": "thorn:FurnitureThornGreatRug"},
-  {"piece": "thorn small hanging", "role": "dressing", "why": "brought from the old house", "put": {"hung": "e", "in": "zone:0.1b", "along": 0.5, "height": 1.6}, "id": "sign-g", "pose": [6.84, 2.141, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"}
+  {"id": "sign-by-e", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.1b-3", "along": 0.15, "height": 1.6}, "why": "hung where the wall was bare", "pose": [6.85, 2.376, 4.492, 4.7029], "form": "thorn:FurnitureReedStar"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -256,6 +256,11 @@ class Fit:
         if not hasattr(self, 'panes_'): f = WORK/self.rec['shell']/'windows.json'; self.panes_ = json.loads(f.read_text()) if f.exists() else []
         return self.panes_
 
+    def glass(self, t):
+        """Whether a hung thing covers part of a window. The pane stands back in the wall; a shelf may run on under its sill."""
+        r, up = (.12, .04) if t.t.piece.get('tops') else (.25, .04)
+        return any(min(t.hi, z1)-max(t.lo, z0) > up and t.plan.intersection(LineString([(x0, y0), (x1, y1)]).buffer(r, cap_style='flat')).area > .0015 for x0, y0, x1, y1, z0, z1 in self.panes())
+
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat
         if not works and 'enter' not in k: return None
@@ -310,7 +315,7 @@ class Fit:
         if kind in ('hung', 'over'):
             for l in self.rec['lights']:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
-        if kind == 'hung' and any(min(t.hi, z1)-max(t.lo, z0) > .04 and t.plan.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.12, cap_style='flat')) for x0, y0, x1, y1, z0, z1 in self.panes()): return 'hangs across a window'
+        if kind == 'hung' and self.glass(t): return 'hangs across a window'
         if kind == 'hung' and backed(self.w, t.t) > .12: return 'hangs over an opening'
         if t.t.piece.get('lid'):
             p = t.plan.buffer(-.05); a, b = t.hi, t.hi+t.t.piece['lid']; xy = C.cells(p)
@@ -555,7 +560,8 @@ def later(words): return any(w in words for w in ('wall is blank', 'it is bare',
 
 def key(k):
     src = b''.join((HERE/n).read_bytes() for n in ('furnishing.py', 'trades.py', 'households.py', 'groups.py', 'dress.py', 'own.py'))+b''.join((ROOT/'kits/core/furnish'/n).read_bytes() for n in ('put.py', 'check.py', 'reach.py', 'table.json', 'made/thorn.json'))
-    return hashlib.sha1(src+(WORK/k/'room.plan.json' if (WORK/k/'room.plan.json').exists() else ROOMS/f'{k}.json').read_bytes()+(ROOMS/f'solids/{k}.json').read_bytes()).hexdigest()
+    plan = json.loads((WORK/k/'room.plan.json' if (WORK/k/'room.plan.json').exists() else ROOMS/f'{k}.json').read_text()); plan.pop('gives', None)          # where a give lies follows the furniture: it is no reason to fit the room again
+    return hashlib.sha1(src+json.dumps(plan, sort_keys=True).encode()+(ROOMS/f'solids/{k}.json').read_bytes()).hexdigest()
 
 
 def text(f):
@@ -578,7 +584,7 @@ def worded(old, plan):
 def job(a):
     k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; fit = WORK/k/'room.fit.json'; h = key(k)
     if not fresh and path.exists() and fit.exists() and done.exists() and done.read_text().split('\n')[0] == h:          # the export has just written the room as planned: give it back as furnished
-        (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
+        fit.write_text(json.dumps({**json.loads(fit.read_text()), 'gives': rec['gives']}, separators=(',', ':'))+'\n'); (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
     if not fresh and path.exists() and fit.exists() and stands(rec, old := json.loads(fit.read_text())):          # only words changed: the room is asked again, not fitted again
         was = (ROOMS/f'{k}.json').read_text(); (ROOMS/f'{k}.json').write_text(json.dumps(worded(old, rec), separators=(',', ':'))+'\n')
         if not keep(k)[1]: (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
@@ -609,14 +615,14 @@ def keep_rows(k, f, rec, solids):
 
 
 def rehang(k):
-    """Only what hangs over another hung thing is moved, to the first free stretch of the same room's walls; what has none comes down. All else stays."""
+    """Only what hangs over another hung thing or a window is moved, to the first free stretch of the same room's walls; what has none comes down. All else stays."""
     path = ROOMS/f'furnish/{k}.json'; rec, f = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()); P = C.table()['pieces']; sh = WORK/k/'shell.npy'; S_ = C.read_solids(ROOMS/f'solids/{k}.json'); Floors.keep.clear(); Room.keep.clear()
     F = Fit(rec, World(np.load(sh), S_) if sh.exists() else U.Boxes(S_), P); F.sat = sat(f['things']); hung = lambda r: r.get('piece') and P[r['piece']]['kind'] == 'hung'; rows = {r['id']: r for r in f['things']}; rank = lambda r: (r['id'].startswith('sign'), not r.get('must'), r['role'] == 'dressing'); W = {w['use']: w['room'] for w in rec['walls']}; gone = []; moved = []
     for r in sorted(rows.values(), key=lambda r: (bool(hung(r)), rank(r) if hung(r) else 0)):
         if 'piece' not in r and 'run' not in r and 'hung' not in (r.get('put') or {}) and not r['id'].startswith('wall'): continue
         try: t = C.Laid(F.room.put(r))
         except U.Unput: gone.append(r['id']); continue
-        if not hung(r) or not any(o.t.piece['kind'] == 'hung' and t.crosses(o) > C.SKIN for o in F.L.values()): F.L[r['id']] = t; F.body[r['id']] = F.bodies(t, t.t.on); continue
+        if not hung(r) or not F.glass(t) and not any(o.t.piece['kind'] == 'hung' and t.crosses(o) > C.SKIN for o in F.L.values()): F.L[r['id']] = t; F.body[r['id']] = F.bodies(t, t.t.on); continue
         del F.room.things[r['id']]; h = P[r['piece']]['size'][2]; at = W.get(r['put'].get('hung')) or next((q['room'] for q in rec['reserves'] if (r['put'].get('hung') or '').startswith(q['id'])), None); z0 = r['put'].get('height', 1.6)
         alts = [{'hung': w, 'along': a, 'height': round(z, 2)} for z in (z0, 2.1-h/2, 1.9-h/2, 2.35-h/2) for a in (.5, .3, .7, .15, .85, 0., 1.) for w in W if W[w] == at and w.startswith('wall-')]
         for w in alts:
@@ -634,7 +640,7 @@ def rehang(k):
     for i, w in [x for x in faults if 'is blank for' in x[1]]:          # what came down left this wall bare: one small thing for its middle
         zone = i.split(':')[1]; side = w.split('its ')[1][0]
         for j, (piece, l, h) in enumerate((q, l, h) for q in ('reed flat basket', 'thorn small hanging', 'reed star') for h in (1.6, 1.8, 1.4) for u in W if W[u].endswith('.'+zone) and u.startswith('wall-') for l in [(u, a) for a in (.5, .3, .7, .15, .85)]):
-            row = dict(id='sign-by-'+side, piece=piece, role='dressing', put={'hung': l[0], 'along': l[1], 'height': h}, why='hung where the wall was bare')
+            row = dict(id='sign-by-'+side+'-2'*('sign-by-'+side in {r['id'] for r in f['things']}), piece=piece, role='dressing', put={'hung': l[0], 'along': l[1], 'height': h}, why='hung where the wall was bare')
             if not F.tries(row)[0]: continue
             row.update(pose=F.room.things[row['id']].pose, form=P[piece]['form']); f['things'].append(row); path.write_text(text(f)); left = keep(k)[1]
             if len(left) < len(faults): faults = left; moved.append(row['id']); break

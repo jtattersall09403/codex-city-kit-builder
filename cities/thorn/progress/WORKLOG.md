@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: **11**. Under 90: **8**. Not yet marked by a reader: **169**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
+At 90 or over: **21**. Under 90: **8**. Not yet marked by a reader: **160**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
 
 The mark of a room or a made piece is a reader's, who has no brief and is shown one picture; the builder's own marks do not count. Parts that are checks are scored by the check. Lowest first. `interior/worklog.py` writes this from `interior/worklog.json`.
 
@@ -8,22 +8,32 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | --- | --- | --- | --- | --- |
 | Cardruhn | room | 46 | empty middle of the floor; hood and headboard large in the view | this commit |
 | DockTavern | room | 54 | this view shows no bar; middle table with plain shapes for goods | this commit |
-| Nine | room | 55 | pews loose, two side niches empty, upper walls plain | this commit |
+| Nine | room | 55 | read cold as a chapel, no plain fault; benches still loose, side niches alike | this commit |
 | MerchantHall | room | 57 | dark, one brown; marked before its table lanterns | this commit |
 | Canal19 | room | 62 | long plain walls, bedding a little stiff | this commit |
 | SaintRoris | room | 63 | overlit, no focal object in this view | this commit |
 | reed, mat, thatch, glass sheets | part | 65 | to move to the shared recipes | 44fe9192 |
 | ThornPalace | room | 66 | one table and chairs many times over (facing benches added since); zigzag everywhere | this commit |
 | every owner's look in the owner's rooms | part | 90 | 25 rooms carry `whose`; the owners' things are listed in the pull request; small wrong things in the front rooms are goods rows | this commit |
+| Canal01 | room | 90 | read cold on 24 December as a workroom with a hearth | this commit |
+| Canal01Return1 | room | 90 | read cold on 24 December as a training room and a weapon store | this commit |
+| Canal02 | room | 90 | read cold on 24 December as a study or library | this commit |
+| Canal02Return1 | room | 90 | read cold on 24 December as a planning or map room | this commit |
+| Canal14 | room | 90 | read cold on 24 December as taken for a laundry or cellar kitchen | this commit |
+| ConclaveOne | room | 90 | read cold on 24 December as a scholar's chamber; the richest of the eleven | this commit |
+| HideStore | room | 90 | read cold on 24 December as a shop with a tanner's side | this commit |
+| SaltriceQueen | room | 90 | read cold on 24 December as a cellar storeroom | this commit |
+| Ulvarys | room | 90 | read cold on 24 December as a warehouse or trading hall | this commit |
 | beds | part | 92 | none; a bed or a bunk place for each of the 98 people where their day says they sleep | this commit |
 | doors and ways | part | 92 | none; walked in the rooms' collision | f03a15cc |
 | fires and lamps | part | 92 | none | f03a15cc |
+| hearths, all of them | part | 92 | logs now rest on each other and on the bed; before, two of three stood in the air | this commit |
 | cost, by docs/cost.md | part | 93 | none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220 | this commit |
-| every bed, seat and work place reached on foot | part | 95 | 1,227 checked, 0 out of reach; 4 things moved to free 40 | this commit |
-| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; no hung thing over another (205 pairs were) | this commit |
+| every bed, seat and work place reached on foot | part | 95 | 1,239 checked, 0 out of reach | this commit |
+| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; no hung thing over another (205 pairs were) or over a window (27 were) | this commit |
 | furniture as game models | part | 95 | none; 84 pieces, both sides of every panel drawn, measured by backs.py | this commit |
 | goods rows that name what lies there | part | 95 | none; 788 rows of 881 name their household's own things, no two the same | this commit |
-| repository tests | part | 95 | 381 files, 1,502 tests, none failing | this commit |
+| repository tests | part | 95 | 391 files, 1,547 tests, none failing | this commit |
 | what every interior gives the player | part | 95 | none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md) | 23c02b77 |
 | dres bed | made piece | not marked | no reader has marked it | this commit |
 | dres bench | made piece | not marked | no reader has marked it | this commit |
@@ -110,10 +120,6 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | watch wall shelf | made piece | not marked | no reader has marked it | this commit |
 | watch work table | made piece | not marked | no reader has marked it | this commit |
 | plaster | part | not marked | quiet limewash; no reader marks a sheet by itself | this commit |
-| Canal01 | room | not marked | timber rack, measuring bench and wall of tools; its back wall is still plain above the bench | this commit |
-| Canal01Return1 | room | not marked | practice posts and a wall of wooden weapons; one long wall stays bare so that nobody trips at practice | this commit |
-| Canal02 | room | not marked | full bookcases on two walls of the shop and more upstairs | this commit |
-| Canal02Return1 | room | not marked | map table, ruin rubbings, climbing gear; the drawing on the cloth is simple | this commit |
 | Canal03 | room | not marked | no reader has marked it | this commit |
 | Canal03Return1 | room | not marked | no reader has marked it | this commit |
 | Canal04 | room | not marked | no reader has marked it | this commit |
@@ -136,7 +142,6 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | Canal12.1 | room | not marked | no reader has marked it | this commit |
 | Canal13 | room | not marked | no reader has marked it | this commit |
 | Canal13.1 | room | not marked | no reader has marked it | this commit |
-| Canal14 | room | not marked | no reader has marked it | this commit |
 | Canal15 | room | not marked | no reader has marked it | this commit |
 | Canal16 | room | not marked | no reader has marked it | this commit |
 | Canal16Stilt | room | not marked | no reader has marked it | this commit |
@@ -163,9 +168,7 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | Canal27.1 | room | not marked | no reader has marked it | this commit |
 | Canal28 | room | not marked | no reader has marked it | this commit |
 | Cardruhn.1 | room | not marked | no reader has marked it | this commit |
-| ConclaveOne | room | not marked | no reader has marked it | this commit |
 | GuildGranary | room | not marked | no reader has marked it | this commit |
-| HideStore | room | not marked | no reader has marked it | this commit |
 | MothArms | room | not marked | no reader has marked it | this commit |
 | MothBarracks | room | not marked | no reader has marked it | this commit |
 | MothBond | room | not marked | no reader has marked it | this commit |
@@ -181,7 +184,6 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | Riana | room | not marked | no reader has marked it | this commit |
 | Riana.1 | room | not marked | no reader has marked it | this commit |
 | SaintRorisReturn1 | room | not marked | no reader has marked it | this commit |
-| SaltriceQueen | room | not marked | no reader has marked it | this commit |
 | StoneMarket | room | not marked | no reader has marked it | this commit |
 | TearFactors | room | not marked | no reader has marked it | this commit |
 | TearFactors.1 | room | not marked | no reader has marked it | this commit |
@@ -189,7 +191,6 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | TollClerkReturn1 | room | not marked | no reader has marked it | this commit |
 | TwoLanterns | room | not marked | no reader has marked it | this commit |
 | TwoLanternsReturn1 | room | not marked | no reader has marked it | this commit |
-| Ulvarys | room | not marked | cured since it was read at 43: five copies of one row of crates are now bales, sack piles, a rice bin and barrels | 23c02b77 |
 | Vicecanons | room | not marked | no reader has marked it | this commit |
 | Vicecanons.1 | room | not marked | no reader has marked it | this commit |
 | Votives | room | not marked | no reader has marked it | this commit |
@@ -211,9 +212,13 @@ Seen, written down, and not cured now.
 - The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)
 - 27 to 48 models a room, where Skyrim rooms run to about 80
 - Canal01Return1: one plain wall of 8 m beside the practice floor
-- Ulvarys: the upper room is dark between its lamps
 - TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it
 - 78 hangings came down where two shared one place; every wall still has something at eye height
+- Ulvarys and the Saltrice Queen: dark between their lamps
+- Canal14: bright and sparse for its size
+- Canal01: the blades by the peg rail have pegs too small to see from the door
+- Nine: its five side niches are the same
+- HideStore: two crates in the middle of the floor
 
 ## Decided here
 

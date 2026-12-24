@@ -15,9 +15,9 @@
   {"id": "store-a", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "sheets", "pose": [-6.027, -1.343, 0.0, 3.1647], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "own-a", "piece": "drying elves ear", "role": "dressing", "put": {"over": "healer's-table-1", "where": [0.5, 0.2]}, "why": "for the fever", "pose": [8.312, -0.975, 2.161, 0.0], "form": "Skyrim.esm:034D2D"},
   {"id": "kept-b", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.3}, "why": "boiled water", "pose": [-2.795, 1.053, 0.0, 6.2038], "form": "ware:OilJar"},
-  {"piece": "thorn small hanging", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "s", "in": "zone:0.0", "along": 0.75, "height": 1.6}, "id": "sign-a", "pose": [-4.135, -1.43, 1.177, 3.1416], "form": "thorn:FurnitureThornSmallHanging"},
   {"role": "goods", "goods": "fuel", "owner": "Mirise Oren", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.2}, "id": "along-a", "pose": [5.222, -1.046, 0.0, 3.1416]},
   {"role": "goods", "goods": "kitchen", "owner": "Mirise Oren", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.6}, "id": "along-b", "pose": [-1.551, -1.153, 0.0, 3.1416]},
-  {"id": "sign-by-s", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.7, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-3.323, -1.533, 1.177, 3.1647], "form": "thorn:FurnitureThornSmallHanging"}
+  {"id": "sign-by-s", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.7, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-3.323, -1.533, 1.177, 3.1647], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-by-s-2", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [6.038, 0.559, 0.992, 6.2038], "form": "thorn:FurnitureReedStar"}
  ],
- "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}
+ "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "bare-s", "at": "zone:0.0", "wall": "s", "why": "a window takes the middle of it, and what is left beside the window is narrower than a cloth"}]}

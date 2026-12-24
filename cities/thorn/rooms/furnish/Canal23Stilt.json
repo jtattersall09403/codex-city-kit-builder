@@ -14,6 +14,7 @@
   {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "n", "in": "zone:0.0", "along": 0.1, "height": 1.5}, "id": "sign-f", "pose": [-1.19, 2.682, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "Never-Short", "amount": "some", "why": "what is wanted at night. Here: rings of twine to practise knots, a lockpick inside a flute and a cushion"},
   {"role": "goods", "goods": "household", "owner": "Never-Short", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [1.232, 2.748, 1.35, 0.0]},
-  {"id": "sign-by-s", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.3, "height": 1.4}, "why": "hung where the wall was bare", "pose": [0.698, -2.543, 0.977, 3.1416], "form": "thorn:FurnitureThornSmallHanging"}
+  {"id": "sign-by-s", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.3, "height": 1.4}, "why": "hung where the wall was bare", "pose": [1.973, 1.004, 0.977, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-by-s-2", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [2.077, -1.631, 0.992, 4.7124], "form": "thorn:FurnitureReedStar"}
  ],
- "left_free": []}
+ "left_free": [{"id": "bare-s", "at": "zone:0.0", "wall": "s", "why": "a window takes the middle of it, and what is left beside the window is narrower than a cloth"}]}

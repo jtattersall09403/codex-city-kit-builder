@@ -14,7 +14,7 @@
  "items": {
   "part:furnishing check, all 91": [
    95,
-   "0 faults in 91 rooms; no hung thing over another (205 pairs were)",
+   "0 faults in 91 rooms; no hung thing over another (205 pairs were) or over a window (27 were)",
    "this commit"
   ],
   "part:furniture as game models": [
@@ -34,7 +34,7 @@
   ],
   "part:repository tests": [
    95,
-   "381 files, 1,502 tests, none failing",
+   "391 files, 1,547 tests, none failing",
    "this commit"
   ],
   "part:fires and lamps": [
@@ -54,7 +54,7 @@
   ],
   "part:every bed, seat and work place reached on foot": [
    95,
-   "1,227 checked, 0 out of reach; 4 things moved to free 40",
+   "1,239 checked, 0 out of reach",
    "this commit"
   ],
   "part:cost, by docs/cost.md": [
@@ -64,7 +64,7 @@
   ],
   "room:Nine": [
    55,
-   "pews loose, two side niches empty, upper walls plain",
+   "read cold as a chapel, no plain fault; benches still loose, side niches alike",
    "this commit"
   ],
   "room:Canal04Return1.3": [
@@ -113,9 +113,9 @@
    "this commit"
   ],
   "room:Ulvarys": [
-   null,
-   "cured since it was read at 43: five copies of one row of crates are now bales, sack piles, a rice bin and barrels",
-   "23c02b77"
+   90,
+   "read cold on 24 December as a warehouse or trading hall",
+   "this commit"
   ],
   "part:goods rows that name what lies there": [
    95,
@@ -133,23 +133,48 @@
    "this commit"
   ],
   "room:Canal01": [
-   null,
-   "timber rack, measuring bench and wall of tools; its back wall is still plain above the bench",
+   90,
+   "read cold on 24 December as a workroom with a hearth",
    "this commit"
   ],
   "room:Canal01Return1": [
-   null,
-   "practice posts and a wall of wooden weapons; one long wall stays bare so that nobody trips at practice",
+   90,
+   "read cold on 24 December as a training room and a weapon store",
    "this commit"
   ],
   "room:Canal02": [
-   null,
-   "full bookcases on two walls of the shop and more upstairs",
+   90,
+   "read cold on 24 December as a study or library",
    "this commit"
   ],
   "room:Canal02Return1": [
-   null,
-   "map table, ruin rubbings, climbing gear; the drawing on the cloth is simple",
+   90,
+   "read cold on 24 December as a planning or map room",
+   "this commit"
+  ],
+  "room:Canal14": [
+   90,
+   "read cold on 24 December as taken for a laundry or cellar kitchen",
+   "this commit"
+  ],
+  "room:HideStore": [
+   90,
+   "read cold on 24 December as a shop with a tanner's side",
+   "this commit"
+  ],
+  "room:ConclaveOne": [
+   90,
+   "read cold on 24 December as a scholar's chamber; the richest of the eleven",
+   "this commit"
+  ],
+  "room:SaltriceQueen": [
+   90,
+   "read cold on 24 December as a cellar storeroom",
+   "this commit"
+  ],
+  "part:hearths, all of them": [
+   92,
+   "logs now rest on each other and on the bed; before, two of three stood in the air",
    "this commit"
   ]
  },
@@ -166,9 +191,13 @@
   "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)",
   "27 to 48 models a room, where Skyrim rooms run to about 80",
   "Canal01Return1: one plain wall of 8 m beside the practice floor",
-  "Ulvarys: the upper room is dark between its lamps",
   "TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it",
-  "78 hangings came down where two shared one place; every wall still has something at eye height"
+  "78 hangings came down where two shared one place; every wall still has something at eye height",
+  "Ulvarys and the Saltrice Queen: dark between their lamps",
+  "Canal14: bright and sparse for its size",
+  "Canal01: the blades by the peg rail have pegs too small to see from the door",
+  "Nine: its five side niches are the same",
+  "HideStore: two crates in the middle of the floor"
  ],
  "decided": [
   "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",

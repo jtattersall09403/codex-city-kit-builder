@@ -65,6 +65,6 @@
   {"id": "goods-m", "role": "goods", "put": {"on": "mid-b"}, "goods": "kitchen", "owner": "Dezhal", "amount": "some", "why": "cups left from last night. Here: a crab on a plate, a pie with one slice gone and a roast fowl's bones on a platter"},
   {"piece": "watch stool", "role": "seat", "user": "Dezhal", "why": "pulled up to the table", "put": {"at": "mid-b", "side": "back"}, "id": "seat-b", "pose": [-1.261, -4.759, 0.0, 4.7124], "form": "thorn:FurnitureWatchStool"},
   {"piece": "thorn great rug", "role": "dressing", "why": "worn where the chairs are drawn back", "put": {"middle": ["hearth-2", "watch-bunk-2", "light-9"], "faces": "e"}, "id": "rug-b", "pose": [-0.62, -4.759, 0.0, 1.5708], "form": "thorn:FurnitureThornGreatRug"},
-  {"id": "rail-a", "piece": "thorn practice wall", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.7, "height": 1.33}, "why": "wood only: whoever wants an edge brings their own", "pose": [0.181, 4.692, 1.018, 4.8293], "form": "thorn:FurnitureThornPracticeWall"}
+  {"id": "rail-a", "piece": "thorn practice wall", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.85, "height": 1.33}, "why": "wood only: whoever wants an edge brings their own", "pose": [0.222, 4.338, 1.018, 4.8293], "form": "thorn:FurnitureThornPracticeWall"}
  ],
  "left_free": [{"id": "free-a", "at": "drill-floor-1", "why": "kept clear"}]}

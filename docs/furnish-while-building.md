@@ -58,6 +58,10 @@ A bed's row in the table has `lie`: `z`, the height of the surface a person lies
 
 **Hung things are measured against each other.** Two cloths on one wall are a finger deep, so their plans hardly meet. `furnish/check.py` now measures how far one covers the other along the wall.
 
+**A window stands back in its wall.** A test for "hangs across a window" that looks 0.12 m from the pane misses a cloth on the face of a thick wall. Thorn looks 0.25 m (`Fit.glass` in its `furnishing.py`).
+
+**Logs on a fire rest on something.** One at the back of the bed, the others with one end on it and one on the bed. Set them by the height of the bed the kit draws, never by a round number.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
