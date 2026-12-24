@@ -54,7 +54,7 @@ A row has exactly one of the eight words in bold.
 | **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
-| **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall |
+| **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |
 | **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
 | **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
 
@@ -91,6 +91,8 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 | `papers`, `offerings` | a top |
 | `fuel` | the floor |
 | `clothes` | a wall |
+
+**Whose room it is shows in the words of `why`.** The code reads the `why` of each goods row and lays the things it speaks of first, in sight along the top, with fewer of the general kind beside them. "Two knives, a boot and an apple by the lamp" puts those there; "what is left of the week" puts only the general kind. So a room's story is told in plain things: write three or four on each row, others on the next row, and let no two rooms tell the same. `kits/core/furnish/words.json` lists the words: `held` are laid, `none` have no loose piece, and the check says which rows speak of one. Where such a thing makes the room (a carter's collars, a weaver's yarn), make it as a fixed thing: hung, stacked or tied, with `made` and `fixed`.
 
 **What the code adds, so that you never write it.** Before each who has a seat at a table, a dish and a cup, and food in the middle they share. By each bed, a basket or a box of the sleeper's, a light and a small thing of theirs. Pieces of one word in more than one shape, so that two jars side by side differ, and no two of the same goods side by side on a top.
 
