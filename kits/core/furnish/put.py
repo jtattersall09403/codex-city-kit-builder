@@ -487,7 +487,8 @@ class Room:
         look = dict(it=-v, away=v, same=f).get(w.get('faces', 'it' if piece['kind'] == 'seat' else 'same'))
         if look is None:
             raise Unput('`faces` is it, away or same')
-        a = facing(piece['front'], look)
+        # whoever sits looks where the seat's own place to sit looks: a stool may be got onto from behind
+        a = facing((piece.get('sit') or {}).get('faces') or piece['front'], look) if piece['kind'] == 'seat' and 'faces' not in w else facing(piece['front'], look)
         slide = float(w.get('slide', 0))               # a share, -1 to 1, of its half width to one end
         if abs(slide) > 1:
             raise Unput('`slide` is a share from -1 to 1 towards one end of it')
