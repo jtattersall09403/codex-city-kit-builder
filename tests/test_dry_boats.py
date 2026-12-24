@@ -120,7 +120,11 @@ class Hull(unittest.TestCase):
                     np.testing.assert_allclose(f.hulls[0][:6],[0,0,-.238,.87*length,width*.688,.161])
                     for s,box in zip((-1,1),f.hulls[1:3]):
                         np.testing.assert_allclose(box[:6],[0,s*width*.407,.064,length*.716,.108,.642])
-                    self.assertEqual(len(f.hulls),6)
+                    # The rest lie under the sole and the thwarts, for whoever steps aboard (near model only).
+                    if lod:self.assertEqual(len(f.hulls),6)
+                    for box in f.hulls[6:]:
+                        self.assertAlmostEqual(box[5],.4)
+                        self.assertLess(box[2]+box[5]/2,.76)
                     floor=f.hulls[3][2]+f.hulls[3][5]/2
                     self.assertAlmostEqual(float(heights(mesh,np.array([[-.1,0.]]))[0]),floor,delta=.013)
                     # Clear the old overhead of the covered ferry by alighting

@@ -43,7 +43,9 @@ class TestBankField(TestCase):
             self.assertEqual(set(full.faces),set(trial.faces))
             for key in full.faces:
                 if profile=='game' and lod==0 and key in ('wet','worn','patina'):
-                    self.assertLess(len(trial.faces[key]),len(full.faces[key]))
+                    # A game flag is lean by itself now: thinning its field may save nothing more, and never adds.
+                    self.assertLessEqual(len(trial.faces[key]),len(full.faces[key]))
+                    self.assertLess(len(trial.faces[key]),.6*len(bank('source',0).faces[key]))
                 else:
                     self.assertTrue(identity(full,key)==identity(trial,key),key)
 

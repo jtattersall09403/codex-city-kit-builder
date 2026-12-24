@@ -449,6 +449,19 @@ def die_outline(section,tolerance):
   i+=steps[error<=tolerance*tolerance][-1]
  return result
 
+def nail(f,m,x,y,z0,z1,r0,r1,a=0.):
+ """A nail head at game cost: five sides and a flat top on one chart, closed below where it sits in the wood."""
+ ring=lambda r,z:[(x+r*cos(i*tau/5+a),y+r*sin(i*tau/5+a),z) for i in range(5)]
+ low,top=ring(r0,z0),ring(r1,z1);X,Y,Z=f.org+f.R@[x,y,z0];seed=13.13*X-29.73*Y+17.68*Z
+ shift=(.5+.414*sin(seed*1.31),.5+.414*cos(seed*1.57));reach=r1+np.hypot(r0-r1,z1-z0)
+ flat=lambda r:[(r*cos(i*tau/5+a),r*sin(i*tau/5+a)) for i in range(5)]
+ u,v=flat(reach),flat(r1)
+ for i in range(5):
+  f.face(m,[low[i],low[i-1],(x,y,z0)],shift,[u[i],u[i-1],(0,0)])
+  f.face(m,[low[i-1],low[i],top[i],top[i-1]],shift,[u[i-1],u[i],v[i],v[i-1]])
+  f.face(m,[top[i-1],top[i],(x,y,z1)],shift,[v[i-1],v[i],(0,0)])
+
+
 def die_face(f,m,rings,tip=None):
  """Dress the head in one chart. The radial cut belongs on the shank,
  never across a struck face. Preserve a separate, flat bearing on the back.
@@ -493,6 +506,11 @@ def stud(f,m,a,b,w,rounds=8,*,compact=False):
  x=np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z)
  x/=np.linalg.norm(x)
  r=w/2
+ if compact and r<=.022 and getattr(f,'profile','source')=='game':
+  # A nail among hundreds: five sides, a shoulder and a flat head.
+  with f.at(*a,axes=np.stack([x,np.cross(z,x),z],1)):
+   nail(f,m,0,0,0,length,r,.8*r)
+  return
  game=getattr(f,'profile','source')=='game'
  n=max(rounds,9 if r<=.0105 else 10 if r<=.016 else 12 if r<=.024 else 14) if game else circle(r,rounds,m)
  if game and compact:n=max(rounds,8 if r<=.0105 else 10)

@@ -137,7 +137,8 @@ class Harbour(unittest.TestCase):
         # Its vertical shift comes from the two existing raised tower placements.
         tower = Fabric('Bastion', 1)
         kit.tower(tower, False)
-        top = max(tower.hulls, key=lambda h: h[2]+h[5]/2)
+        # The roof plate, not the solid parapet that stands on its rim.
+        top = max((h for h in tower.hulls if min(h[3:5]) > 3), key=lambda h: h[2]+h[5]/2)
         z = 2.6 + 2.25 + top[2]+top[5]/2
         floors = [(-80, y, z, top[3]/2, top[4]/2) for y in (-19.73, 2.73)]
         for k, x, y, z, angle, *_ in self.rows:

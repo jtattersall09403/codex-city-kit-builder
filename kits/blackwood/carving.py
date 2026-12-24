@@ -49,11 +49,16 @@ def relief(f,rise):
   for i in range(4):
    z=rise+2.18+i*.119
    f.beam('freestone',(0,-1.552,z),(s*(.172+.02*i),-1.555,z+.283),.066,.046,.009)
+def mend(f,x,z,ends,face=0.,*,course=1/3):
+ """A hole in coursed stone made good in brick: x is the middle, z the bed it starts on, face the wall's own front.
+
+ ends gives each stone course its [left, right] reach, so the edge steps out and back by whole stones as a
+ mason leaves it. The brick's own sheet draws the courses: single modelled bricks fought with them. A finger proud.
+ """
+ for n,(a,b) in enumerate(ends):f.box('brick',x+(a+b)/2,face+.014,z+(n+.5)*course,b-a,.05,course,.004)
 def repairs(f):
- for x,z,w in [(1.567,2.335,.622),(-1.48,6.38,.475)]:
-  for j in range(9):
-   for i in range(round(w*9)-abs(4-j)):
-    f.box('brick',x+.245*i-.24+j%2*.111,-2.511,z+.116*j,.237,.057,.112,.007)
+ # High on the shaft only. The lower one stood on the ledge over the carved panel, half hidden by the facing slabs.
+ mend(f,-1.42,6.303,[(-.42,.36),(-.55,.42),(-.29,.5)],-2.515)
 def spout(f):
  f.box('patina',0,-.13,0,.438,.441,.662,.036)
  f.beam('patina',(0,0,0),(0,-.94,-.133),.328,rounds=8)
@@ -67,7 +72,7 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  p=np.array(points)
  t=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
  c=CubicSpline(t,p,bc_type='natural')
- s=np.linspace(0,t[-1],1+ceil(t[-1]/.036))
+ s=np.linspace(0,t[-1],1+ceil(t[-1]/(.036 if f.profile!='game' else .085)))
  x,y,r=c(s).T
  dx,dy,_=c(s,1).T
  norm=np.hypot(dx,dy)
@@ -79,6 +84,7 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  phase=1.7*p[-1,0]+.89*p[-1,1]
  widths=((-1,0),(-.81,.49),(-.38,.94),(-.16,.87),(.02,.46),(.22,.93),(.49,.82),(.86,.36),(1,0))
  if not reed:widths=((-1,0),(-.68,.72),(-.27,1),(.41,.79),(.79,.48),(1,0))
+ if f.profile=='game':widths=((-1,0),(-.5,.9),(.02,.46),(.3,.93),(1,0)) if reed else ((-1,0),(-.45,.95),(.6,.66),(1,0))
  for a,weight in widths:
   u=x-a*dy*r/norm
   v=y+a*dx*r/norm

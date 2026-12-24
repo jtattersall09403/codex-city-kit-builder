@@ -442,8 +442,12 @@ def vent(f,x,y,*,levels=2):
   f.beam('brick',(u,1.346,z-.11),(x,y,z+.76),.323,.312,.008)
   B('brick',x,y,z+.831,.375,.331,.394,.01,True)
   return
- f.beam('brick',(x,1.431,2.766),(x,y,3.294),.337,.333,.007)
- B('brick',x,y,5.029,.375,.331,3.569,.01,True)
+ # The flue stands clear of the bed under the end wall, then turns back to its chimney above head height.
+ u=x+.35
+ f.beam('brick',(x,1.431,2.766),(u,y,3.294),.337,.333,.007)
+ B('brick',u,y,4.482,.375,.331,2.475,.01,True)
+ f.beam('brick',(u,y,5.63),(x,y,6.25),.352,.324,.008)
+ B('brick',x,y,6.487,.375,.331,.653,.01,True)
 
 def passage(f,D,formal=False):
  B=f.box

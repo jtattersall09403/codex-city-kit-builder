@@ -207,23 +207,56 @@ def relief(f):
   for j in range(-2,3):
    f.beam('bronze',(x,-.124,1.577),(x+j*.079,-.126,2.576-.154*abs(j)),.019)
  B('freestone',0,-.041,1.108,1.954,.19,.165,.013)
- def stroke(points,w,y=-.094):
-  for a,b in zip(points,points[1:]):f.beam('bronze',(a[0],y,a[1]),(b[0],y,b[1]),w,rounds=6)
- for d in [-1,1]:
-  for j in [-1,0,1]:
-   stroke([(d*.573,1.188),(d*.573+j*.054,1.499),(d*.573+j*.132,1.823-.244*abs(j))],.028)
-  stroke([(d*.051,1.949),(d*.113,1.586),(d*.192,1.277),(d*.283,1.252)],.034)
- f.slab('bronze',[(-.379,1.732),(.068,1.884),(.241,2.103),(.084,2.232),(-.23,2.071)],-.104,.089)
- stroke([(.163,2.081),(.286,2.208),(.208,2.458),(.252,2.584),(.383,2.613)],.094)
- f.slab('bronze',[(.339,2.552),(.716,2.592),(.379,2.657)],-.112,.084)
- f.turn('bronze',.063,-.138,[(1.891,.071),(2.034,.159),(2.158,.126),(2.221,.073)],10)
- for j in range(11):
-  x=-.584+.0035*j*j;z=2.009+.087*j
-  a=(-.041-.007*j,-.186-j*.004,2.047+.009*j);b=(x,-.168-j*.005,z)
-  f.beam('bronze',a,b,.068,.132,.018)
-  f.beam('iron',(a[0],a[1]-.072,a[2]-.039),(x,-.242-j*.005,z),.012)
-  f.beam('bronze',(x,-.207-j*.005,z),(x+.036,-.207-j*.005,z+.027),.058,rounds=7)
- f.beam('iron',(.348,-.156,2.619),(.348,-.187,2.619),.047,rounds=7)
+ heron(f)
+
+def limb(f,m,path,sides=12,flat=1.):
+ """A rounded form along a line in the plaque: path is (x, y, z, half width, half depth), y falling toward the viewer."""
+ from scipy.interpolate import CubicSpline
+ p=np.asarray(path,float);t=np.r_[0,np.cumsum(np.hypot(*np.diff(p[:,[0,2]],axis=0).T))]
+ n=max(3,round(t[-1]/(.09 if f.lod else .032)));c=CubicSpline(t,p) if len(p)>2 else (lambda s,d=0:np.outer(1-s/t[-1],p[0])+np.outer(s/t[-1],p[1]) if not d else np.tile((p[1]-p[0])/t[-1],(len(s),1)))
+ s=np.linspace(0,t[-1],n+1);q=c(s);d=c(s,1);sides=6 if f.lod else sides;rings=[]
+ for (x,y,z,w,h),(u,_,v,*_) in zip(q,d):
+  k=hypot(u,v) or 1.;w,h=max(w,.002),max(h,.002)
+  rings.append([(x-v/k*w*cos(a),y-h*sin(a),z+u/k*w*cos(a)) for a in (tau*(i+.5)/sides for i in range(sides))])
+ f.loft(m,rings)
+def feather(f,x,y,z,length,width,turn,m='bronze'):
+ """One lost-wax feather: a flat blade with a raised quill, pointed at its tip."""
+ c,s=cos(turn),sin(turn);at=lambda t:(x+c*length*t,y,z+s*length*t)
+ limb(f,m,[(*at(0),width*.45,.012),(*at(.35),width*.55,.015),(*at(.8),width*.45,.013),(*at(1),width*.06,.006)],8)
+ if not f.lod:limb(f,'bronze',[(*np.add(at(.04),(0,-.012,0)),.004,.006),(*np.add(at(.94),(0,-.01,0)),.002,.004)],6)
+def heron(f):
+ """A heron standing in reeds, in half relief: the first thing a visitor to the hall sees. Local x across, z up, front at -y."""
+ Y=-.062
+ # Water it stands in, and the bed it stands on.
+ for z,w in ((1.215,.74),(1.262,.6),(1.306,.66)):
+  limb(f,'patina',[(-w+.06*i*w*2.2,Y-.004,z+.009*sin(i*1.9+z*40),.007,.014) for i in range(16)],6)
+ # Legs come out of the thigh, bend back at the joint and end in spread toes.
+ for hip,knee,foot,y in (((-.03,1.80),(-.085,1.52),(-.035,1.235),Y-.035),((.085,1.82),(.10,1.53),(.155,1.235),Y-.06)):
+  limb(f,'bronze',[(hip[0]-.012,y-.012,hip[1]+.12,.075,.05),(hip[0],y,hip[1],.042,.036),(hip[0]*.6+knee[0]*.4,y,hip[1]*.6+knee[1]*.4,.017,.018),(knee[0],y,knee[1],.014,.016)])
+  limb(f,'bronze',[(knee[0],y,knee[1]+.02,.014,.017),(knee[0],y,knee[1],.021,.022),(knee[0]*.5+foot[0]*.5,y,knee[1]*.5+foot[1]*.5,.0115,.015),(foot[0],y,foot[1]+.01,.014,.017)],10)
+  for dx,dz in ((.135,-.022),(.10,.018),(-.085,-.008)):limb(f,'bronze',[(foot[0],y,foot[1]+.012,.012,.014),(foot[0]+dx*.6,y,foot[1]+dz*.4+.008,.009,.011),(foot[0]+dx,y,foot[1]+dz,.003,.006)],8)
+ # One body from the tail to the breast, running up into the neck without a seam.
+ limb(f,'bronze',[(-.47,Y-.012,1.78,.03,.022),(-.33,Y-.03,1.86,.105,.06),(-.12,Y-.045,1.955,.175,.105),(.08,Y-.05,2.05,.172,.112),(.205,Y-.05,2.15,.118,.09),
+                  (.255,Y-.05,2.255,.071,.066),(.232,Y-.052,2.36,.051,.052),(.176,Y-.054,2.455,.043,.046),(.172,Y-.056,2.555,.039,.043),(.232,Y-.058,2.63,.041,.045),(.30,Y-.06,2.648,.052,.05),(.365,Y-.06,2.632,.035,.036)],18)
+ # Bill: two blades meeting on one line, and the eye with its lid.
+ limb(f,'freestone',[(.345,Y-.062,2.641,.026,.028),(.5,Y-.062,2.612,.014,.017),(.665,Y-.062,2.577,.003,.006)],8)
+ limb(f,'freestone',[(.345,Y-.056,2.616,.019,.024),(.49,Y-.056,2.592,.009,.014),(.64,Y-.058,2.57,.003,.005)],8)
+ f.beam('iron',(.312,Y-.095,2.66),(.312,Y-.116,2.66),.021,rounds=8)
+ limb(f,'bronze',[(.27,Y-.098,2.673,.004,.01),(.318,Y-.11,2.68,.007,.011),(.362,Y-.09,2.664,.003,.007)],6)
+ # Crest plumes behind the head, breast plumes hanging from the bend of the neck.
+ for dx,dz,l in ((-.02,.0,.30),(-.005,-.018,.24)):limb(f,'bronze',[(.285+dx,Y-.055,2.688+dz,.012,.014),(.17+dx,Y-.05,2.698+dz,.009,.012),(.285+dx-l,Y-.04,2.63+dz,.002,.005)],6)
+ for i in range(5):limb(f,'bronze',[(.262-.018*i,Y-.115+.004*i,2.19-.012*i,.011,.012),(.283-.021*i,Y-.115+.004*i,2.09-.01*i,.009,.012),(.262-.02*i,Y-.085,1.985-.004*i,.002,.005)],6)
+ # The folded wing in its three rows, lowest first: long quills past the tail, then the seconds, then the scaled shoulder.
+ for i in range(7):feather(f,-.05-.018*i,Y-.105-.004*i,1.862+.026*i,.50-.034*abs(i-2),.062,pi+.42-.052*i)
+ for i in range(8):feather(f,.055-.022*i,Y-.135-.003*i,1.90+.028*i,.31,.066,pi+.52-.05*i)
+ for row in range(4):
+  for i in range(7-row):feather(f,.135-.052*row-.012*i,Y-.152-.004*row,1.945+.034*i+.012*row,.125,.05,pi+.58-.04*i)
+ limb(f,'bronze',[(.02,Y-.13,2.19,.02,.02),(.12,Y-.145,2.155,.031,.03),(.175,Y-.14,2.06,.028,.028),(.14,Y-.125,1.95,.012,.014)],10)
+ # Reeds and a bulrush either side, bent the way the wind goes.
+ for x,h,lean,head in ((-.70,.98,.05,1),(-.61,.72,.09,0),(-.54,.86,.02,0),(-.77,.55,-.02,0),(.49,.62,.07,0),(.58,.93,.05,1),(.67,.74,.10,0),(.75,.5,.03,0)):
+  limb(f,'bronze',[(x,Y-.008,1.2,.012,.014),(x+lean*.3,Y-.012,1.2+h*.5,.0095,.013),(x+lean,Y-.01,1.2+h,.004,.007)],6)
+  if head:limb(f,'iron',[(x+lean*.72,Y-.012,1.2+h*.78,.008,.01),(x+lean*.78,Y-.016,1.2+h*.82,.023,.024),(x+lean*.93,Y-.016,1.2+h*.93,.022,.023),(x+lean*.98,Y-.012,1.2+h*.965,.006,.008)],8)
+  else:limb(f,'bronze',[(x+lean*.2,Y-.012,1.2+h*.35,.006,.008),(x+lean*.2+.07,Y-.014,1.2+h*.62,.014,.009),(x+lean*.2+.17,Y-.008,1.2+h*.66,.002,.004)],6)
 
 def rose(f):
  # Radial stonework slightly proud of the tile bed. Alternating halves

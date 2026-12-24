@@ -142,14 +142,14 @@ class Roadway(unittest.TestCase):
             path=sh.LineString(np.array(roads['A'])[:,:2])
             return sh.distance(sh.points(x,y),path)-2.6,np.interp(sh.line_locate_point(path,sh.points(x,y)),[0,14,27.98],[1,1,1.9])
         outer=[[14.6,-1.38,3.],[14.88,-2.02,3.]]
-        for names,found in (((),False),(('A',),True)):
+        # The named route is borne on its bisector. Any other carries its own paving where the straight strips miss it.
+        for names in ((),('A',)):
             lib={};rows=[]
             lanes.install(lib,lambda *a:rows.append([*a,1,1,1]),roads,lambda k:5.2,grade,sh.Polygon(),flat=(),bends=names)
             near,far,collision=geometry(lib,rows)
             self.assertTrue(np.isfinite(rays(near,outer)).all())
             hit=rays(collision,outer)
-            self.assertEqual(bool(np.isfinite(hit).all()),found,hit)
-            if found:np.testing.assert_allclose(3-hit,1.02,atol=.06)
+            np.testing.assert_allclose(3-hit,1.02,atol=.06)
         # A cut at the vertex keeps its opening.
         lib={};rows=[]
         lanes.install(lib,lambda *a:rows.append([*a,1,1,1]),roads,lambda k:5.2,grade,sh.Point(14,0).buffer(4),flat=(),bends=('A',))
