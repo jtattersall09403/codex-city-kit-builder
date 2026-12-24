@@ -1,10 +1,20 @@
-"""The previews draw a sheet laid twice from both its sides."""
+"""A sheet doubled back to back is drawn, and nothing else in the preview moves."""
+import sys
+from pathlib import Path
+
 import numpy as np
-import pathlib, sys
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]/'kits/core'))
-from lite.show import parted
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'kits/core'))
+from lite.show import stand_apart
+
+SHEET = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]], float)
 
 
-def test_a_sheet_laid_twice_is_parted_and_a_single_one_stays():
-    a = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0.]]); T = np.stack([a, a[::-1], a+[5, 0, 0]]); P = parted(T)
-    assert np.allclose(P[0, :, 2], .0015) and np.allclose(P[1, :, 2], -.0015) and np.allclose(P[2], T[2])
+def test_two_backs_in_one_place_stand_a_hair_apart():
+    P = stand_apart(np.concatenate((SHEET, SHEET[:, ::-1])))
+    assert np.allclose(P[0, :, 2], .001) and np.allclose(P[1, :, 2], -.001)
+
+
+def test_a_single_sheet_a_copy_of_it_and_a_thin_board_stay():
+    for P in (SHEET, np.concatenate((SHEET, SHEET)), np.concatenate((SHEET, SHEET[:, ::-1]-[0, 0, .02]))):
+        assert np.allclose(stand_apart(P), P)
