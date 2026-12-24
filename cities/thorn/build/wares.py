@@ -265,6 +265,7 @@ def tiles(seed=0):
     """Roof tiles left over from the last mending."""
     m = Mesh(); r = np.random.default_rng(seed)
     for x, n in ((-.17, 6), (.17, 4)): [slab(m, (x+r.uniform(-.015, .015), r.uniform(-.02, .02), i*.048), (.30, .40, .044), r.uniform(-.09, .09), 'earth', r.uniform(.75, 1.1), i*.31, 'b', .55) for i in range(n)]
+    lo, hi = WARES['earth']; m.parts['wares'] = [(P, np.stack([U[..., 0], .545+.020*np.clip((U[..., 1]-lo)/(hi-lo), 0, 1)], -1), C, N) for P, U, C, N in m.parts['wares']]          # the bare clay of a pot's neck: a roof tile has no painted belt
     m.solid((0, 0, .14), (.64, .42, .28)); return m
 
 

@@ -145,29 +145,12 @@
    "user": "the stone market",
    "why": "water or oil, by the wall",
    "pose": [
-    -1.948,
-    12.913,
+    9.16,
+    -8.603,
     0.0,
-    0.0
+    3.5416
    ],
    "form": "ware:OilJar"
-  },
-  {
-   "id": "firewood-1",
-   "piece": "firewood",
-   "role": "store",
-   "put": {
-    "fills": "firewood-1-spot"
-   },
-   "user": "the stone market",
-   "why": "fuel for tonight",
-   "pose": [
-    12.269,
-    0.358,
-    0.0,
-    4.7124
-   ],
-   "form": "ware:SplitLogs"
   }
  ],
  "left_free": [

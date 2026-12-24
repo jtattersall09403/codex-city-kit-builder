@@ -4,8 +4,8 @@
   170762.2
  ],
  "units_per_metre": 70.0,
- "bases": 321,
- "placements": 569,
+ "bases": 254,
+ "placements": 457,
  "plants": 607,
  "climbers": 63,
  "doors": 123,
@@ -15,11 +15,11 @@
  "spots": 55,
  "pitches": 30,
  "occluders": 64,
- "far_models": 204,
- "far_share": 0.046,
- "ground_strokes": 257,
+ "far_models": 124,
+ "far_share": 0.031,
+ "ground_strokes": 249,
  "land": {
-  "changed": 17355,
+  "changed": 17217,
   "steepest_step": 1000.0,
   "limit": 1016.0,
   "cut_from": {
@@ -28,7 +28,7 @@
   }
  },
  "collision": {
-  "boxes": 2193,
+  "boxes": 2250,
   "hulls": 2862
  }
 }

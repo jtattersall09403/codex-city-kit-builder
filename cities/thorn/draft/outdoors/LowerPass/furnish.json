@@ -13,17 +13,6 @@
    "owner": "the gate watch",
    "amount": "some",
    "why": "left on the crate while the rest is carried"
-  },
-  {
-   "id": "crates-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "crates-2"
-   },
-   "goods": "stores",
-   "owner": "the gate watch",
-   "amount": "some",
-   "why": "left on the crate while the rest is carried"
   }
  ],
  "left_free": [
