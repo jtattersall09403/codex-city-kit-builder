@@ -63,13 +63,14 @@ def main():
  layout=[r for r in (*scene,*(r for r in old['layout'] if r[0] in LATER and row(r) not in now)) if r[0] in made or (row(r) in new or row(r) in members)]
  Path('atlas/city.json').write_text(json.dumps(dict(pieces=pieces,layout=layout,surfaces=meta),default=float))
  import export
- variants,refs=export.plan();wanted={r['mesh'] for r in refs};done=[]
+ variants,refs=export.plan();wanted={r['mesh'] for r in refs};done=[];empty=set()
  for name,(k,s,preset) in variants.items():
   if name in wanted:
    for l in (0,1):
     if export.bake(k,s,l,preset):done.append(name+('_lod_0' if l else ''))
+    elif not l:empty.add(name)               # a piece that came to no faces: no model, so no placement
  # The soil and the water are in the layout and never become a model, so a reference is matched to the rows that do.
- fresh=[{**r,'of':members.get(row(q))} for r,q in zip(refs,[q for q in layout if q[0] not in export.reservations.NO_MESH],strict=True) if row(q) in new or row(q) in members]
+ fresh=[{**r,'of':members.get(row(q))} for r,q in zip(refs,[q for q in layout if q[0] not in export.reservations.NO_MESH],strict=True) if (row(q) in new or row(q) in members) and r['mesh'] not in empty]
  a,b=np.load(built/'survey/height.npy'),np.load('survey/height.npy');moved=np.abs(b-a)>.05
  from land import x0,y1
  at=lambda r:(round((y1-r[2])*2),round((r[1]-x0)*2))
