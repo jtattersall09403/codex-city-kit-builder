@@ -13,7 +13,7 @@ far     True for a far cut (<model>_lod_0.nif): Skyrim's own far flags, no verte
 A shape over 65,535 corners is split. Corners shared by position, UV, normal and colour are written once.
 Every file is read back by the writer; one that differs from what was asked stops the run.
 """
-import math, os, struct, subprocess, hashlib
+import math, os, struct, subprocess, sys, hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -72,9 +72,17 @@ def pack(q, folder, looks):
     return _s(str(q['path']))+_s(q.get('name', Path(q['path']).stem))+struct.pack('<I', len(G))+b''.join(G)+struct.pack('<I', len(S))+b''.join(S), dict(triangles=tris, corners=verts, shapes=len(G), solids=len(S))
 
 
+def allowed(models, looks):
+    """Stops an export while a solved material is made another way (tools/solved.py) or a built space stands bare (tools/furnished.py)."""
+    t = str(HERE.parents[2]/'tools')
+    if t not in sys.path: sys.path.append(t)
+    import furnished, solved
+    solved.before_export(models, looks); furnished.before_export(models)
+
+
 def write(models, folder, looks, jobs=4):
     """Writes every model; returns {file stem: counts}. Several writers run side by side."""
-    models = list(models); exe = writer(); out = {}
+    models = list(models); allowed(models, looks); exe = writer(); out = {}
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     def run(part):
         R = [pack(q, folder, looks) for q in part]; p = subprocess.run([str(exe)], input=struct.pack('<I', len(R))+b''.join(r[0] for r in R), capture_output=True)
