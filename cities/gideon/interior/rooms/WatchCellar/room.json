@@ -17,4 +17,12 @@
 {"role":"sentry marker","position":[-16.799999999999997,-1.442,-1.0050000000000001,-1.5707963267948966],"extent":[0.921,0.921,1.84],"id":"sentry-marker","was":"sentry marker","built":false},
 {"role":"follower marker","position":[-22.035999999999998,1.377,-0.9880000000000001,0],"extent":[0.921,0.921,1.84],"id":"follower-marker","was":"follower marker","built":false},
 {"role":"ladder return marker","position":[0,-1.134,0.029,0],"extent":[0.921,0.921,1.84],"id":"ladder-return-marker","was":"ladder return marker","built":false}],"zones":[{"zone":"A","lo":[-24.99,-4.6,-1.005],"hi":[-2.99,2.5,2.23],"floor":122.3,"headroom":3.24},
-{"zone":"B","lo":[-3.09,-2.5,0.014],"hi":[2.51,2.5,2.69],"floor":25.9,"headroom":2.68}],"uses":[],"serves":["room-watchcellar"],"walls":[]}
+{"zone":"B","lo":[-3.09,-2.5,0.014],"hi":[2.51,2.5,2.69],"floor":25.9,"headroom":2.68}],"uses":[{"use":"hides and salt","at":[-11.2,1.75,-1.005],"size":[3.6,1.5]},
+{"use":"pelts in bales","at":[-11.2,-1.75,-1.005],"size":[3.6,1.5]},
+{"use":"this week's casks","at":[-16.8,1.75,-1.005],"size":[3.6,1.5]},
+{"use":"last week's","at":[-18.0,-1.8,-1.005],"size":[1.2,1.4]},
+{"use":"watch post","at":[-15.7,-1.75,-1.005],"size":[1.4,1.5]},
+{"use":"counting table","at":[-21.7,1.7,-1.005],"size":[2.6,1.6]},
+{"use":"strongroom chest","at":[-24.1,0.0,-0.709],"size":[1.3,2.4]},
+{"use":"stair foot","at":[-6.5,1.75,-1.005],"size":[2.8,1.5]},
+{"use":"ladder foot","at":[1.3,1.5,0.02],"size":[1.8,1.6]}],"serves":["room-watchcellar"],"walls":[]}

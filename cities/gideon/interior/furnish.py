@@ -24,9 +24,10 @@ from furnish import check as fc                                          # noqa:
 from furnish.put import needs                                            # noqa: E402
 
 ROOMS = {}
-KINDS = dict(Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25='office', Home28='inn', Home39='works', BathInn='inn', HomeCompany='office', Dibellaseum='temple', Vesting='store', Custody='guard', Archive='office', HearingHall='hall',
+KINDS = dict(WatchCellar='store', Shopfloor='shop', SmithyShop='works', HomeHerbalist='shop', Home25='office', Home28='inn', Home39='works', BathInn='inn', HomeCompany='office', Dibellaseum='temple', Vesting='store', Custody='guard', Archive='office', HearingHall='hall',
              CouncilSeat='hall', RuctionHall='ring')                                   # how full a room is meant to be goes by this; the rest are homes
-OPEN = {'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')],
+OPEN = {'WatchCellar': [dict(id=f'old-stone-{z}-{w}'.lower(), at=f'zone:{z}', wall=w, why='bare stone of the old watch: whoever lifts the hatch is meant to see an empty cellar') for z, w in ('An', 'As', 'Aw', 'Bn', 'Be', 'Bs', 'Bw')],
+        'RuctionHall': [dict(id='sand', at='zone:A', why='the fighting floor: nothing stands or hangs there')],
         'HearingHall': [dict(id='the-round', at='zone:A', why='the open floor before the judge: whoever is heard stands on it alone, and the public benches stop short of it')],
         'HomeCastleGateTollHouse': [dict(id='board-wall', at='zone:A', wall='n', why='the long boards on this wall are built, with the tally sticks and lost things on them')],
         'Home39': [dict(id='wet-wall', at='zone:A', wall='s', why='the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it')],
@@ -353,6 +354,7 @@ SaltHold | the Salt lighter | boat | boat | - | iron bars by the ladder, light e
 Shopfloor | Titus Faenius | shop | shop | 8-20 | general goods for sale; his locked takings | behind-the-counter-small-chest | place record: the general trader |
 SmithyShop | Gaxeel Ironhand | shop | shop | 8-20 | arms, armour and iron for sale; a forge, a grindstone and an armour bench | - | place record: the smith and his four stations |
 Vesting | the temple of Dibella | store | store | always | a quest: two people in hiding stand and talk to the player; the temple's offering chest, locked | vestments-small-chest | the priestess hides people here until a boat takes them |
+WatchCellar | the smugglers | hideout | hideout | - | the smugglers' strongroom chest, locked; the tally that says which night | strongroom-chest-household-chest; counting-table-desk-holds | the programme gives it to the ring that Gideon South Watch serves | it is under the old watch, not in the city
 """
 USES = {r[0]: dict(zip(('who', 'before', 'use', 'open', 'gives', 'on', 'because', 'follow'), r[1:])) for r in ([c.strip() for c in line.split('|')] for line in USES.strip().split('\n'))}
 
@@ -1400,8 +1402,48 @@ planned('RuctionHall', "The Ruction Ring. The floor is bare sand and stays so. R
     ('west corner stool', -10.0, 2.6, 0, 1.4, 1.2, 'w'), ('west bandages', -10.0, -2.6, 0, 1.4, 1.2, 'w'), ('east corner stool', 10.0, 2.6, 0, 1.4, 1.2, 'e'), ('east slops', 10.0, -2.6, 0, 1.4, 1.2, 'e'), ('watchers southwest', -5.4, -8.2, 0, 2.6, 1.4, None), ('watchers southeast', 5.4, -8.2, 0, 2.6, 1.4, None), ('watchers northwest', -5.4, 8.2, 0, 2.6, 1.4, None),
     ('betting table', 5.4, 8.0, 0, 2.4, 1.6, None), ("fixer's counter", 0, 10.2, 0, 2.2, 1.0, 'n'), ('customers', 0, 8.2, 0, 1.8, 1.0, None), ('quay cargo', -2.6, 9.9, 0, 1.6, 1.2, 'n'), ('locked goods', 2.6, 9.9, 0, 1.6, 1.2, 'n'), ('drink barrels', -8.2, -6.0, 0, 1.6, 1.6, None)])
 
+# Under Gideon South Watch: three bays off one clear way, and behind them the covered way round, which is left as it is
+planned('WatchCellar', "What nobody is meant to find under the old watch. The bays nearest the ladder smell of hides and salt, which ends most searches; behind them the casks are stacked by the night they came in; at the far end, swept and dry, a table with nothing on it that is not in its place.", 'the smugglers', 'row', more=[
+    ('hides and salt', -11.2, 1.75, -1.005, 3.6, 1.5, 'n'), ('pelts in bales', -11.2, -1.75, -1.005, 3.6, 1.5, 's'), ("this week's casks", -16.8, 1.75, -1.005, 3.6, 1.5, 'n'), ("last week's", -18.0, -1.8, -1.005, 1.2, 1.4, 's'),
+    ('watch post', -15.7, -1.75, -1.005, 1.4, 1.5, 's'), ('counting table', -21.7, 1.7, -1.005, 2.6, 1.6, 'n'), ('strongroom chest', -24.1, 0, -.709, 1.3, 2.4, 'w'),
+    ('stair foot', -6.5, 1.75, -1.005, 2.8, 1.5, 'n'), ('ladder foot', 1.3, 1.5, .02, 1.8, 1.6, 'n')])
 
 # ---- the furniture of the houses, in short lines (Fit.lines)
+rows('WatchCellar', """
+ladder foot > crate : an honest one: rope, in case anybody looks down
+ladder foot > candle lantern : shuttered on the side that faces the hatch
+stair foot > store barrel : salt, and only salt
+stair foot > row stores 1.4 : a pail, rope, a sack of salt
+stair foot > candle lantern : the first one anybody lights
+hides and salt > hide frame : one hide always wet, for the smell
+hides and salt > sack : salt
+hides and salt > tied sack : more salt, for weight
+hides and salt > wall candle : hung low, for scraping by
+pelts in bales > crate : pelts on top, sugar under them
+pelts in bales > crate : the same again
+pelts in bales > deep basket : pelts, the good ones underneath
+this week's casks > small casks : for one buyer
+this week's casks > short cargo rack : a shelf to a buyer = stores some jars sealed with wax, bottles, a tusk
+this week's casks > store barrel : sugar under a hand of salt
+this week's casks > wall candle : never lit while the hatch is up
+last week's > crate : silk, by the smell; it should have gone already
+last week's > tied sack : sugar, weighed twice
+last week's > wall candle : so that a cask can be found by its mark
+watch post > weapon rack : for the night it goes wrong
+!counting table > desk : kept as neat as the rest is foul = papers some the ledger, a quill, coin in piles
+counting table < front panel chair : the one who counts, facing the wall and the figures
+counting table ^ table candle : one lamp, for the scales
+strongroom chest > wall candle : it shows the lock and nothing else
+counting table > letter rack : a hole to a buyer = papers some letters, receipts, a permit
+counting table > tied sack : sugar, weighed and sewn shut
+pelts in bales > store barrel : brine under a false lid
+this week's casks > crate : wine that paid no duty
+stair foot > crate : lamp oil, honestly bought
+watch post > turned stool : whoever sits up, from here he hears the ladder
+ladder foot > cloak pegs : wet coats stay here
+counting table > tally board : a peg to a night: which barge, which gate, who was paid
+!strongroom chest > household chest #4 : what the whole ring owns together
+""")
 rows('Home14', """
 !fire > iron pot : stew that is three days old when she is home, and nothing when she is not
 cook side > short firewood : enough for one night
@@ -3381,7 +3423,7 @@ def purposes():
     text = ["# What each of Gideon's buildings is for", '', "Written by `furnish.py --worklog` from the one table in `furnish.py`. The people, stock and furnishing records follow it. Nobody is new, nobody is renamed, and no shell is changed.", '',
             '| Measure | Gideon now | The mark we aim at |', '|---|---|---|', f"| Buildings that are only homes | {homes} of {len(USES)}, {homes / len(USES):.0%} | about a fifth |",
             f"| Doors open for some part of the day | {len(day)} of {len(USES)}, {len(day) / len(USES):.0%} | about 60% |", f"| Buildings that give the player something | {sum(bool(u['gives']) for u in USES.values())} of {len(USES)} | four homes in five |",
-            f"| Buildings with a new use | {sum(u['use'] != u['before'] for u in USES.values())} | - |", '', '## The 61 rooms', '', '| Room | Who has it | Use before | Use now | Open | What a player gets | On which things | Why |', '|---|---|---|---|---|---|---|---|', *(line(n, u) for n, u in USES.items()),
+            f"| Buildings with a new use | {sum(u['use'] != u['before'] for u in USES.values())} | - |", '', '## The rooms', '', '| Room | Who has it | Use before | Use now | Open | What a player gets | On which things | Why |', '|---|---|---|---|---|---|---|---|', *(line(n, u) for n, u in USES.items()),
             '', '## What the people and stock records follow', '', '| Room | Change |', '|---|---|', *(f"| `{n}` | {u['follow']} |" for n, u in USES.items() if u['follow']),
             '', '## The other 29 spaces', '', 'These are gates, yards, boats and the two ruins. Those marked "no room" have no door, so they need no use of their own.', '', '| Space | Who | What a player gets | Record |', '|---|---|---|---|', *('| ' + r + ' |' for r in OTHERS.strip().split('\n'))]
     (ROOT / 'cities/gideon/progress/WHAT-EACH-BUILDING-IS-FOR.md').write_text('\n'.join(text) + '\n')
@@ -3437,7 +3479,7 @@ def worklog():
             f"| What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |",
             f'| Cost, by docs/cost.md | {len(made)} made models, {min(q[1] for q in made)} to {max(q[1] for q in made)} triangles, on six shared sheets, no bake but corner shade in the vertex colours; {sum(q[1] > 2500 for q in made)} are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |',
             '', '| Ruling we work to | How the rooms meet it |', '|---|---|',
-            '| Every interior serves the player | all 61 rooms give something to do or take; the uses were changed for it |',
+            '| Every interior serves the player | all rooms give something to do or take; the uses were changed for it |',
             '| A view is not a give | no row of the table counts a view or a trade only watched |',
             '| Nobody new, no shell rebuilt | each new use belongs to a person who already lives or works there; made furniture now stands in 56 rooms |',
             '| Wares on show are what the trader sells | the table points to the goods row in each shop; the stock lists must match those rows |',
