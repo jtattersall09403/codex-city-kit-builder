@@ -3479,7 +3479,9 @@ def worklog():
     made = [(k, v['triangles'], v['form'].split(':')[-1], ', '.join(sorted(where[k])) if len(where[k]) < 7 else f'{len(where[k])} rooms', v['suits'], v['made'].get('tried', '-') if isinstance(v['made'], dict) else v['made']) for k, v in mine.items()]
     backs = json.loads((HERE / 'backs.json').read_text()) if (HERE / 'backs.json').exists() else {}
     beds = [(q['id'], r[1]) for r in out if (HERE / 'rooms' / r[1] / 'furnish.json').exists() for q in json.loads((HERE / 'rooms' / r[1] / 'furnish.json').read_text())['things'] if q.get('role') == 'bed']
-    text = ['# Gideon interiors: where each room stands', '', f"{n['handed over']} of {len(out)} rooms handed over, {len(out) - n['faults'] - n['empty']} without a fault. Furthest behind: {', '.join(q[1] for q in out[:3])}.", '',
+    read = {q.get('room'): q.get('read') for q in json.loads((HERE.parent / 'draft/seen.json').read_text())}      # a stranger's reading of the room's picture; the outside is the building branch's
+    per = lambda k: 40 if found[k] else dict(good=90, basic=75, broken=50).get(read.get(k), '')       # against the bar of 90, from the reading alone
+    text = [f"At 90 or over: {sum(per(k) == 90 for k in names)} of {len(names)}", '', '# Gideon interiors: where each room stands', '', f"{n['handed over']} of {len(out)} rooms handed over, {len(out) - n['faults'] - n['empty']} without a fault. Furthest behind: {', '.join(q[1] for q in out[:3])}.", '',
             'Written by `furnish.py --worklog` from the rooms themselves. Every loose thing is a held one, asked for by a goods row; the furniture is held, or one of the made pieces listed below. '
             "A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.", '',
             '| For every room | How it stands |', '|---|---|',
@@ -3519,9 +3521,9 @@ def worklog():
             '| Made piece | Model | Triangles | Rooms | Made for | Held pieces tried first |', '|---|---|---|---|---|---|', *(f'| {q[0]} | `{q[2]}` | {q[1]} | {q[3]} | {q[4]} | {q[5]} |' for q in made), '',
             f'Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): {len(backs)} rooms looked at, {sum(v[2] == 0 for v in backs.values())} have none. It looks at the built shells only, and these are the rest. The made furniture has its own check, `furniture.py --backs`, which finds only slivers at joints:', '',
             '| Room | Faces | Square metres | Built of |', '|---|---|---|---|', *(f"| {k} | {v[2]} | {v[3]} | {', '.join(v[4])} |" for k, v in sorted(backs.items(), key=lambda q: -q[1][3]) if v[2]), '',
-            "| Room | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|', *(f"| {n} | {t} | {USES[n]['gives']} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
+            "| Room | Per cent | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|---|', *(f"| {n} | {per(n)} | {t} | {USES[n]['gives']} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
     (ROOT / 'cities/gideon/progress/WORKLOG.md').write_text('\n'.join(text) + '\n')
-    print(text[2])
+    print(text[0], text[4])
 
 
 def main(argv):

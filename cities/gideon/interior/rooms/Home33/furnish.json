@@ -4,7 +4,7 @@
   {"id": "fireside-chair-woven-rug", "piece": "red floor rug", "role": "dressing", "put": {"against": "s", "in": "fireside chair", "along": 0.5}, "why": "dark blue, worn to a path", "pose": [-3.366, -1.863, 0.0, 3.1416], "form": "made:gideon:GidFurnRedFloorRug"},
   {"id": "fireside-chair-end-table", "piece": "end table", "role": "container", "put": {"in": "zone:A", "against": "w", "along": 0.64}, "owner": "Hortensia Vel", "lock": 0, "contents": "household", "why": "for a glass", "pose": [-4.201, 1.202, 0.0, 1.5708], "form": "Skyrim.esm:024CA6"},
   {"id": "fireside-chair-end-table-holds", "role": "goods", "put": {"on": "fireside-chair-end-table"}, "goods": "household", "owner": "Hortensia Vel", "amount": "few", "why": "a glass, a book face down"},
-  {"id": "pantry-bench-dresser", "piece": "dresser", "role": "container", "put": {"in": "zone:A", "against": "n", "along": 0.36}, "owner": "Hortensia Vel", "lock": 0, "contents": "kitchen", "why": "plain food, good plates", "pose": [0.459, 2.502, 0.0, 0.0], "form": "Skyrim.esm:024CA5"},
+  {"id": "pantry-bench-dresser", "piece": "dresser", "role": "container", "put": {"in": "zone:A", "against": "n", "along": 0.36}, "owner": "Hortensia Vel", "lock": 0, "contents": "kitchen", "why": "plain food, good plates", "pose": [0.459, 2.601, 0.0, 0.0], "form": "Skyrim.esm:024CA5"},
   {"id": "pantry-bench-dresser-holds", "role": "goods", "put": {"on": "pantry-bench-dresser"}, "goods": "kitchen", "owner": "Hortensia Vel", "amount": "some", "why": "bread, cold fowl under a cover"},
   {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "kitchen", "owner": "Hortensia Vel", "amount": "some", "why": "a dish of apples, plates"},
   {"id": "wine-goods", "role": "goods", "put": {"against": "n", "in": "wine", "along": 0.0}, "goods": "stores", "wide": 1.4, "owner": "Hortensia Vel", "amount": "full", "why": "wine, more than a guest would remark on", "pose": [-3.79, 2.758, 0.0, 0.0]},
@@ -50,6 +50,7 @@
   {"id": "own-panelled-screen", "piece": "panelled screen", "role": "dressing", "why": "a bath behind it, once a week", "put": {"in": "zone:B", "against": "n", "along": 0}, "pose": [-3.786, 2.786, 3.4, 0.0], "form": "made:gideon:GidFurnPanelledScreen"},
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0.25, "height": 1.05}, "pose": [-1.686, 2.862, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
   {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Hortensia Vel"},
-  {"id": "more-household-chest", "piece": "household chest", "role": "container", "why": "his; nobody has come", "owner": "Hortensia Vel", "lock": 0, "contents": "household", "put": {"in": "zone:B", "against": "e", "along": 0.88}, "pose": [4.297, -1.864, 3.4, 4.7124], "form": "ware:OakChestStore"}
+  {"id": "more-household-chest", "piece": "household chest", "role": "container", "why": "his; nobody has come", "owner": "Hortensia Vel", "lock": 0, "contents": "household", "put": {"in": "zone:B", "against": "e", "along": 0.88}, "pose": [4.297, -1.864, 3.4, 4.7124], "form": "ware:OakChestStore"},
+  {"id": "over-the-stair", "piece": "wall map", "role": "dressing", "why": "the city as it was when the old judge sat", "put": {"in": "zone:B", "hung": "n", "along": 0.5, "height": 1.6}, "pose": [-0.01, 2.998, 4.283, 0.0], "form": "Journey to Baan Malur.esp:06BBA2"}
  ],
  "left_free": []}

@@ -14,11 +14,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
 OUT = ROOT / 'cities/gideon/progress/rooms'
-VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Inspection', Lodge4='Return',
-            SmithyShop=((-.5, 1.7, 1.6), (-3.3, -.7, 1.0)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Home15='Entry', Home30='Entry', Vesting='Press', Retreat='Cell', Shopfloor='Sales', 
+VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Sentence', Lodge4='Return',
+            SmithyShop=((1.5, -1.8, 1.65), (-3.0, -.1, 1.15)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Home15='Entry', Home30='Entry', Vesting='Press', Retreat='Cell', Shopfloor='Sales', 
             HomeCastleGateTollHouse='Loft', **{k: 'Lights' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
-            **{k: 'Loft' for k in ('Home16', 'Home23', 'Home24', 'Home29', 'Home31', 'Home33', 'HomeWeaver', 'Home36', 'Home37', 'Home38')},
-            Home41='Work', HomeDyer='Work')      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
+            **{k: 'Loft' for k in ('Home24', 'Home33')}, **{k: 'Entry' for k in ('Home16', 'Home23', 'Home29', 'Home31', 'Home37')},
+            **{k: 'Work' for k in ('Home36', 'Home38', 'Home41', 'HomeDyer', 'HomeWeaver')})      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
@@ -134,13 +134,47 @@ def grained(t, metres):
     return np.stack(((r * u[:, None]).sum(2), (r * x[:, None]).sum(2)), 2) / metres + o[:, None], np.repeat(n[:, None], 3, 1)
 
 
-def grouped(t, colours, kinds, metres):
+def exact(name):
+    """The room as its kit builds it: (triangles, material, names, how each lies on its sheet), or None where no kit registers it.
+    The packed room is rounded to a centimetre, which drops the face of a thin band, and it holds no lay of the sheets."""
+    import importlib
+    import re
+    sys.path[:0] = [str(ROOT / 'kits' / k) for k in ('materials', 'blackwood') if str(ROOT / 'kits' / k) not in sys.path]
+    from fabric import Fabric
+    from base_stock import lib as stock
+    lib, rec, parts = dict(stock), json.loads((HERE / 'rooms' / name / 'room.json').read_text()), []
+    for p in sorted((ROOT / 'kits/blackwood').glob('*.py')):
+        if re.search(r'^def register\(', p.read_text(encoding='utf-8'), re.M):
+            made = importlib.import_module(p.stem)
+            made.register(lib)
+            for r in (made.rooms().values() if hasattr(made, 'rooms') else ()):
+                parts += r.get('parts') or [] if r['shell'] == name else []
+    if name not in lib:
+        return None
+    size, got = json.loads((ROOT / 'kits/materials/scales.json').read_text()), []
+    for key, x, y, z, a, *_ in [(name, 0, 0, 0, 0), *((q['base'], *q['position']) for q in rec['doors']), *parts]:       # the shell, its doors, and what else hangs in it
+        if key not in lib:
+            print(name, 'is drawn without its', key)
+            continue
+        f = Fabric(key, 0)
+        lib[key](f)
+        turn = np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1.]])
+        for k, q in f.pack(size).items():
+            q = np.asarray(q, float).reshape(-1, 3, 8)
+            got.append((k, q[:, :, :3] @ turn + (x, y, z), q[:, :, 6:8]))
+    names = list(dict.fromkeys(k for k, _, _ in got))
+    return np.concatenate([q for _, q, _ in got]), np.concatenate([np.full(len(q), names.index(k)) for k, q, _ in got]), names, np.concatenate([q for _, _, q in got])
+
+
+def grouped(t, colours, kinds, metres, kit=None):
     out = {}
     for k in dict.fromkeys(kinds.tolist()):
         i = kinds == k
         uv, n = (grained if k in WOOD else boxed)(t[i], metres.get(k, 1.))
         if k in WOOD and k != 'oak':                             # the city's timber is painted with its grain up the sheet
             uv = uv[..., ::-1]
+        if kit is not None and k.startswith('kit_'):
+            uv = kit[i]
         out[k] = [t[i], uv, np.repeat(colours[i][:, None], 3, 1), smooth(t[i]) if k.startswith('kit_') else n]
     return out
 
@@ -375,7 +409,8 @@ def draw(name):
     folder = HERE / 'rooms' / name
     e = eyes.Eye(folder)
     e.folder_name = name
-    t, m, names = eyes.opened(folder)
+    whole = exact(name)
+    t, m, names = whole[:3] if whole else eyes.opened(folder)
     tint = np.array([{**eyes.FLAT, **MORE}.get(n, (.55, .52, .47)) for n in names])
     own = painted(J.SHEETS)
     mean = {k: (np.asarray(Image.open(J.SHEETS / f'{k}.png').convert('RGB').resize((64, 64)), float) / 255).mean((0, 1)) for k in ('oak', 'slab', 'lime', 'fibre')}
@@ -388,14 +423,14 @@ def draw(name):
     skins.update({f'kit_{n}': (own[n], None, 64, .5 if n in METAL else .3) for n, r in zip(names, real) if r})
     s = Inside(skins, J.SHEETS, (), ambient=.38, lit='none')
     s.hard, s.both = {'cloth'}, s.both | J.TWO | {'clay'}
-    s.piece('shell', grouped(np.asarray(t, float), look[m], K[m], dict(J.METRES, lime=4., **{f'kit_{n}': own[n] for n in own})))
+    s.piece('shell', grouped(np.asarray(t, float), look[m], K[m], dict(J.METRES, lime=4., **{f'kit_{n}': own[n] for n in own}), whole[3] if whole else None))
     s.place('shell')
     glow = s.mats.get('amber')
     if glow:
         p = glow.node_tree.nodes['Principled BSDF']
         p.inputs['Emission Color'].default_value, p.inputs['Emission Strength'].default_value = (1., .62, .28, 1), 3.
     fit = json.loads((folder / 'furnish.json').read_text())
-    _, room = fc.check(e.record, fit, fc.read_solids(folder / 'solids.json'), drawn=t)
+    _, room = fc.check(e.record, fit, fc.read_solids(folder / 'solids.json'), drawn=np.asarray(t, 'f4'))
     made = {i: r for i, r in room.things.items() if str(r.piece.get('form', '')).startswith('made:')} if hasattr(room.things, 'items') else {}
     shapes = [(i, o, a, b) for i, _, o, a, b in fc.shapes(room)]
     eye, at = standpoint(e, np.asarray(t, float), shapes, made)

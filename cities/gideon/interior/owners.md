@@ -43,12 +43,20 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 
 **Hung clear.** The rooms' files did not say where the glass is, so shelves and cloths had been hung across windows, and some hung things hung before others. `pack.py --windows` now writes each room's panes from its drawn walls into `windows.json`, and the shared check refuses both faults. 40 rooms had one: 54 things moved along their wall, and what fitted nowhere came down. In `Archive` that is the roll rack and the letter rack: no wall there has 1.2 m free of its windows and its door.
 
-**What the pictures show.** `draw.py` paints the shells with the kit's own sheets, made once by `kits/materials` into `work/kit-sheets`. Held furniture is a plain pale shape. `WatchCellar` is drawn from the surfaces its room code makes.
+**What the pictures show.** `draw.py` paints the shells with the kit's own sheets, made once by `kits/materials` into `work/kit-sheets`. A room is drawn as its kit builds it, to the exact measure, with timber and stone laid on the sheets as the kit lays them. The packed room is rounded to a centimetre: drawn from that, a band 5 mm proud lost a face and timber looked wavy. The five castle houses, which no kit module registers by name, are still drawn from the packed room. Held furniture is a plain pale shape.
+
+**A stair is never built across a window.** In the homes with a loft the stair climbs the back wall, and in 27 of them it crossed a window there. `kits/blackwood/homestead.py` now builds that bay as plain wall (`crossed`). Its daylight went with it, and nothing else in the building changed. Over the stair, eleven lofts have something hung on a wall that was bare. The other windows stand. Outside, the back wall still has its window.
+
+**The temples' lattice.** The iron lattice in `Vesting`, `Retreat` and the 22 windows of `Dibellaseum` stood clear of the window, with its bars ending in the air. It now sits in the opening, a hand in front of the casement, and every bar ends in jamb, sill or head (`kits/blackwood/sanctuary.py`).
 
 **Left at 90**
 
+- In 16 rooms a stretch of wall 2.4 to 5.3 m long is bare at eye height, and the check passes over it: it counts a window on the floor above or below as if it were in that wall. `CouncilSeat`, `HearingHall` and 14 homes; the longest are in `HearingHall` (5.3 m), `Home25` and `Home26` (4.1 m).
+- The forge in `SmithyShop` has no bed of coals and no soot on its back wall.
 - In `RuctionHall` the fighters' rack stands by the foot of the stairs, partly behind the rail from some seats.
 - The sample case is in `HomeCompany` alone. In the factor's house it would close the way to the store boards, which already show a basket from each hold.
 - `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
 - The Company's banner belongs in `HomeCompany` and is hung by the game side.
-- `WatchCellar` was placed against the solid shapes of its shell and is drawn from them.
+- `WatchCellar` is furnished against the solid shapes of its shell, and drawn as the kit builds it, without its hatch.
+- Fallen plaster is the same few dark patches over every wall of the homes, with no broken edge. They are painted in `kits/materials/plasterwork.py`, for the whole city.
+- The gold lily behind the shrine in `Dibellaseum` is a flat shape on the wall.

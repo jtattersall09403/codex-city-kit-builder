@@ -86,6 +86,20 @@ class House:
   return dict(services=self.spec.get('services',[]),exposure=.065 if self.levels>1 else .31,shell=self.shell,exterior=self.name,door='Leaf',transform=self.entry,arrival=self.arrival,
               views=self.views,reserves=self.reserves,checks=self.checks,routes=self.routes,
               parts=[['Casement',*self.gallery]] if self.gallery else [])
+ def crossed(self,j,l):
+  """Whether the flight of storey j climbs over the glass of rear bay l: that bay is built blind, whatever the wall schedule says."""
+  if j+1>=self.levels:return False
+  x=((self.n-1)/2-l)*3.2;run=self.flight[1]
+  if x+.58<=self.left or x-.58>=self.right:return False
+  low,high=(max(0,min(1,(x+s*.58-self.left)/run))*H for s in (-1,1))
+  return high>1.01 and low-.35<2.45
+ def blind(self,f,c,mat,bayof):
+  """A plain bay in place of a glazed one. The glazed bay's share of the wear is still drawn from the stream, so no other part of the house changes."""
+  own=f.r;ghost=type(f)(f.key,f.lod);ghost.r=own
+  bay(ghost,c,mat,rank=self.spec['rank'],wooden_sill_brackets=getattr(self,'wooden_sill_brackets',True))
+  f.r=type(own)(f'{f.key} blind {bayof}')
+  try:bay(f,'S',mat,rank=self.spec['rank'])
+  finally:f.r=own
  def build(self,f):
   B=f.box;W,D=self.W,self.D
   f.socket('arrival',*self.arrival)
@@ -104,6 +118,7 @@ class House:
       for l,c in enumerate(m):
        with f.at((l-(len(m)-1)/2)*3.2,0):
         if i==2 and getattr(self,'rear',None) and self.rear(f,j,l,c,mat):continue
+        if i==2 and c in 'WG' and self.crossed(j,l):self.blind(f,c,mat,(j,l));continue
         bay(f,c,mat,rank=self.spec['rank'],brace=i==0,
             wooden_sill_brackets=getattr(self,'wooden_sill_brackets',True))
     for x in np.arange(-W+3.2,W-.1,3.2):

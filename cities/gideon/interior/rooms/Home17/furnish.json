@@ -71,6 +71,7 @@
   {"id": "more-mid-shelf", "piece": "mid shelf", "role": "store", "why": "what is not", "put": {"in": "zone:B", "against": "s", "along": 0.12}, "pose": [-6.871, -2.549, 3.4, 3.1416], "form": "Skyrim.esm:0CE784"},
   {"id": "more-mid-shelf-holds", "role": "goods", "put": {"on": "more-mid-shelf"}, "goods": "stores", "amount": "some", "why": "baskets, leaves, mushrooms", "owner": "Oleen-Ta"},
   {"id": "more-bench", "piece": "bench", "role": "seat", "why": "she sits to strip stems", "put": {"middle": ["loft south", "own things"], "faces": "e", "by": [0, 0]}, "pose": [-7.25, -1.0, 3.4, 1.5708], "form": "King of the Murkmire.esp:08EACA"},
-  {"id": "more-chest-of-drawers", "piece": "chest of drawers", "role": "container", "why": "seed by month", "owner": "Oleen-Ta", "lock": 0, "contents": "household", "put": {"in": "seed chest", "against": "n", "along": 0.5}, "pose": [0.102, 0.574, 3.4, 0.0], "form": "Skyrim.esm:0C4D4E"}
+  {"id": "more-chest-of-drawers", "piece": "chest of drawers", "role": "container", "why": "seed by month", "owner": "Oleen-Ta", "lock": 0, "contents": "household", "put": {"in": "seed chest", "against": "n", "along": 0.5}, "pose": [0.102, 0.574, 3.4, 0.0], "form": "Skyrim.esm:0C4D4E"},
+  {"id": "over-the-stair", "piece": "flat basket", "role": "dressing", "why": "a drying tray, hung up empty", "put": {"in": "seed chest", "hung": "n", "along": 0.5, "height": 1.6}, "pose": [0.1, 3.001, 4.614, 0.0], "form": "King of the Murkmire.esp:0157E5"}
  ],
  "left_free": []}
