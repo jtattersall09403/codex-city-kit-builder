@@ -21,5 +21,13 @@ class Unseen(unittest.TestCase):
     def test_a_soffit_over_a_street_stays(self):
         floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); self.assertFalse(unseen.hidden(np.concatenate([floor, box((-1, -1, 3), (1, 1, 4))]), self.ground).any())
 
+    def test_a_wall_behind_a_cut_out_stays(self):
+        """Thorn's fallen plaster is a picture with holes, 11 mm before its wall: the wall behind it was left out, and the house had holes."""
+        from lite.mesh import Mesh
+        def house(): m = Mesh(); m.box('plaster', (0, .5, 0), (4, 1, 3)); m.quad('worn', (-2, -.011, 0), (2, -.011, 0), (2, -.011, 3), (-2, -.011, 3)); return m
+        front = lambda m: sum(int((np.abs(np.asarray(q[0])[..., 1]).max(1) < 1e-6).sum()) for q in m.parts['plaster'])
+        for clear, left in (((), 0), (('worn',), 2)):
+            P = {'House': house()}; unseen.drop(P, [('House', (0, 0, 0), 0., 1., 'h')], self.ground, clear=clear); self.assertEqual(front(P['House']), left)
+
 
 if __name__ == '__main__': unittest.main()
