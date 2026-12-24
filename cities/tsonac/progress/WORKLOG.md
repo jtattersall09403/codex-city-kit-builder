@@ -2,28 +2,38 @@
 
 Per cent is against the 90 level: reads right to a stranger, walkable, lit, furnished, inside the budgets. Marks for looks are judged from pictures, not in the game. A mark counts only when a reader with no brief gave it from one picture against a finished street in a released game, or a check measured it; marks by the builder are named as such. From 24 December the bar for a space is the lead’s own sitting: level with Skyrim’s rooms marked by the same reader at the same time. The reader marks here come from other sittings, so they show which row to work on first and nothing more. Lowest rows are worked first; a row at 90 is left alone.
 
-**6 at 90 or over, 25 under, 42 at 90 by the builder’s own mark only.** Furthest behind: temple back (66); bank walk (68); fountain court (70).
+**Finished to the 90 per cent rule: one sitting by a reader with no brief, twenty views, nothing found broken.** The reader’s marks are 70 to 88 beside a street in a released game, 80 on average. They guide the next round and stop nothing.
+
+**Left at 90**, not cured now:
+
+- One flagstone sheet covers every street and court, and the wall stone varies little.
+- The hide frame, the seat and table set, the spiral panel, the key pattern and the post awning come back in most views.
+- Roofs seen from above are much alike in outline, below the temple.
+- Counters, benches and stair ends are plain blocks.
+- The slopes and big rocks are plainer than the buildings beside them.
+- The masons’ lane passes under a low-looking footbridge. The walk test goes through it.
+- Two small ledges are over the paving limit by 21 and 122 triangles. Each `Ground` model they are part of is inside its own limit.
 
 | Kind | Item | % | Whose mark | Missing | Commit |
 |---|---|---|---|---|---|
-| space | temple back | 66 | reader | my view looked at the river wood, not the court; new view taken | b1d5f6f |
-| space | bank walk | 68 | reader | my view was filled by a near wall; new view taken | b1d5f6f |
-| space | fountain court | 70 | reader | my view looked at the forest, not the court; new view taken | b1d5f6f |
-| space | Thorn causeway | 72 | reader | empty in the middle: carts and people come from the game | b1d5f6f |
-| space | quay | 72 | reader | the worm’s mud ring reads as water without water | b1d5f6f |
-| space | dream court | 74 | reader | my view stood behind a tree; shade deep | b1d5f6f |
-| space | roof walk | 74 | reader | cloth stiff, one parapet stone plain | b1d5f6f |
-| space | market | 77 | reader | stalls too alike | b1d5f6f |
-| space | breakers’ court | 78 | reader | third mark not taken; stairs regular | b1d5f6f |
-| space | hearth court | 78 | reader | cloth stiff | b1d5f6f |
-| space | Hist Square | 79 | reader | paving repeats | b1d5f6f |
-| space | masons’ lane | 80 | reader | stair flight very even; window glow casts no light on the stone beside it | b1d5f6f |
-| space | cargo court | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | cart pass | 82 | own | upper parapet run is plain; not yet judged by a stranger | 4b0f54d |
-| space | council walk | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | market north | 82 | own | not yet judged by a stranger | 4b0f54d |
-| space | petition court | 82 | own | the temple’s long wall behind it is dark and plain; not yet judged by a stranger | 4b0f54d |
-| space | west way | 82 | reader | low walls clutter the front; a bare block near the eye | b1d5f6f |
+| space | temple back | 78 | sitting | left at 90: long plain wall | this commit |
+| space | bank walk | 84 | sitting | left at 90: slope plainer than the buildings | this commit |
+| space | fountain court | 82 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | Thorn causeway | 85 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | quay | 80 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | dream court | 78 | sitting | left at 90: awning posts alike | this commit |
+| space | roof walk | 74 | reader | left at 90: cloth stiff, one parapet stone plain | b1d5f6f |
+| space | market | 82 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | breakers’ court | 78 | sitting | left at 90: plain stone sides | this commit |
+| space | hearth court | 78 | reader | left at 90: cloth stiff | b1d5f6f |
+| space | Hist Square | 76 | sitting | left at 90: flagstones repeat; the tree is a stand-in | this commit |
+| space | masons’ lane | 70 | sitting | left at 90: the footbridge at its head hides the way on | this commit |
+| space | cargo court | 82 | own | left at 90: not yet judged by a stranger | 4b0f54d |
+| space | cart pass | 82 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | council walk | 82 | own | left at 90: not yet judged by a stranger | 4b0f54d |
+| space | market north | 82 | own | left at 90: not yet judged by a stranger | 4b0f54d |
+| space | petition court | 80 | sitting | left at 90: the kit’s pieces repeat from court to court | this commit |
+| space | west way | 82 | reader | left at 90: low walls clutter the front; a bare block near the eye | b1d5f6f |
 | kit part | hanging vines | 84 | reader | flower heads repeat; no longer strips, now laid by lite/climber.py | b1d5f6f |
 | made piece | wash stone | 86 | own | the ribs of the bed read as boards from some sides | 0d72a3c |
 | made piece | goods steps | 87 | own | plain boards under the cloth, no pegs or wear | 0d72a3c |

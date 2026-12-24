@@ -164,6 +164,11 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Do not judge brightness or window glow in our renders.** Judge shape, material and proportion here. Light is judged in the game.
 * **A Hist tree is never made in a kit.** Leave a stand-in. The mod puts its own Hist there.
 * **A wall's picture never goes on the ground.** Rain runs and drips belong to upright faces. Laid flat, they read as smears. This happened in Gideon's yards. Give the ground its own sheet, with `runs=0`.
+- **Look for parts drawn twice.** A checker that adds a back to every face seen from behind also hides a part that was modelled inside out: it then costs double and lights wrongly. Many added backs on one part mean its faces are turned the wrong way. Turn them; do not leave the backs.
+- **Rope goes round the post as the post stands.** Take the post's two ends, not an upright box at its foot, and let each turn touch the wood between crests (`wrap` in `kits/arnesian/sleeper_kit.py`).
+- **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
+- **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.
+- **What places things reads fixed sizes, not the model's own.** Otherwise a rock with fewer triangles moves every rock scattered after it.
 
 ## How a lesson gets here
 
