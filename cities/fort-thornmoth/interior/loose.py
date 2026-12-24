@@ -20,7 +20,7 @@ def helm(): m = Mesh(); helmet(m, V3(0, 0, .115)); return m
 def scales(): m = Mesh(); iron(m, (0, 0, 0), (0, 0, .34), .014, .014, 1.3, 1); iron(m, (-.18, 0, .33), (.18, 0, .33), .014, .012, 1.4, 1); wares.turn(m, 'iron', (0, 0, 0), [(.07, 0), (.05, .02), (0, .03)], 10); [(wares.turn(m, 'iron', (s*.18, 0, .12), [(0, 0), (.06, .015), (.062, .02)], 10, 1, 1.6), [wares.pole(m, (s*.18, 0, .33), (s*.18+.055*math.cos(a), .055*math.sin(a), .138), .002, 'rope', 3) for a in (0, 2.1, 4.2)]) for s in (-1, 1)]; return m
 def paper(n=3): m = Mesh(); g = np.random.default_rng(n); [m.quad('wares', *[V3(*(turn2_(q, a)), .003+i*.002) for q in ((-.10, -.14), (.10, -.14), (.10, .14), (-.10, .14))], wares.band('sack', np.array([0, .2, .2, 0]), np.array([.5, .5, .8, .8])), BONE*1.2) for i in range(n) for a in [g.uniform(-.5, .5)]]; return m
 def turn2_(q, a): return q[0]*math.cos(a)-q[1]*math.sin(a), q[0]*math.sin(a)+q[1]*math.cos(a)
-def scrolls(): m = Mesh(); [tube(m, [V3(-.15, y, z), V3(.15, y, z)], .024, row='mat', n=7, col=[1.25, 1.2, 1.05]) for y, z in ((-.05, .024), (0, .024), (-.025, .066))]; return m
+def scrolls(): m = Mesh(); [tube(m, [V3(-.15, y, z), V3(.15, y, z)], .024, row='mat', n=7, col=1.2) for y, z in ((-.05, .024), (0, .024), (-.025, .066))]; return m
 def pouch(k='salt'): m = Mesh(); wares.turn(m, 'sack', (0, 0, 0), [(.07, 0), (.10, .05), (.08, .11), (.03, .15), (.05, .18), (0, .17)], 9, .5, [.6, .9, 1., .6, 1., .3]); return m
 def openpouch(): m = Mesh(); wares.turn(m, 'sack', (0, 0, 0), [(.10, 0), (.14, .07), (.12, .13), (.135, .15), (.10, .13)], 10, .6, [.6, .9, 1., 1.05, .6]); wares.heap(m, 'salt', (0, 0, .11), .11, .05, 9); return m
 def boots(): 
@@ -36,3 +36,4 @@ def duck():
 SHOW = dict(book=book, openbook=lambda: book(open_=True), books=books, bowl=bowl, seabowl=lambda: bowl('sea'), cup=cup, jug=jug, bread=bread, sword=sword, knife=knife, helm=helm, scales=scales, paper=paper, scrolls=scrolls, pouch=pouch, openpouch=openpouch, boots=boots, shieldup=shieldup, carving=carving, shells=shells, fish=fishes, duck=duck, candle=tablecandle_, coil=lambda: wares.coil(.16, 3), arrows=lambda: arrows())
 def arrows():
     m = Mesh(); g = np.random.default_rng(3); [trunk(m, V3(-.36, y, z), V3(.36, y+g.uniform(-.01, .01), z), .005, .005, 1.2, 4) for y, z in [(g.uniform(-.045, .045), .012+g.uniform(0, .05)) for _ in range(11)]]; bind(m, V3(0, 0, .035), (1, 0, 0), .09, 4, .009); return m
+def fish1(): m = Mesh(); tube(m, [V3(0, 0, 0), V3(0, 0, -.05), V3(.006, 0, -.16), V3(0, 0, -.26), V3(0, 0, -.33)], [.03, .010, .036, .026, .006], 'reed', 'bark', 6, .9); return m

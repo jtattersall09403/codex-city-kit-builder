@@ -130,14 +130,44 @@ def shed(m, r):
             uv = [(f, v0), (f, v1), (f+(P[2][2]-zb)/2, v1), (f+(P[3][2]-za)/2, v0)]; k_ = (0, 1, 2, 3) if g > 0 else (2, 1, 0, 3); twoface(m, [np.array(P[k]) for k in k_], [uv[k] for k in k_], c, .55)
     canes(m, (x0, y1), (x0, y0), z+.7, 1.72, seed=1, ragged=.02); canes(m, (x0, y0), (X[1], y0), z+.7, 1.50, seed=2, ragged=.03); canes(m, (X[1], y0), (X[2], y0), z+.7, .85, 1.0, seed=3, ties=(.2, .8)); canes(m, (X[1], y1), (x0, y1), z+.7, 1.1, 1.5, seed=4)
     for x in np.arange(-201.6, -195, 1.45): trunk(m, (x, ym-1.15, z+.08), (x+.08, ym+1.15, z+.08), .085, .08, .85)
-    for y in (ym-.75, ym+.75): beam(m, (-195.3, y, z+.07), (-188.4, y, -.95), .24, .20, .75)
-    for x in np.arange(-193.3, -189., .86): t = (x+195.3)/6.9; h = z+.07-(z+1.02)*t; w = np.clip((h+.1)/1., .32, .85); trunk(m, (x, ym-1.1, h+.14), (x, ym+1.1, h+.14), .08, .075, w)
-    for t in (.42, .78): x = -195.3+6.9*t; h = z-(z+1.02)*t; [trunk(m, (x, ym+g*.95, -2.4), (x, ym+g*.95, h+.1), .11, .10, .9, tide=0.) for g in (-1, 1)]; beam(m, (x, ym-1.2, h-.02), (x, ym+1.2, h-.02), .14, .16, .5)
+    lie = lambda x: z+.10 if x < -193.5 else z+.10-(z+1.05)*(x+193.5)/5.1
+    for y in (ym-.75, ym+.75): beam(m, (-195.3, y, lie(-195.3)), (-193.3, y, lie(-193.5)), .24, .20, .75); beam(m, (-193.62, y, lie(-193.5)+.02), (-188.4, y, -.95), .24, .20, .75); m.beam('metal', (-193.9, y-.13, z+.21), (-193.0, y-.13, z+.10), .05, .02, .7); m.beam('metal', (-193.9, y+.13, z+.21), (-193.0, y+.13, z+.10), .05, .02, .7)
+    for x in np.arange(-194.6, -189., .86): h = lie(x); w = np.clip((h+.1)/1., .32, .85); trunk(m, (x, ym-1.1, h+.14), (x, ym+1.1, h+.14), .08, .075, w)
+    for t in (.42, .78): x = -195.3+6.9*t; h = lie(x)-.10; [trunk(m, (x, ym+g*.95, -2.4), (x, ym+g*.95, h+.1), .11, .10, .9, tide=0.) for g in (-1, 1)]; beam(m, (x, ym-1.2, h-.02), (x, ym+1.2, h-.02), .14, .16, .5)
     # the windlass at the back that hauls her up
+    # what the boat hand has out: a sawhorse with a plank half shaped, spare oars, tar on its three stones, shavings
+    hx, hy = -198.4, y1+.95
+    for d in (-.55, .55):
+        for g in (-1, 1): trunk(m, (hx+d+g*.10, hy-g*.28, z), (hx+d-g*.05, hy+g*.05, z+.66), .035, .03, .9, 5)
+        trunk(m, (hx+d, hy-.24, z+.60), (hx+d, hy+.24, z+.60), .04, .04, .85, 5)
+    boards(m, (hx-1.15, hy-.14, 0), (1, 0), (0, 1), 2.4, .26, z+.68, .26, .045, 1.15, 14); m.solid((hx, hy, z+.35), (2.3, .5, .7)); m.beam('metal', (hx+.3, hy-.05, z+.70), (hx+.52, hy+.02, z+.71), .06, .03, 1.1); trunk(m, (hx+.40, hy-.02, z+.71), (hx+.36, hy-.02, z+.92), .016, .016, 1.1, 5)
+    for i, q in enumerate(((.10, 0), (.02, .28))): A, B = np.array([X[1]+.30+q[1], y1+.05, z+2.55]), np.array([X[1]+.42+q[1]*1.4, y1+.72, z+.02]); trunk(m, A, B, .028, .034, 1.05, 5, cap=False); u_ = (B-A)/np.linalg.norm(B-A); m.beam('spar', B-u_*.02, B-u_*.72, .16, .028, 1.05)
+    tx, ty = -200.7, y1+1.15; [m.box('ashlar', (tx+.2*math.cos(a), ty+.2*math.sin(a), z), (.18, .16, .13), a, .5, .85, 'b') for a in (0, 2.1, 4.2)]; m.lathe('metal', (tx, ty, z+.13), [(.10, 0), (.22, .08), (.25, .22), (.21, .33), (.23, .36), (.19, .35), (.18, .27), (0, .27)], 10, [.5, .55, .6, .6, .7, .3, .10, .08]); trunk(m, (tx+.05, ty, z+.36), (tx+.24, ty+.12, z+.86), .014, .014, 1., 5); m.solid((tx, ty, z+.25), (.5, .5, .5))
+    for i in range(16): a = r.uniform(0, 6.3); c = np.array([hx+r.normal(0, .55), hy+r.normal(0, .32), z+.012]); e_, f_ = np.array([math.cos(a), math.sin(a), 0])*.09, np.array([-math.sin(a), math.cos(a), .12])*.035; m.quad('spar', c-e_-f_, c+e_-f_, c+e_+f_, c-e_+f_, [(0, .02), (.09, .02), (.09, .05), (0, .05)], 1.6)
     a, b = np.array([x0+.9, ym-.85, z+.78]), np.array([x0+.9, ym+.85, z+.78]); hoist.drum(m, a, b, .12, TIMBER, 'beam0', (REED, 'rope'), 6, .02, sides=8)
     for y in (ym-1., ym+1.): beam(m, (x0+.9, y, z-.05), (x0+.9, y, z+1.15), .16, .22, .95); beam(m, (x0+.9, y, z+.55), (x0+.25, y, z+.05), .1, .12, .8)
     for t in (.3, 1.87): trunk(m, (x0+.9+.5*math.cos(t), ym+1.16, z+.78+.5*math.sin(t)), (x0+.9-.5*math.cos(t), ym+1.16, z+.78-.5*math.sin(t)), .03, .03, 1., 5)
     craft.rope(m, craft.sag((x0+1.02, ym, z+.84), (-201.7, ym, z+.62), .06, 4), .02, ROPE, sides=3, tail=False); m.solid((x0+.9, ym, z+.5), (.5, 2.3, 1.1)); m.solid((-199.4, ym, z+.4), (4.2, 1.4, .9))
+
+
+def skiff(L=5.2, B=1.38, D=.56):
+    """The keepers' own boat: four lapped planks a side on grown ribs, a rail with a rope to it, two seats, bottom boards."""
+    m = Mesh(); N = 11; S = np.linspace(-1, 1, N); w = lambda s: B/2*(1-abs(s)**2.4)**.75; top = lambda s: D*(.60+.52*s*s); low = lambda s: -.12+.42*D*abs(s)**3.2; K = 4; g = np.random.default_rng(3)
+    def at(s, t, q, off=0.): c = t**.62; return np.array([s*(L/2-.16*(1-t)*abs(s)), q*(w(s)*(.16+.84*c)+off*(1 if w(s) > .02 else 0)), low(s)+(top(s)-low(s))*t**1.35])
+    for q in (-1, 1):
+        for k in range(K):
+            t0, t1 = k/K, (k+1)/K; row = ('board0', 'board2', 'board1', 'board3')[k]; va, vb = SPAR.v(row, .08), SPAR.v(row, .92); u0 = g.uniform(0, 1); c0 = g.uniform(.82, 1.05)*(.72+.10*k)
+            for a, b in zip(S, S[1:]):
+                P = [at(a, t0, q, .030), at(b, t0, q, .030), at(b, t1, q, .008), at(a, t1, q, .008)]; o = np.array([0, q, -.35*(1-t0)]); uv = [(u0+a*L/4, va), (u0+b*L/4, va), (u0+b*L/4, vb), (u0+a*L/4, vb)]; f = np.cross(P[1]-P[0], P[3]-P[0])@o > 0; m.quad('spar', *(P if f else P[::-1]), uv if f else uv[::-1], c0)
+                lo = [at(a, t0, q, 0.), at(b, t0, q, 0.), P[1], P[0]]; m.quad('spar', *(lo[::-1] if f else lo), [(0, va), (.2, va), (.2, va+.01), (0, va+.01)], .30)
+                I = [at(a, t0, q, -.012), at(b, t0, q, -.012), at(b, t1, q, -.016), at(a, t1, q, -.016)]; m.quad('spar', *(I[::-1] if f else I), uv[::-1] if f else uv, c0*.72)
+        for a, b in zip(S, S[1:]): m.beam('spar', at(a, 1., q)+[0, 0, .012], at(b, 1., q)+[0, 0, .012], .085, .055, 1.08)
+        for s in S[2:-2:1]: R = [at(s, t, q, -.03) for t in (0, .22, .5, .78, .99)]; [m.beam('spar', a, b, .05, .05, .9) for a, b in zip(R, R[1:])]
+    for g_ in (-1, 1): m.beam('spar', at(g_, 0, 1)*[1, 0, 1]+[0, 0, -.06], at(g_, 1., 1)*[1, 0, 1]+[g_*.02, 0, .12], .08, .10, .9, ends=True)
+    m.beam('spar', (-L/2*.86, 0, low(.86)-.05), (0, 0, low(0)-.05), .07, .09, .75); m.beam('spar', (0, 0, low(0)-.05), (L/2*.86, 0, low(.86)-.05), .07, .09, .75)
+    boards(m, (-1.5, -.30, 0), (1, 0), (0, 1), 3.0, .60, .10, .2, .03, .8, 6)
+    for x in (-1.15, .35, 1.45): ww = w(x*2/L)*1.86; boards(m, (x-.13, -ww/2, 0), (0, 1), (-1, 0), ww, .26, .34, .26, .04, .98, int(x*10)+20) if False else m.box('spar', (x, 0, .32), (.25, ww, .04), 0, 1.0)
+    [trunk(m, (-1.6, y, .40), (1.7, y*.7, .43), .025, .022, 1.05, 5) for y in (-.22, .24)]; return m
 
 
 def jetty(m, a, yaw, L, w, z=QUAY, foot=-3.2, seed=0):

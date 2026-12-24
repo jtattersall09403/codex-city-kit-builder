@@ -19,7 +19,8 @@ ROCK = dict(rock=skins.SKINS['rock'])                                     # the 
 SHARED = ('ashlar', 'rubble', 'tile', 'metal', 'wares', 'leaf', 'openings')
 SKINS = {**{k: skins.SKINS[k] for k in SHARED}, **ROCK, **OWN, **{k: skins.SKINS[k] for k in ('land', 'water', 'mud')}}
 mesh.TILE.update({k: v[0] for k, v in SKINS.items()})
-CUTOUT = {'leaf'}
+CUTOUT = {'leaf', 'reed'}                                                # the reed's cut-outs are the loose ends at the lip of a thatch
+TWO = {'leaf'}
 NOTSHEETS = {'land', 'water', 'mud'}                                      # the world's own ground, only in our pictures
 
 BOX = (-292., -92., -176., 24.)                                           # ours, ground included

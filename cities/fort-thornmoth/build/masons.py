@@ -64,7 +64,12 @@ def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.0
     for i in range(k+1):
         c = a+u*(s0+.45+g*i)-n*off; x = r.random(); h = .86 if x > lost*2 else .34 if x > lost else 0
         if not h or any(abs(s0+.45+g*i-q) < e/2+.5 for q, e in gaps): continue
-        q = [*c, z]; m.box('bond', q, (1.02, thick, h), y, r.uniform(.78, .98), .97, 'b')
+        zz = z          # laid, not cut: courses of squared stone, each with its own length and joint
+        while zz < z+h-.05:
+            t = min(r.uniform(.24, .36), z+h-zz); t = z+h-zz if z+h-zz-t < .14 else t; x0 = r.uniform(-.18, .18)
+            for p_, q_ in ((-.51, x0-.008), (x0+.008, .51)): m.box('ashlar', [*(c+u*((p_+q_)/2+r.uniform(-.006, .006))+n*r.uniform(-.012, .012)), zz], (q_-p_, thick*r.uniform(.97, 1.03), t-.012), y+r.uniform(-.012, .012), np.array([1., .97, .90])*r.uniform(.74, 1.02), .97, 'b')
+            zz += t
+        m.box('ashlar', [*c, z], (.94, thick-.06, h-.03), y, .30, 1., '')          # the mortared heart: no light comes through a joint
         if h > .5: m.box('ashlar', [*c, z+h-.01], (1.14, thick+.14, .14), y, r.uniform(.7, .95), .86)
 
 
@@ -96,7 +101,7 @@ def storey(m, q, z0, z1, r, arches=3, lit=(1,), w=.85, t=1.45):
     for k in range(4):
         a, b = q[k], q[(k+1) % 4]; f = Face([*a, z0], [*b, z0], [*a, z1], [*b, z1]); hs = []; tint = weather(z0-9, z1)
         for i in range(arches):
-            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'dark'], uv)); band(m, f, o, .16, .045, 'ashlar', (0, .08))
+            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'win_lattice'], uv)); band(m, f, o, .16, .045, 'ashlar', (0, .08))
         panel(m, f, 'bond', hs, tint=tint); quoins(m, f, (0, 1), 0, f.H, r)
         for h, e in ((-.02, .16), (.52, .07)): v = [f.at(x, h+c, d) for x, c, d in ((-e, 0, e), (f.L+e, 0, e), (f.L+e, .15, e), (-e, .15, e))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, h+.15), f.at(0, h+.15), None, .95); m.quad('ashlar', f.at(0, h), f.at(f.L, h), v[1], v[0], None, .45)
         n = f.out[:2]; y = f.yaw(); K = max(4, round(f.L/.95))
@@ -116,12 +121,27 @@ def shaft(m, c, h, top, taper, r, slits=(), foot=FOOT, mat='bond', lit=()):
     m.solid((*c, (foot+top)/2), (2*h-taper, 2*h-taper, top-foot)); return t
 
 
+def rolls(m, q, z, sec, over, gables=(), col=1., mat='tile'):
+    """The round cover tiles of a roof as shapes: one from eave to ridge over every joint of the sheet's pans."""
+    from lite.parts import planes
+    p = np.asarray(q, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); k = TILE[mat]; g = np.random.default_rng(int(abs(p.sum())*7) % 9999)
+    for i, f, d in planes(o, gables, (0., 1e3)):
+        a, b = o[i], o[(i+1) % n]; e = (b-a)/np.hypot(*(b-a)); w = np.array([-e[1], e[0]]); S, D = (f-a)@e, (f-a)@w; sl = math.hypot(1, sec(1.)-sec(0.)); nn = craft.unit(np.array([*(-w*(sec(1.)-sec(0.))), 1.])); e3 = np.array([*e, 0.])
+        for s in np.arange(math.ceil((S.min()+.05)*12/k), (S.max()-.05)*12/k)*k/12:
+            x = [D[j]+(D[(j+1) % len(f)]-D[j])*(s-S[j])/(S[(j+1) % len(f)]-S[j]) for j in range(len(f)) if (S[j]-s)*(S[(j+1) % len(f)]-s) <= 0 and abs(S[j]-S[(j+1) % len(f)]) > 1e-6]
+            if len(x) < 2 or max(x)-min(x) < .3: continue
+            d0, d1 = min(x)-(.05 if min(x) < .02 else 0), max(x)-.04; P = lambda d, y, h: np.array([*(a+e*(s+y)+w*d), z+sec(d)])+nn*h; r_ = .056*g.uniform(.92, 1.08); h = .070; u = (s/k+(.5+int(g.integers(12)))/12) % 1; c = col*g.uniform(.86, 1.10)
+            for y in (-1, 1): Q = [P(d0, y*r_, -.01), P(d0, 0, h), P(d1, 0, h), P(d1, y*r_, -.01)]; uv = [(u+y*.022, d0*sl/k), (u, d0*sl/k), (u, d1*sl/k), (u+y*.022, d1*sl/k)]; N = [craft.unit(nn*.5+e3*y), nn, nn, craft.unit(nn*.5+e3*y)]; o_ = slice(None) if np.cross(Q[1]-Q[0], Q[3]-Q[0])@nn > 0 else slice(None, None, -1); m.quad(mat, *Q[o_], uv[o_], [c*.8, c*1.08, c*1.08, c*.8][o_], N[o_])
+            if d0 < 0: m.tris(mat, np.array([[P(d0, -r_, -.01), P(d0, r_, -.01), P(d0, 0, h)]]), np.array([[(u-.02, .1), (u+.02, .1), (u, .13)]]), .22)
+
+
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
     if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
     sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='spar' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
+        rolls(m, q, z, sec, over, col=col)
         for a, b in ridges(q, (), over, sec, z):
-            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
+            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .24, .9, ends=True)
         c = q.mean(0); m.lathe('ashlar', (*c, top-.12), [(.30, 0), (.22, .22), (.12, .30), (.24, .46), (.24, .62), (.02, .84)], 6, .85)
     return top
 

@@ -1,67 +1,67 @@
 {
  "ARGFtmBoatShed": {
-  "full": 3797,
-  "far": 842,
+  "full": 4771,
+  "far": 900,
   "shapes": 3
  },
  "ARGFtmCliffCragN": {
-  "full": 1555,
-  "far": 310,
+  "full": 1305,
+  "far": 260,
   "shapes": 1
  },
  "ARGFtmCliffCragNW": {
-  "full": 1718,
-  "far": 343,
+  "full": 1400,
+  "far": 280,
   "shapes": 1
  },
  "ARGFtmCliffCragS": {
-  "full": 1723,
-  "far": 343,
+  "full": 1403,
+  "far": 280,
   "shapes": 1
  },
  "ARGFtmCliffCragSW": {
-  "full": 1917,
-  "far": 383,
+  "full": 1412,
+  "far": 281,
   "shapes": 1
  },
  "ARGFtmCliffCutN": {
-  "full": 1032,
-  "far": 205,
+  "full": 1123,
+  "far": 224,
   "shapes": 1
  },
  "ARGFtmCliffCutS": {
-  "full": 941,
-  "far": 186,
+  "full": 1035,
+  "far": 206,
   "shapes": 1
  },
  "ARGFtmCliffRiver": {
-  "full": 1424,
-  "far": 284,
+  "full": 1120,
+  "far": 223,
   "shapes": 1
  },
  "ARGFtmCliffShoreN": {
-  "full": 939,
-  "far": 186,
+  "full": 762,
+  "far": 151,
   "shapes": 1
  },
  "ARGFtmCliffShoreS": {
-  "full": 1663,
-  "far": 329,
+  "full": 1270,
+  "far": 253,
   "shapes": 1
  },
  "ARGFtmCliffSouth": {
-  "full": 1416,
-  "far": 283,
+  "full": 1087,
+  "far": 216,
   "shapes": 1
  },
  "ARGFtmCliffToll": {
-  "full": 1467,
-  "far": 293,
+  "full": 1292,
+  "far": 258,
   "shapes": 1
  },
  "ARGFtmCliffTollS": {
-  "full": 1518,
-  "far": 303,
+  "full": 1250,
+  "far": 248,
   "shapes": 1
  },
  "ARGFtmCourt": {
@@ -70,63 +70,68 @@
   "shapes": 1
  },
  "ARGFtmCourtWorks": {
-  "full": 3331,
-  "far": 179,
+  "full": 3733,
+  "far": 203,
   "shapes": 5
  },
+ "ARGFtmCoveredWay": {
+  "full": 4681,
+  "far": 370,
+  "shapes": 1
+ },
  "ARGFtmDavit": {
-  "full": 3308,
+  "full": 3297,
   "far": 44,
   "shapes": 2
  },
  "ARGFtmGateEast": {
-  "full": 2376,
-  "far": 286,
+  "full": 3199,
+  "far": 634,
   "shapes": 5
  },
  "ARGFtmGateWest": {
-  "full": 2479,
+  "full": 3072,
   "far": 266,
   "shapes": 5
  },
  "ARGFtmHouse_MothArms_0": {
-  "full": 574,
-  "far": 90,
+  "full": 1269,
+  "far": 354,
   "shapes": 4
  },
  "ARGFtmHouse_MothArms_1": {
-  "full": 1048,
-  "far": 134,
+  "full": 1743,
+  "far": 398,
   "shapes": 5
  },
  "ARGFtmHouse_MothBarracks_0": {
-  "full": 1139,
-  "far": 142,
+  "full": 1921,
+  "far": 470,
   "shapes": 5
  },
  "ARGFtmHouse_MothBarracks_1": {
-  "full": 622,
-  "far": 98,
+  "full": 1405,
+  "far": 426,
   "shapes": 4
  },
  "ARGFtmHouse_MothBond_0": {
-  "full": 809,
-  "far": 122,
+  "full": 1583,
+  "far": 450,
   "shapes": 5
  },
  "ARGFtmHouse_MothBond_1": {
-  "full": 683,
-  "far": 98,
+  "full": 1465,
+  "far": 426,
   "shapes": 4
  },
  "ARGFtmHouse_MothCaptain_0": {
-  "full": 623,
-  "far": 90,
+  "full": 1325,
+  "far": 354,
   "shapes": 4
  },
  "ARGFtmHouse_MothCaptain_1": {
-  "full": 758,
-  "far": 114,
+  "full": 1448,
+  "far": 378,
   "shapes": 4
  },
  "ARGFtmJetty": {
@@ -135,117 +140,107 @@
   "shapes": 1
  },
  "ARGFtmMusterRoof": {
-  "full": 2746,
-  "far": 516,
+  "full": 3232,
+  "far": 580,
   "shapes": 2
  },
  "ARGFtmOutworksEast": {
-  "full": 1711,
+  "full": 1694,
   "far": 24,
   "shapes": 1
  },
  "ARGFtmOutworksWest": {
-  "full": 1000,
+  "full": 1005,
   "far": 32,
   "shapes": 1
  },
  "ARGFtmPorches": {
-  "full": 1084,
-  "far": 96,
+  "full": 1227,
+  "far": 156,
   "shapes": 1
  },
  "ARGFtmQuay": {
-  "full": 2908,
-  "far": 1102,
+  "full": 3074,
+  "far": 1118,
   "shapes": 5
  },
- "ARGFtmReedWay": {
-  "full": 4054,
-  "far": 384,
-  "shapes": 1
- },
  "ARGFtmRiverGate": {
-  "full": 1567,
-  "far": 182,
+  "full": 2088,
+  "far": 294,
   "shapes": 4
  },
  "ARGFtmRoadWest": {
-  "full": 143,
-  "far": 143,
+  "full": 690,
+  "far": 210,
   "shapes": 1
  },
  "ARGFtmRootsNorth": {
-  "full": 5736,
-  "far": 79,
+  "full": 4773,
+  "far": 39,
   "shapes": 1
  },
  "ARGFtmRootsSouth": {
-  "full": 4932,
+  "full": 4939,
   "far": 8,
   "shapes": 1
  },
- "ARGFtmRootsTower": {
-  "full": 4814,
-  "far": 26,
-  "shapes": 1
- },
  "ARGFtmRootsWest": {
-  "full": 4626,
+  "full": 4623,
   "far": 55,
   "shapes": 1
  },
  "ARGFtmToll": {
-  "full": 1988,
-  "far": 446,
+  "full": 3487,
+  "far": 618,
   "shapes": 4
  },
  "ARGFtmTowerBroken": {
-  "full": 927,
+  "full": 931,
   "far": 244,
   "shapes": 3
  },
  "ARGFtmTowerHive": {
-  "full": 5883,
+  "full": 5899,
   "far": 1654,
   "shapes": 2
  },
  "ARGFtmTowerLegion": {
-  "full": 1935,
-  "far": 214,
+  "full": 2651,
+  "far": 502,
   "shapes": 4
  },
  "ARGFtmTowerSignal": {
-  "full": 1336,
+  "full": 1978,
   "far": 122,
   "shapes": 4
  },
  "ARGFtmTowerWatch": {
-  "full": 2596,
-  "far": 290,
+  "full": 3300,
+  "far": 578,
   "shapes": 4
  },
  "ARGFtmWalkWorks": {
-  "full": 3256,
-  "far": 417,
+  "full": 5318,
+  "far": 477,
   "shapes": 4
  },
  "ARGFtmWallE": {
-  "full": 1442,
+  "full": 2058,
   "far": 164,
   "shapes": 4
  },
  "ARGFtmWallN": {
-  "full": 1675,
+  "full": 2075,
   "far": 252,
   "shapes": 5
  },
  "ARGFtmWallS": {
-  "full": 1641,
+  "full": 2096,
   "far": 338,
   "shapes": 5
  },
  "ARGFtmWallW": {
-  "full": 1545,
+  "full": 1909,
   "far": 136,
   "shapes": 4
  }

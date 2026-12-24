@@ -11,7 +11,14 @@
     "fills": "fish-basket-1-spot"
    },
    "user": "the watch",
-   "why": "the night's catch"
+   "why": "the night's catch",
+   "pose": [
+    3.04,
+    -9.61,
+    -0.02,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
   },
   {
    "id": "net-basket-1",
@@ -21,7 +28,14 @@
     "fills": "net-basket-1-spot"
    },
    "user": "the watch",
-   "why": "lines and hooks"
+   "why": "lines and hooks",
+   "pose": [
+    -7.36,
+    -8.21,
+    -0.02,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
   },
   {
    "id": "stool-1",
@@ -31,7 +45,14 @@
     "fills": "stool-1-spot"
    },
    "user": "the boat hand",
-   "why": "where the boat hand mends nets"
+   "why": "where the boat hand mends nets",
+   "pose": [
+    1.44,
+    -3.61,
+    -0.02,
+    5.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "store-barrel-1",
@@ -44,7 +65,14 @@
    "why": "water and hard bread for the boat",
    "owner": "the watch",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    3.04,
+    10.09,
+    -0.02,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
   },
   {
    "id": "craterope-1-goods",
@@ -64,5 +92,6 @@
    "at": "zone:A",
    "why": "the watch runs to its boat"
   }
- ]
+ ],
+ "narrow": []
 }

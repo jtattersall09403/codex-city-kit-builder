@@ -2,7 +2,7 @@
 import math
 import numpy as np
 import shapely as sh
-import plan
+import plan, carpentry
 from kit import *
 from masons import *
 from fittings import *
@@ -46,8 +46,9 @@ def one(l, r):
         if mat == 'bond' and not party and not back: quoins(m, f, (0, 1), max(0, h(b)), min(low, f.H), r)
         elif not back and not party: quoins(m, f, (0,) if (k+1) % 4 else (1,), max(0, h(b)), min(low, f.H), r)
     over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over+.04); sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
+    rolls(m, Q, e, sec, over, col=.95)
     for a, c in ridges(Q, (), over, sec, e):
-        if math.dist(a, c) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(c, (0, 0, .05)), .3, .2, .9)
+        if math.dist(a, c) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(c, (0, 0, .05)), .3, .24, .9, ends=True)
     c = q.mean(0); m.solid((*c, (b+e)/2), (abs(np.ptp(q[:, 0])), abs(np.ptp(q[:, 1])), e-b)); return m, door
 
 
@@ -63,7 +64,7 @@ def coat(m, f, holes, h0, h1, tn):
 
 
 def window(m, f, s, y, lit, shut, bars, hs, w=.85, t=1.35):
-    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille' if lit or bars else 'dark'], uv)); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
+    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille' if lit or bars else 'win_lattice'], uv)); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
     if bars: [m.beam('metal', f.at(x, y, -.06), f.at(x, y+t-.05-.3*abs(x-s)/w, -.06), .035, .035, .6) for x in np.linspace(s-w/2+.12, s+w/2-.12, 4)]
     if shut: tilt(m, f, s, y, w+.12, t-.02)
 
@@ -78,9 +79,10 @@ def porch(m, l, s0, s1, d=2.0, seed=0, thatch=True):
     trunk(m, P(s0-.3, d, lo), P(s1+.3, d, lo), .075, .065, .85); g = np.random.default_rng(seed); K = 3; X = np.linspace(s0-.4, s1+.4, max(2, round((s1-s0+.8)/.6))+1); va, vb = REED.v('thatch', .02), REED.v('thatch', .98); slope = (hi-lo)/d; E = np.linspace(d+.45, 0, K+1)
     nn = np.array([*(n*slope), 1.]); nn /= np.linalg.norm(nn)
     for i in range(K):
-        for x0, x1 in zip(X, X[1:]):
-            dr = g.uniform(0, .12, 2); y = lambda e: hi-e*slope+.12; f = g.uniform(0, 1); t = g.uniform(.84, 1.08); L = (E[i]-E[i+1])*.6; Q = [P(x0, E[i]+dr[0], y(E[i]+dr[0]))+nn*.13, P(x1, E[i]+dr[1], y(E[i]+dr[1]))+nn*.13, P(x1, E[i+1], y(E[i+1])), P(x0, E[i+1], y(E[i+1]))]; B = [Q[0]-nn*.15, Q[1]-nn*.15]; uv = [(f, va), (f, vb), (f+L, vb), (f+L, va)]; fl = np.cross(Q[1]-Q[0], Q[3]-Q[0])[2] > 0; o = slice(None) if fl else slice(None, None, -1)
-            m.quad('reed', *Q[o], uv[o], [t, t, t*.62, t*.62][o]); lip = [B[0], B[1], Q[1], Q[0]]; m.quad('reed', *lip[o], [(f, va), (f, vb), (f+.05, vb), (f+.05, va)][o], t*.6)
+        Dr = g.uniform(0, .12, len(X))
+        for j_, (x0, x1) in enumerate(zip(X, X[1:])):
+            dr = Dr[j_:j_+2]; y = lambda e: hi-e*slope+.12; f = g.uniform(0, 1); t = g.uniform(.84, 1.08); L = (E[i]-E[i+1])*.6; Q = [P(x0, E[i]+dr[0], y(E[i]+dr[0]))+nn*.13, P(x1, E[i]+dr[1], y(E[i]+dr[1]))+nn*.13, P(x1, E[i+1], y(E[i+1])), P(x0, E[i+1], y(E[i+1]))]; B = [Q[0]-nn*.15, Q[1]-nn*.15]; uv = [(f, va), (f, vb), (f+L, vb), (f+L, va)]; fl = np.cross(Q[1]-Q[0], Q[3]-Q[0])[2] > 0; o = slice(None) if fl else slice(None, None, -1)
+            m.quad('reed', *Q[o], uv[o], [t, t, t*.62, t*.62][o]); lip = [B[0], B[1], Q[1], Q[0]]; m.quad('reed', *lip[o], [(f, va), (f, vb), (f+.05, vb), (f+.05, va)][o], t*.45); carpentry.fringe(m, Q[0], Q[1], Q[0]-Q[3]-[0, 0, .2], .40, nn, t, g)
     Q = [P(s0-.4, d+.45, lo-.1), P(s1+.4, d+.45, lo-.1), P(s1+.4, 0, hi+.06), P(s0-.4, 0, hi+.06)]; fl = np.cross(Q[1]-Q[0], Q[3]-Q[0])[2] < 0; W = (s1-s0+.8)/2; a_, b_ = REED.v('reed', .03), REED.v('reed', .97); M = max(1, round(W/1.1))
     for j in range(M): t0, t1 = j/M, (j+1)/M; q_ = [Q[0]+(Q[1]-Q[0])*t0, Q[0]+(Q[1]-Q[0])*t1, Q[3]+(Q[2]-Q[3])*t1, Q[3]+(Q[2]-Q[3])*t0]; uv = [(0, a_), (0, b_), (d/2, b_), (d/2, a_)]; m.quad('reed', *(q_ if fl else q_[::-1]), uv if fl else uv[::-1], .46)
     return P

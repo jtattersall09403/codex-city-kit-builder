@@ -116,6 +116,19 @@
   "light": true
  },
  {
+  "id": "thornmoth-ab10f72bf4113d",
+  "kind": "forge",
+  "at": [
+   196088.6,
+   167080.2,
+   783.3
+  ],
+  "width": 0.62,
+  "fixture": "ARGFtmCourtWorks",
+  "belongs": "fort",
+  "light": true
+ },
+ {
   "id": "thornmoth-2aa0e290d724f8",
   "kind": "lantern",
   "at": [
@@ -125,7 +138,8 @@
   ],
   "fixture": "ARGFtmWallLampBox",
   "belongs": "MothCaptain.0",
-  "light": true
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
  },
  {
   "id": "thornmoth-d402fe667e631a",

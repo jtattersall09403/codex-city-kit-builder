@@ -10,7 +10,7 @@ import bluff, hill
 
 G = lambda x, y: float(hill.height(x, y))
 STAKES = [((-213.6, -50.6), (-207.4, -57.0), 1), ((-204.6, -52.6), (-199.4, -56.8), 1), ((-203.0, -42.6), (-198.6, -39.0), -1), ((-277.6, -27.2), (-274.6, -20.4), 1), ((-275.6, -47.4), (-272.6, -53.4), -1), ((-249.6, 7.6), (-243.6, 7.9), 1)]          # from, to, which side the points lean
-STUBS = [((-216.8, -52.4), (-211.4, -54.8), (1.75, 1.3, 1.45, .8, .35)), ((-202.4, -48.6), (-198.2, -47.0), (.5, .95, .6, .3)), ((-277.4, -29.6), (-280.6, -25.0), (1.5, 1.7, .9, .4))]
+STUBS = [((-216.8, -52.4), (-211.4, -54.8), (1.75, 1.3, 1.45, .8, .35)), ((-202.4, -48.6), (-198.2, -47.0), (.5, .95, .6, .3)), ((-277.4, -29.6), (-280.6, -25.0), (.5, .95, .45, .2))]
 
 
 def stakes(m, a, b, out, r):
@@ -47,10 +47,10 @@ def verge(p, line, seed, gap=1.5):
     r = np.random.default_rng(seed); l = LineString(line); k = 0
     for s in np.arange(1., l.length-1, gap):
         for g in (-1, 1):
-            if r.random() < .38: continue
-            q = np.array(l.interpolate(s+r.uniform(-.5, .5)).coords[0]); t = np.array(l.interpolate(min(s+.6, l.length)).coords[0])-np.array(l.interpolate(max(s-.6, 0)).coords[0]); t /= np.hypot(*t); q = q+np.array([-t[1], t[0]])*g*r.uniform(2.0, 2.75)
+            if r.random() < .5: continue
+            q = np.array(l.interpolate(s+r.uniform(-.5, .5)).coords[0]); t = np.array(l.interpolate(min(s+.6, l.length)).coords[0])-np.array(l.interpolate(max(s-.6, 0)).coords[0]); t /= np.hypot(*t); q = q+np.array([-t[1], t[0]])*g*r.uniform(1.8, 2.5)
             if sh.box(X0-3, Y0-1, X1+4.5, Y1+1).contains(Point(q)) or Point(q).distance(sh.box(-224, -41, -214, -29)) < .5: continue
-            z = float(r.uniform(.22, .46)); p.put('Fallen'+('Boulder', 'Heap', 'Slab')[int(r.integers(3))], (*q, G(*q)-.10*z), float(r.uniform(0, 6.3)), round(z, 2), 'bluff'); k += 1
+            z = float(r.uniform(.22, .46)); p.put('Fallen'+('Boulder', 'Heap', 'Slab')[int(r.integers(3))], (*q, G(*q)-.30*z), float(r.uniform(0, 6.3)), round(z, 2), 'bluff'); k += 1
     return k
 
 

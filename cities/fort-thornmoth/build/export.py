@@ -15,7 +15,7 @@ from lite.mesh import Mesh
 PRE = 'ARGFtm'; U = 70.; CELL = 4096; OUT = SITE/'draft'; FOLDER = 'Argonia\\Thornmoth'; DATA = WORK/'Data'
 ANCHOR = np.array(json.loads((THORN/'terrain/trial.json').read_text())['anchor_units'])
 SOLID = dict(wood='wood', spar='wood', metal='metal', reed='cloth', wares='wood', leaf='cloth'); NO = ('leaf', 'land')
-LOOKS = {k: dict(sheet=k, gloss=float(v[2]), spec=float(v[3]), env=v[4] if len(v) > 4 else None, cutout=k in CUTOUT, two=k in CUTOUT, glow=0., solid=SOLID.get(k, 'stone'), tint=(1., 1., 1.)) for k, v in SKINS.items() if k not in NOTSHEETS}
+LOOKS = {k: dict(sheet=k, gloss=float(v[2]), spec=float(v[3]), env=v[4] if len(v) > 4 else None, cutout=k in CUTOUT, two=k in TWO, glow=0., solid=SOLID.get(k, 'stone'), tint=(1., 1., 1.)) for k, v in SKINS.items() if k not in NOTSHEETS}
 LOOKS.update({k: {**LOOKS['openings'], 'glow': 1.} for k in skins.GLASS})
 
 world = lambda p: [round(float(v*U+(ANCHOR[i] if i < 2 else 0)), 2) for i, v in enumerate(p)]
@@ -49,7 +49,8 @@ def eyes():
 
 def one_sided(p):
     """Every surface faces whoever can see it; what nobody can see is left out."""
-    t = time.time(); T = faces.world(p.pieces, p.refs, NO)[0]; E = faces.outside(T, eyes()); a = faces.repair(p.pieces, p.refs, E, NO); b = faces.mend(p.pieces, p.refs, E, NO); n = sum(p.pieces[r[0]].count for r in p.refs); g = unseen.drop(p.pieces, p.refs, hill.height, skip=('leaf',)); print('faces turned', a, b, 'left out', n-sum(p.pieces[r[0]].count for r in p.refs), round(time.time()-t, 1), 's'); return E
+    ground = mesh.Mesh(); ground.parts['earth'] = [tuple(v) for v in hill.landmesh().parts['land']]; own = p.refs; p.pieces['_Earth'] = ground; p.refs = own+[('_Earth', (0, 0, 0), 0., 1., 'fort')]          # the hill hides the backs of its rocks
+    t = time.time(); T = faces.world(p.pieces, p.refs, NO)[0]; E = faces.outside(T, eyes()); a = faces.repair(p.pieces, p.refs, E, NO); b = faces.mend(p.pieces, p.refs, E, NO); p.refs = own; del p.pieces['_Earth']; n = sum(p.pieces[r[0]].count for r in p.refs); g = unseen.drop(p.pieces, p.refs, hill.height, skip=('leaf',)); print('faces turned', a, b, 'left out', n-sum(p.pieces[r[0]].count for r in p.refs), round(time.time()-t, 1), 's'); return E
 
 
 ENTRY = {'MothCaptain.gate.door': ('MothCaptain', 'MothCaptain.gate')}

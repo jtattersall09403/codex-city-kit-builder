@@ -54,7 +54,18 @@ def reed(o):
     dc, dh = daubed(); a, b = (round(v*n) for v in fibre.rows()['cane']); q = dc.shape[0]; k = round(q*(fibre.ROWS['cane'])/3.); y0 = round(q*.36); from PIL import Image
     def fit(z, w): return np.asarray(Image.fromarray(z.astype('f4')).resize((w, b-a), 3), 'f4')
     t = np.stack([fit(dc[y0:y0+k, :, i], n) for i in range(3)], -1); f = fit(dh[y0:y0+k], n); f = f-f.mean()          # 3 m of wall squeezed to 2: bricks of .20, the marsh's own small brick
-    c = np.array(c); h = np.array(h); s = np.array(np.broadcast_to(s, h.shape)); c[a:b] = np.clip(t*c.mean()/t.mean()*.98, 0, 1); h[a:b] = f*.8; s[a:b] = .06; keep(o, 'reed', c, h, .8*s, m, (.265, .212, .118), 1.)
+    c = np.array(c); h = np.array(h); s = np.array(np.broadcast_to(s, h.shape)); c[a:b] = np.clip(t*c.mean()/t.mean()*.98, 0, 1); h[a:b] = f*.8; s[a:b] = .06
+    a, b = (round(v*n) for v in fibre.rows()['thatch']); c[a:b] = c[a:b]*.74+c[a:b].mean((0, 1))*.26; k0 = a+round((b-a)*.60); g = np.random.default_rng(271); al = np.ones((n, n), 'f4'); y = k0          # softer hollows between the stems, and then the last two fifths cut out: five tufts of ends, every stem its own length
+    clump = np.convolve(g.normal(size=b-k0+64), np.hanning(33)/16.5, 'same')[:b-k0]; x = np.arange(n)
+    for t in range(5):
+        x0 = t*n//5; y = k0; cl = np.roll(clump, 97*t)
+        while y < b:
+            w = int(g.integers(3, 9)); L = n*.170*float(np.clip(.60+.55*cl[min(y-k0, b-k0-1)]+g.uniform(-.34, .26), .16, 1.)); sl = g.uniform(-.05, .05)
+            for j in range(w):
+                if y+j < b: e = abs(j-(w-1)/2)/w; al[y+j, x0:x0+n//5] = (x[:n//5] < L*(1-.55*e*e*4*.35)); c[y+j, x0:x0+n//5] *= (.80+.42*np.clip(x[:n//5]/(n*.12), 0, 1))[:, None]*g.uniform(.94, 1.06)
+            y += w
+            if g.random() < .30: al[y:min(y+int(g.integers(1, 4)), b), x0+int(n*.012):x0+n//5] = 0; y += 2
+    keep(o, 'reed', c, h, .8*s, m, (.265, .212, .118), 1., alpha=al)
 
 
 def spar(o):

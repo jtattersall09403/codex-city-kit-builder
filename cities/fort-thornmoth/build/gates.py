@@ -137,7 +137,13 @@ def apron(side, m, reach=5.5):
 
 def road(line, seed, w=1.55):
     """The cart way as it lies in the earth: old setts sunk in mud, two ruts, broken edges. It never makes a step."""
-    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/2.2)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.62, -.30, .30, .62, 1]); W = w*r.uniform(.8, 1.22, (N+1, 2)); E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))]); H_ = hill.height(E[..., 0], E[..., 1])+np.array([-.10, .035, .05, .05, .035, -.10]); k = np.ones((N+1, 6, 1))*np.array([.62, .72, 1.05, 1.05, .72, .62])[None, :, None]*np.array([1.1, .93, .68]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True); return m
+    m = Mesh(); L = sh.LineString(line); r = np.random.default_rng(seed); N = max(3, round(L.length/1.3)); D = np.linspace(0, L.length, N+1); C_ = np.array([L.interpolate(d).coords[0] for d in D]); t = np.gradient(C_, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.column_stack((-t[:, 1], t[:, 0])); X = np.array([-1, -.62, -.30, .30, .62, 1]); W = w*r.uniform(.84, 1.14, (N+1, 2)); E = np.array([[c+q*x*(W[i, 0] if x < 0 else W[i, 1]) for x in X] for i, (c, q) in enumerate(zip(C_, v))]); H_ = hill.height(E[..., 0], E[..., 1])+np.array([-.10, .035, .05, .05, .035, -.10]); k = np.ones((N+1, 6, 1))*np.array([.62, .72, 1.05, 1.05, .72, .62])[None, :, None]*np.array([1.1, .93, .68]); m.grid('court', np.dstack([E, H_]), E/4, k, True, True)
+    for g in (0, 5):          # the stones that held its edge: sunk, tipped, some gone into the grass
+        for i in range(N):
+            for _ in range(2):
+                if r.random() < .24: continue
+                f = (_+r.uniform(.25, .75))/2; q = E[i, g]*(1-f)+E[i+1, g]*f; e = E[i+1, g]-E[i, g]; q = q+np.array([-e[1], e[0]])/np.hypot(*e)*(r.uniform(-.16, .10))*(1 if g else -1); l, b, h = r.uniform(.30, .62), r.uniform(.20, .36), r.uniform(.16, .24); m.box('ashlar', (*q, float(hill.height(*q))-h+r.uniform(.03, .09)), (l, b, h), math.atan2(e[1], e[0])+r.normal(0, .16), np.array([1.0, .95, .74])*r.uniform(.62, .98), r.uniform(.80, .93), 'b')
+    return m
 
 
 def build():

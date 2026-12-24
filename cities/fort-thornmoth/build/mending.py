@@ -97,16 +97,18 @@ def tunnel(m, C_, half, spring, rise, seed=0, step=1.15, mats=((0, 1),), mouth=(
         for a in (0, math.pi): q = at(i, a); trunk(m, (q[0], q[1], P[i][2]-.25), q+[0, 0, .12], .085, .075, .88, 6); bind(m, q-[0, 0, .1], (0, 0, 1), .21, 4, .02)
         tube(m, [at(i, t) for t in np.linspace(0, math.pi, 9)], .062, 'spar', 'beam0', 5, .8)
     for a in (0, math.pi, math.pi*.28, math.pi*.72): tube(m, [at(i, a, -.02) for i in range(n+1)], .05, 'spar', 'beam1', 4, .8)
+    JX = g.uniform(-.05, .05, (2, 4, 2*n+1)); JX[..., ::2] = 0; JD = g.uniform(-.045, .035, (2, 4, 2*n+1)); from carpentry import fringe
     for i in range(n):
         for side in (0, 1):
             A = [t if side == 0 else math.pi-t for t in G_]
             for c in range(4):
                 for h in (0, 1):
-                    x0, x1 = i+h*.5+(g.uniform(-.05, .05) if h else 0), i+(h+1)*.5+(g.uniform(-.05, .05) if not h else 0); x0, x1 = (x0 if i or h else -.32), (x1 if i < n-1 or not h else n+.32); k = g.uniform(.80, 1.12); f = g.uniform(0, 1); th = .19 if c == 0 else .165; d = g.uniform(-.045, .035, 3); xm = (x0+x1)/2
+                    J = 2*i+h; x0, x1 = i+h*.5+JX[side, c, J], i+(h+1)*.5+JX[side, c, J+1]; x0, x1 = (x0 if i or h else -.32), (x1 if i < n-1 or not h else n+.32); k = g.uniform(.80, 1.12); f = g.uniform(0, 1); th = .19 if c == 0 else .165; d = [JD[side, c, J], g.uniform(-.045, .035), JD[side, c, J+1]]; xm = (x0+x1)/2
                     e = lambda x, t, w: lerp(min(max(x, 0), n), t, w)+np.append(T[0 if x < 0 else -1], (P[1][2]-P[0][2] if x < 0 else P[-1][2]-P[-2][2])/max(np.hypot(*(P[1]-P[0])[:2]), .1))*step*(x-min(max(x, 0), n))
                     lo = [e(x0, A[c]+(-1 if side == 0 else 1)*(.03-d[0]), th), e(xm, A[c]+(-1 if side == 0 else 1)*(.05-d[1]), th+.05), e(x1, A[c]+(-1 if side == 0 else 1)*(.03-d[2]), th)]; hi = [e(x, A[c+1], .055 if c < 3 else .15) for x in (x0, xm, x1)]; La = np.linalg.norm(hi[0]-lo[0])/2; vm = (TH[0]+TH[1])/2; tm = (A[c]+A[c+1])/2; o = V3(*(N[i]*math.cos(tm)), math.sin(tm)); c0, c1 = np.full(3, k), np.full(3, k*(.58 if c < 3 else .95)); flip = side == 0
                     for j, (va, vb) in enumerate(((TH[0], vm), (vm, TH[1]))):
                         _q(m, 'reed', [lo[j], lo[j+1], hi[j+1], hi[j]], [(f, va), (f, vb), (f+La, vb), (f+La, va)], [c0, c0, c1, c1], [o]*4); u = [e(x, A[c], -.01) for x in (x0, xm, x1)]; w = o*.4+V3(0, 0, -.9); _q(m, 'reed', [u[j], u[j+1], lo[j+1], lo[j]], [(f, va), (f, vb), (f+.06, vb), (f+.06, va)], [np.full(3, k*.3)]*2+[c0*.8]*2, [w]*4)
+                        nf = V3(*(N[i]*math.cos(A[c])), math.sin(A[c])+.12); fringe(m, lo[j], lo[j+1], (lo[j]+lo[j+1]-hi[j]-hi[j+1])/2-V3(0, 0, .12), .38, nf, k*.98, g)
                     if h == 0: a, b = lerp(i, A[c], -.015), lerp(i+1, A[c], -.015); r0, r1 = REED.v('reed', .03), REED.v('reed', .97); q = [b, a, lerp(i, A[c+1], -.015), lerp(i+1, A[c+1], -.015)]; _q(m, 'reed', q, [(0, r0), (0, r1), (La, r1), (La, r0)], .5, [-o]*4)
     tube(m, [e_ for e_ in [at(i, math.pi/2, .20) for i in range(n+1)]], .17, row='thatch', n=6, col=1.0); [bind(m, at(i, math.pi/2, .20), P[min(i+1, n)]-P[max(i-1, 0)], .37, 4, .022) for i in range(0, n+1, 2)]
     for k, i, g_ in ((0, 0, -1), (1, n, 1)):
@@ -141,16 +143,16 @@ def well():
     """The Legion's cistern under the keepers' hood: eight dressed stones worn by rope, a woven cap on three bent poles, a pail on its cord."""
     m = Mesh(); x, y = WELL; A = np.arange(9)*math.tau/8+.2; g = np.random.default_rng(5); R0, R1, H = 1.15, .82, .82; V = lambda r, a, z: V3(x+r*math.cos(a), y+r*math.sin(a), Z+z)
     for i in range(8):
-        a, b = A[i], A[i+1]; h = H+g.uniform(-.03, .02); c = g.uniform(.82, 1.02); m.quad('bond', V(R0, a, -.1), V(R0, b, -.1), V(R0-.05, b, h-.16), V(R0-.05, a, h-.16), None, weather(Z, None)(np.array([V(R0, a, 0), V(R0, b, 0), V(R0, b, h), V(R0, a, h)]))); e = R0+.06; q = [V(e, a, h), V(e, b, h), V(R1, b, h-.03), V(R1, a, h-.03)]; m.quad('ashlar', *q, None, c); m.quad('ashlar', V(e, a, h-.17), V(e, b, h-.17), V(e, b, h), V(e, a, h), None, c*.95); m.quad('ashlar', V(R1, b, -1.2), V(R1, a, -1.2), V(R1, a, h-.03), V(R1, b, h-.03), None, [.2, .2, .8, .8]); m.quad('ashlar', V(R0-.05, a, h-.17), V(R0-.05, b, h-.17), V(e, b, h-.17), V(e, a, h-.17), None, .4); m.quad('ashlar', V(1.75, a, .03), V(1.75, b, .03), V(R0, b, .05), V(R0, a, .05), None, c*[.8, .84, .68][0]); m.solid(V((R0+R1)/2, (a+b)/2, H/2), (.34, .86, H), (a+b)/2)
+        a, b = A[i], A[i+1]; h = H+g.uniform(-.03, .02); c = g.uniform(.82, 1.02); m.quad('bond', V(R0, a, -.1), V(R0, b, -.1), V(R0-.05, b, h-.16), V(R0-.05, a, h-.16), None, weather(Z, None)(np.array([V(R0, a, 0), V(R0, b, 0), V(R0, b, h), V(R0, a, h)]))); e = R0+.06; q = [V(e, a, h), V(e, b, h), V(R1, b, h-.03), V(R1, a, h-.03)]; m.quad('ashlar', *q, None, c); m.quad('ashlar', V(e, a, h-.17), V(e, b, h-.17), V(e, b, h), V(e, a, h), None, c*.95); m.quad('ashlar', V(R1, b, -1.2), V(R1, a, -1.2), V(R1, a, h-.03), V(R1, b, h-.03), None, [.2, .2, .8, .8]); m.quad('ashlar', V(R0-.05, a, h-.17), V(R0-.05, b, h-.17), V(e, b, h-.17), V(e, a, h-.17), None, .4); m.quad('ashlar', V(1.75, a, .012), V(1.75, b, .012), V(R0, b, .05), V(R0, a, .05), None, c*[.8, .84, .68][0]); m.solid(V((R0+R1)/2, (a+b)/2, H/2), (.34, .86, H), (a+b)/2)
     m.poly('ashlar', [V(R1, a, -.55) for a in A[:-1]], None, (.10, .14, .11))
     P = [.35+i*math.tau/3 for i in range(3)]
     for a in P: tube(m, [V(1.42, a, -.2), V(1.40, a, 1.2), V(1.22, a, 2.3), V(.55, a, 3.35), V(-.10, a, 3.95)], [.085, .08, .07, .06, .04], 'spar', 'beam0', 6, .9); m.solid(V(1.4, a, 1.), (.24, .24, 2.1), a)
     prof = [(1.95, 1.95), (1.72, 2.45), (1.30, 2.98), (.78, 3.42), (.16, 3.80)]
     for c, ((r0, h0), (r1, h1)) in enumerate(zip(prof, prof[1:])):
-        n = max(6, round(math.tau*r0/.62)); B = (np.arange(n+1)+.4*c)*math.tau/n; o_ = V3(h1-h0, 0, r0-r1); o_ /= np.linalg.norm(o_)
-        for a, b in zip(B, B[1:]):
-            d = g.uniform(0, .10, 2); o = V3(math.cos((a+b)/2)*o_[0], math.sin((a+b)/2)*o_[0], o_[2]); f = g.uniform(0, 1); k = g.uniform(.85, 1.1); lo = [V(r0+.05, a, h0+.13-d[0]), V(r0+.05, b, h0+.13-d[1])]; hi = [V(r1, b, h1+.03), V(r1, a, h1+.03)]; L = np.linalg.norm(hi[1]-lo[0])/2; _q(m, 'reed', [*lo, *hi], [(f, TH[0]), (f, TH[1]), (f+L, TH[1]), (f+L, TH[0])], [np.full(3, k)]*2+[np.full(3, k*.6)]*2, [o]*4); u = [V(r0, a, h0-.04-d[0]*.5), V(r0, b, h0-.04-d[1]*.5)]; _q(m, 'reed', [*u, *lo[::-1]], [(f, TH[0]), (f, TH[1]), (f+.05, TH[1]), (f+.05, TH[0])], [np.full(3, .35)]*2+[np.full(3, .85)]*2, [V3(math.cos(a), math.sin(a), -.5)]*4); q = [V(r0, b, h0-.02), V(r0, a, h0-.02), V(r1, a, h1-.02), V(r1, b, h1-.02)]; _q(m, 'reed', q, [(0, TH[0]), (0, TH[1]), (L, TH[1]), (L, TH[0])], .42, [-o]*4)
-    tube(m, [V(1.62, t, 2.12) for t in np.linspace(0, math.tau, 13)], .05, row='rope', n=4); bind(m, V(0, 0, 3.86), (0, 0, 1), .42, 7, .026); [trunk(m, V(0, 0, 3.7), V(.22, a, 4.55+.12*i), .025, .008, 1., 4, cap=False) for i, a in enumerate(np.arange(5)*1.26)]
+        n = max(8, round(math.tau*r0/.48)); Dn = g.uniform(0, .10, n+1); Dn[-1] = Dn[0]; from carpentry import fringe; B = (np.arange(n+1)+.4*c)*math.tau/n; o_ = V3(h1-h0, 0, r0-r1); o_ /= np.linalg.norm(o_)
+        for j_, (a, b) in enumerate(zip(B, B[1:])):
+            d = Dn[j_:j_+2]; no = lambda t: V3(math.cos(t)*o_[0], math.sin(t)*o_[0], o_[2]); o = V3(math.cos((a+b)/2)*o_[0], math.sin((a+b)/2)*o_[0], o_[2]); f = g.uniform(0, 1); k = g.uniform(.85, 1.1); lo = [V(r0+.05, a, h0+.13-d[0]), V(r0+.05, b, h0+.13-d[1])]; hi = [V(r1, b, h1+.03), V(r1, a, h1+.03)]; L = np.linalg.norm(hi[1]-lo[0])/2; _q(m, 'reed', [*lo, *hi], [(f, TH[0]), (f, TH[1]), (f+L, TH[1]), (f+L, TH[0])], [np.full(3, k)]*2+[np.full(3, k*.6)]*2, [no(a), no(b), no(b), no(a)]); fringe(m, lo[0], lo[1], lo[0]+lo[1]-hi[0]-hi[1]-V3(0, 0, .5), .36, o, k, g); u = [V(r0, a, h0-.04-d[0]*.5), V(r0, b, h0-.04-d[1]*.5)]; _q(m, 'reed', [*u, *lo[::-1]], [(f, TH[0]), (f, TH[1]), (f+.05, TH[1]), (f+.05, TH[0])], [np.full(3, .35)]*2+[np.full(3, .85)]*2, [V3(math.cos(a), math.sin(a), -.5)]*4); q = [V(r0, b, h0-.02), V(r0, a, h0-.02), V(r1, a, h1-.02), V(r1, b, h1-.02)]; _q(m, 'reed', q, [(0, TH[0]), (0, TH[1]), (L, TH[1]), (L, TH[0])], .42, [-o]*4)
+    tube(m, [V(1.62, t, 2.12) for t in np.linspace(0, math.tau, 13)], .05, row='rope', n=4); tube(m, [V(0, 0, 3.62), V(0, 0, 3.86), V(0, 0, 4.0), V(0, 0, 4.22)], [.34, .20, .13, .20], row='thatch', n=9, col=1.); [fringe(m, V(.19, t, 4.18), V(.19, t+.8, 4.18), V(.12, t+.4, 1.)-V(0, 0, 0.6), .34, V(1, t+.4, 0)-V(0, 0, 0), 1., g) for t in np.arange(8)*math.tau/8]; bind(m, V(0, 0, 3.96), (0, 0, 1), .27, 6, .024); [trunk(m, V(0, 0, 3.7), V(.22, a, 4.55+.12*i), .025, .008, 1., 4, cap=False) for i, a in enumerate(np.arange(5)*1.26)]
     craft.rope(m, [V(0, 0, 3.5), V(0, 0, 1.55)], .02, ROPE, sides=3, tail=False); import wares; m.add(wares.pail(1), V(0, 0, 1.15)); return m
 
 
@@ -211,11 +213,13 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
             Q += [Q[-1]+V3(*(-n*.5+u*g.uniform(-.3, .3)), .03), Q[-1]+V3(*(-n*1.1), -.12)]; tube(m, Q, np.linspace(r*.8, .02, len(Q)), 'spar', 'beam1', 5, .95, vary=.14, gen=g)
 
 
-def bole(m, c, z, h, r, seed):
+def bole(m, c, z, h, r, seed, shy=None):
     """The old stem itself, sat on the wall's head: fluted, split in two, broken off short where the storm took it."""
     g = np.random.default_rng(seed); P = [V3(c[0]+g.normal(0, .08), c[1]+g.normal(0, .08), z+h*t) for t in (-.1, .12, .35, .6, .8)]; tube(m, P, [r*1.5, r*1.05, r*.85, r*.8, r*.7], 'spar', 'beam0', 9, [.8, 1., 1.05, 1.05, 1.0], vary=.2, gen=g)
     for i in range(6):
-        a = i*1.05+g.uniform(-.35, .35); l = g.uniform(1.1, 2.1); up = g.uniform(.35, .9); b = P[-1]-[0, 0, g.uniform(0, .5)]; Q = [b]+[b+V3(math.cos(a+.25*t)*l*t, math.sin(a+.25*t)*l*t, up*math.sin(t*2.6)*l*.55)+g.normal(0, .05, 3) for t in (.25, .5, .75, 1.)]; tube(m, Q, [r*k for k in (.42, .32, .22, .13, .03)], 'spar', 'beam1', 5, 1.0, vary=.15, gen=g)
+        a = i*1.05+g.uniform(-.35, .35)
+        if shy is not None and math.cos(a+.15)*shy[0]+math.sin(a+.15)*shy[1] > .25: continue          # no bough grows into a roof
+        l = g.uniform(1.1, 2.1); up = g.uniform(.35, .9); b = P[-1]-[0, 0, g.uniform(0, .5)]; Q = [b]+[b+V3(math.cos(a+.25*t)*l*t, math.sin(a+.25*t)*l*t, up*math.sin(t*2.6)*l*.55)+g.normal(0, .05, 3) for t in (.25, .5, .75, 1.)]; tube(m, Q, [r*k for k in (.42, .32, .22, .13, .03)], 'spar', 'beam1', 5, 1.0, vary=.15, gen=g)
 
 
 HOSTS = [('RootsEast', 1, 25.2, 28.4, 7, 1.5), ('RootsWest', 3, 31.0, 35.0, 8, 2.0), ('RootsNorth', 2, 24.2, 28.6, 9, 1.7), ('RootsSouth', 0, 4.6, 8.2, 10, 1.7)]
@@ -225,8 +229,8 @@ def roots(lie):
     """{piece: mesh}: where the wall would have fallen without it."""
     out = {}
     for k, side, s0, s1, seed, sp in HOSTS:
-        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 10 if k != 'RootsWest' else 9, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.75
-        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50)
+        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 10 if k != 'RootsWest' else 9, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
+        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy=(0, 1.) if k == 'RootsEast' else None)
         from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.35, seed=seed+3)
         out[k] = m
     from crown import AT, HALF

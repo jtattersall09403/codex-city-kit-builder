@@ -83,6 +83,22 @@ def gatesteps(m):
     v = [P(15.6, 1.84, WALK-.2), P(13.1, 1.84, WALK-.2), P(13.1, 1.84, WALK), P(14.75, 1.84, Z+6.4), P(15.6, 1.84, Z+6.4)]; m.poly('ashlar', v, None, .8); m.solid(P(15.2, 1.24, Z+5.8), (.85, 1.2, 1.2), SIDES[1][3])
 
 
+def kept(m, side, s, kind, seed=0):
+    """What a watch hangs behind its battlement: a shield, spears, a coil and a pail, a mat to sit out of the wind on. All flat to the stone: the walk is narrow."""
+    a, u, n, y = SIDES[side]; P = P_(side); d = IN+.12; g = np.random.default_rng(seed); peg = lambda s_, z: m.beam('metal', P(s_, IN-.02, z), P(s_, IN+.13, z+.03), .025, .025, .6)
+    if kind == 'shield':
+        for k, dz in enumerate((0, .02)):
+            c = P(s+k*.82, IN+.07, WALK+.78+dz); R = .33; A = np.arange(14)*math.tau/14; ring = lambda r_, e: [c-np.append(n, 0)*e+np.append(u, 0)*r_*math.cos(t)*-1+np.array([0, 0, r_*math.sin(t)]) for t in A]; row = 'mat' if k else 'reed'
+            O, I = ring(R, .02), ring(R*.86, .055); ok = np.cross(O[1]-O[0], O[2]-O[0])@np.append(-n, 0) > 0; f = 1 if ok else -1; uv = [(.4*math.cos(t), REED.v(row, .5+.45*math.sin(t))) for t in A]; m.poly('reed', I[::f], uv[::f], (.95, .85)[k])
+            for i in range(14): j = (i+1) % 14; q = [O[i], O[j], I[j], I[i]]; m.quad('spar', *(q if ok else q[::-1]), [(i*.07, .02), (i*.07+.07, .02), (i*.07+.07, .04), (i*.07, .04)], .9)
+            m.beam('metal', c-np.append(n, 0)*.05, c-np.append(n, 0)*.13, .13, .13, 1.0, ends=True); peg(s+k*.82, WALK+1.05)
+    if kind == 'spears':
+        for k in range(4): b, t = P(s+k*.13, IN+.34, WALK), P(s+k*.15+.04, IN+.05, WALK+2.0+.06*(k % 2)); trunk(m, b, t, .017, .015, 1.05, 5, cap=False); e = (t-b)/np.linalg.norm(t-b); m.beam('metal', t-e*.03, t+e*.24, .055, .014, 1.5, taper=.2) if False else m.beam('metal', t-e*.03, t+e*.22, .042, .014, 1.5)
+    if kind == 'coil':
+        peg(s, WALK+.98); c = P(s, IN+.09, WALK+.80); A = np.linspace(0, math.tau*3, 25); craft.rope(m, [c+np.append(u, 0)*(.15+.006*i/4)*math.sin(t)+np.array([0, 0, .18*math.cos(t)])-np.append(n, 0)*.012*(i/8) for i, t in enumerate(A)], .016, ROPE, sides=3, tail=False); import wares; m.add(wares.pail(2), P(s+.55, IN+.20, WALK+.005))
+    if kind == 'mat': q = [P(s, IN+.05, WALK+.92), P(s+1.15, IN+.05, WALK+.92), P(s+1.15, IN+.09, WALK+.10), P(s, IN+.09, WALK+.10)]; v0, v1 = REED.v('mat', .97), REED.v('mat', .03); f = np.cross(q[1]-q[0], q[3]-q[0])@np.append(-n, 0) > 0; uv = [(0, v1), (.58, v1), (.58, v0), (0, v0)]; m.quad('reed', *(q if f else q[::-1]), uv if f else uv[::-1], 1.); trunk(m, P(s-.1, IN+.06, WALK+.93), P(s+1.25, IN+.06, WALK+.93), .022, .02, .9, 5); m.box('ashlar', (*P(s+.3, IN+.26, 0)[:2], WALK), (.42, .30, .34), y+.06, .8, .92, 'b')
+
+
 def spills(m, side, rows):
     a, u, n, y = SIDES[side]
     for s0, s1, d, seed in rows: h = Z+H-FOOT; climber.spill(m, Face(P_(side)(s0, 0, FOOT), P_(side)(s1, 0, FOOT), P_(side)(s0, LEAN*h, Z+H), P_(side)(s1, LEAN*h, Z+H)), .1, s1-s0-.1, LOOK, drop=d, holes=[], over=.05, seed=seed)
@@ -103,6 +119,7 @@ def build():
     curtain(W, 3, 4., 15.65, r, patches=((8.4, 5.6, 2.6, 2.),), lost=.2); curtain(W, 3, 24.35, 36., r, patches=((29.6, 5.8, 4.2, 3.),), hurdles=((27.2, 1.5),), lost=.3); [buttress(W, *SIDES[3][:3], s, 6.3, SIDES[3][3], r) for s in (12.4, 33.)]; skirt(W, *SIDES[3][:3], 4.8, 15.3, r); skirt(W, *SIDES[3][:3], 24.7, 35.2, r); spills(W, 3, ((25.2, 29., 2.6, 11), (9.6, 13.2, 3.0, 21)))
     link(K, 1, 12.6, 27.2, 2.66, 3.86, seed=3); link(K, 3, 14.4, 25.6, 2.40, 3.60, seed=4)
     for side, s in ((1, 12.6), (1, 25.8), (3, 14.4), (3, 24.2)): boards(K, P_(side)(s, T+.05, 0), SIDES[side][1], -SIDES[side][2], 1.4, .95 if side == 1 else .7, WALK+.0, .3, .07, .9, int(s)); K.solid(P_(side)(s+.7, T+.45, WALK-.06), (1.4, .95, .14), SIDES[side][3])
+    [kept(K, *q) for q in ((2, 12.2, 'shield'), (2, 15.2, 'spears'), (2, 16.9, 'mat'), (2, 20.0, 'coil'), (2, 22.4, 'shield', 2), (0, 12.6, 'mat'), (0, 24.6, 'shield', 3), (0, 29.2, 'spears'), (3, 9.6, 'coil'), (3, 28.4, 'shield', 4), (1, 7.0, 'coil'))]
     courtstair(K, r); gatesteps(K); gallery(K, *SIDES[1][:3], 28.8, 35.2, 7.1-1.0)
     for s in (17.2, 30.4): trunk(K, P_(1)(s if s > 25 else 10.4, 1.95, WALK-.4), P_(1)(s if s > 25 else 10.4, 1.95, WALK+.1), .05, .05, .7, 5)
     return dict(WallS=S_, WallE=E, WallN=N, WallW=W, WalkWorks=K)

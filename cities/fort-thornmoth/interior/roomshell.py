@@ -228,7 +228,7 @@ def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True,
     if hole:
         a, b, c, d = hole
         for p, q in (((a, c), (b, c)), ((a, d), (b, d)), ((a, c), (a, d))): beam(m, V3(*p, z-.09), V3(*q, z-.09), .14, .20, .8)
-    f = C.p(name+'Boards'); g = [(x0, x1, y0, y1)] if not hole else [(x0, hole[0], y0, y1), (hole[0], x1, y0, hole[2]), (hole[0], x1, hole[3], y1)]
+    f = C.p(name+'Boards'); g = [(x0, x1, y0, y1)] if not hole else [(x0, hole[0], y0, y1), (hole[0], x1, y0, hole[2]), (hole[0], x1, hole[3], y1), (hole[1], x1, hole[2], hole[3])]
     for i, (a, b, c, d) in enumerate(g):
         if b-a > .05 and d-c > .05: boards(f, (a, c), (1, 0), (0, 1), b-a, d-c, top, .26, .05, .84, seed+i, .008, 0., under=False, pegs=False); C.solid(((a+b)/2, (c+d)/2, top-.16), (b-a+.02, d-c+.02, .32))
 

@@ -11,7 +11,14 @@
     "fills": "small-table-1-spot"
    },
    "user": "the toll guard",
-   "why": "baskets are opened on it"
+   "why": "baskets are opened on it",
+   "pose": [
+    2.94,
+    2.15,
+    -0.02,
+    3.8832
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
   },
   {
    "id": "small-table-1-goods",
@@ -32,7 +39,14 @@
     "fills": "stool-1-spot"
    },
    "user": "the toll guard",
-   "why": "he sits to count, never to search"
+   "why": "he sits to count, never to search",
+   "pose": [
+    4.04,
+    2.75,
+    -0.02,
+    3.8416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "deep-basket-1",
@@ -42,7 +56,14 @@
     "fills": "deep-basket-1-spot"
    },
    "user": "the toll guard",
-   "why": "what was taken today"
+   "why": "what was taken today",
+   "pose": [
+    2.64,
+    3.95,
+    -0.02,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
@@ -51,5 +72,6 @@
    "at": "zone:A",
    "why": "a cart and its team pass through"
   }
- ]
+ ],
+ "narrow": []
 }

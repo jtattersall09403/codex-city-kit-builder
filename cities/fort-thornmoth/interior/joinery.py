@@ -3,9 +3,11 @@
 Each piece stands on the middle of its foot with its front to -y. MADE are ours and go to the game; HELD are only our stand-ins for pieces of
 kits/core/furnish/table.json, drawn at their measured size so that a picture shows the room as it will be."""
 import json, math
-from shell import *
+from roomshell import *
 import wares
 from lite.mesh import Mesh
+from mending import _q
+from carpentry import _rng
 
 GREEN, BONE, RUST, SLATE = np.array([.46, .62, .36]), np.array([1.22, 1.14, .98]), np.array([.92, .52, .36]), np.array([.55, .62, .66])
 
@@ -365,7 +367,7 @@ def measured(word):
     if top: row['tops'] = [dict(z=top, outline=rect(w/2-.05, d/2-.05) if word != 'fort desk' else rect(w/2-.05, .22, -.12), room=1.0)]
     if word == 'fort shelves': row['tops'] = [dict(z=round(float(z), 3), outline=rect(w/2-.08, d/2-.06), room=.45) for z in np.linspace(.16, 1.76, 4)]
     if kind == 'bed': row.update(front='+x', enter=[dict(side=s, stand=[(1 if s == '+x' else -1)*(w/2+.20), -.16]) for s in ('+x', '-x')], lie=dict(bedding='a straw tick, a pillow, a blanket', z=.52, head='+y', pillow=[0., .78], size=[.80, 1.94]))
-    if kind == 'seat': row.update(enter=[dict(side='-y', stand=[0., round(-d/2-.40, 3)])], sit=dict(z=.45, at=[[-.45, 0.], [.45, 0.]] if w > 1 else [[0., 0.]], faces='-y'))
+    if kind == 'seat': row.update(enter=[dict(side=q, stand=v) for x in ((-.45, .45) if w > 1 else (0.,)) for q, v in (('-y', [x, round(-d/2-.40, 3)]), ('+y', [x, round(d/2+.40, 3)]))]+([] if w > 1 else [dict(side=q, stand=[k*round(w/2+.22, 3), 0.]) for q, k in (('+x', 1), ('-x', -1))]), sit=dict(z=.45, at=[[-.45, 0.], [.45, 0.]] if w > 1 else [[0., 0.]], faces='-y'))
     if kind in ('table', 'container', 'shelf') : row['use'] = [dict(side='-y', stand=[0., round(-d/2-.36, 3)])]
     if kind == 'table': row['bears'] = ['table candle', 'crate', 'lidded basket', 'wide basket', 'strongbox', 'scroll chest']
     return row

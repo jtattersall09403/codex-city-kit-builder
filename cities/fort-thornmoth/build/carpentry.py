@@ -11,7 +11,7 @@ from lite.mesh import inset
 from lite.parts import planes, reach
 from sheets import wood as _w, fibre as _f
 
-SPAR = TIMBER = craft.Stock('spar', _w.rows(), 2.); REED = craft.Stock('reed', _f.rows(), 2., 'fibre'); ROPE = REED
+SPAR = TIMBER = craft.Stock('spar', _w.rows(), 2.); _r = _f.rows(); _t = _r['thatch']; _r = {**_r, 'thatch': (_t[0], _t[0]+(_t[1]-_t[0])*.585), 'fringe': (_t[0]+(_t[1]-_t[0])*.602, _t[1])}; REED = craft.Stock('reed', _r, 2., 'fibre'); ROPE = REED
 BOARDS = ('board0', 'board1', 'board2', 'board3')
 
 
@@ -87,6 +87,14 @@ def matting(m, a, b, z0, h, col=1., both=True, lean=0., seed=0):
         if both: m.quad('reed', *[q[k] for k in (2, 1, 0, 3)], [uv[k] for k in (2, 1, 0, 3)], .7*c)
 
 
+def fringe(m, A, B, dn, L, N, col=1., g=None, lift=.012):
+    """Loose ends over a lip: a strip from the edge A..B along dn, cut out of the reed's own fringe row. It looks along N."""
+    g = g or _rng(A, B); A, B, N = np.asarray(A, float), np.asarray(B, float), craft.unit(N); dn = craft.unit(dn); u = .2*int(g.integers(5))+.004; W = np.linalg.norm(B-A); k = min(1., W/.40); t = g.uniform(0, 1-k); v0, v1 = REED.v('fringe', .02+.96*t), REED.v('fringe', .02+.96*(t+k)); b = -dn*L*.34; h = N*lift
+    P = [A+b+h, B+b+h, B+dn*L*.66+h, A+dn*L*.66+h]; uv = [(u, v0), (u, v1), (u+.168, v1), (u+.168, v0)]; c = [np.full(3, col)]*2+[np.full(3, col*1.02)]*2
+    if np.cross(P[1]-P[0], P[3]-P[0])@N < 0: P, uv, c = P[::-1], uv[::-1], c[::-1]
+    m.quad('reed', *P, uv, c, [N]*4)
+
+
 def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.15, col=1., seed=0, lining=True, ridge=True, hips=True, gable_over=.45, fine=False):
     """A reed roof in courses. Each sheaf runs from its ragged lip up under the course above; the lip has its own cut face. sec(d): height at d in from the eave. fine: each sheaf rounded, for a roof at the eye. Returns the ridge's height."""
     g = np.random.default_rng(seed+5); p = np.asarray(poly, float); n = len(p); o = inset(p, [-(gable_over if i in gables else over) for i in range(n)]); R = reach(o, gables); run = np.linspace(0, R, 60); arc = np.r_[0, np.cumsum(np.hypot(np.diff(run), np.diff([sec(x) for x in run])))]; K = max(2, round(arc[-1]/course)); D = np.interp(np.linspace(0, arc[-1], K+1), arc, run); va, vb = REED.v('thatch', .02), REED.v('thatch', .98); up = lambda d: z+sec(min(max(d, 0), R))
@@ -112,8 +120,9 @@ def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.
                 lo = -nn*(.03 if c else .02); for_lip = [A+lo, B+lo, B+lift, m1, A+lift]; x = np.array([*(-w), -.25]); x /= np.linalg.norm(x)          # the cut ends
                 if not fine: craft._quad(m, 'reed', [A+lo, B+lo, B+lift, A+lift], [(f, va), (f, vb), (f+.05, vb), (f+.05, va)], [np.full(3, t*.45)]*2+[np.full(3, t*.86)]*2, [x]*4)
                 for P, uv in () if not fine else (([for_lip[0], (A+B)/2+lo, m1, for_lip[4]], (va, vm)), ([(A+B)/2+lo, for_lip[1], for_lip[2], m1], (vm, vb))): craft._quad(m, 'reed', P, [(f, uv[0]), (f, uv[1]), (f+.05, uv[1]), (f+.05, uv[0])], [np.full(3, t*.45)]*2+[np.full(3, t*.86)]*2, [x]*4)
-                if c == 0 and (r0-l0)/N > .3:          # loose ends hang from the eave
-                    for _ in range(1): s = g.uniform(.1, .9); q0 = A+(B-A)*s+lift*g.uniform(.1, .6); wd = g.uniform(.05, .12); dn = np.array([*(-w*g.uniform(.05, .16)), -g.uniform(.12, .26)]); e3 = np.array([*e, 0.]); T = [q0-e3*wd, q0+e3*wd, q0+dn+e3*g.uniform(-.05, .05)]; uv = [(0, va), (0, va+(vb-va)*.3), (.12, va+(vb-va)*.15)]; m.tris('reed', T, uv, t*.8); m.tris('reed', T[::-1], uv[::-1], t*.45)
+                dn = craft.unit((A+B)/2-(C+E)/2); X = [A+lift, m1, B+lift] if fine or (r0-l0)/N > .5 else [A+lift, B+lift]
+                for x0, x1 in zip(X, X[1:]): fringe(m, x0, x1, dn-np.array([0, 0, .16]), .36 if c else .44, nn, t*.97, g)
+                if c == 0: fringe(m, A+lo+lift*.35, B+lo+lift*.35, dn-np.array([0, 0, .75]), .40, np.array([*(-w), .1]), t*.62, g)
         if lining:
             for c in range(K):          # what is seen from below: reed on its battens, dark
                 (l0, r0), (l1, r1) = span(D[c]+1e-4), span(min(D[c+1], R-1e-3)); P = [np.array([*(a+e*s+w*d_), up(d_)-.05]) for s, d_ in ((l0, D[c]), (r0, D[c]), (r1, D[c+1]), (l1, D[c+1]))]; W = max(r0-l0, .1)/2; V = REED.v('reed', .03), REED.v('reed', .97); k = max(1, round((r0-l0)/2.2))
@@ -137,11 +146,11 @@ def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.
 
 def roll(m, a, b, r, col=1., seed=0):
     """The ridge: long reed rolled over a pole, bound every pace, its ends spread like a brush."""
-    a, b = np.asarray(a, float), np.asarray(b, float); f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); g = np.random.default_rng(seed+9); n = 7; N = max(2, round(L/1.0)); T = np.linspace(0, 1, N*2+1); R = np.array([r*(1.0 if i % 2 else .84) for i in range(len(T))]); R[0] = R[-1] = r*1.18; A = np.linspace(0, math.tau, n+1); c = [a+(b-a)*t+[0, 0, .10*(2*t-1)**4] for t in T]; va, vb = REED.v('thatch', .02), REED.v('thatch', .98)
+    a, b = np.asarray(a, float), np.asarray(b, float); f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); g = np.random.default_rng(seed+9); n = 7; N = max(2, round(L/1.0)); T = np.linspace(0, 1, N*2+1); R = np.array([r*(1.0 if i % 2 else .84) for i in range(len(T))]); R[0] = R[-1] = r*.92; A = np.linspace(0, math.tau, n+1); c = [a+(b-a)*t+[0, 0, .10*(2*t-1)**4] for t in T]; va, vb = REED.v('thatch', .02), REED.v('thatch', .98)
     for i in range(len(T)-1):
         for j in range(n): N0, N1 = (x*math.cos(t)+y*math.sin(t) for t in (A[j], A[j+1])); v0, v1 = va+(vb-va)*(j % 3)/3, va+(vb-va)*(j % 3+1)/3; craft._quad(m, 'reed', [c[i]+N0*R[i], c[i+1]+N0*R[i+1], c[i+1]+N1*R[i+1], c[i]+N1*R[i]], [(T[i]*L/2, v0), (T[i+1]*L/2, v0), (T[i+1]*L/2, v1), (T[i]*L/2, v1)], col*(.95+.1*math.sin(A[j])), [N0, N0, N1, N1])
     for q, s, k in ((c[0], -1, 0), (c[-1], 1, -1)):
-        P = [q+(x*math.cos(t)+y*math.sin(t))*R[k] for t in A[:n]]; h = q-f*s*.10
+        P = [q+(x*math.cos(t)+y*math.sin(t))*R[k] for t in A[:n]]; h = q+f*s*r*.55
         for j in range(n): t = [h, P[j], P[(j+1) % n]]; ok = np.cross(t[1]-t[0], t[2]-t[0])@(f*s) > 0; uv = [(0, (va+vb)/2), (.06, va), (.06, vb)]; m.tris('reed', t if ok else t[::-1], uv if ok else uv[::-1], .5*col)
     for i in range(2, len(T)-1, 2): bind(m, c[i], f, 2*r*.80, 3, .02)
 
