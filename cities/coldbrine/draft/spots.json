@@ -1,0 +1,104 @@
+[
+ {
+  "id": "road.clear",
+  "need": "mine-28-m65",
+  "kind": "area",
+  "at": [
+   202752.0,
+   149094.4,
+   180.6
+  ],
+  "turn": -0.6947,
+  "metres": [
+   0.0,
+   0.0,
+   2.58
+  ],
+  "for": "main quest 7: the whole width of the road and 1.5 metres each side, from (64, 95) to the hedge: nothing of the kit stands in it"
+ },
+ {
+  "id": "npc.overseer",
+  "need": "mine-28-m65",
+  "kind": "stand",
+  "at": [
+   202430.0,
+   148744.4,
+   162.5
+  ],
+  "turn": -0.7438,
+  "metres": [
+   -4.6,
+   -5.0,
+   2.322
+  ],
+  "for": "by the headframe, facing the road; clear for 2 metres round"
+ },
+ {
+  "id": "shed.door",
+  "need": "mine-28-m65",
+  "kind": "door",
+  "at": [
+   200720.5,
+   147406.7,
+   137.2
+  ],
+  "turn": -3.0718,
+  "metres": [
+   -29.022,
+   -24.11,
+   1.96
+  ],
+  "for": "the lock and the bar are on this side"
+ },
+ {
+  "id": "npc.neeja",
+  "need": "mine-28-m65",
+  "kind": "stand",
+  "at": [
+   199322.0,
+   149255.4,
+   73.5
+  ],
+  "turn": 1.6826,
+  "metres": [
+   -49.0,
+   2.3,
+   1.05
+  ],
+  "for": "in the hollow beside the crab's hole; clear for 2 metres round"
+ },
+ {
+  "id": "works.1",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   204012.0,
+   153259.4,
+   353.5
+  ],
+  "turn": -1.4877,
+  "metres": [
+   18.0,
+   59.5,
+   5.05
+  ],
+  "for": "where a digger rakes"
+ },
+ {
+  "id": "works.2",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   201212.0,
+   149934.4,
+   226.1
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -22.0,
+   12.0,
+   3.23
+  ],
+  "for": "where a digger rakes"
+ }
+]

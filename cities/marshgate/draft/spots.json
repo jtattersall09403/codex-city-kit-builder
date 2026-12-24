@@ -1,0 +1,53 @@
+[
+ {
+  "id": "npc.warden-bar",
+  "need": "outpost-29-m66",
+  "kind": "stand",
+  "at": [
+   204223.3,
+   148281.6,
+   106.6
+  ],
+  "turn": 2.4196,
+  "metres": [
+   21.018,
+   -11.611,
+   1.523
+  ],
+  "for": "beside the open bar on the north side, facing the road: he stops the player and speaks first"
+ },
+ {
+  "id": "npc.sergeant",
+  "need": "outpost-29-m66",
+  "kind": "stand",
+  "at": [
+   204798.9,
+   147611.4,
+   154.0
+  ],
+  "turn": 2.4196,
+  "metres": [
+   29.242,
+   -21.186,
+   2.2
+  ],
+  "for": "on the bridge's south side by the rail"
+ },
+ {
+  "id": "signpost",
+  "need": "outpost-29-m66",
+  "kind": "thing",
+  "at": [
+   206042.7,
+   146810.0,
+   104.8
+  ],
+  "turn": 2.4196,
+  "metres": [
+   47.01,
+   -32.634,
+   1.497
+  ],
+  "for": "15 metres past the gap on the road's south side: an arm for Ysan, an arm for Thorn, the boards plain"
+ }
+]

@@ -1218,6 +1218,63 @@
    "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
   },
   {
+   "id": "coldbrine",
+   "name": "Coldbrine Mine",
+   "kind": "city",
+   "state": "in work",
+   "look": "Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/coldbrine"
+   ],
+   "places": [
+    "mine-28-m65"
+   ],
+   "models": [
+    "coldbrine:"
+   ],
+   "own": [
+    "the crusted pans in seven tints",
+    "the crab's track",
+    "the rock-salt mine"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-24",
+   "held": [
+    "every loose thing a player can take"
+   ]
+  },
+  {
+   "id": "marshgate",
+   "name": "Marshgate Watch",
+   "kind": "city",
+   "state": "in work",
+   "look": "A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/marshgate"
+   ],
+   "places": [
+    "outpost-29-m66"
+   ],
+   "models": [
+    "marshgate:"
+   ],
+   "own": [
+    "the hedge's sections and its roots",
+    "the bark-grown shackle"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-24",
+   "held": [
+    "every loose thing a player can take"
+   ]
+  },
+  {
    "id": "teel-fen",
    "name": "Teel-Fen",
    "kind": "city",
