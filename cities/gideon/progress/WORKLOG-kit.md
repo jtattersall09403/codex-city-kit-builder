@@ -1,8 +1,23 @@
 # Gideon's kit: work log
 
-At 90 or over: 16. Under 90: 5. Furthest behind: the pier and hatch of the South Watch, its ground floor, the common below the castle. All three wait for a look with the game's own furniture in place.
+**No item is shown to be at 90 yet.** The per cents in the table are my own marks. A reader with no brief marked ten pictures on 24 December, each against a finished place in a released game, and came out far lower:
 
-Per cent is against the 90 per cent level.
+| Picture | Reader | What cost most |
+|---|---:|---|
+| Covered cargo, South Watch | 17 | the cover is a faceted shell with stretched stripes |
+| Mat shelter, castle ward | 20 | the mat is one flat sheet with stubs through its foot; nearly black |
+| Stone sledge, castle ward | 34 | clean, near-identical blocks; ropes like flat strips |
+| Reed lodge | 56 | no sign of use on the deck; thatch in regular rings |
+| Wall at the head of North Rise | 58 | bare paving; long streaks on the wall |
+| Largest roof, Governor's mansion | 62 | ivy in identical clumps; every bay the same |
+| Beside North Rise, the closed slot | 63 | ivy hangs from nothing; a black corner in the paving; a loose dark cube on the pier |
+| Castle Road | 68 | no goods or people; gate opens on nothing |
+| House bays, Blackwood Way | 68 | lumpy drainpipe; blotches repeat in the plaster |
+| Pilgrim Lane | 71 | the arena's wall repeats one bay |
+
+People, goods, plants and sky are added in the game and are missing from every picture. The rest is mine to cure, lowest first.
+
+Per cent below is my own mark, not a reader's.
 
 | Item | Per cent | What is missing | Commit |
 |---|---:|---|---|
