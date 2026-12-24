@@ -24,9 +24,7 @@
   {"id": "stall-gear-crate", "piece": "crate", "role": "store", "put": {"against": "e", "in": "stall gear", "along": 1.0}, "why": "straw", "pose": [4.376, -0.756, 0.0, 4.7124], "form": "ware:OpenCrate"},
   {"id": "wall-tapestry-1", "piece": "tapestry", "role": "dressing", "why": "a tent wall from home", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.55}, "pose": [4.629, -0.0, 0.537, 4.7124], "form": "Journey to Baan Malur.esp:230F4C"},
   {"id": "wall-small-hanging-3", "piece": "ochre wall cloth", "role": "dressing", "why": "a gift from a marsh neighbour", "put": {"hung": "s", "in": "zone:A", "along": 0.3, "height": 1.05}, "pose": [1.686, -1.323, 0.56, 3.1416], "form": "made:gideon:GidFurnOchreWallCloth"},
-  {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:A", "hung": "n", "along": 0.75, "height": 1.05}, "pose": [2.005, 1.209, 0.648, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
-  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "the pots she could not sell", "owner": "Ri'shana"},
-  {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 1, "height": 1.35}, "pose": [4.034, 1.282, 1.238, 0.0], "form": "made:gideon:GidFurnPegShelf"},
+  {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 1, "height": 1.35}, "pose": [1.976, 1.262, 1.238, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "cups", "owner": "Ri'shana"}
  ],
  "left_free": []}

@@ -6,7 +6,7 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 |---|---|---|
 | The civic council | `CouncilSeat` | the Speaker's chair under the heron, two seats on each side with a candelabrum before them, the register open on its lectern; the city's acts in rolls on both wings' walls |
 | | `HearingHall` | the judge's bench, the clerk's desks, sentences and appeals in rolls downstairs and up |
-| | `Archive` | long survey rolls on the wall opposite the shelves, the chained register, a candelabrum kept away from the paper |
+| | `Archive` | the pigeonhole case with its survey rolls, the chained register, a candelabrum kept away from the paper |
 | | `HomeCastleGateTollHouse` | the toll rolls over the counting desk, with a candelabrum |
 | The council's watch | `Custody` | the register open on the high desk, the cells, the arms rack upstairs, a map of the rounds |
 | | `Home32` | the arms rack, the map of the bay, a month's reports to a roll |
@@ -22,9 +22,28 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 
 **Made for this:** the roll rack, the sea chart in two shapes, the sample case and the votive stand. A barred counter was made and taken out again, because the Ring has one built in.
 
-**Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth went from 922 triangles to 634. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
+**Cloth.** Hanging cloths and mats of ours are laid once, and their material is to be drawn from both sides (`two` in the export's looks). A wall cloth has 922 triangles: it hangs in folds. A few hangings moved along or to another wall to fit again, in `Lodge5`, `PlaitCabin` and `SmithyShop`.
 
 **Read cold.** A reader given only the furniture lists, with no owners, placed eleven of the fourteen rooms rightly, took `WatchCellar` for a trader's store and could not say whose (the contraband is meant to pass for that), took `HomeCastleBankFactors` for a harbour master's home, and took `Retreat` for a poor herb seller's. The chalk board, the herbs and the letter rack that said so are out of `Retreat`, and the candles are in.
+
+**Fuller rooms.** `full.py` measured all 62 rooms before and after another working part was put into each that had space for it: 33 rooms changed. The middle room went from 16 to 18 % of its floor covered and from 63 to 64 % of its walls used. The largest changes on floor covered:
+
+| Room | Before | After |
+|---|---|---|
+| `Home26` | 15 % | 22 % |
+| `Home21` | 13 % | 19 % |
+| `Lodge4` | 12 % | 18 % |
+| `Home34` | 15 % | 20 % |
+| `Home35` | 10 % | 15 % |
+| `HomeHerbalist` | 15 % | 20 % |
+| `RuctionHall` | 3 % | 7 % (the sand of the ring stays bare) |
+| `WatchCellar` | 5 % | 9 % |
+
+Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A search over every wall and every open spot of `Home23`, `Home24`, `Home37`, `Home41` and `Shopfloor` found no place 0.6 m square that leaves the way through the room open, so nothing was added there.
+
+**Hung clear.** The rooms' files did not say where the glass is, so shelves and cloths had been hung across windows, and some hung things hung before others. `pack.py --windows` now writes each room's panes from its drawn walls into `windows.json`, and the shared check refuses both faults. 40 rooms had one: 54 things moved along their wall, and what fitted nowhere came down. In `Archive` that is the roll rack and the letter rack: no wall there has 1.2 m free of its windows and its door.
+
+**What the pictures show.** `draw.py` paints the shells with the kit's own sheets, made once by `kits/materials` into `work/kit-sheets`. Held furniture is a plain pale shape. `WatchCellar` is drawn from the surfaces its room code makes.
 
 **Left at 90**
 
@@ -32,4 +51,4 @@ The owners and their looks are the ones in `cities/gideon/PROGRAMME.md`. Each ro
 - The sample case is in `HomeCompany` alone. In the factor's house it would close the way to the store boards, which already show a basket from each hold.
 - `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
 - The Company's banner belongs in `HomeCompany` and is hung by the game side.
-- `WatchCellar` was placed against the solid shapes of its shell, because its drawn walls are not on the data branch.
+- `WatchCellar` was placed against the solid shapes of its shell and is drawn from them.

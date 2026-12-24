@@ -33,6 +33,7 @@ STEP, CLEAR = .857, .61                               # a door's walk-through po
 LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
 SKIN = .025                                            # outlines are drawn outside: this deep a crossing is a touch
 MOST = 6                                               # lights reaching one spot, the room's own and the furnishing's
+HIDES = .06                                             # the most of a hung thing's face that another may hang before
 REACH = 3.7                                            # how far a hung or standing lantern lights
 BLANK = 2.4                                            # a wall longer than this with nothing on it at eye height is what a stranger calls blank
 ROLES = ('bed', 'seat', 'table', 'station', 'container', 'store', 'light', 'dressing', 'goods')
@@ -56,6 +57,29 @@ def write_room(folder, room):
 
 def read_solids(path):
     return [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads(Path(path).read_text())]
+
+
+def read_record(folder):
+    """room.json, with the windows of windows.json beside it where the room itself does not say where its glass is."""
+    r = json.loads((Path(folder) / 'room.json').read_text(encoding='utf-8'))
+    w = Path(folder) / 'windows.json'
+    return dict(r, windows=json.loads(w.read_text(encoding='utf-8'))) if 'windows' not in r and w.is_file() else r
+
+
+def before(a, b):
+    """The share of the smaller one's face that two hung things on one wall hide of each other."""
+    d, e = a.t.way(a.t.piece['front']), b.t.way(b.t.piece['front'])
+    if a.lo > b.hi or b.lo > a.hi or float(d @ e) < .97:
+        return 0.
+    s, q = np.array([-d[1], d[0]]), []
+    for l in (a, b):
+        p = np.concatenate([o for _, _, outs in l.t.layers() for o in outs])
+        q.append(((p @ s).min(), (p @ s).max(), (p @ d).min(), (p @ d).max(), l.lo, l.hi))
+    f, g = q
+    if abs(f[2] - g[2]) > .25:                             # another wall behind it
+        return 0.
+    wide, high = min(f[1], g[1]) - max(f[0], g[0]), min(f[5], g[5]) - max(f[4], g[4])
+    return 0. if min(wide, high) < .04 else wide * high / min((x[1] - x[0]) * (x[5] - x[4]) for x in q)
 
 
 def cells(poly, step=.05):
@@ -512,8 +536,13 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             for w in (record.get('windows') or []) if t.t.piece['kind'] == 'hung' else []:      # the whole opening, where the room says how big it is
                 c, h = np.array(w['at']), np.array(w['size']) / 2
                 u = np.array([np.cos(w['yaw']), np.sin(w['yaw'])]) * (h[0] - .04)
-                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(.25, cap_style='flat')) and (i, 'it covers a window') not in faults:
+                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(w.get('deep', .25), cap_style='flat')) and (i, 'it covers a window') not in faults:
                     say(i, 'it covers a window')
+    up = [(i, t) for i, t in L.items() if 'hung' in t.t.row['put']]
+    for n, (i, t) in enumerate(up):
+        for j, o in up[:n]:
+            if before(t, o) > HIDES:
+                say(i, f'it hangs before {j}')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
         p = np.array(u['at'], float) + (0, 0, 1.)
@@ -661,7 +690,7 @@ def shapes(room):
 def main(argv):
     t0 = time.time()
     d = Path(argv[0])
-    record, furnish = json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text())
+    record, furnish = read_record(d), json.loads((d / 'furnish.json').read_text())
     shell = d / 'shell.npy'
     faults, room = check(record, furnish, read_solids(d / 'solids.json'), drawn=np.load(shell) if shell.exists() else None)
     furnish['table'] = table()['digest']

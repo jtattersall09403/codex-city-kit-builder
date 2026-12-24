@@ -19,12 +19,9 @@
   {"id": "waiting-bench-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "zone:A", "hung": "s", "along": 0.62}, "pose": [-0.991, -2.712, 1.44, 3.1416], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-pigeonhole-case", "piece": "pigeonhole case", "role": "store", "why": "bonds and deeds, a hole to a family", "put": {"in": "zone:A", "against": "n", "along": 0.38}, "pose": [-0.794, 2.448, 0.0, 0.0], "form": "made:gideon:GidFurnPigeonholeCase"},
   {"id": "own-pigeonhole-case-holds", "role": "goods", "put": {"on": "own-pigeonhole-case"}, "goods": "papers", "amount": "some", "why": "rolls of paper", "owner": "Lucan Severinus"},
-  {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:A", "hung": "e", "along": 0, "height": 1.2}, "pose": [4.127, 0.764, 0.881, 4.7124], "form": "made:gideon:GidFurnLetterRack"},
-  {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Lucan Severinus"},
   {"id": "own-lectern", "piece": "lectern", "role": "table", "why": "the register anyone may read, chained", "user": "Lucan Severinus", "put": {"in": "zone:A", "against": "s", "along": 0}, "pose": [2.807, -2.412, 0.0, 3.1416], "form": "made:gideon:GidFurnLectern"},
   {"id": "own-lectern-holds", "role": "goods", "put": {"on": "own-lectern"}, "goods": "papers", "amount": "few", "why": "a quill", "owner": "Lucan Severinus"},
-  {"id": "own-price-board", "piece": "price board", "role": "dressing", "why": "what it costs today, in chalk", "put": {"in": "zone:A", "hung": "s", "along": 0.75, "height": 1.1}, "pose": [-1.963, -2.66, 0.617, 3.1416], "form": "made:gideon:GidFurnPriceBoard"},
-  {"id": "own-roll-rack", "piece": "roll rack", "role": "dressing", "why": "survey rolls too long for any shelf", "put": {"in": "zone:A", "hung": "w", "along": 0.5, "height": 1.45}, "pose": [-4.14, 0.566, 0.99, 1.5708], "form": "made:gideon:GidFurnRollRack"},
+  {"id": "own-price-board", "piece": "price board", "role": "dressing", "why": "what it costs today, in chalk", "put": {"in": "zone:A", "hung": "s", "along": 0.39, "height": 1.1}, "pose": [1.021, -2.66, 0.617, 3.1416], "form": "made:gideon:GidFurnPriceBoard"},
   {"id": "own-candle-stand", "piece": "candle stand", "role": "dressing", "why": "it stands well away from the paper", "put": {"in": "zone:A", "against": "w", "along": 0.88}, "pose": [-3.809, 1.605, 0.0, 1.5708], "form": "Skyrim.esm:05F222"}
  ],
  "left_free": []}

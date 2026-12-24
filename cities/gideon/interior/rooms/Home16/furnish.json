@@ -29,9 +29,7 @@
   {"id": "digging-gear-goods-2", "role": "goods", "put": {"in": "digging gear", "height": 1.5, "hung": "w", "along": 1}, "goods": "clothes", "wide": 0.8, "owner": "Ovinius Calo", "amount": "full", "why": "a coat still muddy and a wide hat", "pose": [-6.177, 0.79, 4.55, 1.5708]},
   {"id": "wall-painting-1", "piece": "painting", "role": "dressing", "why": "a ruin, so buyers have something to ask about", "put": {"hung": "n", "in": "zone:A", "along": 0.3, "height": 1.6}, "pose": [-2.271, 1.419, 1.263, 0.0], "form": "Wyrmstooth.esp:5A6C6E"},
   {"id": "wall-tapestry-3", "piece": "tapestry", "role": "dressing", "why": "old, or made to look it", "put": {"hung": "n", "in": "zone:B", "along": 0.7, "height": 1.55}, "pose": [2.195, 1.429, 3.919, 0.0], "form": "Journey to Baan Malur.esp:230F4C"},
-  {"id": "wall-wall-map-5", "piece": "wall map", "role": "dressing", "why": "the marsh as it is thought to have been", "put": {"hung": "n", "in": "zone:B", "along": 0.7, "height": 1.6}, "pose": [2.081, 1.389, 4.283, 0.0], "form": "Journey to Baan Malur.esp:06BBA2"},
-  {"id": "viewing-table-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "viewing table", "hung": "e", "along": 0.5}, "pose": [6.161, -0.801, 1.44, 4.7124], "form": "Skyrim.esm:05D6E4"},
-  {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:A", "hung": "n", "along": 0.88, "height": 1.2}, "pose": [5.626, 1.188, 0.881, 0.0], "form": "made:gideon:GidFurnLetterRack"},
-  {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Ovinius Calo"}
+  {"id": "wall-wall-map-5", "piece": "wall map", "role": "dressing", "why": "the marsh as it is thought to have been", "put": {"in": "zone:B", "hung": "n", "along": 0.54, "height": 1.6}, "pose": [0.416, 1.328, 4.283, 0.0], "form": "Journey to Baan Malur.esp:06BBA2"},
+  {"id": "viewing-table-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "viewing table", "hung": "e", "along": 0.5}, "pose": [6.161, -0.801, 1.44, 4.7124], "form": "Skyrim.esm:05D6E4"}
  ],
  "left_free": []}

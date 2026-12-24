@@ -249,6 +249,14 @@ class Furnish(unittest.TestCase):
         with self.assertRaises(Unput):
             hangs(hole).put(dict(rug, put=dict(rug['put'], hung='w', height=1.3)))
 
+    def test_nothing_hangs_over_a_window_or_before_another_hung_thing(self):
+        pane = dict(ROOM, windows=[dict(at=[2.6, 4.2, 1.6], size=[1., 1.2], yaw=0., deep=.5)])
+        _, room = tried(room=pane)
+        self.assertGreater(abs(room.things['baskets'].middle()[0] - 2.6), .9)            # the run of goods goes beside the glass
+        two = dict(id='second', piece='woven panel', role='dressing', why='x', put=dict({'hung': 's', 'in': 'zone:A'}, along=.75, height=1.7))
+        self.says(tried(two), 'second', 'it hangs before star')
+        self.assertFalse(any('hangs before' in w for _, w in tried()[0]))
+
     def test_a_word_no_loose_piece_shows_is_said(self):
         from kits.core.furnish.check import unheld
         rows = [dict(id='a', role='goods', why='two combs and a knife'), dict(id='b', role='goods', why='a knife'), dict(id='c', role='table', why='combs')]

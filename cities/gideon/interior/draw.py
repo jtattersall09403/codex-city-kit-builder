@@ -14,7 +14,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
 OUT = ROOT / 'cities/gideon/progress/rooms'
-VIEW = dict(RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Search')      # where a wide hall is known by one thing in it
+VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Search', Lodge4='Work', SmithyShop='Hot',
+            HomeCastleGateTollHouse='Loft', HomeCastleBankFactors='Loft', HomeUpperGateEelSeller='Loft', HomeUpperGateHerbDryer='Loft',
+            **{k: 'Work' for k in ('Home24', 'Home29', 'Home33', 'Home37', 'Home38', 'Home41', 'Home23', 'Home36', 'HomeDyer')})      # where the room is known by one thing in it, or the fullest view is of a stair
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}

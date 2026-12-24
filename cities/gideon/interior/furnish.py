@@ -930,7 +930,7 @@ def settle(name):
     d = HERE / 'rooms' / name
     fit_ = ROOMS[name]()
     fit_.write()
-    rec, (solids, drawn) = json.loads((d / 'room.json').read_text()), building(name)
+    rec, (solids, drawn) = fc.read_record(d), building(name)
     world, blank = fc.Drawn(drawn, solids), fc.blank
     for how in ('cast', 'inside'):                     # the building stands still: what was once asked of it is remembered
         def ask(*a, _f=getattr(world, how), _seen={}, **k):
@@ -1342,7 +1342,7 @@ def one(job):
                 eyes.Image.fromarray((np.clip(px, 0, 1) * 255).astype('u1')).save(out / (v.replace(':', '-') + '.jpg'), quality=90)
     if name in PILLAR and bad:
         solids, drawn = building(name)
-        left = fc.check(json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text()), solids, drawn=drawn)[0]
+        left = fc.check(fc.read_record(d), json.loads((d / 'furnish.json').read_text()), solids, drawn=drawn)[0]
         said.write(f'   {name} with its pillar moved: {len(left)} faults ' + '; '.join(f'{i}: {w}' for i, w in left) + '\n')
     return name, bad, said.getvalue()
 
@@ -3434,7 +3434,7 @@ def faults(name):
     d = HERE / 'rooms' / name
     if not (d / 'furnish.json').exists():
         return []
-    return list(fc.check(json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text()), fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)[0])
+    return list(fc.check(fc.read_record(d), json.loads((d / 'furnish.json').read_text()), fc.read_solids(d / 'solids.json'), drawn=np.load(d / 'shell.npy') if (d / 'shell.npy').exists() else None)[0])
 
 
 def worklog():

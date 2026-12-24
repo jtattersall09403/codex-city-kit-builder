@@ -16,7 +16,7 @@
   {"id": "bed-side-small-rug", "piece": "ochre floor rug", "role": "dressing", "put": {"middle": "bed side"}, "why": "reeds", "pose": [-2.45, -0.02, 3.4, 0.0], "form": "made:gideon:GidFurnOchreFloorRug"},
   {"id": "own-things-small-chest", "piece": "small chest", "role": "container", "put": {"in": "zone:B", "against": "e", "along": 1.0}, "owner": "Smokes-the-Eel", "lock": 0, "contents": "household", "why": "one clean shirt, in cloth against the smoke", "pose": [2.751, -1.039, 3.4, 4.7124], "form": "ware:OakChestSmallStore"},
   {"id": "own-things-cloak-pegs", "piece": "cloak pegs", "role": "dressing", "put": {"in": "zone:B", "height": 1.5, "hung": "w", "along": 0.0}, "why": "an oilskin", "pose": [-2.928, -0.784, 4.315, 1.5708], "form": "ware:CloakRail"},
-  {"id": "hooks-and-strings-goods", "role": "goods", "put": {"in": "zone:B", "height": 1.5, "hung": "s", "along": 0.43}, "goods": "tools", "wide": 1.4, "owner": "Smokes-the-Eel", "amount": "full", "why": "knotted cord, a paddle, a knife on a nail", "pose": [0.341, -1.298, 4.55, 3.1416]},
+  {"id": "hooks-and-strings-goods", "role": "goods", "put": {"in": "zone:B", "height": 1.5, "hung": "s", "along": 0.43}, "goods": "tools", "wide": 1.4, "owner": "Smokes-the-Eel", "amount": "full", "why": "knotted cord, a paddle, a knife on a nail", "pose": [0.24, -1.298, 4.55, 3.1416]},
   {"id": "hooks-and-strings-crate", "piece": "crate", "role": "store", "put": {"in": "second smoking", "against": "n", "along": 0.5}, "why": "lead weights", "pose": [2.401, 1.176, 3.4, 0.0], "form": "ware:OpenCrate"},
   {"id": "second-smoking-hanging-fish", "piece": "hanging fish", "role": "dressing", "put": {"over": "second smoking", "where": [0.5, 0.5]}, "why": "these take two days", "pose": [2.263, 0.3, 5.619, 0.0], "form": "Valenwood.esp:091DC9"},
   {"id": "second-smoking-goods", "role": "goods", "put": {"in": "zone:B", "against": "n", "along": 0.07}, "goods": "stores", "wide": 1.2, "owner": "Smokes-the-Eel", "amount": "full", "why": "bark chips", "pose": [-2.13, 1.158, 3.4, 0.0]},
@@ -25,7 +25,7 @@
   {"id": "wall-small-hanging-5", "piece": "rush wall mat", "role": "dressing", "why": "against the draught", "put": {"hung": "s", "in": "zone:A", "along": 0.5, "height": 1.05}, "pose": [0.02, -1.336, 0.503, 3.1416], "form": "made:gideon:GidFurnRushWallMat"},
   {"id": "green-wood-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "green wood", "hung": "n", "along": 0.5}, "pose": [-2.692, 1.352, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-things-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "zone:B", "hung": "s", "along": 0.64}, "pose": [-0.785, -1.356, 4.84, 3.1416], "form": "Skyrim.esm:05D6E4"},
-  {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:B", "hung": "e", "along": 1, "height": 1.35}, "pose": [2.882, -0.844, 4.62, 4.7124], "form": "made:gideon:GidFurnPegShelf"},
+  {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:B", "hung": "n", "along": 0.75, "height": 1.35}, "pose": [0.386, 1.262, 4.62, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a knife and a small box", "owner": "Smokes-the-Eel"}
  ],
  "left_free": []}

@@ -6,7 +6,7 @@
   {"id": "table", "piece": "saxhleel small table", "role": "table", "put": {"in": "chart table", "against": "w", "along": 0.88}, "user": "Coaster captain", "serves": ["room-rivercabin"], "must": true, "why": "at the window, for the light", "pose": [-0.933, 1.916, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F7"},
   {"id": "table-things", "role": "goods", "put": {"on": "table"}, "goods": "papers", "owner": "Coaster captain", "amount": "some", "why": "the chart to Soulrest held flat by two shells, a cup, a pen"},
   {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "bed", "where": [0.12, 0.4], "foot": 1.75}, "why": "fruit and bread swing instead of sliding", "pose": [-0.949, 2.757, 1.75, 0.0], "form": "ware:HungBasket"},
-  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "days out, days back", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.05}, "pose": [-0.774, 3.258, 0.655, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "days out, days back", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.05}, "pose": [0.516, 3.258, 0.655, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
   {"id": "own-hanging-fish", "piece": "hanging fish", "role": "dressing", "why": "caught off the stern", "put": {"over": "strongbox side", "where": [0.5, 0.5]}, "pose": [0.0, 0.8, 2.08, 0.0], "form": "Valenwood.esp:091DC9"},
   {"id": "own-hanging-scales", "piece": "hanging scales", "role": "dressing", "why": "for silver, never for fish", "put": {"over": "strongbox side", "where": [0.5, 0.15]}, "pose": [0.0, 0.345, 2.439, 0.0], "form": "ware:HungScales"}
  ],
