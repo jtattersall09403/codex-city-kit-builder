@@ -1,7 +1,7 @@
 {
  "room": "FortRoad",
  "about": "the road in: sellers catch the carts while they wait",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "store-barrel-1",
@@ -30,5 +30,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

@@ -1,7 +1,7 @@
 {
  "room": "GrainBend",
  "about": "wages are paid at the bend beside the dyer's trough",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "small-table-1",
@@ -11,14 +11,7 @@
     "fills": "small-table-1-spot"
    },
    "user": "the grain porters",
-   "why": "where the reckoning is done",
-   "pose": [
-    7.775,
-    4.595,
-    0.0,
-    4.1224
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
+   "why": "where the reckoning is done"
   },
   {
    "id": "small-table-1-stool",
@@ -29,14 +22,7 @@
     "side": "front"
    },
    "user": "the grain porters",
-   "why": "whoever works at the table",
-   "pose": [
-    7.208,
-    4.974,
-    0.0,
-    4.1224
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "why": "whoever works at the table"
   },
   {
    "id": "small-table-1-goods",

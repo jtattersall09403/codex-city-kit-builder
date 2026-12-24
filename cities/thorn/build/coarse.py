@@ -13,10 +13,10 @@ DROP = {'leaf', 'worn', 'cloth', 'relief', 'bark', 'weave'}
 @contextlib.contextmanager
 def mode():
     """Inside this, houses, landmarks and walls are massed."""
-    import harbour, landmarks, nature, props, shell, walls
+    import harbour, landmarks, nature, props, scene, shell, walls
     old = []; K, N = props.kit(), nature.kit()
     def swap(o, k, v): old.append((o, k, getattr(o, k))); setattr(o, k, v)
-    swap(props, 'kit', lambda: K); swap(nature, 'kit', lambda: N); M = mesh.Mesh; box, beam, lathe, grid = M.box, M.beam, M.lathe, M.grid
+    swap(scene, 'FAR', True); swap(props, 'kit', lambda: K); swap(nature, 'kit', lambda: N); M = mesh.Mesh; box, beam, lathe, grid = M.box, M.beam, M.lathe, M.grid
     tall = lambda o: np.ptp(np.asarray(o)[:, 1]) > 3.2; full, cut = parts.panel, parts.opening          # an arch you see sky or a gateway through stays open
     def opening(m, f, o, *a, **q):
         if tall(o): cut(m, f, o, *a, **q)

@@ -1,7 +1,7 @@
 {
  "room": "Arrival",
  "about": "what came off the last boat",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -15,6 +15,28 @@
    "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
   },
   {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "back-bench-1",
    "piece": "back bench",
    "role": "seat",
@@ -24,8 +46,8 @@
    "user": "the boatman",
    "why": "a seat out of the way, its back to the wall",
    "pose": [
-    -1.271,
-    -3.093,
+    -1.746,
+    -2.985,
     0.0,
     3.1637
    ],
@@ -44,7 +66,7 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    6.759,
+    -4.815,
     -3.469,
     0.0,
     3.1416
@@ -91,5 +113,6 @@
    "at": "zone:A",
    "why": "round the ferry bench: most visitors first set foot here"
   }
- ]
+ ],
+ "narrow": []
 }

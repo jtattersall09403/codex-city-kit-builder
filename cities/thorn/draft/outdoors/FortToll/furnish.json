@@ -1,7 +1,7 @@
 {
  "room": "FortToll",
  "about": "goods held at the toll",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "crates-1-goods",
@@ -21,5 +21,6 @@
    "at": "zone:A",
    "why": "where a cart stops"
   }
- ]
+ ],
+ "narrow": []
 }

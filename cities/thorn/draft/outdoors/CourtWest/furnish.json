@@ -1,7 +1,7 @@
 {
  "room": "CourtWest",
  "about": "a court before the hall, kept seemly",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "back-bench-1",
@@ -27,5 +27,6 @@
    "at": "zone:A",
    "why": "visitors stand here"
   }
- ]
+ ],
+ "narrow": []
 }

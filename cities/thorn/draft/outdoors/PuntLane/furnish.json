@@ -1,7 +1,7 @@
 {
  "room": "PuntLane",
  "about": "punts are lifted here at night",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,14 +14,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the boatmen",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -4.21,
-    -1.469,
-    0.0,
-    3.1416
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "cargo-1-goods",

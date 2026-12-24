@@ -1,7 +1,7 @@
 {
  "room": "Hearing",
  "about": "people wait here to be heard; nothing stands where a person is let go",
- "table": "c0dc935bdfa1",
+ "table": "00162121f402",
  "things": [
   {
    "id": "stall-1-goods",
@@ -15,6 +15,28 @@
    "why": "what lies ready to hand on the counter: petals, incense, candles, small bowls of oil"
   },
   {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "offerings",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "offerings",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "stall-2-goods",
    "role": "goods",
    "put": {
@@ -24,6 +46,28 @@
    "owner": "the Vicecanons",
    "amount": "full",
    "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
   },
   {
    "id": "stall-3-goods",
@@ -37,6 +81,28 @@
    "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
   },
   {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
    "id": "bench-1",
    "piece": "bench",
    "role": "seat",
@@ -44,14 +110,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -0.53,
-    3.693,
-    -0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "bench-2",
@@ -61,14 +120,7 @@
     "fills": "bench-2-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    14.287,
-    3.299,
-    -0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "small-table-1",
@@ -78,14 +130,7 @@
     "fills": "small-table-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "where the reckoning is done",
-   "pose": [
-    9.884,
-    1.381,
-    -0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
+   "why": "where the reckoning is done"
   },
   {
    "id": "small-table-1-stool",
@@ -96,14 +141,7 @@
     "side": "front"
    },
    "user": "the Vicecanons",
-   "why": "whoever works at the table",
-   "pose": [
-    9.202,
-    1.381,
-    -0.0,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "why": "whoever works at the table"
   },
   {
    "id": "small-table-1-goods",

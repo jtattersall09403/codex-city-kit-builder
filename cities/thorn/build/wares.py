@@ -16,7 +16,7 @@ def band(k, u, v):
 
 def turn(m, k, at, prof, n=10, round_=1., col=1., squash=1., v=None, close=True, u0=0., lump=0., seed=0):
     """A turned body: prof = (radius, height) from the foot; the row's own foot and top meet the body's."""
-    p = np.array(prof, float); big = p[:, 0].max(); n = n if big > .22 else min(n, 8) if big > .13 else 6; A = np.linspace(0, math.tau, n+1); r = np.random.default_rng(seed); w = 1+lump*r.uniform(-1, 1, (len(p), n)); w = np.c_[w, w[:, :1]]; at = np.asarray(at, float)
+    p = np.array(prof, float); big = p[:, 0].max(); n = n if big > .22 or n == 12 else min(n, 8) if big > .13 else 6; A = np.linspace(0, math.tau, n+1); r = np.random.default_rng(seed); w = 1+lump*r.uniform(-1, 1, (len(p), n)); w = np.c_[w, w[:, :1]]; at = np.asarray(at, float)
     G = np.stack([at[0]+p[:, :1]*np.cos(A)*w, at[1]+p[:, :1]*np.sin(A)*squash*w, np.broadcast_to(at[2]+p[:, 1:], w.shape)], -1); t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; t = t/t[-1] if v is None else np.asarray(v, float)
     c = np.broadcast_to(np.asarray(col, float), (len(p),))[:, None]*np.ones(n+1); m.grid('wares', G, band(k, u0+A[None]/math.tau*round_, t[:, None]), c, True, False)
 
@@ -31,9 +31,10 @@ def heap(m, k, at, r, h, n=8, col=1., squash=1., seed=0, low=.0):
 
 def slab(m, c, size, yaw=0., k='boards', col=1., u0=0., skip='b', v0=0.):
     """A board or a box of boards: the grain runs along its longest side."""
-    w, d, h = size; a, s = math.cos(yaw), math.sin(yaw); R = np.array([[a, -s], [s, a]]); f = lambda x, y, z: np.array([*(R@[x*w/2, y*d/2]), z*h])+c; t = WARES[k]; tall = (t[1]-t[0])*4
+    w, d, h = size; a, s = math.cos(yaw), math.sin(yaw); R = np.array([[a, -s], [s, a]]); f = lambda x, y, z: np.array([*(R@[x*w/2, y*d/2]), z*h])+c; t = WARES[k]; tall = (t[1]-t[0])*4; free = v0
     for name, q, L, T, g in (('t', [(-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)], w, d, 1.05), ('b', [(-1, 1, 0), (1, 1, 0), (1, -1, 0), (-1, -1, 0)], w, d, .4), ('f', [(-1, -1, 0), (1, -1, 0), (1, -1, 1), (-1, -1, 1)], w, h, .9), ('k', [(1, 1, 0), (-1, 1, 0), (-1, 1, 1), (1, 1, 1)], w, h, .8), ('r', [(1, -1, 0), (1, 1, 0), (1, 1, 1), (1, -1, 1)], d, h, .85), ('l', [(-1, 1, 0), (-1, -1, 0), (-1, -1, 1), (-1, 1, 1)], d, h, .8)):
         if name in skip: continue
+        if k == 'boards' and T/tall < .6: v0 = .40+(free*3.7 % 1)*max(.55-T/tall, 0)          # inside one plank, clear of its joints
         v1 = v0+T/tall; uv = band(k, [u0, u0+L, u0+L, u0], [v0, v0, v1, v1]) if L >= T or T < tall*1.02 else band(k, [u0, u0, u0+T, u0+T], [v0, v0+L/tall, v0+L/tall, v0]); m.quad('wares', *(f(*p) for p in q), uv, g*col)
 
 
@@ -54,12 +55,14 @@ def basket(fill=None, r=.27, h=.34, ears=True, seed=0, heaped=1.):
 
 
 def tray(fill, r=.34, seed=0):
-    m = Mesh(); turn(m, 'wicker', (0, 0, 0), [(r*.86, 0), (r, .075), (r*.93, .075), (r*.86, .03)], 10, 2, [.6, 1.05, .9, .5], v=[.1, .8, .9, .6]); heap(m, fill, (0, 0, .035), r*.86, .085, 8, seed=seed); return m
+    m = Mesh(); turn(m, 'wicker', (0, 0, 0), [(r*.86, 0), (r, .075), (r*.90, .06)], 12, 2, [.6, 1.05, .7], v=[.1, .8, .9]); heap(m, fill, (0, 0, .035), r*.86, .085, 8, seed=seed); return m
 
 
 def jar(k='sea', h=.78, r=.25, seed=0, lid=False, belly=.55):
     """A store jar, foot to lip, with the ware's painted belt round its shoulder."""
     m = Mesh(); f = r*.52; q = [(f, 0), (f*1.05, h*.04), (r*.86, h*.26), (r, h*belly), (r*.86, h*.74), (r*.50, h*.90), (r*.46, h*.94), (r*.62, h), (r*.50, h), (r*.40, h*.88)]; c = [.55, .7, .95, 1.05, 1.05, .9, .85, 1.1, .8, .25]; v = [0, .06, .30, .60, .80, .92, .95, 1, 1, .95]; keep = range(10) if h >= .6 else (0, 2, 3, 4, 6, 7, 9) if h >= .42 else (0, 3, 4, 6, 7); turn(m, k, (0, 0, 0), [q[i] for i in keep], 11 if h > .75 else 9, 1, [c[i] for i in keep], v=[v[i] for i in keep], u0=seed*.37)
+    if h > .6:
+        for g in (-1, 1): Q = [np.array([g*r*x, 0, h*z]) for x, z in ((.50, .885), (.80, .915), (1.02, .86), (1.05, .78), (.93, .68))]; [pole(m, a_, b_, .019, k, 5, .95) for a_, b_ in zip(Q, Q[1:])]
     if lid: turn(m, 'boards', (0, 0, h-.005), [(r*.60, 0), (r*.60, .03), (.02, .035)], 10, 1, [.7, 1, 1]); turn(m, 'rope', (0, 0, h+.03), [(.03, 0), (.045, .03), (.0, .06)], 6, .3)
     elif h >= .5: turn(m, 'iron', (0, 0, h*.86), [(r*.45, 0), (.0, .001)], 10, 1, .18)
     m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
@@ -82,7 +85,7 @@ def sack(open_=None, h=.62, r=.24, seed=0, col=1.):
 
 def laid(seed=0, col=1.):
     """A full sack lying down, 0.7 long."""
-    m = Mesh(); s = sack(None, .70, .20, seed, col)
+    m = Mesh(); s = sack(None, .70, .20, seed, col); A = np.linspace(0, math.tau, 9); turn(s, 'sack', (0, 0, 0), [(.0, .012), (.12, .0), (.186, .02)], 8, .8, np.array([.9, .95, .9])*col, squash=.82, v=[.5, .3, .1])
     for P, U, C, N in s.parts['wares']: Q = np.stack([P[..., 2]-.35, P[..., 1], .165-P[..., 0]*.82], -1); M = np.stack([N[..., 2], N[..., 1], -N[..., 0]], -1); m.tris('wares', Q, U, C*np.clip(.72+Q[..., 2:]*1.2, .5, 1.08), M)
     m.solid((0, 0, .15), (.68, .36, .3)); return m
 
@@ -109,9 +112,10 @@ def crate(w=.72, d=.52, h=.46, fill=None, seed=0):
 
 
 def barrel(h=.86, r=.29, seed=0, fill=None):
-    m = Mesh(); p = [(r*.82, 0), (r*.93, h*.2), (r, h*.5), (r*.93, h*.8), (r*.82, h)]; n = 10; A = np.linspace(0, math.tau, n+1); P = np.array(p); G = np.stack([P[:, :1]*np.cos(A), P[:, :1]*np.sin(A), np.broadcast_to(P[:, 1:], (5, n+1))], -1); U = np.array([[(0, 0)]*(n+1)]*5, float)
-    for i in range(5): U[i] = band('boards', h*i/4+np.arange(n+1)*.0, .08+.84*np.abs(((np.arange(n+1)/n*2) % 2)-1))
-    m.grid('wares', G, U, np.array([.55, .85, 1., .95, .85])[:, None]*np.where(np.arange(n+1) % 2, 1.05, .92), True, False)
+    m = Mesh(); P = np.array([(r*.82, 0), (r*.95, h*.25), (r, h*.5), (r*.95, h*.75), (r*.82, h)]); n = 11; t = np.random.default_rng(seed+5)          # each stave a plank of its own, end to end
+    for i in range(n):
+        A = np.array([i, i+1])*math.tau/n; G = np.stack([P[:, :1]*np.cos(A), P[:, :1]*np.sin(A), np.broadcast_to(P[:, 1:], (5, 2))], -1); u = t.uniform(0, 3); v = (.345, .965) if i % 2 else (.965, .345)
+        m.grid('wares', G, band('boards', np.linspace(u, u+h*.7, 5)[:, None]*np.ones(2), np.array(v)[None]*np.ones((5, 1))), np.array([.55, .88, 1., .95, .82])[:, None]*np.ones(2)*t.uniform(.86, 1.12), True, False)
     for z in (.12, .30, .88): q = np.interp(z, [0, .2, .5, .8, 1], [.82, .93, 1, .93, .82])*r+.007; turn(m, 'iron', (0, 0, z*h), [(q, -.026), (q, .026)], n, 1)
     if fill: heap(m, fill, (0, 0, h-.10), r*.78, .16, 8, seed=seed); turn(m, 'boards', (0, 0, h-.12), [(r*.76, 0), (r*.78, .12), (r*.82, .12)], n, 1, [.3, .7, .9])
     else: a = np.arange(n)*math.tau/n; m.poly('wares', np.stack([r*.77*np.cos(a), r*.77*np.sin(a), 0*a+h-.03], -1), band('boards', .5+r*np.cos(a), .5+.40*np.sin(a)), .8); turn(m, 'boards', (0, 0, h-.03), [(r*.77, 0), (r*.79, .03), (r*.82, .03)], n, 1, [.45, .8, 1.])
@@ -120,10 +124,10 @@ def barrel(h=.86, r=.29, seed=0, fill=None):
 
 def coil(r=.27, n=3):
     """A rope laid down in turns, its end over the top."""
-    m = Mesh(); A = np.linspace(0, math.tau, 9)
+    m = Mesh(); A = np.linspace(0, math.tau, 15)
     for i in range(n):
-        q = r*(1-.04*i); c = np.linspace(0, math.tau, 5); C = np.stack([q*np.cos(A), q*np.sin(A), 0*A+.034+i*.056], -1); O = np.stack([np.cos(A), np.sin(A), 0*A], -1); G = C[:, None]+.034*(np.cos(c)[None, :, None]*O[:, None]+np.sin(c)[None, :, None]*np.array([0, 0, 1.])); m.grid('wares', G, band('rope', A[:, None]*q, c[None]/math.tau), np.clip(.7+.3*np.sin(c), .45, 1.)[None]*np.ones((9, 1)), True, True)
-    pole(m, (r*.9, 0, n*.056+.02), (-r*.2, r*.5, n*.056+.03), .024, 'rope', 5); m.solid((0, 0, n*.025), (r*2, r*2, n*.06)); return m
+        q = r*(1-.05*i); c = np.linspace(0, math.pi, 4)-.6; C = np.stack([q*np.cos(A), q*np.sin(A), 0*A+.034+i*.056], -1); O = np.stack([np.cos(A), np.sin(A), 0*A], -1); G = C[:, None]+.034*(np.cos(c)[None, :, None]*O[:, None]+np.sin(c)[None, :, None]*np.array([0, 0, 1.])); m.grid('wares', G, band('rope', A[:, None]*q, c[None]/math.tau), np.clip(.7+.3*np.sin(c), .45, 1.)[None]*np.ones((15, 1)), True, False)
+    turn(m, 'rope', (0, 0, 0), [(r*.86, .01), (r*.80, n*.05)], 14, 2, .5); pole(m, (r*.9, 0, n*.056+.02), (-r*.2, r*.5, n*.056+.03), .024, 'rope', 5); m.solid((0, 0, n*.025), (r*2, r*2, n*.06)); return m
 
 
 def bolt(i, w=.62, r=.075, k=0.):
@@ -145,9 +149,9 @@ def bolts(n=7, seed=0):
 
 def hung(i, w=.62, h=1.05, seed=0):
     """A length of dyed cloth over a rail at its top edge: falls to both sides, moved a little by the air."""
-    m = Mesh(); r = np.random.default_rng(seed); S = np.linspace(0, 1, 5); T = np.linspace(0, 1, 4); u = .5*(i % 8)
+    m = Mesh(); r = np.random.default_rng(seed); S = np.linspace(0, 1, 5); T = np.linspace(0, 1, 5 if h > .9 else 4); u = .5*(i % 8)
     for g, L in ((-1, h), (1, h*r.uniform(.45, .8))):
-        G = np.array([[(-w/2+w*s*(1-.05*t), g*(.03+.05*t*math.sin(6*s+seed)*1.), -L*t-.02*math.sin(5*s+1)*t) for s in S] for t in T]); U = band('bolts', u+.02+.46*S[None], (1-T[:, None]*.96)); c = (1.02-.18*np.abs(np.sin(6*S+seed)))[None]*np.ones((4, 1)); m.grid('wares', G, U, c, True, g > 0); m.grid('wares', G-[0, g*.004, 0], U, c*.6, True, g < 0)
+        G = np.array([[(-w/2+w*s*(1-.05*t), g*(.028+.05*t*(1+math.sin(6*s+seed))), -L*t-.02*math.sin(5*s+1)*t) for s in S] for t in T]); U = band('bolts', u+.02+.46*S[None], np.where(np.arange(len(T)) % 2, .02, .98)[:, None]); c = (1.02-.26*np.abs(np.sin(6*S+seed)))[None]*np.linspace(1, .92, len(T))[:, None]; m.grid('wares', G, U, c, True, g > 0); m.grid('wares', G-[0, g*.004, 0], U, c*.6, True, g < 0)
     return m
 
 
@@ -165,19 +169,25 @@ def rug(L=1.7, w=.95, fall=0.):
 
 
 def bale(seed=0):
-    """Goods sewn in sacking and roped both ways."""
-    m = Mesh(); w, d, h = .74, .50, .44; slab(m, (0, 0, 0), (w, d, h), 0, 'sack', 1., seed*.7, 'b')
-    for x in (-.2, .2): slab(m, (x, 0, 0), (.035, d+.03, h+.015), 0, 'rope', .9, 0, 'b')
-    slab(m, (0, 0, h*.5), (w+.03, d+.03, .035), 0, 'rope', .9, .3, 'b'); m.solid((0, 0, h/2), (w, d, h)); return m
+    """Goods sewn in sacking and roped both ways: it bulges between the ropes and is drawn in under them, its ends folded over."""
+    m = Mesh(); r = np.random.default_rng(seed); w, d, h = .76, .50, .46; X = np.array([-.5, -.485, -.40, -.27, -.13, 0, .13, .27, .40, .485, .5])*w; F = np.array([.72, .90, 1., .955, 1., 1.03, 1., .955, 1., .90, .72]); n = 16; A = np.linspace(0, math.tau, n+1)+math.pi/16
+    c, s = np.cos(A), np.sin(A); e = .42; sx, sz = np.sign(c)*np.abs(c)**e, np.sign(s)*np.abs(s)**e; J = 1+.035*r.uniform(-1, 1, (len(X), n)); J = np.c_[J, J[:, :1]]; Y = F[:, None]*sx*d/2*J; Z = h/2+F[:, None]*sz*h/2*J; Z = np.maximum(Z, .0); G = np.stack([np.broadcast_to(X[:, None], Y.shape), Y, Z], -1)
+    m.grid('wares', G, band('sack', A[None]*.32+seed*.17, (.06+.66*(X/w+.5))[:, None]), np.clip(.80+.24*sz, .5, 1.05)[None]*np.array([.8, .92, 1, .82, 1, 1, 1, .82, 1, .92, .8])[:, None], True, False)
+    for q in (0, -1): P = G[q, :-1]; P = P if q else P[::-1]; m.poly('wares', P, band('sack', P[:, 1]+.4, .1+P[:, 2]*1.1), .78)
+    rope = lambda C, O, t: m.grid('wares', np.stack([C-t*.018, C+O*.020, C+t*.018], 0), band('rope', np.linspace(0, 1.6, len(C))[None], np.array([[.1], [.5], [.9]])), np.array([.55, 1., .55])[:, None]*np.ones((3, len(C))), True, False)
+    for x in (-.27, .27): k = np.interp(x*w, X, F); C = np.stack([np.full(n+1, x*w), k*sx*d/2*1.012, h/2+k*sz*h/2*1.012], -1); rope(C, np.stack([0*A, c, s], -1), np.array([-1., 0, 0]))
+    xs = np.array([-.5, -.46, -.27, 0, .27, .46, .5])*w; t = np.interp(xs, X, F)*h/2+h/2; C = np.stack([xs, 0*xs+r.uniform(-.03, .03), t+.006], -1); rope(C, np.array([[0, 0, 1.]]*7), np.array([0, 1., 0])); [rope(np.array([[g*w*.503, 0, z] for z in ((.03, h/2, h*.86) if g > 0 else (h*.86, h/2, .03))]), np.array([[g, 0, 0.]]*3), np.array([0, 1., 0.])) for g in (-1, 1)]
+    for x in (-.27, .27): turn(m, 'rope', (x*w, C[0, 1], h*.985), [(.0, .045), (.034, .022), (.030, .0)][::-1], 7, .3, [.6, .9, 1.])
+    m.solid((0, 0, h/2), (w, d, h)); return m
 
 
 def wheel(m, c, r, yaw=0.):
     """A cart's wheel in the plane of its axle's end: felloe, tyre, hub and eight spokes."""
-    A = np.linspace(0, math.tau, 11); a, s = math.cos(yaw), math.sin(yaw); at = lambda x, q, z: np.array([c[0]+x*a-q*s, c[1]+x*s+q*a, c[2]+z])
-    for q0, q1, k, f in ((r, .035, 'iron', 1), (r-.075, .035, 'boards', -1)): G = np.array([[at(q0*math.cos(t), y, q0*math.sin(t)) for t in A] for y in (-q1, q1)]); m.grid('wares', G, band(k, A[None]*q0, np.array([[.1], [.9]])), .8, True, f < 0)
-    for g in (-1, 1): G = np.array([[at(q*math.cos(t), g*.035, q*math.sin(t)) for t in A] for q in (r-.075, r)]); m.grid('wares', G, band('boards', A[None]*r, np.array([[.1], [.45]])), .95, True, g < 0)
+    A = np.linspace(0, math.tau, 17); a, s = math.cos(yaw), math.sin(yaw); at = lambda x, q, z: np.array([c[0]+x*a-q*s, c[1]+x*s+q*a, c[2]+z])
+    for q0, q1, k, f in ((r, .027, 'iron', 1), (r-.075, .035, 'boards', -1)): G = np.array([[at(q0*math.cos(t), y, q0*math.sin(t)) for t in A] for y in (-q1, q1)]); m.grid('wares', G, band(k, A[None]*q0, np.array([[.1], [.9]])), .8, True, f < 0)
+    for g in (-1, 1): G = np.array([[at(q*math.cos(t), g*.035, q*math.sin(t)) for t in A] for q in (r-.075, r-.012)]); m.grid('wares', G, band('boards', A[None]*r, np.array([[.42], [.60]])), .95, True, g < 0)
     for i in range(8): t = i*math.tau/8; pole(m, at(.05*math.cos(t), 0, .05*math.sin(t)), at((r-.07)*math.cos(t), 0, (r-.07)*math.sin(t)), .024, n=3)
-    pole(m, at(0, -.10, 0), at(0, .10, 0), .065, n=7, col=.8)
+    pole(m, at(0, -.10, 0), at(0, .10, 0), .062, n=9, col=.8); [pole(m, at(0, g*.075-.012, 0), at(0, g*.075+.012, 0), .070, 'iron', 9) for g in (-1, 1)]
 
 
 def cart(load=('sack', 'gourd'), seed=0):
@@ -185,7 +195,7 @@ def cart(load=('sack', 'gourd'), seed=0):
     m = Mesh(); z = .52; w, L = .86, 1.35
     for i in range(4): slab(m, ((i-1.5)*w/4, .1, z), (L, w/4-.008, .03), math.pi/2, 'boards', .9+.05*(i % 2), i*.8, '', .1+.2*i)
     for g in (-1, 1):
-        pole(m, (g*w/2, .1+L/2, z), (g*w*.42, -1.42, .42), .03, n=5); [slab(m, (g*(w/2+.01), .1+y*L/2.2, z), (.045, .045, .36), 0, 'boards', .8, y) for y in (-1, 0, 1)]
+        pole(m, (g*w/2, .1+L/2, z), (g*w*.42, -1.42, .42), .03, n=5); [slab(m, (g*(w/2+.01), .1+y*L/2.2, z), (.045, .045, .39), 0, 'boards', .8, y) for y in (-1, 0, 1)]
         for q in (.12, .27): slab(m, (g*(w/2+.01), .1, z+q), (L, .02, .09), math.pi/2, 'boards', 1., q*3, '', .3)
         wheel(m, (g*(w/2+.12), .16, .40), .40, math.pi/2); pole(m, (g*w*.40, -.75, z-.05), (g*w*.40, -.80, .0), .024, n=4)
     slab(m, (0, .1+L/2, z+.03), (w, .025, .32), 0, 'boards', .95, 1.); pole(m, (-w/2-.12, .16, .40), (w/2+.12, .16, .40), .03, n=5); r = np.random.default_rng(seed)
@@ -199,17 +209,21 @@ def rack(kind='cloth', seed=0, L=2.3, h=1.75):
     m = Mesh(); r = np.random.default_rng(seed)
     for g in (-1, 1): [pole(m, (g*L/2+g*.02, q*.34, 0), (g*L/2, -q*.05, h+.06), .03, n=5, col=.9) for q in (-1, 1)]; pole(m, (g*L/2, -.24, .5), (g*L/2, .24, .5), .02, n=4)
     rails = ((0, h),) if kind == 'cloth' else ((-.0, h), (0, h-.62)); [pole(m, (-L/2-.12, y, z), (L/2+.12, y, z), .024, n=5) for y, z in rails]; x = -L/2+.12
+    for g in (-1, 1): [pole(m, (g*L/2+u*.055, v*.05, h-.03+u*v*.03), (g*L/2-u*.055, v*.05, h+.03), .013, 'rope', 4) for u in (-1, 1) for v in (-1, 1)]; pole(m, (g*L/2, 0, h-.035), (g*L/2, 0, h+.035), .058, 'rope', 7, .85)          # lashed where the trestle crosses the rail
     if kind == 'cloth':
         while x < L/2-.4: w = r.uniform(.42, .62); m.add(hung(int(r.integers(8)), w, r.uniform(.8, 1.25), int(r.integers(9))), (x+w/2, 0, h+.024)); x += w+r.uniform(.03, .12)
     else:
         for y, z in rails:
-            for q in np.arange(-L/2+.14, L/2-.08, .19): bunch(m, (q+r.uniform(-.02, .02), y, z-.02), 'fish' if kind == 'fish' else ['greens', 'greens', 'petals', 'madder'][int(r.integers(4))], .40 if kind == 'fish' else .34, .055 if kind == 'fish' else .085, r.uniform(0, 3))
+            for q in np.arange(-L/2+.14, L/2-.08, .19): bunch(m, (q+r.uniform(-.02, .02), y, z-.02), 'fish' if kind == 'fish' else ['greens', 'greens', 'petals', 'madder'][int(r.integers(4))], .46 if kind == 'fish' else .34, .075 if kind == 'fish' else .085, 0. if kind == 'fish' else r.uniform(0, 3))
     m.solid((0, 0, h/2), (L+.1, .3, h)); return m
 
 
 def bunch(m, at, k, h=.34, r=.08, yaw=0.):
-    """Something tied and hung head down: herbs, peppers, a split fish."""
-    a, b, c, d = HEAPS[k]; n = 3; A = np.linspace(0, math.tau, n+1)+yaw; p = [(.012, 0), (r*.5, -h*.3), (r, -h*.68), (.01, -h)]; sq = .35 if k == 'fish' else 1.; G = np.array([[(at[0]+q*math.cos(t)*(1 if k != 'fish' else sq), at[1]+q*math.sin(t), at[2]+z) for t in A] for q, z in p]); U = np.array([[(a+(c-a)*(.08+.84*abs((i/2*2) % 2-1)), b+(d-b)*(.95+.9*z/h)) for i in range(n+1)] for q, z in p]); m.grid('wares', G, U, np.array([.6, .85, 1., .7])[:, None]*np.ones(n+1), True, False)
+    """Something tied and hung head down: herbs, peppers, a fish."""
+    if k == 'fish':          # its tail fin at the cord, then the narrow of it, the body and the head; dark back, pale belly
+        a, b, c, d = HEAPS['salt']; A = np.arange(5)*math.tau/4; p = [(.62, .012, .0), (.20, .012, .17), (.72, .034, .42), (1., .042, .66), (.72, .034, .86), (.10, .008, 1.)]
+        G = np.array([[(at[0]+r*q*math.cos(t), at[1]+w*math.sin(t), at[2]-h*z) for t in A] for q, w, z in p]); U = np.array([[(a+(c-a)*(.2+.5*z), b+(d-b)*(.5+.35*math.cos(t))) for t in A] for q, w, z in p]); s = .5+.5*np.cos(A)[None]*np.ones((6, 1)); C = (1-s)[..., None]*np.array([.30, .38, .43])+s[..., None]*np.array([.86, .86, .80]); C[0] *= .6; C[4] *= .82; m.grid('wares', G, U, C, True, False); return
+    a, b, c, d = HEAPS[k]; n = 3; A = np.linspace(0, math.tau, n+1)+yaw; p = [(.012, 0), (r*.5, -h*.3), (r, -h*.68), (.01, -h)]; sq = .3 if k == 'fish' else 1.; G = np.array([[(at[0]+q*math.cos(t), at[1]+q*math.sin(t)*sq, at[2]+z) for t in A] for q, z in p]); U = np.array([[(a+(c-a)*(.08+.84*abs((i/2*2) % 2-1)), b+(d-b)*(.95+.9*z/h)) for i in range(n+1)] for q, z in p]); m.grid('wares', G, U, np.array([.6, .85, 1., .7])[:, None]*np.ones(n+1), True, False)
 
 
 def string(k='madder', L=2.6, step=.24, seed=0, sag=.16):
@@ -223,9 +237,9 @@ def steps(fills, w=1.5, n=3, seed=0):
     """A seller's stepped shelf, the goods rising to the back; 0.9 deep."""
     m = Mesh(); r = np.random.default_rng(seed); k = 0
     for i in range(n):
-        z = .22+i*.24; y = -.30+i*.30; slab(m, (0, y, z), (w, .29, .03), 0, 'boards', 1., i*.9, '', .1+.25*i); slab(m, (0, y-.135, z-.05), (w, .02, .08), 0, 'boards', .8, i*.5, 'b')
+        z = .22+i*.24; y = -.30+i*.30; slab(m, (0, y, z), (w, .29, .03), 0, 'boards', 1., i*.9, '', .1+.25*i); slab(m, (0, y-.115, z-.06), (w, .03, .06), 0, 'boards', .8, i*.5, 'b')
         for g in (-1, 1): slab(m, (g*(w/2-.05), y, 0), (.05, .24, z), 0, 'boards', .7, i, 'bt')
-        for x in np.linspace(-w/2+.19, w/2-.19, max(2, round(w/.40))):
+        for x in np.linspace(-w/2+.19, w/2-.19, max(2, round(w/.40))) if fills else ():
             f = fills[k % len(fills)]; k += 1; at = (x+r.uniform(-.02, .02), y, z+.03)
             if f in ('sea', 'earth'): m.add(jar(f, r.uniform(.24, .34), r.uniform(.09, .12), k), at)
             elif f == 'bowls': m.add(bowlset('earth' if k % 2 else 'sea', k), at, r.uniform(0, 1), .62)
@@ -243,11 +257,14 @@ def timber(L=2.6, n=9, seed=0):
 
 
 def millstone():
-    m = Mesh(); turn(m, 'iron', (0, 0, 0), [(.42, 0), (.43, .13), (.40, .15), (.07, .15), (.06, .02)], 14, 2, [2.2, 2.7, 3., 2.8, .6]); return m
+    m = Mesh(); m.lathe('ashlar', (0, 0, 0), [(.43, 0), (.44, .02), (.44, .13), (.425, .15), (.09, .165), (.07, .15), (.07, .03)], 16, np.array([.6, .8, .95, 1.05, 1., .5, .3])); turn(m, 'boards', (0, 0, .03), [(.068, 0), (.064, .24), (.05, .26), (0., .26)], 8, 1, [.5, .9, 1., 1.]); m.solid((0, 0, .09), (.86, .86, .18)); return m
 
 
 def netting(seed=0):
-    """A net in a heap, its floats and cord on top."""
-    m = Mesh(); r = np.random.default_rng(seed); turn(m, 'rope', (0, 0, 0), [(.42, 0), (.40, .12), (.26, .24), (.05, .29)], 10, 3, [.5, .75, .95, 1.], lump=.14, seed=seed, v=[0, .4, .75, 1.], squash=.8)
-    for i in range(7): a = r.uniform(0, 6.3); q = r.uniform(.12, .36); turn(m, 'earth', (q*math.cos(a), .8*q*math.sin(a), .27-.45*q), [(.0, -.045), (.05, .0), (.0, .045)], 5, .3, v=[.2, .3, .4])
-    m.solid((0, 0, .1), (.8, .62, .2)); return m
+    """Nets put away for the day: rolled along their head rope, tied in three places, the corks showing."""
+    m = Mesh(); r = np.random.default_rng(seed); X = np.linspace(-.55, .55, 7); A = np.linspace(0, math.tau, 8)
+    for y, z, q in ((-.13, .13, .13), (.14, .13, .14), (0., .33, .12)):
+        w = q*(1+.16*np.sin(X*9+r.uniform(0, 6))); G = np.stack([np.stack([np.full(8, x), y+a*np.cos(A), z+a*np.sin(A)*.94], -1) for x, a in zip(X, w)]); m.grid('wares', G, band('rope', A[None]*.9+X[:, None]*.4, (X[:, None]*2.2+A[None]*.3) % .98), (.62+.24*np.sin(A))[None]*np.ones((7, 1)), True, False)
+        for x in (-.55, .55): g = 1 if x > 0 else -1; a = np.arange(7)*math.tau/7*g; a_ = w[-1 if g > 0 else 0]; m.poly('wares', np.stack([np.full(7, x), y+a_*np.cos(a), z+a_*.94*np.sin(a)], -1), band('rope', .3+.12*np.cos(a), .5+.4*np.sin(a)), .55)
+    for i in range(8): x = -.5+i*.14; turn(m, 'earth', (x, -.13-.13*math.cos(.4), .16+.1*math.sin(i)), [(.0, -.045), (.042, .0), (.0, .045)], 5, .3, v=[.2, .3, .4])
+    m.solid((0, 0, .2), (1.1, .5, .4)); return m

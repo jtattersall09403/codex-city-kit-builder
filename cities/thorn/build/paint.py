@@ -89,11 +89,10 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 
 
 def plaster(o):
-    """Warm limewash trowelled in broad sweeps. Stains belong to the building, so they are vertex colour, not here."""
-    m = 4.; det, hd = field.grain('white_plaster_rough_01'); q = field.noise
-    c = np.array([1., .82, .60], 'f4')*np.clip(det, .6, 1.4)[..., None]**.8; c = c*(1+.055*q(5, 3, 22)[..., None]*np.array([.7, 1., 1.4], 'f4')); lines = q(8, 24, 420, .7, 5.)
-    h = .0012*hd+.0042*q(6, 3, 18, 1.8)+.0008*lines; crack = (1-field.ease(np.abs(q(9, 4, 26, 1.2)), .002, .010))*field.ease(q(10, 2, 8), .7, 1.6); h -= .0012*crack
-    keep(o, 'plaster', c*(1-.28*crack+.03*lines)[..., None], h, .08, m, (.60, .49, .345), kind='plaster', depth=.7)
+    """Limewash painted as a wall by the shared recipe: rain at its top, damp at its foot, old coats, cracks. lime.py lays it."""
+    from sheets.plaster import Plaster, plaster as shared
+    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.045, fallen=.003, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
+    keep(o, 'plaster', c, h, s, m, (.60, .49, .345))
 
 
 def _blocks(seed, second, *a, **k):
@@ -184,13 +183,13 @@ def wares(o):
     def row(k): a, b = skins.WARES[k]; i0, i1 = round((1-b)*N), round((1-a)*N); return np.s_[i0:i1], np.broadcast_to((np.arange(N)+.5)[None]/N*4, (i1-i0, N)).astype('f4'), np.broadcast_to((1-(np.arange(i1-i0)+.5)/(i1-i0))[:, None], (i1-i0, N)).astype('f4'), (b-a)*4          # u in metres, v from 0 at the foot to 1 at the top
     big, mid, fine = fn(7101, 2, 16, 1.4), fn(7102, 10, 80, 1.), fn(7103, 80, 500, .3)
     # boards: from the shared timber recipe
-    wc, wh, ws, _ = woods.timber(woods.Wood(base=(136, 100, 66), grey=.3, wear=.5, checks=.6, knots=5., joints=False, seed=21), n=1024, table={f'board{i}': .25 for i in range(8)}); g, u, v, t = row('boards'); n = g.stop-g.start; k = min(n, 1024); q = lambda a: np.concatenate([a[:k]]*2, 1); c[g][:k], h[g][:k], s[g][:k] = q(wc), q(wh), q(ws); c[g][k:] = c[g][k-1:k]
+    wc, wh, ws, _ = woods.timber(woods.Wood(base=(122, 86, 56), grey=.18, wear=.28, checks=.35, knots=4., joints=False, seed=21), n=1024, table={f'board{i}': .25 for i in range(8)}); g, u, v, t = row('boards'); n = g.stop-g.start; k = min(n, 1024); q = lambda a: np.concatenate([a[:k]]*2, 1); c[g][:k], h[g][:k], s[g][:k] = q(wc), q(wh), q(ws); c[g][k:] = c[g][k-1:k]
     # wicker: withies over and under upright rods
     g, u, v, t = row('wicker'); a, b = u/.05, v*t/.018; j = np.floor(b).astype(int); over = np.sin(math.pi*(a+(j % 2))); lay = np.sqrt(np.clip(1-((b % 1)*2-1)**2, 0, 1)); tone = np.random.default_rng(5).uniform(.7, 1.2, 64)[j % 64]
     h[g] = .006*lay*(.6+.4*over); c[g] = lin((178, 132, 78))*(tone*(.42+.58*lay)*(.75+.25*over)*(1+.10*mid[g]))[..., None]; c[g] = field.mix(c[g], lin((108, 70, 40)), ease(over, .8, 1)*0+(np.isin(j % 12, (4, 5)))*.75)
     # sacking: a coarse weave with a stitched seam and a stencilled mark of the counted house
-    g, u, v, t = row('sack'); w = .5*np.sin(2*math.pi*u/.008)+.5*np.sin(2*math.pi*v*t/.008); h[g] = .0009*w+.006*fn(7104, 3, 20, 1.4)[g]; c[g] = lin((190, 164, 120))*(1+.07*w+.12*mid[g]+.12*big[g]+.06*fine[g])[..., None]
-    m = (u % 1.)-.5; y_ = (v-.52)*t; tri = [(np.abs(m-x_)*1.7+(y_-.02) < .035) & (y_ > -.045) for x_ in (-.09, 0, .09)]; ring_ = np.abs(np.hypot(m, y_*1.0)-.135) < .008; c[g] = field.mix(c[g], lin((96, 34, 36)), .75*(np.any(tri, 0) | (ring_ & (np.abs(y_) < .15)))*ease(fine[g]+mid[g], -1.6, .4))
+    g, u, v, t = row('sack'); w = .5*np.sin(2*math.pi*u/.008)+.5*np.sin(2*math.pi*v*t/.008); fold = np.sin(2*math.pi*u*7+1.6*big[g]+2.*np.sin(u*9))*ease(v, .45, .95)+.5*fn(7104, 3, 20, 1.4)[g]; h[g] = .0009*w+.012*fold; c[g] = lin((168, 140, 98))*(1+.07*w+.12*mid[g]+.10*big[g]+.06*fine[g]+.17*fold)[..., None]*(.62+.38*ease(v, .0, .25))[..., None]
+    m = np.abs((u % 1.)-.5); y_ = np.abs((v-.44)*t); st = (np.floor(m/.010)+np.floor(y_/.010))*.010; ink = ((st < .115) & (st > .085)) | (st < .035) | ((y_ > .118) & (y_ < .128) & (m < .13)); c[g] = field.mix(c[g], lin((74, 48, 40)), .72*ink*ease(fine[g]+mid[g], -1.5, .5))          # the stencil: a stepped diamond, a counted house's mark
     # rope: strands laid slantwise
     g, u, v, t = row('rope'); b = v*t/.028; p_ = (u/.05+(b % 1)*.8) % 1; round_ = np.sqrt(np.clip(1-((b % 1)*2-1)**2, 0, 1)); h[g] = .010*round_*(.7+.3*np.sin(math.pi*p_)); c[g] = lin((170, 140, 92))*((.35+.65*round_)*(.55+.45*np.sin(math.pi*p_)))[..., None]*(1+.12*mid[g])[..., None]
     g, u, v, t = row('iron'); c[g] = lin((62, 56, 50))*(1+.25*mid[g]+.2*fine[g])[..., None]; c[g] = field.mix(c[g], lin((112, 62, 34)), .5*ease(mid[g], .3, 1.4)); s[g] = .35; h[g] = .001*mid[g]
