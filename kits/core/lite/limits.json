@@ -1,8 +1,8 @@
 {
- "view": {"triangles": 700000, "draws": 2000},
- "square": {"triangles": 700000, "draws": 2000, "lights": 29},
+ "view": {"triangles": 1000000, "draws": 1000, "sheets": 90, "lights": 35},
+ "square": {"triangles": 1000000, "loose": 2000, "lights": 35},
  "model": {"triangles": 6000, "sheets": 9},
  "building": {"triangles": 40000, "sheets": 15},
  "lamp_gap": 8.4,
- "places": {"gideon": {"view": {"triangles": 1600000}, "square": {"triangles": 1600000, "lights": 109}}}
+ "places": {"gideon": {"view": {"triangles": 1600000, "draws": 2000, "lights": 109}, "square": {"triangles": 1600000, "loose": 20000, "lights": 109}}}
 }

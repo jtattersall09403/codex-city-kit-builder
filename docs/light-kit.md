@@ -47,7 +47,7 @@ seen from the step in front of it, with what stands before it.
 - One mesh a building is right, but each sheet on it is one draw: 9 shapes at most, 15 for a landmark. With 17 to 24 sheets in the city, choose each building's 9 before modelling it.
 - A merged mesh stays under about 20 m, or it is drawn whole when any corner is in view. Curtain walls and paving are cut into runs.
 - At 1 m a repeat, a 2048 atlas sheet is 2,048 pixels a metre: four times too fine. Doors and windows go on a 1024 sheet at about 500 pixels a metre.
-- The whole city: 700,000 triangles and 2,000 draws in the heaviest 25 cells, never over 1,000,000 and 2,800. Report it at each push with the picture.
+- The whole city: the budget in [cost](cost.md), counted by `python kits/core/lite/cost.py <city>` as you model and at each push.
 
 **4. What our intake reads from your branch** (a script writes it, seconds; path `cities/<city>/draft/`, json committed, game files not)
 1. `bases.json`: key, model path, bounds, STAT or DOOR. Model files are unique by city prefix (`ARGTso`, `ARGTho`) under `meshes/Argonia/<City>/`.

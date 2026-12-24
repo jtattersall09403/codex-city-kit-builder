@@ -1,0 +1,62 @@
+"""Cliff runs join: whatever the seed, length or turn, every piece ends in its country's one outline, inside its budget, with solids."""
+import sys
+import unittest
+from math import radians
+from pathlib import Path
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kits/core'))
+try:
+    import fast_simplification, scipy, skimage  # noqa: F401, E401
+    from lite import cliff
+except ImportError:
+    cliff = None
+
+
+@unittest.skipIf(cliff is None, 'the sculptor needs scipy, scikit-image and fast-simplification')
+class Cliffs(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.C = C = cliff.Country('stone', seed=5, beds=(.4, 1.4), joints=(1., 3.), setback=.4)
+        cls.runs = [cliff.run(C, 1, 6, 5), cliff.run(C, 2, 10, 5), cliff.run(C, 3, 0, 5, turn=60), cliff.run(C, 4, 0, 5, turn=-60, radius=5)]
+
+    def ends(self, m):
+        """The surface over each end of a run, in that end's own frame: how far out it stands at each height."""
+        V = m.face[0]; s = V[0, :, 0]; out = []
+        for x in (0., m.length):
+            i = int(np.abs(s - x).argmin()); d, z = V[:m.lip, i, 1], V[:m.lip, i, 2]; out.append(np.interp(np.arange(-1, 4.8, .1), z, d))
+        return out
+
+    def test_any_end_meets_any_other(self):
+        E = [e for m in self.runs for e in self.ends(m)]
+        self.assertLess(max(np.abs(a - b).max() for a in E for b in E), .07)
+
+    def test_the_lap_closes_a_turn(self):
+        for m in self.runs[:2]:                     # half a metre past each end the face runs on into the hill
+            s = m.face[0][0, :, 0]; self.assertAlmostEqual(float(s.min()), -cliff.LAP, 2); self.assertAlmostEqual(float(s.max()), m.length + cliff.LAP, 2)
+
+    def test_budget_far_and_solids(self):
+        for m in self.runs:
+            self.assertLessEqual(m.count, 1500); self.assertLess(m.far.count, .3 * m.count); self.assertGreater(len(m.hulls), 0)
+            self.assertTrue(all(np.isfinite(r[0]).all() for r in m.merged().values()))
+
+    def test_corner_turns(self):
+        self.assertAlmostEqual(self.runs[2].ends[1][2], radians(60)); self.assertAlmostEqual(self.runs[3].ends[1][2], radians(-60))
+
+    def test_a_falling_end_goes_under(self):
+        m = cliff.run(self.C, 6, 8, 5, fall=(0, 6)); V = m.face[0]; self.assertLess(V[m.lip, -1, 2], 0.); self.assertGreater(V[m.lip, 0, 2], 4.5); self.assertLessEqual(m.count, 1500)
+
+    def test_blocks(self):
+        for seed in range(3):
+            m = cliff.boulder(self.C, seed, 1.2); self.assertLessEqual(m.count, 260); self.assertGreater(len(m.hulls), 0); self.assertGreater(m.seat, .2)
+
+    def test_a_row_of_the_shared_sheet_keeps_its_place(self):
+        from lite.mesh import Mesh
+        from sheets.cliff import ROWS
+        m = Mesh(); P = np.array([[[0, 0, 0], [3, 0, 0], [3, 3, 0]], [[0, 0, 0], [3, 3, 0], [0, 3, 0]]], float); cliff.lay(m, 'rubble', P, P[..., 0], P[..., 1], (1., 1., 1.), np.broadcast_to((0, 0, 1.), P.shape)); v = 1 - m.merged()['cover'][1][..., 1]
+        self.assertGreaterEqual(float(v.min()), ROWS['rubble'][0]); self.assertLessEqual(float(v.max()), ROWS['rubble'][1])
+        a = m.merged()['cover'][0]; self.assertAlmostEqual(float(np.linalg.norm(np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]), axis=1).sum() / 2), 9., 3)
+
+
+if __name__ == '__main__':
+    unittest.main()
