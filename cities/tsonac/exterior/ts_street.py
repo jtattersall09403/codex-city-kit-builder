@@ -23,7 +23,7 @@ def brazier(city, m, o, name='street'):
     m.block('trim', f(0, 0, .82), A, (.62, .62, .34), STONE2, .05, .014, 'd', taper=-.13)
     for q in range(4):
         B = axes(q * pi / 2)
-        K.band(m, Edge((o + B @ (-.28, -.30, 0))[:2], (o + B @ (.28, -.30, 0))[:2]), 0, .56, o[2] + .42, .24, 'fret', .012, y=-.004, ends=True, bottom=False)
+        K.band(m, Edge((o + B @ (-.314, -.30, 0))[:2], (o + B @ (.314, -.30, 0))[:2]), 0, .628, o[2] + .42, .24, 'fret', .012, y=-.002, ends=False, bottom=False)
     m.poly('soil', [f(-.36, -.36, 1.165), f(.36, -.36, 1.165), f(.36, .36, 1.165), f(-.36, .36, 1.165)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1), (.5, .25, .15))
     m.hit(f(0, 0, .58), (.86, .86, 1.16))
     city.lamps.append(dict(building=name, pos=f(0, 0, 1.75).round(3).tolist(), kind='brazier', at=f(0, 0, 1.165).round(3).tolist(), width=.68))
@@ -84,7 +84,7 @@ def fixed(city):
     m = city.new('Street_Fixed')
     for x, y in ((-13.95, 26.05), (-11.55, 26.05), (12.45, -21.9), (15.05, -21.9), (-10.3, -6.1), (-10.3, -.7), (25., -7.4), (25., -1.3)):
         brazier(city, m, at(x, min(y, 25.8)) + (0, max(0, y - 25.8) * U, 0))        # the two at the west gate stand clear of its piers, on the head of the road
-    for x, y, yaw, n, h in ((-14.05, 24.0, pi / 2, 'slabA', 2.6), (15.1, -20.2, -pi / 2, 'slabB', 2.6), (-10.55, -9.2, pi / 2, 'slabA', 3.0), (-10.55, 3.0, pi / 2, 'slabB', 3.0), (27.3, 9.4, -pi / 2, 'slabB', 2.4)):
+    for x, y, yaw, n, h in ((-14.05, 24.0, pi / 2, 'slabA', 2.6), (15.1, -20.2, -pi / 2, 'slabB', 2.6), (-10.55, -9.2, pi / 2, 'slabA', 3.0), (-10.55, 4.45, pi / 2, 'slabB', 3.0), (27.3, 9.4, -pi / 2, 'slabB', 2.4)):
         stela(m, at(x, y), yaw, n, h)
     for i, (x, y, yaw) in enumerate(((16.7, -15.2, -pi / 2), (16.7, -12.9, -pi / 2), (16.7, -10.6, -pi / 2), (11.2, -2.75, 0), (14.3, -2.75, 0), (7.6, -17.35, pi), (10.2, -17.35, pi), (5.6, 12.1, pi))):
         stall(city, m, at(x, y), yaw, green=i % 3 == 1)

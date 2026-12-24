@@ -147,7 +147,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerNW.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerNW_lod_0.nif",
-"triangles": 1287
+"triangles": 1269
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSE.nif",
@@ -157,7 +157,132 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoXanmeerSW.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoXanmeerSW_lod_0.nif",
-"triangles": 1217
+"triangles": 1199
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround46.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround46_lod_0.nif",
+"triangles": 188
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround47.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround47_lod_0.nif",
+"triangles": 668
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround48.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround48_lod_0.nif",
+"triangles": 475
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround49.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround49_lod_0.nif",
+"triangles": 162
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround56.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround56_lod_0.nif",
+"triangles": 63
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround57.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround57_lod_0.nif",
+"triangles": 237
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround58.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround58_lod_0.nif",
+"triangles": 200
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround66.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround66_lod_0.nif",
+"triangles": 57
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround67.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround67_lod_0.nif",
+"triangles": 148
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround68.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround68_lod_0.nif",
+"triangles": 269
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround77.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround77_lod_0.nif",
+"triangles": 466
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround87.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround87_lod_0.nif",
+"triangles": 640
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround88.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround88_lod_0.nif",
+"triangles": 76
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround97.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround97_lod_0.nif",
+"triangles": 393
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround98.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround98_lod_0.nif",
+"triangles": 60
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround86.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround86_lod_0.nif",
+"triangles": 778
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround76.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround76_lod_0.nif",
+"triangles": 158
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround75.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround75_lod_0.nif",
+"triangles": 253
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround85.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround85_lod_0.nif",
+"triangles": 531
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround63.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround63_lod_0.nif",
+"triangles": 259
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround83.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround83_lod_0.nif",
+"triangles": 80
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround84.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround84_lod_0.nif",
+"triangles": 461
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround93.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround93_lod_0.nif",
+"triangles": 86
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround94.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround94_lod_0.nif",
+"triangles": 473
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround96.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround96_lod_0.nif",
+"triangles": 167
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround44.nif",
@@ -167,12 +292,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround45.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround45_lod_0.nif",
-"triangles": 108
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround46.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround46_lod_0.nif",
-"triangles": 188
+"triangles": 76
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround54.nif",
@@ -185,11 +305,6 @@
 "triangles": 1
 },
 {
-"model": "Argonia\\Tsonac\\ARGTsoGround56.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround56_lod_0.nif",
-"triangles": 63
-},
-{
 "model": "Argonia\\Tsonac\\ARGTsoGround64.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround64_lod_0.nif",
 "triangles": 278
@@ -198,21 +313,6 @@
 "model": "Argonia\\Tsonac\\ARGTsoGround65.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround65_lod_0.nif",
 "triangles": 51
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround66.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround66_lod_0.nif",
-"triangles": 57
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround75.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround75_lod_0.nif",
-"triangles": 271
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround76.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround76_lod_0.nif",
-"triangles": 158
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround26.nif",
@@ -227,12 +327,12 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround37.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround37_lod_0.nif",
-"triangles": 681
+"triangles": 663
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround24.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround24_lod_0.nif",
-"triangles": 362
+"triangles": 344
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround25.nif",
@@ -260,89 +360,14 @@
 "triangles": 101
 },
 {
-"model": "Argonia\\Tsonac\\ARGTsoGround63.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround63_lod_0.nif",
-"triangles": 277
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround47.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround47_lod_0.nif",
-"triangles": 740
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround48.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround48_lod_0.nif",
-"triangles": 619
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround49.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround49_lod_0.nif",
-"triangles": 194
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround57.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround57_lod_0.nif",
-"triangles": 237
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround67.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround67_lod_0.nif",
-"triangles": 148
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround58.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround58_lod_0.nif",
-"triangles": 218
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround68.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround68_lod_0.nif",
-"triangles": 287
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround77.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround77_lod_0.nif",
-"triangles": 484
-},
-{
 "model": "Argonia\\Tsonac\\ARGTsoGround78.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround78_lod_0.nif",
-"triangles": 460
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround87.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround87_lod_0.nif",
-"triangles": 658
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround97.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround97_lod_0.nif",
-"triangles": 447
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround88.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround88_lod_0.nif",
-"triangles": 76
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround98.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround98_lod_0.nif",
-"triangles": 60
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround86.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround86_lod_0.nif",
-"triangles": 904
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround85.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround85_lod_0.nif",
-"triangles": 603
+"triangles": 406
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround73.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround73_lod_0.nif",
-"triangles": 423
+"triangles": 391
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround74.nif",
@@ -350,34 +375,9 @@
 "triangles": 3
 },
 {
-"model": "Argonia\\Tsonac\\ARGTsoGround83.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround83_lod_0.nif",
-"triangles": 80
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround84.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround84_lod_0.nif",
-"triangles": 479
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround94.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround94_lod_0.nif",
-"triangles": 599
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround93.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround93_lod_0.nif",
-"triangles": 86
-},
-{
 "model": "Argonia\\Tsonac\\ARGTsoGround95.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround95_lod_0.nif",
-"triangles": 249
-},
-{
-"model": "Argonia\\Tsonac\\ARGTsoGround96.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround96_lod_0.nif",
-"triangles": 203
+"triangles": 217
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround27.nif",

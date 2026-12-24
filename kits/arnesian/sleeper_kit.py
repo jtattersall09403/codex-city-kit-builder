@@ -249,7 +249,13 @@ def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.46, y=.02, hit=True):
         m.hit(E.at((x0 + x1) / 2, y + .10 + t / 2, z + h / 2), (x1 - x0, t, h), axes=E.A)
 
 
+POSTS = []          # where a guard post stands in the city being built; emptied by the builder before each one
+
+
 def post(m, o, A, h=.8, w=.42):
+    if any(hypot(o[0] - q[0], o[1] - q[1]) < .95 and abs(o[2] - q[2]) < .75 for q in POSTS):
+        return                          # two guards that meet share one post
+    POSTS.append(np.array(o))
     m.block('trim', o, A, (w, w, h - .16), STONE1, .03, .012, 'du', taper=.012)
     m.block('trim', o + Z * (h - .17), A, (w + .09, w + .09, .17), CAP, .035, .012, 'd')
 
@@ -424,7 +430,7 @@ def loggia(m, E, x, z, w, h, seen=None):
     m.block('trim', E.at(x, .02, z - .2), E.A, (w + .8, .44, .2), CAP, .035, .012, 'b')
 
 
-def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.9):
+def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.9, fret=None, tones=(.9, 1.08)):
     """A sloped stair cheek from a (foot) to b (head), ending on square posts."""
     E = Edge(a, b)
     s0, s1 = TRIM.rows['cap']
@@ -435,7 +441,7 @@ def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.
         z0, z1 = za + (zb - za) * i / n + rise, za + (zb - za) * (i + 1) / n + rise
         if not m.lod:
             z0 += m.r.uniform(-.012, .012); z1 += m.r.uniform(-.012, .012)
-        t = np.full(3, 1. if m.lod else m.r.uniform(.9, 1.08))
+        t = np.full(3, 1. if m.lod else m.r.uniform(*tones))
         g = .006 if not m.lod else 0
         up = np.array((-(z1 - z0) / (x1 - x0), 0, 1)); up /= np.linalg.norm(up)
         for y, s in ((-w / 2, -1), (w / 2, 1)):
@@ -447,6 +453,14 @@ def cheek(m, a, b, za, zb, w=.44, rise=.34, posts=(True, True), hit=True, down=.
                 if s > 0:
                     p, uv = p[::-1], uv[::-1]
                 m.poly('trim', p, uv, E.A @ (0, s, 0), t * (.92 if j % 2 == 0 else .86))
+            if fret and s in fret:                          # the key runs up the outer face, framed by the stone above and below
+                f0, f1 = TRIM.rows['fret']; h_ = .34; sp = h_ / (f1 - f0); X0, X1 = E.len * i / n, E.len * (i + 1) / n
+                p = [E.at(X0, y + s * .035, z0 - .26 - h_), E.at(X1, y + s * .035, z1 - .26 - h_), E.at(X1, y + s * .035, z1 - .26), E.at(X0, y + s * .035, z0 - .26)]
+                uv = [(X0 / sp, f1), (X1 / sp, f1), (X1 / sp, f0), (X0 / sp, f0)]
+                m.poly('trim', p if s < 0 else p[::-1], uv if s < 0 else uv[::-1], E.A @ (0, s, 0), t)
+                for z_, sg in ((0, 1), (-h_, -1)):          # its thin edges
+                    e = [E.at(X0, y + s * .035, z0 - .26 + z_), E.at(X1, y + s * .035, z1 - .26 + z_), E.at(X1, y, z1 - .26 + z_), E.at(X0, y, z0 - .26 + z_)]
+                    m.poly('trim', e if -s * sg > 0 else e[::-1], [(X0 / 4, s1), (X1 / 4, s1), (X1 / 4, s1 - .01), (X0 / 4, s1 - .01)], up * sg, t * (.95 if sg > 0 else .6))
             q = [E.at(x0 + g, y, z0 - .04), E.at(x1 - g, y, z1 - .04), E.at(x1 - g, y - s * .04, z1), E.at(x0 + g, y - s * .04, z0)]
             uv = [(x0 / 4, s1), (x1 / 4, s1), (x1 / 4, s1 - .02), (x0 / 4, s1 - .02)]
             ns = np.array([(0, s, 0), (0, s, 0), up, up], float) @ E.A.T
@@ -607,10 +621,10 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
         u1 = u0 + .242
         if (k + i) % 2:
             u0, u1 = u1, u0
-        off = y - .02 - (.12 + .04 * (i % 2) if reach < 1 else .05 * (i % 3))
+        off = y - .015 - (.05 + .03 * (i % 2) if reach < 1 else .03 * (i % 3))
         tilt = 0 if m.lod else m.r.uniform(-.06, .06)
-        tint, bow = m.r.uniform(.8, 1.15), m.r.uniform(.10, .2) * min(1, cw / .7)
-        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .13, .0), (.0, 0, .12), (.45, -.09, .50), (1., .05, 1.)]
+        tint, bow = m.r.uniform(.8, 1.15), m.r.uniform(.06, .12) * min(1, cw / .7)
+        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .17, .0), (.0, 0, .12), (.45, -.03, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
             va, vb = va * reach * (.82 if c % 4 == 1 else 1), vb * reach * (.82 if c % 4 == 1 else 1)       # a bush grows at the foot of that strip
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
@@ -620,6 +634,16 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
                 at = lambda s, yy, zz: E.at(x + dx + s * cw / 2, off + yy + tilt * s - (bow * (.3 + .7 * min(1, zz * 2)) if s == 0 else 0), z + .06 + lift - zz * cl)
                 nn = lambda s: E.A @ np.array((.62 * s, -.72, .45)) / .95
                 m.poly('vine', [at(a, yb, zb), at(b, yb, zb), at(b, ya, za), at(a, ya, za)], [(ua, vb), (ub, vb), (ub, va), (ua, va)], [nn(a), nn(b), nn(b), nn(a)], g)
+    if not m.lod:       # strings turned edge-on through the clump, so from the side it is leaves and not a sheet
+        for i in range(max(2, round(w / .8))):
+            c, q = (k + i + 1) % 4, m.r.uniform(-.44, .44)
+            d, cw, cl = E.A @ np.array((m.r.uniform(-.5, .5), 1, 0)), .34, L * m.r.uniform(.35, .75)
+            nq = E.A @ np.array((.55 * (1 if q > 0 else -1), -.7, .45)); d = d if np.cross(d, Z) @ nq > 0 else -d
+            top = E.at(min(max(x + q * w, .3), E.len - .3), y + .05, z + .07)
+            u0, u1, v1 = c / 4 + .06, c / 4 + .19, .62
+            for za, zb, sh in ((0, .5, 1.), (.5, 1., .85)):
+                A_, B_ = top - Z * cl * za, top - Z * cl * zb
+                m.poly('vine', [B_ - d * cw / 2, B_ + d * cw / 2, A_ + d * cw / 2, A_ - d * cw / 2], [(u0, v1 * zb), (u1, v1 * zb), (u1, v1 * za), (u0, v1 * za)], nq, np.array([(sh,) * 3] * 4))
 
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):

@@ -749,22 +749,7 @@ def borders(city, m, r, z, bed=False):
 
 
 def streets(city):
-    for name in T.FLATS:
-        m = city.new('Street_' + name)
-        own = sum(ord(c) * (i + 1) for i, c in enumerate(name))
-        for q in T.FLATS[name]:
-            r = T.m2(q)
-
-            def tone(x, y, z, a=own % 7):
-                v = 1. + .15 * sin(x * .37 + a) * sin(y * .29 + a * 2) + .09 * sin(x * .83 + y * .61 + a)
-                return (v, v, v * .99)
-            g = box(*r)
-            if name == 'Quay':
-                g = g.difference(Point(*T.RING[:2]).buffer(T.RING[2] - .3, quad_segs=6))
-            m.floor('flags', g, q[4], 4., grid=0 if city.lod else 3 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
-            for t in constrained_delaunay_triangles(g).geoms:
-                m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
-            borders(city, m, r, q[4])
+    # the flights first: a stair's own posts come before those of a guard that meets it
     for i, (name, x0, y0, x1, y1, up, a, b) in enumerate(T.STAIRS):
         m = city.mesh.get('Street_' + name) or city.new('Street_' + name)
         r = T.m2((x0, y0, x1, y1))
@@ -773,6 +758,11 @@ def streets(city):
         o = dict(N=(r[0], r[1]), S=(r[0], r[3]), E=(r[0], r[1]), W=(r[2], r[1]))[up]
         run = (r[3] - r[1]) if up in 'NS' else (r[2] - r[0])
         K.stair(m, box(*r), o, d, a, b, n, run / n)
+        if not city.lod:                # long dressed stones at the head, so the paving ends at a mason's edge
+            D, X_ = np.array((*d, 0.)), np.array((-d[1], d[0], 0.)); W = r[2] - r[0] if up in 'NS' else r[3] - r[1]
+            c = np.array(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, b - .06)) + D * (run / 2 + .20); k = max(1, round(W / 1.2))
+            for j in range(k):
+                m.block('trim', c + X_ * W * ((j + .5) / k - .5), np.stack((X_, -D if np.cross(X_, -D)[2] > 0 else D, Z), 1), (W / k - .02, .40, .06 + m.r.uniform(.012, .020)), STONE2, .012, .008, 'd', rgb=np.full(3, m.r.uniform(.84, 1.02)))
         for s in 'SENW':
             E = edge(r, s)
             if abs(E.d @ np.array(d)) < .5:
@@ -788,6 +778,22 @@ def streets(city):
             K.cheek(m, p - w * .24, q - w * .24, a, b, .48, .40, down=.7)
             zz = [(0, low - .4), (E.len, low - .4), (E.len, b if up_ else a), (0, a if up_ else b)]
             face(m, E, Polygon(zz).buffer(0), -.004, foot=low)
+    for name in T.FLATS:
+        m = city.mesh.get('Street_' + name) or city.new('Street_' + name)
+        own = sum(ord(c) * (i + 1) for i, c in enumerate(name))
+        for q in T.FLATS[name]:
+            r = T.m2(q)
+
+            def tone(x, y, z, a=own % 7):
+                v = 1. + .15 * sin(x * .37 + a) * sin(y * .29 + a * 2) + .09 * sin(x * .83 + y * .61 + a)
+                return (v, v, v * .99)
+            g = box(*r)
+            if name == 'Quay':
+                g = g.difference(Point(*T.RING[:2]).buffer(T.RING[2] - .3, quad_segs=6))
+            m.floor('flags', g, q[4], 4., grid=0 if city.lod else 3 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
+            for t in constrained_delaunay_triangles(g).geoms:
+                m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
+            borders(city, m, r, q[4])
     m = city.new('Beds')
     done = np.zeros_like(R_.kind, bool)
     for q in T.BEDS:
@@ -891,10 +897,14 @@ def xanmeer(city):
                 ee = Edge(p, q) if sg < 0 else Edge(q, p)
                 z = [(0, S - .3), (E.len, S - .3), (E.len, SUMMIT), (0, S)] if sg < 0 else [(0, S - .3), (E.len, S - .3), (E.len, S), (0, SUMMIT)]
                 face(m, ee, Polygon(z).buffer(0), -.55, foot=S)
-            K.cheek(m, p, q, S, SUMMIT, w=1.1, rise=.55, down=.45, posts=(False, False))
+            K.cheek(m, p, q, S, SUMMIT, w=1.1, rise=.55, down=.45, posts=(False, False), fret=(-1, 1), tones=(.78, 1.1))
             m.block('trim', np.array((*p, S)), E.A, (1.5, 1.5, 1.35), STONE2, .05, .02, 'd')
             m.block('trim', np.array((*p, S + 1.35)), E.A, (1.66, 1.66, .26), CAP, .05, .02, '')
             m.block('trim', np.array((*q, SUMMIT - .2)), E.A, (1.3, 1.3, 1.5), STONE2, .05, .02, 'd')
+            for f in range(4) if not city.lod else ():
+                if f != 1:                      # the sides that meet no stair
+                    K.carve_quad(m, 'fretpanel', np.array((*p, S + .20)), E.A @ axes(f * pi / 2), .98, .98, y=-.765)
+                K.carve_quad(m, 'fretpanel', np.array((*q, SUMMIT + .30)), E.A @ axes(f * pi / 2), .80, .80, y=-.665)
     portal(city, m, yc)
     # temple
     x1 = -29.1 - 1.5 * U
@@ -910,7 +920,7 @@ def xanmeer(city):
             if not city.lod:            # heron and fern look in on the calendar
                 o, L = E.at(.62 + (E.len - 1.24) * j / k, .62, SUMMIT + 1.0), E.A @ np.diag((-1., -1., 1.))
                 m.block('trim', o + L @ (0, -.60, 0), L, (.80, .16, 1.62), CAP, .025, .01, 'b')
-                K.sign_quad(m, 12 + j % 2, o + Z * .07, L, .68, 1.47, y=-.688)
+                K.sign_quad(m, (12, 8, 10, 9, 13, 11)[('SENW'.index(s) * 2 + j) % 6], o + Z * .07, L, .68, 1.47, y=-.688)
         K.vines(m, E, 1.2, Rt + .4, 2.4, 3.6, 1) if s in 'EN' else None
     roof(m, r, Rt)
     m.floor('wood', box(*r).buffer(-.9, join_style='mitre'), Rt - 1., 2., rgb=.62, down=True)
@@ -928,10 +938,22 @@ def xanmeer(city):
     m.hit(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, Rt - .5), (r[2] - r[0], r[3] - r[1], 1.))
     c = np.array(((r[0] + r[2]) / 2, yc, SUMMIT))
     ts_street.calendar(city, m, c, SUMMIT)
-    m.block('trim', c, axes(0), (1.7, 1.7, .34), CAP, .05, .02, 'd')
-    m.block('trim', c + Z * .34, axes(0), (1.3, 1.3, .62), STONE2, .06, .03, 'd')
-    for f in range(4):
-        K.sign_quad(m, 14, c + Z * .37, axes(f * pi / 2), .60, .58, y=-.70)
+    # the oath stone: a stepped foot, a waist carved with the watching eye, a broad lip worn down where hands are laid
+    m.block('trim', c, axes(0), (1.84, 1.84, .16), CAP, .04, .02, 'd')
+    m.block('trim', c + Z * .16, axes(0), (1.56, 1.56, .15), STONE2, .04, .02, 'd')
+    m.block('trim', c + Z * .31, axes(0), (1.26, 1.26, .47), STONE1, .03, .01, 'du', taper=.03)
+    m.block('trim', c + Z * .77, axes(0), (1.52, 1.52, .19), CAP, .05, .02, 'u' if not city.lod else '')
+    for f in range(4) if not city.lod else ():
+        K.carve_quad(m, 'lintel', c + Z * .40, axes(f * pi / 2), 1.16, .30, y=-.632)
+        q = axes(f * pi / 2); a, b = .71, .44                          # the lip slopes to a shallow bowl
+        P = [c + q @ v for v in ((-a, -a, .96), (a, -a, .96), (b, -b, .955), (-b, -b, .955))]
+        v0, v1 = TRIM.rows['cap']
+        m.poly('trim', P, [(0, v0), (.355, v0), (.29, v0 + .07), (.065, v0 + .07)], (0, 0, 1))
+        P = [c + q @ v for v in ((-b, -b, .955), (b, -b, .955), (.30, -.30, .895), (-.30, -.30, .895))]
+        m.poly('trim', P, [(0, v0), (.22, v0), (.185, v0 + .04), (.035, v0 + .04)], q @ np.array((0, .45, .9)), .62)
+    if not city.lod:
+        v0, v1 = TRIM.rows['stone']
+        m.poly('trim', [c + (x, y, .895) for x, y in ((-.3, -.3), (.3, -.3), (.3, .3), (-.3, .3))], [(0, v1), (.15, v1), (.15, v1 - .15), (0, v1 - .15)], (0, 0, 1), .5)
     m.hit(c + Z * .48, (1.6, 1.6, .96))
     for x, y in ((-3.6, -5.6), (3.6, 5.6), (3.6, -5.6), (-3.6, 5.6)):
         ts_street.brazier(city, m, c + (x, y, 0), 'Xanmeer')
@@ -1234,7 +1256,7 @@ def pots(city):
         for f in range(4):
             va, vb = TRIM.rows['fret']          # painted on the slope of the stone
             y = lambda z: -.508 + .10 * (z - .58) / .34
-            P = np.array([(sx * (.93 * -y(z)), y(z), z) for sx, z in ((-1, .64), (1, .64), (1, .86), (-1, .86))])
+            P = np.array([(sx * -y(z), y(z), z) for sx, z in ((-1, .64), (1, .64), (1, .86), (-1, .86))])
             m.poly('trim', P @ axes(f * pi / 2).T + o, [(p[0] / 4 * .34 / .22 + .5, v) for p, v in zip(P, (vb, vb, va, va))], axes(f * pi / 2) @ (0, -1, 0))
         m.poly('soil', np.array(((-.36, -.36, 1.07), (.36, -.36, 1.07), (.36, .36, 1.07), (-.36, .36, 1.07))) + o, [(0, 0), (.3, 0), (.3, .3), (0, .3)], (0, 0, 1))
         m.hit(o + Z * .53, (.95, .95, 1.06))
@@ -1538,7 +1560,7 @@ def hide_frame(city, name, a, b, z, seed=0):
 def frames(city):
     hide_frame(city, 'SmokeHouse', (22. * U, 12.35 * U), (26.4 * U, 12.35 * U), S)
     hide_frame(city, 'HuntersHouse', (12.9 * U, 21.0 * U), (12.9 * U, 23.2 * U), T.B)
-    hide_frame(city, 'LowerMarket', (14.2 * U, -15.2 * U), (14.2 * U, -11.6 * U), T.M)
+    hide_frame(city, 'LowerMarket', (13.5 * U, -14.0 * U), (13.5 * U, -10.4 * U), T.M)
     hide_frame(city, 'QuarryHouse', (-10.4 * U, 12.4 * U), (-6.6 * U, 12.4 * U), T.A)
 
 
@@ -1578,7 +1600,7 @@ import ts_rocks
 
 
 def city(lod=0):
-    c = City(lod)
+    c = City(lod); K.POSTS.clear()
     for k in T.BUILD:
         house(c, k)
     xanmeer(c)

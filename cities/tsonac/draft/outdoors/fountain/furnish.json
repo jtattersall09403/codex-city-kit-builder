@@ -1,5 +1,5 @@
 {
- "from": "8b8d5b302f01a237e52ad04a8285bdbf",
+ "from": "2ba2ff83d4fe44b8e52ad04a8285bdbf",
  "space": "fountain",
  "faults": 0,
  "in_refs": [
@@ -26,8 +26,8 @@
    ],
    "why": "cloth is washed in what runs over",
    "pose": [
-    -2.576,
-    2.638,
+    -2.613,
+    2.656,
     -0.0,
     0.0
    ],
@@ -64,8 +64,8 @@
    ],
    "why": "jars wait their turn for the spout",
    "pose": [
-    3.148,
-    2.917,
+    3.138,
+    2.908,
     -0.0,
     0.0
    ],
@@ -85,8 +85,8 @@
    "owner": "the elders' households",
    "why": "someone's jar, left in the queue",
    "pose": [
-    2.733,
-    2.917,
+    2.723,
+    2.908,
     0.31,
     0.0
    ],
@@ -107,8 +107,8 @@
    "owner": "the elders' households",
    "why": "someone's jar, left in the queue",
    "pose": [
-    3.207,
-    2.916,
+    3.197,
+    2.907,
     0.31,
     0.8727
    ],
@@ -127,8 +127,8 @@
    "owner": "the elders' households",
    "why": "clean cloth",
    "pose": [
-    -2.347,
-    0.832,
+    -2.384,
+    0.85,
     -0.0,
     0.0
    ],

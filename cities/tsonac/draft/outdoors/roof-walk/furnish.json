@@ -1,5 +1,5 @@
 {
- "from": "8b8d5b302f01a237d28ff83cc7f6c905",
+ "from": "2ba2ff83d4fe44b835c52ac1e9789206",
  "space": "roof-walk",
  "faults": 0,
  "in_refs": [
@@ -180,7 +180,7 @@
    "owner": "the cook row",
    "why": "kept by the cook row",
    "pose": [
-    19.101,
+    17.391,
     -4.603,
     0.0,
     3.1416
@@ -194,13 +194,13 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.42
+    "along": 0.48
    },
    "owner": "the quarry porters",
    "why": "the porters' washing",
    "pose": [
-    3.318,
-    -3.985,
+    0.198,
+    -4.159,
     0.0,
     3.1416
    ],
@@ -222,7 +222,7 @@
    ],
    "why": "hides are scraped and stretched here",
    "pose": [
-    21.738,
+    21.775,
     2.297,
     0.0,
     4.7124
@@ -309,8 +309,8 @@
    "owner": "the hunters",
    "why": "tallow",
    "pose": [
-    18.508,
-    -0.726,
+    18.514,
+    -0.717,
     0.0,
     0.0
    ],

@@ -523,77 +523,81 @@ def wood(out, n=1024):
     finish('wood', out, H, C, spec, 2., ao=.35)
 
 
-def vine(out, n=1024):
+def vine(out, n=2048):
     """Four hanging curtains side by side, each a quarter wide: long, short, full, thin. Cut-out alpha."""
-    s = 2
-    N = n * s
-    col, mask, hgt = Image.new('RGB', (N, N), (54, 66, 28)), Image.new('L', (N, N), 0), Image.new('L', (N, N), 90)
+    N = n * 2                                       # drawn at double size
+    s = N / 1024.
+    col, mask, hgt = Image.new('RGB', (N, N), (40, 50, 22)), Image.new('L', (N, N), 0), Image.new('L', (N, N), 90)
     dc, dm, dh = ImageDraw.Draw(col), ImageDraw.Draw(mask), ImageDraw.Draw(hgt)
     lean = Image.new('RGB', (N, N), (128, 128, 0))
     dl = ImageDraw.Draw(lean)
     r = np.random.default_rng(9)
     w = N / 4
+    u_ = np.linspace(0, 1, 11)
+    half = .50 * np.sin(np.pi * u_ ** .62) ** .85 * (1 - .25 * u_)                # a heart at the stalk, drawn out to a drip tip
+    half[-2] *= .45
 
-    def leaf(pts, g, a, z, r):
-        """A leaf folded at its rib: two halves that lean their own ways, so no two take the light alike."""
-        tip = np.array((np.cos(a), np.sin(a))) * r.uniform(.05, .5)
-        for sg, half in ((1, pts[:5]), (-1, [pts[0]] + pts[4:])):
-            t = tip + sg * np.array((-np.sin(a), np.cos(a))) * r.uniform(.22, .5) + r.normal(0, .12, 2)
-            t = t / max(1, np.hypot(*t) / .75)
-            lit = 1 + .42 * (-.35 * t[0] - .94 * t[1])          # the sky is above
-            dc.polygon(half, fill=tuple(int(max(0, min(255, v * lit))) for v in g))
-            dl.polygon(half, fill=(int(128 + 127 * t[0]), int(128 + 127 * t[1]), 0))
-        dc.line([pts[0], pts[4]], fill=tuple(int(v * 1.35) for v in g), width=s)
-        dm.polygon(pts, fill=255)
-        dh.polygon(pts, fill=int(60 + 190 * z))
-    tilt = np.random.default_rng(10)
+    def leaf(x, y, q, a, g, z):
+        """A curved leaf with a rib, side veins and a shaded fold; it bends along its length and each half turns its own way."""
+        bend = r.uniform(-.35, .35); wide = r.uniform(.75, 1.1); L = 1.55 * q
+        an = a + bend * (u_ - .3); X = x + np.concatenate(([0], np.cumsum(np.cos(an[:-1]) * L / 10))); Y = y + np.concatenate(([0], np.cumsum(np.sin(an[:-1]) * L / 10)))
+        side = np.column_stack((-np.sin(an), np.cos(an))); rib = np.column_stack((X, Y))
+        edge = {k: rib + k * side * (half * wide * q)[:, None] for k in (-1, 1)}
+        outline = [tuple(v) for v in np.vstack((edge[1], edge[-1][::-1]))]
+        off = np.array((.06, .16)) * q
+        dc.polygon([(v[0] + off[0], v[1] + off[1]) for v in outline], fill=tuple(int(v * .30) for v in g))          # its shade on what lies under
+        tip = np.array((np.cos(a), np.sin(a))) * r.uniform(.05, .45)
+        for k in (-1, 1):
+            t0 = tip + k * np.array((-np.sin(a), np.cos(a))) * r.uniform(.12, .5) + r.normal(0, .10, 2)
+            for m_, (f0, f1) in enumerate(((0, .4), (.4, .75), (.75, 1.))):              # rolling away from the rib
+                t = t0 * (.55 + .5 * m_); t = t / max(1, np.hypot(*t) / .8)
+                for b0, b1, sh in ((0, 4, .80), (3, 8, 1.), (7, 10, 1.14)):
+                    A_, B_ = rib + (edge[k] - rib) * f0, rib + (edge[k] - rib) * f1
+                    lit = (1 + .40 * (-.35 * t[0] - .94 * t[1])) * sh * (1.06 - .10 * m_)
+                    P = [tuple(v) for v in np.vstack((A_[b0:b1 + 1], B_[b0:b1 + 1][::-1]))]
+                    dc.polygon(P, fill=tuple(int(max(0, min(255, v * lit))) for v in g)); dl.polygon(P, fill=(int(128 + 127 * t[0]), int(128 + 127 * t[1]), 0))
+            for v in (2, 4, 6):
+                dc.line([tuple(rib[v]), tuple(rib[v + 2] + (edge[k][v + 2] - rib[v + 2]) * .82)], fill=tuple(int(c * 1.16) for c in g), width=max(1, int(s * .35)))
+        dc.line([tuple(v) for v in rib], fill=tuple(int(min(255, c * 1.34)) for c in g), width=max(1, int(s * .55)))
+        dm.polygon(outline, fill=255); dh.polygon(outline, fill=int(60 + 190 * z)); dh.line([tuple(v) for v in rib], fill=int(40 + 175 * z), width=int(s * .8))
+
+    def green(z, r):
+        t = .40 + .72 * z
+        k = r.random()
+        base = (66, 80, 34) if k < .55 else (48, 74, 38) if k < .85 else (88, 92, 36) if k < .97 else (104, 82, 40)
+        return tuple(int(c * t * f) for c, f in zip(base, r.uniform(.88, 1.12, 3)))
     for c in range(4):
         x0 = c * w
         dens, reach = [(.9, .98), (1.0, .80), (1.2, .92), (.5, .98)][c]
         strands = []
         for i in range(int(13 * dens) + 4):
-            x = x0 + w * r.uniform(.12, .88)
-            L = N * reach * r.uniform(.12, 1) ** 1.25 * (1 - .45 * abs((x - x0) / w - .5) * 2)
+            x = x0 + w * r.uniform(.14, .86)
+            L = N * reach * r.uniform(.12, 1) ** 1.25 * (1 - .75 * (abs((x - x0) / w - .5) * 2) ** 1.6)
             strands.append((x, L, r.uniform(0, 6)))
         leaves = []
         for x, L, ph in strands:
             ys = np.linspace(0, L, 60)
-            xs = x + np.sin(ys / N * 9 + ph) * w * .035
+            xs = x + np.sin(ys / N * 9 + ph) * w * .045
             for a, b in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
-                dc.line([*a, *b], fill=(74, 62, 36), width=5 * s)
-                dm.line([*a, *b], fill=255, width=5 * s)
-            for t in range(int(L / (15 * s))):
-                y = r.uniform(0, L) ** 1.0
+                dc.line([*a, *b], fill=(74, 62, 36), width=int(3 * s)); dm.line([*a, *b], fill=255, width=int(3 * s))
+            for t in range(int(L / (8.5 * s))):
+                y = r.uniform(0, L)
                 k = np.interp(y, ys, xs)
-                size = s * r.uniform(15, 27) * (1.15 - .45 * y / N)
-                leaves.append((r.random(), k + r.normal(0, w * .03), y, size, r.uniform(.4, 2.74)))
-        for i in range(int(150 * dens)):           # a full head where it spills over the stone
-            leaves.append((r.random(), x0 + w * r.uniform(.07, .93), r.uniform(0, N * .13), s * r.uniform(15, 27), r.uniform(.3, 2.84)))
+                leaves.append((r.random(), k + r.normal(0, w * .034), y, s * r.uniform(9, 19) * (1.15 - .45 * y / N), r.uniform(.4, 2.74)))
+        for i in range(int(330 * dens)):           # a full head where it spills over the stone, round at its shoulders
+            f = r.uniform(-1, 1); leaves.append((r.random(), x0 + w * (.5 + .43 * f), r.uniform(0, 1) * N * .14 * max(.12, 1 - abs(f) ** 2.4), s * r.uniform(9, 19), r.uniform(.3, 2.84)))
         for z, x, y, q, a in sorted(leaves):
-            ux, uy = np.cos(a), np.sin(a)
-            shape = [(0, 0), (.12, .46), (.55, .56), (1.05, .36), (1.7, 0), (1.05, -.36), (.55, -.56), (.12, -.46)]
-            pts = [(x + q * (u * ux - v * uy), y + q * (u * uy + v * ux)) for u, v in shape]
-            if min(p[0] for p in pts) < x0 + 6 or max(p[0] for p in pts) > x0 + w - 6:
+            if not x0 + 4 * s + 1.4 * q * max(0, -np.cos(a)) + .5 * q < x < x0 + w - 4 * s - 1.4 * q * max(0, np.cos(a)) - .5 * q:
                 continue
-            t = .42 + .75 * z
-            if r.random() < .07:
-                t *= 1.5
-            hue = r.uniform(-1, 1)
-            g = (int((56 + 18 * hue) * t), int((76 + 5 * hue) * t), int((27 - 6 * hue) * t))
-            leaf(pts, g, a, z, tilt)
-    # under the short curtain, a bush that stands up from the foot of the sheet
-    for z in np.sort(r.random(260)):
-        x, y = w * (1.5 + r.normal(0, .19)), N * (1 - .165 * r.random() ** 1.3)
-        lift = (N - y) / (N * .165)
-        if abs(x / w - 1.5) > .46 * np.sqrt(max(0, 1 - lift ** 2)) + .02:
+            leaf(x, y, q, a, green(z, r), z)
+    # under the short curtain, a bush that stands up from the foot of the sheet, its crown uneven
+    for z in np.sort(r.random(620)):
+        f = r.uniform(-1, 1); crown = (1 - abs(f) ** 2.2) * (.80 + .2 * np.sin(f * 7 + 1))
+        x, up = w * (1.5 + .40 * f), r.random() ** .8 * crown
+        y, q, a = N * (1 - .148 * up), s * r.uniform(8, 16), -np.pi / 2 + f * 1.1 + r.normal(0, .55)
+        if y + 1.6 * q * np.sin(a) < N * .836 or not w + 4 * s + 1.6 * q < x < 2 * w - 4 * s - 1.6 * q:
             continue
-        q, a = s * r.uniform(13, 22), -np.pi / 2 + (x / w - 1.5) * 2.2 + r.normal(0, .5)
-        ux, uy = np.cos(a), np.sin(a)
-        pts = [(x + q * (u * ux - v * uy), y + q * (u * uy + v * ux)) for u, v in ((0, 0), (.12, .46), (.55, .56), (1.05, .36), (1.7, 0), (1.05, -.36), (.55, -.56), (.12, -.46))]
-        if min(p[0] for p in pts) < w + 6 or max(p[0] for p in pts) > 2 * w - 6 or min(p[1] for p in pts) < N * .834:
-            continue
-        g = tuple(int(v * (.42 + .75 * z)) for v in (58, 78, 27))
-        leaf(pts, g, a, z, tilt)
+        leaf(x, y, q, a, green(z, r), z)
     col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
     A = np.asarray(mask)
     rgb = np.asarray(col, 'f4')
