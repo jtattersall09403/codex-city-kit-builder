@@ -294,13 +294,18 @@ def steps(m, k=0):
     h = .27
     for i in range(3):
         y0 = -.42 + .28 * i
-        wood(m, (-.64 + .05 * i, y0 + .14, h * (i + 1) - .025), (.64 - .05 * i, y0 + .14, h * (i + 1) - .025), .30, .05, .012)
-        x = .60 - .05 * i
+        wood(m, (-.64 + .02 * i, y0 + .14, h * (i + 1) - .025), (.64 - .02 * i, y0 + .14, h * (i + 1) - .025), .30, .05, .012)
+        x = .56
         m.block('wood', V(0, y0 + .03, 0), I, (2 * x, .04, h * (i + 1) - .05), K.beam_uv, .006, .002, 'du', rgb=(.8, .74, .66))
         fret(m, -x + .02, x - .02, y0 + .008, h * (i + 1) - .155, .09)
     for s in (-1, 1):
         for i in range(3):
-            m.block('wood', V(s * (.565 - .05 * i), .02 + .14 * i, h * i), I, (.05, .78 - .28 * i, h - .05), K.beam_uv, .006, .002, 'du', rgb=(.72, .67, .60))
+            m.block('wood', V(s * .535, .02 + .14 * i, h * i), I, (.05, .78 - .28 * i, h - (.05 if i == 2 else 0)), K.beam_uv, .006, .002, 'du', rgb=(.72, .67, .60))
+    for i in range(3):                                  # pinned at both ends, and a worn pale line where goods are slid on and off
+        y0, x = -.42 + .28 * i, .535
+        pegs(m, [V(s_ * x, y0 + t, h * (i + 1) + .001) for s_ in (-1, 1) for t in (.06, .22)], .014)
+        for s_ in (-1, 1):
+            m.block('wood', V(s_ * (x - .11), y0 + .05, h * (i + 1) - .085), I, (.16, .05, .035), K.beam_uv, .008, .002, 'bu', rgb=(.60, .55, .48))      # a cleat under the tread
     w = .20
     P = []
     for i in range(3):
@@ -391,8 +396,8 @@ def cookstone(m, k=0):
     cut(m, (0, 0, 0), (1.66, .90, .15), STONE2, r=.035, seg=.14, chips=8, chip=.08)
     for x in (-.62, .62):
         cut(m, (x, 0, .13), (.30, .78, .54), STONE1, r=.02, seg=.14, chips=0, top=False, damp=False, belly=.008)
-    stone(m, (0, .30, .14), (.94, .18, .52), STONE1, hide='dulr', c=.02, rgb=(.42, .36, .32))
-    m.poly('soil', [V(-.47, -.38, .145), V(.47, -.38, .145), V(.47, .21, .145), V(-.47, .21, .145)], [(0, 0), (.3, 0), (.3, .2), (0, .2)], (0, 0, 1), (.42, .28, .20))
+    stone(m, (0, .30, .14), (.98, .18, .55), STONE1, hide='dulr', c=.02, rgb=(.42, .36, .32))
+    m.poly('soil', [V(-.47, -.38, .166), V(.47, -.38, .166), V(.47, .21, .166), V(-.47, .21, .166)], [(0, 0), (.3, 0), (.3, .2), (0, .2)], (0, 0, 1), (.42, .28, .20))
     top = .66                                   # the slab in pieces about two open holes
     for x0, x1, y0, y1 in ((-.84, .84, .22, .45), (-.84, .84, -.45, -.24), (-.84, -.43, -.24, .22), (-.07, .07, -.24, .22), (.43, .84, -.24, .22)):
         cut(m, ((x0 + x1) / 2, (y0 + y1) / 2, top), (x1 - x0, y1 - y0, .13), CAP, r=.022, seg=.14, chips=3, chip=.045, rough=.002, rgb=(.86, .80, .74), damp=False)
@@ -411,12 +416,19 @@ def washstone(m, k=0):
     A = np.array(((1, 0, 0), (0, cos(a), -sin(a)), (0, sin(a), cos(a))))
     o = V(0, -.02, .24)
     cut(m, o, (.92, .98, .20), STONE1, A, r=.035, chips=9, chip=.07, hollow=(.085, .07), rgb=(1.05, 1.03, .97))
-    for i in range(8):
-        y = -.30 + .075 * i
-        P = [(y - .037, .122), (y - .016, .150), (y + .016, .150), (y + .037, .122)]
-        for (p, z), (q, w) in zip(P, P[1:]):
-            n = A @ V(0, z - w, q - p)
-            m.poly('trim', [o + A @ V(-.365, p, z), o + A @ V(.365, p, z), o + A @ V(.365, q, w), o + A @ V(-.365, q, w)], [CAP('u', *t, .9, .9, .3) for t in ((0, p + .4), (.66, p + .4), (.66, q + .4), (0, q + .4))], n / np.linalg.norm(n), np.array([(1.34, 1.30, 1.18) if q_ > .14 else (.80, .80, .72) for q_ in (z, z, w, w)]))    # rubbed pale on the crown, dark in the furrow
+    nx = 4
+    for i in range(6):                                  # six round ribs, each a hand's breadth, worn lowest in the middle where the cloth is dragged
+        y = -.285 + .098 * i; lo, hi = .118, .158
+        prof = [(y - .049, lo), (y - .030, lo + .026), (y - .008, hi), (y + .014, hi - .003), (y + .034, lo + .022), (y + .049, lo)]
+        X = np.linspace(-.365, .365, nx + 1); dip = [.012 * cos(x / .365 * pi / 2) for x in X]; wav = [m.r.uniform(-.006, .006) for _ in X]; f0 = m.r.uniform(0, 1.5)
+        N_ = [(-.8, .6), (-.6, .8), (-.1, 1.), (.35, .94), (.7, .72), (.8, .6)]
+        for a in range(nx):
+            for q in range(5):
+                (p0, z0), (p1, z1) = prof[q], prof[q + 1]
+                at = lambda b, p_, z_: o + A @ V(X[b], p_ + wav[b], z_ - dip[b] * (z_ - lo) / (hi - lo))
+                sh = [np.array((1.22, 1.20, 1.10)) * (.52 + .48 * (z_ - lo) / (hi - lo)) for z_ in (z0, z1)]
+                m.poly('trim', [at(a, p0, z0), at(a + 1, p0, z0), at(a + 1, p1, z1), at(a, p1, z1)], [STONE2('f', X[b] + f0, p_ + .5, 1.2, .9, 1.2) for b, p_ in ((a, p0), (a + 1, p0), (a + 1, p1), (a, p1))],
+                       [A @ V(0, *N_[q])] * 2 + [A @ V(0, *N_[q + 1])] * 2, np.array([sh[0], sh[0], sh[1], sh[1]]))
     rows = ((.56, .02), (.50, .19), (.40, .222), (.25, .17), (.05, .166), (-.12, .168))
     G = [[o + A @ V(-.02 + .30 * u + .02 * sin(j * 2.2 + u * 5), y, z + .010 + .012 * sin(9 * u + j)) for u in np.linspace(0, 1, 7)] for j, (y, z) in enumerate(rows)]
     G.insert(0, [q + V(0, .02, -.20 - .03 * sin(i)) for i, q in enumerate(G[0])])
@@ -492,7 +504,7 @@ def herbs(m, k=0):
     tint = ((1.0, 1.15, .72), (.72, .95, .80), (1.25, 1.12, .62), (.80, 1.05, .62), (1.05, .78, .62))
     for i in range(6):                                  # six plants, each its own kind: tall, low, one that spills over the lip
         c = V(-.60 + .24 * i + m.r.uniform(-.03, .03), m.r.uniform(-.06, .06), .415); a0 = m.r.uniform(0, pi)
-        h, b, out = ((.44, .20, .10), (.20, .30, .20), (.34, .26, .14), (.26, .30, .24))[(i * 3 + 1) % 4]
+        h, b, out = ((.32, .40, .05), (.19, .30, .12), (.26, .36, .08), (.22, .32, .14))[(i * 3 + 1) % 4]
         tone = np.array(tint[(i * 2 + 1) % 5])
         for q in range(5):
             a = a0 + q * pi / 2.5 + m.r.uniform(-.25, .25); d = V(-sin(a), cos(a), 0) * b / 2; o_ = V(cos(a), sin(a), 0); k_ = m.r.uniform(.8, 1.15)

@@ -6,7 +6,7 @@ Measured on the exported files. Remake with the commands in `draft/handover.md`.
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles | 549,157 | 700,000 | 1,000,000 |
+| Triangles | 550,045 | 700,000 | 1,000,000 |
 | Draws | 979 | 2,000 | 2,800 |
 | Placed things | 369 | | |
 | Models | 136 | | |
@@ -21,9 +21,9 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 
 | | Tsonac | Aim | Never over |
 |---|---|---|---|
-| Triangles a model: middle / nine in ten under / most | 1,327 / 9,144 / 11,184 | 5,000 to 15,000 a building | 40,000 |
+| Triangles a model: middle / nine in ten under / most | 1,341 / 9,144 / 11,184 | 5,000 to 15,000 a building | 40,000 |
 | Shapes: middle / most | 3 / 11 | 9 a building | 15 |
-| Texture pixels a metre: one in ten under / middle / nine in ten | 446 / 482 / 521 | 450 to 650 | 950 |
+| Texture pixels a metre: one in ten under / middle / nine in ten | 449 / 482 / 523 | 450 to 650 | 950 |
 | Collision triangles a model: middle / most | 96 / 712 | 400 | 1,500 |
 
 ## Each cell
@@ -33,11 +33,11 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | 29,34 | 1,700 | 1 | 1 | 4 |
 | 29,35 | 8,999 | 16 | 16 | 37 |
 | 29,36 | 479 | 1 | 1 | 2 |
-| 30,34 | 46,578 | 70 | 25 | 138 |
-| 30,35 | 117,648 | 213 | 64 | 367 |
+| 30,34 | 46,770 | 70 | 25 | 138 |
+| 30,35 | 117,840 | 213 | 64 | 367 |
 | 30,36 | 52,288 | 93 | 42 | 227 |
 | 31,34 | 43,295 | 89 | 36 | 181 |
-| 31,35 | 182,889 | 322 | 100 | 736 |
+| 31,35 | 183,393 | 322 | 100 | 736 |
 | 31,36 | 81,935 | 147 | 57 | 302 |
 | 32,34 | 3,383 | 9 | 9 | 20 |
 | 32,35 | 9,963 | 18 | 18 | 38 |
@@ -92,13 +92,13 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardHandCart | 1,668 | | 1 | 36 | | 2 |
 | ARGTsoYardBanker | 1,660 | | 3 | 24 | | 1 |
 | ARGTsoYardSlabRack | 1,492 | | 3 | 12 | | 3 |
+| ARGTsoYardWashStone | 1,468 | | 2 | 12 | | 3 |
 | ARGTsoRockQuarryA | 1,400 | 15.1 | 1 | 106 |  | 1 |
 | ARGTsoYardTradeTable | 1,348 | | 2 | 12 | | 6 |
 | ARGTsoHistRing | 1,334 | 3.9 | 3 | 348 | 336 | 1 |
 | ARGTsoYardRolledMats | 1,320 | | 1 | 12 | | 4 |
 | ARGTsoRockCragA | 1,300 | 11.5 | 1 | 162 |  | 4 |
 | ARGTsoRockCragB | 1,300 | 13.1 | 1 | 168 | 208 | 5 |
-| ARGTsoYardWashStone | 1,276 | | 2 | 12 | | 3 |
 | ARGTsoYardLoadedSledge | 1,202 | | 2 | 24 | | 1 |
 | ARGTsoYardReedSheaves | 1,200 | | 1 | 12 | | 3 |
 | ARGTsoGateThorn | 1,114 | 5.0 | 3 | 36 | 40 | 1 |
@@ -117,6 +117,7 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardHerbTrough | 836 | | 3 | 12 | | 11 |
 | ARGTsoYardTimberStack | 772 | | 2 | 24 | | 2 |
 | ARGTsoYardSledge | 736 | | 1 | 12 | | 2 |
+| ARGTsoYardGoodsStepsOchre | 634 | | 3 | 36 | | 1 |
 | ARGTsoYardJarLedge | 584 | | 1 | 12 | | 5 |
 | ARGTsoRockSplitA | 556 | 16.3 | 1 | 110 |  | 27 |
 | ARGTsoRockBoulderB | 479 | 25.1 | 1 | 112 |  | 20 |
@@ -124,7 +125,6 @@ The city is 100 m by 90 m, so one square of 25 cells holds all of it. Every figu
 | ARGTsoYardGreatBlock | 478 | | 2 | 12 | | 2 |
 | ARGTsoSisterRing | 434 | 6.1 | 2 | 168 |  | 1 |
 | ARGTsoRockBoulderA | 380 | 21.1 | 1 | 56 |  | 32 |
-| ARGTsoYardGoodsStepsOchre | 322 | | 3 | 36 | | 1 |
 | ARGTsoRockCobbleA | 258 | 43.0 | 1 | 166 |  | 42 |
 
 ## Streets, by quarter cell
