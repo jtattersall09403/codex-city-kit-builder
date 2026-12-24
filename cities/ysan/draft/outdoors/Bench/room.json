@@ -1,0 +1,89 @@
+{
+ "shell": "Bench",
+ "title": "The mason's bench",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  139.9
+ ],
+ "turn": 0,
+ "operator": "the mason",
+ "arrival": [
+  -68.083,
+  2.88,
+  0.0,
+  0.25
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    -68.083,
+    2.88,
+    0.0,
+    0.25
+   ],
+   "arrival": [
+    -68.083,
+    2.88,
+    0.0,
+    0.25
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stone",
+   "position": [
+    -68.726,
+    5.399,
+    0.0,
+    0.25
+   ],
+   "extent": [
+    2.2,
+    1.5,
+    0.9
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -72.37479206385493,
+    1.7500222138031938,
+    0.0
+   ],
+   "hi": [
+    -65.07689377806392,
+    9.0479204995942,
+    3.0
+   ],
+   "floor": 36.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the mason",
+   "at": "stool",
+   "side": "front",
+   "does": "cuts the next stones"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

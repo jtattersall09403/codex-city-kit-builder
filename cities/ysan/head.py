@@ -27,12 +27,12 @@ def solid(P):
 
 
 def hall(P):
-    return np.minimum(box(P, (0, -2.7, FLOOR+1.75), (5.0, 4.9, 3.5), .35), limb(P, (0, -.8, FLOOR+1.35), (0, .6, FLOOR+1.3), (3.4, 2.7), (3.5, 2.6), .3))
+    return np.minimum(box(P, (0, -2.7, FLOOR+1.75), (5.2, 5.0, 3.5), .10), limb(P, (0, -.8, FLOOR+1.35), (0, .6, FLOOR+1.3), (3.4, 2.7), (3.5, 2.6), .3))
 
 
 def room(P):
     """What is hollow: the mouth from the lips, then the hall behind it."""
-    a = box(P, (0, -2.7, FLOOR+1.75), (5.0, 4.9, 3.5), .35)
+    a = box(P, (0, -2.7, FLOOR+1.75), (5.2, 5.0, 3.5), .10)
     way = limb(P, (0, -.8, FLOOR+1.35), (0, 2.2, FLOOR+1.3), (3.4, 2.7), (3.6, 2.6), .3)
     # the open jaws: a wedge right through from side to side, wider to the front
     z = P[:, 2]

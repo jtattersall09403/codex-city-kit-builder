@@ -1,0 +1,127 @@
+{
+ "shell": "Jetty",
+ "title": "The jetty",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  87.5
+ ],
+ "turn": 0,
+ "operator": "the boatman",
+ "arrival": [
+  8.6,
+  3.7,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    8.6,
+    3.7,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    8.6,
+    3.7,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "load",
+   "position": [
+    9.3,
+    6.15,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.6,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "cargo",
+   "position": [
+    15.2,
+    2.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.6,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "nets",
+   "position": [
+    23.2,
+    6.25,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    8.5,
+    2.0,
+    0.0
+   ],
+   "hi": [
+    24.5,
+    6.6,
+    3.0
+   ],
+   "floor": 73.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the boatman",
+   "at": "rope",
+   "side": "back",
+   "does": "loads and unloads"
+  },
+  {
+   "who": "the diver",
+   "at": "nets",
+   "side": "right",
+   "does": "stands by the cords"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

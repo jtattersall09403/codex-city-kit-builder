@@ -1,0 +1,201 @@
+{
+ "shell": "Burner",
+ "title": "The lime-burner's tent",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  154.1
+ ],
+ "turn": 0,
+ "operator": "the lime-burner",
+ "arrival": [
+  -48.8,
+  24.5,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    -48.8,
+    24.5,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -48.8,
+    24.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth-w",
+   "position": [
+    -50.18,
+    28.72,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "berth-e",
+   "position": [
+    -47.42,
+    28.72,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "back",
+   "position": [
+    -48.8,
+    29.65,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.2,
+    0.65,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "wares",
+   "position": [
+    -46.85,
+    24.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.7,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store",
+   "position": [
+    -51.15,
+    25.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    1.7
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "aisle",
+   "position": [
+    -48.8,
+    28.15,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "foot",
+   "position": [
+    -50.25,
+    27.02,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk",
+   "position": [
+    -47.4,
+    28.65,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -52.099999999999994,
+    24.099999999999998,
+    0.0
+   ],
+   "hi": [
+    -45.5,
+    30.7,
+    3.6
+   ],
+   "floor": 43.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the lime-burner",
+   "at": "wood",
+   "side": "front",
+   "does": "fetches wood"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

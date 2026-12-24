@@ -1,0 +1,89 @@
+{
+ "shell": "Lane",
+ "title": "The lane of piles",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  154.7
+ ],
+ "turn": 0,
+ "operator": "the mason",
+ "arrival": [
+  -51.8,
+  -32.8,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    -51.8,
+    -32.8,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -51.8,
+    -32.8,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "sledge",
+   "position": [
+    -53.1,
+    -29.1,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.4,
+    0.7,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -54.4,
+    -33.2,
+    0.0
+   ],
+   "hi": [
+    -49.199999999999996,
+    -28.0,
+    3.0
+   ],
+   "floor": 27.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the mason",
+   "at": "crate",
+   "side": "front",
+   "does": "chooses the next block"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

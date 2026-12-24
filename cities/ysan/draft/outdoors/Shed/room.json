@@ -5,29 +5,29 @@
  "world": [
   224378.9,
   134717.4,
-  122.4
+  128.0
  ],
  "turn": 0,
  "operator": "the shed's keeper",
  "arrival": [
-  -21.9,
-  11.0,
+  -33.5,
+  15.6,
   0.0,
   0.0
  ],
  "doors": [
   {
-   "slot": "the street",
+   "slot": "the shore",
    "kind": "way in",
    "position": [
-    -21.9,
-    11.0,
+    -33.5,
+    15.6,
     0.0,
     0.0
    ],
    "arrival": [
-    -21.9,
-    11.0,
+    -33.5,
+    15.6,
     0.0,
     0.0
    ]
@@ -36,15 +36,16 @@
  "checks": {},
  "views": {},
  "lights": [],
+ "fires": [],
  "reserves": [
   {
    "role": "berth",
    "id": "mat",
    "position": [
-    -22.35,
-    14.05,
+    -33.95,
+    18.65,
     0.0,
-    3.141592653589793
+    3.1416
    ],
    "extent": [
     2.1,
@@ -54,29 +55,13 @@
    "built": false
   },
   {
-   "role": "floor",
-   "id": "middle",
-   "position": [
-    -21.0,
-    13.0,
-    0.0,
-    0.0
-   ],
-   "extent": [
-    2.0,
-    1.2,
-    0.1
-   ],
-   "built": false
-  },
-  {
    "role": "table",
    "id": "bench",
    "position": [
-    -19.25,
-    14.2,
+    -30.85,
+    18.8,
     0.0,
-    3.141592653589793
+    3.1416
    ],
    "extent": [
     1.5,
@@ -89,10 +74,10 @@
    "role": "store",
    "id": "load",
    "position": [
-    -19.05,
-    12.6,
+    -30.65,
+    17.2,
     0.0,
-    1.5707963267948966
+    1.5708
    ],
    "extent": [
     1.4,
@@ -106,23 +91,30 @@
   {
    "zone": "A",
    "lo": [
-    -23.9,
-    10.9,
+    -35.5,
+    15.500000000000002,
     0.0
    ],
    "hi": [
-    -18.1,
-    15.1,
+    -29.700000000000003,
+    19.700000000000003,
     2.3
    ],
-   "floor": 24.0,
+   "floor": 24.4,
    "headroom": 2.3
   }
  ],
  "uses": [],
  "serves": [],
  "walls": [],
- "people": [],
+ "people": [
+  {
+   "who": "the shed's keeper",
+   "at": "bench",
+   "side": "front",
+   "does": "ropes and ties loads"
+  }
+ ],
  "built": {
   "by": "Argonian"
  }

@@ -1,0 +1,8 @@
+{"room": "Lane", "kind": "ring", "about": "the lane between the piles, where each new block from the sea is set with others of its size", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "sledge"}, "user": "the mason", "why": "rope pads, so that no edge is chipped", "pose": [-53.1, -29.1, 0.0, 0.0], "form": "ware:OpenCrate"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.15}, "user": "the mason", "why": "drag ropes", "pose": [-52.368, -29.1, 0.0, 0.0], "form": "ware:RopeCoil"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "crate", "side": "front", "gap": 0.7, "faces": "away"}, "user": "the mason", "why": "out of the sun at noon", "pose": [-53.1, -30.277, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"at": "rope", "side": "right", "gap": 0.12}, "user": "the mason", "why": "grease for the sledge runners", "pose": [-51.843, -29.1, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3261"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

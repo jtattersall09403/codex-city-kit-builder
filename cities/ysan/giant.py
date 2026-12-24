@@ -291,6 +291,8 @@ def lid(M, R, block, tone):
 
 
 LID = (-4.4, -8.6, .34)
+SHELF = (1.25, -1.05, HOLE[2]+.42)       # where the small find lies
+VIEW = (.1, -2.7, HOLE[2])
 
 
 def toothing(M, R, block, tone):
@@ -310,7 +312,7 @@ def toothing(M, R, block, tone):
         block(M, (cx-sx/2, cy-sy/2, z-.03), (cx+sx/2, cy+sy/2, z+.92), R, tone(R, .82, 1.))
         M.solid((cx, cy, z+.45), (sx, sy, .92))
     for i in range(3):       # down into the neck, and its hidden shelf under the rim
-        block(M, (-1.95, -3.1+0*i, _z-.1), (-1.95+.42*(3-i), -1.8, _z+.40*(i+1) if False else _z+.31*(i+1)), R, tone(R, .7, .9), show="nset")
+        block(M, (-1.95, -3.1, _z-.1), (-1.95+.42*(3-i), -1.8, _z+.31*(i+1)), R, tone(R, .7, .9), show="nset")
         M.solid((-1.95+.21*(3-i), -2.45, _z+.155*(i+1)), (.42*(3-i), 1.3, .31*(i+1)))
     M.quad("TsoIn_rubble", (x-w/2, y-e/2, _z+.004), (x+w/2, y-e/2, _z+.004), (x+w/2, y+e/2, _z+.004), (x-w/2, y+e/2, _z+.004), None, .5)
     block(M, (.6, y+e/2-.62, _z), (x+w/2+.02, y+e/2+.02, _z+.42), R, tone(R, .7, .85), show="wst")
