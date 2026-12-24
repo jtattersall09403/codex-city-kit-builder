@@ -28,6 +28,18 @@ def spots(c, seed, m, most=5):
     return out
 
 
+def pictured(L):
+    """Is every large piece of a stretch in one of its own near pictures? The draft holds only such stretches, and `rows`, where every piece stands: nothing in it is unseen."""
+    import handover
+    big = {}
+    for i, (k, at, yaw, s) in enumerate(L.refs):
+        if k not in L.P: continue
+        lo, hi = (np.array(v) for v in L.P[k].bounds())
+        if (hi - lo).max() * s * U < handover.BIG: continue
+        x, y, z = (lo + hi) / 2 * s; big[i] = (k, '', (at[0] + x * math.cos(yaw) - y * math.sin(yaw)) * U, (at[1] + x * math.sin(yaw) + y * math.cos(yaw)) * U, (at[2] + z) * U, (hi - lo).max() * s * U / 2)
+    seen = set(); [seen.update(handover.saw(big, [p * U for p in v['eye']], [p * U for p in v['aim']])) for v in L.view]; return set(big) <= seen
+
+
 def main(which):
     which = which or STANDS; D.mkdir(exist_ok=True); (D / 'lod').mkdir(exist_ok=True); near, away, B, L, R = [], [], {}, [], []
     for i, c in enumerate(STANDS):
@@ -37,7 +49,9 @@ def main(which):
             B[n] = dict(model=f + '.nif', sig='STAT', obnd=box(m), country=c, seat=round(m.seat, 2), high=round(float(m.high), 2), ends=[[round(v, 3) for v in e] for e in m.ends], grows=spots(c, j, m), **({'up': round(m.up, 2)} if getattr(m, 'up', 0) else {}))
             if far(m): away.append(dict(path=D / f'Data/LOD/meshes/Argonia/Rocks/{n}_lod_0.nif', name=f'{n}_lod_0', far=True, parts=m.far.merged())); L.append(dict(model=f + '.nif', lod=f + '_lod_0.nif', triangles=m.far.count))
         for q, (s, f) in enumerate(stretch.lands(c).items()):
-            for r, (k, at, yaw, scale) in enumerate(f(c).refs):
+            T = f(c)
+            if not pictured(T): continue
+            for r, (k, at, yaw, scale) in enumerate(T.refs):
                 n = model(c, k); R.append(dict(id=f"rocks/{hashlib.sha1(f'{c}/{s}/{r}'.encode()).hexdigest()[:16]}", key=n, section=f'{c} {s}', pos=[round(at[0] * U + q * 20000, 1), round(at[1] * U + i * 30000, 1), round(at[2] * U, 1)], turn=round(-yaw % (2 * math.pi), 4), scale=scale, what=s))
     a = nif.write(near, 'Argonia', LOOKS); b = nif.write(away, 'Argonia', LOOKS); dump = lambda rows: '[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n'
     (D / 'bases.json').write_text('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in B.items()) + '\n}\n'); (D / 'lod/lod.json').write_text(dump(L)); (D / 'refs.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in R))

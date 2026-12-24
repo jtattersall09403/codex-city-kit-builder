@@ -327,8 +327,25 @@ def study(c):
     return L
 
 
-STRETCH = dict(edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes, study=study)
-OF = dict(bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b', 'far'), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
+def rows(c):
+    """Every piece of the kit side by side, the low ones in front: what there is to choose from. Its pictures are the maker's sheet, no place."""
+    L = Land(c, seed=31); L.levels = [np.array([[x, 900., 0, 0, 1.] for x in (-1., 0, 1.)])]; N = [n for n in L.names if n != 'Landmark'] + ['Landmark'] * ('Landmark' in L.names); L.need(*N); box = {k: L.P[k].bounds() for k in N}
+    high = lambda k: round(float(box[k][1][2]) / 2.2); order = sorted(N, key=lambda k: (k == 'Landmark', high(k), k)); lines, line, x = [], [], 0.
+    for k in order:
+        w = float(box[k][1][0] - box[k][0][0])
+        if line and x + w > (44. if box[k][1][2] < 7 else 34.): lines.append(line); line, x = [], 0.
+        line.append((k, x - float(box[k][0][0]))); x += w + 1.2
+    lines.append(line); y, views, first, y0 = 0., 0, True, 0.
+    for i, line in enumerate(lines):
+        deep = max(float(box[k][1][1] - box[k][0][1]) for k, _ in line); tall = max(float(box[k][1][2]) for k, _ in line); wide = line[-1][1] + float(box[line[-1][0]][1][0]); lo = min(float(box[k][0][1]) for k, _ in line)
+        for k, at in line: L.put(k, at - wide / 2, y - lo, 0.)
+        end = i == len(lines) - 1 or y + deep - y0 > (19. if tall < 7 else 9.); top = tall; y += deep + 2.2 + .55 * (max(float(box[k][1][2]) for k, _ in lines[i + 1]) if i < len(lines) - 1 else 0)
+        if end: views += 1; e = 8. + .30 * (y - y0) + .45 * top; L.view.append(dict(name=f'{c}-rows{views}', eye=(0., y0 - 13. - .1 * top, e), aim=(0., (y0 + y) / 2 - 3, .3 * top), lens=19., size=(1200, 720), spp=8, man=(-23., y0 + 1.))); y += 6.; y0 = y
+    return L
+
+
+STRETCH = dict(rows=rows, edge=edge, foot=foot, landmark=landmark, **{f'bank{t}': (lambda c, t=t: bank(c, t)) for t in ('04', '08', '15', '30')}, slopes=slopes, study=study)
+OF = dict(rows=('rows1', 'rows2', 'rows3', 'rows4', 'rows5'), bank04=('bank04b',), landmark=('fall',), bank08=('bank08b',), bank15=('bank15b', 'far'), bank30=('bank30b',), edge=('front', 'near', 'far'), foot=('stair', 'hollow', 'right', 'left'))
 
 
 def lands(c):
