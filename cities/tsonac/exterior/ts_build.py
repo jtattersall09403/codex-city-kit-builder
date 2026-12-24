@@ -1539,7 +1539,7 @@ def yard_stone(city):
 
 
 def hide(m, o, d, n, w, h, skin=True):
-    """A scraped skin pegged by its hind legs: one softly hanging sheet, the skin's outline in its picture. Lit smooth; the sheet is two-sided. With skin off, a length of washed cloth."""
+    """A scraped skin pegged by its hind legs: one softly hanging sheet, d along its own stretch of the rope so both pegs reach it, the skin's outline in its picture. Lit smooth; the sheet is two-sided. With skin off, a length of washed cloth."""
     r = m.r
     nu, nv = (1, 1) if m.lod else (4, 5)
     w *= 1.12
@@ -1547,7 +1547,7 @@ def hide(m, o, d, n, w, h, skin=True):
     t = np.array((1.30, 1.22, 1.10)) * r.uniform(.86, 1.12)
     side, lean, swing, ph = r.choice((-1, 1)), r.uniform(-.05, .05), r.uniform(-.06, .06), r.uniform(0, 6.28)
     if skin:                                             # fresh, smoked, half cured or dark: no two on a line alike, nor of one size
-        q = int(ph * 1e3); t = t * ((1., 1., 1.), (.66, .56, .48), (.92, .80, .62), (.48, .40, .35), (.80, .72, .68))[q % 5]
+        q = int(ph * 1e3); t = t * ((.80, .70, .58), (.66, .56, .48), (.74, .62, .46), (.48, .40, .35), (.70, .60, .54))[q % 5]
         w, h = w * (.80, .94, 1.08)[q // 5 % 3], h * (.86, 1., 1.08)[q // 15 % 3]
     def at(u, v):            # u across from -1 to 1, v down from 0 to 1
         hung = 1 - .10 * v * u * u                                   # the flanks draw in below the pegs
@@ -1595,7 +1595,7 @@ def hide_frame(city, name, a, b, z, seed=0):
     for p, q_ in zip(P, P[1:]):
         K.pole(m, p, q_, .02, 4, 'rope', rgb=(1, 1, 1))
         if m.r.random() < .86:
-            hide(m, (p + q_) / 2 + Z * .03, d, n, m.r.uniform(.78, .98), m.r.uniform(1.45, 1.95))
+            hide(m, (p + q_) / 2 + Z * .03, (q_ - p) / np.linalg.norm(q_ - p), n, m.r.uniform(.78, .98), m.r.uniform(1.45, 1.95))
     city.reserve.append(dict(kind='hide frame', building=name, pos=((a + b) / 2).round(3).tolist()))
 
 

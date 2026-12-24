@@ -1,4 +1,4 @@
-"""blender -b -P ts_render.py -- OUTDIR VIEW[,VIEW] [width] [samples] [clay] [dusk]
+"""blender -b -P ts_render.py -- OUTDIR VIEW[,VIEW] [width] [samples] [clay] [dusk] [clean]
 Every render shows the exported triangles, game-size maps and vertex colours; only the light is Blender's."""
 import bpy, sys, json, os
 from math import atan, radians
@@ -10,6 +10,7 @@ out, views = Path(args[0]), args[1].split(',')
 W = int(args[2]) if len(args) > 2 else 1280
 SPP = int(args[3]) if len(args) > 3 else 24
 clay, dusk = 'clay' in args, 'dusk' in args
+CLEAN = 'clean' in args       # no stand-in trees and no stand-in furniture: the pictures a hand-over carries
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / 'work/ts'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -100,6 +101,8 @@ for key in data.files:
     if key == 'trees':
         continue
     group, name = key.split(':')
+    if CLEAN and (group[:4] == 'tree' or name in ('leaf', 'blade', 'bark', 'plain')):
+        continue
     a = data[key]
     if clay and group == 'nature' and name in ('leaf', 'blade'):
         continue
@@ -127,7 +130,7 @@ for key in data.files:
 
 grown = []
 for k, x, y, z, yaw, s, wild in data['trees']:
-    for me in trees[int(k)]:
+    for me in trees.get(int(k), ()):
         ob = bpy.data.objects.new('t', me); ob.location = (x, y, z); ob.rotation_euler = (0, 0, yaw); ob.scale = (s, s, s)
         S.collection.objects.link(ob)
         if wild:
@@ -150,8 +153,8 @@ if not clay:
         o = bpy.data.objects.new('l', l); o.location = p; S.collection.objects.link(o)
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'kits/core'))
-    from lite import fire
-    fire.draw(bpy, json.loads((ROOT / 'fires.json').read_text()))
+    from lite import fire       # drawn flames are stand-ins too
+    CLEAN or fire.draw(bpy, json.loads((ROOT / 'fires.json').read_text()))
 S.render.engine = 'CYCLES'
 S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True
 S.cycles.max_bounces = 5; S.cycles.transparent_max_bounces = 12; S.cycles.use_light_tree = True
