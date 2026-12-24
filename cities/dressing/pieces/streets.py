@@ -12,8 +12,8 @@ from pieces.shelves import run, shells
 @shape('stack of small casks', 'CaskStack', 'store', (1.12, .40, .74), tried='held barrels stand singly, 0.6 and more across: no small stack is held', rooms='beside a door, an inn\'s yard, a quay, a cellar', stand=False)
 def _(k):
     r, L = .178, .36; y = -.195
-    for x in (-.375, .0, .375): cask(k, (x, y, r+.018), L, r, 10, False)
-    for x in (-.188, .188): cask(k, (x, y, r+.018+.326), L, r, 10, False)
+    for x in (-.375, .0, .375): cask(k, (x, y, r+.018), L, r, 12, False)
+    for x in (-.188, .188): cask(k, (x, y, r+.018+.326), L, r, 12, False)
     for y_ in (-.31, -.08):                                             # they lie on two bearers and are wedged at both ends
         k.bar((-.545, y_, .012), (.545, y_, .012), .050, .024)
         for s in (-1, 1): k.bar((s*.480, y_, .034), (s*.545, y_, .072), .045, .040, None, .9)

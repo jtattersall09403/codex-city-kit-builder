@@ -27,7 +27,7 @@ def bunch(k, p, L, kind, seed, full=1., few=False):
             w = (.012 if kind == 'stem' else .030)*(.8+.4*chance(i, 7))*(1.45 if few else 1); P = [neck-Z*(.02+(l-.02)*q)+o*(.10+1.05*q**.75) for q in (0, .22, .48, .75, 1.)]; W = [w*.3, w*.8, w, w*.8, w*.12] if kind == 'leaf' else [w*.5, w, w*.9, w*.8, w*.3]
             G = np.array([[q-t*z/2, q+t*z/2] for q, z in zip(P, W)]); U = np.array([[(.3*i+j*L/4/S.metres, S.v('bark', .1)), (.3*i+j*L/4/S.metres, S.v('bark', .9))] for j in range(5)]); c = k.tone(col.clip(0, 1), .3); k.m.grid(S.mat, G, U, c, True); k.back(.9, .0012)
             if kind == 'stem' and i % 2:
-                for q in (.55, .75): b = A+(C-A)*q; e = b+o*.35-Z*.03+t*.02*(1 if i % 4 == 1 else -1); k.ribbon([b, (b+e)/2+Z*.004, e], [.004, .012, .002], o+(0, 0, .3), 'bark', col.clip(0, 1)); k.ribbon([e, (b+e)/2+Z*.004, b], [.002, .012, .004], -(o+(0, 0, .3)), 'bark', col.clip(0, 1)*.8)
+                for q in (.55, .75): b = A+(C-A)*q; e = b+o*.35-Z*.03+t*.02*(1 if i % 4 == 1 else -1); k.ribbon([b, (b+e)/2+Z*.004, e], [.004, .012, .002], o+(0, 0, .3), 'bark', col.clip(0, 1)); k.back(.8, .0010)
 
 
 for w_, key_, kind_, L_, sd_ in (('long-stemmed herb bunch', 'HerbStem', 'stem', .42, 1), ('broad-leaved herb bunch', 'HerbLeaf', 'leaf', .34, 4), ('seed-head bunch', 'HerbSeed', 'seed', .38, 3)):
@@ -58,7 +58,7 @@ for n_, W_ in (('narrow', .60), ('wide', 1.20)):
             elif k.imp: k.board(x-.020, x+.020, -.012, .012, z-.02, z+.16); k.pin((x, -.012, z), (0, -1, 0), .007)
             else: k.round([(x, 0, z+.0), (x, 0, z+.16)], .006, 'strap', 6, cap='strap'); k.turned((x, 0, z+.150), Z, [(0, .022), (.008, .024)], 'strap', 8, grain=False); k.cuff(x, 0, z, .030, .026) if 0 else craft.hoop(k.m, (x, 0, z), (1, 0, 0), .027, .036, .022, k.S, 'strap', gauge=.004)
         for i in range(n):
-            x = (i-(n-1)/2)*.25; k.round([(x, 0, z-.012), (x, -.002, z-.045), (x+.012, -.002, z-.066), (x+.026, 0, z-.050)], [.0045, .0042, .0040, .0025], k.pick('bone', 'strap', 'strap', 'strap'), 5, cap='strap', caps=(False, True)); k.spot('herb bunch', (x+.013, 0, z-.064), 'hangs: a made bunch, or a held one')
+            x = (i-(n-1)/2)*.25; k.round([(x, 0, z-.012), (x, -.002, z-.045), (x+.012, -.002, z-.066), (x+.026, 0, z-.050)], np.array([.0045, .0042, .0040, .0025])*k.pick(1.5, 1., 1., 1.), k.pick('bone', 'strap', 'strap', 'strap'), 5, cap='strap', caps=(False, True)); k.spot('herb bunch', (x+.013, 0, z-.064), 'hangs: a made bunch, or a held one')
     shape(f'{n_} ceiling rail of hooks', f'HookRail{n_.title()}', 'hung', (W_+.02, .06, .26), tried='held ceiling hooks are iron meat hooks', rooms='a herbalist, a kitchen, a smokehouse, a shop', wall=False, hang=2.40, stand=False, note='its hangers end 0.245 above its lowest point: set them against a beam or a ceiling')(r_)
 
 
@@ -90,7 +90,7 @@ for n_, W_, m_ in (('narrow', .62, 1), ('wide', 1.22, 2)):
         for y in (-D+.048, -.052): k.rail((-W/2, y, H-.024), (W/2, y, H-.024), .062, .058)
         k.rail((-x, -.05, .12), (x, -.05, .12), .034, ends=(False, False)); k.deck(-x+.0, x-.0, -D+.05, -.06, .145, .020, ('stores', 'household'), 'jugs, a bowl under each tap', bear=False)
         for i in range(m):
-            c = (0 if m == 1 else (-1+2*i)*.295, -.33, H+.006+.232); cask(k, c, .52, .235, 14)
+            c = (0 if m == 1 else (-1+2*i)*.295, -.33, H+.006+.232); cask(k, c, .52, .235, 16)
             for s in (-1, 1):
                 for y in (-D+.052, -.055): k.bar((c[0]+s*.135, y, H+.022), (c[0]+s*.205, y, H+.052), .045, .038, None, .9)
         if k.arg: shells(k, -x+.03, -D+.05-.035, H-.04, 3)

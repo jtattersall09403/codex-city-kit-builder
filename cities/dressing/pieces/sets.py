@@ -159,7 +159,7 @@ BOARDS = {"joiner's": [('saw', -.16, .50), ('plane', .24, .48), ('mallet', -.29,
 
 for who_, tools_ in BOARDS.items():
     def b_(k, tools=tools_):
-        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.88, .78, .58), (.92, .82, .72), (.86, .56, .30), (.92, .90, .84)); paint = 'board1' if k.imp else 'cloth'      # each tool's place is painted on the board
+        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.88, .78, .58), (1., .92, .76), (.86, .56, .30), (.92, .90, .84)); paint = 'cloth'      # each tool's place is painted on the board
         y = {'arg': -.0085, 'imp': -.0145, 'dun': -.0145, 'poo': -.0275}[k.make]
         for w, x, z in tools:
             hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r)

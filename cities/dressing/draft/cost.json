@@ -1,6 +1,6 @@
 {
 "ARGDreArgBarrelStandNarrow": {
-"triangles": 1356,
+"triangles": 1432,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -12,7 +12,7 @@
 "radius": 45.7
 },
 "ARGDreArgBarrelStandWide": {
-"triangles": 2382,
+"triangles": 2534,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -168,19 +168,19 @@
 "radius": 82.1
 },
 "ARGDreArgCarvedBlock": {
-"triangles": 766,
+"triangles": 808,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
 0.2,
 -17.0,
-27.0
+26.9
 ],
 "radius": 36.7
 },
 "ARGDreArgCaskStack": {
-"triangles": 2195,
+"triangles": 2575,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -372,13 +372,13 @@
 "radius": 91.5
 },
 "ARGDreArgFirewood": {
-"triangles": 542,
+"triangles": 728,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
 0.0,
--12.0,
+-12.1,
 15.1
 ],
 "radius": 26.0
@@ -804,7 +804,7 @@
 "radius": 71.2
 },
 "ARGDreArgStreetBench": {
-"triangles": 428,
+"triangles": 432,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -996,7 +996,7 @@
 "radius": 53.3
 },
 "ARGDreDunBarrelStandNarrow": {
-"triangles": 1314,
+"triangles": 1390,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1008,7 +1008,7 @@
 "radius": 45.6
 },
 "ARGDreDunBarrelStandWide": {
-"triangles": 2294,
+"triangles": 2446,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1164,19 +1164,19 @@
 "radius": 82.5
 },
 "ARGDreDunCarvedBlock": {
-"triangles": 766,
+"triangles": 808,
 "sheets": [
 "ArgDreRed"
 ],
 "middle": [
 0.2,
 -17.0,
-27.0
+26.9
 ],
 "radius": 36.7
 },
 "ARGDreDunCaskStack": {
-"triangles": 2143,
+"triangles": 2523,
 "sheets": [
 "ArgDreRed"
 ],
@@ -1368,16 +1368,16 @@
 "radius": 91.7
 },
 "ARGDreDunFirewood": {
-"triangles": 490,
+"triangles": 676,
 "sheets": [
 "ArgDreRed"
 ],
 "middle": [
 0.0,
--12.0,
-15.1
+-12.1,
+14.7
 ],
-"radius": 25.7
+"radius": 25.4
 },
 "ARGDreDunHandcart": {
 "triangles": 1224,
@@ -1992,7 +1992,7 @@
 "radius": 53.9
 },
 "ARGDreImpBarrelStandNarrow": {
-"triangles": 1112,
+"triangles": 1188,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2004,7 +2004,7 @@
 "radius": 45.6
 },
 "ARGDreImpBarrelStandWide": {
-"triangles": 2005,
+"triangles": 2157,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2160,19 +2160,19 @@
 "radius": 82.2
 },
 "ARGDreImpCarvedBlock": {
-"triangles": 766,
+"triangles": 808,
 "sheets": [
 "ArgDreOak"
 ],
 "middle": [
 0.2,
 -17.0,
-27.0
+26.9
 ],
 "radius": 36.7
 },
 "ARGDreImpCaskStack": {
-"triangles": 2143,
+"triangles": 2523,
 "sheets": [
 "ArgDreOak"
 ],
@@ -2364,16 +2364,16 @@
 "radius": 91.4
 },
 "ARGDreImpFirewood": {
-"triangles": 454,
+"triangles": 640,
 "sheets": [
 "ArgDreOak"
 ],
 "middle": [
 0.0,
--12.0,
-15.1
+-12.1,
+14.7
 ],
-"radius": 25.7
+"radius": 25.4
 },
 "ARGDreImpHandcart": {
 "triangles": 1196,
@@ -2988,7 +2988,7 @@
 "radius": 53.9
 },
 "ARGDrePooBarrelStandNarrow": {
-"triangles": 1238,
+"triangles": 1314,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3000,7 +3000,7 @@
 "radius": 45.7
 },
 "ARGDrePooBarrelStandWide": {
-"triangles": 2142,
+"triangles": 2294,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3156,19 +3156,19 @@
 "radius": 81.6
 },
 "ARGDrePooCarvedBlock": {
-"triangles": 766,
+"triangles": 808,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
 0.2,
 -17.0,
-27.0
+26.9
 ],
 "radius": 36.7
 },
 "ARGDrePooCaskStack": {
-"triangles": 2195,
+"triangles": 2575,
 "sheets": [
 "ArgDreDrift"
 ],
@@ -3360,13 +3360,13 @@
 "radius": 89.8
 },
 "ARGDrePooFirewood": {
-"triangles": 574,
+"triangles": 760,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
 0.0,
--12.0,
+-12.1,
 15.1
 ],
 "radius": 26.0

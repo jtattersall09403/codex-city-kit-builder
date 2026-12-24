@@ -187,8 +187,13 @@ def _(k):
     while z < .36:
         r = .040; n = 5 if row % 2 == 0 else 4
         for j in range(n):
-            q = r*(.82+.34*chance(i, 5, row)); a = (j-(n-1)/2)*.087+(chance(i, 2)-.5)*.012; s = (chance(i, 8)-.5)*.03; t = 3+int(chance(i, 11)*3.99); c = z+q*.9; yaw = (chance(i, 6)-.5)*.03
-            k.round([(a-yaw, -D+.015+s*.6, c), (a+yaw, -.015+s*.3, c+.004)], q*(1.18 if t < 4 else 1.), 'beam1' if i % 2 or t > 4 else 'board0', t, 1. if not k.dun else (.62, .72, .74), (True, False), smooth=t > 4); i += 1
+            q = r*(.90+.24*chance(i, 5, row)); a = (j-(n-1)/2)*.087+(chance(i, 2)-.5)*.010; s = (chance(i, 8)-.5)*.03; c = z+q*.9; yaw = (chance(i, 6)-.5)*.03; kind = (0, 1, 2, 1, 0, 2, 0)[(i*3+row) % 7]; turn = chance(i, 11)*math.tau if kind == 0 else (.0, math.pi, .5)[i % 3]+(chance(i, 12)-.5)*.5
+            arc = {0: math.tau, 1: math.pi*1.12, 2: math.pi*.62}[kind]; m = {0: 8, 1: 6, 2: 4}[kind]; T = np.linspace(0, arc, m+1)[:m if kind == 0 else m+1]; ring = np.array([(math.cos(t), math.sin(t)) for t in T])*(1+.10*(np.array([chance(i, 20+g) for g in range(len(T))])-.5))[:, None]      # a round, a half or a quarter of a log
+            if kind == 2: ring = np.vstack((ring, (-.25, -.35)))*1.18
+            ring = ring-(ring.max(0)+ring.min(0))/2; ring = ring@np.array([(math.cos(turn), math.sin(turn)), (-math.sin(turn), math.cos(turn))]); m = len(ring); f0, b0 = [np.array([(a+e+u*q, y_, c+w*q) for u, w in ring]) for e, y_ in ((-yaw, -D+.015+s*.6), (yaw, -.015+s*.3))]; dye = np.array((1., 1., 1.) if not k.dun else (.62, .72, .74)); S = k.S; u0 = chance(i, 31)
+            for g in range(m):
+                h = (g+1) % m; split = kind and g >= m-(2 if kind == 2 else 1); row_ = 'board0' if split else 'beam1'; w = np.linalg.norm(ring[h]-ring[g])*q/S.tall(row_); v = min(1., g*.13) if not split else .2; t = dye*(1.12 if split else .92); k.m.quad(S.mat, f0[h], f0[g], b0[g], b0[h], [(u0, S.v(row_, min(1., v+w))), (u0, S.v(row_, v)), (u0+.32/S.metres, S.v(row_, v)), (u0+.32/S.metres, S.v(row_, min(1., v+w)))], k.tone(t))
+            k.cap(f0, np.array((0, -1., 0)), 'end', k.tone(dye*1.05)); i += 1
         z += .070; row += 1
 
 

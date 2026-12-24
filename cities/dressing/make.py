@@ -86,7 +86,8 @@ class K:
         G = np.array([[at+f*z+(x*math.cos(a)+y*math.sin(a)*squash)*r for a in A] for z, r in P]); run = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; big = P[:, 1].max()
         grain = row.startswith(('beam', 'board', 'reed', 'paint', 'bone')) if grain is None else grain; there = np.abs(A/math.pi-1); u0 = chance(self.n, 5)
         if grain:
-            lay = min(1., math.pi*big/S.tall(row)); U = np.stack(np.broadcast_arrays((u0+run/S.metres)[:, None], S.v(row, (1-lay)*chance(self.n, 7)+lay*there)[None]), -1)
+            fold = max((p for p in range(1, max(1, round(math.pi*big/S.tall(row)))+1) if sides % (2*p) == 0), default=1)      # a thick log goes over the row several times
+            there = np.abs(2*((A*fold/math.tau) % 1.)-1); lay = min(1., math.pi*big/fold/S.tall(row)); U = np.stack(np.broadcast_arrays((u0+run/S.metres)[:, None], S.v(row, (1-lay)*chance(self.n, 7)+lay*there)[None]), -1)
             self.m.grid(S.mat, G, U, np.repeat(tint[:, None], sides+1, 1).reshape(len(P), sides+1, 3), True, flip=True)
         else:
             tall = S.tall(row); w = run/tall                                            # up the row and down again, cut where it turns
@@ -266,9 +267,12 @@ class K:
         U = np.column_stack((u0+ring[:, a]/S.metres, S.v(row, (ring[:, 1-a]-lo[1-a])/max(d[1-a], 1e-6)*f))); P = lambda x: np.column_stack((np.full(len(ring), x), ring))
         self.m.poly(S.mat, P(x1), U, col); self.m.poly(S.mat, P(x0)[::-1], U[::-1], col)
         if edge:
-            run = 0.
+            run = 0.; far = x1-x0 > .30
             for i in range(len(ring)):
-                j = (i+1) % len(ring); L = np.linalg.norm(ring[j]-ring[i]); w = min(1., (x1-x0)/S.tall('beam0'))
+                j = (i+1) % len(ring); L = np.linalg.norm(ring[j]-ring[i])
+                if far:                                                      # a long piece: its grain runs from end to end
+                    self.sheet((x1, *ring[i]), (x0, *ring[i]), (x0, *ring[j]), (x1, *ring[j]), row, 1.); continue
+                w = min(1., (x1-x0)/S.tall('beam0'))
                 self.m.quad(S.mat, (x0, *ring[i]), (x0, *ring[j]), (x1, *ring[j]), (x1, *ring[i]), [(u0+run/S.metres, S.v('beam0', .3)), (u0+(run+L)/S.metres, S.v('beam0', .3)), (u0+(run+L)/S.metres, S.v('beam0', .3+w*.7)), (u0+run/S.metres, S.v('beam0', .3+w*.7))], col*1.04); run += L
 
     def face(self, ring, y0, y1, row=None, col=1.):

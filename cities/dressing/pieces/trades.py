@@ -201,14 +201,14 @@ def _(k):
 
 @shape('half-carved block', 'CarvedBlock', 'store', (.56, .50, .84), tried='no half-made work is held', rooms='a carver, a shrine\'s workshop, a home', wall=False, stand=[0., -1.0])
 def _(k):
-    c = np.array((0, -.24, 0)); k.turned(c, Z, [(0, .215), (.05, .195), (.30, .185), (.500, .180)], 'beam1', 12, 1., (False, True)); k.solid(-.18, .18, -.42, -.06, 0, .5); S = k.S; L = .50; H, D = .27, .17; z0 = .50; col = np.array(PALE[k.make]); N = 14
+    c = np.array((0, -.24, 0)); k.turned(c, Z, [(0, .215), (.05, .195), (.30, .185), (.500, .180)], 'beam1', 12, 1., (False, True)); k.solid(-.18, .18, -.42, -.06, 0, .5); S = k.S; L = .50; H, D = .27, .17; z0 = .50; col = np.array(PALE[k.make]); N = 16
     # A fish coming out of a squared block: its left end is still the block, its right end is done.
     X = [0, .10, .20, .26, .31, .36, .40, .43, .455, .478, .50]; G = []
     for i, x in enumerate(X):
         t = np.clip((x-.16)/.20, 0, 1); t = t*t*(3-2*t); h = np.interp(x, [0, .2, .30, .40, .45, .48, .50], [H, H, H*.90, H*.66, H*.46, H*.30, H*.10]); d = np.interp(x, [0, .2, .30, .40, .46, .50], [D, D, D*.95, D*.74, D*.46, D*.10]); p = 9*(1-t)+2.1*t; ring = []
         for j in range(N+1): a = j*math.tau/N+math.pi/N; q = (abs(math.cos(a))**p+abs(math.sin(a))**p)**(-1/p); ring.append((x-L/2, c[1]+math.cos(a)*q*d/2, z0+H/2-.0+math.sin(a)*q*h/2))
         G.append(ring)
-    G = np.array(G); U = np.stack((G[..., 0]/S.metres+.3, S.v('board0', .1+.8*np.broadcast_to(np.abs(np.linspace(0, 2, N+1)-1), G.shape[:2]))), -1); k.m.grid(S.mat, G, U, np.broadcast_to(col, G.shape)*k.tone(1.), True); k.cap(G[0][:-1], np.array((-1., 0, 0)), 'end', col*.95)
+    G = np.array(G); U = np.stack((G[..., 0]/S.metres+.3, S.v('board0', .1+.8*np.broadcast_to(np.abs(2*(np.linspace(0, 4, N+1) % 1.)-1), G.shape[:2]))), -1); k.m.grid(S.mat, G, U, np.broadcast_to(col, G.shape)*k.tone(1.), True); k.cap(G[0][:-1], np.array((-1., 0, 0)), 'end', col*.95)
     for s in (-1, 1):
         k.turned((.165, c[1]+s*.052, z0+H*.60), (0, s, 0), [(0, .017), (.007, .015), (.010, .006)], 'end' if 0 else 'beam0', 7, col*.62, (False, True))                              # an eye, a gill, the first rows of scales
         k.ribbon([(.115+.014*math.cos(a), c[1]+s*(.066+.004*math.cos(a)), z0+H*.48+.075*math.sin(a)) for a in np.linspace(-1.2, 1.2, 6)], .008, (0, s, 0), 'beam1', .5)

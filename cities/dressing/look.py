@@ -35,7 +35,7 @@ def person(h=1.83):
         P = np.asarray(P, float)*s; r = np.asarray(r)*s; A = np.linspace(0, math.tau, 17); G = []
         for i, p in enumerate(P):
             f = P[min(i+1, len(P)-1)]-P[max(i-1, 0)]; f = f/np.linalg.norm(f); x = np.cross(f, (0, 1., 0)); x /= np.linalg.norm(x); y = np.cross(x, f); G.append([p+(x*math.cos(a)+y*math.sin(a)*sq)*r[i] for a in A])
-        m.grid('figure', np.array(G), np.zeros((len(P), 17, 2)), 1., True); m.grid('figure', np.array(G)[:, ::-1], np.zeros((len(P), 17, 2)), 1., True) if 0 else None
+        m.grid('figure', np.array([[P[0]]*17]+G+[[P[-1]]*17]), np.zeros((len(P)+2, 17, 2)), 1., True)
     limb([(0, 0, .86), (0, 0, .92), (0, 0, 1.05), (0, 0, 1.25), (0, 0, 1.42), (0, 0, 1.50), (0, 0, 1.53)], [.05, .165, .145, .175, .185, .09, .055], .62)
     limb([(0, 0, 1.48), (0, 0, 1.58)], [.055, .052]); limb([(0, -.01, 1.55), (0, -.012, 1.60), (0, -.01, 1.69), (0, 0, 1.78), (0, 0, 1.83)], [.03, .066, .083, .066, .005], 1.12)
     for q in (-1, 1):
@@ -65,7 +65,7 @@ def row(out, words, makes, px=640, spp=12, yaw=25, near=1., people=False, lens=5
             g = register.build(w, k, False).m.bounds()[1][1]; q = put(s, w, k, (i*9., min(0, -g-.12) if g > .012 else 0, 0)); lo, hi = q.m.bounds(); t = register.load()[w]; z = t['hang'] or 0; off = min(0, -hi[1]-.12) if hi[1] > .012 else 0; c = (lo+hi)/2+(i*9., off, z); r = np.linalg.norm(hi-lo)/2; x = i*9.
             if people:
                 e = max(.5, hi[0]+.42); s.place('figure', (x+e, -.45, 0), -.5); lo2, hi2 = np.minimum(lo+(0, 0, z), (-.2, 0, 0)), np.maximum(hi+(0, 0, z), (e+.3, 0, 1.86)); c = (lo2+hi2)/2+(x, 0, 0); r = np.linalg.norm((hi2-lo2)*(1, .3, 1))/2
-            s.lamp((x-1.3, -2.1, 2.4), (1., .87, .70), 70, .25); s.lamp((x+1.8, -1.8, 1.9), (.80, .88, 1.), 26, .5)
+            [s.b.data.objects.remove(o) for o in list(s.b.data.objects) if o.type == 'LIGHT']; s.lamp((x-1.3, -2.1, 2.4), (1., .87, .70), 70, .25); s.lamp((x+1.8, -1.8, 1.9), (.80, .88, 1.), 26, .5)
             d = r*lens/18*1.10*near; a = math.radians(yaw if i % 2 == 0 or cols else yaw); p = Path(out).resolve().with_suffix(f'.{i}.jpg')
             eye = c+np.array([-math.sin(a)*d, -math.cos(a)*d, (.18 if z else .30)*d]); s.shoot(p, eye, c, lens, (px, px), spp, .95); pics.append(Image.open(p).convert('RGB')); p.unlink(); i += 1
     n = cols or len(makes); sheet = Image.new('RGB', (n*px, -(-len(pics)//n)*px))
