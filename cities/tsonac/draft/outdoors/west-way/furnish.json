@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd864468da41f5262dfdad",
+ "from": "00cc101b37fd8644d3b0e0d3330c7209",
  "space": "west-way",
  "faults": 0,
  "in_refs": [
@@ -158,7 +158,7 @@
    "goods": "stores",
    "owner": "the watch",
    "amount": "few",
-   "why": "what the last cart owed the gate",
+   "why": "grain and a jug of ale the last cart owed the gate",
    "wide": 1.0,
    "pose": [
     -1.669,
@@ -176,5 +176,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

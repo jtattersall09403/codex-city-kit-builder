@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd8644aa342262e85c3cb5",
+ "from": "00cc101b37fd86444eeb584a90dac6b2",
  "space": "thorn-causeway",
  "faults": 0,
  "in_refs": [
@@ -62,7 +62,7 @@
    "owner": "the watch",
    "why": "stone to mend the causeway",
    "pose": [
-    -2.623,
+    -2.624,
     0.752,
     0.0,
     1.5708
@@ -82,7 +82,7 @@
    "owner": "the watch",
    "why": "shields the watch takes up at the gate",
    "pose": [
-    -1.517,
+    -1.518,
     0.752,
     0.0,
     1.5708
@@ -122,7 +122,7 @@
    "owner": "the watch",
    "why": "to haul out a cart",
    "pose": [
-    -2.623,
+    -2.624,
     -0.373,
     0.0,
     1.5708
@@ -140,7 +140,7 @@
    "goods": "stores",
    "owner": "the watch",
    "amount": "some",
-   "why": "goods held till their owner pays",
+   "why": "flour, salt and a bucket of coal, held till their owner pays",
    "wide": 1.4,
    "pose": [
     2.921,
@@ -158,5 +158,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

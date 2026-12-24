@@ -3,7 +3,7 @@
  ],
  "things": [
   {"id": "dream-offering", "piece": "offering stone", "role": "table", "put": {"fills": "dream-offering-spot"}, "must": true, "serves": ["dream-visitors"], "why": "a dream is paid for with something small"},
-  {"id": "dream-gifts", "role": "goods", "put": {"on": "dream-offering"}, "goods": "offerings", "owner": "the tree-minders", "amount": "few", "items": ["King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:0B7A9B"], "why": "carved tokens"},
+  {"id": "dream-gifts", "role": "goods", "put": {"on": "dream-offering"}, "goods": "offerings", "owner": "the tree-minders", "amount": "few", "items": ["King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:0B7A9B"], "why": "a flower, a feather and a shell"},
   {"id": "dream-seat-1", "piece": "stone seat", "role": "seat", "put": {"at": "built bench 1", "side": "right", "gap": 0.4, "faces": "same"}, "must": true, "serves": ["dream-visitors", "evening-seats"], "why": "those who have come to be listened to"},
   {"id": "dream-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "built bench 1", "side": "front", "gap": 0.2}, "why": "the listener sits on the ground"},
   {"id": "dream-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.06}, "owner": "the tree-minders", "why": "dream-leaf, grown by the pupils"},

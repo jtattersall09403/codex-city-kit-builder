@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd86444f3fea3aed79c104",
+ "from": "00cc101b37fd864400b5685cff6cabcf",
  "space": "petition-court",
  "faults": 0,
  "in_refs": [
@@ -142,7 +142,7 @@
    "goods": "offerings",
    "owner": "a petitioner",
    "amount": "few",
-   "why": "a gift for the elders, put down and not yet given"
+   "why": "a jar of honey and a book for the elders, put down and not yet given"
   },
   {
    "id": "bench-food",
@@ -153,7 +153,7 @@
    "goods": "household",
    "owner": "a petitioner",
    "amount": "few",
-   "why": "food for a long wait"
+   "why": "bread, a gourd and a flask, for a long wait"
   },
   {
    "id": "wait-urn",
@@ -293,5 +293,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

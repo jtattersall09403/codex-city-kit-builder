@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd8644f7863170337e90a4",
+ "from": "00cc101b37fd8644feed5383c9f62261",
  "space": "bank-walk",
  "faults": 0,
  "in_refs": [
@@ -188,7 +188,7 @@
    "goods": "stores",
    "owner": "the fishers",
    "amount": "some",
-   "why": "what came up from the boats",
+   "why": "rope, a bucket and a crab or two off the boats",
    "wide": 1.2,
    "pose": [
     4.27,
@@ -206,5 +206,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

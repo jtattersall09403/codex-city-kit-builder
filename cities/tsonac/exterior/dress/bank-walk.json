@@ -13,7 +13,7 @@
   {"id": "bank-net", "piece": "net basket", "role": "store", "put": {"at": "bank-crate", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the fishers", "why": "nets to be mended"},
   {"id": "bank-coil", "piece": "rope coil", "role": "store", "put": {"at": "bank-crate", "side": "front", "slide": 0, "gap": 0.06}, "owner": "the fishers", "why": "a mended line"},
   {"id": "bank-fish", "piece": "fish basket", "role": "store", "put": {"at": "bank-jar", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the fishers", "why": "the evening catch"},
-  {"id": "bank-floor", "role": "goods", "put": {"against": "s", "in": "zone:A", "along": 0.25}, "goods": "stores", "owner": "the fishers", "amount": "some", "why": "what came up from the boats", "wide": 1.2}
+  {"id": "bank-floor", "role": "goods", "put": {"against": "s", "in": "zone:A", "along": 0.25}, "goods": "stores", "owner": "the fishers", "amount": "some", "why": "rope, a bucket and a crab or two off the boats", "wide": 1.2}
  ],
  "people": [
   {"who": "a fisher", "at": "bank-reeds", "side": "front", "does": "binding reed", "when": "day"}

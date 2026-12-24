@@ -8,7 +8,7 @@
   {"id": "thorn-rack", "piece": "shield stand", "role": "store", "put": {"at": "thorn-blocks", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "shields the watch takes up at the gate"},
   {"id": "thorn-basket", "piece": "deep basket", "role": "store", "put": {"at": "thorn-jar", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "what was taken off a smuggler"},
   {"id": "thorn-coil", "piece": "rope coil", "role": "store", "put": {"at": "thorn-blocks", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "to haul out a cart"},
-  {"id": "thorn-floor", "role": "goods", "put": {"against": "e", "in": "zone:A", "along": 0.08}, "goods": "stores", "owner": "the watch", "amount": "some", "why": "goods held till their owner pays", "wide": 1.4}
+  {"id": "thorn-floor", "role": "goods", "put": {"against": "e", "in": "zone:A", "along": 0.08}, "goods": "stores", "owner": "the watch", "amount": "some", "why": "flour, salt and a bucket of coal, held till their owner pays", "wide": 1.4}
  ],
  "people": [
   {"who": "a guard", "at": "thorn-seat", "side": "right", "does": "standing watch", "when": "day and night"}

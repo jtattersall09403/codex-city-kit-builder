@@ -13,7 +13,7 @@
   {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"},
   {"id": "crew-sack", "piece": "tied sack", "role": "store", "put": {"at": "crew-basket", "side": "right", "slide": 0, "gap": 0.06}, "owner": "the crew", "why": "sand"},
   {"id": "crew-coil", "piece": "rope coil", "role": "store", "put": {"at": "break-sledge", "side": "right", "slide": 0.3, "gap": 0.1}, "owner": "the crew", "why": "the drag rope"},
-  {"id": "crew-floor", "role": "goods", "put": {"against": "n", "in": "zone:A", "along": 0.25}, "goods": "tools", "owner": "the crew", "amount": "few", "why": "wedges left where they were dropped", "wide": 1.0}
+  {"id": "crew-floor", "role": "goods", "put": {"against": "n", "in": "zone:A", "along": 0.25}, "goods": "tools", "owner": "the crew", "amount": "few", "why": "a mallet, a chisel and an empty jug, left where they were dropped", "wide": 1.0}
  ],
  "people": [
   {"who": "the debtor", "at": "labour-pallet", "side": "right", "does": "breaking stone at the block beside it", "when": "day"},

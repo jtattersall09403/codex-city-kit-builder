@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd864418ec5c6e5150ba90",
+ "from": "00cc101b37fd86444940134d2c58d49d",
  "space": "roof-walk",
  "faults": 0,
  "in_refs": [
@@ -194,13 +194,13 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.48
+    "along": 0.47
    },
    "owner": "the quarry porters",
    "why": "the porters' washing",
    "pose": [
-    1.158,
-    -4.047,
+    1.323,
+    -4.04,
     0.0,
     3.1416
    ],
@@ -342,8 +342,8 @@
    "owner": "the cook row",
    "why": "the dry things",
    "pose": [
-    -0.408,
-    -4.047,
+    -0.243,
+    -4.04,
     0.0,
     3.1416
    ],
@@ -378,5 +378,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

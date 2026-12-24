@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd8644c2163c6a5a9974f9",
+ "from": "00cc101b37fd8644ef685c2433ec684c",
  "space": "fountain",
  "faults": 0,
  "in_refs": [
@@ -28,7 +28,7 @@
    "why": "cloth is washed in what runs over",
    "pose": [
     -2.613,
-    2.656,
+    2.657,
     -0.0,
     0.0
    ],
@@ -129,7 +129,7 @@
    "why": "clean cloth",
    "pose": [
     -2.384,
-    0.85,
+    0.851,
     -0.0,
     0.0
    ],
@@ -198,7 +198,7 @@
    "why": "the wet things",
    "pose": [
     -1.797,
-    2.901,
+    2.902,
     -0.0,
     0.0
    ],
@@ -218,7 +218,7 @@
    "why": "left to fill",
    "pose": [
     -1.883,
-    2.34,
+    2.341,
     -0.0,
     0.0
    ],
@@ -273,5 +273,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

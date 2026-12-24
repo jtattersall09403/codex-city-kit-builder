@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd864426b3e7ff664fdf8f",
+ "from": "00cc101b37fd86447e3479132e3406f6",
  "space": "quay",
  "faults": 0,
  "in_refs": [
@@ -283,8 +283,8 @@
    "owner": "the raft crews",
    "why": "for mending the raft's roof",
    "pose": [
-    3.657,
-    -15.487,
+    3.655,
+    -15.383,
     0.0,
     3.1416
    ],
@@ -590,5 +590,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }

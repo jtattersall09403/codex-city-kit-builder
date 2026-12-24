@@ -1,5 +1,5 @@
 {
- "from": "00cc101b37fd86446992d52561d5a580",
+ "from": "00cc101b37fd86448fe8ed65ca319743",
  "space": "council-walk",
  "faults": 0,
  "in_refs": [
@@ -22,7 +22,7 @@
    "why": "the elders' kitchens cut from it",
    "pose": [
     9.74,
-    2.347,
+    2.346,
     -0.0,
     0.0
    ],
@@ -41,7 +41,7 @@
    "why": "the elders' kitchens cut from it",
    "pose": [
     2.086,
-    -2.321,
+    -2.32,
     -0.0,
     3.1416
    ],
@@ -176,7 +176,7 @@
    "why": "cuttings",
    "pose": [
     3.454,
-    -2.321,
+    -2.32,
     -0.0,
     3.1416
    ],
@@ -191,7 +191,7 @@
    "goods": "household",
    "owner": "a petitioner",
    "amount": "few",
-   "why": "something left on the seat"
+   "why": "a letter and a cup left on the seat"
   }
  ],
  "left_free": [
@@ -202,5 +202,5 @@
   }
  ],
  "awaiting": [],
- "table": "ade9c940ca85"
+ "table": "4458346f72b7"
 }
