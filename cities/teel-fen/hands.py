@@ -11,7 +11,15 @@ from stock import SKIN, V, tube, unit
 LENGTH = (.86, 1., .95, .78)          # of four fingers from the thumb's side
 
 
-def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1.):
+def finger(M, q, r, sides, mat, col, up, claw, point):
+    """One finger along the points q. point: its last joint is a plain point, which costs a third less."""
+    if point and len(q) > 2:
+        tube(M, q[:-1], r[:-1], sides, mat, col, up=up, round_=1.05*float(np.linalg.norm(V(*q[-1])-q[-2]))/r[-2])
+    else:
+        tube(M, q, r, sides, mat, col, up=up, round_=claw)
+
+
+def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1., back=None, point=False):
     """Adds a hand whose wrist is at w. Returns the middle of the palm, or of the fist, and the way it opens."""
     g = np.random.default_rng(seed)
     w, d, p = V(*w), unit(V(*d)), V(*p)
@@ -19,7 +27,12 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
     out = side*np.cross(d, p)           # to the thumb
     palm = .50*size
     W = .225*size*wide*(1+.10*max(0, n-4))
-    tube(M, [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W], 6 if sides > 3 else 5, mat, col, up=out, flat=thick, tip=n > 0 and fused is None, round_=.25)
+    around = 6 if sides > 3 else 5 if fused is None else 4
+    if back:            # it comes out of a wall: the arm behind it is `back` metres long and part of the same tube
+        P, R = [w-d*back, w+d*palm*.10, w+d*palm*.95], [wrist*1.25, W*.60, W]
+    else:
+        P, R = [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W]
+    tube(M, P, R, around, mat, col, up=out, flat=max(thick, .46) if back else thick, tip=n > 0 and fused is None, round_=.25)
     k = lengths or [LENGTH[min(3, round(i*3/max(n-1, 1)))] for i in range(n)]
     r = min(.054*size, .92*W/max(n, 1)) if n else 0
     pads = []
@@ -29,7 +42,7 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
         for j in range(segs):
             t = a*(j+.6)/segs
             q.append(q[-1]+(d*math.cos(t)+p*math.sin(t))*fused*size/segs)
-        tube(M, q, [W*.98, W*1.06, W*.62], 6 if sides > 3 else 5, mat, col, up=out, flat=thick*.85, round_=.4)
+        tube(M, q, [W*.98, W*1.06, W*.62], around, mat, col, up=out, flat=thick*.85, round_=.4)
         n = 0
     for i in range(n):
         x = 0 if n == 1 else 1-2*i/(n-1)
@@ -41,8 +54,8 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
         q, h = [b-f*.012], 0.
         for j in range(segs):
             h += c*(1.75 if j else 1.15)*3/segs*.82
-            q.append(q[-1]+(f*math.cos(h)+p*math.sin(h))*L/segs*(1.1 if not j else .95))
-        tube(M, q, [r*1.08, r*.95, r*.72], sides, mat, col, up=out, round_=claw)
+            q.append(q[-1]+(f*math.cos(h)+p*math.sin(h))*L/segs*((1.1 if not j else .95) if not point else 1.25 if j < segs-1 else .72))
+        finger(M, q, [r*1.08, r*.95, r*.72], sides, mat, col, out, claw, point)
         pads.append(q[-1])
     for i in range(thumbs):
         a = 1.0-.25*i
@@ -53,5 +66,5 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
             h += curl*.7
             g2 = unit(f*math.cos(h)+p*math.sin(h)+d*.35*curl)
             q.append(q[-1]+g2*size*.40/max(2, segs-1))
-        tube(M, q, [r*1.25 if r else W*.4, r*1.05 if r else W*.34, r*.75 if r else W*.22], sides, mat, col, up=p, round_=claw)
+        finger(M, q, [r*1.25 if r else W*.4, r*1.05 if r else W*.34, r*.75 if r else W*.22], sides, mat, col, p, claw, point)
     return w+d*palm*.75+p*size*(.10+.10*curl), p

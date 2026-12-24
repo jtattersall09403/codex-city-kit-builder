@@ -54,7 +54,7 @@ def spline(P, n):
     out = np.vstack(out+[P[-1:]])
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(out, axis=0), axis=1))]
     w = np.linspace(0, s[-1], n)
-    return np.stack([np.interp(w, s, out[:, i]) for i in range(3)], 1)
+    return np.stack([np.interp(w, s, out[:, i]) for i in range(out.shape[1])], 1)
 
 
 def frames(P, up=None):

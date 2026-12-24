@@ -7,6 +7,8 @@ import math
 import sys
 
 import models
+import room
+import room_scene
 from stock import AMBER, HERE, LOOKS, MOSS, MUD, SKIN, STRAND
 from lite import dds, nif
 
@@ -16,7 +18,7 @@ SHEETS = {STRAND: 2048, SKIN: 1024, MUD: 1024, MOSS: 1024, AMBER: 512}
 
 
 def main(want):
-    P = {k: m for k, m in models.finished().items() if not want or k in want}
+    P = {k: m for k, m in {**models.finished(), **room_scene.shaded(room.pieces())}.items() if not want or k in want}
     n = nif.write([dict(path=OUT/"Data"/"meshes"/"Argonia"/"TeelFen"/f"ARGTeel{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls) for k, m in P.items()], r"Argonia\RootAndSap", LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
     f = OUT/"bases.json"
@@ -27,6 +29,7 @@ def main(want):
     f.write_text(json.dumps(B, indent=1)+"\n")
     if want:
         return
+    room.write()
     L = models.far()
     nif.write([dict(path=OUT/"Data"/"LOD"/"meshes"/"Argonia"/"TeelFen"/f"ARGTeel{k}_lod_0.nif", name=f"ARGTeel{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], r"Argonia\RootAndSap", LOOKS)
     (OUT/"lod").mkdir(exist_ok=True)

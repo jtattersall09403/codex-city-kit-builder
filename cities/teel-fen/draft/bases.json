@@ -447,11 +447,11 @@
   "model": "Argonia\\TeelFen\\ARGTeelMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -302,
-   -152,
+   -348,
+   -125,
    -53,
-   302,
-   105,
+   348,
+   343,
    241
   ]
  },
@@ -489,6 +489,54 @@
    63,
    59,
    87
+  ]
+ },
+ "ARGTeelHands1": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -161,
+   -6,
+   -19,
+   228,
+   511,
+   202
+  ]
+ },
+ "ARGTeelHands2": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   467,
+   -17,
+   281,
+   1012,
+   202
+  ]
+ },
+ "ARGTeelHands3": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -324,
+   819,
+   -17,
+   107,
+   1325,
+   378
+  ]
+ },
+ "ARGTeelHands4": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -327,
+   1312,
+   -17,
+   248,
+   1899,
+   227
   ]
  }
 }

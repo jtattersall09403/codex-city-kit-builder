@@ -1,0 +1,132 @@
+"""A chamber or a tunnel of grown root: its wall and floor along a winding line, the roots that run over it, and the opening one comes in by.
+
+    C = Chamber(line, half, seed)     line: points on the floor. half(s): half its width and its height, s metres along
+    C.skin(s, f, out)                 a point of the wall. f goes over the floor: 0 on the right hand, pi/2 overhead, pi on the left
+    C.wall(M, s0, s1)  C.floor(M, s0, s1)  C.vein(M, S, F, r)  C.ribs(M, s0, s1)  C.opening(M)  C.solids(M, s0, s1)
+
+Everything is asked by (s, f), so whatever is put on a wall sits on it. One surface has no seams: cut it into lengths where the game should leave some out.
+"""
+import math
+
+import numpy as np
+
+from grown import STRAND, mesh, sheet, spline, tube, unit
+
+MUD = "RooMud"
+mesh.TILE.setdefault(MUD, 2.4)
+
+
+class Chamber:
+    def __init__(self, line, half, seed=17, short=0.):
+        self.path = spline(line, 240)
+        self.len = np.r_[0, np.cumsum(np.linalg.norm(np.diff(self.path, axis=0), axis=1))]
+        self.end = float(self.len[-1])-short
+        self._half, self.w = half, np.random.default_rng(seed).uniform(0, 6.28, 3)
+        self.shade = lambda s: .75+0*np.asarray(s, float)
+
+    def mid(self, s):
+        s = np.clip(s, 0, self.end)
+        return np.stack([np.interp(s, self.len, self.path[:, i]) for i in (0, 1)], -1)
+
+    def along(self, s):
+        s = np.asarray(s, float)
+        return unit(self.mid(s+.35)-self.mid(s-.35))
+
+    def half(self, s):
+        return self._half(np.asarray(s, float))
+
+    def skin(self, s, f, out=0.):
+        """A point of the wall, `out` metres into the room from it. The wall leans in like a loaf, not like a barrel, and swells and dips."""
+        s, f = np.broadcast_arrays(np.asarray(s, float), np.asarray(f, float))
+        w, h = self.half(s)
+        a = self.w
+        b = .085*np.sin(f*3+s*1.1+a[0])+.06*np.sin(f*5-s*2.1+a[1])+.05*np.sin(s*3.1+f*2+a[2])
+        k = np.clip(np.sin(f), 0, 1)
+        c, z = np.cos(f), np.sin(f)
+        X = np.sign(c)*abs(c)**.72*(w-(out+b*(.3+.7*k)))
+        Z = np.sign(z)*abs(z)**.80*(h-(out+b)*k)-.06
+        m, t = self.mid(s), self.along(s)
+        return np.stack([m[..., 0]+t[..., 1]*X, m[..., 1]-t[..., 0]*X, Z], -1)
+
+    def inward(self, s, f, e=.03):
+        """The way the wall looks."""
+        s, f = np.asarray(s, float), np.asarray(f, float)
+        n = unit(np.cross(self.skin(s+e, f)-self.skin(s-e, f), self.skin(s, f+e)-self.skin(s, f-e)))
+        m = self.mid(s)
+        c = np.stack([m[..., 0], m[..., 1], np.full(np.shape(m[..., 0]), 1.2)], -1)-self.skin(s, f)
+        return np.where((n*c).sum(-1, keepdims=True) < 0, -n, n)
+
+    def rows(self, s0, s1, step=.55):
+        return np.linspace(s0, s1, round((s1-s0)/step)+1)
+
+    def wall(self, M, s0, s1, around=12, hole=None):
+        """The wall from s0 to s1. hole: (s, f) of one face to leave out. Gives back that face's four corners."""
+        S, F = self.rows(s0, s1), np.linspace(-.03, math.pi+.03, around)
+        s, f = np.meshgrid(S, F, indexing="ij")
+        P, N = self.skin(s, f), self.inward(np.clip(s, .05, self.end-.06), f)
+        UV = np.stack([s, (f-math.pi/2)*2.1], -1)/mesh.TILE[STRAND]
+        a = np.searchsorted(S, hole[0])-1 if hole else -1
+        b = np.searchsorted(F, hole[1])-1 if hole else 0
+        for i in range(len(S)-1):
+            for lo, hi in ([(0, b), (b+1, around-1)] if i == a else [(0, around-1)]):
+                sheet(M, STRAND, P[i:i+2, lo:hi+1], UV[i:i+2, lo:hi+1], N[i:i+2, lo:hi+1], np.stack([self.shade(S[i:i+2])]*3, -1))
+        return P[[a, a, a+1, a+1], [b, b+1, b+1, b]] if hole else None
+
+    def floor(self, M, s0, s1, mat=MUD):
+        """Level mud from wall to wall, darker along its edges."""
+        S, x = self.rows(s0, s1), np.array([-1, -.55, .55, 1])
+        m, t = self.mid(S), self.along(S)
+        X = x[None]*(self.half(S)[0]+.03)[:, None]
+        Q = np.stack([m[:, :1]+t[:, 1:]*X, m[:, 1:]-t[:, :1]*X, 0*X], -1)
+        M.grid(mat, Q, Q[..., :2]/mesh.TILE[mat], np.interp(abs(x), [.55, 1], [1., .55])[None]*self.shade(S)[:, None])
+
+    def vein(self, M, S, F, r, tip=.4, mat=STRAND, col=.9, n=None):
+        """A root laid along the wall through the points (S, F), its lower half sunk in it."""
+        n = n or max(4, round(np.linalg.norm(np.diff(self.skin(S, F), axis=0), axis=1).sum()/.42))
+        q = spline(np.stack([S, F], 1), n)
+        P, N = self.skin(q[:, 0], q[:, 1]), self.inward(q[:, 0], q[:, 1])
+        T = unit(np.gradient(P, axis=0))
+        B = unit(np.cross(N, T))
+        t = np.linspace(0, 1, n)
+        R = r*np.interp(t, [0, .15, .7, 1], [.8, 1, .85, tip])*(1+.15*np.sin(t*11+r*90))
+        A = np.linspace(-1.15, 1.15, 3)
+        X = P[:, None]+(B[:, None]*np.sin(A)[None, :, None]*1.2+N[:, None]*(np.cos(A)*1.5-.64)[None, :, None])*R[:, None, None]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        UV = np.stack(np.broadcast_arrays((s+r*70)[:, None], A[None]*R[:, None]*1.2+r*31), -1)/mesh.TILE[mat]
+        sheet(M, mat, X, UV, unit(B[:, None]*np.sin(A)[None, :, None]+N[:, None]*np.cos(A)[None, :, None]), col)
+
+    def ribs(self, M, s0, s1, every=1.65, long=2, seed=60):
+        """Roots over the wall: some that go up one side and across, and `long` that run with it."""
+        g = np.random.default_rng(seed)
+        for c in np.arange(s0+.5, s1-.2, every):
+            c += g.uniform(-.3, .3)
+            a, b = [(.02, 2.7), (3.12, .5), (.02, 3.1), (3.1, 1.1)][g.integers(4)]
+            k = np.linspace(0, 1, 5)
+            self.vein(M, c+g.uniform(-.5, .5)*k+.24*np.sin(np.arange(5)*2.1+c), a+(b-a)*k, g.uniform(.06, .11), tip=.12, n=10, col=float(self.shade(c))*1.2)
+        for k in range(long):
+            a = g.uniform(.3, 2.8)
+            S = np.linspace(s0+.1, s1-.1, 6)
+            self.vein(M, S, np.clip(a+.38*np.sin(S*1.5+k*2), .12, 3.02), g.uniform(.04, .08), tip=.1, n=14, col=float(self.shade(S.mean()))*1.1)
+
+    def solids(self, M, s0, s1, step=1.5):
+        """What one walks into: the wall as upright solids, the floor as flat ones."""
+        c = np.linspace(s0, s1, max(2, round((s1-s0)/step)+1))
+        for a, b in zip(c, c[1:]):
+            for u, v in ((-.03, .75), (.75, 1.35), (1.79, 2.39), (2.39, math.pi+.03)):
+                M.hull(np.array([self.skin(q, e, o) for q in (a, b) for e in (u, v) for o in (0, -.35)]))
+            M.hull(np.array([np.append(self.mid(q)+np.array([self.along(q)[1], -self.along(q)[0]])*e*3., z) for q in (a, b) for e in (-1, 1) for z in (0, -.4)]))
+
+    def opening(self, M, wide=1.46, high=2.34, n=12):
+        """The end wall at s = 0 with a way through it, and two roots that lean together over that."""
+        F, a = np.linspace(-.03, math.pi+.03, n), np.linspace(0, math.pi, n)
+        w = wide/2
+        inner = np.stack([np.sign(np.cos(a))*abs(np.cos(a))**.7*w, 0*a, np.sin(a)**.8*high-.04], -1)
+        m, t = self.mid(0), self.along(0)
+        R = np.array([[t[1], t[0], 0], [-t[0], t[1], 0], [0, 0, 1.]])          # from the opening's own frame, y into the room
+        place = lambda Q: np.asarray(Q, float) @ R.T+(*m, 0)
+        P = np.array([self.skin(0., F), place(inner)])
+        flat = np.array([(self.skin(0., F)-(*m, 0)) @ R, inner])
+        sheet(M, STRAND, P, flat[..., [2, 0]]/mesh.TILE[STRAND], np.broadcast_to(R @ (0, 1, 0), P.shape), .55)
+        for q in (-1, 1):
+            tube(M, place([(q*(w+.52), .10, -.2), (q*(w+.17), .13, .7), (q*(w+.07), .12, 1.5), (q*(w-.31), .15, high-.02), (-q*.35, .18, high+.28)]), [.17, .15, .14, .14, .10], 6, STRAND, .8, tip=False)
+            M.hull(place([(q*x, y, z) for x in (w+.03, w+1.2) for y in (-.3, .15) for z in (-.1, 2.6)]))

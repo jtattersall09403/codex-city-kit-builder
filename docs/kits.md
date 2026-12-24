@@ -72,7 +72,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Root and Sap (the Root-Roads) | mesh | none | field | none | nothing |
-| Teel-Fen | mesh, shade, show | none | none | weather | joinery (1) |
+| Teel-Fen | dds, mesh, nif, shade, show | none | none | weather | joinery (1); roofs (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | none | none | none | none | nothing |
 | Tsonac, inside | none | none | none | none | nothing |

@@ -1,0 +1,51 @@
+"""Teel-Fen's files agree with its brief: the spots, the enemies' distance, the line, the one door, the costs, and the room of hands."""
+import json
+import math
+import unittest
+from pathlib import Path
+
+D = Path(__file__).resolve().parents[1]/"cities"/"teel-fen"/"draft"
+read = lambda n: json.loads((D/n).read_text())
+ASKED = """arrive.road thing.mn03.sealed-scar npc.mn.heem-jasa bed.heem-jasa bed.hulzeeth bed.paa-shei figure.last figure.last.faced vision npc.mn03.sap-taker-1 npc.mn03.sap-taker-2
+ npc.mn03.sap-taker-3 thing.mn.unbound-note thing.mn.sap-jar way.neck way.legs bow.sedge way.south-east hand.a hand.b hand.c hand.d hand.e hand.f hand.g hand.h body.wall scar.hand tree.hist""".split()
+
+
+class TeelFen(unittest.TestCase):
+    def setUp(self):
+        s = read("spots.json")
+        self.spots = {r["id"]: r for r in (s["spots"] if isinstance(s, dict) else s)}
+        self.refs = [json.loads(q) for q in (D/"refs.jsonl").read_text().splitlines()]
+
+    def test_every_spot_asked_for(self):
+        self.assertEqual([k for k in ASKED if k not in self.spots], [])
+
+    def test_the_line(self):
+        line = [r for r in self.refs if r["key"].startswith(("ARGTeelFigure", "ARGTeelLast"))]
+        self.assertGreaterEqual(len(line), 33)
+        self.assertLess(max(r["scale"] if isinstance(r.get("scale"), (int, float)) else 1 for r in self.refs), 1.001)
+
+    def test_enemies_are_far(self):
+        m = lambda i: self.spots[i]["metres"]
+        for i in (1, 2, 3):
+            a, b = m(f"npc.mn03.sap-taker-{i}"), m("tree.hist")
+            self.assertGreaterEqual(math.dist(a[:2], b[:2]), 170)
+
+    def test_one_door_and_its_partner(self):
+        doors, room = read("interactions.json"), read("rooms/RoomOfHands/room.json")
+        self.assertEqual([d["id"] for d in doors], ["teel-fen/slump"])
+        self.assertEqual(doors[0]["partner"], room["doors"][0]["id"])
+        self.assertEqual(room["doors"][0]["partner"], doors[0]["id"])
+
+    def test_every_model_has_a_base(self):
+        keys = set(read("bases.json"))
+        room = read("rooms/RoomOfHands/room.json")
+        self.assertEqual({r["key"] for r in self.refs+room["refs"]+read("interactions.json")+room["doors"]}-keys, set())
+
+    def test_sockets(self):
+        a, b = self.spots["body.wall"]["sockets"]
+        self.assertAlmostEqual(math.dist(a, b), .4, 2)
+        self.assertAlmostEqual(a[2], .45, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

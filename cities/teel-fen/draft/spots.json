@@ -743,5 +743,212 @@
   ],
   "for": "Hulzeeth's second lantern, left at the last post and unlit by day",
   "ours": "held"
+ },
+ {
+  "id": "hand.a",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   1.113,
+   3.075,
+   2.205
+  ],
+  "turn": -1.2531,
+  "out": [
+   -0.599,
+   0.459,
+   0.655
+  ],
+  "size": 0.13,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.b",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   0.611,
+   6.652,
+   1.688
+  ],
+  "turn": 2.0077,
+  "out": [
+   0.22,
+   0.18,
+   0.959
+  ],
+  "size": 0.127,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.c",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   3.366,
+   9.383,
+   1.623
+  ],
+  "turn": -1.4553,
+  "out": [
+   -0.19,
+   0.2,
+   0.961
+  ],
+  "size": 0.13,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.d",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   -0.088,
+   11.178,
+   1.38
+  ],
+  "turn": 0.9115,
+  "out": [
+   0.062,
+   0.303,
+   0.951
+  ],
+  "size": 0.108,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.e",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   -0.587,
+   15.333,
+   1.616
+  ],
+  "turn": -2.5837,
+  "out": [
+   -0.495,
+   -0.031,
+   0.868
+  ],
+  "size": 0.111,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.f",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   -3.668,
+   16.717,
+   1.461
+  ],
+  "turn": 0.9092,
+  "out": [
+   0.054,
+   0.191,
+   0.98
+  ],
+  "size": 0.097,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.g",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   -0.842,
+   19.423,
+   1.612
+  ],
+  "turn": -1.2463,
+  "out": [
+   -0.135,
+   0.288,
+   0.948
+  ],
+  "size": 0.091,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "hand.h",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   -3.101,
+   22.573,
+   1.483
+  ],
+  "turn": 2.2587,
+  "out": [
+   0.469,
+   0.009,
+   0.883
+  ],
+  "size": 0.085,
+  "for": "the place in a shut hand, left empty: a small thing that sank in the marsh",
+  "ours": "held"
+ },
+ {
+  "id": "scar.hand",
+  "need": "teel-fen",
+  "kind": "thing",
+  "space": "RoomOfHands",
+  "at": [
+   0.917,
+   22.358,
+   1.548
+  ],
+  "turn": -0.6186,
+  "out": [
+   -0.244,
+   0.53,
+   -0.812
+  ],
+  "size": 0.072,
+  "for": "a scar goes across the palm of this one"
+ },
+ {
+  "id": "body.wall",
+  "need": "teel-fen",
+  "kind": "body",
+  "space": "RoomOfHands",
+  "at": [
+   1.257,
+   24.642,
+   0.0
+  ],
+  "turn": 3.6143,
+  "bearing": 207.1,
+  "ours": "held",
+  "sockets": [
+   [
+    1.079,
+    24.733,
+    0.45
+   ],
+   [
+    1.435,
+    24.551,
+    0.45
+   ]
+  ],
+  "clear": 1.6,
+  "for": "the point on the floor midway between the two sockets, and the way that somebody sitting there would look"
  }
 ]

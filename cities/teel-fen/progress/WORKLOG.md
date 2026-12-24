@@ -6,10 +6,10 @@ At 90 or over: **2 of 8**
 |---|---|---|---|
 | 1. The outline, black on white, beside the other places | 90 | nothing: [outline.jpg](outline.jpg) | second |
 | 2. The beast, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | second |
-| 3. Grown root as a family | 65 | the page, a chamber wall, floor and opening for others to use | second |
+| 3. Grown root as a family | 90 | nothing: [the page](../../../kits/root-and-sap/README.md) | third |
 | 4. The last figure, the twelve kinds, the line | 80 | each figure looked at close | second |
 | 5. The egg house, furnished | 85 | a look inside with its furniture | second |
-| 6. The slump and the room of hands | 40 | the room | second |
+| 6. The slump and the room of hands | 85 | clean pictures, a last look | third |
 | 7. Outdoor spaces, furnished | 80 | a look with the furniture in them | second |
 | 8. Handover | 10 | all but the draft files | |
 
@@ -34,3 +34,6 @@ At 90 or over: **2 of 8**
 | `vision` is at (74, -14) looking a little south of west | found by rays: the tree, the last figure and the beast's back come within 38 degrees, and most is seen of all three |
 | No floor of ours lies in the beast | the marsh is its floor, made level at 1.98 |
 | The way into the egg begins outside its shell in the furnishing check | there is no leaf to swing inside |
+| The hands stand in thirty groups that each reach one way, with bare wall between | two hundred spread evenly looked like a pattern, and no two groups are alike |
+| The room of hands is one surface in four lengths and holds no furniture | nobody lives there, and the game can leave out the lengths that are not in view |
+| Faces of the hands that nobody can see from the way through are left out | it pays for a dozen more hands |
