@@ -17,7 +17,7 @@ def plank(f,y,width,depth,z,m='drift',*,lap=False):
   d=depth*.5-.005
   p=[(-d,-half+f.r.uniform(-.019,.019)),(d,-half+f.r.uniform(-.019,.019)),(d,half+f.r.uniform(-.019,.019)),(-d,half+f.r.uniform(-.019,.019))]
   shift=(f.r.random(),f.r.random())
-  f.loft(m,[[(x,y,-.119) for x,y in p],[(x,y,-.009) for x,y in p],[(x*.933,y*.991,0) for x,y in p]],shift)
+  f.loft(m,[[(x,y,-.119) for x,y in p],*([[(x,y,0) for x,y in p]] if f.lean else [[(x,y,-.009) for x,y in p],[(x*.933,y*.991,0) for x,y in p]])],shift)
  if lap:
   # Slip the loose tongue of the lower board under the next board. Keep
   # the upper arris open for drainage and stay clear of the exposed end cuts.

@@ -32,7 +32,7 @@ def riser(f,m,x,y,z,w,d,h,rng,*,field=False):
  ends=[(-a,-b),(a,-b),(a,b),(-a,b)]
  edge=[];phase=rng.random()*tau;shift=(rng.random(),rng.random())
  for j,(p,q) in enumerate(zip(ends,ends[1:]+ends[:1])):
-  l=math.dist(p,q);n=ceil(l/.038)
+  l=math.dist(p,q);n=ceil(l/(.33 if f.lean else .038))
   cut=l*rng.uniform(.13,.88)
   size=rng.uniform(.023,.056) if j==0 or rng.random()<.27 else .009
   run=[]
@@ -45,13 +45,14 @@ def riser(f,m,x,y,z,w,d,h,rng,*,field=False):
     return (x+u*(1-trim/a),y+v*(1-trim/b),z-drop+tip)
    run.append([pt(.004,h),pt(.001,.051+.87*loss),pt(.004+.24*loss,.017+.57*loss),
                 pt(.012+.71*loss,.005+.213*loss),pt(.023+loss,.001)])
+  if f.lean:run=[[p[0],p[1],p[4]] for p in run]
   edge.extend(_riser_stations(run) if field and f.profile=='game' else run)
  for i,line in enumerate(edge):
   prev=edge[i-1]
-  for j in range(4):f.face(m,[prev[j],line[j],line[j+1],prev[j+1]],shift)
+  for j in range(len(line)-1):f.face(m,[prev[j],line[j],line[j+1],prev[j+1]],shift)
   tri=[prev[-1],line[-1],(x,y,z-.005)]
   f.face(m,tri,shift,uv=[v[:2] for v in tri])
-  f.face(m,[line[0],prev[0],(x,y,z-h)],shift)
+  if not f.lean:f.face(m,[line[0],prev[0],(x,y,z-h)],shift)
 
 
 def colony(f,x,y,z,size,r):
@@ -63,7 +64,11 @@ def colony(f,x,y,z,size,r):
   phase=r.random()*tau
   rim=[(cos(k*tau/5+phase),sin(k*tau/5+phase)) for k in range(5)]
   rings=[[(u+a*t*scale,y-d,v+b*t*scale) for a,b in rim] for d,scale in [(-.015,.84),(.321*t,1.),(.91*t,.59)]]
-  f.loft(r.choice(['worn','patina','basalt','patina']),rings,cap=False)
+  m=r.choice(['worn','patina','basalt','patina'])
+  if f.lean:
+   if i<3:f.loft(m,[rings[0],rings[2]],cap=False,wrap=False);f.face('basalt',rings[2])
+   continue
+  f.loft(m,rings,cap=False)
   f.face('basalt',rings[-1])
 
 
@@ -71,7 +76,7 @@ def tide(f,x,y,level,width,rng,height=.58):
  # Salt-grown stone around the water plane. Stain to the spring tide
  # with dark, wet aggregate. Shells collect in small overlapping groups.
  if f.lod:return
- phase=rng.uniform(0,tau);n=ceil(width/.022)
+ phase=rng.uniform(0,tau);n=ceil(width/(.13 if f.lean else .022))
  last=None
  for i in range(n+1):
   t=i/n;u=x+width*(t-.5)
@@ -81,8 +86,9 @@ def tide(f,x,y,level,width,rng,height=.58):
   y0=y+retreat
   lean=rng.uniform(.012,.019)
   line=[(u,y0+.021,level-.327),(u,y0-.015,level-.051),(u,y0-lean,z-.087),(u,y0-.008,z-.037),(u,y0+.011,z)]
+  if f.lean:line=[line[0],line[2],line[4]]
   if last:
-   for j in range(4):
+   for j in range(len(line)-1):
     # Use continuous frontage coordinates through the irregular arris.
     facet=[last[j],line[j],line[j+1],last[j+1]]
     f.face('wet',facet,uv=[(u,v) for u,_,v in facet])
@@ -159,7 +165,7 @@ def bank(f,freeboard=2.61):
 def sleeve(f,x,y,level,radius,rng):
  if f.lod:return
  # Uneven high-water mark around each pile. Each edge dies into timber.
- n=41;phase=rng.uniform(0,tau);rows=[[],[],[],[]]
+ n=13 if f.lean else 41;phase=rng.uniform(0,tau);rows=[[],[],[],[]]
  for i in range(n):
   a=tau*i/n;top=level+.174+.036*cos(a*3+phase)+rng.uniform(-.041,.049)
   for line,r,z in zip(rows,[radius-.017,radius+.008,radius+rng.uniform(-.002,.013),radius-.019],
@@ -170,7 +176,7 @@ def sleeve(f,x,y,level,radius,rng):
    span=tau*radius/n
    facet=[lo[i-1],lo[i],hi[i],hi[i-1]]
    f.face('wet',facet,uv=[(j*span,p[2]) for j,p in zip((i-1,i,i,i-1),facet)])
- for j in range(17):
+ for j in range(7 if f.lean else 17):
   with f.at(x,y,level,rng.random()*tau):
    colony(f,0,-radius-.003,rng.uniform(-.053,.145),rng.uniform(.008,.022),rng)
 

@@ -41,7 +41,7 @@ Per cent below is my own mark, not a reader's.
 | 8 Watch: ground floor and terrace | 85 | not yet looked at with the real models of the held pieces | this one |
 | 8 Castle: common, yam beds, stair foot | 85 | held pieces only; the same look is owed | this one |
 | 8 Castle: the ward | 85 | the same look is owed | this one |
-| Cost, by docs/cost.md | 85 | all placements together 63.9 to 11.9 million triangles; 122 of 697 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
+| Cost, by docs/cost.md | 70 | all placements together 11.41 to 4.09 million triangles before the lead's own cut; 42 models still over 6,000; the paving, wall and port limits are not measured here; a blind reading is owed | this one |
 | 7 Second look at everything | 80 | the open rows above, and a reading beside Skyrim's own places | this one |
 | 5 Glass and candles of the great halls' lamps | 90 | the glass is a material of its own; the rooms' session writes the `kind` in its rows (pull request 8, 00:38) | 17c7f97 |
 | Furniture: beds, seats and work places outdoors | 90 | no beds outdoors; every seat and work place is reached and used in the check | this one |
@@ -58,3 +58,22 @@ Per cent below is my own mark, not a reader's.
 | 6a Leaning brick patch | 90 | | 17c7f97 |
 | 6c `damp` used as ground | 90 | | 17c7f97 |
 | Flue moved in Home24 and Home29 | 90 | | see log |
+
+## 24 December, morning: cost, first part
+
+The outside of the city is cut the way `docs/cost.md` asks. Rooms, doors, door frames and collision are untouched: the cut is made only on the game export of the outside.
+
+- **Roofs:** a slope is one flat face with a picture taken from the real tiles. Real tiles stay at the eaves, ridges and hips.
+- **Thatch and the reed houses' court:** the same, with a picture taken from the real reed and the real stones. The fringe under the eaves is a see-through picture.
+- **Everything else:** a worn edge narrower than 3 cm, a nail or a bead is no longer modelled by itself. Steps and the castle's ruins keep their worn edges, because without them the steps and courses could not be read.
+- **Undone after looking:** steps without their edge at South Watch, a fringe of cut points on the reed halls, gutters with a dark comb between the stones, flat stones in the reed houses' court.
+- **Still visible:** roofs seen from close above have less depth; the coping beside the castle stair reads as one ramp where it was single stones.
+
+The rulings read on 24 December that bear on this work, one line each:
+- Cost by Skyrim's own methods, the look the bar: this part.
+- No long bakes: each picture takes under a minute to paint, once.
+- No plain single colour: every flat face carries a picture of the real thing.
+- Doors as designed, Hist trees, nothing Nordic, signs as they stand: nothing of these is changed.
+- Spice market stalls and the three serpents: the serpents are creatures the lead places; the stalls are looked at after the cost list.
+
+**A reader who was not told which was which looked at 15 pairs.** Seen by them: the tile roofs from close (flat above the eaves), the thatch and the paving of the reed houses, the low walls beside the castle's stair, the arch piers of the ruins. Not seen: streets, kerbs, the bank, the piers, the South Watch stair. The new stone trim on Tenement28 read better than the old. What was seen is being cured and is marked "wait" in `CHANGED-cost-1.md`.

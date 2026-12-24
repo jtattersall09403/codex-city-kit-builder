@@ -2,7 +2,7 @@
 
 Use the masked, double-sided leafcards surface with colour texture opacity.
 Atlas quarters are numbered in reading order (0 and 1 on the top row).
-Each half of tile 2 holds one broad blade. The stem runs from x=.5, v=.02 at the base to v=.98 at the tip in local UV.
+The left half of tile 2 holds one broad blade, the right half a fringe of cut reed (tools/paint_sheets.py). The stem runs from x=.5, v=.02 at the base to v=.98 at the tip in local UV.
 """
 from math import cos, sin
 import numpy as np
@@ -135,7 +135,7 @@ def lance(f,height,reach,radius,twist,curl,*,weathered=False):
     fold in close views. At distance retain the bend with four triangles.
     """
     widths=(55,59,44) if weathered else (48,59,44)
-    u0=.25 if weathered else 0.
+    u0=0.          # the second blade's place on the sheet holds the thatch fringe
     rows=[]
     # The three stations trace the measured high point of the solid stock.
     for t in (0.,.5,1.):

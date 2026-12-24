@@ -53,7 +53,9 @@ def stone(f, rng, x, y, z, w, d, h, mat='patina', bite=.18):
         loss = tilt*2*u/w+rng.uniform(-bite*.68,bite*.34)
         top.append((x+u*k+dx,y+v*k+dy,z+h*(1+loss)))
     shift=(rng.random(),rng.random())
+    if f.lean:foot,top=foot[::2],top[::2]
     f.loft(mat,[foot,top],shift,False)
+    if f.lean:f.face(mat,foot[::-1],shift);return f.face(mat,top,shift)
     f.face(mat,foot[::-1],shift)
     crest = (x+dx,y+dy,z+h*1.044)
     for i,p in enumerate(top):

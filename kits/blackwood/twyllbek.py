@@ -27,7 +27,8 @@ def crownstone(f,x,y,z,w,d,h,rng):
 def tendril(f,pts,thick,mat='moss',taper=.78):
  # Keep every petiole station. Slender shoots use four sides in game.
  plant=mat in ('moss','worn') and getattr(f,'profile','source')=='game'
- n=4 if f.lod or plant else 6;rows=[];last=None
+ n=3 if f.lean and plant else 4 if f.lod or plant else 6;rows=[];last=None
+ if f.lean and len(pts)>4:pts=[*pts[:1],*pts[1:-1:2],pts[-1]]
  for i,c in enumerate(pts):
   dz=unit(np.subtract(pts[min(i+1,len(pts)-1)],pts[max(i-1,0)]))
   dx=unit(np.cross(dz,[0,1,0] if abs(dz[1])<.93 else [1,0,0])) if last is None else unit(last-dz*np.dot(dz,last))
@@ -42,6 +43,11 @@ def folded_leaf(f,material,outline,centre,depth):
  mid=p.mean(axis=0)
  normal=unit(np.cross(p-mid,np.roll(p,-1,axis=0)-mid).sum(axis=0))
  shift=normal*(depth*.5)
+ if f.lean:
+  # A leaf folded on its midrib: two halves, each with a front and a back.
+  k=len(p)//2;q=[p[0],p[max(1,k-1)],p[k],p[-2]]
+  for a in ((q[0],q[1],q[2]),(q[0],q[2],q[3])):f.sheet(material,list(a))
+  return
  for i in range(len(p)):
   f.face(material,[centre+shift,p[i-1],p[i]])
   f.face(material,[centre-shift,p[i],p[i-1]])

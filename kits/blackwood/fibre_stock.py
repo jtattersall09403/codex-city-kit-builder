@@ -20,7 +20,10 @@ def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0,running=False,closed
     A transported cross-section keeps the rectangular seam off bend joints.
     lay is axial travel per full turn of one of three yarns, in metres.
     """
-    path=np.asarray(path,dtype=float)
+    path=np.asarray(path,dtype=float);lean=getattr(f,'lean',False)
+    if lean and not closed and len(path)>2 and radius>0:
+        from fabric import lean_path
+        path=lean_path(path,max(.008,.6*radius))
     if len(path)<2 or radius<=0 or ends<=0 or sides<3:raise ValueError('invalid strand')
     spans=np.linalg.norm(np.diff(path,axis=0),axis=1)
     if np.min(spans)<1.e-7:raise ValueError('collapsed span')
@@ -39,6 +42,7 @@ def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0,running=False,closed
         # belong to the normal map at this station spacing.
         period=4*.471
         if closed:period=distance[-1]/max(1,round(distance[-1]/.942))
+    if lean:sides=min(sides,3 if radius<.009 else 5 if radius<.03 else 6)
     rings=[]
     for i,(p,h) in enumerate(zip(path,distance)):
         t=_unit(tangents[max(0,i-1)]+tangents[min(i,len(tangents)-1)])
@@ -64,7 +68,7 @@ def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0,running=False,closed
     if running:circumference=yarns*.471/7
     freq=3*.471/(15*lay) if lay else 1.
     if closed:freq=max(1,round(distance[-1]/.471))*.471/distance[-1]
-    if running and sides<10:
+    if running and sides<10 or lean and sides>3:
         from polish import rolled_normals
         rolled_normals(f,mat,rings)
     for j,(a,b) in enumerate(zip(rings,rings[1:])):
@@ -87,7 +91,7 @@ def running_line(f,path,radius,*,closed=False,phase=0.):
     for p,q in zip(path,path[1:]):
         a=np.asarray(p)
         span=np.subtract(q,a)
-        n=ceil(np.linalg.norm(span)/(.088 if closed else .158))
+        n=ceil(np.linalg.norm(span)/(.088 if closed else .158)) if closed or not getattr(f,'lean',False) else 1
         points.extend(a+span*(j/n) for j in range(1,n))
         points.append(q)
     strand(f,points,radius,sides=8,running=True,closed=closed,phase=phase)
@@ -122,18 +126,24 @@ def seizing(f,x,y,z,seat,r,n):
     profile.extend(((top-.003,r),(top,seat)))
     angles=np.arange(sides)*tau/sides
     phase=7*x+11*y+13*z
+    if getattr(f,'lean',False):
+        # Each turn of the rope is one ridge; the rest is in the picture.
+        sides=9;angles=np.arange(9)*tau/9;profile=[(z,seat)]
+        for i in range(n):profile+=[(z+.043*i+.021,r+.013)]+([(z+.043*(i+1),r-.004)] if i<n-1 else [])
+        profile+=[(z+.043*n+.003,seat)]
     rings=[]
     for h,R in profile:
         rings.append([(x+R*cos(a),y+R*sin(a),h+.00085*sin(2*a+phase)) for a in angles])
     stride=round(tau*(r+.006)*15/.471)*.471/15
-    u=0.
+    u=0.;turn=1.
     for j,(a,b) in enumerate(zip(rings,rings[1:])):
-        v=u+np.linalg.norm(np.subtract(profile[j+1],profile[j]))
+        v=u+turn*np.linalg.norm(np.subtract(profile[j+1],profile[j]))
         for k in range(sides):
             low,hi=stride*(k-1)/sides,stride*k/sides
             f.face('cord',(a[k-1],a[k],b[k],b[k-1]),(.142,phase%1.),
                    [(u,-low),(u,-hi),(v,-hi),(v,-low)])
         u=v
+    if getattr(f,'lean',False):return
     for row,h,order in ((rings[0],z,-1),(rings[-1],top,1)):
         for k in range(sides):
             f.face('cord',[(x,y,h),row[k-1],row[k]][::order])

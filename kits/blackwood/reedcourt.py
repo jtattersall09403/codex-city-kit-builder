@@ -9,12 +9,16 @@ variants={}
 def timber(f,a,b,r,kind='drift',bend=.034):
  # Tapered pole with a dressed landing at each end and an eccentric natural crook.
  a,b=map(np.asarray,(a,b));n=unit(b-a);l=unit(np.cross([0,1,0] if abs(n[1])<.967 else [0,0,1],n));m=np.cross(n,l)
- phase=f.r.random()*tau;count=6 if f.lod else 11
+ phase=f.r.random()*tau;count=6 if f.lod else 11 if not f.lean else 4 if r<.03 else 5 if r<.07 else 6
  def ring(t,k):
   p=(1-t)*a+t*b+bend*sin(pi*t)*(l*(.69+.37*cos(phase+t*5))+m*sin(phase+3*t))
   return [p+r*k*(1+.049*sin(3*u+phase)+.021*cos(5*u-t*1.62))*(l*cos(u)+m*sin(u)) for u in np.arange(count)*tau/count]
- stations=[(0,.97),(.5,1),(1,.89)] if f.lod else [(0,.89),(.022,1.014),(.133,1.04),(.47,.957),(.73,.996),(.974,.932),(1,.847)]
- f.loft(kind,[ring(t,k) for t,k in stations])
+ stations=[(0,.97),(1,.89)] if f.lean and bend<.02 else [(0,.97),(.5,1),(1,.89)] if f.lod or f.lean else [(0,.89),(.022,1.014),(.133,1.04),(.47,.957),(.73,.996),(.974,.932),(1,.847)]
+ rows=[ring(t,k) for t,k in stations]
+ if f.lean:
+  from polish import rolled_normals
+  rolled_normals(f,kind,rows)
+ f.loft(kind,rows,wrap=None if not f.lean else len(rows[0])>=5)
 def thatch(f,W,D,H,slope):
  left=-W/2-.127;right=-left;front=-D-1.018
  def lift(x,y):return H+(y)*slope+.028*sin(2.02*x+.74*y)+.017*sin(x*5.17-y*.312)
@@ -35,6 +39,7 @@ def thatch(f,W,D,H,slope):
   timber(f,pt(x,front-.077,.186),pt(x,.29,.162),.123)
   for b in range(3):
    y=front+.223+b*(-front-.496)/2
+   if f.lean:f.beam('cord',pt(x,y-.01,.161),pt(x,y+.11,.161+slope*.12),.279,rounds=10);continue
    for i in range(3 if not f.lod else 1):
     t=y+.036*i
     f.beam('cord',pt(x,t,.161),pt(x,t+.035,.161+slope*.035),.279,rounds=10)
@@ -170,6 +175,18 @@ def runoff(f):
    f.beam('iron',q(a),q(a+pi/12),.034,rounds=6)
   for s in [-1,1]:f.box('iron',x,s*.159,.101,.057,.022,.18,.005)
   timber(f,(x,-.183,.128),(x,.188,.124),.03,bend=.005)
+ROWS,CELLS,PITCH,GO=14,12,10.52/29,13.97/32;SHEET=4.5
+def court_patch(f):
+ """The patch of real stones the court's picture is taken from: it repeats every CELLS stones by ROWS courses."""
+ W=CELLS*GO;f.box('earth',W/2,ROWS*PITCH/2,-.1,W+.1,ROWS*PITCH+.1,.2)
+ for row in range(ROWS):
+  first=f.r.uniform(-.05,.05);cuts=[first]+[W*j/CELLS+f.r.uniform(-.091,.091) for j in range(1,CELLS)]+[W+first]
+  for l,r in zip(cuts,cuts[1:]):_stone(f,l,r,row*PITCH,(row+1)*PITCH,0.)
+def _stone(f,l,r,a,b,lift):
+ z=f.r.uniform(.014,.052);ch=f.r.uniform(.034,.121);ch=min(ch,(r-l)*.322)
+ pg=[(l+.016,a+ch),(l+ch,a+.017),(r-ch,a+.022),(r-.018,a+ch),(r-.023,b-ch),(r-ch,b-.031),(l+ch,b-.018),(l+.019,b-ch)]
+ mid=np.mean(pg,axis=0);v=f.r.random();m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'wet')
+ f.loft(m,[[(x,y,lift-.035) for x,y in pg],[(x,y,lift+z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),lift+z+f.r.uniform(-.009,.009)) for x,y in pg]])
 def court(f,lift=.14):
  # Reclaimed broken flag paving over red gravel, edge setts laid to drain.
  # The paving stands a low step proud of the earth. Each hut sill is then one
@@ -177,18 +194,19 @@ def court(f,lift=.14):
  W=13.97;D=10.52
  f.box('earth',0,0,-.119+lift/2,W,D,.267+lift,.015,True)
  if f.lod:return
+ import baked
+ if f.lean and baked.has('courtstone'):
+  # Flat, with the picture of those stones; its rim falls to the bed, as the outer stones do.
+  top=lift+.03;o=[(-W/2+.02,-D/2+.02),(W/2-.02,-D/2+.02),(W/2-.02,D/2-.02),(-W/2+.02,D/2-.02)];i=[(x*.99,y*.988) for x,y in o]
+  uv=lambda p:[((x+W/2)/(CELLS*GO)*SHEET,(y+D/2)/(ROWS*PITCH)*SHEET) for x,y in p]
+  f.face('courtstone',[(*p,top) for p in i],uv=uv(i))
+  for k in range(4):q=[o[k-1],o[k],i[k],i[k-1]];f.face('courtstone',[(*q[0],lift),(*q[1],lift),(*q[2],top),(*q[3],top)],uv=uv(q))
+  return
  for row in range(29):
   a=-D*.5+row*D/29;b=a+D/29
   n=f.r.choice((31,32,33))
   cuts=[-W*.5]+[-W*.5+W*j/n+f.r.uniform(-.091,.091) for j in range(1,n)]+[W*.5]
-  for i,(l,r) in enumerate(zip(cuts,cuts[1:])):
-   z=f.r.uniform(.014,.052);ch=f.r.uniform(.034,.121)
-   ch=min(ch,(r-l)*.322)
-   pg=[(l+.016,a+ch),(l+ch,a+.017),(r-ch,a+.022),(r-.018,a+ch),(r-.023,b-ch),(r-ch,b-.031),(l+ch,b-.018),(l+.019,b-ch)]
-   mid=np.mean(pg,axis=0)
-   v=f.r.random()
-   m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'wet')
-   f.loft(m,[[(x,y,lift-.035) for x,y in pg],[(x,y,lift+z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),lift+z+f.r.uniform(-.009,.009)) for x,y in pg]])
+  for l,r in zip(cuts,cuts[1:]):_stone(f,l,r,a,b,lift)
 def packing(f,W=1.2,D=5.35):
  # Rammed grit and reclaimed stone between a lean-to back wall and the masonry
  # it leans on. The top meets the court paving so no slit of bare ground is left.

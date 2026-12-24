@@ -234,12 +234,82 @@ def _flat(f,left,right,y,lb,rb,z,mat,starter):
         f.face(mat,[d,c,q,p],phase)
 
 
+# The tiled picture (baked.py): 12 covers across and 9 courses up, at the gauge of the real tiles.
+LANES,COURSES,GAUGE=12,9,(.312,.42)
+SHEET=COURSES*GAUGE[1]
+
+
+def tile_patch(f):
+    """The patch of real tiles the picture is taken from. It repeats: whoever paints it lays copies all round."""
+    pitch,gauge=GAUGE;rng=f.r
+    colour=lambda p:'smoked' if rng.random()<p else 'fired'
+    for lane in range(LANES):
+        x=(lane+.5)*pitch
+        for i in range(COURSES):
+            a=i*gauge+rng.uniform(-.009,.009);_flat(f,x,x+pitch,a,a+gauge+.03,a+gauge+.03,.035,colour(.167),True)
+            a=i*gauge+rng.uniform(-.021,.009);_roll(f,x,a,(i+1)*gauge+.03,.039,min(pitch*.31,.081)+rng.uniform(-.005,.005),colour(.157),starter=True,divisions=16)
+
+
+def sheeted(f):
+    import baked
+    return getattr(f,'profile','source')=='game' and not f.lod and baked.has('rooftile')
+
+
+def tile_sheet(f,corners,at):
+    """A flat run of roof with the tiled picture. at(point) gives covers across and courses up, both counted from the eave's corner."""
+    # Two roofs of one house never show the same tiles side by side.
+    n=sum(map(ord,f.key))+7*len(f.faces['rooftile']);a,b=n*5%LANES,n*7%COURSES
+    f.face('rooftile',corners,uv=[((u+a)/LANES*SHEET,(v+b)/COURSES*SHEET) for u,v in map(at,corners)])
+
+
+def eave_cover(f,x,a,b,base,r,mat):
+    """A cover of the first course: a thick mouth, the bore dark. Its head sinks under the sheet."""
+    n=6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
+    arc=lambda r,y,z:[(x+r*cos(q),y+lean*cos(q),z+r*sin(q)) for q in t]
+    out,bore,head=arc(r,a,base),arc(r-thick,a+.002,base),arc(r*.86,b,base-.034);u=[r*q for q in t]
+    for j in range(n):
+        k=j+1;f.face(mat,[out[k],out[j],head[j],head[k]],phase,[(u[k],0),(u[j],0),(u[j],b-a),(u[k],b-a)]);f.face(mat,[out[j],out[k],bore[k],bore[j]],phase)
+    f.face('smoked',bore,phase)
+
+
+def sheet_field(f,W,end,H,pitch,n):
+    """A lean-to against a wall that runs askew: its first course real, the tiled picture above it up to the wall."""
+    slope=hypot(1,pitch);step=(W-.16)/n;roof=lambda y,h:H+pitch*(y-.5)+h;rng=f.r;first=.482+.40/slope
+    tile_sheet(f,[(x,y,roof(y,.085)) for x,y in ((0,first),(W,first),(W,end(W)-.1),(0,end(0)-.1))],lambda p:((p[0]-.08)/step,(p[1]-.482)*slope/GAUGE[1]))
+    for x,s in ((0,1),(W,-1)):f.face('fired',[(x,first,roof(first,0)),(x,end(x)-.1,roof(end(x)-.1,0)),(x,end(x)-.1,roof(end(x)-.1,.085)),(x,first,roof(first,.085))][::-s])
+    f.face('smoked',[(0,first,roof(first,.0)),(W,first,roof(first,.0)),(W,first,roof(first,.085)),(0,first,roof(first,.085))])
+    f.face('fired',[(0,.482,roof(.482,.034)),(W,.482,roof(.482,.034)),(W,first+.02,roof(first,.012)),(0,first+.02,roof(first,.012))]);f.face('smoked',[(0,.482,roof(.482,.002)),(W,.482,roof(.482,.002)),(W,.482,roof(.482,.034)),(0,.482,roof(.482,.034))])
+    axis=np.array([[1,0,0],[0,1/slope,-pitch/slope],[0,pitch/slope,1/slope]])
+    with f.at(0,.5,H,axes=axis):
+        for j in range(n):eave_cover(f,.08+(j+.5)*step,(-.063+rng.uniform(-.02,.01))*slope,(first-.5)*slope+.05,.02,.084+rng.uniform(-.004,.005),'smoked' if rng.random()<.2 else 'fired')
+
+
+def _sheeted(f,width,slope,*,bed,top,spacing,course,overhang):
+    """One slope: the first course real, and the tiled picture on a flat face from under its heads to the ridge."""
+    count=max(1,round(width/spacing));pitch=width/count;rows=max(1,round(slope/course));gauge=slope/rows;rng=f.r
+    half=lambda y:width/2 if top==width else width/2-(width-top)/2*y/slope
+    lift=lambda y:bed+.078-.014*y/slope;start=gauge-.075
+    line=[(-half(start),start),(half(start),start),(top/2,slope),(-top/2,slope)][:4 if top else 3]
+    tile_sheet(f,[(x,y,lift(y)) for x,y in line],lambda p:((p[0]+width/2)/pitch,(p[1]+overhang)/gauge))
+    h=half(start);f.face('smoked',[(-h,start+.004,bed+.01),(h,start+.004,bed+.01),(h,start,lift(start)),(-h,start,lift(start))])
+    if top==width:
+        for s in (-1,1):f.face('fired',[(s*h,start,bed),(s*h,slope,bed),(s*h,slope,lift(slope)),(s*h,start,lift(start))][::s])
+    a,h,k=-overhang,width/2+.006,half(gauge);p=[(-h,a,bed+.026),(h,a,bed+.026),(k,gauge,bed+.007),(-k,gauge,bed+.007)];q=[(-h,a+.003,bed+.004),(h,a+.003,bed+.004),(h,.03,bed-.004),(-h,.03,bed-.004)];phase=(rng.random(),rng.random())
+    f.face('fired',p,phase);f.face('fired',[q[0],q[1],p[1],p[0]],phase);f.face('fired',q[::-1],phase)
+    for s,e in ((0,3),(1,2)):f.face('fired',[p[s],p[e],q[s]][::1 if s==0 else -1],phase)
+    for lane in range(count):
+        x=(lane+.5)*pitch-width/2
+        if half(gauge*.5)<abs(x):continue
+        eave_cover(f,x,a+rng.uniform(-.021,.009),gauge+.02,bed+.008,min(pitch*.31,.081)+rng.uniform(-.005,.005),'smoked' if rng.random()<.18 else 'fired')
+
+
 def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False,return_second=False,projecting=False):
     """Dress an existing roof plane. The hidden water barrier belongs to the host."""
     top=width if top is None else top
     if min(width,slope,spacing,course)<=0 or not 0<=top<=width:
         raise ValueError('Expected positive roof dimensions and a ridge within the eaves')
     if f.lod:return
+    if sheeted(f):return _sheeted(f,width,slope,bed=bed,top=top,spacing=spacing,course=course,overhang=overhang)
     count=max(1,round(width/spacing))
     pitch=width/count
     rows=max(1,round(slope/course))
@@ -286,8 +356,22 @@ def _crest(f,length,distant='clay'):
     if f.lod:
         f.beam(distant_map(f,distant),(0,0,0),(0,length,0),.296,rounds=8)
         return
-    n=max(1,round(length/.398))
+    n=max(1,round(length/.398));lean=getattr(f,'lean',False)
     for i in range(n):
+        if lean:
+            # A run of ridge tiles, each stepping over the next: five faces round, a real lip, no bore but at the two ends.
+            a=length*i/n-.033+f.r.uniform(-.006,.006);b=(i+1)*length/n+.02;r=f.r.uniform(.181,.188);m='smoked' if f.r.random()<.21 else 'fired';s=(f.r.random(),f.r.random());run=pi*r/5
+            row=lambda r,y,z=0:[(-r,y,-.173+z)]+[(r*cos(pi-j*pi/5),y,-.049+z+r*sin(j*pi/5)) for j in range(6)]+[(r,y,-.173+z)]
+            p,q,e=row(r,a),row(r-.029,b),row(r-.03,a);u=[-run/2-.1]+[(j-2.5)*run for j in range(6)]+[run/2+.1]
+            u=[-2.5*run-.124]+[(j-2.5)*run for j in range(6)]+[2.5*run+.124]
+            from polish import rolled_normals
+            rolled_normals(f,m,[p,q])
+            for j in range(7):
+                f.face(m,[p[j],p[j+1],q[j+1],q[j]],s,[(u[j],0),(u[j+1],0),(u[j+1],b-a),(u[j],b-a)])
+                f.face(m,[p[j+1],p[j],e[j],e[j+1]],s)
+            if i==0:f.face('smoked',e[::-1])
+            if i==n-1:f.face(m,q)
+            continue
         a=length*i/n-.033+f.r.uniform(-.006,.006)
         _roll(f,0,a,(i+1)*length/n+.02,-.049,f.r.uniform(.181,.188),
               'smoked' if f.r.random()<.21 else 'fired',starter=i==0,crest=True,terminal=i==n-1)
@@ -532,7 +616,7 @@ def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay',return_secon
         raise ValueError('Invalid face or sheathing dimensions')
     # On pitched hip planes the lower skin is seen between the wall
     # and fascia. Keep the long cuts under cover on the inboard section.
-    if (not f.lod and getattr(f,'profile','source')=='game' and top<width
+    if (not f.lod and not f.lean and getattr(f,'profile','source')=='game' and top<width
             and width>=1.6 and slope>=1.45 and thickness>=.08):
         _weatherbed(f,width,slope,top,bed,thickness)
     else:

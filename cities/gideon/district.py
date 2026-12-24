@@ -342,6 +342,10 @@ def build(lib,put):
  roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  if roofing.SLENDER:
+  from fabric import Fabric
+  # Every piece at Skyrim's cost but the doors, which stay as they were taken in.
+  Fabric.LEAN=staticmethod(lambda k:not any(w in k for w in ('Leaf','entry','Portal','Gate','Hatch','Casement')))
+  Fabric.EASED=staticmethod(lambda key:key.startswith(('Ogive','Barred','Keep','Ruin','Delta','Ducal')))         # the castle's ruins: worn blocks
   if scene is not None:
    import coats;coats.install(lib,scene)
   import dressing;dressing.install(lib)

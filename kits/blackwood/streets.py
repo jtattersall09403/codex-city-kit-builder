@@ -71,7 +71,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   if not door and not timber:
    B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009,drip=True,exposed=True)
    f.arch('freestone',0,-.039,top+.238,w*.57,.147,.143,9,.29)
-   f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre') if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
+   f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre',lean=f.lean) if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
  if timber:
   for x in (-1.476,1.476):
    B('oak',x,.008,1.65,.19,.248,3.26,.012)
