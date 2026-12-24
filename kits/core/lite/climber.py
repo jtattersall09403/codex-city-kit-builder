@@ -62,7 +62,12 @@ def _lean(a, u, n, tip, roll, yaw):
 
 def _stem(m, look, P, r0, r1):
     """A stem of three sides through points, thinning."""
-    P = np.asarray(P, float); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; k = np.eye(3)[int(np.argmin(np.abs(T).mean(0)))]; X = np.cross(T, k); X /= np.linalg.norm(X, axis=1)[:, None]; Y = np.cross(T, X)
+    P = np.asarray(P, float); keep = [0]
+    for i in range(1, len(P)):              # two points nearer than the stem is thick would fold it over itself
+        if np.linalg.norm(P[i]-P[keep[-1]]) > 3*r0: keep.append(i)
+    P = P[keep]
+    if len(P) < 3: return
+    T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; k = np.eye(3)[int(np.argmin(np.abs(T).mean(0)))]; X = np.cross(T, k); X /= np.linalg.norm(X, axis=1)[:, None]; Y = np.cross(T, X)
     A = np.arange(4)*math.tau/3; R = np.linspace(r0, r1, len(P))[:, None, None]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     m.grid(look.stem, P[:, None]+R*(np.cos(A)[None, :, None]*X[:, None]+np.sin(A)[None, :, None]*Y[:, None]), np.stack(np.broadcast_arrays(run[:, None]/2, np.linspace(0, .12, 4)[None]), -1), np.broadcast_to(np.array(look.stem_col), (len(P), 4, 3)), True)
 
@@ -181,9 +186,10 @@ def spill(m, face, s0, s1, look, drop=1.6, back=.3, seed=1, rise=.16, holes=(), 
     for lay, step in ((0, .13), (1, .21)):              # shoots in two ranks
         for s in np.arange(s0+.04, s1, step*k**.5/look.full):
             s = s+r.normal(0, .04); L = drop*long(s)*r.uniform(.55, 1.1)*(1. if lay == 0 else .72)
+            for A, B, C_, D in holes:              # it stops over the head of a window, and never starts where the coping itself is broken
+                if A-.09 < s < C_+.09: L = min(L, H-D-.05)
             if L < .22: continue
             L = min(L, H-.15); j = 3 if L < .8 else 5; t = np.linspace(0, 1, j+1); out = over+(.05+.05*r.random() if lay == 0 else .15+.08*r.random())*look.deep; d = np.r_[over*.6-.02, out+(.05*np.sin(t[1:]*3)-.03*t[1:])*look.deep]; h = H+.05-L*t
-            if not _clear(holes, s, H-L/2, .2, L): continue
             _trail(m, look, g(s+r.normal(0, .07)*t, h, d), r.uniform(.22, .31)*k**.5, a, (look.shade+.18 if lay == 0 else .95)*r.uniform(.85, 1.1), int(r.integers(2)), r.random() < .5)
     if look.flower:
         for s in np.arange(s0+.1, s1, .17*k/max(look.flower, .15)):

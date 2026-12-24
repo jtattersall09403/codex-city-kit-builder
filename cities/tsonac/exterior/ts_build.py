@@ -1604,11 +1604,15 @@ def links(city):
 
 
 import ts_street     # noqa: E402  it builds with the helpers above
+import sleeper_green
 import ts_rocks
 
 
+BARE = ((35.6, -26., 2.6), (40.5, -26.1, 2.6))       # x, y, metres: where a drying rack and a bench stand on the terrace edge, nothing grows
+
+
 def city(lod=0):
-    c = City(lod); K.POSTS.clear()
+    c = City(lod); K.POSTS.clear(); K.GREEN.clear()
     for k in T.BUILD:
         house(c, k)
     xanmeer(c)
@@ -1629,6 +1633,8 @@ def city(lod=0):
             K.lantern(c.mesh['Street_Fixed' if l['building'] == 'stall' else l['building']], l['pos'], axes(l['yaw']), l.get('wall'), l.get('hang', .32))
     K.door_leaf(c.new('Leaf'))
     c.rocks = ts_rocks.place(_o, ROADS, land, T.QUAY_EDGE)
+    eyes = [(x, y, q[4] + 1.65) for r in T.FLATS.values() for q in r for a in [T.m2(q)] for x in np.arange(a[0] + 1.2, a[2], 3.6) for y in np.arange(a[1] + 1.2, a[3], 3.6)]
+    sleeper_green.lay(c, K.GREEN, eyes, BARE)
     return c
 
 

@@ -523,105 +523,34 @@ def wood(out, n=1024):
     finish('wood', out, H, C, spec, 2., ao=.35)
 
 
-def vine(out, n=2048):
-    """Four hanging curtains side by side, each a quarter wide: long, short, full, thin. Cut-out alpha."""
-    N = n * 2                                       # drawn at double size
-    s = N / 1024.
-    col, mask, hgt = Image.new('RGB', (N, N), (40, 50, 22)), Image.new('L', (N, N), 0), Image.new('L', (N, N), 90)
-    dc, dm, dh = ImageDraw.Draw(col), ImageDraw.Draw(mask), ImageDraw.Draw(hgt)
-    lean = Image.new('RGB', (N, N), (128, 128, 0))
-    dl = ImageDraw.Draw(lean)
-    r = np.random.default_rng(9)
-    w = N / 4
-    u_ = np.linspace(0, 1, 11)
-    half = .50 * np.sin(np.pi * u_ ** .62) ** .85 * (1 - .25 * u_)                # a heart at the stalk, drawn out to a drip tip
-    half[-2] *= .45
+from sheets.leaf import Leaf, cells as _cells
+LEAF = Leaf(plants=('mat', 'trails', 'posy', 'mat2', 'curtain', 'bush', 'fern', 'beard'), form='lance', size=1.6, broad=1.25, low=(38, 52, 24), high=(114, 128, 56), stem=(80, 66, 42), bloom=(104, 142, 204), tip=(138, 112, 58), dry=.10, seed=7)
+VINE = _cells(LEAF)          # u0, v0, u1, v1 of each picture on the sheet; `beard` is fallen leaves
 
-    def leaf(x, y, q, a, g, z):
-        """A curved leaf with a rib, side veins and a shaded fold; it bends along its length and each half turns its own way."""
-        bend = r.uniform(-.35, .35); wide = r.uniform(.75, 1.1); L = 1.55 * q
-        an = a + bend * (u_ - .3); X = x + np.concatenate(([0], np.cumsum(np.cos(an[:-1]) * L / 10))); Y = y + np.concatenate(([0], np.cumsum(np.sin(an[:-1]) * L / 10)))
-        side = np.column_stack((-np.sin(an), np.cos(an))); rib = np.column_stack((X, Y))
-        edge = {k: rib + k * side * (half * wide * q)[:, None] for k in (-1, 1)}
-        outline = [tuple(v) for v in np.vstack((edge[1], edge[-1][::-1]))]
-        off = np.array((.06, .16)) * q
-        dc.polygon([(v[0] + off[0], v[1] + off[1]) for v in outline], fill=tuple(int(v * .30) for v in g))          # its shade on what lies under
-        tip = np.array((np.cos(a), np.sin(a))) * r.uniform(.05, .45)
-        for k in (-1, 1):
-            t0 = tip + k * np.array((-np.sin(a), np.cos(a))) * r.uniform(.12, .5) + r.normal(0, .10, 2)
-            for m_, (f0, f1) in enumerate(((0, .4), (.4, .75), (.75, 1.))):              # rolling away from the rib
-                t = t0 * (.55 + .5 * m_); t = t / max(1, np.hypot(*t) / .8)
-                for b0, b1, sh in ((0, 4, .80), (3, 8, 1.), (7, 10, 1.14)):
-                    A_, B_ = rib + (edge[k] - rib) * f0, rib + (edge[k] - rib) * f1
-                    lit = (1 + .40 * (-.35 * t[0] - .94 * t[1])) * sh * (1.06 - .10 * m_)
-                    P = [tuple(v) for v in np.vstack((A_[b0:b1 + 1], B_[b0:b1 + 1][::-1]))]
-                    dc.polygon(P, fill=tuple(int(max(0, min(255, v * lit))) for v in g)); dl.polygon(P, fill=(int(128 + 127 * t[0]), int(128 + 127 * t[1]), 0))
-            for v in (2, 4, 6):
-                dc.line([tuple(rib[v]), tuple(rib[v + 2] + (edge[k][v + 2] - rib[v + 2]) * .82)], fill=tuple(int(c * 1.16) for c in g), width=max(1, int(s * .35)))
-        dc.line([tuple(v) for v in rib], fill=tuple(int(min(255, c * 1.34)) for c in g), width=max(1, int(s * .55)))
-        dm.polygon(outline, fill=255); dh.polygon(outline, fill=int(60 + 190 * z)); dh.line([tuple(v) for v in rib], fill=int(40 + 175 * z), width=int(s * .8))
 
-    def green(z, r):
-        t = .40 + .72 * z
-        k = r.random()
-        base = (66, 80, 34) if k < .55 else (48, 74, 38) if k < .85 else (88, 92, 36) if k < .97 else (104, 82, 40)
-        return tuple(int(c * t * f) for c, f in zip(base, r.uniform(.88, 1.12, 3)))
-    for c in range(4):
-        x0 = c * w
-        dens, reach = [(.9, .98), (1.0, .80), (1.2, .92), (.5, .98)][c]
-        strands = []
-        for i in range(int(13 * dens) + 4):
-            x = x0 + w * r.uniform(.14, .86)
-            L = N * reach * r.uniform(.12, 1) ** 1.25 * (1 - .75 * (abs((x - x0) / w - .5) * 2) ** 1.6)
-            strands.append((x, L, r.uniform(0, 6)))
-        leaves = []
-        for x, L, ph in strands:
-            ys = np.linspace(0, L, 60)
-            xs = x + np.sin(ys / N * 9 + ph) * w * .045
-            for a, b in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
-                dc.line([*a, *b], fill=(74, 62, 36), width=int(3 * s)); dm.line([*a, *b], fill=255, width=int(3 * s))
-            for t in range(int(L / (8.5 * s))):
-                y = r.uniform(0, L)
-                k = np.interp(y, ys, xs)
-                leaves.append((r.random(), k + r.normal(0, w * .034), y, s * r.uniform(9, 19) * (1.15 - .45 * y / N), r.uniform(.4, 2.74)))
-        for i in range(int(330 * dens)):           # a full head where it spills over the stone, round at its shoulders
-            f = r.uniform(-1, 1); leaves.append((r.random(), x0 + w * (.5 + .43 * f), r.uniform(0, 1) * N * .14 * max(.12, 1 - abs(f) ** 2.4), s * r.uniform(9, 19), r.uniform(.3, 2.84)))
-        for z, x, y, q, a in sorted(leaves):
-            if not x0 + 4 * s + 1.4 * q * max(0, -np.cos(a)) + .5 * q < x < x0 + w - 4 * s - 1.4 * q * max(0, np.cos(a)) - .5 * q:
-                continue
-            leaf(x, y, q, a, green(z, r), z)
-    # under the short curtain, a bush that stands up from the foot of the sheet, its crown uneven
-    for z in np.sort(r.random(620)):
-        f = r.uniform(-1, 1); crown = (1 - abs(f) ** 2.2) * (.80 + .2 * np.sin(f * 7 + 1))
-        x, up = w * (1.5 + .40 * f), r.random() ** .8 * crown
-        y, q, a = N * (1 - .148 * up), s * r.uniform(8, 16), -np.pi / 2 + f * 1.1 + r.normal(0, .55)
-        if y + 1.6 * q * np.sin(a) < N * .836 or not w + 4 * s + 1.6 * q < x < 2 * w - 4 * s - 1.6 * q:
+def vine(out, n=1024):
+    """What climbs and hangs (sheets/leaf.py, lite/climber.py): a broad lance leaf and a sky-blue trumpet flower. The last cell is
+    fallen leaves, thick at its left edge, where the wall stands, and thin at its right."""
+    from sheets import leaf
+    c, h, _, span, a = leaf.leaf(LEAF, n)
+    rgb, H, A = _srgb(c).astype('f4'), np.array(h), np.array(a)
+    k, w, t = 4, n // 4, n // 2                      # four times the size, one cell wide and one tall
+    col, cut = Image.new('RGB', (w * k, t * k), (70, 58, 32)), Image.new('L', (w * k, t * k), 0)
+    dc, dm, r, q = ImageDraw.Draw(col), ImageDraw.Draw(cut), np.random.default_rng(31), w * k / .5       # q: pixels in a metre
+    u = np.linspace(0, 1, 9); half = np.array((.04, .5, .85, 1., .92, .72, .46, .20, 0.)) * .17
+    for _ in range(210):
+        L, an, bend = r.uniform(.055, .125) * q, r.uniform(0, 6.28), r.uniform(-.7, .7)
+        x, y = r.random() ** 1.9 * .43 * q + .035 * q, r.uniform(.07, .93) * t * k
+        ang = an + bend * u; X = np.column_stack((x + np.cumsum(np.cos(ang)) * L / 9, y + np.cumsum(np.sin(ang)) * L / 9)); X -= X.mean(0) - (x, y)
+        N = np.column_stack((-np.sin(ang), np.cos(ang))) * (half * L)[:, None]; ring = np.vstack((X + N, (X - N)[::-1]))
+        if ring.min() < 6 or ring[:, 0].max() > w * k - 6 or ring[:, 1].max() > t * k - 6:
             continue
-        leaf(x, y, q, a, green(z, r), z)
-    # and at the foot of the other two, what falls: loose leaves lying flat, thick along the wall and thin away from it
-    for c in (2, 3):
-        for z in np.sort(r.random(150)):
-            f, d = r.uniform(-1, 1), r.random() ** 1.9
-            q, a = s * r.uniform(6, 13), r.uniform(0, 2 * np.pi)
-            x, y = w * (c + .5 + .44 * f), N * (.911 + .078 * d)
-            if abs(f) > 1 - .5 * d * r.random() or not N * .908 + q * 1.6 < y < N - 1.6 * q or not c * w + 1.8 * q < x < (c + 1) * w - 1.8 * q:
-                continue
-            g = np.array(((92, 72, 40), (74, 56, 34), (104, 88, 42), (62, 70, 34))[r.integers(4)]) * r.uniform(.7, 1.15)
-            leaf(x, y, q, a, tuple(int(v) for v in g), z)
-    col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
-    A = np.asarray(mask)
-    rgb = np.asarray(col, 'f4')
-    # bleed colour under the cut so mips do not fringe
-    solid = A > 127
-    idx = nd.distance_transform_edt(~solid, return_distances=False, return_indices=True)
-    rgb = rgb[idx[0], idx[1]]
-    finish('vine', out, nd.gaussian_filter(np.asarray(hgt, 'f4') / 255, 1) * .02, rgb * (1.02, 1.12, .92), .05, 2., ao=.35)
-    Image.fromarray(np.dstack((np.asarray(Image.open(out / 'vine.png').convert('RGB')), A))).save(out / 'vine.png')
-    t = np.asarray(lean.resize((n, n), Image.LANCZOS), 'f4')[idx[0], idx[1], :2] / 127.5 - 1
-    old = np.asarray(Image.open(out / 'vine_n.png'))
-    v = np.dstack((t, np.ones((n, n), 'f4'))) + (old[..., :3] / 127.5 - 1) * (.5, .5, 0)
-    v /= np.linalg.norm(v, axis=2, keepdims=True)
-    Image.fromarray(np.dstack((np.rint((v * .5 + .5) * 255).astype('u1'), old[..., 3]))).save(out / 'vine_n.png')
+        g = np.array(((96, 74, 42), (76, 58, 36), (112, 94, 46), (66, 74, 36))[r.integers(4)]) * r.uniform(.75, 1.15); P = lambda z: [tuple(v) for v in z]; T = lambda f: tuple(int(min(255, v * f)) for v in g)
+        dc.polygon(P(ring + (.004 * q, .008 * q)), fill=T(.35)); dc.polygon(P(ring), fill=T(.82)); dc.polygon(P(np.vstack((X + N, X[::-1]))), fill=T(1.1)); dc.line(P(X), fill=T(1.35), width=5); dm.polygon(P(ring), fill=255)
+    m = np.asarray(cut.resize((w, t), Image.LANCZOS), 'f4') / 255; near = nd.distance_transform_edt(m < .5, return_distances=False, return_indices=True)
+    rgb[t:, 3 * w:] = np.asarray(col.resize((w, t), Image.LANCZOS), 'f4')[near[0], near[1]]; A[t:, 3 * w:] = m; H[t:, 3 * w:] = m * .004
+    finish('vine', out, H, rgb, .05, span, ao=.35)
+    Image.fromarray(np.dstack((np.asarray(Image.open(out / 'vine.png').convert('RGB')), np.rint(A * 255).astype('u1')))).save(out / 'vine.png')
 
 
 def cloth(out, n=1024):

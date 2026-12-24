@@ -15,7 +15,7 @@ import random
 import numpy as np
 from shapely import Polygon, LineString, Point
 from lean import Mesh, axes, Z
-from sleeper_maps import TRIM, CARVE, WOOD
+from sleeper_maps import TRIM, CARVE, WOOD, VINE
 
 CORNICE, FRIEZE, FILLET, PLINTH = .34, .78, .14, .46
 WALL_T = .5
@@ -595,55 +595,15 @@ def gate(m, o, yaw, clear=5.0, h=5.2, w=1.45):
     m.hit(o + Z * (zb + .7), (L, 2 * d, 1.4), axes=A)
 
 
+GREEN = []           # where growth was asked for, this build: (model, edge, x, z of the coping, breadth, drop)
+
+
 def vines(m, E, x, z, w, L, k=0, y=-.40):
-    """Growth spilling over an edge: a bush of short strings at the head, then a few long ones, no two alike."""
-    if m.lod:
-        cards = [(0, w, L * .7, 0, 1.)]
-    else:
-        n = max(2, round(w / .75))
-        cards = [(w * ((i + .5) / (n + 1) - .5) * 1.02, w / (n + 1) * 1.45, min(L, m.r.uniform(.75, 1.2)), i + 1, .46) for i in range(n + 1)]
-        for i in range(n):
-            cards.append((w * ((i + .5) / n - .5) + m.r.uniform(-.12, .12), m.r.uniform(.62, 1.0), L * (m.r.uniform(.45, .8) if i % 2 else m.r.uniform(.85, 1.1)), k + i, 1.))
-    if not m.lod:       # and a bush standing on the edge, so its top is never a ruled line
-        for i in range(max(3, round(w / .36))):
-            c = E.at(min(max(x + m.r.uniform(-.5, .5) * w, .5), E.len - .5), y + m.r.uniform(-.16, .34), z - .10)
-            t, h, b = m.r.uniform(-.6, .6), m.r.uniform(.24, .52), m.r.uniform(.65, 1.05)
-            d = E.A @ np.array((cos(t), sin(t), 0)) * b / 2
-            up = Z * h + E.A @ np.array((0, m.r.uniform(-.35, .1), 0)) * h
-            m.poly('vine', [c - d, c + d, c + d * 1.15 + up, c - d * 1.15 + up], [(.254, .998), (.496, .998), (.496, .832), (.254, .832)], (E.A @ (0, -.80, .60)), np.array([(.75, .75, .75), (.75, .75, .75), (1.25, 1.2, 1.), (1.25, 1.2, 1.)]))
-    for i, (dx, cw, cl, c, reach) in enumerate(cards):
-        lift = 0 if m.lod else m.r.uniform(-.12, .09)
-        cw = min(cw, E.len)
-        dx = min(max(x + dx, cw / 2), E.len - cw / 2) - x          # never past the end of its wall
-        if not m.lod and i in (0, n):
-            cl *= .55              # the clump thins at both ends
-        u0 = (c % 4) / 4 + .004
-        u1 = u0 + .242
-        if (k + i) % 2:
-            u0, u1 = u1, u0
-        off = y - .015 - (.05 + .03 * (i % 2) if reach < 1 else .03 * (i % 3))
-        tilt = 0 if m.lod else m.r.uniform(-.06, .06)
-        tint, bow = m.r.uniform(.8, 1.15), m.r.uniform(.06, .12) * min(1, cw / .7)
-        rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .17, .0), (.0, 0, .12), (.45, -.03, .50), (1., .05, 1.)]
-        for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
-            va, vb = va * reach * (1, .82, .90, .90)[c % 4], vb * reach * (1, .82, .90, .90)[c % 4]       # other growth is drawn at the foot of those strips
-            za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
-            g = np.array([(1, 1, 1.)] * 4) * tint
-            um = (u0 + u1) / 2
-            for a, b, ua, ub in ([(-1, 1, u0, u1)] if m.lod else [(-1, 0, u0, um), (0, 1, um, u1)]):       # bowed outward, so it has a body from the side
-                at = lambda s, yy, zz: E.at(x + dx + s * cw / 2, off + yy + tilt * s - (bow * (.3 + .7 * min(1, zz * 2)) if s == 0 else 0), z + .06 + lift - zz * cl)
-                nn = lambda s: E.A @ np.array((.62 * s, -.72, .45)) / .95
-                m.poly('vine', [at(a, yb, zb), at(b, yb, zb), at(b, ya, za), at(a, ya, za)], [(ua, vb), (ub, vb), (ub, va), (ua, va)], [nn(a), nn(b), nn(b), nn(a)], g)
-    if not m.lod:       # strings turned edge-on through the clump, so from the side it is leaves and not a sheet
-        for i in range(max(2, round(w / .8))):
-            c, q = (k + i + 1) % 4, m.r.uniform(-.44, .44)
-            d, cw, cl = E.A @ np.array((m.r.uniform(-.5, .5), 1, 0)), .34, L * m.r.uniform(.35, .75)
-            nq = E.A @ np.array((.55 * (1 if q > 0 else -1), -.7, .45)); d = d if np.cross(d, Z) @ nq > 0 else -d
-            top = E.at(min(max(x + q * w, .3), E.len - .3), y + .05, z + .07)
-            u0, u1, v1 = c / 4 + .06, c / 4 + .19, .62
-            for za, zb, sh in ((0, .5, 1.), (.5, 1., .85)):
-                A_, B_ = top - Z * cl * za, top - Z * cl * zb
-                m.poly('vine', [B_ - d * cw / 2, B_ + d * cw / 2, A_ + d * cw / 2, A_ - d * cw / 2], [(u0, v1 * zb), (u1, v1 * zb), (u1, v1 * za), (u0, v1 * za)], nq, np.array([(sh,) * 3] * 4))
+    """Asks for growth over an edge. sleeper_green.lay chooses among all that ask, once the city stands, and makes those few full."""
+    GREEN.append((m, E, x, z, w, L))
+    n = max(2, round(w / .75))                      # as many throws of the dice as the old strips took, so nothing after them moves
+    for _ in range(2 if m.lod else 4 * n + 1 + 6 * max(3, round(w / .36)) + 4 * (2 * n + 1) + 3 * max(2, round(w / .8))):
+        m.r.random()
 
 
 def litter(m, E, x0, x1, z, y=.12, often=.5):
@@ -657,11 +617,10 @@ def litter(m, E, x0, x1, z, y=.12, often=.5):
         if r.random() > often:
             continue
         w, d = r.uniform(1.1, 1.8), r.uniform(.45, .75)
-        x = min(max(x0 + (x1 - x0) * (i + r.uniform(.3, .7)) / n, x0 + w / 2), x1 - w / 2); c = r.choice((2, 3))
-        u0, u1 = c / 4 + .004, c / 4 + .246
-        if r.random() < .5:
-            u0, u1 = u1, u0
-        m.poly('vine', [E.at(x - w / 2, y, z + .022), E.at(x + w / 2, y, z + .022), E.at(x + w / 2, y + d, z + .012), E.at(x - w / 2, y + d, z + .012)], [(u0, .910), (u1, .910), (u1, .996), (u0, .996)], (0, 0, 1.), r.uniform(.75, 1.15))
+        x = min(max(x0 + (x1 - x0) * (i + r.uniform(.3, .7)) / n, x0 + w / 2), x1 - w / 2); r.choice((2, 3))
+        (u0, v0, u1, v1), e = VINE['beard'], .004
+        a, b = (v0 + e, v1 - e) if r.random() < .5 else (v1 - e, v0 + e)
+        m.poly('vine', [E.at(x - w / 2, y, z + .022), E.at(x + w / 2, y, z + .022), E.at(x + w / 2, y + d, z + .012), E.at(x - w / 2, y + d, z + .012)], [(u0 + e, a), (u0 + e, b), (u1 - e, b), (u1 - e, a)], (0, 0, 1.), r.uniform(.75, 1.15))
 
 
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):

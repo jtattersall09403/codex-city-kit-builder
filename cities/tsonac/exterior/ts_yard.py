@@ -509,7 +509,7 @@ def herbs(m, k=0):
         for q in range(5):
             a = a0 + q * pi / 2.5 + m.r.uniform(-.25, .25); d = V(-sin(a), cos(a), 0) * b / 2; o_ = V(cos(a), sin(a), 0); k_ = m.r.uniform(.8, 1.15)
             top = c + o_ * out * k_ + Z * h * k_
-            u0, du = m.r.choice(((.254, .242), (.496, -.242))); v0_, dv = .832, .166
+            u0, du = m.r.choice(((.254, .242), (.496, -.242))); v0_, dv = .52, .475
             m.poly('vine', [c - d * .55, c + d * .55, top + d, top - d], [(u0, v0_ + dv), (u0 + du, v0_ + dv), (u0 + du, v0_), (u0, v0_)], V(o_[0] * .5, o_[1] * .5, .75), np.array([tone * .75] * 2 + [tone * 1.35] * 2))
     m.hit((0, 0, .23), (1.6, .52, .46))
 
