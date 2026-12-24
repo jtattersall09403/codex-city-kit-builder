@@ -1,6 +1,12 @@
 {"room": "Cardruhn", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.644, 2.511, 1.65, 1.5924], "owner": "House Cardruhn"},
-  {"id": "loose-2", "edid": "GlazedJugSmall01", "record": "MISC", "on": "bed-a", "pose": [-1.341, 1.744, 0.0, 4.6624], "owner": "Ervyn Cardruhn"},
-  {"id": "loose-3", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-b", "pose": [1.694, 1.542, 0.0, 3.1637], "owner": "House Cardruhn"}
+  {"id": "loose-1", "edid": "BeeHoneyComb", "record": "INGR", "on": "ancestor-niche-1", "goods": "goods-a", "pose": [2.434, -0.872, 1.057, 6.0196], "owner": "House Cardruhn"},
+  {"id": "loose-2", "edid": "FoodTomato", "record": "ALCH", "on": "ancestor-niche-1", "goods": "goods-a", "pose": [2.55, -0.438, 0.943, 2.4914], "owner": "House Cardruhn"},
+  {"id": "loose-3", "edid": "GlazedGoblet01", "record": "MISC", "on": "ancestor-niche-1", "goods": "goods-a", "pose": [2.511, -0.582, 0.9, 1.3102], "owner": "House Cardruhn"},
+  {"id": "loose-4", "edid": "PaperRoll", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-2.101, 2.5, 1.579, 3.2353], "owner": "House Cardruhn"},
+  {"id": "loose-5", "edid": "FoodWineBottle02A", "record": "ALCH", "on": "ledge-a", "goods": "goods-b", "pose": [-1.618, 2.511, 1.55, 0.0216], "owner": "House Cardruhn"},
+  {"id": "loose-6", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.439, 2.515, 1.55, 4.5427], "owner": "House Cardruhn"},
+  {"id": "loose-7", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.289, 2.518, 1.55, 0.0216], "owner": "House Cardruhn"},
+  {"id": "loose-8", "edid": "Book1CheapBiographyofBarenziahvIII", "record": "BOOK", "on": "bed-a", "pose": [-1.358, 1.736, 0.043, 0.0516], "owner": "Ervyn Cardruhn"},
+  {"id": "loose-9", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-b", "pose": [1.688, 1.539, 0.0, 3.2297], "owner": "House Cardruhn"}
  ]}

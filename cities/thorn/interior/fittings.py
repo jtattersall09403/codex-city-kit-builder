@@ -45,7 +45,7 @@ def hearth(style, H, grand=False):
     tone = np.array((.66, .68, .72)) if style == 'imperial' else 1.; f = front(-w/2, w/2, d, 0, z1); o = outline(a, w/2, .10, ow, oh, 4) if a != 'trapeze' else np.array([(w/2-ow/2, .1), (w/2+ow/2, .1), (w/2+ow/2-.14, .1+oh), (w/2-ow/2+.14, .1+oh)])
     soot = lambda s, h: np.interp(np.hypot(s-w/2, (h-.6)*.8), [ow*.45, ow*.8], [.45, 1.])[:, None]*np.ones(3)*tone
     zone(m, f, 0, z1, skin, [o], 0., None, soot, corner=0); B(m, skin, -w/2, w/2, 0, d, 0, z1, .85*tone, 'nstb')
-    reveal(m, f, o, .52, 'clay', 0., .06, 'fill', 'clay', None, .35, .12, True, .10)
+    reveal(m, f, o, .52, 'clay', 0., .06, 'fill', 'clay', None, .13, .035, True, .03)          # soot: the flame shows against it
     fw = .17*k; v = T('voussoir'); band(m, f, o, fw, .05, 'trim', v, True, np.mean(tone) if np.ndim(tone) else 1.)
     B(m, slab, -w/2-.12, w/2+.12, d-.02, d+.42, 0, .10, .95*tone, 'sb')
     if strip: B(m, 'trim', -w/2-.07, w/2+.07, 0, d+.09, z1, z1+.27, 1., 'sb', strip); m.quad('trim', [w/2+.07, d+.09, z1], [w/2+.07, 0, z1], [-w/2-.07, 0, z1], [-w/2-.07, d+.09, z1], [(0, T('plain')[0]), (.2, T('plain')[0]), (.2, T('plain')[1]), (0, T('plain')[1])], .5)
@@ -220,7 +220,7 @@ def sun9(m, z0, k=1., back=0.):
 
 def niche(style, w=.95, h=2.2, sun=False):
     """A household shrine: a framed recess with a shelf for the ancestors' things."""
-    m = Mesh(); d = .30; a = 'pointed' if style in ('dres', 'civic', 'velothi') else 'round' if style == 'imperial' else 'rect'; mat = body(style); s = tone(style); f = front(-w/2, w/2, d, 0, h); o = outline(a, w/2, .92, w-.38, h-1.1, 4)
+    m = Mesh(); d = .30; a = 'pointed' if style in ('dres', 'civic', 'velothi') else 'round' if style == 'imperial' else 'rect'; mat = 'dressed' if style == 'dres' else body(style); s = tone(style); f = front(-w/2, w/2, d, 0, h); o = outline(a, w/2, .90, w-.32, h-1.06, 4)
     zone(m, f, 0, h, mat, [o], 0., None, lambda s_, y: np.interp(y, [0, .5], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); B(m, mat, -w/2, w/2, 0, d, 0, h, .85*s, 'nsb'); reveal(m, f, o, d-.04, 'trim' if False else mat, 0., 0., 'fill', 'dome' if sun else dict(velothi='dome', dres='ochre').get(style, mat), (lambda uv: uv*[1, .9]+[0, .03]) if sun else None, .8, .55, True, .7)
     if sun: sun9(m, 1.98)
     band(m, f, o, .10, .035, 'trim', T(dict(dres='gilt', velothi='bluetile', civic='gilt', tile='teal').get(style, 'voussoir')), False); B(m, 'trim', -w/2-.05, w/2+.05, 0, d+.12, .80, .90, 1., 's', 'nosing'); B(m, 'trim', -w/2-.015, w/2+.015, 0, d+.02, .42, .66, 1., 'sbt', dict(dres='fret', velothi='mould', civic='wine', tile='teal').get(style, 'carved')); m.boxes.append([0, .15, h/2, w, .3, h, 0.]); return m
@@ -573,7 +573,7 @@ def springs(c, r):
         n = f'Corbel_{r.style}'; c.pieces.setdefault(n, corbel(r.style)); c.put(n, np.append(np.asarray(p), r.z+r.info['spring'])-c.origin, math.atan2(w[1], w[0])-math.pi/2)
 
 
-DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.4, Canal03=1.4, MerchantHall=2.0)          # houses of dark board or stone drink the light: their lanterns burn stronger
+DARK = dict(SaltriceQueen=1.8, MothArms=2.6, ResinShop=1.4, MothBond=2.2, HideStore=1.9, MothBarracks=1.5, TwoLanterns=1.4, Canal03=1.4, MerchantHall=2.0, NineReturn1=1.7)          # houses of dark board or stone drink the light: their lanterns burn stronger
 
 
 def lights(c, r, F, n):

@@ -50,8 +50,8 @@ def enrich(F, plan, rec, rows, free, reach=None):
         zones['zone:'+r['id'].split('.', 1)[1]] = dict(roles=roles, folk=plan.h.folk, area=r['area'], floor=r['floor'], sleep=bool(roles & {'berth', 'watch bunk'}), bench=any(q['role'].endswith('station') or 'bench' in q['role'] for q in Q), turn=H.s+len(zones), stands=0)
     named = {q['at'] for q in free if not q.get('wall')}
     def name(k):
-        while True:
-            n[k] = n.get(k, 0)+1; i = f'{k}-{chr(96+n[k])}' if n[k] < 27 else f'{k}-z{chr(96+n[k]-26)}'
+        for j in range(1, 700):          # the first letter free: a thing that found no place gives its name back
+            i = f'{k}-{chr(96+j)}' if j < 27 else f'{k}-{chr(96+(j-1)//26)}{chr(97+(j-1) % 26)}'
             if i not in ids: ids.add(i); return i
     solid = lambda: [t for t in F.L.values() if not t.flat and t.lo < t.t.pose[2]+1.9]
     floors = C.Floors.last; shut = set(floors.lost(solid())[0])
@@ -95,27 +95,36 @@ def enrich(F, plan, rec, rows, free, reach=None):
     QUIET = {'cell', 'altar', 'shrine', 'open hold floor', 'work floor', 'practice floor', 'confiscation store', 'strongroom', 'devotion point'} | set(BARE)
     for r in R:
         z = 'zone:'+r['id'].split('.', 1)[1]; q = zones[z]
-        if q['roles'] & QUIET or any('floor' in x or 'shrine' in x for x in q['roles']) or r['area'] < 16: continue
-        names = [z]+[x['id'] for x in rec['reserves'] if x['room'] == r['id']]; at = {k: np.array(F.room.spot(k)[0][:2]) for k in names if k in F.room.parts or k == z}; spots_ = [(np.mean([at[k] for k in c], 0), list(c)) for c in pick(list(at)[:14], 3)]
-        for turn in range(min(4, 1+int(r['area']//45))):
+        if q['roles'] & (QUIET if r['area'] < 70 else {'altar', 'shrine', 'cell', 'strongroom', 'confiscation store', 'practice floor'}) or any('floor' in x or 'shrine' in x for x in q['roles']) and r['area'] < 70 or r['area'] < 16: continue
+        names = [z]+[x['id'] for x in rec['reserves'] if x['room'] == r['id']]; at = {k: np.array(F.room.spot(k)[0][:2]) for k in names if k in F.room.parts or k == z}; wide_ = r['area'] > 100; some = list(at)[:14]; tried_ = []
+        if wide_:          # a hall is measured from spots all over it, not from the first corner's
+            some = [z]
+            while len(some) < min(18, len(at)): some.append(max((k for k in at if k not in some), key=lambda k: min(np.hypot(*(at[k]-at[o])) for o in some)))
+        spots_ = [(np.mean([at[k] for k in c], 0), list(c)) for c in pick(some, 3)]
+        for turn in range(min(4 if r['area'] < 300 else 10, 1+int(r['area']//45))):
             g = Polygon(r['outline']).buffer(0)
             for t in F.L.values():
                 if not t.flat and abs(t.t.pose[2]-r['floor']) < .6: g = g-t.plan.envelope
             for x in rec['reserves']:
-                if x['room'] == r['id'] and x['role'] != 'light': g = g-Point(x['position'][:2]).buffer(.45)
+                if x['room'] == r['id'] and x['role'] != 'light': g = g-Point(x['position'][:2]).buffer(.45 if 'floor' not in x['role'] else max(x['extent'][:2])/2+1.5)
             for d in rec['doors']:
                 if d['room'] == r['id']: g = g-Point(d['arrival'][:2]).buffer(1.)
+            for p in tried_: g = g-Point(p).buffer(1.6)
             if g.is_empty or g.area < 4: break
             c = maximum_inscribed_circle(g); m = np.array(c.coords[0]); got = None
             if c.length < 1.75: break
             near = sorted((float(np.hypot(*(p-m))), n) for p, n in spots_ if g.contains(Point(p)))[:12]; kind = 'round table' if turn % 2 == 0 else 'work table'; sale = bool(q['roles'] & {'counter', 'bench', 'hearth', "brokers' table"})
             why = ['wherever there is room, somebody draws up a stool', 'for whoever comes in late', 'moved nearer the light on dark days', 'cards and dice, when the work is done'][(H.s+made[0]) % 4]
             for piece in (kind, 'round table', 'small table'):
-                got = next((v for d_, n in near if d_ < .9 for f in 'se' for v in [add(dict(k='mid', piece=piece, role='table', user=H.folk, why=why, put={'middle': n, 'faces': f}), ('kitchen', 'cups left from last night') if sale else ('household', 'whatever was in somebody\'s hands'))] if v), None)
+                got = next((v for d_, n in near if d_ < (1.8 if wide_ else .9) for f in 'se' for v in [add(dict(k='mid', piece=piece, role='table', user=H.folk, why=why, put={'middle': n, 'faces': f}), ('kitchen', 'cups left from last night') if sale else ('papers', 'what the council has not yet settled') if wide_ else ('household', 'whatever was in somebody\'s hands'))] if v), None)
                 if got: break
+            if not got and wide_: tried_.append(m); continue
             if not got: break
+            sat = []
             for side in ('front', 'back', 'left', 'right')[:4 if q['area'] > 28 else 3]:
-                next((v for slide in (0, .25, -.25) for v in [add(dict(k='seat', piece='stool', role='seat', user=H.folk, why='pulled up to the table', put={'at': got['id'], 'side': side, **({'slide': slide} if slide else {})}))] if v), None)
+                sat.append(next((v for slide in (0, .25, -.25) for v in [add(dict(k='seat', piece='stool', role='seat', user=H.folk, why='pulled up to the table', put={'at': got['id'], 'side': side, **({'slide': slide} if slide else {})}))] if v), None))
+            if turn % 3 != 2: add(dict(k='rug', piece='rush rug' if turn % 3 else 'great rug', role='dressing', why='worn where the chairs are drawn back', put=dict(got['put']))) or add(dict(k='rug', piece='rush rug', role='dressing', why='worn where the chairs are drawn back', put=dict(got['put'])))          # not every table has one
+            if any(sat): F.sat.add(got['id']); F.body[got['id']] = None          # it is used from its stools: what is set down after must leave room for them, not for somebody standing where they are
 
     # the walls
     for turn in range(16):

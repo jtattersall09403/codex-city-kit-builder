@@ -1,10 +1,12 @@
 {"room": "Canal04Return1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.481, -0.968, 1.014, 3.1329], "owner": "the laundry worker"},
-  {"id": "loose-2", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.391, -0.639, 0.8, 4.0205], "owner": "the laundry worker"},
-  {"id": "loose-3", "edid": "HawkFeathers", "record": "INGR", "on": "sign-d", "goods": "goods-b", "pose": [-1.681, 0.035, 1.73, 0.1106], "owner": "the laundry worker"},
-  {"id": "loose-4", "edid": "AmberSprigganDoll", "record": "MISC", "on": "sign-d", "goods": "goods-b", "pose": [-1.705, 0.351, 1.644, 3.1416], "owner": "the laundry worker"},
-  {"id": "loose-5", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [0.41, 1.188, 0.0, 3.9525], "owner": "the laundry worker"},
-  {"id": "loose-6", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [0.297, -1.681, 0.0, 0.9767], "owner": "the laundry worker"},
-  {"id": "loose-7", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [-1.457, 3.665, 0.0, 4.6717], "owner": "the laundry worker"}
+  {"id": "loose-1", "edid": "FoodSweetroll", "record": "ALCH", "on": "bench-a", "goods": "goods-a", "pose": [-1.482, -1.059, 0.8, 2.944], "owner": "the laundry worker"},
+  {"id": "loose-2", "edid": "Bucket01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.482, -0.669, 0.8, 3.1227], "owner": "the laundry worker"},
+  {"id": "loose-3", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.691, -1.058, 1.014, 0.1209], "owner": "the laundry worker"},
+  {"id": "loose-4", "edid": "BasicTankard01", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [-1.711, -0.322, 1.63, 3.1416], "owner": "the laundry worker"},
+  {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-b", "pose": [-1.704, -0.172, 1.644, 0.1106], "owner": "the laundry worker"},
+  {"id": "loose-6", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "sign-b", "goods": "goods-b", "pose": [-1.681, 0.255, 1.659, 3.2022], "owner": "the laundry worker"},
+  {"id": "loose-7", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.259, -1.639, 0.0, 0.9849], "owner": "the laundry worker"},
+  {"id": "loose-8", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [0.009, -2.089, 0.0, 2.6649], "owner": "the laundry worker"},
+  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.48, 3.652, 0.0, 4.7105], "owner": "the laundry worker"}
  ]}

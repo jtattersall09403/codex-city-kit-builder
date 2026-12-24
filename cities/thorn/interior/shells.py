@@ -11,7 +11,7 @@ from lite import mesh as _mesh
 _mesh.TILE.update({k: v[0] for k, v in palette.SKINS.items()}); _mesh.TILE.update(deck=2., ochre=4., clay=3., thatch=2., paving=4.)
 from lite.mesh import Mesh, Face, TILE, inset
 from lite.parts import outline, band, planes, reach
-from lite.rooms import zone, flat, reveal, shadow, pieces_of, ring_of, biggest, shade3, convex
+from lite.rooms import zone, flat, reveal, shadow, pieces_of, ring_of, biggest, shade3, convex, _q
 
 T = lambda k: TRIM[k][:2]
 def cell(r, uv): a, b, c, d = r; e = .004; uv = np.asarray(uv); return np.stack([a+e+uv[..., 0]*(c-a-2*e), b+e+uv[..., 1]*(d-b-2*e)], -1)
@@ -38,7 +38,7 @@ def opening_line(st, h, grow=0.):
 
 def slow(f, s, y):
     """The slow, uneven change of a hand-washed wall over metres: no two bays match, and nothing repeats as a mark in a sheet would."""
-    p = np.asarray(f.at(np.asarray(s, float), np.asarray(y, float), 0.)); a = np.sin(1.13*p[:, 0]+.71*p[:, 1]+.9*p[:, 2]); return 1+.045*a+.04*np.sin(2.3*p[:, 1]-1.9*p[:, 0]+1.7*p[:, 2]+1.6*a)
+    p = np.asarray(f.at(np.asarray(s, float), np.asarray(y, float), 0.)); a = np.sin(1.13*p[:, 0]+.71*p[:, 1]+.9*p[:, 2]); return 1+.075*a+.065*np.sin(2.3*p[:, 1]-1.9*p[:, 0]+1.7*p[:, 2]+1.6*a)
 
 
 def crowned(room, i, z, arch):
@@ -224,6 +224,20 @@ def stripe(m, a, b, w, strip):
     a, b = np.asarray(a, float), np.asarray(b, float); u = (b-a)/np.linalg.norm(b-a); s = np.cross(u, (0, 0, 1.)); L = np.linalg.norm(b-a)/4*1.6; v0, v1 = T(strip); m.quad('trim', a+s*w/2, b+s*w/2, b-s*w/2, a-s*w/2, [(0, v0), (L, v0), (L, v1), (0, v1)], .9)
 
 
+def rib(m, P, w, d, strip, col=1.):
+    """A vault rib as a mason cuts it: a flat nose between two hollow-looking chamfers, lit differently on each face. path() gives a plain bar."""
+    if len(P) > 2:          # smooth: a curve through the points, twice as many of them
+        t = np.arange(len(P)); s = np.linspace(0, len(P)-1, 2*len(P)-1); from scipy.interpolate import CubicSpline
+        P = CubicSpline(t, np.asarray(P, float))(s); col = np.interp(s, t, np.broadcast_to(col, len(t)))
+    P = np.asarray(P, float); n = len(P); C = np.broadcast_to(np.asarray(col, float), n); T_ = np.gradient(P, axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/4
+    S = np.cross(T_, (0, 0, -1.)); S /= np.maximum(np.linalg.norm(S, axis=1), 1e-9)[:, None]; F = np.cross(S, T_); v0, v1 = strip; g = (v1-v0)*.16; v0, v1 = v0+g, v1-g
+    Q = [(-.5, -.03, 0.), (-.5, .22, .14), (-.21, 1., .34), (.21, 1., .66), (.5, .22, .86), (.5, -.03, 1.)]; shade = [.62, .78, 1., .78, .62]
+    for i in range(n-1):
+        for (a, b, u), (c, e, x), k in zip(Q, Q[1:], shade):
+            q = [P[j]+S[j]*w*s_+F[j]*d*f_ for j, s_, f_ in ((i, a, b), (i, c, e), (i+1, c, e), (i+1, a, b))]; away = S[i]*(a+c)/2*w+F[i]*max((b+e)/2-.3, 0)*d; y = [v0+(v1-v0)*z for z in (u, x)]
+            _q(m, 'trim', *q, [(run[i], y[0]), (run[i], y[1]), (run[i+1], y[1]), (run[i+1], y[0])], [C[i]*k, C[i]*k, C[i+1]*k, C[i+1]*k], away)
+
+
 def vault(m, room, q, mat=None, spring=None, ribs=True):
     """Shallow ribbed vault. A stair along one wall keeps a flat strip of its own, parted off by an arch."""
     g = room.poly; z = room.z; H = room.h; sp = spring or H-.62; rise = H-sp-.03; mat = mat or q['field']; gab = (); hole = None; free = None
@@ -258,7 +272,7 @@ def vault(m, room, q, mat=None, spring=None, ribs=True):
                     e = R_[(j+1) % n]-R_[j]; e /= np.hypot(*e); o = np.array([-e[1], e[0]]); den = 1-w @ o
                     if den > 1e-6: far = min(far, ((c-R_[j]) @ o)/den)
                 if far > .5: t = far*(1-np.cos(np.linspace(0, 1, 6)*math.pi/2)); lines.append(np.column_stack((c+w*t[:, None], z+sp+sec(t)))); room.info.setdefault('springs', []).append((c, w))
-        for P in lines: path(m, 'trim', P, .19, .10, v, np.linspace(.7, 1, len(P)))
+        for P in lines: rib(m, P, .22, .12, v, np.linspace(.7, 1, len(P)))
         for i in range(n):
             if i in gables or (i-1) % n in gables: continue
             a, b, c = R_[i-1], R_[i], R_[(i+1) % n]; e, f = (a-b)/np.hypot(*(a-b)), (c-b)/np.hypot(*(c-b)); w = e+f; w = w/max(np.hypot(*w), 1e-6); room.info.setdefault('springs', []).append((b, w))

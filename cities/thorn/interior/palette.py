@@ -31,6 +31,9 @@ SKINS = dict(
 CUTOUT = set()
 # One sheet serves several uses by its shade in vertex colour: name -> (sheet, tint, UV scale).
 ALIAS = dict(deck=('boards', (1., 1., 1.), 1.), ochre=('lime', (.72, .52, .31), 1.), clay=('lime', (.52, .29, .18), .75), thatch=('reeds', (.82, .80, .74), 1.), paving=('dressed', (.86, .84, .80), 1.))
+# The timber sheets are near neutral, and a vertex colour gives each wood its own colour: one sheet, many woods. (beams, boards on walls, boards walked on)
+NEUTRAL = (1., 1.75, 2.9); HONEY = tuple(1/v for v in NEUTRAL); OAK, GREY, TAR, RED, PALE, SCRUB = (.80, .52, .36), (.78, .76, .76), (.36, .24, .17), (.72, .34, .20), (1., .80, .62), (.95, .82, .72)
+WOODS = [(HONEY, HONEY, HONEY), (TAR, OAK, SCRUB), (GREY, GREY, SCRUB), (TAR, RED, OAK), (PALE, HONEY, PALE)]
 WALLWOOD = .88               # boards on walls, doors and furniture are darker than boards walked on
 
 SOURCE = dict(lime='grey_plaster_03 yellow_plaster_02', block='grey_plaster_03 beige_wall_002',
@@ -198,10 +201,11 @@ def grain(q, turn, lift=1.):
     c, h, s = q; low = gaussian_filter(c.mean(-1), 70, mode='wrap'); c = c*(c.mean()/low)[..., None]**.65*np.array((1.22, 1.12, 1.02)); c = c.mean((0, 1))*(c/c.mean((0, 1)))**.78          # big patches flattened, so no mark repeats
     if turn: c, h, s = c.transpose(1, 0, 2)[::-1], h.T[::-1], s.T[::-1]
     return c, slopes(h, lift, 2.), s
+def pale(q): return (np.clip(q[0]*np.array((1., 1.75, 2.9)), 0, 1), *q[1:])
 def boards():
     """Eight boards side by side, each from its own place in the log, grain up the sheet."""
-    wood, look = timber(); return grain(wood.timber(look, N, 2., {f'board{i}': .25 for i in range(8)})[:3], True)
-def beam(): wood, look = timber(); c, h, s = wood.log(look, N, 2.); return grain((np.clip(c/255, .004, 1)**2.2, h, s), False, .0016)
+    wood, look = timber(); return pale(grain(wood.timber(look, N, 2., {f'board{i}': .25 for i in range(8)})[:3], True))
+def beam(): wood, look = timber(); c, h, s = wood.log(look, N, 2.); return pale(grain((np.clip(c/255, .004, 1)**2.2, h, s), False, .0016))
 def weave(): c, n, r, ao = photo('bamboo_wall_02'); return recolour(c, (.40, .26, .115), .5, 1.1, 300)*(.6+.4*ao)[..., None]*(1+.18*noise(61, 4, 5))[..., None], tan(n)*1.1, .3-.15*r
 def reeds(): c, n, r, ao = photo('bamboo_wall'); return recolour(c, (.34, .225, .10), .5, 1.05, 300)*(.55+.45*ao)[..., None], tan(n)*1.1, .3-.15*r
 def thatch(): c, n, r, ao = photo('thatch_roof_angled'); return recolour(c, (.27, .18, .075), .2, 1.0, 200)*(.5+.5*ao)[..., None], tan(n)*1.1, .12
@@ -392,7 +396,7 @@ def build(names=None, force=False):
     with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
     shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+inspect.getsource(pale)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
     from multiprocessing import Pool
     with Pool(3) as p: p.map(_one, todo)

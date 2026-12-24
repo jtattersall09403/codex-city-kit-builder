@@ -14,7 +14,7 @@
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.5}, "why": "their good clothes", "pose": [-3.231, 2.745, 0.0, 1.5708], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-10", "along": 0.05}, "why": "filled from the canal each morning", "pose": [3.23, 0.406, 0.0, 4.6569], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0-10", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [3.256, -2.176, 1.25, 4.6569], "form": "thorn:FurnitureDresWallShelf"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "small things in daily use"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "small things in daily use. Here: a garland half tied, a cup of tea gone cold and a letter"},
   {"id": "kept-c", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.08}, "why": "clothes for the other season", "pose": [-3.342, 1.421, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "kept-d", "piece": "wide jar", "role": "store", "put": {"at": "kept-c", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-3.342, 1.945, 0.0, 1.5708], "form": "ware:StoreJar"},
   {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-10", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [3.33, -2.18, 1.277, 4.6569], "form": "thorn:FurnitureThornSmallHanging"},
@@ -22,8 +22,8 @@
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "water for the night", "pose": [0.223, -0.659, 0.0, 2.4871], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-0.228, -0.313, 0.0, 2.4871], "form": "ware:StoreJar"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.068, -0.109, 2.163, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-d", "pose": [3.245, -3.435, 1.046, 4.6569], "form": "thorn:FurnitureDresPegs"},
-  {"piece": "dres wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "e", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "id": "sign-y", "pose": [3.304, 0.351, 1.55, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
-  {"id": "goods-e", "role": "goods", "put": {"on": "sign-y"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "what is wanted at night"}
+  {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.55}, "id": "sign-b", "pose": [3.245, -3.435, 1.046, 4.6569], "form": "thorn:FurnitureDresPegs"},
+  {"piece": "dres wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "e", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "id": "sign-c", "pose": [3.304, 0.351, 1.55, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
+  {"id": "goods-e", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "what is wanted at night. Here: a wreath to order, a clay hand and a jug of water"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

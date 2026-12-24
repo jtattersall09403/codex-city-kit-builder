@@ -95,6 +95,8 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **Whose room it is shows in the words of `why`.** The code reads the `why` of each goods row and lays the things it speaks of first, in sight along the top, with fewer of the general kind beside them. "Two knives, a boot and an apple by the lamp" puts those there; "what is left of the week" puts only the general kind. So a room's story is told in plain things: write three or four on each row, others on the next row, and let no two rooms tell the same. `kits/core/furnish/words.json` lists the words: `held` are laid, `none` have no loose piece, and the check says which rows speak of one. Where such a thing makes the room (a carter's collars, a weaver's yarn), make it as a fixed thing: hung, stacked or tied, with `made` and `fixed`.
 
+**Two faults that leave a room bare and pass every check.** A table whose stools are drawn up is used from its stools: count it as seated, or your own search refuses whatever comes after it because "nobody can stand at the table". Thorn's palace went from 195 things to 282 when this was put right. And a lamp that comes as furniture must give light in your pictures, or you will judge a lit room as dark.
+
 **What the code adds, so that you never write it.** Before each who has a seat at a table, a dish and a cup, and food in the middle they share. By each bed, a basket or a box of the sleeper's, a light and a small thing of theirs. Pieces of one word in more than one shape, so that two jars side by side differ, and no two of the same goods side by side on a top.
 
 **What you write, and the check sends the room back without.** Each line of the check says where.

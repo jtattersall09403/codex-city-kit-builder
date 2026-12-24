@@ -7,6 +7,7 @@ A room keeps spots for its furniture (rooms/<cell>.json, `reserves`). ROLE says 
 at its bench, households.py who the people are and what of theirs is seen. Nothing here gives a position: each row says what it stands by, in
 order of preference, and `settle` takes the first that fits the drawn room and leaves every way open.
 """
+import told
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
 import hashlib, inspect, json, sys, time
@@ -251,8 +252,13 @@ class Fit:
 
     def open(self, body, z, skip):
         if any(l.intersects(body) for l in self.leaves): return False
+        x0, y0, x1, y1 = body.bounds
         for j, q in self.L.items():
-            if j not in skip and not q.flat and any(min(h, z+1.8)-max(l, z+.1) > .02 and p.intersects(body) for l, h, p in q.layers): return False
+            if j in skip or q.flat: continue
+            if not hasattr(q, 'reach_'): B = np.array([p.bounds for _, _, p in q.layers]); q.reach_ = (*B[:, :2].min(0).tolist(), *B[:, 2:].max(0).tolist())
+            b = q.reach_
+            if b[0] > x1 or b[2] < x0 or b[1] > y1 or b[3] < y0: continue
+            if any(min(h, z+1.8)-max(l, z+.1) > .02 and p.intersects(body) for l, h, p in q.layers): return False
         xs = C.cells(body.buffer(-.02), .1); return not self.w.inside(np.array([[x, y, z+h] for x, y in xs for h in (.1, .4, .7, 1., 1.3, 1.6, 1.78)])).any()
 
     def tries(self, row):
@@ -513,16 +519,21 @@ def key(k):
     return hashlib.sha1(src+(WORK/k/'room.plan.json' if (WORK/k/'room.plan.json').exists() else ROOMS/f'{k}.json').read_bytes()+(ROOMS/f'solids/{k}.json').read_bytes()).hexdigest()
 
 
+def text(f):
+    """furnish.json as it is written: one thing a line."""
+    head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; return '{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'
+
+
 def job(a):
     k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; fit = WORK/k/'room.fit.json'; h = key(k)
     if not fresh and path.exists() and fit.exists() and done.exists() and done.read_text().split('\n')[0] == h:          # the export has just written the room as planned: give it back as furnished
         (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
     p = Plan(rec).lay(); rec, f, faults, room, out = settle(rec, p, C.read_solids(ROOMS/f'solids/{k}.json'), np.load(sh) if sh.exists() else None)
-    text = json.dumps(rec, separators=(',', ':'))+'\n'; (ROOMS/f'{k}.json').write_text(text); (WORK/k).mkdir(parents=True, exist_ok=True); fit.write_text(text); (WORK/k/'room.json').write_text(json.dumps(rec, indent=1))
+    plain = json.dumps(rec, separators=(',', ':'))+'\n'; (ROOMS/f'{k}.json').write_text(plain); (WORK/k).mkdir(parents=True, exist_ok=True); fit.write_text(plain); (WORK/k/'room.json').write_text(json.dumps(rec, indent=1))
     if p.wants: f['wants'] = sorted(set(p.wants))
-    head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.parent.mkdir(exist_ok=True)
-    text = '{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'
-    path.write_text(text); (WORK/k/'furnish.json').write_text(text); (WORK/k/'Review').mkdir(parents=True, exist_ok=True); C.plan(room, rec, WORK/k/"Review/plan.png", 110)
+    path.parent.mkdir(exist_ok=True)
+    told.tell(k, f['things']); page = text(f)
+    path.write_text(page); (WORK/k/'furnish.json').write_text(page); (WORK/k/'Review').mkdir(parents=True, exist_ok=True); C.plan(room, rec, WORK/k/"Review/plan.png", 110)
     lost = [i for i in out if next(e for e in p.rows if e['row']['id'] == i)['row'].get('must')]
     (WORK/k/'moved.json').write_text(json.dumps(p.moved))          # what was moved because it shut somebody out, and from what
     res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res)); return k, *res, time.time()-t
@@ -534,8 +545,8 @@ def keep(k):
     path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
     Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
     if not faults:
-        head = {a: b for a, b in f.items() if a not in ('things', 'left_free')}; path.write_text('{'+json.dumps(head)[1:-1]+',\n "things": [\n'+',\n'.join('  '+json.dumps(r) for r in f['things'])+'\n ],\n "left_free": '+json.dumps(f['left_free'])+'}\n'); (WORK/k/'furnish.json').write_text(path.read_text())
-        text = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(text); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))
+        path.write_text(text(f)); (WORK/k/'furnish.json').write_text(path.read_text())
+        plain = json.dumps(rec, separators=(',', ':'))+'\n'; (WORK/k/'room.fit.json').write_text(plain); (WORK/k/'furnish.key').write_text(key(k)+'\n'+json.dumps([len(room.things), [], {}, []]))
     return k, faults
 
 

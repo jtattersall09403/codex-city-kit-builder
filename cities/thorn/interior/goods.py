@@ -12,7 +12,8 @@ its middle and its things nearly touch, nothing is squared up.
 
 A group is written as text: 'A B' stand together, 'A*3' is a stack, 'A>B' is B lying on A, 'A+3' is three of them side by side.
 """
-import hashlib, json, math, random, sys, time
+import told
+import hashlib, json, math, random, re, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -126,7 +127,12 @@ FLOOR_OF = {'HideStore': ['CrocodilePelt*4', 'Bucket02a Bucket01', 'Leather01*5 
             'GuildGranary': ['BasketClosed01+3', 'Basket05 Basket04', 'BasketClosed01+2 Bucket01', 'Wheat+3'], 'Riana': ['ALPAClutterScrollsChest01', 'BasketClosed01 Basket04', 'ALPAClutterPottery04 ALPAClutterPottery03']}
 FLOOR_OF['Riana.1'] = FLOOR_OF['Riana']
 BEDSIDE = dict(sax=['ALPAClutterPottery02', 'GlazedCup01', 'DollTurtle', 'SaxhleelBoneFlute', 'ALPAClutterPottery05'], dun=['GlazedCup01', 'GlazedJugSmall01', 'GlazedGoblet01', 'BOOK'], imp=['BasicTankard01', 'Flagon', 'BasicTankard01 BasicWoodenBowl01', 'BOOK'])
-FULL = dict(few=.13, some=.26, full=.44)          # how much of a top is covered when enough has been laid
+FULL = dict(few=.22, some=.34, full=.46)          # how much of a top is covered when enough has been laid
+
+
+# What our pictures show for a word of told.py: the loose piece nearest to it. The game's own things are laid by skyrim-argonia.
+HELD = told.words()[0]; TRAYS = ['BasicPlate01', 'BasicWoodenPlate01', 'GlazedPlate01', 'SilverPlate01', 'BasicWoodenBowl01']
+SHOW = dict(shell='Shell01', feather='HawkFeathers', flute='SaxhleelBoneFlute', whistle='SaxhleelBoneFlute', doll='DollTurtle', toy='DollTurtle', drum='Drum', knife='BasicKnife01', dagger='SaxhleelDagger', candle='GlazedCandles01', lamp='Lantern01', lantern='Lantern01', coin='Gold001+3', money='Gold001+4', letter='PaperRoll', list='PaperRoll', map='ALPAClutterScrolls02', chart='ALPAClutterScrolls04', deed='PaperRoll', contract='PaperRoll', receipt='PaperRoll', invoice='PaperRoll', manifest='ALPAClutterScrolls05', petition='PaperRoll', deposition='PaperRoll', report='PaperRoll', permit='PaperRoll+2', certificate='PaperRoll', paper='PaperRoll', drawing='PaperRoll', scroll='ALPAClutterScrolls01', folio='RuinedBook02', ledger='Book0ArgonianAccountBook1', register='Book0ArgonianAccountBook3', tally='Book0ArgonianAccountBook3', quill='Quill01', inkwell='Inkwell01 Quill01', ink='Inkwell01', shirt='RuinsLinenPile01', linen='RuinsLinenPile01*2', robe='RuinsLinenPile01', rag='BloodyRags01', bandage='RuinsLinenPile01', coat='RuinsLinenPile01', pillow='RuinsLinenPile01', leather='Leather01', strap='LeatherStrips', thong='LeatherStrips', twine='LeatherStrips', cord='LeatherStrips', pelt='CrocodilePelt', hide='HorseHide', hammer='BlacksmithHammer01', mallet='BlacksmithHammer01', saw='Saw01', tong='BlacksmithTongs01', bucket='Bucket01', pail='Bucket02a', basket='ALPAClutterBasket02', ladle='WoodenLadle01', spoon='WoodenLadle01', scoop='WoodenLadle01', kettle='Kettle01', tankard='BasicTankard01', beer='BasicTankard01', ale='BasicTankard01', flask='Flagon', bottle='FoodWineBottle02', wine='FoodWineAlto', goblet='GlazedGoblet01', silver='SilverGoblet01', ewer='SilverJug01', gem='GemGarnet', amber='AmberBee', lockpick='Lockpick', axe='SaxhleelWarAxe', ingot='IngotIron', charcoal='Charcoal', skull='BoneMeal', tooth='SkeeverTail', bread='FoodBread01A', loaf='FoodBread01B', crust='FoodBread01A', bun='FoodSweetroll', cake='FoodSweetroll', pie='FoodSweetroll', cheese='FoodCheeseWedge01', apple='FoodApple', fruit='FoodApple02', cabbage='FoodCabbage', potato='FoodPotato+3', tomato='FoodTomato+2', carrot='FoodCarrot+2', leek='FoodLeek+2', garlic='Garlic+2', fish='CritterPondFish02Ingredient', crab='MudcrabChitin', fowl='FoodChicken', meat='FoodBeefCooked', egg='BirdEgg01+2', honey='BeeHoneyComb', mushroom='Mushroom03+2', herb='Lavender', flower='Lavender', leaf='ElvesEar', garland='FrostMirriam', wreath='FrostMirriam', wheat='Wheat', grain='Wheat', salt='SaltPile', soup='MarshmerrowSoup', stew='SaltriceNoodles', crock='ALPAClutterPottery05', gourd='XanmeerClutterPot02', saucer='BasicPlate02', dish='BasicPlate02', platter='BasicWoodenPlate01', beaker='GlazedCup01', bark='Taproot', root='Taproot', hinge='IngotIron', clothes='ClothesIron')
 
 
 class Lot:
@@ -154,11 +160,19 @@ class Lot:
     def book(self):
         b = next((b for b in self.books if b not in self.read), None); self.read += [b] if b else []; return b
 
+    def spoken(self, g):
+        """The things a row's words speak of, as our pictures can show them; skyrim-argonia lays its own from the same words."""
+        w = self.ware; own = dict(cup=w['cup'], mug=w['cup'], bowl=w['bowl'], plate=w['plate'], jug='Flagon', pitcher='Flagon', pot='CastIronPotSmall01', jar='ALPAClutterPottery02', book='BOOK', novel='BOOK', volume='BOOK', primer='BOOK', hymnbook='BOOK', journal='BOOK'); out = []
+        for part in re.split(', | and ', told.said(g['why'])):
+            e = [x for n in told.names(part, HELD) for x in [own.get(n) or SHOW.get(n)] if x]
+            if e: out.append(e[0] if len(e) == 1 or 'BOOK' in e[0] or e[0] not in TRAYS+[w['plate'], w['bowl']] else f'{e[0]}>{e[1]}' if 'BOOK' not in e[1] else e[0])
+        return out
+
     def setting(self, food=True): w = self.ware; return f"{w['plate']}>{self.turn('dish', DISH[self.eat])[0]} {w['cup']}" if food else f"{w['plate']} {w['cup']}"
 
     def groups(self, g, piece, boards):
         """The groups for one row of goods, most wanted first."""
-        w = self.ware; kind, why, k = g.get('of') or g['goods'], g['why'], self.k; e = self.eat; n = dict(few=1, some=2, full=4)[g['amount']]*max(1, boards)
+        w = self.ware; kind, why, k = g.get('of') or g['goods'], told.base(g['why']), self.k; e = self.eat; n = dict(few=1, some=2, full=4)[g['amount']]*max(1, boards)
         if kind == 'tools': return BENCH.get(why) or BENCH['the tools of the house']
         if kind == 'arms': return self.turn('arms', ARMS)[0]
         if kind == 'offerings':
@@ -245,11 +259,15 @@ def lay(k):
             p = at-turned(small(e)[0], a); r = SIZE[e]
             rows.append(dict(id=f'loose-{len(rows)+1}', edid=e, record=r['record'], on=on, **({'goods': goods} if goods else {}), pose=[round(float(p[0]), 3), round(float(p[1]), 3), round(float(z-r['from'][2]), 3), round(a % (2*math.pi), 4)], owner=owner))
     def things(text):
+        said_ = text
         if 'BOOK' in text.split() or 'BOOK' in text:
             b = lot.book()
             if not b: return []
             text = text.replace('BOOK', b)
-        return [(q[0] if q[1] > 1 else lot.kin(q[0]), q[1], lot.kin(q[2]) if q[2] else None) for q in read(text) if q[0] in SIZE]
+        got = [(q[0] if q[1] > 1 else lot.kin(q[0]), q[1], lot.kin(q[2]) if q[2] else None) for q in read(text) if q[0] in SIZE]
+        for j, (e, n, over) in enumerate(got):          # one book of a kind in a house: a second ledger is a roll of papers
+            if SIZE[e]['record'] == 'BOOK' and text != e or e.startswith('Book0'): got[j] = ('PaperRoll', n, over) if e in lot.read and 'BOOK' not in said_ else got[j]; lot.read.append(e)
+        return got
     for g in F['things']:
         if g['role'] == 'goods' and 'on' in g['put']: lots.setdefault(g['put']['on'], []).append(g)
     for r in F['things']:          # a table or a shelf nobody wrote goods for has its owner's things on it all the same
@@ -260,8 +278,8 @@ def lay(k):
         full = [t.free.area for t in L]; cover = lambda l: sum(q.area for q in taken[l])/full[l]
         for g in G:
             for again in range(4):          # until enough of it is covered
-                todo = lot.groups(g, PC.get(on), boards); per = max(1, math.ceil(len(todo)/len(L))); most = FULL[g['amount']]*(1. if boards or (g.get('of') or g['goods']) in ('for sale', 'arms') else .8)
-                if again and (g['goods'] == 'offerings' or min(cover(l) for l in range(len(L))) > most): break
+                spoken = lot.spoken(g) if not again else []; todo = spoken+lot.groups(g, PC.get(on), boards)[len(spoken)//2 if spoken else 0:]; per = max(1, math.ceil(len(todo)/len(L))); most = FULL[g['amount']]*(1. if boards or (g.get('of') or g['goods']) in ('for sale', 'arms') else .8)
+                if again and (g['goods'] == 'offerings' and on.startswith('altar') or min(cover(l) for l in range(len(L))) > most): break
                 for j, text in enumerate(todo):
                     order = sorted(range(len(L)), key=lambda l: (cover(l) > most, (l-at) % len(L))) if boards else range(len(L))
                     if again and cover(order[0]) > most: break

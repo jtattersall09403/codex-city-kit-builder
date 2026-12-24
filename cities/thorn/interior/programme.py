@@ -262,6 +262,12 @@ def look(c, r):
     return q
 
 
+QUAY = dict(DockTavern=1, MothBond=1, SaltriceQueen=1, HideStore=2, MerchantHall=3, ThornPalace=3, Vicecanons=3, TearFactors=3, OldKeep=1, Nine=3, WestForge=1)
+def woods(building):
+    """Which woods a house is built of (palette.WOODS): grey over the water, dark in the halls, the rest in turn."""
+    return QUAY[building] if building in QUAY else 2 if 'Stilt' in building else sum(map(ord, building)) % 5
+
+
 def finish(c):
     Q = house(c)
     try: _finish(c, Q)

@@ -40,6 +40,9 @@ def fabric(c):
         n0 = len(c.solids); look = programme.look(c, r); r.look = look; name = r.id.replace('.', '_'); q = dict(shells.STYLE[r.style], **look)
         ce, top = shells.ceiling(r, look); spring = top
         if r.info.get('round'): top = r.info['round']['spring']
+        if top < r.h-.1:          # a window whose head would run into the vault stands lower inside, its sloping reveal taking up the difference
+            for h in (h for w_ in r.holes for h in w_ if h.kind == 'window' and h.h0 < top < h.h0+h.t+.26 and h.h0+h.t < r.h+.3):
+                d = h.h0+h.t+.26-top; down = min(d, max(0., h.h0-.95), .45); h.h0 -= down; h.t = max(.7, h.t-(d-down))
         w = shells.walls(r, top, look)
         if top < r.h-.02 and not r.info.get('round') and not r.info.get('dome'):
             for i in range(r.n): shells.zone(w, r.face(i), top, r.h, q['field'], [shells.opening_line(q['arch'], h) for h in r.holes[i]], 0., col=lambda s, y: np.full((len(s), 3), .8)*np.array(q.get('tint', (1, 1, 1.))), base=r.z % 4, corner=0)
@@ -95,11 +98,12 @@ def doors(c, r, o):
             c.doors.append(dict(slot=h.ref, room=r.id, at=at.round(3).tolist(), yaw=yaw, arrival=[*(np.append(a, r.z)-o).round(3).tolist(), yaw], width=w, height=t))
 
 
-def merge_sheets(m):
+def merge_sheets(m, wood=0):
     """Uses that share a sheet: palette.ALIAS."""
     if getattr(m, 'merged_sheets', False): return m
+    if 'beam' in m.parts: m.parts['beam'] = [(P, UV, np.clip(C, 0, 1)*np.array(palette.WOODS[wood][0]), Nn) for P, UV, C, Nn in m.parts['beam']]
     for k in [k for k in m.parts if k in palette.ALIAS or k == 'boards']:
-        mat, tint, f = palette.ALIAS.get(k, ('boards', (palette.WALLWOOD,)*3, 1.)); L = [(P, UV*f, np.clip(C*np.array(tint), 0, 1), Nn) for P, UV, C, Nn in m.parts.pop(k)]
+        mat, tint, f = palette.ALIAS.get(k, ('boards', (palette.WALLWOOD,)*3, 1.)); tint = np.array(tint)*(palette.WOODS[wood][1] if k == 'boards' else palette.WOODS[wood][2] if k == 'deck' else 1.); L = [(P, UV*f, np.clip(C*np.array(tint), 0, 1), Nn) for P, UV, C, Nn in m.parts.pop(k)]
         m.parts.setdefault('\0'+mat, []).extend(L)
     for k in [k for k in m.parts if k[0] == '\0']: m.parts.setdefault(k[1:], []).extend(m.parts.pop(k))
     m.merged_sheets = True; return m
@@ -147,7 +151,12 @@ def crowd(c):
 
 
 def make(c):
-    fabric(c); programme.finish(c); reach(c); c.pieces = {k: merge_sheets(m) for k, m in c.pieces.items()}; return c
+    fabric(c); programme.finish(c); reach(c); w = programme.woods(c.rooms[0].building); new = {}
+    for k, m in c.pieces.items(): new[k] = f'{k}_w{w}' if w and {'beam', 'boards', 'deck'} & set(m.parts) and not k.startswith('Door') else k          # a house's own woods; its door is the street door's pair and keeps its colour
+    c.pieces = {new[k]: merge_sheets(m, w if new[k] != k else 0) for k, m in c.pieces.items()}
+    for L, a in ((c.refs, 'piece'), (c.reserves, 'fitting'), (c.fires, 'fixture')):
+        for q in L: q[a] = new.get(q.get(a), q.get(a)) if a in q else q.get(a)
+    return c
 
 
 def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', furnished=False):
@@ -156,6 +165,13 @@ def picture(c, out, grey=False, views=None, size=(1500, 844), spp=20, tag='', fu
     for k in used: s.piece(k, c.pieces[k].merged())
     for q in c.refs: s.place(q['piece'], q['at'], q['yaw'], q['scale'])
     if furnished: import dressed; s.piece('furniture', dressed.mesh(c.id).merged()); s.place('furniture', (0, 0, 0), 0., 1.)
+    if furnished:
+        TABLE = json.loads((Path(__file__).resolve().parents[3]/'kits/core/furnish/table.json').read_text())['pieces']          # a lamp that comes with the furniture burns too: the shell leaves two lights a spot for them
+        import furniture
+        for q in json.loads((Path(__file__).resolve().parents[1]/f'rooms/furnish/{c.id}.json').read_text())['things']:
+            if q['role'] != 'light' or 'pose' not in q or 'piece' not in q: continue
+            x, y, z, _ = q['pose']; lo, hi = furniture.build(q['piece']).bounds() if q['piece'] in furniture.PIECES else (np.zeros(3), np.array([0, 0, TABLE.get(q['piece'], {}).get('size', (0, 0, .3))[2]-.1])); hung = furniture.PIECES.get(q['piece'], {}).get('kind') == 'hung'
+            s.lamp([x, y, z+(lo[2]-.08 if hung else hi[2]+.10)], (1., .813, .405), 24*3.6*(1.6 if hung else 1.), .07)
     for l in c.lights: s.lamp(l['at'], l['colour'], l['watts']*(3.6 if l['kind'] != 'day' else 3.2), l.get('radius', .12))
     for r in c.rooms:            # the even light a game cell has everywhere: shadowless, weak
         x0, y0, x1, y1 = r.poly.bounds; nx, ny = max(1, round((x1-x0)/4.5)), max(1, round((y1-y0)/4.5)); P = [(x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)]; P = [p for p in P if r.poly.buffer(-.5).contains(Point(p))] or [r.poly.representative_point().coords[0]]

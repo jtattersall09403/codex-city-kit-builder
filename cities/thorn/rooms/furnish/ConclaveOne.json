@@ -9,7 +9,7 @@
   {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the enchanter", "amount": "full", "why": "in daily use", "serves": ["enchanter"]},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "scrolls that are not for sale", "pose": [3.353, -1.978, 0.0, 2.6829], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.9}, "why": "nothing is touched with dirty hands", "pose": [4.106, -2.678, 0.0, 2.4518], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the enchanter", "amount": "some", "why": "the enchanter reads with one hand on the page", "serves": ["enchanter"]},
+  {"id": "goods-c", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the enchanter", "amount": "some", "why": "the enchanter reads with one hand on the page. Here: cold tea beside a warm jar, a burnt glove and a list with things struck out", "serves": ["enchanter"]},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.05}, "why": "salts, kept dry", "pose": [-6.345, 0.23, 0.0, 1.3734], "form": "ware:OilJar"},
   {"id": "mat-a", "piece": "hall rug", "role": "dressing", "put": {"middle": ["zone:0.0", "light-1"], "faces": "s"}, "why": "warm underfoot", "pose": [-2.127, 1.244, 0.0, 0.0], "form": "thorn:FurnitureHallRug"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-11", "along": 0.05}, "why": "water for the night", "pose": [5.612, 0.594, 0.0, 5.093], "form": "ware:OilJar"},
@@ -18,7 +18,7 @@
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-11", "along": 0.9}, "why": "their good clothes", "pose": [6.13, -0.713, 0.0, 5.093], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-10", "along": 0.05}, "why": "filled from the canal each morning", "pose": [6.417, -1.505, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"piece": "hall round table", "role": "table", "user": "the enchanter", "why": "moved nearer the light on dark days", "put": {"middle": ["zone:0.0", "chest-1", "light-2"], "faces": "s"}, "id": "mid-a", "pose": [0.112, -0.228, 0.0, 0.0], "form": "thorn:FurnitureHallRoundTable"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "mid-a"}, "goods": "kitchen", "owner": "the enchanter", "amount": "some", "why": "cups left from last night"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "mid-a"}, "goods": "kitchen", "owner": "the enchanter", "amount": "some", "why": "cups left from last night. Here: a cracked soul gem, a scroll that hums and a cabbage"},
   {"piece": "hall chair", "role": "seat", "user": "the enchanter", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "back"}, "id": "seat-c", "pose": [0.112, 0.66, 0.0, 0.0], "form": "thorn:FurnitureHallChair"},
   {"piece": "hall chair", "role": "seat", "user": "the enchanter", "why": "pulled up to the table", "put": {"at": "mid-a", "side": "right"}, "id": "seat-e", "pose": [1.0, -0.228, 0.0, 4.7124], "form": "thorn:FurnitureHallChair"}
  ],

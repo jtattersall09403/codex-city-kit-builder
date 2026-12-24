@@ -63,6 +63,16 @@ class ThornInterior(unittest.TestCase):
     def test_every_loose_thing_lies_on_something(self):
         with Pool(4) as p: self.assertEqual([r for r in p.map(loose, sorted(ROOMS)) if r[1]], [])
 
+    def test_every_table_tells_of_its_own_household(self):
+        sys.path[:0] = [str(S/'interior')]; import told
+        held, none = told.words(); say = [x for o in told.OWN.values() for x in o.split('|')]+sum(told.DECK.values(), [])
+        self.assertEqual([x for x in say if not told.names(x, held) or told.names(x, none)], [])          # each names a thing that will be laid
+        seen = {}
+        for k in ROOMS:
+            for r in json.loads((S/f'rooms/furnish/{k}.json').read_text())['things']:
+                if told.said(r.get('why') or ''): seen.setdefault(told.said(r['why']), []).append(k)
+        self.assertGreater(len(seen), 600); self.assertEqual({w: k for w, k in seen.items() if len(k) > 1}, {})          # and no two rooms tell the same
+
     def test_own_furniture_is_in_budget_and_measured_as_it_is(self):
         sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furniture
         from furnish import check

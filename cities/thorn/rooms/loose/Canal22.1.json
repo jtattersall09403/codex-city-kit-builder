@@ -1,8 +1,8 @@
 {"room": "Canal22.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "GlazedPlate01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-1.594, -0.522, 0.84, 1.4557], "owner": "the widow over the recess"},
-  {"id": "loose-2", "edid": "FoodPotatoesBaked", "record": "ALCH", "on": "table-a", "goods": "goods-a", "pose": [-1.597, -0.533, 0.856, 1.447], "owner": "the widow over the recess"},
-  {"id": "loose-3", "edid": "BasicTankard01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-1.583, -0.212, 0.84, 4.2193], "owner": "the widow over the recess"},
-  {"id": "loose-4", "edid": "TeeLel", "record": "ALCH", "on": "table-a", "goods": "goods-a", "pose": [-1.356, -0.117, 0.84, 2.1159], "owner": "the widow over the recess"},
-  {"id": "loose-5", "edid": "GlazedCandles01", "record": "MISC", "on": "bed-a", "pose": [0.382, 0.45, 0.0, 4.3744], "owner": "the widow over the recess"}
+  {"id": "loose-1", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-1.593, -0.522, 0.84, 0.0315], "owner": "the widow over the recess"},
+  {"id": "loose-2", "edid": "WoodenLadle01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-1.37, -0.326, 0.883, 1.5327], "owner": "the widow over the recess"},
+  {"id": "loose-3", "edid": "RuinedBook", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-1.53, -0.206, 0.869, 3.1306], "owner": "the widow over the recess"},
+  {"id": "loose-4", "edid": "TeeLel", "record": "ALCH", "on": "table-a", "goods": "goods-a", "pose": [-1.252, -0.072, 0.84, 2.9442], "owner": "the widow over the recess"},
+  {"id": "loose-5", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [0.354, 0.457, 0.0, 4.3744], "owner": "the widow over the recess"}
  ]}

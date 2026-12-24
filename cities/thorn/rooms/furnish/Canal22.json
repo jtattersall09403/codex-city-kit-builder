@@ -4,7 +4,7 @@
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.049, 0.682, 0.0, 6.0245], "form": "ware:SplitLogs"},
   {"id": "kept-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.1}, "why": "the clerk is never seen unwashed", "pose": [0.345, -0.212, 0.0, 3.1416], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-a", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0-6", "along": 0.5, "height": 1.4}, "why": "the one shelf of the room", "pose": [-0.989, 1.427, 1.25, 6.0245], "form": "thorn:FurnitureDresWallShelf"},
-  {"id": "goods-a", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the hearing clerk", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
+  {"id": "goods-a", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the hearing clerk", "amount": "some", "why": "small things in daily use. Here: one cup, a candle stub and a knife", "serves": ["homes"]},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.08}, "why": "clothes for the other season", "pose": [1.83, 0.174, 0.0, 4.3742], "form": "ware:OpenCrate"}
  ],
  "left_free": []}
