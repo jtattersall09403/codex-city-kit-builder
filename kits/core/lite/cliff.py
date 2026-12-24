@@ -1,0 +1,316 @@
+"""Cliffs, banks and outcrops that join: one sculptor, and a country's character to give it.
+
+    C = cliff.Country('mesa', beds=(.6, 1.6), joints=(1.4, 3.4), ...)     # how this country's rock breaks
+    m = cliff.run(C, seed, 10, 5)                    # a face 10 m long and 5 m high, along +x, looking toward -y
+    m = cliff.run(C, seed, 0, 5, turn=60)            # an outer corner of 60 degrees; -60 is an inner one
+    m = cliff.run(C, seed, 8, 5, fall=(0, 7))        # its right end dies into a slope
+    m = cliff.stand(C, seed, (3, 2.2), 4)            # a rock that stands alone: an outcrop, a boulder, a stack
+
+`rock.carve` makes a lump. This makes a face. The surface is drawn as one sheet of points, each moved out by what the rock does there:
+beds of the country's own thickness, each proud or set back; joints that part it into blocks; flutes where rain cuts clay; a foot, a
+notch, a hollow; then wear. A thinner takes away what does not show. A tenth of a second to a second each, no bake.
+
+Joining. The beds belong to the country and not to the piece, so they run on from piece to piece. Within `BLEND` metres of an end every
+piece turns into the country's one end outline (`outline`), and past the end a lap 0.5 m long turns into the hill, so that two pieces set
+end to end show no gap at any turn up to 20 degrees. The end line of a piece is `m.ends`: (x, y, heading) of each end.
+x runs along the face, -y is out, z = 0 is the ground line; the piece goes `m.seat` metres below it.
+`m.far` is the far model, `m.hulls` the solids to collide with. Materials: the country's own sheet, and `cover` where turf lies.
+"""
+from dataclasses import dataclass, field
+from math import cos, pi, radians, sin
+import numpy as np
+from .mesh import Mesh
+from .rock import _noise
+
+BLEND, LAP = 1.3, .5
+TILE = (3.2, 10 / 3)                                # metres across and up the sheet; a run's length holds a whole number, so its picture meets the next
+
+
+@dataclass(frozen=True)
+class Country:
+    mat: str
+    seed: int = 1
+    beds: tuple = (.6, 1.6)                         # thinnest and thickest bed, metres
+    proud: float = .20                              # how far beds stand out or back
+    joints: tuple = (1.4, 3.4)                      # metres between joints
+    setback: float = .35                            # how far whole columns between joints stand out or back
+    block: float = .12                              # how far single blocks do
+    stagger: float = .3                             # 0: joints run through every bed; 1: each bed has its own
+    tilt: float = .05                               # lean of each block's own face
+    crack: tuple = (.07, .22)                       # width and depth of an open joint
+    seam: tuple = (.05, .07)                        # the same between beds
+    wear: float = .05                               # rounding, metres
+    rough: tuple = (.05, 1.1)                       # lumps: height and wave
+    warp: float = .12                               # how far beds and joints wander
+    slant: float = .5                               # how far joints stray from upright, metres
+    chip: float = .22                               # how much is broken off the corners of blocks
+    sway: float = .45                               # slow swell of the whole face: buttresses and bays
+    lean: float = .06                               # the face lies back this much a metre of height
+    foot: tuple = (.5, .8)                          # it flares out this far at the ground, dying over this height
+    notch: tuple = ()                               # (z, half height, depth) of an undercut
+    flute: float = 0.                               # depth of rain gullies in place of blocks
+    dip: float = 0.                                 # beds rise this much a metre along the face
+    hard: tuple = ()                                # (z, thickness, out): beds every piece has
+    top: float = .10                                # unevenness of the top edge
+    area: float = 9.                                # triangles a square metre before the limit
+
+
+def layers(C, high=60.):
+    """The country's beds: heights of their joints, and how far each stands out. The same in every piece."""
+    g = np.random.default_rng(C.seed + 900); z = [-6.]
+    while z[-1] < high:
+        z.append(z[-1] + C.beds[0] * (C.beds[1] / C.beds[0]) ** g.random())
+    z = np.array(z); out = g.uniform(-1, 1, len(z)) * C.proud
+    return z, out
+
+
+def base(C, z):
+    d = -C.lean * z + C.foot[0] * np.exp(-np.maximum(z, 0) / max(C.foot[1], .01))
+    for h, half, deep in ([C.notch] if C.notch else []):
+        d = d - deep * np.exp(-((z - h) / half) ** 4)
+    for h, thick, out in C.hard:
+        d = d + out * (np.abs(z - h) < thick / 2)
+    return d
+
+
+def outline(C, z):
+    """How far out the face stands at each height, at the end of every piece of this country."""
+    from scipy.ndimage import gaussian_filter1d
+    q = np.arange(-6, 60, .04); b, out = layers(C); d = base(C, q) + out[np.clip(np.searchsorted(b, q, 'right') - 1, 0, len(out) - 1)]
+    return np.interp(z, q, gaussian_filter1d(d, max(C.wear, .06) / .04))
+
+
+def relief(C, seed, s, z, Q, length, closed=False):
+    """(out, tone, open): metres out from the outline's mean, a tone -1..1 a block, and how near an open joint, at points of the face."""
+    g = np.random.default_rng(seed); b, out = layers(C)
+    zz = z + C.warp * _noise(Q, seed + 1, 3.1, 2) + C.dip * (s - length / 2); ss = s + C.warp * 1.4 * _noise(Q, seed + 2, 2.7, 2) + (0 if closed else C.slant * _noise(Q, seed + 12, 8., 2))
+    k = np.clip(np.searchsorted(b, zz, 'right') - 1, 0, len(b) - 2)
+    n = max(2 if closed else 3, round(length / np.mean(C.joints)) + (0 if closed else 4)); w = g.uniform(*C.joints, n)
+    if closed:
+        j = np.r_[0, np.cumsum(w)] * length / w.sum()
+    else:
+        j = np.r_[0, np.cumsum(w)] - g.uniform(*C.joints) - .5 * max(0, w.sum() - length - 2 * C.joints[1])
+    sh = g.uniform(-.5, .5, len(b)) * C.stagger * np.mean(C.joints); u = ss + sh[k]
+    if closed:
+        u = np.mod(u, length)
+    c = np.clip(np.searchsorted(j, u, 'right') - 1, 0, n - 1); wide = j[c + 1] - j[c]; ls = (u - j[c]) / wide; lz = (zz - b[k]) / (b[k + 1] - b[k])
+    col = g.uniform(-1, 1, n) * C.setback; blk = g.uniform(-1, 1, (len(b), n)); tx, tz = g.uniform(-1, 1, (2, len(b), n)); deep = g.uniform(.25, 1.2, n + 1); deep[g.random(n + 1) < .3] = .1
+    if closed:
+        deep[-1] = deep[0]
+    near = np.minimum(ls, 1 - ls) * wide; edge = deep[np.where(ls < .5, c, c + 1)]
+    if C.flute:                                     # rain: ridges between gullies, deeper as they go down, each gully joined by smaller ones
+        f = (4 * ls * (1 - ls)) ** .7; f2 = np.abs(np.mod(ss * 2.7 / np.mean(C.joints) + .7 * _noise(Q, seed + 6, 1.7, 2), 1) - .5) * 2
+        d = C.flute * ((f - .6) * (.55 + .45 * edge) + .25 * (f2 - .5)); opened = 1 - f; d = d + out[k] + col[c] * .5
+    else:
+        opened = np.exp(-(near / C.crack[0]) ** 1.3) * edge
+        d = out[k] + col[c] + blk[k, c] * C.block + C.tilt * wide * (ls - .5) * tx[k, c] - C.tilt * (b[k + 1] - b[k]) * (lz - .5) * (.6 + tz[k, c]) - C.crack[1] * opened
+    seam = np.exp(-(np.minimum(lz, 1 - lz) * (b[k + 1] - b[k]) / C.seam[0]) ** 1.3) * g.uniform(.2, 1, len(b))[k]; d = d - C.seam[1] * seam
+    if C.chip:                                      # corners break off: more where the noise says so, none elsewhere
+        zn = np.minimum(lz, 1 - lz) * (b[k + 1] - b[k]); d = d - C.chip * ease(.5 + 1.3 * _noise(Q, seed + 13, 1.5, 3)) * (np.exp(-near / .22) + np.exp(-zn / .18))
+    d = d + C.sway * _noise(Q * (1, 1, .45), seed + 14, 7., 2)
+    d = d + C.rough[0] * _noise(Q, seed + 3, C.rough[1], 4, .6)
+    return d, blk[k, c], np.clip(opened + .6 * seam, 0, 1)
+
+
+def ease(t):
+    t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
+
+
+def simplify(V, T, tris):
+    import fast_simplification as fs
+    if len(T) > tris:
+        _, i, k = np.unique(np.round(V, 4), axis=0, return_index=True, return_inverse=True); T = k.ravel()[T]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; v0, t0 = V[i].astype('f4'), T.astype('i4')
+        for agg in (3, 5, 7, 9):                    # the gentlest cut that gets there
+            V, T = fs.simplify(v0, t0, target_count=int(tris), agg=agg)
+            if len(T) < tris * 1.06:
+                break
+    V, T = np.asarray(V, float), np.asarray(T); a = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); T = T[a > 1e-5]
+    used, back = np.unique(T, return_inverse=True); return V[used], back.reshape(-1, 3)
+
+
+def normals(V, T, sharp=.62):
+    """One normal a corner: smooth across faces that lie near its own plane, so that an edge stays an edge."""
+    n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); u = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); by = [[] for _ in V]; N = np.empty((len(T), 3, 3))
+    for i, t in enumerate(T):
+        for v in t:
+            by[v].append(i)
+    for i, t in enumerate(T):
+        for q, v in enumerate(t):
+            k = np.array(by[v]); k = k[u[k] @ u[i] > sharp]; a = n[k].sum(0); N[i, q] = a / max(np.linalg.norm(a), 1e-12)
+    return N, u
+
+
+def grid(rows, cols, closed=False):
+    i = np.arange(rows * cols).reshape(rows, cols)
+    if closed:
+        i = np.concatenate((i, i[:, :1]), 1)
+    a, b, c, d = i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]; return np.concatenate((np.stack((a, b, c), -1).reshape(-1, 3), np.stack((a, c, d), -1).reshape(-1, 3)))
+
+
+def bend(V, length, turn, radius):
+    """From along, out and up to where it stands: straight, or round a corner with a straight piece past each end."""
+    s, d, z = V[..., 0], V[..., 1], V[..., 2]
+    if not turn:
+        return np.stack((s, -d, z), -1)
+    a = radians(turn); r = radius * np.sign(a); t = np.clip(s / length, 0, 1) * a; past = s - np.clip(s, 0, length)     # heading turns left round an outer corner, whose middle lies in the hill
+    cx, cy = r * np.sin(t), r * (1 - np.cos(t)); return np.stack((cx + past * np.cos(t) + d * np.sin(t), cy + past * np.sin(t) - d * np.cos(t), z), -1)
+
+
+def solids(P, back, tol=.22, least=.9, limit=44):
+    """Convex solids over a sheet of points P [rows, cols, 3], each a patch and the same patch moved by `back`; a patch is halved where its solid would stand off the rock."""
+    from scipy.spatial import ConvexHull, QhullError
+    todo = [(0, P.shape[0] - 1, 0, P.shape[1] - 1)]; out = []; B = P + back
+    def solid(q):
+        i, k, j, l = q; a, b = max(1, (k - i) // 6), max(1, (l - j) // 6); r, c = np.unique(np.r_[i:k + 1:a, k]), np.unique(np.r_[j:l + 1:b, l]); X = P[np.ix_(r, c)].reshape(-1, 3)
+        H = ConvexHull(np.concatenate((X, B[np.ix_(r, c)].reshape(-1, 3))), qhull_options='QJ'); inside = -(X @ H.equations[:, :3].T + H.equations[:, 3]).max(1); return H.points[H.vertices], float(np.percentile(inside, 97))
+    scored = [(solid(q), q) for q in todo]
+    while scored:
+        scored.sort(key=lambda v: v[0][1]); (h, off), q = scored.pop(); i, k, j, l = q; tall = np.linalg.norm(P[k, (j + l) // 2] - P[i, (j + l) // 2]); wide = np.linalg.norm(P[(i + k) // 2, l] - P[(i + k) // 2, j])
+        if off < tol or max(tall, wide) < least or len(out) + len(scored) + 2 > limit or (k - i < 2 and l - j < 2):
+            out.append(h); continue
+        m = [(i, (i + k) // 2, j, l), ((i + k) // 2, k, j, l)] if (tall >= wide and k - i > 1) or l - j < 2 else [(i, k, j, (j + l) // 2), (i, k, (j + l) // 2, l)]
+        for e in m:
+            try:
+                scored.append((solid(e), e))
+            except QhullError:
+                pass
+    return out
+
+
+def paint(C, V, T, N, u, info, tint, uvs, cover, at=None):
+    """The mesh from its parts. info: {name: value a vertex}; tint(V, N, info) -> rgb a corner; cover: which faces wear turf."""
+    m = Mesh(); W = V if at is None else at; col = np.clip(tint(V[T], N, {k: v[T] for k, v in info.items()}), .04, 1.)
+    for mat, k in ((C.mat, ~cover), ('cover', cover)):
+        if k.any():
+            m._put(mat, W[T][k], uvs[k] if mat != 'cover' else turf(V[T][k]), col[k] if mat != 'cover' else np.clip(col[k] * 0 + info['light'][T][k][..., None], .2, 1), N[k])
+    return m
+
+
+TURF = (.004, .33)                                  # the rows of the shared sheet that turf has, and how many metres they are
+TURF_M, COVER_M = 1.32, 4.
+
+
+def turf(P):
+    """Turf lies in the shared sheet's top rows: along the edge, and back from it, folded where the rows end."""
+    t = P[..., 1].max() - P[..., 1]; f = np.abs(np.mod(t / TURF_M + 1, 2) - 1); return np.stack((P[..., 0] / COVER_M, 1 - (TURF[0] + (TURF[1] - TURF[0]) * np.clip(f, 0, 1))), -1)
+
+
+def boxed(V, T, u, tile, shift=(0, 0)):
+    """Each face takes the sheet from the side it looks to. V is along, out, up, so beds stay level and joints stay upright."""
+    p = V[T]; a = np.abs(u * (1.15, 1, 1.05)).argmax(1); uv = np.empty((len(T), 3, 2)); U, W = tile
+    for k, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+        q = a == k; uv[q] = np.stack((p[q][..., i] / U, 1 + p[q][..., j] / W), -1) + (np.array(shift) if k == 1 else (.37 * (k + 1), 0 if k == 0 else .21))
+    return uv
+
+
+def shades(V, d, dull):
+    from scipy.ndimage import gaussian_filter
+    return np.clip((d - gaussian_filter(d, dull)) / .16, -1, 1)
+
+
+def _plain(P, N, info):
+    c = .86 + .16 * info['curve'] - .30 * info['open'] + .07 * info['tone']; return np.repeat(c[..., None], 3, -1)
+
+
+def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.4, tris=None, limit=1500, shape=None, tint=None, cover=False, ends=(True, True), solid=.8, h=None, tile=None, most=44):
+    """A length of face. fall: metres over which its left and right end sink away. shape(s, z, d) -> d changes the face (a hollow, a stair).
+    back: how far the top goes in from the edge. cover: does the top wear turf. ends: False leaves an end as the rock makes it."""
+    from scipy.ndimage import gaussian_filter
+    if turn:
+        length = abs(radians(turn)) * radius
+    h = h or max(.07, min(.11, high / 60 + .03)); lap = [LAP if e and not f else 0. for e, f in zip(ends, fall)]; s = np.linspace(-lap[0], length + lap[1], max(9, round((length + sum(lap)) / h) + 1)); g = np.random.default_rng(seed + 5)
+    line = np.stack((s, 0 * s, 0 * s), -1); w = np.ones(len(s))
+    for e, t, f in ((ends[0], s, fall[0]), (ends[1], length - s, fall[1])):
+        if e and not f:
+            w = w * ease(t / BLEND)
+    top = high + w * C.top * _noise(line, seed + 8, 3.3, 3)
+    b = layers(C)[0]
+    for f, t in ((fall[0], s), (fall[1], length - s)):
+        if f:                                       # it goes down in the steps its beds make, and is under the ground at its end
+            want = -.35 + (top + .35) * ease(t / f + .10 * _noise(line, seed + 9, 2., 2) * (t > .3)); step = b[np.clip(np.searchsorted(b, want, 'right') - 1, 0, len(b) - 1)]; q = np.clip((top - want) * 2, 0, 1) * (.55 if not C.flute else .1)
+            top = gaussian_filter(want * (1 - q) + np.maximum(step, want - .8) * q, 2); top = np.minimum(top, high + C.top)
+    nz, nt = max(5, round((high + seat) / h) + 1), max(3, round(back / (h * 1.6)))
+    v = np.linspace(0, 1, nz)[:, None]; Z = -seat + v * (top + seat); S = np.broadcast_to(s, Z.shape); Q = np.stack((S, 0 * S, Z), -1)
+    d, tone, opened = relief(C, seed, S, Z, Q, length); own = d + base(C, Z)
+    for f, t in ((fall[0], s), (fall[1], length - s)):
+        if f:
+            own = own - .9 * (1 - ease(t / (f * .8)))
+    if shape:
+        own = shape(S, Z, own)
+    E = outline(C, Z); k = np.clip(C.wear / h, .3, 6); D = gaussian_filter(own, k, mode='nearest') if shape is None else gaussian_filter(own, min(k, .8), mode='nearest'); D = D * w + E * (1 - w)
+    past = np.maximum(np.maximum(-s, s - length), 0) / LAP; D = D - .45 * past ** 1.4
+    t = np.linspace(0, 1, nt)[1:, None] ** 1.2 * back; lip = D[-1]; turned = C.wear * .7 + .05
+    Zt = top + turned * (1 - np.exp(-t / .25)) * .6 + w * (.5 * C.top * _noise(np.stack(np.broadcast_arrays(s, t, 0 * s), -1), seed + 11, 1.7, 3)) * ease(t / .5) - .55 * ease((t - back * .62) / (back * .38)) - .2 * past; Dt = gaussian_filter(lip, 1.) * (1 - np.exp(-t / .3)) + lip * np.exp(-t / .3) - t
+    V = np.concatenate((np.stack((S, D, Z), -1), np.stack((np.broadcast_to(s, Zt.shape), Dt, Zt), -1))); V[nz - 1, :, 2] -= turned * .4
+    I = dict(curve=np.concatenate((shades(V, D, .28 / h), 0 * Zt)), open=np.concatenate((opened * w, 0 * Zt)), tone=np.concatenate((tone * w, 0 * Zt)), top=np.concatenate((0 * Z, 0 * Zt + 1)), own=np.concatenate((np.broadcast_to(w, Z.shape), np.broadcast_to(w, Zt.shape))),
+             over=np.concatenate((np.clip(np.maximum.accumulate(D[::-1], 0)[::-1] - D, 0, 1.5), 0 * Zt)), edge=np.concatenate((np.broadcast_to(top, Z.shape), np.broadcast_to(top, Zt.shape))), light=np.concatenate((0 * Z + 1, np.broadcast_to(.86 + .14 * _noise(np.stack(np.broadcast_arrays(s, t, 0 * s), -1), 77, 1.4, 2), Zt.shape))))
+    F = grid(*V.shape[:2]); area = length * (high + back * .6)
+    return _finish(C, V, F, I, tris or int(np.clip(area * C.area, 160, limit)), tint or _plain, cover, length, turn, radius, high, seat, solid, tile, seed, most)
+
+
+def _finish(C, V, F, I, tris, tint, cover, length, turn, radius, high, seat, solid, tile, seed, most):
+    from scipy.spatial import cKDTree
+    X = V.reshape(-1, 3); tree = cKDTree(X); tile = tile or (length / max(1, round(length / TILE[0])) if length else TILE[0], TILE[1])
+    def made(n):
+        v, t = simplify(X, F, n); i = tree.query(v)[1]; info = {k: a.reshape(-1)[i] for k, a in I.items()}; W = bend(v, length, turn, radius); N, _ = normals(W, t); _, u = normals(v, t); info['up'] = N[..., 2]
+        c = (info['top'][t].mean(1) > .6) & (u[:, 2] > .7) & (v[t][..., 2].mean(1) > -.3) if cover else np.zeros(len(t), bool); up = info.pop('up'); m = paint(C, v, t, N, u, info, tint, boxed(v, t, u, tile), c, W); return m
+    m = made(tris); m.far = made(max(36, tris * .15)); m.seat = seat; m.high = high
+    P = bend(V, length, turn, radius); mid = radians(turn) / 2; m.hulls = [q for q in solids(P, solid * np.array((-sin(mid), cos(mid), -.35)), limit=most)]
+    e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; return m
+
+
+def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=None, limit=900, crown=.35, tint=None, cover=False, square=.5, shape=None, h=None, most=24, tile=None, belly=0.):
+    """A rock that stands alone, cut from the same beds and joints. half: half its width and depth; taper: how much narrower it is at the top;
+    sides: corners of its plan; square: 0 round, 1 straight sided; crown: how far down its top edge is broken away; lean: metres it leans at the top;
+    belly: how far it swells between foot and top."""
+    from scipy.ndimage import gaussian_filter
+    g = np.random.default_rng(seed + 5); half = np.asarray(half, float); seat = seat if seat is not None else min(1.6, .25 * high + .15); r = float(half.mean()); round_ = 2 * pi * r; h = h or float(np.clip(min(r, high) / 16, .03, .13)); n = int(np.clip(round_ / h, 36, 260)); a = np.arange(n) * 2 * pi / n
+    at = np.sort(np.arange(sides) + g.uniform(-.28, .28, sides)) * 2 * pi / sides + g.uniform(0, 6); off = g.uniform(.80, 1.02, sides); plane = (off[:, None] / np.maximum(np.cos(a - at[:, None]), .05)).min(0); plan = np.clip(plane, .6, 1.35) * square + (1 - square)
+    nz = max(6, round((high + seat) / h) + 1); v = np.linspace(0, 1, nz)[:, None]; top = high * (1 + .5 * crown * _noise(np.stack((np.cos(a), np.sin(a), 0 * a), -1) * r, seed + 8, r * 1.5, 2)); Z = -seat + v * (top + seat)
+    q = np.clip(Z / high, 0, 1); R = plan * (1 - taper * q ** 1.4 + belly * np.sin(pi * q)); A = np.broadcast_to(a, Z.shape); S = A * r; Q = np.stack((np.cos(A) * R * half[0], np.sin(A) * R * half[1], Z), -1)
+    d, tone, opened = relief(C, seed, S, Z, Q, round_, True); size = min(1., r / 2.2); d = d * size + C.foot[0] * size * np.exp(-np.maximum(Z, 0) / max(C.foot[1], .01))
+    for z0, z1, deep in ([C.notch] if C.notch else []):
+        d = d - deep * size * np.exp(-((Z - z0) / z1) ** 4)
+    for z0, thick, out in C.hard:
+        d = d + out * size * (np.abs(Z - z0) < thick / 2)
+    if shape:
+        d = shape(A, Z, d)
+    k = float(np.clip(C.wear * min(1, r) / h, .5, 7)); d = gaussian_filter(d, k, mode=('nearest', 'wrap')); ring = lambda R, d: (R * half[0] + d, R * half[1] + d)
+    x, y = ring(R, d); rows = [np.stack((np.cos(A) * x, np.sin(A) * y, Z), -1)]; nt = max(4, round(r * .9 / h / 1.4)); t = np.linspace(0, 1, nt)[1:, None]; edge = rows[0][-1]; c0 = edge.mean(0); f = 1 - t
+    c = edge[None] * f[..., None] + c0 * (1 - f[..., None]); zc = edge[:, 2] * f + (1 - f) * (float(np.percentile(edge[:, 2], 70)) + crown * .12 * high); c = np.stack((c[..., 0], c[..., 1], zc + np.minimum(1, r) * C.rough[0] * 1.6 * _noise(np.stack((c[..., 0], c[..., 1], 0 * zc), -1), seed + 11, max(.5, r * .7), 3) * np.sin(pi * np.clip(f, 0, 1)) ** .5), -1); rows.append(c)
+    V = np.concatenate(rows); V[nz - 1, :, 2] -= .25 * k * h; V[..., :2] += np.asarray(lean, float) * (np.clip(V[..., 2:3], 0, None) / high) ** 1.2
+    flat = lambda e: np.concatenate((e, np.zeros(c.shape[:2])))
+    I = dict(curve=flat(shades(V, d, max(1, .28 * size / h))), open=flat(opened), tone=flat(tone), top=np.concatenate((0 * Z, 0 * zc + 1)), own=np.ones(V.shape[:2]), over=flat(np.clip(np.maximum.accumulate(x[::-1], 0)[::-1] - x, 0, 1.5)), edge=np.full(V.shape[:2], float(high)), light=np.full(V.shape[:2], .95))
+    F = grid(*V.shape[:2], True); T = tris or int(np.clip((round_ * high + 3 * r * r) * C.area, 90, limit)); from scipy.spatial import cKDTree
+    X = V.reshape(-1, 3); tree = cKDTree(X); turns = max(1, round(round_ / TILE[0])); T0 = tile or TILE
+    def made(count):
+        vv, tt = simplify(X, F, count); i = tree.query(vv)[1]; info = {k: e.reshape(-1)[i] for k, e in I.items()}; N, u = normals(vv, tt); p = vv[tt]; m0 = p - np.append(np.asarray(lean, float) * 0, 0)
+        th = np.arctan2(m0[..., 1], m0[..., 0]); th = th + 2 * pi * np.rint((th[:, :1] - th) / (2 * pi)); uv = np.stack((th / (2 * pi) * turns, 1 + p[..., 2] / T0[1]), -1); level = np.abs(u[:, 2]) > .72; uv[level] = p[level][..., :2] / T0[0] + .31
+        if r < 1.4:                                 # small stones have no beds to keep level: each face from its own side
+            b = boxed(np.stack((vv[:, 0], vv[:, 1], vv[:, 2]), -1), tt, u, T0); uv = b + (seed * .37 % 1)
+        cv = (info['top'][tt].mean(1) > .5) & (u[:, 2] > .72) if cover else np.zeros(len(tt), bool); return paint(C, vv, tt, N, u, info, tint or _plain, uv, cv)
+    m = made(T); m.far = made(max(30, T * .16)); m.seat = seat; m.high = high; m.hulls = []; m.ends = []
+    P = np.concatenate((V, V[:, :1]), 1); step = max(1, P.shape[1] // 4); mid = np.array((*(np.asarray(lean, float) * .3), 0.))
+    from scipy.spatial import ConvexHull
+    cut = [z for z in np.linspace(0, nz - 1, max(2, int(np.ceil((high + seat) / 2.2)) + 1)).astype(int)]      # slices of the whole rock: each a solid through its middle, so nothing falls in
+    for i, j in zip(cut[:-1], cut[1:]):
+        q = np.concatenate((V[i:j + 1:max(1, (j - i) // 3), ::max(1, n // 14)].reshape(-1, 3), V[j, ::max(1, n // 14)])); m.hulls.append(q[ConvexHull(q, qhull_options='QJ').vertices])
+    q = V[nz - 1:, ::max(1, n // 12)].reshape(-1, 3); q = np.concatenate((q, q - (0, 0, .3))); m.hulls.append(q[ConvexHull(q, qhull_options='QJ').vertices]); m.reach = float(np.percentile(np.hypot(V[..., 0], V[..., 1]), 96)); return m
+
+
+def boulder(C, seed, size, tris=None, worn=.07, sides=9, flat=.72, long=1.25, parts=1, tint=None, beds=True, turn=0., moss=0., rough=.03, joints=1, tile=None, sink=.28):
+    """A loose block, about `size` metres long: planes with worn edges and a bed or two, tipped as it fell. parts: how many blocks it is made of."""
+    from .rock import carve
+    g = np.random.default_rng(seed); r = size / 2; R = np.array((1., 1 / long, flat)) * r * .92; lobes = [((0, 0, R[2] * .55), R)]
+    for i in range(parts - 1):
+        a = g.uniform(0, 6.28); k = g.uniform(.45, .65); lobes.append(((cos(a) * r * .75, sin(a) * r * .6, R[2] * .15), R * k * (1, 1.2, 1)))
+    tl = g.uniform(-.35, .35, 2); jo = [((1, g.uniform(-.4, .4), g.uniform(-.2, .2)), g.uniform(-.35, .35) * r, max(.03, .05 * r), .22 * r) for _ in range(joints)] if size > .9 else []
+    m = carve(seed, lobes, tris or int(np.clip(110 * size ** 1.05, 60, 880)), worn=worn, sides=sides, beds=(max(.18, .42 * r), .07 * r, tuple(tl)) if beds else None, joints=jo, rough=rough * r, moss=0., depth=sink * size, grid=64 if size < 2 else 84, mat=C.mat)
+    for q in (m, m.far):                            # carve colours for its own sheet: read its light and dark back, and give the country's
+        rows = []
+        for P, UV, K, N in q.parts[C.mat]:
+            u = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-12); f = P.reshape(-1, 3); V = np.stack((f[:, 0], -f[:, 1], f[:, 2]), -1); k = K.mean(-1)
+            info = dict(curve=np.clip((k / .9 - .95) / .3, -1, 1), open=0 * k, tone=0 * k + g.uniform(-.6, .6), top=np.zeros_like(k), own=0 * k + 1, over=0 * k, edge=0 * k + size, light=0 * k + 1)
+            uv = boxed(V, np.arange(len(V)).reshape(-1, 3), u * (1, -1, 1), tile or TILE, (g.random(), 0)); rows.append((P, uv, np.clip((tint or _plain)(np.stack((P[..., 0], -P[..., 1], P[..., 2]), -1), N, info), .04, 1), N))
+        q.parts[C.mat] = rows
+    m.seat = m.depth; m.high = m.top; m.ends = []; return m
