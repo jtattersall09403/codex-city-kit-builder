@@ -14,7 +14,6 @@ from lite.mesh import Mesh
 
 PRE = 'ARGTho'; U = 70.; CELL = 4096; OUT = SITE/'draft'; WORK = SITE.parents[1]/'work/Thorn'
 ANCHOR = np.array(json.loads((SITE/'terrain/trial.json').read_text())['anchor_units'])
-PLANT = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Reeds')
 STAND_IN = ('Hist',)
 
 
@@ -22,7 +21,6 @@ def world(p): p = np.asarray(p, float); return [round(float(p[0]*U+ANCHOR[0]), 2
 def turn(yaw): return round(float(-yaw % math.tau), 5)     # Skyrim turns clockwise seen from above
 def cell(p): return [math.floor(p[0]/CELL), math.floor(p[1]/CELL)]
 def wid(*a): return 'thorn-'+hashlib.sha256('|'.join(map(str, a)).encode()).hexdigest()[:14]
-def planting(r): return r[0].startswith(PLANT)
 
 
 def even(p):
@@ -48,16 +46,15 @@ def records(p):
             home[l['id']] = b['id']
             for d in l['doors']: door[d['id']] = (b['id'], l['id'])
     door['SaltriceQueen.door'] = ('SaltriceQueen', 'SaltriceQueen.0')
-    bases = {}; refs = []; green = []; doors = []; seen = Counter()
-    h = next(r for r in p.refs if r[0] == 'Hist'); lo, hi = p.pieces['Hist'].bounds(); bases[PRE+'Hist'] = dict(edid=PRE+'Hist', sig='STAT', stand_in=True, model=None, obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)]); refs.append(dict(id=wid('hist'), key=PRE+'Hist', pos=world(h[1]), turn=0., scale=1., cell=cell(world(h[1])), section='hist', stand_in=True))     # skyrim-argonia stands its held Hist model here
+    bases = {}; refs = []; doors = []; seen = Counter()
     for r in sorted(p.refs, key=lambda r: (r[4], r[0], r[1])):
         name, at, yaw, sc, own = r
         if name in STAND_IN: continue
         slot = own.split('|')[1] if '|' in own else None; k = (own, name); seen[k] += 1; key = PRE+name; pos = world(at); one = p.pieces[name]; lo, hi = one.bounds(); leaf = name.startswith(('Door', 'Gate')) and slot
         bases[key] = dict(edid=key, sig='DOOR' if leaf else 'STAT', model=f'Argonia\\Thorn\\{key}.nif', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
-        i = wid('door', slot) if leaf else wid(own, name, seen[k]); row = dict(id=i, key=key, pos=pos, turn=turn(yaw), scale=round(float(sc), 3), cell=cell(pos), section=own.split('|')[0]); (green if planting(r) else refs).append(row)
+        i = wid('door', slot) if leaf else wid(own, name, seen[k]); row = dict(id=i, key=key, pos=pos, turn=turn(yaw), scale=round(float(sc), 3), cell=cell(pos), section=own.split('|')[0]); refs.append(row)
         if leaf: b, l = door.get(slot, (None, None)); doors.append(dict(slot=slot, id=i, building=b, lot=l, kind='entry' if b else 'swing', role='entry' if b else 'gate', pos=pos, turn=turn(yaw), cell=cell(pos), key=key))
-    return bases, refs, green, doors
+    return bases, refs, doors
 
 
 def land():
@@ -129,7 +126,7 @@ def choose_lights(p, lamps):
     from lite import fire; near = lambda l: fire.lights([{**l, 'light': True}], U, outside=True)[0]['radius']*U
     B = []
     for r in p.refs:
-        if planting(r) or r[0] in STAND_IN: continue
+        if r[0] in STAND_IN: continue
         lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); k = np.broadcast_to(r[3], 3); X = (np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])])*k[:2]) @ np.array([[c, s], [-s, c]])+np.array(r[1][:2]); B.append((*world([*X.min(0), r[1][2]+lo[2]*k[2]]), *world([*X.max(0), r[1][2]+hi[2]*k[2]])))
     B = np.array(B); n = np.zeros(len(B), int); rank = {PRE+'FireBowl': 0, PRE+'LampPost': 1}
     for l in sorted(lamps, key=lambda l: (rank.get(l['fixture'], 2), l['at'])):
@@ -157,7 +154,7 @@ def far(p):
     """Far cuts of what is over 512 units long."""
     with coarse.mode():
         q = scene.assemble(shaded=False); even(q)
-    names = {r[0] for r in p.refs if not planting(r) and r[0] not in STAND_IN}; out = {}
+    names = {r[0] for r in p.refs if r[0] not in STAND_IN}; out = {}
     for k in sorted(names):
         lo, hi = p.pieces[k].bounds()
         if np.ptp(np.stack([lo, hi]), 0).max()*U <= 512 or k not in q.pieces or k.startswith(('Pave', 'Paddy', 'Rill_', 'TollRoad', 'SouthRoad')): continue
@@ -178,12 +175,12 @@ def dressing(p):
 
 
 def run(models=False):
-    t = time.time(); OUT.mkdir(exist_ok=True); import pickle; scene.Place.__module__ = '__main__'; p = scene.assemble(); __import__('__main__').Place = scene.Place; scene.KEPT.write_bytes(pickle.dumps(p)); p = scene.one_sided(p); B = plan.buildings(); bases, refs, green, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('planting.jsonl', green); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))          # the scene is kept, so a picture is always of what was last exported
+    t = time.time(); OUT.mkdir(exist_ok=True); import pickle; scene.Place.__module__ = '__main__'; p = scene.assemble(); __import__('__main__').Place = scene.Place; scene.KEPT.write_bytes(pickle.dumps(p)); p = scene.one_sided(p); B = plan.buildings(); bases, refs, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('plants.json', [{'id': wid('plant', *np.round(q['at'], 1)), **q, 'at': world(q['at'])} for q in p.plants]); save('interactions.json', doors); g = land(); save('ground-intent.json', dict(rows=paint(), land=g)); sp = spaces(p, B); save('spaces.json', dict(spaces=sp)); save('dressing.json', dressing(p))          # the scene is kept, so a picture is always of what was last exported
     hist = next(r for r in p.refs if r[0] == 'Hist'); d = district(); save('reservations.json', [dict(role='hist', key=PRE+'Hist', stand_in=True, at=world(hist[1]), turn=0, footprint=[8., 8.], crown=44., height=24., why='the great Hist by the toll road'), *[dict(role='berth', name=k, outline=[world(q) for q in np.array(shape(v).exterior.coords)[:-1]]) for k, v in d['outer_reserves'].items()], *pools(p)])
     lamps = [dict(id=wid('fire', f['fixture'], *np.round(f['at'], 2)), kind=f['kind'], at=world(f['at']), **({'width': f['width']} if 'width' in f else {}), fixture=PRE+f['fixture'] if f['fixture'] in ('FireBowl', 'LampPost') else 'built in', belongs=f['belongs']) for f in scene.fires(p)]; lit, most, spot = choose_lights(p, lamps); save('fires.json', lamps); print(lit, 'of', len(lamps), 'fires cast light; most on one model', most, ', at one spot', spot)
     sp_ = uses.spots(p, scene.height, world, turn); save('spots.json', sp_); import outdoors; print('outdoors', outdoors.write(p, sp, sp_, ANCHOR)); occ = occluders(B); save('occluders.json', occ)
     lod = far(p); save('lod.json', {PRE+k: dict(full=p.pieces[k].count, far=m.count, shapes=len(m.parts)) for k, m in lod.items()}); a, b = sum(p.pieces[k].count for k in lod), sum(m.count for m in lod.values())
-    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases)-1, placements=len(refs)-1, planting=len(green), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), spots=len(sp_), pitches=sum(len(s['pitches']) for s in sp), occluders=len(occ), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
+    n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), plants=len(p.plants), climbers=len(p.climbers), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), spots=len(sp_), pitches=sum(len(s['pitches']) for s in sp), occluders=len(occ), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
     save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
     if models:
         import files; files.write(p, lod, bases)

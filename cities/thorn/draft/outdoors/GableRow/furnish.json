@@ -1,18 +1,8 @@
 {
  "room": "GableRow",
  "about": "a covered bend of small rich shops, their best outside",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
-  {
-   "id": "back-bench-1",
-   "piece": "back bench",
-   "role": "seat",
-   "put": {
-    "fills": "back-bench-1-spot"
-   },
-   "user": "the shops of the row",
-   "why": "a seat out of the way, its back to the wall"
-  },
   {
    "id": "shelf-1-goods",
    "role": "goods",
@@ -42,5 +32,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

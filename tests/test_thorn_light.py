@@ -11,8 +11,8 @@ read = lambda n: json.loads((D/n).read_text())
 
 class ThornDraft(unittest.TestCase):
     def test_ids_and_models(self):
-        bases = read('bases.json'); all_ = rows('refs.jsonl')+rows('planting.jsonl'); self.assertEqual(len({r['id'] for r in all_}), len(all_)); self.assertTrue({r['key'] for r in all_} <= set(bases))
-        self.assertLess(len(bases), 350); self.assertTrue(all(b['stand_in'] if k.endswith('Hist') else b['model'].endswith(k+'.nif') for k, b in bases.items()))
+        bases = read('bases.json'); all_ = rows('refs.jsonl'); self.assertEqual(len({r['id'] for r in all_}), len(all_)); self.assertTrue({r['key'] for r in all_} <= set(bases))
+        self.assertLess(len(bases), 350); self.assertTrue(all(b['model'].endswith(k+'.nif') for k, b in bases.items()))
 
     def test_every_door_once(self):
         b = json.loads((S/'buildings.json').read_text())['buildings']; b = b.values() if isinstance(b, dict) else b

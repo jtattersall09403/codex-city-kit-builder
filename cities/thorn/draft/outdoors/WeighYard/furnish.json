@@ -1,7 +1,7 @@
 {
  "room": "WeighYard",
  "about": "saltrice waits by the wall to be weighed; the cook feeds the porters",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -143,16 +143,6 @@
    "owner": "the grain porters",
    "amount": "some",
    "why": "the day's counting"
-  },
-  {
-   "id": "tall-jar-1",
-   "piece": "tall jar",
-   "role": "store",
-   "put": {
-    "fills": "tall-jar-1-spot"
-   },
-   "user": "the grain porters",
-   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [

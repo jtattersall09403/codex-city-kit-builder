@@ -150,5 +150,5 @@ def terrace(h, rng=None):
             if f.contains(Point(q)) and all(np.hypot(*(q-p)) > rad+s for p, s in used): used.append((q, rad)); out.append((name, (*q, z), yaw if y is None else y, sc)); return
     if A > 18 and r.random() < .92: put('Pergola'+['Wine', 'Wine', 'Rust', 'Ochre', 'Indigo'][int(r.integers(5))], 1.75)
     if A > 48: put('Pergola'+['Wine', 'Rust', 'Ochre'][int(r.integers(3))], 1.75)
-    for _ in range(int(min(15, 3+A/5.5))): k = ['Shrub', 'BloomBush', 'PotPalm', 'PalmMid', 'TreeSmall', 'Cypress'][int(r.choice(6, p=[.25, .27, .24, .06, .1, .08]))]; put(k, .75, sc=float(r.uniform(.6, .72) if k in ('PalmMid', 'TreeSmall') else r.uniform(.8, 1.1)), y=float(r.uniform(0, 6)))
+    for _ in range(int(min(8, 2+A/9))): k = ['Shrub', 'BloomBush', 'PotPalm', 'PalmMid', 'TreeSmall', 'Cypress'][int(r.choice(6, p=[.25, .27, .24, .06, .1, .08]))]; put(k, .75, sc=float(r.uniform(.6, .72) if k in ('PalmMid', 'TreeSmall') else r.uniform(.8, 1.1)), y=float(r.uniform(0, 6)))
     return out

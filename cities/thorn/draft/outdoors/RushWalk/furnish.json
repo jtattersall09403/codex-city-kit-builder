@@ -1,7 +1,7 @@
 {
  "room": "RushWalk",
  "about": "rushes are split and woven on the walk",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
   {
    "id": "stall-1-goods",
@@ -55,13 +55,31 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the mat weavers",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -14.152,
+    7.544,
+    -0.009,
+    2.0989
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "rugs-1-goods",
    "role": "goods",
    "put": {
     "on": "rugs-1"
+   },
+   "goods": "for sale",
+   "owner": "the mat weavers",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-2"
    },
    "goods": "for sale",
    "owner": "the mat weavers",
@@ -76,7 +94,14 @@
     "fills": "deep-basket-1-spot"
    },
    "user": "the mat weavers",
-   "why": "the day's picking, set down by the wall"
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    -1.156,
+    -2.837,
+    0.028,
+    6.0858
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
@@ -85,5 +110,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

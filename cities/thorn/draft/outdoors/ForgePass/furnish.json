@@ -1,7 +1,7 @@
 {
  "room": "ForgePass",
  "about": "fuel put down where the forge takes it in",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
   {
    "id": "crates-1-goods",
@@ -32,5 +32,6 @@
    "at": "zone:A",
    "why": "narrow: deliveries pass here"
   }
- ]
+ ],
+ "narrow": []
 }

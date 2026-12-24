@@ -21,7 +21,7 @@ python draft.py --models                         # records, models, sheets as DD
 |---|---|
 | `bases.json` | each model: key, file, bounds, static or door |
 | `refs.jsonl` | buildings, streets, walls and fixed pieces: id, key, world position, turn in radians clockwise, scale, cell, section |
-| `planting.jsonl` | suggested trees, palms, reeds, pots and bushes, same columns. Swap for held plants or drop; nothing else depends on them |
+| `plants.json` | every plant that grows from earth, as rows for the game's own (`kits/core/lite/plants.py`): kind, soil, height, breadth. Pots, beds and tree rings are ours and bare |
 | `interactions.json` | 131 building doors by their `buildings.json` id, the ship's among them, and 2 gate doors |
 | `lamps.json` | every lit lamp; `light: true` where it should cast light. No model takes more than four |
 | `occluders.json` | upright planes inside solid walls: centre, turn, width, height |

@@ -1,7 +1,7 @@
 {
  "room": "ReedEnd",
  "about": "cut reed and field baskets by the arch",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
   {
    "id": "tall-jar-1",
@@ -11,7 +11,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the field people",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    0.55,
+    -1.943,
+    0.027,
+    5.3068
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

@@ -7,6 +7,8 @@ sys.path.insert(0, str(ROOT/'kits/core'))
 from lite import mesh
 
 # material: (metres a repeat, flat preview colour, gloss, specular strength)
+from sheets import leaf as leaves
+
 SKINS = dict(
     plaster=(4., (.62, .50, .36), 20, .15), ashlar=(3., (.50, .42, .32), 30, .3), glyph=(3., (.23, .21, .18), 35, .4),
     rubble=(3., (.36, .34, .31), 25, .25), trim=(4., (.35, .10, .09), 40, .35), tile=(2.4, (.42, .15, .08), 45, .4),
@@ -57,8 +59,8 @@ WARES = dict(boards=(.91, 1.), wicker=(.83, .91), sack=(.74, .83), rope=(.712, .
 HEAPS = {k: ((i % 7)/7, .14*(1-i//7), (i % 7+1)/7, .14*(1-i//7)+.14) for i, k in enumerate(('peach', 'plum', 'gourd', 'greens', 'roots', 'stone', 'shell', 'rice', 'saffron', 'madder', 'indigo', 'salt', 'coal', 'petals'))}
 # Broken lime over rubble, 4 m a sheet: `foot` and `head` run along a wall, `corner` cells meet the corner at their left edge.
 WORN = dict(foot=(0, 0, 1, .25), head=(0, .90, 1, 1), corner1=(0, .26, .3, .89), corner2=(.3, .26, .55, .89), blob1=(.56, .62, 1, .89), blob2=(.56, .26, .80, .61), blob3=(.81, .44, 1, .61), blob4=(.81, .26, 1, .43))
-LEAF = dict(bloom=(0, .54, .5, 1), pot=(.01, .505, .49, .533), ivy=(.5, .5, 1, 1), palm=(0, .25, 1, .5), broad=(0, 0, .25, .25), grass=(.25, 0, .5, .25),
-            canopy=(.5, 0, .75, .25), fern=(.75, 0, 1, .25))
+PLANT = leaves.Leaf(plants=(*leaves.CLIMBER, 'bush', 'grass', 'ivy', 'bloom'), form='heart', size=1., low=(40, 54, 20), high=(118, 130, 52), bloom=(176, 34, 104), seed=7)          # Thorn's own leaf: bougainvillea, seven centimetres long
+LEAVES = leaves.cells(PLANT); LEAF = {k: (a, 1-d, c, 1-b) for k, (a, b, c, d) in LEAVES.items()}
 
 
 def cell(rect, uv):

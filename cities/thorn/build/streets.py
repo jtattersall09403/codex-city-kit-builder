@@ -88,7 +88,7 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                 Zo = z(*(mid+out*.12).T); shut = sh.distance(sh.points(mid+out*.12), _edge['solid']) < .02
                 for u in np.flatnonzero(low & ((Zo < top+.2*rise) | shut)):          # every edge but the one under the next tread; leaning walls stand clear of a step, so it closes there too
                     foot = min(top-rise, Zo[u])-.12
-                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b_), (a_+L, b_), (a_+L, b_+.044), (a_, b_+.044)], [.42, .42, .80, .80])
+                    L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_, b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], foot], [*e[u], foot], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], [.42, .42, .92, .92] if tile else [.42, .42, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
 
 
 def cliffs(u, over=1.5):
@@ -203,7 +203,7 @@ def build():
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
     left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
     for mat, gs in groups.items():
-        u = unary_union(gs).difference(pool if mat == 'flags' else Polygon()).difference(fall)
+        u = unary_union(gs).difference(pool if mat == 'flags' else unary_union(groups.get('flags', [])).buffer(.001)).difference(fall)          # one paving at a time: two at one height would fight for the eye
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & g; s = unary_union([s, *[p for p in parts(g.difference(s)) if p.area < 3 and p.buffer(.1).intersects(s)]]) & g          # no sliver of sloping paving left between a stair and a wall
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)

@@ -35,7 +35,11 @@ def group(name, r):
         for m in ms: lo, hi = m.bounds(); T.append((m, w-lo[0], (y if y is not None else hi[1]+f(.02, .07)), f(-.12, .12))); w += hi[0]-lo[0]+gap
     if name in HELD: w, d, h = HELD[name]; return [], w+.04, d+.04, h
     if name == 'jars':
-        n = int(r.integers(2, 5)); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*f(.30, .36), s(), r.random() < .5) for h in [f(.68, 1.08) for _ in range(n)]])
+        n = int(r.integers(2, 4)); k_ = int(r.integers(5)); row([_jar(r) for _ in range(n)]); T = [(m, x, y+(f(.16, .34) if i % 2 else 0), f(-3, 3)) for i, (m, x, y, a) in enumerate(T)]          # a group stands as it was set down, never in a line
+        if k_ == 0: row([W.nest(s())])
+        elif k_ == 1: T.append((W.fallen(pick(r, ['sea', 'earth']), f(.56, .7), f(.19, .23), s()), w*.5, .98, f(-.7, .7)))
+        elif k_ == 2: row([W.pail(s())])
+        elif k_ == 3: row([W.crate(.56, .44, .38, None, s())])
     elif name == 'pots': row([W.jar('sea', .95, .30, s()), W.jar('earth', .78, .26, s(), True), W.jar('earth', .9, .28, s())]); T += [(W.jar(k, h, h*.35, s()), x, .82, 0) for k, h, x in (('sea', .70, .45), ('earth', .66, 1.1))]
     elif name == 'produce': row([W.crate(.7, .5, .42, None, s()), W.basket(None, .30, .42, True, s()), W.sack('rice', .52, .25, s())])
     elif name == 'sacks': row([W.sack(None, f(.56, .7), f(.22, .26), s()), W.sack(pick(r, ['rice', 'rice', 'saffron']), .5, .25, s()), W.sack(None, .6, .24, s())]); r.random() < .6 and T.append((W.laid(s()), w*.45, .74, f(-.3, .3)))
@@ -48,7 +52,8 @@ def group(name, r):
     elif name == 'crates': row([W.crate(fill=None, seed=s()), W.crate(.8, .56, .44, None, s())]); T.append((_up(W.crate(.58, .46, .38, None, s()), .48), .36, .31, f(-.2, .2)))
     elif name == 'casks': n = int(r.integers(2, 4)); row([W.barrel(f(.78, .92), f(.26, .30), s(), pick(r, [None, None, None, 'salt'])) for _ in range(n)]); r.random() < .5 and T.append((W.coil(.22), w*.5, .8, 0))
     elif name == 'cargo': row([W.crate(.8, .56, .5, None, s()), W.bale(s()), W.barrel(.86, .29, s())]); T += [(_up(W.crate(.6, .46, .4, None, s()), .52), .42, .33, f(-.2, .2)), (W.coil(.24), .5, .90, 0), (W.sack(None, .6, .24, s()), 1.2, .88, 0)]
-    elif name == 'onejar': h = f(.66, 1.05); row([W.jar(pick(r, ['sea', 'sea', 'earth']), h, h*.33, s(), r.random() < .5)])
+    elif name == 'onejar':          # one thing by a door: often a jar, as often something else a household keeps there
+        k_ = int(r.integers(9)); row([_jar(r)] if k_ < 2 else [_jar(r), W.pail(s())] if k_ == 2 else [W.nest(s())] if k_ == 3 else [W.rolls(s())] if k_ == 4 else [W.faggot(s())] if k_ == 5 else [W.tiles(s())] if k_ == 6 else [W.broom(s()), W.pail(s())] if k_ == 7 else [W.fallen('earth', .7, .23, s())])
     elif name == 'coil': row([W.coil(f(.24, .32))]); r.random() < .6 and row([W.coil(.2)])
     elif name == 'nets': row([W.netting(s())]); r.random() < .7 and row([W.basket(None, .25, .34, True, s())])
     elif name == 'salt': row([W.crate(fill='salt', seed=s()), W.barrel(.8, .28, s(), 'salt'), W.sack('salt', .5, .25, s())])
@@ -65,6 +70,11 @@ def group(name, r):
     elif name == 'jarcart': row([W.cart(('jar',), s())]); T[0] = (T[0][0], 1.35, .72, math.pi/2); w = 2.7
     else: raise KeyError(name)
     lo = np.min([_box(t)[0] for t in T], 0); hi = np.max([_box(t)[1] for t in T], 0); return [(m, x-lo[0], y-lo[1], a) for m, x, y, a in T], float(hi[0]-lo[0]), float(hi[1]-lo[1]), float(hi[2])
+
+
+def _jar(r):
+    """No two of a street's jars are alike: tall, squat or shouldered, glazed blue, painted red, or left in the bare clay."""
+    h = float(r.uniform(.52, 1.10)); fat = float(r.uniform(.27, .43)); m = W.jar(('sea', 'sea', 'earth', 'earth')[int(r.integers(4))], h, min(h*fat, .34), int(r.integers(999)), r.random() < .4, float(r.uniform(.44, .66))); dye = ((1, 1, 1), (1, 1, 1), (.72, .80, .70), (1.12, .98, .80), (.66, .60, .56), (.86, 1.02, 1.08))[int(r.integers(6))]; m.parts['wares'] = [(P, U, C*np.array(dye), N) for P, U, C, N in m.parts['wares']]; return m
 
 
 def _up(m, z): return Mesh().add(m, (0, 0, z))
@@ -159,10 +169,11 @@ def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
             O = np.array([[*(c+u*a+N*1.6), zz+h] for h in ((.14, .42, .7, .95) if name in HELD else (.14, .42)) for a in S]); back = 1.6-g.far(O, (-N[0], -N[1], 0), 3.).min()
             if back > .24 or back < -.1: continue
             c = c+N*(max(back, 0)+.03)
-        X, Y = np.meshgrid(S, np.linspace(.05, dp, max(3, int(dp/.2)+1))); B = np.column_stack((c+X.ravel()[:, None]*u+Y.ravel()[:, None]*N, np.full(X.size, zz))); fl = zz+.5-g.far(B+[0, 0, .5], (0, 0, -1), 3.)
+        X, Y = np.meshgrid(*((np.linspace(-w/2-.04, w/2+.04, max(6, int(w/.12))), np.linspace(-.02, dp+.04, max(6, int(dp/.12)))) if name in HELD else (S, np.linspace(.05, dp, max(3, int(dp/.2)+1))))); B = np.column_stack((c+X.ravel()[:, None]*u+Y.ravel()[:, None]*N, np.full(X.size, zz))); fl = zz+.5-g.far(B+[0, 0, .5], (0, 0, -1), 3.)
         if np.ptp(fl) > tol or abs(np.median(fl)-zz) > .25: continue
         if name in HELD and abs(np.median(fl)-fl.max()) > .02: continue
         if (g.far(np.column_stack((B[:, :2], fl+.06)), (0, 0, 1), hi+.1) < hi+.04).any(): continue
+        if name in HELD and g.swing.intersects(Polygon([c+u*a+N*b for a, b in ((-w/2-.1, 0), (w/2+.1, 0), (w/2+.1, dp+1.), (-w/2-.1, dp+1.))])): continue          # whoever uses it stands clear of a door's leaf
         if name in HELD and g.stopped(Polygon([c+u*a+N*b for a, b in ((-w/2, 0), (w/2, 0), (w/2, dp+.5), (-w/2, dp+.5))]), float(np.median(fl)), hi): continue
         E = np.array([[*(c+u*a+N*(dp+.02)), zz+h] for h in (.35, 1.2) for a in S]); f = LineString([c+N*dp, c+N*(dp+way)]).buffer(w/2, cap_style='flat')
         if g.far(E, (N[0], N[1], 0), way+.2).min() < way or (near.size and sh.intersects(near, f).any()): continue
@@ -175,6 +186,7 @@ def place(p, height, only=None):
     p.lamps = [(r[0], r[1], r[4], r[3]) for r in p.refs if 'Lamp' in r[0] or r[0] == 'FireBowl']; t0 = time.time(); g = Ground(p, height); d = district(); world = lambda q: list(map(float, q)); area = {}; out = []; count = Counter(); short = Counter(); lvl = lambda x, y: float(plan.street_level(x, y))
     for q in uses.grounds(world, height): area[q['id']] = (Polygon([v[:2] for v in q['outline']]).buffer(0), q['ground']/70)
     for k, s in d['spaces'].items(): area[k] = (shape(s['footprint']), None)
+    g.swing = sh.union_all([Point(x[1][:2]).buffer(1.5) for x in p.refs if '|' in x[4]])          # and, below, each way in from the next street
     kept = []                                                                                    # what stays clear, as shapes
     for n, at, yaw, sc, own in p.refs:
         q = np.array(at[:2]); f = np.array([math.sin(yaw), -math.cos(yaw)])
@@ -185,6 +197,7 @@ def place(p, height, only=None):
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
     import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
+    g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.buildings()) for w in s.get('ways', [])]); sh.prepare(g.swing)
     meshes = {}; hung_ = 0; pegs = []
     def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
     for k, row in BOOK['spaces'].items():
@@ -219,6 +232,7 @@ def place(p, height, only=None):
             t_ = {'crates': (1.2, .33, .465, .7, .46), 'rugs': (.98, .5, .02, 1.5, .8), 'shelf': (.75, .16, .25, 1.4, .27), 'cargo': (1.22, .29, .445, .5, .4)}.get(name); free = None
             if t_ and (len(T) > 1 or name in ('rugs', 'shelf')): q = c+u*(t_[0]-w/2)+N*t_[1]; free = [*map(float, q), float(np.median(fl))+t_[2], float(yaw), t_[3], t_[4]]
             out.append(dict(space=k, id=f'{k}.{name}{j+1}', set=name, **({'free': free} if free else {}), **({'piece': name} if name in HELD else {}), holder=row['holder'], at=[*map(float, c+N*dp/2), float(np.median(fl))], yaw=yaw, size=[round(w, 2), round(dp, 2)]))
+    for x in [x for x in p.refs if x[0] == 'PlantPot']: p.refs.remove(x); lay('', Mesh().add(p.pieces['PlantPot'], (0, 0, 0), 0., x[3]), x[1], x[2])          # the pots lie in the patch of goods round them
     print('hung on walls', hung_)
     for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
         near = [q for q in meshes if q != c and max(abs(q[0]-c[0]), abs(q[1]-c[1])) == 1]

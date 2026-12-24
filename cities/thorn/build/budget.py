@@ -5,7 +5,7 @@ import numpy as np
 import scene, skins
 
 CELL = 58.514286
-SMALL = ('Pot', 'Shrub', 'Bloom', 'Ivy', 'Palm', 'Tree', 'Cypress', 'Reeds', 'Hist')
+SMALL = ('Hist',)          # what grows from earth is the game's own: rows in draft/plants.json, not counted here
 FAR = 512/70.
 
 

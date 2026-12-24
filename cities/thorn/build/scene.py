@@ -142,11 +142,17 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
+    p.plants, p.wild, p.climbers = [], [], []
+    if green: import green as greens; greens.rows(p); coarse or FAR or greens.climbers(p, B)
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     if dressed and green and not coarse: import dress; dress.place(p, height)
     [lime.settle(m, FAR) for m in p.pieces.values()]
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
+    for k, m in p.pieces.items():          # a corner of paving is never black: the game darkens it once more itself
+        if shaded and k.startswith('Pave'):
+            for n in ('trim', 'setts', 'flags'):
+                if n in m.parts: m.parts[n] = [(P, U, C*np.maximum(1, (.30+.40*C.mean(-1, keepdims=True))/np.maximum(C.mean(-1, keepdims=True), .05)), N) for P, U, C, N in m.parts[n]]
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
 
@@ -247,11 +253,7 @@ def street_green(p, B):
                     if not .4/e['length'] < t < 1-.4/e['length'] or r.random() > .5 or any(abs(t-d)*e['length'] < 1.2 for d in door): continue
                     q = a+(c-a)*t+n*.52
                     if np.ptp([float(G(q[0]+x_, q[1]+y_)) for x_, y_ in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .22: continue          # nothing stands on steps
-                    k = ['PotPalm', 'PotPalm', 'BloomClimb', 'Shrub'][int(r.integers(4))]
-                    if k == 'BloomClimb':
-                        w_ = a+(c-a)*t
-                        if l['style'] in ('reed', 'timber') or l['eave']-l['floor'] < 3.1: k = 'Shrub'
-                        else: p.put(k, (*(w_-n*.02), float(plan.street_level(*q))), math.atan2(n[1], n[0])+math.pi/2, float(r.uniform(.95, 1.15)), l['id']); continue
+                    k = 'PotPalm'
                     p.put(k, (*q, float(plan.street_level(*q))-.02), float(r.uniform(0, 6)), float(r.uniform(.6, .85)), l['id']+'.pots')
 
 
@@ -276,23 +278,7 @@ def stalls(p, B):
 
 
 def bloom(p, B):
-    """Bougainvillea and creeper over parapets and the curtain, the stele's flowers, the squares' trees."""
-    r = plan.rnd('bloom')
-    for b in B.values():
-        for l in b['lots']:
-            if l['roof'] not in ('flat', 'barrel') or r.random() > .55: continue
-            e = [q for q in l['edges'] if ':' not in q['faces'] and q['length'] > 3.5]
-            if not e: continue
-            e = e[int(r.integers(len(e)))]; t = r.uniform(.25, .75); a, c = np.array(e['a']), np.array(e['b']); n = np.array([(c-a)[1], -(c-a)[0]])/e['length']; h = l['eave']+.95-l['floor']; q = a+(c-a)*t-n*(.09*h-.1 if l['roof'] == 'flat' else 0)
-            p.put('BloomHang' if r.random() < .72 else 'IvyHang', (*q, l['eave']+(.95 if l['roof'] == 'flat' else 0)), math.atan2(n[1], n[0])+math.pi/2, float(r.uniform(.7, 1.05)), l['id'])
-    for i, w in enumerate(walls.runs()):
-        if w['L'] < 7: continue
-        for t in r.uniform(.12, .88, 1+int(w['L'] > 14)): q = w['a']+(w['b']-w['a'])*t-w['n']*.55; p.put(['BloomHang', 'IvyHang', 'BloomHang'][int(r.integers(3))], (*q, w['crest']), math.atan2(w['n'][1], w['n'][0])+math.pi/2, float(r.uniform(1.1, 1.7)), 'curtain')
-    for (x, y, z), s in (((-57.5, -117.5, 2.4), 1.), ((-1.6, -103., harbour.QUAY_Z), .74)):
-        for i, (d, h, k) in enumerate([(1.35, 8.9, 1.15), (1.5, 6.6, 1.3), (1.9, 3.6, 1.3)]):
-            for j in range(4):
-                if (i+j) % 3 == 1: continue
-                a = j*math.pi/2; o = np.array([math.sin(a), -math.cos(a)]); p.put('BloomHang', (x+o[0]*d*s+o[1]*.5*s, y+o[1]*d*s-o[0]*.5*s, z+h*s), a, k*s, 'monument')
+    """The squares' trees, stalls and wells."""
     for x, y in ((-74, -112), (-50, -105.5), (-52.5, -117), (-105.5, -118), (-108, -108)): p.put('TreeWide', (x, y, 2.35), x, .85, 'square'); p.put('TreeRing', (x, y, 2.4), x, 1., 'square')
     for x, y, c in ((-76, -106, 'Ochre'), (-70.5, -118, 'Wine'), (-64, -119.5, 'Ochre'), (-49.5, -109.5, 'Wine'), (-50.5, -113, 'Ochre')): p.put('Stall'+c, (x, y, 2.4), 0. if x < -60 else 1.57, 1., 'square')
     for x, y, k in ((-137, -96, 'Well'), (-133, -82, 'Well')): p.put(k, (x, y, float(G(x, y))), x, 1., 'yard')
@@ -332,6 +318,7 @@ def show(p, views, out, maps=None, grey=False, size=(1500, 940), spp=20, tag='')
     for k, at, yaw, sc, _ in p.refs:
         if k in s.data: s.place(k, at, yaw, sc)
     from lite import fire; fire.draw(s.b, fires(p), scene=s.s)
+    from lite import plants; plants.draw(s.b, [*p.plants, *p.wild], scene=s.s)          # stand-ins: the game's own plants grow here
     for v in views: q = dict(VIEWS[v]) if isinstance(v, str) else dict(v); name = q.pop('name', v if isinstance(v, str) else 'view'); s.shoot(f'{out}/{name}{tag}.jpg', size=size, spp=spp, **q)
 
 

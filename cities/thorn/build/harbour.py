@@ -101,12 +101,12 @@ def lowquay():
     m = Mesh(); P = np.array(QUAY); P = ring(Polygon(P)); g = Polygon(P); hall = box(*[a+b for a, b in zip((-12.5, -117., .5, -107.4), (.1, .1, -.1, -.1))])
     quaywall(m, P, QUAY_Z, gaps=[i for i in range(len(P)) if (P[i][0] < -12 and P[(i+1) % len(P)][0] < -12)], strip='fretstone'); hang = []
     pave(m, g.difference(hall.buffer(-.9, join_style=2)), QUAY_Z, 'flags')
-    flight(m, (-9.6, -97.1), -math.pi/2, 5.2, QUAY_Z, DECK, .38)
+    flight(m, (-9.6, -97.1), -math.pi/2, 5.2, QUAY_Z+.015, DECK, .38)
     m.box('ashlar', (-9.6, -96.9, QUAY_Z-.5), (6., .5, DECK-QUAY_Z+.5), 0, .8, 1., 'b')
     flight(m, (9.3, -109.), 0., 4.4, -.6, QUAY_Z, .36); flight(m, (-3., -124.), -math.pi/2, 4., .9, QUAY_Z, .36)
     for a, b in (((9.4, -118.), (9.4, -111.8)), ((9.4, -106.2), (9.4, -101.)), ((9.4, -101.), (6.2, -97.2)), ((4., -124.), (9.4, -118.))): low(m, a, b, QUAY_Z, .6, .4)
     # Flower blocks at the corners and lamp plinths.
-    for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1.))
+    for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1., owner='square|bed'))
     for x, y in ((3.2, -104.6), (3.2, -119.6), (8.6, -112.2)): hang.append(dict(piece='LampPost', at=np.array([x, y, QUAY_Z]), yaw=0.))
     hang.append(dict(piece='Stele', at=np.array([-1.6, -103., QUAY_Z]), yaw=0., scale=.74)); 
     for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-8., -121.), (3., -122.)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))
@@ -115,7 +115,7 @@ def lowquay():
 
 def stilts():
     """Plank deck and piles of the reed row."""
-    m = Mesh(); d = shape(district()['waterfront']['deck']); x0, y0, x1, y1 = d.bounds; x1 += .9; z = DECK
+    m = Mesh(); d = shape(district()['waterfront']['deck']); x0, y0, x1, y1 = d.bounds; x1 += .9; z = DECK-.012
     for y in np.arange(y0, y1-.1, 5): m.quad('wood', (x0, y, z), (x1, y, z), (x1, min(y+5, y1), z), (x0, min(y+5, y1), z), [(y/2, x0/2), (y/2, x1/2), ((y+5)/2, x1/2), ((y+5)/2, x0/2)], .85); m.solid(((x0+x1)/2, y+2.5, z-.15), (x1-x0, 5, .3))
     m.quad('wood', (x1, y0, z-.35), (x1, y1, z-.35), (x1, y1, z), (x1, y0, z), None, .8); m.quad('wood', (x1, y1, z-.35), (x0, y1, z-.35), (x0, y1, z), (x1, y1, z), None, .8); m.quad('wood', (x1, y0, z-.3), (x0, y0, z-.3), (x0, y1, z-.3), (x1, y1, z-.3), None, .4)
     for y in np.linspace(y0+.6, y1-.4, 14):

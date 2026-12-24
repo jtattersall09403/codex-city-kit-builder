@@ -1,7 +1,7 @@
 {
  "room": "FortJetty",
  "about": "the watch boat's line",
- "table": "ade9c940ca85",
+ "table": "4458346f72b7",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "Fort Thornmoth",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    2.3,
+    0.359,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "narrow"
   }
- ]
+ ],
+ "narrow": []
 }

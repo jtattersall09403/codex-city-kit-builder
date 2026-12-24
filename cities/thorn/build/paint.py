@@ -420,38 +420,9 @@ def cloth(o):
 
 
 def leaf(o):
-    s = Sheet((52, 70, 24)); r = R('lf'); A = {k: At(s, v) for k, v in skins.LEAF.items()}; asp = {k: (v[3]-v[1])/(v[2]-v[0]) for k, v in skins.LEAF.items()}
-    def blade(c, k, x, y, L, w, t, col, h=.5):
-        u = np.array([math.cos(t), math.sin(t)/asp[k]]); v = np.array([-math.sin(t), math.cos(t)/asp[k]]); p = np.array([x, y]); q = [p, p+u*L*.35+v*w, p+u*L*.7+v*w*.8, p+u*L, p+u*L*.7-v*w*.8, p+u*L*.35-v*w]
-        c.poly(q, col=col, a=255, h=h); c.poly([q[0], q[1], q[2], q[3]], col=np.array(col)*1.16, h=h+.2)
-    G = lambda a, b: np.array(a)+(np.array(b)-np.array(a))*r.random()
-    k = 'canopy'; c = A[k]
-    for x, y, t, L in [(.5, .02, 1.57+d, l) for d, l in ((-.9, .5), (-.45, .7), (0, .8), (.45, .7), (.9, .5))]: c.line([(x, y), (x+L*math.cos(t), y+L*math.sin(t))], .018, col=(74, 54, 34), a=255)
-    for i in range(620): d = math.sqrt(r.random())*.47; a = r.uniform(0, 6.28); x, y = .5+d*math.cos(a), .52+d*.94*math.sin(a); blade(c, k, x-.03, y, r.uniform(.07, .12), .018, r.uniform(0, 6.28), G((58, 78, 24), (150, 158, 58))*(.62+.5*y), r.uniform(.2, .8))
-    k = 'broad'; c = A[k]
-    for i in range(46): t = r.uniform(.25, 2.9); L = r.uniform(.35, .62)*(.7+.35*math.sin(t)); blade(c, k, .5+r.uniform(-.1, .1), .02+r.uniform(0, .12), L, .06, t, G((48, 84, 30), (126, 156, 62)), r.uniform(.2, .8))
-    k = 'fern'; c = A[k]
-    for i in range(22):
-        t = .3+2.54*i/21+r.uniform(-.06, .06); L = r.uniform(.6, .95)*(.62+.35*math.sin(t)); P = [(.5+L*.62*q*math.cos(t)*(1+.2*q), .03+L*q*math.sin(t)-.18*q*q) for q in np.linspace(0, 1, 12)]; col = G((58, 96, 36), (138, 170, 72)); c.line(P, .012, col=col*.8, a=255)
-        for (x, y), (x2, y2) in zip(P[1:], P[2:]): d = math.atan2(y2-y, x2-x); [blade(c, k, x, y, .12, .016, d+g, col*r.uniform(.8, 1.1), .5) for g in (-.9, .9)]
-    k = 'grass'; c = A[k]
-    for i in range(120): x = r.uniform(.02, .98); t = 1.57+r.uniform(-.28, .28); L = r.uniform(.5, .97); blade(c, k, x, 0, L, .012, t, G((92, 122, 36), (184, 190, 84))*r.uniform(.8, 1.05), r.uniform(.2, .8))
-    k = 'palm'; c = A[k]; c.line([(0, .5), (1, .5)], .012, col=(140, 132, 70), a=255)
-    for i in range(62):
-        x = .02+.95*i/61; L = .13*(1-.78*x)*(1.1 if x > .06 else .6)
-        for g in (-1, 1): blade(c, k, x, .5, L*1.35, .0065, g*(1.0-.35*x), G((62, 92, 32), (142, 160, 70)), .5)
-    k = 'bloom'; c = A[k]; lobes = [(.5, .82, .40, .13), (.22, .66, .15, .26), (.45, .55, .17, .38), (.68, .62, .16, .30), (.84, .74, .11, .17), (.34, .36, .10, .24), (.60, .30, .08, .22)]; dens = lambda x, y: max(1.-((x-a)/w)**2-((y-b)/h)**2 for a, b, w, h in lobes)*.75+.12
-    for i in range(3000):
-        x, y = r.random(2)
-        if dens(x, y) < .22+.4*r.random(): continue
-        if r.random() < .30: blade(c, k, x, y, .055, .013, r.uniform(0, 6.28), G((56, 88, 34), (122, 146, 58)), .3)
-        else: b = G((206, 34, 110), (255, 112, 168))*r.uniform(.72, 1.); [blade(c, k, x, y, .034, .012, a+r.uniform(-.3, .3), np.clip(b, 0, 255), r.uniform(.5, .9)) for a in (0, 2.1, 4.2)]
-    k = 'ivy'; c = A[k]
-    for i in range(14):
-        x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.38, .90); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
-        for x_, y_ in P: [blade(c, k, x_, y_, r.uniform(.04, .07), .016, r.uniform(-2.9, -.2), G((58, 84, 30), (134, 148, 60)), r.uniform(.3, .8)) for _ in range(3)]
-    c = A['pot']; [c.rect(-.02, y/20-.05, 1.02, y/20+.06, col=np.array([44, 78, 128])*r.uniform(.86, 1.12)*(1 if y % 9 else .7), a=255, h=.4) for y in range(-1, 22)]; [c.rect(x, 0, x+.012, 1, col=(66, 104, 150), a=255, h=.45) for x in r.random(9)]
-    c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
+    """Thorn's leaf and flower, from the shared recipe: what climbs, and the rice."""
+    from sheets import leaf as leaves
+    c, h, s, m, a = leaves.leaf(skins.PLANT, n=N); keep(o, 'leaf', c[::-1], h[::-1], s[::-1], m, tuple(c.mean((0, 1))), alpha=a[::-1])
 
 
 def timber(o):
