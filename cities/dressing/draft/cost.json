@@ -696,16 +696,16 @@
 "radius": 43.9
 },
 "ARGDreArgSawdust": {
-"triangles": 2008,
+"triangles": 2566,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
-0.7,
--15.5,
-3.5
+1.1,
+-15.4,
+3.0
 ],
-"radius": 24.3
+"radius": 28.7
 },
 "ARGDreArgScrollRack": {
 "triangles": 2610,
@@ -720,16 +720,16 @@
 "radius": 52.3
 },
 "ARGDreArgShavings": {
-"triangles": 3630,
+"triangles": 3822,
 "sheets": [
 "ArgDreMarsh"
 ],
 "middle": [
-0.9,
--16.7,
-4.6
+0.0,
+-17.4,
+4.4
 ],
-"radius": 22.1
+"radius": 21.1
 },
 "ARGDreArgShopEnd": {
 "triangles": 536,
@@ -984,7 +984,7 @@
 "radius": 15.7
 },
 "ARGDreArgWorkbench": {
-"triangles": 2388,
+"triangles": 2638,
 "sheets": [
 "ArgDreMarsh"
 ],
@@ -1692,16 +1692,16 @@
 "radius": 43.9
 },
 "ARGDreDunSawdust": {
-"triangles": 2008,
+"triangles": 2566,
 "sheets": [
 "ArgDreRed"
 ],
 "middle": [
-1.1,
--15.0,
-3.3
+0.1,
+-16.0,
+2.8
 ],
-"radius": 25.2
+"radius": 27.7
 },
 "ARGDreDunScrollRack": {
 "triangles": 718,
@@ -1716,16 +1716,16 @@
 "radius": 52.5
 },
 "ARGDreDunShavings": {
-"triangles": 3630,
+"triangles": 3822,
 "sheets": [
 "ArgDreRed"
 ],
 "middle": [
-0.4,
--16.8,
-4.9
+0.6,
+-17.8,
+4.5
 ],
-"radius": 22.1
+"radius": 21.9
 },
 "ARGDreDunShopEnd": {
 "triangles": 304,
@@ -1980,7 +1980,7 @@
 "radius": 15.6
 },
 "ARGDreDunWorkbench": {
-"triangles": 2252,
+"triangles": 2502,
 "sheets": [
 "ArgDreRed"
 ],
@@ -2688,16 +2688,16 @@
 "radius": 43.7
 },
 "ARGDreImpSawdust": {
-"triangles": 2012,
+"triangles": 2566,
 "sheets": [
 "ArgDreOak"
 ],
 "middle": [
--1.3,
--17.3,
-3.2
+-0.5,
+-16.7,
+3.3
 ],
-"radius": 26.3
+"radius": 30.4
 },
 "ARGDreImpScrollRack": {
 "triangles": 490,
@@ -2712,16 +2712,16 @@
 "radius": 52.2
 },
 "ARGDreImpShavings": {
-"triangles": 3630,
+"triangles": 3822,
 "sheets": [
 "ArgDreOak"
 ],
 "middle": [
-1.4,
+0.0,
 -17.9,
-4.5
+4.6
 ],
-"radius": 22.7
+"radius": 22.6
 },
 "ARGDreImpShopEnd": {
 "triangles": 208,
@@ -2976,7 +2976,7 @@
 "radius": 15.6
 },
 "ARGDreImpWorkbench": {
-"triangles": 2044,
+"triangles": 2294,
 "sheets": [
 "ArgDreOak"
 ],
@@ -3684,16 +3684,16 @@
 "radius": 43.9
 },
 "ARGDrePooSawdust": {
-"triangles": 2008,
+"triangles": 2566,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
--0.3,
--17.1,
-3.5
+-1.8,
+-17.5,
+3.6
 ],
-"radius": 25.7
+"radius": 28.9
 },
 "ARGDrePooScrollRack": {
 "triangles": 808,
@@ -3708,16 +3708,16 @@
 "radius": 52.1
 },
 "ARGDrePooShavings": {
-"triangles": 3630,
+"triangles": 3822,
 "sheets": [
 "ArgDreDrift"
 ],
 "middle": [
--0.2,
--16.8,
-4.6
+0.5,
+-17.2,
+4.8
 ],
-"radius": 21.9
+"radius": 22.8
 },
 "ARGDrePooShopEnd": {
 "triangles": 282,
@@ -3972,7 +3972,7 @@
 "radius": 15.6
 },
 "ARGDrePooWorkbench": {
-"triangles": 2178,
+"triangles": 2428,
 "sheets": [
 "ArgDreDrift"
 ],
