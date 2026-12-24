@@ -21,3 +21,15 @@ shutil.copytree(root/'kits/core/lite',to/'src/lite',dirs_exist_ok=True,ignore=sh
 P
 cd "$to"
 OPENBLAS_NUM_THREADS=1 CITY_SITE=${CITY_SITE:-$root/cities/gideon} PYTHONPATH="$built/../project" python "$root/tools/changed.py" "$built" "$@"
+# The leaf cards' own sheet is made with the pieces that use it: a change that brings the cards into a city built without them has no other maker.
+python3 - <<'P'
+import re,sys
+from pathlib import Path
+want={m.decode().lower() for f in Path('Data').rglob('*.nif') for m in re.findall(rb'([a-z0-9]+)_?n?\.dds',f.read_bytes(),re.I)}
+if 'leafcards' in want:
+    sys.path[:0]=['src']
+    import finish
+    finish.profiles.setdefault('leafcards',finish.profiles['leaf'])
+    import dds
+    for normal in (False,True):dds.emit('leafcards',normal)
+P
