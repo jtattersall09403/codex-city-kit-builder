@@ -53,6 +53,7 @@ class Country:
     hard: tuple = ()                                # (z, thickness, out): beds every piece has
     top: float = .10                                # unevenness of the top edge
     turf: tuple = (1., 1., 1.)                      # what this country's turf is tinted by
+    row: tuple = None                               # (top, foot) where its sheet holds several grounds, as shares of its height; the sheet is square, TILE metres across
     area: float = 9.                                # triangles a square metre before the limit
 
 
@@ -187,17 +188,23 @@ def paint(C, V, T, N, u, info, tint, uvs, cover, at=None):
     """The mesh from its parts. info: {name: value a vertex}; tint(V, N, info) -> rgb a corner; cover: which faces wear turf."""
     m = Mesh(); W = V if at is None else at; here = {k: v[T] for k, v in info.items()}; k = ~cover
     if k.any():
-        m._put(C.mat, W[T][k], uvs[k], np.clip(tint(V[T], N, here), .04, 1.)[k], N[k])
+        dress(m, C, W[T][k], uvs[k], np.clip(tint(V[T], N, here), .04, 1.)[k], N[k])
     if cover.any():
         k = cover; p = V[T][k]; lay(m, 'turf', W[T][k], p[..., 0], -p[..., 1], np.clip(here['light'][k][..., None] * np.array(C.turf), .1, 1), N[k])
     return m
 
 
-def lay(m, row, P, along, across, col, N, mat='cover', fold=True):
+def dress(m, C, P, uv, col, N, tile=TILE):
+    """Its own sheet on it; or its own row of a sheet of several grounds, turned back at the row's edges."""
+    if C.row: lay(m, C.row, P, uv[..., 0] * tile[0], uv[..., 1] * tile[1], col, N, C.mat, wide=TILE[0])
+    else: m._put(C.mat, P, uv, col, N)
+
+
+def lay(m, row, P, along, across, col, N, mat='cover', fold=True, wide=None):
     """Triangles on one row of the shared sheet. along and across: metres at each corner. Where a surface is wider than the row it is
     cut on the row's edge and the picture is turned back, so it meets itself."""
     from sheets.cliff import COVER, ROWS
-    p, q = ROWS[row]; high = (q - p) * COVER; P = np.asarray(P, float).reshape(-1, 3, 3); n = len(P); col = np.broadcast_to(col, P.shape) if np.ndim(col) != 1 or len(np.atleast_1d(col)) == 3 else col
+    p, q = ROWS[row] if isinstance(row, str) else row; wide = wide or COVER; high = (q - p) * wide; P = np.asarray(P, float).reshape(-1, 3, 3); n = len(P); col = np.broadcast_to(col, P.shape) if np.ndim(col) != 1 or len(np.atleast_1d(col)) == 3 else col
     A = np.concatenate((P, np.broadcast_to(np.asarray(N, float), P.shape), col, np.asarray(along, float).reshape(n, 3, 1), np.asarray(across, float).reshape(n, 3, 1) / high), -1); todo = list(A); out = []
     while todo:
         t = todo.pop(); v = t[:, 10]; lo, hi = v.min(), v.max(); c = np.floor(lo + 1e-6) + 1
@@ -205,7 +212,7 @@ def lay(m, row, P, along, across, col, N, mat='cover', fold=True):
             out.append(t); continue
         up = v > c; k = int(np.flatnonzero(up == (up.sum() == 1))[0]); a, b, d = t[k], t[(k + 1) % 3], t[(k + 2) % 3]; ab = a + (b - a) * (c - a[10]) / (b[10] - a[10]); ad = a + (d - a) * (c - a[10]) / (d[10] - a[10]); ab[10] = ad[10] = c
         todo += [np.stack((a, ab, ad))] + [x for x in (np.stack((ab, b, d)), np.stack((ab, d, ad))) if np.linalg.norm(np.cross(x[1, :3] - x[0, :3], x[2, :3] - x[0, :3])) > 1e-6]
-    A = np.array(out); band = np.floor(A[..., 10].mean(1) + 1e-9); f = A[..., 10] - band[:, None]; f = np.clip(np.where(band[:, None] % 2 == 0, f, 1 - f), .012, .988); m._put(mat, A[..., :3], np.stack((A[..., 9] / COVER, 1 - (p + (q - p) * f)), -1), A[..., 6:9], A[..., 3:6])
+    A = np.array(out); band = np.floor(A[..., 10].mean(1) + 1e-9); f = A[..., 10] - band[:, None]; f = np.clip(np.where(band[:, None] % 2 == 0, f, 1 - f), .012, .988); m._put(mat, A[..., :3], np.stack((A[..., 9] / wide, 1 - (p + (q - p) * f)), -1), A[..., 6:9], A[..., 3:6])
 
 
 def tube(m, path, r, sides=5, col=1., row='bark', slide=0., cap=False, flat=1.):
@@ -324,6 +331,8 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
         d = d + out * size * (np.abs(Z - z0) < thick / 2)
     if shape:
         d = shape(A, Z, d)
+    elif high > 1.5:                                # its top edge is broken back, never a brim
+        d = d - .5 * size * ease((Z / top - .80) / .2) ** 1.5 - np.maximum(d, 0) * ease((Z / top - .7) / .2)
     k = float(np.clip(C.wear * min(1, r) / h, .5, 7)); d = gaussian_filter(d, k, mode=('nearest', 'wrap')); ring = lambda R, d: (R * half[0] + d, R * half[1] + d)
     x, y = ring(R, d); rows = [np.stack((np.cos(A) * x, np.sin(A) * y, Z), -1)]; nt = max(4, round(r * .9 / h / 1.4)); t = np.linspace(0, 1, nt)[1:, None]; edge = rows[0][-1]; c0 = edge.mean(0); f = 1 - t
     c = edge[None] * f[..., None] + c0 * (1 - f[..., None]); zc = edge[:, 2] * f + (1 - f) * (float(np.percentile(edge[:, 2], 70)) + crown * .12 * high); c = np.stack((c[..., 0], c[..., 1], zc + np.minimum(1, r) * C.rough[0] * 1.6 * _noise(np.stack((c[..., 0], c[..., 1], 0 * zc), -1), seed + 11, max(.5, r * .7), 3) * np.sin(pi * np.clip(f, 0, 1)) ** .5), -1); rows.append(c)
@@ -331,12 +340,10 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
     flat = lambda e: np.concatenate((e, np.zeros(c.shape[:2])))
     I = dict(curve=flat(shades(V, d, max(1, .28 * size / h))), open=flat(opened), tone=flat(tone), top=np.concatenate((0 * Z, 0 * zc + 1)), own=np.ones(V.shape[:2]), over=flat(np.clip(np.maximum.accumulate(x[::-1], 0)[::-1] - x, 0, 1.5)), edge=np.full(V.shape[:2], float(high)), light=np.full(V.shape[:2], .95))
     F = grid(*V.shape[:2], True); T = tris or int(np.clip((round_ * high + 3 * r * r) * C.area, 90, limit)); from scipy.spatial import cKDTree
-    X = V.reshape(-1, 3); tree = cKDTree(X); turns = max(1, round(round_ / TILE[0])); T0 = tile or TILE
+    X = V.reshape(-1, 3); tree = cKDTree(X); T0 = tile or TILE
     def made(count):
-        vv, tt = simplify(X, F, count); i = tree.query(vv)[1]; info = {k: e.reshape(-1)[i] for k, e in I.items()}; N, u = normals(vv, tt); p = vv[tt]; m0 = p - np.append(np.asarray(lean, float) * 0, 0)
-        th = np.arctan2(m0[..., 1], m0[..., 0]); th = th + 2 * pi * np.rint((th[:, :1] - th) / (2 * pi)); uv = np.stack((th / (2 * pi) * turns, 1 + p[..., 2] / T0[1]), -1); level = np.abs(u[:, 2]) > .72; uv[level] = p[level][..., :2] / T0[0] + .31
-        if r < 1.4:                                 # small stones have no beds to keep level: each face from its own side
-            b = boxed(np.stack((vv[:, 0], vv[:, 1], vv[:, 2]), -1), tt, u, T0); uv = b + (seed * .37 % 1)
+        vv, tt = simplify(X, F, count); i = tree.query(vv)[1]; info = {k: e.reshape(-1)[i] for k, e in I.items()}; N, u = normals(vv, tt)
+        uv = boxed(np.stack((vv[:, 0], vv[:, 1], vv[:, 2]), -1), tt, u, T0) + (np.array((seed * .37 % 1, 0)))        # each face from its own side: a lump far out never smears the picture
         cv = (info['top'][tt].mean(1) > .5) & (u[:, 2] > .72) if cover else np.zeros(len(tt), bool); return paint(C, vv, tt, N, u, info, tint or _plain, uv, cv)
     m = made(T); m.far = made(max(30, T * .16)); m.seat = seat; m.high = high; m.hulls = []; m.ends = []
     P = np.concatenate((V, V[:, :1]), 1); step = max(1, P.shape[1] // 4); mid = np.array((*(np.asarray(lean, float) * .3), 0.))
@@ -366,5 +373,6 @@ def boulder(C, seed, size, tris=None, worn=.07, sides=9, flat=.72, long=1.25, pa
             u = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-12); f = P.reshape(-1, 3); V = np.stack((f[:, 0], -f[:, 1], f[:, 2]), -1); k = K.mean(-1)
             info = dict(curve=np.clip((k / .9 - .95) / .3, -1, 1), open=0 * k, tone=0 * k + g.uniform(-.6, .6), top=np.zeros_like(k), own=0 * k + 1, over=0 * k, edge=0 * k + size, light=0 * k + 1)
             uv = boxed(V, np.arange(len(V)).reshape(-1, 3), u * (1, -1, 1), tile or TILE, (g.random(), 0)); rows.append((P, uv, np.clip((tint or _plain)(np.stack((P[..., 0], -P[..., 1], P[..., 2]), -1), N, info), .04, 1), N))
-        q.parts[C.mat] = rows
+        del q.parts[C.mat]
+        for P, uv, K, N in rows: dress(q, C, P, uv, K, N, tile or TILE)
     m.seat = m.depth; m.high = m.top; m.ends = []; return m

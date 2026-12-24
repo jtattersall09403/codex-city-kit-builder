@@ -33,6 +33,10 @@ class Kind:
     shape: object = None                            # shape of a cliff run, seeded
     tile: tuple = None
     bank_tile: tuple = None
+    heights: tuple = (('08', .8), ('15', 1.5), ('30', 3.))      # its banks
+    skip: tuple = ()                                # parts of the family this country does not have
+    extra: dict = None                              # {name: f(K, seed)}: what no other country has
+    limit: int = 1500                               # triangles of bare rock in a run, where more grows on it
 
 
 def fringe(K, m, g, share, along=None, z=0., col=(.9, 1., .8), deep=1.):
@@ -52,7 +56,7 @@ def fringe(K, m, g, share, along=None, z=0., col=(.9, 1., .8), deep=1.):
 
 def chunk(K, seed, size, tris=34, tint=None):
     """A small block for a heap: planes only."""
-    return boulder(K.cliff, seed, size, tris=tris, **{**dict(worn=.06, sides=4, flat=.66), **(K.talus or {}), 'beds': False, 'joints': 0}, tint=tint or K.tint)
+    return boulder(K.cliff, seed, size, tris=int(tris * K.limit / 1500), **{**dict(worn=.06, sides=4, flat=.66), **(K.talus or {}), 'beds': False, 'joints': 0}, tint=tint or K.tint)
 
 
 def put(m, q, at, yaw=0., scale=1., hull=True, tip=(0., 0.)):
@@ -111,8 +115,8 @@ def behind(K, m, g, length, high, back=1.7):
 def cheeks(K, m, seed, length, high):
     """The two ends of a made face: the country's own bank coming round it, so that no end stands open."""
     for i, x in enumerate((-.05, length + .05)):
-        q = stand(replace(K.bank, foot=(.2, .5), notch=(), hard=(), flute=0, sway=.1), seed + i, (.75, 1.05), high * 1.02 + .05, taper=.35, crown=.3, tris=80, tint=K.bank_tint or K.tint, seat=.6, tile=K.bank_tile); put(m, q, (x, .72, 0), i * 3.)
-        if K.fringe and K.turfed: card(m, (x - .45, -.10, high + .12), (x + .45, -.10, high + .12), (0, -.12, -.42), row='fringe', bow=.04, slide=i * 1.7, N=(0, -.6, .8))
+        q = stand(replace(K.bank, foot=(.2, .5), notch=(), hard=(), flute=0, sway=.1), seed + i, (.75, 1.05), high * .97, taper=.35, crown=.12, tris=90, tint=K.bank_tint or K.tint, cover=K.turfed, seat=.6, tile=K.bank_tile); put(m, q, (x, .72, 0), i * 3.)
+        if K.fringe and K.turfed: card(m, (x - .45, -.10, high + .05), (x + .45, -.10, high + .05), (0, -.12, -.42), row='fringe', bow=.04, slide=i * 1.7, N=(0, -.6, .8))
 
 
 def held(K, seed, what, length, high):
@@ -148,7 +152,9 @@ def tread(K, m, g, a, b, deep, z, thick, how, tint):
     else:
         nx = 3; x = np.linspace(-.02, 1.02, nx); w = g.uniform(-.045, .045, nx); h = g.uniform(-.02, .02, nx); F = [a + f * L * t - n * k for t, k in zip(x, w)]; bv = .035; top = [np.array((*(q + n * bv), z + e)) for q, e in zip(F, h)]; nose = [np.array((*q, z + e - bv)) for q, e in zip(F, h)]; low = [np.array((*(q + n * .03), z - thick)) for q in F]; back = [np.array((*(q + n * deep), z + .01)) for q in F]; mat = K.cliff.mat; c = g.uniform(.80, 1.02)
         def q4(p0, p1, p2, p3, col):
-            P = np.array((p0, p1, p2, p3)); u = np.stack((P[:, 0] * f[0] + P[:, 1] * f[1], P[:, 2] + (P[:, :2] @ n)), 1) / 3.2 + g.random(2); N = np.cross(P[1] - P[0], P[2] - P[0]); N /= np.linalg.norm(N); rgb = np.clip(tint(np.array([[(p[0], -p[1], p[2]) for p in P]]), np.broadcast_to(N, (1, 4, 3)), {k: np.zeros((1, 4)) + v for k, v in dict(curve=0, open=0, tone=0, top=0, own=1, over=0, edge=9, light=1).items()})[0] * col, 0, 1); m.quad(mat, *P, u, rgb)
+            P = np.array((p0, p1, p2, p3)); u = np.stack((P[:, 0] * f[0] + P[:, 1] * f[1], P[:, 2] + (P[:, :2] @ n)), 1) / 3.2 + g.random(2); N = np.cross(P[1] - P[0], P[2] - P[0]); N /= np.linalg.norm(N); rgb = np.clip(tint(np.array([[(p[0], -p[1], p[2]) for p in P]]), np.broadcast_to(N, (1, 4, 3)), {k: np.zeros((1, 4)) + v for k, v in dict(curve=0, open=0, tone=0, top=0, own=1, over=0, edge=9, light=1).items()})[0] * col, 0, 1)
+            if K.cliff.row: cliff.dress(m, K.cliff, P[[[0, 1, 2], [0, 2, 3]]], u[[[0, 1, 2], [0, 2, 3]]] * .64, rgb[[[0, 1, 2], [0, 2, 3]]], np.broadcast_to(N, (2, 3, 3)))
+            else: m.quad(mat, *P, u, rgb)
         for i in range(nx - 1): q4(nose[i], nose[i + 1], top[i + 1], top[i], c * 1.05); q4(low[i], low[i + 1], nose[i + 1], nose[i], c * .72); q4(top[i], top[i + 1], back[i + 1], back[i], c)
         q4(low[-1], np.array((*(F[-1] + n * deep), z - thick)), back[-1], nose[-1], c * .7); q4(np.array((*(F[0] + n * deep), z - thick)), low[0], nose[0], back[0], c * .7)
     c = (a + b) / 2 + n * deep / 2; m.solid((*c, z - thick / 2), (L, deep, thick), atan2(f[1], f[0]))
@@ -159,7 +165,7 @@ def cliff_stair(K, seed, high=5., how='stone', wide=1.5):
     g = np.random.default_rng(seed); n = int(np.ceil(high / .26)); rise = high / n; go = .40; length = 10. if high <= 5 else 16.; x0 = (length - n * go) / 2
     def slot(s, z, d):
         t = np.clip((s - x0) / go * rise, 0, high) - .16; q = ease((z - t) / .10 + .5) * ease((s - x0 + 1.3) / .5) * ease((length - x0 + 1.4 - s) / .5); return d * (1 - q) + q * (np.minimum(d, .1) * .35 - wide) + (1 - q) * .18
-    m = run(K.cliff, seed, length, high, shape=slot, tris=940, tint=K.tint, cover=K.turfed, back=2.8, limit=1500, tile=K.tile)
+    m = run(K.cliff, seed, length, high, shape=slot, tris=min(940, K.limit), tint=K.tint, cover=K.turfed, back=2.8, limit=1500, tile=K.tile)
     for i in range(n): tread(K, m, g, (x0 + i * go, .02 - g.uniform(0, .05)), (x0 + i * go, wide + .12), 0, 0, 0, 'none', K.tint) if False else _riser(K, m, g, x0 + i * go, go, (i + 1) * rise, rise, wide, how)
     m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
 
@@ -200,7 +206,7 @@ def hollow(K, seed, high=5., wide=5.2, tall=2.9, deep=3.8, length=10.):
     """A shelter under the face. The land must stay at the foot's level as far in as it goes, so its own top reaches back over it."""
     def bite(s, z, d):
         x = (s - length / 2 + .35 * np.sin(z * 1.3)) / (wide / 2 * (1 + .08 * np.sin(s * 2.2))); top = tall * np.sqrt(np.clip(1 - np.abs(x) ** 2.4, 0, 1)) * (1 + .10 * _noise(np.stack((s, 0 * s, 0 * s), -1), seed + 3, 1.8, 2)); q = ease((top - z) / .55) * (np.abs(x) < 1) * (z > -.02); back = deep * ease((1 - np.abs(x)) / .45) * ease((top - z) / (tall * .55)) ** .7; return d - q * np.maximum(back, 0)
-    m = run(K.cliff, seed, length, high, shape=bite, tris=1040, tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
+    m = run(K.cliff, seed, length, high, shape=bite, tris=min(1040, K.limit), tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
 
 
 def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, tris=3600, tile=None, **more):
@@ -228,7 +234,7 @@ def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, 
 
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
-    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed)
+    C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
     def add(name, f): out[name] = f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):
@@ -241,7 +247,7 @@ def family(K, only=None):
         add('StackOut', lambda: run(S, s + 34, 0, 10., turn=60, seat=.6, **kw)); add('StackIn', lambda: run(S, s + 35, 0, 10., turn=-60, radius=5., seat=.6, **kw))
     if 'cap' in K.has:
         def cap(q, L, turn=0, fall=(0, 0), **a):
-            g = np.random.default_rng(q); m = run(K.cap, q, L, 1.1, turn=turn, radius=5. if turn < 0 else 4., fall=fall, seat=0., back=2.8, under=1.5, out=.55, cover=K.turfed, tint=t, solid=.7, h=.08, tris=int(np.clip((L or 5) * 38, 160, 420)), most=20, tile=K.tile, **a); m.under = 1.5
+            g = np.random.default_rng(q); m = run(K.cap, q, L, 1.1, turn=turn, radius=5. if turn < 0 else 4., fall=fall, seat=0., back=2.8, under=1.5, out=.55, cover=K.turfed, tint=t, solid=.7, h=.08, tris=int(np.clip((L or 5) * 38 * K.limit / 1500, 150, 420)), most=20, tile=K.tile, **a); m.under = 1.5
             if K.turfed and K.fringe: fringe(K, m, g, K.fringe)
             return grown('cap', m, q)
         add('Cap06', lambda: cap(s + 40, 6)); add('Cap10', lambda: cap(s + 41, 10)); add('CapOut', lambda: cap(s + 42, 0, 60)); add('CapIn', lambda: cap(s + 43, 0, -60)); add('CapEndL', lambda: cap(s + 44, 5, fall=(2.4, 0))); add('CapEndR', lambda: cap(s + 45, 5, fall=(0, 2.4)))
@@ -249,33 +255,34 @@ def family(K, only=None):
         add('Scree06', lambda: fan(K, s + 50, 6, 1.5, 2.6)); add('Scree10', lambda: fan(K, s + 51, 10, 2.3, 3.8, tris=230, blocks=13, size=(.4, 1.5)))
         def talus():
             g = np.random.default_rng(s + 52); m = fan(K, s + 52, 7, 1.1, 2.8, tris=110, blocks=6, size=(.4, .8))
-            for x, y, z, k in ((1.6, -.5, .2, 1.7), (3.4, -.9, .1, 2.3), (5.2, -.4, .25, 1.5), (2.5, -2.2, -.05, 1.2), (4.6, -2.3, -.1, 1.4), (3.1, .0, 1.15, 1.4)): put(m, boulder(C, int(g.integers(1e6)), k, tris=int(85 * k), tint=t, tile=K.tile, **{**dict(worn=.07), **(K.talus or {})}), (x, y, z - .15 * k), g.uniform(0, 6))
+            for x, y, z, k in ((1.6, -.5, .2, 1.7), (3.4, -.9, .1, 2.3), (5.2, -.4, .25, 1.5), (2.5, -2.2, -.05, 1.2), (4.6, -2.3, -.1, 1.4), (3.1, .0, 1.15, 1.4)): put(m, boulder(C, int(g.integers(1e6)), k, tris=int(85 * k * K.limit / 1500), tint=t, tile=K.tile, **{**dict(worn=.07), **(K.talus or {})}), (x, y, z - .15 * k), g.uniform(0, 6))
             return m
         add('Talus', talus); add('Fallen', lambda: fallen(K, s + 53))
     if 'loose' in K.has:
-        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 520), ('OutcropMid', 3., 2.1, 3., 1000), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(C, q, (L, W), h, taper=.30, crown=.55, sides=6, square=.75, seat=1.6 if h > 2 else 1.1, tris=n, tint=t, tile=K.tile, limit=1500), q))
+        for j, (tag, L, W, h, n) in enumerate((('OutcropLow', 2.6, 1.7, 1.3, 520), ('OutcropMid', 3., 2.1, 3., 1000), ('OutcropTall', 2.9, 2.4, 6., 1450))): add(tag, lambda L=L, W=W, h=h, n=n, q=s + 60 + j: grown('outcrop', stand(C, q, (L, W), h, taper=.30, crown=.55, sides=6, square=.75, seat=1.6 if h > 2 else 1.1, tris=min(n, K.limit - 30), tint=t, tile=K.tile, limit=1500), q))
         for j, (tag, k) in enumerate((('05', .5), ('12', 1.2), ('25', 2.5), ('50', 5.))):
             for i, v in enumerate('AB'): add(f'Boulder{tag}{v}', lambda k=k, q=s + 70 + 2 * j + i, i=i: boulder(C, q, k, parts=1 + (i and k > 1), tint=t, tile=K.tile, **{**dict(flat=(.72, .6)[i], long=(1.2, 1.5)[i]), **(K.talus or {})}))
         add('Ledge', lambda: slab(K, s + 80, 4.4, 3., .7, 420)); add('Shelf', lambda: slab(K, s + 81, 6.4, 4.6, 1.5, 760))
     if 'bank' in K.has:
-        for i, (tag, h) in enumerate((('08', .8), ('15', 1.5), ('30', 3.))):
+        for i, (tag, h) in enumerate(K.heights):
             for j, L in enumerate((4, 8)): add(f'Bank{L}x{tag}', lambda L=L, h=h, q=s + 100 + 10 * i + j: bank(K, q, L, h))
-            add(f'BankOn{tag}', lambda h=h, q=s + 102 + 10 * i: bank(K, q, 8, h, joined=True)); add(f'BankOut{tag}', lambda h=h, q=s + 103 + 10 * i: bank(K, q, 0, h, turn=40, radius=6.)if False else bank(K, q, 0, h, turn=60)); add(f'BankIn{tag}', lambda h=h, q=s + 104 + 10 * i: bank(K, q, 0, h, turn=-60))
+            add(f'BankOn{tag}', lambda h=h, q=s + 102 + 10 * i: bank(K, q, 8, h, joined=True)); add(f'BankOut{tag}', lambda h=h, q=s + 103 + 10 * i: bank(K, q, 0, h, turn=60)); add(f'BankIn{tag}', lambda h=h, q=s + 104 + 10 * i: bank(K, q, 0, h, turn=-60))
     if 'made' in K.has:
         for j, (what, h) in enumerate((('Wattle', .8), ('Wattle', 1.5), ('Logs', 1.5), ('Laid', 1.5))): add(f"{what}{'08' if h < 1 else '15'}", lambda what=what, h=h, q=s + 140 + j: held(K, q, dict(Wattle='wattle', Logs='logs', Laid='stone')[what], 4., h))
     if 'way' in K.has:
         add('StepsBank15', lambda: bank_way(K, s + 150, 1.5, 'log')); add('RampBank15', lambda: bank_way(K, s + 151, 1.5, 'ramp')); add('Landing', lambda: landing(K, s + 152))
-        if 'cliff' in K.has: add('StairCliff', lambda: cliff_stair(K, s + 153))
+        if 'cliff' in K.has: add('StairCliff', lambda: grown('stair', cliff_stair(K, s + 153), s + 153))
         if 'cliff' not in K.has: add('StepsBank08', lambda: bank_way(K, s + 154, .8, 'log'))
     if 'hollow' in K.has: add('Hollow', lambda: grown('hollow', hollow(K, s + 160), s + 160))
-    return out
+    for j, (name, f) in enumerate((K.extra or {}).items()): add(name, lambda f=f, j=j: f(K, s + 170 + j))
+    return {k: f for k, f in out.items() if k not in K.skip}
 
 
 def fallen(K, seed):
     """One great slab that came off the face and lies tipped against it, broken across."""
     g = np.random.default_rng(seed); m = Mesh(); t = {**dict(worn=.07), **(K.talus or {})}; t['flat'], t['long'] = .34, 1.55
     for x, y, z, k, a, tip in ((1.9, -1.5, .55, 4.2, .1, .52), (5., -1.9, .15, 3.1, -.35, .30), (3.7, -3.3, -.05, 1.1, 1., .1), (.2, -3., -.05, .9, 2., .1)):
-        q = boulder(K.cliff, int(g.integers(1e6)), k, tris=int(110 * k), tint=K.tint, tile=K.tile, joints=1, sink=.3, **t); c, s = cos(tip), sin(tip); R = np.array(((1, 0, 0), (0, c, -s), (0, s, c)))
+        q = boulder(K.cliff, int(g.integers(1e6)), k, tris=int(110 * k * K.limit / 1500), tint=K.tint, tile=K.tile, joints=1, sink=.3, **t); c, s = cos(tip), sin(tip); R = np.array(((1, 0, 0), (0, c, -s), (0, s, c)))
         for mat, rows in q.parts.items(): q.parts[mat] = [(P @ R.T, U, K_, N @ R.T) for P, U, K_, N in rows]
         q.hulls = [h @ R.T for h in q.hulls]; put(m, q, (x, y, z), a)
     m.far = None; m.seat = .5; m.high = 2.5; m.ends = []; return m

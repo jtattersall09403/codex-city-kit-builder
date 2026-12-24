@@ -114,7 +114,7 @@ def _weed(n, seed):
     c = r(col); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4), r(cut), r(up)
 
 
-def cover(seed=1, grass=((.012, .018, .004), (.058, .080, .016), (.145, .165, .045))):
+def cover(seed=1, grass=((.018, .026, .006), (.090, .120, .028), (.20, .23, .07))):
     """(colour, height, shine, metres, alpha) of the shared sheet."""
     from . import leaf
     c, h, a, sh = np.zeros((N, N, 3), 'f4'), np.zeros((N, N), 'f4'), np.ones((N, N), 'f4'), np.full((N, N), .08, 'f4'); row = {k: (round(p * N), round(q * N)) for k, (p, q) in ROWS.items()}

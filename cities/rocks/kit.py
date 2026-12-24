@@ -14,7 +14,7 @@ from lite import shade
 from lite.mesh import Mesh
 import countries, parts
 
-SOURCES = [Path(countries.__file__), Path(parts.__file__), ROOT / 'kits/core/lite/cliff.py', ROOT / 'kits/core/lite/rock.py', ROOT / 'kits/core/lite/shade.py']
+SOURCES = [Path(parts.__file__), ROOT / 'kits/core/lite/cliff.py', ROOT / 'kits/core/lite/rock.py', ROOT / 'kits/core/lite/shade.py']
 SKIN = (1., (.4, .4, .4), 24, .25)
 
 
@@ -34,9 +34,16 @@ def make(job):
     f.write_bytes(pickle.dumps(m)); return m
 
 
+def stamp(c):
+    """What a country's pieces are made from: the shared code, and its own character with the functions it names."""
+    import inspect
+    K = countries.KINDS[c]; f = [v for v in vars(K).values() if callable(v)] + [countries.LANDMARK.get(c)]; own = repr([v for v in vars(K).values() if not callable(v)]) + ''.join(inspect.getsource(v) for v in f if v)
+    return hashlib.sha1(b''.join(p.read_bytes() for p in SOURCES) + own.encode()).hexdigest()[:10]
+
+
 def pieces(country, only=None):
-    stamp = hashlib.sha1(b''.join(p.read_bytes() for p in SOURCES)).hexdigest()[:10]; n = [k for k in names(country) if not only or k in only]
-    with ProcessPoolExecutor(4) as ex: return dict(zip(n, ex.map(make, [(country, k, stamp) for k in n])))
+    mark = stamp(country); n = [k for k in names(country) if not only or k in only]
+    with ProcessPoolExecutor(4) as ex: return dict(zip(n, ex.map(make, [(country, k, mark) for k in n])))
 
 
 def grounds():
@@ -68,8 +75,8 @@ def row(country, only=None, wide=34., name=None, turn=0.):
         lo, hi = box[k]
         if x + hi[0] - lo[0] > W + .1: y += deep + 1.5 + .9 * high; x = deep = high = 0.
         R.append((k, (x - lo[0], y - lo[1], 0), 0, 1)); x += hi[0] - lo[0] + 1.1; deep = max(deep, hi[1] - lo[1]); high = max(high, hi[2]); tall = max(tall, hi[2])
-    P = dict(P); P['man'] = scene.person(); P['g'] = scene.ground(lambda X, Y: .04 * scene._noise(np.stack((X, Y, 0 * X), -1), 3, 6, 2), -150, W + 150, -90, y + 300, 3.); R += [('man', (-.9, .4, 0), .4, 1), ('g', (0, 0, 0), 0, 1)]; tell({k: P[k] for k in order})
-    d = max(W * 1.35, (y + tall) * 1.5, 8.); scene.draw(name or f'row-{country}', P, R, [dict(name=name or f'row-{country}', eye=(W * .5 - .1 * W, -d, d * .36 + 1), aim=(W * .5, y * .42, tall * .22), lens=48, size=(1500, 900))], skins=skins())
+    P = dict(P); P['man'] = scene.person(); P['g'] = scene.ground(lambda X, Y: .04 * scene._noise(np.stack((X, Y, 0 * X), -1), 3, 6, 2), -150, W + 150, -90, y + 300, 3., col=lambda X, Y, Z: np.broadcast_to((.22, .28, .09), (*X.shape, 3))); R += [('man', (-.9, .4, 0), .4, 1), ('g', (0, 0, 0), 0, 1)]; tell({k: P[k] for k in order})
+    d = max(W * 1.12, (y + tall) * 1.05, 8.); scene.draw(name or f'row-{country}', P, R, [dict(name=name or f'row-{country}', eye=(W * .5 - .1 * W, -d, d * .36 + 1), aim=(W * .5, y * .36, tall * .16), lens=48, size=(1500, 900))], skins=skins())
 
 
 if __name__ == '__main__':
