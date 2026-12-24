@@ -51,7 +51,14 @@ Gideon was walked in the game at the same spots before and after its streets wer
 10. **Closed is closed.** No missing face in a wall, roof or paving. A gap hidden behind another piece today shows when that piece is cut.
 11. **A far model** for anything outdoors over 7 m: a seventh of the triangles or fewer.
 
-Measure before each push: `python tools/register.py check <kit> --here`.
+**Count as you model, not at the end.** `kits/core/lite/cost.py` counts a place as the game loads it, in seconds, and says each model that is over by its key. Run it on the pieces you changed, before you place them, and on the whole before each push:
+
+```
+python kits/core/lite/cost.py <city> <model> <model>     # these models only
+python kits/core/lite/cost.py <city>                     # the heaviest view and the heaviest 25 squares, and what makes them
+```
+
+`nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. A few landmarks and whole buildings carry `big=True` in their row to `nif.write`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
 
 **Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 0.7 M.
 
