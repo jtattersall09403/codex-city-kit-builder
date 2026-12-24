@@ -81,17 +81,39 @@ def braid():
             P = V(s, y)+e*(L*t)[:, None]+V(-e[1], e[0])*(.10*np.sin(t*3+j)*t)[:, None]
             r = g.uniform(.034, .050)
             B.sinew(np.column_stack([P, .035+.075*(1-t)**2.2]), np.interp(t, [0, .3, 1], [1.1, 1.15, .5])[:, ]*r, .025)
-    sap = []
-    for k in range(9):          # sap has filled the splits of the roots at the far end
-        S = np.linspace(END-4.6+.35*(k % 4), END-.7-.3*(k % 3), 12)
-        F = .28+.31*k+.16*np.sin(S*1.9+k)
-        P = flat(S, F, .0)
-        for q in range(12):
-            P[q, 2] = height(B, P[q, :2])+.002
-        sap.append(B.sinew(P, [.004, .020, .026, .014, .022, .006], .004))
-    B.sap = sap
     B.cut(lambda Q: np.linalg.norm(Q[:, :2]-hole, axis=1)-.43, .05)
     return B
+
+
+def bend(T, N):
+    """Corners and normals of faces from the flat wall to the chamber."""
+    e, q, m = 1e-3, T.reshape(-1, 3), N.reshape(-1, 3)
+    X = bent(q).reshape(T.shape)
+    J = np.stack([(bent(q+e*d)-bent(q-e*d))/(2*e) for d in np.eye(3)], -1)
+    W = np.cross(J[..., 1], J[..., 2])*m[:, :1]+np.cross(J[..., 2], J[..., 0])*m[:, 1:2]+np.cross(J[..., 0], J[..., 1])*m[:, 2:]
+    if np.median(np.linalg.det(J)) < 0:          # the bend turns the wall inside out
+        X, W, T, N = X[:, ::-1], -W.reshape(N.shape)[:, ::-1], T[:, ::-1], N[:, ::-1]
+    W = unit(W.reshape(N.shape))
+    n = unit(np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]))
+    return X, np.where((W*n[:, None]).sum(-1, keepdims=True) < 0, n[:, None], W), T, N
+
+
+def sap(M):
+    """Sap has filled the splits of the roots at the far end: thin veins of it that lie on the roots and run down with them."""
+    B, D, g = braid(), mesh.Mesh(), np.random.default_rng(6)
+    for r in [q for q in B.roots if q.P[:, 0].min() > END-5.2 and q.P[:, 0].max() < END-.5 and q.R.max() > .05][:26]:
+        k = np.linspace(.08, .92, 16)*r.s[-1]
+        P = r.point(k, np.full(16, 0.))*0+np.stack([np.interp(k, r.s, r.P[:, c]) for c in range(3)], -1)
+        P[:, 1] += .012*np.sin(k*9)
+        P[:, 2] = [height(B, q[:2]) for q in P]
+        if abs(np.diff(P[:, 2])).max() > .09:
+            continue
+        B.lay(D, P, g.uniform(.020, .034), .3, AMBER, 1., 4, .10, .2)
+    for mat, rows in D.parts.items():
+        for t, uv, c, n in rows:
+            X, W, _, _ = bend(np.asarray(t), np.asarray(n))
+            flipped = not np.allclose(X[0, 0], bent(np.asarray(t)[0, :1])[0])
+            M.parts.setdefault(mat, []).append((X, np.asarray(uv)[:, ::-1] if flipped else uv, np.asarray(c)[:, ::-1] if flipped else c, W))
 
 
 def height(B, p):
@@ -107,18 +129,9 @@ def walls():
     edge = math.pi/2*GIRTH+.10
     T, N = B.solid(.042, 92000, lo=(0, -edge, -.14), hi=(END, edge, .36), agg=4, keep=lambda c: c[:, 2] > -.13)
     T[..., 0] = np.clip(T[..., 0], 0, END)
-    X, e = bent(T.reshape(-1, 3)).reshape(T.shape), 1e-3
-    # the normals are bent as the wall is
-    q, m = T.reshape(-1, 3), N.reshape(-1, 3)
-    J = np.stack([(bent(q+e*d)-bent(q-e*d))/(2*e) for d in np.eye(3)], -1)
-    W = np.cross(J[..., 1], J[..., 2])*m[:, :1]+np.cross(J[..., 2], J[..., 0])*m[:, 1:2]+np.cross(J[..., 0], J[..., 1])*m[:, 2:]
-    if np.median(np.linalg.det(J)) < 0:          # the bend turns the wall inside out
-        W = -W
-        X, W, T, N = X[:, ::-1], W.reshape(N.shape)[:, ::-1], T[:, ::-1], N[:, ::-1]
-    W = unit(W.reshape(N.shape))
-    n = unit(np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]))
-    W = np.where((W*n[:, None]).sum(-1, keepdims=True) < 0, n[:, None], W)
-    wet, cut_ = np.array([.80, .64, .47]), lambda t: np.stack([t[..., 0]+.10*np.sin(t[..., 1]*5), t[..., 1]+.16*np.sin(t[..., 0]*1.9)+.07*np.sin(t[..., 0]*5.3+t[..., 1]*3)], -1)/mesh.TILE[STRAND]          # old wet wood; and how the bark lies between the roots
+    X, W, T, N = bend(T, N)
+    hands = np.array([(q[1], (q[2]-math.pi/2)*GIRTH) for q in placed()])
+    wet, cut_ = np.array([.72, .56, .40]), lambda t: np.stack([t[..., 0]+.10*np.sin(t[..., 1]*5), t[..., 1]+.16*np.sin(t[..., 0]*1.9)+.07*np.sin(t[..., 0]*5.3+t[..., 1]*3)], -1)/mesh.TILE[STRAND]          # old wet wood; and how the bark lies between the roots
     for a in np.arange(0, END, 1.):          # a metre at a time, so that each face asks only the roots near it
         k = (T.mean(1)[:, 0] >= a) & (T.mean(1)[:, 0] < a+1)
         if not k.any():
@@ -131,11 +144,13 @@ def walls():
         o = B.hollow(t.reshape(-1, 3), h.reshape(-1, 3), reach=(.04, .09, .20), low=.10).reshape(-1, 3)
         f = B.hollow(c, unit(h.mean(1)), reach=(.04, .09, .20), low=.10)[:, None]
         o = np.minimum(o, .4*o+.6*f)*shade(t[..., 0])*1.35
-        amber = np.array([any(r is q for q in B.sap) for r in L])[who] & (near.min(0) < .012)
+        far = np.linalg.norm(c[:, None, :2]-hands[None], axis=2).min(1)
+        o = o*np.interp(far, [.12, .30, .62], [.50, .55, 1.])[:, None]          # it lies in shadow behind a hand
         tint = (.80+.40*np.array([r.u0/3 for r in L]))[who][:, None]
-        for w, mat in ((amber, AMBER), (~amber & ~bare, STRAND), (~amber & bare, STRAND)):
+        for w in (~bare, bare):
             if w.any():
-                M.tris(mat, X[k][w], cut_(t[w]) if (w & bare).any() else B.bark(t[w], STRAND, L), np.ones((w.sum()*3, 3)) if mat == AMBER else (o[w]*np.where(bare, .62, tint[:, 0])[w][:, None]).reshape(-1, 1)*wet, W[k][w])
+                M.tris(STRAND, X[k][w], cut_(t[w]) if (w & bare).any() else B.bark(t[w], STRAND, L), (o[w]*np.where(bare, .62, tint[:, 0])[w][:, None]).reshape(-1, 1)*wet, W[k][w])
+    sap(M)
     return M
 
 
@@ -289,7 +304,7 @@ def sockets(M):
 KINDS = [dict(n=2, thumbs=1, size=.29, sides=3, segs=2, fan=.30, wide=1.05, fat=.125, uneven=.08, lengths=(1.05, .90), point=True), dict(n=0, thumbs=1, fused=.42, size=.31, sides=3, segs=1, wide=1.3, point=True), dict(n=0, thumbs=0, fused=.95, size=.29, sides=3, segs=2, wide=.85),
          dict(n=3, thumbs=0, size=.30, sides=3, segs=2, fan=.52, uneven=.15, point=True, lengths=(1.2, 1.4, 1.15), fat=.080), dict(n=3, thumbs=1, size=.33, sides=3, segs=2, fan=.62, uneven=.1, point=True, lengths=(1.25, 1.45, 1.2), fat=.080, wide=1.1),
          dict(n=9, thumbs=0, size=.29, sides=3, segs=2, fan=1.0, uneven=.12, point=True), dict(n=6, thumbs=1, size=.25, sides=3, segs=2, fan=.5, uneven=.18, point=True),
-         dict(n=4, thumbs=1, size=.235, sides=3, segs=2, fan=.32, uneven=.05, point=True), dict(n=4, thumbs=1, size=.172, sides=4, segs=3, fan=.22, point=True)]
+         dict(n=4, thumbs=1, size=.235, sides=3, segs=2, fan=.40, uneven=.05, point=True), dict(n=4, thumbs=1, size=.172, sides=4, segs=3, fan=.30, point=True)]
 WHERE = [(0, 9.5), (0, 12), (7, 14.5), (1, 18), (1, 20), (10.5, 21), (13, 24), (16.5, END-1.6), (21.8, END-1.6)]
 FINDS = [("a", 3.4, 1), ("b", 6.6, 2.55), ("c", 9.6, .62), ("d", 12.4, 2.6), ("e", 16.4, .60), ("f", 18.7, 2.62), ("g", 21.6, .55), ("h", 23.6, 2.55)]          # id, where along, where round
 
@@ -354,9 +369,9 @@ def placed():
                 continue
             if np.linalg.norm((q-wall)[:2]) < 1.05 and q[2] < 1.7:          # nothing crowds the wall at the end
                 continue
-            curl = g.uniform(.9, 1.) if g.random() < .14 else g.uniform(.10, .40)
-            # palm up; from over a person's eyes they reach down, and one sees into them all the same
-            row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-.45, .45), (g.uniform(-.35, .35), g.uniform(-.45, .10) if q[2] < 1.25 else g.uniform(-1.1, -.6)))
+            curl = g.uniform(.9, 1.) if g.random() < .14 else g.uniform(.04, .26)
+            # palm up and a little towards whoever comes in; from over a person's eyes they reach down, and one sees into them all the same
+            row = (k, s, f, curl, int(g.integers(1e6)), -g.uniform(.45, 1.05), (g.uniform(-.35, .20), g.uniform(-.25, .25) if q[2] < 1.25 else g.uniform(-1.1, -.6)))
             M = mesh.Mesh()
             one(M, *row)
             t = np.concatenate([v[0].reshape(-1, 3) for v in M.parts[SKIN]])

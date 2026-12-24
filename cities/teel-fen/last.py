@@ -12,7 +12,7 @@ from grown import spline  # noqa: E402,I001
 
 def woman(face):
     F = Figure(400, 1.)
-    F.size, F.rise = .86, (.02, .10)
+    F.size, F.rise, F.reach = .86, (.02, .10), .90
     B, M = F.B, F.M
     B.fine = 3.2           # her bark is the closest of all
     # she sits on her heels: shins along the ground behind the knees
@@ -36,9 +36,9 @@ def woman(face):
         B.limb([(q*.02, -.090, .950), (q*.085, -.097, .893), (q*.150, -.097, .846)], [.044, .050, .058], .06, n=6)
         B.limb([(q*.055, -.085, .770), (q*.148, -.092, .826)], [.085, .056], .05)
         del B.limbs[-2:]       # shape only: the bark there is the trunk's
-    F.tail((.03, -.36, .22), (.18, -.62, .09), (.46, -.76, .055), (.74, -.62, .04), (.90, -.36, -.02), r=.080, root=(0, -.17, .30))
+    F.tail((.03, -.36, .22), (.18, -.62, .09), (.46, -.76, .055), (.74, -.62, .04), (.90, -.36, -.02), r=.068, root=(0, -.17, .30))
     neck, at, look = V(.004, -.085, .905), V(.010, -.020, 1.085), V(-.10, 1, -.30)
-    P = F.head(at, look, .92, neck=neck, blank=not face, jaw=.84, brow=.72, horns=0, crest=0, spikes=0, seed=5, faces=1900 if face else 1300)
+    P = F.head(at, look, .92, neck=neck, blank=not face, jaw=.56, brow=.72, horns=0, crest=0, spikes=0, seed=5, faces=1900 if face else 1300)
     if not face:
         # a smooth oval: her grower had not begun on it
         f = unit(look)

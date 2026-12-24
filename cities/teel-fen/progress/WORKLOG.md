@@ -5,7 +5,7 @@ At 90 or over: **8 of 8**
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline, black on white, beside the other places | 90 | nothing: [outline.jpg](outline.jpg) | 8109bda |
-| 2. The beast, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | 8109bda |
+| 2. The crocodile, its spots, its ways in, the ring round the tree: exported first | 90 | nothing: models, bases, spots and spaces are written | 8109bda |
 | 3. Grown root as a family | 90 | nothing: [the page](../../../kits/root-and-sap/README.md) | a925c9b |
 | 4. The last figure, the twelve kinds, the line | 90 | see below | eb8d340 |
 | 5. The egg house, furnished | 90 | see below | a925c9b |
@@ -54,59 +54,61 @@ A reader who was told nothing looked at 24 pictures and was hard on them: 14 bro
 After that the lead asked for two things more, and both are done: along the first half of the room the hands stand up from the wall, open, with long spread fingers
 and their palms towards the way in, and there are fewer paws and paddles; and the kneeling figure's hair falls to her nape, over thinner roots that leave her legs clear.
 
-## The third sitting: form and material, after the budget was raised
+## The third sitting: made again from the lead's four studies
 
-Every model was made again, since the first pictures were basic all through. The lead's new room was 250,000 triangles outside and 12 sheets.
+The story changed on 24 December (the note at the top of the [brief](../../../docs/briefs/teel-fen.md)), and the lead put four pictures to work from in
+[studies](../studies/README.md). Every model was then made again. The sections above tell of models that no longer stand.
+None of the pictures left for studies was used: the four answered every question. Spent here: 0 pictures, 0 dollars.
 
-| Where | What was done |
+| Study | What was made from it |
 |---|---|
-| All bodies | two sizes of root are woven round every limb and sink into it, with loose ends; the feet are forked roots, the horns are round and the plumes stand in three rows |
-| The posts at the far end | fingers with knuckles, tapered |
-| The last figure | 49 strands of hair in three layers, finer skin, hands of seven-sided fingers; the grain runs down the face without a join |
-| The egg | three layers of strands that wrap, cross and split; a torn lip of three folds; two root props under it; a bound doorway; forked roots at the foot; a woven wall inside |
-| The beast | layered roots and doubled ribs on the back, a healed edge to the open belly, a woven tail that frays, spines that are broken bundles, and ribs and long roots inside |
-| The slump | an arch of woven roots with forks, a clodded bank with root ends and hanging strands |
-| The room of hands | every hand is grown as one mass with knuckles, webs, a hollow palm and claws, and its arm comes out of roots in the wall; roots run over the walls; the amber is drops with a body, in sockets of root |
+| The crocodile | a long low body on its side, 30 metres from the stump to the end of the tail; two rows of keeled plates; four legs with shoulders, elbows and clawed feet, one of them up in the air; one thick tail; a splintered stump to walk in by; an open belly with ribs; shelf fungus above |
+| The guards | each body is built of roots laid as muscle lies, over thin masses, with dark valleys between them; Argonian heads of their own, long in the jaw, with horns, brows and spikes; wraps pared from the same wood on ten of them; two with a spear of one straight root; roots spread from under every foot. They look outward, over the walk |
+| The room of hands | the wall is one mass of 560 roots as thick as arms, which cross, part and lie over one another; three roots turn out of it into every wrist; the hands stand apart, palm up, rough by the way in and fine at the back; a shelf with shavings; sap in the splits at the far end |
+| The egg | thick roots climb it both ways, cross and split, and close in a collar round the smoke hole; the lip carries roots down from the crown |
+| The last figure | the same method, finer: she kneels with one hand held out, once with a smooth oval and once with her face |
 
 ## Left at 90
 
-- The reader took these for faults, and the [brief](../../../docs/briefs/teel-fen.md) asks for them: a face with no features, heads that stand on legs, a beast with no head, bodies that repeat from one to the next with small changes.
-- A few slivers a millimetre or two wide can be seen from behind: 26 of 83,246 faces outside, 19 of 13,907 in the room of hands.
-- The bank behind the arch of the slump has straight edges close to, and a hair of sky shows between its strands. The marsh's own plants stand there in the game.
-- Looking along the room, some arms are seen end on against the dark and can pass for broken roots at first.
-- The hearth is a low ring of mud and reads as a slab until its fire is lit.
+- The hat, the scarf, the bowls and the shells of the studies are ready-made pieces and have spots; the pictures do not show them.
+- No green shoots at the collars of the guards: the family has no leaf sheet, and moss stands in the hollows.
+- The [brief](../../../docs/briefs/teel-fen.md) asks for a face with no features, heads that stand on legs, and a crocodile with no head.
+- Looking along the room, some hands are seen end on and can pass for roots at first.
 - The furniture has been checked by its real sizes, but the ready-made pieces from the game and its mods are not here to be looked at.
 
 ## Decisions
 
 | What | Why |
 |---|---|
-| The pictures are read once more after everything was made again, and not before | the old pictures showed models that no longer exist |
+| Heads, shoulders, arms, hips and tails follow the lead's numbers from a real Argonian: heads a third shorter, arms a fifth shorter, shoulders wider | they were too long in the snout and the arm; the numbers are in `head`, `torso`, `arm` and `tail`, once for all |
+| The hands turn their palms up and a little towards the way in | flat palms are seen on edge from a person's eyes |
+| The lantern in the egg gives light and the hearth under the lip only glows | they stand 5.0 metres apart and the nearest allowed is 8.4; the lit doorway is what one sees from the road, and the egg would be dark without it |
+| The hearth, not the lantern, was made to glow | embers under a pot look right without a light of their own, and the lantern's light reaches them through the doorway |
+| The bodies are thin masses with roots laid over them, and no longer smooth masses wrapped in strands | wrapped strands read as rope at any thickness; roots of true size that join narrowly read as muscle, for the same number of triangles |
+| The four legs of the crocodile carry no part of the opening; five ribs cross it | a leg in the middle would be a fifth, and two ways in of more than 1.6 metres are left between the ribs |
+| One hind leg stands up in the air | it is what one sees first over the rise, and nothing else at Teel-Fen has that outline |
+| The room has 121 hands and no longer 138 | each has to be seen alone; closer than this they read as branches |
+| The hands are paler than the wall | pared wood is paler than bark, and they are found by it in low light |
+| The room of hands holds one shelf and no other furniture | it is where the growers worked; nobody lives there |
+| From the tree the line runs from kind 12 back to kind 1, one step at a time | the oldest are the crudest and stand furthest off |
+| The three sit, stand and sleep in the south half of the belly | they have their backs to the stump there, and the open side shows them to the archer |
+| In the north end the crate and the jars stand nearer the middle than before | the wall of the crocodile curves in over the floor there |
 | The room of hands is eight models and no longer four | none is over 40,000 triangles, and the game leaves out the lengths that are far off |
 | The last figure, the way down and the lengths of the room count as landmarks in the cost check, as the egg and the beast do | each is one thing of its kind, seen from a step away |
-| The lantern in the egg and the hearth under its lip stand 5 metres apart, and the cost check wants 8.4 | that measure is of street lamps; these are one light inside a shell and one outside it, and the brief asks for both |
-| The beast counts as a landmark in the cost check | it is entered, and the brief gives it 9,000 triangles |
 | All 34 figures are models of their own, 12 kinds with two or three shapes of each | a changed arm on one model shows as a copy at ten metres; a shape costs one small file and no more triangles on the screen |
-| From the tree the line runs from kind 12 back to kind 1, one step at a time | the brief's own order: each a little worse than the one before it |
 | One of the figures with backward knees stands apart by the road | the [brief](../../../docs/briefs/teel-fen.md) calls for a middling one there, whose knees go wrong |
 | The slump lies behind the twentieth figure from the tree, now at x -5.6 and no longer at -20 | the line became shorter, and in the brief the slump lies behind that figure |
 | The slump goes down northward from the line | the walk along the line is on its south side, so the way down is seen from it |
 | The ground is changed only under the beast and the egg and in the slump | the survey is the real ground; all else stands on it as it is |
 | The sheets are painted by code from the shared bark recipe: strand, skin, mud, moss, amber | five sheets of the six allowed, and no bake |
-| The beast's third leg goes down into the mud like a post | five legs, no two alike; and it carries the middle of the opening |
 | The pull request has the title given in the message that began the session | it is later than the brief's |
 | The line ends at x -60, y -6.5, with 2 metres between figures by the tree and 5 at its end | asked for on pull request 13, on 24 December |
 | The egg stands on its blunt end, 5.5 across and 4.9 high | its floor is then 4.5 metres across and takes three beds, a chest and a low table with a clear middle |
 | The rack for spears is two forked roots and a third laid across: a new small piece | tried first: the weapon racks of the game and its mods, which are sawn boards with iron |
 | `bow.sedge` is at (-148, -43), south-west of the beast's south end | the shell closes the south end; found by rays, this is the most southerly point on rising ground from which all three can be seen |
-| The three sit, stand and sleep between the first leg and the middle one | they have their backs to the north end there, and the open side shows them to the archer |
 | `vision` is at (74, -14) looking a little south of west | found by rays: the tree, the last figure and the beast's back come within 38 degrees, and most is seen of all three |
 | No floor of ours lies in the beast | the marsh is its floor, made level at 1.98 |
 | The way into the egg begins outside its shell in the furnishing check | there is no leaf to swing inside |
-| The hands stand in thirty groups that each reach one way, with bare wall between | hands spread evenly looked like a pattern, and no two groups are alike |
-| The room of hands is one surface in four lengths and holds no furniture | nobody lives there, and the game can leave out the lengths that are not in view |
-| The room has 138 hands and no longer 194 | each now has a root round its foot, and the limit for the room is the same |
-| Faces of the hands that nobody can see from the way through are left out | the faces saved are enough for a dozen more hands |
 | Sleeping mats, not beds with frames, in the egg | the three who live there are poor |
 | The mat at the tree lies more than 6 metres from its middle | by the brief, nothing of ours goes into that ring |
 | A thin face whose back can be seen has a second one three millimetres behind it | the game does not draw the back of a face, and both faces in one place would flicker |

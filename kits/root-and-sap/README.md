@@ -1,10 +1,11 @@
 # Grown root
 
-Root that has grown into a shape: a beast's hide, a figure, an egg one can live in, the wall of a chamber. It was made for Teel-Fen and is
+Root that has grown into a shape: a crocodile's hide, a figure, an egg one can live in, the wall of a chamber. It was made for Teel-Fen and is
 for every place that needs something alive and wooden. All sizes are metres.
 
 | Part | Where | What it gives |
 |---|---|---|
+| Bundle | `grown.Body.sinew`, `.hollow` | roots of true thickness laid side by side over a thin mass, joined narrowly, and the shade that belongs in the valleys between them. This is how the figures, the crocodile, the egg and the walls of the room are made: begin with it |
 | Strand | `grown.Body.strand`, `grown.tube` | a root that lies on a body, half sunk in it, or one that hangs free |
 | Join | `grown.Body.limb` | two or more roots that flow into one another, with the bark laid along each of them |
 | Chamber wall | `chamber.Chamber.wall`, `.vein`, `.ribs` | the inside of a tunnel or a room, along a winding line, with roots over it |
@@ -15,7 +16,7 @@ for every place that needs something alive and wooden. All sizes are metres.
 ## A body
 
 Give it plain masses, then ask for a mesh with the number of faces your limit allows. No bake is needed: the largest body at Teel-Fen takes
-about five seconds.
+less than a minute.
 
 ```python
 from grown import Body, STRAND
@@ -27,6 +28,16 @@ T, N = B.solid(.05, 1800)                                                   # co
 M.tris(STRAND, T, B.bark(T, STRAND), .9, N)
 ```
 
+A body of bundles: thin masses first, then `B.sinew(points, thicknesses, .01)` for every root, then
+
+```python
+T, N = B.solid(.0125, 5000)
+C = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3))                            # from .12 in a valley to 1 on a ridge
+M.tris(STRAND, T, B.bark(T, STRAND, B.roots), C[:, None].repeat(3, 1), N)
+```
+
+Give `hollow` a longer `reach` on something large: (.04, .09, .20) for a wall.
+
 ## A chamber
 
 ```python
@@ -36,7 +47,8 @@ C.wall(M, 0, C.end); C.floor(M, 0, C.end); C.ribs(M, 0, C.end); C.solids(M, 0, C
 p, n = C.skin(3.2, .6), C.inward(3.2, .6)                                   # a point of the wall and the way it faces, to set something on it
 ```
 
-Twenty-nine metres of it cost 2,800 triangles.
+Twenty-nine metres of it cost 2,800 triangles. For a wall that is seen from a step away, make it flat as a body of bundles and bend it into the chamber, as
+`braid` and `walls` do in `cities/teel-fen/room.py`: 92,000 triangles, in eight models.
 
 ## Look
 

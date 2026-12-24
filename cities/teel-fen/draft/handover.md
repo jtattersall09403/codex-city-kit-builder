@@ -21,12 +21,12 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 | Thing | Count |
 |---|---|
 | Placements outside | 40, the last figure twice among them (one is switched off), and the gap in the slump |
-| Placements in the room of hands | 4, and the gap |
-| Models | 45, and 3 far models (beast, egg, mouth of the slump) |
+| Placements in the room of hands | 8, and the gap |
+| Models | 49, and 3 far models (crocodile, egg, mouth of the slump) |
 | Sheets | 5 pairs, in `Argonia/RootAndSap`: one at 2048, three at 1024, one at 512 with a glow |
 | Doors | 1 with its partner: `teel-fen/slump` and `teel-fen/hands/gap`. Neither has a leaf |
 | Rooms | 1: `RoomOfHands` |
-| Furnished outdoor spaces | 6: the egg, its lip, the mat by the tree, the creek, the north and south ends of the beast |
+| Furnished outdoor spaces | 6: the egg, its lip, the mat by the tree, the creek, the north and south ends of the crocodile |
 | Spots | 42, each id of the brief among them |
 
 ## Cost
@@ -49,6 +49,7 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 - Eight small ready-made things at `hand.a` to `hand.h`. Each spot is the middle of the empty place in a shut hand; `out` is the way that the palm faces, and
   `size` is the most room there is.
 - The straw hat, the scarf, the bowl and the spears have a spot each marked `ours: held`, which means a ready-made piece from the game or its mods; no number was found for these.
+- The lantern in the egg is the one light there; the hearth is a `fires.json` row with `light: false` and only glows.
 - The light from above in the room of hands is a `daylight` row with the foot of its beam; the beam itself is the game's own piece.
 - Two more lights there have rows in `room.json`: `gap`, the daylight that comes in with a person, and `amber`. Without `gap` the hands by the way in are hard to see.
 - Ground cover: the marsh's own. The tufts in the pictures are for the pictures alone.
@@ -56,7 +57,7 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 ## What differs from the [brief](../../../docs/briefs/teel-fen.md)
 
 - The line has 34 figures and ends at x -60, y -6.5. The slump lies behind the twentieth figure from the tree, at x -5.6.
-- The three sap-takers, who are the enemies here, and their fire are in the hollow body between its first leg and its middle one, 171 metres or more from the tree, the mat and the egg. None of
+- The three sap-takers, who are the enemies here, and their fire are in the south half of the hollow crocodile, 171 metres or more from the tree, the mat and the egg. None of
   them can be seen from there or from the end of the line, by rays against the real ground.
 
 ## What is left

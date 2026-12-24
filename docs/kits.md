@@ -42,7 +42,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
-| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 83,267 triangles, 67 draws outside; 13,907 in the room of hands; the five sheets of its family and none of its own |
+| **Teel-Fen** | An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 83,267 triangles, 67 draws outside; 13,907 in the room of hands; the five sheets of its family and none of its own |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
@@ -84,7 +84,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Root and Sap (the Root-Roads) | mesh | none | field | none | stone (1); openings (1) |
+| Root and Sap (the Root-Roads) | mesh | none | field | none | fibre (1); stone (1); openings (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | none | none | none | none | nothing |
@@ -101,7 +101,7 @@ The last column counts functions whose names say they do a job a shared file doe
 
 ## What is each kit's own, and never used elsewhere
 
-* **Teel-Fen**: the line of root people; the last figure, with and without her face; the beast with five legs; the egg; the room of hands.
+* **Teel-Fen**: the line of root guards; the last figure, with and without her face; the wooden crocodile; the egg; the room of hands.
 * **Gideon**: its cranes and boats; the carved lotus arch and water spouts of the castle gate; the arena; the East Bridge; its 21 sign emblems and banners.
 * **Giovesse**: the breached keep and its undercroft.
 * **Gideon South Watch**: the lean of the tower and its bell.

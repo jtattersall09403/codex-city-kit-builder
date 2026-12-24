@@ -131,7 +131,7 @@ def spread(F, k=.012):
                 B.sinew([q, q+e*l*.5-(0, 0, r*.2), q+e*l-(0, 0, .10)], [r*.8, r*.65, r*.4], .02)
 
 
-def head(at, look, size=1., up=(0, 0, 1), jaw=1., gape=0., eyes=True, horns=2, sweep=1., horn_len=1., crest=4, spikes=3, seed=0, faces=800, blank=False, brow=1.):
+def head(at, look, size=1., up=(0, 0, 1), jaw=.60, gape=0., eyes=True, horns=2, sweep=1., horn_len=1., crest=4, spikes=3, seed=0, faces=800, blank=False, brow=1.):
     """An Argonian head as its own mass. Returns (body, what is added after it is meshed, P: where a point of the skull lies)."""
     g = np.random.default_rng(seed)
     B, s = Body(seed), size
@@ -143,16 +143,16 @@ def head(at, look, size=1., up=(0, 0, 1), jaw=1., gape=0., eyes=True, horns=2, s
     j = lambda y: y if y < .05 else .05+(y-.05)*jaw
     turn = np.stack([r, f, u], 1)
     B.ball(P(0, -.030, .006), V(.128, .200, .130)*s, .03, turn)
-    main = B.limb([P(0, -.13, 0), P(0, .03, .000), P(0, j(.12), -.014), P(0, j(.205), -.032), P(0, j(.268), -.046)], V(.045, .060, .042, .034, .027)*s, .03*s, up=r, flat=.80)
+    main = B.limb([P(0, -.13, 0), P(0, .03, .000), P(0, j(.12), -.014), P(0, j(.205), -.032), P(0, j(.268), -.046)], V(.045, .060, .052, .046, .038)*s, .03*s, up=r, flat=.86)
     late = []
     if blank:
         return B, late, P, main
-    B.limb([P(0, .075, .040), P(0, j(.13), .016), P(0, j(.19), -.002), P(0, j(.262), -.018)], V(.016, .011, .012, .017)*s, .012*s, up=r)          # the bridge of the nose, and the nose
+    B.limb([P(0, .070, .046), P(0, j(.13), .030), P(0, j(.19), .012), P(0, j(.262), -.010)], V(.018, .015, .016, .021)*s, .012*s, up=r)          # the bridge of the nose, and the nose
     B.limb([P(0, -.03, -.045), P(0, j(.12), -.062-gape*.3), P(0, j(.245), -.072-gape*.4)], V(.055, .036, .016)*s, .006*s, up=r, flat=.7)          # what is seen between the jaws
     for q in (-1, 1):
-        B.sinew([P(q*.064, .015, -.034), P(q*.050, j(.09), -.042), P(q*.037, j(.18), -.054), P(q*.014, j(.270), -.062)], V(.012, .015, .014, .014)*s, .008*s, 9)       # upper lip
-        B.sinew([P(q*.066, -.075, -.036), P(q*.062, -.005, -.074-gape*.2), P(q*.042, j(.11), -.086-gape*.6), P(q*.013, j(.242), -.086-gape)], V(.022, .029, .020, .017)*s, .010*s, 10)       # the lower jaw
-        B.cut(Body(1).limb([P(q*.086, -.030, -.044), P(q*.074, .04, -.057-gape*.3), P(q*.058, j(.12), -.066-gape*.4), P(q*.034, j(.235), -.075-gape*.5), P(0, j(.290), -.076-gape*.5)], V(.004, .007, .008, .008, .008)*s+gape*.3, n=10).near_only, .004*s)          # the mouth
+        B.sinew([P(q*.064, .015, -.034), P(q*.055, j(.09), -.044), P(q*.046, j(.18), -.056), P(q*.022, j(.270), -.062)], V(.012, .016, .016, .017)*s, .008*s, 9)       # upper lip
+        B.sinew([P(q*.066, -.075, -.036), P(q*.062, -.005, -.074-gape*.2), P(q*.047, j(.11), -.090-gape*.6), P(q*.020, j(.242), -.092-gape)], V(.022, .030, .023, .021)*s, .010*s, 10)       # the lower jaw
+        B.cut(Body(1).limb([P(q*.086, -.030, -.044), P(q*.074, .04, -.057-gape*.3), P(q*.066, j(.12), -.068-gape*.4), P(q*.046, j(.235), -.076-gape*.5), P(0, j(.290), -.076-gape*.5)], V(.004, .007, .008, .008, .008)*s+gape*.3, n=10).near_only, .004*s)          # the mouth
         B.sinew([P(q*.020, j(.150), .014), P(q*.046, .105, .040*brow), P(q*.071, .040, .056*brow), P(q*.078, -.045, .052), P(q*.062, -.125, .034)], V(.007, .014, .018, .017, .009)*s, .006*s, 12)       # brow
         B.sinew([P(q*.038, j(.13), -.012), P(q*.062, .060, -.018), P(q*.078, -.01, -.014), P(q*.072, -.09, .004)], V(.009, .016, .024, .015)*s, .008*s, 9)       # cheek
         B.sinew([P(q*.026, .06, .068), P(q*.036, -.02, .084), P(q*.032, -.11, .062)], V(.007, .016, .009)*s, .006*s, 6)
@@ -161,7 +161,7 @@ def head(at, look, size=1., up=(0, 0, 1), jaw=1., gape=0., eyes=True, horns=2, s
             B.cut(lambda Q, c=c: np.linalg.norm(Q-c, axis=1)-.021*s, .004*s)
             late.append(lambda M, c=P(q*.050, .080, .014), o=unit(r*q*.75+f*.5): tube(M, [c-o*.012*s, c, c+o*.011*s], V(.015, .015, .010)*s, 7, SKIN, .30, round_=.5))
             B.sinew([P(q*.042, j(.122), .002), P(q*.066, .088, -.010), P(q*.076, .046, .000)], V(.005, .008, .006)*s, .004*s, 6)       # the lid below it
-        B.cut(lambda Q, c=P(q*.019, j(.274), -.030): np.linalg.norm((Q-c), axis=1)-.0095*s, .004*s)
+        B.cut(lambda Q, c=P(q*.022, j(.300), -.026): np.linalg.norm((Q-c), axis=1)-.0095*s, .004*s)
     add = lambda pts, R, sides, c: late.append(lambda M: tube(M, spline(pts, max(5, 2*len(pts)+1)), V(*R)*s, sides, STRAND, c))
     for i in range(horns):
         q, k = -1 if i % 2 else 1, i//2

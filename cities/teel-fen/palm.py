@@ -13,6 +13,7 @@ from grown import spline  # noqa: E402,I001
 
 def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fused=None, uneven=0., thick=.40, wide=1., fat=.054, lengths=None, faces=560, tone=1., shade=.6, count=4, scar=False):
     """at, n: where it leaves the wall and the way the wall looks. w: the wrist. The roots it stands on are the wall's own."""
+    mat = SKIN if count == 4 and fused is None else STRAND          # scales are pared on the good ones alone
     g, M, B = np.random.default_rng(seed), mesh.Mesh(), Body(seed)
     B.fine = 4. if count >= 4 and fused is None else 2.6          # pared: the finer the hand, the closer the grain
     at, w, d, p, S = V(*at), V(*w), unit(V(*d)), V(*p), size
@@ -71,7 +72,7 @@ def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fuse
     T, N = B.solid(max(.0052, min(.030*S, r*.50 if r else 1)), faces, lo=lo, hi=hi, agg=4, keep=lambda C: (C-at) @ n > -.11)
     out = np.clip(((T-at) @ n)/max(L*.8, .05), 0, 1)[..., None]
     o_ = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3), reach=(.008, .02, .045), low=.3).reshape(-1, 3, 1)
-    M.tris(STRAND, T, B.bark(T, STRAND), tone*(shade*.75+(1-shade*.75)*out**.7)*o_*np.array([1.06, .96, .80]), N)
+    M.tris(mat, T, B.bark(T, mat), tone*(shade*.75+(1-shade*.75)*out**.7)*o_*np.array([1.06, .96, .80]), N)
     for q, e, u in tips if fused is None else ():          # claws
         up = -p if abs(e @ p) < .8 else d
         tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*.75+up*u*.22, q+e*u*1.5-up*u*.12], 3), [u*.62, u*.48, u*.10], 5, STRAND, .42*tone)

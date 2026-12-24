@@ -24,11 +24,11 @@ class Figure:
         self.mat, self.size, self.rise = STRAND, 1., (.14, .34)
         self.feet, self.late, self.heads = [], [], []
         self.arms, self.legs, self.tails, self.posts = [], [], [], []
-        self.face_up, self.shoulders, self.two, self.cloth, self.ridge, self.throats = True, True, False, None, None, []
+        self.reach, self.face_up, self.shoulders, self.two, self.cloth, self.ridge, self.throats = .80, True, True, False, None, None, []
 
     # --- masses: thinner than the body will be, for the bundles lie over them
     def torso(self, hip, waist, chest, neck, wide=1., flat=.70):
-        self.trunk = self.B.limb([hip-(0, 0, .07), hip, waist, chest, chest*.35+neck*.65], V(.085, .130, .100, .150, .062)*wide, .05, up=X, flat=flat, n=9)
+        self.trunk = self.B.limb([hip-(0, 0, .07), hip, waist, chest, chest*.35+neck*.65], V(.098, .150, .116, .160, .064)*wide, .05, up=X, flat=flat, n=9)
         self.hip, self.chest, self.neck = hip, chest, neck
         return self.trunk
 
@@ -46,14 +46,16 @@ class Figure:
 
     def arm(self, side, elbow, wrist, shoulder=None, thick=1., k=.04):
         a = (self.chest+(side*.165, 0, .075)) if shoulder is None else V(*shoulder)
-        e, w = V(*elbow), V(*wrist)
-        L = self.B.limb([a, a*.6+e*.4, e, e*.55+w*.45, w], V(.050, .044, .032, .032, .022)*thick, k, n=9)
+        e, w = V(*elbow)-a, V(*wrist)-a          # the poses below were drawn with arms a fifth too long
+        a = a+(side*(.035 if shoulder is None else .015), 0, 0)
+        e, w = a+e*self.reach, a+w*self.reach
+        L = self.B.limb([a, a*.6+e*.4, e, e*.55+w*.45, w], V(.058, .050, .035, .034, .023)*thick, k, n=9)
         self.arms.append((L, side))
         return L
 
-    def tail(self, *P, r=.098, root=None):
+    def tail(self, *P, r=.082, root=None):
         a = self.hip+(0, -.03, -.02) if root is None else V(*root)
-        L = self.B.limb([a, *[V(*p) for p in P]], V(.92, .66, .42, .24, .09)*r*1.12, .06, n=11)
+        L = self.B.limb([a, *[V(*p) for p in P]], V(.92, .86, .74, .56, .12)*r*1.12, .06, up=X, flat=.70, n=11)
         self.tails.append(L)
         return L
 
@@ -366,7 +368,7 @@ def giant(v):
     p = [((-.36, .30, .92), (-.22, .30, .58), (.36, .30, .92), (.22, .30, .58)), ((-.40, .02, 1.16), (-.10, .20, 1.26), (.44, .10, 1.24), (.66, .38, 1.42))][v]
     a = F.arm(-1, V(*p[0])*H, V(*p[1])*H, thick=H)
     b = F.arm(1, V(*p[2])*H, V(*p[3])*H, thick=H)
-    F.tail((.02, -.46, z(.62)), (.12, -.86, z(.22)), (.26, -1.24, -.08), r=.13)
+    F.tail((.02, -.46, z(.62)), (.12, -.86, z(.22)), (.26, -1.24, -.08), r=.108)
 
     def more(F):
         F.hand(a, (0, -1, .1) if v else (0, .5, 1), -1, curl=.28, size=.26)
@@ -382,12 +384,12 @@ def child(v):
     F = Figure(300+v, .86)
     H = (.80, .66, .92)[v]          # from 1.1 to 1.45 metres; the line's shortest
     z = upright(F, H, lean=(.03, .26, -.04)[v], stance=(.10, .15, .09)[v], bend=(.03, .16, .03)[v], sway=(.05, 0, -.03)[v], wide=.98)
-    F.head(F.neck+(0, .04, .145), ((0, 1, .28), (-.4, 1, .2), (.3, 1, .1))[v], .98, neck=F.neck, jaw=.80, horns=2, horn_len=.6)       # it looks up
+    F.head(F.neck+(0, .04, .145), ((0, 1, .28), (-.4, 1, .2), (.3, 1, .1))[v], .98, neck=F.neck, jaw=.50, horns=2, horn_len=.6)       # it looks up
     p = [((-.30, .02, 1.12), (-.30, .24, 1.10), (.32, .0, 1.36), (.36, .10, 1.66)), ((-.34, .28, .98), (-.30, .56, .78), (.34, .30, 1.02), (.26, .60, .90)), ((-.32, .02, 1.42), (-.30, .16, 1.72), (.32, .02, 1.42), (.30, .16, 1.72))][v]
     a = F.arm(-1, V(*p[0])*H, V(*p[1])*H, thick=H)
     b = F.arm(1, V(*p[2])*H, V(*p[3])*H, thick=H)
     t = [((.0, -.34, .46), (.16, -.72, .16), (.40, -.98, .10), (.72, -1.02, .30)), ((0, -.32, .40), (-.10, -.66, .12), (-.42, -.88, .06), (-.78, -.74, .18)), ((0, -.36, .55), (-.06, -.78, .42), (-.04, -1.10, .72), (.10, -1.14, 1.12))][v]
-    F.tail(*t, r=.088)
+    F.tail(*t, r=.072)
 
     def more(F):
         F.hand(a, (.2, .2, 1), -1, curl=.18, size=.150)
