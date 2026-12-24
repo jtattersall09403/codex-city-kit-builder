@@ -15,7 +15,7 @@ def infill(f,width,depth,base,top,y,opening,spring,*,lift=0.,hinge=2.46,run=.77)
     """
     h=round(top-base,12)
     mid=round((top+base)*.5,12)
-    if f.lod or getattr(f,'profile','source')!='game':
+    if f.lod or getattr(f,'profile','source')!='game' or getattr(f,'lean',False):
         return f.box('oldstone',0,y,mid,width,depth,h,hit=True)
     if (opening<=0. or width-2*opening<.29 or h<1.5 or depth<.15 or
         spring+opening+.13>=top or spring<=max(base+.24,.36) or lift<0 or run<=0 or
