@@ -25,6 +25,9 @@ ZONES = dict(back=((0, -3, 22), (0, -3, 0), (0, -1, 0)), thighL=((-5.3, -.6, 4.3
              upper=(giant.SHO*(-1, 1, 1), giant.ELBOW, (0, 0, 1)), fore=(giant.ELBOW, giant.WRIST, (0, 1, 0)), stump=(giant.SHO, giant.SHO+(1., 2.9, -4.6), (0, 1, 0)))
 
 
+SIZE = dict(back=1.45, thighL=1.2, thighR=1.2, shinL=.95, shinR=.95, upper=1.1, fore=.80, stump=1.1)       # the hide's scales are great on the back and small towards the hand and foot
+
+
 def hide(zone, R=2.55):
     """uv(points, normals) round an axis: across the rows, and along them."""
     a, b, up = (np.asarray(v, float) for v in ZONES[zone])
@@ -35,7 +38,7 @@ def hide(zone, R=2.55):
     def uv(P, N):
         d = P-a
         t = np.arctan2(d @ s, d @ q)
-        return np.stack([t*R/4*np.where(1, 1, 1), -(d @ f)/4], 1)
+        return np.stack([t*R/4, -(d @ f)/4], 1)/SIZE.get(zone, 1.)
     return uv
 
 
@@ -95,7 +98,7 @@ def giant_paint(k, site, c, n, ch):
     q = part(c)
     new = new_giant(c, ch)
     col = tone(ch, new, c[2])
-    look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.015 if new else 0., part=q)
+    look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=ch.uniform(.035, .10) if new and q not in ("lap", "hand") and n[2] < .5 else .01*new, part=q)       # a mended stone is left standing proud, to be dressed when all are in
     zone = None
     if q == "trunk" and not new and n[1] > .35 and 4.5 < c[2] < 19.5 and abs(c[0]) < 5.6:       # the belly's plates were always the pale stone: they part the body from the knees before it
         look.update(mat=STONE, col=np.array([.90, .83, .62])*ch.uniform(.70, .84))
@@ -117,7 +120,7 @@ def giant_paint(k, site, c, n, ch):
     if q == "hand" and c[2] > 1.0 and (n[:2] @ (np.array(giant.PALM[:2])-c[:2]) < 0 or n[2] > .6):       # hide on the backs of the fingers, bare stone on the palm's side
         def uv(P, N):
             u = P[:, 1] if abs(n[0]) > abs(n[1]) else P[:, 0]
-            return np.stack([u, P[:, 2]+(P[:, 1]*.6 if n[2] > .6 else 0)], 1)/3.4
+            return np.stack([u, P[:, 2]+(P[:, 1]*.6 if n[2] > .6 else 0)], 1)/2.1
         look.update(mat=SCALE, uv=uv)
     elif q == "tail" and (n[2] > -.1):
         look.update(mat=SCALE, uv=tail_uv)
@@ -125,7 +128,7 @@ def giant_paint(k, site, c, n, ch):
         look.update(mat=SCALE, uv=hide(zone))
     if look["mat"] == SCALE:
         look["col"] = col if new else col*np.array([.60, .61, .54])
-        look["out"] = 0.
+        look["out"] = look["out"]*.6 if new else 0.
     return look
 
 
@@ -141,11 +144,11 @@ def head_paint(k, site, c, n, ch):
     col = tone(ch, new, c[2]*1.6)
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
     side = 1 if c[0] >= 0 else -1
-    if c[1] < .2 and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
+    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
         def uv(P, N):
             u = P[:, 0] if abs(n[1]) > .6 else P[:, 1] if abs(n[2]) < .6 else P[:, 0]
             v = P[:, 1] if abs(n[2]) >= .6 else P[:, 2]+P[:, 1]*(.25 if abs(n[1]) <= .6 else 0)
-            return np.stack([u, v], 1)/3.2
+            return np.stack([u, v], 1)/float(np.interp(c[1], [-4, 1, 7.5], [3.6, 2.8, 1.6]))       # great scales on the neck's side, small ones to the lips
         look.update(mat=SCALE, col=(col if new else col*np.array([.60, .61, .54])), out=0., uv=uv)
     return look
 
@@ -258,6 +261,63 @@ def palate(M):
         M.grid(SEA, G, UV, np.broadcast_to(np.array([.55, .95, 1., .55])[:, None, None]*np.array([.86, .80, .70])*R.uniform(.72, .86), G.shape), flip=True)
 
 
+def carving(M):
+    """What the carvers drew on the head: a rolled lip round either jaw, a ring round each nostril and each eye, laid stone by stone on the form itself."""
+    R = np.random.default_rng(23)
+    T = np.arange(0, 6, .02)
+
+    def out(o, f, on=head.whole):
+        """Where the form ends along a line from inside it, and its slope there."""
+        f = form.unit(np.asarray(f, float))
+        In = on(np.asarray(o)+T[:, None]*f) < 0
+        k = len(T)-1-In[::-1].argmax()
+        return np.asarray(o)+f*T[k] if In.any() else None
+
+    def band(P, up, prof, every, col, close=False):
+        """prof: (up the band, out of the stone) points, laid along P; a joint after each `every` spans, now and then a stone gone."""
+        ok = [i for i, p in enumerate(P) if p is not None]
+        up = np.asarray(up, float)[ok] if np.ndim(up) > 1 else np.asarray(up, float)
+        P = np.asarray([P[i] for i in ok])
+        N = form.unit(np.array([form.grad(head.whole, p[None])[0] for p in P]))
+        for a in range(0, len(P)-1, every):
+            if R.random() < .10:
+                continue
+            i = np.arange(a, min(a+every, len(P)-1)+1)
+            g, sink = np.linspace(0, 1, len(i)), R.uniform(-.03, .025)
+            along = form.unit(P[i[-1]]-P[i[0]])
+            Q = P[i]+along*(.03*(1-2*g))[:, None]
+            U = up[i] if np.ndim(up) > 1 else np.broadcast_to(up, Q.shape)
+            G = np.array([Q+U*u+N[i]*(o+sink*(o > 0)) for u, o in prof])
+            C = np.array([.62 if o <= 0 else .82+.2*min(o/.2, 1) for _, o in prof])[:, None, None]*np.asarray(col)*R.uniform(.80, 1.02)*np.ones(G.shape)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
+            h = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
+            UV = np.stack(np.broadcast_arrays(run[None]/4+R.random(), h[:, None]/4), -1)
+            right = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (N[i[0]]+U[0]*np.sign(prof[1][0]-prof[0][0])*-.5) > 0
+            M.grid(SEA, G, UV, np.minimum(C, 1), flip=not right)
+            for k, s in ((0, 1), (-1, -1)):
+                E = G[:, k]
+                M.poly(SEA, E if (np.cross(E[1]-E[0], E[2]-E[0]) @ along < 0) == (s > 0) else E[::-1], None, np.asarray(col)*.55)
+    old = np.array([1., .95, .82])
+    lip = lambda z: [out((0, y, z(y)), (1, 0, 0)) for y in np.linspace(1.5, 7.2, 10)]+[out((0, 7.0, z(8.)), (math.cos(a), math.sin(a), 0)) for a in np.linspace(.2, math.pi/2, 6)]
+    roll = [(-.16, -.05), (-.13, .13), (-.02, .20), (.12, .15), (.17, .05), (.24, .10), (.32, .07), (.35, -.05)]
+    for z, turn in ((lambda y: 3.58+.045*y, 1), (lambda y: .80, -1)):
+        L = lip(z)
+        L = [p for p in L if p is not None]
+        L += [p*(-1, 1, 1) for p in L[-2::-1]]
+        band(L, np.array([0, 0, 1.*turn]), roll, 3, old)
+    for s in (-1, 1):
+        c = np.array([s*1.15, 7.0, 5.15])       # the nostrils
+        f = form.unit(np.array([s*.35, 1., .30]))
+        a = form.unit(np.cross([0, 0, 1.], f))
+        b = np.cross(f, a)
+        q = np.linspace(0, math.tau, 13)
+        P = [out(c+(a*math.cos(t)*.56+b*math.sin(t)*.46), f) for t in q]
+        band(P, a*np.cos(q)[:, None]+b*np.sin(q)[:, None], [(-.10, -.06), (-.05, .12), (.05, .13), (.14, -.05)], 4, old)
+        q = np.linspace(-.9, math.pi+.9, 15)       # the eye's rim, open below
+        P = [out((s*1.6, head.EYE[1]+.1+1.62*math.cos(t), head.EYE[2]+1.52*math.sin(t)), (s, 0, 0)) for t in q]
+        band(P, np.stack([q*0, np.cos(q), np.sin(q)], 1), [(-.12, -.10), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.08)], 2, old)
+
+
 def head_piece(faces=1900):
     M, I, F = mesh.Mesh(), mesh.Mesh(), head.FLOOR
     note = {}
@@ -272,7 +332,7 @@ def head_piece(faces=1900):
         S.to = I if min(head.hall(c[None])[0], head.climb(c[None])[0]) < .25 else M
         q = head_paint(k, site, c, n, ch)
         if S.to is I:       # dry, handled stone, a shade paler; the new blocks as browned by lamp smoke as the old
-            q["mat"], q["col"], q["uv"] = SEA if q["mat"] == SCALE else q["mat"], np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else .52 if q["mat"] == STONE else 1.25), 1), None
+            q["mat"], q["col"], q["uv"], q["out"] = SEA, np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else 1.15 if q["mat"] == STONE else 1.25)*(1. if c[2] < 4.3 else 1.3), 1), None, ch.uniform(-.03, .04)
         return q
     form.built(S, head.whole, (-6, -9.2, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
                drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6))
@@ -286,6 +346,7 @@ def head_piece(faces=1900):
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     teeth(M)
     palate(M)
+    carving(M)
     for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
         q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
         I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)

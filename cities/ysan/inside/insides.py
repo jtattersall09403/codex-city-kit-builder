@@ -15,7 +15,7 @@ from stock import mesh  # noqa: E402
 
 A, CH = hall.AXIS, hall.CH
 DAY = (.62, 1., .80)
-VIEWS = {"DrownedHall/figure": ((-22.9, -5.2, .75), (-22.35, -7.0, .55), 26), "DrownedHall/three": ((-21.5, -4.0, .8), (-24.8, -7.3, .4), 20), "DrownedHall/lintel": ((-26.2, A, 1.0), (-28, A, 1.4), 24), "DrownedHall/door": ((.4, -3.4, .55), (-3.4, -2.6, -.6), 17), "DrownedHall/pocket": ((-7.1, -3.0, .5), (-8.6, -2.3, -.1), 15), "DrownedHall/under": ((-4.6, A, -1.6), (-11, A, -1.9), 18), "DrownedHall/stairs": ((-10.2, A, -1.4), (-14, A, -.6), 18),
+VIEWS = {"DrownedHall/round": ((-39.0, -1.7, 2.95), (-33.6, -3.0, 1.9), 15), "DrownedHall/figure": ((-22.9, -5.2, .75), (-22.35, -7.0, .55), 26), "DrownedHall/three": ((-21.5, -4.0, .8), (-24.8, -7.3, .4), 20), "DrownedHall/lintel": ((-26.2, A, 1.0), (-28, A, 1.4), 24), "DrownedHall/door": ((.4, -3.4, .55), (-3.4, -2.6, -.6), 17), "DrownedHall/pocket": ((-7.1, -3.0, .5), (-8.6, -2.3, -.1), 15), "DrownedHall/under": ((-4.6, A, -1.6), (-11, A, -1.9), 18), "DrownedHall/stairs": ((-10.2, A, -1.4), (-14, A, -.6), 18),
          "DrownedHall/hall": ((-14.5, A, .72), (-28, A, .7), 18), "DrownedHall/back": ((-26.6, -4.9, .72), (-14, -1.2, .8), 17), "DrownedHall/cell": ((-20.4, -2.9, .72), (-21.3, 5, .9), 20), "DrownedHall/inner": ((-21.4, 3.0, 1.2), (-21.0, 6, .5), 16),
          "DrownedHall/stair": ((-27.2, A, .72), (-32, A, 2.2), 20), "DrownedHall/chamber": ((-33.4, -1.4, 3.0), (-39.2, -3.2, 2.4), 17), "DrownedHall/shaft": ((-38.4, -2.4, 3.0), (-42.6, A, 4.6), 18),
          "HeadHall/in": ((.1, 1.6, 2.65), (-.1, -4.8, 2.0), 15), "HeadHall/back": ((-.9, -4.4, 2.6), (.6, 1.5, 2.2), 15), "HeadHall/steps": ((1.6, -3.9, 2.6), (-2.6, -.6, 3.4), 16), "HeadHall/table": ((-.7, -2.9, 2.6), (2.1, -1.0, 1.7), 19),
@@ -39,7 +39,7 @@ def head_scene():
     W = mesh.Mesh()
     W.quad("water", (-34, -9, -40), (3, -9, -40), (3, 7, -40), (-34, 7, -40))
     P["Water"] = W
-    lamps = [dict(at=(0, -2.2, 3.75), colour=(1., .70, .38), watts=190, radius=.08), dict(at=(0, 5.5, 3.2), colour=(.80, .90, 1.), watts=500, radius=1.2), dict(at=(-4.6, 1.2, 6.2), colour=(.80, .90, 1.), watts=260, radius=.6)]
+    lamps = [dict(at=(0, -2.2, 3.75), colour=(1., .70, .38), watts=300, radius=.08), dict(at=(0, 5.5, 3.2), colour=(.80, .90, 1.), watts=500, radius=1.2), dict(at=(-4.6, 1.2, 6.2), colour=(.80, .90, 1.), watts=260, radius=.6)]
     return P, [(k, (0, 0, 0), 0.) for k in P], lamps, VIEWS
 
 

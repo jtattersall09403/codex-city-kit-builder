@@ -318,6 +318,7 @@ def chamber():
         mid = (i+1) % SIDES*math.tau/SIDES
         gate, v = i in (SIDES-1, SIDES//2-1), spring if i == SIDES-1 else half
         wall(M, R, p, q, UP-.05, UP+2.4, [(side/2-v, side/2+v, UP-.05, top)] if gate else (), long=1.9, course=.60)
+    piers(M, R)
     lay_floor(M, R)
     z, now = UP+2.4, r
     for i in range(6):
@@ -378,6 +379,42 @@ def chamber():
     M.hull([(q, AXIS+u*spring, v+k) for q, v in ((foot-3.15, top), (foot-.2, DOOR[1])) for u in (-1, 1) for k in (0, .4)])
     M.hull([(q, AXIS+u*half, up(q)+k) for q in (e, g) for u in (-1, 1) for k in (0, .4)])
     return M, dict(steps=[s1, s2])
+
+
+def piers(M, R):
+    """Between the round's twelve sides: a pier at each corner with a stepped foot and head under the first ring, and in each closed side a great eye cut in low relief."""
+    x, y, r = CH
+    C = ring(r)
+    def set_(ang, c, w, d, z0, z1, tone_):
+        A = np.array([[-math.sin(ang), math.cos(ang), 0], [-math.cos(ang), -math.sin(ang), 0], [0, 0, 1.]]).T       # across, towards the middle, up
+        if np.linalg.det(A) < 0:
+            A[:, 0] *= -1
+        block(M, (-w/2, -.18, 0), (w/2, d, z1-z0), R, tone_, show="nsewt" if z0 < UP+.5 else "nsewtb", mat=OLD, turn=(A, np.array([*c, z0])+A @ np.array([0, (d-.18)/2, (z1-z0)/2])), chip=.35, wear=.03)
+    for i in range(SIDES):
+        ang = (i+.5)*math.tau/SIDES
+        c = C[i]
+        z = UP
+        for w, d, h in ((.62, .34, .16), (.52, .28, .14), (.40, .20, .62), (.40, .20, .60), (.40, .20, .36), (.52, .27, .13), (.64, .34, .15)):
+            set_(ang, c, w, d, z, z+h-.008, np.array([1., .98, .94])*R.uniform(.78, 1.04))
+            z += h
+    for i in range(SIDES):
+        if i in (SIDES-1, SIDES//2-1):
+            continue
+        p, q = C[i+1], C[i]
+        m = (p+q)/2
+        n = unit(np.array([x, y])-m)
+        t = unit(q-p)
+        o, T, U, N_ = np.array([*(m+n*.012), UP+1.18]), np.array([*t, 0]), np.array([0, 0, 1.]), np.array([*n, 0])
+        k = 16
+        a = np.linspace(0, math.tau, k+1)
+        prof = [(.50, -.02), (.47, .07), (.37, .08), (.345, .02), (.30, .02), (.27, .085), (.10, .13), (0., .135)]
+        G = np.array([o+T*(np.cos(a)*u)[:, None]*1.02+U*(np.sin(a)*u)[:, None]*.92+N_*v for u, v in prof])
+        col = np.array([.55, 1.02, 1.05, .45, .45, 1.0, 1.06, 1.06])[:, None, None]*np.array([1., .98, .93])*R.uniform(.85, 1.)
+        UV = np.stack(np.broadcast_arrays((T[None, None]*G).sum(-1)/3+R.random(), G[..., 2]/3), -1)
+        up = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ N_ > 0
+        M.grid(OLD, G, UV, col*np.ones(G.shape), flip=not up)
+        s = [o+U*dz+T*dx+N_*.137 for dx, dz in ((0, -.20), (.035, 0), (0, .20), (-.035, 0))]       # its slit
+        M.quad(OLD, *(s if np.cross(s[1]-s[0], s[2]-s[0]) @ N_ > 0 else s[::-1]), None, .22)
 
 
 def lay_floor(M, R):

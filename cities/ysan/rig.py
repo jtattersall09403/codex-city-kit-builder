@@ -50,9 +50,17 @@ def scaffold():
         M.solid(((X1+X2)/2, (Y0+Y1)/2, z-.06), (X2-X1+.1, Y1-Y0+.2, .12))
         boards(M, R, X1, X2, (Y0, z), ((Y0+Y1)/2, z))
         boards(M, R, X1, X2, ((Y0+Y1)/2, z), (Y1, z))
-        pole(M, (X2, Y0-.3, z+1.0), (X2, Y1+.3, z+1.0), .055, "b4")
+        for h in (.5, 1.0):
+            pole(M, (X2, Y0-.3, z+h), (X2, Y1+.3, z+h), .055, "b4")
+        for y in ys:       # every rail and bearer is tied where it crosses a pole
+            craft.turns(M, (X2, y, z+1.0), (0, 0, 1), .30, .30, 3, .020, ROPE)
+            for x in (X1, X2):
+                craft.turns(M, (x, y, z-.24), (0, 1, 0), .19, .27, 3, .018, ROPE)
+        beam(M, (X2+.02, Y0-.1, z+.06), (X2+.02, Y1+.1, z+.06), .05, .20, R)       # a kerb board, so that nothing is kicked off
     for a, b in (((X2+.1, Y0, .6), (X2+.1, Y1, 9.4)), ((X0-.1, Y1, .6), (X0-.1, Y0, 9.4))):
-        pole(M, a, b, .07, "b0")
+        pole(M, a, b, .075, "b0")
+        pole(M, (a[0]+.12, b[1], a[2]), (a[0]+.12, a[1], b[2]), .07, "b3")
+        craft.turns(M, (a[0]+.06, (a[1]+b[1])/2, (a[2]+b[2])/2), (1, 0, 0), .24, .24, 4, .020, ROPE)
     # the ramps: the first from the ground to the first lift, the second beside it, back up to the higher one
     foot = (X1+.05, X2-.05, (Y1+10.6, -.02), (Y1, LIFT[0]))
     up = (X0+.12, X1-.02, (Y0, LIFT[0]), (Y1, LIFT[1]))
@@ -68,6 +76,12 @@ def scaffold():
             p = np.array([(x0+x1)/2, a[0], a[1]])+f*i*.62
             beam(M, p-(.5*(x1-x0)-.1, 0, -.02), p+(.5*(x1-x0)-.1, 0, .02), .07, .045, R, arris=0)
         M.hull([(x, y, z+dz) for x in (x0, x1) for y, z in (a, b) for dz in (.02, -.12)])
+        e = x1 if x0 > X1-.1 else x0       # a hand rail on the open side
+        q = [np.array([e, a[0], a[1]])+f*(n*t) for t in (.10, .37, .64, .93)]
+        for v in q:
+            pole(M, v-(0, 0, .25), v+(0, 0, 1.02), .05, "b4")
+            craft.turns(M, v+(0, 0, .95), (0, 0, 1), .13, .13, 3, .015, ROPE)
+        pole(M, q[0]+(0, 0, .95), q[-1]+(0, 0, .95), .045, "b1")
         for t in (.36, .7):
             if a[1] < 1:
                 y, z = a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t

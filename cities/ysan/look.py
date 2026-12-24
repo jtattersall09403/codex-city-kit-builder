@@ -17,7 +17,7 @@ VIEWS = dict(road=((-108, 14, 3.4), (-50, -5, 9), 24), sea=((52, -14, 1.8), (-30
              arch=((35, 14, 1.0), (30, 6, .4), 28), arch2=((31, 11.5, .9), (28.9, 6.4, .2), 30), deck=((0, 3.6, 2.9), (30, 4.6, 2.6), 24), cords=((25.5, 5.6, 2.9), (31, 2.4, 2.0), 26),
              hand=((-31, -31.5, 3.6), (-45, -20.5, 3.6), 24), feet=((-47, -44, 3.4), (-60, -20, 8.4), 22), scaffold=((-96, -34, 3.3), (-71, -19, 8), 24), back=((-52, 9, 4.1), (-62, -14, 10), 20), necktop=((-64.5, -9.6, 25.7), (-60.4, -14.2, 23.4), 20), neck=((-61.6, -12.8, 25.6), (-5, 6, 2), 20), rim=((-54, -34, 27), (-61.5, -13, 23.6), 34),
              steps=((1.5, 21., .9), (-4.5, 13, .6), 30),
-             middle=((-44, 6, 4.2), (-24, 9, 3.2), 22), kiln=((-39, 1.5, 4.0), (-24, 14, 3.6), 24), seat=((-50, 1, 3.9), (-58, -8, 2), 24), lintel=((-40.5, 2.6, 3.7), (-37.5, 6.4, 2.8), 30), lane=((-60, 12.5, 4.0), (-69, 28, 3.8), 22), piles=((-92, 14, 3.2), (-70, 24, 4.6), 24), air=((10, -80, 55), (-42, -2, 2), 30), north=((-38, 46, 3.2), (-52, 4, 7), 24))
+             middle=((-44, 6, 4.2), (-24, 9, 3.2), 22), kiln=((-34.5, .5, 4.0), (-25.4, 14, 3.5), 24), seat=((-50, 1, 3.9), (-58, -8, 2), 24), lintel=((-40.5, 2.6, 3.7), (-37.5, 6.4, 2.8), 30), lane=((-60, 12.5, 4.0), (-69, 28, 3.8), 22), piles=((-92, 14, 3.2), (-70, 24, 4.6), 24), air=((10, -80, 55), (-42, -2, 2), 30), north=((-38, 46, 3.2), (-52, 4, 7), 24))
 
 INSIDE = dict(inl=((.8, -4.6, 2.7), (-2.6, .6, 2.6), 18), inr=((-.8, -4.6, 2.7), (2.6, .6, 2.6), 18), teethl=((.6, -.6, 2.75), (-2.2, 4.5, 2.6), 20), teethr=((-.6, -.6, 2.75), (2.2, 4.5, 2.6), 20), backl=((1.6, .4, 2.7), (-1.8, -5., 2.4), 18), backr=((-1.6, .4, 2.7), (1.8, -5., 2.4), 18), socketin=((1.2, -3.8, 2.8), (-2.4, -.4, 5.), 20))       # from the hall, in the head's own metres
 
@@ -83,7 +83,7 @@ def main():
         if k == "Tent" and os.environ.get("NOTENTS"):       # pictures to show have no stand-in piece in them
             continue
         S.place(k, (x, y, z), a, s)
-    if set(want) & set(INSIDE):
+    if set(want) & {*INSIDE, "mouth", "steps", "jaw"}:       # the hall's lantern shows in the mouth
         import bpy
         L = bpy.data.lights.new("hall", "POINT")
         L.energy, L.color, L.shadow_soft_size = 160, (1, .78, .5), .3
@@ -92,7 +92,7 @@ def main():
         o.location = at(D["head"], 0, -2.2, 3.4)
     for v in want or VIEWS:
         eye, aim, lens = VIEWS[v] if v in VIEWS else [w if k == 2 else at(D["head"], *w) for k, w in enumerate(INSIDE[v])]
-        S.shoot(Path(out)/f"{v}.jpg", eye, aim, lens, size=(1100, 690), spp=14)
+        S.shoot(Path(out)/f"{v}.jpg", eye, aim, lens, size=(1100, 690) if not os.environ.get("QUICK") else (880, 552), spp=14 if not os.environ.get("QUICK") else 7)
 
 
 main()

@@ -3,14 +3,15 @@ import hashlib
 import pickle
 import sys
 
+import haul
 import rig
 import stacks
 import stone
 import works
 from stock import HERE, mesh
 
-FILES = dict(giant=("form", "giant", "stone", "stock"), head=("form", "head", "stone", "stock", "works"), works=("works", "stock"), stacks=("stacks", "stock"), rig=("rig", "giant", "stock"))
-MAKE = dict(giant=stone.giant_pieces, head=stone.head_piece, works=works.pieces, stacks=stacks.pieces, rig=rig.pieces)
+FILES = dict(giant=("form", "giant", "stone", "stock"), head=("form", "head", "stone", "stock", "works"), works=("works", "stock"), stacks=("stacks", "stock"), rig=("rig", "giant", "stock"), haul=("haul", "plan", "stock"))
+MAKE = dict(giant=stone.giant_pieces, head=stone.head_piece, works=works.pieces, stacks=stacks.pieces, rig=rig.pieces, haul=haul.pieces)
 
 
 def pieces(want=None):
@@ -20,7 +21,7 @@ def pieces(want=None):
     for k, files in FILES.items():
         if want and k not in want:
             continue
-        sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in files)+repr(mesh.TILE).encode()).hexdigest()[:12]
+        sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in files)+(HERE/"draft"/"heights.json").read_bytes()*(k == "haul")+repr(mesh.TILE).encode()).hexdigest()[:12]
         f = d/f"{k}.pkl"
         old = pickle.loads(f.read_bytes()) if f.exists() else (None, None)
         if old[0] != sig:

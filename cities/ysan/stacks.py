@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from stock import RUBBLE, SLAB, STONE, WOOD, beam, block, craft, mesh, rand, tone
+from stock import RUBBLE, SEA, SLAB, STONE, WOOD, beam, block, craft, mesh, rand, spin, tone
 
 # name: blocks a side, one block's length, its height, courses, how much of the last course is gone, a stair or not
 PILES = dict(
@@ -54,7 +54,16 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 else:
                     show = ("w" if i == 0 else "")+("e" if i == n-1 else "")+("s" if j == 0 else "")+("n" if j == n-1 else "")+("t" if under else "")
                 c = tone(R)*(.80 if k == 0 else 1.)*R.choice([(1., 1., 1.), (.74, .72, .68), (.90, .84, .72), (.84, .87, .86), (1., .96, .88)])       # each block out of its own bed of the quarry
-                block(M, lo, hi, R, c, show=show)
+                out = R.uniform(-.045, .05) if edge else 0.       # no two stand quite in line
+                push = np.array([out*((i == n-1)-(i == 0)), out*((j == n-1)-(j == 0)), 0])
+                sea = edge and R.random() < (.22 if k < courses/2 else .07)       # some came up from the bight and have not been dressed again
+                mid = (np.array(lo)+hi)/2+push
+                yaw = spin(R.gauss(0, .012))
+                block(M, lo, hi, R, np.array([.70, .69, .60])*R.uniform(.80, 1.05) if sea else c, show=show, mat=SEA if sea else STONE, chip=.55, turn=(yaw, mid), wear=.045 if sea else .024)
+                if not sea and R.random() < (.45 if h > .8 else .20):
+                    knobs(M, R, lo, hi, yaw, mid, show, c)
+                if last and R.random() < .7:
+                    lewis(M, R, lo, hi, yaw, mid, c)
                 top[i, j] = z+h
         z += h
     # the dark heart of the pile, seen only between the stones
@@ -76,6 +85,36 @@ def pile(name, n, a, h, courses, gone, stair=False):
         flight(M, w, full, R)
     shade(M, w, z)
     return M
+
+
+def knobs(M, R, lo, hi, yaw, mid, show, c):
+    """The two bosses left on a face for the sling to catch on; they are dressed off when the stone is set."""
+    h = (np.array(hi)-lo)/2
+    for s, a, k in (("e", 0, 1), ("w", 0, -1), ("n", 1, 1), ("s", 1, -1)):
+        if s not in show:
+            continue
+        b, z = 1-a, -h[2]*R.uniform(.25, .5)
+        for x in (-.42, .42):
+            q = x*h[b]*R.uniform(.9, 1.1)
+            def p(u, v, o):
+                P = np.zeros(3)
+                P[a], P[b], P[2] = k*(h[a]+o), q+u, z+v
+                return yaw @ P+mid
+            r, t = R.uniform(.085, .11), R.uniform(.05, .085)
+            F, B = ([p(u*r*m, v*r*m*.8, o) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for m, o in ((.58, t), (1., -.004)))
+            if (k > 0) == (a == 1):
+                F, B = F[::-1], B[::-1]
+            M.quad(STONE, *F, None, c*1.06)
+            for i in range(4):
+                j = (i+1) % 4
+                M.quad(STONE, B[i], B[j], F[j], F[i], None, c*.88)
+
+
+def lewis(M, R, lo, hi, yaw, mid, c):
+    """The slot in a block's head for the lifting iron."""
+    h = (hi[2]-lo[2])/2+.004
+    p = lambda x, y, z=0.: yaw @ np.array([x, y, h+z])+mid
+    M.quad(STONE, p(-.11, -.035), p(.11, -.035), p(.11, .035), p(-.11, .035), None, c*.22)
 
 
 def flight(M, w, top, R):

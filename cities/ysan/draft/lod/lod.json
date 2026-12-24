@@ -45,6 +45,11 @@
   "triangles": 146
  },
  {
+  "model": "Argonia\\Tsonac\\ARGYsaKiln.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaKiln_lod_0.nif",
+  "triangles": 196
+ },
+ {
   "model": "Argonia\\Tsonac\\ARGYsaPlatform.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaPlatform_lod_0.nif",
   "triangles": 252
@@ -62,12 +67,12 @@
  {
   "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaPileSmall_lod_0.nif",
-  "triangles": 124
+  "triangles": 134
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaPileLow_lod_0.nif",
-  "triangles": 72
+  "triangles": 82
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
@@ -77,11 +82,21 @@
  {
   "model": "Argonia\\Tsonac\\ARGYsaScaffold.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaScaffold_lod_0.nif",
-  "triangles": 944
+  "triangles": 1000
  },
  {
   "model": "Argonia\\Tsonac\\ARGYsaTongue.nif",
   "lod": "Argonia\\Tsonac\\ARGYsaTongue_lod_0.nif",
   "triangles": 12
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaHaulShore.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaHaulShore_lod_0.nif",
+  "triangles": 312
+ },
+ {
+  "model": "Argonia\\Tsonac\\ARGYsaHaulGiant.nif",
+  "lod": "Argonia\\Tsonac\\ARGYsaHaulGiant_lod_0.nif",
+  "triangles": 328
  }
 ]

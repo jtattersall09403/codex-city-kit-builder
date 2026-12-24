@@ -27,8 +27,8 @@ PALE = np.array([1., .985, .95])
 WET = np.array([.50, .52, .42])
 
 
-def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE):
-    """A squared stone between two corners, its shown arrises worn off. show: the sides a walker can see (n s e w t b)."""
+def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE, chip=0.):
+    """A squared stone between two corners, its shown arrises worn off. show: the sides a walker can see (n s e w t b). chip: the chance that a corner is broken off."""
     lo, hi = np.array(lo, float), np.array(hi, float)
     c, h = (lo+hi)/2, (hi-lo)/2
     side = {(0, 1): "e", (0, 0): "w", (1, 1): "n", (1, 0): "s", (2, 1): "t", (2, 0): "b"}
@@ -45,11 +45,34 @@ def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE):
         P = {q: turn[0] @ (p-c)+turn[1] for q, p in P.items()}
         mid = turn[1]
     off = np.array([R.random(), R.random()])       # no two stones out of the same bit of the sheet
+    cuts, rims = [], []
+    if chip and R.random() < chip:       # a corner is gone: a slanting break through every face it touched
+        A = turn[0] if turn is not None else np.eye(3)
+        for _ in range(R.choice((1, 1, 2))):
+            v = np.array([R.choice((-1, 1)), R.choice((-1, 1)), 1 if R.random() < .75 else -1])
+            n = v*np.array([R.uniform(.35, 1.), R.uniform(.35, 1.), R.uniform(.35, 1.)])
+            n /= np.linalg.norm(n)
+            cuts.append((A @ n, float(n @ (v*h))-R.uniform(.05, .17)))
+            rims.append([])
 
     def put(ids, tone):
         Q = np.array([P[x] for x in ids])
         if mesh.normal(Q) @ (Q.mean(0)-mid) < 0:
             Q = Q[::-1]
+        for (n, e), rim in zip(cuts, rims):
+            t = (Q-mid) @ n-e
+            if (t > 0).any():
+                K = []
+                for i in range(len(Q)):
+                    j = (i+1) % len(Q)
+                    if t[i] <= 0:
+                        K.append(Q[i])
+                    if (t[i] > 0) != (t[j] > 0):
+                        K.append(Q[i]+(Q[j]-Q[i])*t[i]/(t[i]-t[j]))
+                        rim.append(K[-1])
+                if len(K) < 3:
+                    return
+                Q = np.array(K)
         uv = mesh.planar(Q, mat)+off
         f = [(0, i, i+1) for i in range(1, len(Q)-1)]
         T, UV = Q[f], uv[f]
@@ -67,6 +90,18 @@ def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE):
     for i in range(8):
         if sum(side[a, i >> a & 1] in show for a in range(3)) >= 2:
             put([(i, 0), (i, 1), (i, 2)], 1.05)
+    for (n, e), rim in zip(cuts, rims):
+        if len(rim) < 6:       # fewer than three faces: the break is on a side nobody sees
+            continue
+        K = np.array(rim)
+        m = K.mean(0)
+        u = (K[0]-m)/np.linalg.norm(K[0]-m)
+        K = K[np.argsort(np.arctan2((K-m) @ np.cross(n, u), (K-m) @ u))]
+        K = K[np.r_[True, np.linalg.norm(np.diff(K, axis=0), axis=1) > .004]]
+        m = m-n*R.uniform(.005, .02)       # the break is a little hollow
+        for i in range(len(K)):
+            T = np.array([m, K[i], K[(i+1) % len(K)]])
+            M.tris(mat, T[None], mesh.planar(T, mat, n)+off, np.clip(np.asarray(col)*R.uniform(.80, .98), 0, 1))
 
 
 def tone(R, lo=.70, hi=.95):

@@ -28,10 +28,10 @@
   "sig": "STAT",
   "obnd": [
    -1803,
-   -418,
+   -421,
    -70,
    -266,
-   1092,
+   1093,
    1366
   ]
  },
@@ -41,9 +41,9 @@
   "obnd": [
    -236,
    -927,
-   0,
+   -1,
    1245,
-   54,
+   55,
    353
   ]
  },
@@ -64,7 +64,7 @@
   "sig": "STAT",
   "obnd": [
    -238,
-   -368,
+   -369,
    56,
    250,
    115,
@@ -102,7 +102,7 @@
    -51,
    -38,
    -14,
-   155,
+   156,
    65,
    110
   ]
@@ -171,24 +171,24 @@
   "model": "Argonia\\Tsonac\\ARGYsaKiln.nif",
   "sig": "STAT",
   "obnd": [
-   -193,
-   -255,
-   -35,
+   -258,
+   -360,
+   -37,
    193,
-   193,
-   411
+   319,
+   519
   ]
  },
  "ARGYsaShed": {
   "model": "Argonia\\Tsonac\\ARGYsaShed.nif",
   "sig": "STAT",
   "obnd": [
-   -236,
-   -196,
+   -237,
+   -199,
    -28,
    236,
-   197,
-   313
+   199,
+   322
   ]
  },
  "ARGYsaPlatform": {
@@ -243,10 +243,10 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileGreat.nif",
   "sig": "STAT",
   "obnd": [
-   -261,
+   -260,
    -253,
    -25,
-   255,
+   251,
    260,
    504
   ]
@@ -255,11 +255,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
   "sig": "STAT",
   "obnd": [
-   -258,
-   -259,
+   -257,
+   -254,
    -25,
-   261,
-   259,
+   255,
+   260,
    403
   ]
  },
@@ -267,10 +267,10 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
   "sig": "STAT",
   "obnd": [
-   -259,
-   -258,
+   -255,
+   -256,
    -25,
-   257,
+   258,
    259,
    458
   ]
@@ -279,23 +279,23 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
   "sig": "STAT",
   "obnd": [
-   -243,
-   -260,
+   -248,
+   -261,
    -25,
-   242,
+   248,
    258,
-   189
+   190
   ]
  },
  "ARGYsaPileStair": {
   "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
   "sig": "STAT",
   "obnd": [
-   -259,
+   -256,
    -327,
    -25,
    327,
-   258,
+   255,
    354
   ]
  },
@@ -345,6 +345,90 @@
    92,
    831,
    57
+  ]
+ },
+ "ARGYsaHaulShore": {
+  "model": "Argonia\\Tsonac\\ARGYsaHaulShore.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4088,
+   -74,
+   -7,
+   5,
+   641,
+   97
+  ]
+ },
+ "ARGYsaHaulGiant": {
+  "model": "Argonia\\Tsonac\\ARGYsaHaulGiant.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1816,
+   -3146,
+   -56,
+   6,
+   78,
+   16
+  ]
+ },
+ "ARGYsaSpoil": {
+  "model": "Argonia\\Tsonac\\ARGYsaSpoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -138,
+   -96,
+   -12,
+   141,
+   96,
+   59
+  ]
+ },
+ "ARGYsaChips": {
+  "model": "Argonia\\Tsonac\\ARGYsaChips.nif",
+  "sig": "STAT",
+  "obnd": [
+   -179,
+   -126,
+   -2,
+   164,
+   118,
+   8
+  ]
+ },
+ "ARGYsaSplit": {
+  "model": "Argonia\\Tsonac\\ARGYsaSplit.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -76,
+   -18,
+   75,
+   81,
+   87
+  ]
+ },
+ "ARGYsaRaised": {
+  "model": "Argonia\\Tsonac\\ARGYsaRaised.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -39,
+   8,
+   246,
+   39,
+   101
+  ]
+ },
+ "ARGYsaLevers": {
+  "model": "Argonia\\Tsonac\\ARGYsaLevers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -33,
+   -4,
+   135,
+   95,
+   28
   ]
  }
 }

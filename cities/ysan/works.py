@@ -369,7 +369,7 @@ def kiln():
     """The lime kiln, a white bottle 6 m high. The draw mouth looks south (-y); the bed in it holds the coals."""
     M, R = mesh.Mesh(), rand("ysan kiln")
     prof = [(2.75, -.5), (2.72, .35), (2.62, 1.2), (2.42, 2.4), (2.08, 3.6), (1.66, 4.7), (1.42, 5.4), (1.46, 5.8), (1.30, 5.86), (1.12, 5.75), (1.0, 4.9)]
-    M.lathe(RUBBLE, (0, 0, 0), prof, n=20, col=[np.array(c)*(1., .98, .92) for c in (.70, .88, 1., 1., 1., 1., .92, .80, .50, .25, .08)], vscale=4., wraps=4)       # rough stones under a coat of lime, worn thin
+    M.lathe(RUBBLE, (0, 0, 0), prof, n=20, col=[np.array(c)*(1., .98, .92) for c in (.66, .88, 1., 1., .98, .84, .55, .36, .28, .18, .08)], vscale=4., wraps=4)       # rough stones under a coat of lime, worn thin
     M.solid((0, 0, 2.2), (3.9, 3.9, 5.4))
     M.solid((0, 0, 2.2), (3.9, 3.9, 5.4), math.pi/4)
     M.solid((0, 0, 5.1), (2.4, 2.4, 1.4))
@@ -395,6 +395,15 @@ def kiln():
     block(M, (-w+.01, front+.10, -.4), (w-.01, back, .60), R, np.array([.52, .47, .42]), show="st")       # the bed, scorched
     M.solid((0, (front+back)/2, .1), (2*w, back-front-.1, 1.0))
 
+    stage(M, R)
+    for k in range(60):       # lime raked out of the draw mouth, and the burnt stone thrown to its side
+        a, t = R.uniform(-.9, .9), R.random()**.7
+        haulchip(M, R, (1.0+.9*t)*math.sin(a)+(1.55 if k > 42 else 0), front-.25-1.5*t*math.cos(a)*.8, R.uniform(.04, .10), np.array([1.1, 1.09, 1.06]) if k < 43 else np.array([.34, .31, .29]))
+    n = 12
+    A = np.linspace(-1.35, 1.35, n)
+    G = np.array([[(r*(1+.12*math.sin(5*a+r))*math.sin(a)*1.1, front+.12-r*math.cos(a)*1.1-.02, z) for a in A] for r, z in ((.02, .66), (.55, .60), (1.05, .49), (1.55, .30))])       # the ground stands .4 over the kiln's foot here
+    M.grid(STONE, G, G[..., :2]/4, np.array([1.05, 1.0, .92, .80])[:, None, None]*np.array([1., .99, .96])*np.ones(G.shape), flip=True)
+
     def soot(P, N):
         d = np.hypot(P[:, 0]/.9, (P[:, 2]-1.9)/1.1)
         k = np.where((P[:, 1] < -2.0) & (P[:, 2] > .55), np.interp(d, [.2, 1.5], [.55, 1.]), 1.)
@@ -403,6 +412,61 @@ def kiln():
         return (k*(1-.28*run))[:, None]*(1-g[:, None]*np.array([.30, .22, .38]))
     M.shade(soot)
     return M
+
+
+def haulchip(M, R, x, y, s, col):
+    from haul import shard
+    shard(M, R, x, y, s, .47, STONE, col)
+
+
+def stage(M, R):
+    """The charging stage behind the kiln: its burden goes in from the top, a basket at a time, up a cleated ramp and off a deck at the lip."""
+    a = math.radians(128)
+    out, side = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+    up = np.array([0, 0, 1.])
+    top, r0, r1, w = 5.35, 1.62, 3.35, .95
+    p = lambda r, s, z: out*r+side*s+up*z
+    for r in (r0+.25, r1):
+        for s in (-w, w):
+            foot = p(r+(.75 if r < 2 else .25), s*1.12, -.5) if r > 2 else p(2.95, s*1.12, -.5)
+            craft.turned(M, foot, p(r, s, top+1.0)-foot, [(0, .12), (float(np.linalg.norm(p(r, s, top+1.0)-foot)), .085)], WOOD, "b1", sides=7, col=.72)
+            craft.turns(M, p(r, s, top-.16), (0, 0, 1), .25, .25, 4, .022, ROPE)
+        beam(M, p(r, -w-.25, top-.16), p(r, w+.25, top-.16), .13, .14, R)
+    for z0, z1 in ((.5, 2.7), (2.7, top-.3)):       # crossed braces on the outer pair
+        for s in (-1, 1):
+            craft.turned(M, p(3.62-.05*z0, s*w*1.12, z0), p(3.62-.05*z1, -s*w*1.12, z1)-p(3.62-.05*z0, s*w*1.12, z0), [(0, .055), (float(np.linalg.norm(p(3.62-.05*z1, -s*w*1.12, z1)-p(3.62-.05*z0, s*w*1.12, z0))), .05)], WOOD, "b3", sides=6, col=.75)
+    s = -w-.12
+    while s < w+.1:
+        b = R.uniform(.20, .30)
+        beam(M, p(r0-.02+R.uniform(-.05, .05), s+b/2, top-.06), p(r1+.25+R.uniform(-.1, .1), s+b/2, top-.06), b-.018, .055, R, arris=0)
+        s += b
+    M.solid(p((r0+r1)/2+.1, 0, top-.08), (r1-r0+.2, 2*w+.2, .16), a)
+    for s in (-w, w):       # its rail
+        beam(M, p(r0+.2, s, top+.92), p(r1+.1, s, top+.92), .07, .07, R)
+    # the ladder, wide in the tread, leaning on the deck's outer edge
+    f0, f1 = p(r1+2.05, 0, -.4), p(r1+.16, 0, top+.75)
+    d = f1-f0
+    for s in (-.34, .34):
+        craft.turned(M, f0+side*s*1.15, d+side*(s-s*1.15), [(0, .06), (float(np.linalg.norm(d)), .045)], WOOD, "b4", sides=6, col=.85)
+    n = 18
+    for i in range(1, n):
+        c = f0+d*i/n
+        beam(M, c-side*.45, c+side*.45, .05, .06, R, arris=0)
+        if i % 3 == 0:
+            for s in (-.36, .36):
+                craft.turns(M, c+side*s, (0, 0, 1), .13, .13, 2, .013, ROPE)
+    M.hull([f0+side*s for s in (-.42, .42)]+[f1+side*s-up*.7 for s in (-.42, .42)]+[f0+side*s+out*.12 for s in (-.42, .42)]+[f1+side*s+out*.12-up*.7 for s in (-.42, .42)])
+    # a beam over the lip with a basket on its rope
+    e = p(r1+.95, .55, top+2.0)
+    craft.turned(M, p(r0+.25, w, top+1.0), e-p(r0+.25, w, top+1.0), [(0, .07), (float(np.linalg.norm(e-p(r0+.25, w, top+1.0))), .05)], WOOD, "b2", sides=6, col=.8)
+    b = e-up*2.9
+    craft.rope(M, [e, b+up*.55], .018, ROPE, sides=5, tail=False)
+    craft.turns(M, e, (0, 0, 1), .13, .13, 3, .018, ROPE)
+    M.lathe(FIBRE, tuple(b-up*.25), [(.20, 0), (.30, .16), (.31, .36), (.27, .46)], n=10, col=[.6, .85, .95, 1.], wraps=1, vscale=2.)
+    M.lathe(STONE, tuple(b-up*.25), [(.27, .42), (.14, .54), (.01, .58)], n=7, col=.9)
+    for t in range(3):
+        q = np.array([math.cos(t*2.1), math.sin(t*2.1), 0])*.27
+        craft.rope(M, [b+up*.56, b+q+up*.20], .010, ROPE, sides=4, tail=False)
 
 
 def shed():
@@ -463,6 +527,27 @@ def shed():
                 q = q[::-1]
             M.quad(FIBRE, *q, [(0, va), (1.4, va), (1.4, va+.05), (0, va+.05)], .6)
     craft.rope(M, [np.array([x, 0, ridge+.33+.03*math.sin(x*3)]) for x in np.linspace(-3.35, 3.35, 9)], .15, ROPE, "thatch", sides=7, col=.85)
+    va, vb = ROPE.v("thatch", 0), ROPE.v("thatch", 1)
+    for s in (-1, 1):       # stalks hang ragged under each coat's edge
+        for t, h, m in ((2.60, .10, 34), (1.84, .16, 24), (1.04, .20, 20)):
+            for i in range(m):
+                x, w, l = -3.28+6.5*(i+R.random())/m, R.uniform(.05, .12), R.uniform(.08, .24)
+                q = lambda dx, dt, o: np.array([x+dx, s*(t+dt), ridge+.02-(t+dt)*slope+h+o])
+                v = va+(vb-va)*R.uniform(0, .8)
+                P = [q(-w, -.05, .02), q(w, -.05, .02), q(w*.3, l, -.03), q(-w*.3, l, -.03)]
+                P = P if s < 0 else P[::-1]
+                c = R.uniform(.55, .95)
+                M.quad(FIBRE, *P[::-1], [(.1+l, v), (.1+l, v+.05), (0, v+.05), (0, v)], c)
+                M.quad(FIBRE, *P, [(0, v), (0, v+.05), (.1+l, v+.05), (.1+l, v)], c*.5)
+    for i in range(8):       # crossed rods pin the ridge down
+        x = -3.0+i*.857+R.uniform(-.06, .06)
+        for s in (-1, 1):
+            b0, b1 = np.array([x+s*.05, -s*.22, ridge+.62]), np.array([x+s*.05, s*.98, ridge+.36-.98*slope+.08])
+            craft.turned(M, b0, b1-b0, [(0, .028), (float(np.linalg.norm(b1-b0)), .034)], WOOD, "b2", sides=5, col=.8)
+        craft.turns(M, (x, 0, ridge+.52), (1, 0, 0), .10, .10, 2, .014, ROPE)
+    for x in (-2.6, 2.6):       # knees between post and plate
+        for y in (-1.75, 1.75):
+            beam(M, (x, y, 1.72), (x-math.copysign(.62, x), y, eave+.24), .11, .11, R)
     M.hull([(x, y, z) for x in (-3.3, 3.3) for y, z in ((-2.6, eave-.15), (2.6, eave-.15), (0, ridge+.35), (0, ridge+.05), (-2.6, eave+.1), (2.6, eave+.1))])
     for x in (-2.45, 2.45):       # two lanterns of reed and horn, hung from the eave beam
         lamp(M, R, (x, -1.86, 2.52))
@@ -549,7 +634,10 @@ def odd(name, rows):
     """Loose blocks set down on the way to a pile: (middle x, y, base, size x, y, z, turn)."""
     M, R = mesh.Mesh(), rand("ysan "+name)
     for x, y, z, w, d, h, a in rows:
-        block(M, (-w/2, -d/2, 0), (w/2, d/2, h), R, tone(R, .72), turn=(spin(a), np.array([x, y, z+h/2])), show="nsewt")
+        block(M, (-w/2, -d/2, 0), (w/2, d/2, h), R, tone(R, .72), turn=(spin(a), np.array([x, y, z+h/2])), show="nsewt", chip=1., wear=.035)
+        from stacks import knobs, lewis
+        knobs(M, R, np.array((-w/2, -d/2, 0)), np.array((w/2, d/2, h)), spin(a), np.array([x, y, z+h/2]), R.choice(("ns", "ew", "n")), tone(R, .72))
+        lewis(M, R, np.array((-w/2, -d/2, 0)), np.array((w/2, d/2, h)), spin(a), np.array([x, y, z+h/2]), tone(R))
         M.solid((x, y, z+h/2), (w, d, h), a)
     M.shade(lambda P, N: np.interp(P[:, 2], [0, .4, 1.2], [.66, .88, 1.]))
     return M

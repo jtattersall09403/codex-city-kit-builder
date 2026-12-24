@@ -68,7 +68,7 @@ SITE = [
 # where each held tent stands: x, y, the turn of its open front (which looks along -y at 0), the floor under it, its scale
 TENTS = dict(Trader=(*at(GIANT, PALM[0]+.2, PALM[1]-.1)[:2], GIANT[2]+math.pi, GIANT[3]+.70, 1.25), Mason=(*at(GIANT, .45, 4.4)[:2], GIANT[2]+math.pi, GIANT[3]+giant.LAP, 1.1),
              Buyer=(-85.5, 27.6, H, None, 1.25), Burner=(-48.8, 27.4, 0., None, 1.25))
-FOOT = dict(Pile=3.45, Timbers=(3.3, 1.8), Lintel=(1.7, .7), Kiln=2.4, Lime=.6, Hearth=(1.1, .6), Banker=.7, OddA=.9, OddB=.7, Shed=(2.7, 1.9), Platform=(3.2, 3.2))
+FOOT = dict(Pile=3.45, Timbers=(3.3, 1.8), Lintel=(1.7, .7), Kiln=2.4, Lime=.6, Hearth=(1.1, .6), Banker=.7, OddA=.9, OddB=.7, Spoil=1.1, Chips=.4, Split=.8, Raised=(1.1, .5), Levers=(1., .6), Shed=(2.7, 1.9), Platform=(3.2, 3.2))
 LANE = (-67.3, 27.2)          # the open middle of the lane of piles
 SECTION = "Ysan"
 
@@ -95,8 +95,11 @@ def ground(G, x, y):
 
 
 def seated():
+    import haul
     G, out = heights(), []
-    for key, x, y, a, z, what in SITE:
+    for key, x, y, a, z, what in SITE+haul.places(G):
+        if key in haul.ROUTES:       # made where it lies: its height is its first point's
+            z = haul.haulway(key, G)[1][2]
         if z is None:
             w = FOOT["Pile" if key.startswith("Pile") else key]
             w, d = w if isinstance(w, tuple) else (w, w)
