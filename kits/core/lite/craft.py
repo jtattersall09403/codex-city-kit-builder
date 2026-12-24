@@ -303,8 +303,9 @@ def rope(m, path, r, stock, row='rope', sides=6, col=1., tail=True):
                 m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [(.1, v), (.1 + r / stock.metres, v), (.1, v + r / stock.metres)], .7 * np.asarray(col))
 
 
-def lashing(m, at, axis, w, h, turns, r, stock, row='rope', up=(0, 0, 1), col=1.):
-    """Turns of rope round a squared timber, or round several together. Each turn is a half round strip: 48 triangles a turn."""
+def lashing(m, at, axis, w, h, turns, r, stock, row='rope', up=(0, 0, 1), col=1., sides=0):
+    """Turns of rope round a squared timber, or round several together. Each turn is a half round strip: 48 triangles a turn.
+    sides: for a round post, so many corners in place of the square with its corners cut; square turns stand off a round post."""
     at = np.asarray(at, float)
     f, x, y = frame(at, at + np.asarray(axis, float), up)
     k = stock.metres
@@ -313,6 +314,8 @@ def lashing(m, at, axis, w, h, turns, r, stock, row='rope', up=(0, 0, 1), col=1.
         ring = []
         W, H, e = w / 2, h / 2, .16 * min(w, h)
         base = [(-W + e, -H), (W - e, -H), (W, -H + e), (W, H - e), (W - e, H), (-W + e, H), (-W, H - e), (-W, -H + e)]
+        if sides:
+            base = [(W * math.cos(math.tau * q / sides), H * math.sin(math.tau * q / sides)) for q in range(sides)]
         out = [unit(np.array(p) / (W, H)) for p in base]
         run = 0.
         for (px, py), o, nxt in zip(base + base[:1], out + out[:1], base[1:] + base[:2]):

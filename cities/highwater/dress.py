@@ -80,7 +80,7 @@ def fireside():
         d = np.array([math.cos(a), math.sin(a), 0])
         pole(M, d*.92, top-d*.10+(0, 0, .12), .034, R, 6)
         M.solid(d*.80+(0, 0, .3), (.12, .12, .6))
-    craft.lashing(M, top, (0, 0, 1.), .125, .125, 5, .017, ROPE)
+    craft.lashing(M, top, (0, 0, 1.), .125, .125, 5, .017, ROPE, sides=8)
     craft.rope(M, [top+(0, 0, -.02), (0, 0, POT+.93)], .011, ROPE, sides=4)
     for s in (-1, 1):
         craft.rope(M, [(0, 0, POT+.94), (s*.223, 0, POT+.735)], .009, ROPE, sides=4)
@@ -126,7 +126,7 @@ def cane(drop):
     a, b = np.array([.36, -1.55, .28]), np.array([.30, 1.95, 1.28])
     pole(M, a, (a+b)/2, .024, R, 5, .95, .8)
     pole(M, (a+b)/2, b, .019, R, 5, .95, .4)
-    craft.lashing(M, (.36, -.93, .46), (0, 0, 1.), .075, .075, 4, .009, ROPE)
+    craft.lashing(M, (.36, -.93, .46), (0, 0, 1.), .075, .075, 4, .009, ROPE, sides=8)
     craft.rope(M, [b, b+(.03, .02, -.5*(1.28-drop)), (b[0]+.01, b[1]+.05, drop)], .0055, ROPE, sides=3)
     return M
 
@@ -153,10 +153,10 @@ def bundles():
         e = np.array([math.cos(a), math.sin(a), 0])*l/2
         home.bundle(M, np.array([x, y, z])-e, np.array([x, y, z])+e, r, R, t)
     r0, r1 = fibre.rows()["thatch"]
-    for _ in range(16):                      # what fell out of them
+    for _ in range(9):                       # what fell out of them
         x, y, a, l = R.uniform(-1.1, 1.1), R.choice((-1, 1))*R.uniform(.62, .95), R.uniform(-.9, .9), R.uniform(.25, .7)
         g, h = R.uniform(r0+.01, r1-.03), R.random()
-        spike(M, (x, y, .014), (x+l*math.cos(a), y+l*math.sin(a), .012), .013, [(h, 1-g), (h, 1-g-.012), (h+l/2, 1-g)], R.uniform(.6, .95))
+        spike(M, (x, y, .004), (x+l*math.cos(a), y+l*math.sin(a), .003), .010, [(h, 1-g), (h, 1-g-.012), (h+l/2, 1-g)], R.uniform(.6, .95))
     M.solid((0, 0, .19), (1.7, 1.35, .38))
     M.solid((0, -.15, .55), (1.5, .5, .30))
     return M
@@ -167,6 +167,8 @@ def gutting():
     M, R = mesh.Mesh(), rand("highwater gutting stone")
     stone(M, (-.42, .02, -.22), (.46, .60, .60), R, .7)
     stone(M, (.44, -.03, -.22), (.42, .62, .60), R, .7)
+    import sculpt
+    sculpt.shards(M, [(-.72, .30, -.12, .44), (-.66, -.34, -.12, .36), (.76, -.26, -.12, .42), (.70, .34, -.12, .34), (.08, .36, -.12, .30)], R, .8)      # broken stone wedged against its two legs
     stone(M, (0, 0, .36), (1.42, .80, .16), R, .92, True)
     return M
 
@@ -215,7 +217,7 @@ def post():
         c = np.array([(q[0]+p*math.cos(t), q[1]+p*math.sin(t)) for q, p in (((.02, -.05), .128), ((.02, .105), .050)) for t in T])
         from scipy.spatial import ConvexHull
         V = c[ConvexHull(c).vertices]
-        V = V[::max(1, len(V)//10)]
+        V = V[::max(1, len(V)//14)]
         return [np.array([*(p+unit2(p-(.02, .0))*r), z+.030*math.sin(4*math.atan2(p[1], p[0])+z*9)*.3]) for p in V]
     unit2 = lambda v: np.asarray(v)/np.linalg.norm(v)
     for z, k in ((.66, 3), (.98, 4)):
@@ -223,7 +225,7 @@ def post():
         for i in range(k):
             ring = hug(z+i*.021, .009)
             path += [p+(0, 0, .021*j/len(ring)) for j, p in enumerate(ring)]
-        craft.rope(M, path+[path[-1]+(.03, .02, -.05), path[-1]+(.035, .025, -.15)], .010, ROPE, sides=4)
+        craft.rope(M, path+[path[-1]+(.03, .02, -.05), path[-1]+(.035, .025, -.15)], .010, ROPE, sides=3)
     for i in range(5):
         a = -math.pi/2+(i-2)*.55+R.uniform(-.06, .06)
         o = np.array([.02+.140*math.cos(a), -.045+.140*math.sin(a), 1.13])
@@ -236,8 +238,8 @@ def post():
     shards_ = []
     for i, (x, y) in enumerate(((-.42, .06), (-.40, .36), (-.24, .60), (.20, .64), (.42, .40), (.43, .10), (.36, -.20), (-.33, -.22))):
         w = R.choice((.15, .19, .26, .33))*R.uniform(.9, 1.1)            # no two of a size: what each of them could carry up from the lake
-        shards_ += [(x, y, -.03, w*1.5)] if i in (1, 4, 6) else []
-        if i not in (1, 4, 6):
+        shards_ += [(x, y, -.03, w*1.7)] if i != 2 else []                  # broken rock from the hole's foot: worn drums in a ring read as one stone made eight times
+        if i == 2:
             stone(M, (x, y, -.08), (w*R.uniform(.9, 1.3), w*R.uniform(.7, 1.), w*R.uniform(.5, .85)+.06), R, R.uniform(.62, .98), i == 2)
     import sculpt
     sculpt.shards(M, shards_, R, .85)

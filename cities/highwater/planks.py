@@ -84,14 +84,14 @@ def crossing(k, wide, ropes):
         for x in ends_:
             c = x+v*(r_+.045)+(top-x)*.12
             pole(M, c-up*(gap+.30), c+up*.10, .030, R, 6)
-            craft.lashing(M, c-up*.02, up, .062, .062, 2, .014, ROPE)
+            craft.lashing(M, c-up*.02, up, .062, .062, 2, .014, ROPE, sides=8)
     M.hull([x+s*y*wide/2+up*z for x in (p-f*.1, q+f*.1) for y in (-1, 1) for z in (-.12, .09)])
     # the hand rope, from a knot on one rim to a knot on the next
     for e in ((1,) if ropes == 1 else (1, -1)):
         a, b = p-f*.35+s*e*(wide/2+.42), q+f*.35+s*e*(wide/2+.42)
         for x in (a, b):
             pole(M, x-Z*.25, x+Z*1.02, .05, R, 6)
-            craft.lashing(M, x+Z*.93, Z, .080, .080, 3, .019, ROPE)
+            craft.lashing(M, x+Z*.93, Z, .080, .080, 3, .019, ROPE, sides=8)
         L = craft.sag(a+Z*.93, b+Z*.93, .115*np.linalg.norm(b-a)/2*R.uniform(.8, 1.2), 10)
         craft.rope(M, L, .024, ROPE, sides=5)
     return M

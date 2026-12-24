@@ -149,7 +149,7 @@ def outside(stake=0., land=None):
         a, b = R.uniform(-4.4, 3.8), R.uniform(-1.7, .9)
         if abs(a) > 1.5:
             spots.append((a, b, stake*np.clip(-a/3, 0, 1)-.03, .10+abs(R.gauss(0, .14))))
-    for (a, b), n_ in (((-4.7, .3), 16), ((-3.6, -.9), 10), ((4.2, .6), 14), ((2.5, -1.1), 9), ((-3.6, 3.6), 8), ((3.6, 3.2), 8)):      # and a heap where the most has come down: large below, small above and further out
+    for (a, b), n_ in (((-4.7, .3), 16), ((-3.6, -.9), 10), ((4.2, .6), 14), ((2.5, -1.1), 9), ((-3.6, 3.6), 8), ((3.6, 3.2), 8), ((2.3, -1.7), 9), ((-2.4, -1.6), 9)):      # and a heap where the most has come down: large below, small above and further out
         for k_ in range(n_):
             u, v = a+R.gauss(0, .55), b+R.gauss(0, .5)
             if abs(u) > 1.75 or v > 2.5:
@@ -179,7 +179,7 @@ def outside(stake=0., land=None):
     # the crack the basket's line goes down: a stake, the line, its spare turns
     p = np.array([STAKE[0], STAKE[1], stake])
     pole(M, p+(0, 0, -.5), p+(.05, .0, 1.05), .07, R, 7)
-    craft.lashing(M, p+(.04, 0, .82), (0, 0, 1.), .112, .112, 5, .014, ROPE)
+    craft.lashing(M, p+(.04, 0, .82), (0, 0, 1.), .112, .112, 5, .014, ROPE, sides=8)
     c = p+(.85, .25, 0)                   # a little spout-hole of the same stone, the line gone down it
     path = craft.sag(p+(.09, .02, .80), c+(-.08, 0, .24), .05, 5)+[c+(-.03, 0, .12), c+(0, 0, -.1)]
     craft.rope(M, path, .013, ROPE, sides=5)

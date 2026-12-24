@@ -279,7 +279,7 @@ class Leaf:
             curl = [np.concatenate([xy+away*o_*(w if o_ > 0 else 1), (self.deck(xy+away*o_)+q_*np.minimum(w[:, 0], 1.2))[:, None]], 1) for o_, q_ in ((.15, .004), (.075, .050), (.0, .075), (-.035, .035), (-.02, -.02))]
             curl = np.array([np.concatenate([r_, r_[:1]]) for r_ in curl])
             t_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curl[0], axis=0), axis=1))]/3
-            M.grid(HORN, curl, np.stack(np.broadcast_arrays(t_[None], HORNS.v("lip", [.05, .3, .55, .75, .95])[:, None]), -1), np.array([[.62, .66, .40], [.66, .56, .38], [.72, .54, .38], [.42, .32, .25], [.25, .18, .14]])[:, None]*np.ones((5, len(t_), 3)), True, flip=np.cross(curl[1, 1]-curl[0, 1], curl[0, 2]-curl[0, 1])[2] > 0)
+            M.grid(HORN, curl, np.stack(np.broadcast_arrays(t_[None], HORNS.v("lip", [.05, .3, .55, .75, .95])[:, None]), -1), np.array([[.62, .66, .40], [.66, .56, .38], [.72, .54, .38], [.34, .24, .17], [.18, .11, .08]])[:, None]*np.ones((5, len(t_), 3)), True, flip=np.cross(curl[1, 1]-curl[0, 1], curl[0, 2]-curl[0, 1])[2] > 0)
             A, B = np.concatenate([xy, (z+.004)[:, None]], 1), np.concatenate([xy, (z-THIN-.02)[:, None]], 1)
             v = HORNS.v("lip", [.1, .8])
             for a in range(22):
@@ -287,7 +287,7 @@ class Leaf:
                 q, L = [A[a], A[b], B[b], B[a]], np.linalg.norm(A[b]-A[a])/3
                 if np.cross(q[1]-q[0], q[2]-q[0])[:2] @ (p-xy[a]) < 0:
                     q = q[::-1]
-                M.quad(HORN, *q, [(a*L, v[0]), (a*L+L, v[0]), (a*L+L, v[1]), (a*L, v[1])], (.62, .50, .42))
+                M.quad(HORN, *q, [(a*L, v[0]), (a*L+L, v[0]), (a*L+L, v[1]), (a*L, v[1])], (.24, .13, .08))          # seen from below against the red: dark, or it reads as a piece of pale wood
         self.crowns(M)
         self.ribs(M)
         self.rim(M)
@@ -308,16 +308,20 @@ class Leaf:
             if any(abs((d-o[0]+180) % 360-180) < 17 for o in self.open) or (self.pond and math.hypot(p[0]-self.pond[0], p[1]-self.pond[1]) < self.pond[2]*1.4) or any(self.bite(h, p) < 2 for h in self.holes()):
                 continue
             at.append(p)
+        skin = np.concatenate([r[0].reshape(-1, 3, 3) for k in (LEAF, LEAF2) for r in M.parts.get(k, ())])
         for p in at:
-            l, w, t, roll = R.uniform(.28, .62), R.uniform(.12, .26), R.uniform(0, 6.28), R.uniform(.5, 1.5)
-            e, s = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
-            c = np.array([*p, float(self.deck(p))+.03])
-            q = [[c+e*l*u+s*w*k*v*math.cos(roll*abs(v)*.6)+np.array([0, 0, .02+w*k*abs(v)*math.sin(roll*abs(v))+.05*u*u*roll]) for v in (-1, 0, 1)] for u, k in ((-1, .3), (-.4, 1.), (.45, .85), (1., .08))]
-            q, o = np.array(q), R.random()
+            l, w, t, roll = R.uniform(.24, .50), R.uniform(.10, .20), R.uniform(0, 6.28), R.uniform(.05, .22)
+            e, s = np.array([math.cos(t), math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
+            q = np.array([[[*(p+e*l*u+s*w*k*v), .010+w*k*abs(v)*roll+.008*max(u, 0)**3] for v in (-1, 0, 1)] for u, k in ((-1, .3), (-.4, 1.), (.45, .85), (1., .08))])
+            z = top_of(skin, q[..., :2])
+            if not np.isfinite(z).all():
+                continue
+            q[..., 2] += z                            # it lies on the skin as that is, swelling and all: one edge in the air and it hovers
+            o = R.random()
             uv = np.array([[(o+.18*v, o*.7+.20*u) for v in range(3)] for u in range(4)])
-            tone = np.array([1.0, .60, .34])*R.uniform(.42, .85)
+            tone = np.array([1.0, .74, .46])*R.uniform(.62, .95)
             for down in (False, True):
-                M.grid(LEAF, q-(0, 0, .012 if down else 0), uv, np.clip(tone*(.6 if down else 1.)*np.ones((4, 3, 3)), 0, 1), True, flip=(np.cross(q[1, 1]-q[0, 1], q[0, 2]-q[0, 1])[2] > 0) != down)
+                M.grid(LEAF, q-(0, 0, .005 if down else 0), uv, np.clip(tone*(.6 if down else 1.)*np.ones((4, 3, 3)), 0, 1), True, flip=(np.cross(q[1, 1]-q[0, 1], q[0, 2]-q[0, 1])[2] > 0) != down)
         if self.pond:
             x, y, r = self.pond
             z = float(self.deck(np.array([x, y])))*0-.041
@@ -428,7 +432,7 @@ class Leaf:
         rim = self.xy(s, np.ones(n+1))
         F = np.linspace(1, APEX, m+1)[1:]
         end, start = self.xy(np.ones(m), F), self.xy(np.zeros(m-1), F[:-1][::-1])
-        low = np.interp(F, [APEX, APEX+.35*(1-APEX), 1.], [.05, .30, .97])       # it dies away where the notch stops
+        low = np.interp(F, APEX+(1-APEX)*np.array([0, .45, .62, .82, 1.]), [.03, .03, .10, .42, .97])       # it dies away long before the notch stops: a wall that runs in to a point reads as a stray wedge
         return np.concatenate([rim, end, start]), np.concatenate([self.height(self.angle(s, 1.)), RIM*low, RIM*low[:-1][::-1]])
 
     def rim(self, M):
@@ -467,7 +471,7 @@ class Leaf:
             h = h*(1-(.30+.35*g.random())*k**.7)
             curl = curl+.35*np.clip(1-np.abs(l-c-w)/(w*1.4), 0, 1)
         low = (h < .85) & on
-        h = np.where(low & (h > .15), h*(1+.22*np.where(np.arange(n) % 2, 1, -1)*g.random(n)), h)      # where it has broken down its edge is ragged
+        h = np.where(low & (h > .15), h*(1+.17*wave(.9)+.05*g.uniform(-1, 1, n)), h)      # where it has broken down its edge goes up and down
         curl = np.where(on, np.clip(curl, .02, 1.15), .03)
         h = np.maximum(h, np.where(on, .085, .05))                            # over the swell of the floor, or a slit stands open along the edge
         lean = np.where(on, .07+.10*wave(4.1)+.05*wave(.9), .0)
@@ -531,10 +535,12 @@ class Leaf:
                 v = (2-r)/3+.004+np.maximum(run+np.maximum(1.27-run[-1:], 0)*np.linspace(.0, 1, K)[:, None]**2, 0)/np.maximum(run[-1:], 1.27)*.325          # its brown edge is painted at the top of the row, however low the rim
                 uv = np.stack([np.stack([np.broadcast_to(a, (K-1, n)), v[:-1, :-1]], -1), np.stack([np.broadcast_to(a, (K-1, n)), v[1:, :-1]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[1:, 1:]], -1), np.stack([np.broadcast_to(b, (K-1, n)), v[:-1, 1:]], -1)], 2)
                 self.faces(M, RIMS, I, NI, uv, c, np.broadcast_to(k, (K-1, n)), False)
+        k = np.clip(.5+.55*wave(1.9), 0, 1)[None, :, None]                    # dry and brown here, still green there, black where it rots: one colour all round reads as a strip laid on
+        worn = (np.array([.96, .80, .58])*(1-k)+np.array([.46, .56, .26])*k)*(1-.55*np.clip(wave(2.7)-.45, 0, 1))[None, :, None]
         a, b, e = HORNS.v("lip", [.1, .45, .8])
         uv = np.stack(np.broadcast_arrays((L/3)[None], np.array([a, b, e])[:, None]), -1)
         q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
-        self.faces(M, HORN, lip, self.sides(lip), q, np.full((3, n+1, 3), .92)*close(flick[0][None])[0][None], np.ones((2, n), bool), False)
+        self.faces(M, HORN, lip, self.sides(lip), q, close(np.clip(worn, 0, 1)*np.ones((3, n, 3)))*np.array([.86, 1., .74])[:, None, None], np.ones((2, n), bool), False)
         # outside: a sheet of its own as well, its rows drawn in another order
         run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=2), 0)])
         c = close(np.interp(np.linspace(0, 1, len(O)), [0, .2, .7, 1.], [1., .97, .84, .66])[:, None, None]*flick*np.ones((len(O), n, 3)))
@@ -571,10 +577,20 @@ class Leaf:
             P = [d*(t+turn*k)+e*(k*w+off) for k in (-1, 1)]
             P = [p+(0, 0, float(self.deck(p))-.008) for p in P]
             craft.member(M, P[0], P[1], .25*R.uniform(.9, 1.1), .10, WOOD, f"b{R.randrange(7)}", arris=.018, up=tuple(self.level), col=R.uniform(.74, .98), seed=i+int(t*10), taper=R.uniform(.9, 1.1))
-            for k in (-1, 1):       # pegs on the lower side
+            for k in (-1, 1) if i % 4 == 0 else ():       # pegs on the lower side of every fourth: the side poles hold the rest
                 p = d*(t+.155+turn*k*.8)+e*(k*(w-.20)+off)
                 p = p+(0, 0, float(self.deck(p)))
                 pole(M, p-self.level*.12, p+self.level*.17, .030, R, 5, .8, .9)
+        for k in (-1, 1):           # a long pole over the ends of them on each side, tied down: it holds them together, and a foot that slips finds it
+            Q = [d*t+e*k*(half-.13+.03*math.sin(t*1.7)) for t in np.linspace(lo-.25, hi-gap*.4, 4)]
+            Q = [p+(0, 0, float(self.deck(p)))+self.level*(.098+.012*(j % 2)) for j, p in enumerate(Q)]
+            for p, q in zip(Q, Q[1:]):
+                f = unit(q-p)
+                pole(M, p-f*.16, q+f*.16, .044, R, 6, R.uniform(.78, .95), .88)
+            T = np.arange(lo, hi, gap)[1::4]
+            for t in T:
+                p = d*t+e*k*(half-.13)
+                craft.lashing(M, p+(0, 0, float(self.deck(p)))+self.level*.062, d, .10, .15, 2, .012, ROPE, up=tuple(self.level), sides=6)
 
     def solids(self, M):
         """The deck in convex blocks, the pond's floor lower; the rim as a railing of leaned blocks, open where it is torn away."""
@@ -603,6 +619,23 @@ class Leaf:
                 z = self.deck(np.stack([a, b])).min()
                 M.hull([(*(p+o*d), z+q) for p in (a, b) for d in (-.02, .14) for q in (-.1, top)])
             i = j
+
+
+def top_of(T, xy):
+    """How high a skin of triangles stands at each point, NaN where there is none."""
+    xy = np.asarray(xy, float)
+    out = np.full(xy.shape[:-1], np.nan)
+    a, u, v = T[:, 0, :2], T[:, 1, :2]-T[:, 0, :2], T[:, 2, :2]-T[:, 0, :2]
+    d = u[:, 0]*v[:, 1]-u[:, 1]*v[:, 0]
+    good = np.abs(d) > 1e-9
+    for i in np.ndindex(out.shape):
+        w = xy[i]-a
+        with np.errstate(all="ignore"):
+            p, q = (w[:, 0]*v[:, 1]-w[:, 1]*v[:, 0])/d, (u[:, 0]*w[:, 1]-u[:, 1]*w[:, 0])/d
+            hit = good & (p >= -1e-6) & (q >= -1e-6) & (p+q <= 1+1e-6)
+        if hit.any():
+            out[i] = (T[hit, 0, 2]+p[hit]*(T[hit, 1, 2]-T[hit, 0, 2])+q[hit]*(T[hit, 2, 2]-T[hit, 0, 2])).max()
+    return out
 
 
 def carry(M, turn, to):

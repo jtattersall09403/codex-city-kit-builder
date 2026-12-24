@@ -218,7 +218,7 @@ def house():
         pole(M, (x, 0, DECK+EAVE), (x, 0, DECK+RIDGE), .045, R, 6)
     pole(M, (X0-1.6, 0, DECK+RIDGE-.02), (X1+.55, 0, DECK+RIDGE-.02), .062, R, 7)
     for p in corners:
-        craft.lashing(M, (*p, DECK+EAVE+.01), (0, 0, 1.), .15, .15, 3, .011, ROPE)
+        craft.lashing(M, (*p, DECK+EAVE+.01), (0, 0, 1.), .15, .15, 3, .011, ROPE, sides=8)
     roof(M, R)
     gable = lambda half: (lambda m: EAVE+(RIDGE-EAVE)*(1-abs(m-half)/half)-.04)
     wall(M, (X0-.05, -Y-.05), (X0-.05, Y+.05), [(DOOR[0]+Y+.05, DOOR[1]+Y+.05, 0., 2.24), (WIN[0]+Y+.05, WIN[1]+Y+.05, WIN[2], WIN[3])], lambda m: EAVE, (-1., 0))
@@ -306,19 +306,19 @@ def house():
         m = a+(b-a)*((xw-a[0])/(b[0]-a[0]))
         for k in (-1, 1):                         # each in a fork cut from a branch and tied to the rail, its butt under a loop on the lower one
             pole(M, m+(0, 0, -.30), m+(0, k*.075, .10), .017, R, 5, .8, .8)
-        craft.lashing(M, m-(0, 0, .20), (0, 0, 1.), .075, .075, 3, .010, ROPE)
-        craft.lashing(M, a+(b-a)*.06, unit(b-a), .055, .055, 3, .009, ROPE)
+        craft.lashing(M, m-(0, 0, .20), (0, 0, 1.), .075, .075, 3, .010, ROPE, sides=8)
+        craft.lashing(M, a+(b-a)*.06, unit(b-a), .055, .055, 3, .009, ROPE, sides=8)
         pole(M, (a[0]+.05, y, DECK), a+(.05, 0, -.01), .022, R, 5, .8)
         pole(M, a, b, .020, R, 5, .95, .4)
         craft.rope(M, [b, b+(-.03, .02, -.9), b+(-.02, .0, -1.86)], .005, ROPE, sides=3)
     # the mooring: a bollard at the corner, the rope to the stalk
     p = np.array([1.9, HY-.16, DECK])
     pole(M, p-(0, 0, .05), p+(0, 0, .52), .085, R, 7)
-    craft.lashing(M, p+(0, 0, .30), (0, 0, 1.), .165, .165, 4, .018, ROPE)
+    craft.lashing(M, p+(0, 0, .30), (0, 0, 1.), .165, .165, 4, .018, ROPE, sides=8)
     s = np.array([TO[0]-RAFT[0], TO[1]-RAFT[1], .75])
     e = s-unit((s-p)*(1, 1, 0))*.46
     craft.rope(M, craft.sag(p+(0, .09, .30), e, .42, 10), .018, ROPE, sides=5)
-    craft.lashing(M, s, (0, 0, 1.), 1.03, 1.03, 3, .022, ROPE)
+    craft.lashing(M, s, (0, 0, 1.), 1.03, 1.03, 3, .022, ROPE, sides=16)
     # two thin logs tied along the way in: the step up from the last leaf
     for q, r in ((.10, .10), (.29, .095)):
         pole(M, (-HX-q, .35, .15), (-HX-q-.02, 2.35, .15), r, R, 7, .62, .95)

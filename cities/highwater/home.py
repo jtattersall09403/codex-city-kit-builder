@@ -101,8 +101,8 @@ def pieces():
     for x in (-2.9, -1.0, .9, 2.8):
         w = 1.32 if abs(x) < 2 else 1.0
         for s in (-1, 1):
-            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 8, 6)
-            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 1, 8, 4)
+            bundle(M, (x+R.uniform(-.1, .1)-.55, s*w*.62, .19), (x+R.uniform(-.1, .1)+.62, s*w*.62, .19), .21, R, 2, 8, 2)
+            bundle(M, (x-.45, s*(w*.62+.36), .16), (x+.55, s*(w*.62+.34), .16), .17, R, 1, 8, 2)
     # the tilt: four poles on the leaf, a ridge, two eaves, mats over them
     x0, x1 = -LONG-.15, -.95
     for x in (x0, x1):
@@ -152,7 +152,7 @@ def pieces():
     UV = np.stack(np.broadcast_arrays(np.linspace(0, .3, 9)[None], HORNS.v("rib", np.linspace(0, 1, 6))[:, None]), -1)
     M.grid(HORN, Q, UV, .9, True)
     M.solid((*KNOT, .2), (.4, .4, .45))
-    craft.lashing(M, k+(0, 0, .17), (0, 0, 1.), .24, .24, 3, .020, ROPE)
+    craft.lashing(M, k+(0, 0, .17), (0, 0, 1.), .24, .24, 3, .020, ROPE, sides=8)
     bow = np.array([LONG-.75, -.18, 1.32])
     s = k+unit(bow-k)*(1, 1, 0)*.15+(0, 0, .17)
     path = craft.sag(s, bow, .22, 9)+[bow+(-.30, .10, .02), bow+(-.50, .14, -.35)]

@@ -3,23 +3,23 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf1.nif",
   "sig": "STAT",
   "obnd": [
-   -652,
-   -625,
+   -654,
+   -622,
    -49,
-   653,
-   663,
-   90
+   650,
+   661,
+   88
   ]
  },
  "ARGHigLeaf2": {
   "model": "Argonia\\Highwater\\ARGHigLeaf2.nif",
   "sig": "STAT",
   "obnd": [
-   -630,
+   -624,
    -553,
    -378,
    614,
-   547,
+   546,
    44
   ]
  },
@@ -28,22 +28,22 @@
   "sig": "STAT",
   "obnd": [
    -141,
-   -484,
+   -501,
    -367,
    141,
    519,
-   17
+   28
   ]
  },
  "ARGHigLeaf3": {
   "model": "Argonia\\Highwater\\ARGHigLeaf3.nif",
   "sig": "STAT",
   "obnd": [
-   -627,
-   -654,
+   -624,
+   -657,
    -50,
-   627,
-   640,
+   628,
+   642,
    86
   ]
  },
@@ -51,60 +51,60 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf4.nif",
   "sig": "STAT",
   "obnd": [
+   -645,
    -647,
-   -650,
    -70,
-   639,
-   716,
-   87
+   637,
+   717,
+   86
   ]
  },
  "ARGHigLeaf5": {
   "model": "Argonia\\Highwater\\ARGHigLeaf5.nif",
   "sig": "STAT",
   "obnd": [
+   -604,
    -603,
-   -605,
    -54,
-   614,
+   617,
    604,
-   88
+   87
   ]
  },
  "ARGHigLeaf6": {
   "model": "Argonia\\Highwater\\ARGHigLeaf6.nif",
   "sig": "STAT",
   "obnd": [
-   -601,
-   -600,
+   -602,
+   -602,
    -50,
-   592,
-   587,
-   86
+   590,
+   584,
+   87
   ]
  },
  "ARGHigLeaf7": {
   "model": "Argonia\\Highwater\\ARGHigLeaf7.nif",
   "sig": "STAT",
   "obnd": [
-   -627,
-   -615,
+   -628,
+   -616,
    -53,
-   616,
+   617,
    650,
-   85
+   87
   ]
  },
  "ARGHigLeaf8": {
   "model": "Argonia\\Highwater\\ARGHigLeaf8.nif",
   "sig": "STAT",
   "obnd": [
-   -589,
-   -580,
+   -593,
+   -582,
    -51,
-   587,
-   577,
-   87
+   589,
+   575,
+   86
   ]
  },
  "ARGHigLeaf9": {
@@ -112,23 +112,23 @@
   "sig": "STAT",
   "obnd": [
    -552,
-   -562,
+   -560,
    -342,
-   568,
-   567,
-   57
+   569,
+   564,
+   52
   ]
  },
  "ARGHigTreads9": {
   "model": "Argonia\\Highwater\\ARGHigTreads9.nif",
   "sig": "STAT",
   "obnd": [
-   -424,
+   -442,
    -307,
-   -312,
-   407,
-   289,
-   -24
+   -305,
+   404,
+   292,
+   -16
   ]
  },
  "ARGHigStalk1": {
@@ -256,7 +256,7 @@
   "sig": "STAT",
   "obnd": [
    27,
-   -167,
+   -168,
    -72,
    279,
    72,
@@ -267,10 +267,10 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks23.nif",
   "sig": "STAT",
   "obnd": [
-   -276,
+   -277,
    -187,
    -72,
-   -14,
+   -13,
    55,
    82
   ]
@@ -280,7 +280,7 @@
   "sig": "STAT",
   "obnd": [
    -148,
-   -195,
+   -196,
    -21,
    169,
    166,
@@ -294,7 +294,7 @@
    -198,
    -160,
    -22,
-   194,
+   195,
    162,
    72
   ]
@@ -306,7 +306,7 @@
    -183,
    -125,
    -22,
-   160,
+   161,
    134,
    73
   ]
@@ -315,11 +315,11 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks78.nif",
   "sig": "STAT",
   "obnd": [
-   -144,
-   -107,
+   -145,
+   -108,
    -23,
    187,
-   120,
+   121,
    72
   ]
  },
@@ -327,7 +327,7 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks89.nif",
   "sig": "STAT",
   "obnd": [
-   -82,
+   -83,
    -92,
    -56,
    149,
@@ -351,7 +351,7 @@
   "model": "Argonia\\Highwater\\ARGHigBoatBed.nif",
   "sig": "STAT",
   "obnd": [
-   -329,
+   -330,
    -172,
    -4,
    399,
@@ -376,10 +376,10 @@
   "sig": "STAT",
   "obnd": [
    -87,
-   -55,
+   -51,
    -1,
    87,
-   51,
+   53,
    162
   ]
  },
@@ -412,10 +412,10 @@
   "sig": "STAT",
   "obnd": [
    -80,
-   -78,
-   0,
-   94,
-   72,
+   -66,
+   -1,
+   90,
+   65,
    50
   ]
  },
@@ -423,11 +423,11 @@
   "model": "Argonia\\Highwater\\ARGHigGutting.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
-   -26,
+   -65,
+   -35,
    -16,
-   47,
-   27,
+   64,
+   34,
    37
   ]
  },
@@ -435,11 +435,11 @@
   "model": "Argonia\\Highwater\\ARGHigShrinePost.nif",
   "sig": "STAT",
   "obnd": [
-   -38,
-   -29,
+   -36,
+   -25,
    -28,
-   43,
-   51,
+   49,
+   60,
    123
   ]
  },
@@ -448,9 +448,9 @@
   "sig": "STAT",
   "obnd": [
    -460,
-   -161,
+   -173,
    -97,
-   379,
+   383,
    377,
    258
   ]
@@ -556,7 +556,7 @@
   "sig": "STAT",
   "obnd": [
    -1843,
-   -624,
+   -623,
    -99,
    1659,
    1192,
@@ -631,7 +631,7 @@
    -215,
    -17,
    308,
-   603,
+   604,
    272
   ]
  }

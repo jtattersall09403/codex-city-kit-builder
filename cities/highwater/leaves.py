@@ -106,7 +106,7 @@ def rail(M, L, side, y0, y1):
             h = R.uniform(.92, 1.06)
             pole(M, p-up*.32, p+up*h+lean_, .052, R, 6)
             tops.append(p+(up*h+lean_)*.90)
-            craft.lashing(M, tops[-1], unit(up*h+lean_), .088, .088, 3, .016, ROPE)
+            craft.lashing(M, tops[-1], unit(up*h+lean_), .088, .088, 3, .016, ROPE, sides=8)
             M.hull([p+np.array([a, b, 0])+up*c for a in (-.06, .06) for b in (-.06, .06) for c in (0, .9)])
         for a, b in zip(tops, tops[1:]):
             q = craft.sag(a, b, .10, 7)

@@ -100,7 +100,7 @@ def mat(M, P, out, R, thick=.034, col=.9, fringe=.14, hem=True, along=None, side
         down = P[n]-P[n-1]
         L = np.linalg.norm(np.diff(P[n], axis=0), axis=1).sum()
         r0, r1 = fibre.rows()["reed"]
-        for _ in range(int(L/.055)):
+        for _ in range(int(L/.085)):
             t = R.uniform(0, m-.001)
             j = int(t)
             a = P[n, j]+(P[n, j+1]-P[n, j])*(t-j)
