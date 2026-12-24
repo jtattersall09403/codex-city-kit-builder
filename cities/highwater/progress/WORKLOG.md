@@ -4,14 +4,14 @@ At 90 or over: 8 of 8. The count is against the 90 per cent bar of `docs/when-to
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
-| 1. The outline | 90 | | this one |
-| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | this one |
-| 3. The other leaves, the planks, the ramp, the step from the bank | 90 | | this one |
-| 4. The flower and its room | 90 | | this one |
-| 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | this one |
-| 6. The hole, the cavern, the floating house | 90 | | this one |
-| 7. Outdoor spaces furnished | 90 | held things are not in the pictures | this one |
-| 8. Handover | 90 | | this one |
+| 1. The outline | 90 | | cddf8ac2 |
+| 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | cddf8ac2 |
+| 3. The other leaves, the planks, the ramp, the step from the bank | 90 | | cddf8ac2 |
+| 4. The flower and its room | 90 | | cddf8ac2 |
+| 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | cddf8ac2 |
+| 6. The hole, the cavern, the floating house | 90 | | cddf8ac2 |
+| 7. Outdoor spaces furnished | 90 | held things are not in the pictures | cddf8ac2 |
+| 8. Handover | 90 | | cddf8ac2 |
 
 ## Choices, with reasons
 
