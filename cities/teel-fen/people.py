@@ -21,6 +21,7 @@ class Figure:
         """learnt: 0 at the first ones, 1 at the last: how well its grower knew the work."""
         self.B, self.M, self.g, self.learnt = Body(seed), mesh.Mesh(), np.random.default_rng(seed), learnt
         self.B.fine = 2.6          # a sheet made for the great things, drawn closer on a body
+        self.head_mat = SKIN
         self.mat, self.size, self.rise = STRAND, 1., (.14, .34)
         self.feet, self.late, self.heads = [], [], []
         self.arms, self.legs, self.tails, self.posts = [], [], [], []
@@ -102,7 +103,7 @@ class Figure:
         M.tris(self.mat, T, B.bark(T, self.mat, B.roots), shade(B, T, N)*tone(B, T), N)
         for H, late, main, n in self.heads:
             T, N = H.solid(.007, n, agg=3)
-            M.tris(SKIN, T, H.bark(T, SKIN, [main]), shade(H, T, N, reach=(.007, .016, .04))*1.06, N)
+            M.tris(self.head_mat, T, H.bark(T, self.head_mat, [main]), shade(H, T, N, reach=(.007, .016, .04))*1.06, N)
             for f in late:
                 f(M)
         for f in self.late:
@@ -167,12 +168,17 @@ def upright(F, H=1., lean=0., sway=0., wide=1., stance=.12, bend=.03, flat=.70, 
 def post(v):
     """1. A post with fingers round the top."""
     F = Figure(100+v, 0.)
-    H = (1.62, 1.95, 1.75)[v]
-    a, b = ((.20, -.16), (-.26, .16), (.14, .30))[v]
-    L = F.B.limb([(0, 0, -.16), (0, 0, .02), (a*.4, b*.3, H*.35), (a, b*.6, H*.7), (a*.7, b, H-.18)], [.17, .15, .105, .10, .13], n=10)
+    H = (1.70, 2.30, 1.22)[v]          # one stands, one leans high over the walk, one is a stump that gave up early
+    a, b = ((.20, -.16), (-.42, .20), (.10, .12))[v]
+    w = (1., .92, 1.38)[v]
+    L = F.B.limb([(0, 0, -.16), (0, 0, .02), (a*.4, b*.3, H*.35), (a, b*.6, H*.7), ((.7, 1.55, .7)[v]*a, b, H-.18)], np.array([.17, .15, .105, .10, .13])*w, n=10)
     F.feet = [(V(0, 0, 0), Y)]
     F.posts = [L]
-    crown(F, L, (9, 13, 11)[v], (.20, .42), .02)
+    if v == 2:          # and it has forked, with fingers on the fork too
+        S = F.B.limb([(a*.4, b*.3, H*.30), (.22, .02, H*.52), (.40, -.04, H*.92)], [.10, .085, .075], .08, n=7)
+        F.posts.append(S)
+        crown(F, S, 5, (.14, .30), .018)
+    crown(F, L, (9, 7, 14)[v], ((.20, .42), (.40, .66), (.10, .24))[v], (.020, .024, .019)[v])
     return F.make(1700, roots=9, flare=.7)
 
 
@@ -209,7 +215,7 @@ def twin(v):
 def handpost(v):
     """3. A trunk with hands all the way up."""
     F = Figure(140+v, .12)
-    H = (2.05, 1.80, 2.25)[v]
+    H = (2.05, 1.50, 2.45)[v]
     b = ((.12, .05), (-.10, -.08), (.16, -.10))[v]
     L = F.B.limb([(0, 0, -.16), (0, 0, .04), (b[0]*.8, b[1]*.5, H*.3), (-b[0]*.5, b[1], H*.62), (b[0]*.3, 0, H*.88), (b[0]*.6, 0, H)], [.18, .155, .115, .105, .085, .05], n=12)
     F.feet = [(V(0, 0, 0), Y)]

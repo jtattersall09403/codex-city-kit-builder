@@ -88,7 +88,7 @@ def palm(at, n, w, d, p, side, size, wrist, curl, fan=.3, thumbs=1, seed=0, fuse
         M.tris(STRAND, T[root], B.bark(T[root], STRAND, [arm, *sleeve]), shade*1.35*o_[root]*(np.array([.72, .56, .40])*(1-out[root])+np.array([1.0, .86, .66])*out[root]), N[root])
     for q, e, u in tips if fused is None else ():          # claws
         up = -p if abs(e @ p) < .8 else d
-        tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*.75+up*u*.22, q+e*u*1.5-up*u*.12], 3), [u*.62, u*.48, u*.10], 5, STRAND, .42*tone)
+        tube(M, spline([q-e*u*.2+up*u*.25, q+e*u*1.1+up*u*.20, q+e*u*2.2-up*u*.35], 4), [u*.60, u*.46, u*.06], 6, STRAND, .55*tone)
     if scar:
         u = unit(np.cross(d, p))
         c = B.seat(np.array([w+d*P*(.62-.55*q*2)+u*S*q*.95+p*W*thick for q in np.linspace(-.20, .20, 9)]))

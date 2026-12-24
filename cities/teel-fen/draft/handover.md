@@ -56,7 +56,7 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 
 ## What differs from the [brief](../../../docs/briefs/teel-fen.md)
 
-- The line has 34 figures and ends at x -60, y -6.5. The slump lies behind the twentieth figure from the tree, at x -5.6.
+- The line has 34 figures and ends at x -60, y -6.5. The slump lies behind the twentieth figure from the tree, at x -2.7, clear of the world's road.
 - The three sap-takers, who are the enemies here, and their fire are in the south half of the hollow crocodile, 171 metres or more from the tree, the mat and the egg. None of
   them can be seen from there or from the end of the line, by rays against the real ground.
 

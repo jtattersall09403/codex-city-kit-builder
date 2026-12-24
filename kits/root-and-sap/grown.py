@@ -446,6 +446,9 @@ class Body:
         return P
 
 
+ENDS = None          # a list while ends.py looks for roots that hang in the air: (model, sheet, which of its parts, the point, how thick, first or last)
+
+
 def sheet(M, mat, X, UV, N, col=1.):
     """A grid of corners as faces that look the way their normals do."""
     r, c = X.shape[:2]
@@ -479,6 +482,8 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     UV = np.stack(np.broadcast_arrays((s+o[0])[:, None], th[None]*R.max()+o[1]), -1)/tile
     N = unit(A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]/flat)
     sheet(M, mat, X, UV, N, col)
+    if ENDS is not None:
+        ENDS.extend((M, mat, len(M.parts[mat])-1, P[e], float(R[e]), w) for e, w in ((0, "first"),)+(() if tip else ((-1, "last"),)))
     if tip:
         e = P[-1]+T[-1]*R[-1]*round_
         a, b = X[-1, :-1], X[-1, 1:]

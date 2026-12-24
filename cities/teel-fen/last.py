@@ -43,7 +43,7 @@ def woman(face):
         # a smooth oval: her grower had not begun on it
         f = unit(look)
         u = np.cross(unit(np.cross(f, V(0, 0, 1))), f)
-        r = np.cross(f, u)
+        r = r_ = np.cross(f, u)
         F.heads[-1][0].ball(at+f*.055-u*.016, (.145, .225, .168), .075, np.stack([r, f, u], 1))
         o, H = at+f*.055-u*.016, F.heads[-1][0]
         for i, (x, q, k) in enumerate(((-.030, .013, 0.), (-.050, .016, 2.), (-.012, .008, 4.))):          # the roots of the neck close round the back of it, as round a stone that they have grown about
@@ -51,6 +51,11 @@ def woman(face):
             y = x+.010*np.sin(t*2+k)+.006*np.sin(t*5+k)
             w = np.sqrt(1-(y/.1125)**2)[:, None]
             H.sinew(o+f*y[:, None]+(r*np.cos(t)[:, None]*.0725-u*np.sin(t)[:, None]*.084)*w, q*(1+.25*np.sin(t*3+k)), .006)
+        H.fine, F.head_mat = 4.5, STRAND          # rubbed smooth: one straight grain from the crown to the chin, and one line drawn round it where a face would go
+        t = np.linspace(-2.5, 2.5, 34)-np.pi/2
+        y = .052+.004*np.sin(t*3)
+        w = np.sqrt(1-(y/.1125)**2)[:, None]
+        F.late.append(lambda M: H.lay(M, o+f*y[:, None]+(r_*np.cos(t)[:, None]*.0725+u*np.sin(t)[:, None]*.084)*w, .0042, .3, STRAND, .55, 5, .30, .3))
     f = unit(look)
     r = unit(np.cross(f, V(0, 0, 1)))
     u = np.cross(r, f)

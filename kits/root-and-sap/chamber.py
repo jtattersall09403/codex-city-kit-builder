@@ -180,5 +180,5 @@ class Chamber:
         flat = np.array([(self.skin(0., F)-(*m, 0)) @ R, inner])
         sheet(M, STRAND, P, flat[..., [2, 0]]/mesh.TILE[STRAND], np.broadcast_to(R @ (0, 1, 0), P.shape), .55)
         for q in (-1, 1):
-            tube(M, place([(q*(w+.52), .10, -.2), (q*(w+.17), .13, .7), (q*(w+.07), .12, 1.5), (q*(w-.31), .15, high-.02), (-q*.35, .18, high+.28)]), [.17, .15, .14, .14, .10], 6, STRAND, .8, tip=False)
+            tube(M, place([(q*(w+.52), .10, -.2), (q*(w+.17), .13, .7), (q*(w+.07), .12, 1.5), (q*(w-.31), .15, high-.02), (-q*.42, .14, high+.24), (-q*.75, -.12, high+.52)]), [.17, .15, .14, .14, .11, .07], 6, STRAND, .8, tip=False)
             M.hull(place([(q*x, y, z) for x in (w+.03, w+1.2) for y in (-.3, .15) for z in (-.1, 2.6)]))

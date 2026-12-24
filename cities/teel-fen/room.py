@@ -50,7 +50,7 @@ def braid():
     g, B = np.random.default_rng(80), Body(80)
     B.fine = 1.2
     flat = lambda s, f, d: np.stack(np.broadcast_arrays(s, (np.asarray(f)-math.pi/2)*GIRTH, d), -1)
-    B.add(lambda Q: Q[:, 2], 0)
+    B.add(lambda Q: Q[:, 2]+.075, 0)          # the wood behind lies deep, in the dark
     edge = math.pi/2*GIRTH+.12
     hole = V(SHAFT, 0)
     free = [(q[1], (q[2]-math.pi/2)*GIRTH) for q in placed()]
@@ -71,13 +71,13 @@ def braid():
         P = P[ok]
         z = r*(.30 if big else .05)+.045*np.sin(np.arange(len(P))*.9+i)*(1 if big else .4)
         B.sinew(np.column_stack([P, z]), r*np.interp(np.linspace(0, 1, len(P)), [0, .15, .7, 1], [.55, 1, .9, .4]), .022)
-    for i in range(300):          # and behind them the small ones that fill the gaps
+    for i in range(720):          # and behind them the small ones that fill the gaps
         r, L, a = g.uniform(.030, .050), g.uniform(1.2, 2.8), g.uniform(-1.4, 1.4)
         t = np.linspace(-L/2, L/2, round(L/.24))
         P = V(g.uniform(0, END), g.uniform(-edge, edge))+V(math.cos(a), math.sin(a))*t[:, None]+V(-math.sin(a), math.cos(a))*(.12*np.sin(t*2.2+i))[:, None]
         if np.linalg.norm(P-hole, axis=1).min() < .70 or not ((P[:, 0] > -.05) & (P[:, 0] < END+.05) & (abs(P[:, 1]) < edge)).all():
             continue
-        B.sinew(np.column_stack([P, np.full(len(P), -r*.25)]), r*np.interp(np.linspace(0, 1, len(P)), [0, .2, .8, 1], [.4, 1, .9, .4]), .015)
+        B.sinew(np.column_stack([P, -.022+.016*np.sin(np.arange(len(P))*.8+i)]), r*np.interp(np.linspace(0, 1, len(P)), [0, .2, .8, 1], [.4, 1, .9, .4]), .015)
     for k, (s, y) in enumerate(free):          # three or four roots run together from different sides and rise into each wrist
         a0 = g.uniform(0, 6.28)
         n = 3
@@ -115,7 +115,7 @@ def sap(M):
         P[:, 2] = [height(B, q[:2]) for q in P]
         if abs(np.diff(P[:, 2])).max() > .09:
             continue
-        B.lay(D, P, g.uniform(.022, .034), .08, AMBER, np.array([1., .66, .26]), 5, .10, .2)
+        B.lay(D, P, g.uniform(.022, .034), .08, AMBER, np.array([1., .66, .26]), 6, .55, .08)
     for mat, rows in D.parts.items():
         for t, uv, c, n in rows:
             X, W, _, _ = bend(np.asarray(t), np.asarray(n))
@@ -134,7 +134,7 @@ def walls():
     """The whole wall as one skin, bent into the chamber: {material: rows}."""
     B, M = braid(), mesh.Mesh()
     edge = math.pi/2*GIRTH+.10
-    T, N = B.solid(.042, 92000, lo=(0, -edge, -.14), hi=(END, edge, .36), agg=4, keep=lambda c: c[:, 2] > -.13)
+    T, N = B.solid(.042, 97000, lo=(0, -edge, -.14), hi=(END, edge, .36), agg=4, keep=lambda c: c[:, 2] > -.13)
     T[..., 0] = np.clip(T[..., 0], 0, END)
     X, W, T, N = bend(T, N)
     hands = np.array([(q[1], (q[2]-math.pi/2)*GIRTH) for q in placed()])
@@ -174,7 +174,7 @@ def length(i):
         o, e = V(-q*t[1], q*t[0], 0), V(t[0], t[1], 0)*g.choice([-1, 1])
         a = V(*skin(s, .04 if q > 0 else math.pi-.04)[:2], 0)-o*0
         l, r, w = g.uniform(.5, 1.1), g.uniform(.030, .062), g.uniform(-.10, .10)
-        tube(M, spline([a-o*.10-e*.25+(0, 0, .12), a+(0, 0, .05), a+o*l*.28+e*l*.35+(0, 0, .015), a+o*(l*.42+w)+e*l*.8+(0, 0, .004), a+o*l*.5+e*l*1.25-(0, 0, .07)], 10), [r*.9, r*1.2, r, r*.75, r*.4], 6, STRAND, float(shade(s))*g.uniform(.8, 1.15)*np.array([.85, .68, .50]), tip=False)
+        tube(M, spline([a-o*.26-e*.25+(0, 0, .10), a+(0, 0, .05), a+o*l*.28+e*l*.35+(0, 0, .015), a+o*(l*.42+w)+e*l*.8+(0, 0, .004), a+o*l*.5+e*l*1.25-(0, 0, .07)], 10), [r*.9, r*1.2, r, r*.75, r*.4], 6, STRAND, float(shade(s))*g.uniform(.8, 1.15)*np.array([.85, .68, .50]), tip=False)
     C.solids(M, s0, min(s1, END-.3))
     if i == 0:
         C.opening(M)

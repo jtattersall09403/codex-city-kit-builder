@@ -46,6 +46,16 @@ class TeelFen(unittest.TestCase):
         self.assertAlmostEqual(math.dist(a, b), .4, 2)
         self.assertAlmostEqual(a[2], .45, 2)
 
+    def test_nothing_ends_in_the_air(self):
+        """Both ends of every free root lie inside another part of its model, or in the mud (kits/root-and-sap/ends.py)."""
+        import sys
+        sys.path[:0] = [str(D.parent), str(D.parents[2]/"kits"/"root-and-sap")]
+        import egg, ends, people, plan  # noqa: E401
+        z = [r for r in plan.seated() if r[0] == "Mouth"][0][4]
+        low = lambda p: float(plan.ground(plan.GATE[0]+p[0], plan.GATE[1]+p[1]))-z
+        for make, ground in ((egg.rest, None), (egg.mouth, low), (lambda: people.post(2), None), (lambda: people.nearly(0), None)):
+            self.assertEqual(ends.loose(make, *([ground] if ground else [])), [])
+
     def test_no_body_is_cut_open(self):
         """The skin of a head on legs is whole above the mud: no rim, so no hole that the sky shows through."""
         import collections

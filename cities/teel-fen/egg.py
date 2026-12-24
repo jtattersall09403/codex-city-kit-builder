@@ -174,7 +174,7 @@ def house():
         w, r, c = g.uniform(-.4, .4), g.uniform(.055, .125), g.uniform(.8, 1.05)
         F = lambda t: p+d*(.10+L*t)+q*(w*t*t*L+.07*math.sin(t*6+i)*L)
         h = g.uniform(.35, .95)
-        tube(M, spline([on(a-w*.12, h, .0), on(a, h*.45, .06), F(0)+(0, 0, .02), F(.35)-(0, 0, .02), F(.7)-(0, 0, .05), F(1.)-(0, 0, .22)], 10), [r*.45, r*.9, r*1.1, r*.8, r*.5], 6, STRAND, c, tip=False)
+        tube(M, spline([on(a-w*.12, h, -.13), on(a, h*.45, .06), F(0)+(0, 0, .02), F(.35)-(0, 0, .02), F(.7)-(0, 0, .05), F(1.)-(0, 0, .22)], 10), [r*.45, r*.9, r*1.1, r*.8, r*.5], 6, STRAND, c, tip=False)
         for t, u in ((.30, 1), (.5, -1)):
             if L < .7:
                 continue
@@ -243,7 +243,8 @@ def rest():
         tube(M, [(x, 0, -.3), (x+.02*q, .02, .5), (x-.02*q, 0, 1.02)], [.050, .042, .040], 5, STRAND, .85, tip=False)
         for s in (-1, 1):
             tube(M, [(x-.02*q, 0, .96), (x-.02*q, s*.09, 1.10), (x-.01*q, s*.12, 1.27)], [.034, .028, .016], 4, STRAND, .9)
-    tube(M, [(-.95, .01, 1.09), (-.3, 0, 1.075), (.4, .01, 1.085), (.98, 0, 1.12)], [.030, .034, .032, .020], 5, STRAND, 1.)
+    for q in (-1, 1):          # out from the middle both ways, so that both its ends are whole
+        tube(M, [(-.12*q, 0, 1.08), (.4*q, .01, 1.08), (.96*q, .005*q, 1.105)], [.026, .034, .024], 6, STRAND, 1.)
     M.solid((0, 0, .55), (1.3, .12, 1.1))
     return M
 
@@ -344,23 +345,24 @@ def banks(M, g):
     x0, y0 = plan.GATE[:2]
     z0 = float(plan.ground(x0, y0-.6))
     h = lambda x, y: float(plan.ground(x0+x, y0+y))-z0
-    for i in range(26):
-        s, y = (-1, 1)[i % 2], g.uniform(-6.2, -.9)
-        far, way, r = g.uniform(3.4, 4.6), g.uniform(-1.4, .6), g.uniform(.030, .085)
+    for i in range(18):
+        s, y = (-1, 1)[i % 2], -.9-5.0*(i//2)/9+g.uniform(-.3, .3)
+        far, r = g.uniform(2.7, 4.3), g.uniform(.030, .075)
+        near, way = g.uniform(1.3, 2.1), g.uniform(-1.6, 1.6)
         u = np.linspace(0, 1, 15)
-        x = s*(far+(g.uniform(1.15, 1.9)-far)*u)+.07*np.sin(u*8+i)
-        Y = y+way*u+.10*np.sin(u*6+i*2)
-        P = np.array([(a, b, h(a, b)+r*.25) for a, b in zip(x, Y)])
-        P = spline(P[::2], 15)
-        P[[0, -1], 2] -= .12
-        tube(M, P, [r*.6, r*1.1, r, r*.8, r*.3], 6, STRAND, g.uniform(.6, 1.0), tip=False)
-        if i % 3 == 0:          # some fork on the way down
-            k = 6
-            Q = np.array([(P[k][0]+(P[-1][0]-P[k][0])*v, P[k][1]+g.choice([-1, 1])*0+(.5+.2*(i % 2))*v*(1 if i % 4 else -1), 0) for v in np.linspace(0, .9, 7)])
-            Q[:, 2] = [h(a, b)+r*.12 for a, b, _ in Q]
-            Q = spline(Q[::2], 8)
-            Q[-1, 2] -= .10
-            tube(M, Q, [r*.8, r*.6, r*.5, r*.2], 5, STRAND, g.uniform(.6, .95), tip=False)
+        x = s*(far+(near-far)*u)+.16*np.sin(u*g.uniform(5, 9)+i)
+        Y = np.minimum(y+way*u+.20*np.sin(u*g.uniform(4, 8)+i*2), -.7)
+        P = np.array([(a, b, h(a, b)-r*.15) for a, b in zip(x, Y)])          # it lies half in the earth, and dips under here and there
+        P[:, 2] -= .07*np.maximum(0, np.sin(u*11+i*1.7))
+        P[[0, -1], 2] -= .30
+        tube(M, P, [r*.8, r*1.1, r, r*.8, r*.4], 6, STRAND, g.uniform(.55, .85), tip=False)
+        if i % 2 == 0:          # some fork on the way down
+            q = 1 if i % 4 else -1
+            Q = np.array([(P[5][0]-s*.9*v, min(P[5][1]+q*1.1*v, -.7), 0) for v in np.linspace(0, 1, 8)])
+            Q[:, 2] = [h(a, b)-r*.1 for a, b, _ in Q]
+            Q[-1, 2] -= .30
+            Q[0] = P[5]          # out of the middle of the first
+            tube(M, Q, [r*.8, r*.6, r*.5, r*.25], 5, STRAND, g.uniform(.5, .8), tip=False)
 
 
 def mouth_far():

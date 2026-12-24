@@ -331,6 +331,9 @@ def within(M, B, g):
             B.wrap(M, P[a:k], g.uniform(.12, .19), 1., STRAND, g.uniform(.75, 1.05), ease=1, foot=1., out=.55)
 
 
+FREE = ((.45, 7.1, 1., 1.7), (.45, -5.4, .9, 1.4))          # where the crate and jars stand, and the mat: no litter there (x, y, half widths)
+
+
 def floor(M, g):
     """What has come down inside: lengths of rib and slabs of the inner skin, half sunk in black leaf mud."""
     y, x = np.linspace(-9.2, 9.9, 24), np.linspace(-1, 1, 9)
@@ -347,9 +350,11 @@ def floor(M, g):
         c, s = g.uniform(-8.6, 9.), g.uniform(-.85, .75)
         cx, _, a, _ = section(np.array(c))
         p, t = V(cx+s*a*.62, c, .06), g.uniform(-.7, .7)+math.pi/2*(i % 3 == 0)
+        if any(abs(p[0]-q[0]) < q[2] and abs(p[1]-q[1]) < q[3] for q in FREE):
+            continue
         d, l, r = V(math.sin(t), math.cos(t), 0), g.uniform(.25, 1.1), g.uniform(.03, .10)
         e = V(d[1], -d[0], 0)*g.uniform(-.12, .12)*l
-        tube(M, spline([p-d*l*.5-(0, 0, .06), p-d*l*.2+e+(0, 0, r*.4), p+d*l*.2+e*.6+(0, 0, r*.5), p+d*l*.5-(0, 0, .03)], 6), [r*.7, r, r*.9, r*.4], 5, STRAND, g.uniform(.40, .85), up=(0, 0, 1), flat=(1., 1.9, 1.3)[i % 3])
+        tube(M, spline([p-d*l*.5-(0, 0, .10+r), p-d*l*.2+e+(0, 0, r*.4), p+d*l*.2+e*.6+(0, 0, r*.5), p+d*l*.5-(0, 0, .07)], 6), [r*.7, r, r*.9, r*.4], 5, STRAND, g.uniform(.40, .85), up=(0, 0, 1), flat=(1., 1.9, 1.3)[i % 3])
 
 
 def splinters(M, B, g):
